@@ -87,3 +87,15 @@ No new product behavior; the terminal remains calculated PORT_ONLY, not a native
 
 Next: request the due review through the verified `re-strategist` @slow bridge, apply its executable decision, and complete the required @task report if C065 closes. Project remains incomplete. Measured usage/time: unavailable.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1286, "iteration_id": "Iteration1286", "cycle_id": "RE-C065", "started_utc": "2026-10-27T08:00:09.171205+00:00"} -->
+
+<!-- re-report {"iteration": 1286, "iteration_id": "Iteration1286", "cycle_id": "RE-C065", "outcome": "completed", "body_sha256": "19dd205dae87f5f39357668a05ace918a5684e42ca339a8d489f7c14ba922dba"} -->
+# Iteration 1286 — earned checkpoint save preservation
+
+Outcome: COMPLETED for the revised C065 r2/G5 acceptance. The achieved outcome triggers an early review; C065 remains open pending the verified strategist decision.
+
+One unique attempt captured matching pre/post pins for product code, observer/test code, local configuration, four configured PAKs and the reference `closed_initial` checkpoint. Five actual separate terminal processes passed. In the resumed earned session, a one-shot `ConnectionError` at explicit save was refused; supported live owner/script/quest/diary/clock/delivery/phase/admission fields and the existing checkpoint SHA-256 (`98ba…`) were unchanged. The exact save function and session method were restored before ordinary retry, which wrote `closed_repeat`. A fresh process reopened it and refused another repeat/row; EOF did not autosave. Iterations 1284/1285 recovery legs were reused because their recorded product/source pins matched.
+
+Focused checkpoint tests: 4 passed. `python -B tests/run_all.py`: 580 passed. No runtime implementation change; calculated PORT_ONLY only. No native save or whole-world parity is claimed; the project remains incomplete. Evidence: `evidence/product-iteration-1286.json`; process record: `runs/iteration1286-c065-earned-save-preservation/attempt1/acceptance.json`. Measured usage/time: unavailable.
+<!-- /re-report -->

@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "iteration": 1286,
+  "cycle_id": "RE-C065",
+  "cycle_revision": 2,
+  "global_milestone": "G5",
+  "title": "Earned checkpoint save failure preserves live state and bytes",
+  "status": "COMPLETED",
+  "intended_outcome": "Complete the foreground-free C065 r2 terminal checkpoint acceptance with finite before/after product and input pins, a real cross-process earn/save/resume/retained-repeat/refusal chain, and an earned-session explicit-save disconnect that preserves live state and the existing good checkpoint before exact-callable restoration and ordinary retry.",
+  "actual_result": "One unique pinned attempt passed five actual terminal child processes. A fresh process resumed closed_initial, selected retained reply 0x321A and reached closed_repeat. A one-shot ConnectionError at explicit save was refused; the complete supported live snapshot and existing checkpoint bytes remained unchanged. The exact save function and session method were restored, then ordinary save succeeded. A fresh process reopened closed_repeat and refused another repeat/row; EOF did not autosave. The 1284/1285 recovery gates were reused after their recorded product/source pins matched. No product runtime behavior changed.",
+  "new_executable_behavior": false,
+  "implementation": [],
+  "documentation": [],
+  "test_harness": [
+    "tests/test_kotar_terminal_checkpoint.py: permanent regression injects a one-shot ConnectionError at the explicit-save boundary in a resumed earned session, compares supported live state and prior checkpoint bytes, verifies exact function/method restoration, and retries through ordinary save.",
+    "runs/iteration1286-c065-earned-save-preservation/acceptance.py: unique attempt with finite product, observer, local configuration, configured archive and reference-checkpoint pins before the first child and after the last; launches ordinary terminal child processes and records structured comparisons and transcripts."
+  ],
+  "smoke": {
+    "script": "runs/iteration1286-c065-earned-save-preservation/acceptance.py",
+    "attempt": "attempt1",
+    "acceptance": "runs/iteration1286-c065-earned-save-preservation/attempt1/acceptance.json",
+    "status": "PASS_EARNED_SAVE_FAILURE_PRESERVES_LIVE_AND_CHECKPOINT_THEN_RETRY",
+    "child_process_count": 5,
+    "child_processes": [
+      {"name": "earn-save-closed-initial", "returncode": 0},
+      {"name": "active-dialogue-save-refusal", "returncode": 0},
+      {"name": "earned-repeat-save-failure-and-ordinary-retry", "returncode": 0},
+      {"name": "closed-repeat-fresh-resume-refusal", "returncode": 0},
+      {"name": "closed-repeat-eof-no-autosave", "returncode": 0}
+    ],
+    "pins_unchanged": true,
+    "configuration_sha256": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+    "observer_code_sha256": {
+      "runs/iteration1286-c065-earned-save-preservation/acceptance.py": "8b2a9a40162bf007c67fa7008d6dc3db16cf58354cbd39b7b024588ae87ae7fd",
+      "tests/run_all.py": "27e5c17859e5725f5a2b1168bbc33b940b32ddbc80e792021dd7d0b62cc612e0",
+      "tests/test_kotar_terminal_checkpoint.py": "f592ab73af4c5b1fca36981348e2b1d3968fd512f8b8cf075122605473ec4982"
+    },
+    "reference_checkpoint": {
+      "path": "runs/iteration1285-c065-kotar-application-edge/attempt1/resume-checkpoint.json",
+      "sha256": "d5706316a719f2ab35fa149c5ca8af4fed2161684eec5a1bd53dccb0328b77e3"
+    },
+    "failure_checkpoint_sha256_before_and_after": "98ba0fa0d109573af1a05a733ae1a3646ac3f0f7809cb6e73ef1faa27c3cb8f9",
+    "closed_repeat_checkpoint_sha256_after_retry": "8da6fd1d7584f1823383dd48b3b4e72ba6d39ef3076504388d075b32c5e370f2",
+    "earned_save_failure": {
+      "injection_hits": 1,
+      "failed_save_return": false,
+      "live_supported_fields_equal_before_after": true,
+      "prior_checkpoint_bytes_unchanged": true,
+      "exact_save_callable_restored_before_retry": true,
+      "exact_session_method_restored_before_retry": true,
+      "ordinary_retry_matches_live_checkpoint": true,
+      "fresh_closed_repeat_refusal_preserved_bytes": true,
+      "eof_preserved_bytes": true
+    },
+    "prior_recovery_acceptance_reuse": {
+      "1284": {"acceptance": "runs/iteration1284-c065-kotar-restore-gates/attempt1/acceptance.json", "recorded_product_pins_match": true, "recorded_source_archive_pins_match": true, "reused": true},
+      "1285": {"acceptance": "runs/iteration1285-c065-kotar-application-edge/attempt1/acceptance.json", "recorded_product_pins_match": true, "recorded_source_archive_pins_match": true, "reused": true, "recorded_product_pin_coverage": "The prior 1285 record did not include replay/input_play.py; 1284 did, and that recorded pin also matches this frozen revision."}
+    },
+    "foreign_working_directory": {"empty_before": true, "entries_after_last_child": [], "outside_project": true, "removed_after_run": true},
+    "protection": {"protected_input_mutation": false, "private_cache_reset": false, "resolver_replaced": false, "native_game_process_started": false, "tkinter_imported_in_failure_child": false}
+  },
+  "tests": [
+    "python -B tests/test_kotar_terminal_checkpoint.py: 4 tests passed.",
+    "python -B tests/run_all.py: 580 tests passed."
+  ],
+  "verification": [
+    "The generated closed_initial checkpoint records Hero, money1000, item1019/1, Journal root482/child483 dated 11.05.1124, and the settled owner/script/quest/diary/delivery/presentation state. Fresh resume matched all checkpoint fields; clock reference fields were compared against the accepted source checkpoint.",
+    "During the failed explicit save, the live owner/script/quest/diary/clock/delivery/phase/admission/resource snapshot matched before and after; the good checkpoint SHA-256 remained identical. The exact save callable and session method were restored before retry, and the ordinary save output matched the live checkpoint.",
+    "The new closed_repeat checkpoint was reopened in a separate process; additional repeat and row selection were refused without changing its bytes. EOF also left checkpoint bytes unchanged. The active-dialogue save refusal and invalid-input/default route were retained.",
+    "Pre/post hashes matched for the pinned product modules, observer/test code, local host configuration, four configured source PAKs, and initial reference checkpoint. No protected input was mutated, cache reset or resolver replacement occurred, no native game process started, and the empty foreign working directory was removed.",
+    "No runtime implementation or README change was needed: the result confirms existing explicit-save behavior. The terminal remains a calculated PORT_ONLY consumer; no native save or whole-world parity is claimed."
+  ],
+  "code_sha256": {
+    "automation/host_paths.py": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2",
+    "replay/cs_dialogue.py": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+    "replay/cs_reader.py": "636497a0125b680a4b7d1a929da888c78620d53de0867e16273e232666787bad",
+    "replay/dialogue_delivery.py": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795",
+    "replay/dialogue_key.py": "5abdff7f662b3b75a95495e1c92a93a62d809b04d53a310b0d06bd06319e0e81",
+    "replay/dialogue_render.py": "82f9bd2735fd345b01b13d2105885724b5c72ea6b3566f4e860d203e8d9889db",
+    "replay/game_clock.py": "250fe3787d9b5f206bdaa4b7c3c5d967871bea92baad804f0df01533295f806b",
+    "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+    "replay/input_play.py": "eaacece2eb11e36400521893fd7fee4e7632218f812bd3f02bf7f565367e20c3",
+    "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+    "replay/inv_reader.py": "4f451e4f6dbba672c9aa9dfa1868b02f9ff72cd338b66c77fcee089bf3ec5126",
+    "replay/inventory.py": "117c766eee01f3b0618fe9ba79565397888616474fc445bd187711563b9e32fb",
+    "replay/item_catalog.py": "d523e76d076f85dc7437358d17eb58fa435fd38b6a807cd3333340f4533954bd",
+    "replay/kotar_checkpoint.py": "49649f6d0d894d34b04339f9c7fecde40df82612f88f98b88b5b82bb12607051",
+    "replay/kotar_session.py": "c71e68aa55a2d94e3dbb07e3b4e8bb9453d9279b935b7740500bd7d384f7ca40",
+    "replay/kotar_terminal.py": "a6958213a25a7c989021721c972ff73d671560f9112283d96a996258bda77fb6",
+    "replay/pak_reader.py": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+    "replay/quest_registration.py": "e8b6be54283e8f75970463fcf8ccc00f6605deeaf97b729b3358cbe1479c8e75",
+    "replay/sdb_text.py": "ffcaffe129c5202faafdf699a780d38b0e652220af74c4c6bcbfa52fd2fa197d",
+    "replay/sef_text.py": "2d26ad3e7943faa8a34623b5f37e028d0141aa99ab8c5ad53818042f69b11807"
+  },
+  "input_sha256": {
+    "reference_closed_initial_checkpoint": "d5706316a719f2ab35fa149c5ca8af4fed2161684eec5a1bd53dccb0328b77e3",
+    "generated_closed_initial_before_failure": "98ba0fa0d109573af1a05a733ae1a3646ac3f0f7809cb6e73ef1faa27c3cb8f9",
+    "closed_repeat_after_retry": "8da6fd1d7584f1823383dd48b3b4e72ba6d39ef3076504388d075b32c5e370f2"
+  },
+  "source_sha256": {
+    "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+    "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+    "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+  },
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1286
+  }
+}

@@ -39,6 +39,136 @@ def _checkpoint_bytes(path):
         return stream.read()
 
 
+def _launch_save_failure_child(checkpoint, commands, cwd=ROOT):
+    environment = os.environ.copy()
+    environment['PYTHONIOENCODING'] = 'utf-8'
+    completed = subprocess.run(
+        [sys.executable, '-B', '-X', 'importtime', os.path.abspath(__file__),
+         '--earned-save-failure-child', os.fspath(checkpoint)],
+        input=commands, cwd=cwd, env=environment,
+        capture_output=True, text=True, encoding='utf-8', timeout=120)
+    if completed.returncode != 0:
+        return completed, None
+    console_stdout, marker, payload = completed.stdout.rpartition(
+        '\n__KOTAR_SAVE_FAILURE_RECORD__=')
+    if not marker:
+        raise AssertionError('save-failure child omitted its observation record')
+    record = json.loads(payload.rstrip('\r\n'))
+    record['console_stdout'] = console_stdout
+    completed.stdout = console_stdout
+    return completed, record
+
+
+def _live_terminal_snapshot(session):
+    import replay.kotar_terminal as terminal
+    from kotar_checkpoint import encode_checkpoint
+
+    checkpoint = terminal.KotarSessionCheckpoint(
+        terminal._LEVEL, session.phase, session.current_person_owner,
+        dict(session.script_state), session.quests, session.diary, session.clock,
+        session.delivery, session.delivery.generation,
+        session.delivery.generation)
+    references = tuple(sorted({
+        item.item_reference
+        for item in session.current_person_owner.current_owner.items
+    }))
+    blobs = terminal._kotar_checkpoint_resource_blobs(
+        session.levels, session.scripts, session.sdb, session.items, references)
+    document = json.loads(encode_checkpoint(checkpoint, blobs).decode('utf-8'))
+    return {
+        'admission': session.admission,
+        'phase': session.phase,
+        'resumed': session.resumed,
+        'page_active': session.page is not None,
+        'session': document['session'],
+        'resource_sha256': document['resource_sha256'],
+    }
+
+
+def _exercise_save_failure_child(checkpoint):
+    import replay.kotar_terminal as terminal
+    from kotar_checkpoint import encode_checkpoint
+
+    original_save = terminal.save_checkpoint
+    original_save_method = terminal.KotarTerminalSession._save_checkpoint
+    original_run = terminal.KotarTerminalSession.run
+    prior_bytes = _checkpoint_bytes(checkpoint)
+    record = {
+        'injection_hits': 0,
+        'good_checkpoint_sha256_before_failure': hashlib.sha256(
+            prior_bytes).hexdigest(),
+        'good_checkpoint_session_before_failure': _checkpoint_session(checkpoint),
+    }
+
+    def fail_save_once(path, session_checkpoint, resource_blobs):
+        record['injection_hits'] += 1
+        candidate = encode_checkpoint(session_checkpoint, resource_blobs)
+        record['candidate_document'] = json.loads(candidate.decode('utf-8'))
+        terminal.save_checkpoint = original_save
+        record['save_callable_restored_before_exception'] = (
+            terminal.save_checkpoint is original_save)
+        raise ConnectionError('injected connection-only save disconnect')
+
+    def observe_save(session, stream):
+        live_before = _live_terminal_snapshot(session)
+        bytes_before = _checkpoint_bytes(session.checkpoint_path)
+        record['live_before_failure'] = live_before
+        record['checkpoint_sha256_immediately_before_failure'] = (
+            hashlib.sha256(bytes_before).hexdigest())
+        result = original_save_method(session, stream)
+        bytes_after = _checkpoint_bytes(session.checkpoint_path)
+        record.update({
+            'first_save_result': result,
+            'live_after_failure': _live_terminal_snapshot(session),
+            'checkpoint_sha256_immediately_after_failure': (
+                hashlib.sha256(bytes_after).hexdigest()),
+            'checkpoint_bytes_unchanged_after_failure': (
+                bytes_after == bytes_before),
+        })
+        terminal.KotarTerminalSession._save_checkpoint = original_save_method
+        record.update({
+            'exact_save_callable_restored_before_retry': (
+                terminal.save_checkpoint is original_save),
+            'exact_save_method_restored_before_retry': (
+                terminal.KotarTerminalSession._save_checkpoint
+                is original_save_method),
+        })
+        return result
+
+    def observe_run(session, stdin=None, stdout=None):
+        record['resume_snapshot'] = _live_terminal_snapshot(session)
+        try:
+            return original_run(session, stdin, stdout)
+        finally:
+            record['live_after_consumer'] = _live_terminal_snapshot(session)
+            terminal.KotarTerminalSession.run = original_run
+
+    terminal.save_checkpoint = fail_save_once
+    terminal.KotarTerminalSession._save_checkpoint = observe_save
+    terminal.KotarTerminalSession.run = observe_run
+    try:
+        returncode = terminal.main([
+            '--resume-checkpoint', os.fspath(checkpoint)])
+    finally:
+        terminal.save_checkpoint = original_save
+        terminal.KotarTerminalSession._save_checkpoint = original_save_method
+        terminal.KotarTerminalSession.run = original_run
+
+    final_bytes = _checkpoint_bytes(checkpoint)
+    record.update({
+        'terminal_returncode': returncode,
+        'final_checkpoint_sha256': hashlib.sha256(final_bytes).hexdigest(),
+        'final_checkpoint_session': _checkpoint_session(checkpoint),
+        'exact_save_callable_restored_after_consumer': (
+            terminal.save_checkpoint is original_save),
+        'exact_save_method_restored_after_consumer': (
+            terminal.KotarTerminalSession._save_checkpoint
+            is original_save_method),
+        'tkinter_imported': 'tkinter' in sys.modules,
+    })
+    return record
+
+
 def _exercise_restore_application_edge(checkpoint):
     import replay.kotar_terminal as terminal
 
@@ -159,10 +289,58 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
             self.assertEqual(_checkpoint_bytes(checkpoint), good_bytes)
             self.assertIn('Item reference 1019 count: 0', refused_save.stdout)
 
-            repeat = _run_terminal(
-                'inspect\nrepeat\n1\nsave\nquit\n',
-                '--resume-checkpoint', checkpoint)
+            repeat, failure = _launch_save_failure_child(
+                checkpoint,
+                'inspect\nrepeat\n1\nsave\nsave\ninspect\nquit\n')
             self.assertEqual(repeat.returncode, 0, repeat.stdout + repeat.stderr)
+            self.assertIsNotNone(failure)
+            self.assertEqual(failure['terminal_returncode'], 0)
+            self.assertEqual(failure['injection_hits'], 1)
+            self.assertTrue(failure['save_callable_restored_before_exception'])
+            self.assertFalse(failure['first_save_result'])
+            self.assertTrue(failure['exact_save_callable_restored_before_retry'])
+            self.assertTrue(failure['exact_save_method_restored_before_retry'])
+            self.assertTrue(failure['checkpoint_bytes_unchanged_after_failure'])
+            self.assertEqual(
+                failure['good_checkpoint_sha256_before_failure'],
+                hashlib.sha256(good_bytes).hexdigest())
+            self.assertEqual(
+                failure['checkpoint_sha256_immediately_before_failure'],
+                failure['checkpoint_sha256_immediately_after_failure'])
+            self.assertEqual(
+                failure['resume_snapshot']['session'], earned)
+            self.assertEqual(
+                failure['good_checkpoint_session_before_failure'], earned)
+            self.assertEqual(
+                failure['live_before_failure'], failure['live_after_failure'])
+            self.assertEqual(failure['live_before_failure']['phase'],
+                             'closed_repeat')
+            self.assertEqual(
+                failure['candidate_document']['session']['admission_phase'],
+                'closed_repeat')
+            for key in ('scene', 'admission_phase', 'owner', 'script_state',
+                        'quests', 'diary', 'delivery', 'presentation'):
+                self.assertEqual(
+                    failure['candidate_document']['session'][key],
+                    failure['live_before_failure']['session'][key])
+            self.assertEqual(
+                failure['live_after_consumer']['session'],
+                failure['final_checkpoint_session'])
+            self.assertEqual(
+                failure['final_checkpoint_session'],
+                _checkpoint_session(checkpoint))
+            self.assertNotEqual(
+                failure['final_checkpoint_sha256'],
+                hashlib.sha256(good_bytes).hexdigest())
+            self.assertEqual(failure['console_stdout'].count(
+                'Refused: checkpoint not saved ('), 1)
+            self.assertEqual(failure['console_stdout'].count('Saved '), 1)
+            self.assertTrue(
+                failure['exact_save_callable_restored_after_consumer'])
+            self.assertTrue(
+                failure['exact_save_method_restored_after_consumer'])
+            self.assertFalse(failure['tkinter_imported'])
+
             closed_repeat = _checkpoint_session(checkpoint)
             self.assertEqual(closed_repeat['admission_phase'], 'closed_repeat')
             self.assertEqual(closed_repeat['script_state']['Kotar_povtor'], 2.0)
@@ -280,4 +458,11 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
 
 
 if __name__ == '__main__':
-    unittest.main()
+    if (len(sys.argv) == 3
+            and sys.argv[1] == '--earned-save-failure-child'):
+        record = _exercise_save_failure_child(sys.argv[2])
+        sys.stdout.write(
+            '\n__KOTAR_SAVE_FAILURE_RECORD__='
+            + json.dumps(record, ensure_ascii=False, sort_keys=True) + '\n')
+    else:
+        unittest.main()
