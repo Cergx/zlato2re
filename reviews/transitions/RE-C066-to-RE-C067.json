@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C066-to-RE-C067",
+  "decision": "close_completed",
+  "closed_cycle": "RE-C066",
+  "next_cycle": "RE-C067",
+  "acceptance_met": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C066-r1.md",
+  "review_sha256": "e5b72e40331bb0068c4eaf1e8f737a41b1ab75818d3a727c84ee52694a484655",
+  "next_plan_sha256": "f57f58cc95bc80e799513e135f8edb21c1ddbca52c59335db3dc2e6c61221536",
+  "global_plan_sha256": "e4cd340202a8237c8d15eea0be29ad98353c40ef2c4a02b2b6c3543341a36039",
+  "user_actions_sha256": "b034d6b80e3c189d8dde501392321e78a692e7e8fbd41f8e4acbdc43f9259be9",
+  "reports_sha256": "beceee95ba53ca6592679d3e6f884f3c66af1f1575ae1637c4d33cbc1168194f",
+  "closure_path": "reviews/archive/RE-C066/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C066/task-plan-r1.md",
+      "sha256": "cb028378213dde1b130a521511166c14f49447ae59e946636e9a761edeb18b7a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C066/iteration-reports.md",
+      "sha256": "4e81024dbe24b6e30dae78dcc02fefce86278c6e1cb087f79767dd5b0d0c4234"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C066/closure.json",
+      "sha256": "bc7338d22f4441105267089cfcc148b2b8afcabcada4823ccc460063b1170470"
+    }
+  ],
+  "reporter_input_path": "reviews/archive/RE-C066/reporter-inputs.json",
+  "reporter_input_sha256": "56208cc20b35634fb318747de09700de69b64ba912b2f39d3653b96c92a3847e",
+  "preserved_iterations": [
+    1287
+  ],
+  "next_cycle_type": "Captured-name-aware generated terminal dialogue",
+  "next_cycle_global_milestone": "G1",
+  "review_budget": 3,
+  "review_baseline": 1287,
+  "pre_transition_path": "reviews/transitions/RE-C066-to-RE-C067.pre-transition.json",
+  "verification_path": "reviews/archive/RE-C066/review-verification-r1.json",
+  "default_alignment": "Keep factual1287 and all lessons/history; record C066 CLOSED COMPLETED finalr1/G3,1/10 unique completed start,no unfinished IDs. Sole Current NEXT:C067r1/G1/N3 baseline/review1287,zero starts,first1288/by1290,captured-name-aware generated terminal dialogue using shared strict formatter/scoped Kotar anchors; preserve raw source/keys/effects,never conflate actor Hero or foreign RL_5 Cergx with display-name input. Verify actual strategist bridge and transition,align STATE,activate,complete/acknowledge ONE verified closed-C066 @task result before begin1288. PORT_ONLY/CAPTURED labels and prior verdicts/STOP/owner/driver/role unchanged; project incomplete."
+}

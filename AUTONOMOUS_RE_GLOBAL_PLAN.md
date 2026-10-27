@@ -366,19 +366,35 @@ not a rewritten gate report. Review:reviews/review-RE-C065-r2.md; final archives
 reviews/archive/RE-C065/. Calculated PORT_ONLY, no native save/world parity.
 C042/C058/C063/C062/C060 and every prior verdict remain unchanged.
 
-**Selected RE-C066r1/G3,N3**, baseline/review1286,zero starts,next1287/by1289.
-Distinct integrated terminal owned-item inspection: reuse existing guarded
-item_catalog names,1019 description and native-unit packaged weight from the
-ACTUAL earned/resumed current owner. Currency812 and unowned1019 are controls;
-read-only queries must preserve supported session/checkpoint state. Source/caller
-reuse → smallest terminal control → real stdin/stdout earn/inspect/save/fresh
-resume plus independent connection/source recovery. No second catalogue, native
-item action, rarity/carry-capacity research, C056 HUD acceptance restart or other
-exhausted campaign. Ready receipt:reviews/transitions/RE-C065-to-RE-C066.json;
-default verifies bridge/transition,aligns sole NEXT,activates and completes ONE
-verified closed-C065 result using reviews/archive/RE-C065/reporter-inputs.json
-BEFORE begin1287. No revision reporter,driver/role/STOP change or new approval.
-No user prerequisite; LOOP unchanged. Optimization UNMEASURED; project incomplete.
+**RE-C066 CLOSED COMPLETED finalr1/G3**, acceptance_met:true,1287=1/10.
+ONE canonical COMPLETED start/report,no unfinished IDs; baseline/review1286,
+N3 interval1/3,two interval/nine ceiling starts unused. Actual foreground-free
+owned812 name/raw/no-description control,pre-earn refusal,earned1019 exact name/
+description/native-unit weight and invalid/unowned refusals accepted. Fourteen
+immediate supported-state comparisons,same-owner save/fresh-resume/retained321A
+continuity and independent detail-call/exact callable retry plus real guarded
+sdb.pak startup refusal/same-path byte restoration/fresh retry meet the plan.
+Finite pre/post pins and retained transcripts match. Attempts1/2 remain observer
+failures within1287; recorded parent focused5/full581 passes were not rerun.
+Name STRONG_INFERENCE,description one native-hover content match,terminal
+calculated PORT_ONLY; no generic native lookup/selection,item actions,carry/
+capacity or native save/world parity. Prior verdicts remain unchanged.
+Review:reviews/review-RE-C066-r1.md; final archives:reviews/archive/RE-C066/.
+
+**Selected RE-C067r1/G1,N3**, baseline/review1287,zero starts,next1288/by1290.
+Correct raw %%HeroName in generated terminal greeting/farewell using existing
+strict dialogue_text formatter and correctly scoped Kotar captured-name anchors.
+Preserve raw packaged text,keys,choice/effect/delivery identity and same-owner
+save/resume/repeat continuity; refuse unsupported token/missing/conflicting name
+before publication,prove connection-only and real-input restoration/ordinary retry.
+Actor/owner Hero is NOT the token-value producer; never borrow RL_5/slot1 Cergx.
+Captured-name playback only,not native identity setter or a C036/C050 reopening.
+New terminal consumer fidelity,not another isolated catalogue/fixture or UI hunt.
+Ready receipt:reviews/transitions/RE-C066-to-RE-C067.json; default verifies actual
+bridge/transition,aligns sole NEXT,activates and completes ONE verified closed-C066
+result using reviews/archive/RE-C066/reporter-inputs.json BEFORE begin1288.
+No new native/GUI campaign,driver/role/STOP change or user prerequisite.
+LOOP unchanged. Optimization UNMEASURED; whole project incomplete.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "transition_id": "RE-C066-to-RE-C067",
+  "status": "pre-transition-preserved",
+  "closed_cycle": "RE-C066",
+  "final_revision": 1,
+  "decision": "close_completed",
+  "next_cycle": "RE-C067",
+  "preserved_iterations": [
+    1287
+  ],
+  "counted_starts": 1,
+  "finalized_reports": 1,
+  "unfinished_iterations": [],
+  "original_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "cb028378213dde1b130a521511166c14f49447ae59e946636e9a761edeb18b7a",
+    "AUTONOMOUS_RE_REPORTS.md": "4e81024dbe24b6e30dae78dcc02fefce86278c6e1cb087f79767dd5b0d0c4234",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "d8880430f67c30ecf9ca332e22c165a0cd87b82a821ade9c83d1a5acda8052cd",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "d3526202d26e8eefd9c31acf15bd0d9965fc9e76b226b6e26f8fac138d6efa61",
+    "AUTONOMOUS_RE_STATE.md": "b2cf1f7331e28781644caeb4b8b28b2aa05f4f50bf44cdcbe63d7b5b433b387b",
+    "reviews/workflow-status.json": "eaaa6d328e84953ea3c0c18abf3654b7edc63560561925c3f6c151f1d3bd7571"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C066/task-plan-r1.md",
+      "sha256": "cb028378213dde1b130a521511166c14f49447ae59e946636e9a761edeb18b7a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C066/iteration-reports.md",
+      "sha256": "4e81024dbe24b6e30dae78dcc02fefce86278c6e1cb087f79767dd5b0d0c4234"
+    }
+  ],
+  "workflow_status_not_modified": true,
+  "state_not_modified": true
+}

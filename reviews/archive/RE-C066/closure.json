@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C066",
+  "final_revision": 1,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "iteration_range": [
+    1287,
+    1287
+  ],
+  "iterations": [
+    1287
+  ],
+  "counted_starts": 1,
+  "finalized_reports": 1,
+  "unfinished_iterations": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "research_only_iteration_ids": [],
+  "completed_iteration_ids": [
+    1287
+  ],
+  "partial_iteration_ids": [],
+  "durable_starts": [
+    {
+      "iteration": 1287,
+      "iteration_id": "Iteration1287",
+      "cycle_id": "RE-C066",
+      "started_utc": "2026-10-27T08:55:48.960768+00:00"
+    }
+  ],
+  "recorded_outcomes": {
+    "1287": "completed"
+  },
+  "baseline_iteration": 1286,
+  "review_baseline": 1286,
+  "N": 3,
+  "interval_started_iterations": [
+    1287
+  ],
+  "cycle_hard_max": 10,
+  "hard_max_reached": false,
+  "unused_interval_starts": 2,
+  "unused_cycle_starts": 9,
+  "outcome": "Accepted independently useful foreground-free calculated PORT_ONLY current-owned-item inspection. Live membership gates812/1019; guarded names,1019 exact packaged description/native-unit weight;14 immediate supported-state comparisons; same-owner earned/save/fresh-resume/retained321A continuity; separate detail-call exact-callable retry and real guarded sdb.pak startup refusal/same-path restoration/fresh retry. Name association STRONG_INFERENCE,not native generic lookup/selection/equipment/save/world parity; project incomplete. Attempts1/2 retained observer failures within1287.",
+  "review_path": "reviews/review-RE-C066-r1.md",
+  "review_sha256": "e5b72e40331bb0068c4eaf1e8f737a41b1ab75818d3a727c84ee52694a484655",
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C066/task-plan-r1.md",
+      "sha256": "cb028378213dde1b130a521511166c14f49447ae59e946636e9a761edeb18b7a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C066/iteration-reports.md",
+      "sha256": "4e81024dbe24b6e30dae78dcc02fefce86278c6e1cb087f79767dd5b0d0c4234"
+    }
+  ],
+  "reporter_required": true,
+  "next_cycle": "RE-C067"
+}

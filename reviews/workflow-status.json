@@ -1,16 +1,11 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C066",
+  "active_cycle": "RE-C067",
   "last_transition": {
-    "id": "RE-C065-to-RE-C066",
-    "receipt": "reviews/transitions/RE-C065-to-RE-C066.json"
+    "id": "RE-C066-to-RE-C067",
+    "receipt": "reviews/transitions/RE-C066-to-RE-C067.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C066",
-    "reason": "RE-C066's intended executable outcome was achieved at Iteration1287: actual current-owner item inspection, fresh-resume continuity, read-only state comparisons, and separate detail-call plus guarded-source recovery all passed. Request the plan-authorized early strategic decision before another start.",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -21,27 +16,23 @@
       "transcript": "history://C059ScaleReview1250"
     }
   ],
-  "reporting": null,
+  "reporting": {
+    "status": "pending",
+    "cycle_id": "RE-C066",
+    "kind": "cycle_result",
+    "agent_id": null,
+    "input_receipt": "reviews/transitions/RE-C066-to-RE-C067.json",
+    "recorded_utc_required": true
+  },
   "last_review": {
-    "cycle_id": "RE-C065",
+    "cycle_id": "RE-C066",
     "revision": 1,
-    "review_path": "reviews/review-RE-C065-r1.md",
-    "receipt": "reviews/transitions/RE-C065-r1-to-r2.json",
-    "disposition": "reviews/archive/RE-C065/revision1-closure.json",
+    "review_path": "reviews/review-RE-C066-r1.md",
+    "receipt": "reviews/transitions/RE-C066-to-RE-C067.json",
+    "disposition": "reviews/archive/RE-C066/closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261027T074651Z-498bd601",
-    "decision": "revise_approach",
-    "authorized": {
-      "revision": 2,
-      "review_budget": 3,
-      "review_baseline": 1285,
-      "cycle_hard_max": 10,
-      "starts_preserved": [
-        1283,
-        1284,
-        1285
-      ]
-    }
+    "agent_id": "20261027T092855Z-9a3a9d57",
+    "decision": "close_completed"
   }
 }

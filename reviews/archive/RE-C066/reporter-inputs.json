@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C066",
+  "cycle_closed": true,
+  "status": "completed",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "project_complete": false,
+  "final_revision": 1,
+  "iteration_range": [
+    1287,
+    1287
+  ],
+  "iterations": [
+    1287
+  ],
+  "counted_starts": 1,
+  "finalized_reports": 1,
+  "partial_iteration_ids": [],
+  "completed_iteration_ids": [
+    1287
+  ],
+  "unfinished_iterations": [],
+  "unused_cycle_starts": 9,
+  "hard_max_reached": false,
+  "archived_plan_path": "reviews/archive/RE-C066/task-plan-r1.md",
+  "archived_plan_sha256": "cb028378213dde1b130a521511166c14f49447ae59e946636e9a761edeb18b7a",
+  "archived_reports_path": "reviews/archive/RE-C066/iteration-reports.md",
+  "archived_reports_sha256": "4e81024dbe24b6e30dae78dcc02fefce86278c6e1cb087f79767dd5b0d0c4234",
+  "closure_path": "reviews/archive/RE-C066/closure.json",
+  "closure_sha256": "bc7338d22f4441105267089cfcc148b2b8afcabcada4823ccc460063b1170470",
+  "review_path": "reviews/review-RE-C066-r1.md",
+  "review_sha256": "e5b72e40331bb0068c4eaf1e8f737a41b1ab75818d3a727c84ee52694a484655",
+  "evidence_paths": [
+    "evidence/product-iteration-1287.json"
+  ],
+  "selected_consumer_paths": [
+    "runs/iteration1287-c066-owned-item-inspection/attempt3/acceptance.json",
+    "runs/iteration1287-c066-owned-item-inspection/attempt3/fresh-owned-inspection-save.stdout.txt",
+    "reviews/archive/RE-C066/review-verification-r1.json"
+  ],
+  "next_cycle": "RE-C067",
+  "next_plan_path": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "next_plan_sha256_at_selection": "f57f58cc95bc80e799513e135f8edb21c1ddbca52c59335db3dc2e6c61221536",
+  "next_plan_direction_only": true,
+  "required_report_content": [
+    "C066 CLOSED COMPLETED finalr1/G3; ONE unique completed start1287,no unfinished IDs,9 ceiling starts intentionally unused. Whole project incomplete.",
+    "New executable terminal inspect <owned-reference> gates current owner membership, refuses pre-earn/unowned/invalid requests, retains raw rows, names812 and1019, and shows1019 exact packaged description/native-unit weight. Currency has no fabricated bracelet description.",
+    "Attempt3 accepted six actual processes:14 immediate state comparisons,earn/inspect/save/fresh-resume/retained321A continuity with same owner/Journal,no autosave; independent detail-call failure/exact callable ordinary retry and real guarded sdb.pak startup refusal/byte-exact same-path restoration/fresh ordinary retry. Finite pre/post pins match. Attempts1/2 remain observer failures within1287. Parent focused5/full581 passed; reviewer did retained evidence/hash checks,not test/runtime reruns.",
+    "Name association STRONG_INFERENCE,description content matches one native hover,not native lookup/selection. Terminal/dialogue/owner/checkpoint calculated PORT_ONLY;no equipment/trade/native save/world parity,Tk/native acceptance or prior PARTIAL upgrade. Optimization UNMEASURED. Cite reviews/review-RE-C066-r1.md.",
+    "Optional user check: documented python -m replay.kotar_terminal,inspect1019 before earning (refuse),take supported generated choices,inspect1019 after earning and after fresh checkpoint resume; no current user assistance required.",
+    "Direction only:C067r1/G1/N3 will fix raw %%HeroName in generated terminal dialogue using shared strict token formatter and scoped existing Kotar captured name. Not implemented/accepted yet. Actor/owner Hero is NOT the display-name table value; do not borrow RL_5 Cergx. No general native identity claim."
+  ],
+  "dispatch_requirements": [
+    "Only after default verifies actual strategist bridge and ready transition,aligns STATE and activates,dispatch ONE fresh existing re-results-reporter @task bridge invocation; reviewer does not activate or dispatch.",
+    "Reporter explicitly reads AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md; writes only RESULTS_RU/allowed artifacts,no tests/research/runtime/agents/git or owner-file edits.",
+    "Parent checks unique existing C066 result first,then samples system UTC immediately before dispatch and supplies recorded_utc in compact assignment. This immutable file does not provide the insertion timestamp. Normally60–120 Russian words covering real behavior and limits.",
+    "Parent verifies actual bridge role/definition/execution/usage/nonempty result and one complete preserved cycle_result block before reported --cycle RE-C066. Failed reporting stays pending,no retry spin.",
+    "No duplicate historical result and no substantive begin1288 before required closed-C066 reporting acknowledged."
+  ]
+}

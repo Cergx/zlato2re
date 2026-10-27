@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C066",
+  "revision": 1,
+  "checked_utc": "2026-10-27T09:34:43.637426+00:00",
+  "kind": "retained_evidence_and_administrative_verification",
+  "runtime_tests_or_builds_rerun": false,
+  "parent_recorded_tests": [
+    "focused5 passed",
+    "suite581 passed"
+  ],
+  "checked_file_sha256": {
+    "automation/host_paths.py": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2",
+    "replay/cs_dialogue.py": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+    "replay/cs_reader.py": "636497a0125b680a4b7d1a929da888c78620d53de0867e16273e232666787bad",
+    "replay/dialogue_delivery.py": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795",
+    "replay/dialogue_key.py": "5abdff7f662b3b75a95495e1c92a93a62d809b04d53a310b0d06bd06319e0e81",
+    "replay/dialogue_render.py": "82f9bd2735fd345b01b13d2105885724b5c72ea6b3566f4e860d203e8d9889db",
+    "replay/game_clock.py": "250fe3787d9b5f206bdaa4b7c3c5d967871bea92baad804f0df01533295f806b",
+    "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+    "replay/input_play.py": "eaacece2eb11e36400521893fd7fee4e7632218f812bd3f02bf7f565367e20c3",
+    "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+    "replay/inv_reader.py": "4f451e4f6dbba672c9aa9dfa1868b02f9ff72cd338b66c77fcee089bf3ec5126",
+    "replay/inventory.py": "117c766eee01f3b0618fe9ba79565397888616474fc445bd187711563b9e32fb",
+    "replay/item_catalog.py": "d523e76d076f85dc7437358d17eb58fa435fd38b6a807cd3333340f4533954bd",
+    "replay/kotar_checkpoint.py": "49649f6d0d894d34b04339f9c7fecde40df82612f88f98b88b5b82bb12607051",
+    "replay/kotar_session.py": "c71e68aa55a2d94e3dbb07e3b4e8bb9453d9279b935b7740500bd7d384f7ca40",
+    "replay/kotar_terminal.py": "d6eee2a94d67841b26ca799087545ad26f175f9827075c0a6a6cdcdafc735d6f",
+    "replay/pak_reader.py": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+    "replay/quest_registration.py": "e8b6be54283e8f75970463fcf8ccc00f6605deeaf97b729b3358cbe1479c8e75",
+    "replay/sdb_text.py": "ffcaffe129c5202faafdf699a780d38b0e652220af74c4c6bcbfa52fd2fa197d",
+    "replay/sef_text.py": "2d26ad3e7943faa8a34623b5f37e028d0141aa99ab8c5ad53818042f69b11807",
+    "runs/iteration1287-c066-owned-item-inspection/acceptance.py": "9666819fbd04e97afaf7f9dc38758d9bc10e12d8d8c29a74e06fcf72d2b8d35a",
+    "tests/run_all.py": "661b400e3c6f7020443f8b34eb539345626e988470452fce324c96cb254be381",
+    "tests/test_kotar_terminal_checkpoint.py": "d3d0ec84f31b06c9c8db63300124fc652a28b3ce4bb2fb922db5ad590f0325d6",
+    "replay/README.md": "364901a4b6d726612bcf9c8025be5d92cb80d097f93f522b9318edbea7be86e9",
+    "evidence/product-iteration-1028.json": "4acc8c2e06cdaef9727bf51c6cf53e646ed379935c356ff466e005e8b3a38daf",
+    "evidence/product-iteration-975.json": "58c12866ff9c871c872a03251ad87cf974de10c50ae3b7b37710a93e9ad15923",
+    "evidence/product-iteration-988.json": "5aee1a6b7414ebaaa84261c075041e30c2a2ef0bbc9fc64118e35d79601883ff",
+    "runs/iteration1287-c066-owned-item-inspection/attempt3/fresh-owned-inspection-save.stdout.txt": "bf8cdf5dadc52bd2d90b8417fb4289a78760bbde4253c50d91645195ea48137e",
+    "runs/iteration1287-c066-owned-item-inspection/attempt3/fresh-owned-inspection-save.stderr.txt": "46992696f0ccaae8d0c20720af5da8ab86ce5abc64181a8c4efc9018df5ffee4",
+    "runs/iteration1287-c066-owned-item-inspection/attempt3/detail-disconnect-and-ordinary-retry.stdout.txt": "c71f1b08600269037c2d3752eff98c2a24bd8c4e289a1178a946ff2173d4cacb",
+    "runs/iteration1287-c066-owned-item-inspection/attempt3/detail-disconnect-and-ordinary-retry.stderr.txt": "5489e8dd41b6ffc653565b6c52efda895feb338d03c9dcc01b6b036bc3bb507c",
+    "runs/iteration1287-c066-owned-item-inspection/attempt3/fresh-resume-retained-repeat-save.stdout.txt": "a0df1faba2432487d73c57b7c5a0367f839dbed4933247045cf5a7f56a99255e",
+    "runs/iteration1287-c066-owned-item-inspection/attempt3/fresh-resume-retained-repeat-save.stderr.txt": "dfd8af95893565f8dd07c93abd743f2ca5f34c2fea5efdb0de458e0c988f4141",
+    "runs/iteration1287-c066-owned-item-inspection/attempt3/fresh-repeat-resume-no-autosave.stdout.txt": "5aef9b1e1b32c8fbe73bf47b460ae04a195e44dd0793ef15c5e7261010bbfd0d",
+    "runs/iteration1287-c066-owned-item-inspection/attempt3/fresh-repeat-resume-no-autosave.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/iteration1287-c066-owned-item-inspection/attempt3/missing-required-sdb-startup-refusal.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/iteration1287-c066-owned-item-inspection/attempt3/missing-required-sdb-startup-refusal.stderr.txt": "ceb3871c5421688ef6f2b6970a406e3b90b554d508000f249c5a7749ff2f0630",
+    "runs/iteration1287-c066-owned-item-inspection/attempt3/restored-required-sdb-ordinary-retry.stdout.txt": "ced8bb481bd60b1db2c4f0a2301d2243dde97a955344d512a6f87587966e7306",
+    "runs/iteration1287-c066-owned-item-inspection/attempt3/restored-required-sdb-ordinary-retry.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "acceptance_path": "runs/iteration1287-c066-owned-item-inspection/attempt3/acceptance.json",
+  "acceptance_sha256": "b3cad299d9d1a7c6efa68da6e5f5282ea1a6849ffff47e9c906b6b159231de22",
+  "pins_before_equal_after": true,
+  "eight_configured_and_guarded_archive_hashes_matched": true,
+  "configuration_sha256_matched": true,
+  "reference_checkpoint_source_and_copy_matched": true,
+  "saved_closed_repeat_checkpoint_matched": true,
+  "process_exits": [
+    0,
+    0,
+    0,
+    0,
+    2,
+    0
+  ],
+  "immediate_before_after_equality_recomputed": [
+    9,
+    2,
+    3
+  ],
+  "preserved_iterations": [
+    1287
+  ],
+  "canonical_outcomes": {
+    "1287": "completed"
+  },
+  "archives_byte_equal_before_owner_file_replacement": true,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C066/task-plan-r1.md",
+      "sha256": "cb028378213dde1b130a521511166c14f49447ae59e946636e9a761edeb18b7a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C066/iteration-reports.md",
+      "sha256": "4e81024dbe24b6e30dae78dcc02fefce86278c6e1cb087f79767dd5b0d0c4234"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C066/closure.json",
+      "sha256": "bc7338d22f4441105267089cfcc148b2b8afcabcada4823ccc460063b1170470"
+    }
+  ],
+  "successor_metadata": {
+    "cycle_id": "RE-C067",
+    "revision": 1,
+    "status": "active",
+    "type": "Captured-name-aware generated terminal dialogue",
+    "global_milestone": "G1",
+    "baseline_iteration": 1287,
+    "review_baseline": 1287,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C066-r1.md"
+  },
+  "next_plan_sha256": "f57f58cc95bc80e799513e135f8edb21c1ddbca52c59335db3dc2e6c61221536",
+  "global_plan_sha256": "e4cd340202a8237c8d15eea0be29ad98353c40ef2c4a02b2b6c3543341a36039",
+  "user_actions_sha256": "b034d6b80e3c189d8dde501392321e78a692e7e8fbd41f8e4acbdc43f9259be9",
+  "review_path": "reviews/review-RE-C066-r1.md",
+  "review_sha256": "e5b72e40331bb0068c4eaf1e8f737a41b1ab75818d3a727c84ee52694a484655",
+  "state_and_workflow_status_unchanged": true,
+  "loop_unchanged": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "claim_limit": "Finite retained evidence and hashes,not exhaustive historical write audit or a fresh runtime run."
+}
