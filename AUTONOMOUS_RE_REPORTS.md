@@ -52,3 +52,13 @@ Focused tests: 27 passed. The first suite run exposed a missing repository-root 
 
 C064 acceptance remains unmet: interactive stdin/stdout, a source-distinct branch, both guarded disconnect/refusal restore legs, EOF/invalid-choice behavior, consumed-input pins, and terminal-consumer usage docs remain open. Next: iteration 1281 implements the launched foreground-free line consumer using the shared transition.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1281, "iteration_id": "Iteration1281", "cycle_id": "RE-C064", "started_utc": "2026-10-27T05:23:51.338604+00:00"} -->
+
+<!-- re-report {"iteration": 1281, "iteration_id": "Iteration1281", "cycle_id": "RE-C064", "outcome": "partial", "body_sha256": "9a5ef031e53242771e2988bcb2ac404dd56e6641aa51bf1d669e820247ce404c"} -->
+C064 r1/G1 iteration 1281 (second of three interval starts) — PARTIAL.
+
+Added `replay/kotar_terminal.py` and documented the ordinary launch in `replay/README.md`. Attempt3 exercised the actual foreground-free process over stdin/stdout using configured packaged text, generated replies, the shared owner, and the shared close/registration transition. The standard route selected `3551,31AD,31B4,31B7,31C9,3583`, retained item1019/1 and Journal key482 dated `11.05.1124`, then completed one retained `321A` repeat without duplicate rows. A separate process selected the compiled `3AAD` branch before `3583`; invalid row, unknown command, and EOF returned code0 without a reply/effect. Import traces contained no Tk; no native game launched. Exact transcripts, exit codes, code hashes, and unchanged PAK/member/evidence/screenshot pins are in `runs/iteration1281-c064-kotar-terminal/attempt3/acceptance.json`.
+
+Attempt1 failed in harness setup before product launch. Attempt2 used row numbers that selected the early branch and is retained but not accepted; attempt3 asserts exact reply-key sequences. Regression: `tests/run_all.py` passed 576 tests; evidence validation found 1,581 files and zero failures. This is PORT_ONLY calculated behavior, not native parity. Evidence: `evidence/product-iteration-1281.json`. C064 remains open on connection-only progression-edge disconnect/exact-restore/retry and separate guarded required-source refusal/exact same-path restore/fresh-process retry. Next: iteration1282. Usage/time: unavailable.
+<!-- /re-report -->

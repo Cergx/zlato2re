@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "iteration": 1281,
+  "cycle_id": "RE-C064",
+  "cycle_revision": 1,
+  "global_milestone": "G1",
+  "title": "Launched foreground-free Kotar terminal consumer",
+  "status": "PARTIAL",
+  "intended_outcome": "Add a documented line-oriented terminal consumer over the shared calculated Kotar progression and verify its actual process interface.",
+  "actual_result": "Added replay/kotar_terminal.py as python -m replay.kotar_terminal. The actual process uses configured packaged text and generated current reply IDs, the same calculated owner, and the shared close/registration transition; it imports no Tk, launches no native game, and writes no save. The standard route selected 3551,31AD,31B4,31B7,31C9,3583; owner item1019/1 and Journal key482 dated 11.05.1124 survived inspection and one 321A retained repeat. A separate process selected compiled branch 3AAD before 3583 and reached the supported owner/Journal result. Invalid row, unknown command and EOF returned without selecting a reply or changing state.",
+  "new_executable_behavior": true,
+  "implementation": [
+    "replay/kotar_terminal.py"
+  ],
+  "documentation": [
+    "replay/README.md: documents python -m replay.kotar_terminal, command surface, calculated-only scope, and the actual-process acceptance result."
+  ],
+  "test_harness": [
+    "runs/iteration1281-c064-kotar-terminal/acceptance.py launches four real Python subprocesses with actual piped stdin/stdout and -X importtime; retains complete stdout/stderr, inputs, exit codes, before/after source pins, and code hashes in attempt3/acceptance.json.",
+    "Attempt1 failed at evidence-pin setup before launching a product process. Attempt2 transcripts showed the row-number input selected early 3AAD instead of the standard 31AD route and were not accepted. Attempt3 uses exact selected-reply sequence assertions for both paths."
+  ],
+  "tests": [
+    "Actual subprocess acceptance: standard generated reply sequence, owner item1019/1, dated Journal key482, retained 321A repeat, separate 3AAD branch, invalid row/unknown command, EOF, and clean exit codes.",
+    "tests/run_all.py: 576 tests pass"
+  ],
+  "verification": [
+    "Attempt3 returned code 0 for all four actual product processes; importtime traces contained no tkinter import; configured PAK archives/members and consumed evidence/screenshot hashes matched before and after all processes.",
+    "tests/run_all.py: 576 tests pass",
+    "Source/evidence input pins and relevant code hashes are embedded below and in runs/iteration1281-c064-kotar-terminal/attempt3/acceptance.json."
+  ],
+  "smoke": {
+    "script": "runs/iteration1281-c064-kotar-terminal/acceptance.py",
+    "transcript": "runs/iteration1281-c064-kotar-terminal/attempt3/acceptance.json",
+    "attempt": 3,
+    "scope": "Actual foreground-free Python process with stdin/stdout; no Tk or native game launch.",
+    "process_exit_codes": {
+      "standard_then_repeat": 0,
+      "source_distinct_early_farewell": 0,
+      "invalid_choice": 0,
+      "eof": 0
+    },
+    "tk_imported": false,
+    "native_game_process_started": false,
+    "source_unchanged": true
+  },
+  "acceptance": "C064 acceptance remains unmet only on the in-plan recovery gates: connection-only progression-edge disconnect/exact restore/retry showing withheld effects, and a separate guarded required-source refusal/exact same-path restore/fresh-process retry. The documented terminal consumer, standard and source-distinct branches, owner/Journal/repeat, invalid/EOF, and baseline consumed-input pins are exercised.",
+  "source_sha256": {
+    "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+    "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0"
+  },
+  "input_sha256": {
+    "pak_members": {
+      "levels:levels\\lvl\\l1_3.lvl": "21197ef0a4c90153e24af75c97e31bea0bd814532ce59485d894bd2f37f01417",
+      "scripts:scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs": "41537755168509997edd337e55e6b5dbb8c55559f1cf88e883e6c4d5711ce2d0",
+      "scripts:scripts\\inventory\\hero_items.inv": "049a33352aa565aea1da593fc8f7d25258ec482a0ccbc144fb2ebe74504d3d8e",
+      "sdb:sdb\\dialogs\\dialogsphrases.sdb": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5",
+      "sdb:sdb\\diary\\single_quest_tech.sdb": "4620a2f8fdf3fe64b61bcd321c3c2a545a58ba1b4bc362e6b7369b8e997c025a",
+      "sdb:sdb\\diary\\single_quest_lit.sdb": "b3d992d61ac6526595ae065ff670b2227490ed179561d76b08aec21702ea9f16",
+      "sdb:sdb\\items\\tech_names.sdb": "bacfc79409dfea4fad1ab85d21235c2e4d7f37c4525b69c87f7838634f391796",
+      "items:items\\data\\812.itm": "d831bb249685653622299c29e2a99acdc6db3453e70fbc5716c2a645dbd1e091",
+      "items:items\\data\\1019.itm": "5b36d7723207ffc12f0d5604a59263a74575e69f09e606024a4a60372f7efc43"
+    },
+    "evidence_files": {
+      "evidence/scenarios/startup-kotar.json": "e146ed0fe518157ee4b045f9bb3e8911c3a76a7ad488b0f7c4b6982a41daa55c",
+      "evidence/scenarios/kotar-stage2-selection.json": "41babc4ac907aef94141d9c4ec0f0d9f115c40a438d7052c8a48a98780c2bf30",
+      "evidence/scenarios/kotar-farewell-0x3b2f.json": "514bedacd85e33375d7edf8cec0f768caea211443d5411da28fc65a562742dfa",
+      "evidence/scenarios/kotar-dialogue-clear.json": "af6d7397cd2e97e8e6da6903d54c602a4eb9f3861f6aaffb8a889f0a65578276",
+      "evidence/client-dialogue-cs-20261004.json": "6a4ebb4038be6c4240e96c6df1d2779d523241eea09e7b4785801c39a39e97b2"
+    },
+    "evidence_screenshots": {
+      "runs/kotar-type12-phrase52-iter546-retry1/screenshots/step-027-kotar-stage3-reply-31b7-before.png": "b3e60397af994d66c48080fe98a43d3b7dc6908b09b670998d2bc502563eeaec",
+      "runs/kotar-type12-phrase52-iter546-retry1/screenshots/step-028-kotar-stage4-after-31b7.png": "069499d2021062ba8dc7f312af0fe36263fba12d10a459e210e8efa3db75a971",
+      "runs/kotar-type12-phrase2a75-iter547-retry1/screenshots/step-036-kotar-stage4-scroll-08-after.png": "2f78e9f3e6bbe408f22c13455213ab86bed0ea3221fde0eff440ae174b9118ab",
+      "runs/kotar-type12-phrase2a75-iter547-retry1/screenshots/step-038-kotar-stage5-after-31c9.png": "0345b9c1fbfb338bd29cf4744161dc4eb17a94934ccc1fe6c8092335f6a8cd2f",
+      "runs/kotar-type12-phrase31ca-iter548/screenshots/step-037-kotar-stage5-after-31c9.png": "7eba2ecaeb451f08477ae0ae8dff7202e6d725a2990f2aad458336e3e602b2da",
+      "runs/kotar-type12-phrase31ca-iter548/screenshots/step-039-kotar-stage6-after-3583.png": "210f805cef4d45975c2240d8a32dda5d7a892ccf9a169cf5a4fbeb2c27653670",
+      "runs/kotar-probe-lifetime-preflight-iter545/screenshots/step-026-kotar-stage3-after-31b4.png": "21a60316798c859b72d69ea12574bca2e5b517d08645b68d7d3b92d01bd48e3b"
+    }
+  },
+  "code_sha256": {
+    "replay/kotar_terminal.py": "fef782d24947ed59e3efcfb7debc088fc156bf5783379eb4f5fca97e36af2ea9",
+    "replay/input_play.py": "eaacece2eb11e36400521893fd7fee4e7632218f812bd3f02bf7f565367e20c3",
+    "replay/kotar_session.py": "c71e68aa55a2d94e3dbb07e3b4e8bb9453d9279b935b7740500bd7d384f7ca40",
+    "replay/dialogue_delivery.py": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795",
+    "replay/game_clock.py": "250fe3787d9b5f206bdaa4b7c3c5d967871bea92baad804f0df01533295f806b",
+    "replay/inventory.py": "117c766eee01f3b0618fe9ba79565397888616474fc445bd187711563b9e32fb",
+    "replay/quest_registration.py": "e8b6be54283e8f75970463fcf8ccc00f6605deeaf97b729b3358cbe1479c8e75",
+    "replay/pak_reader.py": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+    "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+    "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+    "replay/cs_dialogue.py": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+    "runs/iteration1281-c064-kotar-terminal/acceptance.py": "73645ba602e60fa9b9f891bc25fb434c2cb4acdfb5099c8265b91302d5e0f96f"
+  },
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1281
+  }
+}

@@ -1180,9 +1180,28 @@ prepares delivery close, clock update, deferred registrations, owner and script
 state before the Tk caller commits presentation clearing. The second consumes
 the counted registration batch into the same session diary. `input_play.py`
 uses both, so another consumer can reuse these transitions rather than duplicate
-them. Evidence exercises the helpers against packaged L1_3 resources; it does
-not expose a terminal process or interactive consumer, and makes no native
-parity claim.
+them. The terminal consumer runs from the repository root as:
+
+```text
+python -m replay.kotar_terminal
+```
+
+It reads the configured `levels.pak`, `scripts.pak`, `sdb.pak`, and `items.pak`
+and offers current calculated selectable row numbers plus `inspect`, `journal`,
+`repeat`, `help`, and `quit`. It uses the same close/drain transition; `repeat`
+is available once after initial close. EOF and quit write no save. It does not
+import Tk or launch the native game.
+
+Iteration1281 exercised the actual process over stdin/stdout. The standard
+route selected generated keys `0x3551, 0x31AD, 0x31B4, 0x31B7, 0x31C9,
+0x3583`; it retained owner item reference1019/amount1 and Journal key482 dated
+`11.05.1124`, then ran one retained `0x321A` repeat without duplicate diary
+rows. A separate compiled branch selected `0x3AAD` before `0x3583` and reached
+the same supported owner/Journal state. Invalid row and EOF returned cleanly
+without choosing a reply. This remains PORT_ONLY calculated behavior, not native
+dialogue or side-effect parity. Transcripts, exact archive/member pins,
+evidence/screenshot pins, and exit checks:
+`runs/iteration1281-c064-kotar-terminal/attempt3/acceptance.json`.
 
 Registered `D_CloseDialog` (`0x01000005`, `1403FC60`) sets context `+0x5528`
 only after its argument gate and with a non-null active script. The selected-reply
