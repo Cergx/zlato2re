@@ -1,0 +1,267 @@
+Admission: configured RL_5 save, packaged Zemfira D143 and party input; movement is selected HERO projection ID 1, not the Zemfira/speaker.
+PORT_ONLY calculated session; no Tk, audio, game process or native save writes.
+Commands: a current offered row, inspect, talk <viewport-x> <viewport-y>, dismiss, walk <viewport-x> <viewport-y>, pan <dx> <dy>, follow on|off, save, help, quit.
+walk uses unscaled viewport pixels and requires a closed dialogue; it synchronously advances the captured mover.
+pan uses signed unscaled viewport/world-pixel deltas. follow is opt-in, uses the unobscured min(630, viewport height) band, and manual pan disables it. Camera commands require a closed dialogue.
+talk uses unscaled current-camera coordinates, requires a closed, settled supported boundary, and hits only the current PORT_ONLY marker; dismiss is explicitly PORT_ONLY.
+Use save explicitly at a supported settled close; quit/EOF never save.
+Checkpoint path: C:\re\zlato2re\runs\port-checkpoints\zemfira-rl5-v1.json (PORT_ONLY; not a native save).
+Audio is disabled.
+PORT_ONLY / CALCULATED Zemfira D143; audio disabled.
+Speaker label: Земфира (authored level label; native speaker attribution is not claimed).
+Phrase 0x376: О чем ты хотел поговорить?
+1) Ни о чем. Пойдем дальше. [reply 0x37C] [not offered: outside the bounded supported route]
+2) Я хотел, что бы ты подождала меня здесь. [reply 0x19F5] [calculated PORT_ONLY choice]
+3) Я хотел бы поговорить о твоей манере боя. [reply 0x1127] [calculated PORT_ONLY choice]
+Name source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.
+Enter a current offered row, or inspect/talk/dismiss after close; walk/pan/follow require a closed dialogue; help/quit.
+choice> Applied generated reply 0x1127 (PORT_ONLY calculated).
+PORT_ONLY / CALCULATED Zemfira D143; audio disabled.
+Speaker label: Земфира (authored level label; native speaker attribution is not claimed).
+Phrase 0x112A: Конечно. Что ты хотел?
+1) Я хотел, чтобы ты атаковала любых врагов, каких только захочешь. [reply 0x115B] [calculated PORT_ONLY choice]
+2) Я хочу, чтобы ты избегала драк. [reply 0x116E] [not offered: outside the bounded supported route]
+3) Ничего, я передумал. [reply 0x1196] [not offered: outside the bounded supported route]
+Name source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.
+Enter a current offered row, or inspect/talk/dismiss after close; walk/pan/follow require a closed dialogue; help/quit.
+choice> Applied generated reply 0x115B (PORT_ONLY calculated).
+PORT_ONLY / CALCULATED Zemfira D143; audio disabled.
+Speaker label: Земфира (authored level label; native speaker attribution is not claimed).
+Phrase 0x260D: Хорошо, я так и сделаю.
+1) *уйти* [reply 0x238] [calculated PORT_ONLY choice]
+Name source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.
+Enter a current offered row, or inspect/talk/dismiss after close; walk/pan/follow require a closed dialogue; help/quit.
+choice> Applied generated reply 0x238 (PORT_ONLY calculated).
+Session settled: reply 0x238 closed the calculated page; native close parity is not claimed.
+session> PORT_ONLY / CALCULATED Zemfira D143; audio disabled.
+Speaker label: Земфира (authored level label; native speaker attribution is not claimed).
+Phrase 0x376: О чем ты хотел поговорить?
+1) Ни о чем. Пойдем дальше. [reply 0x37C] [not offered: outside the bounded supported route]
+2) Я хотел, что бы ты подождала меня здесь. [reply 0x19F5] [calculated PORT_ONLY choice]
+3) Я хотел бы поговорить о твоей манере боя. [reply 0x1127] [calculated PORT_ONLY choice]
+Name source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.
+Enter a current offered row, or inspect/talk/dismiss after close; walk/pan/follow require a closed dialogue; help/quit.
+choice> Inspection: current calculated session; read-only.
+Persisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.
+Session overrides: {}.
+Session L23_zevfira_povtor=<not overridden>; HeroHasParty=<not overridden>.
+Admitted party roster: L2_1.P143_Zemfira (companion count 1).
+Stored policy/readback: {"active_in_roster": true, "person": "L2_1.P143_Zemfira", "policy_code": 1, "policy_name": "CMD_ALLY_ALL_TARGET", "readback": {"decision": null, "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model", "decision_supported": false, "person": "L2_1.P143_Zemfira", "policy_code": 1, "policy_name": "CMD_ALLY_ALL_TARGET", "readback": "POLICY_SET", "state_flag": null}, "state_flag": null, "status": "stored"}.
+Movement (read-only): {"camera": [176, 294], "camera_follow_enabled": false, "cell_pending": false, "controlled_entity_id": 1, "current_cell": [73, 81], "destination": null, "driver_clock_ms": 0, "float_world": [882.0, 733.0], "heading": 1, "intermediate_target": null, "moving": false, "next_cell": [73, 81], "next_world": [882.0, 733.0], "route": [], "route_index": 0, "route_retry": 0, "snapshot_id": "movement759-distinct-detour-command", "stop_world": [882, 733], "tick_clock": null, "tick_ms": 71, "turn_sign": 0, "turn_target": null, "turning": false, "velocity": [0.0, 0.0], "world_position": [882, 733]}.
+Target marker (PORT_ONLY; derived from current camera): {"cell": [64, 88], "display_name": "Земфира", "entity_id": 2, "hit_radius": 12, "label": "Земфира (PORT_ONLY target marker)", "policy": "PORT_ONLY marker at the retained native capture position; the live actor pose is not tracked and no native hit geometry, distance or sprite is claimed.", "resource": "L0.P1044_Zemfira", "screen_point": [598, 502], "source": "evidence/product-iteration-807.json#existing_native_capture.observations.entity_id_2", "world_position": [774, 796]}.
+Movement diagnostic (not gameplay state): none.
+Delivery: active=True generation=1; presentation closed=False cached_id=1 mirror_id=1.
+Current page keys: (886, 892, 6645, 4391); calculated selectable keys: (892, 6645, 4391); offered keys: (6645, 4391).
+Current page payload: {"keys": [886, 892, 6645, 4391], "offered_keys": [6645, 4391], "presented_lines": ["О чем ты хотел поговорить?", "Ни о чем. Пойдем дальше.", "Я хотел, что бы ты подождала меня здесь.", "Я хотел бы поговорить о твоей манере боя."], "source_lines": ["О чем ты хотел поговорить?", "Ни о чем. Пойдем дальше.", "Я хотел, что бы ты подождала меня здесь.", "Я хотел бы поговорить о твоей манере боя."]}
+choice> Applied generated reply 0x1127 (PORT_ONLY calculated).
+PORT_ONLY / CALCULATED Zemfira D143; audio disabled.
+Speaker label: Земфира (authored level label; native speaker attribution is not claimed).
+Phrase 0x112A: Конечно. Что ты хотел?
+1) Я хотел, чтобы ты атаковала любых врагов, каких только захочешь. [reply 0x115B] [calculated PORT_ONLY choice]
+2) Я хочу, чтобы ты избегала драк. [reply 0x116E] [not offered: outside the bounded supported route]
+3) Ничего, я передумал. [reply 0x1196] [not offered: outside the bounded supported route]
+Name source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.
+Enter a current offered row, or inspect/talk/dismiss after close; walk/pan/follow require a closed dialogue; help/quit.
+choice> Inspection: current calculated session; read-only.
+Persisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.
+Session overrides: {}.
+Session L23_zevfira_povtor=<not overridden>; HeroHasParty=<not overridden>.
+Admitted party roster: L2_1.P143_Zemfira (companion count 1).
+Stored policy/readback: {"active_in_roster": true, "person": "L2_1.P143_Zemfira", "policy_code": 1, "policy_name": "CMD_ALLY_ALL_TARGET", "readback": {"decision": null, "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model", "decision_supported": false, "person": "L2_1.P143_Zemfira", "policy_code": 1, "policy_name": "CMD_ALLY_ALL_TARGET", "readback": "POLICY_SET", "state_flag": null}, "state_flag": null, "status": "stored"}.
+Movement (read-only): {"camera": [176, 294], "camera_follow_enabled": false, "cell_pending": false, "controlled_entity_id": 1, "current_cell": [73, 81], "destination": null, "driver_clock_ms": 0, "float_world": [882.0, 733.0], "heading": 1, "intermediate_target": null, "moving": false, "next_cell": [73, 81], "next_world": [882.0, 733.0], "route": [], "route_index": 0, "route_retry": 0, "snapshot_id": "movement759-distinct-detour-command", "stop_world": [882, 733], "tick_clock": null, "tick_ms": 71, "turn_sign": 0, "turn_target": null, "turning": false, "velocity": [0.0, 0.0], "world_position": [882, 733]}.
+Target marker (PORT_ONLY; derived from current camera): {"cell": [64, 88], "display_name": "Земфира", "entity_id": 2, "hit_radius": 12, "label": "Земфира (PORT_ONLY target marker)", "policy": "PORT_ONLY marker at the retained native capture position; the live actor pose is not tracked and no native hit geometry, distance or sprite is claimed.", "resource": "L0.P1044_Zemfira", "screen_point": [598, 502], "source": "evidence/product-iteration-807.json#existing_native_capture.observations.entity_id_2", "world_position": [774, 796]}.
+Movement diagnostic (not gameplay state): none.
+Delivery: active=True generation=2; presentation closed=False cached_id=2 mirror_id=2.
+Current page keys: (4394, 4443, 4462, 4502); calculated selectable keys: (4443, 4462, 4502); offered keys: (4443,).
+Current page payload: {"keys": [4394, 4443, 4462, 4502], "offered_keys": [4443], "presented_lines": ["Конечно. Что ты хотел?", "Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.", "Я хочу, чтобы ты избегала драк.", "Ничего, я передумал."], "source_lines": ["Конечно. Что ты хотел?", "Я хотел, чтобы ты атаковала любых врагов, каких только захочешь.", "Я хочу, чтобы ты избегала драк.", "Ничего, я передумал."]}
+choice> Applied generated reply 0x115B (PORT_ONLY calculated).
+PORT_ONLY / CALCULATED Zemfira D143; audio disabled.
+Speaker label: Земфира (authored level label; native speaker attribution is not claimed).
+Phrase 0x260D: Хорошо, я так и сделаю.
+1) *уйти* [reply 0x238] [calculated PORT_ONLY choice]
+Name source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.
+Enter a current offered row, or inspect/talk/dismiss after close; walk/pan/follow require a closed dialogue; help/quit.
+choice> Inspection: current calculated session; read-only.
+Persisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.
+Session overrides: {}.
+Session L23_zevfira_povtor=<not overridden>; HeroHasParty=<not overridden>.
+Admitted party roster: L2_1.P143_Zemfira (companion count 1).
+Stored policy/readback: {"active_in_roster": true, "person": "L2_1.P143_Zemfira", "policy_code": 1, "policy_name": "CMD_ALLY_ALL_TARGET", "readback": {"decision": null, "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model", "decision_supported": false, "person": "L2_1.P143_Zemfira", "policy_code": 1, "policy_name": "CMD_ALLY_ALL_TARGET", "readback": "POLICY_SET", "state_flag": null}, "state_flag": null, "status": "stored"}.
+Movement (read-only): {"camera": [176, 294], "camera_follow_enabled": false, "cell_pending": false, "controlled_entity_id": 1, "current_cell": [73, 81], "destination": null, "driver_clock_ms": 0, "float_world": [882.0, 733.0], "heading": 1, "intermediate_target": null, "moving": false, "next_cell": [73, 81], "next_world": [882.0, 733.0], "route": [], "route_index": 0, "route_retry": 0, "snapshot_id": "movement759-distinct-detour-command", "stop_world": [882, 733], "tick_clock": null, "tick_ms": 71, "turn_sign": 0, "turn_target": null, "turning": false, "velocity": [0.0, 0.0], "world_position": [882, 733]}.
+Target marker (PORT_ONLY; derived from current camera): {"cell": [64, 88], "display_name": "Земфира", "entity_id": 2, "hit_radius": 12, "label": "Земфира (PORT_ONLY target marker)", "policy": "PORT_ONLY marker at the retained native capture position; the live actor pose is not tracked and no native hit geometry, distance or sprite is claimed.", "resource": "L0.P1044_Zemfira", "screen_point": [598, 502], "source": "evidence/product-iteration-807.json#existing_native_capture.observations.entity_id_2", "world_position": [774, 796]}.
+Movement diagnostic (not gameplay state): none.
+Delivery: active=True generation=3; presentation closed=False cached_id=3 mirror_id=3.
+Current page keys: (9741, 568); calculated selectable keys: (568,); offered keys: (568,).
+Current page payload: {"keys": [9741, 568], "offered_keys": [568], "presented_lines": ["Хорошо, я так и сделаю.", "*уйти*"], "source_lines": ["Хорошо, я так и сделаю.", "*уйти*"]}
+choice> Applied generated reply 0x238 (PORT_ONLY calculated).
+Session settled: reply 0x238 closed the calculated page; native close parity is not claimed.
+session> Inspection: current calculated session; read-only.
+Persisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.
+Session overrides: {}.
+Session L23_zevfira_povtor=<not overridden>; HeroHasParty=<not overridden>.
+Admitted party roster: L2_1.P143_Zemfira (companion count 1).
+Stored policy/readback: {"active_in_roster": true, "person": "L2_1.P143_Zemfira", "policy_code": 1, "policy_name": "CMD_ALLY_ALL_TARGET", "readback": {"decision": null, "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model", "decision_supported": false, "person": "L2_1.P143_Zemfira", "policy_code": 1, "policy_name": "CMD_ALLY_ALL_TARGET", "readback": "POLICY_SET", "state_flag": null}, "state_flag": null, "status": "stored"}.
+Movement (read-only): {"camera": [176, 294], "camera_follow_enabled": false, "cell_pending": false, "controlled_entity_id": 1, "current_cell": [73, 81], "destination": null, "driver_clock_ms": 0, "float_world": [882.0, 733.0], "heading": 1, "intermediate_target": null, "moving": false, "next_cell": [73, 81], "next_world": [882.0, 733.0], "route": [], "route_index": 0, "route_retry": 0, "snapshot_id": "movement759-distinct-detour-command", "stop_world": [882, 733], "tick_clock": null, "tick_ms": 71, "turn_sign": 0, "turn_target": null, "turning": false, "velocity": [0.0, 0.0], "world_position": [882, 733]}.
+Target marker (PORT_ONLY; derived from current camera): {"cell": [64, 88], "display_name": "Земфира", "entity_id": 2, "hit_radius": 12, "label": "Земфира (PORT_ONLY target marker)", "policy": "PORT_ONLY marker at the retained native capture position; the live actor pose is not tracked and no native hit geometry, distance or sprite is claimed.", "resource": "L0.P1044_Zemfira", "screen_point": [598, 502], "source": "evidence/product-iteration-807.json#existing_native_capture.observations.entity_id_2", "world_position": [774, 796]}.
+Movement diagnostic (not gameplay state): none.
+Delivery: active=False generation=4; presentation closed=True cached_id=4 mirror_id=4.
+Current page: none; offered keys: none.
+Current page payload: null
+session> Walk intermediate state (PORT_ONLY): {"camera": [176, 294], "camera_follow_enabled": false, "cell_pending": true, "controlled_entity_id": 1, "current_cell": [73, 81], "destination": [57, 69], "driver_clock_ms": 128, "float_world": [876.4785766601562, 731.3435668945312], "heading": 13, "intermediate_target": [63, 77], "moving": true, "next_cell": [72, 81], "next_world": [870.9571533203125, 729.6871337890625], "route": [[63, 77], [57, 69], [57, 69]], "route_index": 1, "route_retry": 0, "snapshot_id": "movement759-distinct-detour-command", "stop_world": [760, 696], "tick_clock": 121, "tick_ms": 53, "turn_sign": 1, "turn_target": 13, "turning": false, "velocity": [-5.521414756774902, -1.656424641609192], "world_position": [876, 731]}
+Walk settled arrival (PORT_ONLY): {"camera": [176, 294], "camera_follow_enabled": false, "cell_pending": false, "controlled_entity_id": 1, "current_cell": [57, 69], "destination": [57, 69], "driver_clock_ms": 2256, "float_world": [692.15087890625, 627.2039794921875], "heading": 1, "intermediate_target": [57, 69], "moving": false, "next_cell": [57, 69], "next_world": [692.15087890625, 627.2039794921875], "route": [[63, 77], [57, 69], [57, 69]], "route_index": 2, "route_retry": 0, "snapshot_id": "movement759-distinct-detour-command", "stop_world": [692, 627], "tick_clock": 2241, "tick_ms": 71, "turn_sign": 1, "turn_target": 13, "turning": false, "velocity": [0.0, 0.0], "world_position": [692, 627]}
+session> Inspection: current calculated session; read-only.
+Persisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.
+Session overrides: {}.
+Session L23_zevfira_povtor=<not overridden>; HeroHasParty=<not overridden>.
+Admitted party roster: L2_1.P143_Zemfira (companion count 1).
+Stored policy/readback: {"active_in_roster": true, "person": "L2_1.P143_Zemfira", "policy_code": 1, "policy_name": "CMD_ALLY_ALL_TARGET", "readback": {"decision": null, "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model", "decision_supported": false, "person": "L2_1.P143_Zemfira", "policy_code": 1, "policy_name": "CMD_ALLY_ALL_TARGET", "readback": "POLICY_SET", "state_flag": null}, "state_flag": null, "status": "stored"}.
+Movement (read-only): {"camera": [176, 294], "camera_follow_enabled": false, "cell_pending": false, "controlled_entity_id": 1, "current_cell": [57, 69], "destination": [57, 69], "driver_clock_ms": 2256, "float_world": [692.15087890625, 627.2039794921875], "heading": 1, "intermediate_target": [57, 69], "moving": false, "next_cell": [57, 69], "next_world": [692.15087890625, 627.2039794921875], "route": [[63, 77], [57, 69], [57, 69]], "route_index": 2, "route_retry": 0, "snapshot_id": "movement759-distinct-detour-command", "stop_world": [692, 627], "tick_clock": 2241, "tick_ms": 71, "turn_sign": 1, "turn_target": 13, "turning": false, "velocity": [0.0, 0.0], "world_position": [692, 627]}.
+Target marker (PORT_ONLY; derived from current camera): {"cell": [64, 88], "display_name": "Земфира", "entity_id": 2, "hit_radius": 12, "label": "Земфира (PORT_ONLY target marker)", "policy": "PORT_ONLY marker at the retained native capture position; the live actor pose is not tracked and no native hit geometry, distance or sprite is claimed.", "resource": "L0.P1044_Zemfira", "screen_point": [598, 502], "source": "evidence/product-iteration-807.json#existing_native_capture.observations.entity_id_2", "world_position": [774, 796]}.
+Movement diagnostic (not gameplay state): none.
+Delivery: active=False generation=4; presentation closed=True cached_id=4 mirror_id=4.
+Current page: none; offered keys: none.
+Current page payload: null
+session> Camera command complete (PORT_ONLY): camera=(156, 294); follow=off; state_changed=True.
+session> Inspection: current calculated session; read-only.
+Persisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.
+Session overrides: {}.
+Session L23_zevfira_povtor=<not overridden>; HeroHasParty=<not overridden>.
+Admitted party roster: L2_1.P143_Zemfira (companion count 1).
+Stored policy/readback: {"active_in_roster": true, "person": "L2_1.P143_Zemfira", "policy_code": 1, "policy_name": "CMD_ALLY_ALL_TARGET", "readback": {"decision": null, "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model", "decision_supported": false, "person": "L2_1.P143_Zemfira", "policy_code": 1, "policy_name": "CMD_ALLY_ALL_TARGET", "readback": "POLICY_SET", "state_flag": null}, "state_flag": null, "status": "stored"}.
+Movement (read-only): {"camera": [156, 294], "camera_follow_enabled": false, "cell_pending": false, "controlled_entity_id": 1, "current_cell": [57, 69], "destination": [57, 69], "driver_clock_ms": 2256, "float_world": [692.15087890625, 627.2039794921875], "heading": 1, "intermediate_target": [57, 69], "moving": false, "next_cell": [57, 69], "next_world": [692.15087890625, 627.2039794921875], "route": [[63, 77], [57, 69], [57, 69]], "route_index": 2, "route_retry": 0, "snapshot_id": "movement759-distinct-detour-command", "stop_world": [692, 627], "tick_clock": 2241, "tick_ms": 71, "turn_sign": 1, "turn_target": 13, "turning": false, "velocity": [0.0, 0.0], "world_position": [692, 627]}.
+Target marker (PORT_ONLY; derived from current camera): {"cell": [64, 88], "display_name": "Земфира", "entity_id": 2, "hit_radius": 12, "label": "Земфира (PORT_ONLY target marker)", "policy": "PORT_ONLY marker at the retained native capture position; the live actor pose is not tracked and no native hit geometry, distance or sprite is claimed.", "resource": "L0.P1044_Zemfira", "screen_point": [618, 502], "source": "evidence/product-iteration-807.json#existing_native_capture.observations.entity_id_2", "world_position": [774, 796]}.
+Movement diagnostic (not gameplay state): none.
+Delivery: active=False generation=4; presentation closed=True cached_id=4 mirror_id=4.
+Current page: none; offered keys: none.
+Current page payload: null
+session> Refused: point misses the current target marker; state unchanged.
+session> Inspection: current calculated session; read-only.
+Persisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.
+Session overrides: {}.
+Session L23_zevfira_povtor=<not overridden>; HeroHasParty=<not overridden>.
+Admitted party roster: L2_1.P143_Zemfira (companion count 1).
+Stored policy/readback: {"active_in_roster": true, "person": "L2_1.P143_Zemfira", "policy_code": 1, "policy_name": "CMD_ALLY_ALL_TARGET", "readback": {"decision": null, "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model", "decision_supported": false, "person": "L2_1.P143_Zemfira", "policy_code": 1, "policy_name": "CMD_ALLY_ALL_TARGET", "readback": "POLICY_SET", "state_flag": null}, "state_flag": null, "status": "stored"}.
+Movement (read-only): {"camera": [156, 294], "camera_follow_enabled": false, "cell_pending": false, "controlled_entity_id": 1, "current_cell": [57, 69], "destination": [57, 69], "driver_clock_ms": 2256, "float_world": [692.15087890625, 627.2039794921875], "heading": 1, "intermediate_target": [57, 69], "moving": false, "next_cell": [57, 69], "next_world": [692.15087890625, 627.2039794921875], "route": [[63, 77], [57, 69], [57, 69]], "route_index": 2, "route_retry": 0, "snapshot_id": "movement759-distinct-detour-command", "stop_world": [692, 627], "tick_clock": 2241, "tick_ms": 71, "turn_sign": 1, "turn_target": 13, "turning": false, "velocity": [0.0, 0.0], "world_position": [692, 627]}.
+Target marker (PORT_ONLY; derived from current camera): {"cell": [64, 88], "display_name": "Земфира", "entity_id": 2, "hit_radius": 12, "label": "Земфира (PORT_ONLY target marker)", "policy": "PORT_ONLY marker at the retained native capture position; the live actor pose is not tracked and no native hit geometry, distance or sprite is claimed.", "resource": "L0.P1044_Zemfira", "screen_point": [618, 502], "source": "evidence/product-iteration-807.json#existing_native_capture.observations.entity_id_2", "world_position": [774, 796]}.
+Movement diagnostic (not gameplay state): none.
+Delivery: active=False generation=4; presentation closed=True cached_id=4 mirror_id=4.
+Current page: none; offered keys: none.
+Current page payload: null
+session> PORT_ONLY / CALCULATED Zemfira D143; audio disabled.
+Speaker label: Земфира (authored level label; native speaker attribution is not claimed).
+Phrase 0x376: О чем ты хотел поговорить?
+1) Ни о чем. Пойдем дальше. [reply 0x37C] [not offered: outside the bounded supported route]
+2) Я хотел, что бы ты подождала меня здесь. [reply 0x19F5] [calculated PORT_ONLY choice]
+3) Я хотел бы поговорить о твоей манере боя. [reply 0x1127] [calculated PORT_ONLY choice]
+Name source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.
+Enter a current offered row, or inspect/talk/dismiss after close; walk/pan/follow require a closed dialogue; help/quit.
+choice> Inspection: current calculated session; read-only.
+Persisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.
+Session overrides: {}.
+Session L23_zevfira_povtor=<not overridden>; HeroHasParty=<not overridden>.
+Admitted party roster: L2_1.P143_Zemfira (companion count 1).
+Stored policy/readback: {"active_in_roster": true, "person": "L2_1.P143_Zemfira", "policy_code": 1, "policy_name": "CMD_ALLY_ALL_TARGET", "readback": {"decision": null, "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model", "decision_supported": false, "person": "L2_1.P143_Zemfira", "policy_code": 1, "policy_name": "CMD_ALLY_ALL_TARGET", "readback": "POLICY_SET", "state_flag": null}, "state_flag": null, "status": "stored"}.
+Movement (read-only): {"camera": [156, 294], "camera_follow_enabled": false, "cell_pending": false, "controlled_entity_id": 1, "current_cell": [57, 69], "destination": [57, 69], "driver_clock_ms": 2256, "float_world": [692.15087890625, 627.2039794921875], "heading": 1, "intermediate_target": [57, 69], "moving": false, "next_cell": [57, 69], "next_world": [692.15087890625, 627.2039794921875], "route": [[63, 77], [57, 69], [57, 69]], "route_index": 2, "route_retry": 0, "snapshot_id": "movement759-distinct-detour-command", "stop_world": [692, 627], "tick_clock": 2241, "tick_ms": 71, "turn_sign": 1, "turn_target": 13, "turning": false, "velocity": [0.0, 0.0], "world_position": [692, 627]}.
+Target marker (PORT_ONLY; derived from current camera): {"cell": [64, 88], "display_name": "Земфира", "entity_id": 2, "hit_radius": 12, "label": "Земфира (PORT_ONLY target marker)", "policy": "PORT_ONLY marker at the retained native capture position; the live actor pose is not tracked and no native hit geometry, distance or sprite is claimed.", "resource": "L0.P1044_Zemfira", "screen_point": [618, 502], "source": "evidence/product-iteration-807.json#existing_native_capture.observations.entity_id_2", "world_position": [774, 796]}.
+Movement diagnostic (not gameplay state): none.
+Delivery: active=True generation=1; presentation closed=False cached_id=1 mirror_id=1.
+Current page keys: (886, 892, 6645, 4391); calculated selectable keys: (892, 6645, 4391); offered keys: (6645, 4391).
+Current page payload: {"keys": [886, 892, 6645, 4391], "offered_keys": [6645, 4391], "presented_lines": ["О чем ты хотел поговорить?", "Ни о чем. Пойдем дальше.", "Я хотел, что бы ты подождала меня здесь.", "Я хотел бы поговорить о твоей манере боя."], "source_lines": ["О чем ты хотел поговорить?", "Ни о чем. Пойдем дальше.", "Я хотел, что бы ты подождала меня здесь.", "Я хотел бы поговорить о твоей манере боя."]}
+choice> Applied generated reply 0x19F5 (PORT_ONLY calculated).
+PORT_ONLY / CALCULATED Zemfira D143; audio disabled.
+Speaker label: Земфира (authored level label; native speaker attribution is not claimed).
+Phrase 0x383: Как скажешь, Cergx . Только возвращайся, ладно?
+1) Я не надолго. [reply 0x384] [calculated PORT_ONLY choice]
+Name source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.
+Enter a current offered row, or inspect/talk/dismiss after close; walk/pan/follow require a closed dialogue; help/quit.
+choice> Inspection: current calculated session; read-only.
+Persisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.
+Session overrides: {}.
+Session L23_zevfira_povtor=<not overridden>; HeroHasParty=<not overridden>.
+Admitted party roster: L2_1.P143_Zemfira (companion count 1).
+Stored policy/readback: {"active_in_roster": true, "person": "L2_1.P143_Zemfira", "policy_code": 1, "policy_name": "CMD_ALLY_ALL_TARGET", "readback": {"decision": null, "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model", "decision_supported": false, "person": "L2_1.P143_Zemfira", "policy_code": 1, "policy_name": "CMD_ALLY_ALL_TARGET", "readback": "POLICY_SET", "state_flag": null}, "state_flag": null, "status": "stored"}.
+Movement (read-only): {"camera": [156, 294], "camera_follow_enabled": false, "cell_pending": false, "controlled_entity_id": 1, "current_cell": [57, 69], "destination": [57, 69], "driver_clock_ms": 2256, "float_world": [692.15087890625, 627.2039794921875], "heading": 1, "intermediate_target": [57, 69], "moving": false, "next_cell": [57, 69], "next_world": [692.15087890625, 627.2039794921875], "route": [[63, 77], [57, 69], [57, 69]], "route_index": 2, "route_retry": 0, "snapshot_id": "movement759-distinct-detour-command", "stop_world": [692, 627], "tick_clock": 2241, "tick_ms": 71, "turn_sign": 1, "turn_target": 13, "turning": false, "velocity": [0.0, 0.0], "world_position": [692, 627]}.
+Target marker (PORT_ONLY; derived from current camera): {"cell": [64, 88], "display_name": "Земфира", "entity_id": 2, "hit_radius": 12, "label": "Земфира (PORT_ONLY target marker)", "policy": "PORT_ONLY marker at the retained native capture position; the live actor pose is not tracked and no native hit geometry, distance or sprite is claimed.", "resource": "L0.P1044_Zemfira", "screen_point": [618, 502], "source": "evidence/product-iteration-807.json#existing_native_capture.observations.entity_id_2", "world_position": [774, 796]}.
+Movement diagnostic (not gameplay state): none.
+Delivery: active=True generation=2; presentation closed=False cached_id=2 mirror_id=2.
+Current page keys: (899, 900); calculated selectable keys: (900,); offered keys: (900,).
+Current page payload: {"keys": [899, 900], "offered_keys": [900], "presented_lines": ["Как скажешь, Cergx . Только возвращайся, ладно?", "Я не надолго."], "source_lines": ["Как скажешь, %%HeroName . Только возвращайся, ладно?", "Я не надолго."]}
+choice> Applied generated reply 0x384 (PORT_ONLY calculated).
+Session settled: reply 0x384 closed the calculated page; native close parity is not claimed.
+session> Inspection: current calculated session; read-only.
+Persisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.
+Session overrides: {'L23_zevfira_povtor': 4.0}.
+Session L23_zevfira_povtor=4.0; HeroHasParty=<not overridden>.
+Admitted party roster: empty (companion count 0).
+Stored policy/readback: {"active_in_roster": false, "person": "L2_1.P143_Zemfira", "policy_code": 1, "policy_name": "CMD_ALLY_ALL_TARGET", "readback": {"decision": null, "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model", "decision_supported": false, "person": "L2_1.P143_Zemfira", "policy_code": 1, "policy_name": "CMD_ALLY_ALL_TARGET", "readback": "POLICY_SET", "state_flag": null}, "state_flag": null, "status": "stored"}.
+Movement (read-only): {"camera": [156, 294], "camera_follow_enabled": false, "cell_pending": false, "controlled_entity_id": 1, "current_cell": [57, 69], "destination": [57, 69], "driver_clock_ms": 2256, "float_world": [692.15087890625, 627.2039794921875], "heading": 1, "intermediate_target": [57, 69], "moving": false, "next_cell": [57, 69], "next_world": [692.15087890625, 627.2039794921875], "route": [[63, 77], [57, 69], [57, 69]], "route_index": 2, "route_retry": 0, "snapshot_id": "movement759-distinct-detour-command", "stop_world": [692, 627], "tick_clock": 2241, "tick_ms": 71, "turn_sign": 1, "turn_target": 13, "turning": false, "velocity": [0.0, 0.0], "world_position": [692, 627]}.
+Target marker (PORT_ONLY; derived from current camera): {"cell": [64, 88], "display_name": "Земфира", "entity_id": 2, "hit_radius": 12, "label": "Земфира (PORT_ONLY target marker)", "policy": "PORT_ONLY marker at the retained native capture position; the live actor pose is not tracked and no native hit geometry, distance or sprite is claimed.", "resource": "L0.P1044_Zemfira", "screen_point": [618, 502], "source": "evidence/product-iteration-807.json#existing_native_capture.observations.entity_id_2", "world_position": [774, 796]}.
+Movement diagnostic (not gameplay state): none.
+Delivery: active=False generation=3; presentation closed=True cached_id=3 mirror_id=3.
+Current page: none; offered keys: none.
+Current page payload: null
+session> PORT_ONLY / CALCULATED Zemfira D143; audio disabled.
+Speaker label: Земфира (authored level label; native speaker attribution is not claimed).
+Phrase 0x3AF2: Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.
+1) Конечно. Я буду рад видеть тебя рядом с собой. [reply 0x3AF0] [not offered: outside the bounded supported route]
+Name source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.
+Enter a current offered row, or inspect/talk/dismiss after close; walk/pan/follow require a closed dialogue; help/quit.
+choice> Inspection: current calculated session; read-only.
+Persisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.
+Session overrides: {'HeroHasParty': 2.0, 'L23_zevfira_povtor': 4.0}.
+Session L23_zevfira_povtor=4.0; HeroHasParty=2.0.
+Admitted party roster: L2_1.P143_Zemfira (companion count 1).
+Stored policy/readback: {"active_in_roster": true, "person": "L2_1.P143_Zemfira", "policy_code": 1, "policy_name": "CMD_ALLY_ALL_TARGET", "readback": {"decision": null, "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model", "decision_supported": false, "person": "L2_1.P143_Zemfira", "policy_code": 1, "policy_name": "CMD_ALLY_ALL_TARGET", "readback": "POLICY_SET", "state_flag": null}, "state_flag": null, "status": "stored"}.
+Movement (read-only): {"camera": [156, 294], "camera_follow_enabled": false, "cell_pending": false, "controlled_entity_id": 1, "current_cell": [57, 69], "destination": [57, 69], "driver_clock_ms": 2256, "float_world": [692.15087890625, 627.2039794921875], "heading": 1, "intermediate_target": [57, 69], "moving": false, "next_cell": [57, 69], "next_world": [692.15087890625, 627.2039794921875], "route": [[63, 77], [57, 69], [57, 69]], "route_index": 2, "route_retry": 0, "snapshot_id": "movement759-distinct-detour-command", "stop_world": [692, 627], "tick_clock": 2241, "tick_ms": 71, "turn_sign": 1, "turn_target": 13, "turning": false, "velocity": [0.0, 0.0], "world_position": [692, 627]}.
+Target marker (PORT_ONLY; derived from current camera): {"cell": [64, 88], "display_name": "Земфира", "entity_id": 2, "hit_radius": 12, "label": "Земфира (PORT_ONLY target marker)", "policy": "PORT_ONLY marker at the retained native capture position; the live actor pose is not tracked and no native hit geometry, distance or sprite is claimed.", "resource": "L0.P1044_Zemfira", "screen_point": [618, 502], "source": "evidence/product-iteration-807.json#existing_native_capture.observations.entity_id_2", "world_position": [774, 796]}.
+Movement diagnostic (not gameplay state): none.
+Delivery: active=True generation=1; presentation closed=False cached_id=1 mirror_id=1.
+Current page keys: (15090, 15088); calculated selectable keys: (15088,); offered keys: ().
+Current page payload: {"keys": [15090, 15088], "offered_keys": [], "presented_lines": ["Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.", "Конечно. Я буду рад видеть тебя рядом с собой."], "source_lines": ["Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.", "Конечно. Я буду рад видеть тебя рядом с собой."]}
+choice> Page dismissed by explicit PORT_ONLY policy; native close behavior is unknown.
+session> Inspection: current calculated session; read-only.
+Persisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.
+Session overrides: {'HeroHasParty': 2.0, 'L23_zevfira_povtor': 4.0}.
+Session L23_zevfira_povtor=4.0; HeroHasParty=2.0.
+Admitted party roster: L2_1.P143_Zemfira (companion count 1).
+Stored policy/readback: {"active_in_roster": true, "person": "L2_1.P143_Zemfira", "policy_code": 1, "policy_name": "CMD_ALLY_ALL_TARGET", "readback": {"decision": null, "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model", "decision_supported": false, "person": "L2_1.P143_Zemfira", "policy_code": 1, "policy_name": "CMD_ALLY_ALL_TARGET", "readback": "POLICY_SET", "state_flag": null}, "state_flag": null, "status": "stored"}.
+Movement (read-only): {"camera": [156, 294], "camera_follow_enabled": false, "cell_pending": false, "controlled_entity_id": 1, "current_cell": [57, 69], "destination": [57, 69], "driver_clock_ms": 2256, "float_world": [692.15087890625, 627.2039794921875], "heading": 1, "intermediate_target": [57, 69], "moving": false, "next_cell": [57, 69], "next_world": [692.15087890625, 627.2039794921875], "route": [[63, 77], [57, 69], [57, 69]], "route_index": 2, "route_retry": 0, "snapshot_id": "movement759-distinct-detour-command", "stop_world": [692, 627], "tick_clock": 2241, "tick_ms": 71, "turn_sign": 1, "turn_target": 13, "turning": false, "velocity": [0.0, 0.0], "world_position": [692, 627]}.
+Target marker (PORT_ONLY; derived from current camera): {"cell": [64, 88], "display_name": "Земфира", "entity_id": 2, "hit_radius": 12, "label": "Земфира (PORT_ONLY target marker)", "policy": "PORT_ONLY marker at the retained native capture position; the live actor pose is not tracked and no native hit geometry, distance or sprite is claimed.", "resource": "L0.P1044_Zemfira", "screen_point": [618, 502], "source": "evidence/product-iteration-807.json#existing_native_capture.observations.entity_id_2", "world_position": [774, 796]}.
+Movement diagnostic (not gameplay state): none.
+Delivery: active=False generation=2; presentation closed=True cached_id=2 mirror_id=2.
+Current page: none; offered keys: none.
+Current page payload: null
+session> Camera command complete (PORT_ONLY): camera=(176, 312); follow=on; state_changed=True.
+session> Walk intermediate state (PORT_ONLY): {"camera": [176, 316], "camera_follow_enabled": true, "cell_pending": true, "controlled_entity_id": 1, "current_cell": [57, 70], "destination": [59, 72], "driver_clock_ms": 2608, "float_world": [695.6942749023438, 631.2305908203125], "heading": 20, "intermediate_target": [59, 72], "moving": true, "next_cell": [58, 70], "next_world": [699.2376708984375, 635.2572021484375], "route": [[59, 72], [59, 72]], "route_index": 1, "route_retry": 0, "snapshot_id": "movement759-distinct-detour-command", "stop_world": [713, 651], "tick_clock": 2600, "tick_ms": 53, "turn_sign": -1, "turn_target": 20, "turning": false, "velocity": [3.5434038639068604, 4.026595115661621], "world_position": [695, 631]}
+Walk settled arrival (PORT_ONLY): {"camera": [176, 336], "camera_follow_enabled": true, "cell_pending": false, "controlled_entity_id": 1, "current_cell": [59, 72], "destination": [59, 72], "driver_clock_ms": 2928, "float_world": [713.4112548828125, 651.3636474609375], "heading": 5, "intermediate_target": [59, 72], "moving": false, "next_cell": [59, 72], "next_world": [713.4112548828125, 651.3636474609375], "route": [[59, 72], [59, 72]], "route_index": 1, "route_retry": 0, "snapshot_id": "movement759-distinct-detour-command", "stop_world": [713, 651], "tick_clock": 2918, "tick_ms": 71, "turn_sign": -1, "turn_target": 20, "turning": false, "velocity": [0.0, 0.0], "world_position": [713, 651]}
+session> Inspection: current calculated session; read-only.
+Persisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.
+Session overrides: {'HeroHasParty': 2.0, 'L23_zevfira_povtor': 4.0}.
+Session L23_zevfira_povtor=4.0; HeroHasParty=2.0.
+Admitted party roster: L2_1.P143_Zemfira (companion count 1).
+Stored policy/readback: {"active_in_roster": true, "person": "L2_1.P143_Zemfira", "policy_code": 1, "policy_name": "CMD_ALLY_ALL_TARGET", "readback": {"decision": null, "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model", "decision_supported": false, "person": "L2_1.P143_Zemfira", "policy_code": 1, "policy_name": "CMD_ALLY_ALL_TARGET", "readback": "POLICY_SET", "state_flag": null}, "state_flag": null, "status": "stored"}.
+Movement (read-only): {"camera": [176, 336], "camera_follow_enabled": true, "cell_pending": false, "controlled_entity_id": 1, "current_cell": [59, 72], "destination": [59, 72], "driver_clock_ms": 2928, "float_world": [713.4112548828125, 651.3636474609375], "heading": 5, "intermediate_target": [59, 72], "moving": false, "next_cell": [59, 72], "next_world": [713.4112548828125, 651.3636474609375], "route": [[59, 72], [59, 72]], "route_index": 1, "route_retry": 0, "snapshot_id": "movement759-distinct-detour-command", "stop_world": [713, 651], "tick_clock": 2918, "tick_ms": 71, "turn_sign": -1, "turn_target": 20, "turning": false, "velocity": [0.0, 0.0], "world_position": [713, 651]}.
+Target marker (PORT_ONLY; derived from current camera): {"cell": [64, 88], "display_name": "Земфира", "entity_id": 2, "hit_radius": 12, "label": "Земфира (PORT_ONLY target marker)", "policy": "PORT_ONLY marker at the retained native capture position; the live actor pose is not tracked and no native hit geometry, distance or sprite is claimed.", "resource": "L0.P1044_Zemfira", "screen_point": [598, 460], "source": "evidence/product-iteration-807.json#existing_native_capture.observations.entity_id_2", "world_position": [774, 796]}.
+Movement diagnostic (not gameplay state): none.
+Delivery: active=False generation=2; presentation closed=True cached_id=2 mirror_id=2.
+Current page: none; offered keys: none.
+Current page payload: null
+session> PORT_ONLY / CALCULATED Zemfira D143; audio disabled.
+Speaker label: Земфира (authored level label; native speaker attribution is not claimed).
+Phrase 0x3AF2: Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.
+1) Конечно. Я буду рад видеть тебя рядом с собой. [reply 0x3AF0] [not offered: outside the bounded supported route]
+Name source: evidence/rl5-hero-name-capture.json#admitted_capture; raw source lines are retained separately.
+Enter a current offered row, or inspect/talk/dismiss after close; walk/pan/follow require a closed dialogue; help/quit.
+choice> Inspection: current calculated session; read-only.
+Persisted RL_5 inputs: L23_zevfira_povtor=10.0, HeroHasParty=2.0.
+Session overrides: {'HeroHasParty': 2.0, 'L23_zevfira_povtor': 4.0}.
+Session L23_zevfira_povtor=4.0; HeroHasParty=2.0.
+Admitted party roster: L2_1.P143_Zemfira (companion count 1).
+Stored policy/readback: {"active_in_roster": true, "person": "L2_1.P143_Zemfira", "policy_code": 1, "policy_name": "CMD_ALLY_ALL_TARGET", "readback": {"decision": null, "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model", "decision_supported": false, "person": "L2_1.P143_Zemfira", "policy_code": 1, "policy_name": "CMD_ALLY_ALL_TARGET", "readback": "POLICY_SET", "state_flag": null}, "state_flag": null, "status": "stored"}.
+Movement (read-only): {"camera": [176, 336], "camera_follow_enabled": true, "cell_pending": false, "controlled_entity_id": 1, "current_cell": [59, 72], "destination": [59, 72], "driver_clock_ms": 2928, "float_world": [713.4112548828125, 651.3636474609375], "heading": 5, "intermediate_target": [59, 72], "moving": false, "next_cell": [59, 72], "next_world": [713.4112548828125, 651.3636474609375], "route": [[59, 72], [59, 72]], "route_index": 1, "route_retry": 0, "snapshot_id": "movement759-distinct-detour-command", "stop_world": [713, 651], "tick_clock": 2918, "tick_ms": 71, "turn_sign": -1, "turn_target": 20, "turning": false, "velocity": [0.0, 0.0], "world_position": [713, 651]}.
+Target marker (PORT_ONLY; derived from current camera): {"cell": [64, 88], "display_name": "Земфира", "entity_id": 2, "hit_radius": 12, "label": "Земфира (PORT_ONLY target marker)", "policy": "PORT_ONLY marker at the retained native capture position; the live actor pose is not tracked and no native hit geometry, distance or sprite is claimed.", "resource": "L0.P1044_Zemfira", "screen_point": [598, 460], "source": "evidence/product-iteration-807.json#existing_native_capture.observations.entity_id_2", "world_position": [774, 796]}.
+Movement diagnostic (not gameplay state): none.
+Delivery: active=True generation=1; presentation closed=False cached_id=1 mirror_id=1.
+Current page keys: (15090, 15088); calculated selectable keys: (15088,); offered keys: ().
+Current page payload: {"keys": [15090, 15088], "offered_keys": [], "presented_lines": ["Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.", "Конечно. Я буду рад видеть тебя рядом с собой."], "source_lines": ["Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.", "Конечно. Я буду рад видеть тебя рядом с собой."]}
+choice> Session closed; no implicit checkpoint save performed.

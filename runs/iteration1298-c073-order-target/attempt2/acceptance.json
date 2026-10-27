@@ -1,0 +1,360 @@
+{
+  "iteration": 1298,
+  "cycle_id": "RE-C073",
+  "attempt": 2,
+  "status": "FAIL",
+  "root": "C:\\re\\zlato2re",
+  "cwd_independent": true,
+  "argv": [
+    "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+    "-B",
+    "-m",
+    "replay.zemfira_terminal"
+  ],
+  "process_id": 4404,
+  "exit_code": 0,
+  "stdin_sha256": "e919c0cf766d643d5a987e2d140e80752596a718aeeeb81068a5eb4aae527acf",
+  "stdout_sha256": "b816cec669e13d9c412def6df07ecb75470cbf129153fb91f385b59497dfc8e0",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "input_lines": [
+    "3",
+    "1",
+    "1",
+    "talk 598 502",
+    "inspect",
+    "3",
+    "inspect",
+    "1",
+    "inspect",
+    "1",
+    "inspect",
+    "walk 514 331",
+    "inspect",
+    "pan -20 0",
+    "inspect",
+    "talk 598 502",
+    "inspect",
+    "talk 618 502",
+    "inspect",
+    "2",
+    "inspect",
+    "1",
+    "inspect",
+    "talk 618 502",
+    "inspect",
+    "dismiss",
+    "inspect",
+    "follow on",
+    "walk 538 340",
+    "inspect",
+    "talk 598 460",
+    "inspect",
+    "quit"
+  ],
+  "route_points": {
+    "first_talk": "talk 598 502",
+    "stale_talk": "talk 598 502",
+    "current_talk": "talk 618 502",
+    "second_talk": "talk 618 502",
+    "final_talk": "talk 598 460",
+    "stale_point": [
+      598,
+      502
+    ],
+    "current_point": [
+      618,
+      502
+    ],
+    "final_point": [
+      598,
+      460
+    ]
+  },
+  "checks": {
+    "exit_zero": true,
+    "stderr_empty": true,
+    "reply_sequence": false,
+    "source_page_keys": true,
+    "settled_cells": true,
+    "cameras": true,
+    "follow_mode": true,
+    "current_marker_points": true,
+    "roster_no_duplicate_addback": true,
+    "order_retained_without_fabricated_flag": true,
+    "two_walks_have_intermediate_and_settled_records": true,
+    "stale_point_refused_unchanged": true,
+    "repeat_override_and_party_flag": true,
+    "all_records_present": true
+  },
+  "source_reply_keys": [
+    4391,
+    4443,
+    568,
+    4391,
+    4443,
+    568,
+    6645,
+    900
+  ],
+  "source_page_keys": [
+    [
+      886,
+      892,
+      6645,
+      4391
+    ],
+    [
+      4394,
+      4443,
+      4462,
+      4502
+    ],
+    [
+      9741,
+      568
+    ],
+    null,
+    null,
+    null,
+    null,
+    [
+      886,
+      892,
+      6645,
+      4391
+    ],
+    [
+      899,
+      900
+    ],
+    null,
+    [
+      15090,
+      15088
+    ],
+    null,
+    null,
+    [
+      15090,
+      15088
+    ]
+  ],
+  "movement_cells": [
+    [
+      73,
+      81
+    ],
+    [
+      73,
+      81
+    ],
+    [
+      73,
+      81
+    ],
+    [
+      73,
+      81
+    ],
+    [
+      57,
+      69
+    ],
+    [
+      57,
+      69
+    ],
+    [
+      57,
+      69
+    ],
+    [
+      57,
+      69
+    ],
+    [
+      57,
+      69
+    ],
+    [
+      57,
+      69
+    ],
+    [
+      57,
+      69
+    ],
+    [
+      57,
+      69
+    ],
+    [
+      59,
+      72
+    ],
+    [
+      59,
+      72
+    ]
+  ],
+  "cameras": [
+    [
+      176,
+      294
+    ],
+    [
+      176,
+      294
+    ],
+    [
+      176,
+      294
+    ],
+    [
+      176,
+      294
+    ],
+    [
+      176,
+      294
+    ],
+    [
+      156,
+      294
+    ],
+    [
+      156,
+      294
+    ],
+    [
+      156,
+      294
+    ],
+    [
+      156,
+      294
+    ],
+    [
+      156,
+      294
+    ],
+    [
+      156,
+      294
+    ],
+    [
+      156,
+      294
+    ],
+    [
+      176,
+      336
+    ],
+    [
+      176,
+      336
+    ]
+  ],
+  "marker_points": [
+    [
+      598,
+      502
+    ],
+    [
+      598,
+      502
+    ],
+    [
+      598,
+      502
+    ],
+    [
+      598,
+      502
+    ],
+    [
+      598,
+      502
+    ],
+    [
+      618,
+      502
+    ],
+    [
+      618,
+      502
+    ],
+    [
+      618,
+      502
+    ],
+    [
+      618,
+      502
+    ],
+    [
+      618,
+      502
+    ],
+    [
+      618,
+      502
+    ],
+    [
+      618,
+      502
+    ],
+    [
+      598,
+      460
+    ],
+    [
+      598,
+      460
+    ]
+  ],
+  "policy_codes": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "party_roster": [
+    "L2_1.P143_Zemfira",
+    "L2_1.P143_Zemfira",
+    "L2_1.P143_Zemfira",
+    "L2_1.P143_Zemfira",
+    "L2_1.P143_Zemfira",
+    "L2_1.P143_Zemfira",
+    "L2_1.P143_Zemfira",
+    "L2_1.P143_Zemfira",
+    "L2_1.P143_Zemfira",
+    "empty",
+    "L2_1.P143_Zemfira",
+    "L2_1.P143_Zemfira",
+    "L2_1.P143_Zemfira",
+    "L2_1.P143_Zemfira"
+  ],
+  "walk_intermediate_count": 2,
+  "walk_settled_count": 2,
+  "artifacts": {
+    "stdin": "C:\\re\\zlato2re\\runs\\iteration1298-c073-order-target\\attempt2\\stdin.txt",
+    "stdout": "C:\\re\\zlato2re\\runs\\iteration1298-c073-order-target\\attempt2\\stdout.txt",
+    "stderr": "C:\\re\\zlato2re\\runs\\iteration1298-c073-order-target\\attempt2\\stderr.txt"
+  },
+  "limits": [
+    "The marker is the fixed captured PORT_ONLY position transformed by the current camera, not live pose/proximity/actor identity.",
+    "Movement, camera, order, party and dialogue effects are calculated PORT_ONLY, not native runtime parity.",
+    "This is the step2 consumer route only; fresh-reader, fault-retry, guarded-loader and final finite pin gates remain open."
+  ]
+}

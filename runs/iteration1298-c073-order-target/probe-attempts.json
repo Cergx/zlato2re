@@ -1,0 +1,72 @@
+{
+  "iteration": 1298,
+  "cycle_id": "RE-C073",
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "PROBE_ONLY_FAILED_BEFORE_ACTUAL_CLI",
+      "observed": "Selected row4 on page [886,892,6645,4391]; that was not the offered 4391 row. Subsequent probe state remained on the wrong page, then the one-line diagnostic raised TypeError while formatting a tuple as two %d arguments.",
+      "effect": "No actual CLI process was started and no files, checkpoints or external inputs were changed."
+    },
+    {
+      "attempt": 2,
+      "status": "PROBE_ONLY_WRONG_ROW_SEQUENCE",
+      "observed": "Row3 correctly opened page [4394,4443,4462,4502], but selecting row2 instead of offered row1 left that page active; the next walk was therefore refused and pan stayed clamped, so the old point still hit.",
+      "effect": "No actual CLI process was started and no files, checkpoints or external inputs were changed."
+    },
+    {
+      "attempt": 3,
+      "status": "PROBE_ROUTE_CONFIRMED",
+      "observed": "Row3 (4391) -> page4394; row1 (4443) -> page9741/568; row1 (568) closes. A settled walk to [57,69], pan -20, stale [598,502] miss, current [618,502] entry to [886,892,6645,4391] with code1/one member; then 6645->899, 900 close, party-repeat entry, dismissal, follow walk to [59,72] at camera [176,336], and current [598,460] target entry all succeeded in the in-memory route probe.",
+      "effect": "This confirmed route ordering and current marker coordinates only; accepted intended-consumer evidence is the separate actual CLI run in acceptance.json."
+    }
+    ,
+    {
+      "attempt": 4,
+      "status": "HARNESS_LAUNCH_FAILED_BEFORE_SCRIPT",
+      "observed": "The shell removed backslashes from the quoted Windows script path, so Python received C:\\Windows\\Temp\\rezlato2rerunsiteration1298-c073-order-targetacceptance.py and returned file-not-found.",
+      "effect": "Acceptance script was not started; no actual CLI process or attempt directory was created. Retrying with a forward-slash absolute path."
+    }
+    ,
+    {
+      "attempt": 5,
+      "status": "HARNESS_PROBE_ASSERTION_FAILED_BEFORE_ACTUAL_CLI",
+      "observed": "The acceptance harness treated the closed-page snapshot as None, but the contract returns an empty tuple. The failed route preflight stopped before launching the CLI.",
+      "effect": "No actual CLI process or attempt directory was created. Correcting the closure assertion to the observed empty-tuple contract."
+    },
+    {
+      "attempt": 6,
+      "status": "ACTUAL_CLI_ROUTE_COMPLETED_EXPECTED_KEY_ASSERTION_FAILED",
+      "observed": "The real CLI exited 0 with empty stderr and passed all page-key, movement, camera, marker, party, order, stale-refusal, walk and override checks. Only the harness reply-sequence expectation was wrong: actual keys were [4391,4443,568,4391,4443,568,6645,900], not [1127,4443,568,4391,4443,568,6645,900]. The first configured sequence also starts from page886.",
+      "effect": "Full stdout/stdin/stderr and process metadata are retained in runs/iteration1298-c073-order-target/attempt1; it issued no save/checkpoint command. Correcting only the expected sequence and retaining attempt1."
+    }
+    ,
+    {
+      "attempt": 7,
+      "status": "ACTUAL_CLI_ROUTE_COMPLETED_NUMERIC_ASSERTION_FAILED",
+      "observed": "The real CLI again exited 0 and all route/state assertions passed. The only failure was the expected-reply list using Python hexadecimal literals even though stdout values were converted from hexadecimal to ordinary integer keys.",
+      "effect": "Actual stdin/stdout/stderr and metadata remain in attempt2; no save/checkpoint command was issued. Use observed integer keys [4391,4443,568,4391,4443,568,6645,900] in the assertion."
+    }
+    ,
+    {
+      "attempt": 8,
+      "status": "ACTUAL_CLI_FULL_ROUTE_ACCEPTED",
+      "observed": "The real stdin/stdout consumer completed with exit0/empty stderr. All 14 page, policy, roster, movement, camera and marker inspections matched; source replies were [4391,4443,568,4391,4443,568,6645,900]; both walks emitted intermediate/settled records; stale [598,502] refused with unchanged state after pan to current [618,502]; party removal/add-back, explicit dismissal, follow walk to [59,72], and final current [598,460] entry all passed.",
+      "effect": "Accepted process metadata and complete streams are in attempt3/acceptance.json and attempt3/{stdin,stdout,stderr}.txt. The foreign working directory was C:\\Windows\\Temp; the script wrote only under project_root/runs and issued no checkpoint save."
+    }
+    ,
+    {
+      "attempt": 9,
+      "status": "STATE_SPLICE_GUARD_REFUSED_BEFORE_WRITE",
+      "observed": "The safe STATE helper's inherited >100000-character precondition rejected the actual 76616-character file before any mutation; that local size threshold was stale.",
+      "effect": "No STATE write occurred. Rechecking high-water/lesson invariants and using a locally grounded >50000-character guard before the anchored splice."
+    }
+    ,
+    {
+      "attempt": 10,
+      "status": "STATE_SPLICE_ASSERTION_REFUSED_BEFORE_WRITE",
+      "observed": "The safe STATE helper's final count guard expected the full `Iteration1298 COMPLETED` marker twice, but the compact Current NEXT uses `Iter1298 COMPLETED`; only the detailed entry uses the full form.",
+      "effect": "The assertion stopped before opening STATE for write. Correcting the helper's marker-count guard to require one detailed entry plus one compact Current NEXT marker."
+    }
+  ]
+}

@@ -1335,6 +1335,27 @@ miss. Malformed, out-of-viewport, unsettled, active-page, and missed requests
 refuse without changing the complete supported snapshot. `talk` never falls
 back to movement.
 
+Iteration1298 exercised the complete current terminal route in a separate
+actual `stdin`/`stdout` process. It selected reply keys
+`[4391,4443,568,4391,4443,568,6645,900]` (decimal), and both walks emitted
+intermediate and settled records. After the first walk settled at `[57,69]`,
+`pan -20 0` changed the camera from `[176,294]` to `[156,294]` and the marker
+from `[598,502]` to `[618,502]`; the old point refused with the full supported
+snapshot unchanged, while the current point re-entered page
+`[886,892,6645,4391]` with code-1 policy and one member. The route then selected
+`6645` and `900`, observed the empty roster, and re-entered at
+`[15090,15088]` with one member. After explicit PORT_ONLY dismissal, follow was
+enabled, a second walk settled at `[59,72]` with camera `[176,336]`, and the
+current marker `[598,460]` opened `[15090,15088]` again without a duplicate.
+Fourteen `inspect` snapshots retained code-1 policy and no fabricated state
+flag; the party-repeat path recorded its session-only overrides.
+
+All of these are calculated PORT_ONLY transitions, not native reply, actor,
+pose, proximity, camera, or save parity. The accepted process, exact streams,
+source keys, camera/marker points, and checks are in
+`runs/iteration1298-c073-order-target/attempt3/acceptance.json`; all earlier
+probe and harness attempts remain in `probe-attempts.json`.
+
 ### Zemfira terminal checkpoints (PORT_ONLY)
 
 The existing foreground-free Zemfira terminal reuses the RL_5 schema-2

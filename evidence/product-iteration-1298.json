@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "iteration": 1298,
+  "status": "COMPLETED",
+  "title": "Zemfira order, walk, current-target, and party continuation acceptance",
+  "intended_outcome": "Exercise the active C073 step2 route in the configured actual stdin/stdout terminal: supported order path, settled walks, camera pan, unchanged stale-target refusal, current-target entry, party removal/add-back, dismissal, follow, and target entry again.",
+  "new_executable_behavior": false,
+  "implementation": [
+    "No product-source behavior changed; the existing foreground-free terminal was exercised as one composed actual-process route.",
+    "runs/iteration1298-c073-order-target/acceptance.py derives target inputs from the current calculated camera and verifies the separate actual CLI process; all three real process attempts and raw streams are retained in attempt1, attempt2, and attempt3.",
+    "runs/iteration1298-c073-order-target/probe-attempts.json preserves the in-memory route and harness failures as well as the final accepted attempt.",
+    "replay/README.md records the measured combined route and PORT_ONLY limitations."
+  ],
+  "accepted_consumer_run": {
+    "acceptance": "runs/iteration1298-c073-order-target/attempt3/acceptance.json",
+    "actual_process_test": "runs/iteration1298-c073-order-target/acceptance.py invoking python -B -m replay.zemfira_terminal",
+    "process_id": 10172,
+    "argv": [
+      "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "-B",
+      "-m",
+      "replay.zemfira_terminal"
+    ],
+    "working_directory": "C:\\re\\zlato2re",
+    "acceptance_harness_caller_directory": "C:\\Windows\\Temp",
+    "cwd_independent": true,
+    "exit_code": 0,
+    "stderr_empty": true,
+    "input_sha256": "e919c0cf766d643d5a987e2d140e80752596a718aeeeb81068a5eb4aae527acf",
+    "stdout_sha256": "b816cec669e13d9c412def6df07ecb75470cbf129153fb91f385b59497dfc8e0",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source_reply_keys_decimal": [4391, 4443, 568, 4391, 4443, 568, 6645, 900],
+    "source_page_keys_decimal_by_inspection": [
+      [886, 892, 6645, 4391],
+      [4394, 4443, 4462, 4502],
+      [9741, 568],
+      null,
+      null,
+      null,
+      null,
+      [886, 892, 6645, 4391],
+      [899, 900],
+      null,
+      [15090, 15088],
+      null,
+      null,
+      [15090, 15088]
+    ],
+    "inspection_records": 14,
+    "walk_intermediate_records": 2,
+    "walk_settled_records": 2,
+    "walks": [
+      {
+        "input_viewport": [514, 331],
+        "settled_cell": [57, 69],
+        "camera_before_pan": [176, 294],
+        "camera_after_pan": [156, 294],
+        "marker_before_pan": [598, 502],
+        "marker_after_pan": [618, 502],
+        "stale_point_refused_with_unchanged_snapshot": [598, 502],
+        "current_point_opened_page": [886, 892, 6645, 4391]
+      },
+      {
+        "input_viewport": [538, 340],
+        "follow_enabled": true,
+        "settled_cell": [59, 72],
+        "camera": [176, 336],
+        "current_marker": [598, 460],
+        "target_page_after_walk": [15090, 15088]
+      }
+    ],
+    "policy": {
+      "code": 1,
+      "readback": "POLICY_SET",
+      "decision_supported": false,
+      "state_flag": null,
+      "all_14_inspections_match": true
+    },
+    "party": {
+      "after_reply900": [],
+      "after_party_repeat_entry": ["L2_1.P143_Zemfira"],
+      "after_follow_target_entry": ["L2_1.P143_Zemfira"],
+      "session_overrides_after_remove": {
+        "L23_zevfira_povtor": 4.0
+      },
+      "session_overrides_after_add_back": {
+        "HeroHasParty": 2.0,
+        "L23_zevfira_povtor": 4.0
+      },
+      "duplicate_member": false
+    },
+    "save_or_checkpoint_command": false
+  },
+  "attempt_history": {
+    "ledger": "runs/iteration1298-c073-order-target/probe-attempts.json",
+    "attempt_count": 10,
+    "actual_cli_process_attempts": 3,
+    "accepted_actual_cli_attempt": 3,
+    "note": "The first two actual-process runs exited 0 with matching stdout but the acceptance harness had wrong expected source-key assertions; both outputs remain retained. Earlier in-memory route, row-index, tuple-format, closed-page sentinel, shell-path, and two pre-write STATE splice-guard failures are separately recorded. The final observed decimal source-key sequence passes every route/state check."
+  },
+  "actual_result": "The same configured consumer completed the supported source-reply route [4391,4443,568], walked and settled at [57,69], panned so the old marker genuinely missed, refused the stale coordinate with full supported snapshot equality, and opened the current target page with stored code-1 order and one party member. It continued through 6645/899/900 to an empty roster, re-entered page [15090,15088] with one member, dismissed explicitly, enabled follow, settled a second walk at [59,72], and entered the current marker again without duplicating the member. Fourteen inspect samples preserve actual source pages, camera-derived marker points, movement, readback, roster, and overrides.",
+  "limitations": [
+    "The marker remains a fixed captured PORT_ONLY world point transformed by the current calculated camera, not a live actor pose, proximity rule, or native target identity.",
+    "Movement, camera, policy, party and dialogue effects are calculated PORT_ONLY; native runtime, reply selection, actor lifecycle, formation, and save parity are not claimed.",
+    "This closes only C073 step2. Fresh-reader checkpoint consumption, fault-retry, guarded required-source failure/restoration, and final finite pre/post pins remain open."
+  ],
+  "verification": [
+    "Actual configured stdin/stdout acceptance attempt3: exit 0, empty stderr, all 14 inspection records matched, all 14 route/state assertions passed, two intermediate and two settled walk records observed.",
+    "python -B -m unittest tests.test_zemfira_terminal: 12 tests passed.",
+    "The accepted route and all prior attempts are retained under runs/iteration1298-c073-order-target/."
+  ],
+  "documentation_review": "replay/README.md records the measured route, exact source replies, stale/current marker points, party continuation, and calculated PORT_ONLY limits.",
+  "next_step": "Iteration1299, RE-C073 step3: save the supported settled boundary, consume it in a distinct fresh ordinary reader, derive the marker from restored camera state, change camera and target through talk, compare represented writer/reader values, and prove marker inspection does not mutate state. Keep fault-retry, guarded-loader and final pin gates open.",
+  "cycle_id": "RE-C073",
+  "cycle_revision": 1,
+  "global_milestone": "G2"
+}

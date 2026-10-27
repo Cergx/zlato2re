@@ -1,0 +1,33 @@
+3
+1
+1
+talk 598 502
+inspect
+3
+inspect
+1
+inspect
+1
+inspect
+walk 514 331
+inspect
+pan -20 0
+inspect
+talk 598 502
+inspect
+talk 618 502
+inspect
+2
+inspect
+1
+inspect
+talk 618 502
+inspect
+dismiss
+inspect
+follow on
+walk 538 340
+inspect
+talk 598 460
+inspect
+quit
