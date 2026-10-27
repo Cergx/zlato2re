@@ -26,7 +26,7 @@
     "Connection gate: generated reply 0x3583 was disconnected once; pre-retry item1019 count0 and Journal row count0; original function object restored; same-process retry produced exactly one item1019 and Journal key482 dated 11.05.1124.",
     "Required-source gate: guarded scripts.pak was absent at its configured path; actual process exited2 before session admission and named that path; byte-exact archive restored to the same path; fresh process without prior session cache passed standard/repeat route.",
     "Restored alternate 0x3AAD branch passed. All configured PAK hashes and product-code hashes matched before/after; every guarded archive matched its original bytes after restoration; all four child working directories were empty after each process and the temporary directory was removed.",
-    "Every retained -X importtime stderr trace lacked tkinter; product code and the native game/DXWnd were not launched or modified.",
+    "Every retained -X importtime stderr trace lacked tkinter; the terminal product code was launched in the recorded child processes. No native game/DXWnd process was launched or modified.",
     "Full regression suite: 576 tests passed."
   ],
   "smoke": {
