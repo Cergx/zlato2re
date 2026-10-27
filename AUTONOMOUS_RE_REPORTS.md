@@ -42,3 +42,15 @@ No substantive successor RE was started by closure/planning. STOP/pause/mode/
 single-primary/reporting gates unchanged; no driver/role/config/new approval gate
 or attendance-only start. LOOP unchanged. UA-C023-ATTACH optional/dormant,
 UA-OMO-VERSION fulfilled; user help not required.
+
+<!-- re-start {"iteration": 1283, "iteration_id": "Iteration1283", "cycle_id": "RE-C065", "started_utc": "2026-10-27T06:38:02.185682+00:00"} -->
+
+<!-- re-report {"iteration": 1283, "iteration_id": "Iteration1283", "cycle_id": "RE-C065", "outcome": "partial", "body_sha256": "4fb0d7e310e8018c8db3bad2e9384f28efc3efe88ceaffb6e3ab080d38c6c1f5"} -->
+Iteration1283 is PARTIAL. `replay/kotar_terminal.py` now exposes explicit closed-phase `save`, startup `--resume-checkpoint`, and `--checkpoint-path` controls through the existing strict `KotarSessionCheckpoint` codec, project/protected-root checks, exact source-derived resource identities, and atomic save path. No second schema, serializer, GUI, or native save path was introduced. The README documents controls, default path, clock/no-autosave behavior, and PORT_ONLY limits.
+
+`runs/iteration1283-c065-terminal-checkpoint-continuity/acceptance.py` launched six independent `python -X importtime -m replay.kotar_terminal` processes. The initial save used generated replies `0x3551, 0x3AAD, 0x3583`; a fresh resume preserved Hero, money1000, item1019/1 and Journal root482/child483 dated `11.05.1124`. A fresh process completed retained `0x321A`, saved `closed_repeat`, and another process reopened it and refused further repeat/row input. Active-dialogue save refusal preserved the prior checkpoint bytes and left the fresh owner unchanged; quit and EOF did not autosave. All six exits were0, no import trace contained Tk, and nine packaged resource fingerprints matched across both profiles. Exact commands, transcripts, exit codes, hashes, structured fields and checkpoint-byte comparisons are in `runs/iteration1283-c065-terminal-checkpoint-continuity/process-chain/acceptance.json`.
+
+`tests/test_kotar_terminal_checkpoint.py` passed2 tests; existing checkpoint codec tests passed9; `python tests/run_all.py` passed all578 tests. Stale floor counts were raised to the observed counts so the full run has no floor warnings. `evidence/product-iteration-1283.json` records the code/input pins and partial verdict.
+
+C065 remains open. The checkpoint-application connection-only withholding/restore/retry leg and actual corrupt/truncated checkpoint plus guarded required-input refusal/exact-restoration/fresh-process retry remain unverified. No native save or whole-world parity is claimed; project incomplete.
+<!-- /re-report -->

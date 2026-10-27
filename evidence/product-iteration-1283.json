@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "iteration": 1283,
+  "cycle_id": "RE-C065",
+  "cycle_revision": 1,
+  "global_milestone": "G5",
+  "title": "Terminal checkpoint continuity across fresh processes",
+  "status": "PARTIAL",
+  "intended_outcome": "Explicitly save the existing calculated Kotar terminal session, reopen the earned owner and dated Journal in a new process, complete the supported retained repeat, save and reopen the closed-repeat phase without duplicate grant/registration.",
+  "actual_result": "Implemented terminal checkpoint save/resume through the existing strict codec/path/resource producers. Six actual fresh terminal processes exercised earn/save, refused active save, initial resume/EOF, retained repeat/save, closed-repeat refusal/quit and closed-repeat EOF. C065 application-edge and corrupt/required-input recovery gates remain unverified.",
+  "new_executable_behavior": true,
+  "implementation": [
+    "replay/kotar_terminal.py: explicit closed-phase save, strict startup resume, project/protected-root path validation, no fresh-session fallback, existing resource binding and atomic checkpoint codec.",
+    "The terminal's one nonvisual closed generation is stored in both synchronized existing presentation counters; no Tk widgets or second checkpoint schema were introduced.",
+    "tests/test_kotar_terminal_checkpoint.py: actual subprocess consumer contract, refusal preservation, repeat continuity and outside-project resume refusal.",
+    "tests/run_all.py: registered the new test and raised stale count floors to the counts observed in the complete regression run."
+  ],
+  "documentation": [
+    "replay/README.md: explicit save/resume controls, project-local default/override paths, closed phases, strict compatibility, clock/no-autosave limits, actual process evidence and remaining recovery gates."
+  ],
+  "test_harness": [
+    "runs/iteration1283-c065-terminal-checkpoint-continuity/acceptance.py launches six independent python -X importtime -m replay.kotar_terminal processes with actual stdin/stdout and separate logs.",
+    "runs/iteration1283-c065-terminal-checkpoint-continuity/process-chain/acceptance.json records commands, input, exit codes, stdout/stderr paths and hashes, structured checkpoint comparisons, resource fingerprints and unchanged checkpoint hashes.",
+    "The initial close used generated replies 0x3551, 0x3AAD, 0x3583 (the alternate early-farewell branch), not the standard C064 route."
+  ],
+  "tests": [
+    "python tests/test_kotar_session_checkpoint.py: 9 tests passed.",
+    "python tests/test_kotar_terminal_checkpoint.py: 2 actual-process tests passed.",
+    "python tests/run_all.py: all 578 tests passed with no test-floor warnings."
+  ],
+  "verification": [
+    "Initial checkpoint: closed_initial, Kotar_povtor=1, Hero, item reference812 amount1000, item1019 amount1, exactly one Journal/quest root482 dated 11.05.1124 linked to child483, no pending effects, delivery inactive and presentation/cache ids synchronized at generation4.",
+    "Fresh resume displayed the same modeled owner/item/Journal and retained repeat reply0x321A. A subsequent fresh process completed that repeat and saved closed_repeat with Kotar_povtor=2, unchanged owner/Journal and synchronized closed presentation generation2.",
+    "Fresh closed-repeat process refused another repeat and row selection. Active-dialogue save refusal preserved the existing initial checkpoint bytes and left the fresh live owner at item1019 count0. EOF and quit never autosaved; initial and closed-repeat checkpoint SHA-256 values remained unchanged after the tested refusal/EOF legs.",
+    "All six process exits were0; all six -X importtime stderr traces contained no tkinter import. No native game/DXWnd invocation was made.",
+    "The nine exact packaged resource/member SHA-256 fingerprints were identical across initial and repeat checkpoints. Actual elapsed downtime was not independently measured; the implementation reuses the existing clock rebase policy.",
+    "The connection-only checkpoint-application failure/retry and actual corrupt/truncated plus guarded required-input refusal/restoration legs remain for the next C065 iterations."
+  ],
+  "smoke": {
+    "script": "runs/iteration1283-c065-terminal-checkpoint-continuity/acceptance.py",
+    "transcript": "runs/iteration1283-c065-terminal-checkpoint-continuity/process-chain/acceptance.json",
+    "scope": "Actual python -X importtime -m replay.kotar_terminal processes with stdin/stdout; no Tk import in traces; native game/DXWnd not launched by this harness.",
+    "process_exit_codes": {
+      "earn-and-save-initial": 0,
+      "refuse-active-save-preserve-good-checkpoint": 0,
+      "resume-initial-repeat-page-eof": 0,
+      "resume-repeat-save-closed": 0,
+      "resume-closed-repeat-refuse-more-input": 0,
+      "resume-closed-repeat-eof-no-autosave": 0
+    },
+    "earned_initial": {
+      "checkpoint_path": "runs/iteration1283-c065-terminal-checkpoint-continuity/process-chain/closed-initial.json",
+      "checkpoint_sha256": "d5706316a719f2ab35fa149c5ca8af4fed2161684eec5a1bd53dccb0328b77e3",
+      "initial_snapshot_path": "runs/iteration1283-c065-terminal-checkpoint-continuity/process-chain/closed-initial-copy.json",
+      "initial_snapshot_sha256": "d5706316a719f2ab35fa149c5ca8af4fed2161684eec5a1bd53dccb0328b77e3",
+      "phase": "closed_initial",
+      "repeat_counter": 1.0,
+      "owner": {
+        "current_owner": {
+          "items": [
+            {
+              "amount": 1000,
+              "item_reference": 812,
+              "kind": 18,
+              "raw_flags": 3221225472,
+              "stack_limit": 100000000
+            },
+            {
+              "amount": 1,
+              "item_reference": 1019,
+              "kind": 25,
+              "raw_flags": 40,
+              "stack_limit": 1
+            }
+          ],
+          "rng_state_after_fill": 3357800067,
+          "world_level": 0
+        },
+        "person_name": "Hero"
+      },
+      "diary_roots": [
+        {
+          "children": [
+            483
+          ],
+          "completed_children": [],
+          "date_words": [
+            1124,
+            5,
+            11
+          ],
+          "end_date_words": null,
+          "flag_word": 1,
+          "key": 482,
+          "selector": 255,
+          "value_word": 0
+        }
+      ],
+      "delivery": {
+        "active": false,
+        "generation": 4
+      },
+      "presentation": {
+        "cached_id": 4,
+        "closed": true,
+        "mirror_id": 4
+      },
+      "resource_sha256": {
+        "items:items\\data\\1019.itm": "5b36d7723207ffc12f0d5604a59263a74575e69f09e606024a4a60372f7efc43",
+        "items:items\\data\\812.itm": "d831bb249685653622299c29e2a99acdc6db3453e70fbc5716c2a645dbd1e091",
+        "levels:levels\\lvl\\l1_3.lvl": "21197ef0a4c90153e24af75c97e31bea0bd814532ce59485d894bd2f37f01417",
+        "scripts:scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs": "41537755168509997edd337e55e6b5dbb8c55559f1cf88e883e6c4d5711ce2d0",
+        "scripts:scripts\\inventory\\hero_items.inv": "049a33352aa565aea1da593fc8f7d25258ec482a0ccbc144fb2ebe74504d3d8e",
+        "sdb:sdb\\dialogs\\dialogsphrases.sdb": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5",
+        "sdb:sdb\\diary\\single_quest_lit.sdb": "b3d992d61ac6526595ae065ff670b2227490ed179561d76b08aec21702ea9f16",
+        "sdb:sdb\\diary\\single_quest_tech.sdb": "4620a2f8fdf3fe64b61bcd321c3c2a545a58ba1b4bc362e6b7369b8e997c025a",
+        "sdb:sdb\\items\\tech_names.sdb": "bacfc79409dfea4fad1ab85d21235c2e4d7f37c4525b69c87f7838634f391796"
+      }
+    },
+    "closed_repeat": {
+      "checkpoint_path": "runs/iteration1283-c065-terminal-checkpoint-continuity/process-chain/closed-initial.json",
+      "checkpoint_sha256": "6d088322783075676f71a74b9cf8f08d9367cf4455ac6d16635fc40b1fb0aad8",
+      "phase": "closed_repeat",
+      "repeat_counter": 2.0,
+      "owner": {
+        "current_owner": {
+          "items": [
+            {
+              "amount": 1000,
+              "item_reference": 812,
+              "kind": 18,
+              "raw_flags": 3221225472,
+              "stack_limit": 100000000
+            },
+            {
+              "amount": 1,
+              "item_reference": 1019,
+              "kind": 25,
+              "raw_flags": 40,
+              "stack_limit": 1
+            }
+          ],
+          "rng_state_after_fill": 3357800067,
+          "world_level": 0
+        },
+        "person_name": "Hero"
+      },
+      "diary_roots": [
+        {
+          "children": [
+            483
+          ],
+          "completed_children": [],
+          "date_words": [
+            1124,
+            5,
+            11
+          ],
+          "end_date_words": null,
+          "flag_word": 1,
+          "key": 482,
+          "selector": 255,
+          "value_word": 0
+        }
+      ],
+      "delivery": {
+        "active": false,
+        "generation": 2
+      },
+      "presentation": {
+        "cached_id": 2,
+        "closed": true,
+        "mirror_id": 2
+      },
+      "resource_sha256": {
+        "items:items\\data\\1019.itm": "5b36d7723207ffc12f0d5604a59263a74575e69f09e606024a4a60372f7efc43",
+        "items:items\\data\\812.itm": "d831bb249685653622299c29e2a99acdc6db3453e70fbc5716c2a645dbd1e091",
+        "levels:levels\\lvl\\l1_3.lvl": "21197ef0a4c90153e24af75c97e31bea0bd814532ce59485d894bd2f37f01417",
+        "scripts:scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs": "41537755168509997edd337e55e6b5dbb8c55559f1cf88e883e6c4d5711ce2d0",
+        "scripts:scripts\\inventory\\hero_items.inv": "049a33352aa565aea1da593fc8f7d25258ec482a0ccbc144fb2ebe74504d3d8e",
+        "sdb:sdb\\dialogs\\dialogsphrases.sdb": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5",
+        "sdb:sdb\\diary\\single_quest_lit.sdb": "b3d992d61ac6526595ae065ff670b2227490ed179561d76b08aec21702ea9f16",
+        "sdb:sdb\\diary\\single_quest_tech.sdb": "4620a2f8fdf3fe64b61bcd321c3c2a545a58ba1b4bc362e6b7369b8e997c025a",
+        "sdb:sdb\\items\\tech_names.sdb": "bacfc79409dfea4fad1ab85d21235c2e4d7f37c4525b69c87f7838634f391796"
+      }
+    },
+    "unchanged_checkpoint_hashes": {
+      "initial_after_active_save_refusal": "d5706316a719f2ab35fa149c5ca8af4fed2161684eec5a1bd53dccb0328b77e3",
+      "initial_after_resumed_eof": "d5706316a719f2ab35fa149c5ca8af4fed2161684eec5a1bd53dccb0328b77e3",
+      "closed_repeat_after_refusals_and_eof": "6d088322783075676f71a74b9cf8f08d9367cf4455ac6d16635fc40b1fb0aad8"
+    },
+    "tk_imported": false,
+    "native_game_process_started": false
+  },
+  "input_sha256": {
+    "items:items\\data\\1019.itm": "5b36d7723207ffc12f0d5604a59263a74575e69f09e606024a4a60372f7efc43",
+    "items:items\\data\\812.itm": "d831bb249685653622299c29e2a99acdc6db3453e70fbc5716c2a645dbd1e091",
+    "levels:levels\\lvl\\l1_3.lvl": "21197ef0a4c90153e24af75c97e31bea0bd814532ce59485d894bd2f37f01417",
+    "scripts:scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs": "41537755168509997edd337e55e6b5dbb8c55559f1cf88e883e6c4d5711ce2d0",
+    "scripts:scripts\\inventory\\hero_items.inv": "049a33352aa565aea1da593fc8f7d25258ec482a0ccbc144fb2ebe74504d3d8e",
+    "sdb:sdb\\dialogs\\dialogsphrases.sdb": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5",
+    "sdb:sdb\\diary\\single_quest_lit.sdb": "b3d992d61ac6526595ae065ff670b2227490ed179561d76b08aec21702ea9f16",
+    "sdb:sdb\\diary\\single_quest_tech.sdb": "4620a2f8fdf3fe64b61bcd321c3c2a545a58ba1b4bc362e6b7369b8e997c025a",
+    "sdb:sdb\\items\\tech_names.sdb": "bacfc79409dfea4fad1ab85d21235c2e4d7f37c4525b69c87f7838634f391796"
+  },
+  "code_sha256": {
+    "replay/kotar_terminal.py": "a6958213a25a7c989021721c972ff73d671560f9112283d96a996258bda77fb6",
+    "replay/kotar_session.py": "c71e68aa55a2d94e3dbb07e3b4e8bb9453d9279b935b7740500bd7d384f7ca40",
+    "replay/kotar_checkpoint.py": "49649f6d0d894d34b04339f9c7fecde40df82612f88f98b88b5b82bb12607051",
+    "replay/input_play.py": "eaacece2eb11e36400521893fd7fee4e7632218f812bd3f02bf7f565367e20c3",
+    "automation/host_paths.py": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2",
+    "tests/test_kotar_terminal_checkpoint.py": "e35c49a0b38d24460ad70dac9d7c93c4789d5f958ca2d67bafe2e95fc6b6f906",
+    "tests/run_all.py": "fdf5366cd9e390422e1ac584c468c7516f52903b42fd00e519e99d7bbc211a43"
+  },
+  "documentation_sha256": {
+    "replay/README.md": "0fa7f2ed5a5b068620f7d21d8b02802381a38ceaec5603a6be23e2b743c6c7eb"
+  },
+  "run_artifacts": {
+    "acceptance_json": "runs/iteration1283-c065-terminal-checkpoint-continuity/process-chain/acceptance.json",
+    "process_evidence_dir": "runs/iteration1283-c065-terminal-checkpoint-continuity/process-chain",
+    "initial_manual_capture": "runs/iteration1283-c065-terminal-checkpoint-continuity/closed-initial.json",
+    "initial_manual_transcript": "runs/iteration1283-c065-terminal-checkpoint-continuity/attempt5.stdout.txt"
+  },
+  "state_integrity": {
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "recorded_at_iteration": 1283
+  },
+  "acceptance": "RE-C065 r1/G5 remains PARTIAL after its first start. The supported calculated terminal cross-process chain, active-save preservation, closed-repeat refusal and no-autosave paths passed. The C065 connection-only application-edge retry and corrupt/truncated checkpoint plus guarded required-input exact-restoration acceptance are not met. No native save/world parity is claimed; the whole project remains incomplete."
+}

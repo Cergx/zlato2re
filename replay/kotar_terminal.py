@@ -22,8 +22,11 @@ from input_play import (
     _anchor_calculated_kotar_page, _calculated_kotar_early_farewell_choice,
     _calculated_kotar_farewell_choice, _calculated_kotar_page,
     _calculated_retained_kotar_repeat, _initial_kotar_page,
-    _kotar_initial_world_inputs, _kotar_native_anchor_records,
-    _kotar_script_nodes, _observed_kotar_pages)
+    _kotar_checkpoint_resource_blobs, _kotar_initial_world_inputs,
+    _kotar_native_anchor_records, _kotar_script_nodes, _observed_kotar_pages,
+    _project_output_dir)
+from kotar_checkpoint import (
+    KotarSessionCheckpoint, load_checkpoint, save_checkpoint)
 from inventory import bind_fresh_hero_current_owner, initialize_fresh_hero_inventory
 from kotar_session import (
     drain_calculated_quest_registrations, prepare_calculated_kotar_close)
@@ -31,6 +34,8 @@ from pak_reader import Pak
 from quest_registration import DiaryRegistrations, QuestCatalog, QuestRegistrations
 
 _LEVEL = 'l1_3'
+_DEFAULT_CHECKPOINT_PATH = os.path.join(
+    _REPO, 'runs', 'port-checkpoints', 'kotar-l1_3-v1.json')
 
 
 def _tick_ms():
@@ -40,10 +45,16 @@ def _tick_ms():
 class KotarTerminalSession:
     """One packaged-source Kotar run, including its owner and Journal state."""
 
-    def __init__(self):
+    def __init__(self, checkpoint_path=None, resume_checkpoint_path=None):
         if 'tkinter' in sys.modules:
             raise ValueError('terminal Kotar refuses a process that has imported Tk')
 
+        self.checkpoint_path = (
+            _DEFAULT_CHECKPOINT_PATH if checkpoint_path is None
+            else checkpoint_path)
+        resume_path = (
+            _project_output_dir(resume_checkpoint_path)
+            if resume_checkpoint_path is not None else None)
         data = pak_data_dir()
         self.levels = Pak(os.path.join(data, 'levels.pak'))
         self.scripts = Pak(os.path.join(data, 'scripts.pak'))
@@ -53,6 +64,21 @@ class KotarTerminalSession:
         self.anchors = _kotar_native_anchor_records(
             _observed_kotar_pages(self.levels, self.sdb, _LEVEL))
         self.catalog = QuestCatalog.from_pak(self.sdb)
+        self.page = None
+        self.resumed = False
+
+        if resume_path is None:
+            self._start_fresh()
+            return
+
+        restored = load_checkpoint(
+            resume_path,
+            lambda references: _kotar_checkpoint_resource_blobs(
+                self.levels, self.scripts, self.sdb, self.items, references),
+            _tick_ms())
+        self._restore(restored)
+
+    def _start_fresh(self):
         self.current_person_owner = bind_fresh_hero_current_owner(
             initialize_fresh_hero_inventory(
                 self.scripts, self.sdb, self.items, world_level=0, rng_seed=1))
@@ -62,7 +88,6 @@ class KotarTerminalSession:
         self.script_state = _kotar_initial_world_inputs(self.scripts)
         self.admission = 'initial'
         self.phase = 'initial'
-        self.page = None
 
         calculated = _initial_kotar_page(
             self.levels, self.sdb, _LEVEL, self.nodes, self.script_state,
@@ -72,6 +97,22 @@ class KotarTerminalSession:
             calculated, DialogueDelivery(0, True))
         self.script_state = calculated['script_state']
         self.current_person_owner = calculated['current_person_owner']
+
+    def _restore(self, session):
+        if not isinstance(session, KotarSessionCheckpoint):
+            raise ValueError('checkpoint returned an unsupported session')
+        self.current_person_owner = session.current_person_owner
+        self.clock = session.clock
+        self.quests = session.quests
+        self.diary = session.diary
+        self.script_state = dict(session.script_state)
+        self.delivery = session.delivery
+        self.phase = session.admission_phase
+        self.admission = (
+            'initial' if self.phase == 'closed_initial'
+            else 'retained_repeat')
+        self.page = None
+        self.resumed = True
 
     def _prepare_page(self, calculated, delivery, retained_repeat=False):
         if retained_repeat:
@@ -101,12 +142,47 @@ class KotarTerminalSession:
                 delivery.page(calculated['keys'][0], calculated['keys'][1:])[0])
 
     def _print_help(self, stream):
-        print('Commands: a selectable row number, inspect, journal, help, quit.',
+        print('Commands: a selectable row number, inspect, journal, save, help, quit.',
               file=stream)
         print('After the initial close, repeat starts the one supported retained repeat.',
               file=stream)
+        print('Use save explicitly after a supported close; quit/EOF never autosave.',
+              file=stream)
+        print('Checkpoint path: %s' % self.checkpoint_path, file=stream)
         print('All dialogue and state are PORT_ONLY/calculated; audio is disabled.',
               file=stream)
+
+    def _save_checkpoint(self, stream):
+        if self.page is not None:
+            print('Refused: checkpoint requires closed dialogue; state unchanged.',
+                  file=stream)
+            return False
+        try:
+            path = _project_output_dir(self.checkpoint_path)
+            updated_clock = self.clock.update(_tick_ms())
+            # The terminal owns one nonvisual generation; the closed-profile
+            # codec requires both presentation counters to match it.
+            # No GUI object or active presentation is synthesized.
+            session = KotarSessionCheckpoint(
+                _LEVEL, self.phase, self.current_person_owner,
+                dict(self.script_state), self.quests, self.diary, updated_clock,
+                self.delivery, self.delivery.generation,
+                self.delivery.generation)
+            references = tuple(sorted({
+                item.item_reference
+                for item in session.current_person_owner.current_owner.items
+            }))
+            blobs = _kotar_checkpoint_resource_blobs(
+                self.levels, self.scripts, self.sdb, self.items, references)
+            length = save_checkpoint(path, session, blobs)
+        except (OSError, ValueError, KeyError) as error:
+            print('Refused: checkpoint not saved (%s); state unchanged.' % error,
+                  file=stream)
+            return False
+        self.clock = updated_clock
+        print('Saved %d-byte calculated Kotar session to %s '
+              '(PORT_ONLY; not a native save).' % (length, path), file=stream)
+        return True
 
     def _print_page(self, stream):
         page = self.page
@@ -237,9 +313,13 @@ class KotarTerminalSession:
         stdout = sys.stdout if stdout is None else stdout
         print('Admission: PORT_ONLY calculated L1_3 Kotar; no native actor or reply claim.',
               file=stdout)
-        print('Audio disabled. No save is written.', file=stdout)
+        if self.resumed:
+            print('Restored settled phase: %s.' % self.phase, file=stdout)
+        print('Audio disabled. Only explicit save writes a checkpoint; quit/EOF never autosaves.',
+              file=stdout)
         self._print_help(stdout)
-        self._print_page(stdout)
+        if self.page is not None:
+            self._print_page(stdout)
 
         while True:
             prompt = 'choice> ' if self.page is not None else 'session> '
@@ -247,13 +327,14 @@ class KotarTerminalSession:
             stdout.flush()
             raw = stdin.readline()
             if raw == '':
-                print('EOF: no further choice or command; session not saved.', file=stdout)
+                print('EOF: no further choice or command; no autosave performed.',
+                      file=stdout)
                 return 0
             command = raw.strip()
             if not command:
                 print('Refused: enter a command or current row number.', file=stdout)
             elif command.casefold() in ('quit', 'exit'):
-                print('Session closed; no save was written.', file=stdout)
+                print('Session closed; no autosave performed.', file=stdout)
                 return 0
             elif command.casefold() == 'help':
                 self._print_help(stdout)
@@ -262,6 +343,8 @@ class KotarTerminalSession:
                 self._print_journal(stdout)
             elif command.casefold() == 'journal':
                 self._print_journal(stdout)
+            elif command.casefold() == 'save':
+                self._save_checkpoint(stdout)
             elif command.casefold() == 'repeat':
                 try:
                     self._start_repeat(stdout)
@@ -282,9 +365,21 @@ class KotarTerminalSession:
 def main(argv=None):
     parser = argparse.ArgumentParser(
         description='Foreground-free PORT_ONLY calculated L1_3 Kotar line consumer.')
-    parser.parse_args(argv)
+    parser.add_argument(
+        '--checkpoint-path', default=None,
+        help='project-local destination for explicit saves (default: %s)'
+             % _DEFAULT_CHECKPOINT_PATH)
+    parser.add_argument(
+        '--resume-checkpoint',
+        help='resume a validated settled PORT_ONLY Kotar checkpoint')
+    args = parser.parse_args(argv)
+    checkpoint_path = args.checkpoint_path
+    if checkpoint_path is None:
+        checkpoint_path = args.resume_checkpoint or _DEFAULT_CHECKPOINT_PATH
     try:
-        session = KotarTerminalSession()
+        session = KotarTerminalSession(
+            checkpoint_path=checkpoint_path,
+            resume_checkpoint_path=args.resume_checkpoint)
     except (OSError, ValueError, KeyError) as error:
         print('Kotar terminal refused: %s' % error, file=sys.stderr)
         return 2

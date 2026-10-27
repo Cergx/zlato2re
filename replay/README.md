@@ -1188,8 +1188,9 @@ python -m replay.kotar_terminal
 
 It reads the configured `levels.pak`, `scripts.pak`, `sdb.pak`, and `items.pak`
 and offers current calculated selectable row numbers plus `inspect`, `journal`,
-`repeat`, `help`, and `quit`. It uses the same close/drain transition; `repeat`
-is available once after initial close. EOF and quit write no save. It does not
+`repeat`, `save`, `help`, and `quit`. It uses the same close/drain transition;
+`repeat` is available once after initial close. `save` is explicit and only
+writes at a supported settled boundary; EOF and quit never autosave. It does not
 import Tk or launch the native game.
 
 Iteration1281 exercised the actual process over stdin/stdout. The standard
@@ -1217,6 +1218,45 @@ before/after, and the foreign working directory stayed empty. Complete inputs,
 exits, transcripts and hashes:
 `runs/iteration1282-c064-kotar-failure-gates/attempt3/acceptance.json`. No Tk
 or native game was launched.
+
+### Terminal checkpoint continuity (PORT_ONLY)
+
+The terminal reuses `KotarSessionCheckpoint`, the strict
+`calculated-kotar-closed-session-v1` codec, the source-derived resource binding,
+and atomic file replacement. Type `save` only at `closed_initial` or
+`closed_repeat`. The default file is
+`runs/port-checkpoints/kotar-l1_3-v1.json`; `--checkpoint-path PATH` selects
+another project-local destination. Start a fresh process with
+`--resume-checkpoint PATH` to reopen a checkpoint. Without an explicit
+`--checkpoint-path`, later `save` commands on a resumed session target the
+resume path.
+
+```text
+python -m replay.kotar_terminal --checkpoint-path runs/port-checkpoints/kotar-l1_3-v1.json
+python -m replay.kotar_terminal --resume-checkpoint runs/port-checkpoints/kotar-l1_3-v1.json
+```
+
+Resume validates the checkpoint path under the project root and outside immutable
+input roots, then checks the existing exact resource/item identities before
+restoring a settled phase; refusal never falls back to a fresh session. The
+checkpoint preserves the modeled Hero, inventory, script state, Journal, clock,
+and synchronized closed delivery generation. Save intentionally updates the
+modeled clock; resume rebases its process-local monotonic tick, so process
+downtime is not charged. Only explicit `save` writes; quit and EOF never
+autosave. This is calculated PORT_ONLY continuity, not a native `.sav` or
+whole-world restore.
+
+Iteration1283 exercised real terminal processes over stdin/stdout. The fresh
+session selected generated replies `0x3551, 0x3AAD, 0x3583`, saved
+`closed_initial`, and a fresh resume inspected Hero money1000, item1019/1, and
+Journal root482 with child483 dated `11.05.1124`. A second resume selected
+`0x321A`, saved `closed_repeat`, and a third process reopened and inspected it;
+repeat/current-row input, quit, and EOF left the checkpoint bytes unchanged.
+The active-dialogue save refusal also preserved an existing good checkpoint and
+the fresh live owner. Process transcripts and structured checkpoint:
+`runs/iteration1283-c065-terminal-checkpoint-continuity/`; permanent consumer
+test: `tests/test_kotar_terminal_checkpoint.py`. C065's real corrupt-checkpoint
+and guarded required-input restoration gates remain pending.
 
 Registered `D_CloseDialog` (`0x01000005`, `1403FC60`) sets context `+0x5528`
 only after its argument gate and with a non-null active script. The selected-reply
