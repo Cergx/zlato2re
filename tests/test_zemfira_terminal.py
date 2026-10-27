@@ -196,6 +196,64 @@ class ZemfiraTerminalTests(unittest.TestCase):
         self.assertIn('point misses the current target marker; state unchanged.',
                       output)
 
+    def test_target_hit_disconnect_preserves_boundary_and_retries_same_talk(self):
+        session = ZemfiraTerminalSession()
+        stream = io.StringIO()
+        session._choose(3, stream)
+        session._choose(1, stream)
+        session._choose(1, stream)
+        session._talk(_current_talk_command(session), stream)
+        session._choose(2, stream)
+        session._choose(1, stream)
+        session._talk(_current_talk_command(session), stream)
+        session._dismiss(stream)
+
+        before = session.snapshot()
+        talk = _current_talk_command(session)
+        x, y = zemfira_target_marker(session.movement.camera)['screen_point']
+        self.assertIsNone(before['page'])
+        self.assertFalse(before['delivery']['active'])
+        self.assertTrue(before['presentation']['closed'])
+        self.assertEqual(before['reentry_kind'], 'party_repeat')
+        self.assertEqual(before['party_members'], ('L2_1.P143_Zemfira',))
+        self.assertEqual(before['session_state'], {
+            'L23_zevfira_povtor': 4.0,
+            'HeroHasParty': 2.0,
+        })
+
+        original = terminal.zemfira_target_hit
+        injected = []
+        commands = []
+
+        def disconnected(x_value, y_value, camera):
+            injected.append((x_value, y_value, tuple(camera)))
+            self.assertIs(terminal.zemfira_target_hit, disconnected)
+            terminal.zemfira_target_hit = original
+            raise OSError('test-only Zemfira target-hit connection disconnect')
+
+        try:
+            terminal.zemfira_target_hit = disconnected
+            commands.append(talk)
+            session._talk(commands[-1], stream)
+            self.assertEqual(session.snapshot(), before)
+            self.assertIs(terminal.zemfira_target_hit, original)
+
+            commands.append(talk)
+            session._talk(commands[-1], stream)
+        finally:
+            terminal.zemfira_target_hit = original
+
+        self.assertEqual(commands, [talk, talk])
+        self.assertEqual(injected, [(x, y, tuple(session.movement.camera))])
+        self.assertEqual(session.snapshot()['page_keys'], (15090, 15088))
+        self.assertEqual(session.snapshot()['party_members'],
+                         ('L2_1.P143_Zemfira',))
+        self.assertEqual(session.snapshot()['session_state'], {
+            'L23_zevfira_povtor': 4.0,
+            'HeroHasParty': 2.0,
+        })
+        self.assertIs(terminal.zemfira_target_hit, original)
+
     def test_actual_process_uses_marker_after_camera_pan(self):
         probe = ZemfiraTerminalSession()
         probe._choose(2, io.StringIO())

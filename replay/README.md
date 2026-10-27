@@ -1414,6 +1414,29 @@ zero; the CLI does not expose entry count, separately asserted by the session
 test. This remains calculated PORT_ONLY behavior, not a native save or
 whole-world restore. Exact acceptance:
 `runs/iteration1299-c073-fresh-reader/attempt3/acceptance.json`.
+Iteration1300 completed C073 step4 in accepted attempt5. The progressed
+consumer resumed the accepted Iter1299 boundary. At the closed party-repeat
+boundary, the harness disconnected only the terminal's imported
+`zemfira_target_hit` binding; the complete immediate snapshot stayed equal.
+The exact callable was restored before the same `talk 618 502` command retried
+in PID11880, which reopened `[15090,15088]` with one companion. A separate
+actual CLI (PID23060) refused startup with exit2 and empty stdout after only
+the guarded project copy's required `Data/scripts.pak` was moved aside; stderr
+identified its missing path. SHA-256
+`25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46` was
+restored byte-exactly at the same path. A fresh CLI (PID8424) then completed
+the ordinary route through source keys `[4391,4443,568,6645,900]`, including
+the party-repeat target page. Guarded inputs and configured authoritative
+`scripts.pak` matched their pre-run bytes. No product-source behavior changed;
+the permanent target-disconnect regression passed. `python -B tests/run_all.py`
+reported 14 terminal tests and 595 total; the terminal floor is14. This remains
+calculated PORT_ONLY behavior. The C073 final finite pin gate is open; the
+whole project is incomplete. Exact acceptance, all attempts and initial path
+failure:
+`runs/iteration1300-c073-target-recovery/attempt5/acceptance.json`,
+`runs/iteration1300-c073-target-recovery/invocation-attempts.json`, and sibling
+attempt directories.
+
 
 
 

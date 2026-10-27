@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "iteration": 1300,
+  "status": "COMPLETED",
+  "title": "Zemfira target-hit refusal/retry and guarded required-source restoration",
+  "intended_outcome": "In a progressed ordinary terminal consumer, prove that a real target-hit connection failure at a closed party-repeat boundary preserves the complete snapshot, restore the exact callable, and retry the identical talk; separately prove an actual required-source refusal only in a guarded project copy, byte-exact same-path restoration, and a fresh ordinary target route.",
+  "new_executable_behavior": false,
+  "implementation": [
+    "No product-source behavior changed. Added tests.test_zemfira_terminal.ZemfiraTerminalTests.test_target_hit_disconnect_preserves_boundary_and_retries_same_talk, which uses the real terminal consumer and target-hit binding, restores the original callable in the injected one-shot failure, compares the complete immediate snapshot, retries the same command, and checks the reopened page and roster.",
+    "Raised tests/run_all.py's terminal-file floor from 13 to 14. Updated replay/README.md with accepted process, source, checkpoint, restoration, and scope evidence.",
+    "runs/iteration1300-c073-target-recovery/acceptance.py retains the actual CLI driver, isolated guarded-copy intervention, exact byte restoration, child arguments and streams. invocation-attempts.json indexes the initial caller-path failure and all harness attempts without deleting any attempt."
+  ],
+  "accepted_consumer_run": {
+    "acceptance": "runs/iteration1300-c073-target-recovery/attempt5/acceptance.json",
+    "acceptance_sha256": "7b0445c41bae34808f6fd88c838899663577b10fb00c6ebee4dec39862901840",
+    "invocation_cwd": "C:\\Users\\serfe\\AppData\\Local\\Temp",
+    "child_cwd": "C:\\re\\zlato2re",
+    "processes": [
+      {
+        "label": "fault-retry",
+        "pid": 11880,
+        "exit_code": 0,
+        "timed_out": false,
+        "streams": [
+          "runs/iteration1300-c073-target-recovery/attempt5/fault-retry.stdin.txt",
+          "runs/iteration1300-c073-target-recovery/attempt5/fault-retry.stdout.txt",
+          "runs/iteration1300-c073-target-recovery/attempt5/fault-retry.stderr.txt"
+        ]
+      },
+      {
+        "label": "guarded-missing-scripts-pak",
+        "pid": 23060,
+        "exit_code": 2,
+        "stdout_bytes": 0,
+        "stderr_bytes": 181,
+        "timed_out": false,
+        "streams": [
+          "runs/iteration1300-c073-target-recovery/attempt5/guarded-missing-scripts-pak.stdin.txt",
+          "runs/iteration1300-c073-target-recovery/attempt5/guarded-missing-scripts-pak.stdout.txt",
+          "runs/iteration1300-c073-target-recovery/attempt5/guarded-missing-scripts-pak.stderr.txt"
+        ]
+      },
+      {
+        "label": "fresh-ordinary-route-after-source-restore",
+        "pid": 8424,
+        "exit_code": 0,
+        "timed_out": false,
+        "streams": [
+          "runs/iteration1300-c073-target-recovery/attempt5/fresh-ordinary-route-after-source-restore.stdin.txt",
+          "runs/iteration1300-c073-target-recovery/attempt5/fresh-ordinary-route-after-source-restore.stdout.txt",
+          "runs/iteration1300-c073-target-recovery/attempt5/fresh-ordinary-route-after-source-restore.stderr.txt"
+        ]
+      }
+    ],
+    "checkpoint": {
+      "source": "runs/iteration1299-c073-fresh-reader/attempt3/settled-boundary.json",
+      "copy": "runs/iteration1300-c073-target-recovery/attempt5/settled-boundary.json",
+      "bytes": 1230,
+      "sha256": "18a08eec3448c80d0785622aee87f57cfe16c2b022b4b7f08ab8ae3703f2b98c",
+      "scene": "RL_5",
+      "cell": [57, 69],
+      "camera": [156, 294],
+      "party_members": ["L2_1.P143_Zemfira"]
+    },
+    "target_fault_retry": {
+      "target_callable": "terminal.zemfira_target_hit -> dialogue_entry.zemfira_target_hit",
+      "callable_identity_restored": true,
+      "decoder_resolver_and_page_callable_identities_unchanged": true,
+      "boundary": "closed page; inactive delivery; closed presentation; settled movement; party_repeat; one party member; repeat overrides L23_zevfira_povtor=4.0 and HeroHasParty=2.0 retained",
+      "command_disconnected_and_retried": "talk 618 502",
+      "immediate_full_snapshot_equal": true,
+      "retried_page_keys": [15090, 15088],
+      "source_reply_keys_decimal": [6645, 900],
+      "same_process_pid": 11880
+    },
+    "guarded_source_refusal": {
+      "required_source": "attempt5/guarded-authoritative-copy/Data/scripts.pak",
+      "only_guarded_copy_mutated": true,
+      "refusal_exit_code": 2,
+      "refusal_stdout_empty": true,
+      "refusal_stderr_named_missing_source": true,
+      "sha256_before_and_after_restore": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "restored_byte_exactly_at_same_path": true,
+      "held_sibling_absent_after_restore": true,
+      "all_13_guarded_PAK_and_save_inputs_match_pre_run_hashes_after_run": true,
+      "configured_authoritative_scripts_pak_unchanged": true
+    },
+    "fresh_ordinary_route": {
+      "pid": 8424,
+      "exit_code": 0,
+      "stderr_empty": true,
+      "target_command": "talk 598 502",
+      "source_reply_keys_decimal": [4391, 4443, 568, 6645, 900],
+      "party_repeat_pages": 2
+    },
+    "foreign_invocation_directory": {
+      "path": "C:\\Users\\serfe\\AppData\\Local\\Temp",
+      "before_entry_count": 244,
+      "after_entry_count": 244,
+      "before_and_after_names_sha256": "a30adfb8b3f88702112bb399f2c6a50932368b243ebd35e177c69a94e9e8caa1",
+      "unchanged": true
+    }
+  },
+  "attempt_history": {
+    "index": "runs/iteration1300-c073-target-recovery/invocation-attempts.json",
+    "initial_invocation": "An unquoted Windows script path was consumed by the shell; Python failed to open the mangled path before executing acceptance.py, and no CLI child ran.",
+    "attempt1": "The actual disconnect, snapshot equality, callable restoration and same-command retry passed. A harness predicate omitted retained HeroHasParty=2.0; the guarded-source arm was not reached.",
+    "attempt2": "The guarded CLI refused the missing source and the exact source bytes were restored. The harness then raised KeyError while indexing guarded-path hashes by configured-source path.",
+    "attempt3": "The guarded refusal and same-path byte-exact restoration passed. A harness path predicate compared a normal path with FileNotFoundError's escaped representation.",
+    "attempt4": "The target retry, source refusal/restoration and fresh ordinary route passed; final report construction raised KeyError by reading stderr from the wrong record key.",
+    "attempt5": "Canonical acceptance passed all checks. Attempts1-4 and their streams remain retained."
+  },
+  "actual_result": "The real imported target-hit connection was disconnected only at the closed party-repeat boundary. The complete immediate supported snapshot was equal, the original callable was restored before retry, and the identical ordinary talk reopened the actual party-repeat page in the same process. Separately, the actual loader refused only the guarded copy with required scripts.pak held aside; exact bytes were restored at the same path, all copied PAK/save hashes and the configured authoritative source matched, and a fresh ordinary route passed. This proves calculated PORT_ONLY consumer behavior only, not native runtime, proximity, actor identity, native save parity, or whole-world restoration.",
+  "verification": [
+    "python -B -m unittest tests.test_zemfira_terminal.ZemfiraTerminalTests.test_target_hit_disconnect_preserves_boundary_and_retries_same_talk — 1 passed.",
+    "python -B tests/run_all.py — 595 tests passed; test_zemfira_terminal.py reported 14 and the configured floor of 14 was met."
+  ],
+  "documentation_review": "replay/README.md records the accepted PIDs, exits, checkpoint digest, target-page recovery, scripts.pak refusal/restoration, fresh route, test result, all-attempt index and PORT_ONLY limits.",
+  "next_step": "Iteration1301 continues RE-C073 r2/G2 step5 with the finite integrated pre/post pin gate across dependent routes: product/observer/configuration/name/save/PAK inputs plus all consumed movement/terrain/occupancy, retaining every child and refusal. Review remains due by Iteration1302 or earlier on achieved step5 outcome. Whole project incomplete.",
+  "cycle_id": "RE-C073",
+  "cycle_revision": 2,
+  "global_milestone": "G2"
+}

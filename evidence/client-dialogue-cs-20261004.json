@@ -23091,5 +23091,50 @@
     "inspection_read_only": true,
     "checkpoint_unchanged_after_reader": true,
     "interpretation": "Actual configured CLI writer and distinct fresh ordinary reader passed the supported schema-2 boundary and current-camera target route; calculated PORT_ONLY session continuity only, not a native save or whole-world restore."
+  },
+  "RL5_ITERATION1300_TARGET_RECOVERY": {
+    "iteration": 1300,
+    "cycle_id": "RE-C073",
+    "status": "COMPLETED",
+    "product_record": "evidence/product-iteration-1300.json",
+    "acceptance": "runs/iteration1300-c073-target-recovery/attempt5/acceptance.json",
+    "acceptance_sha256": "7b0445c41bae34808f6fd88c838899663577b10fb00c6ebee4dec39862901840",
+    "checkpoint_sha256": "18a08eec3448c80d0785622aee87f57cfe16c2b022b4b7f08ab8ae3703f2b98c",
+    "checkpoint_bytes": 1230,
+    "process_ids": [
+      11880,
+      23060,
+      8424
+    ],
+    "exit_codes": [
+      0,
+      2,
+      0
+    ],
+    "fault_snapshot_equal": true,
+    "target_callable_restored_before_same_talk_retry": true,
+    "fault_retry_page_keys": [
+      15090,
+      15088
+    ],
+    "fault_source_reply_keys_decimal": [
+      6645,
+      900
+    ],
+    "guarded_required_source": "Data/scripts.pak",
+    "guarded_source_sha256_before_and_after": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "guarded_source_restored_at_same_path": true,
+    "all_guarded_inputs_unchanged": true,
+    "configured_authoritative_scripts_pak_unchanged": true,
+    "fresh_route_source_reply_keys_decimal": [
+      4391,
+      4443,
+      568,
+      6645,
+      900
+    ],
+    "fresh_route_stderr_empty": true,
+    "full_suite_tests": 595,
+    "interpretation": "Actual consumer target-disconnect/same-talk retry and guarded-loader refusal/restoration passed in calculated PORT_ONLY behavior only. No product-source behavior changed; C073 step5 integrated pre/post pins remain open."
   }
 }
