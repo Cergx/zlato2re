@@ -36,7 +36,7 @@
     "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
     "slot0.sav": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
     "slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
-    "slot2.sav": "6bec4c76178a8183b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810",
+    "slot2.sav": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
     "slot3.sav": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
     "slot4.sav": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026",
     "slot5.sav": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027",
@@ -61,7 +61,8 @@
     "Raw source 'Как скажешь, %%HeroName . Только возвращайся, ладно?' and presented 'Как скажешь, Cergx . Только возвращайся, ладно?' remained separate. Rows 892, 4462, 4502 and 15088 were displayed but unoffered.",
     "A one-shot suppression of the shared apply_zemfira_branch policy edge at reply4443 produced refusal before 9741 publication; complete immediate snapshot equality held. The exact callable was restored and the same process retried the same row through the full route.",
     "A copied configured slot1.sav was truncated only at the run-local guarded path; the real configured loader refused it (exit2, short header). Exact bytes were restored at the same path, every guarded input hash matched its source again, and a fresh ordinary full-route child passed.",
-    "Finite before/after product, observer, host configuration, admitted name capture, configured PAK and save pins matched. No authoritative/legacy/configured save mutation, Tk import, audio playback or game/DXWnd process occurred; no resolver/cache replacement was used."
+    "Finite before/after product, observer, host configuration, admitted name capture, configured PAK and save pins matched. No authoritative/legacy/configured save mutation, Tk import, audio playback or game/DXWnd process occurred; no resolver/cache replacement was used.",
+    "SUPERSEDED prior metadata value (historical only, not a live source claim): `source_sha256.slot2.sav` was transcribed as `6bec4c76178a8183b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810`. The correction is `6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23`. Mechanical comparison of all 13 configured source inputs found this was the only ledger mismatch; final acceptance before/after pin sets and current configured slot2 bytes agree with the corrected digest. No consumer rerun is required; see `reviews/archive/RE-C069/review-verification-r1.json`."
   ],
   "tests": [
     "python -B tests/test_zemfira_terminal.py: 5 tests passed.",

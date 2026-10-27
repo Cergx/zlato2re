@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "next_cycle": "RE-C070",
+  "metadata": {
+    "cycle_id": "RE-C070",
+    "revision": 1,
+    "review_baseline": 1290,
+    "N": 4
+  },
+  "active_starts": [],
+  "active_reports": [],
+  "closed_starts": [
+    1290
+  ],
+  "closed_reports": [
+    1290
+  ],
+  "archives_still_byte_exact": true,
+  "state_and_status_unchanged": true,
+  "next_plan_sha256": "9daaf6be09de579d13707b1df5f872885820889c141ac6bd4999b442d1b5f600",
+  "active_reports_sha256": "512bfad523a14114a7e0d2821d069737a5e82590ff3dcc7298243ec1a7d81cc0",
+  "reporter_input_path": "reviews/archive/RE-C069/reporter-inputs.json",
+  "reporter_input_sha256": "e3c752f77ce604fa95c226a8d8fad481a844ccdbb19492584e7cb55d47b89be7"
+}

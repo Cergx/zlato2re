@@ -1,129 +1,141 @@
-<!-- re-plan {"cycle_id":"RE-C069","revision":1,"status":"active","type":"Foreground-free authored companion order and party-session continuity","global_milestone":"G2","baseline_iteration":1289,"review_baseline":1289,"N":3,"latest_review":"reviews/review-RE-C068-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C070","revision":1,"status":"active","type":"Foreground-free admitted RL_5 movement and companion-session integration","global_milestone":"G2","baseline_iteration":1290,"review_baseline":1290,"N":4,"latest_review":"reviews/review-RE-C069-r1.md"} -->
 
-# RE-C069 — Issue a supported companion order in the live party dialogue
+# RE-C070 — Walk and continue the same admitted companion session
 
 ## Coherent outcome and accounting
 
-Extend the EXISTING foreground-free Zemfira terminal with the already-supported
-authored ALL_TARGET order and its bounded stored-policy reader. One actual
-stdin/stdout session must issue the order, close/re-enter, then remove/add-back
-the companion through C068's route while retaining the same named policy state.
-This is a usable supported order plus mixed session continuity, not a new shell,
-copied graph, diagnostic decision dictionary or new AI behavior.
+Extend the EXISTING foreground-free Zemfira terminal with the EXISTING bounded
+RL_5 GroundMovement consumer. One actual stdin/stdout session must issue the
+supported ALL_TARGET order, source-close568, walk to a supported arrival,
+explicitly re-enter, remove/add-back the companion and walk again without
+recreating movement or losing named policy/session/roster state.
+This is a usable movement/dialogue loop, not a second terminal, copied planner,
+new policy branch, direct coordinate assignment or natural actor admission.
 
-C069r1/G2/N3,baseline/review1289,zero starts/reports;first1290,reviewby1292.
+C070r1/G2/N4,baseline/review1290,zero starts/reports;first1291,reviewby1294.
 N budgets one interval,not a quota;normally3–5 dependent starts,hard max10
-unique starts including failed/interrupted work. Combine producer/caller
-inspection,implementation and actual consumer proof; no one-query milestones.
+unique starts including failed/interrupted work. Source/caller and actual input
+producers→supported implementation→actual intended consumer form ONE outcome;
+do not allocate one cycle/start per query,fixture or missing acceptance edge.
 
-C068 CLOSED COMPLETED finalr1/G2: ONE completed start/report1289,none unfinished;
-1/4 interval,1/10 cycle,three interval/nine ceiling starts unused. Actual
-886/topic6645→899/900 removal,session4/close,15090/15088 add-back and repeated
-re-entry accepted with scoped Cergx/raw source retention and both independent
-recoveries.31 finite pre/post/current pins agree. Calculated PORT_ONLY only.
-All previous PARTIAL/native/GUI verdicts remain unchanged;project incomplete.
+C069 CLOSED COMPLETED finalr1/G2:ONE completed start/report1290,none unfinished;
+1/3 interval,1/10 cycle,two interval/nine ceiling starts intentionally unused.
+Final attempt2 ordinary mixed route,shared4443 ablation/exact same-process retry
+and guarded loader refusal/exact same-path restore/fresh route accepted.
+All32 finite pre/post/current pins agree. Product1290 slot2 digest transcription
+correction is assigned to default;final acceptance/current input agree.
+Calculated PORT_ONLY only;all prior PARTIAL/native/GUI verdicts unchanged.
 
-## Necessary existing producers and reuse
+## Necessary producers and reuse
 
-- Reuse `replay/zemfira_terminal.py` admission,stage-before-publication,
-  command loop and C068 party path. Inspect current exact packaged D143 effects
-  for4391→4394→4443→9741/568 and568 close BEFORE offering them. C037's bounded
-  named ALL_TARGET/code1 setter/reader is reuse,not native selected-reply parity.
-- Reuse `replay/input_play.py` `_calculated_zemfira_page`,
-  `apply_zemfira_branch`; `replay/party.py` `AllyPolicyState.policy_of`,
-  `flag_of`,`readback`,`apply_policy_command`; shared effect staging must
-  remain load-bearing. No terminal-only policy setter or copied evaluator.
-  No requirement to recover a new combat/AI reader or all policy branches.
-- Configured UNIQUE RL_5 save,exact person/resource/D143 binding,admitted
-  roster and scoped slot1 Cergx remain mandatory. Keep real loader errors and
-  strict token formatter; no synthetic saved rows,foreign Hero/Вертас name,
-  guessed initial policy/flag,LIFE,threshold or target. Unknown policy is
-  unknown,not default code0. Use actual stored reader,not last-command echo.
-- Native command lookup uses dialogue-partner-group context; port uses the
-  admitted hero roster and names the partner. Preserve that limitation.
-  Code1 readback is POLICY_SET with decision_supported:false,not attack.
-  Do not invoke zero-order evaluation or expose misleading general AI prose.
-- Re-entry after source-supported568 must consume current session/roster
-  rather than reconstruct a fresh terminal. After900 retain the supported
-  session4→15090 add-back route. Shared current application retains stored
-  policy when no new order is present; removal/add-back retention is explicit
-  calculated session policy,not native actor teardown/recreation evidence.
+- Reuse `replay/zemfira_terminal.py` configured RL_5/D143/name admission,
+  staged page/effect publication,stored policy reader and party-session loop.
+  Preserve current offered/unoffered keys and real loader errors.
+- Reuse `replay/ground_movement.py` `GroundMovement(use_native_occupancy=True)`,
+  `command_screen`,`advance`,`controlled`,`current_cell`,route and arrival state;
+  `replay/ground_routes.py` `NativeRouteWorld` and its domain/refusal semantics.
+  No replacement path planner,movement integrator,synthetic occupancy or
+  frozen-control mode as normal play. Use already admitted default snapshot.
+- Inspect actual producer files FIRST:
+  `evidence/scenarios/slot1-rl5-movement.json`,
+  `slot1-rl5-terrain-routing.json`,`slot1-rl5-terrain-detours.json`.
+  Resolve identity,initial world,camera,timing,terrain and selected snapshot
+  through existing loaders. Pin the exact consumed snapshot and these files;
+  do not use unrelated captured actor positions as one same-time world.
+- Controlled movement entity is the admitted selected HERO projection,not
+  Zemfira,the authored speaker or a newly recovered native identity join.
+  Movement's entity-slot mapping and named dialogue roster have distinct scope.
+  Keep that explicit;removing Zemfira must not remove/rebind the controlled hero.
+- Share existing session/policy application. Unknown policy/flag stays unknown;
+  code1 remains POLICY_SET/decision_supported:false. Stored named policy is not
+  combat,formation,companion movement or a downstream AI consequence.
 
 ## Dependent work and observable acceptance
 
-1. Inspect exact source/caller/effect signatures and admit only the finite
-   4391/4443/568 route in the current terminal. Preserve C0686645/900/15090
-   offered/unoffered boundaries. Prepare policy,session,roster,delivery and
-   presentation before commit; errors publish no partial order/success page.
-   Extend ordinary `inspect` with structured stored policy/readback for the
-   supported named person,clearly distinguishing unknown,stored and active
-   roster membership. Do not use object repr or cached result as state oracle.
-2. Through an ACTUAL ordinary stdin/stdout child on configured inputs:
-   inspect initial unknown order;choose4391→4394 then4443;observe source-generated
-   9741/568 and named code1/CMD_ALLY_ALL_TARGET/POLICY_SET from the real stored
-   reader,decision_supported:false. Select source-supported568 close;ordinary
-   re-entry shows the supported current initial page with policy retained.
-   Then6645→899→900 removes Zemfira and closes with session4;inspect absent
-   roster separately from retained named policy. Re-enter15090/15088 to restore
-   exactly one member/HeroHasParty2 and inspect unchanged stored code1/readback.
-   PORT_ONLY dismiss and second re-entry must not duplicate/reset the member
-   or order. Persisted configured save values remain unchanged.
-3. Refuse invalid,unoffered,closed/stale-context choices and unsupported order
-   routes with immediate full supported-state equality: page/source/presented
-   lines,delivery/presentation,session overrides,roster,stored policy/flag and
-   existing decision state. Keep892,4462,4502,15088/deeper routes unoffered
-   unless separately authorized; no extra sibling branch as a completion quota.
-   `inspect`/help/quit/EOF stay read-only,no save or new persistence.
-4. On one final finite pre/post-pinned product/observer/input revision,
-   disconnect ONLY the real shared policy-application edge at ordinary4443
-   before commit. Observe honest refusal with immediate supported-state equality
-   and no9741 success publication;restore the EXACT callable,then retry the
-   SAME ordinary choice in the SAME process and complete the mixed loop above.
-   Separately remove/corrupt one actual required graph/save/name input in
-   GUARDED PROJECT COPIES through the real configured loader;refuse before
-   publication,restore exact bytes at the SAME path,and run a fresh ordinary
-   full-route child. No resolver replacement/private-cache reset.
+1. Add a documented ordinary movement command to the SAME command loop,using
+   unscaled viewport coordinates understood by `command_screen` (name the
+   coordinate space). Offer it only at an inactive/closed dialogue boundary.
+   Active-page refusal is explicit PORT_ONLY terminal policy,not native gating.
+   Drive existing `advance` until supported settled arrival;do not snap,teleport,
+   overwrite coordinates or report acceptance as arrival. A synchronous bounded
+   walk suffices;no background scheduler,watcher or general event-loop framework.
+   Preserve existing EOF/quit/no-save semantics. Read-only inspect reports actual
+   live controlled ID,world/float/cell,destination,route/moving/turning,snapshot,
+   stored policy and roster separately. Inspection does not advance simulation.
+2. Implement the minimum safe shared-caller integration. Prepare command effects
+   before publication so command failure cannot corrupt the retained session.
+   Preserve hero position/float/timing state and same mover across re-entry,
+   policy and roster transitions. Preserve session/roster/policy/delivery during
+   movement. Keep caller diagnostics separate from gameplay-state invariants;
+   no unnecessary global refactor or generic transaction abstraction.
+3. On actual configured stdin/stdout child,inspect unknown initial order and
+   admitted movement inputs;refuse walking while current dialogue is active.
+   Ordinary4391→4394→4443→9741/568 stores code1;568 closes. Walk through an
+   existing supported target selected from the pinned domain,observe at least
+   one genuine intermediate movement state and final shared-mover arrival.
+   Re-enter886 without moving/resetting hero or losing policy;then ordinary
+   6645→899→900 removes/session4 closes. Inspect absent roster separately from
+   retained order and unchanged hero;re-enter15090/15088 to restore exactly one
+   member/HeroHasParty2. PORT_ONLY dismiss,issue a SECOND supported walk from
+   the actual first arrival,then re-enter with position and policy retained.
+   No private position restoration between legs;no claim of physical NPC
+   proximity or native dialogue admission. Configured saves remain unchanged.
+4. Refuse malformed,out-of-viewport,blocked/out-of-domain movement and existing
+   invalid/unoffered/closed reply input without partial state publication.
+   Compare full supported gameplay snapshots immediately before/after refusal:
+   movement world/float/cell/route/clock/heading and page/source/presented text,
+   delivery/presentation,session,roster,stored policy/flag and decision state.
+   A readable diagnostic may change,but no hidden advancing inspector or
+   replacing the terminal/mover to make equality pass.
+5. On ONE final finite pre/post-pinned product/observer/input revision,disconnect
+   ONLY the real shared movement-command application edge before publication.
+   The SAME ordinary walk must refuse without displacement/success/arrival or
+   policy/session/roster mutation. Restore the EXACT callable,then retry SAME
+   ordinary command in SAME process and complete the linked route above.
+   Separately corrupt/remove one actual already-configurable required input
+   in GUARDED PROJECT COPIES through the real configured loader;refuse before
+   admission,restore exact bytes at SAME path,and run a FRESH ordinary full-loop
+   child. Reusing the existing save/name input override is sufficient;do not
+   add a fixture resolver/configuration framework or private cache reset.
 
-Retain actual argv/stdin/stdout/stderr/exits,exact generated keys and raw versus
-presented lines,stored-reader results and immediate state comparisons. Pin the
-terminal,shared caller/evaluator/party/entry/formatter/delivery,observer,actual
-configured save/PAKs/name/configuration before first and after last consumer.
-Finite consumed-input pins,not a new import audit or manifest framework.
-Add only useful uncertain-boundary regressions,update affected contracts and
-`replay/README.md`. Parent runs checks after owner work; fixtures/unit tests
-alone are intermediate,not intended-consumer acceptance.
+Retain actual argv/stdin/stdout/stderr/exits,exact selected keys,coordinate space,
+intermediate and settled mover state,live policy reads and immediate equality.
+Pin product/observer/configuration/save/PAK/name AND all consumed movement
+scenario/terrain/occupancy producers before first and after last consumer.
+Finite consumed-input pins,not another import census/manifest framework.
+Only useful uncertain-boundary regressions;update affected contracts and
+`replay/README.md`. Parent runs checks after owner work;tests/fixtures alone
+are intermediate,not intended-consumer acceptance.
 
 ## Scope, reviews and safety
 
-Distinct same-consumer integration of C037 policy and C068 party continuity.
-No C038 decision/downstream-consumer campaign,zero-order4462/FLEE,4502,new
-LIFE/threshold/target/flag producer,combat/AI effects,formation or movement.
-No C034 native reply/identity,C042 checkpoint,C045 removal,C062 movement,
-C063 save GUI,trade/travel/VM/audio or other parked acceptance revival.
-No Tk/window/desktop input or attendance probe,native process/debugger,new
-checkpoint/schema,framework,second terminal,role/driver/security change.
-Speaker remains authored label;name/roster captured/admitted;session and policy
-continuity calculated PORT_ONLY. Native identity/reply/close/actor lifecycle/
-policy decision/world/save parity remain unsupported.
+Distinct foreground-free integration of admitted RL_5 movement with completed
+C068/C069 party/order behavior. C062 L1_3 native movement acceptance stays PARTIAL;
+no parked C038 decision,C034 identity/reply,C042 checkpoint,C045 lifecycle,
+C063 save GUI,trade/travel/equipment/VM/audio or native parity campaign.
+No Tk/desktop/attendance probe,native game/debugger,new native capture,
+checkpoint/schema,second terminal,role/driver/security change. No new movement
+quadrant/general route/camera-follow/formation requirement. Manual explicit
+re-entry is admitted PORT_ONLY,not NPC proximity. Fixed occupancy is captured,
+not dynamic world simulation. Whole project incomplete.
 
 Review early only on achieved outcome,materially invalidated route/scope,
-necessary protected-file change or repeated equivalent failures without a useful
+necessary protected-file change or repeated equivalent failures without useful
 in-plan alternative;mandatory before N/hard ceiling exceeded. Default may fix
-local harness/query issues and follow required dependencies within target,
+local harness/query issues and follow necessary dependencies within target,
 without review-per-obstacle. Optimization UNMEASURED,no benchmark objective.
 
-Resolve paths with automation.host_paths;guard each intentional destination
-inside project_root,outside authoritative/legacy roots. Protected inputs
-immutable;input interventions only guarded project copies,no runtime changes.
-STOP/pause/mode/single-primary/ownership/accounting/reporting stand;only operator
-clears STOP. UA-C023-ATTACH optional/dormant,UA-OMO-VERSION fulfilled;no user
-prerequisite or renewed authorization gate.
+Resolve paths through automation.host_paths;guard every intentional destination
+inside project_root,outside authoritative/legacy roots. Input interventions
+only guarded project copies;no runtime changes. STOP/pause/mode/single-primary/
+ownership/accounting/reporting stand;only operator clears STOP.
+UA-C023-ATTACH optional/dormant,UA-OMO-VERSION fulfilled;no user prerequisite.
 
-Latest review:`reviews/review-RE-C068-r1.md` (`close_completed`).
-Verbatim C068r1 plan/all starts/reports and closure:`reviews/archive/RE-C068/`.
-Ready receipt:`reviews/transitions/RE-C068-to-RE-C069.json`. Default verifies
-actual strategist bridge and verify-transition,aligns sole factual NEXT at1289,
-activates,then completes ONE verified closed-C068 @task result from
-`reviews/archive/RE-C068/reporter-inputs.json` and acknowledges BEFORE begin1290.
+Latest review:`reviews/review-RE-C069-r1.md` (`close_completed`).
+Verbatim C069r1 plan/all starts/reports and closure:`reviews/archive/RE-C069/`.
+Ready receipt:`reviews/transitions/RE-C069-to-RE-C070.json`. Default verifies
+actual strategist bridge and verify-transition,aligns sole factual NEXT at1290,
+activates,then completes ONE verified closed-C069 @task result from
+`reviews/archive/RE-C069/reporter-inputs.json` and acknowledges BEFORE begin1291.
 Reviewer does not edit STATE/status/RESULTS_RU/code/evidence,activate,dispatch,
 start RE,run tests/builds/game or stage/commit. LOOP intentionally unchanged.

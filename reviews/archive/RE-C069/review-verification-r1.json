@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C069",
+  "review_kind": "offline_retained_record_and_hash_inspection",
+  "acceptance_path": "runs/iteration1290-c069-terminal-policy/attempt2/acceptance.json",
+  "acceptance_sha256": "61447dd8c5c92958c2facff3050ba5d9bbcd5490a5784192895772d944e46741",
+  "evidence_path": "evidence/product-iteration-1290.json",
+  "evidence_sha256_at_review": "6a848210b1e9470fc7f3382a672b22dde9de3113064b5665c8dd51fd8ea9949d",
+  "starts": [
+    {
+      "iteration": 1290,
+      "iteration_id": "Iteration1290",
+      "cycle_id": "RE-C069",
+      "started_utc": "2026-10-27T11:39:04.473802+00:00"
+    }
+  ],
+  "reports": [
+    {
+      "iteration": 1290,
+      "iteration_id": "Iteration1290",
+      "cycle_id": "RE-C069",
+      "outcome": "completed",
+      "body_sha256": "53a00a6336b4771a66e50384183804d4274db36c5a75924bb2bd5c3bf61e8988"
+    }
+  ],
+  "counted_starts": 1,
+  "finalized_reports": 1,
+  "unfinished_iterations": [],
+  "pins_pre_post_equal": true,
+  "current_pin_count": 32,
+  "pin_population": {
+    "product": 14,
+    "observer": 3,
+    "configuration_and_admitted_name": 2,
+    "configured_paks_and_saves": 13
+  },
+  "current_pins": {
+    "automation/host_paths.py": {
+      "expected": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2",
+      "current": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2",
+      "match": true
+    },
+    "replay/README.md": {
+      "expected": "8494ed432cafbb138c2cfe5805da236bde9f9274371bdd76afb87a34d9d3ed9e",
+      "current": "8494ed432cafbb138c2cfe5805da236bde9f9274371bdd76afb87a34d9d3ed9e",
+      "match": true
+    },
+    "replay/cs_dialogue.py": {
+      "expected": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+      "current": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+      "match": true
+    },
+    "replay/dialogue_delivery.py": {
+      "expected": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795",
+      "current": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795",
+      "match": true
+    },
+    "replay/dialogue_entry.py": {
+      "expected": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+      "current": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+      "match": true
+    },
+    "replay/dialogue_text.py": {
+      "expected": "7d9e769cc7f28029731b9ffd3657119c71dcebaf7af141075a827ca39999aa9a",
+      "current": "7d9e769cc7f28029731b9ffd3657119c71dcebaf7af141075a827ca39999aa9a",
+      "match": true
+    },
+    "replay/host_data.py": {
+      "expected": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+      "current": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+      "match": true
+    },
+    "replay/input_play.py": {
+      "expected": "eaacece2eb11e36400521893fd7fee4e7632218f812bd3f02bf7f565367e20c3",
+      "current": "eaacece2eb11e36400521893fd7fee4e7632218f812bd3f02bf7f565367e20c3",
+      "match": true
+    },
+    "replay/interaction.py": {
+      "expected": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+      "current": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+      "match": true
+    },
+    "replay/pak_reader.py": {
+      "expected": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+      "current": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+      "match": true
+    },
+    "replay/party.py": {
+      "expected": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588",
+      "current": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588",
+      "match": true
+    },
+    "replay/save_reader.py": {
+      "expected": "f68ba5d761fb785b88404602e8dbfff4cae6f81c590cb77b34ec2104412c5cf2",
+      "current": "f68ba5d761fb785b88404602e8dbfff4cae6f81c590cb77b34ec2104412c5cf2",
+      "match": true
+    },
+    "replay/zemfira_terminal.py": {
+      "expected": "970b9eddd278feef05be6672e8a968d977dde5531cd4bd0926f256eca62d98d7",
+      "current": "970b9eddd278feef05be6672e8a968d977dde5531cd4bd0926f256eca62d98d7",
+      "match": true
+    },
+    "tests/run_all.py": {
+      "expected": "342f4ea6374d2857acae69b4fc7515c3ec48ada8a60d8693eb1fe3aab818fcdd",
+      "current": "342f4ea6374d2857acae69b4fc7515c3ec48ada8a60d8693eb1fe3aab818fcdd",
+      "match": true
+    },
+    "tests/test_zemfira_terminal.py": {
+      "expected": "74c005655d94780f9ae3bec4ddc98a3c0e3882bf38e9db4296d3c511085cd523",
+      "current": "74c005655d94780f9ae3bec4ddc98a3c0e3882bf38e9db4296d3c511085cd523",
+      "match": true
+    },
+    "runs/iteration1290-c069-terminal-policy/acceptance.py": {
+      "expected": "97c6ab1eab875af4a41ab6bd66bc4133e74a7afaea9b04b1b11dfce26b597554",
+      "current": "97c6ab1eab875af4a41ab6bd66bc4133e74a7afaea9b04b1b11dfce26b597554",
+      "match": true
+    },
+    "runs/iteration1290-c069-terminal-policy/acceptance_attempt2.py": {
+      "expected": "7f65e602ab14063488adea915845021c78f56fb9d3c04d76945d6cb4ac10b676",
+      "current": "7f65e602ab14063488adea915845021c78f56fb9d3c04d76945d6cb4ac10b676",
+      "match": true
+    },
+    "C:\\re\\zlato2game\\Data\\levels.pak": {
+      "expected": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "current": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "match": true
+    },
+    "C:\\re\\zlato2game\\Data\\scripts.pak": {
+      "expected": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "current": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "match": true
+    },
+    "C:\\re\\zlato2game\\Data\\sdb.pak": {
+      "expected": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "current": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "match": true
+    },
+    "C:\\re\\zlato2game\\Saves\\slot0.sav": {
+      "expected": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+      "current": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+      "match": true
+    },
+    "C:\\re\\zlato2game\\Saves\\slot1.sav": {
+      "expected": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "current": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "match": true
+    },
+    "C:\\re\\zlato2game\\Saves\\slot2.sav": {
+      "expected": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+      "current": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+      "match": true
+    },
+    "C:\\re\\zlato2game\\Saves\\slot3.sav": {
+      "expected": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+      "current": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+      "match": true
+    },
+    "C:\\re\\zlato2game\\Saves\\slot4.sav": {
+      "expected": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026",
+      "current": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026",
+      "match": true
+    },
+    "C:\\re\\zlato2game\\Saves\\slot5.sav": {
+      "expected": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027",
+      "current": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027",
+      "match": true
+    },
+    "C:\\re\\zlato2game\\Saves\\slot6.sav": {
+      "expected": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811",
+      "current": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811",
+      "match": true
+    },
+    "C:\\re\\zlato2game\\Saves\\slot7.sav": {
+      "expected": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810",
+      "current": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810",
+      "match": true
+    },
+    "C:\\re\\zlato2game\\Saves\\slot8.sav": {
+      "expected": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168",
+      "current": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168",
+      "match": true
+    },
+    "C:\\re\\zlato2game\\Saves\\slot9.sav": {
+      "expected": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60",
+      "current": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60",
+      "match": true
+    },
+    "local/host.json": {
+      "expected": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+      "current": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+      "match": true
+    },
+    "evidence/rl5-hero-name-capture.json": {
+      "expected": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d",
+      "current": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d",
+      "match": true
+    }
+  },
+  "connection_snapshot_before_after_equal": true,
+  "immediate_next_stdout_policy_and_page_equal_to_pre_refusal": true,
+  "injection_count": 1,
+  "exact_callable_restored": true,
+  "child_exits": [
+    0,
+    0,
+    2,
+    0
+  ],
+  "guarded_inputs_restored_and_current_hashes_match": true,
+  "ledger_metadata_corrections_for_default": [
+    {
+      "name": "slot2.sav",
+      "ledger": "6bec4c76178a8183b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810",
+      "acceptance_and_current": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23"
+    }
+  ],
+  "tests_and_consumer_not_rerun": true,
+  "parent_recorded_tests": {
+    "focused": 5,
+    "full_suite": 586
+  },
+  "limits": "Calculated PORT_ONLY only. No native identity/reply/close/AI/actor lifecycle/movement/save parity; project incomplete.",
+  "optimization": "UNMEASURED"
+}

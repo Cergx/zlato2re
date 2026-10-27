@@ -1,16 +1,11 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C069",
+  "active_cycle": "RE-C070",
   "last_transition": {
-    "id": "RE-C068-to-RE-C069",
-    "receipt": "reviews/transitions/RE-C068-to-RE-C069.json"
+    "id": "RE-C069-to-RE-C070",
+    "receipt": "reviews/transitions/RE-C069-to-RE-C070.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C069",
-    "reason": "RE-C069 r1 acceptance achieved in Iteration1290: the actual mixed consumer and both exact-recovery gates passed; strategic decision required before another start.",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -23,14 +18,21 @@
   ],
   "reporting": null,
   "last_review": {
-    "cycle_id": "RE-C066",
+    "cycle_id": "RE-C069",
     "revision": 1,
-    "review_path": "reviews/review-RE-C066-r1.md",
-    "receipt": "reviews/transitions/RE-C066-to-RE-C067.json",
-    "disposition": "reviews/archive/RE-C066/closure.json",
+    "review_path": "reviews/review-RE-C069-r1.md",
+    "receipt": "reviews/transitions/RE-C069-to-RE-C070.json",
+    "disposition": "reviews/archive/RE-C069/closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261027T092855Z-9a3a9d57",
-    "decision": "close_completed"
+    "agent_id": "20261027T121855Z-8e8780a1",
+    "decision": "close_completed",
+    "authorized": {
+      "revision": 1,
+      "review_budget": 3,
+      "review_baseline": 1289,
+      "cycle_hard_max": 10,
+      "starts_preserved": [1290]
+    }
   }
 }

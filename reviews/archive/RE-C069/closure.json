@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C069",
+  "final_revision": 1,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "iteration_range": [
+    1290,
+    1290
+  ],
+  "iterations": [
+    1290
+  ],
+  "counted_starts": 1,
+  "finalized_reports": 1,
+  "unfinished_iterations": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "research_only_iteration_ids": [],
+  "completed_iteration_ids": [
+    1290
+  ],
+  "partial_iteration_ids": [],
+  "durable_starts": [
+    {
+      "iteration": 1290,
+      "iteration_id": "Iteration1290",
+      "cycle_id": "RE-C069",
+      "started_utc": "2026-10-27T11:39:04.473802+00:00"
+    }
+  ],
+  "recorded_outcomes": {
+    "1290": "completed"
+  },
+  "baseline_iteration": 1289,
+  "review_baseline": 1289,
+  "N": 3,
+  "interval_started_iterations": [
+    1290
+  ],
+  "cycle_hard_max": 10,
+  "hard_max_reached": false,
+  "unused_interval_starts": 2,
+  "unused_cycle_starts": 9,
+  "outcome": "Accepted same configured foreground-free Zemfira session: authored ALL_TARGET/code1 fresh stored readback,568 close/re-entry,party removal/session4/add-back and later dismissal/re-entry retain policy without duplicate member. Independent shared4443 edge suppression/exact callable same-process retry and guarded real-loader refusal/exact same-path bytes/fresh full-route retry accepted on final attempt2 pins. Calculated PORT_ONLY only; project incomplete. Ledger slot2 digest transcription correction assigned to default; acceptance and current input pins agree.",
+  "review_path": "reviews/review-RE-C069-r1.md",
+  "review_sha256": "bdc1ba0c5f24e1cb46bd2d2bed31721647201595bf0ba3d00e2226c66ee77694",
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C069/task-plan-r1.md",
+      "sha256": "4534a6deb7fabc8745cd2af74dbfcffb5f5267b64b5031cb4f5f4812625d2a68"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C069/iteration-reports.md",
+      "sha256": "c2b91584a01c3cba79a1f2c42c7c82e6d47d8b07779bf7574247d6aa062b9413"
+    }
+  ],
+  "reporter_required": true,
+  "next_cycle": "RE-C070"
+}

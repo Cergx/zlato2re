@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "archives_byte_exact": true,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C069/task-plan-r1.md",
+      "sha256": "4534a6deb7fabc8745cd2af74dbfcffb5f5267b64b5031cb4f5f4812625d2a68"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C069/iteration-reports.md",
+      "sha256": "c2b91584a01c3cba79a1f2c42c7c82e6d47d8b07779bf7574247d6aa062b9413"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C069/closure.json",
+      "sha256": "3398d44e474d9d011a081782dbce1e46530385afe6d9a432afb51a9fa7b8e2bf"
+    }
+  ],
+  "preserved_starts": [
+    1290
+  ],
+  "preserved_reports": [
+    1290
+  ],
+  "next_plan": {
+    "cycle_id": "RE-C070",
+    "revision": 1,
+    "status": "active",
+    "type": "Foreground-free admitted RL_5 movement and companion-session integration",
+    "global_milestone": "G2",
+    "baseline_iteration": 1290,
+    "review_baseline": 1290,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C069-r1.md"
+  },
+  "next_plan_sha256": "9daaf6be09de579d13707b1df5f872885820889c141ac6bd4999b442d1b5f600",
+  "state_unchanged": true,
+  "status_unchanged": true,
+  "review_sha256": "bdc1ba0c5f24e1cb46bd2d2bed31721647201595bf0ba3d00e2226c66ee77694"
+}

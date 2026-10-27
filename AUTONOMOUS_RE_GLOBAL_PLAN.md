@@ -405,22 +405,39 @@ All31 finite before/after/current pins match;parent focused2/full583 recorded,
 not rerun by reviewer. No native reply/actor/speaker/close,movement/AI or save
 parity. Review:reviews/review-RE-C068-r1.md;archive:reviews/archive/RE-C068/.
 
-**Selected RE-C069r1/G2,N3**,baseline/review1289,zero starts,next1290/by1292.
-Extend SAME foreground-free Zemfira consumer with existing authored
-4391→4394→4443→9741/568 ALL_TARGET/code1 and bounded stored-policy readback,
-568 close/re-entry then C068 removal/add-back with same named policy retained.
-Reuse actual configured/admitted inputs,shared calculation/application and
-AllyPolicyState reader;no direct dictionary setter or command-echo oracle.
-Independent policy-edge refusal/exact callable same-choice retry and real
-required-input refusal/same-path restoration/fresh full mixed-route proof.
-This is integrated stored order/party-session continuity,NOT C038 AI decision,
-new zero-order4462/4502 branch quota,native actor lifecycle or parked acceptance.
-Ready receipt:reviews/transitions/RE-C068-to-RE-C069.json;default verifies actual
-bridge/transition,aligns sole NEXT,activates and completes ONE verified closed-C068
-result using reviews/archive/RE-C068/reporter-inputs.json BEFORE begin1290.
-No Tk/native/desktop/attendance campaign,role/driver/STOP change,user prerequisite
-or renewed approval gate. LOOP unchanged;UA IDs retained. Optimization UNMEASURED;
-whole project incomplete;all prior verdicts/reporting/accounting stand.
+**RE-C069 CLOSED COMPLETED finalr1/G2**,acceptance_met:true,1290=1/10.
+ONE canonical COMPLETED start/report,no unfinished IDs;baseline/review1289,N3,
+two interval/nine ceiling starts intentionally unused. Same actual foreground-free
+consumer issues4391→4394→4443→9741/568,reads shared code1 CMD_ALLY_ALL_TARGET
+as POLICY_SET/decision_supported:false,then source568 close/re-entry and
+6645/900 removal/session4 plus15090 add-back retain named order,one member.
+Raw/token presentation and unknown initial policy preserved. Shared4443
+suppression/exact callable same-process retry and real guarded loader refusal/
+exact same-path restore/fresh full route accepted. Final attempt2 all32 finite
+pre/post/current pins agree. Parent focused5/full586 recorded,not rerun by
+reviewer. Product1290 slot2 digest transcription correction assigned to default;
+acceptance/current input pins agree. Calculated PORT_ONLY,not native identity/
+reply/close/AI/actor lifecycle/world/save parity. Prior PARTIAL verdicts unchanged.
+Review:`reviews/review-RE-C069-r1.md`;archive:`reviews/archive/RE-C069/`.
+
+**Selected RE-C070r1/G2,N4**,baseline/review1290,zero starts,next1291/by1294.
+Connect EXISTING admitted GroundMovement/NativeRouteWorld producers to SAME
+foreground-free terminal:order→source568 close→walk to actual settled arrival→
+manual re-entry→remove/add-back→second supported walk/re-entry with same mover,
+named policy and party session retained. Inspect/pin actual scenario,terrain,
+occupancy and configured dialogue inputs;no copied planner or coordinate writes.
+Movement controls the admitted hero projection,not Zemfira. Active-dialogue
+movement refusal and explicit re-entry are PORT_ONLY policies,not natural
+actor/proximity/native gating. Require actual ordinary stdin/stdout loop plus
+independent movement-edge failure/exact same-command same-process retry and
+real configured-input refusal/exact same-path restore/fresh complete loop.
+This is NOT C062's parked L1_3 native acceptance,C038 AI or C042 checkpoint.
+Ready receipt:`reviews/transitions/RE-C069-to-RE-C070.json`;default verifies
+actual bridge/transition,aligns sole NEXT,activates and completes ONE verified
+closed-C069 result using `reviews/archive/RE-C069/reporter-inputs.json`
+BEFORE begin1291. No Tk/native/desktop/attendance campaign,role/driver/STOP
+change,user prerequisite or renewed approval gate. LOOP unchanged;UA IDs
+retained. Optimization UNMEASURED;whole project incomplete;prior accounting stands.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched

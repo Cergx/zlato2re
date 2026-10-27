@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "status": "archives_verified_before_plan_and_reports_reset",
+  "closed_cycle": "RE-C069",
+  "next_cycle": "RE-C070",
+  "factual_high_water": 1290,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C069/task-plan-r1.md",
+      "sha256": "4534a6deb7fabc8745cd2af74dbfcffb5f5267b64b5031cb4f5f4812625d2a68"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C069/iteration-reports.md",
+      "sha256": "c2b91584a01c3cba79a1f2c42c7c82e6d47d8b07779bf7574247d6aa062b9413"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C069/closure.json",
+      "sha256": "3398d44e474d9d011a081782dbce1e46530385afe6d9a432afb51a9fa7b8e2bf"
+    }
+  ],
+  "state_sha256_untouched": "fb8d309707f11964a26d217c3da357e281270a7b976371b9245942d75ddd5c53",
+  "workflow_status_sha256_untouched": "5ca9e6fbbd75728eab2019580b153ba51462ead9e4df597ab0ae4fca15649b7c",
+  "accounting": {
+    "starts": [
+      1290
+    ],
+    "reports": [
+      1290
+    ],
+    "unfinished": []
+  },
+  "review_path": "reviews/review-RE-C069-r1.md",
+  "review_sha256": "bdc1ba0c5f24e1cb46bd2d2bed31721647201595bf0ba3d00e2226c66ee77694"
+}

@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C069",
+  "cycle_closed": true,
+  "status": "completed",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "project_complete": false,
+  "final_revision": 1,
+  "iteration_range": [
+    1290,
+    1290
+  ],
+  "iterations": [
+    1290
+  ],
+  "counted_starts": 1,
+  "finalized_reports": 1,
+  "completed_iteration_ids": [
+    1290
+  ],
+  "partial_iteration_ids": [],
+  "unfinished_iterations": [],
+  "unused_interval_starts": 2,
+  "unused_cycle_starts": 9,
+  "hard_max_reached": false,
+  "archived_plan_path": "reviews/archive/RE-C069/task-plan-r1.md",
+  "archived_plan_sha256": "4534a6deb7fabc8745cd2af74dbfcffb5f5267b64b5031cb4f5f4812625d2a68",
+  "archived_reports_path": "reviews/archive/RE-C069/iteration-reports.md",
+  "archived_reports_sha256": "c2b91584a01c3cba79a1f2c42c7c82e6d47d8b07779bf7574247d6aa062b9413",
+  "closure_path": "reviews/archive/RE-C069/closure.json",
+  "closure_sha256": "3398d44e474d9d011a081782dbce1e46530385afe6d9a432afb51a9fa7b8e2bf",
+  "review_path": "reviews/review-RE-C069-r1.md",
+  "review_sha256": "bdc1ba0c5f24e1cb46bd2d2bed31721647201595bf0ba3d00e2226c66ee77694",
+  "evidence_paths": [
+    "evidence/product-iteration-1290.json"
+  ],
+  "selected_consumer_paths": [
+    "runs/iteration1290-c069-terminal-policy/attempt2/acceptance.json",
+    "runs/iteration1290-c069-terminal-policy/iteration-report.md",
+    "reviews/archive/RE-C069/review-verification-r1.json"
+  ],
+  "next_cycle": "RE-C070",
+  "next_plan_path": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "next_plan_sha256_at_selection": "9daaf6be09de579d13707b1df5f872885820889c141ac6bd4999b442d1b5f600",
+  "next_plan_direction_only": true,
+  "required_report_content": [
+    "C069 CLOSED COMPLETED finalr1/G2;ONE completed unique start/report1290,none unfinished;two interval/nine ceiling starts unused;project incomplete.",
+    "Same actual configured foreground-free python -m replay.zemfira_terminal now supports authored4391→4394→4443→9741/568 and actual fresh stored code1 CMD_ALLY_ALL_TARGET readback POLICY_SET,decision_supported:false. Initial policy/flag remain unknown/null,not code0 or fabricated AI.",
+    "Same-session568 source close/re-entry then6645→899→900 removal/session4 close,15090 add-back and PORT_ONLY dismissal/re-entry retain named policy while absent/present,one member/HeroHasParty2,persisted L23=10;raw %%HeroName and presented admitted Cergx separate.892/4462/4502/15088 unoffered.",
+    "Independent shared4443 effect suppression leaves full supported state and next actual stdout page/policy inspection unchanged before9741 success;exact callable restored and SAME ordinary choice/SAME process completes route. Guarded real configured slot1 loader returns2/empty stdout,exact SAME-path bytes restored,fresh full-route child returns0. Four child exits0,0,2,0.",
+    "Final attempt2 all32 finite before/after/current pins agree:14 product,3 observer,2 configuration/name,13 configured PAK/save. Required-input guarded copies restored,authoritative inputs unchanged. Parent focused5/full586 passed;not rerun by reviewer. Times3.22s/5.55s/283.25s are single-run wall times,not a speedup;optimization UNMEASURED.",
+    "Calculated CAPTURED/ADMITTED/PORT_ONLY only. Native command partner-group lookup differs from admitted named hero roster;identity/speaker/reply/close,actor lifecycle/AI/combat,world/save parity unsupported. No Tk/audio/native game/DXWnd or durable save writes. Prior PARTIAL verdicts unchanged;cite reviews/review-RE-C069-r1.md.",
+    "Metadata correction:product1290 slot2.sav ledger digest differs from final acceptance/current input. Default owns exact correction with provenance;review-verification-r1.json gives both values. This is not a failed input pin or behavior/native finding;do not repeat stale digest.",
+    "Optional user check:documented terminal,offered rows,inspect/reenter;no desktop release or help required.",
+    "Direction only:C070r1/G2/N4 connects existing admitted GroundMovement/NativeRouteWorld to SAME terminal for order/source-close→walk/arrival→manual re-entry→remove/add-back→second walk with retained mover/policy/party. Not implemented/accepted yet;not natural actor/proximity admission,C062 L1_3 native continuation,C038 AI or C042 checkpoint repair."
+  ],
+  "dispatch_requirements": [
+    "Only AFTER default verifies actual strategist bridge/transition,aligns STATE and activates,dispatch ONE fresh existing re-results-reporter @task. Strategist does not activate/dispatch.",
+    "Reporter explicitly reads AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md;writes only RESULTS_RU/allowed artifacts,no research/runtime/tests/agents/git/owner edits.",
+    "Check unique C069 result before insertion;parent supplies fresh system UTC recorded_utc immediately before dispatch;normally60–120 Russian words.",
+    "Parent verifies exact role/definition/success/actual usage/nonempty result and complete unique cycle_result before reported --cycle RE-C069;failed reporting stays pending,no retry spin.",
+    "No begin1291 before closed-C069 reporting acknowledged. Preserve STOP/mode/single-primary/accounting gates;do not repeat C068 result or repair unrelated C059 dispatch."
+  ]
+}
