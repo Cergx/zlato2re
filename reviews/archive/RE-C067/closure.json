@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C067",
+  "final_revision": 1,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "iteration_range": [
+    1288,
+    1288
+  ],
+  "iterations": [
+    1288
+  ],
+  "counted_starts": 1,
+  "finalized_reports": 1,
+  "unfinished_iterations": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "research_only_iteration_ids": [],
+  "completed_iteration_ids": [
+    1288
+  ],
+  "partial_iteration_ids": [],
+  "durable_starts": [
+    {
+      "iteration": 1288,
+      "iteration_id": "Iteration1288",
+      "cycle_id": "RE-C067",
+      "started_utc": "2026-10-27T09:54:26.797377+00:00"
+    }
+  ],
+  "recorded_outcomes": {
+    "1288": "completed"
+  },
+  "baseline_iteration": 1287,
+  "review_baseline": 1287,
+  "N": 3,
+  "interval_started_iterations": [
+    1288
+  ],
+  "cycle_hard_max": 10,
+  "hard_max_reached": false,
+  "unused_interval_starts": 2,
+  "unused_cycle_starts": 9,
+  "outcome": "Accepted generated Kotar terminal captured/admitted name presentation through shared strict formatter, exact source lines/keys retained, standard and separate early routes, fresh resume/retained321A, pre-earn formatter-call refusal/exact callable same-choice retry and separate real missing-name-field startup refusal/exact same-path restore/fresh ordinary retry. Hero owner separate; RL_5 Cergx foreign. PORT_ONLY,not native identity/speaker/effects/save/world or GUI acceptance. Attempt2 harness misroute retained. Current README differs from run pins and matches final evidence; other finite49-entry pins match48 current entries.",
+  "review_path": "reviews/review-RE-C067-r1.md",
+  "review_sha256": "81188b08dbaee7735cdc7f57437e50e9383c410d173b703df12386a2cf7528d6",
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C067/task-plan-r1.md",
+      "sha256": "f57f58cc95bc80e799513e135f8edb21c1ddbca52c59335db3dc2e6c61221536"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C067/iteration-reports.md",
+      "sha256": "939a37770b8783463a8bb7ee0a9072f6093269a8c197137606f37653d92022b9"
+    }
+  ],
+  "reporter_required": true,
+  "next_cycle": "RE-C068"
+}

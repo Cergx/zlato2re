@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C067-to-RE-C068",
+  "decision": "close_completed",
+  "closed_cycle": "RE-C067",
+  "next_cycle": "RE-C068",
+  "acceptance_met": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C067-r1.md",
+  "review_sha256": "81188b08dbaee7735cdc7f57437e50e9383c410d173b703df12386a2cf7528d6",
+  "next_plan_sha256": "518aee6d7ccb4dcb9250887c87e22685198354a6e1dabd32021fef17e7643963",
+  "global_plan_sha256": "724694b03eb4b82cdf8ebcb660f425c06be4ce9a11d2e493bb7ed6f79e103782",
+  "user_actions_sha256": "0467b381ad0f5996ce090ad88f0198a047855ea2705e01b1e49f141081928040",
+  "reports_sha256": "10c30c4e77b8390b38329476db32a9478a45d2a42ef70ce98dc84886527327de",
+  "closure_path": "reviews/archive/RE-C067/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C067/task-plan-r1.md",
+      "sha256": "f57f58cc95bc80e799513e135f8edb21c1ddbca52c59335db3dc2e6c61221536"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C067/iteration-reports.md",
+      "sha256": "939a37770b8783463a8bb7ee0a9072f6093269a8c197137606f37653d92022b9"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C067/closure.json",
+      "sha256": "6a36891bcfa8206ce0c8487646f27db8ad9f9bebedbd92420814cbdbce4dc667"
+    }
+  ],
+  "reporter_input_path": "reviews/archive/RE-C067/reporter-inputs.json",
+  "reporter_input_sha256": "4f7480311ff3132c2f00bafaadc747e92ce366eb50e5b578833a6414fafbaa43",
+  "preserved_iterations": [
+    1288
+  ],
+  "next_cycle_type": "Foreground-free authored companion party dialogue",
+  "next_cycle_global_milestone": "G2",
+  "review_budget": 4,
+  "review_baseline": 1288,
+  "pre_transition_path": "reviews/transitions/RE-C067-to-RE-C068.pre-transition.json",
+  "verification_path": "reviews/archive/RE-C067/review-verification-r1.json",
+  "default_alignment": "Keep factual1288/all lessons/history; record C067 CLOSED COMPLETED finalr1/G1,one completed unique start1288,no unfinished IDs,two interval/nine ceiling unused. Qualify formatter refusal as PRE-EARN and current README as post-run documentation hash matching final evidence. Sole Current NEXT:C068r1/G2/N4 baseline/review1288,zero starts,first1289/reviewby1292,foreground-free source-backed Zemfira party topic900 removal/closed session4/re-entry15090 add-back terminal using actual configured RL_5 saved/packaged/admitted inputs,not native identity,movement/AI or parked acceptance. Verify actual strategist bridge and transition,align STATE,activate,complete/acknowledge ONE verified closed-C067 @task result before begin1289. Preserve all prior verdicts/reporting,STOP/owner/driver/role; project incomplete."
+}

@@ -1,0 +1,425 @@
+{
+  "schema": 1,
+  "kind": "strategic_retained_record_verification",
+  "cycle_id": "RE-C067",
+  "iteration": 1288,
+  "review_path": "reviews/review-RE-C067-r1.md",
+  "review_sha256": "81188b08dbaee7735cdc7f57437e50e9383c410d173b703df12386a2cf7528d6",
+  "verification_scope": "Offline retained-record parsing, immediate snapshots, source/caller inspection, current finite hashes and archive byte/accounting checks only; no runtime/tests/builds/research/agents/git.",
+  "acceptance_paths": [
+    "runs/iteration1288-c067-captured-name/attempt3/early-acceptance.json",
+    "runs/iteration1288-c067-captured-name/attempt4/standard-acceptance.json",
+    "runs/iteration1288-c067-captured-name/attempt5/recovery-acceptance.json"
+  ],
+  "starts": [
+    {
+      "iteration": 1288,
+      "iteration_id": "Iteration1288",
+      "cycle_id": "RE-C067",
+      "started_utc": "2026-10-27T09:54:26.797377+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1288,
+      "iteration_id": "Iteration1288",
+      "cycle_id": "RE-C067",
+      "outcome": "completed",
+      "body_sha256": "0a6a78a5e6b7b38b6936f94b80484b264d7ca339346c0a33b2302bcf77215852"
+    }
+  ],
+  "acceptances_passed": true,
+  "standard_and_fresh_retry_keys": [
+    "0x3551",
+    "0x31AD",
+    "0x31B4",
+    "0x31B7",
+    "0x31C9",
+    "0x3583"
+  ],
+  "formatter_failure_snapshots_equal": true,
+  "formatter_fault_pre_earn": true,
+  "post_retry_earned_state_not_earned_live_fault_proof": true,
+  "finite_pins_before_after_equal": true,
+  "pin_entries": 49,
+  "current_hash_checks": [
+    {
+      "category": "configuration",
+      "path": "local/host.json",
+      "expected": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+      "actual": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+      "matches": true
+    },
+    {
+      "category": "product_observer_documentation",
+      "path": "replay/kotar_terminal.py",
+      "expected": "7986c5f3c60ca05bd01fa5aef27005e9e2b1c1ba847816a5dd6468d0fa6c502c",
+      "actual": "7986c5f3c60ca05bd01fa5aef27005e9e2b1c1ba847816a5dd6468d0fa6c502c",
+      "matches": true
+    },
+    {
+      "category": "product_observer_documentation",
+      "path": "replay/dialogue_text.py",
+      "expected": "7d9e769cc7f28029731b9ffd3657119c71dcebaf7af141075a827ca39999aa9a",
+      "actual": "7d9e769cc7f28029731b9ffd3657119c71dcebaf7af141075a827ca39999aa9a",
+      "matches": true
+    },
+    {
+      "category": "product_observer_documentation",
+      "path": "replay/input_play.py",
+      "expected": "eaacece2eb11e36400521893fd7fee4e7632218f812bd3f02bf7f565367e20c3",
+      "actual": "eaacece2eb11e36400521893fd7fee4e7632218f812bd3f02bf7f565367e20c3",
+      "matches": true
+    },
+    {
+      "category": "product_observer_documentation",
+      "path": "replay/host_data.py",
+      "expected": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+      "actual": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+      "matches": true
+    },
+    {
+      "category": "product_observer_documentation",
+      "path": "replay/dialogue_delivery.py",
+      "expected": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795",
+      "actual": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795",
+      "matches": true
+    },
+    {
+      "category": "product_observer_documentation",
+      "path": "replay/game_clock.py",
+      "expected": "250fe3787d9b5f206bdaa4b7c3c5d967871bea92baad804f0df01533295f806b",
+      "actual": "250fe3787d9b5f206bdaa4b7c3c5d967871bea92baad804f0df01533295f806b",
+      "matches": true
+    },
+    {
+      "category": "product_observer_documentation",
+      "path": "replay/kotar_checkpoint.py",
+      "expected": "49649f6d0d894d34b04339f9c7fecde40df82612f88f98b88b5b82bb12607051",
+      "actual": "49649f6d0d894d34b04339f9c7fecde40df82612f88f98b88b5b82bb12607051",
+      "matches": true
+    },
+    {
+      "category": "product_observer_documentation",
+      "path": "replay/inventory.py",
+      "expected": "117c766eee01f3b0618fe9ba79565397888616474fc445bd187711563b9e32fb",
+      "actual": "117c766eee01f3b0618fe9ba79565397888616474fc445bd187711563b9e32fb",
+      "matches": true
+    },
+    {
+      "category": "product_observer_documentation",
+      "path": "replay/kotar_session.py",
+      "expected": "c71e68aa55a2d94e3dbb07e3b4e8bb9453d9279b935b7740500bd7d384f7ca40",
+      "actual": "c71e68aa55a2d94e3dbb07e3b4e8bb9453d9279b935b7740500bd7d384f7ca40",
+      "matches": true
+    },
+    {
+      "category": "product_observer_documentation",
+      "path": "replay/pak_reader.py",
+      "expected": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+      "actual": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+      "matches": true
+    },
+    {
+      "category": "product_observer_documentation",
+      "path": "replay/quest_registration.py",
+      "expected": "e8b6be54283e8f75970463fcf8ccc00f6605deeaf97b729b3358cbe1479c8e75",
+      "actual": "e8b6be54283e8f75970463fcf8ccc00f6605deeaf97b729b3358cbe1479c8e75",
+      "matches": true
+    },
+    {
+      "category": "product_observer_documentation",
+      "path": "replay/item_catalog.py",
+      "expected": "d523e76d076f85dc7437358d17eb58fa435fd38b6a807cd3333340f4533954bd",
+      "actual": "d523e76d076f85dc7437358d17eb58fa435fd38b6a807cd3333340f4533954bd",
+      "matches": true
+    },
+    {
+      "category": "product_observer_documentation",
+      "path": "tests/test_kotar_terminal_checkpoint.py",
+      "expected": "5f83a9e99687e208a93848b0f4511136cd3e8688c4cdd61136a0c1d995def268",
+      "actual": "5f83a9e99687e208a93848b0f4511136cd3e8688c4cdd61136a0c1d995def268",
+      "matches": true
+    },
+    {
+      "category": "product_observer_documentation",
+      "path": "tests/test_dialogue_text.py",
+      "expected": "8e5c54037e98909cb4b35ff1575661e6a19d823a0c3b973c7d88793e22d72fde",
+      "actual": "8e5c54037e98909cb4b35ff1575661e6a19d823a0c3b973c7d88793e22d72fde",
+      "matches": true
+    },
+    {
+      "category": "product_observer_documentation",
+      "path": "tests/run_all.py",
+      "expected": "661b400e3c6f7020443f8b34eb539345626e988470452fce324c96cb254be381",
+      "actual": "661b400e3c6f7020443f8b34eb539345626e988470452fce324c96cb254be381",
+      "matches": true
+    },
+    {
+      "category": "product_observer_documentation",
+      "path": "replay/README.md",
+      "expected": "bbe539f917c68036dcd54b7a612a8853b10936e886e4b2b5bbb7ed1bd6693198",
+      "actual": "92ba406c661b38ea5594a59ecbd3d3fc32a612976fd6d6b676a9f75c041f9bec",
+      "matches": false
+    },
+    {
+      "category": "product_observer_documentation",
+      "path": "runs/iteration1288-c067-captured-name/attempt5/recovery_acceptance.py",
+      "expected": "49ebe8a77b82435690833a4529ed5965015f27db0e98eebb77694814c72bcf71",
+      "actual": "49ebe8a77b82435690833a4529ed5965015f27db0e98eebb77694814c72bcf71",
+      "matches": true
+    },
+    {
+      "category": "product_observer_documentation",
+      "path": "runs/iteration1288-c067-captured-name/attempt5/formatter_recovery_child.py",
+      "expected": "9a34eb4c7385082673ef29f58958e2337e57fd304b3f488fb2522f7ef1d2955a",
+      "actual": "9a34eb4c7385082673ef29f58958e2337e57fd304b3f488fb2522f7ef1d2955a",
+      "matches": true
+    },
+    {
+      "category": "capture_and_fixture_inputs",
+      "path": "evidence/client-dialogue-cs-20261004.json",
+      "expected": "6a4ebb4038be6c4240e96c6df1d2779d523241eea09e7b4785801c39a39e97b2",
+      "actual": "6a4ebb4038be6c4240e96c6df1d2779d523241eea09e7b4785801c39a39e97b2",
+      "matches": true
+    },
+    {
+      "category": "capture_and_fixture_inputs",
+      "path": "evidence/scenarios/kotar-stage2-selection.json",
+      "expected": "41babc4ac907aef94141d9c4ec0f0d9f115c40a438d7052c8a48a98780c2bf30",
+      "actual": "41babc4ac907aef94141d9c4ec0f0d9f115c40a438d7052c8a48a98780c2bf30",
+      "matches": true
+    },
+    {
+      "category": "capture_and_fixture_inputs",
+      "path": "runs/kotar-probe-lifetime-preflight-iter545/manifest.json",
+      "expected": "ba3ed89ca055345cb898da51626a039bc8c63f864effc78c5e1b7187b1199899",
+      "actual": "ba3ed89ca055345cb898da51626a039bc8c63f864effc78c5e1b7187b1199899",
+      "matches": true
+    },
+    {
+      "category": "capture_and_fixture_inputs",
+      "path": "runs/kotar-probe-lifetime-preflight-iter545/probe_result.json",
+      "expected": "8161d620ecabae8302a887d2599c1d048c5bf374232c79838dec6b3a310be499",
+      "actual": "8161d620ecabae8302a887d2599c1d048c5bf374232c79838dec6b3a310be499",
+      "matches": true
+    },
+    {
+      "category": "capture_and_fixture_inputs",
+      "path": "runs/kotar-probe-lifetime-preflight-iter545/screenshots/step-016-kotar-stage2-scroll-6-after.png",
+      "expected": "d6ed084155111ad760ea67a85f21750298d47d2f9eeef98a0b80a8377433114c",
+      "actual": "d6ed084155111ad760ea67a85f21750298d47d2f9eeef98a0b80a8377433114c",
+      "matches": true
+    },
+    {
+      "category": "capture_and_fixture_inputs",
+      "path": "runs/kotar-probe-lifetime-preflight-iter545/screenshots/step-025-kotar-stage2-reply-31b4-before.png",
+      "expected": "30919d27f26a873c410c0a45bf44cd10d9f8cae6deb2a5cdc7e5ec70da228a66",
+      "actual": "30919d27f26a873c410c0a45bf44cd10d9f8cae6deb2a5cdc7e5ec70da228a66",
+      "matches": true
+    },
+    {
+      "category": "capture_and_fixture_inputs",
+      "path": "runs/kotar-probe-lifetime-preflight-iter545/screenshots/step-026-kotar-stage3-after-31b4.png",
+      "expected": "21a60316798c859b72d69ea12574bca2e5b517d08645b68d7d3b92d01bd48e3b",
+      "actual": "21a60316798c859b72d69ea12574bca2e5b517d08645b68d7d3b92d01bd48e3b",
+      "matches": true
+    },
+    {
+      "category": "capture_and_fixture_inputs",
+      "path": "runs/kotar-type12-phrase52-iter546-retry1/probe_type12.py",
+      "expected": "190b62e45d374e9159cb68eca4c9b09564e56de15b440e29761dcdefb16ddfc3",
+      "actual": "190b62e45d374e9159cb68eca4c9b09564e56de15b440e29761dcdefb16ddfc3",
+      "matches": true
+    },
+    {
+      "category": "capture_and_fixture_inputs",
+      "path": "runs/kotar-type12-phrase52-iter546-retry1/screenshots/step-026-kotar-stage3-after-31b4.png",
+      "expected": "b6a1ee59e027f9eae8109106d107c5814ffd60f599bbac8cffdfb2ea5bc1ee9b",
+      "actual": "b6a1ee59e027f9eae8109106d107c5814ffd60f599bbac8cffdfb2ea5bc1ee9b",
+      "matches": true
+    },
+    {
+      "category": "capture_and_fixture_inputs",
+      "path": "runs/kotar-type12-phrase52-iter546-retry1/screenshots/step-027-kotar-stage3-reply-31b7-before.png",
+      "expected": "b3e60397af994d66c48080fe98a43d3b7dc6908b09b670998d2bc502563eeaec",
+      "actual": "b3e60397af994d66c48080fe98a43d3b7dc6908b09b670998d2bc502563eeaec",
+      "matches": true
+    },
+    {
+      "category": "capture_and_fixture_inputs",
+      "path": "runs/kotar-type12-phrase52-iter546-retry1/screenshots/step-028-kotar-stage4-after-31b7.png",
+      "expected": "069499d2021062ba8dc7f312af0fe36263fba12d10a459e210e8efa3db75a971",
+      "actual": "069499d2021062ba8dc7f312af0fe36263fba12d10a459e210e8efa3db75a971",
+      "matches": true
+    },
+    {
+      "category": "capture_and_fixture_inputs",
+      "path": "runtime/disposable/work/game/Client.dll",
+      "expected": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+      "actual": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16",
+      "matches": true
+    },
+    {
+      "category": "configured_paks",
+      "path": "engineres.pak",
+      "expected": "3094dd15b99ac3c0167f7d1f8c7761db0e787544fb9eb01a85082c852278c737",
+      "actual": "3094dd15b99ac3c0167f7d1f8c7761db0e787544fb9eb01a85082c852278c737",
+      "matches": true
+    },
+    {
+      "category": "configured_paks",
+      "path": "engineres.update.3.pak",
+      "expected": "1274ea8bb071e3e333ffba2b59f265c9bdfcfd4a93c5bf30846c3336998da255",
+      "actual": "1274ea8bb071e3e333ffba2b59f265c9bdfcfd4a93c5bf30846c3336998da255",
+      "matches": true
+    },
+    {
+      "category": "configured_paks",
+      "path": "items.pak",
+      "expected": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+      "actual": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+      "matches": true
+    },
+    {
+      "category": "configured_paks",
+      "path": "items.update.3.pak",
+      "expected": "6bdad0451ba0f597ed24735a4221963ff7db05a46996448fbbd680d49946022a",
+      "actual": "6bdad0451ba0f597ed24735a4221963ff7db05a46996448fbbd680d49946022a",
+      "matches": true
+    },
+    {
+      "category": "configured_paks",
+      "path": "levels.pak",
+      "expected": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "actual": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "matches": true
+    },
+    {
+      "category": "configured_paks",
+      "path": "levels.update.3.pak",
+      "expected": "7a502a9b99d10e14d47211ecb2bcd51d4f6740401676249a51dc88f31deae63d",
+      "actual": "7a502a9b99d10e14d47211ecb2bcd51d4f6740401676249a51dc88f31deae63d",
+      "matches": true
+    },
+    {
+      "category": "configured_paks",
+      "path": "magic.pak",
+      "expected": "6a5b8a2f944d62de45e97b783d9bc118ab8a124f27bb336e9830e894eed0015a",
+      "actual": "6a5b8a2f944d62de45e97b783d9bc118ab8a124f27bb336e9830e894eed0015a",
+      "matches": true
+    },
+    {
+      "category": "configured_paks",
+      "path": "music.pak",
+      "expected": "9c28e57b7c186fd71249a49af307abcbe902494623af661eb0f2c2c80745f3ce",
+      "actual": "9c28e57b7c186fd71249a49af307abcbe902494623af661eb0f2c2c80745f3ce",
+      "matches": true
+    },
+    {
+      "category": "configured_paks",
+      "path": "persons.pak",
+      "expected": "5392ca119fae6695d9c3b484acca230491e799ce2d99a94e71eb7d22c930fca1",
+      "actual": "5392ca119fae6695d9c3b484acca230491e799ce2d99a94e71eb7d22c930fca1",
+      "matches": true
+    },
+    {
+      "category": "configured_paks",
+      "path": "scripts.pak",
+      "expected": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "actual": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "matches": true
+    },
+    {
+      "category": "configured_paks",
+      "path": "scripts.update.3.pak",
+      "expected": "ae78d43b9eba3790e44e5075537f8a52d07ae6c8cbf2489f300fbae769c2a763",
+      "actual": "ae78d43b9eba3790e44e5075537f8a52d07ae6c8cbf2489f300fbae769c2a763",
+      "matches": true
+    },
+    {
+      "category": "configured_paks",
+      "path": "sdb.pak",
+      "expected": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "actual": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "matches": true
+    },
+    {
+      "category": "configured_paks",
+      "path": "sdb.update.3.pak",
+      "expected": "b786e031707b5288a04f73d57ac8376f2241c92e01166af2afd1833932144f75",
+      "actual": "b786e031707b5288a04f73d57ac8376f2241c92e01166af2afd1833932144f75",
+      "matches": true
+    },
+    {
+      "category": "configured_paks",
+      "path": "sounds.pak",
+      "expected": "fd0f05012326fe71ec7f246080a0bc826d984bcf3fbe5590c0206e901f8bf5a6",
+      "actual": "fd0f05012326fe71ec7f246080a0bc826d984bcf3fbe5590c0206e901f8bf5a6",
+      "matches": true
+    },
+    {
+      "category": "configured_paks",
+      "path": "sounds.update.3.pak",
+      "expected": "796787787822f26b6c340c62ef4c75644d359c8aaf743a7697c9c67a813a328d",
+      "actual": "796787787822f26b6c340c62ef4c75644d359c8aaf743a7697c9c67a813a328d",
+      "matches": true
+    },
+    {
+      "category": "configured_paks",
+      "path": "wear.pak",
+      "expected": "95fc162a6df906908160779f748ced235e4a028c7e7320e901e5289eb579df96",
+      "actual": "95fc162a6df906908160779f748ced235e4a028c7e7320e901e5289eb579df96",
+      "matches": true
+    },
+    {
+      "category": "checkpoint_references",
+      "path": "runs/iteration1288-c067-captured-name/attempt4/standard.json",
+      "expected": "3dfa2e67d84b3796b21b9577d7c4b0bcd506dec9569a042a50371d82e4bd74c1",
+      "actual": "3dfa2e67d84b3796b21b9577d7c4b0bcd506dec9569a042a50371d82e4bd74c1",
+      "matches": true
+    },
+    {
+      "category": "checkpoint_references",
+      "path": "runs/iteration1288-c067-captured-name/attempt3/early-farewell.json",
+      "expected": "359611e7a60e605e51fe72cf8492248beff91a17ef4f8a740e9f6376677472b9",
+      "actual": "359611e7a60e605e51fe72cf8492248beff91a17ef4f8a740e9f6376677472b9",
+      "matches": true
+    }
+  ],
+  "current_drift": [
+    {
+      "category": "product_observer_documentation",
+      "path": "replay/README.md",
+      "expected": "bbe539f917c68036dcd54b7a612a8853b10936e886e4b2b5bbb7ed1bd6693198",
+      "actual": "92ba406c661b38ea5594a59ecbd3d3fc32a612976fd6d6b676a9f75c041f9bec",
+      "matches": false
+    }
+  ],
+  "current_readme_matches_final_evidence": true,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C067/task-plan-r1.md",
+      "sha256": "f57f58cc95bc80e799513e135f8edb21c1ddbca52c59335db3dc2e6c61221536"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C067/iteration-reports.md",
+      "sha256": "939a37770b8783463a8bb7ee0a9072f6093269a8c197137606f37653d92022b9"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C067/closure.json",
+      "sha256": "6a36891bcfa8206ce0c8487646f27db8ad9f9bebedbd92420814cbdbce4dc667"
+    }
+  ],
+  "archive_bytes_match_before_reset": true,
+  "parent_reported_not_rerun": {
+    "commit": "106ca26",
+    "full_suite_passed": 581,
+    "evidence_files": 1588,
+    "evidence_failures": 0
+  },
+  "destination_roots_verified": true
+}

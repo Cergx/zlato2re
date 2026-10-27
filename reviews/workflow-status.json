@@ -1,16 +1,11 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C067",
+  "active_cycle": "RE-C068",
   "last_transition": {
-    "id": "RE-C066-to-RE-C067",
-    "receipt": "reviews/transitions/RE-C066-to-RE-C067.json"
+    "id": "RE-C067-to-RE-C068",
+    "receipt": "reviews/transitions/RE-C067-to-RE-C068.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C067",
-    "reason": "C067 G1 acceptance achieved at iteration1288: actual standard and early farewell routes, fresh resume/repeat, strict formatter refusal/same-choice recovery, required captured-name refusal/same-path restore, and full581 pass; early mandatory decision before another RE start.",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

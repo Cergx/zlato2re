@@ -381,20 +381,32 @@ calculated PORT_ONLY; no generic native lookup/selection,item actions,carry/
 capacity or native save/world parity. Prior verdicts remain unchanged.
 Review:reviews/review-RE-C066-r1.md; final archives:reviews/archive/RE-C066/.
 
-**Selected RE-C067r1/G1,N3**, baseline/review1287,zero starts,next1288/by1290.
-Correct raw %%HeroName in generated terminal greeting/farewell using existing
-strict dialogue_text formatter and correctly scoped Kotar captured-name anchors.
-Preserve raw packaged text,keys,choice/effect/delivery identity and same-owner
-save/resume/repeat continuity; refuse unsupported token/missing/conflicting name
-before publication,prove connection-only and real-input restoration/ordinary retry.
-Actor/owner Hero is NOT the token-value producer; never borrow RL_5/slot1 Cergx.
-Captured-name playback only,not native identity setter or a C036/C050 reopening.
-New terminal consumer fidelity,not another isolated catalogue/fixture or UI hunt.
-Ready receipt:reviews/transitions/RE-C066-to-RE-C067.json; default verifies actual
-bridge/transition,aligns sole NEXT,activates and completes ONE verified closed-C066
-result using reviews/archive/RE-C066/reporter-inputs.json BEFORE begin1288.
-No new native/GUI campaign,driver/role/STOP change or user prerequisite.
-LOOP unchanged. Optimization UNMEASURED; whole project incomplete.
+**RE-C067 CLOSED COMPLETED finalr1/G1**,acceptance_met:true,1288=1/10.
+ONE canonical COMPLETED start/report,no unfinished IDs;baseline/review1287,N3,
+two interval/nine ceiling starts unused. Generated terminal source_lines remain
+exact;shared strict formatter presents scoped captured/admitted Вертас,not owner
+Hero or foreign RL_5 Cergx. Actual standard/early routes,fresh resume/retained321A,
+pre-earn formatter refusal/exact-callable same-choice retry and separate real
+missing-name-field startup refusal/exact same-path restore/fresh retry accepted.
+Attempt2 harness misroute retained. Finite49 pre/post pins match;current48/49,
+README alone differs and matches final evidence. No earned-live formatter fault,
+native identity/speaker/reply/effects/save/world or GUI acceptance claim.
+Review:reviews/review-RE-C067-r1.md;final archives:reviews/archive/RE-C067/.
+
+**Selected RE-C068r1/G2,N4**,baseline/review1288,zero starts,next1289/by1292.
+Actual foreground-free Земфира terminal:existing source-generated886/topic6645/
+899/900 removal→closed session4/empty companion roster→ordinary session re-entry
+15090/15088/add-back with one companion and HeroHasParty2. Reuse real configured
+RL_5 saved inputs,packaged D143/person/party binding,scoped admitted Cergx and
+shared strict calculation/effect/delivery;inspect live roster/session,refuse
+invalid/unsupported choices and prove independent connection/real-input recovery.
+No copied graph interpreter or synthetic saved rows. Distinct runnable consumer,
+not C034/native892,C038/AI,C042 checkpoint,C045 removal or movement campaign.
+Ready receipt:reviews/transitions/RE-C067-to-RE-C068.json;default verifies actual
+bridge/transition,aligns sole NEXT,activates and completes ONE verified closed-C067
+result using reviews/archive/RE-C067/reporter-inputs.json BEFORE begin1289.
+No native/GUI/input/attendance campaign,role/driver/STOP change or user prerequisite.
+LOOP unchanged. Optimization UNMEASURED;whole project incomplete;prior verdicts stand.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched

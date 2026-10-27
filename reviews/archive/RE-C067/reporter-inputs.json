@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C067",
+  "cycle_closed": true,
+  "status": "completed",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "project_complete": false,
+  "final_revision": 1,
+  "iteration_range": [
+    1288,
+    1288
+  ],
+  "iterations": [
+    1288
+  ],
+  "counted_starts": 1,
+  "finalized_reports": 1,
+  "completed_iteration_ids": [
+    1288
+  ],
+  "partial_iteration_ids": [],
+  "unfinished_iterations": [],
+  "unused_cycle_starts": 9,
+  "hard_max_reached": false,
+  "archived_plan_path": "reviews/archive/RE-C067/task-plan-r1.md",
+  "archived_plan_sha256": "f57f58cc95bc80e799513e135f8edb21c1ddbca52c59335db3dc2e6c61221536",
+  "archived_reports_path": "reviews/archive/RE-C067/iteration-reports.md",
+  "archived_reports_sha256": "939a37770b8783463a8bb7ee0a9072f6093269a8c197137606f37653d92022b9",
+  "closure_path": "reviews/archive/RE-C067/closure.json",
+  "closure_sha256": "6a36891bcfa8206ce0c8487646f27db8ad9f9bebedbd92420814cbdbce4dc667",
+  "review_path": "reviews/review-RE-C067-r1.md",
+  "review_sha256": "81188b08dbaee7735cdc7f57437e50e9383c410d173b703df12386a2cf7528d6",
+  "evidence_paths": [
+    "evidence/product-iteration-1288.json"
+  ],
+  "selected_consumer_paths": [
+    "runs/iteration1288-c067-captured-name/attempt3/early-acceptance.json",
+    "runs/iteration1288-c067-captured-name/attempt4/standard-acceptance.json",
+    "runs/iteration1288-c067-captured-name/attempt5/recovery-acceptance.json",
+    "reviews/archive/RE-C067/review-verification-r1.json"
+  ],
+  "next_cycle": "RE-C068",
+  "next_plan_path": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "next_plan_sha256_at_selection": "518aee6d7ccb4dcb9250887c87e22685198354a6e1dabd32021fef17e7643963",
+  "next_plan_direction_only": true,
+  "required_report_content": [
+    "C067 CLOSED COMPLETED finalr1/G1; ONE completed unique start1288,no unfinished IDs,nine ceiling starts unused; project incomplete.",
+    "Generated Kotar terminal source lines stay exact; strict shared formatter presents scoped captured/admitted L1_3 Вертас instead of raw %%HeroName. Actor/owner Hero remains separate; RL_5 Cergx is foreign.",
+    "Actual standard3551/31AD/31B4/31B7/31C9/3583 and separate early3551/3AAD/3583,explicit save,fresh resume/retained321A passed; same owner money1000/item1019 amount1 and dated Journal482/child483 retained,no duplicate rewards. Attempt2 is preserved harness misroute,not accepted standard route.",
+    "Formatter-call refusal was PRE-EARN: immediate state/delivery equality,exact callable restoration and same-choice3AAD retry followed by3583 success. Do not turn its post-success earned assertions into an already-earned fault claim. Separate real missing captured-name FIELD startup refusal exit2/no stdout/no checkpoint; exact bytes restored at same path,fresh standard retry passed. Not file deletion/live-query/all-corruption coverage.",
+    "Finite49 before/after pins agree. Current48 match,README alone differs and matches final product evidence; do not say current README was exercised. Parent full581/evidence-validator1588 zero failures recorded,reviewer performed offline inspection/hash/accounting only. Optimization UNMEASURED.",
+    "CAPTURED/ADMITTED PORT_ONLY text and calculated session; not native player-name setter,general/speaker identity,reply/effects/save/world or GUI parity. Previous PARTIAL verdicts unchanged. Cite reviews/review-RE-C067-r1.md.",
+    "Optional user check: documented python -m replay.kotar_terminal shows Вертас; generated standard/early choices keep supported owner/Journal. No current user assistance needed.",
+    "Direction only:C068r1/G2/N4 selects actual foreground-free Zemfira supported party removal/session re-entry/add-back terminal using existing saved/packaged/admitted inputs. Not yet implemented or accepted; no movement/AI/native identity or parked-cycle upgrade."
+  ],
+  "dispatch_requirements": [
+    "Only after parent verifies actual strategist bridge and transition,aligns STATE and activates,dispatch ONE fresh existing re-results-reporter @task; reviewer never activates or dispatches.",
+    "Reporter explicitly reads AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md; writes only RESULTS_RU/allowed artifacts,no research/runtime/tests/agents/git/owner edits.",
+    "Check existing unique C067 result first. Parent samples fresh system UTC immediately before dispatch and supplies recorded_utc; this immutable input is not the insertion timestamp. Normally60–120 Russian words.",
+    "Parent verifies bridge exact role/definition/success/actual usage/nonempty result and complete unique cycle_result block before reported --cycle RE-C067. Failed reporting remains pending,no retry spin.",
+    "No begin1289 until closed-C067 reporting acknowledged; preserve prior reporting/accounting/STOP/owner gates."
+  ]
+}
