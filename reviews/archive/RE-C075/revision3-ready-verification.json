@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C075",
+  "revision": 3,
+  "archive_sha256_verified": true,
+  "reports_changed_only_first_metadata_line": true,
+  "canonical_start_report_tail_byte_identical": true,
+  "starts_preserved": [
+    1303,
+    1304,
+    1305,
+    1306,
+    1307,
+    1308
+  ],
+  "counted_cycle_starts": 6,
+  "active_reports_reset": false,
+  "state_not_edited_by_reviewer": true,
+  "intervening_parent_update": {
+    "state_sha256_at_archive": "c69be0d217fa4e1c14b963b01386e8304096129f49b0c360eedac69422230fdf",
+    "state_sha256_after_parent_update": "ae1dd0fe5f7ea1f7c54a015ca6930931de0334ffd6c4e64c35fb50ac320da376",
+    "observation": "State and product-iteration-1308 evidence now record604 tests OK; reread and preserved. Reviewer did not modify them."
+  },
+  "workflow_status_sha256_unchanged": true,
+  "owner_files_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "69f5e075462d20105f4afc5a1108af62509867fa40618122d6038194cafb7ea0",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "5e87d0ced4e0d3dada8f6eee7526c01dc83e854967b93283988eec75842626dc",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "79aa746f007c91ec4a35b0ee412164d9c92c0d4969d82742248e7a257e7a0ce0",
+    "AUTONOMOUS_RE_REPORTS.md": "c3754d266ea243eab553c2ba2261a818d783ce5f502192f271dd3d786f10b87e",
+    "reviews/review-RE-C075-r2.md": "fd9d6829027a38aca855d71f2db658b355f0b2dfc2485d8ddaced96af4c03c72"
+  },
+  "review_verification": {
+    "path": "reviews/archive/RE-C075/review-verification-r2.json",
+    "sha256": "4e0e28221ffe95103fb66d7eee4861be1851653d20ea1cb03879c3659f5a0344"
+  },
+  "pre_revision": {
+    "path": "reviews/transitions/RE-C075-r2-to-r3.pre-revision.json",
+    "sha256": "6fd4a42558c317f41780f039d02f3f17c5241702a4cd21041844d83e0ee66f17"
+  },
+  "application_performed": false,
+  "role_execution_verification_owner": "default via actual bridge receipt; no self-attestation"
+}

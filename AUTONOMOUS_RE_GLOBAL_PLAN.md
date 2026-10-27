@@ -516,36 +516,39 @@ PORT_ONLY;FLEE/readback is not downstream actor AI. Native identity/save/world/
 GUI parity unclaimed;all prior verdicts stand. Review:reviews/review-RE-C074-r1.md;
 verbatim final plan/all reports/closure:reviews/archive/RE-C074/.
 
-**Selected RE-C075r2/G5,N3**,original baseline1302,review baseline1305;
-EXTEND SAME outcome,acceptance_met:false,cycle_closed:false,project incomplete.
-Preserve three COMPLETED starts/reports1303–1305,none unfinished/failed;
-3/10 cycle,r1 used3/4 NOT4/4,new interval0/3,first1306/reviewby1308 or achieved
-outcome. The real absent-companion capability is implemented:shared codec/
-terminal/viewer writer retain admitted named orders off-roster;code0/flag1
-and code1/no-flag absence/reunion,post-reunion/old member checkpoints and
-absent walk/pan/follow supported. Declared24/24,20/20,14/14 are narrower
-observers,not completed ORIGINAL acceptance. Parent full601/full603/focused39
-recorded,not reviewer reruns. Seven current checkpoint digest entries match;
-nine product comparisons match,earlier test-pin drift disclosed in review.
+**Selected RE-C075r3/G5,N3**,original baseline1302,review baseline1308;
+REVISE SAME outcome,acceptance_met:false,cycle_closed:false,project incomplete.
+Preserve ALL six starts/reports1303–1308:1307 PARTIAL,five COMPLETED,none
+unfinished;r1 used3/4,r2 used3/3,6/10 cycle,four ceiling starts remain.
+New interval0/3,first1309/reviewby1311 or achieved outcome,no renamed task.
+Shared codec/terminal/viewer writer retain admitted named orders off-roster.
+1308 attempt4 proves ordinary retained-code1/flag1 absence,progressed movement/
+camera,real atomic-save failure after temp creation,FULL immediate equality,
+EXACT callable/SAME-save/SAME-process retry,and SAME guarded-source config
+refusal/EXACT SAME-path restore/FRESH reunion. Recorded11/11,runner exit0;
+offline24 child/runner stream files,13 guarded hashes match;execution pins
+equal,current42/43 comparisons match,README-only post-run drift disclosed.
 
-Complete original retained-code1/flag1 absent writer/FRESH reader and ALL
-represented-state comparisons;progressed ordinary SAME-process save failure
-through real atomic publication/temp cleanup/EXACT callable restore/SAME-save
-retry;guarded source refusal/EXACT SAME-path restore/FRESH reunion using SAME
-explicit guarded configuration;and ONE joined finite full product/ACTUAL
-observer/input pin envelope with structured child identity/streams/exits.
-1303's helper-level whole-writer replacement is narrower;its guarded fresh
-retry reverts to default environment.1305's three positive children omit the
-recovery arms;test files are not the executing observer. Fix local harness/
-coverage without a framework,new native dependency or forced product change.
-No renamed cycle per missing edge.15090 sticking is not another900 removal;
-repeat removal required only where actually source-reachable,no seeding.
+Original joined acceptance remains OPEN.1308's attempt contains no code0-only
+absent checkpoint route,no old one-member or post-reunion save/read,no
+pre-reunion stale refusal,no invalid-checkpoint/malformed preservation arms.
+Reader↔file equality is not the full writer↔file↔reader comparison. Older
+1303–1305/1307 runs remain useful narrower support,not the final matrix.
+1306 completeness qualification and1307 PARTIAL stand;preserve1308 COMPLETED
+milestone report verbatim but qualify its overall-completeness assertion.
+Fix fragmentation by mapping original plan groups1–5 to actual children and
+assertions in ONE retained final observer revision;reuse1304 routes and1308
+recovery,no new framework/native prerequisite/product change unless needed.
+15090's two refused attempts are bounded terminal evidence,not native/global
+unreachability;another900 required only where source-reachable,no seeding.
 
-Review:reviews/review-RE-C075-r1.md;verbatim r1 plan/reports and revision-only
-closure:reviews/archive/RE-C075/. Ready in-cycle receipt LAST:
-reviews/transitions/RE-C075-r1-to-r2.json. Default verifies actual @slow bridge/
-verify-revision,aligns factual1305/ONE NEXT,then revise before1306;NEVER activate,
-reset reports or dispatch closed-cycle reporter. C074 reporting stays settled.
+Review:reviews/review-RE-C075-r2.md;verbatim r2 plan/ALL reports and revision-
+only disposition:reviews/archive/RE-C075/. Ready revision receipt LAST:
+reviews/transitions/RE-C075-r2-to-r3.json. Default verifies actual @slow bridge/
+verify-revision,aligns factual1308/ONE NEXT,then revise before1309;no activate,
+REPORTS reset or closed-cycle reporter. C074 reporting settled. Parent's live
+STATE/evidence records604 tests OK (terminal21/checkpoint19);canonical1308
+report still says pending. No reviewer test rerun or benchmark claim.
 Calculated CAPTURED/ADMITTED/PORT_ONLY;no native identity/AI/save/world/GUI
 claim or prior-verdict upgrade. No user-only prerequisite/new approval;
 UA IDs retained,LOOP/role/driver/STOP unchanged. Optimization UNMEASURED.

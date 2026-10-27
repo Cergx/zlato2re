@@ -1,0 +1,620 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C075",
+  "review_revision": 2,
+  "method": "offline retained-artifact/hash/accounting review only; no tests, product execution or runtime",
+  "acceptance_path": "runs/iteration1308-c075-r2/attempt4/acceptance.json",
+  "execution_pin_envelopes_equal": true,
+  "current_file_comparisons": [
+    {
+      "group": "product_sha256",
+      "path": "automation/host_paths.py",
+      "expected": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2",
+      "actual": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2",
+      "matches": true
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/README.md",
+      "expected": "fa73fe8010dd97593b9eb04308b8ed291938de43ab02db3f34054370f31c0963",
+      "actual": "c6d06776db08a159692afba58dccfd40ea234887075735351cbf2796f5a50b56",
+      "matches": false
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/cs_dialogue.py",
+      "expected": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+      "actual": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+      "matches": true
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/dialogue_delivery.py",
+      "expected": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795",
+      "actual": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795",
+      "matches": true
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/dialogue_entry.py",
+      "expected": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+      "actual": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+      "matches": true
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/dialogue_text.py",
+      "expected": "7d9e769cc7f28029731b9ffd3657119c71dcebaf7af141075a827ca39999aa9a",
+      "actual": "7d9e769cc7f28029731b9ffd3657119c71dcebaf7af141075a827ca39999aa9a",
+      "matches": true
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/ground_movement.py",
+      "expected": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+      "actual": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+      "matches": true
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/ground_routes.py",
+      "expected": "dc8dfb9c2eec4083be83bee9a80b6ff5238c1483892e09b97c741d1d03702398",
+      "actual": "dc8dfb9c2eec4083be83bee9a80b6ff5238c1483892e09b97c741d1d03702398",
+      "matches": true
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/host_data.py",
+      "expected": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+      "actual": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+      "matches": true
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/input_play.py",
+      "expected": "296b1dd75e954e58fb9fc7e7df3e03658eea7cf8a9a8225310ab65783fdfbf08",
+      "actual": "296b1dd75e954e58fb9fc7e7df3e03658eea7cf8a9a8225310ab65783fdfbf08",
+      "matches": true
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/interaction.py",
+      "expected": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+      "actual": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+      "matches": true
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/pak_reader.py",
+      "expected": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+      "actual": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+      "matches": true
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/party.py",
+      "expected": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588",
+      "actual": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588",
+      "matches": true
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/save_reader.py",
+      "expected": "f68ba5d761fb785b88404602e8dbfff4cae6f81c590cb77b34ec2104412c5cf2",
+      "actual": "f68ba5d761fb785b88404602e8dbfff4cae6f81c590cb77b34ec2104412c5cf2",
+      "matches": true
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/zemfira_terminal.py",
+      "expected": "8356981a64816359f3afb45d9d562b32dfca25a8cebda583c85bbd87ce1fc184",
+      "actual": "8356981a64816359f3afb45d9d562b32dfca25a8cebda583c85bbd87ce1fc184",
+      "matches": true
+    },
+    {
+      "group": "product_sha256",
+      "path": "tests/run_all.py",
+      "expected": "10291966b5100967d07bcd44a36ee744310f7a77f74eaa52307736cc0b6705b3",
+      "actual": "10291966b5100967d07bcd44a36ee744310f7a77f74eaa52307736cc0b6705b3",
+      "matches": true
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/rl5_checkpoint.py",
+      "expected": "3e76801b8bfa93b272f6ca84d86b21238b8eab369f2f27e8a395c1c5d2352038",
+      "actual": "3e76801b8bfa93b272f6ca84d86b21238b8eab369f2f27e8a395c1c5d2352038",
+      "matches": true
+    },
+    {
+      "group": "observer_sha256",
+      "path": "tests/test_zemfira_terminal.py",
+      "expected": "b95d0d92ca705d3786972a46d7231537a455c749ad814638e9a170646b53dbde",
+      "actual": "b95d0d92ca705d3786972a46d7231537a455c749ad814638e9a170646b53dbde",
+      "matches": true
+    },
+    {
+      "group": "observer_sha256",
+      "path": "runs/iteration1291-c070-ground-movement/acceptance.py",
+      "expected": "fbc191c6a624ce300bff360354bf6c3c9f26b0e20302e73178554ab517f4c6bb",
+      "actual": "fbc191c6a624ce300bff360354bf6c3c9f26b0e20302e73178554ab517f4c6bb",
+      "matches": true
+    },
+    {
+      "group": "observer_sha256",
+      "path": "runs/iteration1292-c071-camera-navigation/acceptance.py",
+      "expected": "07cb50af42c1da25eea4b6c0779e2d91c53a58c00c7558431d1c4dd4eb607033",
+      "actual": "07cb50af42c1da25eea4b6c0779e2d91c53a58c00c7558431d1c4dd4eb607033",
+      "matches": true
+    },
+    {
+      "group": "observer_sha256",
+      "path": "runs/iteration1302-c074-order-menu/acceptance.py",
+      "expected": "b84727140437427745b26fcade5de598b36f0a3c69a52a075a4a52e861939052",
+      "actual": "b84727140437427745b26fcade5de598b36f0a3c69a52a075a4a52e861939052",
+      "matches": true
+    },
+    {
+      "group": "observer_sha256",
+      "path": "runs/iteration1308-c075-r2/acceptance.py",
+      "expected": "6901c993676569c04a7428a8b954c8dcc5cca1b257182075b2cc12c1816b8cb9",
+      "actual": "6901c993676569c04a7428a8b954c8dcc5cca1b257182075b2cc12c1816b8cb9",
+      "matches": true
+    },
+    {
+      "group": "observer_sha256",
+      "path": "runs/iteration1308-c075-r2/finalize.py",
+      "expected": "c018ca1561bdd6fb39c92aed4be7f7076f3ad7c58e6a0c9d783c4c1a6e8099af",
+      "actual": "c018ca1561bdd6fb39c92aed4be7f7076f3ad7c58e6a0c9d783c4c1a6e8099af",
+      "matches": true
+    },
+    {
+      "group": "movement_input_sha256",
+      "path": "evidence/scenarios/slot1-rl5-movement.json",
+      "expected": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482",
+      "actual": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482",
+      "matches": true
+    },
+    {
+      "group": "movement_input_sha256",
+      "path": "evidence/scenarios/slot1-rl5-terrain-routing.json",
+      "expected": "e0443d23987ac62abd13ba4aa099f04214199ab00bb64099825c289c0631c942",
+      "actual": "e0443d23987ac62abd13ba4aa099f04214199ab00bb64099825c289c0631c942",
+      "matches": true
+    },
+    {
+      "group": "movement_input_sha256",
+      "path": "evidence/scenarios/slot1-rl5-terrain-detours.json",
+      "expected": "483483009ced84db56a40be38a86ae89a3ff2bf306a421421de974a52de6c0ca",
+      "actual": "483483009ced84db56a40be38a86ae89a3ff2bf306a421421de974a52de6c0ca",
+      "matches": true
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Data\\levels.pak",
+      "expected": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "actual": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "matches": true
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Data\\scripts.pak",
+      "expected": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "actual": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "matches": true
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Data\\sdb.pak",
+      "expected": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "actual": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "matches": true
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot0.sav",
+      "expected": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+      "actual": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+      "matches": true
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+      "expected": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "actual": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "matches": true
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot2.sav",
+      "expected": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+      "actual": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+      "matches": true
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot3.sav",
+      "expected": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+      "actual": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+      "matches": true
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot4.sav",
+      "expected": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026",
+      "actual": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026",
+      "matches": true
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot5.sav",
+      "expected": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027",
+      "actual": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027",
+      "matches": true
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot6.sav",
+      "expected": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811",
+      "actual": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811",
+      "matches": true
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot7.sav",
+      "expected": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810",
+      "actual": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810",
+      "matches": true
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot8.sav",
+      "expected": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168",
+      "actual": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168",
+      "matches": true
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot9.sav",
+      "expected": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60",
+      "actual": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60",
+      "matches": true
+    },
+    {
+      "group": "source_evidence_sha256",
+      "path": "evidence/product-iteration-807.json",
+      "expected": "4feba7b1c33857f50c7537ea9ee7d23d1958bbb5773350be07a593a7243ad210",
+      "actual": "4feba7b1c33857f50c7537ea9ee7d23d1958bbb5773350be07a593a7243ad210",
+      "matches": true
+    },
+    {
+      "group": "configuration",
+      "path": "C:\\re\\zlato2re\\local\\host.json",
+      "expected": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+      "actual": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+      "matches": true
+    },
+    {
+      "group": "configuration",
+      "path": "C:\\re\\zlato2re\\evidence\\rl5-hero-name-capture.json",
+      "expected": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d",
+      "actual": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d",
+      "matches": true
+    },
+    {
+      "group": "task_plan",
+      "path": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "expected": "259b3c9133afec5461b7bd6272faff9b2bc444ca3e164797a6bd6a0daaf015cd",
+      "actual": "259b3c9133afec5461b7bd6272faff9b2bc444ca3e164797a6bd6a0daaf015cd",
+      "matches": true
+    }
+  ],
+  "current_comparison_count": 43,
+  "current_mismatches": [
+    {
+      "group": "product_sha256",
+      "path": "replay/README.md",
+      "expected": "fa73fe8010dd97593b9eb04308b8ed291938de43ab02db3f34054370f31c0963",
+      "actual": "c6d06776db08a159692afba58dccfd40ea234887075735351cbf2796f5a50b56",
+      "matches": false
+    }
+  ],
+  "retained_streams": [
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\absent-writer.stdin.txt",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\absent-writer.stdout.txt",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\absent-writer.stderr.txt",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\progress-writer.stdin.txt",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\progress-writer.stdout.txt",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\progress-writer.stderr.txt",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\ordinary-save-publication-fault.stdin.txt",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\ordinary-save-publication-fault.stdout.txt",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\ordinary-save-publication-fault.stderr.txt",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\fresh-reader-reunion.stdin.txt",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\fresh-reader-reunion.stdout.txt",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\fresh-reader-reunion.stderr.txt",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\guarded-refusal.stdin.txt",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\guarded-refusal.stdout.txt",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\guarded-refusal.stderr.txt",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\guarded-fresh-reader.stdin.txt",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\guarded-fresh-reader.stdout.txt",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\guarded-fresh-reader.stderr.txt",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\repeat-removal-supported-route.stdin.txt",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\repeat-removal-supported-route.stdout.txt",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\repeat-removal-supported-route.stderr.txt",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\finalizer.stdin.txt",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\finalizer.stdout.txt",
+      "sha256_matches": true,
+      "bytes_match": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\finalizer.stderr.txt",
+      "sha256_matches": true,
+      "bytes_match": true
+    }
+  ],
+  "retained_stream_count": 24,
+  "guarded_copies": [
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\guarded-zlato2\\Data\\levels.pak",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\guarded-zlato2\\Data\\scripts.pak",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\guarded-zlato2\\Data\\sdb.pak",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\guarded-zlato2\\Saves\\slot0.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\guarded-zlato2\\Saves\\slot1.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\guarded-zlato2\\Saves\\slot2.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\guarded-zlato2\\Saves\\slot3.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\guarded-zlato2\\Saves\\slot4.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\guarded-zlato2\\Saves\\slot5.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\guarded-zlato2\\Saves\\slot6.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\guarded-zlato2\\Saves\\slot7.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\guarded-zlato2\\Saves\\slot8.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1308-c075-r2\\attempt4\\guarded-zlato2\\Saves\\slot9.sav",
+      "matches": true
+    }
+  ],
+  "guarded_copy_count": 13,
+  "fault_snapshot_equal": true,
+  "recorded_acceptance_process_exit": 0,
+  "recorded_child_pids": [
+    12804,
+    19488,
+    7304,
+    21604,
+    9896,
+    7948,
+    16244
+  ],
+  "recorded_checks_passed": 11,
+  "checks_total": 11,
+  "accounting": {
+    "starts": [
+      {
+        "iteration": 1303,
+        "iteration_id": "Iteration1303",
+        "cycle_id": "RE-C075",
+        "started_utc": "2026-10-27T21:30:51.041980+00:00"
+      },
+      {
+        "iteration": 1304,
+        "iteration_id": "Iteration1304",
+        "cycle_id": "RE-C075",
+        "started_utc": "2026-10-27T22:02:52.353050+00:00"
+      },
+      {
+        "iteration": 1305,
+        "iteration_id": "Iteration1305",
+        "cycle_id": "RE-C075",
+        "started_utc": "2026-10-27T22:19:31.502205+00:00"
+      },
+      {
+        "iteration": 1306,
+        "iteration_id": "Iteration1306",
+        "cycle_id": "RE-C075",
+        "started_utc": "2026-10-27T22:27:51.473278+00:00"
+      },
+      {
+        "iteration": 1307,
+        "iteration_id": "Iteration1307",
+        "cycle_id": "RE-C075",
+        "started_utc": "2026-10-27T22:36:17.790114+00:00"
+      },
+      {
+        "iteration": 1308,
+        "iteration_id": "Iteration1308",
+        "cycle_id": "RE-C075",
+        "started_utc": "2026-10-27T22:39:20.582408+00:00"
+      }
+    ],
+    "reports": [
+      {
+        "iteration": 1303,
+        "iteration_id": "Iteration1303",
+        "cycle_id": "RE-C075",
+        "outcome": "completed",
+        "body_sha256": "2207300973c779b38a013a85c4f1ed0922323ade6c8814e9adfd27db3de8cac6"
+      },
+      {
+        "iteration": 1304,
+        "iteration_id": "Iteration1304",
+        "cycle_id": "RE-C075",
+        "outcome": "completed",
+        "body_sha256": "b7cae4385c5e4d4b5a02b73a8baf59d9f60a6d56a8c2b742008b20e47aa77ea9"
+      },
+      {
+        "iteration": 1305,
+        "iteration_id": "Iteration1305",
+        "cycle_id": "RE-C075",
+        "outcome": "completed",
+        "body_sha256": "b86657772d3da9b546a256d17d74906bbf785a66563197c2a15d4b66045b1b46"
+      },
+      {
+        "iteration": 1306,
+        "iteration_id": "Iteration1306",
+        "cycle_id": "RE-C075",
+        "outcome": "completed",
+        "body_sha256": "3ae9ec9020676d3a588f3301277b87743d8412c856600c673b8927b4ed5a7036"
+      },
+      {
+        "iteration": 1307,
+        "iteration_id": "Iteration1307",
+        "cycle_id": "RE-C075",
+        "outcome": "partial",
+        "body_sha256": "b2be1bf662bb3850178b2f757bacd5a4d90ac942e738ed51d6724d13f8aeb993"
+      },
+      {
+        "iteration": 1308,
+        "iteration_id": "Iteration1308",
+        "cycle_id": "RE-C075",
+        "outcome": "completed",
+        "body_sha256": "400616f7c86e5532fea4a62f3dcace190d1f47b1cb6f70b131b6936a43ac0008"
+      }
+    ],
+    "unique_start_count": 6,
+    "unfinished_iterations": [],
+    "partial_iterations": [
+      1307
+    ],
+    "completed_iterations": [
+      1303,
+      1304,
+      1305,
+      1306,
+      1308
+    ],
+    "failed_attempt_directories": [
+      "runs/iteration1308-c075-r2/attempt1/",
+      "runs/iteration1308-c075-r2/attempt2/",
+      "runs/iteration1308-c075-r2/attempt3/"
+    ]
+  },
+  "coverage_not_in_attempt4": [
+    "code0/flag1 absent writer/fresh reunion without first overwriting code0 with code1",
+    "old one-member and post-reunion checkpoint save/fresh read continuation",
+    "pre-reunion current-camera movement plus stale-target full snapshot refusal",
+    "invalid checkpoint and malformed/closed/unoffered command preservation arms under the same final pin envelope",
+    "explicit full writer/file/reader comparisons; attempt4 compares reader/file but writer check only subset; restore counters check only clock/route"
+  ]
+}

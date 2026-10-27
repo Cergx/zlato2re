@@ -1495,8 +1495,13 @@ controls; it does not establish native or whole-graph unreachability.
 The observer did not compare every represented field or capture process IDs.
 Run evidence: `runs/iteration1307-c075-r2-honesty/attempt1/acceptance.json`.
 
-Iteration1308 completes the integrated RE-C075 r2 acceptance with no product
-source change. Actual ordinary processes reach code0→code1/flag1→900 absence,
+Iteration1308 completes its actual-consumer milestone but not the full RE-C075
+acceptance; no product source changed. Review r2 found the joined matrix still
+needs code0-only absent save/read, old one-member continuation, post-reunion
+save/fresh read, pre-reunion stale-target refusal, invalid checkpoint/live-command
+refusals, and full writer/file/reader comparison in one observer. See active plan
+r3 and `reviews/review-RE-C075-r2.md`. Actual ordinary processes reach
+code0→code1/flag1→900 absence,
 then a distinct reader walks, pans, follows and saves; a third process resumes
 the absent checkpoint, walks/pans/follows, faults only the real `os.replace`
 after temporary creation, proves full immediate session-snapshot equality and
@@ -1505,9 +1510,10 @@ the same ordinary `save` in-process. A fresh reader compares every checkpoint
 state field and fresh movement counters, then reunites exactly once. Guarded
 source refusal, same-path byte-exact restore and fresh reunion use one explicit
 configuration. `15090` offers no reply through the bounded terminal; two
-supported row attempts are refused across dismissal/re-entry. This is not a
-native or whole-graph unreachability claim. Attempt4 passed 11/11; actual argv,
-PIDs, stdin/stdout/stderr, resource/input pins and runner exit are retained:
+supported row attempts are refused across dismissal/re-entry. This is bounded
+terminal-only evidence, not native or whole-graph unreachability. Attempt4
+passed its recorded 11/11 checks; actual argv, PIDs, stdin/stdout/stderr,
+resource/input pins and runner exit are retained:
 `runs/iteration1308-c075-r2/attempt4/acceptance.json`. Attempts1–3, including
 the initial crash and assertion-only failure, remain preserved.
 

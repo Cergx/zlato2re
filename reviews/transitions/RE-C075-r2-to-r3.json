@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C075-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C075",
+  "next_cycle": "RE-C075",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1308,
+  "preserved_iterations": [
+    1303,
+    1304,
+    1305,
+    1306,
+    1307,
+    1308
+  ],
+  "review_path": "reviews/review-RE-C075-r2.md",
+  "review_sha256": "fd9d6829027a38aca855d71f2db658b355f0b2dfc2485d8ddaced96af4c03c72",
+  "disposition_path": "reviews/archive/RE-C075/revision2-closure.json",
+  "disposition_sha256": "8c97cc128f77335fcb363107f2731ed9f263121e1b669d62ad503bcc84b13c7f",
+  "next_plan_sha256": "69f5e075462d20105f4afc5a1108af62509867fa40618122d6038194cafb7ea0",
+  "global_plan_sha256": "5e87d0ced4e0d3dada8f6eee7526c01dc83e854967b93283988eec75842626dc",
+  "user_actions_sha256": "79aa746f007c91ec4a35b0ee412164d9c92c0d4969d82742248e7a257e7a0ce0",
+  "reports_sha256": "c3754d266ea243eab553c2ba2261a818d783ce5f502192f271dd3d786f10b87e",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C075/task-plan-r2.md",
+      "sha256": "259b3c9133afec5461b7bd6272faff9b2bc444ca3e164797a6bd6a0daaf015cd"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C075/iteration-reports-through-r2.md",
+      "sha256": "856b9d98d4e8bbe47ee9390452d0ff3eb547d8f86af5ab234f416e4f491a495b"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C075/revision2-closure.json",
+      "sha256": "8c97cc128f77335fcb363107f2731ed9f263121e1b669d62ad503bcc84b13c7f"
+    }
+  ],
+  "pre_revision_path": "reviews/transitions/RE-C075-r2-to-r3.pre-revision.json",
+  "pre_revision_sha256": "6fd4a42558c317f41780f039d02f3f17c5241702a4cd21041844d83e0ee66f17",
+  "review_verification_path": "reviews/archive/RE-C075/review-verification-r2.json",
+  "review_verification_sha256": "4e0e28221ffe95103fb66d7eee4861be1851653d20ea1cb03879c3659f5a0344",
+  "ready_verification_path": "reviews/archive/RE-C075/revision3-ready-verification.json",
+  "ready_verification_sha256": "4369d6dabf5cbc1e1f4d338fe6761837cb026801b0b0840fb7df0f2beb8165d9",
+  "canonical_start_report_tail_byte_identical": true,
+  "active_reports_changed_only_metadata": true,
+  "active_reports_reset": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "counted_cycle_starts": 6,
+  "cycle_hard_max": 10,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "application_owner": "default",
+  "application_performed": false,
+  "required_default_alignment": "Keep factual Iteration1308 and ALL six canonical starts/reports;1307 PARTIAL,other five COMPLETED. Qualify1308 overall-completeness claim prospectively without changing its milestone outcome. Preserve intervening parent604-test STATE/evidence update. ONE Current NEXT C075r3/G5/N3,original baseline1302/review1308,6/10 consumed,0/3 new interval,first1309/reviewby1311 or achieved original outcome. Verify actual specialist bridge plus verify-revision,then revise before begin1309. Reuse1304 positive/refusal and1308 recovery arms in one original coverage-mapped final observer revision;no new product scope/native prerequisite. No activate,REPORTS reset or reporter."
+}

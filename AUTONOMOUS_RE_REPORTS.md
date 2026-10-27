@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C075","revision":2,"review_baseline":1305,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C075","revision":3,"review_baseline":1308,"N":3} -->
 
 # Active autonomous RE iteration reports
 
@@ -192,4 +192,10 @@ project incomplete.
 Partial: an ordinary CLI writer saved an absent code0/flag1 checkpoint; a separate CLI invocation reunited, dismissed and saved the one-member repeat boundary; another invocation restored it. Two attempts to select the unoffered row at page 15090 were refused, with dismissal/re-entry returning to the same page. This is a bounded terminal result, not proof of native or whole-graph unreachability.
 
 Attempt1 reports 11/11 observer checks and retained streams at `runs/iteration1307-c075-r2-honesty/attempt1/acceptance.json`. The observer checks only a subset of represented movement fields; it does not record child PIDs, all command streams, or the executing observer pin. Therefore it does not satisfy the integrated r2 acceptance. Focused terminal/checkpoint suites: 40 tests passed. No product change; README documents the bounded observation. Preserve the start and prior reports. Remaining: one integrated acceptance with actual stdin save fault at atomic publication, complete immediate snapshots, same guarded configuration, full field comparisons, child identities and pre/post pins, per active plan. Calculated PORT_ONLY; no native parity claimed.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1308, "iteration_id": "Iteration1308", "cycle_id": "RE-C075", "started_utc": "2026-10-27T22:39:20.582408+00:00"} -->
+
+<!-- re-report {"iteration": 1308, "iteration_id": "Iteration1308", "cycle_id": "RE-C075", "outcome": "completed", "body_sha256": "400616f7c86e5532fea4a62f3dcace190d1f47b1cb6f70b131b6936a43ac0008"} -->
+Iteration1308 (RE-C075 r2/G5/N3) COMPLETED the original integrated acceptance without product-source changes. Attempt4 passed 11/11 in the actual ordinary CLI: code0→code1/flag1→900 absent save, distinct progressed walk/pan/follow writer, and a same-process ordinary save fault at real `os.replace` after temp creation. Full immediate snapshots and prior checkpoint bytes matched, cleanup succeeded, the exact callable identity was restored, and the identical stdin `save` retried. A fresh reader compared every represented field/counters and reunited; same-config guarded refusal, exact restore and fresh reunion passed. The ordinary repeat page 15090 had no offered row; two row attempts were refused across dismissal/re-entry, establishing only the bounded terminal limitation, not native/whole-graph unreachability. Runner exit0 and all child argv/PIDs/streams/pins are retained at `runs/iteration1308-c075-r2/attempt4/acceptance.json`. Attempts1–3 remain preserved. Full suite result pending. Review is due at the N=3 interval boundary. Calculated PORT_ONLY; whole project incomplete.
 <!-- /re-report -->

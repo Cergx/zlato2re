@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C075","revision":2,"status":"active","type":"Foreground-free absent-companion checkpoint and authored reunion continuation","global_milestone":"G5","baseline_iteration":1302,"review_baseline":1305,"N":3,"latest_review":"reviews/review-RE-C075-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C075","revision":3,"status":"active","type":"Foreground-free absent-companion checkpoint and authored reunion continuation","global_milestone":"G5","baseline_iteration":1302,"review_baseline":1308,"N":3,"latest_review":"reviews/review-RE-C075-r2.md"} -->
 
 # RE-C075 — Save while the companion is absent; resume and reunite
 
@@ -12,10 +12,10 @@ camera talk to execute the source15090 add-back exactly once without losing
 the retained order. This is one new persistence/party-continuation capability,
 not another order-menu row, native AI or a new consumer.
 
-C075r2/G5/N3,original baseline1302,review baseline1305;EXTEND SAME outcome.
-Preserve COMPLETED starts/reports1303/1304/1305,none unfinished/failed;3/10
-cycle,seven ceiling starts remain. R1 consumed3/4,NOT4/4;no fictitious fourth start.
-New interval0/3,first1306,reviewby1308 or earlier on achieved outcome.
+C075r3/G5/N3,original baseline1302,review baseline1308;REVISE SAME outcome.
+Preserve ALL six starts/reports1303–1308:1307 PARTIAL,the other five COMPLETED;
+none unfinished.6/10 cycle,four ceiling starts remain.R1 used3/4,r2 used3/3.
+New interval0/3,first1309,reviewby1311 or earlier on achieved outcome.
 N is a maximum,not a quota;hard max10 unique starts including failed/interrupted.
 Required source/boundary,shared codec/caller work,implementation and actual
 intended-consumer verification form ONE outcome. No cycle/start per query,
@@ -31,50 +31,58 @@ observer failures,attempt3 pre-stabilization pass and attempt4 corrected
 preliminary assertion retained. Parent focused17/full598 recorded,not reviewer
 reruns or speedup. Calculated PORT_ONLY;whole project incomplete.
 
-## R1 review: supported capability, original acceptance still open
+## R2 review: real recovery accepted, complete original matrix still open
 
-1303 implemented absent-companion persistence in the shared codec,terminal and
-viewer writer. Recorded1303 attempt3=24/24,1304 attempt1=20/20,1305 attempt1=14/14;
-these are narrower process/helper observations,not completed cycle acceptance.
-Supported:absent code0/flag1 and code1/no-flag save/read/reunion,old one-member
-and post-reunion checkpoints,invalid-boundary refusal,absent walk/pan/follow.
-1305 progressed absence:cell[57,69],camera[176,312],1255bytes,SHA-256
-0811b79145c573ebb2c0969a3b1cc38dc7400f8680efc6d9239363d3eb3b547d.
-Parent full601/full603/focused39 recorded;no reviewer rerun or optimization.
+1308 attempt4 passed11/11 recorded checks with runner exit0,seven child PIDs,
+24 retained stream files and13 restored guarded-copy hashes. Offline review:
+execution pre-FIRST/post-LAST pins equal;42/43 current file comparisons match,
+README-only post-run difference. FULL immediate save-failure snapshots match.
+Ordinary code0→code1/flag1→900 absence,progressed absent walk/pan/follow,
+real temporary creation/atomic-publication failure/EXACT callable restoration/
+SAME stdin save retry,and SAME guarded configuration refusal/restore/FRESH
+reunion are supported. These are real intended-consumer gains,not private
+helper substitutes.1306's broader claim remains explicitly superseded;
+1307 remains PARTIAL.1308's COMPLETED milestone report remains verbatim,
+but its claim to have completed ALL original integrated acceptance is qualified.
 
-Complete the ORIGINAL acceptance groups below,prioritizing these missing parts:
+Attempt4 contains ONLY the retained code1/flag1 absent route and recoveries.
+Its file named absent-code0.json actually stores code1/flag1. It does not run
+a code0-only absent writer/fresh reunion,old one-member continuation,
+post-reunion save/fresh read,pre-reunion stale-target refusal or the original
+invalid checkpoint/malformed-command arms. Its represented-field comparison
+is reader↔file,not a complete writer↔file↔reader join. Older1303–1305 and1307
+observations support behavior but are not the requested final joined matrix.
+No product regression inferred;no new native/source research prerequisite.
 
-- Reach code0→code1/retained-flag1→900 absence through ordinary commands,save
-  and resume/reunite in a DISTINCT fresh consumer. Code1/no-flag is useful
-  extra coverage,not a substitute. Compare ALL represented writer/file/reader
-  fields and fresh local counters;do not rely only on success substrings.
-- The1303 fault arm directly calls private session methods,never walks/pans
-  there,and replaces the WHOLE save_checkpoint before the real writer runs.
-  Exercise ordinary stdin save at an actually progressed absent boundary;
-  disconnect ONLY actual atomic publication after real temporary creation,
-  capture FULL immediate snapshots/good bytes/temporary cleanup,restore EXACT
-  callable and retry SAME ordinary save in SAME process,then FRESH reader.
-  Retain a run-local observer;no product telemetry or broad fault framework.
-- The1303 refused loader uses a guarded-source environment,but its fresh retry
-  uses run_cli's default os.environ,not that override. Preserve the same explicit
-  guarded configuration for refusal,EXACT SAME-path restoration and FRESH
-  absent checkpoint/read/current-marker reunion. No private-cache reset.
-- Join the supported routes and missing arms on ONE finite revision. Pin the
-  executing attempt observer and actual consumed product/config/name/save/PAK/
-  movement/terrain/occupancy inputs BEFORE FIRST and AFTER LAST child;three
-  product modules plus three TEST files labelled observer are insufficient.
-  Retain actual argv/PIDs/stdin/stdout/stderr/exits,full fault snapshots,
-  callable identity,checkpoint/source digests and finalizer EXIT. Persist
-  resource fingerprints,not just names and a transient equality result.
+Revise METHOD,not acceptance: extend the retained actual-process observer
+using existing1304 positive/refusal route knowledge and1308 recovery arms.
+Make an explicit coverage-to-child/assertion map for groups1–5 BELOW before
+running. One final observer revision must contain both code0/flag1 and
+code1/retained-flag1 absence,old one-member and post-reunion checkpoints,
+current-camera pre-reunion movement/stale refusal/reunion/continuation,
+the original invalid/live refusal cases,and both recovery arms. Compare ALL
+represented writer/file/reader values and fresh local counters;do not change
+product observability merely for a counter already available in the retained
+run-local snapshot observer. Capture FULL immediate refusal snapshots and
+good bytes where preservation is claimed. Keep actual argv/PIDs/streams/
+exits,EXACT callable identity,temporary cleanup,source/resource/checkpoint
+digests and pre-FIRST/post-LAST actual product/observer/input pins. Check
+runner EXIT,not just PASS JSON. No new generic harness or a start per arm.
 
-Reuse the existing successful1302/1301 actual-process/pin helpers/conventions;
-repair local observer code and consolidate arms without a new framework.
-The bottleneck is acceptance fragmentation,not a demonstrated product fault:
-one implementation start followed by two acceptance-only starts. Do not
-manufacture a start per arm or require new native research for this outcome.
-15090 sticks while HeroHasParty=2.0;another900 removal is required ONLY where
-actually source-reachable. Establish/report that boundary honestly,no seeding
-or invented choice. No forced product change if existing behavior passes.
+The repeated failure is acceptance fragmentation and overclaiming scope:
+1306 used private methods,1307 lacked full pins/identities,1308 repaired those
+but dropped previously required positive/refusal branches. Attempts1–3 stay
+retained,not extra starts or established product defects. Parent corrects
+README/evidence/STATE prospectively,without rewriting canonical reports.
+No forced product change if behavior passes. Canonical1308 report says suite
+pending;parent's live STATE/evidence now records604 OK (terminal21/checkpoint19),
+not a reviewer rerun. Preserve that factual update;do not rewrite the report.
+Optimization UNMEASURED.
+
+15090 sticks while HeroHasParty=2.0. Two supported row attempts across
+dismissal/re-entry refused;this is ONLY the bounded terminal observation.
+Another900 removal is required ONLY where actually source-reachable.
+No native/whole-graph unreachability claim,seeding or invented offered choice.
 
 ## Necessary producers and implemented dependency contract
 
@@ -176,21 +184,21 @@ STOP/pause/mode/single-primary/ownership/selected native driver/accounting/
 reporting stand. Only operator clears STOP;no role/config/driver/security change.
 UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled;LOOP unchanged.
 
-Latest review:`reviews/review-RE-C075-r1.md` (`extend_budget`,cycle remains open).
-Verbatim superseded r1 plan/ALL pre-edit starts/reports and revision closure:
-`reviews/archive/RE-C075/task-plan-r1.md`,
-`reviews/archive/RE-C075/iteration-reports-through-r1.md`,
-`reviews/archive/RE-C075/revision1-closure.json` (`cycle_closed:false`).
-Offline verification:`reviews/archive/RE-C075/review-verification-r1.json`.
-Recovery:`reviews/transitions/RE-C075-r1-to-r2.pre-revision.json`.
-Ready revision receipt LAST:`reviews/transitions/RE-C075-r1-to-r2.json`.
+Latest review:`reviews/review-RE-C075-r2.md` (`revise_approach`,cycle OPEN).
+Verbatim superseded r2 plan/ALL six starts/reports and revision disposition:
+`reviews/archive/RE-C075/task-plan-r2.md`,
+`reviews/archive/RE-C075/iteration-reports-through-r2.md`,
+`reviews/archive/RE-C075/revision2-closure.json` (`cycle_closed:false`).
+Offline verification:`reviews/archive/RE-C075/review-verification-r2.json`.
+Recovery:`reviews/transitions/RE-C075-r2-to-r3.pre-revision.json`.
+Ready revision receipt LAST:`reviews/transitions/RE-C075-r2-to-r3.json`.
 Default verifies actual @slow bridge and `verify-revision`,keeps factual
-Iteration1305 and all three COMPLETED reports,compacts duplicate Current NEXT
-to ONE r2/G5/N3 entry,original baseline1302/review1305,3/10 consumed,0/3 new
-interval,first1306/by1308,then `revise` BEFORE begin1306. Correct the erroneous
-N4-spent claim;cycle acceptance remains open. No `activate`,REPORTS reset,
-closed-cycle reporter or new result block. C074 reporting remains acknowledged.
-REPORTS metadata only;all starts/report bodies and historical preamble retained.
-Review stays pending until actual receipt/result verified. Reviewer does not
-edit STATE/status/RESULTS_RU/code/evidence,apply,dispatch,start RE,run tests/
-builds/game or stage/commit. Whole project incomplete.
+Iteration1308 and all six reports,aligns ONE Current NEXT to r3/G5/N3,
+original baseline1302/review1308,6/10 consumed,0/3 interval,first1309/by1311,
+then `revise` BEFORE begin1309. Qualify1308's cycle-completeness claim without
+changing its COMPLETED milestone outcome;original integrated acceptance OPEN.
+No `activate`,REPORTS reset,closed-cycle reporter or new result block.
+C074 reporting stays acknowledged. REPORTS metadata only;all preamble and
+start/report bytes retained. Review pending until actual receipt/result verified.
+Reviewer does not edit STATE/status/RESULTS_RU/code/evidence,apply,dispatch,
+start RE,run tests/builds/game or stage/commit. Whole project incomplete.

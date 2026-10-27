@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C075",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "superseded-revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1302,
+  "review_baseline": 1305,
+  "iteration_range": [
+    1303,
+    1308
+  ],
+  "counted_iterations": 6,
+  "interval_iterations": [
+    1306,
+    1307,
+    1308
+  ],
+  "interval_starts": 3,
+  "interval_budget": 3,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1303,
+    1304,
+    1305,
+    1306,
+    1307,
+    1308
+  ],
+  "completed_iterations": [
+    1303,
+    1304,
+    1305,
+    1306,
+    1308
+  ],
+  "partial_iterations": [
+    1307
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "failed_attempts_preserved": [
+    "runs/iteration1308-c075-r2/attempt1/",
+    "runs/iteration1308-c075-r2/attempt2/",
+    "runs/iteration1308-c075-r2/attempt3/"
+  ],
+  "unused_cycle_starts": 4,
+  "next_review_baseline": 1308,
+  "next_review_budget": 3,
+  "next_interval_first_iteration": 1309,
+  "next_review_by_iteration": 1311,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C075/task-plan-r2.md",
+      "sha256": "259b3c9133afec5461b7bd6272faff9b2bc444ca3e164797a6bd6a0daaf015cd"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C075/iteration-reports-through-r2.md",
+      "sha256": "856b9d98d4e8bbe47ee9390452d0ff3eb547d8f86af5ab234f416e4f491a495b"
+    }
+  ],
+  "review_path": "reviews/review-RE-C075-r2.md",
+  "review_sha256": "fd9d6829027a38aca855d71f2db658b355f0b2dfc2485d8ddaced96af4c03c72",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "supported_behavior": "Ordinary retained-code1/flag1 absent save/progress/fresh reunion; progressed actual atomic-publication fault/full immediate state and good-byte preservation/exact same-process retry; same guarded-source configuration refusal/exact restore/fresh reunion. Older code0, member and post-reunion checkpoints remain narrower supported observations.",
+  "remaining_acceptance": [
+    "code0/flag1 absent writer/fresh reunion without first overwriting code0 with code1",
+    "old one-member and post-reunion checkpoint save/fresh read continuation",
+    "pre-reunion current-camera movement plus stale-target full snapshot refusal",
+    "invalid checkpoint and malformed/closed/unoffered command preservation arms under the same final pin envelope",
+    "explicit full writer/file/reader comparisons; attempt4 compares reader/file but writer check only subset; restore counters check only clock/route"
+  ],
+  "qualification": "Keep1308 COMPLETED milestone report verbatim; original integrated-acceptance completeness claim is not supported by its narrower seven-child route.",
+  "parent_verification_update": "During review, parent STATE/evidence updated1308 suite to604 OK (terminal21/checkpoint19); archived canonical report remains verbatim with pending wording."
+}
