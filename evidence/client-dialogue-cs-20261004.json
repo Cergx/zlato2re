@@ -23333,5 +23333,250 @@
       "external_writes": false,
       "remaining_game_processes": []
     }
+  },
+  "ITERATION1366_C082_NATIVE_REQUIREMENT_PROVIDER": {
+    "schema_version": 1,
+    "cycle_id": "RE-C082",
+    "cycle_revision": 1,
+    "milestone": "G3",
+    "iteration": 1366,
+    "outcome": "partial",
+    "started_substantive": true,
+    "production_files_changed": [],
+    "permanent_tests_changed": [],
+    "c081_reconciliation": {
+      "status": "CLOSED_COMPLETED",
+      "acceptance_met": true,
+      "project_complete": false,
+      "original_gate_count": 8,
+      "remaining_original_gates": [],
+      "crosswalk": "runs/iteration1363-rl5-owner-capture/c081-acceptance-crosswalk.md",
+      "accepted_attempt": "iteration1362 attempt4",
+      "note": "No C081 re-open, acceptance change, additional requirement, or higher test floor. Prior checker/harness failures are not product defects."
+    },
+    "c082_contract_review": {
+      "plan": "AUTONOMOUS_RE_TASK_PLAN.md RE-C082 revision1 G3/N5",
+      "acceptance_changed": false,
+      "native_candidate": {
+        "module": "Client.dll",
+        "vtable_entry": "0x12131398",
+        "target": "0x120b2fb8",
+        "observation": "The target checks seven item requirement dwords against actor-stat getters when a requirement field is at least 2.",
+        "query_run": "runs/iteration1366-c082-item-provider-slot58/",
+        "query_manifest": "runs/iteration1366-c082-item-provider-slot58/run-manifest.json",
+        "query_console": "runs/iteration1366-c082-item-provider-slot58/query-console.log",
+        "positive_control_passed": true,
+        "input_project_hashes_unchanged": true,
+        "cleanup_verified": true,
+        "limitation": "This does not establish the candidate's quest status, actor eligibility, transfer result, or full source/destination contract."
+      },
+      "retained_item_candidate": {
+        "source_run": "runs/iteration1364-c082-item-transfer/attempt2/",
+        "hover_index_join": "runs/iteration1364-c082-item-transfer/attempt2/hover-index-join.json",
+        "hover_artifact": "runs/iteration1364-c082-item-transfer/attempt2/item-transfer-action.json",
+        "hover_point": [
+          48,
+          499
+        ],
+        "owner_id": 3,
+        "table_index": 128,
+        "kind": 4,
+        "reference": 702,
+        "amount": 1,
+        "unique_owner_slot": 4,
+        "join_basis": "owner/index/kind/reference/amount semantic tuple; exact full-record byte equality is not a valid join",
+        "input_sent": false,
+        "limitation": "Candidate gear row only; no native action, formal non-quest classification, or transfer semantics proven."
+      },
+      "current_consumer": {
+        "paths": [
+          "replay/input_play.py",
+          "replay/inventory.py",
+          "replay/rl5_checkpoint.py"
+        ],
+        "observed": [
+          "RL_5 consumer explicitly marks item use/equip unsupported.",
+          "Fresh-owner inventory constructor is constrained to the recovered kind0x12 money path.",
+          "Existing item-command grant path is constrained to kind0x19/flags0x28.",
+          "Checkpoint state has no owner or equipment fields."
+        ],
+        "classification": "Unmet planned product capability, not a reproduced regression."
+      },
+      "remaining_evidence_gaps": [
+        "A supported non-quest item producer/source for the existing RL_5 owner.",
+        "Physical native item-action event source and downstream request application/transfer semantics.",
+        "Same-consumer ordinary equip, settled movement/current-camera dialogue/close, reverse transfer, and conservation acceptance."
+      ]
+    },
+    "failure_classification": {
+      "product_defects_reproduced": [],
+      "capability_gap": "The current RL_5 consumer does not implement the requested ordinary item use/equip action or supported non-quest item source.",
+      "checker_or_tool_failures": [
+        "Initial Ghidra dump lacked a defined function boundary; pointer-based vtable resolution recovered the code target. This is a query-boundary failure, not a binary negative.",
+        "Prior iteration1365 arrow hover was inactive and sent no input; it proves neither product refusal nor item ineligibility.",
+        "Full-record hover byte equality was a false-negative checker condition; semantic owner/index/kind/reference/amount join recovered the unique owner row.",
+        "OpenRouter 402 from the find service is search infrastructure failure, not negative evidence."
+      ]
+    },
+    "iteration_report": "runs/iteration1366-c082-item-provider-slot58/iteration-report.md",
+    "review_and_next": {
+      "starts_since_last_review_before_finish": 4,
+      "interval_budget": 5,
+      "review_due_by_iteration": 1367,
+      "next_iteration": 1367,
+      "next_stage": "One coherent stage covering the remaining native event/request consumer and actual RL_5 owner/item-source feasibility; preserve exact limits if no supported route is found.",
+      "required_reviewer_assessment": [
+        "Evidence completeness against the unchanged C082 acceptance.",
+        "Verification proportionality to the gameplay task.",
+        "Repeated fragmentation into single assertions/observer variants/test-floor increments.",
+        "Gameplay value of the next direction; prioritize connected gameplay blockers over terminal polish unless a concrete gameplay dependency is shown."
+      ],
+      "no_new_requirements_without_reviewed_revision": true
+    },
+    "recorded_at_iteration": 1366,
+    "lesson_count": 135,
+    "lesson_max": 136
+  },
+  "ITERATION1367_C082_NATIVE_EVENT_REQUEST_TRACE": {
+    "schema_version": 1,
+    "cycle_id": "RE-C082",
+    "cycle_revision": 1,
+    "milestone": "G3",
+    "iteration": 1367,
+    "outcome": "partial",
+    "started_substantive": true,
+    "production_files_changed": [],
+    "permanent_tests_changed": [],
+    "c081_reconciliation": {
+      "status": "CLOSED_COMPLETED",
+      "acceptance_met": true,
+      "project_complete": false,
+      "original_gate_count": 8,
+      "remaining_original_gates": [],
+      "accepted_attempt": "iteration1362 attempt4",
+      "crosswalk": "runs/iteration1363-rl5-owner-capture/c081-acceptance-crosswalk.md",
+      "acceptance_reopened": false
+    },
+    "native_client_trace": {
+      "classification": "PROVEN_STATIC",
+      "module": "Client.dll",
+      "event_path": {
+        "poll_owner": "FUN_1203c6a4",
+        "event_loop": "FUN_12060258",
+        "queued_event_reader": "FUN_1203f7e4",
+        "handler": "FUN_120697ec",
+        "event_code": "0x49",
+        "scope": "Queued UI-event handling; physical input source is not established."
+      },
+      "eligibility_gate": {
+        "classification": "PROVEN_STATIC",
+        "handler": "FUN_1205e390",
+        "supported_row_kinds": "0x00-0x11 and 0x1c",
+        "service_global": "DAT_12110efc",
+        "service_constructor": "FUN_120c92f8 calls FUN_120b3784 then stores the object in DAT_12110efc",
+        "vtable_base": "0x12131340",
+        "slot_address": "0x12131398 (+0x58)",
+        "slot_target": "FUN_120b2fb8",
+        "predicate": "Checks item requirement dwords +0x38,+0x3c,+0x40,+0x4c,+0x48,+0x44,+0x50 against context-stat getter values; fields below 2 bypass comparison.",
+        "candidate_result": "UNKNOWN"
+      },
+      "request_builder": {
+        "classification": "PROVEN_STATIC",
+        "function": "FUN_120a38e8",
+        "mode_selection": "FUN_120697ec chooses 8 when handler+0x1d4 is zero, otherwise 7.",
+        "preconditions": [
+          "Selected index has a present item row.",
+          "Row owner at +0xac equals supplied owner.",
+          "FUN_12003600(this+8, supplied owner) is nonzero."
+        ],
+        "record_fields": [
+          "item index",
+          "mode 7 or 8",
+          "0",
+          "supplied owner",
+          "second supplied field; meaning unknown",
+          "0xffffffff"
+        ],
+        "record_size_bytes": 24,
+        "storage": "Array at this+0x24; slot capacity and bitmap at this+0x28/+0x2c.",
+        "postcondition_limit": "This branch queues a request; it does not mutate the item row or membership array. Downstream application is not established."
+      },
+      "physical_event_producer": {
+        "classification": "UNKNOWN",
+        "scope": "The physical/UI input source creating event 0x49 was not recovered."
+      },
+      "request_application_and_direction": {
+        "classification": "UNKNOWN",
+        "scope": "Mode 7/8 carried/equipped direction and downstream transfer result were not recovered."
+      }
+    },
+    "retained_hero_item": {
+      "classification": "CORRELATION",
+      "evidence": "runs/iteration1364-c082-item-transfer/attempt2/; evidence/product-iteration-1365.json",
+      "owner": 2,
+      "index": 99,
+      "kind": 0,
+      "reference": 548,
+      "amount": 1,
+      "status": "Candidate only; non-quest classification, native eligibility, container and transfer result unknown. No action repeated."
+    },
+    "rl5_consumer": {
+      "classification": "PROVEN_STATIC",
+      "paths": [
+        "replay/input_play.py",
+        "replay/inventory.py",
+        "replay/rl5_checkpoint.py"
+      ],
+      "status": "Ordinary item equip/use is explicitly unsupported; no supported same-owner non-quest item source is established.",
+      "interpretation": "Unmet planned C082 capability, not a reproduced regression."
+    },
+    "tool_limits": [
+      "GlobalDataRefs for 0x12110edc and 0x12110efc each truncate at 256 references; no negative conclusion is drawn from either census.",
+      "FUN_1203e3a8 decompilation collapses 53 switch cases to one shared destination; it does not identify the physical event producer."
+    ],
+    "read_only_query_runs": [
+      "runs/iteration1367-c082-request-object-refs/",
+      "runs/iteration1367-c082-request-builder/",
+      "runs/iteration1367-c082-request-reset/",
+      "runs/iteration1367-c082-eligibility-predicate/",
+      "runs/iteration1367-c082-sibling-method/",
+      "runs/iteration1367-c082-event-handler-callers/",
+      "runs/iteration1367-c082-event-dispatch/",
+      "runs/iteration1367-c082-event-dispatch-callers/",
+      "runs/iteration1367-c082-frame-event-owner/",
+      "runs/iteration1367-c082-event-queue-read/",
+      "runs/iteration1367-c082-event-queue-callers/",
+      "runs/iteration1367-c082-input-poll/",
+      "runs/iteration1367-c082-eligibility-vtable-refs/",
+      "runs/iteration1367-c082-eligibility-instance-refs/",
+      "runs/iteration1367-c082-eligibility-service-init/",
+      "runs/iteration1367-c082-eligibility-service-reset/"
+    ],
+    "query_integrity": {
+      "all_manifests_passed": true,
+      "positive_markers": true,
+      "copied_project_hashes_unchanged": true,
+      "cleanup_verified": true
+    },
+    "c082_acceptance_changed": false,
+    "new_requirement_or_test_floor": false,
+    "review_checkpoint": {
+      "cycle_id": "RE-C082",
+      "starts_since_last_review": 5,
+      "interval_N": 5,
+      "review_due_after_iteration": 1367,
+      "must_dispatch_re_strategist_before_next_RE_start": true,
+      "required_assessment": [
+        "Evidence completeness against the unchanged C082 acceptance.",
+        "Verification proportionality to this gameplay task.",
+        "Repeated fragmentation into one-assertion, observer-variant, or test-floor starts, including C081 history and C082 iterations1363-1367.",
+        "Gameplay value of the next direction; prioritize connected gameplay blockers and select terminal polish only with a concrete gameplay dependency."
+      ],
+      "accounting_and_acceptance_preservation": "Keep RE-C082 ID, all five consumed starts and original acceptance unless the strategist records a justified reviewed plan revision."
+    },
+    "iteration_report": "runs/iteration1367-c082-request-builder/iteration-report.md",
+    "recorded_at_iteration": 1367,
+    "lesson_count": 135,
+    "lesson_max": 136
   }
 }

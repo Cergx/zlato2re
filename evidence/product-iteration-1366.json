@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "cycle_id": "RE-C082",
+  "cycle_revision": 1,
+  "milestone": "G3",
+  "iteration": 1366,
+  "outcome": "partial",
+  "started_substantive": true,
+  "production_files_changed": [],
+  "permanent_tests_changed": [],
+  "c081_reconciliation": {
+    "status": "CLOSED_COMPLETED",
+    "acceptance_met": true,
+    "project_complete": false,
+    "original_gate_count": 8,
+    "remaining_original_gates": [],
+    "crosswalk": "runs/iteration1363-rl5-owner-capture/c081-acceptance-crosswalk.md",
+    "accepted_attempt": "iteration1362 attempt4",
+    "note": "No C081 re-open, acceptance change, additional requirement, or higher test floor. Prior checker/harness failures are not product defects."
+  },
+  "c082_contract_review": {
+    "plan": "AUTONOMOUS_RE_TASK_PLAN.md RE-C082 revision1 G3/N5",
+    "acceptance_changed": false,
+    "native_candidate": {
+      "module": "Client.dll",
+      "vtable_entry": "0x12131398",
+      "target": "0x120b2fb8",
+      "observation": "The target checks seven item requirement dwords against actor-stat getters when a requirement field is at least 2.",
+      "query_run": "runs/iteration1366-c082-item-provider-slot58/",
+      "query_manifest": "runs/iteration1366-c082-item-provider-slot58/run-manifest.json",
+      "query_console": "runs/iteration1366-c082-item-provider-slot58/query-console.log",
+      "positive_control_passed": true,
+      "input_project_hashes_unchanged": true,
+      "cleanup_verified": true,
+      "limitation": "This does not establish the candidate's quest status, actor eligibility, transfer result, or full source/destination contract."
+    },
+    "retained_item_candidate": {
+      "source_run": "runs/iteration1364-c082-item-transfer/attempt2/",
+      "hover_index_join": "runs/iteration1364-c082-item-transfer/attempt2/hover-index-join.json",
+      "hover_artifact": "runs/iteration1364-c082-item-transfer/attempt2/item-transfer-action.json",
+      "hover_point": [48, 499],
+      "owner_id": 3,
+      "table_index": 128,
+      "kind": 4,
+      "reference": 702,
+      "amount": 1,
+      "unique_owner_slot": 4,
+      "join_basis": "owner/index/kind/reference/amount semantic tuple; exact full-record byte equality is not a valid join",
+      "input_sent": false,
+      "limitation": "Candidate gear row only; no native action, formal non-quest classification, or transfer semantics proven."
+    },
+    "current_consumer": {
+      "paths": [
+        "replay/input_play.py",
+        "replay/inventory.py",
+        "replay/rl5_checkpoint.py"
+      ],
+      "observed": [
+        "RL_5 consumer explicitly marks item use/equip unsupported.",
+        "Fresh-owner inventory constructor is constrained to the recovered kind0x12 money path.",
+        "Existing item-command grant path is constrained to kind0x19/flags0x28.",
+        "Checkpoint state has no owner or equipment fields."
+      ],
+      "classification": "Unmet planned product capability, not a reproduced regression."
+    },
+    "remaining_evidence_gaps": [
+      "A supported non-quest item producer/source for the existing RL_5 owner.",
+      "Physical native item-action event source and downstream request application/transfer semantics.",
+      "Same-consumer ordinary equip, settled movement/current-camera dialogue/close, reverse transfer, and conservation acceptance."
+    ]
+  },
+  "failure_classification": {
+    "product_defects_reproduced": [],
+    "capability_gap": "The current RL_5 consumer does not implement the requested ordinary item use/equip action or supported non-quest item source.",
+    "checker_or_tool_failures": [
+      "Initial Ghidra dump lacked a defined function boundary; pointer-based vtable resolution recovered the code target. This is a query-boundary failure, not a binary negative.",
+      "Prior iteration1365 arrow hover was inactive and sent no input; it proves neither product refusal nor item ineligibility.",
+      "Full-record hover byte equality was a false-negative checker condition; semantic owner/index/kind/reference/amount join recovered the unique owner row.",
+      "OpenRouter 402 from the find service is search infrastructure failure, not negative evidence."
+    ]
+  },
+  "iteration_report": "runs/iteration1366-c082-item-provider-slot58/iteration-report.md",
+  "review_and_next": {
+    "starts_since_last_review_before_finish": 4,
+    "interval_budget": 5,
+    "review_due_by_iteration": 1367,
+    "next_iteration": 1367,
+    "next_stage": "One coherent stage covering the remaining native event/request consumer and actual RL_5 owner/item-source feasibility; preserve exact limits if no supported route is found.",
+    "required_reviewer_assessment": [
+      "Evidence completeness against the unchanged C082 acceptance.",
+      "Verification proportionality to the gameplay task.",
+      "Repeated fragmentation into single assertions/observer variants/test-floor increments.",
+      "Gameplay value of the next direction; prioritize connected gameplay blockers over terminal polish unless a concrete gameplay dependency is shown."
+    ],
+    "no_new_requirements_without_reviewed_revision": true
+  },
+  "state_integrity": {
+    "recorded_at_iteration": 1366,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "cycle_id": "RE-C082",
+  "cycle_revision": 1,
+  "global_milestone": "G3",
+  "iteration": 1367,
+  "outcome": "partial",
+  "substantive_start_counted": true,
+  "production_files_changed": [],
+  "permanent_tests_changed": [],
+  "runtime_or_input_experiment": false,
+  "c081_reconciliation": {
+    "status": "CLOSED_COMPLETED",
+    "acceptance_met": true,
+    "project_complete": false,
+    "original_gate_count": 8,
+    "remaining_original_gates": [],
+    "accepted_evidence": "iteration1362 attempt4",
+    "gate_crosswalk": "runs/iteration1363-rl5-owner-capture/c081-acceptance-crosswalk.md",
+    "review": "reviews/review-RE-C081-r4.md",
+    "no_reopen_or_new_floor": true
+  },
+  "native_client_trace": {
+    "module": "Client.dll",
+    "read_only_query_runs": [
+      "runs/iteration1367-c082-request-object-refs/",
+      "runs/iteration1367-c082-request-builder/",
+      "runs/iteration1367-c082-request-reset/",
+      "runs/iteration1367-c082-eligibility-predicate/",
+      "runs/iteration1367-c082-sibling-method/",
+      "runs/iteration1367-c082-event-handler-callers/",
+      "runs/iteration1367-c082-event-dispatch/",
+      "runs/iteration1367-c082-event-dispatch-callers/",
+      "runs/iteration1367-c082-frame-event-owner/",
+      "runs/iteration1367-c082-event-queue-read/",
+      "runs/iteration1367-c082-event-queue-callers/",
+      "runs/iteration1367-c082-input-poll/",
+      "runs/iteration1367-c082-eligibility-vtable-refs/",
+      "runs/iteration1367-c082-eligibility-instance-refs/",
+      "runs/iteration1367-c082-eligibility-service-init/",
+      "runs/iteration1367-c082-eligibility-service-reset/"
+    ],
+    "all_query_manifests_passed": true,
+    "all_query_markers_positive": true,
+    "copied_project_hashes_unchanged": true,
+    "cleanup_verified": true,
+    "event_path": {
+      "event_poll_owner": "FUN_1203c6a4",
+      "event_loop": "FUN_12060258",
+      "queued_event_reader": "FUN_1203f7e4",
+      "item_event_handler": "FUN_120697ec",
+      "event_code": "0x49",
+      "observed_flow": "FUN_12060258 reads a queued UI event and passes it to FUN_120697ec; event 0x49 looks up the selected item index in three item-view maps. In the first-map route it calls FUN_1205e390; a passing gate queues request mode 8 when handler+0x1d4 is zero, otherwise mode 7.",
+      "callsite_arguments": "FUN_120a38e8 receives selected item index, handler+0x188 owner, handler+0x18c other field, and mode 7/8.",
+      "physical_input_producer": "UNRESOLVED; the static chain reaches a queued UI event but does not identify the actual UI/input producer that creates event 0x49.",
+      "direction_semantics": "UNRESOLVED; mode 7 versus mode 8 and the handler owner/other fields are not named as carried/equipped directions."
+    },
+    "eligibility_gate": {
+      "function": "FUN_1205e390",
+      "observed": "Looks up an indexed present item row; for row type values 0x00-0x11 and 0x1c it obtains a current-context value and calls the object at DAT_12110efc through vtable slot +0x58. A nonzero result admits the event branch.",
+      "service_object_binding": "FUN_120c92f8 allocates the service object, initializes it with FUN_120b3784, then stores it in DAT_12110efc. FUN_120b3784 writes vtable base 0x12131340. The +0x58 slot at 0x12131398 resolves to FUN_120b2fb8.",
+      "predicate": "FUN_120b2fb8 checks item requirement dwords +0x38,+0x3c,+0x40,+0x4c,+0x48,+0x44,+0x50 against context-stat getter values; a requirement below 2 bypasses that comparison, otherwise the getter value must meet the requirement.",
+      "limitation": "This establishes the native eligibility predicate path, not the candidate row's actual requirement values, semantic stat names, or passing result in the retained session."
+    },
+    "request_queue": {
+      "function": "FUN_120a38e8",
+      "preconditions_observed": [
+        "The selected index is present in the item's bitmap/table.",
+        "The item's owner field at +0xac equals the supplied owner.",
+        "FUN_12003600(this+8, supplied_owner) returns nonzero."
+      ],
+      "mode_7_8_record": [
+        "item index",
+        "mode 7 or 8",
+        "0",
+        "supplied owner",
+        "second supplied field (meaning unresolved)",
+        "0xffffffff"
+      ],
+      "record_size_bytes": 24,
+      "storage": "Pending record array at this+0x24 with slot-capacity/bitmap fields at this+0x28/+0x2c.",
+      "application": "The mode 7/8 branch queues a request and does not mutate the referenced item row or owner/container membership array. No downstream request application was recovered in this stage.",
+      "adjacent_helper_limit": "FUN_120a44c4 is a separate path for item kinds 0x15/0x1a and does not establish the mode 7/8 consumer."
+    },
+    "retained_hero_candidate": {
+      "source": "runs/iteration1364-c082-item-transfer/attempt2/",
+      "cross_run_summary": "evidence/product-iteration-1365.json",
+      "owner": 2,
+      "table_index": 99,
+      "kind": 0,
+      "reference": 548,
+      "amount": 1,
+      "identity": "Retained same-session Hero-owner candidate with sword resource-path evidence.",
+      "status": "Candidate only; non-quest status, native gate result, carried/equipped location and actual action remain unproven. No hover/action was repeated in iteration1367."
+    }
+  },
+  "tool_and_evidence_limits": {
+    "global_object_reference_queries": [
+      "GlobalDataRefs for 0x12110edc was truncated at 256 references.",
+      "GlobalDataRefs for 0x12110efc was truncated at 256 references."
+    ],
+    "interpretation": "The truncation is a query-output cap, not evidence that downstream consumers are absent. No negative result is claimed from these censuses.",
+    "event_source_decompilation": "FUN_1203e3a8 decompiled as a no-op after Ghidra reported 53 switch cases with one shared destination; this does not establish the physical event producer."
+  },
+  "classification": {
+    "reproduced_product_regressions": [],
+    "planned_product_capability_gap": "The existing RL_5 consumer still lacks ordinary Equip/Unequip and a supported non-quest owner/item source; this is an unmet C082 capability, not a reproduced regression.",
+    "remaining_evidence_gaps": [
+      "Physical producer of event 0x49.",
+      "Downstream application and exact carried/equipped direction/container semantics of mode 7/8 requests.",
+      "Formal non-quest classification and passing eligibility result for an actually owned Hero item.",
+      "Actual RL_5 equip/action, movement and current-camera dialogue/close, reverse action, conservation, relevant refusal and one connection-only fault/retry acceptance."
+    ],
+    "checker_or_query_failures": [
+      "The two broad GlobalDataRefs result sets hit the tool's 256-reference cap; they are incomplete and provide no negative conclusion.",
+      "The event-input helper decomp collapsed a 53-case switch to one destination; its output is not a physical-input trace."
+    ]
+  },
+  "c082_acceptance_changed": false,
+  "new_requirement_or_test_floor": false,
+  "review_boundary": {
+    "cycle_id": "RE-C082",
+    "starts_since_last_review": 5,
+    "interval_N": 5,
+    "review_due_after_iteration": 1367,
+    "must_dispatch_re_strategist_before_next_RE_start": true,
+    "required_assessment": [
+      "Evidence completeness against the unchanged C082 acceptance.",
+      "Verification proportionality to this gameplay task.",
+      "Repeated fragmentation into one-assertion, observer-variant, or test-floor starts, including C081 history and C082 iterations1363-1367.",
+      "Gameplay value of the next direction; prioritize connected gameplay blockers and select terminal polish only with a concrete gameplay dependency."
+    ],
+    "accounting_and_acceptance_preservation": "Keep RE-C082 ID, all five consumed starts and original acceptance unless the strategist records a justified reviewed plan revision."
+  },
+  "iteration_report": "runs/iteration1367-c082-request-builder/iteration-report.md",
+  "state_integrity": {
+    "recorded_at_iteration": 1367,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135
+  }
+}
