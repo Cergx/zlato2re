@@ -1637,6 +1637,20 @@ admission path. Publication replaces owner, clock, quests, diary, script
 state, delivery, both presentation counters, phase, and admission from the
 prepared candidate in one step.
 
+### Kotar terminal clock (PORT_ONLY)
+
+The terminal exposes the calculated clock with `clock` (status),
+`clock hold`, and `clock resume`. Hold accounts running time through its
+action via the existing `GameClock.hold_at`, then stops; resume refreshes
+the tick baseline via the existing `start` without charging held elapsed
+(measured: a 2.0s held interval advanced `last_tick` by ~2001ms while the
+modeled `1124-05-11 06:12:02.280` snapshot stayed identical). Duplicate
+hold/resume refuse with state unchanged. Earning while held keeps
+enqueue-time dating; held `save` refuses under the strict active-clock
+codec with no bytes written; after resume, explicit save and fresh startup
+resume retain the represented calendar and earned dated rows. Existing
+explicit `load` can replace a held live session with the checkpoint's
+active clock. Quit/EOF/status/hold/resume never autosave.
 Iteration1283 exercised real terminal processes over stdin/stdout. The fresh
 session selected generated replies `0x3551, 0x3AAD, 0x3583`, saved
 `closed_initial`, and a fresh resume inspected Hero money1000, item1019/1, and

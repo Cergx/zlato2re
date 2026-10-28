@@ -1110,6 +1110,31 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
             self.assertFalse(session.clock.active)
             self.assertIn('clock hold failed', output.getvalue())
             self.assertIn('(weekday 0) held.', output.getvalue())
+    def test_clock_resume_rebases_tick_without_charging_held(self):
+        import time
+
+        import replay.kotar_terminal as terminal
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-rebasing-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            output = io.StringIO()
+            session = terminal.KotarTerminalSession(checkpoint_path=checkpoint)
+            self.assertTrue(session._clock_hold(output))
+            held_snapshot = list(session.clock.snapshot())
+            held_tick = session.clock.last_tick
+            # A measured held interval passes with the modeled date frozen.
+            time.sleep(2.0)
+            self.assertEqual(list(session.clock.snapshot()), held_snapshot)
+            self.assertTrue(session._clock_resume(output))
+            # Resume refreshes the tick baseline across the held interval
+            # (about 2000ms) while the modeled snapshot is unchanged.
+            elapsed = (session.clock.last_tick - held_tick) & 0xffffffff
+            self.assertGreaterEqual(elapsed, 1500)
+            self.assertLess(elapsed, 30000)
+            self.assertEqual(list(session.clock.snapshot()), held_snapshot)
+            self.assertTrue(session.clock.active)
     def test_guarded_source_refuses_held_route_then_exact_restore(self):
         import shutil
 
