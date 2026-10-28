@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C076",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded-revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1309,
+  "review_baseline": 1309,
+  "iteration_range": [
+    1310,
+    1313
+  ],
+  "counted_iterations": 4,
+  "interval_iterations": [
+    1310,
+    1311,
+    1312,
+    1313
+  ],
+  "interval_starts": 4,
+  "interval_budget": 4,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1310,
+    1311,
+    1312,
+    1313
+  ],
+  "completed_iterations": [
+    1310,
+    1311,
+    1312,
+    1313
+  ],
+  "partial_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1310,
+      "iteration_id": "Iteration1310",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:01:48.842889+00:00"
+    },
+    {
+      "iteration": 1311,
+      "iteration_id": "Iteration1311",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:20:45.879768+00:00"
+    },
+    {
+      "iteration": 1312,
+      "iteration_id": "Iteration1312",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:24:13.050437+00:00"
+    },
+    {
+      "iteration": 1313,
+      "iteration_id": "Iteration1313",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:28:17.958625+00:00"
+    }
+  ],
+  "recorded_outcomes": {
+    "1310": "completed",
+    "1311": "completed",
+    "1312": "completed",
+    "1313": "completed"
+  },
+  "unused_cycle_starts": 6,
+  "next_review_baseline": 1313,
+  "next_review_budget": 3,
+  "next_interval_first_iteration": 1314,
+  "next_review_by_iteration": 1316,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C076/task-plan-r1.md",
+      "sha256": "481501ffe860b4e100f83f138ca65c883eab1a3d116316163da7da01e4571dd6"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C076/iteration-reports-through-r1.md",
+      "sha256": "c79b5d4cf7bc3e8a749d4f9ddc4460acf5c7401820901ff77a63e3016b0eeec5"
+    }
+  ],
+  "review_path": "reviews/review-RE-C076-r1.md",
+  "review_sha256": "ccbb21f6a2cef09e873dad9044cee805cd3f6723d8fdf5f5410185d79692269e",
+  "verification_path": "reviews/archive/RE-C076/review-verification-r1.json",
+  "verification_sha256": "29e920299f80b413918ea938e462d37c62f39e8f64cc1476fb8a61a8a7d51075",
+  "report_reset": false,
+  "active_reports_changed_only_metadata": true,
+  "canonical_start_report_tail_byte_identical": true,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "supported_behavior": "Explicit in-process command and shared fresh movement candidate/application seam; narrower reported CLI smokes and helper load/recovery paths. Recorded55/55 checks,26/26 finalizer verdicts,17 equal/current pins and6 arm hashes; parent608 suite not rerun.",
+  "remaining_acceptance": [
+    "Configured admission independent of mutable live membership; repeated load while absent and singleton load over absence.",
+    "Complete fresh policy-result/decision/driver-clock boundary and ordinary movement after repeated load.",
+    "Joined ordinary same-loop command consumers for both absence policies,member and restore/source recovery; full state and owner identities preserved before publication.",
+    "Actual successful fresh reader must pass --resume-checkpoint and join full writer/file/reader values before overwrite.",
+    "Original refusal matrix, executing observer/configuration/resource/checkpoint pins,retained argv/PIDs/streams/exits and independent runner/finalizer observation."
+  ],
+  "qualification": "All four COMPLETED canonical milestone reports unchanged;1312/1313 overall-completeness claims qualified prospectively. Same outcome stays open;no cycle rename or report reset."
+}

@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C076",
+  "review_method": "Offline source/record inspection and hashes only; no product, tests, GUI, game, research or finalizer rerun.",
+  "acceptance_met": false,
+  "recorded_checks_true": 55,
+  "recorded_checks_total": 55,
+  "recorded_finalizer_verdicts_true": 26,
+  "recorded_finalizer_verdicts_total": 26,
+  "runner_pid_recorded": 7204,
+  "finalizer_pid_recorded": 22280,
+  "recorded_pins_before_after_equal": true,
+  "current_pin_comparisons": [
+    {
+      "path": "..\\zlato2game\\Data\\levels.pak",
+      "expected": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "current": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614"
+    },
+    {
+      "path": "..\\zlato2game\\Data\\scripts.pak",
+      "expected": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "current": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+    },
+    {
+      "path": "..\\zlato2game\\Data\\sdb.pak",
+      "expected": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "current": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+    },
+    {
+      "path": "..\\zlato2game\\Saves\\slot1.sav",
+      "expected": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "current": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+    },
+    {
+      "path": "evidence\\rl5-hero-name-capture.json",
+      "expected": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d",
+      "current": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d"
+    },
+    {
+      "path": "evidence\\scenarios\\slot1-rl5-movement.json",
+      "expected": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482",
+      "current": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482"
+    },
+    {
+      "path": "evidence\\scenarios\\slot1-rl5-terrain-detours.json",
+      "expected": "483483009ced84db56a40be38a86ae89a3ff2bf306a421421de974a52de6c0ca",
+      "current": "483483009ced84db56a40be38a86ae89a3ff2bf306a421421de974a52de6c0ca"
+    },
+    {
+      "path": "evidence\\scenarios\\slot1-rl5-terrain-routing.json",
+      "expected": "e0443d23987ac62abd13ba4aa099f04214199ab00bb64099825c289c0631c942",
+      "current": "e0443d23987ac62abd13ba4aa099f04214199ab00bb64099825c289c0631c942"
+    },
+    {
+      "path": "replay\\dialogue_entry.py",
+      "expected": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+      "current": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70"
+    },
+    {
+      "path": "replay\\ground_movement.py",
+      "expected": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+      "current": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57"
+    },
+    {
+      "path": "replay\\host_data.py",
+      "expected": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+      "current": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9"
+    },
+    {
+      "path": "replay\\input_play.py",
+      "expected": "296b1dd75e954e58fb9fc7e7df3e03658eea7cf8a9a8225310ab65783fdfbf08",
+      "current": "296b1dd75e954e58fb9fc7e7df3e03658eea7cf8a9a8225310ab65783fdfbf08"
+    },
+    {
+      "path": "replay\\pak_reader.py",
+      "expected": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+      "current": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51"
+    },
+    {
+      "path": "replay\\party.py",
+      "expected": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588",
+      "current": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588"
+    },
+    {
+      "path": "replay\\rl5_checkpoint.py",
+      "expected": "3e76801b8bfa93b272f6ca84d86b21238b8eab369f2f27e8a395c1c5d2352038",
+      "current": "3e76801b8bfa93b272f6ca84d86b21238b8eab369f2f27e8a395c1c5d2352038"
+    },
+    {
+      "path": "replay\\zemfira_terminal.py",
+      "expected": "19d1cdd9a1d6d5f67a64e861be441c367b21246f4b4ac569f6dd0177d8f73080",
+      "current": "19d1cdd9a1d6d5f67a64e861be441c367b21246f4b4ac569f6dd0177d8f73080"
+    },
+    {
+      "path": "tests\\test_zemfira_terminal.py",
+      "expected": "3b7ea52cc0353a9ebda4a91e1a73681756fc9f6db0cc1340b2a21401b9e9f838",
+      "current": "3b7ea52cc0353a9ebda4a91e1a73681756fc9f6db0cc1340b2a21401b9e9f838"
+    }
+  ],
+  "arm_checkpoint_comparisons": [
+    {
+      "arm": "child-fresh",
+      "path": "runs\\iteration1313-c076-envelope\\child.json",
+      "matches": true
+    },
+    {
+      "arm": "code0",
+      "path": "runs\\iteration1313-c076-envelope\\absent-code0.json",
+      "matches": true
+    },
+    {
+      "arm": "code1",
+      "path": "runs\\iteration1313-c076-envelope\\absent-code1.json",
+      "matches": true
+    },
+    {
+      "arm": "edge",
+      "path": "runs\\iteration1313-c076-envelope\\edge.json",
+      "matches": true
+    },
+    {
+      "arm": "guarded",
+      "path": "runs\\iteration1313-c076-envelope\\guarded.json",
+      "matches": true
+    },
+    {
+      "arm": "invalid",
+      "path": "runs\\iteration1313-c076-envelope\\invalid-base.json",
+      "matches": true
+    }
+  ],
+  "starts": [
+    {
+      "iteration": 1310,
+      "iteration_id": "Iteration1310",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:01:48.842889+00:00"
+    },
+    {
+      "iteration": 1311,
+      "iteration_id": "Iteration1311",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:20:45.879768+00:00"
+    },
+    {
+      "iteration": 1312,
+      "iteration_id": "Iteration1312",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:24:13.050437+00:00"
+    },
+    {
+      "iteration": 1313,
+      "iteration_id": "Iteration1313",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:28:17.958625+00:00"
+    }
+  ],
+  "reports": [
+    {
+      "iteration": 1310,
+      "iteration_id": "Iteration1310",
+      "cycle_id": "RE-C076",
+      "outcome": "completed",
+      "body_sha256": "bed074ef540d1108fa609104232d96ce8b2ffa7dfcf69a371792c57fe72eeee0"
+    },
+    {
+      "iteration": 1311,
+      "iteration_id": "Iteration1311",
+      "cycle_id": "RE-C076",
+      "outcome": "completed",
+      "body_sha256": "f74727f1cbdede2931f5a40b8ae599a980a47fb67b706c348dd33a9718f3e869"
+    },
+    {
+      "iteration": 1312,
+      "iteration_id": "Iteration1312",
+      "cycle_id": "RE-C076",
+      "outcome": "completed",
+      "body_sha256": "d9bd1a1618c7c24e591e67de0d7236e0c33a21847bf96f90821d3623b5a6e865"
+    },
+    {
+      "iteration": 1313,
+      "iteration_id": "Iteration1313",
+      "cycle_id": "RE-C076",
+      "outcome": "completed",
+      "body_sha256": "69e29029feab0940ca83df859250d71d0039ecc9cd31cd4c7f6b5f3b027d6fb6"
+    }
+  ],
+  "findings": [
+    {
+      "id": "C076-R1-F1",
+      "source": "replay/zemfira_terminal.py:179-189",
+      "fact": "Candidate admission uses self.hero_party_members, which is mutable live membership, and requires length1. Configured admitted roster is constructed only at __init__:109-110.",
+      "consequence": "[INFERENCE] A valid ordinary load while the live companion is absent refuses before candidate movement. Existing acceptance always reunites before loading."
+    },
+    {
+      "id": "C076-R1-F2",
+      "source": "replay/zemfira_terminal.py:214-227,699-745,1004-1045",
+      "fact": "Application resets mover/delivery/presentation/entry count but does not assign zemfira_policy_result, zemfira_decisions or _movement_now_ms. These fields are exposed in snapshot and movement driver is reused for walk.",
+      "consequence": "Fresh candidate publication does not establish the planned cache/driver boundary; no post-walk load/reset proof in final envelope."
+    },
+    {
+      "id": "C076-R1-F3",
+      "source": "runs/iteration1313-c076-envelope/acceptance.py:91-286,292-349",
+      "fact": "Five load arms invoke private methods with StringIO, not run()/main stdin. child_fresh_reader passes only --checkpoint-path to all three children; never --resume-checkpoint. Only corrupt child uses --resume-checkpoint.",
+      "consequence": "Successful fresh reader does not consume the writer checkpoint. No ordinary live load child in final envelope."
+    },
+    {
+      "id": "C076-R1-F4",
+      "source": "runs/iteration1313-c076-envelope/acceptance.py:58-78,292-299,364-374; finalizer.py:37-88",
+      "fact": "17 pins omit executing acceptance/finalizer observers and local host configuration. Successful child streams/argv/PIDs/exits and immediate snapshot/identity records are not persisted. Finalizer rechecks booleans/hash values, not consumer coverage.",
+      "consequence": "55/55 plus26/26 and distinct runner/finalizer PIDs are genuine record contents but do not meet original final-envelope acceptance."
+    }
+  ],
+  "qualification": "Preserve all four COMPLETED milestones and evidence verbatim; qualify completeness claims prospectively, not a native finding or blanket product failure."
+}
