@@ -1,0 +1,46 @@
+{
+  "iteration": 1364,
+  "named_contract": "screenshot-gated slot1 RL_5: selected-party ID1 → same-session Server Hero/key1 and raw owners; hover-only mapping of live item records to visible item-icon points; no item activation until eligibility and UI action semantics are independently supported; no save",
+  "purpose": "load configured slot1 RL_5; join selected party ID1 to same-session Server Hero/key1 and raw owner/item records; use foreground-gated movement-only hovers to associate visible item-icon points with exact raw owner records; do not activate an item while eligibility/action semantics remain unresolved; no save",
+  "outer_process": {
+    "argv": [
+      "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "C:\\re\\zlato2re\\runs\\iteration1364-c082-item-transfer\\prepared-observer.py"
+    ],
+    "cwd": "C:\\re\\zlato2re",
+    "shell": false,
+    "timeout_seconds": 540
+  },
+  "harness_arguments": [
+    "C:\\re\\zlato2re\\tools\\_native_menu_input.py",
+    "--steps",
+    "DRAG@770:235,DRAG@210:232,DRAG@618:693",
+    "--wait-seconds",
+    "150",
+    "--settle-seconds",
+    "2.5",
+    "--hover-seconds",
+    "0.8",
+    "--menu-colors",
+    "1800"
+  ],
+  "working_directory": "C:\\re\\zlato2re\\runtime\\disposable\\work",
+  "resolved_paths": {
+    "project_root": "C:\\re\\zlato2re",
+    "run_target": "C:\\re\\zlato2re\\runs\\iteration1364-c082-item-transfer\\attempt2",
+    "runtime_work": "C:\\re\\zlato2re\\runtime\\disposable\\work",
+    "dxwnd_executable": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.exe",
+    "game_executable": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+    "client_module": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+    "server_module": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Server.dll"
+  },
+  "dxwnd_child_arguments": [
+    "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.exe",
+    "/C:dxwnd.ini",
+    "/R:1"
+  ],
+  "dxwnd_child_cwd": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd",
+  "memory_access": "OpenProcess(PROCESS_QUERY_INFORMATION|PROCESS_VM_READ); ReadProcessMemory only; no debugger or writes",
+  "input_scope": "three screenshot-content-gated slot1 menu drags and one HUD inventory-open drag; movement-only hovers at visible item-icon points; zero item activation/button events; no save",
+  "status": "PREPARED_BEFORE_LAUNCH"
+}

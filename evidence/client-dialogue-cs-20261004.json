@@ -23258,5 +23258,80 @@
       "Observer-template anchor preflight initially failed before launch and was corrected before the successful capture.",
       "Descriptive find/judgment calls failed with OpenRouter 402; this was not treated as a negative result."
     ]
+  },
+  "ITERATION1364_ITEM_HOVER_MAPPING": {
+    "iteration": 1364,
+    "cycle_id": "RE-C082",
+    "status": "PARTIAL_LIVE_OWNER_ITEM_HOVER_INDEX_JOINED",
+    "evidence": "evidence/product-iteration-1364.json",
+    "c081_crosswalk": "runs/iteration1363-rl5-owner-capture/c081-acceptance-crosswalk.md",
+    "native_capture": {
+      "run": "runs/iteration1364-c082-item-transfer/attempt2/route-observation.json",
+      "pid": 14920,
+      "selected_client_id": 1,
+      "server_actor_key": 1,
+      "actor_pointer": "0x10452218",
+      "name": "Hero",
+      "actor_plus_0x0c": 1,
+      "actor_plus_0x10": 2,
+      "raw_owner_counts": {
+        "key0": 0,
+        "key1": 0,
+        "key2": 124
+      },
+      "no_action_equality": true,
+      "item_activation_inputs": 0,
+      "save_write": false
+    },
+    "hover_join": {
+      "evidence": "runs/iteration1364-c082-item-transfer/attempt2/hover-index-join.json",
+      "probes": 15,
+      "active_unique_owner_index_joins": 13,
+      "active_unmatched": 0,
+      "inactive_empty": 2,
+      "target": {
+        "client_point": [
+          220,
+          727
+        ],
+        "ui_index": 99,
+        "owner": 2,
+        "kind": 0,
+        "reference": 548,
+        "amount": 1,
+        "owner_slot": 99,
+        "owner_index": 99
+      },
+      "raw_owner_sha256": "14f53aec027d2a106c4eb75303fb113ebc0e6747b853c894365b00bb47a09baa",
+      "raw_hover_sha256": "2987b1fa8e02ba20b9c18c27d162703f094509c7b8e9cdafde001e77c0a434c0",
+      "full_raw_equality": false
+    },
+    "item_template": {
+      "evidence": "runs/iteration1364-c082-item-transfer/attempt2/item-template-548.json",
+      "member": "items\\data\\548.itm",
+      "sha256": "cdb4b4ab504ff23c6206faa005e51eba6cf958a5c3ef651aa336e2137d2e2bf5",
+      "header": [
+        0,
+        132,
+        1
+      ],
+      "eligibility": "UNKNOWN"
+    },
+    "tool_diagnostics": [
+      "Attempt1 used SetCursorPos without relative mouse motion; this was an observer input-contract mismatch, not a product negative.",
+      "Attempt2's full-record byte-equality matcher produced a false negative. The retained-data unique join on owner, UI index, kind, reference and amount maps all 13 active probes; this does not establish semantics for non-key raw bytes."
+    ],
+    "semantic_limit": "Live owner membership and visible row mapping are established; item eligibility, carried/equipped roles, native action semantics and transfer/reversal remain unknown. No product defect or C082 acceptance completion is demonstrated.",
+    "c081": "CLOSED COMPLETED; all eight original gates satisfied by the accepted 1362 joined attempt; no C081 requirement remains and none is reopened or added.",
+    "next": "Recover native eligibility/action semantics for the live kind0/reference548 item and its ordinary transfer caller; activate only if the contract is supported. At review by1367, assess evidence completeness, proportionality, repeated fragmentation and gameplay value.",
+    "cleanup": {
+      "nested_status": "COMPLETED",
+      "hkcu_restored": true,
+      "cleanup_errors": [],
+      "disposable_reset": true,
+      "baseline_hashes_match": true,
+      "external_writes": false,
+      "remaining_game_processes": []
+    }
   }
 }

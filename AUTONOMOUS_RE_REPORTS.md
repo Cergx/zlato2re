@@ -33,3 +33,13 @@ Screenshot-gated disposable RL_5 capture joined selected Client ID1 to same-sess
 
 The observer anchor preflight error was corrected before successful launch; the descriptive find service's 402 failures are not negative evidence. Next: bundle same-owner item/template applicability with ordinary transfer-caller analysis, then implement only a supported action in the existing RL_5 player and verify movement/dialogue/reversal. Keep C082 acceptance unchanged. At scheduled review by1367, strategist must assess evidence completeness, proportionality, repeated fragmentation, and next direction's gameplay value. Usage/time unavailable.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1364, "iteration_id": "Iteration1364", "cycle_id": "RE-C082", "started_utc": "2026-10-28T14:41:14.002780+00:00"} -->
+
+<!-- re-report {"iteration": 1364, "iteration_id": "Iteration1364", "cycle_id": "RE-C082", "outcome": "partial", "body_sha256": "e72145495b14ca542f94306913897ff0cb3dc4f08456dc84e77b70ea8fd3befc"} -->
+C082 iteration1364 PARTIAL. One grouped disposable stage corrected the foreground-gated hover input and joined live item hovers to raw owner rows. PID14920 joined Client party ID1 to same-session Server Hero/key1; owner2 contained124 raw rows. Fifteen visible gear/bottom-icon probes yielded13 unique owner/index/kind/reference/amount joins and two inactive points. The candidate at (220,727) returned active index99, kind0/ref548, owner2, amount1, matching the unique owner row at slot/index99. No item activation or save.
+
+The stored attempt2 `TARGET_ROW_NOT_HOVER_ASSOCIATED` status is a checker false negative: it required whole 0xC0 records to be byte-identical. Their raw hashes differ, but the observed identity/index tuple uniquely joins; retained-data analysis mapped13/13 active probes. The corrected join is recorded in `attempt2/hover-index-join.json`. `items\\data\\548.itm` confirms the gold one-handed-sword resource paths, but its tag-4 header remains semantically unresolved; eligibility and action semantics are unknown. No product defect is demonstrated.
+
+C081 remains CLOSED COMPLETED with its original eight gates satisfied; crosswalk `runs/iteration1363-rl5-owner-capture/c081-acceptance-crosswalk.md`. C082 acceptance is unchanged and open. No production code, test floor, or new criterion. Next: recover the native eligibility/action producer for the live item, then integrate only a supported ordinary transition. At review by1367, require assessment of evidence completeness, proportionality, repeated fragmentation, and gameplay value.
+<!-- /re-report -->

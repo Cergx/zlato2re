@@ -1,0 +1,46 @@
+{
+  "iteration": 1364,
+  "named_contract": "screenshot-gated slot1 RL_5: selected-party ID1 → same-session Server Hero/key1 and raw owners; exact live kind0/ref548/amount1 row; guarded right-click and a conditional double-click only after unchanged rows and surface; reverse only from exact gear-surface hover; no save",
+  "purpose": "load configured slot1 RL_5; join selected party ID1 to same-session Server Hero/key1 and live raw owner/item records; exact-hover one owned kind0/ref548 item; one guarded right-click and a conditional double-click only if owner/item rows and visible pixels are unchanged; reverse only from exact destination hover; no save",
+  "outer_process": {
+    "argv": [
+      "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "C:\\re\\zlato2re\\runs\\iteration1364-c082-item-transfer\\prepared-observer.py"
+    ],
+    "cwd": "C:\\re\\zlato2re",
+    "shell": false,
+    "timeout_seconds": 540
+  },
+  "harness_arguments": [
+    "C:\\re\\zlato2re\\tools\\_native_menu_input.py",
+    "--steps",
+    "DRAG@770:235,DRAG@210:232,DRAG@618:693",
+    "--wait-seconds",
+    "150",
+    "--settle-seconds",
+    "2.5",
+    "--hover-seconds",
+    "0.8",
+    "--menu-colors",
+    "1800"
+  ],
+  "working_directory": "C:\\re\\zlato2re\\runtime\\disposable\\work",
+  "resolved_paths": {
+    "project_root": "C:\\re\\zlato2re",
+    "run_target": "C:\\re\\zlato2re\\runs\\iteration1364-c082-item-transfer",
+    "runtime_work": "C:\\re\\zlato2re\\runtime\\disposable\\work",
+    "dxwnd_executable": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.exe",
+    "game_executable": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+    "client_module": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+    "server_module": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Server.dll"
+  },
+  "dxwnd_child_arguments": [
+    "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.exe",
+    "/C:dxwnd.ini",
+    "/R:1"
+  ],
+  "dxwnd_child_cwd": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd",
+  "memory_access": "OpenProcess(PROCESS_QUERY_INFORMATION|PROCESS_VM_READ); ReadProcessMemory only; no debugger or writes",
+  "input_scope": "three screenshot-content-gated slot1 menu drags and one HUD inventory-open drag; one exact kind0/ref548/owner2/amount1 right-click and a conditional guarded double-click only if owner/item rows and visible pixels are unchanged; reverse only from exact gear-surface hover; no save",
+  "status": "PREPARED_BEFORE_LAUNCH"
+}

@@ -1,0 +1,22 @@
+{
+  "iteration": 1364,
+  "source": "configured items.pak member items\\data\\548.itm",
+  "member_length": 195,
+  "member_sha256": "cdb4b4ab504ff23c6206faa005e51eba6cf958a5c3ef651aa336e2137d2e2bf5",
+  "tag": 4,
+  "template_id": 548,
+  "unresolved_header": [0, 132, 1],
+  "puppet_path": "puppet\\mechi\\odnoruch\\zoloto\\01.bmp",
+  "icon_path": "T_SWORD\\One_handed\\Zoloto\\01.bmp",
+  "live_owner_row": {
+    "owner": 2,
+    "slot": 99,
+    "index": 99,
+    "kind": 0,
+    "reference": 548,
+    "amount": 1,
+    "flags": 132,
+    "raw_sha256": "14f53aec027d2a106c4eb75303fb113ebc0e6747b853c894365b00bb47a09baa"
+  },
+  "interpretation": "Template identity and resource paths are confirmed; the resource names identify a gold one-handed sword asset. The item_catalog tag-4 parser deliberately does not assign semantics to the three header dwords. Their numerical coincidence with live kind/flags/amount does not establish native eligibility, carried/equipped roles, UI action semantics, or a transfer contract."
+}

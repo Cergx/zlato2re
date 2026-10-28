@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C082",
+  "cycle_revision": 1,
+  "global_milestone": "G3",
+  "iteration": 1364,
+  "outcome": "partial",
+  "intended_outcome": "Join the same-session Hero owner to an existing candidate item and ordinary visible item surfaces; establish the supported identity/resource boundary before any item activation.",
+  "new_executable_behavior": false,
+  "production_files_changed": [],
+  "c081_acceptance_crosswalk": "runs/iteration1363-rl5-owner-capture/c081-acceptance-crosswalk.md",
+  "native_observation": {
+    "status": "PROVEN_RUNTIME_OWNER_AND_HOVER_INDEX_MAPPING",
+    "run": "runs/iteration1364-c082-item-transfer/attempt2/route-observation.json",
+    "nested_menu_run": "runs/20261028T153149.950915Z-input-8c0bc6c5/manifest.json",
+    "pid": 14920,
+    "selected_client_party_id": 1,
+    "same_session_server_actor_key": 1,
+    "server_actor_pointer": "0x10452218",
+    "decoded_actor_name": "Hero",
+    "actor_owner_fields": {"plus_0x0c": 1, "plus_0x10": 2},
+    "raw_owner_item_counts": {"key0": 0, "key1": 0, "key2": 124},
+    "raw_item_records_verified": 124,
+    "open_to_no_action_owner_equality": true,
+    "inventory_hud_gate_error": 1.4342735042735042,
+    "hover_index_join": "runs/iteration1364-c082-item-transfer/attempt2/hover-index-join.json",
+    "hover_probe_count": 15,
+    "active_hover_records_uniquely_joined_to_owner_rows": 13,
+    "active_hover_records_without_owner_match": 0,
+    "inactive_empty_probe_points": 2,
+    "target": {
+      "client_point": [220, 727],
+      "ui_table_index": 99,
+      "owner": 2,
+      "kind": 0,
+      "reference": 548,
+      "amount": 1,
+      "owner_slot": 99,
+      "owner_index": 99,
+      "owner_raw_sha256": "14f53aec027d2a106c4eb75303fb113ebc0e6747b853c894365b00bb47a09baa",
+      "hover_record_raw_sha256": "2987b1fa8e02ba20b9c18c27d162703f094509c7b8e9cdafde001e77c0a434c0",
+      "full_raw_records_equal": false
+    },
+    "item_activation_button_events": 0,
+    "item_activation_inputs": 0,
+    "save_write": false,
+    "screenshots": ["runs/iteration1364-c082-item-transfer/attempt2/screenshots/inventory-open.png"]
+  },
+  "item_template": {
+    "evidence": "runs/iteration1364-c082-item-transfer/attempt2/item-template-548.json",
+    "source_member": "items\\data\\548.itm",
+    "member_sha256": "cdb4b4ab504ff23c6206faa005e51eba6cf958a5c3ef651aa336e2137d2e2bf5",
+    "template_id": 548,
+    "unresolved_header": [0, 132, 1],
+    "puppet_path": "puppet\\mechi\\odnoruch\\zoloto\\01.bmp",
+    "icon_path": "T_SWORD\\One_handed\\Zoloto\\01.bmp",
+    "eligibility": "UNKNOWN"
+  },
+  "checker_diagnostics": [
+    "Attempt1's hover helper used SetCursorPos only; the project input contract requires foreground-gated relative mouse-move events. Its zero hover reads are not a product negative.",
+    "Attempt2 used six foreground-checked relative MOUSEEVENTF_MOVE events per hover and zero button events. Its stored TARGET_ROW_NOT_HOVER_ASSOCIATED result is a checker false negative: the attempted full-0xC0 raw equality is not an established item identity invariant. The retained-file join on owner, UI table index, kind, reference and amount yields 13/13 unique matches, including the target.",
+    "The run-specific hover matcher now uses the observed unique owner/index/kind/reference/amount join; the retained-data AST/join smoke passed. No live item action was sent."
+  ],
+  "cleanup": {
+    "nested_status": "COMPLETED",
+    "hkcu_restored": true,
+    "cleanup_errors": [],
+    "disposable_reset_after": true,
+    "baseline_hashes_match": true,
+    "external_writes": false,
+    "game_artifacts": [],
+    "remaining_disposable_game_processes": []
+  },
+  "interpretation": "The C082 same-session owner and visible hover row can now be joined to raw inventory records. The .itm resource names a gold one-handed sword asset, but the parser leaves the header semantics unresolved; eligibility, carried/equipped roles, native action semantics and transfer/reversal remain unknown. No product defect is demonstrated; no C082 acceptance criterion is yet complete. C081 remains CLOSED COMPLETED with all original gates met and is not reopened.",
+  "limits": "No native eligibility contract, ordinary item transition, movement/dialogue continuation with a transferred item, or reverse action was tested. No product implementation or new test/floor change.",
+  "next": "Preserve the original C082 acceptance. In one coherent producer stage, recover native eligibility/action semantics for the existing live kind0/ref548 row and its ordinary transfer caller; activate only if the row is proven eligible and the action boundary is understood. At the scheduled review by1367, re-strategist must assess evidence completeness, verification proportionality, repeated fragmentation, and gameplay value of the next direction. Do not add requirements absent reviewed plan revision.",
+  "state_integrity": {
+    "recorded_at_iteration": 1364,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135
+  }
+}

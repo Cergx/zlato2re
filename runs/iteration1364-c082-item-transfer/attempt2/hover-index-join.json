@@ -1,0 +1,46 @@
+{
+  "iteration": 1364,
+  "source_observations": "runs/iteration1364-c082-item-transfer/attempt2/item-transfer-action.json",
+  "source_snapshot": "runs/iteration1364-c082-item-transfer/attempt2/item-transfer-before.json",
+  "stored_runner_status": "TARGET_ROW_NOT_HOVER_ASSOCIATED",
+  "reassessment": "FALSE_NEGATIVE_FROM_OVERSTRICT_CHECKER",
+  "identity_join": "active hover record owner + UI table index + kind + reference + amount against same-session raw owner rows; require exactly one owner-row match",
+  "probe_summary": {
+    "hover_observations": 15,
+    "unique_owner_row_matches": 13,
+    "active_unmatched": 0,
+    "inactive_empty_points": 2,
+    "item_activation_button_events": 0,
+    "item_activation_inputs": 0,
+    "save_write": false
+  },
+  "target": {
+    "client_point": [220, 727],
+    "hover_record": {
+      "active": 1,
+      "ui_table_index": 99,
+      "kind": 0,
+      "reference": 548,
+      "owner": 2,
+      "amount": 1,
+      "raw_sha256": "2987b1fa8e02ba20b9c18c27d162703f094509c7b8e9cdafde001e77c0a434c0"
+    },
+    "unique_owner_row": {
+      "slot": 99,
+      "index": 99,
+      "kind": 0,
+      "reference": 548,
+      "owner": 2,
+      "amount": 1,
+      "raw_sha256": "14f53aec027d2a106c4eb75303fb113ebc0e6747b853c894365b00bb47a09baa"
+    },
+    "full_raw_bytes_equal": false
+  },
+  "readback_controls": [
+    {"point": [48, 499], "ui_table_index": 128, "owner": 3, "kind": 4, "reference": 702, "amount": 1, "matched_owner_slot": 4},
+    {"point": [256, 499], "ui_table_index": 129, "owner": 3, "kind": 9, "reference": 922, "amount": 50, "matched_owner_slot": 5}
+  ],
+  "checker_error": "The attempt2 predicate required full 0xC0 hover-record bytes to equal the owner snapshot bytes. They differ at byte ranges 0x00-0x06, 0x7c-0x7f, 0x9c, 0x9f-0xa0 and 0xa3 while the observed owner/index/kind/reference/amount identity matches uniquely. The differing fields remain semantically unresolved; full-byte equality was not a justified identity invariant.",
+  "product_interpretation": "The movement-only hover path works: 13 active visible-item probes uniquely join to raw owner rows, including kind0/ref548 at UI point (220,727); two points were inactive. This is evidence of row association, not proof of carried/equipped roles, eligibility, click/action semantics, or transfer. No item action was sent, so this is not a product failure or transfer result.",
+  "eligibility": "UNRESOLVED; retain the fail-closed no-activation gate."
+}

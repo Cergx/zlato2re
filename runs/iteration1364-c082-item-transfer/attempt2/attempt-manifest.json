@@ -1,0 +1,34 @@
+{
+  "iteration": 1364,
+  "attempt": 2,
+  "cycle_id": "RE-C082",
+  "same_substantive_start": true,
+  "purpose": "Repair the hover observer within the already-open Iteration1364: map the live kind0/ref548 owner record to a visible item-icon point without activating it; eligibility and action semantics remain unresolved.",
+  "prior_attempt": "runs/iteration1364-c082-item-transfer/item-transfer-action.json",
+  "observer": "runs/iteration1364-c082-item-transfer/prepared-observer.py",
+  "observer_sha256": "dac48ea52c3f19e795dc72db692c101a16e4cb9f82ef51d9c29fb51dc769562e",
+  "action_observer": "runs/iteration1364-c082-item-transfer/action.py",
+  "action_observer_sha256": "d8b040bc97c1bc22e8010cf22a539435d07d46b6acabc83e0df4824b502d7c08",
+  "changes_from_attempt1": [
+    "Redirect all generated observation, execution, and action outputs to this attempt2 directory; preserve attempt1 artifacts.",
+    "Replace SetCursorPos-only hover with foreground-identity-checked six-event relative MOUSEEVENTF_MOVE, exact target placement, settle, and no button events.",
+    "Compare the full 0xC0 hover record against the unique raw owner item bytes; do not assume UI pointer-table index equals container index.",
+    "Probe visible gear-area points and the bottom icon strip by hover only; stop before any item activation because eligibility/action semantics are unsupported."
+  ],
+  "run_target": "C:\\re\\zlato2re\\runs\\iteration1364-c082-item-transfer\\attempt2",
+  "runtime_work": "C:\\re\\zlato2re\\runtime\\disposable\\work",
+  "protected_roots": [
+    "C:\\re\\zlato2game",
+    "C:\\re\\dxwnd",
+    "C:\\re\\zlato2legacy"
+  ],
+  "preflight": {
+    "stop_absent": true,
+    "owned_disposable_game_processes_before_launch": 0,
+    "runtime_work_under_project_disposable_work": true,
+    "both_python_sources_ast_parsed": true,
+    "attempt2_target_previously_absent": true
+  },
+  "instrumentation": "OpenProcess(PROCESS_QUERY_INFORMATION|PROCESS_VM_READ) and ReadProcessMemory only; no debugger, process-memory write, item activation, or save.",
+  "input_contract": "Three screenshot-gated slot1 menu drags and the HUD inventory-open drag, followed only by foreground-gated movement-only hovers. Item button-event count is zero."
+}
