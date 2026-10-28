@@ -1,40 +1,37 @@
-<!-- re-plan {"cycle_id":"RE-C080","revision":4,"status":"active","type":"Atomic explicit fresh-scenario restart in the existing foreground-free Kotar terminal","global_milestone":"G1","baseline_iteration":1347,"review_baseline":1353,"N":2,"latest_review":"reviews/review-RE-C080-r3.md"} -->
+<!-- re-plan {"cycle_id":"RE-C081","revision":1,"status":"active","type":"Read-only carried-weight total from the live earned owner in the existing Kotar terminal","global_milestone":"G3","baseline_iteration":1354,"review_baseline":1354,"N":3,"latest_review":"reviews/review-RE-C080-r4.md"} -->
 
-# RE-C080 — Restart a fresh scenario in the existing Kotar terminal
+# RE-C081 — Show the live carried-weight total in the existing Kotar terminal
 
 ## Coherent outcome and accounting
 
-In the EXISTING foreground-free Kotar terminal, one explicit PORT_ONLY
-`restart` command at supported settled `closed_initial`/`closed_repeat`
-boundaries starts the supported fresh calculated scenario in the SAME
-process without overwriting the earned checkpoint, then genuinely earns
-again. Active-page restart refuses without mutation. Successful restart
-publishes the actual fresh source-backed page, initial owner/money with
-no earned1019, fresh script/quest/diary/calendar/delivery/admission
-state, and no retained repeat capability from the old run. The same
-checkpoint destination is kept; restart/quit/EOF never write it.
+In the EXISTING foreground-free Kotar terminal, ordinary `inspect` shows
+the live owner's carried total with explicit unsupported maximum beside
+the existing raw rows, names, and Journal. The total reuses
+`inventory.carried_weight(current_owner, items_pak)` over packaged raw
+units times each record's amount and fails closed on an unresolved
+weight; an unknown aggregate stays explicitly unknown, never a silent
+partial total. Inspection stays read-only; no fabricated denominator,
+capacity, encumbrance consequence, effective attributes, equipment,
+arbitrary actor admission, new parser/cache, or checkpoint-format change.
 
-C080r4/G1/N2 FINAL, original baseline1347, review baseline1353; six COMPLETED starts/reports1348-1353 preserved, none unfinished; first1354, review-by1355; mandatory honest close at10/10.
+C081r1/G3/N3, baseline/review1354, zero starts/reports; first1355, review-by1357.
 N3 is one dependent-outcome review interval, not three mandatory microtasks; hard
 maximum10 unique starts, including failed/interrupted/research-only work. Review
 early only for achieved outcome or protocol material-route/safety criteria.
 
-C079 CLOSED PARTIAL finalr4,1340–1347=8/10,all canonical COMPLETED,acceptance
-false/project false; no extension or renamed acceptance. C079's parked semantic
-joins stay parked. This is not a naming repair, a new CLI framework, native New
-Game/world reset, or C058's parked Tk refusal-image acceptance under another
-name.
+C080 CLOSED PARTIAL finalr4,1348–1354=7/10,all canonical COMPLETED,acceptance
+false/project false; no extension or renamed acceptance. C080's parked
+publication/semantic gaps stay parked. This is not C039's parked Tk aggregate
+acceptance, C040 capacity/effective-attribute recovery, C079 naming acceptance,
+or completion of C080's missing restart envelope.
 
 ## Required reuse and producer/implementation dependencies
 
-Use `KotarTerminalSession` initialization, `_start_fresh`, packaged
-initial-page and fresh-owner/script/quest/clock producers, and existing
-candidate-before-publication patterns. `_start_fresh` currently mutates the
-live object during construction; do not expose that sequence as a
-destructive restart. Prepare the complete replacement from real configured
-inputs before publishing it. Reuse existing presentation/delivery semantics
-and distinguish absent optional fields; no fabricated initial state,
-checkpoint-format change, name cache, or second parser.
+Use the existing `_print_owner` seam, `inventory.carried_weight` at47–80,
+`item_catalog.resolve_item_weight`, existing units, the configured PAK
+loader, current owner, output, and checkpoint consumer. Verify the existing
+evidence behind the bounded812/1019 producer before making native claims;
+no new native analysis is performed here.
 
 These are dependent checkpoints, not a prescribed iteration split. Default may
 repair local queries/harnesses and follow in-plan dependencies without review.
@@ -45,28 +42,34 @@ Create ONE explicit gate→ordinary-command→independent-observation map before
 running. Use actual configured source inputs and real stdin/stdout children;
 passive snapshots may observe boundaries, not replace run()/dispatch/loader.
 
-- Verify with ordinary stdin in a real configured child: earn and explicitly
-  save; restart; independently observe fresh state/page; earn through actual
-  offered rows again and observe exactly one new bracelet and one new dated
-  Journal registration, not old-session accumulation. Exercise supported
-  settled boundaries and active-page refusal without inventing a fixed
-  child/check quota.
-- At the real replacement-preparation edge, one handled connection-only
-  failure must preserve the complete earned live state and existing
-  checkpoint bytes; restore the exact callable and retry the identical
-  command in the same child. Separately withhold a required packaged file
-  at an owned configured project-copy path before restart preparation;
-  require actual refusal, exact same-path byte restore and ordinary
-  same-process retry. No authoritative mutation or loader replacement. Do
-  not broaden exception suppression to make the observer pass.
-- Before execution, map these restart-specific gates to commands and passive
-  whole-command observations. Reuse the existing richer snapshot patterns,
-  cover all represented state/clock internals/presentation/resources and
-  explicit absent attributes, and join printed fresh/earned output to
-  independently observed live values. Retain streams, PID/exit, before/after
-  checkpoint bytes and finite consumed product/observer/configuration/
-  resource pins on one final revision. Parent runs relevant checks after
-  owner work. Test-count growth alone is not acceptance.
+- Join the existing producer to the actual current owner during ordinary
+  `inspect`, retaining raw owner rows and existing names/Journal. In actual
+  configured stdin/stdout children, inspect the fresh money-only owner,
+  earn via offered rows, inspect the one-bracelet owner, complete the
+  existing retained repeat, inspect again, explicitly save, then inspect in
+  a distinct supported fresh resume. Join command-local total output to
+  independent live rows/amounts and real packaged units; verify repeat and
+  resume do not accumulate weight. The retained bounded contract predicts
+  0kg for money-only and 0.1kg with the single bracelet; establish those
+  values from the consumed producer inputs, not only matching text. Observe
+  read-only state and checkpoint-byte preservation around each inspection.
+  No restart required; do not reopen C080 or load acceptance.
+- One connection-only aggregate-computation fault at the real consumer edge
+  must withhold the numeric total, preserve live state/good checkpoint and
+  raw rows, restore the exact callable, then retry the identical ordinary
+  inspect in the same child. Separately exercise the real configured
+  required `items.pak` loader refusal on owned project copies, exact
+  same-path restoration and a fresh ordinary route. Do not replace the
+  resolver, reset private caches, or demand that removing a path invalidate
+  an already-retained Pak object.
+- Before execution, map these gates to commands and passive observations.
+  Retain raw streams, PID/exits, command boundaries, observed live
+  rows/state, literal checkpoint artifacts and finite consumed
+  product/observer/configuration/resource pins before first/after last
+  child on the final revision. Independent finalization must recompute the
+  weight/owner/output and refusal-preservation joins from raw records, not
+  trust runner booleans. Parent runs relevant checks after owner work;
+  unit/suite passes alone are not acceptance.
 
 Unit/suite passes alone are not consumer acceptance. Parent runs relevant checks
 after owners finish. Optimization UNMEASURED; no speculative speedup/cost claim.
@@ -74,29 +77,27 @@ after owners finish. Optimization UNMEASURED; no speculative speedup/cost claim.
 ## Boundaries, transition and continuation
 
 Calculated CAPTURED/ADMITTED/PORT_ONLY only; no native world/save/Load Game,
-GUI/desktop gate, native research, world travel, equipment, or general VM
-expansion. The fresh terminal action is useful independently; C079/C078/C077/
-C058 and other parked verdicts stay unchanged. This is not whole-project
-completion. No naming/clock/load acceptance replay. Use existing Python
-technology and resolved automation.host_paths. Guard every intentional output
-inside project_root/outside immutable roots; source/file interventions ONLY
-owned project copies, no runtime changes.
+natural actor admission, movement/camera, GUI/desktop, audio, combat/trade/travel
+or general VM expansion. This is a new terminal readout of an existing bounded
+inventory rule. All parked outcomes stay parked; supported existing behavior is
+reused without retroactive acceptance. Use existing Python technology and
+resolved automation.host_paths. Guard every intentional output inside
+project_root/outside immutable roots; source/file interventions ONLY owned
+project copies, no runtime changes.
 
 No user-only prerequisite/new approval/free-desktop gate. UA-C023-ATTACH remains
 optional/dormant; UA-OMO-VERSION fulfilled. STOP/pause/mode/single-primary,
 ownership/accounting/protected inputs, selected native driver and specialist
 routes unchanged; only operator clears STOP. LOOP unchanged.
 
-Latest review: `reviews/review-RE-C080-r3.md` (revise_approach, r4/G1/N2 FINAL,
-review baseline1353, next1354, review-by1355; starts/reports1348-1353
-COMPLETED preserved). Verbatim r3 plan and pre-revision reports under
-`reviews/archive/RE-C080/`; revision closure and review verification there.
-In-cycle revision receipt LAST:
-`reviews/transitions/RE-C080-r3-to-r4.json`.
+Latest review: `reviews/review-RE-C080-r4.md`. Verbatim C080 finalr4 plan, ALL seven
+reports and honest closure under `reviews/archive/RE-C080/`; reporter inputs:
+`reviews/archive/RE-C080/reporter-inputs.json`. Ready genuine-cycle receipt LAST:
+`reviews/transitions/RE-C080-to-RE-C081.json`.
 
-Default verifies the revision receipt with `verify-revision`, aligns factual
-Iteration1353/ONE NEXT to C080r4/G1/N2 baseline1347/review1353, 6/10 consumed,
-0/2 interval, first1354/by1355, then revises. No REPORTS reset, no activation,
-no closed-cycle reporter. Pending review blocks new RE until applied. Reviewer
-does not edit STATE/status/RESULTS_RU/product/evidence, apply, dispatch, run
-RE/tests/builds or commit.
+Default verifies actual strategist bridge and verify-transition, aligns factual
+Iteration1354/ONE NEXT to C081r1/G3/N3 baseline/review1354, zero starts, first1355/
+by1357, then activates. Complete ONE verified closed-C080 re-results-reporter
+@task with fresh parent-clock recorded_utc and acknowledge BEFORE1355. Pending
+review/reporting blocks new RE until applied. Reviewer does not edit STATE/
+status/RESULTS_RU/product/evidence, apply, dispatch, run RE/tests/builds or commit.

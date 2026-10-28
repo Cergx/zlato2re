@@ -664,6 +664,29 @@ verified closed-C079 @task reporter/ack BEFORE1348. No user-only
 prerequisite/new approval; UA IDs retained. LOOP/role/driver/STOP/
 mode/single-primary/protection unchanged; only operator clears STOP.
 
+**RE-C080 CLOSED PARTIAL finalr4/G1**,acceptance_met:false,1348–1354=7/10.
+All seven canonical COMPLETED starts/reports retained; none unfinished/partial/
+failed/interrupted/research-only; three cycle starts unused. Original baseline1347,
+final review1353/N2, final interval1/2. r1 built the restart command and recovery
+gates; r2 added publication proof and a 62/62 plus 50/50 envelope; r3 added
+closed-repeat/resume routes and whole-command snapshots; r4 added the
+ordinary-loop repeat restart with suite643 green. Supported: explicit restart
+with settled eligibility, no checkpoint write, bounded refusal/recovery.
+Resource-context publication and semantic acceptance remain incomplete and are
+parked, not retried under a renamed cycle. Calculated PORT_ONLY only.
+Review:reviews/review-RE-C080-r4.md; verbatim final plan/ALL seven reports/
+closure:reviews/archive/RE-C080/. Previous revisions stay immutable.
+
+**Selected RE-C081r1/G3,N3**,baseline/review1354,zero starts,first1355/by1357:
+read-only carried-weight total from the live earned owner in the EXISTING Kotar
+terminal. A new terminal readout reusing the bounded inventory producer, not a
+renamed restart campaign. Ready genuine-cycle receipt
+LAST:reviews/transitions/RE-C080-to-RE-C081.json. Default verifies actual
+bridge/verify-transition, aligns factual1354/ONE NEXT, activates, then ONE
+verified closed-C080 @task reporter/ack BEFORE1355. No user-only
+prerequisite/new approval; UA IDs retained. LOOP/role/driver/STOP/
+mode/single-primary/protection unchanged; only operator clears STOP.
+
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
 same-session policy-effect/input restoration and actual retries remain valid.

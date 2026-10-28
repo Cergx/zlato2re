@@ -1,0 +1,59 @@
+{
+  "acceptance_met": false,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C080/task-plan-r4.md",
+      "sha256": "2a10fe0031a3f26064767b21c1fcf2facc4b227abed8eefacb083181eb5fb659"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C080/iteration-reports.md",
+      "sha256": "7a2d963d049c4d581264c9156655d8317bb20f723f732eb9e78f1c76e175fddd"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C080/closure.json",
+      "sha256": "7b8d4a6f6715950aef7938ab716af995ab98e16c358f00a59a874f2da7bb264d"
+    }
+  ],
+  "closed_cycle": "RE-C080",
+  "closure_path": "reviews/archive/RE-C080/closure.json",
+  "counted_starts": 7,
+  "decision": "close_partial",
+  "global_plan_sha256": "27fd99ebf8122a27e631cf7d1d517225342cacc5924ab7bc58fc4fc999636e18",
+  "next_cycle": "RE-C081",
+  "next_plan_sha256": "b8949fcb29369a4aaa44b2301b77548c96cd92a6d20a65813103d5d555ed11bc",
+  "parent_actions": [
+    "Verify actual specialist bridge role/definition/success/usage/nonempty result",
+    "verify-transition",
+    "Align factual1354 and sole NEXT to C081r1/G3/N3 baseline/review1354 zero starts first1355/by1357;C080 CLOSED PARTIAL acceptance false/project false;preserve all prior milestone qualifications",
+    "activate",
+    "One verified closed-C080 @task result with fresh parent-clock recorded_utc;acknowledge before begin1355"
+  ],
+  "partial_iteration_ids": [],
+  "pre_reset_verification_path": "reviews/archive/RE-C080/pre-reset-verification.json",
+  "pre_reset_verification_sha256": "3f2fbe15d70a73811bfc13fb4f831cf92721612562b9133e7e722dacafd9a790",
+  "preserved_iterations": [
+    1348,
+    1349,
+    1350,
+    1351,
+    1352,
+    1353,
+    1354
+  ],
+  "project_complete": false,
+  "recovery_path": "reviews/transitions/RE-C080-to-RE-C081.pre-transition.json",
+  "reporter_input_path": "reviews/archive/RE-C080/reporter-inputs.json",
+  "reporter_input_sha256": "0ee0052bea1e1c8040aa8729d88695847dd1d90f68b4e4da65aa4ec4c117c5cc",
+  "reports_sha256": "a3504e1995a329568f166861ce0eb70f556f52deb35a74313f9c4e172410c0ed",
+  "review_path": "reviews/review-RE-C080-r4.md",
+  "review_sha256": "825e36b30ab971e14ea54373a8d7b72b6b691b1370f0a8b9c795326734e88a1f",
+  "reviewer_did_not_activate_dispatch_start_test_build_commit": true,
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C080-to-RE-C081",
+  "unfinished_iterations": [],
+  "user_actions_sha256": "f9a7794339a036ce62ad46e5da13aad1ec6a8443af183d701a99285dee247d97"
+}
