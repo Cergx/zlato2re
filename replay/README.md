@@ -1623,6 +1623,16 @@ and in-process `load` share the same validated candidate/publication
 contract. Load takes no path argument and refuses during an active page,
 malformed input, or a corrupt checkpoint.
 
+Actual admitted inputs (verified `2026-10-28`, read-only): the four packaged
+archives `levels.pak cda3a13d…0e240767614`, `scripts.pak 25c2cf44…5aab46`,
+`sdb.pak f1c9110c…e69bf`, `items.pak 37bf69c8…34b9e0`, plus the configured
+dialogue/name anchors; checkpoint identity additionally binds the exact
+packaged members (`l1_3.lvl`, dialogue resource, `hero_items.inv`, dialogue/
+diary/tech-names tables, `items\data\<reference>.itm`). Native `.sav` files
+are NOT consumed by the Kotar admission path. Publication replaces owner,
+clock, quests, diary, script state, delivery, both presentation counters,
+phase, and admission from the prepared candidate in one step.
+
 Iteration1283 exercised real terminal processes over stdin/stdout. The fresh
 session selected generated replies `0x3551, 0x3AAD, 0x3583`, saved
 `closed_initial`, and a fresh resume inspected Hero money1000, item1019/1, and
