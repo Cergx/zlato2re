@@ -987,6 +987,50 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
             # matches the held one, and quit never autosaves.
             self.assertEqual(held_lines[3], held_lines[4])
             self.assertFalse(os.path.exists(checkpoint))
+    def test_held_earn_refuses_save_resumes_uncharged_and_repeats(self):
+        import replay.kotar_terminal as terminal
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-held-earn-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            output = io.StringIO()
+            session = terminal.KotarTerminalSession(checkpoint_path=checkpoint)
+            self.assertTrue(session._clock_hold(output))
+            held_clock = list(session.clock.snapshot())
+            self.assertFalse(session.clock.active)
+            # Earn the full initial boundary while the clock is held: the
+            # modeled date stays frozen at the held boundary.
+            for row in (1, 1, 1):
+                session._choose(row, output)
+            self.assertEqual(session.phase, 'closed_initial')
+            self.assertEqual(list(session.clock.snapshot()), held_clock)
+            # Held save refuses under the strict active-clock contract and
+            # leaves no checkpoint bytes behind.
+            self.assertFalse(session._save_checkpoint(output))
+            self.assertFalse(os.path.exists(checkpoint))
+            self.assertIn('checkpoint requires the active calculated game '
+                          'clock', output.getvalue())
+            # Resume does not charge held elapsed; the retained repeat then
+            # progresses and saves with the earned dated Journal intact.
+            self.assertTrue(session._clock_resume(output))
+            self.assertTrue(session.clock.active)
+            self.assertEqual(list(session.clock.snapshot()), held_clock)
+            session._start_repeat(output)
+            session._choose(1, output)
+            self.assertEqual(session.phase, 'closed_repeat')
+            self.assertTrue(session._save_checkpoint(output))
+            document = _checkpoint_session(checkpoint)
+            self.assertEqual(document['admission_phase'], 'closed_repeat')
+            self.assertEqual(
+                {row['item_reference']: row['amount']
+                 for row in document['owner']['current_owner']['items']
+                 if row['item_reference'] == 1019},
+                {1019: 1})
+            self.assertEqual(
+                [root['key'] for root in document['quests']['roots']], [482])
+            self.assertEqual(
+                [root['key'] for root in document['diary']['roots']], [482])
     def test_in_process_load_refusals_preserve_live_session(self):
         runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
         with tempfile.TemporaryDirectory(
