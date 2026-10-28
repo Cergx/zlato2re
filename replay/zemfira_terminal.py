@@ -169,7 +169,7 @@ class ZemfiraTerminalSession:
             return 'party_repeat'
         raise ValueError('checkpoint overrides are outside the supported close boundaries')
 
-    def _restore_checkpoint(self, path):
+    def _checkpoint_candidate(self, path):
         from rl5_checkpoint import load_checkpoint
 
         restored = load_checkpoint(
@@ -187,35 +187,48 @@ class ZemfiraTerminalSession:
         if (zemfira_entry_state(rows)[ZEMFIRA_PARTY_FLAG]
                 != native_party_result(admitted_members)):
             raise ValueError('configured party flag disagrees with the admitted roster')
-        policies = AllyPolicyState(
-            dict(restored.policies), dict(restored.policy_flags))
-
-        self.movement.restore_position(
+        candidate_movement = GroundMovement(use_native_occupancy=True)
+        candidate_movement.restore_position(
             restored.world_position, restored.float_world, restored.camera,
             restored.heading, restored.camera_follow_enabled)
-        if (tuple(self.movement.controlled.world_position)
+        if (tuple(candidate_movement.controlled.world_position)
                 != tuple(restored.world_position)
-                or tuple(self.movement.controlled.float_world)
+                or tuple(candidate_movement.controlled.float_world)
                 != tuple(restored.float_world)
-                or tuple(self.movement.current_cell) != tuple(restored.cell)
-                or tuple(self.movement.camera) != tuple(restored.camera)
-                or self.movement.heading != restored.heading
-                or self.movement.camera_follow_enabled
+                or tuple(candidate_movement.current_cell) != tuple(restored.cell)
+                or tuple(candidate_movement.camera) != tuple(restored.camera)
+                or candidate_movement.heading != restored.heading
+                or candidate_movement.camera_follow_enabled
                 is not restored.camera_follow_enabled):
             raise ValueError('movement restore did not apply the complete checkpoint position')
+        return {
+            'movement': candidate_movement,
+            'party_members': tuple(restored.party_members),
+            'session_overrides': dict(restored.session_overrides),
+            'policies': AllyPolicyState(
+                dict(restored.policies), dict(restored.policy_flags)),
+            'save_rows': rows,
+            'reentry_kind': reentry_kind,
+        }
 
-        self.hero_party_members = tuple(restored.party_members)
-        self.zemfira_session_state = dict(restored.session_overrides)
-        self.zemfira_policies = policies
-        self.save_rows = rows
+    def _apply_checkpoint(self, candidate):
+        self.movement = candidate['movement']
+        self.hero_party_members = candidate['party_members']
+        self.zemfira_session_state = candidate['session_overrides']
+        self.zemfira_policies = candidate['policies']
+        self.save_rows = candidate['save_rows']
         self.delivery = DialogueDelivery(0, False)
         self.presentation = DialoguePresentation(None)
         self.page = None
         self.offered_keys = ()
         self.entry_count = 0
-        self._reentry_kind = reentry_kind
+        self._reentry_kind = candidate['reentry_kind']
         self._resume_boundary = True
         self.resumed = True
+
+    def _restore_checkpoint(self, path):
+        self._apply_checkpoint(self._checkpoint_candidate(path))
+
 
     def _checkpoint_session(self):
         if (self.page is not None or self.delivery is None
@@ -278,6 +291,43 @@ class ZemfiraTerminalSession:
         print('Saved %d-byte calculated RL_5 session to %s '
               '(PORT_ONLY; not a native save).' % (length, path), file=stream)
         return True
+    def _load_checkpoint(self, command, stream):
+        before = self.snapshot()
+        words = command.split()
+        if len(words) != 1:
+            detail = ('load state changed unexpectedly' if self.snapshot() != before
+                      else 'state unchanged')
+            print('Refused: load takes no path argument; it reloads the '
+                  'configured checkpoint path; %s.' % detail, file=stream)
+            return False
+        if (self.page is not None or self.delivery is None
+                or self.delivery.active or not self.presentation.closed):
+            detail = ('load state changed unexpectedly' if self.snapshot() != before
+                      else 'state unchanged')
+            print('Refused: load requires a closed dialogue page; %s.' % detail,
+                  file=stream)
+            return False
+        if (self.movement.moving or self.movement.turning
+                or self.movement.route_error is not None):
+            detail = ('load state changed unexpectedly' if self.snapshot() != before
+                      else 'state unchanged')
+            print('Refused: load requires settled movement; %s.' % detail,
+                  file=stream)
+            return False
+        try:
+            candidate = self._checkpoint_candidate(self.checkpoint_path)
+        except (OSError, ValueError, KeyError) as error:
+            detail = ('load state changed unexpectedly' if self.snapshot() != before
+                      else 'state unchanged')
+            print('Checkpoint load refused: not loaded (%s); %s.' % (error, detail),
+                  file=stream)
+            return False
+        self._apply_checkpoint(candidate)
+        print('Loaded calculated RL_5 session from %s '
+              '(PORT_ONLY; not a native load).' % self.checkpoint_path,
+              file=stream)
+        return True
+
 
     def _effect_candidate(self):
         return {
@@ -723,7 +773,7 @@ class ZemfiraTerminalSession:
     def _print_help(self, stream):
         print('Commands: a current offered row, inspect, talk <viewport-x> '
               '<viewport-y>, dismiss, walk <viewport-x> <viewport-y>, '
-              'pan <dx> <dy>, follow on|off, save, help, quit.', file=stream)
+              'pan <dx> <dy>, follow on|off, save, load, help, quit.', file=stream)
         print('walk uses unscaled viewport pixels and requires a closed dialogue; '
               'it synchronously advances the captured mover.', file=stream)
         print('pan uses signed unscaled viewport/world-pixel deltas. follow is '
@@ -735,6 +785,9 @@ class ZemfiraTerminalSession:
               'marker; dismiss is explicitly PORT_ONLY.', file=stream)
         print('Use save explicitly at a supported settled close; quit/EOF never save.',
               file=stream)
+        print('Use load explicitly at a closed, settled boundary to replace the '
+              'live session with the configured checkpoint path; failures keep '
+              'the old session unchanged.', file=stream)
         print('Checkpoint path: %s (PORT_ONLY; not a native save).' %
               self.checkpoint_path, file=stream)
         print('Audio is disabled.', file=stream)
@@ -1055,6 +1108,8 @@ class ZemfiraTerminalSession:
                 self._dismiss(stdout)
             elif command.casefold() == 'save':
                 self._save_checkpoint(stdout)
+            elif command.split(maxsplit=1)[0].casefold() == 'load':
+                self._load_checkpoint(command, stdout)
             elif command.split(maxsplit=1)[0].casefold() == 'walk':
                 self._walk(command, stdout)
             elif command.split(maxsplit=1)[0].casefold() in ('pan', 'follow'):

@@ -1612,6 +1612,153 @@ class ZemfiraTerminalTests(unittest.TestCase):
             finally:
                 terminal.GroundMovement.restore_position = original_restore
                 terminal.ZemfiraTerminalSession.__init__ = original_init
+    def test_in_process_load_returns_progressed_session_to_saved_boundary(self):
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
+            checkpoint_path = os.path.join(directory, 'inprocess.json')
+            output = io.StringIO()
+
+            def read_checkpoint():
+                with open(checkpoint_path, 'rb') as stream:
+                    return stream.read()
+
+            session = ZemfiraTerminalSession(checkpoint_path=checkpoint_path)
+            live_movement = session.movement
+            for row in (3, 1, 1):
+                session._choose(row, output)
+            self.assertTrue(session._save_checkpoint(output))
+            saved_bytes = read_checkpoint()
+            saved_document = json.loads(saved_bytes.decode('utf-8'))
+            saved = session.snapshot()
+            saved_movement = saved['movement']
+            self.assertIs(session.movement, live_movement)
+            for output_key, document_key in (
+                    ('camera', 'camera'),
+                    ('world_position', 'world_position'),
+                    ('float_world', 'float_world'),
+                    ('current_cell', 'cell')):
+                self.assertEqual(list(saved_movement[output_key]),
+                                 list(saved_document[document_key]))
+            self.assertEqual(saved_movement['heading'],
+                             saved_document['heading'])
+            self.assertIs(saved_movement['camera_follow_enabled'],
+                          saved_document['camera_follow_enabled'])
+
+            session._camera_command('pan -20 0', output)
+            moved = session.snapshot()
+            self.assertIs(session.movement, live_movement)
+            self.assertEqual(tuple(moved['movement']['camera']),
+                             (saved_movement['camera'][0] - 20,
+                              saved_movement['camera'][1]))
+            self.assertNotEqual(moved['movement'], saved_movement)
+            before_load = session.snapshot()
+
+            self.assertTrue(session._load_checkpoint('load', output))
+            loaded_movement = session.movement
+            self.assertIsNot(loaded_movement, live_movement)
+            loaded = session.snapshot()
+            self.assertNotEqual(loaded['movement'], moved['movement'])
+            self.assertEqual(loaded['party_members'], saved['party_members'])
+            self.assertEqual(loaded['session_state'], saved['session_state'])
+            self.assertEqual(loaded['policy_state'], saved['policy_state'])
+            self.assertEqual(loaded['movement']['world_position'],
+                             saved_movement['world_position'])
+            self.assertEqual(loaded['movement']['float_world'],
+                             saved_movement['float_world'])
+            self.assertEqual(loaded['movement']['current_cell'],
+                             saved_movement['current_cell'])
+            self.assertEqual(loaded['movement']['camera'],
+                             saved_movement['camera'])
+            self.assertEqual(loaded['movement']['heading'],
+                             saved_movement['heading'])
+            self.assertEqual(loaded['movement']['camera_follow_enabled'],
+                             saved_movement['camera_follow_enabled'])
+            self.assertEqual(loaded['delivery'],
+                             {'generation': 0, 'active': False})
+            self.assertEqual(loaded['entry_count'], 0)
+            self.assertIsNone(loaded['page'])
+            self.assertEqual(read_checkpoint(), saved_bytes)
+            self.assertIn('Loaded calculated RL_5 session from', output.getvalue())
+
+            session._talk(_current_talk_command(session), output)
+            self.assertIs(session.movement, loaded_movement)
+            self.assertEqual(session.snapshot()['page_keys'],
+                             (886, 892, 6645, 4391))
+            for row in (2, 1):
+                session._choose(row, output)
+                self.assertIs(session.movement, loaded_movement)
+            self.assertEqual(tuple(session.hero_party_members), ())
+
+            self.assertFalse(session._load_checkpoint('load extra', output))
+            self.assertEqual(session.snapshot()['party_members'], ())
+            self.assertEqual(read_checkpoint(), saved_bytes)
+
+            session._talk(_current_talk_command(session), output)
+            active = session.snapshot()
+            self.assertFalse(session._load_checkpoint('load', output))
+            self.assertEqual(session.snapshot(), active)
+            self.assertEqual(read_checkpoint(), saved_bytes)
+
+    def test_in_process_load_disconnect_preserves_live_state_and_retries(self):
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
+            checkpoint_path = os.path.join(directory, 'inprocess-edge.json')
+            output = io.StringIO()
+
+            def read_checkpoint():
+                with open(checkpoint_path, 'rb') as stream:
+                    return stream.read()
+
+            session = ZemfiraTerminalSession(checkpoint_path=checkpoint_path)
+            live_movement = session.movement
+            for row in (3, 1, 1):
+                session._choose(row, output)
+            self.assertTrue(session._save_checkpoint(output))
+            saved_bytes = read_checkpoint()
+            saved = session.snapshot()
+            session._camera_command('pan -20 0', output)
+            progressed = session.snapshot()
+            self.assertNotEqual(progressed['movement'], saved['movement'])
+            self.assertIs(session.movement, live_movement)
+
+            original_restore = terminal.GroundMovement.restore_position
+            failures = []
+
+            def fail_restore(movement, world_position, float_world, camera,
+                             heading, camera_follow_enabled):
+                failures.append({
+                    'movement': movement,
+                    'snapshot': session.snapshot(),
+                })
+                raise OSError('test-only in-process load disconnect')
+
+            terminal.GroundMovement.restore_position = fail_restore
+            try:
+                self.assertFalse(session._load_checkpoint('load', output))
+                self.assertIs(session.movement, live_movement)
+                self.assertEqual(session.snapshot(), progressed)
+                self.assertEqual(read_checkpoint(), saved_bytes)
+            finally:
+                terminal.GroundMovement.restore_position = original_restore
+            self.assertIs(terminal.GroundMovement.restore_position,
+                          original_restore)
+            self.assertEqual(len(failures), 1)
+            self.assertIsNot(failures[0]['movement'], live_movement)
+            self.assertEqual(failures[0]['snapshot'], progressed)
+
+            self.assertTrue(session._load_checkpoint('load', output))
+            retry_movement = session.movement
+            self.assertIsNot(retry_movement, live_movement)
+            loaded = session.snapshot()
+            self.assertEqual(loaded['movement']['camera'],
+                             saved['movement']['camera'])
+            self.assertEqual(loaded['movement']['world_position'],
+                             saved['movement']['world_position'])
+            self.assertEqual(loaded['party_members'], saved['party_members'])
+            self.assertEqual(read_checkpoint(), saved_bytes)
+            session._talk(_current_talk_command(session), output)
+            self.assertIs(session.movement, retry_movement)
+            self.assertEqual(session.snapshot()['page_keys'],
+                             (886, 892, 6645, 4391))
+
 
 if __name__ == '__main__':
     unittest.main()

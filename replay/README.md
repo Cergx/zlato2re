@@ -1385,6 +1385,17 @@ generation, entry count, mover tick clock, route bookkeeping and diagnostics
 start fresh at a closed boundary. This is calculated PORT_ONLY continuity, not
 a native `.sav`, actor identity, or whole-world restore.
 
+The same terminal also accepts explicit `load` at a closed, settled boundary.
+It reloads the terminal's configured checkpoint path in the SAME process: the
+complete replacement (strict decode, configured-roster/admission checks and a
+fresh `GroundMovement` application) is prepared and verified before the single
+publication step, so a refused load keeps the old live session unchanged. A
+successful load restores the represented values at a fresh closed boundary,
+exactly as startup resume does, and the same command loop continues. Load
+takes no path argument and refuses during an active page, unsettled movement,
+or a malformed/corrupt checkpoint. Startup `--resume-checkpoint` and
+in-process `load` share the same validated candidate/publication contract.
+
 The Iter1295 fault acceptance injects a one-shot `os.replace` failure into the
 real atomic writer and a failure at the actual `restore_position` application
 edge. Save failure preserves the full session snapshot and prior checkpoint
@@ -1533,8 +1544,9 @@ matched; `python -B tests/run_all.py` passed all604 tests. Exact evidence:
 `runs/iteration1309-c075-r3-integrated/attempt5/acceptance.json`.
 Attempts1–4 remain preserved as harness-only invocation/assertion corrections.
 This is calculated PORT_ONLY evidence, not native behavior or whole-graph
-unreachability. The original outcome is achieved and requires an early fresh
-review; the whole autonomous RE project remains incomplete.
+unreachability. The early review closed C075 COMPLETED; archive-before-reset is
+verified. Its closed-cycle result remains a required precondition for the C076
+successor start. The whole autonomous RE project remains incomplete.
 
 
 
