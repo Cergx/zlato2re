@@ -109,3 +109,25 @@ the printed 0.1kg.
 Checkpoint file 47/47 OK (floor raised 46→47). Calculated PORT_ONLY only.
 Retained envelope and review remain; review by 1361.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1361, "iteration_id": "Iteration1361", "cycle_id": "RE-C081", "started_utc": "2026-10-28T13:10:18.168227+00:00"} -->
+
+<!-- re-report {"iteration": 1361, "iteration_id": "Iteration1361", "cycle_id": "RE-C081", "outcome": "completed", "body_sha256": "d8620fdf628b7e763e2dd9a9a04502f324337c238ac1ad13df34dbd870ea3e45"} -->
+# Iteration1361 (RE-C081 r4/G3/N2, first start)
+
+No product change. Ordinary-child preservation: one ordinary child
+earns and saves; a second ordinary child resumes that file, faults one
+aggregate computation through `run()`/stdin, and proves immediate
+eleven-field live snapshot equality plus byte-identical checkpoint —
+with the total withheld once, then named, and raw rows kept throughout.
+
+Checkpoint file 48/48 OK (floor raised 47→48). Calculated PORT_ONLY only.
+Semantic finalization and review remain; review by 1362, mandatory close
+at 10/10.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1362, "iteration_id": "Iteration1362", "cycle_id": "RE-C081", "started_utc": "2026-10-28T13:17:20.143862+00:00"} -->
+
+<!-- re-report {"iteration": 1362, "iteration_id": "Iteration1362", "cycle_id": "RE-C081", "outcome": "completed", "body_sha256": "8b59cb2e70feade035bd4f05e2367dc343f190ee8ef05c951c754e8ff1b2fb94"} -->
+C081r4 bundled acceptance completed; no product-code change and no test-floor increase. Actual ordinary writer (PID10068), fresh reader (17644), fault/retry child (10624), guarded missing-items CLI (12052), and restored route child (18980) exited 0/0/0/2/0. The independent finalizer passed 242/242 checks; its ten inspect boundaries preserved the supported live snapshot and checkpoint state/bytes. Independent raw Tag4 decoding joined item812=0 units and item1019=1 unit to live amounts 1000/1 and the displayed 0.0/0.1kg. One aggregate ConnectionError withheld the numeric total once; identical inspect retry succeeded in the same child. Required items.pak refusal returned2 with empty stdout and the exact missing path; the owned copy was restored byte-exact at the same path and a fresh route passed. Pins matched. Earlier bootstrap/observer/finalizer failures were harness defects, recorded in evidence, not product defects. README documents the existing PORT_ONLY contract. Evidence: evidence/product-iteration-1362.json; raw envelope: runs/iteration1362-c081-joined/attempt4/. Calculated PORT_ONLY only; no native capacity/parity claim. Usage/time unavailable. Next: mandatory review by1362 with proportionality/fragmentation/gameplay-utility assessment; after honest C081 close prioritize a concrete gameplay blocker over output polish.
+<!-- /re-report -->

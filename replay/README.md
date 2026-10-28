@@ -1211,6 +1211,12 @@ initial close. `save` is explicit and only writes at a supported settled
 boundary; EOF and quit never autosave. It does not import Tk or launch the
 native game.
 
+The Kotar owner summary also shows calculated carried weight: packaged item
+weight in native 0.1kg units multiplied by each owned row amount. A missing or
+corrupt weight source reports an explicit unknown total rather than a partial
+number; the maximum remains unsupported. This PORT_ONLY readout does not claim
+native capacity or encumbrance behavior.
+
 The owned-item consumer route, detail-resolution retry, guarded required-source
 refusal/restoration, state comparisons, and finite input pins are recorded in
 `runs/iteration1287-c066-owned-item-inspection/attempt3/acceptance.json` and

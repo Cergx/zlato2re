@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C081",
+  "cycle_revision": 4,
+  "global_milestone": "G3",
+  "iteration": 1362,
+  "outcome": "completed",
+  "intended_outcome": "Close the original C081 ordinary-consumer acceptance in one joined stage: independent raw Tag4-to-live-owner/output joins, ordinary writer/fresh reader, read-only/checkpoint preservation around each inspect, same-child one-shot fault/retry, and configured required-items.pak refusal/restore/fresh route.",
+  "new_executable_behavior": false,
+  "implemented_port_behavior": "No product-source change. Documented the existing PORT_ONLY carried-weight line, fail-closed unknown, and unsupported maximum in replay/README.md. No permanent test or test-floor increase.",
+  "acceptance_map": "runs/iteration1362-c081-joined/acceptance-map.md",
+  "acceptance": {
+    "attempt_dir": "runs/iteration1362-c081-joined/attempt4",
+    "passed": 242,
+    "total": 242,
+    "all_passed": true,
+    "runner_error": null,
+    "pins_before_first_child_equal_pins_after_last_child": true,
+    "distinct_processes": true,
+    "inspect_boundaries": {
+      "writer": 3,
+      "fresh_reader": 1,
+      "fault_and_same_child_retry": 4,
+      "guarded_restored_route": 2,
+      "total": 10
+    },
+    "processes": {
+      "supervisor": {"pid": 13556, "exit": 0},
+      "runner": {"pid": 2420, "exit": 0, "timed_out": false},
+      "finalizer": {"pid": 9800, "exit": 0, "timed_out": false},
+      "children": [
+        {"role": "writer", "pid": 10068, "exit": 0},
+        {"role": "fresh-reader", "pid": 17644, "exit": 0},
+        {"role": "fault-and-retry", "pid": 10624, "exit": 0},
+        {"role": "guarded-missing-items", "pid": 12052, "exit": 2},
+        {"role": "guarded-restored-route", "pid": 18980, "exit": 0}
+      ]
+    },
+    "ordinary_command_streams": {
+      "writer": "inspect\\n1\\n1\\n1\\ninspect\\nrepeat\\n1\\ninspect\\nsave\\nquit\\n",
+      "fresh_reader": "inspect\\nquit\\n",
+      "fault_and_retry": "inspect\\n1\\n1\\n1\\ninspect\\nsave\\ninspect\\ninspect\\nquit\\n",
+      "guarded_missing_items": "inspect\\nquit\\n",
+      "guarded_restored_route": "inspect\\n1\\n1\\n1\\ninspect\\nquit\\n"
+    },
+    "independent_raw_tag4_decode": {
+      "items\\data\\812.itm": {
+        "sha256": "d831bb249685653622299c29e2a99acdc6db3453e70fbc5716c2a645dbd1e091",
+        "tag": 4,
+        "template_id": 812,
+        "size": 118,
+        "weight_units": 0
+      },
+      "items\\data\\1019.itm": {
+        "sha256": "5b36d7723207ffc12f0d5604a59263a74575e69f09e606024a4a60372f7efc43",
+        "tag": 4,
+        "template_id": 1019,
+        "size": 131,
+        "weight_units": 1
+      }
+    },
+    "live_row_join": {
+      "money_only": {"812": {"amount": 1000, "weight_units_each": 0}, "total_units": 0, "output": "0.0 kg"},
+      "bracelet": {"812": {"amount": 1000, "weight_units_each": 0}, "1019": {"amount": 1, "weight_units_each": 1}, "total_units": 1, "output": "0.1 kg"},
+      "repeat_and_resume": "The independent output/owner joins remained at one unit; no accumulation. Raw rows, names, reference count, and registered Journal row were retained after their supported phase transition."
+    },
+    "fault_retry": {
+      "fault": "one ConnectionError at the carried-weight consumer edge after explicit save",
+      "fault_hits": 1,
+      "first_total": "explicit unknown; no numeric aggregate",
+      "retry": "identical ordinary inspect in the same child returned the expected 0.1 kg",
+      "callable_restored_before_raise": true,
+      "supported_live_state_equal_before_after": true,
+      "checkpoint_bytes_equal_before_after": true,
+      "raw_rows_retained": true
+    },
+    "required_items_source_refusal": {
+      "owned_project_copy": "runs/iteration1362-c081-joined/attempt4/guarded-root/Data/items.pak",
+      "exit": 2,
+      "stdout_bytes": 0,
+      "stderr_contains_exact_missing_path": true,
+      "same_path_restored_byte_exact": true,
+      "original_and_restored_sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+      "fresh_ordinary_route_after_restore": "passed"
+    },
+    "evidence_artifacts": [
+      "runs/iteration1362-c081-joined/attempt4/acceptance.json",
+      "runs/iteration1362-c081-joined/attempt4/finalizer.json",
+      "runs/iteration1362-c081-joined/attempt4/supervisor.json",
+      "runs/iteration1362-c081-joined/attempt4/children/",
+      "runs/iteration1362-c081-joined/attempt4/artifacts/"
+    ]
+  },
+  "attempt_diagnostics": [
+    {
+      "attempt": "supervisor bootstrap before attempt allocation",
+      "classification": "Harness import defect: ModuleNotFoundError for automation; no consumer child started. Added the project root to the supervisor import path."
+    },
+    {
+      "attempt": "attempt1",
+      "classification": "Harness pinning defect: hashing the WindowsApps Python execution alias raised WinError 1920 before any consumer child. Removed the unnecessary interpreter-binary pin; required product/config/resource pins remain."
+    },
+    {
+      "attempt": "attempt2",
+      "classification": "Observer defect: snapshot read presentation attributes absent from a fresh KotarTerminalSession; writer/fault/restored children stopped before assertions and the reader consequently lacked its checkpoint. Also discovered duplicated finalizer PID in the supervisor distinctness check. Replaced the snapshot with the existing supported inspection projection and corrected PID accounting. No product defect demonstrated."
+    },
+    {
+      "attempt": "attempt3",
+      "classification": "Finalizer/instrument defects: incorrectly demanded Journal key 482 before the initial dialogue had registered it; omitted returncode/timed_out/argv from guarded CLI process metadata; compared a Windows OSError repr to an unescaped path; and omitted the guarded record binding. Corrected the phase-aware Journal assertion and metadata/path checks; retained attempt artifacts. These were harness errors, not product failures."
+    },
+    {
+      "attempt": "attempt4",
+      "classification": "Accepted: independent finalizer passed all 242 checks; all five actual consumer children and supervisor/runner/finalizer identities and exits are retained."
+    }
+  ],
+  "limits": "Calculated PORT_ONLY behavior only. No native capacity, encumbrance, world/save parity, or UI/gameplay parity claim. C081 acceptance is complete; the overall project is incomplete.",
+  "verification": [
+    "python -B runs/iteration1362-c081-joined/supervise.py: attempt4 runner exit 0, finalizer exit 0, finalizer 242/242, distinct supervisor/runner/finalizer PIDs, equal pins.",
+    "Actual ordinary stdin/stdout command paths, fresh resume, guarded missing-items CLI refusal, same-path byte-exact restoration, and fresh ordinary route were exercised. No full unit-suite run; it is not the C081 acceptance substitute."
+  ],
+  "state_integrity": {
+    "recorded_at_iteration": 1362,
+    "state_lesson_count": 135,
+    "state_max_lesson": 136
+  },
+  "verified_arms": [
+    "Independent packaged Tag4 bytes joined to live row amounts and ordinary output: 0 units for money-only and 1 unit/0.1 kg with one bracelet.",
+    "Ordinary writer, distinct fresh reader, repeated inspect, one-shot fault/retry, and guarded required-source refusal/restore/fresh route passed the original C081 acceptance."
+  ]
+}
