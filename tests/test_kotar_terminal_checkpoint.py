@@ -1679,6 +1679,68 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
             self.assertEqual(reearned['items'], earned['items'])
             self.assertEqual(reearned['quests'], earned['quests'])
             self.assertEqual(reearned['phase'], 'closed_initial')
+    def test_restart_from_closed_repeat_removes_old_capability(self):
+        import replay.kotar_terminal as terminal
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-repeat-restart-',
+                dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            output = io.StringIO()
+            session = terminal.KotarTerminalSession(checkpoint_path=checkpoint)
+            for row in (1, 1, 1):
+                session._choose(row, output)
+            session._start_repeat(output)
+            session._choose(1, output)
+            self.assertEqual(session.phase, 'closed_repeat')
+            # Restart from closed_repeat starts fresh and removes the old
+            # retained-repeat capability: repeat on the fresh run refuses.
+            self.assertTrue(session._restart(output))
+            self.assertEqual(
+                (session.phase, session.admission), ('initial', 'initial'))
+            self.assertEqual(
+                session.current_person_owner.current_owner
+                .count_reference(1019), 0)
+            session._start_repeat(output)
+            self.assertEqual(session.phase, 'initial')
+            self.assertIn('Restarted fresh calculated scenario',
+                          output.getvalue())
+            self.assertIn('the supported settled repeat is unavailable',
+                          output.getvalue())
+
+    def test_restart_after_loaded_history_reearns_fresh(self):
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-loaded-restart-',
+                dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            earned = _run_terminal(
+                '1\n1\n1\nsave\nquit\n', '--checkpoint-path', checkpoint)
+            self.assertEqual(earned.returncode, 0,
+                             earned.stdout + earned.stderr)
+            # Restart after a supported resume/load history: fresh state,
+            # genuine re-earn with one new bracelet, second save.
+            child = _run_terminal(
+                'inspect\nrestart\ninspect\n1\n1\n1\ninspect\nsave\nquit\n',
+                '--resume-checkpoint', checkpoint)
+            self.assertEqual(child.returncode, 0,
+                             child.stdout + child.stderr)
+            self.assertEqual(child.stderr, '')
+            self.assertIn('Restored settled phase: closed_initial.',
+                          child.stdout)
+            self.assertEqual(
+                child.stdout.count('Restarted fresh calculated scenario'), 1)
+            self.assertEqual(
+                child.stdout.count('25 / 1019 / 1 [Браслет Алдана'), 2)
+            self.assertEqual(child.stdout.count('Saved '), 1)
+            document = _checkpoint_session(checkpoint)
+            self.assertEqual(document['admission_phase'], 'closed_initial')
+            self.assertEqual(
+                {row['item_reference']: row['amount']
+                 for row in document['owner']['current_owner']['items']
+                 if row['item_reference'] == 1019},
+                {1019: 1})
     def test_named_overview_survives_repeat_and_fresh_reader(self):
         runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
         with tempfile.TemporaryDirectory(
