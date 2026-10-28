@@ -1,8 +1,8 @@
-<!-- re-reports {"cycle_id":"RE-C077","revision":3,"review_baseline":1325,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C077","revision":4,"review_baseline":1327,"N":2} -->
 
 # Active autonomous RE iteration reports
 
-C077r3/G5/N3, original baseline1319, review baseline1325; six COMPLETED starts/reports1320-1325 preserved, none unfinished; first1326/by1328.
+C077r4/G5/N2, original baseline1319, review baseline1327; eight COMPLETED starts/reports1320-1327 preserved, none unfinished; first1328/by1329.
 Coherent outcome: explicit atomic ordinary `load` in the EXISTING foreground-free
 Kotar terminal, replacing a progressed settled live owner/item/script/quest/
 diary/calendar session from its configured checkpoint path, then continuing
@@ -171,4 +171,44 @@ evidence did not match the retained file and is corrected here to
 Kotar file 11/11 OK; full suite TOTAL 618 OK. Calculated PORT_ONLY only.
 Review is DUE (3/3 since baseline1322): request review next; no new RE until
 the verified decision is applied.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1326, "iteration_id": "Iteration1326", "cycle_id": "RE-C077", "started_utc": "2026-10-28T03:19:06.277354+00:00"} -->
+
+<!-- re-report {"iteration": 1326, "iteration_id": "Iteration1326", "cycle_id": "RE-C077", "outcome": "completed", "body_sha256": "946e7631a3f01402533bae3c097665a68a786e28f0f753b033e88b9e7ce9cf7d"} -->
+# Iteration1326 (RE-C077 r3/G5/N3, first start)
+
+No product change. Two r3 gates closed in-loop: the LOADED LIVE snapshot
+after an ordinary `load` joins the saved document across phase, owner,
+item1019, script, quest roots, diary roots/children, delivery, both
+presentation counters, and the full calendar date; and a decodable but
+self-contradictory candidate (`Kotar_povtor` 2.0 stored under
+`closed_initial`) refuses with the exact boundary message, preserves the
+progressed session, and retries the identical load after byte-exact restore.
+
+Checkpoint file 13/13 OK (floor raised 11→13). Calculated PORT_ONLY only.
+The NEW final envelope on the repaired product stays open for the next
+start; review by 1328.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1327, "iteration_id": "Iteration1327", "cycle_id": "RE-C077", "started_utc": "2026-10-28T03:20:56.289602+00:00"} -->
+
+<!-- re-report {"iteration": 1327, "iteration_id": "Iteration1327", "cycle_id": "RE-C077", "outcome": "completed", "body_sha256": "412a053ca22327732bbe9a253bfc522b89222571dc9bf483c6741f48b76c807f"} -->
+# Iteration1327 (RE-C077 r3/G5/N3, second start)
+
+NEW final envelope on the repaired product: 96/96 checks with matching
+pins, seven ordinary-loop children (six exit0, corrupt-resume exit2),
+passive sidecar observer on every supported command including the decoded
+document beside each successful load, supervised runner PID22332 exit0 and
+independent finalizer PID18316 56/56 with a distinct process. PIDs
+18948/9932/7372/16468/20116/20748/3940; observer launcher
+`wrap_observe.py` sha
+`12b23819e58bb0017fecfa3332980d26f6d5cd3639acb57415afa3d7acc3f459`.
+
+Two honest findings: the observer template needed its state-dict close
+brace (a stale generated launcher masked it), and staged/in-loop loads
+record refused-then-retried BLOCKS, not alternating pairs — the assertions
+now pair indices 0-4 with 5-9.
+
+No product source change. Review by 1328.
 <!-- /re-report -->

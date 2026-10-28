@@ -1,0 +1,64 @@
+{
+  "acceptance_met": false,
+  "active_reports_changed_only_metadata": true,
+  "active_reports_reset": false,
+  "application_owner": "default",
+  "application_performed": false,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C077/task-plan-r3.md",
+      "sha256": "387126bc49813dbc848aad63cae2bc28cd7a421e5e668abd64f941d30f46a7fd"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C077/iteration-reports-through-r3.md",
+      "sha256": "56f40fd5976779445355f02405e9e4862c2984c0340588e8be933ffcb2db60c9"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C077/revision3-closure.json",
+      "sha256": "e6518c344e87899fcc36f5e4dc41eacd66114b1f25f3b01d98467c99bd308d2d"
+    }
+  ],
+  "canonical_start_report_tail_byte_identical": true,
+  "closed_cycle": null,
+  "counted_cycle_starts": 8,
+  "cycle_hard_max": 10,
+  "cycle_id": "RE-C077",
+  "cycle_remains_open": true,
+  "decision": "revise_approach",
+  "disposition_path": "reviews/archive/RE-C077/revision3-closure.json",
+  "disposition_sha256": "e6518c344e87899fcc36f5e4dc41eacd66114b1f25f3b01d98467c99bd308d2d",
+  "global_plan_sha256": "b7bb329570c4e9a7845860599b68fabae51c92a4b9efc590ea08095c6000ead5",
+  "kind": "in_cycle_plan_revision",
+  "next_cycle": "RE-C077",
+  "next_plan_sha256": "3c47da8972718a0603c304f2f991450f0273c70d23c0b0be7081224f1b481507",
+  "pre_revision_path": "reviews/transitions/RE-C077-r3-to-r4.pre-revision.json",
+  "pre_revision_sha256": "b7ab7ec541b9cdb25e0e588c0f444e441685f058e4a8adf6376b5a5aae27187e",
+  "preserved_iterations": [
+    1320,
+    1321,
+    1322,
+    1323,
+    1324,
+    1325,
+    1326,
+    1327
+  ],
+  "project_complete": false,
+  "reporter_inputs_path": null,
+  "reporter_required": false,
+  "reports_sha256": "7494ac89eb3dfcbb65f525497f9c3d05bb3b3577b38a47dabefa496f44626e88",
+  "required_default_alignment": "Keep factual Iteration1327 and ALL eight canonical COMPLETED starts/reports1320-1327, none unfinished. ONE Current NEXT C077r4/G5/N2, original baseline1319/review1327, 8/10 consumed, 0/2 interval, first1328/review-by1329. Verify actual specialist bridge plus verify-revision, then revise before begin1328. Close preparation-edge fault, immediate per-case retries, missing ordinary routes, and admission-input pins; mandatory honest close at 10/10. NO activate, REPORTS reset, reporter or RESULTS_RU block.",
+  "review_baseline": 1327,
+  "review_budget": 2,
+  "review_path": "reviews/review-RE-C077-r3.md",
+  "review_sha256": "a7d2f935b5016b5eb2ac57bb6cb6fa81440cbca7c4e6ca3c01842915a3152151",
+  "review_verification_path": "reviews/archive/RE-C077/review-verification-r3.json",
+  "review_verification_sha256": "bd3bb0004303b0cdec642d75ede09f2924eee877aa03377fc42770ce700165ad",
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C077-r3-to-r4",
+  "user_actions_sha256": "8a59f20121fd56da263d62a83d482754087be16a52fd0abec3182199efc3de29"
+}
