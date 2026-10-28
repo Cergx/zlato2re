@@ -545,45 +545,75 @@ save/world/GUI parity or prior-verdict upgrade. Optimization UNMEASURED.
 Review:reviews/review-RE-C075-r3.md;verbatim final plan/ALL seven starts/reports/
 closure/offline checks:reviews/archive/RE-C075/. Earlier revisions stay immutable.
 
-**RE-C076 r4 reviewed; SAME outcome remains OPEN**,acceptance_met:false.
-ALL nine canonical COMPLETED starts/reports1310–1318 retained,none unfinished;
-cycle9/10,r1=4/4,r2=3/3,r3=1/3,r4=1/2.1314 product repairs stand.1318 adds
-passive full snapshot/strong live identity/file observations for both recovery
-gates,five configured-file invalid refusals and active/malformed refusals;
-all nine observed refusal boundaries preserve complete recorded state/identities.
-Real loader remains connected,13 populated copied inputs restore byte-identically,
-true resume consumes the continued party-repeat save. Offline128/128 checks,
-86/86 finalizer verdicts,22 child streams/11 distinct PIDs,18 pre/post/current
-pins verified. Supervisor12384 binds runner6912 AND finalizer8220 exits0.
-Parent terminal29/full612 recorded,not reviewer rerun. No product defect found.
+**RE-C076 CLOSED COMPLETED finalr5/G5**,acceptance_met:true,1310–1319=10/10.
+All ten canonical COMPLETED starts/reports retained; none unfinished/partial/
+failed/interrupted/research-only. Original baseline1309, final review1318/N1,
+final interval1/1; hard ceiling reached, no extension. Four earlier in-cycle
+reviews/qualifications stand; earlier envelopes are not retroactively accepted.
+1310 implements ordinary in-process load;1314 repairs configured admission
+while absent, private mover publication and stale result/decision/driver locals.
 
-Original acceptance STILL unmet:both absence arms load only once over singleton,
-not while already absent/repeated-absent;positive joins remain selected-field;
-pre-reader bytes only in memory/hash,not persisted before reader overwrite;
-executing runner/finalizer/supervisor/observer absent from pin brackets.
-Correct r3 occupancy concern:ground_routes reads already-pinned terrain-routing/
-terrain-detours JSON cells,not extra raw occupancy files. No raw-input audit.
-Qualify1318 overall completeness prospectively,preserve all milestone reports/
-evidence and earlier qualifications;new refusal/continued-reader proof stands.
+Final1319 on that repaired product closes r4's four observations: BOTH policies
+load while already absent and immediately repeat, then walk/reunite/dismiss;
+complete saved-document/live/fresh joins; persisted continued bytes BEFORE true
+reader overwrite; executing observer pin brackets. Supervised12340→20552 exit0→
+15548 exit0;197 recorded checks/12 ordinary CLI children,92 finalizer verdicts.
+Offline20 complete15-field document/snapshot joins,10 fresh-load and9 unchanged
+full-snapshot/strong-identity/file refusals,24 child streams,22 execution/current
+pins and13 restored copied inputs verified. Parent terminal29/full612 recorded,
+not reviewer rerun. No product-source change1319. Public-mover unsettled refusal
+stays API-only; synchronous ordinary walks settle before another command.
+resources={} is actual wrong-resource refusal,not a changed nonempty digest.
+Prior raw-occupancy concern corrected:consumed terrain manifests already pinned.
+Calculated CAPTURED/ADMITTED/PORT_ONLY;no native identity/AI/Load Game/world/GUI
+parity or parked-verdict upgrade. Optimization UNMEASURED;project incomplete.
+Review:reviews/review-RE-C076-r5.md;verbatim final plan/ALL ten reports/closure/
+offline verification:reviews/archive/RE-C076/. Previous revisions stay immutable.
 
-**Selected RE-C076r5/G5,N1**,ORIGINAL baseline1309/review1318,9/10 consumed,
-0/1 interval;first/review-by1319. LAST ceiling start:ordinary already-absent and
-immediate repeat loads for both retained policies;complete represented/fresh
-writer-file-live/reader joins using passive snapshots;persist continued bytes
-BEFORE reader overwrite;add four executing observer files to finite pin maps.
-Keep reached restore/real-source recovery,real-file invalid lifecycle,same-loop
-retry,source/movement continuation and now-supervised runner AND finalizer exits.
-ONE finite same-revision execution,not one start/arm or a general framework.
-At1319/hard10 CLOSE HONESTLY and reselect,no extension/renaming to recharge task.
-Review:reviews/review-RE-C076-r4.md;verbatim r4 plan/ALL nine reports/offline
-checks/revision-only disposition:reviews/archive/RE-C076/.No reporter.
-Ready REVISION receipt LAST:reviews/transitions/RE-C076-r4-to-r5.json.
-Default verifies actual @slow bridge/verify-revision,aligns factual1318/ONE NEXT,
-applies revise BEFORE1319;NO activate/REPORTS reset/RESULTS_RU block.
-Calculated CAPTURED/ADMITTED/PORT_ONLY only;no native identity/AI/Load Game/world
-or parked-verdict upgrade. Optimization UNMEASURED;project incomplete.
+**Selected RE-C077r1/G5,N4**,baseline/review1319,zero starts,first1320/by1323:
+explicit atomic in-process checkpoint load in the EXISTING Kotar terminal over
+current-owner/items/script/quest/diary/calendar state,then same-loop retained321A
+continuation without duplicate1019/Journal482. Reuse strict Kotar codec/actual
+resource producer;private complete preparation,publication only after fallible
+work,configured-path real-file refusals/exact restoration/SAME-child retry.
+Startup resume already supported by C065 is reuse,not this replacement action.
+No parallel terminal/codec,stale-PAK identity,rollback,GUI/native research or
+reopening C058 restart/C062 movement/other parked acceptance campaigns.
+Ten C076 starts/four corrective reviews identify incomplete boundary/document/
+execution joins as an operational proxy bottleneck,not product performance.
+Map complete consumer acceptance before successor execution;no framework/quota.
+Ready genuine-cycle receipt LAST:reviews/transitions/RE-C076-to-RE-C077.json.
+Default verifies actual bridge/verify-transition,aligns factual1319/ONE NEXT,
+activates,then ONE verified closed-C076 @task reporter/ack BEFORE1320.
 No user-only prerequisite/new approval;UA IDs retained. LOOP/role/driver/STOP/
-mode/single-primary/protection unchanged.
+**RE-C077 CLOSED PARTIAL finalr4/G5**,acceptance_met:false,1320–1329=10/10.
+All ten canonical COMPLETED starts/reports retained; none unfinished/partial/
+failed/interrupted/research-only. Original baseline1319, final review1327/N2,
+final interval2/2; hard ceiling reached, no extension. r1 built the load
+contract and recovery gates with a 90/90 plus 56/56 envelope; r2 repaired
+fully prepared publication, document joins, repeat refusal, per-mode retry,
+input pins and observer provenance with suite 618; r3 added live joins, a
+decodable contradictory candidate and a NEW 96/96 plus 56/56 envelope with
+suite 620; r4 proved the preparation-edge fault with descriptor-exact retry
+and corrected the anchor-input ledger with suite 621. Supported: prepared
+live-load publication, same-process initial/repeat continuity, bounded
+refusal/recovery. Full live joins, immediate per-case retries, required
+ordinary routes and actual admission execution pins remain incomplete and
+are parked, not retried under a renamed cycle. Calculated PORT_ONLY only.
+Review:reviews/review-RE-C077-r4.md; verbatim final plan/ALL ten reports/
+closure:reviews/archive/RE-C077/. Previous revisions stay immutable.
+
+**Selected RE-C078r1/G1,N3**,baseline/review1329,zero starts,first1330/by1332:
+explicit calculated clock hold/resume in the EXISTING Kotar terminal with
+enqueue-time Journal dating. A different player capability, not another
+load/checkpoint validator or renamed C077 acceptance campaign. Existing
+GameClock.hold_at/start/update and the strict active-clock checkpoint
+contract bound the route. Ready genuine-cycle receipt
+LAST:reviews/transitions/RE-C077-to-RE-C078.json. Default verifies actual
+bridge/verify-transition, aligns factual1329/ONE NEXT, activates, then ONE
+verified closed-C077 @task reporter/ack BEFORE1330. No user-only
+prerequisite/new approval; UA IDs retained. LOOP/role/driver/STOP/
+mode/single-primary/protection unchanged; only operator clears STOP.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
