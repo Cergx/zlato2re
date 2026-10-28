@@ -1,0 +1,58 @@
+{
+  "acceptance_met": false,
+  "active_reports_changed_only_metadata": true,
+  "active_reports_reset": false,
+  "application_owner": "default",
+  "application_performed": false,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C078/task-plan-r1.md",
+      "sha256": "3a4708c5f0e6d3255449de0916e54e94e0428b027ef5f4dddb90631e80f37484"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C078/iteration-reports-pre-r2.md",
+      "sha256": "c0e0f47ce778914f13852c413b17357ae38f786245a6023e85b933f6afd9dfe5"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C078/revision1-closure.json",
+      "sha256": "4bd4c8a5ec4b21676774d6c6e9ce090e2107212cc0da341a72ce319c5e4774dc"
+    }
+  ],
+  "canonical_start_report_tail_byte_identical": true,
+  "closed_cycle": null,
+  "counted_cycle_starts": 2,
+  "cycle_hard_max": 10,
+  "cycle_id": "RE-C078",
+  "cycle_remains_open": true,
+  "decision": "revise_approach",
+  "disposition_path": "reviews/archive/RE-C078/revision1-closure.json",
+  "disposition_sha256": "4bd4c8a5ec4b21676774d6c6e9ce090e2107212cc0da341a72ce319c5e4774dc",
+  "global_plan_sha256": "ff5e726ea51c413ac10052a01b03c5de70e14db7b61c373556ef667d1700d639",
+  "kind": "in_cycle_plan_revision",
+  "next_cycle": "RE-C078",
+  "next_plan_sha256": "9e1aa8490154579c68311513b456e823c35ddd21c555f0304e32966c82d43bb8",
+  "pre_revision_path": "reviews/transitions/RE-C078-r1-to-r2.pre-revision.json",
+  "pre_revision_sha256": "171bdb78bdb4ab014ebd6c97642cd4bfa45eb26686f52ba84ac0df61fa58c91a",
+  "preserved_iterations": [
+    1330,
+    1331
+  ],
+  "project_complete": false,
+  "reporter_inputs_path": null,
+  "reporter_required": false,
+  "reports_sha256": "ef2b4c7712fb6dd218dfe49c1f3557ef470af8696469cc9b5d52f8cbd1705290",
+  "required_default_alignment": "Keep factual Iteration1331 and BOTH canonical COMPLETED starts/reports1330-1331, none unfinished. ONE Current NEXT C078r2/G1/N3, original baseline1329/review1331, 2/10 consumed, 0/3 interval, first1332/review-by1334. Verify actual specialist bridge plus verify-revision, then revise before begin1332. Run the held route through stdin dispatch with held-vs-resumed time proof; close computation fault edge, guarded refusal, dated-Journal joins, and the pinned supervised envelope. NO activate, REPORTS reset, reporter or RESULTS_RU block.",
+  "review_baseline": 1331,
+  "review_budget": 3,
+  "review_path": "reviews/review-RE-C078-r1.md",
+  "review_sha256": "0a0409d67143080505245b5010a3a34166edeaa89b6a8bcdd56f8159de1a4c85",
+  "review_verification_path": "reviews/archive/RE-C078/review-verification-r1.json",
+  "review_verification_sha256": "db63fd4c45abc3dd43d83d613405765e55da4d9b64b147cf26ceec6b27b9990e",
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C078-r1-to-r2",
+  "user_actions_sha256": "9d9e5de0308412b1a46e71e0e1253e74937323678e13bf1250840c81e09e617f"
+}
