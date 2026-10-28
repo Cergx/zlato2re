@@ -1153,6 +1153,40 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
             self.assertEqual(
                 child.stdout.count('Item reference 1019 count: 1'), 1)
             self.assertFalse(os.path.exists(checkpoint))
+    def test_named_overview_survives_repeat_and_fresh_reader(self):
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-named-repeat-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            earned = _run_terminal(
+                'inspect\n1\n1\n1\ninspect\nrepeat\n1\ninspect\nsave\nquit\n',
+                '--checkpoint-path', checkpoint)
+            self.assertEqual(earned.returncode, 0,
+                             earned.stdout + earned.stderr)
+            self.assertEqual(earned.stderr, '')
+            money_name = ('18 / 812 / 1000 [Деньги (STRONG_INFERENCE; native '
+                          'lookup unproven)]')
+            bracelet_name = ('25 / 1019 / 1 [Браслет Алдана '
+                             '(STRONG_INFERENCE; native lookup unproven)]')
+            # Money-only first, then money plus bracelet after the earn and
+            # again after the retained repeat: names track the live rows.
+            self.assertEqual(earned.stdout.count(money_name), 3)
+            self.assertEqual(earned.stdout.count(bracelet_name), 2)
+            self.assertEqual(
+                earned.stdout.count('Item reference 1019 count: 1'), 2)
+            # A distinct fresh reader renders names from its restored live
+            # rows, not stale labels or a new fixture.
+            reader = _run_terminal(
+                'inspect\nquit\n', '--resume-checkpoint', checkpoint)
+            self.assertEqual(reader.returncode, 0,
+                             reader.stdout + reader.stderr)
+            self.assertEqual(reader.stderr, '')
+            self.assertIn('Restored settled phase: closed_repeat.',
+                          reader.stdout)
+            self.assertEqual(reader.stdout.count(money_name), 1)
+            self.assertEqual(reader.stdout.count(bracelet_name), 1)
+            self.assertEqual(
+                reader.stdout.count('Item reference 1019 count: 1'), 1)
     def test_clock_hold_computation_edge_withholds_then_retries(self):
         import replay.kotar_terminal as terminal
         from game_clock import GameClock
