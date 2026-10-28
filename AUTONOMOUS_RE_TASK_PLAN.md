@@ -1,105 +1,116 @@
-<!-- re-plan {"cycle_id":"RE-C081","revision":4,"status":"active","type":"Read-only carried-weight total from the live earned owner in the existing Kotar terminal","global_milestone":"G3","baseline_iteration":1354,"review_baseline":1360,"N":2,"latest_review":"reviews/review-RE-C081-r3.md"} -->
+<!-- re-plan {"cycle_id":"RE-C082","revision":1,"status":"active","type":"One native-backed owned-item equip/unequip action in the existing RL_5 playable session","global_milestone":"G3","baseline_iteration":1362,"review_baseline":1362,"N":5,"latest_review":"reviews/review-RE-C081-r4.md"} -->
 
-# RE-C081 — Show the live carried-weight total in the existing Kotar terminal
+# RE-C082 — Use one actually owned item, not another inventory preview
 
 ## Coherent outcome and accounting
 
-In the EXISTING foreground-free Kotar terminal, ordinary `inspect` shows
-the live owner's carried total with explicit unsupported maximum beside
-the existing raw rows, names, and Journal. The total reuses
-`inventory.carried_weight(current_owner, items_pak)` over packaged raw
-units times each record's amount and fails closed on an unresolved
-weight; an unknown aggregate stays explicitly unknown, never a silent
-partial total. Inspection stays read-only; no fabricated denominator,
-capacity, encumbrance consequence, effective attributes, equipment,
-arbitrary actor admission, new parser/cache, or checkpoint-format change.
+In the EXISTING RL_5 playable viewer, transfer ONE actually owned eligible
+non-quest item between its carried and equipped containers through ordinary
+player actions, retain it through supported movement/Zemfira dialogue/close,
+and reverse the transfer without loss or duplication. Prefer a weapon; first
+establish an eligible item from the configured session and native contract.
+Presentation may be explicitly PORT_ONLY; item eligibility, ownership,
+container identity and transfer behavior must be independently supported.
+This closes a concrete G3 blocker between inspection and combat preparation,
+not a complete inventory/equipment/combat subsystem.
 
-C081r4/G3/N2, original baseline1354, review baseline1360; six COMPLETED starts/reports1355-1360 preserved, none unfinished; first1361, review-by1362.
-N3 is one dependent-outcome review interval, not three mandatory microtasks; hard
-maximum10 unique starts, including failed/interrupted/research-only work. Review
-early only for achieved outcome or protocol material-route/safety criteria.
+C082r1/G3/N5, baseline/review1362, zero starts/reports; first1363, review by1367.
+N5 budgets one dependent-outcome interval, not five mandatory microtasks.
+Count every failed/interrupted/research-only start; hard cycle maximum10.
+Review early only on achieved outcome, material route/scope invalidation,
+necessary protected-file change, equivalent failures with no useful in-plan
+alternative, or immediate safety stop. Local query/harness repairs stay in-plan.
 
-C080 CLOSED PARTIAL finalr4,1348–1354=7/10,all canonical COMPLETED,acceptance
-false/project false; no extension or renamed acceptance. C080's parked
-publication/semantic gaps stay parked. This is not C039's parked Tk aggregate
-acceptance, C040 capacity/effective-attribute recovery, C079 naming acceptance,
-or completion of C080's missing restart envelope.
+C081 CLOSED COMPLETED finalr4,1355–1362=8/10,all canonical COMPLETED,
+acceptance_met:true/project_complete:false; two starts intentionally unused.
+All previous parked outcomes and their accounting/qualifications remain parked.
+This is NOT a renamed C039 total/C040 attribute-capacity, C012/C013 P382 query,
+C045 item-removal trigger, C049 merchant/trade or C062 movement acceptance.
 
-## Required reuse and producer/implementation dependencies
+## Necessary producers and reuse
 
-Use the existing `_print_owner` seam, `inventory.carried_weight` at47–80,
-`item_catalog.resolve_item_weight`, existing units, the configured PAK
-loader, current owner, output, and checkpoint consumer. Verify the existing
-evidence behind the bounded812/1019 producer before making native claims;
-no new native analysis is performed here.
-
-These are dependent checkpoints, not a prescribed iteration split. Default may
-repair local queries/harnesses and follow in-plan dependencies without review.
+1. Bind the configured RL_5 Hero to its SAME-session current owner and one
+   actually present eligible non-quest item. Establish native carried versus
+   equipped container/slot identity; do not equate a BT_HERO root list, saved
+   preview, sample icon or guessed UI slot with live ownership. Existing
+   `hero_record`, saved owner rows, `inventory`, `item_catalog`, SEF/person
+   bindings and retained native actor samples are starting points, not
+   automatic admission. Native eligibility and item availability are UNKNOWN.
+2. Recover the bounded ordinary equip/unequip caller and its real input
+   producers: selected record, source/destination container, eligibility and
+   failure/transfer result. Use targeted existing analysis and a same-instance
+   native before/action/after/reverse observation where permitted. Reuse the
+   existing native/UI capture and identity gates. `herowear.scr` categories
+   and item names are clues, not proof of an action or equippability.
+3. Implement only that supported transition in existing Python owner/session
+   models and existing RL_5 inventory surface; migrate affected callers,
+   preserve raw rows, and expose ordinary Equip/Unequip actions. No second
+   viewer/terminal, parallel actor/VM, hand-seeded inventory or art-as-item.
+   Integrate as soon as the required bounded contract closes.
+4. Exercise the actual player consumer and existing movement/dialogue together.
+   Fixtures, parser output, getters and detached transfer helpers are intermediate,
+   not a substitute for this outcome. These are dependent checkpoints, not a
+   prescribed split across starts.
 
 ## Observable intended-consumer acceptance
 
-Create ONE explicit gate→ordinary-command→independent-observation map before
-running. Use actual configured source inputs and real stdin/stdout children;
-passive snapshots may observe boundaries, not replace run()/dispatch/loader.
+- Retain one supported native same-owner/item before → ordinary action →
+  after → reverse contract: actor/item/resource identity, container membership,
+  amount and eligibility/result. If existing retained evidence supplies a leg,
+  verify its applicability rather than re-capturing it by rote. Never manufacture
+  a weapon, infer wearability from the quest bracelet's name, splice foreign
+  inventories, or silently replace a missing producer with a fixture.
+- In the actual configured RL_5 player, ordinary inventory selection/action
+  visibly moves that item carried↔equipped according to the recovered contract.
+  Observe source/destination membership and amount independently of the label.
+  Perform an ordinary supported settled walk and current-camera Zemfira
+  entry/close in the SAME live session, then reverse the item action. Total
+  item identity/quantity is conserved; money, unrelated items, party/policy,
+  script/Journal and movement state change only as those ordinary commands
+  already require. No duplicate item or hidden reset/re-admission.
+- Relevant unsupported/unowned/ineligible or active-context requests refuse
+  without mutation. One connection-only transfer-edge fault must preserve the
+  live owner/session; restore the exact callable and retry the same ordinary
+  action successfully. Do not replace the full resolver/owner or reset caches.
+  Exercise an actual required-source refusal/restoration only if a new or
+  changed loader boundary is introduced; do not graft on an unrelated matrix.
+- Retain actual action images, command/event boundaries, before/after owner
+  observations, ordinary continuation, finite consumed product/resource pins
+  and attributable process/cleanup results. Use the existing fitted viewer;
+  verify the controls at the exercised scale and accessibility at its other
+  supported fitted scale, not two redundant full fault matrices. Independent
+  checking must join raw observations to the contract, not trust runner flags.
+  No mandated child count, finalizer architecture, test count or floor increment.
+  Parent runs relevant checks after owner work. Unit passes alone are not play.
 
-- Join the existing producer to the actual current owner during ordinary
-  `inspect`, retaining raw owner rows and existing names/Journal. In actual
-  configured stdin/stdout children, inspect the fresh money-only owner,
-  earn via offered rows, inspect the one-bracelet owner, complete the
-  existing retained repeat, inspect again, explicitly save, then inspect in
-  a distinct supported fresh resume. Join command-local total output to
-  independent live rows/amounts and real packaged units; verify repeat and
-  resume do not accumulate weight. The retained bounded contract predicts
-  0kg for money-only and 0.1kg with the single bracelet; establish those
-  values from the consumed producer inputs, not only matching text. Observe
-  read-only state and checkpoint-byte preservation around each inspection.
-  No restart required; do not reopen C080 or load acceptance.
-- One connection-only aggregate-computation fault at the real consumer edge
-  must withhold the numeric total, preserve live state/good checkpoint and
-  raw rows, restore the exact callable, then retry the identical ordinary
-  inspect in the same child. Separately exercise the real configured
-  required `items.pak` loader refusal on owned project copies, exact
-  same-path restoration and a fresh ordinary route. Do not replace the
-  resolver, reset private caches, or demand that removing a path invalidate
-  an already-retained Pak object.
-- Before execution, map these gates to commands and passive observations.
-  Retain raw streams, PID/exits, command boundaries, observed live
-  rows/state, literal checkpoint artifacts and finite consumed
-  product/observer/configuration/resource pins before first/after last
-  child on the final revision. Independent finalization must recompute the
-  weight/owner/output and refusal-preservation joins from raw records, not
-  trust runner booleans. Parent runs relevant checks after owner work;
-  unit/suite passes alone are not acceptance.
+## Boundaries and review/continuation
 
-Unit/suite passes alone are not consumer acceptance. Parent runs relevant checks
-after owners finish. Optimization UNMEASURED; no speculative speedup/cost claim.
+One session-local action only. No damage/stat bonus/animation, equipment-derived
+capacity, full character creation, arbitrary actor/item admission, merchant,
+loot, travel, native save/world restoration or checkpoint-format expansion.
+Document the new action's session-only persistence limit; do not imply existing
+checkpoints persist unsupported equipment. Preserve existing consumers and their
+explicit captured/admitted/PORT_ONLY limits; no retroactive acceptance upgrades.
+If an essential producer remains unavailable, retain evidence and use the same
+cycle's permitted method alternatives/review gate; do not call a preview done.
+Optimization UNMEASURED; no speculative performance/cost claims.
 
-## Boundaries, transition and continuation
+Resolve paths via automation.host_paths, guard every output inside project_root
+and outside immutable roots. Native mutation only in runtime/disposable/work;
+retained outputs in runs/. Fresh mode/STOP/ownership/foreground and unattended
+input gates apply. If input is prohibited, pursue useful background producers,
+not repeated attendance-only starts. No user-only prerequisite/new approval gate.
+UA-C023-ATTACH remains optional/dormant; UA-OMO-VERSION fulfilled. Only operator
+clears STOP. Selected native driver, specialist routes and LOOP are unchanged.
 
-Calculated CAPTURED/ADMITTED/PORT_ONLY only; no native world/save/Load Game,
-natural actor admission, movement/camera, GUI/desktop, audio, combat/trade/travel
-or general VM expansion. This is a new terminal readout of an existing bounded
-inventory rule. All parked outcomes stay parked; supported existing behavior is
-reused without retroactive acceptance. Use existing Python technology and
-resolved automation.host_paths. Guard every intentional output inside
-project_root/outside immutable roots; source/file interventions ONLY owned
-project copies, no runtime changes.
+Latest review: reviews/review-RE-C081-r4.md. Verbatim final C081 plan/all eight
+reports and closure: reviews/archive/RE-C081/. Ready genuine-cycle receipt LAST:
+reviews/transitions/RE-C081-to-RE-C082.json. Reporter inputs:
+reviews/archive/RE-C081/reporter-inputs.json.
 
-No user-only prerequisite/new approval/free-desktop gate. UA-C023-ATTACH remains
-optional/dormant; UA-OMO-VERSION fulfilled. STOP/pause/mode/single-primary,
-ownership/accounting/protected inputs, selected native driver and specialist
-routes unchanged; only operator clears STOP. LOOP unchanged.
-
-Latest review: `reviews/review-RE-C081-r3.md` (revise_approach, r4/G3/N2,
-review baseline1360, next1361, review-by1362; starts/reports1355-1360
-COMPLETED preserved). Verbatim r3 plan and pre-revision reports under
-`reviews/archive/RE-C081/`; revision closure and review verification there.
-In-cycle revision receipt LAST:
-`reviews/transitions/RE-C081-r3-to-r4.json`.
-
-Default verifies the revision receipt with `verify-revision`, aligns factual
-Iteration1360/ONE NEXT to C081r4/G3/N2 baseline1354/review1360, 6/10 consumed,
-0/2 interval, first1361/by1362, then revises. No REPORTS reset, no activation,
-no closed-cycle reporter. Pending review blocks new RE until applied. Reviewer
-does not edit STATE/status/RESULTS_RU/product/evidence, apply, dispatch, run
-RE/tests/builds or commit.
+Default verifies actual bridge and verify-transition; aligns factual1362/ONE
+NEXT to C082r1/G3/N5 baseline/review1362,0/10 cycle,0/5 interval,first1363/by1367;
+activates, then completes ONE verified closed-C081 @task result with fresh
+parent-clock recorded_utc and acknowledges BEFORE1363. Reviewer does not edit
+STATE/status/RESULTS_RU/product/evidence, activate/dispatch/start RE, run
+tests/builds/game or stage/commit. Pending gates block substantive work.

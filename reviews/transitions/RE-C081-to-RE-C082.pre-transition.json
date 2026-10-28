@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "archives_verified_before_replacement",
+  "transition_id": "RE-C081-to-RE-C082",
+  "closed_cycle": "RE-C081",
+  "next_cycle": "RE-C082",
+  "state_iteration": 1362,
+  "review_path": "reviews/review-RE-C081-r4.md",
+  "review_sha256": "c8781542f287e3ac266586050589be94e1aa11378a63b464079f81a291d3ad37",
+  "source_plan_sha256": "886b131ea5a248d92fd540220fd7d8c79477e40920e3256e7160f1276b4563a2",
+  "source_reports_sha256": "427103106d3b75b2ca34e8f8aeadff6a56cb16e61f2e6ec3ee6f226f24f9219b",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C081/task-plan-r4.md",
+      "sha256": "886b131ea5a248d92fd540220fd7d8c79477e40920e3256e7160f1276b4563a2"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C081/iteration-reports.md",
+      "sha256": "427103106d3b75b2ca34e8f8aeadff6a56cb16e61f2e6ec3ee6f226f24f9219b"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C081/closure.json",
+      "sha256": "e470f362763ec8512a8f2a76c59aa8a77ae0f1be75aedc753cf8d8a5f3bf6bdb"
+    }
+  ],
+  "preserved_iterations": [
+    1355,
+    1356,
+    1357,
+    1358,
+    1359,
+    1360,
+    1361,
+    1362
+  ],
+  "review_input_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "886b131ea5a248d92fd540220fd7d8c79477e40920e3256e7160f1276b4563a2",
+    "AUTONOMOUS_RE_REPORTS.md": "427103106d3b75b2ca34e8f8aeadff6a56cb16e61f2e6ec3ee6f226f24f9219b",
+    "replay\\kotar_terminal.py": "e2c32b3f0eeab004035f4403f04477a5075af7f76bdfc7580f87c5a1e24f0b53",
+    "replay\\inventory.py": "117c766eee01f3b0618fe9ba79565397888616474fc445bd187711563b9e32fb",
+    "replay\\item_catalog.py": "d523e76d076f85dc7437358d17eb58fa435fd38b6a807cd3333340f4533954bd",
+    "replay\\README.md": "3c59b15b94240e9a181d5bf7bd1d7142a9a6dbfdbdbf066291315ff22d720458",
+    "evidence\\product-iteration-1362.json": "77eef68e229c2bcebecd4034805dd8aeeffeb807e05f549f3f083b57fd0e7c2b",
+    "runs\\iteration1362-c081-joined\\attempt4\\acceptance.json": "2dbd2a6d42cdfbf09f999ae8aa248bac21f1778a38241384e4d7c27a612f9208",
+    "runs\\iteration1362-c081-joined\\attempt4\\finalizer.json": "255bc930cb4947c24b72dbe64a80d6d6b703997146e7186df7544c75ddce8d78",
+    "runs\\iteration1362-c081-joined\\attempt4\\supervisor.json": "8db1d7899fb4e0c08cac1f4a358053367dd265d7d96956b13f96e5acc278182a"
+  },
+  "workflow_status_unchanged": true,
+  "prior_revision_archives_unchanged": true
+}

@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "closed_cycle": "RE-C081",
+  "cycle_status": "completed",
+  "acceptance_met": true,
+  "project_complete": false,
+  "iteration_range": [
+    1355,
+    1362
+  ],
+  "counted_iterations": 8,
+  "final_revision": 4,
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "review_path": "reviews/review-RE-C081-r4.md",
+  "plan_path": "reviews/archive/RE-C081/task-plan-r4.md",
+  "reports_path": "reviews/archive/RE-C081/iteration-reports.md",
+  "closure_path": "reviews/archive/RE-C081/closure.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1362.json",
+    "runs/iteration1362-c081-joined/acceptance-map.md",
+    "runs/iteration1362-c081-joined/attempt4/acceptance.json",
+    "runs/iteration1362-c081-joined/attempt4/finalizer.json",
+    "runs/iteration1362-c081-joined/attempt4/supervisor.json"
+  ],
+  "supported_result": "Ordinary Kotar inspect shows current carried weight with raw rows/names/Journal retained: money-only0.0kg, one bracelet0.1kg, no repeat/fresh-resume accumulation. Joined1362 raw-source/live-owner/output and read-only/file-preservation joins, same-child one-shot aggregate-fault retry, real owned-copy items loader refusal/same-path byte restoration/fresh route accepted. Independent finalizer242/242; five ordinary/loader consumer PIDs/exits retained.",
+  "new_gameplay_in_final_iteration": false,
+  "new_gameplay_note": "1355 adds a read-only readout, not an item action;1362 adds no product behavior and no permanent test/floor change. Do not claim equipment/combat or native gameplay was added.",
+  "limits": "Calculated CAPTURED/ADMITTED/PORT_ONLY only. Maximum explicitly unsupported; unknown aggregate fails closed. No native capacity/encumbrance, equipment, effective attributes, UI/world/save parity. Previous partial/blocked verdicts remain unchanged; project incomplete.",
+  "optimization": "UNMEASURED; verification fragmentation/start counts are operational proxies, not measured speed/cost gains.",
+  "successor_plan": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "successor_context_only": "C082r1/G3/N5,baseline/review1362. One supported actual-owned-item equip/unequip action linked to existing RL_5 movement/dialogue; producer/eligibility not yet proven.",
+  "parent_dispatch_requirement": "After verify-transition/activation and actual strategist bridge verification, dispatch ONE existing re-results-reporter @task. Parent supplies fresh UTC recorded_utc immediately before that dispatch. This immutable input does not supply or invent the timestamp. Verify unique complete result and bridge, then acknowledge before1363.",
+  "reporter_ownership": "Edit only RESULTS_RU and reporter-owned temporary artifacts; no tests/builds/game/agents or plans/STATE/evidence edits.",
+  "user_check": "Existing documented replay.kotar_terminal inspect route, not equipment. No user action required.",
+  "archive_hashes": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C081/task-plan-r4.md",
+      "sha256": "886b131ea5a248d92fd540220fd7d8c79477e40920e3256e7160f1276b4563a2"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C081/iteration-reports.md",
+      "sha256": "427103106d3b75b2ca34e8f8aeadff6a56cb16e61f2e6ec3ee6f226f24f9219b"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C081/closure.json",
+      "sha256": "e470f362763ec8512a8f2a76c59aa8a77ae0f1be75aedc753cf8d8a5f3bf6bdb"
+    }
+  ]
+}

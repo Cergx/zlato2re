@@ -677,15 +677,39 @@ parked, not retried under a renamed cycle. Calculated PORT_ONLY only.
 Review:reviews/review-RE-C080-r4.md; verbatim final plan/ALL seven reports/
 closure:reviews/archive/RE-C080/. Previous revisions stay immutable.
 
-**Selected RE-C081r1/G3,N3**,baseline/review1354,zero starts,first1355/by1357:
-read-only carried-weight total from the live earned owner in the EXISTING Kotar
-terminal. A new terminal readout reusing the bounded inventory producer, not a
-renamed restart campaign. Ready genuine-cycle receipt
-LAST:reviews/transitions/RE-C080-to-RE-C081.json. Default verifies actual
-bridge/verify-transition, aligns factual1354/ONE NEXT, activates, then ONE
-verified closed-C080 @task reporter/ack BEFORE1355. No user-only
-prerequisite/new approval; UA IDs retained. LOOP/role/driver/STOP/
-mode/single-primary/protection unchanged; only operator clears STOP.
+**RE-C081 CLOSED COMPLETED finalr4/G3**,acceptance_met:true,1355–1362=8/10.
+All eight canonical COMPLETED starts/reports retained; none unfinished/partial/
+failed/interrupted/research-only; two cycle starts unused. Original baseline1354,
+final review1360/N2, final interval2/2.1355 added the read-only total;1356–1361
+fragmented recovery/joins into individual tests without the joined envelope.
+1362 closes ORIGINAL acceptance in one retained ordinary writer/fresh reader/
+same-child aggregate-fault-retry/real-items-loader-refusal-restoration route.
+Ten inspect boundaries preserve supported state/checkpoint bytes; independent
+raw Tag4 units×live amounts yield0.0/0.1kg without repeat/resume accumulation.
+Finalizer242/242, five distinct consumer PIDs/exits and18 finite matching pins.
+1362 changes documentation, not product source/tests/floors; earlier instrument
+failures and1359–1361 qualifications remain. Calculated PORT_ONLY, maximum
+unsupported; no native capacity/UI parity or earlier parked-acceptance upgrade.
+Review:reviews/review-RE-C081-r4.md; verbatim final plan/ALL eight reports/
+closure:reviews/archive/RE-C081/. Optimization UNMEASURED;project incomplete.
+
+**Selected RE-C082r1/G3,N5**,baseline/review1362,zero starts,first1363/by1367:
+ONE native-backed actually owned non-quest item carried↔equipped action in the
+EXISTING RL_5 playable viewer, retained through existing movement/Zemfira
+dialogue/close and reversed without loss/duplication. Inventory inspection/
+saved-row art is not an executable item action: this blocks combat preparation.
+First establish same-session hero/owner/eligible item/container and ordinary
+native transfer inputs; availability/eligibility are UNKNOWN, not seeded facts.
+Prefer a weapon, not assumed equippability of quest1019. Reuse existing models/
+viewer and native identity/capture gates; no whole equipment/combat subsystem,
+capacity/attribute hunt, checkpoint expansion or renamed parked campaign.
+Bundle producer→supported action→actual player use; no one-test-per-start or
+test-floor quota. Ready genuine-cycle receipt LAST:
+reviews/transitions/RE-C081-to-RE-C082.json. Verify actual bridge/transition,
+align factual1362/ONE NEXT,activate,then ONE verified closed-C081 @task result/
+ack BEFORE1363. No user-only prerequisite/new approval; UA IDs retained.
+LOOP/role/driver/STOP/mode/single-primary/protection unchanged; only operator
+clears STOP. Prior PARTIAL/BLOCKED cycles stay parked.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
