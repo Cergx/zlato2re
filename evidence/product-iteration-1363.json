@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C082",
+  "cycle_revision": 1,
+  "global_milestone": "G3",
+  "iteration": 1363,
+  "outcome": "partial",
+  "intended_outcome": "Join the configured RL_5 selected party to its same-session Server actor and live raw owner/item records; consolidate the already-closed C081 acceptance against final evidence without reopening it.",
+  "new_executable_behavior": false,
+  "production_files_changed": [],
+  "c081_acceptance_crosswalk": "runs/iteration1363-rl5-owner-capture/c081-acceptance-crosswalk.md",
+  "native_observation": {
+    "status": "PROVEN_RUNTIME",
+    "run": "runs/iteration1363-rl5-owner-capture/route-observation.json",
+    "nested_menu_run": "runs/20261028T142746.069236Z-input-db3aeaca/manifest.json",
+    "pid": 21136,
+    "selected_client_party_id": 1,
+    "same_session_server_actor_key": 1,
+    "server_actor_pointer": "0x10452218",
+    "decoded_actor_name": "Hero",
+    "actor_owner_fields": {"plus_0x0c": 1, "plus_0x10": 2},
+    "raw_owner_record_counts": {"key0": "unresolved pointer", "key1": 0, "key2": 124},
+    "raw_item_record_observations": 124,
+    "open_to_no_action_owner_equality": true,
+    "inventory_hud_gate_error": 1.363931623931624,
+    "item_activation_inputs": 0,
+    "save_write": false,
+    "raw_capture": "runs/iteration1363-rl5-owner-capture/loaded-owners.json",
+    "screenshots": [
+      "runs/iteration1363-rl5-owner-capture/screenshots/inventory-open.png",
+      "runs/iteration1363-rl5-owner-capture/screenshots/inventory-no-action-control.png"
+    ]
+  },
+  "interpretation": "Same-session selected Client ID1 is joined to Server actor key1 named Hero. Actor fields +0x0c=1 and +0x10=2 are recorded without assigning container roles. Raw owner key2 contains 124 observed records; key1 is empty and key0 pointer matching is unresolved. This does not prove carried/equipped roles, a candidate's eligibility, selection/action semantics, or a transfer. The inventory panel was opened; no item was activated and no save was written.",
+  "tool_diagnostics": [
+    "The retained observer-template preflight initially rejected an incorrect anchor count before runtime launch; the wrapper was corrected and the successful preflight then ran. This was a local harness defect, not product evidence.",
+    "The descriptive find/judgment service returned OpenRouter 402 for all 29 requests. No zero-hit or absence conclusion was drawn; known retained source/evidence artifacts were inspected directly."
+  ],
+  "cleanup": {
+    "nested_status": "COMPLETED",
+    "hkcu_restored": true,
+    "cleanup_errors": [],
+    "disposable_reset_after": true,
+    "baseline_hashes_match": true,
+    "external_writes": false,
+    "game_artifacts": []
+  },
+  "limits": "C082 acceptance remains open. No item eligibility, carried/equipped identity, transfer contract, or new port behavior was established. C081 remains CLOSED COMPLETED with acceptance met; this iteration does not reopen or revise it. The entire project remains incomplete.",
+  "next": "Preserve C082 r1 acceptance and bundle the next available item/template and ordinary transfer-caller analysis with applicability checks for this same-session owner; integrate only a fully supported transition and verify it through the existing RL_5 player. Do not create starts per assertion, observer variation, or test-floor increase. At the scheduled review by1367, require the strategist to assess evidence completeness, verification proportionality, repeated fragmentation, and the gameplay value of the next direction."
+}

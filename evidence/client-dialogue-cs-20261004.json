@@ -23227,5 +23227,36 @@
     "early_review_due": true,
     "usage_and_time": "unavailable",
     "project_complete": false
+  },
+  "ITERATION1363_OWNER_CAPTURE": {
+    "iteration": 1363,
+    "cycle_id": "RE-C082",
+    "status": "PARTIAL_OWNER_IDENTITY_AND_RAW_MEMBERSHIP_CAPTURED",
+    "evidence": "evidence/product-iteration-1363.json",
+    "c081_crosswalk": "runs/iteration1363-rl5-owner-capture/c081-acceptance-crosswalk.md",
+    "native_capture": {
+      "run": "runs/iteration1363-rl5-owner-capture/route-observation.json",
+      "pid": 21136,
+      "selected_client_id": 1,
+      "server_actor_key": 1,
+      "actor_pointer": "0x10452218",
+      "name": "Hero",
+      "actor_plus_0x0c": 1,
+      "actor_plus_0x10": 2,
+      "raw_owner_counts": {
+        "key0": "unresolved pointer",
+        "key1": 0,
+        "key2": 124
+      },
+      "no_action_equality": true,
+      "item_activation_inputs": 0,
+      "save_write": false
+    },
+    "semantic_limit": "Raw same-session owner/item membership only; carried/equipped roles, eligibility and transfer behavior remain unknown.",
+    "c081": "All original gates are satisfied by the accepted 1362 joined attempt; no open acceptance, no demonstrated product defect, no reopening or new criterion.",
+    "tool_diagnostics": [
+      "Observer-template anchor preflight initially failed before launch and was corrected before the successful capture.",
+      "Descriptive find/judgment calls failed with OpenRouter 402; this was not treated as a negative result."
+    ]
   }
 }

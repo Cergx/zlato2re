@@ -1,0 +1,24 @@
+# C081 original acceptance — final evidence crosswalk
+
+**Disposition:** no open C081 acceptance requirements. Final r4 review closes C081 as `COMPLETED`, `acceptance_met:true`, `project_complete:false`; all eight starts 1355–1362 are retained and reported (8/10, two intentionally unused). This crosswalk consolidates the original gates against the final joined evidence; it does not reopen C081 or add criteria.
+
+| Original gate | Existing final evidence | Classification / status |
+|---|---|---|
+| Current-owner aggregate, raw rows/names/Journal, unknown fail-closed, maximum unsupported | `runs/iteration1362-c081-joined/attempt4/` retains ordinary `inspect` streams and raw rows; `_print_owner` reads current owner; normal output states maximum unsupported; injected aggregate failure withholds a number while retaining raw rows; README documents the contract. | **Satisfied.** No product defect demonstrated; existing behavior was PORT_ONLY. The earlier README omission was a documentation gap, closed in 1362. |
+| Ordinary writer: money-only → earned item → retained repeat without accumulation → explicit save | Writer child PID 10068, exit 0; inspect values 0.0 kg → 0.1 kg → 0.1 kg through repeat, then save. | **Satisfied.** |
+| Distinct fresh reader resumes saved repeat and joins represented owner/Journal/calendar state | Fresh reader PID 17644, exit 0; independent finalizer joins resumed owner, Journal, represented calendar and output, with documented process-local clock rebasing. Read-only supported-state/checkpoint preservation is joined across all ten inspect boundaries (writer 3, reader 1, fault/retry 4, guarded/restored route 2), including literal checkpoint bytes; this is not a whole-world claim. | **Satisfied.** |
+| Independent packaged source-unit × live amount → total/output | Finalizer reads exact `.itm` bytes with an independent raw Tag4 walk: ref 812 = 0 units, ref 1019 = 1 unit; joins live amounts 1000/1 and displayed totals 0.0/0.1 kg. | **Satisfied.** The 1360 shared production resolver was a checker-independence/claim defect, not a product defect; 1362 replaced that evidence path without weakening acceptance. |
+| One real ordinary-child aggregate fault, exact callable restoration, identical same-child retry | Fault/retry child PID 10624, exit 0; one `ConnectionError` withheld the numeric total, raw rows and supported state/checkpoint remained equal, callable restored before raise, identical inspect retried successfully in that child. | **Satisfied.** Earlier 1359 direct-helper/11-key projection and 1361 in-test-process fault/selected-field projection were checker/claim defects, not product defects. |
+| Actual configured `items.pak` refusal, exact-path byte restoration, fresh route | Guarded CLI PID 12052 exited 2 with empty stdout and exact missing path; owned copy restored byte-exact at the same path; fresh ordinary child PID 18980 exited 0 and completed the route. | **Satisfied.** |
+| Joined execution envelope, finite pins, independent finalization | Accepted attempt4 has five distinct consumer PIDs with exits 0/0/0/2/0; runner and finalizer exit 0; independent finalizer 242/242; 18 pre-first/post-last pins match. | **Satisfied.** 242 is a finalizer check count, not 242 product requirements or a mandated test floor. |
+| User-facing behavior documented | `replay/README.md` documents ordinary read-only inspect, unknown handling, and unsupported maximum. | **Satisfied.** |
+
+## Defect and proportionality classification
+
+- **Real C081 product defect:** none demonstrated. C081 accepted an existing read-only PORT_ONLY readout; 1362 changed documentation, not product behavior.
+- **Evidence gaps:** closed by the joined 1362 writer/reader/fault/loader envelope, ten boundaries, raw source/live/output joins, pins, and independent finalizer. No C081 gate remains open.
+- **Checker/instrument errors:** the 1359–1361 independence, process-boundary, and snapshot-projection overclaims above were corrected by 1362. Attempts 1–3 had harness/tool setup or binding errors; they were not product failures and were not erased by the accepted attempt.
+- **Proportionality:** 1355–1361 fragmented verification and increased test floors without measuring acceptance. Final review r4 explicitly says no verdict-count, per-assertion test, extra test-method, or floor-increment requirement. The related C081 gates were bundled and accepted together in 1362. Preserve that accounting and do not manufacture more C081 work.
+- **Next gameplay value:** C081 is honestly closed. The active C082 outcome already targets the concrete inventory/equipment break in the playable spine. Do not substitute terminal-output polish or add C082 acceptance absent a reviewed plan revision.
+
+Sources: `reviews/review-RE-C081-r4.md`; `runs/iteration1362-c081-joined/acceptance-map.md`; `evidence/product-iteration-1362.json`; `runs/iteration1362-c081-joined/attempt4/{acceptance,finalizer,supervisor}.json`.

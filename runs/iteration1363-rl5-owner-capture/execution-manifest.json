@@ -1,0 +1,46 @@
+{
+  "iteration": 1363,
+  "named_contract": "screenshot-gated slot1 RL_5: selected-party Client ID → same-session Server actor → live owner containers; ordinary inventory-panel open only; no item activation or save",
+  "purpose": "load configured slot1 RL_5; join selected party ID1 to its same-session Server actor and raw owner/item records; open inventory HUD only; no item activation or save",
+  "outer_process": {
+    "argv": [
+      "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "C:\\re\\zlato2re\\runs\\iteration1363-rl5-owner-capture\\prepared-observer.py"
+    ],
+    "cwd": "C:\\re\\zlato2re",
+    "shell": false,
+    "timeout_seconds": 540
+  },
+  "harness_arguments": [
+    "C:\\re\\zlato2re\\tools\\_native_menu_input.py",
+    "--steps",
+    "DRAG@770:235,DRAG@210:232,DRAG@618:693",
+    "--wait-seconds",
+    "150",
+    "--settle-seconds",
+    "2.5",
+    "--hover-seconds",
+    "0.8",
+    "--menu-colors",
+    "1800"
+  ],
+  "working_directory": "C:\\re\\zlato2re\\runtime\\disposable\\work",
+  "resolved_paths": {
+    "project_root": "C:\\re\\zlato2re",
+    "run_target": "C:\\re\\zlato2re\\runs\\iteration1363-rl5-owner-capture",
+    "runtime_work": "C:\\re\\zlato2re\\runtime\\disposable\\work",
+    "dxwnd_executable": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.exe",
+    "game_executable": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+    "client_module": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+    "server_module": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Server.dll"
+  },
+  "dxwnd_child_arguments": [
+    "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.exe",
+    "/C:dxwnd.ini",
+    "/R:1"
+  ],
+  "dxwnd_child_cwd": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd",
+  "memory_access": "OpenProcess(PROCESS_QUERY_INFORMATION|PROCESS_VM_READ); ReadProcessMemory only; no debugger or writes",
+  "input_scope": "three screenshot-content-gated slot1 menu drags and one HUD inventory-open drag after foreground HWND/PID/TID/title/class checks; no world target, item activation, or save",
+  "status": "PREPARED_BEFORE_LAUNCH"
+}

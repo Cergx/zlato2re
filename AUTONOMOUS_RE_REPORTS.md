@@ -23,3 +23,13 @@ Immutable final plan/reports/closure and reporter inputs: reviews/archive/RE-C08
 Ready transition: reviews/transitions/RE-C081-to-RE-C082.json.
 Default verifies bridge/transition,aligns sole STATE/NEXT,activates and completes
 one verified closed-C081 @task report/ack before first C082 substantive start.
+
+<!-- re-start {"iteration": 1363, "iteration_id": "Iteration1363", "cycle_id": "RE-C082", "started_utc": "2026-10-28T14:07:33.565873+00:00"} -->
+
+<!-- re-report {"iteration": 1363, "iteration_id": "Iteration1363", "cycle_id": "RE-C082", "outcome": "partial", "body_sha256": "8106dc30009ebe72416c8112be83bfe84a5f2ef0a02d98fff92727cd966f5d43"} -->
+C082 iteration1363 PARTIAL. Consolidated all eight original C081 gates against accepted attempt4: none remain open; no C081 product defect. Earlier 1359–1361 independence/process-boundary/snapshot overclaims were checker defects, and attempts1–3 were harness/tool failures; no acceptance was weakened or new floor added. Crosswalk: `runs/iteration1363-rl5-owner-capture/c081-acceptance-crosswalk.md`.
+
+Screenshot-gated disposable RL_5 capture joined selected Client ID1 to same-session Server actor key1/Hero, PID21136. Actor +0x0c=1/+0x10=2; raw owner key2 contained124 records, key1 was empty, key0 pointer unresolved. No-action owner snapshots matched; inventory HUD gate error1.364. Container roles, eligible item, and transfer semantics remain unknown. No item activation, save write, or product behavior. Nested run completed; HKCU restored, disposable reset/baseline hashes matched, external_writes=false, no cleanup errors.
+
+The observer anchor preflight error was corrected before successful launch; the descriptive find service's 402 failures are not negative evidence. Next: bundle same-owner item/template applicability with ordinary transfer-caller analysis, then implement only a supported action in the existing RL_5 player and verify movement/dialogue/reversal. Keep C082 acceptance unchanged. At scheduled review by1367, strategist must assess evidence completeness, proportionality, repeated fragmentation, and next direction's gameplay value. Usage/time unavailable.
+<!-- /re-report -->

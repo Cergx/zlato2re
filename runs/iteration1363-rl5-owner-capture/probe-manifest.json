@@ -1,0 +1,31 @@
+{
+  "iteration": 1363,
+  "purpose": "Join configured RL_5 slot1 selected party, same-session Server actor, and live raw owner/item records; open only the inventory HUD; perform no item activation or save.",
+  "template": "runs/iteration896-rl5-event-capture/prepared-observer.py",
+  "template_sha256": "7453e3c5e4608a325f2ced0b4b4a566cd826c9bfa8d05b52039c2dfbbab4ccfe",
+  "capture_helper": "runs/iteration937-equipment/capture.py",
+  "capture_helper_sha256": "ff05cb43c0e224e6e9fd53b3174aca72fec84afae8884907937d4b59c5925afe",
+  "patched_observer_sha256": "0c2ebb669c1766f5159ecdd7c868e0467a6f922c9cb2c0b235adeac6ec6366d6",
+  "patches": [
+    "run_path:2",
+    "menu_sequence:no_gameplay_hovers",
+    "iteration_id:1363",
+    "named_contract:owner_capture",
+    "purpose:owner_inventory",
+    "input_scope:foreground_gated_no_item_action",
+    "interpretation_limit:raw_owner_only",
+    "same_session_owner_capture_after_gameplay_gate",
+    "gameplay_hover_hook:fail_closed",
+    "read_only_capture_and_foreground_gate",
+    "foreground_gated_menu_drags"
+  ],
+  "run_target": "C:\\re\\zlato2re\\runs\\iteration1363-rl5-owner-capture",
+  "runtime_work": "C:\\re\\zlato2re\\runtime\\disposable\\work",
+  "protected_roots": [
+    "C:\\re\\zlato2game",
+    "C:\\re\\dxwnd",
+    "C:\\re\\zlato2legacy"
+  ],
+  "instrumentation": "ReadProcessMemory only; no debugger, process write, item activation, or save",
+  "input_contract": "Three screenshot-gated slot1 menu drags plus ordinary HUD inventory-open drag; foreground HWND/PID/TID/title/GX-Class rechecked before every pointer event and immediately before button down."
+}
