@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "cycle_id": "RE-C082",
+  "cycle_revision": 2,
+  "global_milestone": "G3",
+  "iteration": 1368,
+  "outcome": "partial",
+  "substantive_start_counted": true,
+  "c081_reconciliation": {
+    "status": "CLOSED_COMPLETED",
+    "acceptance_met": true,
+    "project_complete": false,
+    "original_gate_count": 8,
+    "remaining_original_gates": [],
+    "accepted_evidence": "iteration1362 attempt4",
+    "gate_crosswalk": "runs/iteration1363-rl5-owner-capture/c081-acceptance-crosswalk.md",
+    "review": "reviews/review-RE-C081-r4.md",
+    "no_reopen_or_new_floor": true,
+    "gate_matrix": [
+      {"gate": "Current-owner aggregate, raw rows/names/Journal, unknown fail-closed, maximum unsupported", "status": "satisfied", "evidence": "runs/iteration1362-c081-joined/attempt4/ ordinary inspect streams, raw rows, owner output, failure control and replay/README.md"},
+      {"gate": "Ordinary writer: money-only -> earned item -> retained repeat without accumulation -> explicit save", "status": "satisfied", "evidence": "Writer child PID10068; 0.0kg -> 0.1kg -> 0.1kg through repeat, then save"},
+      {"gate": "Distinct fresh reader resumes saved repeat and joins represented owner/Journal/calendar state", "status": "satisfied", "evidence": "Fresh reader PID17644, independent finalizer and ten supported-state/checkpoint boundaries"},
+      {"gate": "Independent packaged source-unit x live amount -> total/output", "status": "satisfied", "evidence": "Independent raw Tag4 parse: ref812=0 units, ref1019=1 unit; live amounts1000/1 and totals0.0/0.1kg"},
+      {"gate": "One actual ordinary-child aggregate fault, exact callable restoration, identical same-child retry", "status": "satisfied", "evidence": "Fault/retry child PID10624; retained raw rows/state/checkpoint and successful identical retry"},
+      {"gate": "Actual configured items.pak refusal, exact-path byte restoration, fresh route", "status": "satisfied", "evidence": "Guarded CLI PID12052 exit2/empty stdout; byte-exact same-path restore; fresh child PID18980 exit0"},
+      {"gate": "Joined execution envelope, finite pins, independent finalization", "status": "satisfied", "evidence": "Attempt4 five consumer PIDs with exits0/0/0/2/0, runner/finalizer exit0, finalizer242/242, 18 matching pre/post pins"},
+      {"gate": "User-facing behavior documented", "status": "satisfied", "evidence": "replay/README.md documents inspect, unknown handling and unsupported maximum"}
+    ],
+    "classification": "No demonstrated C081 product defect. Prior evidence gaps and checker/claim errors were corrected by accepted attempt4; no C081 gate remains open. Earlier harness/query errors were not product failures."
+  },
+  "c082_acceptance": {
+    "unchanged": true,
+    "requirements": [
+      "Same-owner eligible non-quest item carried <-> equipped by ordinary action in existing RL_5.",
+      "Retain through supported movement and current-camera Zemfira dialogue/close.",
+      "Reverse action and conserve item identity/quantity.",
+      "Preserve relevant refusals and one connection-only transfer-edge fault/retry."
+    ]
+  },
+  "classification": {
+    "reproduced_product_regressions": [],
+    "planned_product_capability_gap": "Existing RL_5 has no ordinary Equip/Unequip action or supported source path for this candidate. This is an unmet planned C082 capability, not a reproduced regression.",
+    "remaining_evidence_gaps": [
+      "Physical producer of queued event 0x49.",
+      "Downstream mode7/8 request application and exact carried/equipped source/destination direction.",
+      "Formal non-quest classification and actual native eligibility result for the present Hero-owner candidate ref548.",
+      "Configured RL_5 owner/item source path for a supported non-quest item.",
+      "Unchanged C082 actual-consumer action, movement/dialogue/close, reverse/conservation, relevant refusal and connection-only fault/retry acceptance."
+    ],
+    "checker_or_query_failures": [
+      "Attempt1 did not create the screenshots output directory and failed in harness setup after partial read-only capture; corrected attempt2 completed. Not a product failure.",
+      "Ghidra DispatchDump at 0x120b2fb8 refused because no defined function boundary was available; FuncAt observed code at the address but recovered no trusted function boundary or candidate predicate result. Tool/query limitation, not product evidence.",
+      "Retained 256-reference query caps and collapsed-switch decompilation are incomplete tool outputs; no negative conclusion follows."
+    ]
+  },
+  "configured_source_probe": {
+    "classification": "READ_ONLY_EXACT_PACKAGE_MEMBERS",
+    "probe": "runs/iteration1368-c082-action-source/candidate-item-source.json",
+    "configured_fresh_hero_inventory": {
+      "member": "scripts\\inventory\\hero_items.inv",
+      "sha256": "049a33352aa565aea1da593fc8f7d25258ec482a0ccbc144fb2ebe74504d3d8e",
+      "rows": [{"reference": 812, "technical_name": "MON_1_0_1", "numbers": [1, 100, 100, 1000, 1000]}],
+      "candidate548_rows": [],
+      "candidate_matches_existing_source_guards": false
+    },
+    "candidate_resource": {
+      "member": "items\\data\\548.itm",
+      "sha256": "cdb4b4ab504ff23c6206faa005e51eba6cf958a5c3ef651aa336e2137d2e2bf5",
+      "length": 195,
+      "tag": 4,
+      "template_id": 548,
+      "technical_name": "SWR_1_06_2",
+      "quest_or_equip_semantics": "UNKNOWN"
+    },
+    "interpretation": "Exact resource resolution proves the configured source row and item bytes only; it does not prove non-quest status, eligibility or a port admission path."
+  },
+  "same_session_capture": {
+    "classification": "OBSERVED_NO_ITEM_ACTION",
+    "successful_attempt": "runs/iteration1368-c082-action-source/attempt2/route-observation.json",
+    "harness_return_code": 0,
+    "harness_status": "COMPLETED",
+    "run": "runs/20261028T185206.567451Z-input-eb5af80b",
+    "process_id": 11292,
+    "selected_party_id": 1,
+    "server_actor_key": 1,
+    "server_name": "Hero",
+    "actor_owner_plus_0c": 1,
+    "actor_owner_plus_10": 2,
+    "owner2_validated_raw_records": 124,
+    "candidate_row": {
+      "owner": 2,
+      "index": 99,
+      "slot": 99,
+      "kind": 0,
+      "reference": 548,
+      "amount": 1,
+      "flags": 132,
+      "sha256": "361fd406f1c04edcb996cb7c701bc4c59e38bf83e334b12e4e2449cb16a7eaf9"
+    },
+    "no_action_owner_equality": true,
+    "input_scope": "One foreground-identity-gated click opened the inventory HUD; item_activation_inputs=0.",
+    "save_write": false,
+    "cleanup": {
+      "disposable_reset_baseline_hash_match": true,
+      "external_writes": false,
+      "owned_game_or_dxwnd_processes_after_run": 0
+    },
+    "semantic_limit": "Raw current membership only; no item activation, non-quest classification, native gate result or carried/equipped direction."
+  },
+  "rl5_consumer": {
+    "classification": "PROVEN_STATIC_EXISTING_CONSUMER",
+    "paths": ["replay/input_play.py", "replay/inventory.py", "replay/rl5_checkpoint.py"],
+    "status": "Ordinary item use/equip is explicitly unsupported. Existing sources are the money constructor and a constrained item-command grant; candidate548 does not match either guard.",
+    "interpretation": "Unmet planned C082 capability, not a reproduced regression. No unsupported transition was implemented."
+  },
+  "runtime_or_input_experiment": true,
+  "production_files_changed": [],
+  "permanent_tests_changed": [],
+  "c082_acceptance_changed": false,
+  "new_requirement_or_test_floor": false,
+  "review_boundary": {
+    "cycle_id": "RE-C082",
+    "starts_since_last_review": 1,
+    "interval_N": 3,
+    "review_due_after_iteration": 1370,
+    "must_dispatch_re_strategist_before_next_RE_start": false,
+    "required_assessment": [
+      "Evidence completeness against the unchanged C082 acceptance.",
+      "Verification proportionality to this gameplay task.",
+      "Repeated fragmentation into one-assertion, observer-variant, or test-floor starts, including C081 history and C082 iterations1363-1368.",
+      "Gameplay value of the next direction; prioritize connected gameplay blockers and select terminal polish only with a concrete gameplay dependency."
+    ],
+    "accounting_and_acceptance_preservation": "Keep RE-C082 r2, all six counted starts and the original acceptance; do not reset, split assertions into starts, or add criteria without reviewed plan revision."
+  },
+  "iteration_report": "runs/iteration1368-c082-action-source/iteration-report.md",
+  "state_integrity": {
+    "recorded_at_iteration": 1368,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135
+  }
+}

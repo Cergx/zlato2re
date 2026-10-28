@@ -79,3 +79,34 @@ One grouped read-only Client.dll trace linked event0x49 to an owner/item gate an
 
 RL_5 still lacks ordinary Equip/Unequip; this is an unmet planned capability, not a reproduced regression. No product/test/runtime changes. C082 acceptance unchanged. N=5 boundary reached: dispatch `re-strategist` now to assess completeness, proportionality, fragmentation, and gameplay value. No new requirements; no terminal polish absent a concrete gameplay dependency. Usage/time unavailable. Evidence: `evidence/product-iteration-1367.json`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1368, "iteration_id": "Iteration1368", "cycle_id": "RE-C082", "started_utc": "2026-10-28T18:28:44.450111+00:00"} -->
+
+<!-- re-report {"iteration": 1368, "iteration_id": "Iteration1368", "cycle_id": "RE-C082", "outcome": "partial", "body_sha256": "205c63ef6bf6dfecfde4bdb7ba51af1b9e8bbacd220fa32feb988108aaffb634"} -->
+C082 iteration1368 PARTIAL. C081 remains CLOSED COMPLETED, acceptance_met:true, project_complete:false. The single current reconciliation is the existing `runs/iteration1363-rl5-owner-capture/c081-acceptance-crosswalk.md`; all eight original gates are satisfied in iteration1362 attempt4, and none remain open:
+
+1. Current-owner aggregate, raw rows/names/Journal, unknown fail-closed, maximum unsupported — satisfied by ordinary `inspect`, raw-row retention, owner-bound output, injected aggregate failure with raw-row preservation, and documented unsupported maximum.
+2. Ordinary writer: money-only → earned item → retained repeat without accumulation → explicit save — satisfied by writer child PID10068, with amounts 0.0kg → 0.1kg → 0.1kg through repeat, then save.
+3. Distinct fresh reader resumes the saved repeat and joins represented owner/Journal/calendar state — satisfied by fresh reader PID17644 and independent finalizer; ten inspect boundaries preserve supported state/checkpoint bytes.
+4. Independent packaged source-unit × live amount → total/output — satisfied by independent raw Tag4 parsing: ref812=0 units, ref1019=1 unit; live amounts 1000/1 and totals 0.0/0.1kg.
+5. One real ordinary-child aggregate fault, exact callable restoration, identical same-child retry — satisfied by fault/retry child PID10624; raw rows and supported state/checkpoint remain equal and the same inspect succeeds after restoration.
+6. Actual configured `items.pak` refusal, exact-path byte restoration, fresh route — satisfied by guarded CLI PID12052 (exit2, empty stdout), byte-exact same-path restore, fresh child PID18980 (exit0).
+7. Joined execution envelope, finite pins, independent finalization — satisfied by accepted attempt4: five consumer PIDs with exits 0/0/0/2/0, runner/finalizer exit0, finalizer 242/242, and 18 matching pre/post pins. 242 is not a product requirement or test-floor mandate.
+8. User-facing behavior documented — satisfied by `replay/README.md`.
+
+The crosswalk classifies no demonstrated C081 product defect. Its prior remaining evidence gaps and checker/claim errors were closed in the accepted joined attempt; earlier harness/query failures were not product failures. No C081 gate is reopened, and no new criterion or floor is added.
+
+C082 remains the current gameplay direction with its original acceptance unchanged: same-owner eligible non-quest item carried↔equipped by an ordinary action in existing RL_5; retain it through supported movement and current-camera Zemfira dialogue/close; reverse the action and conserve item identity/quantity; retain relevant refusals and one connection-only transfer-edge fault/retry. No terminal-output polish was selected; there is no concrete gameplay dependency for it.
+
+This iteration grouped the source/owner rebind and bounded source check. The exact packaged `scripts\\inventory\\hero_items.inv` source contains only ref812 (`MON_1_0_1`) with `[1,100,100,1000,1000]`; it has no ref548 row and does not match the current fresh-fill or item-command guards. Exact `items\\data\\548.itm` is 195 bytes, Tag4/template548, technical name `SWR_1_06_2`; its quest/equipment semantics remain UNKNOWN. The parsed header/tail does not establish non-quest status or eligibility.
+
+A corrected screenshot-gated disposable slot1 run completed with harness return0. In the same PID11292 session, selected party ID1 joined Server actor key1 named Hero; actor+0x0c=1 and actor+0x10=2. Owner2 contained 124 validated raw records. Candidate owner2/index99/kind0/ref548/amount1/flags132 was present; this remains a raw membership observation, not proof of non-quest classification, carried/equipped direction, or passing eligibility. A foreground-identity-gated click opened the inventory HUD only. No item activation or save write occurred. The no-action owner equality check passed. Disposable reset matched baseline hashes; the process tree was clean after capture and the harness reported no external writes.
+
+Classification:
+- Reproduced product regression: none.
+- Planned product capability gap: existing RL_5 has no ordinary Equip/Unequip action or supported source path for this item. `replay/input_play.py` labels item use/equip unsupported; `replay/inventory.py` supports the existing money constructor and constrained item-command grant only. This is an unmet C082 capability, not a reproduced regression.
+- Evidence gaps: physical event0x49 producer; downstream mode7/8 request application and source/destination direction; formal candidate non-quest status and actual native gate result; a configured RL_5 owner/item source; and the unchanged C082 intended-consumer acceptance.
+- Checker/tool errors: attempt1 omitted the required `screenshots/` directory and failed in harness setup after partial read-only capture; corrected attempt2 completed. `DispatchDump` could not decompile `FUN_120b2fb8` because Ghidra had no defined function boundary; `FuncAt` showed code at the address but did not recover a trusted function boundary or predicate result. Neither failure is product evidence. Prior 256-reference truncation and collapsed-switch output remain non-negative evidence only.
+
+No production source, permanent tests, acceptance, or test floor changed. This iteration is one counted start in RE-C082 r2: six starts total, first of N=3 since the review, next start1369, review due no later than1370. The next work stays on the existing gameplay blocker; use one targeted producer/source/consumer stage, reuse valid captures, avoid equivalent no-action captures and broad capped scans, and implement only after the bounded contract is supported. At the scheduled review, the fresh verified re-strategist must assess evidence completeness, verification proportionality, repeated fragmentation, and gameplay value of the next direction; preserve C082 accounting and acceptance and apply the executable review decision before continuing. See `evidence/product-iteration-1368.json`.
+<!-- /re-report -->

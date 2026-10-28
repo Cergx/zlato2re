@@ -23578,5 +23578,84 @@
     "recorded_at_iteration": 1367,
     "lesson_count": 135,
     "lesson_max": 136
+  },
+  "ITERATION1368_C082_ACTION_SOURCE_REBIND": {
+    "schema_version": 1,
+    "cycle_id": "RE-C082",
+    "cycle_revision": 2,
+    "milestone": "G3",
+    "iteration": 1368,
+    "outcome": "partial",
+    "started_substantive": true,
+    "production_files_changed": [],
+    "permanent_tests_changed": [],
+    "c081_reconciliation": {
+      "status": "CLOSED_COMPLETED",
+      "acceptance_met": true,
+      "project_complete": false,
+      "original_gate_count": 8,
+      "remaining_original_gates": [],
+      "accepted_evidence": "iteration1362 attempt4",
+      "gate_crosswalk": "runs/iteration1363-rl5-owner-capture/c081-acceptance-crosswalk.md",
+      "no_reopen_or_new_floor": true
+    },
+    "current_owner_capture": {
+      "run": "runs/iteration1368-c082-action-source/attempt2/route-observation.json",
+      "process_id": 11292,
+      "selected_party_id": 1,
+      "actor": "Server key1 Hero",
+      "actor_owner_plus_0c": 1,
+      "actor_owner_plus_10": 2,
+      "owner2_validated_rows": 124,
+      "candidate": {
+        "index": 99,
+        "kind": 0,
+        "reference": 548,
+        "amount": 1,
+        "flags": 132
+      },
+      "no_action_owner_equality": true,
+      "item_activation_inputs": 0,
+      "save_write": false
+    },
+    "source_probe": {
+      "run": "runs/iteration1368-c082-action-source/candidate-item-source.json",
+      "hero_items_inventory": "scripts\\inventory\\hero_items.inv contains only reference812; candidate548 absent",
+      "candidate_item": "items\\data\\548.itm Tag4/template548, SWR_1_06_2; non-quest/equipment semantics UNKNOWN",
+      "supported_rl5_source": false
+    },
+    "classification": {
+      "reproduced_product_regressions": [],
+      "planned_product_capability_gap": "RL_5 has no ordinary Equip/Unequip or supported candidate-item source; unmet C082 capability, not a reproduced regression.",
+      "evidence_gaps": [
+        "event0x49 physical producer",
+        "mode7/8 downstream application and direction",
+        "candidate non-quest and eligibility result",
+        "supported RL_5 item source",
+        "unchanged C082 actual-consumer acceptance"
+      ],
+      "checker_or_tool_errors": [
+        "Attempt1 omitted screenshots output directory; corrected attempt2 completed.",
+        "Ghidra DispatchDump lacked a defined function boundary at 0x120b2fb8; no negative/product conclusion."
+      ]
+    },
+    "c082_acceptance_changed": false,
+    "new_requirement_or_test_floor": false,
+    "review_checkpoint": {
+      "starts_since_last_review": 1,
+      "interval_N": 3,
+      "review_due_after_iteration": 1370,
+      "required_assessment": [
+        "evidence completeness",
+        "verification proportionality",
+        "repeated fragmentation",
+        "gameplay value of next direction"
+      ],
+      "preserve_cycle_and_acceptance": true
+    },
+    "iteration_report": "runs/iteration1368-c082-action-source/iteration-report.md",
+    "recorded_at_iteration": 1368,
+    "lesson_count": 135,
+    "lesson_max": 136
   }
 }
