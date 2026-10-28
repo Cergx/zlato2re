@@ -1438,6 +1438,60 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
                 reader.stdout.count('key 482 | 11.05.1124'), 2)
             self.assertEqual(
                 reader.stdout.count('Item reference 1019 count: 1'), 1)
+    def test_earn_save_restart_and_reearn_fresh(self):
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-restart-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            child = _run_terminal(
+                '1\n1\n1\ninspect\nsave\nrestart\ninspect\n'
+                '1\n1\n1\ninspect\nsave\nquit\n',
+                '--checkpoint-path', checkpoint)
+            self.assertEqual(child.returncode, 0,
+                             child.stdout + child.stderr)
+            self.assertEqual(child.stderr, '')
+            self.assertEqual(
+                child.stdout.count('Restarted fresh calculated scenario '
+                                   '(PORT_ONLY); the configured checkpoint '
+                                   'path is unchanged and unwritten.'), 1)
+            # Exactly one bracelet per earn leg: no old-session accumulation.
+            self.assertEqual(
+                child.stdout.count('25 / 1019 / 1 [Браслет Алдана'), 2)
+            self.assertEqual(
+                child.stdout.count('Item reference 1019 count: 1'), 2)
+            self.assertEqual(child.stdout.count('Saved '), 2)
+            document = _checkpoint_session(checkpoint)
+            self.assertEqual(document['admission_phase'], 'closed_initial')
+            self.assertEqual(
+                {row['item_reference']: row['amount']
+                 for row in document['owner']['current_owner']['items']
+                 if row['item_reference'] == 1019},
+                {1019: 1})
+
+    def test_restart_refuses_on_active_page_without_mutation(self):
+        import replay.kotar_terminal as terminal
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-restart-refusal-',
+                dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            output = io.StringIO()
+            session = terminal.KotarTerminalSession(checkpoint_path=checkpoint)
+            session._choose(1, output)
+            before = (session.phase,
+                      session.current_person_owner.person_name,
+                      session.current_person_owner.current_owner
+                      .count_reference(1019))
+            self.assertFalse(session._restart(output))
+            after = (session.phase,
+                     session.current_person_owner.person_name,
+                     session.current_person_owner.current_owner
+                     .count_reference(1019))
+            self.assertEqual(before, after)
+            self.assertIn('restart requires a settled closed boundary',
+                          output.getvalue())
+            self.assertFalse(os.path.exists(checkpoint))
     def test_named_overview_survives_repeat_and_fresh_reader(self):
         runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
         with tempfile.TemporaryDirectory(

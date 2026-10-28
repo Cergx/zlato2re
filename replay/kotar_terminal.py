@@ -95,6 +95,60 @@ class KotarTerminalSession:
         self.script_state = calculated['script_state']
         self.current_person_owner = calculated['current_person_owner']
 
+    def _fresh_candidate(self):
+        # Prepare the complete fresh replacement from real configured inputs
+        # BEFORE publishing it; nothing live is touched before the caller
+        # publishes. Mirrors _start_fresh without mutating the live object.
+        owner = bind_fresh_hero_current_owner(
+            initialize_fresh_hero_inventory(
+                self.scripts, self.sdb, self.items, world_level=0, rng_seed=1))
+        clock = GameClock.fresh(tick_ms=_tick_ms())
+        quests = QuestRegistrations()
+        diary = DiaryRegistrations()
+        script_state = _kotar_initial_world_inputs(self.scripts)
+        calculated = _initial_kotar_page(
+            self.levels, self.sdb, _LEVEL, self.nodes, script_state,
+            audio_player=None, current_person_owner=owner,
+            items_pak=self.items)
+        page, delivery = self._prepare_page(
+            calculated, DialogueDelivery(0, True))
+        return {
+            'owner': calculated['current_person_owner'],
+            'clock': clock,
+            'quests': quests,
+            'diary': diary,
+            'script_state': calculated['script_state'],
+            'page': page,
+            'delivery': delivery,
+        }
+
+    def _restart(self, stream):
+        if self.page is not None or self.phase not in (
+                'closed_initial', 'closed_repeat'):
+            print('Refused: restart requires a settled closed boundary; '
+                  'state unchanged.', file=stream)
+            return False
+        try:
+            fresh = self._fresh_candidate()
+        except (OSError, ValueError, KeyError) as error:
+            print('Refused: fresh scenario failed (%s); state unchanged.'
+                  % error, file=stream)
+            return False
+        self.current_person_owner = fresh['owner']
+        self.clock = fresh['clock']
+        self.quests = fresh['quests']
+        self.diary = fresh['diary']
+        self.script_state = fresh['script_state']
+        self.page = fresh['page']
+        self.delivery = fresh['delivery']
+        self.admission = 'initial'
+        self.phase = 'initial'
+        self.resumed = False
+        print('Restarted fresh calculated scenario (PORT_ONLY); the '
+              'configured checkpoint path is unchanged and unwritten.',
+              file=stream)
+        self._print_page(stream)
+        return True
     def _checkpoint_candidate(self, path):
         # All fallible work (read, strict decode, resource identity) finishes
         # here; nothing live is touched before the caller publishes.
@@ -251,8 +305,8 @@ class KotarTerminalSession:
 
     def _print_help(self, stream):
         print('Commands: a selectable row number, inspect [owned-reference], '
-              'journal, save, load, clock, clock hold, clock resume, help, '
-              'quit.', file=stream)
+              'journal, save, load, restart, clock, clock hold, clock resume, '
+              'help, quit.', file=stream)
         print('After the initial close, repeat starts the one supported retained repeat.',
               file=stream)
         print('Use save explicitly after a supported close; quit/EOF never autosave.',
@@ -260,6 +314,9 @@ class KotarTerminalSession:
         print('Use load explicitly at a closed boundary to replace the live '
               'session with the configured checkpoint path; failures keep '
               'the old session unchanged.', file=stream)
+        print('Use restart explicitly at a settled closed boundary to start '
+              'a fresh calculated scenario in the same process; the earned '
+              'checkpoint path is never overwritten by restart.', file=stream)
         print('Checkpoint path: %s' % self.checkpoint_path, file=stream)
         print('All dialogue and state are PORT_ONLY/calculated; audio is disabled.',
               file=stream)
@@ -612,6 +669,8 @@ class KotarTerminalSession:
                     self._start_repeat(stdout)
                 except (OSError, ValueError, KeyError) as error:
                     print('Refused: %s; state unchanged.' % error, file=stdout)
+            elif command.casefold() == 'restart':
+                self._restart(stdout)
             else:
                 try:
                     row = int(command, 10)
