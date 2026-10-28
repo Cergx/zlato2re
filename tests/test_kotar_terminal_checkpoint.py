@@ -2054,6 +2054,59 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
                 reader.stdout.count('Item reference 1019 count: 1'), 3)
             with open(checkpoint, 'rb') as stream:
                 self.assertEqual(stream.read(), saved_bytes)
+    def test_faulted_inspect_preserves_full_live_state_immediately(self):
+        import replay.kotar_terminal as terminal
+        import inventory
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-immediate-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            output = io.StringIO()
+            session = terminal.KotarTerminalSession(checkpoint_path=checkpoint)
+            for row in (1, 1, 1):
+                session._choose(row, output)
+
+            def snapshot_live():
+                owner = session.current_person_owner
+                current = owner.current_owner
+                return {
+                    'phase': session.phase,
+                    'owner': owner.person_name,
+                    'money': current.money,
+                    'items': sorted(
+                        (item.kind, item.item_reference, item.amount)
+                        for item in current.items),
+                    'script': dict(session.script_state),
+                    'quests': [root.key for root in session.quests.roots],
+                    'diary': [(root.key, list(root.children))
+                              for root in session.diary.roots],
+                    'clock': list(session.clock.snapshot()),
+                    'delivery': [session.delivery.generation,
+                                 session.delivery.active],
+                    'admission': session.admission,
+                    'page_open': session.page is not None,
+                }
+
+            original_weight = inventory.carried_weight
+
+            def fail_once(current_owner, items_pak):
+                inventory.carried_weight = original_weight
+                raise ConnectionError(
+                    'test-only one-shot aggregate disconnect')
+
+            inventory.carried_weight = fail_once
+            before = snapshot_live()
+            session._print_owner(output)
+            # Immediate full-state equality around the faulted inspect:
+            # no field moves while the total is withheld.
+            self.assertEqual(snapshot_live(), before)
+            inventory.carried_weight = original_weight
+            self.assertEqual(
+                output.getvalue().count('Carried weight: unknown '
+                                        '(weight source unavailable).'), 1)
+            self.assertEqual(
+                output.getvalue().count('25 / 1019 / 1 [Браслет Алдана'), 1)
     def test_named_overview_survives_repeat_and_fresh_reader(self):
         runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
         with tempfile.TemporaryDirectory(
