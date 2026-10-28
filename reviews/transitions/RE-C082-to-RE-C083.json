@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C082-to-RE-C083",
+  "closed_cycle": "RE-C082",
+  "next_cycle": "RE-C083",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C082-r3.md",
+  "review_sha256": "b6fa2d190bb37d63b22e8de034fe8163230b2aaa06db96d6eb8115e5815aeac9",
+  "next_plan_sha256": "38346d44e50205e4ee72eef86189037d794d952f3b7da5c036b9076a3fdfa71f",
+  "global_plan_sha256": "4cd07c7ae199ea07bee4970acd1d8d56ac6b11a93fe57af024557b8974644c58",
+  "user_actions_sha256": "73c56665e5f1197f56307b9a7eaca682de470ed9a2bae07de63673eb192d5c56",
+  "reports_sha256": "bd437901d5bd1f9fff8737fb56736c6e952811e61ea4e4be4918b1b42ef0f7ca",
+  "closure_path": "reviews/archive/RE-C082/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C082/task-plan-r3.md",
+      "sha256": "ab2214bd513d98ce96be64b80c37a4a1585cb14b3f2f68afc6d26dcad4dcb075"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C082/iteration-reports.md",
+      "sha256": "ee9778827b14f2442912a77c40b97b90253309f9cfa034ed69665462de2a0ec6"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C082/closure.json",
+      "sha256": "ebcda2129afb05fcfd773ac6c0973eb4b9a99c2bf852be4ac9cebeecc0003aea"
+    }
+  ],
+  "preserved_iterations": [
+    1363,
+    1364,
+    1365,
+    1366,
+    1367,
+    1368,
+    1369,
+    1370,
+    1371,
+    1372
+  ],
+  "counted_starts": 10,
+  "partial_iteration_ids": [
+    1363,
+    1364,
+    1365,
+    1366,
+    1367,
+    1368,
+    1369,
+    1370,
+    1371,
+    1372
+  ],
+  "unfinished_iterations": [],
+  "recovery_path": "reviews/transitions/RE-C082-to-RE-C083.pre-transition.json",
+  "pre_reset_verification_path": "reviews/archive/RE-C082/pre-reset-verification.json",
+  "pre_reset_verification_sha256": "4ad5f6c65f9f27ed76004edd2c3b2cf18e028e5ef1989e32f1377e6e3268b73b",
+  "reporter_input_path": "reviews/archive/RE-C082/reporter-inputs.json",
+  "reporter_input_sha256": "6b5a7ea74b80ab0dcfede5de825e6d29a4c0bb31d102c9ff1507c6a40955622d",
+  "parent_actions": [
+    "Verify actual specialist bridge role/definition/identity/success/usage/nonempty result; persist authentic agent_id under default status ownership.",
+    "Run python -B tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C082-to-RE-C083.json.",
+    "Keep factual Iteration1372 and lessons high-water136/count135. Mark C082 CLOSED PARTIAL10/10, unchanged acceptance unmet; all starts/reports preserved. Keep C081 CLOSED COMPLETED/zero gates/reporting acknowledged and project_complete:false.",
+    "Replace sole Current NEXT with C083r1/G3/N4 baseline/review1372,0/10 cycle,0/4 interval,first1373/reviewby1376: distinct supported player attack -> nonlethal LIFE -> ordinary movement/current-camera Zemfira continuation; legal actor/target/configuration feasibility UNKNOWN; no parked-producer reopening.",
+    "Activate the verified genuine-cycle transition under default status ownership. No in-cycle revise.",
+    "After activation dispatch ONE existing re-results-reporter @task for C082 using immutable reporter inputs and fresh parent-clock recorded_utc. Verify bridge and unique complete result; acknowledge reported --cycle RE-C082 before1373.",
+    "Re-read live STATE/NEXT,plan,status,STOP,mode and single-primary ownership/input gates before substantive C083 work. No second driver or primary."
+  ],
+  "reviewer_did_not_activate_dispatch_start_test_build_commit": true,
+  "user_only_blocker": null
+}

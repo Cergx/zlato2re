@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C082",
+  "final_revision": 3,
+  "cycle_starts": [
+    1363,
+    1364,
+    1365,
+    1366,
+    1367,
+    1368,
+    1369,
+    1370,
+    1371,
+    1372
+  ],
+  "canonical_report_bodies_verified": true,
+  "all_outcomes": "partial",
+  "unfinished_iterations": [],
+  "c081_existing_crosswalk": "runs/iteration1363-rl5-owner-capture/c081-acceptance-crosswalk.md",
+  "c081_open_gates": 0,
+  "c081_retained_verdicts": 242,
+  "c081_raw_stream_hashes_verified": 15,
+  "c081_children": [
+    {
+      "role": "writer",
+      "pid": 10068,
+      "returncode": 0
+    },
+    {
+      "role": "reader",
+      "pid": 17644,
+      "returncode": 0
+    },
+    {
+      "role": "fault",
+      "pid": 10624,
+      "returncode": 0
+    },
+    {
+      "role": "guarded-missing",
+      "pid": 12052,
+      "returncode": 2
+    },
+    {
+      "role": "guarded-restored",
+      "pid": 18980,
+      "returncode": 0
+    }
+  ],
+  "c081_not_rerun": true,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C082/task-plan-r3.md",
+      "sha256": "ab2214bd513d98ce96be64b80c37a4a1585cb14b3f2f68afc6d26dcad4dcb075"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C082/iteration-reports.md",
+      "sha256": "ee9778827b14f2442912a77c40b97b90253309f9cfa034ed69665462de2a0ec6"
+    }
+  ],
+  "protected_owner_file_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "9c3c22ec652f277002d70225d3b4bab69c4230b89929484c425d1aed307eca9b",
+    "reviews/workflow-status.json": "dc43668a29ab247ccd0f27389f61bf67ff61ba7e37cf6e28693633380cc16d23",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "fc3fa6ea86fa04a26930a9be852f32864f197866411907571287aba5e1c78e65",
+    "evidence/product-iteration-1371.json": "d6856caf8c062184b7cf7b924b19af5b006da0674b51130147e999b160a6d69c",
+    "evidence/product-iteration-1372.json": "14c10305b95bb9f6da238d8a49f3e16455ad92d2fd0e1879300f8ffa075d722f"
+  },
+  "reviewer_runtime_tests_builds_agents_commits": false,
+  "verification_note": "Administrative retained-artifact inspection only. Initial report-body check used CRLF rather than finish() universal-newline text; normalized recheck passed before any archive write. No source reports changed."
+}

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "transition_id": "RE-C082-to-RE-C083",
+  "closed_cycle": "RE-C082",
+  "next_cycle": "RE-C083",
+  "status": "verified_before_reports_reset",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C082/task-plan-r3.md",
+      "sha256": "ab2214bd513d98ce96be64b80c37a4a1585cb14b3f2f68afc6d26dcad4dcb075"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C082/iteration-reports.md",
+      "sha256": "ee9778827b14f2442912a77c40b97b90253309f9cfa034ed69665462de2a0ec6"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C082/closure.json",
+      "sha256": "ebcda2129afb05fcfd773ac6c0973eb4b9a99c2bf852be4ac9cebeecc0003aea"
+    }
+  ],
+  "archive_bytes_equal_originals": true,
+  "all_ten_canonical_bodies_verified": true,
+  "next_plan_metadata": {
+    "cycle_id": "RE-C083",
+    "revision": 1,
+    "status": "active",
+    "type": "One native-backed player attack and LIFE consequence in the existing RL_5 playable session",
+    "global_milestone": "G3",
+    "baseline_iteration": 1372,
+    "review_baseline": 1372,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C082-r3.md"
+  },
+  "next_plan_sha256": "38346d44e50205e4ee72eef86189037d794d952f3b7da5c036b9076a3fdfa71f",
+  "review_path": "reviews/review-RE-C082-r3.md",
+  "review_sha256": "b6fa2d190bb37d63b22e8de034fe8163230b2aaa06db96d6eb8115e5815aeac9",
+  "active_reports_still_original_sha256": "ee9778827b14f2442912a77c40b97b90253309f9cfa034ed69665462de2a0ec6",
+  "owner_surfaces_untouched": {
+    "AUTONOMOUS_RE_STATE.md": "9c3c22ec652f277002d70225d3b4bab69c4230b89929484c425d1aed307eca9b",
+    "reviews/workflow-status.json": "dc43668a29ab247ccd0f27389f61bf67ff61ba7e37cf6e28693633380cc16d23",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "fc3fa6ea86fa04a26930a9be852f32864f197866411907571287aba5e1c78e65",
+    "evidence/product-iteration-1371.json": "d6856caf8c062184b7cf7b924b19af5b006da0674b51130147e999b160a6d69c",
+    "evidence/product-iteration-1372.json": "14c10305b95bb9f6da238d8a49f3e16455ad92d2fd0e1879300f8ffa075d722f"
+  },
+  "prior_revision_hashes": {
+    "reviews/archive/RE-C082/task-plan-r1.md": "583aa6fd7a38b51fe91fd8b675e635f8a31c63ea8a38f4535c1e1916d6cd1972",
+    "reviews/archive/RE-C082/task-plan-r2.md": "e4a80c1cdb22aff1c966d798d2e2c34e4dd5479373788102010c0b0de2d32131",
+    "reviews/archive/RE-C082/iteration-reports-pre-r2.md": "7a01fcf43b99682eac468051a6ab541ab025b5e2948284ab3d3ccf19e2ece083",
+    "reviews/archive/RE-C082/iteration-reports-pre-r3.md": "e9211c4e1278d80b11fbcb9a49193b13b50864985675489fba8a3725dec9b635",
+    "reviews/archive/RE-C082/revision1-closure.json": "0b21148d818199219215baa31b3ad6a9a8e6cc6e690a6f20fbfe3d00cdf95edd",
+    "reviews/archive/RE-C082/revision2-closure.json": "569d7381e68b17395168bdbcb4568c6c4030f08ab8263ca9703986287e2f43e3"
+  },
+  "recorded_utc": "2026-10-28T21:14:26.025045+00:00"
+}

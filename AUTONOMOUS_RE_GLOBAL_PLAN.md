@@ -693,33 +693,39 @@ unsupported; no native capacity/UI parity or earlier parked-acceptance upgrade.
 Review:reviews/review-RE-C081-r4.md; verbatim final plan/ALL eight reports/
 closure:reviews/archive/RE-C081/. Optimization UNMEASURED;project incomplete.
 
-**Selected RE-C082r3/G3,N2**,original baseline1362/review1370; cycle8/10:
-ALL eight starts1363–1370 PARTIAL retained, none unfinished; new interval0/2,
-first1371/review by1372 at hard max10/10. Same original outcome/acceptance:
-ONE native-backed actually owned eligible non-quest item carried↔equipped in the
-EXISTING RL_5 player, retained through movement/current-camera Zemfira dialogue/
-close, reversed without loss/duplication, refusals and one transfer-edge retry.
-1368–1370 added current-owner membership, bounded script/inventory-source scans,
-generic eligibility and request-layout leads, not candidate gate/action/source
-or playable progress. No product regression demonstrated; action/source absent.
-Final method interval joins actual configured loaded-owner source/admission,
-candidate-specific eligibility and discriminating ordinary reversible native
-action to supported implementation and the existing consumer route. Trace exact
-request application or bounded native behavior; do not repeat source-name scans,
-generic predicates, builder callers or no-action captures. No raw-dump admission,
-foreign/seeded item, full saved-world restoration or subsystem recovery required.
-Group dependent checks into one end-to-end stage; no per-assertion/observer/floor
-start, detached fixture, terminal polish or acceptance downgrade. At ten starts
-close honestly/select next useful outcome, never rename/extend the same hunt.
-Review:reviews/review-RE-C082-r2.md. Verbatim r2/pre-r3 reports/revision closure:
-reviews/archive/RE-C082/;cycle_closed:false. Ready revision receipt LAST:
-reviews/transitions/RE-C082-r2-to-r3.json. Default verifies bridge/verify-revision,
-aligns sole NEXT and runs revise; NO activate/reset/reporter. C081 remains CLOSED
-COMPLETED,all eight original gates satisfied,reporting acknowledged. Optimization
-UNMEASURED;project incomplete. No user-only prerequisite/new approval; UA IDs
-retained. LOOP/role/driver/STOP/mode/single-primary/protection unchanged;
-only operator clears STOP.
-Prior PARTIAL/BLOCKED cycles stay parked.
+**RE-C082 CLOSED PARTIAL finalr3/G3**,acceptance_met:false,1363–1372=10/10.
+All ten canonical PARTIAL starts/reports retained; none unfinished/failed/
+interrupted/research-only. Original baseline1362,final review1370/N2,
+final interval1371–1372=2/2; intervals5+3+2. No product behavior added.
+1371 binds configured slot1 saved-root124-row membership to retained same-session
+Hero/owner2/candidate548;1372 groups event0x49 dispatcher/helper/request structure.
+Neither proves non-quest status,candidate gate result,physical input,UI-list/
+container direction,applied transfer or supported RL_5 action/source. All four
+original equipment consumer gates remain unmet; no regression reproduced.
+No r4,start11 or renamed equipment-source/event49/eligibility campaign.
+Review:reviews/review-RE-C082-r3.md;verbatim final plan/ALL ten reports/closure:
+reviews/archive/RE-C082/. Earlier revision closures remain cycle_closed:false.
+Ready genuine-cycle receipt LAST:reviews/transitions/RE-C082-to-RE-C083.json.
+Closed-C082 reporter inputs:reviews/archive/RE-C082/reporter-inputs.json.
+
+**Selected RE-C083r1/G3,N4**,baseline/review1372,zero starts,first1373/by1376:
+ONE native-backed player attack with a nonlethal LIFE consequence in the EXISTING
+RL_5 player,then supported movement/current-camera Zemfira continuation in the
+same session. Legal actor/target/configuration and bounded action/result inputs
+are UNKNOWN;close their joined contract first,then implement and verify ordinary
+play. Existing loaded attack only;do not assume unarmed support or require a new
+equip action. No captured-damage replay,health editor,foreign/seeded item,detached
+arena or generic combat/AI subsystem. If a parked producer is essential,review
+the materially invalidated route early;do not smuggle C082/C040/C029/C023/C038
+into a new budget. This addresses combat absence,not equipment under a new name.
+Grouped source/caller/input→action/result→consumer stages;no per-assertion,
+observer-variant or floor starts. No terminal polish without gameplay dependency.
+Default verifies actual bridge/verify-transition,aligns sole NEXT,activates and
+completes ONE verified closed-C082 @task report/ack BEFORE1373. C081 remains
+CLOSED COMPLETED/zero gates/reporting acknowledged. Optimization UNMEASURED;
+project incomplete. No user-only blocker/new approval. UA IDs retained;
+LOOP/role/driver/STOP/mode/single-primary/protection unchanged;only operator
+clears STOP. All previous PARTIAL/BLOCKED outcomes stay parked.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched

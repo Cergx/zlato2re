@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C082",
+  "final_revision": 3,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "outcome": "Hard maximum reached with original equipment acceptance unmet. Configured-save/live-owner membership and static event/request leads retained; no ordinary transfer, implementation or C082 intended-consumer acceptance.",
+  "baseline_iteration": 1362,
+  "review_baseline": 1370,
+  "review_budget": 2,
+  "final_interval_iterations": [
+    1371,
+    1372
+  ],
+  "final_interval_consumed": 2,
+  "counted_iterations": 10,
+  "cycle_hard_max": 10,
+  "unused_cycle_starts": 0,
+  "iteration_range": [
+    1363,
+    1372
+  ],
+  "iterations": [
+    1363,
+    1364,
+    1365,
+    1366,
+    1367,
+    1368,
+    1369,
+    1370,
+    1371,
+    1372
+  ],
+  "completed_iteration_ids": [],
+  "partial_iteration_ids": [
+    1363,
+    1364,
+    1365,
+    1366,
+    1367,
+    1368,
+    1369,
+    1370,
+    1371,
+    1372
+  ],
+  "unfinished_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1363,
+      "iteration_id": "Iteration1363",
+      "cycle_id": "RE-C082",
+      "started_utc": "2026-10-28T14:07:33.565873+00:00"
+    },
+    {
+      "iteration": 1364,
+      "iteration_id": "Iteration1364",
+      "cycle_id": "RE-C082",
+      "started_utc": "2026-10-28T14:41:14.002780+00:00"
+    },
+    {
+      "iteration": 1365,
+      "iteration_id": "Iteration1365",
+      "cycle_id": "RE-C082",
+      "started_utc": "2026-10-28T15:49:04.512590+00:00"
+    },
+    {
+      "iteration": 1366,
+      "iteration_id": "Iteration1366",
+      "cycle_id": "RE-C082",
+      "started_utc": "2026-10-28T17:10:31.631989+00:00"
+    },
+    {
+      "iteration": 1367,
+      "iteration_id": "Iteration1367",
+      "cycle_id": "RE-C082",
+      "started_utc": "2026-10-28T17:52:29.500902+00:00"
+    },
+    {
+      "iteration": 1368,
+      "iteration_id": "Iteration1368",
+      "cycle_id": "RE-C082",
+      "started_utc": "2026-10-28T18:28:44.450111+00:00"
+    },
+    {
+      "iteration": 1369,
+      "iteration_id": "Iteration1369",
+      "cycle_id": "RE-C082",
+      "started_utc": "2026-10-28T19:07:46.852227+00:00"
+    },
+    {
+      "iteration": 1370,
+      "iteration_id": "Iteration1370",
+      "cycle_id": "RE-C082",
+      "started_utc": "2026-10-28T19:31:30.087998+00:00"
+    },
+    {
+      "iteration": 1371,
+      "iteration_id": "Iteration1371",
+      "cycle_id": "RE-C082",
+      "started_utc": "2026-10-28T20:12:13.087908+00:00"
+    },
+    {
+      "iteration": 1372,
+      "iteration_id": "Iteration1372",
+      "cycle_id": "RE-C082",
+      "started_utc": "2026-10-28T20:50:35.154383+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1363,
+      "iteration_id": "Iteration1363",
+      "cycle_id": "RE-C082",
+      "outcome": "partial",
+      "body_sha256": "8106dc30009ebe72416c8112be83bfe84a5f2ef0a02d98fff92727cd966f5d43"
+    },
+    {
+      "iteration": 1364,
+      "iteration_id": "Iteration1364",
+      "cycle_id": "RE-C082",
+      "outcome": "partial",
+      "body_sha256": "e72145495b14ca542f94306913897ff0cb3dc4f08456dc84e77b70ea8fd3befc"
+    },
+    {
+      "iteration": 1365,
+      "iteration_id": "Iteration1365",
+      "cycle_id": "RE-C082",
+      "outcome": "partial",
+      "body_sha256": "019aa32582d156e01b8dc82ffdab53e9295b2126dc7eb9881a89a63fe3395fb8"
+    },
+    {
+      "iteration": 1366,
+      "iteration_id": "Iteration1366",
+      "cycle_id": "RE-C082",
+      "outcome": "partial",
+      "body_sha256": "f16b21b8e6e31fb6a9909cc6b652e0cab25030acf04d87d07c28dc572679b94a"
+    },
+    {
+      "iteration": 1367,
+      "iteration_id": "Iteration1367",
+      "cycle_id": "RE-C082",
+      "outcome": "partial",
+      "body_sha256": "c2f67d127a042fc56b08719e3839029307fecbdd1650e93f386f96471ec9fc46"
+    },
+    {
+      "iteration": 1368,
+      "iteration_id": "Iteration1368",
+      "cycle_id": "RE-C082",
+      "outcome": "partial",
+      "body_sha256": "205c63ef6bf6dfecfde4bdb7ba51af1b9e8bbacd220fa32feb988108aaffb634"
+    },
+    {
+      "iteration": 1369,
+      "iteration_id": "Iteration1369",
+      "cycle_id": "RE-C082",
+      "outcome": "partial",
+      "body_sha256": "9ec82de2a54d5bf450532ca9712d5250a966d7f598771215724716ce3245b137"
+    },
+    {
+      "iteration": 1370,
+      "iteration_id": "Iteration1370",
+      "cycle_id": "RE-C082",
+      "outcome": "partial",
+      "body_sha256": "991e77e8f92fa3fe88aa83d6b0d4a540c1b61bfdb7052a7ac205f224a2cd04a0"
+    },
+    {
+      "iteration": 1371,
+      "iteration_id": "Iteration1371",
+      "cycle_id": "RE-C082",
+      "outcome": "partial",
+      "body_sha256": "471a7366a62b94483c374359c61c9f5720964c0c4aafcb97dab757ab9d1ccd22"
+    },
+    {
+      "iteration": 1372,
+      "iteration_id": "Iteration1372",
+      "cycle_id": "RE-C082",
+      "outcome": "partial",
+      "body_sha256": "baffb36caf95d4c92f0f08024fd939a9c3cf891298e38389a935782ba455f9b6"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C082/task-plan-r3.md",
+      "sha256": "ab2214bd513d98ce96be64b80c37a4a1585cb14b3f2f68afc6d26dcad4dcb075"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C082/iteration-reports.md",
+      "sha256": "ee9778827b14f2442912a77c40b97b90253309f9cfa034ed69665462de2a0ec6"
+    }
+  ],
+  "review_path": "reviews/review-RE-C082-r3.md",
+  "review_sha256": "b6fa2d190bb37d63b22e8de034fe8163230b2aaa06db96d6eb8115e5815aeac9",
+  "accounting_reconciliation": "Verbatim final plan retains eight-start snapshot; final reports retain historical zero-start preamble. Canonical markers prove all ten paired starts/PARTIAL reports1363-1372. Intervals5+3+2. Prior in-cycle revision archives remain immutable and cycle_closed:false.",
+  "original_acceptance_preserved": true,
+  "original_acceptance_status": {
+    "ordinary_owned_eligible_nonquest_transfer": "not accepted",
+    "movement_dialogue_retention": "not exercised with transfer",
+    "reverse_conservation": "not exercised",
+    "refusals_transfer_edge_retry": "not exercised"
+  },
+  "reproduced_product_regressions": [],
+  "new_playable_behavior": false,
+  "limits": "Membership/static leads are not item eligibility, native direction/action, port admission or equipment. C081 stays CLOSED COMPLETED with zero gates. Prior parked outcomes unchanged.",
+  "optimization": "UNMEASURED",
+  "recorded_utc": "2026-10-28T21:12:03.959737+00:00"
+}
