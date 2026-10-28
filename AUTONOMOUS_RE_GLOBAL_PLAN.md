@@ -641,6 +641,29 @@ verified closed-C078 @task reporter/ack BEFORE1340. No user-only
 prerequisite/new approval; UA IDs retained. LOOP/role/driver/STOP/
 mode/single-primary/protection unchanged; only operator clears STOP.
 
+**RE-C079 CLOSED PARTIAL finalr4/G3**,acceptance_met:false,1340–1347=8/10.
+All eight canonical COMPLETED starts/reports retained; none unfinished/partial/
+failed/interrupted/research-only; two cycle starts unused. Original baseline1339,
+final review1345/N3, final interval2/3. r1 built the named overview and
+repeat/reader joins; r2 added naming recovery and a 59/59 plus 55/55 envelope;
+r3 added boundary joins, docs, and the ordinary-loop resolver fault; r4 added
+preservation proof and independent finalization with suite638 green. Supported:
+resource-named overview with evidence qualification and bounded recovery.
+Complete semantic joins remain incomplete and are parked, not retried under a
+renamed cycle. Calculated PORT_ONLY only; native lookup unproven.
+Review:reviews/review-RE-C079-r4.md; verbatim final plan/ALL eight reports/
+closure:reviews/archive/RE-C079/. Previous revisions stay immutable.
+
+**Selected RE-C080r1/G1,N3**,baseline/review1347,zero starts,first1348/by1350:
+atomic explicit fresh-scenario restart in the EXISTING Kotar terminal. A new
+terminal capability reusing fresh-owner producers, not a renamed naming/clock
+campaign. Ready genuine-cycle receipt
+LAST:reviews/transitions/RE-C079-to-RE-C080.json. Default verifies actual
+bridge/verify-transition, aligns factual1347/ONE NEXT, activates, then ONE
+verified closed-C079 @task reporter/ack BEFORE1348. No user-only
+prerequisite/new approval; UA IDs retained. LOOP/role/driver/STOP/
+mode/single-primary/protection unchanged; only operator clears STOP.
+
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
 same-session policy-effect/input restoration and actual retries remain valid.
