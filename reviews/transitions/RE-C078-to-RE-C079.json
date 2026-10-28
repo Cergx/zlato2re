@@ -1,0 +1,62 @@
+{
+  "acceptance_met": false,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C078/task-plan-r4.md",
+      "sha256": "87e23007d2451357e9f6d835150036cbd862d7b5cee7a89cb3b43072250cec8d"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C078/iteration-reports.md",
+      "sha256": "03dee475f60abab1b6efd607c4c8b53c51efe0fc8003fe0736267e74fa166366"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C078/closure.json",
+      "sha256": "40decb41c966811a633a189559d09cf927b07359da6639033e9e16e46176c3b6"
+    }
+  ],
+  "closed_cycle": "RE-C078",
+  "closure_path": "reviews/archive/RE-C078/closure.json",
+  "counted_starts": 10,
+  "decision": "close_partial",
+  "global_plan_sha256": "aba8e1c212bdd758febee192944b415d68a52dbfc8111eaf429faa8b922da675",
+  "next_cycle": "RE-C079",
+  "next_plan_sha256": "64da2ca2eee2383dce8f964a31eef7b09ce96d8c9de0129fb208dc96e6c0e1b5",
+  "parent_actions": [
+    "Verify actual specialist bridge role/definition/success/usage/nonempty result",
+    "verify-transition",
+    "Align factual1339 and sole NEXT to C079r1/G3/N3 baseline/review1339 zero starts first1340/by1342;C078 CLOSED PARTIAL acceptance false/project false;preserve all prior milestone qualifications",
+    "activate",
+    "One verified closed-C078 @task result with fresh parent-clock recorded_utc;acknowledge before begin1340"
+  ],
+  "partial_iteration_ids": [],
+  "pre_reset_verification_path": "reviews/archive/RE-C078/pre-reset-verification.json",
+  "pre_reset_verification_sha256": "b6fe5b4fa263b5b1e265d0f3ee4f2b0636b145ee69551ff32cadbc8d19f3282b",
+  "preserved_iterations": [
+    1330,
+    1331,
+    1332,
+    1333,
+    1334,
+    1335,
+    1336,
+    1337,
+    1338,
+    1339
+  ],
+  "project_complete": false,
+  "recovery_path": "reviews/transitions/RE-C078-to-RE-C079.pre-transition.json",
+  "reporter_input_path": "reviews/archive/RE-C078/reporter-inputs.json",
+  "reporter_input_sha256": "7d83567b46cc39a16f44c611c10da3c6df5dfb3aef2d4186aef9ba36fd05ef1c",
+  "reports_sha256": "5c8a7c2c502b19f32ab2dd6f180799e8c1a2ade9ecf3c1559da7c1f96b46dadf",
+  "review_path": "reviews/review-RE-C078-r4.md",
+  "review_sha256": "1872709db7db4a9d3680f710b244c6b145d578f8b00c7835cb3fc587fee8546c",
+  "reviewer_did_not_activate_dispatch_start_test_build_commit": true,
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C078-to-RE-C079",
+  "unfinished_iterations": [],
+  "user_actions_sha256": "deed9c2d1267b2b396a104794926b68349b784b5799f925ff3bd6076de9a7929"
+}

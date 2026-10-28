@@ -615,6 +615,32 @@ verified closed-C077 @task reporter/ack BEFORE1330. No user-only
 prerequisite/new approval; UA IDs retained. LOOP/role/driver/STOP/
 mode/single-primary/protection unchanged; only operator clears STOP.
 
+**RE-C078 CLOSED PARTIAL finalr4/G1**,acceptance_met:false,1330–1339=10/10.
+All ten canonical COMPLETED starts/reports retained; none unfinished/partial/
+failed/interrupted/research-only. Original baseline1329, final review1337/N2,
+final interval2/2; hard ceiling reached, no extension. r1 built clock commands
+and the held earn; r2 added the stdin route, fault/guarded recovery and a
+66/66 plus 50/50 envelope; r3 added measured rebasing, docs, startup-held
+refusal and held interactions; r4 added measured stdin timing with full
+preservation and re-ran the final 66/66 plus 50/50 envelope with suite630
+green. Supported: calculated hold/resume with frozen dating and uncharged
+resume, bounded refusal/recovery. Full-state, measured held-time,
+startup-recovery and checkpoint joins remain incomplete and are parked, not
+retried under a renamed cycle. Calculated PORT_ONLY only.
+Review:reviews/review-RE-C078-r4.md; verbatim final plan/ALL ten reports/
+closure:reviews/archive/RE-C078/. Previous revisions stay immutable.
+
+**Selected RE-C079r1/G3,N3**,baseline/review1339,zero starts,first1340/by1342:
+resource-named current-owner overview in the EXISTING Kotar terminal through
+ordinary `inspect`. A new terminal capability reusing the shared guarded
+naming producer, not a new lookup algorithm or renamed clock/load campaign.
+Ready genuine-cycle receipt
+LAST:reviews/transitions/RE-C078-to-RE-C079.json. Default verifies actual
+bridge/verify-transition, aligns factual1339/ONE NEXT, activates, then ONE
+verified closed-C078 @task reporter/ack BEFORE1340. No user-only
+prerequisite/new approval; UA IDs retained. LOOP/role/driver/STOP/
+mode/single-primary/protection unchanged; only operator clears STOP.
+
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
 same-session policy-effect/input restoration and actual retries remain valid.
