@@ -1,8 +1,8 @@
-<!-- re-reports {"cycle_id":"RE-C077","revision":2,"review_baseline":1322,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C077","revision":3,"review_baseline":1325,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-C077r2/G5/N3, original baseline1319, review baseline1322; three COMPLETED starts/reports1320-1322 preserved, none unfinished; first1323/by1325.
+C077r3/G5/N3, original baseline1319, review baseline1325; six COMPLETED starts/reports1320-1325 preserved, none unfinished; first1326/by1328.
 Coherent outcome: explicit atomic ordinary `load` in the EXISTING foreground-free
 Kotar terminal, replacing a progressed settled live owner/item/script/quest/
 diary/calendar session from its configured checkpoint path, then continuing
@@ -119,4 +119,56 @@ dead interception); and a closed_repeat resume supports only inspect/journal/
 save, so the true reader joins values and re-saves rather than repeating.
 
 No product source change. Review remains under the C077 plan (by 1323).
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1323, "iteration_id": "Iteration1323", "cycle_id": "RE-C077", "started_utc": "2026-10-28T02:52:23.731578+00:00"} -->
+
+<!-- re-report {"iteration": 1323, "iteration_id": "Iteration1323", "cycle_id": "RE-C077", "outcome": "completed", "body_sha256": "bd340d7f6599a4a526d26d08719a72f4972d349391cec7c24d9dee3ff1385368"} -->
+# Iteration1323 (RE-C077 r2/G5/N3, first start)
+
+Fully prepared publication: `_apply_checkpoint` publishes only from
+`_prepared_live_fields`, derived entirely before any live object is touched;
+the incremental `_restore` shim is removed and startup resume, explicit load,
+and the old test seams share the single path. The startup edge test proves
+the prepared-field set (owner/clock/quests/diary/script/delivery/
+presentation/phase/admission) with withholding and exact-callable retry; the
+continued-loop test joins the saved initial document on admission, replay
+value, item map, Hero binding, quest roots, and presentation/delivery sync.
+
+Checkpoint file 9/9 OK (floor raised 9→10). Calculated PORT_ONLY only.
+Remaining r2 gates stay open for later starts; review by 1325.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1324, "iteration_id": "Iteration1324", "cycle_id": "RE-C077", "started_utc": "2026-10-28T03:04:49.027271+00:00"} -->
+
+<!-- re-report {"iteration": 1324, "iteration_id": "Iteration1324", "cycle_id": "RE-C077", "outcome": "completed", "body_sha256": "6d9a8aa2a4eff78d90c7113486ec4ccfcea9c2e926c751e9d1021c2990b91cdd"} -->
+# Iteration1324 (RE-C077 r2/G5/N3, second start)
+
+No product change. Two refusal/retry gates proven in-loop: loading a saved
+`closed_repeat` restores that settled boundary yet refuses a further repeat
+with phase/owner/item1019 and checkpoint bytes unchanged; truncated, foreign,
+contradictory, and resource-mismatch candidates each refuse with progressed
+live state preserved, then the identical ordinary `load` retries successfully
+after the exact same-path restore — once per mode, not once total.
+
+Checkpoint file 11/11 OK (floor raised 10→11). Calculated PORT_ONLY only.
+Remaining r2 gates (admission-input pins, observer provenance) stay open for
+the final start; review by 1325.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1325, "iteration_id": "Iteration1325", "cycle_id": "RE-C077", "started_utc": "2026-10-28T03:07:03.930430+00:00"} -->
+
+<!-- re-report {"iteration": 1325, "iteration_id": "Iteration1325", "cycle_id": "RE-C077", "outcome": "completed", "body_sha256": "89363322f14f628c852f720d457db913d4f01b9cb4ad271d498a179c3a02e4f7"} -->
+# Iteration1325 (RE-C077 r2/G5/N3, third start)
+
+No product change. Final r2 provenance gates: README now ledgers the actual
+admitted inputs (four packaged archives with SHA-256 prefixes, packaged
+member binding, explicit non-consumption of native `.sav`) and the
+single-step publication field set; the observer hash reported in the 1322
+evidence did not match the retained file and is corrected here to
+`cf8e2408dba3243b6d329b7a1e9d27f4d38519c6647d3fd06ab03fada7c7154d`.
+
+Kotar file 11/11 OK; full suite TOTAL 618 OK. Calculated PORT_ONLY only.
+Review is DUE (3/3 since baseline1322): request review next; no new RE until
+the verified decision is applied.
 <!-- /re-report -->

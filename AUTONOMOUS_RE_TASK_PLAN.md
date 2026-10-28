@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C077","revision":2,"status":"active","type":"Atomic in-process Kotar checkpoint load with owner and Journal continuity","global_milestone":"G5","baseline_iteration":1319,"review_baseline":1322,"N":3,"latest_review":"reviews/review-RE-C077-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C077","revision":3,"status":"active","type":"Atomic in-process Kotar checkpoint load with owner and Journal continuity","global_milestone":"G5","baseline_iteration":1319,"review_baseline":1325,"N":3,"latest_review":"reviews/review-RE-C077-r2.md"} -->
 
 # RE-C077 — Load a settled Kotar checkpoint into the existing live terminal
 
@@ -12,8 +12,8 @@ failed preparation preserves the complete old live state, identities, configured
 destination and retained good checkpoint bytes. Exact restoration permits the
 SAME ordinary command to retry in the SAME process.
 
-C077r2/G5/N3, original baseline1319, review baseline1322; three COMPLETED
-starts/reports1320-1322 preserved, none unfinished; first1323, review-by1325.
+C077r3/G5/N3, original baseline1319, review baseline1325; six COMPLETED
+starts/reports1320-1325 preserved, none unfinished; first1326, review-by1328.
 N3 is one dependent-outcome interval maximum, not three mandatory microtasks;
 hard maximum10 unique starts, including failed/interrupted/research-only work.
 Review early only for achieved outcome or protocol material-route/safety criteria.
@@ -107,6 +107,11 @@ passive snapshots may observe boundaries, not replace run()/dispatch/loader.
   `closed_repeat` load/repeat refusal with standard-route coverage; successful
   same-loop retry after EACH invalid-file restoration; actual Kotar
   admission-input pins and retained attempts; corrected observer provenance.
+- r3 completion gates (verified r2 review `reviews/review-RE-C077-r2.md`):
+  join LOADED LIVE snapshots to saved documents (not documents alone);
+  a genuinely contradictory but decodable candidate; a NEW final
+  ordinary-loop envelope on the repaired product proving complete
+  preservation, route coverage, and actual admission-input pins.
 
 Unit/suite passes alone are not consumer acceptance. Parent runs relevant checks
 after owners finish. Optimization UNMEASURED; no speculative speedup/cost claim.
@@ -125,16 +130,16 @@ optional/dormant; UA-OMO-VERSION fulfilled. STOP/pause/mode/single-primary,
 ownership/accounting/protected inputs, selected native driver and specialist
 routes unchanged; only operator clears STOP. LOOP unchanged.
 
-Latest review: `reviews/review-RE-C077-r1.md` (revise_approach, r2/G5/N3,
-review baseline1322, next1323, review-by1325; starts/reports1320-1322
-COMPLETED preserved). Verbatim r1 plan and pre-revision reports under
+Latest review: `reviews/review-RE-C077-r2.md` (revise_approach, r3/G5/N3,
+review baseline1325, next1326, review-by1328; starts/reports1320-1325
+COMPLETED preserved). Verbatim r2 plan and pre-revision reports under
 `reviews/archive/RE-C077/`; revision closure and review verification there.
 In-cycle revision receipt LAST:
-`reviews/transitions/RE-C077-r1-to-r2.json`.
+`reviews/transitions/RE-C077-r2-to-r3.json`.
 
 Default verifies the revision receipt with `verify-revision`, aligns factual
-Iteration1322/ONE NEXT to C077r2/G5/N3 baseline1319/review1322, 3/10 consumed,
-0/3 interval, first1323/by1325, then revises. No REPORTS reset, no activation,
+Iteration1325/ONE NEXT to C077r3/G5/N3 baseline1319/review1325, 6/10 consumed,
+0/3 interval, first1326/by1328, then revises. No REPORTS reset, no activation,
 no closed-cycle reporter. Pending review blocks new RE until applied. Reviewer
 does not edit STATE/status/RESULTS_RU/product/evidence, apply, dispatch, run
 RE/tests/builds or commit.
