@@ -1,8 +1,8 @@
-<!-- re-reports {"cycle_id":"RE-C078","revision":2,"review_baseline":1331,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C078","revision":3,"review_baseline":1334,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-C078r2/G1/N3, original baseline1329, review baseline1331; two COMPLETED starts/reports1330-1331 preserved, none unfinished; first1332/by1334.
+C078r3/G1/N3, original baseline1329, review baseline1334; five COMPLETED starts/reports1330-1334 preserved, none unfinished; first1335/by1337.
 Coherent outcome: explicit calculated clock hold/resume in the EXISTING
 foreground-free Kotar terminal with enqueue-time Journal dating. Hold, earn
 while held, resume without charging held elapsed or redating earned rows,
@@ -53,4 +53,59 @@ diary roots 482.
 
 Checkpoint file 16/16 OK (floor raised 15→16). Calculated PORT_ONLY only.
 Fault edge, guarded refusal, and envelope gates stay open; review by 1332.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1332, "iteration_id": "Iteration1332", "cycle_id": "RE-C078", "started_utc": "2026-10-28T04:05:42.065520+00:00"} -->
+
+<!-- re-report {"iteration": 1332, "iteration_id": "Iteration1332", "cycle_id": "RE-C078", "outcome": "completed", "body_sha256": "aca288ca0c1adf50aa5005236e8a177bd1e12559ad4d1253ceea863d332726c7"} -->
+# Iteration1332 (RE-C078 r2/G1/N3, first start)
+
+No product change. The held route now runs entirely through the ordinary
+`run()`/stdin loop: hold, earn, held observation, resume, resumed
+observation, retained repeat, inspection, Journal, save, quit. Four status
+lines prove the frozen held boundary across the earn and the uncharged
+resume timestamp; zero refusals, one save, owner1019/1, Journal482/child483
+twice, and a `closed_repeat` document with replay 2.0.
+
+Checkpoint file 17/17 OK (floor raised 16→17). Calculated PORT_ONLY only.
+Fault edge, guarded refusal, and envelope gates stay open; review by 1334.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1333, "iteration_id": "Iteration1333", "cycle_id": "RE-C078", "started_utc": "2026-10-28T04:08:20.130213+00:00"} -->
+
+<!-- re-report {"iteration": 1333, "iteration_id": "Iteration1333", "cycle_id": "RE-C078", "outcome": "completed", "body_sha256": "f31994a71e71249fba2bf3c8af7ffd7997f651d44a4ee6d414b83c68acb432e3"} -->
+# Iteration1333 (RE-C078 r2/G1/N3, second start)
+
+No product change. Two recovery gates on the clock path: a one-shot
+`GameClock.hold_at` disconnect withholds the hold with the running clock
+snapshot intact, restores the exact callable, and retries identically in
+the same loop; and a guarded project copy with `scripts.pak` removed
+refuses the held route at startup (exit2, empty stdout, exact missing
+path), then runs hold/observe/resume freshly after byte-exact same-path
+restore while authoritative inputs stay untouched.
+
+Checkpoint file 19/19 OK (floor raised 17→19). Calculated PORT_ONLY only.
+The joined supervised envelope stays open; review by 1334.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1334, "iteration_id": "Iteration1334", "cycle_id": "RE-C078", "started_utc": "2026-10-28T04:10:04.632744+00:00"} -->
+
+<!-- re-report {"iteration": 1334, "iteration_id": "Iteration1334", "cycle_id": "RE-C078", "outcome": "completed", "body_sha256": "85fe0df581f6136a0c24628cb6e5620ded15597fca37382238c19b43e5f2a423"} -->
+# Iteration1334 (RE-C078 r2/G1/N3, third start)
+
+Joined C078 envelope: 66/66 checks with matching product/input/host/harness
+pins, six ordinary-loop children (five exit0, corrupt-resume exit2),
+passive sidecar observer on every supported command, supervised runner
+PID2908 exit0 and independent finalizer PID23440 50/50 with a distinct
+process. PIDs 23356/10052/13148/22812/1124/7228; observer launcher
+`wrap_observe.py` sha
+`96317879db4f5c4ce09a8f32aeb748a8b2635d0fd86429366c9e15a9830228b2`.
+
+Two honest findings: the held `save` refuses under the active-clock
+contract, so the guarded arm must resume before saving (a held save leaves
+no file to load); and the corrupt arm was lost in harness surgery and
+restored before the green run.
+
+No product source change. Review is DUE (3/3 since baseline1331): request
+review next; no new RE until the verified decision is applied.
 <!-- /re-report -->
