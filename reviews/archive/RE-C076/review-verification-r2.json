@@ -1,0 +1,416 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C076",
+  "review_revision": 2,
+  "method": "Offline parsing, stream digests, current finite-file comparison and source inspection only; no consumer/test/finalizer rerun.",
+  "starts": [
+    {
+      "iteration": 1310,
+      "iteration_id": "Iteration1310",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:01:48.842889+00:00"
+    },
+    {
+      "iteration": 1311,
+      "iteration_id": "Iteration1311",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:20:45.879768+00:00"
+    },
+    {
+      "iteration": 1312,
+      "iteration_id": "Iteration1312",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:24:13.050437+00:00"
+    },
+    {
+      "iteration": 1313,
+      "iteration_id": "Iteration1313",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:28:17.958625+00:00"
+    },
+    {
+      "iteration": 1314,
+      "iteration_id": "Iteration1314",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:44:16.719357+00:00"
+    },
+    {
+      "iteration": 1315,
+      "iteration_id": "Iteration1315",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:48:01.896115+00:00"
+    },
+    {
+      "iteration": 1316,
+      "iteration_id": "Iteration1316",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:59:30.134778+00:00"
+    }
+  ],
+  "outcomes": [
+    {
+      "iteration": 1310,
+      "iteration_id": "Iteration1310",
+      "cycle_id": "RE-C076",
+      "outcome": "completed",
+      "body_sha256": "bed074ef540d1108fa609104232d96ce8b2ffa7dfcf69a371792c57fe72eeee0"
+    },
+    {
+      "iteration": 1311,
+      "iteration_id": "Iteration1311",
+      "cycle_id": "RE-C076",
+      "outcome": "completed",
+      "body_sha256": "f74727f1cbdede2931f5a40b8ae599a980a47fb67b706c348dd33a9718f3e869"
+    },
+    {
+      "iteration": 1312,
+      "iteration_id": "Iteration1312",
+      "cycle_id": "RE-C076",
+      "outcome": "completed",
+      "body_sha256": "d9bd1a1618c7c24e591e67de0d7236e0c33a21847bf96f90821d3623b5a6e865"
+    },
+    {
+      "iteration": 1313,
+      "iteration_id": "Iteration1313",
+      "cycle_id": "RE-C076",
+      "outcome": "completed",
+      "body_sha256": "69e29029feab0940ca83df859250d71d0039ecc9cd31cd4c7f6b5f3b027d6fb6"
+    },
+    {
+      "iteration": 1314,
+      "iteration_id": "Iteration1314",
+      "cycle_id": "RE-C076",
+      "outcome": "completed",
+      "body_sha256": "8e77dc476aa933f324f5a1074291598e4f3c0a4160eed2579d55a0b29ac33dca"
+    },
+    {
+      "iteration": 1315,
+      "iteration_id": "Iteration1315",
+      "cycle_id": "RE-C076",
+      "outcome": "completed",
+      "body_sha256": "46a8c665f3376d0f27fe7427588501df11f846e3af3d75ca53d36092f1acc15c"
+    },
+    {
+      "iteration": 1316,
+      "iteration_id": "Iteration1316",
+      "cycle_id": "RE-C076",
+      "outcome": "completed",
+      "body_sha256": "09a97db8d8bd76b81724a147cb6e270e7e6f6863418f6f52c21a3f294628a691"
+    }
+  ],
+  "recorded_checks": 51,
+  "recorded_checks_all_true": true,
+  "recorded_finalizer_verdicts": 70,
+  "recorded_finalizer_all_true": true,
+  "recorded_runner_pid": 23032,
+  "recorded_finalizer_pid": 16000,
+  "pins_execution_equal": true,
+  "current_pin_comparisons": [
+    {
+      "path": "..\\zlato2game\\Data\\levels.pak",
+      "recorded_sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "current_sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "matches": true
+    },
+    {
+      "path": "..\\zlato2game\\Data\\scripts.pak",
+      "recorded_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "current_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "matches": true
+    },
+    {
+      "path": "..\\zlato2game\\Data\\sdb.pak",
+      "recorded_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "current_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "matches": true
+    },
+    {
+      "path": "..\\zlato2game\\Saves\\slot1.sav",
+      "recorded_sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "current_sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "matches": true
+    },
+    {
+      "path": "evidence\\rl5-hero-name-capture.json",
+      "recorded_sha256": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d",
+      "current_sha256": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d",
+      "matches": true
+    },
+    {
+      "path": "evidence\\scenarios\\slot1-rl5-movement.json",
+      "recorded_sha256": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482",
+      "current_sha256": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482",
+      "matches": true
+    },
+    {
+      "path": "evidence\\scenarios\\slot1-rl5-terrain-detours.json",
+      "recorded_sha256": "483483009ced84db56a40be38a86ae89a3ff2bf306a421421de974a52de6c0ca",
+      "current_sha256": "483483009ced84db56a40be38a86ae89a3ff2bf306a421421de974a52de6c0ca",
+      "matches": true
+    },
+    {
+      "path": "evidence\\scenarios\\slot1-rl5-terrain-routing.json",
+      "recorded_sha256": "e0443d23987ac62abd13ba4aa099f04214199ab00bb64099825c289c0631c942",
+      "current_sha256": "e0443d23987ac62abd13ba4aa099f04214199ab00bb64099825c289c0631c942",
+      "matches": true
+    },
+    {
+      "path": "replay\\dialogue_entry.py",
+      "recorded_sha256": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+      "current_sha256": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+      "matches": true
+    },
+    {
+      "path": "replay\\ground_movement.py",
+      "recorded_sha256": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+      "current_sha256": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+      "matches": true
+    },
+    {
+      "path": "replay\\host_data.py",
+      "recorded_sha256": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+      "current_sha256": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+      "matches": true
+    },
+    {
+      "path": "replay\\input_play.py",
+      "recorded_sha256": "296b1dd75e954e58fb9fc7e7df3e03658eea7cf8a9a8225310ab65783fdfbf08",
+      "current_sha256": "296b1dd75e954e58fb9fc7e7df3e03658eea7cf8a9a8225310ab65783fdfbf08",
+      "matches": true
+    },
+    {
+      "path": "replay\\pak_reader.py",
+      "recorded_sha256": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+      "current_sha256": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+      "matches": true
+    },
+    {
+      "path": "replay\\party.py",
+      "recorded_sha256": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588",
+      "current_sha256": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588",
+      "matches": true
+    },
+    {
+      "path": "replay\\rl5_checkpoint.py",
+      "recorded_sha256": "3e76801b8bfa93b272f6ca84d86b21238b8eab369f2f27e8a395c1c5d2352038",
+      "current_sha256": "3e76801b8bfa93b272f6ca84d86b21238b8eab369f2f27e8a395c1c5d2352038",
+      "matches": true
+    },
+    {
+      "path": "replay\\zemfira_terminal.py",
+      "recorded_sha256": "185dbc2791b21aade49c7952a56a8b41506035b501b02e7b396f2bb8fb985fb7",
+      "current_sha256": "185dbc2791b21aade49c7952a56a8b41506035b501b02e7b396f2bb8fb985fb7",
+      "matches": true
+    },
+    {
+      "path": "tests\\test_zemfira_terminal.py",
+      "recorded_sha256": "d44a7eb35d5453e011054473936b4e65db1a8eb7ee1daec39d558cadc801d0f9",
+      "current_sha256": "be996b21e03b618e814d3e41d343224412fd51c41bb38f03a7d72a01330337b9",
+      "matches": false
+    }
+  ],
+  "retained_stream_comparisons": [
+    {
+      "child": "probe",
+      "stream": "stdout",
+      "sha256": "071cec4574442fd539138577bd4c7960775cc49e06c82eaa8a2eadbc3d5041ba"
+    },
+    {
+      "child": "probe",
+      "stream": "stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "child": "loop-one",
+      "stream": "stdout",
+      "sha256": "277b96524608e370c8d972c7caf3454416529b27fe5ac51f95e5327aef347907"
+    },
+    {
+      "child": "loop-one",
+      "stream": "stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "child": "loop-absent",
+      "stream": "stdout",
+      "sha256": "ee36e0e625583d63586b92ddf20b6b9bd719f0b67968edeecdf258b835358844"
+    },
+    {
+      "child": "loop-absent",
+      "stream": "stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "child": "loop-edge",
+      "stream": "stdout",
+      "sha256": "04d3b16db95d2f186dfee5e2f96fba77e56510abc4eca8f0c0695df3efd6c83d"
+    },
+    {
+      "child": "loop-edge",
+      "stream": "stderr",
+      "sha256": "4899027d610416c7c3cb2d8396c89e35f72033517248abca71cf0824d78cf482"
+    },
+    {
+      "child": "loop-guarded",
+      "stream": "stdout",
+      "sha256": "0d606c81ff7bb51dff7e6415d5d4d34a5e1d111a576b22b2002bbe018e217973"
+    },
+    {
+      "child": "loop-guarded",
+      "stream": "stderr",
+      "sha256": "346c71f6e89bf9454494e9412fa6f064f3f1e0af66f1e5d613678cf61772a6f1"
+    },
+    {
+      "child": "writer",
+      "stream": "stdout",
+      "sha256": "662e6e63a59dbcfb37742e3483e0a6d91de0d1302d85db2b7a3669912c6a4c3f"
+    },
+    {
+      "child": "writer",
+      "stream": "stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "child": "reader",
+      "stream": "stdout",
+      "sha256": "17cebace7d5df36648f0b0c3c0f652fde17d03085d179c9ed0e46b2fb0681cc0"
+    },
+    {
+      "child": "reader",
+      "stream": "stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "child": "corrupt",
+      "stream": "stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "child": "corrupt",
+      "stream": "stderr",
+      "sha256": "53b97517363c29da5669d8989f7a77ec635b77c038d51825fe01c999defca094"
+    },
+    {
+      "child": "refusals",
+      "stream": "stdout",
+      "sha256": "22570a562ae80789c7a0e47ae125acc984521e94e2c39081a29af81370e0651b"
+    },
+    {
+      "child": "refusals",
+      "stream": "stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "commands": {
+    "probe": [
+      "inspect",
+      "quit"
+    ],
+    "loop-one": [
+      "3",
+      "1",
+      "1",
+      "save",
+      "inspect",
+      "pan -20 0",
+      "inspect",
+      "load",
+      "inspect",
+      "talk 598 502",
+      "2",
+      "1",
+      "save",
+      "inspect",
+      "quit"
+    ],
+    "loop-absent": [
+      "3",
+      "2",
+      "1",
+      "talk 598 502",
+      "2",
+      "1",
+      "save",
+      "talk 598 502",
+      "dismiss",
+      "pan -20 0",
+      "load",
+      "inspect",
+      "talk 598 502",
+      "dismiss",
+      "quit"
+    ],
+    "loop-edge": [
+      "3",
+      "1",
+      "1",
+      "save",
+      "pan -20 0",
+      "inspect",
+      "load",
+      "inspect",
+      "load",
+      "talk 598 502",
+      "quit"
+    ],
+    "loop-guarded": [
+      "3",
+      "1",
+      "1",
+      "save",
+      "pan -20 0",
+      "inspect",
+      "load",
+      "inspect",
+      "load",
+      "talk 598 502",
+      "quit"
+    ],
+    "writer": [
+      "3",
+      "1",
+      "1",
+      "save",
+      "inspect",
+      "quit"
+    ],
+    "reader": [
+      "inspect",
+      "talk 598 502",
+      "2",
+      "1",
+      "inspect",
+      "save",
+      "quit"
+    ],
+    "corrupt": [
+      "quit"
+    ],
+    "refusals": [
+      "3",
+      "load",
+      "2",
+      "1",
+      "load extra",
+      "quit"
+    ]
+  },
+  "true_resume_argv": [
+    "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+    "-B",
+    "-m",
+    "replay.zemfira_terminal",
+    "--resume-checkpoint",
+    "C:\\re\\zlato2re\\runs\\iteration1315-c076-r2-envelope\\writer.json"
+  ],
+  "remaining_gaps": [
+    "Recovery checks compare only movements() records, not complete snapshot/identity/file preservation.",
+    "No walk command or repeated load success in positive children; code1 ordinary-loop test is separate, not in the final envelope.",
+    "Only corrupt startup resume and active/malformed live refusal; missing/corrupt/truncated/wrong-resource/contradictory live load absent.",
+    "Fresh reader joins camera and world_position, not all represented writer/file/reader fields.",
+    "17 pins omit executing observers, host config, checkpoint lifecycle and occupancy inputs.",
+    "Runner/finalizer exits only reported in ledger; inspected envelope retains no supervisor exit binding.",
+    "Guarded copied map is empty; source-restored check is isfile only.",
+    "No load-specific unsettled regression found in full tests/test_zemfira_terminal.py; existing unsettled cases target talk and save."
+  ]
+}

@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C076","revision":2,"review_baseline":1313,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C076","revision":3,"review_baseline":1316,"N":3} -->
 
 # Active autonomous RE iteration reports
 
@@ -144,4 +144,63 @@ record (26/26 verdicts; distinct PIDs 7204/22280, both exit 0). Full suite
 TOTAL 608 tests OK. Calculated PORT_ONLY only; no native Load Game, AI, or
 N=4 interval complete (1310-1313); all C076 acceptance arms landed. Mandatory
 interval review due: request `re-strategist` now, no further RE start first.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1314, "iteration_id": "Iteration1314", "cycle_id": "RE-C076", "started_utc": "2026-10-28T00:44:16.719357+00:00"} -->
+
+<!-- re-report {"iteration": 1314, "iteration_id": "Iteration1314", "cycle_id": "RE-C076", "outcome": "completed", "body_sha256": "8e77dc476aa933f324f5a1074291598e4f3c0a4160eed2579d55a0b29ac33dca"} -->
+# Iteration1314 (RE-C076 r2/G5/N3, first r2 start)
+
+Repairs r1 review gaps 1-2 in the existing terminal with no new consumer or
+format. `_checkpoint_candidate` re-resolves `admitted_hero_party` from the
+packaged levels per load instead of reading mutable live membership, so valid
+load while currently absent (including immediate repeated absent load) is
+admitted. `_apply_checkpoint` publishes `policy_result` None, re-derives
+member decisions from restored policy via the production evaluation step, and
+rebases `_movement_now_ms` to 0. Startup resume shares the repaired contract.
+
+Two new consumer-visible regressions (27 total), both proven RED on the
+pre-repair product and GREEN after: absent load with residue clearing and
+repeat load plus continued walk; one-member load over live absence via
+configured admission with fresh boundary and continued talk. Terminal file
+27/27 OK. Calculated PORT_ONLY only.
+
+Remaining r2: ordinary stdin-loop envelope and true `--resume-checkpoint`
+fresh readers per plan items 2-4; review by 1316.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1315, "iteration_id": "Iteration1315", "cycle_id": "RE-C076", "started_utc": "2026-10-28T00:48:01.896115+00:00"} -->
+
+<!-- re-report {"iteration": 1315, "iteration_id": "Iteration1315", "cycle_id": "RE-C076", "outcome": "completed", "body_sha256": "46a8c665f3376d0f27fe7427588501df11f846e3af3d75ca53d36092f1acc15c"} -->
+# Iteration1315 (RE-C076 r2/G5/N3, second r2 start)
+
+r2 ordinary-loop envelope with no product-source change: all seven arms run
+as real CLI children through `run()`/stdin dispatch on the repaired 1314
+product. Fail-once wrappers touch only the reached edge (restore callable /
+real guarded file hide+restore); every load, talk, walk and save is an
+ordinary loop command. The fresh reader truly consumes the writer file via
+`--resume-checkpoint` with value/counter joins before continuation.
+
+51/51 checks, 9 distinct-PID children with retained argv/stdin/stdout/stderr/
+exits, 17/17 pins equal; independent finalizer 70/70, distinct PIDs
+23032/16000, both exit 0. Full suite TOTAL 610 tests OK. Calculated PORT_ONLY
+only; unsettled-load refusal stays API-level (walks settle synchronously).
+
+r2 gaps 1-4 all repaired and joined. Review by 1316 on the outcome.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1316, "iteration_id": "Iteration1316", "cycle_id": "RE-C076", "started_utc": "2026-10-28T00:59:30.134778+00:00"} -->
+
+<!-- re-report {"iteration": 1316, "iteration_id": "Iteration1316", "cycle_id": "RE-C076", "outcome": "completed", "body_sha256": "09a97db8d8bd76b81724a147cb6e270e7e6f6863418f6f52c21a3f294628a691"} -->
+# Iteration1316 (RE-C076 r2/G5/N3, third r2 start)
+
+Final r2 gap closure with no product-source change: the code1-absence
+boundary now runs through one ordinary stdin/stdout CLI loop (earn, save,
+reunion, dismiss, pan, load, re-reunion) with two dismissals, zero refusals
+and the code1/flag1 checkpoint document intact. README documents the repaired
+contract (per-load configured admission; residue-free publication).
+
+Terminal file 28/28 OK; full suite TOTAL 611 tests OK. Calculated PORT_ONLY
+only. N=3 interval complete (1314-1316); all r2 corrections joined.
+Mandatory interval review due: request `re-strategist` now.
 <!-- /re-report -->

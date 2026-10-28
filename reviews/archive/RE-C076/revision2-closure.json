@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C076",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "superseded-revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1309,
+  "review_baseline": 1313,
+  "iteration_range": [
+    1310,
+    1316
+  ],
+  "counted_iterations": 7,
+  "interval_iterations": [
+    1314,
+    1315,
+    1316
+  ],
+  "interval_starts": 3,
+  "interval_budget": 3,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1310,
+    1311,
+    1312,
+    1313,
+    1314,
+    1315,
+    1316
+  ],
+  "completed_iterations": [
+    1310,
+    1311,
+    1312,
+    1313,
+    1314,
+    1315,
+    1316
+  ],
+  "partial_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1310,
+      "iteration_id": "Iteration1310",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:01:48.842889+00:00"
+    },
+    {
+      "iteration": 1311,
+      "iteration_id": "Iteration1311",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:20:45.879768+00:00"
+    },
+    {
+      "iteration": 1312,
+      "iteration_id": "Iteration1312",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:24:13.050437+00:00"
+    },
+    {
+      "iteration": 1313,
+      "iteration_id": "Iteration1313",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:28:17.958625+00:00"
+    },
+    {
+      "iteration": 1314,
+      "iteration_id": "Iteration1314",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:44:16.719357+00:00"
+    },
+    {
+      "iteration": 1315,
+      "iteration_id": "Iteration1315",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:48:01.896115+00:00"
+    },
+    {
+      "iteration": 1316,
+      "iteration_id": "Iteration1316",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:59:30.134778+00:00"
+    }
+  ],
+  "recorded_outcomes": {
+    "1310": "completed",
+    "1311": "completed",
+    "1312": "completed",
+    "1313": "completed",
+    "1314": "completed",
+    "1315": "completed",
+    "1316": "completed"
+  },
+  "unused_cycle_starts": 3,
+  "next_review_baseline": 1316,
+  "next_review_budget": 3,
+  "next_interval_first_iteration": 1317,
+  "next_review_by_iteration": 1319,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C076/task-plan-r2.md",
+      "sha256": "41413435b06b90d2fa30d3dcf3d320f0845849ad51b2882a02b2dd91d4b6f25e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C076/iteration-reports-through-r2.md",
+      "sha256": "16edd4db164e532a2b1acbb444768e951fca38ae21474881a81ff871ce3a282b"
+    }
+  ],
+  "review_path": "reviews/review-RE-C076-r2.md",
+  "review_sha256": "a0e65b1a829d1dc4588fc9558666a3f14ef3d18039bd6e4a04b2ab0a19acbbf6",
+  "verification_path": "reviews/archive/RE-C076/review-verification-r2.json",
+  "verification_sha256": "e21114ad793be525fe12809fdefca56af9ff5b849e848ff4e1c67435bf36f1ba",
+  "report_reset": false,
+  "active_reports_changed_only_metadata": true,
+  "canonical_start_report_tail_byte_identical": true,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "remaining_acceptance": [
+    "Recovery checks compare only movements() records, not complete snapshot/identity/file preservation.",
+    "No walk command or repeated load success in positive children; code1 ordinary-loop test is separate, not in the final envelope.",
+    "Only corrupt startup resume and active/malformed live refusal; missing/corrupt/truncated/wrong-resource/contradictory live load absent.",
+    "Fresh reader joins camera and world_position, not all represented writer/file/reader fields.",
+    "17 pins omit executing observers, host config, checkpoint lifecycle and occupancy inputs.",
+    "Runner/finalizer exits only reported in ledger; inspected envelope retains no supervisor exit binding.",
+    "Guarded copied map is empty; source-restored check is isfile only.",
+    "No load-specific unsettled regression found in full tests/test_zemfira_terminal.py; existing unsettled cases target talk and save."
+  ],
+  "qualification": "All seven COMPLETED milestone reports preserved. Overall-completeness claims in1315/1316 qualified prospectively. Same outcome remains open; no cycle rename or reporting."
+}

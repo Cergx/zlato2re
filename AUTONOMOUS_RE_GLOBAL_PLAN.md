@@ -545,35 +545,38 @@ save/world/GUI parity or prior-verdict upgrade. Optimization UNMEASURED.
 Review:reviews/review-RE-C075-r3.md;verbatim final plan/ALL seven starts/reports/
 closure/offline checks:reviews/archive/RE-C075/. Earlier revisions stay immutable.
 
-**RE-C076 r1 reviewed; SAME outcome remains OPEN**,acceptance_met:false.
-ALL four canonical COMPLETED starts/reports1310–1313 retained,none unfinished;
-cycle4/10,spent interval4/4. Product1310 adds explicit live `load` and shared
-private movement candidate/application seam; narrower CLI/helper observations
-remain valid. Final55/55 checks,26/26 finalizer verdicts and17/17 equal/current
-pins do NOT establish original consumer acceptance. Candidate still uses mutable
-live membership,publication leaves old policy-result/decision/driver-clock
-fields,and five final load arms invoke private methods rather than stdin.
-The alleged successful fresh reader omits `--resume-checkpoint` and starts
-fresh;retained argv/PIDs/streams/immediate identities/observer/config pins
-are incomplete. Parent608 suite recorded,not reviewer rerun;optimization
-UNMEASURED. Preserve1312/1313 reports,qualify completeness prospectively.
+**RE-C076 r2 reviewed; SAME outcome remains OPEN**,acceptance_met:false.
+ALL seven canonical COMPLETED starts/reports1310–1316 retained,none unfinished;
+cycle7/10,spent r1=4/4,r2=3/3.1314 fixes configured-vs-live roster admission
+and policy-result/decision/driver-clock publication.1315 now drives ordinary
+CLI children and a TRUE --resume-checkpoint reader;1316 adds a code1-absence
+loop regression. These substantive improvements/narrow observations stand.
+Offline51/51 recorded checks,70/70 finalizer verdicts,18 child stream hashes/
+exit joins;17 execution pins equal,current16/17 match,test-only1316 exception.
+Original acceptance remains unmet:recovery compares movement only,not FULL
+snapshot/identities/good bytes;positive envelope has no walk/repeated load;
+reader joins selected fields;live invalid-file refusals incomplete;observer/
+host/occupancy/checkpoint-lifecycle pins and actual supervised exits missing.
+Code1 test is separate,not final-envelope integration. Parent focused28/full611
+recorded,not reviewer rerun;no product regression alleged. Preserve reports,
+qualify1315/1316 overall-completeness assertions prospectively.
 
-**Selected RE-C076r2/G5,N3**,ORIGINAL baseline1309/review1313,4/10 consumed,
-0/3 new interval;first1314,reviewby1316 or original achieved outcome. Repair
-configured admission and complete fresh publication,then join original one-
-member/BOTH absence/repeated-load/movement/current-camera continuation and
-independent restore/source recovery through actual SAME-loop ordinary commands.
-Real successful fresh reader consumes writer checkpoint;full joins and retained
-execution-bracketed product/observer/input/exit records,not banner checks.
-Same outcome,no renamed cycle,whole-subsystem mandate or new native prerequisite.
-Review:reviews/review-RE-C076-r1.md;verbatim r1 plan/reports/offline checks and
-revision-only disposition:reviews/archive/RE-C076/. No closed-cycle reporter.
-Ready revision receipt LAST:reviews/transitions/RE-C076-r1-to-r2.json.
-Default verifies actual @slow bridge/verify-revision,aligns factual1313/ONE NEXT
-and applies revise before1314;NO activate/REPORTS reset/RESULTS_RU block.
+**Selected RE-C076r3/G5,N3**,ORIGINAL baseline1309/review1316,7/10 consumed,
+0/3 new interval;first1317,reviewby1319 or original achieved outcome. Consolidate
+original ordinary same-loop one-member/BOTH absence/post-walk/repeated-load/
+current-camera continuation,complete persistence joins and independent exact
+restore/source recovery with passive full-state/identity/file observations.
+No new implementation rewrite,native prerequisite,framework or quota. At10
+starts close honestly/reselect;no r4 extension/renaming to recharge this outcome.
+Review:reviews/review-RE-C076-r2.md;verbatim r2 plan/ALL seven reports/offline
+checks/revision-only disposition:reviews/archive/RE-C076/.No reporter.
+Ready revision receipt LAST:reviews/transitions/RE-C076-r2-to-r3.json.
+Default verifies actual @slow bridge/verify-revision,aligns factual1316/ONE NEXT,
+applies revise before1317;NO activate/REPORTS reset/RESULTS_RU block.
 Calculated CAPTURED/ADMITTED/PORT_ONLY only;no native identity/AI/Load Game/world
-or parked-verdict upgrade. No user-only prerequisite/new approval;UA IDs retained.
-LOOP/role/driver/STOP/mode/single-primary/protection unchanged;project incomplete.
+or parked-verdict upgrade. Optimization UNMEASURED;project incomplete.
+No user-only prerequisite/new approval;UA IDs retained. LOOP/role/driver/STOP/
+mode/single-primary/protection unchanged.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
