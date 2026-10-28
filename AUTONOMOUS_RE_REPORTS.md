@@ -72,3 +72,17 @@ The `find` exploration failed before judging because all 28 provider requests re
 
 Next: obtain one supported configured target/input route and a bounded nonlethal result from its actual consumed inputs before any action; do not repeat cursor-coordinate probes. At the scheduled review by1376, re-strategist must assess evidence completeness, verification proportionality, repeated fragmentation/no-product starts, and the gameplay value of the next direction, without adding requirements or weakening C083 acceptance.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1376, "iteration_id": "Iteration1376", "cycle_id": "RE-C083", "started_utc": "2026-10-28T23:17:35.214555+00:00"} -->
+
+<!-- re-report {"iteration": 1376, "iteration_id": "Iteration1376", "cycle_id": "RE-C083", "outcome": "partial", "body_sha256": "8f79a0d3206202a8c4074d6b1ee51d279aa8abb3a9a8a3ac3ebd7c89dc0e4bd0"} -->
+# Iteration1376 — grouped C083 calculator-input feasibility
+
+Outcome: PARTIAL. RE-C083 r1/G3/N4; start4/10, interval4/4. Scheduled review is due before another start.
+
+One grouped review of existing Server evidence closed the calculator dependency map. `FUN_1401bbcc` supplies source actor key (`+0x04`), target key (`+0x2660`) and selection mode (`+0xf54`). `FUN_14055c58` resolves occupied type-2 actors, checks source `+0x1504`, gates through source vtable `+0x50`, and selects configuration through vtable `+0x14`; branch bounds and outputs also depend on resource rows, helper results, random state, source/target scalars, and status/equipment rows. The normal event clamps magnitude to at least 1; `FUN_1401ccac` subtracts it from LIFE only when flag `0x400` is set. The actual RL_5 configuration, consumed values, and target-specific upper bound remain unbound.
+
+Reused Iter1373 read-only observations identify Client ID1/Server key1 at LIFE80; target2 Zemfira/key2 at LIFE44 with cursor12/talk; target3/key3 at LIFE99 existed but the sampled point missed. No attackable target, selected-player/action configuration, or live ordinary action is established. No input is safe. Iter1375’s actual viewer refused `attack` as unknown, a planned capability gap rather than a reproduced regression.
+
+C083 acceptance remains unchanged; no gate satisfied; no product/test/docs change and no new runtime/query. Before any new start, the scheduled strategist review must assess evidence completeness, verification proportionality, repeated no-product fragmentation, and gameplay value. Favor a grounded gameplay-action contract; do not decode unselected branches or polish terminal output without a demonstrated dependency.
+<!-- /re-report -->

@@ -23894,5 +23894,97 @@
       "evidence/product-iteration-895.json",
       "evidence/product-iteration-941.json"
     ]
+  },
+  "C083_ITER1376_GROUPED_CALCULATOR_INPUT_FEASIBILITY": {
+    "schema_version": 1,
+    "cycle_id": "RE-C083",
+    "cycle_revision": 1,
+    "global_milestone": "G3",
+    "iteration": 1376,
+    "outcome": "partial",
+    "substantive_start_counted": true,
+    "c083_acceptance": {
+      "unchanged": true,
+      "requirements": [
+        "one native-backed nonlethal LIFE consequence in the existing RL_5 viewer",
+        "same-session settled walk plus current-camera Zemfira entry/close after the attack",
+        "invalid/stale refusal and single-application fault coverage"
+      ],
+      "satisfied_this_iteration": []
+    },
+    "classification": {
+      "reproduced_product_regressions": [],
+      "planned_product_capability_gap": "The existing RL_5 viewer still lacks an attack command and native-backed LIFE application. Iter1375's actual viewer smoke refused attack as unknown and preserved state; this is a planned capability gap, not a reproduced regression.",
+      "remaining_evidence_gaps": [
+        "No attackable configured source/target pair or selected-player attack configuration is bound. Iter1373 establishes Client ID1/Server key1 LIFE80, target2 Zemfira/key2 LIFE44 at cursor12/talk, and target3/key3 LIFE99 with a point-specific miss only.",
+        "The static Client mode0 descriptor and synthetic host command3/Server selector2 route are not joined to a live accepted ordinary action, action/cue, calculated event or LIFE delta.",
+        "FUN_14055c58's actual RL_5 source, target, mode and resource row are unbound. Its consumed source mask/cost, helper results, random bounds/state, target scalars, status/equipment contributions and resulting magnitude are not known for a configured attack; no target-specific nonlethal upper bound exists in evidence.",
+        "No same-session native before/action/after result, actual viewer attack integration, post-attack ordinary walk/dialogue/close, or required refusal/fault acceptance is established."
+      ],
+      "checker_or_query_failures_this_iteration": [],
+      "tool_failures": []
+    },
+    "existing_calculator_contract": {
+      "caller_inputs": "Existing FUN_1401bbcc evidence seeds source actor key from +0x04, target key from +0x2660, and selection mode from +0xf54 before the calculated event path.",
+      "admission_and_configuration": "FUN_14055c58 resolves both keys in occupied world-table slots and requires type2 discriminator bit (actor+0x14 & 2). It checks source+0x1504 against FUN_1400a014 output; source vtable+0x50 supplies a mask gating param_1[2]; source vtable+0x14 selects a resource row in DAT_14088df8. If no resource row is present, numeric branch selection defaults to 0x40. These are numeric conditions, not semantic mode names.",
+      "branch_inputs": "Branch helpers include FUN_1400c88c, FUN_1400c57c and FUN_1400c704; selected numeric bounds feed FUN_140061e4 and its result is transformed by FUN_1400619c. Source scalar helpers FUN_1400a870/FUN_1400a4f8/FUN_1400a6b4, target helper FUN_1400ca4c, FUN_1400bb04/FUN_1400bbf4, FUN_1400c280 and FUN_1404f980 status/equipment rows contribute conditionally. Actual branch and inputs are not bound to this RL_5 case.",
+      "result_and_life": "Existing product-iteration-895 evidence reports normal-branch flags 0x401 and a positive-clamped magnitude in event dword3 (minimum 1, no evidenced upper bound). Existing product-iteration-820 evidence shows FUN_1401ccac subtracts dword3 from current LIFE at +0x14fc only when event flags include 0x400; this is conditional, not proof of a live attack result."
+    },
+    "reused_same_session_observation": {
+      "source": "runs/iteration1373-c083-attack/route-observation.json and runs/iteration1373-c083-attack-target3/route-observation.json",
+      "source_actor": "Client ID1 / Server key1, LIFE80; selected-player control and attack configuration are not established.",
+      "target2": "At (672,405), owner+0x418 pointer-equaled Client ID2 Zemfira and Server key2; LIFE44, cursor raw12 (talk); no input sent.",
+      "target3": "Client ID3 / Server key3 existed with LIFE99; at (760,410) owner+0x418 was null; point-specific miss only.",
+      "attackable_pair_or_config_proven": false,
+      "scope": "Reused prior read-only native evidence; no new game/runtime or pointer input in Iter1376. No hostility/attackability inference."
+    },
+    "consumer_smoke": {
+      "source_iteration": 1375,
+      "command": "python replay/zemfira_terminal.py with input attack then quit",
+      "observed": "Refused: unknown command; state unchanged. Session closed without implicit save.",
+      "classification": "Planned product capability gap; not a reproduced regression. No rerun in Iter1376."
+    },
+    "verification": {
+      "evidence_sources": [
+        "evidence/product-iteration-1373.json",
+        "evidence/product-iteration-1374.json",
+        "evidence/product-iteration-1375.json",
+        "evidence/product-iteration-812.json",
+        "evidence/product-iteration-813.json",
+        "evidence/product-iteration-820.json",
+        "evidence/product-iteration-895.json",
+        "evidence/product-iteration-941.json",
+        "runs/iteration812-live-life-baseline/life-calculators.log",
+        "evidence/client-dialogue-cs-20261004.json"
+      ],
+      "new_ghidra_query": false,
+      "new_native_runtime_or_input": false,
+      "new_consumer_run": false,
+      "product_files_changed": [],
+      "permanent_tests_changed": [],
+      "docs_changed": []
+    },
+    "c083_acceptance_changed": false,
+    "new_requirement_or_test_floor": false,
+    "review_boundary": {
+      "cycle": "RE-C083",
+      "revision": 1,
+      "interval_N": 4,
+      "starts_since_review": 4,
+      "review_due_by_iteration": 1376,
+      "review_assessment": [
+        "evidence completeness against original C083 acceptance",
+        "verification proportionality to the gameplay task and selected branch",
+        "repeated fragmentation and no-product starts",
+        "gameplay value and priority of the next direction"
+      ]
+    },
+    "iteration_report": "runs/iteration1376-c083-calculator-inputs/iteration-report.md",
+    "state_integrity": {
+      "recorded_at_iteration": 1376,
+      "state_max_lesson": 136,
+      "state_lesson_count": 135
+    },
+    "next": "At the scheduled N4 boundary, request and verify the required re-strategist review before any new start. Require a complete crosswalk of each unchanged C083 acceptance requirement to existing evidence; distinguish product capability gaps, evidence gaps, and checker/tool errors; assess whether the proposed verification is proportionate, identify repeated one-assert/observer/no-product fragmentation, and rank the next direction by value to coherent gameplay. Prefer one grounded ordinary attack/source/configuration contract and only its actually consumed inputs. Do not decode every unselected branch, repeat observer variants, change acceptance/test floors, or polish terminal output without a concrete gameplay dependency."
   }
 }
