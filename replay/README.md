@@ -1656,6 +1656,20 @@ codec with no bytes written; after resume, explicit save and fresh startup
 resume retain the represented calendar and earned dated rows. Existing
 explicit `load` can replace a held live session with the checkpoint's
 active clock. Quit/EOF/status/hold/resume never autosave.
+
+### Kotar terminal restart (PORT_ONLY)
+
+The terminal accepts explicit `restart` at a settled `closed_initial` or
+`closed_repeat` boundary. The complete fresh replacement (owner, clock,
+quests, diary, script state, page, delivery, both presentation counters
+matching the fresh delivery generation) is prepared from real configured
+inputs before any live object is touched; active-page restart refuses
+without mutation. Successful restart publishes the fresh source-backed
+page with initial money, no earned item1019, and no retained repeat
+capability from the old run. The configured checkpoint path is never
+written by restart; restart/quit/EOF never autosave. This is a calculated
+fresh scenario in the same process, not a native New Game or world reset.
+
 Iteration1283 exercised real terminal processes over stdin/stdout. The fresh
 session selected generated replies `0x3551, 0x3AAD, 0x3583`, saved
 `closed_initial`, and a fresh resume inspected Hero money1000, item1019/1, and

@@ -150,6 +150,10 @@ class KotarTerminalSession:
         self.script_state = fresh['script_state']
         self.page = fresh['page']
         self.delivery = fresh['delivery']
+        # Fresh presentation counters match the fresh delivery generation;
+        # loaded presentation attributes must not survive the restart.
+        self.presentation_cached_id = fresh['delivery'].generation
+        self.presentation_mirror_id = fresh['delivery'].generation
         self.admission = 'initial'
         self.phase = 'initial'
         self.resumed = False

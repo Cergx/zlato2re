@@ -1,0 +1,58 @@
+{
+  "acceptance_met": false,
+  "active_reports_changed_only_metadata": true,
+  "active_reports_reset": false,
+  "application_owner": "default",
+  "application_performed": false,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C080/task-plan-r1.md",
+      "sha256": "f682e8f8563b134e6d005531eec722387b40a21b3eb4f5d05aeffb93ac66d44d"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C080/revision1-reports.md",
+      "sha256": "d4104262edf970b34138353b2b854110d7e9d8b75dffb724160faaca6510b40b"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C080/revision1-closure.json",
+      "sha256": "3a76abb91a7753b8a55290b03778877ca5733212edabf72adabfd05207991674"
+    }
+  ],
+  "canonical_start_report_tail_byte_identical": true,
+  "closed_cycle": null,
+  "counted_cycle_starts": 2,
+  "cycle_hard_max": 10,
+  "cycle_id": "RE-C080",
+  "cycle_remains_open": true,
+  "decision": "revise_approach",
+  "disposition_path": "reviews/archive/RE-C080/revision1-closure.json",
+  "disposition_sha256": "3a76abb91a7753b8a55290b03778877ca5733212edabf72adabfd05207991674",
+  "global_plan_sha256": "d346377942d89cfd760acbd60ca0450acec31e449a40eafb663dcfc9978bcd63",
+  "kind": "in_cycle_plan_revision",
+  "next_cycle": "RE-C080",
+  "next_plan_sha256": "27c1bad9105fef8344d48c10f9994ab71b0fc973897358791ad0dc332ce03ec5",
+  "pre_revision_path": "reviews/transitions/RE-C080-r1-to-r2.pre-revision.json",
+  "pre_revision_sha256": "bc0cbc4e902b0e21d4cdddd505879afd4ebd25e2b021a7fe72588a932f84059a",
+  "preserved_iterations": [
+    1348,
+    1349
+  ],
+  "project_complete": false,
+  "reporter_inputs_path": null,
+  "reporter_required": false,
+  "reports_sha256": "6b2d7079ae414545640e3fa805ae036b85fb9c2f43075fb016e01368a4803d39",
+  "required_default_alignment": "Keep factual Iteration1349 and BOTH canonical COMPLETED starts/reports1348-1349, none unfinished. ONE Current NEXT C080r2/G1/N3, original baseline1347/review1349, 2/10 consumed, 0/3 interval, first1350/review-by1352. Verify actual specialist bridge plus verify-revision, then revise before begin1350. Prove full-state preservation and the joined ordinary-loop envelope with passive observation. NO activate, REPORTS reset, reporter or RESULTS_RU block.",
+  "review_baseline": 1349,
+  "review_budget": 3,
+  "review_path": "reviews/review-RE-C080-r1.md",
+  "review_sha256": "3b61a5ac5edd5cc36d4b04296e508b1c8909d51d6b038f85d02e1b9793ef07c0",
+  "review_verification_path": "reviews/archive/RE-C080/review-verification-r1.json",
+  "review_verification_sha256": "8d9d41e31bc9d3015c85d707106ff92ecdc9077e6f462c6d43f68e9c339b43f1",
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C080-r1-to-r2",
+  "user_actions_sha256": "15d6170e113607971e31b3e22e4e7094947819b0dba59e40e56dc967f9422bde"
+}
