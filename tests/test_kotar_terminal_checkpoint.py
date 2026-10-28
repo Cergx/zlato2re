@@ -1869,6 +1869,111 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
             self.assertNotIn('unknown', child.stdout)
             document = _checkpoint_session(checkpoint)
             self.assertEqual(document['admission_phase'], 'closed_repeat')
+    def test_carried_weight_fault_withholds_then_retries(self):
+        import replay.kotar_terminal as terminal
+        import inventory
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-weight-edge-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            output = io.StringIO()
+            session = terminal.KotarTerminalSession(checkpoint_path=checkpoint)
+            for row in (1, 1, 1):
+                session._choose(row, output)
+            original_weight = inventory.carried_weight
+            hits = []
+
+            def fail_once(current_owner, items_pak):
+                hits.append(True)
+                inventory.carried_weight = original_weight
+                raise ConnectionError(
+                    'test-only one-shot aggregate disconnect')
+
+            inventory.carried_weight = fail_once
+            try:
+                session._print_owner(output)
+            finally:
+                inventory.carried_weight = original_weight
+            # The numeric total is withheld with raw rows retained; the live
+            # owner is untouched by the read-only fault.
+            self.assertEqual(
+                output.getvalue().count('Carried weight: unknown '
+                                        '(weight source unavailable).'), 1)
+            self.assertEqual(
+                output.getvalue().count('25 / 1019 / 1 [Браслет Алдана'), 1)
+            self.assertIs(inventory.carried_weight, original_weight)
+            self.assertEqual(hits, [True])
+            self.assertEqual(
+                session.current_person_owner.current_owner
+                .count_reference(1019), 1)
+            # Identical ordinary inspect retries with the correct total.
+            retry = io.StringIO()
+            session._print_owner(retry)
+            self.assertIn('Carried weight: 0.1 kg (maximum unsupported).',
+                          retry.getvalue())
+    def test_guarded_items_pak_refuses_weight_route_then_restore(self):
+        import shutil
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-weight-guarded-',
+                dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            guarded = os.path.join(directory, 'guarded')
+            data = os.path.join(guarded, 'Data')
+            saves = os.path.join(guarded, 'Saves')
+            for path in (guarded, data, saves):
+                assert_writable_target(path, label='guarded input copy')
+                os.mkdir(path)
+            source_data = resolve_host_path('pak_data_dir', must_exist=True)
+            source_saves = (
+                resolve_host_path('authoritative_zlato2', must_exist=True)
+                / 'Saves')
+            for source in (
+                    [source_data / name for name in
+                     ('levels.pak', 'scripts.pak', 'sdb.pak', 'items.pak')]
+                    + sorted(path for path in source_saves.iterdir()
+                             if path.is_file()
+                             and path.suffix.lower() == '.sav')):
+                target = os.path.join(
+                    data if source.suffix.lower() == '.pak' else saves,
+                    source.name)
+                assert_writable_target(target, label='guarded input file')
+                shutil.copy2(source, target)
+            items_copy = os.path.join(data, 'items.pak')
+            with open(items_copy, 'rb') as stream:
+                items_hash = hashlib.sha256(stream.read()).hexdigest()
+            environment = os.environ.copy()
+            environment['PYTHONIOENCODING'] = 'utf-8'
+            environment['ZLATO2RE_AUTHORITATIVE_ZLATO2'] = guarded
+            os.unlink(items_copy)
+            try:
+                refused = subprocess.run(
+                    [sys.executable, '-B', '-m', 'replay.kotar_terminal',
+                     '--checkpoint-path', checkpoint],
+                    input='inspect\nquit\n', capture_output=True, text=True,
+                    encoding='utf-8', timeout=120, cwd=ROOT, env=environment)
+            finally:
+                shutil.copy2(source_data / 'items.pak', items_copy)
+            self.assertEqual(refused.returncode, 2)
+            self.assertEqual(refused.stdout, '')
+            self.assertIn('Kotar terminal refused:', refused.stderr)
+            self.assertIn('items.pak', refused.stderr)
+            with open(items_copy, 'rb') as stream:
+                self.assertEqual(hashlib.sha256(stream.read()).hexdigest(),
+                                 items_hash)
+            # After byte-exact restore the weight route runs with totals.
+            restored = subprocess.run(
+                [sys.executable, '-B', '-m', 'replay.kotar_terminal',
+                 '--checkpoint-path', checkpoint],
+                input='inspect\n1\n1\n1\ninspect\nquit\n',
+                capture_output=True, text=True, encoding='utf-8',
+                timeout=120, cwd=ROOT, env=environment)
+            self.assertEqual(restored.returncode, 0, restored.stderr)
+            self.assertEqual(restored.stderr, '')
+            self.assertIn('Carried weight: 0.0 kg', restored.stdout)
+            self.assertIn('Carried weight: 0.1 kg', restored.stdout)
     def test_named_overview_survives_repeat_and_fresh_reader(self):
         runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
         with tempfile.TemporaryDirectory(
