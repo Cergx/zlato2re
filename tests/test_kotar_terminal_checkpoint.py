@@ -1354,6 +1354,57 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
             self.assertEqual(
                 session.current_person_owner.current_owner
                 .count_reference(1019), 1)
+    def test_read_only_inspection_preserves_live_state_and_file(self):
+        import replay.kotar_terminal as terminal
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-preservation-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            output = io.StringIO()
+            session = terminal.KotarTerminalSession(checkpoint_path=checkpoint)
+            for row in (1, 1, 1):
+                session._choose(row, output)
+            self.assertTrue(session._save_checkpoint(output))
+
+            def snapshot_live():
+                owner = session.current_person_owner
+                current = owner.current_owner
+                return {
+                    'phase': session.phase,
+                    'owner': owner.person_name,
+                    'money': current.money,
+                    'items': sorted(
+                        (item.kind, item.item_reference, item.amount)
+                        for item in current.items),
+                    'script': dict(session.script_state),
+                    'quests': [root.key for root in session.quests.roots],
+                    'diary': [(root.key, list(root.children))
+                              for root in session.diary.roots],
+                    'clock': list(session.clock.snapshot()),
+                    'delivery': [session.delivery.generation,
+                                 session.delivery.active],
+                }
+
+            with open(checkpoint, 'rb') as stream:
+                file_before = hashlib.sha256(stream.read()).hexdigest()
+            live_before = snapshot_live()
+            # Every read-only inspection route leaves live state and file
+            # bytes exactly unchanged.
+            session._print_owner(output)
+            session._print_owned_item(812, output)
+            session._print_owned_item(1019, output)
+            session._print_owned_item(999999, output)
+            self.assertEqual(snapshot_live(), live_before)
+            with open(checkpoint, 'rb') as stream:
+                self.assertEqual(
+                    hashlib.sha256(stream.read()).hexdigest(), file_before)
+            self.assertIn('Деньги (STRONG_INFERENCE; native lookup '
+                          'unproven)', output.getvalue())
+            self.assertIn('Браслет Алдана (STRONG_INFERENCE; native lookup '
+                          'unproven)', output.getvalue())
+            self.assertIn('is not present in the current owner',
+                          output.getvalue())
     def test_named_overview_survives_repeat_and_fresh_reader(self):
         runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
         with tempfile.TemporaryDirectory(
