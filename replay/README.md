@@ -1196,11 +1196,16 @@ without borrowing item1019 detail. Owned `inspect 1019` adds its guarded name,
 packaged description, and `Вес: 0.1 кг`. Invalid,
 ambiguous, unsupported, and unowned requests are refused without synthetic
 records. A supported owner row remains visible when an optional resource read
-fails; that field reports the source/resolver failure. Inspection does not
+fails; that field reports the source/resolver failure. The overview `inspect`
+names every live owned row beside its raw kind/reference/amount through the
+same shared resolver (`Деньги` for money, `Браслет Алдана` for the earned
+bracelet, each with its evidence qualification); rows whose names are
+unavailable stay visible with an explicit unavailable marker and never lose
+their raw identity. Names track the live rows across the earn and the
+retained repeat, and a fresh checkpoint reader renders them from its
+restored rows. Inspection does not
 advance the clock or mutate owner, script, quest, Journal, phase, admission, or
 delivery state. The name join remains STRONG_INFERENCE with native lookup
-unproven; the description text matches one native hover, not a recovered general
-selector. Terminal presentation remains PORT_ONLY, not native item or save
 parity. It uses the same close/drain transition; `repeat` is available once after
 initial close. `save` is explicit and only writes at a supported settled
 boundary; EOF and quit never autosave. It does not import Tk or launch the

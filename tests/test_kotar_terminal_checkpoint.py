@@ -1264,6 +1264,50 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
             self.assertEqual(restored.stderr, '')
             self.assertIn('18 / 812 / 1000 [Деньги', restored.stdout)
             self.assertIn('25 / 1019 / 1 [Браслет Алдана', restored.stdout)
+    def test_named_rows_join_across_boundaries_and_saved_owner(self):
+        import replay.kotar_terminal as terminal
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-named-joins-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            output = io.StringIO()
+            session = terminal.KotarTerminalSession(checkpoint_path=checkpoint)
+            # Per-boundary output: money-only fresh, money plus bracelet
+            # after the earn, same rows after the retained repeat.
+            session._print_owner(output)
+            fresh = [line for line in output.getvalue().splitlines()
+                     if '/ 812 /' in line or '/ 1019 /' in line]
+            self.assertEqual(len(fresh), 1)
+            self.assertIn('[Деньги', fresh[0])
+            for row in (1, 1, 1):
+                session._choose(row, output)
+            session._print_owner(output)
+            earned = [line for line in output.getvalue().splitlines()
+                      if '/ 812 /' in line or '/ 1019 /' in line]
+            self.assertEqual(len(earned) - len(fresh), 2)
+            self.assertIn('[Браслет Алдана', earned[-1])
+            session._start_repeat(output)
+            session._choose(1, output)
+            self.assertEqual(session.phase, 'closed_repeat')
+            session._print_owner(output)
+            repeated = [line for line in output.getvalue().splitlines()
+                        if '/ 812 /' in line or '/ 1019 /' in line]
+            self.assertEqual(len(repeated) - len(earned), 2)
+            self.assertIn('[Браслет Алдана', repeated[-1])
+            # Saved-owner join: the live rows equal the saved document rows.
+            self.assertTrue(session._save_checkpoint(output))
+            with open(checkpoint, 'r', encoding='utf-8') as stream:
+                document = json.load(stream)['session']
+            live_rows = sorted(
+                (item.kind, item.item_reference, item.amount)
+                for item in session.current_person_owner.current_owner.items)
+            self.assertEqual(
+                sorted((row['kind'], row['item_reference'], row['amount'])
+                       for row in document['owner']['current_owner']
+                       ['items']),
+                live_rows)
+            self.assertEqual(live_rows, [(18, 812, 1000), (25, 1019, 1)])
     def test_named_overview_survives_repeat_and_fresh_reader(self):
         runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
         with tempfile.TemporaryDirectory(
