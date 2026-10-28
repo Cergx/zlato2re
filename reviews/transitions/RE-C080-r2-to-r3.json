@@ -1,0 +1,60 @@
+{
+  "acceptance_met": false,
+  "active_reports_changed_only_metadata": true,
+  "active_reports_reset": false,
+  "application_owner": "default",
+  "application_performed": false,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C080/task-plan-r2.md",
+      "sha256": "27c1bad9105fef8344d48c10f9994ab71b0fc973897358791ad0dc332ce03ec5"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C080/revision2-reports.md",
+      "sha256": "20dab5641dd352601c5736affe7111a248077dc3800a8f82e453c05f6993b17d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C080/revision2-closure.json",
+      "sha256": "9d02e3164ebbb36153265ba49933db1bfe17522c0e8b79fbab54a8ef4663ceb9"
+    }
+  ],
+  "canonical_start_report_tail_byte_identical": true,
+  "closed_cycle": null,
+  "counted_cycle_starts": 4,
+  "cycle_hard_max": 10,
+  "cycle_id": "RE-C080",
+  "cycle_remains_open": true,
+  "decision": "revise_approach",
+  "disposition_path": "reviews/archive/RE-C080/revision2-closure.json",
+  "disposition_sha256": "9d02e3164ebbb36153265ba49933db1bfe17522c0e8b79fbab54a8ef4663ceb9",
+  "global_plan_sha256": "d346377942d89cfd760acbd60ca0450acec31e449a40eafb663dcfc9978bcd63",
+  "kind": "in_cycle_plan_revision",
+  "next_cycle": "RE-C080",
+  "next_plan_sha256": "5c67ed0f8cdcff922bc3a7638170dd8b3b75b6a4c0acfec2f5c5120b0d6e5885",
+  "pre_revision_path": "reviews/transitions/RE-C080-r2-to-r3.pre-revision.json",
+  "pre_revision_sha256": "30c82533f22b6658af37c54b7603db1e2516d4a605c4ad2d7b404e8404006c31",
+  "preserved_iterations": [
+    1348,
+    1349,
+    1350,
+    1351
+  ],
+  "project_complete": false,
+  "reporter_inputs_path": null,
+  "reporter_required": false,
+  "reports_sha256": "717e6ee939df2675b2106ecad9da1c45954a02e5223541511614d6c7f727359c",
+  "required_default_alignment": "Keep factual Iteration1351 and ALL four canonical COMPLETED starts/reports1348-1351, none unfinished. ONE Current NEXT C080r3/G1/N3, original baseline1347/review1351, 4/10 consumed, 0/3 interval, first1352/review-by1354. Verify actual specialist bridge plus verify-revision, then revise before begin1352. Prove closed-repeat and loaded-history restart with whole-command snapshots and semantic finalization. NO activate, REPORTS reset, reporter or RESULTS_RU block.",
+  "review_baseline": 1351,
+  "review_budget": 3,
+  "review_path": "reviews/review-RE-C080-r2.md",
+  "review_sha256": "91597d6f4472d9d0a6fd3204070c360e9d0c39e7bbd4ac62d510d11dc04d5472",
+  "review_verification_path": "reviews/archive/RE-C080/review-verification-r2.json",
+  "review_verification_sha256": "494da3cc8788fbdb33e524709c97ca0a91737df488acba37c629fa8332ab18db",
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C080-r2-to-r3",
+  "user_actions_sha256": "15d6170e113607971e31b3e22e4e7094947819b0dba59e40e56dc967f9422bde"
+}

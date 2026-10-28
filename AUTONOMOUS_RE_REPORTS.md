@@ -1,8 +1,8 @@
-<!-- re-reports {"cycle_id":"RE-C080","revision":2,"review_baseline":1349,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C080","revision":3,"review_baseline":1351,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-C080r2/G1/N3, original baseline1347, review baseline1349; two COMPLETED starts/reports1348-1349 preserved, none unfinished; first1350/by1352.
+C080r3/G1/N3, original baseline1347, review baseline1351; four COMPLETED starts/reports1348-1351 preserved, none unfinished; first1352/by1354.
 Coherent outcome: atomic explicit fresh-scenario restart in the EXISTING
 foreground-free Kotar terminal. Earn, save, restart in the same process
 without overwriting the checkpoint, earn again with one new bracelet and
@@ -55,4 +55,42 @@ instead of hiding behind startup objects.
 
 Checkpoint file 35/35 OK (floor raised 33→35). Calculated PORT_ONLY only.
 The joined envelope stays open; review by 1350.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1350, "iteration_id": "Iteration1350", "cycle_id": "RE-C080", "started_utc": "2026-10-28T11:38:39.141988+00:00"} -->
+
+<!-- re-report {"iteration": 1350, "iteration_id": "Iteration1350", "cycle_id": "RE-C080", "outcome": "completed", "body_sha256": "57bbb89ef14453f34205620dd2058d9bbcef1b2bf18116b098b1470b363c8614"} -->
+# Iteration1350 (RE-C080 r2/G1/N3, first start)
+
+No product change. Full-state publication proven field by field: after
+restart the live snapshot is `initial`/`initial` with an open page, zero
+earned item1019, empty quests/diary, and presentation counters matching
+the fresh delivery generation — nothing carried over — while the earned
+checkpoint bytes stay identical. Re-earn reproduces the earned rows and
+quests exactly at `closed_initial`.
+
+Checkpoint file 36/36 OK (floor raised 35→36). Calculated PORT_ONLY only.
+The joined ordinary-loop envelope stays open; review by 1352.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1351, "iteration_id": "Iteration1351", "cycle_id": "RE-C080", "started_utc": "2026-10-28T11:40:34.838352+00:00"} -->
+
+<!-- re-report {"iteration": 1351, "iteration_id": "Iteration1351", "cycle_id": "RE-C080", "outcome": "completed", "body_sha256": "369485bf6a7581fd89e8c4301cdd61837587664b4af35cee66eaf8636d0c6f1c"} -->
+# Iteration1351 (RE-C080 r2/G1/N3, second start)
+
+Joined C080 envelope: 62/62 checks with matching product/input/host/harness
+pins, six ordinary-loop children (five exit0, corrupt-resume exit2),
+passive sidecar observer on every supported command, supervised runner
+PID19216 exit0 and independent finalizer PID18152 50/50 with a distinct
+process. PIDs 8104/19768/10884/8000/14420/16340; observer launcher
+`wrap_observe.py` sha
+`aa7bb5b23078241a6354626fe119cb7ec592268094c9252b037a3ee57d170d6d`.
+
+Two honest findings: the route script needs an inspect after the first
+earn (otherwise the first leg's bracelet never prints); and `restart
+extra` is an unknown command, not a restart call — the refusal proof is
+the active-page call plus the unknown-command message.
+
+No product source change. Review is DUE (3/3 since baseline1349): request
+review next; no new RE until the verified decision is applied.
 <!-- /re-report -->
