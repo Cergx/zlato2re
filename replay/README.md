@@ -1396,6 +1396,12 @@ takes no path argument and refuses during an active page, unsettled movement,
 or a malformed/corrupt checkpoint. Startup `--resume-checkpoint` and
 in-process `load` share the same validated candidate/publication contract.
 
+Admission is re-resolved from the configured packaged level per load, not
+from mutable live membership, so a valid load while currently absent
+(including an immediate repeated absent load) is admitted. Publication
+clears live-only derivations (no retained policy result; member decisions
+re-evaluated; movement driver clock rebased to 0), matching startup resume.
+
 The Iter1295 fault acceptance injects a one-shot `os.replace` failure into the
 real atomic writer and a failure at the actual `restore_position` application
 edge. Save failure preserves the full session snapshot and prior checkpoint

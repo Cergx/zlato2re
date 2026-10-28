@@ -2014,6 +2014,37 @@ class ZemfiraTerminalTests(unittest.TestCase):
             self.assertEqual(session.snapshot()['page_keys'],
                              (886, 892, 6645, 4391))
 
+    def test_actual_process_code1_absence_loop_load_and_reunion(self):
+        person = 'L2_1.P143_Zemfira'
+        talk = _current_talk_command(ZemfiraTerminalSession())
+        with tempfile.TemporaryDirectory(
+                dir=os.path.join(ROOT, 'runs')) as directory:
+            checkpoint_path = os.path.join(directory, 'code1-loop.json')
+            # One ordinary stdin/stdout loop: earn code1 absence, save,
+            # reunite, dismiss, pan away, load back to absence, reunite again.
+            child = _run_terminal(
+                '3\n2\n1\n%s\n3\n1\n1\n%s\n2\n1\nsave\n'
+                '%s\ndismiss\npan -20 0\nload\n'
+                '%s\ndismiss\nquit\n'
+                % (talk, talk, talk, talk),
+                '--checkpoint-path', checkpoint_path)
+            self.assertEqual(child.returncode, 0,
+                             child.stdout + child.stderr)
+            self.assertEqual(child.stderr, '')
+            self.assertIn('Applied generated reply 0x116E', child.stdout)
+            self.assertIn('Applied generated reply 0x115B', child.stdout)
+            self.assertIn('Loaded calculated RL_5 session from', child.stdout)
+            self.assertNotIn('Refused', child.stdout)
+            with open(checkpoint_path, 'rb') as stream:
+                document = json.loads(stream.read().decode('utf-8'))
+            self.assertEqual(document['party_members'], [])
+            self.assertEqual(document['policies'], {person: 1})
+            self.assertEqual(document['policy_flags'], {person: 1})
+            # No inspect was requested, so the loop proves itself through the
+            # two dismissals (reunion then re-reunion) with no refusal.
+            self.assertEqual(
+                child.stdout.count(
+                    'Page dismissed by explicit PORT_ONLY policy'), 2)
 
 if __name__ == '__main__':
     unittest.main()
