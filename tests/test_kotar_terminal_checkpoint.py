@@ -1075,6 +1075,55 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
                  for row in document['owner']['current_owner']['items']
                  if row['item_reference'] == 1019},
                 {1019: 1})
+    def test_stdin_held_route_is_measured_and_preserves_live_state(self):
+        import time
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-stdin-timed-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            script = ('clock hold\n1\n1\n1\nclock\nclock resume\nclock\n'
+                      'repeat\n1\ninspect\njournal\nsave\nquit\n')
+            environment = os.environ.copy()
+            environment['PYTHONIOENCODING'] = 'utf-8'
+            started = time.monotonic()
+            child = subprocess.run(
+                [sys.executable, '-B', '-m', 'replay.kotar_terminal',
+                 '--checkpoint-path', checkpoint],
+                input=script, capture_output=True, text=True,
+                encoding='utf-8', timeout=180, cwd=ROOT, env=environment)
+            wall_ms = int((time.monotonic() - started) * 1000)
+            self.assertEqual(child.returncode, 0, child.stderr)
+            self.assertEqual(child.stderr, '')
+            # The whole ordinary stdin route completes promptly; the
+            # modeled held/resumed boundaries, not wall time, carry time.
+            self.assertLess(wall_ms, 120000)
+            clocks = [line[line.index('Clock:'):]
+                      for line in child.stdout.splitlines()
+                      if 'Clock:' in line]
+            self.assertEqual(len(clocks), 4)
+            self.assertEqual(clocks[0], clocks[1])
+            self.assertEqual(clocks[1].rsplit(' ', 2)[0],
+                             clocks[2].rsplit(' ', 2)[0])
+            self.assertEqual(clocks[2], clocks[3])
+            self.assertNotIn('Refused', child.stdout)
+            # Full live preservation: owner, Journal, script, delivery,
+            # and presentation survive the route into the saved document.
+            document = _checkpoint_session(checkpoint)
+            self.assertEqual(document['admission_phase'], 'closed_repeat')
+            self.assertEqual(document['script_state']['Kotar_povtor'], 2.0)
+            self.assertEqual(document['owner']['person_name'], 'Hero')
+            self.assertEqual(
+                [root['key'] for root in document['quests']['roots']], [482])
+            self.assertEqual(
+                [(root['key'], list(root['children']))
+                 for root in document['diary']['roots']], [(482, [483])])
+            self.assertEqual(
+                document['delivery']['generation'],
+                document['presentation']['cached_id'])
+            self.assertEqual(
+                document['delivery']['generation'],
+                document['presentation']['mirror_id'])
     def test_clock_hold_computation_edge_withholds_then_retries(self):
         import replay.kotar_terminal as terminal
         from game_clock import GameClock
