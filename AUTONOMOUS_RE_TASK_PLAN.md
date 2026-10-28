@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C081","revision":2,"status":"active","type":"Read-only carried-weight total from the live earned owner in the existing Kotar terminal","global_milestone":"G3","baseline_iteration":1354,"review_baseline":1356,"N":3,"latest_review":"reviews/review-RE-C081-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C081","revision":3,"status":"active","type":"Read-only carried-weight total from the live earned owner in the existing Kotar terminal","global_milestone":"G3","baseline_iteration":1354,"review_baseline":1358,"N":3,"latest_review":"reviews/review-RE-C081-r2.md"} -->
 
 # RE-C081 — Show the live carried-weight total in the existing Kotar terminal
 
@@ -14,7 +14,7 @@ partial total. Inspection stays read-only; no fabricated denominator,
 capacity, encumbrance consequence, effective attributes, equipment,
 arbitrary actor admission, new parser/cache, or checkpoint-format change.
 
-C081r2/G3/N3, original baseline1354, review baseline1356; two COMPLETED starts/reports1355-1356 preserved, none unfinished; first1357, review-by1359.
+C081r3/G3/N3, original baseline1354, review baseline1358; four COMPLETED starts/reports1355-1358 preserved, none unfinished; first1359, review-by1361.
 N3 is one dependent-outcome review interval, not three mandatory microtasks; hard
 maximum10 unique starts, including failed/interrupted/research-only work. Review
 early only for achieved outcome or protocol material-route/safety criteria.
@@ -90,16 +90,16 @@ optional/dormant; UA-OMO-VERSION fulfilled. STOP/pause/mode/single-primary,
 ownership/accounting/protected inputs, selected native driver and specialist
 routes unchanged; only operator clears STOP. LOOP unchanged.
 
-Latest review: `reviews/review-RE-C081-r1.md` (revise_approach, r2/G3/N3,
-review baseline1356, next1357, review-by1359; starts/reports1355-1356
-COMPLETED preserved). Verbatim r1 plan and pre-revision reports under
+Latest review: `reviews/review-RE-C081-r2.md` (revise_approach, r3/G3/N3,
+review baseline1358, next1359, review-by1361; starts/reports1355-1358
+COMPLETED preserved). Verbatim r2 plan and pre-revision reports under
 `reviews/archive/RE-C081/`; revision closure and review verification there.
 In-cycle revision receipt LAST:
-`reviews/transitions/RE-C081-r1-to-r2.json`.
+`reviews/transitions/RE-C081-r2-to-r3.json`.
 
 Default verifies the revision receipt with `verify-revision`, aligns factual
-Iteration1356/ONE NEXT to C081r2/G3/N3 baseline1354/review1356, 2/10 consumed,
-0/3 interval, first1357/by1359, then revises. No REPORTS reset, no activation,
+Iteration1358/ONE NEXT to C081r3/G3/N3 baseline1354/review1358, 4/10 consumed,
+0/3 interval, first1359/by1361, then revises. No REPORTS reset, no activation,
 no closed-cycle reporter. Pending review blocks new RE until applied. Reviewer
 does not edit STATE/status/RESULTS_RU/product/evidence, apply, dispatch, run
 RE/tests/builds or commit.

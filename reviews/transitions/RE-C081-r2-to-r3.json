@@ -1,0 +1,60 @@
+{
+  "acceptance_met": false,
+  "active_reports_changed_only_metadata": true,
+  "active_reports_reset": false,
+  "application_owner": "default",
+  "application_performed": false,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C081/task-plan-r2.md",
+      "sha256": "c7120bbe0cc36b207ffe1eda877077a7ffe1652a7f2bf055e7d0861286f4547c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C081/iteration-reports-pre-r3.md",
+      "sha256": "28cae0989ffdb76401d7aada9ffef87db789ce4bd1a0f0ee1ef9abd5483c6252"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C081/revision2-closure.json",
+      "sha256": "eced32452ef6e83fe2957c8260cdeb3282ad2737bc9d7930fa48d62fcee7ebc2"
+    }
+  ],
+  "canonical_start_report_tail_byte_identical": true,
+  "closed_cycle": null,
+  "counted_cycle_starts": 4,
+  "cycle_hard_max": 10,
+  "cycle_id": "RE-C081",
+  "cycle_remains_open": true,
+  "decision": "revise_approach",
+  "disposition_path": "reviews/archive/RE-C081/revision2-closure.json",
+  "disposition_sha256": "eced32452ef6e83fe2957c8260cdeb3282ad2737bc9d7930fa48d62fcee7ebc2",
+  "global_plan_sha256": "27fd99ebf8122a27e631cf7d1d517225342cacc5924ab7bc58fc4fc999636e18",
+  "kind": "in_cycle_plan_revision",
+  "next_cycle": "RE-C081",
+  "next_plan_sha256": "26dd0070b3633edd7cd7844410b9e5e774d80b4bf1f6fc9415dcad8f3568cc18",
+  "pre_revision_path": "reviews/transitions/RE-C081-r2-to-r3.pre-revision.json",
+  "pre_revision_sha256": "0a73a8e0074c482f4089250e65032230ca2150bb44b00e6c5ff8602182bc3f64",
+  "preserved_iterations": [
+    1355,
+    1356,
+    1357,
+    1358
+  ],
+  "project_complete": false,
+  "reporter_inputs_path": null,
+  "reporter_required": false,
+  "reports_sha256": "5c64a737f25c45ad3f14774b4d785ae11e55b82c86c1418b44c9b56f717b379e",
+  "required_default_alignment": "Keep factual Iteration1358 and ALL four canonical COMPLETED starts/reports1355-1358, none unfinished. ONE Current NEXT C081r3/G3/N3, original baseline1354/review1358, 4/10 consumed, 0/3 interval, first1359/review-by1361. Verify actual specialist bridge plus verify-revision, then revise before begin1359. Prove immediate full-state preservation and independent packaged-weight semantic joins with the retained envelope. NO activate, REPORTS reset, reporter or RESULTS_RU block.",
+  "review_baseline": 1358,
+  "review_budget": 3,
+  "review_path": "reviews/review-RE-C081-r2.md",
+  "review_sha256": "70fa47185c8743d1f8dd630a9ba8f1224bc2a06684b0db5c559a3ec2754d7159",
+  "review_verification_path": "reviews/archive/RE-C081/review-verification-r2.json",
+  "review_verification_sha256": "eb4e6926336c78f84cbccec9d59f0a3a926fef67207bc78e4adb3ec7fe0f61f1",
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C081-r2-to-r3",
+  "user_actions_sha256": "f9a7794339a036ce62ad46e5da13aad1ec6a8443af183d701a99285dee247d97"
+}

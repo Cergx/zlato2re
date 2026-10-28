@@ -1,8 +1,8 @@
-<!-- re-reports {"cycle_id":"RE-C081","revision":2,"review_baseline":1356,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C081","revision":3,"review_baseline":1358,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-C081r2/G3/N3, original baseline1354, review baseline1356; two COMPLETED starts/reports1355-1356 preserved, none unfinished; first1357/by1359.
+C081r3/G3/N3, original baseline1354, review baseline1358; four COMPLETED starts/reports1355-1358 preserved, none unfinished; first1359/by1361.
 Coherent outcome: read-only carried-weight total from the live earned owner
 in the EXISTING foreground-free Kotar terminal. Money-only 0kg, one bracelet
 0.1kg, repeat/resume without accumulation, fault/guarded refusal/retry,
@@ -50,4 +50,33 @@ same-path restore.
 
 Checkpoint file 43/43 OK (floor raised 41→43). Calculated PORT_ONLY only.
 Fresh-reader joins and envelope gates stay open; review by 1357.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1357, "iteration_id": "Iteration1357", "cycle_id": "RE-C081", "started_utc": "2026-10-28T12:44:54.365840+00:00"} -->
+
+<!-- re-report {"iteration": 1357, "iteration_id": "Iteration1357", "cycle_id": "RE-C081", "outcome": "completed", "body_sha256": "ee6dded1ff232529a9648c33fabf725dcbd1e0e71441814621c7b1519953c198"} -->
+# Iteration1357 (RE-C081 r2/G3/N3, first start)
+
+No product change. Ordinary-command fault recovery: with a one-shot
+aggregate disconnect, the first ordinary `inspect` through `run()`/stdin
+withholds the total with raw rows retained; the exact callable restores
+and the second identical `inspect` shows 0.1kg — with the good checkpoint
+bytes identical before and after.
+
+Checkpoint file 44/44 OK (floor raised 43→44). Calculated PORT_ONLY only.
+Fresh-reader joins and envelope gates stay open; review by 1359.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1358, "iteration_id": "Iteration1358", "cycle_id": "RE-C081", "started_utc": "2026-10-28T12:47:21.510271+00:00"} -->
+
+<!-- re-report {"iteration": 1358, "iteration_id": "Iteration1358", "cycle_id": "RE-C081", "outcome": "completed", "body_sha256": "54f688faf34e2eeb3e3206bc35d26fda5b150341e672cb77e66b917e5bce2136"} -->
+# Iteration1358 (RE-C081 r2/G3/N3, second start)
+
+No product change. Preservation plus reader joins: after earn/repeat/
+save, three read-only inspects in a distinct fresh reader show 0.1kg
+totals, bracelet names, and item counts — with the checkpoint bytes
+identical before and after.
+
+Checkpoint file 45/45 OK (floor raised 44→45). Calculated PORT_ONLY only.
+Envelope and review remain; review by 1359.
 <!-- /re-report -->
