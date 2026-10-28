@@ -1,8 +1,8 @@
-<!-- re-reports {"cycle_id":"RE-C079","revision":2,"review_baseline":1341,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C079","revision":3,"review_baseline":1343,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-C079r2/G3/N3, original baseline1339, review baseline1341; two COMPLETED starts/reports1340-1341 preserved, none unfinished; first1342/by1344.
+C079r3/G3/N3, original baseline1339, review baseline1343; four COMPLETED starts/reports1340-1343 preserved, none unfinished; first1344/by1346.
 Coherent outcome: resource-named current-owner overview through ordinary
 `inspect` in the EXISTING foreground-free Kotar terminal. Names beside raw
 rows before/after the source-backed grant and in a fresh checkpoint reader;
@@ -53,4 +53,45 @@ new fixture.
 Checkpoint file 25/25 OK (floor raised 24→25). Calculated PORT_ONLY only,
 native lookup unproven. Fault edge, guarded refusal, and envelope gates
 stay open; review by 1342.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1342, "iteration_id": "Iteration1342", "cycle_id": "RE-C079", "started_utc": "2026-10-28T10:39:47.420649+00:00"} -->
+
+<!-- re-report {"iteration": 1342, "iteration_id": "Iteration1342", "cycle_id": "RE-C079", "outcome": "completed", "body_sha256": "216a0ea73f18e1c7498431875ae93c90d282ac02748ffa584046ba87892cbf0f"} -->
+# Iteration1342 (RE-C079 r2/G3/N3, first start)
+
+No product change. Two recovery gates on the naming path: a two-call
+naming disconnect withholds both owned rows with raw identity retained
+and explicit unavailable names, restores the exact callable, and retries
+the identical inspect to correct names in the same loop; and a guarded
+copy with `sdb.pak` removed refuses startup (exit2, empty stdout, exact
+missing path), then runs the named overview/earn route freshly after
+byte-exact same-path restore.
+
+Checkpoint file 27/27 OK (floor raised 25→27). Calculated PORT_ONLY only,
+native lookup unproven. The joined supervised envelope stays open; review
+by 1344.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1343, "iteration_id": "Iteration1343", "cycle_id": "RE-C079", "started_utc": "2026-10-28T10:41:25.290262+00:00"} -->
+
+<!-- re-report {"iteration": 1343, "iteration_id": "Iteration1343", "cycle_id": "RE-C079", "outcome": "completed", "body_sha256": "af5a7c61423be00da7e0c5f76fcd3b46e0bb660f8c0a8e177a46ba01ba495a3d"} -->
+# Iteration1343 (RE-C079 r2/G3/N3, second start)
+
+Joined C079 envelope: 59/59 checks with matching product/input/host/harness
+pins, seven ordinary-loop children (five exit0, guarded/corrupt exit2),
+passive sidecar observer on every supported command, supervised runner
+PID22240 exit0 and independent finalizer PID10584 55/55 with a distinct
+process. PIDs 14624/21860/5476/19880/5664/13908/4904; observer launcher
+`wrap_observe.py` sha
+`e1f5b81ff5b5ee314fef06e4d8cbfb0d3f7c399348f48fbc916b003a162b525b`.
+
+Two honest findings: the overview crashed on a suffix fault instead of
+showing unavailable, so `_print_owner` now treats any suffix fault as
+unavailable (the documented contract; file still 27/27); and the envelope
+observer's own row-name snapshots bypass the suffix seam, so withhold
+proof lives in stdout plus same-loop retry, not sidecar None values.
+
+Review is DUE (3/3 since baseline1341): request review next; no new RE
+until the verified decision is applied.
 <!-- /re-report -->
