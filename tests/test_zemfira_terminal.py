@@ -2046,5 +2046,45 @@ class ZemfiraTerminalTests(unittest.TestCase):
                 child.stdout.count(
                     'Page dismissed by explicit PORT_ONLY policy'), 2)
 
+    def test_load_refuses_unsettled_movement_then_settles_and_retries(self):
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
+            checkpoint_path = os.path.join(directory, 'unsettled.json')
+            output = io.StringIO()
+
+            def read_checkpoint():
+                with open(checkpoint_path, 'rb') as stream:
+                    return stream.read()
+
+            session = ZemfiraTerminalSession(checkpoint_path=checkpoint_path)
+            for row in (3, 1, 1):
+                session._choose(row, output)
+            self.assertTrue(session._save_checkpoint(output))
+            saved_bytes = read_checkpoint()
+            saved = session.snapshot()
+
+            # Stage genuinely unsettled movement through the public mover API.
+            self.assertTrue(session.movement.command_screen(514, 331, 0))
+            self.assertTrue(session.movement.moving)
+            unsettled = session.snapshot()
+            self.assertFalse(session._load_checkpoint('load', output))
+            self.assertEqual(session.snapshot(), unsettled)
+            self.assertEqual(read_checkpoint(), saved_bytes)
+            self.assertIn('Refused: load requires settled movement',
+                          output.getvalue())
+
+            # Settle through the public mover advance path, then retry load.
+            now_ms = 0
+            for _ in range(10000):
+                now_ms += 16
+                session.movement.advance(now_ms)
+                if not session.movement.moving and not session.movement.turning:
+                    break
+            self.assertFalse(session.movement.moving)
+            self.assertTrue(session._load_checkpoint('load', output))
+            loaded = session.snapshot()
+            self.assertEqual(loaded['movement']['camera'],
+                             saved['movement']['camera'])
+            self.assertEqual(loaded['party_members'], saved['party_members'])
+            self.assertEqual(read_checkpoint(), saved_bytes)
 if __name__ == '__main__':
     unittest.main()
