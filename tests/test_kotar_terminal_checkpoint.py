@@ -2107,6 +2107,52 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
                                         '(weight source unavailable).'), 1)
             self.assertEqual(
                 output.getvalue().count('25 / 1019 / 1 [Браслет Алдана'), 1)
+    def test_carried_total_joins_raw_packaged_records(self):
+        import replay.kotar_terminal as terminal
+        from pak_reader import Pak
+        from host_data import pak_data_dir
+        from item_catalog import (
+            parse_tag4_item_record, resolve_item_weight)
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-semantic-join-',
+                dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            output = io.StringIO()
+            session = terminal.KotarTerminalSession(checkpoint_path=checkpoint)
+            for row in (1, 1, 1):
+                session._choose(row, output)
+            # Independently recompute from raw packaged records: template
+            # metadata must match each live row, and the summed packaged
+            # units must equal the producer total behind the output.
+            data = pak_data_dir()
+            items_pak = Pak(os.path.join(data, 'items.pak'))
+            live_items = (
+                session.current_person_owner.current_owner.items)
+            independent_total = 0
+            for item in live_items:
+                raw = items_pak.read(
+                    'items\\data\\%d.itm' % item.item_reference)
+                template = parse_tag4_item_record(raw)
+                kind, flags, stack_limit = template['unresolved_header']
+                self.assertEqual(template['template_id'],
+                                 item.item_reference)
+                self.assertEqual(
+                    (kind, flags, stack_limit),
+                    (item.kind, item.raw_flags, item.stack_limit))
+                weight = resolve_item_weight(
+                    items_pak, item.item_reference)
+                independent_total += weight.raw_units * item.amount
+            from inventory import carried_weight
+            self.assertEqual(
+                carried_weight(
+                    session.current_person_owner.current_owner, items_pak),
+                independent_total)
+            self.assertEqual(independent_total, 1)
+            session._print_owner(output)
+            self.assertIn('Carried weight: 0.1 kg (maximum unsupported).',
+                          output.getvalue())
     def test_named_overview_survives_repeat_and_fresh_reader(self):
         runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
         with tempfile.TemporaryDirectory(
