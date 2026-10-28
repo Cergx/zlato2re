@@ -1966,7 +1966,6 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
             with open(items_copy, 'rb') as stream:
                 self.assertEqual(hashlib.sha256(stream.read()).hexdigest(),
                                  items_hash)
-            # After byte-exact restore the weight route runs with totals.
             restored = subprocess.run(
                 [sys.executable, '-B', '-m', 'replay.kotar_terminal',
                  '--checkpoint-path', checkpoint],
@@ -1977,6 +1976,53 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
             self.assertEqual(restored.stderr, '')
             self.assertIn('Carried weight: 0.0 kg', restored.stdout)
             self.assertIn('Carried weight: 0.1 kg', restored.stdout)
+    def test_ordinary_inspect_fault_recovers_with_file_kept(self):
+        import replay.kotar_terminal as terminal
+        import inventory
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-weight-loop-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            output = io.StringIO()
+            session = terminal.KotarTerminalSession(checkpoint_path=checkpoint)
+            for row in (1, 1, 1):
+                session._choose(row, output)
+            self.assertTrue(session._save_checkpoint(output))
+            with open(checkpoint, 'rb') as stream:
+                good_bytes = stream.read()
+            original_weight = inventory.carried_weight
+            hits = []
+
+            def fail_once(current_owner, items_pak):
+                hits.append(True)
+                inventory.carried_weight = original_weight
+                raise ConnectionError(
+                    'test-only one-shot aggregate disconnect')
+
+            inventory.carried_weight = fail_once
+            try:
+                # The fault runs through ordinary run()/stdin commands:
+                # first inspect withholds the total, second shows it, and
+                # the good checkpoint is preserved throughout.
+                code = session.run(stdin=io.StringIO('inspect\ninspect\n'),
+                                   stdout=output)
+            finally:
+                inventory.carried_weight = original_weight
+            self.assertEqual(code, 0)
+            self.assertIs(inventory.carried_weight, original_weight)
+            self.assertEqual(hits, [True])
+            transcript = output.getvalue()
+            self.assertEqual(
+                transcript.count('Carried weight: unknown '
+                                 '(weight source unavailable).'), 1)
+            self.assertEqual(
+                transcript.count('Carried weight: 0.1 kg '
+                                 '(maximum unsupported).'), 1)
+            self.assertEqual(
+                transcript.count('25 / 1019 / 1 [Браслет Алдана'), 2)
+            with open(checkpoint, 'rb') as stream:
+                self.assertEqual(stream.read(), good_bytes)
     def test_named_overview_survives_repeat_and_fresh_reader(self):
         runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
         with tempfile.TemporaryDirectory(
