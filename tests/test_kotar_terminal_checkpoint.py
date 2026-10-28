@@ -1031,6 +1031,50 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
                 [root['key'] for root in document['quests']['roots']], [482])
             self.assertEqual(
                 [root['key'] for root in document['diary']['roots']], [482])
+    def test_stdin_held_route_earns_resumes_and_repeats(self):
+        import replay.kotar_terminal as terminal
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-stdin-held-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            output = io.StringIO()
+            session = terminal.KotarTerminalSession(checkpoint_path=checkpoint)
+            # The whole held route runs through the ordinary run()/stdin
+            # loop: hold, earn, held observation, resume, resumed
+            # observation, retained repeat, inspection, Journal, save.
+            code = session.run(
+                stdin=io.StringIO(
+                    'clock hold\n1\n1\n1\nclock\nclock resume\nclock\n'
+                    'repeat\n1\ninspect\njournal\nsave\nquit\n'),
+                stdout=output)
+            self.assertEqual(code, 0)
+            transcript = output.getvalue()
+            clocks = [line[line.index('Clock:'):]
+                      for line in transcript.splitlines() if 'Clock:' in line]
+            self.assertEqual(len(clocks), 4)
+            # The held boundary is frozen across the earn; resume restarts
+            # from exactly that boundary instead of charging held elapsed.
+            self.assertIn('held', clocks[0])
+            self.assertEqual(clocks[0], clocks[1])
+            self.assertIn('running', clocks[2])
+            self.assertEqual(clocks[1].rsplit(' ', 2)[0],
+                             clocks[2].rsplit(' ', 2)[0])
+            self.assertEqual(clocks[2], clocks[3])
+            self.assertNotIn('Refused', transcript)
+            self.assertEqual(transcript.count('Saved '), 1)
+            self.assertEqual(
+                transcript.count('Item reference 1019 count: 1'), 1)
+            self.assertEqual(
+                transcript.count('key 482 | 11.05.1124'), 2)
+            document = _checkpoint_session(checkpoint)
+            self.assertEqual(document['admission_phase'], 'closed_repeat')
+            self.assertEqual(document['script_state']['Kotar_povtor'], 2.0)
+            self.assertEqual(
+                {row['item_reference']: row['amount']
+                 for row in document['owner']['current_owner']['items']
+                 if row['item_reference'] == 1019},
+                {1019: 1})
     def test_in_process_load_refusals_preserve_live_session(self):
         runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
         with tempfile.TemporaryDirectory(
