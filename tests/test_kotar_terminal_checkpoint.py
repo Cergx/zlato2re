@@ -1075,6 +1075,100 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
                  for row in document['owner']['current_owner']['items']
                  if row['item_reference'] == 1019},
                 {1019: 1})
+    def test_clock_hold_computation_edge_withholds_then_retries(self):
+        import replay.kotar_terminal as terminal
+        from game_clock import GameClock
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-hold-edge-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            output = io.StringIO()
+            session = terminal.KotarTerminalSession(checkpoint_path=checkpoint)
+            running_clock = list(session.clock.snapshot())
+            original_hold = GameClock.hold_at
+            hits = []
+
+            def fail_once(self, tick_ms):
+                hits.append(True)
+                GameClock.hold_at = original_hold
+                raise ConnectionError(
+                    'test-only one-shot hold computation disconnect')
+
+            GameClock.hold_at = fail_once
+            try:
+                self.assertFalse(session._clock_hold(output))
+                self.assertTrue(session.clock.active)
+                self.assertEqual(list(session.clock.snapshot()),
+                                 running_clock)
+            finally:
+                GameClock.hold_at = original_hold
+            self.assertIs(GameClock.hold_at, original_hold)
+            self.assertEqual(hits, [True])
+            # Identical ordinary hold retries in the SAME loop and holds.
+            self.assertTrue(session._clock_hold(output))
+            self.assertFalse(session.clock.active)
+            self.assertIn('clock hold failed', output.getvalue())
+            self.assertIn('(weekday 0) held.', output.getvalue())
+    def test_guarded_source_refuses_held_route_then_exact_restore(self):
+        import shutil
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-held-guarded-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            guarded = os.path.join(directory, 'guarded')
+            data = os.path.join(guarded, 'Data')
+            saves = os.path.join(guarded, 'Saves')
+            for path in (guarded, data, saves):
+                assert_writable_target(path, label='guarded input copy')
+                os.mkdir(path)
+            source_data = resolve_host_path('pak_data_dir', must_exist=True)
+            source_saves = (
+                resolve_host_path('authoritative_zlato2', must_exist=True)
+                / 'Saves')
+            for source in (
+                    [source_data / name for name in
+                     ('levels.pak', 'scripts.pak', 'sdb.pak', 'items.pak')]
+                    + sorted(path for path in source_saves.iterdir()
+                             if path.is_file()
+                             and path.suffix.lower() == '.sav')):
+                target = os.path.join(
+                    data if source.suffix.lower() == '.pak' else saves,
+                    source.name)
+                assert_writable_target(target, label='guarded input file')
+                shutil.copy2(source, target)
+            scripts_copy = os.path.join(data, 'scripts.pak')
+            with open(scripts_copy, 'rb') as stream:
+                scripts_hash = hashlib.sha256(stream.read()).hexdigest()
+            environment = os.environ.copy()
+            environment['PYTHONIOENCODING'] = 'utf-8'
+            environment['ZLATO2RE_AUTHORITATIVE_ZLATO2'] = guarded
+            os.unlink(scripts_copy)
+            try:
+                refused = subprocess.run(
+                    [sys.executable, '-B', '-m', 'replay.kotar_terminal',
+                     '--checkpoint-path', checkpoint],
+                    input='clock hold\nquit\n', capture_output=True, text=True,
+                    encoding='utf-8', timeout=120, cwd=ROOT, env=environment)
+            finally:
+                shutil.copy2(source_data / 'scripts.pak', scripts_copy)
+            self.assertEqual(refused.returncode, 2)
+            self.assertEqual(refused.stdout, '')
+            self.assertIn('Kotar terminal refused:', refused.stderr)
+            self.assertIn('scripts.pak', refused.stderr)
+            with open(scripts_copy, 'rb') as stream:
+                self.assertEqual(hashlib.sha256(stream.read()).hexdigest(),
+                                 scripts_hash)
+            restored = subprocess.run(
+                [sys.executable, '-B', '-m', 'replay.kotar_terminal',
+                 '--checkpoint-path', checkpoint],
+                input='clock hold\nclock\nclock resume\nquit\n',
+                capture_output=True, text=True, encoding='utf-8',
+                timeout=120, cwd=ROOT, env=environment)
+            self.assertEqual(restored.returncode, 0, restored.stderr)
+            self.assertIn('(weekday 0) held.', restored.stdout)
+            self.assertIn('(weekday 0) running.', restored.stdout)
     def test_in_process_load_refusals_preserve_live_session(self):
         runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
         with tempfile.TemporaryDirectory(
