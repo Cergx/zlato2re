@@ -1959,7 +1959,10 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
             self.assertEqual(refused.returncode, 2)
             self.assertEqual(refused.stdout, '')
             self.assertIn('Kotar terminal refused:', refused.stderr)
-            self.assertIn('items.pak', refused.stderr)
+            normalized_stderr = refused.stderr.replace(os.sep, '/')
+            while '//' in normalized_stderr:
+                normalized_stderr = normalized_stderr.replace('//', '/')
+            self.assertIn(items_copy.replace(os.sep, '/'), normalized_stderr)
             with open(items_copy, 'rb') as stream:
                 self.assertEqual(hashlib.sha256(stream.read()).hexdigest(),
                                  items_hash)
