@@ -23754,5 +23754,57 @@
       "No candidate-specific eligibility result, physical event producer, or downstream queued-request consumer was established.",
       "No runtime action, save write, product edit, permanent test, or C082 acceptance change occurred."
     ]
+  },
+  "ITERATION1372_C082_EVENT49_ROUTE": {
+    "schema_version": 1,
+    "cycle_id": "RE-C082",
+    "cycle_revision": 3,
+    "iteration": 1372,
+    "status": "PARTIAL_EVENT49_BRANCH_AND_QUEUE_BUILDER_TRACED",
+    "evidence": "evidence/product-iteration-1372.json",
+    "report": "runs/iteration1372-c082-event49/iteration-report.md",
+    "c081": {
+      "status": "CLOSED_COMPLETED",
+      "original_gates": 8,
+      "remaining_original_gates": 0,
+      "crosswalk": "runs/iteration1363-rl5-owner-capture/c081-acceptance-crosswalk.md"
+    },
+    "event49_route": {
+      "dispatcher": "Client.dll FUN_12060258 dispatches queued event nodes to FUN_120697ec; physical producer unknown.",
+      "handler": "For code0x49, list+0x178 uses FUN_1205e390 and refusals FUN_12061344; successful requests select mode8 or7 by this+0x1d4. Lists+0x17c and+0x180 select mode6.",
+      "eligibility": "FUN_1205e390 validates table index/occupancy and calls item-kind vtable+0x58 with the current actor for kinds0..17 and28; candidate548 result unknown.",
+      "builder": "FUN_120a38e8 writes six-word records at this+0x24 with stride0x18; downstream consumer and direction unknown.",
+      "candidate548_join_to_handler_lists": "UNKNOWN"
+    },
+    "query_integrity": {
+      "read_only_runs": [
+        "runs/iteration1372-c082-event49/",
+        "runs/iteration1372-c082-event-producer/",
+        "runs/iteration1372-c082-event49-handler/",
+        "runs/iteration1372-c082-eligibility-consumer/",
+        "runs/iteration1372-c082-event49-callsite/",
+        "runs/iteration1372-c082-eligibility-callsite/",
+        "runs/iteration1372-c082-item-request-builder/",
+        "runs/iteration1372-c082-adjacent-transfer/"
+      ],
+      "all_manifests_passed": true,
+      "positive_controls": true,
+      "project_hashes_unchanged": true,
+      "cleanup_verified": true
+    },
+    "classification": {
+      "reproduced_product_regressions": [],
+      "planned_rl5_item_action_source_gap": true,
+      "c082_acceptance_changed": false,
+      "new_requirement_or_floor": false,
+      "whole_project_complete": false
+    },
+    "review_checkpoint": {
+      "counted_starts": 10,
+      "hard_max": 10,
+      "mandatory_strategist_review_before_next_start": true,
+      "review_must_assess_proportionality_fragmentation_and_next_gameplay_direction": true,
+      "cycle_must_close_honestly": true
+    }
   }
 }

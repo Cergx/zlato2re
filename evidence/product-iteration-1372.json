@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "cycle_id": "RE-C082",
+  "cycle_revision": 3,
+  "global_milestone": "G3",
+  "iteration": 1372,
+  "outcome": "partial",
+  "substantive_start_counted": true,
+  "c081_reconciliation": {
+    "status": "CLOSED_COMPLETED",
+    "acceptance_met": true,
+    "project_complete": false,
+    "original_gate_count": 8,
+    "remaining_original_gates": [],
+    "accepted_evidence": "iteration1362 attempt4",
+    "gate_crosswalk": "runs/iteration1363-rl5-owner-capture/c081-acceptance-crosswalk.md",
+    "all_original_gates_mapped_and_satisfied": true,
+    "no_reopen_or_new_floor": true
+  },
+  "c082_acceptance": {
+    "unchanged": true,
+    "requirements": [
+      "Same-owner eligible non-quest item carried <-> equipped by ordinary action in existing RL_5.",
+      "Retain through supported movement and current-camera Zemfira dialogue/close.",
+      "Reverse action and conserve item identity/quantity.",
+      "Preserve relevant refusals and one connection-only transfer-edge fault/retry."
+    ]
+  },
+  "classification": {
+    "reproduced_product_regressions": [],
+    "planned_product_capability_gap": "Existing RL_5 still lacks an ordinary Equip/Unequip action and a supported source path for candidate548. This is an unmet planned C082 capability, not a reproduced regression.",
+    "remaining_evidence_gaps": [
+      "Fresh Hero admission path for the configured loaded RL_5 session.",
+      "Candidate548 non-quest classification and candidate-specific eligibility result; the recovered generic helper is not joined to this item or a measured result.",
+      "Binding candidate548 from live owner2/index99 to the event49 UI-list instance and its ordinary action.",
+      "Physical event producer, downstream queued-request consumer, and carried/equipped direction semantics.",
+      "A supported ordinary RL_5 item source/action and the unchanged actual-consumer movement/dialogue/reverse/conservation/refusal/fault-retry gates."
+    ],
+    "checker_or_query_failures_this_iteration": [
+      "The initial inspection looked at query-script.log rather than query-ghidra.log, where DispatchDump's decompiler body was present. The result was then read from the correct log; the Ghidra query did not fail.",
+      "The cloud find service returned HTTP402. This yielded no product or binary conclusion; local read-only Ghidra queries completed independently."
+    ]
+  },
+  "event49_static_trace": {
+    "module": "Client.dll",
+    "dispatcher": {
+      "function": "FUN_12060258",
+      "address": "0x12060258",
+      "observation": "Reads event nodes from the object at param_1+0x1b4, calls FUN_120697ec for each node, then follows the node link. The physical producer of these event49 nodes remains unknown."
+    },
+    "handler": {
+      "function": "FUN_120697ec",
+      "address": "0x120697ec",
+      "event_code": "0x49",
+      "branch_mapping": [
+        {
+          "ui_list_offset": "this+0x178",
+          "match_behavior": "Calls FUN_1205e390(index). A zero result calls FUN_12061344 and does not queue this request. A nonzero result calls FUN_120a38e8 with mode8 when this+0x1d4==0, otherwise mode7; parameters are loaded from this+0x188 and this+0x18c.",
+          "semantics": "Mode and fields are observed; direction/equipment meaning is unknown."
+        },
+        {
+          "ui_list_offset": "this+0x17c",
+          "match_behavior": "Calls FUN_120a38e8 with mode6 and fields loaded from this+0x18c and this+0x188.",
+          "semantics": "Mode and fields are observed; direction/equipment meaning is unknown."
+        },
+        {
+          "ui_list_offset": "this+0x180",
+          "match_behavior": "Calls FUN_120a38e8 with mode6 and fields loaded from this+0x184 and this+0x188.",
+          "semantics": "Mode and fields are observed; direction/equipment meaning is unknown."
+        }
+      ],
+      "candidate548_ui_list_join": "UNKNOWN"
+    },
+    "eligibility_helper": {
+      "function": "FUN_1205e390",
+      "address": "0x1205e390",
+      "observation": "Checks item-table index bounds and occupancy, obtains the indexed object, and for object kinds 0..17 or 28 invokes vtable slot +0x58 with the current actor and item index; returns nonzero when that callback does.",
+      "candidate548_result": "UNKNOWN"
+    },
+    "request_builder": {
+      "function": "FUN_120a38e8",
+      "address": "0x120a38e8",
+      "observation": "Writes six 32-bit fields into records in the array at this+0x24, with record stride 0x18. No downstream application/consumer was recovered.",
+      "direction_or_transfer_semantics": "UNKNOWN"
+    },
+    "query_runs": [
+      "runs/iteration1372-c082-event49/",
+      "runs/iteration1372-c082-event-producer/",
+      "runs/iteration1372-c082-event49-handler/",
+      "runs/iteration1372-c082-eligibility-consumer/",
+      "runs/iteration1372-c082-event49-callsite/",
+      "runs/iteration1372-c082-eligibility-callsite/",
+      "runs/iteration1372-c082-item-request-builder/",
+      "runs/iteration1372-c082-adjacent-transfer/"
+    ],
+    "all_query_manifests_passed": true,
+    "positive_control_found_for_each": true,
+    "disposable_project_content_unchanged_for_each": true,
+    "cleanup_verified_for_each": true
+  },
+  "runtime_or_input_experiment": false,
+  "production_files_changed": [],
+  "permanent_tests_changed": [],
+  "c082_acceptance_changed": false,
+  "new_requirement_or_test_floor": false,
+  "review_boundary": {
+    "cycle_id": "RE-C082",
+    "cycle_revision": 3,
+    "counted_iterations": 10,
+    "cycle_hard_max": 10,
+    "starts_since_last_review": 2,
+    "interval_N": 2,
+    "review_due_after_iteration": 1372,
+    "mandatory_review_before_next_start": true,
+    "hard_max_requires_honest_cycle_close": true,
+    "required_review_assessment": [
+      "C082 unchanged acceptance completeness and evidence gaps versus product capability gaps and checker/tool errors.",
+      "Verification proportionality, repeated fragmentation, and whether grouped stages produce meaningful game-facing progress.",
+      "The usefulness of the next direction for the playable gameplay spine; choose terminal polish only with a concrete gameplay dependency."
+    ],
+    "accounting_and_acceptance_preservation": "Retain all ten C082 starts and all original acceptance. At the hard maximum, close honestly; do not extend or create another C082 start."
+  },
+  "iteration_report": "runs/iteration1372-c082-event49/iteration-report.md",
+  "state_integrity": {
+    "recorded_at_iteration": 1372,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135
+  }
+}

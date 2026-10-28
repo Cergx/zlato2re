@@ -222,3 +222,17 @@ C082 acceptance is unchanged. No new requirement, assertion floor, permanent tes
 
 See `evidence/product-iteration-1371.json`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1372, "iteration_id": "Iteration1372", "cycle_id": "RE-C082", "started_utc": "2026-10-28T20:50:35.154383+00:00"} -->
+
+<!-- re-report {"iteration": 1372, "iteration_id": "Iteration1372", "cycle_id": "RE-C082", "outcome": "partial", "body_sha256": "baffb36caf95d4c92f0f08024fd939a9c3cf891298e38389a935782ba455f9b6"} -->
+# Iteration 1372 — PARTIAL
+
+RE-C082 r3/G3, tenth and final counted start (begin `2026-10-28T20:50:35.154383Z`). C081 remains CLOSED COMPLETED: all eight original gates are satisfied by Iter1362 attempt4; zero remain. The sole gate crosswalk is `runs/iteration1363-rl5-owner-capture/c081-acceptance-crosswalk.md`.
+
+One grouped, read-only Client.dll trace followed event dispatch (`FUN_12060258`) to handler `FUN_120697ec`, event `0x49`, eligibility helper `FUN_1205e390`, and request builder `FUN_120a38e8`. A match in UI list `this+0x178` passes the helper; failure calls `FUN_12061344`, success queues mode 8 or 7 according to `this+0x1d4`. Matches in `this+0x17c` or `this+0x180` queue mode 6. The builder writes six-word records at `this+0x24`, stride `0x18`. These are structural facts, not direction/action semantics: the physical event producer, downstream request consumer, candidate548's gate result, and its join to these UI lists remain unknown.
+
+No C082 regression was reproduced. RL_5 still lacks an ordinary item action/source: a planned capability gap, not a reproduced defect. Non-quest status, candidate-specific eligibility, source/action, and all unchanged consumer gates remain unproven. Eight read-only Ghidra manifests passed positive-control, hash-preservation, and cleanup checks. The cloud `find` call returned HTTP402; it is not product evidence. No runtime input, code/test change, acceptance change, or new floor.
+
+At 10/10, mandatory fresh `re-strategist` review must close C082 honestly and select the next connected gameplay-spine task before any further start. Whole project remains incomplete.
+<!-- /re-report -->
