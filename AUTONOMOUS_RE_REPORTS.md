@@ -182,3 +182,43 @@ C082 acceptance is unchanged. No new requirement, assertion floor, permanent tes
 
 See `evidence/product-iteration-1370.json`; C081 crosswalk above remains the only consolidated C081 list.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1371, "iteration_id": "Iteration1371", "cycle_id": "RE-C082", "started_utc": "2026-10-28T20:12:13.087908+00:00"} -->
+
+<!-- re-report {"iteration": 1371, "iteration_id": "Iteration1371", "cycle_id": "RE-C082", "outcome": "partial", "body_sha256": "471a7366a62b94483c374359c61c9f5720964c0c4aafcb97dab757ab9d1ccd22"} -->
+# RE-C082 Iteration 1371 — PARTIAL
+
+## C081 reconciliation
+
+C081 remains CLOSED COMPLETED (`acceptance_met:true`, `project_complete:false`); no original requirement remains. The existing single crosswalk, `runs/iteration1363-rl5-owner-capture/c081-acceptance-crosswalk.md`, maps all eight original gates to accepted iteration1362 attempt4 evidence. No C081 product defect was demonstrated; no gate, requirement, or test floor was reopened.
+
+## Joined configured save to live owner source
+
+The recovery probe is `runs/iteration1371-c082-owner-source-action/slot1-owner-probe.py`; its result is `runs/iteration1371-c082-owner-source-action/slot1-owner-probe.json`. It performs read-only parsing only and writes no input.
+
+Configured `Saves/slot1.sav` (`495544` bytes; SHA-256 `a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c`) parses as world tag `BT_SCRN`. Its BT_HERO root `+0x10` owner group contains `124` saved rows, including exactly one `(kind 0, reference 548, amount 1)` row. The disposable runtime-work copy has the same hash, size, parsed owner count, and candidate row.
+
+Against the retained Iteration1368 same-session slot1 capture (`runs/iteration1368-c082-action-source/attempt2/loaded-owners.json`), selected party ID1 joins Server actor key1 named Hero; actor `+0x10` is owner2 (`0x4196758`). Live owner2 contains `124` validated rows, including candidate `(slot 99, kind 0, reference 548, amount 1, flags 132)`. The full `(kind, reference, amount)` multiset matches the configured saved root group exactly. This closes the configured-save → same-session Hero/owner2 → live candidate source binding for this one item row. It does not establish the fresh Hero admission path, formal non-quest classification, candidate-specific eligibility, carried/equipped direction, request application, or an ordinary action.
+
+The configured `items\data\548.itm` record is unchanged: `195` bytes, SHA-256 `cdb4b4ab504ff23c6206faa005e51eba6cf958a5c3ef651aa336e2137d2e2bf5`, Tag4/template548, unresolved header `[0,132,1]`, weight `26`, puppet path `puppet\mechi\odnoruch\zoloto\01.bmp`, icon path `T_SWORD\One_handed\Zoloto\01.bmp`, and a `100`-byte opaque tail. Tag/tail semantics remain unresolved, so this is not a weapon-equippability proof.
+
+## C082 acceptance-to-evidence map
+
+| Unchanged requirement | Evidence and status |
+|---|---|
+| Same-owner, eligible non-quest item carried↔equipped by an ordinary action in RL_5 | **Not accepted.** Save→live owner membership and the packaged sword resource are bound for candidate548; non-quest classification, candidate-specific eligibility, source/destination consumer semantics, and RL_5 action/source are not. |
+| Preserve through supported movement and current-camera Zemfira dialogue/close | **Not exercised for C082.** No forward item transition was proven. |
+| Reverse action and conserve identity/quantity | **Not exercised.** No forward transition exists to reverse. |
+| Relevant refusals and one connection-only transfer-edge fault/retry | **Not exercised for C082.** C081 fault evidence is not a substitute for this item-action edge. |
+
+C082 acceptance is unchanged. No new requirement, assertion floor, permanent test, or implementation was added.
+
+## Classification, tooling, and accounting
+
+- **C081:** no remaining original gates; no demonstrated product defect.
+- **C082 product regression:** none reproduced. The absent RL_5 item action/source is a planned capability gap.
+- **Tool/checker failures:** one probe run failed on a missing `automation` import path before parsing; the corrected script completed and is retained. This is a local harness error, not product evidence.
+- Iteration1371 is the ninth counted C082 start (9/10), completing the first r3 interval start (1/2). The factual STATE header advances 1370→1371. Next1372 is the final available start and the mandatory review boundary; no additional work may begin without the fresh verified `re-strategist` review. Keep C082 r3 and every start; no reporting/cycle closure is due. The whole project remains incomplete.
+
+See `evidence/product-iteration-1371.json`.
+<!-- /re-report -->

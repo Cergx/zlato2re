@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "cycle_id": "RE-C082",
+  "cycle_revision": 3,
+  "global_milestone": "G3",
+  "iteration": 1371,
+  "outcome": "partial",
+  "substantive_start_counted": true,
+  "c081_reconciliation": {
+    "status": "CLOSED_COMPLETED",
+    "acceptance_met": true,
+    "project_complete": false,
+    "original_gate_count": 8,
+    "remaining_original_gates": [],
+    "accepted_evidence": "iteration1362 attempt4",
+    "gate_crosswalk": "runs/iteration1363-rl5-owner-capture/c081-acceptance-crosswalk.md",
+    "review": "reviews/review-RE-C081-r4.md",
+    "no_reopen_or_new_floor": true
+  },
+  "c082_acceptance": {
+    "unchanged": true,
+    "requirements": [
+      "Same-owner eligible non-quest item carried <-> equipped by ordinary action in existing RL_5.",
+      "Retain through supported movement and current-camera Zemfira dialogue/close.",
+      "Reverse action and conserve item identity/quantity.",
+      "Preserve relevant refusals and one connection-only transfer-edge fault/retry."
+    ]
+  },
+  "classification": {
+    "reproduced_product_regressions": [],
+    "planned_product_capability_gap": "Existing RL_5 still lacks an ordinary Equip/Unequip action and a supported source path for candidate548. This is an unmet planned C082 capability, not a reproduced regression.",
+    "remaining_evidence_gaps": [
+      "Fresh Hero admission path for the configured loaded RL_5 session.",
+      "Formal non-quest classification and candidate548-specific native eligibility result; the generic predicate remains unjoined to this item and live actor stats.",
+      "Carried/equipped container identity and downstream queued-request application/destination semantics.",
+      "A supported ordinary RL_5 source/action for this candidate.",
+      "Unchanged actual-consumer action, movement/dialogue/close, reverse/conservation, relevant refusal, and connection-only fault/retry acceptance."
+    ],
+    "checker_or_query_failures_this_iteration": [
+      "The first 1371 probe run failed before parsing because the script did not put the project root on the module path for automation.host_paths. The corrected retained script completed; this is a local harness error, not product evidence."
+    ]
+  },
+  "save_to_live_owner_join": {
+    "probe": "runs/iteration1371-c082-owner-source-action/slot1-owner-probe.py",
+    "result": "runs/iteration1371-c082-owner-source-action/slot1-owner-probe.json",
+    "parser": "save_reader.load + load_hero_wallet; BT_HERO root +0x10 group",
+    "configured_save": {
+      "relative_path": "Saves/slot1.sav",
+      "file_bytes": 495544,
+      "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "world_tag": "BT_SCRN",
+      "root_owner_group_item_count": 124,
+      "candidate_548_rows": [
+        {
+          "kind": 0,
+          "reference": 548,
+          "amount": 1
+        }
+      ]
+    },
+    "disposable_runtime_work_copy": {
+      "relative_path": "Saves/slot1.sav",
+      "file_bytes": 495544,
+      "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "matches_configured": true
+    },
+    "retained_same_session_capture": "runs/iteration1368-c082-action-source/attempt2/loaded-owners.json",
+    "selected_party_id": 1,
+    "server_actor_name": "Hero",
+    "actor_owner_plus_10": 2,
+    "owner2_pointer": "0x4196758",
+    "native_owner2_item_count": 124,
+    "kind_reference_amount_multiset_matches": true,
+    "candidate_548_native_rows": [
+      {
+        "slot": 99,
+        "kind": 0,
+        "reference": 548,
+        "amount": 1,
+        "flags": 132
+      }
+    ],
+    "interpretation": "Configured-save to same-session Hero/owner2 to live candidate membership is bound for this one item row; fresh admission, quest/eligibility/container/action semantics remain unresolved.",
+    "writes_to_inputs": false
+  },
+  "candidate_record": {
+    "archive": "items.pak",
+    "member": "items\\data\\548.itm",
+    "length": 195,
+    "sha256": "cdb4b4ab504ff23c6206faa005e51eba6cf958a5c3ef651aa336e2137d2e2bf5",
+    "matches_iteration1370_sha256": true,
+    "tag": 4,
+    "template_id": 548,
+    "unresolved_header": [
+      0,
+      132,
+      1
+    ],
+    "weight_units": 26,
+    "puppet_path": "puppet\\mechi\\odnoruch\\zoloto\\01.bmp",
+    "icon_path": "T_SWORD\\One_handed\\Zoloto\\01.bmp",
+    "opaque_tail_bytes": 100,
+    "opaque_tail_sha256": "1afde5470677c1989231de4c1327cbb1d161c762d3ed0d5cd4da2c05814d26dd",
+    "quest_or_equip_semantics": "UNKNOWN; header/tail semantics remain unresolved"
+  },
+  "runtime_or_input_experiment": false,
+  "production_files_changed": [],
+  "permanent_tests_changed": [],
+  "c082_acceptance_changed": false,
+  "new_requirement_or_test_floor": false,
+  "review_boundary": {
+    "cycle_id": "RE-C082",
+    "cycle_revision": 3,
+    "counted_iterations": 9,
+    "cycle_hard_max": 10,
+    "starts_since_last_review": 1,
+    "interval_N": 2,
+    "next_iteration": 1372,
+    "review_due_after_iteration": 1372,
+    "mandatory_review_before_further_RE_start": true,
+    "accounting_and_acceptance_preservation": "Keep RE-C082 r3, all nine counted starts and the original acceptance; do not reset accounting, split checks into starts, or add criteria without a reviewed plan revision."
+  },
+  "iteration_report": "runs/iteration1371-c082-owner-source-action/iteration-report.md",
+  "state_integrity": {
+    "recorded_at_iteration": 1371,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135
+  }
+}
