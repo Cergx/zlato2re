@@ -352,8 +352,20 @@ class KotarTerminalSession:
         else:
             print('Items (kind/reference/amount):', file=stream)
             for item in current.items:
-                print('  %d / %d / %d' % (
-                    item.kind, item.item_reference, item.amount), file=stream)
+                print('  %d / %d / %d%s' % (
+                    item.kind, item.item_reference, item.amount,
+                    self._owned_row_name_suffix(item)), file=stream)
+
+    def _owned_row_name_suffix(self, item):
+        # Resource-derived name beside the raw row; unavailable names stay
+        # explicit and never omit the row or fabricate a human name.
+        try:
+            display_name = item_catalog.resolve_item_display_name(
+                self.sdb, item.kind, item.item_reference)
+        except (OSError, KeyError, ValueError):
+            return ' [name unavailable]'
+        return ' [%s (%s)]' % (
+            display_name.text, display_name.evidence_level)
 
     def _print_owned_item(self, reference, stream):
         owner = self.current_person_owner

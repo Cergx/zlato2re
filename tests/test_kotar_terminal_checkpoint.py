@@ -1124,6 +1124,35 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
             self.assertEqual(
                 document['delivery']['generation'],
                 document['presentation']['mirror_id'])
+    def test_inspect_overview_names_rows_beside_raw_identity(self):
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-named-overview-',
+                dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            child = _run_terminal(
+                'inspect\n1\n1\n1\ninspect\ninspect 1019\nquit\n',
+                '--checkpoint-path', checkpoint)
+            self.assertEqual(child.returncode, 0,
+                             child.stdout + child.stderr)
+            self.assertEqual(child.stderr, '')
+            # Money-only owner first, then the earned bracelet beside raw rows.
+            self.assertEqual(
+                child.stdout.count('18 / 812 / 1000 '
+                                   '[Деньги (STRONG_INFERENCE; native lookup '
+                                   'unproven)]'), 2)
+            self.assertEqual(
+                child.stdout.count('25 / 1019 / 1 '
+                                   '[Браслет Алдана (STRONG_INFERENCE; native '
+                                   'lookup unproven)]'), 1)
+            # The existing detail command still resolves the same name.
+            self.assertIn('Name: Браслет Алдана (STRONG_INFERENCE; native '
+                          'lookup unproven).', child.stdout)
+            # No reward duplication and no checkpoint write from inspection.
+            # (The count line prints once: only the post-earn inspect owns it.)
+            self.assertEqual(
+                child.stdout.count('Item reference 1019 count: 1'), 1)
+            self.assertFalse(os.path.exists(checkpoint))
     def test_clock_hold_computation_edge_withholds_then_retries(self):
         import replay.kotar_terminal as terminal
         from game_clock import GameClock
