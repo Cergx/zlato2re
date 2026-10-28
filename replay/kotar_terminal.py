@@ -434,6 +434,16 @@ class KotarTerminalSession:
                 print('  %d / %d / %d%s' % (
                     item.kind, item.item_reference, item.amount,
                     suffix), file=stream)
+        try:
+            from inventory import carried_weight
+            total_units = carried_weight(current, self.items)
+        except (OSError, KeyError, ValueError, AttributeError, TypeError):
+            # Unknown aggregate stays explicit; never a silent partial total.
+            print('Carried weight: unknown (weight source unavailable).',
+                  file=stream)
+        else:
+            print('Carried weight: %.1f kg (maximum unsupported).'
+                  % (total_units / 10.0), file=stream)
 
     def _owned_row_name_suffix(self, item):
         # Resource-derived name beside the raw row; unavailable names stay

@@ -1847,6 +1847,28 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
                  for row in document['owner']['current_owner']['items']
                  if row['item_reference'] == 1019},
                 {1019: 1})
+    def test_inspect_shows_carried_total_from_live_rows(self):
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-carried-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            child = _run_terminal(
+                'inspect\n1\n1\n1\ninspect\nrepeat\n1\ninspect\nsave\nquit\n',
+                '--checkpoint-path', checkpoint)
+            self.assertEqual(child.returncode, 0,
+                             child.stdout + child.stderr)
+            self.assertEqual(child.stderr, '')
+            # Money-only owner carries 0.0kg; the one-bracelet owner 0.1kg;
+            # the retained repeat does not accumulate weight.
+            self.assertEqual(
+                child.stdout.count('Carried weight: 0.0 kg '
+                                   '(maximum unsupported).'), 1)
+            self.assertEqual(
+                child.stdout.count('Carried weight: 0.1 kg '
+                                   '(maximum unsupported).'), 2)
+            self.assertNotIn('unknown', child.stdout)
+            document = _checkpoint_session(checkpoint)
+            self.assertEqual(document['admission_phase'], 'closed_repeat')
     def test_named_overview_survives_repeat_and_fresh_reader(self):
         runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
         with tempfile.TemporaryDirectory(
