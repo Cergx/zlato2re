@@ -98,10 +98,18 @@ class KotarTerminalSession:
     def _checkpoint_candidate(self, path):
         # All fallible work (read, strict decode, resource identity) finishes
         # here; nothing live is touched before the caller publishes.
+        # PAKs are re-read from their configured paths per load so a removed
+        # required source fails real candidate loading instead of hiding
+        # behind startup-retained objects.
+        data = pak_data_dir()
+        levels = Pak(os.path.join(data, 'levels.pak'))
+        scripts = Pak(os.path.join(data, 'scripts.pak'))
+        sdb = Pak(os.path.join(data, 'sdb.pak'))
+        items = Pak(os.path.join(data, 'items.pak'))
         restored = load_checkpoint(
             path,
             lambda references: _kotar_checkpoint_resource_blobs(
-                self.levels, self.scripts, self.sdb, self.items, references),
+                levels, scripts, sdb, items, references),
             _tick_ms())
         if not isinstance(restored, KotarSessionCheckpoint):
             raise ValueError('checkpoint returned an unsupported session')
@@ -233,11 +241,11 @@ class KotarTerminalSession:
         try:
             path = _project_output_dir(self.checkpoint_path)
             candidate = self._checkpoint_candidate(path)
+            self._apply_checkpoint(candidate)
         except (OSError, ValueError, KeyError) as error:
             print('Checkpoint load refused: not loaded (%s); state unchanged.'
                   % error, file=stream)
             return False
-        self._apply_checkpoint(candidate)
         print('Loaded calculated Kotar session from %s '
               '(PORT_ONLY; not a native load).' % path, file=stream)
         return True

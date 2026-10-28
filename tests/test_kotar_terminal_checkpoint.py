@@ -756,6 +756,153 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
             saved = _checkpoint_session(checkpoint)
             self.assertEqual(saved['admission_phase'], 'closed_initial')
 
+    def test_in_process_load_publication_edge_withholds_then_retries(self):
+        import replay.kotar_terminal as terminal
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-load-edge-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            output = io.StringIO()
+            session = terminal.KotarTerminalSession(checkpoint_path=checkpoint)
+            for row in (1, 1, 1):
+                session._choose(row, output)
+            self.assertTrue(session._save_checkpoint(output))
+            with open(checkpoint, 'rb') as stream:
+                good_bytes = stream.read()
+            progressed = (session.phase, session.current_person_owner.person_name)
+
+            original_apply = terminal.KotarTerminalSession._apply_checkpoint
+            hits = []
+
+            def fail_once(self, candidate):
+                hits.append(True)
+                terminal.KotarTerminalSession._apply_checkpoint = original_apply
+                raise ConnectionError(
+                    'test-only one-shot load publication disconnect')
+
+            terminal.KotarTerminalSession._apply_checkpoint = fail_once
+            try:
+                self.assertFalse(session._load_checkpoint('load', output))
+                self.assertEqual(
+                    (session.phase, session.current_person_owner.person_name),
+                    progressed)
+                with open(checkpoint, 'rb') as stream:
+                    self.assertEqual(stream.read(), good_bytes)
+            finally:
+                terminal.KotarTerminalSession._apply_checkpoint = original_apply
+            self.assertIs(terminal.KotarTerminalSession._apply_checkpoint,
+                          original_apply)
+            self.assertEqual(hits, [True])
+            self.assertTrue(session._load_checkpoint('load', output))
+            self.assertEqual(session.phase, 'closed_initial')
+            self.assertEqual(session.current_person_owner.person_name, 'Hero')
+            with open(checkpoint, 'rb') as stream:
+                self.assertEqual(stream.read(), good_bytes)
+            self.assertIn('Checkpoint load refused: not loaded', output.getvalue())
+            self.assertIn('Loaded calculated Kotar session from',
+                          output.getvalue())
+
+    def test_in_process_load_invalid_file_refuses_then_exact_retry(self):
+        import replay.kotar_terminal as terminal
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-load-invalid-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            output = io.StringIO()
+            session = terminal.KotarTerminalSession(checkpoint_path=checkpoint)
+            for row in (1, 1, 1):
+                session._choose(row, output)
+            self.assertTrue(session._save_checkpoint(output))
+            with open(checkpoint, 'rb') as stream:
+                good_bytes = stream.read()
+            progressed = (session.phase, session.current_person_owner.person_name)
+
+            aside = checkpoint + '.good'
+            os.rename(checkpoint, aside)
+            try:
+                with open(checkpoint, 'wb') as stream:
+                    stream.write(b'{"format":')
+                self.assertFalse(session._load_checkpoint('load', output))
+                self.assertEqual(
+                    (session.phase, session.current_person_owner.person_name),
+                    progressed)
+            finally:
+                os.unlink(checkpoint)
+                os.rename(aside, checkpoint)
+            with open(checkpoint, 'rb') as stream:
+                self.assertEqual(stream.read(), good_bytes)
+            self.assertTrue(session._load_checkpoint('load', output))
+            self.assertEqual(session.phase, 'closed_initial')
+
+    def test_in_process_load_missing_source_refuses_then_exact_retry(self):
+        import replay.kotar_terminal as terminal
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-load-guarded-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            guarded = os.path.join(directory, 'guarded')
+            data = os.path.join(guarded, 'Data')
+            saves = os.path.join(guarded, 'Saves')
+            for path in (guarded, data, saves):
+                assert_writable_target(path, label='guarded input copy')
+                os.mkdir(path)
+            import shutil
+            source_data = resolve_host_path('pak_data_dir', must_exist=True)
+            source_saves = (
+                resolve_host_path('authoritative_zlato2', must_exist=True)
+                / 'Saves')
+            for source in (
+                    [source_data / name for name in
+                     ('levels.pak', 'scripts.pak', 'sdb.pak', 'items.pak')]
+                    + sorted(path for path in source_saves.iterdir()
+                             if path.is_file() and path.suffix.lower() == '.sav')):
+                target = os.path.join(
+                    data if source.suffix.lower() == '.pak' else saves,
+                    source.name)
+                assert_writable_target(target, label='guarded input file')
+                shutil.copy2(source, target)
+            scripts_copy = os.path.join(data, 'scripts.pak')
+            with open(scripts_copy, 'rb') as stream:
+                scripts_bytes = stream.read()
+            scripts_hash = hashlib.sha256(scripts_bytes).hexdigest()
+            assert_writable_target(scripts_copy, label='guarded source check')
+
+            output = io.StringIO()
+            with patch.dict(os.environ, {'ZLATO2RE_AUTHORITATIVE_ZLATO2':
+                                         guarded}):
+                session = terminal.KotarTerminalSession(
+                    checkpoint_path=checkpoint)
+                for row in (1, 1, 1):
+                    session._choose(row, output)
+                self.assertTrue(session._save_checkpoint(output))
+                with open(checkpoint, 'rb') as stream:
+                    good_bytes = stream.read()
+                progressed = (session.phase,
+                              session.current_person_owner.person_name)
+
+                os.unlink(scripts_copy)
+                try:
+                    self.assertFalse(session._load_checkpoint('load', output))
+                    self.assertEqual(
+                        (session.phase,
+                         session.current_person_owner.person_name),
+                        progressed)
+                    with open(checkpoint, 'rb') as stream:
+                        self.assertEqual(stream.read(), good_bytes)
+                finally:
+                    with open(scripts_copy, 'wb') as stream:
+                        stream.write(scripts_bytes)
+                with open(scripts_copy, 'rb') as stream:
+                    self.assertEqual(
+                        hashlib.sha256(stream.read()).hexdigest(), scripts_hash)
+                self.assertTrue(session._load_checkpoint('load', output))
+                self.assertEqual(session.phase, 'closed_initial')
+                self.assertEqual(session.current_person_owner.person_name, 'Hero')
+            self.assertIn('Checkpoint load refused: not loaded',
+                          output.getvalue())
         outside = os.path.join(
             os.path.dirname(ROOT), 'zlato2re-outside-terminal-checkpoint.json')
         self.assertNotEqual(os.path.commonpath((ROOT, outside)), ROOT)
