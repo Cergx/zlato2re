@@ -1,8 +1,8 @@
-<!-- re-reports {"cycle_id":"RE-C081","revision":3,"review_baseline":1358,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C081","revision":4,"review_baseline":1360,"N":2} -->
 
 # Active autonomous RE iteration reports
 
-C081r3/G3/N3, original baseline1354, review baseline1358; four COMPLETED starts/reports1355-1358 preserved, none unfinished; first1359/by1361.
+C081r4/G3/N2, original baseline1354, review baseline1360; six COMPLETED starts/reports1355-1360 preserved, none unfinished; first1361/by1362.
 Coherent outcome: read-only carried-weight total from the live earned owner
 in the EXISTING foreground-free Kotar terminal. Money-only 0kg, one bracelet
 0.1kg, repeat/resume without accumulation, fault/guarded refusal/retry,
@@ -79,4 +79,33 @@ identical before and after.
 
 Checkpoint file 45/45 OK (floor raised 44→45). Calculated PORT_ONLY only.
 Envelope and review remain; review by 1359.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1359, "iteration_id": "Iteration1359", "cycle_id": "RE-C081", "started_utc": "2026-10-28T12:54:42.547848+00:00"} -->
+
+<!-- re-report {"iteration": 1359, "iteration_id": "Iteration1359", "cycle_id": "RE-C081", "outcome": "completed", "body_sha256": "f759c30618e612c20ee1b5e0c4a19fd59199207c1eb998227133ee980d41b1b2"} -->
+# Iteration1359 (RE-C081 r3/G3/N3, first start)
+
+No product change. Immediate full-state preservation: eleven live fields
+snapshotted immediately before and after the faulted inspect are exactly
+equal — no field moves while the total is withheld — with the bracelet
+row still named.
+
+Checkpoint file 46/46 OK (floor raised 45→46). Calculated PORT_ONLY only.
+Semantic joins and review remain; review by 1361.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1360, "iteration_id": "Iteration1360", "cycle_id": "RE-C081", "started_utc": "2026-10-28T12:56:56.806047+00:00"} -->
+
+<!-- re-report {"iteration": 1360, "iteration_id": "Iteration1360", "cycle_id": "RE-C081", "outcome": "completed", "body_sha256": "4fd18fd042f177f8d8088452b06e2e5fdad3aa08cba0c5950b2b0a513c7de913"} -->
+# Iteration1360 (RE-C081 r3/G3/N3, second start)
+
+No product change. Independent semantic joins: each raw packaged Tag4
+record is parsed independently, its template metadata matched to the
+live row (reference, kind, flags, stack limit), and the packaged units
+summed — the independent total (1 unit) equals the producer total and
+the printed 0.1kg.
+
+Checkpoint file 47/47 OK (floor raised 46→47). Calculated PORT_ONLY only.
+Retained envelope and review remain; review by 1361.
 <!-- /re-report -->

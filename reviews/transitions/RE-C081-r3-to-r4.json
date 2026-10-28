@@ -1,0 +1,62 @@
+{
+  "acceptance_met": false,
+  "active_reports_changed_only_metadata": true,
+  "active_reports_reset": false,
+  "application_owner": "default",
+  "application_performed": false,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C081/task-plan-r3.md",
+      "sha256": "26dd0070b3633edd7cd7844410b9e5e774d80b4bf1f6fc9415dcad8f3568cc18"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C081/iteration-reports-pre-r4.md",
+      "sha256": "aa0ff139c4c57d56b8188448667c770b17554d51e0d6cf5ae133f989de08bb00"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C081/revision3-closure.json",
+      "sha256": "522d0749b9a06dc8653103ca0f7ece9591b04c33eb1a43cf9be983fa459138a0"
+    }
+  ],
+  "canonical_start_report_tail_byte_identical": true,
+  "closed_cycle": null,
+  "counted_cycle_starts": 6,
+  "cycle_hard_max": 10,
+  "cycle_id": "RE-C081",
+  "cycle_remains_open": true,
+  "decision": "revise_approach",
+  "disposition_path": "reviews/archive/RE-C081/revision3-closure.json",
+  "disposition_sha256": "522d0749b9a06dc8653103ca0f7ece9591b04c33eb1a43cf9be983fa459138a0",
+  "global_plan_sha256": "27fd99ebf8122a27e631cf7d1d517225342cacc5924ab7bc58fc4fc999636e18",
+  "kind": "in_cycle_plan_revision",
+  "next_cycle": "RE-C081",
+  "next_plan_sha256": "886b131ea5a248d92fd540220fd7d8c79477e40920e3256e7160f1276b4563a2",
+  "pre_revision_path": "reviews/transitions/RE-C081-r3-to-r4.pre-revision.json",
+  "pre_revision_sha256": "108f534b0732d2ce8217f79f9944a4d268ca4892d9a863b6cec1c35574190691",
+  "preserved_iterations": [
+    1355,
+    1356,
+    1357,
+    1358,
+    1359,
+    1360
+  ],
+  "project_complete": false,
+  "reporter_inputs_path": null,
+  "reporter_required": false,
+  "reports_sha256": "a9bffd23723e8075513ab6a37bdd79fb67fde30017585f049a7b69e7ebdf89d3",
+  "required_default_alignment": "Keep factual Iteration1360 and ALL six canonical COMPLETED starts/reports1355-1360, none unfinished. ONE Current NEXT C081r4/G3/N2, original baseline1354/review1360, 6/10 consumed, 0/2 interval, first1361/review-by1362. Verify actual specialist bridge plus verify-revision, then revise before begin1361. Prove ordinary-child preservation and raw-byte semantic decoding with the retained envelope. NO activate, REPORTS reset, reporter or RESULTS_RU block.",
+  "review_baseline": 1360,
+  "review_budget": 2,
+  "review_path": "reviews/review-RE-C081-r3.md",
+  "review_sha256": "713eaa183b056fe3db797f61998296bce0bc20c3936b47818f767e6455794b94",
+  "review_verification_path": "reviews/archive/RE-C081/review-verification-r3.json",
+  "review_verification_sha256": "8e8ab887ae5bae8720e5cff81b219d3d78fefce89c1abfbb59591b20e9e8c49d",
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C081-r3-to-r4",
+  "user_actions_sha256": "f9a7794339a036ce62ad46e5da13aad1ec6a8443af183d701a99285dee247d97"
+}
