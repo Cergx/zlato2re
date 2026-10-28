@@ -907,6 +907,57 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
                           output.getvalue())
             self.assertIn('Refused: the supported settled repeat is '
                           'unavailable; state unchanged.', output.getvalue())
+    def test_in_process_load_preparation_edge_withholds_then_retries(self):
+        import replay.kotar_terminal as terminal
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-preparation-edge-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            output = io.StringIO()
+            session = terminal.KotarTerminalSession(checkpoint_path=checkpoint)
+            for row in (1, 1, 1):
+                session._choose(row, output)
+            self.assertTrue(session._save_checkpoint(output))
+            with open(checkpoint, 'rb') as stream:
+                good_bytes = stream.read()
+            progressed = (session.phase,
+                          session.current_person_owner.person_name)
+
+            original_prepared = (
+                terminal.KotarTerminalSession.__dict__['_prepared_live_fields'])
+            hits = []
+
+            def fail_once(restored):
+                hits.append(True)
+                terminal.KotarTerminalSession._prepared_live_fields = (
+                    original_prepared)
+                raise ConnectionError(
+                    'test-only one-shot candidate preparation disconnect')
+
+            terminal.KotarTerminalSession._prepared_live_fields = (
+                staticmethod(fail_once))
+            try:
+                self.assertFalse(session._load_checkpoint('load', output))
+                self.assertEqual(
+                    (session.phase, session.current_person_owner.person_name),
+                    progressed)
+                with open(checkpoint, 'rb') as stream:
+                    self.assertEqual(stream.read(), good_bytes)
+            finally:
+                terminal.KotarTerminalSession._prepared_live_fields = (
+                    original_prepared)
+            self.assertIsInstance(
+                terminal.KotarTerminalSession.__dict__['_prepared_live_fields'],
+                staticmethod)
+            self.assertEqual(hits, [True])
+            # Immediate same-loop retry after the exact descriptor restore.
+            self.assertTrue(session._load_checkpoint('load', output))
+            self.assertEqual(session.phase, 'closed_initial')
+            self.assertEqual(session.current_person_owner.person_name, 'Hero')
+            self.assertIn('Checkpoint load refused: not loaded', output.getvalue())
+            self.assertIn('Loaded calculated Kotar session from',
+                          output.getvalue())
     def test_in_process_load_refusals_preserve_live_session(self):
         runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
         with tempfile.TemporaryDirectory(
