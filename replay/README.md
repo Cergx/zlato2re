@@ -1614,6 +1614,15 @@ downtime is not charged. Only explicit `save` writes; quit and EOF never
 autosave. This is calculated PORT_ONLY continuity, not a native `.sav` or
 whole-world restore.
 
+The same terminal also accepts explicit `load` at a closed boundary. It
+reloads the terminal's configured checkpoint path in the SAME process: the
+complete replacement (strict decode, resource identity and admission checks)
+is prepared and verified before the single publication step, so a refused
+load keeps the old live session unchanged. Startup `--resume-checkpoint`
+and in-process `load` share the same validated candidate/publication
+contract. Load takes no path argument and refuses during an active page,
+malformed input, or a corrupt checkpoint.
+
 Iteration1283 exercised real terminal processes over stdin/stdout. The fresh
 session selected generated replies `0x3551, 0x3AAD, 0x3583`, saved
 `closed_initial`, and a fresh resume inspected Hero money1000, item1019/1, and

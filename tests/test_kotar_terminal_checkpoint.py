@@ -710,7 +710,52 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
                 resumed.stdout.count('key 482 | 11.05.1124'), 1)
             self.assertEqual(_checkpoint_bytes(checkpoint), repeat_bytes)
 
-    def test_resume_outside_project_refuses_before_terminal_admission(self):
+    def test_in_process_load_replaces_repeat_with_initial_and_continues(self):
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-inprocess-load-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            child = _run_terminal(
+                '1\n1\n1\nsave\nrepeat\n1\nload\ninspect\nrepeat\n1\nsave\nquit\n',
+                '--checkpoint-path', checkpoint)
+            self.assertEqual(child.returncode, 0,
+                             child.stdout + child.stderr)
+            self.assertEqual(child.stderr, '')
+            self.assertNotIn('Refused', child.stdout)
+            self.assertEqual(
+                child.stdout.count('Loaded calculated Kotar session from'), 1)
+            self.assertEqual(
+                child.stdout.count('Item reference 1019 count: 1'), 1)
+            self.assertEqual(
+                child.stdout.count('key 482 | 11.05.1124'), 1)
+            final = _checkpoint_session(checkpoint)
+            self.assertEqual(final['admission_phase'], 'closed_repeat')
+            self.assertEqual(final['script_state']['Kotar_povtor'], 2.0)
+            items = {row['item_reference']: row
+                     for row in final['owner']['current_owner']['items']}
+            self.assertEqual(items[1019]['amount'], 1)
+
+    def test_in_process_load_refusals_preserve_live_session(self):
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-inprocess-refusals-',
+                dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            child = _run_terminal(
+                '1\n1\n1\nsave\nrepeat\nload\n1\nload extra\nquit\n',
+                '--checkpoint-path', checkpoint)
+            self.assertEqual(child.returncode, 0,
+                             child.stdout + child.stderr)
+            self.assertEqual(child.stderr, '')
+            self.assertIn(
+                'Refused: load requires a closed dialogue page; '
+                'state unchanged.', child.stdout)
+            self.assertIn(
+                'Refused: load takes no path argument; it reloads the '
+                'configured checkpoint path; state unchanged.', child.stdout)
+            saved = _checkpoint_session(checkpoint)
+            self.assertEqual(saved['admission_phase'], 'closed_initial')
+
         outside = os.path.join(
             os.path.dirname(ROOT), 'zlato2re-outside-terminal-checkpoint.json')
         self.assertNotEqual(os.path.commonpath((ROOT, outside)), ROOT)

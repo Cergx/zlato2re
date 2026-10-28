@@ -73,12 +73,7 @@ class KotarTerminalSession:
             self._start_fresh()
             return
 
-        restored = load_checkpoint(
-            resume_path,
-            lambda references: _kotar_checkpoint_resource_blobs(
-                self.levels, self.scripts, self.sdb, self.items, references),
-            _tick_ms())
-        self._restore(restored)
+        self._apply_checkpoint(self._checkpoint_candidate(resume_path))
 
     def _start_fresh(self):
         self.current_person_owner = bind_fresh_hero_current_owner(
@@ -99,6 +94,21 @@ class KotarTerminalSession:
             calculated, DialogueDelivery(0, True))
         self.script_state = calculated['script_state']
         self.current_person_owner = calculated['current_person_owner']
+
+    def _checkpoint_candidate(self, path):
+        # All fallible work (read, strict decode, resource identity) finishes
+        # here; nothing live is touched before the caller publishes.
+        restored = load_checkpoint(
+            path,
+            lambda references: _kotar_checkpoint_resource_blobs(
+                self.levels, self.scripts, self.sdb, self.items, references),
+            _tick_ms())
+        if not isinstance(restored, KotarSessionCheckpoint):
+            raise ValueError('checkpoint returned an unsupported session')
+        return restored
+
+    def _apply_checkpoint(self, restored):
+        self._restore(restored)
 
     def _restore(self, session):
         if not isinstance(session, KotarSessionCheckpoint):
@@ -167,11 +177,14 @@ class KotarTerminalSession:
 
     def _print_help(self, stream):
         print('Commands: a selectable row number, inspect [owned-reference], '
-              'journal, save, help, quit.', file=stream)
+              'journal, save, load, help, quit.', file=stream)
         print('After the initial close, repeat starts the one supported retained repeat.',
               file=stream)
         print('Use save explicitly after a supported close; quit/EOF never autosave.',
               file=stream)
+        print('Use load explicitly at a closed boundary to replace the live '
+              'session with the configured checkpoint path; failures keep '
+              'the old session unchanged.', file=stream)
         print('Checkpoint path: %s' % self.checkpoint_path, file=stream)
         print('All dialogue and state are PORT_ONLY/calculated; audio is disabled.',
               file=stream)
@@ -207,6 +220,28 @@ class KotarTerminalSession:
         print('Saved %d-byte calculated Kotar session to %s '
               '(PORT_ONLY; not a native save).' % (length, path), file=stream)
         return True
+    def _load_checkpoint(self, command, stream):
+        words = command.split()
+        if len(words) != 1:
+            print('Refused: load takes no path argument; it reloads the '
+                  'configured checkpoint path; state unchanged.', file=stream)
+            return False
+        if self.page is not None:
+            print('Refused: load requires a closed dialogue page; '
+                  'state unchanged.', file=stream)
+            return False
+        try:
+            path = _project_output_dir(self.checkpoint_path)
+            candidate = self._checkpoint_candidate(path)
+        except (OSError, ValueError, KeyError) as error:
+            print('Checkpoint load refused: not loaded (%s); state unchanged.'
+                  % error, file=stream)
+            return False
+        self._apply_checkpoint(candidate)
+        print('Loaded calculated Kotar session from %s '
+              '(PORT_ONLY; not a native load).' % path, file=stream)
+        return True
+
 
     def _print_page(self, stream):
         page = self.page
@@ -468,6 +503,8 @@ class KotarTerminalSession:
                 self._print_journal(stdout)
             elif command.casefold() == 'save':
                 self._save_checkpoint(stdout)
+            elif command.split(maxsplit=1)[0].casefold() == 'load':
+                self._load_checkpoint(command, stdout)
             elif command.casefold() == 'repeat':
                 try:
                     self._start_repeat(stdout)
