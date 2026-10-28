@@ -1816,6 +1816,37 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
             # speaker page with no earned bracelet row.
             self.assertIn('Верховный Жрец Котар', printed.getvalue())
             self.assertNotIn('25 / 1019 / 1', printed.getvalue())
+    def test_ordinary_loop_repeat_restart_reearns_without_accumulation(self):
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-loop-restart-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            # The whole closed-repeat restart route runs through ordinary
+            # run()/stdin commands: earn, repeat, inspect, restart, inspect,
+            # re-earn, inspect, save.
+            child = _run_terminal(
+                '1\n1\n1\nrepeat\n1\ninspect\nrestart\ninspect\n'
+                '1\n1\n1\ninspect\nsave\nquit\n',
+                '--checkpoint-path', checkpoint)
+            self.assertEqual(child.returncode, 0,
+                             child.stdout + child.stderr)
+            self.assertEqual(child.stderr, '')
+            self.assertNotIn('Refused', child.stdout)
+            self.assertEqual(
+                child.stdout.count('Restarted fresh calculated scenario'), 1)
+            # One bracelet per leg: the repeated leg and the re-earned leg,
+            # with no old-session accumulation.
+            self.assertEqual(
+                child.stdout.count('25 / 1019 / 1 [Браслет Алдана'), 2)
+            self.assertEqual(child.stdout.count('Saved '), 1)
+            document = _checkpoint_session(checkpoint)
+            self.assertEqual(document['admission_phase'], 'closed_initial')
+            self.assertEqual(document['script_state']['Kotar_povtor'], 1.0)
+            self.assertEqual(
+                {row['item_reference']: row['amount']
+                 for row in document['owner']['current_owner']['items']
+                 if row['item_reference'] == 1019},
+                {1019: 1})
     def test_named_overview_survives_repeat_and_fresh_reader(self):
         runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
         with tempfile.TemporaryDirectory(
