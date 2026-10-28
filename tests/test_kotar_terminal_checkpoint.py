@@ -1153,6 +1153,117 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
             self.assertEqual(
                 child.stdout.count('Item reference 1019 count: 1'), 1)
             self.assertFalse(os.path.exists(checkpoint))
+    def test_naming_fault_withholds_rows_then_exact_retry(self):
+        import replay.kotar_terminal as terminal
+        import item_catalog
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-naming-edge-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            output = io.StringIO()
+            session = terminal.KotarTerminalSession(checkpoint_path=checkpoint)
+            for row in (1, 1, 1):
+                session._choose(row, output)
+            original_naming = item_catalog.resolve_item_display_name
+            hits = []
+
+            def fail_twice(sdb_pak, kind, reference):
+                hits.append(reference)
+                if len(hits) <= 2:
+                    if len(hits) == 2:
+                        item_catalog.resolve_item_display_name = (
+                            original_naming)
+                    raise ConnectionError('test-only naming disconnect')
+                return original_naming(sdb_pak, kind, reference)
+
+            item_catalog.resolve_item_display_name = fail_twice
+            try:
+                session._print_owner(output)
+            finally:
+                item_catalog.resolve_item_display_name = original_naming
+            # Both rows stay raw with explicit unavailable names; the live
+            # owner and session are untouched by the read-only fault.
+            self.assertEqual(
+                output.getvalue().count('[name unavailable]'), 2)
+            self.assertEqual(
+                output.getvalue().count('18 / 812 / 1000'), 1)
+            self.assertEqual(
+                output.getvalue().count('25 / 1019 / 1'), 1)
+            self.assertIs(item_catalog.resolve_item_display_name,
+                          original_naming)
+            self.assertEqual(hits, [812, 1019])
+            self.assertEqual(
+                session.current_person_owner.current_owner
+                .count_reference(1019), 1)
+            # Identical ordinary inspect retries with correct names.
+            retry = io.StringIO()
+            session._print_owner(retry)
+            self.assertIn('Деньги (STRONG_INFERENCE; native lookup '
+                          'unproven)', retry.getvalue())
+            self.assertIn('Браслет Алдана (STRONG_INFERENCE; native lookup '
+                          'unproven)', retry.getvalue())
+    def test_guarded_sdb_refuses_named_route_then_exact_restore(self):
+        import shutil
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-named-guarded-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            guarded = os.path.join(directory, 'guarded')
+            data = os.path.join(guarded, 'Data')
+            saves = os.path.join(guarded, 'Saves')
+            for path in (guarded, data, saves):
+                assert_writable_target(path, label='guarded input copy')
+                os.mkdir(path)
+            source_data = resolve_host_path('pak_data_dir', must_exist=True)
+            source_saves = (
+                resolve_host_path('authoritative_zlato2', must_exist=True)
+                / 'Saves')
+            for source in (
+                    [source_data / name for name in
+                     ('levels.pak', 'scripts.pak', 'sdb.pak', 'items.pak')]
+                    + sorted(path for path in source_saves.iterdir()
+                             if path.is_file()
+                             and path.suffix.lower() == '.sav')):
+                target = os.path.join(
+                    data if source.suffix.lower() == '.pak' else saves,
+                    source.name)
+                assert_writable_target(target, label='guarded input file')
+                shutil.copy2(source, target)
+            sdb_copy = os.path.join(data, 'sdb.pak')
+            with open(sdb_copy, 'rb') as stream:
+                sdb_hash = hashlib.sha256(stream.read()).hexdigest()
+            environment = os.environ.copy()
+            environment['PYTHONIOENCODING'] = 'utf-8'
+            environment['ZLATO2RE_AUTHORITATIVE_ZLATO2'] = guarded
+            os.unlink(sdb_copy)
+            try:
+                refused = subprocess.run(
+                    [sys.executable, '-B', '-m', 'replay.kotar_terminal',
+                     '--checkpoint-path', checkpoint],
+                    input='inspect\nquit\n', capture_output=True, text=True,
+                    encoding='utf-8', timeout=120, cwd=ROOT, env=environment)
+            finally:
+                shutil.copy2(source_data / 'sdb.pak', sdb_copy)
+            self.assertEqual(refused.returncode, 2)
+            self.assertEqual(refused.stdout, '')
+            self.assertIn('Kotar terminal refused:', refused.stderr)
+            self.assertIn('sdb.pak', refused.stderr)
+            with open(sdb_copy, 'rb') as stream:
+                self.assertEqual(hashlib.sha256(stream.read()).hexdigest(),
+                                 sdb_hash)
+            # After byte-exact restore the named overview/earn route runs.
+            restored = subprocess.run(
+                [sys.executable, '-B', '-m', 'replay.kotar_terminal',
+                 '--checkpoint-path', checkpoint],
+                input='inspect\n1\n1\n1\ninspect\nquit\n',
+                capture_output=True, text=True, encoding='utf-8',
+                timeout=120, cwd=ROOT, env=environment)
+            self.assertEqual(restored.returncode, 0, restored.stderr)
+            self.assertEqual(restored.stderr, '')
+            self.assertIn('18 / 812 / 1000 [Деньги', restored.stdout)
+            self.assertIn('25 / 1019 / 1 [Браслет Алдана', restored.stdout)
     def test_named_overview_survives_repeat_and_fresh_reader(self):
         runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
         with tempfile.TemporaryDirectory(
