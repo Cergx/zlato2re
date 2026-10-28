@@ -1829,6 +1829,97 @@ class ZemfiraTerminalTests(unittest.TestCase):
             self.assertEqual(session.snapshot()['policy_state']['policy_code'],
                              0)
 
+    def test_in_process_load_refuses_missing_source_then_retries_same_session(self):
+        import hashlib
+        import shutil
+        from unittest.mock import patch
+        from automation.host_paths import assert_writable_target, resolve_host_path
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
+            checkpoint_path = os.path.join(directory, 'inprocess-guarded.json')
+            guarded_root = os.path.join(directory, 'guarded-authoritative')
+            guarded_data = os.path.join(guarded_root, 'Data')
+            guarded_saves = os.path.join(guarded_root, 'Saves')
+            for path in (guarded_root, guarded_data, guarded_saves):
+                assert_writable_target(path, label='guarded input copy')
+                os.mkdir(path)
+            source_data = resolve_host_path('pak_data_dir', must_exist=True)
+            source_saves = (
+                resolve_host_path('authoritative_zlato2', must_exist=True) / 'Saves')
+            copied = {}
+            for source in (
+                    [source_data / name for name in
+                     ('levels.pak', 'scripts.pak', 'sdb.pak')]
+                    + sorted(path for path in source_saves.iterdir()
+                             if path.is_file() and path.suffix.lower() == '.sav')):
+                target_dir = (guarded_data if source.suffix.lower() == '.pak'
+                              else guarded_saves)
+                target = os.path.join(target_dir, source.name)
+                assert_writable_target(target, label='guarded input file')
+                shutil.copy2(source, target)
+                with open(target, 'rb') as stream:
+                    digest = hashlib.sha256(stream.read()).hexdigest()
+                with open(source, 'rb') as stream:
+                    self.assertEqual(
+                        digest, hashlib.sha256(stream.read()).hexdigest())
+                copied[source.name] = {'path': target, 'sha256': digest}
+            scripts_copy = os.path.join(guarded_data, 'scripts.pak')
+            with open(scripts_copy, 'rb') as stream:
+                scripts_bytes = stream.read()
+
+            output = io.StringIO()
+
+            def read_checkpoint():
+                with open(checkpoint_path, 'rb') as stream:
+                    return stream.read()
+
+            # Asserted BEFORE the env patch below: once the authoritative root
+            # is redirected at the guarded copy, the guard cannot distinguish
+            # the copy from immutable inputs. The raw unlink/rewrite inside the
+            # patched env acts only on this project-local copy path.
+            assert_writable_target(scripts_copy, label='guarded source removal')
+            assert_writable_target(scripts_copy, label='guarded source restore')
+            with patch.dict(os.environ, {'ZLATO2RE_AUTHORITATIVE_ZLATO2':
+                                         guarded_root}):
+                session = ZemfiraTerminalSession(checkpoint_path=checkpoint_path)
+                for row in (3, 1, 1):
+                    session._choose(row, output)
+                self.assertTrue(session._save_checkpoint(output))
+                saved_bytes = read_checkpoint()
+                saved = session.snapshot()
+                session._camera_command('pan -20 0', output)
+                progressed = session.snapshot()
+                self.assertNotEqual(progressed['movement'], saved['movement'])
+
+                os.unlink(scripts_copy)
+                try:
+                    self.assertFalse(session._load_checkpoint('load', output))
+                    self.assertEqual(session.snapshot(), progressed)
+                    self.assertEqual(read_checkpoint(), saved_bytes)
+                finally:
+                    with open(scripts_copy, 'wb') as stream:
+                        stream.write(scripts_bytes)
+                with open(scripts_copy, 'rb') as stream:
+                    self.assertEqual(
+                        hashlib.sha256(stream.read()).hexdigest(),
+                        copied['scripts.pak']['sha256'])
+
+                self.assertTrue(session._load_checkpoint('load', output))
+                loaded = session.snapshot()
+                self.assertEqual(loaded['movement']['camera'],
+                                 saved['movement']['camera'])
+                self.assertEqual(loaded['movement']['world_position'],
+                                 saved['movement']['world_position'])
+                self.assertEqual(loaded['party_members'], saved['party_members'])
+                self.assertEqual(loaded['policy_state'], saved['policy_state'])
+                self.assertEqual(read_checkpoint(), saved_bytes)
+                session._talk(_current_talk_command(session), output)
+                self.assertEqual(session.snapshot()['page_keys'],
+                                 (886, 892, 6645, 4391))
+            transcript = output.getvalue()
+            self.assertIn('Checkpoint load refused: not loaded', transcript)
+            self.assertIn('Loaded calculated RL_5 session from', transcript)
+
 
 
 if __name__ == '__main__':
