@@ -110,3 +110,75 @@ Classification:
 
 No production source, permanent tests, acceptance, or test floor changed. This iteration is one counted start in RE-C082 r2: six starts total, first of N=3 since the review, next start1369, review due no later than1370. The next work stays on the existing gameplay blocker; use one targeted producer/source/consumer stage, reuse valid captures, avoid equivalent no-action captures and broad capped scans, and implement only after the bounded contract is supported. At the scheduled review, the fresh verified re-strategist must assess evidence completeness, verification proportionality, repeated fragmentation, and gameplay value of the next direction; preserve C082 accounting and acceptance and apply the executable review decision before continuing. See `evidence/product-iteration-1368.json`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1369, "iteration_id": "Iteration1369", "cycle_id": "RE-C082", "started_utc": "2026-10-28T19:07:46.852227+00:00"} -->
+
+<!-- re-report {"iteration": 1369, "iteration_id": "Iteration1369", "cycle_id": "RE-C082", "outcome": "partial", "body_sha256": "9ec82de2a54d5bf450532ca9712d5250a966d7f598771215724716ce3245b137"} -->
+# RE-C082 Iteration 1369 — PARTIAL
+
+## C081 reconciliation
+
+C081 remains CLOSED COMPLETED (`acceptance_met:true`, `project_complete:false`), with no open original gate. The single consolidated crosswalk is `runs/iteration1363-rl5-owner-capture/c081-acceptance-crosswalk.md`; it maps all eight original gates to accepted iteration1362 attempt4 evidence. It classifies no demonstrated C081 product defect. Earlier evidence/checker gaps were corrected in the accepted joined attempt; prior harness/query failures were not product failures. The finalizer count 242/242 is not a product requirement or test-floor mandate. No C081 work, acceptance, or floor was reopened.
+
+## Grouped C082 source/handler stage
+
+A configured-Pak scan covered every `.cs` and `.scr` member in `scripts.pak` and `scripts.update.3.pak` (4,485 and 560 entries; 1,097 `.cs` entries and 838 `.scr` entries across the two archives). The scanner exact-closure parsed candidate/control-bearing CScript members. Its positive control found `RS_PersonAddItem(Hero,QST_1_0_51,1.0)` twice in the known Kotar resource in each archive, and passed. No literal `SWR_1_06_2` occurred in the scanned `.cs` entries and no candidate-name CScript grant call was found; numeric/indirect grant paths and resources outside these script archives are not excluded.
+
+The single `.scr` literal hit was `scripts\\herowear.scr` in `scripts.pak` (17,253 bytes; SHA-256 `faea000949e132dfcb6f24c6d6245400ae16ff60148c9a9ca023d5d591f6db83`, offset 9,686). Its raw context places `SWR_1_06_2` among adjacent `item` records. This is a packaged-resource clue only. It does not establish non-quest status, native eligibility, an action, or carried/equipped meaning; the active plan explicitly excludes those inferences from `herowear.scr` categories and names.
+
+A verified read-only Client.dll query recovered the event0x49 branch in `FUN_120697ec` (`0x120697ec–0x12069da9`). It looks up the selected event index through three object arrays at `this+0x178`, `+0x17c`, and `+0x180`. The branches enqueue request modes6/7/8 through `FUN_120a38e8`; one third-array path first tests `FUN_1205e390`, and `this+0x1d4` selects mode7 versus8. The request-mode meanings, list/container identities, physical event0x49 producer, and downstream queued-request application remain unknown. A bounded direct-reference query found 86 direct call sites to `FUN_120a38e8`, including four in this handler; that caller count is not evidence of downstream consumption.
+
+Both Ghidra runs passed their query verifiers and positive controls; disposable project hashes were unchanged and cleanup verified. The source scan and exact SCR-hit locator completed with the expected control/hit counts. No runtime, item activation, save write, or product input occurred.
+
+## Classification and acceptance
+
+- **C081 product defects:** none demonstrated; all eight original gates remain satisfied.
+- **C082 reproduced product regressions:** none.
+- **C082 planned capability gap:** existing RL_5 still has no ordinary Equip/Unequip action or supported source path for this item. This is an unmet planned capability, not a reproduced regression.
+- **Evidence gaps:** physical event0x49 production; request-mode consumer and exact source/destination semantics; candidate548 formal non-quest status and actual native gate result; a configured RL_5 owner/item source; and the unchanged actual-consumer acceptance.
+- **Checker/tool errors this iteration:** evidence-recorder run1 used a >100KB truncation guard against the observed 86,843-byte STATE; run2 expected `Iteration1368` while Current NEXT says `Iter1368`. Both stopped before the STATE write; the ledger/high-water had already been written and the recorder retried idempotently. An intermediate syntax issue was caught by the editor before execution. The corrected third run applied the guarded splice. These are workflow/tool errors, not product evidence. Source/query positive controls, Ghidra integrity checks, and cleanup passed.
+
+C082 acceptance is unchanged: same-owner eligible non-quest item carried↔equipped by ordinary action in existing RL_5; retain it through supported movement and current-camera Zemfira dialogue/close; reverse the action and conserve identity/quantity; preserve relevant refusals and one connection-only transfer-edge fault/retry. No production source, permanent tests, test floor, or acceptance changed.
+
+Iteration1369 is start7/10 in RE-C082 r2 and start2/3 since review1367. The next start is1370, after which the scheduled review is due. Keep the remaining source/consumer/candidate checks grouped into a meaningful stage; do not create starts for individual assertions, observer variants, or test-floor changes. At the due review, require `re-strategist` to assess evidence completeness, verification proportionality, repeated fragmentation, and gameplay value of the next direction. Continue prioritizing the gameplay blocker after C081; no terminal-output polish without a concrete gameplay dependency. See `evidence/product-iteration-1369.json` and the run artifacts under `runs/iteration1369-c082-action-source/`, `runs/iteration1369-c082-queue-caller-join/`, and `runs/iteration1369-c082-action-handler/`.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1370, "iteration_id": "Iteration1370", "cycle_id": "RE-C082", "started_utc": "2026-10-28T19:31:30.087998+00:00"} -->
+
+<!-- re-report {"iteration": 1370, "iteration_id": "Iteration1370", "cycle_id": "RE-C082", "outcome": "partial", "body_sha256": "991e77e8f92fa3fe88aa83d6b0d4a540c1b61bfdb7052a7ac205f224a2cd04a0"} -->
+# RE-C082 Iteration 1370 — PARTIAL
+
+## C081 reconciliation
+
+C081 remains CLOSED COMPLETED (`acceptance_met:true`, `project_complete:false`); no original requirement remains. The existing single crosswalk, `runs/iteration1363-rl5-owner-capture/c081-acceptance-crosswalk.md`, is the consolidated list: all eight original gates map to accepted iteration1362 attempt4 evidence and are marked satisfied. It distinguishes the corrected evidence/checker failures from product behavior. No C081 product defect was demonstrated; no gate, requirement, or test floor was reopened. The `242/242` finalizer count is not an acceptance floor.
+
+## Grouped C082 candidate, eligibility, and request stage
+
+The bounded `.inv` scan parsed all 238 members in `scripts.pak` and all 4 in `scripts.update.3.pak`, with zero parse failures. Six base-archive rows resolve to `SWR_1_06_2`: five ordinary-looking NPC/trader inventory resources and `q68.inv`. Those resource names/rows are source clues, not proof that the item is non-quest or that a player source path exists. `scripts\inventory\hero_items.inv` is unchanged from retained evidence (103 bytes, SHA-256 `049a33352aa565aea1da593fc8f7d25258ec482a0ccbc144fb2ebe74504d3d8e`) and contains only `MON_1_0_1` → ref812. The exact packaged `items\data\548.itm` (195 bytes; SHA-256 `cdb4b4ab504ff23c6206faa005e51eba6cf958a5c3ef651aa336e2137d2e2bf5`) remains Tag4/template548 with unresolved header `[0,132,1]`, weight26, and opaque tail; quest/equip semantics remain unknown. The update archive has no candidate member. The retained iteration1368 same-session row is owner2/index99/kind0/ref548/amount1/flags132; membership does not establish non-quest status or a gate pass. Full probe output: `runs/iteration1370-c082-native-contract/contract-probe.json`.
+
+A read-only Ghidra pointer-target query decoded the dword at `0x12131398` as `0x120b2fb8` and, within a rolled-back transaction, recovered `FUN_120b2fb8` body `0x120b2fb8–0x120b315e` (423 bytes). Its generic boolean predicate indexes the `DAT_12110edc` item table and checks seven requirement dwords at `+0x38,+0x3c,+0x40,+0x4c,+0x48,+0x44,+0x50`; each threshold below2 bypasses its check, otherwise the corresponding actor-stat getter must meet it. `FUN_1205e390` reaches a `+0x58` eligibility call for selected item categories. This recovers predicate structure, not candidate548's table index/fields, current actor values, or actual result. The base Ghidra project had no defined function at the target; `CallersOf` found one DATA reference from `0x12131398`. The pointer-target query created a temporary boundary and rolled it back. Read-only query logs: `runs/iteration1370-c082-native-contract/query-console.log` and `runs/iteration1370-c082-native-contract-vtable/query-console.log`.
+
+The reused event0x49 trace (`FUN_120697ec`) reaches `FUN_120a38e8` modes7/8 with selected item index, UI field `this+0x188`, and `this+0x18c`; `this+0x1d4` selects mode7 versus8. The builder rejects unless its `param_2` equals the selected record's `+0xac`, then stores default-mode entries at `this+0x24` with stride `0x18`: `[param_1,param_4,0,param_2,param_3,0xffffffff]`. This establishes the item-record match on `param_2`; it does not prove `param_3`'s destination semantics or a completed transition. The event0x49 physical producer and the downstream queued-request consumer remain unresolved. The prior 86 direct callers to the builder are not consumer evidence. The positive-controlled `.text` lead scan found 392 direct absolute references to `DAT_12110edc`, including the retained `0x1205debe` control; linear decoding does not exclude embedded data or computed aliases.
+
+Both read-only Ghidra project-copy queries passed their marker/positive-control checks, kept project hashes unchanged, and verified cleanup. No runtime input, item activation, save write, or production mutation occurred. The product still lacks an ordinary RL_5 Equip/Unequip action and a supported source path for this candidate; this is an unmet planned capability, not a reproduced regression.
+
+## C082 acceptance-to-evidence map
+
+| Unchanged requirement | Evidence and status |
+|---|---|
+| Same-owner, eligible non-quest item carried↔equipped by an ordinary action in RL_5 | **Not accepted.** Candidate548 membership and a generic static predicate are known; non-quest classification, candidate-specific gate result, source/destination consumer semantics, and RL_5 action/source are not. |
+| Preserve through supported movement and current-camera Zemfira dialogue/close | **Not exercised for C082.** No forward item transition was proven. |
+| Reverse action and conserve identity/quantity | **Not exercised.** No forward transition exists to reverse. |
+| Relevant refusals and one connection-only transfer-edge fault/retry | **Not exercised for C082.** C081 fault evidence is not a substitute for this item-action edge. |
+
+C082 acceptance is unchanged. No new requirement, assertion floor, permanent test, or implementation was added.
+
+## Classification, tooling, and accounting
+
+- **C081:** no remaining original gates; no demonstrated product defect. The crosswalk classifies earlier independence/process-boundary/projection problems as evidence/checker failures corrected by attempt4.
+- **C082 product regression:** none reproduced. The absent RL_5 item action/source is a planned capability gap. Remaining work is evidence and native-contract closure, followed by unchanged actual-consumer acceptance.
+- **Tool/checker failures:** `find` returned OpenRouter HTTP 402; direct literal searches and retained artifacts were used instead. The first probe run stopped because `fn_bounds` could not validate the known Ghidra Client function `0x120a38e8`; it snapped to `0x120a0b84` (11,620 bytes) and reported the target mid-instruction/UNVALIDATED. This heuristic mismatch is not product evidence. The probe now records that limitation; section-mapped decode and the pointer-target Ghidra query supplied the bounded follow-up.
+- Iteration1370 is the eighth counted C082 r2 start (8/10), completing the N=3 interval (3/3) after review1367. Finish PARTIAL; the scheduled re-strategist review is due before start1371. Require review of unchanged-acceptance evidence completeness, verification proportionality, repeated fragmentation, and gameplay value of the next direction. Keep C082 r2 and every start; no reporting/cycle closure is due. The whole project remains incomplete.
+
+See `evidence/product-iteration-1370.json`; C081 crosswalk above remains the only consolidated C081 list.
+<!-- /re-report -->

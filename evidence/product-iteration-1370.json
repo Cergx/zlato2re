@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "cycle_id": "RE-C082",
+  "cycle_revision": 2,
+  "global_milestone": "G3",
+  "iteration": 1370,
+  "outcome": "partial",
+  "substantive_start_counted": true,
+  "c081_reconciliation": {
+    "status": "CLOSED_COMPLETED",
+    "acceptance_met": true,
+    "project_complete": false,
+    "original_gate_count": 8,
+    "remaining_original_gates": [],
+    "accepted_evidence": "iteration1362 attempt4",
+    "gate_crosswalk": "runs/iteration1363-rl5-owner-capture/c081-acceptance-crosswalk.md",
+    "review": "reviews/review-RE-C081-r4.md",
+    "no_reopen_or_new_floor": true,
+    "classification": {
+      "demonstrated_product_defects": [],
+      "evidence_gaps": "None remain; the single existing crosswalk maps all eight original gates to the accepted joined attempt4 evidence.",
+      "checker_or_harness_failures": "Earlier independence, process-boundary, and projection errors are classified in the existing crosswalk as evidence/checker issues corrected by the accepted attempt, not product defects."
+    }
+  },
+  "c082_acceptance": {
+    "unchanged": true,
+    "requirements": [
+      "Same-owner eligible non-quest item carried <-> equipped by ordinary action in existing RL_5.",
+      "Retain through supported movement and current-camera Zemfira dialogue/close.",
+      "Reverse action and conserve item identity/quantity.",
+      "Preserve relevant refusals and one connection-only transfer-edge fault/retry."
+    ]
+  },
+  "classification": {
+    "reproduced_product_regressions": [],
+    "planned_product_capability_gap": "Existing RL_5 still lacks an ordinary Equip/Unequip action and a supported source path for candidate548. This is an unmet planned C082 capability, not a reproduced regression.",
+    "remaining_evidence_gaps": [
+      "Physical producer and exact event-record population for event0x49.",
+      "Downstream mode7/8 queued-request application and destination meaning of param3; exact same-owner source/destination semantics remain unresolved.",
+      "Formal non-quest classification and candidate548-specific native eligibility result; the generic predicate is decoded but item fields and live actor stats are not joined.",
+      "A supported RL_5 owner/item source path for an eligible non-quest item.",
+      "Unchanged actual-consumer action, movement/dialogue/close, reverse/conservation, relevant refusal, and connection-only fault/retry acceptance."
+    ],
+    "checker_or_query_failures_this_iteration": [
+      "The find tool returned OpenRouter HTTP 402; direct literal search and retained artifacts were used instead.",
+      "The first contract probe stopped at the fn_bounds heuristic guard: it snapped known Ghidra Client function 0x120a38e8 to 0x120a0b84 (11,620 bytes) and reported the target mid-instruction/UNVALIDATED. This is a Client function-boundary checker mismatch, not product evidence. The limitation was recorded; a section-mapped decode and read-only Ghidra pointer-target query supplied the bounded follow-up."
+    ]
+  },
+  "candidate_source_and_identity": {
+    "probe": "runs/iteration1370-c082-native-contract/contract_probe.py",
+    "result": "runs/iteration1370-c082-native-contract/contract-probe.json",
+    "configured_script_archives": {
+      "scripts.pak": {
+        "inv_entries": 238,
+        "parsed_inv_entries": 238,
+        "parse_failures": 0,
+        "candidate548_rows": 6
+      },
+      "scripts.update.3.pak": {
+        "inv_entries": 4,
+        "parsed_inv_entries": 4,
+        "parse_failures": 0,
+        "candidate548_rows": 0
+      }
+    },
+    "candidate_rows": [
+      "scripts\\inventory\\inv001_poor_swordsman.inv",
+      "scripts\\inventory\\inv001_rich_swordsman.inv",
+      "scripts\\inventory\\inv001_swordsman.inv",
+      "scripts\\inventory\\inv008_weapon_trader.inv",
+      "scripts\\inventory\\inv015_weapon.inv",
+      "scripts\\inventory\\q68.inv"
+    ],
+    "candidate_interpretation": "The resource rows are source clues only; they do not prove non-quest status, actual player acquisition, or an action path.",
+    "hero_items_inv": {
+      "member": "scripts\\inventory\\hero_items.inv",
+      "archive": "scripts.pak",
+      "length": 103,
+      "sha256": "049a33352aa565aea1da593fc8f7d25258ec482a0ccbc144fb2ebe74504d3d8e",
+      "only_row": "MON_1_0_1 -> ref812"
+    },
+    "candidate_record": {
+      "archive": "items.pak",
+      "member": "items\\data\\548.itm",
+      "length": 195,
+      "sha256": "cdb4b4ab504ff23c6206faa005e51eba6cf958a5c3ef651aa336e2137d2e2bf5",
+      "tag": 4,
+      "template_id": 548,
+      "unresolved_header": [0, 132, 1],
+      "weight_units": 26,
+      "quest_or_equip_semantics": "UNKNOWN; header/tail semantics remain unresolved"
+    },
+    "retained_same_session_owner_row": {
+      "evidence": "runs/iteration1368-c082-action-source/attempt2/loaded-owners.json",
+      "owner": 2,
+      "index": 99,
+      "kind": 0,
+      "reference": 548,
+      "amount": 1,
+      "flags": 132,
+      "interpretation": "Membership only; not proof of quest classification, eligibility, or action semantics."
+    }
+  },
+  "eligibility_predicate": {
+    "call_path_evidence": "runs/iteration1367-c082-eligibility-predicate/query-console.log",
+    "function": "FUN_120b2fb8",
+    "target_pointer_address": "0x12131398",
+    "target_pointer_value": "0x120b2fb8",
+    "read_only_query": "runs/iteration1370-c082-native-contract-vtable/query-console.log",
+    "temporary_function_body": "0x120b2fb8-0x120b315e",
+    "temporary_function_size_bytes": 423,
+    "logic": "Ghidra decompilation shows param_2 indexes DAT_12110edc after count/bitmap checks; a non-null table record is accepted only if each of seven requirement dwords at +0x38,+0x3c,+0x40,+0x4c,+0x48,+0x44,+0x50 is below 2 or the corresponding getter on DAT_12110efc for param_1 returns at least that threshold. The predicate returns 1 only if every check passes.",
+    "candidate548_table_index_and_requirement_values": "UNKNOWN",
+    "live_actor_stat_values_and_candidate_gate_result": "UNKNOWN",
+    "base_project_target_function_status": "No function was defined at 0x120b2fb8 in the base Ghidra project; the read-only VtableSlotDump query created a temporary boundary from the pointer target and rolled it back.",
+    "fn_bounds_positive_control": {
+      "known_ghidra_function": "0x120a38e8",
+      "heuristic_begin": "0x120a0b84",
+      "snap_bytes": 11620,
+      "result": "UNVALIDATED; target mid-instruction"
+    }
+  },
+  "native_request_trace": {
+    "event_handler": {
+      "function": "FUN_120697ec",
+      "query": "runs/iteration1369-c082-action-handler/query-console.log",
+      "event_condition": "param_1[1] == 0x49",
+      "mode7_mode8_calls": [
+        "FUN_120a38e8(DAT_12110edc, selected_index, this+0x188, this+0x18c, 8) when this+0x1d4 == 0",
+        "FUN_120a38e8(DAT_12110edc, selected_index, this+0x188, this+0x18c, 7) otherwise"
+      ]
+    },
+    "request_builder": {
+      "function": "FUN_120a38e8",
+      "query": "runs/iteration1367-c082-request-builder/query-console.log",
+      "direct_callers_from_iteration1369": 86,
+      "owner_match_guard": "param_2 must equal selected item record dword at +0xac",
+      "default_mode_record": "[param_1, param_4, 0, param_2, param_3, 0xffffffff]",
+      "queue_storage": "this+0x24, 0x18-byte stride; occupancy/capacity fields around +0x28/+0x2c",
+      "param_3_semantics": "UNKNOWN; copied into the queue, but downstream consumer has not been recovered",
+      "physical_event0x49_producer": "UNKNOWN",
+      "downstream_request_consumer": "UNKNOWN",
+      "interpretation": "A builder/caller trace only; the 86 caller count is not evidence of queue consumption or applied item transition."
+    },
+    "direct_global_reference_scan": {
+      "result": "runs/iteration1370-c082-native-contract/contract-probe.json",
+      "target": "DAT_12110edc",
+      "direct_absolute_reference_count": 392,
+      "retained_positive_control": "0x1205debe",
+      "positive_control_found": true,
+      "scope_limit": "Positive lead scan; linear decoding may skip embedded data and computed aliases."
+    },
+    "ghidra_verification": {
+      "caller_query": "runs/iteration1370-c082-native-contract/query-console.log",
+      "pointer_target_query": "runs/iteration1370-c082-native-contract-vtable/query-console.log",
+      "query_verifier_success": true,
+      "positive_control_found": true,
+      "disposable_project_content_unchanged": true,
+      "cleanup_verified": true
+    }
+  },
+  "rl5_consumer": {
+    "classification": "PROVEN_STATIC_EXISTING_CONSUMER",
+    "paths": ["replay/input_play.py", "replay/inventory.py", "replay/rl5_checkpoint.py"],
+    "status": "Ordinary item use/equip remains unsupported; existing item construction/grant paths do not establish a supported source for candidate548.",
+    "interpretation": "Unmet planned C082 capability, not a reproduced regression. No unsupported transition was implemented."
+  },
+  "runtime_or_input_experiment": false,
+  "production_files_changed": [],
+  "permanent_tests_changed": [],
+  "c082_acceptance_changed": false,
+  "new_requirement_or_test_floor": false,
+  "review_boundary": {
+    "cycle_id": "RE-C082",
+    "cycle_revision": 2,
+    "counted_iterations": 8,
+    "cycle_hard_max": 10,
+    "starts_since_last_review": 3,
+    "interval_N": 3,
+    "next_iteration": 1371,
+    "review_due_after_iteration": 1370,
+    "must_dispatch_re_strategist_before_next_RE_start": true,
+    "required_assessment": [
+      "Evidence completeness against the unchanged C082 acceptance.",
+      "Verification proportionality to the gameplay task.",
+      "Repeated fragmentation into one-assertion, observer-variant, or test-floor starts, including C081 history and C082 iterations1363-1370.",
+      "Gameplay value of the next direction; prioritize connected gameplay blockers and select terminal-output polish only with a concrete gameplay dependency."
+    ],
+    "accounting_and_acceptance_preservation": "Keep RE-C082 r2, all eight counted starts and the original acceptance; do not reset accounting, split checks into starts, or add criteria without a reviewed plan revision."
+  },
+  "iteration_report": "runs/iteration1370-c082-native-contract/iteration-report.md",
+  "state_integrity": {
+    "recorded_at_iteration": 1370,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135
+  }
+}
