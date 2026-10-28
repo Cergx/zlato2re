@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C080","revision":3,"status":"active","type":"Atomic explicit fresh-scenario restart in the existing foreground-free Kotar terminal","global_milestone":"G1","baseline_iteration":1347,"review_baseline":1351,"N":3,"latest_review":"reviews/review-RE-C080-r2.md"} -->
+<!-- re-plan {"cycle_id":"RE-C080","revision":4,"status":"active","type":"Atomic explicit fresh-scenario restart in the existing foreground-free Kotar terminal","global_milestone":"G1","baseline_iteration":1347,"review_baseline":1353,"N":2,"latest_review":"reviews/review-RE-C080-r3.md"} -->
 
 # RE-C080 — Restart a fresh scenario in the existing Kotar terminal
 
@@ -14,7 +14,7 @@ no earned1019, fresh script/quest/diary/calendar/delivery/admission
 state, and no retained repeat capability from the old run. The same
 checkpoint destination is kept; restart/quit/EOF never write it.
 
-C080r3/G1/N3, original baseline1347, review baseline1351; four COMPLETED starts/reports1348-1351 preserved, none unfinished; first1352, review-by1354.
+C080r4/G1/N2 FINAL, original baseline1347, review baseline1353; six COMPLETED starts/reports1348-1353 preserved, none unfinished; first1354, review-by1355; mandatory honest close at10/10.
 N3 is one dependent-outcome review interval, not three mandatory microtasks; hard
 maximum10 unique starts, including failed/interrupted/research-only work. Review
 early only for achieved outcome or protocol material-route/safety criteria.
@@ -87,16 +87,16 @@ optional/dormant; UA-OMO-VERSION fulfilled. STOP/pause/mode/single-primary,
 ownership/accounting/protected inputs, selected native driver and specialist
 routes unchanged; only operator clears STOP. LOOP unchanged.
 
-Latest review: `reviews/review-RE-C080-r2.md` (revise_approach, r3/G1/N3,
-review baseline1351, next1352, review-by1354; starts/reports1348-1351
-COMPLETED preserved). Verbatim r2 plan and pre-revision reports under
+Latest review: `reviews/review-RE-C080-r3.md` (revise_approach, r4/G1/N2 FINAL,
+review baseline1353, next1354, review-by1355; starts/reports1348-1353
+COMPLETED preserved). Verbatim r3 plan and pre-revision reports under
 `reviews/archive/RE-C080/`; revision closure and review verification there.
 In-cycle revision receipt LAST:
-`reviews/transitions/RE-C080-r2-to-r3.json`.
+`reviews/transitions/RE-C080-r3-to-r4.json`.
 
 Default verifies the revision receipt with `verify-revision`, aligns factual
-Iteration1351/ONE NEXT to C080r3/G1/N3 baseline1347/review1351, 4/10 consumed,
-0/3 interval, first1352/by1354, then revises. No REPORTS reset, no activation,
+Iteration1353/ONE NEXT to C080r4/G1/N2 baseline1347/review1353, 6/10 consumed,
+0/2 interval, first1354/by1355, then revises. No REPORTS reset, no activation,
 no closed-cycle reporter. Pending review blocks new RE until applied. Reviewer
 does not edit STATE/status/RESULTS_RU/product/evidence, apply, dispatch, run
 RE/tests/builds or commit.

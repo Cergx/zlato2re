@@ -1,8 +1,8 @@
-<!-- re-reports {"cycle_id":"RE-C080","revision":3,"review_baseline":1351,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C080","revision":4,"review_baseline":1353,"N":2} -->
 
 # Active autonomous RE iteration reports
 
-C080r3/G1/N3, original baseline1347, review baseline1351; four COMPLETED starts/reports1348-1351 preserved, none unfinished; first1352/by1354.
+C080r4/G1/N2 FINAL, original baseline1347, review baseline1353; six COMPLETED starts/reports1348-1353 preserved, none unfinished; first1354/by1355.
 Coherent outcome: atomic explicit fresh-scenario restart in the EXISTING
 foreground-free Kotar terminal. Earn, save, restart in the same process
 without overwriting the checkpoint, earn again with one new bracelet and
@@ -93,4 +93,35 @@ the active-page call plus the unknown-command message.
 
 No product source change. Review is DUE (3/3 since baseline1349): request
 review next; no new RE until the verified decision is applied.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1352, "iteration_id": "Iteration1352", "cycle_id": "RE-C080", "started_utc": "2026-10-28T12:01:21.386353+00:00"} -->
+
+<!-- re-report {"iteration": 1352, "iteration_id": "Iteration1352", "cycle_id": "RE-C080", "outcome": "completed", "body_sha256": "2aa3b9ced437edf97ca5dcfbbdde6140bedd0fbcf9abdf114e8d63758cbc4c36"} -->
+# Iteration1352 (RE-C080 r3/G1/N3, first start)
+
+No product change. Both missing restart routes proven: restart from
+`closed_repeat` starts a fresh `initial` run and the old retained repeat
+refuses with state unchanged; restart after a supported resume history
+shows fresh state, genuinely re-earns exactly one bracelet, and writes a
+clean second `closed_initial` save.
+
+Checkpoint file 38/38 OK (floor raised 36→38). Calculated PORT_ONLY only.
+Whole-command snapshots, finalization, and review remain; review by 1354.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1353, "iteration_id": "Iteration1353", "cycle_id": "RE-C080", "started_utc": "2026-10-28T12:03:05.779278+00:00"} -->
+
+<!-- re-report {"iteration": 1353, "iteration_id": "Iteration1353", "cycle_id": "RE-C080", "outcome": "completed", "body_sha256": "254d80dcd0dca12e64748354123730518e0e3ad12c9a3138d62e5c182226cf96"} -->
+# Iteration1353 (RE-C080 r3/G1/N3, second start)
+
+No product change. Whole-command snapshots joined to restart output: a
+passive wrapper around the ordinary restart captures the before snapshot
+(`closed_initial`, both rows) and the after snapshot (`initial`,
+money-only, empty quests, synced presentation), joined to the printed
+fresh speaker page with no bracelet row — and restores the exact restart
+callable afterwards.
+
+Checkpoint file 39/39 OK (floor raised 38→39). Calculated PORT_ONLY only.
+Semantic finalization and review remain; review by 1354.
 <!-- /re-report -->
