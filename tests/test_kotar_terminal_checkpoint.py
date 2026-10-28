@@ -294,35 +294,37 @@ def _exercise_restore_application_edge(checkpoint):
     with open(checkpoint, 'rb') as stream:
         checkpoint_bytes = stream.read()
     checkpoint_hash = hashlib.sha256(checkpoint_bytes).hexdigest()
-    original_restore = terminal.KotarTerminalSession._restore
+    original_apply = terminal.KotarTerminalSession._apply_checkpoint
     injected = []
     record = {}
     publication_fields = (
-        'current_person_owner', 'clock', 'quests', 'diary', 'script_state',
-        'delivery', 'phase', 'admission')
-
-    def disconnect_once(candidate, restored):
+        'owner', 'clock', 'quests', 'diary', 'script_state', 'delivery',
+        'presentation_cached_id', 'presentation_mirror_id', 'phase',
+        'admission')
+    def disconnect_once(self, restored):
         injected.append(True)
         owner = restored.current_person_owner
         current = owner.current_owner
+        prepared = terminal.KotarTerminalSession._prepared_live_fields(
+            restored)
         record.update({
             'decoded_phase': restored.admission_phase,
             'decoded_owner': owner.person_name,
             'decoded_money': current.money,
             'decoded_item1019': current.count_reference(1019),
-            'candidate_publication_fields_present': {
-                name: name in candidate.__dict__ for name in publication_fields
+            'prepared_publication_fields_present': {
+                name: name in prepared for name in publication_fields
             },
         })
-        terminal.KotarTerminalSession._restore = original_restore
+        terminal.KotarTerminalSession._apply_checkpoint = original_apply
         record['exact_callable_restored_before_error'] = (
-            terminal.KotarTerminalSession._restore is original_restore)
+            terminal.KotarTerminalSession._apply_checkpoint is original_apply)
         raise ConnectionError(
             'injected connection-only checkpoint application disconnect')
 
     first_stdout = io.StringIO()
     first_stderr = io.StringIO()
-    terminal.KotarTerminalSession._restore = disconnect_once
+    terminal.KotarTerminalSession._apply_checkpoint = disconnect_once
     try:
         with (contextlib.redirect_stdout(first_stdout),
               contextlib.redirect_stderr(first_stderr),
@@ -330,7 +332,7 @@ def _exercise_restore_application_edge(checkpoint):
             first_code = terminal.main([
                 '--resume-checkpoint', os.fspath(checkpoint)])
     finally:
-        terminal.KotarTerminalSession._restore = original_restore
+        terminal.KotarTerminalSession._apply_checkpoint = original_apply
 
     record.update({
         'injection_hits': len(injected),
@@ -338,7 +340,7 @@ def _exercise_restore_application_edge(checkpoint):
         'first_stdout': first_stdout.getvalue(),
         'first_stderr': first_stderr.getvalue(),
         'exact_callable_restored_after_error': (
-            terminal.KotarTerminalSession._restore is original_restore),
+            terminal.KotarTerminalSession._apply_checkpoint is original_apply),
         'checkpoint_sha256_before': checkpoint_hash,
         'checkpoint_sha256_after_failure': hashlib.sha256(
             _checkpoint_bytes(checkpoint)).hexdigest(),
@@ -347,7 +349,7 @@ def _exercise_restore_application_edge(checkpoint):
     retry_stdout = io.StringIO()
     retry_stderr = io.StringIO()
     record['retry_uses_original_callable'] = (
-        terminal.KotarTerminalSession._restore is original_restore)
+        terminal.KotarTerminalSession._apply_checkpoint is original_apply)
     with (contextlib.redirect_stdout(retry_stdout),
           contextlib.redirect_stderr(retry_stderr),
           patch('sys.stdin', io.StringIO('inspect\nquit\n'))):
@@ -563,10 +565,11 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
             self.assertIn('Kotar terminal refused: injected connection-only',
                           result['first_stderr'])
             self.assertEqual(
-                result['candidate_publication_fields_present'],
-                {name: False for name in (
-                    'current_person_owner', 'clock', 'quests', 'diary',
-                    'script_state', 'delivery', 'phase', 'admission')})
+                result['prepared_publication_fields_present'],
+                {name: True for name in (
+                    'owner', 'clock', 'quests', 'diary', 'script_state',
+                    'delivery', 'presentation_cached_id',
+                    'presentation_mirror_id', 'phase', 'admission')})
             self.assertEqual(
                 result['checkpoint_sha256_before'],
                 result['checkpoint_sha256_after_failure'])
@@ -734,6 +737,39 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
             items = {row['item_reference']: row
                      for row in final['owner']['current_owner']['items']}
             self.assertEqual(items[1019]['amount'], 1)
+
+    def test_loaded_initial_boundary_joins_saved_document(self):
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-document-join-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            child = _run_terminal(
+                '1\n1\n1\nsave\nrepeat\n1\nload\nquit\n',
+                '--checkpoint-path', checkpoint)
+            self.assertEqual(child.returncode, 0,
+                             child.stdout + child.stderr)
+            self.assertEqual(child.stderr, '')
+            self.assertEqual(
+                child.stdout.count('Loaded calculated Kotar session from'), 1)
+            document = _checkpoint_session(checkpoint)
+            self.assertEqual(document['admission_phase'], 'closed_initial')
+            self.assertEqual(document['script_state']['Kotar_povtor'], 1.0)
+            self.assertEqual(document['owner']['person_name'], 'Hero')
+            self.assertEqual(
+                {row['item_reference']: row['amount']
+                 for row in document['owner']['current_owner']['items']
+                 if row['item_reference'] == 1019},
+                {1019: 1})
+            self.assertEqual(
+                [root['key'] for root in document['quests']['roots']], [482])
+            self.assertEqual(
+                [root['key'] for root in document['diary']['roots']], [482])
+            self.assertEqual(
+                document['delivery']['generation'],
+                document['presentation']['cached_id'])
+            self.assertEqual(
+                document['delivery']['generation'],
+                document['presentation']['mirror_id'])
 
     def test_in_process_load_refusals_preserve_live_session(self):
         runs = assert_writable_target(resolve_host_path('project_root') / 'runs')

@@ -116,23 +116,51 @@ class KotarTerminalSession:
         return restored
 
     def _apply_checkpoint(self, restored):
-        self._restore(restored)
-
-    def _restore(self, session):
-        if not isinstance(session, KotarSessionCheckpoint):
-            raise ValueError('checkpoint returned an unsupported session')
-        self.current_person_owner = session.current_person_owner
-        self.clock = session.clock
-        self.quests = session.quests
-        self.diary = session.diary
-        self.script_state = dict(session.script_state)
-        self.delivery = session.delivery
-        self.phase = session.admission_phase
-        self.admission = (
-            'initial' if self.phase == 'closed_initial'
-            else 'retained_repeat')
+        published = self._prepared_live_fields(restored)
+        self.current_person_owner = published['owner']
+        self.clock = published['clock']
+        self.quests = published['quests']
+        self.diary = published['diary']
+        self.script_state = published['script_state']
+        self.delivery = published['delivery']
+        self.presentation_cached_id = published['presentation_cached_id']
+        self.presentation_mirror_id = published['presentation_mirror_id']
+        self.phase = published['phase']
+        self.admission = published['admission']
         self.page = None
         self.resumed = True
+
+    @staticmethod
+    def _prepared_live_fields(restored):
+        # Fully prepared publication: every live field is derived from the
+        # decoded checkpoint BEFORE any live object is touched, so a failure
+        # here leaves the old session intact without relying on rollback.
+        if not isinstance(restored, KotarSessionCheckpoint):
+            raise ValueError('checkpoint returned an unsupported session')
+        phase = restored.admission_phase
+        if phase == 'closed_initial':
+            admission = 'initial'
+        elif phase == 'closed_repeat':
+            admission = 'retained_repeat'
+        else:
+            raise ValueError('checkpoint admission phase is unsupported')
+        if (restored.presentation_cached_id != restored.delivery.generation
+                or restored.presentation_mirror_id
+                != restored.delivery.generation):
+            raise ValueError('checkpoint presentation and delivery disagree')
+        return {
+            'owner': restored.current_person_owner,
+            'clock': restored.clock,
+            'quests': restored.quests,
+            'diary': restored.diary,
+            'script_state': dict(restored.script_state),
+            'delivery': restored.delivery,
+            'presentation_cached_id': restored.presentation_cached_id,
+            'presentation_mirror_id': restored.presentation_mirror_id,
+            'phase': phase,
+            'admission': admission,
+        }
+
 
     def _prepare_page(self, calculated, delivery, retained_repeat=False):
         if retained_repeat:
