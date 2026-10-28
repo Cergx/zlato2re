@@ -2023,6 +2023,37 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
                 transcript.count('25 / 1019 / 1 [Браслет Алдана'), 2)
             with open(checkpoint, 'rb') as stream:
                 self.assertEqual(stream.read(), good_bytes)
+    def test_weight_inspections_preserve_bytes_and_reader_joins(self):
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-weight-preserve-',
+                dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            writer = _run_terminal(
+                'inspect\n1\n1\n1\ninspect\nrepeat\n1\ninspect\nsave\nquit\n',
+                '--checkpoint-path', checkpoint)
+            self.assertEqual(writer.returncode, 0,
+                             writer.stdout + writer.stderr)
+            self.assertEqual(writer.stderr, '')
+            with open(checkpoint, 'rb') as stream:
+                saved_bytes = stream.read()
+            # Repeated read-only inspections in a fresh reader keep the
+            # checkpoint bytes identical while joining totals and names.
+            reader = _run_terminal(
+                'inspect\ninspect\ninspect\nquit\n',
+                '--resume-checkpoint', checkpoint)
+            self.assertEqual(reader.returncode, 0,
+                             reader.stdout + reader.stderr)
+            self.assertEqual(reader.stderr, '')
+            self.assertEqual(
+                reader.stdout.count('Carried weight: 0.1 kg '
+                                    '(maximum unsupported).'), 3)
+            self.assertEqual(
+                reader.stdout.count('25 / 1019 / 1 [Браслет Алдана'), 3)
+            self.assertEqual(
+                reader.stdout.count('Item reference 1019 count: 1'), 3)
+            with open(checkpoint, 'rb') as stream:
+                self.assertEqual(stream.read(), saved_bytes)
     def test_named_overview_survives_repeat_and_fresh_reader(self):
         runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
         with tempfile.TemporaryDirectory(
