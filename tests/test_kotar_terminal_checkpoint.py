@@ -1268,6 +1268,49 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
                 restored.stdout.count('Item reference 1019 count: 1'), 1)
             document = _checkpoint_session(checkpoint)
             self.assertEqual(document['admission_phase'], 'closed_repeat')
+    def test_load_replaces_held_session_and_resume_retains_rows(self):
+        import replay.kotar_terminal as terminal
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-held-interactions-',
+                dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            output = io.StringIO()
+            session = terminal.KotarTerminalSession(checkpoint_path=checkpoint)
+            for row in (1, 1, 1):
+                session._choose(row, output)
+            self.assertTrue(session._save_checkpoint(output))
+            with open(checkpoint, 'r', encoding='utf-8') as stream:
+                saved_clock = json.load(stream)['session']['clock']
+            # Hold, then let the explicit load replace the held live session
+            # with the checkpoint's active clock (documented replacement).
+            self.assertTrue(session._clock_hold(output))
+            self.assertFalse(session.clock.active)
+            self.assertTrue(session._load_checkpoint('load', output))
+            self.assertTrue(session.clock.active)
+            self.assertEqual(session.phase, 'closed_initial')
+            self.assertEqual(
+                [session.clock.year, session.clock.month, session.clock.day],
+                [saved_clock['year'], saved_clock['month'],
+                 saved_clock['day']])
+            self.assertEqual(
+                session.current_person_owner.current_owner
+                .count_reference(1019), 1)
+            # Resume the saved boundary in a fresh process: the earned dated
+            # rows survive with the represented calendar intact.
+            child = _run_terminal(
+                'inspect\njournal\nquit\n',
+                '--resume-checkpoint', checkpoint)
+            self.assertEqual(child.returncode, 0,
+                             child.stdout + child.stderr)
+            self.assertEqual(child.stderr, '')
+            self.assertIn('Restored settled phase: closed_initial.',
+                          child.stdout)
+            self.assertEqual(
+                child.stdout.count('Item reference 1019 count: 1'), 1)
+            self.assertEqual(
+                child.stdout.count('key 482 | 11.05.1124'), 2)
     def test_in_process_load_refusals_preserve_live_session(self):
         runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
         with tempfile.TemporaryDirectory(
