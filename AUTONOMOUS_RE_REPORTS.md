@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C082","revision":1,"review_baseline":1362,"N":5} -->
+<!-- re-reports {"cycle_id":"RE-C082","revision":2,"review_baseline":1367,"N":3} -->
 
 # Active autonomous RE iteration reports
 

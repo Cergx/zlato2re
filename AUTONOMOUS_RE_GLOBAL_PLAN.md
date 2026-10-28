@@ -693,23 +693,29 @@ unsupported; no native capacity/UI parity or earlier parked-acceptance upgrade.
 Review:reviews/review-RE-C081-r4.md; verbatim final plan/ALL eight reports/
 closure:reviews/archive/RE-C081/. Optimization UNMEASURED;project incomplete.
 
-**Selected RE-C082r1/G3,N5**,baseline/review1362,zero starts,first1363/by1367:
-ONE native-backed actually owned non-quest item carried↔equipped action in the
-EXISTING RL_5 playable viewer, retained through existing movement/Zemfira
-dialogue/close and reversed without loss/duplication. Inventory inspection/
-saved-row art is not an executable item action: this blocks combat preparation.
-First establish same-session hero/owner/eligible item/container and ordinary
-native transfer inputs; availability/eligibility are UNKNOWN, not seeded facts.
-Prefer a weapon, not assumed equippability of quest1019. Reuse existing models/
-viewer and native identity/capture gates; no whole equipment/combat subsystem,
-capacity/attribute hunt, checkpoint expansion or renamed parked campaign.
-Bundle producer→supported action→actual player use; no one-test-per-start or
-test-floor quota. Ready genuine-cycle receipt LAST:
-reviews/transitions/RE-C081-to-RE-C082.json. Verify actual bridge/transition,
-align factual1362/ONE NEXT,activate,then ONE verified closed-C081 @task result/
-ack BEFORE1363. No user-only prerequisite/new approval; UA IDs retained.
-LOOP/role/driver/STOP/mode/single-primary/protection unchanged; only operator
-clears STOP. Prior PARTIAL/BLOCKED cycles stay parked.
+**Selected RE-C082r2/G3,N3**,original baseline1362/review1367; cycle5/10:
+ALL five starts1363–1367 PARTIAL retained, none unfinished; new interval0/3,
+first1368/review by1370. Same original outcome/acceptance: ONE native-backed
+actually owned eligible non-quest item carried↔equipped in the EXISTING RL_5
+player, retained through movement/current-camera Zemfira dialogue/close, reversed
+without loss/duplication, relevant refusals and one transfer-edge fault/retry.
+1363/1364 support Hero-owner/hover candidates;1365 sent no action;1366/1367
+recover an eligibility/request path, not a transfer. Equip/Unequip and a supported
+non-quest item source remain absent: planned capability gap, not regression.
+Revision corrects method: resolve actual candidate eligibility and port source,
+then discriminate native ordinary action/direction by same-owner before/after/
+reverse; use targeted request-consumer analysis for missing legs, not broad capped
+global scans or repeated no-action capture. Integrate once supported, then play
+the joined route; no detached fixture, terminal polish, new test/floor quota,
+whole subsystem, capacity hunt or checkpoint expansion. Acceptance not weakened.
+Review:reviews/review-RE-C082-r1.md. Superseded r1 plan/reports and revision-only
+closure:reviews/archive/RE-C082/;cycle_closed:false. Ready revision receipt LAST:
+reviews/transitions/RE-C082-r1-to-r2.json. Default verifies bridge/verify-revision,
+aligns sole NEXT and runs revise; NO activate/reset/reporter. C081 remains CLOSED
+COMPLETED with reporting acknowledged. Optimization UNMEASURED; project incomplete.
+No user-only prerequisite/new approval; UA IDs retained. LOOP/role/driver/STOP/
+mode/single-primary/protection unchanged; only operator clears STOP.
+Prior PARTIAL/BLOCKED cycles stay parked.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched

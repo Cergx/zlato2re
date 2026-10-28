@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C082",
+  "cycle_closed": false,
+  "closed_cycle": null,
+  "status": "superseded-revision",
+  "decision": "revise_approach",
+  "from_revision": 1,
+  "to_revision": 2,
+  "baseline_iteration": 1362,
+  "superseded_review_baseline": 1362,
+  "superseded_interval_N": 5,
+  "superseded_interval_consumed": 5,
+  "review_baseline": 1367,
+  "review_budget": 3,
+  "counted_cycle_starts": 5,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1363,
+    1364,
+    1365,
+    1366,
+    1367
+  ],
+  "outcomes": {
+    "partial": [
+      1363,
+      1364,
+      1365,
+      1366,
+      1367
+    ]
+  },
+  "unfinished_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "acceptance_met": false,
+  "project_complete": false,
+  "reporter_required": false,
+  "acceptance_changed": false,
+  "archived_plan": {
+    "path": "reviews/archive/RE-C082/task-plan-r1.md",
+    "sha256": "583aa6fd7a38b51fe91fd8b675e635f8a31c63ea8a38f4535c1e1916d6cd1972"
+  },
+  "archived_reports": {
+    "path": "reviews/archive/RE-C082/iteration-reports-pre-r2.md",
+    "sha256": "7a01fcf43b99682eac468051a6ab541ab025b5e2948284ab3d3ccf19e2ece083"
+  },
+  "note": "The verbatim r1 plan/report preambles retain their historical zero-start text. Canonical markers establish five starts and five PARTIAL reports. This supersedes r1 only; C082 stays open and C081 stays CLOSED COMPLETED."
+}

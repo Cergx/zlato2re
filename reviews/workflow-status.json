@@ -2,15 +2,12 @@
   "schema": 1,
   "active_cycle": "RE-C082",
   "last_transition": {
-    "id": "RE-C081-to-RE-C082",
-    "receipt": "reviews/transitions/RE-C081-to-RE-C082.json"
+    "id": "RE-C082-r1-to-r2",
+    "receipt": "reviews/transitions/RE-C082-r1-to-r2.json",
+    "kind": "in_cycle_plan_revision",
+    "cycle_remains_open": true
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C082",
-    "reason": "N5 checkpoint after Iteration1367. Review unchanged C082 acceptance evidence completeness, verification proportionality, repeated fragmentation across C081 1355-1361 and C082 1363-1367, and gameplay value of next direction; preserve five starts and acceptance, no new requirement or floor, prioritize gameplay blocker over terminal polish absent concrete dependency; return executable extend/revise/close decision.",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -23,31 +20,26 @@
   ],
   "reporting": null,
   "last_review": {
-    "cycle_id": "RE-C081",
-    "revision": 4,
-    "review_path": "reviews/review-RE-C081-r4.md",
-    "receipt": "reviews/transitions/RE-C081-to-RE-C082.json",
-    "disposition": "reviews/archive/RE-C081/closure.json",
+    "cycle_id": "RE-C082",
+    "revision": 1,
+    "review_path": "reviews/review-RE-C082-r1.md",
+    "receipt": "reviews/transitions/RE-C082-r1-to-r2.json",
+    "disposition": "reviews/archive/RE-C082/revision1-closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261028T134745Z-cf098ec5",
-    "decision": "close_completed",
-    "acceptance_met": true,
-    "project_complete": false,
-    "transition_id": "RE-C081-to-RE-C082",
+    "agent_id": "20261028T181547Z-25537be5",
+    "decision": "revise_approach",
     "authorized": {
-      "review_budget": 2,
-      "review_baseline": 1360,
+      "revision": 2,
+      "review_budget": 3,
+      "review_baseline": 1367,
       "cycle_hard_max": 10,
       "starts_preserved": [
-        1355,
-        1356,
-        1357,
-        1358,
-        1359,
-        1360,
-        1361,
-        1362
+        1363,
+        1364,
+        1365,
+        1366,
+        1367
       ]
     }
   }

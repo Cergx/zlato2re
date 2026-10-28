@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C082","revision":1,"status":"active","type":"One native-backed owned-item equip/unequip action in the existing RL_5 playable session","global_milestone":"G3","baseline_iteration":1362,"review_baseline":1362,"N":5,"latest_review":"reviews/review-RE-C081-r4.md"} -->
+<!-- re-plan {"cycle_id":"RE-C082","revision":2,"status":"active","type":"One native-backed owned-item equip/unequip action in the existing RL_5 playable session","global_milestone":"G3","baseline_iteration":1362,"review_baseline":1367,"N":3,"latest_review":"reviews/review-RE-C082-r1.md"} -->
 
 # RE-C082 — Use one actually owned item, not another inventory preview
 
@@ -14,9 +14,11 @@ container identity and transfer behavior must be independently supported.
 This closes a concrete G3 blocker between inspection and combat preparation,
 not a complete inventory/equipment/combat subsystem.
 
-C082r1/G3/N5, baseline/review1362, zero starts/reports; first1363, review by1367.
-N5 budgets one dependent-outcome interval, not five mandatory microtasks.
-Count every failed/interrupted/research-only start; hard cycle maximum10.
+C082r2/G3/N3, original baseline1362, review1367. Preserve ALL five unique
+starts1363–1367 and their five PARTIAL reports; none unfinished. Cycle5/10,
+new interval0/3; first1368, mandatory review no later than1370 (cycle8/10).
+N3 budgets a dependent producer→implementation→consumer interval, not three
+mandatory microtasks or a promise of acceptance. Hard cycle maximum remains10.
 Review early only on achieved outcome, material route/scope invalidation,
 necessary protected-file change, equivalent failures with no useful in-plan
 alternative, or immediate safety stop. Local query/harness repairs stay in-plan.
@@ -51,6 +53,32 @@ C045 item-removal trigger, C049 merchant/trade or C062 movement acceptance.
    Fixtures, parser output, getters and detached transfer helpers are intermediate,
    not a substitute for this outcome. These are dependent checkpoints, not a
    prescribed split across starts.
+
+### r2 method correction: close the real action/source before more queue archaeology
+
+1363–1367 established owner/hover candidates and a gated request path, not a
+transfer. Start from the retained Hero candidate owner2/index99/kind0/ref548/
+amount1 and its unique semantic hover join; rebind current process/actor/owner
+before action. Retained addresses/indices are observations, not cross-run identity.
+The owner3/ref702 gear control is not an admitted Hero item or substitute.
+Resolve the candidate's non-quest status and actual requirement/gate result,
+then use the permitted screenshot/foreground-gated ordinary native action and
+same-instance before/action/after/reverse observations to discriminate direction
+and container membership. Do not activate an unproven candidate or manufacture one.
+In the SAME producer stage, establish how the configured RL_5 port owner obtains
+that supported item. A raw runtime dump, saved preview or successful native action
+does not by itself supply this missing admission/initialization path.
+
+Use targeted static caller/consumer recovery only for the unresolved action leg;
+event0x49 and queued codes7/8 are clues, not named Equip/Unequip directions.
+Follow the exact request storage/consumer or discriminating native observations,
+not another capped global-reference inventory or one-function-per-start sequence.
+The256-reference truncation is not absence; collapsed-switch output is not input
+mapping. Reuse valid retained observations, not repeated no-action captures.
+As soon as the bounded source/action contract closes, implement and exercise it
+in the same iteration where feasible; do not reserve starts per assertion or scale.
+If a method fails, repair/pivot within this outcome; review early only under the
+existing conditions. No independent fixture or terminal readout replaces gameplay.
 
 ## Observable intended-consumer acceptance
 
@@ -103,14 +131,18 @@ not repeated attendance-only starts. No user-only prerequisite/new approval gate
 UA-C023-ATTACH remains optional/dormant; UA-OMO-VERSION fulfilled. Only operator
 clears STOP. Selected native driver, specialist routes and LOOP are unchanged.
 
-Latest review: reviews/review-RE-C081-r4.md. Verbatim final C081 plan/all eight
-reports and closure: reviews/archive/RE-C081/. Ready genuine-cycle receipt LAST:
-reviews/transitions/RE-C081-to-RE-C082.json. Reporter inputs:
-reviews/archive/RE-C081/reporter-inputs.json.
+Latest review: reviews/review-RE-C082-r1.md. Decision: revise_approach, same
+outcome/acceptance and same cycle. Verbatim superseded r1 plan and pre-r2 reports:
+reviews/archive/RE-C082/task-plan-r1.md and iteration-reports-pre-r2.md;
+revision1-closure.json declares cycle_closed:false. Recovery record:
+reviews/transitions/RE-C082-r1-to-r2.pre-revision.json. Ready revision receipt LAST:
+reviews/transitions/RE-C082-r1-to-r2.json. NO cycle close or reporter inputs.
 
-Default verifies actual bridge and verify-transition; aligns factual1362/ONE
-NEXT to C082r1/G3/N5 baseline/review1362,0/10 cycle,0/5 interval,first1363/by1367;
-activates, then completes ONE verified closed-C081 @task result with fresh
-parent-clock recorded_utc and acknowledges BEFORE1363. Reviewer does not edit
-STATE/status/RESULTS_RU/product/evidence, activate/dispatch/start RE, run
-tests/builds/game or stage/commit. Pending gates block substantive work.
+Default verifies actual bridge and verify-revision, keeps factual1367/lessons,
+aligns ONE NEXT to C082r2/G3/N3 original baseline1362/review1367,cycle5/10,
+interval0/3,first1368/by1370,then runs revise before begin1368. Preserve all five
+PARTIAL starts/reports and C081 CLOSED COMPLETED/acknowledged; no activate,
+REPORTS reset, closed-cycle reporter or RESULTS_RU block. Reviewer does not edit
+STATE/status/RESULTS_RU/product/evidence, apply/dispatch/start RE, run tests/
+builds/game or stage/commit. REPORTS changes only its protocol-required metadata;
+all subsequent bytes remain verbatim. Pending gates block substantive work.
