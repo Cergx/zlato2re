@@ -771,6 +771,104 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
                 document['delivery']['generation'],
                 document['presentation']['mirror_id'])
 
+    def test_loaded_live_state_joins_saved_document(self):
+        import replay.kotar_terminal as terminal
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-live-join-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            output = io.StringIO()
+            session = terminal.KotarTerminalSession(checkpoint_path=checkpoint)
+            for row in (1, 1, 1):
+                session._choose(row, output)
+            self.assertTrue(session._save_checkpoint(output))
+            session._start_repeat(output)
+            session._choose(1, output)
+            self.assertEqual(session.phase, 'closed_repeat')
+            # The ordinary load replaces the progressed live session; join
+            # the LOADED LIVE snapshot to the saved document field by field.
+            self.assertTrue(session._load_checkpoint('load', output))
+            with open(checkpoint, 'r', encoding='utf-8') as stream:
+                document = json.load(stream)['session']
+            owner = session.current_person_owner
+            current = owner.current_owner
+            self.assertEqual(session.phase, document['admission_phase'])
+            self.assertEqual(owner.person_name,
+                             document['owner']['person_name'])
+            self.assertEqual(
+                {row['item_reference']: row['amount']
+                 for row in document['owner']['current_owner']['items']
+                 if row['item_reference'] == 1019},
+                {1019: current.count_reference(1019)})
+            self.assertEqual(current.count_reference(1019), 1)
+            self.assertEqual(
+                dict(session.script_state).get('Kotar_povtor'),
+                document['script_state'].get('Kotar_povtor'))
+            self.assertEqual(
+                [root.key for root in session.quests.roots],
+                [root['key'] for root in document['quests']['roots']])
+            self.assertEqual(
+                [(root.key, list(root.children))
+                 for root in session.diary.roots],
+                [(root['key'], list(root['children']))
+                 for root in document['diary']['roots']])
+            self.assertEqual(
+                [session.delivery.generation, session.delivery.active],
+                [document['delivery']['generation'],
+                 document['delivery']['active']])
+            self.assertEqual(
+                [session.presentation_cached_id,
+                 session.presentation_mirror_id],
+                [document['presentation']['cached_id'],
+                 document['presentation']['mirror_id']])
+            self.assertEqual(
+                list(session.clock.snapshot())[:8],
+                [document['clock'][key]
+                 for key in ('year', 'month', 'day', 'weekday', 'hour',
+                             'minute', 'second', 'millisecond')])
+
+    def test_decodable_contradictory_candidate_refuses_then_retries(self):
+        import replay.kotar_terminal as terminal
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-contradictory-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            output = io.StringIO()
+            session = terminal.KotarTerminalSession(checkpoint_path=checkpoint)
+            for row in (1, 1, 1):
+                session._choose(row, output)
+            self.assertTrue(session._save_checkpoint(output))
+            with open(checkpoint, 'rb') as stream:
+                good_bytes = stream.read()
+            progressed = (session.phase,
+                          session.current_person_owner.person_name)
+            document = json.loads(good_bytes.decode('utf-8'))
+            # Decodable but self-contradictory: the replay value disagrees
+            # with the settled admission phase it is stored under.
+            staged = json.loads(json.dumps(document))
+            staged['session']['script_state']['Kotar_povtor'] = 2.0
+            aside = checkpoint + '.good'
+            os.rename(checkpoint, aside)
+            try:
+                with open(checkpoint, 'wb') as stream:
+                    stream.write(json.dumps(staged, sort_keys=True)
+                                 .encode('utf-8'))
+                self.assertFalse(session._load_checkpoint('load', output))
+                self.assertEqual(
+                    (session.phase,
+                     session.current_person_owner.person_name),
+                    progressed)
+            finally:
+                os.unlink(checkpoint)
+                os.rename(aside, checkpoint)
+            with open(checkpoint, 'rb') as stream:
+                self.assertEqual(stream.read(), good_bytes)
+            self.assertTrue(session._load_checkpoint('load', output))
+            self.assertEqual(session.phase, 'closed_initial')
+            self.assertIn('script state is not at a supported closed Kotar '
+                          'boundary', output.getvalue())
     def test_repeat_save_load_refuses_further_repeat_unchanged(self):
         import replay.kotar_terminal as terminal
 
