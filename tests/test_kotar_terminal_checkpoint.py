@@ -1194,6 +1194,80 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
             self.assertEqual(restored.returncode, 0, restored.stderr)
             self.assertIn('(weekday 0) held.', restored.stdout)
             self.assertIn('(weekday 0) running.', restored.stdout)
+    def test_startup_source_refusal_restores_held_earn(self):
+        import shutil
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-startup-held-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            guarded = os.path.join(directory, 'guarded')
+            data = os.path.join(guarded, 'Data')
+            saves = os.path.join(guarded, 'Saves')
+            for path in (guarded, data, saves):
+                assert_writable_target(path, label='guarded input copy')
+                os.mkdir(path)
+            source_data = resolve_host_path('pak_data_dir', must_exist=True)
+            source_saves = (
+                resolve_host_path('authoritative_zlato2', must_exist=True)
+                / 'Saves')
+            for source in (
+                    [source_data / name for name in
+                     ('levels.pak', 'scripts.pak', 'sdb.pak', 'items.pak')]
+                    + sorted(path for path in source_saves.iterdir()
+                             if path.is_file()
+                             and path.suffix.lower() == '.sav')):
+                target = os.path.join(
+                    data if source.suffix.lower() == '.pak' else saves,
+                    source.name)
+                assert_writable_target(target, label='guarded input file')
+                shutil.copy2(source, target)
+            scripts_copy = os.path.join(data, 'scripts.pak')
+            with open(scripts_copy, 'rb') as stream:
+                scripts_hash = hashlib.sha256(stream.read()).hexdigest()
+            environment = os.environ.copy()
+            environment['PYTHONIOENCODING'] = 'utf-8'
+            environment['ZLATO2RE_AUTHORITATIVE_ZLATO2'] = guarded
+            os.unlink(scripts_copy)
+            try:
+                refused = subprocess.run(
+                    [sys.executable, '-B', '-m', 'replay.kotar_terminal',
+                     '--checkpoint-path', checkpoint],
+                    input='clock hold\n1\n1\n1\nclock resume\nsave\nquit\n',
+                    capture_output=True, text=True, encoding='utf-8',
+                    timeout=120, cwd=ROOT, env=environment)
+            finally:
+                shutil.copy2(source_data / 'scripts.pak', scripts_copy)
+            self.assertEqual(refused.returncode, 2)
+            self.assertEqual(refused.stdout, '')
+            self.assertIn('Kotar terminal refused:', refused.stderr)
+            self.assertIn('scripts.pak', refused.stderr)
+            self.assertFalse(os.path.exists(checkpoint))
+            with open(scripts_copy, 'rb') as stream:
+                self.assertEqual(hashlib.sha256(stream.read()).hexdigest(),
+                                 scripts_hash)
+            # After byte-exact restore, the full held-earn route runs freshly:
+            # hold, earn, resume, retained repeat, owner/Journal, save.
+            restored = subprocess.run(
+                [sys.executable, '-B', '-m', 'replay.kotar_terminal',
+                 '--checkpoint-path', checkpoint],
+                input='clock hold\n1\n1\n1\nclock resume\n'
+                      'repeat\n1\ninspect\njournal\nsave\nquit\n',
+                capture_output=True, text=True, encoding='utf-8',
+                timeout=120, cwd=ROOT, env=environment)
+            self.assertEqual(restored.returncode, 0, restored.stderr)
+            self.assertEqual(restored.stderr, '')
+            clocks = [line[line.index('Clock:'):]
+                      for line in restored.stdout.splitlines()
+                      if 'Clock:' in line]
+            self.assertEqual(len(clocks), 2)
+            self.assertIn('held', clocks[0])
+            self.assertIn('running', clocks[1])
+            self.assertEqual(restored.stdout.count('Saved '), 1)
+            self.assertEqual(
+                restored.stdout.count('Item reference 1019 count: 1'), 1)
+            document = _checkpoint_session(checkpoint)
+            self.assertEqual(document['admission_phase'], 'closed_repeat')
     def test_in_process_load_refusals_preserve_live_session(self):
         runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
         with tempfile.TemporaryDirectory(
