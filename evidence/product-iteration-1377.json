@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "cycle_id": "RE-C083",
+  "cycle_revision": 2,
+  "global_milestone": "G3",
+  "iteration": 1377,
+  "outcome": "partial",
+  "substantive_start_counted": true,
+  "c083_acceptance": {
+    "unchanged": true,
+    "requirements": [
+      "one native-backed nonlethal LIFE consequence in the existing RL_5 viewer",
+      "same-session settled walk plus current-camera Zemfira entry/close after the attack",
+      "invalid/stale refusal and single-application fault coverage"
+    ],
+    "satisfied_this_iteration": []
+  },
+  "classification": {
+    "reproduced_product_regressions": [],
+    "planned_product_capability_gap": "The existing RL_5 viewer still lacks an attack command and native-backed LIFE application, as observed in Iter1375. Iter1377 did not exercise a product command.",
+    "remaining_evidence_gaps": [
+      "Fresh same-session selection binds owner+0x434 party slot0 to Client ID1 Cergx and Server key1 at LIFE80. At the single reused hover point (672,405), owner+0x418 remained null, hit Client IDs were empty, and cursor raw was1; Client ID2/key2 LIFE44 and ID3/key3 LIFE99 existed but remain unbound as legal targets.",
+      "The sampled source Client action dword +0x24 was0; owner+0x41c was0 and owner+0x424 was [0,0,0,0]. Server key1 raw +0x1504=38, +0x2660=33686018 (0x02020202), and +0xF54=0. These raw fields do not establish a loaded ordinary attack configuration or selected calculator branch.",
+      "The Client +0xA5C pointer and +8 bytes do not establish a resource row: the CP1251 interpretation returned '-2045619699', equal to the signed 32-bit form of resource_key_raw 2249347597. Treat this as an unvalidated observer interpretation; retain only raw key/pointer values.",
+      "FUN_14055c58's actual selected resource/branch and consumed source, helper, random, target, status/equipment inputs remain unbound; no target-specific nonlethal upper bound exists. Existing static calculator and LIFE-sink evidence remains as recorded in Iter1376.",
+      "No native before/action/after result, calculated event, LIFE change, actual viewer integration, post-attack movement/dialogue/close, or required refusal/fault acceptance was exercised."
+    ],
+    "checker_or_query_failures_this_iteration": [
+      "Observer +0xA5C+8 CP1251 field labeling is unsupported by a positive layout control; its output equals the signed resource key, so no resource-name claim is made.",
+      "One preliminary path assertion used a backslash-escaped Python literal and failed after host_paths printed the resolved root. No mutation had occurred; the corrected forward-slash destination/protected-root guard passed before creating the run directory."
+    ],
+    "tool_failures": [
+      "One descriptive find attempt failed before judging because its provider returned HTTP402; direct source reads and known-symbol grep supplied the needed harness locations. No product query failed."
+    ]
+  },
+  "loaded_case_observation": {
+    "capture": "runs/iteration1377-c083-loaded-case/route-observation.json",
+    "source": {
+      "owner_plus_0x434_selected_party_slot": 0,
+      "party_capacity": 5,
+      "selected_party_member_present": true,
+      "selected_client_entity_id": 1,
+      "selected_client_name_cp1251": "Cergx",
+      "client_pointer": "0x1098a210",
+      "client_vtable": "0x12125b28",
+      "resource_key_raw": 2249347597,
+      "resource_pointer_raw_plus_0xA5C": "0x3a62a30",
+      "resource_name_decode_untrusted": "-2045619699",
+      "client_action_dword_plus_0x24_raw": 0,
+      "server_actor_key": 1,
+      "server_pointer": "0x10454958",
+      "current_LIFE_plus_0x14fc": 80,
+      "raw_actor_plus_0x1504": 38,
+      "raw_actor_plus_0x2660": 33686018,
+      "raw_actor_plus_0xF54": 0,
+      "type2_vtable_slots_raw": {
+        "plus_0x14": 335646268,
+        "plus_0x50": 4075872495
+      }
+    },
+    "owner_action_state_raw": {
+      "plus_0x41C": 0,
+      "plus_0x424_dwords": [0, 0, 0, 0]
+    },
+    "hovered_target": {
+      "point_client_xy": [672, 405],
+      "owner_plus_0x418_pointer": "0x0",
+      "hit_target_client_entity_ids": [],
+      "cursor_manager_current_raw": 1,
+      "Client_ID2": {
+        "name": "Земфира",
+        "resource_key_raw": 69,
+        "Server_key": 2,
+        "LIFE": 44,
+        "Client_action_dword_plus_0x24_raw_baseline": 0,
+        "Client_action_dword_plus_0x24_raw_hover": 5
+      },
+      "Client_ID3": {
+        "name": "Илон",
+        "resource_key_raw": 126,
+        "Server_key": 3,
+        "LIFE": 99
+      },
+      "interpretation": "The one reused hover did not associate either actor with the cursor. The Client2 action dword changed 0 to5 across samples, without a target association or interpreted semantics."
+    }
+  },
+  "runtime": {
+    "observer_run": "runs/iteration1377-c083-loaded-case",
+    "screenshot_gates": "all six screenshot-content gates passed; menu, load, slot1, and gameplay states were separately captured",
+    "screenshots": [
+      "runs/iteration1377-c083-loaded-case/baseline.png",
+      "runs/iteration1377-c083-loaded-case/hover-672-405.png",
+      "runs/iteration1377-c083-loaded-case/gate-00-menu.png",
+      "runs/iteration1377-c083-loaded-case/gate-01-load.png",
+      "runs/iteration1377-c083-loaded-case/gate-02-slot1.png",
+      "runs/iteration1377-c083-loaded-case/gate-03-slot1.png",
+      "runs/iteration1377-c083-loaded-case/gate-04-gameplay.png",
+      "runs/iteration1377-c083-loaded-case/gate-05-gameplay.png"
+    ],
+    "native_harness_run": "runs/20261028T234503.062904Z-input-b2f50200",
+    "native_harness_status": "COMPLETED",
+    "input_scope": "Three screenshot-gated menu drags to the existing slot1 save and one no-button pointer hover; no target/action button, keyboard input, memory write, debugger, or save.",
+    "cleanup": {
+      "hkcu_restored": true,
+      "disposable_reset_after": true,
+      "baseline_hashes_match": true,
+      "cleanup_errors": [],
+      "game_artifacts": [],
+      "harness_reported_external_writes": false,
+      "post_cleanup_process_inspection": "runs/20261028T234859.099111Z-1a64fb4b status=no_match"
+    }
+  },
+  "existing_calculator_contract": {
+    "source": "evidence/product-iteration-1376.json",
+    "selected_branch_bound": false,
+    "target_specific_nonlethal_bound": false,
+    "interpretation": "The fresh capture binds the host-selected Client/Server source but has no cursor-associated target or active source command. No calculator branch was selected or followed; prior minimum-only clamp evidence supplies no safe upper bound."
+  },
+  "verification": {
+    "evidence_sources": [
+      "evidence/product-iteration-1376.json",
+      "runs/iteration1373-c083-attack/route-observation.json",
+      "runs/iteration1373-c083-attack/prepared-observer.py",
+      "runs/iteration1377-c083-loaded-case/observer-build.json",
+      "runs/iteration1377-c083-loaded-case/route-observation.json",
+      "runs/20261028T234503.062904Z-input-b2f50200/manifest.json",
+      "runs/20261028T234859.099111Z-1a64fb4b/manifest.json"
+    ],
+    "new_ghidra_query": false,
+    "new_native_runtime_or_input": true,
+    "new_consumer_run": false,
+    "product_files_changed": [],
+    "permanent_tests_changed": [],
+    "docs_changed": []
+  },
+  "c083_acceptance_changed": false,
+  "new_requirement_or_test_floor": false,
+  "review_boundary": {
+    "cycle": "RE-C083",
+    "revision": 2,
+    "interval_N": 3,
+    "starts_since_review": 1,
+    "review_due_by_iteration": 1379,
+    "review_assessment": [
+      "evidence completeness against original C083 acceptance",
+      "verification proportionality to the gameplay task and selected calculation branch",
+      "repeated fragmentation and no-product starts",
+      "gameplay value and priority of the next direction"
+    ]
+  },
+  "iteration_report": "runs/iteration1377-c083-loaded-case/iteration-report.md",
+  "state_integrity": {
+    "recorded_at_iteration": 1377,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135
+  },
+  "next": "Continue C083r2 with one supported same-session route to bind a legal current target from native identity, without guessed or fixed-coordinate variants. Follow only that loaded action/resource branch and its actually consumed inputs; do not send an action until ordinary-route support and a target-specific nonlethal upper bound are established, then implement and verify the unchanged RL_5 consumer contract immediately. Keep original acceptance and review baseline; scheduled review remains due by1379."
+}

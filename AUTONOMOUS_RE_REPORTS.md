@@ -86,3 +86,19 @@ Reused Iter1373 read-only observations identify Client ID1/Server key1 at LIFE80
 
 C083 acceptance remains unchanged; no gate satisfied; no product/test/docs change and no new runtime/query. Before any new start, the scheduled strategist review must assess evidence completeness, verification proportionality, repeated no-product fragmentation, and gameplay value. Favor a grounded gameplay-action contract; do not decode unselected branches or polish terminal output without a demonstrated dependency.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1377, "iteration_id": "Iteration1377", "cycle_id": "RE-C083", "started_utc": "2026-10-28T23:34:00.674683+00:00"} -->
+
+<!-- re-report {"iteration": 1377, "iteration_id": "Iteration1377", "cycle_id": "RE-C083", "outcome": "partial", "body_sha256": "234c28a30c595678d135b2aacd006cff9cdbcf1c06f3e099d0b3dabd3940d4c6"} -->
+# Iteration1377 — joined C083 loaded-source feasibility
+
+Outcome: PARTIAL. RE-C083 r2/G3/N3; start5/10, interval1/3; review due by1379.
+
+Fresh screenshot-gated slot1 capture bound owner+0x434 slot0 to party Client ID1 Cergx and Server key1, LIFE80. Source Client action+0x24=0; owner+0x41c=0 and +0x424=[0,0,0,0]; Server key1 raw+0x1504=38, +0x2660=0x02020202, +0xF54=0. Client ID2 Zemfira/key2 LIFE44 and ID3 Ilon/key3 LIFE99 existed.
+
+At the single reused hover point (672,405), owner+0x418 remained null, hit IDs empty, cursor raw1. No target/action input, calculator branch, LIFE change, or safe upper bound. Client2 action+0x24 was 0→5 baseline-to-hover; uninterpreted. The +0xA5C+8 CP1251 decode equals signed resource_key, so no resource name/row is claimed.
+
+All screenshot gates passed. The disposable run completed with HKCU restored, work reset/hash-matched, no cleanup errors/artifacts, and post-cleanup `no_match`. Only three gated menu drags and a no-button hover; no memory write or save.
+
+No product regression or C083 gate met; original acceptance unchanged. Attack capability and target/config/input/bound evidence gaps remain. No code/tests/docs changed. Next: bind one target from a supported same-session identity route, not coordinate variants; decode only its selected calculation branch and implement once a legal nonlethal route is proven.
+<!-- /re-report -->
