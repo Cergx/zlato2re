@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C083",
+  "reviewed_revision": 1,
+  "successor_revision": 2,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "preserved_iterations": [
+    1373,
+    1374,
+    1375,
+    1376
+  ],
+  "all_four_canonical_outcomes": "partial",
+  "unfinished_iteration_ids": [],
+  "original_outcome_byte_identical": true,
+  "acceptance_section_byte_identical": true,
+  "boundaries_section_byte_identical": true,
+  "all_reports_bytes_after_first_line_identical": true,
+  "verbatim_archives_verified": true,
+  "untouched_file_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "1b4c46fed209c21b3a60fdbeea5da871f160896b9dda456dc7c5c0a37eee457f",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "b3f6fb7c5bd487bd9202983ac4b41cf5c71265fe2733f9f7c9ca1dabc70de408",
+    "reviews/workflow-status.json": "9280625acbba9e816e0ab730361de5b8f6448b2e8f2a0df1f64ea0864fc54328",
+    "evidence/client-dialogue-cs-20261004.json": "2de8df5c7508bbed6934738f904e54bea8dde6822e8e49a336dfd7c1ea2fac15"
+  },
+  "native_attack_contract_accepted": false,
+  "C083_acceptance_met": false,
+  "project_complete": false,
+  "new_runtime_or_product_acceptance_run": false,
+  "tests_builds_formatters_run": false,
+  "review_budget": 3,
+  "review_baseline": 1376,
+  "mandatory_review_by": 1379,
+  "reporter_required": false,
+  "application_performed": false,
+  "hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "8eb1525f60ffd8d1fba1de4e78b76a01730f9860ba5d289045cfd0baf02dab31",
+    "AUTONOMOUS_RE_REPORTS.md": "6d7fa1b0ba7673a960e5f0ec3780e63de044d284245696b27757c170c521d539",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "a7dc19b6107fcc8322843aa6ca2d0386b16fc64e3e2e777359b1591423cfc152",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "7c6a0d644265d2b50d4b6d12d7f2a23fce29ec0dfc6282567e9c8d9e8bf03c25",
+    "reviews/review-RE-C083-r1.md": "64c6701f343036fa73d558fe828b25f18a3aa832dd9a6d8d6cdfccd7d4bd3903"
+  }
+}

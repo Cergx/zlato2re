@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_closure",
+  "cycle_id": "RE-C083",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded_revision",
+  "cycle_closed": false,
+  "closed_cycle": null,
+  "baseline_iteration": 1372,
+  "review_baseline": 1372,
+  "interval_N": 4,
+  "interval_iterations": [
+    1373,
+    1374,
+    1375,
+    1376
+  ],
+  "actual_iterations": [
+    1373,
+    1374,
+    1375,
+    1376
+  ],
+  "counted_cycle_starts": 4,
+  "cycle_hard_max": 10,
+  "outcomes": {
+    "partial": 4
+  },
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "unfinished_iteration_ids": [],
+  "acceptance_met": false,
+  "project_complete": false,
+  "acceptance_changed": false,
+  "decision": "revise_approach",
+  "successor_review_baseline": 1376,
+  "successor_review_budget": 3,
+  "mandatory_review_by": 1379,
+  "accounting_note": "Original plan/report preambles describe activation at1372; actual canonical starts and reports1373–1376 are preserved. Revision only; cycle remains open.",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C083/task-plan-r1.md",
+      "sha256": "38346d44e50205e4ee72eef86189037d794d952f3b7da5c036b9076a3fdfa71f"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C083/iteration-reports-pre-r2.md",
+      "sha256": "bd7fa8af4eed117b62fff598b310d7061b1b007c56dfdd96cc4b49b9a7879aea"
+    }
+  ]
+}

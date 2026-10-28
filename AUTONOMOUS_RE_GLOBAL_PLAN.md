@@ -708,22 +708,38 @@ reviews/archive/RE-C082/. Earlier revision closures remain cycle_closed:false.
 Ready genuine-cycle receipt LAST:reviews/transitions/RE-C082-to-RE-C083.json.
 Closed-C082 reporter inputs:reviews/archive/RE-C082/reporter-inputs.json.
 
-**Selected RE-C083r1/G3,N4**,baseline/review1372,zero starts,first1373/by1376:
-ONE native-backed player attack with a nonlethal LIFE consequence in the EXISTING
-RL_5 player,then supported movement/current-camera Zemfira continuation in the
-same session. Legal actor/target/configuration and bounded action/result inputs
-are UNKNOWN;close their joined contract first,then implement and verify ordinary
-play. Existing loaded attack only;do not assume unarmed support or require a new
-equip action. No captured-damage replay,health editor,foreign/seeded item,detached
-arena or generic combat/AI subsystem. If a parked producer is essential,review
-the materially invalidated route early;do not smuggle C082/C040/C029/C023/C038
-into a new budget. This addresses combat absence,not equipment under a new name.
-Grouped source/caller/input→action/result→consumer stages;no per-assertion,
-observer-variant or floor starts. No terminal polish without gameplay dependency.
-Default verifies actual bridge/verify-transition,aligns sole NEXT,activates and
-completes ONE verified closed-C082 @task report/ack BEFORE1373. C081 remains
-CLOSED COMPLETED/zero gates/reporting acknowledged. Optimization UNMEASURED;
-project incomplete. No user-only blocker/new approval. UA IDs retained;
+**Selected RE-C083r2/G3,N3**,original baseline1372/review1376,cycle4/10,
+interval0/3,first1377/reviewby1379. ALL four PARTIAL starts/reports1373–1376
+remain; none unfinished. Decision revise_approach,cycle_closed:false,original
+acceptance unchanged/unmet. No gameplay added:1373 refused talk-cursor/null-hit
+input,1374 recovered cursor/request branches,1375 joined existing static/synthetic
+routes and actual CLI unknown-attack refusal,1376 reused calculator evidence
+without a new query/runtime/consumer. HTTP402 find failure is tooling,not gameplay.
+Prior activation preambles in REPORTS are historical; canonical bodies stay verbatim.
+
+Same outcome:ONE native-backed nonlethal attack in the EXISTING RL_5 viewer,
+then settled walk/current-camera Zemfira entry/close in that same session,with
+original refusals/single-application recovery. Highest-value blocker is binding
+one currently selected source,legal target,loaded action/resource configuration
+and its consumed bounded calculation to an ordinary native result. Existing
+cursor/request/calculator maps suffice as locators;no all-branch decode or census.
+Read-only loaded-case admission/configuration first;no attack until identity/
+ordinary route and nonlethal result are supported. Then implement and verify
+the joined consumer immediately,not one start per helper/assertion/observer/floor.
+No guessed hostility,forced mode,seeded/foreign item,captured damage replay,
+health editor,detached arena,or implicit parked equipment/attribute task.
+Exact essential parked dependency or equivalent failures without useful in-plan
+alternative triggers early material-route review;no renamed cycle/budget escape.
+No terminal polish absent a concrete gameplay dependency. Optimization UNMEASURED.
+
+Review:reviews/review-RE-C083-r1.md. Verbatim r1 inputs/revision disposition:
+reviews/archive/RE-C083/. Recovery:
+reviews/transitions/RE-C083-r1-to-r2.pre-revision.json.
+Ready REVISION receipt LAST:reviews/transitions/RE-C083-r1-to-r2.json.
+Default verifies actual bridge/verify-revision,aligns factual1376/sole NEXT,then
+revise;no REPORTS reset,activate,new cycle or closed-cycle reporter. C082 stays
+CLOSED PARTIAL10/10;C081 stays CLOSED COMPLETED/zero gates/reporting settled.
+Project incomplete;no user-only blocker/new approval gate. UA IDs retained;
 LOOP/role/driver/STOP/mode/single-primary/protection unchanged;only operator
 clears STOP. All previous PARTIAL/BLOCKED outcomes stay parked.
 
