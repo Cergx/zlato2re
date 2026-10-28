@@ -1758,6 +1758,77 @@ class ZemfiraTerminalTests(unittest.TestCase):
             self.assertIs(session.movement, retry_movement)
             self.assertEqual(session.snapshot()['page_keys'],
                              (886, 892, 6645, 4391))
+    def test_in_process_load_restores_absence_and_reunites_once(self):
+        person = 'L2_1.P143_Zemfira'
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
+            checkpoint_path = os.path.join(directory, 'inprocess-absent.json')
+            output = io.StringIO()
+
+            def read_checkpoint():
+                with open(checkpoint_path, 'rb') as stream:
+                    return stream.read()
+
+            session = ZemfiraTerminalSession(checkpoint_path=checkpoint_path)
+            for row in (3, 2, 1):
+                session._choose(row, output)
+            session._talk(_current_talk_command(session), output)
+            self.assertEqual(session.snapshot()['page_keys'],
+                             (886, 892, 6645, 4391))
+            for row in (2, 1):
+                session._choose(row, output)
+            absent = session.snapshot()
+            self.assertEqual(absent['party_members'], ())
+            self.assertEqual(absent['policy_state']['policy_code'], 0)
+            self.assertEqual(absent['policy_state']['state_flag'], 1)
+            self.assertTrue(session._save_checkpoint(output))
+            absent_bytes = read_checkpoint()
+            absent_document = json.loads(absent_bytes.decode('utf-8'))
+            self.assertEqual(absent_document['party_members'], [])
+            self.assertEqual(absent_document['policies'], {person: 0})
+            self.assertEqual(absent_document['policy_flags'], {person: 1})
+
+            session._talk(_current_talk_command(session), output)
+            self.assertEqual(session.snapshot()['page_keys'], (15090, 15088))
+            reunited = session.snapshot()
+            self.assertEqual(reunited['party_members'], (person,))
+            self.assertNotEqual(reunited['party_members'],
+                                absent['party_members'])
+            session._dismiss(output)
+            self.assertIsNone(session.snapshot()['page'])
+
+            self.assertTrue(session._load_checkpoint('load', output))
+            loaded = session.snapshot()
+            self.assertEqual(loaded['party_members'], ())
+            self.assertEqual(loaded['session_state'], absent['session_state'])
+            self.assertEqual(loaded['policy_state'], absent['policy_state'])
+            self.assertEqual(loaded['movement']['camera'],
+                             absent['movement']['camera'])
+            self.assertEqual(loaded['movement']['world_position'],
+                             absent['movement']['world_position'])
+            self.assertEqual(loaded['delivery'],
+                             {'generation': 0, 'active': False})
+            self.assertEqual(loaded['entry_count'], 0)
+            self.assertIsNone(loaded['page'])
+            self.assertEqual(read_checkpoint(), absent_bytes)
+
+            session._talk(_current_talk_command(session), output)
+            self.assertEqual(session.snapshot()['page_keys'], (15090, 15088))
+            again = session.snapshot()
+            self.assertEqual(again['party_members'], (person,))
+            self.assertEqual(again['policy_state']['policy_code'], 0)
+            self.assertEqual(again['policy_state']['state_flag'], 1)
+            session._dismiss(output)
+            self.assertEqual(session.snapshot()['party_members'], (person,))
+            session._talk(_current_talk_command(session), output)
+            self.assertEqual(session.snapshot()['page_keys'], (15090, 15088))
+            self.assertEqual(session.snapshot()['party_members'], (person,))
+            session._dismiss(output)
+            session._camera_command('pan -20 0', output)
+            moved = session.snapshot()['movement']
+            self.assertNotEqual(moved['camera'], loaded['movement']['camera'])
+            self.assertEqual(session.snapshot()['policy_state']['policy_code'],
+                             0)
+
 
 
 if __name__ == '__main__':
