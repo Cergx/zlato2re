@@ -1741,6 +1741,81 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
                  for row in document['owner']['current_owner']['items']
                  if row['item_reference'] == 1019},
                 {1019: 1})
+    def test_restart_joins_whole_command_snapshots_to_output(self):
+        import replay.kotar_terminal as terminal
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-restart-snapshots-',
+                dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            output = io.StringIO()
+            session = terminal.KotarTerminalSession(checkpoint_path=checkpoint)
+            for row in (1, 1, 1):
+                session._choose(row, output)
+            self.assertTrue(session._save_checkpoint(output))
+
+            def snapshot_live():
+                owner = session.current_person_owner
+                current = owner.current_owner
+                return {
+                    'phase': session.phase,
+                    'owner': owner.person_name,
+                    'money': current.money,
+                    'items': sorted(
+                        (item.kind, item.item_reference, item.amount)
+                        for item in current.items),
+                    'quests': [root.key for root in session.quests.roots],
+                    'diary': [(root.key, list(root.children))
+                              for root in session.diary.roots],
+                    'delivery': [session.delivery.generation,
+                                 session.delivery.active],
+                    'presentation': [
+                        getattr(session, 'presentation_cached_id', None),
+                        getattr(session, 'presentation_mirror_id', None)],
+                    'admission': session.admission,
+                    'page_open': session.page is not None,
+                }
+
+            # Wrap the ordinary command passively: before/after live
+            # snapshots joined to the printed fresh output.
+            calls = []
+            original_restart = terminal.KotarTerminalSession._restart
+
+            def observing_restart(self, stream):
+                before = snapshot_live()
+                result = original_restart(self, stream)
+                calls.append({'returned': result, 'before': before,
+                              'after': snapshot_live()})
+                return result
+
+            terminal.KotarTerminalSession._restart = observing_restart
+            printed = io.StringIO()
+            try:
+                self.assertTrue(session._restart(printed))
+            finally:
+                terminal.KotarTerminalSession._restart = original_restart
+            self.assertIs(terminal.KotarTerminalSession._restart,
+                          original_restart)
+            self.assertEqual(len(calls), 1)
+            call = calls[0]
+            self.assertTrue(call['returned'])
+            self.assertEqual(call['before']['phase'], 'closed_initial')
+            self.assertEqual(
+                call['before']['items'], [(18, 812, 1000), (25, 1019, 1)])
+            self.assertEqual(
+                (call['after']['phase'], call['after']['admission']),
+                ('initial', 'initial'))
+            self.assertEqual(
+                call['after']['items'], [(18, 812, 1000)])
+            self.assertEqual(call['after']['quests'], [])
+            self.assertEqual(
+                call['after']['presentation'],
+                [call['after']['delivery'][0], call['after']['delivery'][0]])
+            # The printed fresh page joins the after snapshot: the fresh
+            # speaker page with no earned bracelet row.
+            self.assertIn('Верховный Жрец Котар', printed.getvalue())
+            self.assertNotIn('25 / 1019 / 1', printed.getvalue())
     def test_named_overview_survives_repeat_and_fresh_reader(self):
         runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
         with tempfile.TemporaryDirectory(
