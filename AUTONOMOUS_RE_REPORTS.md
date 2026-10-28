@@ -43,3 +43,15 @@ The stored attempt2 `TARGET_ROW_NOT_HOVER_ASSOCIATED` status is a checker false 
 
 C081 remains CLOSED COMPLETED with its original eight gates satisfied; crosswalk `runs/iteration1363-rl5-owner-capture/c081-acceptance-crosswalk.md`. C082 acceptance is unchanged and open. No production code, test floor, or new criterion. Next: recover the native eligibility/action producer for the live item, then integrate only a supported ordinary transition. At review by1367, require assessment of evidence completeness, proportionality, repeated fragmentation, and gameplay value.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1365, "iteration_id": "Iteration1365", "cycle_id": "RE-C082", "started_utc": "2026-10-28T15:49:04.512590+00:00"} -->
+
+<!-- re-report {"iteration": 1365, "iteration_id": "Iteration1365", "cycle_id": "RE-C082", "outcome": "partial", "body_sha256": "019aa32582d156e01b8dc82ffdab53e9295b2126dc7eb9881a89a63fe3395fb8"} -->
+C082 iteration1365 PARTIAL. C081 has no remaining gates: all eight original requirements are satisfied by the joined iteration1362 attempt4 evidence; the gate-by-gate map is `runs/iteration1363-rl5-owner-capture/c081-acceptance-crosswalk.md`. C081 remains CLOSED COMPLETED; no product defect, acceptance change, or extra requirement.
+
+One grouped C082 stage captured same-session Client ID1 → Server Hero/key1, owner2 with124 raw rows, then attempted one exact carried-row action. The target arrow row (owner2/index4/kind10/ref919/amount50) had no active hover record, so `inputs:[]`; no action or save occurred. The prior sword candidate owner2/index99/kind0/ref548/amount1 is still present in the current owner capture and matches the retained active hover join, but resource eligibility and non-quest status remain UNKNOWN.
+
+Read-only Ghidra queries joined `FUN_12060258` → `FUN_120697ec`; event0x49 reaches `FUN_1205e390` and request-building `FUN_120a38e8` modes7/8. The helper checks a supplied owner field and queues request-shaped records; downstream application, physical event producer, container roles and actual transfer remain unresolved. All Ghidra query manifests passed with copied-project hashes unchanged.
+
+Classification: no C082 product regression demonstrated; the planned RL_5 action is still an unmet capability. Attempt1 was a harness setup failure (missing screenshots directory); attempts2–3 failed closed at inactive hover probes and sent no input. `find` failed on OpenRouter402 and provides no negative evidence. Attempt3 cleanup reset disposable state, matched baseline hashes and reported no external writes. Next: continue this same C082 outcome with the downstream action consumer/input producer and only then integrate a supported transition; no terminal polish. Review by1367 must assess evidence completeness, proportionality, repeated fragmentation and gameplay value. Usage/time unavailable.
+<!-- /re-report -->

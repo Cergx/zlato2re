@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C082",
+  "cycle_revision": 1,
+  "global_milestone": "G3",
+  "iteration": 1365,
+  "outcome": "partial",
+  "intended_outcome": "Recover native eligibility and ordinary item-action semantics for an actually owned RL_5 item; integrate only a supported transition.",
+  "new_executable_behavior": false,
+  "production_files_changed": [],
+  "c081_reconciliation": {
+    "status": "CLOSED_COMPLETED",
+    "acceptance_met": true,
+    "project_complete": false,
+    "original_gates_satisfied": 8,
+    "remaining_requirements": [],
+    "crosswalk": "runs/iteration1363-rl5-owner-capture/c081-acceptance-crosswalk.md",
+    "final_review": "reviews/review-RE-C081-r4.md",
+    "classification": "The crosswalk maps all eight original gates to the joined iteration1362 attempt4 evidence. No C081 product defect or open evidence gate remains; earlier checker/process-boundary claims and harness errors are classified there. C081 is not reopened."
+  },
+  "native_observation": {
+    "run": "runs/iteration1365-c082-owned-arrows/attempt3/route-observation.json",
+    "action": "runs/iteration1365-c082-owned-arrows/attempt3/item-transfer-action.json",
+    "same_session": true,
+    "selected_client_party_id": 1,
+    "server_actor_key": 1,
+    "server_actor_pointer": "0x104571c0",
+    "server_name": "Hero",
+    "actor_owner_fields": {"plus_0x0c": 1, "plus_0x10": 2},
+    "owner2_raw_records_verified": 124,
+    "tested_row": {"owner": 2, "index": 4, "kind": 10, "reference": 919, "amount": 50},
+    "tested_row_hover": {"active": 0, "index": 4294967295, "matching_owner_rows": []},
+    "inputs_sent": [],
+    "save_write": false,
+    "retained_sword_applicability": {
+      "current_owner_row": "runs/iteration1365-c082-owned-arrows/attempt3/loaded-owners.json",
+      "prior_active_hover_join": "runs/iteration1364-c082-item-transfer/attempt2/hover-index-join.json",
+      "tuple": {"owner": 2, "index": 99, "kind": 0, "reference": 548, "amount": 1},
+      "resource": "runs/iteration1364-c082-item-transfer/attempt2/item-template-548.json",
+      "resource_identity": "gold one-handed sword paths; tag-4 header semantics unresolved",
+      "eligibility_and_nonquest_status": "UNKNOWN"
+    },
+    "interpretation": "The current raw owner row confirms the retained sword tuple is still present, but the current run did not activate its hover record or test an action. The arrow attempt likewise produced no active row. No eligibility, carried/equipped role, physical input mapping, transfer, or reversal is established."
+  },
+  "static_analysis": {
+    "module": "Client.dll",
+    "project": "cli_p",
+    "read_only_queries": [
+      {
+        "address": "0x12060258",
+        "function": "FUN_12060258",
+        "evidence": "runs/iteration1365-c082-item-event-queue-static/query-console.log",
+        "runner_manifest": "runs/iteration1365-c082-item-event-queue-static/run-manifest.json",
+        "finding": "The routine checks a global gate, drains queued records, and calls FUN_120697ec for each record."
+      },
+      {
+        "address": "0x120697ec",
+        "function": "FUN_120697ec",
+        "evidence": "runs/iteration1365-c082-client-action-static/query-console.log",
+        "runner_manifest": "runs/iteration1365-c082-client-action-static/run-manifest.json",
+        "finding": "Event field 0x49 selects among three UI-list lookups; one branch calls FUN_1205e390 and routes through FUN_12061344 or FUN_120a38e8, with modes 7/8 at the latter calls. Other list branches submit mode 6. The physical producer for event 0x49 is not established."
+      },
+      {
+        "address": "0x12061344",
+        "function": "FUN_12061344",
+        "evidence": "runs/iteration1365-c082-item-transfer-candidate/query-console.log",
+        "runner_manifest": "runs/iteration1365-c082-item-transfer-candidate/run-manifest.json",
+        "finding": "This branch performs bounded type/slot checks and may call FUN_120a38e8 with another mode; it is not evidence of a completed owner transfer."
+      },
+      {
+        "address": "0x120a38e8",
+        "function": "FUN_120a38e8",
+        "evidence": "runs/iteration1365-c082-container-transfer-helper/query-console.log",
+        "runner_manifest": "runs/iteration1365-c082-container-transfer-helper/run-manifest.json",
+        "finding": "The routine checks an item-record owner field against a supplied value and writes request-shaped 0x18-byte records into its own storage. Its body does not establish downstream application to live owner membership or field names as carried/equipped containers."
+      },
+      {
+        "address": "0x120a38e8",
+        "query": "direct reference callers",
+        "evidence": "runs/iteration1365-c082-action-helper-callers/query-console.log",
+        "runner_manifest": "runs/iteration1365-c082-action-helper-callers/run-manifest.json",
+        "finding": "The helper has many direct call sites; the bounded query is not a complete action census."
+      }
+    ],
+    "runner_status": "all bounded queries returned success; disposable project hashes unchanged; owned processes and locks cleaned"
+  },
+  "classification": {
+    "real_product_defect": "None demonstrated. C082's requested carried/equipped action is still absent from the existing RL_5 product surface and remains an unmet planned capability, not a reproduced regression.",
+    "evidence_gaps": [
+      "Native carried/equipped container identity and slot semantics.",
+      "Candidate non-quest status and native eligibility for the retained item.",
+      "Physical input-to-event-0x49 mapping and downstream request consumer/application.",
+      "Actual same-session action, state conservation through movement/Zemfira dialogue, and reverse action."
+    ],
+    "verification_tool_errors": [
+      "Attempt1 failed before action because the harness had not created its screenshots directory.",
+      "Attempt2 and attempt3 were fail-closed hover probes: the targeted gear/arrow records were inactive, so no action input was sent. Cause is unresolved; this is not product refusal or ineligibility evidence.",
+      "The descriptive find service failed with OpenRouter 402 credit errors; this is unavailable search infrastructure, not a zero-result finding."
+    ]
+  },
+  "cleanup": {
+    "attempt3_nested_status": "COMPLETED",
+    "disposable_reset": true,
+    "baseline_hashes_match": true,
+    "external_writes": false,
+    "excluded_work_game_files": [],
+    "remaining_disposable_game_processes": []
+  },
+  "interpretation": "One substantive start grouped the native owner capture, gated action attempt, and related read-only Client event/action-path queries. It closed no C082 acceptance gate and changed no product behavior. The immediate gameplay blocker remains an unsupported owned-item action in the existing RL_5 player; the current evidence is insufficient to implement the native-backed transition safely.",
+  "next": "Within the same C082 outcome, trace the request record through its downstream consumer and physical ordinary UI-event producer, and establish native container/eligibility semantics for an actually owned non-quest item. Implement only once that bounded contract is supported, then verify the existing RL_5 consumer route. No terminal-output polish without a concrete gameplay dependency. The scheduled review by1367 must assess evidence completeness, verification proportionality, repeated fragmentation, and gameplay value; acceptance remains unchanged.",
+  "state_integrity": {
+    "recorded_at_iteration": 1365,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135
+  }
+}
