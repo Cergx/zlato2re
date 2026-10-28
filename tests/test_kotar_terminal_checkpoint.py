@@ -1616,6 +1616,69 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
             self.assertIn('Refused', output.getvalue())
             self.assertIn('Restarted fresh calculated scenario',
                           output.getvalue())
+    def test_restart_preserves_nothing_old_and_reearn_matches(self):
+        import replay.kotar_terminal as terminal
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-restart-preservation-',
+                dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            output = io.StringIO()
+            session = terminal.KotarTerminalSession(checkpoint_path=checkpoint)
+            for row in (1, 1, 1):
+                session._choose(row, output)
+            self.assertTrue(session._save_checkpoint(output))
+            with open(checkpoint, 'rb') as stream:
+                earned_bytes = stream.read()
+
+            def snapshot_live():
+                owner = session.current_person_owner
+                current = owner.current_owner
+                return {
+                    'phase': session.phase,
+                    'owner': owner.person_name,
+                    'money': current.money,
+                    'items': sorted(
+                        (item.kind, item.item_reference, item.amount)
+                        for item in current.items),
+                    'script': dict(session.script_state),
+                    'quests': [root.key for root in session.quests.roots],
+                    'diary': [(root.key, list(root.children))
+                              for root in session.diary.roots],
+                    'clock': list(session.clock.snapshot()),
+                    'delivery': [session.delivery.generation,
+                                 session.delivery.active],
+                    'admission': session.admission,
+                    'page_open': session.page is not None,
+                }
+
+            earned = snapshot_live()
+            # Restart publishes a fully fresh live state: no earned item,
+            # quest, diary row, or retained repeat survives; the fresh
+            # presentation matches the fresh delivery generation.
+            self.assertTrue(session._restart(output))
+            fresh = snapshot_live()
+            self.assertEqual(
+                (fresh['phase'], fresh['admission']), ('initial', 'initial'))
+            self.assertTrue(fresh['page_open'])
+            self.assertEqual(
+                [row for row in fresh['items'] if row[1] == 1019], [])
+            self.assertEqual(fresh['quests'], [])
+            self.assertEqual(fresh['diary'], [])
+            self.assertEqual(
+                [session.presentation_cached_id,
+                 session.presentation_mirror_id],
+                [fresh['delivery'][0], fresh['delivery'][0]])
+            with open(checkpoint, 'rb') as stream:
+                self.assertEqual(stream.read(), earned_bytes)
+            # Re-earn reproduces the earned rows/quests exactly.
+            for row in (1, 1, 1):
+                session._choose(row, output)
+            reearned = snapshot_live()
+            self.assertEqual(reearned['items'], earned['items'])
+            self.assertEqual(reearned['quests'], earned['quests'])
+            self.assertEqual(reearned['phase'], 'closed_initial')
     def test_named_overview_survives_repeat_and_fresh_reader(self):
         runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
         with tempfile.TemporaryDirectory(
