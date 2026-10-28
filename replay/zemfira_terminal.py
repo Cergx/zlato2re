@@ -176,16 +176,18 @@ class ZemfiraTerminalSession:
             path,
             lambda: input_play._rl5_checkpoint_resource_blobs(
                 self.movement.native_snapshot_id))
-        admitted_members = tuple(self.hero_party_members or ())
-        if (len(admitted_members) != 1
-                or tuple(restored.party_members) not in ((), admitted_members)):
+        configured_members = admitted_hero_party(
+            self.levels, ZEMFIRA_LEVEL, ZEMFIRA_PERSON_ID).members
+        if (len(configured_members) != 1
+                or tuple(restored.party_members)
+                not in ((), configured_members)):
             raise ValueError('checkpoint roster differs from the admitted RL_5 roster')
         reentry_kind = self._checkpoint_reentry_kind(
             restored.party_members, restored.session_overrides,
             restored.policies, restored.policy_flags)
         rows = configured_area_save_rows('RL_5')
         if (zemfira_entry_state(rows)[ZEMFIRA_PARTY_FLAG]
-                != native_party_result(admitted_members)):
+                != native_party_result(configured_members)):
             raise ValueError('configured party flag disagrees with the admitted roster')
         candidate_movement = GroundMovement(use_native_occupancy=True)
         candidate_movement.restore_position(
@@ -201,12 +203,26 @@ class ZemfiraTerminalSession:
                 or candidate_movement.camera_follow_enabled
                 is not restored.camera_follow_enabled):
             raise ValueError('movement restore did not apply the complete checkpoint position')
+        policies = AllyPolicyState(
+            dict(restored.policies), dict(restored.policy_flags))
+        # Re-derive live-only derivations from the RESTORED state, exactly as
+        # the production branch step does: no command just ran, so no result
+        # is retained; member decisions are re-evaluated from stored policy.
+        # Idempotent for supported boundaries (code0 flag is already 1;
+        # code1 evaluation is a no-op).
+        decisions = {}
+        for person in tuple(restored.party_members):
+            policies = policies.evaluate(person)
+            readback = policies.readback(person)
+            if readback.get('decision_supported'):
+                decisions[person] = readback['decision']
         return {
             'movement': candidate_movement,
             'party_members': tuple(restored.party_members),
             'session_overrides': dict(restored.session_overrides),
-            'policies': AllyPolicyState(
-                dict(restored.policies), dict(restored.policy_flags)),
+            'policies': policies,
+            'policy_result': None,
+            'decisions': decisions,
             'save_rows': rows,
             'reentry_kind': reentry_kind,
         }
@@ -216,12 +232,15 @@ class ZemfiraTerminalSession:
         self.hero_party_members = candidate['party_members']
         self.zemfira_session_state = candidate['session_overrides']
         self.zemfira_policies = candidate['policies']
+        self.zemfira_policy_result = candidate['policy_result']
+        self.zemfira_decisions = candidate['decisions']
         self.save_rows = candidate['save_rows']
         self.delivery = DialogueDelivery(0, False)
         self.presentation = DialoguePresentation(None)
         self.page = None
         self.offered_keys = ()
         self.entry_count = 0
+        self._movement_now_ms = 0
         self._reentry_kind = candidate['reentry_kind']
         self._resume_boundary = True
         self.resumed = True

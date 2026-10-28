@@ -1920,6 +1920,99 @@ class ZemfiraTerminalTests(unittest.TestCase):
             self.assertIn('Checkpoint load refused: not loaded', transcript)
             self.assertIn('Loaded calculated RL_5 session from', transcript)
 
+    def test_in_process_load_while_absent_repairs_admission_and_clears_residue(self):
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
+            checkpoint_path = os.path.join(directory, 'absent-repair.json')
+            output = io.StringIO()
+
+            def read_checkpoint():
+                with open(checkpoint_path, 'rb') as stream:
+                    return stream.read()
+
+            session = ZemfiraTerminalSession(checkpoint_path=checkpoint_path)
+            for row in (3, 2, 1):
+                session._choose(row, output)
+            session._talk(_current_talk_command(session), output)
+            for row in (2, 1):
+                session._choose(row, output)
+            self.assertEqual(session.snapshot()['party_members'], ())
+            self.assertTrue(session._save_checkpoint(output))
+            saved_bytes = read_checkpoint()
+
+            # Progress while absent: reunion leaves live-only derivations and
+            # a walk advances the movement driver clock.
+            session._talk(_current_talk_command(session), output)
+            session._dismiss(output)
+            self.assertIsNotNone(session.snapshot()['policy_result'])
+            session._walk('walk 514 331', output)
+            self.assertGreater(
+                session.snapshot()['movement']['driver_clock_ms'], 0)
+
+            # Valid load while currently absent: configured admission (not the
+            # empty live roster) admits the checkpoint; publication clears
+            # live-only residue and rebases the driver clock.
+            self.assertTrue(session._load_checkpoint('load', output))
+            loaded = session.snapshot()
+            self.assertEqual(loaded['party_members'], ())
+            self.assertEqual(loaded['policy_state']['policy_code'], 0)
+            self.assertEqual(loaded['policy_state']['state_flag'], 1)
+            self.assertIsNone(loaded['policy_result'])
+            self.assertEqual(loaded['decisions'], {})
+            self.assertEqual(loaded['movement']['driver_clock_ms'], 0)
+            self.assertEqual(read_checkpoint(), saved_bytes)
+
+            # Immediate repeated absent load is accepted on the same contract.
+            self.assertTrue(session._load_checkpoint('load', output))
+            self.assertEqual(session.snapshot()['party_members'], ())
+            self.assertIsNone(session.snapshot()['policy_result'])
+            self.assertEqual(read_checkpoint(), saved_bytes)
+
+            # Ordinary walking continues after repeated load.
+            session._walk('walk 514 331', output)
+            moved = session.snapshot()['movement']
+            self.assertEqual(moved['current_cell'], (57, 69))
+            self.assertFalse(moved['moving'])
+
+    def test_in_process_one_member_load_over_absence_uses_configured_roster(self):
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
+            checkpoint_path = os.path.join(directory, 'member.json')
+            output = io.StringIO()
+
+            def read_checkpoint():
+                with open(checkpoint_path, 'rb') as stream:
+                    return stream.read()
+
+            session = ZemfiraTerminalSession(checkpoint_path=checkpoint_path)
+            for row in (3, 1, 1):
+                session._choose(row, output)
+            self.assertTrue(session._save_checkpoint(output))
+            member_bytes = read_checkpoint()
+            member = session.snapshot()
+            self.assertEqual(member['party_members'], ('L2_1.P143_Zemfira',))
+
+            # Progress to absence without saving: the live roster empties
+            # while the checkpoint keeps the one-member boundary.
+            session._talk(_current_talk_command(session), output)
+            for row in (2, 1):
+                session._choose(row, output)
+            self.assertEqual(session.snapshot()['party_members'], ())
+            self.assertEqual(read_checkpoint(), member_bytes)
+
+            # Loading the one-member checkpoint over live absence resolves
+            # admission from configured sources and restores the member with
+            # a fresh boundary and no residue.
+            self.assertTrue(session._load_checkpoint('load', output))
+            loaded = session.snapshot()
+            self.assertEqual(loaded['party_members'], ('L2_1.P143_Zemfira',))
+            self.assertEqual(loaded['policy_state'], member['policy_state'])
+            self.assertIsNone(loaded['policy_result'])
+            self.assertEqual(loaded['movement']['driver_clock_ms'], 0)
+            self.assertEqual(loaded['delivery'],
+                             {'generation': 0, 'active': False})
+            self.assertEqual(read_checkpoint(), member_bytes)
+            session._talk(_current_talk_command(session), output)
+            self.assertEqual(session.snapshot()['page_keys'],
+                             (886, 892, 6645, 4391))
 
 
 if __name__ == '__main__':
