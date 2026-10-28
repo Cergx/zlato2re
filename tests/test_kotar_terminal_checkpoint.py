@@ -771,6 +771,44 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
                 document['delivery']['generation'],
                 document['presentation']['mirror_id'])
 
+    def test_repeat_save_load_refuses_further_repeat_unchanged(self):
+        import replay.kotar_terminal as terminal
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-repeat-refusal-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            output = io.StringIO()
+            session = terminal.KotarTerminalSession(checkpoint_path=checkpoint)
+            for row in (1, 1, 1):
+                session._choose(row, output)
+            self.assertTrue(session._save_checkpoint(output))
+            session._start_repeat(output)
+            session._choose(1, output)
+            self.assertEqual(session.phase, 'closed_repeat')
+            self.assertTrue(session._save_checkpoint(output))
+            with open(checkpoint, 'rb') as stream:
+                good_bytes = stream.read()
+            # Loading a saved closed_repeat restores that settled boundary,
+            # but a further repeat is unsupported and changes nothing.
+            self.assertTrue(session._load_checkpoint('load', output))
+            self.assertEqual(session.phase, 'closed_repeat')
+            before = (session.phase,
+                      session.current_person_owner.person_name,
+                      session.current_person_owner.current_owner
+                      .count_reference(1019))
+            session._start_repeat(output)
+            after = (session.phase,
+                     session.current_person_owner.person_name,
+                     session.current_person_owner.current_owner
+                     .count_reference(1019))
+            self.assertEqual(before, after)
+            with open(checkpoint, 'rb') as stream:
+                self.assertEqual(stream.read(), good_bytes)
+            self.assertIn('Loaded calculated Kotar session from',
+                          output.getvalue())
+            self.assertIn('Refused: the supported settled repeat is '
+                          'unavailable; state unchanged.', output.getvalue())
     def test_in_process_load_refusals_preserve_live_session(self):
         runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
         with tempfile.TemporaryDirectory(
@@ -858,18 +896,54 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
             aside = checkpoint + '.good'
             os.rename(checkpoint, aside)
             try:
-                with open(checkpoint, 'wb') as stream:
-                    stream.write(b'{"format":')
-                self.assertFalse(session._load_checkpoint('load', output))
-                self.assertEqual(
-                    (session.phase, session.current_person_owner.person_name),
-                    progressed)
+                with open(aside, 'rb') as stream:
+                    staged_good = stream.read()
+                corrupt_document = json.loads(staged_good.decode('utf-8'))
+                modes = {
+                    'truncated': staged_good[:50],
+                    'foreign': json.dumps(
+                        {**corrupt_document,
+                         'session': {**corrupt_document['session'],
+                                     'owner': {**corrupt_document['session']
+                                               ['owner'],
+                                               'person_name': 'Foreign'}}},
+                        sort_keys=True).encode('utf-8'),
+                    'contradictory': json.dumps(
+                        {**corrupt_document,
+                         'session': {**corrupt_document['session'],
+                                     'admission_phase': 'bogus_phase'}},
+                        sort_keys=True).encode('utf-8'),
+                    'resources': json.dumps(
+                        {**corrupt_document, 'resource_sha256': {}},
+                        sort_keys=True).encode('utf-8'),
+                }
+                for mode, payload in modes.items():
+                    with open(checkpoint, 'wb') as stream:
+                        stream.write(payload)
+                    self.assertFalse(
+                        session._load_checkpoint('load', output),
+                        'mode %s must refuse' % mode)
+                    self.assertEqual(
+                        (session.phase,
+                         session.current_person_owner.person_name),
+                        progressed,
+                        'mode %s must preserve live state' % mode)
+                    # Restore the exact good bytes, then prove the SAME
+                    # ordinary load retries successfully after EACH mode.
+                    with open(checkpoint, 'wb') as stream:
+                        stream.write(staged_good)
+                    with open(checkpoint, 'rb') as stream:
+                        self.assertEqual(stream.read(), good_bytes)
+                    self.assertTrue(
+                        session._load_checkpoint('load', output),
+                        'retry after %s must load' % mode)
+                    self.assertEqual(session.phase, 'closed_initial')
             finally:
-                os.unlink(checkpoint)
+                if os.path.exists(checkpoint):
+                    os.unlink(checkpoint)
                 os.rename(aside, checkpoint)
             with open(checkpoint, 'rb') as stream:
                 self.assertEqual(stream.read(), good_bytes)
-            self.assertTrue(session._load_checkpoint('load', output))
             self.assertEqual(session.phase, 'closed_initial')
 
     def test_in_process_load_missing_source_refuses_then_exact_retry(self):
