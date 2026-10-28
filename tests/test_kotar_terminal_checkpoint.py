@@ -1308,6 +1308,52 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
                        ['items']),
                 live_rows)
             self.assertEqual(live_rows, [(18, 812, 1000), (25, 1019, 1)])
+    def test_shared_resolver_fault_withholds_then_ordinary_retry(self):
+        import replay.kotar_terminal as terminal
+        import item_catalog
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-resolver-edge-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            output = io.StringIO()
+            session = terminal.KotarTerminalSession(checkpoint_path=checkpoint)
+            for row in (1, 1, 1):
+                session._choose(row, output)
+            original_naming = item_catalog.resolve_item_display_name
+            hits = []
+
+            def fail_twice(sdb_pak, kind, reference):
+                hits.append(reference)
+                if len(hits) <= 2:
+                    if len(hits) == 2:
+                        item_catalog.resolve_item_display_name = (
+                            original_naming)
+                    raise ConnectionError(
+                        'test-only shared resolver disconnect')
+                return original_naming(sdb_pak, kind, reference)
+
+            item_catalog.resolve_item_display_name = fail_twice
+            try:
+                # The fault runs through the ordinary run()/stdin loop:
+                # first inspect withholds both rows, second names them.
+                code = session.run(stdin=io.StringIO('inspect\ninspect\n'),
+                                   stdout=output)
+            finally:
+                item_catalog.resolve_item_display_name = original_naming
+            self.assertEqual(code, 0)
+            self.assertIs(item_catalog.resolve_item_display_name,
+                          original_naming)
+            self.assertEqual(hits, [812, 1019])
+            transcript = output.getvalue()
+            self.assertEqual(transcript.count('[name unavailable]'), 2)
+            self.assertEqual(
+                transcript.count('18 / 812 / 1000 [Деньги'), 1)
+            self.assertEqual(
+                transcript.count('25 / 1019 / 1 [Браслет Алдана'), 1)
+            self.assertEqual(
+                session.current_person_owner.current_owner
+                .count_reference(1019), 1)
     def test_named_overview_survives_repeat_and_fresh_reader(self):
         runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
         with tempfile.TemporaryDirectory(
