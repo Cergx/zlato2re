@@ -1405,6 +1405,39 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
                           'unproven)', output.getvalue())
             self.assertIn('is not present in the current owner',
                           output.getvalue())
+    def test_fresh_reader_joins_names_rows_and_journal(self):
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-semantic-final-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            # Writer earns, repeats, saves, and closes in its own process.
+            writer = _run_terminal(
+                'inspect\n1\n1\n1\ninspect\nrepeat\n1\ninspect\nsave\nquit\n',
+                '--checkpoint-path', checkpoint)
+            self.assertEqual(writer.returncode, 0,
+                             writer.stdout + writer.stderr)
+            self.assertEqual(writer.stderr, '')
+            self.assertEqual(writer.stdout.count('Saved '), 1)
+            # A separate fresh reader with no shared process state joins
+            # names, rows, detail, and dated Journal from the document.
+            reader = _run_terminal(
+                'inspect\ninspect 812\ninspect 1019\njournal\nquit\n',
+                '--resume-checkpoint', checkpoint)
+            self.assertEqual(reader.returncode, 0,
+                             reader.stdout + reader.stderr)
+            self.assertEqual(reader.stderr, '')
+            self.assertIn('Restored settled phase: closed_repeat.',
+                          reader.stdout)
+            self.assertEqual(
+                reader.stdout.count('18 / 812 / 1000 [Деньги'), 1)
+            self.assertEqual(
+                reader.stdout.count('25 / 1019 / 1 [Браслет Алдана'), 1)
+            self.assertEqual(
+                reader.stdout.count('Name: Браслет Алдана'), 1)
+            self.assertEqual(
+                reader.stdout.count('key 482 | 11.05.1124'), 2)
+            self.assertEqual(
+                reader.stdout.count('Item reference 1019 count: 1'), 1)
     def test_named_overview_survives_repeat_and_fresh_reader(self):
         runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
         with tempfile.TemporaryDirectory(
