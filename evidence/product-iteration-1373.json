@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "cycle_id": "RE-C083",
+  "cycle_revision": 1,
+  "global_milestone": "G3",
+  "iteration": 1373,
+  "outcome": "partial",
+  "substantive_start_counted": true,
+  "c083_acceptance": {
+    "unchanged": true,
+    "requirements": [
+      "one native-backed nonlethal LIFE consequence in the existing RL_5 viewer",
+      "same-session settled walk plus current-camera Zemfira entry/close after the attack",
+      "invalid/stale refusal and single-application fault coverage"
+    ],
+    "satisfied_this_iteration": []
+  },
+  "classification": {
+    "reproduced_product_regressions": [],
+    "planned_product_capability_gap": "No supported attack input/LIFE application exists yet; the C083 joined feasibility/source-to-result contract remains open.",
+    "remaining_evidence_gaps": [
+      "Live owner+0x6f0/mode or key-binding route that selects cursor 2/16 at a hover-joined target",
+      "Fresh same-session Client ID3/Server key3 hover association"
+    ],
+    "checker_or_query_failures_this_iteration": []
+  },
+  "target2_probe": {
+    "run": "runs/iteration1373-c083-attack",
+    "point_client_xy": [
+      672,
+      405
+    ],
+    "owner_hit_target_plus_0x418": "0x1098b1e8",
+    "hit_target_client_entity_ids": [
+      2
+    ],
+    "hit_client_pointer": "0x1098b1e8",
+    "hit_client_name": "Земфира",
+    "server_key2_pointer": "0x10560d28",
+    "server_key2_LIFE": 44,
+    "server_key2_event_dwords": [
+      854016,
+      591120,
+      39979266,
+      197392,
+      722193
+    ],
+    "source_key1_LIFE": 80,
+    "cursor_manager_current_raw": 12,
+    "cursor_asset": "evidence/client-cursor-table-20261003.json: id12 maps to talk.ani; ids 2/16 map to attack.ani",
+    "input_sent": false,
+    "result": "Fresh attack-cursor gate refused: cursor 12 is talk, not attack. Point-specific talk association; no event/LIFE delta.",
+    "screenshot": "runs\\iteration1373-c083-attack\\hover-672-405.png",
+    "screenshot_sha256": "2ce9b893ea2ddfd21df2fb3d77f33c4e4091d16d8dca665366ba34b7bab52657",
+    "harness_status": "COMPLETED"
+  },
+  "target3_probe": {
+    "run": "runs/iteration1373-c083-attack-target3",
+    "point_client_xy": [
+      760,
+      410
+    ],
+    "owner_hit_target_plus_0x418": "0x0",
+    "hit_target_client_entity_ids": [],
+    "cursor_manager_current_raw": 1,
+    "session_client_id3_pointer": "0x1098bc60",
+    "session_server_key3_pointer": "0x103f1e08",
+    "session_server_key3_LIFE": 99,
+    "input_sent": false,
+    "result": "Null hit at (760,410); no ID3/key3 association there. Point-specific miss only, not global ID3 absence.",
+    "screenshot": "runs\\iteration1373-c083-attack-target3\\hover-760-410.png",
+    "screenshot_sha256": "b0e00f08ea58ef4bd99576b24de2f389c0ae7fe46847d4b196a604ab1cea8e69",
+    "harness_status": "COMPLETED"
+  },
+  "static_control": "X=attacktype_toggle (evidence/native-control-matrix.json) and cursor ids 2/16=attack.ani (evidence/client-cursor-table-20261003.json) are static vocabulary only; product-iterations 813-816 leave owner+0x6f0 setters and mode/input meaning unresolved.",
+  "runtime_or_input_experiment": true,
+  "production_files_changed": [],
+  "permanent_tests_changed": [],
+  "c083_acceptance_changed": false,
+  "new_requirement_or_test_floor": false,
+  "review_boundary": {
+    "cycle": "RE-C083",
+    "revision": 1,
+    "interval_N": 4,
+    "starts_since_review": 1,
+    "review_due_by_iteration": 1376
+  },
+  "iteration_report": "runs/iteration1373-c083-attack/iteration-report.md",
+  "state_integrity": {
+    "recorded_at_iteration": 1373,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135
+  }
+}
