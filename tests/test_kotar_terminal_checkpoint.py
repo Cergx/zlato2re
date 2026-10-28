@@ -1492,6 +1492,130 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
             self.assertIn('restart requires a settled closed boundary',
                           output.getvalue())
             self.assertFalse(os.path.exists(checkpoint))
+    def test_restart_preparation_edge_withholds_then_retries(self):
+        import replay.kotar_terminal as terminal
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-restart-edge-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            output = io.StringIO()
+            session = terminal.KotarTerminalSession(checkpoint_path=checkpoint)
+            for row in (1, 1, 1):
+                session._choose(row, output)
+            self.assertTrue(session._save_checkpoint(output))
+            with open(checkpoint, 'rb') as stream:
+                good_bytes = stream.read()
+            progressed = (session.phase,
+                          session.current_person_owner.person_name,
+                          session.current_person_owner.current_owner
+                          .count_reference(1019))
+            original_candidate = terminal.KotarTerminalSession._fresh_candidate
+            hits = []
+
+            def fail_once(self):
+                hits.append(True)
+                terminal.KotarTerminalSession._fresh_candidate = (
+                    original_candidate)
+                raise ConnectionError(
+                    'test-only one-shot restart preparation disconnect')
+
+            terminal.KotarTerminalSession._fresh_candidate = fail_once
+            try:
+                self.assertFalse(session._restart(output))
+                self.assertEqual(
+                    (session.phase,
+                     session.current_person_owner.person_name,
+                     session.current_person_owner.current_owner
+                     .count_reference(1019)),
+                    progressed)
+                with open(checkpoint, 'rb') as stream:
+                    self.assertEqual(stream.read(), good_bytes)
+            finally:
+                terminal.KotarTerminalSession._fresh_candidate = (
+                    original_candidate)
+            self.assertIs(terminal.KotarTerminalSession._fresh_candidate,
+                          original_candidate)
+            self.assertEqual(hits, [True])
+            # Identical ordinary restart retries in the SAME loop and starts
+            # the fresh scenario without touching the checkpoint.
+            self.assertTrue(session._restart(output))
+            self.assertEqual(session.phase, 'initial')
+            self.assertEqual(
+                session.current_person_owner.current_owner
+                .count_reference(1019), 0)
+            with open(checkpoint, 'rb') as stream:
+                self.assertEqual(stream.read(), good_bytes)
+            self.assertIn('fresh scenario failed', output.getvalue())
+            self.assertIn('Restarted fresh calculated scenario',
+                          output.getvalue())
+    def test_guarded_source_refuses_restart_then_exact_restore(self):
+        import shutil
+
+        import replay.kotar_terminal as terminal
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-restart-guarded-',
+                dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            guarded = os.path.join(directory, 'guarded')
+            data = os.path.join(guarded, 'Data')
+            saves = os.path.join(guarded, 'Saves')
+            for path in (guarded, data, saves):
+                assert_writable_target(path, label='guarded input copy')
+                os.mkdir(path)
+            source_data = resolve_host_path('pak_data_dir', must_exist=True)
+            source_saves = (
+                resolve_host_path('authoritative_zlato2', must_exist=True)
+                / 'Saves')
+            for source in (
+                    [source_data / name for name in
+                     ('levels.pak', 'scripts.pak', 'sdb.pak', 'items.pak')]
+                    + sorted(path for path in source_saves.iterdir()
+                             if path.is_file()
+                             and path.suffix.lower() == '.sav')):
+                target = os.path.join(
+                    data if source.suffix.lower() == '.pak' else saves,
+                    source.name)
+                assert_writable_target(target, label='guarded input file')
+                shutil.copy2(source, target)
+            levels_copy = os.path.join(data, 'levels.pak')
+            with open(levels_copy, 'rb') as stream:
+                levels_hash = hashlib.sha256(stream.read()).hexdigest()
+
+            output = io.StringIO()
+            with patch.dict(os.environ, {'ZLATO2RE_AUTHORITATIVE_ZLATO2':
+                                         guarded}):
+                session = terminal.KotarTerminalSession(
+                    checkpoint_path=checkpoint)
+                for row in (1, 1, 1):
+                    session._choose(row, output)
+                self.assertTrue(session._save_checkpoint(output))
+                with open(checkpoint, 'rb') as stream:
+                    good_bytes = stream.read()
+                progressed = (session.phase,
+                              session.current_person_owner.person_name)
+
+                os.unlink(levels_copy)
+                try:
+                    self.assertFalse(session._restart(output))
+                    self.assertEqual(
+                        (session.phase,
+                         session.current_person_owner.person_name),
+                        progressed)
+                    with open(checkpoint, 'rb') as stream:
+                        self.assertEqual(stream.read(), good_bytes)
+                finally:
+                    shutil.copy2(source_data / 'levels.pak', levels_copy)
+                with open(levels_copy, 'rb') as stream:
+                    self.assertEqual(
+                        hashlib.sha256(stream.read()).hexdigest(), levels_hash)
+                self.assertTrue(session._restart(output))
+                self.assertEqual(session.phase, 'initial')
+            self.assertIn('Refused', output.getvalue())
+            self.assertIn('Restarted fresh calculated scenario',
+                          output.getvalue())
     def test_named_overview_survives_repeat_and_fresh_reader(self):
         runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
         with tempfile.TemporaryDirectory(

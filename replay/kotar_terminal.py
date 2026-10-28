@@ -99,17 +99,26 @@ class KotarTerminalSession:
         # Prepare the complete fresh replacement from real configured inputs
         # BEFORE publishing it; nothing live is touched before the caller
         # publishes. Mirrors _start_fresh without mutating the live object.
+        # PAKs are re-read from their configured paths per restart so a
+        # removed required source fails real candidate preparation instead
+        # of hiding behind startup-retained objects.
+        data = pak_data_dir()
+        levels = Pak(os.path.join(data, 'levels.pak'))
+        scripts = Pak(os.path.join(data, 'scripts.pak'))
+        sdb = Pak(os.path.join(data, 'sdb.pak'))
+        items = Pak(os.path.join(data, 'items.pak'))
+        nodes = _kotar_script_nodes(levels, scripts, _LEVEL)
         owner = bind_fresh_hero_current_owner(
             initialize_fresh_hero_inventory(
-                self.scripts, self.sdb, self.items, world_level=0, rng_seed=1))
+                scripts, sdb, items, world_level=0, rng_seed=1))
         clock = GameClock.fresh(tick_ms=_tick_ms())
         quests = QuestRegistrations()
         diary = DiaryRegistrations()
-        script_state = _kotar_initial_world_inputs(self.scripts)
+        script_state = _kotar_initial_world_inputs(scripts)
         calculated = _initial_kotar_page(
-            self.levels, self.sdb, _LEVEL, self.nodes, script_state,
+            levels, sdb, _LEVEL, nodes, script_state,
             audio_player=None, current_person_owner=owner,
-            items_pak=self.items)
+            items_pak=items)
         page, delivery = self._prepare_page(
             calculated, DialogueDelivery(0, True))
         return {
