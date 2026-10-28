@@ -1,8 +1,8 @@
-<!-- re-reports {"cycle_id":"RE-C078","revision":3,"review_baseline":1334,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C078","revision":4,"review_baseline":1337,"N":2} -->
 
 # Active autonomous RE iteration reports
 
-C078r3/G1/N3, original baseline1329, review baseline1334; five COMPLETED starts/reports1330-1334 preserved, none unfinished; first1335/by1337.
+C078r4/G1/N2 FINAL, original baseline1329, review baseline1337; eight COMPLETED starts/reports1330-1337 preserved, none unfinished; first1338/by1339.
 Coherent outcome: explicit calculated clock hold/resume in the EXISTING
 foreground-free Kotar terminal with enqueue-time Journal dating. Hold, earn
 while held, resume without charging held elapsed or redating earned rows,
@@ -108,4 +108,54 @@ restored before the green run.
 
 No product source change. Review is DUE (3/3 since baseline1331): request
 review next; no new RE until the verified decision is applied.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1335, "iteration_id": "Iteration1335", "cycle_id": "RE-C078", "started_utc": "2026-10-28T04:26:23.585552+00:00"} -->
+
+<!-- re-report {"iteration": 1335, "iteration_id": "Iteration1335", "cycle_id": "RE-C078", "outcome": "completed", "body_sha256": "7c450bdba90a854f38aa2a18c3d07ab1851fce739c3fc7b28188212278f43ae0"} -->
+# Iteration1335 (RE-C078 r3/G1/N3, first start)
+
+No product change. Measured rebasing plus player documentation: a 2.0s
+held interval leaves the modeled snapshot frozen, then advances `last_tick`
+by ~2000ms at resume with the snapshot still identical and the clock
+active — bounded in [1500,30000)ms against scheduling noise. The README
+gains a Kotar terminal clock section naming status/hold/resume, duplicate
+refusals, enqueue-time dating, held-save refusal, load replacement, and
+the no-autosave rules.
+
+Checkpoint file 20/20 OK (floor raised 19→20). Calculated PORT_ONLY only.
+Startup-source refusal with restored held earn and observation depth stay
+open; review by 1337.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1336, "iteration_id": "Iteration1336", "cycle_id": "RE-C078", "started_utc": "2026-10-28T04:36:03.704505+00:00"} -->
+
+<!-- re-report {"iteration": 1336, "iteration_id": "Iteration1336", "cycle_id": "RE-C078", "outcome": "completed", "body_sha256": "a79cda05494a6847b9872e52136fb8307e06ec9891df3a78c70566eb54b94aa3"} -->
+# Iteration1336 (RE-C078 r3/G1/N3, second start)
+
+No product change. Startup-source refusal with restored held earn: with
+guarded `scripts.pak` removed, the held-earn startup refuses (exit2, empty
+stdout, exact missing path, no checkpoint bytes); after byte-exact
+same-path restore, the full held route — hold, earn, resume, retained
+repeat, owner/Journal, save — runs freshly to a `closed_repeat` document
+while authoritative inputs stay untouched.
+
+Checkpoint file 21/21 OK (floor raised 20→21). Calculated PORT_ONLY only.
+Held checkpoint interactions and review remain; review by 1337.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1337, "iteration_id": "Iteration1337", "cycle_id": "RE-C078", "started_utc": "2026-10-28T07:03:29.818124+00:00"} -->
+
+<!-- re-report {"iteration": 1337, "iteration_id": "Iteration1337", "cycle_id": "RE-C078", "outcome": "completed", "body_sha256": "6be395b6118fe94a77b03b4f22f025c81bdde9ef6dffe2601846742eab50c4a3"} -->
+# Iteration1337 (RE-C078 r3/G1/N3, third start)
+
+No product change. Held checkpoint interactions proven: earn, save, hold,
+then the explicit `load` replaces the held live session with the
+checkpoint's active clock at the represented calendar date
+(`closed_initial`, item1019/1); a fresh `--resume-checkpoint` process then
+restores that boundary with owner1019/1 and Journal482/child483 twice.
+
+Checkpoint file 22/22 OK (floor raised 21→22). Calculated PORT_ONLY only.
+Review is DUE (3/3 since baseline1334): request review next; no new RE
+until the verified decision is applied.
 <!-- /re-report -->

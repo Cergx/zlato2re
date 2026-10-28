@@ -2,8 +2,8 @@
   "schema": 1,
   "active_cycle": "RE-C078",
   "last_transition": {
-    "id": "RE-C078-r2-to-r3",
-    "receipt": "reviews/transitions/RE-C078-r2-to-r3.json",
+    "id": "RE-C078-r3-to-r4",
+    "receipt": "reviews/transitions/RE-C078-r3-to-r4.json",
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
@@ -21,25 +21,28 @@
   "reporting": null,
   "last_review": {
     "cycle_id": "RE-C078",
-    "revision": 2,
-    "review_path": "reviews/review-RE-C078-r2.md",
-    "receipt": "reviews/transitions/RE-C078-r2-to-r3.json",
-    "disposition": "reviews/archive/RE-C078/revision2-closure.json",
+    "revision": 3,
+    "review_path": "reviews/review-RE-C078-r3.md",
+    "receipt": "reviews/transitions/RE-C078-r3-to-r4.json",
+    "disposition": "reviews/archive/RE-C078/revision3-closure.json",
     "status": "resolved",
     "resolved_by": "default",
     "agent_id": null,
     "decision": "revise_approach",
     "authorized": {
-      "revision": 3,
-      "review_budget": 3,
-      "review_baseline": 1334,
+      "revision": 4,
+      "review_budget": 2,
+      "review_baseline": 1337,
       "cycle_hard_max": 10,
       "starts_preserved": [
         1330,
         1331,
         1332,
         1333,
-        1334
+        1334,
+        1335,
+        1336,
+        1337
       ]
     }
   }

@@ -1,0 +1,64 @@
+{
+  "acceptance_met": false,
+  "active_reports_changed_only_metadata": true,
+  "active_reports_reset": false,
+  "application_owner": "default",
+  "application_performed": false,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C078/task-plan-r3.md",
+      "sha256": "35c2e2b91c58579d9e2b082478eac98696008a08c8c75c52375fbe2b9592a96d"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C078/iteration-reports-pre-r4.md",
+      "sha256": "acf2b8f22cd893845f0ebf06effd67f473f56d89f6950aec31aa1eba4279246c"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C078/revision3-closure.json",
+      "sha256": "949dacf0f6a2f9af31e517768eb9187217f4f8ddfc4b731c69dba407ceb439d3"
+    }
+  ],
+  "canonical_start_report_tail_byte_identical": true,
+  "closed_cycle": null,
+  "counted_cycle_starts": 8,
+  "cycle_hard_max": 10,
+  "cycle_id": "RE-C078",
+  "cycle_remains_open": true,
+  "decision": "revise_approach",
+  "disposition_path": "reviews/archive/RE-C078/revision3-closure.json",
+  "disposition_sha256": "949dacf0f6a2f9af31e517768eb9187217f4f8ddfc4b731c69dba407ceb439d3",
+  "global_plan_sha256": "ff5e726ea51c413ac10052a01b03c5de70e14db7b61c373556ef667d1700d639",
+  "kind": "in_cycle_plan_revision",
+  "next_cycle": "RE-C078",
+  "next_plan_sha256": "87e23007d2451357e9f6d835150036cbd862d7b5cee7a89cb3b43072250cec8d",
+  "pre_revision_path": "reviews/transitions/RE-C078-r3-to-r4.pre-revision.json",
+  "pre_revision_sha256": "814cc5f698b25811f86953c9f925d6e4cc83aba7010a72604735b92b7c35b6dc",
+  "preserved_iterations": [
+    1330,
+    1331,
+    1332,
+    1333,
+    1334,
+    1335,
+    1336,
+    1337
+  ],
+  "project_complete": false,
+  "reporter_inputs_path": null,
+  "reporter_required": false,
+  "reports_sha256": "71885a7a54da73c66a5fe410c578fecdd6f20c9573aadbaaf3d9271b934882e3",
+  "required_default_alignment": "Keep factual Iteration1337 and ALL eight canonical COMPLETED starts/reports1330-1337, none unfinished. ONE Current NEXT C078r4/G1/N2 FINAL, original baseline1329/review1337, 8/10 consumed, 0/2 interval, first1338/review-by1339; mandatory honest close at10/10. Verify actual specialist bridge plus verify-revision, then revise before begin1338. Close live-state preservation, ordinary-command checkpoint joins, measured stdin timing, final supervised envelope. NO activate, REPORTS reset, reporter or RESULTS_RU block.",
+  "review_baseline": 1337,
+  "review_budget": 2,
+  "review_path": "reviews/review-RE-C078-r3.md",
+  "review_sha256": "531168194b42347a98213bb350ce2a459c5b70c101d021a20a19182c1727b790",
+  "review_verification_path": "reviews/archive/RE-C078/review-verification-r3.json",
+  "review_verification_sha256": "2b8d3a7419d8ddaba716c6a9244bb10c483f3ecf37ae0498ab7e55367ccad5b1",
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C078-r3-to-r4",
+  "user_actions_sha256": "9d9e5de0308412b1a46e71e0e1253e74937323678e13bf1250840c81e09e617f"
+}
