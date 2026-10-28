@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C076","revision":3,"review_baseline":1316,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C076","revision":4,"review_baseline":1317,"N":2} -->
 
 # Active autonomous RE iteration reports
 
@@ -203,4 +203,24 @@ contract (per-load configured admission; residue-free publication).
 Terminal file 28/28 OK; full suite TOTAL 611 tests OK. Calculated PORT_ONLY
 only. N=3 interval complete (1314-1316); all r2 corrections joined.
 Mandatory interval review due: request `re-strategist` now.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1317, "iteration_id": "Iteration1317", "cycle_id": "RE-C076", "started_utc": "2026-10-28T01:12:10.989915+00:00"} -->
+
+<!-- re-report {"iteration": 1317, "iteration_id": "Iteration1317", "cycle_id": "RE-C076", "outcome": "completed", "body_sha256": "54ace0b425615d514cc959923fdb311d8d9842ee898be16fc9621aef5a56cb8b"} -->
+# Iteration1317 (RE-C076 r3/G5/N3, first r3 start)
+
+Consolidation envelope closing all r2 observation gaps, no product-source
+change (1314 repairs stand). One supervised run drives 13 ordinary-loop CLI
+children: one-member walk/repeat/order arm, code0 + code1 absence arms,
+one-member-over-absence arm, fail-once restore recovery with full
+inspect-block equality, hide-once guarded recovery with byte equality of all
+copied inputs, alternate-bytes live-invalid set (corrupt/foreign/
+contradictory + same-loop retry), true resume reader with complete joins,
+corrupt-startup and active/malformed refusals.
+
+81/81 checks, 18/18 pins (incl. host config), supervisor binds runner exit 0
+(7996/12532), finalizer 99/99 (PID 23480). New committed unsettled-load API
+regression via the public mover API (terminal 29/29). Full suite TOTAL 612.
+Calculated PORT_ONLY only. Review by 1319 on the outcome.
 <!-- /re-report -->

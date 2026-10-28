@@ -1,0 +1,473 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C076",
+  "revision": 3,
+  "method": "offline JSON parsing, retained stream hashes, equality and file hashes only; no consumer/test/finalizer rerun",
+  "canonical_iterations": [
+    1310,
+    1311,
+    1312,
+    1313,
+    1314,
+    1315,
+    1316,
+    1317
+  ],
+  "canonical_outcomes": {
+    "1310": "completed",
+    "1311": "completed",
+    "1312": "completed",
+    "1313": "completed",
+    "1314": "completed",
+    "1315": "completed",
+    "1316": "completed",
+    "1317": "completed"
+  },
+  "recorded_checks": {
+    "passed": 81,
+    "total": 81
+  },
+  "recorded_finalizer_verdicts": {
+    "passed": 99,
+    "total": 99
+  },
+  "children": [
+    {
+      "name": "probe",
+      "pid": 23104,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-m",
+        "replay.zemfira_terminal",
+        "--checkpoint-path",
+        "C:\\re\\zlato2re\\runs\\iteration1317-c076-consolidation\\probe.json"
+      ],
+      "stdin": "inspect\nquit\n"
+    },
+    {
+      "name": "loop-one",
+      "pid": 21688,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-m",
+        "replay.zemfira_terminal",
+        "--checkpoint-path",
+        "C:\\re\\zlato2re\\runs\\iteration1317-c076-consolidation\\loop-one.json"
+      ],
+      "stdin": "3\n1\n1\nsave\ninspect\npan -20 0\ninspect\nload\ninspect\nwalk 514 331\ninspect\nload\ninspect\ntalk 598 502\n2\n1\nsave\ninspect\nquit\n"
+    },
+    {
+      "name": "loop-absent",
+      "pid": 22608,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-m",
+        "replay.zemfira_terminal",
+        "--checkpoint-path",
+        "C:\\re\\zlato2re\\runs\\iteration1317-c076-consolidation\\loop-absent.json"
+      ],
+      "stdin": "3\n2\n1\ntalk 598 502\n2\n1\nsave\ntalk 598 502\ndismiss\npan -20 0\nload\ninspect\ntalk 598 502\ndismiss\nquit\n"
+    },
+    {
+      "name": "loop-code1",
+      "pid": 15552,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-m",
+        "replay.zemfira_terminal",
+        "--checkpoint-path",
+        "C:\\re\\zlato2re\\runs\\iteration1317-c076-consolidation\\loop-code1.json"
+      ],
+      "stdin": "3\n2\n1\ntalk 598 502\n3\n1\n1\ntalk 598 502\n2\n1\nsave\ntalk 598 502\ndismiss\npan -20 0\nload\ninspect\ntalk 598 502\ndismiss\nquit\n"
+    },
+    {
+      "name": "loop-member",
+      "pid": 16356,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-m",
+        "replay.zemfira_terminal",
+        "--checkpoint-path",
+        "C:\\re\\zlato2re\\runs\\iteration1317-c076-consolidation\\loop-member.json"
+      ],
+      "stdin": "3\n1\n1\nsave\ninspect\ntalk 598 502\n2\n1\ninspect\nload\ninspect\ntalk 598 502\nquit\n"
+    },
+    {
+      "name": "loop-edge",
+      "pid": 19752,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "C:\\re\\zlato2re\\runs\\iteration1317-c076-consolidation\\wrap_edge.py",
+        "--checkpoint-path",
+        "C:\\re\\zlato2re\\runs\\iteration1317-c076-consolidation\\loop-edge.json"
+      ],
+      "stdin": "3\n1\n1\nsave\ninspect\npan -20 0\ninspect\nload\ninspect\nload\ntalk 598 502\nquit\n"
+    },
+    {
+      "name": "loop-guarded",
+      "pid": 20172,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "C:\\re\\zlato2re\\runs\\iteration1317-c076-consolidation\\wrap_guarded.py",
+        "--checkpoint-path",
+        "C:\\re\\zlato2re\\runs\\iteration1317-c076-consolidation\\loop-guarded.json"
+      ],
+      "stdin": "3\n1\n1\nsave\ninspect\npan -20 0\ninspect\nload\ninspect\nload\ntalk 598 502\nquit\n"
+    },
+    {
+      "name": "writer",
+      "pid": 19108,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-m",
+        "replay.zemfira_terminal",
+        "--checkpoint-path",
+        "C:\\re\\zlato2re\\runs\\iteration1317-c076-consolidation\\writer.json"
+      ],
+      "stdin": "3\n1\n1\nsave\ninspect\nquit\n"
+    },
+    {
+      "name": "reader",
+      "pid": 19668,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-m",
+        "replay.zemfira_terminal",
+        "--resume-checkpoint",
+        "C:\\re\\zlato2re\\runs\\iteration1317-c076-consolidation\\writer.json"
+      ],
+      "stdin": "inspect\ntalk 598 502\n2\n1\ninspect\nsave\nquit\n"
+    },
+    {
+      "name": "corrupt",
+      "pid": 15920,
+      "returncode": 2,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-m",
+        "replay.zemfira_terminal",
+        "--resume-checkpoint",
+        "C:\\re\\zlato2re\\runs\\iteration1317-c076-consolidation\\corrupt.json"
+      ],
+      "stdin": "quit\n"
+    },
+    {
+      "name": "seed",
+      "pid": 3308,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-m",
+        "replay.zemfira_terminal",
+        "--checkpoint-path",
+        "C:\\re\\zlato2re\\runs\\iteration1317-c076-consolidation\\invalid-seed.json"
+      ],
+      "stdin": "3\n1\n1\nsave\nquit\n"
+    },
+    {
+      "name": "loop-invalid",
+      "pid": 464,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "C:\\re\\zlato2re\\runs\\iteration1317-c076-consolidation\\wrap_invalid.py",
+        "--checkpoint-path",
+        "C:\\re\\zlato2re\\runs\\iteration1317-c076-consolidation\\loop-invalid.json"
+      ],
+      "stdin": "3\n1\n1\nsave\ninspect\nload\ninspect\nload\ninspect\nload\ninspect\nload\ninspect\ntalk 598 502\nquit\n"
+    },
+    {
+      "name": "refusals",
+      "pid": 20616,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "-m",
+        "replay.zemfira_terminal",
+        "--checkpoint-path",
+        "C:\\re\\zlato2re\\runs\\iteration1317-c076-consolidation\\refusals.json"
+      ],
+      "stdin": "3\nload\n2\n1\nload extra\nquit\n"
+    }
+  ],
+  "distinct_child_pids": 13,
+  "stream_hashes_verified": [
+    {
+      "child": "probe",
+      "stream": "stdout",
+      "sha256": "418fbe3688d07cc73cef556430e259d2983c6132fcb58d71572ca3fe31b9cbf8"
+    },
+    {
+      "child": "probe",
+      "stream": "stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "child": "loop-one",
+      "stream": "stdout",
+      "sha256": "0047b9b69ac061e37748ef8194116468ae5c27b179b6d4b8d5b05c5647ca7f15"
+    },
+    {
+      "child": "loop-one",
+      "stream": "stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "child": "loop-absent",
+      "stream": "stdout",
+      "sha256": "68755efc5551fc3ce80c1d22fcfbbea27c48628358ce8798c58ac3c11568cb4a"
+    },
+    {
+      "child": "loop-absent",
+      "stream": "stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "child": "loop-code1",
+      "stream": "stdout",
+      "sha256": "add74cc2145ad60157219711f4d1c75d406398b0ab7b39a831477431270ae300"
+    },
+    {
+      "child": "loop-code1",
+      "stream": "stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "child": "loop-member",
+      "stream": "stdout",
+      "sha256": "f0cde50a64f03dc6c4368b62033bc5692f527eeafd99e22375ad55978432ee1e"
+    },
+    {
+      "child": "loop-member",
+      "stream": "stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "child": "loop-edge",
+      "stream": "stdout",
+      "sha256": "b2e07a9abd06bdb1dcd8fc5ab46b9521f5877a1f9299d9f4766a20cc675eb9db"
+    },
+    {
+      "child": "loop-edge",
+      "stream": "stderr",
+      "sha256": "4899027d610416c7c3cb2d8396c89e35f72033517248abca71cf0824d78cf482"
+    },
+    {
+      "child": "loop-guarded",
+      "stream": "stdout",
+      "sha256": "84ce77a189a4274848fa359d128335ddc438ed24bb0ec4b9e02a4de130ec8e23"
+    },
+    {
+      "child": "loop-guarded",
+      "stream": "stderr",
+      "sha256": "346c71f6e89bf9454494e9412fa6f064f3f1e0af66f1e5d613678cf61772a6f1"
+    },
+    {
+      "child": "writer",
+      "stream": "stdout",
+      "sha256": "a29940262832c92fa8d44ecdca1ff0bb3b0da8beb11bfa041bb4d39831e6bc3f"
+    },
+    {
+      "child": "writer",
+      "stream": "stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "child": "reader",
+      "stream": "stdout",
+      "sha256": "12124d4b0b917022b121b8891bf76d098815bc3e6dba39b9169bf889ce77942b"
+    },
+    {
+      "child": "reader",
+      "stream": "stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "child": "corrupt",
+      "stream": "stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "child": "corrupt",
+      "stream": "stderr",
+      "sha256": "53b97517363c29da5669d8989f7a77ec635b77c038d51825fe01c999defca094"
+    },
+    {
+      "child": "seed",
+      "stream": "stdout",
+      "sha256": "397a01596c9d3059010f7f111829dfcc37886e0ff69282cbdbee2602002d1ebe"
+    },
+    {
+      "child": "seed",
+      "stream": "stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "child": "loop-invalid",
+      "stream": "stdout",
+      "sha256": "47f380b36cd0631cec371da521e9d6a30ea4330aa7cacebdd746fbf9179074ef"
+    },
+    {
+      "child": "loop-invalid",
+      "stream": "stderr",
+      "sha256": "fadf2b94430d2bf82fa9b5b2464c7ed401dfcf7186d0361b7ec5c5c32f760557"
+    },
+    {
+      "child": "refusals",
+      "stream": "stdout",
+      "sha256": "a06a2715946af625ddc683156bfc9fa670daa9169926ffbd8e303649b0972c66"
+    },
+    {
+      "child": "refusals",
+      "stream": "stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "runner_supervised": {
+    "pid": 12532,
+    "supervisor_pid": 7996,
+    "exit": 0,
+    "streams_verified": true
+  },
+  "finalizer_pid": 23480,
+  "finalizer_exit_independently_bound": false,
+  "pins": {
+    "before_after_current_equal": true,
+    "entries": 18,
+    "current": {
+      "..\\zlato2game\\Data\\levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "..\\zlato2game\\Data\\scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "..\\zlato2game\\Data\\sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "..\\zlato2game\\Saves\\slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "evidence\\rl5-hero-name-capture.json": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d",
+      "evidence\\scenarios\\slot1-rl5-movement.json": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482",
+      "evidence\\scenarios\\slot1-rl5-terrain-detours.json": "483483009ced84db56a40be38a86ae89a3ff2bf306a421421de974a52de6c0ca",
+      "evidence\\scenarios\\slot1-rl5-terrain-routing.json": "e0443d23987ac62abd13ba4aa099f04214199ab00bb64099825c289c0631c942",
+      "local\\host.json": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+      "replay\\dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+      "replay\\ground_movement.py": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+      "replay\\host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+      "replay\\input_play.py": "296b1dd75e954e58fb9fc7e7df3e03658eea7cf8a9a8225310ab65783fdfbf08",
+      "replay\\pak_reader.py": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+      "replay\\party.py": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588",
+      "replay\\rl5_checkpoint.py": "3e76801b8bfa93b272f6ca84d86b21238b8eab369f2f27e8a395c1c5d2352038",
+      "replay\\zemfira_terminal.py": "185dbc2791b21aade49c7952a56a8b41506035b501b02e7b396f2bb8fb985fb7",
+      "tests\\test_zemfira_terminal.py": "c4e1a8c270215aeb1548e3893ab909e24db2aad052c41d7261cf465f4fa8c69d"
+    }
+  },
+  "observer_current_hashes_not_execution_pins": {
+    "acceptance.py": "b6db65fc80a5c15dc7cab76e7a556dfef689fb383a8bb5cf38c0e32045d18bf4",
+    "finalizer.py": "33d0d00e4151873a9f3a10890a935c6088739ebd1582819ae6c4b37367c72180",
+    "supervise.py": "66c63c0344108f82275d8df99a9335100a81cfd3f13d8b05f15bc5e36e2aaa7a",
+    "wrap_edge.py": "42022b4aa4d37a0c7f63aae9b8bbc15d717cbf971278fa96b2d6262a90eaec52",
+    "wrap_guarded.py": "c1576a4ae13baff42c50ecdade1dab7cad3642e985bd9fe3f818bf9726a05625",
+    "wrap_invalid.py": "c390695d7b4007729a2eb251a7be3004c55686e42439e13e8591de820470da52"
+  },
+  "inspect_block_counts": {
+    "probe": 1,
+    "loop-one": 6,
+    "loop-absent": 1,
+    "loop-code1": 1,
+    "loop-member": 3,
+    "loop-edge": 3,
+    "loop-guarded": 3,
+    "writer": 1,
+    "reader": 2,
+    "corrupt": 0,
+    "seed": 0,
+    "loop-invalid": 5,
+    "refusals": 0
+  },
+  "guarded_copied_map": {},
+  "independent_full_snapshots_or_live_identity_records": false,
+  "active_reports_pre_sha256": "7acdbd2b6c7fa7bdaa7185254690816fc9760796aa0dc12cefaf2c4c0e58de32",
+  "active_plan_pre_sha256": "58aa6f136711dcb7ebf34e90c08fab6d25586d50810208c58e7c9f766aa37314",
+  "acceptance_met": false,
+  "project_complete": false,
+  "guarded_copy_current_only": {
+    "Data\\levels.pak": {
+      "copy_sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "source_sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614"
+    },
+    "Data\\scripts.pak": {
+      "copy_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "source_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+    },
+    "Data\\sdb.pak": {
+      "copy_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "source_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+    },
+    "Saves\\slot0.sav": {
+      "copy_sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+      "source_sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438"
+    },
+    "Saves\\slot1.sav": {
+      "copy_sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "source_sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+    },
+    "Saves\\slot2.sav": {
+      "copy_sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+      "source_sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23"
+    },
+    "Saves\\slot3.sav": {
+      "copy_sha256": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+      "source_sha256": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4"
+    },
+    "Saves\\slot4.sav": {
+      "copy_sha256": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026",
+      "source_sha256": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026"
+    },
+    "Saves\\slot5.sav": {
+      "copy_sha256": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027",
+      "source_sha256": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027"
+    },
+    "Saves\\slot6.sav": {
+      "copy_sha256": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811",
+      "source_sha256": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811"
+    },
+    "Saves\\slot7.sav": {
+      "copy_sha256": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810",
+      "source_sha256": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810"
+    },
+    "Saves\\slot8.sav": {
+      "copy_sha256": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168",
+      "source_sha256": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168"
+    },
+    "Saves\\slot9.sav": {
+      "copy_sha256": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60",
+      "source_sha256": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60"
+    }
+  },
+  "guarded_copy_current_equal": true,
+  "guarded_copy_execution_post_restore_equality_proven": false,
+  "remaining_acceptance": [
+    "Inspection text is not snapshot(): policy_result, decisions, entry_count, reentry_kind, complete presentation and live identities omitted; no boundary checkpoint hashes. Refusals child has zero inspect blocks.",
+    "copied={} makes post-restore byte-equality loop vacuous; isfile only. Current 13-copy equality is useful but not execution-scoped.",
+    "No missing or wrong-resource live candidate. alt-corrupt is truncated seed. Alternate wrapper replaces load_checkpoint and decodes other bytes rather than reading/restoring configured path.",
+    "Reader compares six spatial fields, roster string, session override substring, code and active flag, three movement locals; omits complete flags/resource joins and entry/policy-result/fresh delivery assertions. No retained pre-read file bytes.",
+    "One-member walk/repeated load landed, but no load while already absent or repeated absent load in ordinary absent arms; reader consumes separate seed writer rather than continued save.",
+    "18 pins add host config but omit executing observers/wrappers and actual occupancy inputs. Checkpoint histories missing. Supervisor binds runner, not finalizer exit."
+  ]
+}

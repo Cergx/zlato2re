@@ -1,6 +1,6 @@
-<!-- re-plan {"cycle_id":"RE-C076","revision":3,"status":"active","type":"Explicit in-process Zemfira checkpoint load with atomic live-session replacement","global_milestone":"G5","baseline_iteration":1309,"review_baseline":1316,"N":3,"latest_review":"reviews/review-RE-C076-r2.md"} -->
+<!-- re-plan {"cycle_id":"RE-C076","revision":4,"status":"active","type":"Explicit in-process Zemfira checkpoint load with atomic live-session replacement","global_milestone":"G5","baseline_iteration":1309,"review_baseline":1317,"N":2,"latest_review":"reviews/review-RE-C076-r3.md"} -->
 
-# RE-C076 — Finish ordinary live-load acceptance on the repaired terminal
+# RE-C076 — Final same-cycle ordinary live-load proof
 
 ## Original outcome and preserved accounting
 
@@ -12,18 +12,19 @@ failed preparation preserves FULL old state, live identities and good file bytes
 Exact restoration permits the SAME ordinary command to retry in the SAME process.
 This is the original C076 outcome, not a new or narrowed acceptance campaign.
 
-C076r3/G5/N3; ORIGINAL baseline1309, review baseline1316. Preserve ALL seven
-canonical COMPLETED starts/reports1310–1316; none unfinished/partial/failed/
-interrupted/research-only. Cycle7/10, new interval0/3; first1317, review by1319
-or earlier on original achieved outcome. THREE ceiling starts remain. N is a
-maximum, not a quota; consolidate work. At10 starts only honest closure and
-reselection, no r4 extension/renaming to recharge the same task.
+C076r4/G5/N2; ORIGINAL baseline1309, review baseline1317. Preserve ALL eight
+canonical COMPLETED starts/reports1310–1317; none unfinished/partial/failed/
+interrupted/research-only. Cycle8/10, new interval0/2; first1318, review by1319
+or earlier on original achieved outcome. TWO ceiling starts remain; N2 is
+bounded by that ceiling, not a new budget. At10 starts close honestly and
+reselect; no extension/renaming to recharge this outcome.
 
-r1 used4/4; r2 used3/3. r1/r2 reviews both `revise_approach`, acceptance_met:false.
-Earlier COMPLETED milestones/evidence remain verbatim; qualify overall-completeness
-assertions prospectively, not by rewriting reports. C075 remains CLOSED COMPLETED
-finalr3/G5,1303–1309=7/10,1307 PARTIAL,six COMPLETED; its acceptance is not reopened.
-All other prior PARTIAL/blocked verdicts stand. Whole project incomplete.
+r1 used4/4;r2 used3/3;r3 used1/3 before achieved-outcome review rejected closure.
+All three reviews `revise_approach`,acceptance_met:false. Preserve milestone
+outcomes/reports/evidence verbatim; qualify1317 completeness prospectively,
+alongside prior1312/1313/1315/1316 qualifications. C075 CLOSED COMPLETED finalr3/
+G5,1303–1309=7/10,1307 PARTIAL,six COMPLETED; not reopened. Prior PARTIAL/blocked
+verdicts stand. Whole project incomplete.
 
 ## Supported implementation and necessary reuse
 
@@ -45,79 +46,87 @@ All other prior PARTIAL/blocked verdicts stand. Whole project incomplete.
   entry/movement-clock/route boundary; it is an explicit calculated reload,
   not continuity of old process-local counters or native Load Game.
 
-## r2 findings — repair proof, not another implementation rewrite
+## r3 findings — correct the observer, not the supported implementation
 
-1315 genuinely improves driving: nine ordinary CLI children, a true successful
-`--resume-checkpoint` reader, reached restore-edge and real guarded source failures
-with same-loop retry. Offline51/51 checks,70/70 finalizer verdicts,18 child streams
-and all exits join;17 pre/post pins equal,current16/17 match,test file changed1316.
-Those narrower observations stand. Parent focused28/full611 recorded, not a
-reviewer rerun or speedup. 1316 code1-absence loop test is useful but separate.
+1317 joins13 actual CLI children,81/81 recorded checks,99/99 finalizer verdicts,
+26 child stream hashes/exits and18 equal pre/post/current pins. Supervisor7996
+binds runner12532 exit0; finalizer23480 exit remains ledger-reported. One-member
+walk arrival/repeated load, both absence policies, member-over-absence and true
+resume are real improvements. Full printed inspection blocks equal across both
+recovery refusals and three invalid refusals. Useful unsettled-load API test
+stages movement via public command/advance; parent terminal29/full612 recorded,
+not reviewer rerun. Keep these routes/regression; no product regression found.
 
-Remaining original gates:
-- Recovery equality compares only movement inspection, not FULL immediate snapshot,
-  live identities or good checkpoint bytes. Printed production `state unchanged`
-  is not independent observation.
-- Positive children have no `walk` command and no repeated successful load.
-  Reader joins camera/world_position plus selected movement counters only.
-  Both absence policies and complete field/counter joins are not one final envelope.
-- Corrupt input is only startup refusal. Missing/corrupt/truncated/wrong-resource/
-  contradictory LIVE loads and complete active/malformed preservation are absent.
-  Synchronous walks prevent naturally staging unsettled load; inspected unsettled
-  tests target talk/save, not load. Add honest load-specific API boundary coverage.
-- Pins omit executing observers/host config/occupancy and checkpoint lifecycles.
-  Guarded `copied` map is empty; post-restore `isfile` is not byte equality.
-  Runner/finalizer exit0 is ledger-reported, without retained supervisor binding.
+Original gates still open:
+- Printed inspection is NOT snapshot(): policy_result,decisions,entry_count,
+  reentry_kind,full presentation and live identities are omitted. Active/
+  malformed child has zero inspections; diagnostics are not preservation proof.
+- `copied={}` remains empty, so post-restore equality loop executes zero checks.
+  Current13 copies equal originals offline, not an execution-scoped restore proof.
+- Alternate loader wrapper decodes three other-path payloads, not configured
+  file reads/interventions. Missing/wrong-resource live refusal absent; truncated
+  seed,foreign-person and contradictory override are narrower observations.
+- Reader joins six spatial fields,roster,selected policy/overrides and three
+  mover locals,not complete represented/fresh state. It consumes a separate seed,
+  not the continued save. Absence arms reunite before sole load; no already-
+  absent/repeated-absent ordinary load. One-member post-load walk DOES exist.
+- 18 pins add host config but omit executing observers/wrappers/occupancy;
+  checkpoint lifecycle brackets and independently supervised finalizer exit absent.
 
 ## Dependent checkpoints and observable consumer acceptance
 
-1. Build ONE coverage-to-child/ordinary-command map for original steps2–5.
-   Extend existing retained observer conventions with passive immediate snapshots/
-   identities/file hashes around reached command boundaries. Do not replace run()
-   or call private `_load_checkpoint` instead of ordinary stdin. Edge wrappers may
-   disconnect only the exact reached restore connection or temporarily remove a
-   real required project-copy source. No new general observer framework or
-   production instrumentation solely to expose harness counters.
-2. In actual configured stdin/stdout children, reach/save one member and BOTH
-   retained code0/flag1 and code1/flag1 absences. Materially progress movement/
-   camera/order/party; ordinary load restores ALL represented values and fresh
-   local state without changing checkpoint bytes/destination. Include currently
-   absent and immediately repeated absent load, one-member load over absence,
-   post-walk load followed by ordinary walk, current-marker reunion exactly once,
-   dismissal/re-entry/continued movement and explicit save. Compare writer↔file↔
-   loaded live fields, not banners. A distinct true `--resume-checkpoint` reader
-   consumes the continued save, joins ALL represented values and fresh counters
-   BEFORE continuation/intentional save, then continues source play.
-3. Independently recover BOTH failures at THIS live action: a reached candidate
-   movement/application edge after strict decode but before publication, and a
-   required source removed at its actual configured project-copy path after
-   session establishment. Each ordinary load refusal preserves the FULL immediate
-   supported snapshot, live session/mover/policy/presentation/delivery identities,
-   configured destination and good checkpoint bytes. Restore the EXACT callable
-   or byte-identical SAME-path source; retry identical ordinary load in SAME
-   process, then continue real source/movement commands. Record reached edge,
-   restore identity/hash and all copied input hashes. No authoritative mutation.
-4. Exercise missing/corrupt/truncated/wrong-resource/contradictory candidate LIVE
-   load refusal, active page and malformed load; independently observe complete
-   state/identity/good-byte preservation. Restore deliberately changed candidate
-   bytes exactly before same-process ordinary retry. Invalid load must not start
-   a new session, clear old state or exit the loop. For naturally unreachable
-   unsettled synchronous-loop boundary, use a meaningful load-specific API
-   regression and explicitly label that limit; do not claim ordinary-loop proof.
-5. Join the above in ONE finite final execution on one product/observer revision.
-   Retain actual argv/PIDs/stdin/stdout/stderr/exits and immediate full observations.
-   Pin actual executing runner/finalizer/wrappers, product, host/name/save/PAKs,
-   movement/terrain/occupancy inputs before FIRST/after LAST consumer. Bracket
-   every checkpoint lifecycle, accounting for intentional writes/interventions.
-   Independently bind actual runner and finalizer exits; PASS JSON alone is
-   insufficient. Unique failed attempts remain retained, never overwritten.
+1. Make ONE original-gate→child→ordinary-command→independent-observation map.
+   Use existing retained observer conventions: passive deep `session.snapshot()`
+   plus strong live references/identity tokens, configured destination and file
+   hashes immediately before/after commands. Observe session,mover,policy,
+   presentation,delivery; retaining references prevents object-ID reuse ambiguity.
+   Keep real run()/stdin dispatch and real loader/decoder; no private helper
+   substitute, nested main(), general observer framework or product instrumentation
+   solely for harness counters. Edge interventions only at reached candidate
+   restore or actual required project-copy source/file paths.
+2. Join one-member and BOTH retained code0/flag1,code1/flag1 absence boundaries
+   on the final observer revision. Include materially progressed camera/movement/
+   party/order, successful load while currently absent, immediately repeated
+   absent load, member load over absence, post-load ordinary walk with arrival,
+   current-marker reunion exactly once,dismissal/re-entry,continued movement and
+   explicit save. Retain ALL represented fields plus schema/profile/resources
+   from actual writer/file/loaded state and fresh entry/delivery/policy-result/
+   driver/mover/route state. Persist pre-reader bytes BEFORE intentional overwrite.
+   A distinct true --resume-checkpoint reader consumes the CONTINUED save, joins
+   all represented/fresh fields BEFORE continuation, then continues source play.
+3. BOTH real live recovery gates: reached candidate movement/application failure
+   after strict decode before publication; real required source removed at its
+   configured project-copy path AFTER session establishment. Each ordinary load
+   refusal must preserve FULL immediate snapshot,live identities,destination and
+   good checkpoint bytes. Restore exact callable or byte-identical SAME-path
+   source; identical ordinary load retries in SAME process and continues source/
+   movement play. Populate copied map with actual paths/hashes; require nonempty
+   expected coverage and compare ALL copied input bytes after restoration.
+4. Missing/corrupt/truncated/wrong-resource/contradictory candidate LIVE loads
+   must reach the REAL configured checkpoint path and loader. Retain prior good
+   bytes separately; intentionally remove/replace only owned candidate bytes,
+   record exact intervention,observe complete old-state/identity preservation,
+   restore exact good SAME-path bytes, retry identical load in SAME child.
+   Do not replace load_checkpoint with alternate-bytes decoding. Observe complete
+   active-page/malformed-load preservation,including existing good checkpoint.
+   Keep load-specific unsettled API regression and explicitly label its limit:
+   ordinary synchronous walks settle before another command,so not loop proof.
+5. ONE finite final execution joins these dependent gates on one product/observer
+   revision. Retain actual argv/PIDs/stdin/stdout/stderr/exits,command-boundary
+   observations and checkpoint lifecycle hashes. Pin executing runner/finalizer/
+   supervisor/wrappers,product,host/name/save/PAKs and actual movement/terrain/
+   occupancy inputs before FIRST/after LAST consumer; wrappers exist before pins.
+   Account for intentional saves/file interventions. Independently supervise and
+   retain BOTH runner AND finalizer exits/streams; PASS JSON alone insufficient.
+   Preserve failed attempts without overwrite. No fixed child/check quota.
 
-These are dependent checkpoints, not five compulsory iterations. Consolidate
-where useful; no fixed child/check count or entire C075 matrix rerun. Default
-may fix local harness/query issues and follow in-plan dependencies without
-review-per-obstacle. Keep only uncertain consumer-visible regressions under
-existing conventions; no wiring/source-text tests. Parent runs checks after
-owners finish. Update current README honestly; keep historical records distinct.
+These are dependent checkpoints,not compulsory separate starts. Consolidate
+within the final TWO starts. Default may repair local observer/query issues and
+follow in-plan dependencies without review-per-obstacle. Reuse original source/
+caller/producer contracts and current README conventions; only uncertain
+consumer-visible regressions merit permanent tests. Parent checks after owners
+finish. No further native research,parallel consumer or implementation rewrite
+without an observed product defect. Historical narrower runs remain distinct.
 Optimization UNMEASURED; no benchmark/census or speedup mandate.
 
 ## Boundaries and handoff
@@ -134,23 +143,25 @@ no runtime changes. STOP/pause/mode/single-primary/ownership/selected native dri
 specialist routing/accounting/reporting stand; only operator clears STOP.
 UA-C023-ATTACH optional/dormant; UA-OMO-VERSION fulfilled; LOOP unchanged.
 
-Review early only on achieved outcome, material route/scope invalidation,
-necessary protected-file change or repeated equivalent failures without useful
-in-plan alternative; mandatory at N/ceiling. Remaining useful alternative is
-consolidated ordinary-loop proof, not further native research.
+Review early only on achieved original outcome,material route/scope invalidation,
+necessary protected-file change or repeated equivalent failures with no useful
+in-plan alternative. Mandatory at1319/N2/hard ceiling; close honestly then
+reselect,not extend this outcome. Remaining useful method: passive independent
+boundary observation around ordinary commands plus real configured-file loads.
 
-Latest review:`reviews/review-RE-C076-r2.md`.
-Verbatim r2 plan/ALL seven canonical starts/reports:
-`reviews/archive/RE-C076/task-plan-r2.md`,
-`reviews/archive/RE-C076/iteration-reports-through-r2.md`.
-Revision-only disposition:`reviews/archive/RE-C076/revision2-closure.json`
-(`cycle_closed:false`); offline verification:`review-verification-r2.json` there.
-Recovery:`reviews/transitions/RE-C076-r2-to-r3.pre-revision.json`.
-Ready REVISION receipt LAST:`reviews/transitions/RE-C076-r2-to-r3.json`.
+Latest review:`reviews/review-RE-C076-r3.md`.
+Verbatim r3 plan/ALL eight canonical starts/reports:
+`reviews/archive/RE-C076/task-plan-r3.md`,
+`reviews/archive/RE-C076/iteration-reports-through-r3.md`.
+Revision-only disposition:`reviews/archive/RE-C076/revision3-closure.json`
+(`cycle_closed:false`); offline:`review-verification-r3.json` there.
+Recovery:`reviews/transitions/RE-C076-r3-to-r4.pre-revision.json`.
+Ready REVISION receipt LAST:`reviews/transitions/RE-C076-r3-to-r4.json`.
 
-Default verifies actual @slow bridge plus `verify-revision`, aligns factual1316/
-ONE Current NEXT to C076r3/G5/N3,original baseline1309/review1316,7/10 consumed,
-0/3 interval,first1317/by1319; qualifies1315/1316 completeness prospectively.
-Apply `revise` before begin1317. NO activate,REPORTS reset,closed-cycle reporter
-or RESULTS_RU block. Reviewer does not edit STATE/status/RESULTS_RU/code/evidence,
-apply,dispatch,start RE,run tests/builds/game or stage/commit.
+Default verifies actual @slow bridge plus verify-revision,aligns factual1317/
+ONE NEXT to C076r4/G5/N2,original baseline1309/review1317,8/10 consumed,0/2
+interval,first1318/by1319. Qualify1317 completeness prospectively; preserve ALL
+milestones/reports/evidence. Apply revise before begin1318. NO activate,REPORTS
+reset,closed-cycle reporter or RESULTS_RU block. Reviewer does not edit STATE/
+status/RESULTS_RU/code/evidence,apply,dispatch,start RE,run tests/builds/game or
+stage/commit. No user-only prerequisite/new approval/free-desktop requirement.
