@@ -352,9 +352,13 @@ class KotarTerminalSession:
         else:
             print('Items (kind/reference/amount):', file=stream)
             for item in current.items:
+                try:
+                    suffix = self._owned_row_name_suffix(item)
+                except Exception:
+                    suffix = ' [name unavailable]'
                 print('  %d / %d / %d%s' % (
                     item.kind, item.item_reference, item.amount,
-                    self._owned_row_name_suffix(item)), file=stream)
+                    suffix), file=stream)
 
     def _owned_row_name_suffix(self, item):
         # Resource-derived name beside the raw row; unavailable names stay
