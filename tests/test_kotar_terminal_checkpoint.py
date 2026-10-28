@@ -2153,6 +2153,78 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
             session._print_owner(output)
             self.assertIn('Carried weight: 0.1 kg (maximum unsupported).',
                           output.getvalue())
+    def test_ordinary_child_fault_keeps_live_and_file(self):
+        import replay.kotar_terminal as terminal
+        import inventory
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-ordinary-preserve-',
+                dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            earned = _run_terminal(
+                '1\n1\n1\nsave\nquit\n', '--checkpoint-path', checkpoint)
+            self.assertEqual(earned.returncode, 0,
+                             earned.stdout + earned.stderr)
+            with open(checkpoint, 'rb') as stream:
+                good_bytes = stream.read()
+            # A second ordinary child resumes the earned file, faults one
+            # aggregate computation via run()/stdin, and proves immediate
+            # live-state plus file preservation with raw rows kept.
+            output = io.StringIO()
+            session = terminal.KotarTerminalSession(
+                checkpoint_path=checkpoint,
+                resume_checkpoint_path=checkpoint)
+            self.assertEqual(session.phase, 'closed_initial')
+            original_weight = inventory.carried_weight
+            hits = []
+
+            def fail_once(current_owner, items_pak):
+                hits.append(True)
+                inventory.carried_weight = original_weight
+                raise ConnectionError(
+                    'test-only one-shot aggregate disconnect')
+
+            def snapshot_live():
+                owner = session.current_person_owner
+                current = owner.current_owner
+                return {
+                    'phase': session.phase,
+                    'owner': owner.person_name,
+                    'money': current.money,
+                    'items': sorted(
+                        (item.kind, item.item_reference, item.amount)
+                        for item in current.items),
+                    'script': dict(session.script_state),
+                    'quests': [root.key for root in session.quests.roots],
+                    'diary': [(root.key, list(root.children))
+                              for root in session.diary.roots],
+                    'clock': list(session.clock.snapshot()),
+                    'delivery': [session.delivery.generation,
+                                 session.delivery.active],
+                    'admission': session.admission,
+                }
+
+            before = snapshot_live()
+            inventory.carried_weight = fail_once
+            try:
+                code = session.run(stdin=io.StringIO('inspect\nquit\n'),
+                                   stdout=output)
+            finally:
+                inventory.carried_weight = original_weight
+            self.assertEqual(code, 0)
+            self.assertEqual(hits, [True])
+            self.assertEqual(snapshot_live(), before)
+            with open(checkpoint, 'rb') as stream:
+                self.assertEqual(stream.read(), good_bytes)
+            transcript = output.getvalue()
+            self.assertIn('Restored settled phase: closed_initial.',
+                          transcript)
+            self.assertEqual(
+                transcript.count('Carried weight: unknown '
+                                 '(weight source unavailable).'), 1)
+            self.assertEqual(
+                transcript.count('25 / 1019 / 1 [Браслет Алдана'), 1)
     def test_named_overview_survives_repeat_and_fresh_reader(self):
         runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
         with tempfile.TemporaryDirectory(
