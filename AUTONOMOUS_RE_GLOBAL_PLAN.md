@@ -693,28 +693,32 @@ unsupported; no native capacity/UI parity or earlier parked-acceptance upgrade.
 Review:reviews/review-RE-C081-r4.md; verbatim final plan/ALL eight reports/
 closure:reviews/archive/RE-C081/. Optimization UNMEASURED;project incomplete.
 
-**Selected RE-C082r2/G3,N3**,original baseline1362/review1367; cycle5/10:
-ALL five starts1363–1367 PARTIAL retained, none unfinished; new interval0/3,
-first1368/review by1370. Same original outcome/acceptance: ONE native-backed
-actually owned eligible non-quest item carried↔equipped in the EXISTING RL_5
-player, retained through movement/current-camera Zemfira dialogue/close, reversed
-without loss/duplication, relevant refusals and one transfer-edge fault/retry.
-1363/1364 support Hero-owner/hover candidates;1365 sent no action;1366/1367
-recover an eligibility/request path, not a transfer. Equip/Unequip and a supported
-non-quest item source remain absent: planned capability gap, not regression.
-Revision corrects method: resolve actual candidate eligibility and port source,
-then discriminate native ordinary action/direction by same-owner before/after/
-reverse; use targeted request-consumer analysis for missing legs, not broad capped
-global scans or repeated no-action capture. Integrate once supported, then play
-the joined route; no detached fixture, terminal polish, new test/floor quota,
-whole subsystem, capacity hunt or checkpoint expansion. Acceptance not weakened.
-Review:reviews/review-RE-C082-r1.md. Superseded r1 plan/reports and revision-only
-closure:reviews/archive/RE-C082/;cycle_closed:false. Ready revision receipt LAST:
-reviews/transitions/RE-C082-r1-to-r2.json. Default verifies bridge/verify-revision,
+**Selected RE-C082r3/G3,N2**,original baseline1362/review1370; cycle8/10:
+ALL eight starts1363–1370 PARTIAL retained, none unfinished; new interval0/2,
+first1371/review by1372 at hard max10/10. Same original outcome/acceptance:
+ONE native-backed actually owned eligible non-quest item carried↔equipped in the
+EXISTING RL_5 player, retained through movement/current-camera Zemfira dialogue/
+close, reversed without loss/duplication, refusals and one transfer-edge retry.
+1368–1370 added current-owner membership, bounded script/inventory-source scans,
+generic eligibility and request-layout leads, not candidate gate/action/source
+or playable progress. No product regression demonstrated; action/source absent.
+Final method interval joins actual configured loaded-owner source/admission,
+candidate-specific eligibility and discriminating ordinary reversible native
+action to supported implementation and the existing consumer route. Trace exact
+request application or bounded native behavior; do not repeat source-name scans,
+generic predicates, builder callers or no-action captures. No raw-dump admission,
+foreign/seeded item, full saved-world restoration or subsystem recovery required.
+Group dependent checks into one end-to-end stage; no per-assertion/observer/floor
+start, detached fixture, terminal polish or acceptance downgrade. At ten starts
+close honestly/select next useful outcome, never rename/extend the same hunt.
+Review:reviews/review-RE-C082-r2.md. Verbatim r2/pre-r3 reports/revision closure:
+reviews/archive/RE-C082/;cycle_closed:false. Ready revision receipt LAST:
+reviews/transitions/RE-C082-r2-to-r3.json. Default verifies bridge/verify-revision,
 aligns sole NEXT and runs revise; NO activate/reset/reporter. C081 remains CLOSED
-COMPLETED with reporting acknowledged. Optimization UNMEASURED; project incomplete.
-No user-only prerequisite/new approval; UA IDs retained. LOOP/role/driver/STOP/
-mode/single-primary/protection unchanged; only operator clears STOP.
+COMPLETED,all eight original gates satisfied,reporting acknowledged. Optimization
+UNMEASURED;project incomplete. No user-only prerequisite/new approval; UA IDs
+retained. LOOP/role/driver/STOP/mode/single-primary/protection unchanged;
+only operator clears STOP.
 Prior PARTIAL/BLOCKED cycles stay parked.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,

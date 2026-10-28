@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C082","revision":2,"status":"active","type":"One native-backed owned-item equip/unequip action in the existing RL_5 playable session","global_milestone":"G3","baseline_iteration":1362,"review_baseline":1367,"N":3,"latest_review":"reviews/review-RE-C082-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C082","revision":3,"status":"active","type":"One native-backed owned-item equip/unequip action in the existing RL_5 playable session","global_milestone":"G3","baseline_iteration":1362,"review_baseline":1370,"N":2,"latest_review":"reviews/review-RE-C082-r2.md"} -->
 
 # RE-C082 — Use one actually owned item, not another inventory preview
 
@@ -14,11 +14,12 @@ container identity and transfer behavior must be independently supported.
 This closes a concrete G3 blocker between inspection and combat preparation,
 not a complete inventory/equipment/combat subsystem.
 
-C082r2/G3/N3, original baseline1362, review1367. Preserve ALL five unique
-starts1363–1367 and their five PARTIAL reports; none unfinished. Cycle5/10,
-new interval0/3; first1368, mandatory review no later than1370 (cycle8/10).
-N3 budgets a dependent producer→implementation→consumer interval, not three
-mandatory microtasks or a promise of acceptance. Hard cycle maximum remains10.
+C082r3/G3/N2, original baseline1362, review1370. Preserve ALL eight unique
+starts1363–1370 and their eight PARTIAL reports; none unfinished. Cycle8/10,
+new interval0/2; first1371, mandatory review no later than1372 (hard max10/10).
+This is the final available interval, not two required microtasks or a promise
+of acceptance. Review immediately when accepted; at ten starts close honestly
+and select the next useful outcome, never r4/renaming/resetting this same hunt.
 Review early only on achieved outcome, material route/scope invalidation,
 necessary protected-file change, equivalent failures with no useful in-plan
 alternative, or immediate safety stop. Local query/harness repairs stay in-plan.
@@ -54,31 +55,43 @@ C045 item-removal trigger, C049 merchant/trade or C062 movement acceptance.
    not a substitute for this outcome. These are dependent checkpoints, not a
    prescribed split across starts.
 
-### r2 method correction: close the real action/source before more queue archaeology
+### r3 method correction: one joined owner-source/action-to-play stage
 
-1363–1367 established owner/hover candidates and a gated request path, not a
-transfer. Start from the retained Hero candidate owner2/index99/kind0/ref548/
-amount1 and its unique semantic hover join; rebind current process/actor/owner
-before action. Retained addresses/indices are observations, not cross-run identity.
-The owner3/ref702 gear control is not an admitted Hero item or substitute.
-Resolve the candidate's non-quest status and actual requirement/gate result,
-then use the permitted screenshot/foreground-gated ordinary native action and
-same-instance before/action/after/reverse observations to discriminate direction
-and container membership. Do not activate an unproven candidate or manufacture one.
-In the SAME producer stage, establish how the configured RL_5 port owner obtains
-that supported item. A raw runtime dump, saved preview or successful native action
-does not by itself supply this missing admission/initialization path.
+1363–1370 establish a live candidate and static leads, not an item action.
+The r2 interval repeated a no-action capture and expanded packaged-source and
+Client traces without closing the producer. Do not repeat source-name censuses,
+generic requirement decoding, owner equality captures or builder caller counts.
+The next unit is ONE supported source→ordinary reversible action→RL_5 consumer
+stage across at most the two remaining starts; no start reserved per missing leg.
 
-Use targeted static caller/consumer recovery only for the unresolved action leg;
-event0x49 and queued codes7/8 are clues, not named Equip/Unequip directions.
-Follow the exact request storage/consumer or discriminating native observations,
-not another capped global-reference inventory or one-function-per-start sequence.
-The256-reference truncation is not absence; collapsed-switch output is not input
-mapping. Reuse valid retained observations, not repeated no-action captures.
-As soon as the bounded source/action contract closes, implement and exercise it
-in the same iteration where feasible; do not reserve starts per assertion or scale.
-If a method fails, repair/pivot within this outcome; review early only under the
-existing conditions. No independent fixture or terminal readout replaces gameplay.
+Start with the configured loaded RL_5 Hero/current-owner initialization or
+admission path, not another search for a fresh Hero grant: hero_items.inv contains
+only money. Trace the actual producer of the already observed owner2/ref548 row
+and its binding to this supported scenario. A bounded source/admission contract
+for this owner/item is sufficient; full saved-world restoration is not required
+or authorized. A raw dump or saved preview alone is still not that contract.
+Retained candidate owner2/index99/kind0/ref548/amount1 and its unique semantic
+hover join are leads; rebind actor/owner/item in the current instance. Owner3
+gear and NPC/trader/q68 inventory rows do not supply the player's item by analogy.
+Resolve actual non-quest class and candidate-specific requirement result together,
+not another generic predicate. Do not activate an unproven candidate or seed one.
+
+For the unresolved action, follow the exact queued storage to its application
+or obtain discriminating permitted ordinary native before/action/after/reverse
+observations once prerequisites hold. Recover only the physical event/input and
+container/result semantics required for that action, not the whole event system.
+Codes7/8 are not named directions; param3 is not a proven destination. An observed
+bounded action contract can close those questions without an exhaustive consumer
+census. Reuse valid retained legs; no equivalent no-action runtime recapture.
+
+As soon as the source/action contract closes, implement in the existing owner/
+session and RL_5 inventory, and exercise movement/current-camera Zemfira close/
+reverse, conservation, refusals and one transfer-edge fault/retry in the same
+stage. Continue within the same start when feasible. Use1372 only for dependent
+unfinished implementation/consumer work or a genuinely discriminating remaining
+producer, not an observer variant, one more static assertion or a floor increment.
+If no useful supported route remains, invoke the existing early review and close
+honestly rather than spend a quota. No fixture or terminal polish substitutes.
 
 ## Observable intended-consumer acceptance
 
@@ -131,16 +144,16 @@ not repeated attendance-only starts. No user-only prerequisite/new approval gate
 UA-C023-ATTACH remains optional/dormant; UA-OMO-VERSION fulfilled. Only operator
 clears STOP. Selected native driver, specialist routes and LOOP are unchanged.
 
-Latest review: reviews/review-RE-C082-r1.md. Decision: revise_approach, same
-outcome/acceptance and same cycle. Verbatim superseded r1 plan and pre-r2 reports:
-reviews/archive/RE-C082/task-plan-r1.md and iteration-reports-pre-r2.md;
-revision1-closure.json declares cycle_closed:false. Recovery record:
-reviews/transitions/RE-C082-r1-to-r2.pre-revision.json. Ready revision receipt LAST:
-reviews/transitions/RE-C082-r1-to-r2.json. NO cycle close or reporter inputs.
+Latest review: reviews/review-RE-C082-r2.md. Decision: revise_approach, same
+outcome/acceptance and same cycle; final available N2 interval. Verbatim superseded
+r2 plan and pre-r3 reports: reviews/archive/RE-C082/task-plan-r2.md and
+iteration-reports-pre-r3.md; revision2-closure.json declares cycle_closed:false.
+Recovery: reviews/transitions/RE-C082-r2-to-r3.pre-revision.json. Ready revision
+receipt LAST: reviews/transitions/RE-C082-r2-to-r3.json. NO cycle close or reporter.
 
-Default verifies actual bridge and verify-revision, keeps factual1367/lessons,
-aligns ONE NEXT to C082r2/G3/N3 original baseline1362/review1367,cycle5/10,
-interval0/3,first1368/by1370,then runs revise before begin1368. Preserve all five
+Default verifies actual bridge and verify-revision, keeps factual1370/lessons,
+aligns ONE NEXT to C082r3/G3/N2 original baseline1362/review1370,cycle8/10,
+interval0/2,first1371/by1372,then runs revise before begin1371. Preserve all eight
 PARTIAL starts/reports and C081 CLOSED COMPLETED/acknowledged; no activate,
 REPORTS reset, closed-cycle reporter or RESULTS_RU block. Reviewer does not edit
 STATE/status/RESULTS_RU/product/evidence, apply/dispatch/start RE, run tests/

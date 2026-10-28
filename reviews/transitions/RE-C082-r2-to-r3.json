@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C082-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C082",
+  "next_cycle": "RE-C082",
+  "decision": "revise_approach",
+  "review_budget": 2,
+  "review_baseline": 1370,
+  "preserved_iterations": [
+    1363,
+    1364,
+    1365,
+    1366,
+    1367,
+    1368,
+    1369,
+    1370
+  ],
+  "counted_cycle_starts": 8,
+  "cycle_hard_max": 10,
+  "mandatory_review_by": 1372,
+  "acceptance_met": false,
+  "project_complete": false,
+  "acceptance_changed": false,
+  "review_path": "reviews/review-RE-C082-r2.md",
+  "review_sha256": "1f12c7923b890485ce900fd77be8ffe1a05d6628bd3c3e01d823c18ebe1523cf",
+  "disposition_path": "reviews/archive/RE-C082/revision2-closure.json",
+  "disposition_sha256": "569d7381e68b17395168bdbcb4568c6c4030f08ab8263ca9703986287e2f43e3",
+  "next_plan_sha256": "ab2214bd513d98ce96be64b80c37a4a1585cb14b3f2f68afc6d26dcad4dcb075",
+  "global_plan_sha256": "6e9c1933c39f97e81ac649a5c01c5fc6ecf5cdb18bb1a8d0e95d49fde1f482c3",
+  "user_actions_sha256": "a2113029d4a193a7c9ebe829780d683e29e7383a99d5e468580fafefa29d6139",
+  "reports_sha256": "1224090cb4e3124132153b6014cc55f710501837faa74a7e18596cd0680e8733",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C082/task-plan-r2.md",
+      "sha256": "e4a80c1cdb22aff1c966d798d2e2c34e4dd5479373788102010c0b0de2d32131"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C082/iteration-reports-pre-r3.md",
+      "sha256": "e9211c4e1278d80b11fbcb9a49193b13b50864985675489fba8a3725dec9b635"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C082/revision2-closure.json",
+      "sha256": "569d7381e68b17395168bdbcb4568c6c4030f08ab8263ca9703986287e2f43e3"
+    }
+  ],
+  "pre_revision_path": "reviews/transitions/RE-C082-r2-to-r3.pre-revision.json",
+  "pre_revision_sha256": "ed68100da34f67a221c6cfdbc7c55218fcd32a3bcd47692f582e74aa3fab51c2",
+  "review_verification_path": "reviews/archive/RE-C082/review-verification-r2.json",
+  "review_verification_sha256": "62127503d30c3b2a2a0582e9b880cc2d56cb5ff0a6a7d091dfb0fa3f8669c2ab",
+  "active_reports_reset": false,
+  "active_reports_changed_only_metadata": true,
+  "all_report_bytes_after_first_line_identical": true,
+  "canonical_start_report_tail_byte_identical": true,
+  "acceptance_section_byte_identical": true,
+  "boundaries_section_byte_identical": true,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "application_owner": "default",
+  "application_performed": false,
+  "required_default_alignment": "Preserve factual Iteration1370, lessons/high-water and all eight PARTIAL starts/reports1363-1370; none unfinished. Keep C081 CLOSED COMPLETED, acceptance_met:true/project_complete:false, zero original gates and reporting acknowledged. ONE Current NEXT C082r3/G3/N2, original baseline1362/review1370, cycle8/10, interval0/2, first1371/review-by1372 at hard max10. One joined actual configured-owner source/admission, candidate-specific eligibility and ordinary reversible native action to existing RL_5 implementation and movement/current-camera Zemfira close/reverse, conservation/refusals/one transfer-edge fault-retry. Verify actual bridge and verify-revision, align STATE/NEXT, then revise before begin1371. No activate, REPORTS reset, reporter or RESULTS_RU block. At ten starts close honestly and select next useful outcome; no renamed extension."
+}

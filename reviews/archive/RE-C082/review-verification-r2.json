@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C082",
+  "reviewed_revision": 2,
+  "successor_revision": 3,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "preserved_iterations": [
+    1363,
+    1364,
+    1365,
+    1366,
+    1367,
+    1368,
+    1369,
+    1370
+  ],
+  "all_eight_canonical_outcomes": "partial",
+  "unfinished_iteration_ids": [],
+  "acceptance_section_byte_identical": true,
+  "boundaries_section_byte_identical": true,
+  "all_reports_bytes_after_first_line_identical": true,
+  "verbatim_archives_verified": true,
+  "retained_C081_stream_hashes_and_sizes_verified": 15,
+  "retained_C081_distinct_child_pids": [
+    10068,
+    17644,
+    10624,
+    12052,
+    18980
+  ],
+  "retained_C081_child_exits": [
+    0,
+    0,
+    0,
+    2,
+    0
+  ],
+  "retained_C081_finalizer_result": {
+    "passed": 242,
+    "total": 242,
+    "not_a_new_acceptance_floor": true
+  },
+  "retained_C081_runner_finalizer_exits": [
+    0,
+    0
+  ],
+  "C081_original_gate_crosswalk": "runs/iteration1363-rl5-owner-capture/c081-acceptance-crosswalk.md",
+  "C081_remaining_original_gates": [],
+  "C082_accepted_gates": 0,
+  "new_runtime_or_product_acceptance_run": false,
+  "tests_builds_formatters_run": false,
+  "review_budget": 2,
+  "review_baseline": 1370,
+  "mandatory_review_by": 1372,
+  "reporter_required": false,
+  "application_performed": false,
+  "hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "ab2214bd513d98ce96be64b80c37a4a1585cb14b3f2f68afc6d26dcad4dcb075",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "6e9c1933c39f97e81ac649a5c01c5fc6ecf5cdb18bb1a8d0e95d49fde1f482c3",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "a2113029d4a193a7c9ebe829780d683e29e7383a99d5e468580fafefa29d6139",
+    "AUTONOMOUS_RE_REPORTS.md": "1224090cb4e3124132153b6014cc55f710501837faa74a7e18596cd0680e8733",
+    "reviews/review-RE-C082-r2.md": "1f12c7923b890485ce900fd77be8ffe1a05d6628bd3c3e01d823c18ebe1523cf"
+  }
+}

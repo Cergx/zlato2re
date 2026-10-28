@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_closure",
+  "cycle_id": "RE-C082",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "superseded_revision",
+  "cycle_closed": false,
+  "closed_cycle": null,
+  "baseline_iteration": 1362,
+  "review_baseline": 1367,
+  "interval_N": 3,
+  "interval_iterations": [
+    1368,
+    1369,
+    1370
+  ],
+  "actual_iterations": [
+    1363,
+    1364,
+    1365,
+    1366,
+    1367,
+    1368,
+    1369,
+    1370
+  ],
+  "counted_cycle_starts": 8,
+  "cycle_hard_max": 10,
+  "outcomes": {
+    "partial": 8
+  },
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "unfinished_iteration_ids": [],
+  "acceptance_met": false,
+  "project_complete": false,
+  "acceptance_changed": false,
+  "decision": "revise_approach",
+  "successor_review_baseline": 1370,
+  "successor_review_budget": 2,
+  "mandatory_review_by": 1372,
+  "accounting_note": "Prior plan preamble describes review1367; canonical markers preserve all eight starts1363-1370. Superseded plan is not a cycle close.",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C082/task-plan-r2.md",
+      "sha256": "e4a80c1cdb22aff1c966d798d2e2c34e4dd5479373788102010c0b0de2d32131"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C082/iteration-reports-pre-r3.md",
+      "sha256": "e9211c4e1278d80b11fbcb9a49193b13b50864985675489fba8a3725dec9b635"
+    }
+  ]
+}
