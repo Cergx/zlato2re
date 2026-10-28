@@ -23806,5 +23806,93 @@
       "review_must_assess_proportionality_fragmentation_and_next_gameplay_direction": true,
       "cycle_must_close_honestly": true
     }
+  },
+  "C083_ITER1374_NATIVE_CURSOR_SELECTION": {
+    "iteration": 1374,
+    "classification": "PROVEN_STATIC",
+    "source": [
+      "runs/iteration1374-c083-cursor-callers/query-script.log:1-107",
+      "runs/iteration1374-c083-target-path/query-ghidra.log:48-117"
+    ],
+    "cursor_setter": {
+      "function": "FUN_120292c4",
+      "body": "0x120292c4..0x120292fd",
+      "effect": "Under its global gate, ID<30, handle and priority checks, stores an accepted cursor ID to manager+0x108.",
+      "direct_reference_count": 44
+    },
+    "selected_target_path": {
+      "function": "FUN_120c80a4",
+      "body": "0x120c80a4..0x120c8277",
+      "mode0": {
+        "selection": "If target key differs from selected party key, target+0x14 bits 0x40/0x80 and owner+0x41c/0x6e8 select cursor 12, 20 or 16; other branch cases leave the cursor unchanged.",
+        "request": "Input-interface slot+0x5c or+0x44 emits descriptor kind2 with the hovered target's +4 value through FUN_120c7358."
+      },
+      "other_observed_numeric_modes": {
+        "8": "cursor17",
+        "16": "cursor28"
+      }
+    },
+    "asset_cross_reference": "Cursor-table ID16 maps to attack.ani; this is not proof of attackability, hostility, damage or LIFE application.",
+    "limits": [
+      "No live owner mode/target/cursor join.",
+      "No proof that the kind2 route reaches FUN_1401bbcc/FUN_14055c58 or the LIFE receiver.",
+      "No native action or damage consequence was observed."
+    ],
+    "verification": {
+      "read_only_ghidra_runs": [
+        "runs/iteration1374-c083-cursor-callers/run-manifest.json",
+        "runs/iteration1374-c083-target-path/run-manifest.json"
+      ],
+      "project_hashes_unchanged": true,
+      "cleanup_verified": true
+    }
+  },
+  "C083_ITER1375_JOINED_ACTION_LIFE_FEASIBILITY": {
+    "iteration": 1375,
+    "cycle_id": "RE-C083",
+    "status": "C083_STATIC_ROUTE_JOINED_DYNAMIC_INPUT_AND_DAMAGE_BOUND_UNRESOLVED",
+    "acceptance_unchanged": true,
+    "joined_route": {
+      "client": "FUN_120c80a4 numeric mode0 may emit descriptor kind2 through FUN_120c7358; cursor art is not action semantics.",
+      "host_server": "Existing product-iteration-941 native synthetic fixture executes Client->host command3 kind2->Server FUN_140294a0 selector2; no live input and execution stops at actor-interaction boundary.",
+      "server_action": "Existing product-iteration-813 static evidence has conditional type2 action queue and resource cue-frame vtable+0x30 FUN_1401bbcc path; no live action/cue join.",
+      "damage_life": "Existing 812/820/895 evidence gives conditional calculator/event/LIFE subtraction; calculator helper/RNG/equipment/status inputs and safe upper bound remain unresolved."
+    },
+    "same_session_observation": {
+      "source": "Iter1373 read-only slot1 snapshots",
+      "source_id1_key1_life": 80,
+      "target2": "Zemfira ID2/key2 LIFE44, cursor12/talk at (672,405); no input.",
+      "target3": "ID3/key3 LIFE99 existed but (760,410) was a point miss.",
+      "attackable_target_proven": false
+    },
+    "consumer_smoke": "Actual replay/zemfira_terminal.py rejected attack as unknown command and preserved state.",
+    "classification": {
+      "product_regression": false,
+      "product_capability_gap": "C083 attack input and native-backed LIFE application are not implemented.",
+      "checker_or_query_failures": [],
+      "tool_failure": "find viewer-surface request failed before judging: 28 provider HTTP 402 errors; direct reads/grep/CLI smoke used instead."
+    },
+    "no_changes": {
+      "production": true,
+      "tests": true,
+      "docs": true,
+      "acceptance": true
+    },
+    "review_due_by": 1376,
+    "review_must_assess": [
+      "evidence completeness",
+      "verification proportionality",
+      "fragmentation/no-product starts",
+      "gameplay value of next direction"
+    ],
+    "sources": [
+      "evidence/product-iteration-1373.json",
+      "evidence/product-iteration-1374.json",
+      "evidence/product-iteration-813.json",
+      "evidence/product-iteration-812.json",
+      "evidence/product-iteration-820.json",
+      "evidence/product-iteration-895.json",
+      "evidence/product-iteration-941.json"
+    ]
   }
 }

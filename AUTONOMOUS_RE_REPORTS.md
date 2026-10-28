@@ -42,3 +42,33 @@ Verification: both harnesses exit 0; screenshot gates passed; disposable trees/p
 
 Proposed: next start should recover the live owner+0x6f0/mode or key-binding route to cursor 2/16 at a hover-joined target before any further attack click; do not repeat fixed ID3 coordinates without fresh same-session hit confirmation.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1374, "iteration_id": "Iteration1374", "cycle_id": "RE-C083", "started_utc": "2026-10-28T22:56:21.380995+00:00"} -->
+
+<!-- re-report {"iteration": 1374, "iteration_id": "Iteration1374", "cycle_id": "RE-C083", "outcome": "partial", "body_sha256": "f4ab6918698e510887a4133554ba3e72cbca69f80bf9377f5a6e554ccf3ad841"} -->
+Iteration1374 PARTIAL (RE-C083 r1/G3/N4, start2/10, interval2/4).
+
+Intended: recover the native Client cursor-selection and ordinary target-input route without reopening C082’s parked mode7/8 work.
+
+Actual: read-only Ghidra queries on Client.dll recover `FUN_120292c4`’s gated write to cursor-manager `+0x108`, and `FUN_120c80a4`’s selected-target branches. In numeric owner mode0, its target/owner predicates select cursor IDs12,20,or16; ID16’s static asset is `attack.ani`. The mode0 input branch emits descriptor kind2 on input-interface slots `+0x5c`/`+0x44`. This is cursor/UI and request construction only: no attackability, damage path, or LIFE consequence follows from the cursor label. It does not connect this descriptor to `FUN_1401bbcc`/`FUN_14055c58`; the calculator and receiver remain separate static evidence. No live hover or target action was performed.
+
+New executable behavior: none. C083 acceptance unchanged and open. No product/test/doc changes; no game process or input. Both disposable Ghidra queries passed their positive controls, preserved project hashes and cleaned up. Evidence: `evidence/product-iteration-1374.json`; central entry `C083_ITER1374_NATIVE_CURSOR_SELECTION`.
+
+Next: one joined configured actor/action-to-calculated-LIFE feasibility stage; bind live source/target, prove the ordinary route reaches the native calculator/receiver, resolve enough consumed inputs to guarantee a nonlethal result before any click. Avoid more cursor-coordinate variants. Review remains due by1376. Measured usage/time unavailable.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1375, "iteration_id": "Iteration1375", "cycle_id": "RE-C083", "started_utc": "2026-10-28T23:08:56.531268+00:00"} -->
+
+<!-- re-report {"iteration": 1375, "iteration_id": "Iteration1375", "cycle_id": "RE-C083", "outcome": "partial", "body_sha256": "b5ce2bb1bdbdf5d47c37bbf6e61061904f9fe7c4d793852f82a3f3de7fb8a5c2"} -->
+# Iteration1375 — joined C083 input/action/LIFE feasibility
+
+Outcome: PARTIAL. Start3/10 in RE-C083 r1/G3/N4; interval3/4, scheduled review by1376.
+
+Joined the existing Client mode0 selected-target request to the earlier synthetic Client→host command3→Server selector2 proof, the conditional Server type2 action/animation-cue path, the calculated `FUN_14055c58` event, and the `FUN_1401ccac` LIFE sink. This remains a static/synthetic chain: the route proof stops at the actor-interaction boundary; no live input, accepted action, cue, event, or LIFE delta was observed. Server selector2’s positive-LIFE/type2 gates do not establish hostility. The calculator’s normal output clamps magnitude to at least1, not to a target-specific safe maximum; actual helper, RNG, equipment/status, and mode inputs remain unresolved.
+
+Reused same-session Iter1373 observations: Client ID1/Server key1 LIFE80; hover at (672,405) joined Zemfira ID2/key2 LIFE44 with cursor12 (`talk.ani`); ID3/key3 LIFE99 existed, but (760,410) was a point miss. No target is proved attackable, and no click was sent. Running the actual `replay/zemfira_terminal.py` consumer with `attack` printed `Refused: unknown command; state unchanged.` This confirms the planned product capability gap, not a regression. No product/test/docs changed and no C083 gate was satisfied.
+
+The `find` exploration failed before judging because all 28 provider requests returned 402; direct source reads, grep, and the consumer smoke supplied the evidence. No Ghidra/query failure occurred this iteration; Iter1374’s positive-controlled queries are reused.
+
+Next: obtain one supported configured target/input route and a bounded nonlethal result from its actual consumed inputs before any action; do not repeat cursor-coordinate probes. At the scheduled review by1376, re-strategist must assess evidence completeness, verification proportionality, repeated fragmentation/no-product starts, and the gameplay value of the next direction, without adding requirements or weakening C083 acceptance.
+<!-- /re-report -->

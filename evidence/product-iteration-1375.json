@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "cycle_id": "RE-C083",
+  "cycle_revision": 1,
+  "global_milestone": "G3",
+  "iteration": 1375,
+  "outcome": "partial",
+  "substantive_start_counted": true,
+  "c083_acceptance": {
+    "unchanged": true,
+    "requirements": [
+      "one native-backed nonlethal LIFE consequence in the existing RL_5 viewer",
+      "same-session settled walk plus current-camera Zemfira entry/close after the attack",
+      "invalid/stale refusal and single-application fault coverage"
+    ],
+    "satisfied_this_iteration": []
+  },
+  "classification": {
+    "reproduced_product_regressions": [],
+    "planned_product_capability_gap": "The existing RL_5 CLI consumer has no attack command or native-backed LIFE application; its actual attack input probe refused as unknown and preserved state. This is the planned C083 capability gap, not a reproduced regression.",
+    "remaining_evidence_gaps": [
+      "No same-session configured actor pair is proved attackable or admitted for the ordinary action. Iter1373 only joined target2 Zemfira/key2 (LIFE44) to cursor12/talk; target3/key3 (LIFE99) existed but the sampled point was a miss.",
+      "The static/synthetic Client-to-host-to-Server selector2 request is not joined to a live owner mode, accepted actor-interaction/action queue, animation cue, or FUN_1401bbcc event.",
+      "FUN_14055c58's actual source/target/mode, random bounds/state, helper outputs, equipment/status contributions and resulting magnitude are not bound for a configured target; there is no target-specific nonlethal upper bound.",
+      "No event/LIFE before-after observation, existing-viewer attack integration, same-session post-attack walk/dialogue/close, or required refusal/fault acceptance."
+    ],
+    "checker_or_query_failures_this_iteration": [],
+    "tool_failures": [
+      "The descriptive find request for the RL_5 viewer failed before judging: all 28 provider judgment requests returned HTTP 402. Direct source reads/grep and the real consumer smoke replaced it; the failure is not evidence of absence."
+    ]
+  },
+  "joined_static_route": {
+    "client_request": {
+      "source": "Client.dll FUN_120c80a4, existing Iter1374 Ghidra output",
+      "finding": "Numeric owner mode0 target predicates may set cursor IDs12/20/16; with input interface slot+0x5c or+0x44 active, the path emits descriptor kind2 using hovered target+4 and the +0x44 value through FUN_120c7358.",
+      "limit": "Mode and target bits remain numeric/unclassified; cursor16's attack.ani asset is presentation, not proof of attackability or damage."
+    },
+    "host_server_request": {
+      "source": "evidence/product-iteration-941.json",
+      "route": "Client120C80A4->120C7358->host40FEE4/API38/120C7324->command3 kind2->Server4167FB->FUN_140294A0 selector2.",
+      "verification_scope": "Native producer/serializer/dispatcher/selector2 executed in synthetic input/owner/world fixtures; target is signed16 from descriptor+4 and source is selected separately by host entry index through Server1CF4.",
+      "limit": "No live click, session source/target entry, socket/framing, action builder, or actor virtual interaction was executed."
+    },
+    "server_action_and_hit_cue": {
+      "source": "evidence/product-iteration-813.json and evidence/product-iteration-941.json",
+      "finding": "Selector2's target checks include target+0x150==0 and type2 LIFE>0, which do not establish hostility. Conditional interaction/service branches can queue source-target actions; the static type2 queue/animation path reaches the vtable+0x30 FUN_1401bbcc hit callback only at a resource cue-frame equality.",
+      "limit": "No live branch or action-to-cue transition was observed; no numeric modes are assigned attack semantics."
+    },
+    "damage_and_life": {
+      "source": "evidence/product-iteration-812.json, evidence/product-iteration-820.json, evidence/product-iteration-895.json",
+      "finding": "FUN_1401bbcc seeds the producer from source actor+0x04, target actor+0x2660 and mode+0xf54; FUN_14055c58 returns five dwords. One conditional normal output branch sets flags 0x401 and a magnitude clamped to at least1; FUN_1401ccac subtracts event dword3 from current LIFE+0x14fc when dword2 bit0x400 is set.",
+      "limit": "This is conditional static behavior, not a universal formula. RNG, helper outputs, equipment/status and actual per-instance inputs remain unresolved; the minimum clamp is not a safe upper bound."
+    }
+  },
+  "reused_same_session_observation": {
+    "source": "runs/iteration1373-c083-attack/route-observation.json and runs/iteration1373-c083-attack-target3/route-observation.json",
+    "source_actor": "Client ID1 / Server key1, LIFE80",
+    "target2": "At (672,405), owner+0x418 pointer-equaled Client ID2 Zemfira and Server key2; LIFE44, cursor raw12 (talk); no input sent.",
+    "target3": "Client ID3 / Server key3 existed with LIFE99; at (760,410) owner+0x418 was null; point-specific miss only.",
+    "scope": "Reused prior read-only native evidence; no fresh game/runtime or pointer input in Iter1375. No hostility/attackability inference."
+  },
+  "consumer_smoke": {
+    "command": "python replay/zemfira_terminal.py with input attack then quit",
+    "observed": "Refused: unknown command; state unchanged. Session closed without implicit save.",
+    "scope": "Actual current RL_5 terminal consumer; no game process, native save, or product mutation."
+  },
+  "verification": {
+    "evidence_sources": [
+      "evidence/product-iteration-1373.json",
+      "evidence/product-iteration-1374.json",
+      "evidence/product-iteration-813.json",
+      "evidence/product-iteration-812.json",
+      "evidence/product-iteration-820.json",
+      "evidence/product-iteration-895.json",
+      "evidence/product-iteration-941.json",
+      "evidence/client-dialogue-cs-20261004.json"
+    ],
+    "new_ghidra_query": false,
+    "new_native_runtime_or_input": false,
+    "consumer_run": "Completed the actual CLI attack refusal smoke; state unchanged.",
+    "product_files_changed": [],
+    "permanent_tests_changed": [],
+    "docs_changed": []
+  },
+  "c083_acceptance_changed": false,
+  "new_requirement_or_test_floor": false,
+  "review_boundary": {
+    "cycle": "RE-C083",
+    "revision": 1,
+    "interval_N": 4,
+    "starts_since_review": 3,
+    "review_due_by_iteration": 1376,
+    "review_assessment": [
+      "evidence completeness against original C083 acceptance",
+      "verification proportionality",
+      "repeated fragmentation and no-product starts",
+      "gameplay value of the next direction"
+    ]
+  },
+  "iteration_report": "runs/iteration1375-c083-action-life-contract/iteration-report.md",
+  "state_integrity": {
+    "recorded_at_iteration": 1375,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135
+  },
+  "next": "One grouped C083 feasibility stage: identify a legitimate configured target and live ordinary input/action branch, then resolve the actual consumed damage inputs enough to guarantee nonlethal LIFE before any click. No more cursor-coordinate variants. If that supported route is unavailable, take the exact blocker and proportionality/gameplay assessment to the scheduled review by1376; do not add requirements or alter acceptance."
+}
