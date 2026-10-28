@@ -958,6 +958,35 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
             self.assertIn('Checkpoint load refused: not loaded', output.getvalue())
             self.assertIn('Loaded calculated Kotar session from',
                           output.getvalue())
+    def test_clock_hold_resume_preserves_state_without_charging_held(self):
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-clock-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            child = _run_terminal(
+                'clock\nclock hold\nclock hold\nclock\n'
+                'clock resume\nclock resume\nclock\nquit\n',
+                '--checkpoint-path', checkpoint)
+            self.assertEqual(child.returncode, 0,
+                             child.stdout + child.stderr)
+            self.assertEqual(child.stderr, '')
+            held_lines = [line[line.index('Clock:'):]
+                          for line in child.stdout.splitlines()
+                          if 'Clock:' in line]
+            self.assertEqual(len(held_lines), 5)
+            self.assertIn('running', held_lines[0])
+            self.assertIn('held', held_lines[1])
+            # Held boundaries are separated and stable across the duplicate.
+            self.assertEqual(held_lines[1], held_lines[2])
+            self.assertIn('Refused: the calculated clock is already held; '
+                          'state unchanged.', child.stdout)
+            self.assertIn('running', held_lines[3])
+            self.assertIn('Refused: the calculated clock is already running; '
+                          'state unchanged.', child.stdout)
+            # Resume does not charge held elapsed: the running boundary
+            # matches the held one, and quit never autosaves.
+            self.assertEqual(held_lines[3], held_lines[4])
+            self.assertFalse(os.path.exists(checkpoint))
     def test_in_process_load_refusals_preserve_live_session(self):
         runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
         with tempfile.TemporaryDirectory(

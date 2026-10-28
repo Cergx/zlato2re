@@ -211,9 +211,48 @@ class KotarTerminalSession:
                  'lines': presented_lines},
                 delivery.page(calculated['keys'][0], calculated['keys'][1:])[0])
 
+    def _clock_status(self, stream):
+        clock = self.clock
+        print('Clock: %04u-%02u-%02u %02u:%02u:%02u.%03u (weekday %u) %s.'
+              % (clock.year, clock.month, clock.day, clock.hour,
+                 clock.minute, clock.second, clock.millisecond,
+                 clock.weekday,
+                 'running' if clock.active else 'held'), file=stream)
+
+    def _clock_hold(self, stream):
+        if not self.clock.active:
+            print('Refused: the calculated clock is already held; '
+                  'state unchanged.', file=stream)
+            return False
+        try:
+            held = self.clock.hold_at(_tick_ms())
+        except (OSError, ValueError) as error:
+            print('Refused: clock hold failed (%s); state unchanged.'
+                  % error, file=stream)
+            return False
+        self.clock = held
+        self._clock_status(stream)
+        return True
+
+    def _clock_resume(self, stream):
+        if self.clock.active:
+            print('Refused: the calculated clock is already running; '
+                  'state unchanged.', file=stream)
+            return False
+        try:
+            resumed = self.clock.start(_tick_ms())
+        except (OSError, ValueError) as error:
+            print('Refused: clock resume failed (%s); state unchanged.'
+                  % error, file=stream)
+            return False
+        self.clock = resumed
+        self._clock_status(stream)
+        return True
+
     def _print_help(self, stream):
         print('Commands: a selectable row number, inspect [owned-reference], '
-              'journal, save, load, help, quit.', file=stream)
+              'journal, save, load, clock, clock hold, clock resume, help, '
+              'quit.', file=stream)
         print('After the initial close, repeat starts the one supported retained repeat.',
               file=stream)
         print('Use save explicitly after a supported close; quit/EOF never autosave.',
@@ -537,6 +576,12 @@ class KotarTerminalSession:
                         'state unchanged.', file=stdout)
             elif command.casefold() == 'journal':
                 self._print_journal(stdout)
+            elif command.casefold() == 'clock':
+                self._clock_status(stdout)
+            elif command.casefold() == 'clock hold':
+                self._clock_hold(stdout)
+            elif command.casefold() == 'clock resume':
+                self._clock_resume(stdout)
             elif command.casefold() == 'save':
                 self._save_checkpoint(stdout)
             elif command.split(maxsplit=1)[0].casefold() == 'load':
