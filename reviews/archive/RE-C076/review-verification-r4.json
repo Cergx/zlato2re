@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C076",
+  "reviewed_revision": 4,
+  "method": "Offline retained-record parsing, source inspection and SHA-256 comparisons only; no consumer/test/build/finalizer rerun",
+  "recorded_checks": 128,
+  "recorded_checks_all_true": true,
+  "finalizer_verdicts": 86,
+  "finalizer_verdicts_all_true": true,
+  "children": 11,
+  "distinct_child_pids": 11,
+  "retained_child_stream_hashes_verified": 22,
+  "supervised_stream_hashes_verified": 4,
+  "supervisor_pid": 12384,
+  "runner_pid": 6912,
+  "runner_exit": 0,
+  "finalizer_pid": 8220,
+  "finalizer_exit": 0,
+  "pre_post_current_pins_equal": true,
+  "pins_per_map": 18,
+  "restored_copy_hashes_verified": 13,
+  "full_snapshot_identity_file_refusal_equalities": {
+    "loop-edge": 1,
+    "loop-guarded": 1,
+    "loop-invalid": 5,
+    "refusals": 2
+  },
+  "canonical_started_iterations": [
+    1310,
+    1311,
+    1312,
+    1313,
+    1314,
+    1315,
+    1316,
+    1317,
+    1318
+  ],
+  "canonical_completed_reports": [
+    1310,
+    1311,
+    1312,
+    1313,
+    1314,
+    1315,
+    1316,
+    1317,
+    1318
+  ],
+  "remaining_gates": [
+    "Both absence children have exactly one load, BEFORE roster is singleton and AFTER empty. Neither tests load while already absent or immediate repeated-absent load.",
+    "Positive loads and reader have complete passive snapshots available but runner still compares selected fields only; no complete represented/schema/profile/resources/fresh-boundary joins.",
+    "pre_reader_bytes is local memory only, never persisted before reader overwrite. Reader really consumes continued loop-one save; historical pre-reader hash cannot recover bytes.",
+    "pin_set excludes executing acceptance/finalizer/supervisor/wrap_observe. Single observer hash is not pre/post execution bracket."
+  ],
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "product_regression_established": false,
+  "invalid_lifecycle_observation": "Five real configured-path refusals preserve full snapshots/identities and staged bytes; exact good bytes restored between faults, successful same-loop load after all five. resources={} reaches checkpoint resources disagree with the current ones; accepted as a wrong-resource refusal, not a nonempty digest-mismatch test.",
+  "prior_occupancy_gap_correction": "ground_routes.py load_native_occupancy reads the already-pinned slot1-rl5-terrain-detours.json and terrain-routing.json. No separate raw occupancy file is consumed on this route. Prior r3 demand for extra occupancy input pins is not sustained; do not add an unrelated raw-file audit.",
+  "artifact_hashes": {
+    "runs/iteration1318-c076-final-proof/acceptance.json": "77c1d5a54f722bfa7a4900807c721156527dc7663879d32ba271cf5dadec729f",
+    "runs/iteration1318-c076-final-proof/supervisor.json": "ae41baa7e220324cc3192dd5380525d173745034bf5a5b7d9c5c5cd79d2d4c3e",
+    "runs/iteration1318-c076-final-proof/finalizer.json": "d3ea12bee1e071aac7d449217275c678d0a2e5f17aabe7d1a6aba616ade4f976",
+    "runs/iteration1318-c076-final-proof/acceptance.py": "c2d986527bcc9d58c57d8c196a7704c22288a01efde34b5768d99dc06efc8e33",
+    "runs/iteration1318-c076-final-proof/wrap_observe.py": "8bc4ddbef5ccff9cd989dcabb5c7aafd212d1feb1e9ff3afc613aed18be07af7",
+    "runs/iteration1318-c076-final-proof/finalizer.py": "92a70d384875876816e38a8a6a5b4e4de129addb3ead51def6c9e27c06d38917",
+    "runs/iteration1318-c076-final-proof/supervise.py": "76160022fc100f6b4ee986124f4f77e2f5b4a9de20c8dc295f16803f0c900fab"
+  }
+}

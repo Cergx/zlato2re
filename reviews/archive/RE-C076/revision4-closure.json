@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C076",
+  "superseded_revision": 4,
+  "successor_revision": 5,
+  "status": "superseded-revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1309,
+  "review_baseline": 1317,
+  "iteration_range": [
+    1310,
+    1318
+  ],
+  "counted_iterations": 9,
+  "interval_iterations": [
+    1318
+  ],
+  "interval_starts": 1,
+  "interval_budget": 2,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1310,
+    1311,
+    1312,
+    1313,
+    1314,
+    1315,
+    1316,
+    1317,
+    1318
+  ],
+  "completed_iterations": [
+    1310,
+    1311,
+    1312,
+    1313,
+    1314,
+    1315,
+    1316,
+    1317,
+    1318
+  ],
+  "partial_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1310,
+      "iteration_id": "Iteration1310",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:01:48.842889+00:00"
+    },
+    {
+      "iteration": 1311,
+      "iteration_id": "Iteration1311",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:20:45.879768+00:00"
+    },
+    {
+      "iteration": 1312,
+      "iteration_id": "Iteration1312",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:24:13.050437+00:00"
+    },
+    {
+      "iteration": 1313,
+      "iteration_id": "Iteration1313",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:28:17.958625+00:00"
+    },
+    {
+      "iteration": 1314,
+      "iteration_id": "Iteration1314",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:44:16.719357+00:00"
+    },
+    {
+      "iteration": 1315,
+      "iteration_id": "Iteration1315",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:48:01.896115+00:00"
+    },
+    {
+      "iteration": 1316,
+      "iteration_id": "Iteration1316",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:59:30.134778+00:00"
+    },
+    {
+      "iteration": 1317,
+      "iteration_id": "Iteration1317",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T01:12:10.989915+00:00"
+    },
+    {
+      "iteration": 1318,
+      "iteration_id": "Iteration1318",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T01:32:13.946761+00:00"
+    }
+  ],
+  "recorded_outcomes": {
+    "1310": "completed",
+    "1311": "completed",
+    "1312": "completed",
+    "1313": "completed",
+    "1314": "completed",
+    "1315": "completed",
+    "1316": "completed",
+    "1317": "completed",
+    "1318": "completed"
+  },
+  "unused_cycle_starts": 1,
+  "unused_interval_starts": 1,
+  "next_review_baseline": 1318,
+  "next_review_budget": 1,
+  "next_interval_first_iteration": 1319,
+  "next_review_by_iteration": 1319,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C076/task-plan-r4.md",
+      "sha256": "13e245edbd5aaa076663b1c1e99ad4b1e23aa863482a0558ea66fafa7ca5d155"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C076/iteration-reports-through-r4.md",
+      "sha256": "6d7cea86afc4aac8383018fc6a53a42e61c10d27a75e84983b9f57f1f6198da2"
+    }
+  ],
+  "review_path": "reviews/review-RE-C076-r4.md",
+  "review_sha256": "6ebb254ebe5a26c832116bbab8e79fb96a5eafcc95115ea02c6cd78c1d546712",
+  "verification_path": "reviews/archive/RE-C076/review-verification-r4.json",
+  "verification_sha256": "3cca8ab2034daad4e198d98d02159dbdc9fde284c41d7478da3140af5365484e",
+  "report_reset": false,
+  "active_reports_changed_only_metadata": true,
+  "canonical_start_report_tail_byte_identical": true,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "remaining_acceptance": [
+    "Both absence children have exactly one load, BEFORE roster is singleton and AFTER empty. Neither tests load while already absent or immediate repeated-absent load.",
+    "Positive loads and reader have complete passive snapshots available but runner still compares selected fields only; no complete represented/schema/profile/resources/fresh-boundary joins.",
+    "pre_reader_bytes is local memory only, never persisted before reader overwrite. Reader really consumes continued loop-one save; historical pre-reader hash cannot recover bytes.",
+    "pin_set excludes executing acceptance/finalizer/supervisor/wrap_observe. Single observer hash is not pre/post execution bracket."
+  ],
+  "qualification": "Nine canonical COMPLETED milestones preserved;1318 overall closure assertion qualified prospectively. New full refusal/copy/real-file/continued-reader/supervised-exit proof stands. Prior r3 extra raw occupancy pin demand corrected: consumed occupancy JSON already pinned. Original outcome remains open for last start1319; mandatory honest close at10, no rename/extension."
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C076",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "superseded_revision": 4,
+  "successor_revision": 5,
+  "preserved_iterations": [
+    1310,
+    1311,
+    1312,
+    1313,
+    1314,
+    1315,
+    1316,
+    1317,
+    1318
+  ],
+  "original_plan_sha256": "13e245edbd5aaa076663b1c1e99ad4b1e23aa863482a0558ea66fafa7ca5d155",
+  "original_reports_sha256": "6d7cea86afc4aac8383018fc6a53a42e61c10d27a75e84983b9f57f1f6198da2",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C076/task-plan-r4.md",
+      "sha256": "13e245edbd5aaa076663b1c1e99ad4b1e23aa863482a0558ea66fafa7ca5d155"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C076/iteration-reports-through-r4.md",
+      "sha256": "6d7cea86afc4aac8383018fc6a53a42e61c10d27a75e84983b9f57f1f6198da2"
+    }
+  ],
+  "next_review_baseline": 1318,
+  "next_review_budget": 1,
+  "reporter_required": false,
+  "report_reset": false
+}

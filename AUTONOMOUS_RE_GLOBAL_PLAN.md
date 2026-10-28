@@ -545,37 +545,41 @@ save/world/GUI parity or prior-verdict upgrade. Optimization UNMEASURED.
 Review:reviews/review-RE-C075-r3.md;verbatim final plan/ALL seven starts/reports/
 closure/offline checks:reviews/archive/RE-C075/. Earlier revisions stay immutable.
 
-**RE-C076 r3 reviewed; SAME outcome remains OPEN**,acceptance_met:false.
-ALL eight canonical COMPLETED starts/reports1310–1317 retained,none unfinished;
-cycle8/10,r1=4/4,r2=3/3,r3=1/3.1314 product repairs stand;1317 joins actual
-ordinary one-member walk/repeated load,BOTH absence policies,member-over-absence,
-true resume and useful API-only unsettled-load regression. Offline81/81 checks,
-99/99 finalizer verdicts,26 child stream hashes/exits,18 pre/post/current pins
-equal. Supervisor7996 binds runner12532 exit0,not finalizer23480 exit.
-Original acceptance still unmet:printed inspection omits snapshot fields/live
-identities;active/malformed child has no observations;copied={} makes restored
-byte checks vacuous;alternate loader bypasses configured file and lacks missing/
-wrong-resource cases;reader joins selected fields and separate seed,not continued
-save;already-absent/repeated-absent ordinary loads absent;observer/occupancy/
-checkpoint-lifecycle pins incomplete. Current13 copied files equal originals,
-not an execution-scoped restoration proof. Parent terminal29/full612 recorded,
-not reviewer rerun. Qualify1317 completeness prospectively;preserve all reports/
-evidence and earlier qualifications. No product regression established.
+**RE-C076 r4 reviewed; SAME outcome remains OPEN**,acceptance_met:false.
+ALL nine canonical COMPLETED starts/reports1310–1318 retained,none unfinished;
+cycle9/10,r1=4/4,r2=3/3,r3=1/3,r4=1/2.1314 product repairs stand.1318 adds
+passive full snapshot/strong live identity/file observations for both recovery
+gates,five configured-file invalid refusals and active/malformed refusals;
+all nine observed refusal boundaries preserve complete recorded state/identities.
+Real loader remains connected,13 populated copied inputs restore byte-identically,
+true resume consumes the continued party-repeat save. Offline128/128 checks,
+86/86 finalizer verdicts,22 child streams/11 distinct PIDs,18 pre/post/current
+pins verified. Supervisor12384 binds runner6912 AND finalizer8220 exits0.
+Parent terminal29/full612 recorded,not reviewer rerun. No product defect found.
 
-**Selected RE-C076r4/G5,N2**,ORIGINAL baseline1309/review1317,8/10 consumed,
-0/2 new interval;first1318,reviewby1319 or original achieved outcome. Final TWO
-ceiling starts:passive full snapshots/strong live identities/file observations,
-real configured-path invalid candidates/exact restore/same-loop retry,complete
-continued-save/fresh-reader joins and finite executing observer/input/exit pins.
-Keep real run()/stdin and loader,not helper/alternate decode substitutes.
-One gate→command→observation map and one joined finite execution;no framework,
-quota,native prerequisite or product rewrite without observed defect. At10
-starts close honestly/reselect,no extension/renaming to recharge this outcome.
-Review:reviews/review-RE-C076-r3.md;verbatim r3 plan/ALL eight reports/offline
+Original acceptance STILL unmet:both absence arms load only once over singleton,
+not while already absent/repeated-absent;positive joins remain selected-field;
+pre-reader bytes only in memory/hash,not persisted before reader overwrite;
+executing runner/finalizer/supervisor/observer absent from pin brackets.
+Correct r3 occupancy concern:ground_routes reads already-pinned terrain-routing/
+terrain-detours JSON cells,not extra raw occupancy files. No raw-input audit.
+Qualify1318 overall completeness prospectively,preserve all milestone reports/
+evidence and earlier qualifications;new refusal/continued-reader proof stands.
+
+**Selected RE-C076r5/G5,N1**,ORIGINAL baseline1309/review1318,9/10 consumed,
+0/1 interval;first/review-by1319. LAST ceiling start:ordinary already-absent and
+immediate repeat loads for both retained policies;complete represented/fresh
+writer-file-live/reader joins using passive snapshots;persist continued bytes
+BEFORE reader overwrite;add four executing observer files to finite pin maps.
+Keep reached restore/real-source recovery,real-file invalid lifecycle,same-loop
+retry,source/movement continuation and now-supervised runner AND finalizer exits.
+ONE finite same-revision execution,not one start/arm or a general framework.
+At1319/hard10 CLOSE HONESTLY and reselect,no extension/renaming to recharge task.
+Review:reviews/review-RE-C076-r4.md;verbatim r4 plan/ALL nine reports/offline
 checks/revision-only disposition:reviews/archive/RE-C076/.No reporter.
-Ready REVISION receipt LAST:reviews/transitions/RE-C076-r3-to-r4.json.
-Default verifies actual @slow bridge/verify-revision,aligns factual1317/ONE NEXT,
-applies revise before1318;NO activate/REPORTS reset/RESULTS_RU block.
+Ready REVISION receipt LAST:reviews/transitions/RE-C076-r4-to-r5.json.
+Default verifies actual @slow bridge/verify-revision,aligns factual1318/ONE NEXT,
+applies revise BEFORE1319;NO activate/REPORTS reset/RESULTS_RU block.
 Calculated CAPTURED/ADMITTED/PORT_ONLY only;no native identity/AI/Load Game/world
 or parked-verdict upgrade. Optimization UNMEASURED;project incomplete.
 No user-only prerequisite/new approval;UA IDs retained. LOOP/role/driver/STOP/

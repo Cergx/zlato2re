@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C076-r4-to-r5",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C076",
+  "next_cycle": "RE-C076",
+  "decision": "revise_approach",
+  "review_budget": 1,
+  "review_baseline": 1318,
+  "preserved_iterations": [
+    1310,
+    1311,
+    1312,
+    1313,
+    1314,
+    1315,
+    1316,
+    1317,
+    1318
+  ],
+  "review_path": "reviews/review-RE-C076-r4.md",
+  "review_sha256": "6ebb254ebe5a26c832116bbab8e79fb96a5eafcc95115ea02c6cd78c1d546712",
+  "disposition_path": "reviews/archive/RE-C076/revision4-closure.json",
+  "disposition_sha256": "1f1e07429ceb2de30d3e2f685a3885184894e19d7cc7f6d78e86407ff248a2f4",
+  "next_plan_sha256": "6b7141f368b4064ec7b6b6ff20b2feff4de56573fd08d5eb00b4bcf1c6761cb4",
+  "global_plan_sha256": "0c5322230f091d4d5b43229d2204dd58dc5c20354b0d806a6ceafb0b6901f7f0",
+  "user_actions_sha256": "6ef54bb1726fc7b7d55f6ea5fb81b4cd2bbdb5bf3f9e7e868474b0f447a9e9e9",
+  "reports_sha256": "f1af32437bb9f02b7e20d477e7812346ee6fb04c722634c3e1eedc81529e2244",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C076/task-plan-r4.md",
+      "sha256": "13e245edbd5aaa076663b1c1e99ad4b1e23aa863482a0558ea66fafa7ca5d155"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C076/iteration-reports-through-r4.md",
+      "sha256": "6d7cea86afc4aac8383018fc6a53a42e61c10d27a75e84983b9f57f1f6198da2"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C076/revision4-closure.json",
+      "sha256": "1f1e07429ceb2de30d3e2f685a3885184894e19d7cc7f6d78e86407ff248a2f4"
+    }
+  ],
+  "pre_revision_path": "reviews/transitions/RE-C076-r4-to-r5.pre-revision.json",
+  "pre_revision_sha256": "8db3ac1bd79dde45445ca9dc837a06191c2ea4e9472ea3225cc165de5b233bf8",
+  "review_verification_path": "reviews/archive/RE-C076/review-verification-r4.json",
+  "review_verification_sha256": "3cca8ab2034daad4e198d98d02159dbdc9fde284c41d7478da3140af5365484e",
+  "canonical_start_report_tail_byte_identical": true,
+  "active_reports_changed_only_metadata": true,
+  "active_reports_reset": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "counted_cycle_starts": 9,
+  "cycle_hard_max": 10,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "application_owner": "default",
+  "application_performed": false,
+  "required_default_alignment": "Keep factual Iteration1318, ALL nine canonical COMPLETED starts/reports1310-1318 and all earlier qualifications. Qualify1318 all-gap/completeness assertion prospectively; new complete refusal observations/real-file restore/populated copy map/continued reader/supervised exits stand. Correct prior occupancy concern: consumed JSON already pinned, no separate raw occupancy input required. ONE Current NEXT C076r5/G5/N1, original baseline1309/review1318,9/10 consumed,0/1 interval,first/review-by1319. Verify actual specialist bridge and verify-revision, then revise BEFORE begin1319. Last start consolidates already-absent/repeated-absent ordinary load for both retained policies, complete represented/fresh joins, persisted pre-reader bytes and four executing observer pin brackets. At1319/hard10 close honestly and reselect, no extension/renaming. No activate, REPORTS reset, reporter or RESULTS_RU block now."
+}

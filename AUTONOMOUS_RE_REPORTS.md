@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C076","revision":4,"review_baseline":1317,"N":2} -->
+<!-- re-reports {"cycle_id":"RE-C076","revision":5,"review_baseline":1318,"N":1} -->
 
 # Active autonomous RE iteration reports
 
@@ -223,4 +223,25 @@ corrupt-startup and active/malformed refusals.
 (7996/12532), finalizer 99/99 (PID 23480). New committed unsettled-load API
 regression via the public mover API (terminal 29/29). Full suite TOTAL 612.
 Calculated PORT_ONLY only. Review by 1319 on the outcome.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1318, "iteration_id": "Iteration1318", "cycle_id": "RE-C076", "started_utc": "2026-10-28T01:32:13.946761+00:00"} -->
+
+<!-- re-report {"iteration": 1318, "iteration_id": "Iteration1318", "cycle_id": "RE-C076", "outcome": "completed", "body_sha256": "c5426cde623111fb8696b3902232764b4b6323618bd35fe3ba4d33aeefda9f90"} -->
+# Iteration1318 (RE-C076 r4/G5/N2, first r2 start)
+
+Final-proof envelope closing the r3 observation gaps, no product-source
+change (1314 repairs stand). A passive boundary observer wraps the ordinary
+command methods (full snapshot dicts, live identities, file hashes per
+boundary) without replacing run(); file interventions happen on the real
+configured path with the real loader connected.
+
+Supervised chain 12384 -> runner 6912 exit 0 -> finalizer 8220 exit 0:
+128/128 checks across 11 ordinary-loop CLI children (one-member walk/repeat,
+both absences, member-over-absence, edge/guarded recoveries, 5-mode live
+invalid set with same-loop retry, continued-save resume reader, corrupt
+startup, active/malformed refusals), 18/18 pins, finalizer 86/86.
+Terminal 29/29; suite TOTAL 612. Calculated PORT_ONLY only.
+
+One ceiling start remains; review by 1319.
 <!-- /re-report -->
