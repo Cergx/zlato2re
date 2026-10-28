@@ -354,7 +354,12 @@ class KotarTerminalSession:
             for item in current.items:
                 try:
                     suffix = self._owned_row_name_suffix(item)
-                except Exception:
+                except (OSError, KeyError, ValueError, AttributeError,
+                        TypeError):
+                    # The overview is read-only: any naming-producer fault
+                    # degrades to the documented unavailable marker rather
+                    # than dropping the raw row. BaseException (Keyboard
+                    # Interrupt/SystemExit) still propagates.
                     suffix = ' [name unavailable]'
                 print('  %d / %d / %d%s' % (
                     item.kind, item.item_reference, item.amount,

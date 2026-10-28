@@ -1206,7 +1206,7 @@ retained repeat, and a fresh checkpoint reader renders them from its
 restored rows. Inspection does not
 advance the clock or mutate owner, script, quest, Journal, phase, admission, or
 delivery state. The name join remains STRONG_INFERENCE with native lookup
-parity. It uses the same close/drain transition; `repeat` is available once after
+unproven. It uses the same close/drain transition; `repeat` is available once after
 initial close. `save` is explicit and only writes at a supported settled
 boundary; EOF and quit never autosave. It does not import Tk or launch the
 native game.

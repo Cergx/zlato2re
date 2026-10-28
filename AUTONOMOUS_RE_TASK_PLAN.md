@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C079","revision":3,"status":"active","type":"Resource-named current-owner overview in the existing foreground-free Kotar terminal","global_milestone":"G3","baseline_iteration":1339,"review_baseline":1343,"N":3,"latest_review":"reviews/review-RE-C079-r2.md"} -->
+<!-- re-plan {"cycle_id":"RE-C079","revision":4,"status":"active","type":"Resource-named current-owner overview in the existing foreground-free Kotar terminal","global_milestone":"G3","baseline_iteration":1339,"review_baseline":1345,"N":3,"latest_review":"reviews/review-RE-C079-r3.md"} -->
 
 # RE-C079 — Name the live owned rows in the existing Kotar terminal
 
@@ -12,7 +12,7 @@ unsupported names remain explicitly unavailable beside the raw row; the
 owned row is never omitted and no human name is fabricated. Inspection
 stays read-only.
 
-C079r3/G3/N3, original baseline1339, review baseline1343; four COMPLETED starts/reports1340-1343 preserved, none unfinished; first1344, review-by1346.
+C079r4/G3/N3, original baseline1339, review baseline1345; six COMPLETED starts/reports1340-1345 preserved, none unfinished; first1346, review-by1348.
 N3 is one dependent-outcome review interval, not three mandatory microtasks; hard
 maximum10 unique starts, including failed/interrupted/research-only work. Review
 early only for achieved outcome or protocol material-route/safety criteria.
@@ -98,16 +98,16 @@ optional/dormant; UA-OMO-VERSION fulfilled. STOP/pause/mode/single-primary,
 ownership/accounting/protected inputs, selected native driver and specialist
 routes unchanged; only operator clears STOP. LOOP unchanged.
 
-Latest review: `reviews/review-RE-C079-r2.md` (revise_approach, r3/G3/N3,
-review baseline1343, next1344, review-by1346; starts/reports1340-1343
-COMPLETED preserved). Verbatim r2 plan and pre-revision reports under
+Latest review: `reviews/review-RE-C079-r3.md` (revise_approach, r4/G3/N3,
+review baseline1345, next1346, review-by1348; starts/reports1340-1345
+COMPLETED preserved). Verbatim r3 plan and pre-revision reports under
 `reviews/archive/RE-C079/`; revision closure and review verification there.
 In-cycle revision receipt LAST:
-`reviews/transitions/RE-C079-r2-to-r3.json`.
+`reviews/transitions/RE-C079-r3-to-r4.json`.
 
 Default verifies the revision receipt with `verify-revision`, aligns factual
-Iteration1343/ONE NEXT to C079r3/G3/N3 baseline1339/review1343, 4/10 consumed,
-0/3 interval, first1344/by1346, then revises. No REPORTS reset, no activation,
+Iteration1345/ONE NEXT to C079r4/G3/N3 baseline1339/review1345, 6/10 consumed,
+0/3 interval, first1346/by1348, then revises. No REPORTS reset, no activation,
 no closed-cycle reporter. Pending review blocks new RE until applied. Reviewer
 does not edit STATE/status/RESULTS_RU/product/evidence, apply, dispatch, run
 RE/tests/builds or commit.

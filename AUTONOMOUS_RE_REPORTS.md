@@ -1,8 +1,8 @@
-<!-- re-reports {"cycle_id":"RE-C079","revision":3,"review_baseline":1343,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C079","revision":4,"review_baseline":1345,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-C079r3/G3/N3, original baseline1339, review baseline1343; four COMPLETED starts/reports1340-1343 preserved, none unfinished; first1344/by1346.
+C079r4/G3/N3, original baseline1339, review baseline1345; six COMPLETED starts/reports1340-1345 preserved, none unfinished; first1346/by1348.
 Coherent outcome: resource-named current-owner overview through ordinary
 `inspect` in the EXISTING foreground-free Kotar terminal. Names beside raw
 rows before/after the source-backed grant and in a fresh checkpoint reader;
@@ -94,4 +94,38 @@ proof lives in stdout plus same-loop retry, not sidecar None values.
 
 Review is DUE (3/3 since baseline1341): request review next; no new RE
 until the verified decision is applied.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1344, "iteration_id": "Iteration1344", "cycle_id": "RE-C079", "started_utc": "2026-10-28T10:58:39.862816+00:00"} -->
+
+<!-- re-report {"iteration": 1344, "iteration_id": "Iteration1344", "cycle_id": "RE-C079", "outcome": "completed", "body_sha256": "214984d9259bc7a024c1e882fd2470200e3b9abfc51a984cd930cac597c05a6e"} -->
+# Iteration1344 (RE-C079 r3/G3/N3, first start)
+
+No product change. Per-boundary and saved-owner joins: money-only fresh,
+money-plus-bracelet earned, same rows after the retained repeat — each
+with names — plus a live-rows-equal-saved-document join on kind,
+reference, and amount. The README now documents the overview naming
+contract: names beside raw rows, explicit unavailable markers, reader
+joins, and no state mutation from inspection.
+
+Checkpoint file 28/28 OK (floor raised 27→28). Calculated PORT_ONLY only,
+native lookup unproven. Shared-resolver fault/retry and finalization stay
+open; review by 1346.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1345, "iteration_id": "Iteration1345", "cycle_id": "RE-C079", "started_utc": "2026-10-28T11:00:36.493676+00:00"} -->
+
+<!-- re-report {"iteration": 1345, "iteration_id": "Iteration1345", "cycle_id": "RE-C079", "outcome": "completed", "body_sha256": "fa98891a73fd0611abdc82e75e576e24cb1d56e9e0ef0c380783ef3542a2a2dc"} -->
+# Iteration1345 (RE-C079 r3/G3/N3, second start)
+
+No product change. Shared-resolver fault through the ordinary loop: with
+the shared `resolve_item_display_name` disconnected twice, the first
+ordinary `inspect` via `run()`/stdin withholds both rows with raw
+identity retained; the exact callable restores, and the second identical
+`inspect` names both rows (`Деньги`, `Браслет Алдана`) with the owner
+intact at item1019/1.
+
+Checkpoint file 29/29 OK (floor raised 28→29). Calculated PORT_ONLY only,
+native lookup unproven. Semantic finalization and review remain; review
+by 1346.
 <!-- /re-report -->
