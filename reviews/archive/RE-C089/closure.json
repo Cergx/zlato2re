@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C089",
+  "final_revision": 1,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "outcome": "All five original groups met: explicit atomic same-window Kotar load, both fitted-scale actual consumer initial/repeat/consumed-repeat continuation, visible owner/Journal refresh, precise preparation/corrupt-file refusal and exact same-action retries, stale callback and finite identities.",
+  "baseline_iteration": 1410,
+  "review_baseline": 1410,
+  "review_budget": 3,
+  "interval_counts": [
+    2
+  ],
+  "final_interval_iterations": [
+    1411,
+    1412
+  ],
+  "final_interval_consumed": 2,
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "unused_cycle_starts": 8,
+  "iteration_range": [
+    1411,
+    1412
+  ],
+  "iterations": [
+    1411,
+    1412
+  ],
+  "completed_iteration_ids": [
+    1412
+  ],
+  "partial_iteration_ids": [
+    1411
+  ],
+  "unfinished_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1411,
+      "iteration_id": "Iteration1411",
+      "cycle_id": "RE-C089",
+      "started_utc": "2026-10-29T11:01:39.015271+00:00"
+    },
+    {
+      "iteration": 1412,
+      "iteration_id": "Iteration1412",
+      "cycle_id": "RE-C089",
+      "started_utc": "2026-10-29T15:09:57.643183+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1411,
+      "iteration_id": "Iteration1411",
+      "cycle_id": "RE-C089",
+      "outcome": "partial",
+      "body_sha256": "a6239dacdcebc5eebabd9f7785f9c7bd4485e561f94d19931924c7aea5e2e76c"
+    },
+    {
+      "iteration": 1412,
+      "iteration_id": "Iteration1412",
+      "cycle_id": "RE-C089",
+      "outcome": "completed",
+      "body_sha256": "3f6d8f14cde2a66d933c3e702437aa12d2dd1ad9ea78d7c282268250c2f21c70"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C089/task-plan-r1.md",
+      "sha256": "90ba2ae9dfaf01aafd1dbd35335843fc2483d4b026c211bb13f5fc36f3f12d15"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C089/iteration-reports.md",
+      "sha256": "edd76fe796693dbe41f461fd78b196258965609ab3ddbb648fcd2eb9dda17934"
+    }
+  ],
+  "review_path": "reviews/review-RE-C089-r1.md",
+  "snapshot_reconciliation": "Finalr1 plan retains zero-start and active REPORTS preamble one-start snapshots; canonical markers give partial1411/completed1412,2/10 and interval2/3. Both bodies preserved verbatim.",
+  "qualification": "Calculated PORT_ONLY; generic player/camera/viewport/world not represented or restored; native save/world/admission parity unclaimed; all prior verdicts unchanged.",
+  "optimization": "UNMEASURED;53.461s attempt6 is a single-run observation, not matched speedup/cost baseline.",
+  "successor_cycle": "RE-C090",
+  "successor_type": "Explicit atomic same-window RL_5 checkpoint reload",
+  "successor_is_distinct": "New in-session Tk load action for existing spatial/party schema2; not C076 terminal acceptance, C042 fresh-process matrix, new codec/world save or C089 recertification."
+}

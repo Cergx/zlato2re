@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "cycle_id": "RE-C089",
+  "cycle_revision": 1,
+  "global_milestone": "G5",
+  "iteration": 1412,
+  "outcome": "completed",
+  "substantive_start_counted": true,
+  "iteration_started_utc": "2026-10-29T15:09:57.643183+00:00",
+  "iteration_scope": {
+    "method": "Complete actual intended-consumer acceptance for same-window PORT_ONLY Kotar checkpoint load in the ordinary L1_3 Tk viewer at fitted scales 1 and 2.",
+    "user_authorized_tk_foreground_and_input": true,
+    "input_gate": "Every input was restricted to verified viewer-root or Journal HWNDs in the viewer process; input_aborted=false for both runs.",
+    "actual_tk_pointer_and_keyboard_input": true,
+    "calculated_port_only_state_transitions": true,
+    "native_game_or_dxwnd_launched": false,
+    "native_input": false,
+    "native_memory_write": false,
+    "product_source_changed": true,
+    "tests_changed_or_added": false,
+    "docs_changed": false,
+    "existing_documentation": "replay/README.md already documents same-window load, atomic candidate publication, represented-field limits, refusal behavior and consumed closed_repeat; no additional documentation change was needed.",
+    "changed_product_files": [
+      "replay/input_play.py"
+    ],
+    "retained_harnesses": [
+      "runs/iteration1412-c089-same-window-load/build_harness.py",
+      "runs/iteration1412-c089-same-window-load/viewer_verify.py"
+    ]
+  },
+  "implementation": {
+    "defect_found_during_acceptance": "Attempt3's real Save control raised TypeError because save_kotar_checkpoint omitted current quests, diary, clock, delivery and presentation IDs from KotarSessionCheckpoint construction.",
+    "fix": "replay/input_play.py now supplies current_quests, current_diary, updated_clock, dialogue_delivery, presentation.cached_id and presentation.mirror_id. python -m py_compile replay/input_play.py passed; attempt6 exercised visible Save at both scales.",
+    "boundary": "No checkpoint schema expansion. Load replaces only represented owner/script/quest/diary/delivery/admission/clock fields; generic player, camera, viewport and world state are not restored. This is calculated PORT_ONLY behavior, not native save/world restore."
+  },
+  "acceptance": {
+    "status": "pass",
+    "final_attempt": 6,
+    "attempt_manifest": "runs/iteration1412-c089-same-window-load/attempt6/manifest.json",
+    "attempt_manifest_status": "pass",
+    "assertions": {
+      "ordinary_fitted_tk_routes_at_scales1_and2": true,
+      "settled_exact_choices_joined_to_full_screenshots": true,
+      "closed_initial_same_window_save_load_and_repeat": true,
+      "candidate_preparation_failure_retains_state_file_presentation_and_retries": true,
+      "corrupt_file_refusal_exact_restore_and_same_path_retry": true,
+      "closed_repeat_checkpoint_reloads_as_consumed": true,
+      "stale_callback_refused_after_load": true,
+      "journal_inventory_clock_refresh": true,
+      "movement_and_pan_after_repeat_load": true,
+      "visible_clean_quit_and_target_gated_input": true,
+      "archive_inputs_stable_before_and_after_each_scale": true
+    },
+    "routes": {
+      "scale1": {
+        "manifest": "runs/iteration1412-c089-same-window-load/attempt6/scale1-c089-same-window-load-manifest.json",
+        "scale": 1,
+        "root_hwnd": 8783706,
+        "journal_hwnds": [10029298, 12781450, 1771414],
+        "process_pid": 1328,
+        "input_events": 37,
+        "input_aborted": false,
+        "errors": [],
+        "clean_exit": true,
+        "mainloop_returned": true,
+        "root_destroyed_after_return": true,
+        "visible_save_controls": [
+          "save-closed-initial-checkpoint",
+          "save-closed-repeat-checkpoint"
+        ],
+        "checkpoints": {
+          "closed_initial_sha256": "f3d58e6a64e2203d7404515dc0cac734e948df48d4788942c434ca06104106b2",
+          "closed_initial_bytes": 2121,
+          "closed_repeat_sha256": "2a8ec53a08e9551761e086609ac62382ae9e09ce82a8dabcea0288b414f6668c",
+          "closed_repeat_bytes": 2120
+        },
+        "journal_text_after_load": "11.05.1124 Дорога в Марвию; child 483: Шурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо узнать, где находятся ворота, которые туда ведут.",
+        "journal_screenshot": "runs/iteration1412-c089-same-window-load/attempt6/scale1-c089-same-window-load/journal-after-checkpoint-load.png",
+        "inventory_item1019_count": 1,
+        "inventory_screenshot": "runs/iteration1412-c089-same-window-load/attempt6/scale1-c089-same-window-load/inventory-preview-after-checkpoint-load.png",
+        "pan_offset": [[418, 313], [434, 313]],
+        "quit_screenshot": "runs/iteration1412-c089-same-window-load/attempt6/scale1-c089-same-window-load/before-clean-quit.png"
+      },
+      "scale2": {
+        "manifest": "runs/iteration1412-c089-same-window-load/attempt6/scale2-c089-same-window-load-manifest.json",
+        "scale": 2,
+        "root_hwnd": 4654318,
+        "journal_hwnds": [9046372, 4065622, 1902486],
+        "process_pid": 1328,
+        "input_events": 26,
+        "input_aborted": false,
+        "errors": [],
+        "clean_exit": true,
+        "mainloop_returned": true,
+        "root_destroyed_after_return": true,
+        "visible_save_controls": [
+          "save-closed-initial-checkpoint",
+          "save-closed-repeat-checkpoint"
+        ],
+        "checkpoints": {
+          "closed_initial_sha256": "fd295b154ad95dd6b93568e7c70146bf21cdfe3217d58b98c88b9ea32d816d12",
+          "closed_initial_bytes": 2121,
+          "closed_repeat_sha256": "2aa193c2f35277f3b0dd865b4d05eed8fb46a4c58b67a6e2f5938b32dfc4f3f6",
+          "closed_repeat_bytes": 2120
+        },
+        "journal_text_after_load": "11.05.1124 Дорога в Марвию; child 483: Шурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо узнать, где находятся ворота, которые туда ведут.",
+        "journal_screenshot": "runs/iteration1412-c089-same-window-load/attempt6/scale2-c089-same-window-load/journal-after-checkpoint-load.png",
+        "inventory_item1019_count": 1,
+        "inventory_screenshot": "runs/iteration1412-c089-same-window-load/attempt6/scale2-c089-same-window-load/inventory-preview-after-checkpoint-load.png",
+        "pan_offset": [[209, 157], [225, 157]],
+        "quit_screenshot": "runs/iteration1412-c089-same-window-load/attempt6/scale2-c089-same-window-load/before-clean-quit.png"
+      }
+    },
+    "shared_behavior": {
+      "ordinary_choice_route": ["0x3551", "0x3AAD", "0x3583"],
+      "initial_checkpoint_repeat": "After saving closed_initial with Kotar_povtor=1, the same process consumed 0x321A to closed_repeat; loading closed_initial restored the initial phase and the retained repeat could be consumed once.",
+      "closed_repeat_checkpoint": "The same ordinary Load control reloaded closed_repeat; repeat_consumed=true and the further-repeat control stayed disabled.",
+      "owner_and_quest": "One item1019 remained; one Journal/quest root482 with child483 dated 11.05.1124 remained; no pending registration was recorded.",
+      "clock": "The active calculated clock advanced after load under monotonic rebasing.",
+      "unrepresented_fields": "Load preserved player position, camera and viewport; subsequent ordinary movement and pan remained usable.",
+      "stale_callback": "A captured pre-load callback from epoch5 was invoked after load advanced the epoch to7; supported state remained unchanged.",
+      "active_page_refusal": "At both scales the Load control was visibly disabled on an active Kotar page; direct handler invocation returned a named refusal without state change, and no checkpoint path existed for this arm.",
+      "prepublication_fault": "At both scales an injected OSError at _prepare_kotar_checkpoint_replacement preserved supported state, frame/photo/widget image and checkpoint bytes; the exact callable was restored and the same visible Load action succeeded.",
+      "corrupt_checkpoint": "At both scales a one-byte truncated JSON file was refused visibly without replacing live state; exact original bytes were restored to the same path and the same Load action succeeded in-process."
+    },
+    "target_gates": {
+      "scale1": "All 37 input events target the verified viewer root or listed Journal Toplevels in PID1328/image python3.13.exe; each recorded foreground_after equals target_hwnd.",
+      "scale2": "All 26 input events target the verified viewer root or listed Journal Toplevels in PID1328/image python3.13.exe; each recorded foreground_after equals target_hwnd.",
+      "input_abort_or_target_drift": false
+    },
+    "finite_identity_pins": {
+      "harness_sha256": "54d66353dfd3aae355d95ec03efa9d2d69cf35228f7b1b04cb0cd011b5739385",
+      "base_harness_sha256": "c6b9cfee10ef4d0be245ae434124e21617a38ca784b87d3a70b828ca975f3b6c",
+      "source_identity_unchanged_during_run": true,
+      "archive_inputs_unchanged": true,
+      "native_game_or_dxwnd_launched": false
+    }
+  },
+  "retained_attempt_history": [
+    {"attempt": 1, "result": "Journal capture failed because the main root remained foreground while the Journal Toplevel was visible."},
+    {"attempt": 2, "result": "Verified Journal activation worked; Save was below the fitted scroll pane and could not be clicked."},
+    {"attempt": 3, "result": "Real Save action exposed the missing KotarSessionCheckpoint constructor arguments; production fix followed."},
+    {"attempt": 4, "result": "Both routes completed; final checker raised on a clock-advance event without a phase field."},
+    {"attempt": 5, "result": "Both routes completed; checker incorrectly required a wheel event at scale2 although Save was already visible."},
+    {"attempt": 6, "result": "Final attempt passed all stored both-scale assertions and clean-exit checks."}
+  ],
+  "verification": {
+    "actual_consumer_smoke": "Attempt6 ran the ordinary real-Tk viewer at fitted scales1 and2 and exercised the actual pointer/keyboard routes.",
+    "syntax": "python -m py_compile replay/input_play.py passed before the final actual-consumer run.",
+    "full_suite": "Not run in Iteration1412; the actual intended-consumer acceptance above is the verification for the changed Tk path.",
+    "permanent_test_change": "No new source-text or wiring test was added. Existing C089 behavior tests from Iteration1411 remain; the visible Save/Load callback was directly exercised in the actual consumer at both scales."
+  },
+  "native_scope": {
+    "goldenland_or_dxwnd_launched": false,
+    "native_input": false,
+    "native_memory_write": false,
+    "native_parity_claimed": false,
+    "classification": "Calculated PORT_ONLY checkpoint behavior and actual Tk-consumer evidence only."
+  },
+  "review_boundary": {
+    "cycle": "RE-C089",
+    "revision": 1,
+    "baseline_iteration": 1410,
+    "review_baseline": 1410,
+    "interval_N": 3,
+    "cycle_starts_after_this_iteration": 2,
+    "starts_since_review": 2,
+    "remaining_in_cycle": 8,
+    "mandatory_review_by_iteration": 1413,
+    "early_review_condition_met": true,
+    "reason": "The plan's original both-scale same-window consumer acceptance is achieved; request an early strategic review before another RE start."
+  },
+  "state_integrity": {
+    "recorded_at_iteration": 1412,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "lessons_added_or_removed": 0
+  },
+  "product_evidence": "evidence/product-iteration-1412.json",
+  "iteration_report": "runs/iteration1412-c089-same-window-load/iteration-report.md",
+  "next": "Preserve Iteration1411 PARTIAL and all C089 accounting. Request an early @slow review on the achieved C089 r1 outcome; continue only after verified strategist decision and normal workflow gates. G5/G6 and the whole project remain incomplete."
+}

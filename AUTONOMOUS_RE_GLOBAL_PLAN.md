@@ -807,44 +807,86 @@ reviews/transitions/RE-C087-to-RE-C088.pre-transition.json.
 Ready genuine-cycle receipt LAST:reviews/transitions/RE-C087-to-RE-C088.json.
 Closed-C087 reporter inputs:reviews/archive/RE-C087/reporter-inputs.json.
 
-**C088r1 review after1409: revise_approach, SAME cycle/outcome remains OPEN.**
-The exterior-vertical-gutter repair and actual BOTH-scale supported Kotar
-route are demonstrated: source text/font/wrapping/scene size retained,
-3551→3AAD→3583, one1019/dated482-child483, retained321A, movement and clean Quit.
-The precise scale1 overlay fault retains prior publication/state; identical
-callable restored and SAME refresh retried in-process. Canonical1409 COMPLETED
-and its durable start/report are preserved unchanged.
+**RE-C088 CLOSED COMPLETED finalr2/G6**,acceptance_met:true,1409–1410=2/10.
+Both canonical reports COMPLETED, none partial/failed/interrupted/research-only/
+unfinished. Baseline1408, final review1409/N3, intervals1+1, eight ceiling starts
+unused. All five ORIGINAL fitted-Kotar repair groups met. Shared gutter repair
+keeps source text/font/24px spacing/wrapping/scene size and full-frame refusal;
+source-backed242×182 regression retained. Final ordinary Tk990×743/495×371
+joins exact initial3551, stage2 3AAD+31AD, farewell3583 ONLY and repeat321A
+to complete live widget IDs/text/state/geometry/callback epochs and full-root
+captures. Two outer-mainloop samples150ms apart settle page/widget signatures
+and expanded-choice pixels; no old31AD at farewell, valid31AD at stage2.
+Original repaint cause remains UNKNOWN; no persistent defect or1410 product
+rewrite. Prior r1 qualification/disposition retained, cycle_closed:false.
 
-Full original acceptance is NOT yet independently accepted: BOTH farewell PNGs
-show the previous second31AD row beneath3583, but sampled page/selectability
-contain3583 only. Existing code destroys old controls; no live-stale-button or
-product-defect conclusion. Observer uses immediate update_idletasks/ImageGrab
-without a complete widget/key/epoch inventory; repaint latency remains UNKNOWN.
-R2 must settle/join actual pixels, live current controls and source page under
-the unchanged original groups2/3, not substitute a manifest PASS assertion.
+Both final pointer routes3551→3AAD→3583→321A preserve one1019, money1000,
+dated1124/5/11 root482/child483, no duplicate grant/pending registration.
+Actual J open/reopen, Right2088,1566→2100,1566 and clean Quit accepted.
+Scale1 exact overlay fault retains prior frame/photo/widget image/state,
+restores IDENTICAL callable and SAME refresh succeeds. Finite actual source/
+observer/config/seven-PAK pins agree; reviewer independently hashed33 distinct
+event/Journal PNGs, seven current source pins and actual observer. Scale1
+lazy kotar_session import matches explicit pin, not whole-module-set equality.
+Cursor/foreground/audio cleanup recorded. Attempt1 root_alive NameError is
+observer-only; inherited C059 history is not fourteen C088 starts. Local ignored
+captures are not Git-committed. Calculated PORT_ONLY only; no native parity,
+arbitrary-page fitting, G6 or whole-project completion. Optimization UNMEASURED.
 
-**Selected C088r2/G6/N3**,baseline1408/review1409,cycle1/10,interval0/3,
-next1410/reviewby1412,nine ceiling starts left. Repair local observation first;
-no speculative product rewrite. If a real persistent publication defect is
-established, repair the existing caller; otherwise no product change needed.
-Finish one joined ordinary BOTH-scale earned-Journal/repeat/movement/clean-Quit
-route with original fault/exact restoration/SAME-action retry and finite pins.
-Reuse proven source-backed regression/identity-compatible producers. No
-native font/admission hunt, giant unchanged matrix or starts per screenshot.
+Review:reviews/review-RE-C088-r2.md. Final verbatim plan/reports/closure:
+reviews/archive/RE-C088/. Recovery:
+reviews/transitions/RE-C088-to-RE-C089.pre-transition.json.
+Ready genuine-cycle receipt LAST:reviews/transitions/RE-C088-to-RE-C089.json.
+Closed-C088 reporter inputs:reviews/archive/RE-C088/reporter-inputs.json.
 
-Review: reviews/review-RE-C088-r1.md. Verbatim r1 plan/reports and cycle-open
-disposition: reviews/archive/RE-C088/. Recovery:
-reviews/transitions/RE-C088-r1-to-r2.pre-revision.json.
-Ready REVISION receipt LAST: reviews/transitions/RE-C088-r1-to-r2.json.
-Default verifies authentic bridge and verify-revision, preserves factual1409,
-canonical COMPLETED/all lessons/high-water136/count135, qualifies full-cycle
-acceptance only, aligns ONE NEXT and applies revise. NO close/new cycle,
-REPORTS reset, activate or reporter. C087 reporting remains acknowledged.
-C081/C054/C055/C086/C087 stay COMPLETED; C082–C085/other parked verdicts unchanged.
-Whole project/G6 incomplete; optimization UNMEASURED. Raw captures local/ignored,
-not Git-committed. No user-only blocker/new approval gate. UA IDs, LOOP, roles/
-drivers, STOP/mode/single-primary/input/protected-root rules unchanged.
-Only operator clears STOP.
+**RE-C089 CLOSED COMPLETED finalr1/G5**,acceptance_met:true,1411–1412=2/10.
+Canonical1411 PARTIAL and1412 COMPLETED preserved; no unfinished/failed/
+interrupted/research-only IDs. Baseline/review1410,N3,interval2/3; eight ceiling
+starts unused. All five ORIGINAL same-window Kotar load groups met. Ordinary
+fitted scales1/2 save/load closed_initial after closed_repeat, consume restored
+321A once and reload closed_repeat consumed. Owner1019/1,money1000,dated
+root482/child483,delivery/presentation/admission and active rebased clock agree.
+Current Journal/inventory refresh,stale epoch5→7 callback no-op,ordinary movement/
+pan and visible clean Quit accepted. Generic player/camera/viewport unchanged:
+codec does not represent world restoration. Active-page disabled/direct-handler
+refusal is distinct from pointer input. Precise prepublication preparation fault
+retains state/frame/photo/widget/file; EXACT callable/SAME Load retry passes.
+Separate truncated JSON refuses; exact SAME-path bytes/SAME action retry passes.
+Attempt3 exposed/fixed REAL omitted Save constructor arguments; final actual
+Save exercises repair. Attempts1/2 capture/geometry,4/5 checker errors retained,
+not additional starts. Reviewer checked serialized domain joins,all37/26 target-
+foreground/PID inputs,35 event/control+3 Journal PNGs PER scale,four checkpoint
+files,nine current product pins and executing observer. Finite execution pins/
+cleanup agree; late scale1 kotar_session import explicitly pinned,not exhaustive
+module/world audit. Raw captures local ignored; PORT_ONLY,no native parity.
+Optimization UNMEASURED;53.461s final run is not matched baseline/speedup.
+Review:reviews/review-RE-C089-r1.md;verbatim inputs/closure:
+reviews/archive/RE-C089/. Recovery:
+reviews/transitions/RE-C089-to-RE-C090.pre-transition.json.
+Ready genuine-cycle receipt LAST:reviews/transitions/RE-C089-to-RE-C090.json.
+Required closed-C089 reporter inputs:reviews/archive/RE-C089/reporter-inputs.json.
+
+**Selected C090r1/G5/N4**,baseline/review1412,zero starts,next1413/by1416:
+NEW explicit atomic same-window RL_5 checkpoint load in EXISTING ordinary Tk.
+Reuse schema2/resource producer,current startup-resume/spatial/party consumers
+and terminal candidate semantics; privately prepare mover/admission/derived
+state before coherent publication. Restore progressed world/float/cell/heading/
+camera/follow,roster/overrides/retained named order including removed-member
+code0 and code1-after0 boundaries;refresh current-camera target,reunite exactly
+once and continue movement. Actual BOTH-scale intended consumer,precise fault/
+EXACT callable/SAME-action retry,corrupt-file/EXACT SAME-path retry and stale-
+callback refusal required. No new codec/app/world save; C076 terminal and C042
+fresh-process acceptance are not reopened or upgraded; C089 is already closed.
+
+Default verifies authentic bridge/verify-transition,preserves factual1412/all
+lessons/high-water136/count135 and both canonical outcomes,aligns ONE NEXT,
+activates. Then ONE verified existing @task closed-C089 report/ack with fresh
+parent-clock recorded_utc BEFORE1413. C088/C087/C086/C081/C055/C054 stay
+COMPLETED; C082–C085/other parked verdicts unchanged. G5/G6/project incomplete;
+optimization UNMEASURED. No user-only blocker/new approval gate. UA IDs,LOOP,
+roles/drivers,STOP/mode/single-primary/input/protected-root rules unchanged.
+1412 input clearance is not perpetual;only operator clears STOP. Continue only
+existing authorized native driver after reporting and common live gates.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched

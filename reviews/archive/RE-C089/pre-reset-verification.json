@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "status": "verified_before_reports_reset",
+  "transition_id": "RE-C089-to-RE-C090",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C089/task-plan-r1.md",
+      "sha256": "90ba2ae9dfaf01aafd1dbd35335843fc2483d4b026c211bb13f5fc36f3f12d15"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C089/iteration-reports.md",
+      "sha256": "edd76fe796693dbe41f461fd78b196258965609ab3ddbb648fcd2eb9dda17934"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C089/closure.json",
+      "sha256": "d2455979a53ec4a02f5a30f27e45e83a97dc00f888b0bf02abcc550d0e9584df"
+    }
+  ],
+  "archive_bytes_equal_original": true,
+  "canonical_starts": [
+    1411,
+    1412
+  ],
+  "canonical_partial_reports": [
+    1411
+  ],
+  "canonical_completed_reports": [
+    1412
+  ],
+  "new_plan_metadata": {
+    "cycle_id": "RE-C090",
+    "revision": 1,
+    "status": "active",
+    "type": "Explicit atomic same-window RL_5 checkpoint reload",
+    "global_milestone": "G5",
+    "baseline_iteration": 1412,
+    "review_baseline": 1412,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C089-r1.md"
+  },
+  "review_sha256": "21aa55a6befd9e97d8edab46a8ba3b02b1e11ad82d107c15f794a8a22df74492",
+  "next_plan_sha256": "8a8a00777878dfcafbd8a0d14b189aefaa65db4a621af046eb758d6fbfa645c4",
+  "global_plan_sha256": "2ba30db12243d85634b79731a1e96621f7c02c04aee13382a995af1a0a554daa",
+  "user_actions_sha256": "cc593c90abca91aedad97fe066ab82a1bc0584e6c90d844b9e98c15f1470118a",
+  "reports_pre_reset_sha256": "edd76fe796693dbe41f461fd78b196258965609ab3ddbb648fcd2eb9dda17934",
+  "reporter_input_sha256": "7414a6e25417df365b4d4e2c451c19050a59d0ea2b641875998b75e94cb8b02e",
+  "unchanged_owner_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "a79f3e6a936ab463183cf8f36b6f7c737c0b445af6a9ddf5d9c068cc1803c216",
+    "reviews/workflow-status.json": "0c62294fa7a24d8b8589faba6d5319023d24ad9f1be67af41c8367db8b09d250",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "0f41add72f3afca25301375854d442b93eff858b6c89fce2feca48dc7d3d5ca0",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "replay/input_play.py": "7a7560eaa5ba63f43acccd043160ee65b521e4a31bc3d004e4cb21869287fcc8",
+    "evidence/product-iteration-1412.json": "80c04d55088f615488e4fcd1fc02f7ad98258835809342d91186757860ab895e",
+    "evidence/client-dialogue-cs-20261004.json": "4681eb879f711d7a6b9184393cdcb69abd314f2aaeddcda1b04591e7a14e90ac"
+  },
+  "independent_artifact_verification": {
+    "event_control_pngs_per_scale": 35,
+    "additional_journal_pngs_per_scale": 3,
+    "current_explicit_product_file_pins": 9,
+    "checkpoint_files": 4,
+    "manifest_sha256": "56a7eb0c3b43f775e7c9cb495d5b2d2a399da55a7c2acc8c2861b65107616524",
+    "executed_observer_sha256": "54d66353dfd3aae355d95ec03efa9d2d69cf35228f7b1b04cb0cd011b5739385",
+    "serialized_live_joins": {
+      "scale1-c089-same-window-load": {
+        "serialized_live_joins": [
+          {
+            "phase": "closed_initial",
+            "joins": {
+              "owner": true,
+              "script": true,
+              "quests": true,
+              "diary": true,
+              "admission": true,
+              "delivery": true,
+              "presentation": true,
+              "clock_running": true
+            }
+          },
+          {
+            "phase": "closed_repeat",
+            "joins": {
+              "owner": true,
+              "script": true,
+              "quests": true,
+              "diary": true,
+              "admission": true,
+              "delivery": true,
+              "presentation": true,
+              "clock_running": true
+            }
+          }
+        ],
+        "all_input_targets_match_foreground_and_pid": true,
+        "event_pngs_verified": 35,
+        "additional_journal_pngs_verified": 3,
+        "scale_manifest_equals_embedded_run": true,
+        "checkpoint_file_pins_match": true
+      },
+      "scale2-c089-same-window-load": {
+        "serialized_live_joins": [
+          {
+            "phase": "closed_initial",
+            "joins": {
+              "owner": true,
+              "script": true,
+              "quests": true,
+              "diary": true,
+              "admission": true,
+              "delivery": true,
+              "presentation": true,
+              "clock_running": true
+            }
+          },
+          {
+            "phase": "closed_repeat",
+            "joins": {
+              "owner": true,
+              "script": true,
+              "quests": true,
+              "diary": true,
+              "admission": true,
+              "delivery": true,
+              "presentation": true,
+              "clock_running": true
+            }
+          }
+        ],
+        "all_input_targets_match_foreground_and_pid": true,
+        "event_pngs_verified": 35,
+        "additional_journal_pngs_verified": 3,
+        "scale_manifest_equals_embedded_run": true,
+        "checkpoint_file_pins_match": true
+      }
+    }
+  },
+  "note": "Strategic read/hash verification only, no tests/build/runtime/activation. Parent independently verifies authentic bridge, transition and required report."
+}

@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "status": "pending",
+  "transition_id": "RE-C089-to-RE-C090",
+  "closed_cycle": "RE-C089",
+  "next_cycle": "RE-C090",
+  "original_plan_sha256": "90ba2ae9dfaf01aafd1dbd35335843fc2483d4b026c211bb13f5fc36f3f12d15",
+  "original_reports_sha256": "edd76fe796693dbe41f461fd78b196258965609ab3ddbb648fcd2eb9dda17934",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C089/task-plan-r1.md",
+      "sha256": "90ba2ae9dfaf01aafd1dbd35335843fc2483d4b026c211bb13f5fc36f3f12d15"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C089/iteration-reports.md",
+      "sha256": "edd76fe796693dbe41f461fd78b196258965609ab3ddbb648fcd2eb9dda17934"
+    }
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1411,
+      "iteration_id": "Iteration1411",
+      "cycle_id": "RE-C089",
+      "started_utc": "2026-10-29T11:01:39.015271+00:00"
+    },
+    {
+      "iteration": 1412,
+      "iteration_id": "Iteration1412",
+      "cycle_id": "RE-C089",
+      "started_utc": "2026-10-29T15:09:57.643183+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1411,
+      "iteration_id": "Iteration1411",
+      "cycle_id": "RE-C089",
+      "outcome": "partial",
+      "body_sha256": "a6239dacdcebc5eebabd9f7785f9c7bd4485e561f94d19931924c7aea5e2e76c"
+    },
+    {
+      "iteration": 1412,
+      "iteration_id": "Iteration1412",
+      "cycle_id": "RE-C089",
+      "outcome": "completed",
+      "body_sha256": "3f6d8f14cde2a66d933c3e702437aa12d2dd1ad9ea78d7c282268250c2f21c70"
+    }
+  ],
+  "unchanged_owner_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "a79f3e6a936ab463183cf8f36b6f7c737c0b445af6a9ddf5d9c068cc1803c216",
+    "reviews/workflow-status.json": "0c62294fa7a24d8b8589faba6d5319023d24ad9f1be67af41c8367db8b09d250",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "0f41add72f3afca25301375854d442b93eff858b6c89fce2feca48dc7d3d5ca0",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "replay/input_play.py": "7a7560eaa5ba63f43acccd043160ee65b521e4a31bc3d004e4cb21869287fcc8",
+    "evidence/product-iteration-1412.json": "80c04d55088f615488e4fcd1fc02f7ad98258835809342d91186757860ab895e",
+    "evidence/client-dialogue-cs-20261004.json": "4681eb879f711d7a6b9184393cdcb69abd314f2aaeddcda1b04591e7a14e90ac"
+  },
+  "note": "Archives verified byte-for-byte before any plan replacement/report reset. Actual C089 accounting2/10, interval2/3, partial1411/completed1412 supersedes stale preambles without rewriting canonical bodies."
+}

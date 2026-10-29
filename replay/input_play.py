@@ -3196,6 +3196,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         session = KotarSessionCheckpoint(
             scene.name.casefold(), state['dialogue_admission'],
             state['current_person_owner'], dict(state['script_state']),
+            state['current_quests'], state['current_diary'], updated_clock,
             state['dialogue_delivery'], presentation.cached_id,
             presentation.mirror_id)
         try:
