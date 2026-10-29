@@ -1,0 +1,13 @@
+{
+  "attempt": 8,
+  "run_id": "iteration1408-c087-map-refusal",
+  "harness_verdict": "PASS",
+  "visual_audit": "INCOMPLETE",
+  "evidence": {
+    "manifest_copy": "runs/iteration1408-c087-map-refusal/viewer-scale2/attempt8-pre-desktop-flush/globalmap-ui-acceptance.json",
+    "full_desktop": "runs/iteration1408-c087-map-refusal/viewer-scale2/attempt8-pre-desktop-flush/global-map-first-desktop.png",
+    "map_label": "runs/iteration1408-c087-map-refusal/viewer-scale2/attempt8-pre-desktop-flush/global-map-first-label-widget.png",
+    "map_window": "runs/iteration1408-c087-map-refusal/viewer-scale2/attempt8-pre-desktop-flush/global-map-first-window.png"
+  },
+  "observation": "The label-widget and top-level crops show the map, while the full-desktop capture taken before those crops shows the underlying viewer. The current window-lift behavior is mapped/viewable and the map surface is captured; desktop capture ordering/repaint needs one more check before claiming whole-screen visibility."
+}

@@ -1,0 +1,24 @@
+{
+  "attempt": 4,
+  "run_id": "iteration1408-c087-map-refusal",
+  "acceptance_result": "FAILED",
+  "pre_post_identity_equal": true,
+  "reuse_valid": true,
+  "phases": [],
+  "observed": {
+    "visible_refusal_call": true,
+    "native_dialog_visible_and_foreground": true,
+    "native_dialog_text_contains_required_member": true,
+    "reader_callable_restored_exactly": true,
+    "no_partial_window_or_photo": true,
+    "top_level_count_before_after": [0, 0]
+  },
+  "driver_error": "state snapshot equality rejected expected game-clock progression while the modal nested event loop remained active; all compared non-clock session fields were unchanged in the manifest.",
+  "not_observed": [
+    "same-action retry",
+    "map close and reopen",
+    "ordinary movement continuation",
+    "clean Quit-button exit"
+  ],
+  "manifest": "runs/iteration1408-c087-map-refusal/viewer-scale2/globalmap-ui-acceptance.json"
+}

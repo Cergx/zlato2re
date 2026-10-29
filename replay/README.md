@@ -122,11 +122,17 @@ as CP1251; unresolved, duplicate, or invalid required text refuses the render
 instead of substituting numeric IDs. The parsed source coordinates and IDs
 remain unchanged.
 
+When the required table is unavailable, the ordinary action shows a named
+refusal before publishing a partial map; after recovery, the same action can be
+retried. A successful map window is raised above the viewer.
+
 This is a static viewer preview, not a native map implementation. The native
 map-renderer lookup remains unknown; label font/placement and pin transparency
 are preview choices. Current location, selection, routes, and area transfers
-are not implemented. Iteration1407's package, Tk, refusal, and restoration
-evidence is under `runs/iteration1407-c087-globalmap-name-join/`.
+are not implemented. Iteration1407 records the package crosswalk and guarded
+source restoration under `runs/iteration1407-c087-globalmap-name-join/`.
+Iteration1408 records the player-visible refusal, same-session lifecycle, and
+finite execution pins under `runs/iteration1408-c087-map-refusal/`.
 
 
 ### Settled Kotar checkpoint/resume (PORT_ONLY)

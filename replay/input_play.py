@@ -2,11 +2,12 @@
 
 `--play` defaults to real l1_3 resources and captured Kotar checkpoints.
 `--play l93_4` exposes the PORT_ONLY interaction path. V toggles a PORT_ONLY
-inventory panel; the map button opens a static PORT_ONLY global-map view. In
-the ordinary fitted `l1_3` viewer, the source-pinned GPanel object 1 hit reaches
-the existing read-only live-owner consumer only while its source and current
-owner are admitted. This is not the native characteristics panel or an item
-grid. The visible inventory button and V remain.
+inventory panel; the map button opens a static PORT_ONLY global-map view. A
+missing or ambiguous required name table yields a named refusal before any map
+window is published. In the ordinary fitted `l1_3` viewer, the source-pinned
+GPanel object 1 hit reaches the existing read-only live-owner consumer only
+while its source and current owner are admitted. This is not the native
+characteristics panel or an item grid. The visible inventory button and V remain.
 PORT_ONLY viewport pan uses `h/j/k/l` or visible pan buttons. In the ordinary
 fitted `l1_3` viewer, the unmodified `j`/`J` keysym is reserved for the guarded
 Journal action; lock-key state is ignored and the visible pan-down button
@@ -2205,10 +2206,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         from pak_reader import Pak
 
         data = pak_data_dir()
-        image = render_static_global_map(
-            Pak(os.path.join(data, 'scripts.pak')),
-            Pak(os.path.join(data, 'engineres.pak')), scale=2,
-            sdb_pak=Pak(os.path.join(data, 'sdb.pak')))
+        try:
+            image = render_static_global_map(
+                Pak(os.path.join(data, 'scripts.pak')),
+                Pak(os.path.join(data, 'engineres.pak')), scale=2,
+                sdb_pak=Pak(os.path.join(data, 'sdb.pak')))
+        except ValueError as exc:
+            from tkinter import messagebox
+            messagebox.showerror(
+                'Global map preview — named refusal', str(exc), parent=root)
+            return
         window = tkinter.Toplevel(root)
         window.title('Global map preview — PORT_ONLY')
         photo = ImageTk.PhotoImage(image, master=window)
@@ -2231,6 +2238,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         window.protocol('WM_DELETE_WINDOW', close_global_map_preview)
         state['global_map_window'] = window
         state['global_map_photo'] = photo
+        window.deiconify()
+        window.lift()
 
     def close_spell_effect_preview():
         window = state['spell_window']

@@ -26962,5 +26962,256 @@
         "Acceptance group 5: retain finite execution pre/post identities for product code, observer, configuration, and consumed resources; the current manifest has one source_identity/input_archives set and null execution_pre/execution_post."
       ]
     }
+  },
+  "C087_ITER1408_MAP_REFUSAL_AND_IDENTITY_PINS": {
+    "cycle_id": "RE-C087",
+    "cycle_revision": 2,
+    "iteration": 1408,
+    "outcome": "completed",
+    "counted_start": true,
+    "claim": "C087 r2 original acceptance groups 1-5 are met across Iterations 1407-1408; the static map remains calculated PORT_ONLY behavior, not a native renderer claim.",
+    "consumer_acceptance": {
+      "manifest": "runs/iteration1408-c087-map-refusal/viewer-scale2/globalmap-ui-acceptance.json",
+      "result": "PASS",
+      "phases": [
+        {
+          "phase": "visible_named_refusal_without_partial_publication",
+          "passed": true
+        },
+        {
+          "phase": "same_action_retry_publishes_full_map",
+          "passed": true
+        },
+        {
+          "phase": "ordinary_close_reopen_same_session",
+          "passed": true
+        },
+        {
+          "phase": "ordinary_movement_after_map_reopen",
+          "passed": true
+        },
+        {
+          "phase": "actual_quit_button_clean_exit",
+          "passed": true
+        }
+      ],
+      "visible_refusal": {
+        "title": "Global map preview — named refusal",
+        "message": "required global-map string table is missing: sdb\\user_interface.sdb",
+        "parent_exists": true
+      },
+      "exact_callable_restored": true,
+      "no_partial_map_or_photo": true,
+      "same_action_retry": {
+        "result": "MAP_WINDOW_PUBLISHED",
+        "button_id_before_and_after": [
+          2260532160736,
+          2260532160736
+        ],
+        "command_tcl_before_and_after": [
+          "2260534141632open_global_map_preview",
+          "2260534141632open_global_map_preview"
+        ],
+        "callable_id_before_and_after": [
+          2260533915904,
+          2260533915904
+        ],
+        "exact_reader_callable_restored": true,
+        "map_window_exists": true,
+        "title": "Global map preview — PORT_ONLY",
+        "photo_size": [
+          800,
+          600
+        ]
+      },
+      "first_map_full_desktop": {
+        "path": "runs/iteration1408-c087-map-refusal/viewer-scale2/global-map-first-desktop.png",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "sha256": "3dd02e2f4744c542810373b682e32973e8d7a9caa030e35b44fab1cae8d762ae"
+      },
+      "reopened_map_full_desktop": {
+        "path": "runs/iteration1408-c087-map-refusal/viewer-scale2/global-map-reopened-desktop.png",
+        "dimensions": [
+          1920,
+          1080
+        ],
+        "sha256": "00b2140c0d099575d696d7ec06009d05c6837b85b74fa5b18636dc00abf4d410"
+      },
+      "ordinary_movement": {
+        "entrypoint": "Tk bind_all('<Key>', on_key)",
+        "keysym": "Right",
+        "before": [
+          2088,
+          1566
+        ],
+        "expected_after": [
+          2100,
+          1566
+        ],
+        "after": [
+          2100,
+          1566
+        ],
+        "core_state_preserved": true
+      },
+      "clean_exit": true,
+      "game_or_dxwnd_launched": false,
+      "satisfied_acceptance_groups": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "unmet_acceptance_groups": []
+    },
+    "reused_guarded_source_proof": {
+      "artifact": "runs/iteration1407-c087-globalmap-name-join/guarded-source-refusal.json",
+      "artifact_sha256": "df9fb18985d7192596079ae67c85f35a80abd3f63150f4e40be0bcabd70388f2",
+      "reuse_valid": true,
+      "current_match": {
+        "sdb_archive_matches_prior_restored_copy": true,
+        "sdb_archive_matches_prior_before_identity": true,
+        "required_member_matches_prior_fresh_reader": true,
+        "renderer_and_text_reader_code_sha_match": {
+          "replay/global_map.py": true,
+          "replay/sound_map.py": true
+        },
+        "current_sdb_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+        "current_member_sha256": "553bcd7385b3aaee52799e75e4a215b823ecc7712d57f18cbe229fcf3a00dcd2"
+      }
+    },
+    "execution_identity_bracket": {
+      "pre_post_identity_equal": true,
+      "execution_pre": {
+        "observer": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1408-c087-map-refusal\\viewer-scale2\\viewer_verify.py",
+          "size": 43221,
+          "sha256": "6257f5784ec5efdd3a598fbb009a8f293d52836fba6c4d0b175d372d011ab97e"
+        },
+        "product_code_sha256": {
+          "replay/input_play.py": "8afda3569d318e69b192cdec41640792d7e3843e7f1365383eede4bd47a2fcbb",
+          "replay/global_map.py": "248ae277d68069f1355c6b021e441f4817d860c7c41a41ad3bf1b26b25367a91",
+          "replay/sound_map.py": "ab8eb3eaf637c9f59ec3fffd2405ad939ce8640b1acf6858d40f6b0d5c546319",
+          "replay/pak_reader.py": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+          "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+          "replay/scene_render.py": "b10a0381e2afc8fe2201f821f881e3a781851b3cc433ac6f9424aa45d7690d4c",
+          "replay/ui_font.py": "e702ad3b05c7e1f6904ba0d6ff7ece90b3c9b72f1a2f85cc4705f5bf844e42c6",
+          "automation/host_paths.py": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2"
+        },
+        "configuration": {
+          "path": "C:\\re\\zlato2re\\local\\host.json",
+          "sha256": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+          "pak_data_dir": "C:\\re\\zlato2game\\Data",
+          "authoritative_zlato2": "C:\\re\\zlato2game",
+          "config_override": null,
+          "authoritative_root_override": null
+        },
+        "resource_archives": {
+          "scripts.pak": {
+            "path": "C:\\re\\zlato2game\\Data\\scripts.pak",
+            "size": 3000694,
+            "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+          },
+          "engineres.pak": {
+            "path": "C:\\re\\zlato2game\\Data\\engineres.pak",
+            "size": 49247901,
+            "sha256": "3094dd15b99ac3c0167f7d1f8c7761db0e787544fb9eb01a85082c852278c737"
+          },
+          "sdb.pak": {
+            "path": "C:\\re\\zlato2game\\Data\\sdb.pak",
+            "size": 542847,
+            "sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+          }
+        },
+        "required_member_sha256": {
+          "scripts.pak": {
+            "scripts\\globalmap\\region_names.scr": "4e14bf0f5cecb40e9e1f5f19b0fd757b66eefb08b26a8fd5eec726fdc61f045e",
+            "scripts\\globalmap\\pictures.scr": "38264f8ff40e772cda97c95bf828359b3b1946869de23fb12a6b8d7e3d7ffef3"
+          },
+          "engineres.pak": {
+            "engineres\\globalmap\\map_visible.bmp": "e8b8ae3870648be7c05a1192658817860e7cc450ec27e0883359f568b5fe5368"
+          },
+          "sdb.pak": {
+            "sdb\\user_interface.sdb": "553bcd7385b3aaee52799e75e4a215b823ecc7712d57f18cbe229fcf3a00dcd2"
+          }
+        },
+        "complete_consumed_resource_member_pin_set": "Full member identities are retained in the referenced acceptance manifest."
+      },
+      "execution_post": {
+        "observer": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1408-c087-map-refusal\\viewer-scale2\\viewer_verify.py",
+          "size": 43221,
+          "sha256": "6257f5784ec5efdd3a598fbb009a8f293d52836fba6c4d0b175d372d011ab97e"
+        },
+        "product_code_sha256": {
+          "replay/input_play.py": "8afda3569d318e69b192cdec41640792d7e3843e7f1365383eede4bd47a2fcbb",
+          "replay/global_map.py": "248ae277d68069f1355c6b021e441f4817d860c7c41a41ad3bf1b26b25367a91",
+          "replay/sound_map.py": "ab8eb3eaf637c9f59ec3fffd2405ad939ce8640b1acf6858d40f6b0d5c546319",
+          "replay/pak_reader.py": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+          "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+          "replay/scene_render.py": "b10a0381e2afc8fe2201f821f881e3a781851b3cc433ac6f9424aa45d7690d4c",
+          "replay/ui_font.py": "e702ad3b05c7e1f6904ba0d6ff7ece90b3c9b72f1a2f85cc4705f5bf844e42c6",
+          "automation/host_paths.py": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2"
+        },
+        "configuration": {
+          "path": "C:\\re\\zlato2re\\local\\host.json",
+          "sha256": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+          "pak_data_dir": "C:\\re\\zlato2game\\Data",
+          "authoritative_zlato2": "C:\\re\\zlato2game",
+          "config_override": null,
+          "authoritative_root_override": null
+        },
+        "resource_archives": {
+          "scripts.pak": {
+            "path": "C:\\re\\zlato2game\\Data\\scripts.pak",
+            "size": 3000694,
+            "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+          },
+          "engineres.pak": {
+            "path": "C:\\re\\zlato2game\\Data\\engineres.pak",
+            "size": 49247901,
+            "sha256": "3094dd15b99ac3c0167f7d1f8c7761db0e787544fb9eb01a85082c852278c737"
+          },
+          "sdb.pak": {
+            "path": "C:\\re\\zlato2game\\Data\\sdb.pak",
+            "size": 542847,
+            "sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+          }
+        },
+        "required_member_sha256": {
+          "scripts.pak": {
+            "scripts\\globalmap\\region_names.scr": "4e14bf0f5cecb40e9e1f5f19b0fd757b66eefb08b26a8fd5eec726fdc61f045e",
+            "scripts\\globalmap\\pictures.scr": "38264f8ff40e772cda97c95bf828359b3b1946869de23fb12a6b8d7e3d7ffef3"
+          },
+          "engineres.pak": {
+            "engineres\\globalmap\\map_visible.bmp": "e8b8ae3870648be7c05a1192658817860e7cc450ec27e0883359f568b5fe5368"
+          },
+          "sdb.pak": {
+            "sdb\\user_interface.sdb": "553bcd7385b3aaee52799e75e4a215b823ecc7712d57f18cbe229fcf3a00dcd2"
+          }
+        },
+        "complete_consumed_resource_member_pin_set": "Full member identities are retained in the referenced acceptance manifest."
+      }
+    },
+    "scope_and_limits": {
+      "product_code_changed": [
+        "replay/input_play.py"
+      ],
+      "documentation_changed": [
+        "replay/README.md"
+      ],
+      "native_game_or_dxwnd": "not launched",
+      "native_map_lookup_current_location_selection_routes_and_transfers": "unknown or unsupported; preview remains PORT_ONLY"
+    },
+    "product_evidence": "evidence/product-iteration-1408.json",
+    "iteration_report": "runs/iteration1408-c087-map-refusal/iteration-report.md",
+    "review": {
+      "status": "early_review_requested_after_finish",
+      "reason": "C087 r2 unchanged acceptance achieved; review decision required before the next start."
+    }
   }
 }

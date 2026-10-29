@@ -1,0 +1,11 @@
+{
+  "attempt": 7,
+  "run_id": "iteration1408-c087-map-refusal",
+  "harness_verdict": "PASS",
+  "visual_audit": "INCOMPLETE",
+  "evidence": {
+    "manifest": "runs/iteration1408-c087-map-refusal/viewer-scale2/attempt7-toplevel-visibility-audit/globalmap-ui-acceptance.json",
+    "map_window_capture": "runs/iteration1408-c087-map-refusal/viewer-scale2/attempt7-toplevel-visibility-audit/global-map-first-window.png"
+  },
+  "observation": "The captured map-window rectangle shows the underlying viewer surface and game scene rather than a clear map preview; the manifest proves Toplevel/photo existence but not on-screen map visibility. The production callback will raise the new Toplevel using the existing reopen-path pattern, and the next run will capture the full desktop and image label before acceptance."
+}

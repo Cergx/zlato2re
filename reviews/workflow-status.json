@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C087",
+    "reason": "C087 r2 original acceptance groups 1-5 are met across Iterations 1407-1408; visible named refusal and finite execution pre/post pins are now evidenced. Request the early review permitted on achieved acceptance before another RE start.",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

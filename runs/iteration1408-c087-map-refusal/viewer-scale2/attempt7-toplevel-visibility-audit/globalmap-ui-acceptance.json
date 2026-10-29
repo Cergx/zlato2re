@@ -1,0 +1,1100 @@
+{
+  "run_id": "iteration1408-c087-map-refusal",
+  "surface": "real Tk l1_3 viewer, PORT_ONLY static global-map preview",
+  "started_utc": "2026-10-29T08:05:18Z",
+  "game_or_dxwnd_launched": false,
+  "execution_pre": {
+    "observer": {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1408-c087-map-refusal\\viewer-scale2\\viewer_verify.py",
+      "size": 40744,
+      "sha256": "61a2a6260fcfa7ec32a3bddab5fc35b29c3ead2d5e1039f68ff66bbc3fbe0cd4"
+    },
+    "product_code": {
+      "replay/input_play.py": {
+        "path": "C:\\re\\zlato2re\\replay\\input_play.py",
+        "size": 285101,
+        "sha256": "8560fcd929cd9dbd47af40970e39db0868dbcfd5fffedc91c5876f1432ac1ef7"
+      },
+      "replay/global_map.py": {
+        "path": "C:\\re\\zlato2re\\replay\\global_map.py",
+        "size": 4633,
+        "sha256": "248ae277d68069f1355c6b021e441f4817d860c7c41a41ad3bf1b26b25367a91"
+      },
+      "replay/sound_map.py": {
+        "path": "C:\\re\\zlato2re\\replay\\sound_map.py",
+        "size": 7711,
+        "sha256": "ab8eb3eaf637c9f59ec3fffd2405ad939ce8640b1acf6858d40f6b0d5c546319"
+      },
+      "replay/pak_reader.py": {
+        "path": "C:\\re\\zlato2re\\replay\\pak_reader.py",
+        "size": 5014,
+        "sha256": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51"
+      },
+      "replay/host_data.py": {
+        "path": "C:\\re\\zlato2re\\replay\\host_data.py",
+        "size": 392,
+        "sha256": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9"
+      },
+      "replay/scene_render.py": {
+        "path": "C:\\re\\zlato2re\\replay\\scene_render.py",
+        "size": 50791,
+        "sha256": "b10a0381e2afc8fe2201f821f881e3a781851b3cc433ac6f9424aa45d7690d4c"
+      },
+      "replay/ui_font.py": {
+        "path": "C:\\re\\zlato2re\\replay\\ui_font.py",
+        "size": 1698,
+        "sha256": "e702ad3b05c7e1f6904ba0d6ff7ece90b3c9b72f1a2f85cc4705f5bf844e42c6"
+      },
+      "automation/host_paths.py": {
+        "path": "C:\\re\\zlato2re\\automation\\host_paths.py",
+        "size": 5524,
+        "sha256": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2"
+      }
+    },
+    "configuration": {
+      "path": "C:\\re\\zlato2re\\local\\host.json",
+      "sha256": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+      "pak_data_dir": "C:\\re\\zlato2game\\Data",
+      "authoritative_zlato2": "C:\\re\\zlato2game",
+      "config_override": null,
+      "authoritative_root_override": null
+    },
+    "consumed_resources": {
+      "scripts.pak": {
+        "path": "C:\\re\\zlato2game\\Data\\scripts.pak",
+        "size": 3000694,
+        "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+        "members": {
+          "scripts\\globalmap\\region_names.scr": {
+            "size": 1063,
+            "sha256": "4e14bf0f5cecb40e9e1f5f19b0fd757b66eefb08b26a8fd5eec726fdc61f045e"
+          },
+          "scripts\\globalmap\\pictures.scr": {
+            "size": 2099,
+            "sha256": "38264f8ff40e772cda97c95bf828359b3b1946869de23fb12a6b8d7e3d7ffef3"
+          }
+        }
+      },
+      "engineres.pak": {
+        "path": "C:\\re\\zlato2game\\Data\\engineres.pak",
+        "size": 49247901,
+        "sha256": "3094dd15b99ac3c0167f7d1f8c7761db0e787544fb9eb01a85082c852278c737",
+        "members": {
+          "engineres\\globalmap\\map_visible.bmp": {
+            "size": 1921080,
+            "sha256": "e8b8ae3870648be7c05a1192658817860e7cc450ec27e0883359f568b5fe5368"
+          },
+          "engineres\\globalmap\\pictures\\1080_326.bmp": {
+            "size": 5356,
+            "sha256": "17f3594c29c5f4434f193902e1f2ba3e2b7778c4f921026f10c05f0b09543c59"
+          },
+          "engineres\\globalmap\\pictures\\1151_772.bmp": {
+            "size": 5880,
+            "sha256": "eb7ee646ebf80f0a13cc8d1747c71608c788a5169cae4c6bfedf97fcb2e0b979"
+          },
+          "engineres\\globalmap\\pictures\\1170_413.bmp": {
+            "size": 7056,
+            "sha256": "6298915aec6497f357fbf9eeaa90fd5a809886c8fec06b84e3a129b94e5902bb"
+          },
+          "engineres\\globalmap\\pictures\\117_1049.bmp": {
+            "size": 4568,
+            "sha256": "8517ec7d8d3705fb635ded4a66c6a0774b8abf03a59778094db89dd66dc1b053"
+          },
+          "engineres\\globalmap\\pictures\\121_485.bmp": {
+            "size": 4664,
+            "sha256": "3d8e87dd11e719bb107fd05f671cbc717a22719501517769761ab0bff538b1e7"
+          },
+          "engineres\\globalmap\\pictures\\124_808.bmp": {
+            "size": 4944,
+            "sha256": "683b631f72a9903aa2e19742df7c5e52120d3159132e708ac5fabaf124f8764f"
+          },
+          "engineres\\globalmap\\pictures\\1298_670.bmp": {
+            "size": 5256,
+            "sha256": "41b0728276fb609f604fa8e7533e6cb3d4f3f82d8864f649dd5b3c9bdc0e9777"
+          },
+          "engineres\\globalmap\\pictures\\1303_82.bmp": {
+            "size": 5464,
+            "sha256": "95e101ab0858d372b4494daf80d84314151e230ea562b816f9d02cf2e6a85adf"
+          },
+          "engineres\\globalmap\\pictures\\1333_933.bmp": {
+            "size": 5776,
+            "sha256": "d2b7ebb02a22dd3f9857df4fa66875d6d9b4fb799178933c78db40e4f07ddfd1"
+          },
+          "engineres\\globalmap\\pictures\\1391_454.bmp": {
+            "size": 5984,
+            "sha256": "c9d4525997a24cf7a73a4720b2f89ada7ca834e6993fa8e709f69649587b4bfc"
+          },
+          "engineres\\globalmap\\pictures\\159_730.bmp": {
+            "size": 4396,
+            "sha256": "b3863ed20532905f797accb29c37d3f75061d39157495332d80f83aac68ef058"
+          },
+          "engineres\\globalmap\\pictures\\204_944.bmp": {
+            "size": 4808,
+            "sha256": "d6af72e4e75508f7f279400912fd12f1cbfe16a1d0c09f455e71b23f525c705e"
+          },
+          "engineres\\globalmap\\pictures\\213_286.bmp": {
+            "size": 4056,
+            "sha256": "b020c619d42b1fc5931f4b01c64c5240218916f136a64a7942e12f708d6533d8"
+          },
+          "engineres\\globalmap\\pictures\\240_532.bmp": {
+            "size": 4088,
+            "sha256": "8bec924c09dcaef897316ed69bf206113db2d45f65c3315b95065613b44feda9"
+          },
+          "engineres\\globalmap\\pictures\\266_396.bmp": {
+            "size": 4472,
+            "sha256": "204974e9bd6d17d4a42f6afce77cab6ca0a07743a1c14db2e46ac399208c6f9e"
+          },
+          "engineres\\globalmap\\pictures\\300_26.bmp": {
+            "size": 4856,
+            "sha256": "ba6ef055ca004a657aac5dda36c43bae3170042b7fdab6d9ecdd543afeb8ccd9"
+          },
+          "engineres\\globalmap\\pictures\\342_202.bmp": {
+            "size": 4808,
+            "sha256": "98879a26f2909e34ff985ed22be9afd1c843bc6f8ec544703f734f981f0d7edb"
+          },
+          "engineres\\globalmap\\pictures\\366_778.bmp": {
+            "size": 4644,
+            "sha256": "db275ca1e70bc5ddad6e7a22b34a38abe21b2a77b48427dca4010a7b3d28123a"
+          },
+          "engineres\\globalmap\\pictures\\381_141.bmp": {
+            "size": 5768,
+            "sha256": "8bcf174ada81fc77d5ffcb6c081c61d8eeb88e630e40639a3ec37c0b04674215"
+          },
+          "engineres\\globalmap\\pictures\\418_412.bmp": {
+            "size": 4808,
+            "sha256": "d594339b254cb80dc1b46cf8d424d91df5ebbea1f3079982b6240c8b0603a391"
+          },
+          "engineres\\globalmap\\pictures\\418_606.bmp": {
+            "size": 5024,
+            "sha256": "351eb8d817184c023cb77b85d017f124d9863f1be71ae0d3248a68da5efe8982"
+          },
+          "engineres\\globalmap\\pictures\\435_487.bmp": {
+            "size": 4424,
+            "sha256": "caf1fc4ca833f3d71953a2cfcc7bd450314de2202e9188c27a951591315e4246"
+          },
+          "engineres\\globalmap\\pictures\\439_336.bmp": {
+            "size": 5256,
+            "sha256": "8cb5067f0a759dba8e2cac0d4473c931ae8a111d3c0dc739c9080e9f1b3dff59"
+          },
+          "engineres\\globalmap\\pictures\\536_498.bmp": {
+            "size": 4736,
+            "sha256": "5a05ca5131dfee504c533240fb899449f2dc3d982ffcb294c4757c90f16614af"
+          },
+          "engineres\\globalmap\\pictures\\580_113.bmp": {
+            "size": 4856,
+            "sha256": "2fb24ae380edc6df7877e25bf6fe310c433d554b2703b866155d5f8f9b3a4644"
+          },
+          "engineres\\globalmap\\pictures\\585_225.bmp": {
+            "size": 5044,
+            "sha256": "9e74e729b1f4bea5de2c88d0e3836d3af8774cf20bc57417b64f019cf2bb5bcb"
+          },
+          "engineres\\globalmap\\pictures\\587_716.bmp": {
+            "size": 4528,
+            "sha256": "df28986a6220cf8aa3a0e30e7701822a120a4a967b92ed5c85ec5d3db61c1041"
+          },
+          "engineres\\globalmap\\pictures\\628_50.bmp": {
+            "size": 4456,
+            "sha256": "7864685b932ae298fa4fb3824eb5c4c2d720498d44284d1a4497eb7482bb2eca"
+          },
+          "engineres\\globalmap\\pictures\\638_997.bmp": {
+            "size": 4944,
+            "sha256": "b1b5e3b64053836934d3d7cca52c3990d245313220d5d36178b6ca472828ac67"
+          },
+          "engineres\\globalmap\\pictures\\743_117.bmp": {
+            "size": 3512,
+            "sha256": "616ce5ef3e48a839d6f1ccd62e7d1e6068b0f6b35a8555290a2aa11e32b04d47"
+          },
+          "engineres\\globalmap\\pictures\\772_566.bmp": {
+            "size": 4840,
+            "sha256": "68c3ec0381fa61fcc6fb5bb7c09d32de185f203477d70509d9ba835c16c1aaf7"
+          },
+          "engineres\\globalmap\\pictures\\796_297.bmp": {
+            "size": 4536,
+            "sha256": "d72f54e1c566f5e804db3cd8fd22ff216bcf8600c6a2c62cf3d12fefb944f431"
+          },
+          "engineres\\globalmap\\pictures\\797_730.bmp": {
+            "size": 5096,
+            "sha256": "d3146b62f41ec73764d1ca8ecede8ec7a9caf51640c75f441f6f07d480eddac3"
+          },
+          "engineres\\globalmap\\pictures\\832_525.bmp": {
+            "size": 1376,
+            "sha256": "e48d870c6f310955a089aeb7d857a16f4cb8c343306553b43be90999d4bb2201"
+          },
+          "engineres\\globalmap\\pictures\\913_531.bmp": {
+            "size": 1196,
+            "sha256": "81ba55ba9d98be3c81af4e50b9a812d3793f041a37f6a94e3c86c59ed7c18b7b"
+          },
+          "engineres\\globalmap\\pictures\\96_321.bmp": {
+            "size": 4472,
+            "sha256": "0e8fd74cf36d4311fb8d502bb7cee20ba2269e70c060036a99b3ace4fb346e95"
+          },
+          "engineres\\globalmap\\pictures\\990_669.bmp": {
+            "size": 5672,
+            "sha256": "6b0ffb13ce9409082b69c420583836150fbe8f00b36a9344e1fd1e3286d0c9fa"
+          }
+        },
+        "missing_pin_members": []
+      },
+      "sdb.pak": {
+        "path": "C:\\re\\zlato2game\\Data\\sdb.pak",
+        "size": 542847,
+        "sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+        "members": {
+          "sdb\\user_interface.sdb": {
+            "size": 8641,
+            "sha256": "553bcd7385b3aaee52799e75e4a215b823ecc7712d57f18cbe229fcf3a00dcd2"
+          }
+        }
+      }
+    }
+  },
+  "reused_guarded_source_proof": {
+    "reused_from": "runs/iteration1407-c087-globalmap-name-join/guarded-source-refusal.json",
+    "reused_artifact_sha256": "df9fb18985d7192596079ae67c85f35a80abd3f63150f4e40be0bcabd70388f2",
+    "ui_fault_artifact": "runs/iteration1407-c087-globalmap-name-join/gui/globalmap-ui-acceptance.json",
+    "prior_guarded_result": {
+      "required_member_removed": "sdb\\user_interface.sdb",
+      "same_path_bytes_restored": true,
+      "byte_identical_to_original": true,
+      "fresh_reader_member_sha256": "553bcd7385b3aaee52799e75e4a215b823ecc7712d57f18cbe229fcf3a00dcd2",
+      "fresh_renderer_recovered": true,
+      "authoritative_inputs_unchanged": true
+    },
+    "current_match": {
+      "sdb_archive_matches_prior_restored_copy": true,
+      "sdb_archive_matches_prior_before_identity": true,
+      "required_member_matches_prior_fresh_reader": true,
+      "renderer_and_text_reader_code_sha_match": {
+        "replay/global_map.py": true,
+        "replay/sound_map.py": true
+      },
+      "current_sdb_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "current_member_sha256": "553bcd7385b3aaee52799e75e4a215b823ecc7712d57f18cbe229fcf3a00dcd2"
+    },
+    "reuse_valid": true,
+    "reason": "Reused the unchanged required-source intervention only when the current archive/member and renderer/text-reader identities match."
+  },
+  "viewer": {
+    "surface": "replay.input_play.main real Tk; desktop ImageGrab",
+    "game_or_dxwnd_launched": false,
+    "invocation": [
+      "replay.input_play.main",
+      "--play",
+      "--scale",
+      "2",
+      "--output",
+      "runs/iteration1408-c087-map-refusal/viewer-scale2/viewer-output",
+      "l1_3"
+    ],
+    "phases": [
+      {
+        "phase": "visible_named_refusal_without_partial_publication",
+        "passed": true
+      },
+      {
+        "phase": "same_action_retry_publishes_full_map",
+        "passed": true
+      },
+      {
+        "phase": "ordinary_close_reopen_same_session",
+        "passed": true
+      },
+      {
+        "phase": "ordinary_movement_after_map_reopen",
+        "passed": true
+      },
+      {
+        "phase": "actual_quit_button_clean_exit",
+        "passed": true
+      }
+    ],
+    "unexpected_callback_errors": [],
+    "driver_errors": [],
+    "key_binding": {
+      "sequence": "<Key>",
+      "callback": "on_key",
+      "freevars": [
+        "dialogue_choice_keyboard_context_allowed",
+        "dispatch_dialogue_choice",
+        "display_fit_mode",
+        "held_dialogue_digits",
+        "journal_action_context_allowed",
+        "movement",
+        "open_quest_journal",
+        "pan_viewport",
+        "player",
+        "port_only_mode",
+        "quit_viewer",
+        "refresh",
+        "root",
+        "run_port_only_approach",
+        "start_kotar_dialogue",
+        "state",
+        "toggle_inventory",
+        "update_port_proximity"
+      ]
+    },
+    "supported_session_state_before_map": {
+      "state_object_id": 2559888092096,
+      "player_object_id": 2559888305392,
+      "player_position": [
+        2088,
+        1566
+      ],
+      "owner": {
+        "present": true,
+        "person_name": "Hero",
+        "binding_object_id": 2559888301696,
+        "owner_object_id": 2559888302368,
+        "money": 1000,
+        "items": [
+          {
+            "kind": 18,
+            "item_reference": 812,
+            "amount": 1000,
+            "raw_flags": 3221225472,
+            "stack_limit": 100000000
+          }
+        ]
+      },
+      "clock_active": true,
+      "domain_state": {
+        "done": false,
+        "dialogue_admission": null,
+        "dialogue_index": null,
+        "dialogue_page_kind": null,
+        "dialogue_page": null,
+        "dialogue_reply_selected": false,
+        "dialogue_delivery": null,
+        "script_state": {},
+        "current_person_owner": {
+          "type": "inventory.ScriptPersonOwnerBinding",
+          "id": 2559888301696,
+          "fields": {
+            "person_name": "Hero",
+            "current_owner": {
+              "type": "inventory.CurrentInventory",
+              "id": 2559888302368,
+              "fields": {
+                "items": [
+                  {
+                    "type": "inventory.CurrentItem",
+                    "id": 2559888302032,
+                    "fields": {
+                      "kind": 18,
+                      "item_reference": 812,
+                      "amount": 1000,
+                      "raw_flags": 3221225472,
+                      "stack_limit": 100000000
+                    }
+                  }
+                ],
+                "world_level": 0,
+                "rng_state_after_fill": 3357800067
+              }
+            }
+          }
+        },
+        "current_quests": {
+          "type": "quest_registration.QuestRegistrations",
+          "id": 2559888303040,
+          "fields": {
+            "roots": [],
+            "pending": []
+          }
+        },
+        "current_diary": {
+          "type": "quest_registration.DiaryRegistrations",
+          "id": 2559888303376,
+          "fields": {
+            "roots": []
+          }
+        },
+        "game_clock": {
+          "type": "game_clock.GameClock",
+          "id": 2559886976016,
+          "fields": {
+            "year": 1124,
+            "month": 5,
+            "day": 11,
+            "weekday": 0,
+            "hour": 6,
+            "minute": 13,
+            "second": 37,
+            "millisecond": 680,
+            "last_tick": 91674599,
+            "active": true,
+            "weekday_bias": 1
+          }
+        },
+        "inventory_visible": false,
+        "scene_changed": false,
+        "port_only_active": false,
+        "port_only_speaker": null,
+        "carried_weight_units": 0,
+        "fresh_restart_pending": false
+      }
+    },
+    "viewer_before_map": {
+      "path": "runs/iteration1408-c087-map-refusal/viewer-scale2/viewer-before-map.png",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sha256": "88ba8715e9c2381ec5efc50b2632b1932e1140c6db093f7c6a0bdb45c2e12472"
+    },
+    "visible_refusal_call": {
+      "title": "Global map preview — named refusal",
+      "message": "required global-map string table is missing: sdb\\user_interface.sdb",
+      "parent_exists": true
+    },
+    "fault_refusal": {
+      "injected_fault": "Pak.read raises KeyError only for sdb\\user_interface.sdb",
+      "player_visible_refusal": {
+        "title": "Global map preview — named refusal",
+        "message": "required global-map string table is missing: sdb\\user_interface.sdb",
+        "parent_exists": true
+      },
+      "native_dialog": {
+        "native_title": "Global map preview — named refusal",
+        "native_pid": 1800,
+        "screen_rect": [
+          800,
+          466,
+          1136,
+          625
+        ],
+        "window_visible": true,
+        "is_foreground_window": true,
+        "child_controls": [
+          {
+            "class": "Button",
+            "text": "ОК"
+          },
+          {
+            "class": "Static",
+            "text": ""
+          },
+          {
+            "class": "Static",
+            "text": "required global-map string table is missing: sdb\\user_interface.sdb"
+          }
+        ],
+        "default_button_caption": "ОК",
+        "visible_text": "ОК\nrequired global-map string table is missing: sdb\\user_interface.sdb",
+        "desktop_screenshot": {
+          "path": "runs/iteration1408-c087-map-refusal/viewer-scale2/global-map-refusal-desktop.png",
+          "dimensions": [
+            1920,
+            1080
+          ],
+          "sha256": "dfddd58b0d8a618c9636cd115fb229f2e423e5ea285b4896f0875669c2f973c4"
+        },
+        "dialog_screenshot": {
+          "path": "runs/iteration1408-c087-map-refusal/viewer-scale2/global-map-named-refusal.png",
+          "dimensions": [
+            336,
+            159
+          ],
+          "sha256": "81c8690c2c7cd7a714098a8b9fb923d22b90cbb1e5025fabb435adbcc316bca7"
+        },
+        "dismissal": {
+          "method": "wm_close_fallback",
+          "window_handle_destroyed": true,
+          "dialog_absent_before_retry": true
+        }
+      },
+      "exact_callable_restored": true,
+      "original_callable_id": 2559090307808,
+      "restored_callable_id": 2559090307808,
+      "fault_callable_id": 2559889355488,
+      "same_action_button_id": 2559886977248,
+      "same_action_command_tcl": "2559888710016open_global_map_preview",
+      "same_action_callable_id": 2559889584544,
+      "no_partial_window_or_photo": true,
+      "top_level_count_before": 0,
+      "top_level_count_after": 0,
+      "same_session_state_preserved": true,
+      "session_snapshot_equal_including_live_clock": false,
+      "clock_active_before": true,
+      "clock_active_after": true,
+      "clock_active_preserved": true,
+      "clock_progression": {
+        "before": {
+          "year": 1124,
+          "month": 5,
+          "day": 11,
+          "weekday": 0,
+          "hour": 6,
+          "minute": 13,
+          "second": 37,
+          "millisecond": 680,
+          "last_tick": 91674599,
+          "active": true,
+          "weekday_bias": 1
+        },
+        "after": {
+          "year": 1124,
+          "month": 5,
+          "day": 11,
+          "weekday": 0,
+          "hour": 6,
+          "minute": 14,
+          "second": 6,
+          "millisecond": 300,
+          "last_tick": 91675076,
+          "active": true,
+          "weekday_bias": 1
+        },
+        "monotonic": true,
+        "advanced": true
+      },
+      "session_after_refusal": {
+        "state_object_id": 2559888092096,
+        "player_object_id": 2559888305392,
+        "player_position": [
+          2088,
+          1566
+        ],
+        "owner": {
+          "present": true,
+          "person_name": "Hero",
+          "binding_object_id": 2559888301696,
+          "owner_object_id": 2559888302368,
+          "money": 1000,
+          "items": [
+            {
+              "kind": 18,
+              "item_reference": 812,
+              "amount": 1000,
+              "raw_flags": 3221225472,
+              "stack_limit": 100000000
+            }
+          ]
+        },
+        "clock_active": true,
+        "domain_state": {
+          "done": false,
+          "dialogue_admission": null,
+          "dialogue_index": null,
+          "dialogue_page_kind": null,
+          "dialogue_page": null,
+          "dialogue_reply_selected": false,
+          "dialogue_delivery": null,
+          "script_state": {},
+          "current_person_owner": {
+            "type": "inventory.ScriptPersonOwnerBinding",
+            "id": 2559888301696,
+            "fields": {
+              "person_name": "Hero",
+              "current_owner": {
+                "type": "inventory.CurrentInventory",
+                "id": 2559888302368,
+                "fields": {
+                  "items": [
+                    {
+                      "type": "inventory.CurrentItem",
+                      "id": 2559888302032,
+                      "fields": {
+                        "kind": 18,
+                        "item_reference": 812,
+                        "amount": 1000,
+                        "raw_flags": 3221225472,
+                        "stack_limit": 100000000
+                      }
+                    }
+                  ],
+                  "world_level": 0,
+                  "rng_state_after_fill": 3357800067
+                }
+              }
+            }
+          },
+          "current_quests": {
+            "type": "quest_registration.QuestRegistrations",
+            "id": 2559888303040,
+            "fields": {
+              "roots": [],
+              "pending": []
+            }
+          },
+          "current_diary": {
+            "type": "quest_registration.DiaryRegistrations",
+            "id": 2559888303376,
+            "fields": {
+              "roots": []
+            }
+          },
+          "game_clock": {
+            "type": "game_clock.GameClock",
+            "id": 2559886976016,
+            "fields": {
+              "year": 1124,
+              "month": 5,
+              "day": 11,
+              "weekday": 0,
+              "hour": 6,
+              "minute": 14,
+              "second": 6,
+              "millisecond": 300,
+              "last_tick": 91675076,
+              "active": true,
+              "weekday_bias": 1
+            }
+          },
+          "inventory_visible": false,
+          "scene_changed": false,
+          "port_only_active": false,
+          "port_only_speaker": null,
+          "carried_weight_units": 0,
+          "fresh_restart_pending": false
+        }
+      }
+    },
+    "same_action_retry": {
+      "result": "MAP_WINDOW_PUBLISHED",
+      "button_id_before_and_after": [
+        2559886977248,
+        2559886977248
+      ],
+      "command_tcl_before_and_after": [
+        "2559888710016open_global_map_preview",
+        "2559888710016open_global_map_preview"
+      ],
+      "callable_id_before_and_after": [
+        2559889584544,
+        2559889584544
+      ],
+      "exact_reader_callable_restored": true,
+      "map_window_exists": true,
+      "title": "Global map preview — PORT_ONLY",
+      "photo_size": [
+        800,
+        600
+      ]
+    },
+    "global_map_first_window": {
+      "path": "runs/iteration1408-c087-map-refusal/viewer-scale2/global-map-first-window.png",
+      "dimensions": [
+        818,
+        701
+      ],
+      "screen_rect": [
+        138,
+        161,
+        956,
+        862
+      ],
+      "fully_visible": true,
+      "sha256": "e3b9b42775c6f25a2b1b7121760e03cbac2bb3eb551bec63a423ff284512ceab"
+    },
+    "session_after_first_map": {
+      "state_object_id": 2559888092096,
+      "player_object_id": 2559888305392,
+      "player_position": [
+        2088,
+        1566
+      ],
+      "owner": {
+        "present": true,
+        "person_name": "Hero",
+        "binding_object_id": 2559888301696,
+        "owner_object_id": 2559888302368,
+        "money": 1000,
+        "items": [
+          {
+            "kind": 18,
+            "item_reference": 812,
+            "amount": 1000,
+            "raw_flags": 3221225472,
+            "stack_limit": 100000000
+          }
+        ]
+      },
+      "clock_active": true,
+      "domain_state": {
+        "done": false,
+        "dialogue_admission": null,
+        "dialogue_index": null,
+        "dialogue_page_kind": null,
+        "dialogue_page": null,
+        "dialogue_reply_selected": false,
+        "dialogue_delivery": null,
+        "script_state": {},
+        "current_person_owner": {
+          "type": "inventory.ScriptPersonOwnerBinding",
+          "id": 2559888301696,
+          "fields": {
+            "person_name": "Hero",
+            "current_owner": {
+              "type": "inventory.CurrentInventory",
+              "id": 2559888302368,
+              "fields": {
+                "items": [
+                  {
+                    "type": "inventory.CurrentItem",
+                    "id": 2559888302032,
+                    "fields": {
+                      "kind": 18,
+                      "item_reference": 812,
+                      "amount": 1000,
+                      "raw_flags": 3221225472,
+                      "stack_limit": 100000000
+                    }
+                  }
+                ],
+                "world_level": 0,
+                "rng_state_after_fill": 3357800067
+              }
+            }
+          }
+        },
+        "current_quests": {
+          "type": "quest_registration.QuestRegistrations",
+          "id": 2559888303040,
+          "fields": {
+            "roots": [],
+            "pending": []
+          }
+        },
+        "current_diary": {
+          "type": "quest_registration.DiaryRegistrations",
+          "id": 2559888303376,
+          "fields": {
+            "roots": []
+          }
+        },
+        "game_clock": {
+          "type": "game_clock.GameClock",
+          "id": 2559886976016,
+          "fields": {
+            "year": 1124,
+            "month": 5,
+            "day": 11,
+            "weekday": 0,
+            "hour": 6,
+            "minute": 14,
+            "second": 6,
+            "millisecond": 300,
+            "last_tick": 91675076,
+            "active": true,
+            "weekday_bias": 1
+          }
+        },
+        "inventory_visible": false,
+        "scene_changed": false,
+        "port_only_active": false,
+        "port_only_speaker": null,
+        "carried_weight_units": 0,
+        "fresh_restart_pending": false
+      }
+    },
+    "viewer_after_first_close": {
+      "path": "runs/iteration1408-c087-map-refusal/viewer-scale2/viewer-after-first-map-close.png",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sha256": "c78e207e8ed61352370c67861cab86801f722d96703c70c2428fe57b81f87ba3"
+    },
+    "global_map_reopened_window": {
+      "path": "runs/iteration1408-c087-map-refusal/viewer-scale2/global-map-reopened-window.png",
+      "dimensions": [
+        818,
+        701
+      ],
+      "screen_rect": [
+        164,
+        187,
+        982,
+        888
+      ],
+      "fully_visible": true,
+      "sha256": "0422df065253cd5fd1fdbcfd5552af207176e0394ff8347572831c5a0cf11ac9"
+    },
+    "global_map_reopened": {
+      "title": "Global map preview — PORT_ONLY",
+      "photo_size": [
+        800,
+        600
+      ],
+      "same_session_state_preserved": true
+    },
+    "ordinary_movement": {
+      "entrypoint": "Tk bind_all('<Key>', on_key)",
+      "keysym": "Right",
+      "before": [
+        2088,
+        1566
+      ],
+      "expected_after": [
+        2100,
+        1566
+      ],
+      "after": [
+        2100,
+        1566
+      ],
+      "core_state_preserved": true
+    },
+    "viewer_after_movement": {
+      "path": "runs/iteration1408-c087-map-refusal/viewer-scale2/viewer-after-map-movement.png",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "sha256": "c026173971e69a92e7b290119d21d069a826a182c09782f01f10a64694bca99b"
+    },
+    "quit_button_invoked": true,
+    "root_exists_after_return": false,
+    "clean_exit": true
+  },
+  "execution_post": {
+    "observer": {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1408-c087-map-refusal\\viewer-scale2\\viewer_verify.py",
+      "size": 40744,
+      "sha256": "61a2a6260fcfa7ec32a3bddab5fc35b29c3ead2d5e1039f68ff66bbc3fbe0cd4"
+    },
+    "product_code": {
+      "replay/input_play.py": {
+        "path": "C:\\re\\zlato2re\\replay\\input_play.py",
+        "size": 285101,
+        "sha256": "8560fcd929cd9dbd47af40970e39db0868dbcfd5fffedc91c5876f1432ac1ef7"
+      },
+      "replay/global_map.py": {
+        "path": "C:\\re\\zlato2re\\replay\\global_map.py",
+        "size": 4633,
+        "sha256": "248ae277d68069f1355c6b021e441f4817d860c7c41a41ad3bf1b26b25367a91"
+      },
+      "replay/sound_map.py": {
+        "path": "C:\\re\\zlato2re\\replay\\sound_map.py",
+        "size": 7711,
+        "sha256": "ab8eb3eaf637c9f59ec3fffd2405ad939ce8640b1acf6858d40f6b0d5c546319"
+      },
+      "replay/pak_reader.py": {
+        "path": "C:\\re\\zlato2re\\replay\\pak_reader.py",
+        "size": 5014,
+        "sha256": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51"
+      },
+      "replay/host_data.py": {
+        "path": "C:\\re\\zlato2re\\replay\\host_data.py",
+        "size": 392,
+        "sha256": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9"
+      },
+      "replay/scene_render.py": {
+        "path": "C:\\re\\zlato2re\\replay\\scene_render.py",
+        "size": 50791,
+        "sha256": "b10a0381e2afc8fe2201f821f881e3a781851b3cc433ac6f9424aa45d7690d4c"
+      },
+      "replay/ui_font.py": {
+        "path": "C:\\re\\zlato2re\\replay\\ui_font.py",
+        "size": 1698,
+        "sha256": "e702ad3b05c7e1f6904ba0d6ff7ece90b3c9b72f1a2f85cc4705f5bf844e42c6"
+      },
+      "automation/host_paths.py": {
+        "path": "C:\\re\\zlato2re\\automation\\host_paths.py",
+        "size": 5524,
+        "sha256": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2"
+      }
+    },
+    "configuration": {
+      "path": "C:\\re\\zlato2re\\local\\host.json",
+      "sha256": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+      "pak_data_dir": "C:\\re\\zlato2game\\Data",
+      "authoritative_zlato2": "C:\\re\\zlato2game",
+      "config_override": null,
+      "authoritative_root_override": null
+    },
+    "consumed_resources": {
+      "scripts.pak": {
+        "path": "C:\\re\\zlato2game\\Data\\scripts.pak",
+        "size": 3000694,
+        "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+        "members": {
+          "scripts\\globalmap\\region_names.scr": {
+            "size": 1063,
+            "sha256": "4e14bf0f5cecb40e9e1f5f19b0fd757b66eefb08b26a8fd5eec726fdc61f045e"
+          },
+          "scripts\\globalmap\\pictures.scr": {
+            "size": 2099,
+            "sha256": "38264f8ff40e772cda97c95bf828359b3b1946869de23fb12a6b8d7e3d7ffef3"
+          }
+        }
+      },
+      "engineres.pak": {
+        "path": "C:\\re\\zlato2game\\Data\\engineres.pak",
+        "size": 49247901,
+        "sha256": "3094dd15b99ac3c0167f7d1f8c7761db0e787544fb9eb01a85082c852278c737",
+        "members": {
+          "engineres\\globalmap\\map_visible.bmp": {
+            "size": 1921080,
+            "sha256": "e8b8ae3870648be7c05a1192658817860e7cc450ec27e0883359f568b5fe5368"
+          },
+          "engineres\\globalmap\\pictures\\1080_326.bmp": {
+            "size": 5356,
+            "sha256": "17f3594c29c5f4434f193902e1f2ba3e2b7778c4f921026f10c05f0b09543c59"
+          },
+          "engineres\\globalmap\\pictures\\1151_772.bmp": {
+            "size": 5880,
+            "sha256": "eb7ee646ebf80f0a13cc8d1747c71608c788a5169cae4c6bfedf97fcb2e0b979"
+          },
+          "engineres\\globalmap\\pictures\\1170_413.bmp": {
+            "size": 7056,
+            "sha256": "6298915aec6497f357fbf9eeaa90fd5a809886c8fec06b84e3a129b94e5902bb"
+          },
+          "engineres\\globalmap\\pictures\\117_1049.bmp": {
+            "size": 4568,
+            "sha256": "8517ec7d8d3705fb635ded4a66c6a0774b8abf03a59778094db89dd66dc1b053"
+          },
+          "engineres\\globalmap\\pictures\\121_485.bmp": {
+            "size": 4664,
+            "sha256": "3d8e87dd11e719bb107fd05f671cbc717a22719501517769761ab0bff538b1e7"
+          },
+          "engineres\\globalmap\\pictures\\124_808.bmp": {
+            "size": 4944,
+            "sha256": "683b631f72a9903aa2e19742df7c5e52120d3159132e708ac5fabaf124f8764f"
+          },
+          "engineres\\globalmap\\pictures\\1298_670.bmp": {
+            "size": 5256,
+            "sha256": "41b0728276fb609f604fa8e7533e6cb3d4f3f82d8864f649dd5b3c9bdc0e9777"
+          },
+          "engineres\\globalmap\\pictures\\1303_82.bmp": {
+            "size": 5464,
+            "sha256": "95e101ab0858d372b4494daf80d84314151e230ea562b816f9d02cf2e6a85adf"
+          },
+          "engineres\\globalmap\\pictures\\1333_933.bmp": {
+            "size": 5776,
+            "sha256": "d2b7ebb02a22dd3f9857df4fa66875d6d9b4fb799178933c78db40e4f07ddfd1"
+          },
+          "engineres\\globalmap\\pictures\\1391_454.bmp": {
+            "size": 5984,
+            "sha256": "c9d4525997a24cf7a73a4720b2f89ada7ca834e6993fa8e709f69649587b4bfc"
+          },
+          "engineres\\globalmap\\pictures\\159_730.bmp": {
+            "size": 4396,
+            "sha256": "b3863ed20532905f797accb29c37d3f75061d39157495332d80f83aac68ef058"
+          },
+          "engineres\\globalmap\\pictures\\204_944.bmp": {
+            "size": 4808,
+            "sha256": "d6af72e4e75508f7f279400912fd12f1cbfe16a1d0c09f455e71b23f525c705e"
+          },
+          "engineres\\globalmap\\pictures\\213_286.bmp": {
+            "size": 4056,
+            "sha256": "b020c619d42b1fc5931f4b01c64c5240218916f136a64a7942e12f708d6533d8"
+          },
+          "engineres\\globalmap\\pictures\\240_532.bmp": {
+            "size": 4088,
+            "sha256": "8bec924c09dcaef897316ed69bf206113db2d45f65c3315b95065613b44feda9"
+          },
+          "engineres\\globalmap\\pictures\\266_396.bmp": {
+            "size": 4472,
+            "sha256": "204974e9bd6d17d4a42f6afce77cab6ca0a07743a1c14db2e46ac399208c6f9e"
+          },
+          "engineres\\globalmap\\pictures\\300_26.bmp": {
+            "size": 4856,
+            "sha256": "ba6ef055ca004a657aac5dda36c43bae3170042b7fdab6d9ecdd543afeb8ccd9"
+          },
+          "engineres\\globalmap\\pictures\\342_202.bmp": {
+            "size": 4808,
+            "sha256": "98879a26f2909e34ff985ed22be9afd1c843bc6f8ec544703f734f981f0d7edb"
+          },
+          "engineres\\globalmap\\pictures\\366_778.bmp": {
+            "size": 4644,
+            "sha256": "db275ca1e70bc5ddad6e7a22b34a38abe21b2a77b48427dca4010a7b3d28123a"
+          },
+          "engineres\\globalmap\\pictures\\381_141.bmp": {
+            "size": 5768,
+            "sha256": "8bcf174ada81fc77d5ffcb6c081c61d8eeb88e630e40639a3ec37c0b04674215"
+          },
+          "engineres\\globalmap\\pictures\\418_412.bmp": {
+            "size": 4808,
+            "sha256": "d594339b254cb80dc1b46cf8d424d91df5ebbea1f3079982b6240c8b0603a391"
+          },
+          "engineres\\globalmap\\pictures\\418_606.bmp": {
+            "size": 5024,
+            "sha256": "351eb8d817184c023cb77b85d017f124d9863f1be71ae0d3248a68da5efe8982"
+          },
+          "engineres\\globalmap\\pictures\\435_487.bmp": {
+            "size": 4424,
+            "sha256": "caf1fc4ca833f3d71953a2cfcc7bd450314de2202e9188c27a951591315e4246"
+          },
+          "engineres\\globalmap\\pictures\\439_336.bmp": {
+            "size": 5256,
+            "sha256": "8cb5067f0a759dba8e2cac0d4473c931ae8a111d3c0dc739c9080e9f1b3dff59"
+          },
+          "engineres\\globalmap\\pictures\\536_498.bmp": {
+            "size": 4736,
+            "sha256": "5a05ca5131dfee504c533240fb899449f2dc3d982ffcb294c4757c90f16614af"
+          },
+          "engineres\\globalmap\\pictures\\580_113.bmp": {
+            "size": 4856,
+            "sha256": "2fb24ae380edc6df7877e25bf6fe310c433d554b2703b866155d5f8f9b3a4644"
+          },
+          "engineres\\globalmap\\pictures\\585_225.bmp": {
+            "size": 5044,
+            "sha256": "9e74e729b1f4bea5de2c88d0e3836d3af8774cf20bc57417b64f019cf2bb5bcb"
+          },
+          "engineres\\globalmap\\pictures\\587_716.bmp": {
+            "size": 4528,
+            "sha256": "df28986a6220cf8aa3a0e30e7701822a120a4a967b92ed5c85ec5d3db61c1041"
+          },
+          "engineres\\globalmap\\pictures\\628_50.bmp": {
+            "size": 4456,
+            "sha256": "7864685b932ae298fa4fb3824eb5c4c2d720498d44284d1a4497eb7482bb2eca"
+          },
+          "engineres\\globalmap\\pictures\\638_997.bmp": {
+            "size": 4944,
+            "sha256": "b1b5e3b64053836934d3d7cca52c3990d245313220d5d36178b6ca472828ac67"
+          },
+          "engineres\\globalmap\\pictures\\743_117.bmp": {
+            "size": 3512,
+            "sha256": "616ce5ef3e48a839d6f1ccd62e7d1e6068b0f6b35a8555290a2aa11e32b04d47"
+          },
+          "engineres\\globalmap\\pictures\\772_566.bmp": {
+            "size": 4840,
+            "sha256": "68c3ec0381fa61fcc6fb5bb7c09d32de185f203477d70509d9ba835c16c1aaf7"
+          },
+          "engineres\\globalmap\\pictures\\796_297.bmp": {
+            "size": 4536,
+            "sha256": "d72f54e1c566f5e804db3cd8fd22ff216bcf8600c6a2c62cf3d12fefb944f431"
+          },
+          "engineres\\globalmap\\pictures\\797_730.bmp": {
+            "size": 5096,
+            "sha256": "d3146b62f41ec73764d1ca8ecede8ec7a9caf51640c75f441f6f07d480eddac3"
+          },
+          "engineres\\globalmap\\pictures\\832_525.bmp": {
+            "size": 1376,
+            "sha256": "e48d870c6f310955a089aeb7d857a16f4cb8c343306553b43be90999d4bb2201"
+          },
+          "engineres\\globalmap\\pictures\\913_531.bmp": {
+            "size": 1196,
+            "sha256": "81ba55ba9d98be3c81af4e50b9a812d3793f041a37f6a94e3c86c59ed7c18b7b"
+          },
+          "engineres\\globalmap\\pictures\\96_321.bmp": {
+            "size": 4472,
+            "sha256": "0e8fd74cf36d4311fb8d502bb7cee20ba2269e70c060036a99b3ace4fb346e95"
+          },
+          "engineres\\globalmap\\pictures\\990_669.bmp": {
+            "size": 5672,
+            "sha256": "6b0ffb13ce9409082b69c420583836150fbe8f00b36a9344e1fd1e3286d0c9fa"
+          }
+        },
+        "missing_pin_members": []
+      },
+      "sdb.pak": {
+        "path": "C:\\re\\zlato2game\\Data\\sdb.pak",
+        "size": 542847,
+        "sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+        "members": {
+          "sdb\\user_interface.sdb": {
+            "size": 8641,
+            "sha256": "553bcd7385b3aaee52799e75e4a215b823ecc7712d57f18cbe229fcf3a00dcd2"
+          }
+        }
+      }
+    }
+  },
+  "pre_post_identity_equal": true,
+  "finished_utc": "2026-10-29T08:05:22Z",
+  "acceptance_result": "PASS"
+}

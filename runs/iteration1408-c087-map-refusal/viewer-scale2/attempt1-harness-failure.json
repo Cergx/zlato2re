@@ -1,0 +1,15 @@
+{
+  "attempt": 1,
+  "run_id": "iteration1408-c087-map-refusal",
+  "acceptance_result": "FAILED",
+  "phases": [],
+  "pre_post_identity_equal": true,
+  "failure": {
+    "type": "KeyError",
+    "message": "source_identity",
+    "location": "_reused_guarded_source_proof",
+    "cause": "The observer selected only the prior UI manifest's fault_refusal object, but source_identity is a top-level field."
+  },
+  "source_manifest": "runs/iteration1408-c087-map-refusal/viewer-scale2/globalmap-ui-acceptance.json",
+  "corrected_observer": "runs/iteration1408-c087-map-refusal/viewer-scale2/viewer_verify.py"
+}

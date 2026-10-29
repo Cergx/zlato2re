@@ -1,0 +1,19 @@
+{
+  "attempt": 3,
+  "run_id": "iteration1408-c087-map-refusal",
+  "acceptance_result": "FAILED",
+  "pre_post_identity_equal": true,
+  "phases": [],
+  "driver_error": {
+    "type": "NameError",
+    "message": "name 'initial' is not defined",
+    "location": "viewer_verify.py drive(), assignment to supported_session_state_before_map"
+  },
+  "reuse_gate": {
+    "reuse_valid": false,
+    "cause": "Predicate accidentally chained archive and member SHA comparisons as if archive SHA equaled member SHA; predicate corrected before the next attempt."
+  },
+  "map_action_exercised": false,
+  "manifest": "runs/iteration1408-c087-map-refusal/viewer-scale2/globalmap-ui-acceptance.json",
+  "stdout": "runs/iteration1408-c087-map-refusal/viewer-scale2/harness.stdout.txt"
+}

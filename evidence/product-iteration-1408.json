@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "iteration": 1408,
+  "cycle_id": "RE-C087",
+  "cycle_revision": 2,
+  "global_milestone": "G6",
+  "outcome": "completed",
+  "substantive_start_counted": true,
+  "iteration_scope": {
+    "method": "Close C087 acceptance groups 4 and 5 by adding a player-visible named refusal at the ordinary map action and proving one connected real-Tk lifecycle with finite actual execution pre/post identities.",
+    "new_native_runtime_or_input": false,
+    "gameplay_action_or_memory_write": false,
+    "product_tests_or_docs_changed": true,
+    "changed_files": [
+      "replay/input_play.py",
+      "replay/README.md"
+    ]
+  },
+  "reused_prior_evidence": {
+    "exact_region_crosswalk": "evidence/product-iteration-1407.json",
+    "guarded_source_refusal": "runs/iteration1407-c087-globalmap-name-join/guarded-source-refusal.json",
+    "guarded_artifact_sha256": "df9fb18985d7192596079ae67c85f35a80abd3f63150f4e40be0bcabd70388f2",
+    "reuse_valid": true,
+    "reuse_reason": "The current sdb.pak archive/member and replay/global_map.py plus replay/sound_map.py identities match the prior restored-copy proof; no guarded source intervention was repeated.",
+    "current_sdb_pak_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "current_user_interface_sdb_sha256": "553bcd7385b3aaee52799e75e4a215b823ecc7712d57f18cbe229fcf3a00dcd2"
+  },
+  "actual_tk_acceptance": {
+    "evidence": "runs/iteration1408-c087-map-refusal/viewer-scale2/globalmap-ui-acceptance.json",
+    "surface": "replay.input_play.main with the actual Tk controls and desktop ImageGrab; calculated l1_3 viewer only.",
+    "invocation": [
+      "replay.input_play.main",
+      "--play",
+      "--scale",
+      "2",
+      "--output",
+      "runs/iteration1408-c087-map-refusal/viewer-scale2/viewer-output",
+      "l1_3"
+    ],
+    "phases": [
+      "visible_named_refusal_without_partial_publication",
+      "same_action_retry_publishes_full_map",
+      "ordinary_close_reopen_same_session",
+      "ordinary_movement_after_map_reopen",
+      "actual_quit_button_clean_exit"
+    ],
+    "player_visible_refusal": {
+      "title": "Global map preview — named refusal",
+      "message": "required global-map string table is missing: sdb\\user_interface.sdb",
+      "native_dialog_visible_and_foreground": true,
+      "exact_reader_callable_restored": true,
+      "no_partial_map_window_or_photo": true,
+      "same_supported_session_state_preserved": true,
+      "active_clock_preserved_and_advanced_monotonically": true,
+      "dialog_dismissal_method": "wm_close_fallback",
+      "dialog_window_handle_destroyed_before_retry": true
+    },
+    "same_action_retry": {
+      "result": "MAP_WINDOW_PUBLISHED",
+      "same_button_and_command_callable": true,
+      "reader_callable_restored": true,
+      "map_title": "Global map preview — PORT_ONLY",
+      "map_photo_dimensions": [
+        800,
+        600
+      ]
+    },
+    "visible_map_lifecycle": {
+      "first_map_window_and_image_label_mapped_and_viewable": true,
+      "first_map_full_desktop_capture": "runs/iteration1408-c087-map-refusal/viewer-scale2/global-map-first-desktop.png",
+      "first_map_window_capture": "runs/iteration1408-c087-map-refusal/viewer-scale2/global-map-first-window.png",
+      "first_map_label_capture": "runs/iteration1408-c087-map-refusal/viewer-scale2/global-map-first-label-widget.png",
+      "reopened_map_window_and_image_label_mapped_and_viewable": true,
+      "reopened_map_full_desktop_capture": "runs/iteration1408-c087-map-refusal/viewer-scale2/global-map-reopened-desktop.png",
+      "reopened_map_window_capture": "runs/iteration1408-c087-map-refusal/viewer-scale2/global-map-reopened-window.png",
+      "reopened_map_label_capture": "runs/iteration1408-c087-map-refusal/viewer-scale2/global-map-reopened-label-widget.png",
+      "same_session_supported_state_preserved": true
+    },
+    "ordinary_movement": {
+      "entrypoint": "Tk bind_all('<Key>', on_key)",
+      "key": "Right",
+      "before": [
+        2088,
+        1566
+      ],
+      "after": [
+        2100,
+        1566
+      ],
+      "expected_after": [
+        2100,
+        1566
+      ],
+      "core_state_preserved": true
+    },
+    "clean_exit": true,
+    "game_or_dxwnd_launched": false
+  },
+  "execution_identity_bracket": {
+    "manifest": "runs/iteration1408-c087-map-refusal/viewer-scale2/globalmap-ui-acceptance.json",
+    "started_utc": "2026-10-29T08:12:13Z",
+    "finished_utc": "2026-10-29T08:12:19Z",
+    "pre_post_identity_equal": true,
+    "execution_pre": {
+      "observer": {
+        "path": "runs/iteration1408-c087-map-refusal/viewer-scale2/viewer_verify.py",
+        "size": 43221,
+        "sha256": "6257f5784ec5efdd3a598fbb009a8f293d52836fba6c4d0b175d372d011ab97e"
+      },
+      "product_code_sha256": {
+        "replay/input_play.py": "8afda3569d318e69b192cdec41640792d7e3843e7f1365383eede4bd47a2fcbb",
+        "replay/global_map.py": "248ae277d68069f1355c6b021e441f4817d860c7c41a41ad3bf1b26b25367a91",
+        "replay/sound_map.py": "ab8eb3eaf637c9f59ec3fffd2405ad939ce8640b1acf6858d40f6b0d5c546319",
+        "replay/pak_reader.py": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+        "replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+        "replay/scene_render.py": "b10a0381e2afc8fe2201f821f881e3a781851b3cc433ac6f9424aa45d7690d4c",
+        "replay/ui_font.py": "e702ad3b05c7e1f6904ba0d6ff7ece90b3c9b72f1a2f85cc4705f5bf844e42c6",
+        "automation/host_paths.py": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2"
+      },
+      "configuration": {
+        "path": "local/host.json",
+        "sha256": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0"
+      },
+      "consumed_resources": {
+        "scripts.pak": {
+          "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+          "members": {
+            "scripts\\globalmap\\region_names.scr": "4e14bf0f5cecb40e9e1f5f19b0fd757b66eefb08b26a8fd5eec726fdc61f045e",
+            "scripts\\globalmap\\pictures.scr": "38264f8ff40e772cda97c95bf828359b3b1946869de23fb12a6b8d7e3d7ffef3"
+          }
+        },
+        "engineres.pak": {
+          "sha256": "3094dd15b99ac3c0167f7d1f8c7761db0e787544fb9eb01a85082c852278c737",
+          "members": {
+            "engineres\\globalmap\\map_visible.bmp": "e8b8ae3870648be7c05a1192658817860e7cc450ec27e0883359f568b5fe5368"
+          },
+          "full_globalmap_picture_member_pin_set": "Recorded as individual member SHA-256 values in execution_pre.consumed_resources.engineres.pak.members in the referenced acceptance manifest."
+        },
+        "sdb.pak": {
+          "sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+          "members": {
+            "sdb\\user_interface.sdb": "553bcd7385b3aaee52799e75e4a215b823ecc7712d57f18cbe229fcf3a00dcd2"
+          }
+        }
+      }
+    },
+    "execution_post": {
+      "same_hashes_as_execution_pre": true,
+      "complete_post_values": "See execution_post in the referenced acceptance manifest; pre_post_identity_equal is true."
+    }
+  },
+  "c087_acceptance": {
+    "unchanged": true,
+    "satisfied_acceptance_groups": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "groups_1_through_3": "Retained Iteration1407 package crosswalk, readable real-Tk map/reopen, ordinary continuation, guarded-copy source refusal and exact restoration evidence remain valid.",
+    "groups_4_and_5": "Iteration1408 supplies the player-visible named refusal with no partial map/session mutation, exact callable restoration and same-action retry, plus finite matching actual execution pre/post identities for product code, observer, configuration, and consumed resources.",
+    "unmet_acceptance_groups": []
+  },
+  "verification": {
+    "real_tk_consumer": "The actual viewer completed the five recorded lifecycle phases; full-desktop first/reopened map screenshots show the raised map window. The modal refusal was visible and foregrounded; dialog cleanup used the recorded WM_CLOSE fallback, with HWND destruction verified before retry.",
+    "focused_unit_tests": "Not rerun in Iteration1408; Iteration1407 retained `python -B -m unittest tests.test_global_map tests.test_dialogue` (15 tests OK).",
+    "guarded_project_copy": "Reused unchanged Iteration1407 removal/restore/fresh-reader proof only after current PAK/member and renderer/text-reader identities matched.",
+    "protected_inputs": "Configured source archives were read-only; no GoldenLand or DXWnd process was launched and no protected input mutation was performed."
+  },
+  "review_boundary": {
+    "cycle": "RE-C087",
+    "revision": 2,
+    "baseline_iteration": 1406,
+    "review_baseline": 1407,
+    "interval_N": 3,
+    "cycle_starts_after_this_iteration": 2,
+    "starts_since_review": 1,
+    "remaining_in_cycle": 8,
+    "review_due_now": false,
+    "early_review_triggered": true,
+    "review_request_status": "pending",
+    "review_decision": "pending",
+    "review_by_iteration": 1410,
+    "review_reason": "Review requested through tools/re_workflow.py request-review because unchanged original C087 acceptance is met across Iterations 1407-1408; no decision has been returned."
+  },
+  "product_evidence": "evidence/product-iteration-1408.json",
+  "iteration_report": "runs/iteration1408-c087-map-refusal/iteration-report.md",
+  "state_integrity": {
+    "recorded_at_iteration": 1408,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "lessons_added_or_removed": false
+  },
+  "next": "Early C087 r2 review is pending; dispatch one fresh verified re-strategist @slow review before starting Iteration1409, then apply its executable decision and continue. C087 remains open; whole project incomplete."
+}

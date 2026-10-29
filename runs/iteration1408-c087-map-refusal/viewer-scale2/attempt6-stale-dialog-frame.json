@@ -1,0 +1,12 @@
+{
+  "attempt": 6,
+  "run_id": "iteration1408-c087-map-refusal",
+  "harness_verdict": "PASS",
+  "visual_audit": "NOT ACCEPTED",
+  "evidence": {
+    "manifest_copy": "runs/iteration1408-c087-map-refusal/viewer-scale2/attempt6-title-match-wait/globalmap-ui-acceptance.json",
+    "first_map_window_copy": "runs/iteration1408-c087-map-refusal/viewer-scale2/attempt6-title-match-wait/global-map-first-window.png",
+    "first_map_window_sha256": "3db2624c853c01f286657135476f5f1c0aba2e9a60ae4747771d828d2c8a538a"
+  },
+  "observation": "The post-retry map-window crop still contains a clipped refusal-dialog frame although the observer's title-based HWND lookup returned absent. The gate does not yet prove the original dialog HWND was destroyed and the compositor settled before map capture. Next run will click the native OK control, wait on the original HWND with IsWindow, then allow a repaint interval before retry capture."
+}

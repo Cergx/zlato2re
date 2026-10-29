@@ -1,0 +1,12 @@
+{
+  "attempt": 5,
+  "run_id": "iteration1408-c087-map-refusal",
+  "harness_verdict": "PASS",
+  "visual_audit": "NOT ACCEPTED",
+  "evidence": {
+    "manifest_copy": "runs/iteration1408-c087-map-refusal/viewer-scale2/attempt5-pre-close-order/globalmap-ui-acceptance.json",
+    "first_map_window_copy": "runs/iteration1408-c087-map-refusal/viewer-scale2/attempt5-pre-close-order/global-map-first-window.png",
+    "first_map_window_sha256": "b42fb3c7669e024c60601cde4ab00f245f8d695f1b0804a892b6deb1a74f728a"
+  },
+  "observation": "The first-map-window capture still contains the named refusal dialog over the map window. The prior observer sent WM_COMMAND/IDOK and only posted a WM_CLOSE fallback without waiting for the dialog HWND to disappear; retry sequencing is therefore not proven."
+}

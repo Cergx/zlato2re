@@ -1,0 +1,23 @@
+{
+  "attempt": 2,
+  "run_id": "iteration1408-c087-map-refusal",
+  "acceptance_result": "FAILED",
+  "failure": {
+    "type": "TypeError",
+    "message": "Object of type Tcl_Obj is not JSON serializable",
+    "location": "json.dumps(output) while writing globalmap-ui-acceptance.json",
+    "traceback_path": "runs/iteration1408-c087-map-refusal/viewer-scale2/harness.stderr.txt"
+  },
+  "observed_pixels": {
+    "pre_map": "runs/iteration1408-c087-map-refusal/viewer-scale2/viewer-before-map.png",
+    "named_refusal_dialog": "runs/iteration1408-c087-map-refusal/viewer-scale2/global-map-named-refusal.png",
+    "desktop_with_dialog": "runs/iteration1408-c087-map-refusal/viewer-scale2/global-map-refusal-desktop.png"
+  },
+  "not_observed": [
+    "successful same-action retry",
+    "map close and reopen",
+    "ordinary movement continuation",
+    "clean Quit-button exit",
+    "serialized full lifecycle identity manifest"
+  ]
+}
