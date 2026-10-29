@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "cycle_id": "RE-C083",
+  "cycle_revision": 2,
+  "global_milestone": "G3",
+  "iteration": 1378,
+  "outcome": "partial",
+  "substantive_start_counted": true,
+  "c083_acceptance": {
+    "unchanged": true,
+    "requirements": [
+      "one native-backed nonlethal LIFE consequence in the existing RL_5 viewer",
+      "same-session settled walk plus current-camera Zemfira entry/close after the attack",
+      "invalid/stale refusal and single-application fault coverage"
+    ],
+    "satisfied_this_iteration": []
+  },
+  "classification": {
+    "reproduced_product_regressions": [],
+    "planned_product_capability_gap": "The existing RL_5 viewer still lacks an attack command and native-backed LIFE application; Iter1375 observed an unknown-command refusal with unchanged state. This is a planned capability gap, not a reproduced regression.",
+    "remaining_evidence_gaps": [
+      "No ordinary legal current target or target-specific attack admission is bound. Iter1377 source ID1/key1 and candidates ID2/ID3 remain leads; the single prior point miss is not generalized.",
+      "The calculator receiver is identified, but the selected source actor+0x109c value and its actual DAT_14088df8 row are not bound to the RL_5 instance; no loaded action/resource branch is selected in evidence.",
+      "No target-specific nonlethal upper bound, ordinary native action/result/LIFE delta, post-action walk/Zemfira entry-close, or required refusal/fault acceptance is established."
+    ],
+    "checker_or_query_failures_this_iteration": [
+      "The disposable Ghidra FuncAt query for Server 0x140557d0 returned NO FUNCTION and runner verification lacked its positive marker. The full existing Server disassembly contains a body at that vtable target with return paths; this is a Ghidra function-boundary/query limitation, not evidence of absent code or a game failure."
+    ],
+    "tool_failures": []
+  },
+  "supersession": {
+    "corrected_key": "C083_ITER1376_GROUPED_CALCULATOR_INPUT_FEASIBILITY.existing_calculator_contract.admission_and_configuration",
+    "status": "The Iter1376 calculator vtable receiver was misattributed to the source actor; the old field is explicitly marked SUPERSEDED and replaced with the corrected receiver contract.",
+    "replacement": "FUN_1401bbcc passes DAT_14088e00 to FUN_14055c58 as this. FUN_1402fdc0 constructs that calculator receiver; FUN_140584f4 installs vtable 0x140928c0. Its +0x14 target is FUN_14053e08 and +0x50 target is 0x140557d0. FUN_14055c58 retains the source+0x1504 versus FUN_1400a014 comparison, gates param_1[2] with the receiver+0x50 mask, and selects the DAT_14088df8 row through receiver+0x14; no row defaults to numeric branch 0x40. FUN_14053e08 resolves the source actor key, requires a type2 record and reads actor+0x109c as the DAT_14088df8 lookup key. The RL_5 runtime value and selected row remain unknown. The source actor type2 vtable+0x14 resolves to FUN_14018e3c cleanup, not the calculator selector. No loaded branch or target-specific nonlethal bound is established."
+  },
+  "reused_case": {
+    "source": "Retained Iter1377 screenshot-gated slot1 observation: owner-selected party slot0 -> Client ID1 Cergx -> Server key1 LIFE80.",
+    "target_limit": "Iter1377 observed one point-specific hover miss. Client IDs2/3 and Server keys2/3 remain leads, not legally attackable targets. Iter1378 used no new runtime, observer variant, coordinate or action.",
+    "source_dynamic_row": "Server source actor+0x109c and the selected DAT_14088df8 row were not observed."
+  },
+  "early_review_assessment": {
+    "triggered": false,
+    "reason": "No C083 outcome was achieved; correcting the receiver refines rather than materially invalidates the in-plan route; no repeated equivalent failure with no useful in-plan alternative is established. The scheduled review remains due by1379.",
+    "required_review_topics": [
+      "evidence completeness against unchanged C083 acceptance",
+      "verification proportionality to the gameplay task",
+      "repeated fragmentation and no-product starts",
+      "gameplay value and priority of the next direction"
+    ]
+  },
+  "new_requirement_or_test_floor": false,
+  "verification": {
+    "static_analysis": "Read-only Ghidra queries, constructor/vtable data and existing full Server disassembly; artifacts listed in the central correction record.",
+    "new_runtime_or_gameplay_input": false,
+    "new_consumer_run": false,
+    "product_files_changed": [],
+    "permanent_tests_changed": [],
+    "docs_changed": []
+  },
+  "iteration_report": "runs/iteration1378-c083-input-receiver/iteration-report.md",
+  "state_integrity": {
+    "recorded_at_iteration": 1378,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135
+  },
+  "next": "Continue C083 r2 without changing acceptance. The next substantive start is the scheduled interval-boundary attempt: one joined target/configuration/action feasibility stage, implementing only if existing evidence supports the legal target and target-specific nonlethal bound. No observer/coordinate variants. Otherwise record the exact blocker and complete the re-strategist review by1379, assessing evidence completeness, proportionality, fragmentation and gameplay value."
+}

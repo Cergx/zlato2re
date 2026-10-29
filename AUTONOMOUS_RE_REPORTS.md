@@ -102,3 +102,17 @@ All screenshot gates passed. The disposable run completed with HKCU restored, wo
 
 No product regression or C083 gate met; original acceptance unchanged. Attack capability and target/config/input/bound evidence gaps remain. No code/tests/docs changed. Next: bind one target from a supported same-session identity route, not coordinate variants; decode only its selected calculation branch and implement once a legal nonlethal route is proven.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1378, "iteration_id": "Iteration1378", "cycle_id": "RE-C083", "started_utc": "2026-10-28T23:56:33.526769+00:00"} -->
+
+<!-- re-report {"iteration": 1378, "iteration_id": "Iteration1378", "cycle_id": "RE-C083", "outcome": "partial", "body_sha256": "4d4b439cd6fff38a7248d5aec53b02fad3b370f354b1e429cd94c2ef8083102f"} -->
+# Iteration1378 — C083 calculator receiver correction
+
+Outcome: PARTIAL. RE-C083 r2/G3/N3; start6/10, interval2/3; scheduled review due by1379. This recovers the existing start; no new start, plan revision or acceptance change.
+
+One grouped static trace corrected Iter1376’s receiver attribution. `FUN_1401bbcc` passes `DAT_14088e00` to `FUN_14055c58`; `FUN_1402fdc0` constructs that calculator object with vtable `0x140928c0`. Its `+0x14` selector is `FUN_14053e08`; its `+0x50` mask method is at `0x140557d0`. The Server type2 actor vtable `0x1408e4a8 + 0x14` resolves to cleanup routine `FUN_14018e3c`, not the calculator selector. The calculator still compares source `+0x1504` against `FUN_1400a014`, gates `param_1[2]` using the receiver’s mask, and selects `DAT_14088df8` rows via receiver `+0x14`; the no-row numeric fallback `0x40` remains. `FUN_14053e08` resolves the source key, requires type2, and reads actor `+0x109c` as the row lookup key. The actual RL_5 value and selected row remain unobserved.
+
+Ghidra `FuncAt` at `0x140557d0` returned no function. The existing full Server disassembly has code at the vtable target and its return paths; this is an analyzer function-boundary limitation, not absence of code. No runtime capture or input was repeated: retained Iter1377 evidence binds selected source ID1/key1 at LIFE80, but not a legal target, selected row, actual branch or target-specific nonlethal bound. The prior point miss remains point-specific.
+
+No product regression or C083 acceptance gate was established. The viewer’s attack capability remains a planned gap. No product code, tests or docs changed; no gameplay input, memory write or save. Early review is not triggered: this correction refines, rather than materially invalidates, the route; no C083 outcome or repeated equivalent failure with no useful in-plan alternative is established. At the scheduled review boundary by1379, the reviewer must assess evidence completeness, verification proportionality, repeated fragmentation/no-product starts, and gameplay value. Original C083 acceptance remains unchanged; the whole project remains incomplete.
+<!-- /re-report -->
