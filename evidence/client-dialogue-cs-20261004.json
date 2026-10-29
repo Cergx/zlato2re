@@ -26215,5 +26215,89 @@
       "state_lesson_count": 135
     },
     "next": "Iter1400: joined drive through the cached path (overview open, two views, movement arrival, Zemfira projection, refusal/fault at the shared edge)."
+  },
+  "C085_ITER1400_CACHED_DRIVE": {
+    "schema_version": 1,
+    "cycle_id": "RE-C085",
+    "cycle_revision": 3,
+    "global_milestone": "G2",
+    "iteration": 1400,
+    "outcome": "partial",
+    "substantive_start_counted": true,
+    "c085_acceptance": {
+      "unchanged": true,
+      "requirements": [
+        "resource-backed scene overview with live camera/mover markers and click-to-camera",
+        "same-session supported movement plus current-camera Zemfira continuation",
+        "invalid/unsupported refusal and single-application fault coverage"
+      ],
+      "satisfied_this_iteration": []
+    },
+    "joined_acceptance_crosswalk": [
+      {
+        "requirement": "resource-backed scene overview with live camera/mover markers and click-to-camera",
+        "status": "MET-HEADLESS",
+        "existing_evidence": [
+          "runs/iteration1400-c085-cached-drive/viewer-scale1/acceptance.json: fitted cache, overlay-only refresh, shared-action landing, two views incl. edge clamp, outside refusal (17/17)."
+        ],
+        "classification": "MET headlessly; viewer pixels unclaimed."
+      },
+      {
+        "requirement": "same-session supported movement plus current-camera Zemfira continuation",
+        "status": "PARTIAL",
+        "existing_evidence": [
+          "Arrival (74,81) with moving=False; current-camera marker resolves. Order route not driven."
+        ],
+        "classification": "PARTIAL. Arrival + projection proven through the cached path."
+      },
+      {
+        "requirement": "invalid/unsupported refusal and single-application fault coverage",
+        "status": "MET-HEADLESS",
+        "existing_evidence": [
+          "Full-state refusals; shared-edge fault retry applies once."
+        ],
+        "classification": "MET headlessly; real failure injection absent."
+      }
+    ],
+    "product_and_tool_classification": {
+      "reproduced_product_regressions": [],
+      "planned_product_capability_gap": "Zemfira order route, GUI pixels, scale-2 rendering remain.",
+      "historical_observer_or_query_limits": [
+        "Attended session: headless only."
+      ],
+      "new_checker_or_query_failures": [],
+      "new_requirements_or_test_floor": false
+    },
+    "iteration_scope": {
+      "method": "Joined headless drive through the fitted-cache path; no viewer edits.",
+      "new_native_runtime_or_input": false,
+      "gameplay_action_or_memory_write": false,
+      "product_tests_or_docs_changed": false,
+      "reason_no_action": "Drive iteration; order route deferred."
+    },
+    "verification": {
+      "cached_drive": "17/17 checks pass, arrival (74,81), errors empty.",
+      "runtime_cleanup": "No game launch; no cleanup required."
+    },
+    "review_boundary": {
+      "cycle": "RE-C085",
+      "revision": 3,
+      "baseline_iteration": 1398,
+      "review_baseline": 1398,
+      "interval_N": 3,
+      "cycle_starts_after_this_iteration": 8,
+      "starts_since_review": 2,
+      "remaining_in_cycle": 2,
+      "review_due_now": false,
+      "early_review_triggered": false,
+      "scheduled_review_after": 1401
+    },
+    "iteration_report": "runs/iteration1400-c085-cached-drive/iteration-report.md",
+    "state_integrity": {
+      "recorded_at_iteration": 1400,
+      "state_max_lesson": 136,
+      "state_lesson_count": 135
+    },
+    "next": "Iter1401 (final r3 start, review due): Zemfira order route + GUI-pixel proof when unattended, or request mandatory review."
   }
 }

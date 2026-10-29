@@ -1,0 +1,102 @@
+{
+  "checks": [
+    {
+      "name": "backing-cached",
+      "passed": true,
+      "detail": "(239, 212)"
+    },
+    {
+      "name": "backing-sized",
+      "passed": true,
+      "detail": "[(239, 212), (119, 106)]"
+    },
+    {
+      "name": "overlay-differs",
+      "passed": true,
+      "detail": "(239, 212)"
+    },
+    {
+      "name": "cache-unmutated",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "shared-action-lands",
+      "passed": true,
+      "detail": "[(176, 294), (89, 171)]"
+    },
+    {
+      "name": "follow-disabled",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "two-views-distinct",
+      "passed": true,
+      "detail": "[(89, 171), (176, 342)]"
+    },
+    {
+      "name": "edge-clamped",
+      "passed": true,
+      "detail": "(176, 342)"
+    },
+    {
+      "name": "mover-unchanged",
+      "passed": true,
+      "detail": "(882, 733)"
+    },
+    {
+      "name": "movement-admitted",
+      "passed": true,
+      "detail": "(74, 81)"
+    },
+    {
+      "name": "movement-arrived",
+      "passed": true,
+      "detail": "[(74, 81), (74, 81)]"
+    },
+    {
+      "name": "zemfira-marker",
+      "passed": true,
+      "detail": "[598, 502]"
+    },
+    {
+      "name": "overview-current",
+      "passed": true,
+      "detail": "[239, 212]"
+    },
+    {
+      "name": "out-of-domain-refuses",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "outside-overview-refuses",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "refusal-no-mutation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "fault-retry-shared-edge",
+      "passed": true,
+      "detail": "(0, 0)"
+    }
+  ],
+  "errors": [],
+  "arrival_cell": [
+    74,
+    81
+  ],
+  "source_identity": {
+    "replay/scene_overview.py": "7f91a34ca843a1cc5dbd416412f8accd4271a2f933cb75d56de1f1c3c3b2ccb2",
+    "replay/input_play.py": "6dd8937df729bf597a88db38a8c38271edfda1b1c2c381a78fcd52a8b90ad300",
+    "replay/ground_movement.py": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+    "replay/dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+    "evidence/scenarios/slot1-rl5-movement.json": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482"
+  },
+  "harness_sha256": "ddda97b835b05b8a80ad7ad3a9bc8fede912c7bb65078a029362a773f20d7227"
+}

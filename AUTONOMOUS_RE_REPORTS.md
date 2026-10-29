@@ -202,3 +202,26 @@ Outcome: PARTIAL. Start7/10, r3 interval1/3. Fitted per-scene/size backing cache
 
 Iter1400: joined drive through the cached path (overview open, two views, movement arrival, Zemfira projection, refusal/fault at the shared edge).
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1400, "iteration_id": "Iteration1400", "cycle_id": "RE-C085", "started_utc": "2026-10-29T04:11:36.470964+00:00"} -->
+
+<!-- re-report {"iteration": 1400, "iteration_id": "Iteration1400", "cycle_id": "RE-C085", "outcome": "partial", "body_sha256": "ea742b86d521fbafe1743c36695fe7879202cf037af28bb105e8086da91425ec"} -->
+# Iteration1400 — C085 cached-path joined drive
+
+Outcome: PARTIAL. Start8/10, r3 interval2/3. Joined headless acceptance 17/17 through the fitted-cache path. Order route, GUI pixels, scale-2 rendering remain.
+
+## Acceptance crosswalk
+
+1. **Overview + click-to-camera — MET headlessly.** Fitted cache per scene/size, overlay-only refresh with clean cache, shared-action landing, two views incl. edge clamp, outside refusal.
+2. **Movement + Zemfira — PARTIAL.** Arrival (74,81) with moving=False; current-camera marker resolves. Order route not driven.
+3. **Refusal/fault — MET headlessly.** Full-state refusals; shared-edge fault retry applies once.
+
+## Verification
+
+- `runs/iteration1400-c085-cached-drive/viewer-scale1/acceptance.json`: 17/17, errors empty.
+- Attended session: headless only, no foreground steal, no screen-grab claim.
+
+## Next
+
+Iter1401 (final r3 start, review due): Zemfira order route + GUI-pixel proof when unattended, or request mandatory review.
+<!-- /re-report -->
