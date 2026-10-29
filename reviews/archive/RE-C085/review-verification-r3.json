@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C085",
+  "superseded_revision": 3,
+  "successor_revision": 4,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "checks": {
+    "verbatim_plan_archive_matches_preedit_hash": true,
+    "verbatim_reports_archive_matches_preedit_hash": true,
+    "all_report_bytes_after_first_line_identical": true,
+    "acceptance_section_byte_identical": true,
+    "all_nine_starts_and_reports_preserved": true,
+    "all_nine_outcomes_partial": true,
+    "unfinished_iteration_ids": [],
+    "metadata_agrees": true,
+    "factual_state_high_water": 1401,
+    "pending_review_preserved": true,
+    "archives_hashes_verified": true,
+    "protected_owner_and_product_files_unchanged": true
+  },
+  "recorded_source_pins_match_current": {
+    "1400": {
+      "replay/scene_overview.py": true,
+      "replay/input_play.py": true,
+      "replay/ground_movement.py": true,
+      "replay/dialogue_entry.py": true,
+      "evidence/scenarios/slot1-rl5-movement.json": true
+    },
+    "1401": {
+      "replay/input_play.py": true,
+      "replay/dialogue_entry.py": true,
+      "replay/party.py": true,
+      "evidence/scenarios/slot1-rl5-movement.json": true
+    }
+  },
+  "protected_file_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "0a7a32b9b0b96d54df50724296b89021c9b3657f3d485860567f0cc2b177e3a8",
+    "reviews/workflow-status.json": "2c11733e43408926faeab10f022115743f87ea5bee1c496ed859404b6a05da29",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "87faa5df2ffc16e26ce275427049bf27877c60e57563b28a73ea1a6e22e8a1e5",
+    "replay/input_play.py": "6dd8937df729bf597a88db38a8c38271edfda1b1c2c381a78fcd52a8b90ad300",
+    "replay/scene_overview.py": "7f91a34ca843a1cc5dbd416412f8accd4271a2f933cb75d56de1f1c3c3b2ccb2"
+  },
+  "scope_note": "Read/hash/metadata/accounting verification only, no product runtime/research/tests/builds. Current publication present; remaining source gaps are not reproduced runtime regressions. Parent independently verifies actual bridge role/identity/success/usage/result.",
+  "reporter_required": false
+}

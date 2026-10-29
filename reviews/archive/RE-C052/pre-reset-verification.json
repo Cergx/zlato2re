@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "status": "verified_before_report_reset",
+  "cycle_id": "RE-C052",
+  "next_cycle": "RE-C053",
+  "archives_byte_equal": true,
+  "canonical_bodies_verified": 10,
+  "all_start_report_ids": [
+    1190,
+    1191,
+    1192,
+    1193,
+    1194,
+    1195,
+    1196,
+    1197,
+    1198,
+    1199
+  ],
+  "all_outcomes": "partial",
+  "no_unfinished_iterations": true,
+  "old_active_reports_unchanged_at_check": true,
+  "old_plan_sha256": "09a9e12cfae7a4c8a8baefec65b124156eeb5a972780b8d658a97079ef63b5a1",
+  "old_reports_sha256": "c29f6f7eb97cf6a65e93da3e7c5ace4ab07e141908bad60ecd50f969e11c3aed",
+  "next_plan": {
+    "cycle_id": "RE-C053",
+    "revision": 1,
+    "status": "active",
+    "type": "calculated clock hold/resume integration",
+    "global_milestone": "G1",
+    "baseline_iteration": 1199,
+    "review_baseline": 1199,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C052-r3.md"
+  },
+  "owner_sha256_before_reset": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "13a47ca30b3b689649c3778fa6dd22dd994ce2cf6fd4120da16bcb1ea7461552",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "ac821c42acd926391e76c752cb665d1b46d11042fab0261729439656c025fa56",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "a76a1463fd8dc9f013ef4c73a8283a6e31d28afc86ed4a7b54394642794b98d3",
+    "reviews/review-RE-C052-r3.md": "2bc5f1846bcada4af9353da681fcef63238e375371e1a1a1765596d93807842d",
+    "reviews/archive/RE-C052/closure.json": "e8c21560ce13d356a6281f647c7e1d3d55058c4d190f751bb2e4c5b49b30914b",
+    "reviews/archive/RE-C052/reporter-inputs.json": "13ce73211f719d8df10ba5dd9a6bae81ff0dc715200467b0733ca159310231d9"
+  },
+  "unchanged_nonowner_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "484c4f5a02ccf5fdf0ca526dcfed0df5ee78970a0f7e6acda8081d28ad449077",
+    "reviews/workflow-status.json": "3dc45a0336d89f1ec79394e8f7f90885efe559ad9337591555b880d84764841b",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "b544a9dfcae97057f33f78beaac9fdfc1130f239591915b399aebe717c363fb3",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "replay/input_play.py": "f144b0ef086aa3f7db7028d4aebd67b7b64e952b0e48c96d29658f815f47661f",
+    "replay/game_clock.py": "da04aa3a1892ccbd59e7819083fa82338e537c1e1994ce07c4c411f280c420de"
+  },
+  "unchanged_prior_revision_artifacts": {
+    "reviews/archive/RE-C052/iteration-reports-through-r1.md": "5de8f891f913928c8b0c010b935fe51198778240e6110af9388604ed7c61e6f2",
+    "reviews/archive/RE-C052/iteration-reports-through-r2.md": "83c05e23ae7c158fc1b04ced28512dfe64a525103c14dbd18346dce149dab260",
+    "reviews/archive/RE-C052/revision1-closure.json": "b634154d60dafb22d2ab1b9aa306edb17ca9a7a89e3f72d0aee935f6609340ce",
+    "reviews/archive/RE-C052/revision2-closure.json": "ed50cb63fe2aaf974cb35769548d6343daafc6756850a2dbe2ea582445468b1d",
+    "reviews/archive/RE-C052/revision2-verification.json": "1c695c95535d098cc7c9822201e6f272795ae9cf5336f608591690558ced9f56",
+    "reviews/archive/RE-C052/revision3-verification.json": "dcccd6a57683c5dcf77ba36167ee9e89991996a55d85c742c03fa0eb3fcf7343",
+    "reviews/archive/RE-C052/task-plan-r1.md": "024b4fc539cb21644e8a32833acb7709022367f99801038d28cd690f55c9a261",
+    "reviews/archive/RE-C052/task-plan-r2.md": "8ba1e4a0c66cb2e42d4bf41fc0b40a1193d9adf42ec0285abec9e5cd1a3f371c"
+  },
+  "retained_manifests_verified_sha256": {
+    "runs/iteration1197-c052-joined-journal/joined-journal-scale1-manifest.json": "cdabe32f2c61d2a4e4f05d28cbd3cb35610467935dd3276451e70506a08b65dc",
+    "runs/iteration1195-c052-journal-connection/attempt2-key-connection-ablation-scale1-manifest.json": "1786246c95d08876d6fa9189542601fac8e600fdd531f7b171ba274b037bd49b",
+    "runs/iteration1195-c052-journal-connection/attempt2-key-connection-ablation-scale2-manifest.json": "4ad43c4223c93dbab99cf1f44847a338d303884d708ffde0f4435df805097544"
+  },
+  "verification_scope": "Static retained-artifact inspection/images and accounting/hash validation;not runtime,tests,builds,agents,activation or routing proof.",
+  "reset_authority": "Required strategist archive-before-reset under AGENTS.md/cycle protocol;assignment over-narrow no-REPORTS-edit restriction not followed."
+}

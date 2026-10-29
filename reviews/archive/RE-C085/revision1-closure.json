@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_closure",
+  "cycle_id": "RE-C085",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded_revision",
+  "cycle_closed": false,
+  "closed_cycle": null,
+  "baseline_iteration": 1392,
+  "review_baseline": 1392,
+  "interval_N": 3,
+  "interval_iterations": [
+    1393,
+    1394,
+    1395
+  ],
+  "actual_iterations": [
+    1393,
+    1394,
+    1395
+  ],
+  "counted_cycle_starts": 3,
+  "cycle_hard_max": 10,
+  "outcomes": {
+    "partial": 3
+  },
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "unfinished_iteration_ids": [],
+  "acceptance_met": false,
+  "project_complete": false,
+  "acceptance_changed": false,
+  "decision": "revise_approach",
+  "successor_review_baseline": 1395,
+  "successor_review_budget": 3,
+  "mandatory_review_by": 1398,
+  "accounting_note": "Canonical markers override stale zero-start header prose. All starts/reports preserved verbatim; same outcome remains open.",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C085/task-plan-r1.md",
+      "sha256": "61762b13672b5bab314075535bf678dce2a3fa07e000096b8e679d52eb738b1b"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C085/iteration-reports-pre-r2.md",
+      "sha256": "3893e1a3294d18c254e413aab94e3c263cb0358feccec6878eb3a87f5fe6b0e3"
+    }
+  ]
+}

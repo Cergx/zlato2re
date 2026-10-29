@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C075",
+  "final_revision": 3,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "iteration_range": [
+    1303,
+    1309
+  ],
+  "iterations": [
+    1303,
+    1304,
+    1305,
+    1306,
+    1307,
+    1308,
+    1309
+  ],
+  "counted_starts": 7,
+  "finalized_reports": 7,
+  "unfinished_iterations": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "research_only_iteration_ids": [],
+  "partial_iteration_ids": [
+    1307
+  ],
+  "completed_iteration_ids": [
+    1303,
+    1304,
+    1305,
+    1306,
+    1308,
+    1309
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1303,
+      "iteration_id": "Iteration1303",
+      "cycle_id": "RE-C075",
+      "started_utc": "2026-10-27T21:30:51.041980+00:00"
+    },
+    {
+      "iteration": 1304,
+      "iteration_id": "Iteration1304",
+      "cycle_id": "RE-C075",
+      "started_utc": "2026-10-27T22:02:52.353050+00:00"
+    },
+    {
+      "iteration": 1305,
+      "iteration_id": "Iteration1305",
+      "cycle_id": "RE-C075",
+      "started_utc": "2026-10-27T22:19:31.502205+00:00"
+    },
+    {
+      "iteration": 1306,
+      "iteration_id": "Iteration1306",
+      "cycle_id": "RE-C075",
+      "started_utc": "2026-10-27T22:27:51.473278+00:00"
+    },
+    {
+      "iteration": 1307,
+      "iteration_id": "Iteration1307",
+      "cycle_id": "RE-C075",
+      "started_utc": "2026-10-27T22:36:17.790114+00:00"
+    },
+    {
+      "iteration": 1308,
+      "iteration_id": "Iteration1308",
+      "cycle_id": "RE-C075",
+      "started_utc": "2026-10-27T22:39:20.582408+00:00"
+    },
+    {
+      "iteration": 1309,
+      "iteration_id": "Iteration1309",
+      "cycle_id": "RE-C075",
+      "started_utc": "2026-10-27T23:01:08.976643+00:00"
+    }
+  ],
+  "recorded_outcomes": {
+    "1303": "completed",
+    "1304": "completed",
+    "1305": "completed",
+    "1306": "completed",
+    "1307": "partial",
+    "1308": "completed",
+    "1309": "completed"
+  },
+  "baseline_iteration": 1302,
+  "review_baseline": 1308,
+  "N": 3,
+  "interval_started_iterations": [
+    1309
+  ],
+  "cycle_hard_max": 10,
+  "hard_max_reached": false,
+  "unused_interval_starts": 2,
+  "unused_cycle_starts": 3,
+  "stale_preamble_reconciliation": "Final r3 selection-time prose preserves six starts/zero interval; canonical markers establish seven starts1303-1309 and final interval1/3. Earlier canonical1306/1308 scope overclaims remain qualified by reviews r1/r2;1309 independently joins the original matrix.",
+  "failed_harness_attempts_within_iteration": {
+    "1309": "Attempts1-4 retained runner/finalizer exits1: wrong observer CLI argv, serialized projection, fresh inactive delivery, row99 diagnostic assumptions. Attempt5 is accepted. Earlier1303-1308 attempts/qualifications remain in canonical reports and revision archives."
+  },
+  "outcome": "Original absent-companion persistence/reunion outcome met: same existing CLI reaches code0/flag1 and code1-after0/flag1 absence, saves, resumes in distinct processes, moves/pans/follows, refuses stale targets unchanged, reunites once without order loss, preserves old one-member and post-reunion persistence, refuses invalid/live inputs, recovers actual ordinary atomic save and independent guarded source edges. Final1309 attempt5 joins37 recorded checks/20 children with matching execution pins and runner/finalizer exit0. Offline66 streams,14 observer records,13 guarded input hashes and52/53 current file comparisons match; only post-result README differs. Parent suite604 recorded. Calculated PORT_ONLY only; no native/world/AI/identity or whole-graph unreachability claim.",
+  "review_path": "reviews/review-RE-C075-r3.md",
+  "review_sha256": "a9c08a67984d567cfc4cb58e1caa5c7d761124ba6ab95a121d5f7f852534b979",
+  "verification_path": "reviews/archive/RE-C075/review-verification-r3.json",
+  "verification_sha256": "4dd0bc7b6e9c0bd2819d676f92c20ce8181fd27860edd786844a23c230ce837a",
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C075/task-plan-r3.md",
+      "sha256": "69f5e075462d20105f4afc5a1108af62509867fa40618122d6038194cafb7ea0"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C075/iteration-reports.md",
+      "sha256": "cd907072ebe807e5664776c823510e738bfa0ba0f2ce45ac9d3ee04b0cd6aa66"
+    }
+  ],
+  "reporter_required": true,
+  "next_cycle": "RE-C076"
+}

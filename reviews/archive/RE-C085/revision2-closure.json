@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_closure",
+  "cycle_id": "RE-C085",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "superseded_revision",
+  "cycle_closed": false,
+  "closed_cycle": null,
+  "baseline_iteration": 1392,
+  "review_baseline": 1395,
+  "interval_N": 3,
+  "interval_iterations": [
+    1396,
+    1397,
+    1398
+  ],
+  "actual_iterations": [
+    1393,
+    1394,
+    1395,
+    1396,
+    1397,
+    1398
+  ],
+  "counted_cycle_starts": 6,
+  "cycle_hard_max": 10,
+  "outcomes": {
+    "partial": 6
+  },
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "unfinished_iteration_ids": [],
+  "acceptance_met": false,
+  "project_complete": false,
+  "acceptance_changed": false,
+  "decision": "revise_approach",
+  "successor_review_baseline": 1398,
+  "successor_review_budget": 3,
+  "mandatory_review_by": 1401,
+  "accounting_note": "Canonical markers override stale r1 zero-start preamble and r2 three-start plan snapshot. All six starts/reports retained verbatim; no cycle close.",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C085/task-plan-r2.md",
+      "sha256": "bdb99ef82e39e6812c62b26c599f16a3d1a4bd465482d9ec87d0cf7b4232e51a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C085/iteration-reports-pre-r3.md",
+      "sha256": "7f73045953620cb7730ef5af126b54dc36a9dee9161cc0277a9c6f3bacf49dbf"
+    }
+  ]
+}

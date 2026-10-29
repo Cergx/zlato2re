@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_closure",
+  "cycle_id": "RE-C084",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "superseded_revision",
+  "cycle_closed": false,
+  "closed_cycle": null,
+  "baseline_iteration": 1382,
+  "review_baseline": 1386,
+  "interval_N": 3,
+  "interval_iterations": [
+    1387,
+    1388,
+    1389
+  ],
+  "actual_iterations": [
+    1383,
+    1384,
+    1385,
+    1386,
+    1387,
+    1388,
+    1389
+  ],
+  "counted_cycle_starts": 7,
+  "cycle_hard_max": 10,
+  "outcomes": {
+    "partial": 7
+  },
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "unfinished_iteration_ids": [],
+  "acceptance_met": false,
+  "project_complete": false,
+  "acceptance_changed": false,
+  "decision": "revise_approach",
+  "successor_review_baseline": 1389,
+  "successor_review_budget": 3,
+  "mandatory_review_by": 1392,
+  "accounting_note": "All seven canonical starts/reports preserved. R2 plan four-start snapshot is archival. Iter1387 selected load preview says Случайная встреча, not established L1_3; no native current-area binding exists in its manifest. No world-wide or L1_3 no-door refutation.",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C084/task-plan-r2.md",
+      "sha256": "5a467aaf3db14eda5294cb1057f021afb8f235e237702044f4c2369a3c4996c0"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C084/iteration-reports-pre-r3.md",
+      "sha256": "2ad811c43a3b47f91374bc8d337d98aa9cd88cdd36c6d8c868e63962322c5b9b"
+    }
+  ]
+}

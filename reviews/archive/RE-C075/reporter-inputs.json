@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C075",
+  "cycle_closed": true,
+  "status": "completed",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "project_complete": false,
+  "final_revision": 3,
+  "iteration_range": [
+    1303,
+    1309
+  ],
+  "iterations": [
+    1303,
+    1304,
+    1305,
+    1306,
+    1307,
+    1308,
+    1309
+  ],
+  "counted_starts": 7,
+  "finalized_reports": 7,
+  "completed_iteration_ids": [
+    1303,
+    1304,
+    1305,
+    1306,
+    1308,
+    1309
+  ],
+  "partial_iteration_ids": [
+    1307
+  ],
+  "unfinished_iterations": [],
+  "unused_interval_starts": 2,
+  "unused_cycle_starts": 3,
+  "hard_max_reached": false,
+  "archived_plan_path": "reviews/archive/RE-C075/task-plan-r3.md",
+  "archived_plan_sha256": "69f5e075462d20105f4afc5a1108af62509867fa40618122d6038194cafb7ea0",
+  "archived_reports_path": "reviews/archive/RE-C075/iteration-reports.md",
+  "archived_reports_sha256": "cd907072ebe807e5664776c823510e738bfa0ba0f2ce45ac9d3ee04b0cd6aa66",
+  "closure_path": "reviews/archive/RE-C075/closure.json",
+  "closure_sha256": "71a2dd9ec1cc23de05e528c300dba9174180a8a7471aa30a9bed45d4f5d0dad3",
+  "review_path": "reviews/review-RE-C075-r3.md",
+  "review_sha256": "a9c08a67984d567cfc4cb58e1caa5c7d761124ba6ab95a121d5f7f852534b979",
+  "verification_path": "reviews/archive/RE-C075/review-verification-r3.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1309.json"
+  ],
+  "selected_consumer_paths": [
+    "runs/iteration1309-c075-r3-integrated/coverage-map.md",
+    "runs/iteration1309-c075-r3-integrated/attempt5/acceptance.json",
+    "runs/iteration1309-c075-r3-integrated/attempt5/supervisor.json"
+  ],
+  "next_cycle": "RE-C076",
+  "next_plan_path": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "next_plan_sha256_at_selection": "481501ffe860b4e100f83f138ca65c883eab1a3d116316163da7da01e4571dd6",
+  "next_plan_direction_only": true,
+  "required_report_content": [
+    "C075 CLOSED COMPLETED r3/G5,acceptance_met:true;seven canonical starts1303-1309,six completed and1307 partial,none unfinished;two interval/three ceiling starts unused. Whole project incomplete. Earlier1306/1308 scope qualifications remain;1309 independently closes the joined acceptance.",
+    "Existing foreground-free terminal now saves/resumes source-reached absence with retained named code0/flag1 or code1-after0/flag1. Distinct fresh ordinary readers restore complete represented state/fresh counters,move/pan/follow,refuse stale targets unchanged,reunite once through current marker and continue. Old one-member and post-reunion save/read routes passed. The persistence capability was implemented1303;1309 added no product-source behavior,only joined acceptance.",
+    "Invalid checkpoints refuse before admission;live refusals preserve full supported snapshots/good bytes. Actual ordinary atomic-publication fault after real temp creation preserved full immediate state/old file,cleaned temp,restored exact callable,retried SAME save in SAME process,and passed fresh read/reunion. Independent guarded required-source refusal,exact SAME-path bytes and SAME-environment FRESH continuation passed.",
+    "Final attempt5:37 recorded checks,20 actual children,runner and independently observed finalizer exit0,execution pins equal. Reviewer OFFLINE66 streams,14 observer records,13 restored input hashes and52/53 current file comparisons checked;only post-result README differs. Parent604 tests recorded,not reviewer rerun. Four1309 harness-only failed attempts preserved,not extra starts/product failures. Optimization UNMEASURED.",
+    "Calculated CAPTURED/ADMITTED/PORT_ONLY only:projection1 is not target2/native actor identity;no AI motion,native save/world/GUI parity or whole-graph unreachability. Prior PARTIAL verdicts unchanged. Cite reviews/review-RE-C075-r3.md.",
+    "C076r1/G5/N4 baseline/review1309 is DIRECTION ONLY:explicit in-process load with fully prepared replacement/refusal preservation and same-process retry/continuation in the existing terminal. Not implemented/accepted yet;not native Load Game or reopened parked acceptance. No user-only prerequisite;UA-C023-ATTACH optional/dormant,UA-OMO-VERSION fulfilled."
+  ],
+  "dispatch_requirements": [
+    "Only AFTER default verifies actual strategist bridge role/definition/success/usage/nonempty result and ready transition,aligns factual STATE/NEXT and activates,dispatch ONE fresh existing re-results-reporter @task for CLOSED C075. This reviewer does not activate/dispatch.",
+    "Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md. Write RESULTS_RU and permitted own artifacts only;no code/evidence/STATE/plans/runtime/tests/agents/git.",
+    "Parent supplies fresh UTC recorded_utc immediately before dispatch. Verify unique complete C075 cycle_result with that verbatim timestamp and actual bridge role/definition/success/usage/result,then reported --cycle RE-C075 BEFORE begin1310. Normally60-120 Russian words;do not omit required factual distinctions to force the guideline.",
+    "Failed reporting stays durably pending;no retry spin,silent skip,duplicate C074 reporting or new strategic review for the completed decision. Preserve STOP/pause/mode/single-primary/accounting/ownership."
+  ]
+}

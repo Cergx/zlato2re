@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C086",
+  "revision_reviewed": 1,
+  "successor_revision": 2,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "preserved_iterations": [
+    1403,
+    1404,
+    1405
+  ],
+  "outcomes": {
+    "partial": 3
+  },
+  "unfinished_iteration_ids": [],
+  "archive_bytes_verified_against_original": true,
+  "acceptance_section_byte_identical": true,
+  "all_report_bytes_after_first_line_identical": true,
+  "reports_reset": false,
+  "review_budget": 3,
+  "review_baseline": 1405,
+  "next_iteration": 1406,
+  "mandatory_review_by": 1408,
+  "optimization": "unmeasured",
+  "product_tests_executed_by_reviewer": false,
+  "native_runtime_or_input_executed_by_reviewer": false,
+  "reported_parent_suite": "655 OK; accepted as reported, not independently rerun",
+  "evidence_limit": "15 passed labels and reports do not retain original attributable ordinary-process/state/pin/fault lifecycle proof",
+  "bridge_verification_owner": "default; not inferred from specialist self-label",
+  "workflow_application_owner": "default; pending review untouched"
+}

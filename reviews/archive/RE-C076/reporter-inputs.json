@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C076",
+  "cycle_closed": true,
+  "status": "completed",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "project_complete": false,
+  "final_revision": 5,
+  "iteration_range": [
+    1310,
+    1319
+  ],
+  "iterations": [
+    1310,
+    1311,
+    1312,
+    1313,
+    1314,
+    1315,
+    1316,
+    1317,
+    1318,
+    1319
+  ],
+  "counted_starts": 10,
+  "finalized_reports": 10,
+  "completed_iteration_ids": [
+    1310,
+    1311,
+    1312,
+    1313,
+    1314,
+    1315,
+    1316,
+    1317,
+    1318,
+    1319
+  ],
+  "partial_iteration_ids": [],
+  "unfinished_iterations": [],
+  "unused_interval_starts": 0,
+  "unused_cycle_starts": 0,
+  "hard_max_reached": true,
+  "archived_plan_path": "reviews/archive/RE-C076/task-plan-r5.md",
+  "archived_plan_sha256": "6b7141f368b4064ec7b6b6ff20b2feff4de56573fd08d5eb00b4bcf1c6761cb4",
+  "archived_reports_path": "reviews/archive/RE-C076/iteration-reports.md",
+  "archived_reports_sha256": "2931390192983a46c257416089464028ad89c06e3e21010dee2b62f5e0830c4a",
+  "closure_path": "reviews/archive/RE-C076/closure.json",
+  "closure_sha256": "00297c14550312d17ca842d230277f73f9e3d195be9d6d2e9062a4cc561b104d",
+  "review_path": "reviews/review-RE-C076-r5.md",
+  "review_sha256": "4cb406666586cb666dedafbe7714604f984ba475a200270f14c4ba361664793d",
+  "verification_path": "reviews/archive/RE-C076/review-verification-r5.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1319.json"
+  ],
+  "selected_consumer_paths": [
+    "runs/iteration1319-c076-final-gates/acceptance.json",
+    "runs/iteration1319-c076-final-gates/supervisor.json",
+    "runs/iteration1319-c076-final-gates/finalizer.json",
+    "runs/iteration1319-c076-final-gates/pre-reader-loop-one.json"
+  ],
+  "next_cycle": "RE-C077",
+  "next_plan_path": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "next_plan_sha256_at_selection": "9598a4394b9bf64c4bbc428b0834e7655f17db90c667d6a1c6312b843eff2a3e",
+  "next_plan_direction_only": true,
+  "required_report_content": [
+    "C076 CLOSED COMPLETED finalr5/G5,acceptance_met:true,project_complete:false;all ten canonical COMPLETED starts1310-1319,none unfinished/partial/failed/interrupted/research-only. Hard maximum10/10 reached;four earlier revise_approach reviews and qualifications preserved,not separate cycle closes or retroactive acceptance.",
+    "Existing foreground-free Zemfira terminal now explicitly loads the configured checkpoint in-process using private complete preparation,configured admission and residue-free publication. Product implemented1310 and repaired1314;1319 added no production behavior. Same ordinary loop restores represented state/fresh locals while already absent or one-member,repeats load,walks with arrival,current-camera talk,reunion/dismissal and source progression.",
+    "Both retained absent policies code0/flag1 and code1-after0/flag1 passed already-absent/immediately repeated loads. Full represented/fresh joins,retained pre-reader continued bytes and true --resume-checkpoint reader prove continuation. Nine ordinary refused boundaries preserve full supported snapshots,strong-held identities and immediate file observations;actual restore-edge and independent real guarded-source failure recover exact callable/SAME-path bytes and identical SAME-child load retry. All13 copied inputs restore byte-identically;five real checkpoint invalid cases restore retained good bytes.",
+    "Final1319 supervised12340->runner20552 exit0->finalizer15548 exit0:197 recorded checks,12 CLI children,92 recorded finalizer verdicts. Reviewer OFFLINE20 complete15-field document/snapshot joins,10 fresh successful loads,9 unchanged refusals,24 child streams,22 execution/current pins and13 copied hashes verified. Parent terminal29/full612 recorded,not reviewer rerun;optimization UNMEASURED.",
+    "Calculated CAPTURED/ADMITTED/PORT_ONLY only;HERO projection1 is not Zemfira target2/native speaker. No native Load Game/world/save/AI/GUI parity or prior PARTIAL upgrade. Unsettled refusal stays public-mover API-only because ordinary walks settle synchronously. Cite reviews/review-RE-C076-r5.md. Optional user check:python -m replay.zemfira_terminal --help and replay/README.md.",
+    "C077r1/G5/N4 baseline/review1319 is DIRECTION ONLY:atomic explicit in-process load in the existing Kotar terminal over owner/item/script/quest/diary/calendar followed by retained321A without duplicates. Not implemented/accepted yet;not C058 restart,C062 movement or another C076 acceptance budget. No user-only prerequisite;UA-C023-ATTACH optional/dormant and UA-OMO-VERSION fulfilled."
+  ],
+  "dispatch_requirements": [
+    "Only AFTER default verifies actual strategist bridge role/definition/success/usage/nonempty result and ready transition,aligns factual STATE/sole NEXT and activates,dispatch ONE fresh existing re-results-reporter @task for CLOSED C076. This reviewer does not activate/dispatch.",
+    "Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md. Write RESULTS_RU and permitted own artifacts only;no code/evidence/STATE/plans/runtime/tests/agents/git.",
+    "Parent supplies fresh UTC recorded_utc immediately before dispatch. Use it verbatim in ONE complete unique C076 cycle_result;verify result and actual bridge role/definition/success/usage/result,then reported --cycle RE-C076 BEFORE begin1320. Normally60-120 Russian words;completeness overrides length guidance. No timestamp placeholder or inferred role proof.",
+    "Failed reporting stays durably pending;no retry spin,silent skip,duplicate prior-cycle report or new strategic review for the completed decision. Preserve STOP/pause/mode/single-primary/accounting/ownership."
+  ]
+}

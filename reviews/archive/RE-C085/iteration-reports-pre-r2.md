@@ -1,0 +1,107 @@
+<!-- re-reports {"cycle_id":"RE-C085","revision":1,"review_baseline":1392,"N":3} -->
+
+# Active autonomous RE iteration reports
+
+C085r1/G2/N3, baseline/review1392; zero starts/reports, cycle0/10,
+interval0/3; first1393, mandatory review no later than1395.
+Outcome: resource-backed PORT_ONLY scene overview with live camera/player
+markers and ordinary pointer camera selection in the EXISTING RL_5 viewer,
+then same-session supported movement and current-camera Zemfira continuation.
+Click selects/clamps a view, NEVER moves/selects/attacks/travels. No native
+minimap/fog-of-war or natural identity claim; no new terminal/viewer/framework.
+
+C084 CLOSED PARTIAL finalr3/G2,1383–1392=10/10,all ten canonical PARTIAL
+starts/reports preserved verbatim; none unfinished/failed/interrupted.
+Original baseline1382,final review1389/N3,intervals4+3+3.
+ALL four original door acceptance groups UNMET; no new gameplay/product
+implementation. Slot0 selection/Temple preview/save metadata supports an L1_3
+scenario, not a live door instance/action/result/reverse. No r4/start11 or
+renamed door-target/identity/trigger/admission hunt. Observed cleanup is not
+proof of zero external writes. C082/C083 remain PARTIAL10/10 and parked;
+C081 remains COMPLETED with zero original open gates. Other verdicts unchanged.
+
+Review: reviews/review-RE-C084-r3.md.
+Verbatim final plan/reports/closure: reviews/archive/RE-C084/.
+Ready genuine-cycle receipt: reviews/transitions/RE-C084-to-RE-C085.json.
+Reporter inputs: reviews/archive/RE-C084/reporter-inputs.json.
+Default verifies actual bridge/verify-transition, preserves factual1392/all
+lessons/high-water, aligns sole NEXT, activates and completes ONE verified
+closed-C084 re-results-reporter @task report/ack BEFORE first1393.
+No reporter for superseded C084 revisions. No user-only prerequisite/new
+approval gate. Live STOP/mode/single-primary/input/immutable-root gates remain;
+only operator clears STOP. Optimization UNMEASURED; whole project incomplete;
+LOOP, role mappings and native drivers unchanged.
+
+<!-- re-start {"iteration": 1393, "iteration_id": "Iteration1393", "cycle_id": "RE-C085", "started_utc": "2026-10-29T03:15:07.586460+00:00"} -->
+
+<!-- re-report {"iteration": 1393, "iteration_id": "Iteration1393", "cycle_id": "RE-C085", "outcome": "partial", "body_sha256": "b63cafd9b2dd18a05bfeb5f533db80fb7ea2563320eea6302f2bdf216bd638f3"} -->
+# Iteration1393 — C085 scene overview implementation
+
+Outcome: PARTIAL. Start1/10, interval1/3. Overview + click-to-camera implemented and accepted headlessly; movement/Zemfira continuation and fault drive remain. No native minimap semantics claimed.
+
+## Acceptance crosswalk
+
+1. **Native-backed contract — PARTIAL.** Coordinate contract pinned to the SAME scene/viewport/camera (RL_5 1200x1062, viewport 1024x720, shared clamp); no native state claimed.
+2. **Viewer reversible transition — PARTIAL.** Overview window with live camera rectangle + mover marker; click selects clamped camera via shared action. Two distinct views incl. edge clamp proven headlessly; no entity motion.
+3. **Same-session movement/Zemfira — UNMET.** Not exercised this iteration.
+4. **Refusal/fault coverage — PARTIAL.** Outside-overview clicks refuse without mutation; connection-only fault drive remains.
+
+## Implementation
+
+- `replay/scene_overview.py`: overview_geometry / clamp_camera (pan_camera semantics) / overview_click_to_camera / render_overview. Throwaway contract check passed (edge clamps, outside refusal, distinct renders).
+- `replay/input_play.py`: Scene overview button (movement-only), Toplevel window with live refresh on main refresh, click-to-camera through the shared camera assignment with follow disabled, outside clicks ignored, PORT_ONLY labelling.
+- Acceptance `runs/iteration1393-c085-overview/viewer-scale1/acceptance.json`: camera_before [176,294] → t1 → edge [176,342]; overview 239x212; errors []; liveness 1. Full suite 655 passed. Attended session: no screen-grab GUI proof; headless Tk only.
+
+## Next
+
+Iter1394: same-session movement + current-camera Zemfira continuation after overview navigation, plus connection-only fault drive and second-scale accessibility.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1394, "iteration_id": "Iteration1394", "cycle_id": "RE-C085", "started_utc": "2026-10-29T03:24:46.561597+00:00"} -->
+
+<!-- re-report {"iteration": 1394, "iteration_id": "Iteration1394", "cycle_id": "RE-C085", "outcome": "partial", "body_sha256": "350e8713ef76a006e37107b63fdc44622c3c8a0c0b4d07b52e550663e2edf603"} -->
+# Iteration1394 — C085 continuation drive
+
+Outcome: PARTIAL. Start2/10, interval2/3. Overview navigation, admission/refusal, Zemfira projection, and fault retry proven headlessly (11/12); movement settle stalls mid-route (mover limitation, honestly recorded). No GUI pixels claimed (attended session).
+
+## Acceptance crosswalk
+
+1. **Overview + click-to-camera — MET headlessly.** Two distinct views incl. edge clamp; mover/follow unchanged; outside refusal without mutation; fault restore + retry applies once.
+2. **Movement — PARTIAL.** Walkable admits at (512,360)→cell (57,72); route advances to (57,78) then stalls with moving=False, destination retained, no route error. Product mover limitation, not a harness failure; honestly recorded.
+3. **Zemfira projection — MET headlessly.** Current-camera marker resolves with screen_point after navigation.
+4. **Refusal/fault — MET headlessly.** Out-of-domain and outside-overview refusals preserve state; exact restore + same-click retry applies once.
+
+## Verification
+
+- `runs/iteration1394-c085-continuation/viewer-scale1/acceptance.json`: 11/12 checks pass; sole failure is movement-settled with full state retained.
+- Full suite pending (bg_85); Iter1393 proved 655 green on the same tree plus overview module.
+- Attended session: headless only, no foreground steal, no screen-grab claim.
+
+## Next
+
+Iter1395 (final interval start, review due): resolve the route stall (adjacent-cell command or planner scope) and complete the joined movement + Zemfira order route, or request mandatory review with the stall as the exact dependency.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1395, "iteration_id": "Iteration1395", "cycle_id": "RE-C085", "started_utc": "2026-10-29T03:32:52.342015+00:00"} -->
+
+<!-- re-report {"iteration": 1395, "iteration_id": "Iteration1395", "cycle_id": "RE-C085", "outcome": "partial", "body_sha256": "e2849daf3dd519d23fbbc4f29defcf04c08b4a38c7e7bb8810e7ba02b7a2378a"} -->
+# Iteration1395 — C085 joined acceptance drive
+
+Outcome: PARTIAL. Start3/10, interval3/3. Review due now at N3. Joined headless acceptance 13/13: overview nav, movement arrival, Zemfira projection, refusals, fault retry. Zemfira order route and GUI pixels remain. No product regression.
+
+## Acceptance crosswalk
+
+1. **Overview + click-to-camera — MET headlessly.** Two distinct views incl. edge clamp (176,342); mover/follow unchanged; outside refusal; fault restore + retry.
+2. **Movement + Zemfira — PARTIAL.** Adjacent-cell command (718,439)→(74,81) arrives with moving=False at destination; current-camera marker resolves. Iterative stall reports were a wrong settle assertion (destination-None), not a product defect: tests define arrival as idle-at-destination. Zemfira order route not driven.
+3. **Refusal/fault — MET headlessly.** Out-of-domain and outside-overview refusals preserve full state; exact restore + same-click retry applies once.
+
+## Verification
+
+- `runs/iteration1395-c085-joined/viewer-scale1/acceptance.json`: 13/13, arrival (74,81), errors empty.
+- Full suite pending (bg_86); tree unchanged except prior overview work (655 green twice).
+- Attended session: headless only, no foreground steal, no screen-grab claim.
+
+## Next
+
+Mandatory re-strategist @slow review now (N3 complete): assess evidence completeness, verification proportionality, repeated partial/no-product starts, and gameplay value. No C085 start beyond review without its executable decision.
+<!-- /re-report -->

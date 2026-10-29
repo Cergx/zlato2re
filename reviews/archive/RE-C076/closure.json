@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C076",
+  "final_revision": 5,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "iteration_range": [
+    1310,
+    1319
+  ],
+  "iterations": [
+    1310,
+    1311,
+    1312,
+    1313,
+    1314,
+    1315,
+    1316,
+    1317,
+    1318,
+    1319
+  ],
+  "counted_starts": 10,
+  "finalized_reports": 10,
+  "unfinished_iterations": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "research_only_iteration_ids": [],
+  "partial_iteration_ids": [],
+  "completed_iteration_ids": [
+    1310,
+    1311,
+    1312,
+    1313,
+    1314,
+    1315,
+    1316,
+    1317,
+    1318,
+    1319
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1310,
+      "iteration_id": "Iteration1310",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:01:48.842889+00:00"
+    },
+    {
+      "iteration": 1311,
+      "iteration_id": "Iteration1311",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:20:45.879768+00:00"
+    },
+    {
+      "iteration": 1312,
+      "iteration_id": "Iteration1312",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:24:13.050437+00:00"
+    },
+    {
+      "iteration": 1313,
+      "iteration_id": "Iteration1313",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:28:17.958625+00:00"
+    },
+    {
+      "iteration": 1314,
+      "iteration_id": "Iteration1314",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:44:16.719357+00:00"
+    },
+    {
+      "iteration": 1315,
+      "iteration_id": "Iteration1315",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:48:01.896115+00:00"
+    },
+    {
+      "iteration": 1316,
+      "iteration_id": "Iteration1316",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T00:59:30.134778+00:00"
+    },
+    {
+      "iteration": 1317,
+      "iteration_id": "Iteration1317",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T01:12:10.989915+00:00"
+    },
+    {
+      "iteration": 1318,
+      "iteration_id": "Iteration1318",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T01:32:13.946761+00:00"
+    },
+    {
+      "iteration": 1319,
+      "iteration_id": "Iteration1319",
+      "cycle_id": "RE-C076",
+      "started_utc": "2026-10-28T01:53:42.953914+00:00"
+    }
+  ],
+  "recorded_outcomes": {
+    "1310": "completed",
+    "1311": "completed",
+    "1312": "completed",
+    "1313": "completed",
+    "1314": "completed",
+    "1315": "completed",
+    "1316": "completed",
+    "1317": "completed",
+    "1318": "completed",
+    "1319": "completed"
+  },
+  "baseline_iteration": 1309,
+  "review_baseline": 1318,
+  "N": 1,
+  "interval_started_iterations": [
+    1319
+  ],
+  "cycle_hard_max": 10,
+  "hard_max_reached": true,
+  "unused_interval_starts": 0,
+  "unused_cycle_starts": 0,
+  "stale_preamble_reconciliation": "Finalr5 selection-time plan preserves nine starts/zero interval; canonical markers establish ten starts1310-1319 and final interval1/1. Four earlier revise_approach reviews and their acceptance qualifications remain. Current STATE has Iteration1319 with stale NEXT; default aligns it after verification.",
+  "outcome": "Original explicit in-process load outcome met in the existing Zemfira terminal: configured admission and fully prepared private replacement, same-loop represented-state restore/fresh locals, both already-absent/repeated-absent policies and one-member routes, full refusal preservation and exact same-child recovery, continued-save fresh reader. Final1319 records197 checks/12 ordinary CLI children,92 finalizer verdicts and observed runner/finalizer exit0. Offline20 complete-document snapshot joins,10 fresh-load boundaries,9 unchanged refusals,24 child streams,22 current/execution pins and13 restored copy hashes verified. Product changes1310/1314;1319 no production change. Calculated PORT_ONLY; native/world/AI/identity/GUI semantics unclaimed.",
+  "review_path": "reviews/review-RE-C076-r5.md",
+  "review_sha256": "4cb406666586cb666dedafbe7714604f984ba475a200270f14c4ba361664793d",
+  "verification_path": "reviews/archive/RE-C076/review-verification-r5.json",
+  "verification_sha256": "0d9300ee3e9dcda5c8b8556f6ad3da4b8a695609d4f0a4b1f93e957823ae8f4e",
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C076/task-plan-r5.md",
+      "sha256": "6b7141f368b4064ec7b6b6ff20b2feff4de56573fd08d5eb00b4bcf1c6761cb4"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C076/iteration-reports.md",
+      "sha256": "2931390192983a46c257416089464028ad89c06e3e21010dee2b62f5e0830c4a"
+    }
+  ],
+  "prior_review_dispositions": [
+    "reviews/archive/RE-C076/revision1-closure.json",
+    "reviews/archive/RE-C076/revision2-closure.json",
+    "reviews/archive/RE-C076/revision3-closure.json",
+    "reviews/archive/RE-C076/revision4-closure.json"
+  ],
+  "reporter_required": true,
+  "next_cycle": "RE-C077"
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "status": "verified_before_active_reports_reset",
+  "closed_cycle": "RE-C075",
+  "next_cycle": "RE-C076",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C075/task-plan-r3.md",
+      "sha256": "69f5e075462d20105f4afc5a1108af62509867fa40618122d6038194cafb7ea0"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C075/iteration-reports.md",
+      "sha256": "cd907072ebe807e5664776c823510e738bfa0ba0f2ce45ac9d3ee04b0cd6aa66"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C075/closure.json",
+      "sha256": "71a2dd9ec1cc23de05e528c300dba9174180a8a7471aa30a9bed45d4f5d0dad3"
+    }
+  ],
+  "verbatim_final_plan": true,
+  "verbatim_all_seven_starts_reports": true,
+  "active_reports_still_equal_preserved_preimage": true,
+  "review_and_verification_hashes_match": true,
+  "closure_accounting_matches_canonical_markers": true,
+  "next_plan": {
+    "cycle_id": "RE-C076",
+    "revision": 1,
+    "status": "active",
+    "type": "Explicit in-process Zemfira checkpoint load with atomic live-session replacement",
+    "global_milestone": "G5",
+    "baseline_iteration": 1309,
+    "review_baseline": 1309,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C075-r3.md"
+  },
+  "next_plan_sha256": "481501ffe860b4e100f83f138ca65c883eab1a3d116316163da7da01e4571dd6",
+  "review_sha256": "a9c08a67984d567cfc4cb58e1caa5c7d761124ba6ab95a121d5f7f852534b979",
+  "global_plan_sha256": "6fe3e5961ae2a96db413fab51f422e91ea62aa2a942af70f7d89af88cc95f22d",
+  "user_actions_sha256": "ed7ac9536ed289278e69ed59190e913b57e7abe407fb5488ee4075ffa7849d38",
+  "ready_receipt_not_written_yet": true,
+  "review_pending_left_unchanged": true,
+  "state_not_edited": true,
+  "results_not_edited": true
+}

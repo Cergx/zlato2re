@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C084",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "decision": "revise_approach",
+  "preserved_iterations": [
+    1383,
+    1384,
+    1385,
+    1386,
+    1387,
+    1388,
+    1389
+  ],
+  "counted_cycle_starts": 7,
+  "remaining_cycle_starts": 3,
+  "review_baseline": 1389,
+  "review_budget": 3,
+  "mandatory_review_by": 1392,
+  "all_prior_report_bytes_after_first_line_identical": true,
+  "acceptance_section_byte_identical": true,
+  "archive_hashes_verified": true,
+  "active_reports_reset": false,
+  "unmodified_owner_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "7949be490ac2501dfe68c58ed1e8c76056fe80b6f836874c03bc2f5c4866ac1d",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "88954fbb86ee8ab5253fcb1481ec89df98d3c7c227695ca2c93a1367f9684511",
+    "reviews/workflow-status.json": "5dbcf7e1bde1ea700562040e6a4d1253f5ebaf6422e5b44f1aec6fa0a5811787"
+  },
+  "review_source_pins": {
+    "evidence/product-iteration-1387.json": "b8b819f4f8db208b11afe742036c9aff4dfc38905508f0f9fbfd68b230c20e02",
+    "evidence/product-iteration-1388.json": "5a1279851fa0047c698c1daeced5bcb17dfb78a531d2dfefaaf90f9535161625",
+    "evidence/product-iteration-1389.json": "f8b0ecad5f6e0b71cb9081d223f741301f56d093ffcf913ef715b6a36ec0cf33",
+    "runs/20261029T024603.825597Z-input-f20aff04/manifest.json": "1a17a47f2b37bd5f19345db66e271cbca69b090fd755ff4db8aa16ac48b004e4",
+    "runs/20261029T024603.825597Z-input-f20aff04/screenshots/step-002-DRAG.png": "68be358d4c14087f291ce7828436acdf589997b5cb13130c1b80021ba39229a4",
+    "runs/20261029T024603.825597Z-input-f20aff04/screenshots/step-003-DRAG.png": "52bd68433fdb0c2d31de403deb87cfc28631fe77549202e57dcee15d797298e7"
+  },
+  "review_path": "reviews/review-RE-C084-r2.md",
+  "review_sha256": "8e6404ff309c08c68b2e8af450ac99d9059c456d42d25e6c921a51f52ca20474",
+  "reviewer_checks_only": "Archive byte equality, hashes, metadata and canonical accounting; no RE/game/tests/builds/application. Parent independently verifies specialist bridge before applying."
+}

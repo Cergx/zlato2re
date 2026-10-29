@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C052",
+  "cycle_closed": true,
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "iteration_range": [
+    1190,
+    1199
+  ],
+  "iterations": [
+    1190,
+    1191,
+    1192,
+    1193,
+    1194,
+    1195,
+    1196,
+    1197,
+    1198,
+    1199
+  ],
+  "archived_plan_path": "reviews/archive/RE-C052/task-plan-r3.md",
+  "archived_plan_sha256": "09a9e12cfae7a4c8a8baefec65b124156eeb5a972780b8d658a97079ef63b5a1",
+  "archived_reports_path": "reviews/archive/RE-C052/iteration-reports.md",
+  "archived_reports_sha256": "c29f6f7eb97cf6a65e93da3e7c5ace4ab07e141908bad60ecd50f969e11c3aed",
+  "closure_path": "reviews/archive/RE-C052/closure.json",
+  "closure_sha256": "e8c21560ce13d356a6281f647c7e1d3d55058c4d190f751bb2e4c5b49b30914b",
+  "review_path": "reviews/review-RE-C052-r3.md",
+  "review_sha256": "2bc5f1846bcada4af9353da681fcef63238e375371e1a1a1765596d93807842d",
+  "next_plan_path": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "next_cycle": "RE-C053",
+  "next_plan_direction_only": true,
+  "selected_evidence_paths": [
+    "evidence/product-iteration-1190.json",
+    "evidence/product-iteration-1191.json",
+    "evidence/product-iteration-1194.json",
+    "evidence/product-iteration-1195.json",
+    "evidence/product-iteration-1196.json",
+    "runs/iteration1197-c052-joined-journal/joined-journal-scale1-manifest.json",
+    "runs/iteration1195-c052-journal-connection/attempt2-key-connection-ablation-scale1-manifest.json",
+    "runs/iteration1195-c052-journal-connection/attempt2-key-connection-ablation-scale2-manifest.json",
+    "runs/iteration1198-c052-hud-click-diagnostic/iteration-report.md",
+    "runs/iteration1199-c052-journal-matrix-review/iteration-report.md"
+  ],
+  "required_report_content": [
+    "C0521190-1199 ten PARTIAL outcomes; native J open/ordinary-close/repress-reopen and port keyboard connection to existing calculated diary supported.",
+    "Separate BOTH-scale earned-diary, keyboard-only connection restore and V-context recovery observations do not complete original joined acceptance.",
+    "1197 failed HUD mouse action has no Tk mouse-event receipt; cause UNKNOWN,not proven product regression. Earlier1195 succeeds. Teardown passed but1197 clean_exit:false;1196 summary failure independently finalized.",
+    "New port input capability,not new quest progression/native world behavior/full-game completion; native repeat/layout/modal/diary causality unknown.",
+    "C052 is CLOSED PARTIAL,not continued under C053; cite completed review."
+  ],
+  "dispatch_requirements": [
+    "Only after verified genuine successor activation;ONE fresh existing re-results-reporter @task through official bridge.",
+    "Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md.",
+    "Parent supplies fresh system-clock recorded_utc immediately before single insertion;do not invent timestamp or regenerate on retry.",
+    "Write ONLY unique RESULTS_RU cycle_result for RE-C052,usual60-120 Russian words;check/repair existing block idempotently.",
+    "No implementation/evidence/plans/STATE edits,runtime,new direction,agents or continuation.",
+    "Parent independently verifies actual bridge and complete unique result before reported --cycle RE-C052;required before1200."
+  ],
+  "recorded_utc": "PARENT_MUST_SUPPLY_FRESH_SYSTEM_CLOCK_VALUE_AT_INSERTION"
+}

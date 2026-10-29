@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C084",
+  "reviewed_revision": 1,
+  "successor_revision": 2,
+  "decision": "revise_approach",
+  "preserved_iterations": [
+    1383,
+    1384,
+    1385,
+    1386
+  ],
+  "outcomes": {
+    "partial": 4
+  },
+  "counted_cycle_starts": 4,
+  "unfinished_iteration_ids": [],
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "acceptance_changed": false,
+  "acceptance_section_byte_identical": true,
+  "all_report_bytes_after_first_line_identical": true,
+  "all_canonical_start_report_metadata_identical": true,
+  "archives_verified": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C084/task-plan-r1.md",
+      "sha256": "035a65520616148eeeacbed8c8b4b264daf4e274c4829935f6095c8c9f268b78"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C084/iteration-reports-pre-r2.md",
+      "sha256": "0a748a637e566a2f88cb14802280cb737b221fc7736dc19d86c27e4b381bdc8d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C084/revision1-closure.json",
+      "sha256": "5b9cf568696c417b18dbdf94e6cebbd635caa63a04e27b357e66414dbc1174a1"
+    }
+  ],
+  "plan_metadata": {
+    "cycle_id": "RE-C084",
+    "revision": 2,
+    "status": "active",
+    "type": "One native-backed reversible environment-door interaction in the existing L1_3 playable session",
+    "global_milestone": "G2",
+    "baseline_iteration": 1382,
+    "review_baseline": 1386,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C084-r1.md"
+  },
+  "reports_metadata": {
+    "cycle_id": "RE-C084",
+    "revision": 2,
+    "review_baseline": 1386,
+    "N": 3
+  },
+  "protocol_only": true,
+  "product_runtime_tests_builds_run": false,
+  "review_path": "reviews/review-RE-C084-r1.md",
+  "review_sha256": "97a571b642d37ee37ee9d217bf1d46ac924d2bc698df07a2f00dad47831510f3"
+}

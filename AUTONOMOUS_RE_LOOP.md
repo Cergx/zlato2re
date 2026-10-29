@@ -6,7 +6,11 @@ Edit this file only when project-level information is objectively stale, and kee
 
 ## 1. Ultimate goal
 
-A complete behavioral reimplementation of GoldenLand 2, playable and comparable to the native game — not the study of one door, one renderer call, or one subsystem. Every subsystem (renderer, input, UI, world, entity, combat, trade, travel, scripting, audio, saves, assets) must eventually be recovered and ported. A slice is finished only when its native contract is proven and the port exists; a slice that stops at "we observed it" is not done.
+A complete behavioral reimplementation of GoldenLand 2, playable and comparable to the native game — not the study of one door, one renderer call, or one subsystem. Every subsystem (renderer, input, UI, world, entity, combat, trade, travel, scripting, audio, saves, assets) must eventually be recovered and ported.
+
+**The terminal deliverable is a finished, runnable build of the reimplementation that can play the game end-to-end.** Reverse-engineering notes, parsers, replay tools, fixtures, screenshots and isolated vertical slices are means to that end, not the final product. The project is not complete merely because all interesting formats or functions have been studied: the recovered behaviour must converge into the runnable implementation and be verified against native behaviour.
+
+A slice is finished only when its native contract is proven and the port exists; a slice that stops at "we observed it" is not done. Whole-project completion additionally requires the integrated build to exercise the recovered systems together rather than leaving them as disconnected test harnesses or research prototypes.
 
 ## 2. Current known state
 
@@ -15,10 +19,11 @@ Read the authoritative docs; do not trust this summary over them.
 - Goal and startup order: `START_HERE.md` → `FULL_GAME_SCOPE.md` → `START_FULL_GAME.md` → `RESEARCH_BRIEF.md` → `EVIDENCE_CONTRACT.md` → `TRACE_SCHEMA.md` → `probe/README.md` → `replay/README.md`.
 - Runtime environment and tool inventory: `docs/AUTONOMOUS_RE_HANDOFF.md` — treat as historical. Its "no .git repository" claim, "no disposable runtime", and "user must launch" statements are all superseded by the live repo; its runtime-provenance results and do-not-redo list remain valid.
 - Harness capability matrix: `docs/RUNTIME_HARNESS_GAP.md`.
-- Evidence: ~1450 curated artifacts in `evidence/`; `evidence/static-claims.json` and `evidence/pe-inventory.json` are broad indexes. Raw captures are immutable; derived files declare `derived_from`.
+- Autonomous milestone / controls / pivot discipline: `docs/AUTONOMOUS_WORKFLOW.md`. Treat it as the operational companion to this charter; this file defines stable policy, while that document defines reusable execution discipline.
+- Evidence: a large curated corpus lives in `evidence/`; `evidence/static-claims.json` and `evidence/pe-inventory.json` are broad indexes. Do not rely on an exact artifact count in this charter because it changes as the project advances. Raw captures are immutable; derived files declare `derived_from`.
 - Binary identity: `Client.dll` base `0x12000000`, image size `1441792`, SHA-256 `fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16`. `GoldenLand.exe` SHA-256 `7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff` (byte-identical in both installs).
-- Runtime harness state: project-local disposable tree (`runtime/disposable`, prepared and hash-verified), owned-process discovery/validation in `automation/goldenctl.py` and `automation/lifecycle.py`, Procmon-backed monitored run in `automation/monitored_run.py`, and an unvalidated screenshot path in `automation/render_capture.py`. The new DxWnd Alt-F12 render-capture pipeline has produced no frame yet validated as authentic runtime output. Earlier native runtime frames do exist and are recorded elsewhere — for example `runtime/current-goldenland-34464.png`, used by the validated `Client.dll` hit in `evidence/native-client-2e1fc-validated-20260923.json`; the gap is this specific pipeline, not the project's runtime evidence as a whole. Screenshots from earlier partial/focus-unconfirmed runs also exist, but their provenance is insufficient to confirm any capture pipeline, this one included.
-- Ghidra 12.1.2 is installed headless (`C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\support\analyzeHeadless.bat`, Java 21 in PATH). Procmon lives in `.vendor/sysinternals-procmon/`.
+- Runtime harness state: project-local disposable tree (`runtime/disposable`, prepared and hash-verified), owned-process discovery/validation in `automation/goldenctl.py` and `automation/lifecycle.py`, Procmon-backed monitored runs in `automation/monitored_run.py`, and working desktop/client capture through the current render-capture tooling. The game reaches the main menu unattended after startup delay; a validated 1024x768 desktop-backed frame exists, and a native gameplay frame has been captured through the working ImageGrab/desktop path. The DxWnd Alt-F12 screenshot-output path remains a closed dead end for new captures; do not mistake that one failed backend for absence of native runtime imagery.
+- Ghidra 12.1.2 is installed headless; resolve its root from `ghidra_home` in ignored `local/host.json` through `automation.host_paths` (Java 21 is in PATH). Procmon lives in `.vendor/sysinternals-procmon/`.
 
 ## 3. Operating modes
 
@@ -80,9 +85,53 @@ Switch to background work rather than waiting. If a runtime experiment is the on
 - Eagerly module-enumerating `inspect()` inside a startup discovery poll (it raises WinError 299 on transient WOW64 enumeration). Use `process_rows()` for discovery and validate modules after the process stabilizes.
 - Repeating a failed approach without a new reason. A repeat needs a stated new hypothesis.
 
-## 6. Work-selection policy
+## 6. Reference material policy
 
-Do not follow a fixed long checklist mechanically. Each iteration, pick the work with the highest expected information gain for the *whole-game reimplementation*, and prefer a slice that closes or unblocks another slice over one that only deepens an isolated corner.
+`reference/` contains **untrusted reference material**, not authoritative project evidence. It may include copied legacy parsers, ancestor-project material, shallow clones of external repositories, or other implementation hints collected to accelerate reverse engineering.
+
+- Use `reference/` to generate hypotheses, locate likely structures, compare parser strategies, or identify candidate consumers.
+- Never promote a claim to `PROVEN_STATIC` / `PROVEN_RUNTIME` merely because reference code says so. Validate important behaviour against the native binaries, reproducible runtime evidence, or mechanically strong corpus evidence.
+- Code from the same lineage is not independent corroboration. In particular, the legacy C# decoder and the TS parser lineage must not be counted as two independent sources when one derives from the other.
+- GoldenLand 1 / ancestor-project code is architectural context only unless GoldenLand 2 evidence independently confirms the same contract.
+- Keep generic format decoding separate from consumer-specific semantics; legacy code often conflates them.
+- Do not execute unknown external binaries just because they are present in a reference repository.
+- `reference/` may remain untracked unless the repository deliberately chooses to vendor specific material. Do not accidentally stage or commit the whole directory while committing unrelated project work.
+- External-reference intake must be **bounded**. Preserve provenance, record concrete agreements/disagreements and hypotheses, then return to the live blocker. Do not keep mining an external tool or codebase merely because it is interesting.
+
+### Legacy implementation: configured `legacy_zlato2`
+
+The configured `legacy_zlato2` root is the previous experimental GoldenLand 2 implementation. It is **STRICTLY READ-ONLY legacy reference material**. It may be inspected to shorten research, but it must never be treated as the implementation being developed.
+
+**Absolute rule: never modify configured `legacy_zlato2`.** This includes source edits, bug fixes, formatting, generated files, dependency installation, build output, caches, logs, IDE metadata, configuration changes, and mutating Git operations such as checkout/reset/clean/add/commit. Do not test a fix by patching the legacy tree.
+
+Permitted uses are read-only:
+
+- search and read source code or read-only Git history/metadata;
+- identify previously discovered resource relationships, formats, paths, structures, or candidate algorithms;
+- compare legacy visual output or data flow with the native game and the current port;
+- use legacy behaviour to formulate the smallest useful hypothesis for native/corpus/runtime validation.
+
+- If an experiment based on legacy code requires **any write**, copy only the minimum required material into the resolved `project_root`; runtime tests must use disposable copies under `runtime/disposable/work`. The configured legacy root remains untouched.
+
+Legacy behaviour is **not native evidence**. In particular, the legacy renderer achieved good visual results in some scenes but has a known unresolved failure around character occlusion/order versus doors and static scene objects. Later attempts to compensate for that may contain speculative draw-order/depth rules, excessive overlap checks, repeated compositing, special cases, or other performance-costly heuristics. Therefore renderer/depth/occlusion code from legacy deserves extra scrutiny rather than extra trust.
+
+For a useful legacy finding, use this chain:
+
+`legacy clue -> smallest testable hypothesis -> native/corpus/runtime validation -> native contract where feasible -> clean implementation under project_root -> observable regression`
+
+For renderer changes, also measure algorithmic/performance cost before adopting an idea that increases sorting, overlap/intersection work, compositing passes, or asymptotic complexity.
+
+- **Do not** make legacy archaeology the primary task. Continue from `AUTONOMOUS_RE_STATE.md` and consult configured `legacy_zlato2` only when it reduces uncertainty or shortens the route to the current blocker.
+
+## 7. Work-selection policy
+
+Do not follow a fixed long checklist mechanically. Each iteration, pick the work with the highest expected information gain for the *whole-game reimplementation*, and prefer a slice that closes or unblocks another slice over one that only deepens an isolated corner. A useful default ranking is:
+
+`expected information gain × impact on the playable build ÷ expected effort`
+
+The preferred recovery pipeline is:
+
+`native scenario -> structured observable result / trace -> minimal behavioral contract -> clean implementation -> observing regression -> deliberate mutation / ablation -> native-vs-port differential -> next visible gap`
 
 Acceptable directions:
 
@@ -98,9 +147,27 @@ Acceptable directions:
 - trace/replay contracts and validators;
 - function/type/vtable/global recovery feeding the port.
 
-Prefer a bounded slice that ends in a reproducible fixture, a written native contract, and a ported behavior over an open-ended exploration.
+Prefer a bounded slice that ends in a reproducible fixture, a written native contract, a clean port and an observing regression over open-ended exploration. A discovery that can immediately be implemented and regression-tested should normally continue to that implementation in the **same iteration**.
 
-## 7. Evidence policy
+### Playable-spine bias
+
+When the live `Current NEXT` becomes open-ended, prefer work that advances an end-to-end playable spine:
+
+`load/start -> movement -> interaction -> dialogue -> inventory/equipment -> travel/level transition -> combat -> loot/trade -> quest/script state -> save/load`
+
+Do not start another broad format inventory merely because data remains unexplored. Research an isolated subsystem when it blocks or materially accelerates that spine, or when it resolves a high-impact fidelity defect already visible in a scenario.
+
+### Infrastructure restraint
+
+Infrastructure is valuable only when it has an immediate consumer. Extend the scenario oracle, add a machine-readable contract ledger, or add a persistent structured Ghidra query path only when the live blocker benefits from it. Do not spend an iteration building a general framework that no current scenario or RE target consumes.
+
+Repeated ad-hoc scanner failures, stale-VA mistakes or one-off Ghidra dumps are a signal to prefer a persistent structured query path over more throwaway scanners. This is a tooling preference, not a requirement to install new infrastructure pre-emptively.
+
+### Renderer discipline
+
+Do not repair occlusion or draw order by guessing screen-Y sort, actor×door×static pairwise overlap rules, special cases, repeated compositing or other heuristic complexity unless native evidence requires it. When renderer behavior becomes the live blocker, prefer recovering the native draw/submit ordering, depth, clipping and resource-consumer contract from targeted static/runtime evidence. Any renderer change that increases sorting, overlap/intersection work, compositing passes or asymptotic complexity must be measured on fixed benchmark scenes before adoption.
+
+## 8. Evidence policy
 
 Label every claim explicitly and keep the project's status vocabulary consistent:
 
@@ -113,14 +180,20 @@ Label every claim explicitly and keep the project's status vocabulary consistent
 
 Never raise confidence without new evidence. A plausible-looking port screenshot does not upgrade an inference to proof. Addresses may be recorded but must never identify an object across runs; use stable identity (scene, kind, resource id, registration ordinal, normalized snapshot). Derived evidence must declare `derived_from`. If a run produced no usable observation, say so — a negative result is still evidence.
 
-## 8. Iteration protocol
+For a negative search or census that changes planning, record the exact module/corpus/window and validate the method against a known-positive control. A clean zero from an unvalidated scanner is a property of the scanner until proven otherwise. Use section-aware PE mapping; when tools, decoders or prior evidence disagree, inspect the relevant raw bytes or other mechanically decisive source instead of adjudicating by plausibility.
+
+A regression is only evidence for a behavior if it observes that behavior. For important newly landed contracts, deliberately mutate or ablate the claimed behavior, prove the regression turns RED, restore it, and prove GREEN again when practical. Reject tests whose conditions cannot meaningfully fail.
+
+Reference and legacy agreement can strengthen a hypothesis or motivate a probe, but cannot by itself promote a claim to `PROVEN_STATIC` or `PROVEN_RUNTIME`. Resolve indirect targets and follow recovered values to their consumers before assigning semantics.
+
+## 9. Iteration protocol
 
 Each autonomous iteration:
 
 1. read `AUTONOMOUS_RE_LOOP.md`;
-2. read `AUTONOMOUS_RE_STATE.md`;
+2. read `AUTONOMOUS_RE_STATE.md`, especially the single authoritative `Current NEXT`;
 3. read/apply `docs/AUTONOMOUS_WORKFLOW.md` and `docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md`;
-4. inspect the actual repo and evidence, not memory of it;
+4. inspect the actual repo, evidence and observing tests needed to verify that `Current NEXT` is still valid;
 5. reconcile unfinished accounting, check live status/budget/pending work, and record a separate durable `begin` before substantive RE; keep only this iteration in execution todos;
 6. choose and perform the highest-value next action;
 7. verify with a real runnable check, preserve evidence/code with provenance, and close owned runtime/instrumentation with verified cleanup;
@@ -129,16 +202,37 @@ Each autonomous iteration:
 10. commit coherent owned changes and run workflow status;
 11. re-read live status/NEXT and apply the continuation/review/stop gates in section12; an iteration milestone alone does not end an authorized verified official native long-running driver.
 
+Do **not** yield merely because one local fact was discovered. One address, xref, vtable slot, table, function boundary, buffer, corrected decode, external-reference agreement or negative scan is normally an intermediate observation, not an iteration endpoint. Continue when safe and useful until one bounded milestone is reached:
+
+- a behavioral/native contract is strong enough to implement **and** the implementation plus an observing regression are landed;
+- a concrete hypothesis is decisively refuted, the route is explicitly closed, and the next materially different route is identified or attempted;
+- a predeclared bounded experiment reaches its stop condition after at least one validated pivot where useful; or
+- safety or a genuinely user-only decision prevents further useful work.
+
+Do not make iterations artificially long; the unit is a meaningful milestone, not elapsed time. If the first observation immediately enables implementation/regression, continue to that implementation in the same iteration. After two failures of materially the same approach, pivot. A blocked experiment is not a reason to stop the project; choose another high-value route consistent with the current mode.
+
 If verification cannot be performed for the changed surface, say so explicitly and mark the claim unverified rather than letting a checklist entry stand in for proof.
 
-## 9. Git discipline
+### Scenario oracle
+
+`tools/scenario_oracle.py` is a project primitive for behavior that can be compared at native and port checkpoints. Prefer extending it when a live contract has a concrete scenario-level observable. Do not build a large generic framework without an immediate scenario consumer.
+
+A scenario should preserve enough provenance to distinguish at least the starting state/resources, relevant inputs, native checkpoint, port checkpoint and comparison result; add positions, dialogue/action state, inventory/state deltas, screenshots, traces or filesystem diffs when the live contract needs them. A partial oracle must state its scope explicitly and must not be described as equivalent VM/gameplay execution when it only compares text or another subset.
+
+### Planning authority
+
+`AUTONOMOUS_RE_STATE.md` is the mutable planning authority; actual code, evidence, tests and scenario results are mechanical reality. Stale conversation memory, old prompt-specific tasks, historical advisor notes and superseded claims do not override the live repository.
+
+The OMP todo/status surface is **non-authoritative** for project planning. Its checked count, an empty list, or a stale/reappearing list must never override `AUTONOMOUS_RE_STATE.md`, code, tests, and evidence. Do not spend iterations trying to synchronize that UI.
+
+## 10. Git discipline
 
 - Commit coherent, useful changes atomically with focused messages.
 - Do not mix unrelated or unfinished work into one commit, and do not revert or reformat pre-existing user modifications.
 - Raw/generated run directories are usually not committed; commit harness code, docs, and curated evidence.
 - Before committing, check `git status --short` and confirm staged files are exactly the milestone's files.
 
-## 10. Hard stops
+## 11. Hard stops
 
 Abandon the risky path and choose a different task when an action would require:
 
@@ -163,33 +257,44 @@ Before **each iteration**, including continuation under the same authorized driv
 read STATE, TASK_PLAN, REPORTS and workflow status and run
 `python tools/re_workflow.py status` before substantive work. Reconcile every
 started iteration, including failures/interruption; record separate begin/finish,
-report, verification, cleanup and coherent commit for each. N counts all unique
-starts, including failed and interrupted work; it is a hard maximum (<=10), not a
-task checklist. Keep only current-iteration work in execution todos; future work
-belongs in STATE/plan. Cycles normally
+report, verification, cleanup and coherent commit for each. N budgets one review
+interval, not the cycle or project. Every unique substantive start counts,
+including failed/interrupted work; the cycle has a hard maximum10. Keep only
+current-iteration work in execution todos; future work belongs in STATE/plan.
+Cycles normally
 span 3–5 dependent iterations through source/caller analysis, required producers,
 supported implementation and actual intended-consumer verification. A standalone
 fixture is intermediate unless independently useful, not a substitute consumer.
 
-Review is required before exceeding N, or early only on achieved outcome,
-materially invalidated route/scope, necessary protected-file change, or repeated
-equivalent failures with no useful in-plan alternative. Keep immediate safety
-stops. Default may repair local queries/harnesses, follow new dependencies and
+Review is required at the N-start interval checkpoint, or early only on achieved
+outcome, materially invalidated route/scope, necessary protected-file change, or
+repeated equivalent failures with no useful in-plan alternative. Keep immediate
+safety stops. Default may repair local queries/harnesses, follow dependencies and
 change methods within target/boundaries without review; neither each iteration
 nor each local obstacle triggers review. When required, default records pending
-and dispatches a fresh `re-strategist` through slow with compact file-path context.
-If its recorded reviewer is still running, wait: never dispatch a duplicate.
-Recover interrupted transitions only after confirming the old session is inactive.
-Slow owns plans/LOOP/USER_ACTIONS, review, archive-before-reset and ready receipt;
-default alone aligns factual STATE/NEXT and verifies/activates the transition.
+and dispatches one fresh `re-strategist` through existing OMP `@slow` with compact file paths.
+Wait for a running reviewer; never duplicate it or re-dispatch a completed review
+for the same state. Recover interrupted transitions only after confirming the
+old session is inactive. Slow owns plans/LOOP/USER_ACTIONS, review, archives and
+ready receipt; default aligns factual STATE/NEXT and verifies/applies the decision.
 
-Same-outcome plan revisions preserve the cycle ID and every started/failed ID and
-count; never evade N by renaming or create a cycle per unresolved edge. Archive
-replaced revisions verbatim with hash/closure status before replacement; a
-superseded revision alone does not close the cycle or reset REPORTS.
+A completed review must decide: extend the same cycle with a finite next-interval
+budget (`extend_budget`), revise its approach (`revise_approach`), or honestly
+close with full/partial/blocked outcome and select the next useful task.
+Default applies a same-cycle decision using `verify-revision` then `revise`;
+closure uses `verify-transition` then `activate` and required reporting.
+Exhausting N, incomplete acceptance or a needed change of approach are checkpoint
+outcomes, not user blockers and not reasons to end the authorized run.
+At10 unique cycle starts only honest closure and re-selection are allowed.
+
+Same-outcome revisions retain cycle ID, all starts/failed IDs/reports/counts.
+Never rename the same task to escape budget or create a cycle per unresolved
+edge. Archive replaced revisions and pre-edit REPORTS verbatim with hashes and
+`cycle_closed:false` before replacement. A superseded revision does not close the
+cycle, reset REPORTS or create reporting. No automatic/unreviewed extension.
 
 After a genuine cycle close and successor activation, default dispatches one fresh
-`re-results-reporter` through task for the **previous archived closed cycle**, and
+`re-results-reporter` through existing OMP `@task` for the **previous archived closed cycle**, and
 waits for its completed RESULTS_RU block before acknowledging it. No reporter for
 an in-cycle revision. Reviews can be short, with no imposed word minimum.
 Bootstrap instead reports BOOTSTRAP-946 status, excluded from closed-cycle results,
@@ -197,49 +302,129 @@ with no invented archives.
 Keep failed editorial reporting durably pending. Under an active verified driver, wait for
 the real reporter's verified result/acknowledgement before the corresponding next
 continuation; if reporting cannot complete, pause continuation without retry spin.
-Retry the reporter, not strategy. Verify actual routing metadata; do not alter user role
-mappings or silently fall back. Neither specialist recursively launches agents.
+Editorial correction uses only the standing bounded method in
+docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md, “Bounded editorial recovery”: at most TWO
+corrective @task bridge dispatches per documented findings set, durable attempt
+accounting, changed preparation for recurring omissions, independent content and
+receipt verification each time. Technical failure or exhaustion stays pending;
+never recharge the same omissions by renaming them. Retry neither strategy nor
+an unrestricted reporter loop. Preserve timestamp/history/outside bytes. Verify
+actual routing metadata; do not alter user role mappings or silently fall back.
+Neither specialist recursively launches agents.
+C060's remaining slot-2 clarification is
+`runs/c060-report-recovery-v3/c060-report-repair-authorization.md`: slot 1 remains
+consumed despite its no-edit decline; no new allowance or continuation is granted.
+Reporter checks source-backed text with read/grep/glob/edit; parent independently
+pins/verifies full hashes, exact outside-body bytes and bridge/semantic acceptance.
 
 After normal review and reporting, read the finalized handoff/plan and live
 status/NEXT, then create only the current iteration's execution todo. Under one
 operator-authorized verified official native long-running driver, continue
 sequential iterations and verified cycle transitions without a new user command
-at ordinary milestones. At N or an early review condition, wait for the real Sol
-review and verified revision/transition; after a genuine archived close and
-successor activation, wait for the real Luna report and acknowledgement before
+at ordinary milestones. At N or an early review condition, wait for the real
+`re-strategist` review through existing OMP `@slow` and verified revision/transition;
+after a genuine archived close and successor activation, wait for the real
+`re-results-reporter` report through existing OMP `@task` and acknowledgement before
 the corresponding next continuation. Do not reset counts, invent closure,
 duplicate specialists or mark the overall objective complete merely because one
 iteration/cycle finished. Reviews/reporting consume no RE iterations.
 Historical bootstrap946 alone ended without Iteration947.
 
-Use only an explicitly selected and verified official native long-running driver,
-with competing continuation hooks disabled. It supplies continuation, not RE
-accounting, review/reporting, ownership or STOP enforcement; those gates remain
-instruction-driven. On an operator stop, detected `runs/opencode-control/STOP`,
-a genuine user-required blocker or unrecoverable workflow/provider failure, use
-the selected driver's native pause/cancel/stop and verify inactive state. Preserve
-pending/accounting state, perform safe owned cleanup, and do not spin. Only
-explicit operator action may clear STOP or authorize resumption after it. Raw
-request abort/Esc alone is not evidence that native continuation has stopped.
-Ordinary milestones do not stop the driver or complete the overall objective.
-Mode, protected-input, runtime ownership and explicit UAC-confirmation boundaries
-remain unchanged. Never start OMP `/loop` or another primary yourself.
+The operator authorizes either existing native continuation environment; an explicit
+continue instruction selects its receiving environment as the ONE primary for that
+run. Selection does not renew RE permission or authorize simultaneous primaries.
+The selected native driver supplies continuation, not RE accounting, review/reporting,
+ownership or STOP enforcement. No custom loop, scheduler, watcher or adapter.
+Both environments use the same separate begin/finish, STATE/NEXT, N/10-start,
+cleanup/commit/report, verified specialist and protected-input gates above.
+Specialists remain `re-strategist` via OMP `@slow` and `re-results-reporter` via
+OMP `@task`, through the existing bridge and verified receipts regardless of primary.
+Model routes are operator-owned; no provider/model/thinking-level gate or change.
 
-**Current harness selection (2026-10-19):** the operator selected official
-OmO4.14.1 native `/ralph-loop`; it is now pinned and activated in the existing
-isolated project profile, not a candidate awaiting version approval. Effective
-configuration and command registration were checked; a working-profile diagnostic
-read STOP and invoked native `/cancel-ralph`, with cancellation logged and loop
-state removed. The prior isolated proof observed two automatic continuations and
-193.07 seconds idle after native cancellation; see
+Before a handoff, verify the previous native loop's session-specific stop/exit
+evidence and inactive native state, no active request or child task, reconciled
+owner/session/process identity and liveness, live STOP and workflow/accounting
+facts. Process absence alone is insufficient. A live or ambiguous owner blocks a
+second primary. A stale owner record may be reconciled using those combined facts;
+a stale PID/status alone neither authorizes takeover nor blocks forever. Preserve
+the reconciliation evidence; do not terminate an unverified process or infer stop
+from raw request abort/Esc. Resume an interrupted iteration from its existing begin
+and retained artifacts/status, never another begin. An environment switch consumes
+no start, closes no cycle and creates no report or reporter.
+
+Stop conditions are an explicit operator stop (including a soft pause), the shared
+operator STOP marker (`runs/opencode-control/STOP`), a genuinely user-only action,
+an unrecoverable infrastructure/provider failure after bounded diagnosis, or verified
+whole-project completion. Use the selected driver's native stop/cancel and verify
+inactive state; safely clean owned work and preserve pending/accounting state
+without retry spin. Only the operator clears STOP. A pause does not switch
+environments; a new explicit continue request selects its environment but does not
+clear STOP. Ordinary milestones, N exhaustion, incomplete acceptance and changed
+approach are decision/continuation points, not stops or whole-project completion.
+No additional approval gate beyond standing authorization/safety. Optional help
+cannot block independent work. Mode, protected-input, runtime ownership and
+explicit UAC-confirmation boundaries remain unchanged. This policy does not launch
+a primary; a bounded specialist must not start either native driver.
+
+### OMP primary guidance
+
+When the operator's explicit continue instruction is received in OMP, use OMP's
+existing native `/loop` after the common live gates and prior-owner reconciliation.
+Do not launch OpenCode as an alternate primary. Use the installed OMP version's
+verified native loop stop/cancel and session-state evidence for pause/handoff;
+request interruption alone does not establish loop inactivity.
+
+### OpenCode primary guidance
+
+When the operator's explicit continue instruction is received in isolated
+OpenCode1.19.3, use official OmO4.14.1 native `/ralph-loop` in that profile only.
+Native Ralph is the sole continuation driver IN THIS ENVIRONMENT; competing
+todo-continuation-enforcer/Atlas/start-work/ulw-loop paths stay disabled.
+Use session-native `/cancel-ralph`; interrupt an in-flight request as needed,
+verify no request/child remains active and reconcile native state before exit or
+handoff. Do not substitute raw abort/Esc for verified native cancellation.
+
+The 2026-10-19 activation and earlier two-continuation/193.07-second idle proof are
+historical readiness evidence, not live STOP/ownership authority:
 `docs/OPENCODE_GOAL_VERIFICATION.md` and
 `runs/omo-4.14.1-activation-20261019/strategist-activation-decision.md`.
-STOP remains present: activation is not RE resumption, and no real RE began.
-RE-C027 r2 stays at1/3 starts (1009), N3; NEXT1010 and all lifecycle, real Sol/Luna,
-one-primary and protected-input gates above remain unchanged. The failed4.19.4
-Goal path is historical, not the current activation blocker; see
-`runs/omo-autonomous-setup-20261019/strategist-followup-decision.md`.
-No local patch, adapter, model-map change or further version approval is required
-or introduced by this control-note update.
-No new user approval gate is introduced beyond standing authorization and safety
-rules. Optional user assistance must not block independent autonomous work.
+Failed4.19.4 Goal remains archived, not active or a version-choice blocker.
+No package patch, credential transfer, model-map/config change, new driver or
+further version approval is introduced by this dual-environment policy.
+
+### Crash-exit owner recovery (2026-10-23 clarification)
+
+The session-specific exit/closure gate above concerns present execution capability,
+not proof that an orderly native cancel was the last historical action. After an
+emergency/crash exit, a missing historical cancel receipt need not block recovery
+forever. Normal live handoff still requires the native stop/cancel and verification
+above; this is not permission to replace cancellation with process termination.
+
+Default may record an evidence-backed crash-exit closure and mark a stale owner
+`released` only when ALL of these combined facts are retained under project_root:
+
+1. Bind the exact owner record to its invocation/log, native session and available
+   process identity. A legacy record missing its session field needs corroborating
+   session/result records; an unmatched PID or `idle` label is insufficient.
+2. Inspect the native session/events and last known turn/loop state. Record missing
+   history explicitly. `passed`, `check:false` or `step-finish` is not cancellation
+   proof; unknown historical loop state must not be relabelled cleared/cancelled.
+3. A current process/session/task inventory must establish that no old executor,
+   server, request, child or specialist can continue that owner. Correlate process
+   identities/parents and native task records, not just one PID or executable name.
+   Account for surviving other-environment processes, including bounded specialists;
+   no competing primary, live execution channel or unresolved ownership may remain.
+   Any retained loop marker must be inert without an executor; do not reopen/resume
+   that old session before native cancellation/state reconciliation.
+4. Re-read live STOP, pause, STATE, plan and workflow/accounting immediately before
+   release/claim. Preserve unfinished IDs/artifacts and all pending gates. STOP or
+   pause still forbids continuation; only the operator clears STOP.
+
+Record the source owner/session/process identities, timestamped evidence paths,
+observed inactivity, missing historical cancel and crash-exit reconciliation basis.
+This proves current non-executability, not when/how the old process exited. Any
+unmapped/live executor, active or unresolved request/child, incomplete inventory or
+uncertain session binding blocks release; missing history alone does not. Recheck
+live facts before claim if the snapshot has aged or state changed. Recovery itself
+starts no driver/RE iteration, revises no plan/budget, closes no cycle and creates
+no reporter; subsequent explicit selection still passes every shared gate.

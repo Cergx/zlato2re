@@ -1,0 +1,517 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C075",
+  "revision": 3,
+  "mode": "offline retained-artifact inspection only; no consumer/test/runtime rerun",
+  "acceptance_path": "runs/iteration1309-c075-r3-integrated/attempt5/acceptance.json",
+  "acceptance_sha256": "80bc0bde7989ab4c9839958da92b1b67f78c70c3b20b3a3b2e0be5b7905321c1",
+  "supervisor_path": "runs/iteration1309-c075-r3-integrated/attempt5/supervisor.json",
+  "supervisor_sha256": "a9a0e581c2f70c0c271d0623b223b852e3386e4d2e72e5c521f00c129ac2e577",
+  "recorded_checks": 37,
+  "recorded_checks_passed": 37,
+  "distinct_child_processes": 20,
+  "expected_exit0": 14,
+  "expected_exit2_pre_admission_refusals": 6,
+  "stream_files_checked": 66,
+  "child_stream_files": 60,
+  "runner_stream_files": 3,
+  "finalizer_stream_files": 3,
+  "observer_records_checked": 14,
+  "runner_pid": 14168,
+  "runner_exit": 0,
+  "finalizer_pid": 11480,
+  "finalizer_exit": 0,
+  "supervisor_pid": 22296,
+  "pre_first_post_last_and_supervisor_pins_equal": true,
+  "current_file_comparisons": [
+    {
+      "group": "product_sha256",
+      "path": "automation/host_paths.py",
+      "expected_sha256": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2",
+      "actual_sha256": "b731b0fdec690a5fed905b956aa58eb8f728093906c876fff02020fa56b14bb2"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/README.md",
+      "expected_sha256": "57920ef70ea44dd4540c0d5c6bbc85fa05fa42ec1005eb75e6610c8026711a67",
+      "actual_sha256": "18c9fe33a2b64cab33f575e273220a7f2bcd7958db71977460b8b5082336d178"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/cs_dialogue.py",
+      "expected_sha256": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+      "actual_sha256": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/dialogue_delivery.py",
+      "expected_sha256": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795",
+      "actual_sha256": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/dialogue_entry.py",
+      "expected_sha256": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+      "actual_sha256": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/dialogue_text.py",
+      "expected_sha256": "7d9e769cc7f28029731b9ffd3657119c71dcebaf7af141075a827ca39999aa9a",
+      "actual_sha256": "7d9e769cc7f28029731b9ffd3657119c71dcebaf7af141075a827ca39999aa9a"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/ground_movement.py",
+      "expected_sha256": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+      "actual_sha256": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/ground_routes.py",
+      "expected_sha256": "dc8dfb9c2eec4083be83bee9a80b6ff5238c1483892e09b97c741d1d03702398",
+      "actual_sha256": "dc8dfb9c2eec4083be83bee9a80b6ff5238c1483892e09b97c741d1d03702398"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/host_data.py",
+      "expected_sha256": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+      "actual_sha256": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/input_play.py",
+      "expected_sha256": "296b1dd75e954e58fb9fc7e7df3e03658eea7cf8a9a8225310ab65783fdfbf08",
+      "actual_sha256": "296b1dd75e954e58fb9fc7e7df3e03658eea7cf8a9a8225310ab65783fdfbf08"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/interaction.py",
+      "expected_sha256": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+      "actual_sha256": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/pak_reader.py",
+      "expected_sha256": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+      "actual_sha256": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/party.py",
+      "expected_sha256": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588",
+      "actual_sha256": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/save_reader.py",
+      "expected_sha256": "f68ba5d761fb785b88404602e8dbfff4cae6f81c590cb77b34ec2104412c5cf2",
+      "actual_sha256": "f68ba5d761fb785b88404602e8dbfff4cae6f81c590cb77b34ec2104412c5cf2"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/zemfira_terminal.py",
+      "expected_sha256": "8356981a64816359f3afb45d9d562b32dfca25a8cebda583c85bbd87ce1fc184",
+      "actual_sha256": "8356981a64816359f3afb45d9d562b32dfca25a8cebda583c85bbd87ce1fc184"
+    },
+    {
+      "group": "product_sha256",
+      "path": "tests/run_all.py",
+      "expected_sha256": "10291966b5100967d07bcd44a36ee744310f7a77f74eaa52307736cc0b6705b3",
+      "actual_sha256": "10291966b5100967d07bcd44a36ee744310f7a77f74eaa52307736cc0b6705b3"
+    },
+    {
+      "group": "product_sha256",
+      "path": "replay/rl5_checkpoint.py",
+      "expected_sha256": "3e76801b8bfa93b272f6ca84d86b21238b8eab369f2f27e8a395c1c5d2352038",
+      "actual_sha256": "3e76801b8bfa93b272f6ca84d86b21238b8eab369f2f27e8a395c1c5d2352038"
+    },
+    {
+      "group": "observer_sha256",
+      "path": "tests/test_zemfira_terminal.py",
+      "expected_sha256": "b95d0d92ca705d3786972a46d7231537a455c749ad814638e9a170646b53dbde",
+      "actual_sha256": "b95d0d92ca705d3786972a46d7231537a455c749ad814638e9a170646b53dbde"
+    },
+    {
+      "group": "observer_sha256",
+      "path": "runs/iteration1291-c070-ground-movement/acceptance.py",
+      "expected_sha256": "fbc191c6a624ce300bff360354bf6c3c9f26b0e20302e73178554ab517f4c6bb",
+      "actual_sha256": "fbc191c6a624ce300bff360354bf6c3c9f26b0e20302e73178554ab517f4c6bb"
+    },
+    {
+      "group": "observer_sha256",
+      "path": "runs/iteration1292-c071-camera-navigation/acceptance.py",
+      "expected_sha256": "07cb50af42c1da25eea4b6c0779e2d91c53a58c00c7558431d1c4dd4eb607033",
+      "actual_sha256": "07cb50af42c1da25eea4b6c0779e2d91c53a58c00c7558431d1c4dd4eb607033"
+    },
+    {
+      "group": "observer_sha256",
+      "path": "runs/iteration1302-c074-order-menu/acceptance.py",
+      "expected_sha256": "b84727140437427745b26fcade5de598b36f0a3c69a52a075a4a52e861939052",
+      "actual_sha256": "b84727140437427745b26fcade5de598b36f0a3c69a52a075a4a52e861939052"
+    },
+    {
+      "group": "observer_sha256",
+      "path": "runs/iteration1309-c075-r3-integrated/coverage-map.md",
+      "expected_sha256": "7f40bfd4cae3a94518ffd4aafdb8dedfed4c9bf47d2aecde13a9d557d07f1c60",
+      "actual_sha256": "7f40bfd4cae3a94518ffd4aafdb8dedfed4c9bf47d2aecde13a9d557d07f1c60"
+    },
+    {
+      "group": "observer_sha256",
+      "path": "runs/iteration1309-c075-r3-integrated/child_observer.py",
+      "expected_sha256": "12a33e4c42ae142a859b62ad2f0f688a2f5c2e9677a107a1fb4c0a989d534656",
+      "actual_sha256": "12a33e4c42ae142a859b62ad2f0f688a2f5c2e9677a107a1fb4c0a989d534656"
+    },
+    {
+      "group": "observer_sha256",
+      "path": "runs/iteration1309-c075-r3-integrated/acceptance.py",
+      "expected_sha256": "1f2818643d2bc7f8aaaaa4b6b120645b1c40ed63f5b1f47bba4642ff66d2f3c1",
+      "actual_sha256": "1f2818643d2bc7f8aaaaa4b6b120645b1c40ed63f5b1f47bba4642ff66d2f3c1"
+    },
+    {
+      "group": "observer_sha256",
+      "path": "runs/iteration1309-c075-r3-integrated/finalize.py",
+      "expected_sha256": "0d2bfa948c712b1abced2dcce04d85322ce1fd5e8339374dc2fc5440f14765fa",
+      "actual_sha256": "0d2bfa948c712b1abced2dcce04d85322ce1fd5e8339374dc2fc5440f14765fa"
+    },
+    {
+      "group": "observer_sha256",
+      "path": "runs/iteration1309-c075-r3-integrated/supervise.py",
+      "expected_sha256": "13bb1f05dbdb6e0a1936b0a8af872725b5811d3fff26feac63f36ce48ff6bb4a",
+      "actual_sha256": "13bb1f05dbdb6e0a1936b0a8af872725b5811d3fff26feac63f36ce48ff6bb4a"
+    },
+    {
+      "group": "observer_sha256",
+      "path": "runs/iteration1304-c075-gap-closure/attempt1.py",
+      "expected_sha256": "bc2f746ccba8eda4fa1a3cecb6231687db25e81c2376cd8a3b9f5adab5e61b8e",
+      "actual_sha256": "bc2f746ccba8eda4fa1a3cecb6231687db25e81c2376cd8a3b9f5adab5e61b8e"
+    },
+    {
+      "group": "observer_sha256",
+      "path": "runs/iteration1308-c075-r2/acceptance.py",
+      "expected_sha256": "6901c993676569c04a7428a8b954c8dcc5cca1b257182075b2cc12c1816b8cb9",
+      "actual_sha256": "6901c993676569c04a7428a8b954c8dcc5cca1b257182075b2cc12c1816b8cb9"
+    },
+    {
+      "group": "observer_sha256",
+      "path": "runs/iteration1308-c075-r2/finalize.py",
+      "expected_sha256": "c018ca1561bdd6fb39c92aed4be7f7076f3ad7c58e6a0c9d783c4c1a6e8099af",
+      "actual_sha256": "c018ca1561bdd6fb39c92aed4be7f7076f3ad7c58e6a0c9d783c4c1a6e8099af"
+    },
+    {
+      "group": "movement_input_sha256",
+      "path": "evidence/scenarios/slot1-rl5-movement.json",
+      "expected_sha256": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482",
+      "actual_sha256": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482"
+    },
+    {
+      "group": "movement_input_sha256",
+      "path": "evidence/scenarios/slot1-rl5-terrain-routing.json",
+      "expected_sha256": "e0443d23987ac62abd13ba4aa099f04214199ab00bb64099825c289c0631c942",
+      "actual_sha256": "e0443d23987ac62abd13ba4aa099f04214199ab00bb64099825c289c0631c942"
+    },
+    {
+      "group": "movement_input_sha256",
+      "path": "evidence/scenarios/slot1-rl5-terrain-detours.json",
+      "expected_sha256": "483483009ced84db56a40be38a86ae89a3ff2bf306a421421de974a52de6c0ca",
+      "actual_sha256": "483483009ced84db56a40be38a86ae89a3ff2bf306a421421de974a52de6c0ca"
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Data\\levels.pak",
+      "expected_sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "actual_sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614"
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Data\\scripts.pak",
+      "expected_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "actual_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Data\\sdb.pak",
+      "expected_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "actual_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot0.sav",
+      "expected_sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+      "actual_sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438"
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+      "expected_sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "actual_sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot2.sav",
+      "expected_sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+      "actual_sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23"
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot3.sav",
+      "expected_sha256": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+      "actual_sha256": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4"
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot4.sav",
+      "expected_sha256": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026",
+      "actual_sha256": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026"
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot5.sav",
+      "expected_sha256": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027",
+      "actual_sha256": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027"
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot6.sav",
+      "expected_sha256": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811",
+      "actual_sha256": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811"
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot7.sav",
+      "expected_sha256": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810",
+      "actual_sha256": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810"
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot8.sav",
+      "expected_sha256": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168",
+      "actual_sha256": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168"
+    },
+    {
+      "group": "configured_input_sha256",
+      "path": "C:\\re\\zlato2game\\Saves\\slot9.sav",
+      "expected_sha256": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60",
+      "actual_sha256": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60"
+    },
+    {
+      "group": "source_evidence_sha256",
+      "path": "evidence/product-iteration-807.json",
+      "expected_sha256": "4feba7b1c33857f50c7537ea9ee7d23d1958bbb5773350be07a593a7243ad210",
+      "actual_sha256": "4feba7b1c33857f50c7537ea9ee7d23d1958bbb5773350be07a593a7243ad210"
+    },
+    {
+      "group": "source_evidence_sha256",
+      "path": "evidence/product-iteration-1304.json",
+      "expected_sha256": "0a469e4eec55797ffcd863b04f9fa9203d49680f480b9c11ff8126a43f7b9113",
+      "actual_sha256": "0a469e4eec55797ffcd863b04f9fa9203d49680f480b9c11ff8126a43f7b9113"
+    },
+    {
+      "group": "source_evidence_sha256",
+      "path": "evidence/product-iteration-1308.json",
+      "expected_sha256": "9eebda7b5edc5664a3e9353cd4d5e2461d28df58c73707d972201878e32df41f",
+      "actual_sha256": "9eebda7b5edc5664a3e9353cd4d5e2461d28df58c73707d972201878e32df41f"
+    },
+    {
+      "group": "predecessor_acceptance_sha256",
+      "path": "runs/iteration1304-c075-gap-closure/attempt1/acceptance.json",
+      "expected_sha256": "04301739b465526becbefd3ebb336c9621a8e3c692cd57c7b797027420ec70b7",
+      "actual_sha256": "04301739b465526becbefd3ebb336c9621a8e3c692cd57c7b797027420ec70b7"
+    },
+    {
+      "group": "predecessor_acceptance_sha256",
+      "path": "runs/iteration1308-c075-r2/attempt4/acceptance.json",
+      "expected_sha256": "9532487eac2a08dacbf6ad73e75842dbca2caf988568f229ea266e7115873831",
+      "actual_sha256": "9532487eac2a08dacbf6ad73e75842dbca2caf988568f229ea266e7115873831"
+    },
+    {
+      "group": "configuration",
+      "path": "local/host.json",
+      "expected_sha256": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+      "actual_sha256": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0"
+    },
+    {
+      "group": "configuration",
+      "path": "evidence/rl5-hero-name-capture.json",
+      "expected_sha256": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d",
+      "actual_sha256": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d"
+    },
+    {
+      "group": "task_plan",
+      "path": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "expected_sha256": "69f5e075462d20105f4afc5a1108af62509867fa40618122d6038194cafb7ea0",
+      "actual_sha256": "69f5e075462d20105f4afc5a1108af62509867fa40618122d6038194cafb7ea0"
+    }
+  ],
+  "current_file_comparison_count": 53,
+  "matching_current_file_comparisons": 52,
+  "current_pin_exceptions": [
+    {
+      "group": "product_sha256",
+      "path": "replay/README.md",
+      "expected_sha256": "57920ef70ea44dd4540c0d5c6bbc85fa05fa42ec1005eb75e6610c8026711a67",
+      "actual_sha256": "18c9fe33a2b64cab33f575e273220a7f2bcd7958db71977460b8b5082336d178"
+    }
+  ],
+  "exception_explanation": "Only README changed after execution to record the result; no product/observer/input drift. Plan hash is the pre-transition r3 plan.",
+  "complete_writer_projection_joins": 6,
+  "named_distinct_fresh_reader_joins": 5,
+  "resource_identity_joins": 11,
+  "resource_entries_per_join": 9,
+  "full_live_refusal_snapshot_equalities": 5,
+  "publication_fault_snapshot_equal": true,
+  "publication_fault_good_file_preserved": true,
+  "publication_fault_exact_callable_identity_restored": true,
+  "publication_fault_temporary_bytes": 1257,
+  "publication_fault_previous_good_bytes": 1255,
+  "owned_temporary_absent_now": true,
+  "guarded_copy_hashes_checked": 13,
+  "guarded_same_environment_fresh_reader": 15760,
+  "failed_attempts": [
+    {
+      "attempt": 1,
+      "acceptance_sha256": "57357d74ff8ded7d12fadc17e0842a892dd2a329e6be295f6f0be4cc8b18a731",
+      "runner_exit": 1,
+      "finalizer_exit": 1,
+      "runner_error": "FATAL AssertionError: code0 absent writer did not produce a checkpoint"
+    },
+    {
+      "attempt": 2,
+      "acceptance_sha256": "0920b744e9821877c8c4a176c2416c60664a52b89d0e2487fce5332e4b00cfbd",
+      "runner_exit": 1,
+      "finalizer_exit": 1,
+      "runner_error": "FATAL AssertionError: code0-absent-writer writer did not produce its required checkpoint"
+    },
+    {
+      "attempt": 3,
+      "acceptance_sha256": "2f89e454400375b0cf5c1342ee90d2380d07bf3e5ec012ca5beb3fdb561c0ff0",
+      "runner_exit": 1,
+      "finalizer_exit": 1,
+      "runner_error": "FATAL AssertionError: code0-fresh-reader fresh reader did not restore the complete boundary"
+    },
+    {
+      "attempt": 4,
+      "acceptance_sha256": "a714563dad9271033bc189d9e698d644d48cfaddfd0f4b37799f87d83b3a81b3",
+      "runner_exit": 1,
+      "finalizer_exit": 1,
+      "runner_error": "FATAL AssertionError: live refusal matrix did not preserve every full snapshot"
+    }
+  ],
+  "failed_attempts_classification": "Harness-only launch/projection/fresh-delivery/refusal-diagnostic corrections; not extra RE starts.",
+  "reviewer_predicate_correction": "Command text talk598,502 is reused; stale equality is checked on the final event after pan, not by requiring command uniqueness. First offline uniqueness assertion was corrected without rerunning consumers.",
+  "suite": {
+    "command": "python -B tests/run_all.py",
+    "recorded_passed": 604,
+    "source": "evidence/product-iteration-1309.json plus canonical Iteration1309 report",
+    "rerun_by_reviewer": false
+  },
+  "optimization": "UNMEASURED; runner duration is not a benchmark comparison",
+  "limits": [
+    "Calculated PORT_ONLY only",
+    "No native/world-save/AI/identity parity",
+    "No whole-graph unreachability claim",
+    "Finite file checks are not exhaustive provenance audit"
+  ],
+  "processes": [
+    {
+      "label": "code0-absent-writer",
+      "pid": 21712,
+      "returncode": 0
+    },
+    {
+      "label": "code1-absent-writer",
+      "pid": 19144,
+      "returncode": 0
+    },
+    {
+      "label": "code0-fresh-reader",
+      "pid": 21080,
+      "returncode": 0
+    },
+    {
+      "label": "code1-fresh-reader",
+      "pid": 15328,
+      "returncode": 0
+    },
+    {
+      "label": "progressed-absence-writer",
+      "pid": 22796,
+      "returncode": 0
+    },
+    {
+      "label": "stale-refusal-reunion",
+      "pid": 19664,
+      "returncode": 0
+    },
+    {
+      "label": "post-reunion-writer",
+      "pid": 2952,
+      "returncode": 0
+    },
+    {
+      "label": "post-reunion-fresh-reader",
+      "pid": 14656,
+      "returncode": 0
+    },
+    {
+      "label": "one-member-writer",
+      "pid": 12132,
+      "returncode": 0
+    },
+    {
+      "label": "one-member-fresh-reader",
+      "pid": 16800,
+      "returncode": 0
+    },
+    {
+      "label": "invalid-empty-no-overrides",
+      "pid": 16292,
+      "returncode": 2
+    },
+    {
+      "label": "invalid-empty-repeat3",
+      "pid": 22620,
+      "returncode": 2
+    },
+    {
+      "label": "invalid-member-repeat4only",
+      "pid": 2812,
+      "returncode": 2
+    },
+    {
+      "label": "invalid-foreign-policy",
+      "pid": 22116,
+      "returncode": 2
+    },
+    {
+      "label": "invalid-code0-noflag",
+      "pid": 17380,
+      "returncode": 2
+    },
+    {
+      "label": "live-refusals",
+      "pid": 23376,
+      "returncode": 0
+    },
+    {
+      "label": "guarded-missing-source",
+      "pid": 3428,
+      "returncode": 2
+    },
+    {
+      "label": "guarded-fresh-reader",
+      "pid": 15760,
+      "returncode": 0
+    },
+    {
+      "label": "ordinary-publication-fault",
+      "pid": 3600,
+      "returncode": 0
+    },
+    {
+      "label": "publication-retry-fresh-reader",
+      "pid": 21876,
+      "returncode": 0
+    }
+  ]
+}

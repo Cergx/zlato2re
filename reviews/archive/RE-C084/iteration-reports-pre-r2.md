@@ -1,0 +1,146 @@
+<!-- re-reports {"cycle_id":"RE-C084","revision":1,"review_baseline":1382,"N":4} -->
+
+# Active autonomous RE iteration reports
+
+C084r1/G2/N4, baseline/review1382; zero starts/reports, cycle0/10,
+interval0/4; first1383, scheduled review no later than1386.
+Outcome: one native-backed reversible environment-door interaction in the EXISTING
+L1_3 viewer, then supported Kotar dialogue/effect/Journal continuation in the SAME
+owner/session. Ordinary usable door availability, identity/polarity and consequences
+remain UNKNOWN until independently bound. No forced toggle, invented passage,
+detached fixture, renamed combat-input hunt or terminal-polish deliverable.
+
+C083 CLOSED PARTIAL finalr3/G3,1373–1382=10/10,all ten canonical PARTIAL
+starts/reports preserved verbatim; none unfinished/failed/interrupted.
+Original baseline1372,final review1379/N3,final interval1380–1382=3/3.
+No attack, nonlethal LIFE result, product implementation or original combat
+consumer gate. Original acceptance unchanged/unmet; no r4/start11/renamed hunt.
+C082 stays CLOSED PARTIAL10/10, equipment work parked.
+C081 stays CLOSED COMPLETED with zero original open gates.
+
+Review: reviews/review-RE-C083-r3.md.
+Verbatim final plan/reports/closure: reviews/archive/RE-C083/.
+Ready genuine-cycle receipt: reviews/transitions/RE-C083-to-RE-C084.json.
+Reporter inputs: reviews/archive/RE-C083/reporter-inputs.json.
+Default verifies actual bridge and verify-transition, preserves factual1382 and
+lessons/high-water, aligns sole NEXT, activates and completes ONE verified
+closed-C083 re-results-reporter @task report/ack BEFORE first1383.
+No reporter for superseded C083 revisions. No user-only prerequisite/new approval
+gate. Live STOP/mode/single-primary/input/immutable-root gates remain.
+Optimization UNMEASURED; whole project incomplete; LOOP and routes unchanged.
+
+<!-- re-start {"iteration": 1383, "iteration_id": "Iteration1383", "cycle_id": "RE-C084", "started_utc": "2026-10-29T02:35:23.264874+00:00"} -->
+
+<!-- re-report {"iteration": 1383, "iteration_id": "Iteration1383", "cycle_id": "RE-C084", "outcome": "partial", "body_sha256": "63dd2e4541eef13065740e26c1f67c3bdd964f8661d4e5bbda1600cfdf3cea7c"} -->
+# Iteration1383 — C084 door-lead inspection stage
+
+Outcome: PARTIAL. First start1/10, interval1/4. C084 acceptance unchanged and unmet. No product source, tests, or documentation changed.
+
+## Acceptance crosswalk
+
+1. **Native same-instance door contract — UNMET.** No current door identity, initial state, ordinary action, admitted result, reverse result, or consumed semantics were established.
+2. **Existing L1_3 viewer reversible transition — UNMET.** No implementation; no scene pixels consume live door state.
+3. **Same-session Kotar continuation — UNMET.** The door prerequisite is absent; no separate movement/dialogue defect reproduced.
+4. **Refusal/fault coverage — UNMET.** No supported door boundary exists to exercise.
+
+## Bounded trace
+
+Two read-only Ghidra queries in disposable copies passed positive-control, query-verifier, cleanup, and unchanged-project-hash checks.
+
+- Server `FUN_140315f4` (body `140315f4..14031841`) re-confirms the BLK_DOOR publication path: factory `0x1405c83c` call at `14031680`, record-stream dispatch. Decompile output was empty for this query; only string/instruction information recorded. No runtime hit, level transition, or interaction edge.
+- Client `FUN_120c6130` (body `120c6130..120c6308`, `__thiscall (this, uint*)`) has one DATA entry reference at `0x121332f0` and no direct callers. Nearby listing shows trigger-adjacent dispatch context, not an ordinary input path. No door identity, admission, or polarity.
+
+Retained leads remain starting points only: five BLK_DOOR records with open/close trigger strings, the Server publication contract, one temporal field transition without proven open/closed mapping, and a fixture coordinate that is not an admitted target. The existing viewer (`replay/interaction.py`, `replay/native_interaction.py`) records no door action; recorded clicks near doors/doorways are move-only.
+
+No runtime launch, input, memory write, gameplay action, or implementation occurred. No target-specific bound or visual identity exists to support an action.
+
+## Next
+
+Iter1384: one grouped bounded trace from the Client trigger-adjacent dispatch toward any ordinary input admission, resolving whether a supported reversible door action exists in the current configuration. No runtime/input/implementation without a proven ordinary path and reversible bound.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1384, "iteration_id": "Iteration1384", "cycle_id": "RE-C084", "started_utc": "2026-10-29T02:36:51.490092+00:00"} -->
+
+<!-- re-report {"iteration": 1384, "iteration_id": "Iteration1384", "cycle_id": "RE-C084", "outcome": "partial", "body_sha256": "2c06233facd788f609d283a1ba130597aa58c023026e30d3062a74234428c195"} -->
+# Iteration1384 — C084 trigger-slot trace stage
+
+Outcome: PARTIAL. Start2/10, interval2/4. C084 acceptance unchanged and unmet. No product source, tests, or documentation changed.
+
+## Acceptance crosswalk
+
+1. **Native same-instance door contract — UNMET.** No current door identity, initial state, ordinary action, admitted result, or reverse result.
+2. **Existing L1_3 viewer reversible transition — UNMET.** No implementation.
+3. **Same-session Kotar continuation — UNMET.** Door prerequisite absent.
+4. **Refusal/fault coverage — UNMET.** No supported door boundary.
+
+## Grouped trace
+
+Three bounded read-only Ghidra queries in disposable Client copies passed positive-control, query-verifier, cleanup, and unchanged-project-hash checks.
+
+- `FUN_120c6130` entry reference at `0x121332f0` is DATA with no instruction; `GlobalDataRefs` at that address returned zero decoded references. The zero is directional: the address holds the stored handler pointer, not an instruction operand.
+- `VtableSlotDump` at table base `0x121332e4` reads slot `+0x0c` bytes `30 61 0c 12`, target `0x120c6130`. Stored-pointer relation confirmed; no table-base load, receiver, or live dispatch proven.
+- Handler body dumps the trigger-adjacent sequence: flag mask `AND EAX,0x3e`, helper call `0x120c1ef8` at `120c614b`, vtable slot `+0x04` dispatch at `120c615d`, and indexed store at `120c6186`. Static ordering only.
+- Helper `FUN_120c1ef8` has exactly one direct caller: `FUN_120c6130` at `120c614b`. No ordinary input admission, door identity, polarity, or reversible bound.
+
+No runtime/input/implementation. No action support proven.
+
+## Next
+
+Iter1385: one grouped bounded trace from the indexed store at `120c6186` toward any state-read/visible-result consumer, resolving whether the handler writes an observable door state. No runtime/input without a proven ordinary path and reversible bound.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1385, "iteration_id": "Iteration1385", "cycle_id": "RE-C084", "started_utc": "2026-10-29T02:38:15.563001+00:00"} -->
+
+<!-- re-report {"iteration": 1385, "iteration_id": "Iteration1385", "cycle_id": "RE-C084", "outcome": "partial", "body_sha256": "eed99689c489d33e772e3b8458409662d915539f84922db02dfa0a0f45a3f5c8"} -->
+# Iteration1385 — C084 state-grower trace stage
+
+Outcome: PARTIAL. Start3/10, interval3/4. C084 acceptance unchanged and unmet. No product source, tests, or documentation changed.
+
+## Acceptance crosswalk
+
+1. **Native same-instance door contract — UNMET.** No door identity, initial state, ordinary action, admitted result, or reverse result.
+2. **Existing L1_3 viewer reversible transition — UNMET.** No implementation.
+3. **Same-session Kotar continuation — UNMET.** Door prerequisite absent.
+4. **Refusal/fault coverage — UNMET.** No supported door boundary.
+
+## Grouped trace
+
+Two bounded read-only Ghidra queries in disposable Client copies passed positive-control, query-verifier, cleanup, and unchanged-project-hash checks.
+
+- `FUN_120c7958` (body `120c7958..120c7c9d`) is the capacity-grow helper called from the handler's out-of-range arm at `120c617b`. Decompile output empty; instruction/string info only. No door-state semantics established.
+- `FUN_120c7958` has exactly one direct caller: `FUN_120c6130` at `120c617b`. The helper is handler-internal; no external state-read/visible-result consumer was found in this trace.
+
+No runtime/input/implementation. The indexed store at `120c6186` writes the resolved object into the handler-owned array; no downstream door-state consumer is proven.
+
+## Next
+
+Iter1386 (final interval start, review due): one grouped bounded trace from the slot+0x04 dispatch target at `120c615d` toward any door-state reader, or request the mandatory N4 review if no useful supported alternative remains. No runtime/input without a proven ordinary path and reversible bound.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1386, "iteration_id": "Iteration1386", "cycle_id": "RE-C084", "started_utc": "2026-10-29T02:39:37.264888+00:00"} -->
+
+<!-- re-report {"iteration": 1386, "iteration_id": "Iteration1386", "cycle_id": "RE-C084", "outcome": "partial", "body_sha256": "0771c061bce53c74725c47d0737e66025befa741815d5cf612c87dab0042ae6b"} -->
+# Iteration1386 — C084 dispatch-helper trace stage
+
+Outcome: PARTIAL. Start4/10, interval4/4. C084 acceptance unchanged and unmet. Review due now at N4. No product source, tests, or documentation changed.
+
+## Acceptance crosswalk
+
+1. **Native same-instance door contract — UNMET.** No door identity, initial state, ordinary action, admitted result, or reverse result.
+2. **Existing L1_3 viewer reversible transition — UNMET.** No implementation.
+3. **Same-session Kotar continuation — UNMET.** Door prerequisite absent.
+4. **Refusal/fault coverage — UNMET.** No supported door boundary.
+
+## Grouped trace
+
+Two bounded read-only Ghidra queries in disposable Client copies passed positive-control, query-verifier, cleanup, and unchanged-project-hash checks.
+
+- `FUN_120c1ef8` (body `120c1ef8..120c20c9`) is the flag-mask dispatch helper called from the handler at `120c614b`. Body contains branch/string refs and three factory-style calls (`0x12039410`, `0x12038b10`, `0x12038470`). Decompile output empty. No door identity, admission, or state semantics.
+- `FUN_120c1ef8` has exactly one direct caller: `FUN_120c6130` at `120c614b`. The static chain terminates inside the handler; no external door-state reader or ordinary input admission is proven.
+
+No runtime/input/implementation. Four interval starts produced static handler/slot/helper ordering only. Mandatory N4 review follows.
+
+## Next
+
+Request mandatory re-strategist @slow review: assess evidence completeness, verification proportionality, repeated partial/no-product starts, and gameplay value. No C084 start beyond review without its executable decision.
+<!-- /re-report -->

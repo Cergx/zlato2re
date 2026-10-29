@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "status": "verified_before_genuine_cycle_report_reset",
+  "closed_cycle": "RE-C073",
+  "next_cycle": "RE-C074",
+  "preserved_iterations": [
+    1297,
+    1298,
+    1299,
+    1300,
+    1301
+  ],
+  "archived_plan_bytes_equal_original": true,
+  "archived_reports_bytes_equal_original": true,
+  "all_canonical_body_hashes_verified": true,
+  "closure_verified": true,
+  "review_verified": true,
+  "verification_verified": true,
+  "successor_plan": {
+    "cycle_id": "RE-C074",
+    "revision": 1,
+    "status": "active",
+    "type": "Foreground-free authored companion order-menu switching and continuation",
+    "global_milestone": "G2",
+    "baseline_iteration": 1301,
+    "review_baseline": 1301,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C073-r2.md"
+  },
+  "next_plan_sha256": "79278dd257c23cf83a468970577d70d7aa105ae97948d82549b6fb0f8a31f633",
+  "global_plan_sha256": "7eff56e4e042846275ea4766a05a0e15aa984da38c048578e907275501325f94",
+  "user_actions_sha256": "1988065162313fda07e6b45d9b4ef7b2d0523613191a5410c5374af4dd24ca6d",
+  "reporter_input_path": "reviews/archive/RE-C073/reporter-inputs.json",
+  "reporter_input_sha256": "8bad991f3f559f040393f012033e569ca33394751fec3371573c9d7e1817bd55",
+  "review_pending": true,
+  "reset_authority": "re-strategist genuine-cycle archive-before-reset;default does not rewrite owner files."
+}

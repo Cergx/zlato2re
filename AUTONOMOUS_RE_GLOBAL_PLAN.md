@@ -759,34 +759,40 @@ a captured viewer. Preserve historical claims/bodies with these qualifications.
 No C085r5/start11 or renamed overview/pixel/widget/guard/viewer-order campaign.
 Review:reviews/review-RE-C085-r4.md;final archives:reviews/archive/RE-C085/.
 
-**Selected RE-C086r1/G1,N3**,baseline/review1402,zero starts,
-first1403/mandatory review no later than1405: explicit PORT_ONLY dismissal and
-source reentry of the UNANSWERED,effect-free initial Kotar page in the EXISTING
-foreground-free terminal. Reuse accepted C054 GUI/shared delivery semantics;
-later-page suspension,undo,reset,native cancellation/audio/pause are NOT implied.
-After two same-process dismiss/reentry cycles,complete ordinary generated
-farewell/item1019/dated Journal482 and retained repeat without duplicate effects.
-Join original context refusals and one genuine shared clear-edge failure/exact
-restore/SAME-command recovery in that actual stdin/stdout consumer.
+**Selected RE-C086r2/G1,N3**,original baseline1402/review1405,cycle3/10.
+Preserve PARTIAL starts/reports1403–1405; none unfinished/failed/interrupted.
+r1 interval3/3 complete; r2 interval0/3,next1406/reviewby1408.
+Same outcome/acceptance: explicit PORT_ONLY dismissal/source reentry of the
+UNANSWERED,effect-free initial Kotar page in the EXISTING foreground-free terminal,
+then two same-process cycles→generated farewell/item1019/dated Journal482→retained
+repeat without duplication. No native cancellation/audio/pause/later-page resume.
 
-Gameplay priority: a reachable player choice to leave the conversation WITHOUT
-earning/selecting farewell or resetting,and return to normal progression.
-Not new inspection wording,a second terminal or C085 acceptance through a CLI.
-Native equipment/attack/door remain important but their exhausted C082–C084
-routes have no admitted action;do not reopen them under an integration label.
-Repeated C085 producer checks/serial repairs despite explicit review guidance
-show consumer-bypass fragmentation,not a need for another framework/test floor.
-Attendance blocks visible/input work,not independent safe consumer integration.
-Attempt source/caller→implementation→actual consumer together immediately;N3
-is a maximum,not three fixtures. No waiting/polling/attendance-only starts.
-Optimization UNMEASURED;cache improvement has no matched time/cost baseline.
+1403 implements terminal dispatch/shared delivery and retains15 passed labels;
+1404 reports repeat continuation/docs;1405 reports655 OK and inspects old JSON.
+Original actual-consumer proof remains unclosed: no retained child streams/exits,
+full compared boundaries,dated entry or finite resource/configuration pre/post
+identity lifecycle in the supplied acceptance. Do not count in-place JSON
+inspection as a fresh joined run. Source also exposes narrower terminal guard
+checks than the accepted GUI owner/synchronization contract; runtime defect is
+NOT established. Review:reviews/review-RE-C086-r1.md,revise_approach.
 
-Recovery:reviews/transitions/RE-C085-to-RE-C086.pre-transition.json.
-Ready genuine-cycle receipt LAST:reviews/transitions/RE-C085-to-RE-C086.json.
-Closed-C085 reporter inputs:reviews/archive/RE-C085/reporter-inputs.json.
-Default verifies authentic bridge/verify-transition,aligns sole NEXT at1402
-with C086r1/G1/N3 baseline/review1402,cycle0/10,interval0/3,first1403/by1405,
-activates,then ONE verified closed-C085 @task reporter/ack BEFORE1403.
+Change method,not outcome: minimum shared-contract/caller repair and ONE actual
+configured stdin/stdout entrypoint drive joining all original transitions/refusals
+and shared dismiss-edge fault/exact restoration/same-command retry. Retain process
+and input/output/state/pin evidence; no private-method-only claimed consumer,
+framework,test floor,unrelated loader matrix or suite-only/recount/docs-only start.
+Recover raw evidence if available,otherwise run the bounded route. N3 is a ceiling,
+not three manufactured stages; review early on achieved outcome. Player value is
+leaving without reward/reset and returning to normal progression,not shell polish.
+Combat/equipment/door/overview exhausted campaigns remain parked; no renamed budgets.
+Attendance does not block foreground-free work. Optimization remains UNMEASURED.
+
+Verbatim r1 plan/pre-revision reports/cycle-open disposition:reviews/archive/RE-C086/.
+Recovery:reviews/transitions/RE-C086-r1-to-r2.pre-revision.json.
+Ready REVISION receipt LAST:reviews/transitions/RE-C086-r1-to-r2.json.
+Default verifies actual bridge/verify-revision,aligns ONE NEXT at1405 to
+C086r2/G1/N3 baseline1402/review1405,cycle3/10,interval0/3,next1406/by1408,
+then revise and live gates. No REPORTS reset,activation or closed-cycle reporter.
 No reporter for superseded C085 revisions. C081 COMPLETED/zero original gates;
 C054 COMPLETED;C082–C084 PARTIAL10/10/parked;all other verdicts unchanged.
 No user-only blocker/new approval gate;project incomplete. UA IDs,LOOP,role/

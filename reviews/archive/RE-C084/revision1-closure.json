@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_closure",
+  "cycle_id": "RE-C084",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded_revision",
+  "cycle_closed": false,
+  "closed_cycle": null,
+  "baseline_iteration": 1382,
+  "review_baseline": 1382,
+  "interval_N": 4,
+  "interval_iterations": [
+    1383,
+    1384,
+    1385,
+    1386
+  ],
+  "actual_iterations": [
+    1383,
+    1384,
+    1385,
+    1386
+  ],
+  "counted_cycle_starts": 4,
+  "cycle_hard_max": 10,
+  "outcomes": {
+    "partial": 4
+  },
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "unfinished_iteration_ids": [],
+  "acceptance_met": false,
+  "project_complete": false,
+  "acceptance_changed": false,
+  "decision": "revise_approach",
+  "successor_review_baseline": 1386,
+  "successor_review_budget": 3,
+  "mandatory_review_by": 1389,
+  "accounting_note": "Canonical starts/reports1383-1386 override activation-era zero-start prose; all preserved verbatim. Same outcome, cycle remains open.",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C084/task-plan-r1.md",
+      "sha256": "035a65520616148eeeacbed8c8b4b264daf4e274c4829935f6095c8c9f268b78"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C084/iteration-reports-pre-r2.md",
+      "sha256": "0a748a637e566a2f88cb14802280cb737b221fc7736dc19d86c27e4b381bdc8d"
+    }
+  ]
+}

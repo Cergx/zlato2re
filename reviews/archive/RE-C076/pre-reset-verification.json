@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "closed_cycle": "RE-C076",
+  "next_cycle": "RE-C077",
+  "verbatim_plan_verified": true,
+  "verbatim_reports_verified": true,
+  "counted_starts": 10,
+  "finalized_reports": 10,
+  "unfinished_iterations": [],
+  "plan_sha256": "6b7141f368b4064ec7b6b6ff20b2feff4de56573fd08d5eb00b4bcf1c6761cb4",
+  "reports_sha256": "2931390192983a46c257416089464028ad89c06e3e21010dee2b62f5e0830c4a",
+  "closure_sha256": "00297c14550312d17ca842d230277f73f9e3d195be9d6d2e9062a4cc561b104d",
+  "review_sha256": "4cb406666586cb666dedafbe7714604f984ba475a200270f14c4ba361664793d",
+  "active_reports_still_original_at_verification": true
+}

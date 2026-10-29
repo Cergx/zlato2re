@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C073",
+  "cycle_closed": true,
+  "status": "completed",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "project_complete": false,
+  "final_revision": 2,
+  "iteration_range": [
+    1297,
+    1301
+  ],
+  "iterations": [
+    1297,
+    1298,
+    1299,
+    1300,
+    1301
+  ],
+  "counted_starts": 5,
+  "finalized_reports": 5,
+  "completed_iteration_ids": [
+    1297,
+    1298,
+    1299,
+    1300,
+    1301
+  ],
+  "partial_iteration_ids": [],
+  "unfinished_iterations": [],
+  "unused_interval_starts": 1,
+  "unused_cycle_starts": 5,
+  "hard_max_reached": false,
+  "archived_plan_path": "reviews/archive/RE-C073/task-plan-r2.md",
+  "archived_plan_sha256": "86814a6043aa09f6840abef230d9f2f97746989f3c19c1fafe58d1519f4d51af",
+  "archived_reports_path": "reviews/archive/RE-C073/iteration-reports.md",
+  "archived_reports_sha256": "4f8a505a4f1069cb8b3da564bac93ca6968473054615544b1752b30568f5cbdf",
+  "closure_path": "reviews/archive/RE-C073/closure.json",
+  "closure_sha256": "0626cf8c9a01325b40bd43aa755440d7bca745d6e616d501bf2d4199c1d70a9e",
+  "review_path": "reviews/review-RE-C073-r2.md",
+  "review_sha256": "bd5b44d00245b286e7672bbb99465c4d0c52598ddcb3c1413feed403fef51dad",
+  "verification_path": "reviews/archive/RE-C073/review-verification-r2.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1297.json",
+    "evidence/product-iteration-1298.json",
+    "evidence/product-iteration-1299.json",
+    "evidence/product-iteration-1300.json",
+    "evidence/product-iteration-1301.json"
+  ],
+  "ledger_key": "RL5_ITERATION1301_FINAL_INTEGRATED",
+  "selected_consumer_paths": [
+    "runs/iteration1298-c073-order-target/attempt3/acceptance.json",
+    "runs/iteration1299-c073-fresh-reader/attempt3/acceptance.json",
+    "runs/iteration1300-c073-target-recovery/attempt5/acceptance.json",
+    "runs/iteration1301-c073-final-integrated/attempt1/acceptance.json",
+    "runs/iteration1301-c073-final-integrated/attempt2/acceptance.json",
+    "reviews/archive/RE-C073/review-verification-r2.json"
+  ],
+  "next_cycle": "RE-C074",
+  "next_plan_path": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "next_plan_sha256_at_selection": "79278dd257c23cf83a468970577d70d7aa105ae97948d82549b6fb0f8a31f633",
+  "next_plan_direction_only": true,
+  "required_report_content": [
+    "C073 CLOSED COMPLETED finalr2/G2,acceptance_met:true;five unique starts1297–1301 all COMPLETED,none unfinished;one interval/five ceiling starts unused. Earlier r1 revision was not a close. Whole project incomplete.",
+    "Same foreground-free Zemfira terminal now supports current-camera talk X Y and read-only marker,ordinary code1 order/walk/pan/stale-current/party/follow continuation plus distinct settled checkpoint writer/fresh reader. Fixed captured target2 is NOT selected HERO1 or live actor identity/proximity.",
+    "Final integrated1301 attempt2 all22 checks passed with matching pre-first/post-last finite pins;FULL immediate pre-publication target failure snapshot equality,EXACT callable/SAME-talk/SAME-process retry,actual guarded required-source refusal/byte-exact SAME-path restoration/FRESH ordinary route supported.",
+    "Writer22664/reader464 used unchanged1230-byte checkpoint SHA18a08eec3448c80d0785622aee87f57cfe16c2b022b4b7f08ab8ae3703f2b98c. All eight resource digests plus snapshot-id matched;fresh movement/delivery counters only CLI-visible,entry count separately covered.",
+    "Attempt1 retained INTERRUPTED due finalizer status defect;all arms reran in accepted2,no extra RE start. Current70 pinned-file comparisons69 match,README-only documented post-run exception. All24 retained child-stream hashes/checkpoint/13 guarded-copy hashes verified offline. Parent focused14/full595 recorded;not reviewer rerun or comparative speedup. Optimization UNMEASURED.",
+    "Calculated CAPTURED/ADMITTED/PORT_ONLY;no native runtime,live pose/proximity/actor identity,AI/formation,motion/native save/world or GUI acceptance. Pre-publication fault recovery not arbitrary partial-mutation rollback. Prior PARTIAL verdicts unchanged. Cite reviews/review-RE-C073-r2.md.",
+    "C074r1/G2/N3 baseline/review1301 is direction ONLY:complete currently withheld authored order-menu4462/4502 through same shared effects and supported checkpoint continuation,not implemented/accepted yet. No user-only prerequisite;UA-C023-ATTACH optional/dormant,UA-OMO-VERSION fulfilled."
+  ],
+  "dispatch_requirements": [
+    "Only AFTER default verifies actual strategist bridge role/definition/success/usage/result and transition,aligns STATE and activates,dispatch ONE fresh existing re-results-reporter @task for CLOSED C073. Reviewer does not activate/dispatch.",
+    "Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md;write RESULTS_RU and permitted own artifacts only,no implementation/evidence/STATE/plans/runtime/tests/agents/git.",
+    "Parent supplies fresh UTC recorded_utc immediately before dispatch;verify one complete C073 cycle_result and exact bridge role/definition/success/actual usage/nonempty result,then acknowledge reported --cycle RE-C073 BEFORE begin1302. Normally60–120 Russian words;keep factual limits.",
+    "Failed reporting remains durably pending;no retry-spin,silent skip or duplicate C072 reporting. Preserve STOP/pause/mode/single-primary/accounting/ownership."
+  ]
+}

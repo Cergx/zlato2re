@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C073",
+  "final_revision": 2,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "iteration_range": [
+    1297,
+    1301
+  ],
+  "iterations": [
+    1297,
+    1298,
+    1299,
+    1300,
+    1301
+  ],
+  "counted_starts": 5,
+  "finalized_reports": 5,
+  "unfinished_iterations": [],
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "research_only_iteration_ids": [],
+  "partial_iteration_ids": [],
+  "completed_iteration_ids": [
+    1297,
+    1298,
+    1299,
+    1300,
+    1301
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1297,
+      "iteration_id": "Iteration1297",
+      "cycle_id": "RE-C073",
+      "started_utc": "2026-10-27T17:37:09.139814+00:00"
+    },
+    {
+      "iteration": 1298,
+      "iteration_id": "Iteration1298",
+      "cycle_id": "RE-C073",
+      "started_utc": "2026-10-27T17:58:18.898799+00:00"
+    },
+    {
+      "iteration": 1299,
+      "iteration_id": "Iteration1299",
+      "cycle_id": "RE-C073",
+      "started_utc": "2026-10-27T18:20:36.601969+00:00"
+    },
+    {
+      "iteration": 1300,
+      "iteration_id": "Iteration1300",
+      "cycle_id": "RE-C073",
+      "started_utc": "2026-10-27T18:53:32.745191+00:00"
+    },
+    {
+      "iteration": 1301,
+      "iteration_id": "Iteration1301",
+      "cycle_id": "RE-C073",
+      "started_utc": "2026-10-27T19:27:30.504510+00:00"
+    }
+  ],
+  "recorded_outcomes": {
+    "1297": "completed",
+    "1298": "completed",
+    "1299": "completed",
+    "1300": "completed",
+    "1301": "completed"
+  },
+  "baseline_iteration": 1296,
+  "review_baseline": 1299,
+  "N": 3,
+  "interval_started_iterations": [
+    1300,
+    1301
+  ],
+  "prior_interval_started_iterations": [
+    1297,
+    1298,
+    1299
+  ],
+  "cycle_hard_max": 10,
+  "hard_max_reached": false,
+  "unused_interval_starts": 1,
+  "unused_cycle_starts": 5,
+  "stale_preamble_reconciliation": "Finalr2 plan preamble records historical3/10 and0/3; report preamble still records historicalr1 zero-start baseline. Canonical starts/reports establish actual5/10,2/3 at close. Earlier r1 revision closure remains cycle_closed:false.",
+  "failed_harness_attempts_within_iteration": {
+    "1297": "Pan at maximum camera clamp; corrected sign, no extra start.",
+    "1298": "Row selection, tuple/sentinel/key expectations and shell path failures retained.",
+    "1299": "Caller path and observer-only failed attempts1–2; accepted3.",
+    "1300": "Wrong imported module binding and observer output/format/cleanup assumptions retained; accepted5.",
+    "1301": "Attempt1 checks true but finalizer status INTERRUPTED; not accepted. Full rerun attempt2 accepted."
+  },
+  "outcome": "Original foreground-free current-camera talk target interaction accepted through order/movement/pan/stale-current/party/follow route, distinct fresh writer-reader, full-snapshot exact-callable same-talk same-process recovery, guarded required-source refusal/exact same-path restoration/fresh route and one integrated pre-first/post-last pin envelope. All22 final checks true. Current70 finite pinned-file comparisons69 match, post-run README-only exception; all24 retained child streams/checkpoint/13 copied input hashes checked. Calculated CAPTURED/ADMITTED/PORT_ONLY, not native actor identity/proximity/save/world/AI/GUI parity. Whole project incomplete.",
+  "review_path": "reviews/review-RE-C073-r2.md",
+  "review_sha256": "bd5b44d00245b286e7672bbb99465c4d0c52598ddcb3c1413feed403fef51dad",
+  "verification_path": "reviews/archive/RE-C073/review-verification-r2.json",
+  "verification_sha256": "715e761958bc38a5aa49153754f479ebc08f1f598daef5f706ca212b000d64af",
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C073/task-plan-r2.md",
+      "sha256": "86814a6043aa09f6840abef230d9f2f97746989f3c19c1fafe58d1519f4d51af"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C073/iteration-reports.md",
+      "sha256": "4f8a505a4f1069cb8b3da564bac93ca6968473054615544b1752b30568f5cbdf"
+    }
+  ],
+  "reporter_required": true,
+  "next_cycle": "RE-C074"
+}

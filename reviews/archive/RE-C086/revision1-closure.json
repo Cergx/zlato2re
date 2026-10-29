@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_closure",
+  "cycle_id": "RE-C086",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded_revision",
+  "cycle_closed": false,
+  "closed_cycle": null,
+  "baseline_iteration": 1402,
+  "review_baseline": 1402,
+  "interval_N": 3,
+  "interval_iterations": [
+    1403,
+    1404,
+    1405
+  ],
+  "actual_iterations": [
+    1403,
+    1404,
+    1405
+  ],
+  "counted_cycle_starts": 3,
+  "cycle_hard_max": 10,
+  "outcomes": {
+    "partial": 3
+  },
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "unfinished_iteration_ids": [],
+  "acceptance_met": false,
+  "project_complete": false,
+  "acceptance_changed": false,
+  "decision": "revise_approach",
+  "successor_review_baseline": 1405,
+  "successor_review_budget": 3,
+  "mandatory_review_by": 1408,
+  "accounting_note": "Canonical starts/reports override stale zero-start prose. Same outcome remains open; all report bytes preserved.",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C086/task-plan-r1.md",
+      "sha256": "54ac46aaa8236bc45001fd3dd91df3c3eabbd24d76759e28fc0fbd2e254ed4e5"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C086/iteration-reports-pre-r2.md",
+      "sha256": "8103f7408de1c1d0f03e8e65e47478291544a656d6105d0f25e18c47cea8176a"
+    }
+  ]
+}

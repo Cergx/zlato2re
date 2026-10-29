@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C085",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "checks": {
+    "verbatim_plan_archive_matches_preedit_hash": true,
+    "verbatim_reports_archive_matches_preedit_hash": true,
+    "all_report_bytes_after_first_line_identical": true,
+    "acceptance_section_byte_identical": true,
+    "all_six_starts_and_reports_preserved": true,
+    "all_six_outcomes_partial": true,
+    "unfinished_iteration_ids": [],
+    "metadata_agrees": true,
+    "factual_state_high_water": 1398,
+    "pending_review_preserved": true,
+    "archives_hashes_verified": true
+  },
+  "recorded_1397_code_scenario_pins_match_current": {
+    "replay/scene_overview.py": true,
+    "replay/input_play.py": true,
+    "replay/ground_movement.py": true,
+    "replay/dialogue_entry.py": true,
+    "evidence/scenarios/slot1-rl5-movement.json": true
+  },
+  "current_source_hashes": {
+    "replay/scene_overview.py": "84e014d3d951c2cc9cf39ead22cc4494ab1a4c0309eeb7bd22a0fa883f7d10a4",
+    "replay/input_play.py": "4debbb4cb2e2a1acfa686f5119404c3c727b1a5ce7a6ff2cc117ff44f6741e21",
+    "replay/ground_movement.py": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+    "replay/dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+    "evidence/scenarios/slot1-rl5-movement.json": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482"
+  },
+  "scope_note": "Read/hash/metadata verification only; no product runtime/tests/builds. Source-observed publication gap, not reproduced runtime regression. Specialist execution identity is independently verified by parent bridge receipt.",
+  "reporter_required": false
+}
