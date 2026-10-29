@@ -1,0 +1,82 @@
+{
+  "checks": [
+    {
+      "name": "backing-cached",
+      "passed": true,
+      "detail": "(1200, 1062)"
+    },
+    {
+      "name": "shared-action-lands",
+      "passed": true,
+      "detail": "[(176, 294), (89, 171)]"
+    },
+    {
+      "name": "follow-disabled-by-pan",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "two-views-distinct",
+      "passed": true,
+      "detail": "[(89, 171), (176, 342)]"
+    },
+    {
+      "name": "edge-clamped",
+      "passed": true,
+      "detail": "(176, 342)"
+    },
+    {
+      "name": "movement-admitted",
+      "passed": true,
+      "detail": "(74, 81)"
+    },
+    {
+      "name": "movement-arrived",
+      "passed": true,
+      "detail": "[(74, 81), (74, 81)]"
+    },
+    {
+      "name": "zemfira-marker",
+      "passed": true,
+      "detail": "[598, 502]"
+    },
+    {
+      "name": "overview-current",
+      "passed": true,
+      "detail": "[239, 212]"
+    },
+    {
+      "name": "out-of-domain-refuses",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "outside-overview-refuses",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "refusal-no-mutation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "fault-retry-shared-edge",
+      "passed": true,
+      "detail": "(0, 0)"
+    }
+  ],
+  "errors": [],
+  "arrival_cell": [
+    74,
+    81
+  ],
+  "source_identity": {
+    "replay/scene_overview.py": "84e014d3d951c2cc9cf39ead22cc4494ab1a4c0309eeb7bd22a0fa883f7d10a4",
+    "replay/input_play.py": "4debbb4cb2e2a1acfa686f5119404c3c727b1a5ce7a6ff2cc117ff44f6741e21",
+    "replay/ground_movement.py": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+    "replay/dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+    "evidence/scenarios/slot1-rl5-movement.json": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482"
+  },
+  "harness_sha256": "e0721e0b037bfe3df1163268f7e6ce56d29e7156b95d7948022145bb468d7e0e"
+}
