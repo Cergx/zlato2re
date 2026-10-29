@@ -182,3 +182,35 @@ The upstream `find` service returned HTTP402 for file-judgment requests; local e
 
 Iter1382 is the final C083 start. If useful after live status revalidation, make it one bounded, no-action trace from the `0x1408e4b0` data reference through the ordinary target-input path and the selected result/LIFE branch, resolving whether a target-specific nonlethal bound can be established. Implement and exercise the unchanged acceptance only if ordinary support and a safe bound are proven; do not repeat point hovers or send an unsafe action otherwise. Mandatory `re-strategist @slow` review follows start10/10 and must assess evidence completeness, verification proportionality, repeated fragmentation/no-product starts, and gameplay value of the next direction. No C083 start11; close honestly and select the next gameplay-blocker task under standing authorization.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1382, "iteration_id": "Iteration1382", "cycle_id": "RE-C083", "started_utc": "2026-10-29T02:04:04.700506+00:00"} -->
+
+<!-- re-report {"iteration": 1382, "iteration_id": "Iteration1382", "cycle_id": "RE-C083", "outcome": "partial", "body_sha256": "4e2fa44e698dd98b84180bd1c04192e57238b92503da93d9cd231f7493233ef9"} -->
+# Iteration1382 — C083 grouped dispatch-trace stage
+
+Outcome: PARTIAL. Final start10/10, interval3/3. Original C083 acceptance remains unchanged and unmet. No product source, tests, or documentation changed.
+
+## Acceptance crosswalk
+
+1. **Native-backed nonlethal LIFE consequence in the existing RL_5 viewer — UNMET.** No new input, attack, result, LIFE transition, target-specific upper bound, or viewer change occurred. The missing attack command remains a planned capability gap, not a reproduced regression.
+2. **Same-session settled walk and current-camera Zemfira entry/close after the attack — UNMET.** The attack prerequisite remains unmet; no separate movement/dialogue defect was reproduced.
+3. **Invalid/stale refusal and single-application fault coverage — UNMET.** No supported attack boundary exists. No unrelated refusal matrix or test floor was added.
+
+## Grouped static trace
+
+Five bounded read-only Ghidra queries ran in disposable copies with passing positive-control, query-verifier, cleanup, and unchanged-project-hash checks.
+
+- `FUN_14017aa4` (entry `14017aa4`, body through `140182bd`) has one DATA entry reference at `0x1408e4b0` and no direct callers. A `GlobalDataRefs` query for `0x1408e4b0` returned zero decoded references; a query for the adjacent table base `0x1408e4a4` also returned zero. The zero is a directional matcher result: the address is the value stored in a slot, not the operand of a decoded instruction.
+- `VtableSlotDump` at table base `0x1408e4a4` reads slot `+0x0c` bytes `a4 7a 01 14`, resolving the target `0x14017aa4`. That slot confirms the stored-function relationship without resolving ordinary dispatch: nothing in these results identifies which register holds the table, where the table base is loaded, which receiver loads it, or whether a live object dispatches through this slot.
+- The handler dumps the full selected-handler path: admission/type flags, producer/global dispatch, row-bitmap checks, two distance computations, a distance comparison, then the writer call `CALL 0x1401d690` at `14017e47` in the comparison-taken arm. Static ordering only; no execution, no target identity, no branch outcome, and no selected result.
+- The writer caller `FUN_14019b84` has exactly one direct caller, `FUN_1401c0f8` at `1401c1cc`. Its dumped body confirms the writer call site `1401a08c` and no decomposable ordinary entry point was established. Decompile output was empty for that function with this query; only string/instruction information was recorded.
+- Class names were not recovered. There is no target-specific nonlethal upper bound, no active calculator result, and no LIFE application evidence from this trace.
+
+No action was delivered because no ordinary input path and no target-specific safe upper bound were proven.
+
+## Limits
+
+- No runtime launch, input, hover, memory write, memory capture, gameplay action, product edit, test/doc change, or new requirement/test floor occurred in this iteration.
+- Upstream `find` judgment failures remain external infrastructure limits; local exact reads and bounded Ghidra queries replaced the affected work. No negative conclusion depends on `find`.
+- The mandatory boundary review follows immediately because start10/10 is consumed.
+<!-- /re-report -->

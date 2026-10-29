@@ -24543,5 +24543,106 @@
       "state_lesson_count": 135
     },
     "next": "Iter1382 (final C083 start, only if live status confirms it is useful): one bounded, no-action trace from the 0x1408e4b0 data reference through the ordinary target-input path and selected result/LIFE branch, resolving whether an ordinary target and target-specific nonlethal upper bound can be established. Implement/exercise unchanged acceptance only if supported and safely bounded; no point-hover retry or unsafe action. Mandatory review after start10/10 must assess evidence completeness, proportionality, repeated fragmentation/no-product starts, and gameplay value. No C083 start11; close honestly and select the next gameplay-blocker task."
+  },
+  "C083_ITER1382_GROUPED_DISPATCH_TRACE": {
+    "schema_version": 1,
+    "cycle_id": "RE-C083",
+    "cycle_revision": 3,
+    "global_milestone": "G3",
+    "iteration": 1382,
+    "outcome": "partial",
+    "substantive_start_counted": true,
+    "c083_acceptance": {
+      "unchanged": true,
+      "requirements": [
+        "one native-backed nonlethal LIFE consequence in the existing RL_5 viewer",
+        "same-session settled walk plus current-camera Zemfira entry/close after the attack",
+        "invalid/stale refusal and single-application fault coverage"
+      ],
+      "satisfied_this_iteration": []
+    },
+    "joined_acceptance_crosswalk": [
+      {
+        "requirement": "one native-backed nonlethal LIFE consequence in the existing RL_5 viewer",
+        "status": "UNMET",
+        "existing_evidence": [
+          "evidence/product-iteration-1375.json: existing RL_5 viewer refused attack as an unsupported command with state unchanged; planned capability gap, not a reproduced regression.",
+          "evidence/product-iteration-1381.json and runs/iteration1381-c083-joined-target-action/iteration-report.md: same-process fresh baseline and one pointer-only hover produced no hit, target, action, or LIFE change; static producer relationship unresolved.",
+          "runs/iteration1382-c083-dispatch-trace/iteration-report.md: slot+0x0c stores FUN_14017aa4; the writer call 14017e47 is reachable in the taken-distance arm, while upstream caller FUN_14019b84 has one direct caller FUN_1401c0f8; no ordinary dispatch, target, result bound, or LIFE application proven."
+        ],
+        "classification": "UNMET. No native-backed LIFE result, target-specific nonlethal bound, action, or viewer capability was established. All static results remain unexecuted ordering."
+      },
+      {
+        "requirement": "same-session settled walk plus current-camera Zemfira entry/close after the attack",
+        "status": "UNMET",
+        "existing_evidence": [
+          "No retained run performs settled movement and current-camera Zemfira entry/close after a native-backed attack in the same RL_5 session."
+        ],
+        "classification": "Dependent acceptance gap; the attack prerequisite remains unmet. No separate movement/dialogue regression was reproduced."
+      },
+      {
+        "requirement": "invalid/stale refusal and single-application fault coverage",
+        "status": "UNMET",
+        "existing_evidence": [
+          "No supported attack boundary exists for combat-specific invalid/stale refusal or single-application fault coverage."
+        ],
+        "classification": "Dependent acceptance gap; do not add an unrelated refusal matrix or test floor."
+      }
+    ],
+    "product_and_tool_classification": {
+      "reproduced_product_regressions": [],
+      "planned_product_capability_gap": "The existing RL_5 viewer lacks the requested supported attack/LIFE behavior; Iter1375's unsupported-command refusal is expected missing capability, not a reproduced regression.",
+      "historical_observer_or_query_limits": [
+        "FuncAt reports FUN_14017aa4 with one DATA entry reference at 0x1408e4b0 and no direct callers. GlobalDataRefs at 0x1408e4b0 and 0x1408e4a4 returned zero decoded references; VtableSlotDump at 0x1408e4a4 reads slot+0x0c bytes a4 7a 01 14 to target 0x14017aa4. The stored-pointer relation is confirmed without resolving ordinary table dispatch.",
+        "The full handler body was dumped: admission gates, producer/global dispatch, row-bitmap checks, two distance computations/comparison, then writer CALL 0x1401d690 at 14017e47. This is static ordering, not execution or branch-outcome evidence.",
+        "Writer caller FUN_14019b84 has exactly one direct caller, FUN_1401c0f8 at 1401c1cc; no ordinary dispatch, legal target, selected result, upper bound, or LIFE application was established.",
+        "Upstream find judgment HTTP402 remained an infrastructure limit; local exact-file reads and bounded Ghidra queries replaced the affected work. No negative conclusion depends on find."
+      ],
+      "new_checker_or_query_failures": [],
+      "new_requirements_or_test_floor": false
+    },
+    "iteration_scope": {
+      "method": "One grouped bounded static trace of the 0x1408e4b0 handler/data reference, the adjacent slot read, and the writer/upstream caller path; no runtime/input.",
+      "new_native_runtime_or_input": false,
+      "gameplay_action_or_memory_write": false,
+      "product_tests_or_docs_changed": false,
+      "reason_no_action": "No ordinary dispatch path to the handler slot and no target-specific nonlethal upper bound were proven; no runtime/input or LIFE transition was observed."
+    },
+    "verification": {
+      "static_queries": [
+        "FUN_14017aa4 vs 0x1408e4b0 GlobalDataRefs: passed positive control, query verifier, cleanup, and unchanged disposable-project hashes; zero decoded references, scope-limited to decoded xrefs.",
+        "0x1408e4a4 slot read: passed all bounded checks; slot+0x0c bytes a4 7a 01 14 resolve to 0x14017aa4.",
+        "0x1408e4a4 base GlobalDataRefs: passed all bounded checks; zero decoded references, scope-limited.",
+        "FUN_14019b84 writer path: passed all bounded checks; call site 1401a08c confirmed but no ordinary entry point established.",
+        "FUN_14019b84 upstream caller: passed all bounded checks; one CALLER FUN_1401c0f8 at 1401c1cc."
+      ],
+      "runtime_cleanup": "No runtime or input was launched; no cleanup was required."
+    },
+    "review_boundary": {
+      "cycle": "RE-C083",
+      "revision": 3,
+      "baseline_iteration": 1372,
+      "review_baseline": 1379,
+      "interval_N": 3,
+      "cycle_starts_after_this_iteration": 10,
+      "starts_since_review": 3,
+      "remaining_in_cycle": 0,
+      "review_due_now": true,
+      "early_review_triggered": false,
+      "scheduled_review": "immediate at10/10",
+      "required_review_topics": [
+        "evidence completeness against unchanged acceptance",
+        "verification proportionality to the gameplay task",
+        "repeated fragmentation and no-product starts",
+        "gameplay value and priority of the next direction"
+      ]
+    },
+    "iteration_report": "runs/iteration1382-c083-dispatch-trace/iteration-report.md",
+    "state_integrity": {
+      "recorded_at_iteration": 1382,
+      "state_max_lesson": 136,
+      "state_lesson_count": 135
+    },
+    "next": "Start10/10 consumed; no C083 start11. Mark mandatory review pending and dispatch verified re-strategist @slow; require assessment of evidence completeness, verification proportionality, repeated fragmentation/no-product starts, and gameplay value. Verify receipt and apply the executable decision: honest close (full/partial/blocked) and successor selection, no renamed attack-input hunt or terminal polish. Report a closed cycle once via re-results-reporter @task."
   }
 }
