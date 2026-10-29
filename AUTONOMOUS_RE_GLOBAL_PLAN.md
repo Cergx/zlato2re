@@ -743,38 +743,43 @@ renamed door-target/identity/trigger/admission hunt;all original acceptance park
 Review:reviews/review-RE-C084-r3.md;verbatim final plan/ALL reports/closure:
 reviews/archive/RE-C084/. Earlier r1/r2 revision archives stay cycle_closed:false.
 
-**Selected RE-C085r2/G2,N3**,original baseline1392,review1395,cycle3/10,
-all three starts1393–1395 PARTIAL; none unfinished/failed/interrupted.
-New interval0/3,first1396/reviewby1398. SAME scene-overview outcome and unchanged
-acceptance; no cycle close, report reset or reporter. r1 is superseded,not closed.
-1393 adds a resource-backed PORT_ONLY overview and live camera/mover overlays;
-1395's retained13/13 is headless model evidence,not original consumer completion.
-Arrival(74,81) and current-camera Zemfira point are supported; generated order/
-close,actual viewer pixels,other-scale accessibility and full context drive remain.
-The product callback directly assigns camera/follow instead of pan_camera.
-Evidence1394/1395 explicitly lacks a real camera-failure injection edge; do not
-promote the named fault check to application-failure recovery. Refresh decodes/
-resizes the whole scene image,contrary to the existing cache requirement.
+**Selected RE-C085r3/G2,N3**,original baseline1392,review1398,cycle6/10,
+all six starts1393–1398 PARTIAL; none unfinished/failed/interrupted.
+New interval0/3,first1399/reviewby1401. SAME scene-overview outcome and unchanged
+acceptance; no cycle close, report reset or reporter. r2 superseded,not closed.
+1396 routes clicks through shared pan_camera and adds presentation/competing-window
+guards plus decoded-image caching.1397 retains13/13 model checks/arrival(74,81)/
+Zemfira projection;1398 adds mapping checks and29 terminal tests,not viewer order.
+Current consumer refresh renders a local image but never publishes a retained
+ImageTk photo,label image or scene_overview_image; ordinary callback needs that
+state image. Recorded1397 code/scenario pins match this source. Actual window/
+pointer behavior is unverified,not merely missing a screenshot. Context lacks
+explicit original stale/foreign-widget/current-scene handling; fitted resize still
+runs every refresh. Named shared-edge retry conflicts with evidence's explicit
+"real failure injection absent"; do not upgrade it to intended-consumer recovery.
 
-Priority: complete that bounded navigation→movement→Zemfira playable connection,
-not another native admission hunt or a headless-check-count campaign. Repair the
-existing shared camera/context path and static cache together; drive the actual
-configured viewer callback/order route with original refusal/same-click recovery
-and independent coordinate/state/pixel observations. One joined fault-scale drive,
-ordinary other-scale accessibility; no new framework,renderer,floor or subsystem.
-Attended sessions permit useful background-safe work,not pointer/pixel claims or
-attendance-only starts. If safe useful work is exhausted,review for honest PARTIAL
-closure/reselection instead of polling or weakening GUI acceptance.
-Three PARTIAL starts include one implementation and two observer-only starts.
-Correcting destination-None assertions is useful but not new gameplay; adjacent
-arrival does not prove the former long route. Prior30 C082–C084 PARTIAL starts
-and repeated suites are fragmentation proxies,not measured optimization.
+Priority: finish the bounded render→label/state→ordinary camera callback connection
+and immediately join supported movement→generated Zemfira order/close→progressed
+navigation in the EXISTING viewer. Cache fitted backing with live overlay updates;
+reuse existing scene/context/refresh and source-generated dialogue paths. Observe
+original refusal/full-state same-click recovery,pixels,input boundaries,finite
+consumed pins and normal exit; one joined fault-drive scale plus ordinary other-
+scale access. No new framework,renderer,floor or terminal substitution. Attended
+sessions permit useful safe repair,not input/pixel claims or attendance-only starts.
+If useful safe work is exhausted,early review for honest PARTIAL closure/reselection
+instead of repeated arithmetic checks or silent GUI-acceptance reduction.
 
-Review:reviews/review-RE-C085-r1.md; archives:reviews/archive/RE-C085/.
-Recovery:reviews/transitions/RE-C085-r1-to-r2.pre-revision.json.
-Ready revision receipt LAST:reviews/transitions/RE-C085-r1-to-r2.json.
-Default verifies actual bridge/verify-revision,aligns sole factual NEXT at1395,
-preserves all starts/reports/lessons,then applies revise;no activate or reporter.
+Across six starts,two changed product implementation and four were observer/check-
+only. Three r2 starts repaired one shared connection stage then again stopped
+before viewer order consumption. This and prior30 PARTIAL C082–C084 starts are
+fragmentation proxies,not measured time/cost optimization. No reproduced runtime
+regression is claimed by this review; source-observed publication gap is actionable.
+
+Review:reviews/review-RE-C085-r2.md; archives:reviews/archive/RE-C085/.
+Recovery:reviews/transitions/RE-C085-r2-to-r3.pre-revision.json.
+Ready revision receipt LAST:reviews/transitions/RE-C085-r2-to-r3.json.
+Default verifies actual bridge/verify-revision,aligns sole factual NEXT at1398,
+preserves all six starts/reports/lessons,then applies revise;no activate or reporter.
 C081 stays COMPLETED/zero original gates;C082–C084 stay PARTIAL10/10 and parked.
 Optimization UNMEASURED;project incomplete. No user-only blocker/new approval gate.
 UA IDs,LOOP,role/driver,STOP/mode/single-primary protections unchanged.

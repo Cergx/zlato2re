@@ -2685,6 +2685,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         image = render_overview(
             base, movement.camera, movement.scenario['viewport_extent'],
             movement.controlled.world_position)
+        photo = ImageTk.PhotoImage(image, master=window)
+        state['scene_overview_label'].configure(image=photo)
+        state['scene_overview_label'].image = photo
+        state['scene_overview_photo'] = photo
+        state['scene_overview_image'] = image
 
     def on_scene_overview_click(event):
         if movement is None or state.get('walking') or state.get('done'):
