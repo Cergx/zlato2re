@@ -1,0 +1,12 @@
+2026-10-29 07:39:48 INFO  DispatchDump.java> ### FUNCTION 120c1ef8 FUN_120c1ef8 body [[120c1ef8, 120c20c9]] size 466  
+2026-10-29 07:39:48 INFO  DispatchDump.java> ### DECOMPILED C ###  
+2026-10-29 07:39:48 INFO  DispatchDump.java> ### STRING XREFS IN BODY ###  
+2026-10-29 07:39:48 INFO  DispatchDump.java>   120c1f2e  JZ 0x120c203a   -> 120c203a  "3ÀPPjhä"  
+2026-10-29 07:39:48 INFO  DispatchDump.java>   120c1f37  JZ 0x120c1fe7   -> 120c1fe7  "3ÀPPjhÈ"  
+2026-10-29 07:39:48 INFO  DispatchDump.java>   120c1f40  JNZ 0x120c1f8a   -> 120c1f8a  "ø uH3ÀPPjhì"  
+2026-10-29 07:39:48 INFO  DispatchDump.java>   120c1f5a  JZ 0x120c202b   -> 120c202b  "3Àé@ÿÿÿ3Àë3ÀëÙ3ÀPPjhä"  
+2026-10-29 07:39:48 INFO  DispatchDump.java>   120c1fa7  JZ 0x120c2032   -> 120c2032  "3Àë3ÀëÙ3ÀPPjhä"  
+2026-10-29 07:39:48 INFO  DispatchDump.java>   120c1fb7  CALL 0x12039410   -> 12039410  "Uìjÿh@&d¡"  
+2026-10-29 07:39:48 INFO  DispatchDump.java>   120c1fff  JZ 0x120c2036   -> 120c2036  "3ÀëÙ3ÀPPjhä"  
+2026-10-29 07:39:48 INFO  DispatchDump.java>   120c200b  CALL 0x12038b10   -> 12038b10  "Uìjÿhê%d¡"  
+2026-10-29 07:39:48 INFO  DispatchDump.java>   120c205e  CALL 0x12038470   -> 12038470  "Uìjÿhª%d¡"  
