@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "closed_cycle": "RE-C083",
+  "cycle_status": "partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "iteration_range": [
+    1373,
+    1382
+  ],
+  "counted_iterations": 10,
+  "final_revision": 3,
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "review_path": "reviews/review-RE-C083-r3.md",
+  "plan_path": "reviews/archive/RE-C083/task-plan-r3.md",
+  "reports_path": "reviews/archive/RE-C083/iteration-reports.md",
+  "closure_path": "reviews/archive/RE-C083/closure.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1380.json",
+    "evidence/product-iteration-1381.json",
+    "evidence/product-iteration-1382.json"
+  ],
+  "required_report_content": [
+    "All ten starts1373-1382 PARTIAL, hard maximum, unchanged original acceptance unmet; project incomplete.",
+    "No combat gameplay added: no ordinary attack, nonlethal LIFE result or implementation.",
+    "Reusable selected ID1/key1 LIFE80 and source+0x109c=3/row3 type21; static conditional result/writer/slot evidence is not ordinary dispatch, legal target, safe bound or LIFE application.",
+    "Post-attack movement/Zemfira and attack refusal/single-application fault gates remain unexercised.",
+    "Point-specific source hit/miss, moved actors, screenshot checker and HTTP402/query limits are not product regressions or global target absence.",
+    "Successor C084 environment-door action is a distinct planned gameplay direction with ordinary native availability UNKNOWN, not delivered functionality or renamed attack/equipment hunt.",
+    "C081 remains completed/zero open gates; C082 remains partial/parked. Optimization UNMEASURED; no user help required."
+  ],
+  "new_gameplay": false,
+  "classification": "Missing attack is a planned capability gap, not reproduced regression. Native pre-input refusal was correct; remaining evidence/action/consumer prerequisites unmet.",
+  "limits": "Captured/admitted/PORT_ONLY baseline unchanged. No C083r4/start11/renamed attack-input hunt. No native world/combat/save parity.",
+  "optimization": "UNMEASURED; no-product fragmentation is an operational proxy, not speed/cost evidence.",
+  "successor_plan": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "successor_context_only": "C084r1/G2/N4 baseline/review1382,zero starts,first1383/by1386: one native-backed reversible environment-door interaction in existing L1_3 viewer plus same-session supported Kotar continuation. Availability UNKNOWN.",
+  "user_check": "No new combat gameplay exists to check. No user-only prerequisite.",
+  "parent_dispatch_requirement": "Only after verified actual strategist bridge and successor activation: ONE existing re-results-reporter @task with fresh parent-supplied valid UTC recorded_utc immediately before dispatch. Verify bridge/unique complete result, then reported --cycle RE-C083 before1383. This immutable file provides no reporting timestamp.",
+  "reporter_ownership": "Only RESULTS_RU and reporter-owned temporary artifacts; no STATE/plans/evidence/code/tests/builds/game/agents.",
+  "archive_hashes": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C083/task-plan-r3.md",
+      "sha256": "6543b890a852073dca1f1bf12111a8bd99ee313ef39e08a4813d9066cf4ec577"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C083/iteration-reports.md",
+      "sha256": "d9376cfc3c5d8c1ce910104579f86203a0f0e30bcb5a01804c15f62c9b9be20d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C083/closure.json",
+      "sha256": "8f9362105a549d1edc48b98ae1d8cc8b11a86ed451a3a391a9b5beee585ae345"
+    }
+  ]
+}

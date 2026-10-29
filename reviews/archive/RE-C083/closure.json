@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C083",
+  "final_revision": 3,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "outcome": "Hard maximum10/10 reached with all unchanged combat acceptance unmet. Reusable selected-source/row and conditional static producer/result evidence; no ordinary legal attack, nonlethal LIFE result, product implementation or accepted combat consumer gate.",
+  "baseline_iteration": 1372,
+  "review_baseline": 1379,
+  "review_budget": 3,
+  "final_interval_iterations": [
+    1380,
+    1381,
+    1382
+  ],
+  "final_interval_consumed": 3,
+  "counted_iterations": 10,
+  "cycle_hard_max": 10,
+  "unused_cycle_starts": 0,
+  "iteration_range": [
+    1373,
+    1382
+  ],
+  "iterations": [
+    1373,
+    1374,
+    1375,
+    1376,
+    1377,
+    1378,
+    1379,
+    1380,
+    1381,
+    1382
+  ],
+  "completed_iteration_ids": [],
+  "partial_iteration_ids": [
+    1373,
+    1374,
+    1375,
+    1376,
+    1377,
+    1378,
+    1379,
+    1380,
+    1381,
+    1382
+  ],
+  "unfinished_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1373,
+      "iteration_id": "Iteration1373",
+      "cycle_id": "RE-C083",
+      "started_utc": "2026-10-28T21:30:01.526487+00:00"
+    },
+    {
+      "iteration": 1374,
+      "iteration_id": "Iteration1374",
+      "cycle_id": "RE-C083",
+      "started_utc": "2026-10-28T22:56:21.380995+00:00"
+    },
+    {
+      "iteration": 1375,
+      "iteration_id": "Iteration1375",
+      "cycle_id": "RE-C083",
+      "started_utc": "2026-10-28T23:08:56.531268+00:00"
+    },
+    {
+      "iteration": 1376,
+      "iteration_id": "Iteration1376",
+      "cycle_id": "RE-C083",
+      "started_utc": "2026-10-28T23:17:35.214555+00:00"
+    },
+    {
+      "iteration": 1377,
+      "iteration_id": "Iteration1377",
+      "cycle_id": "RE-C083",
+      "started_utc": "2026-10-28T23:34:00.674683+00:00"
+    },
+    {
+      "iteration": 1378,
+      "iteration_id": "Iteration1378",
+      "cycle_id": "RE-C083",
+      "started_utc": "2026-10-28T23:56:33.526769+00:00"
+    },
+    {
+      "iteration": 1379,
+      "iteration_id": "Iteration1379",
+      "cycle_id": "RE-C083",
+      "started_utc": "2026-10-29T00:29:20.920701+00:00"
+    },
+    {
+      "iteration": 1380,
+      "iteration_id": "Iteration1380",
+      "cycle_id": "RE-C083",
+      "started_utc": "2026-10-29T00:47:43.470523+00:00"
+    },
+    {
+      "iteration": 1381,
+      "iteration_id": "Iteration1381",
+      "cycle_id": "RE-C083",
+      "started_utc": "2026-10-29T01:34:22.259099+00:00"
+    },
+    {
+      "iteration": 1382,
+      "iteration_id": "Iteration1382",
+      "cycle_id": "RE-C083",
+      "started_utc": "2026-10-29T02:04:04.700506+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1373,
+      "iteration_id": "Iteration1373",
+      "cycle_id": "RE-C083",
+      "outcome": "partial",
+      "body_sha256": "0696f5f3bea51701188793debba7ce0f836ee97467a602df7643d9dbb07a209e"
+    },
+    {
+      "iteration": 1374,
+      "iteration_id": "Iteration1374",
+      "cycle_id": "RE-C083",
+      "outcome": "partial",
+      "body_sha256": "f4ab6918698e510887a4133554ba3e72cbca69f80bf9377f5a6e554ccf3ad841"
+    },
+    {
+      "iteration": 1375,
+      "iteration_id": "Iteration1375",
+      "cycle_id": "RE-C083",
+      "outcome": "partial",
+      "body_sha256": "b5ce2bb1bdbdf5d47c37bbf6e61061904f9fe7c4d793852f82a3f3de7fb8a5c2"
+    },
+    {
+      "iteration": 1376,
+      "iteration_id": "Iteration1376",
+      "cycle_id": "RE-C083",
+      "outcome": "partial",
+      "body_sha256": "8f79a0d3206202a8c4074d6b1ee51d279aa8abb3a9a8a3ac3ebd7c89dc0e4bd0"
+    },
+    {
+      "iteration": 1377,
+      "iteration_id": "Iteration1377",
+      "cycle_id": "RE-C083",
+      "outcome": "partial",
+      "body_sha256": "234c28a30c595678d135b2aacd006cff9cdbcf1c06f3e099d0b3dabd3940d4c6"
+    },
+    {
+      "iteration": 1378,
+      "iteration_id": "Iteration1378",
+      "cycle_id": "RE-C083",
+      "outcome": "partial",
+      "body_sha256": "4d4b439cd6fff38a7248d5aec53b02fad3b370f354b1e429cd94c2ef8083102f"
+    },
+    {
+      "iteration": 1379,
+      "iteration_id": "Iteration1379",
+      "cycle_id": "RE-C083",
+      "outcome": "partial",
+      "body_sha256": "583a06fbcda99286986b79160391886b800365ac6b814b1dd7ef25612f44029b"
+    },
+    {
+      "iteration": 1380,
+      "iteration_id": "Iteration1380",
+      "cycle_id": "RE-C083",
+      "outcome": "partial",
+      "body_sha256": "1884fc1a15bc6232a389cf6e9757f1efcb77f3d60a249488a38ee9316f323323"
+    },
+    {
+      "iteration": 1381,
+      "iteration_id": "Iteration1381",
+      "cycle_id": "RE-C083",
+      "outcome": "partial",
+      "body_sha256": "b9288dd3222818c047442dcacbc7f2ff8ea088f1e007f6e173c1f3c064035a66"
+    },
+    {
+      "iteration": 1382,
+      "iteration_id": "Iteration1382",
+      "cycle_id": "RE-C083",
+      "outcome": "partial",
+      "body_sha256": "4e2fa44e698dd98b84180bd1c04192e57238b92503da93d9cd231f7493233ef9"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C083/task-plan-r3.md",
+      "sha256": "6543b890a852073dca1f1bf12111a8bd99ee313ef39e08a4813d9066cf4ec577"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C083/iteration-reports.md",
+      "sha256": "d9376cfc3c5d8c1ce910104579f86203a0f0e30bcb5a01804c15f62c9b9be20d"
+    }
+  ],
+  "review_path": "reviews/review-RE-C083-r3.md",
+  "new_gameplay": false,
+  "stale_prose_reconciliation": "Final r3 plan retains its seven-start pre-interval snapshot and active REPORTS retains activation-era zero-start prose. Ten canonical starts/reports1373-1382 are authoritative; archives remain verbatim. Earlier r1/r2 revision closures remain cycle_closed:false.",
+  "unmet_acceptance": [
+    "Native-backed nonlethal LIFE action/calculation in existing RL_5 viewer",
+    "Same-session post-attack settled walk/current-camera Zemfira entry-close and persistent LIFE",
+    "Combat-specific invalid/stale refusal and exact-once application-fault recovery"
+  ],
+  "successor_cycle": "RE-C084",
+  "optimization": "UNMEASURED"
+}

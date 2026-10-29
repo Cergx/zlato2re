@@ -708,38 +708,47 @@ reviews/archive/RE-C082/. Earlier revision closures remain cycle_closed:false.
 Ready genuine-cycle receipt LAST:reviews/transitions/RE-C082-to-RE-C083.json.
 Closed-C082 reporter inputs:reviews/archive/RE-C082/reporter-inputs.json.
 
-**Selected RE-C083r3/G3,N3**,original baseline1372/review1379,cycle7/10,
-interval0/3,first1380/reviewby1382 at10/10. ALL seven PARTIAL starts/reports
-1373–1379 remain; none unfinished. Decision revise_approach,cycle_closed:false,
-original acceptance unchanged/unmet. No executable attack added. 1377 binds
-selected ID1/key1 LIFE80 but misses at one hover point and omits source+0x109c;
-1378 corrects the calculator receiver/row selector,not the loaded configuration;
-1379 recaps acceptance without new runtime/query/product. The CLI unknown-attack
-refusal is absent capability,not regression. Signed-key text and Ghidra no-function
-are observer/query limits,not resource identity or absent native code.
+**RE-C083 CLOSED PARTIAL finalr3/G3**,acceptance_met:false,1373–1382=10/10.
+All ten canonical PARTIAL starts/reports retained; none unfinished/failed/
+interrupted/research-only. Original baseline1372,final review1379/N3,
+intervals4+3+3,final interval1380–1382=3/3. Zero executable attack/LIFE behavior.
+1380/1381 bind selected ID1/key1 LIFE80 and source+0x109c=3/occupied row3/type21;
+the former preceding-run point hit the source,the latter own-process point missed
+after scene motion. Neither supplies a legal target or ordinary action.1382 adds
+stored-slot/writer/upstream static ordering,not dispatch/result/nonlethal bound.
+All original attack/post-attack continuation/refusal-fault acceptance remains unmet.
+Point misses,HUD freshness,conditional fallback strings and zero decoded xrefs
+are not global target absence,weapon use or absent dispatch.1375's CLI refusal
+is missing capability,not a Tk run or product regression. No product change or
+combat gameplay;no r4/start11/renamed target-input/calculator hunt.
+Review:reviews/review-RE-C083-r3.md;verbatim final plan/ALL reports/closure:
+reviews/archive/RE-C083/. Earlier r1/r2 revision archives stay cycle_closed:false.
+Optimization/time/cost benefit UNMEASURED;serial no-product starts are an
+operational fragmentation proxy,not a benchmark. C081 remains CLOSED COMPLETED
+with zero original open gates;C082 remains CLOSED PARTIAL10/10.
 
-Same outcome:ONE native-backed nonlethal attack in the EXISTING RL_5 viewer,
-then settled walk/current-camera Zemfira entry/close in that same session,with
-original refusals/single-application recovery. Highest-value next direction:
-acquire the missing selected source+0x109c/DAT_14088df8 row and legal current
-target/admission in one joined configured-case stage; inspect retained raw bytes
-first,extend existing read-only capture only as needed. Corrected selector is
-an actionable untested lead,not proof of feasibility or a reason to rename cycles.
-Follow only its consumed branch/result follow-up;prove nonlethality before input.
-Then implement immediately and exercise the unchanged joined consumer contract.
-No stale-coordinate retries,all-branch maps,census,forced mode,equipment change,
-captured damage,health editor,detached arena,terminal polish or new test floor.
-Exact essential parked dependency or equivalent failures without useful in-plan
-alternative triggers early material-route review. At10 starts close honestly;
-no r4 or renamed attack-input hunt. Optimization/time/cost benefit UNMEASURED.
+**Selected RE-C084r1/G2,N4**,baseline/review1382,zero starts/reports,
+cycle0/10,interval0/4,first1383/reviewby1386:ONE native-backed reversible
+environment-door interaction in the EXISTING L1_3 viewer,then existing supported
+Kotar dialogue/effect/Journal continuation in the SAME owner/session. A distinct
+playable environment action,not attack/equipment input,terminal polish,travel or
+completion of an exhausted matrix. Ordinary usable door availability UNKNOWN.
+Reuse named BLK_DOOR/Server publication leads and existing resource/input/scene/
+session consumers;old temporal candidates/fixture coordinates do not prove current
+identity,polarity,eligibility or collision. Bind one ordinary native before/action/
+after/reverse contract,implement supported consumed consequences immediately,and
+exercise actual viewer pixels/state/refusal/single-application recovery. One-scale
+joined fault route plus other-scale accessibility;no new test floor/framework.
+No forced state/trigger injection,global door census,general collision/VM or
+occlusion rewrite. Crossing is unclaimed without independent support. Essential
+parked dependency or repeated equivalent failure without useful alternative
+requires material-route review,not a renamed campaign.
 
-Review:reviews/review-RE-C083-r2.md. Verbatim r2 inputs/revision disposition:
-reviews/archive/RE-C083/. Recovery:
-reviews/transitions/RE-C083-r2-to-r3.pre-revision.json.
-Ready REVISION receipt LAST:reviews/transitions/RE-C083-r2-to-r3.json.
-Default verifies actual bridge/verify-revision,aligns factual1379/sole NEXT,then
-revise;no REPORTS reset,activate,new cycle or closed-cycle reporter. C082 stays
-CLOSED PARTIAL10/10;C081 stays CLOSED COMPLETED/zero gates/reporting settled.
+Ready genuine-cycle receipt LAST:reviews/transitions/RE-C083-to-RE-C084.json.
+Reporter inputs:reviews/archive/RE-C083/reporter-inputs.json.
+Default verifies actual bridge/verify-transition,retains factual1382/lessons and
+aligns sole NEXT to C084r1/G2/N4 zero starts,activates,then ONE verified closed-C083
+@task report/ack BEFORE1383. No reporter for superseded C083 revisions.
 Project incomplete;no user-only blocker/new approval gate. UA IDs retained;
 LOOP/role/driver/STOP/mode/single-primary/protection unchanged;only operator
 clears STOP. All previous PARTIAL/BLOCKED outcomes stay parked.

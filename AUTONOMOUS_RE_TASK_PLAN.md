@@ -1,172 +1,144 @@
-<!-- re-plan {"cycle_id":"RE-C083","revision":3,"status":"active","type":"One native-backed player attack and LIFE consequence in the existing RL_5 playable session","global_milestone":"G3","baseline_iteration":1372,"review_baseline":1379,"N":3,"latest_review":"reviews/review-RE-C083-r2.md"} -->
+<!-- re-plan {"cycle_id":"RE-C084","revision":1,"status":"active","type":"One native-backed reversible environment-door interaction in the existing L1_3 playable session","global_milestone":"G2","baseline_iteration":1382,"review_baseline":1382,"N":4,"latest_review":"reviews/review-RE-C083-r3.md"} -->
 
-# RE-C083 — Make one supported combat action playable
+# RE-C084 — Make one environment door interactive
 
 ## Coherent outcome and accounting
 
-In the EXISTING RL_5 playable viewer, perform ONE player-initiated attack
-from an independently supported already-loaded configuration, apply its
-native-backed nonlethal LIFE consequence to one bound target, then continue
-ordinary supported movement and current-camera Zemfira dialogue/close in the
-SAME session. A click, attack label, captured damage replay or health editor
-is not this outcome. Presentation may remain explicitly PORT_ONLY; admission,
-attack inputs, result semantics and the bounded calculation need support.
+In the EXISTING L1_3 playable viewer, use one independently supported ordinary
+door action to change a bound door's real session state and visible result,
+reverse it through the supported ordinary action, then continue the existing
+supported Kotar dialogue/effect route in the SAME session. Native door identity,
+admission, polarity and consequences must be established first. A renamed image
+toggle, raw field editor, trigger-name guess or detached fixture is not this outcome.
+Presentation may remain explicitly PORT_ONLY; action/state semantics may not be
+invented. This is environment interaction, not attack-input or equipment research.
 
-C083r3/G3/N3; original baseline1372, review1379. Preserve all seven PARTIAL
-starts/reports1373–1379, none unfinished; cycle7/10, three ceiling starts remain.
-New interval0/3, first1380, scheduled review no later than1382 at cycle10/10.
-N3 is the FINAL remaining interval, an upper bound not three prescribed fragments
-or a feasibility promise. Hard maximum10 includes every substantive start.
-Original acceptance below is unchanged; this is a method revision, not closure.
+C084r1/G2/N4, baseline/review1382; zero starts/reports, cycle0/10,
+interval0/4; first1383, scheduled review no later than1386. N4 is a maximum
+between reviews, not four required fragments or a feasibility promise.
+All unique substantive starts count, including failed/interrupted work; cycle max10.
+Default may repair queries/harnesses and follow local required dependencies inside
+the joined stage without a review after each obstacle.
 
-C082 CLOSED PARTIAL finalr3/G3,1363–1372=10/10,all PARTIAL,none unfinished,
-acceptance_met:false/project_complete:false. All original equipment acceptance
-and starts/reports remain in its immutable archives. No C082r4 or renamed
-owner/source/eligibility/event49/mode7/8 hunt. C081 remains CLOSED COMPLETED
-with zero original gates; its existing crosswalk is not reopened or duplicated.
+C083 CLOSED PARTIAL finalr3/G3,1373–1382=10/10, all ten PARTIAL, none unfinished,
+acceptance_met:false/project_complete:false. No native-backed attack, LIFE change
+or combat consumer gate. Original acceptance and all starts/reports remain in
+reviews/archive/RE-C083/. No C083r4/start11/renamed attack-target/input/calculator
+hunt. C082 stays CLOSED PARTIAL10/10, equipment work parked; C081 stays CLOSED
+COMPLETED with zero open original gates. Other parked outcomes retain verdicts.
 
 ## Necessary inputs and reuse
 
-1. Establish one legitimate configured RL_5 selected actor/target pair and
-   ordinary native attack from already-loaded state. Availability is UNKNOWN.
-   Reuse configured save/resource identity, retained selected Hero bindings and
-   existing gated native capture, not a broad world/entity census. Bind the
-   target by same-instance logical identity, source and current LIFE; a saved
-   preview, static person name, screen coordinate or foreign actor alone is
-   insufficient. Do not attack a guessed target or infer hostility from art.
-2. Prove the minimal ordinary action producer, required current attack inputs,
-   source/target admission, result and LIFE application. One bounded native
-   before/action/after observation plus targeted caller/result analysis may
-   suffice; a complete combat engine is not required. Resolve numerical and
-   random inputs actually consumed by this bounded branch. No hardcoded
-   captured damage, invented stats, generic dice formula or inferred hit.
-3. Use an already-supported attack configuration without changing equipment.
-   Unarmed support is UNKNOWN, not assumed. A pre-existing loaded weapon or
-   attack mode is usable only after independently binding its needed inputs;
-   that does not require recovering Equip/Unequip. No candidate548 activation,
-   mode7/8 interpretation, seeded item or foreign-owner transplantation.
-4. Reuse existing Python owner/session, GroundMovement, current-camera actor
-   targeting and Zemfira consumer. `person_script.py`, `hero_record.py`,
-   configured sources and retained health/parser ledgers are leads, not automatic
-   combat/stat admission. Old person/world combat aggregate summaries establish
-   neither dynamic behavior nor a legal target. Verify only consumed fields.
-5. Implement the supported action/result in the existing RL_5 player and its
-   session model as soon as the bounded contract closes; no second viewer,
-   terminal, detached arena, parallel actor/VM or combat fixture as deliverable.
-   Preserve ordinary movement/party/dialogue behavior and explicit current
-   captured/admitted/PORT_ONLY limits.
+1. Bind ONE current configured L1_3 door resource/Server/Client identity and
+   ordinary interaction. Whether a usable unlocked reversible case exists is
+   UNKNOWN. Reuse existing configured scene, owner/session, packaged resource
+   resolver and gated capture. No broad door/world census or assumed fixture.
+2. Starting leads ONLY: evidence/native-l1_3-door-records-20260916.json,
+   evidence/native-server-door-runtime-contract-20260915.json,
+   evidence/native-client-door-ab-20260923.json and
+   fixtures/l1_3-door-254-110.md. Re-resolve inputs through host_paths and existing
+   resolver; historical absolute paths are not current configuration. Serialized
+   trigger names and temporal field changes do not prove polarity, clickability,
+   current identity or collision. The old coordinate is not an admitted target.
+3. Establish same-instance before/input/after and reverse input/result with a
+   bound door and fresh visual identity. Recover only the consumed native action,
+   eligibility, state and visible-result branch needed to calculate the action.
+   No forced state writes, script-trigger injection, lock bypass, actor relocation,
+   arbitrary mode values or captured-endpoint replay to manufacture admission.
+4. Reuse existing L1_3 viewer/session, scene resource/render path, input mapping,
+   current owner, Kotar session/effects/Journal and supported movement. Add the
+   bounded action to that consumer, not a new viewer, terminal or separate world.
+   Rendering can be labelled PORT_ONLY, but it must visibly consume live door state.
+5. Follow the selected door's actual trigger/collision consequence only as needed
+   by the evidenced branch. Do not implement a cosmetic state flag when native
+   behavior requires a meaningful consumed consequence; do not invent path edges
+   or free passage when collision/navigation support is absent. A full collision,
+   animation, occlusion, AI or script engine is not required.
 
-## Revised dependent execution stage
+## Joined dependent execution
 
-Seven starts have produced no executable attack. The r2 stage bound selected
-source ID1/key1 LIFE80 (1377), corrected the calculator receiver (1378), then
-recapped acceptance (1379), but never bound a legal current target or loaded row.
-Do not consume another start restating these gaps or the general calculator map.
+One coherent stage spans required input producer → supported implementation →
+intended consumer. Inspect retained leads selectively and acquire a fresh current
+identity/ordinary reversible action contract. Group missing values in the same
+native case instead of one observer/start per field. Safe legitimate native input
+only under live mode/foreground/ownership gates. Retain actual action boundaries,
+independent door-state observations and visible before/after/reverse results.
 
-Close one JOINED configured-case producer→implementation→consumer stage. Reuse
-the selected-source identity from1377 and corrected global calculator/selector
-from1378. First inspect retained raw samples for the missing source actor+0x109c
-bytes; if absent, extend the existing gated read-only capture to bind that key
-and its actual DAT_14088df8 row (or positively established no-row branch), plus
-the required current action/admission values, in the SAME instance. The source
-actor vtable+0x14 is NOT the calculator selector. Client+0xA5C+8's signed-key
-text is not a resource name. A selected row alone does not establish a legal
-target or action. No field-by-field observer variants as separate starts.
-
-Bind the target and ordinary admission through fresh same-session native hit/
-selector evidence, not repeated fixed points, inferred hostility or an entity
-census. ID2/key2 talk and ID3/key3 existence remain leads only. No forced mode,
-numeric actor-field writes, equipment changes or invented target/weapon.
-
-Follow ONLY the loaded branch's consumed helper/resource/scalar/RNG/status
-inputs and relevant receiver/setter follow-up. Establish a target-specific
-nonlethal bound BEFORE any action; a minimum1 clamp is not a safe maximum,
-and the first subtraction need not be settled LIFE. Retain one ordinary native
-before/action/after result when safe. A request/swing/cursor is not a LIFE result.
-Local query/harness repairs belong inside this stage, not another recap/start.
-
-As soon as the bounded contract closes, implement immediately in the EXISTING
-RL_5 viewer/session and exercise the ORIGINAL joined consumer acceptance below.
-No detached fixture/terminal/arena deliverable, all-branch decode or test floor.
-One exercised-scale fault drive and other-scale accessibility suffice as planned.
-
-If an essential parked producer is demonstrated, or equivalent failures leave
-no useful supported in-plan alternative, record the exact dependency and request
-early material-route review; a missing field/local query failure alone is not
-that trigger. No implicit C082/C040/C029/C023/C038 reopen. At10 starts, honest
-closure and a genuinely distinct useful gameplay task are mandatory: no r4 or
-renamed attack-input hunt. No terminal polish without a gameplay dependency.
+As soon as the bounded contract closes, implement immediately in the existing
+viewer/session and run the complete joined route below. Local repairs and
+accounting are part of that work, not separate acceptance-recap starts. An
+unsupported door/locked case may be refused honestly; it is not permission to
+force a useful case. If the route materially depends on an exhausted parked
+producer, identify that exact dependency and request early review rather than
+silently reopening it. No attendance-only probe/polling starts.
 
 ## Observable intended-consumer acceptance
 
-- Retain one independent native actor/target/source/action/LIFE contract for the
-  chosen configured case: before values and identity, delivered ordinary input,
-  applied result, after values and attribution. Distinguish a swing/miss,
-  animation or request from actual damage application; the accepted case must
-  include a nonlethal LIFE change. Bind enough calculation inputs to support
-  executable behavior rather than replaying the recorded endpoint.
-- In the actual configured RL_5 viewer, ordinary current-target attack performs
-  that bounded action and exposes its real session LIFE result. Independently
-  compare consumed inputs and result with the native-backed contract. Retain
-  supported state observations, not just matching text/runner flags. No hidden
-  reset, owner replacement, foreign-session data or simulated success fallback.
-- In that SAME session, execute one supported settled walk and current-camera
-  Zemfira entry/close after the attack. Target LIFE persists; unrelated money,
-  inventory, party/policy, script/Journal and mover state change only as the
-  evidenced action and those existing ordinary commands require. No duplicate
-  application or re-admission. Preserve existing unsupported/native limits.
-- Relevant invalid/unbound/stale/out-of-domain or active-dialogue requests
-  refuse without mutation. One connection-only action-application fault preserves
-  the supported live session and target; restore the exact callable and retry
-  the same ordinary action successfully, applying the result once. No resolver/
-  session replacement or private-cache reset. If a loader boundary is introduced
-  or changed, exercise its actual required-source refusal/exact restoration/
-  ordinary retry; do not graft on an unrelated old refusal matrix.
-- Retain actual action/result images, command/event boundaries, independent
-  before/after input/LIFE observations, finite consumed product/resource pins
-  and attributable process/cleanup results. Verify ordinary controls at the
-  exercised fitted scale and accessibility at the other supported scale, not
-  two full redundant fault matrices. Parent runs relevant checks after owner
-  work. Unit passes, getters and fixtures alone are not consumer acceptance.
-  No mandated child/check/test count, finalizer architecture or floor increase.
+- Independent native same-instance contract: current door/resource identity and
+  relevant initial state, delivered ordinary action, admitted state/result, reverse
+  ordinary action/result and enough consumed inputs/semantics to implement rather
+  than replay. Establish polarity from controlled visual/state evidence, not the
+  old temporal candidate sequence. Distinguish request/animation from settled state.
+- In the actual configured L1_3 viewer, ordinary current-door interaction performs
+  the supported reversible transition. Independently compare native-backed
+  admission/state/result with calculated behavior. Actual scene pixels consume
+  the live state; no detached demo, invisible-only flag or success fallback.
+  Implement only supported selected-branch consequences and label remaining limits.
+- In that SAME session, complete the existing supported Kotar route through its
+  ordinary close/effects and dated Journal readout, without replacing the owner/
+  scene/session or losing door state. Exercise supported ordinary settled movement
+  where available in the existing domain; crossing the door is not claimed or
+  required without independent support. Door interaction must not mutate unrelated
+  inventory/money/party/quest state; Kotar changes are only its supported effects.
+  Revisit/reverse the door without duplicate application or hidden reset.
+- Relevant invalid/unbound/stale/active-dialogue or otherwise unsupported requests
+  refuse without mutation. One connection-only door-action application failure
+  preserves the supported live state; restore the exact callable and retry the
+  SAME ordinary action in the SAME session, applying it once. If a required-source
+  loader is introduced/changed, exercise that actual real-source refusal, exact
+  same-path restoration and ordinary retry, not an unrelated loader matrix.
+- Retain actual before/action/after/reverse and continuation images, event/input
+  boundaries, independent state reads, finite consumed input/code pins and
+  attributable cleanup. One exercised fitted scale for the joined fault drive plus
+  ordinary accessibility at the other supported scale; no duplicate full matrices,
+  mandated child/check/test count, framework or floor increase. Parent runs relevant
+  checks after owner work. Unit passes/fixtures/getters are intermediate only.
 
-## Boundaries and continuation
+## Boundaries, review and continuation
 
-One session-local nonlethal action/result only. No general combat AI, formations,
-pathfinding extension, equipment changes, loot/death/reward, merchant/trade,
-travel, native world/save restoration, new character creation, full attribute
-publication or checkpoint-format expansion. Document session-only persistence;
-do not claim existing checkpoints preserve new combat state. Attack animation/
-appearance/sound parity are not prerequisites for an explicit PORT_ONLY action.
-Do not manufacture a legal input, target, weapon, damage or capacity to fit a plan.
+One reversible session-local environment action. No combat, equipment, loot/trade,
+travel/level transfer, full world/save restoration, unrestricted VM, general door
+AI/collision/pathfinding, renderer/depth/occlusion rewrite, new creation/admission
+or checkpoint-format expansion. Existing checkpoint support must not silently
+claim to preserve new door state; document session-local lifetime and actual limits.
+No C023 travel/C029 appearance/C038 AI/C040 stat/C044 path/C082 equipment/C083
+attack reopening disguised as a door prerequisite.
 
-Optimization UNMEASURED; no speed/cost claims from unlike starts or observer
-durations. Group evidence with the behavior it supports; no framework/telemetry
-campaign. All previously parked outcomes retain their verdicts and accounting.
+Review early only for achieved outcome, material route/scope invalidation,
+necessary protected-file change or repeated equivalent failure with no useful
+supported in-plan alternative; missing fields/local query failures alone do not
+trigger review. At N4 review is mandatory; at cycle10/10 close honestly and select
+another useful task. Preserve all starts, reports and original acceptance.
+Optimization UNMEASURED; no performance/cost claims from unlike probes.
 
-Resolve paths via automation.host_paths; guard intentional writes inside
-project_root/outside immutable roots. Game/runtime mutation only under
-runtime/disposable/work, retained outputs under runs/. Fresh STOP, mode,
-single-primary/ownership and foreground/unattended-input gates apply. Prohibited
-input means useful background producer work, not attendance-only polling starts.
-No new user approval gate or user-only prerequisite; only operator clears STOP.
-UA-C023-ATTACH optional/dormant; UA-OMO-VERSION fulfilled. LOOP, routes and driver
-unchanged.
+Resolve paths with automation.host_paths; guard every intentional project write
+outside immutable roots; game/runtime mutation only runtime/disposable/work and
+outputs under runs/. Live STOP/mode, one-primary ownership, unattended/foreground
+and cleanup gates remain. Only operator clears STOP. No new user approval gate or
+user-only prerequisite. UA-C023-ATTACH optional/dormant, UA-OMO-VERSION fulfilled.
+LOOP, native drivers and specialist routes unchanged.
 
-Latest review: reviews/review-RE-C083-r2.md; decision revise_approach, same
-cycle/outcome and original acceptance; acceptance_met:false/project_complete:false.
-Verbatim superseded r2 plan and all seven pre-revision reports:
-reviews/archive/RE-C083/task-plan-r2.md, iteration-reports-pre-r3.md.
-Revision disposition: reviews/archive/RE-C083/revision2-closure.json,
-cycle_closed:false. Recovery:
-reviews/transitions/RE-C083-r2-to-r3.pre-revision.json.
-Ready REVISION receipt LAST: reviews/transitions/RE-C083-r2-to-r3.json.
-No cycle close, REPORTS reset, activation or closed-cycle reporter.
+Latest review: reviews/review-RE-C083-r3.md; decision close_partial,
+cycle_closed:true, acceptance_met:false/project_complete:false.
+Final C083r3 plan and all ten reports: reviews/archive/RE-C083/.
+Ready genuine-cycle receipt LAST: reviews/transitions/RE-C083-to-RE-C084.json.
+Reporter inputs: reviews/archive/RE-C083/reporter-inputs.json.
 
-Default verifies actual strategist bridge and verify-revision; preserves factual
-Iteration1379, all seven starts/reports and lessons/high-water; aligns ONE NEXT to
-C083r3/G3/N3, original baseline1372/review1379, cycle7/10, interval0/3,
-first1380/by1382; then applies revise and passes live shared gates before work.
-Historical C082 closure/reporting and C081 completion remain settled.
-Reviewer does not edit STATE/status/RESULTS_RU/implementation/evidence or LOOP,
-apply the revision, dispatch/start RE, run tests/builds/game or stage/commit.
+Default verifies actual strategist bridge and verify-transition, preserves factual
+Iteration1382 and all lessons/high-water, aligns ONE NEXT to C084r1/G2/N4,
+baseline/review1382, zero starts, first1383/by1386; activates and completes ONE
+verified closed-C083 re-results-reporter @task report/ack BEFORE first C084 start.
+No reporter for the superseded C083 revisions. Then re-read live shared gates and
+continue under the existing authorized native driver, without a second primary.
+Reviewer does not edit STATE/status/RESULTS_RU/code/evidence, run RE/game/tests/
+builds, dispatch agents, apply activation, stage or commit.
