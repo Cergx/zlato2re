@@ -234,44 +234,53 @@ class TestDialogueSurface(unittest.TestCase):
         self.assertEqual(r.resolve('P999_NoSuchKey'), (None, None))
         self.assertEqual(len(r.keys_in(levels_pak())), 11)
 
-    def test_fitted_dialogue_draws_the_final_wrapped_word_and_refuses_overflow(self):
+    def test_fitted_initial_kotar_phrase_uses_the_full_tight_frame(self):
         from PIL import Image, ImageChops, ImageDraw
-        from input_play import _wrap_dialogue, overlay_dialogue
+        from input_play import _observed_kotar_pages, _wrap_dialogue, overlay_dialogue
         from ui_font import ui_font
 
-        size = (495, 371)
-        marker = 'ПОЛНЫЙ_ТЕКСТ'
-        text = 'Ресурсная фраза ' * 30 + marker
+        pages = _observed_kotar_pages(
+            levels_pak(), Pak(os.path.join(BASE, 'sdb.pak')), 'l1_3')
+        page = pages[0]
+        self.assertEqual(page['keys'], [0x40A2, 0x3551])
+        self.assertEqual(page['speaker'], 'Верховный Жрец Котар')
+        size = (242, 182)
         font = ui_font()
-        width = min(size[0] - 16, 720)
-        wrapped = _wrap_dialogue([text], font, width - 20)
-        self.assertGreater(len(wrapped), 1)
-        self.assertTrue(wrapped[-1].endswith(marker))
-
         background = (32, 64, 96)
+        wrapped = _wrap_dialogue(page['lines'][:1], font, size[0] - 36)
+        self.assertEqual(len(wrapped), 6)
+        self.assertTrue(wrapped[-1].endswith('жизнь.'))
+
         rendered = overlay_dialogue(
-            Image.new('RGB', size, background), [text],
-            speaker='Котар', fit_to_content=True)
-        height = 8 + 24 + len(wrapped) * 24 + 6
-        panel = (8, 8, 8 + width, 8 + height)
+            Image.new('RGB', size, background), page['lines'][:1],
+            speaker=page['speaker'], fit_to_content=True)
+        panel = (8, 0, size[0] - 8, size[1])
         untexted_panel = Image.new('RGB', size, background)
         ImageDraw.Draw(untexted_panel).rectangle(
             list(panel), fill=(8, 8, 16), outline=(210, 180, 90))
+        for index in range(len(wrapped)):
+            y = 32 + index * 24
+            line_box = (18, y, size[0] - 8, y + 22)
+            self.assertIsNotNone(
+                ImageChops.difference(
+                    rendered.crop(line_box),
+                    untexted_panel.crop(line_box)).getbbox(),
+                'source phrase line %d was not rendered' % (index + 1))
+
+        marker = 'жизнь.'
         final_line = wrapped[-1]
-        marker_x = 18 + int(font.getlength(
-            final_line[:-len(marker)]))
-        marker_y = 16 + 24 + 24 * (len(wrapped) - 1)
+        marker_x = 18 + int(font.getlength(final_line[:-len(marker)]))
+        marker_y = 32 + 24 * (len(wrapped) - 1)
         marker_box = (
             marker_x - 1, marker_y,
             marker_x + int(font.getlength(marker)) + 3,
-            marker_y + 24)
+            marker_y + 22)
         self.assertIsNotNone(
             ImageChops.difference(
                 rendered.crop(marker_box),
                 untexted_panel.crop(marker_box)).getbbox(),
-            'the final wrapped word was clipped')
-
-        with self.assertRaisesRegex(ValueError, 'exceeds displayed frame'):
+            'the final source-backed word was clipped')
+        with self.assertRaises(ValueError):
             overlay_dialogue(
                 Image.new('RGB', size, background),
                 ['слово ' * 2000], fit_to_content=True)

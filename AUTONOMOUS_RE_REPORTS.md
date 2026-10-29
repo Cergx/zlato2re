@@ -47,3 +47,15 @@ Whole project incomplete; optimization UNMEASURED; no user-only prerequisite.
 STOP/mode/single-primary/input/protected-root/role/driver/LOOP rules unchanged;
 only operator clears STOP. Continue only the existing authorized driver
 after reporting and common live gates; no new approval or primary.
+
+<!-- re-start {"iteration": 1409, "iteration_id": "Iteration1409", "cycle_id": "RE-C088", "started_utc": "2026-10-29T08:49:29.443509+00:00"} -->
+
+<!-- re-report {"iteration": 1409, "iteration_id": "Iteration1409", "cycle_id": "RE-C088", "outcome": "completed", "body_sha256": "52e6b23e7aac70e4641314ee5484a2608945188fb4c89a421b7e487507289013"} -->
+**Iteration1409 COMPLETED (RE-C088 r1/G6/N3; first start, interval1/3).** Repaired the existing fitted Kotar dialogue budget by reclaiming only exterior vertical gutters when needed. Preserved source text, speaker, choices, font, line spacing, horizontal wrapping, and fitted scene size. The source-backed 242×182 regression reproduced the reported `182px required, 166px available` failure before the change; the focused regression passed after the change.
+
+Actual ordinary Tk consumer acceptance passed in the preserved attempt2 manifest at display sizes 990×743 and 495×371. Screenshots and route/state evidence are under `runs/iteration1409-c088-fitted-kotar/attempt2/`; all manifest assertions are true. Both scales displayed the initial Kotar phrase/reply and subsequent supported pages, then completed 3551→3AAD→3583, one item1019, Journal482 dated 1124/5/11 with child483, retained repeat321A without duplicate grants/registrations, ordinary movement `[2088,1566]`→`[2100,1566]`, and clean Quit.
+
+Scale1 injected one `RuntimeError` at `input_play.overlay_dialogue` before PhotoImage/widget publication. The previous frame, photo, widget image, and session state remained intact; the exact callable was restored and the same refresh action retried in the same process, publishing the new frame/photo without changing state during fault/retry. Per-scale audio lifecycle manifests show four workers per scale, return code0, no workers remaining at close, and `run_dir_removed:true` for every worker.
+
+Finite source and harness hashes matched pre/post; all seven configured PAK hashes and the host configuration hash were unchanged. Scale1's loaded module inventory had one late `kotar_session` import; its hash matched the explicitly pinned source, all common module hashes matched, and no modules were removed. Scale2's inventory had no additions/removals. This is a bounded PORT_ONLY viewer result: no game/DXWnd launch or native memory write, no native parity, and no arbitrary-page fit claim. C088 original acceptance is achieved; an early verified re-strategist `@slow` review by1411 remains pending and no review decision is recorded here. This does not complete the whole G6 milestone or project.
+<!-- /re-report -->

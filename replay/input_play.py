@@ -270,12 +270,19 @@ def overlay_dialogue(frame, lines, box=(12, 12, 1010, 235), speaker=None,
         wrapped = _wrap_dialogue(lines, font, max(1, width - 20))
         line_height = 24
         height = 8 + (line_height if speaker else 0) + len(wrapped) * line_height + 6
+        vertical_margin = margin
         max_height = frame.height - margin * 2
+        if height > max_height:
+            # Reclaim exterior vertical gutters without changing the font,
+            # line spacing, or horizontal wrapping.
+            vertical_margin = 0
+            max_height = frame.height
         if height > max_height:
             raise ValueError(
                 'fitted dialogue content exceeds displayed frame: '
                 '%dpx required, %dpx available' % (height, max_height))
-        box = (margin, margin, margin + width, margin + height)
+        box = (margin, vertical_margin, margin + width,
+               vertical_margin + height)
     else:
         wrapped = _wrap_dialogue(lines, font, box[2] - box[0] - 20)
     d = ImageDraw.Draw(frame)

@@ -5,7 +5,12 @@
     "id": "RE-C087-to-RE-C088",
     "receipt": "reviews/transitions/RE-C087-to-RE-C088.json"
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C088",
+    "reason": "C088 r1 original fitted Kotar route acceptance was achieved by completed Iteration1409; plan permits early review on achieved acceptance. Review the committed attempt2 Tk evidence and decide close/extend/revise; whole G6/project remains incomplete.",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

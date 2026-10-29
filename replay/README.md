@@ -1057,11 +1057,13 @@ receiving diary uses completion date for the nonzero partition.
 Fitted ordinary L1_3 rendering reads the current Kotar page from the existing
 live presentation state and draws the NPC utterance after the final image fit,
 using the normal 18-pixel UI font in display pixels. Its panel width is bounded
-by the frame and 720 pixels; height follows wrapped text, and an utterance that
-cannot fit vertically fails closed rather than clipping. The same page's reply
-labels remain in the adjacent Tk choice controls. This changes legibility only:
-source text, page ownership, admission, choice delivery, and game-state
-semantics remain unchanged. It neither enlarges nor crops the fitted scene and
+by the frame and 720 pixels; height follows wrapped text. When content exceeds
+the standard 8-pixel exterior vertical gutters, fitted mode reclaims those
+gutters without changing font, line spacing, or horizontal wrapping. It still
+fails closed if content exceeds the entire frame. The same page's reply labels
+remain in adjacent Tk choice controls. This changes legibility only: source
+text, page ownership, admission, choice delivery, and game-state semantics
+remain unchanged. It neither enlarges nor crops the fitted scene and
 does not claim native font/panel parity. The final pinned C055 real-Tk consumer
 run at 990×743 and 495×371 integrated the fitted-display edge probe into the
 original acceptance route. At both scales, disconnecting only the fitted phrase
@@ -1086,6 +1088,17 @@ both scales. The independent r3 recovery review closed C055 COMPLETED with
 `reviews/review-RE-C055-r3-recovery.md`. This proves bounded PORT_ONLY fitted
 presentation, not native font/panel parity or whole-project completion.
 Non-fitted callers retain source-space composition.
+Iteration1409 repairs the observed initial C088 Kotar phrase that required182px
+with only166px available by reclaiming the exterior vertical gutters. The
+source-backed speaker, phrase and offered replies appeared unclipped in the
+actual ordinary Tk consumer at990×743 and495×371. The same process completed
+3551→3AAD→3583, one item1019 and dated Journal482 (1124/5/11, child483),
+retained repeat321A without duplicate rewards, ordinary movement and clean
+Quit. A same-process layout-publication fault retained the prior frame/photo/
+widget image and state; restoring the exact callable and retrying the same
+refresh published the page. Evidence: `runs/iteration1409-c088-fitted-kotar/
+attempt2/manifest.json` and screenshots. This is bounded PORT_ONLY; arbitrary-
+page fitting and native font/panel parity remain unclaimed.
 
 This is **bounded command/state projection, not complete quest execution**.
 Actual Ivlis/world/script invocation, full wire records and persistence remain

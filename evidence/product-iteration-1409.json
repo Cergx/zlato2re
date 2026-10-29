@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "iteration": 1409,
+  "cycle_id": "RE-C088",
+  "cycle_revision": 1,
+  "global_milestone": "G6",
+  "outcome": "completed",
+  "substantive_start_counted": true,
+  "iteration_scope": {
+    "method": "Repair fitted Kotar dialogue layout by reclaiming only exterior vertical gutters when wrapped content exceeds the normal frame budget; preserve font, line spacing, horizontal wrapping, source text, choices, and scene size; verify source-backed behavior in the real ordinary Tk consumer at both supported fitted scales.",
+    "new_native_runtime_or_input": false,
+    "actual_tk_pointer_and_keyboard_input": true,
+    "calculated_port_only_state_transitions": true,
+    "native_game_or_dxwnd_launched": false,
+    "native_memory_write": false,
+    "product_tests_or_docs_changed": true,
+    "changed_files": [
+      "replay/input_play.py",
+      "tests/test_dialogue.py",
+      "replay/README.md"
+    ]
+  },
+  "source_backed_layout_repair": {
+    "reported_failure": "182px required, 166px available",
+    "source_page_keys": [16546, 13649],
+    "speaker": "Верховный Жрец Котар",
+    "source_phrase": "Доброе утро, %%HeroName . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+    "runtime_substitution": "Вертас",
+    "reply": "Я слушаю.",
+    "regression_frame": [242, 182],
+    "regression_wrapped_lines": 6,
+    "repair": "If content exceeds the normal 8px exterior vertical gutters, set vertical margin to zero and use the existing full frame height; retain the normal font, line height, and horizontal wrapping; fail closed if content exceeds the whole frame.",
+    "page_or_string_special_case": false,
+    "text_scaling_or_scene_crop_change": false
+  },
+  "actual_tk_acceptance": {
+    "evidence": "runs/iteration1409-c088-fitted-kotar/attempt2/manifest.json",
+    "surface": "replay.input_play.main, actual Tk controls and desktop screenshots, calculated PORT_ONLY L1_3 viewer only; no GoldenLand or DXWnd process.",
+    "attempt": 2,
+    "manifest_status": "pass",
+    "all_manifest_assertions_true": true,
+    "scales": {
+      "1": {
+        "display_size": [990, 743],
+        "initial_screenshot": "runs/iteration1409-c088-fitted-kotar/attempt2/scale1-c088-fitted-kotar/initial-page-before-key-input.png",
+        "initial_screenshot_sha256": "b55d387eb6ad21064e1b65d2a3fe005dd3dd01e04b86c7455950d552d0631099",
+        "source_page_screenshot": "runs/iteration1409-c088-fitted-kotar/attempt2/scale1-c088-fitted-kotar/stage2-source-page-before-3aad.png",
+        "farewell_screenshot": "runs/iteration1409-c088-fitted-kotar/attempt2/scale1-c088-fitted-kotar/farewell-before-3583.png",
+        "repeat_screenshot": "runs/iteration1409-c088-fitted-kotar/attempt2/scale1-c088-fitted-kotar/retained-repeat-page-before-321a.png",
+        "journal_screenshot": "runs/iteration1409-c088-fitted-kotar/attempt2/scale1-c088-fitted-kotar/journal-earned-opened-by-j.png"
+      },
+      "2": {
+        "display_size": [495, 371],
+        "initial_screenshot": "runs/iteration1409-c088-fitted-kotar/attempt2/scale2-c088-fitted-kotar/initial-page-before-key-input.png",
+        "initial_screenshot_sha256": "c94cbdecf838e132c41672e40e8852ed3dcdc9955949969e7ca1ebc38bd162c7",
+        "source_page_screenshot": "runs/iteration1409-c088-fitted-kotar/attempt2/scale2-c088-fitted-kotar/stage2-source-page-before-3aad.png",
+        "farewell_screenshot": "runs/iteration1409-c088-fitted-kotar/attempt2/scale2-c088-fitted-kotar/farewell-before-3583.png",
+        "repeat_screenshot": "runs/iteration1409-c088-fitted-kotar/attempt2/scale2-c088-fitted-kotar/retained-repeat-page-before-321a.png",
+        "journal_screenshot": "runs/iteration1409-c088-fitted-kotar/attempt2/scale2-c088-fitted-kotar/journal-earned-opened-by-j.png"
+      }
+    },
+    "initial_page": {
+      "keys": [16546, 13649],
+      "selectable_keys": [13649],
+      "speaker": "Верховный Жрец Котар",
+      "phrase": "Доброе утро, Вертас. Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+      "reply": "Я слушаю.",
+      "unclipped_and_no_missing_glyphs": true
+    },
+    "supported_route": ["0x3551", "0x3AAD", "0x3583"],
+    "settlement": {
+      "item1019_count": 1,
+      "quest_root482_count": 1,
+      "diary_root482_count": 1,
+      "date_words": [1124, 5, 11],
+      "child_key": 483,
+      "journal_text": "11.05.1124 Дорога в Марвию\nШурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо узнать, где находятся ворота, которые туда ведут. "
+    },
+    "retained_repeat": {
+      "reply_key": "0x321A",
+      "kotar_povtor_after_close": 2,
+      "item1019_count_unchanged": 1,
+      "quest_root482_count_unchanged": 1,
+      "diary_root482_count_unchanged": 1
+    },
+    "ordinary_movement": {
+      "input": "Win32 SendInput Right",
+      "player_position_before": [2088, 1566],
+      "player_position_after": [2100, 1566]
+    },
+    "layout_publication_fault_and_same_action_retry": {
+      "scale": 1,
+      "fault_edge": "input_play.overlay_dialogue before PhotoImage/widget publication",
+      "injected_exception": "RuntimeError: injected C088 fitted layout-publication fault",
+      "injected_calls": 1,
+      "prior_frame_retained": true,
+      "prior_photo_retained": true,
+      "prior_widget_image_retained": true,
+      "exact_original_callable_restored": true,
+      "same_refresh_callable_retried": true,
+      "retry_published_new_frame_and_photo": true,
+      "session_state_unchanged_after_fault": true,
+      "session_state_unchanged_after_retry": true,
+      "prior_frame_screenshot_sha256_equal_before_fault_and_after_fault_before_retry": true,
+      "evidence": "runs/iteration1409-c088-fitted-kotar/attempt2/scale1-c088-fitted-kotar/"
+    },
+    "clean_exit": {
+      "both_scales": true,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "errors": [],
+      "foreground_restored": true,
+      "cursor_restored": true
+    },
+    "no_native_parity_or_arbitrary_page_claim": true
+  },
+  "execution_identity_bracket": {
+    "manifest": "runs/iteration1409-c088-fitted-kotar/attempt2/manifest.json",
+    "base_harness": "runs/iteration1250-c059-joined-observer/viewer_verify.py",
+    "base_harness_sha256": "c7b5669035be7d7955fb20d0e76143bb5f47fc2d6c258ea7bf9a17fe72a9400e",
+    "generated_harness_sha256_before_and_after": "4e25bf9cb84efe48fdb405ebabeaa63318813fbc4aada473ba4f2ac673f1fc2e",
+    "harness_unchanged_during_run": true,
+    "source_identity_unchanged_during_run": true,
+    "finite_source_hashes_before_and_after": {
+      "replay/input_play.py": "67d273027a34f72782cefd7be958209616bc32ce31492377ef4a3600694cebfc",
+      "replay/quest_registration.py": "e8b6be54283e8f75970463fcf8ccc00f6605deeaf97b729b3358cbe1479c8e75",
+      "replay/kotar_session.py": "c71e68aa55a2d94e3dbb07e3b4e8bb9453d9279b935b7740500bd7d384f7ca40",
+      "replay/game_clock.py": "250fe3787d9b5f206bdaa4b7c3c5d967871bea92baad804f0df01533295f806b",
+      "replay/cs_dialogue.py": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+      "replay/dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+      "replay/ui_panel.py": "3a1bbc49f131493c144b2f1d51982dcb4cb7cb6980566048ca218e7cff8422f2"
+    },
+    "archive_inputs_unchanged": true,
+    "archive_hashes_before_and_after": {
+      "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "persons.pak": "5392ca119fae6695d9c3b484acca230491e799ce2d99a94e71eb7d22c930fca1",
+      "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+      "sounds.pak": "fd0f05012326fe71ec7f246080a0bc826d984bcf3fbe5590c0206e901f8bf5a6",
+      "engineres.pak": "3094dd15b99ac3c0167f7d1f8c7761db0e787544fb9eb01a85082c852278c737"
+    },
+    "relevant_consumed_members": [
+      {
+        "archive": "levels.pak",
+        "member": "levels\\lvl\\l1_3.lvl",
+        "sha256": "21197ef0a4c90153e24af75c97e31bea0bd814532ce59485d894bd2f37f01417"
+      },
+      {
+        "archive": "levels.pak",
+        "member": "levels\\single\\l1_3\\l1_3.sdb",
+        "sha256": "34675d8a39d1b11e98999116862fd9327605725eec7ac12e1078d71844e834e3"
+      },
+      {
+        "archive": "levels.pak",
+        "member": "levels\\single\\l1_3\\l1_3.sef",
+        "sha256": "abdbee6b08f369902bc77a612f8cb49d965a8dd0d101b9fc64fbedbe564e4aa9"
+      },
+      {
+        "archive": "scripts.pak",
+        "member": "scripts\\persons\\l1_3.p1_kotar.scr",
+        "sha256": "0fbfcdacff0d1af9755ff1c94042d389f93d5481ffc20da637d854c5a807295a"
+      },
+      {
+        "archive": "scripts.pak",
+        "member": "scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs",
+        "sha256": "41537755168509997edd337e55e6b5dbb8c55559f1cf88e883e6c4d5711ce2d0"
+      },
+      {
+        "archive": "scripts.pak",
+        "member": "scripts\\inventory\\q1.inv",
+        "sha256": "9b8497bd9c42861b09c94ae9dfed1c544b41f8b54b189e71159603dd09f16110"
+      },
+      {
+        "archive": "sdb.pak",
+        "member": "sdb\\dialogs\\dialogsphrases.sdb",
+        "sha256": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5"
+      },
+      {
+        "archive": "sounds.pak",
+        "member": "sounds\\dialogs\\kotar\\dobroe_utro.ogg",
+        "sha256": "331a1783e4773c1b0d0ed5763b94b241e785b5935c265b005d2fc696bb951ac9"
+      },
+      {
+        "archive": "sounds.pak",
+        "member": "sounds\\dialogs\\kotar\\tak_vot.ogg",
+        "sha256": "48359ec9bbc3f7bdabc0b01fc7e08dcb79410202f44bf4c22fb5fc0e520367b2"
+      },
+      {
+        "archive": "sounds.pak",
+        "member": "sounds\\dialogs\\kotar\\hm_kakoj_ty.ogg",
+        "sha256": "7cc8ab8d8fff5d24a42f25f922d427aac317f846c1eeb88baf8efcdea84a25c3"
+      },
+      {
+        "archive": "sounds.pak",
+        "member": "sounds\\dialogs\\kotar\\ne_zaderzhyvajsa.ogg",
+        "sha256": "089e701f1a3d2c8e212517159e1e726c182694a8e9ddf572fa4f8db5e6582c47"
+      }
+    ],
+    "host_configuration_sha256": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+    "host_configuration_unchanged": true,
+    "loaded_module_inventory": {
+      "scale1": "All common module hashes match; kotar_session is the sole post-input module addition and its hash equals the replay/kotar_session.py source pin; no removals. Full module-set equality is false because this lazy import occurred.",
+      "scale2": "No additions or removals; loaded module hashes match."
+    },
+    "not_an_exhaustive_import_audit": true
+  },
+  "audio_worker_lifecycle": {
+    "scale1_manifest": "runs/iteration1409-c088-fitted-kotar/attempt2/scale1-c088-fitted-kotar-manifest.json",
+    "scale2_manifest": "runs/iteration1409-c088-fitted-kotar/attempt2/scale2-c088-fitted-kotar-manifest.json",
+    "workers_per_scale": 4,
+    "all_returncode_zero": true,
+    "no_workers_remaining_at_close": true,
+    "all_temporary_run_directories_removed": true,
+    "native_or_persistent_audio_service_created": false
+  },
+  "attempt_history": {
+    "attempt1": "Real Tk route ran at both scales but the acceptance harness rejected full loaded-module-set equality at scale1 when the existing lazy kotar_session import appeared.",
+    "attempt2": "Added replay/kotar_session.py to finite source pins; asserted unchanged common module hashes, the single expected scale1 late import with its pinned digest, no removals, and unchanged scale2 inventory. Final status pass; all acceptance assertions true."
+  },
+  "verification": {
+    "red_regression": "Before the layout fix, the source-backed tight-frame test raised ValueError: fitted dialogue content exceeds displayed frame: 182px required, 166px available.",
+    "focused_test": "python -B -m unittest tests.test_dialogue.TestDialogueSurface.test_fitted_initial_kotar_phrase_uses_the_full_tight_frame — 1 test passed twice before Tk attempt2 and once afterward with the full-frame overflow refusal boundary assertion.",
+    "actual_consumer": "Attempt2 completed both configured Tk scales, all exact offered choices, Journal open/reopen, retained repeat, ordinary movement, same-process layout fault/retry, foreground/cursor restoration, and actual Quit with zero errors.",
+    "protected_inputs": "Configured PAK archives and host configuration were unchanged; no game/DXWnd launch, native state read/write, native parity, or arbitrary-page fit claim."
+  },
+  "review_boundary": {
+    "cycle": "RE-C088",
+    "revision": 1,
+    "baseline_iteration": 1408,
+    "interval_N": 3,
+    "cycle_starts_after_this_iteration": 1,
+    "starts_since_review": 1,
+    "remaining_in_cycle": 9,
+    "review_due_by_iteration": 1411,
+    "early_review_triggered": true,
+    "review_reason": "C088 original fitted Kotar route acceptance is achieved by Iteration1409; fresh verified re-strategist @slow review is required before the next substantive iteration.",
+    "review_decision": "pending"
+  },
+  "product_evidence": "evidence/product-iteration-1409.json",
+  "iteration_report": "runs/iteration1409-c088-fitted-kotar/iteration-report.md",
+  "state_integrity": {
+    "recorded_at_iteration": 1409,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "lessons_added_or_removed": false
+  },
+  "next": "Request and verify the early C088 re-strategist @slow review, apply its executable decision, then continue under the existing authorization. C088 cycle decision and whole-project completion remain open; arbitrary-page fitting and native parity are unclaimed."
+}
