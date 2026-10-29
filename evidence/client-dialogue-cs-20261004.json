@@ -25135,5 +25135,101 @@
       "state_lesson_count": 135
     },
     "next": "Iter1388: one grouped bounded static trace toward the slot+0x04 receiver identity, or a second observation only with a concrete visible candidate. No input/implementation without a proven ordinary path and reversible bound."
+  },
+  "C084_ITER1388_RECEIVER_SCOPE_TRACE": {
+    "schema_version": 1,
+    "cycle_id": "RE-C084",
+    "cycle_revision": 2,
+    "global_milestone": "G2",
+    "iteration": 1388,
+    "outcome": "partial",
+    "substantive_start_counted": true,
+    "c084_acceptance": {
+      "unchanged": true,
+      "requirements": [
+        "independent native same-instance door contract with reverse result",
+        "existing L1_3 viewer reversible transition consuming live door state",
+        "same-session supported Kotar continuation without unrelated mutation",
+        "invalid/unsupported refusal and single-application fault coverage"
+      ],
+      "satisfied_this_iteration": []
+    },
+    "joined_acceptance_crosswalk": [
+      {
+        "requirement": "independent native same-instance door contract with reverse result",
+        "status": "UNMET",
+        "existing_evidence": [
+          "runs/iteration1388-c084-receiver-refs/query-script.log: global 0x12110f4c has 256 decoded refs across many functions; zero handler-local beyond the known load. Receiver is a shared allocator, not a door reader."
+        ],
+        "classification": "UNMET. No door identity, state, action, bound, or applied result."
+      },
+      {
+        "requirement": "existing L1_3 viewer reversible transition consuming live door state",
+        "status": "UNMET",
+        "existing_evidence": [
+          "No viewer implementation."
+        ],
+        "classification": "Dependent gap; native contract absent."
+      },
+      {
+        "requirement": "same-session supported Kotar continuation without unrelated mutation",
+        "status": "UNMET",
+        "existing_evidence": [
+          "No required sequence run."
+        ],
+        "classification": "Dependent gap; no separate regression reproduced."
+      },
+      {
+        "requirement": "invalid/unsupported refusal and single-application fault coverage",
+        "status": "UNMET",
+        "existing_evidence": [
+          "No supported door boundary."
+        ],
+        "classification": "Dependent gap; no unrelated matrix added."
+      }
+    ],
+    "product_and_tool_classification": {
+      "reproduced_product_regressions": [],
+      "planned_product_capability_gap": "No supported door interaction in the viewer; unproven capability, not a reproduced regression.",
+      "historical_observer_or_query_limits": [
+        "256-ref count hit the 256 matcher cap; scope is decoded xrefs only.",
+        "Shared receiver object cannot attribute door semantics."
+      ],
+      "new_checker_or_query_failures": [],
+      "new_requirements_or_test_floor": false
+    },
+    "iteration_scope": {
+      "method": "Bounded receiver-scope trace of the slot+0x04 dispatch object; no runtime/input.",
+      "new_native_runtime_or_input": false,
+      "gameplay_action_or_memory_write": false,
+      "product_tests_or_docs_changed": false,
+      "reason_no_action": "No ordinary door identity, admission, or reversible bound proven."
+    },
+    "verification": {
+      "static_queries": [
+        "0x12110f4c GlobalDataRefs: passed all bounded checks; 256 refs, truncated at cap."
+      ],
+      "runtime_cleanup": "No runtime launched; no cleanup required."
+    },
+    "review_boundary": {
+      "cycle": "RE-C084",
+      "revision": 2,
+      "baseline_iteration": 1386,
+      "review_baseline": 1386,
+      "interval_N": 3,
+      "cycle_starts_after_this_iteration": 6,
+      "starts_since_review": 2,
+      "remaining_in_cycle": 4,
+      "review_due_now": false,
+      "early_review_triggered": false,
+      "scheduled_review_after": 1389
+    },
+    "iteration_report": "runs/iteration1388-c084-receiver-scope/iteration-report.md",
+    "state_integrity": {
+      "recorded_at_iteration": 1388,
+      "state_max_lesson": 136,
+      "state_lesson_count": 135
+    },
+    "next": "Iter1389 (final r2 start, review due): request mandatory review unless a concrete door-state reader is first proven. No input/implementation without a proven ordinary path and reversible bound."
   }
 }
