@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C092",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1414,
+  "prior_review_baseline": 1415,
+  "review_baseline": 1416,
+  "review_budget": 3,
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_in_cycle": 8,
+  "iteration_range": [
+    1415,
+    1416
+  ],
+  "iterations": [
+    1415,
+    1416
+  ],
+  "completed_iteration_ids": [
+    1415
+  ],
+  "partial_iteration_ids": [
+    1416
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1415,
+      "iteration_id": "Iteration1415",
+      "cycle_id": "RE-C092",
+      "started_utc": "2026-10-29T20:25:37.732031+00:00"
+    },
+    {
+      "iteration": 1416,
+      "iteration_id": "Iteration1416",
+      "cycle_id": "RE-C092",
+      "started_utc": "2026-10-29T21:55:33.927980+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1415,
+      "iteration_id": "Iteration1415",
+      "cycle_id": "RE-C092",
+      "outcome": "completed",
+      "body_sha256": "9c478b73eaf305a652016beb356a71df9fe12482b127d33ac5dcf5a7816d8b90"
+    },
+    {
+      "iteration": 1416,
+      "iteration_id": "Iteration1416",
+      "cycle_id": "RE-C092",
+      "outcome": "partial",
+      "body_sha256": "abb47a440b4b71dd941ae6c3f8daae2b9a17f6ec3f6a4bbfc398e428661fcbd3"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C092/task-plan-r2.md",
+      "sha256": "279612f813992ebd16861e605e8beb53bc8ff3b49924e66938cd197fb8e2af63"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C092/iteration-reports-before-r3.md",
+      "sha256": "18492c4f6e190a8b0f1ef1a8e2c9927dd0f25ffc674aa3b1bbf96f59e0959f79"
+    }
+  ],
+  "preserve_all_original_acceptance_groups": true,
+  "reporting_required": false,
+  "reports_reset": false,
+  "review_path": "reviews/review-RE-C092-r2.md",
+  "route_disposition": "Save code1/one-member B in slot2 before authored removal; then code0/absent-party A in slot1, authored reunion/close/walk, and the unchanged joined both-scale acceptance. No post-reunion fresh-order-page prerequisite. This route is source-supported, not yet actual-consumer accepted.",
+  "snapshot_reconciliation": "The verbatim r2 plan retains the pre1416 one-start snapshot and REPORTS retains historical r1 preambles/claims. Actual markers count completed1415 and partial1416, cycle2/10, prior interval1/3. Attempts1-14 are not extra starts; neither canonical report changes.",
+  "optimization": "UNMEASURED; no matched baseline."
+}

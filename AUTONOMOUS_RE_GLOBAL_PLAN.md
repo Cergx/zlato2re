@@ -951,36 +951,44 @@ reviews/archive/RE-C091/. Recovery:
 reviews/transitions/RE-C091-to-RE-C092.pre-transition.json.
 Ready genuine-cycle receipt LAST:reviews/transitions/RE-C091-to-RE-C092.json.
 
-**RE-C092 r1 review → r2/G5/N3**,decision:revise_approach,cycle remains OPEN,
-acceptance_met:false. Original baseline1414,new review1415;preserve canonical
-COMPLETED1415 and its report/start,cycle1/10,nine ceiling starts left.
-Attempt13 proves visible guarded two-slot selection,isolation,distinct earned
-A/B raw/live joins,Restart file preservation,selected os.replace fault and
-corrupt-Load same-action recovery at both fitted scales;calculated PORT_ONLY.
-But ORIGINAL group2's authored removal/reunion is incomplete:900 removes,then
-Restart restores startup roster,not authored reunion. ORIGINAL group3's fresh
-play/walk after Restart with BOTH good slots is unobserved:that Restart is
-immediately followed by Load A/B;fresh play followed only the earlier Restart
-with slot2 absent. No product defect/native-parity refutation is established.
+**RE-C092 r2 review → r3/G5/N3**,decision:revise_approach,cycle remains OPEN,
+acceptance_met:false. Original baseline1414,new review1416;preserve canonical
+COMPLETED1415 and PARTIAL1416 with ALL starts/reports,cycle2/10,eight starts left.
+Prior r1 review supports groups1/4/5 from attempt13,not full-cycle acceptance.
+Attempt14 scale1 saves absent-party A code0/flag1 and source-backed calculated
+[15090,15088] entry reunites exactly one companion,then closes without selection/
+file change.133 target gates/21 Win32 pointer actions,input_abort:null.
+Next fresh-initial-order-page assertion fails before second page keys/source
+are recorded;no B Save,scale2 or post-both-slot-Restart fresh play/walk reached.
+Cleanup destroys root/mainloop returns,but clean_quit:false;no product defect,
+native parity refutation or universal impossibility is established.
 
-Same outcome and ALL five acceptance groups preserved. One connected both-scale
-route adds authored absent-party reunion and fresh play/settled walk BEFORE
-Load after both-good-slot Restart,while retaining existing slot isolation,
-raw joins,fault/corrupt recovery,input/arrival/teardown and finite pins.
+Same outcome and ALL five ORIGINAL acceptance groups preserved VERBATIM.
+Equivalent temporal ordering: BEFORE removal earn/save code1/one-member B in
+slot2 through initial orders/close/walk/camera;then re-enter pre-removal initial
+route,earn code0/flag1,remove via6645→900,walk/pan and save absent A in slot1.
+From absent A,perform authored reunion/readback/close/walk with both files
+unchanged. No need to reopen initial orders AFTER reunion: B already exists.
+This is source-supported next work,NOT actual-consumer acceptance. Capture
+actual page/source/selectability before assertions;never force private state.
+Then both-good-slot Restart followed by fresh authored play/settled walk BEFORE
+Load,select/Load/raw-live join/continue EACH branch,selected fault/corrupt same-
+action recovery and clean Quit. One connected route per fitted scale1/2.
 No new schema/codec/app,full-suite floor,per-arm iteration or parked campaign.
-Original r1 plan/reports archived VERBATIM under reviews/archive/RE-C092/;
-revision1-closure.json is cycle_closed:false. Review:
-reviews/review-RE-C092-r1.md. Ready REVISION receipt LAST:
-reviews/transitions/RE-C092-r1-to-r2.json.
 
-Parent verifies authentic bridge/verify-revision,qualifies full-cycle acceptance
-in factual STATE without changing canonical1415/all lessons/high-water136/count135,
-aligns sole NEXT to r2/baseline1414/review1415,interval0/3,next1416/by1418 and
-applies revise. No cycle close/reset/reporter;C091 reporting remains settled.
-Other verdicts unchanged;G5/G6/project incomplete;optimization UNMEASURED.
-No user-only blocker,new approval gate,LOOP/role/driver/STOP/pause/mode/single-
-primary/protected-root change.1415 input clearance is not perpetual;only operator
-clears STOP. Continue existing authorized native driver after common live gates.
+Verbatim r2 plan/pre-r3 reports and cycle-OPEN revision2-closure.json:
+reviews/archive/RE-C092/. Prior r1 archives/review stay unchanged. Review:
+reviews/review-RE-C092-r2.md. Recovery:
+reviews/transitions/RE-C092-r2-to-r3.pre-revision.json.
+Ready REVISION receipt LAST:reviews/transitions/RE-C092-r2-to-r3.json.
+Parent verifies authentic bridge/verify-revision,preserves factual1416/canonical
+bodies/all lessons/high-water136/count135,aligns sole NEXT to r3,baseline1414/
+review1416,cycle2/10,interval0/3,next1417/by1419,and applies revise.
+No cycle close/reset/reporter;C091 reporting settled. Other verdicts unchanged;
+G5/G6/project incomplete;optimization UNMEASURED. No user-only blocker,new
+approval gate,LOOP/role/driver/STOP/pause/mode/single-primary/protected-root change.
+Input clearance is not perpetual;only operator clears STOP. Continue only the
+existing authorized native driver after common live gates.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched

@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "status": "pending",
+  "kind": "in_cycle_plan_revision",
+  "cycle_id": "RE-C092",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "decision": "revise_approach",
+  "original_plan_sha256": "279612f813992ebd16861e605e8beb53bc8ff3b49924e66938cd197fb8e2af63",
+  "original_reports_sha256": "18492c4f6e190a8b0f1ef1a8e2c9927dd0f25ffc674aa3b1bbf96f59e0959f79",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C092/task-plan-r2.md",
+      "sha256": "279612f813992ebd16861e605e8beb53bc8ff3b49924e66938cd197fb8e2af63"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C092/iteration-reports-before-r3.md",
+      "sha256": "18492c4f6e190a8b0f1ef1a8e2c9927dd0f25ffc674aa3b1bbf96f59e0959f79"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C092/revision2-closure.json",
+      "sha256": "66fa4d5f5d20244e6f51f669ec71c07f19a314548c2cb447b3a46fa644f38fd0"
+    }
+  ],
+  "preserved_iterations": [
+    1415,
+    1416
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1415,
+      "iteration_id": "Iteration1415",
+      "cycle_id": "RE-C092",
+      "started_utc": "2026-10-29T20:25:37.732031+00:00"
+    },
+    {
+      "iteration": 1416,
+      "iteration_id": "Iteration1416",
+      "cycle_id": "RE-C092",
+      "started_utc": "2026-10-29T21:55:33.927980+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1415,
+      "iteration_id": "Iteration1415",
+      "cycle_id": "RE-C092",
+      "outcome": "completed",
+      "body_sha256": "9c478b73eaf305a652016beb356a71df9fe12482b127d33ac5dcf5a7816d8b90"
+    },
+    {
+      "iteration": 1416,
+      "iteration_id": "Iteration1416",
+      "cycle_id": "RE-C092",
+      "outcome": "partial",
+      "body_sha256": "abb47a440b4b71dd941ae6c3f8daae2b9a17f6ec3f6a4bbfc398e428661fcbd3"
+    }
+  ],
+  "unchanged_owner_and_product_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "b16f1c15a28c6929812391fe179e36f9070035cdfdd016df284ee4fa071d41ea",
+    "reviews/workflow-status.json": "afd40d7e7b17b3c7c9d5bb2dd0fbf04fff3551ff96b46bd35127e7405e0255b8",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "7287f4e30d25b935bf454d17491af511d2960256789d2695eef59f9aa4531aab",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "replay/input_play.py": "47fa63828a31f6705f8c39d29cd18ce700825542ff2dbd0231ebaf556874f212",
+    "replay/dialogue_entry.py": "fdf67355765d595b4e69f2b3795fbd013e2a58a9163350bd01240bafb8faf2ce",
+    "replay/party.py": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588",
+    "replay/README.md": "d47dc11dc90b982e0fd617775072cbdd1c9d4f01ada87d4bad31cfc56afecec3",
+    "evidence/product-iteration-1415.json": "72de6ff50239d1760639d8ed8626d9da8a5239c21ab9e93bedfe0630712f45a1",
+    "evidence/product-iteration-1416.json": "0ec2f9eae02fb4e292e66748e1baa210294916ce789bc6a1f4de113f289ff136",
+    "evidence/client-dialogue-cs-20261004.json": "69b7b9167a95b85457c5a13c45b531147a513523b4595f651a53e6d27d1c5ae8"
+  },
+  "note": "Archives byte-verified before active-owner edits. Preserve original five acceptance groups and all starts/reports. REPORTS metadata only; no reset, reporter, closed-cycle activation or RE start. Default owns STATE/status."
+}

@@ -28009,5 +28009,45 @@
     "native_scope": "Calculated PORT_ONLY only; no GoldenLand/DXWnd launch, native input, native memory write, or parity claim.",
     "product_changed": false,
     "evidence_file": "evidence/product-iteration-1416.json"
+  },
+  "RL5_TWO_SLOT_CHECKPOINTS_C092_REVIEW_R2": {
+    "cycle_id": "RE-C092",
+    "reviewed_revision": 2,
+    "decision": "revise_approach",
+    "acceptance_met": false,
+    "cycle_remains_open": true,
+    "review_path": "reviews/review-RE-C092-r2.md",
+    "bridge_agent_id": "20261029T222016Z-bd70ca50",
+    "bridge_receipt": "runs/opencode-migration/20261029T222016Z-bd70ca50.json",
+    "bridge_result": "runs/opencode-migration/20261029T222016Z-bd70ca50-result.md",
+    "bridge_verification": {
+      "role_verified": true,
+      "agent_identity_verified": true,
+      "execution_succeeded": true,
+      "usage_verified": true,
+      "result_verified": true,
+      "execution_verified": true
+    },
+    "revision_receipt": "reviews/transitions/RE-C092-r2-to-r3.json",
+    "revision_verified_and_applied": true,
+    "cycle_revision_now": 3,
+    "review_baseline": 1416,
+    "preserved_starts": [
+      1415,
+      1416
+    ],
+    "cycle_counted_starts": 2,
+    "cycle_hard_max": 10,
+    "remaining_in_cycle": 8,
+    "interval_N": 3,
+    "starts_since_review": 0,
+    "next_iteration": 1417,
+    "mandatory_review_by": 1419,
+    "original_five_acceptance_groups_preserved_verbatim": true,
+    "revised_route": "Earn and save code1/one-member B in slot2 before A removal; then earn code0/flag1 and save absent-party A in slot1; prove A reunion/close/walk; after both-good-slot Restart perform fresh authored play/walk before any Load, then both branch joins and recovery/Quit.",
+    "revised_route_acceptance": "NOT_YET_EXERCISED",
+    "reporting": null,
+    "reports_reset": false,
+    "native_scope": "Calculated PORT_ONLY only; no native game, native parity or project completion claim."
   }
 }

@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C092-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C092",
+  "next_cycle": "RE-C092",
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "project_complete": false,
+  "superseded_revision": 2,
+  "next_revision": 3,
+  "review_budget": 3,
+  "review_baseline": 1416,
+  "baseline_iteration": 1414,
+  "preserved_iterations": [
+    1415,
+    1416
+  ],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_in_cycle": 8,
+  "next_iteration": 1417,
+  "review_by_iteration": 1419,
+  "review_path": "reviews/review-RE-C092-r2.md",
+  "review_sha256": "b0554f18199bfe904abfb9c1c0d4f3fd025b851e8aafa2b9e6e24d51cfe7543e",
+  "disposition_path": "reviews/archive/RE-C092/revision2-closure.json",
+  "disposition_sha256": "66fa4d5f5d20244e6f51f669ec71c07f19a314548c2cb447b3a46fa644f38fd0",
+  "next_plan_sha256": "8eb7f54faa08d74d41133c1c11449c8a422cc754a8cc16ce51fa60806f0120f9",
+  "global_plan_sha256": "bc207f4cfab30137849580bf318736312124a1f9ba24fcee71066a935ff779de",
+  "user_actions_sha256": "17d1713293b4ad9a039af84646315944e25c7e4d1bbdf78fa12910d2d8dd6436",
+  "reports_sha256": "181cbab69079519bba5942d25517992e0960acc8d9b680eecfc54b2c8cbc432c",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C092/task-plan-r2.md",
+      "sha256": "279612f813992ebd16861e605e8beb53bc8ff3b49924e66938cd197fb8e2af63"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C092/iteration-reports-before-r3.md",
+      "sha256": "18492c4f6e190a8b0f1ef1a8e2c9927dd0f25ffc674aa3b1bbf96f59e0959f79"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C092/revision2-closure.json",
+      "sha256": "66fa4d5f5d20244e6f51f669ec71c07f19a314548c2cb447b3a46fa644f38fd0"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C092-r2-to-r3.pre-revision.json",
+  "reporter_input_path": null,
+  "reporting_required": false,
+  "reports_reset": false,
+  "verified_preservation": {
+    "all_five_original_r1_acceptance_groups_verbatim": true,
+    "full_r2_acceptance_section_verbatim": true,
+    "all_report_bytes_after_machine_header_verbatim": true,
+    "archived_plan_and_reports_byte_identical_before_replacement": true,
+    "canonical_outcomes": {
+      "1415": "completed",
+      "1416": "partial"
+    },
+    "prior_review_interval_used": 1,
+    "new_review_interval_used": 0,
+    "all_starts_preserved": [
+      1415,
+      1416
+    ]
+  },
+  "reviewed_local_artifacts": {
+    "attempt14_manifest": "runs/iteration1416-c092-two-slot-checkpoints/attempt14/viewer-scale1/manifest.json",
+    "attempt14_manifest_sha256": "e14b7b61545f7741db411d8b68cbaf3baef869dca653794dc897a1aa06889a98",
+    "screenshots_hashed": 28,
+    "images_visually_inspected": 2,
+    "execution_sources_current_pre_post_matched": 21,
+    "raw_document_live_joins_verified": 1,
+    "target_foreground_identity_observations_matched": 133,
+    "delivered_input_targets_matched": 21
+  },
+  "protected_owner_and_product_files_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "b16f1c15a28c6929812391fe179e36f9070035cdfdd016df284ee4fa071d41ea",
+    "reviews/workflow-status.json": "afd40d7e7b17b3c7c9d5bb2dd0fbf04fff3551ff96b46bd35127e7405e0255b8",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "7287f4e30d25b935bf454d17491af511d2960256789d2695eef59f9aa4531aab",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "replay/input_play.py": "47fa63828a31f6705f8c39d29cd18ce700825542ff2dbd0231ebaf556874f212",
+    "replay/dialogue_entry.py": "fdf67355765d595b4e69f2b3795fbd013e2a58a9163350bd01240bafb8faf2ce",
+    "replay/party.py": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588",
+    "replay/README.md": "d47dc11dc90b982e0fd617775072cbdd1c9d4f01ada87d4bad31cfc56afecec3",
+    "evidence/product-iteration-1415.json": "72de6ff50239d1760639d8ed8626d9da8a5239c21ab9e93bedfe0630712f45a1",
+    "evidence/product-iteration-1416.json": "0ec2f9eae02fb4e292e66748e1baa210294916ce789bc6a1f4de113f289ff136",
+    "evidence/client-dialogue-cs-20261004.json": "69b7b9167a95b85457c5a13c45b531147a513523b4595f651a53e6d27d1c5ae8"
+  },
+  "parent_actions": [
+    "Verify actual bridge role/identity/execution/usage/nonempty result evidence; this receipt alone does not prove specialist routing.",
+    "Run verify-revision on this receipt. Preserve canonical completed1415 and partial1416 plus every STATE lesson/high-water136/count135.",
+    "Align sole STATE NEXT to C092r3/G5/N3,baseline1414/review1416,cycle2/10,interval0/3,next1417/by1419; acceptance remains false. B-before-removal route, unchanged five groups.",
+    "Apply re_workflow.py revise under default workflow-status ownership; no closed-cycle activate/verify-transition, reports reset or reporter.",
+    "Re-read live common gates and continue only the selected existing authorized native driver."
+  ],
+  "reviewer_did_not_activate_revise_dispatch_start_product_test_build_commit": true,
+  "user_only_blocker": null
+}

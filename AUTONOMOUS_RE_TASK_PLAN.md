@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C092","revision":2,"status":"active","type":"Selectable two-slot calculated RL_5 checkpoint branching","global_milestone":"G5","baseline_iteration":1414,"review_baseline":1415,"N":3,"latest_review":"reviews/review-RE-C092-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C092","revision":3,"status":"active","type":"Selectable two-slot calculated RL_5 checkpoint branching","global_milestone":"G5","baseline_iteration":1414,"review_baseline":1416,"N":3,"latest_review":"reviews/review-RE-C092-r2.md"} -->
 
 # RE-C092 — Keep and select two calculated RL_5 progress branches
 
@@ -10,10 +10,10 @@ select either without leaving the window, and use existing Save/Load to write or
 restore ONLY the selected file. Selection alone does not load, restart or write.
 Restart preserves both files. Label slots/status PORT_ONLY, not native save slots.
 
-C092r2/G5/N3, original baseline1414, review baseline1415; one consumed start1415
-and one canonical COMPLETED report, cycle1/10. New interval0/3; next1416,
-mandatory review by1418. Preserve all accounting, including failed/interrupted
-work if any is subsequently begun. Hard ceiling10 unique substantive starts.
+C092r3/G5/N3, original baseline1414, review baseline1416; consumed starts1415
+(COMPLETED) and1416 (PARTIAL), cycle2/10, eight ceiling starts remaining.
+New interval0/3; next1417, mandatory review by1419. Preserve all starts/reports,
+including any future failed/interrupted work. Hard ceiling10 unique starts.
 N is a checkpoint maximum, not a quota. No cycle close, REPORTS reset or reporter.
 C091 remains CLOSED COMPLETED; G5/G6 and whole project remain incomplete.
 Required producers, implementation and consumer verification remain ONE outcome.
@@ -27,34 +27,44 @@ manual file handling. The new in-session branch selection is delivered in1415.
 This is not another Load/Restart certification, native-save writing, native
 world restoration, a general filesystem browser or any parked campaign.
 
-## r2 review correction and remaining connected route
+## r3 review correction and remaining connected route
 
-Iteration1415 delivers real two-slot isolation, different raw A/B states and
-same-action recovery at both fitted scales. Its canonical COMPLETED milestone
-is unchanged. The r1 full-cycle acceptance assertion is NOT sustained:
+Iteration1415 delivers two-slot isolation, distinct raw A/B states and same-action
+recovery at both fitted scales; its canonical COMPLETED report is unchanged.
+The r1 review supports groups1/4/5, not the full-cycle claim. Iteration1416 remains
+PARTIAL: scale1 saved absent-party A code0/flag1 and authored reunion added exactly
+one companion, but the subsequent fresh-initial-order-page assertion failed.
+Its second page keys/source were NOT recorded. No B Save, scale2 or group3 route
+was reached; no product defect or universal route impossibility is established.
 
-- Original group2: authored6645→900 removes the companion, then Restart restores
-  startup roster for B. No authored absent-party reunion is delivered.
-- Original group3: Restart with BOTH good slots immediately precedes Load A/B.
-  Fresh play/walk is shown only after the earlier Restart with slot2 absent,
-  not after the required both-good-slot Restart.
+Keep ALL five ORIGINAL acceptance groups below verbatim. Revise temporal ordering,
+not the outcome: slot labels A=slot1 and B=slot2 do not require A to be earned first.
+One joined ordinary route PER scale must observe the complete conjunction:
 
-Keep ALL five ORIGINAL acceptance groups below verbatim. One joined both-scale
-ordinary route should retain the existing observations and insert the missing
-transitions, not start per-arm iterations or another certification campaign:
-
-- Use absent-party A as the starting session for B (directly or via selected
-  Load A): reopen the actual current-camera source-backed reunion path, read
-  back exactly one companion, close/continue, earn B's changed order/camera/
-  walking state and Save B. Restart/private injection is not authored reunion.
-- After Restart with BOTH good files present, perform fresh authored marker/
-  choice/close and a settled ordinary walk BEFORE loading either saved branch.
-  Both files and selection remain unchanged; then select/Load/join each branch
-  and continue, retaining selected writer/corrupt same-action recovery and Quit.
-- Equivalent ordering is allowed within the unchanged outcome. Reuse the retained
-  harness and strict codec/path/publication/input/arrival gates. Product repair
-  only on an established defect; no defect is inferred from an unobserved route.
-  No full-suite/new checker floor/native research or C090/C091 matrix rerun.
+- BEFORE any6645→900 removal, select slot2 and earn B through the current-camera
+  initial page,4391→4443→568, ordinary settled walking and camera/follow changes.
+  Save/join B with exactly one companion, code1 and its honestly read-back flag
+  (fresh configured case: no flag); no private reset or fabricated flag clearing.
+- While the pre-removal initial route is still available, re-enter the current
+  marker, record actual page/source/selectability, then4391→4462→568 for code0/
+  flag1. Select slot1, perform authored6645→900 removal and distinct settled
+  walk/camera progress; Save/join absent-party A, preserving already-good B.
+  Keep B's code1/one-member boundary distinct from A's code0/flag1/empty party
+  and session overrides. Do not hardcode old absolute points after reordering.
+- From that absent-party A, open the source-backed current-camera reunion page,
+  read back exactly one companion, close and continue ordinary settled walking.
+  Preserve both files and selection. Do NOT require an initial order menu after
+  reunion; no post-reunion order change is needed because B was already earned.
+  This source-supported ordering is NOT yet consumer acceptance. Capture page
+  keys/source/selectability before assertions so a mismatch remains diagnosable.
+- With BOTH good files present, retain one ordinary Restart, verify bytes and
+  selected destination unchanged, then fresh current-camera authored choice/
+  close and a settled walk BEFORE ANY Load. Then select/Load/join A and B and
+  continue each; retain selected writer/corrupt same-action recovery and Quit.
+- Reuse retained harness, strict codec/path/publication/input/arrival gates.
+  Repair product only for an established defect; no native research, full-suite/
+  new checker floor, C090/C091 rerun or per-arm iteration. Local observer repairs
+  and in-plan ordering changes need no new review; material/safety triggers remain.
 
 
 1. Inspect current checkpoint_path/default/CLI/resume routing, _project_output_dir,
@@ -130,7 +140,7 @@ whole save subsystem or new native research for this bounded calculated action.
 ## Checkpoints, boundaries and handoff
 
 Default may repair local queries/harnesses, follow necessary producers and change
-methods within this outcome. Mandatory review after this N3 interval/by1418;
+methods within this outcome. Mandatory review after this N3 interval/by1419;
 early only on genuinely achieved ORIGINAL outcome, materially invalidated route/
 scope, necessary protected-file change or repeated equivalent failures without
 useful in-plan alternative. At10 starts close honestly/reselect; never rename
@@ -143,16 +153,16 @@ foreground/input gates. LOOP/roles/drivers/protected roots unchanged; only
 operator clears STOP. No user-only prerequisite. Optimization UNMEASURED.
 CAPTURED/ADMITTED/PORT_ONLY; no native world/save/admission/AI or G5/G6 closure.
 
-Latest review: reviews/review-RE-C092-r1.md, revise_approach, cycle remains OPEN.
-Verbatim r1 plan/reports: reviews/archive/RE-C092/task-plan-r1.md and
-reviews/archive/RE-C092/iteration-reports-before-r2.md.
-Cycle-open disposition: reviews/archive/RE-C092/revision1-closure.json.
-Recovery: reviews/transitions/RE-C092-r1-to-r2.pre-revision.json.
-Ready REVISION receipt LAST: reviews/transitions/RE-C092-r1-to-r2.json.
-Parent verifies authentic strategist bridge and verify-revision, preserves
-factual1415/canonical COMPLETED body/all lessons/high-water136/count135 and all
-prior verdicts; explicitly qualifies only the full-cycle acceptance assertion.
-Align sole NEXT to C092r2/G5/N3,baseline1414/review1415,cycle1/10,interval0/3,
-next1416/by1418; apply revise. No closed-cycle activation/reset/reporter;
+Latest review: reviews/review-RE-C092-r2.md, revise_approach, cycle remains OPEN.
+Verbatim r2 plan/reports: reviews/archive/RE-C092/task-plan-r2.md and
+reviews/archive/RE-C092/iteration-reports-before-r3.md; earlier r1 archives remain.
+Cycle-open disposition: reviews/archive/RE-C092/revision2-closure.json.
+Recovery: reviews/transitions/RE-C092-r2-to-r3.pre-revision.json.
+Ready REVISION receipt LAST: reviews/transitions/RE-C092-r2-to-r3.json.
+Parent verifies authentic strategist bridge and verify-revision; preserves
+factual1416, canonical COMPLETED1415/PARTIAL1416 bodies, all lessons,
+high-water136/count135 and prior verdicts. Full-cycle acceptance remains false.
+Align sole NEXT to C092r3/G5/N3,baseline1414/review1416,cycle2/10,interval0/3,
+next1417/by1419; apply revise. No closed-cycle activation/reset/reporter;
 C091 reporting stays acknowledged. Re-read common live gates and continue only
 the existing authorized native driver, not a second primary/new approval gate.

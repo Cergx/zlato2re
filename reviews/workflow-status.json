@@ -2,17 +2,12 @@
   "schema": 1,
   "active_cycle": "RE-C092",
   "last_transition": {
-    "id": "RE-C092-r1-to-r2",
-    "receipt": "reviews/transitions/RE-C092-r1-to-r2.json",
+    "id": "RE-C092-r2-to-r3",
+    "receipt": "reviews/transitions/RE-C092-r2-to-r3.json",
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C092",
-    "reason": "Iteration1416 attempt14 completed the source-backed absent-party reunion but failed to reopen the expected fresh initial order page for B. The second returned page keys/source were not recorded; analogous retained post-reentry evidence is [15090,15088] with 15088 unoffered. Resolve the remaining same-cycle C092 route without weakening the original five-group acceptance or resetting accounting.",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -26,21 +21,22 @@
   "reporting": null,
   "last_review": {
     "cycle_id": "RE-C092",
-    "revision": 1,
-    "review_path": "reviews/review-RE-C092-r1.md",
-    "receipt": "reviews/transitions/RE-C092-r1-to-r2.json",
-    "disposition": "reviews/archive/RE-C092/revision1-closure.json",
+    "revision": 2,
+    "review_path": "reviews/review-RE-C092-r2.md",
+    "receipt": "reviews/transitions/RE-C092-r2-to-r3.json",
+    "disposition": "reviews/archive/RE-C092/revision2-closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261029T214128Z-6ca9e398",
+    "agent_id": "20261029T222016Z-bd70ca50",
     "decision": "revise_approach",
     "authorized": {
-      "revision": 2,
+      "revision": 3,
       "review_budget": 3,
-      "review_baseline": 1415,
+      "review_baseline": 1416,
       "cycle_hard_max": 10,
       "starts_preserved": [
-        1415
+        1415,
+        1416
       ]
     }
   }

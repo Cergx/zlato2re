@@ -148,25 +148,34 @@
     "builder_sha256": "f70f6aef9afcb7a5068f2ec743014caeed14957ebd12bd5a786bfd915fd9d11e",
     "iteration_report": "runs/iteration1416-c092-two-slot-checkpoints/iteration-report.md"
   },
-  "next": "Finish Iteration1416 as partial, request an early verified @slow review because the r2 B-order route failed after its source-backed absent-party reunion, and wait for the strategist's executable decision. Preserve RE-C092 id, all starts/reports, review baseline1415, current 2/10 total and 1/3 interval accounting; do not start another RE iteration while review is pending. Acceptance remains false; calculated PORT_ONLY only; G5/G6 and the whole project remain incomplete.",
+  "next": "Begin Iteration1417 under RE-C092 r3. Preserve cycle2/10, baseline1414/review baseline1416, interval0/3 and all prior reports. At fitted scales1+2, earn/save B code1/one-member slot2 before any 6645→900; re-enter the initial marker before removal while recording actual page keys/source/selectability, choose code0/flag1, remove and save absent-party A slot1. Then from A perform authored reunion/readback/close/walk. With both good files present, Restart, perform fresh authored play and settled walk before any Load, then join both branches and retain recovery/Quit. Acceptance remains false; calculated PORT_ONLY only; G5/G6 and the whole project remain incomplete.",
   "review_assessment": {
-    "status": "pending",
+    "status": "resolved",
     "early_review_trigger": "materially_invalidated_route",
-    "reason": "Attempt14 completed the planned absent-party authored reunion but did not reopen the expected initial order page for B. The exact second page was not captured; existing retained route evidence shows analogous post-reentry remains [15090,15088] and 15088 is unoffered. The strategist must choose the next same-outcome route; no product defect is inferred.",
-    "decision": null,
-    "acceptance_met": false
+    "decision": "revise_approach",
+    "acceptance_met": false,
+    "review_path": "reviews/review-RE-C092-r2.md",
+    "bridge_agent_id": "20261029T222016Z-bd70ca50",
+    "bridge_receipt": "runs/opencode-migration/20261029T222016Z-bd70ca50.json",
+    "bridge_result": "runs/opencode-migration/20261029T222016Z-bd70ca50-result.md",
+    "bridge_execution_verified": true,
+    "revision_receipt": "reviews/transitions/RE-C092-r2-to-r3.json",
+    "cycle_remains_open": true,
+    "original_acceptance_groups_preserved_verbatim": true,
+    "route": "Earn/save B before A removal, then save absent-party A and prove its authored reunion; do not require a new order page after reunion. Preserve both-slot Restart, fresh play/walk before Load and all original branch joins/recovery."
   },
   "review_boundary": {
     "cycle": "RE-C092",
-    "revision": 2,
+    "revision": 3,
     "original_baseline": 1414,
-    "review_baseline": 1415,
+    "review_baseline": 1416,
     "interval_N": 3,
     "counted_iterations_after_1416": 2,
     "cycle_hard_max": 10,
-    "starts_since_review_after_1416": 1,
+    "starts_since_review_after_1416": 0,
     "remaining_in_cycle": 8,
-    "mandatory_review_by_iteration": 1418,
+    "next_iteration": 1417,
+    "mandatory_review_by_iteration": 1419,
     "review_requested_early": true
   },
   "retained_attempt_history": {
