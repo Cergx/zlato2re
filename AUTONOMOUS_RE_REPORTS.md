@@ -153,3 +153,26 @@ Outcome: PARTIAL. Start5/10, r2 interval2/3. Joined headless acceptance 13/13 th
 
 Iter1398 (final r2 start, review due): Zemfira order route + second-scale accessibility + GUI-pixel proof when unattended, or request mandatory review.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1398, "iteration_id": "Iteration1398", "cycle_id": "RE-C085", "started_utc": "2026-10-29T03:54:06.815966+00:00"} -->
+
+<!-- re-report {"iteration": 1398, "iteration_id": "Iteration1398", "cycle_id": "RE-C085", "outcome": "partial", "body_sha256": "7184e0632c3ee884418ee7b75543ca3a2ce3ca86943957fa1f73261d1a298df4"} -->
+# Iteration1398 — C085 order-route and scale stage
+
+Outcome: PARTIAL. Start6/10, r2 interval3/3. Review due now at N3. Second-scale mapping verified headlessly; Zemfira terminal tests green (29); order route and GUI pixels remain.
+
+## Acceptance crosswalk
+
+1. **Overview + click-to-camera — MET headlessly.** Prior 13/13 drives stand.
+2. **Movement + Zemfira — PARTIAL.** Terminal suite 29 green covers entry/order/close/policy/fault paths; no same-session order drive through the viewer this iteration.
+3. **Refusal/fault — PARTIAL.** Prior headless fault coverage stands; real-edge injection open.
+
+## Second-scale coverage
+
+- Overview click mapping is scene-coordinate based: identical target (89,171) at scales 1 and 2. Display-scale viewport geometry differs (crop 819x614 vs 409x307) but the camera action clamps through the shared scenario bounds in both cases.
+- Accessibility at the second scale is mapping-level only; no Tk rendering proof at scale 2 (attended session).
+
+## Next
+
+Mandatory re-strategist @slow review now (N3 complete): assess evidence completeness, verification proportionality, repeated partial starts, and gameplay value. No C085 start beyond review without its executable decision.
+<!-- /re-report -->

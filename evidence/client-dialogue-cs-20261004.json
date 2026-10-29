@@ -26042,5 +26042,91 @@
       "state_lesson_count": 135
     },
     "next": "Iter1398 (final r2 start, review due): Zemfira order route + second-scale accessibility + GUI-pixel proof when unattended, or request mandatory review."
+  },
+  "C085_ITER1398_ORDER_SCALE": {
+    "schema_version": 1,
+    "cycle_id": "RE-C085",
+    "cycle_revision": 2,
+    "global_milestone": "G2",
+    "iteration": 1398,
+    "outcome": "partial",
+    "substantive_start_counted": true,
+    "c085_acceptance": {
+      "unchanged": true,
+      "requirements": [
+        "resource-backed scene overview with live camera/mover markers and click-to-camera",
+        "same-session supported movement plus current-camera Zemfira continuation",
+        "invalid/unsupported refusal and single-application fault coverage"
+      ],
+      "satisfied_this_iteration": []
+    },
+    "joined_acceptance_crosswalk": [
+      {
+        "requirement": "resource-backed scene overview with live camera/mover markers and click-to-camera",
+        "status": "MET-HEADLESS",
+        "existing_evidence": [
+          "Scale mapping: identical scene-coordinate target at scales 1 and 2; shared clamp bounds."
+        ],
+        "classification": "MET headlessly at mapping level; scale-2 Tk pixels unclaimed."
+      },
+      {
+        "requirement": "same-session supported movement plus current-camera Zemfira continuation",
+        "status": "PARTIAL",
+        "existing_evidence": [
+          "tests.test_zemfira_terminal: 29 green covering entry/order/close/policy/fault.",
+          "No same-session viewer order drive this iteration."
+        ],
+        "classification": "PARTIAL. Terminal paths proven; joined viewer order remains."
+      },
+      {
+        "requirement": "invalid/unsupported refusal and single-application fault coverage",
+        "status": "PARTIAL",
+        "existing_evidence": [
+          "Prior headless fault coverage stands."
+        ],
+        "classification": "Open; real-edge injection and full refusal set remain."
+      }
+    ],
+    "product_and_tool_classification": {
+      "reproduced_product_regressions": [],
+      "planned_product_capability_gap": "Joined viewer order route, GUI pixels, scale-2 rendering remain.",
+      "historical_observer_or_query_limits": [
+        "Attended session: headless only."
+      ],
+      "new_checker_or_query_failures": [],
+      "new_requirements_or_test_floor": false
+    },
+    "iteration_scope": {
+      "method": "Scale-mapping check plus terminal suite verification; no viewer edits.",
+      "new_native_runtime_or_input": false,
+      "gameplay_action_or_memory_write": false,
+      "product_tests_or_docs_changed": false,
+      "reason_no_action": "Mapping-level coverage; no new consumer drive."
+    },
+    "verification": {
+      "scale_mapping": "Identical target (89,171) at scales 1 and 2.",
+      "terminal_suite": "29 tests OK.",
+      "runtime_cleanup": "No game launch; no cleanup required."
+    },
+    "review_boundary": {
+      "cycle": "RE-C085",
+      "revision": 2,
+      "baseline_iteration": 1395,
+      "review_baseline": 1395,
+      "interval_N": 3,
+      "cycle_starts_after_this_iteration": 6,
+      "starts_since_review": 3,
+      "remaining_in_cycle": 4,
+      "review_due_now": true,
+      "early_review_triggered": false,
+      "scheduled_review": "immediate at N3"
+    },
+    "iteration_report": "runs/iteration1398-c085-order-scale/iteration-report.md",
+    "state_integrity": {
+      "recorded_at_iteration": 1398,
+      "state_max_lesson": 136,
+      "state_lesson_count": 135
+    },
+    "next": "N3 complete; mandatory re-strategist @slow review due now. No C085 start beyond review without its executable decision."
   }
 }
