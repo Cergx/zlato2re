@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "cycle_id": "RE-C090",
+  "cycle_revision": 1,
+  "global_milestone": "G5",
+  "iteration": 1413,
+  "outcome": "completed",
+  "substantive_start_counted": true,
+  "iteration_started_utc": "2026-10-29T16:17:57.819552+00:00",
+  "iteration_scope": {
+    "method": "Complete the original same-window schema-2 RL_5 checkpoint Load outcome in the ordinary fitted Tk viewer at scales 1 and 2.",
+    "user_authorized_tk_foreground_and_input": true,
+    "input_gate": "Every pointer action required unchanged verified viewer HWND/PID/TID/title and no unowned LastInputInfo change. input_abort=null for both routes; Orca was foreground only after teardown.",
+    "actual_tk_pointer_and_keyboard_input": true,
+    "calculated_port_only_state_transitions": true,
+    "native_game_or_dxwnd_launched": false,
+    "native_input": false,
+    "native_memory_write": false,
+    "product_source_changed": true,
+    "tests_changed_or_added": false,
+    "docs_changed": true,
+    "changed_product_files": [
+      "replay/input_play.py"
+    ],
+    "changed_documentation": [
+      "replay/README.md"
+    ],
+    "retained_harnesses": [
+      "runs/iteration1413-c090-same-window-load/build_harness.py",
+      "runs/iteration1413-c090-same-window-load/viewer_verify.py"
+    ]
+  },
+  "implementation": {
+    "behavior": "The visible ordinary Tk Load action reopens and validates the configured checkpoint and required current sources, prepares a private replacement GroundMovement and derived admission/roster/policy/flag/marker state before coherent publication, and leaves the live session, presentation and checkpoint bytes unchanged on refusal.",
+    "acceptance_corrections": "Load readiness now accepts a settled completed GroundMovement when current_cell equals destination; existing completed route/destination fields no longer disable Load. Current-camera Zemfira marker refresh was verified after pan, load, reunion and movement.",
+    "boundary": "Schema remains version 2. Load changes only represented PORT_ONLY session state; native world/save, unrepresented actors and native AI/parity are not claimed. No checkpoint bytes are written by Load."
+  },
+  "acceptance": {
+    "status": "pass",
+    "final_attempt": 20,
+    "attempt_manifest": "runs/iteration1413-c090-same-window-load/attempt20/acceptance.json",
+    "attempt_manifest_status": "PASS",
+    "assertions": {
+      "ordinary_fitted_tk_load_in_same_window_at_scales1_and2": true,
+      "saved_document_independently_joined_to_replaced_live_spatial_and_party_fields": true,
+      "code0_flag1_and_code1_after_code0_retained_flag1": true,
+      "one_member_code1_no_flag_checkpoint_loads": true,
+      "absent_member_code0_and_code1_load_reunite_once_without_duplication": true,
+      "post_load_current_camera_marker_and_continued_walk": true,
+      "active_and_unsettled_load_refusals": true,
+      "stale_callback_does_not_mutate_replaced_state": true,
+      "prepublication_mover_fault_retains_state_presentation_and_file_then_same_load_retries": true,
+      "truncated_and_foreign_source_refusals_restore_exact_file_and_same_load_retries": true,
+      "checkpoint_bytes_unchanged_by_load": true,
+      "visible_clean_quit_and_movement_clock_timer_shutdown": true,
+      "source_archive_host_save_resource_and_baseline_module_hash_pins": true
+    },
+    "finite_identity_pins": {
+      "harness_sha256": "b0835970295fbf775ec3449f2c6a831b4c1466fd3bcaa00ed6dbe5de211f7da0",
+      "base_harness_sha256": "54d66353dfd3aae355d95ec03efa9d2d69cf35228f7b1b04cb0cd011b5739385",
+      "builder_sha256": "aa22ff73bf2c7e83de6fc95ded6234931ba4b3ffee0435d33af086a476227e0b",
+      "source_inputs_unchanged": true,
+      "archive_inputs_unchanged": true,
+      "host_config_unchanged": true,
+      "configured_save_unchanged": true,
+      "checkpoint_resource_blobs_unchanged": true,
+      "preloaded_project_module_hashes_preserved": true,
+      "project_module_names_added_during_run": {
+        "viewer-scale1": 17,
+        "viewer-scale2": 0
+      }
+    },
+    "joined_boundaries": [
+      "candidate-fault-retry-c0",
+      "code1-no-flag-load",
+      "foreign-source-same-load-retry",
+      "load-absent-code0",
+      "load-absent-code1",
+      "load-code1-retained-flag1",
+      "load-one-member-code1-no-flag",
+      "truncated-same-load-retry"
+    ],
+    "shared_behavior": {
+      "saved_live_join": "At each scale, the saved document was compared independently with changed live values for world/float/cell/heading/camera/follow, admitted roster, script overrides, retained named order and supported flags; the visible Load replaced those values coherently.",
+      "reunion": "Loading absent-member code0 and code1 boundaries restored the current-camera marker; re-entry/reunion added exactly one companion and preserved the named order, followed by close/dismiss and further movement.",
+      "failure_recovery": "The prepublication candidate mover failure preserved the full supported snapshot, prior presentation and checkpoint bytes. Restoring the exact callable and restoring the exact truncated/foreign input bytes allowed the same visible Load action to succeed.",
+      "teardown": "Visible Quit set done, left movement_after_id and clock_after_id unset, destroyed the root and returned the mainloop. Audio backend was not initialized; no workers were created."
+    },
+    "routes": {
+      "viewer-scale1": {
+        "manifest": "runs/iteration1413-c090-same-window-load/attempt20/viewer-scale1/manifest.json",
+        "manifest_sha256": "07267f24f5d8904cc64ce316d8d74d9df7517ecc9f96c992f5c0494e7137bcaa",
+        "input_events": 57,
+        "input_gate_count": 362,
+        "input_abort": null,
+        "screenshots": 76,
+        "movement_ticks_after": 250,
+        "clean_quit": true,
+        "mainloop_returned": true,
+        "root_destroyed": true,
+        "errors": [],
+        "callback_errors": []
+      },
+      "viewer-scale2": {
+        "manifest": "runs/iteration1413-c090-same-window-load/attempt20/viewer-scale2/manifest.json",
+        "manifest_sha256": "f15dd3a6cb86e549d9888d94256a69751c2173be97b8a31c6ea9f1cabc9c330a",
+        "input_events": 57,
+        "input_gate_count": 362,
+        "input_abort": null,
+        "screenshots": 76,
+        "movement_ticks_after": 283,
+        "clean_quit": true,
+        "mainloop_returned": true,
+        "root_destroyed": true,
+        "errors": [],
+        "callback_errors": []
+      }
+    }
+  },
+  "verification": {
+    "actual_consumer_smoke": "Attempt20 ran the actual ordinary Tk viewer at both fitted scales, with screenshot-gated full-root/widget observations and target-verified Win32 pointer input.",
+    "syntax": "python -m py_compile replay/input_play.py passed earlier in this iteration; the generated viewer_verify.py also compiled after the final harness correction.",
+    "focused_tests": "tests/test_rl5_checkpoint.py: 19 passed; tests/test_zemfira_entry.py: 15 passed; tests/test_zemfira_terminal.py: 29 passed earlier in this iteration.",
+    "full_suite": "Not run. The actual intended-consumer attempt20 is the final verification of the changed Tk path.",
+    "permanent_test_change": "No new wiring or source-text test was added; the visible action, success/refusal transitions, same-action retries and end-to-end movement were exercised in the actual consumer."
+  },
+  "native_scope": {
+    "goldenland_or_dxwnd_launched": false,
+    "native_input": false,
+    "native_memory_write": false,
+    "native_parity_claimed": false,
+    "classification": "Calculated PORT_ONLY schema-2 behavior and actual Tk consumer acceptance only."
+  },
+  "review_boundary": {
+    "cycle": "RE-C090",
+    "revision": 1,
+    "baseline_iteration": 1412,
+    "review_baseline": 1412,
+    "interval_N": 4,
+    "cycle_starts_after_this_iteration": 1,
+    "starts_since_review": 1,
+    "remaining_in_cycle": 9,
+    "mandatory_review_by_iteration": 1416,
+    "early_review_condition_met": true,
+    "reason": "The original C090 outcome is achieved in the actual ordinary Tk consumer at both fitted scales; request an early strategic review before another RE start."
+  },
+  "state_integrity": {
+    "recorded_at_iteration": 1413,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "lessons_added_or_removed": 0
+  },
+  "product_evidence": "evidence/product-iteration-1413.json",
+  "iteration_report": "runs/iteration1413-c090-same-window-load/iteration-report.md",
+  "next": "Preserve C089 and all prior start/accounting history. Request an early @slow outcome review of C090; do not begin1414 until the verified strategist decision is applied. Continue under the existing authorized primary. G5/G6 and the whole project remain incomplete.",
+  "retained_attempt_history": [
+    {
+      "attempt": 15,
+      "result": "Expected post-Quit root destruction made a post-click root.winfo_exists foreground gate raise; acceptance observer failed after clicking Quit."
+    },
+    {
+      "attempt": 16,
+      "result": "Scale1 passed; scale2 input coordinate did not select the fitted marker."
+    },
+    {
+      "attempt": 17,
+      "result": "Scale2 marker coordinate was corrected; scale2 walk coordinate remained wrong."
+    },
+    {
+      "attempt": 18,
+      "result": "Harness-builder configuration intermediate; not run."
+    },
+    {
+      "attempt": 19,
+      "result": "Both actual Tk scales completed, but an overstrict equality of the dynamic imported-module sets marked scale1 project-module inputs changed as lazy imports populated the set. Explicit source hashes and common-module hashes matched; the observer was corrected to test baseline hash preservation and record later imports."
+    },
+    {
+      "attempt": 20,
+      "result": "Final two-scale actual-consumer acceptance PASS with baseline module hash preservation, stable source pins, complete joins, retries, continued movement and clean Quit."
+    }
+  ]
+}

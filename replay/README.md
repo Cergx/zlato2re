@@ -191,8 +191,9 @@ world reset, save/load, or proof of native callback semantics.
 
 ### Settled RL_5 checkpoint/resume (PORT_ONLY)
 
-The calculated RL_5 viewer can persist a settled session through its ordinary
-checkpoint control and restore it in a fresh process:
+The calculated RL_5 viewer can persist a settled session through Save, restore
+it in a fresh process with the CLI options below, or Load it into the currently
+open Tk session with its visible Load control:
 
 ```text
 python -m replay.input_play --play --checkpoint-path runs/port-checkpoints/rl5-v1.json --native-snapshot iteration1046-southwest-detour-command rl_5
@@ -207,6 +208,15 @@ position/cell consistency and the identity of the packaged archives, selected
 RL_5 save, occupancy snapshot/id and admitted hero-name capture. Malformed or
 foreign checkpoints fail closed before the viewer publishes session state.
 Writes replace the project-local checkpoint atomically.
+The ordinary Tk Load control applies the same schema-2 checkpoint in the
+current window. It is accepted only while movement is settled and dialogue is
+closed. Candidate resolution or preparation failures—including malformed,
+truncated, or foreign-source data—leave the live session and checkpoint bytes
+intact, so the same Load action is retryable after restoring the input file.
+Successful loads continue through ordinary movement and current-camera
+rendering; Load replaces only the PORT_ONLY session fields represented by the
+checkpoint schema.
+
 
 This is calculated PORT_ONLY session continuity, not a native `.sav`, native
 world restore, or evidence of native dialogue/AI behavior. It does not preserve

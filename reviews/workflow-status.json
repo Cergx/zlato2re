@@ -5,7 +5,12 @@
     "id": "RE-C089-to-RE-C090",
     "receipt": "reviews/transitions/RE-C089-to-RE-C090.json"
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C090",
+    "reason": "C090 original acceptance achieved: actual ordinary Tk same-window RL_5 schema-2 Load passed at fitted scales 1 and 2, including joined state replacement, both absent-member routes and reunion, active/unsettled refusal, prepublication fault and corrupt/foreign same-action retries, post-load movement, stable input/source pins, and clean Quit. Review before another RE start.",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

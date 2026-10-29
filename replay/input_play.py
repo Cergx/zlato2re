@@ -807,7 +807,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'save_scene_window': None, 'save_scene_photo': None,
         'spell_window': None, 'spell_photo': None,
         'spell_frames': None,
-        'zemfira_target': None, 'zemfira_page': None,
+        'zemfira_target': None, 'zemfira_target_camera': None,
+        'zemfira_page': None,
         'zemfira_dismiss_button': None,
         'zemfira_save_rows': None, 'zemfira_closed_reply': None,
         # The SESSION script state of the Земфира dialogue and the party
@@ -886,6 +887,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     if movement is not None:
         from dialogue_entry import zemfira_target_marker
         state['zemfira_target'] = zemfira_target_marker(movement.camera)
+        state['zemfira_target_camera'] = tuple(movement.camera)
         # The admitted party roster of the RL_5 scene. The membership comes
         # from the packaged level record: L2_1.P143_Zemfira is the only
         # person of l2_2_1 with a 'party\' inventory reference, and the
@@ -924,6 +926,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         # after the restored camera.
         from dialogue_entry import zemfira_target_marker
         state['zemfira_target'] = zemfira_target_marker(movement.camera)
+        state['zemfira_target_camera'] = tuple(movement.camera)
     # RE-C040: the saved session Hero's OWN attribute record. The
     # configured save of THIS session's area must be the unique configured
     # save of that area, and its BT_INFO user name must equal the admitted
@@ -1035,9 +1038,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
     primary_controls_frame = None
     primary_action_buttons = None
-    if display_fit_mode:
-        # Keep required session actions visible; explanatory details remain
-        # available in the scrollable pane below the rendered scene.
+    if display_fit_mode or movement is not None:
+        # Keep the fitted scene's controls and movement-session actions visible;
+        # explanatory details remain available in the scrollable pane below.
         primary_controls_frame = tkinter.Frame(root)
         primary_action_buttons = tkinter.Frame(primary_controls_frame)
         primary_action_buttons.pack(fill='x')
@@ -1185,7 +1188,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     # stays visible with the RL_5 viewport on screen.
     viewport_controls.pack(before=label)
 
-    if display_fit_mode:
+    if primary_controls_frame is not None:
         primary_controls_frame.pack(before=label, fill='x')
 
     inventory_status_label = tkinter.Label(
@@ -2436,6 +2439,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         return True
 
 
+    def refresh_zemfira_target():
+        if movement is None:
+            return
+        camera = tuple(int(value) for value in movement.camera)
+        if state.get('zemfira_target_camera') == camera:
+            return
+        from dialogue_entry import zemfira_target_marker
+        state['zemfira_target'] = zemfira_target_marker(camera)
+        state['zemfira_target_camera'] = camera
+
+
     def refresh(*, request_focus=True):
         if state['done']:
             if root_alive():
@@ -2443,6 +2457,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         if not root_alive():
             return
+        refresh_zemfira_target()
         # The checkpoint control follows the session's own state: it is
         # enabled exactly at a settled, dialogue-closed boundary.
         refresh_checkpoint_button()
@@ -3049,15 +3064,23 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             scene.name, state, presentation)
 
     def refresh_checkpoint_button():
-        if checkpoint_button is not None:
-            if scene.name.casefold() == 'rl_5':
+        if scene.name.casefold() == 'rl_5':
+            if checkpoint_button is not None:
                 rl5_enabled = rl5_checkpoint_ready()
                 checkpoint_button.configure(
                     state=('normal' if rl5_enabled else 'disabled'),
                     text=('Save calculated RL_5 checkpoint (PORT_ONLY)'
                           if rl5_enabled else
-                          'Checkpoint waits for a settled closed RL_5 session'))
-                return
+                          'Save waits for a settled closed RL_5 session'))
+            if checkpoint_load_button is not None:
+                load_enabled = rl5_checkpoint_load_ready()
+                checkpoint_load_button.configure(
+                    state=('normal' if load_enabled else 'disabled'),
+                    text=('Load calculated RL_5 checkpoint (PORT_ONLY)'
+                          if load_enabled else
+                          'Load waits for a settled synchronized closed RL_5 session'))
+            return
+        if checkpoint_button is not None:
             enabled = kotar_checkpoint_ready()
             checkpoint_button.configure(
                 state='normal' if enabled else 'disabled',
@@ -3140,6 +3163,43 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             and state['zemfira_page'] is None
             and not state['scene_changed']
             and state['hero_party_members'] is not None)
+
+    def rl5_checkpoint_load_ready():
+        delivery = state['dialogue_delivery']
+        if delivery is None:
+            delivery_synchronized = (
+                presentation.cached_id is None
+                and presentation.mirror_id is None)
+        else:
+            generation = delivery.generation
+            delivery_synchronized = (
+                not delivery.active
+                and type(generation) is int
+                and 0 <= generation <= 0xffffffff
+                and generation == presentation.cached_id
+                and generation == presentation.mirror_id)
+        # GroundMovement retains its completed route and destination after
+        # arrival; idle flags plus current_cell == destination define settled.
+        return (
+            scene.name.casefold() == 'rl_5'
+            and movement is not None
+            and not state['done']
+            and root_alive()
+            and not state['walking']
+            and not state['scene_changed']
+            and not movement.moving
+            and not movement.turning
+            and (movement.destination is None
+                 or movement.current_cell == movement.destination)
+            and movement.route_error is None
+            and state['zemfira_page'] is None
+            and state['dialogue_page'] is None
+            and state['dialogue_page_kind'] is None
+            and state['dialogue_index'] is None
+            and presentation.closed
+            and presentation.unsupported is None
+            and delivery_synchronized)
+
     def save_rl5_checkpoint():
         if not rl5_checkpoint_ready():
             checkpoint_status_label.configure(
@@ -3184,6 +3244,83 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         checkpoint_status_label.configure(
             text='Saved %d-byte calculated RL_5 session to %s (PORT_ONLY; not '
                  'a native save).' % (length, path))
+
+    def load_rl5_checkpoint():
+        nonlocal movement, player, entity_presentation, presentation
+        if not rl5_checkpoint_load_ready():
+            checkpoint_status_label.configure(
+                text='Load refused: RL_5 must be settled at a synchronized '
+                     'closed dialogue boundary; current session unchanged.')
+            refresh_checkpoint_button()
+            return
+
+        try:
+            path = _project_output_dir(checkpoint_path)
+            candidate = _rl5_checkpoint_candidate(
+                path, native_snapshot_id,
+                (levels_pak, scripts_pak, sdb_pak))
+            if entity_presentation is None:
+                raise ValueError('the RL_5 actor presentation is unavailable')
+            candidate_presentation = EntityPresentation(
+                entity_presentation.binding)
+            candidate_presentation.load(persons_pak, scripts_pak)
+            candidate_presentation.update(
+                candidate['movement'].moving,
+                candidate['movement'].turning,
+                candidate['movement'].heading, 0)
+            candidate_delivery = DialogueDelivery(0, False)
+            candidate_dialogue_presentation = DialoguePresentation(0)
+        except Exception as error:
+            checkpoint_status_label.configure(
+                text='Load refused; the current RL_5 session and checkpoint '
+                     'are unchanged: %s' % error)
+            return
+
+        if not rl5_checkpoint_load_ready():
+            checkpoint_status_label.configure(
+                text='Load refused: the RL_5 session left its synchronized '
+                     'closed boundary during preparation; state unchanged.')
+            return
+
+        movement = candidate['movement']
+        player = movement.controlled
+        entity_presentation = candidate_presentation
+        state['hero_party_members'] = candidate['party_members']
+        state['zemfira_session_state'] = candidate['session_overrides']
+        state['zemfira_policies'] = candidate['policies']
+        state['zemfira_policy_result'] = None
+        state['zemfira_decisions'] = candidate['decisions']
+        state['zemfira_target'] = candidate['target']
+        state['zemfira_target_camera'] = tuple(movement.camera)
+        state['zemfira_save_rows'] = None
+        state['zemfira_closed_reply'] = None
+        state['zemfira_page'] = None
+        state['dialogue_page'] = None
+        state['dialogue_page_kind'] = None
+        state['dialogue_index'] = None
+        state['dialogue_error'] = None
+        state['dialogue_delivery'] = candidate_delivery
+        state['dialogue_reply_selected'] = False
+        presentation = candidate_dialogue_presentation
+        clear_dialogue_choice_buttons()
+        hide_zemfira_dismiss_control()
+        if viewport_command_notice_label is not None:
+            viewport_command_notice_label.configure(text='')
+            viewport_command_notice_label.pack_forget()
+        update_follow_button()
+        if route_control_button is not None:
+            route_control_enabled = movement.route_world.frozen_occupancy_enabled
+            route_control_button.configure(text=(
+                'Disable frozen synthetic occupancy control'
+                if route_control_enabled else
+                'Enable frozen synthetic occupancy control (SW routes only)'))
+        checkpoint_status_label.configure(
+            text='Loaded calculated RL_5 session from %s (PORT_ONLY; '
+                 'position, camera, party and named order restored; not a '
+                 'native save/world load).' % path)
+        refresh()
+        refresh_scene_overview()
+
     def save_kotar_checkpoint():
         if not kotar_checkpoint_ready():
             checkpoint_status_label.configure(
@@ -4241,6 +4378,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     kotar_button = None
     kotar_notice_label = None
     restart_button = None
+    route_control_button = None
     checkpoint_load_button = None
     checkpoint_status_label = None
     calculated_clock_status_label = None
@@ -4324,19 +4462,30 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         # the admitted party roster, dialogue overrides and stored policy.
         # It is not a native save or world restore.
         checkpoint_status_label = tkinter.Label(
-            details_parent,
+            primary_controls_frame if movement is not None else details_parent,
             text=('Resumed a calculated RL_5 session (PORT_ONLY); position, '
                   'camera, heading, follow mode, roster, overrides and stored '
                   'policy were restored. This is not a native save/world restore.'
                   if resumed_rl5_session is not None else
-                  'PORT_ONLY RL_5 checkpoint: save is enabled at a settled '
-                  'position with the dialogue closed.'),
+                  'PORT_ONLY RL_5 checkpoint: Save and same-window Load are '
+                  'available at settled synchronized closed boundaries.'),
             wraplength=max(260, frame_width))
-        checkpoint_status_label.pack()
+        if movement is not None:
+            checkpoint_status_label.pack(fill='x')
+        else:
+            checkpoint_status_label.pack()
         checkpoint_button = tkinter.Button(
-            details_parent, text='Save calculated RL_5 checkpoint (PORT_ONLY)',
+            primary_action_buttons if movement is not None else details_parent,
+            text='Save calculated RL_5 checkpoint (PORT_ONLY)',
             command=save_rl5_checkpoint, state='disabled')
-        checkpoint_button.pack()
+        pack_content(checkpoint_button,
+                     side='left' if movement is not None else 'top')
+        checkpoint_load_button = tkinter.Button(
+            primary_action_buttons if movement is not None else details_parent,
+            text='Load waits for a settled synchronized closed RL_5 session',
+            command=load_rl5_checkpoint, state='disabled')
+        pack_content(checkpoint_load_button,
+                     side='left' if movement is not None else 'top')
     spell_button = tkinter.Button(
         details_parent,
         text='Preview BoilingBlood effect frames (PORT_ONLY)',
@@ -4608,6 +4757,140 @@ def _rl5_checkpoint_resource_blobs(native_snapshot_id=None):
     blobs['capture:' + ADMITTED_CAPTURE_PATH] = (
         project / ADMITTED_CAPTURE_PATH).read_bytes()
     return blobs
+
+def _rl5_checkpoint_reentry_kind(party_members, session_overrides,
+                                 policies, policy_flags):
+    from dialogue_entry import ZEMFIRA_PARTY_FLAG, ZEMFIRA_PERSON_ID
+    from party import POLICY_CODES
+
+    members = tuple(party_members)
+    if members not in ((), (ZEMFIRA_PERSON_ID,)):
+        raise ValueError('checkpoint roster is outside the supported boundary')
+    policy_state = dict(policies)
+    flag_state = dict(policy_flags)
+    policy_code = policy_state.get(ZEMFIRA_PERSON_ID)
+    supported_codes = (
+        POLICY_CODES['CMD_ALLY_DO_NOT_FIGHT'],
+        POLICY_CODES['CMD_ALLY_ALL_TARGET'])
+    if (policy_state != {ZEMFIRA_PERSON_ID: policy_code}
+            or policy_code not in supported_codes):
+        raise ValueError('checkpoint must retain a supported named ally order')
+    if policy_code == POLICY_CODES['CMD_ALLY_DO_NOT_FIGHT']:
+        if flag_state != {ZEMFIRA_PERSON_ID: 1}:
+            raise ValueError('code-0 checkpoint must retain its supported flag 1')
+    elif flag_state not in ({}, {ZEMFIRA_PERSON_ID: 1}):
+        raise ValueError('code-1 checkpoint may retain only supported flag 1')
+
+    overrides = dict(session_overrides)
+    if not overrides:
+        if members != (ZEMFIRA_PERSON_ID,):
+            raise ValueError('checkpoint roster is outside the supported boundary')
+        return 'authored_return'
+    if (set(overrides) == {'L23_zevfira_povtor'}
+            and type(overrides['L23_zevfira_povtor']) is float
+            and overrides['L23_zevfira_povtor'] == 4.0):
+        if members:
+            raise ValueError('checkpoint roster is outside the supported boundary')
+        return 'party_repeat'
+    if (set(overrides) == {
+            'L23_zevfira_povtor', ZEMFIRA_PARTY_FLAG}
+            and type(overrides['L23_zevfira_povtor']) is float
+            and overrides['L23_zevfira_povtor'] == 4.0
+            and type(overrides[ZEMFIRA_PARTY_FLAG]) is float
+            and overrides[ZEMFIRA_PARTY_FLAG] == 2.0):
+        return 'party_repeat'
+    raise ValueError('checkpoint overrides are outside the supported close boundaries')
+
+
+def _rl5_checkpoint_candidate(path, native_snapshot_id, loaded_paks):
+    """Prepare one complete, source-current RL_5 candidate without publishing it."""
+    from dialogue_entry import (
+        ZEMFIRA_LEVEL, ZEMFIRA_PARTY_FLAG, ZEMFIRA_PERSON_ID,
+        _save_rows_from_bytes, zemfira_entry_state, zemfira_target_marker)
+    from ground_movement import GroundMovement
+    from pak_reader import Pak
+    from party import (
+        AllyPolicyState, admitted_hero_party, native_party_result)
+    from rl5_checkpoint import Rl5SessionCheckpoint, load_checkpoint
+
+    path = _project_output_dir(path)
+    data = pak_data_dir()
+    resource_blobs = _rl5_checkpoint_resource_blobs(native_snapshot_id)
+    if not isinstance(loaded_paks, tuple) or len(loaded_paks) != 3:
+        raise ValueError('RL_5 load needs the current levels/scripts/sdb packages')
+    for name, pak in zip(
+            ('levels.pak', 'scripts.pak', 'sdb.pak'), loaded_paks):
+        if pak is None or pak.data != resource_blobs[name]:
+            raise ValueError(
+                'loaded %s differs from the current configured resource' % name)
+
+    restored = load_checkpoint(path, lambda: resource_blobs)
+    if not isinstance(restored, Rl5SessionCheckpoint):
+        raise ValueError('checkpoint returned an unsupported RL_5 session')
+
+    fresh_levels = Pak(os.path.join(data, 'levels.pak'))
+    if fresh_levels.data != resource_blobs['levels.pak']:
+        raise ValueError('configured levels.pak changed during checkpoint preparation')
+    configured_members = admitted_hero_party(
+        fresh_levels, ZEMFIRA_LEVEL, ZEMFIRA_PERSON_ID).members
+    if (len(configured_members) != 1
+            or tuple(restored.party_members) not in ((), configured_members)):
+        raise ValueError('checkpoint roster differs from the admitted RL_5 roster')
+    reentry_kind = _rl5_checkpoint_reentry_kind(
+        restored.party_members, restored.session_overrides,
+        restored.policies, restored.policy_flags)
+
+    save_payloads = [payload for name, payload in resource_blobs.items()
+                     if name.startswith('save:')]
+    if len(save_payloads) != 1:
+        raise ValueError('expected one configured RL_5 save')
+    rows = _save_rows_from_bytes(save_payloads[0])
+    if (zemfira_entry_state(rows)[ZEMFIRA_PARTY_FLAG]
+            != native_party_result(configured_members)):
+        raise ValueError('configured party flag disagrees with the admitted roster')
+
+    candidate_movement = GroundMovement(
+        use_native_occupancy=True, native_snapshot_id=native_snapshot_id)
+    candidate_movement.restore_position(
+        restored.world_position, restored.float_world, restored.camera,
+        restored.heading, restored.camera_follow_enabled)
+    if (tuple(candidate_movement.controlled.world_position)
+            != tuple(restored.world_position)
+            or tuple(candidate_movement.controlled.float_world)
+            != tuple(restored.float_world)
+            or tuple(candidate_movement.current_cell) != tuple(restored.cell)
+            or tuple(candidate_movement.camera) != tuple(restored.camera)
+            or candidate_movement.heading != restored.heading
+            or candidate_movement.camera_follow_enabled
+            is not restored.camera_follow_enabled
+            or candidate_movement.destination is not None
+            or candidate_movement.route
+            or candidate_movement.route_error is not None
+            or candidate_movement.moving
+            or candidate_movement.turning
+            or candidate_movement.tick_clock is not None):
+        raise ValueError(
+            'movement restore did not apply the complete settled checkpoint')
+
+    policies = AllyPolicyState(
+        dict(restored.policies), dict(restored.policy_flags))
+    decisions = {}
+    for person in tuple(restored.party_members):
+        policies = policies.evaluate(person)
+        readback = policies.readback(person)
+        if readback.get('decision_supported'):
+            decisions[person] = readback['decision']
+    return {
+        'movement': candidate_movement,
+        'party_members': tuple(restored.party_members),
+        'session_overrides': dict(restored.session_overrides),
+        'policies': policies,
+        'policy_result': None,
+        'decisions': decisions,
+        'save_rows': rows,
+        'target': zemfira_target_marker(candidate_movement.camera),
+        'reentry_kind': reentry_kind,
+    }
 
 
 
