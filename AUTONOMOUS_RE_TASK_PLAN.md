@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C085","revision":1,"status":"active","type":"PORT_ONLY resource-backed scene overview camera navigation in the existing RL_5 viewer","global_milestone":"G2","baseline_iteration":1392,"review_baseline":1392,"N":3,"latest_review":"reviews/review-RE-C084-r3.md"} -->
+<!-- re-plan {"cycle_id":"RE-C085","revision":2,"status":"active","type":"PORT_ONLY resource-backed scene overview camera navigation in the existing RL_5 viewer","global_milestone":"G2","baseline_iteration":1392,"review_baseline":1395,"N":3,"latest_review":"reviews/review-RE-C085-r1.md"} -->
 
 # RE-C085 — Navigate the existing RL_5 scene through an overview
 
@@ -16,11 +16,11 @@ another terminal, a diagram-only fixture or a renamed door/attack/equipment hunt
 The port's decoded scene is not native fog-of-war or actor-discovery semantics.
 Keep captured/admitted scene, movement, identity and presentation limits explicit.
 
-C085r1/G2/N3, baseline/review1392, cycle0/10, interval0/3;
-first1393, mandatory review no later than1395. N3 is a maximum, not three required
-fragments. All substantive starts, including failed/interrupted work, count;
-hard cycle max10. Local producer/harness repair and dependency following inside
-this outcome need no review. No attendance-only starts or polling.
+C085r2/G2/N3, original baseline1392, review1395, cycle3/10;
+starts1393–1395 all PARTIAL, none unfinished/failed/interrupted. New interval0/3,
+first1396, mandatory review no later than1398; at most six total starts then.
+N3 is a maximum, not required fragments. All starts count; hard cycle max10.
+Local repair and dependency following need no review. No attendance-only starts.
 
 C084 CLOSED PARTIAL finalr3/G2,1383–1392=10/10, all ten PARTIAL, none unfinished/
 failed/interrupted. ALL four original door acceptance items UNMET; no new gameplay.
@@ -54,31 +54,43 @@ C081 stays COMPLETED with zero original open gates. Other verdicts unchanged.
 
 ## Joined dependent execution
 
-Start with a compact source-to-consumer coordinate contract: current scene extent,
-viewport extent, camera origin, mover world position and fitted overview rectangle.
-Build the smallest resource-backed static overview from existing decoded scene
-content; cache per scene/size. Draw live camera/player overlays from current state.
-Do not re-decode/resample the whole scene on every movement tick or copy hidden
-actor state into an invented native minimap.
+Review found a concrete integration gap, not merely missing screenshots:
+input_play.py's overview callback directly assigns camera/follow instead of using
+GroundMovement.pan_camera; the retained fault check has no actual failure edge.
+It gates walking/done only, not the complete original context contract. The
+refresh path reopens scene.lightmap_bytes and render_overview resizes it each time.
+Keep the same outcome and acceptance; repair these gaps before another acceptance
+claim. The retained resource image is useful PORT_ONLY content, not native parity.
 
-Integrate ordinary click-to-camera into the existing RL_5 window and shared camera
-action, including current-scene/current-widget/context gates. Complete the first
-usable path and run it in the same substantive iteration where feasible; do not
-close separate starts for finding dimensions, a marker, callback or clamp query.
+1. In one substantive milestone, finish the EXISTING viewer connection: use the
+   shared camera action and ordinary context checks (current scene/widget, dialogue,
+   movement and competing window), cache the static decoded/fitted image per scene/
+   size, and refresh live overlays from current state. Compare decoded dimensions
+   with scene/scenario and actual displayed geometry; no independent guessed atlas.
+   Do not add a new action framework, renderer or public fallback.
+2. Exercise that real consumer path, not a second reproduction of its arithmetic.
+   Use the existing configured Tk acceptance conventions. Complete overview opening,
+   two views including edge clamp, pan/follow, supported settled movement, generated
+   Zemfira entry/order/close and subsequent overview navigation in ONE session.
+   A projected Zemfira point is not dialogue consumption. Retain party/policy/mover
+   state and inspect actual main-view/overview presentation under live safety gates.
+3. Join the original context refusals and a connection-only failure at the real
+   shared camera-application edge. Observe full-state preservation; restore the
+   exact callable and retry the SAME ordinary click in the SAME session once.
+   Then ordinary other-scale accessibility, finite consumed pins and normal exit.
+   No matrix inflation, additional floor or separate start per scale/callback.
 
-Drive actual pointer navigation to two distinct views (including an edge-clamped
-case), show matching main-scene/camera/overview pixels and markers, then execute
-supported ordinary movement and current-camera Zemfira entry/order/close. Retain
-the SAME mover/session/party and observe that a subsequent overview operation uses
-the progressed state. Compare mapping and camera bounds independently from raw
-dimensions/input coordinates, not the new callback's own result as oracle.
+Idle-at-destination is the accepted arrival assertion; destination need not become
+None. Iter1395 reached (74,81), but its different adjacent-cell case does not prove
+the old Iter1394 long route finished. Preserve the old report; qualify its product-
+defect attribution and do not expand this cycle into a general mover repair.
+Reuse established supported routes and source-generated Zemfira choices.
 
-Exercise relevant no-mutation refusals and one connection-only camera-application
-failure, restore the exact callable and retry the SAME click in the SAME session.
-One joined observing drive plus ordinary accessibility at the other supported
-scale; do not manufacture a repeated full matrix/check count or checkpoint task.
-If attended, perform useful background-safe implementation/producer work and leave
-actual GUI acceptance unclaimed; do not steal foreground or spend starts polling.
+Attended desktop blocks real pointer/pixel acceptance, not background-safe
+integration work. Do useful producer/caller work without foreground/input effects;
+never poll attendance or count another attendance-only start. If no useful safe
+work remains, request early review for an exhausted useful route and honestly
+close PARTIAL/select independent work; do not weaken the original GUI acceptance.
 
 ## Observable intended-consumer acceptance
 
@@ -125,8 +137,8 @@ new persistence guarantee for this view-only control.
 
 Review early only for achieved outcome, material route/scope invalidation,
 necessary protected-file change or repeated equivalent failures with no useful
-in-plan alternative. Mandatory review by1395/N3; every revision preserves all
-starts and unchanged acceptance, and cycle max10 requires honest closure/reselection.
+in-plan alternative. Mandatory review by1398/N3; preserve starts1393–1395 and
+unchanged acceptance. Hard cycle max10 requires honest closure/reselection.
 Optimization UNMEASURED; do not assert speed/cost benefit from unlike probes.
 
 Resolve paths with automation.host_paths; guard project writes outside immutable
@@ -135,18 +147,19 @@ STOP/mode/one-primary/unattended/foreground/cleanup gates remain; only operator
 clears STOP. No user-only prerequisite/new approval gate or role/driver change.
 UA-C023-ATTACH optional/dormant; UA-OMO-VERSION fulfilled. LOOP unchanged.
 
-Latest review: reviews/review-RE-C084-r3.md; close_partial,
-cycle_closed:true, acceptance_met:false/project_complete:false.
-Verbatim final C084 plan/all ten reports/closure: reviews/archive/RE-C084/.
-Recovery: reviews/transitions/RE-C084-to-RE-C085.pre-transition.json.
-Ready genuine-cycle receipt LAST: reviews/transitions/RE-C084-to-RE-C085.json.
-Closed-C084 reporter inputs: reviews/archive/RE-C084/reporter-inputs.json.
+Latest review: reviews/review-RE-C085-r1.md; decision revise_approach,
+cycle_closed:false, acceptance_met:false/project_complete:false.
+Verbatim superseded r1 plan/pre-r2 reports/revision disposition:
+reviews/archive/RE-C085/. Recovery:
+reviews/transitions/RE-C085-r1-to-r2.pre-revision.json.
+Ready revision receipt LAST: reviews/transitions/RE-C085-r1-to-r2.json.
+No cycle closure, REPORTS reset, reporter input or closed-cycle activation.
 
-Default verifies actual specialist bridge and verify-transition, preserves factual
-Iteration1392/all lessons/high-water and C084 starts1383–1392, aligns ONE NEXT to
-C085r1/G2/N3 baseline/review1392,zero starts,first1393/by1395, then activates.
-Dispatch ONE existing re-results-reporter @task for CLOSED C084, verify/acknowledge
-before1393; no reporter for prior superseded revisions. Re-read live shared gates
-and continue under the existing authorized native driver; no second primary.
+Default verifies actual specialist bridge and verify-revision, preserves factual
+Iteration1395/all lessons/high-water and every canonical start/report1393–1395,
+aligns ONE NEXT to C085r2/G2/N3 baseline1392/review1395,cycle3/10,interval0/3,
+first1396/by1398, then applies revise. Remove the stale C084-first NEXT narrative;
+qualify Iter1394 mover/fault overclaims without rewriting its canonical report.
+Re-read shared safety/accounting gates and continue the existing authorized driver.
 Reviewer does not edit STATE/status/RESULTS_RU/code/evidence, run game/RE/tests/
-builds/agents, apply activation, stage or commit.
+builds/agents, apply revision, stage or commit. LOOP and role routes unchanged.

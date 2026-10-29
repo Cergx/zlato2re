@@ -743,36 +743,41 @@ renamed door-target/identity/trigger/admission hunt;all original acceptance park
 Review:reviews/review-RE-C084-r3.md;verbatim final plan/ALL reports/closure:
 reviews/archive/RE-C084/. Earlier r1/r2 revision archives stay cycle_closed:false.
 
-**Selected RE-C085r1/G2,N3**,baseline/review1392,cycle0/10,interval0/3,
-first1393/reviewby1395: resource-backed PORT_ONLY scene overview with live
-camera rectangle/selected mover marker and ordinary pointer camera selection
-in the EXISTING RL_5 playable viewer. Reuse decoded current scene/dimensions,
-GroundMovement.camera/world_position/pan_camera and existing pan/follow/refresh.
-Click centers/clamps the camera and disables follow through shared manual-pan
-policy;NEVER move/teleport/select/attack/travel. Preserve same-session movement
-and current-camera Zemfira dialogue/party-policy continuation.
-This is a new navigation capability,not native minimap/fog-of-war,terminal
-polish,checkpoint acceptance or a fourth native-admission campaign.
+**Selected RE-C085r2/G2,N3**,original baseline1392,review1395,cycle3/10,
+all three starts1393–1395 PARTIAL; none unfinished/failed/interrupted.
+New interval0/3,first1396/reviewby1398. SAME scene-overview outcome and unchanged
+acceptance; no cycle close, report reset or reporter. r1 is superseded,not closed.
+1393 adds a resource-backed PORT_ONLY overview and live camera/mover overlays;
+1395's retained13/13 is headless model evidence,not original consumer completion.
+Arrival(74,81) and current-camera Zemfira point are supported; generated order/
+close,actual viewer pixels,other-scale accessibility and full context drive remain.
+The product callback directly assigns camera/follow instead of pan_camera.
+Evidence1394/1395 explicitly lacks a real camera-failure injection edge; do not
+promote the named fault check to application-failure recovery. Refresh decodes/
+resizes the whole scene image,contrary to the existing cache requirement.
 
-Joined source-coordinate/image producer→existing-viewer action/live pixels→
-actual same-session movement/dialogue/refusal/connection-only same-click retry.
-Cache static scene overview per scene/size;no per-tick whole-scene decode/resize.
-One joined fault-scale drive plus other-scale ordinary accessibility;no general
-atlas/new viewer/renderer rewrite/terrain expansion/framework or floor.
-No separate start per query/marker/clamp/scale;N3 is a maximum,not a quota.
-Ten door starts and preceding C082/C083 no-product campaigns are an operational
-fragmentation proxy,not measured CPU/time/token/cost optimization.
+Priority: complete that bounded navigation→movement→Zemfira playable connection,
+not another native admission hunt or a headless-check-count campaign. Repair the
+existing shared camera/context path and static cache together; drive the actual
+configured viewer callback/order route with original refusal/same-click recovery
+and independent coordinate/state/pixel observations. One joined fault-scale drive,
+ordinary other-scale accessibility; no new framework,renderer,floor or subsystem.
+Attended sessions permit useful background-safe work,not pointer/pixel claims or
+attendance-only starts. If safe useful work is exhausted,review for honest PARTIAL
+closure/reselection instead of polling or weakening GUI acceptance.
+Three PARTIAL starts include one implementation and two observer-only starts.
+Correcting destination-None assertions is useful but not new gameplay; adjacent
+arrival does not prove the former long route. Prior30 C082–C084 PARTIAL starts
+and repeated suites are fragmentation proxies,not measured optimization.
 
-Recovery:reviews/transitions/RE-C084-to-RE-C085.pre-transition.json.
-Ready genuine-cycle receipt LAST:reviews/transitions/RE-C084-to-RE-C085.json.
-Closed-C084 reporter inputs:reviews/archive/RE-C084/reporter-inputs.json.
-Default verifies authentic bridge/verify-transition, preserves factual1392/
-lessons and all C084 starts, aligns sole NEXT and activates. ONE verified
-closed-C084 @task reporter/ack BEFORE1393;none for superseded revisions.
-C081 stays COMPLETED/zero original gates;C082/C083 stay PARTIAL10/10 and parked.
-All other parked verdicts unchanged. Optimization UNMEASURED;project incomplete.
-No user-only blocker/new approval gate. UA IDs,LOOP,role/driver,STOP/mode/
-single-primary/input protection unchanged;only operator clears STOP.
+Review:reviews/review-RE-C085-r1.md; archives:reviews/archive/RE-C085/.
+Recovery:reviews/transitions/RE-C085-r1-to-r2.pre-revision.json.
+Ready revision receipt LAST:reviews/transitions/RE-C085-r1-to-r2.json.
+Default verifies actual bridge/verify-revision,aligns sole factual NEXT at1395,
+preserves all starts/reports/lessons,then applies revise;no activate or reporter.
+C081 stays COMPLETED/zero original gates;C082–C084 stay PARTIAL10/10 and parked.
+Optimization UNMEASURED;project incomplete. No user-only blocker/new approval gate.
+UA IDs,LOOP,role/driver,STOP/mode/single-primary protections unchanged.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched
