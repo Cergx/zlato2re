@@ -116,3 +116,17 @@ Ghidra `FuncAt` at `0x140557d0` returned no function. The existing full Server d
 
 No product regression or C083 acceptance gate was established. The viewer’s attack capability remains a planned gap. No product code, tests or docs changed; no gameplay input, memory write or save. Early review is not triggered: this correction refines, rather than materially invalidates, the route; no C083 outcome or repeated equivalent failure with no useful in-plan alternative is established. At the scheduled review boundary by1379, the reviewer must assess evidence completeness, verification proportionality, repeated fragmentation/no-product starts, and gameplay value. Original C083 acceptance remains unchanged; the whole project remains incomplete.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1379, "iteration_id": "Iteration1379", "cycle_id": "RE-C083", "started_utc": "2026-10-29T00:29:20.920701+00:00"} -->
+
+<!-- re-report {"iteration": 1379, "iteration_id": "Iteration1379", "cycle_id": "RE-C083", "outcome": "partial", "body_sha256": "583a06fbcda99286986b79160391886b800365ac6b814b1dd7ef25612f44029b"} -->
+# Iteration1379 — C083 joined acceptance crosswalk
+
+Outcome: PARTIAL. RE-C083 r2/G3/N3; start7/10, interval3/3; scheduled review due now.
+
+Joined the retained native/static evidence against all three unchanged acceptance items. No legal current target, loaded selected row (`DAT_14088df8`), selected calculation branch or target-specific nonlethal upper bound is established. Iter1373’s only associated target was Client ID2/Server key2 at LIFE44 with cursor12/talk; its ID3 sample missed only at one point. Iter1377 bound selected source ID1/key1 at LIFE80, but its hover produced no association; neither capture includes source+0x109c or a live action. Iter1378’s corrected receiver trace is static; the row remains unknown.
+
+The existing consumer’s Iter1375 `attack` refusal is a planned capability gap, not a reproduced regression. Post-attack movement/current-camera Zemfira entry-close and attack-boundary refusal/single-application fault remain unexercised dependent acceptance gaps. Iter1377’s resource-name decode and Iter1378’s Ghidra no-function result are observer/query limitations, not game behavior.
+
+No product/test/doc change or action. No early-review trigger; scheduled review is due now. Next: verified `re-strategist` @slow must assess evidence completeness, verification proportionality, fragmentation/no-product starts, and gameplay value of the next direction. Measured usage/time unavailable.
+<!-- /re-report -->

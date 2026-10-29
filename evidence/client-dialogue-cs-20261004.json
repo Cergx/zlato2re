@@ -24246,5 +24246,94 @@
       "state_lesson_count": 135
     },
     "next": "RE-C083 r2/G3/N3; original baseline1372/review1376; cycle6/10 PARTIAL, interval2/3, next1379, scheduled review by1379. Iter1378 supersedes Iter1376 receiver attribution: FUN_1401bbcc passes DAT_14088e00 to FUN_14055c58; receiver +0x14 selects via FUN_14053e08 and +0x50 computes the mask at 0x140557d0. The selector reads source actor+0x109c/DAT_14088df8; the actual RL_5 row, legal target, action branch and nonlethal bound remain unbound. Ghidra no-function at 0x140557d0 is a query-boundary limitation; full disassembly confirms code. Iter1377 source ID1/key1 LIFE80 is retained, but no legal target is established. No product regression; planned attack capability remains absent. No new runtime/observer/coordinate variant or action. Next start1379: one joined C083 route/implementation attempt only if target, loaded configuration and safe bound are supported; otherwise retain the exact blocker and proceed to the scheduled review, which must assess evidence completeness, proportionality, fragmentation and gameplay value. Original acceptance unchanged; no new requirement/floor. C081 complete; C082 closed partial at10/10; whole project incomplete."
+  },
+  "C083_ITER1379_GROUPED_ACCEPTANCE_CROSSWALK": {
+    "schema_version": 1,
+    "cycle_id": "RE-C083",
+    "cycle_revision": 2,
+    "global_milestone": "G3",
+    "iteration": 1379,
+    "outcome": "partial",
+    "substantive_start_counted": true,
+    "c083_acceptance": {
+      "unchanged": true,
+      "requirements": [
+        "one native-backed nonlethal LIFE consequence in the existing RL_5 viewer",
+        "same-session settled walk plus current-camera Zemfira entry/close after the attack",
+        "invalid/stale refusal and single-application fault coverage"
+      ],
+      "satisfied_this_iteration": []
+    },
+    "joined_acceptance_crosswalk": [
+      {
+        "requirement": "one native-backed nonlethal LIFE consequence in the existing RL_5 viewer",
+        "status": "UNMET",
+        "existing_evidence": [
+          "evidence/product-iteration-1375.json: actual consumer refused attack as an unknown command with state unchanged",
+          "evidence/product-iteration-1373.json: Client ID2/Server key2 LIFE44 was associated at cursor12/talk; ID3/key3 LIFE99 missed only at the sampled point",
+          "evidence/product-iteration-1377.json: selected source Client ID1/Server key1 LIFE80; sampled hover had no target association; source actor+0x109c was not captured",
+          "evidence/product-iteration-1376.json and evidence/product-iteration-1378.json: static request/calculator/LIFE path and corrected calculator receiver; no loaded branch or live LIFE result"
+        ],
+        "classification": "Planned product capability gap; no regression reproduced. Legal target, selected DAT_14088df8 row, actual calculation branch, consumed runtime inputs and target-specific nonlethal upper bound remain unbound."
+      },
+      {
+        "requirement": "same-session settled walk plus current-camera Zemfira entry/close after the attack",
+        "status": "UNMET",
+        "existing_evidence": [
+          "No retained run performs the required sequence after a native-backed attack in the same RL_5 session."
+        ],
+        "classification": "Dependent acceptance gap; the attack prerequisite has not been established. No separate movement/dialogue defect was reproduced."
+      },
+      {
+        "requirement": "invalid/stale refusal and single-application fault coverage",
+        "status": "UNMET",
+        "existing_evidence": [
+          "No retained attack command boundary exists to exercise a combat-specific stale/refusal path or connection-only application retry."
+        ],
+        "classification": "Dependent acceptance gap; do not graft unrelated prior refusal matrices onto C083."
+      }
+    ],
+    "product_and_tool_classification": {
+      "reproduced_product_regressions": [],
+      "planned_product_capability_gap": "The existing consumer lacks the requested native-backed attack/LIFE behavior; Iter1375's unknown-command refusal is expected missing capability, not a regression.",
+      "historical_observer_or_query_limits": [
+        "Iter1377's resource-name decode from Client+0xA5C+8 equals the signed resource key and is unvalidated; it does not name a resource row.",
+        "Iter1378 Ghidra FuncAt returned no function at 0x140557d0, while the existing full Server disassembly contains the vtable-target code; classify this as a Ghidra boundary/query limitation, not absent product code.",
+        "Iter1373's ID3 point miss and Iter1377's hover miss are point-specific observations, not global target-absence claims."
+      ],
+      "new_checker_or_query_failures": [],
+      "new_requirements_or_test_floor": false
+    },
+    "iteration_scope": {
+      "method": "One grouped audit of retained same-case runtime observations and corrected static evidence against all three original acceptance items.",
+      "new_native_runtime_or_input": false,
+      "gameplay_action_or_memory_write": false,
+      "product_tests_or_docs_changed": false,
+      "reason_no_action": "No legal target and target-specific nonlethal bound are established; the plan forbids guessing or sending an unsupported action."
+    },
+    "review_boundary": {
+      "cycle": "RE-C083",
+      "revision": 2,
+      "baseline_iteration": 1372,
+      "review_baseline": 1376,
+      "interval_N": 3,
+      "cycle_starts_after_this_iteration": 7,
+      "starts_since_review": 3,
+      "review_due_now": true,
+      "early_review_triggered": false,
+      "required_review_topics": [
+        "evidence completeness against unchanged acceptance",
+        "verification proportionality to the gameplay task",
+        "repeated fragmentation and no-product starts",
+        "gameplay value and priority of the next direction"
+      ]
+    },
+    "iteration_report": "runs/iteration1379-c083-contract-crosswalk/iteration-report.md",
+    "state_integrity": {
+      "recorded_at_iteration": 1379,
+      "state_max_lesson": 136,
+      "state_lesson_count": 135
+    },
+    "next": "Dispatch the scheduled RE-C083 boundary review via verified re-strategist @slow bridge. Require assessment of evidence completeness, verification proportionality, prior fragmentation/no-product starts, and gameplay value of the next direction. Keep original acceptance and all seven starts; apply the review's executable decision and continue under standing authorization. C081 is complete; C082 is closed partial; the whole project is incomplete."
   }
 }
