@@ -1,0 +1,9 @@
+{
+  "schema": "c083-point-selection-v1",
+  "iteration": 1381,
+  "baseline_path": "runs/iteration1381-c083-joined-target-action-r2/baseline.png",
+  "baseline_sha256": "b2771f10fcbe136679127629e8e468ce5988d353a1c4a9f9c96f29531e6ac108",
+  "baseline_pid": 11416,
+  "client_xy": [709, 350],
+  "visual_hypothesis": "visible armored sprite at client (709,350), distinct from the light-shirt figure at (708,406); actor identity and hostility unknown"
+}

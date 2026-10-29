@@ -1,0 +1,12 @@
+{
+  "iteration": 1381,
+  "phase": "waiting-for-one-point",
+  "baseline_path": "runs/iteration1381-c083-joined-target-action/baseline.png",
+  "baseline_sha256": "1f584e8749e777872ee6866bdc6ea225f025d5283e0bfa0bd333dccd23c084f5",
+  "baseline_pid": 7856,
+  "foreground_hwnd": 1704836,
+  "client_size": [
+    1024,
+    768
+  ]
+}

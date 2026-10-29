@@ -4,7 +4,7 @@
   "cycle_revision": 3,
   "global_milestone": "G3",
   "iteration": 1381,
-  "outcome": "in_progress",
+  "outcome": "partial",
   "substantive_start_counted": true,
   "c083_acceptance": {
     "unchanged": true,
@@ -15,26 +15,91 @@
     ],
     "satisfied_this_iteration": []
   },
+  "joined_acceptance_crosswalk": [
+    {
+      "requirement": "one native-backed nonlethal LIFE consequence in the existing RL_5 viewer",
+      "status": "UNMET",
+      "existing_evidence": [
+        "evidence/product-iteration-1375.json: existing RL_5 viewer refused attack as an unsupported command with state unchanged; planned capability gap, not a reproduced regression.",
+        "evidence/product-iteration-1380.json and runs/iteration1380-c083-joined-case/iteration-report.md: selected source ID1/key1 LIFE80 and row3/type21 were observed; one stale prior-run hover hit the source, not a distinct target; no target-specific result bound or LIFE delta.",
+        "runs/iteration1381-c083-joined-target-action-r2/route-observation.json: same-process fresh baseline and one pointer-only hover; owner hit target was zero, hit IDs empty, source+0x2660 raw0x02020202, action dwords zero; no target identity or action.",
+        "runs/iteration1380-c083-action-result-consumer/query-ghidra.log and runs/iteration1380-c083-calculator-consumer/query-ghidra.log: FUN_1401ccac subtracts LIFE only under output flag0x400; FUN_14055c58 has no established upper bound for a bound target."
+      ],
+      "classification": "UNMET. Product capability gap: the existing viewer lacks supported attack/LIFE behavior. Evidence gaps: ordinary input/admission, distinct target identity, selected result, target-specific nonlethal maximum, and a native-backed LIFE transition. Neither point-specific hover is a global target-absence result."
+    },
+    {
+      "requirement": "same-session settled walk plus current-camera Zemfira entry/close after the attack",
+      "status": "UNMET",
+      "existing_evidence": [
+        "No retained run performs settled movement and current-camera Zemfira entry/close after a native-backed attack in the same RL_5 session."
+      ],
+      "classification": "Dependent acceptance gap; the attack prerequisite remains unmet. No separate movement/dialogue regression was reproduced."
+    },
+    {
+      "requirement": "invalid/stale refusal and single-application fault coverage",
+      "status": "UNMET",
+      "existing_evidence": [
+        "No supported attack boundary exists for combat-specific invalid/stale refusal or single-application fault coverage."
+      ],
+      "classification": "Dependent acceptance gap; do not add an unrelated refusal matrix or test floor."
+    }
+  ],
+  "product_and_tool_classification": {
+    "reproduced_product_regressions": [],
+    "planned_product_capability_gap": "The existing RL_5 viewer lacks the requested supported attack/LIFE behavior; Iter1375's unsupported-command refusal is expected missing capability, not a reproduced regression.",
+    "historical_observer_or_query_limits": [
+      "R1's legacy whole-scene gameplay gate failed after ordinary in-game scene movement and before hover; R2's corrected bottom-HUD gate passed. The R2 point came from its own fresh baseline, but the actors moved before the post-hover sample; this is one time-varying point miss, not a global no-target result.",
+      "R2 bound source Client ID1 Cergx to Server key1 LIFE80 and source+0x109c=3 to occupied row3/type21. The row's +0x68 pointer was null; fallback bytes wpn_gun are not current action evidence.",
+      "FUN_1401d690 statically assigns this+0x2660 from argument+4. Candidate FUN_14017aa4 has a type2-flag/distance path to that setter, but Ghidra reports no direct callers and one data reference at 0x1408e4b0; its dispatch and runtime use remain unresolved.",
+      "Current raw source+0x2660=0x02020202 is unclassified; it is not treated as a valid target, negative index, or executed guard result.",
+      "Existing FUN_14055c58/FUN_1401ccac evidence remains conditional: no target-specific damage upper bound or output-flag 0x400 LIFE application was observed."
+    ],
+    "new_checker_or_query_failures": [
+      "R1's old full-scene screenshot gate rejected the changed scene before pointer input (scores 15.6118,22.8089,3.1258 at threshold18); no hover or action occurred. This was an observer/checker failure, corrected by R2's same-process bottom-HUD gate.",
+      "The upstream find service returned HTTP402 for file-judgment requests. Local exact-file reads/searches recovered known evidence; no negative claim relies on find."
+    ],
+    "new_requirements_or_test_floor": false
+  },
   "iteration_scope": {
-    "status": "start recorded; joined execution in progress",
-    "product_code_changed": false,
-    "new_requirement_or_test_floor": false
+    "method": "One corrected same-PID fresh-baseline, one-point pointer-only hover after R1's pre-input screenshot-gate failure, joined with bounded Ghidra queries for the 0x2660 writer and candidate object producer.",
+    "new_native_runtime_or_input": true,
+    "gameplay_action_or_memory_write": false,
+    "product_tests_or_docs_changed": false,
+    "reason_no_action": "R2 produced no owner hit target or hit IDs; cursor/action fields remained unchanged and source+0x2660 was raw0x02020202. The candidate producer's indirect dispatch is unresolved and no target-specific safe upper bound is proven."
+  },
+  "verification": {
+    "baseline_observer": "R1 completed with a fresh baseline but the legacy full-scene gate rejected later gameplay before hover; no pointer/action was sent.",
+    "target_observer": "R2 completed; same-PID baseline/hover (PID11416), baseline SHA-256 b2771f10fcbe136679127629e8e468ce5988d353a1c4a9f9c96f29531e6ac108, one hover at client(709,350), bottom-HUD score2.7977/18, target_hover_performed=true, target_action_attempted=false, target_button_events_sent=0.",
+    "runtime_cleanup": "R1 and R2 completed cleanup with baseline hashes matched, HKCU restored, disposable reset, no game artifacts, external_writes=false, and cleanup_errors empty; R2 inner menu-input run completed all four steps.",
+    "static_queries": [
+      "FUN_1401d690: passed positive-control, query-verifier, cleanup, and unchanged disposable-project hash checks; static store at 1401d725 copies argument+4 to this+0x2660; direct callers include FUN_14019b84 and FUN_14017aa4.",
+      "FUN_14017aa4: passed positive-control, query-verifier, cleanup, and unchanged disposable-project hash checks; no direct callers reported, one data reference at 0x1408e4b0, indirect dispatch unresolved."
+    ]
   },
   "review_boundary": {
     "cycle": "RE-C083",
     "revision": 3,
+    "baseline_iteration": 1372,
     "review_baseline": 1379,
     "interval_N": 3,
     "cycle_starts_after_this_iteration": 9,
     "starts_since_review": 2,
     "remaining_in_cycle": 1,
     "review_due_now": false,
-    "scheduled_review_after": 1382
+    "early_review_triggered": false,
+    "scheduled_review_after": 1382,
+    "required_review_topics": [
+      "evidence completeness against unchanged acceptance",
+      "verification proportionality to the gameplay task",
+      "repeated fragmentation and no-product starts",
+      "gameplay value and priority of the next direction"
+    ]
   },
+  "iteration_report": "runs/iteration1381-c083-joined-target-action/iteration-report.md",
   "state_integrity": {
     "recorded_at_iteration": 1381,
     "state_max_lesson": 136,
     "state_lesson_count": 135
   },
-  "next": "One joined same-process fresh-baseline, one-point, pointer-only target/admission capture and targeted action producer/result-bound analysis. No action without a proven target-specific nonlethal bound."
+  "next": "Iter1382 (final C083 start, only if live status confirms it is useful): one bounded, no-action trace from the 0x1408e4b0 data reference through the ordinary target-input path and selected result/LIFE branch, resolving whether an ordinary target and target-specific nonlethal upper bound can be established. Implement/exercise unchanged acceptance only if supported and safely bounded; no point-hover retry or unsafe action. Mandatory review after start10/10 must assess evidence completeness, proportionality, repeated fragmentation/no-product starts, and gameplay value. No C083 start11; close honestly and select the next gameplay-blocker task."
 }

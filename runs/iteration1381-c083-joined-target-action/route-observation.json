@@ -1,0 +1,384 @@
+{
+  "iteration": 1381,
+  "screenshot_gates": [
+    {
+      "expected": "menu",
+      "score_rgb_mean_by_roi": [
+        0.0,
+        0.005983236621534493,
+        0.28051948051948056
+      ],
+      "threshold": 18,
+      "path": "runs\\iteration1381-c083-joined-target-action\\gate-00-menu.png",
+      "reference": "runs\\iteration858-id3-life-transition\\screenshots\\step-000-main-menu.png",
+      "foreground_verified": true
+    },
+    {
+      "expected": "load",
+      "score_rgb_mean_by_roi": [
+        0.0
+      ],
+      "threshold": 1.2,
+      "path": "runs\\iteration1381-c083-joined-target-action\\gate-01-load.png",
+      "reference": "runs\\iteration858-id3-life-transition\\screenshots\\step-001-load-menu.png",
+      "foreground_verified": true
+    },
+    {
+      "expected": "slot1",
+      "score_rgb_mean_by_roi": [
+        0.0
+      ],
+      "threshold": 1.2,
+      "path": "runs\\iteration1381-c083-joined-target-action\\gate-02-slot1.png",
+      "reference": "runs\\iteration858-id3-life-transition\\screenshots\\step-002-slot1-selected.png",
+      "foreground_verified": true
+    },
+    {
+      "expected": "slot1",
+      "score_rgb_mean_by_roi": [
+        0.0
+      ],
+      "threshold": 1.2,
+      "path": "runs\\iteration1381-c083-joined-target-action\\gate-03-slot1.png",
+      "reference": "runs\\iteration858-id3-life-transition\\screenshots\\step-002-slot1-selected.png",
+      "foreground_verified": true
+    },
+    {
+      "expected": "gameplay",
+      "score_rgb_mean_by_roi": [
+        3.4919536128456734,
+        13.957220141489804,
+        0.7380572372041826
+      ],
+      "threshold": 18,
+      "path": "runs\\iteration1381-c083-joined-target-action\\gate-04-gameplay.png",
+      "reference": "runs\\iteration858-id3-life-transition\\screenshots\\baseline-before-ground-step.png",
+      "foreground_verified": true
+    }
+  ],
+  "snapshots": [
+    {
+      "phase": "baseline",
+      "point_client_xy": null,
+      "pid": 7856,
+      "executable_path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+      "modules": {
+        "Client.dll": {
+          "name": "Client.dll",
+          "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+          "base": "0x12000000",
+          "image_size": 1441792,
+          "file_sha256": "fbf213b4b820e767a529556d0f7e4d29ee2202e7e39c3e49043f49d55dab5c16"
+        },
+        "Server.dll": {
+          "name": "Server.dll",
+          "path": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Server.dll",
+          "base": "0x14000000",
+          "image_size": 638976,
+          "sha256": "418e256063748f2e90db35ae7c6abe6eac401fb86908cb5f27ebf565a21cc837"
+        }
+      },
+      "owner_pointer": "0x3f53268",
+      "host_selected_party_binding": {
+        "slot_index_raw_plus_0x434": 0,
+        "party_capacity": 5,
+        "member_present": true,
+        "selected_entity_id": 1,
+        "client_entity": {
+          "slot": 1,
+          "entity_id": 1,
+          "pointer": "0x10985258",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 2249347597,
+          "flags_raw": 66,
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Cergx",
+          "resource_pointer_raw": "0x3b02a30",
+          "resource_name_cp1251": "-2045619699"
+        },
+        "server_type2_actor_records_by_equal_key": [
+          {
+            "slot": 1,
+            "pointer": "0x104571c0",
+            "actor_key": 1,
+            "flags_raw": 66,
+            "event_receiver_plus_0x69c_raw_dwords": [
+              33686018,
+              33686018,
+              33686018,
+              33686018,
+              33686018
+            ],
+            "current_LIFE_plus_0x14fc": 80,
+            "raw_actor_plus_0x1504": 38,
+            "raw_actor_plus_0x2660": 33686018,
+            "raw_actor_plus_0xF54": 33686018
+          }
+        ]
+      },
+      "server_type2_vtable_slots_raw": {
+        "plus_0x14": 335646268,
+        "plus_0x50": 4075872495
+      },
+      "calculator_row_lookup": {
+        "calculator_global_va": "0x14088e00",
+        "row_table_global_va": "0x14088df8",
+        "status": "row-present",
+        "lookup_basis": "static selector FUN_14053e08 reads selected source Server actor+0x109c; this capture records that field and probes only the corresponding manager index",
+        "calculator_object_pointer_raw": "0x3fbd370",
+        "calculator_vtable_raw": "0x140928c0",
+        "selector_method_plus_0x14_raw": "0x14053e08",
+        "mask_method_plus_0x50_raw": "0x140557d0",
+        "selected_source_server_record_count": 1,
+        "selected_source_entity_id": 1,
+        "selected_source_actor_pointer_raw": "0x104571c0",
+        "selected_source_actor_plus_0x109c_raw": 3,
+        "row_table_manager_pointer_raw": "0x3fbd0a8",
+        "row_table_count_plus_0x1c": 1000,
+        "row_array_pointer_plus_0x18_raw": "0x3fc5198",
+        "row_occupancy_bitmap_plus_0x20_raw": "0x3fbd220",
+        "row_occupancy_byte": 255,
+        "row_occupied": true,
+        "selected_row_pointer_raw": "0x104cfbd8",
+        "selected_row_header_12_bytes": "48220914b8d24c1015000000",
+        "selected_row_string_pointer_plus_0x68_raw": "0x0",
+        "selected_row_string_source_raw": "0x1409224c",
+        "selected_row_string_source_kind": "DAT_1409224c",
+        "selected_row_string_raw_until_nul_hex": "77706e5f67756e",
+        "selected_row_string_decoded_cp1251_for_inspection": "wpn_gun",
+        "selected_row_string_nul_within_0x104": true,
+        "selected_row_string_read_error": null,
+        "normalizer_config_DAT_14088f14_raw": "0x0",
+        "selected_row_vtable_raw": "0x14092248",
+        "selected_row_type_plus_0x08_raw": 21,
+        "selected_row_class": "other-type"
+      },
+      "owner_hit_target_plus_0x418": "0x0",
+      "hit_target_client_entity_ids": [],
+      "hit_target_entities": [],
+      "client_entities": [
+        {
+          "slot": 1,
+          "entity_id": 1,
+          "pointer": "0x10985258",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 2249347597,
+          "flags_raw": 66,
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Cergx",
+          "resource_pointer_raw": "0x3b02a30",
+          "resource_name_cp1251": "-2045619699"
+        },
+        {
+          "slot": 2,
+          "entity_id": 2,
+          "pointer": "0x10985cd0",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 69,
+          "flags_raw": 66,
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Земфира"
+        },
+        {
+          "slot": 3,
+          "entity_id": 3,
+          "pointer": "0x10986748",
+          "vtable": "0x12125b28",
+          "resource_key_raw": 126,
+          "flags_raw": 66,
+          "action_dword_plus_0x24_raw": 0,
+          "name_region_cp1251": "Илон"
+        }
+      ],
+      "server_type2_actor_count_by_key": {
+        "1": 1,
+        "2": 1,
+        "3": 1
+      },
+      "server_type2_actor_records_by_key": {
+        "1": [
+          {
+            "slot": 1,
+            "pointer": "0x104571c0",
+            "actor_key": 1,
+            "flags_raw": 66,
+            "event_receiver_plus_0x69c_raw_dwords": [
+              33686018,
+              33686018,
+              33686018,
+              33686018,
+              33686018
+            ],
+            "current_LIFE_plus_0x14fc": 80,
+            "raw_actor_plus_0x1504": 38,
+            "raw_actor_plus_0x2660": 33686018,
+            "raw_actor_plus_0xF54": 33686018
+          }
+        ],
+        "2": [
+          {
+            "slot": 2,
+            "pointer": "0x105116a0",
+            "actor_key": 2,
+            "flags_raw": 66,
+            "event_receiver_plus_0x69c_raw_dwords": [
+              1828678911,
+              1620798506,
+              2372730732,
+              1818283116,
+              1817996543
+            ],
+            "current_LIFE_plus_0x14fc": 44
+          }
+        ],
+        "3": [
+          {
+            "slot": 3,
+            "pointer": "0x10656b10",
+            "actor_key": 3,
+            "flags_raw": 66,
+            "event_receiver_plus_0x69c_raw_dwords": [
+              33686018,
+              33686018,
+              33686018,
+              33686018,
+              33686018
+            ],
+            "current_LIFE_plus_0x14fc": 99
+          }
+        ]
+      },
+      "hit_target_cursor_association": {},
+      "cursor_manager_pointer": "0x368a9b0",
+      "cursor_manager_current_raw": 1,
+      "cursor_manager_pending_raw": 1,
+      "owner_selection_raw_plus_0x41c": 0,
+      "owner_action_dwords_raw_plus_0x424": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "screenshot": "runs\\iteration1381-c083-joined-target-action\\baseline.png",
+      "association_contract": "pointer equality to occupied Client type2 object; matching Client entity ID to Server type2 actor +0x04 key; fields otherwise uninterpreted",
+      "screenshot_sha256": "1f584e8749e777872ee6866bdc6ea225f025d5283e0bfa0bd333dccd23c084f5",
+      "screenshot_stats": {
+        "sampled_pixels": 3072,
+        "distinct_colors": 2777,
+        "black_ratio": 0.0,
+        "content_ratio": 1.0,
+        "max_channel": 187,
+        "mean_channel": 90.954
+      }
+    }
+  ],
+  "target_hover_performed": false,
+  "target_action_attempted": false,
+  "target_button_events_sent": 0,
+  "named_contract": "screenshot-gated slot1 RL_5: selected source+row+0x68, one fresh screenshot-grounded pointer hover and native hit/cursor/action observation; no button or gameplay action",
+  "interpretation_limit": "Hover hit/selector values, source identity, row+0x68 bytes and action fields are raw observations. A point hit does not establish hostility, legal attack admission, damage, or safe bound; no button or gameplay action is sent.",
+  "reference_calibration": {
+    "menu": {
+      "menu": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "load": [
+        112.46504190844617,
+        110.18398452611218,
+        96.83384044526902
+      ],
+      "slot1": [
+        95.90354609929078,
+        105.30259187620891,
+        87.72977118119975
+      ],
+      "gameplay": [
+        80.11997421018698,
+        98.86380399742102,
+        80.81207173778603
+      ]
+    },
+    "load": {
+      "menu": [
+        40.17022946859904
+      ],
+      "load": [
+        0.0
+      ],
+      "slot1": [
+        3.2184782608695652
+      ],
+      "gameplay": [
+        66.12814009661837
+      ]
+    },
+    "slot1": {
+      "menu": [
+        45.57294303797468
+      ],
+      "load": [
+        3.1775316455696205
+      ],
+      "slot1": [
+        0.0
+      ],
+      "gameplay": [
+        72.36613924050634
+      ]
+    },
+    "gameplay": {
+      "menu": [
+        64.28134403806125,
+        59.66425301706201,
+        59.95714547789396
+      ],
+      "load": [
+        63.46257508177223,
+        56.18621167984463,
+        57.469345074298296
+      ],
+      "slot1": [
+        64.5685637823372,
+        53.56260230267721,
+        57.469345074298296
+      ],
+      "gameplay": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "reference_sha256": {
+    "menu": "930fcf5b3308f878ea6e19d23061fc9b91399ad903f534170c357cc1d187e86a",
+    "load": "36735d5c8203572f3778616b067b66d4dcfcfd17b5efe6032475825a4be184fd",
+    "slot1": "974a67b662c44152dc682dfdcfc7574ec81c6e3f5b93b096384015e1a244ce40",
+    "gameplay": "d0b21513f3bc99dcbff74cca38f2c02e32e6eff1ba79a3cda8919a2e3f3d4d72"
+  },
+  "point_selection": {
+    "schema": "c083-point-selection-v1",
+    "iteration": 1381,
+    "baseline_path": "runs/iteration1381-c083-joined-target-action/baseline.png",
+    "baseline_sha256": "1f584e8749e777872ee6866bdc6ea225f025d5283e0bfa0bd333dccd23c084f5",
+    "baseline_pid": 7856,
+    "client_xy": [
+      738,
+      374
+    ],
+    "visual_hypothesis": "visible armored sprite at client (738,374), distinct from the prior source-hit point; actor identity and hostility unknown",
+    "selection_sha256": "dbad85cdf2adf06aa0cdeac8e55e8c5214841ad0e8778654ce1162e56b135287"
+  },
+  "harness": {
+    "return_code": 1,
+    "stdout_log": "runs/iteration1381-c083-joined-target-action/harness-stdout.log",
+    "summary": {
+      "run": "C:\\re\\zlato2re\\runs\\20261029T014251.693083Z-input-8038f63d",
+      "status": "FAILED",
+      "result": null,
+      "error": "RuntimeError: screenshot-content gate failed for gameplay: [15.611822777282187, 22.808877791649326, 3.1257659145110988]"
+    }
+  },
+  "status": "FAILED"
+}

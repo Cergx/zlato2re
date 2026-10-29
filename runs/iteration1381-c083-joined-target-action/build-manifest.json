@@ -1,0 +1,56 @@
+{
+  "iteration": 1381,
+  "base_script": "runs\\iteration1380-c083-target-admission\\observe.py",
+  "base_sha256": "295a82e72b2731dc7aa8d9da2096bc3830005f7219ad6eaf3badd1886bb93c76",
+  "built_script": "runs\\iteration1381-c083-joined-target-action\\observe.py",
+  "built_sha256": "2ad87affe15136f62baef9931b7c5b2501eb57f7527f0d30e3246b39809c4f77",
+  "patches": [
+    {
+      "old": "if RUN.resolve() != (PROJECT / \"runs\" / \"iteration1380-c083-target-admission\").resolve():",
+      "new": "if RUN.resolve() != (PROJECT / \"runs\" / \"iteration1381-c083-joined-target-action\").resolve():",
+      "count": 1
+    },
+    {
+      "old": "raise FileExistsError(\"refusing to overwrite Iteration1380 target-admission evidence\")",
+      "new": "raise FileExistsError(\"refusing to overwrite Iteration1381 joined target-action evidence\")",
+      "count": 1
+    },
+    {
+      "old": "\"DRAG@770:235,DRAG@210:232,DRAG@618:693,HOVER@706:407\",",
+      "new": "\"DRAG@770:235,DRAG@210:232,DRAG@618:693,HOVER@1:1\",",
+      "count": 1
+    },
+    {
+      "old": "\"iteration\": 1380,",
+      "new": "\"iteration\": 1381,",
+      "count": 2
+    },
+    {
+      "old": "\"purpose\": \"load the existing slot1 RL_5 save; bind selected source+DAT_14088df8 row and raw row+0x68 string input; make one screenshot-grounded pointer-only hover over the rightmost visible actor candidate and capture native hit/selector/action fields; no button, attack, gameplay action, save, memory write, or debugger\",",
+      "new": "\"purpose\": \"load the existing slot1 RL_5 save; capture a settled baseline in the same game process, wait for exactly one client-relative point bound to that baseline SHA256, then make one foreground-verified pointer-only hover and capture the hit/source/target/action fields; no button, attack, gameplay action, save, memory write, or debugger\",",
+      "count": 1
+    },
+    {
+      "old": "\"capture_timing\": \"same-session baseline after the gameplay visual gate and 5-second settle, then one 0.8-second pointer-only hover and immediate read-only snapshot\",",
+      "new": "\"capture_timing\": \"same-process settled gameplay baseline, hash-bound point selection from that exact screenshot, then one 0.8-second pointer-only hover and immediate read-only snapshot\",",
+      "count": 1
+    },
+    {
+      "old": "\"input_scope\": \"three screenshot-content-gated menu drags to the existing slot1 save; one client-relative pointer hover at (706,407) on a fresh gameplay-gated screenshot; no button event, keyboard input, action, or save\",",
+      "new": "\"input_scope\": \"three screenshot-content-gated menu drags to the existing slot1 save; one point selected only after inspecting that process's fresh baseline and bound to its SHA256; one pointer-only hover, no button event, keyboard input, gameplay action, or save\",",
+      "count": 1
+    },
+    {
+      "old": "HOVERS = iter([((706,407), \"rightmost armored sprite candidate from 1024x768 screenshot; identity unknown\")])\n\ndef gated_hover(hwnd,x,y,seconds=8.0):\n    point,label = next(HOVERS)\n    if (x,y) != point:\n        raise RuntimeError(f\"unexpected hover coordinate {(x,y)}, expected {point}\")\n    screen_gate(hwnd,\"gameplay\")\n    action = original_hover(hwnd,x,y,seconds=seconds)\n    time.sleep(0.3)\n    snap = capture_frame_and_identity(hwnd,point)\n    snap[\"visible_target_hypothesis\"] = label\n    snap[\"hover_input\"] = action\n    OBSERVATION[\"snapshots\"][-1][\"visible_target_hypothesis\"] = label\n    OBSERVATION[\"snapshots\"][-1][\"hover_input\"] = action\n    OBSERVATION[\"target_hover_performed\"] = True\n    OBSERVATION[\"target_action_attempted\"] = False\n    OBSERVATION[\"target_button_events_sent\"] = 0\n    save_observation()\n    return action",
+      "new": "HOVERS = iter([((1,1), \"one point selected against this run's fresh baseline; target identity and hostility remain unknown\")])\n\ndef gated_hover(hwnd,x,y,seconds=8.0):\n    sentinel,label = next(HOVERS)\n    if (x,y) != sentinel:\n        raise RuntimeError(f\"unexpected point-selection sentinel {(x,y)}, expected {sentinel}\")\n    baseline_path = assert_writable_target(RUN / \"baseline.png\")\n    if not baseline_path.is_file() or not OBSERVATION[\"snapshots\"]:\n        raise RuntimeError(\"same-process settled baseline is missing\")\n    baseline_snapshot = OBSERVATION[\"snapshots\"][-1]\n    if baseline_snapshot.get(\"phase\") != \"baseline\":\n        raise RuntimeError(f\"latest snapshot is not the baseline: {baseline_snapshot.get('phase')}\")\n    baseline_sha256 = hashlib.sha256(baseline_path.read_bytes()).hexdigest()\n    baseline_relative = baseline_path.relative_to(PROJECT).as_posix()\n    ready_path = assert_writable_target(RUN / \"target-point-selection.ready.json\")\n    if ready_path.exists():\n        raise FileExistsError(ready_path)\n    ready_path.write_text(json.dumps({\n        \"iteration\": 1381,\n        \"phase\": \"waiting-for-one-point\",\n        \"baseline_path\": baseline_relative,\n        \"baseline_sha256\": baseline_sha256,\n        \"baseline_pid\": baseline_snapshot.get(\"pid\"),\n        \"foreground_hwnd\": int(hwnd),\n        \"client_size\": [1024, 768],\n    }, ensure_ascii=False, indent=2), encoding=\"utf-8\")\n    selection_path = assert_writable_target(RUN / \"target-point.json\")\n    if selection_path.exists():\n        raise FileExistsError(selection_path)\n    deadline = time.monotonic() + 120.0\n    while not selection_path.is_file():\n        if U.GetForegroundWindow() != hwnd:\n            raise RuntimeError(\"owned game lost foreground while waiting for baseline-bound point\")\n        if time.monotonic() >= deadline:\n            raise TimeoutError(\"no baseline-bound point selection arrived within 120 seconds\")\n        time.sleep(0.2)\n    selection_bytes = selection_path.read_bytes()\n    selection = json.loads(selection_bytes.decode(\"utf-8\"))\n    if not isinstance(selection, dict) or selection.get(\"schema\") != \"c083-point-selection-v1\":\n        raise ValueError(\"unexpected point selection schema\")\n    if selection.get(\"iteration\") != 1381:\n        raise ValueError(\"point selection belongs to another iteration\")\n    if selection.get(\"baseline_path\") != baseline_relative:\n        raise ValueError(\"point selection names a different baseline screenshot\")\n    if selection.get(\"baseline_sha256\") != baseline_sha256:\n        raise ValueError(\"point selection is not bound to this exact baseline screenshot\")\n    if selection.get(\"baseline_pid\") != baseline_snapshot.get(\"pid\"):\n        raise ValueError(\"point selection does not bind to the baseline game PID\")\n    coords = selection.get(\"client_xy\")\n    if not isinstance(coords, list) or len(coords) != 2 or any(type(value) is not int for value in coords):\n        raise ValueError(f\"client_xy must contain exactly two integer coordinates: {coords!r}\")\n    point = (coords[0], coords[1])\n    if not (0 <= point[0] < 1024 and 0 <= point[1] < 768):\n        raise ValueError(f\"client point is outside the gated 1024x768 client: {point}\")\n    label = selection.get(\"visual_hypothesis\")\n    if not isinstance(label, str) or not label.strip() or len(label) > 240:\n        raise ValueError(\"point selection needs a bounded visual_hypothesis\")\n    selection_record = {**selection, \"selection_sha256\": hashlib.sha256(selection_bytes).hexdigest()}\n    OBSERVATION[\"point_selection\"] = selection_record\n    screen_gate(hwnd,\"gameplay\")\n    action = original_hover(hwnd,point[0],point[1],seconds=seconds)\n    time.sleep(0.3)\n    snap = capture_frame_and_identity(hwnd,point)\n    snap[\"visible_target_hypothesis\"] = label\n    snap[\"point_selection_sha256\"] = selection_record[\"selection_sha256\"]\n    snap[\"hover_input\"] = action\n    OBSERVATION[\"snapshots\"][-1][\"visible_target_hypothesis\"] = label\n    OBSERVATION[\"snapshots\"][-1][\"point_selection_sha256\"] = selection_record[\"selection_sha256\"]\n    OBSERVATION[\"snapshots\"][-1][\"hover_input\"] = action\n    OBSERVATION[\"target_hover_performed\"] = True\n    OBSERVATION[\"target_action_attempted\"] = False\n    OBSERVATION[\"target_button_events_sent\"] = 0\n    save_observation()\n    return action",
+      "count": 1
+    },
+    {
+      "old": "\"stdout_log\": \"runs/iteration1380-c083-target-admission/harness-stdout.log\"",
+      "new": "\"stdout_log\": \"runs/iteration1381-c083-joined-target-action/harness-stdout.log\"",
+      "count": 1
+    }
+  ],
+  "compile_check": "ast.parse passed",
+  "input_scope": "three screenshot-gated menu drags, one fresh-baseline SHA256/PID-bound point, one foreground-verified pointer-only hover; no mouse button or gameplay action"
+}

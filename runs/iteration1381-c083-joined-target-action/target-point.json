@@ -1,0 +1,9 @@
+{
+  "schema": "c083-point-selection-v1",
+  "iteration": 1381,
+  "baseline_path": "runs/iteration1381-c083-joined-target-action/baseline.png",
+  "baseline_sha256": "1f584e8749e777872ee6866bdc6ea225f025d5283e0bfa0bd333dccd23c084f5",
+  "baseline_pid": 7856,
+  "client_xy": [738, 374],
+  "visual_hypothesis": "visible armored sprite at client (738,374), distinct from the prior source-hit point; actor identity and hostility unknown"
+}

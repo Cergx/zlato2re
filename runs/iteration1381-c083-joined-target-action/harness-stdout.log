@@ -1,0 +1,23 @@
+{
+  "reset": true,
+  "baseline_hashes_match": true,
+  "excluded_work_game_files": [],
+  "work_root": "runtime/disposable/work",
+  "external_writes": false
+}
+{"index": 1, "monotonic_s": 42.011, "content_ratio": 0.958333, "distinct_colors": 2378, "delta_from_previous_step": {"changed_ratio": 1.0}}
+{"index": 2, "monotonic_s": 47.083, "content_ratio": 1.0, "distinct_colors": 2344, "delta_from_previous_step": {"changed_ratio": 0.355469}}
+{"index": 3, "monotonic_s": 60.025, "content_ratio": 1.0, "distinct_colors": 2777, "delta_from_previous_step": {"changed_ratio": 0.999674}}
+{
+  "reset": true,
+  "baseline_hashes_match": true,
+  "excluded_work_game_files": [],
+  "work_root": "runtime/disposable/work",
+  "external_writes": false
+}
+{
+  "run": "C:\\re\\zlato2re\\runs\\20261029T014251.693083Z-input-8038f63d",
+  "status": "FAILED",
+  "result": null,
+  "error": "RuntimeError: screenshot-content gate failed for gameplay: [15.611822777282187, 22.808877791649326, 3.1257659145110988]"
+}

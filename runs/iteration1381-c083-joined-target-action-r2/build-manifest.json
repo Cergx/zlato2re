@@ -1,0 +1,47 @@
+{
+  "iteration": 1381,
+  "base_script": "runs\\iteration1381-c083-joined-target-action\\observe.py",
+  "base_sha256": "2ad87affe15136f62baef9931b7c5b2501eb57f7527f0d30e3246b39809c4f77",
+  "built_script": "runs\\iteration1381-c083-joined-target-action-r2\\observe.py",
+  "built_sha256": "aa66c09c63bd666736b3ac876ffcd18fa84bab1260df2228632766a5521618ee",
+  "patches": [
+    {
+      "old": "if RUN.resolve() != (PROJECT / \"runs\" / \"iteration1381-c083-joined-target-action\").resolve():",
+      "new": "if RUN.resolve() != (PROJECT / \"runs\" / \"iteration1381-c083-joined-target-action-r2\").resolve():",
+      "count": 1
+    },
+    {
+      "old": "raise FileExistsError(\"refusing to overwrite Iteration1381 joined target-action evidence\")",
+      "new": "raise FileExistsError(\"refusing to overwrite Iteration1381 corrected joined target-action evidence\")",
+      "count": 1
+    },
+    {
+      "old": "\"stdout_log\": \"runs/iteration1381-c083-joined-target-action/harness-stdout.log\"",
+      "new": "\"stdout_log\": \"runs/iteration1381-c083-joined-target-action-r2/harness-stdout.log\"",
+      "count": 1
+    },
+    {
+      "old": "    deadline = time.monotonic() + 120.0",
+      "new": "    deadline = time.monotonic() + 45.0",
+      "count": 1
+    },
+    {
+      "old": "        if time.monotonic() >= deadline:\n            raise TimeoutError(\"no baseline-bound point selection arrived within 120 seconds\")",
+      "new": "        if time.monotonic() >= deadline:\n            raise TimeoutError(\"no baseline-bound point selection arrived within 45 seconds\")",
+      "count": 1
+    },
+    {
+      "old": "original_hover = menu._hover\nHOVERS = iter([((1,1), \"one point selected against this run's fresh baseline; target identity and hostility remain unknown\")])",
+      "new": "def fresh_gameplay_gate(hwnd, baseline_path):\n    if U.GetForegroundWindow() != hwnd:\n        raise RuntimeError(\"owned game is not foreground; refusing pointer input\")\n    current = menu._grab(hwnd).convert(\"RGB\")\n    stats = menu._stats(current)\n    if current.size != (1024, 768) or stats[\"content_ratio\"] <= 0.05:\n        raise RuntimeError(f\"not a verified 1024x768 gameplay frame: size={current.size}, stats={stats}\")\n    with Image.open(baseline_path) as opened:\n        baseline_image = opened.convert(\"RGB\")\n    if baseline_image.size != current.size:\n        raise RuntimeError(f\"baseline/client size mismatch: {baseline_image.size} != {current.size}\")\n    hud_box = (0, 610, 230, 768)\n    hud_score = sum(ImageStat.Stat(ImageChops.difference(\n        current.crop(hud_box), baseline_image.crop(hud_box))).mean) / 3\n    threshold = 18.0\n    if hud_score > threshold:\n        failed = assert_writable_target(RUN / \"failed-same-baseline-gameplay-gate.png\")\n        current.save(failed)\n        raise RuntimeError(f\"same-baseline gameplay HUD gate failed: score={hud_score}, threshold={threshold}\")\n    path = assert_writable_target(RUN / \"same-baseline-gameplay-gate.png\")\n    current.save(path)\n    OBSERVATION[\"screenshot_gates\"].append({\n        \"expected\": \"same-baseline-gameplay\",\n        \"score_rgb_mean_by_roi\": {\"bottom_hud\": hud_score},\n        \"threshold\": threshold,\n        \"path\": str(path.relative_to(PROJECT)),\n        \"reference\": str(baseline_path.relative_to(PROJECT)),\n        \"baseline_sha256\": hashlib.sha256(baseline_path.read_bytes()).hexdigest(),\n        \"foreground_verified\": True,\n    })\n    save_observation()\n    return current\n\noriginal_hover = menu._hover\nHOVERS = iter([((1,1), \"one point selected against this run's fresh baseline; target identity and hostility remain unknown\")])",
+      "count": 1
+    },
+    {
+      "old": "    screen_gate(hwnd,\"gameplay\")\n    action = original_hover(hwnd,point[0],point[1],seconds=seconds)",
+      "new": "    fresh_gameplay_gate(hwnd, baseline_path)\n    action = original_hover(hwnd,point[0],point[1],seconds=seconds)",
+      "count": 1
+    }
+  ],
+  "compile_check": "ast.parse passed",
+  "input_scope": "three screenshot-gated menu drags, one fresh-baseline SHA256/PID-bound point, a bounded same-baseline HUD/foreground gate, one pointer-only hover; no mouse button or gameplay action",
+  "r1_correction": "R1's post-selection whole-scene comparison used an old static gameplay reference and rejected ordinary scene animation; R2 compares a stable bottom-HUD ROI against the exact fresh same-process baseline and limits point wait to45 seconds."
+}
