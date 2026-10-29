@@ -1,0 +1,12 @@
+2026-10-29 07:35:42 INFO  DispatchDump.java> ### FUNCTION 140315f4 FUN_140315f4 body [[140315f4, 14031841]] size 590  
+2026-10-29 07:35:42 INFO  DispatchDump.java> ### DECOMPILED C ###  
+2026-10-29 07:35:42 INFO  DispatchDump.java> ### STRING XREFS IN BODY ###  
+2026-10-29 07:35:42 INFO  DispatchDump.java>   14031632  CALL 0x1400664c   -> 1400664c  "WVUSVñD$|$Ç"  
+2026-10-29 07:35:42 INFO  DispatchDump.java>   1403163f  JZ 0x14031833   -> 14031833  "uø}ô]üå]Â"  
+2026-10-29 07:35:42 INFO  DispatchDump.java>   14031677  JNZ 0x14031816   -> 14031816  ""  
+2026-10-29 07:35:42 INFO  DispatchDump.java>   14031680  CALL 0x1405c83c   -> 1405c83c  "Uìjÿhê^d¡"  
+2026-10-29 07:35:42 INFO  DispatchDump.java>   1403168e  CALL 0x14003718   -> 14003718  "S"  
+2026-10-29 07:35:42 INFO  DispatchDump.java>   140316a1  JL 0x140316ae   -> 140316ae  "MðVRèõÿÿMÐEÔd%"  
+2026-10-29 07:35:42 INFO  DispatchDump.java>   140316ac  JL 0x140316ba   -> 140316ba  "MÐEÔd%"  
+2026-10-29 07:35:42 INFO  DispatchDump.java>   140316b5  CALL 0x14030c50   -> 14030c50  "Uìjÿh&Wd¡"  
+2026-10-29 07:35:42 INFO  DispatchDump.java>   140317ff  JZ 0x14031816   -> 14031816  ""  

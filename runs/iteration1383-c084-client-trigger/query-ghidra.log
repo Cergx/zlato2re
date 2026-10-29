@@ -1,0 +1,104 @@
+2026-10-29 07:35:54 INFO  (LoggingInitialization) Using log config file: jar:file:/C:/Users/serfe/AppData/Local/ghidra_12.1.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-10-29 07:35:54 INFO  (LoggingInitialization) Using log file: C:\re\zlato2re\runs\iteration1383-c084-client-trigger\query-ghidra.log  
+2026-10-29 07:35:54 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-10-29 07:35:54 INFO  (Preferences) Loading user preferences: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\preferences  
+2026-10-29 07:35:54 INFO  (ClassSearcher) Searching for classes...  
+2026-10-29 07:35:55 INFO  (ClassSearcher) Class search complete (1004 ms)  
+2026-10-29 07:35:56 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-10-29 07:35:56 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-10-29 07:35:56 INFO  (SecureRandomFactory) Random Number Generator initialization complete: SHA1PRNG  
+2026-10-29 07:35:56 INFO  (DefaultTrustManagerFactory) Trust manager disabled, cacerts have not been set  
+2026-10-29 07:35:56 INFO  (AnalyzeHeadless) Headless startup complete (3036 ms)  
+2026-10-29 07:35:56 INFO  (ClassSearcher) Class searcher loaded 60 extension points (20 false positives)  
+2026-10-29 07:35:56 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PyGhidra\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SwiftDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\DecompilerDependent\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    C:\re\zlato2re\tools\ghidra
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts  
+2026-10-29 07:35:56 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-10-29 07:35:56 INFO  (HeadlessAnalyzer) Opening existing project: C:\re\zlato2re\runs\iteration1383-c084-client-trigger\disposable-cli_p-project\cli_p  
+2026-10-29 07:35:57 INFO  (HeadlessProject) Opening project: C:\re\zlato2re\runs\iteration1383-c084-client-trigger\disposable-cli_p-project\cli_p  
+2026-10-29 07:35:59 INFO  (HeadlessAnalyzer) REPORT: Processing read-only project file: /Client.dll  
+2026-10-29 07:36:00 INFO  (HeadlessAnalyzer) REPORT: Execute script: FuncAt.java '0x120C6130'   
+2026-10-29 07:36:00 INFO  (HeadlessAnalyzer) SCRIPT: C:\re\zlato2re\tools\ghidra\FuncAt.java  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java> === query for 120c6130  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java> NAME        : FUN_120c6130  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java> ENTRY       : 120c6130  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java> BODY MIN/MAX: 120c6130 .. 120c6308  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java> SIZE        : 473  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java> SIG         : undefined __thiscall FUN_120c6130(void * this, uint * param_1)  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java> CALLERS     :  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java> ENTRY REFERENCES:  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    REF 121332f0 TYPE=DATA SOURCE=DEFAULT FUNCTION=UNKNOWN INSN=NO_INSTRUCTION  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java> ENTRY_REFERENCE_COUNT=1  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java> NEARBY LISTING 120c60e0 .. 120c6180:  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c60e5 PUSH EAX  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c60e6 CALL 0x1204c848  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c60eb JMP 0x120c60fd  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c60ed MOV EAX,dword ptr [ESP + 0x10]  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c60f1 MOV ECX,dword ptr [0x1211099c]  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c60f7 PUSH EAX  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c60f8 CALL 0x1204c9dc  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c60fd POP EBX  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c60fe POP EBP  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c60ff RET 0x8  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c6104 MOV EAX,dword ptr [ESP + 0x4]  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c6108 MOV EDX,dword ptr [0x12110954]  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c610e MOV dword ptr [ECX + 0x70c],EAX  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c6114 MOV EAX,dword ptr [EDX + 0x10]  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c6117 CMP EAX,0xe  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c611a JZ 0x120c612c  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c611c CMP EAX,0xf  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c611f JZ 0x120c612c  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c6121 MOV ECX,dword ptr [0x1211099c]  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c6127 CALL 0x12050df0  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c612c RET 0x4  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c6130 PUSH EBP  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c6131 MOV EBP,ESP  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c6133 SUB ESP,0x30  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c6136 MOV dword ptr [EBP + -0x18],EDI  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c6139 MOV dword ptr [EBP + -0x1c],ESI  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c613c MOV dword ptr [EBP + -0x20],EBX  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c613f MOV EBX,ECX  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c6141 MOV EDX,dword ptr [EBP + 0x8]  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c6144 MOV EAX,dword ptr [EDX + 0x10]  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c6147 AND EAX,0x3e  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c614a PUSH EAX  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c614b CALL 0x120c1ef8  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c6150 MOV EDI,EAX  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c6152 ADD ESP,0x4  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c6155 MOV ESI,dword ptr [EBP + 0x8]  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c6158 PUSH ESI  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c6159 MOV EDX,dword ptr [EDI]  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c615b MOV ECX,EDI  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c615d CALL dword ptr [EDX + 0x4]  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c6160 MOV EDX,dword ptr [EBP + 0x8]  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c6163 MOV ESI,dword ptr [EDX]  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c6165 LEA ECX,[EBX + 0x3d8]  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c616b TEST ESI,ESI  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c616d JL 0x120c6177  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c616f CMP ESI,dword ptr [EBX + 0x3e0]  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c6175 JL 0x120c6180  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c6177 LEA EDX,[ESI + 0x5]  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c617a PUSH EDX  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c617b CALL 0x120c7958  
+2026-10-29 07:36:00 INFO  (GhidraScript) FuncAt.java>    120c6180 MOV EDX,dword ptr [EBX + 0x3d8]  
