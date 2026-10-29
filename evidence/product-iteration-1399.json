@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "cycle_id": "RE-C085",
+  "cycle_revision": 3,
+  "global_milestone": "G2",
+  "iteration": 1399,
+  "outcome": "partial",
+  "substantive_start_counted": true,
+  "c085_acceptance": {
+    "unchanged": true,
+    "requirements": [
+      "resource-backed scene overview with live camera/mover markers and click-to-camera",
+      "same-session supported movement plus current-camera Zemfira continuation",
+      "invalid/unsupported refusal and single-application fault coverage"
+    ],
+    "satisfied_this_iteration": []
+  },
+  "joined_acceptance_crosswalk": [
+    {
+      "requirement": "resource-backed scene overview with live camera/mover markers and click-to-camera",
+      "status": "PARTIAL",
+      "existing_evidence": [
+        "replay/scene_overview.py: fitted per-scene/size cache; overlays on a copy; no per-refresh re-decode/resize.",
+        "replay/input_play.py: widened context gates; shared pan_camera path unchanged.",
+        "Throwaway: cached identity (239,212), overlay differs, click lands, follow disabled. Full suite 655 OK."
+      ],
+      "classification": "PARTIAL. Cache/context repairs verified headlessly; viewer pixels unclaimed."
+    },
+    {
+      "requirement": "same-session supported movement plus current-camera Zemfira continuation",
+      "status": "PARTIAL",
+      "existing_evidence": [
+        "Prior arrival/projection stand; no new drive this iteration."
+      ],
+      "classification": "Open; needs joined drive through the cached path plus order route."
+    },
+    {
+      "requirement": "invalid/unsupported refusal and single-application fault coverage",
+      "status": "PARTIAL",
+      "existing_evidence": [
+        "Gates cover scene/inventory/dialogue/competing windows; real-edge fault open."
+      ],
+      "classification": "Open; needs fault at the shared camera-application edge."
+    }
+  ],
+  "product_and_tool_classification": {
+    "reproduced_product_regressions": [],
+    "planned_product_capability_gap": "Joined drive through cached path, order route, pixel proof remain.",
+    "historical_observer_or_query_limits": [
+      "Attended session: headless only."
+    ],
+    "new_checker_or_query_failures": [],
+    "new_requirements_or_test_floor": false
+  },
+  "iteration_scope": {
+    "method": "Fitted-cache and context-gate repair plus throwaway integration and full suite.",
+    "new_native_runtime_or_input": false,
+    "gameplay_action_or_memory_write": false,
+    "product_tests_or_docs_changed": true,
+    "reason_no_action": "Repair iteration; no new consumer drive."
+  },
+  "verification": {
+    "integration": "Backing cached, overlays on copy, click lands, follow disabled.",
+    "full_suite": "655 tests OK.",
+    "runtime_cleanup": "No game launch; no cleanup required."
+  },
+  "review_boundary": {
+    "cycle": "RE-C085",
+    "revision": 3,
+    "baseline_iteration": 1398,
+    "review_baseline": 1398,
+    "interval_N": 3,
+    "cycle_starts_after_this_iteration": 7,
+    "starts_since_review": 1,
+    "remaining_in_cycle": 3,
+    "review_due_now": false,
+    "early_review_triggered": false,
+    "scheduled_review_after": 1401
+  },
+  "iteration_report": "runs/iteration1399-c085-fitted-cache/iteration-report.md",
+  "state_integrity": {
+    "recorded_at_iteration": 1399,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135
+  },
+  "next": "Iter1400: joined drive through the cached path (overview open, two views, movement arrival, Zemfira projection, refusal/fault at the shared edge)."
+}

@@ -34,13 +34,15 @@ def clamp_camera(scene_size, viewport_extent, x, y):
 _BACKING_CACHE = {}
 
 
-def overview_backing(scene):
-    """Return the cached decoded/fitted backing image for one scene object."""
-    key = id(scene)
+def overview_backing(scene, overview_size=(240, 212)):
+    """Return the cached decoded+fitted backing image for one scene/size."""
+    key = (id(scene), tuple(int(v) for v in overview_size))
     cached = _BACKING_CACHE.get(key)
     if cached is None:
         import io as _io
-        cached = Image.open(_io.BytesIO(scene.lightmap_bytes)).convert('RGB')
+        full = Image.open(_io.BytesIO(scene.lightmap_bytes)).convert('RGB')
+        _, fitted = overview_geometry(full.size, overview_size)
+        cached = full.resize(fitted, Image.NEAREST)
         _BACKING_CACHE[key] = cached
     return cached
 
@@ -55,10 +57,16 @@ def overview_click_to_camera(scene_size, viewport_extent, overview_size, px, py)
     return clamp_camera(scene_size, viewport_extent, cx, cy)
 
 
-def render_overview(scene_image, camera, viewport_extent, mover_xy, overview_size=(240, 212)):
-    """Render the overview with camera rectangle and mover marker."""
-    scale, fitted = overview_geometry(scene_image.size, overview_size)
-    small = scene_image.resize(fitted, Image.NEAREST)
+def render_overview(scene_image, camera, viewport_extent, mover_xy, overview_size=(240, 212), scene_width=None):
+    """Draw live overlays on the ALREADY-FITTED cached backing.
+
+    scene_image must come from overview_backing for the same overview_size;
+    only the camera rectangle and mover marker are drawn, on a copy, so the
+    cache is never mutated and no re-decode/resize happens per refresh.
+    scene_width is the full scene width the backing was fitted from.
+    """
+    small = scene_image.copy()
+    scale = (small.width / scene_width) if scene_width else overview_geometry(scene_image.size, overview_size)[0]
     draw = ImageDraw.Draw(small)
     x, y = camera
     vw, vh = viewport_extent

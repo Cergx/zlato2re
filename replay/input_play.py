@@ -2684,7 +2684,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         base = overview_backing(scene)
         image = render_overview(
             base, movement.camera, movement.scenario['viewport_extent'],
-            movement.controlled.world_position)
+            movement.controlled.world_position, scene_width=scene.width)
         photo = ImageTk.PhotoImage(image, master=window)
         state['scene_overview_label'].configure(image=photo)
         state['scene_overview_label'].image = photo
@@ -3822,10 +3822,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     def _overview_click_context_allowed():
         if presentation is not None and not presentation.closed:
             return False
+        if state.get('scene_changed') or state.get('inventory_visible'):
+            return False
+        if state.get('dialogue_page') is not None or state.get('dialogue_index') is not None:
+            return False
         competing = any(state[name] is not None for name in (
             'quest_window', 'global_map_window', 'trade_window', 'save_window',
-            'save_scene_window', 'spell_window', 'saved_owner_items_window',
-            'trade_window'))
+            'save_scene_window', 'spell_window', 'saved_owner_items_window'))
         if competing:
             return False
         return True
