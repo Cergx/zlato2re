@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C091",
+  "final_revision": 1,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "outcome": "All five original groups met: explicit atomic configured-startup RL_5 Restart, both fitted-scale changed-to-fresh joins, authored new play/removal/reunion/walking and stale callback no-op, existing Load/continuation with preserved checkpoint, prepublication mover fault and real configured-save refusal with exact same-action recovery, finite identity and visible/invoked clean Quit.",
+  "baseline_iteration": 1413,
+  "review_baseline": 1413,
+  "review_budget": 3,
+  "interval_counts": [
+    1
+  ],
+  "final_interval_iterations": [
+    1414
+  ],
+  "final_interval_consumed": 1,
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_cycle_starts": 9,
+  "iteration_range": [
+    1414,
+    1414
+  ],
+  "iterations": [
+    1414
+  ],
+  "completed_iteration_ids": [
+    1414
+  ],
+  "partial_iteration_ids": [],
+  "unfinished_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1414,
+      "iteration_id": "Iteration1414",
+      "cycle_id": "RE-C091",
+      "started_utc": "2026-10-29T18:46:14.469695+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1414,
+      "iteration_id": "Iteration1414",
+      "cycle_id": "RE-C091",
+      "outcome": "completed",
+      "body_sha256": "7595df2ab6e5d9be9b042b4d71f249ae9e6be0138d930c115ffbd3dd0b49f48b"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C091/task-plan-r1.md",
+      "sha256": "a173d7811521f72de0af1b1b4bbc088c655a367bec269de41c5d90fa77a91d60"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C091/iteration-reports.md",
+      "sha256": "f8023792d302dc8717fd2cab0693bfc8f352d1cf057c74e818ea1818a8f0fe99"
+    }
+  ],
+  "review_path": "reviews/review-RE-C091-r1.md",
+  "snapshot_reconciliation": "Verbatim final plan/report preambles preserve zero-start planning snapshots. Actual canonical markers give1414 COMPLETED,cycle1/10,interval1/3. Attempts1-9 are not additional starts.",
+  "qualification": "Calculated CAPTURED/ADMITTED/PORT_ONLY only. Active/unsettled refusals are captured direct callbacks, not pointer/key delivery. Quit is visible Button.invoke(),not Win32 input. Scale1 preserves14 baseline module hashes/adds17 lazy names;scale2 preserves31/no additions. Finite FILE identity,not exhaustive/native-world/bytecode audit. Audio uninitialized.",
+  "optimization": "UNMEASURED;55.86s final elapsed lacks matched baseline.",
+  "successor_cycle": "RE-C092",
+  "successor_type": "Selectable two-slot calculated RL_5 checkpoint branching",
+  "successor_is_distinct": "New visible destination selection and isolation of two independent calculated progress files in the existing viewer; not C090/C091 recertification, native saves, world restoration or any parked campaign."
+}

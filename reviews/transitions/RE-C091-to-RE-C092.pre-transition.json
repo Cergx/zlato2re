@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "status": "pending",
+  "transition_id": "RE-C091-to-RE-C092",
+  "closed_cycle": "RE-C091",
+  "next_cycle": "RE-C092",
+  "original_plan_sha256": "a173d7811521f72de0af1b1b4bbc088c655a367bec269de41c5d90fa77a91d60",
+  "original_reports_sha256": "f8023792d302dc8717fd2cab0693bfc8f352d1cf057c74e818ea1818a8f0fe99",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C091/task-plan-r1.md",
+      "sha256": "a173d7811521f72de0af1b1b4bbc088c655a367bec269de41c5d90fa77a91d60"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C091/iteration-reports.md",
+      "sha256": "f8023792d302dc8717fd2cab0693bfc8f352d1cf057c74e818ea1818a8f0fe99"
+    }
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1414,
+      "iteration_id": "Iteration1414",
+      "cycle_id": "RE-C091",
+      "started_utc": "2026-10-29T18:46:14.469695+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1414,
+      "iteration_id": "Iteration1414",
+      "cycle_id": "RE-C091",
+      "outcome": "completed",
+      "body_sha256": "7595df2ab6e5d9be9b042b4d71f249ae9e6be0138d930c115ffbd3dd0b49f48b"
+    }
+  ],
+  "unchanged_owner_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "f9e963b610ce41513b416a2ce6659c8305ea0f820df2e697dc70034d4dbe649f",
+    "reviews/workflow-status.json": "44a61c1f92f688774272296bea834aa0d1d3103c621faa5b9d9f137681caad1c",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "e27fd40244328ad26ee31aeb09e60c7a1ac755572c07581bc0d5e89074e5b557",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "replay/input_play.py": "b49ea5ced85432948faf031ca362205c48c5d46fda4572b3c6306b04311cd672",
+    "replay/README.md": "3f2c3614687d372d0f8cd8672d790e7f18f0f6607036a3b957cfe01fc0078aee",
+    "tests/test_kotar_restart.py": "a1fbbe63728046e4eed4cd369e1e81501336dd2c281a38dc166fc11765d8cb83",
+    "evidence/product-iteration-1414.json": "1c6523bab0e704d0a51f5474e73da2c21c02a1457cb6a0dd6174bb3b23ab39bd",
+    "evidence/client-dialogue-cs-20261004.json": "7b79eb28e5820a37bfdfc3593d294a610b8aa4bc653eaca506aad9e45bba1f3d"
+  },
+  "note": "Verbatim final r1 plan and REPORTS byte-verified before replacement/reset; stale zero-start preambles preserved. Actual1414 COMPLETED,cycle1/10,interval1/3,nine ceiling starts unused. No additional RE start, STATE/status edit or role claim by reviewer."
+}

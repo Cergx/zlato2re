@@ -1,16 +1,11 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C091",
+  "active_cycle": "RE-C092",
   "last_transition": {
-    "id": "RE-C090-to-RE-C091",
-    "receipt": "reviews/transitions/RE-C090-to-RE-C091.json"
+    "id": "RE-C091-to-RE-C092",
+    "receipt": "reviews/transitions/RE-C091-to-RE-C092.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C091",
-    "reason": "All five original C091 acceptance groups passed in the actual ordinary fitted Tk viewer at scales 1 and 2 in Iteration1414; review the achieved outcome before any new substantive start.",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

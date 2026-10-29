@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "closed_cycle": "RE-C091",
+  "cycle_status": "completed",
+  "acceptance_met": true,
+  "project_complete": false,
+  "iteration_range": [
+    1414,
+    1414
+  ],
+  "counted_iterations": 1,
+  "final_revision": 1,
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "review_path": "reviews/review-RE-C091-r1.md",
+  "plan_path": "reviews/archive/RE-C091/task-plan-r1.md",
+  "reports_path": "reviews/archive/RE-C091/iteration-reports.md",
+  "closure_path": "reviews/archive/RE-C091/closure.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1414.json",
+    "runs/iteration1414-c091-atomic-rl5-restart/attempt9/acceptance.json",
+    "runs/iteration1414-c091-atomic-rl5-restart/attempt9/viewer-scale1/manifest.json",
+    "runs/iteration1414-c091-atomic-rl5-restart/attempt9/viewer-scale2/manifest.json"
+  ],
+  "required_report_content": [
+    "C091 closes COMPLETED finalr1/G2,1414=one canonical COMPLETED start/report,cycle1/10,interval1/3,baseline/review1413,N3,nine ceiling starts unused;all five ORIGINAL groups met. G5/G6/project incomplete;earlier parked verdicts unchanged.",
+    "New explicit calculated RL_5 Restart in SAME ordinary fitted viewer at BOTH scales replaces earned progress with actual configured startup movement/camera/follow,admission/roster,fresh overrides/order/flags/decisions/presentation. Not a temporary initial checkpoint or native New Game/world reset. Changed saved state world[692,627],camera[176,312],absent party,code0/flag1 becomes fresh[882,733],[176,294],one companion,unset orders;checkpoint bytes preserved.",
+    "Fresh source-backed marker page[886,892,6645,4391],authored order/close,party removal/reunion exactly once and further ordinary walking work. Concrete old568/dismiss callbacks are no-ops. Existing Load restores prior raw saved progression and walking continues;not C090 full-matrix recertification.",
+    "BOTH scales:one precisely located prepublication _new_rl5_movement fault preserves immediate supported state/frame/photo/widget/checkpoint;EXACT factory restored,SAME visible Restart retries. Separate real missing configured save in byte-identical26-file guarded copy refuses;EXACT bytes/SAME path/SAME visible action retry;authoritative inputs unchanged.",
+    "Active/unsettled eligibility AND refusal are captured direct callbacks,NOT pointer/key input. Each scale31 Win32 POINTER events,197 target gates,41 screenshot hashes,three independently inspected joins/raw1255-byte document and21 source pins. Visible Quit is Button.invoke(),NOT Win32 input;root/mainloop wrapper/timer cleanup,143/175 stopped movement ticks,audio uninitialized. No keyboard/audio-playing lifecycle claim.",
+    "Scale1 preserves14 baseline module FILE hashes and records17 added lazy names;scale2 preserves31/no additions. Seven archive,nine resource,host/save/26-file copy/source identities agree. Finite FILE bracket,not identical module populations/exhaustive dependency/loaded-bytecode/native-world audit. Attempts1-8 are retained nonacceptance observer history,not extra starts. Parent focused6/README update only;no full-suite/reviewer product rerun. Optimization UNMEASURED;55.86s lacks matched baseline.",
+    "Successor C092r1/G5/N3,baseline/review1414,zero starts,next1415/by1417:NEW visible two-slot calculated RL_5 checkpoint selection/branch isolation in EXISTING viewer. Configured path slot1/guarded sibling slot2,existing Save/Load only selected file,selection does not load/write/reset,Restart preserves both. Planned NOT delivered;no new codec/profile/native saves or parked campaign. Short useful user action:currently none;live input clearance1414 is not perpetual."
+  ],
+  "new_gameplay": "New calculated in-session Restart/play/reunion/walk/load loop;not a recovered native subsystem.",
+  "classification": "Actual ordinary Tk calculated CAPTURED/ADMITTED/PORT_ONLY. No native game/DXWnd,world reset/save/admission/AI/input parity.",
+  "optimization": "UNMEASURED",
+  "successor_plan": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "successor_context_only": "C092r1/G5/N3 baseline/review1414,zero starts,next1415/reviewby1417;selectable two-slot calculated RL_5 branch persistence,planned not delivered.",
+  "user_check": "Сейчас помощь пользователя не требуется. Не требовать игру/PID; разрешение ввода1414 не бессрочно.",
+  "parent_dispatch_requirement": "After authentic strategist bridge and successor activation,ONE existing re-results-reporter @task with fresh parent-clock valid UTC recorded_utc;verify unique complete Russian block/authentic bridge,then reported --cycle RE-C091 BEFORE1415. No timestamp invented here.",
+  "reporter_ownership": "RESULTS_RU and own artifacts only;explicit AGENTS/workflow reads;no STATE/plans/code/evidence/tests/builds/game/agents. Required completeness overrides normal word guideline.",
+  "archive_hashes": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C091/task-plan-r1.md",
+      "sha256": "a173d7811521f72de0af1b1b4bbc088c655a367bec269de41c5d90fa77a91d60"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C091/iteration-reports.md",
+      "sha256": "f8023792d302dc8717fd2cab0693bfc8f352d1cf057c74e818ea1818a8f0fe99"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C091/closure.json",
+      "sha256": "30d457ecc938949dc713cf361ca9df0b48b49197ca927b5274507548db1e5677"
+    }
+  ]
+}

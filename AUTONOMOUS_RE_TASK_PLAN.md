@@ -1,137 +1,125 @@
-<!-- re-plan {"cycle_id":"RE-C091","revision":1,"status":"active","type":"Explicit atomic fresh RL_5 scenario restart","global_milestone":"G2","baseline_iteration":1413,"review_baseline":1413,"N":3,"latest_review":"reviews/review-RE-C090-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C092","revision":1,"status":"active","type":"Selectable two-slot calculated RL_5 checkpoint branching","global_milestone":"G5","baseline_iteration":1414,"review_baseline":1414,"N":3,"latest_review":"reviews/review-RE-C091-r1.md"} -->
 
-# RE-C091 — Restart the supported RL_5 scenario without leaving the viewer
+# RE-C092 — Keep and select two calculated RL_5 progress branches
 
 ## Coherent outcome and accounting
 
-Add a NEW explicit labelled PORT_ONLY fresh-scenario Restart action to the
-EXISTING ordinary RL_5 Tk viewer. At a settled synchronized closed boundary,
-privately prepare the current configured startup movement, admission/roster and
-fresh dialogue/order state before replacing the progressed live session in the
-SAME window/process. Refusal keeps prior supported state, presentation and saved
-checkpoint bytes. After restart the player can issue authored Zemfira choices
-and walk anew, then explicitly Load the previous saved progression.
+Add an explicit TWO-slot calculated checkpoint selector to the EXISTING ordinary
+RL_5 Tk viewer. The player can keep two independently earned progress boundaries,
+select either without leaving the window, and use existing Save/Load to write or
+restore ONLY the selected file. Selection alone does not load, restart or write.
+Restart preserves both files. Label slots/status PORT_ONLY, not native save slots.
 
-C091r1/G2/N3, baseline/review1413, zero starts/reports; first1414, review by1416.
-Hard ceiling10 unique starts including failures/interruption/research. N is a
-checkpoint maximum, not a quota or one start per arm. Producer/caller reuse,
-supported implementation and actual intended-consumer acceptance are ONE outcome.
-C090 closes COMPLETED finalr1/G5 after1413=1/10, interval1/4; all original groups
-met. Nine starts unused. C089/C088/C087/C086/C081/C055/C054 stay COMPLETED;
-C082–C085 and every parked verdict unchanged. G5/G6 and project incomplete.
+C092r1/G5/N3, baseline/review1414, zero starts/reports; first1415, review by1417.
+Hard ceiling10 unique substantive starts including failed/interrupted/research.
+N is a checkpoint maximum, not a quota. Required path/caller producers, supported
+implementation and intended-consumer acceptance are ONE dependent outcome.
+C091 CLOSED COMPLETED finalr1/G2,1414=1/10,interval1/3,nine ceiling starts unused;
+all five ORIGINAL groups met. Canonical accounting archived verbatim. Other cycle
+verdicts unchanged; G5/G6 and whole project remain incomplete.
 
-## Distinctness, necessary producers and reuse
+## Why this outcome and necessary reuse
 
-The RL_5 viewer now supports Save, startup resume and same-window Load, not a
-fresh in-session restart. A checkpoint is earned session state, NOT the producer
-of initial state. No temporary startup checkpoint, hardcoded captured endpoint,
-private cache reset or live-object field reset may stand in for fresh preparation.
-Reuse existing configured startup producers and the C090 closure publication/
-invalidation pattern only where semantics agree.
+Current Save/Load close over ONE checkpoint_path chosen at launch
+(input_play.py:play). The separate native save-slot browser is READ_ONLY.
+Keeping another calculated branch currently needs another CLI destination or
+manual file handling. New value: choose and preserve both branches in-session.
+This is not another Load/Restart certification, native-save writing, native
+world restoration, a general filesystem browser or any parked campaign.
 
-This is not C058 Kotar owner/Journal restart acceptance, C042 cross-process
-checkpoint acceptance, C076 terminal loading, C090 recertification, native New
-Game/world reset, travel, actor AI, a second app/terminal or schema expansion.
-Do not rename any parked natural-admission/equipment/combat/overview campaign.
-The bounded payoff is a usable start→progress→save→reset→load player loop, not a
-claim of a newly recovered native subsystem.
-
-1. Read input_play.py startup GroundMovement/entity presentation, fresh RL_5
-   target/roster initialization, on-entry configured save/admission producer,
-   movement/render/input/timer readers, and C090 ready/candidate/publication.
-   Identify startup None/empty distinctions for overrides, policy/flags, decisions,
-   save rows, retained reply, page, delivery and presentation before designing
-   reset semantics. Inspect the exact Zemfira initial-page producer and its
-   configured save rows together, not only mutable live membership.
-2. Reopen configured required inputs via automation.host_paths/host_data and
-   existing resource identity producer. Require consistency with the loaded
-   scene/resources and current configured native_snapshot_id. Derive the fresh
-   admitted roster from packaged level and fresh save rows; no guessed seed or
-   synthetic party member. Preserve the user's selected scenario/snapshot/profile.
-3. Privately prepare a fresh GroundMovement and entity/dialogue presentation,
-   current-camera target, initial admission, fresh named policy/flags/overrides
-   and clean derived state. Validate before publication. Share genuine fresh
-   preparation with startup where it removes duplicate domain semantics; do not
-   import a terminal, create a parallel codec, alias/shim or generic reset framework.
-4. Publish coherently to every live reader. Invalidate old callback/page contexts,
-   routes/driver references, command notices and derived controls with existing
-   mechanisms. Keep root, scene, configured checkpoint path/resources and unrelated
-   unrepresented inspection/world fields intact. A restart does NOT write/load/
-   delete the checkpoint. Do not use current progressed values as initial inputs.
+1. Inspect current checkpoint_path/default/CLI/resume routing, _project_output_dir,
+   host path guards, Save writer and Load candidate/publication, action readiness,
+   scene invalidation and visible status/controls. Reuse the existing strict
+   schema-2 writer/reader and C090/C091 preparation/epoch/settlement contracts.
+2. Keep the configured/default checkpoint_path as slot1, byte-for-byte path
+   semantics intact. Derive ONE deterministic distinct sibling for slot2 through
+   existing project-output guards; do not hardcode machine roots. Both are inside
+   resolved project_root, outside configured protected roots. Existing files
+   are not changed on selection/startup; only explicit Save writes its target.
+3. Add a small visible selector and current slot/destination status using existing
+   Tk control patterns. Route Save and Load to the selected guarded path at action
+   time. Existing --checkpoint-path remains the first destination; startup resume
+   stays explicit and does not imply selecting, rewriting or importing a native
+   save. Do not add profile/schema fields, sidecar registry, aliases, parallel
+   codec/app, generic storage framework or new native save-browser semantics.
+4. Apply existing current-scene/alive/settled/closed/synchronized eligibility to
+   selection as well as action boundaries where appropriate. A refused selection
+   retains the current target and supported session. C091 Restart is independent
+   of slot contents and must not reset/delete/write either slot. Keep source
+   admission and actor/world limits; no private caches or fixture state injection.
 
 ## Original observable acceptance
 
-1. Ordinary accessible Restart control/status explicitly says calculated RL_5
-   scenario, PORT_ONLY, not native New Game/world reset. Gate on current RL_5,
-   alive/not-done root, settled movement/turn, closed pages and synchronized
-   inactive delivery/presentation. Stale/changed scene, active page, unsettled
-   mover and failed required input/candidate preparation refuse BEFORE replacing
-   live state. Quit remains accessible. No fallback to partially reset state.
-2. Actual ordinary fitted Tk scales1/2 in the SAME window: take source-backed
-   order/close and party removal/reunion as needed to create changed noninitial
-   spatial/roster/override/order/flag state; pan/follow and walk, explicitly Save
-   a supported progressed checkpoint, then click NEW Restart. Independently join
-   the new live mover, position/heading/camera/follow, admission/roster,
-   overrides/policy/flags/decisions and target to the actual configured startup
-   candidate. Prove changed earned values are replaced, not unchanged baseline
-   self-equality. Process-local counters restart honestly; no native timing claim.
-3. Current-camera marker opens the fresh source-backed page; authored order/close,
-   removal/reunion exactly once and further ordinary walking work after restart.
-   The old repeat/removal/order state must not leak into the fresh page. Retain
-   one concrete pre-restart callback and demonstrate it cannot mutate the new
-   session. Then use EXISTING visible Load once to restore the saved progressed
-   boundary and continue walking; no repetition of C090's entire accepted matrix.
-   Saved checkpoint bytes stay unchanged throughout restart and later Load.
-4. BOTH scales: one precisely located fallible PREPUBLICATION fresh mover/
-   admission preparation failure retains immediate full supported snapshot and
-   prior frame/photo/widget image plus good checkpoint. Restore EXACT callable
-   and retry SAME visible Restart in-process. Separately exercise a real required
-   input refusal using existing guarded project-copy configuration/identity
-   conventions; restore exact bytes to SAME path and retry the ordinary action.
-   Do not mutate authoritative sources, replace whole resolvers or reset private
-   caches. Active/unsettled eligibility AND action-boundary refusal are observed;
-   distinguish captured direct-handler checks from real pointer/key delivery.
-5. Retain one joined final actual-consumer route, raw startup/live and saved/
-   loaded joins, commands/config, immutable attempt/scale output paths and settled
-   full-root screenshots showing readable status/current marker/controls. Gate
-   actual input against current HWND/PID/TID/title and visible widget geometry;
-   stop on unowned input. Finish via visible Quit, observe root/mainloop and
-   movement/clock/audio-worker cleanup. Pin finite execution pre/post entrypoint,
-   observer/config and actual consumed sources/checkpoint; explicitly record late
-   imports instead of treating a dynamic module-set change as file mutation.
-   Update existing README contract; keep observing regressions for atomic
-   replacement/refusal/stale-context risks, not wiring or source wording.
+1. Ordinary accessible controls/status distinguish selected calculated slot1/2
+   and its project-local destination, explicitly PORT_ONLY. Startup slot1 equals
+   the configured/default path; slot2 is distinct and guarded. Selection is
+   read-only with respect to session and both files. No silent default fallback,
+   automatic Load/Save/Restart, native save writes or output to protected roots.
+   Wrong/changed scene, done/dead root and active/unsettled boundaries cannot
+   change the selected target through stale/direct callbacks. Quit stays visible.
+2. Actual ordinary fitted Tk scales1 AND2, SAME window/process per route:
+   create and Save A in slot1 and a genuinely DIFFERENT B in slot2 through
+   authored orders/close, roster removal/reunion and ordinary camera/walking.
+   Use supported differences in spatial/camera and party/order/override state,
+   not only timestamps/file names. Select slot1 and Load A, then slot2 and Load B;
+   independently join EACH raw saved document to live represented values and
+   continue ordinary current-camera walking/dialogue. The unselected file stays
+   byte-identical during every Save/Load of the other; selection alone leaves
+   immediate supported state/presentation/files unchanged.
+3. Exercise existing Restart once with both good slots present: both bytes and
+   selected destination remain unchanged, fresh configured session can play/walk,
+   and either selected saved branch still loads. Do not repeat C091's full
+   failure matrix or C090's order-variant matrix. Existing profile/resource
+   refusal and stale-session publication rules remain in force.
+4. BOTH scales: one precise actual selected-slot writer os.replace failure after
+   temporary creation preserves its old good bytes, the OTHER good slot and
+   immediate supported session; exact callable restored and SAME visible Save/
+   same selection retries in-process. Separately corrupt ONLY the selected
+   project-local checkpoint and use ordinary Load: named refusal retains
+   state/frame/photo/widget image, selection and unselected bytes. Restore EXACT
+   bytes to SAME path, retry SAME visible Load and join its saved/live state.
+   Active/unsettled disabled eligibility AND captured action-boundary refusal
+   are observed and honestly distinguished from delivered pointer/key events.
+5. Retain ONE joined final intended-consumer route per scale: commands/config,
+   selected paths, raw A/B documents with hashes, immediate per-action selected/
+   unselected file identities, live joins, failure/recovery and continuation.
+   Settled full-root screenshots show readable slot/status/controls. Reuse final
+   C091 input HWND/PID/TID/title/geometry gates, arrived-route predicate and
+   teardown; stop on unowned input. Visible Quit may use Button.invoke() if
+   labelled honestly; observe root/mainloop/timer/audio-worker cleanup. Pin
+   finite pre/post product/observer/config/consumed inputs and BOTH output files;
+   record lazy imports separately from file mutation. Update existing README;
+   permanent tests only for uncertain consumer-visible isolation/selection/
+   refusal behavior, not labels, forwarding, incidental defaults or source text.
 
-Fixtures/unit passes are intermediate. Focused checks and actual both-scale
-consumer smoke prove the changed surface; no new checker floor or unchanged
-full-suite matrix as another substantive iteration. Reuse attempt20's arrived-
-route settlement, fitted coordinate transforms and cleanup semantics. Label a
-visible Button.invoke Quit honestly; do not claim unobserved Win32 input.
+Tests/fixtures are intermediate, not acceptance. Focused checks plus actual
+both-scale smoke cover the new branch-selection behavior; no unchanged full-suite
+matrix, new checker floor or one-iteration-per-arm sequence. Do not demand a
+whole save subsystem or new native research for this bounded calculated action.
 
-## Checkpoints, boundaries and transition
+## Checkpoints, boundaries and handoff
 
-Default may fix local harness/query failures, follow required producers and change
-methods within this outcome without review. Mandatory review at N3/by1416; early
-only on achieved ORIGINAL outcome, materially invalidated route/scope, necessary
-protected-file change or repeated equivalent failures without useful in-plan
-alternative. At10 starts close honestly/reselect; never rename unresolved restart
-to escape accounting. No forced three-start sequence or routine per-arm review.
+Default may repair local queries/harnesses, follow necessary producers and change
+methods within this outcome. Mandatory review at N3/by1417; early only on achieved
+ORIGINAL outcome, materially invalidated route/scope, necessary protected-file
+change or repeated equivalent failures without useful in-plan alternative.
+At10 starts close honestly/reselect; never rename an unresolved slot-isolation
+edge to escape accounting or weaken consumer acceptance.
 
-Paths via automation.host_paths. Intentional outputs within guarded project_root,
-outside authoritative/legacy inputs; runtime changes only disposable/work.
-No game/debugger/new native research is required for this supported calculated
-capability. Actual input needs current authorization and foreground gates;
-1413 clearance is not perpetual. STOP/pause/single-primary/role/driver rules
-unchanged; only operator clears STOP. LOOP needs no edit; no user-only prerequisite.
-Optimization UNMEASURED. CAPTURED/ADMITTED/PORT_ONLY, not world/admission/AI parity.
+Paths via automation.host_paths. Intentional outputs under guarded project_root;
+game/runtime mutations only disposable/work. No native game/debugger required.
+Live input authorization1414 is not perpetual: re-read mode/STOP/pause/owner and
+foreground/input gates. LOOP/roles/drivers/protected roots unchanged; only
+operator clears STOP. No user-only prerequisite. Optimization UNMEASURED.
+CAPTURED/ADMITTED/PORT_ONLY; no native world/save/admission/AI or G5/G6 closure.
 
-Latest review: reviews/review-RE-C090-r1.md, close_completed.
-Verbatim C090 plan/reports/closure/reporter inputs: reviews/archive/RE-C090/.
-Recovery: reviews/transitions/RE-C090-to-RE-C091.pre-transition.json.
-Ready genuine-cycle receipt LAST: reviews/transitions/RE-C090-to-RE-C091.json.
+Latest review: reviews/review-RE-C091-r1.md, close_completed.
+Verbatim C091 final plan/reports/closure/reporter inputs: reviews/archive/RE-C091/.
+Recovery: reviews/transitions/RE-C091-to-RE-C092.pre-transition.json.
+Ready genuine-cycle receipt LAST: reviews/transitions/RE-C091-to-RE-C092.json.
 Parent verifies authentic strategist bridge and verify-transition, preserves
-factual1413/canonical COMPLETED report/all lessons/high-water136/count135,
-records C090 CLOSED COMPLETED1/10, aligns sole NEXT to planned C091 and activates.
-ONE verified existing @task closed-C090 reporter with fresh parent-clock
-recorded_utc/ack BEFORE1414. Re-read live STATE/plan/status/STOP/pause/mode/owner/
-input gates and continue only existing authorized native driver; no second primary.
+factual1414/canonical COMPLETED report/all lessons/high-water136/count135,
+records C091 CLOSED COMPLETED1/10, aligns sole NEXT to planned C092 and activates.
+ONE verified existing @task closed-C091 reporter with fresh parent-clock
+recorded_utc and reporting acknowledgement BEFORE1415. Re-read live common
+gates and continue only existing authorized native driver; no second primary.

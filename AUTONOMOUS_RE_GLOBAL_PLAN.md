@@ -898,7 +898,7 @@ reviews/archive/RE-C090/. Recovery:
 reviews/transitions/RE-C090-to-RE-C091.pre-transition.json.
 Ready genuine-cycle receipt LAST:reviews/transitions/RE-C090-to-RE-C091.json.
 
-**Selected C091r1/G2/N3**,baseline/review1413,zero starts,next1414/by1416:
+**Historical C091r1/G2/N3 selection**,baseline/review1413,zero starts,next1414/by1416:
 NEW explicit atomic fresh RL_5 scenario Restart in EXISTING ordinary viewer.
 Prepare current configured startup movement/admission/roster/fresh dialogue/
 order state privately,then replace progressed state coherently without touching
@@ -920,6 +920,57 @@ UNMEASURED. No user-only blocker/new approval gate. UA IDs,LOOP,roles/drivers,
 STOP/mode/single-primary/input/protected roots unchanged.1413 input clearance
 is not perpetual;only operator clears STOP. Continue existing authorized driver
 after reporting and common live gates.
+
+**RE-C091 CLOSED COMPLETED finalr1/G2**,acceptance_met:true,1414=1/10.
+One canonical COMPLETED report/start; none unfinished/partial/failed/interrupted/
+research-only. Baseline/review1413,N3,interval1/3,nine ceiling starts unused.
+All five ORIGINAL groups met in final attempt9: ordinary fitted scales1/2,
+SAME-window configured-startup Restart replaces progressed spatial/roster/order/
+override/flag state, then fresh authored choices/removal/reunion/walking and
+existing Load restore/continue the prior saved branch. Checkpoint bytes unchanged.
+One precise prepublication _new_rl5_movement fault and separate real missing
+configured-save refusal retain state/render/widgets/file; EXACT callable/bytes,
+SAME-path and SAME visible Restart retries pass. Old568/dismiss callbacks no-op.
+Active/unsettled eligibility/refusal is captured direct callback,not input.
+
+Reviewer reconstructed three raw startup/load joins,hashed41 PNGs and one1255-byte
+document PER scale,checked21 explicit execution/current sources. Each route31
+Win32 POINTER actions/197 matching foreground gates;no keyboard delivery claim.
+Visible Quit is Button.invoke(),not Win32 input;root destroyed,timers cleared,
+mainloop wrapper returned,ticks143/175 stop,audio uninitialized. Scale1 preserves
+14 baseline module FILE hashes plus17 lazy names;scale2 preserves31/no additions.
+Seven archives,nine resource identities,host/save/26-file copy/source maps agree.
+Finite FILE identity,not exhaustive dependency/loaded-bytecode/native-world proof.
+Attempts1–8 remain nonacceptance observer history,not additional starts. Parent
+focused6/README update recorded;no full-suite/reviewer product-rerun claim.
+Calculated CAPTURED/ADMITTED/PORT_ONLY only,no native New Game/world/save/AI parity.
+Optimization UNMEASURED;55.86s is not matched baseline/speedup. Earlier verdicts
+unchanged,including parked C058/C080 and C082–C085;G5/G6/project incomplete.
+Review:reviews/review-RE-C091-r1.md;verbatim final inputs/closure/reporter inputs:
+reviews/archive/RE-C091/. Recovery:
+reviews/transitions/RE-C091-to-RE-C092.pre-transition.json.
+Ready genuine-cycle receipt LAST:reviews/transitions/RE-C091-to-RE-C092.json.
+
+**Selected C092r1/G5/N3**,baseline/review1414,zero starts,next1415/by1417:
+NEW explicit two-slot calculated RL_5 checkpoint branching in EXISTING viewer.
+Keep configured/default checkpoint_path as slot1,guarded deterministic sibling
+as slot2. Visible selection alone never loads/writes/resets;existing Save/Load
+act on selected target only,unselected bytes preserved. Save two DIFFERENT
+earned branches,independently join each selected Load/continuation,Restart
+preserves both,selected writer-fault and corrupt-Load exact same-action recovery.
+No new schema/codec/app/general filesystem browser/registry/native-save writer,
+no C090/C091 recertification or renamed parked campaign. Bounded payoff: retain/
+choose independent progress without CLI restart/manual rename. Existing strict
+writer/candidate/publication/path guards are required reuse,not new research.
+One joined both-scale route,not repeated full accepted matrices or checker floors.
+
+Default verifies authentic bridge/verify-transition,preserves factual1414/all
+lessons/high-water136/count135/canonical report,aligns ONE NEXT,activates.
+Then ONE verified existing @task closed-C091 reporter/ack with fresh parent-clock
+recorded_utc BEFORE1415. No user-only blocker/new approval gate;UA IDs retained.
+LOOP/roles/drivers/STOP/pause/mode/single-primary/input/protected roots unchanged.
+1414 input clearance is not perpetual;only operator clears STOP. Continue existing
+authorized native driver after reporting and common live gates.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched

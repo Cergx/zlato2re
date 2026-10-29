@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C091-to-RE-C092",
+  "decision": "close_completed",
+  "closed_cycle": "RE-C091",
+  "next_cycle": "RE-C092",
+  "review_path": "reviews/review-RE-C091-r1.md",
+  "review_sha256": "554d648ecf05cc139d924ab2de5dd2e0066f9f37ef9fabadfd2a03d893a06697",
+  "next_plan_sha256": "d0134a8128f4a32205e9d7758afb3830e7cd0e1fdf53e10bf3198013c64768cf",
+  "global_plan_sha256": "53798927ec364103181297b1198f6e705a83fe622b5f4e63a26a07bab73c25a2",
+  "user_actions_sha256": "21cedc31ede72dc8fc7277d2ab1d21a37d4cfe6809ac8860df568aec6eca71a7",
+  "reports_sha256": "614bfbd647fc5918a8b56b53d982215ebf5432d6f712484df903ce0d03d460aa",
+  "closure_path": "reviews/archive/RE-C091/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C091/task-plan-r1.md",
+      "sha256": "a173d7811521f72de0af1b1b4bbc088c655a367bec269de41c5d90fa77a91d60"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C091/iteration-reports.md",
+      "sha256": "f8023792d302dc8717fd2cab0693bfc8f352d1cf057c74e818ea1818a8f0fe99"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C091/closure.json",
+      "sha256": "30d457ecc938949dc713cf361ca9df0b48b49197ca927b5274507548db1e5677"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C091/reporter-inputs.json",
+  "reporter_inputs_sha256": "a33c60731175013481cab315439a37f13f43efb792ce9dbe0d6a860c460a404b",
+  "qualification": "Strategist review artifacts only;parent must verify authentic bridge role/identity/success/usage/result,align STATE,activate,dispatch/verify/acknowledge ONE closed-C091 reporter before1415. C092 planned not delivered;no native parity/project completion."
+}
