@@ -25326,5 +25326,100 @@
       "state_lesson_count": 135
     },
     "next": "N3 interval complete; mandatory re-strategist @slow review due now. No further C084 start without its executable decision."
+  },
+  "C084_ITER1390_SCENARIO_BINDING": {
+    "schema_version": 1,
+    "cycle_id": "RE-C084",
+    "cycle_revision": 3,
+    "global_milestone": "G2",
+    "iteration": 1390,
+    "outcome": "partial",
+    "substantive_start_counted": true,
+    "c084_acceptance": {
+      "unchanged": true,
+      "requirements": [
+        "independent native same-instance door contract with reverse result",
+        "existing L1_3 viewer reversible transition consuming live door state",
+        "same-session supported Kotar continuation without unrelated mutation",
+        "invalid/unsupported refusal and single-application fault coverage"
+      ],
+      "satisfied_this_iteration": []
+    },
+    "joined_acceptance_crosswalk": [
+      {
+        "requirement": "independent native same-instance door contract with reverse result",
+        "status": "UNMET",
+        "existing_evidence": [
+          "Save area decode: slot0/7/9 bind L1_3; slot1 binds RL_5. This run's manifest lacks slot-selection evidence, so the settled frame area is unbound; frame shows no door candidate."
+        ],
+        "classification": "UNMET. Scenario binding recovered at the save level but not at the live-frame level."
+      },
+      {
+        "requirement": "existing L1_3 viewer reversible transition consuming live door state",
+        "status": "UNMET",
+        "existing_evidence": [
+          "No viewer implementation."
+        ],
+        "classification": "Dependent gap; native contract absent."
+      },
+      {
+        "requirement": "same-session supported Kotar continuation without unrelated mutation",
+        "status": "UNMET",
+        "existing_evidence": [
+          "No required sequence run."
+        ],
+        "classification": "Dependent gap; no separate regression reproduced."
+      },
+      {
+        "requirement": "invalid/unsupported refusal and single-application fault coverage",
+        "status": "UNMET",
+        "existing_evidence": [
+          "No supported door boundary."
+        ],
+        "classification": "Dependent gap; no unrelated matrix added."
+      }
+    ],
+    "product_and_tool_classification": {
+      "reproduced_product_regressions": [],
+      "planned_product_capability_gap": "No supported door interaction; unproven capability, not a reproduced regression.",
+      "historical_observer_or_query_limits": [
+        "Load-flow manifest lacks slot-selection evidence; live frame area unbound.",
+        "Authoritative roots untouched; saves decoded read-only."
+      ],
+      "new_checker_or_query_failures": [],
+      "new_requirements_or_test_floor": false
+    },
+    "iteration_scope": {
+      "method": "Read-only save area decode plus one observation load without slot-selection evidence; no hover/input.",
+      "new_native_runtime_or_input": true,
+      "gameplay_action_or_memory_write": false,
+      "product_tests_or_docs_changed": false,
+      "reason_no_action": "Live frame area unbound; no door candidate or safe admission."
+    },
+    "verification": {
+      "save_decode": "slot0/7/9=L1_3, slot1=RL_5, others elsewhere; read-only.",
+      "observer": "Load run COMPLETED with verified cleanup; settled frame retained.",
+      "runtime_cleanup": "Disposable reset verified; no game artifacts."
+    },
+    "review_boundary": {
+      "cycle": "RE-C084",
+      "revision": 3,
+      "baseline_iteration": 1389,
+      "review_baseline": 1389,
+      "interval_N": 3,
+      "cycle_starts_after_this_iteration": 8,
+      "starts_since_review": 1,
+      "remaining_in_cycle": 2,
+      "review_due_now": false,
+      "early_review_triggered": false,
+      "scheduled_review_after": 1392
+    },
+    "iteration_report": "runs/iteration1390-c084-scenario-binding/iteration-report.md",
+    "state_integrity": {
+      "recorded_at_iteration": 1390,
+      "state_max_lesson": 136,
+      "state_lesson_count": 135
+    },
+    "next": "Iter1391: one slot-explicit L1_3 load (slot0/7/9) with selection evidence, then visible-candidate correlation in the bound frame. No input/implementation without a proven ordinary path and reversible bound."
   }
 }
