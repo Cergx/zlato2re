@@ -1,0 +1,42 @@
+{
+  "checks": [
+    {
+      "name": "entry-page",
+      "passed": true,
+      "detail": "[886, 892, 6645, 4391]"
+    },
+    {
+      "name": "order-topic",
+      "passed": true,
+      "detail": "[4394, 4443, 4462, 4502]"
+    },
+    {
+      "name": "order-page",
+      "passed": true,
+      "detail": "[9741, 568]"
+    },
+    {
+      "name": "policy-command",
+      "passed": true,
+      "detail": "({'command_id': 67108874, 'person': 'L2_1.P143_Zemfira', 'policy': 'CMD_ALLY_ALL_TARGET'},)"
+    },
+    {
+      "name": "policy-readback",
+      "passed": true,
+      "detail": "1"
+    },
+    {
+      "name": "order-close",
+      "passed": true,
+      "detail": "[]"
+    }
+  ],
+  "errors": [],
+  "source_identity": {
+    "replay/input_play.py": "6dd8937df729bf597a88db38a8c38271edfda1b1c2c381a78fcd52a8b90ad300",
+    "replay/dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+    "replay/party.py": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588",
+    "evidence/scenarios/slot1-rl5-movement.json": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482"
+  },
+  "harness_sha256": "f237de46ad906ced8c02119884e5c48c35322ebd7e4b399cb5da7225aa00d115"
+}

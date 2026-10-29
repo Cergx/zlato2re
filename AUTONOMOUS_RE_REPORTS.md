@@ -225,3 +225,27 @@ Outcome: PARTIAL. Start8/10, r3 interval2/3. Joined headless acceptance 17/17 th
 
 Iter1401 (final r3 start, review due): Zemfira order route + GUI-pixel proof when unattended, or request mandatory review.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1401, "iteration_id": "Iteration1401", "cycle_id": "RE-C085", "started_utc": "2026-10-29T04:12:28.998717+00:00"} -->
+
+<!-- re-report {"iteration": 1401, "iteration_id": "Iteration1401", "cycle_id": "RE-C085", "outcome": "partial", "body_sha256": "57d2a16bb0c8d68918ea59779aee8a3bba9a2a0bd2750dbb2076d4f460d96ef7"} -->
+# Iteration1401 — C085 order route and docs stage
+
+Outcome: PARTIAL. Start9/10, r3 interval3/3. Review due now at N3. Order route 6/6 headlessly; docs updated. GUI pixels and scale-2 rendering remain.
+
+## Acceptance crosswalk
+
+1. **Overview + click-to-camera — MET headlessly.** Prior 17/17 cached drive stands; docs now record limits.
+2. **Movement + Zemfira — PARTIAL.** Order route verified headlessly (entry→4391→4443 with ALL_TARGET policy→branch readback code 1→close); joined viewer order drive and GUI pixels remain.
+3. **Refusal/fault — PARTIAL.** Prior headless coverage stands; real-edge injection open.
+
+## Verification
+
+- `runs/iteration1401-c085-order-route/viewer-scale1/acceptance.json`: 6/6, errors empty.
+- `replay/README.md`: C085 overview section appended with PORT_ONLY limits and evidence refs.
+- Attended session: headless only, no foreground steal, no screen-grab claim.
+
+## Next
+
+Mandatory re-strategist @slow review now (N3 complete): assess evidence completeness, verification proportionality, repeated partial starts, and gameplay value. No C085 start beyond review without its executable decision.
+<!-- /re-report -->

@@ -2031,3 +2031,22 @@ The stored sheet values and the effective pair are never substituted
 for one another, and the sheet is not an evaluated capacity.
 Evidence: `evidence/product-iteration-1101.json`, `…-1102.json`,
 `…-1103.json`.
+
+## RL_5 scene overview camera navigation (RE-C085, PORT_ONLY)
+
+The RL_5 viewer exposes a resource-backed scene overview of the SAME decoded
+scene (RL_5 1200x1062) with the live camera rectangle and mover marker
+(`replay/scene_overview.py`). A pointer click selects a clamped camera view
+through the shared `GroundMovement.pan_camera` action; it never moves an
+entity or reveals native state. The decoded+fitted backing is cached per
+scene/size; refresh draws only live overlays. Context gates cover walking,
+done, dialogue, inventory, scene change, and competing windows.
+
+Headless acceptance (attended session, no GUI pixels claimed):
+`runs/iteration1400-c085-cached-drive/viewer-scale1/acceptance.json` (17/17:
+fitted cache, overlay-only refresh, shared-action landing, two views incl.
+edge clamp, movement arrival at (74,81), Zemfira projection, refusals,
+shared-edge fault retry). Order route verified separately:
+`runs/iteration1401-c085-order-route/viewer-scale1/acceptance.json` (6/6:
+entry, order topic/page, policy command, branch application with readback,
+close). Full suite 655 green. No native minimap/fog-of-war semantics.
