@@ -56,3 +56,28 @@ Outcome: PARTIAL. Start1/10, interval1/3. Overview + click-to-camera implemented
 
 Iter1394: same-session movement + current-camera Zemfira continuation after overview navigation, plus connection-only fault drive and second-scale accessibility.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1394, "iteration_id": "Iteration1394", "cycle_id": "RE-C085", "started_utc": "2026-10-29T03:24:46.561597+00:00"} -->
+
+<!-- re-report {"iteration": 1394, "iteration_id": "Iteration1394", "cycle_id": "RE-C085", "outcome": "partial", "body_sha256": "350e8713ef76a006e37107b63fdc44622c3c8a0c0b4d07b52e550663e2edf603"} -->
+# Iteration1394 — C085 continuation drive
+
+Outcome: PARTIAL. Start2/10, interval2/3. Overview navigation, admission/refusal, Zemfira projection, and fault retry proven headlessly (11/12); movement settle stalls mid-route (mover limitation, honestly recorded). No GUI pixels claimed (attended session).
+
+## Acceptance crosswalk
+
+1. **Overview + click-to-camera — MET headlessly.** Two distinct views incl. edge clamp; mover/follow unchanged; outside refusal without mutation; fault restore + retry applies once.
+2. **Movement — PARTIAL.** Walkable admits at (512,360)→cell (57,72); route advances to (57,78) then stalls with moving=False, destination retained, no route error. Product mover limitation, not a harness failure; honestly recorded.
+3. **Zemfira projection — MET headlessly.** Current-camera marker resolves with screen_point after navigation.
+4. **Refusal/fault — MET headlessly.** Out-of-domain and outside-overview refusals preserve state; exact restore + same-click retry applies once.
+
+## Verification
+
+- `runs/iteration1394-c085-continuation/viewer-scale1/acceptance.json`: 11/12 checks pass; sole failure is movement-settled with full state retained.
+- Full suite pending (bg_85); Iter1393 proved 655 green on the same tree plus overview module.
+- Attended session: headless only, no foreground steal, no screen-grab claim.
+
+## Next
+
+Iter1395 (final interval start, review due): resolve the route stall (adjacent-cell command or planner scope) and complete the joined movement + Zemfira order route, or request mandatory review with the stall as the exact dependency.
+<!-- /re-report -->

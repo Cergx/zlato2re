@@ -1,0 +1,79 @@
+{
+  "checks": [
+    {
+      "name": "two-views-distinct",
+      "passed": true,
+      "detail": "[(89, 171), (176, 342)]"
+    },
+    {
+      "name": "edge-clamped",
+      "passed": true,
+      "detail": "(176, 342)"
+    },
+    {
+      "name": "mover-unchanged-by-camera",
+      "passed": true,
+      "detail": "(882, 733)"
+    },
+    {
+      "name": "follow-disabled",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "out-of-domain-refuses",
+      "passed": true,
+      "detail": "Target lies outside the captured terrain patch"
+    },
+    {
+      "name": "refusal-no-mutation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "walkable-admits",
+      "passed": true,
+      "detail": "(57, 78)"
+    },
+    {
+      "name": "movement-settled-or-honest",
+      "passed": false,
+      "detail": "[(57, 78), 'route_error=None']"
+    },
+    {
+      "name": "zemfira-marker",
+      "passed": true,
+      "detail": "[598, 454]"
+    },
+    {
+      "name": "overview-current",
+      "passed": true,
+      "detail": "[239, 212]"
+    },
+    {
+      "name": "outside-refusal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "fault-retry-applies-once",
+      "passed": true,
+      "detail": "(0, 0)"
+    }
+  ],
+  "errors": [
+    "FAIL movement-settled-or-honest [(57, 78), 'route_error=None']"
+  ],
+  "camera_final": [
+    0,
+    0
+  ],
+  "source_identity": {
+    "replay/scene_overview.py": "ce2b330d69e0a5f5b521f4028d7e29c9e05c8225c6387aebca295d520d9b7480",
+    "replay/input_play.py": "a9034c799bd63ec4a960174663585a159171b7f9b97fc421295ff9d32c682567",
+    "replay/ground_movement.py": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+    "replay/dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+    "evidence/scenarios/slot1-rl5-movement.json": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482"
+  },
+  "harness_sha256": "cfe3ca99ff7c9e355f2609f26522c7d546ef03938be7885d2dafe3f957299dcc"
+}
