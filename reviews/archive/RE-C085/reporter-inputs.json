@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "closed_cycle": "RE-C085",
+  "cycle_status": "partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "iteration_range": [
+    1393,
+    1402
+  ],
+  "counted_iterations": 10,
+  "final_revision": 4,
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "review_path": "reviews/review-RE-C085-r4.md",
+  "plan_path": "reviews/archive/RE-C085/task-plan-r4.md",
+  "reports_path": "reviews/archive/RE-C085/iteration-reports.md",
+  "closure_path": "reviews/archive/RE-C085/closure.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1400.json",
+    "evidence/product-iteration-1401.json",
+    "evidence/product-iteration-1402.json",
+    "runs/iteration1402-c085-final-drive/viewer-scale1/acceptance.json"
+  ],
+  "required_report_content": [
+    "All ten starts1393-1402 PARTIAL, hard maximum10/10; original acceptance not met; whole project incomplete. Preserve every canonical report and prior revision qualification.",
+    "Bounded PORT_ONLY overview publication, shared pan_camera action, fitted cache/context and widget repairs implemented. Do not claim no implementation or a native minimap.",
+    "1400 17/17,1401 6/6 order producer and1402 15/15 are retained producer/model evidence: arrival74,81 and code1 readback/close supported, joined viewer continuation unproven.",
+    "Actual pointer/GUI/main-scene coherence, ordinary scale2, full context/fault consumer drive and execution input/pin/lifecycle proof remain incomplete. Widget source check and equal fitted sizes are not delivered-event or independent full geometry proof.",
+    "Product evidence explicitly says real failure injection absent; passed fault-retry name is not observed edge failure/exact restoration/ordinary retry evidence. Producer PNG is not a screenshot of the viewer.",
+    "Attendance restrictions remain safety ground truth; no request for user input or waiting-only starts. No C085r5/start11 or renamed overview/pixel/guard/viewer-order campaign.",
+    "Successor C086r1/G1/N3 baseline/review1402 is PLANNED initial-only PORT_ONLY dismissal/source reentry in the existing Kotar terminal, then normal grant/dated Journal/repeat. It is not delivered, arbitrary-page resume, native cancellation, a restart or an overview acceptance substitute.",
+    "C081 completed/zero gates and C054 completed unchanged; C082-C084 partial10/10 parked. Optimization UNMEASURED; no user-only prerequisite."
+  ],
+  "new_gameplay": "Bounded overview implementation; full ordinary-consumer acceptance incomplete.",
+  "classification": "Consumer/evidence gaps, not a reproduced product regression or native impossibility. Source publication/widget repairs are present; historical missing-gap claims qualified.",
+  "limits": "Captured/admitted movement/scene and PORT_ONLY UI remain. No native minimap/discovery/identity/proximity/AI/path/world/save parity. Adjacent arrival does not prove the earlier different long route or a general mover fix.",
+  "optimization": "UNMEASURED; serial producer checks and repairs are an operational fragmentation proxy, not a matched cost/performance benchmark.",
+  "successor_plan": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "successor_context_only": "C086r1/G1/N3 baseline/review1402,zero starts,first1403/by1405; reuse C054 GUI/shared delivery semantics in the actual foreground-free Kotar loop; initial unanswered page only.",
+  "user_check": "No user action required. C085 GUI acceptance remains incomplete and parked; do not instruct the user to complete its exhausted gates.",
+  "parent_dispatch_requirement": "Only after verified actual strategist bridge and successful successor activation: ONE existing re-results-reporter @task with fresh parent-clock valid UTC recorded_utc. Verify exact bridge/unique complete Russian result; acknowledge reported --cycle RE-C085 before1403. No invented timestamp or reporter for superseded revisions.",
+  "reporter_ownership": "Only RESULTS_RU and reporter-owned temporary artifacts; no STATE/plans/evidence/code/tests/builds/game/agents.",
+  "archive_hashes": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C085/task-plan-r4.md",
+      "sha256": "ff2dfbc5cfb2199789cc7aeeb93f797c17ec13f34b5477dd2910ab8536c9fb44"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C085/iteration-reports.md",
+      "sha256": "77fcca46682da459b70fb81a4345c9d0a70d80b328150b12655a83c70b8e2451"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C085/closure.json",
+      "sha256": "a3673fa2675eae283b51a67fcfec5e9eb1bb807db3a79f220d9a8c4e12d53ccb"
+    }
+  ]
+}

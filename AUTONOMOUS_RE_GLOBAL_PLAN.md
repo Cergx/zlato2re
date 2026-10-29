@@ -743,46 +743,54 @@ renamed door-target/identity/trigger/admission hunt;all original acceptance park
 Review:reviews/review-RE-C084-r3.md;verbatim final plan/ALL reports/closure:
 reviews/archive/RE-C084/. Earlier r1/r2 revision archives stay cycle_closed:false.
 
-**Selected RE-C085r4/G2,N1**,original baseline1392,review1401,cycle9/10,
-all nine starts1393–1401 PARTIAL; none unfinished/failed/interrupted.
-New interval0/1,first1402/mandatory review after1402 at HARD max10.
-SAME outcome and unchanged acceptance; no cycle close, report reset or reporter.
-Current source publishes retained ImageTk photo/label/scene_overview_image;
-1399 caches fitted backing and copies live overlays. The stale publication-gap
-description is superseded, not the canonical historical reports.1400's17/17
-checks prove model arrival(74,81),projection and producer geometry,not ordinary
-viewer order.1401's6/6 order producer proves policy1/close separately,not joined
-viewer consumption. Actual pixels/input,ordinary scale2 and real-edge failure
-remain unproven. Callback has no current event.widget identity check; context
-flags do not prove original stale/foreign-widget/scene refusal. Verify decoded
-lightmap/scene/scenario/display dimensions at the same existing consumer.
+**RE-C085 CLOSED PARTIAL finalr4/G2**,acceptance_met:false,1393–1402=10/10.
+All ten canonical PARTIAL starts/reports retained; none unfinished/failed/
+interrupted/research-only. Original baseline1392,final review1401/N1,
+intervals3+3+3+1. PORT_ONLY overview publication/shared camera/fitted cache/
+context/widget repairs are implemented. Final1402 stores15 passed producer
+checks,arrival(74,81),two views and separate order1/readback/close. These do NOT
+establish ordinary pointer/GUI/main-viewport consumption,joined moved-viewer
+Zemfira continuation,real shared-edge failure/recovery,ordinary scale2 or
+execution input/pin/lifecycle proof. Original acceptance remains unmet.
+Widget gate is NOW present in source;old missing-gate finding superseded.
+Equal fitted sizes and 'code gate' check text are not independent source geometry
+or delivered foreign-widget refusal. Producer terrain/rectangle/point PNG is not
+a captured viewer. Preserve historical claims/bodies with these qualifications.
+No C085r5/start11 or renamed overview/pixel/widget/guard/viewer-order campaign.
+Review:reviews/review-RE-C085-r4.md;final archives:reviews/archive/RE-C085/.
 
-Priority: ONE joined final consumer repair/drive: ordinary overview/views/edge,
-pan/follow,settled movement,current-camera generated Zemfira order/readback/close,
-retained party/policy and subsequent navigation in the SAME viewer. Join original
-full-state context refusals and genuine shared-camera failure/exact restoration/
-same-action retry. No extracted callback substitute,terminal/model check campaign,
-new framework or acceptance floor. Keep original pixels/input/pins/cleanup and
-ordinary second-scale access. Background-safe consumer work cannot touch attended
-desktop/foreground/input; classify it separately from GUI evidence.
+**Selected RE-C086r1/G1,N3**,baseline/review1402,zero starts,
+first1403/mandatory review no later than1405: explicit PORT_ONLY dismissal and
+source reentry of the UNANSWERED,effect-free initial Kotar page in the EXISTING
+foreground-free terminal. Reuse accepted C054 GUI/shared delivery semantics;
+later-page suspension,undo,reset,native cancellation/audio/pause are NOT implied.
+After two same-process dismiss/reentry cycles,complete ordinary generated
+farewell/item1019/dated Journal482 and retained repeat without duplicate effects.
+Join original context refusals and one genuine shared clear-edge failure/exact
+restore/SAME-command recovery in that actual stdin/stdout consumer.
 
-Across nine starts,1393/1396/1399 changed implementation; six were check/producer/
-documentation-only. Each interval stopped short of viewer order. The demonstrated
-bottleneck is bypassed intended-consumer integration,not absence of another native
-subsystem. Prior30 C082–C084 PARTIAL starts remain a fragmentation proxy,not a
-measured cost comparison. C085's new PORT_ONLY navigation has bounded play value;
-repeating isolated mapping/order tests adds none. Final1402 must address the joined
-consumer; after it honestly close and select a genuinely different useful task.
-No eleventh start,r5 or renamed overview/guard/pixel acceptance campaign.
+Gameplay priority: a reachable player choice to leave the conversation WITHOUT
+earning/selecting farewell or resetting,and return to normal progression.
+Not new inspection wording,a second terminal or C085 acceptance through a CLI.
+Native equipment/attack/door remain important but their exhausted C082–C084
+routes have no admitted action;do not reopen them under an integration label.
+Repeated C085 producer checks/serial repairs despite explicit review guidance
+show consumer-bypass fragmentation,not a need for another framework/test floor.
+Attendance blocks visible/input work,not independent safe consumer integration.
+Attempt source/caller→implementation→actual consumer together immediately;N3
+is a maximum,not three fixtures. No waiting/polling/attendance-only starts.
+Optimization UNMEASURED;cache improvement has no matched time/cost baseline.
 
-Review:reviews/review-RE-C085-r3.md;archives:reviews/archive/RE-C085/.
-Recovery:reviews/transitions/RE-C085-r3-to-r4.pre-revision.json.
-Ready revision receipt LAST:reviews/transitions/RE-C085-r3-to-r4.json.
-Default verifies actual bridge/verify-revision,aligns ONE factual NEXT at1401,
-preserves all nine starts/reports/lessons,then applies revise;no activate/reporter.
-C081 stays COMPLETED/zero original gates;C082–C084 stay PARTIAL10/10 and parked.
-Optimization UNMEASURED;project incomplete. No user-only blocker/new approval gate.
-UA IDs,LOOP,role/driver,STOP/mode/single-primary protections unchanged.
+Recovery:reviews/transitions/RE-C085-to-RE-C086.pre-transition.json.
+Ready genuine-cycle receipt LAST:reviews/transitions/RE-C085-to-RE-C086.json.
+Closed-C085 reporter inputs:reviews/archive/RE-C085/reporter-inputs.json.
+Default verifies authentic bridge/verify-transition,aligns sole NEXT at1402
+with C086r1/G1/N3 baseline/review1402,cycle0/10,interval0/3,first1403/by1405,
+activates,then ONE verified closed-C085 @task reporter/ack BEFORE1403.
+No reporter for superseded C085 revisions. C081 COMPLETED/zero original gates;
+C054 COMPLETED;C082–C084 PARTIAL10/10/parked;all other verdicts unchanged.
+No user-only blocker/new approval gate;project incomplete. UA IDs,LOOP,role/
+driver,STOP/mode/single-primary/input/root protections unchanged.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched

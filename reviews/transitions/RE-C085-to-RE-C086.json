@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C085-to-RE-C086",
+  "closed_cycle": "RE-C085",
+  "next_cycle": "RE-C086",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C085-r4.md",
+  "review_sha256": "015ba58b74118e675255929729b8f1b5895c53ba8346c309b2bdc9e4f11bcfd3",
+  "next_plan_sha256": "54ac46aaa8236bc45001fd3dd91df3c3eabbd24d76759e28fc0fbd2e254ed4e5",
+  "global_plan_sha256": "2f51ade4237138ce0061acc7039cf4ce2458dd152e4f4785faa6eb119ae695f5",
+  "user_actions_sha256": "cdb20c1b2750b35440b7f0276a915e749f75adcbeaa3bc5e30b38dda8b37ecc8",
+  "reports_sha256": "3d33cef3ba6561e32c5fd8f2eb6a8dc88d75efc32c4b5bbb21fa6e23ea772f90",
+  "closure_path": "reviews/archive/RE-C085/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C085/task-plan-r4.md",
+      "sha256": "ff2dfbc5cfb2199789cc7aeeb93f797c17ec13f34b5477dd2910ab8536c9fb44"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C085/iteration-reports.md",
+      "sha256": "77fcca46682da459b70fb81a4345c9d0a70d80b328150b12655a83c70b8e2451"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C085/closure.json",
+      "sha256": "a3673fa2675eae283b51a67fcfec5e9eb1bb807db3a79f220d9a8c4e12d53ccb"
+    }
+  ],
+  "preserved_iterations": [
+    1393,
+    1394,
+    1395,
+    1396,
+    1397,
+    1398,
+    1399,
+    1400,
+    1401,
+    1402
+  ],
+  "counted_starts": 10,
+  "partial_iteration_ids": [
+    1393,
+    1394,
+    1395,
+    1396,
+    1397,
+    1398,
+    1399,
+    1400,
+    1401,
+    1402
+  ],
+  "unfinished_iterations": [],
+  "recovery_path": "reviews/transitions/RE-C085-to-RE-C086.pre-transition.json",
+  "pre_reset_verification_path": "reviews/archive/RE-C085/pre-reset-verification.json",
+  "pre_reset_verification_sha256": "85f157194252a46ada2bb250d3a419cead1e5b33777e12a8b6885e32537a778e",
+  "reporter_input_path": "reviews/archive/RE-C085/reporter-inputs.json",
+  "reporter_input_sha256": "25aedc1a319d0f9d42937e3953931597351660584a471030a05869f1ece4aae6",
+  "next_cycle_type": "PORT_ONLY unanswered-initial Kotar dialogue dismissal and source reentry in the existing foreground-free terminal",
+  "next_cycle_N": 3,
+  "next_cycle_baseline": 1402,
+  "next_iteration": 1403,
+  "review_by_iteration": 1405,
+  "parent_actions": [
+    "Independently verify actual strategist bridge role, definition identity, success, usage and nonempty result; persist authentic agent_id under default status ownership. This owner receipt does not prove role execution.",
+    "Run python -B tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C085-to-RE-C086.json.",
+    "Preserve factual Iteration1402 and every lesson/high-water136/count135. Record C085 CLOSED PARTIAL10/10 with all canonical outcomes retained. Qualify final15/15 as producer/model scope, source widget/publication repairs present, joined consumer/GUI/input/scale2/real fault and lifecycle gaps unresolved. C081/C054 completed; C082-C084 partial/parked; project incomplete.",
+    "Replace stale C084/C085r1-r4 sole Current NEXT narrative with ONE C086r1/G1/N3 baseline/review1402,cycle0/10,interval0/3,first1403/by1405: initial-only PORT_ONLY dismissal/source reentry in existing Kotar terminal then actual same-process ordinary grant/dated Journal/repeat. No broad unfinished-page resume.",
+    "Activate the verified genuine-cycle transition under default ownership; no in-cycle revise.",
+    "After activation dispatch ONE existing re-results-reporter @task using immutable C085 reporter inputs and fresh parent-clock valid UTC recorded_utc. Verify actual bridge and unique complete Russian result; acknowledge reported --cycle RE-C085 BEFORE1403. Superseded C085 revisions get no reporter.",
+    "Re-read live STATE/NEXT, plan, status, STOP/mode/single-primary/attended-input/protected-root gates before substantive work. Continue only existing authorized native driver; no new primary/driver, attendance polling or waiting-only starts."
+  ],
+  "protected_owner_files_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": true,
+    "reviews/workflow-status.json": true,
+    "AUTONOMOUS_RE_RESULTS_RU.md": true,
+    "AUTONOMOUS_RE_LOOP.md": true
+  },
+  "reviewer_did_not_activate_dispatch_start_product_test_build_commit": true,
+  "user_only_blocker": null
+}
