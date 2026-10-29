@@ -26945,6 +26945,22 @@
     },
     "product_evidence": "evidence/product-iteration-1407.json",
     "iteration_report": "runs/iteration1407-c087-globalmap-name-join/iteration-report.md",
-    "review": "All unchanged C087 acceptance gates passed; request an early verified re-strategist @slow review and continue under its executable decision."
+    "review": {
+      "status": "resolved",
+      "decision": "revise_approach",
+      "bridge_run_id": "20261029T070830Z-7dca4e91",
+      "review_path": "reviews/review-RE-C087-r1.md",
+      "acceptance_met": false,
+      "project_complete": false,
+      "superseded_claim": {
+        "status": "WITHDRAWN",
+        "claim": "All unchanged C087 acceptance gates passed; request an early verified re-strategist @slow review and continue under its executable decision.",
+        "reason": "Verified review found original acceptance groups 4 and 5 unmet. The named refusal escaped the ordinary Tk callback without a player-facing notice, and the GUI manifest lacks finite execution pre/post identity pins. Iteration 1407 remains canonically COMPLETED; its report body is preserved."
+      },
+      "unmet_original_gates": [
+        "Acceptance group 4: show a player-visible named map-action refusal; the current ValueError escapes the Tk callback. Guarded-copy refusal and exact restoration passed.",
+        "Acceptance group 5: retain finite execution pre/post identities for product code, observer, configuration, and consumed resources; the current manifest has one source_identity/input_archives set and null execution_pre/execution_post."
+      ]
+    }
   }
 }

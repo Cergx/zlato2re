@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C087-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C087",
+  "next_cycle": "RE-C087",
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "project_complete": false,
+  "superseded_revision": 1,
+  "next_revision": 2,
+  "review_budget": 3,
+  "review_baseline": 1407,
+  "baseline_iteration": 1406,
+  "preserved_iterations": [
+    1407
+  ],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_in_cycle": 9,
+  "next_iteration": 1408,
+  "review_by_iteration": 1410,
+  "review_path": "reviews/review-RE-C087-r1.md",
+  "review_sha256": "a9b054b4aa614290ab4bcb9f187781ebea8d4a528209f0911a65a2b2f4337e67",
+  "disposition_path": "reviews/archive/RE-C087/revision1-closure.json",
+  "disposition_sha256": "51bc06e00b4c54352b604eba31371170011844fb2aeef6e6fd77fbaa4e9ec54d",
+  "next_plan_sha256": "0a98328ec09fdc0878cc8f788f122ee3d4f283c320b9d780cffb24d49318fc49",
+  "global_plan_sha256": "66eed9eec4e2ba0f23d0198dd5f8ed2983e92c8c90e29ba103e4deccc027808d",
+  "user_actions_sha256": "1322860cc3ab5fda9d32542292fcc2d9e9a5016f58f26902e9e1999b154ac3d1",
+  "reports_sha256": "f51d23aa3021c96a887573c5f43a4c4ba6a66df9caae77ae4766375cacda79a5",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C087/task-plan-r1.md",
+      "sha256": "bc880e0847001aa7d564c21757b50c46c727f4ebc0a10594c6699d88fb8a4799"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C087/iteration-reports-before-r2.md",
+      "sha256": "4fde3deeb8b8f3b824dbe35ea2901c2ceac3d6caa4b3319a1c0efeafd7d8552e"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C087/revision1-closure.json",
+      "sha256": "51bc06e00b4c54352b604eba31371170011844fb2aeef6e6fd77fbaa4e9ec54d"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C087-r1-to-r2.pre-revision.json",
+  "reporter_input_path": null,
+  "reporting_required": false,
+  "reports_reset": false,
+  "verified_preservation": {
+    "original_five_acceptance_groups_verbatim": true,
+    "all_reports_bytes_after_first_line_verbatim": true,
+    "all_canonical_starts_and_reports_unchanged": true,
+    "all_archive_hashes_match": true,
+    "state_status_results_loop_unchanged": true,
+    "five_pinned_product_files_unchanged": true
+  },
+  "unmet_original_gates": [
+    "Player-visible named ordinary map-action refusal; retained refusal is an escaping Tk callback exception.",
+    "Finite execution-time GUI code/configuration/resource pre/post identity bracket; retained source_identity is a single set."
+  ],
+  "parent_actions": [
+    "Verify actual strategist bridge role, definition, successful execution, actual usage and nonempty result; persist authentic agent_id under default workflow-status ownership. Owner receipt is not role proof.",
+    "Run python -B tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C087-r1-to-r2.json.",
+    "Preserve factual Iteration1407 and every lesson/high-water136/count135. Keep its canonical COMPLETED milestone/start/report unchanged; qualify only its full-cycle acceptance claim in factual STATE/evidence under default ownership.",
+    "Align sole Current NEXT to RE-C087 r2/G6/N3 baseline1406/review1407,cycle1/10,interval0/3,first1408/reviewby1410: precise ordinary visible map refusal, then one connected actual Tk lifecycle with finite execution pins; reuse proven crosswalk and directly compatible guarded-source evidence.",
+    "Run python -B tools/re_workflow.py revise --receipt reviews/transitions/RE-C087-r1-to-r2.json. No verify-transition, activate, cycle close, REPORTS reset or results reporter for this revision.",
+    "Re-read live STATE, plan and workflow status plus STOP/mode/owner/reporting/protected-input gates, then continue only the existing authorized native driver. Do not repair unrelated dialogue fit or reopen parked cycles."
+  ],
+  "protected_owner_files_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": true,
+    "reviews/workflow-status.json": true,
+    "AUTONOMOUS_RE_RESULTS_RU.md": true,
+    "AUTONOMOUS_RE_LOOP.md": true
+  },
+  "reviewer_did_not_activate_revise_dispatch_start_product_test_build_commit": true,
+  "user_only_blocker": null
+}

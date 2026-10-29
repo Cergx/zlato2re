@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C087",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1406,
+  "prior_review_baseline": 1406,
+  "review_baseline": 1407,
+  "review_budget": 3,
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_in_cycle": 9,
+  "iteration_range": [
+    1407,
+    1407
+  ],
+  "iterations": [
+    1407
+  ],
+  "completed_iteration_ids": [
+    1407
+  ],
+  "partial_iteration_ids": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "unreported_highwater": [],
+  "durable_starts": [
+    {
+      "iteration": 1407,
+      "iteration_id": "Iteration1407",
+      "cycle_id": "RE-C087",
+      "started_utc": "2026-10-29T05:49:43.337284+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1407,
+      "iteration_id": "Iteration1407",
+      "cycle_id": "RE-C087",
+      "outcome": "completed",
+      "body_sha256": "17fc7eeccf04049910beb8d2aed7efcff1f2805fbf48a9a6eef09cdf4402b9a4"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C087/task-plan-r1.md",
+      "sha256": "bc880e0847001aa7d564c21757b50c46c727f4ebc0a10594c6699d88fb8a4799"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C087/iteration-reports-before-r2.md",
+      "sha256": "4fde3deeb8b8f3b824dbe35ea2901c2ceac3d6caa4b3319a1c0efeafd7d8552e"
+    }
+  ],
+  "preserved_behavior": "21 exact packaged region-name joins, actual readable first/reopened Tk maps, same-session preservation, real member fault/no partial map/exact callable restoration/same-action retry, ordinary Right movement and clean exit; guarded member removal/exact restore/fresh renderer recovery.",
+  "unmet_original_acceptance": [
+    "Named refusal is a Tk callback exception, not player-visible refusal publication; retained failure screenshot has no error notice.",
+    "GUI record retains a single source_identity set, not original finite execution-time code/configuration/resource pre/post pins. Current matching hashes cannot retroactively create a bracket."
+  ],
+  "classification": "Completed Iteration1407 milestone is not completed full-cycle acceptance. Static calculated PORT_ONLY only; native lookup/font/layout/location/routes/transfer unproven or unsupported.",
+  "preserve_all_five_original_acceptance_groups": true,
+  "reporting_required": false,
+  "reports_reset": false,
+  "snapshot_reconciliation": "Verbatim r1 plan and reports preamble describe zero starts; canonical start/report and STATE high-water1407 establish one completed start. Preserve historical prose and canonical body unchanged.",
+  "review_path": "reviews/review-RE-C087-r1.md",
+  "optimization": "UNMEASURED; one connected implementation/consumer milestone is a workflow proxy, not measured speed/cost improvement."
+}

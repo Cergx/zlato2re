@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C087","revision":1,"status":"active","type":"Readable resource-backed region names in the existing static global-map preview","global_milestone":"G6","baseline_iteration":1406,"review_baseline":1406,"N":3,"latest_review":"reviews/review-RE-C086-r2.md"} -->
+<!-- re-plan {"cycle_id":"RE-C087","revision":2,"status":"active","type":"Readable resource-backed region names in the existing static global-map preview","global_milestone":"G6","baseline_iteration":1406,"review_baseline":1407,"N":3,"latest_review":"reviews/review-RE-C087-r1.md"} -->
 
 # RE-C087 — Readable regions in the existing world-map preview
 
@@ -11,10 +11,10 @@ and returns to the SAME supported session without progression mutation.
 Retain source IDs/provenance in an appropriate existing notice or small legend;
 do not present an inferred name as native runtime text.
 
-C087r1/G6/N3, baseline/review1406, cycle0/10, interval0/3.
-First1407; review no later than1409. N3 is a ceiling, not three mandatory stages.
-One connected producer/caller→implementation→actual-consumer milestone is preferred;
-local lookup/harness corrections and necessary dependencies stay in this outcome.
+C087r2/G6/N3, original baseline1406, review1407, cycle1/10, interval0/3.
+Preserve the single COMPLETED start/report1407; none unfinished/unreported/
+failed/interrupted/research-only. First next1408; review no later than1410.
+Nine ceiling starts remain. N3 is a ceiling, not three mandatory stages.
 
 C086 CLOSED COMPLETED finalr2/G1,1403–1406=4/10: three PARTIAL then COMPLETED1406,
 none unfinished/failed/interrupted/research-only, original baseline1402,
@@ -27,6 +27,37 @@ the final product repairs that defect. Calculated PORT_ONLY, not native/GUI pari
 Final plan/reports/closure preserved verbatim under reviews/archive/RE-C086/.
 C081/C054 remain COMPLETED; C082–C085 PARTIAL/parked. Other verdicts unchanged;
 whole project incomplete.
+
+## r1 review and remaining approach
+
+Iteration1407 delivered all21 exact packaged names and readable first/reopened
+Tk maps, no partial map on the exact-member fault, same-action retry, supported
+session preservation, ordinary movement and clean exit. Guarded member removal/
+same-path exact restoration/fresh reader-render recovery is retained. The
+canonical COMPLETED milestone stays verbatim; full-cycle acceptance is NOT met.
+
+Two ORIGINAL gates remain: acceptance4's named refusal is only a Tk callback
+exception, not a player-visible refusal; acceptance5's GUI code/configuration/
+resource execution pre/post bracket is absent (one source_identity set is not
+a bracket). Current matching pins cannot retrospectively supply that evidence.
+Review: reviews/review-RE-C087-r1.md. Same outcome, all five groups below intact.
+
+Reuse the established region_names.scr / sdb\user_interface.sdb exact content
+crosswalk; no new namespace/native census. Implement only a precise ordinary
+map-action visible refusal while retaining the strict renderer/no partial UI/
+no session mutation. Do not silence exceptions, return a fake successful map,
+substitute digits, or change source names to pass the refusal.
+
+Join that repair to one real-Tk lifecycle: named refusal surface/state, exact
+callable restoration/SAME-action retry, readable map close/reopen, ordinary
+movement or dialogue and clean exit. Retain an attributable run-local observer/
+entrypoint and finite actual execution pre/post product, observer, configuration
+and consumed-resource identities. Reuse unchanged raw source/guarded-copy proof
+where the consumed identities justify it; re-exercise only affected dependencies.
+No new checker floor, import census, full both-scale matrix or suite-only start.
+The reported182px/166px dialogue overflow is ground truth, not a prerequisite:
+the unchanged acceptance expressly allows the successful movement continuation.
+Do not turn this cycle into a font, arbitrary-page fit or checkpoint campaign.
 
 ## Required inputs and reuse
 
@@ -100,10 +131,10 @@ Do not reopen C023/C029/C038/C040/C044/C049/C052/C056/C058/C060/C062/C063/
 C077–C080/C082–C085 or rename their unresolved gates. Their budgets/verdicts
 remain parked; readable map labels cannot upgrade them.
 
-Review at N3/by1409; early only on achieved acceptance, material route/scope
-invalidation, necessary protected-file change or repeated equivalent failures
-without a useful in-plan alternative. Hard maximum10 unique substantive starts
-including failed/interrupted. No per-query/per-helper/no-op waiting iterations.
+Review at N3/by1410; early only on achieved ORIGINAL acceptance, material route/
+scope invalidation, necessary protected-file change or repeated equivalent
+failures without a useful in-plan alternative. Hard maximum10 unique substantive
+starts including failed/interrupted. No per-query/per-helper/no-op waiting starts.
 Optimization UNMEASURED; no user-only prerequisite or added approval gate.
 
 Read live STATE/mode, STOP, ownership, accounting and reporting gates before
@@ -114,12 +145,16 @@ project_root, never authoritative/legacy roots. Any independently necessary
 native experiment uses only disposable/work and retained runs/ with existing
 safety/cleanup skills. Only the operator clears STOP.
 
-Latest review: reviews/review-RE-C086-r2.md, close_completed.
-Ready genuine-cycle receipt LAST: reviews/transitions/RE-C086-to-RE-C087.json.
-Closed-C086 reporter inputs: reviews/archive/RE-C086/reporter-inputs.json.
-Default verifies actual strategist bridge and verify-transition, preserves
-Iteration1406/all lessons/high-water136/count135, aligns sole NEXT to C087r1/
-G6/N3 baseline/review1406,zero starts,first1407/by1409, activates, then completes
-ONE verified re-results-reporter @task report/ack for CLOSED C086 BEFORE1407.
-Prior C086r1 revision gets no reporter. Continue only the existing authorized
-native driver after common live gates; LOOP/role mappings remain unchanged.
+Latest review: reviews/review-RE-C087-r1.md, revise_approach; C087 remains OPEN,
+acceptance_met:false, project_complete:false. Verbatim r1 inputs/disposition:
+reviews/archive/RE-C087/. Ready REVISION receipt LAST:
+reviews/transitions/RE-C087-r1-to-r2.json. Recovery:
+reviews/transitions/RE-C087-r1-to-r2.pre-revision.json.
+Default verifies actual strategist bridge and verify-revision, preserves factual
+1407/all lessons/high-water136/count135 and the canonical completed milestone,
+qualifies only the full-acceptance claim, aligns sole NEXT to C087r2/G6/N3
+baseline1406/review1407,cycle1/10,interval0/3,first1408/by1410, then applies revise.
+No cycle close, successor, closed-cycle activation, REPORTS reset or reporter.
+Only REPORTS machine metadata advances; all start/report/body bytes remain.
+Continue only the existing authorized native driver after common live gates;
+LOOP/role mappings and every parked cycle's verdict/accounting remain unchanged.

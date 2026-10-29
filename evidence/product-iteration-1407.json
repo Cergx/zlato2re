@@ -10,16 +10,30 @@
     "unchanged": true,
     "requirements": [
       "Join every packaged region source ID to the exact readable string table without changing source IDs or provenance.",
-      "Exercise the existing static map preview in the real Tk viewer; preserve the calculated session through close/reopen and continue with ordinary movement.",
-      "A missing exact resolver member must refuse without publishing partial UI or changing session state, restore the callable, and succeed on the same action retry.",
-      "A guarded disposable archive copy must refuse on the removed exact SDB member, restore the same archive path byte-for-byte, and succeed through a fresh reader and renderer."
+      "Observe exact readable labels in the ordinary configured real-Tk viewer at the actual fitted presentation.",
+      "Close/reopen the map in the same progressed session, preserve supported state, observe labels again, continue by ordinary dialogue or movement, and exit cleanly.",
+      "On a real name-resolution/render-publication fault, preserve state and publish no partial UI, show a named player-facing refusal without fabricated labels, restore the exact callable, and retry the same action; separately prove guarded-copy missing-member refusal, exact same-path restoration, and fresh-reader recovery.",
+      "Retain an attributable command/entrypoint, actual surface capture, source/text crosswalk, meaningful state boundaries and exit, plus finite execution pre/post identities for product code, observer, configuration, and consumed resources."
     ],
-    "satisfied_this_iteration": [
-      "All 21 region IDs 253–273 have exact source-comment matches in sdb\\user_interface.sdb; renderer preserves the source IDs and displays the joined strings.",
+    "observed_behaviors": [
+      "All 21 region IDs 253–273 have exact source-comment matches in sdb\\\\user_interface.sdb; renderer preserves the source IDs and displays the joined strings.",
       "The actual Tk map window displayed readable Cyrillic labels; first and reopened surfaces were captured. Owner, item, script, quest, diary, clock values/control, and calculated viewer state remained unchanged across close/reopen.",
-      "Injected KeyError for sdb\\user_interface.sdb produced the named ValueError, no partial window/photo, and unchanged session state; the exact Pak.read callable was restored and the same button/callback retry published the map.",
+      "Injected KeyError for sdb\\\\user_interface.sdb produced the named ValueError, no partial window/photo, and unchanged session state; the exact Pak.read callable was restored and the same button/callback retry published the map. The ValueError escaped the Tk callback; no player-visible named refusal was shown.",
       "Ordinary Right-key movement changed the calculated position from [2088, 1566] to [2100, 1566] after map close/reopen, then the real Quit button produced a clean exit.",
-      "Removing only sdb\\user_interface.sdb from the guarded project-local copy produced the same named refusal; restoring the exact same archive path recovered byte-identical bytes and a fresh reader/renderer matched baseline member and pixel hashes. Configured authoritative inputs remained unchanged."
+      "Removing only sdb\\\\user_interface.sdb from the guarded project-local copy produced the same named refusal; restoring the exact same archive path recovered byte-identical bytes and a fresh reader/renderer matched baseline member and pixel hashes. Configured authoritative inputs remained unchanged."
+    ],
+    "satisfied_acceptance_groups": [1, 2, 3],
+    "unmet_acceptance_groups": [
+      {
+        "group": 4,
+        "status": "NOT_MET",
+        "reason": "The required named refusal was not player-visible: ValueError escaped the ordinary Tk callback. The guarded-copy refusal and exact restoration did pass."
+      },
+      {
+        "group": 5,
+        "status": "NOT_MET",
+        "reason": "The GUI record has one source_identity and one input_archives set; execution_pre and execution_post are null, so no finite execution-time identity bracket was retained."
+      }
     ]
   },
   "resource_join": {
@@ -163,14 +177,34 @@
     "cycle": "RE-C087",
     "revision": 1,
     "baseline_iteration": 1406,
-    "review_baseline": 1406,
+    "review_baseline": 1407,
     "interval_N": 3,
     "cycle_starts_after_this_iteration": 1,
-    "starts_since_review": 1,
+    "starts_since_review": 0,
     "remaining_in_cycle": 9,
-    "review_due_now": true,
+    "review_due_now": false,
     "early_review_triggered": true,
-    "review_reason": "All unchanged C087 intended-consumer acceptance gates passed in Iteration1407; request the early verified review before Iteration1408."
+    "review_decision": "revise_approach",
+    "active_revision_after_review": 2,
+    "review_by_iteration": 1410,
+    "review_reason": "Verified early review found original C087 acceptance groups 4 and 5 unmet; see reviews/review-RE-C087-r1.md."
+  },
+  "review": {
+    "decision": "revise_approach",
+    "bridge_run_id": "20261029T070830Z-7dca4e91",
+    "bridge_receipt": "runs/opencode-migration/20261029T070830Z-7dca4e91.json",
+    "review_path": "reviews/review-RE-C087-r1.md",
+    "acceptance_met": false,
+    "project_complete": false,
+    "remaining_original_gates": [
+      "Acceptance group 4: visible named map-action refusal; current ValueError escapes the Tk callback without a player-facing notice.",
+      "Acceptance group 5: finite execution pre/post identities for product code, observer, configuration, and consumed resources."
+    ],
+    "superseded_full_acceptance_claim": {
+      "status": "WITHDRAWN",
+      "claim": "Iteration 1407 completed the unchanged C087 acceptance contract.",
+      "reason": "The verified review found groups 4 and 5 unmet. Iteration 1407 remains canonically COMPLETED; its report body is preserved, but its full-cycle acceptance implication is superseded by the review."
+    }
   },
   "iteration_report": "runs/iteration1407-c087-globalmap-name-join/iteration-report.md",
   "state_integrity": {
@@ -178,5 +212,5 @@
     "state_max_lesson": 136,
     "state_lesson_count": 135
   },
-  "next": "Iteration1407 has been finished and reported. Request an early verified re-strategist @slow review now, apply its executable decision, and continue the authorized full project. Whole project remains incomplete."
+  "next": "The verified RE-C087-r1-to-r2 revision is applied. Continue C087 r2 at iteration 1408: implement the precise player-visible named refusal; then prove one connected real-Tk lifecycle with no partial UI, preserved supported state, exact callable restore and same-action retry, readable close/reopen, ordinary movement, clean exit, and finite execution pre/post identities for product code, observer, configuration, and consumed resources. Reuse the exact 21-name crosswalk and guarded-copy recovery. Acceptance groups 4 and 5 remain open; the whole project remains incomplete."
 }

@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "status": "pending",
+  "kind": "in_cycle_plan_revision",
+  "cycle_id": "RE-C087",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "decision": "revise_approach",
+  "original_plan_sha256": "bc880e0847001aa7d564c21757b50c46c727f4ebc0a10594c6699d88fb8a4799",
+  "original_reports_sha256": "4fde3deeb8b8f3b824dbe35ea2901c2ceac3d6caa4b3319a1c0efeafd7d8552e",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C087/task-plan-r1.md",
+      "sha256": "bc880e0847001aa7d564c21757b50c46c727f4ebc0a10594c6699d88fb8a4799"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C087/iteration-reports-before-r2.md",
+      "sha256": "4fde3deeb8b8f3b824dbe35ea2901c2ceac3d6caa4b3319a1c0efeafd7d8552e"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C087/revision1-closure.json",
+      "sha256": "51bc06e00b4c54352b604eba31371170011844fb2aeef6e6fd77fbaa4e9ec54d"
+    }
+  ],
+  "preserved_iterations": [
+    1407
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1407,
+      "iteration_id": "Iteration1407",
+      "cycle_id": "RE-C087",
+      "started_utc": "2026-10-29T05:49:43.337284+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1407,
+      "iteration_id": "Iteration1407",
+      "cycle_id": "RE-C087",
+      "outcome": "completed",
+      "body_sha256": "17fc7eeccf04049910beb8d2aed7efcff1f2805fbf48a9a6eef09cdf4402b9a4"
+    }
+  ],
+  "unchanged_owner_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "52f1e370ac9d6938edc5f182b6bfb15094e48fbf69947aa2d878d2026d279047",
+    "reviews/workflow-status.json": "7a0d7a0183580dc2b454021fda72610e085ec19faa8b66b8c3a4f9bd6a5fe6c7",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "0accff55d95ebb0d859b63ba029a8ee24ff693ea02f828b05db276febf2dc206",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3"
+  },
+  "note": "Verified immutable prior plan/reports and cycle-open disposition before replacing owner plans. No close, reset, reporter, activation or additional substantive start. Original report body and completed milestone outcome remain unchanged."
+}

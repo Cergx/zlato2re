@@ -1,0 +1,9 @@
+# RE-C087 r1 early review — Iteration 1407
+
+Read `AGENTS.md` and `docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md` explicitly before review work. Then read live `AUTONOMOUS_RE_STATE.md`, `AUTONOMOUS_RE_TASK_PLAN.md`, `AUTONOMOUS_RE_REPORTS.md`, `reviews/workflow-status.json`, and run `python -B tools/re_workflow.py status`. Confirm this is the pending early review for RE-C087 r1, Iteration 1407 is finished/reported exactly once, and no iteration is unfinished or unreported.
+
+Review the acceptance and its limits from `evidence/product-iteration-1407.json`, ledger key `C087_ITER1407_PORT_ONLY_GLOBALMAP_NAMES` in `evidence/client-dialogue-cs-20261004.json`, `runs/iteration1407-c087-globalmap-name-join/iteration-report.md`, the raw namespace crosswalk, guarded-refusal record, Tk acceptance JSON/screenshots, and the committed viewer/test/docs changes. Independently assess evidence, acceptance, and whether any claim exceeds static-preview evidence. The full project remains incomplete; do not claim native renderer lookup or overall completion.
+
+Give one executable lifecycle decision: extend this same cycle with a finite budget to the next review; revise this same cycle while preserving its ID and every consumed start; or honestly close it with full/partial/blocked outcome and select the next useful task. Follow the workflow's ownership and archive-before-reset rules. You own only strategist review/plan/archive/transition files; do not edit source, `AUTONOMOUS_RE_STATE.md`, or `AUTONOMOUS_RE_REPORTS.md`; do not stage/commit, launch the game, start Iteration 1408, or dispatch the results reporter. The default agent will apply the decision and, only on genuine cycle closure, activate the successor and dispatch/verify the required reporter.
+
+Return concise evidence-backed findings, limits, exact decision, and the exact next lifecycle action for the default agent. Do not leave the checkpoint ambiguous. Preserve unrelated worktree changes.
