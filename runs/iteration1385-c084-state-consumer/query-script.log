@@ -1,0 +1,14 @@
+2026-10-29 07:38:23 INFO  DispatchDump.java> ### FUNCTION 120c7958 FUN_120c7958 body [[120c7958, 120c7c9d]] size 838  
+2026-10-29 07:38:24 INFO  DispatchDump.java> ### DECOMPILED C ###  
+2026-10-29 07:38:24 INFO  DispatchDump.java> ### STRING XREFS IN BODY ###  
+2026-10-29 07:38:24 INFO  DispatchDump.java>   120c7a1b  JLE 0x120c7c49   -> 120c7c49  "EÀ"  
+2026-10-29 07:38:24 INFO  DispatchDump.java>   120c7a6b  JZ 0x120c7a74   -> 120c7a74  "3ÀU¼]Ä]ÔUÐEØJ;Ù"  
+2026-10-29 07:38:24 INFO  DispatchDump.java>   120c7a72  JMP 0x120c7a76   -> 120c7a76  "U¼]Ä]ÔUÐEØJ;Ù"  
+2026-10-29 07:38:24 INFO  DispatchDump.java>   120c7a8a  JLE 0x120c7b29   -> 120c7b29  "BEèUìMÔÙÁëá°Òàuì}Ø"  
+2026-10-29 07:38:24 INFO  DispatchDump.java>   120c7b55  JZ 0x120c7b77   -> 120c7b77  "UÐEèMÄ]ÀBÁ;KMÄþÿÿé¯"  
+2026-10-29 07:38:24 INFO  DispatchDump.java>   120c7b62  JMP 0x120c7b74   -> 120c7b74  "UÐEèMÄ]ÀBÁ;KMÄþÿÿé¯"  
+2026-10-29 07:38:24 INFO  DispatchDump.java>   120c7b69  JNZ 0x120c7b77   -> 120c7b77  "UÐEèMÄ]ÀBÁ;KMÄþÿÿé¯"  
+2026-10-29 07:38:24 INFO  DispatchDump.java>   120c7b95  JMP 0x120c7c49   -> 120c7c49  "EÀ"  
+2026-10-29 07:38:24 INFO  DispatchDump.java>   120c7bb4  JLE 0x120c7c17   -> 120c7c17  "ME¬}Àu ]¤JBOÇG"  
+2026-10-29 07:38:24 INFO  DispatchDump.java>   120c7bfb  JZ 0x120c7c12   -> 120c7c12  "U¼ME¬}Àu ]¤JBOÇG"  
+2026-10-29 07:38:24 INFO  DispatchDump.java>   120c7c70  CALL 0x120c7f00   -> 120c7f00  "UéU"  
