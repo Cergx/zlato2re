@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C088","revision":1,"status":"active","type":"Repair the reported fitted Kotar dialogue overflow and restore visible ordinary progression","global_milestone":"G6","baseline_iteration":1408,"review_baseline":1408,"N":3,"latest_review":"reviews/review-RE-C087-r2.md"} -->
+<!-- re-plan {"cycle_id":"RE-C088","revision":2,"status":"active","type":"Repair the reported fitted Kotar dialogue overflow and restore visible ordinary progression","global_milestone":"G6","baseline_iteration":1408,"review_baseline":1409,"N":3,"latest_review":"reviews/review-RE-C088-r1.md"} -->
 
 # RE-C088 — Restore the fitted Kotar conversation path
 
@@ -11,17 +11,18 @@ select the supported progression to one item1019 and dated Journal482, close,
 consume the retained repeat and return to ordinary movement before clean Quit.
 This is a real presentation repair, not a new dialogue evaluator or admission.
 
-C088r1/G6/N3, baseline/review1408, zero starts/reports, cycle0/10, interval0/3.
-First1409, mandatory review no later than1411; hard maximum10 unique starts.
-N3 is a ceiling, not three required stages. No unfinished predecessor start.
+C088r2/G6/N3 retains baseline1408, review baseline1409, completed start1409
+and its canonical report: cycle1/10, new interval0/3, nine ceiling starts remain.
+Next1410; mandatory review no later than1412. N3 is a ceiling, not a quota.
+No failed/partial/interrupted/research-only/unfinished iteration IDs.
+R1's achieved-outcome submission demonstrated the repair and supported route,
+but independent review found unsettled farewell pixel/control-state coherence.
+The canonical1409 COMPLETED milestone remains unchanged; full-cycle acceptance
+is not yet accepted. This is the SAME outcome, not a new cycle or reporter.
 
-C087 CLOSED COMPLETED finalr2/G6,1407–1408=2/10, both canonically COMPLETED;
-none partial/failed/interrupted/research-only/unfinished. Baseline1406, final
-review1407/N3, intervals1+1, eight ceiling starts unused. All five ORIGINAL
-static-map groups met; no new map/navigation/travel claim. Final r2 plan and ALL
-reports archived verbatim under reviews/archive/RE-C087/. Prior r1 revision
-stays cycle_closed:false. C081/C054/C086 completed and C082–C085 partial/parked;
-all other verdicts unchanged. Whole project incomplete.
+C087 remains CLOSED COMPLETED finalr2/G6,1407–1408=2/10; all five ORIGINAL
+static-map groups met. C081/C054/C055/C086 remain completed and C082–C085
+partial/parked; all other verdicts unchanged. Whole project/G6 incomplete.
 
 ## Required inputs and reuse
 
@@ -88,9 +89,36 @@ local harnesses/queries and follow necessary producer dependencies within scope
 without review. Prefer a joined milestone; do not consume starts per query,
 documentation edit, pin recount or verification label.
 
+## R2 remaining method — settle the original visible-control proof
+
+Keep every required input and ALL five original acceptance groups above.
+Both retained1409 farewell captures show old second reply31AD beneath3583,
+while their manifest page/selectability contain ONLY3583. Existing product
+code destroys old buttons; this is not proof of a live stale callback or a
+product regression. snapshot() only update_idletasks() before ImageGrab and
+does not inventory all live choice widgets; repaint timing remains UNKNOWN.
+
+First repair the run-local observer, not speculative product code. Capture
+through the ordinary event loop after page/generation, mapped choice-widget
+inventory and displayed frame settle. Join exact widget IDs/text/state/
+geometry and callback epochs to the matching full capture. Prove farewell
+has exactly current3583 and no obsolete31AD; show exact initial/stage2/repeat
+choices too. No crop hiding, private cache reset, harness-only row hiding,
+source-assert or aggregate-pass substitute. If ordinary settling resolves it,
+no product change is needed; otherwise reproduce and repair the actual
+publication boundary in the existing caller, with observing regression.
+
+Finish one joined ordinary BOTH-scale route with the original earned Journal,
+repeat, movement, clean Quit, precise layout fault/exact restore/SAME-action
+retry and finite execution pins. Reuse proven source-backed regression and
+identity-compatible producer evidence. Do not manufacture starts per capture,
+test floor or unchanged giant matrix. Seven current source pins and the observer
+match retained hashes;21 event-image digests verify; ten images visually inspected.
+Raw runs are ignored local artifacts, not Git-committed captures.
+
 ## Review, boundaries and handoff
 
-Review at N3/by1411, early only on achieved original acceptance, materially
+Review at N3/by1412, early only on achieved ORIGINAL acceptance, materially
 invalidated route/scope, necessary protected-file change or repeated equivalent
 failures without useful in-plan alternative. At10 starts close honestly and
 reselect; never rename unresolved fitting or native work to escape the ceiling.
@@ -108,14 +136,15 @@ implementation/analysis; never steal desktop input or reclassify headless output
 as actual visible acceptance. STOP, pause and single-primary rules stay binding;
 only operator clears STOP. No role mapping, driver, LOOP or security-policy change.
 
-Latest review: reviews/review-RE-C087-r2.md, close_completed.
-Verbatim final predecessor archives/closure: reviews/archive/RE-C087/.
-Recovery: reviews/transitions/RE-C087-to-RE-C088.pre-transition.json.
-Ready genuine-cycle receipt LAST: reviews/transitions/RE-C087-to-RE-C088.json.
-Required closed-C087 reporter inputs: reviews/archive/RE-C087/reporter-inputs.json.
-Default verifies authentic strategist bridge, verify-transition, preserves
-factual1408/all lessons/high-water136/count135 and both canonical completed
-starts, aligns the sole NEXT, activates, then completes ONE verified existing
-re-results-reporter @task report/ack BEFORE1409. No reporter for superseded r1.
-Only then re-read live STATE/plan/status/mode/STOP/ownership and continue the
+Latest review: reviews/review-RE-C088-r1.md, revise_approach; cycle stays OPEN.
+Verbatim r1 plan/pre-revision reports and cycle-open disposition:
+reviews/archive/RE-C088/.
+Recovery: reviews/transitions/RE-C088-r1-to-r2.pre-revision.json.
+Ready REVISION receipt LAST: reviews/transitions/RE-C088-r1-to-r2.json.
+Default verifies authentic strategist bridge, then verify-revision; preserves
+factual1409, canonical COMPLETED start/report, all lessons/high-water136/count135;
+qualifies only the full-cycle acceptance claim and aligns the sole NEXT to r2.
+Apply re_workflow.py revise, NOT verify-transition/activate. No reports reset,
+new cycle, closed-cycle reporter or second1409 start. C087 reporting stays settled.
+Then re-read live STATE/plan/status/mode/STOP/ownership and continue only the
 existing authorized native driver; no new primary or user command is required.

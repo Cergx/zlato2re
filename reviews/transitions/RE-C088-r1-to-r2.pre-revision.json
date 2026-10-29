@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "status": "pending",
+  "kind": "in_cycle_plan_revision",
+  "cycle_id": "RE-C088",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "decision": "revise_approach",
+  "original_plan_sha256": "dfa1586794ceca49ccecd8ebae1dd6e7000c19e4e9d6ec1f28250478b2a27cfd",
+  "original_reports_sha256": "34c7dbd4bb6287fb053f08b6e1f2cec2cca16ae3933d00966318a54a803cbb57",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C088/task-plan-r1.md",
+      "sha256": "dfa1586794ceca49ccecd8ebae1dd6e7000c19e4e9d6ec1f28250478b2a27cfd"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C088/iteration-reports-before-r2.md",
+      "sha256": "34c7dbd4bb6287fb053f08b6e1f2cec2cca16ae3933d00966318a54a803cbb57"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C088/revision1-closure.json",
+      "sha256": "09bcc68d324206b5c691ce96fc5e1a5ffb62375772d455d475230008a77c6c7b"
+    }
+  ],
+  "preserved_iterations": [
+    1409
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1409,
+      "iteration_id": "Iteration1409",
+      "cycle_id": "RE-C088",
+      "started_utc": "2026-10-29T08:49:29.443509+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1409,
+      "iteration_id": "Iteration1409",
+      "cycle_id": "RE-C088",
+      "outcome": "completed",
+      "body_sha256": "52e6b23e7aac70e4641314ee5484a2608945188fb4c89a421b7e487507289013"
+    }
+  ],
+  "unchanged_owner_and_product_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "fa51aa568226285e8fccf150d7f6584bd2677a6a94bd7feccc38d58063344d73",
+    "reviews/workflow-status.json": "ea63288916bf0a93c2dd8b694472571ec0c25770d3cb94a966ba5c58b9d95798",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "45902231229c556db6221aabdc565b0eb47e9cc02fee919998303308622ec80f",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "replay/input_play.py": "67d273027a34f72782cefd7be958209616bc32ce31492377ef4a3600694cebfc",
+    "tests/test_dialogue.py": "8012d848e5628b53c58cc0d68b689bd60c95486e912fe62c418241579ea46f08",
+    "replay/README.md": "66ddfcf05bf6482fc909584e2cf31577cef2376c8280fe8b8e198602b0261fe2",
+    "evidence/product-iteration-1409.json": "470c138b1ec78488a091b4dc78b1f652243d14e54f3e600b732056dc2225900a"
+  },
+  "note": "Archives verified before owner-plan replacement. Same original fitted-Kotar outcome and all acceptance preserved. No reports reset, cycle close, activation, reporter or added start."
+}

@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C088",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1408,
+  "prior_review_baseline": 1408,
+  "review_baseline": 1409,
+  "review_budget": 3,
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_in_cycle": 9,
+  "iteration_range": [
+    1409,
+    1409
+  ],
+  "iterations": [
+    1409
+  ],
+  "completed_iteration_ids": [
+    1409
+  ],
+  "partial_iteration_ids": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "unreported_highwater": [],
+  "durable_starts": [
+    {
+      "iteration": 1409,
+      "iteration_id": "Iteration1409",
+      "cycle_id": "RE-C088",
+      "started_utc": "2026-10-29T08:49:29.443509+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1409,
+      "iteration_id": "Iteration1409",
+      "cycle_id": "RE-C088",
+      "outcome": "completed",
+      "body_sha256": "52e6b23e7aac70e4641314ee5484a2608945188fb4c89a421b7e487507289013"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C088/task-plan-r1.md",
+      "sha256": "dfa1586794ceca49ccecd8ebae1dd6e7000c19e4e9d6ec1f28250478b2a27cfd"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C088/iteration-reports-before-r2.md",
+      "sha256": "34c7dbd4bb6287fb053f08b6e1f2cec2cca16ae3933d00966318a54a803cbb57"
+    }
+  ],
+  "preserved_behavior": "Shared exterior-gutter layout repair; both-scale ordinary route, one1019/dated482-child483, retained321A, movement, Quit; scale1 prior-publication retention and exact callable/same-refresh retry. Canonical1409 COMPLETED is unchanged.",
+  "unmet_original_acceptance": [
+    "Original groups2/3: both farewell screenshots retain previous31AD row while sampled page/selectability contain3583 only; settled pixel/live-widget/page/epoch coherence is not established. This is not proof of a live stale widget or product defect."
+  ],
+  "preserve_all_original_acceptance_groups": true,
+  "reporting_required": false,
+  "reports_reset": false,
+  "snapshot_reconciliation": "Verbatim r1 plan/report header zero-start snapshot reconciles to one canonical completed start1409. Historical inherited C059 attempts are not C088 accounting.",
+  "review_path": "reviews/review-RE-C088-r1.md",
+  "optimization": "UNMEASURED"
+}

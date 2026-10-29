@@ -2,15 +2,12 @@
   "schema": 1,
   "active_cycle": "RE-C088",
   "last_transition": {
-    "id": "RE-C087-to-RE-C088",
-    "receipt": "reviews/transitions/RE-C087-to-RE-C088.json"
+    "id": "RE-C088-r1-to-r2",
+    "receipt": "reviews/transitions/RE-C088-r1-to-r2.json",
+    "kind": "in_cycle_plan_revision",
+    "cycle_remains_open": true
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C088",
-    "reason": "C088 r1 original fitted Kotar route acceptance was achieved by completed Iteration1409; plan permits early review on achieved acceptance. Review the committed attempt2 Tk evidence and decide close/extend/revise; whole G6/project remains incomplete.",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -23,22 +20,22 @@
   ],
   "reporting": null,
   "last_review": {
-    "cycle_id": "RE-C087",
+    "cycle_id": "RE-C088",
     "revision": 1,
-    "review_path": "reviews/review-RE-C087-r1.md",
-    "receipt": "reviews/transitions/RE-C087-r1-to-r2.json",
-    "disposition": "reviews/archive/RE-C087/revision1-closure.json",
+    "review_path": "reviews/review-RE-C088-r1.md",
+    "receipt": "reviews/transitions/RE-C088-r1-to-r2.json",
+    "disposition": "reviews/archive/RE-C088/revision1-closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261029T070830Z-7dca4e91",
+    "agent_id": "20261029T095108Z-2f5ae7c0",
     "decision": "revise_approach",
     "authorized": {
       "revision": 2,
       "review_budget": 3,
-      "review_baseline": 1407,
+      "review_baseline": 1409,
       "cycle_hard_max": 10,
       "starts_preserved": [
-        1407
+        1409
       ]
     }
   }

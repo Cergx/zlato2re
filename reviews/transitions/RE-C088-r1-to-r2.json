@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C088-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C088",
+  "next_cycle": "RE-C088",
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "project_complete": false,
+  "superseded_revision": 1,
+  "next_revision": 2,
+  "review_budget": 3,
+  "review_baseline": 1409,
+  "baseline_iteration": 1408,
+  "preserved_iterations": [
+    1409
+  ],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_in_cycle": 9,
+  "next_iteration": 1410,
+  "review_by_iteration": 1412,
+  "review_path": "reviews/review-RE-C088-r1.md",
+  "review_sha256": "4dc813d05bef3eef86d9394921cd75f590c05d63322488c93cb28d34de988198",
+  "disposition_path": "reviews/archive/RE-C088/revision1-closure.json",
+  "disposition_sha256": "09bcc68d324206b5c691ce96fc5e1a5ffb62375772d455d475230008a77c6c7b",
+  "next_plan_sha256": "ee46287c862c51f6f799f64a116f925b3bfbd4ec168a716af526a6cf569a5d62",
+  "global_plan_sha256": "354e7af3793b6e519c358eec02d006fa5c95208a6ac49a95e3579d7fff27ce9f",
+  "user_actions_sha256": "52131caba832baeb9706187b26f49c1b9c9e58e86a7130eaf134c3ced8abd624",
+  "reports_sha256": "37ed31c32f4bedd6f73aaef99b9196d4eafb9b764a9988381aa9e767f9ea3b97",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C088/task-plan-r1.md",
+      "sha256": "dfa1586794ceca49ccecd8ebae1dd6e7000c19e4e9d6ec1f28250478b2a27cfd"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C088/iteration-reports-before-r2.md",
+      "sha256": "34c7dbd4bb6287fb053f08b6e1f2cec2cca16ae3933d00966318a54a803cbb57"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C088/revision1-closure.json",
+      "sha256": "09bcc68d324206b5c691ce96fc5e1a5ffb62375772d455d475230008a77c6c7b"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C088-r1-to-r2.pre-revision.json",
+  "reporter_input_path": null,
+  "reporting_required": false,
+  "reports_reset": false,
+  "verified_preservation": {
+    "all_original_required_inputs_and_acceptance_groups_verbatim": true,
+    "all_reports_bytes_after_first_line_verbatim": true,
+    "all_canonical_starts_and_reports_unchanged": true,
+    "all_archive_hashes_match": true,
+    "state_status_results_loop_unchanged": true,
+    "product_test_docs_evidence_unchanged": true
+  },
+  "reviewed_local_artifacts": {
+    "manifest": "runs/iteration1409-c088-fitted-kotar/attempt2/manifest.json",
+    "event_png_hashes_independently_verified": 21,
+    "current_product_source_hashes_independently_verified": 7,
+    "observer_entrypoint_hash_verified": true,
+    "actual_images_visually_inspected": 10,
+    "raw_runs_git_committed": false
+  },
+  "unmet_original_gates": [
+    "Groups2/3: both actual farewell captures show obsolete31AD below3583, while sampled page/selectability contain only3583. Settled image/current-widget/key/epoch coherence remains unresolved, not proof of a product bug."
+  ],
+  "parent_actions": [
+    "Verify authentic specialist bridge role, definition identity, execution success, actual usage and nonempty result; record real agent_id under default workflow-status ownership. This owner receipt is not role proof.",
+    "Run python -B tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C088-r1-to-r2.json.",
+    "Preserve factual Iteration1409, its canonical COMPLETED milestone/start/report, all lessons/high-water136/count135 and every prior verdict. Qualify the full-cycle acceptance assertion only, with the explicit both-scale farewell pixel/page mismatch and unknown cause.",
+    "Align sole Current NEXT to RE-C088 r2/G6/N3 baseline1408/review1409,cycle1/10,interval0/3,next1410/reviewby1412: settle and join live displayed choice widgets/pixels/page epochs under unchanged original acceptance, then one connected both-scale ordinary route; product repair only on an established persistent defect.",
+    "Run python -B tools/re_workflow.py revise --receipt reviews/transitions/RE-C088-r1-to-r2.json. No verify-transition, activate, cycle close, reports reset or reporter. Historical C087 reporting stays settled.",
+    "Re-read live STATE/plan/status and common STOP/mode/single-primary/reporting/protected-input gates, then continue only the existing authorized native driver. No new approval or primary."
+  ],
+  "protected_owner_and_product_files_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": true,
+    "reviews/workflow-status.json": true,
+    "AUTONOMOUS_RE_RESULTS_RU.md": true,
+    "AUTONOMOUS_RE_LOOP.md": true,
+    "replay/input_play.py": true,
+    "tests/test_dialogue.py": true,
+    "replay/README.md": true,
+    "evidence/product-iteration-1409.json": true
+  },
+  "reviewer_did_not_activate_revise_dispatch_start_product_test_build_commit": true,
+  "user_only_blocker": null
+}

@@ -216,26 +216,32 @@
   },
   "attempt_history": {
     "attempt1": "Real Tk route ran at both scales but the acceptance harness rejected full loaded-module-set equality at scale1 when the existing lazy kotar_session import appeared.",
-    "attempt2": "Added replay/kotar_session.py to finite source pins; asserted unchanged common module hashes, the single expected scale1 late import with its pinned digest, no removals, and unchanged scale2 inventory. Final status pass; all acceptance assertions true."
+    "attempt2": "The acceptance harness finished PASS with all assertions true, but verified r1 review found both farewell captures retain prior0x31AD beneath current0x3583 while sampled page/selectability contain only0x3583; full settled widget/key/epoch coherence remains unverified."
   },
   "verification": {
     "red_regression": "Before the layout fix, the source-backed tight-frame test raised ValueError: fitted dialogue content exceeds displayed frame: 182px required, 166px available.",
     "focused_test": "python -B -m unittest tests.test_dialogue.TestDialogueSurface.test_fitted_initial_kotar_phrase_uses_the_full_tight_frame — 1 test passed twice before Tk attempt2 and once afterward with the full-frame overflow refusal boundary assertion.",
-    "actual_consumer": "Attempt2 completed both configured Tk scales, all exact offered choices, Journal open/reopen, retained repeat, ordinary movement, same-process layout fault/retry, foreground/cursor restoration, and actual Quit with zero errors.",
+    "actual_consumer": "Attempt2 recorded the both-scale route, one item1019, Journal open/reopen, retained repeat, movement, same-process fault/retry, foreground/cursor restoration, and actual Quit. Verified r1 review found both farewell captures retain prior0x31AD beneath current0x3583 while sampled page/selectability contain only0x3583. The observer lacks settled full live widget/key/epoch inventory, so full visible-control acceptance remains unverified; repaint latency is unknown, not proof of a persistent product defect.",
     "protected_inputs": "Configured PAK archives and host configuration were unchanged; no game/DXWnd launch, native state read/write, native parity, or arbitrary-page fit claim."
   },
   "review_boundary": {
     "cycle": "RE-C088",
-    "revision": 1,
+    "revision": 2,
     "baseline_iteration": 1408,
+    "review_baseline": 1409,
     "interval_N": 3,
     "cycle_starts_after_this_iteration": 1,
-    "starts_since_review": 1,
+    "starts_since_review": 0,
     "remaining_in_cycle": 9,
-    "review_due_by_iteration": 1411,
+    "review_due_by_iteration": 1412,
     "early_review_triggered": true,
-    "review_reason": "C088 original fitted Kotar route acceptance is achieved by Iteration1409; fresh verified re-strategist @slow review is required before the next substantive iteration.",
-    "review_decision": "pending"
+    "review_reason": "Verified r1 review observed both farewell captures retain prior0x31AD beneath current0x3583 while sampled page/selectability record only0x3583; settled full live widget/key/epoch coherence remains unverified.",
+    "review_decision": "revise_approach",
+    "acceptance_met": false,
+    "review_path": "reviews/review-RE-C088-r1.md",
+    "review_bridge_run_id": "20261029T095108Z-2f5ae7c0",
+    "revision_receipt": "reviews/transitions/RE-C088-r1-to-r2.json",
+    "revision_application": "applied"
   },
   "product_evidence": "evidence/product-iteration-1409.json",
   "iteration_report": "runs/iteration1409-c088-fitted-kotar/iteration-report.md",
@@ -245,5 +251,5 @@
     "state_lesson_count": 135,
     "lessons_added_or_removed": false
   },
-  "next": "Request and verify the early C088 re-strategist @slow review, apply its executable decision, then continue under the existing authorization. C088 cycle decision and whole-project completion remain open; arbitrary-page fitting and native parity are unclaimed."
+  "next": "RE-C088 r2 is active at review baseline1409, interval0/3, cycle1/10; Iter1410 may begin only after common live gates. First settle and join displayed pixels to the full live choice-widget inventory, page/generation and callback epochs at both scales; prove exact current choices without the obsolete31AD row across initial/stage2/farewell/repeat. Then complete the original joined route, fault/retry and finite-pin requirements. Change product code only if a persistent defect is established. Full acceptance, G6 and whole-project completion remain incomplete; PORT_ONLY only."
 }

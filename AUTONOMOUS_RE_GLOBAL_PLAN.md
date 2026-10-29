@@ -807,28 +807,44 @@ reviews/transitions/RE-C087-to-RE-C088.pre-transition.json.
 Ready genuine-cycle receipt LAST:reviews/transitions/RE-C087-to-RE-C088.json.
 Closed-C087 reporter inputs:reviews/archive/RE-C087/reporter-inputs.json.
 
-**Selected C088r1/G6/N3**,baseline/review1408,zero starts,first1409/by1411:
-repair the reported fitted Kotar dialogue182px/166px failure in the EXISTING Tk
-viewer, retaining source text/choices and restoring actual visible progression
-through supported farewell/one1019/dated Journal482/retained321A/ordinary movement.
-Trace the actual caller/page/frame budget before choosing the shared layout fix;
-no exception suppression, clipped choices, literal short-page substitution,
-illegible font or world-crop enlargement. Reuse existing source/presentation/
-delivery/owner/quest producers. Actual relevant fitted scales, precise changed-edge
-failure/exact restoration/same-action retry, finite execution pins and clean exit
-are intended-consumer acceptance; metrics/fixtures alone are intermediate.
-Known presentation bug repair, not more map acceptance or arbitrary-page/native
-admission/combat/door/overview/checkpoint campaign. Completed C054/C055 bounded
-contracts remain; do not resurrect exhausted work under a new name.
+**C088r1 review after1409: revise_approach, SAME cycle/outcome remains OPEN.**
+The exterior-vertical-gutter repair and actual BOTH-scale supported Kotar
+route are demonstrated: source text/font/wrapping/scene size retained,
+3551→3AAD→3583, one1019/dated482-child483, retained321A, movement and clean Quit.
+The precise scale1 overlay fault retains prior publication/state; identical
+callable restored and SAME refresh retried in-process. Canonical1409 COMPLETED
+and its durable start/report are preserved unchanged.
 
-Default verifies authentic bridge/verify-transition, preserves factual1408/all
-lessons/high-water136/count135 and both completed reports, aligns ONE NEXT to
-C088r1/G6/N3, activates then completes ONE verified closed-C087 @task report/ack
-BEFORE1409. No reporter for superseded r1. C081/C054/C086 stay COMPLETED;
-C082–C085 and other parked verdicts unchanged. Whole project incomplete.
-Two connected starts are an operational proxy; optimization UNMEASURED. No
-user-only blocker/new approval gate. UA IDs, LOOP, roles/drivers, STOP/mode/
-single-primary/input/protected-root rules unchanged. Only operator clears STOP.
+Full original acceptance is NOT yet independently accepted: BOTH farewell PNGs
+show the previous second31AD row beneath3583, but sampled page/selectability
+contain3583 only. Existing code destroys old controls; no live-stale-button or
+product-defect conclusion. Observer uses immediate update_idletasks/ImageGrab
+without a complete widget/key/epoch inventory; repaint latency remains UNKNOWN.
+R2 must settle/join actual pixels, live current controls and source page under
+the unchanged original groups2/3, not substitute a manifest PASS assertion.
+
+**Selected C088r2/G6/N3**,baseline1408/review1409,cycle1/10,interval0/3,
+next1410/reviewby1412,nine ceiling starts left. Repair local observation first;
+no speculative product rewrite. If a real persistent publication defect is
+established, repair the existing caller; otherwise no product change needed.
+Finish one joined ordinary BOTH-scale earned-Journal/repeat/movement/clean-Quit
+route with original fault/exact restoration/SAME-action retry and finite pins.
+Reuse proven source-backed regression/identity-compatible producers. No
+native font/admission hunt, giant unchanged matrix or starts per screenshot.
+
+Review: reviews/review-RE-C088-r1.md. Verbatim r1 plan/reports and cycle-open
+disposition: reviews/archive/RE-C088/. Recovery:
+reviews/transitions/RE-C088-r1-to-r2.pre-revision.json.
+Ready REVISION receipt LAST: reviews/transitions/RE-C088-r1-to-r2.json.
+Default verifies authentic bridge and verify-revision, preserves factual1409,
+canonical COMPLETED/all lessons/high-water136/count135, qualifies full-cycle
+acceptance only, aligns ONE NEXT and applies revise. NO close/new cycle,
+REPORTS reset, activate or reporter. C087 reporting remains acknowledged.
+C081/C054/C055/C086/C087 stay COMPLETED; C082–C085/other parked verdicts unchanged.
+Whole project/G6 incomplete; optimization UNMEASURED. Raw captures local/ignored,
+not Git-committed. No user-only blocker/new approval gate. UA IDs, LOOP, roles/
+drivers, STOP/mode/single-primary/input/protected-root rules unchanged.
+Only operator clears STOP.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched

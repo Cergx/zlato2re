@@ -1,0 +1,36 @@
+# RE-C088 r1 review — Iteration1409
+
+## Verdict and executable decision
+
+**revise_approach; cycle remains open; original full consumer acceptance not yet independently accepted.** Preserve Iteration1409's canonical COMPLETED milestone, durable start and report unchanged. This is the same fitted-Kotar outcome, not a new cycle or an assertion that the layout repair failed. C088 r2/G6/N3 retains baseline1408 and one consumed start; review baseline1409, next1410, review no later than1412, hard ceiling10 (nine starts remain). No reset, cycle closure, activation or reporter.
+
+The reported182px/166px failure is ground truth. The current shared renderer reclaims only exterior vertical gutters, retaining font,24px line spacing, horizontal wrapping, source phrase/choices and scene dimensions, and still refuses text exceeding the full frame. The source-backed242×182 regression observes six rendered phrase lines and the final word, plus the full-frame refusal boundary. Its retained red/green result belongs to Iter1409; reviewer ran no tests or runtime.
+
+## Demonstrated behavior and exact remaining gate
+
+The local attempt2 manifest passes every named assertion. Both ordinary Tk sessions at990×743 and495×371 take pointer choices3551→3AAD→3583, settle one item1019 and root482/child483 dated1124/5/11, run retained321A without duplicate rewards, move2088,1566→2100,1566 and Quit cleanly. The one scale1 overlay-construction fault retains the prior frame/photo/widget image and supported state; exact callable restoration and SAME refresh retry in-process republish successfully. Foreground/cursor and audio-worker cleanup are recorded. No native game/DXWnd launch or memory write occurred.
+
+I inspected the actual initial, stage2, farewell, retained-repeat and earned-Journal captures at BOTH scales (ten images). Initial and longer NPC phrases, supported reply labels and earned dated Journal are readable without missing-glyph boxes. However BOTH `farewell-before-3583.png` captures visibly retain the preceding second choice row `[key 2, PORT_ONLY] Choose 0x31AD: Да, конечно. Продолжайте, учитель.` beneath the new3583 row. Their corresponding manifest events record `keys:[15151,13699]`, `selectable_keys:[13699]` only. Thus the visible controls and sampled page are not demonstrably one settled publication. Original acceptance item3 explicitly requires reply keys/selectability and generations coherent; item2 requires the actual displayed controls, not only producer state.
+
+This is NOT proof of a live stale button or incorrect callback: `clear_dialogue_choice_buttons` destroys the old controls, and `show_dialogue_choice_buttons` derives replacements from the current page. The observer's `snapshot` calls only `root.update_idletasks()` immediately before ImageGrab and samples page state, not a complete live widget/key/epoch inventory. Windows repaint/compositor latency is an unproven explanation, not an accepted excuse or established product bug. Current evidence cannot distinguish it from a persistent presentation defect. Manifest assertion names repeat aggregate pass status and do not independently close this pixel/state mismatch.
+
+## Required remaining work, unchanged outcome
+
+Keep ALL original r1 required inputs, five acceptance groups and safety boundaries. Repair only the local observer first: defer capture through the ordinary event loop until the page/generation, complete current mapped choice-widget inventory and displayed frame have settled; retain exact widget IDs/text/state/geometry and callback epochs with the matching capture. Do not assert that an unchosen reply was natively supported. On the farewell page, prove exactly the current3583 row is live/displayed and obsolete31AD is absent; show exact supported choices on initial/stage2/repeat pages too. Do not crop away the contradictory area, hide an old row only in the harness, force private state/cache resets or infer correctness from an image similarity score.
+
+If settling resolves the pixels with correct existing widgets, no product change is required. If a real persistent mismatch remains, reproduce its actual publication boundary and repair that existing caller; no speculative layout/input rewrite. Join the bounded proof to one ordinary BOTH-scale route through earned Journal, retained repeat, movement and clean Quit, with finite execution pins and the original precise fault/exact-restore/SAME-action retry. Reuse source-backed regression and directly identity-compatible producer evidence; do not spend starts on test-only floors, unchanged giant matrices or another native font/admission hunt. Review early on achieved original outcome; N is a ceiling, not a quota.
+
+## Accounting, evidence and operational assessment
+
+One unique substantive start1409, one COMPLETED canonical report, no failed/partial/interrupted/research-only/unfinished iteration IDs. R1 plan/report preambles still say zero; immutable verbatim archives preserve that snapshot and the canonical markers reconcile actual1/10. Attempt1's lazy-import inventory rejection remains an attempted harness failure, not a second RE start or a product regression. Attempt2's inherited `prior_attempts` list names C059 history, not thirteen C088 starts. The sole late scale1 kotar_session import is pinned explicitly; it is not full module-set equality.
+
+Read `evidence/product-iteration-1409.json`, current renderer/regression/README, retained observer and attempt2 manifest. Independently hashed21 event PNGs, seven current finite product sources and the actual observer entrypoint against the retained manifest. Pre/post source dictionaries agree. These are bounded identities, not an exhaustive world/import/input audit. Journal images were visually inspected; they are not additional event-hash rows in that count. Local runs are intentionally ignored and must not be called Git-committed; the review assignment identifies commit af2ebee4 for the Iter1409 record, not a commit of the raw captures.
+
+One substantive implementation+consumer milestone is coherent and useful. The remaining issue is evidence settling/coherence, not a reason to expand into a subsystem or consume starts per screenshot. No matched optimization baseline; optimization UNMEASURED. C081/C054/C055/C086/C087 completed and C082–C085 partial/parked remain unchanged; G6 and whole project incomplete. No user-only prerequisite or new approval gate. UA-OMO-VERSION fulfilled; UA-C023-ATTACH optional/dormant. LOOP, roles, drivers, STOP, mode, ownership and protected inputs unchanged.
+
+## Owner handoff
+
+Verbatim prior plan/reports and cycle-open disposition: `reviews/archive/RE-C088/`.
+Recovery: `reviews/transitions/RE-C088-r1-to-r2.pre-revision.json`.
+Ready REVISION receipt, written last: `reviews/transitions/RE-C088-r1-to-r2.json`.
+Parent verifies authentic specialist bridge, then verify-revision, aligns factual STATE/sole NEXT without changing Iter1409's canonical outcome or lesson high-water136/count135, and applies `revise`. No closed-cycle reporter inputs: this cycle did not close. Continue the existing authorized driver only after common live gates. Reviewer did not edit STATE/status/RESULTS_RU, implementation or evidence, run game/tests/builds, start RE, dispatch agents, stage or commit.
