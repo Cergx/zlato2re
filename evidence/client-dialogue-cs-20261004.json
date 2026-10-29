@@ -25784,5 +25784,92 @@
       "state_lesson_count": 135
     },
     "next": "Iter1395 (final interval start, review due): resolve the route stall and complete the joined movement + Zemfira order route, or request mandatory review with the stall as the exact dependency."
+  },
+  "C085_ITER1395_JOINED_ACCEPTANCE": {
+    "schema_version": 1,
+    "cycle_id": "RE-C085",
+    "cycle_revision": 1,
+    "global_milestone": "G2",
+    "iteration": 1395,
+    "outcome": "partial",
+    "substantive_start_counted": true,
+    "c085_acceptance": {
+      "unchanged": true,
+      "requirements": [
+        "resource-backed scene overview with live camera/mover markers and click-to-camera",
+        "same-session supported movement plus current-camera Zemfira continuation",
+        "invalid/unsupported refusal and single-application fault coverage"
+      ],
+      "satisfied_this_iteration": []
+    },
+    "joined_acceptance_crosswalk": [
+      {
+        "requirement": "resource-backed scene overview with live camera/mover markers and click-to-camera",
+        "status": "MET-HEADLESS",
+        "existing_evidence": [
+          "runs/iteration1395-c085-joined/viewer-scale1/acceptance.json: two views incl. edge clamp, mover/follow unchanged, outside refusal, fault retry."
+        ],
+        "classification": "MET headlessly; attended GUI pixels unclaimed."
+      },
+      {
+        "requirement": "same-session supported movement plus current-camera Zemfira continuation",
+        "status": "PARTIAL",
+        "existing_evidence": [
+          "Adjacent-cell command arrives at (74,81) with moving=False; prior stall reports were a wrong destination-None assertion, corrected against test arrival semantics.",
+          "Current-camera Zemfira marker resolves. Order route not driven."
+        ],
+        "classification": "PARTIAL. Arrival + projection proven; Zemfira order route remains."
+      },
+      {
+        "requirement": "invalid/unsupported refusal and single-application fault coverage",
+        "status": "MET-HEADLESS",
+        "existing_evidence": [
+          "Full-state refusals; exact restore + same-click retry applies once."
+        ],
+        "classification": "MET headlessly; real failure injection point absent."
+      }
+    ],
+    "product_and_tool_classification": {
+      "reproduced_product_regressions": [],
+      "planned_product_capability_gap": "Zemfira order route and GUI-pixel proof remain.",
+      "historical_observer_or_query_limits": [
+        "Attended session: headless only.",
+        "Iter1394 stall reclassified: harness assertion error, not a product defect."
+      ],
+      "new_checker_or_query_failures": [],
+      "new_requirements_or_test_floor": false
+    },
+    "iteration_scope": {
+      "method": "Joined headless acceptance: overview nav, movement arrival, Zemfira projection, refusal/fault; full suite green.",
+      "new_native_runtime_or_input": false,
+      "gameplay_action_or_memory_write": false,
+      "product_tests_or_docs_changed": false,
+      "reason_no_action": "No viewer edits; arrival assertion corrected."
+    },
+    "verification": {
+      "joined_acceptance": "13/13 checks pass, arrival (74,81), errors empty.",
+      "full_suite": "655 tests OK.",
+      "runtime_cleanup": "No game launch; no cleanup required."
+    },
+    "review_boundary": {
+      "cycle": "RE-C085",
+      "revision": 1,
+      "baseline_iteration": 1392,
+      "review_baseline": 1392,
+      "interval_N": 3,
+      "cycle_starts_after_this_iteration": 3,
+      "starts_since_review": 3,
+      "remaining_in_cycle": 7,
+      "review_due_now": true,
+      "early_review_triggered": false,
+      "scheduled_review": "immediate at N3"
+    },
+    "iteration_report": "runs/iteration1395-c085-joined/iteration-report.md",
+    "state_integrity": {
+      "recorded_at_iteration": 1395,
+      "state_max_lesson": 136,
+      "state_lesson_count": 135
+    },
+    "next": "N3 complete; mandatory re-strategist @slow review due now. No C085 start beyond review without its executable decision."
   }
 }
