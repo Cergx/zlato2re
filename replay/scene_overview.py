@@ -31,6 +31,19 @@ def clamp_camera(scene_size, viewport_extent, x, y):
             min(max(int(y), 0), max(sh - vh, 0)))
 
 
+_BACKING_CACHE = {}
+
+
+def overview_backing(scene):
+    """Return the cached decoded/fitted backing image for one scene object."""
+    key = id(scene)
+    cached = _BACKING_CACHE.get(key)
+    if cached is None:
+        import io as _io
+        cached = Image.open(_io.BytesIO(scene.lightmap_bytes)).convert('RGB')
+        _BACKING_CACHE[key] = cached
+    return cached
+
 def overview_click_to_camera(scene_size, viewport_extent, overview_size, px, py):
     """Map an overview click to a clamped camera origin; outside returns None."""
     scale, fitted = overview_geometry(scene_size, overview_size)

@@ -2680,20 +2680,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 return
         except tkinter.TclError:
             return
-        from scene_overview import render_overview
-        import io as _io
-        base = Image.open(_io.BytesIO(scene.lightmap_bytes)).convert('RGB')
+        from scene_overview import overview_backing, render_overview
+        base = overview_backing(scene)
         image = render_overview(
             base, movement.camera, movement.scenario['viewport_extent'],
             movement.controlled.world_position)
-        photo = ImageTk.PhotoImage(image, master=window)
-        state['scene_overview_label'].configure(image=photo)
-        state['scene_overview_label'].image = photo
-        state['scene_overview_photo'] = photo
-        state['scene_overview_image'] = image
 
     def on_scene_overview_click(event):
         if movement is None or state.get('walking') or state.get('done'):
+            return
+        if not _overview_click_context_allowed():
             return
         image = state.get('scene_overview_image')
         if image is None:
@@ -2706,8 +2702,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if target is None:
             return
         old_camera = movement.camera
-        movement.camera_follow_enabled = False
-        movement.camera = target
+        movement.pan_camera(target[0] - old_camera[0], target[1] - old_camera[1])
         update_follow_button()
         viewport_status_label.configure(text=movement.status())
         if movement.camera != old_camera:
@@ -3818,6 +3813,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             'save_scene_window', 'spell_window', 'saved_owner_items_window'))
         return _journal_hud_action_allowed(
             scene.name, state, presentation.closed, secondary_window_open)
+
+    def _overview_click_context_allowed():
+        if presentation is not None and not presentation.closed:
+            return False
+        competing = any(state[name] is not None for name in (
+            'quest_window', 'global_map_window', 'trade_window', 'save_window',
+            'save_scene_window', 'spell_window', 'saved_owner_items_window',
+            'trade_window'))
+        if competing:
+            return False
+        return True
 
     held_dialogue_digits = set()
 
