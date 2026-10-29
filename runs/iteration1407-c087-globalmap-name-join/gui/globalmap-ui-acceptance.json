@@ -1,0 +1,720 @@
+{
+  "run_id": "iteration1407-c087-globalmap-name-join",
+  "surface": "replay.input_play real Tk, l1_3 player key route, and desktop ImageGrab",
+  "game_or_dxwnd_launched": false,
+  "configured_data_dir_key": "pak_data_dir via automation.host_paths",
+  "input_archives": {
+    "scripts.pak": {
+      "path": "configured pak_data_dir/scripts.pak",
+      "size": 3000694,
+      "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+    },
+    "engineres.pak": {
+      "path": "configured pak_data_dir/engineres.pak",
+      "size": 49247901,
+      "sha256": "3094dd15b99ac3c0167f7d1f8c7761db0e787544fb9eb01a85082c852278c737"
+    },
+    "sdb.pak": {
+      "path": "configured pak_data_dir/sdb.pak",
+      "size": 542847,
+      "sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+    }
+  },
+  "source_identity": {
+    "replay/global_map.py": {
+      "path": "replay/global_map.py",
+      "size": 4633,
+      "sha256": "248ae277d68069f1355c6b021e441f4817d860c7c41a41ad3bf1b26b25367a91"
+    },
+    "replay/sound_map.py": {
+      "path": "replay/sound_map.py",
+      "size": 7711,
+      "sha256": "ab8eb3eaf637c9f59ec3fffd2405ad939ce8640b1acf6858d40f6b0d5c546319"
+    },
+    "replay/ui_font.py": {
+      "path": "replay/ui_font.py",
+      "size": 1698,
+      "sha256": "e702ad3b05c7e1f6904ba0d6ff7ece90b3c9b72f1a2f85cc4705f5bf844e42c6"
+    },
+    "replay/input_play.py": {
+      "path": "replay/input_play.py",
+      "size": 284754,
+      "sha256": "9f362aded5ed55b69974fbdd36e6ffc7b0e146f3b522ba341d8ed43e02f72ce4"
+    },
+    "tests/test_global_map.py": {
+      "path": "tests/test_global_map.py",
+      "size": 6178,
+      "sha256": "0163d0a822b1847f661b0255f5dac123b60d597c6d06a2ad72a7bfe906de4c13"
+    }
+  },
+  "dialogue_page_before_map": {
+    "admission": null,
+    "index": null,
+    "page_kind": null,
+    "page_object_id": null,
+    "page": null,
+    "reply_selected": false,
+    "choice_buttons": []
+  },
+  "supported_session_state_before_map": {
+    "owner_binding": {
+      "person_name": "Hero",
+      "binding_object_id": 2937013917008,
+      "owner_object_id": 2937013917680,
+      "money": 1000,
+      "items": [
+        {
+          "kind": 18,
+          "item_reference": 812,
+          "amount": 1000,
+          "raw_flags": 3221225472,
+          "stack_limit": 100000000
+        }
+      ]
+    },
+    "script_state": {},
+    "quests": {
+      "roots": [],
+      "pending": []
+    },
+    "diary": {
+      "roots": []
+    },
+    "clock": {
+      "year": 1124,
+      "month": 5,
+      "day": 11,
+      "weekday": 0,
+      "hour": 6,
+      "minute": 13,
+      "second": 54,
+      "millisecond": 60,
+      "last_tick": 86570368,
+      "active": false,
+      "weekday_bias": 1
+    },
+    "clock_control_text": "Resume calculated clock (PORT_ONLY)",
+    "dialogue": {
+      "admission": null,
+      "index": null,
+      "page_kind": null,
+      "page_object_id": null,
+      "page": null,
+      "reply_selected": false,
+      "choice_buttons": []
+    },
+    "inventory_visible": false,
+    "scene_changed": false,
+    "player_position": [
+      2088,
+      1566
+    ],
+    "port_only_active": false,
+    "port_only_speaker": null,
+    "done": false,
+    "carried_weight_units": 0
+  },
+  "fault_refusal": {
+    "fault": "Pak.read raises KeyError only for sdb\\user_interface.sdb",
+    "callback_exception": {
+      "type": "ValueError",
+      "message": "required global-map string table is missing: sdb\\user_interface.sdb",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\re\\zlato2re\\replay\\sound_map.py\", line 178, in load_region_texts\n    records = walk_sdb(sdb_pak.read(_REGION_TEXT_TABLE))\n                       ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\re\\zlato2re\\.tmp\\iteration1407_globalmap_ui_smoke.py\", line 333, in reject_required_member\n    raise KeyError(name)\nKeyError: 'sdb\\\\user_interface.sdb'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\tkinter\\__init__.py\", line 2079, in __call__\n    return self.func(*args)\n           ~~~~~~~~~^^^^^^^\n  File \"C:\\re\\zlato2re\\replay\\input_play.py\", line 2208, in open_global_map_preview\n    image = render_static_global_map(\n        Pak(os.path.join(data, 'scripts.pak')),\n        Pak(os.path.join(data, 'engineres.pak')), scale=2,\n        sdb_pak=Pak(os.path.join(data, 'sdb.pak')))\n  File \"C:\\re\\zlato2re\\replay\\global_map.py\", line 95, in render_static_global_map\n    region_texts = load_region_texts(\n        sdb_pak, (string_id for _x, _y, string_id in regions))\n  File \"C:\\re\\zlato2re\\replay\\sound_map.py\", line 180, in load_region_texts\n    raise ValueError(\n        'required global-map string table is missing: %s'\n        % _REGION_TEXT_TABLE) from exc\nValueError: required global-map string table is missing: sdb\\user_interface.sdb\n"
+    },
+    "exact_callable_restored": true,
+    "failed_action_button_id": 2936144177200,
+    "failed_action_command_id": 2937015945792,
+    "same_session_state_preserved": true,
+    "no_partial_window_or_photo": true
+  },
+  "first_map_screenshot": {
+    "window": {
+      "path": "runs/iteration1407-c087-globalmap-name-join/gui/global-map-first-window.png",
+      "sha256": "d72e5cd29a2a77353570d1452f1bceb1d085cd54d635f9dea718867cc331cc20",
+      "dimensions": [
+        818,
+        701
+      ],
+      "screen_dimensions": [
+        1920,
+        1080
+      ],
+      "widget_rect": [
+        112,
+        135,
+        818,
+        701
+      ],
+      "fully_visible": true,
+      "mapped": true
+    },
+    "surface": {
+      "path": "runs/iteration1407-c087-globalmap-name-join/gui/global-map-first-surface.png",
+      "sha256": "fb6def07e80052e2fd78bda5c480c7c0c485d4ccb9ee3cc13955fec5a305cabc",
+      "dimensions": [
+        800,
+        600
+      ],
+      "photo_dimensions": [
+        800,
+        600
+      ],
+      "label_widget_path": "runs/iteration1407-c087-globalmap-name-join/gui/global-map-first-label-widget.png",
+      "label_widget_sha256": "37b3b871c2adf23b43e6afccc96d0faf0ab8bddd9d0dae64f6183b90611e823f",
+      "label_widget_dimensions": [
+        804,
+        604
+      ],
+      "image_origin_in_label_widget": [
+        3,
+        3
+      ],
+      "screen_dimensions": [
+        1920,
+        1080
+      ],
+      "widget_rect": [
+        119,
+        135,
+        804,
+        604
+      ],
+      "fully_visible": true,
+      "mapped": true,
+      "label_pixel_check": {
+        "region_id": 254,
+        "expected_text": "Северные земли",
+        "name_reference_l1_error": 73385.0,
+        "numeric_id_reference_l1_error": 64639.0,
+        "name_to_id_error_ratio": 1.1353053110351337,
+        "background_reference_l1_error": 62892.0,
+        "actual_vs_pil_background_bbox": [
+          0,
+          0,
+          69,
+          9
+        ],
+        "name_bbox_width": 69,
+        "numeric_id_bbox_width": 15,
+        "classification": "diagnostic only: desktop Tk capture pixels do not match the PIL reference pipeline; visible text is evidenced by the retained screenshot, not this score"
+      }
+    },
+    "title": "Global map preview — PORT_ONLY",
+    "notice": "PORT_ONLY/UNKNOWN: static art and source pin/region coordinates only. Displayed names use the exact packaged region_names.scr / sdb\\user_interface.sdb crosswalk; native map-renderer lookup is not established. Label font/layout and exact-magenta transparency are viewer choices. No current location, selection, route, or area-transfer behavior is implemented.",
+    "window_id": 2937013927424,
+    "label_widget_size": [
+      804,
+      604
+    ],
+    "photo_size": [
+      800,
+      600
+    ]
+  },
+  "after_first_close_screenshot": {
+    "path": "runs/iteration1407-c087-globalmap-name-join/gui/viewer-after-first-map-close.png",
+    "sha256": "f080b68d7f507048e609bf214c182651a3cf2bfca51345caa47ce85d2cb08112",
+    "dimensions": [
+      1920,
+      1009
+    ],
+    "screen_dimensions": [
+      1920,
+      1080
+    ],
+    "widget_rect": [
+      0,
+      23,
+      1920,
+      1009
+    ],
+    "fully_visible": true,
+    "mapped": true
+  },
+  "reopened_map_screenshot": {
+    "window": {
+      "path": "runs/iteration1407-c087-globalmap-name-join/gui/global-map-reopened-window.png",
+      "sha256": "d72e5cd29a2a77353570d1452f1bceb1d085cd54d635f9dea718867cc331cc20",
+      "dimensions": [
+        818,
+        701
+      ],
+      "screen_dimensions": [
+        1920,
+        1080
+      ],
+      "widget_rect": [
+        138,
+        161,
+        818,
+        701
+      ],
+      "fully_visible": true,
+      "mapped": true
+    },
+    "surface": {
+      "path": "runs/iteration1407-c087-globalmap-name-join/gui/global-map-reopened-surface.png",
+      "sha256": "fb6def07e80052e2fd78bda5c480c7c0c485d4ccb9ee3cc13955fec5a305cabc",
+      "dimensions": [
+        800,
+        600
+      ],
+      "photo_dimensions": [
+        800,
+        600
+      ],
+      "label_widget_path": "runs/iteration1407-c087-globalmap-name-join/gui/global-map-reopened-label-widget.png",
+      "label_widget_sha256": "37b3b871c2adf23b43e6afccc96d0faf0ab8bddd9d0dae64f6183b90611e823f",
+      "label_widget_dimensions": [
+        804,
+        604
+      ],
+      "image_origin_in_label_widget": [
+        3,
+        3
+      ],
+      "screen_dimensions": [
+        1920,
+        1080
+      ],
+      "widget_rect": [
+        145,
+        161,
+        804,
+        604
+      ],
+      "fully_visible": true,
+      "mapped": true,
+      "label_pixel_check": {
+        "region_id": 254,
+        "expected_text": "Северные земли",
+        "name_reference_l1_error": 73385.0,
+        "numeric_id_reference_l1_error": 64639.0,
+        "name_to_id_error_ratio": 1.1353053110351337,
+        "background_reference_l1_error": 62892.0,
+        "actual_vs_pil_background_bbox": [
+          0,
+          0,
+          69,
+          9
+        ],
+        "name_bbox_width": 69,
+        "numeric_id_bbox_width": 15,
+        "classification": "diagnostic only: desktop Tk capture pixels do not match the PIL reference pipeline; visible text is evidenced by the retained screenshot, not this score"
+      }
+    },
+    "title": "Global map preview — PORT_ONLY",
+    "notice": "PORT_ONLY/UNKNOWN: static art and source pin/region coordinates only. Displayed names use the exact packaged region_names.scr / sdb\\user_interface.sdb crosswalk; native map-renderer lookup is not established. Label font/layout and exact-magenta transparency are viewer choices. No current location, selection, route, or area-transfer behavior is implemented.",
+    "window_id": 2937013626640,
+    "label_widget_size": [
+      804,
+      604
+    ],
+    "photo_size": [
+      800,
+      600
+    ]
+  },
+  "movement_continuation": {
+    "entrypoint": "Tk bind_all('<Key>', on_key)",
+    "keysym": "Right",
+    "before": [
+      2088,
+      1566
+    ],
+    "expected_after": [
+      2100,
+      1566
+    ],
+    "outside_port_only_reach": false,
+    "after": [
+      2100,
+      1566
+    ],
+    "core_session_state_preserved": true,
+    "dialogue": {
+      "admission": null,
+      "index": null,
+      "page_kind": null,
+      "page_object_id": null,
+      "page": null,
+      "reply_selected": false,
+      "choice_buttons": []
+    },
+    "port_only_active": false,
+    "port_only_speaker": null
+  },
+  "post_movement_screenshot": {
+    "path": "runs/iteration1407-c087-globalmap-name-join/gui/viewer-after-map-movement.png",
+    "sha256": "e4d0cdca158f3111e23d2c6f03afd317626797685b1f71ea0030103f93eb702a",
+    "dimensions": [
+      1920,
+      1009
+    ],
+    "screen_dimensions": [
+      1920,
+      1080
+    ],
+    "widget_rect": [
+      0,
+      23,
+      1920,
+      1009
+    ],
+    "fully_visible": true,
+    "mapped": true
+  },
+  "callback_errors": [
+    {
+      "type": "ValueError",
+      "message": "required global-map string table is missing: sdb\\user_interface.sdb",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\re\\zlato2re\\replay\\sound_map.py\", line 178, in load_region_texts\n    records = walk_sdb(sdb_pak.read(_REGION_TEXT_TABLE))\n                       ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\re\\zlato2re\\.tmp\\iteration1407_globalmap_ui_smoke.py\", line 333, in reject_required_member\n    raise KeyError(name)\nKeyError: 'sdb\\\\user_interface.sdb'\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\tkinter\\__init__.py\", line 2079, in __call__\n    return self.func(*args)\n           ~~~~~~~~~^^^^^^^\n  File \"C:\\re\\zlato2re\\replay\\input_play.py\", line 2208, in open_global_map_preview\n    image = render_static_global_map(\n        Pak(os.path.join(data, 'scripts.pak')),\n        Pak(os.path.join(data, 'engineres.pak')), scale=2,\n        sdb_pak=Pak(os.path.join(data, 'sdb.pak')))\n  File \"C:\\re\\zlato2re\\replay\\global_map.py\", line 95, in render_static_global_map\n    region_texts = load_region_texts(\n        sdb_pak, (string_id for _x, _y, string_id in regions))\n  File \"C:\\re\\zlato2re\\replay\\sound_map.py\", line 180, in load_region_texts\n    raise ValueError(\n        'required global-map string table is missing: %s'\n        % _REGION_TEXT_TABLE) from exc\nValueError: required global-map string table is missing: sdb\\user_interface.sdb\n"
+    }
+  ],
+  "unexpected_callback_errors": [],
+  "harness_errors": [],
+  "phases": [
+    {
+      "phase": "loaded_l1_3_owner_and_clock_hold",
+      "key_binding": {
+        "sequence": "<Key>",
+        "callback": "on_key",
+        "freevars": [
+          "dialogue_choice_keyboard_context_allowed",
+          "dispatch_dialogue_choice",
+          "display_fit_mode",
+          "held_dialogue_digits",
+          "journal_action_context_allowed",
+          "movement",
+          "open_quest_journal",
+          "pan_viewport",
+          "player",
+          "port_only_mode",
+          "quit_viewer",
+          "refresh",
+          "root",
+          "run_port_only_approach",
+          "start_kotar_dialogue",
+          "state",
+          "toggle_inventory",
+          "update_port_proximity"
+        ]
+      },
+      "player_position": [
+        2088,
+        1566
+      ],
+      "owner": {
+        "person_name": "Hero",
+        "binding_object_id": 2937013917008,
+        "owner_object_id": 2937013917680,
+        "money": 1000,
+        "items": [
+          {
+            "kind": 18,
+            "item_reference": 812,
+            "amount": 1000,
+            "raw_flags": 3221225472,
+            "stack_limit": 100000000
+          }
+        ]
+      },
+      "clock": {
+        "year": 1124,
+        "month": 5,
+        "day": 11,
+        "weekday": 0,
+        "hour": 6,
+        "minute": 13,
+        "second": 54,
+        "millisecond": 60,
+        "last_tick": 86570368,
+        "active": false,
+        "weekday_bias": 1
+      }
+    },
+    {
+      "phase": "pre_map_viewer_surface",
+      "screenshot": {
+        "path": "runs/iteration1407-c087-globalmap-name-join/gui/viewer-before-map.png",
+        "sha256": "f080b68d7f507048e609bf214c182651a3cf2bfca51345caa47ce85d2cb08112",
+        "dimensions": [
+          1920,
+          1009
+        ],
+        "screen_dimensions": [
+          1920,
+          1080
+        ],
+        "widget_rect": [
+          0,
+          23,
+          1920,
+          1009
+        ],
+        "fully_visible": true,
+        "mapped": true
+      }
+    },
+    {
+      "phase": "injected_required_member_refusal",
+      "result": "EXPECTED_NAMED_REFUSAL",
+      "session_unchanged": true
+    },
+    {
+      "phase": "same_action_retry",
+      "result": "MAP_WINDOW_PUBLISHED",
+      "same_button_id": 2936144177200,
+      "same_command_id": 2937015945792
+    },
+    {
+      "phase": "first_visible_map",
+      "screenshot": {
+        "window": {
+          "path": "runs/iteration1407-c087-globalmap-name-join/gui/global-map-first-window.png",
+          "sha256": "d72e5cd29a2a77353570d1452f1bceb1d085cd54d635f9dea718867cc331cc20",
+          "dimensions": [
+            818,
+            701
+          ],
+          "screen_dimensions": [
+            1920,
+            1080
+          ],
+          "widget_rect": [
+            112,
+            135,
+            818,
+            701
+          ],
+          "fully_visible": true,
+          "mapped": true
+        },
+        "surface": {
+          "path": "runs/iteration1407-c087-globalmap-name-join/gui/global-map-first-surface.png",
+          "sha256": "fb6def07e80052e2fd78bda5c480c7c0c485d4ccb9ee3cc13955fec5a305cabc",
+          "dimensions": [
+            800,
+            600
+          ],
+          "photo_dimensions": [
+            800,
+            600
+          ],
+          "label_widget_path": "runs/iteration1407-c087-globalmap-name-join/gui/global-map-first-label-widget.png",
+          "label_widget_sha256": "37b3b871c2adf23b43e6afccc96d0faf0ab8bddd9d0dae64f6183b90611e823f",
+          "label_widget_dimensions": [
+            804,
+            604
+          ],
+          "image_origin_in_label_widget": [
+            3,
+            3
+          ],
+          "screen_dimensions": [
+            1920,
+            1080
+          ],
+          "widget_rect": [
+            119,
+            135,
+            804,
+            604
+          ],
+          "fully_visible": true,
+          "mapped": true,
+          "label_pixel_check": {
+            "region_id": 254,
+            "expected_text": "Северные земли",
+            "name_reference_l1_error": 73385.0,
+            "numeric_id_reference_l1_error": 64639.0,
+            "name_to_id_error_ratio": 1.1353053110351337,
+            "background_reference_l1_error": 62892.0,
+            "actual_vs_pil_background_bbox": [
+              0,
+              0,
+              69,
+              9
+            ],
+            "name_bbox_width": 69,
+            "numeric_id_bbox_width": 15,
+            "classification": "diagnostic only: desktop Tk capture pixels do not match the PIL reference pipeline; visible text is evidenced by the retained screenshot, not this score"
+          }
+        },
+        "title": "Global map preview — PORT_ONLY",
+        "notice": "PORT_ONLY/UNKNOWN: static art and source pin/region coordinates only. Displayed names use the exact packaged region_names.scr / sdb\\user_interface.sdb crosswalk; native map-renderer lookup is not established. Label font/layout and exact-magenta transparency are viewer choices. No current location, selection, route, or area-transfer behavior is implemented.",
+        "window_id": 2937013927424,
+        "label_widget_size": [
+          804,
+          604
+        ],
+        "photo_size": [
+          800,
+          600
+        ]
+      }
+    },
+    {
+      "phase": "first_map_closed",
+      "session_unchanged": true
+    },
+    {
+      "phase": "reopened_visible_map",
+      "screenshot": {
+        "window": {
+          "path": "runs/iteration1407-c087-globalmap-name-join/gui/global-map-reopened-window.png",
+          "sha256": "d72e5cd29a2a77353570d1452f1bceb1d085cd54d635f9dea718867cc331cc20",
+          "dimensions": [
+            818,
+            701
+          ],
+          "screen_dimensions": [
+            1920,
+            1080
+          ],
+          "widget_rect": [
+            138,
+            161,
+            818,
+            701
+          ],
+          "fully_visible": true,
+          "mapped": true
+        },
+        "surface": {
+          "path": "runs/iteration1407-c087-globalmap-name-join/gui/global-map-reopened-surface.png",
+          "sha256": "fb6def07e80052e2fd78bda5c480c7c0c485d4ccb9ee3cc13955fec5a305cabc",
+          "dimensions": [
+            800,
+            600
+          ],
+          "photo_dimensions": [
+            800,
+            600
+          ],
+          "label_widget_path": "runs/iteration1407-c087-globalmap-name-join/gui/global-map-reopened-label-widget.png",
+          "label_widget_sha256": "37b3b871c2adf23b43e6afccc96d0faf0ab8bddd9d0dae64f6183b90611e823f",
+          "label_widget_dimensions": [
+            804,
+            604
+          ],
+          "image_origin_in_label_widget": [
+            3,
+            3
+          ],
+          "screen_dimensions": [
+            1920,
+            1080
+          ],
+          "widget_rect": [
+            145,
+            161,
+            804,
+            604
+          ],
+          "fully_visible": true,
+          "mapped": true,
+          "label_pixel_check": {
+            "region_id": 254,
+            "expected_text": "Северные земли",
+            "name_reference_l1_error": 73385.0,
+            "numeric_id_reference_l1_error": 64639.0,
+            "name_to_id_error_ratio": 1.1353053110351337,
+            "background_reference_l1_error": 62892.0,
+            "actual_vs_pil_background_bbox": [
+              0,
+              0,
+              69,
+              9
+            ],
+            "name_bbox_width": 69,
+            "numeric_id_bbox_width": 15,
+            "classification": "diagnostic only: desktop Tk capture pixels do not match the PIL reference pipeline; visible text is evidenced by the retained screenshot, not this score"
+          }
+        },
+        "title": "Global map preview — PORT_ONLY",
+        "notice": "PORT_ONLY/UNKNOWN: static art and source pin/region coordinates only. Displayed names use the exact packaged region_names.scr / sdb\\user_interface.sdb crosswalk; native map-renderer lookup is not established. Label font/layout and exact-magenta transparency are viewer choices. No current location, selection, route, or area-transfer behavior is implemented.",
+        "window_id": 2937013626640,
+        "label_widget_size": [
+          804,
+          604
+        ],
+        "photo_size": [
+          800,
+          600
+        ]
+      }
+    },
+    {
+      "phase": "reopened_map_closed",
+      "session_unchanged": true
+    },
+    {
+      "phase": "ordinary_player_movement",
+      "result": {
+        "entrypoint": "Tk bind_all('<Key>', on_key)",
+        "keysym": "Right",
+        "before": [
+          2088,
+          1566
+        ],
+        "expected_after": [
+          2100,
+          1566
+        ],
+        "outside_port_only_reach": false,
+        "after": [
+          2100,
+          1566
+        ],
+        "core_session_state_preserved": true,
+        "dialogue": {
+          "admission": null,
+          "index": null,
+          "page_kind": null,
+          "page_object_id": null,
+          "page": null,
+          "reply_selected": false,
+          "choice_buttons": []
+        },
+        "port_only_active": false,
+        "port_only_speaker": null
+      }
+    },
+    {
+      "phase": "post_map_movement_surface",
+      "screenshot": {
+        "path": "runs/iteration1407-c087-globalmap-name-join/gui/viewer-after-map-movement.png",
+        "sha256": "e4d0cdca158f3111e23d2c6f03afd317626797685b1f71ea0030103f93eb702a",
+        "dimensions": [
+          1920,
+          1009
+        ],
+        "screen_dimensions": [
+          1920,
+          1080
+        ],
+        "widget_rect": [
+          0,
+          23,
+          1920,
+          1009
+        ],
+        "fully_visible": true,
+        "mapped": true
+      }
+    },
+    {
+      "phase": "actual_quit_button_invoked"
+    }
+  ],
+  "quit_button_invoked": true,
+  "root_exists_after_return": false,
+  "clean_exit": true,
+  "viewer_output_dir": "runs/iteration1407-c087-globalmap-name-join/gui/viewer-output",
+  "limits": [
+    "The exact packaged resource crosswalk is not proof that native map code reads this table.",
+    "The displayed font, label placement, and pin matte remain PORT_ONLY viewer choices.",
+    "The session is a calculated PORT_ONLY l1_3 viewer, not a live game or native save."
+  ]
+}

@@ -1,0 +1,239 @@
+sdb_members_scanned 45
+sdb_records_scanned 21518
+keys_253_through_273_occurrences 189
+distinct_keys_covered 21 [253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273]
+key_hit sdb\dialogs\dialogsphrases.sdb 253 'Как же это?'
+key_hit sdb\dialogs\dialogsphrases.sdb 254 'Вот она... '
+key_hit sdb\dialogs\dialogsphrases.sdb 255 'Не буду я тебе помогать, живодер! Пока!'
+key_hit sdb\dialogs\dialogsphrases.sdb 256 'Тебе надо пойти и принести мне пятнадцать туш горных козлов. Сделаешь?'
+key_hit sdb\dialogs\dialogsphrases.sdb 257 '*Раздается ужасный скрип и прямо из воздуха рядом с вами появляется призрачный воин. Он смотрит на вас пронзительным взглядом своих глаз и, кажется, выжидает несколько секунд, прежде чем напасть на вас*'
+key_hit sdb\dialogs\dialogsphrases.sdb 258 'Не сделаю. Для таких, как ты я никогда ничего не сделаю! '
+key_hit sdb\dialogs\dialogsphrases.sdb 259 'Считай, что ты нарвался на неприятности...'
+key_hit sdb\dialogs\dialogsphrases.sdb 260 'Извини... Я уже ухожу...'
+key_hit sdb\dialogs\dialogsphrases.sdb 261 'Хм... Понятно. Ну, пока.'
+key_hit sdb\dialogs\dialogsphrases.sdb 262 'Я не могу разговаривать с тобой друг. У меня полно дел.'
+key_hit sdb\dialogs\dialogsphrases.sdb 263 'Ну, что? Принес туши?'
+key_hit sdb\dialogs\dialogsphrases.sdb 264 'Нет еще...'
+key_hit sdb\dialogs\dialogsphrases.sdb 265 'Да, получай свое сырье!'
+key_hit sdb\dialogs\dialogsphrases.sdb 266 'А то... Вот, получай свои туши...'
+key_hit sdb\dialogs\dialogsphrases.sdb 267 'Я не могу разговаривать с тобой друг. У меня полно дел. '
+key_hit sdb\dialogs\dialogsphrases.sdb 268 'А... Ну, это ты лучше со Старкардом поговори. Насколько я знаю, он приблизился к ним ближе всех нас. Правда, я не знаю, где его можно найти - офицеры его ранга всегда несут службу в разных местах...'
+key_hit sdb\dialogs\dialogsphrases.sdb 269 'Очень он плохой человек, парень. Мы все думаем, что он ворует наши деньги...'
+key_hit sdb\dialogs\dialogsphrases.sdb 270 'Понятно... Ну ладно.'
+key_hit sdb\dialogs\dialogsphrases.sdb 271 'Отвали, мальчик... *уйти*'
+key_hit sdb\dialogs\dialogsphrases.sdb 272 'Помогу... А что особенного в этом ноже?'
+key_hit sdb\dialogs\dialogsphrases.sdb 273 '*Несколько минут он не может промолвить ни слова* Ты! Ты сделал это!!! Ты свергнул власть кровопийц! Теперь Джултхан будет наш! Я даю сигнал о начале восстания! *на несколько минут он убегает и возвращается очень возбужденный* Наши люди вышли на улицы города! Сейчас прольется кровь императорских псов! Мой долг зовет меня в бой! Прощай, друг, и присоединяйся к нам! *Юнос убегает*'
+key_hit sdb\diary\single_quest_lit.sdb 253 'Начальник охраны светлоградского Храма Героев Полковник Драгош сказал, что выдаст мне оружие, если я принесу ему разрешение на это от Верховного Жреца Котара.'
+key_hit sdb\diary\single_quest_lit.sdb 254 'Полковник Драгош внял моим аргументам и сказал, что я могу получить снаряжение у заведующего складом.'
+key_hit sdb\diary\single_quest_lit.sdb 255 'Верховный Жрец дал мне разрешение на получение оружия. Теперь необходимо вновь поговорить с полковником Драгошем.'
+key_hit sdb\diary\single_quest_lit.sdb 256 'На складе я выбрал понравившееся мне оружие, и взял его с собой в дорогу.'
+key_hit sdb\diary\single_quest_lit.sdb 257 'Проба сил'
+key_hit sdb\diary\single_quest_lit.sdb 258 'Зазывала расположенного у ворот Светлограда цирка-шапито пригласил меня попробовать свои силы в рукопашной схватке с борцом Болебором. Последний выглядит весьма серьезно. Но в случае победы зазывала обещал денежный приз…'
+key_hit sdb\diary\single_quest_lit.sdb 259 'Я попробовал сразиться с силачом, но он меня одолел… Не повезло.'
+key_hit sdb\diary\single_quest_lit.sdb 260 'Я боролся с силачом Болебором и победил его. Даже не вериться… Зазывала выдал мне мое вознаграждение и в пылу азарта пригласил попробовать еще раз… Но я не согласился. '
+key_hit sdb\diary\single_quest_lit.sdb 261 'Эликсир молодости'
+key_hit sdb\diary\single_quest_lit.sdb 262 'В светлоградском цирке-шапито я встретил фокусника-заклинателя по имени Хотен, который рассказал, что кто-то украл у него королевскую кобру. Учитывая, что эта кобра является необходимой частью его коронного номера, у него есть все шансы потерять работу. Я согласился помочь ему и поспрашивать остальных циркачей - не видел ли кто чего-нибудь подозрительного?'
+key_hit sdb\diary\single_quest_lit.sdb 263 'Один из работников цирка сказал, что видел недавно подозрительного человека, который ошивался возле шатра цирка. Особые приметы - человек постоянно шипел, видимо, изображая змею.'
+key_hit sdb\diary\single_quest_lit.sdb 264 'Я нашел шипящего человека, который своровал змею. Его имя Ян. Он во всем сознался и рассказал, что кобра нужна ему ради яда, с помощью которого, в свою очередь, он надеется получить эликсир вечной молодости. Он вернул мне кобру в обмен на обещание, что я принесу ему яд.'
+key_hit sdb\diary\single_quest_lit.sdb 265 'Фокусник Хотен сказал, что он с радостью выдавит для меня яд, но для этого ему нужна специальная давилка, которая делает этот процесс безопасным. Его собственная давилка сломалась, и мне предстоит отнести плотнику по имени Вратко чертежи, по которым можно сделать новый экземпляр.'
+key_hit sdb\diary\single_quest_lit.sdb 266 'Плотник Вратко посмотрел чертежи и сказал, что он сможет сделать такую штуку, но ему нужен кусок крепкой кожи, из которой кузнецы делают мехи. Вратко направил меня к кузнецу по имени Грын.'
+key_hit sdb\diary\single_quest_lit.sdb 267 'Кузнец Грын сказал, что кожи него мало, и заломил за небольшой кусок весьма приличную цену. Не уверен, хватит ли его для изготовления давилки… Как бы то ни было, ее теперь надо отнести Вратко.'
+key_hit sdb\diary\single_quest_lit.sdb 268 'Из куска кожи, который я ему принес, плотник Вратко сделал давилку для яда. Теперь фокусник Хотен сможет выдавить мне немного змеиного яда…'
+key_hit sdb\diary\single_quest_lit.sdb 269 'После того, как я принес фокуснику Хотену давилку, он выдавил для меня немного змеиного яда. Теперь, как честный человек, я просто обязан отнести этот пузырек Яну.'
+key_hit sdb\diary\single_quest_lit.sdb 270 'Ян очень обрадовался, когда я принес ему пузырек с ядом кобры и дал мне на радостях неплохую сумму денег. Наконец-то все довольны… Интересно, получится у него создать эликсир вечной молодости?'
+key_hit sdb\diary\single_quest_lit.sdb 271 'Разжалованный стражник'
+key_hit sdb\diary\single_quest_lit.sdb 272 'У городских ворот Светлограда я встретил стражника по имени Позвизд, который пожаловался мне на свою тяжкую долю. В результате недоразумения его понизили в чине, и теперь он вынужден охранять городские ворота. Позвизд попросил меня замолвить за него словечко перед начальником городской стражи Милошем. Найти его, очевидно, можно в доме стражи сразу за городскими воротами.'
+key_hit sdb\diary\single_quest_lit.sdb 273 'Командир Милош сказал, что единственная возможность для Позвизда выслужиться - это добыть то, что вез в Светлоград княжеский чиновник Явор. Чиновник этот пропал без вести, и Милош полагает, что это исчезновение связано с разбойниками, наполнившими в последнее время предместья Светлограда. Для подробностей он предложил мне поговорить с капитаном Шубой.'
+key_hit sdb\diary\single_quest_tech.sdb 253 'armor_1'
+key_hit sdb\diary\single_quest_tech.sdb 254 'armor_2'
+key_hit sdb\diary\single_quest_tech.sdb 255 'armor_3'
+key_hit sdb\diary\single_quest_tech.sdb 256 'armor_4'
+key_hit sdb\diary\single_quest_tech.sdb 257 'force'
+key_hit sdb\diary\single_quest_tech.sdb 258 'force_1'
+key_hit sdb\diary\single_quest_tech.sdb 259 'force_2'
+key_hit sdb\diary\single_quest_tech.sdb 260 'force_3'
+key_hit sdb\diary\single_quest_tech.sdb 261 'potion'
+key_hit sdb\diary\single_quest_tech.sdb 262 'potion_1'
+key_hit sdb\diary\single_quest_tech.sdb 263 'potion_2'
+key_hit sdb\diary\single_quest_tech.sdb 264 'potion_3'
+key_hit sdb\diary\single_quest_tech.sdb 265 'potion_4'
+key_hit sdb\diary\single_quest_tech.sdb 266 'potion_5'
+key_hit sdb\diary\single_quest_tech.sdb 267 'potion_6'
+key_hit sdb\diary\single_quest_tech.sdb 268 'potion_7'
+key_hit sdb\diary\single_quest_tech.sdb 269 'potion_8'
+key_hit sdb\diary\single_quest_tech.sdb 270 'potion_9'
+key_hit sdb\diary\single_quest_tech.sdb 271 'guard'
+key_hit sdb\diary\single_quest_tech.sdb 272 'guard_1'
+key_hit sdb\diary\single_quest_tech.sdb 273 'guard_2'
+key_hit sdb\items\descriptions.sdb 253 'lOAOMGQCЉDKZY]Љ[DMNJG†Љ]XDKQЉMJSBXBXVЉHJRЉ]OZOEЉDXЉ@DHJZGQ_ЉYNJZDHЉHZJIJ„ЉgOAVMUЉ[@JMJXV†Љ]XDЉDGЉD]OGVЉYLЉY[EORGDЉ[EZJHAUOX[UЉ[ЉWXBF†ЉGDЉKOMЉGOIDЉHJFЉKYNOXЉMJFOXGDЉ_YLO„§\xa0'
+key_hit sdb\items\descriptions.sdb 254 'lOAOMGQCЉDKZY]Љ[DMNJG†Љ]XDKQЉMJSBXBXVЉHJRЉ]OZOEЉDXЉ@DHJZGQ_ЉYNJZDHЉHZJIJ„ЉgOAVMUЉ[@JMJXV†Љ]XDЉDGЉD]OGVЉYLЉY[EORGDЉ[EZJHAUOX[UЉ[ЉWXBF†ЉGDЉKOMЉGOIDЉHJFЉKYNOXЉMJFOXGDЉ_YLO„§\xa0'
+key_hit sdb\items\descriptions.sdb 255 'lOAOMGQCЉDKZY]Љ[DMNJG†Љ]XDKQЉMJSBXBXVЉHJRЉ]OZOEЉDXЉ@DHJZGQ_ЉYNJZDHЉHZJIJ„ЉgOAVMUЉ[@JMJXV†Љ]XDЉDGЉD]OGVЉYLЉY[EORGDЉ[EZJHAUOX[UЉ[ЉWXBF†ЉGDЉKOMЉGOIDЉHJFЉKYNOXЉMJFOXGDЉ_YLO„§\xa0'
+key_hit sdb\items\descriptions.sdb 256 'gOЉFYNZ[XHYUЉAY@JHD†ЉGOBMHO[XGQCЉNOZOHOG[@BCЉBMDKZOXJXOAVЉEZB[ED[DKBAЉHЉ@J]O[XHOЉRAOFJЉDKQ@GDHOGGDOЉHONZD„ЉhЉ@J@DF‡XDЉ[FQ[AO†ЉWXDЉHOGO\\ЉNOZOHOG[@DCЉXHDZ]O[@DCЉFQ[AB„§\xa0'
+key_hit sdb\items\descriptions.sdb 257 'gOЉFYNZ[XHYUЉAY@JHD†ЉGOBMHO[XGQCЉNOZOHOG[@BCЉBMDKZOXJXOAVЉEZB[ED[DKBAЉHЉ@J]O[XHOЉRAOFJЉDKQ@GDHOGGDOЉHONZD„ЉhЉ@J@DF‡XDЉ[FQ[AO†ЉWXDЉHOGO\\ЉNOZOHOG[@DCЉXHDZ]O[@DCЉFQ[AB„§\xa0'
+key_hit sdb\items\descriptions.sdb 258 'gOЉFYNZ[XHYUЉAY@JHD†ЉGOBMHO[XGQCЉNOZOHOG[@BCЉBMDKZOXJXOAVЉEZB[ED[DKBAЉHЉ@J]O[XHOЉRAOFJЉDKQ@GDHOGGDOЉHONZD„ЉhЉ@J@DF‡XDЉ[FQ[AO†ЉWXDЉHOGO\\ЉNOZOHOG[@DCЉXHDZ]O[@DCЉFQ[AB„§\xa0'
+key_hit sdb\items\descriptions.sdb 259 'gOЉFYNZ[XHYUЉAY@JHD†ЉGOBMHO[XGQCЉNOZOHOG[@BCЉBMDKZOXJXOAVЉEZB[ED[DKBAЉHЉ@J]O[XHOЉRAOFJЉDKQ@GDHOGGDOЉHONZD„ЉhЉ@J@DF‡XDЉ[FQ[AO†ЉWXDЉHOGO\\ЉNOZOHOG[@DCЉXHDZ]O[@DCЉFQ[AB„§\xa0'
+key_hit sdb\items\descriptions.sdb 260 'gOЉFYNZ[XHYUЉAY@JHD†ЉGOBMHO[XGQCЉNOZOHOG[@BCЉBMDKZOXJXOAVЉEZB[ED[DKBAЉHЉ@J]O[XHOЉRAOFJЉDKQ@GDHOGGDOЉHONZD„ЉhЉ@J@DF‡XDЉ[FQ[AO†ЉWXDЉHOGO\\ЉNOZOHOG[@DCЉXHDZ]O[@DCЉFQ[AB„§\xa0'
+key_hit sdb\items\descriptions.sdb 261 '{ADLGDЉEZONEDADLBXV†ЉNAUЉMJSBXQЉDXЉ@J@DIDЉDZYLBUЉKQAЉ[DMNJGЉWXDXЉDKZY]„ЉhBNBFD†ЉDXЉBIZYRO]GQ_ЉFO]OC†Љ@DXDZQFBЉNOZOHOG[@BOЉFJAV]BR@BЉBIZJTXЉHЉ€kDIJXQZB‡hJCIJ@B€„§\xa0'
+key_hit sdb\items\descriptions.sdb 262 'hQ@DHJGGQCЉBMЉKZDGMQ†ЉWXDXЉRAOFЉGOEAD_DЉ[EZJHAUOX[UЉ[DЉ[HDBFBЉDKUMJGGD[XUFB„ЉgDЉHЉ[OZVOMGQOЉEOZONOA@BЉ[ЉWXBFЉGJЉIDADHOЉAY]ROЉGOЉ[DHJXV[U/§\xa0'
+key_hit sdb\items\descriptions.sdb 263 'hEDAGOЉEZBAB]GQCЉKZDGMDHQCЉDKZY]„ЉhЉFOZYЉ[HDB_Љ[ED[DKGD[XOC†ЉDGЉEDFDLOXЉHJFЉYKOZO]VЉ[HDTЉIDADHY„§\xa0'
+key_hit sdb\items\descriptions.sdb 264 'xJ@DCЉ@ZOE@BCЉRAOF†Љ@J@ЉWXDX†ЉEDFDLOXЉHJFЉH[OINJЉ[D_ZJGUXVЉKDNZD[XVЉNY_JЉBЉXZOMHQCЉZJ[[YND@„Љ`ZDFOЉXDID†ЉWXDЉBMNOABOЉGOЉABROGDЉ_YNDLO[XHOGGDCЉ\\OGGD[XB„§\xa0'
+key_hit sdb\items\descriptions.sdb 265 '\x7fDXBXOЉED]YH[XHDHJXVЉ[OKUЉHЉZDABЉGJ[AONGDIDЉEZBG\\J•ЉwXDXЉ[OZOKZUGJUЉNBJNOFJЉEDNJZBXЉHJFЉH[TЉ[HUMJGGYTЉ[ЉWXBFЉEDAGDXYЉDSYSOGBC‹§\xa0'
+key_hit sdb\items\descriptions.sdb 266 'hOAB@DAOEGQCЉMDADXDCЉRAOF„ЉgOЉ@JLNQCЉFDLOXЉEDMHDABXVЉ[OKOЉGD[BXVЉKZDGTЉXJ@DIDЉYZDHGU„§\xa0'
+key_hit sdb\items\descriptions.sdb 267 '`ZJ[BHJUЉMDADXJUЉNBJNOFJ„ЉgO[FDXZUЉGJЉHGORGTTЉ_ZYE@D[XV†ЉDGJЉ[YFOOXЉGOFGDIDЉMJSBXBXVЉHJRYЉIDADHY„§\xa0'
+key_hit sdb\items\descriptions.sdb 268 'gO[FDXZUЉGJЉHGORGTTЉGODKQ]GD[XV†ЉWXDXЉRAOFЉHEDAGOЉGJNOLGDЉMJSBXBXЉDXЉYNJZDHЉIDADHYЉ_DMUBGJ„§\xa0'
+key_hit sdb\items\descriptions.sdb 269 'hD[_BXBXOAVGJUЉNBJNOFJЉBMЉ@ZJ[GDIDЉFOXJAAJ„ЉdKAJNJOXЉYNBHBXOAVGQFBЉNAUЉEDNDKGQ_ЉEZONFOXDHЉMJSBXGQFBЉ[HDC[XHJFB„§\xa0'
+key_hit sdb\items\descriptions.sdb 270 '`ZOE@BCЉBЉGJNOLGQC†ЉWXDXЉEAJXBGDHQCЉRAOFЉDKAJNJOX†Љ@ЉXDFYЉLO†ЉGOMJYZUNGQFBЉ_YNDLO[XHOGGQFBЉND[XDBG[XHJFB„§\xa0'
+key_hit sdb\items\descriptions.sdb 271 'wXDЉYNBHBXOAVGDOЉEZDBMHONOGBOЉTHOABZGDIDЉB[@Y[[XHJЉ[DMNJGD†Љ@JLOX[U†ЉGOЉ[XDAV@DЉZJNBЉMJSBXQЉIDADHQ†Љ[@DAV@DЉZJNBЉOOЉY@ZJROGBU„§\xa0'
+key_hit sdb\items\descriptions.sdb 272 'wXDXЉRAOFЉBMЉKYAJXGDCЉ[XJABЉDKO[EO]BHJOXЉEDAGYTЉMJSBXYЉH[OCЉIDADHQ„Љ{EO\\BJAVGDЉ[DMNJGGQCЉ[ЉY]OXDFЉ[XZDOGBUЉ]OZOEGDCЉ@DZDK@BЉ]OADHO@J†ЉDGЉ[D]OXJOXЉHЉ[OKOЉYNDK[XHDЉBЉGJNOLGD[XV„Љ`ZDFOЉXDID†ЉXDXЉ^J@X†Љ]XDЉEZDXBHGB@ЉGOЉHBNBXЉHJROIDЉAB\\JЉFDLOXЉKQXVЉ[ЉY[EO_DFЉB[EDAVMDHJGЉNAUЉ@JZGJHJADHЉBЉDIZJKAOGBCЉKJG@DH„'
+key_hit sdb\items\descriptions.sdb 273 'eZD]GQCЉKYAJXGQCЉDKZY]„ЉaOID@†Љ_DZDRDЉ[FDXZBX[UЉGJЉIDADHO†ЉBЉMJSBSJOXЉOOЉDXЉYNJZDH„§\xa0'
+key_hit sdb\items\lit_names.sdb 253 'fJIB]O[@BCЉLOAOMGQCЉDKZY]'
+key_hit sdb\items\lit_names.sdb 254 'yGB@JAVGQCЉLOAOMGQCЉDKZY]'
+key_hit sdb\items\lit_names.sdb 255 'eZD@AUXQCЉLOAOMGQCЉDKZY]'
+key_hit sdb\items\lit_names.sdb 256 'nOZOHUGGQCЉRAOF'
+key_hit sdb\items\lit_names.sdb 257 'hDAROKGQCЉNOZOHUGGQCЉRAOF'
+key_hit sdb\items\lit_names.sdb 258 'fJIB]O[@BCЉNOZOHUGGQCЉRAOF'
+key_hit sdb\items\lit_names.sdb 259 'yGB@JAVGQCЉNOZOHUGGQCЉRAOF'
+key_hit sdb\items\lit_names.sdb 260 'eZD@AUXQCЉNOZOHUGGQCЉRAOF'
+key_hit sdb\items\lit_names.sdb 261 'nOZOHUGGQCЉDKZY]'
+key_hit sdb\items\lit_names.sdb 262 'kZDGMDHQCЉRAOF'
+key_hit sdb\items\lit_names.sdb 263 'kZDGMDHQCЉDKZY]'
+key_hit sdb\items\lit_names.sdb 264 '{OZOKZUGQCЉRAOF'
+key_hit sdb\items\lit_names.sdb 265 '{OZOKZUGJUЉNBJNOFJ'
+key_hit sdb\items\lit_names.sdb 266 'mDADXDCЉRAOF'
+key_hit sdb\items\lit_names.sdb 267 'mDADXJUЉNBJNOFJ'
+key_hit sdb\items\lit_names.sdb 268 'rAOFЉBMЉ@ZJ[GDIDЉFOXJAAJ'
+key_hit sdb\items\lit_names.sdb 269 'nBJNOFJЉBMЉ@ZJ[GDIDЉFOXJAAJ'
+key_hit sdb\items\lit_names.sdb 270 'eAJXBGDHQCЉRAOF'
+key_hit sdb\items\lit_names.sdb 271 'eAJXBGDHJUЉNBJNOFJ'
+key_hit sdb\items\lit_names.sdb 272 'kYAJXGQCЉRAOF'
+key_hit sdb\items\lit_names.sdb 273 'kYAJXGQCЉDKZY]'
+key_hit sdb\items\tech_names.sdb 253 'вжзх›хљ�х�х›'
+key_hit sdb\items\tech_names.sdb 254 'вжзх›хљ�х�х�'
+key_hit sdb\items\tech_names.sdb 255 'вжзх›хљ�х�х™'
+key_hit sdb\items\tech_names.sdb 256 'вжзх›хљ™х›'
+key_hit sdb\items\tech_names.sdb 257 'вжзх›хљ™х›х›'
+key_hit sdb\items\tech_names.sdb 258 'вжзх›хљ™х›х�'
+key_hit sdb\items\tech_names.sdb 259 'вжзх›хљ™х›х™'
+key_hit sdb\items\tech_names.sdb 260 'вжзх›хљ™х›хћ'
+key_hit sdb\items\tech_names.sdb 261 'вжзх›хљ™х�'
+key_hit sdb\items\tech_names.sdb 262 'вжзх›хљћх›'
+key_hit sdb\items\tech_names.sdb 263 'вжзх›хљћх�'
+key_hit sdb\items\tech_names.sdb 264 'вжзх›хљџх›'
+key_hit sdb\items\tech_names.sdb 265 'вжзх›хљџх�'
+key_hit sdb\items\tech_names.sdb 266 'вжзх›хљњх›'
+key_hit sdb\items\tech_names.sdb 267 'вжзх›хљњх�'
+key_hit sdb\items\tech_names.sdb 268 'вжзх›хљќх›'
+key_hit sdb\items\tech_names.sdb 269 'вжзх›хљќх�'
+key_hit sdb\items\tech_names.sdb 270 'вжзх›хљ’х›'
+key_hit sdb\items\tech_names.sdb 271 'вжзх›хљ’х�'
+key_hit sdb\items\tech_names.sdb 272 'вжзх›хљ“х›'
+key_hit sdb\items\tech_names.sdb 273 'вжзх›хљ“х�'
+key_hit sdb\persons\technames.sdb 253 'L0.P1003_Volshebnica_A'
+key_hit sdb\persons\technames.sdb 254 'L0.P1006_Bear_Leader'
+key_hit sdb\persons\technames.sdb 255 'L0.P1009_Chernobog_Follower'
+key_hit sdb\persons\technames.sdb 256 'L0.P1014_Feather_Girl'
+key_hit sdb\persons\technames.sdb 257 'L0.P1024_Koldun_P'
+key_hit sdb\persons\technames.sdb 258 'L0.P1034_Shurba-Hal'
+key_hit sdb\persons\technames.sdb 259 'L0.P1042_Wizard_Dublicator'
+key_hit sdb\persons\technames.sdb 260 'L0.P1043_Wizard_Prisoner'
+key_hit sdb\persons\technames.sdb 261 'L0.P1052_Dwarves_Doctors01'
+key_hit sdb\persons\technames.sdb 262 'L0.P1055_Dwaves_Wizards02'
+key_hit sdb\persons\technames.sdb 263 'L0.P1062_Hunters_Male04'
+key_hit sdb\persons\technames.sdb 264 'L0.P1063_Pilgrims_Male02'
+key_hit sdb\persons\technames.sdb 265 'L0.P1070_Traders_Male02'
+key_hit sdb\persons\technames.sdb 266 'L0.P1075_Wizards_Female02'
+key_hit sdb\persons\technames.sdb 267 'L0.P1080_InterWizards06'
+key_hit sdb\persons\technames.sdb 268 "L0.P1088_Caravan's_Drivers01"
+key_hit sdb\persons\technames.sdb 269 "L0.P1089_Caravan's_Drivers02"
+key_hit sdb\persons\technames.sdb 270 'L0.P1135_Mechanical_Wizards01'
+key_hit sdb\persons\technames.sdb 271 'L0.P1143_Scientific_mechanical_Male01'
+key_hit sdb\persons\technames.sdb 272 'L0.P1145_Scientific-mechanicals03'
+key_hit sdb\persons\technames.sdb 273 'L0.P1148_Smiths01'
+key_hit sdb\skills\recipe_smith.sdb 253 'шйъх›хљх�џџ'
+key_hit sdb\skills\recipe_smith.sdb 254 'шйъх›хљх�џњ'
+key_hit sdb\skills\recipe_smith.sdb 255 'шйъх›хљх�џќ'
+key_hit sdb\skills\recipe_smith.sdb 256 'шйъх›хљх�џ’'
+key_hit sdb\skills\recipe_smith.sdb 257 'шйъх›хљх�џ“'
+key_hit sdb\skills\recipe_smith.sdb 258 'шйъх›хљх�њљ'
+key_hit sdb\skills\recipe_smith.sdb 259 'шйъх›хљх�њ›'
+key_hit sdb\skills\recipe_smith.sdb 260 'шйъх›хљх�њ�'
+key_hit sdb\skills\recipe_smith.sdb 261 'шйъх›хљх�њ™'
+key_hit sdb\skills\recipe_smith.sdb 262 'шйъх›хљх�њћ'
+key_hit sdb\skills\recipe_smith.sdb 263 'шйъх›хљх�њџ'
+key_hit sdb\skills\recipe_smith.sdb 264 'шйъх›хљх�њњ'
+key_hit sdb\skills\recipe_smith.sdb 265 'шйъх›хљх�њќ'
+key_hit sdb\skills\recipe_smith.sdb 266 'шйъх›хљх�њ’'
+key_hit sdb\skills\recipe_smith.sdb 267 'шйъх›хљх�њ“'
+key_hit sdb\skills\recipe_smith.sdb 268 'шйъх›хљх�ќљ'
+key_hit sdb\skills\recipe_smith.sdb 269 'шйъх›хљх�ќ›'
+key_hit sdb\skills\recipe_smith.sdb 270 'шйъх›хљх�ќ�'
+key_hit sdb\skills\recipe_smith.sdb 271 'шйъх›хљх�ќ™'
+key_hit sdb\skills\recipe_smith.sdb 272 'шйъх›хљх�ќћ'
+key_hit sdb\skills\recipe_smith.sdb 273 'шйъх›хљх�ќџ'
+key_hit sdb\user_interface.sdb 253 'Светлоградский лес'
+key_hit sdb\user_interface.sdb 254 'Северные земли'
+key_hit sdb\user_interface.sdb 255 'Мертвые поля'
+key_hit sdb\user_interface.sdb 256 'Центральная равнина'
+key_hit sdb\user_interface.sdb 257 'Молчаливый лес'
+key_hit sdb\user_interface.sdb 258 'Охотничьи рощи'
+key_hit sdb\user_interface.sdb 259 'Пустошь'
+key_hit sdb\user_interface.sdb 260 'Южный лес'
+key_hit sdb\user_interface.sdb 261 'Восточные джунгли'
+key_hit sdb\user_interface.sdb 262 'Дикие холмы'
+key_hit sdb\user_interface.sdb 263 'Северные джунгли'
+key_hit sdb\user_interface.sdb 264 'Старая Марвия'
+key_hit sdb\user_interface.sdb 265 'Жестокие пески'
+key_hit sdb\user_interface.sdb 266 'Огнедышащая пустыня'
+key_hit sdb\user_interface.sdb 267 'Хищные джунгли'
+key_hit sdb\user_interface.sdb 268 'Лес огненной буки'
+key_hit sdb\user_interface.sdb 269 'Топкие болота'
+key_hit sdb\user_interface.sdb 270 'Восточный Турберн'
+key_hit sdb\user_interface.sdb 271 'Холмы грифонов'
+key_hit sdb\user_interface.sdb 272 'Мерзлые земли'
+key_hit sdb\user_interface.sdb 273 'Западный Турберн'
+exact_source_comment_matches 21
+comment_hit sdb\user_interface.sdb 253 'Светлоградский лес' script_ids [253]
+comment_hit sdb\user_interface.sdb 254 'Северные земли' script_ids [254]
+comment_hit sdb\user_interface.sdb 255 'Мертвые поля' script_ids [255]
+comment_hit sdb\user_interface.sdb 256 'Центральная равнина' script_ids [256]
+comment_hit sdb\user_interface.sdb 257 'Молчаливый лес' script_ids [257]
+comment_hit sdb\user_interface.sdb 258 'Охотничьи рощи' script_ids [258]
+comment_hit sdb\user_interface.sdb 259 'Пустошь' script_ids [259]
+comment_hit sdb\user_interface.sdb 260 'Южный лес' script_ids [260]
+comment_hit sdb\user_interface.sdb 261 'Восточные джунгли' script_ids [261]
+comment_hit sdb\user_interface.sdb 262 'Дикие холмы' script_ids [262]
+comment_hit sdb\user_interface.sdb 263 'Северные джунгли' script_ids [263]
+comment_hit sdb\user_interface.sdb 264 'Старая Марвия' script_ids [264]
+comment_hit sdb\user_interface.sdb 265 'Жестокие пески' script_ids [265]
+comment_hit sdb\user_interface.sdb 266 'Огнедышащая пустыня' script_ids [266]
+comment_hit sdb\user_interface.sdb 267 'Хищные джунгли' script_ids [267]
+comment_hit sdb\user_interface.sdb 268 'Лес огненной буки' script_ids [268]
+comment_hit sdb\user_interface.sdb 269 'Топкие болота' script_ids [269]
+comment_hit sdb\user_interface.sdb 270 'Восточный Турберн' script_ids [270]
+comment_hit sdb\user_interface.sdb 271 'Холмы грифонов' script_ids [271]
+comment_hit sdb\user_interface.sdb 272 'Мерзлые земли' script_ids [272]
+comment_hit sdb\user_interface.sdb 273 'Западный Турберн' script_ids [273]
+exact_comment_match_members ['sdb\\user_interface.sdb']
+exact_namespace_member sdb\user_interface.sdb size 8641 sha256 553bcd7385b3aaee52799e75e4a215b823ecc7712d57f18cbe229fcf3a00dcd2 record_count 310
+exact_region_id_text_joins 21
+region_join 253 'Светлоградский лес' sdb\user_interface.sdb
+region_join 254 'Северные земли' sdb\user_interface.sdb
+region_join 255 'Мертвые поля' sdb\user_interface.sdb
+region_join 256 'Центральная равнина' sdb\user_interface.sdb
+region_join 257 'Молчаливый лес' sdb\user_interface.sdb
+region_join 258 'Охотничьи рощи' sdb\user_interface.sdb
+region_join 259 'Пустошь' sdb\user_interface.sdb
+region_join 260 'Южный лес' sdb\user_interface.sdb
+region_join 261 'Восточные джунгли' sdb\user_interface.sdb
+region_join 262 'Дикие холмы' sdb\user_interface.sdb
+region_join 263 'Северные джунгли' sdb\user_interface.sdb
+region_join 264 'Старая Марвия' sdb\user_interface.sdb
+region_join 265 'Жестокие пески' sdb\user_interface.sdb
+region_join 266 'Огнедышащая пустыня' sdb\user_interface.sdb
+region_join 267 'Хищные джунгли' sdb\user_interface.sdb
+region_join 268 'Лес огненной буки' sdb\user_interface.sdb
+region_join 269 'Топкие болота' sdb\user_interface.sdb
+region_join 270 'Восточный Турберн' sdb\user_interface.sdb
+region_join 271 'Холмы грифонов' sdb\user_interface.sdb
+region_join 272 'Мерзлые земли' sdb\user_interface.sdb
+region_join 273 'Западный Турберн' sdb\user_interface.sdb

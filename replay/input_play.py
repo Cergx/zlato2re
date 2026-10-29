@@ -49,6 +49,7 @@ from entity_presentation import CONTROLLED_ACTOR_BINDING, EntityPresentation
 from host_data import pak_data_dir
 from scene_render import (DEBUG_MARK, Player, _composite_persons,
                           load_player_bmp, render_with_player)
+from ui_font import ui_font
 
 KEYMAP = {
     'right': (1, 0),
@@ -261,7 +262,7 @@ def overlay_dialogue(frame, lines, box=(12, 12, 1010, 235), speaker=None,
     from PIL import ImageDraw
     if not lines:
         return frame
-    font = _ui_font()
+    font = ui_font()
     if fit_to_content:
         margin = 8
         width = max(1, min(frame.width - margin * 2, 720))
@@ -435,28 +436,6 @@ def _dialogue_choice_for_digit(page, digit):
     selected_key = display_keys[digit]
     return selected_key if selected_key in selectable else None
 
-def _ui_font(size=18):
-    """A font that actually has Cyrillic, pinned so the frame is reproducible.
-
-    PIL's default bitmap font renders every Cyrillic character as a tofu box,
-    which silently produces an unreadable frame. The game ships no font file at
-    all, so the font is a port choice - and an unordered glob would make the
-    frame change with the OS font set. Try a fixed, verified order first and
-    only fall back to a scan.
-    """
-    import glob
-    from PIL import ImageFont
-    pinned = ['C:/Windows/Fonts/times.ttf', 'C:/Windows/Fonts/arial.ttf',
-              'C:/Windows/Fonts/tahoma.ttf', 'C:/Windows/Fonts/verdana.ttf']
-    candidates = pinned + sorted(glob.glob('C:/Windows/Fonts/*.ttf'))
-    for p in candidates:
-        try:
-            f = ImageFont.truetype(p, size)
-        except Exception:
-            continue
-        if f.getmask('Привет').getbbox():
-            return f
-    raise RuntimeError('no Cyrillic-capable font found')
 
 
 def _draw_journal_hint(image, text, rect, base_size):
@@ -471,7 +450,7 @@ def _draw_journal_hint(image, text, rect, base_size):
             or base_width <= 0 or base_height <= 0):
         return
     try:
-        font = _ui_font(14)
+        font = ui_font(14)
     except RuntimeError:
         return
     draw = ImageDraw.Draw(image)
@@ -2228,7 +2207,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         data = pak_data_dir()
         image = render_static_global_map(
             Pak(os.path.join(data, 'scripts.pak')),
-            Pak(os.path.join(data, 'engineres.pak')), scale=2)
+            Pak(os.path.join(data, 'engineres.pak')), scale=2,
+            sdb_pak=Pak(os.path.join(data, 'sdb.pak')))
         window = tkinter.Toplevel(root)
         window.title('Global map preview — PORT_ONLY')
         photo = ImageTk.PhotoImage(image, master=window)
@@ -2237,10 +2217,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         image_label.pack()
         notice = (
             'PORT_ONLY/UNKNOWN: static art and source pin/region coordinates '
-            'only. Region digits are string IDs; exact-magenta transparency '
-            'and the preview font are viewer choices. No current location, '
-            'selection, route, or WD_LoadArea/area-transfer behavior is '
-            'implemented; native draw semantics UNKNOWN.')
+            'only. Displayed names use the exact packaged '
+            'region_names.scr / sdb\\user_interface.sdb crosswalk; native '
+            'map-renderer lookup is not established. Label font/layout and '
+            'exact-magenta transparency are viewer choices. No current '
+            'location, selection, route, or area-transfer behavior is '
+            'implemented.')
         tkinter.Label(window, text=notice, wraplength=image.width).pack(
             padx=8, pady=6)
         tkinter.Button(

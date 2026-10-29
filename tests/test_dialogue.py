@@ -236,12 +236,13 @@ class TestDialogueSurface(unittest.TestCase):
 
     def test_fitted_dialogue_draws_the_final_wrapped_word_and_refuses_overflow(self):
         from PIL import Image, ImageChops, ImageDraw
-        from input_play import _ui_font, _wrap_dialogue, overlay_dialogue
+        from input_play import _wrap_dialogue, overlay_dialogue
+        from ui_font import ui_font
 
         size = (495, 371)
         marker = 'ПОЛНЫЙ_ТЕКСТ'
         text = 'Ресурсная фраза ' * 30 + marker
-        font = _ui_font()
+        font = ui_font()
         width = min(size[0] - 16, 720)
         wrapped = _wrap_dialogue([text], font, width - 20)
         self.assertGreater(len(wrapped), 1)

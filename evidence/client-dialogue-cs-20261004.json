@@ -26762,5 +26762,189 @@
     },
     "scope": "Calculated PORT_ONLY foreground-free terminal only; no game launch or native dialogue/cancellation/audio claim.",
     "review": "Early re-strategist @slow review triggered by achieved acceptance; continue under the verified executable decision. Whole project incomplete."
+  },
+  "C087_ITER1407_PORT_ONLY_GLOBALMAP_NAMES": {
+    "cycle_id": "RE-C087",
+    "cycle_revision": 1,
+    "iteration": 1407,
+    "outcome": "completed",
+    "counted_start": true,
+    "claim": "Readable exact packaged region labels are integrated into the existing static global-map preview; this is calculated PORT_ONLY viewer behavior, not a native renderer claim.",
+    "package_crosswalk": {
+      "region_resource": {
+        "member": "scripts\\globalmap\\region_names.scr",
+        "size": 1063,
+        "entry_offset": 1675404,
+        "codec": 1,
+        "sha256": "4e14bf0f5cecb40e9e1f5f19b0fd757b66eefb08b26a8fd5eec726fdc61f045e"
+      },
+      "string_table": {
+        "member": "sdb\\user_interface.sdb",
+        "uncompressed_size": 8641,
+        "data_offset": 538845,
+        "codec": 1,
+        "compressed_size": 3994,
+        "record_count": 310,
+        "payload_sha256": "553bcd7385b3aaee52799e75e4a215b823ecc7712d57f18cbe229fcf3a00dcd2"
+      },
+      "scan": {
+        "region_ids": [
+          253,
+          254,
+          255,
+          256,
+          257,
+          258,
+          259,
+          260,
+          261,
+          262,
+          263,
+          264,
+          265,
+          266,
+          267,
+          268,
+          269,
+          270,
+          271,
+          272,
+          273
+        ],
+        "exact_source_comment_matches": 21,
+        "only_exact_match_member": "sdb\\user_interface.sdb",
+        "all_sdb_members_scanned": 45,
+        "records_scanned": 21518,
+        "all_occurrences_for_ids_253_through_273": 189,
+        "region_script_declares_string_namespace": false,
+        "raw_cp1251_bytes_and_full_crosswalk": "runs/iteration1407-c087-globalmap-name-join/namespace_probe.json"
+      },
+      "map_ui_resource": {
+        "member": "scripts\\ui\\globalmap.scr",
+        "size": 835,
+        "entry_offset": 2985328,
+        "codec": 1,
+        "sha256": "e7ab56e60e17148e2f98dcc64e71aa48287f85ac292a53b677c6a9dc2e170d93"
+      },
+      "configured_archives": {
+        "scripts.pak": {
+          "size": 3000694,
+          "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+        },
+        "sdb.pak": {
+          "size": 542847,
+          "sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+        },
+        "engineres.pak": {
+          "size": 49247901,
+          "sha256": "3094dd15b99ac3c0167f7d1f8c7761db0e787544fb9eb01a85082c852278c737"
+        }
+      },
+      "raw_bytes_and_full_crosswalk": "runs/iteration1407-c087-globalmap-name-join/namespace_probe.json"
+    },
+    "implementation": {
+      "replay/global_map.py": "248ae277d68069f1355c6b021e441f4817d860c7c41a41ad3bf1b26b25367a91",
+      "replay/sound_map.py": "ab8eb3eaf637c9f59ec3fffd2405ad939ce8640b1acf6858d40f6b0d5c546319",
+      "replay/ui_font.py": "e702ad3b05c7e1f6904ba0d6ff7ece90b3c9b72f1a2f85cc4705f5bf844e42c6",
+      "replay/input_play.py": "9f362aded5ed55b69974fbdd36e6ffc7b0e146f3b522ba341d8ed43e02f72ce4",
+      "tests/test_global_map.py": "0163d0a822b1847f661b0255f5dac123b60d597c6d06a2ad72a7bfe906de4c13",
+      "ui_harness_sha256": "51d0fea2b9d060e090d9843c9f8071a8245b101c44bd29a393cbef3063735039",
+      "guarded_source_harness_sha256": "b043f22461c0f5d3347544019235c7a405e886ae5c4820f0626feae9a09f4f20"
+    },
+    "consumer_acceptance": {
+      "actual_tk": {
+        "evidence": "runs/iteration1407-c087-globalmap-name-join/gui/globalmap-ui-acceptance.json",
+        "surface": "replay.input_play.main with actual Tk controls and desktop ImageGrab; calculated l1_3 viewer only",
+        "first_window_screenshot": "runs/iteration1407-c087-globalmap-name-join/gui/global-map-first-window.png",
+        "reopened_window_screenshot": "runs/iteration1407-c087-globalmap-name-join/gui/global-map-reopened-window.png",
+        "post_movement_screenshot": "runs/iteration1407-c087-globalmap-name-join/gui/viewer-after-map-movement.png",
+        "window_dimensions": [
+          818,
+          701
+        ],
+        "map_surface_dimensions": [
+          800,
+          600
+        ],
+        "window_and_surface_fully_visible": true,
+        "readable_cyrillic_labels_visually_observed": true,
+        "pixel_comparator_use": "diagnostic only; desktop Tk pixels differ from the PIL reference pipeline and did not classify the label; retained screenshots provide the visual evidence",
+        "same_session_close_reopen_preserved_state": true,
+        "preserved_state_sample": {
+          "owner": "Hero",
+          "money": 1000,
+          "item": {
+            "kind": 18,
+            "item_reference": 812,
+            "amount": 1000
+          },
+          "script_state": {},
+          "quests": {
+            "roots": [],
+            "pending": []
+          },
+          "diary_roots": [],
+          "clock_active": false,
+          "clock_control": "Resume calculated clock (PORT_ONLY)",
+          "player_position_before_movement": [
+            2088,
+            1566
+          ]
+        },
+        "required_source_fault": {
+          "injected_fault": "Pak.read raises KeyError only for sdb\\user_interface.sdb",
+          "exception": "ValueError",
+          "message": "required global-map string table is missing: sdb\\user_interface.sdb",
+          "no_partial_window_or_photo": true,
+          "same_session_state_preserved": true,
+          "exact_callable_restored": true,
+          "same_button_and_command_retry_succeeded": true
+        },
+        "ordinary_movement": {
+          "entrypoint": "Tk bind_all('<Key>', on_key)",
+          "key": "Right",
+          "before": [
+            2088,
+            1566
+          ],
+          "after": [
+            2100,
+            1566
+          ],
+          "core_state_preserved": true
+        },
+        "clean_exit": true,
+        "game_or_dxwnd_launched": false
+      },
+      "guarded_source_refusal": {
+        "evidence": "runs/iteration1407-c087-globalmap-name-join/guarded-source-refusal.json",
+        "project_local_copy_only": true,
+        "removed_member": "sdb\\user_interface.sdb",
+        "remaining_sdb_members": 44,
+        "unmodified_members_crosschecked": 44,
+        "no_patch_rebuilds_byte_identical": true,
+        "named_refusal": "required global-map string table is missing: sdb\\user_interface.sdb",
+        "restore_same_archive_path": true,
+        "restored_archive_byte_identical": true,
+        "fresh_reader_and_renderer_match_baseline": true,
+        "configured_authoritative_inputs_unchanged": true
+      },
+      "focused_tests": "python -B -m unittest tests.test_global_map tests.test_dialogue: 15 tests OK."
+    },
+    "scope_and_limits": {
+      "reproduced_product_regressions": [],
+      "planned_product_capability_gap": "Native map-renderer string lookup is unproven. Current location, selection, routes, transfer, exact native font/layout, and exact-magenta behavior remain unsupported PORT_ONLY viewer choices.",
+      "historical_observer_or_query_limits": [
+        "The rendered preview is a static calculated PORT_ONLY surface, not native game output.",
+        "Desktop capture/PIL pixel differences make the image comparator diagnostic only; screenshots were visually inspected."
+      ],
+      "new_checker_or_query_failures": [
+        "A dialogue continuation attempt raised the existing fitted-content overflow ValueError (182px required, 166px available); the unchanged C087 acceptance permits ordinary dialogue OR movement, so acceptance continued through the real Right-key movement route instead."
+      ],
+      "new_requirements_or_test_floor": false
+    },
+    "product_evidence": "evidence/product-iteration-1407.json",
+    "iteration_report": "runs/iteration1407-c087-globalmap-name-join/iteration-report.md",
+    "review": "All unchanged C087 acceptance gates passed; request an early verified re-strategist @slow review and continue under its executable decision."
   }
 }

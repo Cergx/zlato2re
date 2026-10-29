@@ -1,0 +1,116 @@
+{
+  "run_id": "iteration1407-c087-globalmap-name-join",
+  "guarded_root": "runs/iteration1407-c087-globalmap-name-join/guarded-source",
+  "redirect_environment_key": "ZLATO2RE_AUTHORITATIVE_ZLATO2",
+  "redirected_data_path": "runs/iteration1407-c087-globalmap-name-join/guarded-source/Data",
+  "game_or_dxwnd_launched": false,
+  "source_archives_before": {
+    "scripts.pak": {
+      "path": "configured pak_data_dir/scripts.pak",
+      "size": 3000694,
+      "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+    },
+    "engineres.pak": {
+      "path": "configured pak_data_dir/engineres.pak",
+      "size": 49247901,
+      "sha256": "3094dd15b99ac3c0167f7d1f8c7761db0e787544fb9eb01a85082c852278c737"
+    },
+    "sdb.pak": {
+      "path": "configured pak_data_dir/sdb.pak",
+      "size": 542847,
+      "sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+    }
+  },
+  "source_archives_after": {
+    "scripts.pak": {
+      "path": "configured pak_data_dir/scripts.pak",
+      "size": 3000694,
+      "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+    },
+    "engineres.pak": {
+      "path": "configured pak_data_dir/engineres.pak",
+      "size": 49247901,
+      "sha256": "3094dd15b99ac3c0167f7d1f8c7761db0e787544fb9eb01a85082c852278c737"
+    },
+    "sdb.pak": {
+      "path": "configured pak_data_dir/sdb.pak",
+      "size": 542847,
+      "sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+    }
+  },
+  "guarded_archives_after_restore": {
+    "scripts.pak": {
+      "path": "runs/iteration1407-c087-globalmap-name-join/guarded-source/Data/scripts.pak",
+      "size": 3000694,
+      "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+    },
+    "engineres.pak": {
+      "path": "runs/iteration1407-c087-globalmap-name-join/guarded-source/Data/engineres.pak",
+      "size": 49247901,
+      "sha256": "3094dd15b99ac3c0167f7d1f8c7761db0e787544fb9eb01a85082c852278c737"
+    },
+    "sdb.pak": {
+      "path": "runs/iteration1407-c087-globalmap-name-join/guarded-source/Data/sdb.pak",
+      "size": 542847,
+      "sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+    }
+  },
+  "no_patch_rebuild_controls": {
+    "scripts.pak": {
+      "byte_identical": true,
+      "size": 3000694,
+      "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+    },
+    "engineres.pak": {
+      "byte_identical": true,
+      "size": 49247901,
+      "sha256": "3094dd15b99ac3c0167f7d1f8c7761db0e787544fb9eb01a85082c852278c737"
+    },
+    "sdb.pak": {
+      "byte_identical": true,
+      "size": 542847,
+      "sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+    }
+  },
+  "modified_sdb": {
+    "path": "runs/iteration1407-c087-globalmap-name-join/guarded-source/Data/sdb.pak",
+    "sha256_at_refusal": "efbb2f664cd983deacfb832b81e83f2252bf37c76859147119da30c09e3562a7",
+    "size_at_refusal": 538811,
+    "removed_exact_member": "sdb\\user_interface.sdb",
+    "remaining_member_count": 44,
+    "source_member_occurrences": 1,
+    "unmodified_members_crosschecked": 44
+  },
+  "baseline": {
+    "fresh_sdb_member_sha256": "553bcd7385b3aaee52799e75e4a215b823ecc7712d57f18cbe229fcf3a00dcd2",
+    "map_size": [
+      800,
+      600
+    ],
+    "map_pixels_sha256": "703fb0cae32500aac2fab4b444b97efa937081b3f27bf9a51c42b0c2f1fe2e17"
+  },
+  "refusal": {
+    "exception_type": "ValueError",
+    "message": "required global-map string table is missing: sdb\\user_interface.sdb",
+    "exact_named_refusal": true
+  },
+  "restoration": {
+    "same_archive_path": "runs/iteration1407-c087-globalmap-name-join/guarded-source/Data/sdb.pak",
+    "same_path": true,
+    "byte_identical_to_original": true,
+    "restored_copy_identity": {
+      "path": "runs/iteration1407-c087-globalmap-name-join/guarded-source/Data/sdb.pak",
+      "size": 542847,
+      "sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+    },
+    "restored_member_sha256": "553bcd7385b3aaee52799e75e4a215b823ecc7712d57f18cbe229fcf3a00dcd2",
+    "fresh_reader_member_sha256": "553bcd7385b3aaee52799e75e4a215b823ecc7712d57f18cbe229fcf3a00dcd2",
+    "fresh_renderer_pixels_sha256": "703fb0cae32500aac2fab4b444b97efa937081b3f27bf9a51c42b0c2f1fe2e17",
+    "baseline_renderer_recovered": true,
+    "authoritative_inputs_unchanged": true
+  },
+  "limits": [
+    "The project-local guarded PAK copy stands in for configured immutable input only inside the scoped environment redirect.",
+    "Native global-map lookup behavior remains unknown; this is a PORT_ONLY renderer refusal/retry test."
+  ]
+}

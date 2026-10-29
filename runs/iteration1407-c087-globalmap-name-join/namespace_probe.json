@@ -1,0 +1,1800 @@
+{
+  "archives": {
+    "scripts.pak": {
+      "configured_source_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "staged_copy_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "size": 3000694,
+      "staged_path": "runtime/disposable/pak/scripts.pak"
+    },
+    "sdb.pak": {
+      "configured_source_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "staged_copy_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "size": 542847,
+      "staged_path": "runtime/disposable/pak/sdb.pak"
+    }
+  },
+  "region_resource": {
+    "member": "scripts\\globalmap\\region_names.scr",
+    "size": 1063,
+    "entry_offset": 1675404,
+    "codec": 1,
+    "compressed_size": 507,
+    "sha256": "4e14bf0f5cecb40e9e1f5f19b0fd757b66eefb08b26a8fd5eec726fdc61f045e",
+    "raw_payload_hex": "666f6e745f6e616d653a090922676c6f62616c5f6d61705f726567696f6e73220d0a666f6e745f636f6c6f723a0909333020313920300d0a0d0a726567696f6e5f6e616d653a09353409333230090932353309092f2f20d1e2e5f2ebeee3f0e0e4f1eae8e920ebe5f10d0a726567696f6e5f6e616d653a0932383809313034090932353409092f2f20d1e5e2e5f0edfbe520e7e5ecebe809090d0a726567696f6e5f6e616d653a0935343209313230090932353509092f2f20cce5f0f2e2fbe520efeeebff0d0a726567696f6e5f6e616d653a0932343509333735090932353609092f2f20d6e5edf2f0e0ebfcede0ff20f0e0e2ede8ede00d0a726567696f6e5f6e616d653a0931373909343930090932353709092f2f20cceeebf7e0ebe8e2fbe920ebe5f109090d0a726567696f6e5f6e616d653a0935333009343535090932353809092f2f20cef5eef2ede8f7fce820f0eef9e809090d0a726567696f6e5f6e616d653a0937343109353030090932353909092f2f20cff3f1f2eef8fc0d0a726567696f6e5f6e616d653a0935333809363437090932363009092f2f20dee6edfbe920ebe5f10d0a726567696f6e5f6e616d653a0939393509363135090932363109092f2f20c2eef1f2eef7edfbe520e4e6f3ede3ebe80d0a726567696f6e5f6e616d653a203130353809333330090932363209092f2f20c4e8eae8e520f5eeebecfb0d0a726567696f6e5f6e616d653a203132353309323134090932363309092f2f20d1e5e2e5f0edfbe520e4e6f3ede3ebe80d0a726567696f6e5f6e616d653a203131363809353037090932363409092f2f20d1f2e0f0e0ff20cce0f0e2e8ff0d0a726567696f6e5f6e616d653a203132383209373730090932363509092f2f20c6e5f1f2eeeae8e520efe5f1eae80d0a726567696f6e5f6e616d653a203132363809393332090932363609092f2f20cee3ede5e4fbf8e0f9e0ff20eff3f1f2fbedff0d0a726567696f6e5f6e616d653a203130383409373434090932363709092f2f20d5e8f9edfbe520e4e6f3ede3ebe80d0a726567696f6e5f6e616d653a0937363909383137090932363809092f2f20cbe5f120eee3ede5ededeee920e1f3eae809090d0a726567696f6e5f6e616d653a0938303909393135090932363909092f2f20d2eeefeae8e520e1eeebeef2e00d0a726567696f6e5f6e616d653a0935303009393235090932373009092f2f20c2eef1f2eef7edfbe920d2f3f0e1e5f0ed0d0a726567696f6e5f6e616d653a0931383809383039090932373109092f2f20d5eeebecfb20e3f0e8f4eeedeee20d0a726567696f6e5f6e616d653a093331390931303138090932373209092f2f20cce5f0e7ebfbe520e7e5ecebe809090d0a726567696f6e5f6e616d653a0931343809393535090932373309092f2f20c7e0efe0e4edfbe920d2f3f0e1e5f0ed09090d0a09090d0a0d0a0d0a0d0a0d0a0d0a",
+    "decoded_cp1251_text": "font_name:\t\t\"global_map_regions\"\r\nfont_color:\t\t30 19 0\r\n\r\nregion_name:\t54\t320\t\t253\t\t// Светлоградский лес\r\nregion_name:\t288\t104\t\t254\t\t// Северные земли\t\t\r\nregion_name:\t542\t120\t\t255\t\t// Мертвые поля\r\nregion_name:\t245\t375\t\t256\t\t// Центральная равнина\r\nregion_name:\t179\t490\t\t257\t\t// Молчаливый лес\t\t\r\nregion_name:\t530\t455\t\t258\t\t// Охотничьи рощи\t\t\r\nregion_name:\t741\t500\t\t259\t\t// Пустошь\r\nregion_name:\t538\t647\t\t260\t\t// Южный лес\r\nregion_name:\t995\t615\t\t261\t\t// Восточные джунгли\r\nregion_name: 1058\t330\t\t262\t\t// Дикие холмы\r\nregion_name: 1253\t214\t\t263\t\t// Северные джунгли\r\nregion_name: 1168\t507\t\t264\t\t// Старая Марвия\r\nregion_name: 1282\t770\t\t265\t\t// Жестокие пески\r\nregion_name: 1268\t932\t\t266\t\t// Огнедышащая пустыня\r\nregion_name: 1084\t744\t\t267\t\t// Хищные джунгли\r\nregion_name:\t769\t817\t\t268\t\t// Лес огненной буки\t\t\r\nregion_name:\t809\t915\t\t269\t\t// Топкие болота\r\nregion_name:\t500\t925\t\t270\t\t// Восточный Турберн\r\nregion_name:\t188\t809\t\t271\t\t// Холмы грифонов\r\nregion_name:\t319\t1018\t\t272\t\t// Мерзлые земли\t\t\r\nregion_name:\t148\t955\t\t273\t\t// Западный Турберн\t\t\r\n\t\t\r\n\r\n\r\n\r\n\r\n\r\n",
+    "records": [
+      {
+        "x": 54,
+        "y": 320,
+        "string_id": 253,
+        "source_comment": "Светлоградский лес"
+      },
+      {
+        "x": 288,
+        "y": 104,
+        "string_id": 254,
+        "source_comment": "Северные земли"
+      },
+      {
+        "x": 542,
+        "y": 120,
+        "string_id": 255,
+        "source_comment": "Мертвые поля"
+      },
+      {
+        "x": 245,
+        "y": 375,
+        "string_id": 256,
+        "source_comment": "Центральная равнина"
+      },
+      {
+        "x": 179,
+        "y": 490,
+        "string_id": 257,
+        "source_comment": "Молчаливый лес"
+      },
+      {
+        "x": 530,
+        "y": 455,
+        "string_id": 258,
+        "source_comment": "Охотничьи рощи"
+      },
+      {
+        "x": 741,
+        "y": 500,
+        "string_id": 259,
+        "source_comment": "Пустошь"
+      },
+      {
+        "x": 538,
+        "y": 647,
+        "string_id": 260,
+        "source_comment": "Южный лес"
+      },
+      {
+        "x": 995,
+        "y": 615,
+        "string_id": 261,
+        "source_comment": "Восточные джунгли"
+      },
+      {
+        "x": 1058,
+        "y": 330,
+        "string_id": 262,
+        "source_comment": "Дикие холмы"
+      },
+      {
+        "x": 1253,
+        "y": 214,
+        "string_id": 263,
+        "source_comment": "Северные джунгли"
+      },
+      {
+        "x": 1168,
+        "y": 507,
+        "string_id": 264,
+        "source_comment": "Старая Марвия"
+      },
+      {
+        "x": 1282,
+        "y": 770,
+        "string_id": 265,
+        "source_comment": "Жестокие пески"
+      },
+      {
+        "x": 1268,
+        "y": 932,
+        "string_id": 266,
+        "source_comment": "Огнедышащая пустыня"
+      },
+      {
+        "x": 1084,
+        "y": 744,
+        "string_id": 267,
+        "source_comment": "Хищные джунгли"
+      },
+      {
+        "x": 769,
+        "y": 817,
+        "string_id": 268,
+        "source_comment": "Лес огненной буки"
+      },
+      {
+        "x": 809,
+        "y": 915,
+        "string_id": 269,
+        "source_comment": "Топкие болота"
+      },
+      {
+        "x": 500,
+        "y": 925,
+        "string_id": 270,
+        "source_comment": "Восточный Турберн"
+      },
+      {
+        "x": 188,
+        "y": 809,
+        "string_id": 271,
+        "source_comment": "Холмы грифонов"
+      },
+      {
+        "x": 319,
+        "y": 1018,
+        "string_id": 272,
+        "source_comment": "Мерзлые земли"
+      },
+      {
+        "x": 148,
+        "y": 955,
+        "string_id": 273,
+        "source_comment": "Западный Турберн"
+      }
+    ],
+    "direct_string_namespace_declared_in_script": false
+  },
+  "globalmap_ui_resource": {
+    "member": "scripts\\ui\\globalmap.scr",
+    "size": 835,
+    "entry_offset": 2985328,
+    "codec": 1,
+    "compressed_size": 339,
+    "sha256": "e7ab56e60e17148e2f98dcc64e71aa48287f85ac292a53b677c6a9dc2e170d93",
+    "raw_payload_hex": "23494e434c5544452022736372697074735c696e636c7564655c7363726970745f74797065732e6167652e68220d0a0d0a0d0a2f2f20627574746f6e20657869740d0a4f424a4543545f53544152540d0a4f424a4543545f494420310d0a4f424a4543545f54595045204755495f53494d504c455f425554544f4e0d0a4f424a4543545f56495349424c4520545255450d0a4f424a4543545f454e41424c454420545255450d0a4f424a4543545f4c4f475f5452414e53504152454e542046414c53450d0a4f424a4543545f5649535f5452414e53504152454e5420545255450d0a4f424a4543545f4c454654203935350d0a4f424a4543545f544f50203730300d0a4f424a4543545f57494454482036370d0a4f424a4543545f4845494748542036330d0a494d4147455f424153452022220d0a494d4147455f4c4947485445442022656e67696e657265735c676c6f62616c6d61705c696e746572666163655c6c627574746f6e220d0a494d4147455f505245535345442022656e67696e657265735c676c6f62616c6d61705c696e746572666163655c70627574746f6e220d0a494d4147455f4144444954494f4e414c2022220d0a504c41595f4f4e5f434c49434b090922736f756e64735c75695c696e76656e746f72795c6f6b63616e63656c636c69636b220d0a4f424a4543545f454e440d0a0d0a2f2f2043616c656e6461720d0a4f424a4543545f53544152540d0a4f424a4543545f494420320d0a4f424a4543545f54595045204755495f53494d504c455f425554544f4e0d0a4f424a4543545f56495349424c4520545255450d0a4f424a4543545f454e41424c454420545255450d0a4f424a4543545f4c4f475f5452414e53504152454e542046414c53450d0a4f424a4543545f5649535f5452414e53504152454e5420545255450d0a4f424a4543545f4c45465420320d0a4f424a4543545f544f50203639370d0a4f424a4543545f5749445448203137360d0a4f424a4543545f4845494748542036360d0a494d4147455f424153452022220d0a494d4147455f4c4947485445442022220d0a494d4147455f505245535345442022220d0a494d4147455f4144444954494f4e414c2022220d0a4f424a4543545f454e440d0a0d0a0d0a0d0a",
+    "cp1251_text": "#INCLUDE \"scripts\\include\\script_types.age.h\"\r\n\r\n\r\n// button exit\r\nOBJECT_START\r\nOBJECT_ID 1\r\nOBJECT_TYPE GUI_SIMPLE_BUTTON\r\nOBJECT_VISIBLE TRUE\r\nOBJECT_ENABLED TRUE\r\nOBJECT_LOG_TRANSPARENT FALSE\r\nOBJECT_VIS_TRANSPARENT TRUE\r\nOBJECT_LEFT 955\r\nOBJECT_TOP 700\r\nOBJECT_WIDTH 67\r\nOBJECT_HEIGHT 63\r\nIMAGE_BASE \"\"\r\nIMAGE_LIGHTED \"engineres\\globalmap\\interface\\lbutton\"\r\nIMAGE_PRESSED \"engineres\\globalmap\\interface\\pbutton\"\r\nIMAGE_ADDITIONAL \"\"\r\nPLAY_ON_CLICK\t\t\"sounds\\ui\\inventory\\okcancelclick\"\r\nOBJECT_END\r\n\r\n// Calendar\r\nOBJECT_START\r\nOBJECT_ID 2\r\nOBJECT_TYPE GUI_SIMPLE_BUTTON\r\nOBJECT_VISIBLE TRUE\r\nOBJECT_ENABLED TRUE\r\nOBJECT_LOG_TRANSPARENT FALSE\r\nOBJECT_VIS_TRANSPARENT TRUE\r\nOBJECT_LEFT 2\r\nOBJECT_TOP 697\r\nOBJECT_WIDTH 176\r\nOBJECT_HEIGHT 66\r\nIMAGE_BASE \"\"\r\nIMAGE_LIGHTED \"\"\r\nIMAGE_PRESSED \"\"\r\nIMAGE_ADDITIONAL \"\"\r\nOBJECT_END\r\n\r\n\r\n\r\n"
+  },
+  "sdb_archive": {
+    "total_sdb_members": 45,
+    "total_records_scanned": 21518,
+    "keys_253_through_273_occurrence_count": 189,
+    "distinct_region_ids_covered_by_key_only_scan": [
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273
+    ],
+    "uncovered_region_ids": [],
+    "all_key_occurrences": [
+      {
+        "name": "sdb\\dialogs\\dialogsphrases.sdb",
+        "key": 253,
+        "text": "Как же это?"
+      },
+      {
+        "name": "sdb\\dialogs\\dialogsphrases.sdb",
+        "key": 254,
+        "text": "Вот она... "
+      },
+      {
+        "name": "sdb\\dialogs\\dialogsphrases.sdb",
+        "key": 255,
+        "text": "Не буду я тебе помогать, живодер! Пока!"
+      },
+      {
+        "name": "sdb\\dialogs\\dialogsphrases.sdb",
+        "key": 256,
+        "text": "Тебе надо пойти и принести мне пятнадцать туш горных козлов. Сделаешь?"
+      },
+      {
+        "name": "sdb\\dialogs\\dialogsphrases.sdb",
+        "key": 257,
+        "text": "*Раздается ужасный скрип и прямо из воздуха рядом с вами появляется призрачный воин. Он смотрит на вас пронзительным взглядом своих глаз и, кажется, выжидает несколько секунд, прежде чем напасть на вас*"
+      },
+      {
+        "name": "sdb\\dialogs\\dialogsphrases.sdb",
+        "key": 258,
+        "text": "Не сделаю. Для таких, как ты я никогда ничего не сделаю! "
+      },
+      {
+        "name": "sdb\\dialogs\\dialogsphrases.sdb",
+        "key": 259,
+        "text": "Считай, что ты нарвался на неприятности..."
+      },
+      {
+        "name": "sdb\\dialogs\\dialogsphrases.sdb",
+        "key": 260,
+        "text": "Извини... Я уже ухожу..."
+      },
+      {
+        "name": "sdb\\dialogs\\dialogsphrases.sdb",
+        "key": 261,
+        "text": "Хм... Понятно. Ну, пока."
+      },
+      {
+        "name": "sdb\\dialogs\\dialogsphrases.sdb",
+        "key": 262,
+        "text": "Я не могу разговаривать с тобой друг. У меня полно дел."
+      },
+      {
+        "name": "sdb\\dialogs\\dialogsphrases.sdb",
+        "key": 263,
+        "text": "Ну, что? Принес туши?"
+      },
+      {
+        "name": "sdb\\dialogs\\dialogsphrases.sdb",
+        "key": 264,
+        "text": "Нет еще..."
+      },
+      {
+        "name": "sdb\\dialogs\\dialogsphrases.sdb",
+        "key": 265,
+        "text": "Да, получай свое сырье!"
+      },
+      {
+        "name": "sdb\\dialogs\\dialogsphrases.sdb",
+        "key": 266,
+        "text": "А то... Вот, получай свои туши..."
+      },
+      {
+        "name": "sdb\\dialogs\\dialogsphrases.sdb",
+        "key": 267,
+        "text": "Я не могу разговаривать с тобой друг. У меня полно дел. "
+      },
+      {
+        "name": "sdb\\dialogs\\dialogsphrases.sdb",
+        "key": 268,
+        "text": "А... Ну, это ты лучше со Старкардом поговори. Насколько я знаю, он приблизился к ним ближе всех нас. Правда, я не знаю, где его можно найти - офицеры его ранга всегда несут службу в разных местах..."
+      },
+      {
+        "name": "sdb\\dialogs\\dialogsphrases.sdb",
+        "key": 269,
+        "text": "Очень он плохой человек, парень. Мы все думаем, что он ворует наши деньги..."
+      },
+      {
+        "name": "sdb\\dialogs\\dialogsphrases.sdb",
+        "key": 270,
+        "text": "Понятно... Ну ладно."
+      },
+      {
+        "name": "sdb\\dialogs\\dialogsphrases.sdb",
+        "key": 271,
+        "text": "Отвали, мальчик... *уйти*"
+      },
+      {
+        "name": "sdb\\dialogs\\dialogsphrases.sdb",
+        "key": 272,
+        "text": "Помогу... А что особенного в этом ноже?"
+      },
+      {
+        "name": "sdb\\dialogs\\dialogsphrases.sdb",
+        "key": 273,
+        "text": "*Несколько минут он не может промолвить ни слова* Ты! Ты сделал это!!! Ты свергнул власть кровопийц! Теперь Джултхан будет наш! Я даю сигнал о начале восстания! *на несколько минут он убегает и возвращается очень возбужденный* Наши люди вышли на улицы города! Сейчас прольется кровь императорских псов! Мой долг зовет меня в бой! Прощай, друг, и присоединяйся к нам! *Юнос убегает*"
+      },
+      {
+        "name": "sdb\\diary\\single_quest_lit.sdb",
+        "key": 253,
+        "text": "Начальник охраны светлоградского Храма Героев Полковник Драгош сказал, что выдаст мне оружие, если я принесу ему разрешение на это от Верховного Жреца Котара."
+      },
+      {
+        "name": "sdb\\diary\\single_quest_lit.sdb",
+        "key": 254,
+        "text": "Полковник Драгош внял моим аргументам и сказал, что я могу получить снаряжение у заведующего складом."
+      },
+      {
+        "name": "sdb\\diary\\single_quest_lit.sdb",
+        "key": 255,
+        "text": "Верховный Жрец дал мне разрешение на получение оружия. Теперь необходимо вновь поговорить с полковником Драгошем."
+      },
+      {
+        "name": "sdb\\diary\\single_quest_lit.sdb",
+        "key": 256,
+        "text": "На складе я выбрал понравившееся мне оружие, и взял его с собой в дорогу."
+      },
+      {
+        "name": "sdb\\diary\\single_quest_lit.sdb",
+        "key": 257,
+        "text": "Проба сил"
+      },
+      {
+        "name": "sdb\\diary\\single_quest_lit.sdb",
+        "key": 258,
+        "text": "Зазывала расположенного у ворот Светлограда цирка-шапито пригласил меня попробовать свои силы в рукопашной схватке с борцом Болебором. Последний выглядит весьма серьезно. Но в случае победы зазывала обещал денежный приз…"
+      },
+      {
+        "name": "sdb\\diary\\single_quest_lit.sdb",
+        "key": 259,
+        "text": "Я попробовал сразиться с силачом, но он меня одолел… Не повезло."
+      },
+      {
+        "name": "sdb\\diary\\single_quest_lit.sdb",
+        "key": 260,
+        "text": "Я боролся с силачом Болебором и победил его. Даже не вериться… Зазывала выдал мне мое вознаграждение и в пылу азарта пригласил попробовать еще раз… Но я не согласился. "
+      },
+      {
+        "name": "sdb\\diary\\single_quest_lit.sdb",
+        "key": 261,
+        "text": "Эликсир молодости"
+      },
+      {
+        "name": "sdb\\diary\\single_quest_lit.sdb",
+        "key": 262,
+        "text": "В светлоградском цирке-шапито я встретил фокусника-заклинателя по имени Хотен, который рассказал, что кто-то украл у него королевскую кобру. Учитывая, что эта кобра является необходимой частью его коронного номера, у него есть все шансы потерять работу. Я согласился помочь ему и поспрашивать остальных циркачей - не видел ли кто чего-нибудь подозрительного?"
+      },
+      {
+        "name": "sdb\\diary\\single_quest_lit.sdb",
+        "key": 263,
+        "text": "Один из работников цирка сказал, что видел недавно подозрительного человека, который ошивался возле шатра цирка. Особые приметы - человек постоянно шипел, видимо, изображая змею."
+      },
+      {
+        "name": "sdb\\diary\\single_quest_lit.sdb",
+        "key": 264,
+        "text": "Я нашел шипящего человека, который своровал змею. Его имя Ян. Он во всем сознался и рассказал, что кобра нужна ему ради яда, с помощью которого, в свою очередь, он надеется получить эликсир вечной молодости. Он вернул мне кобру в обмен на обещание, что я принесу ему яд."
+      },
+      {
+        "name": "sdb\\diary\\single_quest_lit.sdb",
+        "key": 265,
+        "text": "Фокусник Хотен сказал, что он с радостью выдавит для меня яд, но для этого ему нужна специальная давилка, которая делает этот процесс безопасным. Его собственная давилка сломалась, и мне предстоит отнести плотнику по имени Вратко чертежи, по которым можно сделать новый экземпляр."
+      },
+      {
+        "name": "sdb\\diary\\single_quest_lit.sdb",
+        "key": 266,
+        "text": "Плотник Вратко посмотрел чертежи и сказал, что он сможет сделать такую штуку, но ему нужен кусок крепкой кожи, из которой кузнецы делают мехи. Вратко направил меня к кузнецу по имени Грын."
+      },
+      {
+        "name": "sdb\\diary\\single_quest_lit.sdb",
+        "key": 267,
+        "text": "Кузнец Грын сказал, что кожи него мало, и заломил за небольшой кусок весьма приличную цену. Не уверен, хватит ли его для изготовления давилки… Как бы то ни было, ее теперь надо отнести Вратко."
+      },
+      {
+        "name": "sdb\\diary\\single_quest_lit.sdb",
+        "key": 268,
+        "text": "Из куска кожи, который я ему принес, плотник Вратко сделал давилку для яда. Теперь фокусник Хотен сможет выдавить мне немного змеиного яда…"
+      },
+      {
+        "name": "sdb\\diary\\single_quest_lit.sdb",
+        "key": 269,
+        "text": "После того, как я принес фокуснику Хотену давилку, он выдавил для меня немного змеиного яда. Теперь, как честный человек, я просто обязан отнести этот пузырек Яну."
+      },
+      {
+        "name": "sdb\\diary\\single_quest_lit.sdb",
+        "key": 270,
+        "text": "Ян очень обрадовался, когда я принес ему пузырек с ядом кобры и дал мне на радостях неплохую сумму денег. Наконец-то все довольны… Интересно, получится у него создать эликсир вечной молодости?"
+      },
+      {
+        "name": "sdb\\diary\\single_quest_lit.sdb",
+        "key": 271,
+        "text": "Разжалованный стражник"
+      },
+      {
+        "name": "sdb\\diary\\single_quest_lit.sdb",
+        "key": 272,
+        "text": "У городских ворот Светлограда я встретил стражника по имени Позвизд, который пожаловался мне на свою тяжкую долю. В результате недоразумения его понизили в чине, и теперь он вынужден охранять городские ворота. Позвизд попросил меня замолвить за него словечко перед начальником городской стражи Милошем. Найти его, очевидно, можно в доме стражи сразу за городскими воротами."
+      },
+      {
+        "name": "sdb\\diary\\single_quest_lit.sdb",
+        "key": 273,
+        "text": "Командир Милош сказал, что единственная возможность для Позвизда выслужиться - это добыть то, что вез в Светлоград княжеский чиновник Явор. Чиновник этот пропал без вести, и Милош полагает, что это исчезновение связано с разбойниками, наполнившими в последнее время предместья Светлограда. Для подробностей он предложил мне поговорить с капитаном Шубой."
+      },
+      {
+        "name": "sdb\\diary\\single_quest_tech.sdb",
+        "key": 253,
+        "text": "armor_1"
+      },
+      {
+        "name": "sdb\\diary\\single_quest_tech.sdb",
+        "key": 254,
+        "text": "armor_2"
+      },
+      {
+        "name": "sdb\\diary\\single_quest_tech.sdb",
+        "key": 255,
+        "text": "armor_3"
+      },
+      {
+        "name": "sdb\\diary\\single_quest_tech.sdb",
+        "key": 256,
+        "text": "armor_4"
+      },
+      {
+        "name": "sdb\\diary\\single_quest_tech.sdb",
+        "key": 257,
+        "text": "force"
+      },
+      {
+        "name": "sdb\\diary\\single_quest_tech.sdb",
+        "key": 258,
+        "text": "force_1"
+      },
+      {
+        "name": "sdb\\diary\\single_quest_tech.sdb",
+        "key": 259,
+        "text": "force_2"
+      },
+      {
+        "name": "sdb\\diary\\single_quest_tech.sdb",
+        "key": 260,
+        "text": "force_3"
+      },
+      {
+        "name": "sdb\\diary\\single_quest_tech.sdb",
+        "key": 261,
+        "text": "potion"
+      },
+      {
+        "name": "sdb\\diary\\single_quest_tech.sdb",
+        "key": 262,
+        "text": "potion_1"
+      },
+      {
+        "name": "sdb\\diary\\single_quest_tech.sdb",
+        "key": 263,
+        "text": "potion_2"
+      },
+      {
+        "name": "sdb\\diary\\single_quest_tech.sdb",
+        "key": 264,
+        "text": "potion_3"
+      },
+      {
+        "name": "sdb\\diary\\single_quest_tech.sdb",
+        "key": 265,
+        "text": "potion_4"
+      },
+      {
+        "name": "sdb\\diary\\single_quest_tech.sdb",
+        "key": 266,
+        "text": "potion_5"
+      },
+      {
+        "name": "sdb\\diary\\single_quest_tech.sdb",
+        "key": 267,
+        "text": "potion_6"
+      },
+      {
+        "name": "sdb\\diary\\single_quest_tech.sdb",
+        "key": 268,
+        "text": "potion_7"
+      },
+      {
+        "name": "sdb\\diary\\single_quest_tech.sdb",
+        "key": 269,
+        "text": "potion_8"
+      },
+      {
+        "name": "sdb\\diary\\single_quest_tech.sdb",
+        "key": 270,
+        "text": "potion_9"
+      },
+      {
+        "name": "sdb\\diary\\single_quest_tech.sdb",
+        "key": 271,
+        "text": "guard"
+      },
+      {
+        "name": "sdb\\diary\\single_quest_tech.sdb",
+        "key": 272,
+        "text": "guard_1"
+      },
+      {
+        "name": "sdb\\diary\\single_quest_tech.sdb",
+        "key": 273,
+        "text": "guard_2"
+      },
+      {
+        "name": "sdb\\items\\descriptions.sdb",
+        "key": 253,
+        "text": "lOAOMGQCЉDKZY]Љ[DMNJG†Љ]XDKQЉMJSBXBXVЉHJRЉ]OZOEЉDXЉ@DHJZGQ_ЉYNJZDHЉHZJIJ„ЉgOAVMUЉ[@JMJXV†Љ]XDЉDGЉD]OGVЉYLЉY[EORGDЉ[EZJHAUOX[UЉ[ЉWXBF†ЉGDЉKOMЉGOIDЉHJFЉKYNOXЉMJFOXGDЉ_YLO„§ "
+      },
+      {
+        "name": "sdb\\items\\descriptions.sdb",
+        "key": 254,
+        "text": "lOAOMGQCЉDKZY]Љ[DMNJG†Љ]XDKQЉMJSBXBXVЉHJRЉ]OZOEЉDXЉ@DHJZGQ_ЉYNJZDHЉHZJIJ„ЉgOAVMUЉ[@JMJXV†Љ]XDЉDGЉD]OGVЉYLЉY[EORGDЉ[EZJHAUOX[UЉ[ЉWXBF†ЉGDЉKOMЉGOIDЉHJFЉKYNOXЉMJFOXGDЉ_YLO„§ "
+      },
+      {
+        "name": "sdb\\items\\descriptions.sdb",
+        "key": 255,
+        "text": "lOAOMGQCЉDKZY]Љ[DMNJG†Љ]XDKQЉMJSBXBXVЉHJRЉ]OZOEЉDXЉ@DHJZGQ_ЉYNJZDHЉHZJIJ„ЉgOAVMUЉ[@JMJXV†Љ]XDЉDGЉD]OGVЉYLЉY[EORGDЉ[EZJHAUOX[UЉ[ЉWXBF†ЉGDЉKOMЉGOIDЉHJFЉKYNOXЉMJFOXGDЉ_YLO„§ "
+      },
+      {
+        "name": "sdb\\items\\descriptions.sdb",
+        "key": 256,
+        "text": "gOЉFYNZ[XHYUЉAY@JHD†ЉGOBMHO[XGQCЉNOZOHOG[@BCЉBMDKZOXJXOAVЉEZB[ED[DKBAЉHЉ@J]O[XHOЉRAOFJЉDKQ@GDHOGGDOЉHONZD„ЉhЉ@J@DF‡XDЉ[FQ[AO†ЉWXDЉHOGO\\ЉNOZOHOG[@DCЉXHDZ]O[@DCЉFQ[AB„§ "
+      },
+      {
+        "name": "sdb\\items\\descriptions.sdb",
+        "key": 257,
+        "text": "gOЉFYNZ[XHYUЉAY@JHD†ЉGOBMHO[XGQCЉNOZOHOG[@BCЉBMDKZOXJXOAVЉEZB[ED[DKBAЉHЉ@J]O[XHOЉRAOFJЉDKQ@GDHOGGDOЉHONZD„ЉhЉ@J@DF‡XDЉ[FQ[AO†ЉWXDЉHOGO\\ЉNOZOHOG[@DCЉXHDZ]O[@DCЉFQ[AB„§ "
+      },
+      {
+        "name": "sdb\\items\\descriptions.sdb",
+        "key": 258,
+        "text": "gOЉFYNZ[XHYUЉAY@JHD†ЉGOBMHO[XGQCЉNOZOHOG[@BCЉBMDKZOXJXOAVЉEZB[ED[DKBAЉHЉ@J]O[XHOЉRAOFJЉDKQ@GDHOGGDOЉHONZD„ЉhЉ@J@DF‡XDЉ[FQ[AO†ЉWXDЉHOGO\\ЉNOZOHOG[@DCЉXHDZ]O[@DCЉFQ[AB„§ "
+      },
+      {
+        "name": "sdb\\items\\descriptions.sdb",
+        "key": 259,
+        "text": "gOЉFYNZ[XHYUЉAY@JHD†ЉGOBMHO[XGQCЉNOZOHOG[@BCЉBMDKZOXJXOAVЉEZB[ED[DKBAЉHЉ@J]O[XHOЉRAOFJЉDKQ@GDHOGGDOЉHONZD„ЉhЉ@J@DF‡XDЉ[FQ[AO†ЉWXDЉHOGO\\ЉNOZOHOG[@DCЉXHDZ]O[@DCЉFQ[AB„§ "
+      },
+      {
+        "name": "sdb\\items\\descriptions.sdb",
+        "key": 260,
+        "text": "gOЉFYNZ[XHYUЉAY@JHD†ЉGOBMHO[XGQCЉNOZOHOG[@BCЉBMDKZOXJXOAVЉEZB[ED[DKBAЉHЉ@J]O[XHOЉRAOFJЉDKQ@GDHOGGDOЉHONZD„ЉhЉ@J@DF‡XDЉ[FQ[AO†ЉWXDЉHOGO\\ЉNOZOHOG[@DCЉXHDZ]O[@DCЉFQ[AB„§ "
+      },
+      {
+        "name": "sdb\\items\\descriptions.sdb",
+        "key": 261,
+        "text": "{ADLGDЉEZONEDADLBXV†ЉNAUЉMJSBXQЉDXЉ@J@DIDЉDZYLBUЉKQAЉ[DMNJGЉWXDXЉDKZY]„ЉhBNBFD†ЉDXЉBIZYRO]GQ_ЉFO]OC†Љ@DXDZQFBЉNOZOHOG[@BOЉFJAV]BR@BЉBIZJTXЉHЉ€kDIJXQZB‡hJCIJ@B€„§ "
+      },
+      {
+        "name": "sdb\\items\\descriptions.sdb",
+        "key": 262,
+        "text": "hQ@DHJGGQCЉBMЉKZDGMQ†ЉWXDXЉRAOFЉGOEAD_DЉ[EZJHAUOX[UЉ[DЉ[HDBFBЉDKUMJGGD[XUFB„ЉgDЉHЉ[OZVOMGQOЉEOZONOA@BЉ[ЉWXBFЉGJЉIDADHOЉAY]ROЉGOЉ[DHJXV[U/§ "
+      },
+      {
+        "name": "sdb\\items\\descriptions.sdb",
+        "key": 263,
+        "text": "hEDAGOЉEZBAB]GQCЉKZDGMDHQCЉDKZY]„ЉhЉFOZYЉ[HDB_Љ[ED[DKGD[XOC†ЉDGЉEDFDLOXЉHJFЉYKOZO]VЉ[HDTЉIDADHY„§ "
+      },
+      {
+        "name": "sdb\\items\\descriptions.sdb",
+        "key": 264,
+        "text": "xJ@DCЉ@ZOE@BCЉRAOF†Љ@J@ЉWXDX†ЉEDFDLOXЉHJFЉH[OINJЉ[D_ZJGUXVЉKDNZD[XVЉNY_JЉBЉXZOMHQCЉZJ[[YND@„Љ`ZDFOЉXDID†ЉWXDЉBMNOABOЉGOЉABROGDЉ_YNDLO[XHOGGDCЉ\\OGGD[XB„§ "
+      },
+      {
+        "name": "sdb\\items\\descriptions.sdb",
+        "key": 265,
+        "text": "DXBXOЉED]YH[XHDHJXVЉ[OKUЉHЉZDABЉGJ[AONGDIDЉEZBG\\J•ЉwXDXЉ[OZOKZUGJUЉNBJNOFJЉEDNJZBXЉHJFЉH[TЉ[HUMJGGYTЉ[ЉWXBFЉEDAGDXYЉDSYSOGBC‹§ "
+      },
+      {
+        "name": "sdb\\items\\descriptions.sdb",
+        "key": 266,
+        "text": "hOAB@DAOEGQCЉMDADXDCЉRAOF„ЉgOЉ@JLNQCЉFDLOXЉEDMHDABXVЉ[OKOЉGD[BXVЉKZDGTЉXJ@DIDЉYZDHGU„§ "
+      },
+      {
+        "name": "sdb\\items\\descriptions.sdb",
+        "key": 267,
+        "text": "`ZJ[BHJUЉMDADXJUЉNBJNOFJ„ЉgO[FDXZUЉGJЉHGORGTTЉ_ZYE@D[XV†ЉDGJЉ[YFOOXЉGOFGDIDЉMJSBXBXVЉHJRYЉIDADHY„§ "
+      },
+      {
+        "name": "sdb\\items\\descriptions.sdb",
+        "key": 268,
+        "text": "gO[FDXZUЉGJЉHGORGTTЉGODKQ]GD[XV†ЉWXDXЉRAOFЉHEDAGOЉGJNOLGDЉMJSBXBXЉDXЉYNJZDHЉIDADHYЉ_DMUBGJ„§ "
+      },
+      {
+        "name": "sdb\\items\\descriptions.sdb",
+        "key": 269,
+        "text": "hD[_BXBXOAVGJUЉNBJNOFJЉBMЉ@ZJ[GDIDЉFOXJAAJ„ЉdKAJNJOXЉYNBHBXOAVGQFBЉNAUЉEDNDKGQ_ЉEZONFOXDHЉMJSBXGQFBЉ[HDC[XHJFB„§ "
+      },
+      {
+        "name": "sdb\\items\\descriptions.sdb",
+        "key": 270,
+        "text": "`ZOE@BCЉBЉGJNOLGQC†ЉWXDXЉEAJXBGDHQCЉRAOFЉDKAJNJOX†Љ@ЉXDFYЉLO†ЉGOMJYZUNGQFBЉ_YNDLO[XHOGGQFBЉND[XDBG[XHJFB„§ "
+      },
+      {
+        "name": "sdb\\items\\descriptions.sdb",
+        "key": 271,
+        "text": "wXDЉYNBHBXOAVGDOЉEZDBMHONOGBOЉTHOABZGDIDЉB[@Y[[XHJЉ[DMNJGD†Љ@JLOX[U†ЉGOЉ[XDAV@DЉZJNBЉMJSBXQЉIDADHQ†Љ[@DAV@DЉZJNBЉOOЉY@ZJROGBU„§ "
+      },
+      {
+        "name": "sdb\\items\\descriptions.sdb",
+        "key": 272,
+        "text": "wXDXЉRAOFЉBMЉKYAJXGDCЉ[XJABЉDKO[EO]BHJOXЉEDAGYTЉMJSBXYЉH[OCЉIDADHQ„Љ{EO\\BJAVGDЉ[DMNJGGQCЉ[ЉY]OXDFЉ[XZDOGBUЉ]OZOEGDCЉ@DZDK@BЉ]OADHO@J†ЉDGЉ[D]OXJOXЉHЉ[OKOЉYNDK[XHDЉBЉGJNOLGD[XV„Љ`ZDFOЉXDID†ЉXDXЉ^J@X†Љ]XDЉEZDXBHGB@ЉGOЉHBNBXЉHJROIDЉAB\\JЉFDLOXЉKQXVЉ[ЉY[EO_DFЉB[EDAVMDHJGЉNAUЉ@JZGJHJADHЉBЉDIZJKAOGBCЉKJG@DH„"
+      },
+      {
+        "name": "sdb\\items\\descriptions.sdb",
+        "key": 273,
+        "text": "eZD]GQCЉKYAJXGQCЉDKZY]„ЉaOID@†Љ_DZDRDЉ[FDXZBX[UЉGJЉIDADHO†ЉBЉMJSBSJOXЉOOЉDXЉYNJZDH„§ "
+      },
+      {
+        "name": "sdb\\items\\lit_names.sdb",
+        "key": 253,
+        "text": "fJIB]O[@BCЉLOAOMGQCЉDKZY]"
+      },
+      {
+        "name": "sdb\\items\\lit_names.sdb",
+        "key": 254,
+        "text": "yGB@JAVGQCЉLOAOMGQCЉDKZY]"
+      },
+      {
+        "name": "sdb\\items\\lit_names.sdb",
+        "key": 255,
+        "text": "eZD@AUXQCЉLOAOMGQCЉDKZY]"
+      },
+      {
+        "name": "sdb\\items\\lit_names.sdb",
+        "key": 256,
+        "text": "nOZOHUGGQCЉRAOF"
+      },
+      {
+        "name": "sdb\\items\\lit_names.sdb",
+        "key": 257,
+        "text": "hDAROKGQCЉNOZOHUGGQCЉRAOF"
+      },
+      {
+        "name": "sdb\\items\\lit_names.sdb",
+        "key": 258,
+        "text": "fJIB]O[@BCЉNOZOHUGGQCЉRAOF"
+      },
+      {
+        "name": "sdb\\items\\lit_names.sdb",
+        "key": 259,
+        "text": "yGB@JAVGQCЉNOZOHUGGQCЉRAOF"
+      },
+      {
+        "name": "sdb\\items\\lit_names.sdb",
+        "key": 260,
+        "text": "eZD@AUXQCЉNOZOHUGGQCЉRAOF"
+      },
+      {
+        "name": "sdb\\items\\lit_names.sdb",
+        "key": 261,
+        "text": "nOZOHUGGQCЉDKZY]"
+      },
+      {
+        "name": "sdb\\items\\lit_names.sdb",
+        "key": 262,
+        "text": "kZDGMDHQCЉRAOF"
+      },
+      {
+        "name": "sdb\\items\\lit_names.sdb",
+        "key": 263,
+        "text": "kZDGMDHQCЉDKZY]"
+      },
+      {
+        "name": "sdb\\items\\lit_names.sdb",
+        "key": 264,
+        "text": "{OZOKZUGQCЉRAOF"
+      },
+      {
+        "name": "sdb\\items\\lit_names.sdb",
+        "key": 265,
+        "text": "{OZOKZUGJUЉNBJNOFJ"
+      },
+      {
+        "name": "sdb\\items\\lit_names.sdb",
+        "key": 266,
+        "text": "mDADXDCЉRAOF"
+      },
+      {
+        "name": "sdb\\items\\lit_names.sdb",
+        "key": 267,
+        "text": "mDADXJUЉNBJNOFJ"
+      },
+      {
+        "name": "sdb\\items\\lit_names.sdb",
+        "key": 268,
+        "text": "rAOFЉBMЉ@ZJ[GDIDЉFOXJAAJ"
+      },
+      {
+        "name": "sdb\\items\\lit_names.sdb",
+        "key": 269,
+        "text": "nBJNOFJЉBMЉ@ZJ[GDIDЉFOXJAAJ"
+      },
+      {
+        "name": "sdb\\items\\lit_names.sdb",
+        "key": 270,
+        "text": "eAJXBGDHQCЉRAOF"
+      },
+      {
+        "name": "sdb\\items\\lit_names.sdb",
+        "key": 271,
+        "text": "eAJXBGDHJUЉNBJNOFJ"
+      },
+      {
+        "name": "sdb\\items\\lit_names.sdb",
+        "key": 272,
+        "text": "kYAJXGQCЉRAOF"
+      },
+      {
+        "name": "sdb\\items\\lit_names.sdb",
+        "key": 273,
+        "text": "kYAJXGQCЉDKZY]"
+      },
+      {
+        "name": "sdb\\items\\tech_names.sdb",
+        "key": 253,
+        "text": "вжзх›хљ�х�х›"
+      },
+      {
+        "name": "sdb\\items\\tech_names.sdb",
+        "key": 254,
+        "text": "вжзх›хљ�х�х�"
+      },
+      {
+        "name": "sdb\\items\\tech_names.sdb",
+        "key": 255,
+        "text": "вжзх›хљ�х�х™"
+      },
+      {
+        "name": "sdb\\items\\tech_names.sdb",
+        "key": 256,
+        "text": "вжзх›хљ™х›"
+      },
+      {
+        "name": "sdb\\items\\tech_names.sdb",
+        "key": 257,
+        "text": "вжзх›хљ™х›х›"
+      },
+      {
+        "name": "sdb\\items\\tech_names.sdb",
+        "key": 258,
+        "text": "вжзх›хљ™х›х�"
+      },
+      {
+        "name": "sdb\\items\\tech_names.sdb",
+        "key": 259,
+        "text": "вжзх›хљ™х›х™"
+      },
+      {
+        "name": "sdb\\items\\tech_names.sdb",
+        "key": 260,
+        "text": "вжзх›хљ™х›хћ"
+      },
+      {
+        "name": "sdb\\items\\tech_names.sdb",
+        "key": 261,
+        "text": "вжзх›хљ™х�"
+      },
+      {
+        "name": "sdb\\items\\tech_names.sdb",
+        "key": 262,
+        "text": "вжзх›хљћх›"
+      },
+      {
+        "name": "sdb\\items\\tech_names.sdb",
+        "key": 263,
+        "text": "вжзх›хљћх�"
+      },
+      {
+        "name": "sdb\\items\\tech_names.sdb",
+        "key": 264,
+        "text": "вжзх›хљџх›"
+      },
+      {
+        "name": "sdb\\items\\tech_names.sdb",
+        "key": 265,
+        "text": "вжзх›хљџх�"
+      },
+      {
+        "name": "sdb\\items\\tech_names.sdb",
+        "key": 266,
+        "text": "вжзх›хљњх›"
+      },
+      {
+        "name": "sdb\\items\\tech_names.sdb",
+        "key": 267,
+        "text": "вжзх›хљњх�"
+      },
+      {
+        "name": "sdb\\items\\tech_names.sdb",
+        "key": 268,
+        "text": "вжзх›хљќх›"
+      },
+      {
+        "name": "sdb\\items\\tech_names.sdb",
+        "key": 269,
+        "text": "вжзх›хљќх�"
+      },
+      {
+        "name": "sdb\\items\\tech_names.sdb",
+        "key": 270,
+        "text": "вжзх›хљ’х›"
+      },
+      {
+        "name": "sdb\\items\\tech_names.sdb",
+        "key": 271,
+        "text": "вжзх›хљ’х�"
+      },
+      {
+        "name": "sdb\\items\\tech_names.sdb",
+        "key": 272,
+        "text": "вжзх›хљ“х›"
+      },
+      {
+        "name": "sdb\\items\\tech_names.sdb",
+        "key": 273,
+        "text": "вжзх›хљ“х�"
+      },
+      {
+        "name": "sdb\\persons\\technames.sdb",
+        "key": 253,
+        "text": "L0.P1003_Volshebnica_A"
+      },
+      {
+        "name": "sdb\\persons\\technames.sdb",
+        "key": 254,
+        "text": "L0.P1006_Bear_Leader"
+      },
+      {
+        "name": "sdb\\persons\\technames.sdb",
+        "key": 255,
+        "text": "L0.P1009_Chernobog_Follower"
+      },
+      {
+        "name": "sdb\\persons\\technames.sdb",
+        "key": 256,
+        "text": "L0.P1014_Feather_Girl"
+      },
+      {
+        "name": "sdb\\persons\\technames.sdb",
+        "key": 257,
+        "text": "L0.P1024_Koldun_P"
+      },
+      {
+        "name": "sdb\\persons\\technames.sdb",
+        "key": 258,
+        "text": "L0.P1034_Shurba-Hal"
+      },
+      {
+        "name": "sdb\\persons\\technames.sdb",
+        "key": 259,
+        "text": "L0.P1042_Wizard_Dublicator"
+      },
+      {
+        "name": "sdb\\persons\\technames.sdb",
+        "key": 260,
+        "text": "L0.P1043_Wizard_Prisoner"
+      },
+      {
+        "name": "sdb\\persons\\technames.sdb",
+        "key": 261,
+        "text": "L0.P1052_Dwarves_Doctors01"
+      },
+      {
+        "name": "sdb\\persons\\technames.sdb",
+        "key": 262,
+        "text": "L0.P1055_Dwaves_Wizards02"
+      },
+      {
+        "name": "sdb\\persons\\technames.sdb",
+        "key": 263,
+        "text": "L0.P1062_Hunters_Male04"
+      },
+      {
+        "name": "sdb\\persons\\technames.sdb",
+        "key": 264,
+        "text": "L0.P1063_Pilgrims_Male02"
+      },
+      {
+        "name": "sdb\\persons\\technames.sdb",
+        "key": 265,
+        "text": "L0.P1070_Traders_Male02"
+      },
+      {
+        "name": "sdb\\persons\\technames.sdb",
+        "key": 266,
+        "text": "L0.P1075_Wizards_Female02"
+      },
+      {
+        "name": "sdb\\persons\\technames.sdb",
+        "key": 267,
+        "text": "L0.P1080_InterWizards06"
+      },
+      {
+        "name": "sdb\\persons\\technames.sdb",
+        "key": 268,
+        "text": "L0.P1088_Caravan's_Drivers01"
+      },
+      {
+        "name": "sdb\\persons\\technames.sdb",
+        "key": 269,
+        "text": "L0.P1089_Caravan's_Drivers02"
+      },
+      {
+        "name": "sdb\\persons\\technames.sdb",
+        "key": 270,
+        "text": "L0.P1135_Mechanical_Wizards01"
+      },
+      {
+        "name": "sdb\\persons\\technames.sdb",
+        "key": 271,
+        "text": "L0.P1143_Scientific_mechanical_Male01"
+      },
+      {
+        "name": "sdb\\persons\\technames.sdb",
+        "key": 272,
+        "text": "L0.P1145_Scientific-mechanicals03"
+      },
+      {
+        "name": "sdb\\persons\\technames.sdb",
+        "key": 273,
+        "text": "L0.P1148_Smiths01"
+      },
+      {
+        "name": "sdb\\skills\\recipe_smith.sdb",
+        "key": 253,
+        "text": "шйъх›хљх�џџ"
+      },
+      {
+        "name": "sdb\\skills\\recipe_smith.sdb",
+        "key": 254,
+        "text": "шйъх›хљх�џњ"
+      },
+      {
+        "name": "sdb\\skills\\recipe_smith.sdb",
+        "key": 255,
+        "text": "шйъх›хљх�џќ"
+      },
+      {
+        "name": "sdb\\skills\\recipe_smith.sdb",
+        "key": 256,
+        "text": "шйъх›хљх�џ’"
+      },
+      {
+        "name": "sdb\\skills\\recipe_smith.sdb",
+        "key": 257,
+        "text": "шйъх›хљх�џ“"
+      },
+      {
+        "name": "sdb\\skills\\recipe_smith.sdb",
+        "key": 258,
+        "text": "шйъх›хљх�њљ"
+      },
+      {
+        "name": "sdb\\skills\\recipe_smith.sdb",
+        "key": 259,
+        "text": "шйъх›хљх�њ›"
+      },
+      {
+        "name": "sdb\\skills\\recipe_smith.sdb",
+        "key": 260,
+        "text": "шйъх›хљх�њ�"
+      },
+      {
+        "name": "sdb\\skills\\recipe_smith.sdb",
+        "key": 261,
+        "text": "шйъх›хљх�њ™"
+      },
+      {
+        "name": "sdb\\skills\\recipe_smith.sdb",
+        "key": 262,
+        "text": "шйъх›хљх�њћ"
+      },
+      {
+        "name": "sdb\\skills\\recipe_smith.sdb",
+        "key": 263,
+        "text": "шйъх›хљх�њџ"
+      },
+      {
+        "name": "sdb\\skills\\recipe_smith.sdb",
+        "key": 264,
+        "text": "шйъх›хљх�њњ"
+      },
+      {
+        "name": "sdb\\skills\\recipe_smith.sdb",
+        "key": 265,
+        "text": "шйъх›хљх�њќ"
+      },
+      {
+        "name": "sdb\\skills\\recipe_smith.sdb",
+        "key": 266,
+        "text": "шйъх›хљх�њ’"
+      },
+      {
+        "name": "sdb\\skills\\recipe_smith.sdb",
+        "key": 267,
+        "text": "шйъх›хљх�њ“"
+      },
+      {
+        "name": "sdb\\skills\\recipe_smith.sdb",
+        "key": 268,
+        "text": "шйъх›хљх�ќљ"
+      },
+      {
+        "name": "sdb\\skills\\recipe_smith.sdb",
+        "key": 269,
+        "text": "шйъх›хљх�ќ›"
+      },
+      {
+        "name": "sdb\\skills\\recipe_smith.sdb",
+        "key": 270,
+        "text": "шйъх›хљх�ќ�"
+      },
+      {
+        "name": "sdb\\skills\\recipe_smith.sdb",
+        "key": 271,
+        "text": "шйъх›хљх�ќ™"
+      },
+      {
+        "name": "sdb\\skills\\recipe_smith.sdb",
+        "key": 272,
+        "text": "шйъх›хљх�ќћ"
+      },
+      {
+        "name": "sdb\\skills\\recipe_smith.sdb",
+        "key": 273,
+        "text": "шйъх›хљх�ќџ"
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 253,
+        "text": "Светлоградский лес"
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 254,
+        "text": "Северные земли"
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 255,
+        "text": "Мертвые поля"
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 256,
+        "text": "Центральная равнина"
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 257,
+        "text": "Молчаливый лес"
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 258,
+        "text": "Охотничьи рощи"
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 259,
+        "text": "Пустошь"
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 260,
+        "text": "Южный лес"
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 261,
+        "text": "Восточные джунгли"
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 262,
+        "text": "Дикие холмы"
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 263,
+        "text": "Северные джунгли"
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 264,
+        "text": "Старая Марвия"
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 265,
+        "text": "Жестокие пески"
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 266,
+        "text": "Огнедышащая пустыня"
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 267,
+        "text": "Хищные джунгли"
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 268,
+        "text": "Лес огненной буки"
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 269,
+        "text": "Топкие болота"
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 270,
+        "text": "Восточный Турберн"
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 271,
+        "text": "Холмы грифонов"
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 272,
+        "text": "Мерзлые земли"
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 273,
+        "text": "Западный Турберн"
+      }
+    ],
+    "exact_source_comment_matches": [
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 253,
+        "text": "Светлоградский лес",
+        "script_ids": [
+          253
+        ]
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 254,
+        "text": "Северные земли",
+        "script_ids": [
+          254
+        ]
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 255,
+        "text": "Мертвые поля",
+        "script_ids": [
+          255
+        ]
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 256,
+        "text": "Центральная равнина",
+        "script_ids": [
+          256
+        ]
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 257,
+        "text": "Молчаливый лес",
+        "script_ids": [
+          257
+        ]
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 258,
+        "text": "Охотничьи рощи",
+        "script_ids": [
+          258
+        ]
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 259,
+        "text": "Пустошь",
+        "script_ids": [
+          259
+        ]
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 260,
+        "text": "Южный лес",
+        "script_ids": [
+          260
+        ]
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 261,
+        "text": "Восточные джунгли",
+        "script_ids": [
+          261
+        ]
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 262,
+        "text": "Дикие холмы",
+        "script_ids": [
+          262
+        ]
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 263,
+        "text": "Северные джунгли",
+        "script_ids": [
+          263
+        ]
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 264,
+        "text": "Старая Марвия",
+        "script_ids": [
+          264
+        ]
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 265,
+        "text": "Жестокие пески",
+        "script_ids": [
+          265
+        ]
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 266,
+        "text": "Огнедышащая пустыня",
+        "script_ids": [
+          266
+        ]
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 267,
+        "text": "Хищные джунгли",
+        "script_ids": [
+          267
+        ]
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 268,
+        "text": "Лес огненной буки",
+        "script_ids": [
+          268
+        ]
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 269,
+        "text": "Топкие болота",
+        "script_ids": [
+          269
+        ]
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 270,
+        "text": "Восточный Турберн",
+        "script_ids": [
+          270
+        ]
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 271,
+        "text": "Холмы грифонов",
+        "script_ids": [
+          271
+        ]
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 272,
+        "text": "Мерзлые земли",
+        "script_ids": [
+          272
+        ]
+      },
+      {
+        "name": "sdb\\user_interface.sdb",
+        "key": 273,
+        "text": "Западный Турберн",
+        "script_ids": [
+          273
+        ]
+      }
+    ],
+    "exact_comment_match_members": [
+      "sdb\\user_interface.sdb"
+    ],
+    "exact_namespace_table": {
+      "name": "sdb\\user_interface.sdb",
+      "uncompressed_size": 8641,
+      "data_offset": 538845,
+      "codec": 1,
+      "compressed_size": 3994,
+      "payload_sha256": "553bcd7385b3aaee52799e75e4a215b823ecc7712d57f18cbe229fcf3a00dcd2",
+      "raw_payload_hex": "534442200000000008000000cbc8d7cdced1d2dc010000000e000000d5c0d0c0cad2c5d0c8d1d2c8cac80200000006000000cdc0c2dbcac80300000009000000d1ced1d2cedfcdc8c5040000000d000000d1cecfd0ced2c8c2cbc5cdc8c50500000003000000c8ecff0600000004000000d1e8ebe0070000000c000000d2e5ebeef1ebeee6e5ede8e50800000008000000cbeee2eaeef1f2fc0900000008000000c2ede8ece0ede8e50a00000008000000ccf3e4f0eef1f2fc0b00000009000000c8edf2e5ebebe5eaf20c00000005000000d3e4e0f7e00d0000000a000000cef7eae820eeeffbf2e00e00000007000000d3f0eee2e5edfc0f00000004000000ceeffbf21000000005000000d1ebe0e2e0110000000b000000caebe0f1f120e1f0eeede8120000000d000000cef7eae820e4e5e9f1f2e2e8ff1300000014000000c4f0eee1fff9e5e520efeee2f0e5e6e4e5ede8e51400000013000000caeeebfef9e5e520efeee2f0e5e6e4e5ede8e51500000013000000d0f3e1fff9e5e520efeee2f0e5e6e4e5ede8e51600000011000000cfeee2f0e5e6e4e5ede8e520eee3ede5ec1700000013000000cfeee2f0e5e6e4e5ede8e520f5eeebeee4eeec1800000010000000cfeee2f0e5e6e4e5ede8e520ffe4eeec1900000010000000c1e0e7eee2e0ff20f2eef7edeef1f2fc1a00000017000000d8e0edf120eaf0e8f2e8f7e5f1eaeee3ee20f3e4e0f0e01b00000005000000c6e8e7edfc1c00000007000000ddede5f0e3e8ff1d00000003000000c2e5f11e00000014000000c4f0eee1fff9e5e520efeee2f0e5e6e4e5ede8e51f00000013000000caeeebfef9e5e520efeee2f0e5e6e4e5ede8e52000000013000000d0f3e1fff9e5e520efeee2f0e5e6e4e5ede8e5210000000b000000cce0e3e8ff20f2e5ede5e9220000000d000000cce0e3e8ff20eff0e8f0eee4fb230000000b000000cce0e3e8ff20e1eee3eee2240000000c000000cce0e3e8ff20f1f2e8f5e8e9250000000b000000cce0e3e8ff20f1e2e5f2e0260000000a000000cce0e3e8ff20f2fcecfb2700000005000000cee3eeedfc2800000005000000d5eeebeee42900000002000000dfe42a00000011000000c8ccccd3cdc8d2c5d220ca20ccc0c3c8c82b00000005000000d2e5ede5e92c00000007000000cff0e8f0eee4fb2d00000005000000c1eee3eee22e00000006000000d1f2e8f5e8e92f00000005000000d1e2e5f2e03000000004000000d2fcecfb3100000004000000cce5f7e83200000006000000d2eeefeef0fb3300000008000000c4f0eee1fff9e5e53400000006000000cfeef1eef5e8350000000a000000d1f2f0e5ebeaeee2eee53600000005000000caeeeffcff370000000b000000cce5f2e0f2e5ebfcedeee5380000000e000000d0f3eaeeefe0f8edfbe920e1eee9390000000d000000c8f1eaf3f1f1f2e2ee20e1eeff3a0000000b000000cce0e3e8ff20f2e5ede5e93b0000000d000000cce0e3e8ff20eff0e8f0eee4fb3c0000000b000000cce0e3e8ff20e1eee3eee23d0000000c000000cce0e3e8ff20f1f2e8f5e8e93e0000000b000000cce0e3e8ff20f1e2e5f2e03f0000000a000000cce0e3e8ff20f2fcecfb400000000a000000c2eeebf8e5e1f1f2e2ee4100000007000000c0ebf5e8ece8ff4200000008000000ddf0f3e4e8f6e8ff4300000007000000d2e0eaf2e8eae04400000008000000d1ebe5e4eeeffbf2450000000a000000c7ede0f5e0f0f1f2e2ee460000000b000000caf0e0f1edeef0e5f7e8e54700000008000000d2eef0e3eee2ebff4800000009000000c2eef0eee2f1f2e2ee490000000e000000c5f1f2e5f1f2e2eee7ede0ede8e54a0000000e000000caf3e7ede5f7edeee520e4e5ebee4b00000008000000c0f2ebe5f2e8e7ec4c00000012000000cef7eae820f0e0f1eff0e5e4e5ebe5ede8ff4d0000000e000000caf3e7ede5f7edeee520e4e5ebee4e00000006000000d0e5eceeedf24f00000007000000c0ebf5e8ece8ff500000000e000000c7e0f0ffe4e8f2fc20efeef1eef55100000009000000ceefeee7ede0ede8e55200000009000000c2eef0eee2f1f2e2ee530000000c000000cde0e2fbeae820c2eee8ede0540000000b000000cde0e2fbeae820cce0e3e05500000010000000cde0e2fbeae820d1ebe5e4eeeffbf2e05600000015000000c1cec5c2dbc520d5c0d0c0cad2c5d0c8d1d2c8cac85700000006000000ffede2e0f0ff5800000007000000f4e5e2f0e0ebff5900000005000000ece0f0f2e05a00000006000000e0eff0e5ebff5b00000003000000ece0ff5c00000004000000e8feedff5d00000004000000e8feebff5e00000007000000e0e2e3f3f1f2e05f00000008000000f1e5edf2ffe1f0ff6000000007000000eeeaf2ffe1f0ff6100000006000000edeeffe1f0ff6200000007000000e4e5eae0e1f0ff6300000006000000d0e5eceeedf2640000000e000000c7e0f0ffe4e8f2fc20efeef1eef56500000005000000cee1ece5ed6600000008000000ceefeee7ede0f2fc670000000f000000d1edfff2fc20eff0eeeaebfff2e8e56800000008000000d1fee6e5f2edfbe5690000000a000000cde5f1fee6e5f2edfbe56a00000009000000c1e8eee3f0e0f4e8ff6b00000008000000d1eee7e4e0ede8ff6c00000007000000c8f1f2eef0e8ff6d00000004000000c1eee3e86e00000004000000d1e2e5f26f00000007000000cff0e8f0eee4e07000000006000000d1f2e8f5e8e87100000004000000d2e5ede87200000004000000d2fcece0730000000d000000cef7eae820e4e5e9f1f2e2e8ff740000000f000000c7e0f2f0e0f2fb20fdede5f0e3e8e8750000000d000000cff0eee4eeebe6e8f2fc2e2e2e7600000007000000c0ebf5e8ece8ff770000000e000000caf3e7ede5f7edeee520e4e5ebee780000000e000000c7e0f0ffe4e8f2fc20efeef1eef57900000006000000d0e5eceeedf27a0000000a000000d1eef5f0e0ede5ede8e57b00000022000000c2fb20f5eef2e8f2e520f1eef5f0e0ede8f2fc20e220e4e0ededfbe920f1ebeef23f7c0000002c000000c2fb20e4e5e9f1f2e2e8f2e5ebfcedee20f5eef2e8f2e520efeef7e8ede8f2fc20e2e5f9e820e7e02025643f7d0000001d000000c2fb20f5eef2e8f2e520eff0eee4e0f2fc20e2e5f9e820e7e02025643f7e0000001e000000c2fb20f5eef2e8f2e520eeefeee7ede0f2fc20e2e5f9e820e7e02025643f7f00000020000000c2fb20f5eef2e8f2e520e7e0f0ffe4e8f2fc20efeef1eef5e820e7e02025643f8000000020000000c2fb20f5eef2e8f2e520f1edfff2fc20eff0eeeaebfff2e8e520e7e02025643f8100000018000000d320c2e0f120f1ebe8f8eaeeec20ece0ebee20e4e5ede5e38200000007000000d1eee7e4e0f2fc830000000b000000c8ecff20f1e5f0e2e5f0e08400000007000000c2fbe4e5ebe5ed850000000e000000c2fbe1f0e0f2fc20f1e5f0e2e5f0860000000200000049508700000004000000cfeef0f2880000000b000000c8ecff20f1e5f0e2e5f0e08900000007000000cbeeeae0f6e8ff8a00000005000000d2202f204d8b0000000e000000c2fbe1e5f0e8f2e520e3e5f0eeff8c00000009000000c7e0e3f0f3e7e8f2fc8d00000009000000d1eef5f0e0ede8f2fc8e0000000d000000c2fbf5eee420e8e720e8e3f0fb8f00000010000000c2fb20f5eef2e8f2e520e2fbe9f2e83f9000000017000000c2eef1f1f2e0edeee2e8f2fc20ede0f1f2f0eee9eae83f9100000009000000cde0f1f2f0eee9eae89200000005000000c2e8e4e5ee9300000004000000c7e2f3ea9400000004000000c8e3f0e09500000005000000c3e0ecece09600000006000000cfeee3eee4e0970000000b000000c4e5edfc202f20cdeef7fc9800000010000000c3f0eeeceaeef1f2fc20e7e2f3eaeee29900000010000000c3f0eeeceaeef1f2fc20ecf3e7fbeae89a0000000e000000c3f0eeeceaeef1f2fc20f0e5f7e89b000000030000004541589c00000011000000d1eaeef0eef1f2fc20e0ede8ece0f6e8e89d00000013000000d1eaeef0eef1f2fc20f1eaf0eeebebe8ede3e09e00000012000000d1eaeef0eef1f2fc20efeee4f1eae0e7eae89f0000000d000000c2f1e5e3e4e020e1e5e6e0f2fca000000009000000cfeee4f1eae0e7eae8a100000015000000cff0eee7f0e0f7edeef1f2fc20eee1fae5eaf2eee2a20000000f000000c3e5f0eee920ede520e2fbe1f0e0eda300000019000000d3e4e0ebe8f2fc20e2fbe1f0e0ededeee3ee20e3e5f0eeff3fa400000003000000cec43aa500000005000000cfeee2f03aa600000003000000cedd3aa700000022000000cde5e4eef1f2e0f2eef7edee20ece5f1f2e020ede020f1f2eeebe520eee1ece5ede0a800000028000000cde5e4eef1f2e0f2eef7edee20e4e5ede5e320e4ebff20f1eee2e5f0f8e5ede8ff20f1e4e5ebeae8a90000001e000000d320f2eef0e3eee2f6e020e7e0eaeeedf7e8ebe8f1fc20e4e5edfce3e82eaa00000019000000c2fb20efeeefe0ebe8f1fc20ede020e2eef0eee2f1f2e2e52eab00000040000000c2fbe1f0e0ededeee520e7e0eaebe8ede0ede8e520eceee6e5f220e8f1efeeebfce7eee2e0f2fcf1ff20f2eeebfceaee20e220e1eee5e2eeec20f0e5e6e8ece5ac00000046000000c2fbe1f0e0ededeee520e7e0eaebe8ede0ede8e520eceee6e5f220e8f1efeeebfce7eee2e0f2fcf1ff20f2eeebfceaee20ede020eef2eaf0fbf2eee920ece5f1f2edeef1f2e8ad0000003a000000c2fbe1f0e0ededeee520e7e0eaebe8ede0ede8e520eceee6e5f220e8f1efeeebfce7eee2e0f2fcf1ff20f2eeebfceaee20eff0e8f6e5ebfcedeeae00000013000000d6e5ebfc20f1ebe8f8eaeeec20e4e0ebe5eaeeaf0000001b000000cde5e4eef1f2e0f2eef7edee20eef7eaeee220e4e5e9f1f2e2e8ffb00000001f000000cde5e4eef1f2e0f2eef7edee20ece0e3e8f7e5f1eaeee920fdede5f0e3e8e8b100000029000000c2e5f9fc20ede520eceee6e5f220e1fbf2fc20f1edfff2e020e8e72de7e020eff0eeeaebfff2fcff2eb20000000e000000c8e3f0e020f1eef5f0e0ede5ede0b300000016000000c8e3f0e020f3f1efe5f8edee20e7e0e3f0f3e6e5ede0b400000011000000cfeeebf3f7e5edee20256420eceeede5f2b500000011000000cfeef2e5f0ffedee20256420eceeede5f2b600000013000000cfeeebf3f7e5ed20eff0e5e4ece5f23a202573b700000013000000cfeef2e5f0ffed20eff0e5e4ece5f23a202573b800000013000000cff0e5e4ece5f220257320f0e0e7f0f3f8e5edb90000001c000000257320eff0eeece0f5edf3ebf1ff20e820efeef2e5f0ffeb20f5eee4ba00000019000000257320ede0ede5f120eaf0e8f2e8f7e5f1eae8e920f3e4e0f0bb00000019000000257320efeeebf3f7e8eb20256420eef7eaeee220eeeffbf2e0bc00000018000000257320efeeebf3f7e8eb20edeee2fbe920f3f0eee2e5edfcbd00000010000000257320eef2f0e0e7e8eb20e0f2e0eaf3be00000019000000257320e8f1efeeebfce7eee2e0eb20eff0e5e4ece5f2202573bf0000001b000000d2f0e5e1f3e5f2f1ff20eef7eaeee220e4e5e9f1f2e2e8ff202564c00000001b000000cde5e2eee7eceee6edee20e4eee9f2e820e220fdf2eef220f5eee4c1000000120000002573203a2022cef1f2eef0eee6ede5e52122c20000001c0000002573203a2022cde5ece5e4ebe5ededee20efe5f0e5f1f2e0edfc2122c30000001e0000002573203a2022cff0e5e4e0f2e5ebfc2120df20f3e1fcfe20f2e5e1ff2122c400000011000000526573746f7265206b6579202d20313936c500000011000000526573746f7265206b6579202d20313937c600000014000000c4f0eee1fff9e5e520efeee2f0e5e6e4e5ede8e5c700000013000000caeeebfef9e5e520efeee2f0e5e6e4e5ede8e5c800000013000000d0f3e1fff9e5e520efeee2f0e5e6e4e5ede8e5c90000000b000000cce0e3e8ff20d2e5ede5e9ca0000000d000000cce0e3e8ff20cff0e8f0eee4fbcb0000000b000000cce0e3e8ff20c1eee3eee2cc0000000c000000cce0e3e8ff20d1f2e8f5e8e9cd0000000b000000cce0e3e8ff20d1e2e5f2e0ce0000000a000000cce0e3e8ff20d2fcecfbcf00000015000000257320eff0e8ece5edffe5f220ece0e3e8fe202573d000000024000000257320ede0edeef1e8f220257320256420eff3edeaf2eee220efeee2f0e5e6e4e5ede8e9d10000000e000000257320eff0eeece0f5edf3ebf1ffd200000023000000d1ebe8f8eaeeec20e1eeebfcf8e0ff20e4e8f1f2e0edf6e8ff20e4ebff20e0f2e0eae8d30000001b000000cde5e4eef1f2e0f2eef7edee20eef7eaeee220e4e5e9f1f2e2e8ffd40000000e000000c8e3f0e020eeeaeeedf7e5ede02ed500000005000000cdeee2fbe9d600000004000000c2eee8edd700000003000000cce0e3d800000008000000d1ebe5e4eeeffbf2d90000002e000000c2fb20efe5f0e2fbec20e7e0ece5f2e8ebe820eceeedf1f2f0eee22e20d5eef2e8f2e520f1f0e0e6e0f2fcf1ff3fda000000110000002c20e7e4eef0eee2fce53a2025732f2573db000000100000002c20fdede5f0e3e8ff3a2025732f2573dc000000010000003fdd00000019000000c4eee1e0e2ebe5ede020e7e0efe8f1fc20e220e6f3f0ede0ebde00000017000000caf0e0e6e020f1eee2e5f0f8e5ede020f3f1efe5f8edeedf00000018000000c8e7f3f7e5edee20edeee2eee520e7e0eaebe8ede0ede8e5e000000014000000257320f1ebeeece0eb20ebe5e2f3fe20edeee3f3e100000015000000257320f1ebeeece0eb20eff0e0e2f3fe20edeee3f3e200000014000000257320f1ebeeece0eb20ebe5e2f3fe20f0f3eaf3e300000015000000257320f1ebeeece0eb20eff0e0e2f3fe20f0f3eaf3e40000000a000000257320eee3ebf3f8e5ede50000000b000000257320e220fff0eef1f2e8e60000000b000000257320eef2f0e0e2ebe5ede70000000c000000257320e7e0eceef0eee6e5ede80000000a000000257320f3f1eaeef0e5ede900000015000000257320f1efe0f1e0e5f2f1ff20e1e5e3f1f2e2eeecea0000000b000000257320eef1ebe5efebe5edeb0000000b000000257320eeeae0ece5ede5ebec00000017000000257320eff0e8f1eee5e4e8ede8ebf1ff20ea20e8e3f0e5ed00000010000000257320e2fbf8e5eb20e8e720e8e3f0fbee0000000f000000c4eee1e0e2ebe5ed20f0e5f6e5eff2ef00000011000000257320efeef7f2e820f0e0e7f0f3f8e5edf000000008000000257320ece5f0f2e2f10000000e000000257320eff0e8ece5ede8eb202573f20000002d000000ddf2ee20e7e0eaebe8ede0ede8e520f3e6e520e8e7e2e5f1f2edee2e20cff0eef7e8f2e0f2fc20eaede8e3f33ff30000002b000000ddf2eef220f0e5f6e5eff220f3e6e520e8e7e2e5f1f2e5ed2e20cff0eef7e8f2e0f2fc20f0e5f6e5eff23ff4000000bc000000c4ebff20efeef7e8edeae820ede5eee1f5eee4e8ecee20efeeece5f1f2e8f2fc20f1ebeeece0ededfbe920eff0e5e4ece5f220e820ece0f2e5f0e8e0eb2c20e8e720eaeef2eef0eee3ee20eeed20e8e7e3eef2eee2ebe5ed2c20e220fff7e5e9eae820f1ece5f8e5ede8ff20e820ede0e6e0f2fc20eaedeeefeaf32027d1eee5e4e8ede8f2fc272e20cae0f7e5f1f2e2ee20efeef7e8edeae820e7e0e2e8f1e8f220eef220ede0e2fbeae020eaf3e7ede5f7edeee3ee20e4e5ebe02ef5000000cb000000c4ebff20e2eeeef1f2e0edeee2ebe5ede8ff20eaeeebe8f7e5f1f2e2e020ece0e3e8f7e5f1eae8f520e7e0f0ffe4eee220ede5eee1f5eee4e8ecee20efeeece5f1f2e8f2fc20efeef1eef520e820c4f0e0e3eef6e5ededfbe920eae0ece5edfc20e220fff7e5e9eae820f1ece5f8e5ede8ff20e820ede0e6e0f2fc20eaedeeefeaf32027d1eee5e4e8ede8f2fc272e20cae0f7e5f1f2e2ee20e2eef1f1f2e0edeee2ebe5ededfbf520e7e0f0ffe4eee220e7e0e2e8f1e8f220eef220ede0e2fbeae020c0ebf5e8ece8e82ef600000021000000d2f0e5e1eee2e0ede8e520ede0e2fbeae020ece0e3e8e820e1eee3eee23a202564f700000021000000d2f0e5e1eee2e0ede8e520ede0e2fbeae020ece0e3e8e820f1e2e5f2e03a202564f800000023000000d2f0e5e1eee2e0ede8e520ede0e2fbeae020ece0e3e8e820eff0e8f0eee4fb3a202564f900000022000000d2f0e5e1eee2e0ede8e520ede0e2fbeae020ece0e3e8e820f1f2e8f5e8e93a202564fa00000021000000d2f0e5e1eee2e0ede8e520ede0e2fbeae020ece0e3e8e820f2e5ede5e93a202564fb00000020000000d2f0e5e1eee2e0ede8e520ede0e2fbeae020ece0e3e8e820f2fcecfb3a202564fc0000001b000000257320eef2f0e0e7e8eb20ece0e3e8f7e5f1eaf3fe20e0f2e0eaf3fd00000012000000d1e2e5f2ebeee3f0e0e4f1eae8e920ebe5f1fe0000000e000000d1e5e2e5f0edfbe520e7e5ecebe8ff0000000c000000cce5f0f2e2fbe520efeeebff0001000013000000d6e5edf2f0e0ebfcede0ff20f0e0e2ede8ede0010100000e000000cceeebf7e0ebe8e2fbe920ebe5f1020100000e000000cef5eef2ede8f7fce820f0eef9e80301000007000000cff3f1f2eef8fc0401000009000000dee6edfbe920ebe5f10501000011000000c2eef1f2eef7edfbe520e4e6f3ede3ebe8060100000b000000c4e8eae8e520f5eeebecfb0701000010000000d1e5e2e5f0edfbe520e4e6f3ede3ebe8080100000d000000d1f2e0f0e0ff20cce0f0e2e8ff090100000e000000c6e5f1f2eeeae8e520efe5f1eae80a01000013000000cee3ede5e4fbf8e0f9e0ff20eff3f1f2fbedff0b0100000e000000d5e8f9edfbe520e4e6f3ede3ebe80c01000011000000cbe5f120eee3ede5ededeee920e1f3eae80d0100000d000000d2eeefeae8e520e1eeebeef2e00e01000011000000c2eef1f2eef7edfbe920d2f3f0e1e5f0ed0f0100000e000000d5eeebecfb20e3f0e8f4eeedeee2100100000d000000cce5f0e7ebfbe520e7e5ecebe81101000010000000c7e0efe0e4edfbe920d2f3f0e1e5f0ed1201000008000000d3f0eee2e5edfc3a1301000013000000cce0eaf1e8ece0ebfcede0ff20e6e8e7edfc3a1401000015000000cce0eaf1e8ece0ebfcede0ff20fdede5f0e3e8ff3a150100000e000000cef7eae820e4e5e9f1f2e2e8ff3a1601000018000000cbf3f7f8e0ff20f1eeeff0eef2e8e2ebffe5eceef1f2fc3a1701000018000000d5f3e4f8e0ff20f1eeeff0eef2e8e2ebffe5eceef1f2fc3a180100000c000000caebe0f1f120e1f0eeede83a1901000023000000cbf3f7f8e0ff20ece0e3e8f7e5f1eae0ff20f1eeeff0eef2e8e2ebffe5eceef1f2fc3a1a01000023000000d5f3e4f8e0ff20ece0e3e8f7e5f1eae0ff20f1eeeff0eef2e8e2ebffe5eceef1f2fc3a1b01000011000000cbf3f7f8e8e920e8ececf3ede8f2e5f23a1c01000011000000d5f3e4f8e8e920e8ececf3ede8f2e5f23a1d0100000d000000cbf3f7f8e0ff20e0f2e0eae03a1e0100000d000000d5f3e4f8e0ff20e0f2e0eae03a1f01000009000000d2eef7edeef1f2fc3a2001000002000000dfe42101000005000000cee3eeedfc2201000005000000d5eeebeee4230100001b000000c4eeefeeebede8f2e5ebfcedeee520efeee2f0e5e6e4e5ede8e53a240100000f000000c2eef0eee2f1f2e2ee20e6e8e7ede82501000011000000c2eef0eee2f1f2e2ee20fdede5f0e3e8e8260100000d000000cfe5f0e5edeef120efe0f7e5ea2701000010000000c7e0e3f0f3e7eae020e8e3f0fb2e2e2e2801000012000000cfeee4eaebfef7e0e5f2f1ff2025732e2e2e2901000010000000c8ede8f6e8e0ebe8e7e0f6e8ff2e2e2e2a01000010000000d1eee7e4e0ede8e520e8e3f0fb2e2e2e2b0100001c000000d1eef5f0e0ede5ede8e520e220e1eefe20ede5e2eee7eceee6edee2e2c0100000c000000cfeee7e4f0e0e2ebffe5ec212d0100008a010000d3e6e520efeef2e5f0ffe220e2f1ffeaf3fe20ede0e4e5e6e4f32c20e2fb20f1ebeee2edee20e2ee20f1ede520ede0e1ebfee4e0e5f2e52c20eae0ea20f2e5ebee20eceee3f3f9e5f1f2e2e5ededeee3ee20c1eee3e020d2fcecfb20f0e0f1f1fbefe0e5f2f1ff20efeee420e3f0e0e4eeec20e2e0f8e8f520f3e4e0f0eee22e20d7e5f0edeee1eee320ece5f0f2e22e20c7ebee2c20f2e5edfcfe20ede0e2e8f1f8e5e520ede0e420c7ebe0f2eee3eef0fce5ec20e820e2f1e5ec20eef1f2e0ebfcedfbec20ece8f0eeec2c20eef1f2e0edeee2ebe5edee2e20cde5eaeef2eef0eee520e2f0e5ecff20e2fb20f1eceef2f0e8f2e520ede020e3f0f3e4f320efe5efebe020f320e2e0f120efeee420edeee3e0ece82c20e820efeef1f2e5efe5ededee20e220e3eeebeee2f320eff0e8f5eee4e8f220ecfbf1ebfc20ee20f2eeec2c20f7f2ee20eff0e8f8ebe020efeef0e020e2eee7e2f0e0f9e0f2fcf1ff20e4eeeceee92e2e2e20edee20fdf2ee20f3e6e520e4f0f3e3e0ff20e8f1f2eef0e8ff2e20caeeede5f62e2e01000067010000c2fb20f1eceef2f0e8f2e520ede020ece5f0f2e2fbf520d1e2e5f2ebfbf520c1eee3eee220e820f0f3eae820e2e0f8e820eeeff3f1eae0fef2f1ff2e20cfeee2e5f0e3edf3e220f4e8e7e8f7e5f1eae8e520e2eeefebeef9e5ede8ff20c2e5ebe5f1e02c20caf0eeede5f0e020e820c1e5ebeee1eee3e02c20e2fb20f1e8ebfcedee20eef1ebe0e1e8ebe820e8f520e2ebe8ffede8e520ede020eff0eee8f1f5eee4fff9e5e520e220ece8f0e52e20d2e5efe5f0fc20c7ebee20e1f3e4e5f220e7e0ede8ece0f2fc20e3eef0e0e7e4ee20e1eeebfcf8e520ece5f1f2e020e220f1e5f0e4f6e0f520ebfee4e5e92e20ca20f1eee6e0ebe5ede8fe2c20fdf2e020efeee1e5e4e020ede520e4e0ebe020e2e0ec20e2ebe0f1f2e82c20e820f2e5efe5f0fc20eff0e8f8ebe020efeef0e020e2eee7e2f0e0f9e0f2fcf1ff20e4eeeceee92e2e2e20edee20fdf2ee20f3e6e520e4f0f3e3e0ff20e8f1f2eef0e8ff2e20caeeede5f62e2f010000c0010000d3e6e520efeef2e5f0ffe220e2f1ffeaf3fe20ede0e4e5e6e4f32c20e2fb20f1ebeee2edee20e2ee20f1ede520ede0e1ebfee4e0e5f2e52c20eae0ea20f2e5ebee20eceee3f3f9e5f1f2e2e5ededeee3ee20c1eee3e020d2fcecfb20f0e0f1f1fbefe0e5f2f1ff20efeee420e3f0e0e4eeec20e2e0f8e8f520f3e4e0f0eee22e20d7e5f0edeee1eee320ece5f0f2e22e20ca20f1eee6e0ebe5ede8fe2c20e5e3ee20e2ebe0f1f2fc20ede520efe5f0e5f8ebe020ea20e2e0ec202d20e2e5e4fc20e220eaeeede5f7edeeec20e8f2eee3e520e2fb20e2f1e5e3ee20ebe8f8fc20f7e5ebeee2e5ea2e2e2e20cdee20e220ece8f0e520ede520f1f2e0ebee20ece5edfcf8e520c7ebe02e20caf0eee2fc20e2e0f8e5e3ee20f7e5f0edeee3ee20f1e5f0e4f6e020f2e5efe5f0fc20ede0efeeebedffe5f220f1edfb20ebfee4e5e920e2ee20e2f1e5ec20ece8f0e520e1eeebfcfe20e820e1e5e7fbf1f5eee4edeef1f2fcfe2e2e2e20c820f2e5efe5f0fc20e2e0ec20eef1f2e0e5f2f1ff20f2eeebfceaee20eee4edee202d20e2eee7e2f0e0f9e5ede8e520e4eeeceee92e20cdee20fdf2ee20f3e6e520e4f0f3e3e0ff20e8f1f2eef0e8ff2e20caeeede5f62e3001000037000000c2fb20e7e0ece5f2e8ebe820ece8f0edfbf520eff3f2ede8eaeee22e20d5eef2e8f2e520f120ede8ece820e2f1f2f0e5f2e8f2fcf1ff3f3101000001000000c43201000001000000d03301000001000000ca3401000029000000476f6c64656e6c616e64ae2076312e302e20436f7079726967687420323030332042757275742043543501000006000000cef2ece5ede0",
+      "record_count": 310,
+      "source_comment_matches": [
+        {
+          "name": "sdb\\user_interface.sdb",
+          "key": 253,
+          "text": "Светлоградский лес",
+          "script_ids": [
+            253
+          ]
+        },
+        {
+          "name": "sdb\\user_interface.sdb",
+          "key": 254,
+          "text": "Северные земли",
+          "script_ids": [
+            254
+          ]
+        },
+        {
+          "name": "sdb\\user_interface.sdb",
+          "key": 255,
+          "text": "Мертвые поля",
+          "script_ids": [
+            255
+          ]
+        },
+        {
+          "name": "sdb\\user_interface.sdb",
+          "key": 256,
+          "text": "Центральная равнина",
+          "script_ids": [
+            256
+          ]
+        },
+        {
+          "name": "sdb\\user_interface.sdb",
+          "key": 257,
+          "text": "Молчаливый лес",
+          "script_ids": [
+            257
+          ]
+        },
+        {
+          "name": "sdb\\user_interface.sdb",
+          "key": 258,
+          "text": "Охотничьи рощи",
+          "script_ids": [
+            258
+          ]
+        },
+        {
+          "name": "sdb\\user_interface.sdb",
+          "key": 259,
+          "text": "Пустошь",
+          "script_ids": [
+            259
+          ]
+        },
+        {
+          "name": "sdb\\user_interface.sdb",
+          "key": 260,
+          "text": "Южный лес",
+          "script_ids": [
+            260
+          ]
+        },
+        {
+          "name": "sdb\\user_interface.sdb",
+          "key": 261,
+          "text": "Восточные джунгли",
+          "script_ids": [
+            261
+          ]
+        },
+        {
+          "name": "sdb\\user_interface.sdb",
+          "key": 262,
+          "text": "Дикие холмы",
+          "script_ids": [
+            262
+          ]
+        },
+        {
+          "name": "sdb\\user_interface.sdb",
+          "key": 263,
+          "text": "Северные джунгли",
+          "script_ids": [
+            263
+          ]
+        },
+        {
+          "name": "sdb\\user_interface.sdb",
+          "key": 264,
+          "text": "Старая Марвия",
+          "script_ids": [
+            264
+          ]
+        },
+        {
+          "name": "sdb\\user_interface.sdb",
+          "key": 265,
+          "text": "Жестокие пески",
+          "script_ids": [
+            265
+          ]
+        },
+        {
+          "name": "sdb\\user_interface.sdb",
+          "key": 266,
+          "text": "Огнедышащая пустыня",
+          "script_ids": [
+            266
+          ]
+        },
+        {
+          "name": "sdb\\user_interface.sdb",
+          "key": 267,
+          "text": "Хищные джунгли",
+          "script_ids": [
+            267
+          ]
+        },
+        {
+          "name": "sdb\\user_interface.sdb",
+          "key": 268,
+          "text": "Лес огненной буки",
+          "script_ids": [
+            268
+          ]
+        },
+        {
+          "name": "sdb\\user_interface.sdb",
+          "key": 269,
+          "text": "Топкие болота",
+          "script_ids": [
+            269
+          ]
+        },
+        {
+          "name": "sdb\\user_interface.sdb",
+          "key": 270,
+          "text": "Восточный Турберн",
+          "script_ids": [
+            270
+          ]
+        },
+        {
+          "name": "sdb\\user_interface.sdb",
+          "key": 271,
+          "text": "Холмы грифонов",
+          "script_ids": [
+            271
+          ]
+        },
+        {
+          "name": "sdb\\user_interface.sdb",
+          "key": 272,
+          "text": "Мерзлые земли",
+          "script_ids": [
+            272
+          ]
+        },
+        {
+          "name": "sdb\\user_interface.sdb",
+          "key": 273,
+          "text": "Западный Турберн",
+          "script_ids": [
+            273
+          ]
+        }
+      ]
+    },
+    "region_id_text_crosswalk": [
+      {
+        "x": 54,
+        "y": 320,
+        "string_id": 253,
+        "source_comment": "Светлоградский лес",
+        "exact_sdb_matches": [
+          {
+            "member": "sdb\\user_interface.sdb",
+            "key": 253,
+            "text": "Светлоградский лес"
+          }
+        ]
+      },
+      {
+        "x": 288,
+        "y": 104,
+        "string_id": 254,
+        "source_comment": "Северные земли",
+        "exact_sdb_matches": [
+          {
+            "member": "sdb\\user_interface.sdb",
+            "key": 254,
+            "text": "Северные земли"
+          }
+        ]
+      },
+      {
+        "x": 542,
+        "y": 120,
+        "string_id": 255,
+        "source_comment": "Мертвые поля",
+        "exact_sdb_matches": [
+          {
+            "member": "sdb\\user_interface.sdb",
+            "key": 255,
+            "text": "Мертвые поля"
+          }
+        ]
+      },
+      {
+        "x": 245,
+        "y": 375,
+        "string_id": 256,
+        "source_comment": "Центральная равнина",
+        "exact_sdb_matches": [
+          {
+            "member": "sdb\\user_interface.sdb",
+            "key": 256,
+            "text": "Центральная равнина"
+          }
+        ]
+      },
+      {
+        "x": 179,
+        "y": 490,
+        "string_id": 257,
+        "source_comment": "Молчаливый лес",
+        "exact_sdb_matches": [
+          {
+            "member": "sdb\\user_interface.sdb",
+            "key": 257,
+            "text": "Молчаливый лес"
+          }
+        ]
+      },
+      {
+        "x": 530,
+        "y": 455,
+        "string_id": 258,
+        "source_comment": "Охотничьи рощи",
+        "exact_sdb_matches": [
+          {
+            "member": "sdb\\user_interface.sdb",
+            "key": 258,
+            "text": "Охотничьи рощи"
+          }
+        ]
+      },
+      {
+        "x": 741,
+        "y": 500,
+        "string_id": 259,
+        "source_comment": "Пустошь",
+        "exact_sdb_matches": [
+          {
+            "member": "sdb\\user_interface.sdb",
+            "key": 259,
+            "text": "Пустошь"
+          }
+        ]
+      },
+      {
+        "x": 538,
+        "y": 647,
+        "string_id": 260,
+        "source_comment": "Южный лес",
+        "exact_sdb_matches": [
+          {
+            "member": "sdb\\user_interface.sdb",
+            "key": 260,
+            "text": "Южный лес"
+          }
+        ]
+      },
+      {
+        "x": 995,
+        "y": 615,
+        "string_id": 261,
+        "source_comment": "Восточные джунгли",
+        "exact_sdb_matches": [
+          {
+            "member": "sdb\\user_interface.sdb",
+            "key": 261,
+            "text": "Восточные джунгли"
+          }
+        ]
+      },
+      {
+        "x": 1058,
+        "y": 330,
+        "string_id": 262,
+        "source_comment": "Дикие холмы",
+        "exact_sdb_matches": [
+          {
+            "member": "sdb\\user_interface.sdb",
+            "key": 262,
+            "text": "Дикие холмы"
+          }
+        ]
+      },
+      {
+        "x": 1253,
+        "y": 214,
+        "string_id": 263,
+        "source_comment": "Северные джунгли",
+        "exact_sdb_matches": [
+          {
+            "member": "sdb\\user_interface.sdb",
+            "key": 263,
+            "text": "Северные джунгли"
+          }
+        ]
+      },
+      {
+        "x": 1168,
+        "y": 507,
+        "string_id": 264,
+        "source_comment": "Старая Марвия",
+        "exact_sdb_matches": [
+          {
+            "member": "sdb\\user_interface.sdb",
+            "key": 264,
+            "text": "Старая Марвия"
+          }
+        ]
+      },
+      {
+        "x": 1282,
+        "y": 770,
+        "string_id": 265,
+        "source_comment": "Жестокие пески",
+        "exact_sdb_matches": [
+          {
+            "member": "sdb\\user_interface.sdb",
+            "key": 265,
+            "text": "Жестокие пески"
+          }
+        ]
+      },
+      {
+        "x": 1268,
+        "y": 932,
+        "string_id": 266,
+        "source_comment": "Огнедышащая пустыня",
+        "exact_sdb_matches": [
+          {
+            "member": "sdb\\user_interface.sdb",
+            "key": 266,
+            "text": "Огнедышащая пустыня"
+          }
+        ]
+      },
+      {
+        "x": 1084,
+        "y": 744,
+        "string_id": 267,
+        "source_comment": "Хищные джунгли",
+        "exact_sdb_matches": [
+          {
+            "member": "sdb\\user_interface.sdb",
+            "key": 267,
+            "text": "Хищные джунгли"
+          }
+        ]
+      },
+      {
+        "x": 769,
+        "y": 817,
+        "string_id": 268,
+        "source_comment": "Лес огненной буки",
+        "exact_sdb_matches": [
+          {
+            "member": "sdb\\user_interface.sdb",
+            "key": 268,
+            "text": "Лес огненной буки"
+          }
+        ]
+      },
+      {
+        "x": 809,
+        "y": 915,
+        "string_id": 269,
+        "source_comment": "Топкие болота",
+        "exact_sdb_matches": [
+          {
+            "member": "sdb\\user_interface.sdb",
+            "key": 269,
+            "text": "Топкие болота"
+          }
+        ]
+      },
+      {
+        "x": 500,
+        "y": 925,
+        "string_id": 270,
+        "source_comment": "Восточный Турберн",
+        "exact_sdb_matches": [
+          {
+            "member": "sdb\\user_interface.sdb",
+            "key": 270,
+            "text": "Восточный Турберн"
+          }
+        ]
+      },
+      {
+        "x": 188,
+        "y": 809,
+        "string_id": 271,
+        "source_comment": "Холмы грифонов",
+        "exact_sdb_matches": [
+          {
+            "member": "sdb\\user_interface.sdb",
+            "key": 271,
+            "text": "Холмы грифонов"
+          }
+        ]
+      },
+      {
+        "x": 319,
+        "y": 1018,
+        "string_id": 272,
+        "source_comment": "Мерзлые земли",
+        "exact_sdb_matches": [
+          {
+            "member": "sdb\\user_interface.sdb",
+            "key": 272,
+            "text": "Мерзлые земли"
+          }
+        ]
+      },
+      {
+        "x": 148,
+        "y": 955,
+        "string_id": 273,
+        "source_comment": "Западный Турберн",
+        "exact_sdb_matches": [
+          {
+            "member": "sdb\\user_interface.sdb",
+            "key": 273,
+            "text": "Западный Турберн"
+          }
+        ]
+      }
+    ],
+    "path_filtered_candidate_members": [
+      "sdb\\globalmap\\gm_loc_lit.sdb",
+      "sdb\\globalmap\\gm_loc_tech.sdb",
+      "sdb\\globalmap\\gm_reg_vis.sdb"
+    ],
+    "candidate_tables_exact_walk": [
+      {
+        "name": "sdb\\globalmap\\gm_loc_lit.sdb",
+        "uncompressed_size": 1726,
+        "payload_sha256": "760fb655b438affa9af51759222569072e214ce9d95e8028b9714463e04fc1eb",
+        "record_count": 80,
+        "region_id_records": [],
+        "source_comment_matches": []
+      },
+      {
+        "name": "sdb\\globalmap\\gm_loc_tech.sdb",
+        "uncompressed_size": 993,
+        "payload_sha256": "d8e8775bf036e004906be95e242b16476401bb2db50c1b99c3a464ef1f7b0aec",
+        "record_count": 81,
+        "region_id_records": [],
+        "source_comment_matches": []
+      },
+      {
+        "name": "sdb\\globalmap\\gm_reg_vis.sdb",
+        "uncompressed_size": 1693,
+        "payload_sha256": "d7a24150e9d04d71c566d3cc45f91869ff1dcfa9d4f78089e4261386c80c2ae0",
+        "record_count": 81,
+        "region_id_records": [],
+        "source_comment_matches": []
+      }
+    ]
+  }
+}

@@ -113,6 +113,22 @@ button IDs directly to CScript `LastAnswer`. The bounded local flag, item grant
 and quest registration are calculated; native input/writeback and general
 quest semantics remain unsupported.
 
+### Static global-map region labels (PORT_ONLY)
+
+The existing **Open global-map preview (PORT_ONLY)** action renders the
+packaged static map and names each parsed `region_names.scr` string ID through
+the exact `sdb\user_interface.sdb` key/text table. Both resources are decoded
+as CP1251; unresolved, duplicate, or invalid required text refuses the render
+instead of substituting numeric IDs. The parsed source coordinates and IDs
+remain unchanged.
+
+This is a static viewer preview, not a native map implementation. The native
+map-renderer lookup remains unknown; label font/placement and pin transparency
+are preview choices. Current location, selection, routes, and area transfers
+are not implemented. Iteration1407's package, Tk, refusal, and restoration
+evidence is under `runs/iteration1407-c087-globalmap-name-join/`.
+
+
 ### Settled Kotar checkpoint/resume (PORT_ONLY)
 
 The calculated L1_3 viewer can write one supported Kotar session to a

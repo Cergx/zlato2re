@@ -9,6 +9,8 @@ a future audio backend (or test) can observe exactly what would play.
 """
 import os
 
+from sdb_text import walk_sdb
+
 
 def _norm(key):
     return key.replace('/', chr(92))
@@ -162,6 +164,35 @@ def load_region_names(scripts_pak):
     return parse_region_names(scripts_pak.read(
         'scripts' + back + 'globalmap' + back
         + 'region_names.scr').decode('cp1251', 'replace'))
+
+
+_REGION_TEXT_TABLE = 'sdb\\user_interface.sdb'
+
+
+def load_region_texts(sdb_pak, string_ids):
+    """Resolve requested region IDs from the exact packaged UI string table."""
+    required = set(string_ids)
+    if not required:
+        return {}
+    try:
+        records = walk_sdb(sdb_pak.read(_REGION_TEXT_TABLE))
+    except KeyError as exc:
+        raise ValueError(
+            'required global-map string table is missing: %s'
+            % _REGION_TEXT_TABLE) from exc
+    texts = {}
+    for key, text in records:
+        if key not in required:
+            continue
+        if key in texts:
+            raise ValueError('duplicate global-map string key: %d' % key)
+        if not text.strip() or '\ufffd' in text:
+            raise ValueError('invalid global-map string text for key %d' % key)
+        texts[key] = text
+    missing = sorted(required.difference(texts))
+    if missing:
+        raise ValueError('missing global-map region text IDs: %s' % missing)
+    return texts
 
 
 def self_check():
