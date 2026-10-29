@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "cycle_id": "RE-C084",
+  "cycle_revision": 1,
+  "global_milestone": "G2",
+  "iteration": 1384,
+  "outcome": "partial",
+  "substantive_start_counted": true,
+  "c084_acceptance": {
+    "unchanged": true,
+    "requirements": [
+      "independent native same-instance door contract with reverse result",
+      "existing L1_3 viewer reversible transition consuming live door state",
+      "same-session supported Kotar continuation without unrelated mutation",
+      "invalid/unsupported refusal and single-application fault coverage"
+    ],
+    "satisfied_this_iteration": []
+  },
+  "joined_acceptance_crosswalk": [
+    {
+      "requirement": "independent native same-instance door contract with reverse result",
+      "status": "UNMET",
+      "existing_evidence": [
+        "runs/iteration1384-c084-trigger-slot/query-script.log: slot+0x0c stores FUN_120c6130; no dispatch proven.",
+        "runs/iteration1384-c084-trigger-upstream/query-script.log: helper FUN_120c1ef8 has one caller FUN_120c6130 at 120c614b.",
+        "Handler body: flag mask, helper call, slot+0x04 dispatch, indexed store; static ordering only."
+      ],
+      "classification": "UNMET. No door identity, admission, polarity, reversible bound, or applied state."
+    },
+    {
+      "requirement": "existing L1_3 viewer reversible transition consuming live door state",
+      "status": "UNMET",
+      "existing_evidence": [
+        "No viewer implementation."
+      ],
+      "classification": "Dependent gap; native contract absent."
+    },
+    {
+      "requirement": "same-session supported Kotar continuation without unrelated mutation",
+      "status": "UNMET",
+      "existing_evidence": [
+        "No required sequence run after a door action."
+      ],
+      "classification": "Dependent gap; no separate regression reproduced."
+    },
+    {
+      "requirement": "invalid/unsupported refusal and single-application fault coverage",
+      "status": "UNMET",
+      "existing_evidence": [
+        "No supported door boundary."
+      ],
+      "classification": "Dependent gap; no unrelated matrix added."
+    }
+  ],
+  "product_and_tool_classification": {
+    "reproduced_product_regressions": [],
+    "planned_product_capability_gap": "No supported door interaction in the viewer; unproven capability, not a reproduced regression.",
+    "historical_observer_or_query_limits": [
+      "0x121332f0 zero decoded references is directional: stored handler pointer, not an instruction operand.",
+      "Slot read confirms stored-pointer relation without resolving table dispatch.",
+      "Helper caller result is internal to the handler; no ordinary input path."
+    ],
+    "new_checker_or_query_failures": [],
+    "new_requirements_or_test_floor": false
+  },
+  "iteration_scope": {
+    "method": "Grouped bounded trace of trigger data ref, table slot, handler body, and helper caller; no runtime/input.",
+    "new_native_runtime_or_input": false,
+    "gameplay_action_or_memory_write": false,
+    "product_tests_or_docs_changed": false,
+    "reason_no_action": "No ordinary door identity, admission, or reversible bound proven."
+  },
+  "verification": {
+    "static_queries": [
+      "0x121332f0 GlobalDataRefs: passed all bounded checks; zero decoded refs, scope-limited.",
+      "0x121332e4 slot read: passed all bounded checks; slot+0x0c resolves to 0x120c6130.",
+      "FUN_120c1ef8 upstream: passed all bounded checks; one caller at 120c614b."
+    ],
+    "runtime_cleanup": "No runtime launched; no cleanup required."
+  },
+  "review_boundary": {
+    "cycle": "RE-C084",
+    "revision": 1,
+    "baseline_iteration": 1382,
+    "review_baseline": 1382,
+    "interval_N": 4,
+    "cycle_starts_after_this_iteration": 2,
+    "starts_since_review": 2,
+    "remaining_in_cycle": 8,
+    "review_due_now": false,
+    "early_review_triggered": false,
+    "scheduled_review_after": 1386
+  },
+  "iteration_report": "runs/iteration1384-c084-trigger-admission/iteration-report.md",
+  "state_integrity": {
+    "recorded_at_iteration": 1384,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135
+  },
+  "next": "Iter1385: one grouped bounded trace from the indexed store at 120c6186 toward any state-read/visible-result consumer. Implement/exercise unchanged acceptance only if supported and bounded; no runtime/input otherwise."
+}

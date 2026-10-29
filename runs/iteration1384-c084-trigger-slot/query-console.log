@@ -1,0 +1,303 @@
+INFO  Using log config file: jar:file:/C:/Users/serfe/AppData/Local/ghidra_12.1.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: C:\re\zlato2re\runs\iteration1384-c084-trigger-slot\query-ghidra.log (LoggingInitialization)  
+INFO  Loading user preferences: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (856 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: SHA1PRNG (SecureRandomFactory)  
+INFO  Trust manager disabled, cacerts have not been set (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (2887 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (20 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PyGhidra\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SwiftDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\DecompilerDependent\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    C:\re\zlato2re\tools\ghidra
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: C:\re\zlato2re\runs\iteration1384-c084-trigger-slot\disposable-cli_p-project\cli_p (HeadlessAnalyzer)  
+INFO  Opening project: C:\re\zlato2re\runs\iteration1384-c084-trigger-slot\disposable-cli_p-project\cli_p (HeadlessProject)  
+INFO  REPORT: Processing read-only project file: /Client.dll (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: VtableSlotDump.java '0x121332E4'  (HeadlessAnalyzer)  
+INFO  SCRIPT: C:\re\zlato2re\tools\ghidra\VtableSlotDump.java (HeadlessAnalyzer)  
+INFO  VtableSlotDump.java> ### VTABLE QUERY 121332e4 (GhidraScript)  
+INFO  VtableSlotDump.java> slot+0x0c bytes=30 61 0c 12 target=120c6130 (GhidraScript)  
+INFO  VtableSlotDump.java> TARGET_FUNCTION entry=120c6130 name=FUN_120c6130 body=[[120c6130, 120c6308]] size=473 (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6130 PUSH EBP flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6131 MOV EBP,ESP flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6133 SUB ESP,0x30 flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6136 MOV dword ptr [EBP + -0x18],EDI flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6139 MOV dword ptr [EBP + -0x1c],ESI flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c613c MOV dword ptr [EBP + -0x20],EBX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c613f MOV EBX,ECX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6141 MOV EDX,dword ptr [EBP + 0x8] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6144 MOV EAX,dword ptr [EDX + 0x10] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6147 AND EAX,0x3e flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c614a PUSH EAX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c614b CALL 0x120c1ef8 flow=UNCONDITIONAL_CALL (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6150 MOV EDI,EAX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6152 ADD ESP,0x4 flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6155 MOV ESI,dword ptr [EBP + 0x8] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6158 PUSH ESI flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6159 MOV EDX,dword ptr [EDI] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c615b MOV ECX,EDI flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c615d CALL dword ptr [EDX + 0x4] flow=COMPUTED_CALL (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6160 MOV EDX,dword ptr [EBP + 0x8] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6163 MOV ESI,dword ptr [EDX] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6165 LEA ECX,[EBX + 0x3d8] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c616b TEST ESI,ESI flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c616d JL 0x120c6177 flow=CONDITIONAL_JUMP (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c616f CMP ESI,dword ptr [EBX + 0x3e0] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6175 JL 0x120c6180 flow=CONDITIONAL_JUMP (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6177 LEA EDX,[ESI + 0x5] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c617a PUSH EDX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c617b CALL 0x120c7958 flow=UNCONDITIONAL_CALL (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6180 MOV EDX,dword ptr [EBX + 0x3d8] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6186 MOV dword ptr [EDX + ESI*0x4],EDI flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6189 MOV EAX,dword ptr [EBX + 0x3dc] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c618f MOV dword ptr [EBP + -0x30],EAX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6192 MOV dword ptr [EBP + -0xc],0x1 flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6199 MOV dword ptr [EBP + -0x14],EAX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c619c MOV dword ptr [EBP + -0x10],ESI flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c619f MOV ECX,dword ptr [EAX + 0x4] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61a2 CMP ESI,ECX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61a4 JLE 0x120c6244 flow=CONDITIONAL_JUMP (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61aa MOV EAX,0x55555556 flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61af IMUL ECX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61b1 MOV EAX,ECX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61b3 SAR EAX,0x1f flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61b6 SUB EDX,EAX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61b8 ADD EDX,0x1 flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61bb MOV ESI,EDX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61bd MOV dword ptr [EBP + -0x28],EDX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61c0 SAR ESI,0x3 flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61c3 ADD ESI,0x1 flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61c6 MOV dword ptr [EBP + -0x2c],ESI flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61c9 CMP EDX,ECX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61cb JLE 0x120c622f flow=CONDITIONAL_JUMP (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61cd MOV ECX,dword ptr [0x12110f4c] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61d3 MOV EDX,ESI flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61d5 MOV EAX,dword ptr [ECX] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61d7 XOR ESI,ESI flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61d9 PUSH ESI flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61da PUSH ESI flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61db PUSH EDX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61dc CALL dword ptr [EAX + 0x4] flow=COMPUTED_CALL (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61df MOV dword ptr [EBP + -0x24],EAX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61e2 MOV EDI,EAX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61e4 MOV ECX,dword ptr [EBP + -0x2c] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61e7 XOR EAX,EAX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61e9 PUSH ECX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61ea SHR ECX,0x2 flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61ed STOSD.REP ES:EDI flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61ef POP ECX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61f0 AND ECX,0x3 flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61f3 STOSB.REP ES:EDI flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61f5 MOV EDI,dword ptr [EBP + -0x24] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61f8 MOV EAX,dword ptr [EBP + -0x30] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61fb MOV ESI,dword ptr [EAX] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c61fd MOV ECX,dword ptr [EAX + 0x8] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6200 PUSH ECX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6201 SHR ECX,0x2 flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6204 MOVSD.REP ES:EDI,ESI flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6206 POP ECX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6207 AND ECX,0x3 flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c620a MOVSB.REP ES:EDI,ESI flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c620c MOV EAX,dword ptr [EBP + -0x30] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c620f MOV EDX,dword ptr [EAX] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6211 TEST EDX,EDX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6213 JZ 0x120c622a flow=CONDITIONAL_JUMP (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6215 MOV ECX,dword ptr [0x12110f4c] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c621b PUSH EDX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c621c MOV EAX,dword ptr [ECX] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c621e CALL dword ptr [EAX + 0x8] flow=COMPUTED_CALL (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6221 MOV EAX,dword ptr [EBP + -0x30] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6224 MOV dword ptr [EAX],0x0 flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c622a MOV EDX,dword ptr [EBP + -0x24] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c622d MOV dword ptr [EAX],EDX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c622f MOV ESI,dword ptr [EBP + -0x28] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6232 MOV EDX,dword ptr [EBP + -0x30] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6235 MOV ECX,dword ptr [EBP + -0x2c] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6238 MOV dword ptr [EDX + 0x4],ESI flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c623b MOV dword ptr [EDX + 0x8],ECX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c623e MOV EAX,dword ptr [EBP + -0x14] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6241 MOV dword ptr [EBP + -0x30],EAX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6244 MOV EDX,EAX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6246 MOV ECX,dword ptr [EDX + 0xc] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6249 MOV dword ptr [EBP + -0x8],ECX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c624c MOV EAX,dword ptr [EDX] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c624e MOV EDI,EBX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6250 MOV dword ptr [EBP + -0x4],EAX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6253 MOV ECX,dword ptr [EBP + -0x10] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6256 MOV EBX,ECX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6258 SHR EBX,0x3 flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c625b AND ECX,0x7 flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c625e MOV AL,0x1 flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6260 SHL AL,CL flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6262 MOV ESI,dword ptr [EBP + -0x4] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6265 MOV DL,byte ptr [ESI + EBX*0x1] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6268 CMP dword ptr [EBP + -0xc],0x0 flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c626c JNZ 0x120c6286 flow=CONDITIONAL_JUMP (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6272 TEST DL,AL flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6274 JZ 0x120c6296 flow=CONDITIONAL_JUMP (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c627a DEC dword ptr [EBP + -0x8] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c627d NOT AL flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c627f AND AL,DL flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6281 JMP 0x120c6293 flow=UNCONDITIONAL_JUMP (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6286 TEST DL,AL flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6288 JNZ 0x120c6296 flow=CONDITIONAL_JUMP (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c628e INC dword ptr [EBP + -0x8] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6291 OR AL,DL flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6293 MOV byte ptr [ESI + EBX*0x1],AL flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6296 MOV EDX,dword ptr [EBP + -0x14] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6299 MOV ECX,dword ptr [EBP + -0x8] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c629c MOV EAX,dword ptr [EBP + 0x8] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c629f MOV EBX,EDI flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62a1 MOV dword ptr [EDX + 0xc],ECX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62a4 PUSH dword ptr [EAX + 0x10] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62a7 CALL 0x120c2484 flow=UNCONDITIONAL_CALL (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62ac POP ECX flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62ad MOV EAX,dword ptr [EBP + 0x8] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62b0 MOV EAX,dword ptr [EAX + 0x10] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62b3 AND EAX,0x3e flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62b6 CMP EAX,0x2 flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62b9 JZ 0x120c6300 flow=CONDITIONAL_JUMP (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62bb CMP EAX,0x4 flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62be JZ 0x120c62f7 flow=CONDITIONAL_JUMP (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62c0 CMP EAX,0x10 flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62c3 JZ 0x120c62e1 flow=CONDITIONAL_JUMP (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62c5 CMP EAX,0x20 flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62c8 JNZ 0x120c62d3 flow=CONDITIONAL_JUMP (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62ca ADD dword ptr [EBX + 0x448],0x1 flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62d1 JMP 0x120c62e8 flow=UNCONDITIONAL_JUMP (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62d3 CMP EAX,0x8 flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62d6 JNZ 0x120c62e8 flow=CONDITIONAL_JUMP (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62d8 ADD dword ptr [EBX + 0x444],0x1 flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62df JMP 0x120c62e8 flow=UNCONDITIONAL_JUMP (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62e1 ADD dword ptr [EBX + 0x440],0x1 flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62e8 MOV EBX,dword ptr [EBP + -0x20] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62eb MOV ESI,dword ptr [EBP + -0x1c] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62ee MOV EDI,dword ptr [EBP + -0x18] flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62f1 MOV ESP,EBP flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62f3 POP EBP flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62f4 RET 0x4 flow=TERMINATOR (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62f7 ADD dword ptr [EBX + 0x43c],0x1 flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c62fe JMP 0x120c62e8 flow=UNCONDITIONAL_JUMP (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6300 ADD dword ptr [EBX + 0x438],0x1 flow=FALL_THROUGH (GhidraScript)  
+INFO  VtableSlotDump.java> INSN 120c6307 JMP 0x120c62e8 flow=UNCONDITIONAL_JUMP (GhidraScript)  
+INFO  VtableSlotDump.java> ### TARGET DECOMPILED C ### (GhidraScript)  
+INFO  VtableSlotDump.java> 
+/* WARNING: Removing unreachable block (ram,0x120c6272) */
+/* WARNING: Removing unreachable block (ram,0x120c627a) */
+
+void __thiscall FUN_120c6130(void *this,uint *param_1)
+
+{
+  byte bVar1;
+  int iVar2;
+  byte bVar3;
+  int *piVar4;
+  undefined4 *puVar5;
+  uint uVar6;
+  uint uVar7;
+  uint uVar8;
+  int iVar9;
+  uint uVar10;
+  undefined4 *puVar11;
+  undefined4 *puVar12;
+  int local_c;
+  
+  piVar4 = FUN_120c1ef8(param_1[4] & 0x3e);
+  (**(code **)(*piVar4 + 4))(param_1);
+  uVar6 = *param_1;
+  if (((int)uVar6 < 0) || (*(int *)((int)this + 0x3e0) <= (int)uVar6)) {
+    FUN_120c7958((void *)((int)this + 0x3d8),uVar6 + 5);
+  }
+  *(int **)(*(int *)((int)this + 0x3d8) + uVar6 * 4) = piVar4;
+  piVar4 = *(int **)((int)this + 0x3dc);
+  iVar2 = piVar4[1];
+  if (iVar2 < (int)uVar6) {
+    iVar9 = iVar2 / 3 + 1;
+    uVar10 = (iVar9 >> 3) + 1;
+    if (iVar2 < iVar9) {
+      puVar5 = (undefined4 *)(**(code **)(*DAT_12110f4c + 4))(uVar10,0,0);
+      puVar11 = puVar5;
+      for (uVar7 = uVar10 >> 2; uVar7 != 0; uVar7 = uVar7 - 1) {
+        *puVar11 = 0;
+        puVar11 = puVar11 + 1;
+      }
+      for (uVar7 = uVar10 & 3; uVar7 != 0; uVar7 = uVar7 - 1) {
+        *(undefined1 *)puVar11 = 0;
+        puVar11 = (undefined4 *)((int)puVar11 + 1);
+      }
+      uVar7 = piVar4[2];
+      puVar11 = (undefined4 *)*piVar4;
+      puVar12 = puVar5;
+      for (uVar8 = uVar7 >> 2; uVar8 != 0; uVar8 = uVar8 - 1) {
+        *puVar12 = *puVar11;
+        puVar11 = puVar11 + 1;
+        puVar12 = puVar12 + 1;
+      }
+      for (uVar7 = uVar7 & 3; uVar7 != 0; uVar7 = uVar7 - 1) {
+        *(undefined1 *)puVar12 = *(undefined1 *)puVar11;
+        puVar11 = (undefined4 *)((int)puVar11 + 1);
+        puVar12 = (undefined4 *)((int)puVar12 + 1);
+      }
+      if (*piVar4 != 0) {
+        (**(code **)(*DAT_12110f4c + 8))(*piVar4);
+        *piVar4 = 0;
+      }
+      *piVar4 = (int)puVar5;
+    }
+    piVar4[1] = iVar9;
+    piVar4[2] = uVar10;
+  }
+  local_c = piVar4[3];
+  bVar3 = '\x01' << ((byte)uVar6 & 7);
+  bVar1 = *(byte *)(*piVar4 + (uVar6 >> 3));
+  if ((bVar1 & bVar3) == 0) {
+    local_c = local_c + 1;
+    *(byte *)(*piVar4 + (uVar6 >> 3)) = bVar3 | bVar1;
+  }
+  piVar4[3] = local_c;
+  FUN_120c2484(param_1[4]);
+  uVar6 = param_1[4] & 0x3e;
+  if (uVar6 == 2) {
+    *(int *)((int)this + 0x438) = *(int *)((int)this + 0x438) + 1;
+  }
+  else if (uVar6 == 4) {
+    *(int *)((int)this + 0x43c) = *(int *)((int)this + 0x43c) + 1;
+  }
+  else if (uVar6 == 0x10) {
+    *(int *)((int)this + 0x440) = *(int *)((int)this + 0x440) + 1;
+  }
+  else if (uVar6 == 0x20) {
+    *(int *)((int)this + 0x448) = *(int *)((int)this + 0x448) + 1;
+  }
+  else if (uVar6 == 8) {
+    *(int *)((int)this + 0x444) = *(int *)((int)this + 0x444) + 1;
+  }
+  return;
+}
+
+ (GhidraScript)  
+INFO  VtableSlotDump.java> QUERY_OK (GhidraScript)  
