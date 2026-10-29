@@ -951,26 +951,36 @@ reviews/archive/RE-C091/. Recovery:
 reviews/transitions/RE-C091-to-RE-C092.pre-transition.json.
 Ready genuine-cycle receipt LAST:reviews/transitions/RE-C091-to-RE-C092.json.
 
-**Selected C092r1/G5/N3**,baseline/review1414,zero starts,next1415/by1417:
-NEW explicit two-slot calculated RL_5 checkpoint branching in EXISTING viewer.
-Keep configured/default checkpoint_path as slot1,guarded deterministic sibling
-as slot2. Visible selection alone never loads/writes/resets;existing Save/Load
-act on selected target only,unselected bytes preserved. Save two DIFFERENT
-earned branches,independently join each selected Load/continuation,Restart
-preserves both,selected writer-fault and corrupt-Load exact same-action recovery.
-No new schema/codec/app/general filesystem browser/registry/native-save writer,
-no C090/C091 recertification or renamed parked campaign. Bounded payoff: retain/
-choose independent progress without CLI restart/manual rename. Existing strict
-writer/candidate/publication/path guards are required reuse,not new research.
-One joined both-scale route,not repeated full accepted matrices or checker floors.
+**RE-C092 r1 review → r2/G5/N3**,decision:revise_approach,cycle remains OPEN,
+acceptance_met:false. Original baseline1414,new review1415;preserve canonical
+COMPLETED1415 and its report/start,cycle1/10,nine ceiling starts left.
+Attempt13 proves visible guarded two-slot selection,isolation,distinct earned
+A/B raw/live joins,Restart file preservation,selected os.replace fault and
+corrupt-Load same-action recovery at both fitted scales;calculated PORT_ONLY.
+But ORIGINAL group2's authored removal/reunion is incomplete:900 removes,then
+Restart restores startup roster,not authored reunion. ORIGINAL group3's fresh
+play/walk after Restart with BOTH good slots is unobserved:that Restart is
+immediately followed by Load A/B;fresh play followed only the earlier Restart
+with slot2 absent. No product defect/native-parity refutation is established.
 
-Default verifies authentic bridge/verify-transition,preserves factual1414/all
-lessons/high-water136/count135/canonical report,aligns ONE NEXT,activates.
-Then ONE verified existing @task closed-C091 reporter/ack with fresh parent-clock
-recorded_utc BEFORE1415. No user-only blocker/new approval gate;UA IDs retained.
-LOOP/roles/drivers/STOP/pause/mode/single-primary/input/protected roots unchanged.
-1414 input clearance is not perpetual;only operator clears STOP. Continue existing
-authorized native driver after reporting and common live gates.
+Same outcome and ALL five acceptance groups preserved. One connected both-scale
+route adds authored absent-party reunion and fresh play/settled walk BEFORE
+Load after both-good-slot Restart,while retaining existing slot isolation,
+raw joins,fault/corrupt recovery,input/arrival/teardown and finite pins.
+No new schema/codec/app,full-suite floor,per-arm iteration or parked campaign.
+Original r1 plan/reports archived VERBATIM under reviews/archive/RE-C092/;
+revision1-closure.json is cycle_closed:false. Review:
+reviews/review-RE-C092-r1.md. Ready REVISION receipt LAST:
+reviews/transitions/RE-C092-r1-to-r2.json.
+
+Parent verifies authentic bridge/verify-revision,qualifies full-cycle acceptance
+in factual STATE without changing canonical1415/all lessons/high-water136/count135,
+aligns sole NEXT to r2/baseline1414/review1415,interval0/3,next1416/by1418 and
+applies revise. No cycle close/reset/reporter;C091 reporting remains settled.
+Other verdicts unchanged;G5/G6/project incomplete;optimization UNMEASURED.
+No user-only blocker,new approval gate,LOOP/role/driver/STOP/pause/mode/single-
+primary/protected-root change.1415 input clearance is not perpetual;only operator
+clears STOP. Continue existing authorized native driver after common live gates.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched

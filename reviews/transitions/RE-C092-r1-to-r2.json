@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C092-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C092",
+  "next_cycle": "RE-C092",
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "project_complete": false,
+  "superseded_revision": 1,
+  "next_revision": 2,
+  "review_budget": 3,
+  "review_baseline": 1415,
+  "baseline_iteration": 1414,
+  "preserved_iterations": [
+    1415
+  ],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_in_cycle": 9,
+  "next_iteration": 1416,
+  "review_by_iteration": 1418,
+  "review_path": "reviews/review-RE-C092-r1.md",
+  "review_sha256": "d62ff5492121e7fca605b6e6c28e423dc9c10626adc9a626a165a7233626deb5",
+  "disposition_path": "reviews/archive/RE-C092/revision1-closure.json",
+  "disposition_sha256": "d5785a6bccdd515199b6e8588a978e8bd415e3325d8aa2df1331a8246025d707",
+  "next_plan_sha256": "279612f813992ebd16861e605e8beb53bc8ff3b49924e66938cd197fb8e2af63",
+  "global_plan_sha256": "ead232fdd806473921000acbc9b7c98404cfe344f8e9585db4238d7bac807c55",
+  "user_actions_sha256": "52fc5bbb42245a40de34337e7084fb12002faed42b85f3dd8ba178f823fff5ee",
+  "reports_sha256": "673a3a618dcc03aabf5af25e3734735f818074422b4080b110bb9e412cc65334",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C092/task-plan-r1.md",
+      "sha256": "d0134a8128f4a32205e9d7758afb3830e7cd0e1fdf53e10bf3198013c64768cf"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C092/iteration-reports-before-r2.md",
+      "sha256": "64232f1289aa0bc40aa45d8a0e54da62558b8854252e3517c994ec90a20acd96"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C092/revision1-closure.json",
+      "sha256": "d5785a6bccdd515199b6e8588a978e8bd415e3325d8aa2df1331a8246025d707"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C092-r1-to-r2.pre-revision.json",
+  "reporter_input_path": null,
+  "reporting_required": false,
+  "reports_reset": false,
+  "verified_preservation": {
+    "all_original_acceptance_groups_verbatim": true,
+    "all_reports_bytes_after_first_line_verbatim": true,
+    "all_canonical_starts_and_reports_unchanged": true,
+    "all_archive_hashes_match": true,
+    "state_status_results_loop_product_readme_evidence_unchanged": true
+  },
+  "reviewed_local_artifacts": {
+    "viewer-scale1": {
+      "png_hashes": 56,
+      "execution_source_hashes": 21,
+      "raw_document_joins": 5,
+      "pointer_events": 38,
+      "gates": 247,
+      "callback_refusals": 6
+    },
+    "viewer-scale2": {
+      "png_hashes": 56,
+      "execution_source_hashes": 21,
+      "raw_document_joins": 5,
+      "pointer_events": 38,
+      "gates": 247,
+      "callback_refusals": 6
+    }
+  },
+  "actual_images_visually_inspected": 4,
+  "unmet_original_gates": [
+    "Original group2: attempt13 removes the companion via authored6645->900, then Restart restores the configured roster before branch B. Neither delivered-input timeline nor route body performs authored absent-party re-entry/reunion. A/B roster differences and fresh initial admission are not reunion evidence.",
+    "Original group3: Restart with BOTH good slots is followed immediately by selection/Load A, walking A, selection/Load B, walking B. Fresh authored play/walk occurs only at the earlier branch-B Restart while slot2 is absent. Fresh configured-session play/walk after the required both-good-slot Restart remains unobserved."
+  ],
+  "parent_actions": [
+    "Verify actual strategist bridge role,definition identity,successful execution,actual usage and nonempty result;record real agent_id under default workflow-status ownership. This revision receipt is not role proof.",
+    "Run python -B tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C092-r1-to-r2.json.",
+    "Preserve Iteration1415 and its canonical COMPLETED body/start/report,all lessons/high-water136/count135 and prior verdicts. Explicitly qualify/supersede only the full-cycle acceptance assertion: original group2 authored reunion and group3 fresh play/walk after both-good-slot Restart are not demonstrated. Attempt13 PASS remains a route-level result,not all-original-group acceptance.",
+    "Align sole Current NEXT to RE-C092 r2/G5/N3,baseline1414/review1415,cycle1/10,interval0/3,next1416/reviewby1418: one connected both-scale ordinary branch route adding authored reunion during B construction and fresh play/settled walk before Load after both-good-slot Restart;retain original isolation/joins/recovery/teardown/pins.",
+    "Run python -B tools/re_workflow.py revise --receipt reviews/transitions/RE-C092-r1-to-r2.json. No verify-transition,activate,cycle close,REPORTS reset or reporter. C091 reporting stays settled.",
+    "Re-read live common STOP,pause,mode,owner,STATE/plan/status/input/protected-root gates;continue only existing authorized primary/native driver. No new user approval or second primary."
+  ],
+  "protected_owner_and_product_files_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": true,
+    "reviews/workflow-status.json": true,
+    "AUTONOMOUS_RE_RESULTS_RU.md": true,
+    "AUTONOMOUS_RE_LOOP.md": true,
+    "replay/input_play.py": true,
+    "replay/README.md": true,
+    "evidence/product-iteration-1415.json": true,
+    "evidence/client-dialogue-cs-20261004.json": true
+  },
+  "reviewer_did_not_activate_revise_dispatch_start_product_test_build_commit": true,
+  "user_only_blocker": null
+}

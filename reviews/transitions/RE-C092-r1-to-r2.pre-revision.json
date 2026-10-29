@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "status": "pending",
+  "kind": "in_cycle_plan_revision",
+  "cycle_id": "RE-C092",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "decision": "revise_approach",
+  "original_plan_sha256": "d0134a8128f4a32205e9d7758afb3830e7cd0e1fdf53e10bf3198013c64768cf",
+  "original_reports_sha256": "64232f1289aa0bc40aa45d8a0e54da62558b8854252e3517c994ec90a20acd96",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C092/task-plan-r1.md",
+      "sha256": "d0134a8128f4a32205e9d7758afb3830e7cd0e1fdf53e10bf3198013c64768cf"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C092/iteration-reports-before-r2.md",
+      "sha256": "64232f1289aa0bc40aa45d8a0e54da62558b8854252e3517c994ec90a20acd96"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C092/revision1-closure.json",
+      "sha256": "d5785a6bccdd515199b6e8588a978e8bd415e3325d8aa2df1331a8246025d707"
+    }
+  ],
+  "preserved_iterations": [
+    1415
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1415,
+      "iteration_id": "Iteration1415",
+      "cycle_id": "RE-C092",
+      "started_utc": "2026-10-29T20:25:37.732031+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1415,
+      "iteration_id": "Iteration1415",
+      "cycle_id": "RE-C092",
+      "outcome": "completed",
+      "body_sha256": "9c478b73eaf305a652016beb356a71df9fe12482b127d33ac5dcf5a7816d8b90"
+    }
+  ],
+  "unchanged_owner_and_product_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "72f3ac5085b945e51114aafa7fe3239785f77452e6671037f1111f1e0b781d45",
+    "reviews/workflow-status.json": "d2c2e111e23125c976ffad864f9a5d2d5f938314661a843896b7baf9517c9387",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "7287f4e30d25b935bf454d17491af511d2960256789d2695eef59f9aa4531aab",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "replay/input_play.py": "47fa63828a31f6705f8c39d29cd18ce700825542ff2dbd0231ebaf556874f212",
+    "replay/README.md": "d47dc11dc90b982e0fd617775072cbdd1c9d4f01ada87d4bad31cfc56afecec3",
+    "evidence/product-iteration-1415.json": "29497c032525b3ed000e22b7b6868712241038e06823481822ce26bbf5cfaa4e",
+    "evidence/client-dialogue-cs-20261004.json": "67eb7f7914290ed8cc2495e97371601aacc38d6db77f187854ab4e9eac536f57"
+  },
+  "note": "Verbatim archives verified before replacing owner plans. Preserve same original outcome/all five acceptance groups,all starts/reports. Only REPORTS machine header may align to r2; no reset/close/reporter/new start. Parent owns status and STATE."
+}

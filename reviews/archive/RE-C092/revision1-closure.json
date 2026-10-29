@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C092",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1414,
+  "prior_review_baseline": 1414,
+  "review_baseline": 1415,
+  "review_budget": 3,
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_in_cycle": 9,
+  "iteration_range": [
+    1415,
+    1415
+  ],
+  "iterations": [
+    1415
+  ],
+  "completed_iteration_ids": [
+    1415
+  ],
+  "partial_iteration_ids": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1415,
+      "iteration_id": "Iteration1415",
+      "cycle_id": "RE-C092",
+      "started_utc": "2026-10-29T20:25:37.732031+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1415,
+      "iteration_id": "Iteration1415",
+      "cycle_id": "RE-C092",
+      "outcome": "completed",
+      "body_sha256": "9c478b73eaf305a652016beb356a71df9fe12482b127d33ac5dcf5a7816d8b90"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C092/task-plan-r1.md",
+      "sha256": "d0134a8128f4a32205e9d7758afb3830e7cd0e1fdf53e10bf3198013c64768cf"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C092/iteration-reports-before-r2.md",
+      "sha256": "64232f1289aa0bc40aa45d8a0e54da62558b8854252e3517c994ec90a20acd96"
+    }
+  ],
+  "unmet_original_acceptance": [
+    "Original group2: attempt13 removes the companion via authored6645->900, then Restart restores the configured roster before branch B. Neither delivered-input timeline nor route body performs authored absent-party re-entry/reunion. A/B roster differences and fresh initial admission are not reunion evidence.",
+    "Original group3: Restart with BOTH good slots is followed immediately by selection/Load A, walking A, selection/Load B, walking B. Fresh authored play/walk occurs only at the earlier branch-B Restart while slot2 is absent. Fresh configured-session play/walk after the required both-good-slot Restart remains unobserved."
+  ],
+  "preserve_all_original_acceptance_groups": true,
+  "reporting_required": false,
+  "reports_reset": false,
+  "snapshot_reconciliation": "The verbatim r1 plan/report preambles retain zero-start planning snapshots. Actual canonical markers count one completed start/report1415, interval1/3, cycle1/10. Attempts1-13 are not extra starts. Canonical COMPLETED remains unchanged; full-cycle acceptance claim is qualified by this review.",
+  "review_path": "reviews/review-RE-C092-r1.md",
+  "optimization": "UNMEASURED;60.78s final elapsed has no matched baseline."
+}
