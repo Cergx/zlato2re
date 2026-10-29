@@ -24335,5 +24335,108 @@
       "state_lesson_count": 135
     },
     "next": "Dispatch the scheduled RE-C083 boundary review via verified re-strategist @slow bridge. Require assessment of evidence completeness, verification proportionality, prior fragmentation/no-product starts, and gameplay value of the next direction. Keep original acceptance and all seven starts; apply the review's executable decision and continue under standing authorization. C081 is complete; C082 is closed partial; the whole project is incomplete."
+  },
+  "C083_ITER1380_JOINED_NATIVE_HOVER_GATE": {
+    "schema_version": 1,
+    "cycle_id": "RE-C083",
+    "cycle_revision": 3,
+    "global_milestone": "G3",
+    "iteration": 1380,
+    "outcome": "partial",
+    "substantive_start_counted": true,
+    "c083_acceptance": {
+      "unchanged": true,
+      "requirements": [
+        "one native-backed nonlethal LIFE consequence in the existing RL_5 viewer",
+        "same-session settled walk plus current-camera Zemfira entry/close after the attack",
+        "invalid/stale refusal and single-application fault coverage"
+      ],
+      "satisfied_this_iteration": []
+    },
+    "joined_acceptance_crosswalk": [
+      {
+        "requirement": "one native-backed nonlethal LIFE consequence in the existing RL_5 viewer",
+        "status": "UNMET",
+        "existing_evidence": [
+          "evidence/product-iteration-1375.json: the consumer refused attack as an unknown command with state unchanged; planned capability gap, not a reproduced regression.",
+          "runs/iteration1380-c083-target-admission/route-observation.json: selected Client ID1/Server key1 LIFE80; source+0x109c=3 and occupied row3 type21; a hover at (706,407) produced a native hit pointer to source ID1, not a distinct target; source+0x2660 remained raw4293656572.",
+          "runs/iteration1380-c083-action-result-consumer/query-ghidra.log: FUN_1401ccac applies LIFE subtraction only in its output-flag 0x400 path; no target-specific result or LIFE delta was observed.",
+          "runs/iteration1380-c083-calculator-consumer/query-ghidra.log: FUN_14055c58 validates both actor keys, computes a multi-input result, and clamps its fourth output to at least1; an upper bound for a bound target was not established."
+        ],
+        "classification": "UNMET. Product capability gap: existing RL_5 viewer has no supported attack command. Evidence gaps: distinct native target, actor+0x2660 target binding, ordinary admission, selected result inputs, target-specific nonlethal maximum and LIFE transition. The single hover hit the selected source at one point; it proves neither global target absence nor hostility."
+      },
+      {
+        "requirement": "same-session settled walk plus current-camera Zemfira entry/close after the attack",
+        "status": "UNMET",
+        "existing_evidence": [
+          "No retained run performs the required sequence after a native-backed attack in the same RL_5 session."
+        ],
+        "classification": "Dependent acceptance gap; the attack prerequisite remains unmet. No separate movement/dialogue regression was reproduced."
+      },
+      {
+        "requirement": "invalid/stale refusal and single-application fault coverage",
+        "status": "UNMET",
+        "existing_evidence": [
+          "No supported attack command boundary exists for combat-specific stale/refusal or connection-only application-retry coverage."
+        ],
+        "classification": "Dependent acceptance gap; do not graft unrelated refusal matrices onto C083 or add a new test floor."
+      }
+    ],
+    "product_and_tool_classification": {
+      "reproduced_product_regressions": [],
+      "planned_product_capability_gap": "The existing RL_5 viewer lacks the requested supported attack/LIFE behavior; Iter1375's unknown-command refusal is expected missing capability, not a regression.",
+      "historical_observer_or_query_limits": [
+        "The Iter1380 hover point was selected from the previous run's screenshot rather than this process's fresh baseline. Its native hit matched source ID1; this is a stale point-selection/tooling limitation and one point-specific source hit, not a global target-hittability claim.",
+        "The dynamic row3 type21 has row+0x68 pointer0; the bounded raw read reached DAT_1409224c fallback bytes 'wpn_gun' and DAT_14088f14=0. FUN_1401bbcc's sampled source+0x2660 negative-index return occurs before its later row-string branch, so this fallback is not current action evidence.",
+        "For a valid target, FUN_14055c58 returns a multi-input result with fourth output clamped to at least1; FUN_1401ccac subtracts that value from LIFE only under output flag0x400. No upper bound, active result flags, or actual dispatcher execution was established.",
+        "The Ghidra `find` service previously returned upstream 402; it was not used for a negative claim. Observer builder import/anchor setup errors were corrected before the final successful build. All bounded Ghidra queries passed positive controls and project-hash checks; no query zero was treated as product absence."
+      ],
+      "new_checker_or_query_failures": [],
+      "new_requirements_or_test_floor": false
+    },
+    "iteration_scope": {
+      "method": "One guarded source+row baseline, one joined same-PID baseline/hover capture, and targeted static queries of FUN_1401bbcc's target gate, its calculator/result consumer, and the conditional row-string helper.",
+      "new_native_runtime_or_input": true,
+      "gameplay_action_or_memory_write": false,
+      "product_tests_or_docs_changed": false,
+      "reason_no_action": "The one sampled hover resolved to the source, not a distinct target; source+0x2660 fails FUN_1401bbcc's signed target-index guard in this state, and no target-specific nonlethal upper bound is proven."
+    },
+    "verification": {
+      "baseline_observer": "Completed; five screenshot gates passed foreground verification; no target hover/action; no target button events.",
+      "target_observer": "Completed; six screenshot gates passed foreground verification; one HOVER at client(706,407), same PID for baseline and hover; target_hover_performed=true, target_action_attempted=false, target_button_events_sent=0.",
+      "runtime_cleanup": "Both native runs COMPLETED; cleanup_errors=[], disposable_reset_after=true, baseline_hashes_match=true, hkcu_restored=true, game_artifacts=[], external_writes=false.",
+      "static_queries": [
+        "FUN_1404f42c: passed positive control, query verifier, cleanup, and disposable-project hash checks; its row-string path is conditional and not established as active.",
+        "FUN_1406c5c0: passed positive control, query verifier, cleanup, and disposable-project hash checks.",
+        "FUN_14034228: passed positive control, query verifier, cleanup, and disposable-project hash checks; its object path is conditional and not established as active.",
+        "FUN_14052cc8: passed positive control, query verifier, cleanup, and disposable-project hash checks.",
+        "FUN_14055c58: passed positive control, query verifier, cleanup, and disposable-project hash checks.",
+        "FUN_1401ccac: passed positive control, query verifier, cleanup, and disposable-project hash checks."
+      ]
+    },
+    "review_boundary": {
+      "cycle": "RE-C083",
+      "revision": 3,
+      "baseline_iteration": 1372,
+      "review_baseline": 1379,
+      "interval_N": 3,
+      "cycle_starts_after_this_iteration": 8,
+      "starts_since_review": 1,
+      "review_due_now": false,
+      "early_review_triggered": false,
+      "required_review_topics": [
+        "evidence completeness against unchanged acceptance",
+        "verification proportionality to the gameplay task",
+        "repeated fragmentation and no-product starts",
+        "gameplay value and priority of the next direction"
+      ]
+    },
+    "iteration_report": "runs/iteration1380-c083-joined-case/iteration-report.md",
+    "state_integrity": {
+      "recorded_at_iteration": 1380,
+      "state_max_lesson": 136,
+      "state_lesson_count": 135
+    },
+    "next": "Close Iter1380 with this partial result. For Iter1381, use one joined same-process capture: choose exactly one point from that process's fresh gameplay-gated baseline, then capture native hit, selected source+0x2660 target key, current action/admission and LIFE inputs; follow only the selected caller/result path. Do not repeat the stale point or send an action without a proven target-specific nonlethal upper bound. Keep original acceptance unchanged; the scheduled review is after Iter1382/start10, and no C083 start11 is allowed."
   }
 }

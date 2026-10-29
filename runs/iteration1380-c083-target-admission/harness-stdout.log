@@ -1,0 +1,32 @@
+{
+  "reset": true,
+  "baseline_hashes_match": true,
+  "excluded_work_game_files": [],
+  "work_root": "runtime/disposable/work",
+  "external_writes": false
+}
+{"index": 1, "monotonic_s": 42.03, "content_ratio": 0.958333, "distinct_colors": 2378, "delta_from_previous_step": {"changed_ratio": 1.0}}
+{"index": 2, "monotonic_s": 47.082, "content_ratio": 1.0, "distinct_colors": 2344, "delta_from_previous_step": {"changed_ratio": 0.355469}}
+{"index": 3, "monotonic_s": 60.031, "content_ratio": 1.0, "distinct_colors": 2767, "delta_from_previous_step": {"changed_ratio": 0.999674}}
+{"index": 4, "monotonic_s": 64.361, "content_ratio": 1.0, "distinct_colors": 2767, "delta_from_previous_step": {"changed_ratio": 0.092122}}
+{
+  "reset": true,
+  "baseline_hashes_match": true,
+  "excluded_work_game_files": [],
+  "work_root": "runtime/disposable/work",
+  "external_writes": false
+}
+{
+  "run": "C:\\re\\zlato2re\\runs\\20261029T011758.350386Z-input-d72dd1f8",
+  "status": "COMPLETED",
+  "result": {
+    "steps": 4,
+    "changed_steps": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "error": null
+}

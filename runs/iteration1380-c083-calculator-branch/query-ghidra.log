@@ -1,0 +1,101 @@
+2026-10-29 06:04:38 INFO  (LoggingInitialization) Using log config file: jar:file:/C:/Users/serfe/AppData/Local/ghidra_12.1.2_PUBLIC/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml  
+2026-10-29 06:04:38 INFO  (LoggingInitialization) Using log file: C:\re\zlato2re\runs\iteration1380-c083-calculator-branch\query-ghidra.log  
+2026-10-29 06:04:38 DEBUG (GhidraObjectInputFilter) Including serial input filter: FileSystem/data/client.rmi.serial.filter  
+2026-10-29 06:04:38 INFO  (Preferences) Loading user preferences: C:\Users\serfe\AppData\Roaming\ghidra\ghidra_12.1.2_PUBLIC\preferences  
+2026-10-29 06:04:38 INFO  (ClassSearcher) Searching for classes...  
+2026-10-29 06:04:39 INFO  (ClassSearcher) Class search complete (953 ms)  
+2026-10-29 06:04:39 INFO  (DefaultSSLContextInitializer) Initializing SSL Context  
+2026-10-29 06:04:39 INFO  (SecureRandomFactory) Initializing Random Number Generator...  
+2026-10-29 06:04:39 INFO  (SecureRandomFactory) Random Number Generator initialization complete: SHA1PRNG  
+2026-10-29 06:04:39 INFO  (DefaultTrustManagerFactory) Trust manager disabled, cacerts have not been set  
+2026-10-29 06:04:40 INFO  (AnalyzeHeadless) Headless startup complete (2976 ms)  
+2026-10-29 06:04:40 INFO  (ClassSearcher) Class searcher loaded 60 extension points (20 false positives)  
+2026-10-29 06:04:40 INFO  (HeadlessAnalyzer) HEADLESS Script Paths:
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BSim\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\8051\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FunctionID\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PyGhidra\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\SwiftDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\DecompilerDependent\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\PDB\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    C:\re\zlato2re\tools\ghidra
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\Base\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Users\serfe\AppData\Local\ghidra_12.1.2_PUBLIC\Ghidra\Debug\Debugger\ghidra_scripts  
+2026-10-29 06:04:40 INFO  (HeadlessAnalyzer) HEADLESS: execution starts  
+2026-10-29 06:04:40 INFO  (HeadlessAnalyzer) Opening existing project: C:\re\zlato2re\runs\iteration1380-c083-calculator-branch\disposable-srv_p3-project\srv_p3  
+2026-10-29 06:04:40 INFO  (HeadlessProject) Opening project: C:\re\zlato2re\runs\iteration1380-c083-calculator-branch\disposable-srv_p3-project\srv_p3  
+2026-10-29 06:04:43 INFO  (HeadlessAnalyzer) REPORT: Processing read-only project file: /Server.dll  
+2026-10-29 06:04:43 INFO  (HeadlessAnalyzer) REPORT: Execute script: DispatchDump.java '0x1404f42c'   
+2026-10-29 06:04:44 INFO  (HeadlessAnalyzer) SCRIPT: C:\re\zlato2re\tools\ghidra\DispatchDump.java  
+2026-10-29 06:04:44 INFO  (GhidraScript) DispatchDump.java> ### FUNCTION 1404f42c FUN_1404f42c body [[1404f42c, 1404f4bb]] size 144  
+2026-10-29 06:04:44 INFO  (GhidraScript) DispatchDump.java> ### DECOMPILED C ###  
+2026-10-29 06:04:44 INFO  (GhidraScript) DispatchDump.java> 
+size_t * __thiscall FUN_1404f42c(void *this,size_t *param_1)
+
+{
+  char cVar1;
+  size_t _Count;
+  size_t sVar2;
+  uint *puVar3;
+  uint *_Source;
+  
+  if (*(int *)((int)this + 8) == 6) {
+    _Source = (uint *)(**(code **)(**(int **)(DAT_140891bc + 0x9c) + 0x10))
+                                (*(undefined4 *)((int)this + 0x98));
+  }
+  else if (*(uint **)((int)this + 0x68) == (uint *)0x0) {
+    _Source = (uint *)&DAT_1409224c;
+  }
+  else {
+    _Source = FUN_1406c5c0(*(uint **)((int)this + 0x68));
+  }
+  _Count = 0;
+  cVar1 = (char)*_Source;
+  puVar3 = _Source;
+  while (cVar1 != '\0') {
+    puVar3 = (uint *)((int)puVar3 + 1);
+    _Count = _Count + 1;
+    cVar1 = *(char *)puVar3;
+  }
+  if ((int)_Count < 0x104) {
+    *param_1 = _Count;
+  }
+  else {
+    *param_1 = 0x103;
+    _Count = 0x103;
+  }
+  sVar2 = 0;
+  if (_Count != 0) {
+    _strncpy((char *)(param_1 + 1),(char *)_Source,_Count);
+    sVar2 = *param_1;
+  }
+  *(undefined1 *)(sVar2 + 4 + (int)param_1) = 0;
+  return param_1;
+}
+
+  
+2026-10-29 06:04:44 INFO  (GhidraScript) DispatchDump.java> ### STRING XREFS IN BODY ###  
+2026-10-29 06:04:44 INFO  (GhidraScript) DispatchDump.java>   1404f43a  JZ 0x1404f457   -> 1404f457  "¼ÿ°"  
+2026-10-29 06:04:44 INFO  (GhidraScript) DispatchDump.java>   1404f441  JNZ 0x1404f44a   -> 1404f44a  "PèpÑ"  
+2026-10-29 06:04:44 INFO  (GhidraScript) DispatchDump.java>   1404f448  JMP 0x1404f470   -> 1404f470  "3À7ÏötÁÀÒuô="  
+2026-10-29 06:04:44 INFO  (GhidraScript) DispatchDump.java>   1404f44b  CALL 0x1406c5c0   -> 1406c5c0  "UìQQV3ö95Wuøu*EÐ8"  
+2026-10-29 06:04:44 INFO  (GhidraScript) DispatchDump.java>   1404f455  JMP 0x1404f470   -> 1404f470  "3À7ÏötÁÀÒuô="  
+2026-10-29 06:04:44 INFO  (GhidraScript) DispatchDump.java>   1404f478  JZ 0x1404f486   -> 1404f486  "="  
+2026-10-29 06:04:44 INFO  (GhidraScript) DispatchDump.java>   1404f484  JNZ 0x1404f47a   -> 1404f47a  "ÁÀÒuô="  
+2026-10-29 06:04:44 INFO  (GhidraScript) DispatchDump.java>   1404f48b  JL 0x1404f49a   -> 1404f49a  "ÀtPWVRèµ½"  
+2026-10-29 06:04:44 INFO  (GhidraScript) DispatchDump.java>   1404f498  JMP 0x1404f49c   -> 1404f49c  "ÀtPWVRèµ½"  
+2026-10-29 06:04:44 INFO  (GhidraScript) DispatchDump.java>   1404f49e  JZ 0x1404f4b0   -> 1404f4b0  "ÆD0"  
+2026-10-29 06:04:44 INFO  (GhidraScript) DispatchDump.java>   1404f4a6  CALL 0x1406b260   -> 1406b260  "L$WÉtzVSÙt$÷Æ"  

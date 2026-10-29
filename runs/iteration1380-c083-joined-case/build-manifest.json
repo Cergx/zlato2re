@@ -1,0 +1,76 @@
+{
+  "iteration": 1380,
+  "base_script": "runs\\iteration1377-c083-loaded-case\\observe.py",
+  "base_sha256": "dd193160b472232caa811660569809d6c46533fc960ff55c9633b0beb36edd3a",
+  "built_script": "runs\\iteration1380-c083-joined-case\\observe.py",
+  "built_sha256": "ffefcc6225bcb0a7446398df145c9913bd9afec162127d5ba8871ad473fe6e09",
+  "patches": [
+    {
+      "old": "if RUN.resolve() != (PROJECT / \"runs\" / \"iteration1377-c083-loaded-case\").resolve():",
+      "new": "if RUN.resolve() != (PROJECT / \"runs\" / \"iteration1380-c083-joined-case\").resolve():",
+      "count": 1
+    },
+    {
+      "old": "raise FileExistsError(\"refusing to overwrite Iteration1373 evidence\")",
+      "new": "raise FileExistsError(\"refusing to overwrite Iteration1380 evidence\")",
+      "count": 1
+    },
+    {
+      "old": "MENU_ARGV = [str(Path(menu.__file__).resolve()), \"--steps\",\n             \"DRAG@770:235,DRAG@210:232,DRAG@618:693,HOVER@672:405\",\n             \"--wait-seconds\", \"150\", \"--settle-seconds\", \"2.5\",\n             \"--hover-seconds\", \"0.8\", \"--menu-colors\", \"1800\"]",
+      "new": "MENU_ARGV = [str(Path(menu.__file__).resolve()), \"--steps\",\n             \"DRAG@770:235,DRAG@210:232,DRAG@618:693\",\n             \"--wait-seconds\", \"150\", \"--settle-seconds\", \"2.5\",\n             \"--menu-colors\", \"1800\"]",
+      "count": 1
+    },
+    {
+      "old": "    \"iteration\": 1377,",
+      "new": "    \"iteration\": 1380,",
+      "count": 1
+    },
+    {
+      "old": "    \"named_contract\": \"screenshot-gated slot1 RL_5: host-selected party binding, one hovered Client/Server target association, raw action/resource/admission fields; no gameplay action\",\n    \"purpose\": \"load the existing slot1 RL_5 save; bind the current host-selected party member, hovered Client target, Server key association, raw loaded action/resource and selected calculator-admission fields; no attack, gameplay action, save, memory write, or debugger\",",
+      "new": "    \"named_contract\": \"screenshot-gated slot1 RL_5: selected source actor+0x109c and one DAT_14088df8 indexed row/occupancy observation, with raw calculator/action fields; no target hover or gameplay action\",\n    \"purpose\": \"load the existing slot1 RL_5 save; bind the current host-selected party member and its Server actor, capture the actor+0x109c lookup key and only its indexed DAT_14088df8 row or occupancy state, plus current calculator/action fields; no target hover, attack, gameplay action, save, memory write, or debugger\",",
+      "count": 1
+    },
+    {
+      "old": "    \"memory_access\": \"OpenProcess(PROCESS_QUERY_INFORMATION|PROCESS_VM_READ); ReadProcessMemory only; no debugger or writes\",\n    \"input_scope\": \"three screenshot-content-gated menu drags to the existing slot1 save; one same-session pointer hover with no mouse button; no gameplay action, target click, keyboard input, or save\",",
+      "new": "    \"memory_access\": \"OpenProcess(PROCESS_QUERY_INFORMATION|PROCESS_VM_READ); ReadProcessMemory only; no debugger or writes\",\n    \"capture_timing\": \"one same-session baseline after the gameplay visual gate and an additional 5-second settle\",\n    \"input_scope\": \"three screenshot-content-gated menu drags to the existing slot1 save; no gameplay target hover, button event, keyboard input, action, or save\",",
+      "count": 1
+    },
+    {
+      "old": "SERVER_WORLD_GLOBAL = 0x14088DC4\nSERVER_TYPE2_VTABLE = SERVER_BASE + 0x8E4A8",
+      "new": "SERVER_WORLD_GLOBAL = 0x14088DC4\nCALCULATOR_GLOBAL = 0x14088E00\nCALCULATOR_ROWS_GLOBAL = 0x14088DF8\nSERVER_TYPE2_VTABLE = SERVER_BASE + 0x8E4A8",
+      "count": 1
+    },
+    {
+      "old": "OBSERVATION = {\"iteration\": 1377, \"screenshot_gates\": [], \"snapshots\": [],\n               \"named_contract\": EXECUTION_MANIFEST[\"named_contract\"],\n               \"interpretation_limit\": \"Host-selected party, Client/Server identity, and action/resource/admission fields are raw observations. No hostility, attackability, damage result, or safe bound inferred; no gameplay action input.\"}",
+      "new": "OBSERVATION = {\"iteration\": 1380, \"screenshot_gates\": [], \"snapshots\": [],\n               \"target_hover_performed\": False, \"target_action_attempted\": False,\n               \"target_button_events_sent\": 0,\n               \"named_contract\": EXECUTION_MANIFEST[\"named_contract\"],\n               \"interpretation_limit\": \"Host-selected party, Client/Server identity, calculator row lookup and action/resource fields are raw observations. No current legal target, hostility, attackability, damage result, or safe bound is inferred; no gameplay target input.\"}",
+      "count": 1
+    },
+    {
+      "old": "        return {\"phase\": \"baseline\" if point is None else \"cursor-hover\",",
+      "new": "        calculator_row_lookup = {\n            \"calculator_global_va\": hex(CALCULATOR_GLOBAL),\n            \"row_table_global_va\": hex(CALCULATOR_ROWS_GLOBAL),\n            \"status\": \"selected-source-unbound\",\n            \"lookup_basis\": \"static selector FUN_14053e08 reads selected source Server actor+0x109c; this capture records that field and probes only the corresponding manager index\",\n        }\n        try:\n            calculator_object = u32(handle, CALCULATOR_GLOBAL)\n            calculator_row_lookup[\"calculator_object_pointer_raw\"] = hex(calculator_object)\n            if calculator_object:\n                calculator_vtable = u32(handle, calculator_object)\n                calculator_row_lookup[\"calculator_vtable_raw\"] = hex(calculator_vtable)\n                calculator_row_lookup[\"selector_method_plus_0x14_raw\"] = hex(u32(handle, calculator_vtable + 0x14))\n                calculator_row_lookup[\"mask_method_plus_0x50_raw\"] = hex(u32(handle, calculator_vtable + 0x50))\n            source_records = server_by_key.get(selected_entity_id, []) if selected_entity_id is not None else []\n            calculator_row_lookup[\"selected_source_server_record_count\"] = len(source_records)\n            if len(source_records) == 1:\n                source_actor_pointer = int(source_records[0][\"pointer\"], 16)\n                source_lookup_key = u32(handle, source_actor_pointer + 0x109C)\n                calculator_row_lookup[\"selected_source_entity_id\"] = selected_entity_id\n                calculator_row_lookup[\"selected_source_actor_pointer_raw\"] = hex(source_actor_pointer)\n                calculator_row_lookup[\"selected_source_actor_plus_0x109c_raw\"] = source_lookup_key\n                manager = u32(handle, CALCULATOR_ROWS_GLOBAL)\n                calculator_row_lookup[\"row_table_manager_pointer_raw\"] = hex(manager)\n                if not manager:\n                    calculator_row_lookup[\"status\"] = \"row-table-manager-null\"\n                else:\n                    count = u32(handle, manager + 0x1C)\n                    array_pointer = u32(handle, manager + 0x18)\n                    bitmap_pointer = u32(handle, manager + 0x20)\n                    calculator_row_lookup.update({\n                        \"row_table_count_plus_0x1c\": count,\n                        \"row_array_pointer_plus_0x18_raw\": hex(array_pointer),\n                        \"row_occupancy_bitmap_plus_0x20_raw\": hex(bitmap_pointer),\n                    })\n                    if count > 65536:\n                        calculator_row_lookup[\"status\"] = \"row-table-count-over-observation-bound\"\n                    elif source_lookup_key >= count:\n                        calculator_row_lookup[\"status\"] = \"index-out-of-range-no-entry\"\n                    elif not bitmap_pointer:\n                        calculator_row_lookup[\"status\"] = \"row-occupancy-bitmap-null\"\n                    else:\n                        occupancy_byte = read_exact(handle, bitmap_pointer + source_lookup_key // 8, 1)[0]\n                        occupied = bool(occupancy_byte & (1 << (source_lookup_key & 7)))\n                        calculator_row_lookup[\"row_occupancy_byte\"] = occupancy_byte\n                        calculator_row_lookup[\"row_occupied\"] = occupied\n                        if not occupied:\n                            calculator_row_lookup[\"status\"] = \"unoccupied-no-entry\"\n                        elif not array_pointer:\n                            calculator_row_lookup[\"status\"] = \"occupied-row-array-null\"\n                        else:\n                            row_pointer = u32(handle, array_pointer + source_lookup_key * 4)\n                            calculator_row_lookup[\"selected_row_pointer_raw\"] = hex(row_pointer)\n                            if not row_pointer:\n                                calculator_row_lookup[\"status\"] = \"occupied-null-row-pointer\"\n                            else:\n                                row_header = read_exact(handle, row_pointer, 12)\n                                row_vtable, row_type = struct.unpack_from(\"<II\", row_header, 0)[0], struct.unpack_from(\"<I\", row_header, 8)[0]\n                                calculator_row_lookup.update({\n                                    \"selected_row_header_12_bytes\": row_header.hex(),\n                                    \"selected_row_vtable_raw\": hex(row_vtable),\n                                    \"selected_row_type_plus_0x08_raw\": row_type,\n                                    \"selected_row_class\": \"type6\" if row_type == 6 else \"other-type\",\n                                    \"status\": \"row-present\",\n                                })\n            else:\n                calculator_row_lookup[\"status\"] = \"selected-source-server-record-not-unique\"\n        except (OSError, ValueError, RuntimeError) as exc:\n            calculator_row_lookup[\"capture_error\"] = f\"{type(exc).__name__}: {exc}\"\n            calculator_row_lookup[\"status\"] = \"read-failed\"\n        return {\"phase\": \"baseline\" if point is None else \"cursor-hover\",",
+      "count": 1
+    },
+    {
+      "old": "            \"server_type2_vtable_slots_raw\": server_type2_vtable_slots_raw,",
+      "new": "            \"server_type2_vtable_slots_raw\": server_type2_vtable_slots_raw,\n            \"calculator_row_lookup\": calculator_row_lookup,",
+      "count": 1
+    },
+    {
+      "old": "        if point == (618,693):\n            capture_frame_and_identity(hwnd,None)",
+      "new": "        if point == (618,693):\n            time.sleep(5.0)\n            capture_frame_and_identity(hwnd,None)",
+      "count": 1
+    },
+    {
+      "old": "HOVERS = iter([((672,405),\"visible Zemfira actor candidate\")])",
+      "new": "HOVERS = iter([])",
+      "count": 1
+    },
+    {
+      "old": "runs/iteration1377-c083-loaded-case/harness-stdout.log",
+      "new": "runs/iteration1380-c083-joined-case/harness-stdout.log",
+      "count": 1
+    }
+  ],
+  "compile_check": "ast.parse passed",
+  "input_scope": "three screenshot-gated menu drags only; no hover or gameplay action"
+}

@@ -1,0 +1,45 @@
+{
+  "iteration": 1380,
+  "named_contract": "screenshot-gated slot1 RL_5: selected source actor+0x109c and one DAT_14088df8 indexed row/occupancy observation, with raw calculator/action fields; no target hover or gameplay action",
+  "purpose": "load the existing slot1 RL_5 save; bind the current host-selected party member and its Server actor, capture the actor+0x109c lookup key and only its indexed DAT_14088df8 row or occupancy state, plus current calculator/action fields; no target hover, attack, gameplay action, save, memory write, or debugger",
+  "outer_process": {
+    "argv": [
+      "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "C:\\re\\zlato2re\\runs\\iteration1380-c083-joined-case\\observe.py"
+    ],
+    "cwd": "C:\\re\\zlato2re",
+    "shell": false,
+    "timeout_seconds": 540
+  },
+  "harness_arguments": [
+    "C:\\re\\zlato2re\\tools\\_native_menu_input.py",
+    "--steps",
+    "DRAG@770:235,DRAG@210:232,DRAG@618:693",
+    "--wait-seconds",
+    "150",
+    "--settle-seconds",
+    "2.5",
+    "--menu-colors",
+    "1800"
+  ],
+  "working_directory": "C:\\re\\zlato2re\\runtime\\disposable\\work",
+  "resolved_paths": {
+    "project_root": "C:\\re\\zlato2re",
+    "run_target": "C:\\re\\zlato2re\\runs\\iteration1380-c083-joined-case",
+    "runtime_work": "C:\\re\\zlato2re\\runtime\\disposable\\work",
+    "dxwnd_executable": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.exe",
+    "game_executable": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\GoldenLand.exe",
+    "client_module": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Client.dll",
+    "server_module": "C:\\re\\zlato2re\\runtime\\disposable\\work\\game\\Server.dll"
+  },
+  "dxwnd_child_arguments": [
+    "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd\\dxwnd.exe",
+    "/C:dxwnd.ini",
+    "/R:1"
+  ],
+  "dxwnd_child_cwd": "C:\\re\\zlato2re\\runtime\\disposable\\work\\dxwnd",
+  "memory_access": "OpenProcess(PROCESS_QUERY_INFORMATION|PROCESS_VM_READ); ReadProcessMemory only; no debugger or writes",
+  "capture_timing": "one same-session baseline after the gameplay visual gate and an additional 5-second settle",
+  "input_scope": "three screenshot-content-gated menu drags to the existing slot1 save; no gameplay target hover, button event, keyboard input, action, or save",
+  "status": "PREPARED_BEFORE_LAUNCH"
+}

@@ -130,3 +130,19 @@ The existing consumer’s Iter1375 `attack` refusal is a planned capability gap,
 
 No product/test/doc change or action. No early-review trigger; scheduled review is due now. Next: verified `re-strategist` @slow must assess evidence completeness, verification proportionality, fragmentation/no-product starts, and gameplay value of the next direction. Measured usage/time unavailable.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1380, "iteration_id": "Iteration1380", "cycle_id": "RE-C083", "started_utc": "2026-10-29T00:47:43.470523+00:00"} -->
+
+<!-- re-report {"iteration": 1380, "iteration_id": "Iteration1380", "cycle_id": "RE-C083", "outcome": "partial", "body_sha256": "1884fc1a15bc6232a389cf6e9757f1efcb77f3d60a249488a38ee9316f323323"} -->
+Iteration1380 PARTIAL — RE-C083 r3/G3/N3, interval 1/3, start 8/10.
+
+Joined evidence: a guarded slot1 baseline bound selected Client ID1 (`Cergx`) to Server type2 key1, LIFE80; source `+0x109c=3` resolves an occupied `DAT_14088df8` row3, type21. A second gated run captured baseline and one foreground-verified, pointer-only hover in the same PID. The point `(706,407)` came from the preceding run's screenshot, not this run's baseline; this run's characters were clustered differently. Native hit pointer `0x1098a770` matched the selected source ID1/key1, not a distinct target. Cursor current/pending remained raw1; action dwords were zero. No button or action was sent. This is a stale point-selection/harness limitation and a point-specific source hit, not a global target miss or legal-target result.
+
+The conditional row+0x68 pointer was null; its static fallback bytes decode as `wpn_gun`, with normalizer config0. That is not current action evidence: `FUN_1401bbcc` first treats source `+0x2660` as a signed target index, and the sampled raw4293656572 fails its negative check, so this dispatcher would return before its later branch. In the valid-target path, `FUN_14055c58` returns a tuple whose fourth value is clamped to at least1; `FUN_1401ccac` subtracts that value from LIFE only when output flag0x400 is set. No upper bound or actual LIFE transition was established. The queried `FUN_1404f42c`/`FUN_14034228` row-string/effect path is conditional and not reached by the sampled invalid-target state.
+
+Classification: no product regression reproduced. The existing viewer's missing attack command remains a planned product-capability gap. Evidence gaps: distinct native target and actor+0x2660 binding, legal admission, selected result inputs, target-specific nonlethal maximum, and the unchanged attack→movement→Zemfira/fault acceptance. No product/tests/docs changed.
+
+Verification: both disposable observer runs and the target build completed; screenshot gates passed, pointer helper sends no button, ReadProcessMemory only, baseline hashes matched, disposable tree reset, HKCU restored, no game artifacts/external writes. All six bounded Ghidra queries passed positive-control, query, cleanup, and unchanged-project checks. Earlier builder setup errors were corrected; no checker failure is treated as product evidence.
+
+Next: Iter1381, one joined same-process capture that chooses exactly one hover point from that process's fresh gated baseline (not a prior-run coordinate), captures target hit, source+0x2660 and current action/admission, then follows only the selected calculator/LIFE path. No retry or attack without a proven target-specific nonlethal bound. Review remains due after start1382 (10/10).
+<!-- /re-report -->

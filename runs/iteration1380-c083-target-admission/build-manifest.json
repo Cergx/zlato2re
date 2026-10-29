@@ -1,0 +1,76 @@
+{
+  "iteration": 1380,
+  "base_script": "runs\\iteration1380-c083-joined-case\\observe.py",
+  "base_sha256": "ffefcc6225bcb0a7446398df145c9913bd9afec162127d5ba8871ad473fe6e09",
+  "built_script": "runs\\iteration1380-c083-target-admission\\observe.py",
+  "built_sha256": "295a82e72b2731dc7aa8d9da2096bc3830005f7219ad6eaf3badd1886bb93c76",
+  "patches": [
+    {
+      "old": "if RUN.resolve() != (PROJECT / \"runs\" / \"iteration1380-c083-joined-case\").resolve():",
+      "new": "if RUN.resolve() != (PROJECT / \"runs\" / \"iteration1380-c083-target-admission\").resolve():",
+      "count": 1
+    },
+    {
+      "old": "raise FileExistsError(\"refusing to overwrite Iteration1380 evidence\")",
+      "new": "raise FileExistsError(\"refusing to overwrite Iteration1380 target-admission evidence\")",
+      "count": 1
+    },
+    {
+      "old": "MENU_ARGV = [str(Path(menu.__file__).resolve()), \"--steps\",\n             \"DRAG@770:235,DRAG@210:232,DRAG@618:693\",\n             \"--wait-seconds\", \"150\", \"--settle-seconds\", \"2.5\",\n             \"--menu-colors\", \"1800\"]",
+      "new": "MENU_ARGV = [str(Path(menu.__file__).resolve()), \"--steps\",\n             \"DRAG@770:235,DRAG@210:232,DRAG@618:693,HOVER@706:407\",\n             \"--wait-seconds\", \"150\", \"--settle-seconds\", \"2.5\",\n             \"--hover-seconds\", \"0.8\", \"--menu-colors\", \"1800\"]",
+      "count": 1
+    },
+    {
+      "old": "\"named_contract\": \"screenshot-gated slot1 RL_5: selected source actor+0x109c and one DAT_14088df8 indexed row/occupancy observation, with raw calculator/action fields; no target hover or gameplay action\",",
+      "new": "\"named_contract\": \"screenshot-gated slot1 RL_5: selected source+row+0x68, one fresh screenshot-grounded pointer hover and native hit/cursor/action observation; no button or gameplay action\",",
+      "count": 1
+    },
+    {
+      "old": "\"purpose\": \"load the existing slot1 RL_5 save; bind the current host-selected party member and its Server actor, capture the actor+0x109c lookup key and only its indexed DAT_14088df8 row or occupancy state, plus current calculator/action fields; no target hover, attack, gameplay action, save, memory write, or debugger\",",
+      "new": "\"purpose\": \"load the existing slot1 RL_5 save; bind selected source+DAT_14088df8 row and raw row+0x68 string input; make one screenshot-grounded pointer-only hover over the rightmost visible actor candidate and capture native hit/selector/action fields; no button, attack, gameplay action, save, memory write, or debugger\",",
+      "count": 1
+    },
+    {
+      "old": "\"capture_timing\": \"one same-session baseline after the gameplay visual gate and an additional 5-second settle\",",
+      "new": "\"capture_timing\": \"same-session baseline after the gameplay visual gate and 5-second settle, then one 0.8-second pointer-only hover and immediate read-only snapshot\",",
+      "count": 1
+    },
+    {
+      "old": "\"input_scope\": \"three screenshot-content-gated menu drags to the existing slot1 save; no gameplay target hover, button event, keyboard input, action, or save\",",
+      "new": "\"input_scope\": \"three screenshot-content-gated menu drags to the existing slot1 save; one client-relative pointer hover at (706,407) on a fresh gameplay-gated screenshot; no button event, keyboard input, action, or save\",",
+      "count": 1
+    },
+    {
+      "old": "\"interpretation_limit\": \"Host-selected party, Client/Server identity, calculator row lookup and action/resource fields are raw observations. No current legal target, hostility, attackability, damage result, or safe bound is inferred; no gameplay target input.\"}",
+      "new": "\"interpretation_limit\": \"Hover hit/selector values, source identity, row+0x68 bytes and action fields are raw observations. A point hit does not establish hostility, legal attack admission, damage, or safe bound; no button or gameplay action is sent.\"}",
+      "count": 1
+    },
+    {
+      "old": "                                row_header = read_exact(handle, row_pointer, 12)\n                                row_vtable, row_type = struct.unpack_from(\"<II\", row_header, 0)[0], struct.unpack_from(\"<I\", row_header, 8)[0]\n                                calculator_row_lookup.update({",
+      "new": "                                row_header = read_exact(handle, row_pointer, 12)\n                                row_vtable, row_type = struct.unpack_from(\"<II\", row_header, 0)[0], struct.unpack_from(\"<I\", row_header, 8)[0]\n                                row_string_pointer = u32(handle, row_pointer + 0x68)\n                                row_string_source = row_string_pointer or (SERVER_BASE + 0x9224C)\n                                row_string_bytes = bytearray()\n                                row_string_terminated = False\n                                row_string_read_error = None\n                                try:\n                                    for string_offset in range(0x104):\n                                        string_byte = read_exact(handle, row_string_source + string_offset, 1)[0]\n                                        if string_byte == 0:\n                                            row_string_terminated = True\n                                            break\n                                        row_string_bytes.append(string_byte)\n                                except (OSError, ValueError, RuntimeError) as exc:\n                                    row_string_read_error = f\"{type(exc).__name__}: {exc}\"\n                                calculator_row_lookup.update({",
+      "count": 1
+    },
+    {
+      "old": "                                    \"selected_row_header_12_bytes\": row_header.hex(),\n                                    \"selected_row_vtable_raw\": hex(row_vtable),",
+      "new": "                                    \"selected_row_header_12_bytes\": row_header.hex(),\n                                    \"selected_row_string_pointer_plus_0x68_raw\": hex(row_string_pointer),\n                                    \"selected_row_string_source_raw\": hex(row_string_source),\n                                    \"selected_row_string_source_kind\": \"row+0x68\" if row_string_pointer else \"DAT_1409224c\",\n                                    \"selected_row_string_raw_until_nul_hex\": bytes(row_string_bytes).hex(),\n                                    \"selected_row_string_decoded_cp1251_for_inspection\": bytes(row_string_bytes).decode(\"cp1251\", errors=\"replace\"),\n                                    \"selected_row_string_nul_within_0x104\": row_string_terminated,\n                                    \"selected_row_string_read_error\": row_string_read_error,\n                                    \"normalizer_config_DAT_14088f14_raw\": hex(u32(handle, 0x14088F14)),\n                                    \"selected_row_vtable_raw\": hex(row_vtable),",
+      "count": 1
+    },
+    {
+      "old": "HOVERS = iter([])",
+      "new": "HOVERS = iter([((706,407), \"rightmost armored sprite candidate from 1024x768 screenshot; identity unknown\")])",
+      "count": 1
+    },
+    {
+      "old": "    snap[\"visible_target_hypothesis\"] = label\n    OBSERVATION[\"snapshots\"][-1][\"visible_target_hypothesis\"] = label\n    OBSERVATION[\"target_action_attempted\"] = False",
+      "new": "    snap[\"visible_target_hypothesis\"] = label\n    snap[\"hover_input\"] = action\n    OBSERVATION[\"snapshots\"][-1][\"visible_target_hypothesis\"] = label\n    OBSERVATION[\"snapshots\"][-1][\"hover_input\"] = action\n    OBSERVATION[\"target_hover_performed\"] = True\n    OBSERVATION[\"target_action_attempted\"] = False",
+      "count": 1
+    },
+    {
+      "old": "\"stdout_log\": \"runs/iteration1380-c083-joined-case/harness-stdout.log\"",
+      "new": "\"stdout_log\": \"runs/iteration1380-c083-target-admission/harness-stdout.log\"",
+      "count": 1
+    }
+  ],
+  "compile_check": "ast.parse passed",
+  "input_scope": "three screenshot-gated menu drags and exactly one screenshot-grounded pointer hover; no mouse button or gameplay action"
+}
