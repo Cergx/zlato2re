@@ -813,6 +813,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'saved_hero_root_state': None,
         'saved_owner_items_window': None, 'saved_owner_items_photos': [],
         'global_map_window': None, 'global_map_photo': None,
+        'scene_overview_window': None, 'scene_overview_photo': None,
+        'scene_overview_image': None, 'scene_overview_label': None,
         'trade_window': None, 'trade_photo': None,
         'save_window': None, 'save_photo': None,
         'save_scene_window': None, 'save_scene_photo': None,
@@ -2603,6 +2605,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         # avoid stealing focus from the window manager's live size operation.
         if request_focus and root_alive():
             root.focus_force()
+        try:
+            refresh_scene_overview()
+        except NameError:
+            pass
 
     fitted_display_refresh_id = None
 
@@ -2653,6 +2659,92 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         update_follow_button()
         viewport_status_label.configure(text=movement.status())
         refresh()
+    def close_scene_overview():
+        window = state.get('scene_overview_window')
+        if window is not None:
+            try:
+                if window.winfo_exists():
+                    window.destroy()
+            except tkinter.TclError:
+                pass
+        state['scene_overview_window'] = None
+        state['scene_overview_photo'] = None
+        state['scene_overview_image'] = None
+
+    def refresh_scene_overview():
+        window = state.get('scene_overview_window')
+        if window is None or movement is None:
+            return
+        try:
+            if not window.winfo_exists():
+                return
+        except tkinter.TclError:
+            return
+        from scene_overview import render_overview
+        import io as _io
+        base = Image.open(_io.BytesIO(scene.lightmap_bytes)).convert('RGB')
+        image = render_overview(
+            base, movement.camera, movement.scenario['viewport_extent'],
+            movement.controlled.world_position)
+        photo = ImageTk.PhotoImage(image, master=window)
+        state['scene_overview_label'].configure(image=photo)
+        state['scene_overview_label'].image = photo
+        state['scene_overview_photo'] = photo
+        state['scene_overview_image'] = image
+
+    def on_scene_overview_click(event):
+        if movement is None or state.get('walking') or state.get('done'):
+            return
+        image = state.get('scene_overview_image')
+        if image is None:
+            return
+        from scene_overview import overview_click_to_camera
+        target = overview_click_to_camera(
+            (scene.width, scene.height),
+            movement.scenario['viewport_extent'],
+            image.size, event.x, event.y)
+        if target is None:
+            return
+        old_camera = movement.camera
+        movement.camera_follow_enabled = False
+        movement.camera = target
+        update_follow_button()
+        viewport_status_label.configure(text=movement.status())
+        if movement.camera != old_camera:
+            refresh()
+        refresh_scene_overview()
+
+    def open_scene_overview():
+        if movement is None:
+            return
+        window = state.get('scene_overview_window')
+        if window is not None:
+            try:
+                if window.winfo_exists():
+                    window.deiconify()
+                    window.lift()
+                    refresh_scene_overview()
+                    return
+            except tkinter.TclError:
+                pass
+        window = tkinter.Toplevel(root)
+        window.title('Scene overview — PORT_ONLY')
+        state['scene_overview_label'] = tkinter.Label(window)
+        state['scene_overview_label'].pack(padx=8, pady=8)
+        tkinter.Label(
+            window,
+            text=('PORT_ONLY resource-backed overview of the SAME decoded scene. '
+                  'Yellow rectangle is the live camera; blue dot is the mover. '
+                  'Click selects a clamped camera view through the shared camera '
+                  'action; it never moves an entity or reveals native state.'),
+            wraplength=300).pack(padx=8, pady=(0, 6))
+        state['scene_overview_label'].bind('<Button-1>', on_scene_overview_click)
+        tkinter.Button(window, text='Close overview',
+                       command=close_scene_overview).pack(pady=(0, 8))
+        window.protocol('WM_DELETE_WINDOW', close_scene_overview)
+        state['scene_overview_window'] = window
+        refresh_scene_overview()
+
 
     def pan_viewport(dx, dy):
         if state['walking'] or state['done']:
@@ -4064,6 +4156,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         command=toggle_camera_follow)
     follow_camera_button.pack(side='left')
     update_follow_button()
+    overview_button = None
+    if movement is not None:
+        overview_button = tkinter.Button(
+            viewport_controls, text='Scene overview (PORT_ONLY)',
+            command=lambda: open_scene_overview())
+        overview_button.pack(side='left')
 
     travel_button = None
     kotar_button = None

@@ -25609,5 +25609,93 @@
       "state_lesson_count": 135
     },
     "next": "N3 complete at 10/10 hard max; mandatory re-strategist @slow review due now. No C084 start11; close honestly and select the next useful task."
+  },
+  "C085_ITER1393_SCENE_OVERVIEW": {
+    "schema_version": 1,
+    "cycle_id": "RE-C085",
+    "cycle_revision": 1,
+    "global_milestone": "G2",
+    "iteration": 1393,
+    "outcome": "partial",
+    "substantive_start_counted": true,
+    "c085_acceptance": {
+      "unchanged": true,
+      "requirements": [
+        "resource-backed scene overview with live camera/mover markers and click-to-camera",
+        "same-session supported movement plus current-camera Zemfira continuation",
+        "invalid/unsupported refusal and single-application fault coverage"
+      ],
+      "satisfied_this_iteration": []
+    },
+    "joined_acceptance_crosswalk": [
+      {
+        "requirement": "resource-backed scene overview with live camera/mover markers and click-to-camera",
+        "status": "PARTIAL",
+        "existing_evidence": [
+          "replay/scene_overview.py: contract pinned to scenario scene/viewport/camera; throwaway checks passed.",
+          "replay/input_play.py: overview button/window/click-to-camera through shared camera action.",
+          "runs/iteration1393-c085-overview/viewer-scale1/acceptance.json: two views incl. edge clamp, outside refusal, errors empty."
+        ],
+        "classification": "PARTIAL. Overview + camera selection implemented and accepted headlessly; attended GUI pixels unclaimed."
+      },
+      {
+        "requirement": "same-session supported movement plus current-camera Zemfira continuation",
+        "status": "UNMET",
+        "existing_evidence": [
+          "Not exercised this iteration."
+        ],
+        "classification": "Open; requires same-session movement and Zemfira route after overview navigation."
+      },
+      {
+        "requirement": "invalid/unsupported refusal and single-application fault coverage",
+        "status": "PARTIAL",
+        "existing_evidence": [
+          "Outside-overview clicks refuse without mutation."
+        ],
+        "classification": "PARTIAL. Connection-only fault drive and full refusal set remain."
+      }
+    ],
+    "product_and_tool_classification": {
+      "reproduced_product_regressions": [],
+      "planned_product_capability_gap": "Movement/Zemfira continuation after overview navigation not yet exercised.",
+      "historical_observer_or_query_limits": [
+        "Attended session: headless Tk only, no screen-grab GUI proof.",
+        "No native minimap/fog-of-war semantics; PORT_ONLY only."
+      ],
+      "new_checker_or_query_failures": [],
+      "new_requirements_or_test_floor": false
+    },
+    "iteration_scope": {
+      "method": "Coordinate contract plus overview implementation with headless Tk acceptance; full suite green.",
+      "new_native_runtime_or_input": false,
+      "gameplay_action_or_memory_write": false,
+      "product_tests_or_docs_changed": true,
+      "reason_no_action": "Movement/Zemfira continuation deferred to Iter1394."
+    },
+    "verification": {
+      "overview_acceptance": "errors empty, liveness 1, two views incl. edge clamp, outside refusal.",
+      "full_suite": "655 tests OK.",
+      "runtime_cleanup": "No game launch; no cleanup required."
+    },
+    "review_boundary": {
+      "cycle": "RE-C085",
+      "revision": 1,
+      "baseline_iteration": 1392,
+      "review_baseline": 1392,
+      "interval_N": 3,
+      "cycle_starts_after_this_iteration": 1,
+      "starts_since_review": 1,
+      "remaining_in_cycle": 9,
+      "review_due_now": false,
+      "early_review_triggered": false,
+      "scheduled_review_after": 1395
+    },
+    "iteration_report": "runs/iteration1393-c085-overview/iteration-report.md",
+    "state_integrity": {
+      "recorded_at_iteration": 1393,
+      "state_max_lesson": 136,
+      "state_lesson_count": 135
+    },
+    "next": "Iter1394: same-session movement + current-camera Zemfira continuation after overview navigation, plus connection-only fault drive and second-scale accessibility."
   }
 }
