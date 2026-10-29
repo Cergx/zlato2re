@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C092-r3-to-r4",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C092",
+  "next_cycle": "RE-C092",
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "project_complete": false,
+  "superseded_revision": 3,
+  "next_revision": 4,
+  "review_budget": 3,
+  "review_baseline": 1417,
+  "baseline_iteration": 1414,
+  "preserved_iterations": [
+    1415,
+    1416,
+    1417
+  ],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_in_cycle": 7,
+  "next_iteration": 1418,
+  "review_by_iteration": 1420,
+  "review_path": "reviews/review-RE-C092-r3.md",
+  "review_sha256": "bb9a940e3767b27e5dfa1e44f973c26f9a728dea95ebd6d2ad6a5552f6644785",
+  "disposition_path": "reviews/archive/RE-C092/revision3-closure.json",
+  "disposition_sha256": "012c9b25654eb11ab4e40f38e142398a6c9bf17e4efed8fbe823d76bc65752b3",
+  "next_plan_sha256": "7542fcfa9a3793c824c8daec66a4ed5a70f7133ba7e0ea1cf84f52eb95538302",
+  "global_plan_sha256": "dd7eaa6cf739e822a1e48c97ab3aa93e91edd6c6b0f3edc8a2f8b12d20d86559",
+  "user_actions_sha256": "2e2823fa5fd9089f2a51c86b504470939d217eee0c54b3f183f1bd9d4b5a577b",
+  "reports_sha256": "3d716b6e0af72c470e1f70d7dd98fd02717c82f157a86f801e093e43d4b3c44b",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C092/task-plan-r3.md",
+      "sha256": "8eb7f54faa08d74d41133c1c11449c8a422cc754a8cc16ce51fa60806f0120f9"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C092/iteration-reports-before-r4.md",
+      "sha256": "e6df9e4dec0d7791ab7ebd64cc082f5338479908dc7a54b1e0d50eb2c0c96f0f"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C092/revision3-closure.json",
+      "sha256": "012c9b25654eb11ab4e40f38e142398a6c9bf17e4efed8fbe823d76bc65752b3"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C092-r3-to-r4.pre-revision.json",
+  "reporter_input_path": null,
+  "reporting_required": false,
+  "reports_reset": false,
+  "verified_preservation": {
+    "original_acceptance_bytes_equal": true,
+    "report_bytes_after_first_line_equal": true,
+    "canonical_starts_reports_unchanged": true,
+    "archives_byte_identical_before_owner_edits": true,
+    "durable_starts": [
+      {
+        "iteration": 1415,
+        "iteration_id": "Iteration1415",
+        "cycle_id": "RE-C092",
+        "started_utc": "2026-10-29T20:25:37.732031+00:00"
+      },
+      {
+        "iteration": 1416,
+        "iteration_id": "Iteration1416",
+        "cycle_id": "RE-C092",
+        "started_utc": "2026-10-29T21:55:33.927980+00:00"
+      },
+      {
+        "iteration": 1417,
+        "iteration_id": "Iteration1417",
+        "cycle_id": "RE-C092",
+        "started_utc": "2026-10-29T22:34:40.596179+00:00"
+      }
+    ],
+    "canonical_reports": [
+      {
+        "iteration": 1415,
+        "iteration_id": "Iteration1415",
+        "cycle_id": "RE-C092",
+        "outcome": "completed",
+        "body_sha256": "9c478b73eaf305a652016beb356a71df9fe12482b127d33ac5dcf5a7816d8b90"
+      },
+      {
+        "iteration": 1416,
+        "iteration_id": "Iteration1416",
+        "cycle_id": "RE-C092",
+        "outcome": "partial",
+        "body_sha256": "abb47a440b4b71dd941ae6c3f8daae2b9a17f6ec3f6a4bbfc398e428661fcbd3"
+      },
+      {
+        "iteration": 1417,
+        "iteration_id": "Iteration1417",
+        "cycle_id": "RE-C092",
+        "outcome": "completed",
+        "body_sha256": "e519be9e497a90d731bce0ba3266121aaf12d9503922a015dec6ff45c37ce8c8"
+      }
+    ]
+  },
+  "reviewed_local_artifacts": {
+    "acceptance": {
+      "path": "runs/iteration1417-c092-two-slot-checkpoints/attempt18/acceptance.json",
+      "sha256": "6b33c74b3995820cc6a317c6686d6c8e5e910d1708caf70b2a88103f3f130318"
+    },
+    "harness_sha256": "22469938ed5faa84b1d163ed7a9c2a49d28684cec4e89a1ce42e12f39a1c8bed",
+    "builder_sha256": "516939cbdbe84165f1e3a62e55adba7ca9f3df079bf4d5d8e07d5b4c2bdebdd2",
+    "manifest_sha256": {
+      "viewer-scale1": "3258b6afcbc79ee50c957990ccae21b92425c041ad6d9f3edc0f02fd3a1d7385",
+      "viewer-scale2": "2bc91b74c7c0fa919aa1fb837ac371139fb7cf2a085c4bb04892b50a0d9dbf17"
+    },
+    "png_hashes_verified": 134,
+    "raw_final_documents_verified": 4,
+    "final_slot_files_verified": 4,
+    "final_raw_document_live_joins_verified": 10,
+    "finite_execution_current_sources_per_route": 21,
+    "gated_pointer_targets_per_route": 46,
+    "matching_foreground_target_gates_per_route": 298,
+    "equal_direct_callback_snapshots_per_route": 6,
+    "walk_arrival_records_cell_equals_destination_per_route": 7,
+    "initial_and_settled_full_root_images_visually_inspected_scales": [
+      1,
+      2
+    ],
+    "decisive_finding": "Original code1 B was overwritten by SAME Save retry from post-reunion code0 state. Initial comparison retains old B hash; final document and Load B have replacement hash/code0 at both scales; scale2 final cameras also equal."
+  },
+  "protected_owner_and_product_files_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "c61a8b37171ef5c60492c204533ce3c2472383752cb828f715a9835ed021be5f",
+    "reviews/workflow-status.json": "205250dd0250e134b66273b10b1db8b4371218904719f70bd148315f884d0092",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "7287f4e30d25b935bf454d17491af511d2960256789d2695eef59f9aa4531aab",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "replay/input_play.py": "47fa63828a31f6705f8c39d29cd18ce700825542ff2dbd0231ebaf556874f212",
+    "replay/dialogue_entry.py": "fdf67355765d595b4e69f2b3795fbd013e2a58a9163350bd01240bafb8faf2ce",
+    "replay/party.py": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588",
+    "replay/README.md": "dadb32e0409a67d228fc4170e5287de1c33748f78989b993e04e139c128e2937",
+    "evidence/product-iteration-1415.json": "72de6ff50239d1760639d8ed8626d9da8a5239c21ab9e93bedfe0630712f45a1",
+    "evidence/product-iteration-1416.json": "97811307bff207e5161db17e94fa248a59e8a49b54cccbe5da16f92698b3686c",
+    "evidence/product-iteration-1417.json": "39c403a863b22b192c060e6eae44993ddf91b6f47d32ff86f5686142116e57d9",
+    "evidence/client-dialogue-cs-20261004.json": "c410c6154d6f0c4023c0d732d75bc4d012301abb44f1936dc7c453702d73237f"
+  },
+  "parent_actions": [
+    "Independently verify bridge role invocation, specialist definition identity, successful execution, actual usage, nonempty result and overall verification; receipt labels alone are not role proof.",
+    "Run verify-revision with this receipt. Preserve canonical1415/1416/1417 reports and historical attempt18 PASS; qualify current STATE/evidence full-cycle claim with the original-B overwrite and stale-comparison finding.",
+    "Align sole factual NEXT to RE-C092r4/G5/N3 baseline1414/review1417 cycle3/10 interval0/3 next1418/by1420; preserve all lessons/high-water136/count135.",
+    "Apply re_workflow.py revise with this receipt, NOT activate/verify-transition. No closed cycle, REPORTS reset or reporter.",
+    "Re-read shared STOP/pause/mode/owner/input/protected-root gates, then continue only existing authorized native driver. Ordinary original-B Load before writer fault/retry; immutable version identities and final-hash-bound raw/live comparisons; unchanged full acceptance."
+  ],
+  "reviewer_did_not_activate_revise_dispatch_start_product_test_build_commit": true,
+  "user_only_blocker": null
+}

@@ -30,7 +30,7 @@
   },
   "outcome": "completed",
   "acceptance": {
-    "status": "ATTEMPT_PASS_EARLY_REVIEW_PENDING",
+    "status": "attempt_pass_reviewed_acceptance_false",
     "cycle_acceptance_met": false,
     "final_attempt": 18,
     "attempt_status": "PASS",
@@ -136,11 +136,11 @@
       "authoritative_inputs_unchanged": true
     },
     "original_group_coverage": {
-      "group1": "PASS in attempt18 at both scales: configured/default slot1, guarded deterministic slot2, visible selection/read-only semantics, direct stale/wrong-scene/done/dead-root/active/unsettled refusal checks, and visible Quit.",
-      "group2": "PASS in attempt18 at both scales: B code1/one-member saved to slot2 before A removal; A code0/flag1 and absent party saved to slot1; distinct supported documents independently joined and continued; the unselected slot remained preserved.",
-      "group3": "PASS in attempt18 at both scales: Restart with both good slots left bytes and slot selection unchanged; fresh authored play and settled walk preceded any Load; both branches loaded and joined in the same window.",
-      "group4": "PASS in attempt18 at both scales: selected slot writer replace fault after temp creation preserved state/good files and the same Save retry succeeded; corrupt selected Load refused without mutation, exact bytes were restored to the same path, and the same Load retry joined successfully.",
-      "group5": "PASS in attempt18 at both scales: joined actual-consumer route, paths/raw branch identities/joins/retries/continuations, 67 full-root screenshots per scale, gated input and clean teardown; README now links the acceptance artifacts."
+      "group1": "SUPPORTED by verified r3 review: attempt18 at both scales showed configured/default slot1, guarded distinct slot2, visible selection/read-only semantics, refusal boundaries and visible Quit.",
+      "group2": "PARTIAL: B was first saved code1/no-flag/one-member before A removal and the absent-party reunion/walk occurred, but the same selected Save retry then overwrote original B with live post-reunion code0/flag1 before any ordinary Load B; subsequent joins consumed the replacement.",
+      "group3": "SUPPORTED for the actual final good files: Restart preserved their bytes/selection, fresh authored play and settled walk preceded Load, and both final files joined in the same window; this does not repair group2.",
+      "group4": "SUPPORTED by verified r3 review: both scales exercised the selected-slot writer fault and same Save retry, plus corrupt selected-Load refusal, exact same-path restoration and same Load retry without mutation.",
+      "group5": "PARTIAL: actual-consumer paths, screenshots, input gates and teardown are present, but original code1 B was overwritten under the same artifact identity and the final A/B comparison was stale rather than bound to the consumed original B."
     }
   },
   "verification": {
@@ -167,37 +167,49 @@
     "attempt_acceptance_sha256": "6b33c74b3995820cc6a317c6686d6c8e5e910d1708caf70b2a88103f3f130318",
     "iteration_report": "runs/iteration1417-c092-two-slot-checkpoints/iteration-report.md"
   },
-  "next": "Request one early verified @slow achieved-outcome review before any new substantive start. Preserve RE-C092 starts1415–1417, all reports, cycle3/10, review baseline1416 and interval1/3; cycle acceptance and closure remain pending review. Apply the review's executable decision; no native game/DXWnd or parity claim; G5/G6 and whole-project completion remain open.",
+  "next": "Verified r3 review revised RE-C092 to r4; cycle acceptance remains false. Preserve starts1415–1417 and all reports, with Iteration1411 unchanged. Next1418 follows the unchanged five groups: after reunion/walk, ordinary Load and hash-join immutable original B; then writer-fault/Same Save retry under a separate version identity; recompute final A/B comparison from actual consumed-document hashes before Restart/Loads. Review by1420. Calculated PORT_ONLY only; no native game/DXWnd or parity; G5/G6 and whole project remain open.",
   "review_assessment": {
-    "status": "pending",
-    "early_review_trigger": "achieved_original_five_group_outcome",
-    "decision": null,
+    "status": "resolved",
+    "early_review_trigger": "attempt18_reported_full_five_group_pass",
+    "decision": "revise_approach",
     "acceptance_met": false,
-    "cycle_remains_open_pending_review": true,
-    "request_reason": "Attempt18 returned PASS for the unchanged original five C092 acceptance groups at both fitted scales in the actual ordinary Tk consumer route.",
-    "review_path": null,
-    "bridge_agent_id": null,
-    "bridge_receipt": null
+    "cycle_remains_open": true,
+    "request_reason": "Attempt18 returned a harness-level PASS; verified r3 review found the original code1/no-flag B overwritten by a later selected Save before ordinary Load, leaving groups2/5 partial.",
+    "review_path": "reviews/review-RE-C092-r3.md",
+    "bridge_agent_id": "20261029T232753Z-c5064e4c",
+    "bridge_receipt": "runs/opencode-migration/20261029T232753Z-c5064e4c.json",
+    "bridge_result": "runs/opencode-migration/20261029T232753Z-c5064e4c-result.md",
+    "bridge_execution_verified": true,
+    "revision_receipt": "reviews/transitions/RE-C092-r3-to-r4.json",
+    "original_acceptance_groups_preserved_verbatim": true,
+    "supersedes_full_cycle_claim": "SUPERSEDED: attempt18's harness PASS does not establish all five original groups; verified r3 review found groups2/5 partial.",
+    "supported_original_groups": [1, 3, 4],
+    "partially_supported_original_groups": [2, 5],
+    "unmet_original_transitions": [
+      "Group2: after reunion/walk, no ordinary Load of original code1/no-flag B occurred before the writer-fault Save retry; that retry overwrote B with code0/flag1.",
+      "Group5: final artifact identities/joins and comparison did not retain/hash-bind original B; later B Loads consumed the replacement."
+    ],
+    "next_route": "After reunion/walk, select2 and ordinary Load/hash-join immutable original B; only then inject the selected writer fault and same Save retry under a separate version identity, then recompute final A/B differences from actual final hashes."
   },
   "review_boundary": {
     "cycle": "RE-C092",
-    "revision": 3,
+    "revision": 4,
     "original_baseline": 1414,
-    "review_baseline": 1416,
+    "review_baseline": 1417,
     "interval_N": 3,
     "counted_iterations_after_1417": 3,
     "cycle_hard_max": 10,
-    "starts_since_review_after_1417": 1,
+    "starts_since_review_after_1417": 0,
     "remaining_in_cycle": 7,
     "next_iteration_after_review_gate": 1418,
-    "mandatory_review_by_iteration": 1419,
+    "mandatory_review_by_iteration": 1420,
     "review_requested_early": true
   },
   "retained_attempt_history": {
     "attempts_1_through_15": "Retained unchanged across the earlier iterations and reviews; attempt13's historical PASS remains explicitly superseded for full-cycle acceptance by the r1 review.",
     "attempt16": "Harness-only B walk target error: the fixed point no longer represented a fresh destination after prechecks; actor-relative route mapping replaced it. No product defect claim.",
     "attempt17": "Harness-only scale2 bounds assertion compared a source-display point with unscaled fitted dimensions and failed before pointer input at source point [516,335]; the test gate was corrected to apply the fitted scale.",
-    "attempt18": "Both fitted scales completed the original five-group route and returned PASS; no earlier attempt artifacts were overwritten."
+    "attempt18": "Both fitted scales completed and the harness returned PASS, but verified r3 review found the original code1/no-flag slot2 B overwritten with post-reunion code0/flag1 before ordinary Load; groups2/5 remain partial and the final comparison is stale. See review-RE-C092-r3.md."
   },
   "iteration_report": "runs/iteration1417-c092-two-slot-checkpoints/iteration-report.md",
   "state_integrity": {

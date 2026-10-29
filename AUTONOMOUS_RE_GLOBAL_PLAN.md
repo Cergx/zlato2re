@@ -951,7 +951,7 @@ reviews/archive/RE-C091/. Recovery:
 reviews/transitions/RE-C091-to-RE-C092.pre-transition.json.
 Ready genuine-cycle receipt LAST:reviews/transitions/RE-C091-to-RE-C092.json.
 
-**RE-C092 r2 review → r3/G5/N3**,decision:revise_approach,cycle remains OPEN,
+**Historical RE-C092 r2 review → r3/G5/N3**,decision:revise_approach,cycle remains OPEN,
 acceptance_met:false. Original baseline1414,new review1416;preserve canonical
 COMPLETED1415 and PARTIAL1416 with ALL starts/reports,cycle2/10,eight starts left.
 Prior r1 review supports groups1/4/5 from attempt13,not full-cycle acceptance.
@@ -989,6 +989,54 @@ G5/G6/project incomplete;optimization UNMEASURED. No user-only blocker,new
 approval gate,LOOP/role/driver/STOP/pause/mode/single-primary/protected-root change.
 Input clearance is not perpetual;only operator clears STOP. Continue only the
 existing authorized native driver after common live gates.
+
+**RE-C092 r3 review → r4/G5/N3**,decision:revise_approach,cycle remains OPEN,
+acceptance_met:false. Original baseline1414,new review1417;preserve canonical
+COMPLETED1415/PARTIAL1416/COMPLETED1417,ALL starts/reports,cycle3/10,seven left.
+Attempt18 now supplies BOTH-scale pre-removal page/source/selectability, B-first
+authored orders, absent-A reunion/settled walk and post-both-slot-Restart fresh
+authored play/walk before Load. Those former gaps are genuinely exercised.
+But writer retry after reunion overwrites original code1/no-flag B with live
+code0/flag1 state. Named raw document/join/doc_b are replaced; final Load B joins
+the replacement while branch_comparison still describes original B. Both final
+policies equal;scale2 final cameras equal too. This is harness provenance/route
+coverage,NOT product isolation failure. Groups1/3/4 supported for actual files;
+groups2/5 partial. Historical PASS/canonical reports retained and qualified,
+not rewritten. No native parity or universal route-impossibility claim.
+
+SAME outcome,ALL five ORIGINAL acceptance groups unchanged. Retain successful
+B-first/A/removal/reunion/walk route,then select2/ORDINARY Load original B before
+selected writer fault/SAME Save retry with BOTH good files present. Join original
+immutable raw B to restored live code1/no-flag/one-member state. Give retry bytes
+a separate version identity;recompute final A/B differences and hash-bind each
+actual consumed document before Restart/Loads. Keep spatial/camera/party/order/
+override distinction,not stale booleans. No private state/file restore substitute.
+Retain both-slot Restart→fresh play/walk→Load A/B,selected corrupt recovery,
+readable captures/README/finite pins/input/arrival/clean Quit. Existing Load and
+strict codec suffice;no new native producer/feature,full-suite/checker floor,
+per-arm iteration or parked campaign. Local observer repairs need no review.
+
+Reviewer checked134 PNG hashes,four final raw documents/four output files,TEN
+final live joins,21 current/execution sources PER route,298 gates/46 Win32
+pointer targets/six callback refusals PER scale. Initial/settled full-root PNGs
+inspected at both scales. Visible Quit is Button.invoke(),NOT Win32 input;
+root/mainloop returned,ticks167/208 stopped,audio uninitialized. Finite FILE
+pins/lazy imports are not exhaustive dependency/native-world/bytecode proof.
+Optimization UNMEASURED;observed bottleneck is route composition/provenance,
+not measured renderer/storage performance. No reviewer product/tests/build run.
+
+Review:reviews/review-RE-C092-r3.md. Verbatim r3 inputs/open disposition:
+reviews/archive/RE-C092/. Recovery:
+reviews/transitions/RE-C092-r3-to-r4.pre-revision.json.
+Ready REVISION receipt LAST:reviews/transitions/RE-C092-r3-to-r4.json.
+Parent verifies authentic bridge/verify-revision,qualifies STATE/evidence without
+changing canonical bodies,preserves factual1417/all lessons/high-water136/count135,
+aligns sole NEXT to r4,baseline1414/review1417,cycle3/10,interval0/3,next1418/by1420,
+and applies revise. REPORTS metadata only;no cycle close/reset/reporter.
+Earlier verdicts unchanged;C091 reporting settled;G5/G6/project incomplete.
+No user-only blocker/new approval gate;UA IDs,LOOP,roles/drivers,STOP/pause/mode,
+single-primary and protected roots unchanged. Input1417 not perpetual;only
+operator clears STOP. Continue existing authorized native driver after live gates.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched

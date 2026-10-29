@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "status": "pending",
+  "kind": "in_cycle_plan_revision",
+  "cycle_id": "RE-C092",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "superseded_revision": 3,
+  "successor_revision": 4,
+  "decision": "revise_approach",
+  "original_plan_sha256": "8eb7f54faa08d74d41133c1c11449c8a422cc754a8cc16ce51fa60806f0120f9",
+  "original_reports_sha256": "e6df9e4dec0d7791ab7ebd64cc082f5338479908dc7a54b1e0d50eb2c0c96f0f",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C092/task-plan-r3.md",
+      "sha256": "8eb7f54faa08d74d41133c1c11449c8a422cc754a8cc16ce51fa60806f0120f9"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C092/iteration-reports-before-r4.md",
+      "sha256": "e6df9e4dec0d7791ab7ebd64cc082f5338479908dc7a54b1e0d50eb2c0c96f0f"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C092/revision3-closure.json",
+      "sha256": "012c9b25654eb11ab4e40f38e142398a6c9bf17e4efed8fbe823d76bc65752b3"
+    }
+  ],
+  "preserved_iterations": [
+    1415,
+    1416,
+    1417
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1415,
+      "iteration_id": "Iteration1415",
+      "cycle_id": "RE-C092",
+      "started_utc": "2026-10-29T20:25:37.732031+00:00"
+    },
+    {
+      "iteration": 1416,
+      "iteration_id": "Iteration1416",
+      "cycle_id": "RE-C092",
+      "started_utc": "2026-10-29T21:55:33.927980+00:00"
+    },
+    {
+      "iteration": 1417,
+      "iteration_id": "Iteration1417",
+      "cycle_id": "RE-C092",
+      "started_utc": "2026-10-29T22:34:40.596179+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1415,
+      "iteration_id": "Iteration1415",
+      "cycle_id": "RE-C092",
+      "outcome": "completed",
+      "body_sha256": "9c478b73eaf305a652016beb356a71df9fe12482b127d33ac5dcf5a7816d8b90"
+    },
+    {
+      "iteration": 1416,
+      "iteration_id": "Iteration1416",
+      "cycle_id": "RE-C092",
+      "outcome": "partial",
+      "body_sha256": "abb47a440b4b71dd941ae6c3f8daae2b9a17f6ec3f6a4bbfc398e428661fcbd3"
+    },
+    {
+      "iteration": 1417,
+      "iteration_id": "Iteration1417",
+      "cycle_id": "RE-C092",
+      "outcome": "completed",
+      "body_sha256": "e519be9e497a90d731bce0ba3266121aaf12d9503922a015dec6ff45c37ce8c8"
+    }
+  ],
+  "unchanged_owner_and_product_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "c61a8b37171ef5c60492c204533ce3c2472383752cb828f715a9835ed021be5f",
+    "reviews/workflow-status.json": "205250dd0250e134b66273b10b1db8b4371218904719f70bd148315f884d0092",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "7287f4e30d25b935bf454d17491af511d2960256789d2695eef59f9aa4531aab",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "replay/input_play.py": "47fa63828a31f6705f8c39d29cd18ce700825542ff2dbd0231ebaf556874f212",
+    "replay/dialogue_entry.py": "fdf67355765d595b4e69f2b3795fbd013e2a58a9163350bd01240bafb8faf2ce",
+    "replay/party.py": "c62edf147d7a3af9266f5e1e250847ad3ee3ddeb49ce26984edcfba2f9f2c588",
+    "replay/README.md": "dadb32e0409a67d228fc4170e5287de1c33748f78989b993e04e139c128e2937",
+    "evidence/product-iteration-1415.json": "72de6ff50239d1760639d8ed8626d9da8a5239c21ab9e93bedfe0630712f45a1",
+    "evidence/product-iteration-1416.json": "97811307bff207e5161db17e94fa248a59e8a49b54cccbe5da16f92698b3686c",
+    "evidence/product-iteration-1417.json": "39c403a863b22b192c060e6eae44993ddf91b6f47d32ff86f5686142116e57d9",
+    "evidence/client-dialogue-cs-20261004.json": "c410c6154d6f0c4023c0d732d75bc4d012301abb44f1936dc7c453702d73237f"
+  },
+  "note": "Archives byte-verified before active-owner edits. All five original groups and canonical starts/reports remain unchanged. REPORTS metadata only under strategist protocol ownership; no reset,reporter,closed-cycle activation or RE start. Default owns STATE/status/evidence qualification."
+}
