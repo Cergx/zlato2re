@@ -727,40 +727,44 @@ Optimization/time/cost benefit UNMEASURED;serial no-product starts are an
 operational fragmentation proxy,not a benchmark. C081 remains CLOSED COMPLETED
 with zero original open gates;C082 remains CLOSED PARTIAL10/10.
 
-**Selected RE-C084r2/G2,N3**, original baseline1382/review1386,
-cycle4/10, interval0/3, first1387/reviewby1389 at7/10. ALL four PARTIAL
-starts/reports1383–1386 preserved; no unfinished/failed/interrupted IDs.
+**Selected RE-C084r3/G2,N3**, original baseline1382/review1389,
+cycle7/10, interval0/3, first1390/reviewby1392 at10/10. ALL seven PARTIAL
+starts/reports1383–1389 preserved; no unfinished/failed/interrupted IDs.
 Original outcome/acceptance unchanged: ONE native-backed reversible environment
 door action in the EXISTING L1_3 viewer, then supported Kotar effects/Journal in
 the SAME owner/session. All four acceptance groups remain UNMET; no door product
-behavior, runtime action or new implementation. Ordinary usable door UNKNOWN.
+behavior, gameplay action or new implementation. Ordinary usable door UNKNOWN.
 
-R1's publication/slot/helper traces are bounded static localization, not ordinary
-admission, live identity, polarity or a full consumer search. Iter1386 revisits
-the earlier helper rather than resolving1385's requested slot+0x04 target.
-Repeated no-product helper fragments are an operational bottleneck; do not spend
-another interval on that pattern. Highest-value in-plan alternative: ONE joined
-fresh native L1_3 read-only visual/identity/state/hover case, safe ordinary input
-only if admitted, then independently observed settled result/reverse and consumed
-semantics. Full reverse proof is an acceptance gate, not a prerequisite to all
-observation-only runtime. No guessed target, forced state/trigger, lock bypass,
-travel/combat/equipment reopening or unsupported collision/passage claim.
-Implement supported branch immediately, verify existing viewer live pixels and
-original same-session continuation/refusal/single-application recovery. One-scale
-joined fault route plus other-scale accessibility; no new matrix/framework/floor.
-Equivalent failure without useful alternative or essential parked dependency
-requires early material-route review, not exhaustion as quota or renamed task.
+R2 did not establish its native scenario: Iter1387's selected load preview says
+“Случайная встреча” (Random encounter), and the manifest lacks native area/resource
+binding to L1_3. Its open-terrain no-candidate frame is not L1_3 absence evidence.
+Iter1388's capped shared-service references are not a door reader; Iter1389
+reconfirms five packaged identifiers without a current-instance join. Seven
+no-product starts expose scenario/consumer fragmentation, not a measured speedup.
 
-Review:reviews/review-RE-C084-r1.md; r1 verbatim archives/cycle-open disposition:
+Final useful in-plan method: resolve an existing configured genuine L1_3 load
+through saved area metadata and verify the CURRENT native area/resource/player
+binding, then ONE visible door/instance/state/hover-admission case. No default
+slot1 or click/content gate as scene proof; no arbitrary reload/static recap.
+Observation does not need full reverse proof. Ordinary input requires current
+identity and evidenced safe admission, then independent settled result/reverse
+and only consumed semantics. Implement immediately in the existing session and
+verify ALL original live-pixel/Kotar/Journal/refusal/once-only recovery acceptance.
+No new matrix/framework/floor, forced admission, collision invention or parked
+producer reopening. Group necessary queries/producers with the consumer stage.
+Repeated equivalent failure without a useful alternative warrants early review.
+At10/10 close honestly; no r4/start11/renamed door-identity/input/trigger hunt.
+
+Review:reviews/review-RE-C084-r2.md; r2 verbatim archives/cycle-open disposition:
 reviews/archive/RE-C084/. Recovery:
-reviews/transitions/RE-C084-r1-to-r2.pre-revision.json.
-Ready REVISION receipt LAST:reviews/transitions/RE-C084-r1-to-r2.json.
-Default verifies bridge/verify-revision, preserves factual1386/lessons and all four
-starts, aligns sole NEXT to r2, applies revise, then passes live continuation gates.
-No REPORTS reset/new cycle/activation/closed-cycle reporter. Historical C083
-close/activation/report remain historical; C083/C082 stay PARTIAL10/10 and parked,
-C081 COMPLETED with zero open original gates. Optimization/time/cost benefit
-UNMEASURED; project incomplete; no user-only blocker/new approval gate.
+reviews/transitions/RE-C084-r2-to-r3.pre-revision.json.
+Ready REVISION receipt LAST:reviews/transitions/RE-C084-r2-to-r3.json.
+Default verifies bridge/verify-revision, preserves factual1389/lessons and all seven
+starts, aligns sole NEXT to r3 and qualifies the unbound-area observation, applies
+revise, then passes live continuation gates. No REPORTS reset/new cycle/activation/
+closed-cycle reporter. C083/C082 stay PARTIAL10/10 and parked; C081 stays COMPLETED
+with zero open original gates. Optimization/time/cost benefit UNMEASURED;
+project incomplete; no user-only blocker/new approval gate.
 UA IDs, LOOP, role/driver, STOP/mode/single-primary/input protection unchanged;
 only operator clears STOP. All other parked outcomes retain their verdicts.
 

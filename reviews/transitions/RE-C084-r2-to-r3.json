@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C084-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C084",
+  "next_cycle": "RE-C084",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1389,
+  "preserved_iterations": [
+    1383,
+    1384,
+    1385,
+    1386,
+    1387,
+    1388,
+    1389
+  ],
+  "counted_cycle_starts": 7,
+  "cycle_hard_max": 10,
+  "mandatory_review_by": 1392,
+  "acceptance_met": false,
+  "project_complete": false,
+  "acceptance_changed": false,
+  "review_path": "reviews/review-RE-C084-r2.md",
+  "review_sha256": "8e6404ff309c08c68b2e8af450ac99d9059c456d42d25e6c921a51f52ca20474",
+  "disposition_path": "reviews/archive/RE-C084/revision2-closure.json",
+  "disposition_sha256": "82977d0d81ea44b84bb5326052ee9c02e492b4357cfa6bc7ee238cc4fe5dfb46",
+  "next_plan_sha256": "c8eec0646b14661bdec2a392fde91f5ff3e6e9dd64856fbb53d749bf98adef80",
+  "global_plan_sha256": "49e1b071bc46edf4d0def4340e7e13e8e28012886cb87d592cb6c36f6cc7166c",
+  "user_actions_sha256": "72ee2a129224a2463d1ca4c9ed684aab4c9007f3b2ad087c8397ef6387be8dd0",
+  "reports_sha256": "a6a4e363e1e69bee19efb3ce4e23d1adf16785d4859d398edd535328fba573e5",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C084/task-plan-r2.md",
+      "sha256": "5a467aaf3db14eda5294cb1057f021afb8f235e237702044f4c2369a3c4996c0"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C084/iteration-reports-pre-r3.md",
+      "sha256": "2ad811c43a3b47f91374bc8d337d98aa9cd88cdd36c6d8c868e63962322c5b9b"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C084/revision2-closure.json",
+      "sha256": "82977d0d81ea44b84bb5326052ee9c02e492b4357cfa6bc7ee238cc4fe5dfb46"
+    }
+  ],
+  "pre_revision_path": "reviews/transitions/RE-C084-r2-to-r3.pre-revision.json",
+  "pre_revision_sha256": "3629dc6adda80e83b3cabaa0867a74e12538584f8b9eeb8684ebf5748704772e",
+  "review_verification_path": "reviews/archive/RE-C084/review-verification-r2.json",
+  "review_verification_sha256": "9435741bfa3e9070be8ce097b9d2e8d58fc07646112359c4420c0488096268ad",
+  "active_reports_reset": false,
+  "active_reports_changed_only_metadata": true,
+  "all_report_bytes_after_first_line_identical": true,
+  "acceptance_section_byte_identical": true,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "application_owner": "default",
+  "application_performed": false,
+  "required_default_alignment": "Verify actual specialist bridge and verify-revision; preserve factual1389, all lessons/high-water and seven PARTIAL starts/reports1383-1389. ONE NEXT: C084r3/G2/N3, original baseline1382/review1389, cycle7/10, interval0/3, first1390/review-by1392 at10/10. Qualify1387 selected Random encounter caption and missing live L1_3 area/resource identity; do not rewrite canonical reports. Join correct configured native L1_3 scenario/instance producer to safe ordinary door action/result/reverse, immediate supported existing-viewer implementation and ALL unchanged consumer acceptance. No serial helper/decoder recaps, blind input, forced admission, new floor or parked dependency reopening. Apply revise, not activate; pass live shared continuation gates. At10/10 close honestly and reselect; no r4/start11/renamed door hunt."
+}
