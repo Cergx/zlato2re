@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "cycle_id": "RE-C086",
+  "cycle_revision": 1,
+  "global_milestone": "G1",
+  "iteration": 1403,
+  "outcome": "partial",
+  "substantive_start_counted": true,
+  "c086_acceptance": {
+    "unchanged": true,
+    "requirements": [
+      "terminal dismiss/reenter with initial-only PORT_ONLY semantics",
+      "two dismiss/reentry cycles plus farewell/grant/journal without reset",
+      "invalid-context refusals and real connection-only fault coverage"
+    ],
+    "satisfied_this_iteration": []
+  },
+  "joined_acceptance_crosswalk": [
+    {
+      "requirement": "terminal dismiss/reenter with initial-only PORT_ONLY semantics",
+      "status": "MET-HEADLESS",
+      "existing_evidence": [
+        "runs/iteration1403-c086-dismiss/viewer-scale1/acceptance.json: dismiss/reenter with shared delivery contract; help updated."
+      ],
+      "classification": "MET headlessly; GUI not applicable (foreground-free terminal)."
+    },
+    {
+      "requirement": "two dismiss/reentry cycles plus farewell/grant/journal without reset",
+      "status": "MET-HEADLESS",
+      "existing_evidence": [
+        "Two cycles regenerate same keys/text with owner/script/quest/diary/clock retained; farewell closes with item1019x1 and Journal482."
+      ],
+      "classification": "MET headlessly; retained-repeat continuation remains."
+    },
+    {
+      "requirement": "invalid-context refusals and real connection-only fault coverage",
+      "status": "MET-HEADLESS",
+      "existing_evidence": [
+        "Active/dismissed/reply-after refusals preserve state; injected clear-edge failure preserves full snapshot, restore + retry succeeds once."
+      ],
+      "classification": "MET headlessly with real injected edge failure."
+    }
+  ],
+  "product_and_tool_classification": {
+    "reproduced_product_regressions": [],
+    "planned_product_capability_gap": "Docs update and retained-repeat continuation remain.",
+    "historical_observer_or_query_limits": [
+      "Foreground-free terminal: no GUI/pointer claims."
+    ],
+    "new_checker_or_query_failures": [],
+    "new_requirements_or_test_floor": false
+  },
+  "iteration_scope": {
+    "method": "Dismiss/reenter implementation with joined headless consumer drive; full suite green.",
+    "new_native_runtime_or_input": false,
+    "gameplay_action_or_memory_write": false,
+    "product_tests_or_docs_changed": true,
+    "reason_no_action": "Implementation iteration; docs/continuation deferred."
+  },
+  "verification": {
+    "joined_acceptance": "15/15 checks pass, errors empty.",
+    "full_suite": "655 tests OK.",
+    "runtime_cleanup": "No game launch; project-local checkpoints only."
+  },
+  "review_boundary": {
+    "cycle": "RE-C086",
+    "revision": 1,
+    "baseline_iteration": 1402,
+    "review_baseline": 1402,
+    "interval_N": 3,
+    "cycle_starts_after_this_iteration": 1,
+    "starts_since_review": 1,
+    "remaining_in_cycle": 9,
+    "review_due_now": false,
+    "early_review_triggered": false,
+    "scheduled_review_after": 1405
+  },
+  "iteration_report": "runs/iteration1403-c086-dismiss/iteration-report.md",
+  "state_integrity": {
+    "recorded_at_iteration": 1403,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135
+  },
+  "next": "Iter1404: docs update plus retained-repeat continuation proof in the same process."
+}

@@ -1,0 +1,87 @@
+{
+  "checks": [
+    {
+      "name": "initial-page",
+      "passed": true,
+      "detail": "[16546, 13649]"
+    },
+    {
+      "name": "dismiss-1",
+      "passed": true,
+      "detail": "Dismissed unanswered initial Kotar page (PORT_ONLY); owner/script/quest/diary/cl"
+    },
+    {
+      "name": "dismiss-preserves",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "reenter-1",
+      "passed": true,
+      "detail": "[16546, 13649]"
+    },
+    {
+      "name": "dismiss-2",
+      "passed": true,
+      "detail": "Dismissed unanswered initial Kotar page (PORT_ONLY); owner/s"
+    },
+    {
+      "name": "reenter-2",
+      "passed": true,
+      "detail": "[16546, 13649]"
+    },
+    {
+      "name": "farewell-close",
+      "passed": true,
+      "detail": "('closed_initial', None)"
+    },
+    {
+      "name": "grant-1019",
+      "passed": true,
+      "detail": "[(812, 1000), (1019, 1)]"
+    },
+    {
+      "name": "journal-482",
+      "passed": true,
+      "detail": "[482]"
+    },
+    {
+      "name": "reenter-while-active-refuses",
+      "passed": true,
+      "detail": "Refused: reenter needs the dismissed-initial boundary; state unchanged"
+    },
+    {
+      "name": "dismiss-ok",
+      "passed": true,
+      "detail": "Dismissed unanswered initial Kotar page (PORT_ONLY); owner/s"
+    },
+    {
+      "name": "double-dismiss-refuses",
+      "passed": true,
+      "detail": "Refused: dismiss needs the unanswered initial page; state unchanged.\n"
+    },
+    {
+      "name": "reply-while-dismissed-refuses",
+      "passed": true,
+      "detail": "Refused: no active selectable dialogue page.\n"
+    },
+    {
+      "name": "fault-preserves",
+      "passed": true,
+      "detail": "Refused: dismiss failed (injected clear-edge failure); state unchanged.\n"
+    },
+    {
+      "name": "fault-retry-once",
+      "passed": true,
+      "detail": "Dismissed unanswered initial Kotar page (PORT_ONLY); owner/s"
+    }
+  ],
+  "errors": [],
+  "source_identity": {
+    "replay/kotar_terminal.py": "39fadd5722336ea6f9754d1aced3714052db32bc3521200bd54a1bd386126e92",
+    "replay/input_play.py": "698efba60f5b2f77b144dfd781ffe316d058c28d19e4aeab5309683c03a9c01c",
+    "replay/dialogue_delivery.py": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795",
+    "replay/dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70"
+  },
+  "harness_sha256": "ad3b0517d5effd9af9c243957e9d7dbdb7defd5f6e56a57db60ee848990fd91e"
+}

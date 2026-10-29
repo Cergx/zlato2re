@@ -92,6 +92,8 @@ class KotarTerminalSession:
             items_pak=self.items)
         self.page, self.delivery = self._prepare_page(
             calculated, DialogueDelivery(0, True))
+        self.presentation_cached_id = self.delivery.generation
+        self.presentation_mirror_id = self.delivery.generation
         self.script_state = calculated['script_state']
         self.current_person_owner = calculated['current_person_owner']
 
@@ -318,7 +320,7 @@ class KotarTerminalSession:
 
     def _print_help(self, stream):
         print('Commands: a selectable row number, inspect [owned-reference], '
-              'journal, save, load, restart, clock, clock hold, clock resume, '
+              'journal, dismiss, reenter, save, load, restart, clock, clock hold, clock resume, '
               'help, quit.', file=stream)
         print('After the initial close, repeat starts the one supported retained repeat.',
               file=stream)
@@ -626,6 +628,60 @@ class KotarTerminalSession:
         self.script_state = calculated['script_state']
         self.current_person_owner = calculated['current_person_owner']
         self._print_page(stream)
+    def _dismiss(self, stream):
+        if self.page is None or self.phase != 'initial' or self.admission != 'initial':
+            print('Refused: dismiss needs the unanswered initial page; state unchanged.', file=stream)
+            return False
+        page = self.page
+        if (page.get('selected_reply_key') is not None
+                or page.get('state_writes') or page.get('item_commands')
+                or page.get('deferred_commands') or page.get('party_commands')
+                or page.get('policy_commands') or page.get('close_requested')):
+            print('Refused: dismiss needs the effect-free initial page; state unchanged.', file=stream)
+            return False
+        snapshot = (self.current_person_owner, self.script_state, self.quests, self.diary,
+                    self.clock, self.delivery, self.admission, self.phase, self.page,
+                    self.presentation_cached_id, self.presentation_mirror_id)
+        try:
+            next_delivery, _header = self.delivery.dismiss_port_only()
+        except (OSError, ValueError, KeyError, ConnectionError) as error:
+            print('Refused: dismiss failed (%s); state unchanged.' % error, file=stream)
+            return False
+        self.delivery = next_delivery
+        self.presentation_cached_id = next_delivery.generation
+        self.presentation_mirror_id = next_delivery.generation
+        self.admission = 'dismissed_initial'
+        self.page = None
+        assert (self.current_person_owner, self.script_state, self.quests, self.diary,
+                self.clock) == snapshot[:5], 'dismiss mutated progression state'
+        print('Dismissed unanswered initial Kotar page (PORT_ONLY); owner/script/quest/diary/clock unchanged.', file=stream)
+        return True
+
+    def _reenter(self, stream):
+        if self.page is not None or self.admission != 'dismissed_initial' or self.delivery.active:
+            print('Refused: reenter needs the dismissed-initial boundary; state unchanged.', file=stream)
+            return False
+        try:
+            from dialogue_delivery import DialogueDelivery
+            from replay.input_play import _initial_kotar_page
+            calculated = _initial_kotar_page(
+                self.levels, self.sdb, _LEVEL, self.nodes, self.script_state,
+                audio_player=None, current_person_owner=self.current_person_owner,
+                items_pak=self.items)
+            page, delivery = self._prepare_page(calculated, DialogueDelivery(0, True))
+        except (OSError, ValueError, KeyError) as error:
+            print('Refused: %s; state unchanged.' % error, file=stream)
+            return False
+        self.page = page
+        self.delivery = delivery
+        self.presentation_cached_id = delivery.generation
+        self.presentation_mirror_id = delivery.generation
+        self.script_state = calculated['script_state']
+        self.current_person_owner = calculated['current_person_owner']
+        self.admission = 'initial'
+        self._print_page(stream)
+        return True
+
 
     def run(self, stdin=None, stdout=None):
         stdin = sys.stdin if stdin is None else stdin
@@ -692,6 +748,10 @@ class KotarTerminalSession:
                     self._start_repeat(stdout)
                 except (OSError, ValueError, KeyError) as error:
                     print('Refused: %s; state unchanged.' % error, file=stdout)
+            elif command.casefold() == 'dismiss':
+                self._dismiss(stdout)
+            elif command.casefold() == 'reenter':
+                self._reenter(stdout)
             elif command.casefold() == 'restart':
                 self._restart(stdout)
             else:
