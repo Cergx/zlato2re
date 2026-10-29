@@ -229,6 +229,7 @@ foreign checkpoints fail closed before the viewer publishes session state.
 This is calculated PORT_ONLY session continuity, not a native `.sav`, native
 world restore, or evidence of native dialogue/AI behavior. It does not preserve
 unmodeled owner, item, quest, diary or RNG state.
+Iteration1417's ordinary Tk acceptance run passed at fitted1024×768 and512×384. The joined B-first route records the initial-order page/source/selectability before A removal, saves distinct A/B documents, performs absent-party reunion and settled walking, then verifies both-slot Restart with fresh authored play/walk before same-window branch loads and selected-slot recovery. Full-root screenshots show the selected-slot status and controls. This is actual calculated PORT_ONLY consumer evidence, not native save/world behavior; see `runs/iteration1417-c092-two-slot-checkpoints/attempt18/acceptance.json` and both scale manifests.
 
 ### Restarting the calculated RL_5 scenario (PORT_ONLY)
 

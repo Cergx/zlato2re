@@ -28049,5 +28049,122 @@
     "reporting": null,
     "reports_reset": false,
     "native_scope": "Calculated PORT_ONLY only; no native game, native parity or project completion claim."
+  },
+  "RL5_TWO_SLOT_CHECKPOINTS_C092_ITERATION1417": {
+    "iteration": 1417,
+    "cycle": "RE-C092 r3/G5",
+    "status": "ATTEMPT_PASS_EARLY_REVIEW_PENDING",
+    "attempt_status": "PASS",
+    "cycle_acceptance_met": false,
+    "early_review_trigger": "achieved_original_five_group_outcome",
+    "branch_contract": {
+      "slot1_semantics": "configured/default --checkpoint-path",
+      "slot2_semantics": "guarded deterministic -slot2 sibling",
+      "selection_restart_write_nothing": true,
+      "same_window_loads_after_restart": true,
+      "branch_b_code1_one_member_saved_before_a_removal": true,
+      "pre_removal_initial_page_source_keys_selectability_recorded_before_assertion": true,
+      "absent_party_a_authored_reunion_after_branch_b_save": true,
+      "post_reunion_settled_walk_preserves_both_files_and_selection": true,
+      "fresh_authored_play_and_settled_walk_after_both_slot_restart_before_load": true,
+      "corrupt_selected_load_refusal_and_same_path_retry": true,
+      "writer_replace_fault_after_temp_creation_and_same_save_retry": true
+    },
+    "acceptance": "runs/iteration1417-c092-two-slot-checkpoints/attempt18/acceptance.json",
+    "acceptance_sha256": "6b33c74b3995820cc6a317c6686d6c8e5e910d1708caf70b2a88103f3f130318",
+    "harness_sha256": "22469938ed5faa84b1d163ed7a9c2a49d28684cec4e89a1ce42e12f39a1c8bed",
+    "builder_sha256": "516939cbdbe84165f1e3a62e55adba7ca9f3df079bf4d5d8e07d5b4c2bdebdd2",
+    "actual_tk_routes": {
+      "viewer-scale1": {
+        "scale": 1,
+        "actual_display_size": [
+          1024,
+          768
+        ],
+        "manifest": "runs/iteration1417-c092-two-slot-checkpoints/attempt18/viewer-scale1/manifest.json",
+        "manifest_sha256": "3258b6afcbc79ee50c957990ccae21b92425c041ad6d9f3edc0f02fd3a1d7385",
+        "target_identity": {
+          "hwnd": 11208722,
+          "pid": 6712,
+          "tid": 18032,
+          "title": "zlato2re port viewer — rl_5 [NATIVE-SUPPORTED TERRAIN/OCCUPANCY MOVEMENT]"
+        },
+        "target_gated_pointer_actions": 46,
+        "input_gate_observations": 298,
+        "input_abort": null,
+        "screenshots": 67,
+        "movement_ticks": 167,
+        "clean_quit": true,
+        "root_destroyed": true,
+        "mainloop_returned": true,
+        "slot_sha256": {
+          "1": "bb8afe2c737eabd92159d879599950d5ffac94116b5abe8a06c2ad6356cc8f97",
+          "2": "69c36cfac6fa1d877fcb488b1dbc07b6ea9ef6e97c6f8dc77d03040537049b59"
+        },
+        "joined_boundaries": [
+          "branch-a-slot1",
+          "branch-b-slot2",
+          "branch-a-slot1-after-restart",
+          "branch-b-slot2-after-restart",
+          "same-load-slot2-retry-after-restoration"
+        ],
+        "source_inputs_unchanged": true,
+        "project_module_hashes_preserved": true,
+        "project_module_names_added": 17
+      },
+      "viewer-scale2": {
+        "scale": 2,
+        "actual_display_size": [
+          512,
+          384
+        ],
+        "manifest": "runs/iteration1417-c092-two-slot-checkpoints/attempt18/viewer-scale2/manifest.json",
+        "manifest_sha256": "2bc91b74c7c0fa919aa1fb837ac371139fb7cf2a085c4bb04892b50a0d9dbf17",
+        "target_identity": {
+          "hwnd": 16844448,
+          "pid": 6712,
+          "tid": 18032,
+          "title": "zlato2re port viewer — rl_5 [NATIVE-SUPPORTED TERRAIN/OCCUPANCY MOVEMENT]"
+        },
+        "target_gated_pointer_actions": 46,
+        "input_gate_observations": 298,
+        "input_abort": null,
+        "screenshots": 67,
+        "movement_ticks": 208,
+        "clean_quit": true,
+        "root_destroyed": true,
+        "mainloop_returned": true,
+        "slot_sha256": {
+          "1": "5d6157e98997aef60a28303511cc941d634aaf41ab33d5c45262e35d42aa0e3a",
+          "2": "cba348003d5eac153db1a31ae933419c33db95503c7f42ecaa7791c902ddf7fc"
+        },
+        "joined_boundaries": [
+          "branch-a-slot1",
+          "branch-b-slot2",
+          "branch-a-slot1-after-restart",
+          "branch-b-slot2-after-restart",
+          "same-load-slot2-retry-after-restoration"
+        ],
+        "source_inputs_unchanged": true,
+        "project_module_hashes_preserved": true,
+        "project_module_names_added": 0
+      }
+    },
+    "guarded_input_copy": {
+      "path": "runs/iteration1417-c092-two-slot-checkpoints/guarded-authoritative-zlato2-attempt18",
+      "file_count": 26,
+      "byte_identical_before": true,
+      "unchanged_after_both_scales": true,
+      "authoritative_inputs_unchanged": true
+    },
+    "retained_attempt_history": {
+      "attempts_1_through_15": "Retained unchanged across the earlier iterations and reviews; attempt13's historical PASS remains explicitly superseded for full-cycle acceptance by the r1 review.",
+      "attempt16": "Harness-only B walk target error: the fixed point no longer represented a fresh destination after prechecks; actor-relative route mapping replaced it. No product defect claim.",
+      "attempt17": "Harness-only scale2 bounds assertion compared a source-display point with unscaled fitted dimensions and failed before pointer input at source point [516,335]; the test gate was corrected to apply the fitted scale.",
+      "attempt18": "Both fitted scales completed the original five-group route and returned PASS; no earlier attempt artifacts were overwritten."
+    },
+    "product_evidence": "evidence/product-iteration-1417.json",
+    "product_evidence_sha256": "bcc74334cbf463682a05cdc419be0466eccbe160e540c00229511448bd90c96c",
+    "scope": "Calculated PORT_ONLY only; no native game/DXWnd, native input/memory write or parity claim."
   }
 }

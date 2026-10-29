@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "iteration": 1417,
+  "cycle_id": "RE-C092",
+  "cycle_revision": 3,
+  "global_milestone": "G5",
+  "substantive_start_counted": true,
+  "iteration_started_utc": "2026-10-29T22:34:40.596179+00:00",
+  "iteration_scope": {
+    "method": "Run the revised B-before-removal, two-slot calculated PORT_ONLY RL_5 route in the existing ordinary Tk viewer at both fitted display scales.",
+    "user_authorized_tk_foreground_and_input": true,
+    "actual_tk_win32_pointer_input": true,
+    "input_gate": "Each accepted pointer action was gated on exact viewer HWND/PID/TID/title, foreground identity, live widget ownership and visible geometry. Each scale recorded 46 actions and 298 gate observations; input_abort was null. The operator explicitly authorized foregrounding and input, and no user intervention was reported.",
+    "calculated_port_only_state_transitions": true,
+    "native_game_or_dxwnd_launched": false,
+    "native_game_input": false,
+    "native_memory_write": false,
+    "product_source_changed": false,
+    "tests_changed": false,
+    "docs_changed": true,
+    "executed_scales": [1, 2],
+    "planned_scales": [1, 2],
+    "retained_harnesses": [
+      "runs/iteration1417-c092-two-slot-checkpoints/viewer_verify_attempt16.py",
+      "runs/iteration1417-c092-two-slot-checkpoints/viewer_verify_attempt17.py",
+      "runs/iteration1417-c092-two-slot-checkpoints/viewer_verify_attempt18.py",
+      "runs/iteration1417-c092-two-slot-checkpoints/build_harness_attempt18.py"
+    ],
+    "base_harness": "runs/iteration1417-c092-two-slot-checkpoints/viewer_verify_attempt17.py"
+  },
+  "outcome": "completed",
+  "acceptance": {
+    "status": "ATTEMPT_PASS_EARLY_REVIEW_PENDING",
+    "cycle_acceptance_met": false,
+    "final_attempt": 18,
+    "attempt_status": "PASS",
+    "attempt_acceptance": "runs/iteration1417-c092-two-slot-checkpoints/attempt18/acceptance.json",
+    "attempt_acceptance_sha256": "6b33c74b3995820cc6a317c6686d6c8e5e910d1708caf70b2a88103f3f130318",
+    "command": "python runs/iteration1417-c092-two-slot-checkpoints/viewer_verify_attempt18.py",
+    "harness_sha256": "22469938ed5faa84b1d163ed7a9c2a49d28684cec4e89a1ce42e12f39a1c8bed",
+    "builder_sha256": "516939cbdbe84165f1e3a62e55adba7ca9f3df079bf4d5d8e07d5b4c2bdebdd2",
+    "branch_contract": {
+      "slot1_semantics": "configured/default --checkpoint-path",
+      "slot2_semantics": "guarded deterministic -slot2 sibling",
+      "selection_restart_write_nothing": true,
+      "same_window_loads_after_restart": true,
+      "branch_b_code1_one_member_saved_before_a_removal": true,
+      "pre_removal_initial_page_source_keys_selectability_recorded_before_assertion": true,
+      "absent_party_a_authored_reunion_after_branch_b_save": true,
+      "post_reunion_settled_walk_preserves_both_files_and_selection": true,
+      "fresh_authored_play_and_settled_walk_after_both_slot_restart_before_load": true,
+      "corrupt_selected_load_refusal_and_same_path_retry": true,
+      "writer_replace_fault_after_temp_creation_and_same_save_retry": true
+    },
+    "routes": {
+      "viewer-scale1": {
+        "scale": 1,
+        "actual_display_size": [1024, 768],
+        "manifest": "runs/iteration1417-c092-two-slot-checkpoints/attempt18/viewer-scale1/manifest.json",
+        "manifest_sha256": "3258b6afcbc79ee50c957990ccae21b92425c041ad6d9f3edc0f02fd3a1d7385",
+        "target_identity": {
+          "hwnd": 11208722,
+          "pid": 6712,
+          "tid": 18032,
+          "title": "zlato2re port viewer — rl_5 [NATIVE-SUPPORTED TERRAIN/OCCUPANCY MOVEMENT]"
+        },
+        "target_gated_pointer_actions": 46,
+        "input_gate_observations": 298,
+        "input_abort": null,
+        "errors": [],
+        "callback_errors": [],
+        "screenshots": 67,
+        "movement_ticks": 167,
+        "clean_quit": true,
+        "root_destroyed": true,
+        "mainloop_returned": true,
+        "selected_slot_at_exit": 2,
+        "slot_sha256": {
+          "1": "bb8afe2c737eabd92159d879599950d5ffac94116b5abe8a06c2ad6356cc8f97",
+          "2": "69c36cfac6fa1d877fcb488b1dbc07b6ea9ef6e97c6f8dc77d03040537049b59"
+        },
+        "joined_boundaries": [
+          "branch-a-slot1",
+          "branch-b-slot2",
+          "branch-a-slot1-after-restart",
+          "branch-b-slot2-after-restart",
+          "same-load-slot2-retry-after-restoration"
+        ],
+        "source_inputs_unchanged": true,
+        "project_module_hashes_preserved": true,
+        "project_module_names_added": 17
+      },
+      "viewer-scale2": {
+        "scale": 2,
+        "actual_display_size": [512, 384],
+        "manifest": "runs/iteration1417-c092-two-slot-checkpoints/attempt18/viewer-scale2/manifest.json",
+        "manifest_sha256": "2bc91b74c7c0fa919aa1fb837ac371139fb7cf2a085c4bb04892b50a0d9dbf17",
+        "target_identity": {
+          "hwnd": 16844448,
+          "pid": 6712,
+          "tid": 18032,
+          "title": "zlato2re port viewer — rl_5 [NATIVE-SUPPORTED TERRAIN/OCCUPANCY MOVEMENT]"
+        },
+        "target_gated_pointer_actions": 46,
+        "input_gate_observations": 298,
+        "input_abort": null,
+        "errors": [],
+        "callback_errors": [],
+        "screenshots": 67,
+        "movement_ticks": 208,
+        "clean_quit": true,
+        "root_destroyed": true,
+        "mainloop_returned": true,
+        "selected_slot_at_exit": 2,
+        "slot_sha256": {
+          "1": "5d6157e98997aef60a28303511cc941d634aaf41ab33d5c45262e35d42aa0e3a",
+          "2": "cba348003d5eac153db1a31ae933419c33db95503c7f42ecaa7791c902ddf7fc"
+        },
+        "joined_boundaries": [
+          "branch-a-slot1",
+          "branch-b-slot2",
+          "branch-a-slot1-after-restart",
+          "branch-b-slot2-after-restart",
+          "same-load-slot2-retry-after-restoration"
+        ],
+        "source_inputs_unchanged": true,
+        "project_module_hashes_preserved": true,
+        "project_module_names_added": 0
+      }
+    },
+    "guarded_input_copy": {
+      "path": "runs/iteration1417-c092-two-slot-checkpoints/guarded-authoritative-zlato2-attempt18",
+      "file_count": 26,
+      "byte_identical_before": true,
+      "unchanged_after_both_scales": true,
+      "authoritative_inputs_unchanged": true
+    },
+    "original_group_coverage": {
+      "group1": "PASS in attempt18 at both scales: configured/default slot1, guarded deterministic slot2, visible selection/read-only semantics, direct stale/wrong-scene/done/dead-root/active/unsettled refusal checks, and visible Quit.",
+      "group2": "PASS in attempt18 at both scales: B code1/one-member saved to slot2 before A removal; A code0/flag1 and absent party saved to slot1; distinct supported documents independently joined and continued; the unselected slot remained preserved.",
+      "group3": "PASS in attempt18 at both scales: Restart with both good slots left bytes and slot selection unchanged; fresh authored play and settled walk preceded any Load; both branches loaded and joined in the same window.",
+      "group4": "PASS in attempt18 at both scales: selected slot writer replace fault after temp creation preserved state/good files and the same Save retry succeeded; corrupt selected Load refused without mutation, exact bytes were restored to the same path, and the same Load retry joined successfully.",
+      "group5": "PASS in attempt18 at both scales: joined actual-consumer route, paths/raw branch identities/joins/retries/continuations, 67 full-root screenshots per scale, gated input and clean teardown; README now links the acceptance artifacts."
+    }
+  },
+  "verification": {
+    "actual_consumer_smoke": "Attempt18 ran the intended ordinary Tk viewer at fitted 1024x768 and 512x384, returning PASS with both roots destroyed and mainloops returned. Settled full-root screenshots were inspected for both scales; selector/status and controls were visible.",
+    "harness_syntax": "The generated attempt18 harness executed successfully and produced the PASS summary; no product-code test was needed.",
+    "focused_tests": "Not run; no product source or permanent tests changed.",
+    "full_suite": "Not run; the bounded intended-consumer route was exercised directly and product code was unchanged.",
+    "visual_evidence": [
+      "runs/iteration1417-c092-two-slot-checkpoints/attempt18/viewer-scale1/screenshots/initial-closed-two-slot-boundary.png",
+      "runs/iteration1417-c092-two-slot-checkpoints/attempt18/viewer-scale1/screenshots/settled-before-visible-quit.png",
+      "runs/iteration1417-c092-two-slot-checkpoints/attempt18/viewer-scale2/screenshots/initial-closed-two-slot-boundary.png",
+      "runs/iteration1417-c092-two-slot-checkpoints/attempt18/viewer-scale2/screenshots/settled-before-visible-quit.png",
+      "runs/iteration1417-c092-two-slot-checkpoints/attempt18/viewer-scale1/screenshots/observed-initial-order-page-before-B-code1.png",
+      "runs/iteration1417-c092-two-slot-checkpoints/attempt18/viewer-scale1/screenshots/observed-pre-removal-initial-order-page-after-B.png",
+      "runs/iteration1417-c092-two-slot-checkpoints/attempt18/viewer-scale2/screenshots/observed-initial-order-page-before-B-code1.png",
+      "runs/iteration1417-c092-two-slot-checkpoints/attempt18/viewer-scale2/screenshots/observed-pre-removal-initial-order-page-after-B.png"
+    ],
+    "wall_time_seconds": "unavailable",
+    "native_game_or_dxwnd": "Not launched; calculated PORT_ONLY only, no native game input/memory write or parity claim."
+  },
+  "product_evidence": {
+    "ledger_key": "RL5_TWO_SLOT_CHECKPOINTS_C092_ITERATION1417",
+    "attempt_acceptance": "runs/iteration1417-c092-two-slot-checkpoints/attempt18/acceptance.json",
+    "attempt_acceptance_sha256": "6b33c74b3995820cc6a317c6686d6c8e5e910d1708caf70b2a88103f3f130318",
+    "iteration_report": "runs/iteration1417-c092-two-slot-checkpoints/iteration-report.md"
+  },
+  "next": "Request one early verified @slow achieved-outcome review before any new substantive start. Preserve RE-C092 starts1415–1417, all reports, cycle3/10, review baseline1416 and interval1/3; cycle acceptance and closure remain pending review. Apply the review's executable decision; no native game/DXWnd or parity claim; G5/G6 and whole-project completion remain open.",
+  "review_assessment": {
+    "status": "pending",
+    "early_review_trigger": "achieved_original_five_group_outcome",
+    "decision": null,
+    "acceptance_met": false,
+    "cycle_remains_open_pending_review": true,
+    "request_reason": "Attempt18 returned PASS for the unchanged original five C092 acceptance groups at both fitted scales in the actual ordinary Tk consumer route.",
+    "review_path": null,
+    "bridge_agent_id": null,
+    "bridge_receipt": null
+  },
+  "review_boundary": {
+    "cycle": "RE-C092",
+    "revision": 3,
+    "original_baseline": 1414,
+    "review_baseline": 1416,
+    "interval_N": 3,
+    "counted_iterations_after_1417": 3,
+    "cycle_hard_max": 10,
+    "starts_since_review_after_1417": 1,
+    "remaining_in_cycle": 7,
+    "next_iteration_after_review_gate": 1418,
+    "mandatory_review_by_iteration": 1419,
+    "review_requested_early": true
+  },
+  "retained_attempt_history": {
+    "attempts_1_through_15": "Retained unchanged across the earlier iterations and reviews; attempt13's historical PASS remains explicitly superseded for full-cycle acceptance by the r1 review.",
+    "attempt16": "Harness-only B walk target error: the fixed point no longer represented a fresh destination after prechecks; actor-relative route mapping replaced it. No product defect claim.",
+    "attempt17": "Harness-only scale2 bounds assertion compared a source-display point with unscaled fitted dimensions and failed before pointer input at source point [516,335]; the test gate was corrected to apply the fitted scale.",
+    "attempt18": "Both fitted scales completed the original five-group route and returned PASS; no earlier attempt artifacts were overwritten."
+  },
+  "iteration_report": "runs/iteration1417-c092-two-slot-checkpoints/iteration-report.md",
+  "state_integrity": {
+    "recorded_at_iteration": 1417,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "lessons_added_or_removed": 0
+  }
+}
