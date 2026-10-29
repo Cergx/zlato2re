@@ -146,3 +146,5 @@ Verification: both disposable observer runs and the target build completed; scre
 
 Next: Iter1381, one joined same-process capture that chooses exactly one hover point from that process's fresh gated baseline (not a prior-run coordinate), captures target hit, source+0x2660 and current action/admission, then follows only the selected calculator/LIFE path. No retry or attack without a proven target-specific nonlethal bound. Review remains due after start1382 (10/10).
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1381, "iteration_id": "Iteration1381", "cycle_id": "RE-C083", "started_utc": "2026-10-29T01:34:22.259099+00:00"} -->
