@@ -10,8 +10,10 @@ from dialogue_delivery import DialogueDelivery
 from input_play import (
     _commit_fresh_kotar_restart, _dialogue_callback_epoch_matches,
     _kotar_checkpoint_ready, _kotar_restart_delivery,
-    _kotar_restart_start_ready)
+    _kotar_restart_start_ready, _prepare_kotar_checkpoint_replacement,
+    _publish_kotar_checkpoint_replacement)
 from interaction import DialoguePresentation
+from kotar_checkpoint import KotarSessionCheckpoint
 
 
 INITIAL_INPUTS = {
@@ -106,6 +108,91 @@ class KotarRestartTests(unittest.TestCase):
         self.assertEqual(state, before)
         self.assertEqual(presentation.cached_id, 17)
         self.assertEqual(presentation.mirror_id, 17)
+
+    def test_checkpoint_replacement_replaces_supported_state_and_invalidates_views(
+            self):
+        state, presentation = _ready_state()
+        player_position = object()
+        camera = object()
+        world_fields = object()
+        state.update({
+            'player_position': player_position,
+            'camera': camera,
+            'world_fields': world_fields,
+            'journal_hint_hovered': True,
+            'journal_hint_text': 'stale hint',
+        })
+        owner = SimpleNamespace(
+            person_name='Checkpoint Hero',
+            current_owner=SimpleNamespace(count_reference=lambda _reference: 1))
+        clock = SimpleNamespace(active=True, marker='restored-clock')
+        quests = SimpleNamespace(pending=(), roots=('restored-root',))
+        diary = SimpleNamespace(roots=('restored-root',))
+        delivery = DialogueDelivery(25, False)
+        script_state = {
+            'L23_IvlisHome_HelpIvlis': 0.0,
+            'Kotar_povtor': 2.0,
+            'L1_Svetlograd_n1_GetWeapon': 0.0,
+            'L1_Svetlograd_s1_MainQuest': 1.0,
+        }
+        restored = KotarSessionCheckpoint(
+            'l1_3', 'closed_repeat', owner, script_state, quests, diary,
+            clock, delivery, 25, 25)
+        prepared = _prepare_kotar_checkpoint_replacement(
+            'l1_3', state, presentation, restored)
+        self.assertEqual(state['dialogue_admission'], 'closed_initial')
+        self.assertEqual(state['dialogue_callback_epoch'], 12)
+
+        _publish_kotar_checkpoint_replacement(state, presentation, prepared)
+
+        self.assertIs(state['current_person_owner'], owner)
+        self.assertIs(state['game_clock'], clock)
+        self.assertIs(state['current_quests'], quests)
+        self.assertIs(state['current_diary'], diary)
+        self.assertIs(state['dialogue_delivery'], delivery)
+        self.assertEqual(state['script_state'], script_state)
+        self.assertIsNot(state['script_state'], script_state)
+        self.assertEqual(state['dialogue_admission'], 'closed_repeat')
+        self.assertEqual(state['dialogue_callback_epoch'], 13)
+        self.assertFalse(_dialogue_callback_epoch_matches(
+            12, state['dialogue_callback_epoch']))
+        self.assertEqual(state['dialogue_choice_buttons'], [])
+        self.assertEqual(state['kotar_dismiss_button'], [])
+        self.assertIsNone(state['dialogue_index'])
+        self.assertIsNone(state['dialogue_page_kind'])
+        self.assertIsNone(state['dialogue_page'])
+        self.assertIsNone(state['dialogue_error'])
+        self.assertFalse(state['dialogue_reply_selected'])
+        self.assertIsNone(state['kotar_dismiss_epoch'])
+        self.assertIsNone(state['inventory_inspection_selection'])
+        self.assertFalse(state['journal_hint_hovered'])
+        self.assertIsNone(state['journal_hint_text'])
+        self.assertIs(state['player_position'], player_position)
+        self.assertIs(state['camera'], camera)
+        self.assertIs(state['world_fields'], world_fields)
+        self.assertEqual(presentation.cached_id, 25)
+        self.assertEqual(presentation.mirror_id, 25)
+        self.assertTrue(presentation.closed)
+        self.assertIsNone(presentation.unsupported)
+
+    def test_checkpoint_replacement_refuses_active_page_without_mutation(self):
+        state, presentation = _ready_state()
+        state['dialogue_page'] = {'active': True}
+        before = state.copy()
+        delivery = DialogueDelivery(25, False)
+        restored = KotarSessionCheckpoint(
+            'l1_3', 'closed_repeat', object(), {}, object(), object(),
+            object(), delivery, 25, 25)
+
+        with self.assertRaisesRegex(
+                ValueError, 'session is not at a supported closed boundary'):
+            _prepare_kotar_checkpoint_replacement(
+                'l1_3', state, presentation, restored)
+
+        self.assertEqual(state, before)
+        self.assertEqual(presentation.cached_id, 17)
+        self.assertEqual(presentation.mirror_id, 17)
+        self.assertTrue(presentation.closed)
 
     def test_old_dialogue_callback_epoch_is_rejected_after_restart(self):
         state, presentation = _ready_state()

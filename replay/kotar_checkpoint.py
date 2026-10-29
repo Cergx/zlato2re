@@ -38,6 +38,34 @@ class KotarSessionCheckpoint:
     presentation_mirror_id: int
 
 
+def prepare_live_fields(restored):
+    """Derive the complete supported runtime replacement before publication."""
+    if not isinstance(restored, KotarSessionCheckpoint):
+        raise ValueError('checkpoint returned an unsupported session')
+    phase = restored.admission_phase
+    if phase == 'closed_initial':
+        admission = 'initial'
+    elif phase == 'closed_repeat':
+        admission = 'retained_repeat'
+    else:
+        raise ValueError('checkpoint admission phase is unsupported')
+    if (restored.presentation_cached_id != restored.delivery.generation
+            or restored.presentation_mirror_id
+            != restored.delivery.generation):
+        raise ValueError('checkpoint presentation and delivery disagree')
+    return {
+        'owner': restored.current_person_owner,
+        'clock': restored.clock,
+        'quests': restored.quests,
+        'diary': restored.diary,
+        'script_state': dict(restored.script_state),
+        'delivery': restored.delivery,
+        'presentation_cached_id': restored.presentation_cached_id,
+        'presentation_mirror_id': restored.presentation_mirror_id,
+        'phase': phase,
+        'admission': admission,
+    }
+
 def resource_fingerprints(resource_blobs):
     if not isinstance(resource_blobs, dict) or not resource_blobs:
         raise ValueError('checkpoint resource identity must be non-empty')

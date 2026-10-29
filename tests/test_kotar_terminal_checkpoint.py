@@ -305,8 +305,7 @@ def _exercise_restore_application_edge(checkpoint):
         injected.append(True)
         owner = restored.current_person_owner
         current = owner.current_owner
-        prepared = terminal.KotarTerminalSession._prepared_live_fields(
-            restored)
+        prepared = terminal.kotar_checkpoint.prepare_live_fields(restored)
         record.update({
             'decoded_phase': restored.admission_phase,
             'decoded_owner': owner.person_name,
@@ -962,18 +961,17 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
                           session.current_person_owner.person_name)
 
             original_prepared = (
-                terminal.KotarTerminalSession.__dict__['_prepared_live_fields'])
+                terminal.kotar_checkpoint.prepare_live_fields)
             hits = []
 
             def fail_once(restored):
                 hits.append(True)
-                terminal.KotarTerminalSession._prepared_live_fields = (
+                terminal.kotar_checkpoint.prepare_live_fields = (
                     original_prepared)
                 raise ConnectionError(
                     'test-only one-shot candidate preparation disconnect')
 
-            terminal.KotarTerminalSession._prepared_live_fields = (
-                staticmethod(fail_once))
+            terminal.kotar_checkpoint.prepare_live_fields = fail_once
             try:
                 self.assertFalse(session._load_checkpoint('load', output))
                 self.assertEqual(
@@ -982,13 +980,13 @@ class KotarTerminalCheckpointProcessTests(unittest.TestCase):
                 with open(checkpoint, 'rb') as stream:
                     self.assertEqual(stream.read(), good_bytes)
             finally:
-                terminal.KotarTerminalSession._prepared_live_fields = (
+                terminal.kotar_checkpoint.prepare_live_fields = (
                     original_prepared)
-            self.assertIsInstance(
-                terminal.KotarTerminalSession.__dict__['_prepared_live_fields'],
-                staticmethod)
+            self.assertIs(
+                terminal.kotar_checkpoint.prepare_live_fields,
+                original_prepared)
             self.assertEqual(hits, [True])
-            # Immediate same-loop retry after the exact descriptor restore.
+            # Immediate same-loop retry after the exact function restore.
             self.assertTrue(session._load_checkpoint('load', output))
             self.assertEqual(session.phase, 'closed_initial')
             self.assertEqual(session.current_person_owner.person_name, 'Hero')

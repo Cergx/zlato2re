@@ -3064,6 +3064,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 text=('Save calculated Kotar checkpoint (PORT_ONLY)'
                       if enabled else
                       'Checkpoint waits for a drained closed Kotar session'))
+
+        if checkpoint_load_button is not None:
+            enabled = kotar_checkpoint_ready()
+            checkpoint_load_button.configure(
+                text=('Load calculated Kotar checkpoint (PORT_ONLY)'
+                      if enabled else
+                      'Load waits for a drained closed Kotar session'),
+                state='normal' if enabled else 'disabled')
         if restart_button is not None:
             enabled = kotar_checkpoint_ready()
             restart_button.configure(
@@ -3188,7 +3196,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         session = KotarSessionCheckpoint(
             scene.name.casefold(), state['dialogue_admission'],
             state['current_person_owner'], dict(state['script_state']),
-            state['current_quests'], state['current_diary'], updated_clock,
             state['dialogue_delivery'], presentation.cached_id,
             presentation.mirror_id)
         try:
@@ -3207,6 +3214,54 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             text='Saved %d-byte calculated session to %s (PORT_ONLY; not a native save).'
                  % (length, path))
         refresh_checkpoint_button()
+
+
+    def load_kotar_checkpoint():
+        if not kotar_checkpoint_ready():
+            checkpoint_status_label.configure(
+                text='Load refused: session is not at a supported closed boundary; '
+                     'state unchanged.')
+            return
+        try:
+            path = _project_output_dir(checkpoint_path)
+            candidate = _kotar_checkpoint_candidate(
+                path, int(time.monotonic() * 1000) & 0xffffffff)
+            prepared = _prepare_kotar_checkpoint_replacement(
+                scene.name, state, presentation, candidate)
+        except (OSError, ValueError, KeyError) as error:
+            checkpoint_status_label.configure(
+                text='Load refused; current calculated session is unchanged: %s'
+                     % error)
+            return
+        if not kotar_checkpoint_ready():
+            checkpoint_status_label.configure(
+                text='Load refused: session left the supported closed boundary; '
+                     'state unchanged.')
+            return
+        old_buttons = (tuple(state['dialogue_choice_buttons'])
+                       + tuple(state['kotar_dismiss_button']))
+        _publish_kotar_checkpoint_replacement(state, presentation, prepared)
+        for button in old_buttons:
+            try:
+                button.destroy()
+            except tkinter.TclError:
+                pass
+        if dialogue_choice_frame is not None:
+            dialogue_choice_frame.pack_forget()
+        if kotar_dismiss_frame is not None:
+            kotar_dismiss_frame.pack_forget()
+        if deferred_command_label is not None:
+            deferred_command_label.pack_forget()
+        if state['inventory_visible']:
+            inventory_status_label.configure(text=inventory_caption())
+        update_quest_journal()
+        refresh_kotar_admission_button()
+        refresh_calculated_clock_controls()
+        checkpoint_status_label.configure(
+            text='Loaded calculated Kotar session from %s (PORT_ONLY; '
+                 'player position/camera unchanged; not a native save/world '
+                 'restore).' % path)
+        refresh()
     def restart_kotar_scenario():
         if not kotar_checkpoint_ready():
             checkpoint_status_label.configure(
@@ -4185,6 +4240,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     kotar_button = None
     kotar_notice_label = None
     restart_button = None
+    checkpoint_load_button = None
     checkpoint_status_label = None
     calculated_clock_status_label = None
     calculated_clock_toggle_button = None
@@ -4236,16 +4292,25 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             checkpoint_status_label = tkinter.Label(
                 details_parent,
                 text=('Resumed a calculated closed Kotar session (PORT_ONLY); '
-                      'clock baseline rebased. This is not a native save/world restore.'
+                      'clock rebased. Load replaces only checkpointed Kotar '
+                      'fields. Player/camera/world state is not restored; '
+                      'this is not a native save.'
                       if resumed_session is not None else
-                      'PORT_ONLY checkpoint: save is enabled only after a supported '
-                      'closed dialogue and drained quest queue.'),
+                      'PORT_ONLY: save/load only at supported drained closed '
+                      'boundaries. Load replaces checkpointed Kotar fields, '
+                      'not player/camera/world state.'),
                 wraplength=max(260, frame_width))
             checkpoint_status_label.pack()
             checkpoint_button = tkinter.Button(
                 details_parent, text='Checkpoint waits for a drained closed Kotar session',
                 command=save_kotar_checkpoint, state='disabled')
             checkpoint_button.pack()
+            checkpoint_load_button = tkinter.Button(
+                primary_action_buttons if display_fit_mode else details_parent,
+                text='Load waits for a drained closed Kotar session',
+                command=load_kotar_checkpoint, state='disabled')
+            pack_content(checkpoint_load_button,
+                         side='left' if display_fit_mode else 'top')
             restart_button = tkinter.Button(
                 primary_action_buttons if display_fit_mode else details_parent,
                 text='Restart waits for a drained closed Kotar session',
@@ -4570,6 +4635,26 @@ def _kotar_checkpoint_resource_blobs(levels_pak, scripts_pak, sdb_pak,
         result['items:' + member] = items_pak.read(member)
     return result
 
+def _kotar_checkpoint_candidate(path, now_tick):
+    """Build a strict candidate from freshly opened configured resources."""
+    from kotar_checkpoint import KotarSessionCheckpoint, load_checkpoint
+    from pak_reader import Pak
+
+    path = _project_output_dir(path)
+    data = pak_data_dir()
+    levels = Pak(os.path.join(data, 'levels.pak'))
+    scripts = Pak(os.path.join(data, 'scripts.pak'))
+    sdb = Pak(os.path.join(data, 'sdb.pak'))
+    items = Pak(os.path.join(data, 'items.pak'))
+    candidate = load_checkpoint(
+        path,
+        lambda references: _kotar_checkpoint_resource_blobs(
+            levels, scripts, sdb, items, references),
+        now_tick)
+    if not isinstance(candidate, KotarSessionCheckpoint):
+        raise ValueError('checkpoint returned an unsupported session')
+    return candidate
+
 
 def _kotar_initial_world_inputs(pak_scripts):
     """Load the supported int declarations, not captured slots or absent defaults.
@@ -4689,6 +4774,49 @@ def _kotar_checkpoint_ready(level, state, presentation):
         and quests is not None and not quests.pending
         and diary is not None and quests.roots == diary.roots
         and clock is not None and clock.active is True)
+
+def _prepare_kotar_checkpoint_replacement(level, state, presentation, restored):
+    if not _kotar_checkpoint_ready(level, state, presentation):
+        raise ValueError('session is not at a supported closed boundary')
+    import kotar_checkpoint
+
+    fields = kotar_checkpoint.prepare_live_fields(restored)
+    return {
+        'state': {
+            'current_person_owner': fields['owner'],
+            'script_state': fields['script_state'],
+            'current_quests': fields['quests'],
+            'current_diary': fields['diary'],
+            'game_clock': fields['clock'],
+            'dialogue_delivery': fields['delivery'],
+            'dialogue_admission': fields['phase'],
+            'dialogue_index': None,
+            'dialogue_page_kind': None,
+            'dialogue_page': None,
+            'dialogue_error': None,
+            'dialogue_choice_buttons': [],
+            'dialogue_callback_epoch': state['dialogue_callback_epoch'] + 1,
+            'dialogue_reply_selected': False,
+            'kotar_dismiss_button': [],
+            'kotar_dismiss_epoch': None,
+            'inventory_inspection_selection': None,
+            'journal_hint_hovered': False,
+            'journal_hint_text': None,
+        },
+        'presentation_cached_id': fields['presentation_cached_id'],
+        'presentation_mirror_id': fields['presentation_mirror_id'],
+    }
+
+
+def _publish_kotar_checkpoint_replacement(state, presentation, prepared):
+    replacement = prepared['state']
+    cached_id = prepared['presentation_cached_id']
+    mirror_id = prepared['presentation_mirror_id']
+    state.update(replacement)
+    presentation.cached_id = cached_id
+    presentation.mirror_id = mirror_id
+    presentation.content = None
+    presentation.unsupported = None
 
 
 def _kotar_restart_delivery(delivery, presentation, *, active):

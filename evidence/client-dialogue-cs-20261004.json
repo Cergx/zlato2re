@@ -27227,5 +27227,31 @@
     "manifest_sha256": "9fa001a560cb0fa3c24c5f97594928780d08514e6e2ca47215b96620c914d980",
     "product_evidence": "evidence/product-iteration-1410.json",
     "review": "early achieved-outcome strategist review required after iteration finish; no formal cycle verdict yet"
+  },
+  "KOTAR_SAME_WINDOW_LOAD_C089_ITERATION1411": {
+    "iteration": 1411,
+    "cycle_id": "RE-C089",
+    "cycle_revision": 1,
+    "claim": "Added candidate-before-publication same-window PORT_ONLY Kotar checkpoint loading to the existing Tk viewer and shared the validated represented-field mapper with terminal restore; actual Tk consumer acceptance remains unverified.",
+    "implementation": "Fresh configured archives and the strict existing checkpoint decoder form the candidate before publication. Supported owner/script/quest/diary/delivery/admission/clock fields are replaced; stale dialogue callbacks and derived controls are invalidated; generic player/camera/world state is not serialized or replaced.",
+    "focused_tests": [
+      "python -B -m unittest discover -s tests -p 'test_kotar_restart.py': 6 tests, OK; supported field replacement, stale view/callback invalidation, generic player/camera/world preservation, and active-page refusal.",
+      "python -B -m unittest discover -s tests -p 'test_kotar_terminal_checkpoint.py': 49 tests, OK; includes terminal candidate-preparation fault, unchanged terminal phase/owner and checkpoint bytes, exact callable restoration, and same-process retry. This does not prove the Tk consumer route.",
+      "AST parse of five changed Python files passed."
+    ],
+    "foreground_gate": {
+      "observed_at_utc": "2026-10-29T11:30:08.947045+00:00",
+      "read_only": true,
+      "hwnd": 263786,
+      "pid": 4896,
+      "tid": 13220,
+      "title": "Orca",
+      "image": "C:\\Users\\serfe\\AppData\\Local\\Programs\\orca\\Orca.exe",
+      "disposition": "Attended foreground safety gate: no Tk launch/focus, pointer/keyboard input, or actual consumer screenshot."
+    },
+    "result": "PARTIAL. Source and focused-test changes are in place; required both-scale same-window load/repeat flow, Tk fault/corrupt-file retries, visible refresh, movement/pan, and clean Quit remain unverified. Calculated PORT_ONLY only; no GoldenLand/DXWnd/native parity claim.",
+    "product_evidence": "evidence/product-iteration-1411.json",
+    "iteration_report": "runs/iteration1411-c089-same-window-load/iteration-report.md",
+    "next": "Resume RE-C089 actual same-window both-scale Tk consumer acceptance only when the desktop is unattended or explicit foreground/input clearance is given; whole project remains incomplete."
   }
 }

@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "cycle_id": "RE-C089",
+  "cycle_revision": 1,
+  "global_milestone": "G5",
+  "iteration": 1411,
+  "outcome": "partial",
+  "substantive_start_counted": true,
+  "iteration_started_utc": "2026-10-29T11:01:39.015271+00:00",
+  "iteration_scope": {
+    "method": "Implement a candidate-before-publication same-window PORT_ONLY Kotar checkpoint load path in the existing L1_3 Tk viewer, sharing validated represented-field preparation with startup/terminal restore.",
+    "new_native_runtime_or_input": false,
+    "actual_tk_pointer_and_keyboard_input": false,
+    "calculated_port_only_state_transitions": true,
+    "native_game_or_dxwnd_launched": false,
+    "native_memory_write": false,
+    "product_source_changed": true,
+    "product_tests_or_docs_changed": true,
+    "tests_changed_or_added": true,
+    "changed_files": [
+      "replay/input_play.py",
+      "replay/kotar_checkpoint.py",
+      "replay/kotar_terminal.py",
+      "tests/test_kotar_restart.py",
+      "tests/test_kotar_terminal_checkpoint.py",
+      "replay/README.md"
+    ]
+  },
+  "implementation": {
+    "status": "Implemented; intended Tk consumer behavior not yet runtime-verified.",
+    "candidate": "The load action resolves the configured project-local path, opens fresh configured levels/scripts/sdb/items archives, and uses the strict existing checkpoint decoder before preparing any live replacement.",
+    "publication": "The shared field mapper supplies owner, script state, quests, diary, delivery, admission, and clock. The Tk replacement clears stale dialogue/page controls, increments the dialogue callback epoch, invalidates inventory inspection and journal hint state, and leaves codec-unrepresented player/camera/world state untouched.",
+    "guard": "The control is disabled outside a drained closed Kotar boundary and the direct handler rechecks that boundary before preparation/publication.",
+    "terminal_migration": "Terminal startup/load now reuse kotar_checkpoint.prepare_live_fields; duplicated mapping helpers were removed.",
+    "acceptance_not_claimed": [
+      "Actual same-window both-scale save closed_initial, consume repeat, load initial, consume restored repeat, keep-playing route.",
+      "Actual same-window closed_repeat save/load proving repeat remains consumed.",
+      "Tk candidate/app fault with exact callable restoration and identical-action retry.",
+      "Tk corrupt/truncated file refusal, exact same-path byte restoration, and retry.",
+      "Visible open Journal/inventory refresh, movement/pan, and clean visible Quit."
+    ]
+  },
+  "verification": {
+    "focused_restart_tests": {
+      "command": "python -B -m unittest discover -s tests -p 'test_kotar_restart.py'",
+      "result": "6 tests, OK; includes supported-field replacement, stale callback/view invalidation, player/camera/world preservation, and active-page refusal without mutation."
+    },
+    "terminal_checkpoint_tests": {
+      "command": "python -B -m unittest discover -s tests -p 'test_kotar_terminal_checkpoint.py'",
+      "result": "49 tests, OK; includes shared candidate preparation failure, exact callable restoration, unchanged terminal/file state, and immediate same-process retry. This is terminal consumer evidence, not Tk consumer acceptance."
+    },
+    "syntax": {
+      "command": "python -B -c AST parse of replay/input_play.py, replay/kotar_checkpoint.py, replay/kotar_terminal.py, tests/test_kotar_restart.py, tests/test_kotar_terminal_checkpoint.py",
+      "result": "Parsed 5 Python files."
+    },
+    "full_suite": "Not run.",
+    "tk_runtime": "Not launched; no screenshot or input acceptance evidence."
+  },
+  "foreground_safety_gate": {
+    "observed_at_utc": "2026-10-29T11:30:08.947045+00:00",
+    "method": "Read-only Win32 foreground-window and process-identity query.",
+    "hwnd": 263786,
+    "pid": 4896,
+    "tid": 13220,
+    "title": "Orca",
+    "image": "C:\\Users\\serfe\\AppData\\Local\\Programs\\orca\\Orca.exe",
+    "classification": "Attended foreground session; foreground-gated skill forbids window launch/focus and pointer/keyboard input.",
+    "input_or_window_launched": false
+  },
+  "native_scope": {
+    "goldenland_or_dxwnd_launched": false,
+    "native_input": false,
+    "native_memory_write": false,
+    "native_parity_claimed": false,
+    "classification": "Calculated PORT_ONLY implementation and unit-test evidence only."
+  },
+  "review_boundary": {
+    "cycle": "RE-C089",
+    "revision": 1,
+    "baseline_iteration": 1410,
+    "review_baseline": 1410,
+    "interval_N": 3,
+    "cycle_starts_after_this_iteration": 1,
+    "starts_since_review": 1,
+    "remaining_in_cycle": 9,
+    "review_due_now": false,
+    "early_review_triggered": false,
+    "scheduled_review": "No earlier than the N3 checkpoint, by Iteration1413, unless a plan-defined early review condition occurs."
+  },
+  "state_integrity": {
+    "recorded_at_iteration": 1411,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "lessons_added_or_removed": 0
+  },
+  "product_evidence": "evidence/product-iteration-1411.json",
+  "iteration_report": "runs/iteration1411-c089-same-window-load/iteration-report.md",
+  "next": "Keep RE-C089 open. Resume the required actual same-window both-scale Tk consumer acceptance when the desktop is unattended or explicit foreground/input clearance is given; do not infer acceptance from the focused tests. Whole-project goal remains incomplete."
+}

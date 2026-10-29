@@ -24,13 +24,13 @@ from input_play import (
     _anchor_calculated_kotar_page, _calculated_kotar_early_farewell_choice,
     _calculated_kotar_farewell_choice, _calculated_kotar_page,
     _calculated_retained_kotar_repeat, _initial_kotar_page,
-    _kotar_checkpoint_resource_blobs, _kotar_initial_dismissal_ready,
-    _kotar_initial_reentry_ready, _kotar_initial_world_inputs,
-    _kotar_native_anchor_records, _kotar_script_nodes, _observed_kotar_pages,
-    _project_output_dir)
+    _kotar_checkpoint_candidate, _kotar_checkpoint_resource_blobs,
+    _kotar_initial_dismissal_ready, _kotar_initial_reentry_ready,
+    _kotar_initial_world_inputs, _kotar_native_anchor_records,
+    _kotar_script_nodes, _observed_kotar_pages, _project_output_dir)
 from interaction import DialoguePresentation
-from kotar_checkpoint import (
-    KotarSessionCheckpoint, load_checkpoint, save_checkpoint)
+import kotar_checkpoint
+from kotar_checkpoint import KotarSessionCheckpoint, save_checkpoint
 from inventory import bind_fresh_hero_current_owner, initialize_fresh_hero_inventory
 from kotar_session import (
     drain_calculated_quest_registrations, prepare_calculated_kotar_close)
@@ -76,7 +76,7 @@ class KotarTerminalSession:
             self._start_fresh()
             return
 
-        self._apply_checkpoint(self._checkpoint_candidate(resume_path))
+        self._apply_checkpoint(_kotar_checkpoint_candidate(resume_path, _tick_ms()))
 
     def _start_fresh(self):
         self.current_person_owner = bind_fresh_hero_current_owner(
@@ -173,28 +173,9 @@ class KotarTerminalSession:
               file=stream)
         self._print_page(stream)
         return True
-    def _checkpoint_candidate(self, path):
-        # All fallible work (read, strict decode, resource identity) finishes
-        # here; nothing live is touched before the caller publishes.
-        # PAKs are re-read from their configured paths per load so a removed
-        # required source fails real candidate loading instead of hiding
-        # behind startup-retained objects.
-        data = pak_data_dir()
-        levels = Pak(os.path.join(data, 'levels.pak'))
-        scripts = Pak(os.path.join(data, 'scripts.pak'))
-        sdb = Pak(os.path.join(data, 'sdb.pak'))
-        items = Pak(os.path.join(data, 'items.pak'))
-        restored = load_checkpoint(
-            path,
-            lambda references: _kotar_checkpoint_resource_blobs(
-                levels, scripts, sdb, items, references),
-            _tick_ms())
-        if not isinstance(restored, KotarSessionCheckpoint):
-            raise ValueError('checkpoint returned an unsupported session')
-        return restored
 
     def _apply_checkpoint(self, restored):
-        published = self._prepared_live_fields(restored)
+        published = kotar_checkpoint.prepare_live_fields(restored)
         self.current_person_owner = published['owner']
         self.clock = published['clock']
         self.quests = published['quests']
@@ -209,36 +190,6 @@ class KotarTerminalSession:
         self.dialogue_index = None
         self.resumed = True
 
-    @staticmethod
-    def _prepared_live_fields(restored):
-        # Fully prepared publication: every live field is derived from the
-        # decoded checkpoint BEFORE any live object is touched, so a failure
-        # here leaves the old session intact without relying on rollback.
-        if not isinstance(restored, KotarSessionCheckpoint):
-            raise ValueError('checkpoint returned an unsupported session')
-        phase = restored.admission_phase
-        if phase == 'closed_initial':
-            admission = 'initial'
-        elif phase == 'closed_repeat':
-            admission = 'retained_repeat'
-        else:
-            raise ValueError('checkpoint admission phase is unsupported')
-        if (restored.presentation_cached_id != restored.delivery.generation
-                or restored.presentation_mirror_id
-                != restored.delivery.generation):
-            raise ValueError('checkpoint presentation and delivery disagree')
-        return {
-            'owner': restored.current_person_owner,
-            'clock': restored.clock,
-            'quests': restored.quests,
-            'diary': restored.diary,
-            'script_state': dict(restored.script_state),
-            'delivery': restored.delivery,
-            'presentation_cached_id': restored.presentation_cached_id,
-            'presentation_mirror_id': restored.presentation_mirror_id,
-            'phase': phase,
-            'admission': admission,
-        }
 
 
     def _prepare_page(self, calculated, delivery, retained_repeat=False,
@@ -404,7 +355,7 @@ class KotarTerminalSession:
             return False
         try:
             path = _project_output_dir(self.checkpoint_path)
-            candidate = self._checkpoint_candidate(path)
+            candidate = _kotar_checkpoint_candidate(path, _tick_ms())
             self._apply_checkpoint(candidate)
         except (OSError, ValueError, KeyError) as error:
             print('Checkpoint load refused: not loaded (%s); state unchanged.'

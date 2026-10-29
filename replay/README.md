@@ -155,6 +155,17 @@ owners/phases, corrupt data, and paths outside project_root or within immutable
 inputs are rejected; the write is atomic. Resume rebases the process-local
 monotonic tick, so viewer downtime is not charged under this PORT_ONLY policy.
 
+At the same supported closed boundary, click **Load calculated Kotar checkpoint
+(PORT_ONLY)** to reload the selected project-local path in the existing window.
+The action reopens the configured resource archives, validates and prepares the
+whole candidate before publication, then replaces only checkpointed owner,
+script, quest/Journal, delivery, admission, and clock state. It invalidates old
+dialogue callbacks and presentation-derived controls and refreshes an open
+Journal/inventory view. A refusal leaves the live session and checkpoint file
+unchanged. Loading never autosaves; a loaded `closed_repeat` remains consumed.
+Scene/root, player position, camera, and other unrepresented world fields are
+not restored or changed.
+
 This is calculated viewer-session continuity, not a native `.sav`, actor or
 whole-world restore, natural dialogue admission, or native item grant. Item
 IDs remain raw; no bow/arrow identity or equipment behavior is inferred. The
