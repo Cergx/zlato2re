@@ -278,3 +278,30 @@ One disposable run completed all four planned steps (`runs/20261029T030131.16768
 
 Iter1392 (final r3 start, review due): one slot0/7/9 load via direct row click with highlight evidence, or request mandatory review if navigation remains unproven. No input/implementation without a proven ordinary path and reversible bound.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1392, "iteration_id": "Iteration1392", "cycle_id": "RE-C084", "started_utc": "2026-10-29T03:04:14.334511+00:00"} -->
+
+<!-- re-report {"iteration": 1392, "iteration_id": "Iteration1392", "cycle_id": "RE-C084", "outcome": "partial", "body_sha256": "9696d8a6914b1c2be8b7f06a5bef8d18338fe8ff80c36f9ed81fe4836368a09d"} -->
+# Iteration1392 — C084 slot0-bound L1_3 stage
+
+Outcome: PARTIAL. Start10/10, r3 interval3/3. Review due now at N3/hard max. C084 acceptance unchanged and unmet. No product source, tests, or documentation changed.
+
+## Acceptance crosswalk
+
+1. **Native same-instance door contract — UNMET.** No current instance, state, action, result, or reverse.
+2. **Existing viewer reversible transition — UNMET.** No implementation.
+3. **Same-session Kotar continuation — UNMET.** Door prerequisite absent.
+4. **Refusal/fault coverage — UNMET.** No supported door boundary.
+
+## Slot0-bound load
+
+One disposable run completed all four planned steps (`runs/20261029T030417.800090Z-input-53dce1fa`, COMPLETED, verified cleanup, no external writes).
+
+- CLICK@210:142 moved the highlight to slot0 (Quick save 14:23 09.09.2026, green border) with preview caption "Храм Великих Героев" (Temple of Great Heroes). Combined with the save-level area decode (slot0 = L1_3), this is the first genuinely L1_3-bound live frame in C084.
+- The settled frame shows an indoor stone interior with party figures, bookshelves, furniture, and arched wall features. Candidate visual features (arched recesses, wood panels) are NOT proven doors: no hover feedback, label, instance read, admission, or polarity.
+- No hover, input beyond the load flow, state read, or action was performed.
+
+## Next
+
+Mandatory re-strategist @slow review now (N3 complete, 10/10 hard max): assess evidence completeness, verification proportionality, repeated partial/no-product starts, and gameplay value; close honestly and select the next useful task. No C084 start11.
+<!-- /re-report -->
