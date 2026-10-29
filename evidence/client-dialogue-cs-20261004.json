@@ -26553,5 +26553,89 @@
       "state_lesson_count": 135
     },
     "next": "Iter1404: docs update plus retained-repeat continuation proof in the same process."
+  },
+  "C086_ITER1404_REPEAT_DOCS": {
+    "schema_version": 1,
+    "cycle_id": "RE-C086",
+    "cycle_revision": 1,
+    "global_milestone": "G1",
+    "iteration": 1404,
+    "outcome": "partial",
+    "substantive_start_counted": true,
+    "c086_acceptance": {
+      "unchanged": true,
+      "requirements": [
+        "terminal dismiss/reenter with initial-only PORT_ONLY semantics",
+        "two dismiss/reentry cycles plus farewell/grant/journal without reset",
+        "invalid-context refusals and real connection-only fault coverage"
+      ],
+      "satisfied_this_iteration": []
+    },
+    "joined_acceptance_crosswalk": [
+      {
+        "requirement": "terminal dismiss/reenter with initial-only PORT_ONLY semantics",
+        "status": "MET-HEADLESS",
+        "existing_evidence": [
+          "Prior 15/15 stands; replay/README.md documents dismissal/reentry."
+        ],
+        "classification": "MET headlessly with docs."
+      },
+      {
+        "requirement": "two dismiss/reentry cycles plus farewell/grant/journal without reset",
+        "status": "MET-HEADLESS",
+        "existing_evidence": [
+          "Live CLI: dismiss, reenter, farewell (closed_initial, 2 drained), repeat 321A (closed_repeat, 0 drained), single item1019x1, single Journal482, no duplicates."
+        ],
+        "classification": "MET headlessly; full suite re-run remains."
+      },
+      {
+        "requirement": "invalid-context refusals and real connection-only fault coverage",
+        "status": "MET-HEADLESS",
+        "existing_evidence": [
+          "Prior real fault-edge coverage stands."
+        ],
+        "classification": "MET headlessly."
+      }
+    ],
+    "product_and_tool_classification": {
+      "reproduced_product_regressions": [],
+      "planned_product_capability_gap": "Full suite re-run on the final tree remains.",
+      "historical_observer_or_query_limits": [
+        "Foreground-free terminal: no GUI claims."
+      ],
+      "new_checker_or_query_failures": [],
+      "new_requirements_or_test_floor": false
+    },
+    "iteration_scope": {
+      "method": "Retained-repeat continuation proof plus user-facing docs; no new consumer surface.",
+      "new_native_runtime_or_input": false,
+      "gameplay_action_or_memory_write": false,
+      "product_tests_or_docs_changed": true,
+      "reason_no_action": "Continuation proof and docs; suite deferred."
+    },
+    "verification": {
+      "continuation": "Dismiss/reenter/farewell/repeat/close with single grant/registration, no duplicates.",
+      "runtime_cleanup": "Project-local checkpoints only."
+    },
+    "review_boundary": {
+      "cycle": "RE-C086",
+      "revision": 1,
+      "baseline_iteration": 1402,
+      "review_baseline": 1402,
+      "interval_N": 3,
+      "cycle_starts_after_this_iteration": 2,
+      "starts_since_review": 2,
+      "remaining_in_cycle": 8,
+      "review_due_now": false,
+      "early_review_triggered": false,
+      "scheduled_review_after": 1405
+    },
+    "iteration_report": "runs/iteration1404-c086-repeat/iteration-report.md",
+    "state_integrity": {
+      "recorded_at_iteration": 1404,
+      "state_max_lesson": 136,
+      "state_lesson_count": 135
+    },
+    "next": "Iter1405 (final interval start, review due): full suite + final joined acceptance re-run, or request mandatory review."
   }
 }

@@ -2050,3 +2050,21 @@ shared-edge fault retry). Order route verified separately:
 `runs/iteration1401-c085-order-route/viewer-scale1/acceptance.json` (6/6:
 entry, order topic/page, policy command, branch application with readback,
 close). Full suite 655 green. No native minimap/fog-of-war semantics.
+
+## Kotar terminal initial dismissal and source reentry (RE-C086, PORT_ONLY)
+
+The foreground-free terminal exposes `dismiss` and `reenter` for the
+UNANSWERED, effect-free initial page only. `dismiss` retires the active
+viewer page through the shared `DialogueDelivery.dismiss_port_only`
+contract and synchronizes presentation generations; it selects no reply,
+applies no farewell, and preserves owner/script/quest/diary/clock.
+`reenter` regenerates the initial page from retained owner/script inputs
+through a fresh active generation; it is not a checkpoint load, fresh
+restart, or reusable stale reply. Later pages, selected replies, and
+closed phases refuse both commands without mutation. A real injected
+clear-edge failure preserves the full snapshot; exact restoration plus
+same-command retry succeeds once.
+
+Evidence: `runs/iteration1403-c086-dismiss/viewer-scale1/acceptance.json`
+(15/15); `runs/iteration1404-c086-repeat/` (dismiss→reenter→farewell→
+repeat→close with single item1019/Journal482, no duplicates).
