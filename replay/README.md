@@ -1094,16 +1094,26 @@ scene size. Its source-backed phrase rendered at both ordinary Tk scales.
 Attempt2 recorded route3551→3AAD→3583, one item1019, dated Journal482/child483,
 retained repeat321A, movement, a same-process fault/retry and clean Quit.
 
-The verified C088 r1 review visually inspected both farewell captures: each
-shows prior reply row0x31AD beneath current0x3583, while sampled page/
-selectability record only0x3583. The observer did not join settled pixels to
-the complete live widget/key/epoch inventory. Full visible-control acceptance
-remains unverified; repaint delay is unknown, not proof of a stale live widget
-or product defect. C088 r2 must settle and join those observations before
-claiming acceptance; change product code only if a persistent defect is
-established. See `reviews/review-RE-C088-r1.md` and
-`runs/iteration1409-c088-fitted-kotar/attempt2/manifest.json`. Bounded
-PORT_ONLY; no native font/panel parity or arbitrary-page fit claim.
+The verified C088 r1 review found a prior reply row0x31AD beneath current
+0x3583 in both farewell captures, while the sampled page/selectability record
+contained only0x3583. That mismatch established neither a live stale button nor
+a product defect.
+Iteration1410's ordinary Tk observer now joins the full live widget inventory
+and page/callback epochs to two unmodified full-root screenshots at each settled
+initial/stage2/farewell/repeat page, at fitted scales1/2. Consecutive captures
+150ms apart have identical page/widget signatures and expanded dialogue-region
+pixels. The current choices are exactly initial0x3551, stage2 0x3AAD and0x31AD,
+farewell0x3583 only, and retained repeat0x321A; 0x31AD is absent from both the
+settled farewell screenshot and its complete live button inventory, but remains
+a valid stage2 choice.
+The same original route passed at both scales: one item1019, dated Journal482/
+child483, repeat without duplicate effects, ordinary Right movement, and clean
+Quit. Scale1's same-page publication fault retained the prior presentation,
+restored the exact callable, and retried the same action successfully. The
+discrepancy was not reproduced after settling, so no product-source change was
+made. Evidence: `runs/iteration1410-c088-settled-observer/attempt2/manifest.json`;
+attempt1 is retained as a run-local observer NameError before choice capture.
+Bounded PORT_ONLY; no native font/panel parity or arbitrary-page fit claim.
 
 This is **bounded command/state projection, not complete quest execution**.
 Actual Ivlis/world/script invocation, full wire records and persistence remain

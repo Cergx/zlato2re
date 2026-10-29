@@ -59,3 +59,19 @@ Scale1 injected one `RuntimeError` at `input_play.overlay_dialogue` before Photo
 
 Finite source and harness hashes matched pre/post; all seven configured PAK hashes and the host configuration hash were unchanged. Scale1's loaded module inventory had one late `kotar_session` import; its hash matched the explicitly pinned source, all common module hashes matched, and no modules were removed. Scale2's inventory had no additions/removals. This is a bounded PORT_ONLY viewer result: no game/DXWnd launch or native memory write, no native parity, and no arbitrary-page fit claim. C088 original acceptance is achieved; an early verified re-strategist `@slow` review by1411 remains pending and no review decision is recorded here. This does not complete the whole G6 milestone or project.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1410, "iteration_id": "Iteration1410", "cycle_id": "RE-C088", "started_utc": "2026-10-29T10:06:04.591415+00:00"} -->
+
+<!-- re-report {"iteration": 1410, "iteration_id": "Iteration1410", "cycle_id": "RE-C088", "outcome": "completed", "body_sha256": "248eae23513742907d02c33025b60579639b9648f571a7e2a7d3beda78cc9bd4"} -->
+# Iteration 1410 — RE-C088 r2 (G6)
+
+Outcome: completed; original r2 acceptance evidence met. Cycle verdict awaits the early strategist review.
+
+The run-local ordinary-Tk observer settled in the outer mainloop, sampling twice 150ms apart and joining page/widget epochs plus full live button identity, text, state and geometry to unmodified 1920×1009 root screenshots. Both scales showed exactly `0x3551` initially, `0x3AAD` and valid `0x31AD` at stage2, only `0x3583` at farewell, and `0x321A` on retained repeat. At farewell `0x31AD` was neither visible nor a live choice. The old capture discrepancy did not reproduce after settling.
+
+Attempt1 stopped in the run-local observer with `NameError: root_alive` before choice capture; retained as instrumentation failure. Attempt2 passed all ten manifest assertions at both scales: source-backed `0x3551 → 0x3AAD → 0x3583`, one item1019, Journal482 dated 11.05.1124 with child483, repeat without duplicate effects, Right movement `[2088,1566] → [2100,1566]`, scale1 same-page publication fault/retry, and clean Quit with cursor/foreground restoration.
+
+Seven source hashes, all seven configured PAK hashes, and host configuration hash remained stable. Scale1 had one late `kotar_session` import whose hash matched its explicit source pin; scale2 had no module additions/removals. Audio workers exited successfully with none remaining. No product source change or persistent defect was warranted; no native game/DXWnd run or parity claim.
+
+Manifest: `runs/iteration1410-c088-settled-observer/attempt2/manifest.json` (SHA256 `9fa001a560cb0fa3c24c5f97594928780d08514e6e2ca47215b96620c914d980`). Request the achieved-outcome early review before any new RE start; full G6/project completion remains unclaimed.
+<!-- /re-report -->

@@ -27213,5 +27213,19 @@
       "status": "early_review_requested_after_finish",
       "reason": "C087 r2 unchanged acceptance achieved; review decision required before the next start."
     }
+  },
+  "KOTAR_SETTLED_DIALOGUE_WIDGETS_C088_ITERATION1410": {
+    "iteration": 1410,
+    "cycle_id": "RE-C088",
+    "cycle_revision": 2,
+    "claim": "Both-scale ordinary outer-Tk settled observations join exact live choice widget inventory and callback/page epochs to full screenshots; current choices are 0x3551, then 0x3AAD+0x31AD, then only 0x3583, then retained 0x321A.",
+    "farewell_0x31AD": "absent from screenshot and complete live button inventory; valid at stage2",
+    "original_route_and_fault_retry": "passed at both fitted scales; one item1019, dated Journal482/child483, repeat without duplicate effects, movement, scale1 same-page publication fault/retry, clean Quit",
+    "finite_pins": "seven source hashes, seven configured PAK hashes, host configuration hash unchanged; scale1 lazy kotar_session import matched explicit source pin; no native game/DXWnd launch",
+    "result": "all original C088 r2 acceptance evidence groups passed; no persistent product defect reproduced; no product-source change; PORT_ONLY",
+    "manifest": "runs/iteration1410-c088-settled-observer/attempt2/manifest.json",
+    "manifest_sha256": "9fa001a560cb0fa3c24c5f97594928780d08514e6e2ca47215b96620c914d980",
+    "product_evidence": "evidence/product-iteration-1410.json",
+    "review": "early achieved-outcome strategist review required after iteration finish; no formal cycle verdict yet"
   }
 }

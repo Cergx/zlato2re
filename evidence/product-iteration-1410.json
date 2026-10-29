@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "iteration": 1410,
+  "cycle_id": "RE-C088",
+  "cycle_revision": 2,
+  "global_milestone": "G6",
+  "outcome": "completed",
+  "substantive_start_counted": true,
+  "iteration_started_utc": "2026-10-29T10:06:04.591415+00:00",
+  "iteration_scope": {
+    "method": "Run-local ordinary-Tk outer-mainloop settling observer; join full live choice widget identities/state/geometry and callback/page epochs to unmodified full-root screenshots at both fitted scales, then execute the unchanged C088 r2 route.",
+    "new_native_runtime_or_input": false,
+    "actual_tk_pointer_and_keyboard_input": true,
+    "calculated_port_only_state_transitions": true,
+    "native_game_or_dxwnd_launched": false,
+    "native_memory_write": false,
+    "product_source_changed": false,
+    "product_tests_or_docs_changed": true,
+    "tests_changed_or_added": false,
+    "changed_files": [
+      "replay/README.md",
+      "evidence/product-iteration-1410.json",
+      "evidence/client-dialogue-cs-20261004.json",
+      "AUTONOMOUS_RE_STATE.md",
+      "AUTONOMOUS_RE_REPORTS.md"
+    ]
+  },
+  "settled_visible_control_acceptance": {
+    "all_original_r2_acceptance_evidence_groups_passed": true,
+    "formal_cycle_review_pending": true,
+    "observer_method": "root.after samples from the ordinary outer Tk mainloop: first at 250ms, then 150ms apart; each settled page records two stable page/widget-signature and expanded-choice-region pixel samples, retaining unmodified full-root captures.",
+    "settled_samples_per_page": 2,
+    "inter_sample_delay_ms": 150,
+    "full_root_capture_size": [1920, 1009],
+    "inventory_fields": [
+      "Tk path, Python object identity, native winfo_id, widget class and parent",
+      "button text/state, Tcl command id, callback Python/code identity",
+      "selected reply key and callback epoch, delivery/presentation generation",
+      "manager/mapped/viewable state, local and screen geometry",
+      "complete frame child inventory and complete live button-state inventory"
+    ],
+    "inventory_invariants": [
+      "all dialogue-frame children are Buttons",
+      "native widget IDs and callbacks are unique",
+      "complete button-state inventory equals all live choice buttons",
+      "live choice keys and callback/page epochs match the current delivery",
+      "all live button geometry is visible"
+    ],
+    "current_choice_sets": {
+      "initial": {"keys": ["0x3551"], "button_count": 1, "delivery_generation": 1, "callback_epoch": 1},
+      "stage2": {"keys": ["0x3AAD", "0x31AD"], "button_count": 2, "delivery_generation": 2, "callback_epoch": 2},
+      "farewell": {"keys": ["0x3583"], "button_count": 1, "delivery_generation": 3, "callback_epoch": 3},
+      "retained_repeat": {"keys": ["0x321A"], "button_count": 1, "delivery_generation": 1, "callback_epoch": 5}
+    },
+    "scale_screenshots": {
+      "1": [
+        {"page": "initial", "path": "runs/iteration1410-c088-settled-observer/attempt2/scale1-c088-fitted-kotar/initial-page-before-key-input-settle-02.png", "sha256": "8a772e80981f5a21a0dba543dc9d7627c847b54fb7bf049cf7045635330adcef"},
+        {"page": "stage2", "path": "runs/iteration1410-c088-settled-observer/attempt2/scale1-c088-fitted-kotar/stage2-source-page-before-3aad-settle-02.png", "sha256": "c18bedb9ca4b97ad500986cc793579e90d211ab23cab52132ed51aafc7b9ad2e"},
+        {"page": "farewell", "path": "runs/iteration1410-c088-settled-observer/attempt2/scale1-c088-fitted-kotar/farewell-before-3583-settle-02.png", "sha256": "4d5f971081cad61701358c7cbf4bf2018c48d74c6dba82078fb7717f77f6213d"},
+        {"page": "retained_repeat", "path": "runs/iteration1410-c088-settled-observer/attempt2/scale1-c088-fitted-kotar/retained-repeat-page-before-321a-settle-02.png", "sha256": "f0e395dd3295bf55a903af74613b7f9f66fcb777f8008c26024f4f6fff381c52"}
+      ],
+      "2": [
+        {"page": "initial", "path": "runs/iteration1410-c088-settled-observer/attempt2/scale2-c088-fitted-kotar/initial-page-before-key-input-settle-02.png", "sha256": "58b77e321f73e5acbce0de8027de5e25416f55f177e43ba6aba202dda8e69d97"},
+        {"page": "stage2", "path": "runs/iteration1410-c088-settled-observer/attempt2/scale2-c088-fitted-kotar/stage2-source-page-before-3aad-settle-02.png", "sha256": "33495559a155cd089c708fe9e89e3bce7537d3de2d82916ed8601060c88c79a3"},
+        {"page": "farewell", "path": "runs/iteration1410-c088-settled-observer/attempt2/scale2-c088-fitted-kotar/farewell-before-3583-settle-02.png", "sha256": "6125b58a7536867776f668a42b0bf90dd1a9c99192194c742924392ebb2ab49a"},
+        {"page": "retained_repeat", "path": "runs/iteration1410-c088-settled-observer/attempt2/scale2-c088-fitted-kotar/retained-repeat-page-before-321a-settle-02.png", "sha256": "3625d690978a23106cb2ae0a61fcf357f6dc212d52d8878cf0108f2f2141053b"}
+      ]
+    },
+    "full_root_screenshots_retained_unmodified": true,
+    "every_settled_pair_has_stable_page_widget_signature_and_choice_region_pixels": true,
+    "full_screenshots_visually_inspected_at_both_scales": true,
+    "stage2_0x31AD_is_a_valid_current_choice": true,
+    "farewell_0x31AD_absent_from_screenshot_and_complete_live_button_inventory": true,
+    "prior_r1_capture_discrepancy_reproduced_after_settling": false,
+    "persistent_product_defect_observed": false
+  },
+  "actual_tk_acceptance": {
+    "evidence": "runs/iteration1410-c088-settled-observer/attempt2/manifest.json",
+    "manifest_sha256": "9fa001a560cb0fa3c24c5f97594928780d08514e6e2ca47215b96620c914d980",
+    "surface": "Actual ordinary Tk controls, Win32 pointer/key input and full desktop screenshots; calculated PORT_ONLY L1_3 viewer only; no GoldenLand or DXWnd process.",
+    "attempt": 2,
+    "manifest_status": "pass",
+    "all_manifest_assertions_true": true,
+    "manifest_assertions": {
+      "ordinary_fitted_tk_routes_at_scales1_and2": true,
+      "settled_exact_choices_joined_to_full_screenshots": true,
+      "source_backed_initial_phrase_and_speaker": true,
+      "3551_to_3aad_to_3583_route": true,
+      "earned_item_and_dated_journal482": true,
+      "retained_321a_repeat_without_duplicate_rewards": true,
+      "ordinary_right_movement_after_repeat": true,
+      "same_page_layout_fault_retains_and_retries_exact_presentation": true,
+      "clean_quit_and_foreground_cursor_restore": true,
+      "archive_inputs_stable_before_and_after_each_scale": true
+    },
+    "supported_route": ["0x3551", "0x3AAD", "0x3583"],
+    "settled_choice_pages": ["0x3551", ["0x3AAD", "0x31AD"], "0x3583", "0x321A"],
+    "settlement": {
+      "item1019_count": 1,
+      "quest_root482_count": 1,
+      "diary_root482_count": 1,
+      "date_words": [1124, 5, 11],
+      "child_key": 483,
+      "journal_entry": "11.05.1124 Дорога в Марвию",
+      "journal_opened_and_reopened_by_J": true
+    },
+    "retained_repeat": {
+      "reply_key": "0x321A",
+      "item1019_count_after_repeat": 1,
+      "quest_root482_count_after_repeat": 1,
+      "diary_root482_count_after_repeat": 1,
+      "owner_money_after_repeat": 1000,
+      "quest_pending_after_repeat": 0,
+      "state_writes_after_repeat": []
+    },
+    "ordinary_movement": {
+      "input": "Win32 SendInput Right",
+      "player_position_before": [2088, 1566],
+      "player_position_after": [2100, 1566]
+    },
+    "layout_publication_fault_and_same_action_retry": {
+      "scale": 1,
+      "fault_edge": "input_play.overlay_dialogue before PhotoImage/widget publication",
+      "injected_calls": 1,
+      "prior_frame_retained": true,
+      "prior_photo_retained": true,
+      "prior_widget_image_retained": true,
+      "exact_original_callable_restored": true,
+      "same_refresh_callable_retried": true,
+      "retry_published_new_frame_and_photo": true,
+      "session_state_unchanged_after_fault": true,
+      "session_state_unchanged_after_retry": true
+    },
+    "clean_exit": {
+      "both_scales": true,
+      "mainloop_returned": true,
+      "root_destroyed": true,
+      "errors": [],
+      "foreground_restored": true,
+      "cursor_restored": true
+    },
+    "no_native_parity_or_arbitrary_page_claim": true
+  },
+  "execution_identity_bracket": {
+    "manifest": "runs/iteration1410-c088-settled-observer/attempt2/manifest.json",
+    "base_harness": "runs/iteration1409-c088-fitted-kotar/viewer_verify_attempt2.py",
+    "base_harness_sha256": "4e25bf9cb84efe48fdb405ebabeaa63318813fbc4aada473ba4f2ac673f1fc2e",
+    "generated_harness_sha256_before_and_after": "c6b9cfee10ef4d0be245ae434124e21617a38ca784b87d3a70b828ca975f3b6c",
+    "harness_unchanged_during_run": true,
+    "source_identity_unchanged_during_run": true,
+    "finite_source_hashes_before_and_after": {
+      "replay/input_play.py": "67d273027a34f72782cefd7be958209616bc32ce31492377ef4a3600694cebfc",
+      "replay/quest_registration.py": "e8b6be54283e8f75970463fcf8ccc00f6605deeaf97b729b3358cbe1479c8e75",
+      "replay/kotar_session.py": "c71e68aa55a2d94e3dbb07e3b4e8bb9453d9279b935b7740500bd7d384f7ca40",
+      "replay/game_clock.py": "250fe3787d9b5f206bdaa4b7c3c5d967871bea92baad804f0df01533295f806b",
+      "replay/cs_dialogue.py": "a02753c3884b26ca1dbda61eb2f968e21ca8fd5676d975e4f745fdcef35ce6f3",
+      "replay/dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+      "replay/ui_panel.py": "3a1bbc49f131493c144b2f1d51982dcb4cb7cb6980566048ca218e7cff8422f2"
+    },
+    "archive_inputs_unchanged_before_and_after_each_scale": true,
+    "archive_hashes_before_and_after": {
+      "levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "persons.pak": "5392ca119fae6695d9c3b484acca230491e799ce2d99a94e71eb7d22c930fca1",
+      "sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+      "sounds.pak": "fd0f05012326fe71ec7f246080a0bc826d984bcf3fbe5590c0206e901f8bf5a6",
+      "engineres.pak": "3094dd15b99ac3c0167f7d1f8c7761db0e787544fb9eb01a85082c852278c737"
+    },
+    "relevant_consumed_members": [
+      {"archive": "levels.pak", "member": "levels\\lvl\\l1_3.lvl", "sha256": "21197ef0a4c90153e24af75c97e31bea0bd814532ce59485d894bd2f37f01417"},
+      {"archive": "levels.pak", "member": "levels\\single\\l1_3\\l1_3.sdb", "sha256": "34675d8a39d1b11e98999116862fd9327605725eec7ac12e1078d71844e834e3"},
+      {"archive": "levels.pak", "member": "levels\\single\\l1_3\\l1_3.sef", "sha256": "abdbee6b08f369902bc77a612f8cb49d965a8dd0d101b9fc64fbedbe564e4aa9"},
+      {"archive": "scripts.pak", "member": "scripts\\persons\\l1_3.p1_kotar.scr", "sha256": "0fbfcdacff0d1af9755ff1c94042d389f93d5481ffc20da637d854c5a807295a"},
+      {"archive": "scripts.pak", "member": "scripts\\dialogs\\l1_1\\l1_3.p1_kotar.d1.age.cs", "sha256": "41537755168509997edd337e55e6b5dbb8c55559f1cf88e883e6c4d5711ce2d0"},
+      {"archive": "scripts.pak", "member": "scripts\\inventory\\q1.inv", "sha256": "9b8497bd9c42861b09c94ae9dfed1c544b41f8b54b189e71159603dd09f16110"},
+      {"archive": "sdb.pak", "member": "sdb\\dialogs\\dialogsphrases.sdb", "sha256": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5"},
+      {"archive": "sounds.pak", "member": "sounds\\dialogs\\kotar\\dobroe_utro.ogg", "sha256": "331a1783e4773c1b0d0ed5763b94b241e785b5935c265b005d2fc696bb951ac9"},
+      {"archive": "sounds.pak", "member": "sounds\\dialogs\\kotar\\tak_vot.ogg", "sha256": "48359ec9bbc3f7bdabc0b01fc7e08dcb79410202f44bf4c22fb5fc0e520367b2"},
+      {"archive": "sounds.pak", "member": "sounds\\dialogs\\kotar\\hm_kakoj_ty.ogg", "sha256": "7cc8ab8d8fff5d24a42f25f922d427aac317f846c1eeb88baf8efcdea84a25c3"},
+      {"archive": "sounds.pak", "member": "sounds\\dialogs\\kotar\\ne_zaderzhyvajsa.ogg", "sha256": "089e701f1a3d2c8e212517159e1e726c182694a8e9ddf572fa4f8db5e6582c47"}
+    ],
+    "host_configuration_sha256": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+    "host_configuration_unchanged_both_scales": true,
+    "loaded_module_inventory": {
+      "scale1": "All common module hashes match; kotar_session is the sole post-input module addition and its hash equals the replay/kotar_session.py source pin; no removals. Whole-module-set equality is false due to this lazy import.",
+      "scale2": "No module additions or removals; common loaded module hashes match.",
+      "not_an_exhaustive_import_audit": true
+    },
+    "native_game_or_dxwnd_launched": false
+  },
+  "audio_worker_lifecycle": {
+    "workers_per_scale": 4,
+    "all_returncode_zero": true,
+    "no_workers_remaining_at_close": true,
+    "all_temporary_run_directories_removed": true,
+    "native_or_persistent_audio_service_created": false
+  },
+  "attempt_history": {
+    "attempt1": {
+      "result": "observer-only failure before choice capture",
+      "error": "NameError: root_alive",
+      "product_route_acceptance_claimed": false,
+      "preserved_in": "runs/iteration1410-c088-settled-observer/attempt1/manifest.json"
+    },
+    "attempt2": {
+      "result": "pass",
+      "all_manifest_assertions_true": true,
+      "manifest": "runs/iteration1410-c088-settled-observer/attempt2/manifest.json"
+    }
+  },
+  "verification": {
+    "command": "python -B C:/re/zlato2re/runs/iteration1410-c088-settled-observer/viewer_verify.py",
+    "working_directory": "C:/Windows/Temp/z2re-iteration1410-c088-cwd",
+    "working_directory_verified_empty_and_removed": true,
+    "actual_consumer": "Attempt2 completed the ordinary-Tk route at both scales with settled full-widget/screenshot joins, Journal open/reopen, repeat, movement, same-page fault/retry, clean Quit, cursor/foreground restoration, and all finite pins.",
+    "protected_inputs": "Configured archives and host configuration were unchanged; no GoldenLand/DXWnd launch or native memory write; bounded PORT_ONLY only."
+  },
+  "review_boundary": {
+    "cycle": "RE-C088",
+    "revision": 2,
+    "baseline_iteration": 1408,
+    "review_baseline": 1409,
+    "interval_N": 3,
+    "cycle_starts_after_this_iteration": 2,
+    "starts_since_review": 1,
+    "remaining_in_cycle": 8,
+    "review_due_by_iteration": 1412,
+    "early_review_triggered": true,
+    "review_reason": "Original r2 acceptance evidence is now complete: both-scale ordinary outer-loop settled widget/screenshot joins show exact page choices, including no stale 0x31AD at farewell, and the original route/fault/retry/pins pass.",
+    "acceptance_evidence_met": true,
+    "review_decision": "pending",
+    "review_request_due_after_iteration_finish": true
+  },
+  "product_evidence": "evidence/product-iteration-1410.json",
+  "iteration_report": "runs/iteration1410-c088-settled-observer/iteration-report.md",
+  "state_integrity": {
+    "recorded_at_iteration": 1410,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "lessons_added_or_removed": false
+  },
+  "next": "Finish Iteration1410, request and await the verified early RE-C088 r2 strategist review before starting1411, then execute its extend/revise/close decision without resetting cycle accounting. Evidence is PORT_ONLY; no native parity or whole-project completion claim."
+}
