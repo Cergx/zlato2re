@@ -1,153 +1,125 @@
-<!-- re-plan {"cycle_id":"RE-C086","revision":2,"status":"active","type":"PORT_ONLY unanswered-initial Kotar dialogue dismissal and source reentry in the existing foreground-free terminal","global_milestone":"G1","baseline_iteration":1402,"review_baseline":1405,"N":3,"latest_review":"reviews/review-RE-C086-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C087","revision":1,"status":"active","type":"Readable resource-backed region names in the existing static global-map preview","global_milestone":"G6","baseline_iteration":1406,"review_baseline":1406,"N":3,"latest_review":"reviews/review-RE-C086-r2.md"} -->
 
-# RE-C086 — Leave and re-enter an unanswered Kotar conversation
+# RE-C087 — Readable regions in the existing world-map preview
 
 ## Coherent outcome and accounting
 
-In the EXISTING foreground-free Kotar terminal, let the player explicitly
-`dismiss` the UNANSWERED, effect-free initial page, inspect unchanged progression,
-then `reenter` the source-generated initial conversation in the SAME process.
-After repeated use, complete the normal generated farewell, item1019/Journal482
-and retained-repeat path without reset, duplicate effects or a new terminal.
+Replace the region string-ID digits in the EXISTING static global-map preview
+with readable packaged region names through a supported exact namespace join.
+The player opens the existing map, reads its regional labels, closes/reopens it
+and returns to the SAME supported session without progression mutation.
+Retain source IDs/provenance in an appropriate existing notice or small legend;
+do not present an inferred name as native runtime text.
 
-This is a new terminal player action, reusing the accepted bounded C054 GUI and
-shared delivery contract. It is explicitly PORT_ONLY: not native cancellation,
-audio stopping, undo, arbitrary-page suspension/resume, game pause, source
-D_CloseDialog, new natural admission or a fresh-scenario restart. The page before
-any reply is the only supported dismissal context. Later pages remain refused.
+C087r1/G6/N3, baseline/review1406, cycle0/10, interval0/3.
+First1407; review no later than1409. N3 is a ceiling, not three mandatory stages.
+One connected producer/caller→implementation→actual-consumer milestone is preferred;
+local lookup/harness corrections and necessary dependencies stay in this outcome.
 
-C086r2/G1/N3; original baseline1402, review1405, cycle3/10.
-Preserve starts/reports1403–1405, all PARTIAL; none unfinished/failed/interrupted.
-r1 interval3/3 complete; r2 interval0/3, next1406, review no later than1408.
-Decision revise_approach, SAME outcome and unchanged acceptance. N3 is a maximum,
-not three stages; attempt one connected repair-and-consumer milestone immediately
-and review early once achieved. No reset, cycle rename or closed-cycle reporter.
+C086 CLOSED COMPLETED finalr2/G1,1403–1406=4/10: three PARTIAL then COMPLETED1406,
+none unfinished/failed/interrupted/research-only, original baseline1402,
+final review1405/N3, intervals3+1. Six cycle starts unused. Final ordinary child
+17952 proves two initial dismiss/reentries, shared-edge failure/restore/retry,
+generated3551→3AAD→3583, dated single Journal482/item1019 and retained321A.
+All32 recorded presentation boundaries synchronized;22 final checks/twelve pins
+verified. Attempt2's earlier22/22 omitted stale reply/close/repeat generations;
+the final product repairs that defect. Calculated PORT_ONLY, not native/GUI parity.
+Final plan/reports/closure preserved verbatim under reviews/archive/RE-C086/.
+C081/C054 remain COMPLETED; C082–C085 PARTIAL/parked. Other verdicts unchanged;
+whole project incomplete.
 
-C085 CLOSED PARTIAL finalr4/G2,1393–1402=10/10, all ten PARTIAL, none unfinished/
-failed/interrupted. Original acceptance stays unmet: overview/shared camera/cache/
-widget repairs and producer arrival/order evidence are useful, not joined viewer
-consumption, real-edge failure, actual GUI/input/scale2 or full lifecycle proof.
-No r5/start11 or renamed overview/pixel/widget/guard/viewer-order campaign.
-C082–C084 remain PARTIAL10/10 and parked; C081 COMPLETED/zero original gates;
-C054 remains COMPLETED. Other verdicts unchanged; whole project incomplete.
+## Required inputs and reuse
 
-## Necessary inputs and existing reuse
+1. Inspect replay/global_map.py render_static_global_map, its existing
+   input_play.py open_global_map_preview/close_global_map_preview caller, and
+   sound_map.py load_region_names/load_locimages together. Existing map art,
+   source coordinates and pins are reuse, not native geometry or travel proof.
+2. Resolve scripts/globalmap/region_names.scr's actual string namespace and
+   exact required SDB member(s) using packaged declarations/caller evidence.
+   Reuse the existing Pak resolver and exact-closure sdb_text machinery.
+   Equal numeric keys across unrelated files, first corpus hit, Cyrillic-looking
+   fragments, hand-transcribed names or a legacy implementation are NOT a join.
+   If source association is ambiguous, follow the minimum local dependency;
+   do not silently select a table or require a broad binary census.
+3. Use existing configured scripts/engine/text PAK producers through host_paths.
+   Retain finite consumed member/code/configuration identities. Read-only map
+   construction must not alter owner, inventory, script/quest/diary/calendar,
+   dialogue, movement or checkpoint state. Do not redesign those systems.
+4. Keep the EXISTING player-facing map window and renderer API/callers coherent.
+   Font, placement, exact-magenta matte and static-preview admission remain
+   explicit PORT_ONLY unless independently proven otherwise. No native map
+   opener/key binding, current location, discovery, selectable route or transfer
+   is inferred from readable names. No new map application or terminal command.
 
-1. Reuse replay/kotar_terminal.py KotarTerminalSession and its configured L1_3
-   PAK/name/world/current-owner producers, generated page/reply admission, strict
-   presentation/delivery and shared close/drain progression. No new consumer,
-   terminal, generic VM, copied native record or independently fabricated page.
-2. Reuse replay/input_play.py _kotar_initial_dismissal_ready and
-   _kotar_initial_reentry_ready contract, the existing Tk transition at3378–3398,
-   replay/dialogue_delivery.py DialogueDelivery.dismiss_port_only and
-   DialoguePresentation.receive/clear behavior. Read current callers before
-   extraction. If sharing the minimum transition is necessary, migrate GUI and
-   terminal callers together without shims, duplicate policy or weakened guards.
-3. Initial-page admission requires no selected reply/effects, synchronized active
-   delivery/presentation and the SAME current owner. Reentry requires the explicit
-   dismissed-initial boundary and synchronized closed delivery. Source generation
-   must use the retained owner/script inputs, not fresh initialization or load.
-4. Preserve inventory, script inputs, quests/pending registrations, dated diary,
-   calendar/hold state and owner binding. Only documented presentation/delivery/
-   admission/page fields change. No implicit ticks, grants or quest drain caused
-   by dismissal/reentry. Audio remains disabled in this consumer.
-5. Reuse existing actual stdin/stdout acceptance and finite pin conventions. Shared
-   close/drain, inspection, repeat and checkpoint readiness stay as implemented;
-   a dismissed active conversation is NOT a new save/load boundary or schema.
+## Dependent execution and observable consumer acceptance
 
-## Connected dependent work — r2 method
+1. Establish the exact resource association for the configured preview's region
+   records, preserving raw IDs/bytes and decoded expected text. Implement only
+   the supported name rendering and migrate all affected callers/tests/docs
+   together. An unavailable/ambiguous REQUIRED association must be named and
+   refuse the named-region view rather than guessed text or successful-looking
+   partial labels. Do not replace IDs with hardcoded translated literals.
+2. In the ordinary configured input_play viewer, open the existing world-map
+   control and observe actual readable Cyrillic region names in its displayed
+   image, joined to independently decoded source IDs/text. Text must be readable
+   at the actual fitted presentation, not clipped or replaced by missing-glyph
+   boxes. A producer PNG, image size, label dictionary, mocked Tk object or
+   source-code assertion alone is not intended-consumer acceptance.
+3. Close/reopen through ordinary controls in that SAME progressed session;
+   preserve the supported owner/item/script/quest/diary/clock-control state and
+   return to ordinary supported dialogue or movement. A running clock may
+   advance normally; do not assert frozen elapsed time or add clock semantics.
+   Check actual rendered labels after reopen and normal clean viewer exit.
+4. Exercise one real name-resolution/render-publication edge failure: preserve
+   the supported session, show a named refusal without fabricated region names,
+   restore the EXACT callable and retry the SAME map-opening action in the
+   SAME process. Keep the boundary precise; no resolver-wide replacement.
+   Separately use a guarded project-copy REQUIRED text source/member refusal,
+   exact SAME-path bytes restoration and ordinary fresh reader/reopen recovery;
+   existing real-file intervention conventions apply. No authoritative writes
+   or cache-reset shortcut masquerading as required-input recovery.
+5. Retain attributable command/entrypoint, actual surface capture, source/text
+   crosswalk, meaningful state boundaries, exits and finite execution pre/post
+   pins. Update existing README/API contract as needed and keep a deterministic
+   behavior regression only for a plausible label/namespace/encoding failure.
+   No new test floor, framework, import audit, suite-only or docs-only milestone.
 
-- Inspect current terminal and accepted GUI/shared initial guards together.
-  The terminal calls shared delivery but duplicates narrower eligibility checks;
-  verify page/current-owner identity and synchronized delivery/presentation before
-  dismiss/reentry, preserving the accepted bounded policy. Share only the minimum
-  necessary contract and migrate affected callers, without a second convention.
-  Source discrepancy is a risk, not a reproduced runtime regression.
-- Retained1403 JSON has15 passed labels but no attributable child streams/exits,
-  exact harness artifact, full compared state or resource/configuration pre/post
-  identities. Report1404 describes repeat continuation without retained raw output
-  in its assigned run directory. Report1405 verifies the old JSON in place, not
-  a newly evidenced joined execution. Recover raw evidence if available; otherwise
-  run the ACTUAL configured terminal entrypoint with ordinary stdin/stdout.
-- In ONE process, do two initial dismiss/reentry cycles then normal generated
-  farewell, item1019, dated Journal482, retained321A and close. Retain PID,
-  commands/output/exit, actual keys/text/selectability/name, supported boundaries
-  and finite consumed product/configuration/resource identities before/after.
-  Passive observers may inspect full state; they must not construct the claimed
-  session, replace the ordinary loop or drive only private methods.
-- Join original invalid contexts and one real shared dismiss/clear-edge failure;
-  record the exact affected callable, complete preserved snapshot, exact restore
-  and same-command/same-process retry followed by ordinary reentry/continuation.
-  A bounded launcher may install only that fault/passive observations before
-  invoking the ordinary entrypoint. Do not substitute fault-label inspection.
-- Keep existing loader/checkpoint contracts; no unrelated refusal matrix unless
-  REQUIRED source loading changes. Help must state initial-only/PORT_ONLY limits.
-  README already has a section: correct only necessary inaccuracies. Parent checks
-  after changes; no suite-only/JSON-recount/docs-only milestone or new test floor.
+Actual visible consumer proof is required for completion; no native screenshot
+parity or redundant full both-scale matrix is demanded. Verify another size only
+if changed fitting/scaling behavior makes it relevant. Producer work is intermediate,
+not an independently substituted outcome. All original five groups stay intact
+across any same-cycle method revision.
 
-## Observable intended-consumer acceptance
+## Scope, review and handoff
 
-1. Actual configured terminal exposes `dismiss`/`reenter` with initial-only
-   PORT_ONLY wording. Dismiss hides the current generated first page and disables
-   its reply selection without selecting an authored reply, applying farewell,
-   discarding the owner or resetting scenario/clock/script progression.
-2. In ONE ordinary process, two dismiss/reentry cycles regenerate the same
-   source-backed initial keys/text/selectability and correct name while retaining
-   the SAME owner, item/money records, script inputs, quest/diary roots and calendar.
-   Delivery/presentation IDs follow the shared contract; page concealment is not
-   a source close, checkpoint load, fresh restart or reusable stale reply.
-3. That progressed process then consumes ordinary generated replies through the
-   standard farewell and closes with exactly one owned1019 and one dated Journal482.
-   The existing retained repeat/321A closes without duplicate grant/registration.
-   Assert actual source keys, output and state, not just command counters.
-4. Reenter while already active, repeat dismiss while dismissed, reply while
-   dismissed, and dismiss after a selected reply/later or closed page refuse
-   without supported-state mutation. A real injected shared clear-edge failure
-   preserves the COMPLETE supported snapshot; exact restoration plus SAME-process
-   SAME-command retry succeeds once, followed by ordinary reentry/continuation.
-5. Retain attributable child input/output/exits, meaningful state boundaries and
-   finite consumed code/configuration/resource identities before/after execution.
-   Normal quit/EOF has no autosave. If REQUIRED source loading changes, exercise
-   that actual required-source refusal, exact same-path restore and ordinary retry;
-   otherwise keep existing loader contract and intentionally omit unrelated arms.
-   Unit/fixture/model passes alone do not close actual terminal acceptance.
-
-## Boundaries, review and handoff
-
-One explicit initial-conversation terminal control, not a new game shell, UI
-campaign, native cancellation/pause/audio protocol, broad later-page resume or
-new source branch. No combat/equipment/door/loot/trade/travel/world admission,
-movement domain, actor identity, checkpoint format, renderer or overview work.
+This is readable STATIC WORLD-MAP region text, not RL_5 scene overview/camera
+navigation, travel/landing, door input, entity appearance, combat/equipment,
+global localization, audio, discovery or native font/layout parity. No new
+shell, VM, save schema, world/scenario admission or generic resource framework.
 Do not reopen C023/C029/C038/C040/C044/C049/C052/C056/C058/C060/C062/C063/
-C077–C080/C082–C085 under an integration prerequisite. C054 semantics are reuse,
-not a reopened completed-cycle matrix or native parity claim.
+C077–C080/C082–C085 or rename their unresolved gates. Their budgets/verdicts
+remain parked; readable map labels cannot upgrade them.
 
-Default may repair local queries/harnesses and follow dependencies within this
-target without review. Review after r2 N3/by1408; early only on achieved outcome,
-material route/scope invalidation, necessary protected-file change or repeated
-equivalent failures with no useful in-plan alternative. Hard max10 unique starts
-including failed/interrupted; three already consumed. No per-helper/observer
-iterations or waiting. Optimization UNMEASURED; no user-only prerequisite.
+Review at N3/by1409; early only on achieved acceptance, material route/scope
+invalidation, necessary protected-file change or repeated equivalent failures
+without a useful in-plan alternative. Hard maximum10 unique substantive starts
+including failed/interrupted. No per-query/per-helper/no-op waiting iterations.
+Optimization UNMEASURED; no user-only prerequisite or added approval gate.
 
-Common STOP/mode/single-primary/attended-input/protected-root gates remain. This
-consumer work needs no visible windows, foreground changes, native game or input.
-Resolve paths through automation.host_paths; guard project writes outside immutable
-roots. Runtime changes, if ever independently authorized/needed, only disposable
-work, outputs runs/. Only operator clears STOP. LOOP/role/driver mappings unchanged.
+Read live STATE/mode, STOP, ownership, accounting and reporting gates before
+work. Foreground/input restrictions remain binding; do not touch an attended
+desktop to obtain a screenshot or reclassify model output as a visible viewer.
+Resolve paths with automation.host_paths; all intentional writes under guarded
+project_root, never authoritative/legacy roots. Any independently necessary
+native experiment uses only disposable/work and retained runs/ with existing
+safety/cleanup skills. Only the operator clears STOP.
 
-Latest review: reviews/review-RE-C086-r1.md, revise_approach.
-Verbatim superseded r1 plan/pre-revision reports and cycle-open disposition:
-reviews/archive/RE-C086/. Recovery:
-reviews/transitions/RE-C086-r1-to-r2.pre-revision.json.
-Ready REVISION receipt LAST: reviews/transitions/RE-C086-r1-to-r2.json.
-No cycle close, report reset or reporter; historical C085 transition stays intact.
-
-Default verifies actual strategist bridge and verify-revision, preserves factual
-Iteration1405/all lessons/high-water136/count135 and all three PARTIAL reports,
-aligns ONE NEXT to C086r2/G1/N3 original baseline1402/review1405,cycle3/10,
-interval0/3,next1406/by1408, then applies revise. Qualify retained evidence and
-the1405 re-run overclaim without rewriting canonical reports. Re-read live safety/
-status gates and continue only the existing authorized native driver. Reviewer
-does not edit STATE/status/RESULTS_RU/code/evidence, apply revise, run product/
-tests/builds/game/agents, stage or commit. UA-C023-ATTACH optional;
-UA-OMO-VERSION fulfilled. LOOP/role/driver mappings remain unchanged.
+Latest review: reviews/review-RE-C086-r2.md, close_completed.
+Ready genuine-cycle receipt LAST: reviews/transitions/RE-C086-to-RE-C087.json.
+Closed-C086 reporter inputs: reviews/archive/RE-C086/reporter-inputs.json.
+Default verifies actual strategist bridge and verify-transition, preserves
+Iteration1406/all lessons/high-water136/count135, aligns sole NEXT to C087r1/
+G6/N3 baseline/review1406,zero starts,first1407/by1409, activates, then completes
+ONE verified re-results-reporter @task report/ack for CLOSED C086 BEFORE1407.
+Prior C086r1 revision gets no reporter. Continue only the existing authorized
+native driver after common live gates; LOOP/role mappings remain unchanged.

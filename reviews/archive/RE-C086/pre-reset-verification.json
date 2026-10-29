@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "status": "verified_before_report_reset",
+  "closed_cycle": "RE-C086",
+  "next_cycle": "RE-C087",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C086/task-plan-r2.md",
+      "sha256": "f3471cc4ef2612536a3bb9359f40587b82f8c2d21254f16b483a62a7d08a5580"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C086/iteration-reports.md",
+      "sha256": "9581f592d65dd63da7bd8e9e3489f6e47afe40adda62f7935b74e89c66f38b9e"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C086/closure.json",
+      "sha256": "b92350bc0834457569797038752b7d19922d61c088a75b88cf2d5016388dd19e"
+    }
+  ],
+  "preserved_iterations": [
+    1403,
+    1404,
+    1405,
+    1406
+  ],
+  "canonical_outcomes": {
+    "1403": "partial",
+    "1404": "partial",
+    "1405": "partial",
+    "1406": "completed"
+  },
+  "archive_bytes_equal_active_inputs": true,
+  "active_reports_unchanged_before_reset": true,
+  "review_sha256": "572b3a730c3d9d27ea5d62b2d83d7c2fea8607d9302dc191fae6655836ba20a2",
+  "next_plan_sha256": "bc880e0847001aa7d564c21757b50c46c727f4ebc0a10594c6699d88fb8a4799",
+  "global_plan_sha256": "6d7e0fcbe0450c5f2e4061575ecb6992bc2bffa5c0d46598774338a346831e42",
+  "user_actions_sha256": "ec1299148da11587c95aba7c0976db0a30e21fee78447eddf4e7b86f94ca0020",
+  "owner_hashes_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "a3796692d4148cc825a2e28d727a46138d04edb50756db11bffcc97a042c95ec",
+    "reviews/workflow-status.json": "57a96226a29c5234212a650d5ec498884c5fc0331fd5caab5fa6bc50fa5997eb",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "d67d92d08bea683fe34e9328741209df684dda067115c65b0e3654b2f937e0c9",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3"
+  },
+  "retained_consumer_review": {
+    "pid": 17952,
+    "exit_code": 0,
+    "checks_passed": 22,
+    "total_checks": 22,
+    "recorded_state_boundaries": 32,
+    "pinned_files": 12,
+    "all_pre_post_current_pins_equal_before_owner_edits": true,
+    "fault_full_snapshot_equal": true,
+    "exact_callable_restored": true,
+    "observed_generated_route": [
+      "0x3551",
+      "0x3AAD",
+      "0x3583",
+      "0x321A"
+    ],
+    "predecessor_not_accepted": true,
+    "product_or_tests_rerun": false
+  }
+}

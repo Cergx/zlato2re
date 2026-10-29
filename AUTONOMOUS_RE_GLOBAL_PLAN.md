@@ -759,44 +759,49 @@ a captured viewer. Preserve historical claims/bodies with these qualifications.
 No C085r5/start11 or renamed overview/pixel/widget/guard/viewer-order campaign.
 Review:reviews/review-RE-C085-r4.md;final archives:reviews/archive/RE-C085/.
 
-**Selected RE-C086r2/G1,N3**,original baseline1402/review1405,cycle3/10.
-Preserve PARTIAL starts/reports1403–1405; none unfinished/failed/interrupted.
-r1 interval3/3 complete; r2 interval0/3,next1406/reviewby1408.
-Same outcome/acceptance: explicit PORT_ONLY dismissal/source reentry of the
-UNANSWERED,effect-free initial Kotar page in the EXISTING foreground-free terminal,
-then two same-process cycles→generated farewell/item1019/dated Journal482→retained
-repeat without duplication. No native cancellation/audio/pause/later-page resume.
+**RE-C086 CLOSED COMPLETED finalr2/G1**,acceptance_met:true,1403–1406=4/10.
+Three PARTIAL canonical reports1403–1405 and COMPLETED1406 preserved verbatim;
+none failed/interrupted/research-only/unfinished. Original baseline1402, final
+review1405/N3; intervals3+1, final interval1/3, six ceiling starts unused.
+Actual configured terminal child17952 joins two same-owner initial dismiss/
+source-reentry cycles, refusals and real shared dismiss_port_only failure/
+exact callable restoration/SAME-command retry. Generated3551→3AAD→3583 and
+retained321A close leave one owned1019 and Journal482 dated11.05.1124.
+All32 recorded boundaries keep delivery/cache/mirror generations synchronized;
+all22 final checks and twelve finite execution/current file pins match.
+The final run proves the supported early farewell, not a new long-route drive.
+Attempt2's22/22 omitted reply/close/repeat boundaries: raw stale IDs exposed a
+real product defect, repaired before final acceptance and covered by regression.
+1403–1405 evidence/recount qualifications stand;1405 full655 is not a final-tree
+1406 suite claim. Focused49 is the parent's result. Quit/no-autosave and exit0
+are retained. Calculated PORT_ONLY only, not native cancellation/audio/admission,
+arbitrary-page suspension, reset, GUI or game parity. Optimization UNMEASURED.
+Review:reviews/review-RE-C086-r2.md; final plan/reports/closure archived verbatim:
+reviews/archive/RE-C086/. Prior r1 revision remains cycle_closed:false.
 
-1403 implements terminal dispatch/shared delivery and retains15 passed labels;
-1404 reports repeat continuation/docs;1405 reports655 OK and inspects old JSON.
-Original actual-consumer proof remains unclosed: no retained child streams/exits,
-full compared boundaries,dated entry or finite resource/configuration pre/post
-identity lifecycle in the supplied acceptance. Do not count in-place JSON
-inspection as a fresh joined run. Source also exposes narrower terminal guard
-checks than the accepted GUI owner/synchronization contract; runtime defect is
-NOT established. Review:reviews/review-RE-C086-r1.md,revise_approach.
+**Selected RE-C087r1/G6,N3**,baseline/review1406,cycle0/10,first1407/by1409:
+readable resource-backed region names in the EXISTING static global-map preview.
+Recover the actual region string namespace from packaged source/caller evidence,
+reuse exact-closure text/resource access, then render readable names through
+replay/global_map.py and the existing input_play.py map window. Verify actual
+player-visible text and source association, close/reopen and supported session
+continuity. Raw region digits currently shown are IDs, not resolved names.
+This is a distinct map-readability capability, NOT C085 scene overview/camera,
+C023 travel, discovery/current location/route selection, or another terminal.
+Do not infer namespaces by coincidental equal keys or require a whole subsystem.
+Join producer→implementation→consumer in one milestone where possible; N3 is a
+ceiling, not three stages. No generic localization framework or unrelated matrix.
 
-Change method,not outcome: minimum shared-contract/caller repair and ONE actual
-configured stdin/stdout entrypoint drive joining all original transitions/refusals
-and shared dismiss-edge fault/exact restoration/same-command retry. Retain process
-and input/output/state/pin evidence; no private-method-only claimed consumer,
-framework,test floor,unrelated loader matrix or suite-only/recount/docs-only start.
-Recover raw evidence if available,otherwise run the bounded route. N3 is a ceiling,
-not three manufactured stages; review early on achieved outcome. Player value is
-leaving without reward/reset and returning to normal progression,not shell polish.
-Combat/equipment/door/overview exhausted campaigns remain parked; no renamed budgets.
-Attendance does not block foreground-free work. Optimization remains UNMEASURED.
-
-Verbatim r1 plan/pre-revision reports/cycle-open disposition:reviews/archive/RE-C086/.
-Recovery:reviews/transitions/RE-C086-r1-to-r2.pre-revision.json.
-Ready REVISION receipt LAST:reviews/transitions/RE-C086-r1-to-r2.json.
-Default verifies actual bridge/verify-revision,aligns ONE NEXT at1405 to
-C086r2/G1/N3 baseline1402/review1405,cycle3/10,interval0/3,next1406/by1408,
-then revise and live gates. No REPORTS reset,activation or closed-cycle reporter.
-No reporter for superseded C085 revisions. C081 COMPLETED/zero original gates;
-C054 COMPLETED;C082–C084 PARTIAL10/10/parked;all other verdicts unchanged.
-No user-only blocker/new approval gate;project incomplete. UA IDs,LOOP,role/
-driver,STOP/mode/single-primary/input/root protections unchanged.
+Ready genuine-cycle receipt LAST:reviews/transitions/RE-C086-to-RE-C087.json.
+Recovery:reviews/transitions/RE-C086-to-RE-C087.pre-transition.json.
+Closed-C086 reporter inputs:reviews/archive/RE-C086/reporter-inputs.json.
+Default verifies actual strategist bridge/verify-transition, preserves factual
+1406/all lessons/high-water136/count135, aligns ONE NEXT to C087r1/G6/N3,
+baseline/review1406,zero starts,first1407/by1409, activates, then completes ONE
+verified closed-C086 @task reporter/ack BEFORE1407. No superseded-r1 reporter.
+C081/C054 remain COMPLETED;C082–C085 PARTIAL/parked;other verdicts unchanged.
+No user-only blocker/new approval gate; whole project incomplete. UA IDs,LOOP,
+role/driver,STOP/mode/single-primary/input/root protections unchanged.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched

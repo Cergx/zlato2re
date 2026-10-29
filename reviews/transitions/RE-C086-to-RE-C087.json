@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C086-to-RE-C087",
+  "closed_cycle": "RE-C086",
+  "next_cycle": "RE-C087",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C086-r2.md",
+  "review_sha256": "572b3a730c3d9d27ea5d62b2d83d7c2fea8607d9302dc191fae6655836ba20a2",
+  "next_plan_sha256": "bc880e0847001aa7d564c21757b50c46c727f4ebc0a10594c6699d88fb8a4799",
+  "global_plan_sha256": "6d7e0fcbe0450c5f2e4061575ecb6992bc2bffa5c0d46598774338a346831e42",
+  "user_actions_sha256": "ec1299148da11587c95aba7c0976db0a30e21fee78447eddf4e7b86f94ca0020",
+  "reports_sha256": "a447e4bd928141feaeaafa46eac65deee1a686812473401028ce24f5392a633d",
+  "closure_path": "reviews/archive/RE-C086/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C086/task-plan-r2.md",
+      "sha256": "f3471cc4ef2612536a3bb9359f40587b82f8c2d21254f16b483a62a7d08a5580"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C086/iteration-reports.md",
+      "sha256": "9581f592d65dd63da7bd8e9e3489f6e47afe40adda62f7935b74e89c66f38b9e"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C086/closure.json",
+      "sha256": "b92350bc0834457569797038752b7d19922d61c088a75b88cf2d5016388dd19e"
+    }
+  ],
+  "preserved_iterations": [
+    1403,
+    1404,
+    1405,
+    1406
+  ],
+  "counted_starts": 4,
+  "partial_iteration_ids": [
+    1403,
+    1404,
+    1405
+  ],
+  "completed_iteration_ids": [
+    1406
+  ],
+  "unfinished_iterations": [],
+  "recovery_path": "reviews/transitions/RE-C086-to-RE-C087.pre-transition.json",
+  "pre_reset_verification_path": "reviews/archive/RE-C086/pre-reset-verification.json",
+  "pre_reset_verification_sha256": "4ca52a46542fb5ee4b7140778767d18a0f0a5673b5e72b08e4e5b6a7f39595f2",
+  "reporter_input_path": "reviews/archive/RE-C086/reporter-inputs.json",
+  "reporter_input_sha256": "05575cd1873583b49bd1f146637600d4021b995f26a329f99785bbbadac75997",
+  "next_cycle_type": "Readable resource-backed region names in the existing static global-map preview",
+  "next_cycle_N": 3,
+  "next_cycle_baseline": 1406,
+  "next_iteration": 1407,
+  "review_by_iteration": 1409,
+  "parent_actions": [
+    "Verify actual strategist bridge role/definition/execution/usage/nonempty result and persist authentic agent_id under default workflow-status ownership. This receipt does not prove role execution.",
+    "Run python -B tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C086-to-RE-C087.json.",
+    "Preserve factual Iteration1406, every lesson/high-water136/count135 and all canonical outcomes. Record C086 CLOSED COMPLETED4/10, actual short farewell3551/3AAD/3583 then321A, final32 synchronized boundaries and bounded PORT_ONLY scope. Keep predecessor attempt2 nonaccepted and earlier evidence/recount qualifications.",
+    "Replace only the sole Current NEXT with C087r1/G6/N3 baseline/review1406,cycle0/10,interval0/3,first1407/reviewby1409: exact resource-backed readable region names in existing static global-map preview. No C085 scene overview or travel reopening.",
+    "Update replay/README.md C086 evidence footer to the retained final1406 run under implementation ownership; no new RE start for this provenance correction.",
+    "Activate verified genuine-cycle transition; dispatch ONE existing re-results-reporter @task with immutable C086 reporter inputs and fresh parent-clock valid UTC recorded_utc. Verify unique complete Russian result plus actual bridge; acknowledge reported --cycle RE-C086 BEFORE1407. No superseded-r1 reporter.",
+    "Re-read live STATE/NEXT, plan, status, STOP/mode/single-primary/attended-input/protected-root gates; continue only the existing authorized native driver. No new primary or approval gate."
+  ],
+  "protected_owner_files_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": true,
+    "reviews/workflow-status.json": true,
+    "AUTONOMOUS_RE_RESULTS_RU.md": true,
+    "AUTONOMOUS_RE_LOOP.md": true
+  },
+  "reviewer_did_not_activate_dispatch_start_product_test_build_commit": true,
+  "user_only_blocker": null
+}

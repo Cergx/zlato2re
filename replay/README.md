@@ -2066,6 +2066,8 @@ closed phases refuse both commands without mutation. A real injected
 clear-edge failure preserves the full snapshot; exact restoration plus
 same-command retry succeeds once.
 
-Evidence: `runs/iteration1403-c086-dismiss/viewer-scale1/acceptance.json`
-(15/15); `runs/iteration1404-c086-repeat/` (dismiss→reenter→farewell→
-repeat→close with single item1019/Journal482, no duplicates).
+Evidence: final joined child `runs/iteration1406-c086-joined/acceptance.json` (22/22);
+`process.json` and `observations.json` record exit0 and all32 synchronized
+delivery/cache/mirror boundaries; `evidence/product-iteration-1406.json` records
+the calculated PORT_ONLY scope. Attempt2's omitted generation checks and
+nonaccepted status are documented in `attempt2/interpretation.md`.
