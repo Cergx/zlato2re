@@ -779,44 +779,56 @@ arbitrary-page suspension, reset, GUI or game parity. Optimization UNMEASURED.
 Review:reviews/review-RE-C086-r2.md; final plan/reports/closure archived verbatim:
 reviews/archive/RE-C086/. Prior r1 revision remains cycle_closed:false.
 
-**RE-C087 OPEN r2/G6,N3**,baseline1406/review1407,cycle1/10,interval0/3:
-readable resource-backed region names in the EXISTING static global-map preview;
-original coherent outcome and all five intended-consumer acceptance groups
-remain unchanged. Iteration1407 stays canonically COMPLETED, one accounted start,
-none unfinished/unreported/failed/interrupted/research-only. Nine ceiling starts
-remain; first next1408, mandatory review by1410. acceptance_met:false.
+**RE-C087 CLOSED COMPLETED finalr2/G6**,acceptance_met:true,1407–1408=2/10.
+Both canonical reports COMPLETED; none partial/failed/interrupted/research-only/
+unfinished. Baseline1406, final review1407/N3, intervals1+1, eight ceiling
+starts unused. All five ORIGINAL readable-map groups achieved. Exact21-name
+same-ID/comment-text crosswalk, readable raised first/reopened800x600 desktop
+maps, same-session sampled owner/item/script/quest/diary/clock-control retention,
+precise visible required-table refusal/no partial publication, exact Pak.read
+restoration/SAME-action retry, ordinary Right movement and actual clean Quit.
+Active clock advances normally.1407's guarded required-member removal/44-member
+cross-check/exact SAME-path restore/fresh reader-render recovery is reused only
+with matching source/member/renderer/text-reader identities.1408 actual execution
+pre/post map-surface pins agree;13 current finite file pins and seven screenshot
+hashes independently checked. Not an exhaustive world-resource/import audit.
+First window-only crop is transitional; its later desktop capture supplies
+first-open visual proof. Dialog dismissed via verified WM_CLOSE fallback, not
+proven OK activation. Empty progression sample, not earned-world invariance.
+Static calculated PORT_ONLY only; native string lookup/font/layout/current
+location/discovery/selection/routes/transfer unsupported or unknown.
 
-Delivered:21 exact same-ID/comment-text matches in sdb\user_interface.sdb,
-readable first/reopened800x600 actual Tk maps, exact-member fault/no partial map/
-same-action retry/state preservation, ordinary Right movement and clean Quit.
-Guarded44-member-preserving removal, exact same-path byte restore and fresh
-reader/render recovery stand. Native string consumption/font/layout remain
-unproven; location/selection/routes/transfer unsupported. Static PORT_ONLY only.
+Early r1 review's visible-refusal and actual-identity-bracket gaps are repaired;
+canonical1407 COMPLETED and its original qualification remain verbatim. Final
+r2 plan and both reports archived under reviews/archive/RE-C087/; closure
+reconciles stale one/zero-start snapshots. Prior r1 revision stays cycle_closed:false.
+Review:reviews/review-RE-C087-r2.md. Recovery:
+reviews/transitions/RE-C087-to-RE-C088.pre-transition.json.
+Ready genuine-cycle receipt LAST:reviews/transitions/RE-C087-to-RE-C088.json.
+Closed-C087 reporter inputs:reviews/archive/RE-C087/reporter-inputs.json.
 
-Early r1 review found TWO original gates open: named refusal escapes as a Tk
-callback exception with no visible notice; GUI has one source_identity set, not
-finite execution code/configuration/resource pre/post pins. Current matching
-hashes and guarded-copy archive bracket cannot manufacture GUI execution samples.
-Repair only ordinary map refusal publication and join final real-Tk lifecycle
-with attributable observer/entrypoint and finite execution identities. Reuse
-supported source/guarded proof; do not rescan namespaces or add broad matrices.
-The182px/166px dialogue overflow is not a C087 dependency: ordinary movement is
-an explicitly allowed continuation. No unrelated layout or terminal-shell work.
-One connected1407 milestone is an operational proxy, not measured optimization.
+**Selected C088r1/G6/N3**,baseline/review1408,zero starts,first1409/by1411:
+repair the reported fitted Kotar dialogue182px/166px failure in the EXISTING Tk
+viewer, retaining source text/choices and restoring actual visible progression
+through supported farewell/one1019/dated Journal482/retained321A/ordinary movement.
+Trace the actual caller/page/frame budget before choosing the shared layout fix;
+no exception suppression, clipped choices, literal short-page substitution,
+illegible font or world-crop enlargement. Reuse existing source/presentation/
+delivery/owner/quest producers. Actual relevant fitted scales, precise changed-edge
+failure/exact restoration/same-action retry, finite execution pins and clean exit
+are intended-consumer acceptance; metrics/fixtures alone are intermediate.
+Known presentation bug repair, not more map acceptance or arbitrary-page/native
+admission/combat/door/overview/checkpoint campaign. Completed C054/C055 bounded
+contracts remain; do not resurrect exhausted work under a new name.
 
-Review:reviews/review-RE-C087-r1.md; verbatim r1 plan/reports and cycle-open
-disposition:reviews/archive/RE-C087/. Ready REVISION receipt LAST:
-reviews/transitions/RE-C087-r1-to-r2.json; recovery:
-reviews/transitions/RE-C087-r1-to-r2.pre-revision.json.
-Default verifies actual strategist bridge/verify-revision, preserves factual
-1407/all lessons/high-water136/count135 and canonical completed report, aligns
-ONE NEXT to C087r2/G6/N3 baseline1406/review1407,cycle1/10,interval0/3,
-first1408/by1410, then applies revise. No cycle close/reset/activation/reporter.
-REPORTS machine header alone advances; all remaining bytes stay verbatim.
-C081/C054/C086 remain COMPLETED;C082–C085 PARTIAL/parked;other verdicts unchanged.
-No user-only blocker/new approval gate; whole project incomplete; optimization
-UNMEASURED. UA IDs,LOOP,role/driver,STOP/mode/single-primary/input/root rules
-unchanged. Only operator clears STOP.
+Default verifies authentic bridge/verify-transition, preserves factual1408/all
+lessons/high-water136/count135 and both completed reports, aligns ONE NEXT to
+C088r1/G6/N3, activates then completes ONE verified closed-C087 @task report/ack
+BEFORE1409. No reporter for superseded r1. C081/C054/C086 stay COMPLETED;
+C082–C085 and other parked verdicts unchanged. Whole project incomplete.
+Two connected starts are an operational proxy; optimization UNMEASURED. No
+user-only blocker/new approval gate. UA IDs, LOOP, roles/drivers, STOP/mode/
+single-primary/input/protected-root rules unchanged. Only operator clears STOP.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "status": "pending",
+  "transition_id": "RE-C087-to-RE-C088",
+  "closed_cycle": "RE-C087",
+  "next_cycle": "RE-C088",
+  "original_plan_sha256": "0a98328ec09fdc0878cc8f788f122ee3d4f283c320b9d780cffb24d49318fc49",
+  "original_reports_sha256": "bc76ff4ccdfefa44f4d349c24c2547964f91766f4a12969b871d987c0d58dfd5",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C087/task-plan-r2.md",
+      "sha256": "0a98328ec09fdc0878cc8f788f122ee3d4f283c320b9d780cffb24d49318fc49"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C087/iteration-reports.md",
+      "sha256": "bc76ff4ccdfefa44f4d349c24c2547964f91766f4a12969b871d987c0d58dfd5"
+    }
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1407,
+      "iteration_id": "Iteration1407",
+      "cycle_id": "RE-C087",
+      "started_utc": "2026-10-29T05:49:43.337284+00:00"
+    },
+    {
+      "iteration": 1408,
+      "iteration_id": "Iteration1408",
+      "cycle_id": "RE-C087",
+      "started_utc": "2026-10-29T07:35:14.858650+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1407,
+      "iteration_id": "Iteration1407",
+      "cycle_id": "RE-C087",
+      "outcome": "completed",
+      "body_sha256": "17fc7eeccf04049910beb8d2aed7efcff1f2805fbf48a9a6eef09cdf4402b9a4"
+    },
+    {
+      "iteration": 1408,
+      "iteration_id": "Iteration1408",
+      "cycle_id": "RE-C087",
+      "outcome": "completed",
+      "body_sha256": "b077e62aa837696a3fbbdd951e2fc4745ed02ac15ddf830bfb2b51548ff5679c"
+    }
+  ],
+  "unchanged_owner_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "330fef09da4d60a55073c7ec66d72eadc8fd9d138e6399241b0b86b02f7e5760",
+    "reviews/workflow-status.json": "2381a5e0e6e4275d126b545830c8253e8b81f2655856724a73ac1f625a0ad5b5",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "0accff55d95ebb0d859b63ba029a8ee24ff693ea02f828b05db276febf2dc206",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3"
+  },
+  "note": "Verbatim final r2 and both starts/reports retained before owner replacement/reset. Prior r1 revision remains cycle_closed:false."
+}

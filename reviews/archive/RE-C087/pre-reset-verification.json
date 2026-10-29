@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "closed_cycle": "RE-C087",
+  "next_cycle": "RE-C088",
+  "archives_verified_before_reports_reset": true,
+  "final_plan_verbatim": true,
+  "all_started_iterations": [
+    1407,
+    1408
+  ],
+  "all_reported_iterations": [
+    1407,
+    1408
+  ],
+  "unfinished_iterations": [],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C087/task-plan-r2.md",
+      "sha256": "0a98328ec09fdc0878cc8f788f122ee3d4f283c320b9d780cffb24d49318fc49"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C087/iteration-reports.md",
+      "sha256": "bc76ff4ccdfefa44f4d349c24c2547964f91766f4a12969b871d987c0d58dfd5"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C087/closure.json",
+      "sha256": "55cba17ef900de3857efee3123755f2092e48ab8715d2b5ae49313db1296523b"
+    }
+  ],
+  "review_path": "reviews/review-RE-C087-r2.md",
+  "review_sha256": "80d6d0b3d06c4742b6f5915c71876b898785ba73dc743cb342d1a7e7cc363555",
+  "next_plan_sha256": "dfa1586794ceca49ccecd8ebae1dd6e7000c19e4e9d6ec1f28250478b2a27cfd",
+  "global_plan_sha256": "babf228381bd3dc96f0a1a7520593e8da6aeefef46458d6ce9d30aa1506033f3",
+  "user_actions_sha256": "6d24f8c5c5fabd631505465300721d282c455ac258a0496b5a5cc0d40722bc76",
+  "original_active_reports_sha256": "bc76ff4ccdfefa44f4d349c24c2547964f91766f4a12969b871d987c0d58dfd5",
+  "protected_owner_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "330fef09da4d60a55073c7ec66d72eadc8fd9d138e6399241b0b86b02f7e5760",
+    "reviews/workflow-status.json": "2381a5e0e6e4275d126b545830c8253e8b81f2655856724a73ac1f625a0ad5b5",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "0accff55d95ebb0d859b63ba029a8ee24ff693ea02f828b05db276febf2dc206",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3"
+  },
+  "finite_evidence_validation": {
+    "actual_pre_post_objects_equal": true,
+    "current_file_pins_verified": 13,
+    "selected_screenshot_hashes_verified": 7,
+    "same_id_exact_text_rows_verified": 21,
+    "guarded_artifact_sha256_verified": "df9fb18985d7192596079ae67c85f35a80abd3f63150f4e40be0bcabd70388f2",
+    "guarded_source_code_join_valid": true
+  },
+  "reporter_input_path": "reviews/archive/RE-C087/reporter-inputs.json",
+  "reporter_input_sha256": "da8dd9ef10a2a5590d38b24f8a1a109bd05530a2478cf4c7c179606a0b9360a5",
+  "note": "Selective visual/read/hash review only; no product/test/build/game rerun or role-execution attestation. Active reports unchanged until this verification was persisted."
+}

@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C087-to-RE-C088",
+  "closed_cycle": "RE-C087",
+  "next_cycle": "RE-C088",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C087-r2.md",
+  "review_sha256": "80d6d0b3d06c4742b6f5915c71876b898785ba73dc743cb342d1a7e7cc363555",
+  "next_plan_sha256": "dfa1586794ceca49ccecd8ebae1dd6e7000c19e4e9d6ec1f28250478b2a27cfd",
+  "global_plan_sha256": "babf228381bd3dc96f0a1a7520593e8da6aeefef46458d6ce9d30aa1506033f3",
+  "user_actions_sha256": "6d24f8c5c5fabd631505465300721d282c455ac258a0496b5a5cc0d40722bc76",
+  "reports_sha256": "0587bb44421f38a1a34828ba085f9b7df7b89ac632be431e4aec24aad20291fd",
+  "closure_path": "reviews/archive/RE-C087/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C087/task-plan-r2.md",
+      "sha256": "0a98328ec09fdc0878cc8f788f122ee3d4f283c320b9d780cffb24d49318fc49"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C087/iteration-reports.md",
+      "sha256": "bc76ff4ccdfefa44f4d349c24c2547964f91766f4a12969b871d987c0d58dfd5"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C087/closure.json",
+      "sha256": "55cba17ef900de3857efee3123755f2092e48ab8715d2b5ae49313db1296523b"
+    }
+  ],
+  "preserved_iterations": [
+    1407,
+    1408
+  ],
+  "counted_starts": 2,
+  "completed_iteration_ids": [
+    1407,
+    1408
+  ],
+  "partial_iteration_ids": [],
+  "unfinished_iterations": [],
+  "recovery_path": "reviews/transitions/RE-C087-to-RE-C088.pre-transition.json",
+  "pre_reset_verification_path": "reviews/archive/RE-C087/pre-reset-verification.json",
+  "pre_reset_verification_sha256": "cddc25c88a7cf7547d34798b93557db36dfab494e03b5d495b28f1cd94e3a495",
+  "reporter_input_path": "reviews/archive/RE-C087/reporter-inputs.json",
+  "reporter_input_sha256": "da8dd9ef10a2a5590d38b24f8a1a109bd05530a2478cf4c7c179606a0b9360a5",
+  "next_cycle_type": "Repair the reported fitted Kotar dialogue overflow and restore visible ordinary progression",
+  "next_cycle_N": 3,
+  "next_cycle_baseline": 1408,
+  "next_iteration": 1409,
+  "review_by_iteration": 1411,
+  "parent_actions": [
+    "Verify actual strategist bridge role, definition identity, successful execution, actual usage, nonempty result and overall execution verification. Persist authentic agent_id under default status ownership; this receipt is not role evidence.",
+    "Run python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C087-to-RE-C088.json.",
+    "Preserve factual Iteration1408, both completed canonical starts/reports and every lesson/high-water136/count135. Record C087 CLOSED COMPLETED2/10, all original five groups met, bounded PORT_ONLY static preview and detailed capture/dialog/state/finite-pin limits in review; prior r1 revision remains cycle_closed:false.",
+    "Align the sole Current NEXT to C088r1/G6/N3 baseline/review1408,cycle0/10,interval0/3,first1409,reviewby1411: exact reported fitted-dialogue failure repair through ordinary visible supported progression. Planned, not implemented by review. No parked native-action/map/overview/checkpoint reopening.",
+    "Activate verified genuine-cycle transition. Dispatch ONE existing re-results-reporter @task for closed C087 using immutable reporter inputs and fresh parent-clock valid UTC recorded_utc. Verify complete unique source-backed Russian result and authentic bridge, then acknowledge reported --cycle RE-C087 BEFORE1409. No reporter for superseded r1.",
+    "Re-read live STATE/NEXT, plan, status, mode, STOP/pause, ownership/single-primary, foreground/input and protected-root gates; continue only existing authorized native driver. No new user command, primary, role change or approval gate."
+  ],
+  "protected_owner_files_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": true,
+    "reviews/workflow-status.json": true,
+    "AUTONOMOUS_RE_RESULTS_RU.md": true,
+    "AUTONOMOUS_RE_LOOP.md": true
+  },
+  "reviewer_did_not_activate_dispatch_start_product_test_build_commit": true,
+  "user_only_blocker": null
+}

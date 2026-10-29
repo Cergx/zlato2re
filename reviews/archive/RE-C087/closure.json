@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C087",
+  "final_revision": 2,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "outcome": "All original five static-map readability acceptance groups achieved across1407–1408, including actual visible named refusal, same-action retry, readable desktop map/reopen, ordinary movement/clean Quit and finite actual pre/post pins; unchanged guarded source recovery safely joined.",
+  "baseline_iteration": 1406,
+  "review_baseline": 1407,
+  "review_budget": 3,
+  "interval_counts": [
+    1,
+    1
+  ],
+  "final_interval_iterations": [
+    1408
+  ],
+  "final_interval_consumed": 1,
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "unused_cycle_starts": 8,
+  "iteration_range": [
+    1407,
+    1408
+  ],
+  "iterations": [
+    1407,
+    1408
+  ],
+  "completed_iteration_ids": [
+    1407,
+    1408
+  ],
+  "partial_iteration_ids": [],
+  "unfinished_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1407,
+      "iteration_id": "Iteration1407",
+      "cycle_id": "RE-C087",
+      "started_utc": "2026-10-29T05:49:43.337284+00:00"
+    },
+    {
+      "iteration": 1408,
+      "iteration_id": "Iteration1408",
+      "cycle_id": "RE-C087",
+      "started_utc": "2026-10-29T07:35:14.858650+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1407,
+      "iteration_id": "Iteration1407",
+      "cycle_id": "RE-C087",
+      "outcome": "completed",
+      "body_sha256": "17fc7eeccf04049910beb8d2aed7efcff1f2805fbf48a9a6eef09cdf4402b9a4"
+    },
+    {
+      "iteration": 1408,
+      "iteration_id": "Iteration1408",
+      "cycle_id": "RE-C087",
+      "outcome": "completed",
+      "body_sha256": "b077e62aa837696a3fbbdd951e2fc4745ed02ac15ddf830bfb2b51548ff5679c"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C087/task-plan-r2.md",
+      "sha256": "0a98328ec09fdc0878cc8f788f122ee3d4f283c320b9d780cffb24d49318fc49"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C087/iteration-reports.md",
+      "sha256": "bc76ff4ccdfefa44f4d349c24c2547964f91766f4a12969b871d987c0d58dfd5"
+    }
+  ],
+  "review_path": "reviews/review-RE-C087-r2.md",
+  "snapshot_reconciliation": "Final r2 task-plan has one-start snapshot; report preamble zero-start. Actual two canonical completed starts/reports preserved verbatim. r1 completed milestone retained with full-acceptance qualification; prior revision closure stays cycle_closed:false.",
+  "qualification": "PORT_ONLY static preview; no native map lookup/font/location/routes/travel. Sampled owner has money/item812, empty script/quest/diary, active progressing clock. First window-only crop transitional; later full desktop is first-open visual proof. Dialog closed by WM_CLOSE fallback, not proven OK activation. Finite map pins, not exhaustive world/import audit.",
+  "optimization": "UNMEASURED; two connected starts are workload proxy, not matched speed/cost comparison.",
+  "successor_cycle": "RE-C088",
+  "successor_type": "Repair the reported fitted Kotar dialogue overflow and restore visible ordinary progression",
+  "successor_is_distinct": "Known182/166 presentation failure repair in existing Tk conversation path; not more map acceptance, arbitrary-page fitting, exhausted native action/overview or checkpoint campaign."
+}

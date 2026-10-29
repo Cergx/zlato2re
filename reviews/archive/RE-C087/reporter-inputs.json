@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "closed_cycle": "RE-C087",
+  "cycle_status": "completed",
+  "acceptance_met": true,
+  "project_complete": false,
+  "iteration_range": [
+    1407,
+    1408
+  ],
+  "counted_iterations": 2,
+  "final_revision": 2,
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "review_path": "reviews/review-RE-C087-r2.md",
+  "plan_path": "reviews/archive/RE-C087/task-plan-r2.md",
+  "reports_path": "reviews/archive/RE-C087/iteration-reports.md",
+  "closure_path": "reviews/archive/RE-C087/closure.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1407.json",
+    "evidence/product-iteration-1408.json",
+    "runs/iteration1408-c087-map-refusal/viewer-scale2/globalmap-ui-acceptance.json",
+    "runs/iteration1407-c087-globalmap-name-join/guarded-source-refusal.json"
+  ],
+  "required_report_content": [
+    "C087 closes COMPLETED original five acceptance groups met, two canonically completed starts1407–1408, eight ceiling starts unused. r1 qualification retained; its superseded revision is not another cycle close. Whole project incomplete.",
+    "Existing static map shows21 packaged readable Cyrillic region names through exact same-ID/comment-text association to sdb\\user_interface.sdb, not numeric-key coincidence or proven native lookup.",
+    "Actual final Tk shows precise foreground named missing-table refusal before partial map/photo publication; identical Pak.read callable restored, SAME button/command retries in SAME process. Dialog cleanup used verified WM_CLOSE fallback, not proven OK-button activation.",
+    "First/reopened full-desktop captures show complete readable800x600 map; first window-only crop is transitional and is not first-open visual proof. Supported sampled owner Hero/money1000/item812, empty script/quest/diary and active clock control preserved; clock advances normally, not frozen or earned-world parity.",
+    "Actual Right binding moves2088,1566→2100,1566 after reopen and actual Quit destroys root cleanly. All five retained phases PASS with no callback/driver errors. These are real Tk widget/binding invocations, not physical pointer accessibility or native gameplay.",
+    "Unchanged1407 guarded required-member removal,44 unaffected member cross-checks, exact SAME-path byte restoration and fresh-reader/render recovery safely reused because source/member/renderer/text-reader hashes match. Finite actual pre/post map-surface identities agree; reviewer rehashed13 current entries and seven screenshot hashes. Not exhaustive subsystem/world/import audit.",
+    "No native map lookup/font/layout/current location/discovery/selection/routes/travel; static calculated PORT_ONLY only. No native game/DXWnd launch. Focused15 is retained1407 result, not rerun1408 or by reviewer. No optimization timing/cost comparison; UNMEASURED.",
+    "Successor C088r1/G6/N3 baseline/review1408,zero starts,first1409/reviewby1411 is PLANNED repair of reported182px-required/166px-available fitted Kotar dialogue overflow and visible supported progression, not yet implemented or a map/native-action/overview/checkpoint reopening.",
+    "C081/C054/C086 completed unchanged; C082–C085 and all other parked verdicts unchanged. No user action needed; optional UA-C023-ATTACH dormant, UA-OMO-VERSION fulfilled."
+  ],
+  "new_gameplay": "Improved existing static map readability and visible fail-closed UI recovery; no new travel, combat, quest or native gameplay action.",
+  "classification": "Actual configured Tk calculated PORT_ONLY static map, bounded admitted state; source content crosswalk not native map lookup.",
+  "optimization": "UNMEASURED",
+  "successor_plan": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "successor_context_only": "C088r1/G6/N3 baseline/review1408,zero starts,next1409/reviewby1411; known fitted-dialogue bug repair, not delivered yet.",
+  "user_check": "Сейчас помощь пользователя не требуется. Existing map control opens readable static labels; do not ask for a game/PID to close parked gates.",
+  "parent_dispatch_requirement": "After verified strategist bridge and successor activation, ONE existing re-results-reporter @task with fresh parent-clock valid UTC recorded_utc; verify complete unique result/bridge and acknowledge reported --cycle RE-C087 BEFORE1409. Reporter has no clock and must not invent timestamp.",
+  "reporter_ownership": "RESULTS_RU and reporter-owned artifacts only; explicitly read AGENTS/workflow, no STATE/plans/code/evidence/tests/builds/game/agents.",
+  "archive_hashes": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C087/task-plan-r2.md",
+      "sha256": "0a98328ec09fdc0878cc8f788f122ee3d4f283c320b9d780cffb24d49318fc49"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C087/iteration-reports.md",
+      "sha256": "bc76ff4ccdfefa44f4d349c24c2547964f91766f4a12969b871d987c0d58dfd5"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C087/closure.json",
+      "sha256": "55cba17ef900de3857efee3123755f2092e48ab8715d2b5ae49313db1296523b"
+    }
+  ]
+}
