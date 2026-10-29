@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "status": "verified_before_reports_reset",
+  "closed_cycle": "RE-C090",
+  "next_cycle": "RE-C091",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C090/task-plan-r1.md",
+      "sha256": "8a8a00777878dfcafbd8a0d14b189aefaa65db4a621af046eb758d6fbfa645c4"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C090/iteration-reports.md",
+      "sha256": "1741fdc83bff3094a80175706b6c60e8de903375d2bac77ddd251d2226008186"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C090/closure.json",
+      "sha256": "5878c31d704c69ec3b85ab5f682b4262c00799a3581f0bb9f933fd427102abcd"
+    }
+  ],
+  "original_plan_byte_equal_to_archive": true,
+  "original_reports_byte_equal_to_archive": true,
+  "canonical_starts_preserved": [
+    1413
+  ],
+  "canonical_reports_preserved": [
+    1413
+  ],
+  "next_plan_metadata": {
+    "cycle_id": "RE-C091",
+    "revision": 1,
+    "status": "active",
+    "type": "Explicit atomic fresh RL_5 scenario restart",
+    "global_milestone": "G2",
+    "baseline_iteration": 1413,
+    "review_baseline": 1413,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C090-r1.md"
+  },
+  "review_sha256": "7bbb1198e01c6b9585517c9140fb0a6bf72f96aac178f44f30dedda85735c2eb",
+  "reporter_input_sha256": "e291c4d5ddcbb9c46e29374e31cda3a89408ecdbad405666a5bd9594362eeca6",
+  "protected_owner_hashes_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "4d9ef03d8ddc8460780eed7c23c42eccd7faac663fa08d493f6350553734cb62",
+    "reviews/workflow-status.json": "7add568b0f15e66ff54e676135ccc4bb3644be677fc68525afacc6c0e3ba12b1",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "9803fb25240dce04ae2414ec3cd081a2a46a7d89e41fc49e236e0a84ad12ff9d",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "replay/input_play.py": "184495be13afa6c3d4e7181fb031503ef2fd9cbe027560cbd8082d039d2076fb",
+    "evidence/product-iteration-1413.json": "e692100a848710b41069283510544c4dadbb6110263c6bf0d7a8a226571ab42b",
+    "evidence/client-dialogue-cs-20261004.json": "3125d5f6b7b9ed00098b8d70801fd4c7612f1fefc67f34297271d3bcfc451523"
+  },
+  "note": "Plan/archives/review/reporter inputs parsed and hashed;REPORTS not reset until this verified record exists. Pending workflow fields remain default-owned. No product test/build run."
+}

@@ -866,27 +866,60 @@ reviews/transitions/RE-C089-to-RE-C090.pre-transition.json.
 Ready genuine-cycle receipt LAST:reviews/transitions/RE-C089-to-RE-C090.json.
 Required closed-C089 reporter inputs:reviews/archive/RE-C089/reporter-inputs.json.
 
-**Selected C090r1/G5/N4**,baseline/review1412,zero starts,next1413/by1416:
-NEW explicit atomic same-window RL_5 checkpoint load in EXISTING ordinary Tk.
-Reuse schema2/resource producer,current startup-resume/spatial/party consumers
-and terminal candidate semantics; privately prepare mover/admission/derived
-state before coherent publication. Restore progressed world/float/cell/heading/
-camera/follow,roster/overrides/retained named order including removed-member
-code0 and code1-after0 boundaries;refresh current-camera target,reunite exactly
-once and continue movement. Actual BOTH-scale intended consumer,precise fault/
-EXACT callable/SAME-action retry,corrupt-file/EXACT SAME-path retry and stale-
-callback refusal required. No new codec/app/world save; C076 terminal and C042
-fresh-process acceptance are not reopened or upgraded; C089 is already closed.
+**RE-C090 CLOSED COMPLETED finalr1/G5**,acceptance_met:true,1413=1/10.
+One canonical COMPLETED start/report,no unfinished/partial/failed/interrupted/
+research-only IDs. Baseline/review1412,N4,interval1/4;nine ceiling starts unused.
+All five ORIGINAL same-window RL_5 Load groups met in attempt20:both fitted
+scales restore changed spatial/roster/override/named-order/flag state in the
+SAME viewer,including code0/flag1,code1-after0/flag1 and one-member code1/no-flag.
+Both absent-member boundaries reload over rejoined party,current-camera
+reunion adds exactly one member,preserves order,then dismissal/walking continue.
+Real candidate restore_position fault AFTER private application and BEFORE
+publication preserves supported state/frame/photo/widget/good bytes;EXACT
+callable/SAME visible Load retries. Separate truncated/foreign file refusals,
+EXACT SAME-path restoration/SAME-action retry pass. Old568 callback is no-op;
+active/unsettled eligibility plus direct-handler refusal are not pointer input.
 
-Default verifies authentic bridge/verify-transition,preserves factual1412/all
-lessons/high-water136/count135 and both canonical outcomes,aligns ONE NEXT,
-activates. Then ONE verified existing @task closed-C089 report/ack with fresh
-parent-clock recorded_utc BEFORE1413. C088/C087/C086/C081/C055/C054 stay
-COMPLETED; C082–C085/other parked verdicts unchanged. G5/G6/project incomplete;
-optimization UNMEASURED. No user-only blocker/new approval gate. UA IDs,LOOP,
-roles/drivers,STOP/mode/single-primary/input/protected-root rules unchanged.
-1412 input clearance is not perpetual;only operator clears STOP. Continue only
-existing authorized native driver after reporting and common live gates.
+Reviewer independently reconstructed16 raw document/live joins,hashed76 PNGs
+and five saved documents PER scale;20 explicit current/execution source pins,
+seven archives,host/save/nine resource identities agree. Each route57 Win32
+POINTER actions/362 target gates;no keyboard delivery claim. Visible Quit uses
+Button.invoke(),not Win32 pointer;root destroyed,timers cleared,wrapper returned,
+audio uninitialized. Attempt19's top PASS coexists with false dynamic-module-
+equality flag;common hashes match. Final20 preserves14 baseline module hashes
+plus records17 late scale1 names;scale2 preserves31/no additions. This is finite
+FILE identity,not identical import populations/loaded-bytecode/exhaustive audit.
+No full-suite or reviewer-run product test claim. Readiness/marker corrections in
+1413 are exercised by final20;retained observer failures are not extra starts.
+Calculated CAPTURED/ADMITTED/PORT_ONLY only;no native world/save/AI/input parity.
+Optimization UNMEASURED. C089 and every earlier verdict remain unchanged.
+Review:reviews/review-RE-C090-r1.md;verbatim inputs/closure/reporter inputs:
+reviews/archive/RE-C090/. Recovery:
+reviews/transitions/RE-C090-to-RE-C091.pre-transition.json.
+Ready genuine-cycle receipt LAST:reviews/transitions/RE-C090-to-RE-C091.json.
+
+**Selected C091r1/G2/N3**,baseline/review1413,zero starts,next1414/by1416:
+NEW explicit atomic fresh RL_5 scenario Restart in EXISTING ordinary viewer.
+Prepare current configured startup movement/admission/roster/fresh dialogue/
+order state privately,then replace progressed state coherently without touching
+the saved checkpoint. Actual BOTH-scale authored fresh play/walk,precise fault/
+EXACT callable/SAME Restart retry,real required-input refusal/exact restoration,
+stale callback/refusal,then existing Load restores prior progression once.
+No temporary initial checkpoint,manual live-field reset,new codec/app,native
+New Game/world reset,C058 Kotar restart acceptance or C090 recertification.
+Bounded payoff:start→progress→save→reset→load;not a newly recovered subsystem.
+Reuse accepted producers/callers and final observer mechanics;do not schedule
+unchanged matrices or another foreground/Orca investigation.
+
+Default verifies authentic bridge/verify-transition,preserves factual1413/all
+lessons/high-water136/count135 and canonical report,aligns ONE NEXT,activates.
+Then ONE verified existing @task closed-C090 report/ack with fresh parent-clock
+recorded_utc BEFORE1414. C089/C088/C087/C086/C081/C055/C054 stay COMPLETED;
+C082–C085/other parked verdicts unchanged. G5/G6/project incomplete;optimization
+UNMEASURED. No user-only blocker/new approval gate. UA IDs,LOOP,roles/drivers,
+STOP/mode/single-primary/input/protected roots unchanged.1413 input clearance
+is not perpetual;only operator clears STOP. Continue existing authorized driver
+after reporting and common live gates.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched

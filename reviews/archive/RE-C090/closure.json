@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C090",
+  "final_revision": 1,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "outcome": "All five original groups met: explicit atomic same-window RL_5 Load, both fitted-scale changed spatial/party/order/flag joins, both absent-member reload/reunion/continued movement, prepublication candidate-mover fault and truncated/foreign same-action retries, stale callback, finite identity and visible/invoked clean Quit.",
+  "baseline_iteration": 1412,
+  "review_baseline": 1412,
+  "review_budget": 4,
+  "interval_counts": [
+    1
+  ],
+  "final_interval_iterations": [
+    1413
+  ],
+  "final_interval_consumed": 1,
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_cycle_starts": 9,
+  "iteration_range": [
+    1413,
+    1413
+  ],
+  "iterations": [
+    1413
+  ],
+  "completed_iteration_ids": [
+    1413
+  ],
+  "partial_iteration_ids": [],
+  "unfinished_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1413,
+      "iteration_id": "Iteration1413",
+      "cycle_id": "RE-C090",
+      "started_utc": "2026-10-29T16:17:57.819552+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1413,
+      "iteration_id": "Iteration1413",
+      "cycle_id": "RE-C090",
+      "outcome": "completed",
+      "body_sha256": "47a96b52aacd2f17366cb861406405f73791355eeeab4638bedefca64b6d48ed"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C090/task-plan-r1.md",
+      "sha256": "8a8a00777878dfcafbd8a0d14b189aefaa65db4a621af046eb758d6fbfa645c4"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C090/iteration-reports.md",
+      "sha256": "1741fdc83bff3094a80175706b6c60e8de903375d2bac77ddd251d2226008186"
+    }
+  ],
+  "review_path": "reviews/review-RE-C090-r1.md",
+  "snapshot_reconciliation": "Final r1 plan and active REPORTS preamble retain zero-start snapshots; canonical markers give COMPLETED1413,cycle1/10,interval1/4. Preserve all bytes and report body verbatim. Attempts15-20 are not additional starts.",
+  "qualification": "Calculated CAPTURED/ADMITTED/PORT_ONLY only; actual route has pointer input, no demonstrated keyboard delivery. Quit is visible Button.invoke(), not Win32 pointer input. Baseline module FILE hashes preserved, not identical dynamic import sets or exhaustive audit. No native world/save/AI/admission parity.",
+  "optimization": "UNMEASURED; no matched baseline for CPU/time/token/cost or speedup.",
+  "successor_cycle": "RE-C091",
+  "successor_type": "Explicit atomic fresh RL_5 scenario restart",
+  "successor_is_distinct": "New destructive fresh-session action from current configured startup producers in existing spatial/party viewer; not C058 Kotar restart acceptance, C090 Load recertification, native New Game/world reset or any parked campaign."
+}

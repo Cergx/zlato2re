@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C090-to-RE-C091",
+  "closed_cycle": "RE-C090",
+  "next_cycle": "RE-C091",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C090-r1.md",
+  "review_sha256": "7bbb1198e01c6b9585517c9140fb0a6bf72f96aac178f44f30dedda85735c2eb",
+  "next_plan_sha256": "a173d7811521f72de0af1b1b4bbc088c655a367bec269de41c5d90fa77a91d60",
+  "global_plan_sha256": "fd71c42328d06ac65aeb4380ab65de2b7ceedcad5ca31e2cffadd78274f7dafa",
+  "user_actions_sha256": "6bdc511e9224bc7486b0c816abaabbe5575b969b7cdd010b08c77b8c7fca6037",
+  "reports_sha256": "36cecfed2f371e42ee59882903b67faef466fb33764f1872f2108f159f0204a7",
+  "closure_path": "reviews/archive/RE-C090/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C090/task-plan-r1.md",
+      "sha256": "8a8a00777878dfcafbd8a0d14b189aefaa65db4a621af046eb758d6fbfa645c4"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C090/iteration-reports.md",
+      "sha256": "1741fdc83bff3094a80175706b6c60e8de903375d2bac77ddd251d2226008186"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C090/closure.json",
+      "sha256": "5878c31d704c69ec3b85ab5f682b4262c00799a3581f0bb9f933fd427102abcd"
+    }
+  ],
+  "preserved_iterations": [
+    1413
+  ],
+  "counted_starts": 1,
+  "completed_iteration_ids": [
+    1413
+  ],
+  "partial_iteration_ids": [],
+  "unfinished_iterations": [],
+  "recovery_path": "reviews/transitions/RE-C090-to-RE-C091.pre-transition.json",
+  "pre_reset_verification_path": "reviews/archive/RE-C090/pre-reset-verification.json",
+  "pre_reset_verification_sha256": "5261f0e66e85fa73c2fff48e77034a3adc56157bd2b8358294749f1efcf6b8e6",
+  "reporter_input_path": "reviews/archive/RE-C090/reporter-inputs.json",
+  "reporter_input_sha256": "e291c4d5ddcbb9c46e29374e31cda3a89408ecdbad405666a5bd9594362eeca6",
+  "next_cycle_type": "Explicit atomic fresh RL_5 scenario restart",
+  "next_cycle_N": 3,
+  "next_cycle_baseline": 1413,
+  "next_iteration": 1414,
+  "review_by_iteration": 1416,
+  "parent_actions": [
+    "Verify authentic strategist bridge exact role,definition identity,successful execution,actual usage,nonempty result and execution verification. Persist actual agent_id under default status ownership;this receipt is not role evidence.",
+    "Run python -B tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C090-to-RE-C091.json.",
+    "Preserve factual Iteration1413,canonical COMPLETED body and all historical verdicts/starts/lessons/high-water136/count135. Record C090 CLOSED COMPLETED1/10,interval1/4,all original groups met,bounded calculated PORT_ONLY. Qualify actual input as POINTER only;Quit visible Button.invoke(),not Win32 pointer. Module baseline FILE hashes preserved,not equal dynamic populations/exhaustive audit. G5/G6/project incomplete.",
+    "Align sole Current NEXT to planned C091r1/G2/N3 baseline/review1413,cycle0/10,interval0/3,first1414,reviewby1416:NEW atomic fresh RL_5 scenario Restart from configured startup producers without touching checkpoint,then authored fresh play/walk and existing Load continuation. Not delivered or native world reset/C058 restart/C090 recertification.",
+    "Activate verified genuine-cycle transition. Dispatch ONE existing re-results-reporter @task for closed C090 with immutable reporter inputs and fresh parent-clock valid UTC recorded_utc. Verify unique complete source-backed Russian result and authentic bridge,then reported --cycle RE-C090 BEFORE1414.",
+    "Re-read live STATE/NEXT,plan/status,STOP/pause,mode,ownership/single-primary,foreground/input and protected-root gates.1413 clearance is not perpetual. Continue only existing authorized native driver;no new approval gate,primary,role or driver."
+  ],
+  "protected_owner_files_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": true,
+    "reviews/workflow-status.json": true,
+    "AUTONOMOUS_RE_RESULTS_RU.md": true,
+    "AUTONOMOUS_RE_LOOP.md": true,
+    "replay/input_play.py": true,
+    "evidence/product-iteration-1413.json": true,
+    "evidence/client-dialogue-cs-20261004.json": true
+  },
+  "reviewer_did_not_activate_dispatch_start_product_test_build_commit": true,
+  "user_only_blocker": null
+}

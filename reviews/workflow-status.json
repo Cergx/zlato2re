@@ -1,16 +1,11 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C090",
+  "active_cycle": "RE-C091",
   "last_transition": {
-    "id": "RE-C089-to-RE-C090",
-    "receipt": "reviews/transitions/RE-C089-to-RE-C090.json"
+    "id": "RE-C090-to-RE-C091",
+    "receipt": "reviews/transitions/RE-C090-to-RE-C091.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C090",
-    "reason": "C090 original acceptance achieved: actual ordinary Tk same-window RL_5 schema-2 Load passed at fitted scales 1 and 2, including joined state replacement, both absent-member routes and reunion, active/unsettled refusal, prepublication fault and corrupt/foreign same-action retries, post-load movement, stable input/source pins, and clean Quit. Review before another RE start.",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "status": "pending",
+  "transition_id": "RE-C090-to-RE-C091",
+  "closed_cycle": "RE-C090",
+  "next_cycle": "RE-C091",
+  "original_plan_sha256": "8a8a00777878dfcafbd8a0d14b189aefaa65db4a621af046eb758d6fbfa645c4",
+  "original_reports_sha256": "1741fdc83bff3094a80175706b6c60e8de903375d2bac77ddd251d2226008186",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C090/task-plan-r1.md",
+      "sha256": "8a8a00777878dfcafbd8a0d14b189aefaa65db4a621af046eb758d6fbfa645c4"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C090/iteration-reports.md",
+      "sha256": "1741fdc83bff3094a80175706b6c60e8de903375d2bac77ddd251d2226008186"
+    }
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1413,
+      "iteration_id": "Iteration1413",
+      "cycle_id": "RE-C090",
+      "started_utc": "2026-10-29T16:17:57.819552+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1413,
+      "iteration_id": "Iteration1413",
+      "cycle_id": "RE-C090",
+      "outcome": "completed",
+      "body_sha256": "47a96b52aacd2f17366cb861406405f73791355eeeab4638bedefca64b6d48ed"
+    }
+  ],
+  "unchanged_owner_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "4d9ef03d8ddc8460780eed7c23c42eccd7faac663fa08d493f6350553734cb62",
+    "reviews/workflow-status.json": "7add568b0f15e66ff54e676135ccc4bb3644be677fc68525afacc6c0e3ba12b1",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "9803fb25240dce04ae2414ec3cd081a2a46a7d89e41fc49e236e0a84ad12ff9d",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "replay/input_play.py": "184495be13afa6c3d4e7181fb031503ef2fd9cbe027560cbd8082d039d2076fb",
+    "evidence/product-iteration-1413.json": "e692100a848710b41069283510544c4dadbb6110263c6bf0d7a8a226571ab42b",
+    "evidence/client-dialogue-cs-20261004.json": "3125d5f6b7b9ed00098b8d70801fd4c7612f1fefc67f34297271d3bcfc451523"
+  },
+  "note": "Verbatim archives independently byte-verified before replacing plans or resetting REPORTS. One COMPLETED start1413, cycle1/10, interval1/4; stale zero-start preambles remain verbatim. REPORTS reset is strategist-only protocol ownership per AGENTS/workflow and the standing C028 authority resolution in STATE; no canonical entry is edited."
+}

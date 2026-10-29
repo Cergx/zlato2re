@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "closed_cycle": "RE-C090",
+  "cycle_status": "completed",
+  "acceptance_met": true,
+  "project_complete": false,
+  "iteration_range": [
+    1413,
+    1413
+  ],
+  "counted_iterations": 1,
+  "final_revision": 1,
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "review_path": "reviews/review-RE-C090-r1.md",
+  "plan_path": "reviews/archive/RE-C090/task-plan-r1.md",
+  "reports_path": "reviews/archive/RE-C090/iteration-reports.md",
+  "closure_path": "reviews/archive/RE-C090/closure.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1413.json",
+    "runs/iteration1413-c090-same-window-load/attempt20/acceptance.json",
+    "runs/iteration1413-c090-same-window-load/attempt20/viewer-scale1/manifest.json",
+    "runs/iteration1413-c090-same-window-load/attempt20/viewer-scale2/manifest.json"
+  ],
+  "required_report_content": [
+    "C090 closes COMPLETED finalr1/G5 after one canonical COMPLETED1413;cycle1/10,interval1/4,baseline/review1412,N4,nine ceiling starts unused. All five ORIGINAL groups met; G5/G6/project incomplete.",
+    "New visible same-window RL_5 Load restores saved noninitial world/float/cell/heading/camera/follow,roster,overrides,named order/flag at BOTH fitted scales in ordinary Tk. Both absent-member code0/flag1 and code1-after0/flag1 reload/reunite exactly once and continue walking; one-member code1/no-flag accepted.",
+    "One actual candidate restore_position fault AFTER private preparation and BEFORE publication preserves supported state/frame/photo/widget/good bytes; exact callable restored and same visible Load retries. Separate truncated/foreign resource fingerprint refusal,exact SAME-path restoration/SAME-action retries. Active/unsettled captured handler refusal and old568 no-op are not pointer/key input.",
+    "Each scale57 Win32 POINTER inputs,362 target gates,76 images,8 joins,5 raw saved documents; all screenshot/document hashes and20 explicit source execution/current pins checked by reviewer. No keyboard delivery claim despite broad product evidence boolean. Visible Quit is Button.invoke(),not Win32 input;root destroyed,mainloop wrapper returned,timers cleared,audio uninitialized.",
+    "Attempt19 top PASS is insufficient:scale1 module-population equality flag false with matching common file hashes and explicit sources. Final20 preserves14 baseline FILE module hashes and records17 lazy imports;scale2 preserves31/no additions. Finite source/archive/config/save/resource identities,not exhaustive imported-bytecode/world audit. Both attempts remain retained; attempts inside1413 are not extra starts.",
+    "Readiness/marker repairs during1413 are exercised in final20. Parent records focused19/15/29 and compile checks,not full-suite/reviewer product rerun. Calculated CAPTURED/ADMITTED/PORT_ONLY only,no native game/DXWnd,world/save/admission/AI/input/layout parity. Optimization UNMEASURED.",
+    "Successor C091r1/G2/N3 baseline/review1413,zero starts,first1414/by1416 plans NEW explicit fresh RL_5 scenario Restart from configured startup producers without touching saved checkpoint,then authored play/walk and existing Load continuation. Planned,not implemented;not C058 parked Kotar restart or C090 recertification. Other verdicts unchanged."
+  ],
+  "new_gameplay": "New in-session calculated RL_5 Load action with spatial/party/order replacement and supported movement/reunion continuation; not a native subsystem or world save.",
+  "classification": "Actual ordinary Tk calculated PORT_ONLY with captured/admitted identity and source-backed authored state.",
+  "optimization": "UNMEASURED",
+  "successor_plan": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "successor_context_only": "C091r1/G2/N3,baseline/review1413,zero starts,next1414/by1416:new atomic fresh RL_5 scenario restart,planned not delivered.",
+  "user_check": "Сейчас помощь пользователя не требуется. Не требовать игру/PID; разрешение ввода1413 не бессрочно.",
+  "parent_dispatch_requirement": "After authentic strategist bridge and successor activation,ONE existing re-results-reporter @task with fresh parent-clock valid UTC recorded_utc;verify unique complete Russian result and authentic bridge,then reported --cycle RE-C090 BEFORE1414. No timestamp invented here.",
+  "reporter_ownership": "RESULTS_RU and own artifacts only;explicit AGENTS/workflow reads;no STATE/plans/code/evidence/tests/builds/game/agents.",
+  "archive_hashes": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C090/task-plan-r1.md",
+      "sha256": "8a8a00777878dfcafbd8a0d14b189aefaa65db4a621af046eb758d6fbfa645c4"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C090/iteration-reports.md",
+      "sha256": "1741fdc83bff3094a80175706b6c60e8de903375d2bac77ddd251d2226008186"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C090/closure.json",
+      "sha256": "5878c31d704c69ec3b85ab5f682b4262c00799a3581f0bb9f933fd427102abcd"
+    }
+  ]
+}
