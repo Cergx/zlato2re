@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C084","revision":1,"status":"active","type":"One native-backed reversible environment-door interaction in the existing L1_3 playable session","global_milestone":"G2","baseline_iteration":1382,"review_baseline":1382,"N":4,"latest_review":"reviews/review-RE-C083-r3.md"} -->
+<!-- re-plan {"cycle_id":"RE-C084","revision":2,"status":"active","type":"One native-backed reversible environment-door interaction in the existing L1_3 playable session","global_milestone":"G2","baseline_iteration":1382,"review_baseline":1386,"N":3,"latest_review":"reviews/review-RE-C084-r1.md"} -->
 
 # RE-C084 — Make one environment door interactive
 
@@ -13,12 +13,12 @@ toggle, raw field editor, trigger-name guess or detached fixture is not this out
 Presentation may remain explicitly PORT_ONLY; action/state semantics may not be
 invented. This is environment interaction, not attack-input or equipment research.
 
-C084r1/G2/N4, baseline/review1382; zero starts/reports, cycle0/10,
-interval0/4; first1383, scheduled review no later than1386. N4 is a maximum
-between reviews, not four required fragments or a feasibility promise.
-All unique substantive starts count, including failed/interrupted work; cycle max10.
-Default may repair queries/harnesses and follow local required dependencies inside
-the joined stage without a review after each obstacle.
+C084r2/G2/N3, original baseline1382/review1386; all four PARTIAL
+starts/reports1383–1386 preserved, cycle4/10, interval0/3; first1387,
+scheduled review no later than1389 at7/10. None unfinished/failed/interrupted.
+N3 is a maximum between reviews, not three required research fragments.
+All unique substantive starts count; cycle max10. Default may repair local
+queries/harnesses and follow required dependencies inside the joined stage.
 
 C083 CLOSED PARTIAL finalr3/G3,1373–1382=10/10, all ten PARTIAL, none unfinished,
 acceptance_met:false/project_complete:false. No native-backed attack, LIFE change
@@ -40,11 +40,14 @@ COMPLETED with zero open original gates. Other parked outcomes retain verdicts.
    resolver; historical absolute paths are not current configuration. Serialized
    trigger names and temporal field changes do not prove polarity, clickability,
    current identity or collision. The old coordinate is not an admitted target.
-3. Establish same-instance before/input/after and reverse input/result with a
-   bound door and fresh visual identity. Recover only the consumed native action,
-   eligibility, state and visible-result branch needed to calculate the action.
-   No forced state writes, script-trigger injection, lock bypass, actor relocation,
-   arbitrary mode values or captured-endpoint replay to manufacture admission.
+3. Bind a fresh native instance through read-only identity/state and visual/hover
+   observation FIRST. Full reverse semantics are a product acceptance gate, not a
+   prerequisite to every observational runtime launch. Ordinary button input still
+   requires a current bound door and an evidenced safety/admission assessment:
+   no ambiguous actor/attack/travel target, locked/unsupported action or forced mode.
+   Retain same-instance before/input/settled-after and reverse input/settled-result.
+   Recover only the consumed action/eligibility/state/result branch; no state writes,
+   trigger injection, lock bypass, relocation or captured-endpoint admission.
 4. Reuse existing L1_3 viewer/session, scene resource/render path, input mapping,
    current owner, Kotar session/effects/Journal and supported movement. Add the
    bounded action to that consumer, not a new viewer, terminal or separate world.
@@ -58,19 +61,33 @@ COMPLETED with zero open original gates. Other parked outcomes retain verdicts.
 ## Joined dependent execution
 
 One coherent stage spans required input producer → supported implementation →
-intended consumer. Inspect retained leads selectively and acquire a fresh current
-identity/ordinary reversible action contract. Group missing values in the same
-native case instead of one observer/start per field. Safe legitimate native input
-only under live mode/foreground/ownership gates. Retain actual action boundaries,
-independent door-state observations and visible before/after/reverse results.
+intended consumer. R1 spent four starts on publication/slot/helper relationships
+without a current door or ordinary input/result. Do not continue helper-by-helper
+or call a stored-pointer/direct-caller query a full consumer search. Iter1386
+revisited FUN_120c1ef8; it did not resolve the slot+0x04 receiver/target requested
+by1385. Empty decompile headings and branch-target byte strings are query limits.
 
-As soon as the bounded contract closes, implement immediately in the existing
-viewer/session and run the complete joined route below. Local repairs and
-accounting are part of that work, not separate acceptance-recap starts. An
-unsupported door/locked case may be refused honestly; it is not permission to
-force a useful case. If the route materially depends on an exhausted parked
-producer, identify that exact dependency and request early review rather than
-silently reopening it. No attendance-only probe/polling starts.
+Use the retained configured L1_3 launch/load and gated capture path for ONE joined
+fresh case: identify a visible candidate from the current frame, correlate its
+resource/instance and selected-player context using read-only observations, inspect
+ordinary hover/admission feedback, then assess safe ordinary interaction. No old
+fixture coordinate/PID/address can authorize input. Observation-only capture does
+not require a pre-proven reverse transition; do not circularly forbid acquiring
+the missing contract. If input cannot be safely admitted, retain the exact reason.
+
+For an eligible case, bracket the ordinary action, settle, independently read
+state/result and reverse with fresh identity gates. Resolve only ambiguities
+consumed by that case using targeted static analysis; several related queries
+belong in the SAME stage, not one start per helper or already-known caller.
+No observation or click is itself proof of polarity, collision or reversibility.
+
+As soon as the contract closes, implement immediately in the existing viewer/
+session and run the complete unchanged route below. No recap-only start, general
+observer framework, full door engine or repeated identical refusal. A safe-case
+failure may motivate a genuinely distinct supported in-plan method, not forced
+admission. Essential exhausted parked dependencies, material route invalidation
+or repeated equivalent failures with no useful alternative require early review;
+do not spend N as a quota. No attendance-only probe/polling starts.
 
 ## Observable intended-consumer acceptance
 
@@ -117,8 +134,8 @@ attack reopening disguised as a door prerequisite.
 Review early only for achieved outcome, material route/scope invalidation,
 necessary protected-file change or repeated equivalent failure with no useful
 supported in-plan alternative; missing fields/local query failures alone do not
-trigger review. At N4 review is mandatory; at cycle10/10 close honestly and select
-another useful task. Preserve all starts, reports and original acceptance.
+trigger review. At N3 review is mandatory, no later than1389; at cycle10/10 close
+honestly and select another useful task. Preserve all starts/reports and acceptance.
 Optimization UNMEASURED; no performance/cost claims from unlike probes.
 
 Resolve paths with automation.host_paths; guard every intentional project write
@@ -128,17 +145,17 @@ and cleanup gates remain. Only operator clears STOP. No new user approval gate o
 user-only prerequisite. UA-C023-ATTACH optional/dormant, UA-OMO-VERSION fulfilled.
 LOOP, native drivers and specialist routes unchanged.
 
-Latest review: reviews/review-RE-C083-r3.md; decision close_partial,
-cycle_closed:true, acceptance_met:false/project_complete:false.
-Final C083r3 plan and all ten reports: reviews/archive/RE-C083/.
-Ready genuine-cycle receipt LAST: reviews/transitions/RE-C083-to-RE-C084.json.
-Reporter inputs: reviews/archive/RE-C083/reporter-inputs.json.
+Latest review: reviews/review-RE-C084-r1.md; decision revise_approach,
+cycle_closed:false, acceptance_met:false/project_complete:false.
+Verbatim r1 plan/pre-r2 reports and cycle-open disposition: reviews/archive/RE-C084/.
+Recovery: reviews/transitions/RE-C084-r1-to-r2.pre-revision.json.
+Ready REVISION receipt LAST: reviews/transitions/RE-C084-r1-to-r2.json.
+No cycle close, REPORTS reset, new activation or closed-cycle reporter.
 
-Default verifies actual strategist bridge and verify-transition, preserves factual
-Iteration1382 and all lessons/high-water, aligns ONE NEXT to C084r1/G2/N4,
-baseline/review1382, zero starts, first1383/by1386; activates and completes ONE
-verified closed-C083 re-results-reporter @task report/ack BEFORE first C084 start.
-No reporter for the superseded C083 revisions. Then re-read live shared gates and
-continue under the existing authorized native driver, without a second primary.
-Reviewer does not edit STATE/status/RESULTS_RU/code/evidence, run RE/game/tests/
-builds, dispatch agents, apply activation, stage or commit.
+Default verifies actual specialist bridge and verify-revision, preserves factual
+Iteration1386/all lessons/high-water and starts1383–1386, aligns ONE NEXT to
+C084r2/G2/N3, original baseline1382/review1386, cycle4/10, interval0/3,
+first1387/by1389; then applies revise, re-reads live shared gates and continues
+under the existing authorized native driver. No new user gate or second primary.
+Reviewer does not edit STATE/status/RESULTS_RU/code/evidence/LOOP, run RE/game/
+tests/builds, dispatch agents, apply revision, stage or commit.
