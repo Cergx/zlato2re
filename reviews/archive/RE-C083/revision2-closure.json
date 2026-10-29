@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_closure",
+  "cycle_id": "RE-C083",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "superseded_revision",
+  "cycle_closed": false,
+  "closed_cycle": null,
+  "baseline_iteration": 1372,
+  "review_baseline": 1376,
+  "interval_N": 3,
+  "interval_iterations": [
+    1377,
+    1378,
+    1379
+  ],
+  "actual_iterations": [
+    1373,
+    1374,
+    1375,
+    1376,
+    1377,
+    1378,
+    1379
+  ],
+  "counted_cycle_starts": 7,
+  "cycle_hard_max": 10,
+  "outcomes": {
+    "partial": 7
+  },
+  "failed_iteration_ids": [],
+  "interrupted_iteration_ids": [],
+  "unfinished_iteration_ids": [],
+  "acceptance_met": false,
+  "project_complete": false,
+  "acceptance_changed": false,
+  "decision": "revise_approach",
+  "successor_review_baseline": 1379,
+  "successor_review_budget": 3,
+  "mandatory_review_by": 1382,
+  "accounting_note": "Final remaining interval, not a feasibility promise or quota. Every start/report retained; C083 remains open. Hard ceiling requires honest closure at ten starts.",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C083/task-plan-r2.md",
+      "sha256": "8eb1525f60ffd8d1fba1de4e78b76a01730f9860ba5d289045cfd0baf02dab31"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C083/iteration-reports-pre-r3.md",
+      "sha256": "f4433241709f2d9f98747bb1eff1703f9edd212e9d76eed77420558a89c840b8"
+    }
+  ]
+}

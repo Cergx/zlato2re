@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C083","revision":2,"status":"active","type":"One native-backed player attack and LIFE consequence in the existing RL_5 playable session","global_milestone":"G3","baseline_iteration":1372,"review_baseline":1376,"N":3,"latest_review":"reviews/review-RE-C083-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C083","revision":3,"status":"active","type":"One native-backed player attack and LIFE consequence in the existing RL_5 playable session","global_milestone":"G3","baseline_iteration":1372,"review_baseline":1379,"N":3,"latest_review":"reviews/review-RE-C083-r2.md"} -->
 
 # RE-C083 — Make one supported combat action playable
 
@@ -12,11 +12,11 @@ SAME session. A click, attack label, captured damage replay or health editor
 is not this outcome. Presentation may remain explicitly PORT_ONLY; admission,
 attack inputs, result semantics and the bounded calculation need support.
 
-C083r2/G3/N3; original baseline1372, review1376. Preserve all four PARTIAL
-starts/reports1373–1376, none unfinished; cycle4/10, six ceiling starts remain.
-New interval0/3, first1377, scheduled review no later than1379 at cycle7/10.
-N3 is an upper bound to review, not three prescribed fragments or a feasibility
-promise. Hard maximum10 includes failed/interrupted/research-only starts.
+C083r3/G3/N3; original baseline1372, review1379. Preserve all seven PARTIAL
+starts/reports1373–1379, none unfinished; cycle7/10, three ceiling starts remain.
+New interval0/3, first1380, scheduled review no later than1382 at cycle10/10.
+N3 is the FINAL remaining interval, an upper bound not three prescribed fragments
+or a feasibility promise. Hard maximum10 includes every substantive start.
 Original acceptance below is unchanged; this is a method revision, not closure.
 
 C082 CLOSED PARTIAL finalr3/G3,1363–1372=10/10,all PARTIAL,none unfinished,
@@ -58,43 +58,44 @@ with zero original gates; its existing crosswalk is not reopened or duplicated.
 
 ## Revised dependent execution stage
 
-The connected gameplay blocker is the unbound LOADED selected-source/target/
-ordinary-action configuration, not missing cursor vocabulary or another general
-calculator map. Iter1373 bound a talk hover, not an attack; Iter1374/1375 plus
-812/813/820/895/941 already locate the conditional request/action/result path.
-Iter1376 reused those inputs without a new query, runtime or consumer action.
-Do not spend another start restating this evidence.
+Seven starts have produced no executable attack. The r2 stage bound selected
+source ID1/key1 LIFE80 (1377), corrected the calculator receiver (1378), then
+recapped acceptance (1379), but never bound a legal current target or loaded row.
+Do not consume another start restating these gaps or the general calculator map.
 
-Close one joined configured-case feasibility stage. Reuse the retained slot1
-RL_5 capture and existing producer/selector evidence. Read-only current-instance
-inspection should bind the actual selected-source identity (the host-selected
-source is separate from the wire target), the corresponding loaded action/
-resource selection and relevant Client/Server admission state. The known ID1/
-key1 source and ID2/key2 or ID3/key3 are leads, not admitted combatants. Use fresh
-same-session hover identity if a target is needed; no fixed-coordinate retries,
-hostility-from-name/art, or forced numeric-mode/actor-field writes.
+Close one JOINED configured-case producer→implementation→consumer stage. Reuse
+the selected-source identity from1377 and corrected global calculator/selector
+from1378. First inspect retained raw samples for the missing source actor+0x109c
+bytes; if absent, extend the existing gated read-only capture to bind that key
+and its actual DAT_14088df8 row (or positively established no-row branch), plus
+the required current action/admission values, in the SAME instance. The source
+actor vtable+0x14 is NOT the calculator selector. Client+0xA5C+8's signed-key
+text is not a resource name. A selected row alone does not establish a legal
+target or action. No field-by-field observer variants as separate starts.
 
-Follow only the branch selected by that loaded configuration. Resolve its
-actually consumed helper/resource/scalar/RNG/status/equipment inputs and relevant
-receiver/setter follow-up enough to support the bounded calculation and establish
-a nonlethal result before any action. A minimum1 clamp is not a safe maximum.
-No all-branch calculator decode, entity census, generic combat subsystem or
-synthetic event is needed or accepted. Retain one ordinary native before/action/
-after contract when safe; a request, swing or cursor is still not a LIFE result.
+Bind the target and ordinary admission through fresh same-session native hit/
+selector evidence, not repeated fixed points, inferred hostility or an entity
+census. ID2/key2 talk and ID3/key3 existence remain leads only. No forced mode,
+numeric actor-field writes, equipment changes or invented target/weapon.
 
-Once supported, implement immediately in the existing RL_5 viewer/session and
-exercise the ORIGINAL joined consumer contract below. Carry local query/harness
-repairs inside the stage; do not partition starts by assertion, helper, observer,
-scale or test floor. Remaining work is dependent implementation and intended-
-consumer verification, not an evidence-only deliverable or separate terminal.
+Follow ONLY the loaded branch's consumed helper/resource/scalar/RNG/status
+inputs and relevant receiver/setter follow-up. Establish a target-specific
+nonlethal bound BEFORE any action; a minimum1 clamp is not a safe maximum,
+and the first subtraction need not be settled LIFE. Retain one ordinary native
+before/action/after result when safe. A request/swing/cursor is not a LIFE result.
+Local query/harness repairs belong inside this stage, not another recap/start.
 
-If the selected loaded case cannot supply a legal ordinary attack, use a useful
-bounded alternative within this target only when evidence supports it. If it
-requires a parked equipment/effective-attribute/appearance/travel/policy producer,
-or equivalent failures leave no useful in-plan alternative, record the exact
-dependency and request early material-route review. Do not reopen C082, C040,
-C029, C023 or C038 implicitly. No terminal-output polish without a demonstrated
-gameplay dependency. No new acceptance requirement or verification floor.
+As soon as the bounded contract closes, implement immediately in the EXISTING
+RL_5 viewer/session and exercise the ORIGINAL joined consumer acceptance below.
+No detached fixture/terminal/arena deliverable, all-branch decode or test floor.
+One exercised-scale fault drive and other-scale accessibility suffice as planned.
+
+If an essential parked producer is demonstrated, or equivalent failures leave
+no useful supported in-plan alternative, record the exact dependency and request
+early material-route review; a missing field/local query failure alone is not
+that trigger. No implicit C082/C040/C029/C023/C038 reopen. At10 starts, honest
+closure and a genuinely distinct useful gameplay task are mandatory: no r4 or
+renamed attack-input hunt. No terminal polish without a gameplay dependency.
 
 ## Observable intended-consumer acceptance
 
@@ -152,20 +153,20 @@ No new user approval gate or user-only prerequisite; only operator clears STOP.
 UA-C023-ATTACH optional/dormant; UA-OMO-VERSION fulfilled. LOOP, routes and driver
 unchanged.
 
-Latest review: reviews/review-RE-C083-r1.md; decision revise_approach, same
+Latest review: reviews/review-RE-C083-r2.md; decision revise_approach, same
 cycle/outcome and original acceptance; acceptance_met:false/project_complete:false.
-Verbatim superseded r1 plan and all four pre-revision reports:
-reviews/archive/RE-C083/task-plan-r1.md, iteration-reports-pre-r2.md.
-Revision disposition: reviews/archive/RE-C083/revision1-closure.json,
+Verbatim superseded r2 plan and all seven pre-revision reports:
+reviews/archive/RE-C083/task-plan-r2.md, iteration-reports-pre-r3.md.
+Revision disposition: reviews/archive/RE-C083/revision2-closure.json,
 cycle_closed:false. Recovery:
-reviews/transitions/RE-C083-r1-to-r2.pre-revision.json.
-Ready REVISION receipt LAST: reviews/transitions/RE-C083-r1-to-r2.json.
+reviews/transitions/RE-C083-r2-to-r3.pre-revision.json.
+Ready REVISION receipt LAST: reviews/transitions/RE-C083-r2-to-r3.json.
 No cycle close, REPORTS reset, activation or closed-cycle reporter.
 
 Default verifies actual strategist bridge and verify-revision; preserves factual
-Iteration1376, all four starts/reports and lessons/high-water; aligns ONE NEXT to
-C083r2/G3/N3, original baseline1372/review1376, cycle4/10, interval0/3,
-first1377/by1379; then applies revise and passes live shared gates before work.
+Iteration1379, all seven starts/reports and lessons/high-water; aligns ONE NEXT to
+C083r3/G3/N3, original baseline1372/review1379, cycle7/10, interval0/3,
+first1380/by1382; then applies revise and passes live shared gates before work.
 Historical C082 closure/reporting and C081 completion remain settled.
 Reviewer does not edit STATE/status/RESULTS_RU/implementation/evidence or LOOP,
 apply the revision, dispatch/start RE, run tests/builds/game or stage/commit.

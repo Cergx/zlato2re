@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "strategic_revision_protocol_verification",
+  "cycle_id": "RE-C083",
+  "from_revision": 2,
+  "to_revision": 3,
+  "preserved_iterations": [
+    1373,
+    1374,
+    1375,
+    1376,
+    1377,
+    1378,
+    1379
+  ],
+  "outcomes": {
+    "partial": 7
+  },
+  "unfinished_iteration_ids": [],
+  "all_report_bytes_after_first_line_identical": true,
+  "acceptance_section_byte_identical": true,
+  "boundaries_section_byte_identical": true,
+  "archives_verified_byte_identical": true,
+  "active_reports_reset": false,
+  "product_tests_or_runtime_run": false,
+  "review_sha256": "e14c6aa1636d30b99cba1622f7a7f9a4e0b75e64708adc248ce32c551cd3e0bf",
+  "owner_file_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "3499989c1930c13c5fa4352181a0fb41517735b4a81c0289bdc0ba26c33dd521",
+    "AUTONOMOUS_RE_REPORTS.md": "dde1c77112dbbd7e0b31ca285030cbeee3eeb5e98ffa17d8cbe4753069b91707",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "9b9ab35d4f6d24667511173d68827b4297c752ced073f861fcfdb2979f9e4356",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "f16a65320a33fb8ce3c4aea34585432c79dd187b05ca30efe422da5ebcc4a2af"
+  },
+  "acceptance_met": false,
+  "project_complete": false,
+  "reporter_required": false
+}

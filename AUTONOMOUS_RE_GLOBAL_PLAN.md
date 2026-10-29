@@ -708,35 +708,36 @@ reviews/archive/RE-C082/. Earlier revision closures remain cycle_closed:false.
 Ready genuine-cycle receipt LAST:reviews/transitions/RE-C082-to-RE-C083.json.
 Closed-C082 reporter inputs:reviews/archive/RE-C082/reporter-inputs.json.
 
-**Selected RE-C083r2/G3,N3**,original baseline1372/review1376,cycle4/10,
-interval0/3,first1377/reviewby1379. ALL four PARTIAL starts/reports1373–1376
-remain; none unfinished. Decision revise_approach,cycle_closed:false,original
-acceptance unchanged/unmet. No gameplay added:1373 refused talk-cursor/null-hit
-input,1374 recovered cursor/request branches,1375 joined existing static/synthetic
-routes and actual CLI unknown-attack refusal,1376 reused calculator evidence
-without a new query/runtime/consumer. HTTP402 find failure is tooling,not gameplay.
-Prior activation preambles in REPORTS are historical; canonical bodies stay verbatim.
+**Selected RE-C083r3/G3,N3**,original baseline1372/review1379,cycle7/10,
+interval0/3,first1380/reviewby1382 at10/10. ALL seven PARTIAL starts/reports
+1373–1379 remain; none unfinished. Decision revise_approach,cycle_closed:false,
+original acceptance unchanged/unmet. No executable attack added. 1377 binds
+selected ID1/key1 LIFE80 but misses at one hover point and omits source+0x109c;
+1378 corrects the calculator receiver/row selector,not the loaded configuration;
+1379 recaps acceptance without new runtime/query/product. The CLI unknown-attack
+refusal is absent capability,not regression. Signed-key text and Ghidra no-function
+are observer/query limits,not resource identity or absent native code.
 
 Same outcome:ONE native-backed nonlethal attack in the EXISTING RL_5 viewer,
 then settled walk/current-camera Zemfira entry/close in that same session,with
-original refusals/single-application recovery. Highest-value blocker is binding
-one currently selected source,legal target,loaded action/resource configuration
-and its consumed bounded calculation to an ordinary native result. Existing
-cursor/request/calculator maps suffice as locators;no all-branch decode or census.
-Read-only loaded-case admission/configuration first;no attack until identity/
-ordinary route and nonlethal result are supported. Then implement and verify
-the joined consumer immediately,not one start per helper/assertion/observer/floor.
-No guessed hostility,forced mode,seeded/foreign item,captured damage replay,
-health editor,detached arena,or implicit parked equipment/attribute task.
+original refusals/single-application recovery. Highest-value next direction:
+acquire the missing selected source+0x109c/DAT_14088df8 row and legal current
+target/admission in one joined configured-case stage; inspect retained raw bytes
+first,extend existing read-only capture only as needed. Corrected selector is
+an actionable untested lead,not proof of feasibility or a reason to rename cycles.
+Follow only its consumed branch/result follow-up;prove nonlethality before input.
+Then implement immediately and exercise the unchanged joined consumer contract.
+No stale-coordinate retries,all-branch maps,census,forced mode,equipment change,
+captured damage,health editor,detached arena,terminal polish or new test floor.
 Exact essential parked dependency or equivalent failures without useful in-plan
-alternative triggers early material-route review;no renamed cycle/budget escape.
-No terminal polish absent a concrete gameplay dependency. Optimization UNMEASURED.
+alternative triggers early material-route review. At10 starts close honestly;
+no r4 or renamed attack-input hunt. Optimization/time/cost benefit UNMEASURED.
 
-Review:reviews/review-RE-C083-r1.md. Verbatim r1 inputs/revision disposition:
+Review:reviews/review-RE-C083-r2.md. Verbatim r2 inputs/revision disposition:
 reviews/archive/RE-C083/. Recovery:
-reviews/transitions/RE-C083-r1-to-r2.pre-revision.json.
-Ready REVISION receipt LAST:reviews/transitions/RE-C083-r1-to-r2.json.
-Default verifies actual bridge/verify-revision,aligns factual1376/sole NEXT,then
+reviews/transitions/RE-C083-r2-to-r3.pre-revision.json.
+Ready REVISION receipt LAST:reviews/transitions/RE-C083-r2-to-r3.json.
+Default verifies actual bridge/verify-revision,aligns factual1379/sole NEXT,then
 revise;no REPORTS reset,activate,new cycle or closed-cycle reporter. C082 stays
 CLOSED PARTIAL10/10;C081 stays CLOSED COMPLETED/zero gates/reporting settled.
 Project incomplete;no user-only blocker/new approval gate. UA IDs retained;
