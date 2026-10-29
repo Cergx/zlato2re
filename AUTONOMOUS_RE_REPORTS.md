@@ -60,3 +60,13 @@ UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled. LOOP/roles/drivers/
 STOP/pause/mode/single-primary/input/protected roots unchanged;only operator
 clears STOP.1414 input clearance is not perpetual. Continue existing authorized
 native driver only after reporting and common live gates.
+
+<!-- re-start {"iteration": 1415, "iteration_id": "Iteration1415", "cycle_id": "RE-C092", "started_utc": "2026-10-29T20:25:37.732031+00:00"} -->
+
+<!-- re-report {"iteration": 1415, "iteration_id": "Iteration1415", "cycle_id": "RE-C092", "outcome": "completed", "body_sha256": "9c478b73eaf305a652016beb356a71df9fe12482b127d33ac5dcf5a7816d8b90"} -->
+Iteration1415 completed C092’s two-slot calculated RL_5 checkpoint selector. The ordinary viewer exposes configured slot1 and a guarded deterministic `-slot2` sibling; existing Save/Load target only the selected file, while selection and Restart write neither slot. This remains calculated PORT_ONLY behavior, not native save or world parity.
+
+Actual Tk acceptance attempt13 passed at fitted scales1+2 (1024×768 and512×384). Each route recorded38 target-gated Win32 pointer events,247 gate observations and56 screenshots; no input abort or callback errors; visible Quit returned the mainloop and destroyed the root. Six direct callback refusals covered wrong/changed scene, done state, dead root, open dialogue and unsettled movement. Distinct A/B checkpoint documents joined to live state before/after Restart; selected-slot `os.replace` fault and corrupt-Load refusal preserved state/files and same-action retries succeeded. Protected inputs and source/config hashes remained unchanged; guarded copies matched before and after.
+
+Focused checkpoint tests:19 passed; generated harness AST parse passed. Acceptance tool wall time:60.78s. No native game/DXWnd, native input/memory write or parity claim. All five original C092 groups are met at cycle1/10; request early verified `@slow` review before another RE start. Whole project remains incomplete.
+<!-- /re-report -->

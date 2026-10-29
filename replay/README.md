@@ -191,9 +191,28 @@ world reset, save/load, or proof of native callback semantics.
 
 ### Settled RL_5 checkpoint/resume (PORT_ONLY)
 
-The calculated RL_5 viewer can persist a settled session through Save, restore
-it in a fresh process with the CLI options below, or Load it into the currently
-open Tk session with its visible Load control:
+The calculated RL_5 viewer can persist two independent settled branches. The
+`--checkpoint-path` option (or default `runs/port-checkpoints/rl5-v1.json`)
+names slot 1. Slot 2 is a deterministic sibling with `-slot2` inserted before
+the extension (default `runs/port-checkpoints/rl5-v1-slot2.json`). Both paths
+use the project-output guard and remain calculated PORT_ONLY checkpoints.
+
+The visible **Select slot 1** and **Select slot 2** controls show the selected
+slot and both project-local destinations. Selection changes only the target
+used by the existing Save and Load actions; it does not read/write either file,
+load a branch, or change the live session. Save atomically replaces only the
+selected slot. Load accepts only a settled, synchronized, closed-dialogue
+boundary and applies the selected schema-2 checkpoint in the current window.
+Candidate resolution or preparation failures—including malformed, truncated,
+or foreign-source data—leave the live session, selected destination, and both
+checkpoint files intact, so the same Load action is retryable after restoring
+the input bytes. Successful loads continue through ordinary movement and
+current-camera rendering; Load replaces only the PORT_ONLY session fields
+represented by the checkpoint schema.
+
+The CLI options below save slot 1 and resume an explicitly named checkpoint in
+a fresh process. `--resume-checkpoint` neither selects that path in the viewer
+nor writes it:
 
 ```text
 python -m replay.input_play --play --checkpoint-path runs/port-checkpoints/rl5-v1.json --native-snapshot iteration1046-southwest-detour-command rl_5
@@ -207,17 +226,6 @@ and schema, duplicate keys, finite bounded values, roster membership,
 position/cell consistency and the identity of the packaged archives, selected
 RL_5 save, occupancy snapshot/id and admitted hero-name capture. Malformed or
 foreign checkpoints fail closed before the viewer publishes session state.
-Writes replace the project-local checkpoint atomically.
-The ordinary Tk Load control applies the same schema-2 checkpoint in the
-current window. It is accepted only while movement is settled and dialogue is
-closed. Candidate resolution or preparation failures—including malformed,
-truncated, or foreign-source data—leave the live session and checkpoint bytes
-intact, so the same Load action is retryable after restoring the input file.
-Successful loads continue through ordinary movement and current-camera
-rendering; Load replaces only the PORT_ONLY session fields represented by the
-checkpoint schema.
-
-
 This is calculated PORT_ONLY session continuity, not a native `.sav`, native
 world restore, or evidence of native dialogue/AI behavior. It does not preserve
 unmodeled owner, item, quest, diary or RNG state.
@@ -230,11 +238,12 @@ viewer with a privately prepared candidate from the current configured
 movement, packaged party admission, save rows and calculated initial
 Zemfira page. It is not a native New Game or world reset.
 
-Restart does not read, write, load, or delete the saved checkpoint. The existing
-Load action can still restore that saved progression after restarting. Active
-dialogue, unsettled movement, or failed candidate/configured-input preparation
-refuses before replacing the session; correcting the cause permits retrying the
-same action. Old dialogue callbacks are invalidated at publication.
+Restart does not read, write, load, or delete either slot, and leaves the
+selected destination unchanged. The existing Load action can restore either
+saved progression after selecting its slot. Active dialogue, unsettled
+movement, or failed candidate/configured-input preparation refuses before
+replacing the session; correcting the cause permits retrying the same action.
+Old dialogue callbacks are invalidated at publication.
 
 After restart, the ordinary current-camera marker opens the fresh calculated
 page; authored choices and ordinary walking remain available. This is

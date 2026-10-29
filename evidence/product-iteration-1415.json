@@ -1,0 +1,680 @@
+{
+  "schema_version": 1,
+  "cycle_id": "RE-C092",
+  "cycle_revision": 1,
+  "global_milestone": "G5",
+  "iteration": 1415,
+  "iteration_started_utc": "2026-10-29T20:25:37.732031+00:00",
+  "substantive_start_counted": true,
+  "outcome": "completed",
+  "iteration_scope": {
+    "method": "Add and verify an explicit two-slot calculated PORT_ONLY RL_5 checkpoint selector in the existing ordinary Tk viewer.",
+    "user_authorized_tk_foreground_and_input": true,
+    "input_gate": "The user explicitly authorized foreground and test input in the verified Tk viewer; each Win32 pointer action was target-gated. Orca foreground alone was not treated as user activity. Both routes recorded no input abort.",
+    "actual_tk_win32_pointer_input": true,
+    "calculated_port_only_state_transitions": true,
+    "native_game_or_dxwnd_launched": false,
+    "native_game_input": false,
+    "native_memory_write": false,
+    "product_source_changed": true,
+    "tests_changed": false,
+    "docs_changed": true,
+    "changed_product_files": [
+      "replay/input_play.py"
+    ],
+    "changed_test_files": [],
+    "changed_documentation": [
+      "replay/README.md"
+    ],
+    "retained_harnesses": [
+      "runs/iteration1415-c092-two-slot-checkpoints/build_harness_attempt13.py",
+      "runs/iteration1415-c092-two-slot-checkpoints/acceptance_body_attempt13.py.txt",
+      "runs/iteration1415-c092-two-slot-checkpoints/viewer_verify_attempt13.py"
+    ]
+  },
+  "implementation": {
+    "behavior": "Two visible selectors choose slot1 (the configured/default checkpoint path) or slot2 (a deterministic guarded -slot2 sibling). Existing Save and Load use only the selected project-local path. Selection and Restart preserve both files and the live session. Selector callbacks fail closed unless the current RL_5 session is alive, settled, synchronized and closed.",
+    "boundary": "Calculated PORT_ONLY checkpoint/session behavior only. Not native save slots, native Load/Restart, or native world/save parity.",
+    "selected_paths_by_scale": {
+      "viewer-scale1": {
+        "1": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale1/checkpoint.json",
+        "2": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale1/checkpoint-slot2.json"
+      },
+      "viewer-scale2": {
+        "1": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale2/checkpoint.json",
+        "2": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale2/checkpoint-slot2.json"
+      }
+    }
+  },
+  "acceptance": {
+    "status": "pass",
+    "original_acceptance_groups_met": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "final_attempt": 13,
+    "attempt_manifest": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/acceptance.json",
+    "attempt_manifest_status": "PASS",
+    "attempt_manifest_sha256": "1bcac3ea2b7f45d802a0ffe031226ae763fc5e4bc3d9c595c65e797e3e911011",
+    "command": "python runs/iteration1415-c092-two-slot-checkpoints/viewer_verify_attempt13.py",
+    "harness_sha256": "5e384ec4c6e5ce2b804e3f52d8eaef08b36dcf15589930fe08e048f3965e36f3",
+    "builder_sha256": "8547dfa46383594532bad1d062a61abb4edfd61cf4bc86440307d30c38cca38e",
+    "base_harness_sha256": "5b021c6549a931dd81a3571cf32498940b107f808529b99e2ed96fb660f29e06",
+    "routes": {
+      "viewer-scale1": {
+        "scale": 1,
+        "manifest": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale1/manifest.json",
+        "manifest_sha256": "0c3d11b64a668292710ca06a6f1dc8070b4a304d7cef6bce5fed012e50b20d11",
+        "target_identity": {
+          "hwnd": 15206282,
+          "image_path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\python3.13.exe",
+          "pid": 5408,
+          "tid": 11476,
+          "title": "zlato2re port viewer — rl_5 [NATIVE-SUPPORTED TERRAIN/OCCUPANCY MOVEMENT]"
+        },
+        "actual_display_size": [
+          1024,
+          768
+        ],
+        "input_events": 38,
+        "input_gate_observations": 247,
+        "input_abort": null,
+        "screenshots": 56,
+        "movement_ticks": 143,
+        "clean_quit": true,
+        "mainloop_returned": true,
+        "root_destroyed": true,
+        "quit_invocation": "Button.invoke()",
+        "errors": [],
+        "callback_errors": [],
+        "archive_inputs_unchanged": true,
+        "source_inputs_unchanged": true,
+        "host_config_unchanged": true,
+        "configured_save_unchanged": true,
+        "checkpoint_resource_blobs_unchanged": true,
+        "project_module_hashes_preserved": true,
+        "lazy_project_module_names_added": [
+          "cs_dialogue",
+          "cs_reader",
+          "csx",
+          "dialogue_delivery",
+          "dialogue_entry",
+          "dialogue_render",
+          "dialogue_text",
+          "ground_movement",
+          "ground_routes",
+          "hero_attributes",
+          "hero_effective",
+          "hero_record",
+          "interaction",
+          "party",
+          "rl5_checkpoint",
+          "sef_text",
+          "ui_panel"
+        ],
+        "slot_paths": {
+          "1": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale1/checkpoint.json",
+          "2": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale1/checkpoint-slot2.json"
+        },
+        "selected_slot_at_exit": 2,
+        "slot_sha256": {
+          "1": "1246d187852e314363d06235b0ec7475613590bb79c054e97b9595bd8742a82d",
+          "2": "ffdb1b1edbce1e4957a77215373343f5643e3cb61634619d83b0e4a6cb1a8f6b"
+        },
+        "branch_document_sha256": {
+          "branch-a-slot1": "1246d187852e314363d06235b0ec7475613590bb79c054e97b9595bd8742a82d",
+          "branch-b-slot2": "ffdb1b1edbce1e4957a77215373343f5643e3cb61634619d83b0e4a6cb1a8f6b"
+        },
+        "joined_boundaries": [
+          "branch-a-slot1",
+          "branch-a-slot1-after-restart",
+          "branch-b-slot2",
+          "branch-b-slot2-after-restart",
+          "same-load-slot2-retry-after-restoration"
+        ],
+        "branch_comparison": {
+          "branch_b_camera_before_pan": [
+            176,
+            284
+          ],
+          "branch_b_pan_result": [
+            176,
+            284
+          ],
+          "branch_b_walk": {
+            "new_camera": [
+              176,
+              294
+            ],
+            "new_cell": [
+              57,
+              66
+            ],
+            "old_camera": [
+              176,
+              294
+            ],
+            "old_cell": [
+              73,
+              81
+            ]
+          },
+          "camera_distinct": true,
+          "documents_byte_distinct": true,
+          "party_distinct": true,
+          "policy_distinct": true,
+          "session_overrides_a": {
+            "L23_zevfira_povtor": 4.0
+          },
+          "session_overrides_b": {},
+          "slot1_sha256": "1246d187852e314363d06235b0ec7475613590bb79c054e97b9595bd8742a82d",
+          "slot2_sha256": "ffdb1b1edbce1e4957a77215373343f5643e3cb61634619d83b0e4a6cb1a8f6b",
+          "world_position_distinct": true
+        },
+        "direct_refusal_checks": [
+          {
+            "label": "active-page-selector-refusal",
+            "expected_condition": "calculated dialogue page open",
+            "selected_slot_before_after": 1,
+            "selected_path_before_after": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale1/checkpoint.json",
+            "slot_sha256_before_after": {
+              "1": null,
+              "2": null
+            },
+            "session_unchanged": true,
+            "render_unchanged": true,
+            "status_after": "Slot selection refused: require a settled, synchronized, closed RL_5 boundary. The selected destination and live session remain unchanged.",
+            "button_state_after": "disabled",
+            "root_alive_before_after": null,
+            "done_temporarily_false_to_isolate_dead_root_guard": false,
+            "screenshot_after": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale1/screenshots/active-page-selector-refusal-visible-refusal.png",
+            "pointer_key_input_count_before_after": [
+              3,
+              3
+            ]
+          },
+          {
+            "label": "changed-scene-selector-refusal",
+            "expected_condition": "scene_changed flag is true",
+            "selected_slot_before_after": 1,
+            "selected_path_before_after": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale1/checkpoint.json",
+            "slot_sha256_before_after": {
+              "1": null,
+              "2": null
+            },
+            "session_unchanged": true,
+            "render_unchanged": true,
+            "status_after": "Slot selection refused: require a settled, synchronized, closed RL_5 boundary. The selected destination and live session remain unchanged.",
+            "button_state_after": "disabled",
+            "root_alive_before_after": null,
+            "done_temporarily_false_to_isolate_dead_root_guard": false,
+            "screenshot_after": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale1/screenshots/changed-scene-selector-refusal-visible-refusal.png",
+            "pointer_key_input_count_before_after": [
+              2,
+              2
+            ]
+          },
+          {
+            "label": "dead-root-selector-refusal",
+            "expected_condition": "root destroyed and root_alive false while done is isolated false",
+            "selected_slot_before_after": 2,
+            "selected_path_before_after": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale1/checkpoint-slot2.json",
+            "slot_sha256_before_after": {
+              "1": "1246d187852e314363d06235b0ec7475613590bb79c054e97b9595bd8742a82d",
+              "2": "ffdb1b1edbce1e4957a77215373343f5643e3cb61634619d83b0e4a6cb1a8f6b"
+            },
+            "session_unchanged": true,
+            "render_unchanged": true,
+            "status_after": null,
+            "button_state_after": null,
+            "root_alive_before_after": [
+              false,
+              false
+            ],
+            "done_temporarily_false_to_isolate_dead_root_guard": true,
+            "screenshot_after": null,
+            "pointer_key_input_count_before_after": [
+              38,
+              38
+            ]
+          },
+          {
+            "label": "done-session-selector-refusal",
+            "expected_condition": "done flag is true while the root remains alive",
+            "selected_slot_before_after": 1,
+            "selected_path_before_after": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale1/checkpoint.json",
+            "slot_sha256_before_after": {
+              "1": null,
+              "2": null
+            },
+            "session_unchanged": true,
+            "render_unchanged": true,
+            "status_after": "Slot selection refused: require a settled, synchronized, closed RL_5 boundary. The selected destination and live session remain unchanged.",
+            "button_state_after": "disabled",
+            "root_alive_before_after": null,
+            "done_temporarily_false_to_isolate_dead_root_guard": false,
+            "screenshot_after": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale1/screenshots/done-session-selector-refusal-visible-refusal.png",
+            "pointer_key_input_count_before_after": [
+              2,
+              2
+            ]
+          },
+          {
+            "label": "unsettled-movement-selector-refusal",
+            "expected_condition": "mover moving or turning",
+            "selected_slot_before_after": 1,
+            "selected_path_before_after": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale1/checkpoint.json",
+            "slot_sha256_before_after": {
+              "1": null,
+              "2": null
+            },
+            "session_unchanged": true,
+            "render_unchanged": true,
+            "status_after": "Slot selection refused: require a settled, synchronized, closed RL_5 boundary. The selected destination and live session remain unchanged.",
+            "button_state_after": "disabled",
+            "root_alive_before_after": null,
+            "done_temporarily_false_to_isolate_dead_root_guard": false,
+            "screenshot_after": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale1/screenshots/unsettled-movement-selector-refusal-visible-refusal.png",
+            "pointer_key_input_count_before_after": [
+              5,
+              5
+            ]
+          },
+          {
+            "label": "wrong-scene-selector-refusal",
+            "expected_condition": "active scene name differs from RL_5",
+            "selected_slot_before_after": 1,
+            "selected_path_before_after": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale1/checkpoint.json",
+            "slot_sha256_before_after": {
+              "1": null,
+              "2": null
+            },
+            "session_unchanged": true,
+            "render_unchanged": true,
+            "status_after": "Slot selection refused: require a settled, synchronized, closed RL_5 boundary. The selected destination and live session remain unchanged.",
+            "button_state_after": "normal",
+            "root_alive_before_after": null,
+            "done_temporarily_false_to_isolate_dead_root_guard": false,
+            "screenshot_after": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale1/screenshots/wrong-scene-selector-refusal-visible-refusal.png",
+            "pointer_key_input_count_before_after": [
+              2,
+              2
+            ]
+          }
+        ],
+        "writer_fault_checks": {
+          "callback_boundary_preserved": true,
+          "destination_was_slot2": true,
+          "rendered_image_preserved": true,
+          "replace_callable_restored": true,
+          "replace_called_once": true,
+          "same_save_button": true,
+          "save_target_still_slot2": true,
+          "selection_preserved": true,
+          "session_preserved": true,
+          "slot1_bytes_preserved": true,
+          "slot2_old_bytes_preserved": true,
+          "temporary_cleaned": true,
+          "temporary_existed_at_replace": true,
+          "temporary_shared_destination_directory": true,
+          "visible_refusal": true
+        },
+        "writer_fault_status": "Checkpoint refused: C092 injected selected-slot os.replace failure",
+        "writer_same_action_retry_joined": true,
+        "unselected_slot_preserved_on_writer_retry": true,
+        "corrupt_load_checks": {
+          "corrupt_selected_bytes_unchanged": true,
+          "load_callback_restored": true,
+          "named_refusal": true,
+          "rendered_photo_and_image_unchanged": true,
+          "same_load_widget": true,
+          "selected_slot_unchanged": true,
+          "session_unchanged": true,
+          "unselected_slot_unchanged": true
+        },
+        "corrupt_load_status": "Load refused; the current RL_5 session and checkpoint are unchanged: Expecting ',' delimiter: line 1 column 12 (char 11)",
+        "restored_same_path_load_retry_joined": true,
+        "restart_preserved_slot_sha256": {
+          "1": "1246d187852e314363d06235b0ec7475613590bb79c054e97b9595bd8742a82d",
+          "2": "ffdb1b1edbce1e4957a77215373343f5643e3cb61634619d83b0e4a6cb1a8f6b"
+        }
+      },
+      "viewer-scale2": {
+        "scale": 2,
+        "manifest": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale2/manifest.json",
+        "manifest_sha256": "69a44b9ffac2acf59debede7a623d408fa9f0be53e2bfc991eec0f6d60835e0c",
+        "target_identity": {
+          "hwnd": 5374820,
+          "image_path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\python3.13.exe",
+          "pid": 5408,
+          "tid": 11476,
+          "title": "zlato2re port viewer — rl_5 [NATIVE-SUPPORTED TERRAIN/OCCUPANCY MOVEMENT]"
+        },
+        "actual_display_size": [
+          512,
+          384
+        ],
+        "input_events": 38,
+        "input_gate_observations": 247,
+        "input_abort": null,
+        "screenshots": 56,
+        "movement_ticks": 174,
+        "clean_quit": true,
+        "mainloop_returned": true,
+        "root_destroyed": true,
+        "quit_invocation": "Button.invoke()",
+        "errors": [],
+        "callback_errors": [],
+        "archive_inputs_unchanged": true,
+        "source_inputs_unchanged": true,
+        "host_config_unchanged": true,
+        "configured_save_unchanged": true,
+        "checkpoint_resource_blobs_unchanged": true,
+        "project_module_hashes_preserved": true,
+        "lazy_project_module_names_added": [],
+        "slot_paths": {
+          "1": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale2/checkpoint.json",
+          "2": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale2/checkpoint-slot2.json"
+        },
+        "selected_slot_at_exit": 2,
+        "slot_sha256": {
+          "1": "1246d187852e314363d06235b0ec7475613590bb79c054e97b9595bd8742a82d",
+          "2": "ffdb1b1edbce1e4957a77215373343f5643e3cb61634619d83b0e4a6cb1a8f6b"
+        },
+        "branch_document_sha256": {
+          "branch-a-slot1": "1246d187852e314363d06235b0ec7475613590bb79c054e97b9595bd8742a82d",
+          "branch-b-slot2": "ffdb1b1edbce1e4957a77215373343f5643e3cb61634619d83b0e4a6cb1a8f6b"
+        },
+        "joined_boundaries": [
+          "branch-a-slot1",
+          "branch-a-slot1-after-restart",
+          "branch-b-slot2",
+          "branch-b-slot2-after-restart",
+          "same-load-slot2-retry-after-restoration"
+        ],
+        "branch_comparison": {
+          "branch_b_camera_before_pan": [
+            176,
+            284
+          ],
+          "branch_b_pan_result": [
+            176,
+            284
+          ],
+          "branch_b_walk": {
+            "new_camera": [
+              176,
+              294
+            ],
+            "new_cell": [
+              57,
+              66
+            ],
+            "old_camera": [
+              176,
+              294
+            ],
+            "old_cell": [
+              73,
+              81
+            ]
+          },
+          "camera_distinct": true,
+          "documents_byte_distinct": true,
+          "party_distinct": true,
+          "policy_distinct": true,
+          "session_overrides_a": {
+            "L23_zevfira_povtor": 4.0
+          },
+          "session_overrides_b": {},
+          "slot1_sha256": "1246d187852e314363d06235b0ec7475613590bb79c054e97b9595bd8742a82d",
+          "slot2_sha256": "ffdb1b1edbce1e4957a77215373343f5643e3cb61634619d83b0e4a6cb1a8f6b",
+          "world_position_distinct": true
+        },
+        "direct_refusal_checks": [
+          {
+            "label": "active-page-selector-refusal",
+            "expected_condition": "calculated dialogue page open",
+            "selected_slot_before_after": 1,
+            "selected_path_before_after": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale2/checkpoint.json",
+            "slot_sha256_before_after": {
+              "1": null,
+              "2": null
+            },
+            "session_unchanged": true,
+            "render_unchanged": true,
+            "status_after": "Slot selection refused: require a settled, synchronized, closed RL_5 boundary. The selected destination and live session remain unchanged.",
+            "button_state_after": "disabled",
+            "root_alive_before_after": null,
+            "done_temporarily_false_to_isolate_dead_root_guard": false,
+            "screenshot_after": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale2/screenshots/active-page-selector-refusal-visible-refusal.png",
+            "pointer_key_input_count_before_after": [
+              3,
+              3
+            ]
+          },
+          {
+            "label": "changed-scene-selector-refusal",
+            "expected_condition": "scene_changed flag is true",
+            "selected_slot_before_after": 1,
+            "selected_path_before_after": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale2/checkpoint.json",
+            "slot_sha256_before_after": {
+              "1": null,
+              "2": null
+            },
+            "session_unchanged": true,
+            "render_unchanged": true,
+            "status_after": "Slot selection refused: require a settled, synchronized, closed RL_5 boundary. The selected destination and live session remain unchanged.",
+            "button_state_after": "disabled",
+            "root_alive_before_after": null,
+            "done_temporarily_false_to_isolate_dead_root_guard": false,
+            "screenshot_after": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale2/screenshots/changed-scene-selector-refusal-visible-refusal.png",
+            "pointer_key_input_count_before_after": [
+              2,
+              2
+            ]
+          },
+          {
+            "label": "dead-root-selector-refusal",
+            "expected_condition": "root destroyed and root_alive false while done is isolated false",
+            "selected_slot_before_after": 2,
+            "selected_path_before_after": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale2/checkpoint-slot2.json",
+            "slot_sha256_before_after": {
+              "1": "1246d187852e314363d06235b0ec7475613590bb79c054e97b9595bd8742a82d",
+              "2": "ffdb1b1edbce1e4957a77215373343f5643e3cb61634619d83b0e4a6cb1a8f6b"
+            },
+            "session_unchanged": true,
+            "render_unchanged": true,
+            "status_after": null,
+            "button_state_after": null,
+            "root_alive_before_after": [
+              false,
+              false
+            ],
+            "done_temporarily_false_to_isolate_dead_root_guard": true,
+            "screenshot_after": null,
+            "pointer_key_input_count_before_after": [
+              38,
+              38
+            ]
+          },
+          {
+            "label": "done-session-selector-refusal",
+            "expected_condition": "done flag is true while the root remains alive",
+            "selected_slot_before_after": 1,
+            "selected_path_before_after": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale2/checkpoint.json",
+            "slot_sha256_before_after": {
+              "1": null,
+              "2": null
+            },
+            "session_unchanged": true,
+            "render_unchanged": true,
+            "status_after": "Slot selection refused: require a settled, synchronized, closed RL_5 boundary. The selected destination and live session remain unchanged.",
+            "button_state_after": "disabled",
+            "root_alive_before_after": null,
+            "done_temporarily_false_to_isolate_dead_root_guard": false,
+            "screenshot_after": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale2/screenshots/done-session-selector-refusal-visible-refusal.png",
+            "pointer_key_input_count_before_after": [
+              2,
+              2
+            ]
+          },
+          {
+            "label": "unsettled-movement-selector-refusal",
+            "expected_condition": "mover moving or turning",
+            "selected_slot_before_after": 1,
+            "selected_path_before_after": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale2/checkpoint.json",
+            "slot_sha256_before_after": {
+              "1": null,
+              "2": null
+            },
+            "session_unchanged": true,
+            "render_unchanged": true,
+            "status_after": "Slot selection refused: require a settled, synchronized, closed RL_5 boundary. The selected destination and live session remain unchanged.",
+            "button_state_after": "disabled",
+            "root_alive_before_after": null,
+            "done_temporarily_false_to_isolate_dead_root_guard": false,
+            "screenshot_after": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale2/screenshots/unsettled-movement-selector-refusal-visible-refusal.png",
+            "pointer_key_input_count_before_after": [
+              5,
+              5
+            ]
+          },
+          {
+            "label": "wrong-scene-selector-refusal",
+            "expected_condition": "active scene name differs from RL_5",
+            "selected_slot_before_after": 1,
+            "selected_path_before_after": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale2/checkpoint.json",
+            "slot_sha256_before_after": {
+              "1": null,
+              "2": null
+            },
+            "session_unchanged": true,
+            "render_unchanged": true,
+            "status_after": "Slot selection refused: require a settled, synchronized, closed RL_5 boundary. The selected destination and live session remain unchanged.",
+            "button_state_after": "normal",
+            "root_alive_before_after": null,
+            "done_temporarily_false_to_isolate_dead_root_guard": false,
+            "screenshot_after": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale2/screenshots/wrong-scene-selector-refusal-visible-refusal.png",
+            "pointer_key_input_count_before_after": [
+              2,
+              2
+            ]
+          }
+        ],
+        "writer_fault_checks": {
+          "callback_boundary_preserved": true,
+          "destination_was_slot2": true,
+          "rendered_image_preserved": true,
+          "replace_callable_restored": true,
+          "replace_called_once": true,
+          "same_save_button": true,
+          "save_target_still_slot2": true,
+          "selection_preserved": true,
+          "session_preserved": true,
+          "slot1_bytes_preserved": true,
+          "slot2_old_bytes_preserved": true,
+          "temporary_cleaned": true,
+          "temporary_existed_at_replace": true,
+          "temporary_shared_destination_directory": true,
+          "visible_refusal": true
+        },
+        "writer_fault_status": "Checkpoint refused: C092 injected selected-slot os.replace failure",
+        "writer_same_action_retry_joined": true,
+        "unselected_slot_preserved_on_writer_retry": true,
+        "corrupt_load_checks": {
+          "corrupt_selected_bytes_unchanged": true,
+          "load_callback_restored": true,
+          "named_refusal": true,
+          "rendered_photo_and_image_unchanged": true,
+          "same_load_widget": true,
+          "selected_slot_unchanged": true,
+          "session_unchanged": true,
+          "unselected_slot_unchanged": true
+        },
+        "corrupt_load_status": "Load refused; the current RL_5 session and checkpoint are unchanged: Expecting ',' delimiter: line 1 column 12 (char 11)",
+        "restored_same_path_load_retry_joined": true,
+        "restart_preserved_slot_sha256": {
+          "1": "1246d187852e314363d06235b0ec7475613590bb79c054e97b9595bd8742a82d",
+          "2": "ffdb1b1edbce1e4957a77215373343f5643e3cb61634619d83b0e4a6cb1a8f6b"
+        }
+      }
+    },
+    "branch_contract": {
+      "corrupt_selected_load_refusal_and_same-path_retry": true,
+      "same_window_loads_after_restart": true,
+      "selection_restart_write_nothing": true,
+      "slot1_semantics": "configured/default --checkpoint-path",
+      "slot2_semantics": "guarded deterministic -slot2 sibling",
+      "writer_replace_fault_after_temp_creation_and_same-save-retry": true
+    },
+    "selection_restart": "Read-only selection and Restart retained both checkpoint byte identities and selected destination; both branches loaded and joined after Restart.",
+    "writer_fault_recovery": "Both scales injected an os.replace failure after temporary-file creation; prior slot bytes, other slot, session/render and visible target stayed unchanged; restoring the exact callable allowed the same Save action to publish and join.",
+    "corrupt_load_recovery": "Both scales refused a corrupt selected slot without changing session/render/widget image/selection or the other slot; exact bytes were restored to the same path and the same visible Load action joined.",
+    "quit": "Visible Quit used Tk Button.invoke() after a target gate; it was not counted as a Win32 pointer event. Both mainloops returned and roots were destroyed."
+  },
+  "verification": {
+    "actual_consumer_smoke": "Attempt13 acceptance.json status PASS at both fitted scales; actual ordinary Tk routes recorded 38 target-gated Win32 pointer events,247 gate observations and56 screenshots per scale, with no input abort/errors/callback errors.",
+    "focused_tests": "python -B -m unittest discover -s tests -p test_rl5_checkpoint.py: 19 passed.",
+    "harness_syntax": "python -B -c ast.parse(viewer_verify_attempt13.py): AST_OK; 224963 bytes.",
+    "full_suite": "Not run; focused checkpoint tests and the actual intended-consumer Tk path were exercised.",
+    "permanent_test_change": "None. The actual Tk harness directly exercised selection and refusal isolation; no wording/forwarding-only test was added.",
+    "visual_acceptance_screenshots": [
+      "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale1/screenshots/initial-closed-two-slot-boundary.png",
+      "runs/iteration1415-c092-two-slot-checkpoints/attempt13/viewer-scale2/screenshots/initial-closed-two-slot-boundary.png"
+    ],
+    "acceptance_command_wall_time_seconds": 60.78
+  },
+  "native_scope": {
+    "goldenland_or_dxwnd_launched": false,
+    "native_input": false,
+    "native_memory_write": false,
+    "native_parity_claimed": false,
+    "classification": "Calculated PORT_ONLY Tk viewer behavior and actual consumer acceptance only."
+  },
+  "review_boundary": {
+    "cycle": "RE-C092",
+    "revision": 1,
+    "baseline_iteration": 1414,
+    "review_baseline": 1414,
+    "interval_N": 3,
+    "cycle_starts_after_this_iteration": 1,
+    "starts_since_review": 1,
+    "remaining_in_cycle": 9,
+    "mandatory_review_by_iteration": 1417,
+    "early_review_condition_met": true,
+    "reason": "All five original C092 acceptance groups passed in the actual ordinary Tk consumer at both fitted scales; request early strategic review before the next substantive start."
+  },
+  "state_integrity": {
+    "recorded_at_iteration": 1415,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "lessons_added_or_removed": 0
+  },
+  "product_evidence": {
+    "ledger_key": "RL5_TWO_SLOT_CHECKPOINTS_C092_ITERATION1415",
+    "attempt_acceptance": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/acceptance.json",
+    "attempt_acceptance_sha256": "1bcac3ea2b7f45d802a0ffe031226ae763fc5e4bc3d9c595c65e797e3e911011",
+    "source_code_sha256": {
+      "replay/input_play.py": "47fa63828a31f6705f8c39d29cd18ce700825542ff2dbd0231ebaf556874f212",
+      "replay/README.md": "d47dc11dc90b982e0fd617775072cbdd1c9d4f01ada87d4bad31cfc56afecec3"
+    },
+    "harness_sha256": "5e384ec4c6e5ce2b804e3f52d8eaef08b36dcf15589930fe08e048f3965e36f3",
+    "builder_sha256": "8547dfa46383594532bad1d062a61abb4edfd61cf4bc86440307d30c38cca38e",
+    "scale_manifest_sha256": {
+      "scale1": "0c3d11b64a668292710ca06a6f1dc8070b4a304d7cef6bce5fed012e50b20d11",
+      "scale2": "69a44b9ffac2acf59debede7a623d408fa9f0be53e2bfc991eec0f6d60835e0c"
+    },
+    "iteration_report": "runs/iteration1415-c092-two-slot-checkpoints/iteration-report.md",
+    "iteration_report_sha256": "9c478b73eaf305a652016beb356a71df9fe12482b127d33ac5dcf5a7816d8b90"
+  },
+  "iteration_report": "runs/iteration1415-c092-two-slot-checkpoints/iteration-report.md",
+  "retained_attempt_history": {
+    "attempts_1_through_12": "Retained unchanged; no prior attempt or artifact was overwritten.",
+    "final_attempt": "Attempt13 is the joined final actual-consumer route and adds wrong-scene, changed-scene, done-state and isolated dead-root stale-selector refusals to the accepted two-slot route."
+  },
+  "next": "Request early verified @slow review for achieved C092 before any next substantive start; wait for and apply the strategist decision, then continue the authorized primary through transition/reporting gates. C092 is calculated PORT_ONLY only; G5/G6 and the whole project remain incomplete."
+}

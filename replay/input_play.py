@@ -610,6 +610,21 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             else 'kotar-l1_3-v1.json')
     if dialogue_pages and not port_only_mode:
         checkpoint_path = _project_output_dir(checkpoint_path)
+    rl5_checkpoint_slot_paths = None
+    selected_checkpoint_slot = 1
+    if scene.name.casefold() == 'rl_5':
+        checkpoint_path = _project_output_dir(checkpoint_path)
+        slot1_stem, slot1_extension = os.path.splitext(checkpoint_path)
+        slot2_path = _project_output_dir(
+            '%s-slot2%s' % (slot1_stem, slot1_extension))
+        if (os.path.normcase(os.path.realpath(checkpoint_path))
+                == os.path.normcase(os.path.realpath(slot2_path))):
+            raise ValueError('RL_5 calculated checkpoint slots resolve to '
+                             'the same project-local path')
+        rl5_checkpoint_slot_paths = {
+            1: checkpoint_path,
+            2: slot2_path,
+        }
     movement = None
     l13_movement = None
     if scene.name.casefold() == 'rl_5':
@@ -3050,16 +3065,38 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 rl5_enabled = rl5_checkpoint_ready()
                 checkpoint_button.configure(
                     state=('normal' if rl5_enabled else 'disabled'),
-                    text=('Save calculated RL_5 checkpoint (PORT_ONLY)'
-                          if rl5_enabled else
-                          'Save waits for a settled closed RL_5 session'))
+                    text=('Save RL_5 slot %d (PORT_ONLY)'
+                          % selected_checkpoint_slot if rl5_enabled else
+                          'Save slot %d waits for a settled closed RL_5 session'
+                          % selected_checkpoint_slot))
+            load_enabled = rl5_checkpoint_load_ready()
             if checkpoint_load_button is not None:
-                load_enabled = rl5_checkpoint_load_ready()
                 checkpoint_load_button.configure(
                     state=('normal' if load_enabled else 'disabled'),
-                    text=('Load calculated RL_5 checkpoint (PORT_ONLY)'
-                          if load_enabled else
-                          'Load waits for a settled synchronized closed RL_5 session'))
+                    text=('Load RL_5 slot %d (PORT_ONLY)'
+                          % selected_checkpoint_slot if load_enabled else
+                          'Load slot %d waits for a settled synchronized '
+                          'closed RL_5 session' % selected_checkpoint_slot))
+            if checkpoint_slot1_button is not None:
+                checkpoint_slot1_button.configure(
+                    state=('normal' if load_enabled else 'disabled'))
+            if checkpoint_slot2_button is not None:
+                checkpoint_slot2_button.configure(
+                    state=('normal' if load_enabled else 'disabled'))
+            if (checkpoint_destination_label is not None
+                    and rl5_checkpoint_slot_paths is not None):
+                slot1_display = os.path.relpath(
+                    rl5_checkpoint_slot_paths[1], _REPO).replace(os.sep, '/')
+                slot2_display = os.path.relpath(
+                    rl5_checkpoint_slot_paths[2], _REPO).replace(os.sep, '/')
+                selected_display = os.path.relpath(
+                    checkpoint_path, _REPO).replace(os.sep, '/')
+                checkpoint_destination_label.configure(
+                    text=('Calculated RL_5 checkpoints (PORT_ONLY). '
+                          'Selected slot %d: %s; Slot 1: %s; Slot 2: %s. '
+                          'Selection and Restart do not write either file.'
+                          % (selected_checkpoint_slot, selected_display,
+                             slot1_display, slot2_display)))
             if restart_button is not None:
                 restart_enabled = rl5_checkpoint_load_ready()
                 restart_button.configure(
@@ -3187,6 +3224,31 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             and presentation.closed
             and presentation.unsupported is None
             and delivery_synchronized)
+    def select_rl5_checkpoint_slot(slot):
+        nonlocal checkpoint_path, selected_checkpoint_slot
+        if (rl5_checkpoint_slot_paths is None
+                or type(slot) is not int
+                or slot not in rl5_checkpoint_slot_paths):
+            return
+        if not rl5_checkpoint_load_ready():
+            if root_alive():
+                if checkpoint_status_label is not None:
+                    checkpoint_status_label.configure(
+                        text=('Slot selection refused: require a settled, '
+                              'synchronized, closed RL_5 boundary. The '
+                              'selected destination and live session remain '
+                              'unchanged.'))
+                refresh_checkpoint_button()
+            return
+        checkpoint_path = rl5_checkpoint_slot_paths[slot]
+        selected_checkpoint_slot = slot
+        if root_alive():
+            if checkpoint_status_label is not None:
+                checkpoint_status_label.configure(
+                    text=('Selected RL_5 slot %d (PORT_ONLY). Selection '
+                          'changed only the Save/Load destination; it did '
+                          'not load, write, or reset the session.' % slot))
+            refresh_checkpoint_button()
 
     def save_rl5_checkpoint():
         if not rl5_checkpoint_ready():
@@ -4423,6 +4485,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     restart_button = None
     route_control_button = None
     checkpoint_load_button = None
+    checkpoint_button = None
+    checkpoint_slot1_button = None
+    checkpoint_slot2_button = None
+    checkpoint_destination_label = None
     checkpoint_status_label = None
     calculated_clock_status_label = None
     calculated_clock_toggle_button = None
@@ -4508,17 +4574,34 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             primary_controls_frame if movement is not None else details_parent,
             text=('Resumed a calculated RL_5 session (PORT_ONLY); position, '
                   'camera, heading, follow mode, roster, overrides and stored '
-                  'policy were restored. Restart returns to configured '
-                  'calculated startup state, not a native New Game/world reset.'
+                  'policy were restored. Slot selection only changes the '
+                  'Save/Load destination; Restart does not write either slot.'
                   if resumed_rl5_session is not None else
-                  'PORT_ONLY RL_5 controls: Save, same-window Load and fresh '
-                  'Restart are available at settled synchronized closed '
-                  'boundaries. Restart is calculated, not native New Game/world reset.'),
+                  'PORT_ONLY RL_5 controls: select slot 1 or 2; Save/Load '
+                  'target only the selected project-local file. Selection '
+                  'and Restart do not write either checkpoint or alter the '
+                  'live session.'),
             wraplength=max(260, frame_width))
         if movement is not None:
             checkpoint_status_label.pack(fill='x')
         else:
             checkpoint_status_label.pack()
+        checkpoint_parent = (primary_controls_frame if movement is not None
+                             else details_parent)
+        checkpoint_destination_label = tkinter.Label(
+            checkpoint_parent, text='', anchor='w', justify='left',
+            wraplength=max(260, frame_width))
+        checkpoint_destination_label.pack(fill='x')
+        checkpoint_selector_frame = tkinter.Frame(checkpoint_parent)
+        checkpoint_slot1_button = tkinter.Button(
+            checkpoint_selector_frame, text='Select slot 1',
+            command=lambda: select_rl5_checkpoint_slot(1), state='disabled')
+        checkpoint_slot1_button.pack(side='left')
+        checkpoint_slot2_button = tkinter.Button(
+            checkpoint_selector_frame, text='Select slot 2',
+            command=lambda: select_rl5_checkpoint_slot(2), state='disabled')
+        checkpoint_slot2_button.pack(side='left')
+        checkpoint_selector_frame.pack(fill='x')
         checkpoint_button = tkinter.Button(
             primary_action_buttons if movement is not None else details_parent,
             text='Save calculated RL_5 checkpoint (PORT_ONLY)',

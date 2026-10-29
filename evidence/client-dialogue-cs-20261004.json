@@ -27885,5 +27885,23 @@
       "final_attempt": "Attempt9 is the joined final actual-consumer route; no earlier attempt was overwritten."
     },
     "next": "Request early @slow review for achieved C091 before any next substantive start; wait for and apply the verified strategist decision. Preserve C091 ID and all accounting if extended/revised; if it closes, follow archive/transition/reporter gates and continue the authorized primary. G5/G6 and the whole project remain incomplete."
+  },
+  "RL5_TWO_SLOT_CHECKPOINTS_C092_ITERATION1415": {
+    "iteration": 1415,
+    "cycle": "RE-C092 r1/G5",
+    "finding": "Actual two-scale ordinary Tk acceptance of the calculated PORT_ONLY two-slot RL_5 checkpoint selector; all five original C092 groups passed.",
+    "status": "PASS",
+    "original_acceptance_groups_met": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "attempt_acceptance": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/acceptance.json",
+    "attempt_acceptance_sha256": "1bcac3ea2b7f45d802a0ffe031226ae763fc5e4bc3d9c595c65e797e3e911011",
+    "product_evidence": "evidence/product-iteration-1415.json",
+    "product_evidence_sha256": "29497c032525b3ed000e22b7b6868712241038e06823481822ce26bbf5cfaa4e",
+    "scope": "Calculated PORT_ONLY only; no native save/world parity claimed."
   }
 }
