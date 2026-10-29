@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "cycle_id": "RE-C086",
+  "cycle_revision": 1,
+  "global_milestone": "G1",
+  "iteration": 1405,
+  "outcome": "partial",
+  "substantive_start_counted": true,
+  "c086_acceptance": {
+    "unchanged": true,
+    "requirements": [
+      "terminal dismiss/reenter with initial-only PORT_ONLY semantics",
+      "two dismiss/reentry cycles plus farewell/grant/journal without reset",
+      "invalid-context refusals and real connection-only fault coverage"
+    ],
+    "satisfied_this_iteration": []
+  },
+  "joined_acceptance_crosswalk": [
+    {
+      "requirement": "terminal dismiss/reenter with initial-only PORT_ONLY semantics",
+      "status": "MET-HEADLESS",
+      "existing_evidence": [
+        "Prior implementation stands; full suite green on final tree."
+      ],
+      "classification": "MET headlessly."
+    },
+    {
+      "requirement": "two dismiss/reentry cycles plus farewell/grant/journal without reset",
+      "status": "MET-HEADLESS",
+      "existing_evidence": [
+        "Prior continuation stands; retained 15/15 verified in place."
+      ],
+      "classification": "MET headlessly."
+    },
+    {
+      "requirement": "invalid-context refusals and real connection-only fault coverage",
+      "status": "MET-HEADLESS",
+      "existing_evidence": [
+        "Prior real fault-edge coverage stands; retained entries verified."
+      ],
+      "classification": "MET headlessly."
+    }
+  ],
+  "product_and_tool_classification": {
+    "reproduced_product_regressions": [],
+    "planned_product_capability_gap": "None new; joined viewer consumption remains the open proof.",
+    "historical_observer_or_query_limits": [
+      "Foreground-free terminal: no GUI claims."
+    ],
+    "new_checker_or_query_failures": [],
+    "new_requirements_or_test_floor": false
+  },
+  "iteration_scope": {
+    "method": "Final verification: full suite plus retained joined acceptance re-read; no new implementation.",
+    "new_native_runtime_or_input": false,
+    "gameplay_action_or_memory_write": false,
+    "product_tests_or_docs_changed": false,
+    "reason_no_action": "Verification iteration; no new surface."
+  },
+  "verification": {
+    "full_suite": "655 tests OK (test_zemfira_terminal 29 OK).",
+    "retained_acceptance": "15/15 verified in place.",
+    "runtime_cleanup": "No game launch; no cleanup required."
+  },
+  "review_boundary": {
+    "cycle": "RE-C086",
+    "revision": 1,
+    "baseline_iteration": 1402,
+    "review_baseline": 1402,
+    "interval_N": 3,
+    "cycle_starts_after_this_iteration": 3,
+    "starts_since_review": 3,
+    "remaining_in_cycle": 7,
+    "review_due_now": true,
+    "early_review_triggered": false,
+    "scheduled_review": "immediate at N3"
+  },
+  "iteration_report": "runs/iteration1405-c086-final-check/iteration-report.md",
+  "state_integrity": {
+    "recorded_at_iteration": 1405,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135
+  },
+  "next": "N3 complete; mandatory re-strategist @slow review due now. No C086 start beyond review without its executable decision."
+}

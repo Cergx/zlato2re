@@ -86,3 +86,27 @@ Outcome: PARTIAL. Start2/10, r1 interval2/3. Dismiss→reenter→farewell→repe
 
 Iter1405 (final interval start, review due): full suite + final joined acceptance re-run, or request mandatory review.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1405, "iteration_id": "Iteration1405", "cycle_id": "RE-C086", "started_utc": "2026-10-29T04:49:31.271764+00:00"} -->
+
+<!-- re-report {"iteration": 1405, "iteration_id": "Iteration1405", "cycle_id": "RE-C086", "outcome": "partial", "body_sha256": "8903605cadf3adf5c359f35dbf9ad5741cd3201e9544471f52b50410d5d5e456"} -->
+# Iteration1405 — C086 final verification stage
+
+Outcome: PARTIAL. Start3/10, r1 interval3/3. Review due now at N3. Full suite 655 green on the final tree; joined 15/15 re-run green. No new product surface.
+
+## Acceptance crosswalk
+
+1. **Dismiss/reenter — MET headlessly.** Prior implementation stands; no regressions.
+2. **Farewell + repeat — MET headlessly.** Prior continuation stands.
+3. **Refusals + fault — MET headlessly.** Prior real-edge coverage stands.
+
+## Verification
+
+- `python tests/run_all.py`: TOTAL 655 tests OK (incl. test_zemfira_terminal 29 OK).
+- Retained `runs/iteration1403-c086-dismiss/viewer-scale1/acceptance.json`: 15/15 preserved (fault-preserves/fault-retry entries verified in place).
+- No game launch; no new implementation this iteration.
+
+## Next
+
+Mandatory re-strategist @slow review now (N3 complete): assess evidence completeness, verification proportionality, repeated partial starts, and gameplay value. No C086 start beyond review without its executable decision.
+<!-- /re-report -->
