@@ -47,14 +47,7 @@
     }
   },
   "acceptance": {
-    "status": "pass",
-    "original_acceptance_groups_met": [
-      1,
-      2,
-      3,
-      4,
-      5
-    ],
+    "status": "attempt_pass_only_review_incomplete",
     "final_attempt": 13,
     "attempt_manifest": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/acceptance.json",
     "attempt_manifest_status": "PASS",
@@ -616,8 +609,23 @@
     "corrupt_load_recovery": "Both scales refused a corrupt selected slot without changing session/render/widget image/selection or the other slot; exact bytes were restored to the same path and the same visible Load action joined.",
     "quit": "Visible Quit used Tk Button.invoke() after a target gate; it was not counted as a Win32 pointer event. Both mainloops returned and roots were destroyed."
   },
+  "review_assessment": {
+    "review_path": "reviews/review-RE-C092-r1.md",
+    "bridge_receipt": "runs/opencode-migration/20261029T214128Z-6ca9e398.json",
+    "decision": "revise_approach",
+    "current_cycle_revision": 2,
+    "acceptance_met": false,
+    "supersedes_full_cycle_claim": "SUPERSEDED: Iteration1415 attempt13 harness PASS is attempt-level only; verified r1 review found original C092 groups2/3 incomplete.",
+    "supported_original_groups": [1, 4, 5],
+    "partially_supported_original_groups": [2, 3],
+    "unmet_original_transitions": [
+      "Group2: after removing the companion, Restart restored the startup roster; no authored absent-party reunion/re-entry occurred.",
+      "Group3: after Restart with both good slots, Load A preceded fresh play/walk; fresh play/walk before Load after that Restart was not observed."
+    ],
+    "next_route": "Use absent-party A as B's starting session, perform authored reunion and earn B; after both-good-slot Restart perform fresh authored play and settled walk before either Load, then retain existing branch joins and recovery."
+  },
   "verification": {
-    "actual_consumer_smoke": "Attempt13 acceptance.json status PASS at both fitted scales; actual ordinary Tk routes recorded 38 target-gated Win32 pointer events,247 gate observations and56 screenshots per scale, with no input abort/errors/callback errors.",
+    "actual_consumer_smoke": "Attempt13 acceptance.json reported PASS at both fitted scales; each actual Tk route recorded 38 target-gated Win32 pointer events,247 gate observations and56 screenshots. Verified r1 review found original groups2/3 incomplete, so this attempt PASS is not full-cycle acceptance.",
     "focused_tests": "python -B -m unittest discover -s tests -p test_rl5_checkpoint.py: 19 passed.",
     "harness_syntax": "python -B -c ast.parse(viewer_verify_attempt13.py): AST_OK; 224963 bytes.",
     "full_suite": "Not run; focused checkpoint tests and the actual intended-consumer Tk path were exercised.",
@@ -645,8 +653,11 @@
     "starts_since_review": 1,
     "remaining_in_cycle": 9,
     "mandatory_review_by_iteration": 1417,
-    "early_review_condition_met": true,
-    "reason": "All five original C092 acceptance groups passed in the actual ordinary Tk consumer at both fitted scales; request early strategic review before the next substantive start."
+    "early_review_trigger_basis": "The request followed the attempt13 harness PASS; r1 review found original groups2 and3 incomplete and superseded the full-cycle assertion.",
+    "current_revision": 2,
+    "current_review_baseline": 1415,
+    "current_starts_since_review": 0,
+    "current_mandatory_review_by_iteration": 1418
   },
   "state_integrity": {
     "recorded_at_iteration": 1415,
@@ -674,7 +685,7 @@
   "iteration_report": "runs/iteration1415-c092-two-slot-checkpoints/iteration-report.md",
   "retained_attempt_history": {
     "attempts_1_through_12": "Retained unchanged; no prior attempt or artifact was overwritten.",
-    "final_attempt": "Attempt13 is the joined final actual-consumer route and adds wrong-scene, changed-scene, done-state and isolated dead-root stale-selector refusals to the accepted two-slot route."
+    "final_attempt": "Attempt13 is the final actual Tk harness-PASS route; verified r1 review found original groups2 and3 incomplete as detailed in review_assessment."
   },
-  "next": "Request early verified @slow review for achieved C092 before any next substantive start; wait for and apply the strategist decision, then continue the authorized primary through transition/reporting gates. C092 is calculated PORT_ONLY only; G5/G6 and the whole project remain incomplete."
+  "next": "Execute the revised RE-C092 r2 route: use absent-party A as the starting session for authored reunion and B construction; after Restart with both good slots present, complete fresh authored play and settled walking before either branch Load, then retain joins, recovery and clean Quit. Start1416; mandatory review by1418; preserve cycle accounting. Calculated PORT_ONLY only; G5/G6 and the whole project remain incomplete."
 }

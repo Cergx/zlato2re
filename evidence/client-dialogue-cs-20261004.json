@@ -27888,20 +27888,24 @@
   },
   "RL5_TWO_SLOT_CHECKPOINTS_C092_ITERATION1415": {
     "iteration": 1415,
-    "cycle": "RE-C092 r1/G5",
-    "finding": "Actual two-scale ordinary Tk acceptance of the calculated PORT_ONLY two-slot RL_5 checkpoint selector; all five original C092 groups passed.",
-    "status": "PASS",
-    "original_acceptance_groups_met": [
-      1,
-      2,
-      3,
-      4,
-      5
+    "cycle": "RE-C092 r1/G5 iteration evidence; r2 active after review",
+    "finding": "SUPERSEDED full-cycle acceptance claim: attempt13 actual Tk harness PASS at both fitted scales, but verified r1 review found original groups2/3 incomplete; revise the same RE-C092 cycle.",
+    "status": "ATTEMPT_PASS_REVIEW_INCOMPLETE",
+    "attempt_status": "PASS",
+    "cycle_acceptance_met": false,
+    "review_decision": "revise_approach",
+    "review_path": "reviews/review-RE-C092-r1.md",
+    "review_receipt": "reviews/transitions/RE-C092-r1-to-r2.json",
+    "supported_original_groups": [1, 4, 5],
+    "partially_supported_original_groups": [2, 3],
+    "unmet_original_transitions": [
+      "Group2: after removing the companion, Restart restored the startup roster; no authored absent-party reunion/re-entry occurred.",
+      "Group3: after Restart with both good slots, Load A preceded fresh play/walk; fresh play/walk before Load after that Restart was not observed."
     ],
     "attempt_acceptance": "runs/iteration1415-c092-two-slot-checkpoints/attempt13/acceptance.json",
     "attempt_acceptance_sha256": "1bcac3ea2b7f45d802a0ffe031226ae763fc5e4bc3d9c595c65e797e3e911011",
     "product_evidence": "evidence/product-iteration-1415.json",
-    "product_evidence_sha256": "29497c032525b3ed000e22b7b6868712241038e06823481822ce26bbf5cfaa4e",
+    "product_evidence_sha256": "72de6ff50239d1760639d8ed8626d9da8a5239c21ab9e93bedfe0630712f45a1",
     "scope": "Calculated PORT_ONLY only; no native save/world parity claimed."
   }
 }
