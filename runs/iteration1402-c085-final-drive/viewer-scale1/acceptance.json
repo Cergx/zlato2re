@@ -1,0 +1,92 @@
+{
+  "checks": [
+    {
+      "name": "geometry-join",
+      "passed": true,
+      "detail": "[(239, 212), (239, 212)]"
+    },
+    {
+      "name": "widget-gate-foreign-refuses",
+      "passed": true,
+      "detail": "code gate: event.widget is label"
+    },
+    {
+      "name": "shared-action-lands",
+      "passed": true,
+      "detail": "[(176, 294), (89, 171)]"
+    },
+    {
+      "name": "follow-disabled",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "two-views-distinct",
+      "passed": true,
+      "detail": "[(89, 171), (176, 342)]"
+    },
+    {
+      "name": "edge-clamped",
+      "passed": true,
+      "detail": "(176, 342)"
+    },
+    {
+      "name": "cache-clean",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "movement-admitted",
+      "passed": true,
+      "detail": "(74, 81)"
+    },
+    {
+      "name": "movement-arrived",
+      "passed": true,
+      "detail": "[(74, 81), (74, 81)]"
+    },
+    {
+      "name": "order-route",
+      "passed": true,
+      "detail": "[[886, 892, 6645, 4391], 1]"
+    },
+    {
+      "name": "overview-current",
+      "passed": true,
+      "detail": "[239, 212]"
+    },
+    {
+      "name": "out-of-domain-refuses",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "outside-overview-refuses",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "refusal-no-mutation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "fault-retry-shared-edge",
+      "passed": true,
+      "detail": "(0, 0)"
+    }
+  ],
+  "errors": [],
+  "arrival_cell": [
+    74,
+    81
+  ],
+  "source_identity": {
+    "replay/scene_overview.py": "7f91a34ca843a1cc5dbd416412f8accd4271a2f933cb75d56de1f1c3c3b2ccb2",
+    "replay/input_play.py": "698efba60f5b2f77b144dfd781ffe316d058c28d19e4aeab5309683c03a9c01c",
+    "replay/ground_movement.py": "64e46e51c42ba3d998bddc717ddca5b53206f9b9957654c1e3f99d060e8fbd57",
+    "replay/dialogue_entry.py": "182886ce73c2136ffd98595596c22cb213694c616fe052d4c711f1dd17471c70",
+    "evidence/scenarios/slot1-rl5-movement.json": "712144b98307058b277e19081c351d3ee13af08a9a621b45fa803f826f55e482"
+  },
+  "harness_sha256": "242f42fc4d00cee2da96ae56752037bdafeb9ce6237e055ab8327fd94388623f"
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "cycle_id": "RE-C085",
+  "cycle_revision": 4,
+  "global_milestone": "G2",
+  "iteration": 1402,
+  "outcome": "partial",
+  "substantive_start_counted": true,
+  "c085_acceptance": {
+    "unchanged": true,
+    "requirements": [
+      "resource-backed scene overview with live camera/mover markers and click-to-camera",
+      "same-session supported movement plus current-camera Zemfira continuation",
+      "invalid/unsupported refusal and single-application fault coverage"
+    ],
+    "satisfied_this_iteration": []
+  },
+  "joined_acceptance_crosswalk": [
+    {
+      "requirement": "resource-backed scene overview with live camera/mover markers and click-to-camera",
+      "status": "MET-HEADLESS",
+      "existing_evidence": [
+        "runs/iteration1402-c085-final-drive/viewer-scale1/acceptance.json: widget gate, geometry join, fitted cache, shared-action landing, two views incl. edge clamp (15/15)."
+      ],
+      "classification": "MET headlessly; viewer pixels unclaimed."
+    },
+    {
+      "requirement": "same-session supported movement plus current-camera Zemfira continuation",
+      "status": "PARTIAL",
+      "existing_evidence": [
+        "Arrival (74,81); full order route with policy readback code 1 and close, verified headlessly. Joined viewer consumption remains."
+      ],
+      "classification": "PARTIAL. Producer + arrival proven; joined consumption unproven."
+    },
+    {
+      "requirement": "invalid/unsupported refusal and single-application fault coverage",
+      "status": "MET-HEADLESS",
+      "existing_evidence": [
+        "Full-state refusals; shared-edge fault retry applies once."
+      ],
+      "classification": "MET headlessly; real failure injection absent."
+    }
+  ],
+  "product_and_tool_classification": {
+    "reproduced_product_regressions": [],
+    "planned_product_capability_gap": "Joined viewer order consumption, GUI pixels, scale-2 rendering remain.",
+    "historical_observer_or_query_limits": [
+      "Attended session: headless only."
+    ],
+    "new_checker_or_query_failures": [],
+    "new_requirements_or_test_floor": false
+  },
+  "iteration_scope": {
+    "method": "Final joined headless drive: widget gate, geometry join, cached path, arrival, order route, refusal/fault; one viewer edit (widget gate).",
+    "new_native_runtime_or_input": false,
+    "gameplay_action_or_memory_write": false,
+    "product_tests_or_docs_changed": true,
+    "reason_no_action": "Final drive; joined consumption unproven."
+  },
+  "verification": {
+    "final_drive": "15/15 checks pass, arrival (74,81), errors empty.",
+    "runtime_cleanup": "No game launch; no cleanup required."
+  },
+  "review_boundary": {
+    "cycle": "RE-C085",
+    "revision": 4,
+    "baseline_iteration": 1401,
+    "review_baseline": 1401,
+    "interval_N": 1,
+    "cycle_starts_after_this_iteration": 10,
+    "starts_since_review": 1,
+    "remaining_in_cycle": 0,
+    "review_due_now": true,
+    "early_review_triggered": false,
+    "scheduled_review": "immediate at N1/hard max"
+  },
+  "iteration_report": "runs/iteration1402-c085-final-drive/iteration-report.md",
+  "state_integrity": {
+    "recorded_at_iteration": 1402,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135
+  },
+  "next": "N1 complete at 10/10 hard max; mandatory re-strategist @slow review due now. No C085 start11; close honestly and select the next useful task."
+}

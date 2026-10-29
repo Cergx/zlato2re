@@ -2696,6 +2696,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         if not _overview_click_context_allowed():
             return
+        label = state.get('scene_overview_label')
+        try:
+            if label is None or getattr(event, 'widget', None) is not label:
+                return
+        except Exception:
+            return
         image = state.get('scene_overview_image')
         if image is None:
             return
