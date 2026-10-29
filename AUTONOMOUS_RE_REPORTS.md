@@ -61,3 +61,9 @@ UA-OMO-VERSION fulfilled. LOOP/roles/drivers/STOP/pause/mode/single-primary/inpu
 protected-root rules unchanged; only operator clears STOP.1413 input clearance
 is not perpetual. Re-read live gates and continue existing authorized native
 driver only after reporting; no second primary or new user command required.
+
+<!-- re-start {"iteration": 1414, "iteration_id": "Iteration1414", "cycle_id": "RE-C091", "started_utc": "2026-10-29T18:46:14.469695+00:00"} -->
+
+<!-- re-report {"iteration": 1414, "iteration_id": "Iteration1414", "cycle_id": "RE-C091", "outcome": "completed", "body_sha256": "7595df2ab6e5d9be9b042b4d71f249ae9e6be0138d930c115ffbd3dd0b49f48b"} -->
+Iteration1414 COMPLETED for RE-C091 r1/G2/N3. Implemented the visible calculated PORT_ONLY RL_5 Restart action; it is not a native New Game or world reset. Attempt9 exercised the actual ordinary Tk viewer at fitted scales1 and2: configured-startup joins after restart, active/unsettled refusal, exact same-button retry after a prepublication fault and missing configured save, authored dialogue/party removal/reunion/walking, then existing Load of saved progress. Checkpoint bytes and configured/source inputs remained unchanged. Each scale recorded31 Win32 pointer events,197 target-gate observations and41 screenshots; Quit completed cleanly, root/mainloop teardown and timer cleanup passed, with no errors or input abort. `python -B tests/test_kotar_restart.py`: 6 passed; README updated. Attempts1–8 remain; harness-only comparator/normalization/Quit corrections preceded final PASS (55.86s). No native game/DXWnd or parity claim. Evidence: `evidence/product-iteration-1414.json`, attempt `runs/iteration1414-c091-atomic-rl5-restart/attempt9/acceptance.json`. Request early @slow review now that the original outcome is achieved; G5/G6 and the whole project remain incomplete.
+<!-- /re-report -->

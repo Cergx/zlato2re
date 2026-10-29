@@ -5,7 +5,12 @@
     "id": "RE-C090-to-RE-C091",
     "receipt": "reviews/transitions/RE-C090-to-RE-C091.json"
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C091",
+    "reason": "All five original C091 acceptance groups passed in the actual ordinary fitted Tk viewer at scales 1 and 2 in Iteration1414; review the achieved outcome before any new substantive start.",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

@@ -8,10 +8,10 @@ sys.path.insert(0, os.path.join(ROOT, 'replay'))
 
 from dialogue_delivery import DialogueDelivery
 from input_play import (
-    _commit_fresh_kotar_restart, _dialogue_callback_epoch_matches,
-    _kotar_checkpoint_ready, _kotar_restart_delivery,
-    _kotar_restart_start_ready, _prepare_kotar_checkpoint_replacement,
-    _publish_kotar_checkpoint_replacement)
+    _commit_fresh_kotar_restart, _dialogue_callback_epoch_is_current,
+    _dialogue_callback_epoch_matches, _kotar_checkpoint_ready,
+    _kotar_restart_delivery, _kotar_restart_start_ready,
+    _prepare_kotar_checkpoint_replacement, _publish_kotar_checkpoint_replacement)
 from interaction import DialoguePresentation
 from kotar_checkpoint import KotarSessionCheckpoint
 
@@ -204,6 +204,11 @@ class KotarRestartTests(unittest.TestCase):
         self.assertTrue(_dialogue_callback_epoch_matches(
             state['dialogue_callback_epoch'], state['dialogue_callback_epoch']))
         self.assertTrue(_dialogue_callback_epoch_matches(None, 99))
+        self.assertFalse(_dialogue_callback_epoch_is_current(
+            old_epoch, state['dialogue_callback_epoch']))
+        self.assertTrue(_dialogue_callback_epoch_is_current(
+            state['dialogue_callback_epoch'], state['dialogue_callback_epoch']))
+        self.assertFalse(_dialogue_callback_epoch_is_current(None, 99))
 
     def test_restart_delivery_rejects_active_or_unsynchronized_cache(self):
         presentation = DialoguePresentation(17)

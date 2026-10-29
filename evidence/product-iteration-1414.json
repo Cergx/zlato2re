@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "cycle_id": "RE-C091",
+  "cycle_revision": 1,
+  "global_milestone": "G2",
+  "iteration": 1414,
+  "iteration_started_utc": "2026-10-29T18:46:14.469695+00:00",
+  "substantive_start_counted": true,
+  "outcome": "completed",
+  "iteration_scope": {
+    "method": "Add and verify an explicit atomic calculated PORT_ONLY fresh RL_5 scenario Restart in the existing ordinary Tk viewer.",
+    "user_authorized_tk_foreground_and_input": true,
+    "input_gate": "Each Win32 pointer action checked unchanged viewer HWND/PID/TID/title and no unowned LastInputInfo change; the Orca foreground after teardown was not treated as operator activity.",
+    "actual_tk_win32_pointer_input": true,
+    "calculated_port_only_state_transitions": true,
+    "native_game_or_dxwnd_launched": false,
+    "native_game_input": false,
+    "native_memory_write": false,
+    "product_source_changed": true,
+    "tests_changed": true,
+    "docs_changed": true,
+    "changed_product_files": [
+      "replay/input_play.py"
+    ],
+    "changed_test_files": [
+      "tests/test_kotar_restart.py"
+    ],
+    "changed_documentation": [
+      "replay/README.md"
+    ],
+    "retained_harnesses": [
+      "runs/iteration1414-c091-atomic-rl5-restart/build_harness.py",
+      "runs/iteration1414-c091-atomic-rl5-restart/viewer_verify.py"
+    ]
+  },
+  "implementation": {
+    "behavior": "The visible Restart action prepares a private fresh candidate from the currently configured RL_5 producers and save rows, then publishes the calculated movement, admission/roster, dialogue/order, flags/policies and presentation as one replacement. It requires a settled synchronized closed-dialogue boundary. Refusals and prepublication failures retain the previous live supported state, presentation and saved checkpoint; retry uses the same action. Old dialogue callbacks are epoch-guarded.",
+    "startup_join": {
+      "world_position": [
+        882,
+        733
+      ],
+      "camera": [
+        176,
+        294
+      ],
+      "cell": [
+        73,
+        81
+      ],
+      "heading": 1,
+      "initial_roster": [
+        "L2_1.P143_Zemfira"
+      ],
+      "initial_zemfira_page_keys": [
+        886,
+        892,
+        6645,
+        4391
+      ],
+      "oracle_source": "attempt9 viewer-scale1 manifest configured_startup_oracle; the equivalent actual consumer route was also joined at scale2"
+    },
+    "boundary": "This is calculated viewer state only, explicitly not native New Game, native world reset, native save/load, or native parity. Restart does not create, load, or delete the configured checkpoint."
+  },
+  "acceptance": {
+    "status": "pass",
+    "original_acceptance_groups_met": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "final_attempt": 9,
+    "attempt_manifest": "runs/iteration1414-c091-atomic-rl5-restart/attempt9/acceptance.json",
+    "attempt_manifest_status": "PASS",
+    "attempt_manifest_sha256": "19ff4f64867684720c2c46b2c0a8e22faa2dd60c5dfe1eec7a3077664fe0278f",
+    "harness_sha256": "5b021c6549a931dd81a3571cf32498940b107f808529b99e2ed96fb660f29e06",
+    "builder_sha256": "108139eda6b27865d33adbb4a085f7567227eaaf73730cdcf7d78011f7521e12",
+    "joined_boundaries": [
+      "guarded-source-same-restart-retry",
+      "prepublication-fault-retry-startup",
+      "load-pre-restart-progress-after-restart"
+    ],
+    "routes": {
+      "viewer-scale1": {
+        "scale": 1,
+        "manifest": "runs/iteration1414-c091-atomic-rl5-restart/attempt9/viewer-scale1/manifest.json",
+        "manifest_sha256": "713f2aaf29978c060615984ba0711885b440f269c5af918260798c1b1a890e1c",
+        "target_identity": {
+          "hwnd": 8915288,
+          "pid": 21344,
+          "tid": 1740,
+          "title": "zlato2re port viewer — rl_5 [NATIVE-SUPPORTED TERRAIN/OCCUPANCY MOVEMENT]"
+        },
+        "input_events": 31,
+        "input_gate_observations": 197,
+        "input_abort": null,
+        "screenshots": 41,
+        "movement_ticks_after": 143,
+        "clean_quit": true,
+        "mainloop_returned": true,
+        "root_destroyed": true,
+        "errors": [],
+        "callback_errors": [],
+        "checkpoint_resource_blobs_unchanged": true,
+        "configured_save_unchanged": true,
+        "archive_inputs_unchanged": true,
+        "host_config_unchanged": true,
+        "source_inputs_unchanged": true,
+        "project_module_hashes_preserved": true,
+        "project_module_names_added_during_run": 17,
+        "audio_initialized": false,
+        "audio_workers_at_close": []
+      },
+      "viewer-scale2": {
+        "scale": 2,
+        "manifest": "runs/iteration1414-c091-atomic-rl5-restart/attempt9/viewer-scale2/manifest.json",
+        "manifest_sha256": "174c7a56883a67989e6768b18683f0fa37eb4d6fc33edbd9d1b03d52a110440f",
+        "target_identity": {
+          "hwnd": 6555990,
+          "pid": 21344,
+          "tid": 1740,
+          "title": "zlato2re port viewer — rl_5 [NATIVE-SUPPORTED TERRAIN/OCCUPANCY MOVEMENT]"
+        },
+        "input_events": 31,
+        "input_gate_observations": 197,
+        "input_abort": null,
+        "screenshots": 41,
+        "movement_ticks_after": 175,
+        "clean_quit": true,
+        "mainloop_returned": true,
+        "root_destroyed": true,
+        "errors": [],
+        "callback_errors": [],
+        "checkpoint_resource_blobs_unchanged": true,
+        "configured_save_unchanged": true,
+        "archive_inputs_unchanged": true,
+        "host_config_unchanged": true,
+        "source_inputs_unchanged": true,
+        "project_module_hashes_preserved": true,
+        "project_module_names_added_during_run": 0,
+        "audio_initialized": false,
+        "audio_workers_at_close": []
+      }
+    },
+    "checkpoint_preservation": "The progressed schema-2 checkpoint was saved before Restart; its configured bytes and resource blobs remained unchanged through Restart and subsequent visible Load.",
+    "direct_refusal_checks": {
+      "active_dialogue_page": "Captured direct Restart callback only; no pointer/key event. It refused with current session unchanged and disabled Restart.",
+      "unsettled_movement": "Captured direct Restart callback only; no pointer/key event. It refused with current session unchanged and disabled Restart.",
+      "input_event_count_unchanged_during_checks": true
+    },
+    "fault_recovery": "At both scales, a prepublication mover fault retained the immediate supported snapshot, prior presentation and checkpoint; restoring the exact callable allowed the same visible Restart action to succeed.",
+    "required_input_recovery": "A guarded 26-file project copy was byte-identical to authoritative inputs before the run and unchanged after both scales. Removing the configured save caused Restart refusal; restoring the same path allowed the same visible Restart action to succeed. Authoritative inputs remained unchanged.",
+    "scenario": "After Restart, authored initial/order dialogue and party removal/reunion were exercised; reunion occurred once, walking resumed, stale pre-restart callback records did not affect the new session, and existing Load restored the saved pre-restart progress before further walking.",
+    "quit": "Visible Quit was invoked with Tk Button.invoke after a same-target gate; mainloop returned, root was destroyed, movement/clock callbacks were cleared, and audio was never initialized. This was not counted as a Win32 click."
+  },
+  "verification": {
+    "actual_consumer_smoke": "python -B runs/iteration1414-c091-atomic-rl5-restart/viewer_verify.py exited 0; attempt9 PASS at both fitted scales. The final acceptance wall time was 55.86 seconds.",
+    "focused_tests": "python -B tests/test_kotar_restart.py: 6 passed.",
+    "full_suite": "Not run; the actual intended-consumer Tk path and focused epoch-callback regression were exercised.",
+    "permanent_test_change": "tests/test_kotar_restart.py now checks that stale, current and absent dialogue callback epochs are distinguished; this observes the stale-callback risk after Restart.",
+    "documentation": "replay/README.md now describes calculated PORT_ONLY Restart boundary, candidate refusal/retry, preserved checkpoint semantics and lack of native parity.",
+    "screenshots": [
+      "runs/iteration1414-c091-atomic-rl5-restart/attempt9/viewer-scale1/screenshots/initial-closed-boundary.png",
+      "runs/iteration1414-c091-atomic-rl5-restart/attempt9/viewer-scale1/screenshots/visible-quit-before-root-destroy.png",
+      "runs/iteration1414-c091-atomic-rl5-restart/attempt9/viewer-scale2/screenshots/fresh-restart-startup-boundary.png"
+    ]
+  },
+  "native_scope": {
+    "goldenland_or_dxwnd_launched": false,
+    "native_input": false,
+    "native_memory_write": false,
+    "native_parity_claimed": false,
+    "classification": "Calculated PORT_ONLY Tk viewer behavior and actual consumer acceptance only."
+  },
+  "review_boundary": {
+    "cycle": "RE-C091",
+    "revision": 1,
+    "baseline_iteration": 1413,
+    "review_baseline": 1413,
+    "interval_N": 3,
+    "cycle_starts_after_this_iteration": 1,
+    "starts_since_review": 1,
+    "remaining_in_cycle": 9,
+    "mandatory_review_by_iteration": 1416,
+    "early_review_condition_met": true,
+    "reason": "All five original C091 acceptance groups are achieved in the actual ordinary Tk consumer at both fitted scales; request early strategic review before the next substantive start."
+  },
+  "state_integrity": {
+    "recorded_at_iteration": 1414,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "lessons_added_or_removed": 0
+  },
+  "product_evidence": {
+    "ledger_key": "RL5_ATOMIC_RESTART_C091_ITERATION1414",
+    "attempt_acceptance": "runs/iteration1414-c091-atomic-rl5-restart/attempt9/acceptance.json",
+    "attempt_acceptance_sha256": "19ff4f64867684720c2c46b2c0a8e22faa2dd60c5dfe1eec7a3077664fe0278f",
+    "source_code_sha256": {
+      "replay/input_play.py": "b49ea5ced85432948faf031ca362205c48c5d46fda4572b3c6306b04311cd672",
+      "replay/README.md": "3f2c3614687d372d0f8cd8672d790e7f18f0f6607036a3b957cfe01fc0078aee",
+      "tests/test_kotar_restart.py": "a1fbbe63728046e4eed4cd369e1e81501336dd2c281a38dc166fc11765d8cb83"
+    },
+    "harness_sha256": "5b021c6549a931dd81a3571cf32498940b107f808529b99e2ed96fb660f29e06",
+    "builder_sha256": "108139eda6b27865d33adbb4a085f7567227eaaf73730cdcf7d78011f7521e12",
+    "scale_manifest_sha256": {
+      "scale1": "713f2aaf29978c060615984ba0711885b440f269c5af918260798c1b1a890e1c",
+      "scale2": "174c7a56883a67989e6768b18683f0fa37eb4d6fc33edbd9d1b03d52a110440f"
+    },
+    "iteration_report": "runs/iteration1414-c091-atomic-rl5-restart/iteration-report.md",
+    "iteration_report_sha256": "4183532afffeaa574ed0e7a6f536814fc07690197467dc446f80759951b33280"
+  },
+  "iteration_report": "runs/iteration1414-c091-atomic-rl5-restart/iteration-report.md",
+  "retained_attempt_history": {
+    "attempts_1_through_8": "Retained unchanged; they are not acceptance evidence. Attempts7–8 exposed harness-oracle issues (process-local object identity normalization and the fresh-start movement comparator); the final builder also restored the accepted visible-Quit cleanup gate before attempt9.",
+    "final_attempt": "Attempt9 is the joined final actual-consumer route; no earlier attempt was overwritten."
+  },
+  "next": "Request early @slow review for achieved C091 before any next substantive start; wait for and apply the verified strategist decision. Preserve C091 ID and all accounting if extended/revised; if it closes, follow archive/transition/reporter gates and continue the authorized primary. G5/G6 and the whole project remain incomplete."
+}

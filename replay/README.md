@@ -222,6 +222,25 @@ This is calculated PORT_ONLY session continuity, not a native `.sav`, native
 world restore, or evidence of native dialogue/AI behavior. It does not preserve
 unmodeled owner, item, quest, diary or RNG state.
 
+### Restarting the calculated RL_5 scenario (PORT_ONLY)
+
+At a settled, synchronized, closed-dialogue boundary, use **Restart calculated
+RL_5 scenario (PORT_ONLY)** to replace the current RL_5 session in the same
+viewer with a privately prepared candidate from the current configured
+movement, packaged party admission, save rows and calculated initial
+Zemfira page. It is not a native New Game or world reset.
+
+Restart does not read, write, load, or delete the saved checkpoint. The existing
+Load action can still restore that saved progression after restarting. Active
+dialogue, unsettled movement, or failed candidate/configured-input preparation
+refuses before replacing the session; correcting the cause permits retrying the
+same action. Old dialogue callbacks are invalidated at publication.
+
+After restart, the ordinary current-camera marker opens the fresh calculated
+page; authored choices and ordinary walking remain available. This is
+calculated PORT_ONLY session behavior, not native world, actor, or save parity.
+
+
 
 Captured incoming pages pass through `interaction.DialoguePresentation`.
 Within this one presentation scope, an unchanged record ID updates the cache
