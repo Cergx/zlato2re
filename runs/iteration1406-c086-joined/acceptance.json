@@ -1,0 +1,1103 @@
+{
+  "schema": 1,
+  "iteration": 1406,
+  "pid": 17952,
+  "checks": [
+    {
+      "name": "ordinary_main_entrypoint",
+      "passed": true,
+      "evidence": {
+        "pid": 17952,
+        "argv": [
+          "C:\\re\\zlato2re\\runs\\iteration1406-c086-joined\\ordinary_launcher.py",
+          "--checkpoint-path",
+          "C:\\re\\zlato2re\\runs\\iteration1406-c086-joined\\checkpoint.json"
+        ],
+        "entrypoint": "replay.kotar_terminal.main",
+        "entrypoint_module": "replay.kotar_terminal",
+        "entrypoint_name": "main",
+        "ordinary_run_loop": "KotarTerminalSession.run (original called by main)",
+        "tkinter_loaded": false
+      }
+    },
+    {
+      "name": "child_exit_zero",
+      "passed": true,
+      "evidence": {
+        "exit_code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "finite_code_config_resource_pins_unchanged",
+      "passed": true,
+      "evidence": {
+        "C:\\re\\zlato2re\\replay\\kotar_terminal.py": {
+          "bytes": 41832,
+          "sha256": "f115d80b798837465da0b6344d3731127e0a2b211a7d94baf0db94dbe86d8f9d"
+        },
+        "C:\\re\\zlato2re\\replay\\input_play.py": {
+          "bytes": 285567,
+          "sha256": "698efba60f5b2f77b144dfd781ffe316d058c28d19e4aeab5309683c03a9c01c"
+        },
+        "C:\\re\\zlato2re\\replay\\interaction.py": {
+          "bytes": 15229,
+          "sha256": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780"
+        },
+        "C:\\re\\zlato2re\\replay\\dialogue_delivery.py": {
+          "bytes": 2590,
+          "sha256": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795"
+        },
+        "C:\\re\\zlato2re\\AUTONOMOUS_RE_TASK_PLAN.md": {
+          "bytes": 10624,
+          "sha256": "f3471cc4ef2612536a3bb9359f40587b82f8c2d21254f16b483a62a7d08a5580"
+        },
+        "C:\\re\\zlato2re\\local\\host.json": {
+          "bytes": 214,
+          "sha256": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0"
+        },
+        "C:\\re\\zlato2re\\runs\\iteration1406-c086-joined\\ordinary_launcher.py": {
+          "bytes": 4924,
+          "sha256": "5fa49840d10e7f129404569058c85d2ea1bd102368e55e54ffa6b30d93367d0b"
+        },
+        "C:\\re\\zlato2re\\runs\\iteration1406-c086-joined\\supervisor.py": {
+          "bytes": 14237,
+          "sha256": "bc04139d7f2407833f54032cdcb7719918f4ca8c1fe05cfa6d3da8a1f4e4a9f3"
+        },
+        "C:\\re\\zlato2game\\Data\\levels.pak": {
+          "bytes": 402004345,
+          "sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614"
+        },
+        "C:\\re\\zlato2game\\Data\\scripts.pak": {
+          "bytes": 3000694,
+          "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+        },
+        "C:\\re\\zlato2game\\Data\\sdb.pak": {
+          "bytes": 542847,
+          "sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+        },
+        "C:\\re\\zlato2game\\Data\\items.pak": {
+          "bytes": 4044708,
+          "sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0"
+        }
+      }
+    },
+    {
+      "name": "fault_exact_callable_restored",
+      "passed": true,
+      "evidence": {
+        "callable": "dialogue_delivery.DialogueDelivery.dismiss_port_only",
+        "injected_calls": 1,
+        "error": "ConnectionError: injected C086 clear-edge failure",
+        "restored_exact": true,
+        "delivery_before": {
+          "generation": 1,
+          "active": true
+        },
+        "restored_after_run": true
+      }
+    },
+    {
+      "name": "fault_preserves_full_snapshot",
+      "passed": true,
+      "evidence": {
+        "kind": "method",
+        "method": "_dismiss",
+        "result": false,
+        "before": {
+          "owner_binding_identity": 2297923476112,
+          "owner": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count_1019": 0,
+          "inventory_items": [
+            {
+              "kind": 18,
+              "item_reference": 812,
+              "amount": 1000,
+              "raw_flags": 3221225472,
+              "stack_limit": 100000000
+            }
+          ],
+          "script_state": {
+            "Kotar_povtor": 0.0,
+            "L1_Svetlograd_n1_GetWeapon": 0.0,
+            "L23_IvlisHome_HelpIvlis": 0.0
+          },
+          "quests": {
+            "roots": [],
+            "pending": []
+          },
+          "diary": {
+            "roots": []
+          },
+          "journal_rows": [],
+          "clock": {
+            "year": 1124,
+            "month": 5,
+            "day": 11,
+            "weekday": 0,
+            "hour": 6,
+            "minute": 12,
+            "second": 0,
+            "millisecond": 0,
+            "last_tick": 81561189,
+            "active": true,
+            "weekday_bias": 1
+          },
+          "phase": "initial",
+          "admission": "initial",
+          "dialogue_index": 0,
+          "delivery": {
+            "generation": 1,
+            "active": true
+          },
+          "presentation_ids": {
+            "cached": 1,
+            "mirror": 1
+          },
+          "page": {
+            "audio_commands": [
+              "Kotar\\dobroe_utro.ogg"
+            ],
+            "audio_playbacks": [],
+            "close_requested": false,
+            "current_person_owner": {
+              "person_name": "Hero",
+              "current_owner": {
+                "items": [
+                  {
+                    "kind": 18,
+                    "item_reference": 812,
+                    "amount": 1000,
+                    "raw_flags": 3221225472,
+                    "stack_limit": 100000000
+                  }
+                ],
+                "world_level": 0,
+                "rng_state_after_fill": 3357800067
+              }
+            },
+            "deferred_commands": [],
+            "display_keys": [
+              16546,
+              13649
+            ],
+            "item_commands": [],
+            "keys": [
+              16546,
+              13649
+            ],
+            "lines": [
+              "Доброе утро, Вертас . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+              "Я слушаю."
+            ],
+            "script_state": {
+              "Kotar_povtor": 0.0,
+              "L1_Svetlograd_n1_GetWeapon": 0.0,
+              "L23_IvlisHome_HelpIvlis": 0.0
+            },
+            "selectable_keys": [
+              13649
+            ],
+            "selected_reply_key": null,
+            "source": "CSCRIPT_CALCULATED",
+            "source_lines": [
+              "Доброе утро, %%HeroName . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+              "Я слушаю."
+            ],
+            "speaker": "Верховный Жрец Котар",
+            "state_writes": [],
+            "title": "calculated from compiled Kotar CScript"
+          }
+        },
+        "after": {
+          "owner_binding_identity": 2297923476112,
+          "owner": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "money": 1000,
+          "item_count_1019": 0,
+          "inventory_items": [
+            {
+              "kind": 18,
+              "item_reference": 812,
+              "amount": 1000,
+              "raw_flags": 3221225472,
+              "stack_limit": 100000000
+            }
+          ],
+          "script_state": {
+            "Kotar_povtor": 0.0,
+            "L1_Svetlograd_n1_GetWeapon": 0.0,
+            "L23_IvlisHome_HelpIvlis": 0.0
+          },
+          "quests": {
+            "roots": [],
+            "pending": []
+          },
+          "diary": {
+            "roots": []
+          },
+          "journal_rows": [],
+          "clock": {
+            "year": 1124,
+            "month": 5,
+            "day": 11,
+            "weekday": 0,
+            "hour": 6,
+            "minute": 12,
+            "second": 0,
+            "millisecond": 0,
+            "last_tick": 81561189,
+            "active": true,
+            "weekday_bias": 1
+          },
+          "phase": "initial",
+          "admission": "initial",
+          "dialogue_index": 0,
+          "delivery": {
+            "generation": 1,
+            "active": true
+          },
+          "presentation_ids": {
+            "cached": 1,
+            "mirror": 1
+          },
+          "page": {
+            "audio_commands": [
+              "Kotar\\dobroe_utro.ogg"
+            ],
+            "audio_playbacks": [],
+            "close_requested": false,
+            "current_person_owner": {
+              "person_name": "Hero",
+              "current_owner": {
+                "items": [
+                  {
+                    "kind": 18,
+                    "item_reference": 812,
+                    "amount": 1000,
+                    "raw_flags": 3221225472,
+                    "stack_limit": 100000000
+                  }
+                ],
+                "world_level": 0,
+                "rng_state_after_fill": 3357800067
+              }
+            },
+            "deferred_commands": [],
+            "display_keys": [
+              16546,
+              13649
+            ],
+            "item_commands": [],
+            "keys": [
+              16546,
+              13649
+            ],
+            "lines": [
+              "Доброе утро, Вертас . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+              "Я слушаю."
+            ],
+            "script_state": {
+              "Kotar_povtor": 0.0,
+              "L1_Svetlograd_n1_GetWeapon": 0.0,
+              "L23_IvlisHome_HelpIvlis": 0.0
+            },
+            "selectable_keys": [
+              13649
+            ],
+            "selected_reply_key": null,
+            "source": "CSCRIPT_CALCULATED",
+            "source_lines": [
+              "Доброе утро, %%HeroName . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+              "Я слушаю."
+            ],
+            "speaker": "Верховный Жрец Котар",
+            "state_writes": [],
+            "title": "calculated from compiled Kotar CScript"
+          }
+        }
+      }
+    },
+    {
+      "name": "same_command_retry_succeeds_once",
+      "passed": true,
+      "evidence": {
+        "first": {
+          "kind": "method",
+          "method": "_dismiss",
+          "result": false,
+          "before": {
+            "owner_binding_identity": 2297923476112,
+            "owner": {
+              "person_name": "Hero",
+              "current_owner": {
+                "items": [
+                  {
+                    "kind": 18,
+                    "item_reference": 812,
+                    "amount": 1000,
+                    "raw_flags": 3221225472,
+                    "stack_limit": 100000000
+                  }
+                ],
+                "world_level": 0,
+                "rng_state_after_fill": 3357800067
+              }
+            },
+            "money": 1000,
+            "item_count_1019": 0,
+            "inventory_items": [
+              {
+                "kind": 18,
+                "item_reference": 812,
+                "amount": 1000,
+                "raw_flags": 3221225472,
+                "stack_limit": 100000000
+              }
+            ],
+            "script_state": {
+              "Kotar_povtor": 0.0,
+              "L1_Svetlograd_n1_GetWeapon": 0.0,
+              "L23_IvlisHome_HelpIvlis": 0.0
+            },
+            "quests": {
+              "roots": [],
+              "pending": []
+            },
+            "diary": {
+              "roots": []
+            },
+            "journal_rows": [],
+            "clock": {
+              "year": 1124,
+              "month": 5,
+              "day": 11,
+              "weekday": 0,
+              "hour": 6,
+              "minute": 12,
+              "second": 0,
+              "millisecond": 0,
+              "last_tick": 81561189,
+              "active": true,
+              "weekday_bias": 1
+            },
+            "phase": "initial",
+            "admission": "initial",
+            "dialogue_index": 0,
+            "delivery": {
+              "generation": 1,
+              "active": true
+            },
+            "presentation_ids": {
+              "cached": 1,
+              "mirror": 1
+            },
+            "page": {
+              "audio_commands": [
+                "Kotar\\dobroe_utro.ogg"
+              ],
+              "audio_playbacks": [],
+              "close_requested": false,
+              "current_person_owner": {
+                "person_name": "Hero",
+                "current_owner": {
+                  "items": [
+                    {
+                      "kind": 18,
+                      "item_reference": 812,
+                      "amount": 1000,
+                      "raw_flags": 3221225472,
+                      "stack_limit": 100000000
+                    }
+                  ],
+                  "world_level": 0,
+                  "rng_state_after_fill": 3357800067
+                }
+              },
+              "deferred_commands": [],
+              "display_keys": [
+                16546,
+                13649
+              ],
+              "item_commands": [],
+              "keys": [
+                16546,
+                13649
+              ],
+              "lines": [
+                "Доброе утро, Вертас . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+                "Я слушаю."
+              ],
+              "script_state": {
+                "Kotar_povtor": 0.0,
+                "L1_Svetlograd_n1_GetWeapon": 0.0,
+                "L23_IvlisHome_HelpIvlis": 0.0
+              },
+              "selectable_keys": [
+                13649
+              ],
+              "selected_reply_key": null,
+              "source": "CSCRIPT_CALCULATED",
+              "source_lines": [
+                "Доброе утро, %%HeroName . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+                "Я слушаю."
+              ],
+              "speaker": "Верховный Жрец Котар",
+              "state_writes": [],
+              "title": "calculated from compiled Kotar CScript"
+            }
+          },
+          "after": {
+            "owner_binding_identity": 2297923476112,
+            "owner": {
+              "person_name": "Hero",
+              "current_owner": {
+                "items": [
+                  {
+                    "kind": 18,
+                    "item_reference": 812,
+                    "amount": 1000,
+                    "raw_flags": 3221225472,
+                    "stack_limit": 100000000
+                  }
+                ],
+                "world_level": 0,
+                "rng_state_after_fill": 3357800067
+              }
+            },
+            "money": 1000,
+            "item_count_1019": 0,
+            "inventory_items": [
+              {
+                "kind": 18,
+                "item_reference": 812,
+                "amount": 1000,
+                "raw_flags": 3221225472,
+                "stack_limit": 100000000
+              }
+            ],
+            "script_state": {
+              "Kotar_povtor": 0.0,
+              "L1_Svetlograd_n1_GetWeapon": 0.0,
+              "L23_IvlisHome_HelpIvlis": 0.0
+            },
+            "quests": {
+              "roots": [],
+              "pending": []
+            },
+            "diary": {
+              "roots": []
+            },
+            "journal_rows": [],
+            "clock": {
+              "year": 1124,
+              "month": 5,
+              "day": 11,
+              "weekday": 0,
+              "hour": 6,
+              "minute": 12,
+              "second": 0,
+              "millisecond": 0,
+              "last_tick": 81561189,
+              "active": true,
+              "weekday_bias": 1
+            },
+            "phase": "initial",
+            "admission": "initial",
+            "dialogue_index": 0,
+            "delivery": {
+              "generation": 1,
+              "active": true
+            },
+            "presentation_ids": {
+              "cached": 1,
+              "mirror": 1
+            },
+            "page": {
+              "audio_commands": [
+                "Kotar\\dobroe_utro.ogg"
+              ],
+              "audio_playbacks": [],
+              "close_requested": false,
+              "current_person_owner": {
+                "person_name": "Hero",
+                "current_owner": {
+                  "items": [
+                    {
+                      "kind": 18,
+                      "item_reference": 812,
+                      "amount": 1000,
+                      "raw_flags": 3221225472,
+                      "stack_limit": 100000000
+                    }
+                  ],
+                  "world_level": 0,
+                  "rng_state_after_fill": 3357800067
+                }
+              },
+              "deferred_commands": [],
+              "display_keys": [
+                16546,
+                13649
+              ],
+              "item_commands": [],
+              "keys": [
+                16546,
+                13649
+              ],
+              "lines": [
+                "Доброе утро, Вертас . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+                "Я слушаю."
+              ],
+              "script_state": {
+                "Kotar_povtor": 0.0,
+                "L1_Svetlograd_n1_GetWeapon": 0.0,
+                "L23_IvlisHome_HelpIvlis": 0.0
+              },
+              "selectable_keys": [
+                13649
+              ],
+              "selected_reply_key": null,
+              "source": "CSCRIPT_CALCULATED",
+              "source_lines": [
+                "Доброе утро, %%HeroName . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+                "Я слушаю."
+              ],
+              "speaker": "Верховный Жрец Котар",
+              "state_writes": [],
+              "title": "calculated from compiled Kotar CScript"
+            }
+          }
+        },
+        "retry": {
+          "kind": "method",
+          "method": "_dismiss",
+          "result": true,
+          "before": {
+            "owner_binding_identity": 2297923476112,
+            "owner": {
+              "person_name": "Hero",
+              "current_owner": {
+                "items": [
+                  {
+                    "kind": 18,
+                    "item_reference": 812,
+                    "amount": 1000,
+                    "raw_flags": 3221225472,
+                    "stack_limit": 100000000
+                  }
+                ],
+                "world_level": 0,
+                "rng_state_after_fill": 3357800067
+              }
+            },
+            "money": 1000,
+            "item_count_1019": 0,
+            "inventory_items": [
+              {
+                "kind": 18,
+                "item_reference": 812,
+                "amount": 1000,
+                "raw_flags": 3221225472,
+                "stack_limit": 100000000
+              }
+            ],
+            "script_state": {
+              "Kotar_povtor": 0.0,
+              "L1_Svetlograd_n1_GetWeapon": 0.0,
+              "L23_IvlisHome_HelpIvlis": 0.0
+            },
+            "quests": {
+              "roots": [],
+              "pending": []
+            },
+            "diary": {
+              "roots": []
+            },
+            "journal_rows": [],
+            "clock": {
+              "year": 1124,
+              "month": 5,
+              "day": 11,
+              "weekday": 0,
+              "hour": 6,
+              "minute": 12,
+              "second": 0,
+              "millisecond": 0,
+              "last_tick": 81561189,
+              "active": true,
+              "weekday_bias": 1
+            },
+            "phase": "initial",
+            "admission": "initial",
+            "dialogue_index": 0,
+            "delivery": {
+              "generation": 1,
+              "active": true
+            },
+            "presentation_ids": {
+              "cached": 1,
+              "mirror": 1
+            },
+            "page": {
+              "audio_commands": [
+                "Kotar\\dobroe_utro.ogg"
+              ],
+              "audio_playbacks": [],
+              "close_requested": false,
+              "current_person_owner": {
+                "person_name": "Hero",
+                "current_owner": {
+                  "items": [
+                    {
+                      "kind": 18,
+                      "item_reference": 812,
+                      "amount": 1000,
+                      "raw_flags": 3221225472,
+                      "stack_limit": 100000000
+                    }
+                  ],
+                  "world_level": 0,
+                  "rng_state_after_fill": 3357800067
+                }
+              },
+              "deferred_commands": [],
+              "display_keys": [
+                16546,
+                13649
+              ],
+              "item_commands": [],
+              "keys": [
+                16546,
+                13649
+              ],
+              "lines": [
+                "Доброе утро, Вертас . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+                "Я слушаю."
+              ],
+              "script_state": {
+                "Kotar_povtor": 0.0,
+                "L1_Svetlograd_n1_GetWeapon": 0.0,
+                "L23_IvlisHome_HelpIvlis": 0.0
+              },
+              "selectable_keys": [
+                13649
+              ],
+              "selected_reply_key": null,
+              "source": "CSCRIPT_CALCULATED",
+              "source_lines": [
+                "Доброе утро, %%HeroName . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+                "Я слушаю."
+              ],
+              "speaker": "Верховный Жрец Котар",
+              "state_writes": [],
+              "title": "calculated from compiled Kotar CScript"
+            }
+          },
+          "after": {
+            "owner_binding_identity": 2297923476112,
+            "owner": {
+              "person_name": "Hero",
+              "current_owner": {
+                "items": [
+                  {
+                    "kind": 18,
+                    "item_reference": 812,
+                    "amount": 1000,
+                    "raw_flags": 3221225472,
+                    "stack_limit": 100000000
+                  }
+                ],
+                "world_level": 0,
+                "rng_state_after_fill": 3357800067
+              }
+            },
+            "money": 1000,
+            "item_count_1019": 0,
+            "inventory_items": [
+              {
+                "kind": 18,
+                "item_reference": 812,
+                "amount": 1000,
+                "raw_flags": 3221225472,
+                "stack_limit": 100000000
+              }
+            ],
+            "script_state": {
+              "Kotar_povtor": 0.0,
+              "L1_Svetlograd_n1_GetWeapon": 0.0,
+              "L23_IvlisHome_HelpIvlis": 0.0
+            },
+            "quests": {
+              "roots": [],
+              "pending": []
+            },
+            "diary": {
+              "roots": []
+            },
+            "journal_rows": [],
+            "clock": {
+              "year": 1124,
+              "month": 5,
+              "day": 11,
+              "weekday": 0,
+              "hour": 6,
+              "minute": 12,
+              "second": 0,
+              "millisecond": 0,
+              "last_tick": 81561189,
+              "active": true,
+              "weekday_bias": 1
+            },
+            "phase": "initial",
+            "admission": "dismissed_initial",
+            "dialogue_index": null,
+            "delivery": {
+              "generation": 2,
+              "active": false
+            },
+            "presentation_ids": {
+              "cached": 2,
+              "mirror": 2
+            },
+            "page": null
+          }
+        }
+      }
+    },
+    {
+      "name": "two_successful_dismiss_reentry_cycles",
+      "passed": true,
+      "evidence": {
+        "dismissals": 2,
+        "reentries": 2
+      }
+    },
+    {
+      "name": "same_source_page_and_owner_each_reentry",
+      "passed": true,
+      "evidence": {
+        "initial": {
+          "source": "CSCRIPT_CALCULATED",
+          "speaker": "Верховный Жрец Котар",
+          "keys": [
+            16546,
+            13649
+          ],
+          "display_keys": [
+            16546,
+            13649
+          ],
+          "selectable_keys": [
+            13649
+          ],
+          "lines": [
+            "Доброе утро, Вертас . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+            "Я слушаю."
+          ],
+          "source_lines": [
+            "Доброе утро, %%HeroName . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+            "Я слушаю."
+          ],
+          "selected_reply_key": null,
+          "current_person_owner": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          }
+        },
+        "reentered": [
+          {
+            "source": "CSCRIPT_CALCULATED",
+            "speaker": "Верховный Жрец Котар",
+            "keys": [
+              16546,
+              13649
+            ],
+            "display_keys": [
+              16546,
+              13649
+            ],
+            "selectable_keys": [
+              13649
+            ],
+            "lines": [
+              "Доброе утро, Вертас . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+              "Я слушаю."
+            ],
+            "source_lines": [
+              "Доброе утро, %%HeroName . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+              "Я слушаю."
+            ],
+            "selected_reply_key": null,
+            "current_person_owner": {
+              "person_name": "Hero",
+              "current_owner": {
+                "items": [
+                  {
+                    "kind": 18,
+                    "item_reference": 812,
+                    "amount": 1000,
+                    "raw_flags": 3221225472,
+                    "stack_limit": 100000000
+                  }
+                ],
+                "world_level": 0,
+                "rng_state_after_fill": 3357800067
+              }
+            }
+          },
+          {
+            "source": "CSCRIPT_CALCULATED",
+            "speaker": "Верховный Жрец Котар",
+            "keys": [
+              16546,
+              13649
+            ],
+            "display_keys": [
+              16546,
+              13649
+            ],
+            "selectable_keys": [
+              13649
+            ],
+            "lines": [
+              "Доброе утро, Вертас . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+              "Я слушаю."
+            ],
+            "source_lines": [
+              "Доброе утро, %%HeroName . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. ",
+              "Я слушаю."
+            ],
+            "selected_reply_key": null,
+            "current_person_owner": {
+              "person_name": "Hero",
+              "current_owner": {
+                "items": [
+                  {
+                    "kind": 18,
+                    "item_reference": 812,
+                    "amount": 1000,
+                    "raw_flags": 3221225472,
+                    "stack_limit": 100000000
+                  }
+                ],
+                "world_level": 0,
+                "rng_state_after_fill": 3357800067
+              }
+            }
+          }
+        ],
+        "owner_binding_identity": 2297923476112
+      }
+    },
+    {
+      "name": "shared_generation_sequence",
+      "passed": true,
+      "evidence": {
+        "dismiss": [
+          2,
+          4
+        ],
+        "reenter": [
+          3,
+          5
+        ],
+        "all_boundaries_synchronized": true
+      }
+    },
+    {
+      "name": "invalid_contexts_refuse_without_mutation",
+      "passed": true,
+      "evidence": {
+        "active_reenter": 2,
+        "double_dismiss": 1,
+        "later_page_dismiss": 1,
+        "reply_while_dismissed": 1
+      }
+    },
+    {
+      "name": "farewell_and_retained_321A_close_without_duplicates",
+      "passed": true,
+      "evidence": {
+        "retained_page": {
+          "audio_commands": [
+            "Kotar\\ne_zaderzhyvajsa.ogg"
+          ],
+          "audio_playbacks": [],
+          "close_requested": false,
+          "current_person_owner": {
+            "person_name": "Hero",
+            "current_owner": {
+              "items": [
+                {
+                  "kind": 18,
+                  "item_reference": 812,
+                  "amount": 1000,
+                  "raw_flags": 3221225472,
+                  "stack_limit": 100000000
+                },
+                {
+                  "kind": 25,
+                  "item_reference": 1019,
+                  "amount": 1,
+                  "raw_flags": 40,
+                  "stack_limit": 1
+                }
+              ],
+              "world_level": 0,
+              "rng_state_after_fill": 3357800067
+            }
+          },
+          "deferred_commands": [],
+          "display_keys": [
+            12803,
+            12826
+          ],
+          "item_commands": [],
+          "keys": [
+            12803,
+            12826
+          ],
+          "lines": [
+            "Не задерживайся здесь. ",
+            "Да, учитель..."
+          ],
+          "repeat_reply_resource_calculated": true,
+          "script_state": {
+            "Kotar_povtor": 1.0,
+            "L1_Svetlograd_n1_GetWeapon": 0.0,
+            "L1_Svetlograd_s1_MainQuest": 1.0,
+            "L23_IvlisHome_HelpIvlis": 0.0
+          },
+          "selectable_keys": [
+            12826
+          ],
+          "selected_reply_key": null,
+          "source": "CSCRIPT_CALCULATED",
+          "source_lines": [
+            "Не задерживайся здесь. ",
+            "Да, учитель..."
+          ],
+          "speaker": "Верховный Жрец Котар",
+          "state_writes": [],
+          "title": "calculated from compiled Kotar CScript"
+        },
+        "final_phase": "closed_repeat",
+        "final_item_count_1019": 1,
+        "final_journal_rows": [
+          {
+            "key": 482,
+            "title": "Дорога в Марвию",
+            "descriptions": [
+              "Шурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо узнать, где находятся ворота, которые туда ведут. "
+            ],
+            "partition_word": 0,
+            "date_text": "11.05.1124"
+          }
+        ]
+      }
+    },
+    {
+      "name": "stdout_admission",
+      "passed": true,
+      "evidence": "admission"
+    },
+    {
+      "name": "stdout_help_scope",
+      "passed": true,
+      "evidence": "help_scope"
+    },
+    {
+      "name": "stdout_two_dismissals",
+      "passed": true,
+      "evidence": "two_dismissals"
+    },
+    {
+      "name": "stdout_initial_close",
+      "passed": true,
+      "evidence": "initial_close"
+    },
+    {
+      "name": "stdout_repeat_close",
+      "passed": true,
+      "evidence": "repeat_close"
+    },
+    {
+      "name": "stdout_retained_321A_selected",
+      "passed": true,
+      "evidence": "retained_321A_selected"
+    },
+    {
+      "name": "stdout_grant_readback",
+      "passed": true,
+      "evidence": "grant_readback"
+    },
+    {
+      "name": "stdout_journal_readback",
+      "passed": true,
+      "evidence": "journal_readback"
+    },
+    {
+      "name": "stdout_dated_journal_readback",
+      "passed": true,
+      "evidence": "dated_journal_readback"
+    },
+    {
+      "name": "stdout_quit_no_autosave",
+      "passed": true,
+      "evidence": "quit_no_autosave"
+    },
+    {
+      "name": "checkpoint_not_written",
+      "passed": true,
+      "evidence": "C:\\re\\zlato2re\\runs\\iteration1406-c086-joined\\checkpoint.json"
+    }
+  ],
+  "passed": 22,
+  "total": 22,
+  "errors": [],
+  "process_record": "process.json",
+  "observation_record": "observations.json"
+}

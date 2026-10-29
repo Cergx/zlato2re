@@ -1,0 +1,71 @@
+Admission: PORT_ONLY calculated L1_3 Kotar; no native actor or reply claim.
+Audio disabled. Only explicit save writes a checkpoint; quit/EOF never autosaves.
+Commands: a selectable row number, inspect [owned-reference], journal, dismiss, reenter, save, load, restart, clock, clock hold, clock resume, help, quit.
+Dismiss is PORT_ONLY and only available on the unanswered, effect-free initial page; reenter is available only after that dismissal.
+After the initial close, repeat starts the one supported retained repeat.
+Use save explicitly after a supported close; quit/EOF never autosave.
+Use load explicitly at a closed boundary to replace the live session with the configured checkpoint path; failures keep the old session unchanged.
+Use restart explicitly at a settled closed boundary to start a fresh calculated scenario in the same process; the earned checkpoint path is never overwritten by restart.
+Checkpoint path: C:\re\zlato2re\runs\iteration1406-c086-joined\checkpoint.json
+All dialogue and state are PORT_ONLY/calculated; audio is disabled.
+PORT_ONLY / CALCULATED Kotar — L1_3; audio disabled.
+Верховный Жрец Котар: Доброе утро, Вертас . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. 
+1) Я слушаю. [reply 0x3551]
+Enter a current selectable row number, or inspect/journal/help/quit.
+choice> Refused: reenter needs the dismissed-initial boundary; state unchanged.
+choice> Refused: dismiss failed (injected C086 clear-edge failure); state unchanged.
+choice> Dismissed unanswered initial Kotar page (PORT_ONLY); owner/script/quest/diary/clock unchanged.
+session> Current owner: Hero (PORT_ONLY calculated binding).
+Money: 1000
+Item reference 1019 count: 0
+Items (kind/reference/amount):
+  18 / 812 / 1000 [Деньги (STRONG_INFERENCE; native lookup unproven)]
+Carried weight: 0.0 kg (maximum unsupported).
+Journal: this calculated session.
+No registered Journal rows.
+session> Refused: dismiss needs the unanswered initial page; state unchanged.
+session> Refused: no active selectable dialogue page.
+session> PORT_ONLY / CALCULATED Kotar — L1_3; audio disabled.
+Верховный Жрец Котар: Доброе утро, Вертас . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. 
+1) Я слушаю. [reply 0x3551]
+Enter a current selectable row number, or inspect/journal/help/quit.
+choice> Dismissed unanswered initial Kotar page (PORT_ONLY); owner/script/quest/diary/clock unchanged.
+session> PORT_ONLY / CALCULATED Kotar — L1_3; audio disabled.
+Верховный Жрец Котар: Доброе утро, Вертас . Слушай меня внимательно. То, что я тебе сейчас сообщу, полностью изменит твою жизнь. 
+1) Я слушаю. [reply 0x3551]
+Enter a current selectable row number, or inspect/journal/help/quit.
+choice> Refused: reenter needs the dismissed-initial boundary; state unchanged.
+choice> Selected generated reply 0x3551 (PORT_ONLY).
+PORT_ONLY / CALCULATED Kotar — L1_3; audio disabled.
+Верховный Жрец Котар: Так вот. Намедни у нас в храме состоялся великий совет, на котором обсуждалась ситуация в мире. Ты знаешь, что в последнее время в Златогорье неспокойно. В худшую сторону изменились нравы людей, их поведение, поступки, помыслы. Снизились урожаи, откуда ни возьмись появились чудовища, разбойники и мародеры... Ты слушаешь меня?
+1) Мне все это не очень интересно. Лучше сразу скажите, зачем вызывали. [reply 0x3AAD]
+2) Да, конечно. Продолжайте, учитель. [reply 0x31AD]
+Enter a current selectable row number, or inspect/journal/help/quit.
+choice> Refused: dismiss needs the unanswered initial page; state unchanged.
+choice> Selected generated reply 0x3AAD (PORT_ONLY).
+PORT_ONLY / CALCULATED Kotar — L1_3; audio disabled.
+Верховный Жрец Котар: Хм... Какой ты нетерпеливый. Короче говоря, тебе надо будет найти проход в Марвию, а в Марвии - чародея Шурба-Хала. Светлые Боги приказали мне отдать тебе браслет Алдана - вот он, держи. Кроме тебя мы послали Сигера, Гертрангера и Молчуна. Может быть, ты встретишься с ними. А теперь - удачи тебе, Вертас . Пусть твой путь будет легким. 
+1) Прощайте. [reply 0x3583] [calculated PORT_ONLY choice]
+Enter a current selectable row number, or inspect/journal/help/quit.
+choice> Selected generated reply 0x3583 (PORT_ONLY).
+Session settled: closed_initial (PORT_ONLY calculated); 2 registrations drained.
+session> PORT_ONLY / CALCULATED Kotar — L1_3; audio disabled.
+Верховный Жрец Котар: Не задерживайся здесь. 
+1) Да, учитель... [reply 0x321A]
+Enter a current selectable row number, or inspect/journal/help/quit.
+choice> Selected generated reply 0x321A (PORT_ONLY).
+Session settled: closed_repeat (PORT_ONLY calculated); 0 registrations drained.
+session> Current owner: Hero (PORT_ONLY calculated binding).
+Money: 1000
+Item reference 1019 count: 1
+Items (kind/reference/amount):
+  18 / 812 / 1000 [Деньги (STRONG_INFERENCE; native lookup unproven)]
+  25 / 1019 / 1 [Браслет Алдана (STRONG_INFERENCE; native lookup unproven)]
+Carried weight: 0.1 kg (maximum unsupported).
+Journal: this calculated session.
+  key 482 | 11.05.1124 | Дорога в Марвию | value 0
+    Шурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо узнать, где находятся ворота, которые туда ведут. 
+session> Journal: this calculated session.
+  key 482 | 11.05.1124 | Дорога в Марвию | value 0
+    Шурба-Хал живет в Марвии. Чтобы попасть в Марвию, необходимо узнать, где находятся ворота, которые туда ведут. 
+session> Session closed; no autosave performed.

@@ -1,0 +1,122 @@
+{
+  "pid": 17952,
+  "command": [
+    "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+    "-B",
+    "-u",
+    "C:\\re\\zlato2re\\runs\\iteration1406-c086-joined\\ordinary_launcher.py",
+    "--checkpoint-path",
+    "C:\\re\\zlato2re\\runs\\iteration1406-c086-joined\\checkpoint.json"
+  ],
+  "cwd": "C:\\re\\zlato2re",
+  "exit_code": 0,
+  "timed_out": false,
+  "entrypoint": "replay.kotar_terminal.main",
+  "stdin_path": "C:\\re\\zlato2re\\runs\\iteration1406-c086-joined\\input.txt",
+  "stdout_path": "C:\\re\\zlato2re\\runs\\iteration1406-c086-joined\\stdout.txt",
+  "stderr_path": "C:\\re\\zlato2re\\runs\\iteration1406-c086-joined\\stderr.txt",
+  "stdin_sha256": "15b057d38c4ac79b11729f3b1b6677a97ef92be3c933c55e552d9841b75b7163",
+  "stdout_sha256": "837b89d8bd9824821cbfd411851adac4e0c948c109c824ad9b82c09e54e0ff45",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "pins_before": {
+    "C:\\re\\zlato2re\\replay\\kotar_terminal.py": {
+      "bytes": 41832,
+      "sha256": "f115d80b798837465da0b6344d3731127e0a2b211a7d94baf0db94dbe86d8f9d"
+    },
+    "C:\\re\\zlato2re\\replay\\input_play.py": {
+      "bytes": 285567,
+      "sha256": "698efba60f5b2f77b144dfd781ffe316d058c28d19e4aeab5309683c03a9c01c"
+    },
+    "C:\\re\\zlato2re\\replay\\interaction.py": {
+      "bytes": 15229,
+      "sha256": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780"
+    },
+    "C:\\re\\zlato2re\\replay\\dialogue_delivery.py": {
+      "bytes": 2590,
+      "sha256": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795"
+    },
+    "C:\\re\\zlato2re\\AUTONOMOUS_RE_TASK_PLAN.md": {
+      "bytes": 10624,
+      "sha256": "f3471cc4ef2612536a3bb9359f40587b82f8c2d21254f16b483a62a7d08a5580"
+    },
+    "C:\\re\\zlato2re\\local\\host.json": {
+      "bytes": 214,
+      "sha256": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0"
+    },
+    "C:\\re\\zlato2re\\runs\\iteration1406-c086-joined\\ordinary_launcher.py": {
+      "bytes": 4924,
+      "sha256": "5fa49840d10e7f129404569058c85d2ea1bd102368e55e54ffa6b30d93367d0b"
+    },
+    "C:\\re\\zlato2re\\runs\\iteration1406-c086-joined\\supervisor.py": {
+      "bytes": 14237,
+      "sha256": "bc04139d7f2407833f54032cdcb7719918f4ca8c1fe05cfa6d3da8a1f4e4a9f3"
+    },
+    "C:\\re\\zlato2game\\Data\\levels.pak": {
+      "bytes": 402004345,
+      "sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614"
+    },
+    "C:\\re\\zlato2game\\Data\\scripts.pak": {
+      "bytes": 3000694,
+      "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+    },
+    "C:\\re\\zlato2game\\Data\\sdb.pak": {
+      "bytes": 542847,
+      "sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+    },
+    "C:\\re\\zlato2game\\Data\\items.pak": {
+      "bytes": 4044708,
+      "sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0"
+    }
+  },
+  "pins_after": {
+    "C:\\re\\zlato2re\\replay\\kotar_terminal.py": {
+      "bytes": 41832,
+      "sha256": "f115d80b798837465da0b6344d3731127e0a2b211a7d94baf0db94dbe86d8f9d"
+    },
+    "C:\\re\\zlato2re\\replay\\input_play.py": {
+      "bytes": 285567,
+      "sha256": "698efba60f5b2f77b144dfd781ffe316d058c28d19e4aeab5309683c03a9c01c"
+    },
+    "C:\\re\\zlato2re\\replay\\interaction.py": {
+      "bytes": 15229,
+      "sha256": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780"
+    },
+    "C:\\re\\zlato2re\\replay\\dialogue_delivery.py": {
+      "bytes": 2590,
+      "sha256": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795"
+    },
+    "C:\\re\\zlato2re\\AUTONOMOUS_RE_TASK_PLAN.md": {
+      "bytes": 10624,
+      "sha256": "f3471cc4ef2612536a3bb9359f40587b82f8c2d21254f16b483a62a7d08a5580"
+    },
+    "C:\\re\\zlato2re\\local\\host.json": {
+      "bytes": 214,
+      "sha256": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0"
+    },
+    "C:\\re\\zlato2re\\runs\\iteration1406-c086-joined\\ordinary_launcher.py": {
+      "bytes": 4924,
+      "sha256": "5fa49840d10e7f129404569058c85d2ea1bd102368e55e54ffa6b30d93367d0b"
+    },
+    "C:\\re\\zlato2re\\runs\\iteration1406-c086-joined\\supervisor.py": {
+      "bytes": 14237,
+      "sha256": "bc04139d7f2407833f54032cdcb7719918f4ca8c1fe05cfa6d3da8a1f4e4a9f3"
+    },
+    "C:\\re\\zlato2game\\Data\\levels.pak": {
+      "bytes": 402004345,
+      "sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614"
+    },
+    "C:\\re\\zlato2game\\Data\\scripts.pak": {
+      "bytes": 3000694,
+      "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+    },
+    "C:\\re\\zlato2game\\Data\\sdb.pak": {
+      "bytes": 542847,
+      "sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+    },
+    "C:\\re\\zlato2game\\Data\\items.pak": {
+      "bytes": 4044708,
+      "sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0"
+    }
+  },
+  "pins_unchanged": true
+}

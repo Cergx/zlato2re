@@ -369,6 +369,43 @@ def _exercise_restore_application_edge(checkpoint):
 
 
 class KotarTerminalCheckpointProcessTests(unittest.TestCase):
+    def test_delivery_and_presentation_generations_stay_joined(self):
+        import replay.kotar_terminal as terminal
+
+        runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
+        with tempfile.TemporaryDirectory(
+                prefix='kotar-terminal-generation-', dir=runs) as directory:
+            checkpoint = os.path.join(directory, 'session.json')
+            session = terminal.KotarTerminalSession(
+                checkpoint_path=checkpoint)
+            output = io.StringIO()
+            observed = []
+
+            def record_generation():
+                generation = session.delivery.generation
+                self.assertEqual(session.presentation_cached_id, generation)
+                self.assertEqual(session.presentation_mirror_id, generation)
+                observed.append(generation)
+
+            record_generation()
+            for _ in range(2):
+                self.assertTrue(session._dismiss(output))
+                record_generation()
+                self.assertTrue(session._reenter(output))
+                record_generation()
+            for _ in range(3):
+                session._choose(1, output)
+                record_generation()
+            self.assertEqual(session.phase, 'closed_initial')
+
+            session._start_repeat(output)
+            record_generation()
+            session._choose(1, output)
+            record_generation()
+
+            self.assertEqual(session.phase, 'closed_repeat')
+            self.assertEqual(observed, [1, 2, 3, 4, 5, 6, 7, 8, 1, 2])
+
     def test_earned_state_resumes_and_repeat_survives_fresh_processes(self):
         runs = assert_writable_target(resolve_host_path('project_root') / 'runs')
         with tempfile.TemporaryDirectory(

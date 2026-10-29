@@ -26722,5 +26722,45 @@
       "state_lesson_count": 135
     },
     "next": "N3 complete; mandatory re-strategist @slow review due now. No C086 start beyond review without its executable decision."
+  },
+  "C086_ITER1406_JOINED_ACCEPTANCE": {
+    "cycle_id": "RE-C086",
+    "cycle_revision": 2,
+    "iteration": 1406,
+    "outcome": "completed",
+    "counted_start": true,
+    "contract_repair": "Terminal dismissal/reentry now use the shared initial guards and DialoguePresentation receive/clear behavior; reply, close, and retained-repeat transitions keep delivery/cached/mirror generation IDs synchronized.",
+    "correction": "An earlier joined attempt2 snapshot exposed stale cached/mirror IDs after normal reply, close, and repeat; that attempt was not accepted as complete proof. The final acceptance checks every method and process boundary, and the terminal regression asserts [1,2,3,4,5,6,7,8,1,2].",
+    "acceptance": {
+      "status": "all five unchanged C086r2 intended-consumer gates passed",
+      "child_pid": 17952,
+      "entrypoint": "replay.kotar_terminal.main",
+      "passed": 22,
+      "total": 22,
+      "same_process": true,
+      "all_delivery_presentation_boundaries_synchronized": true,
+      "fault_callable": "dialogue_delivery.DialogueDelivery.dismiss_port_only",
+      "fault_calls": 1,
+      "exact_callable_restored": true,
+      "full_snapshot_preserved_on_failure": true,
+      "same_command_retry_succeeded": true,
+      "item1019_count": 1,
+      "journal482_date": "11.05.1124",
+      "retained_repeat_reply": "0x321A",
+      "child_exit_code": 0,
+      "finite_pins_unchanged": true,
+      "autosave": false
+    },
+    "verification": {
+      "joined_acceptance": "runs/iteration1406-c086-joined/acceptance.json",
+      "process_record": "runs/iteration1406-c086-joined/process.json",
+      "boundary_observations": "runs/iteration1406-c086-joined/observations.json",
+      "terminal_tests": "python -B tests/test_kotar_terminal_checkpoint.py: 49 tests OK",
+      "permanent_regression": "tests/test_kotar_terminal_checkpoint.py:test_delivery_and_presentation_generations_stay_joined",
+      "product_evidence": "evidence/product-iteration-1406.json",
+      "iteration_report": "runs/iteration1406-c086-joined/iteration-report.md"
+    },
+    "scope": "Calculated PORT_ONLY foreground-free terminal only; no game launch or native dialogue/cancellation/audio claim.",
+    "review": "Early re-strategist @slow review triggered by achieved acceptance; continue under the verified executable decision. Whole project incomplete."
   }
 }

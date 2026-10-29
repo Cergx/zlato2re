@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "cycle_id": "RE-C086",
+  "cycle_revision": 2,
+  "global_milestone": "G1",
+  "iteration": 1406,
+  "outcome": "completed",
+  "substantive_start_counted": true,
+  "c086_acceptance": {
+    "unchanged": true,
+    "requirements": [
+      "Actual configured terminal exposes initial-only PORT_ONLY dismissal and source reentry without reply/effect/owner loss.",
+      "One ordinary process completes two same-owner/source reentry cycles while retaining progression and synchronized delivery/presentation IDs.",
+      "Generated replies complete farewell with exactly one owned item1019 and dated Journal482; retained321A closes without duplicate effects.",
+      "Invalid contexts refuse without mutation; real shared clear-edge failure preserves the full snapshot and exact restoration enables same-process same-command retry.",
+      "Retain attributable child streams/exit, supported state boundaries, consumed code/config/resource identities, and no-autosave behavior."
+    ],
+    "satisfied_this_iteration": [
+      "Requirement1: help/output and initial-page clearing, no selected reply, farewell, or owner/progression reset.",
+      "Requirement2: two cycles; identical source-backed keys/text/selectability/speaker/owner identity; shared generations agree at every method and process boundary.",
+      "Requirement3: final closed_repeat state has item1019 amount1, one dated Journal/quest root482 (11.05.1124), Kotar_povtor=2, and no duplicate grant/registration.",
+      "Requirement4: active reentry, repeated dismissal, dismissed reply, and late-page dismissal refusals; one injected ConnectionError at dialogue_delivery.DialogueDelivery.dismiss_port_only; complete snapshot unchanged; exact callable restored; retry succeeds once and continuation completes.",
+      "Requirement5: ordinary child PID17952, exact input/output/error/exit records, meaningful snapshots, finite pre/post pins unchanged, no checkpoint/autosave."
+    ]
+  },
+  "joined_acceptance_crosswalk": [
+    {
+      "requirement": "Actual configured terminal exposes initial-only PORT_ONLY dismissal and source reentry without reply/effect/owner loss.",
+      "status": "MET",
+      "evidence": [
+        "runs/iteration1406-c086-joined/acceptance.json: ordinary_main_entrypoint, stdout_help_scope, stdout_two_dismissals.",
+        "runs/iteration1406-c086-joined/observations.json: two successful clear/reentry boundaries with unchanged supported progression."
+      ],
+      "classification": "Calculated PORT_ONLY foreground-free terminal; native cancellation/audio behavior unclaimed."
+    },
+    {
+      "requirement": "One ordinary process completes two same-owner/source reentry cycles while retaining progression and synchronized delivery/presentation IDs.",
+      "status": "MET",
+      "evidence": [
+        "runs/iteration1406-c086-joined/acceptance.json: two_successful_dismiss_reentry_cycles, same_source_page_and_owner_each_reentry, shared_generation_sequence.",
+        "runs/iteration1406-c086-joined/observations.json: full supported snapshots and equal generations at all method and run boundaries.",
+        "tests/test_kotar_terminal_checkpoint.py:test_delivery_and_presentation_generations_stay_joined asserts [1,2,3,4,5,6,7,8,1,2]."
+      ],
+      "classification": "MET in ordinary joined terminal process; no game/native execution claim."
+    },
+    {
+      "requirement": "Generated replies complete farewell with exactly one item1019 and dated Journal482; retained321A closes without duplicate effects.",
+      "status": "MET",
+      "evidence": [
+        "runs/iteration1406-c086-joined/acceptance.json: farewell_and_retained_321A_close_without_duplicates, stdout_retained_321A_selected, stdout_grant_readback, stdout_dated_journal_readback, stdout_repeat_close.",
+        "runs/iteration1406-c086-joined/observations.json: run-end closed_repeat, item1019 amount1, one key482 dated 11.05.1124, no pending registrations."
+      ],
+      "classification": "Calculated PORT_ONLY progression."
+    },
+    {
+      "requirement": "Invalid contexts refuse without mutation; real shared clear-edge failure preserves the full snapshot and exact restoration enables same-process same-command retry.",
+      "status": "MET",
+      "evidence": [
+        "runs/iteration1406-c086-joined/acceptance.json: invalid_contexts_refuse_without_mutation, fault_preserves_full_snapshot, fault_exact_callable_restored, same_command_retry_succeeds_once.",
+        "runs/iteration1406-c086-joined/observations.json:fault names dialogue_delivery.DialogueDelivery.dismiss_port_only, one ConnectionError, restored_exact=true and restored_after_run=true."
+      ],
+      "classification": "Real application shared-contract edge injection; exact callable restored before retry."
+    },
+    {
+      "requirement": "Attributable process, boundaries, finite pins and no-autosave behavior retained.",
+      "status": "MET",
+      "evidence": [
+        "runs/iteration1406-c086-joined/process.json: PID17952, actual main entrypoint, child exit0, stdin/stdout/stderr hashes, pins_unchanged=true.",
+        "runs/iteration1406-c086-joined/input.txt, stdout.txt, stderr.txt, observations.json, acceptance.json, ordinary_launcher.py, supervisor.py."
+      ],
+      "classification": "One ordinary child; no game launch, checkpoint write, or autosave."
+    }
+  ],
+  "product_and_tool_classification": {
+    "reproduced_product_regressions": [
+      "The earlier attempt2 snapshot exposed stale presentation cached/mirror IDs after normal _choose, _close, and _start_repeat transitions even though its initial acceptance checks passed. The terminal publisher/clear paths were repaired; final acceptance now checks all boundaries and the permanent regression test covers the transition sequence."
+    ],
+    "planned_product_capability_gap": "No C086r2 acceptance gap remains in the configured calculated terminal. Native dialogue/close/audio/cancellation semantics and the whole-game goal remain outside this proof.",
+    "historical_observer_or_query_limits": [
+      "Foreground-free calculated PORT_ONLY consumer; no Tk, live game, native actor, or native behavior claim."
+    ],
+    "new_checker_or_query_failures": [],
+    "new_requirements_or_test_floor": false
+  },
+  "iteration_scope": {
+    "method": "Reuse shared initial predicates and delivery/presentation transitions; drive the actual terminal main in one attributed child and assert every shared-generation boundary.",
+    "new_native_runtime_or_input": false,
+    "gameplay_action_or_memory_write": false,
+    "product_tests_or_docs_changed": true,
+    "changed_files": [
+      "replay/kotar_terminal.py",
+      "tests/test_kotar_terminal_checkpoint.py",
+      "replay/README.md"
+    ]
+  },
+  "verification": {
+    "joined_acceptance": "22/22 passed; child PID17952; exit0; stderr empty; all boundaries synchronized; finite code/config/resource pins unchanged.",
+    "focused_terminal_tests": "python -B tests/test_kotar_terminal_checkpoint.py: 49 tests OK, including new delivery/presentation generation regression.",
+    "generation_sequence": [1, 2, 3, 4, 5, 6, 7, 8, 1, 2],
+    "fault_edge": "One ConnectionError injected at dialogue_delivery.DialogueDelivery.dismiss_port_only; complete snapshot equal before/after; exact callable restored; same command retry succeeds once.",
+    "final_supported_state": "closed_repeat; item1019 amount1; one dated Journal/quest key482 row at 11.05.1124; Kotar_povtor=2; no pending registration.",
+    "runtime_cleanup": "No game launch; no checkpoint written; quit reported no autosave."
+  },
+  "review_boundary": {
+    "cycle": "RE-C086",
+    "revision": 2,
+    "baseline_iteration": 1402,
+    "review_baseline": 1405,
+    "interval_N": 3,
+    "cycle_starts_after_this_iteration": 4,
+    "starts_since_review": 1,
+    "remaining_in_cycle": 6,
+    "review_due_now": true,
+    "early_review_triggered": true,
+    "review_reason": "All unchanged C086r2 intended-consumer acceptance gates passed in Iteration1406."
+  },
+  "iteration_report": "runs/iteration1406-c086-joined/iteration-report.md",
+  "state_integrity": {
+    "recorded_at_iteration": 1406,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135
+  },
+  "next": "Request early verified re-strategist @slow review before Iteration1407. Continue the authorized project under its executable extend/revise/close decision; the overall project remains incomplete."
+}

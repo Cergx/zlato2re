@@ -2056,8 +2056,9 @@ close). Full suite 655 green. No native minimap/fog-of-war semantics.
 The foreground-free terminal exposes `dismiss` and `reenter` for the
 UNANSWERED, effect-free initial page only. `dismiss` retires the active
 viewer page through the shared `DialogueDelivery.dismiss_port_only`
-contract and synchronizes presentation generations; it selects no reply,
-applies no farewell, and preserves owner/script/quest/diary/clock.
+contract and synchronizes delivery/presentation generations. Ordinary reply,
+close, and retained-repeat transitions also keep the shared IDs joined. It
+selects no reply, applies no farewell, and preserves owner/script/quest/diary/clock.
 `reenter` regenerates the initial page from retained owner/script inputs
 through a fresh active generation; it is not a checkpoint load, fresh
 restart, or reusable stale reply. Later pages, selected replies, and

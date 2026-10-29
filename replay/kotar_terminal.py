@@ -24,9 +24,11 @@ from input_play import (
     _anchor_calculated_kotar_page, _calculated_kotar_early_farewell_choice,
     _calculated_kotar_farewell_choice, _calculated_kotar_page,
     _calculated_retained_kotar_repeat, _initial_kotar_page,
-    _kotar_checkpoint_resource_blobs, _kotar_initial_world_inputs,
+    _kotar_checkpoint_resource_blobs, _kotar_initial_dismissal_ready,
+    _kotar_initial_reentry_ready, _kotar_initial_world_inputs,
     _kotar_native_anchor_records, _kotar_script_nodes, _observed_kotar_pages,
     _project_output_dir)
+from interaction import DialoguePresentation
 from kotar_checkpoint import (
     KotarSessionCheckpoint, load_checkpoint, save_checkpoint)
 from inventory import bind_fresh_hero_current_owner, initialize_fresh_hero_inventory
@@ -67,6 +69,7 @@ class KotarTerminalSession:
             _observed_kotar_pages(self.levels, self.sdb, _LEVEL))
         self.catalog = QuestCatalog.from_pak(self.sdb)
         self.page = None
+        self.dialogue_index = None
         self.resumed = False
 
         if resume_path is None:
@@ -90,10 +93,12 @@ class KotarTerminalSession:
             self.levels, self.sdb, _LEVEL, self.nodes, self.script_state,
             audio_player=None, current_person_owner=self.current_person_owner,
             items_pak=self.items)
+        presentation = DialoguePresentation(0)
         self.page, self.delivery = self._prepare_page(
-            calculated, DialogueDelivery(0, True))
-        self.presentation_cached_id = self.delivery.generation
-        self.presentation_mirror_id = self.delivery.generation
+            calculated, DialogueDelivery(0, True), presentation=presentation)
+        self.dialogue_index = 0
+        self.presentation_cached_id = presentation.cached_id
+        self.presentation_mirror_id = presentation.mirror_id
         self.script_state = calculated['script_state']
         self.current_person_owner = calculated['current_person_owner']
 
@@ -121,8 +126,9 @@ class KotarTerminalSession:
             levels, sdb, _LEVEL, nodes, script_state,
             audio_player=None, current_person_owner=owner,
             items_pak=items)
+        presentation = DialoguePresentation(0)
         page, delivery = self._prepare_page(
-            calculated, DialogueDelivery(0, True))
+            calculated, DialogueDelivery(0, True), presentation=presentation)
         return {
             'owner': calculated['current_person_owner'],
             'clock': clock,
@@ -131,6 +137,8 @@ class KotarTerminalSession:
             'script_state': calculated['script_state'],
             'page': page,
             'delivery': delivery,
+            'presentation_cached_id': presentation.cached_id,
+            'presentation_mirror_id': presentation.mirror_id,
         }
 
     def _restart(self, stream):
@@ -151,11 +159,12 @@ class KotarTerminalSession:
         self.diary = fresh['diary']
         self.script_state = fresh['script_state']
         self.page = fresh['page']
+        self.dialogue_index = 0
         self.delivery = fresh['delivery']
         # Fresh presentation counters match the fresh delivery generation;
         # loaded presentation attributes must not survive the restart.
-        self.presentation_cached_id = fresh['delivery'].generation
-        self.presentation_mirror_id = fresh['delivery'].generation
+        self.presentation_cached_id = fresh['presentation_cached_id']
+        self.presentation_mirror_id = fresh['presentation_mirror_id']
         self.admission = 'initial'
         self.phase = 'initial'
         self.resumed = False
@@ -197,6 +206,7 @@ class KotarTerminalSession:
         self.phase = published['phase']
         self.admission = published['admission']
         self.page = None
+        self.dialogue_index = None
         self.resumed = True
 
     @staticmethod
@@ -231,7 +241,8 @@ class KotarTerminalSession:
         }
 
 
-    def _prepare_page(self, calculated, delivery, retained_repeat=False):
+    def _prepare_page(self, calculated, delivery, retained_repeat=False,
+                      presentation=None):
         if retained_repeat:
             page = calculated
             anchor = None
@@ -275,10 +286,22 @@ class KotarTerminalSession:
                     'Kotar packaged dialogue text is not expandable: %s'
                     % error) from error
 
-        # Keep compiled source text untouched beside its strict presentation.
-        return ({**page, 'source_lines': source_lines,
-                 'lines': presented_lines},
-                delivery.page(calculated['keys'][0], calculated['keys'][1:])[0])
+        if presentation is None or presentation.unsupported is not None:
+            raise ValueError('Kotar page lacks a supported presentation scope')
+        if retained_repeat:
+            if not presentation.closed:
+                raise ValueError('retained repeat requires a closed presentation')
+        elif (delivery.generation != presentation.cached_id
+              or delivery.generation != presentation.mirror_id):
+            raise ValueError('Kotar page lacks synchronized presentation generations')
+        presented_page = {**page, 'source_lines': source_lines,
+                          'lines': presented_lines}
+        next_delivery, header = delivery.page(
+            calculated['keys'][0], calculated['keys'][1:])
+        if presentation.receive(
+                header, lambda _record: presented_page) != 'DISPLAYED':
+            raise ValueError('shared presentation rejected the calculated Kotar page')
+        return presented_page, next_delivery
 
     def _clock_status(self, stream):
         clock = self.clock
@@ -322,6 +345,8 @@ class KotarTerminalSession:
         print('Commands: a selectable row number, inspect [owned-reference], '
               'journal, dismiss, reenter, save, load, restart, clock, clock hold, clock resume, '
               'help, quit.', file=stream)
+        print('Dismiss is PORT_ONLY and only available on the unanswered, effect-free initial page; '
+              'reenter is available only after that dismissal.', file=stream)
         print('After the initial close, repeat starts the one supported retained repeat.',
               file=stream)
         print('Use save explicitly after a supported close; quit/EOF never autosave.',
@@ -556,6 +581,15 @@ class KotarTerminalSession:
                 print('    %s' % description, file=stream)
 
     def _close(self, calculated, stream):
+        presentation = self._dialogue_presentation()
+        if (self.page is None or self.delivery is None
+                or not self.delivery.active or presentation.closed
+                or presentation.unsupported is not None
+                or presentation.content is not self.page
+                or self.page.get('current_person_owner') is not self.current_person_owner
+                or self.delivery.generation != presentation.cached_id
+                or self.delivery.generation != presentation.mirror_id):
+            raise ValueError('Kotar close lacks a synchronized active presentation')
         transition = prepare_calculated_kotar_close(
             admission=self.admission, delivery=self.delivery,
             calculated=calculated, clock=self.clock, quests=self.quests,
@@ -564,8 +598,12 @@ class KotarTerminalSession:
             transition.quests, self.diary)
         if quests.pending or quests.roots != diary.roots:
             raise ValueError('Kotar terminal close did not settle its Journal registrations')
-
+        if presentation.receive(
+                transition.close_header, lambda _record: None) != 'CLEARED':
+            raise ValueError('shared presentation did not clear the Kotar page')
         self.delivery = transition.delivery
+        self.presentation_cached_id = presentation.cached_id
+        self.presentation_mirror_id = presentation.mirror_id
         self.clock = transition.clock
         self.quests = quests
         self.diary = diary
@@ -573,12 +611,22 @@ class KotarTerminalSession:
         self.script_state = transition.script_state
         self.phase = transition.admission_phase
         self.page = None
+        self.dialogue_index = None
         print('Session settled: %s (PORT_ONLY calculated); %d registrations drained.' % (
             self.phase, len(notifications)), file=stream)
-
     def _choose(self, row, stream):
         if self.page is None or self.phase not in ('initial', 'retained_repeat'):
             print('Refused: no active selectable dialogue page.', file=stream)
+            return
+        presentation = self._dialogue_presentation()
+        if (self.delivery is None or not self.delivery.active
+                or presentation.closed or presentation.unsupported is not None
+                or presentation.content is not self.page
+                or self.page.get('current_person_owner') is not self.current_person_owner
+                or self.delivery.generation != presentation.cached_id
+                or self.delivery.generation != presentation.mirror_id):
+            print('Refused: current dialogue presentation is not synchronized; '
+                  'state unchanged.', file=stream)
             return
         display_keys = self.page.get('display_keys', ())
         if type(row) is not int or row < 1 or row >= len(display_keys):
@@ -599,17 +647,24 @@ class KotarTerminalSession:
         if calculated['close_requested']:
             self._close(calculated, stream)
             return
-
-        page, delivery = self._prepare_page(calculated, self.delivery)
+        page, delivery = self._prepare_page(
+            calculated, self.delivery, presentation=presentation)
+        if self.admission == 'initial':
+            self.dialogue_index = (self.dialogue_index or 0) + 1
         self.page = page
         self.delivery = delivery
+        self.presentation_cached_id = presentation.cached_id
+        self.presentation_mirror_id = presentation.mirror_id
         self.script_state = calculated['script_state']
         self.current_person_owner = calculated['current_person_owner']
         self._print_page(stream)
-
     def _start_repeat(self, stream):
+        presentation = self._dialogue_presentation()
         if (self.phase != 'closed_initial' or self.delivery.active
-                or self.quests.pending or self.quests.roots != self.diary.roots):
+                or self.quests.pending or self.quests.roots != self.diary.roots
+                or not presentation.closed or presentation.unsupported is not None
+                or self.delivery.generation != presentation.cached_id
+                or self.delivery.generation != presentation.mirror_id):
             print('Refused: the supported settled repeat is unavailable; state unchanged.',
                   file=stream)
             return
@@ -620,65 +675,107 @@ class KotarTerminalSession:
             audio_player=None, current_person_owner=self.current_person_owner,
             items_pak=self.items)
         page, delivery = self._prepare_page(
-            calculated, DialogueDelivery(0, True), retained_repeat=True)
+            calculated, DialogueDelivery(0, True), retained_repeat=True,
+            presentation=presentation)
         self.admission = 'retained_repeat'
+        self.dialogue_index = None
         self.phase = 'retained_repeat'
         self.page = page
         self.delivery = delivery
+        self.presentation_cached_id = presentation.cached_id
+        self.presentation_mirror_id = presentation.mirror_id
         self.script_state = calculated['script_state']
         self.current_person_owner = calculated['current_person_owner']
         self._print_page(stream)
-    def _dismiss(self, stream):
-        if self.page is None or self.phase != 'initial' or self.admission != 'initial':
-            print('Refused: dismiss needs the unanswered initial page; state unchanged.', file=stream)
-            return False
+
+    def _dialogue_guard_state(self):
         page = self.page
-        if (page.get('selected_reply_key') is not None
-                or page.get('state_writes') or page.get('item_commands')
-                or page.get('deferred_commands') or page.get('party_commands')
-                or page.get('policy_commands') or page.get('close_requested')):
-            print('Refused: dismiss needs the effect-free initial page; state unchanged.', file=stream)
+        return {
+            'done': self.phase in ('closed_initial', 'closed_repeat'),
+            'scene_changed': False,
+            'walking': False,
+            'dialogue_admission': self.admission,
+            'dialogue_index': self.dialogue_index,
+            'dialogue_page_kind': (
+                'calculated' if page is not None
+                and page.get('source') == 'CSCRIPT_CALCULATED' else None),
+            'dialogue_reply_selected': (
+                page is not None and page.get('selected_reply_key') is not None),
+            'dialogue_page': page,
+            'dialogue_delivery': self.delivery,
+            'current_person_owner': self.current_person_owner,
+        }
+
+    def _dialogue_presentation(self):
+        presentation = DialoguePresentation(
+            self.presentation_cached_id, self.page)
+        presentation.mirror_id = self.presentation_mirror_id
+        return presentation
+
+    def _dismiss(self, stream):
+        state = self._dialogue_guard_state()
+        presentation = self._dialogue_presentation()
+        if not _kotar_initial_dismissal_ready(
+                _LEVEL, state, presentation):
+            print('Refused: dismiss needs the unanswered initial page; state unchanged.',
+                  file=stream)
             return False
-        snapshot = (self.current_person_owner, self.script_state, self.quests, self.diary,
-                    self.clock, self.delivery, self.admission, self.phase, self.page,
-                    self.presentation_cached_id, self.presentation_mirror_id)
+        snapshot = (
+            self.current_person_owner, self.script_state, self.quests,
+            self.diary, self.clock, self.delivery, self.admission,
+            self.phase, self.page, self.dialogue_index,
+            self.presentation_cached_id, self.presentation_mirror_id)
         try:
-            next_delivery, _header = self.delivery.dismiss_port_only()
+            next_delivery, header = self.delivery.dismiss_port_only()
+            if presentation.receive(header, lambda _record: None) != 'CLEARED':
+                raise ValueError('shared presentation did not clear the initial page')
         except (OSError, ValueError, KeyError, ConnectionError) as error:
             print('Refused: dismiss failed (%s); state unchanged.' % error, file=stream)
             return False
         self.delivery = next_delivery
-        self.presentation_cached_id = next_delivery.generation
-        self.presentation_mirror_id = next_delivery.generation
+        self.presentation_cached_id = presentation.cached_id
+        self.presentation_mirror_id = presentation.mirror_id
         self.admission = 'dismissed_initial'
         self.page = None
-        assert (self.current_person_owner, self.script_state, self.quests, self.diary,
-                self.clock) == snapshot[:5], 'dismiss mutated progression state'
-        print('Dismissed unanswered initial Kotar page (PORT_ONLY); owner/script/quest/diary/clock unchanged.', file=stream)
+        self.dialogue_index = None
+        assert (self.current_person_owner, self.script_state, self.quests,
+                self.diary, self.clock) == snapshot[:5], (
+                    'dismiss mutated progression state')
+        print(
+            'Dismissed unanswered initial Kotar page (PORT_ONLY); '
+            'owner/script/quest/diary/clock unchanged.', file=stream)
         return True
 
     def _reenter(self, stream):
-        if self.page is not None or self.admission != 'dismissed_initial' or self.delivery.active:
-            print('Refused: reenter needs the dismissed-initial boundary; state unchanged.', file=stream)
+        state = self._dialogue_guard_state()
+        presentation = self._dialogue_presentation()
+        if not _kotar_initial_reentry_ready(
+                _LEVEL, state, presentation):
+            print('Refused: reenter needs the dismissed-initial boundary; state unchanged.',
+                  file=stream)
             return False
         try:
-            from dialogue_delivery import DialogueDelivery
-            from replay.input_play import _initial_kotar_page
             calculated = _initial_kotar_page(
                 self.levels, self.sdb, _LEVEL, self.nodes, self.script_state,
                 audio_player=None, current_person_owner=self.current_person_owner,
                 items_pak=self.items)
-            page, delivery = self._prepare_page(calculated, DialogueDelivery(0, True))
+            if (calculated['current_person_owner'] is not self.current_person_owner
+                    or calculated['script_state'] != self.script_state):
+                raise ValueError('source reentry changed retained owner or script inputs')
+            page, delivery = self._prepare_page(
+                calculated, DialogueDelivery(self.delivery.generation, True),
+                presentation=presentation)
         except (OSError, ValueError, KeyError) as error:
             print('Refused: %s; state unchanged.' % error, file=stream)
             return False
         self.page = page
         self.delivery = delivery
-        self.presentation_cached_id = delivery.generation
-        self.presentation_mirror_id = delivery.generation
+        self.presentation_cached_id = presentation.cached_id
+        self.presentation_mirror_id = presentation.mirror_id
         self.script_state = calculated['script_state']
         self.current_person_owner = calculated['current_person_owner']
         self.admission = 'initial'
+        self.dialogue_index = 0
         self._print_page(stream)
         return True
 
