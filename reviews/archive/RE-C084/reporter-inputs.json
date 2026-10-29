@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "closed_cycle": "RE-C084",
+  "cycle_status": "partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "iteration_range": [
+    1383,
+    1392
+  ],
+  "counted_iterations": 10,
+  "final_revision": 3,
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "review_path": "reviews/review-RE-C084-r3.md",
+  "plan_path": "reviews/archive/RE-C084/task-plan-r3.md",
+  "reports_path": "reviews/archive/RE-C084/iteration-reports.md",
+  "closure_path": "reviews/archive/RE-C084/closure.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1390.json",
+    "evidence/product-iteration-1391.json",
+    "evidence/product-iteration-1392.json"
+  ],
+  "required_report_content": [
+    "All ten starts1383-1392 PARTIAL, hard maximum10/10; all four unchanged original acceptance items UNMET; project incomplete.",
+    "No door gameplay or implementation added; no current door identity/state, ordinary action/result/reverse, joined Kotar continuation or refusal/fault consumer proof.",
+    "Reusable save-area binding slot0/7/9=L1_3, corrected direct slot0 selection and Temple preview/indoor frame; this is scenario binding, not a live player/door resource-instance join.",
+    "Failed UP navigation and unbound prior frames are load/input-producer limits, not product regressions or global no-door evidence. Observed HKCU/disposable cleanup is not zero-external-write proof.",
+    "Successor C085 is planned PORT_ONLY resource-backed scene overview/camera selection in the existing RL_5 viewer with same-session movement/Zemfira continuity; not delivered, native minimap parity or renamed door/attack/equipment hunt.",
+    "C081 remains completed/zero open gates; C082/C083 partial/parked. Optimization UNMEASURED; no user help required."
+  ],
+  "new_gameplay": false,
+  "classification": "Planned absent door capability, not a reproduced regression. Correct pre-action refusal does not prove native impossibility.",
+  "limits": "Captured/admitted/PORT_ONLY baseline unchanged. No C084r4/start11/renamed door-admission campaign. Other parked verdicts unchanged.",
+  "optimization": "UNMEASURED; serial no-product starts are an operational proxy, not benchmark evidence.",
+  "successor_plan": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "successor_context_only": "C085r1/G2/N3 baseline/review1392,zero starts,first1393/by1395: existing RL_5 resource-backed PORT_ONLY scene overview/camera selection, not native minimap semantics.",
+  "user_check": "No new C084 gameplay exists to check; no user-only prerequisite.",
+  "parent_dispatch_requirement": "Only after verified actual strategist bridge and successor activation: ONE existing re-results-reporter @task with fresh parent-clock valid UTC recorded_utc. Verify bridge/unique complete result, then reported --cycle RE-C084 before1393. No reporting timestamp supplied here.",
+  "reporter_ownership": "Only RESULTS_RU and reporter-owned temporary artifacts; no STATE/plans/evidence/code/tests/builds/game/agents.",
+  "archive_hashes": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C084/task-plan-r3.md",
+      "sha256": "c8eec0646b14661bdec2a392fde91f5ff3e6e9dd64856fbb53d749bf98adef80"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C084/iteration-reports.md",
+      "sha256": "3c074063a91778cd95d66c022a7657e5cc130d61692a16cd887e862bed87d123"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C084/closure.json",
+      "sha256": "e54324799784f4bbccf9d2fdbb1fcb646537d35dffcea30390fc6d255bf31b19"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C084-to-RE-C085",
+  "closed_cycle": "RE-C084",
+  "next_cycle": "RE-C085",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C084-r3.md",
+  "review_sha256": "0f170f0f818fdf57032eff4f7794b604d4707ab220b3100747efee81e3dfbfab",
+  "next_plan_sha256": "61762b13672b5bab314075535bf678dce2a3fa07e000096b8e679d52eb738b1b",
+  "global_plan_sha256": "fa42e1db3e46152708f0bdaae69c8789c82ec160fc0be646f1982733fa90629a",
+  "user_actions_sha256": "9c54220fb5b9d25aadd6f668cf73fff347a9c3ebf3bedbe03373ac0deb01e255",
+  "reports_sha256": "2e53ab5072960b6ad798800e83b3f9fc404a391d88f637c5c1c3fde1774c04da",
+  "closure_path": "reviews/archive/RE-C084/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C084/task-plan-r3.md",
+      "sha256": "c8eec0646b14661bdec2a392fde91f5ff3e6e9dd64856fbb53d749bf98adef80"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C084/iteration-reports.md",
+      "sha256": "3c074063a91778cd95d66c022a7657e5cc130d61692a16cd887e862bed87d123"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C084/closure.json",
+      "sha256": "e54324799784f4bbccf9d2fdbb1fcb646537d35dffcea30390fc6d255bf31b19"
+    }
+  ],
+  "preserved_iterations": [
+    1383,
+    1384,
+    1385,
+    1386,
+    1387,
+    1388,
+    1389,
+    1390,
+    1391,
+    1392
+  ],
+  "counted_starts": 10,
+  "partial_iteration_ids": [
+    1383,
+    1384,
+    1385,
+    1386,
+    1387,
+    1388,
+    1389,
+    1390,
+    1391,
+    1392
+  ],
+  "unfinished_iterations": [],
+  "recovery_path": "reviews/transitions/RE-C084-to-RE-C085.pre-transition.json",
+  "pre_reset_verification_path": "reviews/archive/RE-C084/pre-reset-verification.json",
+  "pre_reset_verification_sha256": "d652d4bd9ab9b2cc516f3485f5e2a21141b661b4ad3682fef43e30340653bce1",
+  "reporter_input_path": "reviews/archive/RE-C084/reporter-inputs.json",
+  "reporter_input_sha256": "be3c43cf52393cd3dfe331d437a4dee3359405eecc513d2e40d594a190890313",
+  "next_cycle_type": "PORT_ONLY resource-backed scene overview camera navigation in the existing RL_5 viewer",
+  "next_cycle_N": 3,
+  "next_cycle_baseline": 1392,
+  "next_iteration": 1393,
+  "review_by_iteration": 1395,
+  "parent_actions": [
+    "Independently verify actual strategist bridge role, definition identity, successful execution, actual usage and nonempty result; persist authentic agent_id under default status ownership.",
+    "Run python tools/re_workflow.py verify-transition --receipt reviews/transitions/RE-C084-to-RE-C085.json.",
+    "Preserve factual Iteration1392 and all lessons/high-water136/count135. Record C084 CLOSED PARTIAL10/10/all four original gates unmet/no gameplay; qualify slot0 as scenario binding, not live door identity, and observed cleanup rather than zero external writes. C081 completed/zero gates; C082/C083 partial/parked; project incomplete.",
+    "Replace stale r1-prefixed sole Current NEXT with C085r1/G2/N3 baseline/review1392,cycle0/10,interval0/3,first1393/by1395: resource-backed PORT_ONLY scene overview/camera selection in existing RL_5 viewer, same-session supported movement/current-camera Zemfira continuation, live markers, refusals and same-click recovery. No native minimap semantics or renamed door/combat/equipment hunt.",
+    "Activate verified genuine-cycle transition under default status ownership; do not use in-cycle revise.",
+    "After activation dispatch ONE existing re-results-reporter @task using immutable C084 reporter inputs and fresh parent-clock valid UTC recorded_utc. Verify actual bridge and unique complete Russian result; reported --cycle RE-C084 before1393. No reporter for superseded revisions.",
+    "Re-read live STATE/NEXT, plan, status, STOP/mode/one-primary/foreground/input/protected-root gates before substantive start. Continue only the existing authorized native driver; no new primary or driver."
+  ],
+  "protected_owner_files_unchanged": {
+    "reviews/workflow-status.json": true,
+    "AUTONOMOUS_RE_STATE.md": true,
+    "AUTONOMOUS_RE_LOOP.md": true,
+    "AUTONOMOUS_RE_RESULTS_RU.md": true
+  },
+  "reviewer_did_not_activate_dispatch_start_test_build_commit": true,
+  "user_only_blocker": null
+}

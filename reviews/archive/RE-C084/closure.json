@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C084",
+  "final_revision": 3,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "outcome": "Hard maximum10/10 reached: all four unchanged door acceptance items UNMET. Save-area decoding and slot0 selection/Temple preview support one L1_3 observation; no current door identity/state, ordinary action/reverse, viewer implementation or joined Kotar/refusal/fault consumer proof. No new gameplay.",
+  "baseline_iteration": 1382,
+  "review_baseline": 1389,
+  "review_budget": 3,
+  "interval_counts": [
+    4,
+    3,
+    3
+  ],
+  "final_interval_iterations": [
+    1390,
+    1391,
+    1392
+  ],
+  "final_interval_consumed": 3,
+  "counted_iterations": 10,
+  "cycle_hard_max": 10,
+  "unused_cycle_starts": 0,
+  "iteration_range": [
+    1383,
+    1392
+  ],
+  "iterations": [
+    1383,
+    1384,
+    1385,
+    1386,
+    1387,
+    1388,
+    1389,
+    1390,
+    1391,
+    1392
+  ],
+  "completed_iteration_ids": [],
+  "partial_iteration_ids": [
+    1383,
+    1384,
+    1385,
+    1386,
+    1387,
+    1388,
+    1389,
+    1390,
+    1391,
+    1392
+  ],
+  "unfinished_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1383,
+      "iteration_id": "Iteration1383",
+      "cycle_id": "RE-C084",
+      "started_utc": "2026-10-29T02:35:23.264874+00:00"
+    },
+    {
+      "iteration": 1384,
+      "iteration_id": "Iteration1384",
+      "cycle_id": "RE-C084",
+      "started_utc": "2026-10-29T02:36:51.490092+00:00"
+    },
+    {
+      "iteration": 1385,
+      "iteration_id": "Iteration1385",
+      "cycle_id": "RE-C084",
+      "started_utc": "2026-10-29T02:38:15.563001+00:00"
+    },
+    {
+      "iteration": 1386,
+      "iteration_id": "Iteration1386",
+      "cycle_id": "RE-C084",
+      "started_utc": "2026-10-29T02:39:37.264888+00:00"
+    },
+    {
+      "iteration": 1387,
+      "iteration_id": "Iteration1387",
+      "cycle_id": "RE-C084",
+      "started_utc": "2026-10-29T02:45:47.536381+00:00"
+    },
+    {
+      "iteration": 1388,
+      "iteration_id": "Iteration1388",
+      "cycle_id": "RE-C084",
+      "started_utc": "2026-10-29T02:49:00.588798+00:00"
+    },
+    {
+      "iteration": 1389,
+      "iteration_id": "Iteration1389",
+      "cycle_id": "RE-C084",
+      "started_utc": "2026-10-29T02:50:08.231381+00:00"
+    },
+    {
+      "iteration": 1390,
+      "iteration_id": "Iteration1390",
+      "cycle_id": "RE-C084",
+      "started_utc": "2026-10-29T02:57:00.862003+00:00"
+    },
+    {
+      "iteration": 1391,
+      "iteration_id": "Iteration1391",
+      "cycle_id": "RE-C084",
+      "started_utc": "2026-10-29T03:00:06.246752+00:00"
+    },
+    {
+      "iteration": 1392,
+      "iteration_id": "Iteration1392",
+      "cycle_id": "RE-C084",
+      "started_utc": "2026-10-29T03:04:14.334511+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1383,
+      "iteration_id": "Iteration1383",
+      "cycle_id": "RE-C084",
+      "outcome": "partial",
+      "body_sha256": "63dd2e4541eef13065740e26c1f67c3bdd964f8661d4e5bbda1600cfdf3cea7c"
+    },
+    {
+      "iteration": 1384,
+      "iteration_id": "Iteration1384",
+      "cycle_id": "RE-C084",
+      "outcome": "partial",
+      "body_sha256": "2c06233facd788f609d283a1ba130597aa58c023026e30d3062a74234428c195"
+    },
+    {
+      "iteration": 1385,
+      "iteration_id": "Iteration1385",
+      "cycle_id": "RE-C084",
+      "outcome": "partial",
+      "body_sha256": "eed99689c489d33e772e3b8458409662d915539f84922db02dfa0a0f45a3f5c8"
+    },
+    {
+      "iteration": 1386,
+      "iteration_id": "Iteration1386",
+      "cycle_id": "RE-C084",
+      "outcome": "partial",
+      "body_sha256": "0771c061bce53c74725c47d0737e66025befa741815d5cf612c87dab0042ae6b"
+    },
+    {
+      "iteration": 1387,
+      "iteration_id": "Iteration1387",
+      "cycle_id": "RE-C084",
+      "outcome": "partial",
+      "body_sha256": "0b9de86a954869d26f11a44c597749312781ebb2ec990f26120895412340d7ab"
+    },
+    {
+      "iteration": 1388,
+      "iteration_id": "Iteration1388",
+      "cycle_id": "RE-C084",
+      "outcome": "partial",
+      "body_sha256": "bb04f56ed0ee676544037f9787e3b1c151dd5db8a26532cd789bb03e26d96821"
+    },
+    {
+      "iteration": 1389,
+      "iteration_id": "Iteration1389",
+      "cycle_id": "RE-C084",
+      "outcome": "partial",
+      "body_sha256": "5fd63c324d72c582a033d2335d77228457540cd7edebb2aa2adc3f6d40ac5521"
+    },
+    {
+      "iteration": 1390,
+      "iteration_id": "Iteration1390",
+      "cycle_id": "RE-C084",
+      "outcome": "partial",
+      "body_sha256": "d3eda1e39451363241c5111475d7f302395a5cd5e1f578f686b23897125bc693"
+    },
+    {
+      "iteration": 1391,
+      "iteration_id": "Iteration1391",
+      "cycle_id": "RE-C084",
+      "outcome": "partial",
+      "body_sha256": "05cfadb621a266c9fc9cfe90c1ead9c3fe9f559d4781abee8253f676d476f5e7"
+    },
+    {
+      "iteration": 1392,
+      "iteration_id": "Iteration1392",
+      "cycle_id": "RE-C084",
+      "outcome": "partial",
+      "body_sha256": "9696d8a6914b1c2be8b7f06a5bef8d18338fe8ff80c36f9ed81fe4836368a09d"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C084/task-plan-r3.md",
+      "sha256": "c8eec0646b14661bdec2a392fde91f5ff3e6e9dd64856fbb53d749bf98adef80"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C084/iteration-reports.md",
+      "sha256": "3c074063a91778cd95d66c022a7657e5cc130d61692a16cd887e862bed87d123"
+    }
+  ],
+  "review_path": "reviews/review-RE-C084-r3.md",
+  "new_gameplay": false,
+  "acceptance_verdicts": {
+    "native_same_instance_door_contract": "UNMET",
+    "existing_viewer_live_reversible_transition": "UNMET",
+    "same_session_kotar_continuation": "UNMET",
+    "refusal_fault_coverage": "UNMET"
+  },
+  "snapshot_reconciliation": "Verbatim r3 plan describes seven starts at activation; original report preamble describes zero. Actual canonical markers contain all ten starts1383-1392 and ten PARTIAL final reports; no unfinished IDs. Prior revision archives remain immutable/cycle_closed:false.",
+  "qualification": "Slot0 save-area key plus selected Temple preview and subsequent indoor frame is scenario-level binding, not an independent live area/resource/player/door memory join. Cleanup fields do not prove zero external writes. No global no-door or no-handler conclusion.",
+  "parked": "No C084r4/start11 or renamed door identity/trigger/admission campaign. C082/C083 remain partial10/10; C081 completed/zero original gates. Other parked verdicts unchanged.",
+  "optimization": "UNMEASURED; ten no-product starts are an operational fragmentation proxy, not a performance/cost benchmark.",
+  "successor_cycle": "RE-C085",
+  "successor_type": "PORT_ONLY resource-backed scene overview camera navigation in the existing RL_5 viewer",
+  "successor_is_distinct": "A new camera-selection surface over existing scene and mover, not native door/combat/equipment admission research or terminal/checkpoint acceptance."
+}

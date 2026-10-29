@@ -727,46 +727,52 @@ Optimization/time/cost benefit UNMEASURED;serial no-product starts are an
 operational fragmentation proxy,not a benchmark. C081 remains CLOSED COMPLETED
 with zero original open gates;C082 remains CLOSED PARTIAL10/10.
 
-**Selected RE-C084r3/G2,N3**, original baseline1382/review1389,
-cycle7/10, interval0/3, first1390/reviewby1392 at10/10. ALL seven PARTIAL
-starts/reports1383–1389 preserved; no unfinished/failed/interrupted IDs.
-Original outcome/acceptance unchanged: ONE native-backed reversible environment
-door action in the EXISTING L1_3 viewer, then supported Kotar effects/Journal in
-the SAME owner/session. All four acceptance groups remain UNMET; no door product
-behavior, gameplay action or new implementation. Ordinary usable door UNKNOWN.
+**RE-C084 CLOSED PARTIAL finalr3/G2**,acceptance_met:false,1383–1392=10/10.
+All ten canonical PARTIAL starts/reports retained; none unfinished/failed/
+interrupted/research-only. Original baseline1382,final review1389/N3,
+intervals4+3+3. ALL four original door acceptance groups UNMET; zero new gameplay
+or product implementation. Handler/slot/helper traces and five packaged records
+do not prove ordinary door identity/admission/action/result/reverse.
+1390 records slot0/7/9=L1_3 save metadata;1391's UP navigation did not select
+that case;1392's direct slot0 click/Temple preview and indoor frame supports the
+first L1_3 scenario binding,not a fresh live area/player/door instance join.
+Arches/panels/old coordinates are unadmitted. No hover/state/action/reverse.
+Observed HKCU/disposable cleanup is not a zero-external-write proof. No global
+no-door result,regression or native impossibility conclusion. No r4/start11 or
+renamed door-target/identity/trigger/admission hunt;all original acceptance parked.
+Review:reviews/review-RE-C084-r3.md;verbatim final plan/ALL reports/closure:
+reviews/archive/RE-C084/. Earlier r1/r2 revision archives stay cycle_closed:false.
 
-R2 did not establish its native scenario: Iter1387's selected load preview says
-“Случайная встреча” (Random encounter), and the manifest lacks native area/resource
-binding to L1_3. Its open-terrain no-candidate frame is not L1_3 absence evidence.
-Iter1388's capped shared-service references are not a door reader; Iter1389
-reconfirms five packaged identifiers without a current-instance join. Seven
-no-product starts expose scenario/consumer fragmentation, not a measured speedup.
+**Selected RE-C085r1/G2,N3**,baseline/review1392,cycle0/10,interval0/3,
+first1393/reviewby1395: resource-backed PORT_ONLY scene overview with live
+camera rectangle/selected mover marker and ordinary pointer camera selection
+in the EXISTING RL_5 playable viewer. Reuse decoded current scene/dimensions,
+GroundMovement.camera/world_position/pan_camera and existing pan/follow/refresh.
+Click centers/clamps the camera and disables follow through shared manual-pan
+policy;NEVER move/teleport/select/attack/travel. Preserve same-session movement
+and current-camera Zemfira dialogue/party-policy continuation.
+This is a new navigation capability,not native minimap/fog-of-war,terminal
+polish,checkpoint acceptance or a fourth native-admission campaign.
 
-Final useful in-plan method: resolve an existing configured genuine L1_3 load
-through saved area metadata and verify the CURRENT native area/resource/player
-binding, then ONE visible door/instance/state/hover-admission case. No default
-slot1 or click/content gate as scene proof; no arbitrary reload/static recap.
-Observation does not need full reverse proof. Ordinary input requires current
-identity and evidenced safe admission, then independent settled result/reverse
-and only consumed semantics. Implement immediately in the existing session and
-verify ALL original live-pixel/Kotar/Journal/refusal/once-only recovery acceptance.
-No new matrix/framework/floor, forced admission, collision invention or parked
-producer reopening. Group necessary queries/producers with the consumer stage.
-Repeated equivalent failure without a useful alternative warrants early review.
-At10/10 close honestly; no r4/start11/renamed door-identity/input/trigger hunt.
+Joined source-coordinate/image producer→existing-viewer action/live pixels→
+actual same-session movement/dialogue/refusal/connection-only same-click retry.
+Cache static scene overview per scene/size;no per-tick whole-scene decode/resize.
+One joined fault-scale drive plus other-scale ordinary accessibility;no general
+atlas/new viewer/renderer rewrite/terrain expansion/framework or floor.
+No separate start per query/marker/clamp/scale;N3 is a maximum,not a quota.
+Ten door starts and preceding C082/C083 no-product campaigns are an operational
+fragmentation proxy,not measured CPU/time/token/cost optimization.
 
-Review:reviews/review-RE-C084-r2.md; r2 verbatim archives/cycle-open disposition:
-reviews/archive/RE-C084/. Recovery:
-reviews/transitions/RE-C084-r2-to-r3.pre-revision.json.
-Ready REVISION receipt LAST:reviews/transitions/RE-C084-r2-to-r3.json.
-Default verifies bridge/verify-revision, preserves factual1389/lessons and all seven
-starts, aligns sole NEXT to r3 and qualifies the unbound-area observation, applies
-revise, then passes live continuation gates. No REPORTS reset/new cycle/activation/
-closed-cycle reporter. C083/C082 stay PARTIAL10/10 and parked; C081 stays COMPLETED
-with zero open original gates. Optimization/time/cost benefit UNMEASURED;
-project incomplete; no user-only blocker/new approval gate.
-UA IDs, LOOP, role/driver, STOP/mode/single-primary/input protection unchanged;
-only operator clears STOP. All other parked outcomes retain their verdicts.
+Recovery:reviews/transitions/RE-C084-to-RE-C085.pre-transition.json.
+Ready genuine-cycle receipt LAST:reviews/transitions/RE-C084-to-RE-C085.json.
+Closed-C084 reporter inputs:reviews/archive/RE-C084/reporter-inputs.json.
+Default verifies authentic bridge/verify-transition, preserves factual1392/
+lessons and all C084 starts, aligns sole NEXT and activates. ONE verified
+closed-C084 @task reporter/ack BEFORE1393;none for superseded revisions.
+C081 stays COMPLETED/zero original gates;C082/C083 stay PARTIAL10/10 and parked.
+All other parked verdicts unchanged. Optimization UNMEASURED;project incomplete.
+No user-only blocker/new approval gate. UA IDs,LOOP,role/driver,STOP/mode/
+single-primary/input protection unchanged;only operator clears STOP.
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched

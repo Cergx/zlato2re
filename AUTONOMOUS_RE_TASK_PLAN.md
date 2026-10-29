@@ -1,175 +1,152 @@
-<!-- re-plan {"cycle_id":"RE-C084","revision":3,"status":"active","type":"One native-backed reversible environment-door interaction in the existing L1_3 playable session","global_milestone":"G2","baseline_iteration":1382,"review_baseline":1389,"N":3,"latest_review":"reviews/review-RE-C084-r2.md"} -->
+<!-- re-plan {"cycle_id":"RE-C085","revision":1,"status":"active","type":"PORT_ONLY resource-backed scene overview camera navigation in the existing RL_5 viewer","global_milestone":"G2","baseline_iteration":1392,"review_baseline":1392,"N":3,"latest_review":"reviews/review-RE-C084-r3.md"} -->
 
-# RE-C084 — Make one environment door interactive
+# RE-C085 — Navigate the existing RL_5 scene through an overview
 
 ## Coherent outcome and accounting
 
-In the EXISTING L1_3 playable viewer, use one independently supported ordinary
-door action to change a bound door's real session state and visible result,
-reverse it through the supported ordinary action, then continue the existing
-supported Kotar dialogue/effect route in the SAME session. Native door identity,
-admission, polarity and consequences must be established first. A renamed image
-toggle, raw field editor, trigger-name guess or detached fixture is not this outcome.
-Presentation may remain explicitly PORT_ONLY; action/state semantics may not be
-invented. This is environment interaction, not attack-input or equipment research.
+In the EXISTING RL_5 playable Tk viewer, expose a resource-backed scene overview
+with the live camera rectangle and selected mover marker. An ordinary pointer
+click selects a clamped camera view through the existing shared camera action;
+it NEVER moves an entity, selects a dialogue target, attacks, travels or reveals
+native world state. Then use the current camera for supported movement and the
+existing Zemfira dialogue/party-policy route in the SAME session.
 
-C084r3/G2/N3, original baseline1382/review1389; all seven PARTIAL
-starts/reports1383–1389 preserved, cycle7/10, interval0/3; first1390,
-mandatory review no later than1392 at10/10. None unfinished/failed/interrupted.
-Final available interval; N3 is a maximum, not three required research fragments.
-All unique substantive starts count; cycle max10. Default may repair local
-queries/harnesses and follow required dependencies inside the joined stage.
+This is a new PORT_ONLY navigation capability, not a native minimap reproduction,
+another terminal, a diagram-only fixture or a renamed door/attack/equipment hunt.
+The port's decoded scene is not native fog-of-war or actor-discovery semantics.
+Keep captured/admitted scene, movement, identity and presentation limits explicit.
 
-C083 CLOSED PARTIAL finalr3/G3,1373–1382=10/10, all ten PARTIAL, none unfinished,
-acceptance_met:false/project_complete:false. No native-backed attack, LIFE change
-or combat consumer gate. Original acceptance and all starts/reports remain in
-reviews/archive/RE-C083/. No C083r4/start11/renamed attack-target/input/calculator
-hunt. C082 stays CLOSED PARTIAL10/10, equipment work parked; C081 stays CLOSED
-COMPLETED with zero open original gates. Other parked outcomes retain verdicts.
+C085r1/G2/N3, baseline/review1392, cycle0/10, interval0/3;
+first1393, mandatory review no later than1395. N3 is a maximum, not three required
+fragments. All substantive starts, including failed/interrupted work, count;
+hard cycle max10. Local producer/harness repair and dependency following inside
+this outcome need no review. No attendance-only starts or polling.
+
+C084 CLOSED PARTIAL finalr3/G2,1383–1392=10/10, all ten PARTIAL, none unfinished/
+failed/interrupted. ALL four original door acceptance items UNMET; no new gameplay.
+Slot0 selection/Temple preview/save-area metadata supports an L1_3 scenario,
+not a current live door identity/action/result/reverse. No r4/start11/renamed
+door-target/trigger/admission hunt. C082/C083 stay PARTIAL10/10 and parked;
+C081 stays COMPLETED with zero original open gates. Other verdicts unchanged.
 
 ## Necessary inputs and reuse
 
-1. Bind ONE current configured L1_3 door resource/Server/Client identity and
-   ordinary interaction. Whether a usable unlocked reversible case exists is
-   UNKNOWN. Reuse existing configured scene, owner/session, packaged resource
-   resolver and gated capture. No broad door/world census or assumed fixture.
-2. Starting leads ONLY: evidence/native-l1_3-door-records-20260916.json,
-   evidence/native-server-door-runtime-contract-20260915.json,
-   evidence/native-client-door-ab-20260923.json and
-   fixtures/l1_3-door-254-110.md. Re-resolve inputs through host_paths and existing
-   resolver; historical absolute paths are not current configuration. Serialized
-   trigger names and temporal field changes do not prove polarity, clickability,
-   current identity or collision. The old coordinate is not an admitted target.
-3. Bind a fresh native instance through read-only identity/state and visual/hover
-   observation FIRST. Full reverse semantics are a product acceptance gate, not a
-   prerequisite to every observational runtime launch. Ordinary button input still
-   requires a current bound door and an evidenced safety/admission assessment:
-   no ambiguous actor/attack/travel target, locked/unsupported action or forced mode.
-   Retain same-instance before/input/settled-after and reverse input/settled-result.
-   Recover only the consumed action/eligibility/state/result branch; no state writes,
-   trigger injection, lock bypass, relocation or captured-endpoint admission.
-4. Reuse existing L1_3 viewer/session, scene resource/render path, input mapping,
-   current owner, Kotar session/effects/Journal and supported movement. Add the
-   bounded action to that consumer, not a new viewer, terminal or separate world.
-   Rendering can be labelled PORT_ONLY, but it must visibly consume live door state.
-5. Follow the selected door's actual trigger/collision consequence only as needed
-   by the evidenced branch. Do not implement a cosmetic state flag when native
-   behavior requires a meaningful consumed consequence; do not invent path edges
-   or free passage when collision/navigation support is absent. A full collision,
-   animation, occlusion, AI or script engine is not required.
+1. Reuse the current configured RL_5 scene/resource resolver and decoded scene
+   composition in replay/scene_render.py and replay/input_play.py. Bind overview
+   dimensions to the SAME scene used by the ordinary viewport and to the existing
+   GroundMovement scenario scene_size/viewport_extent. Resolve any discrepancy
+   before accepting map input; no arbitrary independent atlas or guessed transform.
+2. Reuse GroundMovement.camera, controlled.world_position, pan_camera and the
+   existing viewer pan_viewport/follow path. Overview click means center the
+   viewport on that selected scene point, clamp to existing camera bounds and
+   disable follow just as ordinary manual pan does. Publish camera/target/overlay
+   updates together through existing refresh, not a second independent camera.
+3. Reuse the actual displayed overview image rectangle for pointer mapping at the
+   supported scales and after ordinary layout changes; margins/outside points
+   are not map input. Label the control and markers PORT_ONLY. Do not map scene
+   clicks into the overview or let overview clicks fall through to world actions.
+4. Reuse existing selected mover, supported terrain/occupancy/routes, current-camera
+   Zemfira target projection, generated dialogue, party and stored policy. No
+   new native actor/proximity admission, unrestricted route or VM is necessary.
+5. Reuse existing actual Tk acceptance/capture/foreground/cleanup conventions and
+   inspectable supported state. No new observer framework, renderer or floor.
+   If an equivalent overview producer exists, integrate it instead of duplicating.
 
 ## Joined dependent execution
 
-One coherent stage spans required input producer → supported implementation →
-intended consumer. Seven starts produced no supported door action or product
-change. Do not repeat publication/slot/helper dumps or re-decode the same five
-records as a milestone. Iter1388's capped receiver references do not establish a
-door-state consumer; Iter1389's 61 placements have no admitted door-name join.
+Start with a compact source-to-consumer coordinate contract: current scene extent,
+viewport extent, camera origin, mover world position and fitted overview rectangle.
+Build the smallest resource-backed static overview from existing decoded scene
+content; cache per scene/size. Draw live camera/player overlays from current state.
+Do not re-decode/resample the whole scene on every movement tick or copy hidden
+actor state into an invented native minimap.
 
-Correct the scenario BEFORE seeking an affordance. Iter1387's retained selected
-load preview says “Случайная встреча” (Random encounter); its settled frame is
-open terrain. The manifest binds the process/modules and three menu inputs, NOT
-the loaded area to L1_3. This run cannot support an L1_3 no-candidate conclusion.
-Treat historical “fresh L1_3” wording as unverified, not a native area identity.
-Use existing configured save-header/area metadata and load/capture producers to
-select a genuine L1_3 starting case. Establish the current native loaded area/
-resource and same-process player/scene binding; a menu click or content-ratio
-gate alone is insufficient. Do not assume slot1, stale menu coordinates, a preview
-caption or the old fixture coordinate identifies the live level/door.
+Integrate ordinary click-to-camera into the existing RL_5 window and shared camera
+action, including current-scene/current-widget/context gates. Complete the first
+usable path and run it in the same substantive iteration where feasible; do not
+close separate starts for finding dimensions, a marker, callback or clamp query.
 
-In that bound L1_3 case, correlate ONE visible door candidate with its packaged
-identifier/current instance using read-only observations, initial state and
-ordinary hover/admission feedback. Observation and safe camera inspection do not
-require a pre-proven reverse contract; ordinary action still needs current
-identity and an evidenced safety/admission assessment. If the candidate is outside
-the current frame, use supported observation/camera/navigation only with fresh
-identity and safety gates, not blind world clicks, forced relocation or travel.
-Do not infer no doors from one view. If no configured safe L1_3 case can be reached,
-retain the exact missing producer/access reason, rather than another arbitrary
-load or a broad save/world census.
+Drive actual pointer navigation to two distinct views (including an edge-clamped
+case), show matching main-scene/camera/overview pixels and markers, then execute
+supported ordinary movement and current-camera Zemfira entry/order/close. Retain
+the SAME mover/session/party and observe that a subsequent overview operation uses
+the progressed state. Compare mapping and camera bounds independently from raw
+dimensions/input coordinates, not the new callback's own result as oracle.
 
-Bracket eligible ordinary action, settled state/visible consequence and reverse
-in the SAME native instance. Group targeted static queries only for ambiguities
-consumed by that case; no standalone shared-service/allocator tracing. Implement
-the independently supported branch immediately in the existing viewer/session
-and drive ALL unchanged acceptance below. No invented toggle, collision/passage,
-general observer framework or detached fixture. Default may repair local methods
-and follow necessary in-plan producers without review; do not split each query,
-menu selection, decoder check or acceptance crosswalk into a separate start.
-
-Repeated equivalent failure with no useful in-plan alternative, essential parked
-dependency or material route invalidation requires early review; N is not a quota.
-At10/10 close honestly and select a distinct useful task: no r4/start11 or renamed
-door-target/identity/trigger/admission hunt. No attendance-only probes/polling.
+Exercise relevant no-mutation refusals and one connection-only camera-application
+failure, restore the exact callable and retry the SAME click in the SAME session.
+One joined observing drive plus ordinary accessibility at the other supported
+scale; do not manufacture a repeated full matrix/check count or checkpoint task.
+If attended, perform useful background-safe implementation/producer work and leave
+actual GUI acceptance unclaimed; do not steal foreground or spend starts polling.
 
 ## Observable intended-consumer acceptance
 
-- Independent native same-instance contract: current door/resource identity and
-  relevant initial state, delivered ordinary action, admitted state/result, reverse
-  ordinary action/result and enough consumed inputs/semantics to implement rather
-  than replay. Establish polarity from controlled visual/state evidence, not the
-  old temporal candidate sequence. Distinguish request/animation from settled state.
-- In the actual configured L1_3 viewer, ordinary current-door interaction performs
-  the supported reversible transition. Independently compare native-backed
-  admission/state/result with calculated behavior. Actual scene pixels consume
-  the live state; no detached demo, invisible-only flag or success fallback.
-  Implement only supported selected-branch consequences and label remaining limits.
-- In that SAME session, complete the existing supported Kotar route through its
-  ordinary close/effects and dated Journal readout, without replacing the owner/
-  scene/session or losing door state. Exercise supported ordinary settled movement
-  where available in the existing domain; crossing the door is not claimed or
-  required without independent support. Door interaction must not mutate unrelated
-  inventory/money/party/quest state; Kotar changes are only its supported effects.
-  Revisit/reverse the door without duplicate application or hidden reset.
-- Relevant invalid/unbound/stale/active-dialogue or otherwise unsupported requests
-  refuse without mutation. One connection-only door-action application failure
-  preserves the supported live state; restore the exact callable and retry the
-  SAME ordinary action in the SAME session, applying it once. If a required-source
-  loader is introduced/changed, exercise that actual real-source refusal, exact
-  same-path restoration and ordinary retry, not an unrelated loader matrix.
-- Retain actual before/action/after/reverse and continuation images, event/input
-  boundaries, independent state reads, finite consumed input/code pins and
-  attributable cleanup. One exercised fitted scale for the joined fault drive plus
-  ordinary accessibility at the other supported scale; no duplicate full matrices,
-  mandated child/check/test count, framework or floor increase. Parent runs relevant
-  checks after owner work. Unit passes/fixtures/getters are intermediate only.
+- Ordinary configured RL_5 viewer displays a readable resource-backed overview,
+  PORT_ONLY label, current camera rectangle and selected mover marker. Independent
+  source dimensions and actual image geometry account for the overlays and click
+  transform. Actual pixels, not only getters/event counters, demonstrate consumption.
+- Actual pointer clicks in the overview select two distinct camera views, including
+  clamping at an edge; main-scene content and rectangle change coherently. The
+  selected mover's world/cell/route and owner/dialogue/party/policy state do not
+  change from camera navigation; follow is disabled through ordinary manual-pan
+  policy. Existing pan/follow remain usable and their changes update the overview.
+- In the SAME viewer/session, complete supported movement to a new settled cell;
+  player marker tracks that world position independently of the camera. Current-
+  camera Zemfira targeting reaches the existing generated order route and closes
+  with its supported party/policy state. Subsequent camera navigation retains the
+  progressed mover/session and correct target projection; no reset/teleport.
+  Native identity/proximity/AI/path parity is not claimed.
+- Outside/margin, stale/foreign-scene, active-dialogue, moving or competing-window
+  overview requests refuse without supported-state mutation or world-click
+  fallthrough. A connection-only camera-application failure preserves camera,
+  follow, mover and full supported session state. Restore the exact callable and
+  retry the SAME ordinary pointer action in the SAME session; apply once.
+  If required-source loading is introduced/changed, exercise that actual source
+  refusal, byte-exact same-path restoration and ordinary retry; no unrelated matrix.
+- Retain actual before/click/after/edge/movement/continuation images and delivered
+  input boundaries, independent coordinate/state comparisons, finite consumed code/
+  resource/configuration pins and attributable normal exit/cleanup. One exercised
+  supported scale for the joined fault drive and ordinary accessibility at the
+  other; no mandated test/session count. Update user-facing docs with limits.
+  Parent runs relevant checks after owner work; unit/fixture passes alone do not
+  close intended-consumer acceptance.
 
 ## Boundaries, review and continuation
 
-One reversible session-local environment action. No combat, equipment, loot/trade,
-travel/level transfer, full world/save restoration, unrestricted VM, general door
-AI/collision/pathfinding, renderer/depth/occlusion rewrite, new creation/admission
-or checkpoint-format expansion. Existing checkpoint support must not silently
-claim to preserve new door state; document session-local lifetime and actual limits.
-No C023 travel/C029 appearance/C038 AI/C040 stat/C044 path/C082 equipment/C083
-attack reopening disguised as a door prerequisite.
+One scene-local PORT_ONLY camera-navigation surface. No native minimap/fog-of-war,
+world discovery, extra movement domain, actor visibility/pose, combat, equipment,
+door, loot/trade, travel, save/checkpoint schema or natural-admission work.
+No reopening C023/C029/C038/C040/C044/C049/C052/C056/C058/C060/C062/C063/
+C077–C080/C082–C084 acceptance under a map/renderer/identity prerequisite.
+No general atlas, new viewer/terminal, renderer/depth rewrite or global native
+camera contract. Existing checkpoint behavior remains unchanged; do not claim a
+new persistence guarantee for this view-only control.
 
 Review early only for achieved outcome, material route/scope invalidation,
-necessary protected-file change or repeated equivalent failure with no useful
-supported in-plan alternative; missing fields/local query failures alone do not
-trigger review. At N3 review is mandatory, no later than1392; at cycle10/10 close
-honestly and select another useful task. Preserve all starts/reports and acceptance.
-Optimization UNMEASURED; no performance/cost claims from unlike probes.
+necessary protected-file change or repeated equivalent failures with no useful
+in-plan alternative. Mandatory review by1395/N3; every revision preserves all
+starts and unchanged acceptance, and cycle max10 requires honest closure/reselection.
+Optimization UNMEASURED; do not assert speed/cost benefit from unlike probes.
 
-Resolve paths with automation.host_paths; guard every intentional project write
-outside immutable roots; game/runtime mutation only runtime/disposable/work and
-outputs under runs/. Live STOP/mode, one-primary ownership, unattended/foreground
-and cleanup gates remain. Only operator clears STOP. No new user approval gate or
-user-only prerequisite. UA-C023-ATTACH optional/dormant, UA-OMO-VERSION fulfilled.
-LOOP, native drivers and specialist routes unchanged.
+Resolve paths with automation.host_paths; guard project writes outside immutable
+roots. Runtime mutation only runtime/disposable/work, outputs under runs/. Live
+STOP/mode/one-primary/unattended/foreground/cleanup gates remain; only operator
+clears STOP. No user-only prerequisite/new approval gate or role/driver change.
+UA-C023-ATTACH optional/dormant; UA-OMO-VERSION fulfilled. LOOP unchanged.
 
-Latest review: reviews/review-RE-C084-r2.md; decision revise_approach,
-cycle_closed:false, acceptance_met:false/project_complete:false.
-Verbatim r2 plan/pre-r3 reports and cycle-open disposition: reviews/archive/RE-C084/.
-Recovery: reviews/transitions/RE-C084-r2-to-r3.pre-revision.json.
-Ready REVISION receipt LAST: reviews/transitions/RE-C084-r2-to-r3.json.
-No cycle close, REPORTS reset, new activation or closed-cycle reporter.
+Latest review: reviews/review-RE-C084-r3.md; close_partial,
+cycle_closed:true, acceptance_met:false/project_complete:false.
+Verbatim final C084 plan/all ten reports/closure: reviews/archive/RE-C084/.
+Recovery: reviews/transitions/RE-C084-to-RE-C085.pre-transition.json.
+Ready genuine-cycle receipt LAST: reviews/transitions/RE-C084-to-RE-C085.json.
+Closed-C084 reporter inputs: reviews/archive/RE-C084/reporter-inputs.json.
 
-Default verifies actual specialist bridge and verify-revision, preserves factual
-Iteration1389/all lessons/high-water and starts1383–1389, aligns ONE NEXT to
-C084r3/G2/N3, original baseline1382/review1389, cycle7/10, interval0/3,
-first1390/by1392; qualify Iter1387's unbound-area observation without rewriting
-canonical reports. Apply revise, re-read live shared gates and continue under
-the existing authorized native driver. No new user gate or second primary.
-Reviewer does not edit STATE/status/RESULTS_RU/code/evidence/LOOP, run RE/game/
-tests/builds, dispatch agents, apply revision, stage or commit.
+Default verifies actual specialist bridge and verify-transition, preserves factual
+Iteration1392/all lessons/high-water and C084 starts1383–1392, aligns ONE NEXT to
+C085r1/G2/N3 baseline/review1392,zero starts,first1393/by1395, then activates.
+Dispatch ONE existing re-results-reporter @task for CLOSED C084, verify/acknowledge
+before1393; no reporter for prior superseded revisions. Re-read live shared gates
+and continue under the existing authorized native driver; no second primary.
+Reviewer does not edit STATE/status/RESULTS_RU/code/evidence, run game/RE/tests/
+builds/agents, apply activation, stage or commit.

@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "stage": "before_reports_reset",
+  "archives_byte_exact": true,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C084/task-plan-r3.md",
+      "sha256": "c8eec0646b14661bdec2a392fde91f5ff3e6e9dd64856fbb53d749bf98adef80"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C084/iteration-reports.md",
+      "sha256": "3c074063a91778cd95d66c022a7657e5cc130d61692a16cd887e862bed87d123"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C084/closure.json",
+      "sha256": "e54324799784f4bbccf9d2fdbb1fcb646537d35dffcea30390fc6d255bf31b19"
+    }
+  ],
+  "starts": [
+    1383,
+    1384,
+    1385,
+    1386,
+    1387,
+    1388,
+    1389,
+    1390,
+    1391,
+    1392
+  ],
+  "final_reports": [
+    1383,
+    1384,
+    1385,
+    1386,
+    1387,
+    1388,
+    1389,
+    1390,
+    1391,
+    1392
+  ],
+  "all_outcomes": "partial",
+  "no_unfinished_iterations": true,
+  "review_path": "reviews/review-RE-C084-r3.md",
+  "review_sha256": "0f170f0f818fdf57032eff4f7794b604d4707ab220b3100747efee81e3dfbfab",
+  "next_plan_metadata": {
+    "cycle_id": "RE-C085",
+    "revision": 1,
+    "status": "active",
+    "type": "PORT_ONLY resource-backed scene overview camera navigation in the existing RL_5 viewer",
+    "global_milestone": "G2",
+    "baseline_iteration": 1392,
+    "review_baseline": 1392,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C084-r3.md"
+  },
+  "next_plan_sha256": "61762b13672b5bab314075535bf678dce2a3fa07e000096b8e679d52eb738b1b",
+  "global_plan_sha256": "fa42e1db3e46152708f0bdaae69c8789c82ec160fc0be646f1982733fa90629a",
+  "user_actions_sha256": "9c54220fb5b9d25aadd6f668cf73fff347a9c3ebf3bedbe03373ac0deb01e255",
+  "reporter_input_path": "reviews/archive/RE-C084/reporter-inputs.json",
+  "reporter_input_sha256": "be3c43cf52393cd3dfe331d437a4dee3359405eecc513d2e40d594a190890313",
+  "old_active_reports_match_archive": true,
+  "protected_owner_files_unchanged": {
+    "reviews/workflow-status.json": true,
+    "AUTONOMOUS_RE_STATE.md": true,
+    "AUTONOMOUS_RE_LOOP.md": true,
+    "AUTONOMOUS_RE_RESULTS_RU.md": true
+  },
+  "product_tests_builds_game_re_agents_staging_commit_run": false
+}
