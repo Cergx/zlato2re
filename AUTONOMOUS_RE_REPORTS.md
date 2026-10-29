@@ -70,3 +70,13 @@ Actual Tk acceptance attempt13 passed at fitted scales1+2 (1024×768 and512×384
 
 Focused checkpoint tests:19 passed; generated harness AST parse passed. Acceptance tool wall time:60.78s. No native game/DXWnd, native input/memory write or parity claim. All five original C092 groups are met at cycle1/10; request early verified `@slow` review before another RE start. Whole project remains incomplete.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1416, "iteration_id": "Iteration1416", "cycle_id": "RE-C092", "started_utc": "2026-10-29T21:55:33.927980+00:00"} -->
+
+<!-- re-report {"iteration": 1416, "iteration_id": "Iteration1416", "cycle_id": "RE-C092", "outcome": "partial", "body_sha256": "abb47a440b4b71dd941ae6c3f8daae2b9a17f6ec3f6a4bbfc398e428661fcbd3"} -->
+Iteration1416 is PARTIAL under RE-C092 r2/G5. Actual Tk attempt14 ran scale1 only: 133 target/foreground gate observations, 21 gated Win32 pointer actions, no input abort. Slot1 saved the authored A boundary (empty party, policy code0/flag1). Selecting slot2 and opening the source-backed current-camera marker from that absent-party state opened calculated page [15090,15088], added exactly one Zemfira, and closed without changing selection or checkpoint bytes. This is calculated PORT_ONLY behavior, not native parity.
+
+After dismissal, a second marker click did not reopen the expected fresh initial order page; the assertion fired before the returned page keys/source were recorded. The analogous retained terminal route reopens [15090,15088], whose 15088 row is unoffered. No B order/Save, scale2 route, or post-both-slot-Restart fresh play/walk was reached. Attempt14 therefore does not complete groups2/3 or the five-group acceptance. The verified r1 review supports groups1/4/5 from attempt13 only; cycle acceptance remains false. The viewer root was destroyed during failure cleanup, but visible Quit did not run (clean_quit=false); callback_errors=[] and cleanup_errors=null. Orca was foreground after cleanup and was not an input abort.
+
+No product source, tests or docs changed; generated harness AST parse passed. No native game/DXWnd launched. Request early verified @slow review for the invalidated B-order route; preserve RE-C092 accounting and do not begin another iteration while the decision is pending. Wall time unavailable. Evidence: evidence/product-iteration-1416.json and runs/iteration1416-c092-two-slot-checkpoints/attempt14/viewer-scale1/manifest.json.
+<!-- /re-report -->

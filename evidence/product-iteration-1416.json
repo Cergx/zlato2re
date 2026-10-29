@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "iteration": 1416,
+  "cycle_id": "RE-C092",
+  "cycle_revision": 2,
+  "global_milestone": "G5",
+  "substantive_start_counted": true,
+  "iteration_started_utc": "2026-10-29T21:55:33.927980+00:00",
+  "iteration_scope": {
+    "method": "Exercise the revised two-slot calculated PORT_ONLY RL_5 route in the existing ordinary Tk viewer, inserting absent-party authored reunion and post-both-slot-Restart fresh play/walk.",
+    "user_authorized_tk_foreground_and_input": true,
+    "actual_tk_win32_pointer_input": true,
+    "input_gate": "Every accepted pointer action was gated on the exact viewer HWND/PID/TID/title, foreground identity, live widget ownership and visible geometry. No input_abort was recorded. Orca after cleanup was not treated as user activity.",
+    "calculated_port_only_state_transitions": true,
+    "native_game_or_dxwnd_launched": false,
+    "native_game_input": false,
+    "native_memory_write": false,
+    "product_source_changed": false,
+    "tests_changed": false,
+    "docs_changed": false,
+    "executed_scales": [1],
+    "planned_scales": [1, 2],
+    "retained_harnesses": [
+      "runs/iteration1416-c092-two-slot-checkpoints/build_harness_attempt14.py",
+      "runs/iteration1416-c092-two-slot-checkpoints/viewer_verify_attempt14.py"
+    ],
+    "base_harness": "runs/iteration1415-c092-two-slot-checkpoints/viewer_verify_attempt13.py"
+  },
+  "outcome": "partial",
+  "acceptance": {
+    "status": "PARTIAL_ROUTE_INCOMPLETE_REVIEW_REQUIRED",
+    "cycle_acceptance_met": false,
+    "final_attempt": 14,
+    "attempt_status": "FAIL",
+    "attempt_manifest": "runs/iteration1416-c092-two-slot-checkpoints/attempt14/viewer-scale1/manifest.json",
+    "attempt_manifest_sha256": "e14b7b61545f7741db411d8b68cbaf3baef869dca653794dc897a1aa06889a98",
+    "command": "python runs/iteration1416-c092-two-slot-checkpoints/viewer_verify_attempt14.py",
+    "harness_sha256": "45d5e9081de0753bc3cf88d56849058f666178a3e4fbd0652a2da6dd237ca11c",
+    "builder_sha256": "f70f6aef9afcb7a5068f2ec743014caeed14957ebd12bd5a786bfd915fd9d11e",
+    "routes": {
+      "viewer-scale1": {
+        "scale": 1,
+        "manifest": "runs/iteration1416-c092-two-slot-checkpoints/attempt14/viewer-scale1/manifest.json",
+        "manifest_sha256": "e14b7b61545f7741db411d8b68cbaf3baef869dca653794dc897a1aa06889a98",
+        "target_identity": {
+          "hwnd": 9503766,
+          "pid": 13968,
+          "tid": 5312,
+          "image_path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\python3.13.exe",
+          "title": "zlato2re port viewer — rl_5 [NATIVE-SUPPORTED TERRAIN/OCCUPANCY MOVEMENT]"
+        },
+        "actual_display_size": [1024, 768],
+        "input_events": 21,
+        "input_gate_observations": 133,
+        "input_abort": null,
+        "screenshots": 28,
+        "movement_ticks": 73,
+        "clean_quit": false,
+        "root_destroyed": true,
+        "callback_errors": [],
+        "cleanup_errors": null,
+        "foreground_after_cleanup": "Orca",
+        "events": [
+          "select-slot2-read-only",
+          "select-slot1-read-only",
+          "settled-after-unsettled-selector-refusal",
+          "open-order-menu-branch-a",
+          "choose-code0-branch-a",
+          "close-code0-branch-a",
+          "enter-party-removal-branch-a",
+          "remove-party-branch-a",
+          "ordinary-walk-branch-a",
+          "save-branch-a-slot1-published",
+          "select-slot2-before-branch-b",
+          "absent-A-authored-reunion-before-branch-b"
+        ],
+        "branch_a_saved_boundary": {
+          "path": "runs/iteration1416-c092-two-slot-checkpoints/attempt14/viewer-scale1/checkpoint.json",
+          "sha256": "1246d187852e314363d06235b0ec7475613590bb79c054e97b9595bd8742a82d",
+          "party_members": [],
+          "policy_code": 0,
+          "policy_flag": 1,
+          "session_overrides": {"L23_zevfira_povtor": 4.0},
+          "world_position": [691, 623],
+          "cell": [57, 69],
+          "camera": [176, 309],
+          "heading": 4
+        },
+        "absent_party_reunion": {
+          "marker_source": "evidence/product-iteration-807.json#existing_native_capture.observations.entity_id_2",
+          "page_source": "CSCRIPT_CALCULATED",
+          "page_keys": [15090, 15088],
+          "party_before": [],
+          "party_after": ["L2_1.P143_Zemfira"],
+          "companion_count": 1,
+          "policy_code_before_after": 0,
+          "policy_flag_before_after": 1,
+          "page_closed_after": true,
+          "selection_unchanged": true,
+          "slot_bytes_unchanged": true,
+          "slot_hashes_before_after": {
+            "1": "1246d187852e314363d06235b0ec7475613590bb79c054e97b9595bd8742a82d",
+            "2": null
+          }
+        },
+        "failure": "branch B did not reopen the source-backed fresh initial page",
+        "failure_detail": "The second current-camera marker click was target-gated, but the harness assertion failed before it recorded the returned page keys/source. The exact second page is therefore unknown from attempt14. An analogous retained terminal route documents the post-reentry page [15090,15088] and that 15088 is visible-but-unoffered; this supports route review, not a claim about unrecorded attempt14 page contents.",
+        "unreached": [
+          "branch B authored order change and Save B",
+          "scale2 route",
+          "fresh authored play and settled walk after Restart with both good slots before any Load",
+          "attempt14 groups3-5 and full five-group acceptance"
+        ]
+      }
+    },
+    "prior_attempt13_review_status": {
+      "attempt13_passed_at_both_fitted_scales": true,
+      "reviewed_original_groups_supported": [1, 4, 5],
+      "reviewed_original_groups_partially_supported": [2, 3],
+      "cycle_acceptance_met": false,
+      "review": "reviews/review-RE-C092-r1.md"
+    },
+    "attempt14_group_coverage": {
+      "group1": "Setup and slot-selection checks were exercised at scale1; no new cycle acceptance claim.",
+      "group2": "Partial: A saved empty-party/code0/flag1; authored current-camera reunion added exactly one companion; expected B order page did not open.",
+      "group3": "Not reached in attempt14.",
+      "group4": "Not reached in attempt14; prior r1 review supports group4 from attempt13.",
+      "group5": "Not reached in attempt14; prior r1 review supports group5 from attempt13."
+    }
+  },
+  "verification": {
+    "actual_consumer_smoke": "The actual intended Tk viewer ran at fitted scale1 and accepted 21 target-gated Win32 pointer actions after 133 gate observations. The absent-party reunion succeeded and the B fresh-initial-order assertion failed. input_abort was null; this was not a foreground/user-intervention block.",
+    "harness_syntax": "Generated attempt14 harness AST parse passed before execution.",
+    "focused_tests": "Not run; iteration1416 changed no product code, test or documentation.",
+    "full_suite": "Not run; the actual consumer route failed before the remaining acceptance path.",
+    "visual_evidence": [
+      "runs/iteration1416-c092-two-slot-checkpoints/attempt14/viewer-scale1/screenshots/before-close-absent-A-reunion-before-branch-B.png",
+      "runs/iteration1416-c092-two-slot-checkpoints/attempt14/viewer-scale1/screenshots/before-open-order-page-branch-b.png"
+    ],
+    "wall_time_seconds": "unavailable",
+    "native_game_or_dxwnd": "Not launched; no native gameplay, input or parity claim."
+  },
+  "product_evidence": {
+    "ledger_key": "RL5_TWO_SLOT_CHECKPOINTS_C092_ITERATION1416",
+    "attempt_manifest": "runs/iteration1416-c092-two-slot-checkpoints/attempt14/viewer-scale1/manifest.json",
+    "attempt_manifest_sha256": "e14b7b61545f7741db411d8b68cbaf3baef869dca653794dc897a1aa06889a98",
+    "harness_sha256": "45d5e9081de0753bc3cf88d56849058f666178a3e4fbd0652a2da6dd237ca11c",
+    "builder_sha256": "f70f6aef9afcb7a5068f2ec743014caeed14957ebd12bd5a786bfd915fd9d11e",
+    "iteration_report": "runs/iteration1416-c092-two-slot-checkpoints/iteration-report.md"
+  },
+  "next": "Finish Iteration1416 as partial, request an early verified @slow review because the r2 B-order route failed after its source-backed absent-party reunion, and wait for the strategist's executable decision. Preserve RE-C092 id, all starts/reports, review baseline1415, current 2/10 total and 1/3 interval accounting; do not start another RE iteration while review is pending. Acceptance remains false; calculated PORT_ONLY only; G5/G6 and the whole project remain incomplete.",
+  "review_assessment": {
+    "status": "pending",
+    "early_review_trigger": "materially_invalidated_route",
+    "reason": "Attempt14 completed the planned absent-party authored reunion but did not reopen the expected initial order page for B. The exact second page was not captured; existing retained route evidence shows analogous post-reentry remains [15090,15088] and 15088 is unoffered. The strategist must choose the next same-outcome route; no product defect is inferred.",
+    "decision": null,
+    "acceptance_met": false
+  },
+  "review_boundary": {
+    "cycle": "RE-C092",
+    "revision": 2,
+    "original_baseline": 1414,
+    "review_baseline": 1415,
+    "interval_N": 3,
+    "counted_iterations_after_1416": 2,
+    "cycle_hard_max": 10,
+    "starts_since_review_after_1416": 1,
+    "remaining_in_cycle": 8,
+    "mandatory_review_by_iteration": 1418,
+    "review_requested_early": true
+  },
+  "retained_attempt_history": {
+    "attempts_1_through_13": "Retained unchanged; attempt13 remains an attempt-level PASS at both scales but does not satisfy original groups2/3 as verified by r1 review.",
+    "attempt14": "Scale1 only; partial authored reunion succeeded; B fresh order-page assertion failed. No prior attempt was overwritten."
+  },
+  "iteration_report": "runs/iteration1416-c092-two-slot-checkpoints/iteration-report.md",
+  "state_integrity": {
+    "recorded_at_iteration": 1416,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "lessons_added_or_removed": 0
+  }
+}

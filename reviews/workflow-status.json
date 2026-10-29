@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C092",
+    "reason": "Iteration1416 attempt14 completed the source-backed absent-party reunion but failed to reopen the expected fresh initial order page for B. The second returned page keys/source were not recorded; analogous retained post-reentry evidence is [15090,15088] with 15088 unoffered. Resolve the remaining same-cycle C092 route without weakening the original five-group acceptance or resetting accounting.",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

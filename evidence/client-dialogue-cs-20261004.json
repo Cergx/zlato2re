@@ -27896,8 +27896,15 @@
     "review_decision": "revise_approach",
     "review_path": "reviews/review-RE-C092-r1.md",
     "review_receipt": "reviews/transitions/RE-C092-r1-to-r2.json",
-    "supported_original_groups": [1, 4, 5],
-    "partially_supported_original_groups": [2, 3],
+    "supported_original_groups": [
+      1,
+      4,
+      5
+    ],
+    "partially_supported_original_groups": [
+      2,
+      3
+    ],
     "unmet_original_transitions": [
       "Group2: after removing the companion, Restart restored the startup roster; no authored absent-party reunion/re-entry occurred.",
       "Group3: after Restart with both good slots, Load A preceded fresh play/walk; fresh play/walk before Load after that Restart was not observed."
@@ -27907,5 +27914,100 @@
     "product_evidence": "evidence/product-iteration-1415.json",
     "product_evidence_sha256": "72de6ff50239d1760639d8ed8626d9da8a5239c21ab9e93bedfe0630712f45a1",
     "scope": "Calculated PORT_ONLY only; no native save/world parity claimed."
+  },
+  "RL5_TWO_SLOT_CHECKPOINTS_C092_ITERATION1416": {
+    "iteration": 1416,
+    "cycle": "RE-C092 r2/G5",
+    "status": "PARTIAL_ROUTE_INCOMPLETE_REVIEW_REQUIRED",
+    "cycle_acceptance_met": false,
+    "finding": "Actual Tk scale1 attempt14 saved empty-party A (policy code0/flag1), then the source-backed current-camera reunion opened calculated page [15090,15088], added exactly one L2_1.P143_Zemfira, and closed with selected slot2 and checkpoint bytes unchanged. After dismissal the next marker click failed the expected fresh-initial-order-page assertion; no B order or Save B followed.",
+    "attempt_manifest": "runs/iteration1416-c092-two-slot-checkpoints/attempt14/viewer-scale1/manifest.json",
+    "attempt_manifest_sha256": "e14b7b61545f7741db411d8b68cbaf3baef869dca653794dc897a1aa06889a98",
+    "actual_tk": {
+      "scale": 1,
+      "target_identity": {
+        "hwnd": 9503766,
+        "pid": 13968,
+        "tid": 5312,
+        "title": "zlato2re port viewer — rl_5 [NATIVE-SUPPORTED TERRAIN/OCCUPANCY MOVEMENT]"
+      },
+      "target_gated_win32_pointer_events": 21,
+      "input_gate_observations": 133,
+      "input_abort": null,
+      "screenshots": 28,
+      "movement_ticks": 73,
+      "root_destroyed": true,
+      "clean_quit": false,
+      "callback_errors": [],
+      "cleanup_errors": null,
+      "foreground_after_cleanup": "Orca"
+    },
+    "branch_a_saved_boundary": {
+      "sha256": "1246d187852e314363d06235b0ec7475613590bb79c054e97b9595bd8742a82d",
+      "party_members": [],
+      "policy_code": 0,
+      "policy_flag": 1,
+      "session_overrides": {
+        "L23_zevfira_povtor": 4.0
+      },
+      "world_position": [
+        691,
+        623
+      ],
+      "cell": [
+        57,
+        69
+      ],
+      "camera": [
+        176,
+        309
+      ]
+    },
+    "absent_party_reunion": {
+      "marker_source": "evidence/product-iteration-807.json#existing_native_capture.observations.entity_id_2",
+      "page_source": "CSCRIPT_CALCULATED",
+      "page_keys": [
+        15090,
+        15088
+      ],
+      "party_before": [],
+      "party_after": [
+        "L2_1.P143_Zemfira"
+      ],
+      "companion_count": 1,
+      "policy_code_before_after": 0,
+      "policy_flag_before_after": 1,
+      "page_closed": true,
+      "selection_unchanged": true,
+      "slot_bytes_unchanged": true
+    },
+    "route_failure": {
+      "assertion": "branch B did not reopen the source-backed fresh initial page",
+      "returned_second_page_keys": "UNKNOWN_NOT_RECORDED",
+      "returned_second_page_source": "UNKNOWN_NOT_RECORDED",
+      "claim_limit": "Do not claim attempt14 directly observed the second page as [15090,15088]. The analogous retained terminal route reopens [15090,15088] and documents 15088 as visible-but-unoffered; this invalidates the current expected-route assertion but does not establish a product defect or a universal impossibility."
+    },
+    "attempt14_group_coverage": {
+      "group1": "Setup/slot selection only; no new cycle acceptance claim.",
+      "group2": "Partial; A and authored reunion observed, B order/Save not reached.",
+      "group3": "Not reached.",
+      "groups4_5": "Not reached in attempt14."
+    },
+    "prior_review_support": {
+      "review": "reviews/review-RE-C092-r1.md",
+      "supported_original_groups": [
+        1,
+        4,
+        5
+      ],
+      "partially_supported_original_groups": [
+        2,
+        3
+      ],
+      "cycle_acceptance_met": false
+    },
+    "native_scope": "Calculated PORT_ONLY only; no GoldenLand/DXWnd launch, native input, native memory write, or parity claim.",
+    "product_changed": false,
+    "evidence_file": "evidence/product-iteration-1416.json"
   }
 }
