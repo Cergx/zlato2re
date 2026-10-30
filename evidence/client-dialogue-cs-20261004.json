@@ -28803,5 +28803,38 @@
       "cycle_closed": false,
       "project_complete": false
     }
+  },
+  "PRODUCT_ITERATION_1429_C095_R4_LIVE_OBJECTS": {
+    "iteration": 1429,
+    "cycle": "RE-C095 r4/G2",
+    "outcome": "completed; actual Tk route at both fitted scales; unreviewed (r4 review by1431)",
+    "product_record": "evidence/product-iteration-1429.json",
+    "harness": "runs/iteration1429-c095-r4-live-objects/acceptance.py",
+    "harness_sha256": "0a49edbb08de671fc4e3d6fbe8ce4ebe4f5bb288fae255690082bf096c20b8d9",
+    "base_acceptance": "runs/iteration1427-c095-r3-baseline/acceptance.py",
+    "base_acceptance_sha256": "1fa58c6beed94eee16764a49fa4ade089befac7e4c1070d96a8bcaa5f939ea68",
+    "scale1_acceptance": "runs/iteration1429-c095-r4-live-objects/attempt1/viewer-scale1/acceptance.json",
+    "scale1_sha256": "41a8ad4163665ffd305f6030061575a9f608000c327aff0a8b3a86cfd86b6563",
+    "scale2_acceptance": "runs/iteration1429-c095-r4-live-objects/attempt1/viewer-scale2/acceptance.json",
+    "scale2_sha256": "edac3a29c9335931bf8ebaa064613472da368eb0cd3ad4aa6d5f13a86a64982f",
+    "consumer_result": {
+      "live_object_identity": "live ids differ from retired ids at both scales; live settled/closed",
+      "publication_contrast": "fresh_to_saved_contrast true; Load code1/flag1 after Restart unknown",
+      "checkpoint_slot": 1,
+      "clean_quit": true
+    },
+    "scale_counters": {
+      "gate_observations_per_scale": 142,
+      "input_records_per_scale": 34,
+      "input_joins_per_scale": 13,
+      "screenshots_per_scale": 38,
+      "live_readouts_per_scale": 16
+    },
+    "scope": "Calculated PORT_ONLY only; no native AI/follow/combat/movement, save/world parity, or native party-HUD parity.",
+    "review_assessment": {
+      "status": "pending",
+      "cycle_closed": false,
+      "project_complete": false
+    }
   }
 }
