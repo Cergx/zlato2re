@@ -19,8 +19,14 @@
     "product_source_changed": false,
     "tests_changed": false,
     "docs_changed": true,
-    "executed_scales": [1, 2],
-    "planned_scales": [1, 2],
+    "executed_scales": [
+      1,
+      2
+    ],
+    "planned_scales": [
+      1,
+      2
+    ],
     "retained_harnesses": [
       "runs/iteration1418-c092-original-b-load/build_harness_attempt19.py",
       "runs/iteration1418-c092-original-b-load/viewer_verify_attempt19.py",
@@ -60,7 +66,10 @@
     "routes": {
       "viewer-scale1": {
         "scale": 1,
-        "actual_display_size": [1024, 768],
+        "actual_display_size": [
+          1024,
+          768
+        ],
         "manifest": "runs/iteration1418-c092-original-b-load/attempt19/viewer-scale1/manifest.json",
         "manifest_sha256": "9269a085d9e9aa69ef9ccc60a9efedd08b321d23b6d1b0d9b03f85fe0dcd3e00",
         "target_identity": {
@@ -104,7 +113,10 @@
       },
       "viewer-scale2": {
         "scale": 2,
-        "actual_display_size": [512, 384],
+        "actual_display_size": [
+          512,
+          384
+        ],
         "manifest": "runs/iteration1418-c092-original-b-load/attempt19/viewer-scale2/manifest.json",
         "manifest_sha256": "58986b2bb13d92008b024ab004ec81c62defdedc6f18f1d5b65830ba6e1955ba",
         "target_identity": {
@@ -184,19 +196,20 @@
     "attempt_acceptance_sha256": "77441abb457d470632b03bcb128f0075efe22afc602f63aca14763afb5bae05b",
     "iteration_report": "runs/iteration1418-c092-original-b-load/iteration-report.md"
   },
-  "next": "Attempt19 PASS addresses the r4 missing original-B Load, distinct retry identity and pre-Restart hash-bound comparison at both scales. Request a fresh verified re-strategist @slow review as an achieved outcome; until its executable decision, keep RE-C092 open and cycle acceptance unconfirmed. Preserve starts1415–1418 and Iteration1411 accounting; review due by1420. No reporter/reset absent a verified cycle close. Calculated PORT_ONLY only; G5/G6 and the whole project remain open.",
+  "next": "Fresh verified re-strategist @slow review is pending for the achieved r4 outcome; await its executable decision. Preserve starts1415–1418 and Iteration1411 accounting; review due by1420. Keep RE-C092 open and cycle acceptance unadjudicated until verified. No reporter/reset absent a verified cycle close. Calculated PORT_ONLY only; G5/G6 and the whole project remain open.",
   "review_assessment": {
-    "status": "required_not_yet_requested",
+    "status": "pending",
     "early_review_trigger": "attempt19 returned PASS with the complete r4 ordinary Tk route at both fitted scales",
-    "decision": "awaiting_verified_re_strategist",
+    "decision": "pending",
     "acceptance_met": false,
     "cycle_remains_open": true,
-    "request_reason": "The r4 attempt produced an achieved two-scale consumer outcome; a fresh verified review must determine whether all five original C092 groups are now accepted.",
+    "request_reason": "Achieved r4 outcome: Iteration1418 attempt19 passed actual Tk at both fitted scales. After reunion/walk, ordinary Load hash-joined immutable original B before writer fault; the retry used a separate version identity, and final A/B comparison was bound to actual consumed hashes before Restart/Loads. Review all five original groups; preserve starts1415–1418 and Iteration1411; keep cycle acceptance unadjudicated. Review baseline1417; due by1420.",
     "prior_review_path": "reviews/review-RE-C092-r3.md",
     "prior_review_receipt": "reviews/transitions/RE-C092-r3-to-r4.json",
     "prior_review_bridge_agent_id": "20261029T232753Z-c5064e4c",
     "review_baseline": 1417,
-    "review_by_iteration": 1420
+    "review_by_iteration": 1420,
+    "request_registered_in_workflow_status": true
   },
   "review_boundary": {
     "cycle": "RE-C092",
@@ -210,7 +223,7 @@
     "remaining_in_cycle": 6,
     "next_iteration_after_review_gate": 1419,
     "mandatory_review_by_iteration": 1420,
-    "review_requested_early": false
+    "review_requested_early": true
   },
   "retained_attempt_history": {
     "attempts_1_through_15": "Retained unchanged across earlier iterations and reviews; attempt13's historical PASS remains superseded for full-cycle acceptance by the r1 review.",

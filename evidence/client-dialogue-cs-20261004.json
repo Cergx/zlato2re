@@ -28207,7 +28207,7 @@
   "RL5_TWO_SLOT_CHECKPOINTS_C092_ITERATION1418": {
     "iteration": 1418,
     "cycle": "RE-C092 r4/G5",
-    "status": "attempt_pass_review_required",
+    "status": "attempt_pass_review_pending",
     "attempt_status": "PASS",
     "cycle_acceptance_met": false,
     "early_review_trigger": "attempt19 returned PASS with the complete r4 ordinary Tk route at both fitted scales",
@@ -28336,7 +28336,7 @@
       "authoritative_inputs_unchanged": true
     },
     "product_evidence": "evidence/product-iteration-1418.json",
-    "product_evidence_sha256": "0eb9a4cbe5e44c63958ca359e99499827090293751768ff8cb30c50e68621bd6",
+    "product_evidence_sha256": "2965c60d1b4f2040f1fd0f2f4f947fc923d6ad2a316fc8808928122535a1bc10",
     "original_group_coverage": {
       "group1": "Attempt19 recorded the configured/default slot1 and guarded slot2 semantics, visible selection/refusal boundaries, and clean Quit at both fitted scales; reviewer disposition is pending.",
       "group2": "Attempt19 saved code1/no-flag one-member B before A removal, then after absent-party reunion and settled walking ordinarily Load/hash-joined immutable original B before writer fault. Retry has a separate version identity; its raw hash equals original B at each scale, and live state remains code1/no-flag with the one-member roster.",
@@ -28345,17 +28345,18 @@
       "group5": "Actual ordinary Tk acceptance ran at both fitted scales with target-gated pointer input, full-root screenshots, hash-bound original/retry identities and same-window Loads, and clean visible Quit/root/mainloop teardown. This is calculated PORT_ONLY evidence, not native save/world parity; reviewer disposition is pending."
     },
     "review_assessment": {
-      "status": "required_not_yet_requested",
+      "status": "pending",
       "early_review_trigger": "attempt19 returned PASS with the complete r4 ordinary Tk route at both fitted scales",
-      "decision": "awaiting_verified_re_strategist",
+      "decision": "pending",
       "acceptance_met": false,
       "cycle_remains_open": true,
-      "request_reason": "The r4 attempt produced an achieved two-scale consumer outcome; a fresh verified review must determine whether all five original C092 groups are now accepted.",
+      "request_reason": "Achieved r4 outcome: Iteration1418 attempt19 passed actual Tk at both fitted scales. After reunion/walk, ordinary Load hash-joined immutable original B before writer fault; the retry used a separate version identity, and final A/B comparison was bound to actual consumed hashes before Restart/Loads. Review all five original groups; preserve starts1415–1418 and Iteration1411; keep cycle acceptance unadjudicated. Review baseline1417; due by1420.",
       "prior_review_path": "reviews/review-RE-C092-r3.md",
       "prior_review_receipt": "reviews/transitions/RE-C092-r3-to-r4.json",
       "prior_review_bridge_agent_id": "20261029T232753Z-c5064e4c",
       "review_baseline": 1417,
-      "review_by_iteration": 1420
+      "review_by_iteration": 1420,
+      "request_registered_in_workflow_status": true
     },
     "review_boundary": {
       "cycle": "RE-C092",
@@ -28369,7 +28370,7 @@
       "remaining_in_cycle": 6,
       "next_iteration_after_review_gate": 1419,
       "mandatory_review_by_iteration": 1420,
-      "review_requested_early": false
+      "review_requested_early": true
     },
     "retained_attempt_history": {
       "attempts_1_through_15": "Retained unchanged across earlier iterations and reviews; attempt13's historical PASS remains superseded for full-cycle acceptance by the r1 review.",
@@ -28379,6 +28380,6 @@
       "attempt19": "Both scales returned PASS with ordinary Load of immutable original B after reunion/walk and before writer fault; retry kept a separate version identity, final comparisons were bound to consumed hashes before Restart, then both branches and corrupt-Load recovery were joined. New verified review remains required before cycle acceptance."
     },
     "scope": "Calculated PORT_ONLY only; no native game/DXWnd, native input/memory write or parity claim.",
-    "next": "Attempt19 PASS addresses the r4 missing original-B Load, distinct retry identity and pre-Restart hash-bound comparison at both scales. Request a fresh verified re-strategist @slow review as an achieved outcome; until its executable decision, keep RE-C092 open and cycle acceptance unconfirmed. Preserve starts1415–1418 and Iteration1411 accounting; review due by1420. No reporter/reset absent a verified cycle close. Calculated PORT_ONLY only; G5/G6 and the whole project remain open."
+    "next": "Fresh verified re-strategist @slow review is pending for the achieved r4 outcome; await its executable decision. Preserve starts1415–1418 and Iteration1411 accounting; review due by1420. Keep RE-C092 open and cycle acceptance unadjudicated until verified. No reporter/reset absent a verified cycle close. Calculated PORT_ONLY only; G5/G6 and the whole project remain open."
   }
 }
