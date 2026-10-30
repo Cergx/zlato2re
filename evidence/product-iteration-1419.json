@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "iteration": 1419,
+  "cycle_id": "RE-C093",
+  "cycle_revision": 1,
+  "global_milestone": "G5",
+  "substantive_start_counted": true,
+  "iteration_started_utc": "2026-10-30T00:50:23.450032+00:00",
+  "iteration_scope": {
+    "method": "Add explicit read-only Refresh for both calculated RL_5 checkpoint slots, then verify the ordinary Tk viewer at both fitted scales with independent raw-file joins and post-Load continuation.",
+    "user_authorized_tk_foreground_and_input": true,
+    "authorization_scope_note": "The user authorized temporary foregrounding and test clicks/keys only in verified Tk test-viewer windows, said Orca alone is not user activity, and instructed not to repeat the same foreground-block confirmation. Input was gated to the exact viewer HWND/PID/TID/title at each scale; no target change or user intervention was observed.",
+    "actual_tk_win32_pointer_input": true,
+    "input_gate": "Attempt7 recorded exact viewer identity and gated Win32 input: scale1 HWND6096484/PID18852/TID16360, scale2 HWND7800754/PID18852/TID16360, same RL_5 viewer title; input_abort null at both scales.",
+    "calculated_port_only_state_transitions": true,
+    "native_game_or_dxwnd_launched": false,
+    "native_game_input": false,
+    "native_memory_write": false,
+    "product_source_changed": false,
+    "tests_changed": false,
+    "docs_changed": true,
+    "executed_scales": [
+      {
+        "scale": 1,
+        "fitted_display_size": [1024, 768],
+        "target_identity": {
+          "hwnd": 6096484,
+          "pid": 18852,
+          "tid": 16360,
+          "title": "zlato2re port viewer — rl_5 [NATIVE-SUPPORTED TERRAIN/OCCUPANCY MOVEMENT]"
+        },
+        "input_events": 214,
+        "input_gate_observations": 789,
+        "screenshots": 68,
+        "full_widget_visibility_checks": 18,
+        "all_rows_fully_visible": true
+      },
+      {
+        "scale": 2,
+        "fitted_display_size": [512, 384],
+        "target_identity": {
+          "hwnd": 7800754,
+          "pid": 18852,
+          "tid": 16360,
+          "title": "zlato2re port viewer — rl_5 [NATIVE-SUPPORTED TERRAIN/OCCUPANCY MOVEMENT]"
+        },
+        "input_events": 43,
+        "input_gate_observations": 276,
+        "screenshots": 68,
+        "full_widget_visibility_checks": 18,
+        "all_rows_fully_visible": true
+      }
+    ],
+    "retained_harnesses": [
+      "runs/iteration1419-c093-saved-preview/viewer_verify_attempt6.py",
+      "runs/iteration1419-c093-saved-preview/build_harness_attempt7.py",
+      "runs/iteration1419-c093-saved-preview/viewer_verify_attempt7.py"
+    ],
+    "base_harness": "runs/iteration1418-c092-original-b-load/viewer_verify_attempt19.py"
+  },
+  "outcome": "completed",
+  "acceptance": {
+    "status": "consumer_pass_pending_strategist_review",
+    "consumer_acceptance_met": true,
+    "reviewer_disposition": "pending",
+    "final_attempt": 7,
+    "attempt_status": "PASS",
+    "attempt_acceptance": "runs/iteration1419-c093-saved-preview/attempt7/acceptance.json",
+    "attempt_acceptance_sha256": "d348edc50c6c11655819b6067e7f879b3c3e5a86065bd7862a8e058fbe330e4e",
+    "command": "python -B runs/iteration1419-c093-saved-preview/viewer_verify_attempt7.py",
+    "harness_sha256": "309074d8da880644ddc47c404199d103fb093ee459f59ae70fc52cde8bc61a44",
+    "builder_sha256": "5bc1a21a8babbfa3e927b05ef4f8479aa9c32df36601e04c4215596c59762160",
+    "base_harness_sha256": "17eaefe45afe20b5d23d37b8d7633b76645faa3562d47f9fd2bce9be282fa4ab",
+    "scope": "PORT_ONLY strict saved-file inspection; no native save/load parity",
+    "branch_contract": {
+      "explicit_refresh_reads_both_existing_slots_independently": true,
+      "strict_reader_and_current_resource_identity_used": true,
+      "two_distinct_saved_documents_hash_joined_to_displayed_fields": true,
+      "full_row_widget_bounds_visible_at_both_scales": true,
+      "initial_uninspected_rows_are_honest": true,
+      "live_progress_without_save_preserved_saved_file_summaries": true,
+      "absent_and_corrupt_slot1_cleared_stale_summary_while_slot2_remained_readable": true,
+      "exact_same_path_byte_restoration_and_same_refresh_recovered_both_rows": true,
+      "active_wrong_scene_and_dead_root_refusals_preserved_session_render_selection_and_files": true,
+      "ordinary_load_reread_current_bytes_not_cached_preview": true,
+      "post_load_settled_walking_and_calculated_dialogue_completed": true,
+      "full_c092_writer_restart_and_corrupt_load_matrix_repeated": false
+    },
+    "routes": {
+      "viewer-scale1": {
+        "scale": 1,
+        "actual_display_size": [1024, 768],
+        "manifest": "runs/iteration1419-c093-saved-preview/attempt7/viewer-scale1/manifest.json",
+        "manifest_sha256": "b75cce8fbc053c765e15133c85171f2e4d1008308481fb8a07ffb3e471a779a1",
+        "target_identity": {
+          "hwnd": 6096484,
+          "pid": 18852,
+          "tid": 16360,
+          "title": "zlato2re port viewer — rl_5 [NATIVE-SUPPORTED TERRAIN/OCCUPANCY MOVEMENT]"
+        },
+        "target_gated_input_events": 214,
+        "input_gate_observations": 789,
+        "input_abort": null,
+        "errors": [],
+        "callback_errors": [],
+        "screenshots": 68,
+        "full_widget_visibility_checks": 18,
+        "all_rows_fully_visible": true,
+        "clean_quit": true,
+        "root_destroyed": true,
+        "mainloop_returned": true,
+        "source_inputs_unchanged": true,
+        "archive_inputs_unchanged": true,
+        "authoritative_inputs_unchanged": true,
+        "slot_sha256": {
+          "1": "87d33c8b24cc7804fe826a0141aff48e51e399d90cc0709251aee07af8ddb8d5",
+          "2": "a62a3af3df8ef7a5568f4601cad447fe6d2addad797bc9ee2ebe52ed94f46ce1"
+        },
+        "saved_summaries": {
+          "slot1": {
+            "cell": [73, 87],
+            "camera": [176, 342],
+            "companions": [],
+            "zemfira_order_code": 0,
+            "zemfira_flag": 1,
+            "dialogue_overrides": {"L23_zevfira_povtor": 4.0}
+          },
+          "slot2": {
+            "cell": [73, 84],
+            "camera": [176, 342],
+            "companions": ["L2_1.P143_Zemfira"],
+            "zemfira_order_code": 1,
+            "zemfira_flag": null,
+            "dialogue_overrides": {}
+          }
+        },
+        "postload_continuation": {
+          "loaded_branch": "branch-b-slot2-original",
+          "loaded_sha256": "a62a3af3df8ef7a5568f4601cad447fe6d2addad797bc9ee2ebe52ed94f46ce1",
+          "settled_cell": [73, 87],
+          "camera_after_walk": [176, 342],
+          "dialogue_source": "CSCRIPT_CALCULATED",
+          "dialogue_keys": [886, 892, 6645, 4391],
+          "dialogue_closed": true,
+          "selection_unchanged": true,
+          "files_unchanged": true
+        }
+      },
+      "viewer-scale2": {
+        "scale": 2,
+        "actual_display_size": [512, 384],
+        "manifest": "runs/iteration1419-c093-saved-preview/attempt7/viewer-scale2/manifest.json",
+        "manifest_sha256": "3fd5e2d94d3eb85d4f2a7100c63a340f5430daa1b974a9d5dd08973c9159ffe0",
+        "target_identity": {
+          "hwnd": 7800754,
+          "pid": 18852,
+          "tid": 16360,
+          "title": "zlato2re port viewer — rl_5 [NATIVE-SUPPORTED TERRAIN/OCCUPANCY MOVEMENT]"
+        },
+        "target_gated_input_events": 43,
+        "input_gate_observations": 276,
+        "input_abort": null,
+        "errors": [],
+        "callback_errors": [],
+        "screenshots": 68,
+        "full_widget_visibility_checks": 18,
+        "all_rows_fully_visible": true,
+        "clean_quit": true,
+        "root_destroyed": true,
+        "mainloop_returned": true,
+        "source_inputs_unchanged": true,
+        "archive_inputs_unchanged": true,
+        "authoritative_inputs_unchanged": true,
+        "slot_sha256": {
+          "1": "87d33c8b24cc7804fe826a0141aff48e51e399d90cc0709251aee07af8ddb8d5",
+          "2": "a62a3af3df8ef7a5568f4601cad447fe6d2addad797bc9ee2ebe52ed94f46ce1"
+        },
+        "saved_summaries": {
+          "slot1": {
+            "cell": [73, 87],
+            "camera": [176, 342],
+            "companions": [],
+            "zemfira_order_code": 0,
+            "zemfira_flag": 1,
+            "dialogue_overrides": {"L23_zevfira_povtor": 4.0}
+          },
+          "slot2": {
+            "cell": [73, 84],
+            "camera": [176, 342],
+            "companions": ["L2_1.P143_Zemfira"],
+            "zemfira_order_code": 1,
+            "zemfira_flag": null,
+            "dialogue_overrides": {}
+          }
+        },
+        "postload_continuation": {
+          "loaded_branch": "branch-b-slot2-original",
+          "loaded_sha256": "a62a3af3df8ef7a5568f4601cad447fe6d2addad797bc9ee2ebe52ed94f46ce1",
+          "settled_cell": [73, 87],
+          "camera_after_walk": [176, 342],
+          "dialogue_source": "CSCRIPT_CALCULATED",
+          "dialogue_keys": [886, 892, 6645, 4391],
+          "dialogue_closed": true,
+          "selection_unchanged": true,
+          "files_unchanged": true
+        }
+      }
+    }
+  },
+  "verification": {
+    "actual_consumer_smoke": "Attempt7 executed the actual ordinary Tk viewer at fitted1024×768 and512×384. Both manifests contain18 whole-widget/viewport visibility checks with fully_visible true; screenshots show both summary rows fully readable.",
+    "harness_execution": "The generated viewer_verify_attempt7.py executed successfully and produced status PASS in attempt7/acceptance.json; builder, harness and acceptance hashes are recorded.",
+    "focused_tests": "python -B tests/test_rl5_checkpoint.py: 19 tests OK.",
+    "full_suite": "python -B tests/run_all.py: 658 tests OK.",
+    "visual_evidence": [
+      "runs/iteration1419-c093-saved-preview/attempt7/viewer-scale1/screenshots/refresh-both-branches-before-reunion-slot2-visible.png",
+      "runs/iteration1419-c093-saved-preview/attempt7/viewer-scale2/screenshots/refresh-both-branches-before-reunion-slot2-visible.png",
+      "runs/iteration1419-c093-saved-preview/attempt7/viewer-scale1/screenshots/load-slot1-after-preview-file-change-joined.png",
+      "runs/iteration1419-c093-saved-preview/attempt7/viewer-scale2/screenshots/load-slot1-after-preview-file-change-joined.png",
+      "runs/iteration1419-c093-saved-preview/attempt7/viewer-scale1/screenshots/visible-quit-before-root-destroy.png",
+      "runs/iteration1419-c093-saved-preview/attempt7/viewer-scale2/screenshots/visible-quit-before-root-destroy.png"
+    ],
+    "wall_time_seconds": 56.89,
+    "native_game_or_dxwnd": "Not launched; calculated PORT_ONLY only, no native game input/memory write or parity claim."
+  },
+  "product_evidence": {
+    "ledger_key": "RL5_SAVED_CONTENT_PREVIEW_C093_ITERATION1419",
+    "attempt_acceptance": "runs/iteration1419-c093-saved-preview/attempt7/acceptance.json",
+    "attempt_acceptance_sha256": "d348edc50c6c11655819b6067e7f879b3c3e5a86065bd7862a8e058fbe330e4e",
+    "iteration_report": "runs/iteration1419-c093-saved-preview/iteration-report.md"
+  },
+  "next": "C093 consumer acceptance passed; request the early achieved-outcome @slow review before any further RE start. No cycle closure, transition, or reporter result exists yet. Preserve Iteration1411 and all prior accounting; G5/G6 and the whole project remain incomplete. Calculated PORT_ONLY only.",
+  "review_assessment": {
+    "status": "pending",
+    "decision": null,
+    "acceptance_met": null,
+    "cycle_remains_open": true,
+    "cycle_closed": false,
+    "project_complete": false
+  },
+  "iteration_report": "runs/iteration1419-c093-saved-preview/iteration-report.md",
+  "state_integrity": {
+    "recorded_at_iteration": 1419,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "lessons_added_or_removed": 0
+  },
+  "retained_attempt_history": {
+    "attempts1_through4": "Harness and route misses; attempt4 rejected an out-of-bounds point before input probe, no product defect established.",
+    "attempt5": "Completed route but aggregate observer searched the wrong event bucket for post-Load dialogue; attempt6 corrected the observer gate.",
+    "attempt6": "PASS at both scales; center-only visibility predicate did not prove full summary-row visibility.",
+    "attempt7": "PASS at both scales after adding whole-widget/viewport visibility assertions; all18 checks per scale passed, and the final visible screenshots show complete rows."
+  },
+  "status": "completed"
+}

@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C093",
+  "final_revision": 1,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "outcome": "All five original C093 saved-content inspection groups met in actual ordinary Tk attempt7 at both fitted scales: independent strict-reader summaries joined to distinct saved raw files, whole-row visibility, saved/live separation, absent/corrupt exact-path same-Refresh recovery, active-mover/wrong-scene/dead-root refusal, current-byte ordinary Load and settled walking/calculated dialogue. Calculated PORT_ONLY only.",
+  "baseline_iteration": 1418,
+  "review_baseline": 1418,
+  "review_budget": 3,
+  "interval_counts": [
+    1
+  ],
+  "final_interval_iterations": [
+    1419
+  ],
+  "final_interval_consumed": 1,
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "unused_cycle_starts": 9,
+  "iteration_range": [
+    1419,
+    1419
+  ],
+  "iterations": [
+    1419
+  ],
+  "completed_iteration_ids": [
+    1419
+  ],
+  "partial_iteration_ids": [],
+  "unfinished_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1419,
+      "iteration_id": "Iteration1419",
+      "cycle_id": "RE-C093",
+      "started_utc": "2026-10-30T00:50:23.450032+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1419,
+      "iteration_id": "Iteration1419",
+      "cycle_id": "RE-C093",
+      "outcome": "completed",
+      "body_sha256": "a83e8a21bd67d6115f875f54db99093263b3fe09b45f3828140ea039f6d34874"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C093/task-plan-r1.md",
+      "sha256": "6e0eb4f0d38cb89524edc9d4b72801dbbb455940f1ad03e60ec7ca2af87ea105"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C093/iteration-reports.md",
+      "sha256": "9ca13ef23a5e8b5ccce450ef1a48061e6d5c7a8ec1330c248494f811079ac230"
+    }
+  ],
+  "review_path": "reviews/review-RE-C093-r1.md",
+  "snapshot_reconciliation": "Verbatim final plan and reports preamble say zero starts/planned. Actual canonical markers record one completed start1419. Attempt6 PASS had center-only visibility; final attempt7 corrects evidence without erasing attempt history or adding starts. Iteration1411 and prior verdicts/history remain untouched.",
+  "qualification": "Calculated CAPTURED/ADMITTED/PORT_ONLY. Active-mover/wrong-scene/dead-root are callback-only probes, not delivered input; no separate active-dialogue Refresh runtime arm claimed. Quit is Button.invoke(), not Win32 input. Finite file/module pins are not exhaustive or native parity.",
+  "optimization": "UNMEASURED;56.89s has no matched baseline.",
+  "successor_cycle": "RE-C094",
+  "successor_type": "Guarded numbered keyboard choices for calculated RL_5 dialogue",
+  "successor_is_distinct": "Deliver existing top-row1/2 choice contract into the ordinary RL_5 generated-page consumer. Not saved-preview recertification, native RL_5 key parity, C059 acceptance reopening or parked gameplay-source research."
+}

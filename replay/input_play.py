@@ -3083,6 +3083,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if checkpoint_slot2_button is not None:
                 checkpoint_slot2_button.configure(
                     state=('normal' if load_enabled else 'disabled'))
+            if checkpoint_preview_button is not None:
+                checkpoint_preview_button.configure(
+                    state=('normal' if load_enabled else 'disabled'),
+                    text=('Refresh saved previews'
+                          if load_enabled else
+                          'Refresh waits for a settled synchronized RL_5 session'))
             if (checkpoint_destination_label is not None
                     and rl5_checkpoint_slot_paths is not None):
                 slot1_display = os.path.relpath(
@@ -3249,6 +3255,83 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                           'changed only the Save/Load destination; it did '
                           'not load, write, or reset the session.' % slot))
             refresh_checkpoint_button()
+
+    def refresh_rl5_checkpoint_summaries():
+        if not root_alive():
+            return
+        if (rl5_checkpoint_slot_paths is None
+                or not rl5_checkpoint_load_ready()):
+            reason = (
+                'no active calculated RL_5 session'
+                if rl5_checkpoint_slot_paths is None else
+                'the RL_5 session is not at a settled synchronized closed boundary')
+            for slot, summary_label in checkpoint_summary_labels.items():
+                summary_label.configure(
+                    text='Slot %d: Not refreshed; %s.' % (slot, reason))
+            if checkpoint_status_label is not None:
+                checkpoint_status_label.configure(
+                    text='Refresh refused: %s. Saved files and the live session '
+                         'are unchanged.' % reason)
+            return
+
+        for slot, summary_label in checkpoint_summary_labels.items():
+            summary_label.configure(
+                text='Slot %d (PORT_ONLY): reading saved content...' % slot)
+        try:
+            resource_blobs = _rl5_current_resource_blobs(
+                native_snapshot_id, (levels_pak, scripts_pak, sdb_pak))
+        except Exception as error:
+            reason = str(error)
+            for slot, summary_label in checkpoint_summary_labels.items():
+                summary_label.configure(
+                    text=('Slot %d (PORT_ONLY saved content): unavailable; '
+                          'current resources could not be validated: %s'
+                          % (slot, reason)))
+            if checkpoint_status_label is not None:
+                checkpoint_status_label.configure(
+                    text='Refresh unavailable: current RL_5 resources could '
+                         'not be validated: %s' % reason)
+            return
+
+        from rl5_checkpoint import Rl5SessionCheckpoint, load_checkpoint
+        resource_provider = lambda: resource_blobs
+        for slot in (1, 2):
+            summary_label = checkpoint_summary_labels.get(slot)
+            if summary_label is None:
+                continue
+            slot_path = rl5_checkpoint_slot_paths.get(slot)
+            if slot_path is None:
+                summary_label.configure(
+                    text=('Slot %d (PORT_ONLY saved content): unavailable; '
+                          'no project-local destination is configured.' % slot))
+                continue
+            try:
+                checkpoint = load_checkpoint(
+                    _project_output_dir(slot_path), resource_provider)
+                if not isinstance(checkpoint, Rl5SessionCheckpoint):
+                    raise ValueError(
+                        'strict reader returned an unsupported RL_5 checkpoint')
+                summary = _rl5_checkpoint_saved_summary(checkpoint)
+            except FileNotFoundError:
+                text = ('Slot %d (PORT_ONLY saved content): absent at Refresh; '
+                        'no file was created.' % slot)
+            except OSError as error:
+                text = ('Slot %d (PORT_ONLY saved content): unavailable at '
+                        'Refresh; file read failed: %s' % (slot, error))
+            except Exception as error:
+                text = ('Slot %d (PORT_ONLY saved content): refused at Refresh '
+                        'by strict reader: %s' % (slot, error))
+            else:
+                text = (
+                    'Slot %d (PORT_ONLY saved file; not live state or a Load '
+                    'eligibility guarantee): %s' % (slot, summary))
+            summary_label.configure(text=text)
+        if checkpoint_status_label is not None:
+            checkpoint_status_label.configure(
+                text='Refreshed both saved RL_5 slot summaries (PORT_ONLY). '
+                     'Refresh does not select, load, save, restart, or change '
+                     'the live session; Load always rereads and validates the '
+                     'current file bytes.')
 
     def save_rl5_checkpoint():
         if not rl5_checkpoint_ready():
@@ -4489,6 +4572,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     checkpoint_slot1_button = None
     checkpoint_slot2_button = None
     checkpoint_destination_label = None
+    checkpoint_preview_button = None
+    checkpoint_summary_labels = {}
     checkpoint_status_label = None
     calculated_clock_status_label = None
     calculated_clock_toggle_button = None
@@ -4602,6 +4687,29 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             command=lambda: select_rl5_checkpoint_slot(2), state='disabled')
         checkpoint_slot2_button.pack(side='left')
         checkpoint_selector_frame.pack(fill='x')
+        checkpoint_preview_button = tkinter.Button(
+            checkpoint_selector_frame, text='Refresh saved previews',
+            command=refresh_rl5_checkpoint_summaries, state='disabled')
+        checkpoint_preview_button.pack(side='left')
+        checkpoint_preview_frame = tkinter.LabelFrame(
+            details_parent, text='RL_5 saved-content previews (PORT_ONLY)')
+        tkinter.Label(
+            checkpoint_preview_frame,
+            text=('Last explicit Refresh only; these rows describe saved files, '
+                  'not live state or guaranteed Load eligibility. Load always '
+                  'rereads and validates current bytes.'),
+            anchor='w', justify='left',
+            wraplength=max(260, frame_width)).pack(fill='x')
+        for preview_slot in (1, 2):
+            summary_label = tkinter.Label(
+                checkpoint_preview_frame,
+                text=('Slot %d: Not inspected. Use Refresh saved previews.'
+                      % preview_slot),
+                anchor='w', justify='left',
+                wraplength=max(260, frame_width))
+            summary_label.pack(fill='x')
+            checkpoint_summary_labels[preview_slot] = summary_label
+        checkpoint_preview_frame.pack(fill='x')
         checkpoint_button = tkinter.Button(
             primary_action_buttons if movement is not None else details_parent,
             text='Save calculated RL_5 checkpoint (PORT_ONLY)',
@@ -4996,6 +5104,26 @@ def _rl5_current_resource_blobs(native_snapshot_id, loaded_paks):
             raise ValueError(
                 'loaded %s differs from the current configured resource' % name)
     return resource_blobs
+
+
+def _rl5_checkpoint_saved_summary(checkpoint):
+    """Format only the source-backed saved fields shown by the RL_5 preview."""
+    from dialogue_entry import ZEMFIRA_PERSON_ID
+
+    companion_text = ', '.join(checkpoint.party_members) or 'none'
+    order_code = checkpoint.policies.get(ZEMFIRA_PERSON_ID)
+    order_flag = checkpoint.policy_flags.get(ZEMFIRA_PERSON_ID)
+    overrides = ', '.join(
+        '%s=%r' % (name, value)
+        for name, value in sorted(checkpoint.session_overrides.items()))
+    return (
+        'cell=%s; camera=%s; companions=%s; %s order-code=%s; flag=%s; '
+        'dialogue overrides=%s'
+        % (checkpoint.cell, checkpoint.camera, companion_text,
+           ZEMFIRA_PERSON_ID,
+           'absent' if order_code is None else str(order_code),
+           'absent' if order_flag is None else str(order_flag),
+           overrides or 'none'))
 
 
 def _rl5_fresh_restart_candidate(

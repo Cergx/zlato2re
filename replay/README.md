@@ -210,6 +210,18 @@ the input bytes. Successful loads continue through ordinary movement and
 current-camera rendering; Load replaces only the PORT_ONLY session fields
 represented by the checkpoint schema.
 
+Use the visible **Refresh saved previews** action to inspect both project-local
+slots at a settled, synchronized, closed-dialogue RL_5 boundary. Each row starts
+as **Not inspected** and is populated only by an explicit Refresh through the
+strict checkpoint reader and current packaged-resource identities. The
+PORT_ONLY summaries show saved cell/camera, admitted companions, Zemfira's
+stored order code/flag and dialogue overrides; they are not live state or a
+guarantee that a later Load can prepare the saved position. Absence is shown
+without creating a file; unreadable or rejected bytes replace that slot's old
+summary while the other slot is read independently. Refresh does not select,
+load, save, restart, or change the live session. Load always rereads and
+validates current bytes, even if a slot changed after its preview.
+
 The CLI options below save slot 1 and resume an explicitly named checkpoint in
 a fresh process. `--resume-checkpoint` neither selects that path in the viewer
 nor writes it:
@@ -230,6 +242,7 @@ This is calculated PORT_ONLY session continuity, not a native `.sav`, native
 world restore, or evidence of native dialogue/AI behavior. It does not preserve
 unmodeled owner, item, quest, diary or RNG state.
 Iteration1417 attempt18 returned harness PASS at fitted1024×768 and512×384, but verified r3 review found original code1/no-flag slot2 B was overwritten before any ordinary Load; groups2/5 remained partial and the final comparison was stale. Iteration1418 attempt19 addresses that r4 gap: after absent-party A reunion/walk, ordinary Load/hash-joined original B before the writer fault, then retained the same-raw-hash retry under a separate version identity and bound final comparisons to consumed hashes before Restart/Loads. Attempt19 returned PASS at both scales (47 target-gated actions,305 gate observations and69 screenshots each; clean visible Quit/root/mainloop teardown). Verified r4 review accepted all five original C092 groups and closed the cycle COMPLETED (`reviews/review-RE-C092-r4.md`; verified bridge `20261030T002434Z-9ba8f2cd`). This accepts calculated two-slot RL_5 branching only, not native slots/save/world/input parity; see `evidence/product-iteration-1418.json`, `runs/iteration1418-c092-original-b-load/attempt19/acceptance.json` and both scale manifests.
+Iteration1419 C093 attempt6 returned harness PASS, but its center-only row check left complete row visibility unproved. Attempt7 added whole-widget/viewport bounds assertions; all 18 checks per scale passed, and the screenshots show both summaries fully readable. The actual ordinary viewer returned PASS at fitted1024×768 and512×384. Both distinct saved documents were hash-joined to their displayed cell/camera/party/order/flag/overrides; Refresh preserved live state/render/selection/files, absent/corrupt slot1 cleared stale text while slot2 stayed readable, and exact same-path restoration recovered both rows. Load reread changed current bytes, then settled walking and calculated dialogue completed. Scale1/2 recorded214/43 target-gated inputs,789/276 gate observations and68 screenshots each; input abort was null, no errors occurred, and both visible Quit paths destroyed the root and returned the mainloop. Focused RL_5 checkpoint tests:19 OK; full suite:658 OK. Calculated PORT_ONLY only; no native parity. Evidence: `evidence/product-iteration-1419.json`, `runs/iteration1419-c093-saved-preview/attempt7/acceptance.json`, both manifests and full-row screenshots.
 
 ### Restarting the calculated RL_5 scenario (PORT_ONLY)
 
