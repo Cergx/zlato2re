@@ -181,3 +181,60 @@ restored; same ordinary `restart` retries successfully). Floor 31→32.
 Calculated PORT_ONLY only; no native parity. G2/G5/G6/project incomplete.
 Review by1433 (mandatory checkpoint next); no cycle close/reset.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1433, "iteration_id": "Iteration1433", "cycle_id": "RE-C096", "started_utc": "2026-10-30T07:18:18.271104+00:00"} -->
+
+<!-- re-report {"iteration": 1433, "iteration_id": "Iteration1433", "cycle_id": "RE-C096", "outcome": "completed", "body_sha256": "29ea15c880797175e68b40cee988eb60cfaba8eb2b1f774f93ca91ef06ac0893"} -->
+# Iteration1433 — RE-C096 r2 staged connected acceptance (COMPLETED)
+
+Durable start `2026-10-30T07:18:18.271104+00:00`; cycle RE-C096 r2/G2/N3,
+baseline1430/review1432, review by1435. Foreground-free stdin/stdout
+consumer only; no Tk/audio/foreground, no native game/DXWnd.
+
+## Product repair (r1 review direction)
+
+- `replay/input_play.py`: factored `_rl5_fresh_restart_data` (resource/pak
+  checks, fresh movement, admitted fields, save agreement, validated initial
+  page; no presentation). `_rl5_fresh_restart_candidate` now calls it and
+  adds entity presentation; the viewer caller is byte-identical in behavior.
+- `replay/zemfira_terminal.py::_restart_session`: runs the whole fresh entry
+  on a private `copy.copy` scratch sibling through the same `_enter`
+  contract as startup; the live session moves only in a single non-fallible
+  transplant. No live mutation before success, no rollback block. Removed the
+  now-unused `_persons`/`_actor_binding` state (terminal never loads
+  `persons.pak`, so Load-only guarded sessions keep working).
+- `tests/test_zemfira_terminal.py`: edge test repointed to the data producer
+  (same module object the terminal calls); no new tests, no floor change.
+- `replay/README.md`: restart paragraph rewritten to the scratch/data-only
+  design and the staged acceptance facts.
+
+## Staged acceptance (`runs/iteration1433-c096-r2-staged/acceptance.py` PASS)
+
+One real child (PID 20876) driven interactively with prompt sync, zero
+unexpected refusals, exit 0, empty stderr:
+
+  inspect → order(3,1,1) → inspect → save → [1208B captured MID-ROUTE while
+  parked, sha d2b9928e3703] → inspect → restart → inspect → removal(2,1) →
+  walk 514 331 (settled [57,69]) → pan -20 0 → inspect → talk 618 502
+  (current marker; opened 15090 reunion) → dismiss → `restart extra`
+  refused, state preserved → restart → inspect → removal(2,1) → inspect →
+  load → inspect → quit
+
+- 8 inspections: startup unknown; ordered == saved (save mutates nothing);
+  both restarts match startup movement exactly incl driver clock 0;
+  walked record holds removal overrides + empty roster + cell [57,69] +
+  camera [156,294]; pre-Load removal branch differs from saved code-1 in
+  policy/roster/overrides (Load discriminates); loaded movement/policy/
+  roster/overrides equal saved.
+- Checkpoint byte-identical from the mid-route capture through quit.
+- Second child (PID 5740), absent path: dismiss → restart succeeds →
+  inspect → EOF clean, no file created.
+- Finite pins (product/observer/paks/name-capture) identical pre/post.
+- No Tk/audio/game markers in either stream (import-level: the terminal
+  refuses Tk at startup; no game process launched).
+
+## Scope
+
+Calculated PORT_ONLY only; no native parity. G2/G5/G6/project incomplete.
+Review by1435; no cycle close/reset.
+<!-- /re-report -->

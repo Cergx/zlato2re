@@ -2164,14 +2164,14 @@ class ZemfiraTerminalTests(unittest.TestCase):
             live_delivery = session.delivery
             live_presentation = session.presentation
 
-            real_candidate = input_play._rl5_fresh_restart_candidate
+            real_data = input_play._rl5_fresh_restart_data
             failure_calls = []
 
             def fail_once(*arguments, **keywords):
                 failure_calls.append((arguments, keywords))
                 raise OSError('test-only one-shot fresh restart failure')
 
-            input_play._rl5_fresh_restart_candidate = fail_once
+            input_play._rl5_fresh_restart_data = fail_once
             try:
                 self.assertFalse(session._restart_session('restart', output))
                 self.assertEqual(session.snapshot(), progressed)
@@ -2180,8 +2180,8 @@ class ZemfiraTerminalTests(unittest.TestCase):
                 self.assertIs(session.presentation, live_presentation)
                 self.assertFalse(os.path.exists(checkpoint_path))
             finally:
-                input_play._rl5_fresh_restart_candidate = real_candidate
-            self.assertIs(input_play._rl5_fresh_restart_candidate, real_candidate)
+                input_play._rl5_fresh_restart_data = real_data
+            self.assertIs(input_play._rl5_fresh_restart_data, real_data)
             self.assertEqual(len(failure_calls), 1)
             self.assertIn('Restart refused: fresh session not prepared',
                           output.getvalue())

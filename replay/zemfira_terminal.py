@@ -99,8 +99,6 @@ class ZemfiraTerminalSession:
         self.levels = Pak(os.path.join(data, 'levels.pak'))
         self.scripts = Pak(os.path.join(data, 'scripts.pak'))
         self.sdb = Pak(os.path.join(data, 'sdb.pak'))
-        self._persons = None
-        self._actor_binding = None
         binding = authored_dialogue(self.levels, self.scripts)
         if (binding.get('person_id') != ZEMFIRA_PERSON_ID
                 or binding.get('appearance_resource') != ZEMFIRA_RESOURCE
@@ -344,71 +342,52 @@ class ZemfiraTerminalSession:
                   file=stream)
             return False
         try:
-            if self._persons is None or self._actor_binding is None:
-                from entity_presentation import CONTROLLED_ACTOR_BINDING
-                self._persons = Pak(os.path.join(pak_data_dir(), 'persons.pak'))
-                self._actor_binding = CONTROLLED_ACTOR_BINDING
-            candidate = input_play._rl5_fresh_restart_candidate(
+            data = input_play._rl5_fresh_restart_data(
                 'rl_5', self.movement.native_snapshot_id,
-                (self.levels, self.scripts, self.sdb), self._persons,
-                self._actor_binding, self.movement)
+                (self.levels, self.scripts, self.sdb), self.movement)
         except (OSError, ValueError, KeyError) as error:
             detail = ('restart state changed unexpectedly' if self.snapshot() != before
                       else 'state unchanged')
             print('Restart refused: fresh session not prepared (%s); %s.'
                   % (error, detail), file=stream)
             return False
-        # Publish onto private candidates only: fresh movement/dialogue
-        # lifecycle first, then the admitted initial entry page through the
-        # same validated entry contract as startup. The live session moves
-        # only after every source/format/effect/delivery check succeeds.
-        fresh_movement = candidate['movement']
-        fresh_presentation = candidate['dialogue_presentation']
-        fresh_fields = candidate['session_fields']
-        stashed_movement = self.movement
-        stashed_fields = self._effect_candidate()
-        stashed_rows = self.save_rows
-        stashed_delivery = self.delivery
-        stashed_presentation = self.presentation
-        stashed_page = self.page
-        stashed_offered = self.offered_keys
-        stashed_entry_count = self.entry_count
-        stashed_resumed = self.resumed
-        stashed_reentry = self._reentry_kind
-        stashed_resume = self._resume_boundary
-        stashed_now_ms = self._movement_now_ms
+        # RE-C096 r2: run the whole fresh entry on a private scratch sibling
+        # through the same `_enter` contract as startup; the live session is
+        # untouched until the complete fresh page/lifecycle is ready, then a
+        # single non-fallible transplant publishes it. No rollback needed.
+        scratch = copy.copy(self)
+        scratch.movement = data['movement']
+        scratch.delivery = DialogueDelivery(0, False)
+        scratch.presentation = data['dialogue_presentation']
+        scratch.page = None
+        scratch.offered_keys = ()
+        scratch.entry_count = 0
+        scratch.resumed = False
+        scratch._reentry_kind = None
+        scratch._resume_boundary = False
+        scratch._movement_now_ms = 0
+        scratch.save_rows = None
+        scratch._commit_effect_candidate(dict(data['session_fields']))
         try:
-            self.movement = fresh_movement
-            self.delivery = DialogueDelivery(0, False)
-            self.presentation = fresh_presentation
-            self.page = None
-            self.offered_keys = ()
-            self.entry_count = 0
-            self.resumed = False
-            self._reentry_kind = None
-            self._resume_boundary = False
-            self._movement_now_ms = 0
-            self.save_rows = None
-            self._commit_effect_candidate(dict(fresh_fields))
-            self._enter(initial=True, stream=None)
+            scratch._enter(initial=True, stream=None)
         except (OSError, ValueError, KeyError) as error:
-            self.movement = stashed_movement
-            self._commit_effect_candidate(stashed_fields)
-            self.save_rows = stashed_rows
-            self.delivery = stashed_delivery
-            self.presentation = stashed_presentation
-            self.page = stashed_page
-            self.offered_keys = stashed_offered
-            self.entry_count = stashed_entry_count
-            self.resumed = stashed_resumed
-            self._reentry_kind = stashed_reentry
-            self._resume_boundary = stashed_resume
-            self._movement_now_ms = stashed_now_ms
             detail = ('restart state changed unexpectedly' if self.snapshot() != before
                       else 'state unchanged')
             print('Restart refused: fresh initial page not published (%s); %s.'
                   % (error, detail), file=stream)
             return False
+        self.movement = scratch.movement
+        self._commit_effect_candidate(scratch._effect_candidate())
+        self.save_rows = scratch.save_rows
+        self.delivery = scratch.delivery
+        self.presentation = scratch.presentation
+        self.page = scratch.page
+        self.offered_keys = scratch.offered_keys
+        self.entry_count = scratch.entry_count
+        self.resumed = False
+        self._reentry_kind = scratch._reentry_kind
+        self._resume_boundary = scratch._resume_boundary
+        self._movement_now_ms = 0
         print('Restarted the configured calculated RL_5 session '
               '(PORT_ONLY; not a native New Game).', file=stream)
         self._print_page(stream)

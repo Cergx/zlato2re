@@ -5225,10 +5225,16 @@ def _rl5_checkpoint_saved_summary(checkpoint):
            overrides or 'none'))
 
 
-def _rl5_fresh_restart_candidate(
-        scene_name, native_snapshot_id, loaded_paks, persons_pak,
-        binding, current_movement):
-    """Prepare configured RL_5 startup state without reading a checkpoint."""
+def _rl5_fresh_restart_data(scene_name, native_snapshot_id, loaded_paks,
+                            current_movement):
+    """Prepare configured RL_5 startup data without presentation or checkpoint.
+
+    RE-C096 r2. The data-only half of fresh restart: resource/pak checks,
+    fresh movement, admitted session fields, configured-save agreement and
+    the validated initial source page. No person art, entity presentation,
+    GUI or Tk is required; the foreground-free terminal consumes this
+    directly instead of the viewer entity pipeline.
+    """
     import os
     from dialogue_entry import (
         ZEMFIRA_PARTY_FLAG, _save_rows_from_bytes,
@@ -5276,17 +5282,31 @@ def _rl5_fresh_restart_candidate(
     if (initial_page.get('source') != 'CSCRIPT_CALCULATED'
             or not initial_page.get('keys')):
         raise ValueError('configured RL_5 initial dialogue is unsupported')
-    entity_presentation = _prepare_rl5_entity_presentation(
-        binding, persons_pak, loaded_paks[1], fresh_movement)
     return {
         'movement': fresh_movement,
-        'entity_presentation': entity_presentation,
         'dialogue_presentation': DialoguePresentation(None),
         'session_fields': session_fields,
+        'initial_page': initial_page,
+        'save_rows': save_rows,
+    }
+
+
+def _rl5_fresh_restart_candidate(
+        scene_name, native_snapshot_id, loaded_paks, persons_pak,
+        binding, current_movement):
+    """Prepare configured RL_5 startup state without reading a checkpoint."""
+    data = _rl5_fresh_restart_data(
+        scene_name, native_snapshot_id, loaded_paks, current_movement)
+    entity_presentation = _prepare_rl5_entity_presentation(
+        binding, persons_pak, loaded_paks[1], data['movement'])
+    return {
+        'movement': data['movement'],
+        'entity_presentation': entity_presentation,
+        'dialogue_presentation': data['dialogue_presentation'],
+        'session_fields': data['session_fields'],
     }
 
 def _rl5_checkpoint_candidate(path, native_snapshot_id, loaded_paks):
-    """Prepare one complete, source-current RL_5 candidate without publishing it."""
     from dialogue_entry import (
         ZEMFIRA_LEVEL, ZEMFIRA_PARTY_FLAG, ZEMFIRA_PERSON_ID,
         _save_rows_from_bytes, zemfira_entry_state, zemfira_target_marker)
