@@ -1,0 +1,46 @@
+{
+ "acceptance": {
+  "baseline_sha256": "d2b9928e3703",
+  "boundary_count": 30,
+  "checks": [
+   "absent_eof_clean_no_save",
+   "continued_play_and_closed_refusal",
+   "crosswalk_recomputed_joined",
+   "eval_call_arguments_captured",
+   "exit_clean_checkpoint_stable",
+   "fault_bracket_snapshot_and_is",
+   "fault_fired_exactly_once",
+   "fault_refusal_preserves_record_and_bytes",
+   "finite_pins_stable_post",
+   "load_edge_snapshot_joins_save",
+   "per_boundary_bytes_from_baseline",
+   "post_reunion_save_refused_state_kept",
+   "preimport_observation_clean",
+   "resume_driver_fields_clean",
+   "retry_publishes_same_session",
+   "reunion_named_order_retained",
+   "same_row_retry_applies_after_fault",
+   "stdin_transcript_exact"
+  ],
+  "child_exit": 0,
+  "child_pid": 14072,
+  "companion_exit": 0,
+  "companion_pid": 18392,
+  "configured_save": "runs/port-checkpoints/zemfira-rl5-v1.json pinned pre/post, untouched by run-local route",
+  "eval_reunion_calls": 2,
+  "outcome": "PASS",
+  "producer_finding": "post-reunion state (povtor=10.0) is outside the Save close boundaries (authored_return/party_repeat); ordinary Save refuses with state+bytes preserved; Load of the supported pre-reunion save restores order/flag/roster/overrides/spatial exactly in the same child",
+  "resume_trajectory": "resume_boundary False pre-Load, True on Load edge through next entry, consumed after; resumed True from Load on; entry_count reset 0 at Load, monotonic per segment"
+ },
+ "cycle": "RE-C098",
+ "group": 2,
+ "iteration": 1450,
+ "kind": "r1-roundtrip-save-load",
+ "recorded_utc": "2026-10-30T11:20:00+00:00",
+ "route": "order->save#1->re-entry/removal/walk/pan/stale-refusal/current-talk->15088 fault/refusal->same-row retry 0x3AF0->post-reunion Save refused (state kept)->Load save#1 (strict join)->walk/pan/talk/dismiss/closed-refusal->quit + absent-EOF; ONE ordinary wrapper child + pins incl configured save",
+ "state_integrity": {
+  "recorded_at_iteration": 1450,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
