@@ -64,3 +64,81 @@ Iteration1420 completed against RE-C094 r1/G2. Extended the shared current-page 
 <!-- re-report {"iteration": 1421, "iteration_id": "Iteration1421", "cycle_id": "RE-C094", "outcome": "completed", "body_sha256": "1123b75061a8b35abc4ddcce30f21f7e291aa8eb7accba98c7e7e95817ee9b03"} -->
 Iteration1421 completed RE-C094 r2/G2; durable start `2026-10-30T03:44:12.480955+00:00`. Attempt1 reached the code0/code1 route but the observer raised after a Tk dismissal destroyed the inspected button; this harness-only failure is retained. Corrected attempt2 passed in the ordinary Tk viewer at fitted 1024×768 and 512×384 (harness SHA256 `43e4bdc3fe0356149a4df6b24386c8250ebf02377a08a9bdbeb894d15edfbea7`). Pointer-selected reply4391 opened generated orders `[4394,4443,4462,4502]`; actual Win32 top-row2 selected 4462/code0 and, after legitimate re-entry, top-row1 selected 4443/code1. Stored-member readback distinguished `CMD_ALLY_DO_NOT_FIGHT`/`NO_POLICY`/flag1 from `CMD_ALLY_ALL_TARGET`/`POLICY_SET`/flag1. Current acknowledgement568 was selected; the held-key repeat was a direct handler probe, while physical release/repress selected the current row. Refusals, keyboard-edge disconnection/restoration, pointer control, settled walk/re-entry, slot/checkpoint/source/config/input pins and clean visible Quit passed at both scales (108 gate observations, 13 input joins, 24 screenshots each). Evidence: both `attempt2/viewer-scale*/acceptance.json`; README updated. Calculated PORT_ONLY only; no native game/DXWnd or memory write. Successful route elapsed 19.28s; aggregate usage unavailable.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1422, "iteration_id": "Iteration1422", "cycle_id": "RE-C094", "started_utc": "2026-10-30T04:38:34.174904+00:00"} -->
+
+<!-- re-report {"iteration": 1422, "iteration_id": "Iteration1422", "cycle_id": "RE-C094", "outcome": "completed", "body_sha256": "5e59e934b13e13d761ec79f88bd17401cf44a40ab53e8a342436b351781c2ff8"} -->
+# Iteration1422 — RE-C094 r3 secondary-focus direct probe (COMPLETED)
+
+Durable start `2026-10-30T04:38:34.174904+00:00`; cycle RE-C094 r3/G2/N3,
+review baseline1421, review due by1424. One meaningful milestone: the original
+group3 secondary-focused refusal, in one connected ordinary-viewer route per
+scale, with groups1/2/4/5 preserved from reviewed r2 attempt2.
+
+## What ran
+
+- Retained base: `runs/iteration1421-c094-policy-route/acceptance2.py`
+  (SHA256 `43e4bdc3fe0356149a4df6b24386c8250ebf02377a08a9bdbeb894d15edfbea7`).
+- Generated harness: `runs/iteration1422-c094-secondary-focus/acceptance3.py`
+  (SHA256 `fc32cc607c3ded31feda6200e5b1810789a2ac634d41c161b5cff5481aeda33b`).
+- Command: `python runs/iteration1422-c094-secondary-focus/acceptance3.py attempt1`.
+- Result: success at both fitted scales (1024x768 and 512x384); elapsed 19.47s.
+- Scale acceptances:
+  - scale1: `runs/iteration1422-c094-secondary-focus/attempt1/viewer-scale1/acceptance.json`
+    (SHA256 `50f854a7856f1b0948ea3e7f57607cac03548e56555e54e70d911fcfbf8b891d`).
+  - scale2: `runs/iteration1422-c094-secondary-focus/attempt1/viewer-scale2/acceptance.json`
+    (SHA256 `2d56330dc8a4946eb24f6c0b761cb3dfecc153c3ac5d80015bdbf5d7230df86f`).
+
+## Group3: secondary-focused refusal (direct handler probe, not Win32 delivery)
+
+With the owned BoilingBlood PORT_ONLY preview open, the harness focused its
+actual Close Button child and verified the focused widget's toplevel is the
+owned secondary Toplevel (same secondary HWND, distinct from the primary
+target HWND). It then called the CURRENT captured Key handler directly with
+keysym1/state0 on that actually focused secondary widget:
+
+- handler result `null` (focus-ineligible refusal, no fallthrough);
+- current dialogue page unchanged;
+- dialogue/non-clock mover fields unchanged;
+- dispatcher not called;
+- no held digit recorded or left behind.
+
+The artifact records this under `secondary_focus_direct_probe` with
+`kind: direct_handler_probe_not_win32` and an explicit delivery claim stating
+no Win32 SendInput was delivered to the preview HWND. No physical-repeat claim.
+
+After the probe, the connected route restored/closed the preview, restored
+primary noneditable focus, and release/repress of the same digit selected the
+CURRENT generated row; settled continuation, checkpoint/slot invariants and
+clean Quit completed in the same route.
+
+## Preserved groups
+
+- Groups1/2/4/5: preserved from reviewed r2 attempt2 within the same connected
+  route (pointer4391 opens generated orders; Win32 top-row2 selects4462/code0
+  and, after legitimate re-entry, top-row1 selects4443/code1; acknowledgement
+  568 selected/closed with named-member readbacks; dispatch-edge disconnect
+  with pointer positive control and exact restoration; settled walk/re-entry;
+  clean Quit).
+- Refusals intact at both scales: modified, editable, secondary-window-open,
+  wrong-scene, stale-pointer-callback-epoch, closed-context.
+- Policy branches `code0` and `code1` present at both scales.
+- Slot/checkpoint invariants: selected slot1 and both checkpoint absences
+  unchanged; source/config/consumed-input pins unchanged.
+- Each scale: 108 gate observations, 29 input records, 13 input joins,
+  24 full-root screenshots, no callback errors.
+
+## First attempt failure (harness-only, retained)
+
+The first generated probe expected the focus-ineligible secondary digit to
+take the held-repeat branch (`'break'` + held digit recorded). The actual
+product behavior is the focus-eligibility refusal: the handler returns `None`
+before the held set is touched. The builder was corrected to assert that
+shape; attempt1 then passed. No product-source change.
+
+## Scope
+
+Calculated PORT_ONLY only; no native key, actor, AI, wire, reply-effect, save
+parity, native game input, or memory write. Full C094 acceptance remains
+pending r3 review by1424; no cycle close, REPORTS reset or reporter.
+<!-- /re-report -->
