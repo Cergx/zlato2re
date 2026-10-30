@@ -5180,7 +5180,7 @@ def _live_companion_order_text(members, policies):
                      ', '.join(roster) or 'none'))
     if policies is None:
         order = ('stored order: unavailable (no live policy state); '
-                 'not code 0')
+                 'not code 0; flag=absent (not evaluated)')
     else:
         readback = policies.readback(ZEMFIRA_PERSON_ID)
         code = readback.get('policy_code')

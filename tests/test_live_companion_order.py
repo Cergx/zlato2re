@@ -31,6 +31,7 @@ class LiveCompanionOrderTests(unittest.TestCase):
         text = _live_companion_order_text((ZEMFIRA,), None)
         self.assertIn('unavailable (no live policy state)', text)
         self.assertIn('not code 0', text)
+        self.assertIn('flag=absent (not evaluated)', text)
 
     def test_code_zero_and_code_one_readouts(self):
         zero = _live_companion_order_text(

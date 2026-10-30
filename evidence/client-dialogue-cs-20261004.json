@@ -28696,5 +28696,38 @@
       "cycle_closed": false,
       "project_complete": false
     }
+  },
+  "PRODUCT_ITERATION_1425_C095_R2_COMPLETION": {
+    "iteration": 1425,
+    "cycle": "RE-C095 r2/G2",
+    "outcome": "completed; actual Tk route at both fitted scales; unreviewed (r2 review by1427)",
+    "product_record": "evidence/product-iteration-1425.json",
+    "harness": "runs/iteration1425-c095-r2-completion/acceptance.py",
+    "harness_sha256": "11257e04ff43534e9c5547dac742cf3403c5e5ad921f6b0cc446a3fa1a935072",
+    "base_acceptance": "runs/iteration1423-c095-live-readout/acceptance.py",
+    "base_acceptance_sha256": "afcda59b8350106e5df6d9a7fd6d0b09c324eb0b96c97614803b1f8d127655a5",
+    "scale1_acceptance": "runs/iteration1425-c095-r2-completion/attempt1/viewer-scale1/acceptance.json",
+    "scale1_sha256": "45610e5c68e53ba213f7e8d8699a4ec18224c08c0df17fdea8d18815bd5091d9",
+    "scale2_acceptance": "runs/iteration1425-c095-r2-completion/attempt1/viewer-scale2/acceptance.json",
+    "scale2_sha256": "541697cc9c50ca9147372661ad2522c49031284c9ef31f5ea93d80f41a05b93d",
+    "consumer_result": {
+      "startup_flag": "flag=absent (not evaluated) on actual widget",
+      "publication_contrast": "fresh_to_saved_contrast true; Load code1/flag1 after Restart unknown",
+      "checkpoint_slot": 1,
+      "clean_quit": true
+    },
+    "scale_counters": {
+      "gate_observations_per_scale": 142,
+      "input_records_per_scale": 34,
+      "input_joins_per_scale": 13,
+      "screenshots_per_scale": 38,
+      "live_readouts_per_scale": 16
+    },
+    "scope": "Calculated PORT_ONLY only; no native AI/follow/combat/movement, save/world parity, or native party-HUD parity.",
+    "review_assessment": {
+      "status": "pending",
+      "cycle_closed": false,
+      "project_complete": false
+    }
   }
 }
