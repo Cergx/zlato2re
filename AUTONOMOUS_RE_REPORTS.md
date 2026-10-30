@@ -238,3 +238,41 @@ unexpected refusals, exit 0, empty stderr:
 Calculated PORT_ONLY only; no native parity. G2/G5/G6/project incomplete.
 Review by1435; no cycle close/reset.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1434, "iteration_id": "Iteration1434", "cycle_id": "RE-C096", "started_utc": "2026-10-30T07:24:06.097339+00:00"} -->
+
+<!-- re-report {"iteration": 1434, "iteration_id": "Iteration1434", "cycle_id": "RE-C096", "outcome": "completed", "body_sha256": "729ae55fd5c905886d2c23e6eb2c9bb7f5271f34539314b323cd99f861e9b6d7"} -->
+# Iteration1434 — RE-C096 r2 full-join proof (COMPLETED)
+
+Durable start `2026-10-30T07:24:06.097339+00:00`; cycle RE-C096 r2/G2/N3,
+baseline1430/review1432, review by1435. Foreground-free stdin/stdout
+children only; no Tk/audio/foreground, no native game/DXWnd.
+
+## Method
+
+No product/test/STATE change: this start proves the Iteration1433 product
+with a stricter observer. Copied the staged harness to
+`runs/iteration1434-c096-r2-fulljoin/acceptance.py` and added:
+
+- Independent fresh child (third OS process): its FULL initial inspection
+  (page payload keys/offered, roster, overrides, policy, movement,
+  delivery) joined for equality against BOTH restart records.
+- Tkinter guard observed in a real child process: importing Tk then
+  constructing the session exits nonzero with the refusal naming the Tk
+  import (verified non-vacuous by direct reproduction).
+- Fresh stream retained (`fresh.stdout.txt`); gui-marker sweep covers it.
+
+## Result (PASS, pids 4816/13308/21468)
+
+All 10 checks true, incl `fresh_full_join_page_state_movement_delivery`
+and `tkinter_import_refused`. Mid-route baseline `d2b9928e3703` (1208B)
+stable; discriminating Load; absent-path EOF clean; pins stable pre/post.
+This closes the r1 review's remaining full-join gap (fresh-vs-retired
+mutable identities, page/offered payload) and the execution-assertion gap
+(real guard observation instead of marker absence).
+
+## Scope
+
+Calculated PORT_ONLY only; no native parity. G2/G5/G6/project incomplete.
+Review by1435; no cycle close/reset.
+<!-- /re-report -->
