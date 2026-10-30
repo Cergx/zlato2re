@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C095","revision":1,"status":"active","type":"Live admitted RL_5 companion and stored-order readout","global_milestone":"G2","baseline_iteration":1422,"review_baseline":1422,"N":3,"latest_review":"reviews/review-RE-C094-r3.md"} -->
+<!-- re-plan {"cycle_id":"RE-C095","revision":2,"status":"active","type":"Live admitted RL_5 companion and stored-order readout","global_milestone":"G2","baseline_iteration":1422,"review_baseline":1424,"N":3,"latest_review":"reviews/review-RE-C095-r1.md"} -->
 
 # RE-C095 — See the live companion roster and stored order
 
@@ -10,10 +10,12 @@ can see whether Zemfira is currently in the party and which supported order
 was actually stored, without saving a checkpoint or reading acceptance JSON.
 This is live read-only feedback, not another saved-preview or key acceptance.
 
-C095r1/G2/N3, baseline/review1422, zero starts/reports; first1423, mandatory
-review by1425, hard ceiling10 unique substantive starts. Group source/caller,
-supported implementation and actual intended-consumer proof into coherent
-milestones; N is not a quota or one iteration per display state.
+C095r2/G2/N3, original baseline1422, review baseline1424. Preserve both
+COMPLETED starts/reports1423–1424 (cycle2/10); no unfinished/failed/partial/
+interrupted/research-only IDs. New interval0/3, next1425, review by1427,
+eight ceiling starts remain. R1 used2/3: review was early achieved-outcome,
+not exhausted N3. Same outcome and ALL FIVE original groups remain unchanged.
+No cycle close, REPORTS reset or reporter. N is not a quota or per-arm budget.
 
 C094 CLOSED COMPLETED finalr3: three COMPLETED starts1420–1422, all FIVE
 original numbered-choice groups supported at BOTH fitted scales. Keep all
@@ -21,6 +23,34 @@ canonical bodies/starts and failed harness attempts. Direct secondary-focus
 and held-repeat probes are not secondary Win32/OS auto-repeat. Current harness
 63ad5c9b… differs from execution fc32cc60… only by one log-kind correction;
 review contains full hashes/reconciliation. G2/G5/G6/project incomplete.
+
+## R1 review and focused completion route
+
+R1 adds useful live order/membership feedback but full acceptance remains false.
+Group1 partial: actual startup policies=None text omits explicit flag absence/
+not-evaluated; the empty-policy helper test exercises a different branch.
+Group3 partial: immediate Save/Load uses identical live/saved code1/flag1 text,
+so stale pre-Load presentation passes. Removal/reunion and Restart contrast stand.
+Groups2/4/5 supported at recorded execution identity, with finite limits in review.
+Current input_play.py hash differs from execution pin; cause unresolved, do not
+claim current bytes ran. Keep old artifacts immutable and pin actual r2 execution.
+
+Complete these connected dependencies, not another subsystem:
+1. Make absent policy state explicitly convey missing/unknown/not-evaluated
+   stored flag as well as missing order, without initializing/evaluating anything.
+2. In the same ordinary route per scale, Save supported nondefault code1/flag1,
+   retain checkpoint bytes/slot baseline immediately AFTER intentional Save,
+   Restart to fresh unknown order/flag, THEN Load that SAME selected saved file.
+   Observe actual fresh→saved LIVE contrast and join raw consumed document/
+   current named-member state. Do not privately seed page/roster/policy.
+3. Preserve the post-Save byte baseline through Restart/Load and the existing
+   display-fault/exact-callable/same-refresh recovery. Local snapshots around
+   repeated refresh/edge should include selection and both files/absences;
+   do not overwrite a baseline AFTER the operations it purports to verify.
+4. Retain original authored code0→code1/568/removal/reunion/read-only/walk/dialogue/
+   visible Quit proof at BOTH fitted sizes. Reuse prior evidence where identities
+   support it; no expanded refusal/source/full-save matrix or checker floor.
+   Join visual observation with semantic oracles in the same milestone.
 
 ## Why selected; existing required-input producers
 
@@ -105,7 +135,7 @@ trade/door/travel/equipment/actor campaign. Reuse accepted functionality, not
 new subsystem prerequisites. This adds live player feedback, not simulated
 companion gameplay. Optimization UNMEASURED unless a matched comparison exists.
 
-Review at N3/by1425 or early only on achieved outcome, materially invalidated
+Review at N3/by1427 or early only on achieved outcome, materially invalidated
 route/scope, necessary protected-file change or repeated equivalent failures
 with no useful in-plan alternative. At10 starts close honestly/reselect.
 Default may repair local observer/route issues within scope without review.
@@ -117,12 +147,12 @@ clears STOP. C089 viewer clearance is not retroactive C095 consent. Future input
 uses live standing-authorization/common gates, no repeated foreground requests.
 If input is currently forbidden, do independent background-safe work.
 
-Latest review: `reviews/review-RE-C094-r3.md`.
-Final C094r3 plan/ALL reports/closure: `reviews/archive/RE-C094/`.
-Recovery: `reviews/transitions/RE-C094-to-RE-C095.pre-transition.json`.
-Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C094-to-RE-C095.json`.
-Required C094 reporter inputs: `reviews/archive/RE-C094/reporter-inputs.json`.
-Default verifies authentic strategist bridge and verify-transition, aligns
-sole STATE/NEXT at1422 preserving1411/history/lessons, activates C095, then ONE
-verified @task closed-C094 report with fresh parent-clock UTC/ack BEFORE1423.
-No reviewer activation/dispatch, new primary/driver or whole-project completion.
+Latest review: `reviews/review-RE-C095-r1.md`.
+Verbatim r1 plan/ALL pre-edit reports and cycle-open revision disposition:
+`reviews/archive/RE-C095/`. Every canonical start/report remains unchanged.
+Recovery: `reviews/transitions/RE-C095-r1-to-r2.pre-revision.json`.
+Ready REVISION receipt LAST: `reviews/transitions/RE-C095-r1-to-r2.json`.
+Default verifies authentic strategist bridge and verify-revision, aligns sole
+STATE/NEXT at1424 preserving1411/history/lessons and both COMPLETED reports,
+then revise. No closed-cycle activate/REPORTS reset/reporter. No reviewer
+activation/dispatch, new primary/driver, approval gate or project completion.

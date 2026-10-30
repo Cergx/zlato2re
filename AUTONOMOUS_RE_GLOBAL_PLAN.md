@@ -1222,7 +1222,7 @@ Default verifies authentic bridge,verify-transition,aligns sole STATE/NEXT at142
 preserving1411/history/lessons,activates,then ONE verified @task C094 result
 with fresh parent-clock UTC/ack BEFORE1423. No reviewer launch/input/dispatch.
 
-**Selected RE-C095 r1/G2/N3**,baseline/review1422,zero starts,next1423/by1425:
+**Historical selection RE-C095 r1/G2/N3**,baseline/review1422,zero starts,next1423/by1425:
 LIVE admitted RL_5 companion/order readout in the EXISTING ordinary Tk viewer.
 Reuse current hero_party_members,zemfira_policies and pure named-member readback;
 display membership and stored code/name/flag, missing distinct from explicit0,
@@ -1235,6 +1235,36 @@ refresh/one precise display-edge recovery/continued play and clean Quit required
 G2/G5/G6/project incomplete. No user-only blocker; UA-C023-ATTACH optional/dormant,
 UA-OMO-VERSION fulfilled; mode/STOP/roles/driver/single-primary/protected roots
 unchanged. Only operator clears STOP; exact gates are not retroactive consent.
+
+**Current RE-C095 r1 review → r2/G2/N3**,acceptance_met:false,cycle_closed:false.
+Preserve COMPLETED1423/1424 and ALL starts/reports:2/10,original baseline1422,
+new review1424,interval0/3,next1425/by1427,eight ceiling starts remain.
+R1 review requested early on achieved outcome at2/3,not an exhausted interval.
+ALL FIVE original live-readout groups unchanged; no close/reset/reporter.
+
+Useful live player feedback exists, not companion simulation. Groups2/4/5
+supported at recorded execution identity with finite checkpoint/pin limits.
+Group1 partial: actual startup policies=None omits explicit missing flag state.
+Group3 partial: immediate Save/Load compares identical code1/flag1, not a stale-
+publication-discriminating transition. Removal/reunion and Restart contrast stand.
+Complete missing-policy flag projection plus ordinary Save nondefault→Restart
+fresh→Load SAME file/current LIVE contrast. Retain post-Save byte/slot baseline
+through operations, not rebaseline after Load/Restart; local read-only/edge
+comparisons include files. No new subsystem/native producer/full restore matrix.
+Execution input_play.py99c52694… differs from current bbd01fba…; cause unresolved.
+No current-code acceptance claim; pin actual connected r2 consumer execution.
+
+Observed bottleneck is semantic observer completeness,not measured CPU/storage.
+Keep fixes/visual semantics/consumer verification together; no per-arm starts
+or new checker floor. Optimization UNMEASURED;27.91s lacks matched baseline.
+Review:reviews/review-RE-C095-r1.md; r1 archives/disposition:reviews/archive/RE-C095/.
+Recovery:reviews/transitions/RE-C095-r1-to-r2.pre-revision.json.
+Ready REVISION receipt LAST:reviews/transitions/RE-C095-r1-to-r2.json.
+Default verifies authentic bridge and verify-revision,aligns sole STATE/NEXT1424
+preserving1411/history/lessons,both COMPLETED bodies,then revise. No activate/
+reporter/reset. No user-only blocker; UA IDs and common mode/STOP/pause/owner/
+target/input/protected-root rules unchanged;only operator clears STOP.
+G2/G5/G6 and project incomplete. LOOP/roles/drivers remain unchanged.
 
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,

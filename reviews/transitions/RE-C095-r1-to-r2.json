@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C095-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C095",
+  "next_cycle": "RE-C095",
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "project_complete": false,
+  "superseded_revision": 1,
+  "next_revision": 2,
+  "review_budget": 3,
+  "review_baseline": 1424,
+  "baseline_iteration": 1422,
+  "preserved_iterations": [
+    1423,
+    1424
+  ],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_in_cycle": 8,
+  "next_iteration": 1425,
+  "review_by_iteration": 1427,
+  "review_path": "reviews/review-RE-C095-r1.md",
+  "review_sha256": "90dda0d78da55e1cfb6da3f0ba03261bff6bf41a8669cae049cb465494ddcd3f",
+  "disposition_path": "reviews/archive/RE-C095/revision1-closure.json",
+  "disposition_sha256": "099495f2b2ff453e7c4cff148d468dc6fbfddd44310c19578e566044145d5275",
+  "next_plan_sha256": "c885f878a6b72315973198ab4b1d49110975290970902af1ccbda3641e5a48f3",
+  "global_plan_sha256": "882539e80f8e1bae42f20029b37bca4009c8becf9b799967c9257e9c9eac428c",
+  "user_actions_sha256": "d22cb591629f5ee2721bf691a32d56871d7c465031b5fef21351842b2afc2f6f",
+  "reports_sha256": "2d361387ba3bedb6b92cab21cc807a8e3e4d90c760cac3635bba5782db840201",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C095/task-plan-r1.md",
+      "sha256": "b3a12f83f1139c0e1cf46b1d907a3f0613378abf9c201b4acd6422d07992a2e3"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C095/iteration-reports-before-r2.md",
+      "sha256": "929a5f48861931cc5b3da020437168643d33c79518a2febd765e49acecd826ba"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C095/revision1-closure.json",
+      "sha256": "099495f2b2ff453e7c4cff148d468dc6fbfddd44310c19578e566044145d5275"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C095-r1-to-r2.pre-revision.json",
+  "reporter_input_path": null,
+  "reporting_required": false,
+  "reports_reset": false,
+  "original_group_assessment": {
+    "1": "partial: readable live identity/membership/order; startup policies=None branch omits explicit flag absence/not-evaluated",
+    "2": "supported at execution identity: authored code0/code1/568 and retained flag1 joins",
+    "3": "partial: removal/reunion and Restart contrast supported; immediate Save/Load uses identical live/saved readout and cannot discriminate stale publication",
+    "4": "supported at execution identity: stable non-clock semantic refresh and precise projection fault/exact recovery; slot/checkpoint checks are not local to every edge",
+    "5": "supported at execution identity with qualifications: walk/dialogue, visible Button.invoke Quit, finite pre/post pins; current input_play.py hash differs and has no established reconciliation"
+  },
+  "verified_preservation": {
+    "archives_verbatim_before_edit": true,
+    "all_five_original_acceptance_text_unchanged": true,
+    "reports_nonmetadata_bytes_unchanged": true,
+    "all_starts_and_canonical_reports_unchanged": true,
+    "original_baseline_retained": 1422,
+    "completed_iterations": [
+      1423,
+      1424
+    ],
+    "unfinished_iterations": []
+  },
+  "reviewed_local_artifacts": {
+    "evidence/product-iteration-1423.json": "610f09af038704a02dab643ea8fc0f9b7a120f1a2dd2548fc1682cb9b1e1b85a",
+    "evidence/product-iteration-1424.json": "33ba72ac2597b907816a93153ad8326dea30f76f35f50fd2a6e6a2a2f97e06ac",
+    "runs/iteration1423-c095-live-readout/acceptance.py": "afcda59b8350106e5df6d9a7fd6d0b09c324eb0b96c97614803b1f8d127655a5",
+    "runs/iteration1423-c095-live-readout/attempt1/manifest.json": "4dad4ebcc88dc0b98e99a5f0aaaeeb6d95c19478ce73e3a3ec41f2050f02fd83",
+    "runs/iteration1423-c095-live-readout/attempt1/viewer-scale1/acceptance.json": "2eb9add68a137cbc599da1c676752cd8c8d11096d1563f6e76efa0722e3623c6",
+    "runs/iteration1423-c095-live-readout/attempt1/viewer-scale2/acceptance.json": "ebb6584d22553fdf343a6483c4395e8418b4bed0bfc69e4acd076fc12fb747f5"
+  },
+  "protected_owner_and_product_files_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "d16056e19d820fabcd459e3b23c427774c1bad5d4757304f30a49d0c2d997ce0",
+    "reviews/workflow-status.json": "5bb87f7fedd32acaad9e70f682a146652a19f552644f558536b6bbde8949f6fc",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "af732220acd5ef06190c881eb0b2b0311956ac2eba051d80fb8868436a1cd175",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "replay/input_play.py": "bbd01fbaa8afc62f44d8e2c9447fd2903bea8169c2a5247fa7f87951537b8513",
+    "tests/test_live_companion_order.py": "c37cce13c375d3e2f318c6435e4576363ee5df65429ca1ac6863c9608a1d8d4c"
+  },
+  "parent_actions": [
+    "Verify authentic bridge receipt and bind real agent_id",
+    "verify-revision --receipt reviews/transitions/RE-C095-r1-to-r2.json",
+    "Align sole STATE/NEXT at1424: C095r2/G2/N3,2/10,review1424,next1425/by1427; preserve both completed bodies,1411/history/lessons",
+    "revise --receipt reviews/transitions/RE-C095-r1-to-r2.json",
+    "Continue only existing authorized primary after common live gates; no activate/reset/closed-cycle reporter"
+  ],
+  "reviewer_did_not_activate_revise_dispatch_start_product_test_build_commit": true,
+  "user_only_blocker": null,
+  "qualification": "Full acceptance remains false: initial policies=None display lacks flag semantics; immediate Save/Load does not discriminate stale text; post-operation baseline cannot prove preceding checkpoint invariants; current product hash differs from recorded execution with no established reconciliation. Complete same outcome with existing producers and one connected actual-current both-scale route, no new matrix/subsystem."
+}

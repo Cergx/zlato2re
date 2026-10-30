@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "status": "recovery_inputs_verified",
+  "kind": "in_cycle_plan_revision_recovery",
+  "transition_id": "RE-C095-r1-to-r2",
+  "cycle_id": "RE-C095",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C095/task-plan-r1.md",
+      "sha256": "b3a12f83f1139c0e1cf46b1d907a3f0613378abf9c201b4acd6422d07992a2e3"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C095/iteration-reports-before-r2.md",
+      "sha256": "929a5f48861931cc5b3da020437168643d33c79518a2febd765e49acecd826ba"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C095/revision1-closure.json",
+      "sha256": "099495f2b2ff453e7c4cff148d468dc6fbfddd44310c19578e566044145d5275"
+    }
+  ],
+  "original_owner_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "b3a12f83f1139c0e1cf46b1d907a3f0613378abf9c201b4acd6422d07992a2e3",
+    "AUTONOMOUS_RE_REPORTS.md": "929a5f48861931cc5b3da020437168643d33c79518a2febd765e49acecd826ba",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "a5364feda168b154573a1dedb6aa71c8e2988b5f00aba0394a0571bcb892d623",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "752cc9802055f8ec23f831d643c58bf4426a9cef17b28e522ebf60dd6208efac",
+    "AUTONOMOUS_RE_STATE.md": "d16056e19d820fabcd459e3b23c427774c1bad5d4757304f30a49d0c2d997ce0",
+    "reviews/workflow-status.json": "5bb87f7fedd32acaad9e70f682a146652a19f552644f558536b6bbde8949f6fc",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "af732220acd5ef06190c881eb0b2b0311956ac2eba051d80fb8868436a1cd175",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "replay/input_play.py": "bbd01fbaa8afc62f44d8e2c9447fd2903bea8169c2a5247fa7f87951537b8513",
+    "tests/test_live_companion_order.py": "c37cce13c375d3e2f318c6435e4576363ee5df65429ca1ac6863c9608a1d8d4c"
+  },
+  "preserved_iterations": [
+    1423,
+    1424
+  ],
+  "review_baseline": 1424,
+  "review_budget": 3,
+  "reporting_required": false,
+  "reports_reset": false
+}

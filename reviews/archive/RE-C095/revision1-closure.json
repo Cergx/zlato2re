@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C095",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1422,
+  "prior_review_baseline": 1422,
+  "review_baseline": 1424,
+  "review_budget": 3,
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_in_cycle": 8,
+  "iteration_range": [
+    1423,
+    1424
+  ],
+  "iterations": [
+    1423,
+    1424
+  ],
+  "completed_iteration_ids": [
+    1423,
+    1424
+  ],
+  "partial_iteration_ids": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1423,
+      "iteration_id": "Iteration1423",
+      "cycle_id": "RE-C095",
+      "started_utc": "2026-10-30T05:02:25.995513+00:00"
+    },
+    {
+      "iteration": 1424,
+      "iteration_id": "Iteration1424",
+      "cycle_id": "RE-C095",
+      "started_utc": "2026-10-30T05:32:07.777342+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1423,
+      "iteration_id": "Iteration1423",
+      "cycle_id": "RE-C095",
+      "outcome": "completed",
+      "body_sha256": "5955ed4378c9f9d1ff2472677efe2c0571f99753dd3ec6515fea0b2648946198"
+    },
+    {
+      "iteration": 1424,
+      "iteration_id": "Iteration1424",
+      "cycle_id": "RE-C095",
+      "outcome": "completed",
+      "body_sha256": "d749060f89b2690d0b3ce0f7a4320356e6f2ae020f6c31b53097d7e21e3afa3f"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C095/task-plan-r1.md",
+      "sha256": "b3a12f83f1139c0e1cf46b1d907a3f0613378abf9c201b4acd6422d07992a2e3"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C095/iteration-reports-before-r2.md",
+      "sha256": "929a5f48861931cc5b3da020437168643d33c79518a2febd765e49acecd826ba"
+    }
+  ],
+  "preserve_all_original_acceptance_groups": true,
+  "original_group_assessment": {
+    "1": "partial: readable live identity/membership/order; startup policies=None branch omits explicit flag absence/not-evaluated",
+    "2": "supported at execution identity: authored code0/code1/568 and retained flag1 joins",
+    "3": "partial: removal/reunion and Restart contrast supported; immediate Save/Load uses identical live/saved readout and cannot discriminate stale publication",
+    "4": "supported at execution identity: stable non-clock semantic refresh and precise projection fault/exact recovery; slot/checkpoint checks are not local to every edge",
+    "5": "supported at execution identity with qualifications: walk/dialogue, visible Button.invoke Quit, finite pre/post pins; current input_play.py hash differs and has no established reconciliation"
+  },
+  "reporting_required": false,
+  "reports_reset": false,
+  "review_path": "reviews/review-RE-C095-r1.md",
+  "route_disposition": "Complete missing initial flag semantics and discriminating ordinary Load: save nondefault code1/flag1, Restart to fresh unknown, then Load same selected file to recover code1/flag1. Join current bytes and local checkpoint snapshots without resetting baselines after the operations they are meant to verify. Preserve all five groups and previous results. No new subsystem or expanded matrix.",
+  "optimization": "UNMEASURED;27.91s has no matched baseline."
+}
