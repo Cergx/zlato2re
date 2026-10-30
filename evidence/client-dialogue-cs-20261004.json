@@ -28634,5 +28634,46 @@
       "cycle_closed": false,
       "project_complete": false
     }
+  },
+  "PRODUCT_ITERATION_1423_C095_LIVE_READOUT": {
+    "iteration": 1423,
+    "cycle": "RE-C095 r1/G2",
+    "outcome": "completed; actual Tk route at both fitted scales; unreviewed (r1 review due by1425)",
+    "product_record": "evidence/product-iteration-1423.json",
+    "harness": "runs/iteration1423-c095-live-readout/acceptance.py",
+    "harness_sha256": "afcda59b8350106e5df6d9a7fd6d0b09c324eb0b96c97614803b1f8d127655a5",
+    "base_acceptance": "runs/iteration1422-c094-secondary-focus/acceptance3.py",
+    "base_acceptance_sha256": "63ad5c9b67f83d0ef4644ebf8edeab65c3820e741cf26c6e26e4ad8857126628",
+    "scale1_acceptance": "runs/iteration1423-c095-live-readout/attempt1/viewer-scale1/acceptance.json",
+    "scale1_sha256": "2eb9add68a137cbc599da1c676752cd8c8d11096d1563f6e76efa0722e3623c6",
+    "scale2_acceptance": "runs/iteration1423-c095-live-readout/attempt1/viewer-scale2/acceptance.json",
+    "scale2_sha256": "ebb6584d22553fdf343a6483c4395e8418b4bed0bfc69e4acd076fc12fb747f5",
+    "consumer_result": {
+      "live_label": "LIVE companion/order (PORT_ONLY)",
+      "initial": "present/unknown-order/not-code-0",
+      "code0": "CMD_ALLY_DO_NOT_FIGHT/flag1/stored-flee-branch",
+      "code1": "CMD_ALLY_ALL_TARGET/flag1/AI-unsupported",
+      "removal": "absent/retained-order-not-active",
+      "reunion": "present/1-companion/no-duplicate",
+      "load": "display-matches-consumed-saved-document",
+      "restart": "configured-fresh-session",
+      "display_edge": "failed-closed/exact-restore/same-refresh-recovery",
+      "read_only_refresh": true,
+      "checkpoint_slot": 1,
+      "clean_quit": true
+    },
+    "scale_counters": {
+      "gate_observations_per_scale": 142,
+      "input_records_per_scale": 34,
+      "input_joins_per_scale": 13,
+      "screenshots_per_scale": 38,
+      "live_readouts_per_scale": 16
+    },
+    "scope": "Calculated PORT_ONLY only; no native AI/follow/combat/movement, save/world parity, or native party-HUD parity.",
+    "review_assessment": {
+      "status": "pending",
+      "cycle_closed": false,
+      "project_complete": false
+    }
   }
 }

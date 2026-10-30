@@ -2434,7 +2434,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         holder['choice_wraplength'] = choice_width
         return True
 
-
     def refresh_zemfira_target():
         if movement is None:
             return
@@ -2445,6 +2444,33 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         state['zemfira_target'] = zemfira_target_marker(camera)
         state['zemfira_target_camera'] = camera
 
+    def refresh_live_companion_order():
+        """Publish the live admitted companion/order readout, read-only.
+
+        RE-C095. This reads the existing session roster and stored policy
+        state through the pure readback; it never evaluates a decision,
+        applies a command, admits a member or touches saves/checkpoints.
+        """
+        if live_companion_order_label is None or not root_alive():
+            return
+        if scene is None or scene.name.casefold() != 'rl_5':
+            live_companion_order_label.configure(
+                text=('LIVE companion/order (PORT_ONLY): unavailable; '
+                      'not an RL_5 session.'))
+            return
+        if state.get('scene_changed'):
+            live_companion_order_label.configure(
+                text=('LIVE companion/order (PORT_ONLY): unavailable; '
+                      'the scene changed.'))
+            return
+        try:
+            text = _live_companion_order_text(
+                state.get('hero_party_members'),
+                state.get('zemfira_policies'))
+        except Exception as exc:
+            text = ('LIVE companion/order (PORT_ONLY): unavailable; '
+                    'the live readout failed closed: %s' % exc)
+        live_companion_order_label.configure(text=text)
 
     def refresh(*, request_focus=True):
         if state['done']:
@@ -2454,6 +2480,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if not root_alive():
             return
         refresh_zemfira_target()
+        refresh_live_companion_order()
         # The checkpoint control follows the session's own state: it is
         # enabled exactly at a settled, dialogue-closed boundary.
         refresh_checkpoint_button()
@@ -4598,6 +4625,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     checkpoint_preview_button = None
     checkpoint_summary_labels = {}
     checkpoint_status_label = None
+    live_companion_order_label = None
     calculated_clock_status_label = None
     calculated_clock_toggle_button = None
     travel_notice_label = None
@@ -4694,6 +4722,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             checkpoint_status_label.pack(fill='x')
         else:
             checkpoint_status_label.pack()
+        live_companion_order_label = tkinter.Label(
+            primary_controls_frame if movement is not None else details_parent,
+            text='', anchor='w', justify='left',
+            wraplength=max(260, frame_width))
+        live_companion_order_label.pack(fill='x')
         checkpoint_parent = (primary_controls_frame if movement is not None
                              else details_parent)
         checkpoint_destination_label = tkinter.Label(
@@ -5127,6 +5160,49 @@ def _rl5_current_resource_blobs(native_snapshot_id, loaded_paks):
             raise ValueError(
                 'loaded %s differs from the current configured resource' % name)
     return resource_blobs
+
+def _live_companion_order_text(members, policies):
+    """Format the live admitted companion/order readout, read-only.
+
+    RE-C095. This reads only the existing session roster and stored policy
+    state: it never evaluates a decision, applies a command, admits a member
+    or touches saves/checkpoints. An absent stored order is UNKNOWN, never an
+    explicit code 0; a missing flag is not evaluated, never flag 0.
+    """
+    from dialogue_entry import ZEMFIRA_PERSON_ID
+    roster = tuple(members) if members is not None else ()
+    present = ZEMFIRA_PERSON_ID in roster
+    membership = ('companion %s: present (%d companion(s): %s)'
+                  % (ZEMFIRA_PERSON_ID, len(roster), ', '.join(roster))
+                  if present else
+                  'companion %s: absent (%d companion(s): %s)'
+                  % (ZEMFIRA_PERSON_ID, len(roster),
+                     ', '.join(roster) or 'none'))
+    if policies is None:
+        order = ('stored order: unavailable (no live policy state); '
+                 'not code 0')
+    else:
+        readback = policies.readback(ZEMFIRA_PERSON_ID)
+        code = readback.get('policy_code')
+        name = readback.get('policy_name')
+        flag = readback.get('state_flag')
+        if code is None:
+            order = ('stored order: unknown (no stored order for %s); '
+                     'not code 0; flag=%s (not evaluated)'
+                     % (ZEMFIRA_PERSON_ID,
+                        'absent' if flag is None else str(flag)))
+        else:
+            order = ('stored order: code %s (%s); flag=%s%s'
+                     % (code, name or 'unnamed',
+                        'absent' if flag is None else str(flag),
+                        '; AI consequence unsupported'
+                        if not readback.get('decision_supported') else
+                        '; stored flee branch (calculated)'))
+    presence = ('active member' if present else
+                'absent; retained stored order is not an active member')
+    return ('LIVE companion/order (PORT_ONLY; calculated session state, '
+            'not a saved preview or native party HUD): %s; %s; %s.'
+            % (membership, order, presence))
 
 
 def _rl5_checkpoint_saved_summary(checkpoint):

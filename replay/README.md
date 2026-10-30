@@ -109,8 +109,17 @@ checkpoint/pin invariants, and visible clean Quit passed.
 These are calculated PORT_ONLY results, not native key, actor, or reply-effect
 parity. Evidence: `runs/iteration1421-c094-policy-route/attempt2/`.
 
-
-
+**Live companion/order readout (PORT_ONLY, RE-C095).** The ordinary `rl_5`
+viewer shows a read-only `LIVE companion/order` label next to the checkpoint
+status: current admitted roster membership for `L2_1.P143_Zemfira`
+(present/absent with companion count) plus the stored order/flag from the
+pure `AllyPolicyState.readback` (unknown order is explicit unknown, never
+code 0; a missing flag is not evaluated, never flag 0; code1 AI consequence
+remains unsupported; an absent member never claims an active order). The
+label refreshes with the ordinary viewer refresh after authored effects,
+Load/Restart publication; it never evaluates a decision, applies a command,
+admits a member, or touches saves/checkpoints. Focused regression:
+`tests/test_live_companion_order.py` (6 tests).
 This is a Tk keysym mapping, not general physical-keyboard, scan-code or layout parity. Numpad keys, other scenes and native callback/wire semantics are unsupported. Iteration1246 directly observed native top-row `DIK_1`/`DIK_2` changing visible Kotar pages; Iteration1247 integrated the mapping in the PORT_ONLY fitted viewer. Iteration1248 exercised actual Win32 key1 at both scales; Iteration1249 observed Win32 key2 at scale1 but failed the visible Journal check before scale2. Iteration1250 completed the bounded real-Tk consumer route at scales1/2, including actual Win32 key2 on current row `0x31AD`, the existing pointer positive control, key-edge ablation/restoration/refusals, and the earned Journal opening/reopening. These calculated consumer results remain PORT_ONLY: no native callback/wire semantics, actor admission, general keyboard-layout parity or numpad mapping are established. Evidence: `evidence/product-iteration-1246.json`, `evidence/product-iteration-1247.json`, `evidence/product-iteration-1248.json`, `evidence/product-iteration-1249.json`, `evidence/product-iteration-1250.json`, and `runs/iteration1250-c059-joined-observer/attempt6/`.
 
 
