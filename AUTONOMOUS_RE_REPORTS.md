@@ -326,3 +326,32 @@ No product/test change in this start (observer + guarded-copy only).
 Calculated PORT_ONLY only; no native parity. G2/G5/G6/project incomplete.
 Review by1437; no cycle close/reset.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1436, "iteration_id": "Iteration1436", "cycle_id": "RE-C096", "started_utc": "2026-10-30T07:40:32.166972+00:00"} -->
+
+<!-- re-report {"iteration": 1436, "iteration_id": "Iteration1436", "cycle_id": "RE-C096", "outcome": "completed", "body_sha256": "949e82204edd0cd30d3e22220f77199e3fea67b36bb2086826e978be8d43e1d9"} -->
+# Iteration1436 — RE-C096 r3 full-suite regression (COMPLETED)
+
+Durable start `2026-10-30T07:40:32.166972+00:00`; cycle RE-C096 r3/G2/N3,
+baseline1430/review1434, review by1437. No game/DXWnd launch.
+
+## Findings
+
+- Restored the `if __name__ == '__main__': unittest.main()` tail of
+  `tests/test_zemfira_terminal.py` (lost in a 1431 boundary repair; direct
+  `python tests/test_zemfira_terminal.py` ran 0 tests with exit 0 while
+  `python -B -m unittest` still collected 32). Direct execution now runs
+  32 tests OK. This was a genuine product-adjacent defect in my own
+  milestone scope, fixed in the same milestone.
+- Full `python -B tests/run_all.py`: 668 tests; every file OK except the
+  pre-existing `test_kotar_reply_focus_preflight.py` pin failure on
+  `automation/lifecycle.py` (worktree/HEAD hash `dbf4180b...` vs pinned
+  `80e762b4...`). That file is untouched by this cycle (user-tree change
+  from commit `8bcc2b66`-era work); out of RE-C096 scope, pin left intact,
+  no weakening. Terminal file: 32/32 OK (floor met).
+
+## Scope
+
+One-line test-runner restoration; no behavior change. Calculated PORT_ONLY
+only; no native parity. G2/G5/G6/project incomplete. Review by1437.
+<!-- /re-report -->

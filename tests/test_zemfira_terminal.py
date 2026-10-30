@@ -2192,3 +2192,6 @@ class ZemfiraTerminalTests(unittest.TestCase):
             self.assertEqual(restarted['policy_state']['status'], 'unknown')
             self.assertIsNone(restarted['policy_state']['policy_code'])
             self.assertFalse(os.path.exists(checkpoint_path))
+
+if __name__ == '__main__':
+    unittest.main()
