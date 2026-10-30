@@ -93,3 +93,35 @@ clean with no file.
 Calculated PORT_ONLY only; native selected-reply behavior unknown and
 unclaimed. G2/G5/G6/project incomplete. Review by1443.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1442, "iteration_id": "Iteration1442", "cycle_id": "RE-C097", "started_utc": "2026-10-30T08:57:14.863498+00:00"} -->
+
+<!-- re-report {"iteration": 1442, "iteration_id": "Iteration1442", "cycle_id": "RE-C097", "outcome": "completed", "body_sha256": "09ad12e4ff0b09be084074d352bc6317caa573937e2f63f6c47eaa8794e81844"} -->
+# Iteration1442 — RE-C097 r1 refusal/file envelope (COMPLETED)
+
+Durable start `2026-10-30T08:57:14.863498+00:00`; cycle RE-C097 r1/G2/N3,
+baseline/review1440, review by1443. Foreground-free children; no
+Tk/audio/foreground/game/DXWnd/native writes. No product change (1431…
+1433 bytes + 1441 15088 arm unchanged).
+
+## Envelope (`runs/iteration1442-c097-fault/acceptance.py` PASS, 7/7)
+
+One child (PID1820, recorded argv/executable), exit 0, empty stderr:
+order → save → [mid-run 1208B d2b9928e] → re-entry talk → removal →
+walk → pan → current-marker talk → wrong-row + active-talk refusals with
+parsed-record equality + byte gate → 15088 applies close + povtor=10.0
+(member retained) → walk → talk(886) → dismiss → closed-choice refusal
+with byte gate → quit, bytes stable throughout. Absent child (PID13780)
+EOF clean with no file. Finite product/observer/config/input pins
+identical pre/post.
+
+The injected shared-effect edge fault stays covered by the sibling unit
+regression (exact callable restore + same-row retry, re-verified in the
+34-test suite context); this envelope proves every ordinary refusal path
+around the new choice in the real child.
+
+## Scope
+
+Calculated PORT_ONLY only; native selected-reply behavior unclaimed.
+G2/G5/G6/project incomplete. Review by1443.
+<!-- /re-report -->
