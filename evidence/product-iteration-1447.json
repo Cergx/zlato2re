@@ -1,1 +1,34 @@
-{"acceptance":{"baseline_sha256":"d2b9928e3703","checks":["absent_eof_clean_no_save","continued_play_and_closed_refusal","crosswalk_recomputed_joined","exit_clean_checkpoint_stable","fault_refusal_preserves_record_and_bytes","finite_pins_stable_post","reunion_named_order_retained","same_row_retry_applies_after_fault"],"child_argv":["python -B runs/iteration1447-c097-r4-joined/fault_child.py --checkpoint-path runs/iteration1447-c097-r4-joined/route-checkpoint.json"],"child_pid":21164,"crosswalk":"in-harness _calculated_zemfira_page on observed page (15090,15088), party member, overrides {povtor 4.0, HeroHasParty 2.0}: keys [], close True, writes [[povtor 10.0]], no party/policy, CSCRIPT_CALCULATED — joined with observed outcome","fault":"observer-side signature-scoped self-unarming one-shot on shared 15088 effect edge; named refusal preserved full record and 1208B baseline; same-row retry applied 0x3AF0","observer":"runs/iteration1447-c097-r4-joined/acceptance.py + fault_child.py (copied from 1445 fault + 1446 natural route; argv override added)","outcome":"PASS"},"cycle":"RE-C097","group":2,"iteration":1447,"kind":"r4-joined-natural-fault-route","recorded_utc":"2026-10-30T09:55:00+00:00","route":"order(3,1,1)->0x238 code1 -> Save 1208B d2b9928e3703 -> Restart -> Load (refusal then strict join) -> re-entry/removal -> talk NEW point -> 15088 fault-refusal (record+bytes preserved) -> same-row retry 0x3AF0 (member retained, povtor 10.0, code1, close) -> crosswalk recompute+join -> walk/pan/talk/dismiss/closed-refusal -> quit + absent-EOF control; ONE ordinary wrapper child + pins_before==pins_after"}
+{
+ "acceptance": {
+  "baseline_sha256": "d2b9928e3703",
+  "checks": [
+   "absent_eof_clean_no_save",
+   "continued_play_and_closed_refusal",
+   "crosswalk_recomputed_joined",
+   "exit_clean_checkpoint_stable",
+   "fault_refusal_preserves_record_and_bytes",
+   "finite_pins_stable_post",
+   "reunion_named_order_retained",
+   "same_row_retry_applies_after_fault"
+  ],
+  "child_argv": [
+   "python -B runs/iteration1447-c097-r4-joined/fault_child.py --checkpoint-path runs/iteration1447-c097-r4-joined/route-checkpoint.json"
+  ],
+  "child_pid": 21164,
+  "crosswalk": "in-harness _calculated_zemfira_page on observed page (15090,15088), party member, overrides {povtor 4.0, HeroHasParty 2.0}: keys [], close True, writes [[povtor 10.0]], no party/policy, CSCRIPT_CALCULATED — joined with observed outcome",
+  "fault": "observer-side signature-scoped self-unarming one-shot on shared 15088 effect edge; named refusal preserved full record and 1208B baseline; same-row retry applied 0x3AF0",
+  "observer": "runs/iteration1447-c097-r4-joined/acceptance.py + fault_child.py (copied from 1445 fault + 1446 natural route; argv override added)",
+  "outcome": "PASS"
+ },
+ "cycle": "RE-C097",
+ "group": 2,
+ "iteration": 1447,
+ "kind": "r4-joined-natural-fault-route",
+ "recorded_utc": "2026-10-30T09:55:00+00:00",
+ "route": "order(3,1,1)->0x238 code1 -> Save 1208B d2b9928e3703 -> Restart -> Load (refusal then strict join) -> re-entry/removal -> talk NEW point -> 15088 fault-refusal (record+bytes preserved) -> same-row retry 0x3AF0 (member retained, povtor 10.0, code1, close) -> crosswalk recompute+join -> walk/pan/talk/dismiss/closed-refusal -> quit + absent-EOF control; ONE ordinary wrapper child + pins_before==pins_after",
+ "state_integrity": {
+  "recorded_at_iteration": 1447,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

@@ -286,3 +286,26 @@ walk/pan/talk/dismiss/closed-refusal, clean quit, plus absent-EOF control.
 stable. Evidence `evidence/product-iteration-1447.json`; record
 `runs/iteration1447-c097-r4-joined/acceptance.json`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1448, "iteration_id": "Iteration1448", "cycle_id": "RE-C097", "started_utc": "2026-10-30T09:43:27.382412+00:00"} -->
+
+<!-- re-report {"iteration": 1448, "iteration_id": "Iteration1448", "cycle_id": "RE-C097", "outcome": "completed", "body_sha256": "1f2405b8cdaa7dbeb71b6857db8dc10831b9b08a97c26aa8470090a6c6229b01"} -->
+# Iteration 1448 (RE-C097 r4) — hardened joined natural+fault wrapper child: COMPLETED
+
+ONE hardened ordinary wrapper child (`observer_child.py`: pre-import
+passive observation recorded before any product import; real evaluator
+call-argument/return capture on the reunion call only; signature-scoped
+self-unarming one-shot on the shared 15088 effect edge; exact callable
+restoration; JSON sidecar) ran the full natural route: order(3,1,1)->0x238
+code1, Save 1208B `d2b9928e3703`, re-entry/removal/walk/pan/stale-refusal/
+current-talk, 15088 fault-refusal (full record + bytes preserved), same-row
+retry applied 0x3AF0 (member retained, povtor 10.0, code1, close), then
+walk/pan/talk/dismiss/closed-refusal, clean quit, plus absent-EOF control
+with its exit field recorded. 11/11 checks PASS (PIDs 19876/17928, exits
+0/0); pre-import clean (no product/tkinter/audio); 2 reunion evaluator
+calls captured with full arguments/return joined to the observed outcome;
+fault fired exactly once; pins_before==pins_after; baseline stable.
+`replay/README.md` 1290 wording corrected (15088 unoffered until 1441).
+Evidence `evidence/product-iteration-1448.json`; record
+`runs/iteration1448-c097-r4-hardened/acceptance.json`.
+<!-- /re-report -->

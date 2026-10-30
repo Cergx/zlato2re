@@ -1424,7 +1424,8 @@ claim native close/audio/actor parity. Validation and recovery records are in
 Iteration1290 extends the same configured terminal through the authored
 `4391 → 4394 → 4443 → 9741/568` route. The three policy-branch replies,
 `4391`, `4443`, and `568`, are offered only at their respective source pages.
-`892`, `4462`, `4502`, and `15088` remain visible-but-unoffered; the existing
+`892`, `4462`, and `4502` remain visible-but-unoffered (and `15088` stayed
+unoffered until Iteration1441 offered it on page `15090`); the existing
 C068 `6645 → 899/900` removal path is unchanged.
 The shared policy producer stores `CMD_ALLY_ALL_TARGET` (code 1) for the
 admitted named companion, and `inspect` reads the stored policy afresh:

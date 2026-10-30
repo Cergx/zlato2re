@@ -1,0 +1,41 @@
+{
+ "acceptance": {
+  "baseline_sha256": "d2b9928e3703",
+  "checks": [
+   "absent_eof_clean_no_save",
+   "continued_play_and_closed_refusal",
+   "crosswalk_recomputed_joined",
+   "eval_call_arguments_captured",
+   "exit_clean_checkpoint_stable",
+   "fault_fired_exactly_once",
+   "fault_refusal_preserves_record_and_bytes",
+   "finite_pins_stable_post",
+   "preimport_observation_clean",
+   "reunion_named_order_retained",
+   "same_row_retry_applies_after_fault"
+  ],
+  "child_argv": [
+   "python -B runs/iteration1448-c097-r4-hardened/observer_child.py --checkpoint-path runs/iteration1448-c097-r4-hardened/route-checkpoint.json"
+  ],
+  "child_pid": 19876,
+  "companion_exit": 0,
+  "companion_pid": 17928,
+  "eval_reunion_calls": 2,
+  "eval_signature": "last_phrase 15090.0, last_answer 15088, overrides {povtor 4.0, HeroHasParty 2.0}, party [L2_1.P143_Zemfira] -> keys [], close True, writes [[povtor 10.0]], no party/policy, CSCRIPT_CALCULATED",
+  "fault_calls": 1,
+  "outcome": "PASS",
+  "preimport": "no product modules, no tkinter, no audio; argv[2:] and pid joined"
+ },
+ "cycle": "RE-C097",
+ "group": 2,
+ "iteration": 1448,
+ "kind": "r4-hardened-joined-natural-fault-route",
+ "readme_fix": "replay/README.md 1290 wording: 15088 stayed unoffered until Iteration1441 offered it on page 15090",
+ "recorded_utc": "2026-10-30T10:15:00+00:00",
+ "route": "order(3,1,1)->0x238 code1 -> Save 1208B d2b9928e3703 -> re-entry/removal/walk/pan/stale-refusal/current-talk -> 15088 fault-refusal (record+bytes preserved) -> same-row retry 0x3AF0 (member retained, povtor 10.0, code1, close) -> evaluator args+return captured (2 reunion calls) + recompute join -> walk/pan/talk/dismiss/closed-refusal -> quit + absent-EOF control; ONE hardened ordinary wrapper child + pins_before==pins_after",
+ "state_integrity": {
+  "recorded_at_iteration": 1448,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
