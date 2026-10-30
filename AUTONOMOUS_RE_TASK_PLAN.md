@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C098","revision":1,"status":"active","type":"Reunion save/load round-trip persistence","global_milestone":"G2","baseline_iteration":1449,"review_baseline":1449,"N":3,"latest_review":"reviews/review-RE-C097-r5.md"} -->
+<!-- re-plan {"cycle_id":"RE-C098","revision":2,"status":"active","type":"Reunion save/load round-trip persistence","global_milestone":"G2","baseline_iteration":1449,"review_baseline":1451,"N":3,"latest_review":"reviews/review-RE-C098-r1.md"} -->
 
 # RE-C098 — Persist the supported reunion result through ordinary Save/Load
 
@@ -15,29 +15,52 @@ children after Load. Reuse 1449's joined-child topology without
 re-proving it; include the C097-missing configured-save pin. New playable
 persistence capability, not C097 recertification.
 
-C098r1/G2/N3, baseline/review1449, zero starts/reports, next1450, review
-by1452, hard ceiling10 unique substantive starts; all failed/interrupted/
-research-only starts count. No r-campaign fragmentation: source/producer
-work, implementation and consumer proof in the same bounded outcome.
+C098r2/G2/N3, original baseline1449, review baseline1451, TWO COMPLETED
+starts1450/1451 preserved verbatim (2/10), interval0/3, next1452, review
+by1454 (then 5/10), hard ceiling10 unique substantive starts; all
+failed/interrupted/research-only starts count. No r-campaign
+fragmentation: producer recovery, implementation and consumer proof in
+the same bounded outcome. NO further envelope-only start until the
+producer contract is recovered: 1450/1451 already prove everything
+provable without it.
+
+R1 reviewed EARLY at2/3 (not spent N3) on materially invalidated route:
+r1 assumed ordinary Save writes the post-reunion state, but
+`_checkpoint_reentry_kind` REFUSES it ("checkpoint overrides are
+outside the supported close boundaries") because post-reunion
+(povtor=10.0, member retained) matches neither `authored_return`
+(no overrides + member) nor `party_repeat` (povtor=4.0 only). Groups
+1/2 PARTIAL on the reunion-state core: they prove full joins ONLY for
+the pre-reunion save; groups3/4/5 SUPPORTED including the configured-
+save pin. 1451's post-Load re-entry (removal reopens 15090/15088;
+15088 re-adds the member exactly once) is a supported recovery path,
+not persistence proof. No product defect established.
 
 C097 CLOSED PARTIAL finalr5 at9/10, acceptance false; all nine canonical
 COMPLETED starts1441–1449 preserved verbatim, one ceiling start unused.
-Groups1/2/3/5 supported; group4 partial ONLY on the configured-save pin.
-No r6 or renamed reunion campaign; 1449's 16/16 joined envelope stands.
-C096 CLOSED PARTIAL unchanged; C095/C094/C093 CLOSED COMPLETED unchanged.
-G2/G5/G6 and the whole project remain incomplete.
+Groups1/2/3/5 supported; group4 partial ONLY on the configured-save pin
+(now closed inside C098 by 1450). No r6 or renamed reunion campaign;
+1449's 16/16 joined envelope stands. C096 CLOSED PARTIAL unchanged;
+C095/C094/C093 CLOSED COMPLETED unchanged. G2/G5/G6 and the whole
+project remain incomplete.
 
 ## Required-input producers and dependent work
 
-1. Confirm the exact packaged producer contract feeding Save after the
-   15088 result: which saved fields carry the reunion write/order/flag/
-   roster/overrides/spatial state, and the strict-reader join for each.
-   Reuse the existing configured Save/Load path; no new slot/schema.
-2. Run the joined ordinary real-child route: order→Save→reunion fault/
-   retry→result→Save→Load→continued settled walk/pan/current talk→Quit,
-   plus absent-EOF companion. Retain pre-Save/mid-run/post-Load/per-boundary
-   checkpoint bytes, full snapshot/held-`is` brackets at Save/Load edges,
-   exact stdin transcript and actual argv/PID/exit streams.
+1. PRODUCER FIRST. Recover the exact packaged source contract for
+   whether post-reunion povtor=10.0/retained-member state is a
+   legitimate saveable close boundary: CSCRIPT save semantics after
+   the 15088 source close, strictly before any boundary change. If
+   source supports it, add the MINIMAL bounded boundary kind (no new
+   slot/schema); if source forbids it, close honestly PARTIAL with
+   supported refusal + exact re-entry. Never widen gates or fake a
+   fallback merely to pass the route.
+2. After the producer contract, run the joined ordinary real-child
+   route: order→Save→reunion fault/retry→result→Save→Load→continued
+   settled walk/pan/current talk→Quit, plus absent-EOF companion,
+   with the r1 bracket discipline (pre-Save/mid-run/post-Load/per-
+   boundary checkpoint bytes, full snapshot/held-`is` brackets at
+   Save/Load edges, exact stdin transcript, actual argv/PID/exit
+   streams). Reuse the 1450/1451 topology without re-proving it.
 3. Pin the full finite identity set INCLUDING the configured save: changed
    product, exact observer/launcher/config, configured PAKs, scenario
    dependencies, host config and configured save. Label raw-file versus
@@ -99,7 +122,7 @@ travel, parked campaign or C097 recertification beyond reuse. If the exact
 source requires a small new bounded producer, recover it before using it;
 never widen gates or fake a fallback merely to pass the route.
 
-Review by N3/1452 (intervals1449+1..3), or early ONLY on achieved outcome,
+Review by N3/1454 (intervals1451+1..3), or early ONLY on achieved outcome,
 materially invalidated route/scope, necessary protected-file change,
 repeated equivalent failures without useful in-plan alternative, or
 immediate safety stop. At10 close honestly; no renamed extension.
@@ -112,15 +135,14 @@ only operator clears STOP, C089 clearance is not perpetual.
 
 ## Transition handoff
 
-Review: `reviews/review-RE-C097-r5.md`; close_partial, acceptance false.
-Verbatim finalr5 plan/reports, closure and reporter inputs:
-`reviews/archive/RE-C097/{task-plan-r5.md,iteration-reports.md,closure.json,reporter-inputs.json}`.
-Recovery: `reviews/transitions/RE-C097-to-RE-C098.pre-transition.json`.
-Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C097-to-RE-C098.json`.
-Default verifies authentic completed bridge/actual agent_id, verify-transition;
-aligns sole STATE/NEXT at1449 preserving1441–1449 canonical COMPLETED bodies,
-Iteration1411/history/136 lessons/all accounting; then activate. ONE verified
-existing @task C097 reporter with fresh parent-clock UTC/unique result/ack
-BEFORE1450. C096 closure/activation/reporting stay historical. Reviewer does
-not edit STATE/status/RESULTS_RU/product/evidence, dispatch, activate, stage
-or commit.
+Review: `reviews/review-RE-C098-r1.md`; revise_approach, acceptance false.
+Verbatim r1 plan/pre-edit reports and cycle-open revision disposition:
+`reviews/archive/RE-C098/{task-plan-r1.md,iteration-reports-before-r2.md,revision1-closure.json}`.
+Recovery: `reviews/transitions/RE-C098-r1-to-r2.pre-revision.json`.
+Ready revision receipt LAST: `reviews/transitions/RE-C098-r1-to-r2.json`.
+Default verifies authentic completed bridge/actual agent_id, verify-revision;
+aligns sole STATE/NEXT at1451 preserving1450/1451 canonical COMPLETED
+bodies, Iteration1411/history/136 lessons/all accounting; then revise. No
+activate/reset/reporter or new user gate. C096/C097 closures stay
+historical. Reviewer does not edit STATE/status/RESULTS_RU/product/
+evidence, dispatch, activate, stage or commit.

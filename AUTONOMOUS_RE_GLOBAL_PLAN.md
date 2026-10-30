@@ -2750,19 +2750,33 @@ Iteration1411/history/136 lessons/all accounting, then activates successor.
 ONE verified existing @task C097 reporter with fresh parent-clock UTC/
 unique result/ack BEFORE1450. Reviewer does not activate or dispatch.
 
-**RE-C098r1/G2/N3, NEW reunion Save/Load round-trip outcome**,
-baseline/review1449, zero starts/reports, next1450, review by1452, hard
-ceiling10. After the supported15088 result, ordinary Save then Load in
-real children proving persistence of the reunion state (named order/flag,
-roster, overrides, spatial fields, checkpoint bytes), with the missing
-configured-save pin included and continued settled play/current-camera
-talk after Load. Reuse 1449's joined-child topology without re-proving it.
-No full VM, native parity, parked-campaign reopening or acceptance
-weakening. C096 CLOSED PARTIAL unchanged; C095/C094/C093 CLOSED COMPLETED
+**RE-C098 r1 review → r2/G2/N3**, acceptance_met:false, cycle_closed:false.
+Preserve BOTH COMPLETED starts/reports1450–1451: 2/10, original
+baseline1449, new review1451, interval0/3, next1452/review≤1454, eight
+ceiling starts remain. R1 reviewed EARLY at2/3 on materially invalidated
+route, not spent N3. 1450 proved 18/18 joined round-trip (PIDs
+14072/18392, exits 0/0, 30 bounds); 1451 proved 20/20 post-Load re-entry
+(PIDs 3212/18828, exits 0/0, 37 bounds, member re-added exactly once);
+baseline d2b9928e3703 stable, configured-save pin CLOSED.
+Core finding: ordinary Save of the post-reunion (povtor=10.0/member
+retained) state is REFUSED by the existing close-boundary classifier
+(zemfira_terminal.py:133-169), so reunion-state persistence is unproven:
+G1/G2 PARTIAL on the reunion core, G3/G4/G5 supported. 1451 re-entry is
+a supported recovery path, not persistence proof. R2 is producer-first:
+recover the exact packaged saveable-boundary contract, then ONE joined
+child; no envelope-only start, no gate-widening to pass, no Tk, no
+unchanged suite rerun. No product defect established. No user-only
+blocker/new approval gate; UA-C023-ATTACH optional/dormant,
+UA-OMO-VERSION fulfilled. Stable LOOP not stale and intentionally
+unchanged. Roles/drivers/common STOP/pause/mode/owner/input/protected
+roots unchanged; only operator clears STOP, C089 clearance not perpetual.
+Review: reviews/review-RE-C098-r1.md; verbatim r1/pre-edit reports/
+disposition: reviews/archive/RE-C098/. Recovery:
+reviews/transitions/RE-C098-r1-to-r2.pre-revision.json.
+Ready REVISION receipt LAST: reviews/transitions/RE-C098-r1-to-r2.json.
+Default verifies authentic bridge/verify-revision, aligns sole STATE/NEXT
+1451 to r2/G2/N3, 2/10, interval0/3, next1452/by1454, then revise.
+Preserve canonical reports, 1411/history/136 lessons/accounting. No
+activate/reset/reporter. C097/C096 PARTIAL, C095/C094/C093 COMPLETED
 unchanged; G2/G5/G6 and whole project incomplete.
-
-No user-only blocker/new approval gate; UA-C023-ATTACH optional/dormant,
-UA-OMO-VERSION fulfilled. Stable LOOP not stale and intentionally unchanged.
-Roles/drivers/common STOP/pause/mode/owner/input/protected roots unchanged;
-only operator clears STOP, C089 clearance is not perpetual.
 

@@ -1,9 +1,22 @@
-<!-- re-reports {"cycle_id":"RE-C098","revision":1,"review_baseline":1449,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C098","revision":2,"review_baseline":1451,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-C098r1/G2/N3, baseline/review1449, zero starts/reports, first1450;
-mandatory review by1452, hard ceiling10 unique substantive starts.
+C098r2/G2/N3, original baseline1449, review baseline1451; TWO canonical
+COMPLETED starts/reports1450–1451 preserved below: cycle2/10, interval0/3,
+next1452/reviewby1454, hard10. R1 review EARLY at2/3 (materially
+invalidated route: ordinary Save of the post-reunion state is REFUSED by
+the existing close-boundary classifier; groups1/2 PARTIAL on the reunion-
+state core, groups3/4/5 SUPPORTED incl configured-save pin), not spent N3.
+Same round-trip outcome/ALL FIVE original groups; acceptance false, cycle
+open. R2 is producer-first: recover the exact packaged saveable-boundary
+contract before any envelope-only start. Canonical bodies below unchanged;
+corrections: reviews/review-RE-C098-r1.md.
+Verbatim r1 plan/pre-edit reports/revision-only closure: reviews/archive/RE-C098/.
+Recovery: reviews/transitions/RE-C098-r1-to-r2.pre-revision.json.
+Ready revision receipt LAST: reviews/transitions/RE-C098-r1-to-r2.json.
+Parent verifies authentic bridge/verify-revision, aligns STATE1451, then
+revise. NO activate/reset/reporter; prior C097 handoff below is historical.
 PLANNED distinct outcome: persist the supported15088 reunion result
 through ordinary Save→Load in real foreground-free children, proving
 named order/flag, roster, overrides, spatial fields and checkpoint bytes
