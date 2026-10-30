@@ -2676,38 +2676,41 @@ Iteration1411/history/136 lessons/all accounting, then activates successor.
 ONE verified existing @task C096 reporter with fresh parent-clock UTC/
 unique result/ack BEFORE1441. Reviewer does not activate or dispatch.
 
-**RE-C097r3/G2/N3, same OPEN reunion outcome**, original baseline1440,
-review baseline1444; preserve COMPLETED1441–1444 (4/10), interval0/3,
-next1445/reviewby1447, hard10. BOTH prior intervals reviewed EARLY at2/3,
-not spent N3. Pending reason's “mandatory/interval spent” is incorrect;
-STATE interval1/3 at1444 is stale. All canonical starts/bodies remain.
-1441's15088 selection on15090 delivers source close/single repeat10.0 write,
-member retained; entry add-back separate. Actual earlier ordinary-child
-choice/policy/member behavior stands.1443/1444 now prove genuine post-result
-[57,69]→[71,88] travel, intermediate/settled output, pan156→136/y294 and
-current-marker talk886, individual snapshot/file refusals, plus1444's SOME
-retained-reference is checks. No new product defect; full acceptance false.
-BOTH new envelopes still use queue.Queue + worker Thread + StringIO, NOT
-ordinary OS-child stdin/stdout; copied C096 topology repeats rejected proof.
-Fault is scripts.pak absence on Restart, NOT reached15088 effect edge.
-No selection-time disk fault is required: _choose:747's shared callable can
-be faulted before publication and restored exactly (existing unit method).
-Source subtree/input/result crosswalk, full resume/identity boundaries,
-stale-marker refusal, pre-import route observation, actual child streams and
-consumed guarded-input after-pins remain incomplete. Recorded stream hashes
-are LF-normalized, not raw CRLF file hashes. Optimization UNMEASURED.
-One joined NO-RESTART natural ordinary-child route must retain nonempty
-stored order, exact source/result/full supported boundaries, reached shared
-callable fault/EXACT restore/SAME-row retry, real post-result movement/pan/
-current-marker talk, Quit/absent EOF and finite execution provenance/docs.
-No isolated identity/pins/docs/suite/fault-only start or framework/product hook.
-Review: reviews/review-RE-C097-r2.md; verbatim r2 plan/pre-edit reports and
+**RE-C097r4/G2/N3, same OPEN reunion outcome**, original baseline1440,
+review baseline1446; preserve ALL SIX COMPLETED1441–1446 (6/10), interval0/3,
+next1447/reviewby1449, hard10. R1/r2/r3 each reviewed EARLY at2/3, not spent
+N3. Pending reason's “mandatory/interval spent” is incorrect; STATE interval1/3
+at1446 is stale (actual2/3). Every canonical start/body remains unchanged.
+1441's15088 delivers source close/single repeat10.0 write and retained member.
+1445 now proves real-child reached shared-effect callable fault/EXACT restore/
+SAME-row retry, plus control.1446 proves natural NO-RESTART code1/Save/reentry/
+removal/reunion retention, genuine[57,69]→[71,88] travel, pan156→136/y294,
+current marker→886, Quit/stable final saved bytes and absent-file EOF.
+Six/five checks respectively; current product/observer pins match both records.
+No product defect; full acceptance remains false.1446's source crosswalk is
+a literal dictionary, NOT captured evaluator arguments/return/source subtree.
+1445's matching inspect records contain only FIVE fields, NOT full snapshot/
+resume/page/decision/identity boundaries.1446 stale/closed refusals lack those
+brackets. Save bytes compared at final Quit, not every failure/publication.
+Neither installs pre-import passive startup observation; no actual stdin
+transcript; companion exit asserted but omitted from JSON. Finite original
+PAK/product/observer/name-capture pins omit host config/configured save/actual
+movement scenario/snapshot dependencies. Direct originals, not guarded copies.
+README's live-unoffered15088 line remains stale; historical findings stay.
+Five starts since1441 added no product behavior; observer fragmentation and
+expected-as-captured labelling are the bottleneck. Optimization UNMEASURED.
+Join existing1446 route +1445 fault in ONE ordinary child with passive actual
+source/boundary/import/audio/process observation, retained is/full state/file
+joins, complete child streams and finite consumed-input provenance/docs.
+No separate fault/source/pins/docs/suite/identity starts, new framework/product
+hook, C096 recertification or unchanged suite rerun. Original FIVE groups intact.
+Review: reviews/review-RE-C097-r3.md; verbatim r3 plan/pre-edit reports and
 cycle-open disposition: reviews/archive/RE-C097/.
-Recovery: reviews/transitions/RE-C097-r2-to-r3.pre-revision.json.
-Ready revision receipt LAST: reviews/transitions/RE-C097-r2-to-r3.json.
-Parent verifies authentic bridge/verify-revision, aligns sole STATE/NEXT1444
-then revise. Same cycle/ALL FIVE original groups; no reset/activate/reporter.
-No C096 restart recertification, full VM, audio/person art or parked campaign.
+Recovery: reviews/transitions/RE-C097-r3-to-r4.pre-revision.json.
+Ready revision receipt LAST: reviews/transitions/RE-C097-r3-to-r4.json.
+Parent verifies authentic bridge/verify-revision, aligns sole STATE/NEXT1446,
+then revise. Same cycle; no reset/activate/reporter or acceptance weakening.
+No full VM, audio/person art, native parity or parked-campaign reopening.
 All other parked outcomes/prior verdicts unchanged. C095/C094/C093 remain
 CLOSED COMPLETED; G2/G5/G6 and whole project incomplete.
 

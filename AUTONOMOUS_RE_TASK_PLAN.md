@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C097","revision":3,"status":"active","type":"Source-backed terminal Zemfira reunion reply continuation","global_milestone":"G2","baseline_iteration":1440,"review_baseline":1444,"N":3,"latest_review":"reviews/review-RE-C097-r2.md"} -->
+<!-- re-plan {"cycle_id":"RE-C097","revision":4,"status":"active","type":"Source-backed terminal Zemfira reunion reply continuation","global_milestone":"G2","baseline_iteration":1440,"review_baseline":1446,"N":3,"latest_review":"reviews/review-RE-C097-r3.md"} -->
 
 # RE-C097 — Execute the authored reunion reply in the existing terminal
 
@@ -10,12 +10,12 @@ next-page/close and effects, then continue ordinary settled movement and
 current-camera talk in the same process. Replace no source behavior with an
 invented close or menu jump. This is a new playable choice, not Restart proof.
 
-C097r3/G2/N3, original baseline1440, review baseline1444. Preserve ALL FOUR
-canonical COMPLETED starts/reports1441–1444: cycle4/10, new interval0/3,
-next1445, mandatory review by1447. R1 and r2 each reviewed EARLY at2/3,
-NOT spent N3; STATE interval1/3 at1444 is stale (actual r2 interval2/3).
+C097r4/G2/N3, original baseline1440, review baseline1446. Preserve ALL SIX
+canonical COMPLETED starts/reports1441–1446: cycle6/10, new interval0/3,
+next1447, mandatory review by1449. R1/r2/r3 each reviewed EARLY at2/3,
+NOT spent N3; STATE interval1/3 at1446 is stale (actual r3 interval2/3).
 Hard ceiling10 unique substantive starts; all failed/interrupted/research-only
-starts count. One joined ordinary-child milestone, not serial envelope repairs.
+starts count. ONE joined child milestone; keep local repairs within its counted start.
 
 C096 CLOSED PARTIAL finalr6 at10/10, acceptance false; all ten canonical
 COMPLETED starts1431–1440 preserved verbatim. No r7 or renamed restart,
@@ -26,52 +26,59 @@ G2/G5/G6 and the whole project remain incomplete.
 
 ## Required-input producers and dependent work
 
-1. KEEP1441's supported implementation and exact existing evaluator/validation/
-   shared candidate effect path. Current15090 offers15088; expected result is
-   source close, empty keys, exactly L23_zevfira_povtor=10.0, no party/policy/
-   item/audio command. Entry add-back is separate. Capture the exact packaged
-   subtree/caller/evaluator input/result crosswalk with consumed identities
-   in the joined route; expected constants/post-state alone do not supply it.
-2. REUSE the prompt-synchronized REAL-CHILD launcher from1441/1442 and existing
-   narrow passive child-observer conventions. Install import/audio/process-
-   start observation BEFORE product imports; call ordinary main()/run() ONCE,
-   delegate actual OS stdin/stdout.1443/1444 are queue.Queue + worker Thread +
-   StringIO, NOT OS pipes/ordinary children, despite “pipe-fed” terminology.
-   Do not copy that topology again. No state/page/result seed, replaced
-   command, per-command EOF, new product hook or observer framework.
-3. One natural NO-RESTART route: order/Save → capture exact bytes while parked
-   → current-marker reentry → removal → settled walk → pan/stale-marker
-   refusal/current-marker talk →15088. Keep the nonempty stored named order
-   across this route;1443/1444 restart after Save erased it. Record each
-   refusal separately with full snapshot(), resumed/_resume_boundary and
-   relevant driver fields, held mover/delivery/presentation/page references,
-   source result, actual output and file gate at failure/publication boundaries.
-   1444 proves snapshot equality and SOME retained-reference is checks, not
-   all identities on every arm; preserve that useful intermediate coverage.
-4. Fault ONLY ONE reached15088 shared prepublication CALLABLE edge, e.g.
-   terminal.apply_zemfira_branch at _choose:747. Capture named refusal/full
-   supported state/held is/checkpoint; restore EXACT callable/input, retry
-   SAME CURRENT ROW in SAME REAL CHILD. Existing unit2221–2260 supplies the
-   method, not child proof. No requirement to make15088 read a file; moving
-   scripts.pak aside and faulting Restart is NOT this edge. After retry,
-   genuinely walk to another reachable cell, retain that command's own
-   intermediate/settled output, pan and talk using CURRENT marker.1443/1444
-   now prove[57,69]→[71,88], camera156→136/y294 and886 in-process; reuse route.
-5. Explicit Quit plus ordinary absent-file no-Save EOF companion; record actual
-   argv/PID/exit/stdin/stdout/stderr for BOTH. Pin finite changed product,
-   observer/launcher, host config, configured save, actual snapshot/scenario
-   and consumed original/guarded PAK/save/capture dependencies pre/post.
-   Initial guarded-copy hashes and original-file after-pins are different
-   populations. Label normalized UTF-8 text digests vs raw-file byte digests
-   (1443/1444 recorded LF hashes differ from CRLF files). Correct stale live
-   README unoffered wording; retain historical evidence/reports verbatim.
+1. KEEP1441's supported implementation and shared evaluator/candidate path.
+   1446 now proves natural15090→15088 selection, source close/repeat10.0,
+   retained member/code1 and real post-result travel/pan/talk886. Its
+   acceptance.py:147–157 crosswalk is a LITERAL dictionary, not captured
+   evaluator output. Observe the real _calculated_zemfira_page call from
+   _choose:720–725: actual arguments, consumed source identity/subtree and
+   returned commands/text/close. Preserve original arguments/return value;
+   expected constants/post-state alone do not supply group1.
+2. COMBINE1446's natural NO-RESTART route with1445's working signature-scoped
+   shared callable fault in ONE REAL CHILD, using its real OS streams and
+   ordinary main()/run() ONCE. No result/page/state seed, command replacement,
+   per-command EOF, queue/thread/StringIO surrogate or product hook.
+   Install narrow passive import/audio/process-start observation BEFORE
+   product imports. fault_child.py:20 currently imports product first;
+   natural -m has no observer. Reuse existing passive observer conventions,
+   not a new framework. Product Tk guard/printed audio policy are not proof.
+3. Keep named code1 through order/Save → parked byte capture → current-marker
+   reentry → removal → settled walk/pan → stale refusal/current talk →15088.
+   1446 proves FIVE inspections with code1, real[57,69]→[71,88] movement and
+   camera156→136/y294, current marker[638,502]→886. Reuse that route. Capture
+   full snapshot(), resumed/_resume_boundary and relevant driver fields;
+   retain actual mover/delivery/presentation/page references and compare is
+   across each immediate refusal/fault. Parsed inspect's FIVE fields omit
+   page/offered keys/decisions/policy_result/entry/reentry/resume; not full
+   state. Bracket intersecting wrong-row/active/closed/stale refusals
+   individually; no invented new refusal API or exhaustive matrix.
+4. REUSE1445's reached15088 apply_zemfira_branch callable injection, scoped
+   to source close/repeat10 with no party command. It correctly restores
+   the exact original callable before the named exception and retries SAME
+   ordinary row in SAME child; do not replace this with a Restart/file fault.
+   Record restoration/input and full held-reference/state/checkpoint gates
+   before failure, after refusal and after retry publication. Continue that
+   child's OWN distinct-cell intermediate/settled walk output, pan/current
+   talk and clean Quit.1445's five-field equality and absent file stand,
+   but unit/1444 identities cannot substitute for this child boundary.
+5. Retain actual argv/PID/exit/stdin/stdout/stderr for route AND no-Save EOF
+   companion (1446 asserts companion exit0 but omits its JSON exit field).
+   Compare parked post-Save bytes at relevant failure/publication boundaries,
+   not only final Quit as1446 does. Pin finite product/observer/launcher/
+   host config/configured save/ACTUAL movement scenario+snapshot/capture/
+   consumed PAK inputs pre/post.1445/1446 pin three products/observer(s)/
+   three original PAKs/name capture, not all required populations. They use
+   direct originals, not guarded copies; no new intervention required.
+   Where reusing guarded coverage, retain copied-input identities separately.
+   Label raw-file versus normalized text digests. Correct live README1427's
+   unoffered15088 wording during joined verification; preserve explicitly
+   historical1307/1309 findings and all canonical reports verbatim.
 
-1443/1444 six/eight checks and32 boundaries each are useful intermediate
-proof, not full ordinary-child acceptance. No new product defect established.
-Local observer/route repairs stay within ONE joined consumer milestone; no
-isolated docs/pins/suite/identity/fault-only starts or unchanged-product suite
-rerun. All FIVE original groups BELOW remain unchanged. No C096 Restart
-recertification. Review only under protocol, not after each local repair.
+1445 six checks and1446 five checks are useful ordinary-child proof, not full
+five-group acceptance. No new product defect established. Five starts since1441
+added no product behavior: stop fragmenting fault/source/pins/docs/suite/identity
+work into starts. One joined consumer milestone; local repairs stay within it.
+All FIVE original groups BELOW remain VERBATIM. No C096 recertification.
 
 ## Observable intended-consumer acceptance
 
@@ -127,11 +134,11 @@ trade/door/equipment/travel, parked campaign or C096 acceptance extension.
 If the exact source requires a small new bounded producer, recover it before
 using it; never widen gates or fake a fallback merely to pass the route.
 
-Review at N3/by1447, or early ONLY on achieved outcome, materially invalidated
+Review at N3/by1449, or early ONLY on achieved outcome, materially invalidated
 route/scope, necessary protected-file change, repeated equivalent failures
-without useful in-plan alternative, or immediate safety stop. R2's pending
-review was early at2/3 for repeated execution-topology/edge substitution,
-not mandatory interval exhaustion. At10 close honestly; no renamed extension.
+without useful in-plan alternative, or immediate safety stop. R3's pending
+review is early at2/3 for repeated milestone fragmentation/missing actual
+boundary joins, not interval exhaustion. At10 close honestly; no renamed extension.
 
 Resolve `automation.host_paths`; guard every mutation inside project_root.
 Protected authoritative/legacy roots immutable; game/runtime mutations only
@@ -141,15 +148,15 @@ only operator clears STOP, C089 clearance is not perpetual.
 
 ## Transition handoff
 
-Review: `reviews/review-RE-C097-r2.md`; acceptance_met:false, cycle OPEN.
-Verbatim r2 plan/pre-edit reports and cycle_closed:false revision disposition:
-`reviews/archive/RE-C097/{task-plan-r2.md,iteration-reports-before-r3.md,revision2-closure.json}`.
-Recovery: `reviews/transitions/RE-C097-r2-to-r3.pre-revision.json`.
-Ready revision receipt LAST: `reviews/transitions/RE-C097-r2-to-r3.json`.
+Review: `reviews/review-RE-C097-r3.md`; acceptance_met:false, cycle OPEN.
+Verbatim r3 plan/pre-edit reports and cycle_closed:false revision disposition:
+`reviews/archive/RE-C097/{task-plan-r3.md,iteration-reports-before-r4.md,revision3-closure.json}`.
+Recovery: `reviews/transitions/RE-C097-r3-to-r4.pre-revision.json`.
+Ready revision receipt LAST: `reviews/transitions/RE-C097-r3-to-r4.json`.
 Default verifies authentic completed bridge/actual agent_id, verify-revision;
-aligns sole STATE/NEXT at1444 to r3/count4/10/interval0/3/next1445/by1447 and
+aligns sole STATE/NEXT at1446 to r4/count6/10/interval0/3/next1447/by1449 and
 review corrections; then revise. NO activate/reset/closed-cycle reporter.
-C096 closure/activation/reporting stay historical. Preserve1441–1444 canonical
+C096 closure/activation/reporting stay historical. Preserve1441–1446 canonical
 bodies, Iteration1411/history/136 lessons/all accounting. Reviewer does not
 edit STATE/status/RESULTS_RU/product/evidence, dispatch, activate, stage or commit.
 

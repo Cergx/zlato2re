@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C097-r3-to-r4",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C097",
+  "next_cycle": "RE-C097",
+  "decision": "revise_approach",
+  "superseded_revision": 3,
+  "next_revision": 4,
+  "review_budget": 3,
+  "review_baseline": 1446,
+  "preserved_iterations": [
+    1441,
+    1442,
+    1443,
+    1444,
+    1445,
+    1446
+  ],
+  "review_path": "reviews/review-RE-C097-r3.md",
+  "review_sha256": "73c2e487fc25ce0719ccdc1ff16a2baffdc114c35ea77e385d3f76cec4cd70f6",
+  "disposition_path": "reviews/archive/RE-C097/revision3-closure.json",
+  "disposition_sha256": "c4858a687f17b0c71dfb705157d6f5ac8649669d1a2ffce2f7a9a2dbd6202287",
+  "next_plan_sha256": "32a7df2b95e3fd52e3010521600db6cd6e3cadccc61e2b1c0a7ac608588cdcb9",
+  "global_plan_sha256": "d263f51ae8182c9d499e0c99b6b028c57c632907711a7bc6fc88b87b0da561bf",
+  "user_actions_sha256": "11efbcab310679b6fb5f3e0d406f76f8a034baafa5dd50a01cb8b4b88ded890a",
+  "reports_sha256": "dd1820ed9c64b62e8930197dea26457312523a0df32a32149c78e198e5684333",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C097/task-plan-r3.md",
+      "sha256": "cf748cfcf4048cc477f22790e450dc3681b0de3e1fd1e6b0420b6fb870e00910"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C097/iteration-reports-before-r4.md",
+      "sha256": "c4833e648278d38da4ddc34ddcae72b6f12e45b9334f122508cbd42dcf532d7a"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C097/revision3-closure.json",
+      "sha256": "c4858a687f17b0c71dfb705157d6f5ac8649669d1a2ffce2f7a9a2dbd6202287"
+    }
+  ],
+  "reporter_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "required_parent_action": "Verify authentic completed specialist bridge role/definition/execution/actual usage/nonempty result and bind its agent_id; verify-revision; align sole STATE/NEXT1446 to C097r4/G2/N3 original1440/review1446 count6/10 interval0/3 next1447/by1449 and review corrections; then revise. Preserve canonical1441-1446, Iteration1411/history/136 lessons/all accounting. No activate/reset/reporter.",
+  "remaining_dependency": "Join already working real-child callable fault and natural retained-order route with actual evaluator/source crosswalk, complete supported boundary state/held references/file gates, pre-import passive startup observation and finite actual consumed-input/stream provenance. No new product defect established.",
+  "accounting_correction": "R3 used 2/3 starts, not spent N3 or a mandatory checkpoint; honor pending review as early repeated-envelope-fragmentation approach correction. STATE interval1/3 is stale; actual2/3. Six starts preserved.",
+  "verification": {
+    "archives_byte_exact": true,
+    "original_five_groups_unchanged": true,
+    "reports_only_header_metadata_changed": true,
+    "six_starts_and_canonical_reports_preserved": true,
+    "owner_metadata_parsed": true,
+    "unowned_files_unchanged": [
+      "AUTONOMOUS_RE_STATE.md",
+      "AUTONOMOUS_RE_LOOP.md",
+      "reviews/workflow-status.json",
+      "replay/zemfira_terminal.py",
+      "tests/test_zemfira_terminal.py",
+      "evidence/product-iteration-1445.json",
+      "evidence/product-iteration-1446.json"
+    ],
+    "execution_product_and_observer_pins_match_current": {
+      "1445": {
+        "replay/zemfira_terminal.py": true,
+        "replay/input_play.py": true,
+        "replay/rl5_checkpoint.py": true,
+        "runs/iteration1445-c097-r3-fault/acceptance.py": true,
+        "runs/iteration1445-c097-r3-fault/fault_child.py": true
+      },
+      "1446": {
+        "replay/zemfira_terminal.py": true,
+        "replay/input_play.py": true,
+        "replay/rl5_checkpoint.py": true,
+        "runs/iteration1446-c097-r3-natural/acceptance.py": true
+      }
+    },
+    "r3_record_checks": {
+      "1445": {
+        "true_checks": 6,
+        "parsed_visible_record_fields": 5,
+        "fault_pair_equal": true
+      },
+      "1446": {
+        "true_checks": 5,
+        "visible_inspections": 5,
+        "all_policy_code1": true,
+        "settled_arrivals": [
+          [
+            57,
+            69
+          ],
+          [
+            71,
+            88
+          ]
+        ]
+      }
+    },
+    "loop_unchanged": true,
+    "workflow_status_untouched": true,
+    "reviewer_ran_product_or_tests": false
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C097",
+  "superseded_revision": 3,
+  "successor_revision": 4,
+  "status": "superseded_revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1440,
+  "review_baseline": 1444,
+  "review_budget": 3,
+  "final_interval_consumed": 2,
+  "counted_iterations": 6,
+  "cycle_hard_max": 10,
+  "iteration_range": [
+    1441,
+    1446
+  ],
+  "iterations": [
+    1441,
+    1442,
+    1443,
+    1444,
+    1445,
+    1446
+  ],
+  "completed_iteration_ids": [
+    1441,
+    1442,
+    1443,
+    1444,
+    1445,
+    1446
+  ],
+  "unfinished_iterations": [],
+  "failed_iterations": [],
+  "partial_iteration_ids": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1441,
+      "iteration_id": "Iteration1441",
+      "cycle_id": "RE-C097",
+      "started_utc": "2026-10-30T08:35:50.783149+00:00"
+    },
+    {
+      "iteration": 1442,
+      "iteration_id": "Iteration1442",
+      "cycle_id": "RE-C097",
+      "started_utc": "2026-10-30T08:57:14.863498+00:00"
+    },
+    {
+      "iteration": 1443,
+      "iteration_id": "Iteration1443",
+      "cycle_id": "RE-C097",
+      "started_utc": "2026-10-30T09:07:01.610648+00:00"
+    },
+    {
+      "iteration": 1444,
+      "iteration_id": "Iteration1444",
+      "cycle_id": "RE-C097",
+      "started_utc": "2026-10-30T09:09:19.438798+00:00"
+    },
+    {
+      "iteration": 1445,
+      "iteration_id": "Iteration1445",
+      "cycle_id": "RE-C097",
+      "started_utc": "2026-10-30T09:18:46.129103+00:00"
+    },
+    {
+      "iteration": 1446,
+      "iteration_id": "Iteration1446",
+      "cycle_id": "RE-C097",
+      "started_utc": "2026-10-30T09:22:37.926511+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1441,
+      "iteration_id": "Iteration1441",
+      "cycle_id": "RE-C097",
+      "outcome": "completed",
+      "body_sha256": "838451223e1c6cbb5d36fff22a9672d0e664fe4b3490e5bc5b44be12c56dd4ed"
+    },
+    {
+      "iteration": 1442,
+      "iteration_id": "Iteration1442",
+      "cycle_id": "RE-C097",
+      "outcome": "completed",
+      "body_sha256": "09ad12e4ff0b09be084074d352bc6317caa573937e2f63f6c47eaa8794e81844"
+    },
+    {
+      "iteration": 1443,
+      "iteration_id": "Iteration1443",
+      "cycle_id": "RE-C097",
+      "outcome": "completed",
+      "body_sha256": "7d0ee9d04d9558295663212e785ec206b2932023c4b2820b9dba0502c4443ba7"
+    },
+    {
+      "iteration": 1444,
+      "iteration_id": "Iteration1444",
+      "cycle_id": "RE-C097",
+      "outcome": "completed",
+      "body_sha256": "98365e90c585982d8747633da379c7e9f5928e5bd0a3a909959be4112e23bcde"
+    },
+    {
+      "iteration": 1445,
+      "iteration_id": "Iteration1445",
+      "cycle_id": "RE-C097",
+      "outcome": "completed",
+      "body_sha256": "6d6fd33a76e4bbad335adaa3511f197ceecf009170194edfee5ab5c1d75faab5"
+    },
+    {
+      "iteration": 1446,
+      "iteration_id": "Iteration1446",
+      "cycle_id": "RE-C097",
+      "outcome": "completed",
+      "body_sha256": "77e21633cd5b51395f2451a99b75477f6843f92f8e39e0ddad8d75eab1007272"
+    }
+  ],
+  "review_path": "reviews/review-RE-C097-r3.md",
+  "accounting_correction": "R3 used 2/3 starts, not spent N3 or a mandatory checkpoint; honor pending review as early repeated-envelope-fragmentation approach correction. STATE interval1/3 is stale; actual2/3. Six starts preserved.",
+  "remaining_dependency": "Join already working real-child callable fault and natural retained-order route with actual evaluator/source crosswalk, complete supported boundary state/held references/file gates, pre-import passive startup observation and finite actual consumed-input/stream provenance. No new product defect established."
+}

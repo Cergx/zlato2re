@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "status": "pre_revision_archives_verified",
+  "cycle_id": "RE-C097",
+  "superseded_revision": 3,
+  "next_revision": 4,
+  "cycle_closed": false,
+  "preserved_iterations": [
+    1441,
+    1442,
+    1443,
+    1444,
+    1445,
+    1446
+  ],
+  "review_path": "reviews/review-RE-C097-r3.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C097/task-plan-r3.md",
+      "sha256": "cf748cfcf4048cc477f22790e450dc3681b0de3e1fd1e6b0420b6fb870e00910"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C097/iteration-reports-before-r4.md",
+      "sha256": "c4833e648278d38da4ddc34ddcae72b6f12e45b9334f122508cbd42dcf532d7a"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C097/revision3-closure.json",
+      "sha256": "c4858a687f17b0c71dfb705157d6f5ac8649669d1a2ffce2f7a9a2dbd6202287"
+    }
+  ],
+  "owner_preimages_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "cf748cfcf4048cc477f22790e450dc3681b0de3e1fd1e6b0420b6fb870e00910",
+    "AUTONOMOUS_RE_REPORTS.md": "c4833e648278d38da4ddc34ddcae72b6f12e45b9334f122508cbd42dcf532d7a",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "3d0264efba65f3438d058f63903480a5df2860ef76326e322eafc4e3c7dc6755",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "bcaa5230c7a7d9e6b281d290255e6694664e8b3f22d980471d0a56e03ea133dd"
+  },
+  "unowned_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "a11340fd25ba46b9ff493a4e650130503a10ae8ed76afbc94dd652a2e25c63da",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "reviews/workflow-status.json": "a3c478fd993acb879ef801ce50b3a8f280883162f97e6c73a871ea7a11de9f70",
+    "replay/zemfira_terminal.py": "6b21329ab14ff1d807d44190a6b59077a1f0f3d4561ea36cae66eb7f1a63718a",
+    "tests/test_zemfira_terminal.py": "da42c80c6cec9eadd1daa2cd769f09fd9e16d0c1d8c56f3454bda3fe1ebbcad5",
+    "evidence/product-iteration-1445.json": "95015d70478b8afbc74f7f4ba5fbad1a217f9e9d5fdbe8b93bf36102e538af42",
+    "evidence/product-iteration-1446.json": "21ff6dbfe4833fa4bcd487ce6ec6c80cfec2d8fcf1b26243b012d95049846058"
+  },
+  "required_parent_action": "Verify authentic completed specialist bridge, verify-revision, align sole STATE/NEXT1446 then revise. No activate/reset/reporter."
+}
