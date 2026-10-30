@@ -196,3 +196,40 @@ publishing fresh identities; pins stable pre/post.
 Calculated PORT_ONLY only; native selected-reply behavior unclaimed.
 G2/G5/G6/project incomplete. Review by1445.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1445, "iteration_id": "Iteration1445", "cycle_id": "RE-C097", "started_utc": "2026-10-30T09:18:46.129103+00:00"} -->
+
+<!-- re-report {"iteration": 1445, "iteration_id": "Iteration1445", "cycle_id": "RE-C097", "outcome": "completed", "body_sha256": "6d6fd33a76e4bbad335adaa3511f197ceecf009170194edfee5ab5c1d75faab5"} -->
+# Iteration1445 — RE-C097 r3 reunion fault child (COMPLETED)
+
+Durable start `2026-10-30T09:18:46.129103+00:00`; cycle RE-C097 r3/G2/N3,
+baseline1440/review1444, review by1447. Observer scaffolding only (fault
+launcher + harness); no product/test change (1441 bytes unchanged).
+Foreground-free real children; no Tk/audio/foreground/game/DXWnd writes.
+
+## Envelope (`runs/iteration1445-c097-r3-fault/` PASS, 6/6)
+
+The fault child runs the genuine dispatcher as an ordinary real OS
+process (PID12972, recorded argv) with real stdin/stdout, plus an
+observer-side self-unarming one-shot scoped EXACTLY to the reunion
+follow-on preparation (source close + povtor=10.0, no party commands —
+all other branches pass through to the real callable untouched).
+
+- First ordinary row-1 selection on 15090 refuses with the named fault;
+  parsed full record equal before/after; no checkpoint file created.
+- SAME ordinary row-1 in the SAME child (one-shot self-restored the exact
+  callable) applies 15088: close + povtor=10.0, member retained.
+- Continued genuine play (new walk, pan, talk-886, dismiss,
+  closed-choice refusal) and clean quit with no checkpoint write.
+- Control child (PID9612) without the wrapper: plain authored path, no
+  refusal. Finite pins identical pre/post.
+
+The row command is never replaced and no result is seeded; this is the
+plan's allowed edge-only injection. The sibling unit regression covers
+the same edge in-process with live-identity joins.
+
+## Scope
+
+Calculated PORT_ONLY only; native selected-reply behavior unclaimed.
+G2/G5/G6/project incomplete. Review by1447.
+<!-- /re-report -->
