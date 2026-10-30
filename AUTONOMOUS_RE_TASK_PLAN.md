@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C095","revision":3,"status":"active","type":"Live admitted RL_5 companion and stored-order readout","global_milestone":"G2","baseline_iteration":1422,"review_baseline":1426,"N":3,"latest_review":"reviews/review-RE-C095-r2.md"} -->
+<!-- re-plan {"cycle_id":"RE-C095","revision":4,"status":"active","type":"Live admitted RL_5 companion and stored-order readout","global_milestone":"G2","baseline_iteration":1422,"review_baseline":1428,"N":3,"latest_review":"reviews/review-RE-C095-r3.md"} -->
 
 # RE-C095 — See the live companion roster and stored order
 
@@ -10,41 +10,48 @@ can see whether Zemfira is currently in the party and which supported order
 was actually stored, without saving a checkpoint or reading acceptance JSON.
 This is live read-only feedback, not another saved-preview or key acceptance.
 
-C095r3/G2/N3, original baseline1422, review baseline1426. Preserve ALL FOUR
-COMPLETED starts/reports1423–1426 (cycle4/10); no unfinished/failed/partial/
-interrupted/research-only IDs. New interval0/3, next1427, review by1429,
-six ceiling starts remain. Prior intervals each used2/3: early achieved-outcome
-requests, not exhausted N3. Same outcome and ALL FIVE original groups unchanged.
-No cycle close, REPORTS reset or reporter. N is not a quota or per-arm budget.
+C095r4/G2/N3, original baseline1422, review baseline1428. Preserve ALL SIX
+COMPLETED starts/reports1423–1428 (cycle6/10); no unfinished/failed/partial/
+interrupted/research-only IDs. New interval0/3, next1429, review by1431,
+four ceiling starts remain. Three prior intervals each used2/3: early
+achieved-outcome requests, not exhausted N3. Same outcome and ALL FIVE original
+groups unchanged. No close/REPORTS reset/reporter. N is not a quota/per-arm budget.
 
 C094 CLOSED COMPLETED finalr3: three COMPLETED starts1420–1422, all FIVE
 original numbered-choice groups supported at BOTH fitted scales. Preserve
 canonical reports and failed attempts; its direct focus/repeat probes remain
 direct, not secondary Win32/OS auto-repeat. G2/G5/G6/project incomplete.
 
-## R2 review and focused completion route
+## R3 review and focused completion route
 
-R2 accepts explicit startup unknown order AND flag absence/not-evaluated, plus
-discriminating ordinary Save→Restart fresh unknown→Load saved code1/flag1.
-Authored code0/code1/current568, removal/reunion, semantic read-only refresh,
-projection failure/exact same-refresh recovery, walk/dialogue/Quit stand.
-All22 recorded source pins per scale now match CURRENT execution bytes.
-BUT the claimed retained immediately-post-Save baseline was not implemented:
-observer1879 captures it AFTER Restart1845 and Load1856. Outer comparison uses
-final after-input bytes; repeated-refresh helper831–845 has no local checkpoint/
-selection snapshot. This is missing temporal observation, not a proven product bug.
+R3 accepts the REPAIRED post-Save temporal observation: observer1833–1835
+captures selected slot/destination/configured save/both files immediately AFTER
+Save BEFORE Restart1858/Load1869. Baseline is retained, final/outer comparisons
+derive from post-Save; both-scale baseline equals final after-input/exit files.
+Startup unknown order/flag, authored code0/code1/568, removal/reunion, fresh→saved
+publication, local file/slot comparisons, failure/exact same-refresh recovery,
+walk/dialogue/Quit and all22 current source pins remain supported.
 
-Complete these existing dependencies, not another subsystem:
-1. Record an additive correction to the post-Save-pins claim; preserve canonical
-   bodies/raw artifacts and all successful r2 behavior. No historical rewrites.
-2. Repair the retained observer ONLY: immediately AFTER intentional Save and
-   BEFORE Restart, capture selected slot/destination, configured save identity,
-   BOTH checkpoint bytes/explicit absences. Retain this baseline through Restart,
-   Load, display fault/exact recovery and Quit. Do not rebaseline after operations;
-   outer expected pair must derive from post-Save, not final after-input state.
-3. Around the EXISTING repeated refresh and ONE display edge, compare/record
-   local supported semantic state PLUS selection/destination/both files/absences.
-   Retain exact callable and SAME ordinary in-process refresh recovery.
+Original group4 remains PARTIAL: context_from_root443–513 copies movement and
+presentation once (call2190), then semantic_snapshot523–554 reads those copies.
+Restart3517–3523 and Load3451/3470 REPLACE the nonlocals. After publication,
+the display edge compares RETIRED mover/presentation objects, not current ones.
+Current shared state/readout/files are observed; current mover/presentation
+non-mutation at that edge is not. No product defect established. The665-test
+pass/visual inspection cannot substitute for this live-object observation.
+
+Complete this existing dependency, not another subsystem:
+1. Additively qualify the post-publication edge claim; preserve canonical
+   bodies/raw artifacts and all successful r3 behavior. No historical rewrites.
+2. Repair ONLY the retained observer: resolve CURRENT movement/presentation
+   from ordinary refresh/load closure cells at snapshot time (or equivalently
+   live source), never a startup dictionary. Retain current-vs-retired object
+   identity joins around Restart/Load and immediately before the EXISTING edge.
+3. Around existing repeated refresh and ONE display edge, compare/record local
+   CURRENT supported semantic state, selection/destination/both files/absences.
+   Only mover _last_tick is excluded. Keep exact callable restoration and SAME
+   ordinary in-process refresh recovery. Preserve post-Save baseline through
+   Restart/Load/fault/recovery/Quit; no late rebaseline or final-derived oracle.
 4. Run ONE connected ordinary route per scale retaining startup, authored
    code0→code1/568, removal/reunion, fresh→saved Load/document/current-member
    joins, read-only/edge, settled walk/dialogue and visible clean Quit. Pin actual
@@ -136,7 +143,7 @@ trade/door/travel/equipment/actor campaign. Reuse accepted functionality, not
 new subsystem prerequisites. This adds live player feedback, not simulated
 companion gameplay. Optimization UNMEASURED unless a matched comparison exists.
 
-Review at N3/by1429 or early only on achieved outcome, materially invalidated
+Review at N3/by1431 or early only on achieved outcome, materially invalidated
 route/scope, necessary protected-file change or repeated equivalent failures
 with no useful in-plan alternative. At10 starts close honestly/reselect.
 Default may repair local observer/route issues within scope without review.
@@ -148,12 +155,12 @@ clears STOP. C089 viewer clearance is not retroactive C095 consent. Future input
 uses live standing-authorization/common gates, no repeated foreground requests.
 If input is currently forbidden, do independent background-safe work.
 
-Latest review: `reviews/review-RE-C095-r2.md`.
-Verbatim r2 plan/ALL pre-edit reports and cycle-open revision disposition:
+Latest review: `reviews/review-RE-C095-r3.md`.
+Verbatim r3 plan/ALL pre-edit reports and cycle-open revision disposition:
 `reviews/archive/RE-C095/`. Every canonical start/report remains unchanged.
-Recovery: `reviews/transitions/RE-C095-r2-to-r3.pre-revision.json`.
-Ready REVISION receipt LAST: `reviews/transitions/RE-C095-r2-to-r3.json`.
+Recovery: `reviews/transitions/RE-C095-r3-to-r4.pre-revision.json`.
+Ready REVISION receipt LAST: `reviews/transitions/RE-C095-r3-to-r4.json`.
 Default verifies authentic strategist bridge and verify-revision, aligns sole
-STATE/NEXT at1426 preserving1411/history/lessons and ALL FOUR COMPLETED reports,
+STATE/NEXT at1428 preserving1411/history/lessons and ALL SIX COMPLETED reports,
 then revise. No closed-cycle activate/REPORTS reset/reporter. No reviewer
 activation/dispatch, new primary/driver, approval gate or project completion.

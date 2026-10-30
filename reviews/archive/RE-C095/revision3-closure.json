@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C095",
+  "superseded_revision": 3,
+  "successor_revision": 4,
+  "status": "superseded_revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1422,
+  "review_baseline": 1426,
+  "review_budget": 3,
+  "interval_counts": [
+    2,
+    2,
+    2
+  ],
+  "final_interval_iterations": [
+    1427,
+    1428
+  ],
+  "final_interval_consumed": 2,
+  "counted_iterations": 6,
+  "cycle_hard_max": 10,
+  "unused_cycle_starts": 4,
+  "iteration_range": [
+    1423,
+    1428
+  ],
+  "iterations": [
+    1423,
+    1424,
+    1425,
+    1426,
+    1427,
+    1428
+  ],
+  "completed_iteration_ids": [
+    1423,
+    1424,
+    1425,
+    1426,
+    1427,
+    1428
+  ],
+  "unfinished_iterations": [],
+  "failed_iterations": [],
+  "partial_iteration_ids": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1423,
+      "iteration_id": "Iteration1423",
+      "cycle_id": "RE-C095",
+      "started_utc": "2026-10-30T05:02:25.995513+00:00"
+    },
+    {
+      "iteration": 1424,
+      "iteration_id": "Iteration1424",
+      "cycle_id": "RE-C095",
+      "started_utc": "2026-10-30T05:32:07.777342+00:00"
+    },
+    {
+      "iteration": 1425,
+      "iteration_id": "Iteration1425",
+      "cycle_id": "RE-C095",
+      "started_utc": "2026-10-30T05:41:18.281871+00:00"
+    },
+    {
+      "iteration": 1426,
+      "iteration_id": "Iteration1426",
+      "cycle_id": "RE-C095",
+      "started_utc": "2026-10-30T05:48:10.430549+00:00"
+    },
+    {
+      "iteration": 1427,
+      "iteration_id": "Iteration1427",
+      "cycle_id": "RE-C095",
+      "started_utc": "2026-10-30T06:00:48.232918+00:00"
+    },
+    {
+      "iteration": 1428,
+      "iteration_id": "Iteration1428",
+      "cycle_id": "RE-C095",
+      "started_utc": "2026-10-30T06:04:46.943897+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1423,
+      "iteration_id": "Iteration1423",
+      "cycle_id": "RE-C095",
+      "outcome": "completed",
+      "body_sha256": "5955ed4378c9f9d1ff2472677efe2c0571f99753dd3ec6515fea0b2648946198"
+    },
+    {
+      "iteration": 1424,
+      "iteration_id": "Iteration1424",
+      "cycle_id": "RE-C095",
+      "outcome": "completed",
+      "body_sha256": "d749060f89b2690d0b3ce0f7a4320356e6f2ae020f6c31b53097d7e21e3afa3f"
+    },
+    {
+      "iteration": 1425,
+      "iteration_id": "Iteration1425",
+      "cycle_id": "RE-C095",
+      "outcome": "completed",
+      "body_sha256": "4aec99b1285f542d9ba07442fade5b41bd6c31d69588ff1ed1878b4c9cb61d41"
+    },
+    {
+      "iteration": 1426,
+      "iteration_id": "Iteration1426",
+      "cycle_id": "RE-C095",
+      "outcome": "completed",
+      "body_sha256": "d94ac391c12245ce1f7adb8555355eb9fe4d22e7a03febc49dd0aa714300af41"
+    },
+    {
+      "iteration": 1427,
+      "iteration_id": "Iteration1427",
+      "cycle_id": "RE-C095",
+      "outcome": "completed",
+      "body_sha256": "0dd42b7366b1373724f2722dae80e1d51654e611af299bb036e6c50177541b26"
+    },
+    {
+      "iteration": 1428,
+      "iteration_id": "Iteration1428",
+      "cycle_id": "RE-C095",
+      "outcome": "completed",
+      "body_sha256": "cd7c188415732a8ca5140cc86e96e3dc5e35548898c37a0e5d7f6ef8ddd9706d"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C095/task-plan-r3.md",
+      "sha256": "9c4a9517ef5b2797b7e8d92ade0c23bb1aa564898b5c7fe1f81f89bb64f22f11"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C095/iteration-reports-before-r4.md",
+      "sha256": "50a4a4fde15615d393d937b0c49101eb695b21c756e3196a5a473e1bfe42c766"
+    }
+  ],
+  "review_path": "reviews/review-RE-C095-r3.md",
+  "review_sha256": "14063245588ff086592850eb7a9a51e3f3ae8a04a460baeb3b7cd73e5f555d6d",
+  "outcome": "Post-Save file baseline repaired; original group4 current mover/presentation non-mutation at post-Load display edge remains unobserved because context copied retired object references. Same cycle/outcome, observer-only live-binding correction; all other successful behavior preserved. No product defect established.",
+  "snapshot_reconciliation": "Finalr3 plan still says four starts/next1427; report preamble contains stale r1 planned text. Actual markers preserve six completed starts1423–1428. Each interval2/3; achieved-outcome request, not exhausted budget. Harness-only failed attempts retained, not additional iteration IDs.",
+  "qualification": "Current state dictionary, readout, files/slots remain observed; mover/presentation references in post-Load semantic snapshots are stale. Retained665 tests and visual evidence do not close that observation gap.",
+  "successor_review_baseline": 1428,
+  "successor_review_budget": 3,
+  "preserved_all_five_original_groups": true,
+  "reporter_required": false
+}

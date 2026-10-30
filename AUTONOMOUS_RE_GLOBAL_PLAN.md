@@ -1266,7 +1266,7 @@ reporter/reset. No user-only blocker; UA IDs and common mode/STOP/pause/owner/
 target/input/protected-root rules unchanged;only operator clears STOP.
 G2/G5/G6 and project incomplete. LOOP/roles/drivers remain unchanged.
 
-**Current RE-C095 r2 review → r3/G2/N3**,acceptance_met:false,cycle_closed:false.
+**Historical RE-C095 r2 review → r3/G2/N3**,acceptance_met:false,cycle_closed:false.
 Preserve FOUR COMPLETED starts/reports1423–1426 and all failed harness attempts:
 cycle4/10,original baseline1422,new review1426,interval0/3,next1427/by1429.
 Prior intervals each used2/3; review requested on achieved outcome,not exhausted N.
@@ -1300,6 +1300,45 @@ preserving1411/history/lessons/four bodies,then revise. No activate/reset/report
 G2/G5/G6/project incomplete; no user-only blocker,new approval gate,role/driver
 change or perpetual C089 consent. Common live gates unchanged; only operator
 clears STOP. UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled.
+
+**Current RE-C095 r3 review → r4/G2/N3**,acceptance_met:false,cycle_closed:false.
+Preserve SIX COMPLETED starts/reports1423–1428 and failed harness attempts:
+cycle6/10,original baseline1422,new review1428,interval0/3,next1429/by1431.
+Three prior intervals used2/3 each; achieved-outcome request,not exhausted N.
+ALL FIVE original groups unchanged. No close/reset/reporter or successor task.
+
+Post-Save temporal baseline IS repaired: capture1833–1835 immediately after
+Save BEFORE Restart/Load,retained through edge/Quit; outer oracle derives from
+post-Save,both-scale files/slot/configured-save match. Startup/code0/code1/568,
+removal/reunion,fresh→saved publication,current raw readbacks,local file/slot
+comparisons,visible fail-closed/exact recovery,walk/dialogue/Quit/pins stand.
+Group4 remains PARTIAL: context_from_root443–513 copies movement/presentation
+ONCE at2190; semantic_snapshot523–554 later reads those references. Restart
+3517–3523 and Load3451/3470 REPLACE both nonlocals. Post-Load display edge thus
+compares retired mover/presentation,not current ones. Shared state/readout/files
+remain current; no product mutation defect established.
+
+Repair retained observer ONLY: sample current ordinary closure-bound objects,
+retain identity joins after publications; compare/record current semantic
+state (only _last_tick excluded),selection/destinations/both files around the
+EXISTING repeated refresh and ONE edge/exact restoration/same-refresh retry.
+Keep post-Save baseline unchanged and ONE connected BOTH-scale ordinary route
+with visual inspection in the SAME milestone. No extra faults/source/save
+matrix,new checker floor,product change absent defect,or automatic separate
+visual/suite start.1424/1426/1428 fragmentation and stale observer references
+are the bottleneck; retained665 tests cannot close live-object observations.
+Optimization UNMEASURED;28.26s has no matched baseline.
+
+Review:reviews/review-RE-C095-r3.md; r3 archive/disposition:reviews/archive/RE-C095/.
+Recovery:reviews/transitions/RE-C095-r3-to-r4.pre-revision.json.
+Ready REVISION receipt LAST:reviews/transitions/RE-C095-r3-to-r4.json.
+Parent verifies authentic bridge/verify-revision,aligns sole STATE/NEXT1428
+preserving1411/history/lessons/six canonical bodies,then revise. No activate/
+reset/reporter. Initial proposed closure/terminal-restart selection withdrawn;
+not an authorized successor. G2/G5/G6/project incomplete. No user-only blocker.
+UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled;LOOP unchanged.
+Common mode/STOP/pause/owner/target/protected-root rules unchanged;only operator
+clears STOP. No new approval gate,role/driver change or perpetual C089 consent.
 
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,

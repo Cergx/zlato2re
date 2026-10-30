@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C095-r3-to-r4",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C095",
+  "next_cycle": "RE-C095",
+  "decision": "revise_approach",
+  "superseded_revision": 3,
+  "next_revision": 4,
+  "review_budget": 3,
+  "review_baseline": 1428,
+  "preserved_iterations": [
+    1423,
+    1424,
+    1425,
+    1426,
+    1427,
+    1428
+  ],
+  "review_path": "reviews/review-RE-C095-r3.md",
+  "review_sha256": "14063245588ff086592850eb7a9a51e3f3ae8a04a460baeb3b7cd73e5f555d6d",
+  "disposition_path": "reviews/archive/RE-C095/revision3-closure.json",
+  "disposition_sha256": "af06b39c8063e8f208a9a1b1ff20f4917080df1c5580789dd3cf52dd91ebf431",
+  "next_plan_sha256": "ab19832186212ad1c1ec987607e38974c623a4c89c59231ab87fcd851753f031",
+  "global_plan_sha256": "bda2e629cb0983cefc92c40dcccb59182baded9c32c44cfb3169253a219977e8",
+  "user_actions_sha256": "d36e821d6599fadb9d89ff005f23e68013658d02f9f7709a216a267c76f9c561",
+  "reports_sha256": "6605d1dca2615879c1d1e20387b402f044cac57f0a6bfa71fd03ce1038a2a98b",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C095/task-plan-r3.md",
+      "sha256": "9c4a9517ef5b2797b7e8d92ade0c23bb1aa564898b5c7fe1f81f89bb64f22f11"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C095/iteration-reports-before-r4.md",
+      "sha256": "50a4a4fde15615d393d937b0c49101eb695b21c756e3196a5a473e1bfe42c766"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C095/revision3-closure.json",
+      "sha256": "af06b39c8063e8f208a9a1b1ff20f4917080df1c5580789dd3cf52dd91ebf431"
+    }
+  ],
+  "reporter_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "required_parent_action": "Verify actual specialist bridge receipt, bind real agent_id, verify-revision, align sole factual STATE/NEXT at1428, then revise. No activate/reset/reporter; keep all six completed starts and canonical bodies.",
+  "remaining_dependency": "Current movement/presentation identity and non-mutation at existing post-Load display edge; observer currently samples retired objects. Post-Save baseline repaired; no product defect established."
+}
