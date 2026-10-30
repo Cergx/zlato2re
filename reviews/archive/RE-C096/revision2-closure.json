@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C096",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "superseded_revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1430,
+  "review_baseline": 1432,
+  "review_budget": 3,
+  "interval_counts": [
+    2,
+    2
+  ],
+  "final_interval_consumed": 2,
+  "counted_iterations": 4,
+  "cycle_hard_max": 10,
+  "unused_cycle_starts": 6,
+  "iteration_range": [
+    1431,
+    1434
+  ],
+  "iterations": [
+    1431,
+    1432,
+    1433,
+    1434
+  ],
+  "completed_iteration_ids": [
+    1431,
+    1432,
+    1433,
+    1434
+  ],
+  "unfinished_iterations": [],
+  "failed_iterations": [],
+  "partial_iteration_ids": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1431,
+      "iteration_id": "Iteration1431",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T06:40:15.108088+00:00"
+    },
+    {
+      "iteration": 1432,
+      "iteration_id": "Iteration1432",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T07:06:10.574128+00:00"
+    },
+    {
+      "iteration": 1433,
+      "iteration_id": "Iteration1433",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T07:18:18.271104+00:00"
+    },
+    {
+      "iteration": 1434,
+      "iteration_id": "Iteration1434",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T07:24:06.097339+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1431,
+      "iteration_id": "Iteration1431",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "acfa3dbd0ccdc047623a27b1752b6c60812a398f467be36ea8d58e88cf9e4a42"
+    },
+    {
+      "iteration": 1432,
+      "iteration_id": "Iteration1432",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "e3b23992e22c163d63a095d2122946e830e1358bfad9251b182e635db487edf1"
+    },
+    {
+      "iteration": 1433,
+      "iteration_id": "Iteration1433",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "29ea15c880797175e68b40cee988eb60cfaba8eb2b1f774f93ca91ef06ac0893"
+    },
+    {
+      "iteration": 1434,
+      "iteration_id": "Iteration1434",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "729ae55fd5c905886d2c23e6eb2c9bb7f5271f34539314b323cd99f861e9b6d7"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C096/task-plan-r2.md",
+      "sha256": "a74b2ac1a1a4d7bce55d5850b61145120264450ba187f2e8215b8ee7a91468a1"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C096/iteration-reports-before-r3.md",
+      "sha256": "f7e7ac656cace0ccef47f610f978381c3205ea1af2a8cb1837ced818a273da42"
+    }
+  ],
+  "review_path": "reviews/review-RE-C096-r2.md",
+  "review_sha256": "75b81ce35341b930bdd85517053bc6d58adb7260a6db528b6d390e82881b3a8a",
+  "outcome": "Private complete data-only restart preparation and useful real CLI route supported. Original ordinary preparation fault/retry, full snapshot/identity refusal joins and execution/document envelope remain incomplete; same cycle r3 consolidates these gates.",
+  "snapshot_reconciliation": "r1 and r2 each consumed2/3; current review is early achieved-outcome request, not spent N3. Preserve all four completed starts/reports, including observer-only1434.",
+  "successor_review_baseline": 1434,
+  "successor_review_budget": 3,
+  "preserved_all_five_original_groups": true,
+  "reporter_required": false
+}

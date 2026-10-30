@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C096-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C096",
+  "next_cycle": "RE-C096",
+  "decision": "revise_approach",
+  "superseded_revision": 2,
+  "next_revision": 3,
+  "review_budget": 3,
+  "review_baseline": 1434,
+  "preserved_iterations": [
+    1431,
+    1432,
+    1433,
+    1434
+  ],
+  "review_path": "reviews/review-RE-C096-r2.md",
+  "review_sha256": "75b81ce35341b930bdd85517053bc6d58adb7260a6db528b6d390e82881b3a8a",
+  "disposition_path": "reviews/archive/RE-C096/revision2-closure.json",
+  "disposition_sha256": "c7040bd60272493b35c2cd9790eed29f13c9b7f7375822d0fab57292b1c9ef2b",
+  "next_plan_sha256": "59f03cec93c1a0bcb4b41da1053f3932187c51fda45e80bef8f45793d7bdfff6",
+  "global_plan_sha256": "fc0a9b54cdd69cd7a2f43eaa6d78b952ce30fc9db21523889b07e3a64add77a8",
+  "user_actions_sha256": "2eec0e7064dfa921bffbe7e4f375eba879eda8a6841414242d84e44da44b4c9e",
+  "reports_sha256": "dcf2bd3372e9e1d5628ba5a0546ce7166c67d9c1ec8edc376b2c9f95f1ca2fdc",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C096/task-plan-r2.md",
+      "sha256": "a74b2ac1a1a4d7bce55d5850b61145120264450ba187f2e8215b8ee7a91468a1"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C096/iteration-reports-before-r3.md",
+      "sha256": "f7e7ac656cace0ccef47f610f978381c3205ea1af2a8cb1837ced818a273da42"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C096/revision2-closure.json",
+      "sha256": "c7040bd60272493b35c2cd9790eed29f13c9b7f7375822d0fab57292b1c9ef2b"
+    }
+  ],
+  "reporter_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "required_parent_action": "Verify authentic specialist bridge role/definition/execution/actual usage/nonempty result, bind actual agent_id, verify-revision, align sole STATE/NEXT at1434 to r3/G2/N3 baseline1430/review1434 count4/10 interval0/3 next1435/by1437, then revise. Preserve all four canonical completed reports and earlier accounting. No activate/reset/reporter.",
+  "remaining_dependency": "ONE joined ordinary-loop preparation-edge failure/exact restoration/same-command retry plus full snapshot/identity/file refusal gates, strict-reader represented-field join and complete finite execution/stream observation. Keep repaired private data-only product and supported route.",
+  "verification": {
+    "archives_byte_exact": true,
+    "original_five_groups_unchanged": true,
+    "reports_only_metadata_changed": true,
+    "protected_files_unchanged": true,
+    "reviewer_raw_joins_reconstructed": true
+  },
+  "accounting_correction": "r2 used2/3, early achieved-outcome request; not an exhausted mandatory N3 checkpoint.1434 result has8 checks and no post-pins; preserve its canonical completed body with factual qualification in STATE."
+}

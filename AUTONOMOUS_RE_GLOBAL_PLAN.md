@@ -1425,6 +1425,40 @@ UA-C023-ATTACH optional/dormant,UA-OMO-VERSION fulfilled. Stable LOOP and
 roles/drivers/STOP/mode/owner/input/protected-root boundaries unchanged.
 Only operator clears STOP;C089 clearance not perpetual.
 
+**RE-C096 r2 review → r3/G2/N3**,acceptance_met:false,cycle_closed:false.
+Preserve ALL four COMPLETED starts/reports1431–1434,4/10,original baseline1430,
+new review1434,interval0/3,next1435/review≤1437,six ceiling starts remain.
+R1/r2 each used2/3; this is early achieved-outcome review,not spent N3.
+Private data-only scratch entry/transplant and removed person-art dependency
+are supported. Retained real routes prove parked post-Save byte capture,two
+restarts,authored removal/walking/pan/current-marker talk,discriminating Load,
+and absent-file Restart→EOF. Reviewer reconstructed BOTH full printed fresh
+records/payloads and represented raw saved-document joins; keep those gains.
+Full acceptance remains unmet: no ordinary preparation fault/retry or active
+Restart refusal/full invariant brackets; no fresh-vs-retired identity records
+or strict-reader result join.1434 has before-only pins and EIGHT checks,not
+stable pre/post/ten. Tk-import refusal does not observe all later GUI/audio/
+process startup. These are checker/report gaps,not reproduced product faults.
+R3 consolidates original acceptance in ONE real run()/stdin envelope with
+passive full snapshot/identity/import/process observer,ONE reached edge-only
+fault/exact restoration/SAME ordinary retry,strict saved-document joins and
+complete finite execution/stream envelope. No new subsystem,person-art,
+source-refusal matrix,per-assertion start or checker-floor increase. Existing
+page15090 reply15088 is NOT offered; no unsupported reunion expansion.
+Optimization UNMEASURED;5s has no matched baseline. PORT_ONLY,not native New
+Game/AI/actor/world/save parity;G2/G5/G6/project incomplete. C095/94/93 unchanged.
+Review:reviews/review-RE-C096-r2.md; verbatim r2/pre-edit reports/disposition:
+reviews/archive/RE-C096/. Recovery:
+reviews/transitions/RE-C096-r2-to-r3.pre-revision.json.
+Ready REVISION receipt LAST:reviews/transitions/RE-C096-r2-to-r3.json.
+Parent verifies actual bridge/verify-revision,aligns sole STATE/NEXT1434 then
+revise,preserving all canonical bodies/1411/history/136 lessons/accounting.
+No closed-cycle activate,reset,reporter or user-only blocker/new approval gate.
+UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled. LOOP/roles/drivers/
+STOP/mode/owner/input/protected roots unchanged;only operator clears STOP;
+C089 input clearance is not perpetual.
+
+
 
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,

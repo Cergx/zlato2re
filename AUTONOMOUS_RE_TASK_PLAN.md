@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C096","revision":2,"status":"active","type":"Foreground-free calculated RL_5 terminal restart","global_milestone":"G2","baseline_iteration":1430,"review_baseline":1432,"N":3,"latest_review":"reviews/review-RE-C096-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C096","revision":3,"status":"active","type":"Foreground-free calculated RL_5 terminal restart","global_milestone":"G2","baseline_iteration":1430,"review_baseline":1434,"N":3,"latest_review":"reviews/review-RE-C096-r2.md"} -->
 
 # RE-C096 — Restart the calculated RL_5 terminal session
 
@@ -12,12 +12,12 @@ dialogue lifecycle with the source-backed initial page. The same process can
 play again or explicitly Load its saved nondefault branch. No Tk, audio,
 foreground access or game process is needed.
 
-C096r2/G2/N3, original baseline1430, review baseline1432. Preserve both
-COMPLETED starts/reports1431/1432:2/10, interval0/3, next1433, mandatory
-review by1435; hard maximum10 unique substantive starts including failures.
-R1 used2/3: early achieved-outcome review, not an exhausted N3 interval.
+C096r3/G2/N3, original baseline1430, review baseline1434. Preserve ALL four
+COMPLETED starts/reports1431–1434:4/10, interval0/3, next1435, mandatory
+review by1437; six ceiling starts remain, failures/interruption also count.
+R1 and r2 each used2/3: early achieved-outcome requests, not spent N3.
 All FIVE original acceptance groups below remain unchanged and unmet in full.
-No cycle close, report reset or closed-cycle reporter.
+No cycle close, report reset, successor activation or closed-cycle reporter.
 
 C095 CLOSED COMPLETED finalr4/G2: eight COMPLETED starts1423–1430,8/10,
 four intervals2/3, two ceiling starts unused. ALL FIVE original LIVE readout
@@ -25,50 +25,63 @@ groups accepted at BOTH fitted scales. Preserve every canonical report,
 failed harness attempt and prior revision disposition; no historical rewrite.
 C094/C093 and earlier verdicts unchanged; G2/G5/G6/project incomplete.
 
-## Why this distinct next action
+## Why the same outcome remains open
 
-The viewer has accepted configured fresh RL_5 Restart. The terminal now
-exposes restart and its real connected child shows two fresh resets, authored
-play and walking. R1 did not finish the original consumer contract: baseline
-read after child exit, nondiscriminating Load, no post-walk talk, incomplete
-ordinary fault/refusal/provenance joins. Implementation stages fields on live
-self with rollback and requires unused viewer entity art. R2 repairs those
-dependencies and the connected proof, not a new outcome or renamed campaign.
-No native New Game, natural actor admission or parked-source campaign.
+R2 repaired data-only fresh preparation and private scratch entry before
+publication; terminal no longer requires discarded person art. Both real
+routes prove mid-Save byte capture, two restarts, authored progress, settled
+walking/current-camera talk, discriminating party/order/override Load and
+absent-path Restart→EOF. Reviewer raw reconstruction joins BOTH full printed
+restart records/payloads to the independent fresh child. Keep these gains.
+
+R2 did NOT deliver a preparation fault through ordinary stdin/run(), observe
+active-page refusal there, or join full snapshot/live identity/file gates
+around refusals. Mutable identities are not in the alleged full join. Load
+joins pre-Save inspect rather than strict-reader output; 1434 omits post-pins
+and retains eight checks, not ten. See r2 review for exact retained support
+and corrections. These are original acceptance gaps, not a new subsystem.
 
 ## Required-input producers and connected work
 
-1. Repair the existing restart preparation boundary. `_restart_session`
-   currently assigns live mover/fields/lifecycle before fallible `_enter`,
-   then rolls back. Prepare the complete fresh data/page/lifecycle privately
-   through reused entry validation and publish once; no copied validator,
-   second policy/startup cache or old-state rollback after partial publication.
-   Reuse configured save/PAK/roster/name/movement inputs. The viewer fresh
-   helper also prepares unused entity presentation; separate data-only
-   preparation as needed and migrate affected callers cleanly. No required
-   person-art/GUI presentation, Tk or audio for terminal Restart.
-2. Repair the retained ordinary stdin/stdout envelope as one connected route,
-   not one start per edge: nondefault authored progress→Save→pause delivery
-   and capture raw checkpoint bytes BEFORE restart→two restart/play transitions
-   including settled walking/current-camera talk/reunion→genuinely DIFFERENT
-   supported live state→ordinary Load→quit. Compare fresh initial page/offered
-   payload, full supported state and new mutable identities to independently
-   observed configured startup. Join loaded fields to the strict-reader saved
-   document, including movement and named policy/flag/roster/overrides; a no-op
-   Load must fail the comparison. Do not privately seed page/roster.
-3. Observe existing active/malformed refusals and ONE real preparation edge
-   failure/exact callable restoration/SAME ordinary restart retry in the child.
-   Public-mover direct API unsettled probe is allowed and must be labelled.
-   Join full supported snapshots/live identity/file bytes or explicit absence.
-   Add an absent-file restart→EOF route, not inspect-only EOF. Retain real OS
-   PIDs and complete streams, finite execution pre/post source/config/consumed
-   input pins and exact observer identity; observe the no Tk/audio/game limit,
-   not merely absence of a marker in stdout. Reuse existing ordinary-loop
-   envelope conventions. Keep historical failed attempts and corrections.
-4. Keep implementation, actual consumer smoke, affected behavioral checks and
-   README truth aligned in the same meaningful milestone. No unchanged-product
-   suite-only/visual-only start, checker-floor increase or new refusal matrix.
-   Default may repair local observers/routes/methods in-plan without review.
+1. Reuse the repaired product and existing configured PAK/save/movement/name
+   inputs. Do not repeat private-preparation factoring, add person art or
+   recertify C095. Inspect sources when an observer discrepancy arises; change
+   implementation only for a demonstrated defect, in the same milestone.
+2. Consolidate ONE ordinary-loop envelope using existing conventions. A passive
+   observer may record full session.snapshot(), retain old/live references for
+   `is` checks and observe imports/audio/process startup. It must not choose
+   replies, seed pages/rosters, bypass admission or implement the action.
+   Preserve the connected authored progress→Save→immediate parked byte gate→
+   two Restart/play transitions→settled walk/current-camera talk→genuinely
+   different supported live branch→Load→Quit. Join full printed fresh payload/
+   state AND observed fresh-versus-retired mutable identities. Generation1
+   matching fresh startup is valid; no increasing-generation requirement.
+3. In that SAME ordinary child deliver active-page and malformed refusals,
+   then ONE reached preparation-edge fault with named refusal, FULL before/
+   after snapshot/live identity/configured bytes or absence, exact callable
+   restoration and SAME ordinary restart retry through run()/stdin. Reuse
+   edge-only wrappers; no synthetic whole-command replacement/new matrix.
+   Direct unsettled probe is allowed because CLI walking is synchronous;
+   use the public mover if claiming it, otherwise label direct state setup.
+4. Execute the EXISTING strict checkpoint reader and join its saved document
+   to all represented loaded fields: world/float/cell/heading/camera/follow,
+   roster, overrides, named stored order and missing-vs0 flag. A no-op Load
+   must fail; keep supported state genuinely different without private seeding.
+   Current-camera talk opens bounded page15090/reply15088; that reply is NOT
+   offered. Observe existing entry effects/roster without adding an unsupported
+   reunion selection just for acceptance. Keep absent-file Restart→EOF.
+5. Retain complete stdin/stdout/stderr, argv, real PID/exit and exact observer/
+   launcher identity, including the Tk guard child if reused. Capture finite
+   pre/post product/configuration/consumed PAK/save/movement/name inputs and
+   checkpoint gates; do not call before-only pins stable pre/post. Observe
+   no GUI/audio/game startup passively in the ordinary route, not marker
+   absence or pre-import guard alone. No actual GUI/audio/game launch needed.
+   Preserve failed attempts and explicitly qualify post-run corrections.
+
+Finish the joined original acceptance in one meaningful milestone, including
+any necessary defect repair, affected checks and truthful README/evidence.
+Default may repair local observers/routes/methods without another review.
+No isolated identity/pin/suite/visual start or permanent checker-floor increase.
 
 ## Observable intended-consumer acceptance
 
@@ -106,21 +119,21 @@ No native New Game, natural actor admission or parked-source campaign.
 
 ## Verification, boundaries and checkpoint
 
-Focused behavioral tests only for uncertain atomicity/fresh-versus-old lifecycle
-edges, following existing conventions; no wording/wiring/source-text tests or
-new checker floor. Run affected existing tests after all edits and the actual
-CLI smoke in the same milestone. If shared viewer semantics change, exercise
-the changed ordinary viewer path under live safety gates; do not rerun all
-C095 arms as a new requirement. An unchanged-product visual/full-suite-only
-iteration is not planned work. No speculative optimization; require matched
-baseline or say UNMEASURED.
+Use existing behavioral checks for changed behavior; no wording/wiring/source-
+text tests or new checker floor. Exercise the actual ordinary CLI route in
+the same milestone; unit tests never replace the consumer. Original unmet
+acceptance may require an observer-only milestone, but not one start per
+missing assertion or unchanged-product suite/visual recertification. No
+viewer run unless a demonstrated shared behavioral change requires it, then
+use current live safety gates. No speculative optimization: matched baseline
+or UNMEASURED.
 
 No new schema, slot selector, preview, party command/order, policy evaluation,
 AI/follow/combat/native actor/world/reset behavior, unrestricted VM, travel,
 trade/door/equipment or parked campaign. Keep existing source-backed support
 limits explicit. Ordinary load/save semantics remain unchanged.
 
-Review by1435/N3 or early only on achieved outcome, materially invalidated
+Review by1437/N3 or early only on achieved outcome, materially invalidated
 route/scope, necessary protected-file change or repeated equivalent failures
 with no useful in-plan alternative. Local method/harness repair needs no
 review. At10 starts close honestly/reselect; no renamed continuation.
@@ -133,16 +146,16 @@ is not perpetual. This CLI outcome is background-safe, no new user gate.
 
 ## Transition handoff
 
-Review:`reviews/review-RE-C096-r1.md`.
-Verbatim r1 plan/pre-edit ALL reports and cycle-open revision disposition:
-`reviews/archive/RE-C096/`.
-Recovery:`reviews/transitions/RE-C096-r1-to-r2.pre-revision.json`.
-Ready REVISION receipt LAST:`reviews/transitions/RE-C096-r1-to-r2.json`.
+Review:`reviews/review-RE-C096-r2.md`.
+Verbatim r2 plan/pre-edit ALL reports and cycle-open revision disposition:
+`reviews/archive/RE-C096/`; prior r1 archives/disposition remain immutable.
+Recovery:`reviews/transitions/RE-C096-r2-to-r3.pre-revision.json`.
+Ready REVISION receipt LAST:`reviews/transitions/RE-C096-r2-to-r3.json`.
 Default verifies authentic specialist bridge and verify-revision, aligns sole
-STATE/NEXT at1432 (r2,original baseline1430/review1432,2/10,interval0/3,
-next1433/review≤1435), then revise. Preserve1431/1432 canonical COMPLETED
-bodies,1411/history/136 lessons and all earlier accounting. Qualify r1's
-baseline/full-acceptance claims factually without rewriting canonical bodies.
+STATE/NEXT at1434 (r3,original baseline1430/review1434,4/10,interval0/3,
+next1435/review≤1437), then revise. Preserve1431–1434 canonical COMPLETED
+bodies,1411/history/136 lessons and all earlier accounting. Add factual
+qualifications of old full-identity/pin/fault/10-check claims, not report rewrites.
 No activate, REPORTS reset or closed-cycle reporter. C095/C094/C093 remain
 CLOSED COMPLETED; G2/G5/G6/project incomplete. Reviewer does not activate,
 dispatch, edit STATE/status/RESULTS_RU or start a primary/driver.
