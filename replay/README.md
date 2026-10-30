@@ -1597,15 +1597,18 @@ without creating a file. Exact acceptance:
 `runs/iteration1433-c096-r2-staged/acceptance.json`.
 Iteration1435 re-drove the route under a project-local guarded authoritative
 copy with active-page/malformed refusals and a transient guarded
-`scripts.pak` removal joined by FULL inspection records (state + live
-identities preserved; byte-exact restore against the authoritative
-original; same ordinary restart retried successfully), a strict-reader
-field-by-field Load join, and pre/post finite pins. Iteration1437 observed
-the same route in 18 genuine `run()` segments with full `snapshot()` and
-`id()` identity brackets around every refusal/failure plus an external
-tasklist module snapshot of a parked child (no tk/tcl/audio/game/DXWnd
-modules). Exact acceptance: `runs/iteration1435-c096-r3-envelope/` and
-`runs/iteration1437-c096-r4-observer/`.
+`scripts.pak` removal (printed-inspection equality around refusal/failure;
+restore compared against the guarded path itself in that run; same ordinary
+restart retried successfully), a strict-reader field-by-field Load join, and
+pre/post finite pins. Iteration1437 observed the same route in 18 genuine
+`run()` segments with full printed-inspection equality and integer-`id()`
+brackets plus an external tasklist module snapshot of a parked child (no
+tk/tcl/audio/game/DXWnd modules). Iteration1439 repairs those two records:
+persisted full `snapshot()` dicts per segment, retained-reference `is`
+comparisons, and the restore comparison against the authoritative
+`C:\re\zlato2game` original. Exact acceptance:
+`runs/iteration1439-c096-r5-joined/acceptance.json` (supersedes the
+1435/1437 observer records for the identity/restore claims above).
 
 Admission is re-resolved from the configured packaged level per load, not
 from mutable live membership, so a valid load while currently absent

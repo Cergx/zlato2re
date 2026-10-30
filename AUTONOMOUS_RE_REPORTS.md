@@ -426,3 +426,40 @@ README lines); no behavior change.
 Calculated PORT_ONLY only; no native parity. G2/G5/G6/project incomplete.
 Review by1439; no cycle close/reset.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1439, "iteration_id": "Iteration1439", "cycle_id": "RE-C096", "started_utc": "2026-10-30T08:14:10.140018+00:00"} -->
+
+<!-- re-report {"iteration": 1439, "iteration_id": "Iteration1439", "cycle_id": "RE-C096", "outcome": "completed", "body_sha256": "b3d2c31aee53080f50471c32b5b0c1a963a269ce133ff38dd9c5e21be6ad00ea"} -->
+# Iteration1439 — RE-C096 r5 joined observer repair (COMPLETED)
+
+Durable start `2026-10-30T08:14:10.140018+00:00`; cycle RE-C096 r5/G2/N2,
+baseline1430/review1438, review by1440. Observer + docs only; no product
+or test change (1433 product bytes unchanged).
+
+## Repairs (r4 review gaps, all confirmed and fixed)
+
+- Circular restore comparison FIXED: the eaten `del`-redirect line is
+  restored, so `real_scripts` genuinely resolves to
+  `C:\re\zlato2game\Data\scripts.pak` (sha 25c2cf44...); drift/restore
+  asserts now compare guarded bytes against the authoritative original.
+- Full `snapshot()` dicts persisted per segment in `acceptance.json`
+  (`full_snapshots_persisted`).
+- Retained live object references with `is` comparisons for restart
+  replacement, both refusal brackets, fault bracket and second-restart
+  retry (not integer ids alone).
+- Malformed refusal: whole-record equality (was field-subset).
+  Second restart: fresh-vs-retired `is` distinction + content equality
+  with the first restart.
+- README tempered to the exact record: 1435/1437 claims qualified, 1439
+  record named as superseding for identity/restore.
+
+## Result (`runs/iteration1439-c096-r5-joined/acceptance.py` PASS)
+
+8 checks true (7 observer + pins_after with extended inputs), 18
+segments, parked-child module snapshot clean. No product/test change.
+
+## Scope
+
+Calculated PORT_ONLY only; no native parity. G2/G5/G6/project incomplete.
+Review by1440; no cycle close/reset.
+<!-- /re-report -->
