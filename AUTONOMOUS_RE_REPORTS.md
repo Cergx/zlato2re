@@ -132,3 +132,40 @@ around the new choice in the real child.
 Calculated PORT_ONLY only; native selected-reply behavior unclaimed.
 G2/G5/G6/project incomplete. Review by1443.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1443, "iteration_id": "Iteration1443", "cycle_id": "RE-C097", "started_utc": "2026-10-30T09:07:01.610648+00:00"} -->
+
+<!-- re-report {"iteration": 1443, "iteration_id": "Iteration1443", "cycle_id": "RE-C097", "outcome": "completed", "body_sha256": "7d0ee9d04d9558295663212e785ec206b2932023c4b2820b9dba0502c4443ba7"} -->
+# Iteration1443 — RE-C097 r2 continuous reunion envelope (COMPLETED)
+
+Durable start `2026-10-30T09:07:01.610648+00:00`; cycle RE-C097 r2/G2/N3,
+baseline1440/review1442, review by1445. Observer-only; no product/test
+change (1441 bytes unchanged). Pipe-fed continuous run() under guarded
+copy; no Tk/audio/foreground/game/DXWnd/native writes.
+
+## Viability finding (recorded)
+
+Traced OS file reads on the reunion choice AND talk paths: zero
+pak/save/config reads after startup (fully in-memory). No file fault can
+honestly fire on the 15088 selection itself. The envelope therefore faults
+the restart preparation inside the reunion route (which re-reads guarded
+inputs — proven pattern) and keeps the 15088 effect edge at the sibling
+unit regression with exact-callable restore. Stated here so the absence
+of a 15088 file-fault arm is a measured limit, not an omission.
+
+## Envelope (`runs/iteration1443-c097-r2-reunion/` PASS, 6/6, 32 bounds)
+
+ONE continuous run() banner-to-quit, return 0: order → save → [mid-run
+1208B d2b9928e] → re-entry talk → removal → walk[57,69] → pan → talk →
+wrong-row + active-talk refusals (record gates) → 15088 applies close +
+povtor=10.0, member retained → walk to NEW settled cell [71,88] → pan
+(camera [136,294]) → talk (opens 886, no duplicate) → dismiss →
+closed-choice refusal → guarded scripts.pak fault/refusal/restore/retry →
+fresh restart → quit, bytes stable throughout. Both restarts replace live
+identities (`is`) and match startup; pins stable pre/post.
+
+## Scope
+
+Calculated PORT_ONLY only; native selected-reply behavior unclaimed.
+G2/G5/G6/project incomplete. Review by1445.
+<!-- /re-report -->
