@@ -233,3 +233,37 @@ the same edge in-process with live-identity joins.
 Calculated PORT_ONLY only; native selected-reply behavior unclaimed.
 G2/G5/G6/project incomplete. Review by1447.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1446, "iteration_id": "Iteration1446", "cycle_id": "RE-C097", "started_utc": "2026-10-30T09:22:37.926511+00:00"} -->
+
+<!-- re-report {"iteration": 1446, "iteration_id": "Iteration1446", "cycle_id": "RE-C097", "outcome": "completed", "body_sha256": "77e21633cd5b51395f2451a99b75477f6843f92f8e39e0ddad8d75eab1007272"} -->
+# Iteration1446 — RE-C097 r3 natural no-restart route (COMPLETED)
+
+Durable start `2026-10-30T09:22:37.926511+00:00`; cycle RE-C097 r3/G2/N3,
+baseline1440/review1444, review by1447. Observer-only; no product/test
+change (1441 bytes unchanged). Ordinary real children; no Tk/audio/
+foreground/game/DXWnd/native writes.
+
+## Route (`runs/iteration1446-c097-r3-natural/` PASS, 5 checks)
+
+One ordinary real OS child (PID20836, recorded argv/executable), exit 0,
+empty stderr, zero unexpected refusals: order(3,1,1) → inspect → save →
+[MID-RUN 1208B d2b9928e while parked] → current-marker re-entry talk(886)
+→ removal(2,1) → walk[57,69] → pan → stale-marker refusal → current
+talk → 15088 offered ONLY on 15090 → row 1 applies close + povtor=10.0
+with the member retained AND the stored code-1 order retained → walk to a
+new cell → pan → talk(886) → dismiss → closed-choice refusal → quit.
+Five inspections joined (all settled; first and last carry stored code1).
+Checkpoint bytes stable from mid-run capture through quit. Absent child
+(PID22412) EOF clean with no file. Pins stable pre/post.
+
+Source crosswalk recorded in the harness: entry page (15090,15088) with
+offered (15088,) on the admitted member with overrides {4.0,2.0}
+evaluates to source close, empty keys, exactly ((povtor,10.0),), no
+party/policy/item commands.
+
+## Scope
+
+Calculated PORT_ONLY only; native selected-reply behavior unclaimed.
+G2/G5/G6/project incomplete. Review by1447.
+<!-- /re-report -->
