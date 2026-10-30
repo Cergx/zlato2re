@@ -63,3 +63,64 @@ No user-only blocker/new approval gate;UA-C023-ATTACH optional/dormant;
 UA-OMO-VERSION fulfilled. Common STOP/pause/mode/owner/target/input/protected
 roots unchanged;only operator clears STOP;C089 clearance not perpetual.
 Continue existing authorized native primary only after reporting/live gates.
+
+<!-- re-start {"iteration": 1431, "iteration_id": "Iteration1431", "cycle_id": "RE-C096", "started_utc": "2026-10-30T06:40:15.108088+00:00"} -->
+
+<!-- re-report {"iteration": 1431, "iteration_id": "Iteration1431", "cycle_id": "RE-C096", "outcome": "completed", "body_sha256": "acfa3dbd0ccdc047623a27b1752b6c60812a398f467be36ea8d58e88cf9e4a42"} -->
+# Iteration1431 — RE-C096 r1 terminal restart (COMPLETED)
+
+Durable start `2026-10-30T06:40:15.108088+00:00`; cycle RE-C096 r1/G2/N3,
+baseline/review1430, review by1433. Foreground-free stdin/stdout consumer
+only; no Tk/audio/foreground, no native game/DXWnd.
+
+## Implementation
+
+- `replay/zemfira_terminal.py::_restart_session`: explicit `restart` at a
+  closed, settled boundary. Fresh session prepared privately via the
+  configured producer
+  `input_play._rl5_fresh_restart_candidate('rl_5', native_snapshot_id,
+  (levels, scripts, sdb), persons, CONTROLLED_ACTOR_BINDING, movement)`;
+  presentation inputs (`persons.pak`, controlled-actor binding) load lazily
+  so Load-only guarded-copy sessions without `persons.pak` keep working.
+- Publication is atomic: fresh movement/dialogue lifecycle staged on the
+  live object, then `_enter(initial=True)` runs the same validated initial
+  entry contract as startup (source/format/effect/delivery checks). Any
+  failure restores the stashed movement/fields/rows/delivery/presentation/
+  page/offered/entry-count/resumed/reentry/resume/clock snapshot; refusal
+  messages report `state unchanged` vs `state changed unexpectedly`.
+- Restart clears policy/flags/overrides (`{}`, roster re-admitted, policy
+  unknown), reentry (`None`), resume (`False`), driver clock (`0`), route
+  diagnostics (fresh movement), and resets delivery/presentation generation
+  agreement; `resumed` flag cleared (set only by Load). Restart never reads
+  the checkpoint file: it is not Load.
+- Dispatcher + `_print_help` wired: `restart` listed with the closed/settled
+  boundary contract and the never-reads-checkpoint limit.
+
+## Verification
+
+- Consumer smoke (foreground-free, real stdin/stdout, no Tk):
+  - `dismiss → restart → inspect`: prints `Restarted the configured
+    calculated RL_5 session (PORT_ONLY; not a native New Game).` then the
+    fresh initial page `0x376` with offered `(6645, 4391)`; roster
+    re-admitted, overrides `{}`, policy unknown/NO_POLICY.
+  - Removal branch (`2→1→1→dismiss`, overrides `{L23_zevfira_povtor: 4.0}`,
+    roster empty) then `restart`: back to admitted roster, overrides `{}`,
+    initial page `(886, 892, 6645, 4391)`.
+  - Order branch (`3→1→1`, stored code1 CMD_ALLY_ALL_TARGET/POLICY_SET)
+    then `restart`: policy cleared to unknown/NO_POLICY, initial page.
+  - Refusals preserve state: open page, `restart extra`, unsettled movement
+    (via public `command_screen`) all refuse with the snapshot equal.
+- Focused suite `python -B -m unittest tests.test_zemfira_terminal`: 31
+  tests OK (55.7s), incl 2 new restart tests:
+  - `test_actual_process_restart_replaces_stored_order_with_fresh_initial`
+    (real-subprocess order branch → restart → fresh initial join);
+  - `test_restart_refusals_preserve_live_session` (argument/open-page/
+    unsettled refusals + atomic replace + initial-page join).
+- Floor updated: `tests/run_all.py` `test_zemfira_terminal.py` 29→31.
+- `python tools/validate_evidence.py`: 1730 files, failures 0.
+
+## Scope
+
+Calculated PORT_ONLY only; no native parity. G2/G5/G6/project incomplete.
+Review by1433 (mandatory checkpoint next); no cycle close/reset.
+<!-- /re-report -->

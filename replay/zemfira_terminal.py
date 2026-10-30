@@ -99,13 +99,14 @@ class ZemfiraTerminalSession:
         self.levels = Pak(os.path.join(data, 'levels.pak'))
         self.scripts = Pak(os.path.join(data, 'scripts.pak'))
         self.sdb = Pak(os.path.join(data, 'sdb.pak'))
+        self._persons = None
+        self._actor_binding = None
         binding = authored_dialogue(self.levels, self.scripts)
         if (binding.get('person_id') != ZEMFIRA_PERSON_ID
                 or binding.get('appearance_resource') != ZEMFIRA_RESOURCE
                 or binding.get('dialogue_member') != ZEMFIRA_DIALOGUE_MEMBER):
             raise ValueError('configured level person does not bind the admitted D143 graph')
         verify_ally_cross_reference(self.scripts)
-
         self.hero_party_members = admitted_hero_party(
             self.levels, ZEMFIRA_LEVEL, ZEMFIRA_PERSON_ID).members
         self.zemfira_session_state = None
@@ -310,6 +311,108 @@ class ZemfiraTerminalSession:
         print('Saved %d-byte calculated RL_5 session to %s '
               '(PORT_ONLY; not a native save).' % (length, path), file=stream)
         return True
+
+    def _restart_session(self, command, stream):
+        """Prepare the configured fresh RL_5 session privately, publish atomically.
+
+        RE-C096. All fallible fresh inputs, the initial source page/text/effect
+        validation and the fresh lifecycle are prepared on private candidates;
+        the live session is published only once complete. Old mutable objects
+        are never carried into the new run: policy/flags/overrides, reentry,
+        resume, driver-clock and route diagnostics are cleared, and fresh page
+        and delivery/presentation generations agree. Restart is not Load: it
+        never reads the checkpoint file.
+        """
+        before = self.snapshot()
+        if len(command.split()) != 1:
+            detail = ('restart state changed unexpectedly' if self.snapshot() != before
+                      else 'state unchanged')
+            print('Refused: restart takes no argument; %s.' % detail, file=stream)
+            return False
+        if (self.page is not None or self.delivery is None
+                or self.delivery.active or not self.presentation.closed):
+            detail = ('restart state changed unexpectedly' if self.snapshot() != before
+                      else 'state unchanged')
+            print('Refused: restart requires a closed dialogue page; %s.' % detail,
+                  file=stream)
+            return False
+        if (self.movement.moving or self.movement.turning
+                or self.movement.route_error is not None):
+            detail = ('restart state changed unexpectedly' if self.snapshot() != before
+                      else 'state unchanged')
+            print('Refused: restart requires settled movement; %s.' % detail,
+                  file=stream)
+            return False
+        try:
+            if self._persons is None or self._actor_binding is None:
+                from entity_presentation import CONTROLLED_ACTOR_BINDING
+                self._persons = Pak(os.path.join(pak_data_dir(), 'persons.pak'))
+                self._actor_binding = CONTROLLED_ACTOR_BINDING
+            candidate = input_play._rl5_fresh_restart_candidate(
+                'rl_5', self.movement.native_snapshot_id,
+                (self.levels, self.scripts, self.sdb), self._persons,
+                self._actor_binding, self.movement)
+        except (OSError, ValueError, KeyError) as error:
+            detail = ('restart state changed unexpectedly' if self.snapshot() != before
+                      else 'state unchanged')
+            print('Restart refused: fresh session not prepared (%s); %s.'
+                  % (error, detail), file=stream)
+            return False
+        # Publish onto private candidates only: fresh movement/dialogue
+        # lifecycle first, then the admitted initial entry page through the
+        # same validated entry contract as startup. The live session moves
+        # only after every source/format/effect/delivery check succeeds.
+        fresh_movement = candidate['movement']
+        fresh_presentation = candidate['dialogue_presentation']
+        fresh_fields = candidate['session_fields']
+        stashed_movement = self.movement
+        stashed_fields = self._effect_candidate()
+        stashed_rows = self.save_rows
+        stashed_delivery = self.delivery
+        stashed_presentation = self.presentation
+        stashed_page = self.page
+        stashed_offered = self.offered_keys
+        stashed_entry_count = self.entry_count
+        stashed_resumed = self.resumed
+        stashed_reentry = self._reentry_kind
+        stashed_resume = self._resume_boundary
+        stashed_now_ms = self._movement_now_ms
+        try:
+            self.movement = fresh_movement
+            self.delivery = DialogueDelivery(0, False)
+            self.presentation = fresh_presentation
+            self.page = None
+            self.offered_keys = ()
+            self.entry_count = 0
+            self.resumed = False
+            self._reentry_kind = None
+            self._resume_boundary = False
+            self.save_rows = None
+            self._commit_effect_candidate(dict(fresh_fields))
+            self._enter(initial=True, stream=None)
+        except (OSError, ValueError, KeyError) as error:
+            self.movement = stashed_movement
+            self._commit_effect_candidate(stashed_fields)
+            self.save_rows = stashed_rows
+            self.delivery = stashed_delivery
+            self.presentation = stashed_presentation
+            self.page = stashed_page
+            self.offered_keys = stashed_offered
+            self.entry_count = stashed_entry_count
+            self.resumed = stashed_resumed
+            self._reentry_kind = stashed_reentry
+            self._resume_boundary = stashed_resume
+            self._movement_now_ms = stashed_now_ms
+            detail = ('restart state changed unexpectedly' if self.snapshot() != before
+                      else 'state unchanged')
+            print('Restart refused: fresh initial page not published (%s); %s.'
+                  % (error, detail), file=stream)
+            return False
+        print('Restarted the configured calculated RL_5 session '
+              '(PORT_ONLY; not a native New Game).', file=stream)
+        self._print_page(stream)
+        return True
+
     def _load_checkpoint(self, command, stream):
         before = self.snapshot()
         words = command.split()
@@ -792,7 +895,7 @@ class ZemfiraTerminalSession:
     def _print_help(self, stream):
         print('Commands: a current offered row, inspect, talk <viewport-x> '
               '<viewport-y>, dismiss, walk <viewport-x> <viewport-y>, '
-              'pan <dx> <dy>, follow on|off, save, load, help, quit.', file=stream)
+              'pan <dx> <dy>, follow on|off, save, load, restart, help, quit.', file=stream)
         print('walk uses unscaled viewport pixels and requires a closed dialogue; '
               'it synchronously advances the captured mover.', file=stream)
         print('pan uses signed unscaled viewport/world-pixel deltas. follow is '
@@ -807,6 +910,9 @@ class ZemfiraTerminalSession:
         print('Use load explicitly at a closed, settled boundary to replace the '
               'live session with the configured checkpoint path; failures keep '
               'the old session unchanged.', file=stream)
+        print('Use restart explicitly at a closed, settled boundary to replace the '
+              'live session with the configured fresh session (PORT_ONLY; never '
+              'reads the checkpoint); failures keep the old session unchanged.', file=stream)
         print('Checkpoint path: %s (PORT_ONLY; not a native save).' %
               self.checkpoint_path, file=stream)
         print('Audio is disabled.', file=stream)
@@ -1129,6 +1235,8 @@ class ZemfiraTerminalSession:
                 self._save_checkpoint(stdout)
             elif command.split(maxsplit=1)[0].casefold() == 'load':
                 self._load_checkpoint(command, stdout)
+            elif command.split(maxsplit=1)[0].casefold() == 'restart':
+                self._restart_session(command, stdout)
             elif command.split(maxsplit=1)[0].casefold() == 'walk':
                 self._walk(command, stdout)
             elif command.split(maxsplit=1)[0].casefold() in ('pan', 'follow'):
@@ -1139,7 +1247,6 @@ class ZemfiraTerminalSession:
                 self._choose(int(command, 10), stdout)
             else:
                 print('Refused: unknown command; state unchanged.', file=stdout)
-
 
 def main(argv=None):
     parser = argparse.ArgumentParser(

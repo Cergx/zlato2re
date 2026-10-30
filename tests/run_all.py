@@ -85,7 +85,7 @@ FLOORS = {
     'test_zemfira_entry.py': 15,
     'test_rl5_checkpoint.py': 19,
     'test_zemfira_party.py': 10,
-    'test_zemfira_terminal.py': 29,
+    'test_zemfira_terminal.py': 31,
     'test_dialogue_keyboard_choices.py': 5,
     'test_live_companion_order.py': 6,
     'test_dialogue_text.py': 12,

@@ -2086,5 +2086,65 @@ class ZemfiraTerminalTests(unittest.TestCase):
                              saved['movement']['camera'])
             self.assertEqual(loaded['party_members'], saved['party_members'])
             self.assertEqual(read_checkpoint(), saved_bytes)
-if __name__ == '__main__':
-    unittest.main()
+
+    def test_actual_process_restart_replaces_stored_order_with_fresh_initial(self):
+        commands = ('inspect\n3\ninspect\n1\ninspect\n1\ndismiss\n'
+                    'inspect\nrestart\ninspect\nquit\n')
+        completed = _run_terminal(commands)
+        self.assertEqual(completed.returncode, 0,
+                         completed.stdout + completed.stderr)
+        self.assertEqual(completed.stderr, '')
+        output = completed.stdout
+        self.assertIn('Applied generated reply 0x1127', output)
+        self.assertIn('Applied generated reply 0x115B', output)
+        self.assertIn('Applied generated reply 0x238', output)
+        self.assertIn('Restarted the configured calculated RL_5 session '
+                      '(PORT_ONLY; not a native New Game).', output)
+        self.assertIn('Phrase 0x376: О чем ты хотел поговорить?', output)
+        policy_records = []
+        for line in output.splitlines():
+            if 'Stored policy/readback: ' in line:
+                encoded = line.split('Stored policy/readback: ', 1)[1]
+                policy_records.append(json.loads(encoded.rstrip('.')))
+        self.assertEqual([record['status'] for record in policy_records],
+                         ['unknown', 'unknown', 'stored',
+                          'stored', 'unknown'])
+        self.assertIsNone(policy_records[-1]['policy_code'])
+        self.assertEqual(policy_records[-1]['readback']['readback'], 'NO_POLICY')
+        self.assertTrue(policy_records[-1]['active_in_roster'])
+        self.assertIn("Session overrides: {}.", output)
+        self.assertIn('Admitted party roster: L2_1.P143_Zemfira '
+                      '(companion count 1).', output)
+        self.assertIn('Current page keys: (886, 892, 6645, 4391); '
+                      'calculated selectable keys: (892, 6645, 4391); '
+                      'offered keys: (6645, 4391).', output)
+
+    def test_restart_refusals_preserve_live_session(self):
+        session = ZemfiraTerminalSession()
+        output = io.StringIO()
+        initial = session.snapshot()
+        self.assertFalse(session._restart_session('restart', output))
+        self.assertEqual(session.snapshot(), initial)
+        self.assertIn('Refused: restart requires a closed dialogue page',
+                      output.getvalue())
+        session._dismiss(output)
+        closed = session.snapshot()
+        self.assertFalse(session._restart_session('restart extra', output))
+        self.assertEqual(session.snapshot(), closed)
+        self.assertIn('Refused: restart takes no argument', output.getvalue())
+        session.movement.moving = True
+        unsettled = session.snapshot()
+        self.assertFalse(session._restart_session('restart', output))
+        self.assertEqual(session.snapshot(), unsettled)
+        self.assertIn('Refused: restart requires settled movement',
+                      output.getvalue())
+        session.movement.moving = False
+        self.assertEqual(session.snapshot(), closed)
+        self.assertTrue(session._restart_session('restart', output))
+        restarted = session.snapshot()
+        self.assertEqual(restarted['page_keys'], (886, 892, 6645, 4391))
+        self.assertEqual(restarted['offered_keys'], (6645, 4391))
+        self.assertEqual(restarted['party_members'], ('L2_1.P143_Zemfira',))
+        self.assertEqual(restarted['session_state'], {})
+        self.assertEqual(restarted['entry_count'], 1)
+        self.assertIsNone(restarted['reentry_kind'])
