@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C096-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C096",
+  "next_cycle": "RE-C096",
+  "decision": "revise_approach",
+  "superseded_revision": 1,
+  "next_revision": 2,
+  "review_budget": 3,
+  "review_baseline": 1432,
+  "preserved_iterations": [
+    1431,
+    1432
+  ],
+  "review_path": "reviews/review-RE-C096-r1.md",
+  "review_sha256": "c281b2a73a0ab696a72b7b0ade1bbbe4c75be406e37cea9d8194b041cc4c29ff",
+  "disposition_path": "reviews/archive/RE-C096/revision1-closure.json",
+  "disposition_sha256": "d9fbb62eb0a1624ce9607eed15e78614650d40a4a990d37d6b8ab783b79f2581",
+  "next_plan_sha256": "a74b2ac1a1a4d7bce55d5850b61145120264450ba187f2e8215b8ee7a91468a1",
+  "global_plan_sha256": "adeda736178e50cd7746e94a7314c02a2e4fce964c8e0bbbc4bd0ed3ba98993b",
+  "user_actions_sha256": "b21caf83127715d5d29a6eea4874c4a246fb390d530187cf508ace373be18ee0",
+  "reports_sha256": "83acdee19961ec596381a32e8dd0ade70c837954b967495e5c74f83044f9e1a9",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C096/task-plan-r1.md",
+      "sha256": "4a45e0a0c0fe40db07221881aac1e9b048aba2bc34f35234feb2a4761e478f44"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C096/iteration-reports-before-r2.md",
+      "sha256": "2903a14e58f9c97fad75bd569bc69811c0ee288d59294dca28e73602215c4440"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C096/revision1-closure.json",
+      "sha256": "d9fbb62eb0a1624ce9607eed15e78614650d40a4a990d37d6b8ab783b79f2581"
+    }
+  ],
+  "reporter_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "required_parent_action": "Verify actual specialist bridge receipt, bind real agent_id, verify-revision, align sole factual STATE/NEXT at1432 to r2/review1432/N3, then revise. Keep1431/1432 COMPLETED and all accounting. No activate/reset/reporter.",
+  "remaining_dependency": "Data-only complete private restart preparation and one staged discriminating ordinary CLI route proving original five groups; post-exit baseline and same-state Load are not acceptance."
+}

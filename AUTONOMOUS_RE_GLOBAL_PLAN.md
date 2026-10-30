@@ -1376,7 +1376,7 @@ preserving1411/history/136 lessons/eight canonical reports,activates C096,
 then ONE verified existing @task C095 report with fresh parent-clock UTC/
 unique complete result/ack BEFORE1431. No reviewer activation/dispatch.
 
-**Selected RE-C096 r1/G2/N3**,baseline/review1430,zero starts,next1431/by1433:
+**Historical selection RE-C096 r1/G2/N3**,baseline/review1430,zero starts,next1431/by1433:
 explicit foreground-free calculated RL_5 terminal `restart` in EXISTING
 zemfira_terminal.py. Current dispatcher has load/save/talk/movement but no
 restart. Reuse configured fresh data producers from accepted viewer Restart;
@@ -1393,6 +1393,37 @@ No user-only blocker/new approval gate. UA-C023-ATTACH optional/dormant;
 UA-OMO-VERSION fulfilled. LOOP,roles/drivers,STOP/pause/mode/single-primary/
 protected-root rules unchanged; only operator clears STOP; no perpetual C089
 input clearance. Continue existing authorized primary only after reporting.
+
+**RE-C096 r1 review → r2/G2/N3**,acceptance_met:false,cycle_closed:false.
+Preserve COMPLETED1431/1432 and every canonical body:2/10, original
+baseline1430,new review1432,interval0/3,next1433/review≤1435. R1 used2/3;
+early achieved-outcome request,not an exhausted mandatory N3 checkpoint.
+The ordinary child visibly resets twice,plays orders/removal and walks;
+configured fresh movement/page/order/flag/roster are visibly restored.
+Original consumer acceptance remains incomplete: alleged post-Save baseline
+is actually read after exit,Load is compared to an already-identical live
+branch rather than a strict-reader document,no post-walk talk is delivered,
+fault/refusals are direct-method regressions,PID is symbolic,and execution
+pins/complete child records are absent. EOF arm never restarts. Retain useful
+behavior and32 reported tests; neither proves these missing joins.
+Implementation also assigns live self before fallible entry then rolls back,
+contrary to private-preparation contract; viewer helper requires discarded
+person-art preparation. Repair data-only complete preparation/publication
+and the staged/discriminating ordinary route together under unchanged FIVE
+groups. No new schema,source matrix,visual campaign,checker floor or isolated
+suite-only start. No newly observed external partial publication is alleged.
+Optimization UNMEASURED;4s has no matched baseline. Calculated PORT_ONLY,
+not native New Game/AI/combat/world/save parity;G2/G5/G6/project incomplete.
+Review:reviews/review-RE-C096-r1.md; r1 inputs/disposition:
+reviews/archive/RE-C096/. Recovery:
+reviews/transitions/RE-C096-r1-to-r2.pre-revision.json.
+Ready REVISION receipt LAST:reviews/transitions/RE-C096-r1-to-r2.json.
+Parent verifies authentic bridge/verify-revision,aligns sole STATE/NEXT1432
+preserving1431/1432 canonical bodies,1411/history/136 lessons,then revise.
+No activate,reset,reporter or new user gate;C095/C094/C093 verdicts unchanged.
+UA-C023-ATTACH optional/dormant,UA-OMO-VERSION fulfilled. Stable LOOP and
+roles/drivers/STOP/mode/owner/input/protected-root boundaries unchanged.
+Only operator clears STOP;C089 clearance not perpetual.
 
 
 

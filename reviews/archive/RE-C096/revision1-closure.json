@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C096",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded_revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1430,
+  "review_baseline": 1430,
+  "review_budget": 3,
+  "interval_counts": [
+    2
+  ],
+  "final_interval_consumed": 2,
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "unused_cycle_starts": 8,
+  "iteration_range": [
+    1431,
+    1432
+  ],
+  "iterations": [
+    1431,
+    1432
+  ],
+  "completed_iteration_ids": [
+    1431,
+    1432
+  ],
+  "unfinished_iterations": [],
+  "failed_iterations": [],
+  "partial_iteration_ids": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1431,
+      "iteration_id": "Iteration1431",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T06:40:15.108088+00:00"
+    },
+    {
+      "iteration": 1432,
+      "iteration_id": "Iteration1432",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T07:06:10.574128+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1431,
+      "iteration_id": "Iteration1431",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "acfa3dbd0ccdc047623a27b1752b6c60812a398f467be36ea8d58e88cf9e4a42"
+    },
+    {
+      "iteration": 1432,
+      "iteration_id": "Iteration1432",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "e3b23992e22c163d63a095d2122946e830e1358bfad9251b182e635db487edf1"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C096/task-plan-r1.md",
+      "sha256": "4a45e0a0c0fe40db07221881aac1e9b048aba2bc34f35234feb2a4761e478f44"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C096/iteration-reports-before-r2.md",
+      "sha256": "2903a14e58f9c97fad75bd569bc69811c0ee288d59294dca28e73602215c4440"
+    }
+  ],
+  "review_path": "reviews/review-RE-C096-r1.md",
+  "review_sha256": "c281b2a73a0ab696a72b7b0ade1bbbe4c75be406e37cea9d8194b041cc4c29ff",
+  "outcome": "Useful connected terminal restart; original consumer acceptance incomplete. Repair live rollback/entity-art dependency and staged baseline, discriminating Load/document join, post-walk talk, ordinary fault/refusal and finite execution provenance in the same cycle.",
+  "snapshot_reconciliation": "Actual two starts at interval2/3, early achieved-outcome review; not an exhausted N3 checkpoint. Preserve canonical report bodies; post-exit self-comparison is not a post-Save baseline.",
+  "successor_review_baseline": 1432,
+  "successor_review_budget": 3,
+  "preserved_all_five_original_groups": true,
+  "reporter_required": false
+}

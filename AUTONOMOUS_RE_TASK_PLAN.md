@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C096","revision":1,"status":"active","type":"Foreground-free calculated RL_5 terminal restart","global_milestone":"G2","baseline_iteration":1430,"review_baseline":1430,"N":3,"latest_review":"reviews/review-RE-C095-r4.md"} -->
+<!-- re-plan {"cycle_id":"RE-C096","revision":2,"status":"active","type":"Foreground-free calculated RL_5 terminal restart","global_milestone":"G2","baseline_iteration":1430,"review_baseline":1432,"N":3,"latest_review":"reviews/review-RE-C096-r1.md"} -->
 
 # RE-C096 — Restart the calculated RL_5 terminal session
 
@@ -12,9 +12,12 @@ dialogue lifecycle with the source-backed initial page. The same process can
 play again or explicitly Load its saved nondefault branch. No Tk, audio,
 foreground access or game process is needed.
 
-C096r1/G2/N3, baseline/review1430, zero starts/reports, first1431,
-mandatory review by1433; hard maximum10 unique substantive starts. N is a
-maximum interval, not three tasks to fill. Count failed/interrupted work.
+C096r2/G2/N3, original baseline1430, review baseline1432. Preserve both
+COMPLETED starts/reports1431/1432:2/10, interval0/3, next1433, mandatory
+review by1435; hard maximum10 unique substantive starts including failures.
+R1 used2/3: early achieved-outcome review, not an exhausted N3 interval.
+All FIVE original acceptance groups below remain unchanged and unmet in full.
+No cycle close, report reset or closed-cycle reporter.
 
 C095 CLOSED COMPLETED finalr4/G2: eight COMPLETED starts1423–1430,8/10,
 four intervals2/3, two ceiling starts unused. ALL FIVE original LIVE readout
@@ -24,39 +27,48 @@ C094/C093 and earlier verdicts unchanged; G2/G5/G6/project incomplete.
 
 ## Why this distinct next action
 
-The viewer has accepted configured fresh RL_5 Restart. The terminal already
-supports source-backed talk/orders/party/movement and atomic same-process
-Load, but its dispatcher/help offer no restart. A new explicit terminal
-action enables repeated calculated play while input is unavailable, reusing
-real configured producers rather than a new gameplay subsystem.
-This is not C095 feedback recertification, another saved-preview matrix,
-native New Game, natural actor admission or a parked-source campaign.
+The viewer has accepted configured fresh RL_5 Restart. The terminal now
+exposes restart and its real connected child shows two fresh resets, authored
+play and walking. R1 did not finish the original consumer contract: baseline
+read after child exit, nondiscriminating Load, no post-walk talk, incomplete
+ordinary fault/refusal/provenance joins. Implementation stages fields on live
+self with rollback and requires unused viewer entity art. R2 repairs those
+dependencies and the connected proof, not a new outcome or renamed campaign.
+No native New Game, natural actor admission or parked-source campaign.
 
 ## Required-input producers and connected work
 
-1. Inspect terminal admission, `_enter`, published-page validation, supported
-   source-close/settled gates, snapshot and `_apply_checkpoint`; follow viewer
-   `_rl5_fresh_restart_candidate`, `_rl5_fresh_session_fields`,
-   `_rl5_current_resource_blobs`, `_new_rl5_movement` and initial source-page
-   generation. Reuse current configured save/PAK/roster/name/movement inputs.
-   Existing terminal refuses Tk imports; do not make person-art/GUI
-   presentation a required CLI dependency. If needed, factor only the shared
-   data preparation from viewer presentation and migrate both callers cleanly.
-2. Implement one explicit `restart` command and help/output in existing
-   conventions. Prepare all fallible fresh inputs, initial page/text/effect
-   validation and lifecycle privately; publish only once complete. Clear old
-   policy/flags/overrides/reentry/resume/driver-clock/route diagnostics rather
-   than carrying old mutable objects into the new run. Fresh page and
-   delivery/presentation generations must agree. No old-state rollback after
-   partial publication, no second policy or startup cache.
-3. Exercise the ACTUAL ordinary terminal through stdin/stdout with real
-   configured sources: authored progressed order/party/movement → explicit
-   Save → restart → inspect fresh initial page → new supported play/settled
-   walk/current-camera talk → existing Load restoring the saved branch.
-   Independently join fresh state to fresh configured startup and saved state
-   to the consumed strict-reader document. Do not privately seed page/roster.
-   Repair local observers/routes in-plan; keep proof and relevant verification
-   in that same meaningful milestone. Update terminal README.
+1. Repair the existing restart preparation boundary. `_restart_session`
+   currently assigns live mover/fields/lifecycle before fallible `_enter`,
+   then rolls back. Prepare the complete fresh data/page/lifecycle privately
+   through reused entry validation and publish once; no copied validator,
+   second policy/startup cache or old-state rollback after partial publication.
+   Reuse configured save/PAK/roster/name/movement inputs. The viewer fresh
+   helper also prepares unused entity presentation; separate data-only
+   preparation as needed and migrate affected callers cleanly. No required
+   person-art/GUI presentation, Tk or audio for terminal Restart.
+2. Repair the retained ordinary stdin/stdout envelope as one connected route,
+   not one start per edge: nondefault authored progress→Save→pause delivery
+   and capture raw checkpoint bytes BEFORE restart→two restart/play transitions
+   including settled walking/current-camera talk/reunion→genuinely DIFFERENT
+   supported live state→ordinary Load→quit. Compare fresh initial page/offered
+   payload, full supported state and new mutable identities to independently
+   observed configured startup. Join loaded fields to the strict-reader saved
+   document, including movement and named policy/flag/roster/overrides; a no-op
+   Load must fail the comparison. Do not privately seed page/roster.
+3. Observe existing active/malformed refusals and ONE real preparation edge
+   failure/exact callable restoration/SAME ordinary restart retry in the child.
+   Public-mover direct API unsettled probe is allowed and must be labelled.
+   Join full supported snapshots/live identity/file bytes or explicit absence.
+   Add an absent-file restart→EOF route, not inspect-only EOF. Retain real OS
+   PIDs and complete streams, finite execution pre/post source/config/consumed
+   input pins and exact observer identity; observe the no Tk/audio/game limit,
+   not merely absence of a marker in stdout. Reuse existing ordinary-loop
+   envelope conventions. Keep historical failed attempts and corrections.
+4. Keep implementation, actual consumer smoke, affected behavioral checks and
+   README truth aligned in the same meaningful milestone. No unchanged-product
+   suite-only/visual-only start, checker-floor increase or new refusal matrix.
+   Default may repair local observers/routes/methods in-plan without review.
 
 ## Observable intended-consumer acceptance
 
@@ -108,7 +120,7 @@ AI/follow/combat/native actor/world/reset behavior, unrestricted VM, travel,
 trade/door/equipment or parked campaign. Keep existing source-backed support
 limits explicit. Ordinary load/save semantics remain unchanged.
 
-Review by1433/N3 or early only on achieved outcome, materially invalidated
+Review by1435/N3 or early only on achieved outcome, materially invalidated
 route/scope, necessary protected-file change or repeated equivalent failures
 with no useful in-plan alternative. Local method/harness repair needs no
 review. At10 starts close honestly/reselect; no renamed continuation.
@@ -121,13 +133,16 @@ is not perpetual. This CLI outcome is background-safe, no new user gate.
 
 ## Transition handoff
 
-Review:`reviews/review-RE-C095-r4.md`.
-Verbatim finalr4 plan/ALL reports/closure and reporter inputs:
-`reviews/archive/RE-C095/`.
-Recovery:`reviews/transitions/RE-C095-to-RE-C096.pre-transition.json`.
-Ready genuine-cycle receipt LAST:`reviews/transitions/RE-C095-to-RE-C096.json`.
-Default verifies authentic specialist bridge and verify-transition, aligns
-sole STATE/NEXT at1430 preserving1411/history/136 lessons/all eight C095 bodies,
-activates, then ONE verified existing @task C095 reporter with fresh parent
-system-clock UTC/unique complete result/ack BEFORE1431. Reviewer does not
-activate, dispatch, edit STATE/status/RESULTS_RU or start a primary/driver.
+Review:`reviews/review-RE-C096-r1.md`.
+Verbatim r1 plan/pre-edit ALL reports and cycle-open revision disposition:
+`reviews/archive/RE-C096/`.
+Recovery:`reviews/transitions/RE-C096-r1-to-r2.pre-revision.json`.
+Ready REVISION receipt LAST:`reviews/transitions/RE-C096-r1-to-r2.json`.
+Default verifies authentic specialist bridge and verify-revision, aligns sole
+STATE/NEXT at1432 (r2,original baseline1430/review1432,2/10,interval0/3,
+next1433/review≤1435), then revise. Preserve1431/1432 canonical COMPLETED
+bodies,1411/history/136 lessons and all earlier accounting. Qualify r1's
+baseline/full-acceptance claims factually without rewriting canonical bodies.
+No activate, REPORTS reset or closed-cycle reporter. C095/C094/C093 remain
+CLOSED COMPLETED; G2/G5/G6/project incomplete. Reviewer does not activate,
+dispatch, edit STATE/status/RESULTS_RU or start a primary/driver.
