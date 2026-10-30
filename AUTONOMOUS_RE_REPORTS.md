@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C097","revision":4,"review_baseline":1446,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C097","revision":5,"review_baseline":1448,"N":1} -->
 
 # Active autonomous RE iteration reports
 
@@ -308,4 +308,28 @@ fault fired exactly once; pins_before==pins_after; baseline stable.
 `replay/README.md` 1290 wording corrected (15088 unoffered until 1441).
 Evidence `evidence/product-iteration-1448.json`; record
 `runs/iteration1448-c097-r4-hardened/acceptance.json`.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1449, "iteration_id": "Iteration1449", "cycle_id": "RE-C097", "started_utc": "2026-10-30T10:27:19.337105+00:00"} -->
+
+<!-- re-report {"iteration": 1449, "iteration_id": "Iteration1449", "cycle_id": "RE-C097", "outcome": "completed", "body_sha256": "63d7b19f34326aa987d623d1408e4c58a6a206f861ccb1eb9ac9e6739fb87b42"} -->
+# Iteration 1449 (RE-C097 r5) — final boundary child: COMPLETED
+
+ONE final ordinary wrapper child (`final_child.py`, 1448 topology + passive
+in-child boundary recorder: session capture at construction, stdin
+transcript proxy, prompt-edge FULL snapshot()/held-id/resume/bytes
+records) ran the joined route: order(3,1,1)->0x238 code1, Save 1208B
+`d2b9928e3703`, re-entry/removal/walk/pan/stale-refusal/current-talk,
+15088 fault-refusal, same-row retry 0x3AF0 (member retained, povtor 10.0,
+code1, close), walk/pan/talk/dismiss/closed-refusal, clean quit, plus
+absent-EOF control (exit recorded). 16/16 checks PASS (PIDs 21976/20740,
+exits 0/0, 25 bounds): exact 25-command stdin transcript; fault bracket
+full-snapshot + held-`is` equality across pre/fault/post with bytes at
+baseline throughout; retry publishes in the same session object;
+per-boundary bytes absent-before-Save and baseline-after; resume/driver
+fields clean (no resume, monotonic entries); pre-import clean; 2 reunion
+evaluator calls joined; fault fired once; pins (extended with scenario
+deps + host config) stable. Evidence
+`evidence/product-iteration-1449.json`; record
+`runs/iteration1449-c097-r5-final/acceptance.json`.
 <!-- /re-report -->

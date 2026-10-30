@@ -1,0 +1,48 @@
+{
+ "acceptance": {
+  "baseline_sha256": "d2b9928e3703",
+  "boundary_count": 25,
+  "checks": [
+   "absent_eof_clean_no_save",
+   "continued_play_and_closed_refusal",
+   "crosswalk_recomputed_joined",
+   "eval_call_arguments_captured",
+   "exit_clean_checkpoint_stable",
+   "fault_bracket_snapshot_and_is",
+   "fault_fired_exactly_once",
+   "fault_refusal_preserves_record_and_bytes",
+   "finite_pins_stable_post",
+   "per_boundary_bytes_from_baseline",
+   "preimport_observation_clean",
+   "resume_driver_fields_clean",
+   "retry_publishes_same_session",
+   "reunion_named_order_retained",
+   "same_row_retry_applies_after_fault",
+   "stdin_transcript_exact"
+  ],
+  "child_exit": 0,
+  "child_pid": 21976,
+  "companion_exit": 0,
+  "companion_pid": 20740,
+  "eval_reunion_calls": 2,
+  "extended_pins": [
+   "scenario slot1-rl5-movement/terrain-routing/terrain-detours",
+   "local/host.json"
+  ],
+  "fault_bracket": "full 17-key snapshot + held ids equal across pre/fault/post; bytes mid_sha throughout; same session id into retry",
+  "outcome": "PASS",
+  "resume": "_resume_boundary False and resumed False at all bounds; entry_count monotonic",
+  "route_bytes": "absent before Save edge; mid_sha at every edge from Save through quit"
+ },
+ "cycle": "RE-C097",
+ "group": 2,
+ "iteration": 1449,
+ "kind": "r5-final-boundary-child",
+ "recorded_utc": "2026-10-30T10:45:00+00:00",
+ "route": "1448-topology joined route in ONE final ordinary wrapper child with passive in-child boundary recorder (session capture at construction, stdin transcript proxy, prompt-edge snapshot/ids/resume/bytes); order->Save->re-entry/removal/walk/pan/stale-refusal/current-talk->15088 fault-refusal->same-row retry 0x3AF0->walk/pan/talk/dismiss/closed-refusal->quit + absent-EOF control",
+ "state_integrity": {
+  "recorded_at_iteration": 1449,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
