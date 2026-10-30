@@ -28729,5 +28729,26 @@
       "cycle_closed": false,
       "project_complete": false
     }
+  },
+  "PRODUCT_ITERATION_1426_C095_R2_VERIFICATION": {
+    "iteration": 1426,
+    "cycle": "RE-C095 r2/G2",
+    "outcome": "completed; visual verification of retained Iteration1425 route; full suite 665 OK",
+    "product_record": "evidence/product-iteration-1426.json",
+    "retained_harness": "runs/iteration1425-c095-r2-completion/acceptance.py",
+    "retained_harness_sha256": "11257e04ff43534e9c5547dac742cf3403c5e5ad921f6b0cc446a3fa1a935072",
+    "visually_inspected": [
+      "runs/iteration1425-c095-r2-completion/attempt1/viewer-scale1/screenshots/04-live-initial-unknown-order.png",
+      "runs/iteration1425-c095-r2-completion/attempt1/viewer-scale1/screenshots/34-live-after-restart-before-load.png",
+      "runs/iteration1425-c095-r2-completion/attempt1/viewer-scale1/screenshots/35-live-after-load-publication.png",
+      "runs/iteration1425-c095-r2-completion/attempt1/viewer-scale2/screenshots/35-live-after-load-publication.png"
+    ],
+    "suite": "python -B tests/run_all.py: 665 tests OK",
+    "scope": "Calculated PORT_ONLY only; no new runtime/input/product change.",
+    "review_assessment": {
+      "status": "pending",
+      "cycle_closed": false,
+      "project_complete": false
+    }
   }
 }
