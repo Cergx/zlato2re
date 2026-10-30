@@ -1,0 +1,46 @@
+{
+ "acceptance": {
+  "baseline_sha256": "d2b9928e3703",
+  "boundary_count": 37,
+  "checks": [
+   "absent_eof_clean_no_save",
+   "continued_play_and_closed_refusal",
+   "crosswalk_recomputed_joined",
+   "eval_call_arguments_captured",
+   "exit_clean_checkpoint_stable",
+   "fault_bracket_snapshot_and_is",
+   "fault_fired_exactly_once",
+   "fault_refusal_preserves_record_and_bytes",
+   "finite_pins_stable_post",
+   "load_edge_snapshot_joins_save",
+   "per_boundary_bytes_from_baseline",
+   "post_load_reentry_applies",
+   "post_reunion_save_refused_state_kept",
+   "preimport_observation_clean",
+   "reentry_adds_member_once",
+   "resume_driver_fields_clean",
+   "retry_publishes_same_session",
+   "reunion_named_order_retained",
+   "same_row_retry_applies_after_fault",
+   "stdin_transcript_exact"
+  ],
+  "child_exit": 0,
+  "child_pid": 3212,
+  "companion_exit": 0,
+  "companion_pid": 18828,
+  "eval_reunion_calls": 3,
+  "outcome": "PASS",
+  "reentry": "post-Load removal (6645/900) then talk reopens 15090/15088 with empty roster; 15088 adds member back exactly once (occurrence count equals post-retry baseline 3); povtor 10.0, code1; continued talk/dismiss/closed-refusal after"
+ },
+ "cycle": "RE-C098",
+ "group": 2,
+ "iteration": 1451,
+ "kind": "r1-post-load-reentry",
+ "recorded_utc": "2026-10-30T11:45:00+00:00",
+ "route": "1450 round-trip + post-Load removal->15090 re-entry->15088 add-back (no duplicate)->talk/dismiss/closed-refusal->quit + absent-EOF; ONE ordinary wrapper child, 37 bounds, exact transcript, configured save pinned",
+ "state_integrity": {
+  "recorded_at_iteration": 1451,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

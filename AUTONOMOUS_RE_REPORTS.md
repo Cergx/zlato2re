@@ -61,3 +61,21 @@ Load design; configured save pinned pre/post untouched; pins stable.
 Evidence `evidence/product-iteration-1450.json`; record
 `runs/iteration1450-c098-r1-roundtrip/acceptance.json`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1451, "iteration_id": "Iteration1451", "cycle_id": "RE-C098", "started_utc": "2026-10-30T11:33:30.388446+00:00"} -->
+
+<!-- re-report {"iteration": 1451, "iteration_id": "Iteration1451", "cycle_id": "RE-C098", "outcome": "completed", "body_sha256": "441a1c2db4cb09f707e3c92873a7872b5ca7f01f314f3f8110c9fec939e352e1"} -->
+# Iteration 1451 (RE-C098 r1) — post-Load re-entry without duplicate: COMPLETED
+
+ONE ordinary wrapper child extended the 1450 round-trip: after Load and
+continued walk/pan/talk, removal (6645→900) from the open 376 page, then
+talk reopened 15090/15088 with the roster empty; selecting 15088 added
+the member back exactly once (occurrence count equals the post-retry
+baseline 3; companion count 1; povtor 10.0; code1), followed by
+talk/dismiss/closed-refusal, clean quit, plus absent-EOF control. 20/20
+checks PASS (PIDs 3212/18828, exits 0/0, 37 bounds, exact transcript, 3
+reunion evaluator calls, fault fired once, baseline `d2b9928e3703`
+stable, configured save pinned untouched, pins stable). Evidence
+`evidence/product-iteration-1451.json`; record
+`runs/iteration1451-c098-r1-reentry/acceptance.json`.
+<!-- /re-report -->
