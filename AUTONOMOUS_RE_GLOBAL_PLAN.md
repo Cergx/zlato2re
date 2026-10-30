@@ -1301,7 +1301,7 @@ G2/G5/G6/project incomplete; no user-only blocker,new approval gate,role/driver
 change or perpetual C089 consent. Common live gates unchanged; only operator
 clears STOP. UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled.
 
-**Current RE-C095 r3 review → r4/G2/N3**,acceptance_met:false,cycle_closed:false.
+**Historical RE-C095 r3 review → r4/G2/N3**,acceptance_met:false,cycle_closed:false.
 Preserve SIX COMPLETED starts/reports1423–1428 and failed harness attempts:
 cycle6/10,original baseline1422,new review1428,interval0/3,next1429/by1431.
 Three prior intervals used2/3 each; achieved-outcome request,not exhausted N.
@@ -1339,6 +1339,61 @@ not an authorized successor. G2/G5/G6/project incomplete. No user-only blocker.
 UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled;LOOP unchanged.
 Common mode/STOP/pause/owner/target/protected-root rules unchanged;only operator
 clears STOP. No new approval gate,role/driver change or perpetual C089 consent.
+
+**RE-C095 CLOSED COMPLETED finalr4/G2,1423–1430=8/10**, eight canonical
+COMPLETED starts/reports, no unfinished/partial/failed/interrupted/research-only
+IDs. Four intervals2/3; achieved-outcome reviews, not exhausted N3; two ceiling
+starts unused. ALL FIVE ORIGINAL live-readout groups supported at BOTH scales
+in1429 attempt1, joined to1423/1425 source/caller implementation:
+explicit startup unknown order AND flag, authored code0/code1/current568 with
+retained flag1, removal/exactly-one reunion, discriminating Save→Restart→Load
+against the saved document, post-Save baseline retained through Quit,
+read-only refresh/one display failure/exact same-refresh recovery, settled
+walk/current-camera dialogue/clean Quit. R4 observer resolves CURRENT ordinary
+closure-bound mover/presentation after Load; both differ from retired startup
+objects and are settled/closed. Prior live-object observation gap repaired,
+not a product gameplay mutation fix.
+
+Reviewer matched harness0a49edbb…,scale hashes41a8ad41…/edac3a29…,
+all22 current/execution source pins per scale, raw checkpointa258fc46…,
+both post-Save/final file+slot joins,76 retained PNG files and142 exact gates
+per scale; visually inspected scale1 startup/before-edge and scale2 recovery.
+Quit Button.invoke(),not Win32; audio inactive. Finite pins,not exhaustive
+loaded-bytecode/world audit. Scale1 lower scene exceeds capture,no whole-scene
+viewport-fit claim. Calculated PORT_ONLY only; no native AI/follow/combat/
+actor/save/world/HUD parity.1430 reports665 tests OK,not a reviewer rerun.
+Optimization UNMEASURED;28.00s has no matched baseline. Four separate visual/
+suite-only starts consumed half the cycle; no automatic verification-only
+successor starts. G2/G5/G6/project incomplete; parked outcomes stay parked.
+
+Review:reviews/review-RE-C095-r4.md; verbatim finalr4 plan/ALL reports/closure:
+reviews/archive/RE-C095/. Prior revision1/2/3 dispositions remain cycle-open.
+Recovery:reviews/transitions/RE-C095-to-RE-C096.pre-transition.json.
+Ready genuine-cycle receipt LAST:reviews/transitions/RE-C095-to-RE-C096.json.
+Required closed-C095 reporter inputs:reviews/archive/RE-C095/reporter-inputs.json.
+Parent verifies authentic bridge,verify-transition,aligns sole STATE/NEXT1430
+preserving1411/history/136 lessons/eight canonical reports,activates C096,
+then ONE verified existing @task C095 report with fresh parent-clock UTC/
+unique complete result/ack BEFORE1431. No reviewer activation/dispatch.
+
+**Selected RE-C096 r1/G2/N3**,baseline/review1430,zero starts,next1431/by1433:
+explicit foreground-free calculated RL_5 terminal `restart` in EXISTING
+zemfira_terminal.py. Current dispatcher has load/save/talk/movement but no
+restart. Reuse configured fresh data producers from accepted viewer Restart;
+factor GUI presentation only if needed,cleanly migrate shared callers,never
+make Tk/audio/person-art a CLI dependency. Privately prepare full fresh state/
+initial page/lifecycle before atomic publication. Real stdin/stdout must prove
+nondefault progress→Save→fresh restart→new play/walk/current-camera talk,
+existing Load of the saved branch,one exact preparation-edge recovery,
+refusal/no-autosave/clean exits and finite execution pins. No native New Game,
+C095 recertification,new schema,full source/save matrix or parked research.
+Useful independently runnable action under background-only conditions;
+fixtures intermediate,verification joined with implementation milestone.
+No user-only blocker/new approval gate. UA-C023-ATTACH optional/dormant;
+UA-OMO-VERSION fulfilled. LOOP,roles/drivers,STOP/pause/mode/single-primary/
+protected-root rules unchanged; only operator clears STOP; no perpetual C089
+input clearance. Continue existing authorized primary only after reporting.
+
 
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,

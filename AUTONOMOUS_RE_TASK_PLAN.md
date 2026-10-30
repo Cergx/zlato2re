@@ -1,166 +1,133 @@
-<!-- re-plan {"cycle_id":"RE-C095","revision":4,"status":"active","type":"Live admitted RL_5 companion and stored-order readout","global_milestone":"G2","baseline_iteration":1422,"review_baseline":1428,"N":3,"latest_review":"reviews/review-RE-C095-r3.md"} -->
+<!-- re-plan {"cycle_id":"RE-C096","revision":1,"status":"active","type":"Foreground-free calculated RL_5 terminal restart","global_milestone":"G2","baseline_iteration":1430,"review_baseline":1430,"N":3,"latest_review":"reviews/review-RE-C095-r4.md"} -->
 
-# RE-C095 — See the live companion roster and stored order
+# RE-C096 — Restart the calculated RL_5 terminal session
 
 ## Coherent outcome and accounting
 
-Expose the EXISTING calculated RL_5 session's current admitted companion
-membership and stored order/flag in the EXISTING ordinary Tk viewer. A player
-can see whether Zemfira is currently in the party and which supported order
-was actually stored, without saving a checkpoint or reading acceptance JSON.
-This is live read-only feedback, not another saved-preview or key acceptance.
+Add explicit `restart` to the EXISTING foreground-free
+`replay/zemfira_terminal.py` ordinary stdin/stdout consumer. From a supported
+settled closed dialogue, prepare the configured fresh RL_5 session privately
+and atomically replace progressed movement/camera/party/order/overrides and
+dialogue lifecycle with the source-backed initial page. The same process can
+play again or explicitly Load its saved nondefault branch. No Tk, audio,
+foreground access or game process is needed.
 
-C095r4/G2/N3, original baseline1422, review baseline1428. Preserve ALL SIX
-COMPLETED starts/reports1423–1428 (cycle6/10); no unfinished/failed/partial/
-interrupted/research-only IDs. New interval0/3, next1429, review by1431,
-four ceiling starts remain. Three prior intervals each used2/3: early
-achieved-outcome requests, not exhausted N3. Same outcome and ALL FIVE original
-groups unchanged. No close/REPORTS reset/reporter. N is not a quota/per-arm budget.
+C096r1/G2/N3, baseline/review1430, zero starts/reports, first1431,
+mandatory review by1433; hard maximum10 unique substantive starts. N is a
+maximum interval, not three tasks to fill. Count failed/interrupted work.
 
-C094 CLOSED COMPLETED finalr3: three COMPLETED starts1420–1422, all FIVE
-original numbered-choice groups supported at BOTH fitted scales. Preserve
-canonical reports and failed attempts; its direct focus/repeat probes remain
-direct, not secondary Win32/OS auto-repeat. G2/G5/G6/project incomplete.
+C095 CLOSED COMPLETED finalr4/G2: eight COMPLETED starts1423–1430,8/10,
+four intervals2/3, two ceiling starts unused. ALL FIVE original LIVE readout
+groups accepted at BOTH fitted scales. Preserve every canonical report,
+failed harness attempt and prior revision disposition; no historical rewrite.
+C094/C093 and earlier verdicts unchanged; G2/G5/G6/project incomplete.
 
-## R3 review and focused completion route
+## Why this distinct next action
 
-R3 accepts the REPAIRED post-Save temporal observation: observer1833–1835
-captures selected slot/destination/configured save/both files immediately AFTER
-Save BEFORE Restart1858/Load1869. Baseline is retained, final/outer comparisons
-derive from post-Save; both-scale baseline equals final after-input/exit files.
-Startup unknown order/flag, authored code0/code1/568, removal/reunion, fresh→saved
-publication, local file/slot comparisons, failure/exact same-refresh recovery,
-walk/dialogue/Quit and all22 current source pins remain supported.
+The viewer has accepted configured fresh RL_5 Restart. The terminal already
+supports source-backed talk/orders/party/movement and atomic same-process
+Load, but its dispatcher/help offer no restart. A new explicit terminal
+action enables repeated calculated play while input is unavailable, reusing
+real configured producers rather than a new gameplay subsystem.
+This is not C095 feedback recertification, another saved-preview matrix,
+native New Game, natural actor admission or a parked-source campaign.
 
-Original group4 remains PARTIAL: context_from_root443–513 copies movement and
-presentation once (call2190), then semantic_snapshot523–554 reads those copies.
-Restart3517–3523 and Load3451/3470 REPLACE the nonlocals. After publication,
-the display edge compares RETIRED mover/presentation objects, not current ones.
-Current shared state/readout/files are observed; current mover/presentation
-non-mutation at that edge is not. No product defect established. The665-test
-pass/visual inspection cannot substitute for this live-object observation.
+## Required-input producers and connected work
 
-Complete this existing dependency, not another subsystem:
-1. Additively qualify the post-publication edge claim; preserve canonical
-   bodies/raw artifacts and all successful r3 behavior. No historical rewrites.
-2. Repair ONLY the retained observer: resolve CURRENT movement/presentation
-   from ordinary refresh/load closure cells at snapshot time (or equivalently
-   live source), never a startup dictionary. Retain current-vs-retired object
-   identity joins around Restart/Load and immediately before the EXISTING edge.
-3. Around existing repeated refresh and ONE display edge, compare/record local
-   CURRENT supported semantic state, selection/destination/both files/absences.
-   Only mover _last_tick is excluded. Keep exact callable restoration and SAME
-   ordinary in-process refresh recovery. Preserve post-Save baseline through
-   Restart/Load/fault/recovery/Quit; no late rebaseline or final-derived oracle.
-4. Run ONE connected ordinary route per scale retaining startup, authored
-   code0→code1/568, removal/reunion, fresh→saved Load/document/current-member
-   joins, read-only/edge, settled walk/dialogue and visible clean Quit. Pin actual
-   execution/current sources/config/consumed inputs; inspect meaningful screenshots
-   in that SAME milestone. No automatic separate visual/suite start for unchanged
-   product; product changes only on demonstrated defect. No extra source/refusal/
-   full-save matrix, private seeds or checker floor. N is not three tasks to fill.
-
-## Why selected; existing required-input producers
-
-The current viewer exposes generated dialogue choices and SAVED checkpoint
-summaries. The existing live `hero_party_members`, `zemfira_policies` and pure
-`AllyPolicyState.readback(person)` already carry membership, explicit stored
-code/name, stored flag and bounded support limits. Make those results visible,
-not a new companion simulation or another native-input research campaign.
-
-Trace existing current-session initialization, authored reply effects,
-publication after ordinary Load/Restart and the viewer refresh caller before
-choosing placement. Reuse existing named-member resource identity and display
-name resolution; do not seed another roster or maintain a second policy cache.
-Reuse `party.py` semantics: absent order is UNKNOWN, NOT explicit code0;
-flag None is NOT0. Code0 is CMD_ALLY_DO_NOT_FIGHT/NO_POLICY with stored flag1
-after supported evaluation. Code1 is CMD_ALLY_ALL_TARGET/POLICY_SET; its flag
-may retain1 from code0, and its AI consequence is unsupported.
-
-The display MUST NOT call evaluate_zemfira_decisions or policy evaluate to
-manufacture a flag/decision, execute a command, admit a member, or save/load.
-If using readback, it must read existing state without mutation. Label the
-surface LIVE/calculated PORT_ONLY, separate from SAVED previews; do not imply
-native AI, following, movement, attack/flee behavior or native party-HUD parity.
-When Zemfira is absent, say absent; retained stored policy must not be presented
-as an active member. Unsupported scene/session shows unavailable/no stale data.
-
-## Connected work
-
-1. Follow the existing producers and refresh/publication route; inspect ordinary
-   current viewer behavior and choose a compact readable primary-viewer surface
-   using existing UI conventions. No new app, general inspector or modal system.
-2. Implement live membership/order/flag projection from those producers, refresh
-   after authored effects and candidate publication, without changing any
-   dialogue, keyboard, policy, movement or checkpoint semantics. Update README.
-   Add focused behavioral regression only for uncertain missing-vs-zero,
-   stale-publication or read-only boundaries; no wording/wiring tests.
-3. Verify the actual ordinary Tk consumer at BOTH fitted scales in ONE connected
-   route per scale: initial unknown order, authored code0 then code1/readbacks,
-   ordinary removal/reunion, one existing Load and Restart publication path,
-   continued walking/current-camera dialogue and visible clean Quit. Reuse
-   existing configured inputs and source-backed route. Fixtures are intermediate.
+1. Inspect terminal admission, `_enter`, published-page validation, supported
+   source-close/settled gates, snapshot and `_apply_checkpoint`; follow viewer
+   `_rl5_fresh_restart_candidate`, `_rl5_fresh_session_fields`,
+   `_rl5_current_resource_blobs`, `_new_rl5_movement` and initial source-page
+   generation. Reuse current configured save/PAK/roster/name/movement inputs.
+   Existing terminal refuses Tk imports; do not make person-art/GUI
+   presentation a required CLI dependency. If needed, factor only the shared
+   data preparation from viewer presentation and migrate both callers cleanly.
+2. Implement one explicit `restart` command and help/output in existing
+   conventions. Prepare all fallible fresh inputs, initial page/text/effect
+   validation and lifecycle privately; publish only once complete. Clear old
+   policy/flags/overrides/reentry/resume/driver-clock/route diagnostics rather
+   than carrying old mutable objects into the new run. Fresh page and
+   delivery/presentation generations must agree. No old-state rollback after
+   partial publication, no second policy or startup cache.
+3. Exercise the ACTUAL ordinary terminal through stdin/stdout with real
+   configured sources: authored progressed order/party/movement → explicit
+   Save → restart → inspect fresh initial page → new supported play/settled
+   walk/current-camera talk → existing Load restoring the saved branch.
+   Independently join fresh state to fresh configured startup and saved state
+   to the consumed strict-reader document. Do not privately seed page/roster.
+   Repair local observers/routes in-plan; keep proof and relevant verification
+   in that same meaningful milestone. Update terminal README.
 
 ## Observable intended-consumer acceptance
 
-1. At fitted1024×768 AND512×384, complete live membership/order/flag/support
-   text is readable without shrinking the fitted scene or hiding current
-   dialogue/pointer controls. Initial admitted Zemfira is identified from the
-   current roster, missing order/flag are explicit unknown/not evaluated, not
-   code0/flag0. Live and SAVED summary identities cannot be confused.
-2. Through ordinary authored dialogue, pointer4391 opens current orders and
-   existing pointer/key choices select4462/code0 and4443/code1 with current568
-   acknowledgements. Join each rendered LIVE result to named-member stored
-   state after effect/close/reentry, including code1 retaining flag1 after code0.
-   Do not infer AI consequences from a policy name or call evaluate on refresh.
-3. Ordinary6645→900 removal and legitimate15090 reunion update the LIVE
-   membership without duplicated companion or a stale active-order claim.
-   One ordinary selected-slot Save/Load of a supported nondefault branch and
-   ordinary Restart demonstrate that the display reads the newly published
-   session rather than a captured old dictionary. Verify the display against
-   the consumed saved document and configured fresh session respectively;
-   do not privately set page/order/roster. No two-slot/full fault matrix.
-4. Repeated display refresh is read-only: supported session, non-clock mover
-   fields, policy/flags, selected destination and both checkpoint bytes/explicit
-   absences unchanged. Exercise ONE precise display-projection failure edge:
-   fail closed visibly without partial session mutation or a stale authoritative
-   live claim; restore the exact callable and retry the SAME ordinary refresh
-   in-process to recover CURRENT membership/order. Keep dialogue/pointer route
-   available. No new resource loader, source-refusal matrix or native producer.
-5. In the same connected route, ordinary walking settles (not moving/turning,
-   current_cell==destination), current-camera dialogue remains usable, and
-   visible clean Quit returns mainloop/destroys root/stops timers/audio as
-   applicable. Record actual input versus direct probes/Quit mechanism,
-   full-root settled screenshots, HWND/PID/TID/title/geometry gates and finite
-   execution pre/post source/config/consumed-input pins, lazy imports and any
-   post-run observer corrections. No exhaustive audit/new checker floor.
+1. Ordinary help exposes `restart` and calculated PORT_ONLY limits. From a
+   supported settled closed boundary after nondefault authored progress,
+   restart succeeds in the SAME real CLI process and emits the fresh initial
+   generated page/current offered replies. Current roster, missing order/flag
+   (not explicit0), fresh overrides, configured movement/world/cell/heading/
+   camera/follow and synchronized delivery/presentation match a separately
+   observed fresh configured session, not old objects or a checkpoint.
+2. After restart, actual current reply selection and close, settled walking
+   and current-camera talk remain usable; no duplicated member, stale offered
+   reply or old repeat/override leakage. Exercise two restart/play transitions
+   in that connected route, not separate per-arm starts. Existing Load then
+   rereads and restores a saved nondefault branch, with named stored order/
+   flag/roster/movement/document joins. Restart is not implemented as Load.
+3. Active-page and malformed `restart extra` refusals leave the complete
+   supported session and checkpoint bytes/explicit absence unchanged.
+   Unsettled/stale boundary may be a labelled direct API probe because normal
+   CLI walking is synchronous; never claim delivered mid-walk input. Use
+   existing admission/close rules, not weakened gates just to admit the route.
+4. ONE real fresh-preparation edge failure before publication preserves the
+   FULL current supported state, live-object identity and configured checkpoint
+   bytes/absence; visible named refusal, exact callable restoration, SAME
+   ordinary command in SAME process succeeds. No synthetic whole-command
+   replacement, copied implementation or new source-refusal matrix.
+5. Explicit restart/quit/EOF never save, truncate, replace or delete the
+   configured checkpoint. Capture its baseline immediately after the
+   intentional Save, before restart; retain through both restarts/Load/exit.
+   Exercise a no-Save absent-file route with clean EOF as well as explicit
+   Quit. Retain child stdin/stdout/stderr, PID/exit, current finite execution
+   pre/post source/config/consumed-input pins, observer identity and any
+   post-run correction. Assert no Tk/audio/game startup. Fixtures/unit tests
+   alone do not replace these real child-consumer routes.
 
-## Boundaries and handoff
+## Verification, boundaries and checkpoint
 
-No new party command, order code, AI tick, combat/follow/movement rule, checkpoint
-schema, ownership/admission recovery, native game/debugger input or parked
-trade/door/travel/equipment/actor campaign. Reuse accepted functionality, not
-new subsystem prerequisites. This adds live player feedback, not simulated
-companion gameplay. Optimization UNMEASURED unless a matched comparison exists.
+Focused behavioral tests only for uncertain atomicity/fresh-versus-old lifecycle
+edges, following existing conventions; no wording/wiring/source-text tests or
+new checker floor. Run affected existing tests after all edits and the actual
+CLI smoke in the same milestone. If shared viewer semantics change, exercise
+the changed ordinary viewer path under live safety gates; do not rerun all
+C095 arms as a new requirement. An unchanged-product visual/full-suite-only
+iteration is not planned work. No speculative optimization; require matched
+baseline or say UNMEASURED.
 
-Review at N3/by1431 or early only on achieved outcome, materially invalidated
+No new schema, slot selector, preview, party command/order, policy evaluation,
+AI/follow/combat/native actor/world/reset behavior, unrestricted VM, travel,
+trade/door/equipment or parked campaign. Keep existing source-backed support
+limits explicit. Ordinary load/save semantics remain unchanged.
+
+Review by1433/N3 or early only on achieved outcome, materially invalidated
 route/scope, necessary protected-file change or repeated equivalent failures
-with no useful in-plan alternative. At10 starts close honestly/reselect.
-Default may repair local observer/route issues within scope without review.
+with no useful in-plan alternative. Local method/harness repair needs no
+review. At10 starts close honestly/reselect; no renamed continuation.
 
-Resolve automation.host_paths; intentional writes inside guarded project_root,
-game runtime changes only disposable/work. Common mode/STOP/pause/ownership/
-single-primary/specialist/target/intervention rules unchanged; only operator
-clears STOP. C089 viewer clearance is not retroactive C095 consent. Future input
-uses live standing-authorization/common gates, no repeated foreground requests.
-If input is currently forbidden, do independent background-safe work.
+Resolve automation.host_paths and guard every output inside project_root;
+protected authoritative/legacy inputs immutable; runtime mutations only
+disposable/work. Common mode/STOP/pause/single-primary/ownership/specialist/
+input/intervention rules unchanged. Only operator clears STOP; C089 clearance
+is not perpetual. This CLI outcome is background-safe, no new user gate.
 
-Latest review: `reviews/review-RE-C095-r3.md`.
-Verbatim r3 plan/ALL pre-edit reports and cycle-open revision disposition:
-`reviews/archive/RE-C095/`. Every canonical start/report remains unchanged.
-Recovery: `reviews/transitions/RE-C095-r3-to-r4.pre-revision.json`.
-Ready REVISION receipt LAST: `reviews/transitions/RE-C095-r3-to-r4.json`.
-Default verifies authentic strategist bridge and verify-revision, aligns sole
-STATE/NEXT at1428 preserving1411/history/lessons and ALL SIX COMPLETED reports,
-then revise. No closed-cycle activate/REPORTS reset/reporter. No reviewer
-activation/dispatch, new primary/driver, approval gate or project completion.
+## Transition handoff
+
+Review:`reviews/review-RE-C095-r4.md`.
+Verbatim finalr4 plan/ALL reports/closure and reporter inputs:
+`reviews/archive/RE-C095/`.
+Recovery:`reviews/transitions/RE-C095-to-RE-C096.pre-transition.json`.
+Ready genuine-cycle receipt LAST:`reviews/transitions/RE-C095-to-RE-C096.json`.
+Default verifies authentic specialist bridge and verify-transition, aligns
+sole STATE/NEXT at1430 preserving1411/history/136 lessons/all eight C095 bodies,
+activates, then ONE verified existing @task C095 reporter with fresh parent
+system-clock UTC/unique complete result/ack BEFORE1431. Reviewer does not
+activate, dispatch, edit STATE/status/RESULTS_RU or start a primary/driver.

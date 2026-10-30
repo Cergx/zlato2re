@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "status": "pre_transition_inputs_archived",
+  "transition_id": "RE-C095-to-RE-C096",
+  "recorded_utc": "2026-10-30T06:33:34.063829+00:00",
+  "closed_cycle": "RE-C095",
+  "next_cycle": "RE-C096",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C095/task-plan-r4.md",
+      "sha256": "ab19832186212ad1c1ec987607e38974c623a4c89c59231ab87fcd851753f031"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C095/iteration-reports.md",
+      "sha256": "b626e96a930406bb1ad9cda7a8661420157ed198d0beaa71862f9c66cac3c7be"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C095/closure.json",
+      "sha256": "8f09ac6926a796ec9af0382eea0cb8d7394969046677f8babbc33552bcf0d220"
+    }
+  ],
+  "original_status": {
+    "schema": 1,
+    "active_cycle": "RE-C095",
+    "last_transition": {
+      "id": "RE-C095-r3-to-r4",
+      "receipt": "reviews/transitions/RE-C095-r3-to-r4.json",
+      "kind": "in_cycle_plan_revision",
+      "cycle_remains_open": true
+    },
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C095",
+      "reason": "RE-C095 r4 live-object edge repair completed at both fitted scales (Iteration1429 attempt1 PASS) plus visual verification and 665-test suite (Iteration1430); requesting mandatory N3 review at interval 2/3",
+      "agent_id": null
+    },
+    "unconfirmed_review_dispatches": [
+      {
+        "agent_id": "C059ScaleReview1250",
+        "agent": "re-strategist",
+        "dispatch": "native OMP task; not tools/omp_specialist_bridge.py",
+        "status": "unconfirmed",
+        "reason": "The task result and transcript do not provide the mandated bridge receipt proving role, agent identity, success, actual usage and result.",
+        "transcript": "history://C059ScaleReview1250"
+      }
+    ],
+    "reporting": null,
+    "last_review": {
+      "cycle_id": "RE-C095",
+      "revision": 3,
+      "review_path": "reviews/review-RE-C095-r3.md",
+      "receipt": "reviews/transitions/RE-C095-r3-to-r4.json",
+      "disposition": "reviews/archive/RE-C095/revision3-closure.json",
+      "status": "resolved",
+      "resolved_by": "default",
+      "agent_id": "20261030T061155Z-c804fe39",
+      "decision": "revise_approach",
+      "authorized": {
+        "revision": 4,
+        "review_budget": 3,
+        "review_baseline": 1428,
+        "cycle_hard_max": 10,
+        "starts_preserved": [
+          1423,
+          1424,
+          1425,
+          1426,
+          1427,
+          1428
+        ]
+      }
+    }
+  },
+  "protected_before": {
+    "AUTONOMOUS_RE_STATE.md": "8b3797754b8c26a2570800261466d51c4ce4b5f5c1c2c5cefd939f18c29d0f58",
+    "reviews/workflow-status.json": "4569b6ad45386275ec76d6a59e2caec3f02cae0b26225d6610cc977a6ccd9c68",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "af732220acd5ef06190c881eb0b2b0311956ac2eba051d80fb8868436a1cd175",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "evidence/product-iteration-1429.json": "e3118bfeab979f18921ffc992dea0be36fbebf6b013337d4a1891fbbb419c805",
+    "evidence/product-iteration-1430.json": "8536c55005d775a101a583e4e4e489d6a41237a959e36561f1e0b03eb65b6a58",
+    "replay/input_play.py": "3f98d1c92c31cb3d2754e992c4dd79c8bbfa01908d736e378c77bee742cee8d5",
+    "replay/zemfira_terminal.py": "f789c4e1bc4ce11f08fb94412f70dc2aad580f1c3b74cdf37f6249d1f04ff8fc"
+  },
+  "instruction": "Keep pending review blocking. Verbatim finalr4 plan/ALL reports and closure verified BEFORE owner replacement/reset. Ready receipt last. Default verifies bridge, aligns STATE, activates C096 and completes/acknowledges ONE C095 reporter before1431."
+}

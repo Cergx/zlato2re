@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C095",
+  "iteration_range": [
+    1423,
+    1430
+  ],
+  "recorded_utc_source": "Default parent supplies fresh system-clock UTC immediately before the single reporter dispatch, not closure/review time.",
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "archived_plan": "reviews/archive/RE-C095/task-plan-r4.md",
+  "archived_reports": "reviews/archive/RE-C095/iteration-reports.md",
+  "closure": "reviews/archive/RE-C095/closure.json",
+  "review": "reviews/review-RE-C095-r4.md",
+  "evidence": [
+    "evidence/product-iteration-1429.json",
+    "evidence/product-iteration-1430.json",
+    "runs/iteration1429-c095-r4-live-objects/attempt1/manifest.json",
+    "runs/iteration1429-c095-r4-live-objects/attempt1/viewer-scale1/acceptance.json",
+    "runs/iteration1429-c095-r4-live-objects/attempt1/viewer-scale2/acceptance.json"
+  ],
+  "successor_plan": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "result": "C095 CLOSED COMPLETED finalr4/G2: eight canonical COMPLETED starts1423–1430, all FIVE original live readout groups supported at1024x768 and512x384. R4 observes CURRENT closure-bound mover/presentation at the display fault edge; discriminating Save-Restart-Load/post-Save baseline retained; no product change in1429/1430.",
+  "required_report_content": [
+    "New player behavior: current admitted membership and stored order/flag visible as read-only LIVE calculated PORT_ONLY text, separate from SAVED previews.",
+    "Explicit unknown order is not code0; absent flag is not evaluated. Authored code0/flag1 and code1 retaining flag1, removal/exactly-one reunion and fresh-versus-saved display publication.",
+    "R1 startup flag/publication gaps, r2 late file baseline and r3 retired-object observation gap repaired without rewriting canonical reports or raw artifacts; r4 both-scale actual consumer proof closes all five original groups.",
+    "Repeated refresh read-only; one precise display-projection fault visibly fails closed; exact callable/same ordinary in-process refresh recovers current text and preserves supported session/files.",
+    "Actual Win32 input versus direct focus/held-repeat probes; Quit visible Tk Button.invoke(), not Win32. Settled movement/current-camera dialogue, zero callback errors/timer cleanup; audio inactive.",
+    "Finite pre/post/current source/config/consumed-input pins, not native AI/follow/combat/actor/world/save/HUD parity or exhaustive import audit; scale1 no whole-scene viewport-fit claim.",
+    "Four separate visual/suite-only starts consumed half the cycle; no speedup claim. Next DISTINCT C096 is explicit foreground-free RL_5 terminal restart, not native New Game or further C095 acceptance. Project incomplete; optimization unmeasured; review link."
+  ],
+  "qualification": "Attempt1 harness0a49edbb08de671fc4e3d6fbe8ce4ebe4f5bb288fae255690082bf096c20b8d9; acceptances41a8ad41…/edac3a29…. Prior revision1/2/3 dispositions remain cycle-open; closure uses all eight preserved starts. Runtime assertions plus identity rows support the original edge, not a new full-snapshot JSON contract.",
+  "ownership": "Only RESULTS_RU and reporter-owned temporary artifacts. No code/evidence/STATE/status/plans/tests/runtime/agents/new direction. Parent verifies authentic bridge/unique complete result and acknowledges before1431."
+}

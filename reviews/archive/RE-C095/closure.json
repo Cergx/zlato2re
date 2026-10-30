@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C095",
+  "final_revision": 4,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "outcome": "All FIVE original live RL_5 companion/order readout groups supported at BOTH fitted scales. Current closure-bound mover/presentation edge observation repaired; original startup/order/removal/reunion/Save-Restart-Load contrast/post-Save pins/read-only failure-recovery/settled play/clean Quit retained. Calculated PORT_ONLY, not native party HUD or AI.",
+  "baseline_iteration": 1422,
+  "review_baseline": 1428,
+  "review_budget": 3,
+  "interval_counts": [
+    2,
+    2,
+    2,
+    2
+  ],
+  "final_interval_iterations": [
+    1429,
+    1430
+  ],
+  "final_interval_consumed": 2,
+  "counted_iterations": 8,
+  "cycle_hard_max": 10,
+  "unused_cycle_starts": 2,
+  "iteration_range": [
+    1423,
+    1430
+  ],
+  "iterations": [
+    1423,
+    1424,
+    1425,
+    1426,
+    1427,
+    1428,
+    1429,
+    1430
+  ],
+  "completed_iteration_ids": [
+    1423,
+    1424,
+    1425,
+    1426,
+    1427,
+    1428,
+    1429,
+    1430
+  ],
+  "partial_iteration_ids": [],
+  "unfinished_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1423,
+      "iteration_id": "Iteration1423",
+      "cycle_id": "RE-C095",
+      "started_utc": "2026-10-30T05:02:25.995513+00:00"
+    },
+    {
+      "iteration": 1424,
+      "iteration_id": "Iteration1424",
+      "cycle_id": "RE-C095",
+      "started_utc": "2026-10-30T05:32:07.777342+00:00"
+    },
+    {
+      "iteration": 1425,
+      "iteration_id": "Iteration1425",
+      "cycle_id": "RE-C095",
+      "started_utc": "2026-10-30T05:41:18.281871+00:00"
+    },
+    {
+      "iteration": 1426,
+      "iteration_id": "Iteration1426",
+      "cycle_id": "RE-C095",
+      "started_utc": "2026-10-30T05:48:10.430549+00:00"
+    },
+    {
+      "iteration": 1427,
+      "iteration_id": "Iteration1427",
+      "cycle_id": "RE-C095",
+      "started_utc": "2026-10-30T06:00:48.232918+00:00"
+    },
+    {
+      "iteration": 1428,
+      "iteration_id": "Iteration1428",
+      "cycle_id": "RE-C095",
+      "started_utc": "2026-10-30T06:04:46.943897+00:00"
+    },
+    {
+      "iteration": 1429,
+      "iteration_id": "Iteration1429",
+      "cycle_id": "RE-C095",
+      "started_utc": "2026-10-30T06:18:43.261515+00:00"
+    },
+    {
+      "iteration": 1430,
+      "iteration_id": "Iteration1430",
+      "cycle_id": "RE-C095",
+      "started_utc": "2026-10-30T06:22:04.934965+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1423,
+      "iteration_id": "Iteration1423",
+      "cycle_id": "RE-C095",
+      "outcome": "completed",
+      "body_sha256": "5955ed4378c9f9d1ff2472677efe2c0571f99753dd3ec6515fea0b2648946198"
+    },
+    {
+      "iteration": 1424,
+      "iteration_id": "Iteration1424",
+      "cycle_id": "RE-C095",
+      "outcome": "completed",
+      "body_sha256": "d749060f89b2690d0b3ce0f7a4320356e6f2ae020f6c31b53097d7e21e3afa3f"
+    },
+    {
+      "iteration": 1425,
+      "iteration_id": "Iteration1425",
+      "cycle_id": "RE-C095",
+      "outcome": "completed",
+      "body_sha256": "4aec99b1285f542d9ba07442fade5b41bd6c31d69588ff1ed1878b4c9cb61d41"
+    },
+    {
+      "iteration": 1426,
+      "iteration_id": "Iteration1426",
+      "cycle_id": "RE-C095",
+      "outcome": "completed",
+      "body_sha256": "d94ac391c12245ce1f7adb8555355eb9fe4d22e7a03febc49dd0aa714300af41"
+    },
+    {
+      "iteration": 1427,
+      "iteration_id": "Iteration1427",
+      "cycle_id": "RE-C095",
+      "outcome": "completed",
+      "body_sha256": "0dd42b7366b1373724f2722dae80e1d51654e611af299bb036e6c50177541b26"
+    },
+    {
+      "iteration": 1428,
+      "iteration_id": "Iteration1428",
+      "cycle_id": "RE-C095",
+      "outcome": "completed",
+      "body_sha256": "cd7c188415732a8ca5140cc86e96e3dc5e35548898c37a0e5d7f6ef8ddd9706d"
+    },
+    {
+      "iteration": 1429,
+      "iteration_id": "Iteration1429",
+      "cycle_id": "RE-C095",
+      "outcome": "completed",
+      "body_sha256": "cdcfe99ffdfa2035e9418ebdb66c4479a21587b7df0c65efecd01d3d85962c47"
+    },
+    {
+      "iteration": 1430,
+      "iteration_id": "Iteration1430",
+      "cycle_id": "RE-C095",
+      "outcome": "completed",
+      "body_sha256": "03e05d52a78b9c8d6637da29f6e1792e0dd3f834f2fc4778c1b0db09f9f40760"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C095/task-plan-r4.md",
+      "sha256": "ab19832186212ad1c1ec987607e38974c623a4c89c59231ab87fcd851753f031"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C095/iteration-reports.md",
+      "sha256": "b626e96a930406bb1ad9cda7a8661420157ed198d0beaa71862f9c66cac3c7be"
+    }
+  ],
+  "review_path": "reviews/review-RE-C095-r4.md",
+  "review_sha256": "795cea9537f473a1b854b26b2180f83d9509585765c62fef23e5d60c120911a4",
+  "snapshot_reconciliation": "Finalr4 plan still says six starts/next1429; active reports preamble has stale r1 planned text. Actual markers preserve eight COMPLETED starts1423–1430. Four intervals2/3: early achieved-outcome requests, not exhausted N3. Failed harness attempts are retained within starts. Prior revision1/2/3 dispositions stay cycle_closed:false.",
+  "qualification": "CURRENT object identity observed before one bounded synchronous display edge; exact shared refresh/formatter fault/recovery asserts complete supported semantic equality except mover _last_tick and local slot/file equality. Not an independent raw full-snapshot JSON. Quit Button.invoke(), inactive audio, finite pins. No native AI/follow/combat/actor/save/world parity.",
+  "execution_harness_sha256": "0a49edbb08de671fc4e3d6fbe8ce4ebe4f5bb288fae255690082bf096c20b8d9",
+  "current_harness_sha256": "0a49edbb08de671fc4e3d6fbe8ce4ebe4f5bb288fae255690082bf096c20b8d9",
+  "optimization": "UNMEASURED;28.00s acceptance lacks matched baseline. Four visual/suite-only starts fragmented eight-start cycle.",
+  "successor_cycle": "RE-C096",
+  "successor_type": "Foreground-free calculated RL_5 terminal restart",
+  "successor_is_distinct": "New explicit restart command in existing terminal, reusing configured fresh-session producers; not C095 feedback recertification, native New Game, save schema expansion or parked-source research."
+}
