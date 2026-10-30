@@ -2148,3 +2148,47 @@ class ZemfiraTerminalTests(unittest.TestCase):
         self.assertEqual(restarted['session_state'], {})
         self.assertEqual(restarted['entry_count'], 1)
         self.assertIsNone(restarted['reentry_kind'])
+
+    def test_restart_fresh_preparation_failure_preserves_live_session_and_retries(self):
+        import input_play
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
+            checkpoint_path = os.path.join(directory, 'restart-edge.json')
+            output = io.StringIO()
+            session = ZemfiraTerminalSession(checkpoint_path=checkpoint_path)
+            for row in (3, 1, 1):
+                session._choose(row, output)
+            session._dismiss(output)
+            progressed = session.snapshot()
+            live_movement = session.movement
+            live_delivery = session.delivery
+            live_presentation = session.presentation
+
+            real_candidate = input_play._rl5_fresh_restart_candidate
+            failure_calls = []
+
+            def fail_once(*arguments, **keywords):
+                failure_calls.append((arguments, keywords))
+                raise OSError('test-only one-shot fresh restart failure')
+
+            input_play._rl5_fresh_restart_candidate = fail_once
+            try:
+                self.assertFalse(session._restart_session('restart', output))
+                self.assertEqual(session.snapshot(), progressed)
+                self.assertIs(session.movement, live_movement)
+                self.assertIs(session.delivery, live_delivery)
+                self.assertIs(session.presentation, live_presentation)
+                self.assertFalse(os.path.exists(checkpoint_path))
+            finally:
+                input_play._rl5_fresh_restart_candidate = real_candidate
+            self.assertIs(input_play._rl5_fresh_restart_candidate, real_candidate)
+            self.assertEqual(len(failure_calls), 1)
+            self.assertIn('Restart refused: fresh session not prepared',
+                          output.getvalue())
+            # Same ordinary command in the same process succeeds after restore.
+            self.assertTrue(session._restart_session('restart', output))
+            restarted = session.snapshot()
+            self.assertEqual(restarted['page_keys'], (886, 892, 6645, 4391))
+            self.assertEqual(restarted['policy_state']['status'], 'unknown')
+            self.assertIsNone(restarted['policy_state']['policy_code'])
+            self.assertFalse(os.path.exists(checkpoint_path))

@@ -1573,6 +1573,26 @@ takes no path argument and refuses during an active page, unsettled movement,
 or a malformed/corrupt checkpoint. Startup `--resume-checkpoint` and
 in-process `load` share the same validated candidate/publication contract.
 
+The same terminal also accepts explicit `restart` at a closed, settled
+boundary. It prepares the configured fresh RL_5 session privately through
+`_rl5_fresh_restart_candidate` (packaged levels/scripts/sdb, `persons.pak`
+and the controlled-actor binding load lazily, so Load-only sessions without
+`persons.pak` keep working) and publishes it atomically through the same
+validated initial-entry contract as startup. Publication clears old
+policy/flags/overrides, reentry, resume, the movement driver clock and
+route diagnostics, and resets delivery/presentation generations; restart
+never reads the checkpoint file, so it is not Load. It refuses with the
+live session unchanged during an active page, with an argument, during
+unsettled movement, or when fresh preparation fails. Iteration1432 ran one
+real child process through the connected order→Save→restart→removal-play→
+settled-walk→restart→order-play→Load→quit route with zero refusals: both
+restart pages matched a separately observed fresh configured session
+(movement, roster, unknown order, overrides `{}`), Load restored the saved
+code-1 branch, and the 1208-byte checkpoint stayed byte-identical from the
+post-Save capture through both restarts, Load and quit. A no-Save
+absent-file route exited cleanly on EOF without creating a file. Exact
+acceptance: `runs/iteration1432-c096-connected-restart/acceptance.json`.
+
 Admission is re-resolved from the configured packaged level per load, not
 from mutable live membership, so a valid load while currently absent
 (including an immediate repeated absent load) is admitted. Publication

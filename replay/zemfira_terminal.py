@@ -387,6 +387,7 @@ class ZemfiraTerminalSession:
             self.resumed = False
             self._reentry_kind = None
             self._resume_boundary = False
+            self._movement_now_ms = 0
             self.save_rows = None
             self._commit_effect_candidate(dict(fresh_fields))
             self._enter(initial=True, stream=None)

@@ -124,3 +124,60 @@ only; no Tk/audio/foreground, no native game/DXWnd.
 Calculated PORT_ONLY only; no native parity. G2/G5/G6/project incomplete.
 Review by1433 (mandatory checkpoint next); no cycle close/reset.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1432, "iteration_id": "Iteration1432", "cycle_id": "RE-C096", "started_utc": "2026-10-30T07:06:10.574128+00:00"} -->
+
+<!-- re-report {"iteration": 1432, "iteration_id": "Iteration1432", "cycle_id": "RE-C096", "outcome": "completed", "body_sha256": "e3b23992e22c163d63a095d2122946e830e1358bfad9251b182e635db487edf1"} -->
+# Iteration1432 — RE-C096 r1 connected restart acceptance (COMPLETED)
+
+Durable start `2026-10-30T07:06:10.574128+00:00`; cycle RE-C096 r1/G2/N3,
+baseline/review1430, review by1433. Foreground-free stdin/stdout consumer
+only; no Tk/audio/foreground, no native game/DXWnd.
+
+## Product fix
+
+- `replay/zemfira_terminal.py::_restart_session`: restore the dropped
+  `_commit_effect_candidate(dict(fresh_fields))` line (lost in a 1431
+  boundary repair) and add the missing `self._movement_now_ms = 0` reset.
+  Without the commit, `_enter` re-committed the stashed stored policy, so
+  restart kept code1 instead of clearing it; without the clock reset, a
+  post-walk restart leaked `driver_clock_ms: 2256` into the fresh session.
+  Net diff vs 1431 commit: one added line.
+- `replay/README.md`: document the terminal `restart` contract and the
+  Iteration1432 connected route.
+
+## Acceptance (harness `runs/iteration1432-c096-connected-restart/acceptance.py`)
+
+One real child process ran the connected route with zero refusals:
+
+  order(3,1,1) → save → inspect → restart → inspect → removal(2,1) →
+  walk 514 331 (settled [57,69]) → inspect → restart → inspect →
+  order(3,1,1) → inspect → load → inspect → quit (exit 0, empty stderr)
+
+- Post-Save byte baseline: 1208-byte checkpoint SHA
+  `d2b9928e3703...` captured immediately after Save, byte-identical through
+  both restarts, Load and quit.
+- Both restart pages joined against a separately observed fresh configured
+  session: identical movement, admitted roster, unknown order/NO_POLICY,
+  overrides `{}`; delivery generation advanced.
+- Removal play + settled walk between the restarts (overrides 4.0, empty
+  roster, cell [57,69]); second restart still returned to fresh initial.
+- Load restored the saved code-1 branch (policy/roster/overrides equal).
+- Independent fresh-process join matched route startup movement + policy.
+- Absent-file route: clean EOF, no file created, no save.
+- No Tk/audio/game markers in any child stream.
+
+## Focused tests
+
+`python -B -m unittest tests.test_zemfira_terminal`: 32 tests OK (56.4s),
+incl the 1431 restart tests plus new
+`test_restart_fresh_preparation_failure_preserves_live_session_and_retries`
+(one-shot `_rl5_fresh_restart_candidate` disconnect preserves the full
+snapshot + live-object identity + checkpoint absence; exact callable
+restored; same ordinary `restart` retries successfully). Floor 31→32.
+
+## Scope
+
+Calculated PORT_ONLY only; no native parity. G2/G5/G6/project incomplete.
+Review by1433 (mandatory checkpoint next); no cycle close/reset.
+<!-- /re-report -->
