@@ -276,3 +276,53 @@ mutable identities, page/offered payload) and the execution-assertion gap
 Calculated PORT_ONLY only; no native parity. G2/G5/G6/project incomplete.
 Review by1435; no cycle close/reset.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1435, "iteration_id": "Iteration1435", "cycle_id": "RE-C096", "started_utc": "2026-10-30T07:35:04.929101+00:00"} -->
+
+<!-- re-report {"iteration": 1435, "iteration_id": "Iteration1435", "cycle_id": "RE-C096", "outcome": "completed", "body_sha256": "93a450b44c566164e85d43b6d427003ed4ad7f070dd5a22d6e5a0f94800d00d0"} -->
+# Iteration1435 — RE-C096 r3 ordinary-loop envelope (COMPLETED)
+
+Durable start `2026-10-30T07:35:04.929101+00:00`; cycle RE-C096 r3/G2/N3,
+baseline1430/review1434, review by1437. Foreground-free stdin/stdout
+children under a project-local guarded authoritative copy; no Tk/audio/
+foreground, no native game/DXWnd, no immutable-input mutation.
+
+## Envelope (`runs/iteration1435-c096-r3-envelope/acceptance.py` PASS)
+
+Main child PID14660, driven interactively with prompt sync, exit 0, empty
+stderr, zero unexpected refusals:
+
+  inspect → order(3,1,1) → inspect → save → [1208B d2b9928e captured
+  MID-ROUTE while parked] → inspect → restart → inspect → removal(2,1) →
+  walk 514 331 (settled [57,69]) → pan -20 0 → inspect → talk 618 502
+  (current marker; opened 15090 reunion, member + HeroHasParty 2.0) →
+  inspect → restart refused (active page; FULL record equal) → dismiss →
+  `restart extra` refused (overrides/roster/policy equal; delivery closed
+  by the dismiss) → inspect → [guarded scripts.pak moved aside] → restart
+  refused `fresh session not prepared` (FULL record equal incl movement) →
+  [bytes restored] → restart → inspect → removal(2,1) → inspect → load →
+  inspect → quit
+
+- 13 inspections joined by position; save mutates nothing (saved == ordered).
+- Both restarts equal startup in overrides/roster/policy/movement.
+- Strict reader (`rl5_checkpoint.load_checkpoint` over guarded paks + saves
+  + project scenario/capture blobs) decodes the mid-route document; every
+  loaded field joins it: code-1 policy, absent flag, overrides {}, world/
+  float/cell/camera/heading/follow. Pre-Load removal branch differs in
+  policy/roster/overrides, so the join discriminates.
+- Checkpoint byte-identical from mid-route capture through quit.
+- Absent child PID15548: dismiss → restart → inspect → EOF clean, no file.
+- Fresh child PID17648: FULL initial record equals both restarts; initial
+  payload keys [886,892,6645,4391] offered [6645,4391].
+- Passive observation: all children run `python -B -m replay.zemfira_terminal`
+  (recorded argv/executable); no tkinter/dxwnd markers in any stream; a
+  Tk-importing construction exits nonzero with the named refusal.
+- Finite pins identical pre/post (pins_after restored); guarded inputs
+  byte-identical after the fault/restore cycle.
+
+## Scope
+
+No product/test change in this start (observer + guarded-copy only).
+Calculated PORT_ONLY only; no native parity. G2/G5/G6/project incomplete.
+Review by1437; no cycle close/reset.
+<!-- /re-report -->
