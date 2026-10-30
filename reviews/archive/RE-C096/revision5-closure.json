@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C096",
+  "superseded_revision": 5,
+  "successor_revision": 6,
+  "status": "superseded_revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1430,
+  "review_baseline": 1438,
+  "review_budget": 2,
+  "interval_counts": [
+    2,
+    2,
+    2,
+    2,
+    1
+  ],
+  "final_interval_consumed": 1,
+  "counted_iterations": 9,
+  "cycle_hard_max": 10,
+  "unused_cycle_starts": 1,
+  "iteration_range": [
+    1431,
+    1439
+  ],
+  "iterations": [
+    1431,
+    1432,
+    1433,
+    1434,
+    1435,
+    1436,
+    1437,
+    1438,
+    1439
+  ],
+  "completed_iteration_ids": [
+    1431,
+    1432,
+    1433,
+    1434,
+    1435,
+    1436,
+    1437,
+    1438,
+    1439
+  ],
+  "unfinished_iterations": [],
+  "failed_iterations": [],
+  "partial_iteration_ids": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1431,
+      "iteration_id": "Iteration1431",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T06:40:15.108088+00:00"
+    },
+    {
+      "iteration": 1432,
+      "iteration_id": "Iteration1432",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T07:06:10.574128+00:00"
+    },
+    {
+      "iteration": 1433,
+      "iteration_id": "Iteration1433",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T07:18:18.271104+00:00"
+    },
+    {
+      "iteration": 1434,
+      "iteration_id": "Iteration1434",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T07:24:06.097339+00:00"
+    },
+    {
+      "iteration": 1435,
+      "iteration_id": "Iteration1435",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T07:35:04.929101+00:00"
+    },
+    {
+      "iteration": 1436,
+      "iteration_id": "Iteration1436",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T07:40:32.166972+00:00"
+    },
+    {
+      "iteration": 1437,
+      "iteration_id": "Iteration1437",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T08:00:29.923451+00:00"
+    },
+    {
+      "iteration": 1438,
+      "iteration_id": "Iteration1438",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T08:09:08.120714+00:00"
+    },
+    {
+      "iteration": 1439,
+      "iteration_id": "Iteration1439",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T08:14:10.140018+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1431,
+      "iteration_id": "Iteration1431",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "acfa3dbd0ccdc047623a27b1752b6c60812a398f467be36ea8d58e88cf9e4a42"
+    },
+    {
+      "iteration": 1432,
+      "iteration_id": "Iteration1432",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "e3b23992e22c163d63a095d2122946e830e1358bfad9251b182e635db487edf1"
+    },
+    {
+      "iteration": 1433,
+      "iteration_id": "Iteration1433",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "29ea15c880797175e68b40cee988eb60cfaba8eb2b1f774f93ca91ef06ac0893"
+    },
+    {
+      "iteration": 1434,
+      "iteration_id": "Iteration1434",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "729ae55fd5c905886d2c23e6eb2c9bb7f5271f34539314b323cd99f861e9b6d7"
+    },
+    {
+      "iteration": 1435,
+      "iteration_id": "Iteration1435",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "93a450b44c566164e85d43b6d427003ed4ad7f070dd5a22d6e5a0f94800d00d0"
+    },
+    {
+      "iteration": 1436,
+      "iteration_id": "Iteration1436",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "949e82204edd0cd30d3e22220f77199e3fea67b36bb2086826e978be8d43e1d9"
+    },
+    {
+      "iteration": 1437,
+      "iteration_id": "Iteration1437",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "41ff0b13d1cc6c14b74ff36e51fbd4012ea6269998030e630a4289eccc024652"
+    },
+    {
+      "iteration": 1438,
+      "iteration_id": "Iteration1438",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "251b860a05cf310aba658de22d501056ab58f50bfb89f746700d83c65004e7e9"
+    },
+    {
+      "iteration": 1439,
+      "iteration_id": "Iteration1439",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "b3d2c31aee53080f50471c32b5b0c1a963a269ce133ff38dd9c5e21be6ad00ea"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C096/task-plan-r5.md",
+      "sha256": "aa89ca969915c21646c76a931c6fb25a2ee6eec3719a1eeabf4c98116c371384"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C096/iteration-reports-before-r6.md",
+      "sha256": "6a23eb799ce05e897ccf7eaa81f726475d5df78cb7c46c6f3290e85341033784"
+    }
+  ],
+  "review_path": "reviews/review-RE-C096-r5.md",
+  "review_sha256": "368e79e701ebafc0ccf3bfb57adf5127ca7d1c6c8380a2cb2f4e669d7c5f447b",
+  "outcome": "1439 repairs persisted full snapshots, held-reference identity and independent scripts restore. It still runs18 segmented StringIO/EOF loops, omits resume fields, and uses a different unsynchronized parked child instead of route-wide startup/complete stream/consumed-input observation. Final same-cycle connected ordinary-child proof, product unchanged unless demonstrated defect.",
+  "snapshot_reconciliation": "R5 used1/2, early claimed-completion checkpoint, not mandatory/spent N2. Nine COMPLETED canonical reports preserved; only one ceiling start remains.",
+  "successor_review_baseline": 1439,
+  "successor_review_budget": 1,
+  "preserved_all_five_original_groups": true,
+  "reporter_required": false
+}

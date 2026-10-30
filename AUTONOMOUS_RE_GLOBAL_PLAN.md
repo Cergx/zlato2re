@@ -1497,7 +1497,7 @@ optional/dormant,UA-OMO-VERSION fulfilled. LOOP/roles/drivers/common STOP/pause/
 mode/owner/input/protected roots unchanged;only operator clears STOP;C089 not
 perpetual. No reviewer implementation/evidence/STATE/status/RESULTS edits.
 
-**RE-C096 r4 review → r5/G2/N2**,acceptance_met:false,cycle_closed:false.
+**Historical RE-C096 r4 review → r5/G2/N2**,acceptance_met:false,cycle_closed:false.
 Preserve ALL eight COMPLETED starts/reports1431–1438:8/10,original1430,
 new review1438,interval0/2,next1439/review≤1440. Two ceiling starts remain;
 N2 is ceiling-bounded,not a quota. Four prior intervals used2/3,not spent N3.
@@ -1536,6 +1536,42 @@ C095/C094/C093 CLOSED COMPLETED unchanged;G2/G5/G6/project incomplete.
 Calculated CAPTURED/ADMITTED/PORT_ONLY,not native New Game/world/save/actor/
 AI/follow/combat parity. No user-only blocker/new approval;UA-C023-ATTACH
 optional/dormant,UA-OMO-VERSION fulfilled. LOOP/roles/drivers/STOP/pause/mode/
+ownership/input/protected roots unchanged;only operator clears STOP,C089 not
+perpetual. Reviewer leaves STATE/status/RESULTS_RU/LOOP/product/tests/evidence.
+
+**RE-C096 r5 review → r6/G2/N1**,acceptance_met:false,cycle_closed:false.
+Preserve ALL nine COMPLETED starts/reports1431–1439:9/10,original1430,
+review1439,interval0/1,next1440/review1440. ONE ceiling start remains.
+R5 used1/2,not spent N2;four prior intervals each used2/3. At10 close
+honestly regardless of acceptance;no renamed continuation/report reset.
+Product1433 stands unchanged.1439 repairs persisted full snapshots,held
+references,full malformed equality and genuine configured-original scripts
+restore. Both Restart records have four distinct held-reference IDs and
+equal full fresh snapshots;refusal/fault/checkpoint brackets reconstruct.
+But18 run(StringIO)/EOF segments still are NOT the continuous ordinary child.
+resumed/_resume_boundary missing;separate unsynchronized parked child neither
+Restarts nor Saves successfully. Seven JSON checks,not eight. Route-wide
+startup,full argv/stdin/stderr/stream hashes,actual consumed after-pins missing.
+R6 connects passive complete live/identity/checkpoint observation to existing
+1435 prompt-synchronized Popen/ONE run loop through actual stdin until Quit;
+no synthetic EOF/repeated run,state seeding or observer action logic. Keep
+strict-reader Load,BOTH fresh joins,one real scripts fault/exact restore/
+same-command retry and absent EOF. Pin actual guarded inputs/launcher and
+observe import/audio/process starts in route children. Correct docs/evidence
+together in1440;no per-edge/suite/docs/visual start,new floor/framework/matrix.
+1436 terminal32/32 stands;668 has unrelated Kotar pin failure,not full PASS;
+no repin/re-run unchanged-product suite. Optimization UNMEASURED.
+Review:reviews/review-RE-C096-r5.md;verbatim r5/ALL reports/disposition:
+reviews/archive/RE-C096/. Recovery:
+reviews/transitions/RE-C096-r5-to-r6.pre-revision.json.
+Ready REVISION receipt LAST:reviews/transitions/RE-C096-r5-to-r6.json.
+Default verifies authentic bridge/verify-revision,aligns sole STATE/NEXT1439
+to r6/G2/N1,9/10,interval0/1,next1440/by1440,then revise. Preserve canonical
+reports,1411/history/136 lessons/accounting. No activate/reset/reporter.
+C095/C094/C093 remain CLOSED COMPLETED;G2/G5/G6/project incomplete.
+Calculated CAPTURED/ADMITTED/PORT_ONLY,not native New Game/actor/world/save/
+AI/follow/combat. No user-only prerequisite/new approval. UA-C023-ATTACH
+optional/dormant;UA-OMO-VERSION fulfilled. LOOP/roles/drivers/STOP/pause/mode/
 ownership/input/protected roots unchanged;only operator clears STOP,C089 not
 perpetual. Reviewer leaves STATE/status/RESULTS_RU/LOOP/product/tests/evidence.
 

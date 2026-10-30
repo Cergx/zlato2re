@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C096","revision":5,"status":"active","type":"Foreground-free calculated RL_5 terminal restart","global_milestone":"G2","baseline_iteration":1430,"review_baseline":1438,"N":2,"latest_review":"reviews/review-RE-C096-r4.md"} -->
+<!-- re-plan {"cycle_id":"RE-C096","revision":6,"status":"active","type":"Foreground-free calculated RL_5 terminal restart","global_milestone":"G2","baseline_iteration":1430,"review_baseline":1439,"N":1,"latest_review":"reviews/review-RE-C096-r5.md"} -->
 
 # RE-C096 — Restart the calculated RL_5 terminal session
 
@@ -12,11 +12,11 @@ dialogue lifecycle with the source-backed initial page. The same process can
 play again or explicitly Load its saved nondefault branch. No Tk, audio,
 foreground access or game process is needed.
 
-C096r5/G2/N2, original baseline1430, review baseline1438. Preserve ALL eight
-COMPLETED starts/reports1431–1438:8/10, interval0/2, next1439, review by1440.
-N2 is bounded by the two remaining ceiling starts, not a manufactured quota.
-All four prior intervals used2/3: early claimed-completion reviews, not spent
-N3. Failures/interruption also count. At10 close honestly; no renamed extension.
+C096r6/G2/N1, original baseline1430, review baseline1439. Preserve ALL nine
+COMPLETED starts/reports1431–1439:9/10, interval0/1, next1440, review by1440.
+N1 is the ONE remaining hard-ceiling start, not a one-query task or quota.
+R5 used1/2; four previous intervals each used2/3. These were early claimed-
+completion reviews, not exhausted N. At10 close honestly; no renamed extension.
 ALL FIVE original groups below remain VERBATIM. No cycle close/report reset/
 successor activation/closed-cycle reporter occurs for this revision.
 C095/C094/C093 remain CLOSED COMPLETED; G2/G5/G6/project incomplete.
@@ -24,61 +24,63 @@ C095/C094/C093 remain CLOSED COMPLETED; G2/G5/G6/project incomplete.
 ## Why the same outcome remains open
 
 Product1433 data-only producer/private scratch entry/transplant stands.
-1435 ordinary real scripts.pak failure/exact restoration/same-command retry,
-strict-reader Load and BOTH full printed fresh record/page joins stand.
-1437 adds immediate pre-malformed and per-boundary checkpoint gates, but
-stores integer IDs without retained objects; retained={} is unused. Snapshots
-exist only in memory and are omitted from acceptance.json; malformed checks
-cover selected fields, not the full record. Second Restart lacks all-identity
-checks. Eighteen repeated run(StringIO)→EOF calls supplement, not replace, the
-single continuous real child. Fault restore attribution names the SAME guarded
-path as authoritative. Parked tasklist snapshot is one unsynchronized instant,
-not ordinary-route import/audio/process-start observation.
-1438 README overstates full records/live identities/independent restore.
-These are repeated observer/report defects, not a demonstrated Restart fault.
-1436 terminal32/32 OK; reported668 suite has one unrelated Kotar pin failure,
-NOT full PASS. Do not repin it or spend another start on unchanged-product suite.
+1435 continuous ordinary route, strict-document Load and full printed fresh
+joins stand. 1439 persists18 full snapshots, holds actual retired references,
+repairs full malformed equality and genuinely compares restored guarded
+scripts.pak against the configured original. Reconstructed four IDs differ
+at BOTH Restarts; first/second full fresh snapshots match. Refusal/fault
+snapshots and checkpoint gates match. These supplementary repairs are valid.
+
+But1439 still calls run(StringIO)18 times, each to EOF, not ONE continuous
+ordinary child. resumed/_resume_boundary are outside snapshot() and omitted.
+Its separate unsynchronized parked child performs no Restart; Save refuses
+on the active initial page. A point tasklist is not route-wide startup
+observation. Full argv/stdin/stderr/stream hashes and actual guarded consumed
+input after-pins remain missing. JSON has SEVEN checks, not reported eight.
+No demonstrated Restart defect. 1436 terminal32/32 stands; reported668 suite
+has one unrelated Kotar pin failure, NOT full PASS. Do not repin/rerun it.
 
 ## Required-input producers and connected work
 
-1. Preserve repaired product, source-backed admission, configured resources,
-   strict checkpoint reader and supported route. Change product only for a
-   demonstrated defect, repaired and exercised in the same milestone.
-2. Reuse existing ordinary/supervised-loop passive observer conventions.
-   Attach observation to ONE continuous child run()/real stdin dispatch,
-   recording deep FULL snapshot() plus driver/resume fields outside it at
-   genuine command boundaries. Retain current/retired mutable references to
-   prevent ID reuse; serialize exact `is` results for BOTH Restarts and every
-   refusal/failure. IDs alone are not references; assertions alone are not
-   independently retained full records. Never seed state, choose replies,
-   bypass admission or implement Restart in the observer.
-3. Keep connected order→Save→immediate parked byte baseline→Restart/play→
-   settled walk/pan/current-camera talk→active refusal→dismiss→IMMEDIATE
-   closed pre-malformed snapshot→malformed refusal→guarded scripts.pak fault/
-   exact restore→SAME Restart retry→second play→different branch→Load→Quit.
-   Bracket each refusal/failure with full state/identities/checkpoint bytes or
-   absence. Keep independent pre-run source/copy digests; compare restored
-   consumed paths against those digests, not redirected paths to themselves.
-   No callable replaced: no callable-restoration arm needed. Unsettled stays
-   labelled direct API coverage; synchronous walk cannot accept mid-walk stdin.
-   Reply15088 is unoffered; do not select it or widen supported dialogue.
-4. Retain strict-reader document and ALL loaded represented-field joins:
-   world/float/cell/heading/camera/follow/roster/overrides/named order/missing
-   flag. Keep discriminating party/order/override Load and BOTH full fresh
-   payload joins to independent startup with live/retired identity checks.
-   No new movement-only discrimination or increasing-generation requirement.
-5. Retain actual COMPLETE argv/stdin/stdout/stderr/PID/exit/stream hashes for
-   EVERY used child, including fresh/absent/guard if reused. Finite pre/post
-   pins cover actual consumed guarded PAK/save and project movement/terrain/
-   snapshot/name/config inputs plus exact product/observer/launcher. Observe
-   Python import/audio/process-start activity PASSIVELY in the route children;
-   one parked DLL list, absent banners or a separate guard is not equivalent.
-   Correct misleading README/evidence in this SAME connected milestone.
+1. Keep repaired product/source-backed admission/strict codec/supported route.
+   Product changes only for a demonstrated defect, fixed/exercised together.
+2. Reuse1435 prompt-synchronized Popen route and existing passive launcher
+   conventions. Attach observer before product imports; delegate ACTUAL
+   sys.stdin reads unchanged, capture current session at between-command
+   input/prompt boundaries, and call ONE session.run until actual Quit.
+   Capture its final return too. No repeated run(StringIO), per-command EOF,
+   replacement dispatch, state seeding, reply choice or observer action logic.
+   Deep-copy full snapshot plus resumed/_resume_boundary; driver clock is
+   already in movement. Retain current/retired references and record four
+   movement/delivery/presentation/page comparisons at both publications and
+   every refusal/failure. No integer IDs without held references. This is a
+   route-local observer, not a framework or new permanent checker floor.
+3. Keep order→Save→IMMEDIATE parked byte baseline→Restart/play→settled walk/
+   pan/current-camera talk→active refusal→dismiss→IMMEDIATE closed pre-
+   malformed record→malformed refusal→single real guarded scripts.pak fault/
+   exact restoration→SAME Restart retry→second play/removal→Load→Quit.
+   Bracket refusals/failure with complete records/identities/checkpoint bytes.
+   Capture source/copy digests independently before redirect/removal and
+   compare restored consumed path against them. No callable replaced, so no
+   callable-restoration arm. Unsettled stays labelled direct API coverage.
+   Reply15088 remains unoffered/unselected; do not widen supported dialogue.
+4. Preserve strict-reader document and ALL represented Load joins: world/
+   float/cell/heading/camera/follow/roster/overrides/named order/missing flag.
+   Preserve discriminating party/order/override Load and BOTH full fresh
+   payload joins to independently observed startup with held live/retired
+   objects. No extra movement-only contrast/increasing-generation demand.
+5. Retain COMPLETE actual argv/stdin/stdout/stderr/PID/exit/stream hashes for
+   every used child (route, fresh, absent/EOF). Pin exact product/observer/
+   launcher/config and ACTUAL consumed guarded PAK/save/project movement/
+   terrain/snapshot/name files pre/post, not only configured originals.
+   Passively record import/audio/process-start activity INSIDE those children;
+   a separate guard, point DLL list or banner absence is not equivalent.
+   Preserve immediate post-Save bytes through both Restarts/Load/exit and
+   no-Save absent EOF. Correct docs/evidence/counts in this SAME milestone.
 
-No per-identity/pin/suite/docs/visual starts, new checker floor, observer
-framework or extra source-fault matrix. Local observer/route repairs remain
-in-plan without strategic redispatch. Finish all original gates together.
-Local harness/route repairs need no new strategic dispatch.
+Local observer/route repairs stay in1440 without strategic redispatch.
+No per-identity/pin/suite/docs/visual start, source-fault matrix, new framework
+or product polishing. At10/10 review must close honestly even if partial.
 
 ## Observable intended-consumer acceptance
 
@@ -130,10 +132,10 @@ AI/follow/combat/native actor/world/reset behavior, unrestricted VM, travel,
 trade/door/equipment or parked campaign. Keep existing source-backed support
 limits explicit. Ordinary load/save semantics remain unchanged.
 
-Review by1440/N2 or early only on actually achieved outcome, materially
-invalidated route/scope, necessary protected-file change or repeated equivalent
-failures with no useful in-plan alternative. Local method/harness repair needs
-no review. At10 starts close honestly/reselect; no renamed continuation.
+Review immediately after1440/N1/hard10, or earlier only on actual achieved
+outcome, materially invalidated route/scope, necessary protected-file change
+or repeated equivalent failures without a useful in-plan alternative.
+At10 close honestly/reselect; no renamed acceptance continuation.
 
 Resolve automation.host_paths and guard every output inside project_root;
 protected authoritative/legacy inputs immutable; runtime mutations only
@@ -143,16 +145,16 @@ is not perpetual. CLI remains background-safe, no new user gate.
 
 ## Transition handoff
 
-Review:`reviews/review-RE-C096-r4.md`.
-Verbatim r4 plan/pre-edit ALL reports and cycle-open revision disposition:
-`reviews/archive/RE-C096/`; prior r1/r2/r3 archives remain immutable.
-Recovery:`reviews/transitions/RE-C096-r4-to-r5.pre-revision.json`.
-Ready REVISION receipt LAST:`reviews/transitions/RE-C096-r4-to-r5.json`.
+Review:`reviews/review-RE-C096-r5.md`.
+Verbatim r5 plan/pre-edit ALL reports and cycle-open revision disposition:
+`reviews/archive/RE-C096/`; prior r1/r2/r3/r4 archives remain immutable.
+Recovery:`reviews/transitions/RE-C096-r5-to-r6.pre-revision.json`.
+Ready REVISION receipt LAST:`reviews/transitions/RE-C096-r5-to-r6.json`.
 Default verifies authentic specialist bridge and verify-revision, aligns sole
-STATE/NEXT at1438 (r5,original1430/review1438,8/10,interval0/2,
-next1439/review≤1440), then revise. Preserve1431–1438 canonical COMPLETED
-bodies,1411/history/136 lessons and earlier accounting. Qualify overstated
-1437/1438 snapshot/reference/restore/startup claims without rewriting reports.
+STATE/NEXT at1439 (r6,original1430/review1439,9/10,interval0/1,
+next1440/review1440), then revise. Preserve1431–1439 canonical COMPLETED
+bodies,1411/history/136 lessons and earlier accounting. Qualify1439 count/
+joined-envelope claims without rewriting canonical reports.
 No activate, REPORTS reset or reporter. Reviewer leaves STATE/status/
 RESULTS_RU/LOOP/implementation/tests/evidence untouched; no primary/driver.
 

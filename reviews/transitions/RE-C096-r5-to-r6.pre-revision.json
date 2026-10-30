@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "status": "pre_revision_inputs_archived",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C096-r5-to-r6",
+  "recorded_utc": "2026-10-30T08:22:01.874057+00:00",
+  "closed_cycle": null,
+  "cycle_id": "RE-C096",
+  "cycle_remains_open": true,
+  "superseded_revision": 5,
+  "successor_revision": 6,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C096/task-plan-r5.md",
+      "sha256": "aa89ca969915c21646c76a931c6fb25a2ee6eec3719a1eeabf4c98116c371384"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C096/iteration-reports-before-r6.md",
+      "sha256": "6a23eb799ce05e897ccf7eaa81f726475d5df78cb7c46c6f3290e85341033784"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C096/revision5-closure.json",
+      "sha256": "cdfe2cb7caef9b6bd33895db37b8d1cab5091abbd9e35792db04ab0724bfc8f5"
+    }
+  ],
+  "original_status": {
+    "schema": 1,
+    "active_cycle": "RE-C096",
+    "last_transition": {
+      "id": "RE-C096-r4-to-r5",
+      "receipt": "reviews/transitions/RE-C096-r4-to-r5.json",
+      "kind": "in_cycle_plan_revision",
+      "cycle_remains_open": true
+    },
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C096",
+      "reason": "RE-C096 r5 interval spent (1/2 starts 1439 used; joined repair complete); review due by1440, one ceiling start remains",
+      "agent_id": null
+    },
+    "unconfirmed_review_dispatches": [
+      {
+        "agent_id": "C059ScaleReview1250",
+        "agent": "re-strategist",
+        "dispatch": "native OMP task; not tools/omp_specialist_bridge.py",
+        "status": "unconfirmed",
+        "reason": "The task result and transcript do not provide the mandated bridge receipt proving role, agent identity, success, actual usage and result.",
+        "transcript": "history://C059ScaleReview1250"
+      }
+    ],
+    "reporting": null,
+    "last_review": {
+      "cycle_id": "RE-C096",
+      "revision": 4,
+      "review_path": "reviews/review-RE-C096-r4.md",
+      "receipt": "reviews/transitions/RE-C096-r4-to-r5.json",
+      "disposition": "reviews/archive/RE-C096/revision4-closure.json",
+      "status": "resolved",
+      "resolved_by": "default",
+      "agent_id": null,
+      "decision": "revise_approach",
+      "authorized": {
+        "revision": 5,
+        "review_budget": 2,
+        "review_baseline": 1438,
+        "cycle_hard_max": 10,
+        "starts_preserved": [
+          1431,
+          1432,
+          1433,
+          1434,
+          1435,
+          1436,
+          1437,
+          1438
+        ]
+      }
+    }
+  },
+  "protected_before": {
+    "AUTONOMOUS_RE_STATE.md": "85d675fac8266d96ce21854ebbbe6da3295b57cb02742548b642c86fe6bd74a9",
+    "reviews/workflow-status.json": "4b662fc1ae5074ef555ae13c5da9719345e95b1f310191e6a10e49c12e0f3de5",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "63f80888b6346e2c37ac2f38d6d83769e3012239336fac09cec6b600d1ea8e35",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "replay/zemfira_terminal.py": "dab0bb474c9b2672df0716a10dbdcdf71927b2a6506f9e0b5c467d9e346493ca",
+    "replay/input_play.py": "47119d54f9d7e0cacb3a0648f142152d760370c210d3d96e4cd4abb5a1b63513",
+    "replay/rl5_checkpoint.py": "3e76801b8bfa93b272f6ca84d86b21238b8eab369f2f27e8a395c1c5d2352038",
+    "tests/test_zemfira_terminal.py": "5a980862deabfe3cfd605acc072e221bffd8586688404b71afd9553dbb3b0d15",
+    "replay/README.md": "693cd5db4166e2848cb22e3ffec5f32f5a3c60ae5b4c72511c860cc914c54faf",
+    "evidence/product-iteration-1439.json": "59d81561763564c7611eb2be4edb0c9f4bbd8c3903c4afc8a546276d99146ef7",
+    "runs/iteration1439-c096-r5-joined/acceptance.py": "91f5ada340fc97434f94ca69e62ee6ac65f62fad7fd117fabc30ee82655c6a6c",
+    "runs/iteration1439-c096-r5-joined/acceptance.json": "e1533e048d414b0ca0a082c13692a12c4700136364f29c8e0c5fb51ff6582fee"
+  },
+  "owner_preimages_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "aa89ca969915c21646c76a931c6fb25a2ee6eec3719a1eeabf4c98116c371384",
+    "AUTONOMOUS_RE_REPORTS.md": "6a23eb799ce05e897ccf7eaa81f726475d5df78cb7c46c6f3290e85341033784",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "482b013fd27186c16fc8a86b8f02b95611a01086f90d3a279d4ef7083980d97e",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "54b34c063f846785883e4a20ad4bfdaf42f78cbbd113d3a43e5b483dd4924f64"
+  },
+  "instruction": "Preserve pending review and all1431-1439 starts/canonical reports. Finalize r6/N1 owner files; verify archives/accounting/protected hashes and write ready revision receipt last. Parent verifies authentic bridge and verify-revision, aligns sole STATE/NEXT and applies revise. No activate/reset/reporter; final1440 must end in honest ceiling closure."
+}
