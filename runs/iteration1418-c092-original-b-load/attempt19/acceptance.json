@@ -1,0 +1,106 @@
+{
+  "base_harness": "runs/iteration1417-c092-two-slot-checkpoints/viewer_verify_attempt18.py",
+  "base_harness_sha256": "22469938ed5faa84b1d163ed7a9c2a49d28684cec4e89a1ce42e12f39a1c8bed",
+  "branch_contract": {
+    "absent_party_a_authored_reunion_after_branch_b_save": true,
+    "branch_b_code1_one_member_saved_before_a_removal": true,
+    "corrupt_selected_load_refusal_and_same-path_retry": true,
+    "final_branch_comparison_hash_bound_before_restart": true,
+    "fresh_authored_play_and_settled_walk_after_both_slot_restart_before_load": true,
+    "original_b_ordinary_load_after_reunion_before_writer_fault": true,
+    "post_reunion_settled_walk_preserves_both_files_and_selection": true,
+    "pre_removal_initial_page_source_keys_selectability_recorded_before_assertion": true,
+    "same_window_loads_after_restart": true,
+    "selection_restart_write_nothing": true,
+    "slot1_semantics": "configured/default --checkpoint-path",
+    "slot2_semantics": "guarded deterministic -slot2 sibling",
+    "writer_replace_fault_after_temp_creation_and_same-save-retry": true,
+    "writer_retry_has_separate_version_identity": true
+  },
+  "builder": "runs/iteration1418-c092-original-b-load/build_harness_attempt19.py",
+  "builder_sha256": "2ee58a00c2672fd00fe5bf604b3d3ff98965115a882ebda22775b3f550abc29b",
+  "command": "python runs/iteration1418-c092-original-b-load/viewer_verify_attempt19.py",
+  "cycle": "RE-C092 r4/G5",
+  "guarded_input_copy": {
+    "authoritative_inputs_unchanged": true,
+    "byte_identical_to_authoritative_before": true,
+    "file_count": 26,
+    "root": "runs/iteration1418-c092-original-b-load/guarded-authoritative-zlato2-attempt19",
+    "unchanged_after_both_scales": true
+  },
+  "harness_sha256": "17eaefe45afe20b5d23d37b8d7633b76645faa3562d47f9fd2bce9be282fa4ab",
+  "iteration": 1418,
+  "scales": {
+    "viewer-scale1": {
+      "branch_document_sha256": {
+        "branch-a-slot1": "bb8afe2c737eabd92159d879599950d5ffac94116b5abe8a06c2ad6356cc8f97",
+        "branch-b-slot2-original": "7dce9d303558ecc65709f37b0f15e033aead2d02054ffd7325def447c23ec9fb",
+        "branch-b-slot2-retry-after-reunion": "7dce9d303558ecc65709f37b0f15e033aead2d02054ffd7325def447c23ec9fb"
+      },
+      "clean_quit": true,
+      "input_events": 47,
+      "joined_boundaries": [
+        "branch-a-slot1",
+        "branch-a-slot1-after-restart",
+        "branch-b-slot2-after-restart",
+        "branch-b-slot2-original",
+        "branch-b-slot2-original-after-reunion",
+        "branch-b-slot2-retry-after-reunion",
+        "same-load-slot2-retry-after-restoration"
+      ],
+      "manifest": "runs/iteration1418-c092-original-b-load/attempt19/viewer-scale1/manifest.json",
+      "manifest_sha256": "9269a085d9e9aa69ef9ccc60a9efedd08b321d23b6d1b0d9b03f85fe0dcd3e00",
+      "movement_ticks": 166,
+      "project_module_hashes_preserved": true,
+      "project_module_names_added_during_run": 17,
+      "root_destroyed": true,
+      "screenshots": 69,
+      "selected_slot_at_exit": 2,
+      "slot_paths": {
+        "1": "runs/iteration1418-c092-original-b-load/attempt19/viewer-scale1/checkpoint.json",
+        "2": "runs/iteration1418-c092-original-b-load/attempt19/viewer-scale1/checkpoint-slot2.json"
+      },
+      "slot_sha256": {
+        "1": "bb8afe2c737eabd92159d879599950d5ffac94116b5abe8a06c2ad6356cc8f97",
+        "2": "7dce9d303558ecc65709f37b0f15e033aead2d02054ffd7325def447c23ec9fb"
+      },
+      "source_inputs_unchanged": true
+    },
+    "viewer-scale2": {
+      "branch_document_sha256": {
+        "branch-a-slot1": "5d6157e98997aef60a28303511cc941d634aaf41ab33d5c45262e35d42aa0e3a",
+        "branch-b-slot2-original": "4e877a4516f81b5affc1dc65b5423dc8aec2a7bc9410585f5e7f6afd0e39fbc7",
+        "branch-b-slot2-retry-after-reunion": "4e877a4516f81b5affc1dc65b5423dc8aec2a7bc9410585f5e7f6afd0e39fbc7"
+      },
+      "clean_quit": true,
+      "input_events": 47,
+      "joined_boundaries": [
+        "branch-a-slot1",
+        "branch-a-slot1-after-restart",
+        "branch-b-slot2-after-restart",
+        "branch-b-slot2-original",
+        "branch-b-slot2-original-after-reunion",
+        "branch-b-slot2-retry-after-reunion",
+        "same-load-slot2-retry-after-restoration"
+      ],
+      "manifest": "runs/iteration1418-c092-original-b-load/attempt19/viewer-scale2/manifest.json",
+      "manifest_sha256": "58986b2bb13d92008b024ab004ec81c62defdedc6f18f1d5b65830ba6e1955ba",
+      "movement_ticks": 194,
+      "project_module_hashes_preserved": true,
+      "project_module_names_added_during_run": 0,
+      "root_destroyed": true,
+      "screenshots": 69,
+      "selected_slot_at_exit": 2,
+      "slot_paths": {
+        "1": "runs/iteration1418-c092-original-b-load/attempt19/viewer-scale2/checkpoint.json",
+        "2": "runs/iteration1418-c092-original-b-load/attempt19/viewer-scale2/checkpoint-slot2.json"
+      },
+      "slot_sha256": {
+        "1": "5d6157e98997aef60a28303511cc941d634aaf41ab33d5c45262e35d42aa0e3a",
+        "2": "4e877a4516f81b5affc1dc65b5423dc8aec2a7bc9410585f5e7f6afd0e39fbc7"
+      },
+      "source_inputs_unchanged": true
+    }
+  },
+  "status": "PASS"
+}
