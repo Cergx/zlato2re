@@ -1,4 +1,4 @@
-"""Contracts for the bounded Kotar numbered-choice keyboard mapping."""
+"""Contracts for bounded Kotar and calculated RL_5 dialogue-keyboard choices."""
 import sys
 import unittest
 from pathlib import Path
@@ -8,6 +8,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / 'replay'), str(ROOT / 'tools')]
 from input_play import (  # noqa: E402
     _calculated_kotar_choice_index_allowed,
     _dialogue_choice_for_digit,
+    _dialogue_choice_keyboard_index_allowed,
     _dialogue_digit_key_allowed,
 )
 
@@ -95,6 +96,20 @@ class DialogueKeyboardChoices(unittest.TestCase):
             'calculated_farewell', 'retained_repeat'))
         self.assertFalse(_calculated_kotar_choice_index_allowed(
             'zemfira_initial', 'initial'))
+
+    def test_keyboard_index_admits_only_the_current_rl5_page(self):
+        self.assertTrue(_dialogue_choice_keyboard_index_allowed(
+            'RL_5', 'zemfira_initial', None))
+        self.assertFalse(_dialogue_choice_keyboard_index_allowed(
+            'RL_5', 0, 'initial'))
+        self.assertFalse(_dialogue_choice_keyboard_index_allowed(
+            'RL_5', 'retained_repeat', 'retained_repeat'))
+        self.assertFalse(_dialogue_choice_keyboard_index_allowed(
+            'L1_3', 'zemfira_initial', 'initial'))
+        self.assertFalse(_dialogue_choice_keyboard_index_allowed(
+            'l2_1', 'zemfira_initial', None))
+        self.assertFalse(_dialogue_choice_keyboard_index_allowed(
+            None, 'zemfira_initial', None))
 
 
 if __name__ == '__main__':

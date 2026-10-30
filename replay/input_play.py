@@ -2356,6 +2356,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         for button in state['dialogue_choice_buttons']:
             button.destroy()
         state['dialogue_choice_buttons'] = []
+        dialogue_choice_button_metadata.clear()
         if dialogue_choice_frame is not None:
             dialogue_choice_frame.pack_forget()
 
@@ -2382,12 +2383,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             line = line_by_key[key]
             prefix = ('Choose calculated PORT_ONLY (native reply not observed) '
                       if key in calculated_only else 'Choose ')
-            shortcut = (
-                '[key %d, PORT_ONLY] ' % row
-                if display_fit_mode and row in (1, 2) else '')
+            base_text = prefix + '0x%04X: %s' % (key, line)
             button = tkinter.Button(
                 dialogue_choice_frame,
-                text=shortcut + prefix + '0x%04X: %s' % (key, line),
+                text=base_text,
                 anchor='w', justify='left',
                 wraplength=max(240, frame_width - 24),
                 command=lambda selected_key=key, epoch=callback_epoch:
@@ -2395,6 +2394,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             button.configure(wraplength=holder['choice_wraplength'])
             button.pack(fill='x')
             state['dialogue_choice_buttons'].append(button)
+            dialogue_choice_button_metadata.append((row, key, base_text, button))
         if state['dialogue_choice_buttons']:
             pack_dialogue_control(dialogue_choice_frame, fill='x')
 
@@ -2471,6 +2471,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         else:
             if dialogue_choice_frame is not None:
                 dialogue_choice_frame.pack_forget()
+        keyboard_context_allowed = dialogue_choice_keyboard_context_allowed()
+        for row, key, base_text, button in dialogue_choice_button_metadata:
+            shortcut = ''
+            if (keyboard_context_allowed and row in (1, 2)
+                    and _dialogue_choice_for_digit(
+                        state['dialogue_page'], row) == key):
+                shortcut = '[key %d, PORT_ONLY] ' % row
+            text = shortcut + base_text
+            if button.winfo_exists() and button.cget('text') != text:
+                button.configure(text=text)
         viewport_offset = viewport['offset']
         display_dialogue = None
         if movement is not None:
@@ -4218,6 +4228,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return False
         return True
 
+    dialogue_choice_button_metadata = []
     held_dialogue_digits = set()
 
     def dialogue_choice_keyboard_context_allowed():
@@ -4227,17 +4238,29 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         secondary_window_open = any(state[name] is not None for name in (
             'quest_window', 'global_map_window', 'trade_window', 'save_window',
             'save_scene_window', 'spell_window', 'saved_owner_items_window'))
+        if scene.name.casefold() == 'rl_5' and (
+                not root_alive()
+                or movement is None
+                or movement.moving
+                or movement.turning
+                or (movement.destination is not None
+                    and movement.current_cell != movement.destination)
+                or movement.route_error is not None
+                or state['zemfira_page'] is not page
+                or state['dialogue_error'] is not None):
+            return False
         return (
-            display_fit_mode
-            and scene.name.casefold() == 'l1_3'
+            (display_fit_mode or scene.name.casefold() == 'rl_5')
+            and _dialogue_choice_keyboard_index_allowed(
+                scene.name, index, state['dialogue_admission'])
             and not state['done']
             and not state['scene_changed']
             and not state['walking']
             and not state['inventory_visible']
             and not secondary_window_open
             and state['dialogue_page_kind'] == 'calculated'
-            and _calculated_kotar_choice_index_allowed(
-                index, state['dialogue_admission'])
+            and (_dialogue_choice_for_digit(page, 1) is not None
+                 or _dialogue_choice_for_digit(page, 2) is not None)
             and isinstance(page, dict)
             and bool(state['dialogue_choice_buttons'])
             and dialogue_choice_frame is not None
@@ -5407,6 +5430,16 @@ def _calculated_kotar_choice_index_allowed(index, admission):
         index in (0, 1, 2, 3, 4, 5)
         or (index == 'retained_repeat' and admission == 'retained_repeat')
         or (index == 'calculated_farewell' and admission == 'initial'))
+
+
+def _dialogue_choice_keyboard_index_allowed(scene_name, index, admission):
+    if not isinstance(scene_name, str):
+        return False
+    scene_key = scene_name.casefold()
+    return (
+        (scene_key == 'l1_3'
+         and _calculated_kotar_choice_index_allowed(index, admission))
+        or (scene_key == 'rl_5' and index == 'zemfira_initial'))
 
 def _kotar_checkpoint_ready(level, state, presentation):
     script_state = state['script_state']

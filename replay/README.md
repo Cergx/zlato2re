@@ -67,6 +67,26 @@ branch novelty. That button is an explicit, calculable port input, not a
 proven native selection mapping.
 **Numbered dialogue choices (PORT_ONLY).** In the fitted `l1_3` Tk viewer, unmodified top-row `1` and `2` map to displayed positions 1 and 2, respectively, only when that exact current row is selectable; a nonselectable row is not skipped or renumbered. The labels identify these shortcuts as `PORT_ONLY`. Selection uses the current page's generated reply ID and the same guarded callback/epoch path as the visible choice control; unavailable or stale pages, other digits, modifiers, editable focus, secondary-window focus, and held-key repeats do not select another reply.
 
+In the ordinary `rl_5` viewer, the same unmodified top-row keys are available
+only on the active, synchronized calculated Zemfira page while the mover is
+settled and the current primary-viewer context is valid. The visible hint is
+recomputed from the current displayed position: the initial page exposes row 1
+(`0x037C` → reply `892`) as `[key 1, PORT_ONLY]` and row 2 (`0x19F5` → reply
+`6645`) as `[key 2, PORT_ONLY]`; row 3 has no hint. On the orders page, reply
+`900` is row 1, so only key 1 is advertised and key 2 does not select it. Both
+keys dispatch the current generated ID through the same guarded callback and
+epoch as the visible choice button. Modifier, editable-focus, open-secondary,
+wrong-scene, stale/closed-page, missing-row, and held-repeat probes refused
+without changing dialogue or non-clock mover state. An isolated keyboard
+dispatch-edge failure left the pointer path working; restoring the exact Tk
+binding/callable restored the same key action. Actual Tk acceptance passed at
+fitted scales 1 and 2, including the authored code-0/code-1 close readbacks,
+ordinary walking and post-walk re-entry. This remains calculated PORT_ONLY
+behavior, not native key, actor, or reply-effect parity. Screenshots and
+per-scale input/source/config pins are under
+`runs/iteration1420-c094-keyboard/attempt4/`.
+
+
 This is a Tk keysym mapping, not general physical-keyboard, scan-code or layout parity. Numpad keys, other scenes and native callback/wire semantics are unsupported. Iteration1246 directly observed native top-row `DIK_1`/`DIK_2` changing visible Kotar pages; Iteration1247 integrated the mapping in the PORT_ONLY fitted viewer. Iteration1248 exercised actual Win32 key1 at both scales; Iteration1249 observed Win32 key2 at scale1 but failed the visible Journal check before scale2. Iteration1250 completed the bounded real-Tk consumer route at scales1/2, including actual Win32 key2 on current row `0x31AD`, the existing pointer positive control, key-edge ablation/restoration/refusals, and the earned Journal opening/reopening. These calculated consumer results remain PORT_ONLY: no native callback/wire semantics, actor admission, general keyboard-layout parity or numpad mapping are established. Evidence: `evidence/product-iteration-1246.json`, `evidence/product-iteration-1247.json`, `evidence/product-iteration-1248.json`, `evidence/product-iteration-1249.json`, `evidence/product-iteration-1250.json`, and `runs/iteration1250-c059-joined-observer/attempt6/`.
 
 

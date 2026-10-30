@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "iteration": 1420,
+  "cycle_id": "RE-C094",
+  "cycle_revision": 1,
+  "global_milestone": "G2",
+  "substantive_start_counted": true,
+  "iteration_started_utc": "2026-10-30T02:40:01.596521+00:00",
+  "iteration_scope": {
+    "method": "Extend shared top-row 1/2 choice eligibility and truthful shortcut hints to current calculated RL_5 Zemfira pages, then exercise the ordinary Tk consumer at both fitted scales.",
+    "viewer_input_policy": "The harness required exact verified viewer HWND/PID/TID/title and owned LastInputInfo before each Win32 input; abort on target mismatch or unowned input.",
+    "explicit_authorization_scope_note": "The latest viewer-specific user message explicitly named C089 acceptance, while the active plan and this run were C094. Attempt4 did perform target-gated Win32 input in the verified Tk viewer; no C094-specific authorization is claimed here. No further viewer input was performed after attempt4. Keep this scope distinction visible for review.",
+    "actual_tk_win32_input": true,
+    "calculated_port_only_state_transitions": true,
+    "native_game_or_dxwnd_launched": false,
+    "native_game_input": false,
+    "native_memory_write": false,
+    "product_source_changed": true,
+    "tests_changed": true,
+    "docs_changed": true,
+    "executed_scales": [
+      {
+        "scale": 1,
+        "fitted_size": [1024, 768],
+        "target": {
+          "hwnd": 10028510,
+          "pid": 660,
+          "tid": 4196,
+          "title": "zlato2re port viewer — rl_5 [NATIVE-SUPPORTED TERRAIN/OCCUPANCY MOVEMENT]"
+        },
+        "gate_observations": 63,
+        "input_joins": 9,
+        "screenshots": 13,
+        "success": true
+      },
+      {
+        "scale": 2,
+        "fitted_size": [512, 384],
+        "target": {
+          "hwnd": 5179046,
+          "pid": 660,
+          "tid": 4196,
+          "title": "zlato2re port viewer — rl_5 [NATIVE-SUPPORTED TERRAIN/OCCUPANCY MOVEMENT]"
+        },
+        "gate_observations": 63,
+        "input_joins": 9,
+        "screenshots": 13,
+        "success": true
+      }
+    ]
+  },
+  "outcome": "completed",
+  "acceptance": {
+    "status": "consumer_pass_pending_strategist_review",
+    "consumer_acceptance_met": true,
+    "reviewer_disposition": "pending",
+    "final_attempt": 4,
+    "attempt_status": "PASS",
+    "attempt_manifest": "runs/iteration1420-c094-keyboard/attempt4/manifest.json",
+    "attempt_manifest_sha256": "0f08d0e765b1ccf5d99aceb6f151fd05088389772fc3f6bbcddbda9de1df4cef",
+    "harness": "runs/iteration1420-c094-keyboard/acceptance.py",
+    "harness_sha256": "536171a1dd87eab9b8745ba324f665d56d3fc5fd0c4c63d4301a38fec42ef459",
+    "scale_acceptances": [
+      {
+        "scale": 1,
+        "path": "runs/iteration1420-c094-keyboard/attempt4/viewer-scale1/acceptance.json",
+        "sha256": "123b47493a0ade14afb22b6df9fadc42ca7009724d8d8d75ebd62496e93093d0"
+      },
+      {
+        "scale": 2,
+        "path": "runs/iteration1420-c094-keyboard/attempt4/viewer-scale2/acceptance.json",
+        "sha256": "efb0dc5dc3831de3229b20730af067129eed03cd140d803f80da65518e5353a7"
+      }
+    ],
+    "scope": "Calculated RL_5 consumer behavior, PORT_ONLY; no native key, actor, wire, or reply-effect parity."
+  },
+  "behavior": {
+    "initial_page_hints": [
+      "Selectable displayed row 1: 0x037C, generated reply 892, [key 1, PORT_ONLY].",
+      "Selectable displayed row 2: 0x19F5, generated reply 6645, [key 2, PORT_ONLY].",
+      "Displayed row 3 / generated reply 4391 has no key hint; initial no-page state has no hints."
+    ],
+    "orders_page": "Win32 top-row 2 selected current reply 6645 and authored orders page [899,900]. After physical key release, key 2 did not compress to the lone selectable row; a fresh top-row 1 selected generated reply 900 at displayed position 1 through dispatch_dialogue_choice.",
+    "refusals_and_recovery": "Modifier, editable focus, open secondary preview, wrong scene, closed/stale context, missing second row, and held repeat refused. A cloned handler with only dispatch replaced by no-op produced no keyboard authored effect; pointer positive control remained; exact Tk binding/dispatch restoration recovered the same key action.",
+    "close_readbacks": "Code-0 close readback had no state writes and left Zemfira in party. Code-1 reply 900 closed delivery/presentation, removed Zemfira and wrote L23_zevfira_povtor=4.0.",
+    "secondary_window": "The app-owned BoilingBlood PORT_ONLY preview Toplevel was visible at both scales. Its open control used ordinary Tk Button.invoke(); the control itself was not viewable at scale 1 and was viewable at scale 2.",
+    "post_close_continuation": "Ordinary walk settled from cell [73,81] to [73,84], world [882,733] to [882,758], with no route error or moving/turning state. Current-camera calculated dialogue re-entry displayed reply 15088 with key-1 hint; no reply was selected.",
+    "teardown": "Visible Quit used Tk Button.invoke(); root destroyed, mainloop returned, clock/movement timers null, callback errors empty.",
+    "empty_closure_cells": [
+      {
+        "callback": "play.<locals>.refresh",
+        "name": "fit_render_size",
+        "handling": "Recorded as an empty closure cell and safely skipped; not reported as absent required state."
+      }
+    ],
+    "pins": {
+      "host_config_sha256": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+      "host_config_unchanged": true,
+      "source_hashes_unchanged": true,
+      "replay_input_play_sha256": "e40fe39d2396b054b6f48003df929c64756ef05a06f4f49ade5da83b476f4c6e",
+      "common_loaded_project_module_hashes_unchanged": true,
+      "consumed_inputs_unchanged": true
+    }
+  },
+  "verification": {
+    "actual_consumer_smoke": "Actual ordinary Tk viewer passed attempt4 at both fitted scales; screenshots show initial numbered hints, authored orders close, settled walk, post-walk dialogue, and visible Quit.",
+    "harness_execution": "python -m py_compile runs/iteration1420-c094-keyboard/acceptance.py and python runs/iteration1420-c094-keyboard/acceptance.py attempt4 completed successfully; attempt4 manifest success=true for scales 1 and 2.",
+    "focused_tests": "python -B tests/test_dialogue_keyboard_choices.py: 5 tests OK.",
+    "full_suite": "python -B tests/run_all.py: 659 tests OK; measured wall time 372.32 seconds.",
+    "visual_evidence": [
+      "runs/iteration1420-c094-keyboard/attempt4/viewer-scale1/screenshots/03-initial-current-page-and-numbered-hints.png",
+      "runs/iteration1420-c094-keyboard/attempt4/viewer-scale2/screenshots/03-initial-current-page-and-numbered-hints.png",
+      "runs/iteration1420-c094-keyboard/attempt4/viewer-scale1/screenshots/08-keyboard-orders-code-1-close-readback-closed.png",
+      "runs/iteration1420-c094-keyboard/attempt4/viewer-scale2/screenshots/08-keyboard-orders-code-1-close-readback-closed.png",
+      "runs/iteration1420-c094-keyboard/attempt4/viewer-scale1/screenshots/10-ordinary-walk-settled.png",
+      "runs/iteration1420-c094-keyboard/attempt4/viewer-scale2/screenshots/10-ordinary-walk-settled.png",
+      "runs/iteration1420-c094-keyboard/attempt4/viewer-scale1/screenshots/13-visible-quit-before-close.png",
+      "runs/iteration1420-c094-keyboard/attempt4/viewer-scale2/screenshots/13-visible-quit-before-close.png"
+    ],
+    "native_game_or_dxwnd": "Not launched; no native game input or memory write. Calculated PORT_ONLY behavior only.",
+    "model_compute_usage": "unavailable"
+  },
+  "product_evidence": {
+    "attempt_manifest": "runs/iteration1420-c094-keyboard/attempt4/manifest.json",
+    "scale1_acceptance": "runs/iteration1420-c094-keyboard/attempt4/viewer-scale1/acceptance.json",
+    "scale2_acceptance": "runs/iteration1420-c094-keyboard/attempt4/viewer-scale2/acceptance.json",
+    "iteration_report": "runs/iteration1420-c094-keyboard/iteration-report.md",
+    "readme": "replay/README.md"
+  },
+  "next": "C094 consumer acceptance met at Iteration1420; request an early achieved-outcome strategist review before another substantive start. Preserve Iteration1411/history/reports and all accounting. G2/G5/G6 and the whole project remain incomplete. PORT_ONLY only. The C089-versus-C094 viewer-input clearance scope is explicitly surfaced for review.",
+  "review_assessment": {
+    "status": "pending",
+    "decision": null,
+    "acceptance_met": null,
+    "cycle_remains_open": true,
+    "cycle_closed": false,
+    "project_complete": false
+  },
+  "iteration_report": "runs/iteration1420-c094-keyboard/iteration-report.md",
+  "state_integrity": {
+    "recorded_at_iteration": 1420,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "lessons_added_or_removed": 0
+  },
+  "retained_attempt_history": {
+    "attempt1": "Harness introspection attempted to read an empty closure cell and stopped; no product defect conclusion.",
+    "attempt2": "Initial row observer omitted the third selectable reply and failed its own expectation; no product defect conclusion.",
+    "attempt3": "Quest-journal route was a no-op because current_quests was None; no product defect conclusion.",
+    "attempt4": "Corrected closure extraction, enumerated selectable display rows, and used the actual app-owned BoilingBlood preview Toplevel for secondary-window refusal. Both-scale consumer acceptance passed."
+  },
+  "status": "completed"
+}
