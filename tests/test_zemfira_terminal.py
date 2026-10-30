@@ -36,7 +36,7 @@ class ZemfiraTerminalTests(unittest.TestCase):
         talk = _current_talk_command(ZemfiraTerminalSession())
         commands = (
             'inspect\n1\ninspect\n2\n1\ninspect\n1\n%s\n'
-            'inspect\n1\ndismiss\n%s\ninspect\ndismiss\nquit\n'
+            'inspect\ndismiss\n%s\ninspect\ndismiss\nquit\n'
         ) % (talk, talk)
         completed = _run_terminal(commands)
         self.assertEqual(completed.returncode, 0,
@@ -58,7 +58,7 @@ class ZemfiraTerminalTests(unittest.TestCase):
         self.assertEqual(
             output.count('Admitted party roster: L2_1.P143_Zemfira '
                          '(companion count 1).'), 4)
-        self.assertIn('reply 0x3AF0] [not offered:', output)
+        self.assertIn('reply 0x3AF0] [calculated PORT_ONLY choice]', output)
         self.assertIn('Page dismissed by explicit PORT_ONLY policy', output)
 
     def test_actual_process_runs_order_and_party_continuity_via_talk(self):
@@ -80,8 +80,8 @@ class ZemfiraTerminalTests(unittest.TestCase):
         self.assertIn('Phrase 0x260D: Хорошо, я так и сделаю.', output)
         self.assertIn('Phrase 0x383: Как скажешь, Cergx . Только возвращайся, ладно?',
                       output)
-        self.assertEqual(output.count('Phrase 0x376:'), 2)
-        self.assertEqual(output.count('Phrase 0x3AF2:'), 2)
+        self.assertEqual(output.count('Phrase 0x376:'), 3)
+        self.assertEqual(output.count('Phrase 0x3AF2:'), 1)
         self.assertEqual(
             output.count('Persisted RL_5 inputs: '
                          'L23_zevfira_povtor=10.0, HeroHasParty=2.0.'),
@@ -133,8 +133,7 @@ class ZemfiraTerminalTests(unittest.TestCase):
             for line in record['presented_lines']))
         self.assertIsNone(page_records[5])
         self.assertEqual(page_records[6]['keys'], [15090, 15088])
-        self.assertEqual(page_records[7]['keys'], [15090, 15088])
-
+        self.assertEqual(page_records[7]['keys'], [886, 892, 6645, 4391])
 
     def test_actual_process_orders_cancel_and_party_continuity_after_movement(self):
         probe = ZemfiraTerminalSession()
@@ -518,9 +517,13 @@ class ZemfiraTerminalTests(unittest.TestCase):
         session._talk(_current_talk_command(session), stream)
         reentry = session.snapshot()
         self.assertEqual(reentry['page_keys'], (15090, 15088))
-        self.assertEqual(reentry['offered_keys'], ())
-        session._choose(1, stream)  # 15088 remains outside the bounded route.
-        self.assertEqual(session.snapshot(), reentry)
+        self.assertEqual(reentry['offered_keys'], (15088,))
+        session._choose(1, stream)  # 15088 reunion write/close.
+        reunited = session.snapshot()
+        self.assertIsNone(reunited['page'])
+        self.assertEqual(reunited['session_state'],
+                         {'HeroHasParty': 2.0, 'L23_zevfira_povtor': 10.0})
+        self.assertEqual(reunited['party_members'], ('L2_1.P143_Zemfira',))
 
 
     def test_actual_process_walks_and_preserves_mover_across_dialogue_changes(self):
@@ -1009,7 +1012,11 @@ class ZemfiraTerminalTests(unittest.TestCase):
                              party_writer['session_state'])
             before_unoffered_repeat = party_reader.snapshot()
             party_reader._choose(1, output)
-            self.assertEqual(party_reader.snapshot(), before_unoffered_repeat)
+            reunited = party_reader.snapshot()
+            self.assertIsNone(reunited['page'])
+            self.assertEqual(reunited['session_state'],
+                             {'HeroHasParty': 2.0, 'L23_zevfira_povtor': 10.0})
+            self.assertEqual(reunited['party_members'], ('L2_1.P143_Zemfira',))
 
             corrupt_bytes = b'{"format":'
             with open(corrupt_path, 'wb') as stream:
@@ -2192,6 +2199,65 @@ class ZemfiraTerminalTests(unittest.TestCase):
             self.assertEqual(restarted['policy_state']['status'], 'unknown')
             self.assertIsNone(restarted['policy_state']['policy_code'])
             self.assertFalse(os.path.exists(checkpoint_path))
+
+    def test_actual_process_selects_reunion_reply_15088(self):
+        talk = _current_talk_command(ZemfiraTerminalSession())
+        commands = ('dismiss\n3\n1\n1\nrestart\n2\n1\n%s\n1\n'
+                    'inspect\nquit\n' % talk)
+        completed = _run_terminal(commands)
+        self.assertEqual(completed.returncode, 0,
+                         completed.stdout + completed.stderr)
+        self.assertEqual(completed.stderr, '')
+        output = completed.stdout
+        self.assertIn('reply 0x3AF0] [calculated PORT_ONLY choice]', output)
+        self.assertIn('Applied generated reply 0x3AF0', output)
+        self.assertIn('Phrase 0x3AF2: Рада тебя видеть', output)
+        self.assertIn("Session overrides: {'HeroHasParty': 2.0, "
+                      "'L23_zevfira_povtor': 10.0}.", output)
+        self.assertIn('Admitted party roster: L2_1.P143_Zemfira '
+                      '(companion count 1).', output)
+        self.assertIn('Current page: none; offered keys: none.', output)
+
+    def test_reunion_effect_edge_failure_preserves_state_and_retries(self):
+        import input_play
+
+        session = ZemfiraTerminalSession()
+        output = io.StringIO()
+        for row in (2, 1):
+            session._choose(row, output)
+        session._talk(_current_talk_command(session), output)
+        before = session.snapshot()
+        live_movement = session.movement
+        live_delivery = session.delivery
+        live_presentation = session.presentation
+        real_apply = input_play.apply_zemfira_branch
+        failure_calls = []
+
+        def fail_once(state, calculated):
+            failure_calls.append(dict(calculated))
+            raise OSError('test-only one-shot reunion effect failure')
+
+        import replay.zemfira_terminal as terminal
+        real_terminal_apply = terminal.apply_zemfira_branch
+        terminal.apply_zemfira_branch = fail_once
+        try:
+            session._choose(1, output)
+            self.assertEqual(session.snapshot(), before)
+            self.assertIs(session.movement, live_movement)
+            self.assertIs(session.delivery, live_delivery)
+            self.assertIs(session.presentation, live_presentation)
+        finally:
+            terminal.apply_zemfira_branch = real_terminal_apply
+        self.assertIs(terminal.apply_zemfira_branch, real_terminal_apply)
+        self.assertEqual(len(failure_calls), 1)
+        self.assertIn('Refused: test-only one-shot reunion effect failure',
+                      output.getvalue())
+        session._choose(1, output)
+        applied = session.snapshot()
+        self.assertEqual(applied['session_state'],
+                         {'HeroHasParty': 2.0, 'L23_zevfira_povtor': 10.0})
+        self.assertEqual(applied['party_members'], ('L2_1.P143_Zemfira',))
+        self.assertIsNone(applied['page'])
 
 if __name__ == '__main__':
     unittest.main()

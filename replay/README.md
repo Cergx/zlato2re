@@ -1440,6 +1440,16 @@ close, actor-lifecycle, combat-decision, or save-persistence parity.
 Acceptance and recovery artifacts: `runs/iteration1290-c069-terminal-policy/`
 and `evidence/product-iteration-1290.json`.
 
+Iteration1441 offers the authored reunion reply `15088` on page `15090`
+(previously visible but unoffered). Selecting its current row applies the
+exact calculated follow-on: source close with the single session write
+`L23_zevfira_povtor=10.0` (the persisted repeat value), no party/policy
+commands; the companion stays admitted with one roster member. The close
+re-enters as `authored_return`, so continued settled movement and
+current-camera talk keep working. Row selection, validation, effect
+candidate, delivery/presentation publication and the one-shot effect-edge
+failure/retry regression are covered in `tests/test_zemfira_terminal.py`
+(34 tests).
 Iteration1291 integrates the existing `GroundMovement(use_native_occupancy=True)`
 into the same foreground-free `python -m replay.zemfira_terminal` consumer.
 `walk X Y` accepts unscaled 1024x720 viewport pixels only while the calculated

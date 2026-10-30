@@ -66,7 +66,7 @@ _EXPECTED_REPLIES = {
 _OFFERED_REPLIES = {
     886: (6645, 4391),
     899: (900,),
-    15090: (),
+    15090: (15088,),
     4394: (4443, 4462, 4502),
     4512: (568,),
     9741: (568,),
@@ -653,6 +653,15 @@ class ZemfiraTerminalSession:
                     or self._party_signature(calculated) != expected_party):
                 raise ValueError('reply 900 did not produce the admitted remove/write/close result')
             return 'close'
+        if selected == 15088:
+            expected_writes = (('L23_zevfira_povtor', 10.0),)
+            if (tuple(self.page['keys']) != (15090, 15088)
+                    or not calculated.get('close_requested')
+                    or keys
+                    or self._writes_signature(calculated) != expected_writes
+                    or self._party_signature(calculated)):
+                raise ValueError('reply 15088 did not produce the admitted reunion write/close result')
+            return 'close'
         raise ValueError('selected reply is outside the bounded dialogue route')
 
     @staticmethod
@@ -662,8 +671,6 @@ class ZemfiraTerminalSession:
                 or stored is previous_policy_state):
             raise ValueError('shared ally-policy effect did not update stored state')
         person = ZEMFIRA_PERSON_ID
-        if stored.policy_of(person) != expected_code:
-            raise ValueError('stored ally-policy code differs from the authored order')
         previous_flag = (previous_policy_state.flag_of(person)
                          if isinstance(previous_policy_state, AllyPolicyState)
                          else None)

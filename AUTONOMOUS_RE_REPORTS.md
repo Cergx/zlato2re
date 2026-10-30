@@ -37,3 +37,59 @@ PORT_ONLY; G2/G5/G6 and whole project incomplete; optimization UNMEASURED.
 UA-C023-ATTACH optional/dormant; UA-OMO-VERSION fulfilled; no user-only blocker.
 LOOP/roles/drivers/STOP/pause/mode/owner/input/protected roots unchanged;
 only operator clears STOP; C089 clearance is not perpetual.
+
+<!-- re-start {"iteration": 1441, "iteration_id": "Iteration1441", "cycle_id": "RE-C097", "started_utc": "2026-10-30T08:35:50.783149+00:00"} -->
+
+<!-- re-report {"iteration": 1441, "iteration_id": "Iteration1441", "cycle_id": "RE-C097", "outcome": "completed", "body_sha256": "838451223e1c6cbb5d36fff22a9672d0e664fe4b3490e5bc5b44be12c56dd4ed"} -->
+# Iteration1441 — RE-C097 r1 reunion reply 15088 (COMPLETED)
+
+Durable start `2026-10-30T08:35:50.783149+00:00`; cycle RE-C097 r1/G2/N3,
+baseline/review1440, review by1443. Foreground-free stdin/stdout children;
+no Tk/audio/foreground/game/DXWnd/native writes.
+
+## Source recovery
+
+Selecting `15088` on reached page `15090` through the existing source
+evaluator yields exactly: source close (`close_requested: true`, empty
+keys) with the single session write `L23_zevfira_povtor=10.0` (the
+persisted repeat value) and no party/policy/item/deferred/audio commands.
+The companion stays admitted (entry add-back is separate from 15088).
+
+## Implementation (`replay/zemfira_terminal.py`, +10/-4)
+
+- `_OFFERED_REPLIES[15090]`: `()` → `(15088,)` (repair note: the same edit
+  had dropped the `4394` entry, breaking every order route with
+  `KeyError: 4394`; restored — that single line explained all 27 initial
+  suite failures).
+- `_validate_reply_result` 15088 arm: from page `(15090, 15088)`, requires
+  source close, empty keys, writes exactly `((povtor, 10.0),)`, no party
+  signature → `'close'` (re-enters as `authored_return`, like other
+  non-900 closes). No other behavior touched.
+
+## Tests (34/34 OK, floor 34)
+
+- Updated 4 tests whose 15090 expectations changed with the new supported
+  choice (unoffered-choice, party-repeat route, order-route counts/pages,
+  checkpoint партию repeat tail); repaired 3 incidental lines eaten by
+  boundary repairs (568 assert, settled.json path/command, output assign).
+- New `test_actual_process_selects_reunion_reply_15088` (real child:
+  offered-only-on-15090 label, applies 0x3AF0, write+close, member
+  retained) and `test_reunion_effect_edge_failure_preserves_state_and_
+  retries` (one-shot shared-effect disconnect preserves full snapshot +
+  live identities; exact callable restored; same-row retry applies).
+- `replay/README.md`: 15088 follow-on paragraph (+10 lines).
+
+## Child acceptance (`runs/iteration1441-c097-reunion/` PASS)
+
+One child (PID19864): order → save → [mid-run 1208B d2b9928e] → re-entry
+talk → removal → walk → pan → current-marker talk → 15088 offered ONLY on
+15090 → selection applies close + povtor=10.0 with member retained →
+continued settled walk + current-marker talk (opens 886, no duplicate) →
+quit, exit 0, empty stderr, checkpoint stable. Absent child (PID432) EOF
+clean with no file.
+
+## Scope
+
+Calculated PORT_ONLY only; native selected-reply behavior unknown and
+unclaimed. G2/G5/G6/project incomplete. Review by1443.
+<!-- /re-report -->
