@@ -1,27 +1,25 @@
 Сейчас помощь пользователя не требуется.
 
-- **RE-C096 закрыт PARTIAL, finalr6/G2, 10/10.** Все десять COMPLETED
-  стартов1431–1440 сохранены. Полный acceptance не подтверждён:
-  1440 — один непрерывный run(), но внутри потока самого наблюдателя,
-  не требуемый обычный дочерний CLI; resume/startup/input-envelope неполон.
-  Полезный Restart работает; продолжения его проверки под новым ID нет.
-- **RE-C097 r5/G2/N=1:** ответ15088 работает: source close, povtor=10.0,
-  одна спутница.1447 объединил route+fault в одном дочернем 8/8;1448 —
-  усиленный 11/11: чистое наблюдение до импорта, 2 захваченных вызова
-  evaluator с полными аргументами/результатом, fault ровно один раз,
-  PIDs 19876/17928, оба exit0, baseline d2b9928e3703, README исправлен.
-  Полный acceptance пока не подтверждён: fault-брекет — 5 полей + финальные
-  байты, без snapshot()/resume/is в этом же процессе; байты только на Quit;
-  нет stdin-транскрипта и расширенных пинов. Нужен один финальный start1449
-  на топологии1448 с этими joins; затем честное close. Все восемь COMPLETED
-  стартов1441–1448 сохранены (8/10). R4 использовал2/3 early.
-- Review: `reviews/review-RE-C097-r4.md`; revision receipt:
-  `reviews/transitions/RE-C097-r4-to-r5.json`. Основной агент проверяет
-  bridge/verify-revision, выравнивает STATE1448 и делает revise. Цикл открыт:
-  без activate, сброса отчётов или нового закрывающего @task-отчёта.
-- Calculated/admitted PORT_ONLY, не native New Game/ИИ/бой; проект не завершён.
-  C095/C094/C093 CLOSED COMPLETED без изменений. Оптимизация не измерена.
-  1436: terminal32/32; suite668 с прежним Kotar pin failure, не общий PASS.
+- **RE-C097 закрыт PARTIAL, finalr5/G2, 9/10.** Все девять COMPLETED
+  стартов1441–1449 сохранены, один старт потолка не использован. Новый
+  playable выбор15088 работает: source close, povtor=10.0, спутница
+  сохранена, именованный code1. Финал1449 — 16/16 в одном дочернем
+  (PIDs 21976/20740, оба exit0, 25 границ, stdin-транскрипт, per-boundary
+  байты d2b9928e3703). Группы1/2/3/5 поддержаны; группа4 partial только
+  по одному пину configured-save. Дефекта продукта нет.
+- **RE-C098 r1/G2/N=3 открыт:** reunion Save/Load round-trip — обычный
+  Save после результата15088, затем Load с доказательством персистентности
+  (order/flag, состав, overrides, пространственные поля, байты), включая
+  недостающий пин configured-save, и продолженная игра после Load. Это
+  новая способность, не ресертификация1449. Baseline/review1449, ноль
+  стартов, next1450/review by1452.
+- Review: `reviews/review-RE-C097-r5.md`; receipt:
+  `reviews/transitions/RE-C097-to-RE-C098.json`. Основной агент проверяет
+  bridge/verify-transition, выравнивает STATE1449 и делает activate, затем
+  ОДИН закрывающий @task-отчёт C097 до старта1450.
+- Calculated/admitted PORT_ONLY, не native selected-reply/Save parity;
+  проект не завершён. C096 PARTIAL без изменений; C095/C094/C093 CLOSED
+  COMPLETED. Оптимизация не измерена.
 - **UA-OMO-VERSION — выполнено.** OmO4.14.1 сохранена.
 - **UA-C023-ATTACH — отложено, необязательно.** PID игры не требуется;
   ID не разрешает ввод и не возобновляет исчерпанные задачи.

@@ -1,4 +1,4 @@
-# Autonomous RE global plan
+# Autonomous RE global plan (RE-C097 closed — RE-C098 active)
 
 **RE-C038 CLOSED PARTIAL finalr3/G2,acceptance_met:false,1078–1087=10/10**:
 ten completed canonical reports,no unfinished/failed/interrupted IDs;
@@ -2706,6 +2706,60 @@ then revise. Same cycle; no reset/activate/reporter or acceptance weakening.
 No full VM, audio/person art, native parity or parked-campaign reopening.
 All other parked outcomes/prior verdicts unchanged. C095/C094/C093 remain
 CLOSED COMPLETED; G2/G5/G6 and whole project incomplete.
+
+No user-only blocker/new approval gate; UA-C023-ATTACH optional/dormant,
+UA-OMO-VERSION fulfilled. Stable LOOP not stale and intentionally unchanged.
+Roles/drivers/common STOP/pause/mode/owner/input/protected roots unchanged;
+only operator clears STOP, C089 clearance is not perpetual.
+## RE-C097 final close → distinct RE-C098
+
+**RE-C097 CLOSED PARTIAL finalr5/G2**, acceptance_met:false,
+project_complete:false. All NINE canonical COMPLETED starts/reports1441–1449
+remain preserved verbatim; no unfinished/failed/partial/interrupted/research-
+only IDs. Original1440, final review1448/N1; intervals2+2+2+2+1=9, one
+ceiling start intentionally unused. R1–r4 reviewed early at2/3; r5 spent
+its interval1/1. No r6 or renamed reunion campaign.
+
+1441 delivered the new playable foreground-free choice: exact authored
+reply15088 offered ONLY on reached page15090, selecting source close with
+single L23_zevfira_povtor=10.0 write, member retained, named code1 kept
+(plus a one-line offered-table repair). 1447 proved 8/8 joined natural+
+fault wrapper child; 1448 proved 11/11 hardened joins (pre-import clean,
+two captured evaluator calls with full args/return, one-shot fired once,
+PIDs 19876/17928, exits 0/0, d2b9928e3703, README fixed); 1449 proved
+16/16 final boundary child on 1448's topology (PIDs 21976/20740, exits
+0/0, 25 bounds, exact 25-command stdin transcript, full 17-key snapshot/
+held-`is` fault bracket, per-boundary bytes, clean resume/driver fields,
+extended scenario/host pins stable). No product defect established.
+Original five-group verdicts: G1/G2/G3/G5 supported, G4 partial (these are
+C097 acceptance group numbers, NOT global milestone completion). The ONE
+missing gate is the explicit configured-save pin: pins retain product/
+observer/configured-PAK/scenario/name/host identities but not the
+configured save itself. Eight starts after1441 added one arm plus one
+README line; verification fragmentation was the bottleneck until1447–1449
+unified the joined child. Optimization UNMEASURED. Park the missing pin
+inside the distinct successor; no recertification of 1449's envelope.
+
+Review: `reviews/review-RE-C097-r5.md`. Verbatim finalr5 plan/ALL nine
+reports/closure/reporter inputs: `reviews/archive/RE-C097/`.
+Recovery: `reviews/transitions/RE-C097-to-RE-C098.pre-transition.json`.
+Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C097-to-RE-C098.json`.
+Default verifies authentic bridge/actual agent_id/verify-transition, aligns
+sole STATE/NEXT at1449 preserving1441–1449 canonical COMPLETED bodies,
+Iteration1411/history/136 lessons/all accounting, then activates successor.
+ONE verified existing @task C097 reporter with fresh parent-clock UTC/
+unique result/ack BEFORE1450. Reviewer does not activate or dispatch.
+
+**RE-C098r1/G2/N3, NEW reunion Save/Load round-trip outcome**,
+baseline/review1449, zero starts/reports, next1450, review by1452, hard
+ceiling10. After the supported15088 result, ordinary Save then Load in
+real children proving persistence of the reunion state (named order/flag,
+roster, overrides, spatial fields, checkpoint bytes), with the missing
+configured-save pin included and continued settled play/current-camera
+talk after Load. Reuse 1449's joined-child topology without re-proving it.
+No full VM, native parity, parked-campaign reopening or acceptance
+weakening. C096 CLOSED PARTIAL unchanged; C095/C094/C093 CLOSED COMPLETED
+unchanged; G2/G5/G6 and whole project incomplete.
 
 No user-only blocker/new approval gate; UA-C023-ATTACH optional/dormant,
 UA-OMO-VERSION fulfilled. Stable LOOP not stale and intentionally unchanged.
