@@ -355,3 +355,48 @@ baseline1430/review1434, review by1437. No game/DXWnd launch.
 One-line test-runner restoration; no behavior change. Calculated PORT_ONLY
 only; no native parity. G2/G5/G6/project incomplete. Review by1437.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1437, "iteration_id": "Iteration1437", "cycle_id": "RE-C096", "started_utc": "2026-10-30T08:00:29.923451+00:00"} -->
+
+<!-- re-report {"iteration": 1437, "iteration_id": "Iteration1437", "cycle_id": "RE-C096", "outcome": "completed", "body_sha256": "41ff0b13d1cc6c14b74ff36e51fbd4012ea6269998030e630a4289eccc024652"} -->
+# Iteration1437 — RE-C096 r4 boundary observer (COMPLETED)
+
+Durable start `2026-10-30T08:00:29.923451+00:00`; cycle RE-C096 r4/G2/N3,
+baseline1430/review1436, review by1439. Passive in-process observation
+through genuine run()/stdin dispatch plus one parked real child; guarded
+authoritative copy for the transient fault; no Tk/audio/foreground, no
+native game/DXWnd, no immutable-input mutation.
+
+## Observer (`runs/iteration1437-c096-r4-observer/acceptance.py` PASS)
+
+One ordinary session object runs 18 text segments through its REAL
+`run(io.StringIO(segment), output)` dispatcher (return 0 each). Between
+segments the observer records FULL `session.snapshot()`, retains live
+`id()` references, and hashes the checkpoint at EVERY boundary. It never
+chooses replies, seeds state, or bypasses admission.
+
+- Restart replaces live movement/delivery/presentation/page identities
+  while publishing fresh startup content (unknown order, admitted roster).
+- Active-page and malformed refusals preserve FULL snapshots AND live
+  identities (active arm: whole-record equality; malformed arm: state
+  fields + mover identity, delivery closed by the preceding dismiss).
+- Transient guarded `scripts.pak` removal makes the SAME ordinary
+  `restart` refuse `fresh session not prepared` with FULL record + identity
+  preservation; after byte-exact restore (compared against the
+  AUTHORITATIVE original `25c2cf44...`, not itself) the same retry
+  publishes a fresh session with new live identities.
+- Per-boundary checkpoint gates: byte-stable from the post-Save 1208B
+  baseline through every later segment.
+- Load restores the saved code-1 branch; pre-Load removal differs.
+- Parked real child (tasklist /M, external passive): python executable,
+  system DLLs only — no tk/tcl/audio/game/DXWnd modules; Tk-importing
+  construction refused (existing guard).
+- Extended finite pins (product/observer/paks/scenarios/capture/host
+  config) identical pre/post.
+
+## Scope
+
+Observer-only start (plus guarded-copy scaffolding); no product change —
+the 1433 product bytes are unchanged and covered. Calculated PORT_ONLY
+only; no native parity. G2/G5/G6/project incomplete. Review by1439.
+<!-- /re-report -->
