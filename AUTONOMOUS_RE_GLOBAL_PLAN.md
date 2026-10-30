@@ -2676,30 +2676,37 @@ Iteration1411/history/136 lessons/all accounting, then activates successor.
 ONE verified existing @task C096 reporter with fresh parent-clock UTC/
 unique result/ack BEFORE1441. Reviewer does not activate or dispatch.
 
-**RE-C097r2/G2/N3, same OPEN reunion outcome**, original baseline1440,
-review baseline1442; preserve COMPLETED1441–1442 (2/10), interval0/3,
-next1443/reviewby1445, hard10. R1 reviewed EARLY at2/3, not exhausted N3.
-1441 adds authored15088 selection on15090 through existing evaluator,
-validation/shared effects: close + single repeat10.0 write, member retained;
-entry add-back is separate. Actual ordinary-child write/close/policy/member
-and subsequent current-camera talk supported; full acceptance remains false.
-Neither1441 nor1442 actually sends pan; their post-result walks target the
-already reached cell and cumulative output reuses the PRE-result arrival.
-1442's seven checks preserve a refusal subset/file, NOT full per-boundary
-state/held identity. Fault/restoration/retry exists only in a direct unit
-session, NOT the ordinary child. Source crosswalk/startup/stream/consumed-
-input and full snapshot/out-of-snapshot joins remain incomplete; no product
-defect or native selected-reply parity inferred. Optimization UNMEASURED.
-One joined natural ordinary-child milestone must observe the exact source
-result, complete state/held references/file gates, actual reached shared-edge
-fault/exact restoration/SAME-row retry, DIFFERENT-cell post-result travel,
-pan/current-marker talk and exits with finite execution provenance. Reuse
-existing conventions; no isolated pins/docs/suite/fault-only starts.
-Review: reviews/review-RE-C097-r1.md; archives: reviews/archive/RE-C097/.
-Recovery: reviews/transitions/RE-C097-r1-to-r2.pre-revision.json.
-Ready revision receipt LAST: reviews/transitions/RE-C097-r1-to-r2.json.
-Parent verifies bridge/verify-revision, aligns sole STATE/NEXT1442 then
-revise. Same cycle and all five original groups; no reset/activate/reporter.
+**RE-C097r3/G2/N3, same OPEN reunion outcome**, original baseline1440,
+review baseline1444; preserve COMPLETED1441–1444 (4/10), interval0/3,
+next1445/reviewby1447, hard10. BOTH prior intervals reviewed EARLY at2/3,
+not spent N3. Pending reason's “mandatory/interval spent” is incorrect;
+STATE interval1/3 at1444 is stale. All canonical starts/bodies remain.
+1441's15088 selection on15090 delivers source close/single repeat10.0 write,
+member retained; entry add-back separate. Actual earlier ordinary-child
+choice/policy/member behavior stands.1443/1444 now prove genuine post-result
+[57,69]→[71,88] travel, intermediate/settled output, pan156→136/y294 and
+current-marker talk886, individual snapshot/file refusals, plus1444's SOME
+retained-reference is checks. No new product defect; full acceptance false.
+BOTH new envelopes still use queue.Queue + worker Thread + StringIO, NOT
+ordinary OS-child stdin/stdout; copied C096 topology repeats rejected proof.
+Fault is scripts.pak absence on Restart, NOT reached15088 effect edge.
+No selection-time disk fault is required: _choose:747's shared callable can
+be faulted before publication and restored exactly (existing unit method).
+Source subtree/input/result crosswalk, full resume/identity boundaries,
+stale-marker refusal, pre-import route observation, actual child streams and
+consumed guarded-input after-pins remain incomplete. Recorded stream hashes
+are LF-normalized, not raw CRLF file hashes. Optimization UNMEASURED.
+One joined NO-RESTART natural ordinary-child route must retain nonempty
+stored order, exact source/result/full supported boundaries, reached shared
+callable fault/EXACT restore/SAME-row retry, real post-result movement/pan/
+current-marker talk, Quit/absent EOF and finite execution provenance/docs.
+No isolated identity/pins/docs/suite/fault-only start or framework/product hook.
+Review: reviews/review-RE-C097-r2.md; verbatim r2 plan/pre-edit reports and
+cycle-open disposition: reviews/archive/RE-C097/.
+Recovery: reviews/transitions/RE-C097-r2-to-r3.pre-revision.json.
+Ready revision receipt LAST: reviews/transitions/RE-C097-r2-to-r3.json.
+Parent verifies authentic bridge/verify-revision, aligns sole STATE/NEXT1444
+then revise. Same cycle/ALL FIVE original groups; no reset/activate/reporter.
 No C096 restart recertification, full VM, audio/person art or parked campaign.
 All other parked outcomes/prior verdicts unchanged. C095/C094/C093 remain
 CLOSED COMPLETED; G2/G5/G6 and whole project incomplete.

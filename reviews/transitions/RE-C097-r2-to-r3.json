@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C097-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C097",
+  "next_cycle": "RE-C097",
+  "decision": "revise_approach",
+  "superseded_revision": 2,
+  "next_revision": 3,
+  "review_budget": 3,
+  "review_baseline": 1444,
+  "preserved_iterations": [
+    1441,
+    1442,
+    1443,
+    1444
+  ],
+  "review_path": "reviews/review-RE-C097-r2.md",
+  "review_sha256": "2f92e485bc9e44f1b39dd57c7b8ed35e7eab7bef2dbf8e68df9a8565f88f831a",
+  "disposition_path": "reviews/archive/RE-C097/revision2-closure.json",
+  "disposition_sha256": "fe8e01d934b425e84cdcd4e26f279f5921495d75571132d1da076a501fd5d6e3",
+  "next_plan_sha256": "cf748cfcf4048cc477f22790e450dc3681b0de3e1fd1e6b0420b6fb870e00910",
+  "global_plan_sha256": "3d0264efba65f3438d058f63903480a5df2860ef76326e322eafc4e3c7dc6755",
+  "user_actions_sha256": "bcaa5230c7a7d9e6b281d290255e6694664e8b3f22d980471d0a56e03ea133dd",
+  "reports_sha256": "313957a2928f769f70b116443dcb2967c835d64aff2ddaf1bbf2c657b13cc5fe",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C097/task-plan-r2.md",
+      "sha256": "714fc3bd276d8e107a59cd62b26d5ba8fff49b9d1ae18e4c5a23b8b301d8709f"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C097/iteration-reports-before-r3.md",
+      "sha256": "34c33cec51b6956515d07fb82633c920653c836254d32ecfb540f2b41a4deb92"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C097/revision2-closure.json",
+      "sha256": "fe8e01d934b425e84cdcd4e26f279f5921495d75571132d1da076a501fd5d6e3"
+    }
+  ],
+  "reporter_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "required_parent_action": "Verify authentic completed specialist bridge role/definition/execution/actual usage/nonempty result and bind its agent_id; verify-revision; align sole STATE/NEXT1444 to C097r3/G2/N3 original1440/review1444 count4/10 interval0/3 next1445/by1447 plus factual corrections; then revise. Preserve canonical1441-1444, Iteration1411/history/136 lessons/all previous accounting. No activate/reset/reporter.",
+  "remaining_dependency": "One joined ordinary real-child route with pre-import passive observation, exact source/input/result crosswalk, full boundary/out-of-snapshot/held-reference/file joins, reached 15088 shared-effect callable fault, exact restoration and SAME-row retry, actual post-result walk/pan/talk and full child/stream/input provenance. Restart file faults do not substitute.",
+  "accounting_correction": "R2 used 2/3 starts, not interval exhaustion or a mandatory N3 checkpoint. Pending review is honored as an early approach correction after repeated equivalent ordinary-child/shared-edge substitution. STATE interval1/3 is stale; actual interval2/3. All starts/reports count.",
+  "verification": {
+    "archives_byte_exact": true,
+    "original_five_groups_unchanged": true,
+    "reports_only_header_metadata_changed": true,
+    "four_starts_and_canonical_reports_preserved": true,
+    "owner_metadata_parsed": true,
+    "unowned_files_unchanged": [
+      "AUTONOMOUS_RE_STATE.md",
+      "AUTONOMOUS_RE_LOOP.md",
+      "reviews/workflow-status.json",
+      "replay/zemfira_terminal.py",
+      "tests/test_zemfira_terminal.py",
+      "evidence/product-iteration-1443.json",
+      "evidence/product-iteration-1444.json"
+    ],
+    "execution_product_and_observer_pins_match_current": {
+      "1443": {
+        "replay/zemfira_terminal.py": true,
+        "replay/input_play.py": true,
+        "replay/rl5_checkpoint.py": true,
+        "runs/iteration1443-c097-r2-reunion/acceptance.py": true
+      },
+      "1444": {
+        "replay/zemfira_terminal.py": true,
+        "replay/input_play.py": true,
+        "replay/rl5_checkpoint.py": true,
+        "runs/iteration1444-c097-r2-identity/acceptance.py": true
+      }
+    },
+    "loop_unchanged": true,
+    "workflow_status_untouched": true,
+    "r2_record_checks": {
+      "1443": {
+        "true_checks": 6,
+        "boundaries": 32
+      },
+      "1444": {
+        "true_checks": 8,
+        "boundaries": 32
+      }
+    },
+    "recorded_stream_digests_are_normalized_not_raw": true
+  }
+}

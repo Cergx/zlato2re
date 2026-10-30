@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "status": "pre_revision_archives_verified",
+  "cycle_id": "RE-C097",
+  "superseded_revision": 2,
+  "next_revision": 3,
+  "cycle_closed": false,
+  "preserved_iterations": [
+    1441,
+    1442,
+    1443,
+    1444
+  ],
+  "review_path": "reviews/review-RE-C097-r2.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C097/task-plan-r2.md",
+      "sha256": "714fc3bd276d8e107a59cd62b26d5ba8fff49b9d1ae18e4c5a23b8b301d8709f"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C097/iteration-reports-before-r3.md",
+      "sha256": "34c33cec51b6956515d07fb82633c920653c836254d32ecfb540f2b41a4deb92"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C097/revision2-closure.json",
+      "sha256": "fe8e01d934b425e84cdcd4e26f279f5921495d75571132d1da076a501fd5d6e3"
+    }
+  ],
+  "owner_preimages_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "714fc3bd276d8e107a59cd62b26d5ba8fff49b9d1ae18e4c5a23b8b301d8709f",
+    "AUTONOMOUS_RE_REPORTS.md": "34c33cec51b6956515d07fb82633c920653c836254d32ecfb540f2b41a4deb92",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "f568a436986c3311d8b569a074b233fc7a8c083fc29cafed4f4a5dfd05eb0dd6",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "169839bc67ce832c4472b6ea7b9ec0c5ccfbc6b8a84668b5d3dcd8eb23b1272a"
+  },
+  "unowned_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "f5bcf842adf51b369e303819df224fc7d5c2be5999058fcacbe228d865236f9c",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "reviews/workflow-status.json": "7b899f6b60761cb73fd7fe76c928fa4193a9dd0d2959966b7448b1abbae35042",
+    "replay/zemfira_terminal.py": "6b21329ab14ff1d807d44190a6b59077a1f0f3d4561ea36cae66eb7f1a63718a",
+    "tests/test_zemfira_terminal.py": "da42c80c6cec9eadd1daa2cd769f09fd9e16d0c1d8c56f3454bda3fe1ebbcad5",
+    "evidence/product-iteration-1443.json": "bd0c7e49ffe13ed17c13f8503565b7956193178912d69e0a55595f79eb42d6ab",
+    "evidence/product-iteration-1444.json": "7c31d9da9fd9339f4993e3a518ff8882311be4e754112ad87757cc74a5094641"
+  },
+  "required_parent_action": "Verify authentic completed specialist bridge and final revision receipt, align STATE high-water1444 and sole NEXT, then verify-revision/revise. Never activate/reset/report this open cycle."
+}
