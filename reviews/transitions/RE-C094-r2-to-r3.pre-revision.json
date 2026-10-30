@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "status": "archives_verified_before_replacement",
+  "kind": "in_cycle_plan_revision_recovery",
+  "cycle_id": "RE-C094",
+  "transition_id": "RE-C094-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "decision": "revise_approach",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C094/task-plan-r2.md",
+      "sha256": "bce328ad22c710baf1a3cc0b03df0360f42639bd6c4876abf05c7d6a4ed9ad67"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C094/iteration-reports-before-r3.md",
+      "sha256": "eab5c3d24672289d58b07bb67ef978807f5574b580ba17d634b8f7343882f6d6"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C094/revision2-closure.json",
+      "sha256": "79763ba59f567100241cdefee6eee0d86f2e93a7a83f0d3355ecfa39d30f363d"
+    }
+  ],
+  "preserved_iterations": [
+    1420,
+    1421
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1420,
+      "iteration_id": "Iteration1420",
+      "cycle_id": "RE-C094",
+      "started_utc": "2026-10-30T02:40:01.596521+00:00"
+    },
+    {
+      "iteration": 1421,
+      "iteration_id": "Iteration1421",
+      "cycle_id": "RE-C094",
+      "started_utc": "2026-10-30T03:44:12.480955+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1420,
+      "iteration_id": "Iteration1420",
+      "cycle_id": "RE-C094",
+      "outcome": "completed",
+      "body_sha256": "ae71bdf363cc912a9f27cb88c959094483268e7d75358b9c1252a338e1e9f318"
+    },
+    {
+      "iteration": 1421,
+      "iteration_id": "Iteration1421",
+      "cycle_id": "RE-C094",
+      "outcome": "completed",
+      "body_sha256": "1123b75061a8b35abc4ddcce30f21f7e291aa8eb7accba98c7e7e95817ee9b03"
+    }
+  ],
+  "preimages": {
+    "task_plan_sha256": "bce328ad22c710baf1a3cc0b03df0360f42639bd6c4876abf05c7d6a4ed9ad67",
+    "reports_sha256": "eab5c3d24672289d58b07bb67ef978807f5574b580ba17d634b8f7343882f6d6"
+  },
+  "protected_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "19b3667aaaebee4e03402b4842b658a10f1aee531e7dad0436543c7192d5306d",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "reviews/workflow-status.json": "140203863d08d4a8e32ae7f24cd5f76495231e0f88d3497ab4416f804e02788a",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "386cbbbcd024763c5d95a4ec4db27d7369297b39b275037c0b0d71bbab27ce18",
+    "replay/input_play.py": "e40fe39d2396b054b6f48003df929c64756ef05a06f4f49ade5da83b476f4c6e",
+    "replay/README.md": "ed961dae1c864265e424a8d6eff9bd8d83b3ea3ffb8191da526bf168ac41a354",
+    "tests/test_dialogue_keyboard_choices.py": "701af376a102c8b930067dce85b422f0d525dc1927072a036e325d58e3960df1",
+    "evidence/product-iteration-1421.json": "e1fa6e8a9e6ac6609a990bd49dc145e48042671d80ecd37033d5569eeed7ba53",
+    "evidence/product-iteration-1420.json": "bee2f58a0d13506093ec0e68f2bca3afa15b5e1bad286c054cfe137cc3c8440d"
+  },
+  "reports_reset": false,
+  "reporting_required": false,
+  "instruction": "Pending review blocks RE. Finish this same revision and verify ready receipt; no new begin, activation, reporter or accounting reset."
+}

@@ -1109,7 +1109,7 @@ reporter inputs:reviews/archive/RE-C093/. Recovery:
 reviews/transitions/RE-C093-to-RE-C094.pre-transition.json.
 Ready genuine-cycle receipt LAST:reviews/transitions/RE-C093-to-RE-C094.json.
 
-**RE-C094 r1 reviewed; SAME cycle revised to r2/G2/N3**, acceptance_met:false,
+**Historical RE-C094 r1 review → r2/G2/N3**, acceptance_met:false,
 cycle_closed:false. Preserve canonical COMPLETED1420 and all attempts/reports:
 cycle1/10, original baseline1419, new review1420, interval0/3, next1421/by1423.
 No reporter/reset or successor cycle. All five ORIGINAL groups remain required.
@@ -1149,6 +1149,47 @@ Default verifies authentic bridge and verify-revision, aligns sole STATE/NEXT at
 1420 preserving1411/history/lessons, then revise; no activation/reporting/reset.
 UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled;no new user-only blocker.
 LOOP,roles/drivers,STOP/pause/mode,single-primary/protected roots unchanged.
+Only operator clears STOP. G2/G5/G6 and whole project incomplete.
+
+**RE-C094 r2 reviewed; SAME cycle revised to r3/G2/N3**,acceptance_met:false,
+cycle_closed:false. Preserve canonical COMPLETED1420/1421 and ALL starts/reports:
+cycle2/10, original baseline1419, new review1421, interval0/3, next1422/by1424.
+No reporter/reset/successor cycle. All five ORIGINAL criteria remain unchanged.
+Attempt2 now supports groups1/2/4/5 at BOTH fitted sizes: pointer4391→policy page,
+real key2→4462/code0 and key1→4443/code1, authored568 acknowledgement/close,
+stored named-member readbacks and legitimate reentry. Held1 suppresses a direct
+current-handler repeat on selectable568; physical release/repress selects568.
+Both checkpoint absences and selected slot1 remain unchanged; ordinary walking,
+current-camera reentry and visible Button.invoke Quit/teardown pass.
+
+Group3 is still PARTIAL: secondary_probe explicitly activates PRIMARY focus,
+and default send_inputs reactivates/checks that primary. All recorded key events
+name the primary root; no actual secondary-focused handler/input arm exists.
+Open-secondary refusal is useful but is not secondary-window FOCUS refusal.
+This distinction was already noted by r1 review; policy-route repair did not
+address it. Fake-widget helper coverage is intermediate, not consumer proof.
+No product defect or physical auto-repeat/native-input parity is established.
+
+Complete original secondary-focus refusal and same-digit primary-focus recovery
+within one connected actual viewer route per scale, reusing accepted arms/pins.
+A current-handler probe with the ACTUAL focused owned-secondary widget is
+allowed when labelled direct, not Win32. Real secondary input instead requires
+its exact owned target gates, not weakening primary gates. No new framework,
+subsystem, save/source matrix, per-arm iterations/reviews or parked-cycle reopening.
+
+Reviewer matched BOTH acceptance hashes,48 PNG files (17/16 unique PNG hashes),
+all22 finite current/pre/post source pins per scale,108 exact identity gates and
+29 delivered input records per scale;13 digit joins per scale. Inspected both
+initial/policy screenshots. Finite pins are not exhaustive/loaded-bytecode proof;
+audio uninitialized. Optimization UNMEASURED;19.28s has no matched baseline.
+Operational bottleneck remains semantic observer composition, not CPU/storage.
+Review:reviews/review-RE-C094-r2.md; r2 archives/disposition:reviews/archive/RE-C094/.
+Recovery:reviews/transitions/RE-C094-r2-to-r3.pre-revision.json.
+Ready REVISION receipt LAST:reviews/transitions/RE-C094-r2-to-r3.json.
+Default verifies authentic bridge and verify-revision, aligns sole STATE/NEXT at
+1421 preserving1411/history/lessons, then revise; no activate/reset/reporter.
+No new user-only blocker or retroactive C094-specific input authorization.
+UA IDs,LOOP,roles/drivers,STOP/pause/mode,single-primary/protected roots unchanged.
 Only operator clears STOP. G2/G5/G6 and whole project incomplete.
 
 

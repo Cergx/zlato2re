@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C094-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C094",
+  "next_cycle": "RE-C094",
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "project_complete": false,
+  "superseded_revision": 2,
+  "next_revision": 3,
+  "review_budget": 3,
+  "review_baseline": 1421,
+  "baseline_iteration": 1419,
+  "preserved_iterations": [
+    1420,
+    1421
+  ],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_in_cycle": 8,
+  "next_iteration": 1422,
+  "review_by_iteration": 1424,
+  "review_path": "reviews/review-RE-C094-r2.md",
+  "review_sha256": "f6ccc069f6c6a3f16e31f7dc21830631635eecb55793d40cecd4abc21707b80d",
+  "disposition_path": "reviews/archive/RE-C094/revision2-closure.json",
+  "disposition_sha256": "79763ba59f567100241cdefee6eee0d86f2e93a7a83f0d3355ecfa39d30f363d",
+  "next_plan_sha256": "5b238dacae259ed5c8b3867cca9365f6f200627c35fd1388edeb09e0291baac4",
+  "global_plan_sha256": "d74a0d9d6b3e6c3f2f8430890a9d7321a1dfd5eed590151471c4571e9ce3a0a7",
+  "user_actions_sha256": "2fe31b0c86a5167a81b2f021e64faf08fe0488dfa84896e53b119ca564a0652c",
+  "reports_sha256": "915686953a29df0d5f81aa6f8ba15428898c299c462cab3242f924f35fb866ad",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C094/task-plan-r2.md",
+      "sha256": "bce328ad22c710baf1a3cc0b03df0360f42639bd6c4876abf05c7d6a4ed9ad67"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C094/iteration-reports-before-r3.md",
+      "sha256": "eab5c3d24672289d58b07bb67ef978807f5574b580ba17d634b8f7343882f6d6"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C094/revision2-closure.json",
+      "sha256": "79763ba59f567100241cdefee6eee0d86f2e93a7a83f0d3355ecfa39d30f363d"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C094-r2-to-r3.pre-revision.json",
+  "reporter_input_path": null,
+  "reporting_required": false,
+  "reports_reset": false,
+  "original_group_assessment": {
+    "1": "supported: generated initial/policy/acknowledgement rows, truthful positional hints and pointer controls at both fitted sizes",
+    "2": "supported: Win32 key2->4462/code0 and key1->4443/code1, legitimate reentry, current568 close and named-member readback",
+    "3": "partial: same-digit selectable acknowledgement repeat/repress and other refusals supported; secondary-open primary-focused input is not secondary-window focus refusal",
+    "4": "supported: isolated keyboard dispatch cell disconnection, pointer positive control, exact restore and same-key recovery",
+    "5": "supported: settled walk/current-camera dialogue, slot1 selection and both checkpoint absences unchanged, visible Quit and finite pins"
+  },
+  "verified_preservation": {
+    "original_acceptance_verbatim": true,
+    "all_report_bytes_except_machine_header_preserved": true,
+    "durable_starts": [
+      {
+        "iteration": 1420,
+        "iteration_id": "Iteration1420",
+        "cycle_id": "RE-C094",
+        "started_utc": "2026-10-30T02:40:01.596521+00:00"
+      },
+      {
+        "iteration": 1421,
+        "iteration_id": "Iteration1421",
+        "cycle_id": "RE-C094",
+        "started_utc": "2026-10-30T03:44:12.480955+00:00"
+      }
+    ],
+    "canonical_reports": [
+      {
+        "iteration": 1420,
+        "iteration_id": "Iteration1420",
+        "cycle_id": "RE-C094",
+        "outcome": "completed",
+        "body_sha256": "ae71bdf363cc912a9f27cb88c959094483268e7d75358b9c1252a338e1e9f318"
+      },
+      {
+        "iteration": 1421,
+        "iteration_id": "Iteration1421",
+        "cycle_id": "RE-C094",
+        "outcome": "completed",
+        "body_sha256": "1123b75061a8b35abc4ddcce30f21f7e291aa8eb7accba98c7e7e95817ee9b03"
+      }
+    ],
+    "iteration1411_state_history_untouched": true
+  },
+  "reviewed_local_artifacts": {
+    "runs/iteration1421-c094-policy-route/acceptance2.py": "43e4bdc3fe0356149a4df6b24386c8250ebf02377a08a9bdbeb894d15edfbea7",
+    "runs/iteration1421-c094-policy-route/attempt2/manifest.json": "21a913499ab51b315fb0f785d87da18bfcdd69021dd0ed839eb5933e8f7f1b77",
+    "runs/iteration1421-c094-policy-route/attempt2/viewer-scale1/acceptance.json": "447f9e80ef34deaca5c341ca8a1794875758893b7bda152a6a7d9bd0fa210676",
+    "runs/iteration1421-c094-policy-route/attempt2/viewer-scale2/acceptance.json": "691a45fe29f94d064afe19da42f58c928f961c8d0ccb6c7e42666e12d1e91d95"
+  },
+  "protected_owner_and_product_files_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "19b3667aaaebee4e03402b4842b658a10f1aee531e7dad0436543c7192d5306d",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "reviews/workflow-status.json": "140203863d08d4a8e32ae7f24cd5f76495231e0f88d3497ab4416f804e02788a",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "386cbbbcd024763c5d95a4ec4db27d7369297b39b275037c0b0d71bbab27ce18",
+    "replay/input_play.py": "e40fe39d2396b054b6f48003df929c64756ef05a06f4f49ade5da83b476f4c6e",
+    "replay/README.md": "ed961dae1c864265e424a8d6eff9bd8d83b3ea3ffb8191da526bf168ac41a354",
+    "tests/test_dialogue_keyboard_choices.py": "701af376a102c8b930067dce85b422f0d525dc1927072a036e325d58e3960df1",
+    "evidence/product-iteration-1421.json": "e1fa6e8a9e6ac6609a990bd49dc145e48042671d80ecd37033d5569eeed7ba53",
+    "evidence/product-iteration-1420.json": "bee2f58a0d13506093ec0e68f2bca3afa15b5e1bad286c054cfe137cc3c8440d"
+  },
+  "parent_actions": [
+    "Verify authentic strategist bridge role/identity/execution/usage/result and bind actual agent_id",
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C094-r2-to-r3.json",
+    "Qualify full-cycle1421 acceptance and align sole STATE/NEXT at1421; preserve both COMPLETED reports and1411/history/lessons",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C094-r2-to-r3.json",
+    "Re-read live common gates; continue existing authorized driver at1422/by1424; no activate/reset/reporter"
+  ],
+  "reviewer_did_not_activate_revise_dispatch_start_product_test_build_commit": true,
+  "user_only_blocker": null,
+  "qualification": "Secondary-open primary-focused input does not establish original secondary-window FOCUS refusal. Retain supported policy route/same-digit acknowledgement/checkpoint invariants and complete the focused owned-secondary consumer probe and same-key primary recovery. No native parity or retroactive input authorization."
+}

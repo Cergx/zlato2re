@@ -28551,7 +28551,7 @@
   "PRODUCT_ITERATION_1421_C094_AUTHORED_POLICY_ROUTE": {
     "iteration": 1421,
     "cycle": "RE-C094 r2/G2",
-    "outcome": "completed; actual Tk consumer acceptance at both fitted scales",
+    "outcome": "completed; actual Tk route at both fitted scales; reviewed full acceptance false (groups1/2/4/5 supported; group3 partial)",
     "product_record": "evidence/product-iteration-1421.json",
     "harness": "runs/iteration1421-c094-policy-route/acceptance2.py",
     "harness_sha256": "43e4bdc3fe0356149a4df6b24386c8250ebf02377a08a9bdbeb894d15edfbea7",
@@ -28583,6 +28583,8 @@
       "screenshots_per_scale": 24
     },
     "scope": "Calculated PORT_ONLY only; no native key, actor, AI, wire, reply-effect, save parity, native game input, or memory write.",
-    "early_review": "All five original C094 criteria met; request fresh verified strategist review under achieved-outcome rule."
+    "early_review": "Verified r2 @slow review: full acceptance false; group3 secondary-focused refusal unobserved; same-cycle r3/G2 revision applied.",
+    "review_path": "reviews/review-RE-C094-r2.md",
+    "bridge_run_id": "20261030T042448Z-307aa959"
   }
 }

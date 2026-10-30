@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C094","revision":2,"status":"active","type":"Guarded numbered keyboard choices for calculated RL_5 dialogue","global_milestone":"G2","baseline_iteration":1419,"review_baseline":1420,"N":3,"latest_review":"reviews/review-RE-C094-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C094","revision":3,"status":"active","type":"Guarded numbered keyboard choices for calculated RL_5 dialogue","global_milestone":"G2","baseline_iteration":1419,"review_baseline":1421,"N":3,"latest_review":"reviews/review-RE-C094-r2.md"} -->
 
 # RE-C094 — Use the current RL_5 dialogue's numbered choices
 
@@ -10,20 +10,20 @@ the authored order submenu, choose supported orders and acknowledge/close with
 the displayed shortcuts, without removing pointer choices or bypassing current
 page, callback epoch, delivery/presentation and focus eligibility.
 
-C094r2/G2/N3, original baseline1419, new review baseline1420. Preserve
-COMPLETED1420 and its durable begin/report verbatim: cycle1/10, nine ceiling
-starts left, new interval0/3, next1421, mandatory review by1423. No cycle close,
-REPORTS reset or reporter. Iteration1420 delivered useful actual key input but
-did NOT meet the full original authored-policy-order acceptance.
-C093 remains CLOSED COMPLETED finalr1/G5; all prior verdicts and accounting,
-especially Iteration1411, remain unchanged. G2/G5/G6 and whole project incomplete.
+C094r3/G2/N3, original baseline1419, new review baseline1421. Preserve
+COMPLETED1420/1421 and ALL durable starts/reports verbatim: cycle2/10,
+eight ceiling starts left, new interval0/3, next1422, review by1424. No cycle
+close, REPORTS reset or reporter. Iteration1421 now supports the authored
+code0/code1 route, same-digit acknowledgement and checkpoint invariants.
+Full acceptance remains false only because secondary-window FOCUS refusal
+was not exercised. C093 remains CLOSED COMPLETED; G2/G5/G6/project incomplete.
 
-## Why distinct; supported producers and limits
+## Why selected; supported producers and limits
 
-Current `show_dialogue_choice_buttons` renders key1/2 PORT_ONLY hints based on
-fit/row alone, but `dialogue_choice_keyboard_context_allowed` admits only
-L1_3/Kotar. This is a source-level mismatch; first reproduce the actual RL_5
-consumer behavior, do not label it an observed runtime failure in advance.
+At selection, `show_dialogue_choice_buttons` advertised key1/2 PORT_ONLY
+hints while `dialogue_choice_keyboard_context_allowed` admitted only Kotar.
+Iteration1420 repaired that source mismatch through the shared route.
+Iteration1421 supports the real RL_5 authored-order consumer, not native keys.
 New outcome: truthful, working numbered RL_5 authored selection, not another
 save/preview matrix, C059 recertification or new native-key recovery campaign.
 
@@ -55,7 +55,7 @@ Kotar do not establish native RL_5 input parity; this RL_5 feature is PORT_ONLY.
    and visible clean Quit. Update existing README; add focused behavioral
    regression only for uncertain current-row/eligibility/repeat boundaries.
 
-## R2 approach correction — same outcome, all original groups unchanged
+## R2 route correction — now supported, original groups unchanged
 
 Attempt4 physically selected initial892 (no-write dismissal) and6645→900
 (party removal/session override). These are NOT policy code0/code1. The named
@@ -86,6 +86,37 @@ absence; compare after input/continuation. Attempt4 recorded neither as a
 pre/post invariant. No new checkpoint writer/Load/Restart/source-refusal matrix,
 full-suite floor, subsystem or one-iteration-per-arm plan. Reuse accepted
 observations; repair implementation only if the missing route exposes a defect.
+
+## R3 remaining focus coverage — same outcome, no new criterion
+
+Attempt2 of1421 supports groups1/2/4/5 at BOTH scales. It repaired the policy
+route, load-bearing held1→current568 boundary and slot/checkpoint pre/post
+invariants. Reuse that evidence; do not restart a broad recertification.
+
+Group3 remains partial: `secondary_probe` calls `activate_root`, and the
+default `send_inputs` activates/checks primary noneditable focus again.
+Every recorded key event names the PRIMARY root. The ordinary preview is
+open, but no key/current-handler probe observes its actual focused widget.
+That is open-secondary exclusion, not the ORIGINAL secondary-window focus
+refusal. Existing fake-widget helper tests cannot replace the consumer arm.
+
+In one connected ordinary viewer route per scale, open the EXISTING app-owned
+preview, observe actual secondary focus/toplevel identity, and exercise the
+CURRENT handler's digit refusal while preserving supported dialogue/effects
+and non-clock mover fields. A direct current-handler probe using that actual
+focused secondary widget is allowed if explicitly labelled; it does NOT prove
+Win32 delivery. If delivering Win32 instead, independently gate that exact
+owned secondary target; never weaken the primary-target gate or send to an
+unknown window. Restore/close preview, restore primary noneditable focus and
+release/repress the SAME digit to select its CURRENT generated row. Observe
+the authored result, settled continuation/checkpoint invariants and clean Quit.
+
+Keep actual top-row1/2 policy/acknowledgement coverage and the existing retained
+arms linked by finite source/config/input identity. Repair observer locally;
+change product only if this route exposes a defect. Before achieved-outcome
+review, map ALL five unchanged groups to both-scale artifacts, including this
+focus distinction. No one-review-per-arm sequence, new input framework,
+source-loader/save matrix, native producer or exhaustive checker floor.
 
 ## Observable intended-consumer acceptance
 
@@ -130,7 +161,7 @@ milestones; no iteration per arm or quota of three starts.
 
 ## Boundaries and handoff
 
-Review at N3/by1423 or early only on achieved outcome, material route/scope
+Review at N3/by1424 or early only on achieved outcome, material route/scope
 invalidation, necessary protected-file change or repeated equivalent failures
 without useful in-plan alternative. At10 starts close honestly/reselect.
 No renamed parked combat/equipment/door/travel/native-admission campaign.
@@ -147,12 +178,13 @@ Do not repeat foreground-confirmation requests. Future input requires fresh
 common mode/STOP/ownership/target/intervention gates; use independent background
 work if current rules forbid input. No reviewer input or new approval policy.
 
-Latest review: `reviews/review-RE-C094-r1.md`, revise_approach, acceptance false.
-Verbatim r1 plan/pre-revision REPORTS and cycle-open disposition:
+Latest review: `reviews/review-RE-C094-r2.md`, revise_approach, acceptance false.
+Verbatim r1/r2 plans, pre-revision REPORTS and cycle-open dispositions:
 `reviews/archive/RE-C094/`. Recovery:
-`reviews/transitions/RE-C094-r1-to-r2.pre-revision.json`.
-Ready REVISION receipt LAST: `reviews/transitions/RE-C094-r1-to-r2.json`.
+`reviews/transitions/RE-C094-r2-to-r3.pre-revision.json`.
+Ready REVISION receipt LAST: `reviews/transitions/RE-C094-r2-to-r3.json`.
 Default verifies authentic strategist bridge and verify-revision, aligns sole
-STATE/NEXT at1420 without losing1411/history/lessons, then applies revise.
+STATE/NEXT at1421 without losing1411/history/lessons, then applies revise.
+Preserve both canonical COMPLETED reports; qualify only full-cycle acceptance.
 No closed-cycle activation, reporter, reset, second primary or driver change.
 Continue only the existing authorized native driver after all common live gates.

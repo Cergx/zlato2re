@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C094",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1419,
+  "prior_review_baseline": 1420,
+  "review_baseline": 1421,
+  "review_budget": 3,
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_in_cycle": 8,
+  "iteration_range": [
+    1420,
+    1421
+  ],
+  "iterations": [
+    1420,
+    1421
+  ],
+  "completed_iteration_ids": [
+    1420,
+    1421
+  ],
+  "partial_iteration_ids": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1420,
+      "iteration_id": "Iteration1420",
+      "cycle_id": "RE-C094",
+      "started_utc": "2026-10-30T02:40:01.596521+00:00"
+    },
+    {
+      "iteration": 1421,
+      "iteration_id": "Iteration1421",
+      "cycle_id": "RE-C094",
+      "started_utc": "2026-10-30T03:44:12.480955+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1420,
+      "iteration_id": "Iteration1420",
+      "cycle_id": "RE-C094",
+      "outcome": "completed",
+      "body_sha256": "ae71bdf363cc912a9f27cb88c959094483268e7d75358b9c1252a338e1e9f318"
+    },
+    {
+      "iteration": 1421,
+      "iteration_id": "Iteration1421",
+      "cycle_id": "RE-C094",
+      "outcome": "completed",
+      "body_sha256": "1123b75061a8b35abc4ddcce30f21f7e291aa8eb7accba98c7e7e95817ee9b03"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C094/task-plan-r2.md",
+      "sha256": "bce328ad22c710baf1a3cc0b03df0360f42639bd6c4876abf05c7d6a4ed9ad67"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C094/iteration-reports-before-r3.md",
+      "sha256": "eab5c3d24672289d58b07bb67ef978807f5574b580ba17d634b8f7343882f6d6"
+    }
+  ],
+  "preserve_all_original_acceptance_groups": true,
+  "original_group_assessment": {
+    "1": "supported: generated initial/policy/acknowledgement rows, truthful positional hints and pointer controls at both fitted sizes",
+    "2": "supported: Win32 key2->4462/code0 and key1->4443/code1, legitimate reentry, current568 close and named-member readback",
+    "3": "partial: same-digit selectable acknowledgement repeat/repress and other refusals supported; secondary-open primary-focused input is not secondary-window focus refusal",
+    "4": "supported: isolated keyboard dispatch cell disconnection, pointer positive control, exact restore and same-key recovery",
+    "5": "supported: settled walk/current-camera dialogue, slot1 selection and both checkpoint absences unchanged, visible Quit and finite pins"
+  },
+  "reporting_required": false,
+  "reports_reset": false,
+  "review_path": "reviews/review-RE-C094-r2.md",
+  "route_disposition": "Retain the authored policy route and all accepted evidence; complete the unchanged secondary-window focus refusal and primary-focus same-key recovery in one connected both-scale viewer route. A real app-owned focused secondary and current handler probe may be distinguished from delivered Win32 input; do not substitute an open secondary with primary focus. No additional native producer, subsystem, input framework or acceptance matrix.",
+  "snapshot_reconciliation": "Both canonical reports remain COMPLETED; attempts are not extra substantive starts. R2 plan and REPORTS retain historical planned/zero-start prose. Two durable starts consume2/10; interval baseline1421/N3, next1422/by1424. No cycle close or reporter.",
+  "optimization": "UNMEASURED;19.28s has no matched baseline."
+}

@@ -98,8 +98,14 @@ page mapping. Named-member readbacks showed code0 `CMD_ALLY_DO_NOT_FIGHT`,
 The code1 AI outcome remains unsupported; code0's recovered flee branch is
 not a runtime AI observation. The same-digit held-state direct handler probe is
 not a physical-repeat claim; Win32 release/repress selected current reply568.
-Refusals, dispatch-edge disconnection/restoration, pointer control, settled
-walking/re-entry, checkpoint/pin invariants, and visible clean Quit passed.
+All refusal arms actually exercised passed except the original secondary-window
+focus refusal remains unobserved: attempt2 reactivated the primary before input,
+so the open-secondary case was a primary-focused exclusion, not secondary-focused
+delivery. The verified r2 review supports groups1/2/4/5 at both scales and leaves
+group3 partial. r3 requires observing the preview's actual focused widget/toplevel,
+then restoring primary focus and releasing/repressing the same current digit.
+Dispatch-edge restoration, pointer control, settled walking/re-entry,
+checkpoint/pin invariants, and visible clean Quit passed.
 These are calculated PORT_ONLY results, not native key, actor, or reply-effect
 parity. Evidence: `runs/iteration1421-c094-policy-route/attempt2/`.
 
