@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "status": "archives_verified_before_replacement",
+  "transition_id": "RE-C096-to-RE-C097",
+  "closed_cycle": "RE-C096",
+  "next_cycle": "RE-C097",
+  "final_revision": 6,
+  "baseline_iteration": 1430,
+  "review_baseline": 1439,
+  "counted_iterations": 10,
+  "iteration_range": [
+    1431,
+    1440
+  ],
+  "preserved_iterations": [
+    1431,
+    1432,
+    1433,
+    1434,
+    1435,
+    1436,
+    1437,
+    1438,
+    1439,
+    1440
+  ],
+  "unfinished_iterations": [],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C096/task-plan-r6.md",
+      "sha256": "5b5007ba745061bedbd37c00b44e4514253d02dbfe23eab9e13e052d0f3204bf"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C096/iteration-reports.md",
+      "sha256": "e1ca9a9d628414ddc5ff25db8b1c2ac90006d2955c3dbd2bca9194b414270578"
+    }
+  ],
+  "note": "Verbatim final r6 plan and ALL canonical starts/reports byte-verified before any active plan/reports replacement. Final close PARTIAL; no extension or renamed acceptance campaign. Ready receipt written last; default alone activates."
+}

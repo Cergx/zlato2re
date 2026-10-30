@@ -1,0 +1,231 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C096",
+  "final_revision": 6,
+  "status": "partial",
+  "decision": "close_partial",
+  "cycle_closed": true,
+  "acceptance_met": false,
+  "project_complete": false,
+  "outcome": "Useful explicit calculated PORT_ONLY terminal Restart delivered with private data-only preparation and connected real CLI play/strict Load/checkpoint preservation. Original aggregate acceptance unmet: final continuous observer is an in-process thread, not the stipulated ordinary stdin/stdout child; complete resume fields, route-wide startup/streams/actual consumed-input envelope remain absent. Close honestly at hard10; no renamed Restart acceptance continuation.",
+  "baseline_iteration": 1430,
+  "review_baseline": 1439,
+  "review_budget": 1,
+  "interval_counts": [
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+  ],
+  "final_interval_iterations": [
+    1440
+  ],
+  "final_interval_consumed": 1,
+  "counted_iterations": 10,
+  "cycle_hard_max": 10,
+  "unused_cycle_starts": 0,
+  "iteration_range": [
+    1431,
+    1440
+  ],
+  "iterations": [
+    1431,
+    1432,
+    1433,
+    1434,
+    1435,
+    1436,
+    1437,
+    1438,
+    1439,
+    1440
+  ],
+  "completed_iteration_ids": [
+    1431,
+    1432,
+    1433,
+    1434,
+    1435,
+    1436,
+    1437,
+    1438,
+    1439,
+    1440
+  ],
+  "partial_iteration_ids": [],
+  "unfinished_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1431,
+      "iteration_id": "Iteration1431",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T06:40:15.108088+00:00"
+    },
+    {
+      "iteration": 1432,
+      "iteration_id": "Iteration1432",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T07:06:10.574128+00:00"
+    },
+    {
+      "iteration": 1433,
+      "iteration_id": "Iteration1433",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T07:18:18.271104+00:00"
+    },
+    {
+      "iteration": 1434,
+      "iteration_id": "Iteration1434",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T07:24:06.097339+00:00"
+    },
+    {
+      "iteration": 1435,
+      "iteration_id": "Iteration1435",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T07:35:04.929101+00:00"
+    },
+    {
+      "iteration": 1436,
+      "iteration_id": "Iteration1436",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T07:40:32.166972+00:00"
+    },
+    {
+      "iteration": 1437,
+      "iteration_id": "Iteration1437",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T08:00:29.923451+00:00"
+    },
+    {
+      "iteration": 1438,
+      "iteration_id": "Iteration1438",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T08:09:08.120714+00:00"
+    },
+    {
+      "iteration": 1439,
+      "iteration_id": "Iteration1439",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T08:14:10.140018+00:00"
+    },
+    {
+      "iteration": 1440,
+      "iteration_id": "Iteration1440",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T08:25:02.899802+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1431,
+      "iteration_id": "Iteration1431",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "acfa3dbd0ccdc047623a27b1752b6c60812a398f467be36ea8d58e88cf9e4a42"
+    },
+    {
+      "iteration": 1432,
+      "iteration_id": "Iteration1432",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "e3b23992e22c163d63a095d2122946e830e1358bfad9251b182e635db487edf1"
+    },
+    {
+      "iteration": 1433,
+      "iteration_id": "Iteration1433",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "29ea15c880797175e68b40cee988eb60cfaba8eb2b1f774f93ca91ef06ac0893"
+    },
+    {
+      "iteration": 1434,
+      "iteration_id": "Iteration1434",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "729ae55fd5c905886d2c23e6eb2c9bb7f5271f34539314b323cd99f861e9b6d7"
+    },
+    {
+      "iteration": 1435,
+      "iteration_id": "Iteration1435",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "93a450b44c566164e85d43b6d427003ed4ad7f070dd5a22d6e5a0f94800d00d0"
+    },
+    {
+      "iteration": 1436,
+      "iteration_id": "Iteration1436",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "949e82204edd0cd30d3e22220f77199e3fea67b36bb2086826e978be8d43e1d9"
+    },
+    {
+      "iteration": 1437,
+      "iteration_id": "Iteration1437",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "41ff0b13d1cc6c14b74ff36e51fbd4012ea6269998030e630a4289eccc024652"
+    },
+    {
+      "iteration": 1438,
+      "iteration_id": "Iteration1438",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "251b860a05cf310aba658de22d501056ab58f50bfb89f746700d83c65004e7e9"
+    },
+    {
+      "iteration": 1439,
+      "iteration_id": "Iteration1439",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "b3d2c31aee53080f50471c32b5b0c1a963a269ce133ff38dd9c5e21be6ad00ea"
+    },
+    {
+      "iteration": 1440,
+      "iteration_id": "Iteration1440",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "955f6dcb14f8d46ea81505b2fe59614ca2f4a63da2ec346314a45b9315c91080"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C096/task-plan-r6.md",
+      "sha256": "5b5007ba745061bedbd37c00b44e4514253d02dbfe23eab9e13e052d0f3204bf"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C096/iteration-reports.md",
+      "sha256": "e1ca9a9d628414ddc5ff25db8b1c2ac90006d2955c3dbd2bca9194b414270578"
+    }
+  ],
+  "review_path": "reviews/review-RE-C096-r6.md",
+  "review_sha256": "af365ecfd6da29ea1cc7a7c29c0954905e36f4a1c6c340f5fa98893d995f3913",
+  "group_verdicts": {
+    "1": "partial: fresh printed/full snapshot and held identity behavior supported; ordinary-child/resume join incomplete",
+    "2": "supported: two Restart/play transitions, settled walk/current-camera talk, discriminating strict-document Load",
+    "3": "partial: full snapshot/reference/file refusal brackets in thread observer, not complete actual-child record",
+    "4": "partial: real child preparation fault/exact file restore/same-command retry supported; complete joined state/identity envelope missing",
+    "5": "partial: post-Save bytes/clean Quit/absent EOF supported; child metadata/startup/actual consumed after-pins missing"
+  },
+  "snapshot_reconciliation": "Final r6 plan says nine starts/next1440; actual archived markers preserve ten COMPLETED starts1431–1440. R1–r4 each early2/3, r5 early1/2, r6 spent1/1 at hard10. Prior revision1–5 closures stay cycle_closed:false. Canonical report bodies and failed attempts unchanged.",
+  "corrections": [
+    "1439 seven checks, not canonical eight.",
+    "1440 one continuous queue/thread run(), not ordinary OS-child stdin or actual pipe.",
+    "1440 snapshot omits resumed/_resume_boundary; no passive startup audit, full child argv/PID/stderr/exit or guarded consumed-input after-pins.",
+    "1440 stream hashes are normalized LF, not retained CRLF raw-file hashes.",
+    "1436 reported668 suite has terminal32/32 OK and one unrelated existing Kotar pin failure; NOT full suite PASS."
+  ],
+  "execution_harness_sha256": "77b19c83413712ee3256d472f7f1d8a9d3bbb2d33ef2a667fe22af9591396cbd",
+  "acceptance_sha256": "d54cc080fd736411007304b2dac99ebd7bdd30073ee36bae3a70d86481e7532e",
+  "optimization": "UNMEASURED; seven starts after1433 with no product behavior change and repeated observer/report drift are workload proxies, not a matched speedup/cost baseline.",
+  "successor_cycle": "RE-C097",
+  "successor_type": "Source-backed terminal Zemfira reunion reply continuation",
+  "successor_is_distinct": "Recover and execute exact authored15088 result from reachable15090 in existing terminal; currently unoffered and unvalidated. New playable choice, not C096 restart/envelope recertification. Result unknown until required source producers recovered."
+}

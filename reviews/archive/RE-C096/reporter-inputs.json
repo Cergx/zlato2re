@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C096",
+  "iteration_range": [
+    1431,
+    1440
+  ],
+  "recorded_utc_source": "Default parent supplies fresh system-clock UTC immediately before the single reporter dispatch, not review/closure time.",
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "archived_plan": "reviews/archive/RE-C096/task-plan-r6.md",
+  "archived_reports": "reviews/archive/RE-C096/iteration-reports.md",
+  "closure": "reviews/archive/RE-C096/closure.json",
+  "review": "reviews/review-RE-C096-r6.md",
+  "evidence": [
+    "evidence/product-iteration-1431.json",
+    "evidence/product-iteration-1432.json",
+    "evidence/product-iteration-1433.json",
+    "evidence/product-iteration-1434.json",
+    "evidence/product-iteration-1435.json",
+    "evidence/product-iteration-1436.json",
+    "evidence/product-iteration-1437.json",
+    "evidence/product-iteration-1438.json",
+    "evidence/product-iteration-1439.json",
+    "evidence/product-iteration-1440.json",
+    "runs/iteration1440-c096-r6-continuous/acceptance.py",
+    "runs/iteration1440-c096-r6-continuous/acceptance.json",
+    "runs/iteration1435-c096-r3-envelope/acceptance.json",
+    "runs/iteration1439-c096-r5-joined/acceptance.json"
+  ],
+  "successor_plan": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "result": "C096 CLOSED PARTIAL finalr6/G2 at hard10/10. Ten canonical COMPLETED milestones1431–1440 retained. Group2 supported; groups1/3/4/5 partial. Useful Restart product delivered; full original joined consumer/envelope acceptance remains unmet; no Restart defect alleged.",
+  "required_report_content": [
+    "New player action: explicit foreground-free calculated RL_5 terminal restart after supported settled close; private data-only source producer and scratch entry before non-fallible publication; not Load/native New Game.",
+    "Source-backed real CLI two Restart/play transitions, settled movement/current-camera talk, strict-document discriminating Load of saved named code1/missing flag/roster/overrides/spatial state, post-Save byte baseline d2b9928e retained through Quit, absent-file Restart->EOF. Reply15088 remains unoffered/unselected in C096.",
+    "1431 product and1432 commit/driver-clock fixes,1433 data-only/private preparation repair;1436 direct unittest guard repair and terminal32/32. Reported668 suite has unrelated Kotar pin failure, NOT full PASS.",
+    "1440 seven-check/34-boundary PASS is one continuous in-process queue/thread run(), not ordinary child stdin. Full snapshots/held identities/file gates are useful supplementary evidence but resumed/_resume_boundary, full child argv/PID/stderr/exit, route-wide passive startup audit and actual guarded consumed after-pins are absent. Normalized hashes differ from CRLF raw-file hashes.",
+    "1437 circular restore/integer-only missing snapshots corrected by1439;1439 has SEVEN checks, not canonical eight. Canonical reports/evidence retained, later review qualifications explicit.",
+    "Hard ceiling honestly closes PARTIAL; no r7 or renamed restart acceptance. Seven starts after1433 had no product behavior change; repeated observer/report contract drift and fragmented docs/suite verification are bottlenecks. Optimization UNMEASURED, no speedup claim.",
+    "Next DISTINCT C097r1/G2/N3: recover exact reply15088 producers/result and expose the currently missing playable reunion choice, then actual CLI continuation. Result unknown, no effect-free/menu/native-parity assumption. Calculated CAPTURED/ADMITTED/PORT_ONLY, whole project/G2/G5/G6 incomplete; C095/C094/C093 remain completed. Link final review."
+  ],
+  "ownership": "Only RESULTS_RU and reporter-owned temporary artifacts. No implementation/evidence/STATE/status/plans/tests/runtime/agents. Parent verifies authentic bridge and unique complete result, acknowledges reporting BEFORE1441.",
+  "activation_gate": "Do not dispatch until default verifies bridge/transition, aligns STATE/NEXT at1440 and activates RE-C097. No reporter for earlier in-cycle revision closures."
+}

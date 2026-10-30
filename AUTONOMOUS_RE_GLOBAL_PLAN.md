@@ -2630,3 +2630,69 @@ closed-cycle reporter,activation,role/driver change or user approval prerequisit
 Historical C058 reporting remains settled. Optimization unmeasured;LOOP unchanged.
 
 
+## RE-C096 final close → distinct RE-C097
+
+**RE-C096 CLOSED PARTIAL finalr6/G2**, acceptance_met:false,
+project_complete:false. All TEN canonical COMPLETED starts/reports1431–1440
+remain preserved verbatim; no unfinished/failed/partial/interrupted/research-
+only IDs. Original1430, final review1439/N1; intervals2+2+2+2+1+1=10.
+R1–r5 were early claimed-completion reviews, not spent N; r6 alone reaches
+both interval1/1 and hard10/10. No r7/extension/renamed Restart acceptance.
+
+1431–1433 delivered useful explicit foreground-free Restart, fresh-field/
+clock repairs, data-only required-input producer/private scratch entry/
+non-fallible publication. Same real CLI play/two restarts/settled walk/
+current-camera talk/strict-document discriminating Load and checkpoint/
+clean-Quit/absent-EOF behavior stand. Original five-group verdicts:
+G1 partial, G2 supported, G3 partial, G4 partial, G5 partial (these are
+C096 acceptance group numbers, NOT global milestone completion).
+1440 has ONE continuous run() but on an in-process thread with queue stdin
+and StringIO stdout, not actual delegated child stdin.34 retained bounds,
+seven checks; snapshot equality/four held IDs at both restarts and refusal/
+fault gates independently reconstruct. resumed/_resume_boundary absent.
+No route-wide import/audio/process startup observation, complete actual
+child streams/argv/PID/exit, or consumed guarded save/PAK after-pins.
+Normalized stream hashes are not raw CRLF file hashes. No Restart defect
+is alleged; full original consumer/envelope acceptance remains unmet.
+
+1439 corrected circular restore/persisted snapshot/retained-reference gaps;
+its canonical eight-check claim is SEVEN.1436 terminal32/32 stands, reported
+668 suite has ONE unrelated existing Kotar pin failure, NOT full PASS.
+README does not yet describe1440's final acceptance limits. Preserve raw/
+canonical artifacts and qualify through final review/factual STATE, not
+historical rewrites. Prior revision closures remain cycle_closed:false.
+Seven starts since1433 added no product behavior; repeated observer/report
+contract drift, separate suite/docs starts and early completion requests
+are the operational bottleneck. Optimization UNMEASURED; unlike timings
+and six-second1440 have no matched baseline. Park C096 missing gates.
+
+Review: `reviews/review-RE-C096-r6.md`. Verbatim finalr6 plan/ALL ten
+reports/closure/reporter inputs: `reviews/archive/RE-C096/`.
+Recovery: `reviews/transitions/RE-C096-to-RE-C097.pre-transition.json`.
+Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C096-to-RE-C097.json`.
+Default verifies authentic bridge/actual agent_id/verify-transition, aligns
+sole STATE/NEXT at1440 preserving1431–1440 canonical COMPLETED bodies,
+Iteration1411/history/136 lessons/all accounting, then activates successor.
+ONE verified existing @task C096 reporter with fresh parent-clock UTC/
+unique result/ack BEFORE1441. Reviewer does not activate or dispatch.
+
+**Selected RE-C097r1/G2/N3**, baseline/review1440, zero starts/reports,
+next1441/reviewby1443, hard10. DISTINCT missing playable choice: recover
+exact packaged D143 reply15088 result/required producers on legitimately
+reached15090 reunion page, expose only that supported follow-on in EXISTING
+foreground-free terminal, then continue ordinary settled play/current-
+camera talk. Current offered15090=() and no validated15088 result arm;
+dismiss/reentry returns the same page. Do not assume no effects, a close,
+initial topics or native selected-reply parity. Entry add-back predates
+selection; don't attribute it to reply15088. Source/caller/producer →
+minimal validated implementation/shared delivery/effects → one actual
+consumer milestone, not a literal fixture or offered-key toggle.
+No C096 restart recertification, full VM, audio/person art or parked campaign.
+All other parked outcomes/prior verdicts unchanged. C095/C094/C093 remain
+CLOSED COMPLETED; G2/G5/G6 and whole project incomplete.
+
+No user-only blocker/new approval gate; UA-C023-ATTACH optional/dormant,
+UA-OMO-VERSION fulfilled. Stable LOOP not stale and intentionally unchanged.
+Roles/drivers/common STOP/pause/mode/owner/input/protected roots unchanged;
+only operator clears STOP, C089 clearance is not perpetual.
+

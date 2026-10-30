@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C096-to-RE-C097",
+  "closed_cycle": "RE-C096",
+  "next_cycle": "RE-C097",
+  "review_path": "reviews/review-RE-C096-r6.md",
+  "review_sha256": "af365ecfd6da29ea1cc7a7c29c0954905e36f4a1c6c340f5fa98893d995f3913",
+  "next_plan_sha256": "6c4e2294278697efcb7d5fc1b3a2f30dd8f0ed3819587354e38a557ef1c72ab4",
+  "global_plan_sha256": "920ea4a6f32d396f86505692926a2aee05ecee0d4c34e20a270586805d3bf8c0",
+  "user_actions_sha256": "1e8517a974212fb9c4681d6a0ef4f451025aac937136f75516a4b4410bd6f1a7",
+  "reports_sha256": "b79dead53040b22375e247acadf27c665ac476cee320a2a0fc9c9e89519d7d2a",
+  "closure_path": "reviews/archive/RE-C096/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C096/task-plan-r6.md",
+      "sha256": "5b5007ba745061bedbd37c00b44e4514253d02dbfe23eab9e13e052d0f3204bf"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C096/iteration-reports.md",
+      "sha256": "e1ca9a9d628414ddc5ff25db8b1c2ac90006d2955c3dbd2bca9194b414270578"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C096/closure.json",
+      "sha256": "844ac13c78a6c5f4b83f05d3318d1493a9773eb5968b1dd2686f178dfe3b4419"
+    }
+  ],
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "reporter_inputs_path": "reviews/archive/RE-C096/reporter-inputs.json",
+  "reporter_inputs_sha256": "0e655784ec7f1f788fbbfbc899b6bd79aebb34757e3d530a24086ea624ce1551",
+  "next_cycle_metadata": {
+    "cycle_id": "RE-C097",
+    "revision": 1,
+    "status": "active",
+    "type": "Source-backed terminal Zemfira reunion reply continuation",
+    "global_milestone": "G2",
+    "baseline_iteration": 1440,
+    "review_baseline": 1440,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C096-r6.md"
+  },
+  "parent_state_alignment": "Keep Iteration1440. Sole NEXT: C096 CLOSED PARTIAL finalr6 at10/10; C097r1/G2/N3 baseline/review1440 zero starts, first1441/reviewby1443 after verified transition activation and one verified closed-C096 reporter acknowledgement. Preserve1431–1440 canonical COMPLETED reports,1411/history/136 lessons and all accounting. Qualify1440 in-process/absent resume/startup/stream/input envelope,1439 count seven and1436 non-green suite without rewriting canonical reports.",
+  "activation_owner": "default only; reviewer leaves workflow-status and STATE untouched"
+}
