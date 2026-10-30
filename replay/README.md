@@ -1595,6 +1595,17 @@ stayed byte-identical from the mid-route capture through quit. A second
 child with an absent checkpoint path restarted and exited cleanly on EOF
 without creating a file. Exact acceptance:
 `runs/iteration1433-c096-r2-staged/acceptance.json`.
+Iteration1435 re-drove the route under a project-local guarded authoritative
+copy with active-page/malformed refusals and a transient guarded
+`scripts.pak` removal joined by FULL inspection records (state + live
+identities preserved; byte-exact restore against the authoritative
+original; same ordinary restart retried successfully), a strict-reader
+field-by-field Load join, and pre/post finite pins. Iteration1437 observed
+the same route in 18 genuine `run()` segments with full `snapshot()` and
+`id()` identity brackets around every refusal/failure plus an external
+tasklist module snapshot of a parked child (no tk/tcl/audio/game/DXWnd
+modules). Exact acceptance: `runs/iteration1435-c096-r3-envelope/` and
+`runs/iteration1437-c096-r4-observer/`.
 
 Admission is re-resolved from the configured packaged level per load, not
 from mutable live membership, so a valid load while currently absent

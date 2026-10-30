@@ -400,3 +400,29 @@ Observer-only start (plus guarded-copy scaffolding); no product change —
 the 1433 product bytes are unchanged and covered. Calculated PORT_ONLY
 only; no native parity. G2/G5/G6/project incomplete. Review by1439.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1438, "iteration_id": "Iteration1438", "cycle_id": "RE-C096", "started_utc": "2026-10-30T08:09:08.120714+00:00"} -->
+
+<!-- re-report {"iteration": 1438, "iteration_id": "Iteration1438", "cycle_id": "RE-C096", "outcome": "completed", "body_sha256": "251b860a05cf310aba658de22d501056ab58f50bfb89f746700d83c65004e7e9"} -->
+# Iteration1438 — RE-C096 r4 README truth + rerun proof (COMPLETED)
+
+Durable start `2026-10-30T08:09:08.120714+00:00`; cycle RE-C096 r4/G2/N3,
+baseline1430/review1436, review by1439. Docs-only product change (11 added
+README lines); no behavior change.
+
+## Work
+
+- `replay/README.md`: extended the terminal `restart` paragraph with the
+  Iteration1435 envelope facts (guarded copy, full-record refusal/fault
+  joins, authoritative restore comparison, strict-reader Load join, pins)
+  and the Iteration1437 observer facts (18 genuine `run()` segments,
+  snapshot/`id()` brackets, tasklist module snapshot). Pure addition.
+- Re-verified on the current tree: restart triple OK; 1435 envelope PASS
+  (child PIDs 19364/6532/21288, baseline d2b9928e stable); 1437 observer
+  PASS (18 segments, child 15172).
+
+## Scope
+
+Calculated PORT_ONLY only; no native parity. G2/G5/G6/project incomplete.
+Review by1439; no cycle close/reset.
+<!-- /re-report -->
