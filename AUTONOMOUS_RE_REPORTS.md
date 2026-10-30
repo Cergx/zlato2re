@@ -169,3 +169,30 @@ identities (`is`) and match startup; pins stable pre/post.
 Calculated PORT_ONLY only; native selected-reply behavior unclaimed.
 G2/G5/G6/project incomplete. Review by1445.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1444, "iteration_id": "Iteration1444", "cycle_id": "RE-C097", "started_utc": "2026-10-30T09:09:19.438798+00:00"} -->
+
+<!-- re-report {"iteration": 1444, "iteration_id": "Iteration1444", "cycle_id": "RE-C097", "outcome": "completed", "body_sha256": "98365e90c585982d8747633da379c7e9f5928e5bd0a3a909959be4112e23bcde"} -->
+# Iteration1444 — RE-C097 r2 identity envelope (COMPLETED)
+
+Durable start `2026-10-30T09:09:19.438798+00:00`; cycle RE-C097 r2/G2/N3,
+baseline1440/review1442, review by1445. Observer-only; no product/test
+change (1441 bytes unchanged). Pipe-fed continuous run() under guarded
+copy; no Tk/audio/foreground/game/DXWnd/native writes.
+
+## Envelope (`runs/iteration1444-c097-r2-identity/` PASS, 8/8, 32 bounds)
+
+ONE continuous run() banner-to-quit with persisted full snapshots per
+bound: mid-run 1208B baseline == quit bytes; both restarts replace live
+identities (`is`, retained references) and match startup; reunion close +
+povtor=10.0 joined with member retained; genuine post-result walk to a new
+cell + pan + talk(886); wrong-row, active-talk and closed-choice refusals
+with full-snapshot equality AND preserved `is` on movement/delivery/page;
+fault bracket with full equality + preserved `is` and same-restart retry
+publishing fresh identities; pins stable pre/post.
+
+## Scope
+
+Calculated PORT_ONLY only; native selected-reply behavior unclaimed.
+G2/G5/G6/project incomplete. Review by1445.
+<!-- /re-report -->
