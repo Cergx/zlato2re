@@ -28586,5 +28586,53 @@
     "early_review": "Verified r2 @slow review: full acceptance false; group3 secondary-focused refusal unobserved; same-cycle r3/G2 revision applied.",
     "review_path": "reviews/review-RE-C094-r2.md",
     "bridge_run_id": "20261030T042448Z-307aa959"
+  },
+  "PRODUCT_ITERATION_1422_C094_SECONDARY_FOCUS_DIRECT_PROBE": {
+    "iteration": 1422,
+    "cycle": "RE-C094 r3/G2",
+    "outcome": "completed; actual Tk route at both fitted scales; unreviewed (r3 review due by1424)",
+    "product_record": "evidence/product-iteration-1422.json",
+    "harness": "runs/iteration1422-c094-secondary-focus/acceptance3.py",
+    "harness_sha256": "fc32cc607c3ded31feda6200e5b1810789a2ac634d41c161b5cff5481aeda33b",
+    "base_acceptance": "runs/iteration1421-c094-policy-route/acceptance2.py",
+    "base_acceptance_sha256": "43e4bdc3fe0356149a4df6b24386c8250ebf02377a08a9bdbeb894d15edfbea7",
+    "scale1_acceptance": "runs/iteration1422-c094-secondary-focus/attempt1/viewer-scale1/acceptance.json",
+    "scale1_sha256": "50f854a7856f1b0948ea3e7f57607cac03548e56555e54e70d911fcfbf8b891d",
+    "scale2_acceptance": "runs/iteration1422-c094-secondary-focus/attempt1/viewer-scale2/acceptance.json",
+    "scale2_sha256": "2d56330dc8a4946eb24f6c0b761cb3dfecc153c3ac5d80015bdbf5d7230df86f",
+    "consumer_result": {
+      "secondary_focus_direct_probe_kind": "direct_handler_probe_not_win32",
+      "focused_widget": "actual secondary Close Button child; same secondary HWND, distinct from primary target HWND",
+      "handler_result": null,
+      "dispatcher_not_called": true,
+      "held_digit_untouched": true,
+      "page_and_state_unchanged": true,
+      "delivery_claim": "direct current-handler call only; no Win32 SendInput to the preview HWND; no physical-repeat claim",
+      "pointer_reply": 4391,
+      "generated_orders": [
+        4394,
+        4443,
+        4462,
+        4502
+      ],
+      "win32_top_row2": "4462/code0",
+      "win32_top_row1_after_reentry": "4443/code1",
+      "acknowledgement": 568,
+      "checkpoint_slot": 1,
+      "checkpoint_files": "both absent before and after; unchanged",
+      "clean_quit": true
+    },
+    "scale_counters": {
+      "gate_observations_per_scale": 108,
+      "input_records_per_scale": 29,
+      "input_joins_per_scale": 13,
+      "screenshots_per_scale": 24
+    },
+    "scope": "Calculated PORT_ONLY only; no native key, actor, AI, wire, reply-effect, save parity, native game input, or memory write.",
+    "review_assessment": {
+      "status": "pending",
+      "cycle_closed": false,
+      "project_complete": false
+    }
   }
 }
