@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "status": "pending",
+  "kind": "in_cycle_plan_revision",
+  "cycle_id": "RE-C094",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "decision": "revise_approach",
+  "original_plan_sha256": "1b25816cdce96562dc3bcde3e7f6d77bb1a3555e858a485c9fb8e0f4b4f1768c",
+  "original_reports_sha256": "126ff81d0cdd533cb3a98786c1266224c11e5b5c99448ba9fc2196b670d78bc3",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C094/task-plan-r1.md",
+      "sha256": "1b25816cdce96562dc3bcde3e7f6d77bb1a3555e858a485c9fb8e0f4b4f1768c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C094/iteration-reports-before-r2.md",
+      "sha256": "126ff81d0cdd533cb3a98786c1266224c11e5b5c99448ba9fc2196b670d78bc3"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C094/revision1-closure.json",
+      "sha256": "2f3349c042826676e6aec887b565c775a238430cf09c4b55fc3ee025a7e054a4"
+    }
+  ],
+  "preserved_iterations": [
+    1420
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1420,
+      "iteration_id": "Iteration1420",
+      "cycle_id": "RE-C094",
+      "started_utc": "2026-10-30T02:40:01.596521+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1420,
+      "iteration_id": "Iteration1420",
+      "cycle_id": "RE-C094",
+      "outcome": "completed",
+      "body_sha256": "ae71bdf363cc912a9f27cb88c959094483268e7d75358b9c1252a338e1e9f318"
+    }
+  ],
+  "unchanged_owner_and_product_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "dde891ca9c83a74be7c2eb2ced3973eec94cd934a316885b020666f67897462b",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "reviews/workflow-status.json": "65abafb110cfb2bb3a2c2623b7e05d9e6e55a81f369edb7d225eba2b763c58b6",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "386cbbbcd024763c5d95a4ec4db27d7369297b39b275037c0b0d71bbab27ce18",
+    "replay/input_play.py": "e40fe39d2396b054b6f48003df929c64756ef05a06f4f49ade5da83b476f4c6e",
+    "replay/README.md": "950985b1f1c00fbf94c8cfe999ac9abf7ecb224deab1f033f0f42985f6107c50",
+    "tests/test_dialogue_keyboard_choices.py": "701af376a102c8b930067dce85b422f0d525dc1927072a036e325d58e3960df1",
+    "evidence/product-iteration-1420.json": "fd21f3648f5c08457359f97cb542905d995e3bce5770e54072fb500ea4cdd394",
+    "evidence/client-dialogue-cs-20261004.json": "358b8d83fa854b4b20a9e05425c1d82571ecb381720ea3dea5c6714371a286c1",
+    "runs/iteration1420-c094-keyboard/acceptance.py": "536171a1dd87eab9b8745ba324f665d56d3fc5fd0c4c63d4301a38fec42ef459"
+  },
+  "note": "Verbatim archives verified before owner edits. Preserve all original acceptance and canonical report bodies; metadata-only REPORTS revision, no reset/reporter/activation or RE start."
+}

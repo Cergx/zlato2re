@@ -82,7 +82,7 @@
     ],
     "orders_page": "Win32 top-row 2 selected current reply 6645 and authored orders page [899,900]. After physical key release, key 2 did not compress to the lone selectable row; a fresh top-row 1 selected generated reply 900 at displayed position 1 through dispatch_dialogue_choice.",
     "refusals_and_recovery": "Modifier, editable focus, open secondary preview, wrong scene, closed/stale context, missing second row, and held repeat refused. A cloned handler with only dispatch replaced by no-op produced no keyboard authored effect; pointer positive control remained; exact Tk binding/dispatch restoration recovered the same key action.",
-    "close_readbacks": "Code-0 close readback had no state writes and left Zemfira in party. Code-1 reply 900 closed delivery/presentation, removed Zemfira and wrote L23_zevfira_povtor=4.0.",
+    "close_readbacks": "Non-policy viewer close labels: reply 892 produced no writes and left Zemfira; reply 900 after 6645 closed delivery/presentation, removed Zemfira and wrote L23_zevfira_povtor=4.0. The harness code-0/code-1 labels do not mean ally-policy orders. No policy 4443/4462, acknowledgement 568, or stored-policy readback was exercised.",
     "secondary_window": "The app-owned BoilingBlood PORT_ONLY preview Toplevel was visible at both scales. Its open control used ordinary Tk Button.invoke(); the control itself was not viewable at scale 1 and was viewable at scale 2.",
     "post_close_continuation": "Ordinary walk settled from cell [73,81] to [73,84], world [882,733] to [882,758], with no route error or moving/turning state. Current-camera calculated dialogue re-entry displayed reply 15088 with key-1 hint; no reply was selected.",
     "teardown": "Visible Quit used Tk Button.invoke(); root destroyed, mainloop returned, clock/movement timers null, callback errors empty.",
@@ -127,14 +127,19 @@
     "iteration_report": "runs/iteration1420-c094-keyboard/iteration-report.md",
     "readme": "replay/README.md"
   },
-  "next": "C094 consumer acceptance met at Iteration1420; request an early achieved-outcome strategist review before another substantive start. Preserve Iteration1411/history/reports and all accounting. G2/G5/G6 and the whole project remain incomplete. PORT_ONLY only. The C089-versus-C094 viewer-input clearance scope is explicitly surfaced for review.",
+  "next": "RE-C094 r2 is active after verified `revise` (review baseline1420/N3; starts-since-review0; next1421, review by1423). Complete the current-generated route from pointer reply4391 through policy orders4443/code1 and4462/code0, authored acknowledgement568 and stored named-member readbacks; exercise a same-digit selectable follow-up with release/repress and capture selected-slot/checkpoint pre/post invariants at both fitted sizes. Preserve all five original criteria and PORT_ONLY limits. C089 clearance is not perpetual; follow live mode/STOP/owner/target/intervention gates. Full C094 acceptance is false; G2/G5/G6 and whole project incomplete.",
   "review_assessment": {
-    "status": "pending",
-    "decision": null,
-    "acceptance_met": null,
+    "status": "resolved",
+    "decision": "revise_approach",
+    "acceptance_met": false,
     "cycle_remains_open": true,
     "cycle_closed": false,
-    "project_complete": false
+    "project_complete": false,
+    "review_path": "reviews/review-RE-C094-r1.md",
+    "bridge_run_id": "20261030T032805Z-624e0fa1",
+    "revision_receipt": "reviews/transitions/RE-C094-r1-to-r2.json",
+    "review_baseline": 1420,
+    "next_iteration": 1421
   },
   "iteration_report": "runs/iteration1420-c094-keyboard/iteration-report.md",
   "state_integrity": {

@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C094","revision":1,"status":"active","type":"Guarded numbered keyboard choices for calculated RL_5 dialogue","global_milestone":"G2","baseline_iteration":1419,"review_baseline":1419,"N":3,"latest_review":"reviews/review-RE-C093-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C094","revision":2,"status":"active","type":"Guarded numbered keyboard choices for calculated RL_5 dialogue","global_milestone":"G2","baseline_iteration":1419,"review_baseline":1420,"N":3,"latest_review":"reviews/review-RE-C094-r1.md"} -->
 
 # RE-C094 — Use the current RL_5 dialogue's numbered choices
 
@@ -10,13 +10,13 @@ the authored order submenu, choose supported orders and acknowledge/close with
 the displayed shortcuts, without removing pointer choices or bypassing current
 page, callback epoch, delivery/presentation and focus eligibility.
 
-C094r1/G2/N3, baseline/review1419, zero starts/reports, first1420,
-mandatory review by1422; hard ceiling10 unique substantive starts, including
-failed/interrupted/research-only work. N is a maximum, not a quota.
-C093 CLOSED COMPLETED finalr1/G5:1419=1/10,interval1/3,nine starts unused.
-All five ORIGINAL saved-content groups met; preserve its final plan/report
-verbatim and every earlier verdict, especially Iteration1411. G2/G5/G6 and
-whole project incomplete. C094 is PLANNED, not delivered.
+C094r2/G2/N3, original baseline1419, new review baseline1420. Preserve
+COMPLETED1420 and its durable begin/report verbatim: cycle1/10, nine ceiling
+starts left, new interval0/3, next1421, mandatory review by1423. No cycle close,
+REPORTS reset or reporter. Iteration1420 delivered useful actual key input but
+did NOT meet the full original authored-policy-order acceptance.
+C093 remains CLOSED COMPLETED finalr1/G5; all prior verdicts and accounting,
+especially Iteration1411, remain unchanged. G2/G5/G6 and whole project incomplete.
 
 ## Why distinct; supported producers and limits
 
@@ -54,6 +54,38 @@ Kotar do not establish native RL_5 input parity; this RL_5 feature is PORT_ONLY.
    bounded refusal/recovery, then ordinary settled movement/dialogue continuation
    and visible clean Quit. Update existing README; add focused behavioral
    regression only for uncertain current-row/eligibility/repeat boundaries.
+
+## R2 approach correction — same outcome, all original groups unchanged
+
+Attempt4 physically selected initial892 (no-write dismissal) and6645→900
+(party removal/session override). These are NOT policy code0/code1. The named
+policy producer/readback was never exercised: no4391→4443 or4391→4462 and no
+568 acknowledgement. Preserve the run and its canonical COMPLETED report;
+qualify the misleading code-0/code-1 labels in factual evidence/docs separately.
+
+Use the EXISTING pointer control for initial displayed row3/reply4391, which
+correctly has no key3 hint. Inspect its actual generated order page; use real
+top-row1/2 at their current positions for supported4443/code1 and4462/code0,
+then current authored acknowledgement/568 and close. Reenter legitimately
+between orders; join named-member stored policy/flag and party/session readback,
+not an observer action name. Do not inject page/order/roster or expand digits.
+The packaged current page decides positions; source-backed local route repairs
+need no review. No native AI consequence or new native producer is required.
+
+Make held-key proof load-bearing on a subsequent generated page where that SAME
+digit has a selectable current row (e.g. policy selection→acknowledgement, if
+the observed positions match). Attempt4's held2 reached a one-row page with NO
+row2: its direct handler return proves a guard branch, not the consumer effect
+of suppressing an otherwise selectable repeat. Keep physical down separate
+from a direct repeat probe; fresh physical release/press must select CURRENT
+acknowledgement. Retain bounded refusals, exact keyboard-only edge restoration,
+pointer control, settled walk/reentry and clean Quit in one route per scale.
+
+Bracket existing selected-slot identity and BOTH checkpoint hashes or explicit
+absence; compare after input/continuation. Attempt4 recorded neither as a
+pre/post invariant. No new checkpoint writer/Load/Restart/source-refusal matrix,
+full-suite floor, subsystem or one-iteration-per-arm plan. Reuse accepted
+observations; repair implementation only if the missing route exposes a defect.
 
 ## Observable intended-consumer acceptance
 
@@ -98,7 +130,7 @@ milestones; no iteration per arm or quota of three starts.
 
 ## Boundaries and handoff
 
-Review at N3/by1422 or early only on achieved outcome, material route/scope
+Review at N3/by1423 or early only on achieved outcome, material route/scope
 invalidation, necessary protected-file change or repeated equivalent failures
 without useful in-plan alternative. At10 starts close honestly/reselect.
 No renamed parked combat/equipment/door/travel/native-admission campaign.
@@ -108,14 +140,19 @@ Optimization UNMEASURED; no CPU/cost benefit asserted.
 
 Use automation.host_paths and guarded project_root; writable runtime only
 disposable/work. Existing STOP/pause/mode/single-primary/role/driver/input and
-protected-root rules unchanged; only operator clears STOP.1419's input clearance
-is not perpetual. No user-only prerequisite or new approval gate.
+protected-root rules unchanged; only operator clears STOP. The latest explicit
+viewer-input message named C089, not C094. Attempt4's exact target gates do not
+prove broader consent; no retroactive C094-specific authorization claim.
+Do not repeat foreground-confirmation requests. Future input requires fresh
+common mode/STOP/ownership/target/intervention gates; use independent background
+work if current rules forbid input. No reviewer input or new approval policy.
 
-Latest review: `reviews/review-RE-C093-r1.md`, close_completed.
-Verbatim final plan/reports/closure/reporter inputs: `reviews/archive/RE-C093/`.
-Recovery: `reviews/transitions/RE-C093-to-RE-C094.pre-transition.json`.
-Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C093-to-RE-C094.json`.
-Default verifies authentic strategist bridge and verify-transition, aligns sole
-STATE/NEXT at1419 without losing1411/history/lessons, activates successor, then
-dispatches/verifies/acknowledges ONE existing @task closed-C093 reporter BEFORE1420.
+Latest review: `reviews/review-RE-C094-r1.md`, revise_approach, acceptance false.
+Verbatim r1 plan/pre-revision REPORTS and cycle-open disposition:
+`reviews/archive/RE-C094/`. Recovery:
+`reviews/transitions/RE-C094-r1-to-r2.pre-revision.json`.
+Ready REVISION receipt LAST: `reviews/transitions/RE-C094-r1-to-r2.json`.
+Default verifies authentic strategist bridge and verify-revision, aligns sole
+STATE/NEXT at1420 without losing1411/history/lessons, then applies revise.
+No closed-cycle activation, reporter, reset, second primary or driver change.
 Continue only the existing authorized native driver after all common live gates.

@@ -80,9 +80,11 @@ wrong-scene, stale/closed-page, missing-row, and held-repeat probes refused
 without changing dialogue or non-clock mover state. An isolated keyboard
 dispatch-edge failure left the pointer path working; restoring the exact Tk
 binding/callable restored the same key action. Actual Tk acceptance passed at
-fitted scales 1 and 2, including the authored code-0/code-1 close readbacks,
-ordinary walking and post-walk re-entry. This remains calculated PORT_ONLY
-behavior, not native key, actor, or reply-effect parity. Screenshots and
+fitted scales 1 and 2 for the exercised initial-row/close paths. The run's
+`code-0`/`code-1` close labels are not ally-policy codes; orders 4443/code1 and
+4462/code0, acknowledgement 568 and stored-policy readbacks were not exercised.
+Ordinary walking and post-walk re-entry passed. This remains calculated
+PORT_ONLY behavior, not native key, actor, or reply-effect parity. Screenshots and
 per-scale input/source/config pins are under
 `runs/iteration1420-c094-keyboard/attempt4/`.
 

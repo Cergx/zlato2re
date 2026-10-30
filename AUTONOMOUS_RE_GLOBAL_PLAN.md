@@ -1063,7 +1063,7 @@ inputs preserved under reviews/archive/RE-C092/ before verified reset.
 Recovery:reviews/transitions/RE-C092-to-RE-C093.pre-transition.json.
 Ready receipt LAST:reviews/transitions/RE-C092-to-RE-C093.json.
 
-**Selected RE-C093r1/G5/N3**,baseline/review1418,zero starts,next1419/by1421:
+**Historical selection RE-C093r1/G5/N3**,baseline/review1418,zero starts,next1419/by1421:
 NEW read-only saved-content inspection for BOTH existing RL_5 calculated slots.
 Current accepted UI exposes paths,not stored cell/camera/party/order/overrides
 before Load. One explicit Refresh uses EXISTING strict codec/resource provider,
@@ -1080,6 +1080,76 @@ UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled;no user-only blocker.
 LOOP,roles/drivers,STOP/pause/mode,single-primary/protected roots unchanged.
 Only operator clears STOP;1418 input clearance is not perpetual. Earlier parked
 verdicts unchanged,including C058/C080 and C082–C085;no whole-project completion.
+
+**RE-C093 CLOSED COMPLETED finalr1/G5**,acceptance_met:true,1419=1/10:
+one canonical COMPLETED start/report,no unfinished/partial/failed/interrupted/
+research-only IDs. Baseline/review1418,N3,interval1/3,nine ceiling starts unused.
+All five ORIGINAL saved-content groups met by ordinary Tk attempt7 at BOTH
+fitted scales. Existing strict codec/current resource provider,independent rows,
+saved/live contrast,real absent/corrupt slot1 with good slot2 retained,EXACT
+same-path bytes/SAME visible Refresh recovery,current-byte ordinary Load and
+settled walking/calculated dialogue accepted. A cell73,87/empty-party/code0/
+flag1/repeat4 differs from B cell73,84/one-member/code1/no-flag/empty overrides;
+BOTH cameras176,342,not a camera-difference claim. Attempt6 center-only proof
+was insufficient;attempt7 has18/18 full-row viewport/screen checks per scale.
+Scale1 scrolls each complete row separately,not simultaneous visibility.
+Reviewer hashed136 PNGs,four raw version artifacts/four final slots,eight live
+joins,21 current/execution source pins per scale;all16 Refresh read-only
+comparisons and36 row bounds verified.214/43 pointer/wheel inputs and789/276
+gates bind exact targets. Direct active-mover/wrong-scene/dead-root refusal
+probes are NOT delivered input;no separate active-dialogue Refresh runtime arm
+claimed. Visible Quit Button.invoke(),root/mainloop return,ticks94/71 stop,
+audio uninitialized. Finite module FILE pins14→31(+17 lazy names),31→31 are
+not exhaustive/loaded-bytecode/native proof. Parent focused19/full658 recorded.
+Attempts1–7 remain history,not extra starts or established product defects.
+Calculated CAPTURED/ADMITTED/PORT_ONLY;no native game/DXWnd/save/world/AI/input
+parity. Optimization UNMEASURED;56.89s has no matched baseline. G5/G6/project
+incomplete. Review:reviews/review-RE-C093-r1.md. Final plan/report/closure/
+reporter inputs:reviews/archive/RE-C093/. Recovery:
+reviews/transitions/RE-C093-to-RE-C094.pre-transition.json.
+Ready genuine-cycle receipt LAST:reviews/transitions/RE-C093-to-RE-C094.json.
+
+**RE-C094 r1 reviewed; SAME cycle revised to r2/G2/N3**, acceptance_met:false,
+cycle_closed:false. Preserve canonical COMPLETED1420 and all attempts/reports:
+cycle1/10, original baseline1419, new review1420, interval0/3, next1421/by1423.
+No reporter/reset or successor cycle. All five ORIGINAL groups remain required.
+Actual BOTH-scale key1→892 and key2→6645→key1→900, pointer positive control,
+keyboard-only dispatch disconnection/exact restoration, bounded refusals,
+settled walk/reentry and visible Button.invoke Quit are useful supported behavior.
+But892 is no-write dismissal and900 removes the companion/writes repeat4;
+neither proves named policy code0/code1. No4391→4443/code1 or4462/code0 route,
+authored568 acknowledgement or stored named-policy readback was exercised.
+Held2's next page has NO row2; direct repeat's break-return observes the guard,
+not its load-bearing consumer consequence. Slot selection/checkpoint bytes or
+absence have no pre/post joins. Full-cycle PASS/code-0/code-1 labels are overstated,
+not evidence of an implementation defect. Preserve the canonical report verbatim.
+
+R2 uses ordinary pointer reply4391 (displayed row3, no key3), current generated
+top-row1/2 for the existing code1/code0 policy producer, acknowledgement/close and
+fresh stored named-member readback through legitimate reentry. Use a same-digit
+selectable acknowledgement to prove held-repeat suppression/released-repressed
+selection; bracket unrelated slots/selection without another save matrix.
+One connected actual BOTH-scale route; no digit expansion, new input framework,
+native input/AI requirement, per-arm iterations or parked-cycle reopening.
+
+Reviewer matched BOTH acceptance hashes, all22 finite pre/post/current source
+pins per scale,63 exact target/foreground gates and18 delivered input records per
+scale; inspected full-root initial controls at BOTH sizes and scale2 close.
+13 screenshot files per scale exist (9 distinct PNG-byte hashes each), not13
+distinct visual states. Audio uninitialized; finite module FILE/resource pins
+are not exhaustive audits/loaded-bytecode/native proof. Optimization UNMEASURED.
+Observed bottleneck is route/semantic-label composition, not measured CPU/storage.
+Latest viewer-specific message named C089, not C094: no retroactive broader
+consent/C094-specific clearance inferred from exact gates. No review input;
+future input must pass live common rules, not repeated foreground questions.
+Review:reviews/review-RE-C094-r1.md; r1 archives/disposition:reviews/archive/RE-C094/.
+Recovery:reviews/transitions/RE-C094-r1-to-r2.pre-revision.json.
+Ready REVISION receipt LAST:reviews/transitions/RE-C094-r1-to-r2.json.
+Default verifies authentic bridge and verify-revision, aligns sole STATE/NEXT at
+1420 preserving1411/history/lessons, then revise; no activation/reporting/reset.
+UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled;no new user-only blocker.
+LOOP,roles/drivers,STOP/pause/mode,single-primary/protected roots unchanged.
+Only operator clears STOP. G2/G5/G6 and whole project incomplete.
 
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,

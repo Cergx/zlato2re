@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C094",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1419,
+  "prior_review_baseline": 1419,
+  "review_baseline": 1420,
+  "review_budget": 3,
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_in_cycle": 9,
+  "iteration_range": [
+    1420,
+    1420
+  ],
+  "iterations": [
+    1420
+  ],
+  "completed_iteration_ids": [
+    1420
+  ],
+  "partial_iteration_ids": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1420,
+      "iteration_id": "Iteration1420",
+      "cycle_id": "RE-C094",
+      "started_utc": "2026-10-30T02:40:01.596521+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1420,
+      "iteration_id": "Iteration1420",
+      "cycle_id": "RE-C094",
+      "outcome": "completed",
+      "body_sha256": "ae71bdf363cc912a9f27cb88c959094483268e7d75358b9c1252a338e1e9f318"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C094/task-plan-r1.md",
+      "sha256": "1b25816cdce96562dc3bcde3e7f6d77bb1a3555e858a485c9fb8e0f4b4f1768c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C094/iteration-reports-before-r2.md",
+      "sha256": "126ff81d0cdd533cb3a98786c1266224c11e5b5c99448ba9fc2196b670d78bc3"
+    }
+  ],
+  "preserve_all_original_acceptance_groups": true,
+  "reporting_required": false,
+  "reports_reset": false,
+  "review_path": "reviews/review-RE-C094-r1.md",
+  "original_group_assessment": {
+    "1": "supported for observed initial rows and unchanged fitted scene; wrong-scene/no-page hints covered",
+    "2": "partial: actual keys select 892 and 6645/900, not policy orders 4443/code1 and 4462/code0 or their acknowledgements",
+    "3": "partial: physical held2 plus direct repeat reaches guard, but next page has no row2; no load-bearing mapped-row repeat/release/repress consumer join",
+    "4": "supported: isolated keyboard edge, pointer control, exact binding/callable restoration, same digit1/reply892 recovery",
+    "5": "partial: settled walk/reentry/teardown/finite pins supported; unrelated checkpoint bytes or absence and selected slot not captured as pre/post invariants"
+  },
+  "route_disposition": "Keep original outcome and groups. Pointer-open authored third initial row4391; use current generated row1/2 for supported policy orders, acknowledgements, stored named-member policy readbacks and legitimate reentry. Use a same-digit mapped acknowledgement to prove held-repeat refusal and fresh release/press. Bracket checkpoint file hashes or absence and selected slot without a save/load matrix. Repair product only if a defect is observed.",
+  "snapshot_reconciliation": "Canonical COMPLETED1420 and four attempts remain unchanged; stale zero-start/planned preambles are historical. One unique start consumes 1/10; revision interval baseline1420/N3, next1421/by1423.",
+  "authorization_caveat": "Latest explicit viewer-input message named C089, not C094. Target-gated attempt4 is an observed run, not proof of broader consent. No retroactive C094-specific authorization claim, repeated foreground confirmation or review input. Future input must satisfy current mode/STOP/ownership/target/intervention gates.",
+  "optimization": "UNMEASURED; no matched baseline."
+}

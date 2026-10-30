@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C094-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C094",
+  "next_cycle": "RE-C094",
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "project_complete": false,
+  "superseded_revision": 1,
+  "next_revision": 2,
+  "review_budget": 3,
+  "review_baseline": 1420,
+  "baseline_iteration": 1419,
+  "preserved_iterations": [
+    1420
+  ],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_in_cycle": 9,
+  "next_iteration": 1421,
+  "review_by_iteration": 1423,
+  "review_path": "reviews/review-RE-C094-r1.md",
+  "review_sha256": "f39c857760c8c7e5f06deeecfa9d14447d52741c71559292c623f44280b6bd04",
+  "disposition_path": "reviews/archive/RE-C094/revision1-closure.json",
+  "disposition_sha256": "2f3349c042826676e6aec887b565c775a238430cf09c4b55fc3ee025a7e054a4",
+  "next_plan_sha256": "bce328ad22c710baf1a3cc0b03df0360f42639bd6c4876abf05c7d6a4ed9ad67",
+  "global_plan_sha256": "c12d9326ffab082f5213f06d19bfe01ed658f0628b597dfa205a3aaee1dd57cd",
+  "user_actions_sha256": "20b1e493418a3caf746314935e7d30b588fe9b8e7ce2a98147c09ba9271453c2",
+  "reports_sha256": "5ed7d33455c503cd3301cc4b5bccc3694a3ddcf6d83bafd5649e3d16c95a085e",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C094/task-plan-r1.md",
+      "sha256": "1b25816cdce96562dc3bcde3e7f6d77bb1a3555e858a485c9fb8e0f4b4f1768c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C094/iteration-reports-before-r2.md",
+      "sha256": "126ff81d0cdd533cb3a98786c1266224c11e5b5c99448ba9fc2196b670d78bc3"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C094/revision1-closure.json",
+      "sha256": "2f3349c042826676e6aec887b565c775a238430cf09c4b55fc3ee025a7e054a4"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C094-r1-to-r2.pre-revision.json",
+  "reporter_input_path": null,
+  "reporting_required": false,
+  "reports_reset": false,
+  "verified_preservation": {
+    "original_acceptance_verbatim": true,
+    "all_report_bytes_except_machine_header_preserved": true,
+    "durable_starts": [
+      {
+        "iteration": 1420,
+        "iteration_id": "Iteration1420",
+        "cycle_id": "RE-C094",
+        "started_utc": "2026-10-30T02:40:01.596521+00:00"
+      }
+    ],
+    "canonical_reports": [
+      {
+        "iteration": 1420,
+        "iteration_id": "Iteration1420",
+        "cycle_id": "RE-C094",
+        "outcome": "completed",
+        "body_sha256": "ae71bdf363cc912a9f27cb88c959094483268e7d75358b9c1252a338e1e9f318"
+      }
+    ],
+    "iteration1411_state_history_untouched": true
+  },
+  "reviewed_local_artifacts": {
+    "runs/iteration1420-c094-keyboard/attempt4/manifest.json": "0f08d0e765b1ccf5d99aceb6f151fd05088389772fc3f6bbcddbda9de1df4cef",
+    "runs/iteration1420-c094-keyboard/acceptance.py": "536171a1dd87eab9b8745ba324f665d56d3fc5fd0c4c63d4301a38fec42ef459",
+    "runs/iteration1420-c094-keyboard/attempt4/viewer-scale1/acceptance.json": "123b47493a0ade14afb22b6df9fadc42ca7009724d8d8d75ebd62496e93093d0",
+    "runs/iteration1420-c094-keyboard/attempt4/viewer-scale2/acceptance.json": "efb0dc5dc3831de3229b20730af067129eed03cd140d803f80da65518e5353a7"
+  },
+  "protected_owner_and_product_files_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "dde891ca9c83a74be7c2eb2ced3973eec94cd934a316885b020666f67897462b",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "reviews/workflow-status.json": "65abafb110cfb2bb3a2c2623b7e05d9e6e55a81f369edb7d225eba2b763c58b6",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "386cbbbcd024763c5d95a4ec4db27d7369297b39b275037c0b0d71bbab27ce18",
+    "replay/input_play.py": "e40fe39d2396b054b6f48003df929c64756ef05a06f4f49ade5da83b476f4c6e",
+    "replay/README.md": "950985b1f1c00fbf94c8cfe999ac9abf7ecb224deab1f033f0f42985f6107c50",
+    "tests/test_dialogue_keyboard_choices.py": "701af376a102c8b930067dce85b422f0d525dc1927072a036e325d58e3960df1",
+    "evidence/product-iteration-1420.json": "fd21f3648f5c08457359f97cb542905d995e3bce5770e54072fb500ea4cdd394",
+    "evidence/client-dialogue-cs-20261004.json": "358b8d83fa854b4b20a9e05425c1d82571ecb381720ea3dea5c6714371a286c1",
+    "runs/iteration1420-c094-keyboard/acceptance.py": "536171a1dd87eab9b8745ba324f665d56d3fc5fd0c4c63d4301a38fec42ef459"
+  },
+  "parent_actions": [
+    "Verify authentic strategist bridge and bind actual agent_id",
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C094-r1-to-r2.json",
+    "Qualify full-cycle1420 claim and align sole STATE/NEXT at1420; retain canonical report and1411/history/lessons",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C094-r1-to-r2.json",
+    "Re-read live mode/STOP/owner/accounting/input gates; continue existing driver at1421/by1423; no activate/reset/reporter"
+  ],
+  "reviewer_did_not_activate_revise_dispatch_start_product_test_build_commit": true,
+  "user_only_blocker": null,
+  "input_authorization_scope_note": "Latest viewer-specific user message named C089, not C094. Exact target gates are not broader consent or C094-specific clearance. No review input; no repeated foreground-confirmation gate or retroactive authorization."
+}

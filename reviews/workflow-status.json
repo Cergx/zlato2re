@@ -2,8 +2,10 @@
   "schema": 1,
   "active_cycle": "RE-C094",
   "last_transition": {
-    "id": "RE-C093-to-RE-C094",
-    "receipt": "reviews/transitions/RE-C093-to-RE-C094.json"
+    "id": "RE-C094-r1-to-r2",
+    "receipt": "reviews/transitions/RE-C094-r1-to-r2.json",
+    "kind": "in_cycle_plan_revision",
+    "cycle_remains_open": true
   },
   "review": null,
   "unconfirmed_review_dispatches": [
@@ -18,20 +20,23 @@
   ],
   "reporting": null,
   "last_review": {
-    "cycle_id": "RE-C092",
-    "revision": 4,
-    "review_path": "reviews/review-RE-C092-r4.md",
-    "receipt": "reviews/transitions/RE-C092-to-RE-C093.json",
-    "disposition": "reviews/archive/RE-C092/closure.json",
+    "cycle_id": "RE-C094",
+    "revision": 1,
+    "review_path": "reviews/review-RE-C094-r1.md",
+    "receipt": "reviews/transitions/RE-C094-r1-to-r2.json",
+    "disposition": "reviews/archive/RE-C094/revision1-closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261030T002434Z-9ba8f2cd",
-    "decision": "close_completed",
-    "acceptance_met": true,
-    "cycle_closed": true,
-    "project_complete": false,
-    "bridge_receipt": "runs/opencode-migration/20261030T002434Z-9ba8f2cd.json",
-    "bridge_result": "runs/opencode-migration/20261030T002434Z-9ba8f2cd-result.md",
-    "successor_cycle": "RE-C093"
+    "agent_id": "20261030T032805Z-624e0fa1",
+    "decision": "revise_approach",
+    "authorized": {
+      "revision": 2,
+      "review_budget": 3,
+      "review_baseline": 1420,
+      "cycle_hard_max": 10,
+      "starts_preserved": [
+        1420
+      ]
+    }
   }
 }
