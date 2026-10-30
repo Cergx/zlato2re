@@ -16,7 +16,7 @@
     "native_game_or_dxwnd_launched": false,
     "native_game_input": false,
     "native_memory_write": false,
-    "product_source_changed": false,
+    "product_source_changed": true,
     "tests_changed": false,
     "docs_changed": true,
     "executed_scales": [
