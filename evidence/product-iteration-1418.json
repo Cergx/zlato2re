@@ -178,7 +178,9 @@
     "transition_receipt": "reviews/transitions/RE-C092-to-RE-C093.json",
     "transition_activated": true,
     "successor_cycle": "RE-C093",
-    "reporting_status": "pending"
+    "reporting_status": "acknowledged",
+    "reporter_agent_id": "20261030T004454Z-70261ce5",
+    "reporter_recorded_utc": "2026-10-30T00:44:24.767960Z"
   },
   "verification": {
     "actual_consumer_smoke": "Attempt19 executed the intended ordinary Tk viewer at fitted 1024x768 and 512x384 and returned PASS. Both routes consumed the immutable original-B Load after reunion, performed the fault/retry under separate version identities, compared final A/B file hashes before Restart, then Load-joined both branches and completed corrupt-Load recovery.",
@@ -202,7 +204,7 @@
     "attempt_acceptance_sha256": "77441abb457d470632b03bcb128f0075efe22afc602f63aca14763afb5bae05b",
     "iteration_report": "runs/iteration1418-c092-original-b-load/iteration-report.md"
   },
-  "next": "Verified r4 review close_completed and accepted all five original C092 groups; cycle C092 is CLOSED COMPLETED with four counted starts1415–1418 (three COMPLETED,1416 PARTIAL) and six unused. Transition is activated; one verified @task C092 reporter remains pending and must be acknowledged before1419. RE-C093 r1/G5/N3 is active at baseline/review1418, zero starts, next1419/reviewby1421; saved-content inspection is planned, not delivered. Preserve Iteration1411 and all canonical history. Calculated PORT_ONLY only; G5/G6 and the whole project remain incomplete.",
+  "next": "C092 closed COMPLETED and all five original groups accepted by verified r4 review; its unique @task Russian cycle_result was verified and acknowledged (`report_acknowledged`) with parent-clock recorded_utc 2026-10-30T00:44:24.767960Z. RE-C093 r1/G5/N3 is active at baseline/review1418, zero starts, next1419/reviewby1421. The reporting gate is clear; begin Iteration1419 only after re-reading the common live STOP/ownership/accounting gates. Saved-content inspection is planned, not delivered. Preserve Iteration1411 and all canonical reports. Calculated PORT_ONLY only; G5/G6 and the whole project remain incomplete.",
   "review_assessment": {
     "status": "resolved",
     "decision": "close_completed",
@@ -259,11 +261,21 @@
       "canonical_reports_archived_verbatim": true
     },
     "reporting": {
-      "status": "pending",
+      "status": "acknowledged",
       "cycle_id": "RE-C092",
       "kind": "cycle_result",
-      "input_receipt": "reviews/transitions/RE-C092-to-RE-C093.json",
-      "recorded_utc_required": true
+      "agent": "re-results-reporter",
+      "role": "@task",
+      "agent_id": "20261030T004454Z-70261ce5",
+      "bridge_receipt": "runs/opencode-migration/20261030T004454Z-70261ce5.json",
+      "bridge_result": "runs/opencode-migration/20261030T004454Z-70261ce5-result.md",
+      "assignment": "runs/iteration1418-c092-original-b-load/reporter-dispatch-assignment.json",
+      "source_inputs": "reviews/archive/RE-C092/reporter-inputs.json",
+      "recorded_utc": "2026-10-30T00:44:24.767960Z",
+      "reported_command": "python -B tools/re_workflow.py reported --cycle RE-C092",
+      "reported_decision": "report_acknowledged",
+      "unique_complete_result_verified": true,
+      "required_report_content_items_verified": 8
     }
   },
   "review_boundary": {
@@ -296,7 +308,10 @@
     "successor_revision": 1,
     "successor_review_baseline": 1418,
     "transition_activated": true,
-    "reporting_pending": true
+    "reporting_pending": false,
+    "reporting_acknowledged": true,
+    "reporter_agent_id": "20261030T004454Z-70261ce5",
+    "reporter_recorded_utc": "2026-10-30T00:44:24.767960Z"
   },
   "retained_attempt_history": {
     "attempts_1_through_15": "Retained unchanged across earlier iterations and reviews; attempt13's historical PASS remains superseded for full-cycle acceptance by the r1 review.",

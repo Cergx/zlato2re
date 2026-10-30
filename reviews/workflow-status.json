@@ -16,14 +16,7 @@
       "transcript": "history://C059ScaleReview1250"
     }
   ],
-  "reporting": {
-    "status": "pending",
-    "cycle_id": "RE-C092",
-    "kind": "cycle_result",
-    "agent_id": null,
-    "input_receipt": "reviews/transitions/RE-C092-to-RE-C093.json",
-    "recorded_utc_required": true
-  },
+  "reporting": null,
   "last_review": {
     "cycle_id": "RE-C092",
     "revision": 4,
