@@ -28547,5 +28547,42 @@
       "cycle_closed": false,
       "project_complete": false
     }
+  },
+  "PRODUCT_ITERATION_1421_C094_AUTHORED_POLICY_ROUTE": {
+    "iteration": 1421,
+    "cycle": "RE-C094 r2/G2",
+    "outcome": "completed; actual Tk consumer acceptance at both fitted scales",
+    "product_record": "evidence/product-iteration-1421.json",
+    "harness": "runs/iteration1421-c094-policy-route/acceptance2.py",
+    "harness_sha256": "43e4bdc3fe0356149a4df6b24386c8250ebf02377a08a9bdbeb894d15edfbea7",
+    "scale1_acceptance": "runs/iteration1421-c094-policy-route/attempt2/viewer-scale1/acceptance.json",
+    "scale1_sha256": "447f9e80ef34deaca5c341ca8a1794875758893b7bda152a6a7d9bd0fa210676",
+    "scale2_acceptance": "runs/iteration1421-c094-policy-route/attempt2/viewer-scale2/acceptance.json",
+    "scale2_sha256": "691a45fe29f94d064afe19da42f58c928f961c8d0ccb6c7e42666e12d1e91d95",
+    "consumer_result": {
+      "pointer_reply": 4391,
+      "generated_orders": [
+        4394,
+        4443,
+        4462,
+        4502
+      ],
+      "win32_top_row2": "4462/code0",
+      "win32_top_row1_after_reentry": "4443/code1",
+      "acknowledgement": 568,
+      "code0_readback": "CMD_ALLY_DO_NOT_FIGHT / NO_POLICY / flag1",
+      "code1_readback": "CMD_ALLY_ALL_TARGET / POLICY_SET / flag1",
+      "same_digit_repeat": "direct handler probe only; actual release/repress selected current 568",
+      "checkpoint_slot": 1,
+      "checkpoint_files": "both absent before and after; unchanged",
+      "clean_quit": true
+    },
+    "scale_counters": {
+      "gate_observations_per_scale": 108,
+      "input_joins_per_scale": 13,
+      "screenshots_per_scale": 24
+    },
+    "scope": "Calculated PORT_ONLY only; no native key, actor, AI, wire, reply-effect, save parity, native game input, or memory write.",
+    "early_review": "All five original C094 criteria met; request fresh verified strategist review under achieved-outcome rule."
   }
 }

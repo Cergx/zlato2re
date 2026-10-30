@@ -80,13 +80,29 @@ wrong-scene, stale/closed-page, missing-row, and held-repeat probes refused
 without changing dialogue or non-clock mover state. An isolated keyboard
 dispatch-edge failure left the pointer path working; restoring the exact Tk
 binding/callable restored the same key action. Actual Tk acceptance passed at
-fitted scales 1 and 2 for the exercised initial-row/close paths. The run's
-`code-0`/`code-1` close labels are not ally-policy codes; orders 4443/code1 and
-4462/code0, acknowledgement 568 and stored-policy readbacks were not exercised.
+fitted scales 1 and 2 for the exercised initial-row/close paths. Iteration1420's
+`code-0`/`code-1` close labels were not ally-policy codes; that run did not
+exercise orders 4443/code1 and 4462/code0, acknowledgement 568, or stored-policy
+readbacks.
 Ordinary walking and post-walk re-entry passed. This remains calculated
 PORT_ONLY behavior, not native key, actor, or reply-effect parity. Screenshots and
 per-scale input/source/config pins are under
 `runs/iteration1420-c094-keyboard/attempt4/`.
+Iteration1421 completed the authored policy route in actual foreground-gated
+Tk runs at fitted 1024×768 and 512×384. Pointer reply4391 opened generated
+orders `[4394,4443,4462,4502]`; Win32 top-row2 selected 4462/code0 and,
+after legitimate re-entry, top-row1 selected 4443/code1. Each generated
+acknowledgement offered current reply568 and was selected through the current
+page mapping. Named-member readbacks showed code0 `CMD_ALLY_DO_NOT_FIGHT`,
+`NO_POLICY`, flag1 and code1 `CMD_ALLY_ALL_TARGET`, `POLICY_SET`, flag1.
+The code1 AI outcome remains unsupported; code0's recovered flee branch is
+not a runtime AI observation. The same-digit held-state direct handler probe is
+not a physical-repeat claim; Win32 release/repress selected current reply568.
+Refusals, dispatch-edge disconnection/restoration, pointer control, settled
+walking/re-entry, checkpoint/pin invariants, and visible clean Quit passed.
+These are calculated PORT_ONLY results, not native key, actor, or reply-effect
+parity. Evidence: `runs/iteration1421-c094-policy-route/attempt2/`.
+
 
 
 This is a Tk keysym mapping, not general physical-keyboard, scan-code or layout parity. Numpad keys, other scenes and native callback/wire semantics are unsupported. Iteration1246 directly observed native top-row `DIK_1`/`DIK_2` changing visible Kotar pages; Iteration1247 integrated the mapping in the PORT_ONLY fitted viewer. Iteration1248 exercised actual Win32 key1 at both scales; Iteration1249 observed Win32 key2 at scale1 but failed the visible Journal check before scale2. Iteration1250 completed the bounded real-Tk consumer route at scales1/2, including actual Win32 key2 on current row `0x31AD`, the existing pointer positive control, key-edge ablation/restoration/refusals, and the earned Journal opening/reopening. These calculated consumer results remain PORT_ONLY: no native callback/wire semantics, actor admission, general keyboard-layout parity or numpad mapping are established. Evidence: `evidence/product-iteration-1246.json`, `evidence/product-iteration-1247.json`, `evidence/product-iteration-1248.json`, `evidence/product-iteration-1249.json`, `evidence/product-iteration-1250.json`, and `runs/iteration1250-c059-joined-observer/attempt6/`.

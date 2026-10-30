@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "iteration": 1421,
+  "cycle_id": "RE-C094",
+  "cycle_revision": 2,
+  "global_milestone": "G2",
+  "substantive_start_counted": true,
+  "iteration_started_utc": "2026-10-30T03:44:12.480955+00:00",
+  "iteration_scope": {
+    "method": "Complete the retained actual-Tk current-page route from pointer-selected reply4391 through authored policy replies4443/code1 and4462/code0, acknowledgement568, named-member readback, held-key/current-row boundary, movement/re-entry and clean Quit at both fitted scales.",
+    "viewer_input_policy": "USER_AWAY_RUNTIME_ALLOWED; every Win32 input was gated on the exact verified Tk viewer HWND/PID/TID/title and owned LastInputInfo; target mismatch or unowned input aborts.",
+    "explicit_authorization_scope_note": "C089-specific clearance is not treated as a standalone retroactive C094-specific authorization. This run proceeded under the user's explicit standing instruction to continue across iterations, reviews and cycle transitions, together with the live per-input viewer identity/intervention gates. No input was issued after a target change or unowned input.",
+    "actual_tk_win32_input": true,
+    "calculated_port_only_state_transitions": true,
+    "native_game_or_dxwnd_launched": false,
+    "native_game_input": false,
+    "native_memory_write": false,
+    "product_source_changed": false,
+    "tests_changed": false,
+    "docs_changed": true,
+    "executed_scales": [
+      {
+        "scale": 1,
+        "fitted_size": [1024, 768],
+        "target": {
+          "hwnd": 9373618,
+          "pid": 21088,
+          "tid": 20440,
+          "title": "zlato2re port viewer — rl_5 [NATIVE-SUPPORTED TERRAIN/OCCUPANCY MOVEMENT]"
+        },
+        "gate_observations": 108,
+        "input_joins": 13,
+        "screenshots": 24,
+        "success": true
+      },
+      {
+        "scale": 2,
+        "fitted_size": [512, 384],
+        "target": {
+          "hwnd": 6817394,
+          "pid": 21088,
+          "tid": 20440,
+          "title": "zlato2re port viewer — rl_5 [NATIVE-SUPPORTED TERRAIN/OCCUPANCY MOVEMENT]"
+        },
+        "gate_observations": 108,
+        "input_joins": 13,
+        "screenshots": 24,
+        "success": true
+      }
+    ]
+  },
+  "outcome": "completed",
+  "acceptance": {
+    "status": "consumer_pass_pending_strategist_review",
+    "consumer_acceptance_met": true,
+    "reviewer_disposition": "pending",
+    "final_attempt": 2,
+    "attempt_status": "PASS",
+    "harness": "runs/iteration1421-c094-policy-route/acceptance2.py",
+    "harness_sha256": "43e4bdc3fe0356149a4df6b24386c8250ebf02377a08a9bdbeb894d15edfbea7",
+    "scale_acceptances": [
+      {
+        "scale": 1,
+        "path": "runs/iteration1421-c094-policy-route/attempt2/viewer-scale1/acceptance.json",
+        "sha256": "447f9e80ef34deaca5c341ca8a1794875758893b7bda152a6a7d9bd0fa210676"
+      },
+      {
+        "scale": 2,
+        "path": "runs/iteration1421-c094-policy-route/attempt2/viewer-scale2/acceptance.json",
+        "sha256": "691a45fe29f94d064afe19da42f58c928f961c8d0ccb6c7e42666e12d1e91d95"
+      }
+    ],
+    "scope": "Calculated RL_5 consumer behavior, PORT_ONLY; no native key, actor, AI, wire, reply-effect or persistence parity."
+  },
+  "behavior": {
+    "initial_page": "Actual current calculated page [886,892,6645,4391] showed 4391 as visible displayed row3 without a key3 hint. A foreground-gated Win32 pointer click selected reply4391 and opened generated page [4394,4443,4462,4502].",
+    "code0_branch": "Actual Win32 top-row2 selected reply4462 on current displayed row2. The generated acknowledgement page [4512,568] displayed 'Договорились, парень.' and selectable current reply568; Win32 top-row1 selected and closed 568. Named-member readback for L2_1.P143_Zemfira was CMD_ALLY_DO_NOT_FIGHT, stored code0/NO_POLICY, flag1. The zero-order flee branch is a source-backed decision limit, not an observed runtime AI action.",
+    "code1_branch": "After legitimate re-entry, actual Win32 top-row1 selected reply4443 on current displayed row1. The generated acknowledgement page [9741,568] displayed 'Хорошо, я так и сделаю.' and current reply568. Named-member readback for L2_1.P143_Zemfira was CMD_ALLY_ALL_TARGET, stored code1/POLICY_SET, flag1; AI outcome remains unsupported.",
+    "same_digit_boundary": "While Win32 key1 remained down on the code1 acknowledgement, the same-digit repeat was a direct current-handler probe (not a synthetic or physical repeat claim); dispatcher was not called and page/readback were unchanged. Actual Win32 release/repress selected the current acknowledgement reply568.",
+    "refusals_and_recovery": "Modified-focus, editable-focus, open-secondary-window, wrong-scene, stale callback epoch and closed-context refusals passed. One keyboard dispatch edge was disconnected without removing pointer callbacks; pointer positive control worked, the exact binding/callable were restored, and the same key route recovered.",
+    "stored_member_reentry": "After code1 acknowledgement close, legitimate PORT_ONLY re-entry preserved named-member code1/POLICY_SET/flag1, party membership and session state; dismissal changed none of them.",
+    "ordinary_continuation": "After authored close, ordinary walk settled from [73,81] to destination [73,84] (world [882,733] to [882,758], not moving/turning, no route error). Current-camera dialogue re-entry showed generated page [15090,15088] with current reply15088; no reply was selected.",
+    "checkpoint_and_pins": "Selected checkpoint slot remained1 before/after; both project-local checkpoint files were absent before/after. The configured authoritative slot1 input remained SHA256 a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c. Checkpoint, consumed inputs, host config, source hashes and common loaded project-module hashes were unchanged at both scales.",
+    "teardown": "Visible Tk Quit Button.invoke() destroyed the root and returned the mainloop at both scales; clock/movement timers were null, callback errors empty, audio backend list empty."
+  },
+  "verification": {
+    "actual_consumer_smoke": "python runs/iteration1421-c094-policy-route/acceptance2.py attempt2 returned success=true at both fitted scales. Target identities were HWND/PID/TID 9373618/21088/20440 and 6817394/21088/20440. Each scale recorded108 gate observations,13 input joins and24 full-root screenshots.",
+    "visual_evidence": [
+      "runs/iteration1421-c094-policy-route/attempt2/viewer-scale1/screenshots/03-initial-current-page-and-numbered-hints.png",
+      "runs/iteration1421-c094-policy-route/attempt2/viewer-scale1/screenshots/08-authored-policy-code0-generated-policy-page-4394.png",
+      "runs/iteration1421-c094-policy-route/attempt2/viewer-scale1/screenshots/21-ordinary-walk-settled.png",
+      "runs/iteration1421-c094-policy-route/attempt2/viewer-scale1/screenshots/24-visible-quit-before-close.png",
+      "runs/iteration1421-c094-policy-route/attempt2/viewer-scale2/screenshots/03-initial-current-page-and-numbered-hints.png",
+      "runs/iteration1421-c094-policy-route/attempt2/viewer-scale2/screenshots/08-authored-policy-code0-generated-policy-page-4394.png",
+      "runs/iteration1421-c094-policy-route/attempt2/viewer-scale2/screenshots/21-ordinary-walk-settled.png",
+      "runs/iteration1421-c094-policy-route/attempt2/viewer-scale2/screenshots/24-visible-quit-before-close.png"
+    ],
+    "native_game_or_dxwnd": "Not launched; no native game input or memory write. Calculated PORT_ONLY behavior only.",
+    "successful_harness_elapsed_seconds": 19.28,
+    "aggregate_model_compute_usage": "unavailable"
+  },
+  "product_evidence": {
+    "scale1_acceptance": "runs/iteration1421-c094-policy-route/attempt2/viewer-scale1/acceptance.json",
+    "scale2_acceptance": "runs/iteration1421-c094-policy-route/attempt2/viewer-scale2/acceptance.json",
+    "iteration_report": "runs/iteration1421-c094-policy-route/iteration-report.md",
+    "readme": "replay/README.md"
+  },
+  "next": "All five original RE-C094 r2 consumer acceptance criteria were met in the actual two-scale Tk route. The plan permits early review on achieved outcome; request a fresh verified @slow review now, apply its executable decision, then continue under the same authorized primary. C094 remains open until that decision; G2/G5/G6 and the whole project remain incomplete. Do not claim native key, actor, AI, wire, reply-effect or save parity.",
+  "review_assessment": {
+    "status": "pending",
+    "decision": null,
+    "acceptance_met": true,
+    "cycle_remains_open": true,
+    "cycle_closed": false,
+    "project_complete": false,
+    "review_path": null,
+    "bridge_run_id": null,
+    "review_baseline": 1420,
+    "next_iteration": 1422
+  },
+  "iteration_report": "runs/iteration1421-c094-policy-route/iteration-report.md",
+  "state_integrity": {
+    "recorded_at_iteration": 1421,
+    "state_max_lesson": 136,
+    "state_lesson_count": 135,
+    "lessons_added_or_removed": 0
+  },
+  "retained_attempt_history": {
+    "attempt1": "Retained scale1 route reached both authored code0/code1 transitions and same-digit probe, then its observer raised after the PORT_ONLY re-entry dismissal destroyed the Tk button whose text it tried to read. The harness exception prevented full clean Quit/scale2; this was harness-only, not a product defect conclusion.",
+    "attempt2": "The observer captured the dismissal label before clicking. Actual scale1 and scale2 acceptance completed with success=true and clean Quit; no product source change was needed."
+  },
+  "status": "completed"
+}
