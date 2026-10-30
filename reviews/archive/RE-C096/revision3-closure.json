@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C096",
+  "superseded_revision": 3,
+  "successor_revision": 4,
+  "status": "superseded_revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1430,
+  "review_baseline": 1434,
+  "review_budget": 3,
+  "interval_counts": [
+    2,
+    2,
+    2
+  ],
+  "final_interval_consumed": 2,
+  "counted_iterations": 6,
+  "cycle_hard_max": 10,
+  "unused_cycle_starts": 4,
+  "iteration_range": [
+    1431,
+    1436
+  ],
+  "iterations": [
+    1431,
+    1432,
+    1433,
+    1434,
+    1435,
+    1436
+  ],
+  "completed_iteration_ids": [
+    1431,
+    1432,
+    1433,
+    1434,
+    1435,
+    1436
+  ],
+  "unfinished_iterations": [],
+  "failed_iterations": [],
+  "partial_iteration_ids": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1431,
+      "iteration_id": "Iteration1431",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T06:40:15.108088+00:00"
+    },
+    {
+      "iteration": 1432,
+      "iteration_id": "Iteration1432",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T07:06:10.574128+00:00"
+    },
+    {
+      "iteration": 1433,
+      "iteration_id": "Iteration1433",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T07:18:18.271104+00:00"
+    },
+    {
+      "iteration": 1434,
+      "iteration_id": "Iteration1434",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T07:24:06.097339+00:00"
+    },
+    {
+      "iteration": 1435,
+      "iteration_id": "Iteration1435",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T07:35:04.929101+00:00"
+    },
+    {
+      "iteration": 1436,
+      "iteration_id": "Iteration1436",
+      "cycle_id": "RE-C096",
+      "started_utc": "2026-10-30T07:40:32.166972+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1431,
+      "iteration_id": "Iteration1431",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "acfa3dbd0ccdc047623a27b1752b6c60812a398f467be36ea8d58e88cf9e4a42"
+    },
+    {
+      "iteration": 1432,
+      "iteration_id": "Iteration1432",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "e3b23992e22c163d63a095d2122946e830e1358bfad9251b182e635db487edf1"
+    },
+    {
+      "iteration": 1433,
+      "iteration_id": "Iteration1433",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "29ea15c880797175e68b40cee988eb60cfaba8eb2b1f774f93ca91ef06ac0893"
+    },
+    {
+      "iteration": 1434,
+      "iteration_id": "Iteration1434",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "729ae55fd5c905886d2c23e6eb2c9bb7f5271f34539314b323cd99f861e9b6d7"
+    },
+    {
+      "iteration": 1435,
+      "iteration_id": "Iteration1435",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "93a450b44c566164e85d43b6d427003ed4ad7f070dd5a22d6e5a0f94800d00d0"
+    },
+    {
+      "iteration": 1436,
+      "iteration_id": "Iteration1436",
+      "cycle_id": "RE-C096",
+      "outcome": "completed",
+      "body_sha256": "949e82204edd0cd30d3e22220f77199e3fea67b36bb2086826e978be8d43e1d9"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C096/task-plan-r3.md",
+      "sha256": "59f03cec93c1a0bcb4b41da1053f3932187c51fda45e80bef8f45793d7bdfff6"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C096/iteration-reports-before-r4.md",
+      "sha256": "8165fa801918e4483357d086fcea3efad5bd8965decfe76414d4ceefb4999975"
+    }
+  ],
+  "review_path": "reviews/review-RE-C096-r3.md",
+  "review_sha256": "ca85c5e35c10081dd8a69acdbfad2ef195fd15a9cbb9efa9fdbbbcc7f03ed848",
+  "outcome": "Ordinary real preparation failure/exact file restoration/same-command retry and strict-reader Load now supported. Full snapshots/live identities/per-arm checkpoint gates and finite startup/stream/input envelope remain incomplete; preserve product and join existing passive observer conventions in r4.",
+  "snapshot_reconciliation": "All three intervals consumed2/3; early achieved-outcome review, not spent N3. Six completed starts1431-1436 remain, including observer-only1434/1435 and suite-only1436.",
+  "successor_review_baseline": 1436,
+  "successor_review_budget": 3,
+  "preserved_all_five_original_groups": true,
+  "reporter_required": false
+}

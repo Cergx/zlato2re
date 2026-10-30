@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C096","revision":3,"status":"active","type":"Foreground-free calculated RL_5 terminal restart","global_milestone":"G2","baseline_iteration":1430,"review_baseline":1434,"N":3,"latest_review":"reviews/review-RE-C096-r2.md"} -->
+<!-- re-plan {"cycle_id":"RE-C096","revision":4,"status":"active","type":"Foreground-free calculated RL_5 terminal restart","global_milestone":"G2","baseline_iteration":1430,"review_baseline":1436,"N":3,"latest_review":"reviews/review-RE-C096-r3.md"} -->
 
 # RE-C096 — Restart the calculated RL_5 terminal session
 
@@ -12,11 +12,11 @@ dialogue lifecycle with the source-backed initial page. The same process can
 play again or explicitly Load its saved nondefault branch. No Tk, audio,
 foreground access or game process is needed.
 
-C096r3/G2/N3, original baseline1430, review baseline1434. Preserve ALL four
-COMPLETED starts/reports1431–1434:4/10, interval0/3, next1435, mandatory
-review by1437; six ceiling starts remain, failures/interruption also count.
-R1 and r2 each used2/3: early achieved-outcome requests, not spent N3.
-All FIVE original acceptance groups below remain unchanged and unmet in full.
+C096r4/G2/N3, original baseline1430, review baseline1436. Preserve ALL six
+COMPLETED starts/reports1431–1436:6/10, interval0/3, next1437, mandatory
+review by1439; four ceiling starts remain, failures/interruption also count.
+All three prior intervals used2/3: early claimed-achieved-outcome requests,
+not spent N3. ALL FIVE original groups below remain unchanged.
 No cycle close, report reset, successor activation or closed-cycle reporter.
 
 C095 CLOSED COMPLETED finalr4/G2: eight COMPLETED starts1423–1430,8/10,
@@ -27,61 +27,69 @@ C094/C093 and earlier verdicts unchanged; G2/G5/G6/project incomplete.
 
 ## Why the same outcome remains open
 
-R2 repaired data-only fresh preparation and private scratch entry before
-publication; terminal no longer requires discarded person art. Both real
-routes prove mid-Save byte capture, two restarts, authored progress, settled
-walking/current-camera talk, discriminating party/order/override Load and
-absent-path Restart→EOF. Reviewer raw reconstruction joins BOTH full printed
-restart records/payloads to the independent fresh child. Keep these gains.
+R2's private data-only producer/scratch entry/transplant remains supported;
+no product behavior changed in1435/1436. R3 now delivers a REAL preparation
+input failure and identical ordinary Restart retry in the same child after
+exact guarded scripts.pak restoration. Keep that fault, not a new matrix.
+Strict reader executes and loaded represented fields join its saved document.
+Reviewer reconstructs BOTH full fresh printed records AND page payloads.
+Current-camera talk entry adds one member; reply15088 remains NOT OFFERED.
 
-R2 did NOT deliver a preparation fault through ordinary stdin/run(), observe
-active-page refusal there, or join full snapshot/live identity/file gates
-around refusals. Mutable identities are not in the alleged full join. Load
-joins pre-Save inspect rather than strict-reader output; 1434 omits post-pins
-and retains eight checks, not ten. See r2 review for exact retained support
-and corrections. These are original acceptance gaps, not a new subsystem.
+R3 still does not retain FULL snapshot()/live identities or per-arm checkpoint
+gates. Its parser omits multiple supported fields; malformed refusal lacks
+the immediate closed pre-command snapshot. Missing markers/assigned argv/
+separate Tk guard are not passive ordinary-child startup observation.
+Post-pins exist but omit host config/save/movement/terrain/snapshot inputs;
+guarded-input restoration loop compares each path to itself. These are
+original observer/report gaps, not reproduced Restart product faults.
+1436 restored the eaten direct unittest guard0→32; reported668-test run has
+terminal32/32 OK and one pre-existing unrelated Kotar pin failure, NOT full
+suite success. Leave that unrelated pin intact; no suite-only next start.
 
 ## Required-input producers and connected work
 
-1. Reuse the repaired product and existing configured PAK/save/movement/name
-   inputs. Do not repeat private-preparation factoring, add person art or
-   recertify C095. Inspect sources when an observer discrepancy arises; change
-   implementation only for a demonstrated defect, in the same milestone.
-2. Consolidate ONE ordinary-loop envelope using existing conventions. A passive
-   observer may record full session.snapshot(), retain old/live references for
-   `is` checks and observe imports/audio/process startup. It must not choose
+1. Keep repaired product, configured PAK/save/movement/name inputs, strict
+   checkpoint reader and supported route. Inspect sources only for actual
+   observer discrepancies; implementation changes require a demonstrated
+   defect and verification in that same meaningful milestone.
+2. Use EXISTING passive boundary-observer conventions (ordinary/supervised
+   loop envelope skills), not another banner/partial-inspect checklist.
+   One real child still dispatches commands through run()/stdin. Observe
+   FULL session.snapshot(), retain retired/current mutable references to
+   prevent id reuse, record exact `is` comparisons before/after successful
+   Restart and preserved identities around refusals/failure. Record driver/
+   resume fields separately if outside snapshot(). Observer must not choose
    replies, seed pages/rosters, bypass admission or implement the action.
-   Preserve the connected authored progress→Save→immediate parked byte gate→
-   two Restart/play transitions→settled walk/current-camera talk→genuinely
-   different supported live branch→Load→Quit. Join full printed fresh payload/
-   state AND observed fresh-versus-retired mutable identities. Generation1
-   matching fresh startup is valid; no increasing-generation requirement.
-3. In that SAME ordinary child deliver active-page and malformed refusals,
-   then ONE reached preparation-edge fault with named refusal, FULL before/
-   after snapshot/live identity/configured bytes or absence, exact callable
-   restoration and SAME ordinary restart retry through run()/stdin. Reuse
-   edge-only wrappers; no synthetic whole-command replacement/new matrix.
-   Direct unsettled probe is allowed because CLI walking is synchronous;
-   use the public mover if claiming it, otherwise label direct state setup.
-4. Execute the EXISTING strict checkpoint reader and join its saved document
-   to all represented loaded fields: world/float/cell/heading/camera/follow,
-   roster, overrides, named stored order and missing-vs0 flag. A no-op Load
-   must fail; keep supported state genuinely different without private seeding.
-   Current-camera talk opens bounded page15090/reply15088; that reply is NOT
-   offered. Observe existing entry effects/roster without adding an unsupported
-   reunion selection just for acceptance. Keep absent-file Restart→EOF.
-5. Retain complete stdin/stdout/stderr, argv, real PID/exit and exact observer/
-   launcher identity, including the Tk guard child if reused. Capture finite
-   pre/post product/configuration/consumed PAK/save/movement/name inputs and
-   checkpoint gates; do not call before-only pins stable pre/post. Observe
-   no GUI/audio/game startup passively in the ordinary route, not marker
-   absence or pre-import guard alone. No actual GUI/audio/game launch needed.
-   Preserve failed attempts and explicitly qualify post-run corrections.
+3. Keep connected order→Save→immediate parked byte gate→Restart/play→settled
+   walk/pan/current-camera talk→active refusal→dismiss→IMMEDIATE closed
+   snapshot→malformed refusal→guarded preparation fault/exact restoration→
+   SAME ordinary Restart retry→second play→different live branch→Load→Quit.
+   Bracket every refusal/failure with full snapshot/live identities and
+   checkpoint bytes/explicit absence; final equality alone misses transient
+   writes. Reuse scripts.pak fault: no callable was replaced, so do not
+   invent a callable-restoration requirement or additional source-fault arm.
+   Unsettled remains honestly labelled direct state/API coverage; CLI walking
+   is synchronous. No mid-walk stdin claim or unsupported reunion selection.
+4. Keep executed strict-reader document and join ALL represented loaded fields:
+   world/float/cell/heading/camera/follow/roster/overrides/named order/missing
+   flag. Preserve discriminating party/order/override Load and compare BOTH
+   full fresh payloads plus current/retired mutable identities to independent
+   startup. Movement-only discrimination is not a new acceptance requirement.
+   Generation1 matching fresh startup is valid; no increasing-generation gate.
+5. Retain actual complete argv/stdin/stdout/stderr/PID/exit/stream hashes for
+   EVERY child used, including absent/fresh/Tk guard if reused. Capture finite
+   pre/post actual consumed guarded PAK/save and project movement/terrain/
+   snapshot/name/config inputs, product and exact observer/launcher identities.
+   Compare files to independent pre-run digests, not the same path. Observe
+   import/audio/process-start activity PASSIVELY in ordinary children; marker
+   absence, static design and a pre-import guard alone do not prove it.
+   No GUI/audio/game startup required; absent Restart→EOF remains in envelope.
 
-Finish the joined original acceptance in one meaningful milestone, including
-any necessary defect repair, affected checks and truthful README/evidence.
-Default may repair local observers/routes/methods without another review.
-No isolated identity/pin/suite/visual start or permanent checker-floor increase.
+Finish these ORIGINAL gates in ONE connected milestone, with any demonstrated
+defect repair and truthful README/evidence in that milestone. Preserve failed
+attempts and post-run corrections. No per-identity/pin/suite/visual starts,
+new permanent checker floor, observer framework or unrelated pin repair.
+Local harness/route repairs need no new strategic dispatch.
 
 ## Observable intended-consumer acceptance
 
@@ -133,7 +141,7 @@ AI/follow/combat/native actor/world/reset behavior, unrestricted VM, travel,
 trade/door/equipment or parked campaign. Keep existing source-backed support
 limits explicit. Ordinary load/save semantics remain unchanged.
 
-Review by1437/N3 or early only on achieved outcome, materially invalidated
+Review by1439/N3 or early only on achieved outcome, materially invalidated
 route/scope, necessary protected-file change or repeated equivalent failures
 with no useful in-plan alternative. Local method/harness repair needs no
 review. At10 starts close honestly/reselect; no renamed continuation.
@@ -146,16 +154,17 @@ is not perpetual. This CLI outcome is background-safe, no new user gate.
 
 ## Transition handoff
 
-Review:`reviews/review-RE-C096-r2.md`.
-Verbatim r2 plan/pre-edit ALL reports and cycle-open revision disposition:
-`reviews/archive/RE-C096/`; prior r1 archives/disposition remain immutable.
-Recovery:`reviews/transitions/RE-C096-r2-to-r3.pre-revision.json`.
-Ready REVISION receipt LAST:`reviews/transitions/RE-C096-r2-to-r3.json`.
+Review:`reviews/review-RE-C096-r3.md`.
+Verbatim r3 plan/pre-edit ALL reports and cycle-open revision disposition:
+`reviews/archive/RE-C096/`; prior r1/r2 archives/dispositions remain immutable.
+Recovery:`reviews/transitions/RE-C096-r3-to-r4.pre-revision.json`.
+Ready REVISION receipt LAST:`reviews/transitions/RE-C096-r3-to-r4.json`.
 Default verifies authentic specialist bridge and verify-revision, aligns sole
-STATE/NEXT at1434 (r3,original baseline1430/review1434,4/10,interval0/3,
-next1435/review≤1437), then revise. Preserve1431–1434 canonical COMPLETED
-bodies,1411/history/136 lessons and all earlier accounting. Add factual
-qualifications of old full-identity/pin/fault/10-check claims, not report rewrites.
+STATE/NEXT at1436 (r4,original baseline1430/review1436,6/10,interval0/3,
+next1437/review≤1439), then revise. Preserve1431–1436 canonical COMPLETED
+bodies,1411/history/136 lessons and all earlier accounting. Qualify overstated
+full-record/startup/input joins factually, not by rewriting canonical bodies.
 No activate, REPORTS reset or closed-cycle reporter. C095/C094/C093 remain
 CLOSED COMPLETED; G2/G5/G6/project incomplete. Reviewer does not activate,
 dispatch, edit STATE/status/RESULTS_RU or start a primary/driver.
+

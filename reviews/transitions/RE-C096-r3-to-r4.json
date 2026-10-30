@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C096-r3-to-r4",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C096",
+  "next_cycle": "RE-C096",
+  "decision": "revise_approach",
+  "superseded_revision": 3,
+  "next_revision": 4,
+  "review_budget": 3,
+  "review_baseline": 1436,
+  "preserved_iterations": [
+    1431,
+    1432,
+    1433,
+    1434,
+    1435,
+    1436
+  ],
+  "review_path": "reviews/review-RE-C096-r3.md",
+  "review_sha256": "ca85c5e35c10081dd8a69acdbfad2ef195fd15a9cbb9efa9fdbbbcc7f03ed848",
+  "disposition_path": "reviews/archive/RE-C096/revision3-closure.json",
+  "disposition_sha256": "a7e2d6d12dac52c051d495e2c25c3652ee96ed20b604048d5a5519fecdad5b02",
+  "next_plan_sha256": "e5290f138abb2012e2d865e2575781ce7eaa1e2e2559764c855542357e28b108",
+  "global_plan_sha256": "f86294f5d2c9eff74b195f04f3647b8bccd508aedf7f3bebe935eece91846b2f",
+  "user_actions_sha256": "1caa78a06b7e59b4a09d0269e4dd0711a24b05e22a0c2d384ba6f79418bca75a",
+  "reports_sha256": "243bc7d15ff58aad23b96ba644541f4882653aed3848a90dcaeda1685f7c20c9",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C096/task-plan-r3.md",
+      "sha256": "59f03cec93c1a0bcb4b41da1053f3932187c51fda45e80bef8f45793d7bdfff6"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C096/iteration-reports-before-r4.md",
+      "sha256": "8165fa801918e4483357d086fcea3efad5bd8965decfe76414d4ceefb4999975"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C096/revision3-closure.json",
+      "sha256": "a7e2d6d12dac52c051d495e2c25c3652ee96ed20b604048d5a5519fecdad5b02"
+    }
+  ],
+  "reporter_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "required_parent_action": "Verify authentic specialist bridge role/definition/execution/actual usage/nonempty result; bind actual agent_id; verify-revision; align sole STATE/NEXT at1436 to r4/G2/N3 baseline1430/review1436 count6/10 interval0/3 next1437/by1439; then revise. Preserve all six completed canonical reports and earlier accounting. No activate/reset/reporter.",
+  "remaining_dependency": "ONE joined ordinary-loop full snapshot/live retained-reference identity/per-arm checkpoint observation and complete finite execution/stream/startup envelope. Keep repaired data-only product, strict-reader joins, both full fresh payload joins and ordinary scripts.pak fault/exact file restoration/same-command retry.",
+  "verification": {
+    "archives_byte_exact": true,
+    "original_five_groups_unchanged": true,
+    "reports_only_metadata_changed": true,
+    "protected_files_unchanged": true,
+    "reviewer_raw_joins_reconstructed": true
+  },
+  "accounting_correction": "r3 used2/3, early achieved-outcome request; not spent N3. Retained11 checks and pins_after are real, but parsed records are not full snapshots, missing markers/assigned argv are not passive startup observation and guarded-input loop is self-comparison. Suite668 has one reported pre-existing unrelated pin failure; terminal32/32 OK."
+}

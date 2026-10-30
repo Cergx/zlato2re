@@ -1425,7 +1425,7 @@ UA-C023-ATTACH optional/dormant,UA-OMO-VERSION fulfilled. Stable LOOP and
 roles/drivers/STOP/mode/owner/input/protected-root boundaries unchanged.
 Only operator clears STOP;C089 clearance not perpetual.
 
-**RE-C096 r2 review → r3/G2/N3**,acceptance_met:false,cycle_closed:false.
+**Historical RE-C096 r2 review → r3/G2/N3**,acceptance_met:false,cycle_closed:false.
 Preserve ALL four COMPLETED starts/reports1431–1434,4/10,original baseline1430,
 new review1434,interval0/3,next1435/review≤1437,six ceiling starts remain.
 R1/r2 each used2/3; this is early achieved-outcome review,not spent N3.
@@ -1457,6 +1457,46 @@ No closed-cycle activate,reset,reporter or user-only blocker/new approval gate.
 UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled. LOOP/roles/drivers/
 STOP/mode/owner/input/protected roots unchanged;only operator clears STOP;
 C089 input clearance is not perpetual.
+
+**RE-C096 r3 review → r4/G2/N3**,acceptance_met:false,cycle_closed:false.
+Preserve ALL six COMPLETED starts/reports1431–1436,6/10,original baseline1430,
+new review1436,interval0/3,next1437/review≤1439,four ceiling starts remain.
+All three intervals used2/3: early achieved-outcome reviews,not spent N3.
+1435 now reaches real guarded scripts.pak preparation failure through ordinary
+stdin,exact bytes restored,SAME Restart retries in PID14660. Strict reader/
+saved-document Load joins and BOTH full printed fresh records/payloads supported.
+No product change1435/1436; private data-only scratch transplant1433 stands.
+1436 direct unittest guard0→32 repaired; reported668 tests has terminal32/32
+and sole unrelated Kotar lifecycle pin failure,NOT full suite success.
+
+Original full snapshot/live identities/per-arm checkpoint gates remain absent;
+malformed refusal lacks immediate closed pre-command bracket. Finite post-pins
+exist but omit config/save/movement/terrain/snapshot; guarded-input loop compares
+same paths. Assigned argv/missing stream markers/separate Tk guard are NOT
+ordinary-child passive import/audio/process observation. Repeated observer/report
+contract drift and separate suite starts are operational bottlenecks,not a
+demonstrated Restart defect. Optimization UNMEASURED;7s/354s are unlike workloads.
+
+R4 keeps product/route/real-file fault and adds existing passive FULL snapshot/
+retained-reference `is`/checkpoint boundary observation in ONE ordinary-loop
+milestone;complete actual child streams/argv/PID/exit and finite independent
+pre/post execution-input pins/startup observation. No additional fault matrix,
+unsupported15088 selection,person art,GUI/native campaign,new floor or suite-only
+start. No requirement for nondefault movement-only Load discrimination; existing
+represented-field and party/order/override contrast remain. Local repairs in-plan.
+Review:reviews/review-RE-C096-r3.md; r3 verbatim plan/reports/disposition:
+reviews/archive/RE-C096/. Recovery:
+reviews/transitions/RE-C096-r3-to-r4.pre-revision.json.
+Ready REVISION receipt LAST:reviews/transitions/RE-C096-r3-to-r4.json.
+Parent verifies authentic bridge/verify-revision,aligns sole STATE/NEXT1436,
+preserves all six canonical bodies/1411/history/136 lessons/accounting,then revise.
+No activate/reset/reporter;C095/C094/C093 verdicts unchanged;G2/G5/G6/project
+incomplete. Calculated CAPTURED/ADMITTED/PORT_ONLY,not native New Game/world/save/
+actor/AI/follow/combat parity. No user-only blocker/new approval;UA-C023-ATTACH
+optional/dormant,UA-OMO-VERSION fulfilled. LOOP/roles/drivers/common STOP/pause/
+mode/owner/input/protected roots unchanged;only operator clears STOP;C089 not
+perpetual. No reviewer implementation/evidence/STATE/status/RESULTS edits.
+
 
 
 
