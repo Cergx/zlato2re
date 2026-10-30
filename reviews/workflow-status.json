@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C092",
+    "reason": "Achieved r4 outcome: Iteration1418 attempt19 passed actual Tk at both fitted scales. After reunion/walk, ordinary Load hash-joined immutable original B before writer fault; the retry used a separate version identity, and final A/B comparison was bound to actual consumed hashes before Restart/Loads. Review all five original groups; preserve starts1415–1418 and Iteration1411; keep cycle acceptance unadjudicated. Review baseline1417; due by1420.",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
