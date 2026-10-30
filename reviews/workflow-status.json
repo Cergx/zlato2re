@@ -1,18 +1,11 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C092",
+  "active_cycle": "RE-C093",
   "last_transition": {
-    "id": "RE-C092-r3-to-r4",
-    "receipt": "reviews/transitions/RE-C092-r3-to-r4.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C092-to-RE-C093",
+    "receipt": "reviews/transitions/RE-C092-to-RE-C093.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C092",
-    "reason": "Achieved r4 outcome: Iteration1418 attempt19 passed actual Tk at both fitted scales. After reunion/walk, ordinary Load hash-joined immutable original B before writer fault; the retry used a separate version identity, and final A/B comparison was bound to actual consumed hashes before Restart/Loads. Review all five original groups; preserve starts1415–1418 and Iteration1411; keep cycle acceptance unadjudicated. Review baseline1417; due by1420.",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -23,27 +16,29 @@
       "transcript": "history://C059ScaleReview1250"
     }
   ],
-  "reporting": null,
+  "reporting": {
+    "status": "pending",
+    "cycle_id": "RE-C092",
+    "kind": "cycle_result",
+    "agent_id": null,
+    "input_receipt": "reviews/transitions/RE-C092-to-RE-C093.json",
+    "recorded_utc_required": true
+  },
   "last_review": {
     "cycle_id": "RE-C092",
-    "revision": 3,
-    "review_path": "reviews/review-RE-C092-r3.md",
-    "receipt": "reviews/transitions/RE-C092-r3-to-r4.json",
-    "disposition": "reviews/archive/RE-C092/revision3-closure.json",
+    "revision": 4,
+    "review_path": "reviews/review-RE-C092-r4.md",
+    "receipt": "reviews/transitions/RE-C092-to-RE-C093.json",
+    "disposition": "reviews/archive/RE-C092/closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261029T232753Z-c5064e4c",
-    "decision": "revise_approach",
-    "authorized": {
-      "revision": 4,
-      "review_budget": 3,
-      "review_baseline": 1417,
-      "cycle_hard_max": 10,
-      "starts_preserved": [
-        1415,
-        1416,
-        1417
-      ]
-    }
+    "agent_id": "20261030T002434Z-9ba8f2cd",
+    "decision": "close_completed",
+    "acceptance_met": true,
+    "cycle_closed": true,
+    "project_complete": false,
+    "bridge_receipt": "runs/opencode-migration/20261030T002434Z-9ba8f2cd.json",
+    "bridge_result": "runs/opencode-migration/20261030T002434Z-9ba8f2cd-result.md",
+    "successor_cycle": "RE-C093"
   }
 }

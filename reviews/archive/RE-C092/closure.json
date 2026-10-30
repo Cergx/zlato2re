@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C092",
+  "final_revision": 4,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "outcome": "All five original C092 groups met by attempt19 at both fitted scales: read-only selection and isolation, genuinely different authored A/B progress, ordinary original-B Load before writer fault, separate retry version and actual final hash-bound branches, both-slot Restart/fresh play, same-window Loads/continuation and exact same-action fault/corrupt recovery with readable evidence and clean Quit. Calculated PORT_ONLY only.",
+  "baseline_iteration": 1414,
+  "review_baseline": 1417,
+  "review_budget": 3,
+  "interval_counts": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "final_interval_iterations": [
+    1418
+  ],
+  "final_interval_consumed": 1,
+  "counted_iterations": 4,
+  "cycle_hard_max": 10,
+  "unused_cycle_starts": 6,
+  "iteration_range": [
+    1415,
+    1418
+  ],
+  "iterations": [
+    1415,
+    1416,
+    1417,
+    1418
+  ],
+  "completed_iteration_ids": [
+    1415,
+    1417,
+    1418
+  ],
+  "partial_iteration_ids": [
+    1416
+  ],
+  "unfinished_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1415,
+      "iteration_id": "Iteration1415",
+      "cycle_id": "RE-C092",
+      "started_utc": "2026-10-29T20:25:37.732031+00:00"
+    },
+    {
+      "iteration": 1416,
+      "iteration_id": "Iteration1416",
+      "cycle_id": "RE-C092",
+      "started_utc": "2026-10-29T21:55:33.927980+00:00"
+    },
+    {
+      "iteration": 1417,
+      "iteration_id": "Iteration1417",
+      "cycle_id": "RE-C092",
+      "started_utc": "2026-10-29T22:34:40.596179+00:00"
+    },
+    {
+      "iteration": 1418,
+      "iteration_id": "Iteration1418",
+      "cycle_id": "RE-C092",
+      "started_utc": "2026-10-29T23:50:43.187818+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1415,
+      "iteration_id": "Iteration1415",
+      "cycle_id": "RE-C092",
+      "outcome": "completed",
+      "body_sha256": "9c478b73eaf305a652016beb356a71df9fe12482b127d33ac5dcf5a7816d8b90"
+    },
+    {
+      "iteration": 1416,
+      "iteration_id": "Iteration1416",
+      "cycle_id": "RE-C092",
+      "outcome": "partial",
+      "body_sha256": "abb47a440b4b71dd941ae6c3f8daae2b9a17f6ec3f6a4bbfc398e428661fcbd3"
+    },
+    {
+      "iteration": 1417,
+      "iteration_id": "Iteration1417",
+      "cycle_id": "RE-C092",
+      "outcome": "completed",
+      "body_sha256": "e519be9e497a90d731bce0ba3266121aaf12d9503922a015dec6ff45c37ce8c8"
+    },
+    {
+      "iteration": 1418,
+      "iteration_id": "Iteration1418",
+      "cycle_id": "RE-C092",
+      "outcome": "completed",
+      "body_sha256": "bf7d9bd2bfdfcef9cafb14654df528131c5c63fd59e59dcaa9da3da1d6574e5e"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C092/task-plan-r4.md",
+      "sha256": "7542fcfa9a3793c824c8daec66a4ed5a70f7133ba7e0ea1cf84f52eb95538302"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C092/iteration-reports.md",
+      "sha256": "556a152dc8900171f9104e04f8ee2c9b26134fe478b301831888a6d818a9a20a"
+    }
+  ],
+  "review_path": "reviews/review-RE-C092-r4.md",
+  "snapshot_reconciliation": "Verbatim final plan says3 starts before1418; active reports retain r1 zero-start preamble and historic overclaims. Actual markers give4 starts with three completed and1416 partial. Prior r1/r2/r3 revisions remain cycle_closed:false and their original verdicts are unchanged. Attempts are not starts. Iteration1411 history remains untouched.",
+  "qualification": "Calculated CAPTURED/ADMITTED/PORT_ONLY. Callback-only disabled/refusal probes and visible Button.invoke Quit are not delivered Win32 input; audio uninitialized. Finite file pins/lazy module accounting are not native parity or exhaustive audit.",
+  "optimization": "UNMEASURED;66.94s lacks matched baseline.",
+  "successor_cycle": "RE-C093",
+  "successor_type": "Read-only calculated RL_5 checkpoint slot-content inspection",
+  "successor_is_distinct": "New user-visible inspection of saved progress before loading or overwriting, not C092 recertification, native slots/world restore or parked acceptance."
+}

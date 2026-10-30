@@ -990,7 +990,7 @@ approval gate,LOOP/role/driver/STOP/pause/mode/single-primary/protected-root cha
 Input clearance is not perpetual;only operator clears STOP. Continue only the
 existing authorized native driver after common live gates.
 
-**RE-C092 r3 review → r4/G5/N3**,decision:revise_approach,cycle remains OPEN,
+**Historical RE-C092 r3 review → r4/G5/N3**,decision:revise_approach,cycle remains OPEN,
 acceptance_met:false. Original baseline1414,new review1417;preserve canonical
 COMPLETED1415/PARTIAL1416/COMPLETED1417,ALL starts/reports,cycle3/10,seven left.
 Attempt18 now supplies BOTH-scale pre-removal page/source/selectability, B-first
@@ -1037,6 +1037,50 @@ Earlier verdicts unchanged;C091 reporting settled;G5/G6/project incomplete.
 No user-only blocker/new approval gate;UA IDs,LOOP,roles/drivers,STOP/pause/mode,
 single-primary and protected roots unchanged. Input1417 not perpetual;only
 operator clears STOP. Continue existing authorized native driver after live gates.
+
+**RE-C092 CLOSED COMPLETED finalr4/G5**,acceptance_met:true,1415–1418=4/10:
+COMPLETED1415/PARTIAL1416/COMPLETED1417/COMPLETED1418, no unfinished IDs.
+Original baseline1414, final review1417/N3, interval1/3, six starts unused.
+All five ORIGINAL groups now met by actual attempt19 at BOTH fitted scales.
+After absent-A reunion/walk, ORDINARY Load joins immutable original code1/
+no-flag/one-member B BEFORE writer fault. Retry has a separate version identity
+despite equal raw bytes. Final actual A/retry-B files retain spatial/camera/
+party/order/flag/override distinctions and hash-bound Loads; no stale comparison.
+Both good slots survive Restart, fresh authored play/walk precedes A/B Loads,
+each continues, selected writer/corrupt-Load exact same-action recoveries pass.
+No product defect/change in1418;1416/1417 observer gaps/history remain qualified.
+Read-only verification:138 PNG hashes,six versioned raw artifacts,four final files,
+14 live joins,21 execution/current source pins per scale,305 matching gates/
+47 pointer actions per scale,six direct refusal equalities per scale.
+Visible Quit is Button.invoke,not pointer input;root/mainloop return,ticks166/194
+stop,audio uninitialized. Scale1 module population14→31 preserves baseline FILE
+hashes/adds17 lazy names;scale2 31→31. Finite pins,not exhaustive/bytecode/native
+proof. Calculated CAPTURED/ADMITTED/PORT_ONLY;G5/G6/project incomplete.
+Optimization UNMEASURED;66.94s has no matched baseline. Bottleneck was joined
+observer provenance,not established storage/render performance. Stop C092 reruns.
+Review:reviews/review-RE-C092-r4.md. Finalr4 plan/ALL reports/closure/reporter
+inputs preserved under reviews/archive/RE-C092/ before verified reset.
+Recovery:reviews/transitions/RE-C092-to-RE-C093.pre-transition.json.
+Ready receipt LAST:reviews/transitions/RE-C092-to-RE-C093.json.
+
+**Selected RE-C093r1/G5/N3**,baseline/review1418,zero starts,next1419/by1421:
+NEW read-only saved-content inspection for BOTH existing RL_5 calculated slots.
+Current accepted UI exposes paths,not stored cell/camera/party/order/overrides
+before Load. One explicit Refresh uses EXISTING strict codec/resource provider,
+renders each saved summary or honest absence/refusal independently,never
+selects/loads/writes/restarts and does not promise live Load eligibility.
+Both-scale raw-file→visible-summary joins,live-vs-saved contrast,real absent/
+corrupt same-path recovery and branch continuation are the intended consumer.
+No second decoder,per-tick I/O/polling,watcher,browser/schema/native-save feature,
+recertification matrix or parked campaign. Planned,NOT delivered.
+Default verifies authentic bridge/transition,aligns factual STATE/sole NEXT at1418
+without losing1411/all lessons/history,activates C093 and completes ONE verified
+existing @task closed-C092 reporter BEFORE1419. No reviewer activation/dispatch.
+UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled;no user-only blocker.
+LOOP,roles/drivers,STOP/pause/mode,single-primary/protected roots unchanged.
+Only operator clears STOP;1418 input clearance is not perpetual. Earlier parked
+verdicts unchanged,including C058/C080 and C082–C085;no whole-project completion.
+
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,
 original bounded stored-policy/readback acceptance met.1077's matched

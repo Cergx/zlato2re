@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C092-to-RE-C093",
+  "decision": "close_completed",
+  "closed_cycle": "RE-C092",
+  "next_cycle": "RE-C093",
+  "review_path": "reviews/review-RE-C092-r4.md",
+  "review_sha256": "a9eb129013344cbc0e24452da173eeae47d45babf69b344009084e3c7f601994",
+  "next_plan_sha256": "6e0eb4f0d38cb89524edc9d4b72801dbbb455940f1ad03e60ec7ca2af87ea105",
+  "global_plan_sha256": "d4842f6448e4dad034ba8eae99552e74dd2dc5179f387b4c35f0be86f99b7762",
+  "user_actions_sha256": "a618e78bca44eb22c382da4b68acdd70d797e6712c20c7699e798ae30154d020",
+  "reports_sha256": "43b50ca97d37dadfd96be850706bf0fbcdd6a0b2649a6f2ee0df96af2742cda8",
+  "closure_path": "reviews/archive/RE-C092/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C092/task-plan-r4.md",
+      "sha256": "7542fcfa9a3793c824c8daec66a4ed5a70f7133ba7e0ea1cf84f52eb95538302"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C092/iteration-reports.md",
+      "sha256": "556a152dc8900171f9104e04f8ee2c9b26134fe478b301831888a6d818a9a20a"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C092/closure.json",
+      "sha256": "9c117df6dfd8f21ba84bae88e939792321d98af9d7cd7a950fb5737209c329a4"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C092/reporter-inputs.json",
+  "reporter_inputs_sha256": "a63c693baafcbb6b1dcb80dd1e5463a879ea5f3ef72c6f49b700a5ad1ea7a18d",
+  "qualification": "Strategist decision artifacts only; parent must verify authentic bridge role/definition/execution/usage/result, run verify-transition, align factual STATE/sole NEXT and activate successor, then dispatch/verify/acknowledge ONE existing @task closed-C092 reporter before1419. Not native parity, product completion or reviewer self-activation."
+}
