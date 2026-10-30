@@ -1236,7 +1236,7 @@ G2/G5/G6/project incomplete. No user-only blocker; UA-C023-ATTACH optional/dorma
 UA-OMO-VERSION fulfilled; mode/STOP/roles/driver/single-primary/protected roots
 unchanged. Only operator clears STOP; exact gates are not retroactive consent.
 
-**Current RE-C095 r1 review → r2/G2/N3**,acceptance_met:false,cycle_closed:false.
+**Historical RE-C095 r1 review → r2/G2/N3**,acceptance_met:false,cycle_closed:false.
 Preserve COMPLETED1423/1424 and ALL starts/reports:2/10,original baseline1422,
 new review1424,interval0/3,next1425/by1427,eight ceiling starts remain.
 R1 review requested early on achieved outcome at2/3,not an exhausted interval.
@@ -1265,6 +1265,41 @@ preserving1411/history/lessons,both COMPLETED bodies,then revise. No activate/
 reporter/reset. No user-only blocker; UA IDs and common mode/STOP/pause/owner/
 target/input/protected-root rules unchanged;only operator clears STOP.
 G2/G5/G6 and project incomplete. LOOP/roles/drivers remain unchanged.
+
+**Current RE-C095 r2 review → r3/G2/N3**,acceptance_met:false,cycle_closed:false.
+Preserve FOUR COMPLETED starts/reports1423–1426 and all failed harness attempts:
+cycle4/10,original baseline1422,new review1426,interval0/3,next1427/by1429.
+Prior intervals each used2/3; review requested on achieved outcome,not exhausted N.
+ALL FIVE original live-readout groups unchanged; no close/reset/reporter.
+
+Startup unknown order AND explicit absent/not-evaluated flag now supported.
+Ordinary Save→Restart fresh unknown→Load saved code1/flag1 now discriminates
+stale publication; raw saved/current named-member joins support the contrast.
+Code0/code1/568,removal/reunion,semantic read-only/fault exact recovery,walk/
+dialogue/Quit and finite pins stand. ALL22 current source pins per scale match
+execution. But claimed post-Save preservation is NOT proven: observer1879 still
+captures baseline AFTER Restart1845/Load1856; outer expected pair derives from
+final after-input. Repeated-refresh helper lacks local file/selection observation.
+No product persistence defect established; canonical claims corrected additively.
+
+Repair retained observer,not another product subsystem: capture selected slot/
+destination/configured-save/both checkpoint bytes or absences immediately AFTER
+intentional Save BEFORE Restart; retain through Restart/Load/edge/recovery/Quit.
+Add local file/selection comparisons around existing read-only refresh and edge;
+keep existing source-backed routes/visual semantics/current-byte pins in ONE
+both-scale consumer milestone. No extra slot/source-refusal/full save matrix,
+private state seeding,new checker floor or automatic separate visual/suite start.
+Repeated temporal-observer omission and fragmented verification are the observed
+workflow bottleneck; optimization UNMEASURED,28.10s has no matched baseline.
+
+Review:reviews/review-RE-C095-r2.md; r2 archives/disposition:reviews/archive/RE-C095/.
+Recovery:reviews/transitions/RE-C095-r2-to-r3.pre-revision.json.
+Ready REVISION receipt LAST:reviews/transitions/RE-C095-r2-to-r3.json.
+Parent verifies authentic bridge,verify-revision,aligns sole STATE/NEXT1426
+preserving1411/history/lessons/four bodies,then revise. No activate/reset/reporter.
+G2/G5/G6/project incomplete; no user-only blocker,new approval gate,role/driver
+change or perpetual C089 consent. Common live gates unchanged; only operator
+clears STOP. UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled.
 
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,

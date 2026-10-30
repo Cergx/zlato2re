@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C095",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "superseded_revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "baseline_iteration": 1422,
+  "prior_review_baseline": 1424,
+  "review_baseline": 1426,
+  "review_budget": 3,
+  "counted_iterations": 4,
+  "iteration_range": [
+    1423,
+    1426
+  ],
+  "iterations": [
+    1423,
+    1424,
+    1425,
+    1426
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1423,
+      "iteration_id": "Iteration1423",
+      "cycle_id": "RE-C095",
+      "started_utc": "2026-10-30T05:02:25.995513+00:00"
+    },
+    {
+      "iteration": 1424,
+      "iteration_id": "Iteration1424",
+      "cycle_id": "RE-C095",
+      "started_utc": "2026-10-30T05:32:07.777342+00:00"
+    },
+    {
+      "iteration": 1425,
+      "iteration_id": "Iteration1425",
+      "cycle_id": "RE-C095",
+      "started_utc": "2026-10-30T05:41:18.281871+00:00"
+    },
+    {
+      "iteration": 1426,
+      "iteration_id": "Iteration1426",
+      "cycle_id": "RE-C095",
+      "started_utc": "2026-10-30T05:48:10.430549+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1423,
+      "iteration_id": "Iteration1423",
+      "cycle_id": "RE-C095",
+      "outcome": "completed",
+      "body_sha256": "5955ed4378c9f9d1ff2472677efe2c0571f99753dd3ec6515fea0b2648946198"
+    },
+    {
+      "iteration": 1424,
+      "iteration_id": "Iteration1424",
+      "cycle_id": "RE-C095",
+      "outcome": "completed",
+      "body_sha256": "d749060f89b2690d0b3ce0f7a4320356e6f2ae020f6c31b53097d7e21e3afa3f"
+    },
+    {
+      "iteration": 1425,
+      "iteration_id": "Iteration1425",
+      "cycle_id": "RE-C095",
+      "outcome": "completed",
+      "body_sha256": "4aec99b1285f542d9ba07442fade5b41bd6c31d69588ff1ed1878b4c9cb61d41"
+    },
+    {
+      "iteration": 1426,
+      "iteration_id": "Iteration1426",
+      "cycle_id": "RE-C095",
+      "outcome": "completed",
+      "body_sha256": "d94ac391c12245ce1f7adb8555355eb9fe4d22e7a03febc49dd0aa714300af41"
+    }
+  ],
+  "completed_iteration_ids": [
+    1423,
+    1424,
+    1425,
+    1426
+  ],
+  "failed_iterations": [],
+  "partial_iteration_ids": [],
+  "unfinished_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "interval_counts": [
+    2,
+    2
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C095/task-plan-r2.md",
+      "sha256": "c885f878a6b72315973198ab4b1d49110975290970902af1ccbda3641e5a48f3"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C095/iteration-reports-before-r3.md",
+      "sha256": "f127cbf5319ae3d8bdf8ed9cf9599b7571a15129f05948a9e576e97a71c8227d"
+    }
+  ],
+  "qualification": "R2 initial flag and discriminating Load contrast supported. Post-Save baseline claimed in report/evidence is not present: observer captures at1879 after Restart/Load. Local read-only refresh lacks file/selection observations. Preserve canonical bodies; correct claims additively in next factual evidence/report. No product persistence defect established.",
+  "snapshot_reconciliation": "Prior plan still says two starts and report preamble zero; actual markers are four COMPLETED starts1423\u20131426. Review requested at r2 interval2/3, not exhaustion.",
+  "prior_revision_closure": "reviews/archive/RE-C095/revision1-closure.json"
+}

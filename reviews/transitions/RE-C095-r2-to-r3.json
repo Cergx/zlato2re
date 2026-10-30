@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C095-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C095",
+  "next_cycle": "RE-C095",
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "project_complete": false,
+  "superseded_revision": 2,
+  "next_revision": 3,
+  "review_budget": 3,
+  "review_baseline": 1426,
+  "baseline_iteration": 1422,
+  "preserved_iterations": [
+    1423,
+    1424,
+    1425,
+    1426
+  ],
+  "counted_iterations": 4,
+  "cycle_hard_max": 10,
+  "remaining_in_cycle": 6,
+  "next_iteration": 1427,
+  "review_by_iteration": 1429,
+  "review_path": "reviews/review-RE-C095-r2.md",
+  "review_sha256": "a102108f212b61559f37ef48ffdb3c41a517eb80221ab3c228bbac8a044b6a0c",
+  "disposition_path": "reviews/archive/RE-C095/revision2-closure.json",
+  "disposition_sha256": "41dc2967d882161bf4fe602d744970e5883ef1ec6a324a85612d0a9e9a80a152",
+  "next_plan_sha256": "9c4a9517ef5b2797b7e8d92ade0c23bb1aa564898b5c7fe1f81f89bb64f22f11",
+  "global_plan_sha256": "65cfede1f283656d5cd4c209155327e086c0f51f3c05e26ec9b94e66b0f4e46f",
+  "user_actions_sha256": "9bae59fdec1aa280cc2ef604ebbf80691c5d417c77e41cb0b5fcd505594b82f6",
+  "reports_sha256": "f1d79b2f351982c04d0c931709f36bb2549994aaa651af724080369d602366e5",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C095/task-plan-r2.md",
+      "sha256": "c885f878a6b72315973198ab4b1d49110975290970902af1ccbda3641e5a48f3"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C095/iteration-reports-before-r3.md",
+      "sha256": "f127cbf5319ae3d8bdf8ed9cf9599b7571a15129f05948a9e576e97a71c8227d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C095/revision2-closure.json",
+      "sha256": "41dc2967d882161bf4fe602d744970e5883ef1ec6a324a85612d0a9e9a80a152"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C095-r2-to-r3.pre-revision.json",
+  "reporter_input_path": null,
+  "reporting_required": false,
+  "reports_reset": false,
+  "original_group_assessment": {
+    "1": "supported: actual startup missing order AND flag explicit at both scales",
+    "2": "supported: authored code0/code1/568 and retained flag1 named-member joins",
+    "3": "supported publication contrast: Save->Restart fresh unknown->Load saved code1/flag1; exact post-Save file retention remains unproven",
+    "4": "supported semantic read-only/projection-fault/exact same-refresh recovery core; local selection/checkpoint observations around repeated refresh missing",
+    "5": "supported walk/dialogue/Quit and finite pins core; claimed post-Save baseline captured after Restart/Load, outer expected pair derives from final snapshot"
+  },
+  "verified_preservation": {
+    "archives_verbatim_before_edit": true,
+    "all_five_original_acceptance_text_unchanged": true,
+    "reports_nonmetadata_bytes_unchanged": true,
+    "all_starts_and_canonical_reports_unchanged": true,
+    "original_baseline_retained": 1422,
+    "completed_iterations": [
+      1423,
+      1424,
+      1425,
+      1426
+    ],
+    "unfinished_iterations": []
+  },
+  "reviewed_local_artifacts": {
+    "evidence/product-iteration-1425.json": "689c5e34393b06d926d5d59a162efcfbb0ee21d2cbfe8959389de16f692d0e49",
+    "evidence/product-iteration-1426.json": "ae93498febf880febfb003d1e0a35c69f6a72f4e563215bfce9d1eb454d4d10e",
+    "runs/iteration1425-c095-r2-completion/acceptance.py": "11257e04ff43534e9c5547dac742cf3403c5e5ad921f6b0cc446a3fa1a935072",
+    "runs/iteration1425-c095-r2-completion/attempt1/manifest.json": "0ba3e233f1da15f9af4e5b95fcc6c19ae86dc556996ea798c6a9748bcbd93042",
+    "runs/iteration1425-c095-r2-completion/attempt1/viewer-scale1/acceptance.json": "45610e5c68e53ba213f7e8d8699a4ec18224c08c0df17fdea8d18815bd5091d9",
+    "runs/iteration1425-c095-r2-completion/attempt1/viewer-scale2/acceptance.json": "541697cc9c50ca9147372661ad2522c49031284c9ef31f5ea93d80f41a05b93d"
+  },
+  "protected_owner_and_product_files_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "5e5d0640bbf671c0bd5f5b54041ef1a92c864e63e4a33e7c3594747b3aa25738",
+    "reviews/workflow-status.json": "8b192d6084a4af0f17d29bdb6ce2b0034385ea0c4639a66863cfb8fd2dd8fec1",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "af732220acd5ef06190c881eb0b2b0311956ac2eba051d80fb8868436a1cd175",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "replay/input_play.py": "3f98d1c92c31cb3d2754e992c4dd79c8bbfa01908d736e378c77bee742cee8d5",
+    "tests/test_live_companion_order.py": "549d75507067b572dcf347122ffc12cb5048e624ba9af375837b688a53d62660"
+  },
+  "parent_actions": [
+    "Verify authentic strategist bridge role/identity/execution/actual usage/result and bind real agent_id",
+    "verify-revision --receipt reviews/transitions/RE-C095-r2-to-r3.json",
+    "Align sole STATE/NEXT at1426: C095r3/G2/N3,4/10,review1426,next1427/by1429; preserve four completed bodies,1411/history/lessons; add factual correction for post-Save baseline claim",
+    "revise --receipt reviews/transitions/RE-C095-r2-to-r3.json",
+    "Continue only existing authorized primary after common live gates; no activate/reset/closed-cycle reporter"
+  ],
+  "reviewer_did_not_activate_revise_dispatch_start_product_test_build_commit": true,
+  "user_only_blocker": null,
+  "qualification": "R2 fixes startup flag and discriminating Load contrast at current execution identity. Full acceptance remains false only for required temporal file/selection observations: observer1879 still after Restart1845/Load1856, helper831-845 no local checkpoint comparison, outer expected files derived from final after-input. Not a proven product bug. Repair retained observer and join one both-scale ordinary consumer milestone; no new subsystem/matrix/checker floor."
+}
