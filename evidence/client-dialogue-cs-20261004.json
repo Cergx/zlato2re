@@ -28463,5 +28463,89 @@
     "next": "C092 closed COMPLETED and all five original groups accepted by verified r4 review; its unique @task Russian cycle_result was verified and acknowledged (`report_acknowledged`) with parent-clock recorded_utc 2026-10-30T00:44:24.767960Z. RE-C093 r1/G5/N3 is active at baseline/review1418, zero starts, next1419/reviewby1421. The reporting gate is clear; begin Iteration1419 only after re-reading the common live STOP/ownership/accounting gates. Saved-content inspection is planned, not delivered. Preserve Iteration1411 and all canonical reports. Calculated PORT_ONLY only; G5/G6 and the whole project remain incomplete.",
     "reporter_agent_id": "20261030T004454Z-70261ce5",
     "reporter_recorded_utc": "2026-10-30T00:44:24.767960Z"
+  },
+  "RL5_SAVED_CONTENT_PREVIEW_C093_ITERATION1419": {
+    "iteration": 1419,
+    "cycle": "RE-C093 r1/G5",
+    "status": "consumer_pass_pending_strategist_review",
+    "attempt_status": "PASS",
+    "consumer_acceptance_met": true,
+    "reviewer_disposition": "pending",
+    "early_review_trigger": "Attempt7 passed ordinary Tk consumer acceptance at both fitted scales and proved full summary-row visibility.",
+    "branch_contract": {
+      "two_distinct_hash_pinned_saved_documents": true,
+      "explicit_refresh_both_slots_independently": true,
+      "full_widget_visibility_checks_each_scale": 18,
+      "all_rows_fully_visible_each_scale": true,
+      "absent_corrupt_exact_restore_same_refresh": true,
+      "active_wrong_scene_dead_root_refusals": true,
+      "ordinary_load_uses_current_bytes": true,
+      "post_load_settled_walk_and_calculated_dialogue": true,
+      "native_parity": false
+    },
+    "acceptance": "runs/iteration1419-c093-saved-preview/attempt7/acceptance.json",
+    "acceptance_sha256": "d348edc50c6c11655819b6067e7f879b3c3e5a86065bd7862a8e058fbe330e4e",
+    "harness": "runs/iteration1419-c093-saved-preview/viewer_verify_attempt7.py",
+    "harness_sha256": "309074d8da880644ddc47c404199d103fb093ee459f59ae70fc52cde8bc61a44",
+    "builder": "runs/iteration1419-c093-saved-preview/build_harness_attempt7.py",
+    "builder_sha256": "5bc1a21a8babbfa3e927b05ef4f8479aa9c32df36601e04c4215596c59762160",
+    "actual_tk_routes": {
+      "viewer-scale1": {
+        "display_size": [
+          1024,
+          768
+        ],
+        "target_identity": {
+          "hwnd": 6096484,
+          "pid": 18852,
+          "tid": 16360
+        },
+        "target_gated_input_events": 214,
+        "input_gate_observations": 789,
+        "input_abort": null,
+        "screenshots": 68,
+        "full_widget_visibility_checks": 18,
+        "clean_quit_root_destroyed_mainloop_returned": true,
+        "manifest": "runs/iteration1419-c093-saved-preview/attempt7/viewer-scale1/manifest.json",
+        "manifest_sha256": "b75cce8fbc053c765e15133c85171f2e4d1008308481fb8a07ffb3e471a779a1",
+        "slot_sha256": {
+          "1": "87d33c8b24cc7804fe826a0141aff48e51e399d90cc0709251aee07af8ddb8d5",
+          "2": "a62a3af3df8ef7a5568f4601cad447fe6d2addad797bc9ee2ebe52ed94f46ce1"
+        }
+      },
+      "viewer-scale2": {
+        "display_size": [
+          512,
+          384
+        ],
+        "target_identity": {
+          "hwnd": 7800754,
+          "pid": 18852,
+          "tid": 16360
+        },
+        "target_gated_input_events": 43,
+        "input_gate_observations": 276,
+        "input_abort": null,
+        "screenshots": 68,
+        "full_widget_visibility_checks": 18,
+        "clean_quit_root_destroyed_mainloop_returned": true,
+        "manifest": "runs/iteration1419-c093-saved-preview/attempt7/viewer-scale2/manifest.json",
+        "manifest_sha256": "3fd5e2d94d3eb85d4f2a7100c63a340f5430daa1b974a9d5dd08973c9159ffe0",
+        "slot_sha256": {
+          "1": "87d33c8b24cc7804fe826a0141aff48e51e399d90cc0709251aee07af8ddb8d5",
+          "2": "a62a3af3df8ef7a5568f4601cad447fe6d2addad797bc9ee2ebe52ed94f46ce1"
+        }
+      }
+    },
+    "product_evidence": "evidence/product-iteration-1419.json",
+    "product_evidence_sha256": "40e6450eb2118bf8f645d0c25de0d11385cd5b1a2e51389c368f19539bc2c7e3",
+    "iteration_report": "runs/iteration1419-c093-saved-preview/iteration-report.md",
+    "iteration_report_sha256": "a83e8a21bd67d6115f875f54db99093263b3fe09b45f3828140ea039f6d34874",
+    "native_game_or_dxwnd": "Not launched; calculated PORT_ONLY only; no native input, memory write or parity claim.",
+    "review_assessment": {
+      "status": "pending",
+      "cycle_closed": false,
+      "project_complete": false
+    }
   }
 }
