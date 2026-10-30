@@ -2676,17 +2676,30 @@ Iteration1411/history/136 lessons/all accounting, then activates successor.
 ONE verified existing @task C096 reporter with fresh parent-clock UTC/
 unique result/ack BEFORE1441. Reviewer does not activate or dispatch.
 
-**Selected RE-C097r1/G2/N3**, baseline/review1440, zero starts/reports,
-next1441/reviewby1443, hard10. DISTINCT missing playable choice: recover
-exact packaged D143 reply15088 result/required producers on legitimately
-reached15090 reunion page, expose only that supported follow-on in EXISTING
-foreground-free terminal, then continue ordinary settled play/current-
-camera talk. Current offered15090=() and no validated15088 result arm;
-dismiss/reentry returns the same page. Do not assume no effects, a close,
-initial topics or native selected-reply parity. Entry add-back predates
-selection; don't attribute it to reply15088. Source/caller/producer →
-minimal validated implementation/shared delivery/effects → one actual
-consumer milestone, not a literal fixture or offered-key toggle.
+**RE-C097r2/G2/N3, same OPEN reunion outcome**, original baseline1440,
+review baseline1442; preserve COMPLETED1441–1442 (2/10), interval0/3,
+next1443/reviewby1445, hard10. R1 reviewed EARLY at2/3, not exhausted N3.
+1441 adds authored15088 selection on15090 through existing evaluator,
+validation/shared effects: close + single repeat10.0 write, member retained;
+entry add-back is separate. Actual ordinary-child write/close/policy/member
+and subsequent current-camera talk supported; full acceptance remains false.
+Neither1441 nor1442 actually sends pan; their post-result walks target the
+already reached cell and cumulative output reuses the PRE-result arrival.
+1442's seven checks preserve a refusal subset/file, NOT full per-boundary
+state/held identity. Fault/restoration/retry exists only in a direct unit
+session, NOT the ordinary child. Source crosswalk/startup/stream/consumed-
+input and full snapshot/out-of-snapshot joins remain incomplete; no product
+defect or native selected-reply parity inferred. Optimization UNMEASURED.
+One joined natural ordinary-child milestone must observe the exact source
+result, complete state/held references/file gates, actual reached shared-edge
+fault/exact restoration/SAME-row retry, DIFFERENT-cell post-result travel,
+pan/current-marker talk and exits with finite execution provenance. Reuse
+existing conventions; no isolated pins/docs/suite/fault-only starts.
+Review: reviews/review-RE-C097-r1.md; archives: reviews/archive/RE-C097/.
+Recovery: reviews/transitions/RE-C097-r1-to-r2.pre-revision.json.
+Ready revision receipt LAST: reviews/transitions/RE-C097-r1-to-r2.json.
+Parent verifies bridge/verify-revision, aligns sole STATE/NEXT1442 then
+revise. Same cycle and all five original groups; no reset/activate/reporter.
 No C096 restart recertification, full VM, audio/person art or parked campaign.
 All other parked outcomes/prior verdicts unchanged. C095/C094/C093 remain
 CLOSED COMPLETED; G2/G5/G6 and whole project incomplete.

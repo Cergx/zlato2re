@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C097-r1-to-r2",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C097",
+  "next_cycle": "RE-C097",
+  "decision": "revise_approach",
+  "superseded_revision": 1,
+  "next_revision": 2,
+  "review_budget": 3,
+  "review_baseline": 1442,
+  "preserved_iterations": [
+    1441,
+    1442
+  ],
+  "review_path": "reviews/review-RE-C097-r1.md",
+  "review_sha256": "e1a3d6b05561b1a51f984ed57d7af1e95f016d6f4a7aa281e92a397ef53fc378",
+  "disposition_path": "reviews/archive/RE-C097/revision1-closure.json",
+  "disposition_sha256": "9fb73ac2dd27457fd63c98a8cd20aa3a59a501fb2052f4b9b053d496980d5836",
+  "next_plan_sha256": "714fc3bd276d8e107a59cd62b26d5ba8fff49b9d1ae18e4c5a23b8b301d8709f",
+  "global_plan_sha256": "f568a436986c3311d8b569a074b233fc7a8c083fc29cafed4f4a5dfd05eb0dd6",
+  "user_actions_sha256": "169839bc67ce832c4472b6ea7b9ec0c5ccfbc6b8a84668b5d3dcd8eb23b1272a",
+  "reports_sha256": "cec85c71eafc40092690ff2d16463fbaa5aceea38fee7423200aaa99d517a7ce",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C097/task-plan-r1.md",
+      "sha256": "6c4e2294278697efcb7d5fc1b3a2f30dd8f0ed3819587354e38a557ef1c72ab4"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C097/iteration-reports-before-r2.md",
+      "sha256": "ee8d42b3358631d6e4f66711cb87fb45f50daeea31b8cf0cadd61bd31d8e8963"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C097/revision1-closure.json",
+      "sha256": "9fb73ac2dd27457fd63c98a8cd20aa3a59a501fb2052f4b9b053d496980d5836"
+    }
+  ],
+  "reporter_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "required_parent_action": "Verify actual specialist bridge role/definition/execution/usage/nonempty result and bind authentic agent_id; verify-revision; align sole STATE/NEXT1442 to C097r2/G2/N3 original1440/review1442 count2/10 interval0/3 next1443/by1445 with factual pan/no-op-walk/unit-fault/full-envelope corrections; then revise. Preserve canonical1441-1442, Iteration1411/history/136 lessons/all earlier accounting. No activate/reset/reporter.",
+  "remaining_dependency": "One joined ordinary child: exact source crosswalk, individual full-state/out-of-snapshot/held-reference/file boundaries, real prepublication shared-effect fault and exact restoration/SAME-row retry, actual post-result different-cell settled travel, pan/current-marker talk, complete finite startup/stream/consumed-input envelope and Quit/absent EOF.",
+  "accounting_correction": "R1 consumed2/3, early claimed-outcome review, not spent N3. Same outcome, cycle and five original acceptance groups.",
+  "verification": {
+    "archives_byte_exact": true,
+    "original_five_groups_unchanged": true,
+    "reports_only_header_metadata_changed": true,
+    "two_starts_and_canonical_reports_preserved": true,
+    "owner_metadata_parsed": true,
+    "unowned_files_unchanged": [
+      "AUTONOMOUS_RE_STATE.md",
+      "AUTONOMOUS_RE_LOOP.md",
+      "reviews/workflow-status.json",
+      "replay/zemfira_terminal.py",
+      "tests/test_zemfira_terminal.py",
+      "evidence/product-iteration-1441.json",
+      "evidence/product-iteration-1442.json"
+    ],
+    "execution_product_and_observer_pins_match_current": {
+      "replay/zemfira_terminal.py": true,
+      "replay/input_play.py": true,
+      "replay/rl5_checkpoint.py": true,
+      "runs/iteration1442-c097-fault/acceptance.py": true
+    },
+    "loop_unchanged": true,
+    "workflow_status_untouched": true
+  }
+}

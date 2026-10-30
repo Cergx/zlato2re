@@ -1,14 +1,21 @@
-<!-- re-reports {"cycle_id":"RE-C097","revision":1,"review_baseline":1440,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C097","revision":2,"review_baseline":1442,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-C097r1/G2/N3, baseline/review1440, zero starts/reports, first1441;
-mandatory review by1443, hard ceiling10 unique substantive starts.
-PLANNED distinct outcome: recover exact packaged D143 reply15088 result/
-required producers from reachable reunion page15090, expose that missing
-playable choice in EXISTING foreground-free terminal, and continue ordinary
-settled play/current-camera talk. Current reply is unoffered/unvalidated;
-no assumed close/effect-free/menu/native selected-reply result.
+C097r2/G2/N3, original baseline1440, review baseline1442; BOTH canonical
+COMPLETED starts/reports1441–1442 preserved below: cycle2/10, interval0/3,
+next1443/reviewby1445, hard10. R1 review EARLY at2/3, not spent N3.
+Same reunion outcome/ALL FIVE original groups; acceptance false, cycle open.
+15088 selection/write/close/member/current-camera talk supported. Neither
+route actually panned; post-result walks were no-ops masked by cumulative
+output. Unit fault/retry is not same-child proof; full state/held identities/
+source crosswalk/startup/stream/consumed-input joins remain. Canonical bodies
+below unchanged; corrections: reviews/review-RE-C097-r1.md.
+Verbatim r1 plan/pre-edit reports/revision-only closure: reviews/archive/RE-C097/.
+Recovery: reviews/transitions/RE-C097-r1-to-r2.pre-revision.json.
+Ready revision receipt LAST: reviews/transitions/RE-C097-r1-to-r2.json.
+Parent verifies authentic bridge/verify-revision, aligns STATE1442, then
+revise. NO activate/reset/reporter; prior C096 handoff below is historical.
 
 C096 CLOSED PARTIAL finalr6/G2 at10/10, acceptance_met:false.
 All TEN canonical COMPLETED starts/reports1431–1440 are archived VERBATIM

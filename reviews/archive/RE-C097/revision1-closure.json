@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C097",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded_revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1440,
+  "review_baseline": 1440,
+  "review_budget": 3,
+  "final_interval_consumed": 2,
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "iteration_range": [
+    1441,
+    1442
+  ],
+  "iterations": [
+    1441,
+    1442
+  ],
+  "completed_iteration_ids": [
+    1441,
+    1442
+  ],
+  "unfinished_iterations": [],
+  "failed_iterations": [],
+  "partial_iteration_ids": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1441,
+      "iteration_id": "Iteration1441",
+      "cycle_id": "RE-C097",
+      "started_utc": "2026-10-30T08:35:50.783149+00:00"
+    },
+    {
+      "iteration": 1442,
+      "iteration_id": "Iteration1442",
+      "cycle_id": "RE-C097",
+      "started_utc": "2026-10-30T08:57:14.863498+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1441,
+      "iteration_id": "Iteration1441",
+      "cycle_id": "RE-C097",
+      "outcome": "completed",
+      "body_sha256": "838451223e1c6cbb5d36fff22a9672d0e664fe4b3490e5bc5b44be12c56dd4ed"
+    },
+    {
+      "iteration": 1442,
+      "iteration_id": "Iteration1442",
+      "cycle_id": "RE-C097",
+      "outcome": "completed",
+      "body_sha256": "09ad12e4ff0b09be084074d352bc6317caa573937e2f63f6c47eaa8794e81844"
+    }
+  ],
+  "review_path": "reviews/review-RE-C097-r1.md",
+  "accounting_correction": "Early claimed-outcome review at 2/3, not an exhausted N3 interval. Two starts count; neither is reclassified or dropped.",
+  "remaining_dependency": "One continuous ordinary child must join real prepublication effect failure and exact restore/same-row retry with complete state/held identities, actual post-result movement/pan and finite route-wide startup/stream/consumed-input provenance."
+}

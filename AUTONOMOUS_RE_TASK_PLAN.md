@@ -1,4 +1,4 @@
-<!-- re-plan {"cycle_id":"RE-C097","revision":1,"status":"active","type":"Source-backed terminal Zemfira reunion reply continuation","global_milestone":"G2","baseline_iteration":1440,"review_baseline":1440,"N":3,"latest_review":"reviews/review-RE-C096-r6.md"} -->
+<!-- re-plan {"cycle_id":"RE-C097","revision":2,"status":"active","type":"Source-backed terminal Zemfira reunion reply continuation","global_milestone":"G2","baseline_iteration":1440,"review_baseline":1442,"N":3,"latest_review":"reviews/review-RE-C097-r1.md"} -->
 
 # RE-C097 — Execute the authored reunion reply in the existing terminal
 
@@ -10,11 +10,12 @@ next-page/close and effects, then continue ordinary settled movement and
 current-camera talk in the same process. Replace no source behavior with an
 invented close or menu jump. This is a new playable choice, not Restart proof.
 
-C097r1/G2/N3, baseline/review1440, zero starts/reports, first1441, mandatory
-review by1443, hard ceiling10 unique substantive starts. N3 is an interval,
-not a quota or three one-query tasks. Count failed/interrupted/research-only
-work. Fixture work is intermediate; connect supported implementation and
-real consumer verification in the same meaningful milestone.
+C097r2/G2/N3, original baseline1440, review baseline1442. Preserve BOTH
+canonical COMPLETED starts/reports1441–1442: cycle2/10, new interval0/3,
+next1443, mandatory review by1445. R1 review was early at2/3, NOT spent N3.
+Hard ceiling10 unique substantive starts; failed/interrupted/research-only
+work counts. No cycle close, report reset or reporter. N is an interval,
+not a quota. Join remaining proof in one meaningful consumer milestone.
 
 C096 CLOSED PARTIAL finalr6 at10/10, acceptance false; all ten canonical
 COMPLETED starts1431–1440 preserved verbatim. No r7 or renamed restart,
@@ -25,35 +26,47 @@ G2/G5/G6 and the whole project remain incomplete.
 
 ## Required-input producers and dependent work
 
-1. Reuse existing packaged resolver/calculator, configured RL_5 admission,
-   named-member roster/order state and actual session overrides. Inspect the
-   exact D143 reply15088 subtree AND each reached downstream producer/caller.
-   Current page15090 offers none; terminal `_validate_reply_result` has no
-   15088 arm. Existing reentry adds the member before reply selection; do not
-   misattribute that entry effect to15088. Recover exact writes, commands,
-   scalar inputs, text and close/next-page result on the reached reunion state.
-   Use existing retained contracts/native dispatch evidence where applicable.
-   The selected reply result is UNKNOWN at planning time. Do not infer an
-   effect-free close, initial-page return, order menu or native reply parity.
-2. Implement only the independently supported bounded follow-on through the
-   existing source evaluator, effect candidate, validation, delivery and
-   presentation publication. Migrate affected callers/behavior tests; no
-   duplicate interpreter or source-text/literal fixture. Offering the key
-   without result validation/continuation is not delivery. Preserve unrelated
-   initial/order/removal/Load/Restart behavior; no C096 recertification.
-3. Verify the new choice in ONE prompt-synchronized real stdin/stdout child:
-   authored order/removal → settled walk/pan/current-marker talk → actual
-   offered15088 selection → exact source result → closed settled play and
-   legitimate current-camera talk. Use only the reached source-supported
-   continuation, not a presumed topic menu or private state seeding. Observe
-   one precise reached prepublication edge failure and same-choice recovery.
-   Keep implementation, actual consumer smoke and truthful docs together.
+1. REUSE1441's supported implementation: page15090 offers15088; existing
+   evaluator/validation/shared effect candidate yields source close, empty
+   keys, exactly L23_zevfira_povtor=10.0 and no party/policy/item/audio
+   command. Entry already re-adds the member; selection does not. Retain the
+   exact packaged subtree/input/caller/result crosswalk in the joined run,
+   not just a prose claim or the terminal's validation expectation. Reuse
+   configured RL_5 admission, named roster/order state and existing resolver.
+2. Reuse the prompt-synchronized ordinary child launcher and existing passive
+   observation conventions. Install import/audio/process-start observation
+   BEFORE product imports; call ordinary main()/run() ONCE and delegate real
+   stdin/stdout. No queue/thread/StringIO surrogate, per-command EOF, seeded
+   page/result or replaced command. Observer may wrap only the reached shared
+   effect edge and observe boundaries; no new framework/product hook required.
+3. One natural route: order/Save (capture exact bytes immediately while
+   parked) → removal → settled walk → pan/current-marker talk → offered15088.
+   Capture full snapshots plus resumed/_resume_boundary and relevant driver
+   fields, held mover/delivery/presentation/page references, source result,
+   file gate and actual output at each refusal/new publication/fault boundary.
+   Compare refusals individually, including the existing stale-marker arm
+   reached by pan; closed-choice needs full state, not only a byte check.
+4. Fault ONE reached15088 shared prepublication effect/preparation edge in
+   THAT child, retain named refusal/full state/live `is`/checkpoint, restore
+   the EXACT callable/input, then retry SAME current row in SAME child.
+   Unit regression2221–2260 stands but is not this consumer proof. After
+   successful close/write/member retention, walk to a DIFFERENT reachable
+   cell, observe actual intermediate/settled arrival in that command's own
+   output, pan and use the CURRENT marker to talk; assert state joins.
+   Neither1441 nor1442 actually panned; both post-result walks were no-ops
+   masked by cumulative-output assertions. No product failure inferred.
+5. Clean explicit Quit plus ordinary absent-file no-Save EOF companion;
+   record actual argv/PID/exit/stdin/stdout/stderr for BOTH. Pin finite changed
+   product, observer/launcher, host config, configured save, actual snapshot/
+   scenario and consumed archive/capture dependencies before/after execution.
+   Distinguish normalized text from raw-file hashes. Keep truthful docs with
+   the route and correct stale live claims, without repinning historical text.
 
-Local query/observer/route repairs and required producers are in-plan; do not
-dispatch a review for every local obstacle or spend starts on isolated pins,
-suite, docs, identity or visual arms. If actual source requirements materially
-invalidate bounded terminal execution, preserve findings and request a normal
-early review; do not silently substitute a fixture/refusal as success.
+Local observer/route/producer repairs remain in-plan; no isolated docs/pins/
+suite/fault-only milestones or unchanged-product suite rerun. Original ALL
+FIVE groups below are unchanged; this method closes their missing joins,
+not a new matrix. No C096 recertification. Early review only under the stated
+protocol, not because one local query or harness attempt needs repair.
 
 ## Observable intended-consumer acceptance
 
@@ -109,7 +122,7 @@ trade/door/equipment/travel, parked campaign or C096 acceptance extension.
 If the exact source requires a small new bounded producer, recover it before
 using it; never widen gates or fake a fallback merely to pass the route.
 
-Review at N3/by1443, or early ONLY on achieved outcome, materially invalidated
+Review at N3/by1445, or early ONLY on achieved outcome, materially invalidated
 route/scope, necessary protected-file change, repeated equivalent failures
 without useful in-plan alternative, or immediate safety stop. At10 close
 honestly; never rename the same unresolved outcome to gain starts.
@@ -122,15 +135,16 @@ only operator clears STOP, C089 clearance is not perpetual.
 
 ## Transition handoff
 
-Review: `reviews/review-RE-C096-r6.md`.
-Verbatim finalr6 plan/ALL reports/closure and closed-C096 reporter inputs:
-`reviews/archive/RE-C096/`. Prior revision dispositions stay cycle_closed:false.
-Recovery: `reviews/transitions/RE-C096-to-RE-C097.pre-transition.json`.
-Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C096-to-RE-C097.json`.
-Default verifies authentic specialist bridge and verify-transition, aligns
-sole STATE/NEXT at1440 preserving1431–1440 canonical COMPLETED reports,
-Iteration1411/history/136 lessons/all accounting, then activates C097.
-ONE verified existing @task C096 reporter with fresh parent-clock UTC/unique
-result/ack is required BEFORE1441. Reviewer does not activate, dispatch,
-edit STATE/status/RESULTS_RU/implementation/tests/evidence or commit.
+Review: `reviews/review-RE-C097-r1.md`; acceptance_met:false, cycle open.
+Verbatim r1 plan/pre-edit reports and cycle_closed:false revision closure:
+`reviews/archive/RE-C097/`. Recovery:
+`reviews/transitions/RE-C097-r1-to-r2.pre-revision.json`.
+Ready revision receipt LAST: `reviews/transitions/RE-C097-r1-to-r2.json`.
+Default verifies authentic specialist bridge/actual agent_id and
+verify-revision, aligns sole STATE/NEXT at1442 to r2/count2/10/interval0/3/
+next1443/by1445 and review corrections, then revise. NO activate/reset/
+closed-cycle reporter. C096 closure/activation/reporting remain historical.
+Preserve1441–1442 canonical bodies, Iteration1411/history/136 lessons and all
+accounting. Reviewer does not edit STATE/status/RESULTS_RU/product/evidence,
+dispatch, activate, stage or commit.
 

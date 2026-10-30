@@ -1,0 +1,127 @@
+<!-- re-reports {"cycle_id":"RE-C097","revision":1,"review_baseline":1440,"N":3} -->
+
+# Active autonomous RE iteration reports
+
+C097r1/G2/N3, baseline/review1440, zero starts/reports, first1441;
+mandatory review by1443, hard ceiling10 unique substantive starts.
+PLANNED distinct outcome: recover exact packaged D143 reply15088 result/
+required producers from reachable reunion page15090, expose that missing
+playable choice in EXISTING foreground-free terminal, and continue ordinary
+settled play/current-camera talk. Current reply is unoffered/unvalidated;
+no assumed close/effect-free/menu/native selected-reply result.
+
+C096 CLOSED PARTIAL finalr6/G2 at10/10, acceptance_met:false.
+All TEN canonical COMPLETED starts/reports1431–1440 are archived VERBATIM
+and byte-verified BEFORE this genuine-cycle active-file initialization.
+Final plan's nine-start snapshot reconciled by closure; actual intervals
+2+2+2+2+1+1. Prior revision1–5 closures remain cycle_closed:false.
+Useful private data-only terminal Restart and ordinary real CLI play/Load/
+checkpoint preservation stand. Group2 supported; groups1/3/4/5 partial.
+1440's seven-check/34-boundary continuous run() is an in-process queue/thread,
+not ordinary child stdin; complete resume/startup/stream/consumed-input
+envelope remains unmet. No Restart defect alleged; missing gates parked,
+not renamed into C097.1439 SEVEN checks, not canonical eight.1436 terminal
+32/32; reported668 suite has unrelated Kotar pin failure, NOT full PASS.
+
+Review: reviews/review-RE-C096-r6.md.
+Archives/closure/reporter inputs: reviews/archive/RE-C096/.
+Recovery: reviews/transitions/RE-C096-to-RE-C097.pre-transition.json.
+Ready genuine-cycle receipt LAST: reviews/transitions/RE-C096-to-RE-C097.json.
+Default verifies authentic bridge/verify-transition, aligns sole STATE/NEXT
+at1440 preserving1431–1440/1411/history/136 lessons/all accounting, activates,
+then ONE verified existing @task C096 report with fresh parent-clock UTC/
+unique complete result/ack BEFORE1441. No reviewer activation/dispatch.
+
+C095/C094/C093 remain CLOSED COMPLETED. Calculated CAPTURED/ADMITTED/
+PORT_ONLY; G2/G5/G6 and whole project incomplete; optimization UNMEASURED.
+UA-C023-ATTACH optional/dormant; UA-OMO-VERSION fulfilled; no user-only blocker.
+LOOP/roles/drivers/STOP/pause/mode/owner/input/protected roots unchanged;
+only operator clears STOP; C089 clearance is not perpetual.
+
+<!-- re-start {"iteration": 1441, "iteration_id": "Iteration1441", "cycle_id": "RE-C097", "started_utc": "2026-10-30T08:35:50.783149+00:00"} -->
+
+<!-- re-report {"iteration": 1441, "iteration_id": "Iteration1441", "cycle_id": "RE-C097", "outcome": "completed", "body_sha256": "838451223e1c6cbb5d36fff22a9672d0e664fe4b3490e5bc5b44be12c56dd4ed"} -->
+# Iteration1441 — RE-C097 r1 reunion reply 15088 (COMPLETED)
+
+Durable start `2026-10-30T08:35:50.783149+00:00`; cycle RE-C097 r1/G2/N3,
+baseline/review1440, review by1443. Foreground-free stdin/stdout children;
+no Tk/audio/foreground/game/DXWnd/native writes.
+
+## Source recovery
+
+Selecting `15088` on reached page `15090` through the existing source
+evaluator yields exactly: source close (`close_requested: true`, empty
+keys) with the single session write `L23_zevfira_povtor=10.0` (the
+persisted repeat value) and no party/policy/item/deferred/audio commands.
+The companion stays admitted (entry add-back is separate from 15088).
+
+## Implementation (`replay/zemfira_terminal.py`, +10/-4)
+
+- `_OFFERED_REPLIES[15090]`: `()` → `(15088,)` (repair note: the same edit
+  had dropped the `4394` entry, breaking every order route with
+  `KeyError: 4394`; restored — that single line explained all 27 initial
+  suite failures).
+- `_validate_reply_result` 15088 arm: from page `(15090, 15088)`, requires
+  source close, empty keys, writes exactly `((povtor, 10.0),)`, no party
+  signature → `'close'` (re-enters as `authored_return`, like other
+  non-900 closes). No other behavior touched.
+
+## Tests (34/34 OK, floor 34)
+
+- Updated 4 tests whose 15090 expectations changed with the new supported
+  choice (unoffered-choice, party-repeat route, order-route counts/pages,
+  checkpoint партию repeat tail); repaired 3 incidental lines eaten by
+  boundary repairs (568 assert, settled.json path/command, output assign).
+- New `test_actual_process_selects_reunion_reply_15088` (real child:
+  offered-only-on-15090 label, applies 0x3AF0, write+close, member
+  retained) and `test_reunion_effect_edge_failure_preserves_state_and_
+  retries` (one-shot shared-effect disconnect preserves full snapshot +
+  live identities; exact callable restored; same-row retry applies).
+- `replay/README.md`: 15088 follow-on paragraph (+10 lines).
+
+## Child acceptance (`runs/iteration1441-c097-reunion/` PASS)
+
+One child (PID19864): order → save → [mid-run 1208B d2b9928e] → re-entry
+talk → removal → walk → pan → current-marker talk → 15088 offered ONLY on
+15090 → selection applies close + povtor=10.0 with member retained →
+continued settled walk + current-marker talk (opens 886, no duplicate) →
+quit, exit 0, empty stderr, checkpoint stable. Absent child (PID432) EOF
+clean with no file.
+
+## Scope
+
+Calculated PORT_ONLY only; native selected-reply behavior unknown and
+unclaimed. G2/G5/G6/project incomplete. Review by1443.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1442, "iteration_id": "Iteration1442", "cycle_id": "RE-C097", "started_utc": "2026-10-30T08:57:14.863498+00:00"} -->
+
+<!-- re-report {"iteration": 1442, "iteration_id": "Iteration1442", "cycle_id": "RE-C097", "outcome": "completed", "body_sha256": "09ad12e4ff0b09be084074d352bc6317caa573937e2f63f6c47eaa8794e81844"} -->
+# Iteration1442 — RE-C097 r1 refusal/file envelope (COMPLETED)
+
+Durable start `2026-10-30T08:57:14.863498+00:00`; cycle RE-C097 r1/G2/N3,
+baseline/review1440, review by1443. Foreground-free children; no
+Tk/audio/foreground/game/DXWnd/native writes. No product change (1431…
+1433 bytes + 1441 15088 arm unchanged).
+
+## Envelope (`runs/iteration1442-c097-fault/acceptance.py` PASS, 7/7)
+
+One child (PID1820, recorded argv/executable), exit 0, empty stderr:
+order → save → [mid-run 1208B d2b9928e] → re-entry talk → removal →
+walk → pan → current-marker talk → wrong-row + active-talk refusals with
+parsed-record equality + byte gate → 15088 applies close + povtor=10.0
+(member retained) → walk → talk(886) → dismiss → closed-choice refusal
+with byte gate → quit, bytes stable throughout. Absent child (PID13780)
+EOF clean with no file. Finite product/observer/config/input pins
+identical pre/post.
+
+The injected shared-effect edge fault stays covered by the sibling unit
+regression (exact callable restore + same-row retry, re-verified in the
+34-test suite context); this envelope proves every ordinary refusal path
+around the new choice in the real child.
+
+## Scope
+
+Calculated PORT_ONLY only; native selected-reply behavior unclaimed.
+G2/G5/G6/project incomplete. Review by1443.
+<!-- /re-report -->
