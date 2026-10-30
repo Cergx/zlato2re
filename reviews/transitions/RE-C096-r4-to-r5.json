@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C096-r4-to-r5",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C096",
+  "next_cycle": "RE-C096",
+  "decision": "revise_approach",
+  "superseded_revision": 4,
+  "next_revision": 5,
+  "review_budget": 2,
+  "review_baseline": 1438,
+  "preserved_iterations": [
+    1431,
+    1432,
+    1433,
+    1434,
+    1435,
+    1436,
+    1437,
+    1438
+  ],
+  "review_path": "reviews/review-RE-C096-r4.md",
+  "review_sha256": "8691de8e4cff86fafbd130ac0059b9417aaa5ba638766041d560279f77d5f679",
+  "disposition_path": "reviews/archive/RE-C096/revision4-closure.json",
+  "disposition_sha256": "244cccbf36a12dd458ef35970c159f32f38270936b017679e3cd03204260e94b",
+  "next_plan_sha256": "aa89ca969915c21646c76a931c6fb25a2ee6eec3719a1eeabf4c98116c371384",
+  "global_plan_sha256": "482b013fd27186c16fc8a86b8f02b95611a01086f90d3a279d4ef7083980d97e",
+  "user_actions_sha256": "54b34c063f846785883e4a20ad4bfdaf42f78cbbd113d3a43e5b483dd4924f64",
+  "reports_sha256": "61173ab27dfb6f8e43c7b6017df24aa60909ced04783a3a90f4aa33ee6dc3b5e",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C096/task-plan-r4.md",
+      "sha256": "e5290f138abb2012e2d865e2575781ce7eaa1e2e2559764c855542357e28b108"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C096/iteration-reports-before-r5.md",
+      "sha256": "be688f889986c9ca62945e8d925960cf374dbd4b0cf662cfd053487642828a59"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C096/revision4-closure.json",
+      "sha256": "244cccbf36a12dd458ef35970c159f32f38270936b017679e3cd03204260e94b"
+    }
+  ],
+  "reporter_required": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "required_parent_action": "Verify actual bridge role/definition/execution/usage/nonempty result and bind authentic agent_id; verify-revision; align sole STATE/NEXT1438 to r5/G2/N2 original1430/review1438 count8/10 interval0/2 next1439/by1440; then revise. Preserve all eight canonical reports,1411/history/136 lessons and prior accounting. No activate/reset/reporter.",
+  "remaining_dependency": "One joined passive continuous ordinary-child full-snapshot/retained-reference identity/checkpoint observation plus complete finite child streams/input pins/startup events; preserve existing supported route and scripts fault/retry; correct overclaims in same milestone.",
+  "verification": {
+    "archives_byte_exact": true,
+    "original_five_groups_unchanged": true,
+    "reports_only_metadata_changed": true,
+    "protected_files_unchanged": true,
+    "eight_starts_and_reports_preserved": true
+  },
+  "accounting_correction": "All four intervals used2/3, early claimed-completion checkpoints, not spent N3. Eight completed starts preserved; two remaining ceiling starts bound final N2 interval."
+}

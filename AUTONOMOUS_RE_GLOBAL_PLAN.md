@@ -1458,7 +1458,7 @@ UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled. LOOP/roles/drivers/
 STOP/mode/owner/input/protected roots unchanged;only operator clears STOP;
 C089 input clearance is not perpetual.
 
-**RE-C096 r3 review → r4/G2/N3**,acceptance_met:false,cycle_closed:false.
+**Historical RE-C096 r3 review → r4/G2/N3**,acceptance_met:false,cycle_closed:false.
 Preserve ALL six COMPLETED starts/reports1431–1436,6/10,original baseline1430,
 new review1436,interval0/3,next1437/review≤1439,four ceiling starts remain.
 All three intervals used2/3: early achieved-outcome reviews,not spent N3.
@@ -1496,6 +1496,48 @@ actor/AI/follow/combat parity. No user-only blocker/new approval;UA-C023-ATTACH
 optional/dormant,UA-OMO-VERSION fulfilled. LOOP/roles/drivers/common STOP/pause/
 mode/owner/input/protected roots unchanged;only operator clears STOP;C089 not
 perpetual. No reviewer implementation/evidence/STATE/status/RESULTS edits.
+
+**RE-C096 r4 review → r5/G2/N2**,acceptance_met:false,cycle_closed:false.
+Preserve ALL eight COMPLETED starts/reports1431–1438:8/10,original1430,
+new review1438,interval0/2,next1439/review≤1440. Two ceiling starts remain;
+N2 is ceiling-bounded,not a quota. Four prior intervals used2/3,not spent N3.
+Product1433 private data-only preparation/scratch entry/transplant stands.
+1435/1438 ordinary child order/Save/two Restarts/removal/walk/pan/current
+talk/reunion/Load/exit and strict-document/fresh printed joins stand.
+1437 supplies immediate pre-malformed and equal per-boundary checkpoint gates.
+But snapshots are not serialized; retained={} unused,IDs are integers only;
+malformed assertions partial,second Restart lacks full identity checks.
+Its eighteen run(StringIO)→EOF segments are NOT one continuous ordinary child.
+fault_restore guarded/authoritative paths IDENTICAL; valid pre-removal digest
+is not the claimed independent attribution. Parked tasklist at unsynchronized
+startup is a point module list,not route-wide import/audio/process observation.
+Full argv/stdin/stderr/hashes and consumed save/snapshot/guarded post-pins remain
+missing.1438 README repeats overclaims. No demonstrated Restart product fault.
+1436 terminal32/32,reported668 suite has unrelated Kotar pin failure,not full PASS.
+Repeated observer/report contract drift and docs/suite fragmentation are the
+operational bottleneck;optimization UNMEASURED,5s/12s no matched baseline.
+
+R5 joins passive full deep snapshots plus driver/resume fields,retained-reference
+`is` results for BOTH Restarts/refusals/failure,checkpoint gates and complete
+finite input/stream/startup envelope INSIDE the existing continuous real child.
+Keep route,source fault/restore/same-command retry,strict-reader and BOTH fresh
+joins;no new fault matrix/framework/floor/GUI/native campaign or suite/docs-only
+start. Correct inaccurate docs/evidence in SAME connected milestone; ALL FIVE
+original groups unchanged. Local observer/route repair needs no redispatch.
+Review by1440,then at10 close honestly;no renamed continuation.
+Review:reviews/review-RE-C096-r4.md;verbatim r4/pre-edit reports/disposition:
+reviews/archive/RE-C096/. Recovery:
+reviews/transitions/RE-C096-r4-to-r5.pre-revision.json.
+Ready REVISION receipt LAST:reviews/transitions/RE-C096-r4-to-r5.json.
+Parent verifies authentic bridge/verify-revision,aligns sole STATE/NEXT1438
+to r5/G2/N2,8/10,interval0/2,next1439/by1440,then revise. Preserve all eight
+canonical bodies/1411/history/136 lessons/accounting. No activate/reset/reporter.
+C095/C094/C093 CLOSED COMPLETED unchanged;G2/G5/G6/project incomplete.
+Calculated CAPTURED/ADMITTED/PORT_ONLY,not native New Game/world/save/actor/
+AI/follow/combat parity. No user-only blocker/new approval;UA-C023-ATTACH
+optional/dormant,UA-OMO-VERSION fulfilled. LOOP/roles/drivers/STOP/pause/mode/
+ownership/input/protected roots unchanged;only operator clears STOP,C089 not
+perpetual. Reviewer leaves STATE/status/RESULTS_RU/LOOP/product/tests/evidence.
 
 
 
