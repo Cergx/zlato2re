@@ -28750,5 +28750,38 @@
       "cycle_closed": false,
       "project_complete": false
     }
+  },
+  "PRODUCT_ITERATION_1427_C095_R3_BASELINE": {
+    "iteration": 1427,
+    "cycle": "RE-C095 r3/G2",
+    "outcome": "completed; actual Tk route at both fitted scales; unreviewed (r3 review by1429)",
+    "product_record": "evidence/product-iteration-1427.json",
+    "harness": "runs/iteration1427-c095-r3-baseline/acceptance.py",
+    "harness_sha256": "1fa58c6beed94eee16764a49fa4ade089befac7e4c1070d96a8bcaa5f939ea68",
+    "base_acceptance": "runs/iteration1425-c095-r2-completion/acceptance.py",
+    "base_acceptance_sha256": "11257e04ff43534e9c5547dac742cf3403c5e5ad921f6b0cc446a3fa1a935072",
+    "scale1_acceptance": "runs/iteration1427-c095-r3-baseline/attempt1/viewer-scale1/acceptance.json",
+    "scale1_sha256": "17e65d5ca8935884fbb27561f4e9f14075f6e2881022ec4b576d8ebcd8203859",
+    "scale2_acceptance": "runs/iteration1427-c095-r3-baseline/attempt1/viewer-scale2/acceptance.json",
+    "scale2_sha256": "7bc178a7ae1436da1b4d9e5f3385f4663d4e50c06c46fd666c318443fbbefa54",
+    "consumer_result": {
+      "post_save_baseline_retained": true,
+      "publication_contrast": "fresh_to_saved_contrast true; Load code1/flag1 after Restart unknown",
+      "checkpoint_slot": 1,
+      "clean_quit": true
+    },
+    "scale_counters": {
+      "gate_observations_per_scale": 142,
+      "input_records_per_scale": 34,
+      "input_joins_per_scale": 13,
+      "screenshots_per_scale": 38,
+      "live_readouts_per_scale": 16
+    },
+    "scope": "Calculated PORT_ONLY only; no native AI/follow/combat/movement, save/world parity, or native party-HUD parity.",
+    "review_assessment": {
+      "status": "pending",
+      "cycle_closed": false,
+      "project_complete": false
+    }
   }
 }
