@@ -463,3 +463,44 @@ segments, parked-child module snapshot clean. No product/test change.
 Calculated PORT_ONLY only; no native parity. G2/G5/G6/project incomplete.
 Review by1440; no cycle close/reset.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1440, "iteration_id": "Iteration1440", "cycle_id": "RE-C096", "started_utc": "2026-10-30T08:25:02.899802+00:00"} -->
+
+<!-- re-report {"iteration": 1440, "iteration_id": "Iteration1440", "cycle_id": "RE-C096", "outcome": "completed", "body_sha256": "955f6dcb14f8d46ea81505b2fe59614ca2f4a63da2ec346314a45b9315c91080"} -->
+# Iteration1440 — RE-C096 r6 continuous run() envelope (COMPLETED)
+
+Durable start `2026-10-30T08:25:02.899802+00:00`; cycle RE-C096 r6/G2/N1
+FINAL ceiling start 10/10, baseline1430/review1439. Observer-only; no
+product/test change (1433 bytes unchanged). Foreground-free; guarded copy
+for the transient fault; no Tk/audio/foreground/game/DXWnd/native writes.
+
+## Design (closes the segmented-vs-continuous gap)
+
+ONE ordinary session runs a SINGLE continuous `run()` call from banner to
+quit. Its stdin is a queue-fed pipe; the run loop blocks on readline
+between commands while the observer watches a notifying stdout for each
+prompt, then records FULL `snapshot()`, retains live references for `is`,
+and hashes the checkpoint at all 34 inter-command bounds (banner + 33
+commands). Complete stdin script and full stdout (+hashes) retained.
+
+Route: startup → order → save → [MID-RUN 1208B d2b9928e while blocked] →
+restart → removal → walk[57,69] → pan → current-marker talk → active
+refusal → dismiss → malformed refusal → guarded scripts.pak fault →
+authoritative restore → same-restart retry → removal → Load → quit,
+return 0 through the one dispatcher.
+
+- Both restarts replace live identities (`is`) and match startup content.
+- Both refusal brackets + fault bracket: full-snapshot equality with
+  preserved `is` on movement/delivery/presentation/page.
+- Removal/walk/pan/talk progression; discriminating removal-vs-saved Load
+  joined field-by-field to the strict-reader document.
+- Checkpoint byte-identical from mid-run baseline through quit (post-Save
+  bounds only; pre-Save absence is its own gate).
+- Finite pins identical pre/post.
+
+## Scope
+
+Calculated PORT_ONLY only; no native parity. This consumes the final
+ceiling start; the cycle must now close honestly with a full/partial/
+blocked outcome at the r6 review. G2/G5/G6/project incomplete.
+<!-- /re-report -->
