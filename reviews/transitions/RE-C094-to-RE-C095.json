@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C094-to-RE-C095",
+  "decision": "close_completed",
+  "closed_cycle": "RE-C094",
+  "next_cycle": "RE-C095",
+  "review_path": "reviews/review-RE-C094-r3.md",
+  "review_sha256": "06357771ebd110372b5bd23a2a609781e5d8312a6a6c278b04405a5a627539de",
+  "next_plan_sha256": "b3a12f83f1139c0e1cf46b1d907a3f0613378abf9c201b4acd6422d07992a2e3",
+  "global_plan_sha256": "a5364feda168b154573a1dedb6aa71c8e2988b5f00aba0394a0571bcb892d623",
+  "user_actions_sha256": "752cc9802055f8ec23f831d643c58bf4426a9cef17b28e522ebf60dd6208efac",
+  "reports_sha256": "7b367c5fbd417b7d5f7aa9b04ab4b73d1f33b9b7ba6569e7a97e544fd1f33bd0",
+  "closure_path": "reviews/archive/RE-C094/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C094/task-plan-r3.md",
+      "sha256": "5b238dacae259ed5c8b3867cca9365f6f200627c35fd1388edeb09e0291baac4"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C094/iteration-reports.md",
+      "sha256": "6b8a930e4c4bd04307766a7b379b8c9a693b19f8fbb1485944cd8d902284fb7a"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C094/closure.json",
+      "sha256": "320bcde6e4ef387eb0fe443505093ca6edc371569a846514b53feffba44d205f"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C094/reporter-inputs.json",
+  "reporter_inputs_sha256": "62fbcbe0aaef9fbfb152b20fec8dee6fc62d43517b2dea5df9020e8a77f9c7c1",
+  "qualification": "Strategist decision artifacts only. All five original groups accepted at BOTH fitted scales with explicit direct-secondary/held-handler probe limits. One postrun log-kind correction reconciles execution/current harness hashes. Parent verifies authentic specialist bridge, verify-transition, aligns sole STATE/NEXT and activates C095; ONE verified @task C094 reporter/ack required before1423. STATE/status/evidence/implementation/RESULTS/LOOP unchanged. Reviewer did not activate, dispatch, run product/tests, stage or commit."
+}

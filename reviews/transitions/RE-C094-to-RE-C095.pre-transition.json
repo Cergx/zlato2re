@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "status": "pre_transition_inputs_archived",
+  "transition_id": "RE-C094-to-RE-C095",
+  "recorded_utc": "2026-10-30T04:57:08.750262+00:00",
+  "closed_cycle": "RE-C094",
+  "next_cycle": "RE-C095",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C094/task-plan-r3.md",
+      "sha256": "5b238dacae259ed5c8b3867cca9365f6f200627c35fd1388edeb09e0291baac4"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C094/iteration-reports.md",
+      "sha256": "6b8a930e4c4bd04307766a7b379b8c9a693b19f8fbb1485944cd8d902284fb7a"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C094/closure.json",
+      "sha256": "320bcde6e4ef387eb0fe443505093ca6edc371569a846514b53feffba44d205f"
+    }
+  ],
+  "original_status": {
+    "schema": 1,
+    "active_cycle": "RE-C094",
+    "last_transition": {
+      "id": "RE-C094-r2-to-r3",
+      "receipt": "reviews/transitions/RE-C094-r2-to-r3.json",
+      "kind": "in_cycle_plan_revision",
+      "cycle_remains_open": true
+    },
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C094",
+      "reason": "RE-C094 r3 group3 secondary-focus direct probe completed at both fitted scales (Iteration1422 attempt1 PASS); achieved-outcome review requested before N3/by1424 interval end",
+      "agent_id": null
+    },
+    "unconfirmed_review_dispatches": [
+      {
+        "agent_id": "C059ScaleReview1250",
+        "agent": "re-strategist",
+        "dispatch": "native OMP task; not tools/omp_specialist_bridge.py",
+        "status": "unconfirmed",
+        "reason": "The task result and transcript do not provide the mandated bridge receipt proving role, agent identity, success, actual usage and result.",
+        "transcript": "history://C059ScaleReview1250"
+      }
+    ],
+    "reporting": null,
+    "last_review": {
+      "cycle_id": "RE-C094",
+      "revision": 2,
+      "review_path": "reviews/review-RE-C094-r2.md",
+      "receipt": "reviews/transitions/RE-C094-r2-to-r3.json",
+      "disposition": "reviews/archive/RE-C094/revision2-closure.json",
+      "status": "resolved",
+      "resolved_by": "default",
+      "agent_id": "20261030T042448Z-307aa959",
+      "decision": "revise_approach",
+      "authorized": {
+        "revision": 3,
+        "review_budget": 3,
+        "review_baseline": 1421,
+        "cycle_hard_max": 10,
+        "starts_preserved": [
+          1420,
+          1421
+        ]
+      }
+    }
+  },
+  "protected_before": {
+    "AUTONOMOUS_RE_STATE.md": "a98fddf7a53aadfe7da89d86c1889bde1e6126100f4ac15b8de9d67a61865101",
+    "reviews/workflow-status.json": "ed700b3624797f1527140f23b11e8ded98ad5f6d46c130a6e69b8678625910ef",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "386cbbbcd024763c5d95a4ec4db27d7369297b39b275037c0b0d71bbab27ce18",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "evidence/product-iteration-1422.json": "0e93bc8e4ad8bff423d17275a460ac4f67cad39b9d54bad3c86b02791766d1a0",
+    "replay/input_play.py": "e40fe39d2396b054b6f48003df929c64756ef05a06f4f49ade5da83b476f4c6e"
+  },
+  "instruction": "Keep pending review blocking. Archives verified before owner replacement/reset; ready receipt last. Default alone verifies bridge, aligns STATE, activates and dispatches/acknowledges one C094 reporter."
+}

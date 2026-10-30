@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C094",
+  "final_revision": 3,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "outcome": "All five original guarded RL_5 numbered-choice groups supported at BOTH fitted scales in Iteration1422 attempt1: generated positional hints, real Win32 policy code0/code1 and current568 acknowledgement, load-bearing held-state and actual-secondary-focus direct-handler refusal, exact keyboard-edge recovery with pointer control, settled walk/reentry/checkpoint invariants/clean Quit. Calculated PORT_ONLY; direct probes not secondary Win32 or OS auto-repeat.",
+  "baseline_iteration": 1419,
+  "review_baseline": 1421,
+  "review_budget": 3,
+  "interval_counts": [
+    1,
+    1,
+    1
+  ],
+  "final_interval_iterations": [
+    1422
+  ],
+  "final_interval_consumed": 1,
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "unused_cycle_starts": 7,
+  "iteration_range": [
+    1420,
+    1422
+  ],
+  "iterations": [
+    1420,
+    1421,
+    1422
+  ],
+  "completed_iteration_ids": [
+    1420,
+    1421,
+    1422
+  ],
+  "partial_iteration_ids": [],
+  "unfinished_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1420,
+      "iteration_id": "Iteration1420",
+      "cycle_id": "RE-C094",
+      "started_utc": "2026-10-30T02:40:01.596521+00:00"
+    },
+    {
+      "iteration": 1421,
+      "iteration_id": "Iteration1421",
+      "cycle_id": "RE-C094",
+      "started_utc": "2026-10-30T03:44:12.480955+00:00"
+    },
+    {
+      "iteration": 1422,
+      "iteration_id": "Iteration1422",
+      "cycle_id": "RE-C094",
+      "started_utc": "2026-10-30T04:38:34.174904+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1420,
+      "iteration_id": "Iteration1420",
+      "cycle_id": "RE-C094",
+      "outcome": "completed",
+      "body_sha256": "ae71bdf363cc912a9f27cb88c959094483268e7d75358b9c1252a338e1e9f318"
+    },
+    {
+      "iteration": 1421,
+      "iteration_id": "Iteration1421",
+      "cycle_id": "RE-C094",
+      "outcome": "completed",
+      "body_sha256": "1123b75061a8b35abc4ddcce30f21f7e291aa8eb7accba98c7e7e95817ee9b03"
+    },
+    {
+      "iteration": 1422,
+      "iteration_id": "Iteration1422",
+      "cycle_id": "RE-C094",
+      "outcome": "completed",
+      "body_sha256": "5e59e934b13e13d761ec79f88bd17401cf44a40ab53e8a342436b351781c2ff8"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C094/task-plan-r3.md",
+      "sha256": "5b238dacae259ed5c8b3867cca9365f6f200627c35fd1388edeb09e0291baac4"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C094/iteration-reports.md",
+      "sha256": "6b8a930e4c4bd04307766a7b379b8c9a693b19f8fbb1485944cd8d902284fb7a"
+    }
+  ],
+  "review_path": "reviews/review-RE-C094-r3.md",
+  "snapshot_reconciliation": "Finalr3 plan still says two starts/next1422; active preamble contains stale r1 planned text. Actual markers preserve three COMPLETED starts1420–1422. Harness-only failed attempts retained, not additional RE starts. Prior revision1/2 dispositions remain cycle_closed:false.",
+  "qualification": "Actual secondary-focus current-handler probe is explicitly direct, not Win32; physical keydown plus direct held-repeat is not observed OS auto-repeat. Quit Button.invoke(), inactive audio, finite file pins. Native key/actor/AI/world/save parity unclaimed.",
+  "execution_harness_sha256": "fc32cc607c3ded31feda6200e5b1810789a2ac634d41c161b5cff5481aeda33b",
+  "current_harness_sha256": "63ad5c9b67f83d0ef4644ebf8edeab65c3820e741cf26c6e26e4ad8857126628",
+  "harness_identity_reconciliation": "One log-kind label reversed in memory exactly reproduces execution SHA256. Historical kind:key secondary log carries explicit direct delivery_claim; current label corrected post-run, no guard change.",
+  "optimization": "UNMEASURED;19.47s has no matched baseline.",
+  "successor_cycle": "RE-C095",
+  "successor_type": "Live admitted RL_5 companion and stored-order readout",
+  "successor_is_distinct": "Expose already produced live membership/order/flag readback to the player; not numbered-choice recertification, saved preview inspection, AI/follow/combat/native admission or parked-cycle reopening."
+}

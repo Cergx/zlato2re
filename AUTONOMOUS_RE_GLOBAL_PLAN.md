@@ -1151,7 +1151,7 @@ UA-C023-ATTACH optional/dormant;UA-OMO-VERSION fulfilled;no new user-only blocke
 LOOP,roles/drivers,STOP/pause/mode,single-primary/protected roots unchanged.
 Only operator clears STOP. G2/G5/G6 and whole project incomplete.
 
-**RE-C094 r2 reviewed; SAME cycle revised to r3/G2/N3**,acceptance_met:false,
+**Historical RE-C094 r2 review → r3/G2/N3**,acceptance_met:false,
 cycle_closed:false. Preserve canonical COMPLETED1420/1421 and ALL starts/reports:
 cycle2/10, original baseline1419, new review1421, interval0/3, next1422/by1424.
 No reporter/reset/successor cycle. All five ORIGINAL criteria remain unchanged.
@@ -1191,6 +1191,50 @@ Default verifies authentic bridge and verify-revision, aligns sole STATE/NEXT at
 No new user-only blocker or retroactive C094-specific input authorization.
 UA IDs,LOOP,roles/drivers,STOP/pause/mode,single-primary/protected roots unchanged.
 Only operator clears STOP. G2/G5/G6 and whole project incomplete.
+
+**RE-C094 CLOSED COMPLETED finalr3/G2,1420–1422=3/10**, three canonical
+COMPLETED starts/reports; no unfinished/partial/failed/interrupted/research-only
+IDs, seven ceiling starts unused, final interval1/3 at review baseline1421.
+All FIVE original groups now supported at BOTH fitted scales in1422 attempt1:
+truthful current positional hints, real Win32 key2→4462/code0 and key1→4443/code1,
+current568 acknowledgement/named-member readback, load-bearing held-state probe,
+actual owned-secondary-focus current-handler refusal, exact keyboard dispatch
+recovery/pointer control, settled walk/reentry/checkpoint invariants/clean Quit.
+Secondary and held-repeat probes are DIRECT, not secondary Win32 or OS repeat.
+Quit Button.invoke(), audio inactive, finite file pins only. Code1 AI unsupported;
+no native key/actor/world/save parity. No product change in1421/1422.
+
+Execution harness fc32cc607c3ded31feda6200e5b1810789a2ac634d41c161b5cff5481aeda33b
+differs from current63ad5c9b67f83d0ef4644ebf8edeab65c3820e741cf26c6e26e4ad8857126628:
+reversing ONE secondary log-kind correction exactly reproduces execution hash.
+Historical event kind:key has explicit direct delivery_claim; do not repin raw
+results or claim current observer bytes ran. Six initial/policy/ack screenshots
+visually inspected; all48 PNG files existence/hash checked. Both22 source pins
+match pre/post/current,108 identity gates/29 inputs/13 joins per scale.
+Optimization UNMEASURED;19.47s has no matched baseline. Observer semantic route/
+focus composition was the demonstrated bottleneck, not measured renderer cost.
+
+Review:reviews/review-RE-C094-r3.md. Verbatim finalr3 plan/ALL reports/closure
+and reporter inputs:reviews/archive/RE-C094/. Prior revision1/2 archives stay
+cycle_closed:false. Recovery:reviews/transitions/RE-C094-to-RE-C095.pre-transition.json.
+Ready genuine-cycle receipt LAST:reviews/transitions/RE-C094-to-RE-C095.json.
+Default verifies authentic bridge,verify-transition,aligns sole STATE/NEXT at1422
+preserving1411/history/lessons,activates,then ONE verified @task C094 result
+with fresh parent-clock UTC/ack BEFORE1423. No reviewer launch/input/dispatch.
+
+**Selected RE-C095 r1/G2/N3**,baseline/review1422,zero starts,next1423/by1425:
+LIVE admitted RL_5 companion/order readout in the EXISTING ordinary Tk viewer.
+Reuse current hero_party_members,zemfira_policies and pure named-member readback;
+display membership and stored code/name/flag, missing distinct from explicit0,
+without saving or manufacturing evaluation. Follow authored orders/removal/reunion
+and existing Load/Restart publication into current readable player feedback.
+Distinct from numbered-key recertification/SAVED previews/native AI/follow/combat
+or parked gameplay-source campaigns; not new world simulation. No full save/fault
+matrix or native producer required. Actual both-scale consumer proof/read-only
+refresh/one precise display-edge recovery/continued play and clean Quit required.
+G2/G5/G6/project incomplete. No user-only blocker; UA-C023-ATTACH optional/dormant,
+UA-OMO-VERSION fulfilled; mode/STOP/roles/driver/single-primary/protected roots
+unchanged. Only operator clears STOP; exact gates are not retroactive consent.
 
 
 **C037 CLOSED COMPLETED finalr2/G2**,1074–1077,four starts/four reports,

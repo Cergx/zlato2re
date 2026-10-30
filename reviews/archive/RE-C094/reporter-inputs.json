@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C094",
+  "iteration_range": [
+    1420,
+    1422
+  ],
+  "recorded_utc_source": "Default parent supplies fresh system-clock UTC immediately before its single reporter dispatch; do not use closure/review time.",
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "archived_plan": "reviews/archive/RE-C094/task-plan-r3.md",
+  "archived_reports": "reviews/archive/RE-C094/iteration-reports.md",
+  "closure": "reviews/archive/RE-C094/closure.json",
+  "review": "reviews/review-RE-C094-r3.md",
+  "evidence": [
+    "evidence/product-iteration-1422.json",
+    "runs/iteration1422-c094-secondary-focus/attempt1/manifest.json",
+    "runs/iteration1422-c094-secondary-focus/attempt1/viewer-scale1/acceptance.json",
+    "runs/iteration1422-c094-secondary-focus/attempt1/viewer-scale2/acceptance.json"
+  ],
+  "successor_plan": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "result": "C094 CLOSED COMPLETED finalr3/G2; three canonical COMPLETED starts1420–1422, all FIVE original guarded numbered-choice groups supported at1024×768 and512×384. Real Win32 top-row2→4462/code0, key1→4443/code1 and current568 acknowledgements with stored named-member readbacks; exact keyboard-edge recovery/pointer control, settled walk/reentry, selected-slot/checkpoint invariants, clean Quit.",
+  "required_report_content": [
+    "Goal and completed three-start cycle/range, all-five both-scale acceptance.",
+    "Concrete new behavior: existing shared guarded top-row1/2 now works on current calculated RL_5 Zemfira pages; initial third row remains pointer-only; pointer4391 opens authored orders and current key2/code0,key1/code1,ack568.",
+    "Secondary focus is actual owned-preview-widget DIRECT current-handler probe, NOT Win32 secondary delivery; held-key repeat is direct probe with physical down/release/repress, NOT observed OS auto-repeat.",
+    "Live party/order flags are calculated stored readbacks, not native AI/combat/follow/world/save/input parity; code1 AI unsupported. Quit Button.invoke(), not Win32 click.",
+    "Current retained harness has one post-run event-kind correction; execution/current SHA identities differ and were reconciled, historical raw results unchanged.",
+    "No new world simulation/native gameplay in1421/1422; next C095 is live feedback, project incomplete; optimization unmeasured; review link."
+  ],
+  "qualification": "Execution harness fc32cc607c3ded31feda6200e5b1810789a2ac634d41c161b5cff5481aeda33b; current63ad5c9b67f83d0ef4644ebf8edeab65c3820e741cf26c6e26e4ad8857126628. Exactly one secondary-event log kind label differs; its explicit direct delivery_claim already existed. Preserve canonical reports/raw artifacts. Finite pins/inactive audio, not exhaustive/native proof.",
+  "ownership": "Only RESULTS_RU and reporter-owned temporary artifacts. No code/evidence/STATE/status/plans/tests/runtime/agents/new direction. Parent verifies bridge/unique complete result and acknowledges before1423."
+}

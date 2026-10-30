@@ -1,190 +1,128 @@
-<!-- re-plan {"cycle_id":"RE-C094","revision":3,"status":"active","type":"Guarded numbered keyboard choices for calculated RL_5 dialogue","global_milestone":"G2","baseline_iteration":1419,"review_baseline":1421,"N":3,"latest_review":"reviews/review-RE-C094-r2.md"} -->
+<!-- re-plan {"cycle_id":"RE-C095","revision":1,"status":"active","type":"Live admitted RL_5 companion and stored-order readout","global_milestone":"G2","baseline_iteration":1422,"review_baseline":1422,"N":3,"latest_review":"reviews/review-RE-C094-r3.md"} -->
 
-# RE-C094 — Use the current RL_5 dialogue's numbered choices
+# RE-C095 — See the live companion roster and stored order
 
 ## Coherent outcome and accounting
 
-Deliver the EXISTING top-row1/2 positional choice contract to the ordinary
-calculated RL_5 Zemfira dialogue in the EXISTING Tk viewer. A player can open
-the authored order submenu, choose supported orders and acknowledge/close with
-the displayed shortcuts, without removing pointer choices or bypassing current
-page, callback epoch, delivery/presentation and focus eligibility.
+Expose the EXISTING calculated RL_5 session's current admitted companion
+membership and stored order/flag in the EXISTING ordinary Tk viewer. A player
+can see whether Zemfira is currently in the party and which supported order
+was actually stored, without saving a checkpoint or reading acceptance JSON.
+This is live read-only feedback, not another saved-preview or key acceptance.
 
-C094r3/G2/N3, original baseline1419, new review baseline1421. Preserve
-COMPLETED1420/1421 and ALL durable starts/reports verbatim: cycle2/10,
-eight ceiling starts left, new interval0/3, next1422, review by1424. No cycle
-close, REPORTS reset or reporter. Iteration1421 now supports the authored
-code0/code1 route, same-digit acknowledgement and checkpoint invariants.
-Full acceptance remains false only because secondary-window FOCUS refusal
-was not exercised. C093 remains CLOSED COMPLETED; G2/G5/G6/project incomplete.
+C095r1/G2/N3, baseline/review1422, zero starts/reports; first1423, mandatory
+review by1425, hard ceiling10 unique substantive starts. Group source/caller,
+supported implementation and actual intended-consumer proof into coherent
+milestones; N is not a quota or one iteration per display state.
 
-## Why selected; supported producers and limits
+C094 CLOSED COMPLETED finalr3: three COMPLETED starts1420–1422, all FIVE
+original numbered-choice groups supported at BOTH fitted scales. Keep all
+canonical bodies/starts and failed harness attempts. Direct secondary-focus
+and held-repeat probes are not secondary Win32/OS auto-repeat. Current harness
+63ad5c9b… differs from execution fc32cc60… only by one log-kind correction;
+review contains full hashes/reconciliation. G2/G5/G6/project incomplete.
 
-At selection, `show_dialogue_choice_buttons` advertised key1/2 PORT_ONLY
-hints while `dialogue_choice_keyboard_context_allowed` admitted only Kotar.
-Iteration1420 repaired that source mismatch through the shared route.
-Iteration1421 supports the real RL_5 authored-order consumer, not native keys.
-New outcome: truthful, working numbered RL_5 authored selection, not another
-save/preview matrix, C059 recertification or new native-key recovery campaign.
+## Why selected; existing required-input producers
 
-Reuse `_dialogue_digit_key_allowed`, `_dialogue_choice_for_digit`, held-key/
-focus reset, `dispatch_dialogue_choice` and the existing Zemfira choice
-consumer, generated display/selectable keys and callback epochs. Reuse actual
-delivery/presentation and settled mover/root/scene eligibility. Trace the RL_5
-page producer/caller: do not assume Kotar page/admission fields match it.
-Keep one shared keyboard route with narrowly explicit supported contexts,
-not a parallel binding/choice implementation. Preserve Kotar's accepted route.
+The current viewer exposes generated dialogue choices and SAVED checkpoint
+summaries. The existing live `hero_party_members`, `zemfira_policies` and pure
+`AllyPolicyState.readback(person)` already carry membership, explicit stored
+code/name, stored flag and bounded support limits. Make those results visible,
+not a new companion simulation or another native-input research campaign.
 
-Only top-row1/2, mapping to displayed positions1/2. Nonselectable rows are NOT
-skipped/renumbered. No digit3–9/numpad expansion, new native-key claim, generic
-input framework or unrelated control shortcuts. Native DIK1/2 observations in
-Kotar do not establish native RL_5 input parity; this RL_5 feature is PORT_ONLY.
+Trace existing current-session initialization, authored reply effects,
+publication after ordinary Load/Restart and the viewer refresh caller before
+choosing placement. Reuse existing named-member resource identity and display
+name resolution; do not seed another roster or maintain a second policy cache.
+Reuse `party.py` semantics: absent order is UNKNOWN, NOT explicit code0;
+flag None is NOT0. Code0 is CMD_ALLY_DO_NOT_FIGHT/NO_POLICY with stored flag1
+after supported evaluation. Code1 is CMD_ALLY_ALL_TARGET/POLICY_SET; its flag
+may retain1 from code0, and its AI consequence is unsupported.
+
+The display MUST NOT call evaluate_zemfira_decisions or policy evaluate to
+manufacture a flag/decision, execute a command, admit a member, or save/load.
+If using readback, it must read existing state without mutation. Label the
+surface LIVE/calculated PORT_ONLY, separate from SAVED previews; do not imply
+native AI, following, movement, attack/flee behavior or native party-HUD parity.
+When Zemfira is absent, say absent; retained stored policy must not be presented
+as an active member. Unsupported scene/session shows unavailable/no stale data.
 
 ## Connected work
 
-1. Reproduce actual current RL_5 labels/key behavior; trace generated-page/
-   index/epoch/delivery/mover eligibility and shared pointer/keyboard caller.
-   Keep the failing-before/passing-after observation if a defect is reproduced.
-2. Admit only supported CURRENT calculated RL_5 pages at synchronized active
-   dialogue and settled live mover boundaries; dispatch current generated key
-   through the SAME guarded action as pointer. Make shortcut hints agree with
-   real scene/page eligibility. Do not weaken focus/modifier/repeat/stale gates.
-3. Exercise BOTH fitted scales in one connected actual Tk route per scale:
-   real key1/key2 authored order/acknowledgement and pointer positive control,
-   bounded refusal/recovery, then ordinary settled movement/dialogue continuation
-   and visible clean Quit. Update existing README; add focused behavioral
-   regression only for uncertain current-row/eligibility/repeat boundaries.
-
-## R2 route correction — now supported, original groups unchanged
-
-Attempt4 physically selected initial892 (no-write dismissal) and6645→900
-(party removal/session override). These are NOT policy code0/code1. The named
-policy producer/readback was never exercised: no4391→4443 or4391→4462 and no
-568 acknowledgement. Preserve the run and its canonical COMPLETED report;
-qualify the misleading code-0/code-1 labels in factual evidence/docs separately.
-
-Use the EXISTING pointer control for initial displayed row3/reply4391, which
-correctly has no key3 hint. Inspect its actual generated order page; use real
-top-row1/2 at their current positions for supported4443/code1 and4462/code0,
-then current authored acknowledgement/568 and close. Reenter legitimately
-between orders; join named-member stored policy/flag and party/session readback,
-not an observer action name. Do not inject page/order/roster or expand digits.
-The packaged current page decides positions; source-backed local route repairs
-need no review. No native AI consequence or new native producer is required.
-
-Make held-key proof load-bearing on a subsequent generated page where that SAME
-digit has a selectable current row (e.g. policy selection→acknowledgement, if
-the observed positions match). Attempt4's held2 reached a one-row page with NO
-row2: its direct handler return proves a guard branch, not the consumer effect
-of suppressing an otherwise selectable repeat. Keep physical down separate
-from a direct repeat probe; fresh physical release/press must select CURRENT
-acknowledgement. Retain bounded refusals, exact keyboard-only edge restoration,
-pointer control, settled walk/reentry and clean Quit in one route per scale.
-
-Bracket existing selected-slot identity and BOTH checkpoint hashes or explicit
-absence; compare after input/continuation. Attempt4 recorded neither as a
-pre/post invariant. No new checkpoint writer/Load/Restart/source-refusal matrix,
-full-suite floor, subsystem or one-iteration-per-arm plan. Reuse accepted
-observations; repair implementation only if the missing route exposes a defect.
-
-## R3 remaining focus coverage — same outcome, no new criterion
-
-Attempt2 of1421 supports groups1/2/4/5 at BOTH scales. It repaired the policy
-route, load-bearing held1→current568 boundary and slot/checkpoint pre/post
-invariants. Reuse that evidence; do not restart a broad recertification.
-
-Group3 remains partial: `secondary_probe` calls `activate_root`, and the
-default `send_inputs` activates/checks primary noneditable focus again.
-Every recorded key event names the PRIMARY root. The ordinary preview is
-open, but no key/current-handler probe observes its actual focused widget.
-That is open-secondary exclusion, not the ORIGINAL secondary-window focus
-refusal. Existing fake-widget helper tests cannot replace the consumer arm.
-
-In one connected ordinary viewer route per scale, open the EXISTING app-owned
-preview, observe actual secondary focus/toplevel identity, and exercise the
-CURRENT handler's digit refusal while preserving supported dialogue/effects
-and non-clock mover fields. A direct current-handler probe using that actual
-focused secondary widget is allowed if explicitly labelled; it does NOT prove
-Win32 delivery. If delivering Win32 instead, independently gate that exact
-owned secondary target; never weaken the primary-target gate or send to an
-unknown window. Restore/close preview, restore primary noneditable focus and
-release/repress the SAME digit to select its CURRENT generated row. Observe
-the authored result, settled continuation/checkpoint invariants and clean Quit.
-
-Keep actual top-row1/2 policy/acknowledgement coverage and the existing retained
-arms linked by finite source/config/input identity. Repair observer locally;
-change product only if this route exposes a defect. Before achieved-outcome
-review, map ALL five unchanged groups to both-scale artifacts, including this
-focus distinction. No one-review-per-arm sequence, new input framework,
-source-loader/save matrix, native producer or exhaustive checker floor.
+1. Follow the existing producers and refresh/publication route; inspect ordinary
+   current viewer behavior and choose a compact readable primary-viewer surface
+   using existing UI conventions. No new app, general inspector or modal system.
+2. Implement live membership/order/flag projection from those producers, refresh
+   after authored effects and candidate publication, without changing any
+   dialogue, keyboard, policy, movement or checkpoint semantics. Update README.
+   Add focused behavioral regression only for uncertain missing-vs-zero,
+   stale-publication or read-only boundaries; no wording/wiring tests.
+3. Verify the actual ordinary Tk consumer at BOTH fitted scales in ONE connected
+   route per scale: initial unknown order, authored code0 then code1/readbacks,
+   ordinary removal/reunion, one existing Load and Restart publication path,
+   continued walking/current-camera dialogue and visible clean Quit. Reuse
+   existing configured inputs and source-backed route. Fixtures are intermediate.
 
 ## Observable intended-consumer acceptance
 
-1. At fitted1024×768 AND512×384, ordinary current-camera Zemfira entry produces
-   actual generated phrase/reply IDs/text and truthful key1/key2 PORT_ONLY hints.
-   Complete rows/controls remain readable without shrinking the fitted scene.
-   Initial/no-page/unsupported or unavailable choice contexts do not advertise a
-   working action that cannot execute. Pointer controls remain available.
-2. Deliver real foreground-gated Win32 top-row1 AND2 on supported current pages.
-   Join each delivered key to that page's exact displayed position/generated ID,
-   ordinary callback and resulting authored page. Use supported initial→orders
-   route: exercise code1 and code0 through legitimate reentry as needed, each
-   acknowledgement/close/readback, without privately setting order/page/party.
-   Source/page observations decide route ordering; local observer repairs need
-   no review. No blanket native semantics or new AI consequence is required.
-3. One held digit cannot advance a newly generated subsequent page without
-   release; fresh release/press then selects its CURRENT row. A missing or
-   nonselectable row does not fall through to a different choice. Modifier,
-   editable/secondary-window focus, closed/stale epoch and wrong-scene/context
-   refusals preserve supported session/effects. Distinguish actual delivered
-   keyboard input from direct callback/event probes; do not claim a synthetic
-   Tk event proves physical Win32 delivery.
-4. Exercise ONE precise keyboard dispatch-edge disconnection without removing
-   pointer selection or replacing the whole producer; the actual key causes no
-   authored effect, exact callable restoration and SAME released/repressed key
-   recover in-process. Retain a pointer positive control through the shared
-   guarded consumer. No new writer/Load/Restart/source-refusal matrix is required
-   because this action adds no input-resource loader.
-5. After authored close, ordinary walking settles (`not moving/turning` and
-   `current_cell == destination` for a completed route), current-camera dialogue
-   remains usable, unrelated checkpoint bytes/selection are unchanged, and
+1. At fitted1024×768 AND512×384, complete live membership/order/flag/support
+   text is readable without shrinking the fitted scene or hiding current
+   dialogue/pointer controls. Initial admitted Zemfira is identified from the
+   current roster, missing order/flag are explicit unknown/not evaluated, not
+   code0/flag0. Live and SAVED summary identities cannot be confused.
+2. Through ordinary authored dialogue, pointer4391 opens current orders and
+   existing pointer/key choices select4462/code0 and4443/code1 with current568
+   acknowledgements. Join each rendered LIVE result to named-member stored
+   state after effect/close/reentry, including code1 retaining flag1 after code0.
+   Do not infer AI consequences from a policy name or call evaluate on refresh.
+3. Ordinary6645→900 removal and legitimate15090 reunion update the LIVE
+   membership without duplicated companion or a stale active-order claim.
+   One ordinary selected-slot Save/Load of a supported nondefault branch and
+   ordinary Restart demonstrate that the display reads the newly published
+   session rather than a captured old dictionary. Verify the display against
+   the consumed saved document and configured fresh session respectively;
+   do not privately set page/order/roster. No two-slot/full fault matrix.
+4. Repeated display refresh is read-only: supported session, non-clock mover
+   fields, policy/flags, selected destination and both checkpoint bytes/explicit
+   absences unchanged. Exercise ONE precise display-projection failure edge:
+   fail closed visibly without partial session mutation or a stale authoritative
+   live claim; restore the exact callable and retry the SAME ordinary refresh
+   in-process to recover CURRENT membership/order. Keep dialogue/pointer route
+   available. No new resource loader, source-refusal matrix or native producer.
+5. In the same connected route, ordinary walking settles (not moving/turning,
+   current_cell==destination), current-camera dialogue remains usable, and
    visible clean Quit returns mainloop/destroys root/stops timers/audio as
-   applicable. Record actual Quit mechanism, full-root settled screenshots,
-   HWND/PID/TID/title/geometry gates, finite execution pre/post source/config/
-   consumed-input pins and lazy imports. No exhaustive audit/new checker floor.
-
-Tests/fixtures alone are intermediate; actual intended-consumer keyboard drive
-is required. Reuse retained gate/settlement/cleanup/finite-pin conventions,
-but do not inherit obsolete C092/C093 assertions or whole fault matrices.
-Group source/caller work, implementation and consumer proof into meaningful
-milestones; no iteration per arm or quota of three starts.
+   applicable. Record actual input versus direct probes/Quit mechanism,
+   full-root settled screenshots, HWND/PID/TID/title/geometry gates and finite
+   execution pre/post source/config/consumed-input pins, lazy imports and any
+   post-run observer corrections. No exhaustive audit/new checker floor.
 
 ## Boundaries and handoff
 
-Review at N3/by1424 or early only on achieved outcome, material route/scope
-invalidation, necessary protected-file change or repeated equivalent failures
-without useful in-plan alternative. At10 starts close honestly/reselect.
-No renamed parked combat/equipment/door/travel/native-admission campaign.
-No new save codec/schema, page/roster injection, polling, app, native game or
-debugger producer required. Calculated CAPTURED/ADMITTED/PORT_ONLY only.
-Optimization UNMEASURED; no CPU/cost benefit asserted.
+No new party command, order code, AI tick, combat/follow/movement rule, checkpoint
+schema, ownership/admission recovery, native game/debugger input or parked
+trade/door/travel/equipment/actor campaign. Reuse accepted functionality, not
+new subsystem prerequisites. This adds live player feedback, not simulated
+companion gameplay. Optimization UNMEASURED unless a matched comparison exists.
 
-Use automation.host_paths and guarded project_root; writable runtime only
-disposable/work. Existing STOP/pause/mode/single-primary/role/driver/input and
-protected-root rules unchanged; only operator clears STOP. The latest explicit
-viewer-input message named C089, not C094. Attempt4's exact target gates do not
-prove broader consent; no retroactive C094-specific authorization claim.
-Do not repeat foreground-confirmation requests. Future input requires fresh
-common mode/STOP/ownership/target/intervention gates; use independent background
-work if current rules forbid input. No reviewer input or new approval policy.
+Review at N3/by1425 or early only on achieved outcome, materially invalidated
+route/scope, necessary protected-file change or repeated equivalent failures
+with no useful in-plan alternative. At10 starts close honestly/reselect.
+Default may repair local observer/route issues within scope without review.
 
-Latest review: `reviews/review-RE-C094-r2.md`, revise_approach, acceptance false.
-Verbatim r1/r2 plans, pre-revision REPORTS and cycle-open dispositions:
-`reviews/archive/RE-C094/`. Recovery:
-`reviews/transitions/RE-C094-r2-to-r3.pre-revision.json`.
-Ready REVISION receipt LAST: `reviews/transitions/RE-C094-r2-to-r3.json`.
-Default verifies authentic strategist bridge and verify-revision, aligns sole
-STATE/NEXT at1421 without losing1411/history/lessons, then applies revise.
-Preserve both canonical COMPLETED reports; qualify only full-cycle acceptance.
-No closed-cycle activation, reporter, reset, second primary or driver change.
-Continue only the existing authorized native driver after all common live gates.
+Resolve automation.host_paths; intentional writes inside guarded project_root,
+game runtime changes only disposable/work. Common mode/STOP/pause/ownership/
+single-primary/specialist/target/intervention rules unchanged; only operator
+clears STOP. C089 viewer clearance is not retroactive C095 consent. Future input
+uses live standing-authorization/common gates, no repeated foreground requests.
+If input is currently forbidden, do independent background-safe work.
+
+Latest review: `reviews/review-RE-C094-r3.md`.
+Final C094r3 plan/ALL reports/closure: `reviews/archive/RE-C094/`.
+Recovery: `reviews/transitions/RE-C094-to-RE-C095.pre-transition.json`.
+Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C094-to-RE-C095.json`.
+Required C094 reporter inputs: `reviews/archive/RE-C094/reporter-inputs.json`.
+Default verifies authentic strategist bridge and verify-transition, aligns
+sole STATE/NEXT at1422 preserving1411/history/lessons, activates C095, then ONE
+verified @task closed-C094 report with fresh parent-clock UTC/ack BEFORE1423.
+No reviewer activation/dispatch, new primary/driver or whole-project completion.
