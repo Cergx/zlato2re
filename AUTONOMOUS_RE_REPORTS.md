@@ -267,3 +267,22 @@ party/policy/item commands.
 Calculated PORT_ONLY only; native selected-reply behavior unclaimed.
 G2/G5/G6/project incomplete. Review by1447.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1447, "iteration_id": "Iteration1447", "cycle_id": "RE-C097", "started_utc": "2026-10-30T09:30:46.172923+00:00"} -->
+
+<!-- re-report {"iteration": 1447, "iteration_id": "Iteration1447", "cycle_id": "RE-C097", "outcome": "completed", "body_sha256": "5168949cbeeaa1abf4d0f392b994313fc606c76d54ac9190e26b7ab08311fe1b"} -->
+# Iteration 1447 (RE-C097 r4) — joined natural+fault wrapper child: COMPLETED
+
+ONE fully observed ordinary wrapper child (`fault_child.py` observer-side
+signature-scoped one-shot on the shared 15088 effect edge) ran the full
+natural route: order(3,1,1)->0x238 code1, Save 1208B `d2b9928e3703`,
+Restart, Load (refusal then strict join), re-entry/removal, talk NEW point,
+15088 fault-refusal (full record + bytes preserved), same-row retry applied
+0x3AF0 (member retained, povtor 10.0, code1, close), in-harness evaluator
+recompute on the observed inputs joined with the observed outcome
+(`CSCRIPT_CALCULATED`, keys [], close True, writes [[povtor 10.0]]), then
+walk/pan/talk/dismiss/closed-refusal, clean quit, plus absent-EOF control.
+8/8 checks PASS (PIDs 21164/17516); pins_before==pins_after; baseline
+stable. Evidence `evidence/product-iteration-1447.json`; record
+`runs/iteration1447-c097-r4-joined/acceptance.json`.
+<!-- /re-report -->
