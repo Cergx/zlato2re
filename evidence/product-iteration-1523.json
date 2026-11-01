@@ -1,0 +1,25 @@
+{
+ "cycle": "RE-C116",
+ "iteration": 1523,
+ "group": 2,
+ "kind": "r1-token-phrase-reachability",
+ "recorded_utc": "2026-11-02T21:50:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. The reachability of the six value-token phrases was tested with a fired control, and the apparent level-package hits were shown to be compressed-byte coincidences.",
+ "acceptance": {
+  "question": "are the six value-token phrases (6913, 16325, 16305, 10258, 10260, 10261) referenced by any packaged script, i.e. is 1522's capability reachable?",
+  "scripts_pak": {"method": "search each member for the little-endian dword of each key",
+                  "target_hits": 0,
+                  "control": {"keys": [886, 892, 6645, 4391], "hits": {"886": 127, "892": 125}},
+                  "verdict": "the target keys are ABSENT from scripts.pak while the control keys fire hundreds of times — so the method works and the absence is real"},
+  "levels_pak": {"target_member_hits": 109,
+                 "extensions": {".csx": 113, ".jpg": 6},
+                 "noise_control": {"method": "three random 6-key sets of comparable magnitude over the same 8,454 .csx members",
+                                   "hits": [325, 379, 303]},
+                 "verdict": "**refuted as coincidence**: 109 target hits sit BELOW the 303-379 noise floor, so the .csx occurrences are compressed-byte coincidences, not references"},
+  "initial_mistake_caught": "the first pass searched keys as ASCII text and found 0 for the target AND for the 886 control; that control failure is what prompted the dword search, and then the noise control is what refuted the levels.pak hits",
+  "conclusion": "no packaged script references the six value-token phrases with any confirmed method, so 1522's expansion is currently LATENT capability rather than a reachable surface",
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1523, "state_lesson_count": 136, "state_max_lesson": 136}
+}

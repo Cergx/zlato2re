@@ -101,3 +101,46 @@ None of the six token-bearing phrases is on the Zemfira RL_5 graph, so today thi
 is capability rather than a visible difference: it removes the dead end where such
 a page would previously have raised and shown nothing.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1523, "iteration_id": "Iteration1523", "cycle_id": "RE-C116", "started_utc": "2026-11-01T21:41:01.092064+00:00"} -->
+
+<!-- re-report {"iteration": 1523, "iteration_id": "Iteration1523", "cycle_id": "RE-C116", "outcome": "completed", "body_sha256": "265bc90e696f5d8c6bc3758563215f449ef5e818c7990e43a9f9d18b4fa94113"} -->
+# Iteration 1523 — RE-C116 r1: reachability of the value-token phrases
+
+Outcome: COMPLETED (negative result with two fired controls; no product change).
+
+## Question
+
+Are the six value-token phrases (6913, 16325, 16305, 10258, 10260, 10261) referenced
+by packaged scripts — i.e. is 1522's expansion reachable?
+
+## `scripts.pak` — real absence
+
+Searching each member for the little-endian dword of each key:
+
+| keys | hits |
+|---|---|
+| targets 6913/16325/16305/10258/10260/10261 | **0** |
+| control 886 / 892 (Zemfira graph) | **127 / 125** |
+
+The control fires hundreds of times, so the method works and the absence is real.
+
+## `levels.pak` — refuted as coincidence
+
+A first pass showed 109 member hits (`.csx` 113, `.jpg` 6). A **noise control** —
+three random six-key sets of comparable magnitude over the same 8,454 `.csx`
+members — produced **325, 379, 303** hits. The target count sits *below* the noise
+floor, so those occurrences are compressed-byte coincidences, not references.
+
+## How the mistakes were caught
+
+1. The first search used ASCII text and found 0 for the target *and* for the 886
+   control — a failed control, which is what forced the dword search.
+2. The dword search then produced the misleading `levels.pak` hits, which the noise
+   control refuted.
+
+## Conclusion
+
+No packaged script references the six value-token phrases by any confirmed method.
+1522's expansion is therefore **latent capability**, not a reachable surface.
+<!-- /re-report -->
