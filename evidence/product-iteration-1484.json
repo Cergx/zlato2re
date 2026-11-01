@@ -1,0 +1,22 @@
+{
+ "cycle": "RE-C109",
+ "iteration": 1484,
+ "group": 2,
+ "kind": "r1-sheet-neighbourhood-scan",
+ "recorded_utc": "2026-11-01T13:44:30+00:00",
+ "outcome": "COMPLETED",
+ "change": "Input tool only: `SAMPLE8` step that reads 0x1800 bytes around each base-sheet address and lists dwords in {15, 22, 14, 11, 9, 47} (PROCESS_VM_READ only). No product code changed.",
+ "acceptance": {
+  "run": {"run_dir": "runs/20261101T134306.958659Z-input-17ad2d42", "pid": 9732, "steps": 5, "status": "COMPLETED"},
+  "scan": {
+   "window": "0x1800 bytes around each of the four base-sheet addresses",
+   "value_counts": {"11": 25, "9": 16, "14": 13, "15": 11, "22": 2, "47": 0},
+   "derived_reputation_47_present": false,
+   "contiguous_derived_sequence": false
+  },
+  "observation": "the neighbourhood of the stored base sheet contains scattered small integers that also occur as attribute values, but 47 never appears and no contiguous derived sequence [15, 22, 14, 11, 9] exists in any window",
+  "conclusion": "the derived sheet is not cached next to the base record either; the displayed values are produced transiently at draw time. The 51 -> 47 transform stays unexplained with exact evidence, and no product defect is established.",
+  "counts": {"runs": 1, "windows": 4, "hits": 67, "product_files_changed": 0}
+ },
+ "state_integrity": {"recorded_at_iteration": 1484, "state_lesson_count": 136, "state_max_lesson": 136}
+}

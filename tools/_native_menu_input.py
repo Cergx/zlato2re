@@ -836,6 +836,37 @@ def main():
                 })
             elif name == "DOUBLE":
                 sent = _double_click(hwnd, x, y)
+            elif name == "SAMPLE8":
+                base = [8, 11, 20, 13, 9, 7, 11, 51, 19389, 13, 91]
+                needle = b"".join(struct.pack("<i", v) for v in base)
+                k = C.WinDLL("kernel32", use_last_error=True)
+                k.ReadProcessMemory.argtypes = [W.HANDLE, C.c_void_p, C.c_void_p,
+                                                C.c_size_t, C.POINTER(C.c_size_t)]
+                k.ReadProcessMemory.restype = W.BOOL
+                handle = _process_open_read(game_pid)
+                report = {"sampler": "neighbourhood dword scan, PROCESS_VM_READ only",
+                          "window": "0x1800 bytes around each base address", "rows": []}
+                try:
+                    addrs, _chunks = _scan_process(handle, needle, max_hits=4)
+                    for addr in addrs:
+                        start = max(addr - 0xC00, 0)
+                        size = 0x1800
+                        buf = C.create_string_buffer(size)
+                        read = C.c_size_t(0)
+                        if not k.ReadProcessMemory(handle, C.c_void_p(start), buf, size,
+                                                   C.byref(read)):
+                            continue
+                        data = buf.raw[: read.value]
+                        hits = []
+                        for off in range(0, max(1, len(data) - 4), 4):
+                            value = struct.unpack_from("<i", data, off)[0]
+                            if value in (15, 22, 14, 11, 9, 47):
+                                hits.append({"offset": hex(start + off), "value": value})
+                        report["rows"].append({"base": hex(addr), "hits": hits[:24],
+                                               "hit_count": len(hits)})
+                finally:
+                    C.WinDLL("kernel32").CloseHandle(handle)
+                manifest.setdefault("sheet_neighbourhood", []).append(report)
             elif name == "SAMPLE7":
                 base = [8, 11, 20, 13, 9, 7, 11, 51, 19389, 13, 91]
                 needle = b"".join(struct.pack("<i", v) for v in base)

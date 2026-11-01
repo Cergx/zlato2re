@@ -122,3 +122,44 @@ leave no readable trace. No product defect is established; nothing was changed.
 `cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
 `base`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1484, "iteration_id": "Iteration1484", "cycle_id": "RE-C109", "started_utc": "2026-11-01T13:43:06.561654+00:00"} -->
+
+<!-- re-report {"iteration": 1484, "iteration_id": "Iteration1484", "cycle_id": "RE-C109", "outcome": "completed", "body_sha256": "8fd090ca889c0e5737472ecb2f79fc2b1bca2e9a629a983169e6e96a044cde1b"} -->
+# Iteration 1484 — RE-C109 r1 sheet neighbourhood scan
+
+Outcome: COMPLETED (no derived cache near the base record; no product change).
+
+## Run
+
+`runs/20261101T134306.958659Z-input-17ad2d42`, pid 9732, 5 steps: slot load,
+character screen, then `SAMPLE8` — read 0x1800 bytes around each base-sheet
+address and list dwords in {15, 22, 14, 11, 9, 47}.
+
+## Result
+
+| value | occurrences in the four windows |
+|---|---|
+| 11 | 25 |
+| 9 | 16 |
+| 14 | 13 |
+| 15 | 11 |
+| 22 | 2 |
+| **47** | **0** |
+
+No contiguous derived sequence `[15, 22, 14, 11, 9]` exists in any window.
+
+## Conclusion
+
+The derived sheet is not cached next to the stored base record either: the
+windows hold only scattered small integers that also occur as attribute values,
+and the displayed reputation 47 never appears there. The displayed values are
+produced transiently at draw time; the 51→47 transform stays unexplained with
+exact evidence, and no product defect is established.
+
+## Cleanup
+
+`COMPLETED`, `hkcu_restored: true`, `disposable_reset_after: true`,
+`cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
+`base`.
+<!-- /re-report -->
