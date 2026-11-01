@@ -1,4 +1,44 @@
-# Autonomous RE global plan (RE-C105 closed — RE-C106 active)
+# Autonomous RE global plan (RE-C106 closed — RE-C107 active)
+
+**RE-C106 CLOSED PARTIAL finalr1/G2**, acceptance_met:false,
+project_complete:false. All THREE canonical COMPLETED starts/reports
+1473–1475 remain preserved verbatim; no unfinished/failed/partial/
+interrupted/research-only IDs. Original/review baseline 1472, interval
+3/3, seven ceiling starts intentionally unused. No r2.
+
+1473 visible join (pid 15572, 11 steps to the 15088 close, second portrait
+at (40,105)) puts **Zemfira 44/44** in the status bar → roster MATCH.
+1474 enumerates both portraits (pid 17888, 12 steps: Ilon 99/99 top,
+Zemfira 44/44 second); Save#2 lists Zemfira only — recorded as a **scope
+difference** (native full mid-game save vs port RL_5 scenario party), not a
+product defect. 1475 (pid 2348, 5 steps: top portrait selects Zemfira,
+second is the armored hero, character screen Cergx 80/80 L20) falsifies
+position mapping in the same save — order and non-hero occupant are **not
+stable between runs** — so only "a Zemfira portrait is present" is stable
+→ roster join **PARTIAL_MATCH**. Overrides 10.0/2.0 MATCH (C104);
+policies/flags/spatial UNOBSERVABLE. Zero product files changed in all
+three starts; zero defects; cleanup clean (hkcu_restored, work==base).
+Optimization UNMEASURED.
+
+Honest limit: only presence is stable; portrait order and non-hero
+occupancy vary run to run from the same save; policies/policy_flags and
+spatial fields have no byte decode; no actor/AI/audio claim; G2/G5/G6 and
+the whole project remain incomplete.
+
+Review: `reviews/review-RE-C106-r1.md`. Verbatim finalr1 plan/ALL THREE
+reports/closure/reporter inputs: `reviews/archive/RE-C106/`.
+Recovery:
+`reviews/transitions/RE-C106-to-RE-C107.pre-transition.json`.
+Ready genuine-cycle receipt LAST:
+`reviews/transitions/RE-C106-to-RE-C107.json`. Default verifies
+authentic bridge/actual agent_id, verify-transition, aligns sole
+STATE/NEXT at 1475 preserving 1473–1475 canonical COMPLETED bodies,
+Iteration1411/history/136 lessons/all accounting, then activates
+successor. ONE verified existing @task C106 reporter with fresh
+parent-clock UTC/unique result/ack BEFORE 1476. No reviewer
+activation/dispatch.
+
+# Autonomous RE global plan (prior: RE-C105 closed — RE-C106 active; superseded by RE-C106 close above)
 
 **RE-C105 CLOSED PARTIAL finalr1/G2**, acceptance_met:false,
 project_complete:false. All THREE canonical COMPLETED starts/reports
