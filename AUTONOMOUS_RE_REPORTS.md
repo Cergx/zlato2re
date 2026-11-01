@@ -84,3 +84,38 @@ Next lever for 1486: find the consumer of the proxy (the code reading
 `[eax+0xac]` or the `+0x30` table) and look for a reputation modifier applied
 before the text is formatted.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1486, "iteration_id": "Iteration1486", "cycle_id": "RE-C110", "started_utc": "2026-11-01T14:11:51.126823+00:00"} -->
+
+<!-- re-report {"iteration": 1486, "iteration_id": "Iteration1486", "cycle_id": "RE-C110", "outcome": "completed", "body_sha256": "b50b18e981983b7eb19632e7409df20559e60105968b035335afad1e7e7bd049"} -->
+# Iteration 1486 — RE-C110 r1 label-string search (inconclusive)
+
+Outcome: COMPLETED (inconclusive; the positive control failed, so the zero is
+not a finding).
+
+## Search
+
+`Слава` in four encodings (cp1251 `d1ebe0e2e0`, cp866 `91aba0a2a0`,
+utf-16-le, koi8-r) over `Client.dll`, `Server.dll` and all sixteen
+`Data/*.pak` archives: **no hits**.
+
+## Positive control — FAILED
+
+The same search for strings that are visibly on the character screen —
+`Характеристики`, `Навыки` — also returns **0 hits** in raw cp1251. The raw byte
+scan therefore cannot see these UI strings at all (compressed or differently
+encoded resources), so the missing `Слава` says nothing about where the label
+comes from.
+
+## Attempted next step (not completed)
+
+Decompressing `sdb.pak` entries and searching there: `pak_reader.read_index`
+returned a shape the ad-hoc probe did not handle, and the probe was abandoned
+rather than guessed at.
+
+## Consequence
+
+The label-string route is inconclusive. The derivation-site join needs a correct
+pak/sdb text extraction or a code-side anchor, not this raw search. No product
+change.
+<!-- /re-report -->

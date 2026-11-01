@@ -1,0 +1,21 @@
+{
+ "cycle": "RE-C110",
+ "iteration": 1486,
+ "group": 2,
+ "kind": "r1-label-string-search-inconclusive",
+ "recorded_utc": "2026-11-01T14:15:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product or tool change; read-only string search plus an attempted positive control.",
+ "acceptance": {
+  "needles": {"word": "Слава", "encodings": {"cp1251": "d1ebe0e2e0", "cp866": "91aba0a2a0", "utf-16-le": "21043b04300432043004", "koi8-r": "f3ccc1d7c1"}},
+  "scanned": {"binaries": ["Client.dll", "Server.dll"], "archives": "all sixteen Data/*.pak files"},
+  "result": "no occurrence of the label in any of the four encodings in either binary or in any of the sixteen archives",
+  "positive_control": {"needles": ["Характеристики", "Навыки"], "encoding": "cp1251", "hits": 0,
+                        "verdict": "FAILED — none of the Russian UI strings that are visibly on the character screen appears in raw cp1251 in these files"},
+  "interpretation": "the failed positive control means the raw byte search cannot see these UI strings at all (the resources are compressed or encoded differently), so the zero hit for Слава is NOT informative: this start neither locates nor excludes the label source",
+  "attempted_next_step": {"method": "decompress sdb.pak entries and search there", "status": "not completed — `pak_reader.read_index` returned a shape the ad-hoc probe did not handle, and the probe was abandoned rather than guessed at"},
+  "conclusion": "the label-string route is inconclusive; the C110 derivation-site join needs either a correct pak/sdb text extraction or a code-side anchor, not this raw search",
+  "counts": {"files_scanned": 18, "encodings": 4, "hits": 0, "positive_control_passed": false, "product_files_changed": 0}
+ },
+ "state_integrity": {"recorded_at_iteration": 1486, "state_lesson_count": 136, "state_max_lesson": 136}
+}
