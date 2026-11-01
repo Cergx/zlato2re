@@ -54,3 +54,40 @@ incomplete; optimization UNMEASURED.
 UA-C023-ATTACH optional/dormant; UA-OMO-VERSION fulfilled; no user-only blocker.
 LOOP/roles/drivers/STOP/pause/mode/owner/input/protected roots unchanged;
 only operator clears STOP; C089 clearance is not perpetual.
+
+<!-- re-start {"iteration": 1453, "iteration_id": "Iteration1453", "cycle_id": "RE-C099", "started_utc": "2026-11-01T05:52:00.990920+00:00"} -->
+
+<!-- re-report {"iteration": 1453, "iteration_id": "Iteration1453", "cycle_id": "RE-C099", "outcome": "completed", "body_sha256": "9847beec1a7f91b1efb1b83afc8d963daaa555dc4da20a4f44115e0b38d21384"} -->
+# Iteration 1453 (RE-C099 r1) — reunion boundary in the real Tk viewer: COMPLETED
+
+**Implementation.** `replay/input_play.py:_rl5_checkpoint_reentry_kind` now
+admits the same bounded `'reunion'` kind as the terminal
+(`L23_zevfira_povtor=10.0`, optionally with `HeroHasParty=2.0`, member
+present). No new slot/schema and no gate widening. The viewer already wrote
+any settled closed checkpoint; this makes the reunion save loadable, and the
+completed state re-enters the authored page 886 because `povtor` reads 10.0.
+
+**Real-Tk consumer proof at both fitted scales** (1 → 1024×768, 2 →
+512×384), one real viewer per run, ordinary widgets only (Save/Load buttons,
+ground-click marker, calculated choice buttons; no product callback
+replaced):
+
+order(4391→4443→568) → Save#1 (1208 B, `d2b9928e3703`, authored return,
+code1 kept) → page 886 → 6645 → 900 removal → 15090 → 15088 reunion close →
+**Save#2 writes 1252 B `a0271ca907d3`** (`povtor=10.0`, `HeroHasParty=2.0`,
+member, code1) → faulted Load (named one-shot on the shared Load edge)
+refused with the checkpoint bytes unchanged → retried Load applied,
+classified `'reunion'` → **Save#3 byte-identical to Save#2** (exact
+restore) → page 886 re-entry → dismiss → visible Quit. A no-Save companion
+per scale leaves its checkpoint absent. 13/13 checks per scale, 4/4 per
+companion, 9 screenshots per scale, finite pins stable (product, harness,
+PAKs, scenarios, name capture, host config, configured save).
+
+Tests: 92/92 across the checkpoint/delivery/terminal modules, including the
+new `tests/test_rl5_checkpoint_boundary.py` (viewer/terminal classifier
+parity) and the C098 reunion round-trip regression.
+
+Records: `runs/iteration1453-c099-tk-viewer/acceptance.json`,
+`viewer-scale{1,2}/{acceptance.json,acceptance-companion.json,screenshots}`,
+`evidence/product-iteration-1453.json`.
+<!-- /re-report -->

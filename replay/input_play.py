@@ -5098,6 +5098,16 @@ def _rl5_checkpoint_reentry_kind(party_members, session_overrides,
             and type(overrides[ZEMFIRA_PARTY_FLAG]) is float
             and overrides[ZEMFIRA_PARTY_FLAG] == 2.0):
         return 'party_repeat'
+    if (set(overrides) in ({'L23_zevfira_povtor'},
+                           {'L23_zevfira_povtor', ZEMFIRA_PARTY_FLAG})
+            and type(overrides['L23_zevfira_povtor']) is float
+            and overrides['L23_zevfira_povtor'] == 10.0
+            and (ZEMFIRA_PARTY_FLAG not in overrides
+                 or (type(overrides[ZEMFIRA_PARTY_FLAG]) is float
+                     and overrides[ZEMFIRA_PARTY_FLAG] == 2.0))):
+        if members != (ZEMFIRA_PERSON_ID,):
+            raise ValueError('checkpoint roster is outside the supported boundary')
+        return 'reunion'
     raise ValueError('checkpoint overrides are outside the supported close boundaries')
 
 

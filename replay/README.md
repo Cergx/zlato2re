@@ -1733,6 +1733,22 @@ No new slot, schema or gate widening. Joined acceptance:
 `runs/iteration1452-c098-r2-producer/acceptance.json`; regression test
 `tests/test_zemfira_terminal.py::test_post_reunion_state_is_a_savable_round_trip_boundary`.
 
+Iteration1453 (RE-C099 r1) admits the same `reunion` boundary in the
+ordinary Tk RL_5 viewer classifier
+(`replay/input_play.py:_rl5_checkpoint_reentry_kind`), so a reunion save
+written by the viewer's own Save control is loadable by its own Load
+control. The real viewer was driven at both fitted scales: order
+(4391→4443→568) → Save#1 (authored return, code1 kept) → 886 → 6645 → 900
+removal → 15090 → 15088 reunion close → Save#2 (`povtor=10.0`,
+`HeroHasParty=2.0`, member, code1) → faulted Load refused with bytes
+unchanged → retried Load applied (kind `reunion`) → Save#3 byte-identical
+to Save#2 → authored page 886 again → dismiss → visible Quit; a no-Save
+companion leaves its checkpoint absent. Both scales (1024×768 and
+512×384) passed 13/13 checks with nine screenshots each; classifier
+parity with the terminal is pinned by
+`tests/test_rl5_checkpoint_boundary.py`. Acceptance:
+`runs/iteration1453-c099-tk-viewer/acceptance.json`.
+
 Iteration1306 (RE-C075 r2) exercised code0→code1/retained-flag1→900
 and a fresh reader, plus an atomic `os.replace` failure and guarded-source
 recovery. **Superseded qualification:** the fault arm called private session
