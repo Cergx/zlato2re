@@ -1,0 +1,25 @@
+{
+ "cycle": "RE-C113",
+ "iteration": 1507,
+ "revision": 3,
+ "group": 2,
+ "kind": "r3-array-maintenance",
+ "recorded_utc": "2026-11-02T19:09:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. The allocator at 0x14047438 is the wpn_gun class's array-maintenance code, and the entry-class comparison scan is recorded as inconclusive after its control failed.",
+ "acceptance": {
+  "allocation_site": {
+   "address": "0x14047438",
+   "reachability": "no `call 0x14047438` anywhere and no data dword equal to it, so it is reached by fall-through — it is part of a larger routine, not a separate function",
+   "surrounding": "`mov ebp,[obj+0x7c]; test; je; call [edx+8]` (free the old array), `mov [edx+0x7c],0`, `mov [ebp+0x78],esi` (set count), then `lea ebp,[esi+esi*4]; lea eax,[ebp+ebp]; add eax,eax` = count*20, `call [edx+4]` (allocate), `mov [obj+0x7c],eax`, `rep stosd` (zero), then a 20-byte-stride copy loop from `[esi+ebp*4+4]`"},
+  "meaning": "this is the class's assign/copy routine that rebuilds the +0x78/+0x7c entry array; entries are copied verbatim, so no class-id logic lives here",
+  "comparison_scan": {
+   "attempt": "look for `cmp [reg+0xc], 0x41 / 0x81 / 0x44 / 0xb` to find entry-class dispatch",
+   "hits": 0,
+   "control": "a generic control for `cmp [reg+0xc], <any imm>` also returns 0 across the whole Server.dll, while 19 `cmp` instructions do touch `[reg+0xc]` against register operands",
+   "verdict": "**inconclusive**, not a negative: the matcher never fires in this binary, so the absence says nothing about how entry classes are dispatched"
+  },
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1507, "state_lesson_count": 136, "state_max_lesson": 136}
+}

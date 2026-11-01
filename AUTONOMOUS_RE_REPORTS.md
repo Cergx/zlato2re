@@ -342,3 +342,43 @@ entries, and 65/129 are entry types inside it.
 The count/pointer pair mapping to serialized +0x20/+0x24 is consistent with the
 save block layout established in 1505.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1507, "iteration_id": "Iteration1507", "cycle_id": "RE-C113", "started_utc": "2026-11-01T19:04:51.935882+00:00"} -->
+
+<!-- re-report {"iteration": 1507, "iteration_id": "Iteration1507", "cycle_id": "RE-C113", "outcome": "completed", "body_sha256": "d83c0f1f9591e9512756cf7e241ed46b8d0a53fba495b6b699067705e3a0966f"} -->
+# Iteration 1507 — RE-C113 r3: array maintenance and a failed control
+
+Outcome: COMPLETED (allocation site characterised; a scan recorded as inconclusive
+because its control failed; no product change).
+
+## `0x14047438` is array maintenance, not a separate function
+
+There is **no** `call 0x14047438` anywhere and **no** data dword equal to it, so it
+is reached by fall-through inside a larger routine. The surrounding code is the
+class's assign/copy path:
+
+```
+mov ebp,[obj+0x7c]; test ebp,ebp; je …
+call [edx+8]                      ; free the old array
+mov [edx+0x7c],0
+mov [ebp+0x78],esi                ; set the count
+lea ebp,[esi+esi*4]               ; count*5
+lea eax,[ebp+ebp]; add eax,eax    ; count*20
+call [edx+4]                      ; allocate
+mov [edx+0x7c],eax                ; store the pointer
+rep stosd                         ; zero the array
+…                                 ; 20-byte-stride copy from [esi+ebp*4+4]
+```
+
+Entries are copied **verbatim**, so no class-id logic lives here.
+
+## Inconclusive scan (control failed)
+
+Looking for `cmp [reg+0xc], 0x41 / 0x81 / 0x44 / 0xb` to find entry-class
+dispatch returns 0 hits — but a generic control for `cmp [reg+0xc], <any imm>`
+**also returns 0 across the whole Server.dll**, while 19 `cmp` instructions do
+touch `[reg+0xc]` against register operands.
+
+Verdict: **inconclusive**, not a negative. The matcher never fires in this binary,
+so the absence says nothing about how entry classes are dispatched.
+<!-- /re-report -->
