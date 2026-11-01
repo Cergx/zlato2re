@@ -1,0 +1,29 @@
+{
+ "cycle": "RE-C113",
+ "iteration": 1503,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-block-interior",
+ "recorded_utc": "2026-11-01T18:34:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. The header→entry adjacency is verified for every entry run, the header count is corrected upward by the alignment trap, and only a minority of headers begin an entry list.",
+ "supersedes": {"iterations": [1502],
+                "claim": "131 headers, and the entry lists sit inside 196-byte blocks",
+                "replacement": "227 headers under a byte-aligned scan (the dword-aligned count missed the unaligned ones); all nine entry runs do sit at header+20, but only 26 of the 227 headers are followed by an entry list",
+                "cause": "the same alignment trap as 1500: the body origin is not 4-aligned, so headers inside variable-length payloads land on odd offsets"},
+ "acceptance": {
+  "header_scan": {"dword_aligned": 131, "byte_aligned": 227},
+  "adjacency": {"runs_checked": [4836, 27220, 27536, 29128, 31657, 33667, 33923, 50879, 51143],
+                "all_preceded_by_header_at_minus20": true,
+                "headers_followed_by_entry_at_plus20": 26},
+  "worked_example": {"run": 31657, "header": "(10251, 1, 100, 0, 0) at 31637",
+                     "note": "31637 is 1 mod 4, so the dword-aligned header scan could not see it"},
+  "block_content_variety": {"samples": [[31577, [0, 0, 8, 672291336, 5]], [31617, [3, 200, 1065353216, 2356, 1788]],
+                                        [33627, [302, 2079, 303, 2368, 541]], [33883, [10204, 507604880, 10205, 2369, 554]],
+                                        [50819, [0, 19, 0, 15, 0]]],
+                             "reading": "most headers are followed by structured payloads (item-like numeric tuples), not by entry lists"},
+  "grammar": "block = header `[object_id][n][100][0][0]` (20 B) + variable payload; the payload begins with a 20-byte entry list in 26 of 227 cases",
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1503, "state_lesson_count": 136, "state_max_lesson": 136}
+}

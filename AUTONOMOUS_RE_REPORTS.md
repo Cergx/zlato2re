@@ -165,3 +165,49 @@ The hero body is a 196-byte-block array (exact dominant stride), each block
 starting `[object_id][count-ish][100][0][0]`; the 20-byte entry lists sit inside
 these blocks. 1501's "owner list" framing was one level too low.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1503, "iteration_id": "Iteration1503", "cycle_id": "RE-C113", "started_utc": "2026-11-01T18:29:38.114102+00:00"} -->
+
+<!-- re-report {"iteration": 1503, "iteration_id": "Iteration1503", "cycle_id": "RE-C113", "outcome": "completed", "body_sha256": "3ae1ad98b395c405fdf0fa809ba117e85b0a7ec0cc2f407871a2d694a7eca60b"} -->
+# Iteration 1503 — RE-C113 r2: block interior
+
+Outcome: COMPLETED (adjacency verified, header count corrected, entry lists are a
+minority payload; no product change).
+
+## Supersession (1502)
+
+1502 reported 131 headers and read the entry lists as living inside 196-byte
+blocks. Under a **byte-aligned** scan there are **227** headers — the same
+alignment trap as 1500, because the body origin is not 4-aligned.
+
+## Adjacency
+
+All nine entry runs are preceded by a header at exactly −20:
+
+| run | header at −20 |
+|---|---|
+| 4836 | `(10246, …)` |
+| 27220 | `(10247, 1, 100, 0, 0)` |
+| 27536 | `(10247, …)` |
+| 29128 | `(10247, …)` |
+| 31657 | `(10251, 1, 100, 0, 0)` |
+| 33667 | `(10254, …)` |
+| 33923 | `(10254, …)` |
+| 50879 | `(10254, …)` |
+| 51143 | `(10255, …)` |
+
+31637 is `1 mod 4`, which is exactly why the dword-aligned scan could not see that
+header.
+
+Only **26 of 227** headers are followed by an entry list at +20. The rest lead
+into structured payloads, e.g. `(0, 0, 8, 672291336, 5)`, `(3, 200, 1065353216,
+2356, 1788)`, `(302, 2079, 303, 2368, 541)`, `(10204, 507604880, 10205, 2369,
+554)` — item-like numeric tuples.
+
+## Grammar
+
+```
+block = [object_id][n][100][0][0]   (20 B header)
+      + variable payload            (begins with a 20-byte entry list in 26/227 cases)
+```
+<!-- /re-report -->
