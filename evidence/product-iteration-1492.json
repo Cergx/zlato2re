@@ -1,0 +1,32 @@
+{
+ "cycle": "RE-C112",
+ "iteration": 1492,
+ "group": 2,
+ "kind": "r1-static-chain-join",
+ "recorded_utc": "2026-11-01T17:05:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. Static join of the C110/C111 chain: disassembled the two downstream sites and ran two full-binary scans (float and integer) for a modifier add on the sheet offsets the reader writes.",
+ "acceptance": {
+  "chain_sites": {
+   "0x12040CF4": "8-case command dispatcher: `mov eax,[ebp+8]; lea edx,[eax-1]; cmp edx,7; ja 0x12040F0C; mov edx,[eax*4+0x121262D0]; jmp edx`, case bodies allocate and call helpers — not a formatter",
+   "0x12047C4C": "`mov eax,[esp+4]; mov [ecx+0x98],eax; ret 4` — the key setter of the id-keyed registry object; neighbours `[ecx+0xa8]`, `[ecx+0xa4]`, `[ecx+0x9c]`, `[ecx+0xa0]` are one-instruction getters — not a formatter"
+  },
+  "scans": {
+   "float": {
+    "client": {"instructions": 253148, "register_base_fadd_fsub_4_to_0x30": 2,
+               "sites": ["0x120129C6 fsub dword ptr [edi+0x14]", "0x1202FB54 fadd dword ptr [ebx+0x14]"],
+               "context": "both sit in x87 float-to-int formatting blocks (fnstcw/fistp rounding); 0x1202FB54 follows a call to 0x1202F8A4"},
+    "server": {"instructions": 135153, "register_base_fadd_fsub_4_to_0x30": 2,
+               "sites": ["0x14064414 fadd qword ptr [ebx+0x10]", "0x1406449C fadd qword ptr [ebx+0x10]"]}
+   },
+   "integer": {"client": {"reg_plus_0xac_refs": 219, "add_sub_on_sheet_offsets_within_80_insns": 40,
+                          "sample": ["0x1200B78B add eax,[ecx+0x10]", "0x12028554 sub esi,[eax+0xc]", "0x1202855D sub ebx,[eax+0x10]", "0x120285BA sub esi,[eax+0x1c]", "0x120285C3 sub ebx,[eax+0x20]"]}}
+  },
+  "controls": {"decoder": "388,301 instructions decoded across both binaries with section-mapped decoding",
+               "matcher_fires": "the same displacement set returns 30 float hits (stack-relative) and 40 integer candidates, so a zero result for register-based adds at sheet offsets is measured, not scanner blindness"},
+  "interpretation": "no code in Client.dll or Server.dll adds a modifier to the sheet-shaped record on the reader path: the only register-based float ops at those offsets are 4 sites in x87 formatting blocks, and the integer candidates are unrelated arithmetic. The derived sheet ([8,15,22,14,11,9,11], reputation 47) stays unbound, and the 51->47 transform remains unexplained.",
+  "limits": "callers of the two float sites were not walked, so 'not on the reader path' is bounded by their context, not by a full xref closure",
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1492, "state_lesson_count": 136, "state_max_lesson": 136}
+}

@@ -55,3 +55,45 @@ C097/C096 CLOSED PARTIAL unchanged. C095/C094/C093 remain CLOSED COMPLETED. Calc
 UA-C023-ATTACH optional/dormant; UA-OMO-VERSION fulfilled; no user-only blocker.
 LOOP/roles/drivers/STOP/pause/mode/owner/input/protected roots unchanged; only operator clears STOP; C089 clearance is not perpetual.
 
+
+<!-- re-start {"iteration": 1492, "iteration_id": "Iteration1492", "cycle_id": "RE-C112", "started_utc": "2026-11-01T16:51:07.730443+00:00"} -->
+
+<!-- re-report {"iteration": 1492, "iteration_id": "Iteration1492", "cycle_id": "RE-C112", "outcome": "completed", "body_sha256": "4a138260da7913f60d244b0f7630ff377fd1cf39c3b2fd64b4d5d51ebd7d87fc"} -->
+# Iteration 1492 — RE-C112 r1 static chain join
+
+Outcome: COMPLETED (the two downstream sites identified; the modifier add is
+absent from both binaries on the reader path; no product change).
+
+## Chain sites, disassembled
+
+- `0x12040CF4` — 8-case command dispatcher:
+  `mov eax,[ebp+8]; lea edx,[eax-1]; cmp edx,7; ja 0x12040F0C;
+  mov edx,[eax*4+0x121262D0]; jmp edx`, with case bodies that allocate and call
+  helpers. **Not a formatter.**
+- `0x12047C4C` — `mov eax,[esp+4]; mov [ecx+0x98],eax; ret 4`: the key setter of
+  the id-keyed registry object. Its neighbours `[ecx+0xa8]`, `[ecx+0xa4]`,
+  `[ecx+0x9c]`, `[ecx+0xa0]` are one-instruction getters. **Not a formatter.**
+
+## Scans
+
+388,301 instructions decoded with section-mapped decoding.
+
+| scan | Client.dll | Server.dll |
+|---|---|---|
+| register-based `fadd`/`fsub`, disp 4…0x30 | 2: `0x120129C6 [edi+0x14]`, `0x1202FB54 [ebx+0x14]` | 2: `0x14064414`, `0x1406449C` — both `[ebx+0x10]` |
+| context | x87 float→int formatting blocks (`fnstcw`/`fistp`); the second follows `call 0x1202F8A4` | same pattern |
+| integer `add`/`sub` on sheet offsets within ±80 insns of a `[reg+0xac]` ref | 219 refs → 40 candidates, all unrelated arithmetic (e.g. `0x12028554 sub esi,[eax+0xc]`, `0x1202855D sub ebx,[eax+0x10]`) | — |
+
+The matcher fires on the same displacement set (30 float hits, 40 integer
+candidates), so the near-zero register-based result is measured, not scanner
+blindness.
+
+## Reading
+
+No code in either binary adds a modifier to the sheet-shaped record on the
+reader path. The derived sheet (`[8,15,22,14,11,9,11]`, reputation 47) stays
+unbound and the 51→47 transform remains unexplained.
+
+Limit: the callers of the two float sites were not walked, so "not on the
+reader path" is bounded by their context rather than a full xref closure.
+<!-- /re-report -->
