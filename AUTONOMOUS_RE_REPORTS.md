@@ -48,3 +48,39 @@ All THREE canonical COMPLETED starts/reports 1450–1452 are archived VERBATIM a
 C097/C096 CLOSED PARTIAL unchanged. C095/C094/C093 remain CLOSED COMPLETED. Calculated CAPTURED/ADMITTED/PORT_ONLY; G2/G5/G6 and whole project incomplete; optimization UNMEASURED.
 UA-C023-ATTACH optional/dormant; UA-OMO-VERSION fulfilled; no user-only blocker.
 LOOP/roles/drivers/STOP/pause/mode/owner/input/protected roots unchanged; only operator clears STOP; C089 clearance is not perpetual.
+
+<!-- re-start {"iteration": 1485, "iteration_id": "Iteration1485", "cycle_id": "RE-C110", "started_utc": "2026-11-01T14:08:38.670075+00:00"} -->
+
+<!-- re-report {"iteration": 1485, "iteration_id": "Iteration1485", "cycle_id": "RE-C110", "outcome": "completed", "body_sha256": "5e13852e4faf7f4a37df81361c3caf5e728776cc254c0650ca35e22e586b042f"} -->
+# Iteration 1485 — RE-C110 r1 sheet-reader static disassembly
+
+Outcome: COMPLETED (reader writes the base sheet; no transform there; no
+product change).
+
+## Source and method
+
+`Client.dll` (authoritative, read-only), image base `0x12000000`, function
+`0x1209D794` (RVA/file offset `0x9D794`, `.text`). PE section map → offset →
+capstone 5.0.7 x86-32 disassembly of 1 200 bytes.
+
+## Observed
+
+- Prologue `55 8B EC` confirms a function start at that RVA.
+- Nine consecutive dword stores: `[edx+4]`, `[edx+8]`, `[edx+0xc]`, `[edx+0x10]`,
+  `[edx+0x14]`, `[edx+0x18]`, `[edx+0x1c]`, `[edx+0x20]`, `[edx+0x24]` — the
+  attributes, reputation and experience written in order.
+- Further stores: `[edx+0x28]`, `[edx+0x2c]`, an indexed loop
+  `[edx+ecx*4+0x30]`, and the perk bitmask `[eax+0xac] = edx`.
+- 40 store instructions in the scanned window.
+
+## Interpretation
+
+The reader writes the **base** sheet into a proxy object in the documented order
+(strength, constitution, dexterity, perception, intelligence, wisdom, luck,
+reputation, experience) and contains no 51→47 transform, so the displayed
+reputation is produced elsewhere in the drawing path.
+
+Next lever for 1486: find the consumer of the proxy (the code reading
+`[eax+0xac]` or the `+0x30` table) and look for a reputation modifier applied
+before the text is formatted.
+<!-- /re-report -->

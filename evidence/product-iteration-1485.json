@@ -1,0 +1,23 @@
+{
+ "cycle": "RE-C110",
+ "iteration": 1485,
+ "group": 2,
+ "kind": "r1-sheet-reader-static",
+ "recorded_utc": "2026-11-01T14:10:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product or tool change; static disassembly of the client sheet reader in the authoritative Client.dll.",
+ "acceptance": {
+  "source": {"file": "Client.dll", "image_base": "0x12000000", "function_va": "0x1209D794", "rva": "0x9D794", "file_offset": "0x9D794", "section": ".text"},
+  "method": "PE section map -> RVA to file offset -> capstone 5.0.7 x86-32 disassembly of 1200 bytes",
+  "observed": {
+   "prologue": "55 8B EC (push ebp; mov ebp, esp)",
+   "consecutive_dword_stores": ["[edx+4]", "[edx+8]", "[edx+0xc]", "[edx+0x10]", "[edx+0x14]", "[edx+0x18]", "[edx+0x1c]", "[edx+0x20]", "[edx+0x24]"],
+   "other_stores": ["[eax+0xac] = edx (perk bitmask per the hero_record documentation)", "[edx+0x2c]", "[edx+0x28]", "[edx+ecx*4+0x30] (indexed loop)"],
+   "store_count_in_window": 40
+  },
+  "interpretation": "the reader writes the sheet into a proxy object at +4 .. +0x24 (nine consecutive dwords matching the seven attributes plus reputation and experience), then +0x28/+0x2c and an indexed region at +0x30, and stores the perk bitmask at [eax+0xac]. This matches the port's documented order (strength, constitution, dexterity, perception, intelligence, wisdom, luck, reputation, experience) and does not contain any 51 -> 47 transform, so the display transform lives elsewhere.",
+  "next_lever": "search the client for the drawing path that reads the proxy (e.g. the function consuming [eax+0xac] or the +0x30 table) and look for a reputation modifier applied before the text is formatted",
+  "counts": {"functions": 1, "instructions_scanned": 1200, "store_instructions": 40, "product_files_changed": 0}
+ },
+ "state_integrity": {"recorded_at_iteration": 1485, "state_lesson_count": 136, "state_max_lesson": 136}
+}
