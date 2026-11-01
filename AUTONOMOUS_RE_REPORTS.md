@@ -161,3 +161,36 @@ key/value pairing is recovered.
 Read-only analysis; no game process was started and the disposable tree is
 untouched (`work` equals `base`).
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1488, "iteration_id": "Iteration1488", "cycle_id": "RE-C110", "started_utc": "2026-11-01T14:38:10.399120+00:00"} -->
+
+<!-- re-report {"iteration": 1488, "iteration_id": "Iteration1488", "cycle_id": "RE-C110", "outcome": "completed", "body_sha256": "46e5fe2817ea034dd20365162b6d9425caa1dccb1c2b9d208f40bff880cd0fda"} -->
+# Iteration 1488 — RE-C110 r2 sheet-reader callers
+
+Outcome: COMPLETED (one coherent caller, two misaligned artefacts; no product
+change).
+
+## Census
+
+Linear disassembly of `Client.dll` `.text`: **249 933 instructions**. Readers of
+the sheet offsets `+0x1c`, `+0x20`, `+0x24` number 1 007 / 746 / 684 — far too
+common to isolate a consumer by offset alone.
+
+## Call sites of `0x1209D794`
+
+Four addresses come out of the linear sweep: `0x1209C29B`, `0x1209C833`,
+`0x1209E967`, `0x1209EC18`. Context check:
+
+| site | verdict | evidence |
+|---|---|---|
+| `0x1209C29B` | **coherent** | `mov ecx, ebx; call 0x1209d794; mov eax,1; mov esi,eax; push 0x39; push 0x38; mov ecx,[ebx+0x120]; push 1; push esi; call 0x1203f6c8` — the reader is called with the proxy in `ecx` and is immediately followed by a call that pushes the pair (0x38, 0x39) |
+| `0x1209E967` | suspect | surrounding bytes decode into implausible instructions (jump-table data) |
+| `0x1209EC18` | suspect | the address sits inside table data |
+
+## Conclusion
+
+Only `0x1209C29B` is a real caller: it hands the proxy to `0x1203F6C8` right
+after the sheet read. The reputation format site is still unbound, and
+`0x1203F6C8` is the concrete next anchor for 1489. Two of the four sweep hits are
+misalignment artefacts and are recorded as such, not as callers.
+<!-- /re-report -->

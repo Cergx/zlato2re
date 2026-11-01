@@ -1,0 +1,27 @@
+{
+ "cycle": "RE-C110",
+ "iteration": 1488,
+ "group": 2,
+ "kind": "r2-sheet-reader-callers",
+ "recorded_utc": "2026-11-01T14:40:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product or tool change; static linear census of Client.dll .text plus caller analysis of the sheet reader.",
+ "acceptance": {
+  "census": {"section": ".text", "instructions": 249933,
+             "readers_of_offset": {"0x1c": 1007, "0x20": 746, "0x24": 684},
+             "note": "the sheet offsets are too common in the binary to isolate a consumer by offset alone"},
+  "call_sites_of_0x1209D794": ["0x1209C29B", "0x1209C833", "0x1209E967", "0x1209EC18"],
+  "context_check": {
+   "0x1209C29B": {"verdict": "COHERENT",
+    "disassembly": ["mov ecx, ebx", "call 0x1209d794", "mov eax, 1", "mov esi, eax",
+                    "push 0x39", "push 0x38", "mov ecx, [ebx+0x120]", "push 1", "push esi",
+                    "call 0x1203f6c8"],
+    "reading": "the reader is called with ecx as the proxy object and is followed immediately by a call to 0x1203f6c8 with (0x38, 0x39) pushed — a promising text/slot draw helper and the next anchor"},
+   "0x1209E967": {"verdict": "SUSPECT", "reason": "surrounding bytes decode into implausible instructions (jump-table data), so this linear-sweep hit is not reliable"},
+   "0x1209EC18": {"verdict": "SUSPECT", "reason": "same misalignment; the address sits inside table data"}
+  },
+  "conclusion": "the sheet reader has one coherent caller at 0x1209C29B that hands the proxy to 0x1203F6C8 right after reading, while two of the four linear-sweep call sites are misaligned artefacts — recorded as such rather than as callers. The reputation format site is still unbound; 0x1203F6C8 is the concrete next anchor.",
+  "counts": {"instructions": 249933, "call_sites": 4, "coherent_call_sites": 1, "product_files_changed": 0}
+ },
+ "state_integrity": {"recorded_at_iteration": 1488, "state_lesson_count": 136, "state_max_lesson": 136}
+}
