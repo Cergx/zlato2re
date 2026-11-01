@@ -1,8 +1,14 @@
-<!-- re-reports {"cycle_id":"RE-C111","revision":1,"review_baseline":1489,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C112","revision":1,"review_baseline":1491,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-C111 r1/G2/N3, original baseline 1489, review baseline 1489; ZERO starts/reports (0/10), interval 0/3, next 1490/review by 1492, hard 10. Prior C110 inputs archived BEFORE this genuine-cycle initialization: final r2 plan `reviews/archive/RE-C110/task-plan-r2.md`, ALL FIVE reports `reviews/archive/RE-C110/iteration-reports.md`, closure `reviews/archive/RE-C110/closure.json`.
+C112 r1/G2/N3, original baseline 1491, review baseline 1491; ZERO starts/reports (0/10), interval 0/3, next 1492/review by 1494, hard 10. Prior C111 inputs archived BEFORE this genuine-cycle initialization: final r1 plan `reviews/archive/RE-C111/task-plan-r1.md`, BOTH reports `reviews/archive/RE-C111/iteration-reports.md`, closure `reviews/archive/RE-C111/closure.json`.
+C111 CLOSED PARTIAL finalr1 at 2/10, acceptance_met:false (bounded INT3 watch built, silent patch failure exposed by readback, patch fixed with VirtualProtectEx plus buffer, driven run froze with WOW64 re-arm/single-step missing so zero hits are harness non-evidence; static chain writer/caller/lookup/label stands; formatter site unbound; zero product change; zero defects; eight ceiling starts unused). No r2.
+Review: reviews/review-RE-C111-r1.md.
+Archives/closure/reporter inputs: reviews/archive/RE-C111/.
+Recovery: reviews/transitions/RE-C111-to-RE-C112.pre-transition.json.
+Ready genuine-cycle receipt LAST: reviews/transitions/RE-C111-to-RE-C112.json.
+Default verifies authentic bridge/verify-transition, aligns sole STATE/NEXT at 1491 preserving 1490-1491/1411/history/136 lessons/all accounting, activates, then ONE verified existing @task C111 report with fresh parent-clock UTC/unique complete result/ack BEFORE 1492. No reviewer activation/dispatch.
 C110 CLOSED PARTIAL finalr2 at 5/10, acceptance_met:false (reader writes base sheet at `0x1209D794` with no transform; raw label scan inconclusive with failed control; decompressed resolver anchors the label row at `sdb\\user_interface.sdb` 0x10c with passing control; one coherent caller `0x1209C29B` with two artefacts dispositioned; its callee `0x1203F6C8` is an id-keyed registry lookup over `+0xbc`/`+0xc4` with entry key `+0x98`, not a text formatter — format site unbound; zero product change; zero defects; five ceiling starts unused). Prior revision1 closure remains cycle_closed:false.
 Review: reviews/review-RE-C110-r2.md.
 Archives/closure/reporter inputs: reviews/archive/RE-C110/.
@@ -41,7 +47,7 @@ C100 CLOSED COMPLETED finalr1 at 3/10, acceptance_met:true (full native route 88
 C099 CLOSED COMPLETED finalr1 at 2/10, acceptance_met:true.
 Both canonical COMPLETED starts/reports 1453–1454 are archived VERBATIM and byte-verified BEFORE the C100 genuine-cycle active-file initialization. Interval 2/3; eight ceiling starts intentionally unused. No prior revision closure exists for C099.
 
-PLANNED distinct outcome (r1): from the proven load state that already shows Слава 47, trap the draw-time computation in ONE owned disposable process (read-only watch or reversible breakpoint scoped to the `0x1209C29B` post-reader path and the `0x1203F6C8` downstream chain `0x12040cf4`/`0x12047c4c`) and join the displayed 47 against base 51 plus modifier inputs; product change only on a bounded defect with a stated visible contract (expected: none); an unbound formatter after the bounded runtime join closes partial with the exact reason. Do not repeat C110's static reader/caller/census shapes. The 1454 consumer acceptance, the C100 vicinity/differential, the C101 detector/negatives, the C102 onward leg plus keyboard/mouse contracts, the C103 HUD map and the C104/C105/C106/C107/C108/C109/C110 joins stand and are not recertified; reuse them as producers.
+PLANNED distinct outcome (r1): with NO game launch, NO input, NO debugger attach and NO memory writes, statically join the `0x1209C29B` post-reader path and the `0x12040CF4`/`0x12047C4C` downstream chain and join the observed read set against the modifier hypothesis over the observable subset; product change only on a bounded defect with a stated visible contract (expected: none); an unbound modifier set after the bounded static join closes partial with the exact reason. Do not repeat C111's INT3 watch shape or C110's static reader/caller/census shapes. The 1454 consumer acceptance, the C100 vicinity/differential, the C101 detector/negatives, the C102 onward leg plus keyboard/mouse contracts, the C103 HUD map and the C104/C105/C106/C107/C108/C109/C110/C111 joins stand and are not recertified; reuse them as producers.
 
 C098 CLOSED COMPLETED finalr2 at 3/10, acceptance_met:true.
 All THREE canonical COMPLETED starts/reports 1450–1452 are archived VERBATIM and byte-verified BEFORE the C099 genuine-cycle active-file initialization. Intervals 2+1; seven ceiling starts intentionally unused. Prior revision1 closure remains cycle_closed:false.
@@ -49,90 +55,3 @@ C097/C096 CLOSED PARTIAL unchanged. C095/C094/C093 remain CLOSED COMPLETED. Calc
 UA-C023-ATTACH optional/dormant; UA-OMO-VERSION fulfilled; no user-only blocker.
 LOOP/roles/drivers/STOP/pause/mode/owner/input/protected roots unchanged; only operator clears STOP; C089 clearance is not perpetual.
 
-<!-- re-start {"iteration": 1490, "iteration_id": "Iteration1490", "cycle_id": "RE-C111", "started_utc": "2026-11-01T15:08:20.783445+00:00"} -->
-
-<!-- re-report {"iteration": 1490, "iteration_id": "Iteration1490", "cycle_id": "RE-C111", "outcome": "completed", "body_sha256": "20412d3d0ee1d76f4a20f4b01051a5d33fb73fd68ff8b15814976c513035ebcf"} -->
-# Iteration 1490 — RE-C111 r1 INT3 watch harness
-
-Outcome: COMPLETED (harness built; the patch silently failed and the drive never
-left the menu — both revealed by controls; no product change).
-
-## Harness
-
-`runs/iteration1490-c111-watch/watch_probe.py` (new bounded producer): reset the
-disposable tree, launch DXWnd, wait for the game window, `DebugActiveProcess`,
-patch one byte per site with `0xCC`, drive the slot load and the character screen
-with real mouse input, log the register file at each hit, restore the bytes, read
-them back, detach and reset. No product file is touched.
-
-Sites: `0x1209C29B` (sheet caller), `0x1203F6C8` (registry lookup), and the sheet
-reader `0x1209D794` as a positive control.
-
-## Runs
-
-| run | outcome |
-|---|---|
-| 1 | `RuntimeError: game window not found` — the lookup ran before the window existed (fixed with a retry) |
-| 2 | driven, 0 hits, bytes restored exactly — but the screenshot shows the **main menu** |
-| 3 | added the reader as a control site and a screenshot: still 0 hits, again the main menu |
-| 4 | added patch readback and an attach-time pump: **`patch_landed: false`** — readback returns `0xE8 / 0x57 / 0x55` |
-
-## Findings
-
-- `WriteProcessMemory` on `.text` **fails silently**: the pages are
-  `PAGE_EXECUTE_READ`, so no INT3 was ever installed. Every earlier zero-hit
-  result is meaningless as evidence about the code path — the patch-readback
-  control is what exposed it.
-- The saved screenshot also proves the drive never left the main menu, so the
-  drive itself needs verification before any hit is interpreted.
-
-## Fix identified
-
-`VirtualProtectEx` the page to `PAGE_EXECUTE_READWRITE` before writing the INT3
-byte, restore the original protection afterwards, and keep the readback check.
-
-## Cleanup
-
-No GoldenLand/DXWnd process remains; `work` equals `base` byte-for-byte and by
-mtime; all three patched bytes read back exactly at their original values.
-<!-- /re-report -->
-
-<!-- re-start {"iteration": 1491, "iteration_id": "Iteration1491", "cycle_id": "RE-C111", "started_utc": "2026-11-01T15:17:28.309476+00:00"} -->
-
-<!-- re-report {"iteration": 1491, "iteration_id": "Iteration1491", "cycle_id": "RE-C111", "outcome": "completed", "body_sha256": "fd444362c9c29e00a88de4707a0a2a4fb6d4c4006fdb5aa04470ab15b104958e"} -->
-# Iteration 1491 — RE-C111 r1 INT3 patch lands, run freezes
-
-Outcome: COMPLETED (patch verified; the driven run freezes; no product change).
-
-## Fixes applied
-
-- `VirtualProtectEx` the site page to `PAGE_EXECUTE_READWRITE` before writing the
-  INT3 byte, then restore the original protection (old value `0x20` =
-  `PAGE_EXECUTE_READ`).
-- `WriteProcessMemory` now receives `create_string_buffer(...)`; the previous
-  `c_char` value was passed as an **address**, which is why nothing landed.
-
-## Result
-
-| check | value |
-|---|---|
-| `patch_landed` | **true** |
-| readback at all three sites | `0xcc` |
-| hits | 0 |
-| post-drive frame | distinct_colors 192, max_channel 11, mean 5.3 — almost black |
-
-The INT3 bytes really are installed now, but the driven run freezes before the
-character screen: the frame is near-black and no hit is recorded.
-
-## Blocker
-
-Harness-level: WOW64 breakpoint handling (re-arm + single-step + event drain) is
-not implemented, so the probe still cannot distinguish "the site is not on the
-path" from "the game froze under the debugger". A zero hit here remains
-non-evidence.
-
-## Cleanup
-
-No GoldenLand/DXWnd process remains; `work` equals `base` byte-for-byte and by
-mtime; all patched bytes were restored and read back exactly.
-<!-- /re-report -->
