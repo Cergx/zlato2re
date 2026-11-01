@@ -114,3 +114,35 @@ and no product defect is established; nothing was changed.
 `cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
 `base`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1481, "iteration_id": "Iteration1481", "cycle_id": "RE-C108", "started_utc": "2026-11-01T13:26:12.273573+00:00"} -->
+
+<!-- re-report {"iteration": 1481, "iteration_id": "Iteration1481", "cycle_id": "RE-C108", "outcome": "completed", "body_sha256": "ecd3f426b5168b371d0ac927edbaaee57e3690ab0c515a7989559ef225a0e7dd"} -->
+# Iteration 1481 — RE-C108 r1 all-saves reputation scan
+
+Outcome: COMPLETED (no save stores 47; the display value is runtime-computed;
+no product change).
+
+## Scan
+
+All ten configured saves, hero root record only (`save_reader` + `load_hero`):
+dwords 0..10 at body offset 12, plus every 47 within the first 120 dwords.
+
+| save | root attrs (strength … person points) | 47 in first 120 dwords |
+|---|---|---|
+| slot0 | 5 5 5 5 5 5 5 0 0 10 300 | none |
+| slot1 | 8 11 20 13 9 7 11 **51** 19389 13 91 | none |
+| slot2 | 8 8 19 13 9 7 11 29 9315 13 68 | none |
+| slot3 | 8 8 18 13 9 7 11 14 2889 7 18 | none |
+| slot4 / slot5 | 8 7 15 13 8 7 11 3 740 9 29 | none |
+| slot6 | 8 8 18 13 9 7 11 14 2973 7 18 | none |
+| slot7 / slot8 / slot9 | 5 5 5 5 5 5 5 0 0 10 300 | none |
+
+## Conclusion
+
+No configured save stores 47 in the hero root; slot1's reputation field (dword
+7) is 51. The displayed Слава 47 therefore has **no serialized counterpart** —
+it is computed at runtime, consistent with 1478 (derived sheet not serialized)
+and 1480 (present already at load). The 51→47 transform stays unexplained; no
+product defect is established and nothing was changed.
+<!-- /re-report -->

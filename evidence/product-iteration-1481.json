@@ -1,0 +1,30 @@
+{
+ "cycle": "RE-C108",
+ "iteration": 1481,
+ "group": 2,
+ "kind": "r1-reputation-all-saves-scan",
+ "recorded_utc": "2026-11-01T13:27:10+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product or tool change; read-only scan of all ten configured saves' hero root records.",
+ "acceptance": {
+  "scan": {
+   "saves": 10,
+   "method": "save_reader.load_world + load_hero on each slot, then dwords 0..10 at body offset 12 and every 47 in the first 120 dwords",
+   "rows": [
+    {"save": "slot0", "length": 2404, "attrs": [5, 5, 5, 5, 5, 5, 5, 0, 0, 10, 300], "47_in_first_120_dwords": []},
+    {"save": "slot1", "length": 51359, "attrs": [8, 11, 20, 13, 9, 7, 11, 51, 19389, 13, 91], "47_in_first_120_dwords": []},
+    {"save": "slot2", "length": 19788, "attrs": [8, 8, 19, 13, 9, 7, 11, 29, 9315, 13, 68], "47_in_first_120_dwords": []},
+    {"save": "slot3", "length": 19392, "attrs": [8, 8, 18, 13, 9, 7, 11, 14, 2889, 7, 18], "47_in_first_120_dwords": []},
+    {"save": "slot4", "length": 7272, "attrs": [8, 7, 15, 13, 8, 7, 11, 3, 740, 9, 29], "47_in_first_120_dwords": []},
+    {"save": "slot5", "length": 7272, "attrs": [8, 7, 15, 13, 8, 7, 11, 3, 740, 9, 29], "47_in_first_120_dwords": []},
+    {"save": "slot6", "length": 19588, "attrs": [8, 8, 18, 13, 9, 7, 11, 14, 2973, 7, 18], "47_in_first_120_dwords": []},
+    {"save": "slot7", "length": 2404, "attrs": [5, 5, 5, 5, 5, 5, 5, 0, 0, 10, 300], "47_in_first_120_dwords": []},
+    {"save": "slot8", "length": 2404, "attrs": [5, 5, 5, 5, 5, 5, 5, 0, 0, 10, 300], "47_in_first_120_dwords": []},
+    {"save": "slot9", "length": 2404, "attrs": [5, 5, 5, 5, 5, 5, 5, 0, 0, 10, 300], "47_in_first_120_dwords": []}
+   ]
+  },
+  "conclusion": "no save stores 47 in the hero root's first 120 dwords; slot1's root reputation is 51 (dword 7). The displayed Слава 47 has no serialized counterpart anywhere in the root of any configured save, so it is a runtime-computed value, not a stored field. The 51 -> 47 transform stays unexplained and no product defect is established.",
+  "counts": {"saves_scanned": 10, "root_47_hits": 0, "product_files_changed": 0}
+ },
+ "state_integrity": {"recorded_at_iteration": 1481, "state_lesson_count": 136, "state_max_lesson": 136}
+}
