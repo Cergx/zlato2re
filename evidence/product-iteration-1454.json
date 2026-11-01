@@ -1,0 +1,93 @@
+{
+ "cycle": "RE-C099",
+ "iteration": 1454,
+ "group": 2,
+ "kind": "r1-real-child-process-evidence",
+ "recorded_utc": "2026-11-01T07:55:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "Real-child Tk acceptance: each scale/kind now runs the actual viewer in its own OS process (recorded argv/PID/exit/stdout/stderr), with a launch-time pre-import snapshot taken before any tkinter/product import. The driver wait loop was made event-driven (self-rescheduling steps) because the blocking update()/sleep poll stalled movement ticks in the current environment; the 1453 route and checks are unchanged.",
+ "acceptance": {
+  "harness": "runs/iteration1454-c099-r1-child/acceptance.py",
+  "outcome": "PASS",
+  "pins_stable": true,
+  "launch": {
+   "tkinter_at_launch": false,
+   "product_at_launch": []
+  },
+  "scales": {
+   "1": {
+    "size": [
+     1024,
+     768
+    ],
+    "checks": 15,
+    "pid": 2252,
+    "returncode": 0,
+    "stderr": "",
+    "save1": {
+     "bytes": 1208,
+     "sha256": "d2b9928e3703"
+    },
+    "save2": {
+     "bytes": 1252,
+     "sha256": "a0271ca907d3"
+    },
+    "save3_sha256": "a0271ca907d3",
+    "screenshots": 11,
+    "walk_moving_observed": true,
+    "pan_camera": [
+     160,
+     294
+    ]
+   },
+   "2": {
+    "size": [
+     512,
+     384
+    ],
+    "checks": 15,
+    "pid": 11716,
+    "returncode": 0,
+    "stderr": "",
+    "save1": {
+     "bytes": 1208,
+     "sha256": "d2b9928e3703"
+    },
+    "save2": {
+     "bytes": 1252,
+     "sha256": "a0271ca907d3"
+    },
+    "save3_sha256": "a0271ca907d3",
+    "screenshots": 11,
+    "walk_moving_observed": true,
+    "pan_camera": [
+     160,
+     294
+    ]
+   }
+  },
+  "companions": {
+   "scale1": {
+    "checks": 4,
+    "pid": 8968,
+    "checkpoint_absent": true
+   },
+   "scale2": {
+    "checks": 4,
+    "pid": 18644,
+    "checkpoint_absent": true
+   }
+  },
+  "route": "order(4391/4443/568) -> Save#1 -> 6645 -> 900 removal -> 15090 -> 15088 -> Save#2 (povtor=10.0, HeroHasParty=2.0, member, code1) -> faulted Load refused -> retried Load applied ('reunion') -> Save#3 byte-identical -> settled walk to cell (76,84) -> pan left (camera 160,294) -> page 886 re-entry -> dismiss -> visible Quit"
+ },
+ "housekeeping_rule": {
+  "protocol": "AGENTS.md Temporary game-resource copies and cleanup; iteration-close sentence in docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md",
+  "helper": "automation.disposable.prune_reproducible_game_files (explicit accounted entry with finished:true, active-root exclusion) + require_free_space in prepare",
+  "tests": "tests/test_disposable_resource_prune.py 12/12"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1454,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

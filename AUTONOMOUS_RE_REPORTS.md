@@ -91,3 +91,45 @@ Records: `runs/iteration1453-c099-tk-viewer/acceptance.json`,
 `viewer-scale{1,2}/{acceptance.json,acceptance-companion.json,screenshots}`,
 `evidence/product-iteration-1453.json`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1454, "iteration_id": "Iteration1454", "cycle_id": "RE-C099", "started_utc": "2026-11-01T07:38:14.784651+00:00"} -->
+
+<!-- re-report {"iteration": 1454, "iteration_id": "Iteration1454", "cycle_id": "RE-C099", "outcome": "completed", "body_sha256": "26ea8424a388c6bec57fa552932dc36ecf7a07da8dd186661c8ebeb7b77f9242"} -->
+# Iteration 1454 (RE-C099 r1) — real-child Tk acceptance: COMPLETED
+
+**Why.** 1453 ran the viewer in-process and reported the harness's own PID/argv;
+the plan's consumer proof asks for the actual viewer process with real
+argv/PID/exit/stdio and launch-time observation before imports. The 1453 route
+is unchanged; only the harness topology and its wait mechanism changed.
+
+**Change.** Each scale and kind now runs `replay.input_play --play rl_5` in its
+own OS process. A launch snapshot of `sys.modules` is taken at the top of the
+child module, before tkinter or any product import, and asserted clean
+(`tkinter=False`, `product=[]`). The driver's blocking `update()`/`sleep` wait
+was replaced with self-rescheduling steps: in the current environment the
+blocking poll stalled the movement-tick chain (`turning` at the start cell for
+20 s); with event-driven waits the settled walk completes and `walk_moving_
+observed` is recorded.
+
+**Result (both scales).** 15/15 checks each, 4/4 companions; PIDs 2252 and
+11716 (exit 0, empty stderr), companions 8968 and 18644; 11 screenshots per
+scale. order(4391/4443/568) → Save#1 1208 B `d2b9928e3703` → 6645 → 900
+removal → 15090 → 15088 → Save#2 1252 B `a0271ca907d3` (povtor=10.0,
+HeroHasParty=2.0, member, code1) → faulted Load refused with bytes unchanged →
+retried Load applied (`reunion`) → Save#3 byte-identical → settled walk to cell
+(76,84) → pan left (camera 160,294) → page 886 re-entry → dismiss → visible
+Quit; companion leaves its checkpoint absent. Finite pins stable.
+
+**Housekeeping rule.** `AGENTS.md` gained "Temporary game-resource copies and
+cleanup"; the iteration-close section of
+`docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md` now requires a dry run and explicit
+per-file accounting. `automation.disposable.prune_reproducible_game_files`
+removes nothing without an `accounted` entry with `finished: True` and never
+under an `active` root; unaccounted/unknown/unfinished/active copies are kept
+and reported. `require_free_space` refuses a full copy that does not fit.
+`tests/test_disposable_resource_prune.py`: 12/12.
+
+Records: `runs/iteration1454-c099-r1-child/acceptance.json` and
+`viewer-scale{1,2}-{main,companion}.result.json`; evidence
+`evidence/product-iteration-1454.json`.
+<!-- /re-report -->

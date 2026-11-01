@@ -10,6 +10,14 @@ These rules apply to every research and implementation session in this project.
 - `runtime/disposable/base` is the project-local baseline; `runtime/disposable/work` is the only writable game/DXWnd runtime. Use disposable copies for runtime changes and keep run outputs under `project_root/runs/`.
 - Never transfer implementation, evidence, or research results into configured authoritative or legacy roots.
 
+## Temporary game-resource copies and cleanup
+
+- Create a full game copy only when isolation demands it; otherwise use the existing `runtime/disposable` runtime. Before creating one, check free space (the `prepare` path does) and clear only explicitly accounted reproducible copies if it is short; if that is not enough, record the blocker instead of writing a partial copy.
+- When a check ends, remove from its temporary copy only reproducible game resources that are no longer needed. Keep reports, logs, screenshots, manifests, saves, unique fixtures and modified resources.
+- Record for every copy the source root, per-file digests and how it was prepared (`runtime/disposable/baseline.json`).
+- Use `automation.disposable.prune_reproducible_game_files` (dry run first, then `apply=True`). Removal additionally needs an explicit per-file entry in `accounted` with a non-empty check id and `finished: True`, and the file must not lie under an `active` root; an unaccounted, unknown-purpose or still-active copy is kept and reported. It removes only files inside a project-writable temp tree that carry an authoritative basename, hash byte-identically to that resource, are not git-tracked and are not hardlinked. Never reach files through a junction or symlink, and never delete a directory by name, age or a single hash match.
+- Never delete configured authoritative or legacy roots, the required `runtime/disposable/base` and `work` trees, resources of active checks, evidence, or git-tracked files.
+
 ## Bounded runtime side effects
 
 - A bounded experiment may cause normal transient Windows/tool runtime effects outside the repository, including `%TEMP%`, user-local AppData/cache, HKCU values, process/debugger state, and a trusted tool's driver/service runtime state.
