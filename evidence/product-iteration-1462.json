@@ -1,0 +1,21 @@
+{
+ "cycle": "RE-C102",
+ "iteration": 1462,
+ "group": 2,
+ "kind": "r1-native-key-delivery",
+ "recorded_utc": "2026-11-01T10:29:40+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change and no tool change; ran the proven route again and probed keyboard delivery.",
+ "acceptance": {
+  "run": {"run_dir": "runs/20261101T102817.760009Z-input-ad1ee506", "pid": 18576, "steps": 11, "status": "COMPLETED", "artifacts": 0},
+  "route": ["886 (TALK)", "6645", "899", "900", "15090 (TALK)", "15088 close", "ESC"],
+  "observations": [
+   "the route reached the 15088 close a third independent time; the party panel holds the hero and Zemfira at steps 10 and 11 (screenshots step-010-DRAG.png, step-011-ESC.png)",
+   "ESC was delivered as two SendInput events (VK 0x1B) and produced no menu: the frame after ESC is ordinary gameplay with the villagers still animating",
+   "together with five F5 deliveries (VK x4, scan code 0x3F x1) that wrote no save, keyboard input does not reach the game while mouse input does"
+  ],
+  "keyboard_delivery": {"esc": "no visible effect", "f5": "no save written", "mouse": "clicks and drags take effect", "interpretation": "observed behaviour of this runtime/injection pair; the mechanism (DirectInput filtering, DXWnd mapping or focus) is not established"},
+  "counts": {"runs": 1, "key_events_sent": 4, "game_responses": 0, "product_files_changed": 0}
+ },
+ "state_integrity": {"recorded_at_iteration": 1462, "state_lesson_count": 136, "state_max_lesson": 136}
+}

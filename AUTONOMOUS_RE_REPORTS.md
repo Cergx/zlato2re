@@ -100,3 +100,41 @@ No mismatch, so no bounded defect and no product change.
 `cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
 `base`; outputs under `runs/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1462, "iteration_id": "Iteration1462", "cycle_id": "RE-C102", "started_utc": "2026-11-01T10:28:17.600807+00:00"} -->
+
+<!-- re-report {"iteration": 1462, "iteration_id": "Iteration1462", "cycle_id": "RE-C102", "outcome": "completed", "body_sha256": "ea963c1a4907aa588d894b61c487ad3761532c0cb99537fa937011435b97ec54"} -->
+# Iteration 1462 — RE-C102 r1 keyboard delivery
+
+Outcome: COMPLETED (negative on keyboard; route confirmed again; no product
+change).
+
+## Run
+
+`runs/20261101T102817.760009Z-input-ad1ee506`, pid 18576, 11 steps.
+
+Route: **886** (TALK) → 6645 → 899 → 900 → **15090** (TALK) → **15088 close**
+→ ESC. This is the third independent run reaching the close; the party panel
+holds the hero and Zemfira in steps 10 and 11
+(`screenshots/step-010-DRAG.png`, `screenshots/step-011-ESC.png`).
+
+## Keyboard delivery
+
+- ESC was delivered as two SendInput events (VK 0x1B) and produced **no
+  menu** — the next frame is ordinary gameplay with the villagers still
+  animating.
+- Together with five F5 deliveries (VK ×4, DirectInput scan code 0x3F ×1)
+  that wrote no save, the observed behaviour is: **keyboard input does not
+  reach the game; mouse input does.**
+- The mechanism (DirectInput filtering, DXWnd mapping or focus handling) is
+  not established — only the behaviour is recorded.
+
+Consequence for the cycle: any save path must be mouse-driven (the in-game UI
+buttons), not a key binding.
+
+## Cleanup
+
+`COMPLETED`, `hkcu_restored: true`, `disposable_reset_after: true`,
+`cleanup_errors: []`, no artifacts; no GoldenLand/DXWnd process remains;
+`work` equals `base`.
+<!-- /re-report -->
