@@ -1,0 +1,26 @@
+{
+ "cycle": "RE-C112",
+ "iteration": 1496,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-writer-bound",
+ "recorded_utc": "2026-11-01T17:37:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. Bound the BT_HERO body writer: the dispatcher function is 0x14031B64, its BT_HERO branch calls 0x14032C2C, and that writer iterates the world item container.",
+ "acceptance": {
+  "dispatcher": {"start": "0x14031B64", "prologue": "push ebp / mov ebp,esp / SEH frame / sub esp,0x30C",
+                 "this_reg": "ecx stored to [ebp-0x14] at 0x14031B8E",
+                 "file_object": "`mov eax,[0x140891BC]; call [eax+0xcc]` returns the stream object into [ebp-0x18] at 0x14031C42; chunk header write `push 0x177; push 0x1f4; push buf; call [edx+0x50]`",
+                 "per_tag_section": "`mov ecx,[eax+0x28]; mov ebx,[ecx]; call [ebx+4]` at 0x14031DB2-0x14031DB7 — the vtable hop the r2 plan named"},
+  "hero_branch": {"site": "0x14031E44", "shape": "world bitmask test over [edx+0x2568]/[edx+0x256c], item pointer `mov ebx,[ecx+edi*4]`, then `call 0x1401E690` and `call 0x1401E340`, then `push 0x68; call 0x1400127C` (binary payload), then `call 0x14032C2C` at 0x14031F6F"},
+  "writer": {"va": "0x14032C2C",
+             "prologue": "push ebp / mov ebp,esp / SEH / sub esp,0xBC",
+             "builds": "string from 0x14090004 via `call 0x14001000`",
+             "iterates": "`[eax+0x256c]` count with `[eax+0x2568]` mask container — the same item container the dispatcher tests",
+             "call_sites": ["0x14031F6F (BT_HERO branch)", "0x14033765 (second caller)"],
+             "minus_one_stores": 16, "note": "`mov edi,0xffffffff` x8 and `mov [ebp-4],0xffffffff` x8 are the record sentinel writes"},
+  "reading": "the chain is bound end to end at the writer: dispatcher 0x14031B64 -> BT_HERO branch 0x14031E44 -> writer 0x14032C2C -> world item container [this+0x2568]. The 20-byte `[-1][value][id][65][0]` records are emitted from this loop; locating the exact store of the class id inside 0x14032C2C is the next bounded step.",
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1496, "state_lesson_count": 136, "state_max_lesson": 136}
+}

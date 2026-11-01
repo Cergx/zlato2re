@@ -227,3 +227,46 @@ The family is the output of a generic class-tagged object serializer:
 remains the vtable-anchored route identified in 1494 (`[eax+0x28]` →
 `[ebx+4]`).
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1496, "iteration_id": "Iteration1496", "cycle_id": "RE-C112", "started_utc": "2026-11-01T17:31:02.763821+00:00"} -->
+
+<!-- re-report {"iteration": 1496, "iteration_id": "Iteration1496", "cycle_id": "RE-C112", "outcome": "completed", "body_sha256": "b0ab9cc8afbda6be4183934c5d41275b0692ec3e50e53f8cb1f4c60d6cf5e288"} -->
+# Iteration 1496 — RE-C112 r2: BT_HERO body writer bound
+
+Outcome: COMPLETED (the dispatcher → branch → writer → container chain is bound;
+no product change).
+
+## Dispatcher `0x14031B64`
+
+`push ebp / mov ebp,esp` + SEH frame + `sub esp,0x30C`; `ecx` (the world object)
+is stored to `[ebp-0x14]` at `0x14031B8E`. The output stream comes from
+`mov eax,[0x140891BC]; call [eax+0xcc]` (result in `[ebp-0x18]`), then the chunk
+header is written with `push 0x177; push 0x1F4; push buf; call [edx+0x50]`.
+
+Each tag section opens through the member vtable the r2 plan named:
+
+```
+0x14031DB2  mov ecx, dword ptr [eax + 0x28]
+0x14031DB5  mov ebx, dword ptr [ecx]
+0x14031DB7  call dword ptr [ebx + 4]
+```
+
+## BT_HERO branch `0x14031E44`
+
+Bitmask test over `[edx+0x2568]` / `[edx+0x256C]`, item pointer
+`mov ebx,[ecx+edi*4]`, two calls (`0x1401E690`, `0x1401E340`), a binary payload
+`push 0x68; call 0x1400127C`, then **`call 0x14032C2C`** at `0x14031F6F`.
+
+## Writer `0x14032C2C`
+
+`push ebp / mov ebp,esp` + SEH + `sub esp,0xBC`; builds a string from
+`0x14090004` and iterates the same container — count `[eax+0x256C]`, mask
+`[eax+0x2568]`. Call sites: `0x14031F6F` (BT_HERO branch) and `0x14033765`. Within
+its first 1,200 instructions there are 16 sentinel writes (`mov edi,-1` eight
+times, `mov [ebp-4],-1` eight times) — the record sentinels seen in the body.
+
+## Next
+
+The 20-byte `[-1][value][id][65][0]` records are emitted from this loop; locating
+the exact store of the class id inside `0x14032C2C` is the next bounded step.
+<!-- /re-report -->
