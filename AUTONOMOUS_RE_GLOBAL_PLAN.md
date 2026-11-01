@@ -1,4 +1,4 @@
-# Autonomous RE global plan (RE-C101 closed — RE-C102 active)
+# Autonomous RE global plan (RE-C102 closed — RE-C103 active)
 
 **RE-C038 CLOSED PARTIAL finalr3/G2,acceptance_met:false,1078–1087=10/10**:
 ten completed canonical reports,no unfinished/failed/interrupted IDs;
@@ -2961,3 +2961,73 @@ Review: reviews/review-RE-C101-r1.md; final r1 archives/disposition: reviews/arc
 Ready RECEIPT LAST: reviews/transitions/RE-C101-to-RE-C102.json.
 Default verifies authentic bridge/verify-transition, aligns sole STATE/NEXT 1460 to r1/G2/N3, 0/10, interval 0/3, next 1461/by 1464, then activate.
 Preserve canonical reports, 1411/history/136 lessons/accounting. No activate-by-reviewer/reset-by-reviewer/reporter-by-reviewer. C101 CLOSED PARTIAL; C100 CLOSED COMPLETED; C099 CLOSED COMPLETED; C098 CLOSED COMPLETED; C097/C096 PARTIAL, C095/C094/C093 CLOSED COMPLETED unchanged; G2/G5/G6 and whole project incomplete.
+
+**RE-C102 CLOSED COMPLETED finalr1/G2**, acceptance_met:true,
+project_complete:false. All THREE canonical COMPLETED starts/reports
+1461–1463 remain preserved verbatim; no unfinished/failed/partial/
+interrupted/research-only IDs. Original/review baseline 1460, interval
+3/3, seven ceiling starts intentionally unused. No r2.
+
+1461 recorded the first native onward leg from the proven reunion
+checkpoint (pid 18248, 12 steps): 886 → 6645 → 899 → 900 → 15090 →
+15088 close → two onward walks; party panel holds hero + Zemfira after
+the close and she follows across both walks; roster MATCH, movement
+behavioural MATCH, world/cell/camera and ally policy honestly
+UNOBSERVABLE, zero mismatches. 1462 confirmed the close a third
+independent time (pid 18576) and proved keyboard input does not reach
+the game while mouse input does (ESC as two VK 0x1B events opened no
+menu; with C101's five F5 deliveries writing zero saves, keyboard is
+dead behaviourally, mechanism unestablished). 1463 mapped the
+mouse-driven spellbook screen (pid 18900: HUD click at client
+(902,745) opens tabs Богов/Света/Природы/Стихий/Теней/Тьмы, click at
+(960,745) closes it) while the game menu with save entries stayed
+unlocated. Zero product files changed in all three starts; disposable
+cleanup verified. Verification was coherent in one cycle: probe,
+negative contract, pivoted UI lead. Optimization UNMEASURED.
+
+Honest limit: no post-close native save read, no roster/policy/spatial
+byte decode, no actor/AI/audio claim; G2/G5/G6 and the whole project
+remain incomplete.
+
+Review: `reviews/review-RE-C102-r1.md`. Verbatim finalr1 plan/ALL THREE
+reports/closure/reporter inputs: `reviews/archive/RE-C102/`.
+Recovery: `reviews/transitions/RE-C102-to-RE-C103.pre-transition.json`.
+Ready genuine-cycle receipt LAST:
+`reviews/transitions/RE-C102-to-RE-C103.json`. Default verifies
+authentic bridge/actual agent_id/verify-transition, aligns sole
+STATE/NEXT at 1463 preserving 1461–1463 canonical COMPLETED bodies,
+Iteration1411/history/136 lessons/all accounting, then activates
+successor. ONE verified existing @task C102 reporter with fresh
+parent-clock UTC/unique result/ack BEFORE 1464. No reviewer
+activation/dispatch.
+
+**RE-C103 r1/G2/N3, mouse-driven HUD/menu sweep to the first post-close
+native save checkpoint**, original baseline 1463, review baseline 1463,
+ZERO starts/reports (0/10), interval 0/3, next 1464/mandatory review BY
+1467 (then 3/10), hard 10. Systematically sweep the mouse-driven
+HUD/menu from the SAME proven reunion checkpoint in the disposable
+runtime to locate the game menu with save entries and read the first
+post-close native checkpoint, with the field-by-field differential
+against the port's Save#2 contract when a save is written; port change
+only on a bounded defect; a blocked menu closes partial with the exact
+reason, not a renamed continuation. The 1454 consumer acceptance, the
+C100 vicinity/differential, the C101 detector/loop/negatives and the
+C102 onward leg plus keyboard/mouse contracts stand and are not
+recertified; reuse them as producers without re-proving them. No
+user-only blocker/new approval gate; UA-C023-ATTACH optional/dormant,
+UA-OMO-VERSION fulfilled. Stable LOOP not stale and intentionally
+unchanged. Roles/drivers/common STOP/pause/mode/owner/input/protected
+roots unchanged; only operator clears STOP, C089 clearance not
+perpetual.
+Review: reviews/review-RE-C102-r1.md; final r1 archives/disposition:
+reviews/archive/RE-C102/. Recovery:
+reviews/transitions/RE-C102-to-RE-C103.pre-transition.json.
+Ready RECEIPT LAST: reviews/transitions/RE-C102-to-RE-C103.json.
+Default verifies authentic bridge/verify-transition, aligns sole
+STATE/NEXT 1463 to r1/G2/N3, 0/10, interval 0/3, next 1464/by 1467,
+then activate. Preserve canonical reports, 1411/history/136
+lessons/accounting. No activate-by-reviewer/reset-by-reviewer/
+reporter-by-reviewer. C102 CLOSED COMPLETED; C101 CLOSED PARTIAL; C100
+CLOSED COMPLETED; C099 CLOSED COMPLETED; C098 CLOSED COMPLETED;
+C097/C096 PARTIAL, C095/C094/C093 CLOSED COMPLETED unchanged; G2/G5/G6
+and whole project incomplete.
