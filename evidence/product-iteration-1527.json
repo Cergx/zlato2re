@@ -1,0 +1,24 @@
+{
+ "cycle": "RE-C117",
+ "iteration": 1527,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-operand-order",
+ "recorded_utc": "2026-11-02T22:20:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. The port's tag 10/11 sense is validated empirically against the observed native page, and the offset-to-child correspondence is derived; implementing tag 15 remains a guess and stays refused.",
+ "acceptance": {
+  "experiment": {"method": "evaluate the RL_5 graph for the configured state as-is, then again with the tag 10/11 predicate results inverted (in-process monkeypatch of `cs_dialogue._predicate`, restored afterwards, no file changed)",
+                  "as_is": {"phrase": 886, "replies": [892, 6645, 4391]},
+                  "flipped": "raises `path produced neither D_Say nor close request`",
+                  "verdict": "the port's current sense is the one that reproduces the natively observed page 886, so the sense is CONSISTENT with observation"},
+  "derivation": {"client": "tag 11 returns 1 when the FIRST operand is greater (`cmp ebx,eax; jle skip`)",
+                 "port": "tag 11 returns 1 when `actual < expected` with actual from link 0x10 and expected from link 0x14",
+                 "implication": "both are consistent only if the port's 0x10 operand is the client's SECOND child, i.e. the offset-to-child correspondence is reversed (0x14 = child 0, 0x10 = child 1)",
+                 "consequence": "under that reversal, client tag 15 ('first < second') is the port's `actual > expected` — the sense already used for tag 10 — and client tag 14 is the port's `actual < expected`"},
+  "decision": {"implemented": false,
+               "why": "no supported page traverses nodes 541/1027/1165, so implementing tag 15 would add an UNVERIFIED semantic that no observation can check; the evaluator keeps failing closed loudly, which is the project's standing rule for unverified tags"},
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1527, "state_lesson_count": 136, "state_max_lesson": 136}
+}

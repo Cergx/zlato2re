@@ -156,3 +156,45 @@ Under the recovered sense the three tag-15 nodes mean `0.0 < 1.0` (541, constant
 true), `slava < 2.0` (1027, depends on the script variable) and `0.0 < 1.0`
 (1165, constant true).
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1527, "iteration_id": "Iteration1527", "cycle_id": "RE-C117", "started_utc": "2026-11-01T22:12:08.677068+00:00"} -->
+
+<!-- re-report {"iteration": 1527, "iteration_id": "Iteration1527", "cycle_id": "RE-C117", "outcome": "completed", "body_sha256": "816413b8e580aaf91913686cf79df4091adb2fc0668bce0ebbf99b1a6553b5f9"} -->
+# Iteration 1527 — RE-C117 r2: operand order, decided by experiment
+
+Outcome: COMPLETED (the flag is resolved in favour of the current mapping;
+implementing tag 15 still refused; no product change).
+
+## Experiment
+
+Evaluated the RL_5 graph for the configured state twice — as-is, and with the tag
+10/11 predicate results inverted (in-process monkeypatch of `_predicate`, restored
+afterwards, no file changed):
+
+| variant | result |
+|---|---|
+| as-is | phrase **886**, replies (892, 6645, 4391) |
+| tags 10/11 inverted | raises `path produced neither D_Say nor close request` |
+
+The current sense is the one that reproduces the **natively observed page 886**, so
+the port's mapping is consistent with observation. The 1526 flag is resolved in its
+favour.
+
+## Derivation (still not an implementation)
+
+- client tag 11: returns 1 when the **first** operand is greater
+  (`cmp ebx,eax; jle skip`);
+- port tag 11: returns 1 when `actual < expected`, `actual` from link `0x10`.
+
+Both hold only if the port's `0x10` operand is the client's **second** child — i.e.
+the offset-to-child correspondence is reversed (`0x14` = child 0, `0x10` = child 1).
+Under that reversal, client tag 15 (`first < second`) equals the port's
+`actual > expected` — the sense already used for tag 10 — and client tag 14 equals
+the port's `actual < expected`.
+
+## Decision: do not implement
+
+No supported page traverses nodes 541/1027/1165, so implementing tag 15 would add an
+**unverified** semantic that no observation can check. The evaluator keeps failing
+closed loudly, which is the standing rule for unverified tags.
+<!-- /re-report -->
