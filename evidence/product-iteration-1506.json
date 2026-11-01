@@ -1,0 +1,29 @@
+{
+ "cycle": "RE-C113",
+ "iteration": 1506,
+ "revision": 3,
+ "group": 2,
+ "kind": "r3-class-binding",
+ "recorded_utc": "2026-11-02T19:05:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. The class descriptor 0x14092248 is bound to its constructors, and its instance layout joins to the stride-20 array allocator found in 1499.",
+ "acceptance": {
+  "descriptor": {"va": "0x14092248", "dword0": "0x1404F960", "name_at_plus4": "wpn_gun",
+                 "dword0_is_code": "0x1404F960 decodes as `push ebx; mov ebx,ecx; mov ecx,ebx; call 0x1404F858; test al,1; call 0x1400579C (free); ret 4` — the deleting destructor"},
+  "xrefs": {"count": 2, "sites": ["0x1404F81C mov dword ptr [ecx], 0x14092248", "0x1404F88F mov dword ptr [edx], 0x14092248"],
+            "reading": "both are constructors that stamp the class object into instance+0"},
+  "instance_layout": {"constructor": "0x1404F81C",
+                      "initialised": {"+0": "class object", "+0xa8": "-1"},
+                      "zeroed": ["+0x6C", "+0x70", "+0x74", "+0x54", "+0x58", "+0x5C", "+0x64", "+0x68", "+0x78", "+0x7C", "+0xBC"]},
+  "join_to_1499": {"allocator": "0x14047438 computes `count*20`, allocates, stores the pointer at `[obj+0x7c]` and the count at `[obj+0x78]`, then zeroes the array",
+                   "link": "the wpn_gun constructor zeroes exactly +0x78 and +0x7C, so the stride-20 array from 1499 is this class's entry array",
+                   "result": "the 20-byte entries `[id][value][key][class][0]` are an instance's entry array, and class 65/129 values are entry types inside it"},
+  "copy_mapping": {"site": "0x1404F7BC",
+                   "pairs": ["[ecx+0xc]->[eax+0xc]", "[ecx+0x78]->[eax+0x20]", "[ecx+0x7c]->[eax+0x24]", "[ecx+0xac]->[eax+8]",
+                             "[ecx+0xa4]->[eax]", "[ecx+0xbc]->[eax+0x1c]", "[ecx+0xb8]->[eax+0x18]", "[ecx+0xb4]->[eax+0x14]",
+                             "[ecx+0xb0]->[eax+0x10]", "[ecx+0xa8]->[eax+4]"],
+                   "reading": "the serialized form maps instance+0x78/+0x7C (count/pointer) to serialized +0x20/+0x24, which is consistent with the save block layout found in 1505"},
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1506, "state_lesson_count": 136, "state_max_lesson": 136}
+}

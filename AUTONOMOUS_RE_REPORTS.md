@@ -289,3 +289,56 @@ Consequence: the 20-byte entry lists (classes 11/65/68/129) are **per-item
 properties inside an item block**, not global reputation tables — consistent with
 the reputation entry `47` appearing inside one item's property list.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1506, "iteration_id": "Iteration1506", "cycle_id": "RE-C113", "started_utc": "2026-11-01T19:02:34.378326+00:00"} -->
+
+<!-- re-report {"iteration": 1506, "iteration_id": "Iteration1506", "cycle_id": "RE-C113", "outcome": "completed", "body_sha256": "e4cc234f952c712e98c17704e643f72feac0443242b2da3c33b57a9a07c8e2af"} -->
+# Iteration 1506 — RE-C113 r3: class binding and the 1499 join
+
+Outcome: COMPLETED (descriptor bound to its constructors; the 20-byte entry array
+from 1499 is this class's array; no product change).
+
+## The descriptor
+
+`0x14092248` holds `0x1404F960` and the inline name `wpn_gun` at +4.
+`0x1404F960` is **code**, not a vtable — a deleting destructor:
+
+```
+push ebx; mov ebx,ecx; mov ecx,ebx; call 0x1404F858
+test al,1; je ...; push ebx; call 0x1400579C (free); pop ecx; pop ebx; ret 4
+```
+
+Two xrefs, both constructors stamping the class object into `instance+0`:
+`0x1404F81C mov [ecx], 0x14092248` and `0x1404F88F mov [edx], 0x14092248`.
+
+## Instance layout
+
+Constructor `0x1404F81C` sets `+0` = class object and `+0xa8` = −1, and zeroes
+`+0x54, +0x58, +0x5C, +0x64, +0x68, +0x6C, +0x70, +0x74, +0x78, +0x7C, +0xBC`.
+
+## Join with 1499
+
+`0x14047438` computes `count*20`, allocates, stores the pointer at `[obj+0x7c]`,
+the count at `[obj+0x78]`, then zeroes the array. The `wpn_gun` constructor zeroes
+**exactly +0x78 and +0x7C** — so the stride-20 array from 1499 **is this class's
+entry array**. The 20-byte `[id][value][key][class][0]` records are an instance's
+entries, and 65/129 are entry types inside it.
+
+## Copy mapping (`0x1404F7BC`)
+
+| instance | serialized |
+|---|---|
+| +0xc | +0xc |
+| +0x78 | +0x20 |
+| +0x7c | +0x24 |
+| +0xac | +8 |
+| +0xa4 | +0 |
+| +0xbc | +0x1c |
+| +0xb8 | +0x18 |
+| +0xb4 | +0x14 |
+| +0xb0 | +0x10 |
+| +0xa8 | +4 |
+
+The count/pointer pair mapping to serialized +0x20/+0x24 is consistent with the
+save block layout established in 1505.
+<!-- /re-report -->
