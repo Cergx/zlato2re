@@ -1,0 +1,23 @@
+{
+ "cycle": "RE-C118",
+ "iteration": 1535,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-entry-join-coverage",
+ "recorded_utc": "2026-11-02T23:22:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "`authored_dialogue` had no test at all. Two are added: the port's entry must BE the level's placement row, and a level that does not place the person must fail closed.",
+ "acceptance": {
+  "test_file": "tests/test_zemfira_entry.py",
+  "checks_added": 2,
+  "checks_total": 18,
+  "asserts": [
+   "`test_the_entry_is_the_placed_level_row`: the entry's person id is the constant, its `scr_dialog` key is the constant, the shared key rule and the entry's own constructor both name the packaged member, and the two agree",
+   "`test_a_level_without_the_person_fails_closed`: asking for the entry in `l10_1` (which does not place her) raises `DialogueEntryError` instead of returning a row"
+  ],
+  "why": "dialogue entry is placement-driven, which only means something if the person the port enters is the row the level actually places; nothing in the suite checked that before",
+  "floor": "'test_zemfira_entry.py': 18",
+  "product_files_changed": ["tests/test_zemfira_entry.py", "tests/run_all.py"]
+ },
+ "state_integrity": {"recorded_at_iteration": 1535, "state_lesson_count": 136, "state_max_lesson": 136}
+}

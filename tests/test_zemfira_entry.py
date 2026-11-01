@@ -245,6 +245,29 @@ class TestZemfiraDialogueEntry(unittest.TestCase):
         else:
             self.fail('the unreadable packaged member did not fail closed')
 
+    def test_the_entry_is_the_placed_level_row(self):
+        """The port's entry is the level's placement row, not a lookup table.
+
+        Dialogue entry is placement-driven: the server caches every dialogue at
+        startup and has no per-NPC start command, so the level person record is
+        what selects the graph. That only means anything if the person the port
+        enters is the row the level actually places - same id, same key - and if
+        the constructor agrees with the constant the viewer uses.
+        """
+        entry = authored_dialogue(levels_pak(), scripts_pak())
+        self.assertEqual(entry['person_id'], ZEMFIRA_PERSON_ID)
+        self.assertEqual(entry['scr_dialog'], ZEMFIRA_DIALOGUE_KEY)
+        # The same key, resolved twice: once by the constructor the entry used
+        # and once by the shared key rule, must name the packaged member.
+        self.assertEqual(dialogue_member_for_key(entry['scr_dialog']),
+                         ZEMFIRA_DIALOGUE_MEMBER)
+        self.assertEqual(entry['dialogue_member'], ZEMFIRA_DIALOGUE_MEMBER)
+
+    def test_a_level_without_the_person_fails_closed(self):
+        """Placement is the gate: a level that does not place her has no entry."""
+        with self.assertRaises(DialogueEntryError):
+            authored_dialogue(levels_pak(), scripts_pak(), level='l10_1')
+
 
 if __name__ == '__main__':
     unittest.main()

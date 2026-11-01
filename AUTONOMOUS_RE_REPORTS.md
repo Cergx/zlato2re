@@ -210,3 +210,31 @@ design rule silently wrong.
 
 **705 tests OK**; floor raised `'test_dialogue_placement.py': 5`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1535, "iteration_id": "Iteration1535", "cycle_id": "RE-C118", "started_utc": "2026-11-01T23:17:02.403495+00:00"} -->
+
+<!-- re-report {"iteration": 1535, "iteration_id": "Iteration1535", "cycle_id": "RE-C118", "outcome": "completed", "body_sha256": "83610a7f4d5b05b4749b04a65333d643ab9e072b877285aa295777571cf466e6"} -->
+# Iteration 1535 — RE-C118 r2: the port's entry must be the placed row
+
+Outcome: COMPLETED (suite 705 → **707 OK**).
+
+## Gap
+
+`authored_dialogue` — the function that turns a level person record into the port's
+dialogue entry — had **no test at all**. Nothing checked that the person the port
+enters is the row the level actually places, which is the entire claim of a
+placement-driven entry.
+
+## Two checks added to `tests/test_zemfira_entry.py` (16 → 18)
+
+1. **`test_the_entry_is_the_placed_level_row`** — the entry's person id and
+   `scr_dialog` key are the constants, the shared key rule and the entry's own
+   constructor both name the packaged member, and the two agree.
+2. **`test_a_level_without_the_person_fails_closed`** — requesting the entry in
+   `l10_1`, which does not place her, raises `DialogueEntryError` instead of
+   returning some other row.
+
+## Suite
+
+**707 tests OK**; floor raised `'test_zemfira_entry.py': 18`.
+<!-- /re-report -->
