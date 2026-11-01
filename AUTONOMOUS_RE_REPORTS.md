@@ -119,3 +119,45 @@ The label-string route is inconclusive. The derivation-site join needs a correct
 pak/sdb text extraction or a code-side anchor, not this raw search. No product
 change.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1487, "iteration_id": "Iteration1487", "cycle_id": "RE-C110", "started_utc": "2026-11-01T14:16:27.313277+00:00"} -->
+
+<!-- re-report {"iteration": 1487, "iteration_id": "Iteration1487", "cycle_id": "RE-C110", "outcome": "completed", "body_sha256": "6002e9b055aacef1d5a326f359906e6d98cd51b9e741a0eb9fa45e22b8750773"} -->
+# Iteration 1487 — RE-C110 r1 UI label table located
+
+Outcome: COMPLETED (label source found; positive control passed; no product
+change).
+
+## Method
+
+`replay/pak_reader.read_index` + `extract` on `Data/sdb.pak` (45 entries),
+cp1251 byte search inside the decompressed payloads.
+
+## Result
+
+| needle | entries with a hit |
+|---|---|
+| **Слава** | 4 — `sdb\dialogs\dialogsphrases.sdb` (0x146fa), `sdb\diary\single_quest_lit.sdb` (0x835c), `sdb\hints.sdb` (0xb49), **`sdb\user_interface.sdb` (0x10c)** |
+| Навыки (control) | 2 |
+| Характеристики (control) | 0 |
+
+`sdb\user_interface.sdb` decompresses to 8 641 bytes and holds the character
+screen's label row:
+
+> … СОСТОЯНИЕ · СОПРОТИВЛЕНИЕ · Имя · Сила · Телосложение · Ловкость ·
+> Внимание · Мудрость · Интеллект · Удача · Очки опыта · Уровень · Опыт ·
+> **Слава** · Класс брони · Очки действия · Дробящее повреждение · …
+
+## Interpretation
+
+The label table lives in `sdb\user_interface.sdb` and is reachable only after
+decompression — which explains the failed raw scan at 1486 and turns that
+inconclusive result into a explained one. With the reputation row's label
+anchored at 0x10c, the drawing site can be located by this text once its
+key/value pairing is recovered.
+
+## Cleanup
+
+Read-only analysis; no game process was started and the disposable tree is
+untouched (`work` equals `base`).
+<!-- /re-report -->

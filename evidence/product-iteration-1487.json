@@ -1,0 +1,61 @@
+{
+ "cycle": "RE-C110",
+ "iteration": 1487,
+ "group": 2,
+ "kind": "r1-ui-label-table-located",
+ "recorded_utc": "2026-11-01T14:17:40+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product or tool change; read-only search of the decompressed SDB entries via the project's pak_reader resolver.",
+ "acceptance": {
+  "method": {
+   "resolver": "replay/pak_reader.read_index + extract on Data/sdb.pak",
+   "search": "cp1251 byte search inside decompressed entries"
+  },
+  "result": {
+   "entries": 45,
+   "slava_hits": [
+    {
+     "entry": "sdb\\dialogs\\dialogsphrases.sdb",
+     "offset": "0x146fa"
+    },
+    {
+     "entry": "sdb\\diary\\single_quest_lit.sdb",
+     "offset": "0x835c"
+    },
+    {
+     "entry": "sdb\\hints.sdb",
+     "offset": "0xb49"
+    },
+    {
+     "entry": "sdb\\user_interface.sdb",
+     "offset": "0x10c"
+    }
+   ],
+   "ui_interface_entry": {
+    "name": "sdb\\user_interface.sdb",
+    "decompressed_bytes": 8641,
+    "context": "…СОСТОЯНИЕ СОПРОТИВЛЕНИЕ Имя Сила Телосложение Ловкость Внимание Мудрость Интеллект Удача Очки опыта Уровень Опыт Слава Класс брони Очки действия Дробящее повреждение Колющее повреждение Рубящее повреждение Повреждение огнем Повреждение холодом…"
+   }
+  },
+  "positive_control": {
+   "Навыки": {
+    "entries_with_hit": 2
+   },
+   "Характеристики": {
+    "entries_with_hit": 0
+   },
+   "verdict": "PASSED for Навыки — the decompressed resolver sees these UI strings, unlike the raw-file scan of 1486"
+  },
+  "interpretation": "the character-screen label table lives in sdb\\user_interface.sdb and is reachable only after decompression, which explains the failed raw scan at 1486. The label of the reputation row is confirmed at 0x10c, so the drawing site can now be anchored by this text once a key/value pairing is recovered.",
+  "counts": {
+   "entries_scanned": 45,
+   "label_hits": 4,
+   "product_files_changed": 0
+  }
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1487,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
