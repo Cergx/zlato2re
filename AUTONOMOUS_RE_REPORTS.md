@@ -82,3 +82,43 @@ All 1,848 `items\data\*.itm` members were decompressed and searched for
 `wpn_gun`: **0 hits**. The class/tech name lives in code (the descriptor string at
 `0x1409224C`); the resources carry only paths.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1511, "iteration_id": "Iteration1511", "cycle_id": "RE-C114", "started_utc": "2026-11-01T19:32:33.226968+00:00"} -->
+
+<!-- re-report {"iteration": 1511, "iteration_id": "Iteration1511", "cycle_id": "RE-C114", "outcome": "completed", "body_sha256": "8c8e2e16a7b9d76d6c1294dfc7f8691f990c69446d7d263b44deda3e0f7c2c74"} -->
+# Iteration 1511 — RE-C114 r1: item name tables decoded
+
+Outcome: COMPLETED (both name tables decoded; the block's second field is an item
+UID naming bracelet entries; no product change).
+
+## Tables
+
+| file | size | entries |
+|---|---|---|
+| `sdb\items\tech_names.sdb` | 39,076 B | 1848 |
+| `sdb\items\lit_names.sdb` | 58,608 B | 1848 |
+
+Format: `[u32 uid][u32 len][len bytes XOR 0xAA]`, UIDs **0..1847** — exactly the
+1848 `items\data\<uid>.itm` resources from 1510.
+
+Samples:
+
+| uid | tech | lit |
+|---|---|---|
+| 0 | `BRL_1_01_1` | Сложный каменный браслет |
+| 1 | `BRL_1_01_2` | Простой каменный браслет |
+| 2 | `BRL_1_01_2_1` | Волшебный каменный браслет |
+| 50 | `BRL_1_08_2` | Сложный платиновый браслет |
+
+## Join: block field two is an item UID
+
+The observed values — 1 (×72), 50 (×24), 2 (×14), 3, 20, 6, 5, 10, 25 — all resolve
+to bracelet entries (`BRL_1_01_2`, `BRL_1_08_2`, `BRL_1_01_2_1`, …). One header
+carries **64,846**, far outside the range, and is recorded as an exception.
+
+## Consequence
+
+The hero body's block array is an inventory of **bracelets**, each block naming its
+item type through the UID. The array class `wpn_gun` is the generic item class, not
+a weapon-specific type.
+<!-- /re-report -->

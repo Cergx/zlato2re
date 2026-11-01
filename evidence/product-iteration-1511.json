@@ -1,0 +1,23 @@
+{
+ "cycle": "RE-C114",
+ "iteration": 1511,
+ "group": 2,
+ "kind": "r1-name-tables-decode",
+ "recorded_utc": "2026-11-02T19:37:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. Decoded the item name tables (XOR 0xAA) and joined the save block's second field to an item UID, which names the inventory entries.",
+ "acceptance": {
+  "tables": {"files": ["sdb\\items\\tech_names.sdb (39,076 B)", "sdb\\items\\lit_names.sdb (58,608 B)"],
+             "format": "`[u32 uid][u32 len][len bytes XOR 0xAA]`",
+             "entries": {"tech": 1848, "lit": 1848},
+             "uid_range": "0..1847, identical to the 1848 `items\\data\\<uid>.itm` resources from 1510"},
+  "samples": [[0, "BRL_1_01_1", "Сложный каменный браслет"], [1, "BRL_1_01_2", "Простой каменный браслет"],
+              [2, "BRL_1_01_2_1", "Волшебный каменный браслет"], [50, "BRL_1_08_2", "Сложный платиновый браслет"]],
+  "join": {"claim": "the block header's second field is an item UID",
+           "evidence": "its observed values (1, 50, 2, 3, 20, 6, 5, 10, 25) all resolve to bracelet entries — BRL_1_01_2, BRL_1_08_2, BRL_1_01_2_1, BRL_1_01_2_2, BRL_1_03_2, BRL_1_01_3, BRL_1_01_2_4, BRL_1_02_1",
+           "outlier": "one header carries 64,846, far outside the 0..1847 UID range, and is recorded as an exception"},
+  "consequence": "the hero body's block array is an inventory of bracelets, each block naming its item type through the UID; the array class 'wpn_gun' is the generic item class, not a weapon-specific type",
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1511, "state_lesson_count": 136, "state_max_lesson": 136}
+}
