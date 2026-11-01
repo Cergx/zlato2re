@@ -1,4 +1,4 @@
-# Autonomous RE global plan (RE-C103 closed — RE-C104 active)
+# Autonomous RE global plan (RE-C104 closed — RE-C105 active)
 
 **RE-C038 CLOSED PARTIAL finalr3/G2,acceptance_met:false,1078–1087=10/10**:
 ten completed canonical reports,no unfinished/failed/interrupted IDs;
@@ -3098,3 +3098,41 @@ reporter-by-reviewer. C103 CLOSED PARTIAL; C102 CLOSED COMPLETED; C101
 CLOSED PARTIAL; C100 CLOSED COMPLETED; C099 CLOSED COMPLETED; C098 CLOSED
 COMPLETED; C097/C096 PARTIAL, C095/C094/C093 CLOSED COMPLETED unchanged;
 G2/G5/G6 and whole project incomplete.
+
+**RE-C104 CLOSED COMPLETED finalr1/G2**, acceptance_met:true,
+project_complete:false. All THREE canonical COMPLETED starts/reports
+1467–1469 remain preserved verbatim; no unfinished/failed/partial/
+interrupted/research-only IDs. Original/review baseline 1466, interval
+3/3, seven ceiling starts intentionally unused. No r2.
+
+1467's name-anchored scan sampled 230.8 MB post-close (pids 15132/16088:
+93 name hits, 0 save-layout entries; positive synthetic control fires
+10.0/2.0 — runtime table is not the BT_VARS layout). 1468's
+pointer-follow decode (pid 11196, 11 steps) gives
+`L23_zevfira_povtor` 0x10461698=10.0 and `HeroHasParty`
+0x1044ef98=2.0 after the 15088 close (double 24 bytes before the
+name-pointer dword, one referrer each) — both MATCH Save#2 with zero
+mismatches. 1469's roster person-name probe (pid 4848, 11 steps:
+`L2_1.P143_Zemfira` 16 string hits, 1 referrer 0x3e7f108, zero doubles
+nearby) leaves membership honestly UNOBSERVABLE; its harness reset
+failure (WinError 299) was repaired (explicit reset:true,
+baseline_hashes_match:true, work==base). Zero product files changed in
+all three starts; acceptance items 1–5 all supported. Optimization
+UNMEASURED.
+
+Honest limit: party roster membership, policies/policy_flags and
+spatial fields have no byte decode; no actor/AI/audio claim; G2/G5/G6
+and the whole project remain incomplete.
+
+Review: `reviews/review-RE-C104-r1.md`. Verbatim finalr1 plan/ALL THREE
+reports/closure/reporter inputs: `reviews/archive/RE-C104/`.
+Recovery:
+`reviews/transitions/RE-C104-to-RE-C105.pre-transition.json`.
+Ready genuine-cycle receipt LAST:
+`reviews/transitions/RE-C104-to-RE-C105.json`. Default verifies
+authentic bridge/actual agent_id, verify-transition, aligns sole
+STATE/NEXT at 1469 preserving 1467–1469 canonical COMPLETED bodies,
+Iteration1411/history/136 lessons/all accounting, then activates
+successor. ONE verified existing @task C104 reporter with fresh
+parent-clock UTC/unique result/ack BEFORE 1470. No reviewer
+activation/dispatch.
