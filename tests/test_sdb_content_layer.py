@@ -6,6 +6,7 @@ corpus test holds that claim against the real package, so a member that
 silently stops decoding - or that decodes under the wrong text key - fails
 here instead of surfacing as mojibake in a viewer.
 """
+import hashlib
 import os
 import sys
 import unittest
@@ -142,6 +143,29 @@ class TestSdbContentLayer(unittest.TestCase):
         self.assertIsNone(packaged_item_description(self.pak, 99999))
         with self.assertRaises(ValueError):
             packaged_item_description(self.pak, -1)
+
+    def test_named_dialogue_phrase_set_resolves_with_provenance(self):
+        """ONE named dialogue phrase set, end to end.
+
+        The RL_5 Земфира initial page is phrase 886 with replies 892/6645/4391
+        (that page is the one the native frame shows; the keys are pinned from
+        the authored graph in test_zemfira_entry.py). This check holds the
+        phrase TABLE itself: the member digest and the exact texts, so a
+        different packaged table fails here instead of silently changing what
+        the viewer says.
+        """
+        payload = self.pak.read(r'sdb\dialogs\dialogsphrases.sdb')
+        self.assertEqual(hashlib.sha256(payload).hexdigest(),
+                         '2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5')
+        self.assertEqual(len(payload), 854634)
+        records, key = walk_sdb_auto(payload)
+        self.assertEqual(key, 0)
+        by_key = dict(records)
+        self.assertEqual([by_key[k] for k in (886, 892, 6645, 4391)],
+                         ['О чем ты хотел поговорить?',
+                          'Ни о чем. Пойдем дальше.',
+                          'Я хотел, что бы ты подождала меня здесь.',
+                          'Я хотел бы поговорить о твоей манере боя.'])
 
 
 class _EmptyPak:

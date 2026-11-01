@@ -1,0 +1,20 @@
+{
+ "cycle": "RE-C116",
+ "iteration": 1521,
+ "group": 2,
+ "kind": "r1-phrase-set-pin",
+ "recorded_utc": "2026-11-02T21:36:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change beyond one test: the named RL_5 dialogue phrase set is now pinned together with the phrase table's digest.",
+ "acceptance": {
+  "finding": "the cycle's anchor was ALREADY satisfied before this iteration: `tests/test_zemfira_entry.py::test_calculated_initial_page_matches_the_observed_native_page` pins phrase key 886, replies (892, 6645, 4391), all four texts and the native oracle (evidence/product-iteration-1049.json), and `_calculated_zemfira_page` resolves those keys from `sdb\\dialogs\\dialogsphrases.sdb` through `page_text` with a strict length/None check. So no new consumer was needed",
+  "added": {"file": "tests/test_sdb_content_layer.py", "check": "test_named_dialogue_phrase_set_resolves_with_provenance",
+            "asserts": ["the member digest 2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5 (854,634 bytes)",
+                        "the table is plaintext (key 0)",
+                        "keys 886/892/6645/4391 resolve to the four exact texts"]},
+  "why": "the existing pin holds the KEYS and TEXTS but not the table identity, so a swapped packaged table whose texts differ would fail only indirectly; the digest makes the provenance explicit",
+  "suite": {"before": "696 tests OK", "after": "**697 tests OK**", "floor": "test_sdb_content_layer.py raised 9 -> 10"},
+  "product_files_changed": ["tests/test_sdb_content_layer.py", "tests/run_all.py"]
+ },
+ "state_integrity": {"recorded_at_iteration": 1521, "state_lesson_count": 136, "state_max_lesson": 136}
+}

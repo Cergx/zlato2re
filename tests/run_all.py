@@ -78,8 +78,9 @@ FLOORS = {
     # Iteration1515/1516: the sdb content-layer corpus (4 checks: exact
     # closure over all 45 members, content-decided text key, item names,
     # dialogue plaintext, semantic UI-label join, fail-closed labels,
-    # packaged item names and descriptions for any UID).
-    'test_sdb_content_layer.py': 9,
+    # packaged item names and descriptions for any UID, and one named
+    # dialogue phrase set with its member digest).
+    'test_sdb_content_layer.py': 10,
     'test_inventory.py': 12,
     'test_kotar_restart.py': 4,
     'test_kotar_session_checkpoint.py': 9,

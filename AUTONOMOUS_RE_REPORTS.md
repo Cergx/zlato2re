@@ -10,3 +10,47 @@ Recovery: `reviews/transitions/RE-C115-to-RE-C116.pre-transition.json`.
 Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C115-to-RE-C116.json`.
 Default verifies authentic bridge/verify-transition, aligns sole STATE/NEXT at 1520 preserving 1515-1520/1411/history/lessons/all accounting, activates, then ONE verified existing @task C115 reporter with fresh parent-clock UTC/unique complete result/ack BEFORE 1521. No reviewer activation/dispatch.
 C113 CLOSED PARTIAL finalr3 at 9/10, acceptance_met:false, preserved. C112 CLOSED PARTIAL finalr3 at 8/10 preserved; C111 CLOSED PARTIAL finalr1; C110 CLOSED PARTIAL finalr2; C109/C108/C107/C106/C105 PARTIAL, C104 COMPLETED, C103 PARTIAL, C102 COMPLETED, C101 PARTIAL, C100/C099/C098 COMPLETED; C097/C096 PARTIAL; C095/C094/C093 COMPLETED unchanged.
+
+<!-- re-start {"iteration": 1521, "iteration_id": "Iteration1521", "cycle_id": "RE-C116", "started_utc": "2026-11-01T21:26:36.505048+00:00"} -->
+
+<!-- re-report {"iteration": 1521, "iteration_id": "Iteration1521", "cycle_id": "RE-C116", "outcome": "completed", "body_sha256": "79063e4274fa62cd973049b305629b2131e2439b3a23d14a1ba2dcfd0c256ef5"} -->
+# Iteration 1521 — RE-C116 r1: the named dialogue phrase set, pinned with provenance
+
+Outcome: COMPLETED (the anchor was already met; the phrase table identity is now
+pinned too; suite 697 OK).
+
+## The anchor was already satisfied
+
+`tests/test_zemfira_entry.py::test_calculated_initial_page_matches_the_observed_native_page`
+already pins phrase key **886**, replies **(892, 6645, 4391)**, all four texts, and
+the native oracle `evidence/product-iteration-1049.json`. The visible path
+`_calculated_zemfira_page` resolves those keys from
+`sdb\dialogs\dialogsphrases.sdb` through `page_text`, which raises when a key does
+not resolve. So the cycle's "one named phrase set" already existed — no new
+consumer was needed.
+
+## What was actually missing
+
+The pin held the *keys and texts* but not the *table identity*. Added
+`test_named_dialogue_phrase_set_resolves_with_provenance` to
+`tests/test_sdb_content_layer.py`:
+
+- member digest `2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5`
+  (854,634 bytes);
+- the table is plaintext (key 0);
+- keys 886/892/6645/4391 resolve to:
+
+| key | text |
+|---|---|
+| 886 | О чем ты хотел поговорить? |
+| 892 | Ни о чем. Пойдем дальше. |
+| 6645 | Я хотел, что бы ты подождала меня здесь. |
+| 4391 | Я хотел бы поговорить о твоей манере боя. |
+
+A swapped packaged table now fails here instead of changing what the viewer says
+without a recorded reason.
+
+## Suite
+
+696 → **697 tests OK**; floor for `test_sdb_content_layer.py` raised 9 → 10.
+<!-- /re-report -->
