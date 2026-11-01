@@ -1033,6 +1033,56 @@ class ZemfiraTerminalTests(unittest.TestCase):
             with open(corrupt_path, 'rb') as stream:
                 self.assertEqual(stream.read(), corrupt_bytes)
 
+    def test_post_reunion_state_is_a_savable_round_trip_boundary(self):
+        person = 'L2_1.P143_Zemfira'
+        self.assertEqual(
+            ZemfiraTerminalSession._checkpoint_reentry_kind(
+                (person,),
+                {'L23_zevfira_povtor': 10.0, 'HeroHasParty': 2.0},
+                {person: 1}, {}),
+            'reunion')
+        with tempfile.TemporaryDirectory(
+                dir=os.path.join(ROOT, 'runs')) as directory:
+            checkpoint_path = os.path.join(directory, 'reunion.json')
+            output = io.StringIO()
+            session = ZemfiraTerminalSession(checkpoint_path=checkpoint_path)
+            for row in (3, 1, 1):
+                session._choose(row, output)
+            self.assertTrue(session._save_checkpoint(output))
+            with open(checkpoint_path, 'rb') as stream:
+                first_checkpoint = stream.read()
+
+            session._talk(_current_talk_command(session), output)
+            session._choose(2, output)
+            session._choose(1, output)
+            session._talk(_current_talk_command(session), output)
+            self.assertEqual(session.snapshot()['page_keys'], (15090, 15088))
+            session._choose(1, output)
+            reunited = session.snapshot()
+            self.assertEqual(reunited['session_state'], {
+                'HeroHasParty': 2.0, 'L23_zevfira_povtor': 10.0})
+            self.assertEqual(reunited['party_members'], (person,))
+
+            self.assertTrue(session._save_checkpoint(output))
+            with open(checkpoint_path, 'rb') as stream:
+                second_checkpoint = stream.read()
+            self.assertNotEqual(second_checkpoint, first_checkpoint)
+
+            reader = ZemfiraTerminalSession(
+                resume_checkpoint_path=checkpoint_path)
+            restored = reader.snapshot()
+            self.assertEqual(restored['session_state'],
+                             reunited['session_state'])
+            self.assertEqual(restored['party_members'], (person,))
+            self.assertEqual(restored['policy_state']['policy_code'], 1)
+            self.assertEqual(restored['entry_count'], 0)
+            reader._talk(_current_talk_command(reader), output)
+            self.assertEqual(reader.snapshot()['page_keys'],
+                             (886, 892, 6645, 4391))
+            self.assertEqual(reader.snapshot()['session_state'],
+                             reunited['session_state'])
+            self.assertEqual(reader.snapshot()['party_members'], (person,))
+
     def test_actual_process_checkpoint_resume_uses_restored_camera_target(self):
         with tempfile.TemporaryDirectory(
                 dir=os.path.join(ROOT, 'runs')) as directory:

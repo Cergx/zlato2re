@@ -1721,6 +1721,18 @@ writes `HeroHasParty=2.0`), and may dismiss/walk/talk again while the
 same-process save retry, and guarded required-source restore keep working.
 Exact acceptance: `runs/iteration1303-c075-absent-boundary/attempt3/acceptance.json`.
 
+Iteration1452 (RE-C098 r2) admits the second calculated save boundary: an
+explicit save AFTER the authored `15088` reunion close, whose packaged D143
+script writes `L23_zevfira_povtor=10.0` and closes with the member retained
+(the `15090` re-entry page issues `RS_AddToHeroPartyName`, so the roster is
+back to `L2_1.P143_Zemfira`). The checkpoint kind is `reunion`
+(`povtor=10.0`, with or without `HeroHasParty=2.0`, member present); the
+ordinary `load` restores that state exactly, and a later talk re-enters the
+authored initial page `886` because `povtor` reads 10.0 rather than 4.0.
+No new slot, schema or gate widening. Joined acceptance:
+`runs/iteration1452-c098-r2-producer/acceptance.json`; regression test
+`tests/test_zemfira_terminal.py::test_post_reunion_state_is_a_savable_round_trip_boundary`.
+
 Iteration1306 (RE-C075 r2) exercised code0→code1/retained-flag1→900
 and a fresh reader, plus an atomic `os.replace` failure and guarded-source
 recovery. **Superseded qualification:** the fault arm called private session

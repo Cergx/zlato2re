@@ -166,6 +166,16 @@ class ZemfiraTerminalSession:
                 and type(overrides[ZEMFIRA_PARTY_FLAG]) is float
                 and overrides[ZEMFIRA_PARTY_FLAG] == 2.0):
             return 'party_repeat'
+        if (set(overrides) in ({'L23_zevfira_povtor'},
+                               {'L23_zevfira_povtor', ZEMFIRA_PARTY_FLAG})
+                and type(overrides['L23_zevfira_povtor']) is float
+                and overrides['L23_zevfira_povtor'] == 10.0
+                and (ZEMFIRA_PARTY_FLAG not in overrides
+                     or (type(overrides[ZEMFIRA_PARTY_FLAG]) is float
+                         and overrides[ZEMFIRA_PARTY_FLAG] == 2.0))):
+            if members != (ZEMFIRA_PERSON_ID,):
+                raise ValueError('checkpoint roster is outside the supported boundary')
+            return 'reunion'
         raise ValueError('checkpoint overrides are outside the supported close boundaries')
 
     def _checkpoint_candidate(self, path):
@@ -525,7 +535,7 @@ class ZemfiraTerminalSession:
         if initial:
             expected_writes = ()
             expected_party = ()
-        elif reentry_kind == 'authored_return' and phrase == 886:
+        elif reentry_kind in ('authored_return', 'reunion') and phrase == 886:
             expected_writes = ()
             expected_party = ()
         elif reentry_kind == 'party_repeat' and phrase == 15090:
@@ -546,7 +556,8 @@ class ZemfiraTerminalSession:
         if not initial:
             if self.entry_count < 1 and not self._resume_boundary:
                 raise ValueError('re-entry requires a prior admitted page')
-            if reentry_kind not in ('authored_return', 'party_repeat'):
+            if reentry_kind not in ('authored_return', 'party_repeat',
+                                    'reunion'):
                 raise ValueError('re-entry requires a supported source close')
             if (reentry_kind == 'party_repeat'
                     and (self.zemfira_session_state or {}).get(
@@ -583,7 +594,7 @@ class ZemfiraTerminalSession:
         self.save_rows = rows
         self.entry_count += 1
         self._resume_boundary = False
-        if reentry_kind == 'authored_return':
+        if reentry_kind in ('authored_return', 'reunion'):
             self._reentry_kind = None
         if stream is not None:
             self._print_page(stream)
@@ -759,8 +770,12 @@ class ZemfiraTerminalSession:
         self.page = next_page
         self.offered_keys = next_offered
         if transition == 'close':
-            self._reentry_kind = ('party_repeat' if selected == 900
-                                  else 'authored_return')
+            if selected == 900:
+                self._reentry_kind = 'party_repeat'
+            elif selected == 15088:
+                self._reentry_kind = 'reunion'
+            else:
+                self._reentry_kind = 'authored_return'
         print('Applied generated reply 0x%X (PORT_ONLY calculated).' % selected,
               file=stream)
         if self.page is None:

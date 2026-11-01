@@ -92,3 +92,39 @@ stable, configured save pinned untouched, pins stable). Evidence
 `evidence/product-iteration-1451.json`; record
 `runs/iteration1451-c098-r1-reentry/acceptance.json`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1452, "iteration_id": "Iteration1452", "cycle_id": "RE-C098", "started_utc": "2026-10-31T18:30:35.027820+00:00"} -->
+
+<!-- re-report {"iteration": 1452, "iteration_id": "Iteration1452", "cycle_id": "RE-C098", "outcome": "completed", "body_sha256": "0836ce2ec5c7adce55a02dc3a8a16967729c32a1ad8d2992eb48d59183f6981c"} -->
+# Iteration 1452 (RE-C098 r2) — post-reunion Save/Load persistence: COMPLETED
+
+**Producer contract (recovered first).** The exact packaged D143 CScript
+(`scripts\dialogs\zlato_czen_1\l2_1.p143_zemfira.d143.age.cs`) writes
+`L23_zevfira_povtor=10.0` and `D_CloseDialog(0)` on the 15088 reunion
+close, and the 15090 re-entry page issues `RS_AddToHeroPartyName`, so the
+member is retained. Nothing in the source forbids saving after that
+close. Added the minimal bounded boundary kind `'reunion'`
+(`povtor=10.0`, optionally with `HeroHasParty=2.0`, member present) to
+`_checkpoint_reentry_kind`, set `_reentry_kind='reunion'` on the 15088
+close, and allowed the completed state to re-enter the authored initial
+page 886. No new slot/schema and no gate widening.
+
+**Joined consumer proof.** One ordinary real child ran
+order(3,1,1) → save#1 (1208 B, `d2b9928e3703`) → re-entry talk → removal
+(2,1) → walk 514 331 → pan -20 0 → stale talk refused → current talk →
+15088 faulted once (observer one-shot) → same row retried → reunion
+close (povtor=10.0, member retained, code1 kept) → **save#2 now writes**
+(1274 B, `20fe2e907e96`) → ordinary Load → restored state joins the
+reunion save exactly → continued settled walk/pan/current talk re-enters
+the authored page 0x376 (886) → dismiss → closed-choice refusal → clean
+Quit; absent-EOF companion stays file-absent.
+
+19/19 checks PASS; PIDs 7960/9728, exits 0/0, 30 boundaries, exact stdin
+transcript, per-boundary checkpoint bytes across both saves, 2 reunion
+evaluator calls with the observed arguments, fault fired exactly once,
+finite pins unchanged. `tests/test_zemfira_terminal.py`: 35/35 OK,
+including the new `test_post_reunion_state_is_a_savable_round_trip_boundary`.
+
+Records: `runs/iteration1452-c098-r2-producer/acceptance.json`,
+`evidence/product-iteration-1452.json`.
+<!-- /re-report -->

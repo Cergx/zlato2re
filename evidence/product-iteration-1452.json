@@ -1,0 +1,73 @@
+{
+ "cycle": "RE-C098",
+ "iteration": 1452,
+ "group": 2,
+ "kind": "r2-producer-recovery",
+ "recorded_utc": "2026-10-31T18:32:00+00:00",
+ "outcome": "COMPLETED",
+ "producer_contract": "Exact packaged D143 CScript (l2_1.p143_zemfira.d143.age.cs) writes L23_zevfira_povtor=10.0 and D_CloseDialog(0) on the 15088 reunion close; the 15090 re-entry page issues RS_AddToHeroPartyName, so the member is retained. Added the minimal bounded boundary kind 'reunion' (povtor=10.0 +/- HeroHasParty=2.0 with member present) and allowed completed-state re-entry to the authored initial page 886. No new slot/schema, no gate widening; the previously-refused Save now writes and Load restores exactly.",
+ "files_changed": [
+  "replay/zemfira_terminal.py"
+ ],
+ "state_integrity": {
+  "recorded_at_iteration": 1452,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ },
+ "acceptance": {
+  "outcome": "PASS",
+  "checks": 19,
+  "boundary_count": 30,
+  "children": [
+   [
+    "r2-save-load-route",
+    0
+   ],
+   [
+    "absent-eof",
+    0
+   ]
+  ],
+  "pids": [
+   7960,
+   9728
+  ],
+  "pre_reunion_save": {
+   "bytes": 1208,
+   "sha256": "d2b9928e3703"
+  },
+  "reunion_save": {
+   "bytes": 1274,
+   "sha256": "20fe2e907e96"
+  },
+  "eval_reunion_calls": 2,
+  "route_inspections": 9,
+  "checks_list": [
+   "absent_eof_clean_no_save",
+   "continued_play_and_closed_refusal",
+   "crosswalk_recomputed_joined",
+   "eval_call_arguments_captured",
+   "exit_clean_checkpoint_stable",
+   "fault_bracket_snapshot_and_is",
+   "fault_fired_exactly_once",
+   "fault_refusal_preserves_record_and_bytes",
+   "finite_pins_stable_post",
+   "load_edge_snapshot_joins_reunion_save",
+   "load_restores_reunion_state",
+   "per_boundary_bytes_across_both_saves",
+   "post_reunion_save_applies",
+   "preimport_observation_clean",
+   "resume_driver_fields_clean",
+   "retry_publishes_same_session",
+   "reunion_named_order_retained",
+   "same_row_retry_applies_after_fault",
+   "stdin_transcript_exact"
+  ]
+ },
+ "tests": {
+  "module": "tests/test_zemfira_terminal.py",
+  "ran": 35,
+  "ok": 35,
+  "added": "test_post_reunion_state_is_a_savable_round_trip_boundary"
+ }
+}
