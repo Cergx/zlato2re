@@ -81,3 +81,36 @@ established and nothing was changed.
 `cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
 `base`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1480, "iteration_id": "Iteration1480", "cycle_id": "RE-C108", "started_utc": "2026-11-01T13:22:54.548085+00:00"} -->
+
+<!-- re-report {"iteration": 1480, "iteration_id": "Iteration1480", "cycle_id": "RE-C108", "outcome": "completed", "body_sha256": "5a0649252f2ddddc753ff5c052effd514e8a2ce3f7eb79fa65bdb06485e8858c"} -->
+# Iteration 1480 — RE-C108 r1 reputation at load
+
+Outcome: COMPLETED (the 51→47 difference exists at load; no product change).
+
+## Run
+
+`runs/20261101T132254.712345Z-input-ba0a1e09`, pid 16520, 4 steps: menu → load
+slot1 → activate → character screen (30,645), i.e. **before any dialogue**.
+
+## Observation
+
+The sheet is already "Cergx", Сила 8, Телосложение 15, Ловкость 22, Внимание
+14, Мудрость 9, Интеллект 11, Удача 11, Жизнь 80/80, **Слава 47**
+(`screenshots/step-004-DRAG.png`) — identical to the post-close sheet of
+1476/1479.
+
+## Conclusion
+
+The 51→47 display difference is present **at load**, so the reunion route does
+not cause it. The transform belongs to the loaded character's sheet
+computation, which is not serialized (1478). The mechanism stays unexplained
+and no product defect is established; nothing was changed.
+
+## Cleanup
+
+`COMPLETED`, `hkcu_restored: true`, `disposable_reset_after: true`,
+`cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
+`base`.
+<!-- /re-report -->

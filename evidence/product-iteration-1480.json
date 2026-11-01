@@ -1,0 +1,20 @@
+{
+ "cycle": "RE-C108",
+ "iteration": 1480,
+ "group": 2,
+ "kind": "r1-reputation-at-load",
+ "recorded_utc": "2026-11-01T13:24:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product or tool change; one bounded capture of the character screen immediately after the slot load, before any dialogue.",
+ "acceptance": {
+  "run": {"run_dir": "runs/20261101T132254.712345Z-input-ba0a1e09", "pid": 16520, "steps": 4, "status": "COMPLETED", "frame": "screenshots/step-004-DRAG.png"},
+  "observation": {
+   "path": "menu -> load slot1 -> activate -> character screen (30,645)",
+   "displayed": {"name": "Cergx", "Слава": 47, "Сила": 8, "Телосложение": 15, "Ловкость": 22, "Внимание": 14, "Мудрость": 9, "Интеллект": 11, "Удача": 11, "Жизнь": "80/80"},
+   "comparison": "identical to the post-close sheet (1476/1479), including Слава 47"
+  },
+  "conclusion": "the 51 -> 47 display difference is already present at load, before any dialogue runs, so the route does not cause it. The transform belongs to the loaded character's sheet computation, which is not serialized (1478). The mechanism stays unexplained and no product defect is established.",
+  "counts": {"runs": 1, "stability_samples": 4, "product_files_changed": 0}
+ },
+ "state_integrity": {"recorded_at_iteration": 1480, "state_lesson_count": 136, "state_max_lesson": 136}
+}
