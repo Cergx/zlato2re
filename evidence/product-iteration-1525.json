@@ -1,0 +1,23 @@
+{
+ "cycle": "RE-C117",
+ "iteration": 1525,
+ "group": 2,
+ "kind": "r1-tag15-latency",
+ "recorded_utc": "2026-11-02T22:06:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. The three unsupported tag-15 nodes are statically reachable but are not taken by any supported RL_5 page, so the gap is latent rather than active.",
+ "acceptance": {
+  "method": "in-process capture of the evaluator's visited set (spying on `cs_dialogue._result` for the duration of a scratch run; the module is restored afterwards, no file changed)",
+  "paths": [
+   {"state": "initial (persisted rows)", "phrase": 886, "replies": [892, 6645, 4391], "visited": 149, "tag15_visited": []},
+   {"state": "after reply 892", "phrase": null, "visited": 137, "tag15_visited": []},
+   {"state": "after reply 6645", "phrase": 899, "replies": [900], "visited": 138, "tag15_visited": []},
+   {"state": "after reply 4391", "phrase": 4394, "replies": [4443, 4462, 4502], "visited": 140, "tag15_visited": []}
+  ],
+  "conclusion": "none of nodes 541, 1027, 1165 is visited on any of the four supported pages, so the evaluator's missing tag-15 branch does not break the port today",
+  "why_that_is_still_safe": "if a future routing change did select a tag-15 node, `evaluate_supported_dialogue` raises `unsupported node tag 15`, and the existing Zemfira page tests would fail loudly — the gap cannot silently produce a wrong page",
+  "left_open": "what tag 15 means: node 1027 compares the script variable `slava` against 2.0, while 541 and 1165 compare the constants 0.0 and 1.0, so a comparison sense (or a not-equal) remains the working hypothesis, UNPROVEN",
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1525, "state_lesson_count": 136, "state_max_lesson": 136}
+}

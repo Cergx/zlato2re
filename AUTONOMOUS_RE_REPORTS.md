@@ -65,3 +65,41 @@ Caveat: the screen ↔ variable link rests on exact value agreement across three
 independent captures (C108: 47 stable for pids 2348/10260/17644) plus the graph
 using `slava` as dialogue state; no traced native read of the label was captured.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1525, "iteration_id": "Iteration1525", "cycle_id": "RE-C117", "started_utc": "2026-11-01T21:49:48.627578+00:00"} -->
+
+<!-- re-report {"iteration": 1525, "iteration_id": "Iteration1525", "cycle_id": "RE-C117", "outcome": "completed", "body_sha256": "72eb82f98ea7dc882eccfdf73e69ef728ed2990dff6718a84936231079406fa8"} -->
+# Iteration 1525 — RE-C117 r1: is the tag-15 gap active?
+
+Outcome: COMPLETED (latent, not active; no product change).
+
+## Method
+
+Captured the evaluator's own visited set in-process by spying on
+`cs_dialogue._result` for the duration of a scratch run, then restored the module.
+No file was modified.
+
+## Result
+
+| state | phrase | replies | visited nodes | tag-15 nodes visited |
+|---|---|---|---|---|
+| initial (persisted rows) | 886 | 892, 6645, 4391 | 149 | — |
+| after reply 892 | (close) | — | 137 | — |
+| after reply 6645 | 899 | 900 | 138 | — |
+| after reply 4391 | 4394 | 4443, 4462, 4502 | 140 | — |
+
+None of nodes 541, 1027, 1165 is visited on any supported page, so the evaluator's
+missing tag-15 branch does **not** break the port today.
+
+## Why the gap is still safe
+
+If future routing selected a tag-15 node, `evaluate_supported_dialogue` raises
+`unsupported node tag 15`, and the existing Zemfira page tests would fail loudly.
+The gap cannot silently produce a wrong page.
+
+## Still open
+
+What tag 15 *means*. Node 1027 compares the script variable `slava` against 2.0,
+while 541 and 1165 compare the constants 0.0 and 1.0 — a comparison sense, or a
+not-equal, remains the working hypothesis and is **UNPROVEN**.
+<!-- /re-report -->
