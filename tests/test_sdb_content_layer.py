@@ -1,0 +1,98 @@
+"""sdb content-layer conformance: every packaged .sdb member decodes exactly.
+
+The two container variants (plaintext with the `SDB ` magic, and XOR-0xAA
+without it) are one record format: `[u32 key][u32 byte_length][bytes]`. This
+corpus test holds that claim against the real package, so a member that
+silently stops decoding - or that decodes under the wrong text key - fails
+here instead of surfacing as mojibake in a viewer.
+"""
+import os
+import sys
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+_ROOT = os.path.dirname(HERE)
+if _ROOT not in sys.path:
+    sys.path.insert(0, _ROOT)
+from automation.host_paths import resolve_host_path
+BASE = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+sys.path.insert(0, os.path.join(HERE, '..', 'replay'))
+
+from pak_reader import Pak  # noqa: E402
+from sdb_text import XOR_KEY, walk_sdb, walk_sdb_auto  # noqa: E402
+
+#: Measured on Data/sdb.pak: 45 members, 21,518 records in total.
+EXPECTED_MEMBERS = 45
+EXPECTED_RECORDS = 21518
+
+
+class TestSdbContentLayer(unittest.TestCase):
+
+    @classmethod
+    def setUpClass(cls):
+        cls.pak = Pak(os.path.join(BASE, 'sdb.pak'))
+        cls.members = list(cls.pak.by_name)
+
+    def test_every_member_decodes_to_exact_closure(self):
+        total = 0
+        failures = []
+        for name in self.members:
+            try:
+                records, _key = walk_sdb_auto(self.pak.read(name))
+            except ValueError as exc:
+                failures.append('%s: %s' % (name, exc))
+                continue
+            total += len(records)
+        self.assertEqual(failures, [], 'members that do not walk to EOF')
+        self.assertEqual(len(self.members), EXPECTED_MEMBERS)
+        self.assertEqual(total, EXPECTED_RECORDS)
+
+    def test_text_key_is_decided_by_content_not_by_the_magic(self):
+        """The magic marks a plaintext member; a magic-less one may be either.
+
+        Measured split: 27 members carry the magic and are all plaintext; of the
+        18 magic-less members 16 need XOR-0xAA and 2 (the ASCII technical-name
+        tables) are plaintext. Both cases are re-walked with the WRONG key to
+        show the structure still closes and only the text differs - which is why
+        the key has to be chosen from content, not inferred from the magic.
+        """
+        magic = []
+        no_magic = {}
+        for name in self.members:
+            payload = self.pak.read(name)
+            records, key = walk_sdb_auto(payload)
+            wrong = XOR_KEY if key == 0 else 0
+            # structure still closes under the wrong key: only the text differs
+            self.assertEqual(len(walk_sdb(payload, wrong)), len(records), name)
+            if payload[:4] == b'SDB ':
+                self.assertEqual(key, 0, name)
+                magic.append(name)
+            else:
+                no_magic[name] = key
+        self.assertEqual(len(magic), 27)
+        self.assertEqual(len(no_magic), 18)
+        self.assertEqual(sorted(n for n, k in no_magic.items() if k == 0),
+                         [r'sdb\diary\cities_tech.sdb',
+                          r'sdb\skills\body_parts_tech.sdb'])
+        self.assertEqual(sum(1 for k in no_magic.values() if k == XOR_KEY), 16)
+
+    def test_item_names_are_readable(self):
+        """The item tables the viewer shows must decode to real names."""
+        tech, key_t = walk_sdb_auto(self.pak.read(r'sdb\items\tech_names.sdb'))
+        names, key_n = walk_sdb_auto(self.pak.read(r'sdb\items\lit_names.sdb'))
+        self.assertEqual((key_t, key_n), (XOR_KEY, XOR_KEY))
+        self.assertEqual(len(tech), 1848)
+        self.assertEqual(len(names), 1848)
+        self.assertEqual(tech[0], (0, 'BRL_1_01_1'))
+        self.assertEqual(names[0], (0, 'Сложный каменный браслет'))
+
+    def test_dialogue_phrases_are_plaintext(self):
+        """The dialogue table feeds page text, so it must stay plaintext."""
+        records, key = walk_sdb_auto(
+            self.pak.read(r'sdb\dialogs\dialogsphrases.sdb'))
+        self.assertEqual(key, 0)
+        self.assertEqual(len(records), 12022)
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)

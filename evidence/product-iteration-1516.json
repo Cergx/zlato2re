@@ -1,0 +1,25 @@
+{
+ "cycle": "RE-C115",
+ "iteration": 1516,
+ "group": 2,
+ "kind": "r1-content-layer-test",
+ "recorded_utc": "2026-11-02T20:44:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "Added `tests/test_sdb_content_layer.py` (4 checks over the real package, floor registered) and corrected the 1515 claim that the `SDB ` magic decides the text key.",
+ "supersedes": {"iterations": [1515],
+                "claim": "the 18 magic-less sdb members all need XOR 0xAA and the 27 magic-bearing ones are plaintext, so the magic decides the key",
+                "replacement": "27 magic-bearing members are plaintext (true), but of the 18 magic-less members **16 need XOR 0xAA and 2 are plaintext** (`sdb\\diary\\cities_tech.sdb`, `sdb\\skills\\body_parts_tech.sdb` — ASCII technical names). The key is decided by content, which is why `walk_sdb_auto` exists",
+                "how_found": "the new corpus test asserted the magic rule and failed on cities_tech.sdb; the failure was the finding, not a test bug"},
+ "acceptance": {
+  "new_test": {"file": "tests/test_sdb_content_layer.py", "checks": 4,
+               "what": ["every member walks to exact EOF (45 members, 21,518 records)",
+                        "the text key is content-decided, not magic-decided (27 magic/plaintext, 18 magic-less = 16 XOR + 2 plaintext, each re-walked with the wrong key)",
+                        "item tech/lit tables decode to real names (1848 each, first = BRL_1_01_1 / Сложный каменный браслет)",
+                        "the dialogue table stays plaintext (12,022 records)"]},
+  "floor": {"file": "tests/run_all.py", "entry": "'test_sdb_content_layer.py': 4", "reason": "the runner marks a new file without a floor as bad, which is how it reported the file as FAIL while the tests themselves passed"},
+  "suite": {"before": "687 tests OK", "after": "**691 tests OK**"},
+  "doc_fix": "the XOR_KEY comment in replay/sdb_text.py now states the measured split instead of the wrong magic rule",
+  "product_files_changed": ["tests/test_sdb_content_layer.py (new)", "tests/run_all.py", "replay/sdb_text.py (comment)"]
+ },
+ "state_integrity": {"recorded_at_iteration": 1516, "state_lesson_count": 136, "state_max_lesson": 136}
+}

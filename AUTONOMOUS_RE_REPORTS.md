@@ -60,3 +60,48 @@ Both failures predate this iteration and are unrelated to the sdb change; the
 guard exists to catch unreviewed drift, and the drift here was reviewed in the
 earlier cycles.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1516, "iteration_id": "Iteration1516", "cycle_id": "RE-C115", "started_utc": "2026-11-01T20:29:36.030841+00:00"} -->
+
+<!-- re-report {"iteration": 1516, "iteration_id": "Iteration1516", "cycle_id": "RE-C115", "outcome": "completed", "body_sha256": "6e01e9400847d237594e5726695cc8859abb98a8231534e7a1f9226a700a86ee"} -->
+# Iteration 1516 — RE-C115 r1: content-layer corpus test
+
+Outcome: COMPLETED (new 4-check corpus test; suite 691 green; the 1515 magic rule
+corrected).
+
+## The new test found a real error in 1515
+
+1515 recorded that the `SDB ` magic decides the text key: magic ⇒ plaintext,
+magic-less ⇒ XOR-0xAA. The new test asserted that and **failed on
+`sdb\diary\cities_tech.sdb`**. Measured split of the 45 members:
+
+| class | count | key |
+|---|---|---|
+| magic `SDB ` | 27 | plaintext (all) |
+| magic-less needing XOR | 16 | 0xAA |
+| magic-less plaintext | **2** | 0 (`sdb\diary\cities_tech.sdb`, `sdb\skills\body_parts_tech.sdb` — ASCII technical names) |
+
+So the magic marks a plaintext member, but a magic-less member may be either — the
+key must be chosen from content, which is exactly what `walk_sdb_auto` does. The
+`XOR_KEY` comment in `replay/sdb_text.py` now states this measured split.
+
+## The test (`tests/test_sdb_content_layer.py`, 4 checks)
+
+1. Every member walks to exact EOF — 45 members, 21,518 records.
+2. The text key is content-decided: 27 magic/plaintext, 18 magic-less = 16 XOR + 2
+   plaintext, and each member is re-walked with the wrong key to show the structure
+   still closes and only the text differs.
+3. Item tables decode to real names — 1848 each, first `BRL_1_01_1` /
+   «Сложный каменный браслет».
+4. The dialogue table stays plaintext — 12,022 records.
+
+## Floor
+
+`tests/run_all.py` treats a test file without a floor entry as failing (a new file
+would otherwise be unguarded in silence), which is why the runner reported the file
+as FAIL while its checks passed. Floor registered: `'test_sdb_content_layer.py': 4`.
+
+## Suite
+
+687 → **691 tests, OK**.
+<!-- /re-report -->

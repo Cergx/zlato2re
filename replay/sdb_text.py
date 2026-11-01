@@ -42,11 +42,14 @@ def is_cyrillic(text):
     return sum(1 for c in text if 'А' <= c <= 'я' or c in 'Ёё')
 
 
-#: Text of the payloads that ship without the SDB magic is stored XORed with
-#: this key. Measured on Data/sdb.pak: the 18 magic-less members decode to
-#: readable cp1251 with 0xAA and to mojibake with 0, while the 27 members that
-#: carry the magic decode with key 0 and to garbage with 0xAA. The record
-#: structure is identical either way, so only the text bytes are transformed.
+#: Text of most payloads that ship without the SDB magic is stored XORed with
+#: this key. Measured on Data/sdb.pak (45 members): the 27 members that carry
+#: the magic are all plaintext; of the 18 magic-less members, 16 need 0xAA and
+#: 2 (cities_tech, body_parts_tech - ASCII technical names) are plaintext. So
+#: the magic does NOT decide the key on its own: it marks a plaintext member,
+#: while a magic-less member may be either. The record structure is identical
+#: either way, so only the text bytes are transformed, and walk_sdb_auto picks
+#: the key from the content.
 XOR_KEY = 0xAA
 
 

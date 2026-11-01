@@ -75,6 +75,10 @@ FLOORS = {
     'test_journal_hud.py': 10,
     'test_transfers.py': 3, 'test_sound_map.py': 11, 'test_shader_script_corpus.py': 1,
     'test_inv_corpus.py': 4, 'test_viewport.py': 5,
+    # Iteration1515/1516: the sdb content-layer corpus (4 checks: exact
+    # closure over all 45 members, content-decided text key, item names,
+    # dialogue plaintext).
+    'test_sdb_content_layer.py': 4,
     'test_inventory.py': 12,
     'test_kotar_restart.py': 4,
     'test_kotar_session_checkpoint.py': 9,
