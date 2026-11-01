@@ -1,4 +1,4 @@
-# Autonomous RE global plan (RE-C099 closed — RE-C100 active)
+# Autonomous RE global plan (RE-C100 closed — RE-C101 active)
 
 **RE-C038 CLOSED PARTIAL finalr3/G2,acceptance_met:false,1078–1087=10/10**:
 ten completed canonical reports,no unfinished/failed/interrupted IDs;
@@ -2880,3 +2880,66 @@ activate-by-reviewer/reset-by-reviewer/reporter-by-reviewer. C099 CLOSED
 COMPLETED; C098 CLOSED COMPLETED; C097/C096 PARTIAL, C095/C094/C093 CLOSED
 COMPLETED unchanged; G2/G5/G6 and whole project incomplete.
 
+
+**RE-C100 CLOSED COMPLETED finalr1/G2**, acceptance_met:true,
+project_complete:false. All THREE canonical COMPLETED starts/reports
+1455–1457 remain preserved verbatim; no unfinished/failed/partial/
+interrupted/research-only IDs. Original/review baseline 1454, interval 3/3,
+seven ceiling starts intentionally unused. No r2.
+
+1455 probed the SAME reunion checkpoint in `runtime/disposable/work` with
+real pointer input (native 886 text equals authored page; 6645 renders 899;
+900 drops the party portrait; persisted povtor=10.0, HeroHasParty=2.0 MATCH
+on `a52e2e8018…` bytes). 1456 executed the full native route
+886→6645→899→900→15090→15088 (15090 text equals the port lines, close holds
+Zemfira in the panel) with the TALK head-locator tool step. 1457 double
+reproduced the 15090 close with an in-sprite centroid fix and left
+completed-state 886 re-entry honestly unobserved as an explicitly extra
+check. Differential: entry 886 MATCH, route/close MATCH, roster behavioural
+MATCH, policies/policy_flags/spatial honestly UNOBSERVABLE, zero mismatches,
+zero product files changed; standing 1454 pins referenced. All five C100
+groups SUPPORTED; no product defect established. Operational note: TALK
+ground-resolution on sprite drift is a characterized harness limitation.
+Optimization UNMEASURED. Housekeeping: harness-only
+`tools/_native_menu_input.py` TALK steps; no observer framework.
+
+Honest limit: no post-close native save read, no roster/policy/spatial byte
+decode, no actor/AI/audio claim; G2/G5/G6 and the whole project remain
+incomplete.
+
+Review: `reviews/review-RE-C100-r1.md`. Verbatim finalr1 plan/ALL THREE
+reports/closure/reporter inputs: `reviews/archive/RE-C100/`.
+Recovery: `reviews/transitions/RE-C100-to-RE-C101.pre-transition.json`.
+Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C100-to-RE-C101.json`.
+Default verifies authentic bridge/actual agent_id/verify-transition, aligns
+sole STATE/NEXT at 1457 preserving 1455–1457 canonical COMPLETED bodies,
+Iteration1411/history/136 lessons/all accounting, then activates successor.
+ONE verified existing @task C100 reporter with fresh parent-clock UTC/
+unique result/ack BEFORE 1458. No reviewer activation/dispatch.
+
+**RE-C101 r1/G2/N3, native re-entry and post-close persistence probe**,
+original baseline 1457, review baseline 1457, ZERO starts/reports (0/10),
+interval 0/3, next 1458/mandatory review BY 1461 (then 3/10), hard 10. Probe
+completed-state 886 re-entry after the 15088 close plus a post-close native
+save read for the SAME reunion checkpoint in the disposable runtime, with
+the field-by-field differential against the port's Save#2 contract
+(povtor=10.0, HeroHasParty=2.0, member, code1); port change only on a
+bounded defect; a blocked re-entry or unwritable/unreadable save closes
+partial with the exact reason, not a renamed continuation. The 1454
+consumer acceptance and the C100 vicinity/differential stand and are not
+recertified. No user-only blocker/new approval gate; UA-C023-ATTACH
+optional/dormant, UA-OMO-VERSION fulfilled. Stable LOOP not stale and
+intentionally unchanged. Roles/drivers/common STOP/pause/mode/owner/input/
+protected roots unchanged; only operator clears STOP, C089 clearance not
+perpetual.
+Review: reviews/review-RE-C100-r1.md; final r1 archives/disposition:
+reviews/archive/RE-C100/. Recovery:
+reviews/transitions/RE-C100-to-RE-C101.pre-transition.json.
+Ready RECEIPT LAST: reviews/transitions/RE-C100-to-RE-C101.json.
+Default verifies authentic bridge/verify-transition, aligns sole STATE/NEXT
+1457 to r1/G2/N3, 0/10, interval 0/3, next 1458/by 1461, then activate.
+Preserve canonical reports, 1411/history/136 lessons/accounting. No
+activate-by-reviewer/reset-by-reviewer/reporter-by-reviewer. C100 CLOSED
+COMPLETED; C099 CLOSED COMPLETED; C098 CLOSED COMPLETED; C097/C096 PARTIAL,
+C095/C094/C093 CLOSED COMPLETED unchanged; G2/G5/G6 and whole project
+incomplete.
