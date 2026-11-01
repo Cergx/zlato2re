@@ -1,0 +1,40 @@
+{
+ "acceptance_met": false,
+ "activation_owner": "default only; reviewer leaves workflow-status and STATE untouched",
+ "archives": [
+  {
+   "kind": "task_plan",
+   "path": "reviews/archive/RE-C112/task-plan-r3.md",
+   "sha256": "a374a9a12b84279aab04ea0556d48c89e3760fb6d67c0808400e3f061f3a5f7d"
+  },
+  {
+   "kind": "reports",
+   "path": "reviews/archive/RE-C112/iteration-reports.md",
+   "sha256": "16444520ad8f8789c9309d321936038630758888a77bb312c0f8c4d74d6d7ffb"
+  }
+ ],
+ "baseline_iteration": 1491,
+ "closed_cycle": "RE-C112",
+ "counted_iterations": 8,
+ "final_revision": 3,
+ "iteration_range": [
+  1492,
+  1499
+ ],
+ "next_cycle": "RE-C113",
+ "preserved_iterations": [
+  1492,
+  1493,
+  1494,
+  1495,
+  1496,
+  1497,
+  1498,
+  1499
+ ],
+ "review_baseline": 1499,
+ "schema": 1,
+ "status": "archives_verified_before_replacement",
+ "transition_id": "RE-C112-to-RE-C113",
+ "unfinished_iterations": []
+}

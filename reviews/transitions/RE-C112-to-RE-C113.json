@@ -1,0 +1,49 @@
+{
+ "schema": 1,
+ "status": "ready",
+ "transition_id": "RE-C112-to-RE-C113",
+ "closed_cycle": "RE-C112",
+ "next_cycle": "RE-C113",
+ "decision": "close_partial",
+ "review_path": "reviews/review-RE-C112-r3.md",
+ "review_sha256": "8f867d74d2b3f5ed0dcc2f9a29376c770a33e01c69a75e274b3a63a2c35e8ac3",
+ "next_plan_sha256": "a41ce3bb12b27dda629db6bddf7f3951028de36b14a68e48de68c795da14606c",
+ "global_plan_sha256": "d593f09b46b9dfe9a639309a7dd1faefadd94e5f3d321c1a164319aad04b8723",
+ "user_actions_sha256": "777225f4e96dab0706ab42f16b4419860ac4672009b97bddb7532adfd8a415c9",
+ "reports_sha256": "81e88018987e263b5a236448b64591fc66616f1d5d2008fc1130fab9e7061d48",
+ "closure_path": "reviews/archive/RE-C112/closure.json",
+ "archives": [
+  {
+   "kind": "task_plan",
+   "path": "reviews/archive/RE-C112/task-plan-r3.md",
+   "sha256": "a374a9a12b84279aab04ea0556d48c89e3760fb6d67c0808400e3f061f3a5f7d"
+  },
+  {
+   "kind": "reports",
+   "path": "reviews/archive/RE-C112/iteration-reports.md",
+   "sha256": "16444520ad8f8789c9309d321936038630758888a77bb312c0f8c4d74d6d7ffb"
+  },
+  {
+   "kind": "closure",
+   "path": "reviews/archive/RE-C112/closure.json",
+   "sha256": "1f55e3a70c08a5b500611b40ed027b1bb962151bd06fdfa32c36bc0c1f3de9e7"
+  }
+ ],
+ "next_cycle_metadata": {
+  "cycle_id": "RE-C113",
+  "revision": 1,
+  "status": "active",
+  "type": "Class-65 serializer and array-family join",
+  "global_milestone": "G2",
+  "baseline_iteration": 1499,
+  "review_baseline": 1499,
+  "N": 3,
+  "latest_review": "reviews/review-RE-C112-r3.md"
+ },
+ "reporter_inputs_path": "reviews/archive/RE-C112/reporter-inputs.json",
+ "reporter_inputs_sha256": "02e04e6384dcb6a9e24ea56ee5d48e94e91c0428ea9db91eb4226d001c59da7c",
+ "acceptance_met": false,
+ "project_complete": false,
+ "parent_state_alignment": "Keep Iteration1499. Sole NEXT: C112 CLOSED PARTIAL finalr3 at 8/10 (r3 premise corrected by delegation proof; class-id decode with six stride-20 sites and the 0x14047438 allocation shape plus the 0x14058032 different-layout guard; class-65 writer VA unbound; zero product change; zero defects; two ceiling starts unused); C113 r1/G2/N3 zero starts, first 1500/by 1502 after verified transition activation and one verified closed-C112 reporter acknowledgement. Preserve 1492-1499 canonical COMPLETED reports, 1411/history/136 lessons and all accounting.",
+ "activation_owner": "default only; reviewer leaves workflow-status and STATE untouched"
+}
