@@ -1,0 +1,37 @@
+{
+ "cycle": "RE-C107",
+ "iteration": 1476,
+ "group": 2,
+ "kind": "r1-hero-sheet-join",
+ "recorded_utc": "2026-11-01T12:48:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product or tool change; one bounded mouse-only run reaching the post-close state and opening the character screen.",
+ "acceptance": {
+  "run": {"run_dir": "runs/20261101T124631.598655Z-input-50685066", "pid": 10260, "steps": 11, "status": "COMPLETED", "frame": "screenshots/step-011-DRAG.png"},
+  "route": ["886 (TALK)", "6645", "899", "900", "15090 (TALK)", "15088 close", "character screen (30,645)"],
+  "visible_fields": {
+   "name": "Cergx",
+   "attributes": {"Сила": 8, "Телосложение": 15, "Ловкость": 22, "Внимание": 14, "Мудрость": 9, "Интеллект": 11, "Удача": 11},
+   "level": 20, "experience": "19389/21000", "reputation": 47, "skill_points": 91,
+   "life": "80/80", "energy": "50/50", "action_points": "38/38", "weight": "48.2/52.8"
+  },
+  "port_source": {"call": "replay/hero_record.py:read_hero_sheet on the configured save's BT_INFO block", "values": {"strength": 8, "constitution": 11, "dexterity": 20, "perception": 13, "intelligence": 9, "wisdom": 7, "luck": 11, "reputation": 51, "experience": 19389, "skill_points": 13, "person_points": 91}, "provenance": "save_reader + hero_record, configured slot1.sav"},
+  "join": [
+   {"field": "strength / Сила", "port": 8, "native": 8, "status": "MATCH"},
+   {"field": "luck / Удача", "port": 11, "native": 11, "status": "MATCH"},
+   {"field": "experience / Опыт", "port": 19389, "native": 19389, "status": "MATCH"},
+   {"field": "person_points / Очки опыта", "port": 91, "native": 91, "status": "MATCH"},
+   {"field": "current life / Жизнь", "port": 80, "native": "80/80", "status": "MATCH"},
+   {"field": "constitution / Телосложение", "port": 11, "native": 15, "status": "MISMATCH", "delta": 4},
+   {"field": "dexterity / Ловкость", "port": 20, "native": 22, "status": "MISMATCH", "delta": 2},
+   {"field": "perception / Внимание", "port": 13, "native": 14, "status": "MISMATCH", "delta": 1},
+   {"field": "intelligence / Интеллект", "port": 9, "native": 11, "status": "MISMATCH", "delta": 2},
+   {"field": "wisdom / Мудрость", "port": 7, "native": 9, "status": "MISMATCH", "delta": 2},
+   {"field": "reputation / Слава", "port": 51, "native": 47, "status": "MISMATCH", "delta": -4}
+  ],
+  "interpretation": "the save record is the serialized base sheet; the character screen shows the live derived sheet. Five attributes differ by +1..+4 and reputation by -4, which is consistent with equipment/skill modifiers and reputation decay, but the mechanism is NOT established by this observation — recorded as a mismatch with that stated limit, not as a defect",
+  "no_product_change_reason": "no bounded defect with a stated native contract: the port's checkpoint carries no derived-sheet field, and the base-vs-derived relation is unproven",
+  "counts": {"runs": 1, "fields_joined": 11, "matches": 5, "mismatches": 6, "product_files_changed": 0}
+ },
+ "state_integrity": {"recorded_at_iteration": 1476, "state_lesson_count": 136, "state_max_lesson": 136}
+}

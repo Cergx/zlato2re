@@ -36,3 +36,55 @@ All THREE canonical COMPLETED starts/reports 1450–1452 are archived VERBATIM a
 C097/C096 CLOSED PARTIAL unchanged. C095/C094/C093 remain CLOSED COMPLETED. Calculated CAPTURED/ADMITTED/PORT_ONLY; G2/G5/G6 and whole project incomplete; optimization UNMEASURED.
 UA-C023-ATTACH optional/dormant; UA-OMO-VERSION fulfilled; no user-only blocker.
 LOOP/roles/drivers/STOP/pause/mode/owner/input/protected roots unchanged; only operator clears STOP; C089 clearance is not perpetual.
+
+<!-- re-start {"iteration": 1476, "iteration_id": "Iteration1476", "cycle_id": "RE-C107", "started_utc": "2026-11-01T12:46:31.421573+00:00"} -->
+
+<!-- re-report {"iteration": 1476, "iteration_id": "Iteration1476", "cycle_id": "RE-C107", "outcome": "completed", "body_sha256": "bb63279f72bfe33db8529f047b85a61880cfa6ddc6ef63e3ce1b66b80f808731"} -->
+# Iteration 1476 — RE-C107 r1 hero-sheet join
+
+Outcome: COMPLETED (11 fields joined: 5 match, 6 mismatch; no product change).
+
+## Run
+
+`runs/20261101T124631.598655Z-input-50685066`, pid 10260, 11 steps, mouse-only:
+the proven route to the 15088 close, then the character screen (30,645).
+
+## Visible sheet (post-close)
+
+Cergx — Сила 8, Телосложение 15, Ловкость 22, Внимание 14, Мудрость 9,
+Интеллект 11, Удача 11, Уровень 20, Опыт 19389/21000, Слава 47, Очки опыта 91,
+Жизнь 80/80, Энергия 50/50, Очки действия 38/38, Вес 48.2/52.8
+(`screenshots/step-011-DRAG.png`).
+
+Port side: `replay/hero_record.py:read_hero_sheet` over the configured save's
+BT_INFO block — strength 8, constitution 11, dexterity 20, perception 13,
+intelligence 9, wisdom 7, luck 11, reputation 51, experience 19389,
+skill_points 13, person_points 91.
+
+## Join
+
+| field | port (base save) | native screen | status |
+|---|---|---|---|
+| strength / Сила | 8 | 8 | MATCH |
+| luck / Удача | 11 | 11 | MATCH |
+| experience / Опыт | 19389 | 19389 | MATCH |
+| person points / Очки опыта | 91 | 91 | MATCH |
+| current life / Жизнь | 80 | 80/80 | MATCH |
+| constitution / Телосложение | 11 | 15 | mismatch, +4 |
+| dexterity / Ловкость | 20 | 22 | mismatch, +2 |
+| perception / Внимание | 13 | 14 | mismatch, +1 |
+| intelligence / Интеллект | 9 | 11 | mismatch, +2 |
+| wisdom / Мудрость | 7 | 9 | mismatch, +2 |
+| reputation / Слава | 51 | 47 | mismatch, −4 |
+
+The save record is the serialized base sheet; the screen shows the live derived
+sheet. The differences are consistent with equipment/skill modifiers and
+reputation decay, **but the mechanism is not established here** — the
+discrepancies are recorded with that limit, not as a product defect.
+
+## Cleanup
+
+`COMPLETED`, `hkcu_restored: true`, `disposable_reset_after: true`,
+`cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
+`base`.
+<!-- /re-report -->
