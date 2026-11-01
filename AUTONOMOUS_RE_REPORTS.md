@@ -248,3 +248,38 @@ UID 1 and 4, `None` for an unknown UID, and `ValueError` for bad references.
 
 Suite: **695 tests OK**.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1520, "iteration_id": "Iteration1520", "cycle_id": "RE-C115", "started_utc": "2026-11-01T21:15:10.497737+00:00"} -->
+
+<!-- re-report {"iteration": 1520, "iteration_id": "Iteration1520", "cycle_id": "RE-C115", "outcome": "completed", "body_sha256": "474a63ed12b96bf254b1a2635c5c45511dddbf500c1bc0bd066e3b08bf27604e"} -->
+# Iteration 1520 — RE-C115 r2: packaged descriptions in the inspection message
+
+Outcome: COMPLETED (third content-layer consumer; suite 696 OK).
+
+## Resolver — `replay/item_catalog.py::packaged_item_description`
+
+Reads `sdb\items\descriptions.sdb` through the shared decoder (XOR-0xAA member),
+returns the single record with trailing CR/LF removed, else `None`; rejects
+non-int, negative and `> 0xffffffff`.
+
+| uid | result |
+|---|---|
+| 0 | Неизвестный мастер приложил довольно много усилий… |
+| 1 | Простой браслет из камня… |
+| 99999 | `None` |
+
+## Consumer
+
+`select_inventory_record`'s fallback branch — the one that fires for everything
+outside the two native-confirmed tuples — now appends the packaged description
+followed by `(packaged description)`. The native-confirmed path is untouched and
+still takes precedence.
+
+## Tests
+
+`tests/test_sdb_content_layer.py` is now 9 checks (floor 9): description by UID
+with the trailing break removed, `None` for an unknown UID, `ValueError` for a bad
+reference.
+
+Suite: **696 tests OK**.
+<!-- /re-report -->

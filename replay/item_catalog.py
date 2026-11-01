@@ -286,6 +286,32 @@ def packaged_item_name(sdb_pak, item_reference):
     return matches[0]
 
 
+def packaged_item_description(sdb_pak, item_reference):
+    """The packaged description for ANY item UID, or None.
+
+    Reads ``sdb\\items\\descriptions.sdb`` through the shared decoder (that
+    member's text is XOR-0xAA) and returns the single record for this key with
+    its trailing line breaks removed. As with ``packaged_item_name`` this is the
+    packaged table's own text, not a native-confirmed description, so callers
+    present it as packaged provenance. Missing, duplicated or blank records
+    return None.
+    """
+    if not isinstance(item_reference, int) or isinstance(item_reference, bool):
+        raise ValueError('item_reference must be an integer')
+    if item_reference < 0 or item_reference > 0xffffffff:
+        raise ValueError('item_reference must be an unsigned 32-bit integer')
+    if sdb_pak is None:
+        raise ItemTemplateError('item-description resource pack unavailable')
+    from sdb_text import walk_sdb_auto
+
+    records, _key = walk_sdb_auto(sdb_pak.read(r'sdb\items\descriptions.sdb'))
+    matches = [text.rstrip('\r\n') for key, text in records
+               if key == item_reference]
+    if len(matches) != 1 or not matches[0].strip():
+        return None
+    return matches[0]
+
+
 def resolve_item_display_name(sdb_pak, item_kind, item_reference):
     """Return a guarded, resource-derived name for two supported tuples.
 

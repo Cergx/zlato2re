@@ -1,0 +1,23 @@
+{
+ "cycle": "RE-C115",
+ "iteration": 1520,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-item-description-consumer",
+ "recorded_utc": "2026-11-02T21:26:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "PRODUCT CODE: the inventory inspection message now carries the packaged description for the selected item UID, labelled as packaged provenance.",
+ "acceptance": {
+  "resolver": {"file": "replay/item_catalog.py", "function": "packaged_item_description(sdb_pak, item_reference)",
+               "reads": "`sdb\\items\\descriptions.sdb` through `sdb_text.walk_sdb_auto` (XOR-0xAA member)",
+               "contract": "single stripped record with trailing CR/LF removed, else None; rejects non-int/negative/>0xffffffff"},
+  "results": {"0": "Неизвестный мастер приложил довольно много усилий…", "1": "Простой браслет из камня…", "99999": null},
+  "consumer": {"file": "replay/input_play.py", "site": "select_inventory_record fallback branch",
+               "change": "message now includes the packaged description followed by '(packaged description)'; the native-confirmed two-pin path is unchanged and still takes precedence"},
+  "tests": {"file": "tests/test_sdb_content_layer.py", "checks": 9, "floor": 9,
+            "added": ["description by UID with trailing break removed, None for an unknown UID, ValueError for a bad reference"]},
+  "suite": {"result": "**696 tests OK**"},
+  "product_files_changed": ["replay/item_catalog.py", "replay/input_play.py", "tests/test_sdb_content_layer.py", "tests/run_all.py"]
+ },
+ "state_integrity": {"recorded_at_iteration": 1520, "state_lesson_count": 136, "state_max_lesson": 136}
+}

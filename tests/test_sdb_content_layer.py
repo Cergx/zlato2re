@@ -132,6 +132,17 @@ class TestSdbContentLayer(unittest.TestCase):
         with self.assertRaises(ValueError):
             packaged_item_name(self.pak, True)
 
+    def test_packaged_item_description_covers_a_uid_and_fails_closed(self):
+        """Descriptions come from the packaged table by UID, trailing breaks
+        removed; an unknown UID returns None."""
+        from item_catalog import packaged_item_description
+        text = packaged_item_description(self.pak, 1)
+        self.assertTrue(text.startswith('Простой браслет из камня.'))
+        self.assertFalse(text.endswith('\r\n'))
+        self.assertIsNone(packaged_item_description(self.pak, 99999))
+        with self.assertRaises(ValueError):
+            packaged_item_description(self.pak, -1)
+
 
 class _EmptyPak:
     def read(self, name):

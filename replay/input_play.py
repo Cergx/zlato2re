@@ -1296,11 +1296,22 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     sdb_pak, item.kind, item.item_reference).text
             except (KeyError, OSError, ValueError):
                 name = None
+            # The native-confirmed detail covers two pinned tuples only, so
+            # add the packaged description for this UID and label it as such.
+            try:
+                from item_catalog import packaged_item_description
+                packaged_description = packaged_item_description(
+                    sdb_pak, item.item_reference)
+            except (KeyError, OSError, ValueError):
+                packaged_description = None
             message = (
-                'PORT_ONLY current-owner selection\n%s\n%s\n'
+                'PORT_ONLY current-owner selection\n%s\n%s\n%s\n'
                 'No packaged inspection description is supported for this '
                 'record; item use/equip semantics remain unsupported.'
-                % ((name + '\n') if name else '', raw))
+                % ((name + '\n') if name else '',
+                   (packaged_description + '\n(packaged description)\n')
+                   if packaged_description else '',
+                   raw))
         else:
             weight_line = ''
             try:
