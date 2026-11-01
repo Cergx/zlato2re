@@ -1,4 +1,13 @@
-# Autonomous RE global plan (RE-C109 closed — RE-C110 active)
+# Autonomous RE global plan (RE-C110 r1 reviewed — r2 active)
+
+**RE-C110 r1 review → r2/G2/N3**, `revise_approach`, acceptance_met:false, cycle_closed:false, project_complete:false. Preserve ALL THREE canonical COMPLETED starts/reports 1485–1487 with every start/report, original baseline 1484, new review baseline 1487, cycle 3/10, seven ceiling starts remaining; new interval 0/3, next 1488, review by 1490.
+
+1485 static sheet reader at `Client.dll` VA `0x1209D794` writes only the base sheet (nine consecutive dword stores `[edx+4]`…`[edx+0x24]`, perk mask `[eax+0xac]`, indexed `+0x30` table; 40 stores) — no 51→47 there. 1486 raw label scan over both DLLs and all sixteen `Data/*.pak` in four encodings is inconclusive with failed `Характеристики`/`Навыки` control. 1487 anchors the character-screen label row at `sdb\\user_interface.sdb` 0x10c (8 641 B, Слава in 4 of 45 `sdb.pak` entries, `Навыки`-in-2 passing control) — transform function VA/caller chain/input offsets still unbound, hence PARTIAL-equivalent r1 recorded as revision not closure. Zero product files changed in all three starts; zero defects. Optimization UNMEASURED.
+
+Honest limit: derivation site VA unbound; reputation 51→47 transform mechanism unexplained; the port has no derived-sheet counterpart; policies/policy_flags and spatial fields have no byte decode; no actor/AI/audio claim; G2/G5/G6 and the whole project remain incomplete.
+
+Review: `reviews/review-RE-C110-r1.md`. Verbatim superseded r1 plan/pre-r2 reports/OPEN-cycle disposition: `reviews/archive/RE-C110/`. Recovery: `reviews/transitions/RE-C110-r1-to-r2.pre-revision.json`. Ready REVISION receipt LAST: `reviews/transitions/RE-C110-r1-to-r2.json`. Default verifies authentic bridge/actual agent_id and verify-revision, preserves 1485–1487 canonical COMPLETED bodies, Iteration1411/history/136 lessons/all accounting, aligns sole STATE/NEXT at 1487, then revise to r2/G2/N3. No closed-cycle activate, REPORTS reset or reporter. C109 CLOSED PARTIAL preserved; C108/C107/C106/C105 PARTIAL, C104 COMPLETED, C103 PARTIAL, C102 COMPLETED, C101 PARTIAL, C100/C099/C098 COMPLETED, C097/C096 PARTIAL, C095/C094/C093 COMPLETED unchanged.
+## Prior cycles (RE-C109 and earlier; unchanged by the C110 r1 revision)
 
 **RE-C109 CLOSED PARTIAL finalr1/G2**, acceptance_met:false,
 project_complete:false. All THREE canonical COMPLETED starts/reports

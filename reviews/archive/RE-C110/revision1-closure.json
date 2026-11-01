@@ -1,0 +1,96 @@
+{
+  "acceptance_met": false,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C110/task-plan-r1.md",
+      "sha256": "fbf00722038f11579a0367dc72bd63c8db446cb8fbddda3428b70c18ca394908"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C110/iteration-reports-before-r2.md",
+      "sha256": "e2913c18d6af78e4d6f62b7232c2b3244f10ed8ad851986f1821475592a6206e"
+    }
+  ],
+  "baseline_iteration": 1484,
+  "canonical_reports": [
+    {
+      "body_sha256": "5e13852e4faf7f4a37df81361c3caf5e728776cc2540c65ca3528e586b042f",
+      "cycle_id": "RE-C110",
+      "iteration": 1485,
+      "iteration_id": "Iteration1485",
+      "outcome": "completed"
+    },
+    {
+      "body_sha256": "b50b18e981983b7eb19632c7409df20559e60105968b035335afad1e7e7bd049",
+      "cycle_id": "RE-C110",
+      "iteration": 1486,
+      "iteration_id": "Iteration1486",
+      "outcome": "completed"
+    },
+    {
+      "body_sha256": "6002e9b055aacef1d5a3269f359906e6d98cd51b9e741a0eb9fa45e22b8750773",
+      "cycle_id": "RE-C110",
+      "iteration": 1487,
+      "iteration_id": "Iteration1487",
+      "outcome": "completed"
+    }
+  ],
+  "completed_iteration_ids": [
+    1485,
+    1486,
+    1487
+  ],
+  "cycle_closed": false,
+  "cycle_hard_max": 10,
+  "cycle_id": "RE-C110",
+  "decision": "revise_approach",
+  "durable_starts": [
+    {
+      "cycle_id": "RE-C110",
+      "iteration": 1485,
+      "iteration_id": "Iteration1485",
+      "started_utc": "2026-11-01T14:08:38.670075+00:00"
+    },
+    {
+      "cycle_id": "RE-C110",
+      "iteration": 1486,
+      "iteration_id": "Iteration1486",
+      "started_utc": "2026-11-01T14:11:51.126823+00:00"
+    },
+    {
+      "cycle_id": "RE-C110",
+      "iteration": 1487,
+      "iteration_id": "Iteration1487",
+      "started_utc": "2026-11-01T14:16:27.313277+00:00"
+    }
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "iteration_range": [
+    1485,
+    1487
+  ],
+  "iterations": [
+    1485,
+    1486,
+    1487
+  ],
+  "partial_iteration_ids": [],
+  "preserve_all_original_acceptance_groups": true,
+  "prior_review_baseline": 1484,
+  "project_complete": false,
+  "remaining_in_cycle": 7,
+  "reporting_required": false,
+  "reports_reset": false,
+  "research_only_iterations": [],
+  "review_baseline": 1487,
+  "review_budget": 3,
+  "review_path": "reviews/review-RE-C110-r1.md",
+  "route_disposition": "Same static character-screen derivation-site join, revised approach: consume the anchored 1487 label row (user_interface.sdb 0x10c) and the 1485 proxy-write shape (+0xac perk consumer, +0x30 table) to name the draw-time site (VA, caller chain, base-51/modifier offsets) via bounded positive-controlled static queries; recover the small key/value pairing producer first if it blocks the text cross-reference. No repeated reader-window/static-scan shape; an unbound site after the bounded queries closes partial with the exact reason.",
+  "schema": 1,
+  "status": "superseded",
+  "successor_revision": 2,
+  "superseded_revision": 1,
+  "unfinished_iterations": []
+}

@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C110","revision":1,"review_baseline":1484,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C110","revision":2,"review_baseline":1487,"N":3} -->
 
 # Active autonomous RE iteration reports
 
@@ -41,7 +41,7 @@ C100 CLOSED COMPLETED finalr1 at 3/10, acceptance_met:true (full native route 88
 C099 CLOSED COMPLETED finalr1 at 2/10, acceptance_met:true.
 Both canonical COMPLETED starts/reports 1453–1454 are archived VERBATIM and byte-verified BEFORE the C100 genuine-cycle active-file initialization. Interval 2/3; eight ceiling starts intentionally unused. No prior revision closure exists for C099.
 
-PLANNED distinct outcome: join the static character-screen derivation site — through bounded section-mapped Ghidra headless queries with a positive control for every zero-hit claim (no game launch, no input, no memory reads/writes), name the draw-time computation site (function VA, caller chain, base-51 plus candidate-modifier input offsets), bounding whether the −4 is an arithmetic transform of the stored field; product change only on a bounded defect with a stated visible contract (expected: none); an unbound site after the bounded queries closes partial with the exact reason. The 1454 consumer acceptance, the C100 vicinity/differential, the C101 detector/loop/negatives, the C102 onward leg plus keyboard/mouse contracts, the C103 HUD map and the C104/C105/C106/C107/C108/C109 joins stand and are not recertified; reuse them as producers.
+PLANNED same-outcome revision (r2, revised approach): consume the anchored 1487 label row (`sdb\\user_interface.sdb` 0x10c) and the 1485 proxy-write shape (`[eax+0xac]` perk consumer, `+0x30` table) — through bounded section-mapped Ghidra headless queries with a positive control for every zero-hit claim (no game launch, no input, no memory reads/writes), name the draw-time computation site (function VA, caller chain, base-51 plus candidate-modifier input offsets), first recovering the small SDB key/value pairing producer only if it blocks the text cross-reference; product change only on a bounded defect with a stated visible contract (expected: none); an unbound site after the bounded queries closes partial with the exact reason. Do not repeat 1485's reader window or 1486's raw-scan shape. The 1454 consumer acceptance, the C100 vicinity/differential, the C101 detector/loop/negatives, the C102 onward leg plus keyboard/mouse contracts, the C103 HUD map and the C104/C105/C106/C107/C108/C109/C110-r1 joins stand and are not recertified; reuse them as producers.
 
 C098 CLOSED COMPLETED finalr2 at 3/10, acceptance_met:true.
 All THREE canonical COMPLETED starts/reports 1450–1452 are archived VERBATIM and byte-verified BEFORE the C099 genuine-cycle active-file initialization. Intervals 2+1; seven ceiling starts intentionally unused. Prior revision1 closure remains cycle_closed:false.
