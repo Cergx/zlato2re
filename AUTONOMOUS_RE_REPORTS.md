@@ -60,3 +60,62 @@ The value 47 occurs **twice with different keys**: `(27280, 47, 25)` and
 `(31757, 47, 20)`. The second field is therefore not a unique per-value key, and
 the earlier reading "Слава is entry 25" does not hold.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1501, "iteration_id": "Iteration1501", "cycle_id": "RE-C113", "started_utc": "2026-11-01T18:16:25.510239+00:00"} -->
+
+<!-- re-report {"iteration": 1501, "iteration_id": "Iteration1501", "cycle_id": "RE-C113", "outcome": "completed", "body_sha256": "036d21e0189cdd9915042e4be0dbf0ae9832eb2b4ec775fa3ded379ab5eafcd3"} -->
+# Iteration 1501 — RE-C113 r1: entry grammar and owner blocks
+
+Outcome: COMPLETED (grammar derived, nine owner blocks verified; no product
+change).
+
+## Grammar
+
+| element | layout |
+|---|---|
+| entry | `[id][value][key][class][0]` — 20 bytes, class in 1..512, tail 0 |
+| owner header | `[owner_id][1][100][0][0]` — 20 bytes before each block |
+
+Method: walk every maximal stride-20 run where `dword[p+0x10] == 0` and
+`1 <= dword[p+0xc] <= 512`, keep runs of at least three, then read the 20 bytes
+before each run as its header.
+
+## Blocks in slot1's hero body
+
+| start | n | owner | classes |
+|---|---|---|---|
+| 4836 | 3 | 10246 | 65, 129 |
+| 27220 | 6 | 10247 | 65, 129 |
+| 27536 | 3 | 10247 | 65 |
+| 29128 | 4 | 10247 | 65, 68, 129 |
+| 31657 | 9 | 10251 | 11, 65, 129 |
+| 33667 | 3 | 10254 | 65 |
+| 33923 | 4 | 10254 | 65, 129 |
+| 50879 | 3 | 10254 | 65 |
+| 51143 | 5 | 10255 | 11, 65, 129 |
+
+Worked example, stream 31657…31817:
+
+```
+8  31    3  129
+-1 23   11  129
+-1 42   20   65
+-1 43   20   65
+-1 46   20   65
+-1 47   20   65
+-1 44   20   65
+-1 22  -10  129
+-1 1125  9   11
+```
+
+## Reading
+
+The body is a set of **per-owner entry lists** keyed by world object id
+(10246–10255, ten consecutive ids). The displayed reputation 47 sits in owner
+10251's list as `(-1, 47, 20, class 65)`, while the sheet value 51 appears as a
+**class-129** entry in other owners' lists — so 51 and 47 are distinct entries in
+one grammar, not two views of a single field.
+
+Unknown: what the owner ids denote (hero object, party members, carried items),
+what classes 11/65/68/129 mean, and what the key field indexes.
+<!-- /re-report -->

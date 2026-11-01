@@ -1,0 +1,31 @@
+{
+ "cycle": "RE-C113",
+ "iteration": 1501,
+ "group": 2,
+ "kind": "r1-entry-grammar",
+ "recorded_utc": "2026-11-01T18:22:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. Derived the entry grammar of the BT_HERO body: 20-byte entries `[id][value][key][class][0]` grouped under 20-byte owner headers `[owner_id][1][100][0][0]`.",
+ "acceptance": {
+  "grammar": {"entry": "[id][value][key][class][0] — 20 bytes, class in 1..512, tail 0",
+              "owner_header": "[owner_id][1][100][0][0] — 20 bytes preceding each block"},
+  "runs": [
+   {"start": 4836, "n": 3, "owner": 10246, "classes": [65, 129]},
+   {"start": 27220, "n": 6, "owner": 10247, "classes": [65, 129]},
+   {"start": 27536, "n": 3, "owner": 10247, "classes": [65]},
+   {"start": 29128, "n": 4, "owner": 10247, "classes": [65, 68, 129]},
+   {"start": 31657, "n": 9, "owner": 10251, "classes": [11, 65, 129]},
+   {"start": 33667, "n": 3, "owner": 10254, "classes": [65]},
+   {"start": 33923, "n": 4, "owner": 10254, "classes": [65, 129]},
+   {"start": 50879, "n": 3, "owner": 10254, "classes": [65]},
+   {"start": 51143, "n": 5, "owner": 10255, "classes": [11, 65, 129]}
+  ],
+  "method": "walk every maximal stride-20 run where `dword[p+0x10]==0` and `1 <= dword[p+0xc] <= 512`, keep runs of at least three, then read the 20 bytes before each run as the header",
+  "worked_example": {"stream": "31657..31817 (9 entries)",
+                     "contents": [[8, 31, 3, 129], [-1, 23, 11, 129], [-1, 42, 20, 65], [-1, 43, 20, 65], [-1, 46, 20, 65], [-1, 47, 20, 65], [-1, 44, 20, 65], [-1, 22, -10, 129], [-1, 1125, 9, 11]]},
+  "reading": "the body is a set of per-owner entry lists keyed by world object id (10246-10255, ten consecutive ids). The displayed reputation 47 sits in owner 10251's list as `(-1, 47, 20, class 65)`, and the sheet value 51 appears as an entry of class 129 in other owners' lists — so 51 and 47 are distinct entries in the same grammar rather than two views of one field.",
+  "unknowns": "what the owner ids denote (hero object, party members or carried items), what class 11/65/68/129 mean, and what the key field indexes",
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1501, "state_lesson_count": 136, "state_max_lesson": 136}
+}
