@@ -1,4 +1,4 @@
-# Autonomous RE global plan (RE-C102 closed — RE-C103 active)
+# Autonomous RE global plan (RE-C103 closed — RE-C104 active)
 
 **RE-C038 CLOSED PARTIAL finalr3/G2,acceptance_met:false,1078–1087=10/10**:
 ten completed canonical reports,no unfinished/failed/interrupted IDs;
@@ -3031,3 +3031,70 @@ reporter-by-reviewer. C102 CLOSED COMPLETED; C101 CLOSED PARTIAL; C100
 CLOSED COMPLETED; C099 CLOSED COMPLETED; C098 CLOSED COMPLETED;
 C097/C096 PARTIAL, C095/C094/C093 CLOSED COMPLETED unchanged; G2/G5/G6
 and whole project incomplete.
+
+**RE-C103 CLOSED PARTIAL finalr1/G2**, acceptance_met:false,
+project_complete:false. All THREE canonical COMPLETED starts/reports
+1464–1466 remain preserved verbatim; no unfinished/failed/partial/
+interrupted/research-only IDs. Original/review baseline 1463, interval
+3/3, seven ceiling starts intentionally unused. No r2.
+
+1464 opened the character screen at HUD (30,645) (Cergx; Life 80/80,
+Energy 50/50, Level 20, Weight 48.2/52.8; no menu entry). 1465 swept the
+bottom bar: (833,745) inert, bar hovers silent, (545,748) opens the spell
+panel "Вдохновение" (AP 10, energy 7, +1 Wisdom/Intellect/Luck). 1466
+mapped the perk row at y≈640 (tooltips "Повышенный класс брони",
+"Повышенный иммунитет к магии", no menu). No probed mouse HUD point opens
+a game menu with save entries and keyboard does not reach the game
+(C101/C102 ESC/F5 negatives reused as producers), so the post-close native
+save is unreachable through the tested input paths — the exact double
+blocker. Zero product files changed in all three starts; disposable
+cleanup verified. Acceptance: items 1/3/4/5 supported (item 1 in blocked
+form), item 2 blocked (no written checkpoint, empty comparison set for a
+stated cause). Optimization UNMEASURED.
+
+Honest limit: no post-close native save read, no roster/policy/spatial
+byte decode, no actor/AI/audio claim; G2/G5/G6 and the whole project
+remain incomplete.
+
+Review: `reviews/review-RE-C103-r1.md`. Verbatim finalr1 plan/ALL THREE
+reports/closure/reporter inputs: `reviews/archive/RE-C103/`.
+Recovery:
+`reviews/transitions/RE-C103-to-RE-C104.pre-transition.json`.
+Ready genuine-cycle receipt LAST:
+`reviews/transitions/RE-C103-to-RE-C104.json`. Default verifies
+authentic bridge/actual agent_id/verify-transition, aligns sole
+STATE/NEXT at 1466 preserving 1464–1466 canonical COMPLETED bodies,
+Iteration1411/history/136 lessons/all accounting, then activates
+successor. ONE verified existing @task C103 reporter with fresh
+parent-clock UTC/unique result/ack BEFORE 1467. No reviewer
+activation/dispatch.
+
+**RE-C104 r1/G2/N3, read-only in-memory post-close native state sample
+with observable-subset Save#2 join**, original baseline 1466, review
+baseline 1466, ZERO starts/reports (0/10), interval 0/3, next 1467/
+mandatory review BY 1470 (then 3/10), hard 10. Sample the post-close
+native state read-only in the disposable runtime from the SAME proven
+reunion checkpoint and join it against the port Save#2 contract over the
+decodable observable subset (no save write required); product change only
+on a bounded defect; an undecodable sample closes partial with the exact
+reason, not a renamed continuation. The 1454 consumer acceptance, the
+C100 vicinity/differential, the C101 detector/loop/negatives, the C102
+onward leg plus keyboard/mouse contracts and the C103 HUD map stand and
+are not recertified; reuse them as producers without re-proving them. No
+user-only blocker/new approval gate; UA-C023-ATTACH optional/dormant,
+UA-OMO-VERSION fulfilled. Stable LOOP not stale and intentionally
+unchanged. Roles/drivers/common STOP/pause/mode/owner/input/protected
+roots unchanged; only operator clears STOP, C089 clearance not
+perpetual.
+Review: reviews/review-RE-C103-r1.md; final r1 archives/disposition:
+reviews/archive/RE-C103/. Recovery:
+reviews/transitions/RE-C103-to-RE-C104.pre-transition.json.
+Ready RECEIPT LAST: reviews/transitions/RE-C103-to-RE-C104.json.
+Default verifies authentic bridge/verify-transition, aligns sole
+STATE/NEXT 1466 to r1/G2/N3, 0/10, interval 0/3, next 1467/by 1470,
+then activate. Preserve canonical reports, 1411/history/136
+lessons/accounting. No activate-by-reviewer/reset-by-reviewer/
+reporter-by-reviewer. C103 CLOSED PARTIAL; C102 CLOSED COMPLETED; C101
+CLOSED PARTIAL; C100 CLOSED COMPLETED; C099 CLOSED COMPLETED; C098 CLOSED
+COMPLETED; C097/C096 PARTIAL, C095/C094/C093 CLOSED COMPLETED unchanged;
+G2/G5/G6 and whole project incomplete.
