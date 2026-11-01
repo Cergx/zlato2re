@@ -1,0 +1,24 @@
+{
+ "cycle": "RE-C113",
+ "iteration": 1502,
+ "group": 2,
+ "kind": "r1-196-byte-blocks",
+ "recorded_utc": "2026-11-01T18:24:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. The BT_HERO body is an array of 196-byte object blocks; 1501's reading of the same 20 bytes as a per-entry-list 'owner header' is corrected.",
+ "supersedes": {"iterations": [1501],
+                "claim": "`[owner_id][1][100][0][0]` is a header that introduces an entry list",
+                "replacement": "the same 20 bytes are the start of a 196-byte object block `[object_id][count][100][0][0]`; the entry lists live inside those blocks",
+                "evidence": "131 headers found; the dominant spacing between consecutive headers is exactly 196 bytes (107 of 130 gaps); field two is a count-like value, not a constant 1 (1×72, 50×24, 2×14, 3×3, 20×3, 6×2, 5×2, 10×2)"},
+ "acceptance": {
+  "scan": {"method": "dword-aligned scan of the hero body for `[v][n][100][0][0]` with 10240 <= v <= 10265",
+           "headers": 131, "gaps": {"196": 107, "236": 10, "216": 6, "256": 2, "316": 2, "204": 1, "452": 1, "648": 1}},
+  "ids": {"10246": 124, "10247": 7},
+  "counts": {"1": 72, "50": 24, "2": 14, "3": 3, "20": 3, "6": 2, "5": 2, "10": 2},
+  "first_headers": [[2032, 10246, 64846], [2228, 10246, 50], [2424, 10246, 1], [2620, 10246, 1], [2816, 10246, 50], [3012, 10246, 3], [3208, 10246, 3], [3404, 10246, 1]],
+  "note": "the first header's second field is 64846, not a small count, so the field is not purely a count; the 64846 case is flagged as unexplained rather than smoothed over",
+  "reading": "the hero body is a 196-byte-block array (dominant stride exact), each block starting with `[object_id][count-ish][100][0][0]`; the 20-byte entry lists sit inside these blocks, so 1501's 'owner list' framing was one level too low",
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1502, "state_lesson_count": 136, "state_max_lesson": 136}
+}

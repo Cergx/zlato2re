@@ -119,3 +119,49 @@ one grammar, not two views of a single field.
 Unknown: what the owner ids denote (hero object, party members, carried items),
 what classes 11/65/68/129 mean, and what the key field indexes.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1502, "iteration_id": "Iteration1502", "cycle_id": "RE-C113", "started_utc": "2026-11-01T18:19:12.935620+00:00"} -->
+
+<!-- re-report {"iteration": 1502, "iteration_id": "Iteration1502", "cycle_id": "RE-C113", "outcome": "completed", "body_sha256": "5db01d89807c2638be7ad8e333543873054e5f2541e56eb7b4a3dbc1fd2fc97c"} -->
+# Iteration 1502 — RE-C113 r1: 196-byte blocks
+
+Outcome: COMPLETED (the hero body is a 196-byte block array; 1501's framing
+corrected; no product change).
+
+## Supersession
+
+1501 read `[owner_id][1][100][0][0]` as a header introducing an entry list. The
+same 20 bytes are the **start of a 196-byte object block**, and the entry lists
+live inside those blocks.
+
+## Evidence
+
+Dword-aligned scan for `[v][n][100][0][0]` with `10240 <= v <= 10265` finds
+**131** headers, and consecutive headers are spaced **exactly 196 bytes** in 107
+of 130 gaps:
+
+| gap | count |
+|---|---|
+| 196 | 107 |
+| 236 | 10 |
+| 216 | 6 |
+| 256 | 2 |
+| 316 | 2 |
+| 204 / 452 / 648 | 1 each |
+
+Field two is count-like, not the constant 1 seen in the examples: 1 ×72, 50 ×24,
+2 ×14, 3 ×3, 20 ×3, 6 ×2, 5 ×2, 10 ×2. Object ids are 10246 (124) and 10247 (7).
+
+First headers: `(2032, 10246, 64846)`, `(2228, 10246, 50)`, `(2424, 10246, 1)`,
+`(2620, 10246, 1)`, `(2816, 10246, 50)`, `(3012, 10246, 3)`,
+`(3208, 10246, 3)`, `(3404, 10246, 1)`.
+
+**Flagged, not smoothed:** the first header's second field is 64,846, not a small
+count, so the field is not purely a count — its meaning is unexplained.
+
+## Reading
+
+The hero body is a 196-byte-block array (exact dominant stride), each block
+starting `[object_id][count-ish][100][0][0]`; the 20-byte entry lists sit inside
+these blocks. 1501's "owner list" framing was one level too low.
+<!-- /re-report -->
