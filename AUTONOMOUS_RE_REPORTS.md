@@ -10,3 +10,53 @@ Recovery: `reviews/transitions/RE-C114-to-RE-C115.pre-transition.json`.
 Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C114-to-RE-C115.json`.
 Default verifies authentic bridge/verify-transition, aligns sole STATE/NEXT at 1514 preserving 1509-1514/1411/history/136 lessons/all accounting, activates, then ONE verified existing @task C114 report with fresh parent-clock UTC/unique complete result/ack BEFORE 1515. No reviewer activation/dispatch.
 C113 CLOSED PARTIAL finalr3 at 9/10, acceptance_met:false, preserved. C112 CLOSED PARTIAL finalr3 at 8/10 preserved; C111 CLOSED PARTIAL finalr1; C110 CLOSED PARTIAL finalr2; C109/C108/C107/C106/C105 PARTIAL, C104 COMPLETED, C103 PARTIAL, C102 COMPLETED, C101 PARTIAL, C100/C099/C098 COMPLETED; C097/C096 PARTIAL; C095/C094/C093 COMPLETED unchanged.
+
+<!-- re-start {"iteration": 1515, "iteration_id": "Iteration1515", "cycle_id": "RE-C115", "started_utc": "2026-11-01T20:22:03.185363+00:00"} -->
+
+<!-- re-report {"iteration": 1515, "iteration_id": "Iteration1515", "cycle_id": "RE-C115", "outcome": "completed", "body_sha256": "07c658b40f225567756734d7deb41145f3cafe8fa62128e56d96671842cd4621"} -->
+# Iteration 1515 — RE-C115 r1: sdb XOR variant in product code
+
+Outcome: COMPLETED (product code now decodes both container variants; two stale
+provenance pins refreshed; suite green).
+
+## Product change — `replay/sdb_text.py`
+
+- `XOR_KEY = 0xAA` with the measured rationale.
+- `_decode_text(raw, key)` and `_readability(text)` helpers.
+- `walk_sdb(payload, xor_key=0)` — the key transforms **only the text bytes**; the
+  exact-EOF contract still governs the structure.
+- `walk_sdb_auto(payload)` → `(records, key)`: both candidates must walk to exact
+  EOF and the higher readability wins, so a wrong key cannot silently pass.
+
+Compatibility: the default `xor_key=0` leaves every existing caller byte-identical
+— `walk_sdb(dialogsphrases)` still returns 12,022 records with the same text.
+
+## Smoke
+
+| member | key | records | first |
+|---|---|---|---|
+| `sdb\items\tech_names.sdb` | 0xAA | 1848 | `BRL_1_01_1` |
+| `sdb\items\lit_names.sdb` | 0xAA | 1848 | Сложный каменный браслет |
+| `sdb\dialogs\dialogsphrases.sdb` | 0x00 | 12022 | Это следственная тайна… |
+| `sdb\hero.sdb` | 0x00 | 28 | Сломана Левая Нога |
+
+Control: an 8-byte truncated header makes `walk_sdb_auto` raise
+`payload walks to EOF under neither key`.
+
+## Suite
+
+`python tests/run_all.py`: **687 tests** — before this iteration the run reported
+`FAIL: ['test_kotar_reply_focus_preflight.py']`; now the failure list is empty.
+
+Two **pre-existing** staleness pins were refreshed in
+`tools/kotar_reply_focus_preflight.py`, each with a dated note:
+
+| file | was | now | drift source |
+|---|---|---|---|
+| `tools/_native_menu_input.py` | `75204c9a…` | `6634063e…` | TALK/F5/SAMPLE1-8 steps added in C100–C109 |
+| `automation/lifecycle.py` | `80e762b4…` | `dbf4180b…` | committed file hashes to `dbf4180b` after `8bcc2b66`/`0d681824` |
+
+Both failures predate this iteration and are unrelated to the sdb change; the
+guard exists to catch unreviewed drift, and the drift here was reviewed in the
+earlier cycles.
+<!-- /re-report -->

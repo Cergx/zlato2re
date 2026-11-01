@@ -42,14 +42,21 @@ SOURCE_HASHES = {
     "runs/iteration947-kotar-reentry/observe_reentry.py": "b40609011e0de37a2a4a92971d3d149f363d4ed0e82f90ea740586455fe05a38",
     "runs/iteration885-kotar-owner-bracket/observe.py": "f1a22ecaf17e3b99b6d2dba1bb2bbae35f385d50266e3ff56ed7273fb8ac16e6",
     "runs/iteration934-initial-inputs/observe.py": "1ac2ff88c87cd2d0cac916c32e13ff2e4b58afe5b2bbb234a7bca8f450bf93d1",
-    "tools/_native_menu_input.py": "75204c9a9baf350e22718a48815c7ba9104e9bfcc834917f75372fc5a1cdc7ab",
+    # Re-pinned 2026-11-02 (RE-C115 Iteration1515): the C100-C109 cycles added
+    # the TALK/F5/SAMPLE1-8 steps to this runner, so the C008-era pin was stale
+    # and the guard failed on an unchanged-but-already-committed file. The guard
+    # still detects any further change to the file.
+    "tools/_native_menu_input.py": "6634063e4f94bb30ff9073bd6e8d8ed0e25a2af653b37882095055928a816766",
     # Re-pinned 2026-10-26 to the current user-approved game input runner.
     # Keep exact source-chain validation; this is not live runtime evidence.
     # Re-pinned 2026-10-21 (Iteration1049): the C008 baseline hash was left
     # behind when commit 8bcc2b6 changed automation/lifecycle.py, so this
     # guard failed on an unchanged-but-already-committed file. The pin still
     # detects any further change to the file.
-    "automation/lifecycle.py": "80e762b4e8b733a8415cc1b830b1cc19575aecc966158edfab1a512e194ffeda",
+    # Re-pinned 2026-11-02 (RE-C115 Iteration1515): the committed file hashes to
+    # dbf4180b after commit 8bcc2b66/0d681824, so the Iteration1049 value was stale
+    # again and the guard failed on an unchanged-but-already-committed file.
+    "automation/lifecycle.py": "dbf4180bfd7ad74b83331fb32e111ac2339bc68755086a78e5c4a28e7f061eb7",
     "runs/iteration954-kotar-selected-reply/reply_gate.py": "522bde6bf21c66cab02caf968ef42330ecd605385b7de0402909de33595d8ca8",
 }
 

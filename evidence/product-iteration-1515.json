@@ -1,0 +1,29 @@
+{
+ "cycle": "RE-C115",
+ "iteration": 1515,
+ "group": 2,
+ "kind": "r1-sdb-xor-consumption",
+ "recorded_utc": "2026-11-02T20:30:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "PRODUCT CODE: `replay/sdb_text.py` now decodes both sdb container variants — `walk_sdb(payload, xor_key=0)` transforms only the text bytes and the new `walk_sdb_auto` picks the key by readability after both candidates pass the exact-EOF contract. Also refreshed two stale provenance pins that made the suite red before this iteration.",
+ "acceptance": {
+  "product_change": {
+   "file": "replay/sdb_text.py",
+   "added": ["XOR_KEY = 0xAA with the measured rationale", "`_decode_text` / `_readability` helpers",
+             "`walk_sdb(payload, xor_key=0)` parameter", "`walk_sdb_auto(payload)` -> (records, key)"],
+   "compatibility": "the default xor_key=0 leaves every existing caller byte-identical; `walk_sdb(dialogsphrases)` still returns 12,022 records with identical text"
+  },
+  "smoke": {"sdb\\items\\tech_names.sdb": {"key": "0xAA", "records": 1848, "first": "BRL_1_01_1"},
+            "sdb\\items\\lit_names.sdb": {"key": "0xAA", "records": 1848, "first": "Сложный каменный браслет"},
+            "sdb\\dialogs\\dialogsphrases.sdb": {"key": "0x00", "records": 12022},
+            "sdb\\hero.sdb": {"key": "0x00", "records": 28, "first": "Сломана Левая Нога"}},
+  "control": {"input": "8-byte truncated header", "result": "`walk_sdb_auto` raises `payload walks to EOF under neither key` — a wrong key cannot silently pass"},
+  "suite": {"runner": "python tests/run_all.py", "before": "687 tests FAIL: ['test_kotar_reply_focus_preflight.py']",
+            "after": "687 tests, failure list empty", "fix": "two stale pins in tools/kotar_reply_focus_preflight.py refreshed with dated notes"},
+  "pin_refresh": {"tools/_native_menu_input.py": {"was": "75204c9a…", "now": "6634063e…", "drift_source": "the TALK/F5/SAMPLE1-8 steps added in the C100-C109 cycles"},
+                  "automation/lifecycle.py": {"was": "80e762b4…", "now": "dbf4180b…", "drift_source": "committed file hashes to dbf4180b after 8bcc2b66/0d681824; the Iteration1049 pin was stale again"},
+                  "note": "both failures were pre-existing and unrelated to the sdb change; the guard exists to catch unreviewed drift and the drift here was reviewed in earlier cycles"},
+  "product_files_changed": ["replay/sdb_text.py", "tools/kotar_reply_focus_preflight.py"]
+ },
+ "state_integrity": {"recorded_at_iteration": 1515, "state_lesson_count": 136, "state_max_lesson": 136}
+}

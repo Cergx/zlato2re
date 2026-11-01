@@ -42,11 +42,39 @@ def is_cyrillic(text):
     return sum(1 for c in text if 'А' <= c <= 'я' or c in 'Ёё')
 
 
-def walk_sdb(payload):
+#: Text of the payloads that ship without the SDB magic is stored XORed with
+#: this key. Measured on Data/sdb.pak: the 18 magic-less members decode to
+#: readable cp1251 with 0xAA and to mojibake with 0, while the 27 members that
+#: carry the magic decode with key 0 and to garbage with 0xAA. The record
+#: structure is identical either way, so only the text bytes are transformed.
+XOR_KEY = 0xAA
+
+
+def _decode_text(raw, xor_key):
+    if xor_key:
+        raw = bytes(b ^ xor_key for b in raw)
+    return raw.decode('cp1251', 'replace')
+
+
+def _readability(text):
+    """Fraction of characters that look like real text, used only to pick a key.
+
+    Published as a heuristic so it can be re-run rather than trusted; it never
+    decides structure, only which of two candidate decodings to keep.
+    """
+    if not text:
+        return 0.0
+    good = sum(1 for c in text
+               if 'А' <= c <= 'я' or c in 'Ёё' or c.isascii() and (c.isalnum() or c in ' .,;:!?-_/\\%()+'))
+    return good / len(text)
+
+
+def walk_sdb(payload, xor_key=0):
     """Walk every record, raising unless the cursor ends exactly at EOF.
 
     Returns [(key, text), ...]. The exact-end requirement is what turns the
-    length field from a guess into a checked contract.
+    length field from a guess into a checked contract. `xor_key` transforms
+    only the text bytes; see XOR_KEY for which payloads need it.
     """
     if not payload:
         return []                      # empty entry, not a layout failure
@@ -67,9 +95,30 @@ def walk_sdb(payload):
         if cur + ln > n:
             raise ValueError('string at %d claims %d bytes, only %d left'
                              % (cur, ln, n - cur))
-        out.append((key, payload[cur:cur + ln].decode('cp1251', 'replace')))
+        out.append((key, _decode_text(payload[cur:cur + ln], xor_key)))
         cur += ln
     return out
+
+
+def walk_sdb_auto(payload):
+    """Walk a payload, choosing between plain and XOR-0xAA text by readability.
+
+    Returns ([(key, text), ...], xor_key_used). Both candidates must walk to
+    exact EOF; when only one does, that one is returned. When both do, the
+    higher _readability score wins, so a wrong key cannot silently pass.
+    """
+    candidates = []
+    for key in (0, XOR_KEY):
+        try:
+            records = walk_sdb(payload, key)
+        except ValueError:
+            continue
+        text = ''.join(t for _, t in records)
+        candidates.append((_readability(text), key, records))
+    if not candidates:
+        raise ValueError('payload walks to EOF under neither key')
+    candidates.sort(key=lambda item: item[0], reverse=True)
+    return candidates[0][2], candidates[0][1]
 
 
 def phrase_by_key(payload, key):
