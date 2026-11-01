@@ -1,0 +1,21 @@
+{
+ "cycle": "RE-C117",
+ "iteration": 1528,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-trigger-source",
+ "recorded_utc": "2026-11-02T22:26:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. The dialogue trigger source is established with a fired positive control and a noise control, and the port's level constant is confirmed by packaged data.",
+ "acceptance": {
+  "scan": {"needle": "`p143_zemfira` (the person key of the Zemfira dialogue member)",
+           "levels_pak": {"hits": 1, "member": "levels\\single\\l2_2_1\\l2_2_1.sef"},
+           "scripts_pak": {"hits": 0, "note": "the member NAME carries the key; the payload does not, which is expected"},
+           "positive_control": {"needle": "`hvarung` in scripts.pak", "hits": 6, "purpose": "proves the scan can see plaintext in this package"},
+           "noise_control": {"needle": "`oryooqsgfzqp` (random 12 chars, same length class)", "levels_pak_hits": 0}},
+  "conclusion": "the only packaged carrier of the Zemfira person key is the level SEF person record `l2_2_1.sef`, so that record is the dialogue trigger source — its `scr_dialog` field is what names the graph",
+  "validation": "the port's own `ZEMFIRA_LEVEL = 'l2_2_1'` is thereby confirmed by packaged data rather than assumed, and `authored_dialogue` reads exactly that record",
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1528, "state_lesson_count": 136, "state_max_lesson": 136}
+}

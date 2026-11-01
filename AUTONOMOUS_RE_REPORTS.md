@@ -198,3 +198,39 @@ No supported page traverses nodes 541/1027/1165, so implementing tag 15 would ad
 **unverified** semantic that no observation can check. The evaluator keeps failing
 closed loudly, which is the standing rule for unverified tags.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1528, "iteration_id": "Iteration1528", "cycle_id": "RE-C117", "started_utc": "2026-11-01T22:13:00.142013+00:00"} -->
+
+<!-- re-report {"iteration": 1528, "iteration_id": "Iteration1528", "cycle_id": "RE-C117", "outcome": "completed", "body_sha256": "875d17fd5af9ff68cb4e8a923257b329bb031576625092f1fd416c2d572f2e69"} -->
+# Iteration 1528 — RE-C117 r2: the dialogue trigger source, controlled
+
+Outcome: COMPLETED (trigger source established with fired controls; the port's
+level constant validated; no product change).
+
+## Scan
+
+Needle: `p143_zemfira`, the person key of the Zemfira dialogue member.
+
+| package | hits |
+|---|---|
+| `levels.pak` | **1** — `levels\single\l2_2_1\l2_2_1.sef` |
+| `scripts.pak` | 0 (the member *name* carries the key; the payload does not — expected) |
+
+Controls:
+
+| control | result |
+|---|---|
+| positive: `hvarung` in scripts.pak | **6 hits** — the scan does see plaintext in this package |
+| noise: random 12-char needle in levels.pak | **0 hits** |
+
+## Conclusion
+
+The only packaged carrier of the Zemfira person key is the level SEF person record
+`l2_2_1.sef`, so that record is the dialogue trigger source — its `scr_dialog` field
+is what names the graph.
+
+## Validation of the port
+
+The port's own `ZEMFIRA_LEVEL = 'l2_2_1'` is thereby confirmed **by packaged data**
+rather than assumed, and `authored_dialogue` reads exactly that record.
+<!-- /re-report -->
