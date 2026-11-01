@@ -1,0 +1,27 @@
+{
+ "cycle": "RE-C106",
+ "iteration": 1473,
+ "group": 2,
+ "kind": "r1-visible-roster-join",
+ "recorded_utc": "2026-11-01T12:21:40+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product or tool change; one bounded mouse-only run reaching the post-close state and selecting the second party portrait.",
+ "acceptance": {
+  "run": {"run_dir": "runs/20261101T122016.482293Z-input-be74f4c1", "pid": 15572, "steps": 11, "status": "COMPLETED", "screenshots": 11},
+  "route": ["886 (TALK)", "6645", "899", "900", "15090 (TALK)", "15088 close", "click party portrait 2 at (40,105)"],
+  "visible_fields": {
+   "party_panel": "two portraits: the hero first, the second portrait at (40,105)",
+   "status_bar_after_selection": "Земфіра, здоровье: 44/44, энергия: 86/86",
+   "frame": "runs/20261101T122016.482293Z-input-be74f4c1/screenshots/step-011-DRAG.png"
+  },
+  "join_against_save2": [
+   {"field": "party_members", "port": ["L2_1.P143_Zemfira"], "native_visible": "one member besides the hero, identified in the status bar as Земфіра", "status": "MATCH"},
+   {"field": "member health", "port": "not part of Save#2", "native_visible": "44/44", "status": "CAPTURED_NOT_CONTRACT"},
+   {"field": "session_overrides.L23_zevfira_povtor", "port": 10.0, "native": 10.0, "status": "MATCH", "source": "C104 1468/1472"},
+   {"field": "session_overrides.HeroHasParty", "port": 2.0, "native": 2.0, "status": "MATCH", "source": "C104 1468/1472"},
+   {"field": "policies / policy_flags / spatial", "port": "code1 / {} / viewer state", "native_visible": null, "status": "UNOBSERVABLE"}
+  ],
+  "counts": {"runs": 1, "members_visible": 2, "matched_fields": 1, "product_files_changed": 0}
+ },
+ "state_integrity": {"recorded_at_iteration": 1473, "state_lesson_count": 136, "state_max_lesson": 136}
+}

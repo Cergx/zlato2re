@@ -33,3 +33,40 @@ All THREE canonical COMPLETED starts/reports 1450–1452 are archived VERBATIM a
 C097/C096 CLOSED PARTIAL unchanged. C095/C094/C093 remain CLOSED COMPLETED. Calculated CAPTURED/ADMITTED/PORT_ONLY; G2/G5/G6 and whole project incomplete; optimization UNMEASURED.
 UA-C023-ATTACH optional/dormant; UA-OMO-VERSION fulfilled; no user-only blocker.
 LOOP/roles/drivers/STOP/pause/mode/owner/input/protected roots unchanged; only operator clears STOP; C089 clearance is not perpetual.
+
+<!-- re-start {"iteration": 1473, "iteration_id": "Iteration1473", "cycle_id": "RE-C106", "started_utc": "2026-11-01T12:20:16.327247+00:00"} -->
+
+<!-- re-report {"iteration": 1473, "iteration_id": "Iteration1473", "cycle_id": "RE-C106", "outcome": "completed", "body_sha256": "19f88fefab4cdfdc785c7e7171bcade0d5599f1f1e5686e0fdb9e6daa470ca35"} -->
+# Iteration 1473 — RE-C106 r1 visible roster join
+
+Outcome: COMPLETED (roster MATCH visible; no product change).
+
+## Run
+
+`runs/20261101T122016.482293Z-input-be74f4c1`, pid 15572, 11 steps, mouse-only:
+the proven route to the 15088 close, then a click on the second party portrait
+at (40,105).
+
+## Visible fields
+
+- Party panel: **two portraits** — the hero first, the second at (40,105).
+- Selecting the second portrait puts its identity in the status bar:
+  **"Земфіра, здоровье: 44/44, энергия: 86/86"**
+  (`screenshots/step-011-DRAG.png`).
+
+## Join against Save#2
+
+| field | port | native visible | status |
+|---|---|---|---|
+| `party_members` | `["L2_1.P143_Zemfira"]` | one member besides the hero, named Земфіра | MATCH |
+| member health | not part of Save#2 | 44/44 | captured, outside the contract |
+| `L23_zevfira_povtor` | 10.0 | (C104 memory sample) | MATCH |
+| `HeroHasParty` | 2.0 | (C104 memory sample) | MATCH |
+| policies / flags / spatial | code1 / `{}` / viewer | — | UNOBSERVABLE |
+
+## Cleanup
+
+`COMPLETED`, `hkcu_restored: true`, `disposable_reset_after: true`,
+`cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
+`base`.
+<!-- /re-report -->
