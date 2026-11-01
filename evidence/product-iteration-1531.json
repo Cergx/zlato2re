@@ -1,0 +1,22 @@
+{
+ "cycle": "RE-C118",
+ "iteration": 1531,
+ "group": 2,
+ "kind": "r1-placement-surface",
+ "recorded_utc": "2026-11-02T22:58:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. The placed-dialogue surface is measured: how many SEF person records carry a dialogue key, how many the port's constructor resolves, and why the rest do not.",
+ "acceptance": {
+  "measurement": {"sef_members": 261, "person_rows": 1427, "with_scr_dialog": 1245,
+                  "resolved_by_the_port": 863,
+                  "note": "rows repeat across levels, so the unresolved 382 rows are not 382 distinct keys"},
+  "bare_keys": {"distinct": 20,
+                "candidate_member_counts": {"0": 2, "1": 10, "2": 6, "4": 1, "5": 1},
+                "reading": "10 bare keys match exactly one packaged member; 6 match two, 1 matches four and 1 matches five (the same person script ships under several level directories); 2 have no member at all"},
+  "why_they_fail": {"port_rule": "`dialogue_member_for_key` requires a scene-qualified key (it rejects a key without a backslash), so a bare SEF key is refused by construction rather than by a data problem",
+                    "example": "`l81.posilatel.d244.age` exists as 5 members across `l10_1`, `l11_nap`, `l7_1`, …; `inter_good_guard2.age` as 4"},
+  "conclusion": "the placement-driven entry is real and large (1245 keys), and the port reaches 863 of those rows today; the remaining keys are addressable in principle but need a scene rule (unique-match fallback would settle 10 of the 20 bare keys and must fail closed on the rest)",
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1531, "state_lesson_count": 136, "state_max_lesson": 136}
+}

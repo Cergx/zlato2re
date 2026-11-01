@@ -62,3 +62,52 @@ person record's `scr_dialog` names the member and the cached graph is used. That
 explains the all-11 command census finding no Zemfira or D143 call, and matches this
 cycle's title.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1531, "iteration_id": "Iteration1531", "cycle_id": "RE-C118", "started_utc": "2026-11-01T22:42:51.292307+00:00"} -->
+
+<!-- re-report {"iteration": 1531, "iteration_id": "Iteration1531", "cycle_id": "RE-C118", "outcome": "completed", "body_sha256": "78ba5c5b67b64c4e96d4965344664f72da5577fed48a190fd7eff1554ff412ee"} -->
+# Iteration 1531 — RE-C118 r1: how large is the placed-dialogue surface?
+
+Outcome: COMPLETED (surface measured; the gap explained; no product change).
+
+## Measurement
+
+| measure | value |
+|---|---|
+| SEF members in `levels.pak` | 261 |
+| person rows | 1427 |
+| rows carrying `scr_dialog` | **1245** |
+| rows the port's constructor resolves today | **863** |
+
+(Rows repeat across levels, so the 382 unresolved rows are **not** 382 distinct
+keys.)
+
+## The bare keys
+
+20 distinct keys appear without a scene qualifier. How many packaged members each
+matches:
+
+| candidates | keys |
+|---|---|
+| 0 | 2 |
+| **1** | **10** |
+| 2 | 6 |
+| 4 | 1 |
+| 5 | 1 |
+
+A bare key such as `l81.posilatel.d244.age` ships as 5 members across `l10_1`,
+`l11_nap`, `l7_1`, …; `inter_good_guard2.age` as 4.
+
+## Why they fail
+
+`dialogue_member_for_key` **requires** a scene-qualified key — it rejects a key
+without a backslash — so a bare SEF key is refused by construction, not because the
+data is missing.
+
+## Conclusion
+
+The placement-driven entry is real and large (1,245 keys) and the port reaches 863
+of those rows today. The rest are addressable in principle but need a scene rule: a
+unique-match fallback would settle **10 of the 20** bare keys and must fail closed
+on the ambiguous remainder.
+<!-- /re-report -->
