@@ -138,3 +138,32 @@ buttons), not a key binding.
 `cleanup_errors: []`, no artifacts; no GoldenLand/DXWnd process remains;
 `work` equals `base`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1463, "iteration_id": "Iteration1463", "cycle_id": "RE-C102", "started_utc": "2026-11-01T10:32:32.507136+00:00"} -->
+
+<!-- re-report {"iteration": 1463, "iteration_id": "Iteration1463", "cycle_id": "RE-C102", "outcome": "completed", "body_sha256": "21d13d878d4d6dda686e61c7e7ce2569a92e47499c06e8de7772e3b840376007"} -->
+# Iteration 1463 — RE-C102 r1 native UI screens
+
+Outcome: COMPLETED (mouse-driven screens found; menu not located; no product
+change).
+
+## Run
+
+`runs/20261101T103232.677099Z-input-d1c117f2`, pid 18900, 6 steps: the proven
+slot load, then three HUD clicks.
+
+## Findings
+
+- Client **(902,745)** opens the **spellbook** screen with the tabs Богов /
+  Света / Природы / Стихий / Теней / Тьмы (`step-004-DRAG.png`).
+- Client **(960,745)** — the screen's X — closes it; step 6 is gameplay again.
+- Mouse-driven screens therefore work in this runtime, which is why a save
+  path has to be reached through HUD buttons rather than a key binding.
+- The game menu with the save entries was **not** located in this run.
+
+## Cleanup
+
+`COMPLETED`, `hkcu_restored: true`, `disposable_reset_after: true`,
+`cleanup_errors: []`, no artifacts; no GoldenLand/DXWnd process remains;
+`work` equals `base`.
+<!-- /re-report -->

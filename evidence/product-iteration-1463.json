@@ -1,0 +1,21 @@
+{
+ "cycle": "RE-C102",
+ "iteration": 1463,
+ "group": 2,
+ "kind": "r1-native-ui-screens",
+ "recorded_utc": "2026-11-01T10:33:50+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change and no tool change; mouse-driven HUD discovery after the keyboard negative.",
+ "acceptance": {
+  "run": {"run_dir": "runs/20261101T103232.677099Z-input-d1c117f2", "pid": 18900, "steps": 6, "status": "COMPLETED", "artifacts": 0},
+  "observations": [
+   "clicking the HUD button at client (902,745) opens the spellbook screen with the tabs Богов / Света / Природы / Стихий / Теней / Тьмы (screenshots/step-004-DRAG.png)",
+   "clicking (960,745) closes that screen again (the X sits at its lower right); step-006 returns to gameplay",
+   "mouse-driven screens therefore work in this runtime, so a save path must be reached through HUD buttons rather than a key binding",
+   "the game menu with the save entries was not located in this run"
+  ],
+  "screen_map": {"spellbook_open": [902, 745], "spellbook_close": [960, 745], "menu": "not found"},
+  "counts": {"runs": 1, "screens_reached": 1, "product_files_changed": 0}
+ },
+ "state_integrity": {"recorded_at_iteration": 1463, "state_lesson_count": 136, "state_max_lesson": 136}
+}
