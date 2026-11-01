@@ -1,8 +1,8 @@
-<!-- re-reports {"cycle_id":"RE-C117","revision":1,"review_baseline":1523,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C117","revision":2,"review_baseline":1526,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-C117 r1/G2/N3 (trigger-anchored), baseline 1523, review baseline 1523; counted 0/10, interval 0/3, next 1524/review by 1526, hard 10. Prior C116 inputs archived BEFORE the genuine-cycle initialization: final r1 plan `reviews/archive/RE-C116/task-plan-r1.md`, ALL THREE reports `reviews/archive/RE-C116/iteration-reports.md`, closure `reviews/archive/RE-C116/closure.json`.
+C117 r2/G2/N3 (tag-15 edge, operand-order-first), original baseline 1523, review baseline 1526; counted 3/10 (1524-1526), interval 0/3, next 1527/review by 1529, hard 10. r1 inputs archived BEFORE the in-cycle revision: superseded r1 plan `reviews/archive/RE-C117/task-plan-r1.md`, pre-revision reports `reviews/archive/RE-C117/iteration-reports-before-r2.md`, disposition `reviews/archive/RE-C117/revision1-closure.json` (cycle_closed:false). Review: `reviews/review-RE-C117-r1.md` (revise_approach, same cycle).
 C116 CLOSED COMPLETED finalr1 at 3/10, acceptance_met:true (r1: 1521 anchor plus table provenance, 1522 save-value tokens fail-closed and latent, 1523 control-backed unreachability of the six token phrases; suite 699 OK with floors 14/10; seven ceiling starts unused; value expansion latent — six token phrases unreferenced, native numeric format UNKNOWN/integral-only).
 Review: reviews/review-RE-C116-r1.md.
 Archives/closure/reporter inputs: reviews/archive/RE-C116/.

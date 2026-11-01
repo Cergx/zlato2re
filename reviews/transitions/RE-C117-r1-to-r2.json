@@ -1,0 +1,79 @@
+{
+ "schema": 1,
+ "status": "ready",
+ "kind": "in_cycle_plan_revision",
+ "transition_id": "RE-C117-r1-to-r2",
+ "closed_cycle": null,
+ "cycle_id": "RE-C117",
+ "cycle_remains_open": true,
+ "next_cycle": "RE-C117",
+ "decision": "revise_approach",
+ "acceptance_met": false,
+ "project_complete": false,
+ "baseline_iteration": 1523,
+ "review_baseline": 1526,
+ "review_budget": 3,
+ "counted_iterations": 3,
+ "iteration_range": [
+  1524,
+  1526
+ ],
+ "preserved_iterations": [
+  1524,
+  1525,
+  1526
+ ],
+ "remaining_in_cycle": 7,
+ "cycle_hard_max": 10,
+ "superseded_revision": 1,
+ "successor_revision": 2,
+ "next_revision": 2,
+ "next_iteration": 1527,
+ "review_by_iteration": 1529,
+ "canonical_reports": [
+  {
+   "body_sha256": "cc583b449496ca5af94dd7479bb0d3ac58a0fd29c1377ef6f91b557518e1b497",
+   "outcome": "completed"
+  },
+  {
+   "body_sha256": "72eb82f98ea7dc882eccfdf73e69ef728ed2990dff6718a84936231079406fa8",
+   "outcome": "completed"
+  },
+  {
+   "body_sha256": "ef6b6937206ffeacc67c8cd92fa1b6886f74fcaafa64e1219b8a973b10968e98",
+   "outcome": "completed"
+  }
+ ],
+ "activation_owner": "default only; reviewer leaves workflow-status and STATE untouched",
+ "review_path": "reviews/review-RE-C117-r1.md",
+ "review_sha256": "a01fd5e68ab2d2dd4275824a6d6960301a47a6528a033d4ed067d573ebdc775a",
+ "disposition_path": "reviews/archive/RE-C117/revision1-closure.json",
+ "disposition_sha256": "928325d414db3294a3c0af20bdbc3b36764f6110f85296ea0eadee8284e22bc6",
+ "next_plan_sha256": "5ceb85328c20af5d9d5364ab5af6c12c6040e2ca7264c2c71dcb54b13b8f5995",
+ "global_plan_sha256": "087e47af5e1dd1b41dc30fe6a388d3d73bc75d05c2a2d6b40ab19f697fbbf52f",
+ "user_actions_sha256": "3fcef1d12f552aa91d1e01bdc082555bbe8a67e0cbe145e3dc630537b4ed9875",
+ "reports_sha256": "cf42edce945bdffe25bdc382bce05e8380eeaa1d8cb6c0273fb132554a571da2",
+ "archives": [
+  {
+   "kind": "task_plan",
+   "path": "reviews/archive/RE-C117/task-plan-r1.md",
+   "sha256": "e90159c498826ace74fa6806a43946f6c4ff0edf70f963741e8bc4a7c482635a"
+  },
+  {
+   "kind": "reports",
+   "path": "reviews/archive/RE-C117/iteration-reports-before-r2.md",
+   "sha256": "af931d3d462549eb07cae9bb586baf992e7702f5a09217925f0042b7b65bfae7"
+  },
+  {
+   "kind": "closure",
+   "path": "reviews/archive/RE-C117/revision1-closure.json",
+   "sha256": "928325d414db3294a3c0af20bdbc3b36764f6110f85296ea0eadee8284e22bc6"
+  }
+ ],
+ "recovery_path": "reviews/transitions/RE-C117-r1-to-r2.pre-revision.json",
+ "reporter_input_path": null,
+ "reporting_required": false,
+ "reports_reset": false,
+ "reviewer_did_not_activate_revise_dispatch_start_product_test_build_commit": true,
+ "user_only_blocker": null
+}

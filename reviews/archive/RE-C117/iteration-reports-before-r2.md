@@ -1,0 +1,158 @@
+<!-- re-reports {"cycle_id":"RE-C117","revision":1,"review_baseline":1523,"N":3} -->
+
+# Active autonomous RE iteration reports
+
+C117 r1/G2/N3 (trigger-anchored), baseline 1523, review baseline 1523; counted 0/10, interval 0/3, next 1524/review by 1526, hard 10. Prior C116 inputs archived BEFORE the genuine-cycle initialization: final r1 plan `reviews/archive/RE-C116/task-plan-r1.md`, ALL THREE reports `reviews/archive/RE-C116/iteration-reports.md`, closure `reviews/archive/RE-C116/closure.json`.
+C116 CLOSED COMPLETED finalr1 at 3/10, acceptance_met:true (r1: 1521 anchor plus table provenance, 1522 save-value tokens fail-closed and latent, 1523 control-backed unreachability of the six token phrases; suite 699 OK with floors 14/10; seven ceiling starts unused; value expansion latent — six token phrases unreferenced, native numeric format UNKNOWN/integral-only).
+Review: reviews/review-RE-C116-r1.md.
+Archives/closure/reporter inputs: reviews/archive/RE-C116/.
+Recovery: `reviews/transitions/RE-C116-to-RE-C117.pre-transition.json`.
+Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C116-to-RE-C117.json`.
+Default verifies authentic bridge/verify-transition, aligns sole STATE/NEXT at 1523 preserving 1521-1523/1411/history/lessons/all accounting, activates, then ONE verified existing @task C116 reporter with fresh parent-clock UTC/unique complete result/ack BEFORE 1524. No reviewer activation/dispatch.
+C115 CLOSED PARTIAL finalr2 preserved; C114 CLOSED PARTIAL finalr2; C113 CLOSED PARTIAL finalr3; C112 CLOSED PARTIAL finalr3; C111 CLOSED PARTIAL finalr1; C110 CLOSED PARTIAL finalr2; C109/C108/C107/C106/C105 PARTIAL, C104 COMPLETED, C103 PARTIAL, C102 COMPLETED, C101 PARTIAL, C100/C099/C098 COMPLETED; C097/C096 PARTIAL; C095/C094/C093 COMPLETED unchanged.
+
+<!-- re-start {"iteration": 1524, "iteration_id": "Iteration1524", "cycle_id": "RE-C117", "started_utc": "2026-11-01T21:47:37.519729+00:00"} -->
+
+<!-- re-report {"iteration": 1524, "iteration_id": "Iteration1524", "cycle_id": "RE-C117", "outcome": "completed", "body_sha256": "cc583b449496ca5af94dd7479bb0d3ac58a0fd29c1377ef6f91b557518e1b497"} -->
+# Iteration 1524 — RE-C117 r1: graph census, and the reputation question answered
+
+Outcome: COMPLETED (no product change; the open `51 → 47` puzzle is resolved).
+
+## Node-tag census of the RL_5 graph
+
+`scripts\dialogs\zlato_czen_1\l2_1.p143_zemfira.d143.age.cs`, Tier A, 1,311 nodes,
+closure exact:
+
+| tag | count | evaluator |
+|---|---|---|
+| 49 | 298 | continuation ✓ |
+| 23 | 273 | state name ✓ |
+| 24 | 233 | number ✓ |
+| 50 | 162 | wrapper ✓ |
+| 48 | 147 | command ✓ |
+| 7 | 93 | `==` ✓ |
+| 22 | 76 | string ✓ |
+| 10 | 10 | `>` ✓ |
+| 2 | 8 | AND ✓ |
+| 11 | 6 | `<` ✓ |
+| **15** | **3** | **no branch — unhandled** |
+| 0 | 2 | OR ✓ |
+
+Static link BFS from node 0 (ignoring conditions) reaches **all 1,311** nodes, so
+the three tag-15 nodes (541, 1027, 1165) are on the graph's reachable set and the
+evaluator would raise if a state path selected one.
+
+## The reputation question
+
+Tag-15 node **1027** takes operand node **1028 = tag 23 with the name bytes
+`slava`**, beside the constant 2.0. The save's BT_VARS holds exactly that variable:
+
+| slot | `slava` |
+|---|---|
+| 1 | **47.0** |
+| 2 | 28.0 |
+| 3 | 14.0 |
+| 5 | 3.0 |
+| 9 | 0.0 |
+
+So the character screen's Слава 47 is the **script state variable `slava`**, while
+the hero sheet's reputation field holds 51 — a different value in a different
+store. There is no `51 → 47` transform: the earlier search for one (C106–C114,
+1501/1505/1512) was chasing a coincidence of unrelated fields, and the item-entry
+47 of 1512 is yet another independent home for that number.
+
+Caveat: the screen ↔ variable link rests on exact value agreement across three
+independent captures (C108: 47 stable for pids 2348/10260/17644) plus the graph
+using `slava` as dialogue state; no traced native read of the label was captured.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1525, "iteration_id": "Iteration1525", "cycle_id": "RE-C117", "started_utc": "2026-11-01T21:49:48.627578+00:00"} -->
+
+<!-- re-report {"iteration": 1525, "iteration_id": "Iteration1525", "cycle_id": "RE-C117", "outcome": "completed", "body_sha256": "72eb82f98ea7dc882eccfdf73e69ef728ed2990dff6718a84936231079406fa8"} -->
+# Iteration 1525 — RE-C117 r1: is the tag-15 gap active?
+
+Outcome: COMPLETED (latent, not active; no product change).
+
+## Method
+
+Captured the evaluator's own visited set in-process by spying on
+`cs_dialogue._result` for the duration of a scratch run, then restored the module.
+No file was modified.
+
+## Result
+
+| state | phrase | replies | visited nodes | tag-15 nodes visited |
+|---|---|---|---|---|
+| initial (persisted rows) | 886 | 892, 6645, 4391 | 149 | — |
+| after reply 892 | (close) | — | 137 | — |
+| after reply 6645 | 899 | 900 | 138 | — |
+| after reply 4391 | 4394 | 4443, 4462, 4502 | 140 | — |
+
+None of nodes 541, 1027, 1165 is visited on any supported page, so the evaluator's
+missing tag-15 branch does **not** break the port today.
+
+## Why the gap is still safe
+
+If future routing selected a tag-15 node, `evaluate_supported_dialogue` raises
+`unsupported node tag 15`, and the existing Zemfira page tests would fail loudly.
+The gap cannot silently produce a wrong page.
+
+## Still open
+
+What tag 15 *means*. Node 1027 compares the script variable `slava` against 2.0,
+while 541 and 1165 compare the constants 0.0 and 1.0 — a comparison sense, or a
+not-equal, remains the working hypothesis and is **UNPROVEN**.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1526, "iteration_id": "Iteration1526", "cycle_id": "RE-C117", "started_utc": "2026-11-01T21:50:51.650479+00:00"} -->
+
+<!-- re-report {"iteration": 1526, "iteration_id": "Iteration1526", "cycle_id": "RE-C117", "outcome": "completed", "body_sha256": "ef6b6937206ffeacc67c8cd92fa1b6886f74fcaafa64e1219b8a973b10968e98"} -->
+# Iteration 1526 — RE-C117 r1: what tag 15 means
+
+Outcome: COMPLETED (semantics recovered statically; a flag raised; no product
+change).
+
+## The dispatch chain
+
+`0x1201BC7F`-`0x1201BCFD` (Client.dll) is a `cmp ebx,<tag>; je <handler>` ladder.
+Tags come in pairs that **share** a handler: `0xE`/`0xF` → `0x1201C322`,
+`0x16`/`0x17` → `0x1201C259`, and `0x10`/`0x11`, `0x12`/`0x13`, `0x14`/`0x15`
+likewise. `0xB` alone goes to `0x1201C2D9`.
+
+## Tag 15
+
+Handler `0x1201C322` evaluates its two operands through `call 0x1201F7A0`, setting
+`[node+0x18]` to 0 then 1, and then:
+
+```
+0x1201C34C  cmp ebx, 0xf      ; tag 15 path
+0x1201C351  cmp edi, eax
+0x1201C353  jge 0x1201C39F    ; skip the "return 1"
+0x1201C35E  mov eax, 1
+```
+
+It returns **1 when the first operand is strictly less than the second** — so
+**tag 15 = `a < b`**. The paired tag 14 uses `cmp edi,eax; jle` and returns 1 when
+the first is **greater** — tag 14 = `a > b`.
+
+## Tags 10/11 are a different family
+
+`0x1201C2D9` uses a **different** operand evaluator (`call 0x1201ECD8`) and its
+`cmp ebx,eax; jle` returns 1 when the first operand is greater. So 10/11 and 14/15
+are two comparison families separated by their operand evaluator, not by sense.
+
+## Flag (not a claimed bug)
+
+The port maps tag 11 to `<` and tag 10 to `>`, while the client's tag-11 handler
+returns 1 when its **first** operand is greater. The port's `left`/`right` link
+order may be the reverse of the client's child order — and its pages do match the
+observed native pages (886, 899, 4394) — so the mapping may be consistent under
+that swap. Recorded for verification; **the evaluator was not modified** and still
+fails closed on tag 15.
+
+## Consequence for the graph
+
+Under the recovered sense the three tag-15 nodes mean `0.0 < 1.0` (541, constant
+true), `slava < 2.0` (1027, depends on the script variable) and `0.0 < 1.0`
+(1165, constant true).
+<!-- /re-report -->

@@ -1,0 +1,96 @@
+{
+ "schema": 1,
+ "status": "superseded",
+ "cycle_id": "RE-C117",
+ "cycle_closed": false,
+ "decision": "revise_approach",
+ "acceptance_met": false,
+ "project_complete": false,
+ "superseded_revision": 1,
+ "successor_revision": 2,
+ "prior_review_baseline": 1523,
+ "review_baseline": 1526,
+ "review_budget": 3,
+ "baseline_iteration": 1523,
+ "iterations": [
+  1524,
+  1525,
+  1526
+ ],
+ "iteration_range": [
+  1524,
+  1526
+ ],
+ "completed_iteration_ids": [
+  1524,
+  1525,
+  1526
+ ],
+ "failed_iterations": [],
+ "interrupted_iterations": [],
+ "partial_iteration_ids": [],
+ "research_only_iterations": [],
+ "unfinished_iterations": [],
+ "remaining_in_cycle": 7,
+ "cycle_hard_max": 10,
+ "preserve_all_original_acceptance_groups": true,
+ "durable_starts": [
+  {
+   "iteration": 1524,
+   "iteration_id": "Iteration1524",
+   "cycle_id": "RE-C117",
+   "started_utc": "2026-11-01T21:47:37.519729+00:00"
+  },
+  {
+   "iteration": 1525,
+   "iteration_id": "Iteration1525",
+   "cycle_id": "RE-C117",
+   "started_utc": "2026-11-01T21:49:48.627578+00:00"
+  },
+  {
+   "iteration": 1526,
+   "iteration_id": "Iteration1526",
+   "cycle_id": "RE-C117",
+   "started_utc": "2026-11-01T21:50:51.650479+00:00"
+  }
+ ],
+ "canonical_reports": [
+  {
+   "iteration": 1524,
+   "iteration_id": "Iteration1524",
+   "cycle_id": "RE-C117",
+   "outcome": "completed",
+   "body_sha256": "cc583b449496ca5af94dd7479bb0d3ac58a0fd29c1377ef6f91b557518e1b497"
+  },
+  {
+   "iteration": 1525,
+   "iteration_id": "Iteration1525",
+   "cycle_id": "RE-C117",
+   "outcome": "completed",
+   "body_sha256": "72eb82f98ea7dc882eccfdf73e69ef728ed2990dff6718a84936231079406fa8"
+  },
+  {
+   "iteration": 1526,
+   "iteration_id": "Iteration1526",
+   "cycle_id": "RE-C117",
+   "outcome": "completed",
+   "body_sha256": "ef6b6937206ffeacc67c8cd92fa1b6886f74fcaafa64e1219b8a973b10968e98"
+  }
+ ],
+ "archives": [
+  {
+   "kind": "reports",
+   "path": "reviews/archive/RE-C117/iteration-reports-before-r2.md",
+   "sha256": "af931d3d462549eb07cae9bb586baf992e7702f5a09217925f0042b7b65bfae7"
+  },
+  {
+   "kind": "task_plan",
+   "path": "reviews/archive/RE-C117/task-plan-r1.md",
+   "sha256": "e90159c498826ace74fa6806a43946f6c4ff0edf70f963741e8bc4a7c482635a"
+  }
+ ],
+ "route_disposition": "Same tag-completeness outcome, revised approach: the r1 trigger-anchored route did not execute as written (no scripts.pak dword reference, no level-object scan, no trigger record); the interval instead resolved the long-open 51->47 puzzle (slava variable vs hero-sheet field, no transform), proved tag 15 latent on all four supported pages, and recovered tag 15 = a < b (PROVEN_STATIC, paired tag 14 = a > b) with an operand-order verification flag on tags 10/11. The next slice is ONE tag-15 edge (operand-order verification, then fail-closed implementation limited to the three nodes 541/1027/1165) with an observing regression, or the exact anchor-scoped blocker; original r1 method kept as deferred fallback only. No re-derivation of 1524/1525/1526 tag census/reputation-closure/latency-proof/dispatch-ladder beyond reuse as producers.",
+ "review_path": "reviews/review-RE-C117-r1.md",
+ "reports_reset": false,
+ "reporting_required": false
+}
