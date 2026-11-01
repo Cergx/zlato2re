@@ -102,3 +102,38 @@ Both runs `COMPLETED`, `hkcu_restored: true`, `disposable_reset_after: true`,
 `cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
 `base`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1472, "iteration_id": "Iteration1472", "cycle_id": "RE-C105", "started_utc": "2026-11-01T12:03:45.088514+00:00"} -->
+
+<!-- re-report {"iteration": 1472, "iteration_id": "Iteration1472", "cycle_id": "RE-C105", "outcome": "completed", "body_sha256": "bc6d032deda35519072af59ae49f3e14ebdd7d9087337768fb117842689f45d6"} -->
+# Iteration 1472 — RE-C105 r1 decode reproducibility
+
+Outcome: COMPLETED (decode reproduced; cleanup deviation repaired; no product
+change).
+
+## Run
+
+`runs/20261101T120345.245459Z-input-008ed221`, pid 2764, 11 steps: the proven
+route to the 15088 close, then the 1468 pointer-follow sample again.
+
+## Result — reproduction
+
+| sample | pid | `L23_zevfira_povtor` | `HeroHasParty` | layout |
+|---|---|---|---|---|
+| 1468 | 11196 | 10.0 | 2.0 | double 24 bytes before the name-pointer dword |
+| 1472 | 2764 | 10.0 | 2.0 | same offset 24; 36 / 12 string hits |
+
+The decode therefore reproduces in an independent process, so the two MATCH
+fields are stable rather than a one-off. Roster membership stays UNOBSERVABLE
+(1470/1471 located a name-keyed pointer map with no count or flag); policies,
+flags and spatial fields likewise.
+
+## Cleanup deviation (recorded, repaired)
+
+The harness reported `disposable_reset_after: false` with the same
+`WinError 299` seen at 1469. An explicit `automation.disposable.reset()`
+returned `reset: true`, `baseline_hashes_match: true`, `external_writes: false`;
+`work/game/GoldenLand.exe` matches `base` byte-for-byte and by mtime, and no
+GoldenLand/DXWnd process remains. The recurrence is noted here so the harness
+reset path can be examined later.
+<!-- /re-report -->
