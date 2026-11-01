@@ -1,0 +1,26 @@
+{
+ "cycle": "RE-C117",
+ "iteration": 1526,
+ "group": 2,
+ "kind": "r1-tag15-semantics",
+ "recorded_utc": "2026-11-02T22:14:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. The tag-15 meaning is recovered statically from the client's own dispatch chain, and a flag is raised about the port's tag 10/11 operand order.",
+ "acceptance": {
+  "dispatch_chain": {"site": "0x1201BC7F-0x1201BCFD (Client.dll)", "shape": "`cmp ebx,<tag>; je <handler>` pairs: 0xE/0xF share 0x1201C322, 0x16/0x17 share 0x1201C259, 0x10/0x11, 0x12/0x13, 0x14/0x15 share handlers, 0xB alone goes to 0x1201C2D9"},
+  "tag15": {"handler": "0x1201C322", "operand_eval": "`call 0x1201F7A0` twice with `[node+0x18]` set to 0 then 1",
+            "comparison": "`cmp edi, eax; jge 0x1201C39F` then `mov eax,1; ret` — the handler returns 1 when the FIRST operand is strictly less than the second",
+            "meaning": "**tag 15 = strict less-than (`a < b`)**"},
+  "tag14": {"same_handler": "0x1201C322", "comparison": "`cmp edi, eax; jle 0x1201C39F` then return 1 — returns 1 when the first operand is strictly greater",
+            "meaning": "tag 14 = strict greater-than"},
+  "tags_10_11": {"handler": "0x1201C2D9", "operand_eval": "`call 0x1201ECD8` (a DIFFERENT evaluator from the 0x1201F7A0 used by 14/15)",
+                 "comparison": "`cmp ebx, eax; jle 0x1201C39F` then return 1 — returns 1 when the first operand is strictly greater",
+                 "reading": "so tags 10/11 and 14/15 are two comparison families distinguished by their operand evaluator, not by a different sense"},
+  "flag": {"issue": "the port maps tag 11 to `<` and tag 10 to `>` (`actual < expected` / `actual > expected`), while the client's tag-11 handler returns 1 when its FIRST operand is greater",
+           "why_not_a_claimed_bug": "the port's `left`/`right` link order may be the reverse of the client's child order, and the port's pages match the observed native pages (886, 899, 4394), so the mapping may be consistent under that swap",
+           "action": "recorded for verification before any change; the evaluator was NOT modified and still fails closed on tag 15"},
+  "consequence_for_the_graph": "under the recovered sense, the three tag-15 nodes mean `0.0 < 1.0` (541), `slava < 2.0` (1027) and `0.0 < 1.0` (1165) — the first and third are constant-true, the second depends on the script variable `slava`",
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1526, "state_lesson_count": 136, "state_max_lesson": 136}
+}

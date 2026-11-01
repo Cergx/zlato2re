@@ -103,3 +103,56 @@ What tag 15 *means*. Node 1027 compares the script variable `slava` against 2.0,
 while 541 and 1165 compare the constants 0.0 and 1.0 — a comparison sense, or a
 not-equal, remains the working hypothesis and is **UNPROVEN**.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1526, "iteration_id": "Iteration1526", "cycle_id": "RE-C117", "started_utc": "2026-11-01T21:50:51.650479+00:00"} -->
+
+<!-- re-report {"iteration": 1526, "iteration_id": "Iteration1526", "cycle_id": "RE-C117", "outcome": "completed", "body_sha256": "ef6b6937206ffeacc67c8cd92fa1b6886f74fcaafa64e1219b8a973b10968e98"} -->
+# Iteration 1526 — RE-C117 r1: what tag 15 means
+
+Outcome: COMPLETED (semantics recovered statically; a flag raised; no product
+change).
+
+## The dispatch chain
+
+`0x1201BC7F`-`0x1201BCFD` (Client.dll) is a `cmp ebx,<tag>; je <handler>` ladder.
+Tags come in pairs that **share** a handler: `0xE`/`0xF` → `0x1201C322`,
+`0x16`/`0x17` → `0x1201C259`, and `0x10`/`0x11`, `0x12`/`0x13`, `0x14`/`0x15`
+likewise. `0xB` alone goes to `0x1201C2D9`.
+
+## Tag 15
+
+Handler `0x1201C322` evaluates its two operands through `call 0x1201F7A0`, setting
+`[node+0x18]` to 0 then 1, and then:
+
+```
+0x1201C34C  cmp ebx, 0xf      ; tag 15 path
+0x1201C351  cmp edi, eax
+0x1201C353  jge 0x1201C39F    ; skip the "return 1"
+0x1201C35E  mov eax, 1
+```
+
+It returns **1 when the first operand is strictly less than the second** — so
+**tag 15 = `a < b`**. The paired tag 14 uses `cmp edi,eax; jle` and returns 1 when
+the first is **greater** — tag 14 = `a > b`.
+
+## Tags 10/11 are a different family
+
+`0x1201C2D9` uses a **different** operand evaluator (`call 0x1201ECD8`) and its
+`cmp ebx,eax; jle` returns 1 when the first operand is greater. So 10/11 and 14/15
+are two comparison families separated by their operand evaluator, not by sense.
+
+## Flag (not a claimed bug)
+
+The port maps tag 11 to `<` and tag 10 to `>`, while the client's tag-11 handler
+returns 1 when its **first** operand is greater. The port's `left`/`right` link
+order may be the reverse of the client's child order — and its pages do match the
+observed native pages (886, 899, 4394) — so the mapping may be consistent under
+that swap. Recorded for verification; **the evaluator was not modified** and still
+fails closed on tag 15.
+
+## Consequence for the graph
+
+Under the recovered sense the three tag-15 nodes mean `0.0 < 1.0` (541, constant
+true), `slava < 2.0` (1027, depends on the script variable) and `0.0 < 1.0`
+(1165, constant true).
+<!-- /re-report -->
