@@ -1,4 +1,43 @@
-# Autonomous RE global plan (RE-C104 closed — RE-C105 active)
+# Autonomous RE global plan (RE-C105 closed — RE-C106 active)
+
+**RE-C105 CLOSED PARTIAL finalr1/G2**, acceptance_met:false,
+project_complete:false. All THREE canonical COMPLETED starts/reports
+1470–1472 remain preserved verbatim; no unfinished/failed/partial/
+interrupted/research-only IDs. Original/review baseline 1469, interval
+3/3, seven ceiling starts intentionally unused. No r2.
+
+1470's two-level follow locates a person-name container (pid 9772, 11
+steps: `L2_1.P143_Zemfira` → record `0x3f1f108` → container `0x3f0b648`,
+64-byte window with heap pointers including the record at +32, no
+count/size). 1471 widens to 256 bytes (pids 7192/8700: sparse pointer map
+`0x3ddb648`, eleven pointers separated by zeros, no small ints; `Hero`
+4 hits, zero referrers) — the container is a name-keyed registry, not a
+party array; the party list itself is not located. 1472 reproduces the
+1468 override decode in an independent process (pid 2764, 11 steps:
+`L23_zevfira_povtor`=10.0, `HeroHasParty`=2.0 at the same layout offset
+24, 36/12 string hits) — stable, not a one-off. Roster membership stays
+UNOBSERVABLE; policies/flags/spatial likewise. Zero product files changed
+in all three starts; zero mismatches; 1472 harness reset `WinError 299`
+repaired (explicit reset:true, work==base); the reset path itself is an
+undiagnosed harness follow-up, not a product defect. Optimization
+UNMEASURED.
+
+Honest limit: party roster membership, policies/policy_flags and spatial
+fields still have no byte decode; no actor/AI/audio claim; G2/G5/G6 and
+the whole project remain incomplete.
+
+Review: `reviews/review-RE-C105-r1.md`. Verbatim finalr1 plan/ALL THREE
+reports/closure/reporter inputs: `reviews/archive/RE-C105/`.
+Recovery:
+`reviews/transitions/RE-C105-to-RE-C106.pre-transition.json`.
+Ready genuine-cycle receipt LAST:
+`reviews/transitions/RE-C105-to-RE-C106.json`. Default verifies
+authentic bridge/actual agent_id, verify-transition, aligns sole
+STATE/NEXT at 1472 preserving 1470–1472 canonical COMPLETED bodies,
+Iteration1411/history/136 lessons/all accounting, then activates
+successor. ONE verified existing @task C105 reporter with fresh
+parent-clock UTC/unique result/ack BEFORE 1473. No reviewer
+activation/dispatch.
 
 **RE-C038 CLOSED PARTIAL finalr3/G2,acceptance_met:false,1078–1087=10/10**:
 ten completed canonical reports,no unfinished/failed/interrupted IDs;
