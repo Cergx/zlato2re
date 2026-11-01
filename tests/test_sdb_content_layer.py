@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'replay'))
 
 from pak_reader import Pak  # noqa: E402
 from sdb_text import XOR_KEY, walk_sdb, walk_sdb_auto  # noqa: E402
+import ui_panel  # noqa: E402
 
 #: Measured on Data/sdb.pak: 45 members, 21,518 records in total.
 EXPECTED_MEMBERS = 45
@@ -92,6 +93,32 @@ class TestSdbContentLayer(unittest.TestCase):
             self.pak.read(r'sdb\dialogs\dialogsphrases.sdb'))
         self.assertEqual(key, 0)
         self.assertEqual(len(records), 12022)
+
+    def test_character_labels_join_by_meaning_not_position(self):
+        """The Hero sheet labels come from the interface table BY MEANING.
+
+        The native's attribute order is strength, constitution, dexterity,
+        perception, intelligence, wisdom, luck, while the table lists Мудрость
+        before Интеллект - so a positional join would swap those two labels.
+        """
+        labels = ui_panel.gpanel_character_labels(self.pak)
+        self.assertEqual(labels['strength'], 'Сила')
+        self.assertEqual(labels['constitution'], 'Телосложение')
+        self.assertEqual(labels['dexterity'], 'Ловкость')
+        self.assertEqual(labels['perception'], 'Внимание')
+        self.assertEqual(labels['wisdom'], 'Мудрость')
+        self.assertEqual(labels['intelligence'], 'Интеллект')
+        self.assertEqual(labels['luck'], 'Удача')
+        self.assertEqual(labels['reputation'], 'Слава')
+
+    def test_character_labels_fail_closed_on_a_foreign_table(self):
+        """A table without those keys yields no labels at all, not guesses."""
+        self.assertEqual(ui_panel.gpanel_character_labels(_EmptyPak()), {})
+
+
+class _EmptyPak:
+    def read(self, name):
+        raise KeyError(name)
 
 
 if __name__ == '__main__':

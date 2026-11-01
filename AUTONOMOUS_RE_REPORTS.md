@@ -154,3 +154,55 @@ rather than rewritten.
 **691 tests OK** — the count is unchanged and both inventory/item_catalog
 coverages still pass.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1518, "iteration_id": "Iteration1518", "cycle_id": "RE-C115", "started_utc": "2026-11-01T21:00:57.349425+00:00"} -->
+
+<!-- re-report {"iteration": 1518, "iteration_id": "Iteration1518", "cycle_id": "RE-C115", "outcome": "completed", "body_sha256": "532e28013837c93fad76121f5c0963a820455d9acf00f87e49882937a9ba84e9"} -->
+# Iteration 1518 — RE-C115 r2: UI labels reach a visible surface
+
+Outcome: COMPLETED (the viewer's Hero-sheet line now uses the game's own labels;
+suite 693 OK).
+
+## Resolver — `replay/ui_panel.py::gpanel_character_labels`
+
+Follows the existing `gpanel_journal_hint_text` convention: exact key, non-empty
+text, fail closed.
+
+| tag | key | label |
+|---|---|---|
+| strength | 6 | Сила |
+| constitution | 7 | Телосложение |
+| dexterity | 8 | Ловкость |
+| perception | 9 | Внимание |
+| wisdom | 10 | Мудрость |
+| intelligence | 11 | Интеллект |
+| luck | 12 | Удача |
+| experience | 15 | Опыт |
+| reputation | 16 | Слава |
+
+A key that appears twice, is missing or is blank is **omitted**, so the caller
+falls back to the ASCII tag rather than showing a plausible guess.
+
+## The trap this avoided
+
+The native's attribute order is strength, constitution, dexterity, perception,
+**intelligence, wisdom**, luck — while the label table lists Мудрость (10) *before*
+Интеллект (11). A positional join would swap those two labels. The join is
+therefore an explicit tag → key map.
+
+## Consumer
+
+`replay/input_play.py::refresh_hero_attribute_sheet` passes
+`gpanel_character_labels(sdb_pak)` into `describe(values, labels)`. The default
+`describe(values)` output is unchanged, so the pinned expectations still hold, and
+any resolver failure degrades to the ASCII tags.
+
+## Tests
+
+`tests/test_sdb_content_layer.py` is now 6 checks (floor raised to 6):
+
+1. labels join by meaning — all nine asserted;
+2. a foreign table yields `{}` instead of guesses.
+
+Suite: **693 tests OK**.
+<!-- /re-report -->

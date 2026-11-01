@@ -134,11 +134,17 @@ def read_hero_attributes(scripts_pak, block=HERO_BLOCK):
     return values
 
 
-def describe(values):
-    """One read-only line for the live presentation."""
+def describe(values, labels=None):
+    """One read-only line for the live presentation.
+
+    ``labels`` optionally maps a tag to the game's own interface text (see
+    ``ui_panel.gpanel_character_labels``); a tag missing from it keeps its
+    ASCII name, so an unresolved label is never guessed.
+    """
+    labels = labels or {}
     return ('Hero template attributes (read-only, packaged %s block %r): '
             % (HERO_SCRIPT, values['block'])
-            + ', '.join('%s %d' % (tag, values[tag])
+            + ', '.join('%s %d' % (labels.get(tag, tag), values[tag])
                         for tag in ATTRIBUTE_TAGS)
             + '. The effective values the native maximum uses (Strength x 20 '
             '+ the second core attribute x 20 + the derived base) are '

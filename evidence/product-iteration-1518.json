@@ -1,0 +1,27 @@
+{
+ "cycle": "RE-C115",
+ "iteration": 1518,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-ui-label-consumer",
+ "recorded_utc": "2026-11-02T21:10:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "PRODUCT CODE: the viewer's Hero-sheet line now shows the game's own interface labels, joined by meaning from `sdb\\user_interface.sdb` with a fail-closed resolver.",
+ "acceptance": {
+  "resolver": {"file": "replay/ui_panel.py", "function": "gpanel_character_labels(sdb_pak)",
+               "keys": {"strength": 6, "constitution": 7, "dexterity": 8, "perception": 9, "wisdom": 10, "intelligence": 11, "luck": 12, "experience": 15, "reputation": 16},
+               "contract": "a tag is emitted only when its key appears exactly once with non-empty text; otherwise it is ABSENT, so the caller falls back to the ASCII tag instead of a guess",
+               "resolved": {"strength": "Сила", "constitution": "Телосложение", "dexterity": "Ловкость", "perception": "Внимание", "wisdom": "Мудрость", "intelligence": "Интеллект", "luck": "Удача", "experience": "Опыт", "reputation": "Слава"}},
+  "the_trap_avoided": {"detail": "the native's attribute order is strength, constitution, dexterity, perception, **intelligence, wisdom**, luck, while the label table lists Мудрость (10) BEFORE Интеллект (11); a positional join would swap those two labels, so the join is by explicit tag->key mapping"},
+  "consumer": {"file": "replay/input_play.py", "site": "refresh_hero_attribute_sheet",
+               "change": "passes `gpanel_character_labels(sdb_pak)` into `describe(values, labels)`; any failure of the resolver degrades to the ASCII tags"},
+  "describe": {"file": "replay/hero_attributes.py", "change": "`describe(values, labels=None)`; default output is unchanged, so the pinned test text still holds"},
+  "tests": {"file": "tests/test_sdb_content_layer.py", "checks": 6,
+            "added": ["labels join by meaning, not position (all nine labels asserted)",
+                      "a foreign table yields {} rather than guesses"],
+            "floor": "raised to 6 in tests/run_all.py"},
+  "suite": {"result": "**693 tests OK**"},
+  "product_files_changed": ["replay/ui_panel.py", "replay/hero_attributes.py", "replay/input_play.py", "tests/test_sdb_content_layer.py", "tests/run_all.py"]
+ },
+ "state_integrity": {"recorded_at_iteration": 1518, "state_lesson_count": 136, "state_max_lesson": 136}
+}

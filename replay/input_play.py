@@ -1432,7 +1432,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 text=('Hero attribute sheet unavailable: %s'
                       % (state['hero_attributes_error'] or 'unknown reason')))
         else:
-            hero_attribute_label.configure(text=describe(values))
+            # The game's OWN interface labels, joined by meaning from
+            # sdb\user_interface.sdb; an unresolved tag keeps its ASCII name.
+            try:
+                from ui_panel import gpanel_character_labels
+                labels = gpanel_character_labels(sdb_pak)
+            except Exception:
+                labels = {}
+            hero_attribute_label.configure(text=describe(values, labels))
 
     def refresh_inventory_detail_controls():
         binding = state['current_person_owner']

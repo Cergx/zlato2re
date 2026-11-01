@@ -102,6 +102,45 @@ def gpanel_journal_hint_text(sdb_pak):
 
 
 
+#: Hero-sheet tag -> ``sdb\\user_interface.sdb`` key. Joined BY MEANING, never by
+#: position: the native's attribute order is strength, constitution, dexterity,
+#: perception, intelligence, wisdom, luck, while the label table lists Мудрость
+#: (10) BEFORE Интеллект (11). A positional join would therefore swap the two.
+CHARACTER_LABEL_KEYS = {
+    'strength': 6, 'constitution': 7, 'dexterity': 8, 'perception': 9,
+    'wisdom': 10, 'intelligence': 11, 'luck': 12,
+    'experience': 15, 'reputation': 16,
+}
+
+
+def gpanel_character_labels(sdb_pak):
+    """Exact Hero-sheet labels from the packaged interface table, or {}.
+
+    Every tag resolves only when its key appears exactly once with non-empty
+    text; a tag that does not resolve is ABSENT from the result, so a caller
+    falls back to the tag instead of showing a plausible guess.
+    """
+    try:
+        from sdb_text import walk_sdb_auto
+        records, _key = walk_sdb_auto(
+            sdb_pak.read(r'sdb\user_interface.sdb'))
+    except Exception:
+        return {}
+    by_key = {}
+    duplicated = set()
+    for key, text in records:
+        if key in by_key:
+            duplicated.add(key)
+        by_key[key] = text
+    labels = {}
+    for tag, key in CHARACTER_LABEL_KEYS.items():
+        text = by_key.get(key)
+        if key in duplicated or text is None or not text.strip():
+            continue
+        labels[tag] = text.strip()
+    return labels
+
+
 def fit_render_size(frame_size, max_display_size, render_scale=1):
     """Fit one rendered frame to a shared scale-1 reference without upscaling."""
     def valid_size(size):
