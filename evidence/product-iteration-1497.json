@@ -1,0 +1,25 @@
+{
+ "cycle": "RE-C112",
+ "iteration": 1497,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-writer-internals",
+ "recorded_utc": "2026-11-01T17:40:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. Bounded the writer function and separated its container-clear support code from record emission.",
+ "acceptance": {
+  "writer_bounds": {"start": "0x14032C2C", "end": "0x140358D1", "instructions": 3331,
+                    "note": "end taken at the first `ret` followed by `push ebp` after the entry"},
+  "field_refs": {"at_plus_0xc": 26, "at_plus_0x10": 7,
+                 "classification": "almost all are `[ebp+0xc]` parameter reads or `[ebp-0x10]` world reads, not record field stores"},
+  "container_clears": {
+   "0x14033B0F": "`mov edx,[world+0x2568]; mov edi,[edx]; mov ecx,[edx+8]; xor eax,eax; mov [edx+0xc],0; rep stosd; rep stosb` — zeroes the container's used-bitmap and data",
+   "0x14033D77": "same shape for `[world+0x1CF8]`, with `[world+0x1d00]` cleared, then `lea edi,[edx+0x1CE4]; call 0x14005D18`",
+   "reading": "serialization support (containers are reset before a rebuild), not the class-id store: the id field is `[edx+0xc]` of the *container head*, not of a 20-byte record"
+  },
+  "elimination": "the class-65 record emission is not a local store near the container clears; the writer is a 3,331-instruction generic serializer, so pinpointing the emission needs a narrower anchor than function-wide scanning",
+  "reading": "the writer is confirmed as the serializer of `[world+0x2568]` and `[world+0x1CF8]`, but the exact site that emits `[-1][value][id][65][0]` remains unlocated",
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1497, "state_lesson_count": 136, "state_max_lesson": 136}
+}

@@ -270,3 +270,44 @@ times, `mov [ebp-4],-1` eight times) — the record sentinels seen in the body.
 The 20-byte `[-1][value][id][65][0]` records are emitted from this loop; locating
 the exact store of the class id inside `0x14032C2C` is the next bounded step.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1497, "iteration_id": "Iteration1497", "cycle_id": "RE-C112", "started_utc": "2026-11-01T17:34:10.593844+00:00"} -->
+
+<!-- re-report {"iteration": 1497, "iteration_id": "Iteration1497", "cycle_id": "RE-C112", "outcome": "completed", "body_sha256": "b24a5ec4dbd82cbdc861675d08b4abca6103ccea1064c0cf7913f9b7a2dafed3"} -->
+# Iteration 1497 — RE-C112 r2: inside the writer
+
+Outcome: COMPLETED (writer bounded at 3,331 instructions; container-clear code
+separated from record emission; emission still unlocated; no product change).
+
+## Bounds
+
+`0x14032C2C` … `0x140358D1` (first `ret` followed by `push ebp`), 3,331
+instructions. Within it there are 26 references at `+0xc` and 7 at `+0x10`, but
+almost all are `[ebp+0xc]` parameter reads or `[ebp-0x10]` world reads — not
+record field stores.
+
+## Container clears
+
+```
+0x14033B0F  mov ebx,[ebp-0x10]      ; world
+            mov edx,[ebx+0x2568]    ; container head
+            mov edi,[edx]           ; data
+            mov ecx,[edx+8]         ; byte length
+            xor eax,eax
+0x14033B1F  mov [edx+0xc],0         ; used-bitmap
+            rep stosd / rep stosb
+```
+
+`0x14033D77` repeats the shape for `[world+0x1CF8]`, also clearing
+`[world+0x1d00]`, then `lea edi,[edx+0x1CE4]; call 0x14005D18`.
+
+These are serialization-support resets, not the class-id store: the `[edx+0xc]`
+zeroed here belongs to the container head, not to a 20-byte record.
+
+## Reading
+
+The writer is confirmed as the serializer of `[world+0x2568]` and
+`[world+0x1CF8]`, but the site that emits `[-1][value][id][65][0]` is not
+pinpointed. Function-wide scanning is too coarse at this size; the next attempt
+needs a narrower anchor than the function body.
+<!-- /re-report -->
