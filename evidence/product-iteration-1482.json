@@ -1,0 +1,21 @@
+{
+ "cycle": "RE-C109",
+ "iteration": 1482,
+ "group": 2,
+ "kind": "r1-sheet-pattern-memory-scan",
+ "recorded_utc": "2026-11-01T13:38:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "Input tool only: `SAMPLE6` step scanning the live process for the two 11-dword sheet patterns (PROCESS_VM_READ only). No product code changed.",
+ "acceptance": {
+  "run": {"run_dir": "runs/20261101T133629.257085Z-input-990f003d", "pid": 18212, "steps": 5, "status": "COMPLETED"},
+  "patterns": {
+   "derived_sheet": {"values": [8, 15, 22, 14, 11, 9, 11, 47, 19389, 13, 91], "hits": 0, "addresses": []},
+   "base_sheet": {"values": [8, 11, 20, 13, 9, 7, 11, 51, 19389, 13, 91], "hits": 4,
+                  "addresses": ["0x3ec4860", "0x3f2cb68", "0x406a068", "0x10448728"]}
+  },
+  "observation": "the live process holds the serialized BASE sheet as a contiguous 11-dword record in four readable locations, while the DERIVED sheet that the character screen displays (constitution 15, dexterity 22, perception 14, intelligence 11, wisdom 9, reputation 47) is not materialized anywhere as a contiguous record",
+  "conclusion": "the displayed sheet is computed field by field at draw time from the base record plus runtime modifiers; the 51 -> 47 reputation transform and the attribute deltas therefore have no stored counterpart to read, which explains why every static and memory search missed them",
+  "counts": {"runs": 1, "base_locations": 4, "derived_locations": 0, "product_files_changed": 0}
+ },
+ "state_integrity": {"recorded_at_iteration": 1482, "state_lesson_count": 136, "state_max_lesson": 136}
+}

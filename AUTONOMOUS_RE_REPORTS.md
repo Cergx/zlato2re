@@ -42,3 +42,43 @@ All THREE canonical COMPLETED starts/reports 1450–1452 are archived VERBATIM a
 C097/C096 CLOSED PARTIAL unchanged. C095/C094/C093 remain CLOSED COMPLETED. Calculated CAPTURED/ADMITTED/PORT_ONLY; G2/G5/G6 and whole project incomplete; optimization UNMEASURED.
 UA-C023-ATTACH optional/dormant; UA-OMO-VERSION fulfilled; no user-only blocker.
 LOOP/roles/drivers/STOP/pause/mode/owner/input/protected roots unchanged; only operator clears STOP; C089 clearance is not perpetual.
+
+<!-- re-start {"iteration": 1482, "iteration_id": "Iteration1482", "cycle_id": "RE-C109", "started_utc": "2026-11-01T13:36:28.832151+00:00"} -->
+
+<!-- re-report {"iteration": 1482, "iteration_id": "Iteration1482", "cycle_id": "RE-C109", "outcome": "completed", "body_sha256": "41b22c7cc2ffb59b0319fa8f1727c429ad21f29ab08b0fd8ab31c078d5ee400d"} -->
+# Iteration 1482 — RE-C109 r1 sheet pattern memory scan
+
+Outcome: COMPLETED (base sheet present in memory, derived sheet nowhere;
+no product change).
+
+## Run
+
+`runs/20261101T133629.257085Z-input-990f003d`, pid 18212, 5 steps: slot load,
+character screen, then `SAMPLE6` (read-only scan of the live process for the
+two 11-dword sheet patterns).
+
+## Result
+
+| pattern | values | hits |
+|---|---|---|
+| derived sheet (as displayed) | `8, 15, 22, 14, 11, 9, 11, 47, 19389, 13, 91` | **0** |
+| base sheet (as serialized) | `8, 11, 20, 13, 9, 7, 11, 51, 19389, 13, 91` | **4** — `0x3ec4860`, `0x3f2cb68`, `0x406a068`, `0x10448728` |
+
+## Conclusion
+
+The live process holds the serialized **base** sheet as a contiguous record in
+four readable locations, while the **derived** sheet the character screen shows
+(constitution 15, dexterity 22, perception 14, intelligence 11, wisdom 9,
+reputation 47) is not materialized anywhere as a contiguous record.
+
+The displayed sheet is therefore computed field by field at draw time from the
+base record plus runtime modifiers — which explains why every static and memory
+search so far missed the 47 and the attribute deltas. No product defect is
+established and nothing was changed.
+
+## Cleanup
+
+`COMPLETED`, `hkcu_restored: true`, `disposable_reset_after: true`,
+`cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
+`base`.
+<!-- /re-report -->

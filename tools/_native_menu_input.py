@@ -836,6 +836,22 @@ def main():
                 })
             elif name == "DOUBLE":
                 sent = _double_click(hwnd, x, y)
+            elif name == "SAMPLE6":
+                derived = [8, 15, 22, 14, 11, 9, 11, 47, 19389, 13, 91]
+                base = [8, 11, 20, 13, 9, 7, 11, 51, 19389, 13, 91]
+                handle = _process_open_read(game_pid)
+                found = {}
+                try:
+                    for label, seq in (("derived_sheet", derived), ("base_sheet", base)):
+                        needle = b"".join(struct.pack("<i", v) for v in seq)
+                        addrs, chunks = _scan_process(handle, needle, max_hits=16)
+                        found[label] = {"pattern": seq, "addresses": [hex(a) for a in addrs],
+                                        "hits": len(addrs), "chunks": chunks}
+                finally:
+                    C.WinDLL("kernel32").CloseHandle(handle)
+                sent = {"sampler": "11-dword sheet pattern scan, PROCESS_VM_READ only",
+                        "found": found}
+                manifest["sheet_pattern_sample"] = sent
             elif name == "SAMPLE5":
                 sent = _roster_container_sample(game_pid, window=256)
                 manifest["roster_container_wide"] = sent
