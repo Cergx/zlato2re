@@ -117,3 +117,44 @@ over.
 `cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
 `base`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1475, "iteration_id": "Iteration1475", "cycle_id": "RE-C106", "started_utc": "2026-11-01T12:29:15.226857+00:00"} -->
+
+<!-- re-report {"iteration": 1475, "iteration_id": "Iteration1475", "cycle_id": "RE-C106", "outcome": "completed", "body_sha256": "44d782adec477338bbfb800479152ba4dae9c2bff8f35d6c5f46dd00a0940a66"} -->
+# Iteration 1475 — RE-C106 r1 panel order check
+
+Outcome: COMPLETED (order unstable between runs; no product change).
+
+## Run
+
+`runs/20261101T122915.408160Z-input-01b7cc60`, pid 2348, 5 steps: the slot load,
+a click on the **top portrait** (40,40), then the character screen (30,645) in
+the same process.
+
+## Visible fields
+
+- Top portrait selection → **"Земфіра, здоровье: 44/44, энергия: 86/86"**
+  (`step-004-DRAG.png`); the second portrait is the armored hero.
+- Character screen → **"Cergx"**, Жизнь 80/80, Энергия 50/50, Уровень 20,
+  Опыт 19389/21000, Слава 47, Вес 48.2/52.8 (`step-005-DRAG.png`).
+
+## Comparison with 1474
+
+| run | top portrait | second |
+|---|---|---|
+| 1474 | Илон, 99/99 | Земфіра, 44/44 |
+| 1475 | Земфіра, 44/44 | the armored hero (Cergx) |
+
+The portrait order and the non-hero occupant are **not stable between runs from
+the same save**, so the panel cannot be mapped to named members by position.
+Only "a Zemfira portrait is present" is stable across runs → the roster join is
+recorded as **PARTIAL_MATCH (order unstable)**, not as a mismatch and not as a
+defect. Hero identity is captured ("Cergx", 80/80) and can itself appear as a
+panel portrait.
+
+## Cleanup
+
+`COMPLETED`, `hkcu_restored: true`, `disposable_reset_after: true`,
+`cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
+`base`.
+<!-- /re-report -->

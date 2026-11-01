@@ -1,0 +1,31 @@
+{
+ "cycle": "RE-C106",
+ "iteration": 1475,
+ "group": 2,
+ "kind": "r1-visible-panel-order",
+ "recorded_utc": "2026-11-01T12:30:40+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product or tool change; one bounded run that selects the top portrait and then opens the character screen in the same process.",
+ "acceptance": {
+  "run": {"run_dir": "runs/20261101T122915.408160Z-input-01b7cc60", "pid": 2348, "steps": 5, "status": "COMPLETED", "screenshots": 5},
+  "visible_fields": {
+   "portrait_1_selection": "Земфіра, здоровье: 44/44, энергия: 86/86 (step-004-DRAG.png)",
+   "panel_in_this_run": "top portrait Земфіра, second portrait the armored hero",
+   "character_screen": "Cergx; Жизнь 80/80, Энергия 50/50, Уровень 20, Опыт 19389/21000, Слава 47, Вес 48.2/52.8 (step-005-DRAG.png)"
+  },
+  "comparison_with_1474": {
+   "1474": "top portrait selected 'Илон, здоровье 99/99', second selected 'Земфіра 44/44'",
+   "1475": "top portrait selects 'Земфіра 44/44', second is the armored hero",
+   "conclusion": "the portrait order and the non-hero occupant are not stable between runs from the same save, so the panel cannot be mapped to named members by position; only 'a Zemfira portrait is present' is stable"
+  },
+  "join_against_save2": [
+   {"field": "party_members", "port": ["L2_1.P143_Zemfira"], "native_visible": "Zemfira portrait present in both runs (MATCH); an additional occupant (Илон in 1474) appears in one run and is not position-stable", "status": "PARTIAL_MATCH_ORDER_UNSTABLE"},
+   {"field": "hero identity", "port": "hero outside the roster field", "native_visible": "character screen 'Cergx' 80/80 (the hero), which can also appear as a panel portrait", "status": "CAPTURED"},
+   {"field": "session_overrides", "port": "10.0 / 2.0", "native": "10.0 / 2.0", "status": "MATCH", "source": "C104"},
+   {"field": "policies / policy_flags / spatial", "port": "code1 / {} / viewer", "native_visible": null, "status": "UNOBSERVABLE"}
+  ],
+  "no_product_change_reason": "no bounded defect: the panel's order instability is a framing/observation limit, not a stated native contract for a product field",
+  "counts": {"runs": 1, "portraits_stable": 1, "product_files_changed": 0}
+ },
+ "state_integrity": {"recorded_at_iteration": 1475, "state_lesson_count": 136, "state_max_lesson": 136}
+}
