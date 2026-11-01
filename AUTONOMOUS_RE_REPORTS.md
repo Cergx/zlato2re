@@ -48,3 +48,51 @@ All THREE canonical COMPLETED starts/reports 1450–1452 are archived VERBATIM a
 C097/C096 CLOSED PARTIAL unchanged. C095/C094/C093 remain CLOSED COMPLETED. Calculated CAPTURED/ADMITTED/PORT_ONLY; G2/G5/G6 and whole project incomplete; optimization UNMEASURED.
 UA-C023-ATTACH optional/dormant; UA-OMO-VERSION fulfilled; no user-only blocker.
 LOOP/roles/drivers/STOP/pause/mode/owner/input/protected roots unchanged; only operator clears STOP; C089 clearance is not perpetual.
+
+<!-- re-start {"iteration": 1490, "iteration_id": "Iteration1490", "cycle_id": "RE-C111", "started_utc": "2026-11-01T15:08:20.783445+00:00"} -->
+
+<!-- re-report {"iteration": 1490, "iteration_id": "Iteration1490", "cycle_id": "RE-C111", "outcome": "completed", "body_sha256": "20412d3d0ee1d76f4a20f4b01051a5d33fb73fd68ff8b15814976c513035ebcf"} -->
+# Iteration 1490 — RE-C111 r1 INT3 watch harness
+
+Outcome: COMPLETED (harness built; the patch silently failed and the drive never
+left the menu — both revealed by controls; no product change).
+
+## Harness
+
+`runs/iteration1490-c111-watch/watch_probe.py` (new bounded producer): reset the
+disposable tree, launch DXWnd, wait for the game window, `DebugActiveProcess`,
+patch one byte per site with `0xCC`, drive the slot load and the character screen
+with real mouse input, log the register file at each hit, restore the bytes, read
+them back, detach and reset. No product file is touched.
+
+Sites: `0x1209C29B` (sheet caller), `0x1203F6C8` (registry lookup), and the sheet
+reader `0x1209D794` as a positive control.
+
+## Runs
+
+| run | outcome |
+|---|---|
+| 1 | `RuntimeError: game window not found` — the lookup ran before the window existed (fixed with a retry) |
+| 2 | driven, 0 hits, bytes restored exactly — but the screenshot shows the **main menu** |
+| 3 | added the reader as a control site and a screenshot: still 0 hits, again the main menu |
+| 4 | added patch readback and an attach-time pump: **`patch_landed: false`** — readback returns `0xE8 / 0x57 / 0x55` |
+
+## Findings
+
+- `WriteProcessMemory` on `.text` **fails silently**: the pages are
+  `PAGE_EXECUTE_READ`, so no INT3 was ever installed. Every earlier zero-hit
+  result is meaningless as evidence about the code path — the patch-readback
+  control is what exposed it.
+- The saved screenshot also proves the drive never left the main menu, so the
+  drive itself needs verification before any hit is interpreted.
+
+## Fix identified
+
+`VirtualProtectEx` the page to `PAGE_EXECUTE_READWRITE` before writing the INT3
+byte, restore the original protection afterwards, and keep the readback check.
+
+## Cleanup
+
+No GoldenLand/DXWnd process remains; `work` equals `base` byte-for-byte and by
+mtime; all three patched bytes read back exactly at their original values.
+<!-- /re-report -->

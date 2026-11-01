@@ -1,0 +1,24 @@
+{
+ "cycle": "RE-C111",
+ "iteration": 1490,
+ "group": 2,
+ "kind": "r1-int3-watch-harness",
+ "recorded_utc": "2026-11-01T15:14:30+00:00",
+ "outcome": "COMPLETED",
+ "change": "New bounded producer: runs/iteration1490-c111-watch/watch_probe.py — attaches to the disposable game with DebugActiveProcess, patches INT3 at the sheet-path sites, drives the slot load and the character screen with real mouse input, records registers on hits, restores the patched bytes, detaches and resets. No product code changed.",
+ "acceptance": {
+  "sites": {"0x1209C29B": "sheet_caller", "0x1203F6C8": "registry_lookup", "0x1209D794": "control_sheet_reader"},
+  "runs": [
+   {"run": 1, "result": "RuntimeError: game window not found (window lookup ran before the window existed)"},
+   {"run": 2, "result": "status driven, 0 hits, bytes restored exactly, detached — but the saved screenshot shows the MAIN MENU, not the character screen"},
+   {"run": 3, "result": "added a control site (the sheet reader itself) and a screenshot: still 0 hits; screenshot again the main menu"},
+   {"run": 4, "result": "added patch readback and an attach-time pump: patch_landed FALSE — readback returns the original bytes 0xE8 / 0x57 / 0x55"}
+  ],
+  "finding": "WriteProcessMemory on the .text sites fails silently: the pages are PAGE_EXECUTE_READ, so no INT3 was ever installed. Every earlier zero-hit result is therefore meaningless as evidence about the code path — the positive control (patch readback) is what revealed it.",
+  "secondary": "the saved screenshot proves the drive itself never left the main menu in these runs, so even with a landed patch the drive would need verification before any hit is interpreted",
+  "fix_identified": "VirtualProtectEx the page to PAGE_EXECUTE_READWRITE (or PAGE_EXECUTE_READWRITE 0x40) before writing the INT3 byte, restore the original protection afterwards, and keep the readback check",
+  "cleanup": {"processes_left": 0, "work_equals_base": true, "reset": "the probe's finally block resets the disposable tree", "patched_bytes_restored": "readback exact for all three sites"},
+  "counts": {"runs": 4, "hits": 0, "patch_landed": false, "product_files_changed": 0}
+ },
+ "state_integrity": {"recorded_at_iteration": 1490, "state_lesson_count": 136, "state_max_lesson": 136}
+}
