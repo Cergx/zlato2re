@@ -1,134 +1,120 @@
-<!-- re-plan {"cycle_id":"RE-C099","revision":1,"status":"active","type":"Reunion boundary in the Tk viewer checkpoint path","global_milestone":"G2","baseline_iteration":1452,"review_baseline":1452,"N":3,"latest_review":"reviews/review-RE-C098-r2.md"} -->
+<!-- re-plan {"cycle_id":"RE-C100","revision":1,"status":"active","type":"Native parity probe for the proven viewer reunion checkpoint","global_milestone":"G2","baseline_iteration":1454,"review_baseline":1454,"N":3,"latest_review":"reviews/review-RE-C099-r1.md"} -->
 
-# RE-C099 — Admit the proven reunion boundary in the ordinary Tk viewer checkpoint path
+# RE-C100 — Native parity probe for the proven viewer reunion checkpoint
 
 ## Coherent outcome and accounting
 
-After C098's proven terminal reunion persistence (15088 close + povtor=10.0,
-member retained, ordinary Save writes 1274B `20fe2e907e96`, ordinary Load
-restores exactly, continued play re-enters 886), admit the SAME `'reunion'`
-boundary kind in the ordinary Tk RL_5 viewer checkpoint path
-(`replay/input_play.py:_rl5_checkpoint_reentry_kind`, which still refuses it)
-and prove it with actual both-scale Tk consumer acceptance reusing 1452's
-joined route shape: order->Save->reunion fault/retry->result->Save->Load->
-continued settled play/current talk->Quit, plus absent-EOF companion, with
-per-boundary checkpoint bytes, exact transcripts, actual argv/PID/exit
-streams and full viewer pins including the configured save. New viewer
-capability, not C098 recertification; reuse the 1452 producer contract
-without re-proving it.
+After C099's proven viewer reunion admission (bounded `'reunion'` kind in
+`replay/input_play.py:_rl5_checkpoint_reentry_kind`; 1454 real-child
+acceptance 15/15 per scale, Save#1 1208B `d2b9928e3703` → Save#2 1252B
+`a0271ca907d3` → faulted Load refused → retry applied → Save#3
+byte-identical → settled walk/pan/current talk re-enters 886), probe native
+parity for the SAME reunion checkpoint in the disposable runtime and record
+the field-by-field differential against the port's Save#2 contract
+(povtor=10.0, HeroHasParty=2.0, member, code1). Port change only on a
+bounded defect; an unreachable reunion vicinity closes partial with the
+exact blocker, not a renamed continuation. The 1454 consumer acceptance
+stands and is not recertified; reuse its contract without re-proving it.
 
-C099r1/G2/N3, original baseline1452, review baseline1452, ZERO starts/reports
-(0/10), interval0/3, next1453, review by1455 (then 3/10), hard ceiling10
-unique substantive starts; all failed/interrupted/research-only starts count.
-No r-campaign fragmentation: classifier admission, implementation and consumer
-proof in the same bounded outcome.
+C100 r1/G2/N3, original baseline 1454, review baseline 1454, ZERO
+starts/reports (0/10), interval 0/3, next 1455, review by 1458 (then 3/10),
+hard ceiling 10 unique substantive starts; all
+failed/interrupted/research-only starts count. No r-campaign fragmentation:
+one probe, one record, one bounded decision in the same outcome.
 
-C098 CLOSED COMPLETED finalr2 at3/10, acceptance true; all three canonical
-COMPLETED starts1450–1452 preserved verbatim, seven ceiling starts unused.
-All five C098 groups supported. C097/C096 CLOSED PARTIAL unchanged;
-C095/C094/C093 CLOSED COMPLETED unchanged. G2/G5/G6 and the whole project
-remain incomplete.
+C099 CLOSED COMPLETED finalr1 at 2/10, acceptance true; both canonical
+COMPLETED starts 1453–1454 preserved verbatim, eight ceiling starts unused.
+All five C099 groups supported. C098 CLOSED COMPLETED unchanged; C097/C096
+CLOSED PARTIAL unchanged; C095/C094/C093 CLOSED COMPLETED unchanged.
+G2/G5/G6 and the whole project remain incomplete.
 
 ## Required-input producers and dependent work
 
-1. PRODUCER REUSED. C098's packaged D143 contract stands (15088 close writes
-   povtor=10.0 + D_CloseDialog(0); 15090 page re-adds the member; `'reunion'`
-   kind = povtor=10.0 +/- HeroHasParty=2.0, member present; completed state
-   re-enters authored 886). Do not re-prove the source; port the SAME bounded
-   kind into the viewer's classifier with no new slot/schema and no gate
-   widening beyond the proven state.
-2. After the classifier admission, run the joined ordinary real-Tk route at
-   BOTH fitted scales (1024x768 and 512x384): initial/current page, orders,
-   Save#1, reunion fault/retry, result, Save#2, Load, continued settled
-   walk/pan/current talk re-entering 886, dismiss/closed refusal, visible
-   clean Quit, plus absent-EOF companion. Record per-boundary checkpoint
-   bytes across both saves, full snapshots plus held-`is` at the new
-   publication/refusal boundary, exact stdin/transcript, actual argv/PID/
-   exit/stdout/stderr streams.
-3. Pin the full finite identity set INCLUDING the configured save: changed
-   product, exact observer/launcher/config, configured PAKs, scenario
-   dependencies, host config and configured save. Label raw-file versus
-   normalized text digests. Foreground-gated Win32 input only in verified
-   viewer windows under current live safety/input rules.
-4. Keep named code1 through the route, exact one-shot fault semantics from
-   1452 (no result seeded, same row retried), clean Quit/absent-EOF, and
-   calculated/admitted/PORT_ONLY documentation with unknown native
-   selected-reply/Save parity stated.
+1. PRODUCER REUSED. C099's viewer checkpoint contract stands (15088 reunion
+   close writes povtor=10.0 + HeroHasParty=2.0, member present, code1 kept;
+   Save#2 1252B `a0271ca907d3`; retried Load classifies `'reunion'`; Save#3
+   byte-identical). Do not re-prove the port route; probe the SAME bounded
+   state against the native runtime only.
+2. In `runtime/disposable/work` under current live safety/input rules, drive
+   toward the reunion vicinity reached in the port route (post-900-removal
+   15090 → 15088) using screenshot-gated observation only: record the
+   reachable native checkpoint fields (party membership, stored order/code,
+   flag, session overrides where observable, spatial/camera fields) with
+   per-field provenance (screenshot, structured native checkpoint, or
+   read-only memory sample). Mutate nothing outside disposable/work; no
+   writes through or runs from authoritative/legacy roots.
+3. Record the field-by-field differential port-Save#2-vs-native in a
+   curated evidence file: matched fields, honestly unobservable fields, and
+   genuine mismatches with exact native bytes/values. Label captured,
+   admitted, PORT_ONLY and native claims separately; a clean zero or single
+   miss is a scanner/point limitation until a positive control fires.
+4. Only on a bounded defect (one named order/flag/override/roster/spatial
+   field with a stated native contract) land a minimal port correction with
+   its observing regression; otherwise make no product change. An
+   unreachable vicinity after at least one validated pivot closes partial
+   with the exact blocker.
 
 ## Observable intended-consumer acceptance
 
-1. Ordinary real-Tk output at both scales shows the15088 result selectable
-   and applied exactly as in C098 (close + povtor=10.0, member retained),
-   then the ordinary viewer Save writes and ordinary viewer Load restores
-   that reunion state. No manual state seed or port-only dismissal
-   substitutes for the route.
-2. Before/after state and generated output join the producer contract across
-   the round-trip: named stored order/flag, roster, session overrides and
-   spatial fields change ONLY where source/Save semantics require, and
-   delivery/current offered replies/presentation agree. Both routes continue
-   settled movement and current-camera talk after Load, with no duplicate
-   member, stale reply or accidental repeated effect.
-3. Existing wrong-page/out-of-range/closed/stale selection refusal paths
-   that intersect this change preserve the full supported immediate state
-   and configured checkpoint bytes/explicit absence. One actual shared
-   Save/Load/effect edge is faulted before publication where it honestly
-   re-reads inputs; named refusal preserves full state/live identities/
-   file, exact callable/input restoration precedes SAME current-row retry
-   in SAME real viewer, and the retry produces the supported result.
-4. Explicit Quit exits cleanly with visible root/mainloop teardown; an
-   ordinary no-Save EOF companion remains file-absent. No automatic Save
-   or checkpoint schema expansion. Capture bytes immediately after each
-   intentional Save while the viewer is parked, then compare through
-   continuation/exit. Observe full actual argv/PID/exit/stdin/stdout/stderr
-   and finite pre/post identities of changed product, exact observer/
-   launcher/config, actually consumed inputs AND the configured save.
-   Label normalized hashes separately.
-5. Real Tk viewer startup with the existing passive launcher/import/process
-   observation conventions before imports. Retain full snapshots plus
-   relevant out-of-snapshot resume/driver fields and held-reference `is`
-   at the new publication/refusal/failure boundary. No new observer
-   framework or permanent checker floor. Actual consumer route, not
-   fixtures/tests alone, proves the round-trip.
+1. A disposable-runtime probe record names the reached native vicinity (or
+   the exact blocker), with screenshots, structured native checkpoint
+   fields and read-only provenance; no guessed native values.
+2. The field-by-field differential joins the port's Save#2 contract across
+   named order/flag, roster, session overrides and spatial fields: each
+   field is matched, honestly unobservable, or mismatched with exact native
+   evidence. No silent narrowing of the comparison set.
+3. Existing port behavior is unchanged unless a bounded defect with a
+   stated native contract is corrected; any correction carries an observing
+   regression that fails before and passes after (or a stated reason it
+   cannot), and the 1454 route is not recertified here.
+4. Disposable cleanup verified (owned processes down, work/base hashes
+   restored or deviations recorded); run outputs under `project_root/runs/`.
+   No persistent external change; only operator clears STOP.
+5. Full finite pins for any product change (changed product, PAKs,
+   scenarios, host config, configured save); otherwise the standing 1454
+   pins are referenced, not recomputed. No new observer framework or
+   permanent checker floor.
 
 ## Verification, boundaries and checkpoint
 
-Use existing behavioral tests for plausible bugs in the changed viewer
-Save/Load contract; remove obsolete wording/incidental-behavior pins rather
-than repin. Run the actual Tk scenario in the implementation milestone.
-Parent-reported 1436 terminal32/32 stands; the668 suite had one unrelated
-Kotar preflight pin failure, not full PASS. Do not repin or rerun unchanged-
-product suite here. Tk runs only under demonstrated shared visual behavior
-change with all current live safety/input rules; attended sessions refuse.
-Optimization UNMEASURED unless matched baseline.
+Use existing behavioral tests only for a plausible bug in a bounded defect
+correction; remove obsolete wording/incidental-behavior pins rather than
+repin. Do not rerun the unchanged-product suite here. Tk/native runs only
+under demonstrated shared visual behavior change with all current live
+safety/input rules; attended sessions refuse. Optimization UNMEASURED
+unless matched baseline.
 
-No whole VM, native actor activation/AI/follow/combat, live pose/proximity,
-native close/audio/save/world parity, new slot/schema, trade/door/equipment/
-travel, parked campaign or C098 recertification beyond reuse. If the exact
-source requires a small new bounded producer, recover it before using it;
-never widen gates or fake a fallback merely to pass the route.
+No whole VM, native actor activation/AI/follow/combat beyond the vicinity
+probe, live pose/proximity, native close/audio/save/world parity beyond the
+recorded differential, new slot/schema, trade/door/equipment/travel, parked
+campaign or C099 recertification beyond reuse. If the exact source requires
+a small new bounded producer, recover it before using it; never widen gates
+or fake a fallback merely to close the record.
 
-Review by N3/1455 (intervals1452+1..3), or early ONLY on achieved outcome,
-materially invalidated route/scope, necessary protected-file change,
-repeated equivalent failures without useful in-plan alternative, or
-immediate safety stop. At10 close honestly; no renamed extension.
+Review by N3/1458 (intervals 1455..1457), or early ONLY on achieved
+outcome, materially invalidated route/scope, necessary protected-file
+change, repeated equivalent failures without useful in-plan alternative, or
+immediate safety stop. At 10 close honestly; no renamed extension.
 
 Resolve `automation.host_paths`; guard every mutation inside project_root.
 Protected authoritative/legacy roots immutable; game/runtime mutations only
 disposable/work. No new primary/driver/role mapping or user approval gate.
-Common mode/STOP/pause/single-primary/ownership/input/intervention rules remain;
-only operator clears STOP, C089 clearance is not perpetual.
+Common mode/STOP/pause/single-primary/ownership/input/intervention rules
+remain; only operator clears STOP, C089 clearance is not perpetual.
 
 ## Transition handoff
 
-Review: `reviews/review-RE-C098-r2.md`; close_completed, acceptance true.
-Verbatim final r2 plan/ALL three reports/closure: `reviews/archive/RE-C098/
-{task-plan-r2.md,iteration-reports.md,closure.json}`.
-Recovery: `reviews/transitions/RE-C098-to-RE-C099.pre-transition.json`.
-Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C098-to-RE-C099.json`.
-Closed-cycle reporter input: `reviews/archive/RE-C098/reporter-inputs.json`.
-Default verifies authentic completed bridge/actual agent_id, verify-transition;
-aligns sole STATE/NEXT at1452 preserving1450–1452 canonical COMPLETED
-bodies, Iteration1411/history/136 lessons/all accounting; then activate and
-dispatch ONE verified @task C098 reporter BEFORE1453. No new user gate.
-C097/C096 closures stay historical. Reviewer does not edit STATE/status/
-RESULTS_RU/product/evidence, dispatch, activate, stage or commit.
+Review: `reviews/review-RE-C099-r1.md`; close_completed, acceptance true.
+Verbatim final r1 plan/BOTH reports/closure: `reviews/archive/RE-C099/
+{task-plan-r1.md,iteration-reports.md,closure.json}`.
+Recovery: `reviews/transitions/RE-C099-to-RE-C100.pre-transition.json`.
+Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C099-to-RE-C100.json`.
+Closed-cycle reporter input: `reviews/archive/RE-C099/reporter-inputs.json`.
+Default verifies authentic completed bridge/actual agent_id,
+verify-transition; aligns sole STATE/NEXT at 1454 preserving 1453–1454
+canonical COMPLETED bodies, Iteration1411/history/136 lessons/all
+accounting; then activate and dispatch ONE verified @task C099 reporter
+BEFORE 1455. No new user gate.
+C098/C097/C096 closures stay historical. Reviewer does not edit
+STATE/status/RESULTS_RU/product/evidence, dispatch, activate, stage or
+commit.

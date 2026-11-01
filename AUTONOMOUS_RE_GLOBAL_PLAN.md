@@ -1,4 +1,4 @@
-# Autonomous RE global plan (RE-C098 closed — RE-C099 active)
+# Autonomous RE global plan (RE-C099 closed — RE-C100 active)
 
 **RE-C038 CLOSED PARTIAL finalr3/G2,acceptance_met:false,1078–1087=10/10**:
 ten completed canonical reports,no unfinished/failed/interrupted IDs;
@@ -2819,26 +2819,64 @@ Iteration1411/history/136 lessons/all accounting, then activates successor.
 ONE verified existing @task C098 reporter with fresh parent-clock UTC/
 unique result/ack BEFORE1453. No reviewer activation/dispatch.
 
-**RE-C099r1/G2/N3, same Tk-viewer reunion outcome**, original baseline1452,
-review baseline1452, ZERO starts/reports (0/10), interval0/3, next1453/
-mandatory review BY1455 (then 3/10), hard10. Admit the proven reunion
-boundary in the ordinary Tk RL_5 viewer checkpoint path and prove it with
-actual both-scale Tk consumer acceptance reusing 1452's joined route shape,
-with full viewer pins including the configured save; continued settled
-play/current talk after Load. New viewer capability, NOT C098
-recertification; reuse the 1452 producer contract without re-proving it.
-No user-only blocker/new approval gate; UA-C023-ATTACH optional/dormant,
-UA-OMO-VERSION fulfilled. Stable LOOP not stale and intentionally unchanged.
-Roles/drivers/common STOP/pause/mode/owner/input/protected roots unchanged;
-only operator clears STOP, C089 clearance not perpetual.
-Review: reviews/review-RE-C098-r2.md; final r2 archives/disposition:
-reviews/archive/RE-C098/. Recovery:
-reviews/transitions/RE-C098-to-RE-C099.pre-transition.json.
-Ready RECEIPT LAST: reviews/transitions/RE-C098-to-RE-C099.json.
+**RE-C099 CLOSED COMPLETED finalr1/G2**, acceptance_met:true,
+project_complete:false. Both canonical COMPLETED starts/reports 1453–1454
+remain preserved verbatim; no unfinished/failed/partial/interrupted/research-
+only IDs. Original/review baseline 1452, interval 2/3, eight ceiling starts
+intentionally unused. No r2.
+
+1453 admitted the bounded `'reunion'` kind in
+`replay/input_play.py:_rl5_checkpoint_reentry_kind` (povtor=10.0 +/-
+HeroHasParty=2.0, member present; no new slot/schema, no gate widening) and
+proved the joined viewer route at both fitted scales (PIDs 2252/11716, exits
+0/0, 15/15 checks per scale, Save#1 1208B d2b9928e3703 → Save#2 1252B
+a0271ca907d3 → faulted Load refused → retry applied → Save#3 byte-identical,
+settled walk/pan/current talk re-enters 886; 4/4 companions, 11 screenshots
+per scale; 92/92 module tests incl new classifier parity). 1454
+strengthened the same route to separate OS children with recorded
+argv/PID/exit/stdout/stderr and a launch-time pre-import snapshot clean
+(tkinter=False, product=[], 81 modules); same wrapper-child pattern the
+C098 review accepted. All five C099 groups SUPPORTED; no product defect
+established. Verification was coherent in one cycle: admission,
+implementation and consumer proof, no fragmentation. Optimization
+UNMEASURED. Housekeeping ratified: accounted/finished:True/active-root-gated
+prune helper plus require_free_space (12/12 prune tests).
+
+Honest limit: PORT_ONLY terminal/Tk consumer proof only. Native Save/world
+parity, actor/AI/audio remain unclaimed; G2/G5/G6 and the whole project
+remain incomplete.
+
+Review: `reviews/review-RE-C099-r1.md`. Verbatim finalr1 plan/BOTH
+reports/closure/reporter inputs: `reviews/archive/RE-C099/`.
+Recovery: `reviews/transitions/RE-C099-to-RE-C100.pre-transition.json`.
+Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C099-to-RE-C100.json`.
+Default verifies authentic bridge/actual agent_id/verify-transition, aligns
+sole STATE/NEXT at 1454 preserving 1453–1454 canonical COMPLETED bodies,
+Iteration1411/history/136 lessons/all accounting, then activates successor.
+ONE verified existing @task C099 reporter with fresh parent-clock UTC/
+unique result/ack BEFORE 1455. No reviewer activation/dispatch.
+
+**RE-C100 r1/G2/N3, native reunion-parity probe**, original baseline 1454,
+review baseline 1454, ZERO starts/reports (0/10), interval 0/3, next 1455/
+mandatory review BY 1458 (then 3/10), hard 10. Probe native parity for the
+proven reunion checkpoint in the disposable runtime and record the
+field-by-field differential against the port's Save#2 contract
+(povtor=10.0, HeroHasParty=2.0, member, code1; Save#2 1252B a0271ca907d3);
+port change only on a bounded defect; an unreachable reunion vicinity closes
+partial with the exact blocker, not a renamed continuation. The 1454
+consumer acceptance stands and is not recertified. No user-only blocker/new
+approval gate; UA-C023-ATTACH optional/dormant, UA-OMO-VERSION fulfilled.
+Stable LOOP not stale and intentionally unchanged. Roles/drivers/common
+STOP/pause/mode/owner/input/protected roots unchanged; only operator clears
+STOP, C089 clearance not perpetual.
+Review: reviews/review-RE-C099-r1.md; final r1 archives/disposition:
+reviews/archive/RE-C099/. Recovery:
+reviews/transitions/RE-C099-to-RE-C100.pre-transition.json.
+Ready RECEIPT LAST: reviews/transitions/RE-C099-to-RE-C100.json.
 Default verifies authentic bridge/verify-transition, aligns sole STATE/NEXT
-1452 to r1/G2/N3, 0/10, interval0/3, next1453/by1455, then activate.
+1454 to r1/G2/N3, 0/10, interval 0/3, next 1455/by 1458, then activate.
 Preserve canonical reports, 1411/history/136 lessons/accounting. No
-activate-by-reviewer/reset-by-reviewer/reporter-by-reviewer. C098 CLOSED
-COMPLETED; C097/C096 PARTIAL, C095/C094/C093 COMPLETED unchanged; G2/G5/G6
-and whole project incomplete.
+activate-by-reviewer/reset-by-reviewer/reporter-by-reviewer. C099 CLOSED
+COMPLETED; C098 CLOSED COMPLETED; C097/C096 PARTIAL, C095/C094/C093 CLOSED
+COMPLETED unchanged; G2/G5/G6 and whole project incomplete.
 
