@@ -202,3 +202,46 @@ per-instance properties. Class 129 is rare (11) and carries a single large value
 The key space includes negative values (−35, −10), so keys are signed identifiers,
 not array indices.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1514, "iteration_id": "Iteration1514", "cycle_id": "RE-C114", "started_utc": "2026-11-01T20:00:40.323471+00:00"} -->
+
+<!-- re-report {"iteration": 1514, "iteration_id": "Iteration1514", "cycle_id": "RE-C114", "outcome": "completed", "body_sha256": "8b3479a090079eb1043ba158f2106cedea39875ef4139199af51fd574966eae7"} -->
+# Iteration 1514 — RE-C114 r2: the sdb content layer decodes completely
+
+Outcome: COMPLETED (45 of 45 tables, 21,518 records, two container variants; no
+product change).
+
+## Two variants
+
+| variant | detection | records start | encoding |
+|---|---|---|---|
+| plaintext | ASCII magic `SDB ` | offset **4** | cp1251 |
+| xor | no magic | offset 0 | XOR **0xAA** |
+
+Both use `[u32 uid][u32 len][len bytes]`.
+
+## Coverage
+
+**45 of 45** tables parse, **0 unparsed**, **21,518** records.
+
+| table | variant | records |
+|---|---|---|
+| `sdb\dialogs\dialogsphrases.sdb` | plaintext | 12022 |
+| `sdb\items\descriptions.sdb` | xor | 1848 |
+| `sdb\items\lit_names.sdb` | xor | 1848 |
+| `sdb\items\tech_names.sdb` | xor | 1848 |
+| `sdb\diary\single_quest_lit.sdb` | plaintext | 555 |
+| `sdb\diary\single_quest_tech.sdb` | plaintext | 555 |
+| `sdb\user_interface.sdb` | plaintext | 310 |
+| `sdb\skills\recipe_smith.sdb` | xor | 284 |
+
+## Correction recorded
+
+An earlier attempt in this iteration used record offsets 8/12 and reported 28
+tables as unparseable. The control (trying all 256 XOR keys, which found none)
+showed the failure was an **offset error**, not a different format: the
+magic-bearing tables are plaintext with records starting at offset **4**.
+
+Examples: `sdb\hero.sdb` uid 0 = «Сломана Левая Нога»; `body_parts_lit.sdb` uid 0
+= «голова»; `cities_lit.sdb` uid 0 = «Хварунг».
+<!-- /re-report -->

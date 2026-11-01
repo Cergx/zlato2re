@@ -1,0 +1,27 @@
+{
+ "cycle": "RE-C114",
+ "iteration": 1514,
+ "group": 2,
+ "kind": "r2-sdb-content-layer",
+ "recorded_utc": "2026-11-02T20:08:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. The whole sdb content layer decodes: 45 of 45 tables, 21,518 records, in two container variants.",
+ "acceptance": {
+  "variants": {
+   "plaintext": {"detect": "file starts with the ASCII magic `SDB `", "record_offset": 4, "record": "`[u32 uid][u32 len][len bytes cp1251 plaintext]`", "tables": 27},
+   "xor": {"detect": "no magic", "record_offset": 0, "record": "`[u32 uid][u32 len][len bytes XOR 0xAA]`", "tables": 18}
+  },
+  "coverage": {"tables_parsed": 45, "tables_total": 45, "records": 21518, "unparsed": 0},
+  "largest": [["sdb\\dialogs\\dialogsphrases.sdb", "plaintext", 12022], ["sdb\\items\\descriptions.sdb", "xor", 1848],
+              ["sdb\\items\\lit_names.sdb", "xor", 1848], ["sdb\\items\\tech_names.sdb", "xor", 1848],
+              ["sdb\\diary\\single_quest_lit.sdb", "plaintext", 555], ["sdb\\diary\\single_quest_tech.sdb", "plaintext", 555],
+              ["sdb\\user_interface.sdb", "plaintext", 310], ["sdb\\skills\\recipe_smith.sdb", "xor", 284]],
+  "correction": {"note": "an earlier attempt in this iteration used record offsets 8/12 and reported 28 tables as unparseable; the control (scanning all 256 XOR keys) showed the failure was an offset error, not a different format — the magic-bearing tables are plaintext with records starting at offset 4"},
+  "examples": [["sdb\\hero.sdb", 0, "Сломана Левая Нога"],
+               ["sdb\\skills\\body_parts_lit.sdb", 0, "голова"],
+               ["sdb\\diary\\cities_lit.sdb", 0, "Хварунг"],
+               ["sdb\\perks\\perks_lit.sdb", 0, "…"]],
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1514, "state_lesson_count": 136, "state_max_lesson": 136}
+}
