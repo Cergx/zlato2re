@@ -1,0 +1,30 @@
+{
+ "cycle": "RE-C103",
+ "iteration": 1466,
+ "group": 2,
+ "kind": "r1-hud-sweep-perks",
+ "recorded_utc": "2026-11-01T11:00:10+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product or tool change; two bounded clicks inside the character screen's perk row.",
+ "acceptance": {
+  "runs": [
+   {"run_dir": "runs/20261101T105709.755581Z-input-ba56f638", "pid": 19352, "probe": "character screen (30,645) then (415,640)", "result": "tooltip 'Повышенный класс брони'"},
+   {"run_dir": "runs/20261101T105914.404722Z-input-d05e1711", "pid": 13964, "probe": "character screen (30,645) then (450,640)", "result": "tooltip 'Повышенный иммунитет к магии'"}
+  ],
+  "observations": [
+   "the row at y 640 inside the character screen holds perk/skill icons that show tooltips, not a menu",
+   "the character screen itself lists Сила/Телосложение/Ловкость/Внимание/Мудрость/Интеллект/Удача, Жизнь 80/80, Энергия 50/50, Очки действия 38/38, Опыт 19389/21000, Слава 47, and the resistance/immunity tables"
+  ],
+  "hud_map": {
+   "character": [30, 645],
+   "character_perk_row": {"y": 640, "items": "skull/shield/boot/anvil/gear-like icons, each with a tooltip"},
+   "spellbook_open": [902, 745],
+   "spellbook_close": [960, 745],
+   "spell_slot_icon": [545, 748],
+   "menu_with_save": "not found"
+  },
+  "blocker": "no probed mouse HUD point opens a game menu with save entries, and keyboard input does not reach the game (C101/C102), so the post-close native save is unreachable through the tested input paths",
+  "counts": {"runs": 2, "buttons_tested": 2, "screens_reached": 0, "product_files_changed": 0}
+ },
+ "state_integrity": {"recorded_at_iteration": 1466, "state_lesson_count": 136, "state_max_lesson": 136}
+}

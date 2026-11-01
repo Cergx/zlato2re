@@ -128,3 +128,38 @@ All three runs `COMPLETED`, `hkcu_restored: true`,
 `disposable_reset_after: true`, `cleanup_errors: []`; no GoldenLand/DXWnd
 process remains; `work` equals `base`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1466, "iteration_id": "Iteration1466", "cycle_id": "RE-C103", "started_utc": "2026-11-01T10:57:09.592254+00:00"} -->
+
+<!-- re-report {"iteration": 1466, "iteration_id": "Iteration1466", "cycle_id": "RE-C103", "outcome": "completed", "body_sha256": "10aeb2b1248c1bb1113b129e46d7402088e27453dc057e8d9ea01007960c64c0"} -->
+# Iteration 1466 — RE-C103 r1 HUD sweep (character perk row)
+
+Outcome: COMPLETED (blocker established; no product change).
+
+## Probes
+
+| run | pid | probe | result |
+|---|---|---|---|
+| `…T105709Z-input-ba56f638` | 19352 | character screen then (415,640) | tooltip "Повышенный класс брони" |
+| `…T105914Z-input-d05e1711` | 13964 | character screen then (450,640) | tooltip "Повышенный иммунитет к магии" |
+
+The row at y ≈ 640 inside the character screen holds perk/skill icons (skull,
+shield, boot, anvil, gear-like), each showing a tooltip — none opens a menu.
+The screen itself reports Сила 8, Телосложение 15, Ловкость 22, Внимание 14,
+Мудрость 9, Интеллект 11, Удача 11, Жизнь 80/80, Энергия 50/50, Очки действия
+38/38, Опыт 19389/21000, Слава 47, plus the resistance and immunity tables.
+
+## Blocker for the cycle
+
+No probed mouse HUD point opens a game menu with save entries (character,
+spellbook, spell slot, perk row, bottom-bar points all mapped), and keyboard
+input does not reach the game (C101/C102). The post-close native save is
+therefore unreachable through the tested input paths — the exact reason C103's
+outcome is blocked, not an unverified shortcut.
+
+## Cleanup
+
+Both runs `COMPLETED`, `hkcu_restored: true`, `disposable_reset_after: true`,
+`cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
+`base`.
+<!-- /re-report -->
