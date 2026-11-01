@@ -194,3 +194,39 @@ after the sheet read. The reputation format site is still unbound, and
 `0x1203F6C8` is the concrete next anchor for 1489. Two of the four sweep hits are
 misalignment artefacts and are recorded as such, not as callers.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1489, "iteration_id": "Iteration1489", "cycle_id": "RE-C110", "started_utc": "2026-11-01T14:42:02.009832+00:00"} -->
+
+<!-- re-report {"iteration": 1489, "iteration_id": "Iteration1489", "cycle_id": "RE-C110", "outcome": "completed", "body_sha256": "320b99eaf624a697c8af950c3735b3c9c023e012da94ac159a76409bd2291fb7"} -->
+# Iteration 1489 — RE-C110 r2 draw-helper check (refuted)
+
+Outcome: COMPLETED (the 1488 hypothesis is refuted; no product change).
+
+## Inspected function
+
+`0x1203F6C8` (Client.dll), 142 instructions:
+
+```
+push edi; push esi; push ebp; push ebx; sub esp, 8
+mov edi, ecx; mov esi, [esp+0x1c]
+lea ecx, [edi+0xbc]; push eax; call 0x120035b0      ; iterate container A
+...
+mov ecx, [ebp+edx*8+4]; cmp esi, [ecx+0x98]; je ...  ; match id at entry+0x98
+lea ebp, [edi+0xc4]; call 0x120035b0                 ; container B, same compare
+cmp [esp+0x20], 0x2c; jne ...                        ; special case for id 0x2c
+push esi; call 0x12003600; call 0x12040cf4; call 0x12047c4c
+```
+
+## Reading
+
+An **id-keyed registry lookup** over two containers (`+0xbc`, `+0xc4`) whose
+entries carry their key at `+0x98`, plus a special case for id `0x2c`. It is not
+a text or label formatter.
+
+## Consequence
+
+The 1488 reading — that the caller `0x1209C29B` hands the proxy to a promising
+text/slot draw helper — is **refuted**: that call site looks entries `0x38`/`0x39`
+up. The reputation format site remains unbound; no product defect and no product
+change.
+<!-- /re-report -->

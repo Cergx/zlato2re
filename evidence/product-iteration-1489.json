@@ -1,0 +1,24 @@
+{
+ "cycle": "RE-C110",
+ "iteration": 1489,
+ "group": 2,
+ "kind": "r2-draw-helper-refuted",
+ "recorded_utc": "2026-11-01T14:43:30+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product or tool change; bounded static inspection of the callee found at 1488.",
+ "acceptance": {
+  "function": "0x1203F6C8 (Client.dll)", "instructions": 142,
+  "prologue": ["push edi", "push esi", "push ebp", "push ebx", "sub esp, 8", "mov edi, ecx", "mov esi, [esp+0x1c]"],
+  "core_pattern": [
+   "lea ecx, [edi+0xbc]; call 0x120035b0 (iterate a container of {id, entry} pairs)",
+   "mov ecx, [ebp+edx*8+4]; cmp esi, [ecx+0x98]; je 0x1203f7c3 (match the requested id against entry+0x98)",
+   "lea ebp, [edi+0xc4]; call 0x120035b0 (second container), same id comparison against [ebx+0x98]",
+   "cmp [esp+0x20], 0x2c (special case), push esi; call 0x12003600 (contains), then call 0x12040cf4 / 0x12047c4c"
+  ],
+  "reading": "the callee is an id-keyed registry lookup over two containers (+0xbc and +0xc4, entry key at +0x98) with a special case for id 0x2c — it is NOT a text/label formatter",
+  "refutation": "the 1488 reading of 0x1203F6C8 as a 'promising text/slot draw helper' is REFUTED by this disassembly; the caller at 0x1209C29B looks entries 0x38/0x39 up, it does not format the reputation",
+  "conclusion": "the sheet-reader caller path is a registry lookup, so the reputation format site is still unbound; no product defect and no product change",
+  "counts": {"functions": 1, "instructions": 142, "product_files_changed": 0}
+ },
+ "state_integrity": {"recorded_at_iteration": 1489, "state_lesson_count": 136, "state_max_lesson": 136}
+}
