@@ -1,0 +1,22 @@
+{
+ "cycle": "RE-C107",
+ "iteration": 1478,
+ "group": 2,
+ "kind": "r1-hero-record-static-scan",
+ "recorded_utc": "2026-11-01T12:57:50+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product or tool change; read-only static scan of the configured save's BT_HERO body.",
+ "acceptance": {
+  "source": {"path": "Saves/slot1.sav", "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c", "hero_body_bytes": 51359, "reader": "replay/save_reader.load_world + load_hero"},
+  "scan": {
+   "base_sequence": {"values": [8, 11, 20, 13, 9, 7, 11], "offsets": [12]},
+   "derived_sequence": {"values": [8, 15, 22, 14, 11, 9, 11], "offsets": []},
+   "derived_core": {"values": [15, 22, 14, 11, 9], "offsets": []},
+   "reputation": {"51_offsets": [40], "47_offsets": [27284, 31761]}
+  },
+  "interpretation": "the serialized hero record holds only the BASE sheet (attributes at body offset 12, reputation 51 at offset 40); none of the derived values shown on the character screen (constitution 15, dexterity 22, perception 14, intelligence 11, wisdom 9, reputation 47) appears anywhere in the hero body, so the screen's sheet is computed at runtime and not serialized. The reputation difference (51 in the save, 47 on screen) stays unexplained by this scan.",
+  "consequence": "the 1476 mismatches are a base-vs-derived difference between the serialized record and the live sheet; because the derived values are not persisted, comparing the port's serialized sheet against the screen cannot be closed by static data alone, and no product defect is established",
+  "counts": {"scans": 3, "base_hits": 1, "derived_hits": 0, "product_files_changed": 0}
+ },
+ "state_integrity": {"recorded_at_iteration": 1478, "state_lesson_count": 136, "state_max_lesson": 136}
+}

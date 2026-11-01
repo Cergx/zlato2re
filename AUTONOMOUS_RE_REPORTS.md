@@ -120,3 +120,43 @@ Both runs `COMPLETED`, `hkcu_restored: true`, `disposable_reset_after: true`,
 `cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
 `base`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1478, "iteration_id": "Iteration1478", "cycle_id": "RE-C107", "started_utc": "2026-11-01T12:56:53.466455+00:00"} -->
+
+<!-- re-report {"iteration": 1478, "iteration_id": "Iteration1478", "cycle_id": "RE-C107", "outcome": "completed", "body_sha256": "1879495668da14e3b4c2ab1b597a03abe11a5ed4dfd1ebf44ea0d2176799bb73"} -->
+# Iteration 1478 — RE-C107 r1 hero-record static scan
+
+Outcome: COMPLETED (derived sheet is not serialized; no product change).
+
+## Scan
+
+Read-only scan of the configured save's BT_HERO body (51 359 bytes,
+`sha256 a52e2e8018…`), same bytes the port pins:
+
+| pattern | offsets in the hero body |
+|---|---|
+| base attributes `[8, 11, 20, 13, 9, 7, 11]` | `[12]` |
+| reputation 51 | `[40]` |
+| derived attributes `[8, 15, 22, 14, 11, 9, 11]` | none |
+| derived core `[15, 22, 14, 11, 9]` | none |
+| reputation 47 | `[27284, 31761]` (the two non-root records only) |
+
+## Interpretation
+
+The serialized hero record holds only the **base** sheet — attributes at offset
+12, reputation 51 at offset 40. None of the values the character screen shows
+(constitution 15, dexterity 22, perception 14, intelligence 11, wisdom 9,
+reputation 47) appears anywhere in the hero body, so the screen's sheet is
+computed at runtime and is not serialized.
+
+Consequence: the 1476 mismatches are a genuine base-vs-derived difference
+between the stored record and the live sheet, and they cannot be closed by
+static data alone. No product defect is established (the port's field is the
+serialized sheet; the derived sheet has no port counterpart). The reputation
+difference (51 stored vs 47 displayed) remains unexplained.
+
+## Cleanup
+
+No game process was started for this start; the tree is untouched and
+`runtime/disposable/work` still equals `base`.
+<!-- /re-report -->
