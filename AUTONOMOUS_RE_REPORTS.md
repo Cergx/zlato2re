@@ -39,3 +39,45 @@ All THREE canonical COMPLETED starts/reports 1450–1452 are archived VERBATIM a
 C097/C096 CLOSED PARTIAL unchanged. C095/C094/C093 remain CLOSED COMPLETED. Calculated CAPTURED/ADMITTED/PORT_ONLY; G2/G5/G6 and whole project incomplete; optimization UNMEASURED.
 UA-C023-ATTACH optional/dormant; UA-OMO-VERSION fulfilled; no user-only blocker.
 LOOP/roles/drivers/STOP/pause/mode/owner/input/protected roots unchanged; only operator clears STOP; C089 clearance is not perpetual.
+
+<!-- re-start {"iteration": 1479, "iteration_id": "Iteration1479", "cycle_id": "RE-C108", "started_utc": "2026-11-01T13:18:42.647153+00:00"} -->
+
+<!-- re-report {"iteration": 1479, "iteration_id": "Iteration1479", "cycle_id": "RE-C108", "outcome": "completed", "body_sha256": "77500d5f7d0cca025dfc5deb7c8f847592a2afd4c93f2bda36d67f8fe3cdf93d"} -->
+# Iteration 1479 — RE-C108 r1 reputation stability and source
+
+Outcome: COMPLETED (displayed 47 stable 3/3; the 47s in the save are unrelated
+list values; source unexplained; no product change).
+
+## Stability
+
+| iteration | pid | displayed Слава |
+|---|---|---|
+| 1475 | 2348 | 47 |
+| 1476 | 10260 | 47 |
+| 1479 | 17644 | 47 (`screenshots/step-011-DRAG.png`) |
+
+The character screen shows **47** in three independent runs from the same save
+— stable, not run noise.
+
+## Static source
+
+- The ROOT record's reputation is **51** at body offset 40.
+- The only 47s in the hero body are values inside repeating
+  `[-1, v, n, 65, 0]` groups — at 27284 (`v = 42 / 47 / 44`) and at 31761
+  (`v = 46 / 47 / 44`) — in the non-root records (13-dword `0xFFFFFFFF` markers
+  at 29717 and 32283). They are structured list entries of undetermined
+  meaning, not the root reputation field.
+
+## Conclusion
+
+Displayed reputation is stably 47 while the serialized root field is 51, and the
+save's only 47s belong to an unrelated repeating list. The reputation transform
+therefore stays **unexplained with exact evidence**; no product defect is
+established and nothing was changed.
+
+## Cleanup
+
+`COMPLETED`, `hkcu_restored: true`, `disposable_reset_after: true`,
+`cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
+`base`.
+<!-- /re-report -->

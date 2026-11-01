@@ -1,0 +1,31 @@
+{
+ "cycle": "RE-C108",
+ "iteration": 1479,
+ "group": 2,
+ "kind": "r1-reputation-stability-and-source",
+ "recorded_utc": "2026-11-01T13:20:30+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product or tool change; one native capture plus a read-only static analysis of the save's hero body.",
+ "acceptance": {
+  "stability": {
+   "observations": [
+    {"iteration": 1475, "pid": 2348, "displayed_reputation": 47},
+    {"iteration": 1476, "pid": 10260, "displayed_reputation": 47},
+    {"iteration": 1479, "pid": 17644, "displayed_reputation": 47, "frame": "runs/20261101T131852.278451Z-input-ef94921f/screenshots/step-011-DRAG.png"}
+   ],
+   "result": "the character screen shows Слава 47 in three independent runs from the same save — stable, not run noise"
+  },
+  "static_source": {
+   "root_reputation": {"value": 51, "body_offset": 40},
+   "forty_seven_occurrences": [
+    {"offset": 27284, "context_minus6_plus6": [-1, 42, 25, 65, 0, -1, 47, 25, 65, 0, -1, 44, 25]},
+    {"offset": 31761, "context_minus6_plus6": [-1, 46, 20, 65, 0, -1, 47, 20, 65, 0, -1, 44, 20]}
+   ],
+   "record_markers": {"0xFFFFFFFF_13_dword_runs": [29717, 32283]},
+   "result": "the two 47 values sit inside repeating [-1, v, n, 65, 0] groups (v = 42 / 47 / 44) in the non-root records, i.e. structured list entries of undetermined meaning — not the root reputation field, which stays 51"
+  },
+  "conclusion": "the displayed reputation 47 is stable, while the serialized root reputation is 51; the only 47s in the save are values in an unrelated repeating list, so they are not the source. The reputation transform remains UNEXPLAINED with exact evidence, and no product defect is established.",
+  "counts": {"runs": 1, "stability_samples": 3, "static_occurrences": 2, "product_files_changed": 0}
+ },
+ "state_integrity": {"recorded_at_iteration": 1479, "state_lesson_count": 136, "state_max_lesson": 136}
+}
