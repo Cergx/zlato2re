@@ -1,0 +1,26 @@
+{
+ "cycle": "RE-C112",
+ "iteration": 1495,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-record-layout",
+ "recorded_utc": "2026-11-01T17:31:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. Confirmed the 20-byte record layout of the BT_HERO type-65 family, showed the body carries serialized server-side pointers, and measured that the class id is never written as an immediate.",
+ "acceptance": {
+  "record_run": {"slot1_offsets": [27240, 27260, 27280, 27300, 27320], "stride": 20,
+                 "records": [[-1, 29, 5, 65, 0], [-1, 42, 25, 65, 0], [-1, 47, 25, 65, 0], [-1, 44, 25, 65, 0], [-1, 28, -10, 65, 0]],
+                 "contiguity": "five consecutive records, no padding between them"},
+  "tail": {"dwords_at_27340": [4294967295, 336142920, 490994320, 15, 524812, 180, 1, 0, 0, 1, 0, 0, 0, 13, 1],
+           "pointer_check": "336142920 = 0x14091F48 maps into Server.dll data (.data at raw 548680, contents 2005931901000000…), so the tail carries serialized server-side pointers"},
+  "class_id_write_scan": {
+   "method": "linear sweep of both `.text` sections (388,301 instructions), looking for a store of the immediate 0x41 into a memory operand",
+   "client": {"hits": 2, "sites": ["0x120443AF mov [esp+4],0x41", "0x120BE6DB mov [esi+0x40],0x41F00000 (float 30.0 bits)"]},
+   "server": {"hits": 4, "sites": ["0x14009667/0x1400974F mov [esp+8],0x41A00000 (float 20.0 bits)", "0x1405040A mov [esp+0x64],0x41", "0x1405702E mov [ebp-0x88],0x41"]},
+   "result": "no site writes 65 into a record field; every non-float hit is a stack local, so the class id comes from a variable"
+  },
+  "reading": "the family is a generic class-tagged object serializer output: 20-byte records `[-1][value][id][class=65][0]` followed by serialized pointers. The writer cannot be located by immediate scan; the vtable-anchored route from 1494 (`[eax+0x28]` → `[ebx+4]`) remains the way in.",
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1495, "state_lesson_count": 136, "state_max_lesson": 136}
+}

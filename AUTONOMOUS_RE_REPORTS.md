@@ -181,3 +181,49 @@ was correct and those facts stand.
 The type-65 record writer is reached through the per-tag vtable dispatch at
 `0x14031DBA` / `0x140324CC`; binding the vtable target is the next bounded step.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1495, "iteration_id": "Iteration1495", "cycle_id": "RE-C112", "started_utc": "2026-11-01T17:27:18.540944+00:00"} -->
+
+<!-- re-report {"iteration": 1495, "iteration_id": "Iteration1495", "cycle_id": "RE-C112", "outcome": "completed", "body_sha256": "bf05772ad096e38a561de3787d8d7fc86e7154d13792db4192c3f9a40ebe52c2"} -->
+# Iteration 1495 — RE-C112 r2: record layout and class-id scan
+
+Outcome: COMPLETED (layout confirmed; immediate-scan route closed; no product
+change).
+
+## Layout
+
+Five consecutive 20-byte records in slot1's hero body, no padding:
+
+| offset | record |
+|---|---|
+| 27240 | `-1, 29, 5, 65, 0` |
+| 27260 | `-1, 42, 25, 65, 0` |
+| 27280 | `-1, 47, 25, 65, 0` |
+| 27300 | `-1, 44, 25, 65, 0` |
+| 27320 | `-1, 28, −10, 65, 0` |
+
+Immediately after them the body holds `-1, 336142920, 490994320, 15, 524812, …`,
+and `336142920 = 0x14091F48` maps into Server.dll `.data` (raw 548,680). So the
+tail carries serialized **server-side pointers**.
+
+## Class-id scan
+
+Linear sweep of both `.text` sections (388,301 instructions) for a store of the
+immediate `0x41`:
+
+| binary | hits | sites |
+|---|---|---|
+| Client.dll | 2 | `0x120443AF mov [esp+4],0x41`; `0x120BE6DB mov [esi+0x40],0x41F00000` (float 30.0 bits) |
+| Server.dll | 4 | `0x14009667`/`0x1400974F mov [esp+8],0x41A00000` (float 20.0 bits); `0x1405040A mov [esp+0x64],0x41`; `0x1405702E mov [ebp-0x88],0x41` |
+
+No site writes 65 into a record field — every non-float hit is a stack local.
+The class id therefore comes from a variable, and the writer cannot be found by
+immediate scan.
+
+## Reading
+
+The family is the output of a generic class-tagged object serializer:
+`[-1][value][id][class=65][0]` followed by serialized pointers. The way in
+remains the vtable-anchored route identified in 1494 (`[eax+0x28]` →
+`[ebx+4]`).
+<!-- /re-report -->
