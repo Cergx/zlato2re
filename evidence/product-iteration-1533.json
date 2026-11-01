@@ -1,0 +1,22 @@
+{
+ "cycle": "RE-C118",
+ "iteration": 1533,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-entry-candidate-collisions",
+ "recorded_utc": "2026-11-02T23:12:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. The r1 acceptance item is delivered: one named entry candidate plus a collision census over every level.",
+ "acceptance": {
+  "candidate": {"what": "the level SEF person row, identified by its position (and carrying its `scr_dialog` key)",
+                "zemfira": {"level": "l2_2_1", "name": "Земфира", "key": "zlato_czen_1\\l2_1.p143_zemfira.d143.age", "position": [110, 63], "direction": "DOWN_LEFT", "unique_key_in_level": true}},
+  "collision_census": {"levels_with_rows": 261,
+                       "levels_with_duplicate_dialogue_keys": 91,
+                       "duplicate_key_groups": 197,
+                       "duplicate_position_groups": 0,
+                       "reading": "a dialogue key is NOT a unique speaker identifier — generic NPCs share one key (l2_2_1 alone has `l9_1\\inter_rouge2.age` on five persons and `l9_1\\inter_rouge1.age` on three) — while positions are unique in every level, so placement can identify the speaker and the key only names the graph"},
+  "bonus": "the same level contains a bare-key person (`l81.posilatel.d244.age`, the Танцовщица), which is the 1531 bare-key case seen in the port's own level",
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1533, "state_lesson_count": 136, "state_max_lesson": 136}
+}

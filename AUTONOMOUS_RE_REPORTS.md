@@ -139,3 +139,46 @@ surfacing as "this NPC does nothing".
 
 700 → **703 tests OK**; floor `'test_dialogue_placement.py': 3` registered.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1533, "iteration_id": "Iteration1533", "cycle_id": "RE-C118", "started_utc": "2026-11-01T23:06:52.699934+00:00"} -->
+
+<!-- re-report {"iteration": 1533, "iteration_id": "Iteration1533", "cycle_id": "RE-C118", "outcome": "completed", "body_sha256": "9c58f2637b96e7ab9201e8ce4ea2bbfe927f3389e83b2514c1ebbd1de72f02c8"} -->
+# Iteration 1533 — RE-C118 r2: one entry candidate and the collision census
+
+Outcome: COMPLETED (r1's deferred acceptance item delivered; no product change).
+
+## Candidate
+
+The entry candidate is the **level SEF person row**, identified by its position and
+carrying its `scr_dialog` key. For the port's own case:
+
+| field | value |
+|---|---|
+| level | `l2_2_1` |
+| name | Земфира |
+| key | `zlato_czen_1\l2_1.p143_zemfira.d143.age` |
+| position / direction | (110, 63) / DOWN_LEFT |
+| unique key in the level | yes |
+
+## Collision census
+
+| measure | value |
+|---|---|
+| levels with person rows | 261 |
+| levels with a duplicated dialogue key | **91** |
+| duplicate-key groups | **197** |
+| duplicate-position groups | **0** |
+
+`l2_2_1` alone puts `l9_1\inter_rouge2.age` on **five** persons and
+`l9_1\inter_rouge1.age` on **three**.
+
+## Reading
+
+A dialogue key is **not** a unique speaker identifier — generic NPCs share one key.
+Positions are unique in **every** level, so placement can identify the speaker while
+the key only names the graph. Any future multi-NPC entry must therefore key on the
+placed row, not on the dialogue key.
+
+Bonus: the same level carries a bare-key person (`l81.posilatel.d244.age`, the
+Танцовщица) — the 1531 bare-key case inside the port's own level.
+<!-- /re-report -->
