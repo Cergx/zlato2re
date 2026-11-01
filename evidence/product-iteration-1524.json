@@ -1,0 +1,25 @@
+{
+ "cycle": "RE-C117",
+ "iteration": 1524,
+ "group": 2,
+ "kind": "r1-graph-census-and-slava",
+ "recorded_utc": "2026-11-02T22:00:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. The RL_5 graph's node-tag census is measured against the evaluator's support, and the long-open reputation question is resolved: the displayed 47 is the script variable `slava`, not a transform of the sheet value 51.",
+ "supersedes": {"iterations": [106, 107, 108, 109, 110, 111, 113, 114, 1501, 1505, 1512],
+                "claim": "an unexplained 51 -> 47 reputation transform existed between the hero sheet and the character screen, pursued through the client draw path, the save root and the item entries",
+                "replacement": "they are different variables: the hero sheet carries reputation 51, while the script state variable `slava` in BT_VARS holds 47.0 in the configured save — and **`slava` reads 47 / 28 / 14 / 3 / 0 across slots 1/2/3/5/9**, tracking each save's own progression",
+                "caveat": "the screen <-> variable link is inferred from exact value agreement on three independent captures (C108: 47 stable across pids 2348/10260/17644) plus the graph referencing `slava` as dialogue state; a traced native read of the label was never captured"},
+ "acceptance": {
+  "tag_census": {"graph": "scripts\\dialogs\\zlato_czen_1\\l2_1.p143_zemfira.d143.age.cs", "nodes": 1311, "tier": "A", "closure": "end == len"},
+  "tags_used": {"49": 298, "23": 273, "24": 233, "50": 162, "48": 147, "7": 93, "22": 76, "10": 10, "2": 8, "11": 6, "15": 3, "0": 2},
+  "evaluator_support": {"handled": ["49 continuation", "0 OR", "2 AND", "7 ==", "10 >", "11 <", "50 wrapper with operands 23 state-name / 24 number / 48 command / 22 string"],
+                         "unhandled": ["15 — three nodes (541, 1027, 1165), all statically reachable from node 0"]},
+  "reachability": {"method": "static link BFS from node 0 over every `('node', i)` operand, ignoring conditions", "reachable": 1311, "of": 1311, "tag15_reachable": [541, 1027, 1165]},
+  "slava": {"graph_reference": "node 1027 (tag 15) takes operand node 1028 = tag 23 with the name bytes `slava`, next to the constant 2.0",
+            "save_values": {"slot1": 47.0, "slot2": 28.0, "slot3": 14.0, "slot5": 3.0, "slot9": 0.0},
+            "reading": "BT_VARS is the CScript state store; `slava` is the reputation the scripts and the screen use, while the hero sheet's reputation field is a separate template value"},
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1524, "state_lesson_count": 136, "state_max_lesson": 136}
+}

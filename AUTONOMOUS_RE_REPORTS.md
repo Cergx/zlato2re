@@ -10,3 +10,58 @@ Recovery: `reviews/transitions/RE-C116-to-RE-C117.pre-transition.json`.
 Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C116-to-RE-C117.json`.
 Default verifies authentic bridge/verify-transition, aligns sole STATE/NEXT at 1523 preserving 1521-1523/1411/history/lessons/all accounting, activates, then ONE verified existing @task C116 reporter with fresh parent-clock UTC/unique complete result/ack BEFORE 1524. No reviewer activation/dispatch.
 C115 CLOSED PARTIAL finalr2 preserved; C114 CLOSED PARTIAL finalr2; C113 CLOSED PARTIAL finalr3; C112 CLOSED PARTIAL finalr3; C111 CLOSED PARTIAL finalr1; C110 CLOSED PARTIAL finalr2; C109/C108/C107/C106/C105 PARTIAL, C104 COMPLETED, C103 PARTIAL, C102 COMPLETED, C101 PARTIAL, C100/C099/C098 COMPLETED; C097/C096 PARTIAL; C095/C094/C093 COMPLETED unchanged.
+
+<!-- re-start {"iteration": 1524, "iteration_id": "Iteration1524", "cycle_id": "RE-C117", "started_utc": "2026-11-01T21:47:37.519729+00:00"} -->
+
+<!-- re-report {"iteration": 1524, "iteration_id": "Iteration1524", "cycle_id": "RE-C117", "outcome": "completed", "body_sha256": "cc583b449496ca5af94dd7479bb0d3ac58a0fd29c1377ef6f91b557518e1b497"} -->
+# Iteration 1524 — RE-C117 r1: graph census, and the reputation question answered
+
+Outcome: COMPLETED (no product change; the open `51 → 47` puzzle is resolved).
+
+## Node-tag census of the RL_5 graph
+
+`scripts\dialogs\zlato_czen_1\l2_1.p143_zemfira.d143.age.cs`, Tier A, 1,311 nodes,
+closure exact:
+
+| tag | count | evaluator |
+|---|---|---|
+| 49 | 298 | continuation ✓ |
+| 23 | 273 | state name ✓ |
+| 24 | 233 | number ✓ |
+| 50 | 162 | wrapper ✓ |
+| 48 | 147 | command ✓ |
+| 7 | 93 | `==` ✓ |
+| 22 | 76 | string ✓ |
+| 10 | 10 | `>` ✓ |
+| 2 | 8 | AND ✓ |
+| 11 | 6 | `<` ✓ |
+| **15** | **3** | **no branch — unhandled** |
+| 0 | 2 | OR ✓ |
+
+Static link BFS from node 0 (ignoring conditions) reaches **all 1,311** nodes, so
+the three tag-15 nodes (541, 1027, 1165) are on the graph's reachable set and the
+evaluator would raise if a state path selected one.
+
+## The reputation question
+
+Tag-15 node **1027** takes operand node **1028 = tag 23 with the name bytes
+`slava`**, beside the constant 2.0. The save's BT_VARS holds exactly that variable:
+
+| slot | `slava` |
+|---|---|
+| 1 | **47.0** |
+| 2 | 28.0 |
+| 3 | 14.0 |
+| 5 | 3.0 |
+| 9 | 0.0 |
+
+So the character screen's Слава 47 is the **script state variable `slava`**, while
+the hero sheet's reputation field holds 51 — a different value in a different
+store. There is no `51 → 47` transform: the earlier search for one (C106–C114,
+1501/1505/1512) was chasing a coincidence of unrelated fields, and the item-entry
+47 of 1512 is yet another independent home for that number.
+
+Caveat: the screen ↔ variable link rests on exact value agreement across three
+independent captures (C108: 47 stable for pids 2348/10260/17644) plus the graph
+using `slava` as dialogue state; no traced native read of the label was captured.
+<!-- /re-report -->
