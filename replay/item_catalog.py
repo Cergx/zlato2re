@@ -261,6 +261,31 @@ _SUPPORTED_LOCALIZED_NAMES = {
 }
 
 
+def packaged_item_name(sdb_pak, item_reference):
+    """The packaged localised name for ANY item UID, or None.
+
+    Reads ``sdb\\items\\lit_names.sdb`` through the shared decoder (that member's
+    text is XOR-0xAA) and returns the single record with this key. Unlike
+    ``resolve_item_display_name`` this makes NO native-confirmed claim: it is the
+    packaged table's own text keyed by UID, so callers must present it as
+    packaged provenance. A missing, duplicated or blank record returns None
+    rather than a guess.
+    """
+    if not isinstance(item_reference, int) or isinstance(item_reference, bool):
+        raise ValueError('item_reference must be an integer')
+    if item_reference < 0 or item_reference > 0xffffffff:
+        raise ValueError('item_reference must be an unsigned 32-bit integer')
+    if sdb_pak is None:
+        raise ItemTemplateError('localized item-name resource pack unavailable')
+    from sdb_text import walk_sdb_auto
+
+    records, _key = walk_sdb_auto(sdb_pak.read(r'sdb\items\lit_names.sdb'))
+    matches = [text.strip() for key, text in records if key == item_reference]
+    if len(matches) != 1 or not matches[0]:
+        return None
+    return matches[0]
+
+
 def resolve_item_display_name(sdb_pak, item_kind, item_reference):
     """Return a guarded, resource-derived name for two supported tuples.
 

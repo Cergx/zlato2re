@@ -115,6 +115,23 @@ class TestSdbContentLayer(unittest.TestCase):
         """A table without those keys yields no labels at all, not guesses."""
         self.assertEqual(ui_panel.gpanel_character_labels(_EmptyPak()), {})
 
+    def test_packaged_item_name_covers_every_uid_and_fails_closed(self):
+        """Every item UID resolves to the packaged table's own name; a missing
+        UID returns None instead of a guess."""
+        from item_catalog import packaged_item_name
+        self.assertEqual(packaged_item_name(self.pak, 1),
+                         'Простой каменный браслет')
+        self.assertEqual(packaged_item_name(self.pak, 4),
+                         'Уникальный каменный браслет')
+        self.assertIsNone(packaged_item_name(self.pak, 99999))
+
+    def test_packaged_item_name_rejects_a_bad_reference(self):
+        from item_catalog import packaged_item_name
+        with self.assertRaises(ValueError):
+            packaged_item_name(self.pak, -1)
+        with self.assertRaises(ValueError):
+            packaged_item_name(self.pak, True)
+
 
 class _EmptyPak:
     def read(self, name):

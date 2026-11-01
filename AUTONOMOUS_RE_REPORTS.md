@@ -206,3 +206,45 @@ any resolver failure degrades to the ASCII tags.
 
 Suite: **693 tests OK**.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1519, "iteration_id": "Iteration1519", "cycle_id": "RE-C115", "started_utc": "2026-11-01T21:08:42.997611+00:00"} -->
+
+<!-- re-report {"iteration": 1519, "iteration_id": "Iteration1519", "cycle_id": "RE-C115", "outcome": "completed", "body_sha256": "4122d51176d766356140f640fcd62aa808480355075a18a780f54e09c23d4b24"} -->
+# Iteration 1519 — RE-C115 r2: packaged item names reach the inventory rows
+
+Outcome: COMPLETED (rows no longer say "Name unavailable" for ordinary items;
+suite 695 OK).
+
+## Resolver — `replay/item_catalog.py::packaged_item_name`
+
+Reads `sdb\items\lit_names.sdb` through `sdb_text.walk_sdb_auto` (that member's
+text is XOR-0xAA) and returns the single stripped record for the key, else `None`.
+Rejects non-int, negative and `> 0xffffffff` references with `ValueError`.
+
+It is **explicitly not** a native-confirmed name: the docstring states it is the
+packaged table's own text keyed by UID, so callers present it as packaged
+provenance.
+
+| uid | result |
+|---|---|
+| 0 | Сложный каменный браслет |
+| 1 | Простой каменный браслет |
+| 4 | Уникальный каменный браслет |
+| 1847 | Оружие против каменных стражей |
+| 99999 | `None` |
+
+## Consumer
+
+`refresh_inventory_detail_controls` keeps the narrow native-confirmed resolver as
+the first choice. When that refuses — which it does for everything outside two
+pinned tuples — the row now shows `<packaged name> (packaged name)`, and still
+says `Name unavailable` when there is no packaged record. The guard stays
+authoritative; the new path is additive and labelled.
+
+## Tests
+
+`tests/test_sdb_content_layer.py` is now 8 checks (floor 8): packaged names for
+UID 1 and 4, `None` for an unknown UID, and `ValueError` for bad references.
+
+Suite: **695 tests OK**.
+<!-- /re-report -->

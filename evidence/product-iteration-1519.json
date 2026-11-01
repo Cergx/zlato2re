@@ -1,0 +1,26 @@
+{
+ "cycle": "RE-C115",
+ "iteration": 1519,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-item-name-consumer",
+ "recorded_utc": "2026-11-02T21:18:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "PRODUCT CODE: inventory rows fall back to the packaged item name for any UID (labelled as packaged provenance) instead of showing 'Name unavailable'.",
+ "acceptance": {
+  "resolver": {"file": "replay/item_catalog.py", "function": "packaged_item_name(sdb_pak, item_reference)",
+               "reads": "`sdb\\items\\lit_names.sdb` through `sdb_text.walk_sdb_auto` (that member's text is XOR-0xAA)",
+               "contract": "returns the single stripped record for the key, else None; rejects non-int, negative and >0xffffffff references with ValueError",
+               "explicitly_not": "a native-confirmed name — the docstring says it is the packaged table's own text keyed by UID, so callers must present it as packaged provenance"},
+  "results": {"1": "Простой каменный браслет", "4": "Уникальный каменный браслет", "0": "Сложный каменный браслет",
+              "1847": "Оружие против каменных стражей", "99999": null},
+  "consumer": {"file": "replay/input_play.py", "site": "refresh_inventory_detail_controls",
+               "change": "when the narrow native-confirmed resolver refuses, the row shows '<packaged name> (packaged name)'; with no packaged record it still says 'Name unavailable'",
+               "why": "the two-pin guard stays authoritative for native-confirmed names; the new path is additive and explicitly labelled"},
+  "tests": {"file": "tests/test_sdb_content_layer.py", "checks": 8, "floor": 8,
+            "added": ["packaged names for UID 1 and 4 plus None for 99999", "bad references raise ValueError"]},
+  "suite": {"result": "**695 tests OK**"},
+  "product_files_changed": ["replay/item_catalog.py", "replay/input_play.py", "tests/test_sdb_content_layer.py", "tests/run_all.py"]
+ },
+ "state_integrity": {"recorded_at_iteration": 1519, "state_lesson_count": 136, "state_max_lesson": 136}
+}

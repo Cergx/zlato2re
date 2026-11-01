@@ -1473,7 +1473,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     item_name = resolve_item_display_name(
                         sdb_pak, item.kind, item.item_reference).text
                 except (KeyError, OSError, ValueError):
-                    item_name = 'Name unavailable'
+                    # The native-confirmed set is deliberately narrow, so fall
+                    # back to the packaged table's own name for this UID and
+                    # label it as packaged provenance - never as confirmed.
+                    try:
+                        from item_catalog import packaged_item_name
+                        packaged = packaged_item_name(
+                            sdb_pak, item.item_reference)
+                    except (KeyError, OSError, ValueError):
+                        packaged = None
+                    item_name = ('%s (packaged name)' % packaged
+                                 if packaged else 'Name unavailable')
                 row_text = (
                     '%s — kind=0x%08X reference=%d amount=%d'
                     % (item_name, item.kind, item.item_reference, item.amount))
