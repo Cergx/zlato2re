@@ -1,0 +1,27 @@
+{
+ "cycle": "RE-C101",
+ "iteration": 1458,
+ "group": 2,
+ "kind": "r1-native-completed-state-reentry",
+ "recorded_utc": "2026-11-01T09:36:20+00:00",
+ "outcome": "COMPLETED",
+ "change": "Input tool only: `_npc_head` now returns the body centroid of the magenta sprite instead of the head-band centroid. No product code changed.",
+ "acceptance": {
+  "runs": [
+   {"run_dir": "runs/20261101T092300.130219Z-input-2074077b", "pid": 10728, "steps": 10, "result": "no page after the close; hero walked"},
+   {"run_dir": "runs/20261101T092650.696403Z-input-33d1d671", "pid": 14640, "steps": 11, "result": "paired TALKs after the removal walked instead of talking; no page"},
+   {"run_dir": "runs/20261101T093204.221520Z-input-f680bf67", "pid": 2608, "steps": 10, "settle": 4.0, "result": "hero reached Zemfira and she rejoined on proximity; the following TALKs opened no page"},
+   {"run_dir": "runs/20261101T093535.439551Z-input-b2b7cf2b", "pid": 468, "steps": 12, "settle": 4.0, "result": "full route retried with body-centroid clicks; hero stands adjacent to Zemfira, no page opens"}
+  ],
+  "reentry_886": {"observed": false, "attempts": 4, "pages_after_close": 0},
+  "observations": [
+   "after the 900 removal Zemfira re-joins the party on proximity (party panel regains her portrait)",
+   "clicks located inside the sprite while the hero is at distance walk the hero; after arrival a further click opens no page in these runs",
+   "no native page was presented after the 15088 close in any of the four runs"
+  ],
+  "interpretation": "Completed-state 886 re-entry is NOT observed natively. It is neither confirmed nor refuted: either the completed state presents no page or the click is not accepted for a party member. It is recorded as unobserved, not as a differential.",
+  "route_reached_in_runs": {"886": true, "6645": true, "899": true, "900": true, "15090": "reached in 1456 runs, not in these", "15088": "reached in 1456 runs, not in these"},
+  "counts": {"runs": 4, "pages_after_close": 0, "product_files_changed": 0, "tool_files_changed": 1}
+ },
+ "state_integrity": {"recorded_at_iteration": 1458, "state_lesson_count": 136, "state_max_lesson": 136}
+}

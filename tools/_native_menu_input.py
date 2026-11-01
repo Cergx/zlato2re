@@ -365,10 +365,10 @@ def _npc_head(image, center=None, radius=90, exclude_left=80):
         return None, None, len(points)
     points.sort(key=lambda p: p[1])
     head_band = points[: max(3, len(points) // 6)]
-    # Click INSIDE the sprite: a point above the head resolves to ground and
-    # the game walks the hero instead of opening the dialogue.
-    head_x = sum(p[0] for p in head_band) // len(head_band)
-    head_y = sum(p[1] for p in head_band) // len(head_band)
+    # Click the sprite's body centroid: a point above the head resolves to
+    # ground and the game walks the hero instead of opening the dialogue.
+    head_x = sum(p[0] for p in points) // len(points)
+    head_y = sum(p[1] for p in points) // len(points)
     return head_x, max(head_y, 0), len(points)
 
 
