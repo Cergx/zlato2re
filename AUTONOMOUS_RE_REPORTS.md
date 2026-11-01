@@ -10,3 +10,55 @@ Recovery: `reviews/transitions/RE-C117-to-RE-C118.pre-transition.json`.
 Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C117-to-RE-C118.json`.
 Default verifies authentic bridge/verify-transition, aligns sole STATE/NEXT at 1529 preserving 1524-1529/1411/history/lessons/all accounting, activates, then ONE verified existing @task C117 reporter with fresh parent-clock UTC/unique complete result/ack BEFORE 1530. No reviewer activation/dispatch.
 C116 CLOSED COMPLETED finalr1 at 3/10 preserved; C115 CLOSED PARTIAL finalr2 at 6/10 preserved; C114 CLOSED PARTIAL finalr2; C113 CLOSED PARTIAL finalr3; C112 CLOSED PARTIAL finalr3; C111 CLOSED PARTIAL finalr1; C110 CLOSED PARTIAL finalr2; C109/C108/C107/C106/C105 PARTIAL, C104 COMPLETED, C103 PARTIAL, C102 COMPLETED, C101 PARTIAL, C100/C099/C098 COMPLETED; C097/C096 PARTIAL; C095/C094/C093 COMPLETED unchanged.
+
+<!-- re-start {"iteration": 1530, "iteration_id": "Iteration1530", "cycle_id": "RE-C118", "started_utc": "2026-11-01T22:41:22.154071+00:00"} -->
+
+<!-- re-report {"iteration": 1530, "iteration_id": "Iteration1530", "cycle_id": "RE-C118", "outcome": "completed", "body_sha256": "ca5ea9bcabe4c51fd215132066bb1b988f0088aa89e3090df871b00a973c6e83"} -->
+# Iteration 1530 — RE-C118 r1: the command registry and the dialogue cache
+
+Outcome: COMPLETED (registry censused; the entry is placement-driven; no product
+change).
+
+## Registry census
+
+Recognising the registration idiom `push <handler>; push <name>; call [eax+4]` in
+the linear sweep and resolving each name string gives **20 commands**:
+
+| name | handler |
+|---|---|
+| ch_give | 0x1400F7E0 |
+| ch_money | 0x1400F028 |
+| ch_add_exp | 0x1400F6A0 |
+| ch_god | 0x1400F428 |
+| ch_all_skill | 0x1400F530 |
+| use_all_magic | 0x1400F14C |
+| ap_set_route | 0x1400F72C |
+| attach_to_person | 0x1400F700 |
+| distance_attack | 0x1400F370 |
+| fire_start | 0x1400EFA0 |
+| fire_stop | 0x1400FB04 |
+| set_tb_mode | 0x1400FAF4 |
+| game_save | 0x1400EAA0 |
+| set_speed | 0x1400E5C8 |
+| add_ally | 0x1400EB1C |
+| cache_all_dialogs | 0x1400E948 |
+| transition | 0x1400E0FC |
+| add_person | 0x1400E22C |
+| del_person | 0x1400E2A0 |
+| kill_person | 0x1400E438 |
+
+## Dialogue paths
+
+The literal `scripts\dialogs` (0x1408DEF8) has exactly three code xrefs:
+`0x1400E86B` inside **kill_person**, and `0x1400E9AB` / `0x1400EA33` inside
+**cache_all_dialogs**.
+
+## Reading
+
+Dialogues are built into a cache at startup (`cache_all_dialogs`) and evicted when a
+person dies (`kill_person`). There is **no per-NPC "start dialogue" command** in the
+registry — so the entry into a person's graph is **placement-driven**: the level SEF
+person record's `scr_dialog` names the member and the cached graph is used. That
+explains the all-11 command census finding no Zemfira or D143 call, and matches this
+cycle's title.
+<!-- /re-report -->

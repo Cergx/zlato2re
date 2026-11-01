@@ -1,0 +1,19 @@
+{
+ "cycle": "RE-C118",
+ "iteration": 1530,
+ "group": 2,
+ "kind": "r1-registry-and-dialog-cache",
+ "recorded_utc": "2026-11-02T22:52:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. The server's script-command registry is censused (20 commands with exact handlers) and the dialogue entry is shown to be cache/placement-driven, which explains why no per-NPC start command exists.",
+ "acceptance": {
+  "registry_census": {"method": "in the linear sweep, recognise the registration idiom `push <handler>; push <name>; call [eax+4]` and resolve the name string",
+                      "count": 20,
+                      "entries": [["ch_give", "0x1400F7E0"], ["ch_money", "0x1400F028"], ["ch_add_exp", "0x1400F6A0"], ["ch_god", "0x1400F428"], ["ch_all_skill", "0x1400F530"], ["use_all_magic", "0x1400F14C"], ["ap_set_route", "0x1400F72C"], ["attach_to_person", "0x1400F700"], ["distance_attack", "0x1400F370"], ["fire_start", "0x1400EFA0"], ["fire_stop", "0x1400FB04"], ["set_tb_mode", "0x1400FAF4"], ["game_save", "0x1400EAA0"], ["set_speed", "0x1400E5C8"], ["add_ally", "0x1400EB1C"], ["cache_all_dialogs", "0x1400E948"], ["transition", "0x1400E0FC"], ["add_person", "0x1400E22C"], ["del_person", "0x1400E2A0"], ["kill_person", "0x1400E438"]]},
+  "dialogue_paths": {"literal": "`scripts\\dialogs` at 0x1408DEF8, xrefs 0x1400E86B (inside kill_person), 0x1400E9AB and 0x1400EA33 (inside cache_all_dialogs)"},
+  "reading": "dialogues are built into a cache at startup by `cache_all_dialogs` and evicted by `kill_person`; there is no per-NPC 'start dialogue' command in the registry",
+  "consequence": "the entry into a person's graph is PLACEMENT-driven — the level SEF person record's `scr_dialog` names the member and the cached graph is used — which explains the all-11 command census finding no Zemfira or D143 call, and matches this cycle's title",
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1530, "state_lesson_count": 136, "state_max_lesson": 136}
+}
