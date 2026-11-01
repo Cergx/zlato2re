@@ -382,3 +382,45 @@ touch `[reg+0xc]` against register operands.
 Verdict: **inconclusive**, not a negative. The matcher never fires in this binary,
 so the absence says nothing about how entry classes are dispatched.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1508, "iteration_id": "Iteration1508", "cycle_id": "RE-C113", "started_utc": "2026-11-01T19:09:58.272084+00:00"} -->
+
+<!-- re-report {"iteration": 1508, "iteration_id": "Iteration1508", "cycle_id": "RE-C113", "outcome": "completed", "body_sha256": "5f4f5e1d17fbaeb92767db44e0f3818b2059c9d50ff76679977842477935f269"} -->
+# Iteration 1508 — RE-C113 r3: destructor and item registry
+
+Outcome: COMPLETED (the class is an item resolved by UID from `g_pItemTechName`;
+no product change).
+
+## Destructor chain
+
+Descriptor dword0 `0x1404F960` calls `0x1404F858` (real body), then frees and
+`ret 4`.
+
+Body at `0x1404F88F` onward:
+
+```
+mov [edx], 0x14092248                  stamp the class object
+mov ecx,[0x14088DFC]
+push 0x104; push buf; push [edx+0xa8]  resolve the resource by UID at instance+0xa8
+call [ebx+0x28]
+…
+push [eax+0xa8]; push 0x14092260
+call 0x1400607C                        failure path
+call 0x1406BF2A                        log
+…                                      free [obj+0x7c] (the entry array)
+```
+
+## Strings
+
+| VA | text |
+|---|---|
+| `0x1409224C` | `wpn_gun` |
+| `0x14092260` | `Erasing item: Item was not found in g_pItemTechName. Resource UID = %i` |
+
+## Semantics
+
+The class is an **item**. Its resource is identified by a UID at instance `+0xa8`
+and resolved from the registry **`g_pItemTechName`**. The save block's header and
+its entry array therefore belong to an item instance, so the stored 47 is a
+property of an item obtained by resource UID.
+<!-- /re-report -->

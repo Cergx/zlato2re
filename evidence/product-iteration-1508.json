@@ -1,0 +1,22 @@
+{
+ "cycle": "RE-C113",
+ "iteration": 1508,
+ "revision": 3,
+ "group": 2,
+ "kind": "r3-dtor-and-item-registry",
+ "recorded_utc": "2026-11-02T19:14:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. The descriptor's first dword is the deleting destructor; its body resolves the item resource by UID through a named registry and logs a specific engine message when it is missing.",
+ "acceptance": {
+  "dtor_chain": {"descriptor_dword0": "0x1404F960", "calls": "0x1404F858 (the real body), then free + ret 4"},
+  "body": {"0x1404F88F": "`mov [edx],0x14092248` (stamp class), then `mov ecx,[0x14088DFC]; push 0x104; push buf; push [edx+0xa8]; call [ebx+0x28]` — resolve the resource by the UID stored at instance +0xa8",
+          "on_failure": "`push [eax+0xa8]; push 0x14092260; call 0x1400607C` then `call 0x1406BF2A` — the error path",
+          "then": "frees `[obj+0x7c]` (the entry array) and zeroes the pointer"},
+  "strings": {"0x1409224C": "wpn_gun",
+              "0x14092260": "Erasing item: Item was not found in g_pItemTechName. Resource UID = %i"},
+  "semantics": {"class_kind": "the class is an **item**; its resource is identified by a UID at instance +0xa8 and resolved from the registry `g_pItemTechName`",
+                "consequence": "the save block's header fields and the entry array belong to an item instance, so the stored 47 is a property of an item obtained by resource UID"},
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1508, "state_lesson_count": 136, "state_max_lesson": 136}
+}
