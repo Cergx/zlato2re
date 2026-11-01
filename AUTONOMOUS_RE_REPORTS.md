@@ -54,3 +54,66 @@ incomplete; optimization UNMEASURED.
 UA-C023-ATTACH optional/dormant; UA-OMO-VERSION fulfilled; no user-only blocker.
 LOOP/roles/drivers/STOP/pause/mode/owner/input/protected roots unchanged;
 only operator clears STOP; C089 clearance is not perpetual.
+
+<!-- re-start {"iteration": 1455, "iteration_id": "Iteration1455", "cycle_id": "RE-C100", "started_utc": "2026-11-01T07:53:58.772682+00:00"} -->
+
+<!-- re-report {"iteration": 1455, "iteration_id": "Iteration1455", "cycle_id": "RE-C100", "outcome": "completed", "body_sha256": "35b674097070ae24d4c6d7c944893ec824aecd14fec96f96067ee1280df1ff90"} -->
+# Iteration 1455 — RE-C100 r1 native reunion-parity probe
+
+Outcome: COMPLETED (probe; no product change).
+
+## What was probed
+
+The SAME reunion checkpoint in `runtime/disposable/work`, with the proven
+slot-load route (`DRAG@770:235` → `DRAG@210:232` → `DRAG@618:693`) and real
+pointer input in the verified foreground window. Four disposable runs, each
+resetting work before launch and restoring it afterwards:
+
+| run | pid | steps | observed |
+|---|---|---|---|
+| `runs/20261101T081729.678031Z-input-33adab7b` | 9188 | 4 | double-click on Zemfira's head opens native page **886** |
+| `runs/20261101T082046.362099Z-input-d49a48ca` | 14712 | 5 | selecting row 2 of 886 (authored **6645**) renders page **899** |
+| `runs/20261101T082319.819327Z-input-a436c8a7` | 12188 | 8 | selecting the 899 answer (**900**) drops Zemfira's party portrait |
+| `runs/20261101T082631.657751Z-input-f83013cf` | 12128 | 8 | fixed re-talk coordinate misses: Zemfira moved and re-joined on proximity |
+
+Native 886 text — "О чем ты хотел поговорить?" with "Ни о чем. Пойдем
+дальше.", "Я хотел, чтобы ты подождала меня здесь.", "Я хотел бы поговорить
+о твоей манере боя." — is character-for-character the packaged CScript page
+886 with answers 892/6645/4391. Reply-row selection therefore acts on the
+authored answer of the clicked row; single ground clicks and single clicks on
+an NPC only move/select.
+
+Limits: page **15090** and the **15088** close were not reached. After the
+900 removal the sprite shifts and rejoins on proximity, so a stale coordinate
+lands on the ground. No native key readout exists to prove which branch ran;
+the next probe must locate the sprite per frame instead of reusing a
+coordinate.
+
+## Differential (native checkpoint vs port Save#2)
+
+Native source: configured `Saves/slot1.sav`, sha256 `a52e2e8018…` (the same
+bytes the port pins as `save:slot1.sav`), 495 544 B, 945 BT_VARS rows.
+
+| field | port Save#2 | native | status |
+|---|---|---|---|
+| `session_overrides.L23_zevfira_povtor` | 10.0 | 10.0 (BT_VARS) | MATCH |
+| `session_overrides.HeroHasParty` | 2.0 | 2.0 (BT_VARS) | MATCH |
+| `party_members` | `[L2_1.P143_Zemfira]` | roster bytes not decoded; Zemfira follows, holds a party portrait, owns page 886 | behavioural MATCH, bytes UNOBSERVABLE |
+| `policies` / `policy_flags` | `{Zemfira: 1}` / `{}` | no native reader, no UI field | UNOBSERVABLE |
+| spatial (world/cell/camera/heading) | viewer state | not decoded from the save | UNOBSERVABLE |
+| entry page | 886 | 886, identical text | MATCH |
+
+No mismatch was found, so no bounded defect exists to correct and no product
+file changed. The port's viewer state (camera, cell, heading) is not claimed
+as native.
+
+## Cleanup
+
+All four runs: `COMPLETED`, `hkcu_restored: true`,
+`disposable_reset_after: true`, `cleanup_errors: []`; `inspect()` returns no
+GoldenLand/DXWnd process; `work/game/GoldenLand.exe` equals base byte-for-byte
+with the same mtime. Run outputs stay under `runs/`; no save was written.
+
+Probe record: `runs/iteration1455-c100-native-probe/probe.json`;
+evidence: `evidence/product-iteration-1455.json`.
+<!-- /re-report -->

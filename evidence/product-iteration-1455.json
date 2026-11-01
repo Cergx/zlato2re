@@ -1,0 +1,47 @@
+{
+ "cycle": "RE-C100",
+ "iteration": 1455,
+ "group": 2,
+ "kind": "r1-native-reunion-parity-probe",
+ "recorded_utc": "2026-11-01T08:31:11.784816+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. Bounded native probe of the SAME reunion checkpoint in runtime/disposable/work: four completed disposable runs loaded the configured post-reunion slot1 save, opened Zemfira's native dialogue and selected authored reply rows 6645 and 900; the persisted checkpoint fields were read from the same native save bytes the port loads. No bounded defect was found, so nothing was corrected.",
+ "acceptance": {
+  "probe_record": "runs/iteration1455-c100-native-probe/probe.json",
+  "runs": {
+   "886_page": {"run_dir": "runs/20261101T081729.678031Z-input-33adab7b", "pid": 9188, "steps": 4, "frame": "runs/20261101T081729.678031Z-input-33adab7b/screenshots/step-004-DOUBLE.png"},
+   "reply_6645": {"run_dir": "runs/20261101T082046.362099Z-input-d49a48ca", "pid": 14712, "steps": 5, "frame": "runs/20261101T082046.362099Z-input-d49a48ca/screenshots/step-005-DRAG.png"},
+   "reply_900_removal": {"run_dir": "runs/20261101T082319.819327Z-input-a436c8a7", "pid": 12188, "steps": 8, "frame": "runs/20261101T082319.819327Z-input-a436c8a7/screenshots/step-006-DRAG.png"},
+   "retalk_miss": {"run_dir": "runs/20261101T082631.657751Z-input-f83013cf", "pid": 12128, "steps": 8, "frame": "runs/20261101T082631.657751Z-input-f83013cf/screenshots/step-008-DRAG.png"}
+  },
+  "run_cleanup": {"status": "COMPLETED", "hkcu_restored": true, "disposable_reset_after": true, "cleanup_errors": [], "owned_processes_left": 0, "work_equals_base": {"GoldenLand.exe": "7854019e6c0a6c2b", "size": 372736, "mtime_ns_equal": true}},
+  "native_pages_observed": [
+   {"page": "886", "provenance": "screenshot runs/20261101T081729.678031Z-input-33adab7b/screenshots/step-004-DOUBLE.png", "say": "О чем ты хотел поговорить?", "rows": ["Ни о чем. Пойдем дальше.", "Я хотел, чтобы ты подождала меня здесь.", "Я хотел бы поговорить о твоей манере боя."], "authored_keys_in_display_order": [892, 6645, 4391], "matches_authored_page_886": true},
+   {"page": "899", "provenance": "screenshot runs/20261101T082046.362099Z-input-d49a48ca/screenshots/step-005-DRAG.png", "say": "Как скажешь, Серж. Только возвращайся, ладно?", "rows": ["Я не надолго."], "selection": "row 2 of 886 (6645) at client (300,573)"},
+   {"page": "removal", "provenance": "screenshot runs/20261101T082319.819327Z-input-a436c8a7/screenshots/step-006-DRAG.png", "observation": "selecting the 899 answer (900) natively dropped Zemfira's party portrait; the hero remained alone in the party panel"}
+  ],
+  "reunion_reentry": {"reached": false, "reason": "after the 900 removal Zemfira's sprite moved and she re-joined on proximity; the fixed re-talk coordinate (550,342) missed her, so page 15090 and the 15088 close were not reached in this bounded probe"},
+  "differential_native_checkpoint": {
+   "native_source": {"path": "Saves/slot1.sav", "root": "authoritative_zlato2", "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c", "bytes": 495544, "bt_vars_rows": 945},
+   "port_source": "runs/iteration1454-c099-r1-child/viewer-scale1/checkpoint.json (port Save#2)",
+   "fields": [
+    {"field": "session_overrides.L23_zevfira_povtor", "port": 10.0, "native": 10.0, "provenance": "native BT_VARS double", "status": "MATCH"},
+    {"field": "session_overrides.HeroHasParty", "port": 2.0, "native": 2.0, "provenance": "native BT_VARS double", "status": "MATCH"},
+    {"field": "party_members", "port": ["L2_1.P143_Zemfira"], "native": "roster bytes not decoded by save_reader (BT_HERO/BT_INFO/BT_SCRN/BT_VARS only); Zemfira follows the hero, occupies the party panel and owns page 886", "provenance": "screenshot", "status": "MATCH_BEHAVIOURAL_ROSTER_BYTES_UNOBSERVABLE"},
+    {"field": "policies.L2_1.P143_Zemfira", "port": 1, "native": null, "provenance": "no native reader and no UI field", "status": "UNOBSERVABLE"},
+    {"field": "policy_flags", "port": {}, "native": null, "provenance": "no native reader", "status": "UNOBSERVABLE"},
+    {"field": "world_position/cell/camera/heading", "port": {"world_position": [882, 733], "cell": [73, 81], "camera": [176, 294], "heading": 1}, "native": null, "provenance": "position not decoded from the save; port values are viewer state", "status": "UNOBSERVABLE"},
+    {"field": "dialogue_entry_page", "port": 886, "native": 886, "provenance": "screenshot text equals the authored SDB strings", "status": "MATCH"}
+   ],
+   "native_route_prefix_matches_port": ["886", "6645", "899", "900"]
+  },
+  "counts": {"runs": 4, "dialogue_pages_reached": 2, "matched_fields": 4, "unobservable_fields": 3, "product_files_changed": 0}
+ },
+ "claims": {
+  "captured": ["four disposable native runs with real pointer input and per-step screenshots", "native page 886 text and its three answers", "native page 899 after selecting 6645", "party panel losing Zemfira after selecting 900"],
+  "admitted": ["page text equality with the authored CScript strings", "reply-row selection acts on the authored answer of the row"],
+  "native": ["persisted BT_VARS values 10.0 and 2.0 in the configured slot1 save"],
+  "unclaimed": ["native roster bytes", "ally policy codes", "policy flags", "spatial fields stored natively", "page 15090/15088 reached natively", "native Save parity", "actor/AI/audio behaviour"]
+ },
+ "state_integrity": {"recorded_at_iteration": 1455, "state_lesson_count": 136, "state_max_lesson": 136}
+}
