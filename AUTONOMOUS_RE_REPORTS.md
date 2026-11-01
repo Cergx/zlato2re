@@ -182,3 +182,31 @@ placed row, not on the dialogue key.
 Bonus: the same level carries a bare-key person (`l81.posilatel.d244.age`, the
 Танцовщица) — the 1531 bare-key case inside the port's own level.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1534, "iteration_id": "Iteration1534", "cycle_id": "RE-C118", "started_utc": "2026-11-01T23:08:15.386300+00:00"} -->
+
+<!-- re-report {"iteration": 1534, "iteration_id": "Iteration1534", "cycle_id": "RE-C118", "outcome": "completed", "body_sha256": "0d1e6242bd4b160d174b2cef7521526fbbd88f0ee4c551a55f81a43eda783381"} -->
+# Iteration 1534 — RE-C118 r2: the placement-identity rule is pinned
+
+Outcome: COMPLETED (suite 703 → **705 OK**).
+
+## Added to `tests/test_dialogue_placement.py` (3 → 5 checks)
+
+1. **`test_a_position_identifies_the_speaker_and_a_key_does_not`** — pins the census:
+   261 levels, **91** with a duplicated dialogue key, **197** duplicate-key groups,
+   **0** duplicate-position groups, and asserts `dup_groups > 0` as the control that
+   keys really do collide (a unique-key repack must not pass silently).
+2. **`test_zemfiras_placement_row_is_identified_by_position`** — exactly one row for
+   `zlato_czen_1\l2_1.p143_zemfira.d143.age` in `l2_2_1`, at position (110, 63),
+   display name checked.
+
+## Why
+
+Any future multi-NPC entry has to key on the placed row. If a repack ever makes
+positions collide, or makes the keys unique, this test fails instead of leaving the
+design rule silently wrong.
+
+## Suite
+
+**705 tests OK**; floor raised `'test_dialogue_placement.py': 5`.
+<!-- /re-report -->

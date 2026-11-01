@@ -21,6 +21,8 @@ from automation.host_paths import resolve_host_path
 BASE = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
 sys.path.insert(0, os.path.join(HERE, '..', 'replay'))
 
+from collections import Counter  # noqa: E402
+
 from dialogue_entry import DialogueEntryError, dialogue_member_for_key  # noqa: E402
 from pak_reader import Pak  # noqa: E402
 from sef_text import level_inhabitants  # noqa: E402
@@ -31,6 +33,14 @@ EXPECTED_WITH_KEY = 1245
 EXPECTED_RESOLVED = 863
 EXPECTED_BARE_KEYS = 20
 EXPECTED_BARE_SPLIT = {0: 2, 1: 10, 2: 6, 4: 1, 5: 1}
+#: Placement identity: a dialogue key is shared by generic NPCs, a position is not.
+EXPECTED_LEVELS = 261
+EXPECTED_LEVELS_WITH_DUPLICATE_KEY = 91
+EXPECTED_DUPLICATE_KEY_GROUPS = 197
+EXPECTED_DUPLICATE_POSITION_GROUPS = 0
+ZEMFIRA_LEVEL = 'l2_2_1'
+ZEMFIRA_KEY = 'zlato_czen_1\\l2_1.p143_zemfira.d143.age'
+ZEMFIRA_POSITION = ((110, 63),)
 
 
 class TestDialoguePlacement(unittest.TestCase):
@@ -45,6 +55,8 @@ class TestDialoguePlacement(unittest.TestCase):
                 by_stem.setdefault(name.lower().split('\\')[-1], []).append(name)
         cls.by_stem = by_stem
         persons, with_key, resolved, bare = 0, 0, 0, set()
+        levels, dup_key_levels, dup_key_groups, dup_pos_groups = 0, 0, 0, 0
+        zemfira = []
         for member in cls.levels.by_name:
             if not member.lower().endswith('.sef'):
                 continue
@@ -65,7 +77,19 @@ class TestDialoguePlacement(unittest.TestCase):
                         resolved += 1
                 except DialogueEntryError:
                     bare.add(key)
+            levels += 1
+            keys = Counter(row[4] for row in rows if row[4])
+            dup = {k: v for k, v in keys.items() if v > 1}
+            if dup:
+                dup_key_levels += 1
+                dup_key_groups += len(dup)
+            dup_pos_groups += sum(1 for v in Counter(
+                (row[1], row[2]) for row in rows).values() if v > 1)
+            if level == ZEMFIRA_LEVEL:
+                zemfira = [(row[3], row[4], row[1]) for row in rows]
         cls.measured = (persons, with_key, resolved, bare)
+        cls.placements = (levels, dup_key_levels, dup_key_groups, dup_pos_groups)
+        cls.zemfira_rows = zemfira
 
     def test_control_the_scan_actually_sees_people(self):
         """A blind SEF walk would report zero persons and pass everything else."""
@@ -78,6 +102,26 @@ class TestDialoguePlacement(unittest.TestCase):
         self.assertEqual(with_key, EXPECTED_WITH_KEY)
         self.assertEqual(resolved, EXPECTED_RESOLVED)
         self.assertEqual(len(bare), EXPECTED_BARE_KEYS)
+
+    def test_a_position_identifies_the_speaker_and_a_key_does_not(self):
+        """Placement, not the dialogue key, is the speaker identity.
+
+        Generic NPCs share one dialogue key (l2_2_1 puts `inter_rouge2.age` on
+        five persons), while no two persons share a position in any level. A
+        future multi-NPC entry has to key on the placed row.
+        """
+        levels, dup_levels, dup_groups, dup_pos = self.placements
+        self.assertEqual(levels, EXPECTED_LEVELS)
+        self.assertEqual(dup_levels, EXPECTED_LEVELS_WITH_DUPLICATE_KEY)
+        self.assertEqual(dup_groups, EXPECTED_DUPLICATE_KEY_GROUPS)
+        self.assertEqual(dup_pos, EXPECTED_DUPLICATE_POSITION_GROUPS)
+        self.assertGreater(dup_groups, 0)  # the control: keys really do collide
+
+    def test_zemfiras_placement_row_is_identified_by_position(self):
+        rows = [r for r in self.zemfira_rows if r[1] == ZEMFIRA_KEY]
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0][2], ZEMFIRA_POSITION[0])
+        self.assertIn(rows[0][0], ('Земфира', 'Zemfira'))
 
     def test_bare_keys_split_and_are_ambiguous_where_they_are(self):
         """Bare keys are refused by construction, not by missing data."""

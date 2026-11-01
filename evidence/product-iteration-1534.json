@@ -1,0 +1,23 @@
+{
+ "cycle": "RE-C118",
+ "iteration": 1534,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-placement-identity-pin",
+ "recorded_utc": "2026-11-02T23:16:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "The 1533 collision census becomes a regression guard: the placement-identity invariant (position identifies the speaker, a dialogue key does not) is pinned with a positive control.",
+ "acceptance": {
+  "test_file": "tests/test_dialogue_placement.py",
+  "checks_added": 2,
+  "checks_total": 5,
+  "new_asserts": [
+   "placements: 261 levels, 91 with a duplicated dialogue key, 197 duplicate-key groups, 0 duplicate-position groups — plus `dup_groups > 0` as the control that keys really do collide",
+   "Zemfira's row is unique by key in l2_2_1 and sits at position (110, 63), with the display name checked"
+  ],
+  "why": "any future multi-NPC entry must key on the placed row; this test fails if a repack ever makes positions collide or makes the keys unique, either of which would silently invalidate that design rule",
+  "floor": "'test_dialogue_placement.py': 5",
+  "product_files_changed": ["tests/test_dialogue_placement.py", "tests/run_all.py"]
+ },
+ "state_integrity": {"recorded_at_iteration": 1534, "state_lesson_count": 136, "state_max_lesson": 136}
+}
