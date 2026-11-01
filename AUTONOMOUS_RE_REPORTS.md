@@ -311,3 +311,44 @@ The writer is confirmed as the serializer of `[world+0x2568]` and
 pinpointed. Function-wide scanning is too coarse at this size; the next attempt
 needs a narrower anchor than the function body.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1498, "iteration_id": "Iteration1498", "cycle_id": "RE-C112", "started_utc": "2026-11-01T17:51:59.496137+00:00"} -->
+
+<!-- re-report {"iteration": 1498, "iteration_id": "Iteration1498", "cycle_id": "RE-C112", "outcome": "completed", "body_sha256": "d68a310aa67df739698ed78ecf2e9fb358ee9e365c6161dce724e07f10d74b31"} -->
+# Iteration 1498 — RE-C112 r3: emission slices
+
+Outcome: COMPLETED (no stride arithmetic in the writer; emission is delegated to
+per-item virtual serializers; the r3 premise is corrected; no product change).
+
+## Stride scan
+
+Window `0x14032C2C`…`0x140358D1`; four instructions mention `0x14`, none of them
+walks records:
+
+| site | instruction |
+|---|---|
+| `0x14033DAF` | `lea eax,[ebp-0x14]` |
+| `0x14033DD3` | `lea edx,[ebp-0x14]` |
+| `0x14033F24` | `sub esp,0x14` |
+| `0x140346F5` | `add eax,[ebp+0x14]` (parameter) |
+
+## Indirect calls
+
+41 indirect calls, e.g. `0x14032FDA [edx]`, `0x1403310E [eax+0x54]`,
+`0x14033131 [edx+4]`, `0x1403326F [edi+0x18]`, `0x1403327F [edx+8]`,
+`0x140333DE [eax+0x58]`, `0x1403343F [eax+0x14]`, `0x1403346B [eax+0x18]`,
+`0x1403348A [eax+0x1c]`, `0x140334FB [eax+4]`, `0x14033503 [eax+0xc8]`.
+
+## Correction
+
+The writer walks the container and calls each item's **virtual serializer**; it
+does not emit fields itself and contains no stride arithmetic. So the r3 premise
+— a single emission site inside `0x14032C2C` — does not hold: the
+`[-1][value][id][65][0]` record is written by a per-class serializer reached
+through an item vtable.
+
+## Next anchor
+
+Identify the class-65 item serializer (an item vtable entry) instead of scanning
+the writer body further.
+<!-- /re-report -->

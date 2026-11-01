@@ -1,0 +1,25 @@
+{
+ "cycle": "RE-C112",
+ "iteration": 1498,
+ "revision": 3,
+ "group": 2,
+ "kind": "r3-emission-slices",
+ "recorded_utc": "2026-11-01T17:55:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. Slice-scoped check of the writer's emission: no 20-byte stride arithmetic exists in its body and it performs 41 indirect (virtual) calls, so record emission is delegated to per-item serializers.",
+ "acceptance": {
+  "stride_scan": {"window": "0x14032C2C..0x140358D1", "candidates_for_20": 4,
+                  "sites": ["0x14033DAF lea eax,[ebp-0x14]", "0x14033DD3 lea edx,[ebp-0x14]",
+                            "0x14033F24 sub esp,0x14", "0x140346F5 add eax,[ebp+0x14]"],
+                  "reading": "only a stack-local address, a stack allocation and a parameter add — no `imul`/`shl`/`add` that walks records at stride 20"},
+  "indirect_calls": {"count": 41, "samples": ["0x14032FDA [edx]", "0x1403310E [eax+0x54]", "0x14033131 [edx+4]",
+                                              "0x1403326F [edi+0x18]", "0x1403327F [edx+8]", "0x140333DE [eax+0x58]",
+                                              "0x1403343F [eax+0x14]", "0x1403346B [eax+0x18]", "0x1403348A [eax+0x1c]",
+                                              "0x140334FB [eax+4]", "0x14033503 [eax+0xc8]"],
+                    "reading": "the writer walks the container and calls each item's virtual serializer instead of emitting fields itself"},
+  "correction": "the r3 premise of a single in-writer emission site does not hold: with 41 virtual calls and no stride arithmetic, the `[-1][value][id][65][0]` record is written by a per-class serializer reached through an item vtable, not by a contiguous loop in 0x14032C2C",
+  "next_anchor": "identify the class-65 item serializer (an item vtable entry), rather than continuing to scan the writer body",
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1498, "state_lesson_count": 136, "state_max_lesson": 136}
+}
