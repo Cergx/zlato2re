@@ -1,0 +1,20 @@
+{
+ "cycle": "RE-C103",
+ "iteration": 1464,
+ "group": 2,
+ "kind": "r1-hud-sweep-character",
+ "recorded_utc": "2026-11-01T10:48:50+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product or tool change. One bounded HUD click after the proven slot load.",
+ "acceptance": {
+  "run": {"run_dir": "runs/20261101T104736.788066Z-input-ed3c625b", "pid": 4428, "steps": 4, "status": "COMPLETED", "artifacts": 0},
+  "observations": [
+   "client (30,645) on the HUD's left figure icon opens the character screen: 'Cergx', panes ХАРАКТЕРИСТИКИ (СОСТОЯНИЕ, БОЕВЫЕ ХАРАКТЕРИСТИКИ, ИММУНИТЕТ К МАГИИ) and НАВЫКИ (screenshots/step-004-DRAG.png)",
+   "the character sheet shows Жизнь 80/80, Энергия 50/50, Уровень 20, Очки опыта 91, Вес 48.2/52.8",
+   "no save or menu entry appeared on this screen"
+  ],
+  "hud_map": {"character": [30, 645], "spellbook_open": [902, 745], "spellbook_close": [960, 745], "menu_with_save": "not found"},
+  "counts": {"runs": 1, "buttons_tested": 1, "screens_reached": 1, "product_files_changed": 0}
+ },
+ "state_integrity": {"recorded_at_iteration": 1464, "state_lesson_count": 136, "state_max_lesson": 136}
+}
