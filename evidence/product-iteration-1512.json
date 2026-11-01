@@ -1,0 +1,25 @@
+{
+ "cycle": "RE-C114",
+ "iteration": 1512,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-uid-join",
+ "recorded_utc": "2026-11-02T19:59:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. The 47 and 51 values are joined to item instances of the same UID, which removes the basis for identifying the stored 47 with the character-screen reputation.",
+ "supersedes": {"iterations": [1501, 1505],
+                "claim": "the stored 47 is the displayed reputation (a hero stat) that could be compared with the sheet value 51",
+                "replacement": "both 47 and 51 are **properties of bracelet instances** (uid 1 = BRL_1_01_2) — the stored 47 is an item property, and identifying it with the character-screen reputation is unsupported",
+                "kept": "the fact that 47 is stored outside the hero root record stands"},
+ "acceptance": {
+  "scan": {"blocks_parsed": 227, "method": "byte-aligned headers; entries walked from header+20 while entry-shaped (`1 <= class <= 512`, tail 0)"},
+  "matches": [
+   {"block": 27200, "item_id": 10247, "uid": 1, "tech": "BRL_1_01_2", "entries": [[6, 51, 3, 129], [-1, 47, 25, 65]]},
+   {"block": 31637, "item_id": 10251, "uid": 1, "tech": "BRL_1_01_2", "entries": [[-1, 47, 20, 65]]}
+  ],
+  "reading": "51 and 47 appear as entries of the same item type in different blocks, with different classes (129 vs 65) and keys (3 vs 25/20); the class-65 key-20 entries across instances hold 42/43/44/46/47, a range consistent with a per-instance item property",
+  "consequence": "the character-screen reputation 47 and the stored 47 share a value but not a source; no evidence ties the item entry to the hero's reputation, so the earlier C107/C108 puzzle is re-framed: the item entry is explained, the screen value is not",
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1512, "state_lesson_count": 136, "state_max_lesson": 136}
+}

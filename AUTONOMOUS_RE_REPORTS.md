@@ -122,3 +122,37 @@ The hero body's block array is an inventory of **bracelets**, each block naming 
 item type through the UID. The array class `wpn_gun` is the generic item class, not
 a weapon-specific type.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1512, "iteration_id": "Iteration1512", "cycle_id": "RE-C114", "started_utc": "2026-11-01T19:56:13.559369+00:00"} -->
+
+<!-- re-report {"iteration": 1512, "iteration_id": "Iteration1512", "cycle_id": "RE-C114", "outcome": "completed", "body_sha256": "5cc1415142dd966faed40d2b9ef833706258b16864cabe9b9c409b1d4724b2ee"} -->
+# Iteration 1512 — RE-C114 r2: the 47/51 join to item instances
+
+Outcome: COMPLETED (both values are bracelet properties; the reputation
+identification is withdrawn; no product change).
+
+## What was found
+
+227 blocks parsed (byte-aligned headers, entries walked from header+20 while
+entry-shaped). Two blocks carry the values of interest, and both are the **same
+item type**:
+
+| block | item id | uid | tech | entries |
+|---|---|---|---|---|
+| 27200 | 10247 | 1 | `BRL_1_01_2` | `(6, 51, 3, class 129)`, `(-1, 47, 25, class 65)` |
+| 31637 | 10251 | 1 | `BRL_1_01_2` | `(-1, 47, 20, class 65)` |
+
+The class-65 key-20 entries across instances hold 42/43/44/46/47 — a range
+consistent with a per-instance item property.
+
+## Supersession
+
+1501/1505 read the stored 47 as the displayed hero reputation. Both 47 and 51 are
+**properties of bracelet instances**, with different classes (129 vs 65) and keys
+(3 vs 25/20). The fact that 47 is stored outside the hero root record stands; the
+**identification with the character-screen reputation does not**.
+
+Consequence: the character-screen 47 and the stored 47 share a value but not a
+source. The C107/C108 puzzle is re-framed — the item entry is explained, the
+screen value is not.
+<!-- /re-report -->
