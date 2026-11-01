@@ -47,3 +47,38 @@ No direct `call 0x1405CBF0` exists in the linear sweep, so the initializer is
 invoked indirectly or from outside the module. Recorded as unresolved rather than
 assumed.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1510, "iteration_id": "Iteration1510", "cycle_id": "RE-C114", "started_utc": "2026-11-01T19:26:01.524523+00:00"} -->
+
+<!-- re-report {"iteration": 1510, "iteration_id": "Iteration1510", "cycle_id": "RE-C114", "outcome": "completed", "body_sha256": "a1d0bad9627e38dd3926986b303e3a2b8a7f4125009e30b467c58104025e047f"} -->
+# Iteration 1510 — RE-C114 r1: the item UID resource space
+
+Outcome: COMPLETED (UID space located and characterised; tech names are code-side;
+no product change).
+
+## Package
+
+`Data/items.pak` holds 3,786 members, of which **1,848** are item resources named
+`items\data\<uid>.itm`.
+
+## UID space
+
+UIDs run **0..1847 densely**, so the UID at instance `+0xa8` indexes a complete
+0-based item resource table.
+
+## Sample record (UID 100, 152 bytes)
+
+```
+[4][100][0x10][0x8C][1]
+[0x1B] "puppet\Amulets\kamen\00.bmp"     ; 27 chars, length matches exactly
+[0x15] "T_AMULET\Kamen\00.bmp"
+```
+
+A resource definition carrying model/texture paths — not gameplay stats.
+
+## Tech names are code-side
+
+All 1,848 `items\data\*.itm` members were decompressed and searched for
+`wpn_gun`: **0 hits**. The class/tech name lives in code (the descriptor string at
+`0x1409224C`); the resources carry only paths.
+<!-- /re-report -->

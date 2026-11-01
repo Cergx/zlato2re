@@ -1,0 +1,23 @@
+{
+ "cycle": "RE-C114",
+ "iteration": 1510,
+ "group": 2,
+ "kind": "r1-uid-resource-space",
+ "recorded_utc": "2026-11-02T19:33:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. Located the item UID resource space in items.pak and characterised one record; the tech name is not stored in the resources.",
+ "acceptance": {
+  "package": {"file": "Data/items.pak", "members": 3786, "item_resource_members": 1848,
+              "naming": "`items\\data\\<uid>.itm`"},
+  "uid_space": {"count": 1848, "min": 0, "max": 1847, "dense": true,
+                "reading": "the UID at instance +0xa8 indexes a dense 0..1847 item resource table"},
+  "sample_record": {"uid": 100, "bytes": 152,
+                    "observed": "header dwords [4][100][0x10][0x8C][1]; then a length-prefixed string of 0x1B = `puppet\\Amulets\\kamen\\00.bmp` (27 chars, length matches exactly); then 0x15 = `T_AMULET\\Kamen\\00.bmp`",
+                    "reading": "the .itm record is a resource definition carrying model/texture names, not gameplay stats"},
+  "tech_name": {"search": "every one of the 1848 `items\\data\\*.itm` members decompressed and searched for `wpn_gun`",
+                "hits": 0,
+                "reading": "the class/tech name is code-side (the descriptor string at 0x1409224C); the resources carry only paths"},
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1510, "state_lesson_count": 136, "state_max_lesson": 136}
+}
