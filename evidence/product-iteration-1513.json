@@ -1,0 +1,27 @@
+{
+ "cycle": "RE-C114",
+ "iteration": 1513,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-entry-property-stats",
+ "recorded_utc": "2026-11-02T20:02:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. Property-entry statistics across every block: only two item types carry entries, and the (class, key) space is small and stable.",
+ "acceptance": {
+  "scope": {"blocks": 227, "blocks_with_entries": 26, "uids_with_entries": [1, 4],
+            "note": "consistent with 1503: only a minority of declared blocks actually carry an entry list"},
+  "per_item_class_counts": {"uid 1 (BRL_1_01_2)": {"65": 48, "129": 11, "68": 2, "11": 2},
+                            "uid 4 (BRL_1_01_2_3)": {"65": 1}},
+  "class_key_space": {
+   "distinct_pairs": 29,
+   "top": [[65, 2, 16, "3..43"], [65, 20, 6, "36..47"], [65, 1, 5, "6..27"], [65, 5, 3, "27..29"],
+           [65, 25, 3, "42..47"], [65, 29, 3, "20..29"], [65, 40, 2, "23..24"], [65, 3, 2, "11..27"],
+           [129, 3, 2, "31..51"], [11, 9, 2, "1125..1125"], [129, 15, 2, "22..33"]],
+   "singular": [[129, -35, 1, "26"], [129, 18, 1, "52"], [65, -10, 1, "28"], [65, 6, 1, "18"]]
+  },
+  "reading": "class 65 dominates (58 of 64 entries) and its keys 2/20/1/25 hold small integer ranges, i.e. per-instance properties; class 129 is rare (11) and carries one large value (51) at key 3; class 11 appears only with key 9 and the constant 1125",
+  "note": "the key space includes negative values (-35, -10), so keys are signed identifiers rather than array indices",
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1513, "state_lesson_count": 136, "state_max_lesson": 136}
+}

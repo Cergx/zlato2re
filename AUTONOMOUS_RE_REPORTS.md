@@ -156,3 +156,49 @@ Consequence: the character-screen 47 and the stored 47 share a value but not a
 source. The C107/C108 puzzle is re-framed — the item entry is explained, the
 screen value is not.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1513, "iteration_id": "Iteration1513", "cycle_id": "RE-C114", "started_utc": "2026-11-01T19:59:52.107535+00:00"} -->
+
+<!-- re-report {"iteration": 1513, "iteration_id": "Iteration1513", "cycle_id": "RE-C114", "outcome": "completed", "body_sha256": "25f617110a71769c5520a3e9fc09e9ba2dd0d717e9d8504d6d1005605ca81625"} -->
+# Iteration 1513 — RE-C114 r2: property-entry statistics
+
+Outcome: COMPLETED (entries exist for only two item types; the (class, key) space
+is small; no product change).
+
+## Scope
+
+227 declared blocks, but only **26** carry an entry list (matching 1503), and
+those belong to **two** item types:
+
+| uid | tech | classes |
+|---|---|---|
+| 1 | `BRL_1_01_2` | 65 ×48, 129 ×11, 68 ×2, 11 ×2 |
+| 4 | `BRL_1_01_2_3` | 65 ×1 |
+
+## (class, key) space — 29 distinct pairs
+
+| class | key | n | value range |
+|---|---|---|---|
+| 65 | 2 | 16 | 3..43 |
+| 65 | 20 | 6 | 36..47 |
+| 65 | 1 | 5 | 6..27 |
+| 65 | 5 | 3 | 27..29 |
+| 65 | 25 | 3 | 42..47 |
+| 65 | 29 | 3 | 20..29 |
+| 65 | 40 | 2 | 23..24 |
+| 65 | 3 | 2 | 11..27 |
+| 129 | 3 | 2 | 31..51 |
+| 11 | 9 | 2 | 1125 (constant) |
+| 129 | 15 | 2 | 22..33 |
+
+Singletons: `(129, −35)`, `(129, 18)`, `(65, −10)`, `(65, 6)`.
+
+## Reading
+
+Class 65 dominates (58 of 64 entries) with small integer ranges at keys 2/20/1/25 —
+per-instance properties. Class 129 is rare (11) and carries a single large value
+(51) at key 3. Class 11 appears only at key 9 with the constant 1125.
+
+The key space includes negative values (−35, −10), so keys are signed identifiers,
+not array indices.
+<!-- /re-report -->
