@@ -1,0 +1,33 @@
+{
+ "cycle": "RE-C105",
+ "iteration": 1471,
+ "group": 2,
+ "kind": "r1-native-roster-map",
+ "recorded_utc": "2026-11-01T12:01:10+00:00",
+ "outcome": "COMPLETED",
+ "change": "Input tool only: `SAMPLE5` step (256-byte container window plus a second probe keyed on the hero name) and a dump fix — the window dump had been truncated to 12 dwords, now 64. No product code changed.",
+ "acceptance": {
+  "runs": [
+   {"run_dir": "runs/20261101T115712.676149Z-input-4e303eee", "pid": 7192, "note": "first wide probe; the dump still showed only the first 12 dwords, so the window was under-inspected"},
+   {"run_dir": "runs/20261101T115955.145492Z-input-a2b21cf9", "pid": 8700, "note": "full 64-dword dump"}
+  ],
+  "result": {
+   "name_addresses": ["0x3def160", "0x432f55b", "0x103859cc", "0x10c84960"],
+   "level1": [{"name": "0x3def160", "record": "0x3def108"}],
+   "container_hit": "0x3ddb648",
+   "window_start": "0x3ddb5c8",
+   "pattern": "sparse pointers separated by zeros: 0x3dec6d0, 0x3dec800, 0x3dec790, 0x3dec448, 0x3dec118, 0x3dec638, 0x3de9bf8, 0x3def558, 0x3def088, 0x3def108, 0x3def338",
+   "small_ints": [],
+   "interpretation": "the container behaves like a pointer map keyed by name (registry), not like a party array with a count; no membership flag or length is present in 256 bytes"
+  },
+  "hero_name_probe": {"name": "Hero", "name_addresses": 4, "level1_records": 0, "note": "the literal Hero string occurs but no record references it in the scanned layout"},
+  "join_against_save2": [
+   {"field": "session_overrides.L23_zevfira_povtor", "port": 10.0, "native": 10.0, "status": "MATCH", "source": "iteration 1468"},
+   {"field": "session_overrides.HeroHasParty", "port": 2.0, "native": 2.0, "status": "MATCH", "source": "iteration 1468"},
+   {"field": "party_members", "port": ["L2_1.P143_Zemfira"], "native": null, "status": "UNOBSERVABLE", "reason": "the name container is a pointer map with no count/flag; the party list itself is not located"},
+   {"field": "policies / policy_flags / spatial", "port": "code1 / {} / viewer state", "native": null, "status": "UNOBSERVABLE"}
+  ],
+  "counts": {"runs": 2, "containers_inspected": 1, "decoded_new_fields": 0, "product_files_changed": 0, "tool_files_changed": 1}
+ },
+ "state_integrity": {"recorded_at_iteration": 1471, "state_lesson_count": 136, "state_max_lesson": 136}
+}

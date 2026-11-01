@@ -516,8 +516,8 @@ def _roster_container_sample(pid, name="L2_1.P143_Zemfira", window=64):
                 report["levels"].append({
                     "name": hex(addr), "record": hex(record), "container_hit": hex(ref),
                     "window_start": hex(read_from),
-                    "dwords": [hex(v) for v in dwords[:12]],
-                    "small_ints": [v for v in dwords if v < 32],
+                    "dwords": [hex(v) for v in dwords[:64]],
+                    "small_ints": [v for v in dwords if 0 < v < 32],
                     "raw_hex": data[:window].hex()})
     finally:
         C.WinDLL("kernel32").CloseHandle(handle)
@@ -836,6 +836,11 @@ def main():
                 })
             elif name == "DOUBLE":
                 sent = _double_click(hwnd, x, y)
+            elif name == "SAMPLE5":
+                sent = _roster_container_sample(game_pid, window=256)
+                manifest["roster_container_wide"] = sent
+                sent2 = _roster_container_sample(game_pid, name="Hero")
+                manifest["hero_name_container"] = sent2
             elif name == "SAMPLE4":
                 sent = _roster_container_sample(game_pid)
                 manifest["roster_container_sample"] = sent

@@ -65,3 +65,40 @@ policies, flags and spatial fields also unobservable.
 `cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
 `base`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1471, "iteration_id": "Iteration1471", "cycle_id": "RE-C105", "started_utc": "2026-11-01T11:57:12.243477+00:00"} -->
+
+<!-- re-report {"iteration": 1471, "iteration_id": "Iteration1471", "cycle_id": "RE-C105", "outcome": "completed", "body_sha256": "7fad0e18e21e44908e5541b1d0e21e7d484ddecc14cb2411b3c6b8b7d23a9317"} -->
+# Iteration 1471 — RE-C105 r1 roster pointer map
+
+Outcome: COMPLETED (container is a pointer map; party list not located; no
+product change).
+
+## Runs
+
+| run | pid | note |
+|---|---|---|
+| `…T115712Z-input-4e303eee` | 7192 | first wide probe; the dump still showed only the first 12 dwords |
+| `…T115955Z-input-a2b21cf9` | 8700 | full 64-dword dump (fix applied in this start) |
+
+## Result
+
+- Name `L2_1.P143_Zemfira` → record `0x3def108` → container hit `0x3ddb648`.
+- The 256-byte window from `0x3ddb5c8` holds a **sparse pointer map** —
+  `0x3dec6d0, 0x3dec800, 0x3dec790, 0x3dec448, 0x3dec118, 0x3dec638,
+  0x3de9bf8, 0x3def558, 0x3def088, 0x3def108, 0x3def338` separated by zeros,
+  with **no small integer** anywhere in the window.
+- The literal `Hero` string occurs four times but no record references it in
+  the scanned layout.
+
+So the located container behaves like a name-keyed registry, not a party array
+with a count; the party list itself is not located and roster membership stays
+UNOBSERVABLE. The two session overrides remain the only MATCH fields
+(`L23_zevfira_povtor = 10.0`, `HeroHasParty = 2.0`, iteration 1468).
+
+## Cleanup
+
+Both runs `COMPLETED`, `hkcu_restored: true`, `disposable_reset_after: true`,
+`cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
+`base`.
+<!-- /re-report -->
