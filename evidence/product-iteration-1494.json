@@ -1,0 +1,29 @@
+{
+ "cycle": "RE-C112",
+ "iteration": 1494,
+ "group": 2,
+ "kind": "r1-save-writer-xrefs",
+ "recorded_utc": "2026-11-01T17:18:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. Located the BT_* tag table and its five real code xrefs in Server.dll, and corrected a boundary-verification method error that would have mislabelled all five as decode artefacts.",
+ "acceptance": {
+  "tag_table": {"va": "0x1408FF64", "first_entries": ["BT_CRN", "BT_INFO", "BT_VARS", "BT_HOST"]},
+  "string_v_as": {"BT_VARS": "0x1408FF7C", "BT_HERO": "0x1408FFAC"},
+  "xrefs": {"total_to_0x1408ffxx": 33,
+            "BT_VARS_pushes": ["0x14031D32", "0x14032466"],
+            "BT_HERO_pushes": ["0x14031DBA", "0x140324CC"],
+            "table_base_push": ["0x14031C52"]},
+  "site_shape": {
+   "0x14031DBA": "save-chunk dispatcher: tag string built into `[ebp-0x2fc]` via `call 0x14001000`; BT_HERO handled by `mov ecx,[eax+0x28]; mov ebx,[ecx]; call [ebx+4]`, then a lookup helper `0x14027F7C` and a bit test over `[edx+0x2568]`/`[edx+0x256c]`",
+   "0x140324CC": "second dispatcher over `[ebp-0x3ec]`: `push 0x1408FFAC; call 0x14001084` (string assign), then `push 2; call 0x1405C83C`, `push 0; push buf; call 0x1401E424`, `push -1; call 0x1400129C` and an `esi` loop with `jle` — a parse/serialize path, not a modifier computation"
+  },
+  "method_correction": {
+   "finding": "`pe_map.PeImage.prev_insn_end_ok` returns False at all five xref sites, yet every one of them IS an instruction start in a linear sweep of `.text` from its section start (135,153 instructions decoded with sequential boundaries).",
+   "consequence": "the helper must not be used to grade Server.dll sites as misaligned; only the linear-sweep membership is trustworthy there. An earlier draft of this iteration would have wrongly recorded all five as decode artefacts.",
+   "note": "the arithmetic-verified facts from 1492 are unaffected: Server.dll is i386 (PE machine 0x14C), so the 32-bit decode used there was correct"
+  },
+  "reading": "the type-65 record writer is reached through the per-tag vtable dispatch at 0x14031DBA / 0x140324CC, not directly; binding it needs the vtable target, which is the next bounded step",
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1494, "state_lesson_count": 136, "state_max_lesson": 136}
+}

@@ -137,3 +137,47 @@ Exhaustive 4-byte scan of the body finds five-dword records of that shape.
   the rest), not indexed by stat. So the displayed 47 is a stored keyed entry,
   and the open question is its **writer**, not a display-time computation.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1494, "iteration_id": "Iteration1494", "cycle_id": "RE-C112", "started_utc": "2026-11-01T17:06:05.956734+00:00"} -->
+
+<!-- re-report {"iteration": 1494, "iteration_id": "Iteration1494", "cycle_id": "RE-C112", "outcome": "completed", "body_sha256": "824dd4d425756ddf42762f4f9b4927c3bc5917664f25564beb9849e9feae6c97"} -->
+# Iteration 1494 — RE-C112 r1: save-writer xrefs and a boundary-method correction
+
+Outcome: COMPLETED (five real xrefs located; a boundary-check helper proven
+unreliable for Server.dll; no product change).
+
+## Tag table and xrefs
+
+Table at `0x1408FF64` (`BT_CRN`, `BT_INFO`, `BT_VARS`, `BT_HOST`, …); the strings
+`BT_VARS` = `0x1408FF7C`, `BT_HERO` = `0x1408FFAC`. 33 instructions reference the
+`0x1408FFxx` range in a linear sweep of `.text` (135,153 instructions).
+
+| site | instruction |
+|---|---|
+| `0x14031C52` | `push 0x1408FF64` (table base) |
+| `0x14031D32`, `0x14032466` | `push 0x1408FF7C` (BT_VARS) |
+| `0x14031DBA`, `0x140324CC` | `push 0x1408FFAC` (BT_HERO) |
+
+Both BT_HERO sites are chunk dispatchers, not computations: `0x14031DBA` builds
+the tag into `[ebp-0x2FC]` and hands BT_HERO to a vtable call
+(`mov ecx,[eax+0x28]; mov ebx,[ecx]; call [ebx+4]`), then a lookup helper
+`0x14027F7C` and a bit test over `[edx+0x2568]`/`[edx+0x256C]`; `0x140324CC` runs
+the parse/serialize path (`push 2; call 0x1405C83C`, `call 0x1401E424`,
+`push -1; call 0x1400129C`, then an `esi` loop).
+
+## Method correction (important)
+
+`pe_map.PeImage.prev_insn_end_ok` returns **False** at all five sites, yet each
+is an instruction start in a linear sweep from the section start. So the helper
+must not be used to grade Server.dll sites as misaligned — only linear-sweep
+membership is trustworthy there. An earlier draft would have recorded all five as
+decode artefacts.
+
+Note: Server.dll is i386 (PE machine `0x14C`), so the 32-bit decode used in 1492
+was correct and those facts stand.
+
+## Next
+
+The type-65 record writer is reached through the per-tag vtable dispatch at
+`0x14031DBA` / `0x140324CC`; binding the vtable target is the next bounded step.
+<!-- /re-report -->
