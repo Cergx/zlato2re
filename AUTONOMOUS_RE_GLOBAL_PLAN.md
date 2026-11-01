@@ -1,4 +1,13 @@
-# Autonomous RE global plan (RE-C113 closed — RE-C114 active)
+# Autonomous RE global plan (RE-C114 r1 reviewed — RE-C114 r2 active)
+
+**RE-C114 r1 review → extend_budget, cycle remains open/G2, acceptance_met:false, cycle_closed:false, project_complete:false.** Preserve ALL THREE canonical COMPLETED starts/reports 1509–1511 verbatim; no failed/partial/interrupted/research-only/unfinished IDs. Original baseline 1508, new review baseline 1511, counted 3/10 (interval 3/3), seven ceiling starts remaining. Next interval 0/3, next 1512, review by 1514 (then 6/10).
+
+1509 initializer map (`0x1405CBF0` SEH frame: file service `0x140891BC`, registry object `0x14088DFC`, 14 more globals, indirect invocation honestly unresolved). 1510 dense UID space (`items\data\<uid>.itm` 0..1847, UID-100 152-B path record, 0 `wpn_gun` hits — tech names code-side). 1511 XOR-0xAA name tables (`tech_names.sdb`/`lit_names.sdb`, 1,848 entries each, samples 1 → `BRL_1_01_2`, 50 → `BRL_1_08_2`) joined to a bracelet inventory (header field two is the item UID; 64,846 excepted); `wpn_gun` is the generic item class. Zero product files changed; zero defects.
+
+Honest limit: code-side UID-to-class table unbound; remaining `sdb` tables undecoded; keyed-record/port-save join open; 64,846 exception undispositioned; per-item property serializer VA unbound; G2/G5/G6 and the whole project remain incomplete.
+
+Review: `reviews/review-RE-C114-r1.md`. Superseded r1 plan/pre-revision reports/same-cycle disposition (cycle_closed:false): `reviews/archive/RE-C114/`. Recovery: `reviews/transitions/RE-C114-r1-to-r2.pre-revision.json`. Ready REVISION receipt LAST: `reviews/transitions/RE-C114-r1-to-r2.json`. Default verifies authentic bridge/actual agent_id and verify-revision, preserves 1509–1511 canonical COMPLETED bodies, Iteration1411/history/lessons and all accounting, aligns sole STATE/NEXT at 1511, then revises to r2/G2/N3. No REPORTS reset, no cycle activation, no reporter. C113 CLOSED PARTIAL finalr3 preserved; C112 CLOSED PARTIAL finalr3; C111 CLOSED PARTIAL finalr1; C110 CLOSED PARTIAL finalr2; C109/C108/C107/C106/C105 PARTIAL, C104 COMPLETED, C103 PARTIAL, C102 COMPLETED, C101 PARTIAL, C100/C099/C098 COMPLETED; C097/C096 PARTIAL, C095/C094/C093 COMPLETED unchanged.
+
 
 **RE-C113 r3 review → close PARTIAL finalr3/G2, acceptance_met:false, cycle_closed:true, project_complete:false.** Preserve ALL NINE canonical COMPLETED starts/reports 1500–1508 verbatim; no failed/partial/interrupted/research-only/unfinished IDs. Original baseline 1499, final review baseline 1508, counted 9/10 (intervals 3+3+3), one ceiling start intentionally unused. No r4.
 
