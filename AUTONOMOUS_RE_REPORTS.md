@@ -1,8 +1,8 @@
-<!-- re-reports {"cycle_id":"RE-C113","revision":1,"review_baseline":1499,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C113","revision":2,"review_baseline":1502,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-C113 r1/G2/N3, original baseline 1499, review baseline 1499; ZERO starts/reports (0/10), interval 0/3, next 1500/review by 1502, hard 10. Prior C112 inputs archived BEFORE this genuine-cycle initialization: final r3 plan `reviews/archive/RE-C112/task-plan-r3.md`, ALL EIGHT reports `reviews/archive/RE-C112/iteration-reports.md`, closure `reviews/archive/RE-C112/closure.json`.
+C113 r2/G2/N3 (block-interior-first), original baseline 1499, review baseline 1502; counted 3/10 (1500,1501,1502), interval 0/3, next 1503/review by 1505, hard 10. Prior C112 inputs archived BEFORE the genuine-cycle initialization: final r3 plan `reviews/archive/RE-C112/task-plan-r3.md`, ALL EIGHT reports `reviews/archive/RE-C112/iteration-reports.md`, closure `reviews/archive/RE-C112/closure.json`. C113 r1 inputs archived BEFORE this same-cycle revision: superseded r1 plan `reviews/archive/RE-C113/task-plan-r1.md`, pre-revision reports `reviews/archive/RE-C113/iteration-reports-before-r2.md`, disposition `reviews/archive/RE-C113/revision1-closure.json` (cycle_closed:false).
 C112 CLOSED PARTIAL finalr3 at 8/10, acceptance_met:false (r1: 1492 chain dispatcher/key-setter with no reader-path modifier, 1493 stored-47 keyed family with exact framing, 1494 tag table/xrefs plus prev_insn_end_ok correction; r2: 1495 five-record layout plus serialized server pointers with the immediate route honestly closed, 1496 dispatcher/branch/writer chain bound, 1497 writer bounds with container clears as support; r3: 1498 delegation correction with no stride arithmetic and 41 virtual calls, 1499 class-id decode with six stride-20 sites, the 0x14047438 allocation shape and the 0x14058032 different-layout guard; class-65 writer VA unbound; zero product change; zero defects; two ceiling starts unused). No r4.
 Review: reviews/review-RE-C112-r3.md.
 Archives/closure/reporter inputs: reviews/archive/RE-C112/.

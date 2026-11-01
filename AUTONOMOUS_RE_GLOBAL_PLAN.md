@@ -1,4 +1,12 @@
-# Autonomous RE global plan (RE-C112 closed — RE-C113 active)
+# Autonomous RE global plan (RE-C113 r1 reviewed — RE-C113 r2 active)
+
+**RE-C113 r1 review → r2/G2/N3**, `revise_approach`, acceptance_met:false, cycle_closed:false, project_complete:false. Preserve ALL THREE canonical COMPLETED starts/reports 1500–1502 with every start/report, original baseline 1499, new review baseline 1502, cycle 3/10, seven ceiling starts remaining; new interval 0/3, next 1503, review by 1505.
+
+1500 byte-aligned correction (BT_HERO body origin payload 859,915 not 4-aligned; 21 class-65 records, superseding 1493/1495 counts; 47 twice under different keys `(27280,47,25)` and `(31757,47,20)` so the key is not unique). 1501 entry grammar `[id][value][key][class][0]` (20 bytes, class 1..512, tail 0; nine blocks 11/65/68/129; worked 31657…31817 stream) with displayed 47 as `(-1,47,20,class 65)` and sheet 51 as a class-129 entry — no 51→47 transform. 1502 196-byte object blocks `[object_id][count-ish][100][0][0]` (131 headers, exact 196-byte spacing in 107 of 130 gaps, ids 10246×124/10247×7, count-like field two with the first header's 64,846 flagged unexplained; entry lists inside the blocks, superseding 1501's owner-header framing). Serializer VA, class/key/field-two meanings unexplained; zero product change; zero defects.
+
+Review: `reviews/review-RE-C113-r1.md`. Verbatim superseded r1 plan/pre-r2 reports/OPEN-cycle disposition: `reviews/archive/RE-C113/`. Recovery: `reviews/transitions/RE-C113-r1-to-r2.pre-revision.json`. Ready REVISION receipt LAST: `reviews/transitions/RE-C113-r1-to-r2.json`. Default verifies authentic bridge/actual agent_id and verify-revision, preserves 1500–1502 canonical COMPLETED bodies, Iteration1411/history/lessons and all accounting, aligns sole STATE/NEXT at 1502, then revises to r2/G2/N3. No closed-cycle activate, REPORTS reset or reporter. C112 CLOSED PARTIAL finalr3 preserved; C111 CLOSED PARTIAL finalr1; C110 CLOSED PARTIAL finalr2; C109/C108/C107/C106/C105 PARTIAL; C104 COMPLETED; C103 PARTIAL; C102 COMPLETED; C101 PARTIAL; C100/C099/C098 COMPLETED; C097/C096 PARTIAL; C095/C094/C093 COMPLETED unchanged. No reviewer activation/dispatch.
+
+# Autonomous RE global plan (prior: RE-C112 closed — RE-C113 active; superseded by RE-C113 r1 review above)
 
 **RE-C112 r3 review → close PARTIAL finalr3/G2, acceptance_met:false, cycle_closed:true, project_complete:false.** Preserve ALL EIGHT canonical COMPLETED starts/reports 1492–1499 verbatim; no failed/partial/interrupted/research-only/unfinished IDs. Original baseline 1491, final review baseline 1499, counted 8/10 (intervals 3+3+2), two ceiling starts intentionally unused. No r4.
 
