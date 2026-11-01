@@ -1,0 +1,25 @@
+{
+ "cycle": "RE-C114",
+ "iteration": 1509,
+ "group": 2,
+ "kind": "r1-service-initializer",
+ "recorded_utc": "2026-11-02T19:26:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. Located the engine's service initializer and the global that the item destructor uses to resolve UIDs.",
+ "acceptance": {
+  "initializer": {"va": "0x1405CBF0",
+                  "shape": "SEH frame; `mov [0x140891BC], eax` (arg 1 = the file/stream service used by the save writer and the resource lookup), then 14 further globals filled from the init structure in ecx"},
+  "global_stores": ["0x1405CC22 [0x140891BC] <- eax (file service)",
+                    "0x1405CC68 [0x14088E24] <- ebx", "0x1405CC6E [0x14088E2C] <- esi", "0x1405CC74 [0x14088E30] <- edi",
+                    "0x1405CC7A [0x14088E28] <- eax", "0x1405CC82 [0x14088E20] <- eax",
+                    "0x1405CC88 [0x14088DE4] <- ecx", "0x1405CC91 [0x14088DFC] <- ecx", "0x1405CC9A [0x14088E10] <- ecx",
+                    "0x1405CCA3 [0x14088E0C] <- ecx", "0x1405CCAC [0x14088E08] <- ecx", "0x1405CCB5 [0x14088DF0] <- ecx",
+                    "0x1405CCC4 [0x14088DEC] <- ecx", "0x1405CCCA [0x14088DF4] <- edx", "0x1405CD01 [0x14088DC4] <- eax"],
+  "sources": "the destination values come from the init structure at offsets +4, +0x10, +0x1c, +0x24, +0x34, +0x40, +0x4c, +0x70, +0x74, +0x84 (read before each store)",
+  "relevance": {"0x14088DFC": "the object the wpn_gun destructor calls slot +0x28 on to resolve a resource UID",
+                "0x140891BC": "the file/stream service also used by the save writer, so the UID registry and save I/O share one service object"},
+  "callers": "no direct `call 0x1405CBF0` was found in the linear sweep, so the initializer is invoked indirectly (or from outside the module) — recorded as unresolved rather than assumed",
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1509, "state_lesson_count": 136, "state_max_lesson": 136}
+}

@@ -9,3 +9,41 @@ Archives/closure/reporter inputs: reviews/archive/RE-C113/.
 Recovery: reviews/transitions/RE-C113-to-RE-C114.pre-transition.json.
 Ready genuine-cycle receipt LAST: reviews/transitions/RE-C113-to-RE-C114.json.
 Default verifies authentic bridge/verify-transition, aligns sole STATE/NEXT at 1508 preserving 1500-1508/1411/history/136 lessons/all accounting, activates, then ONE verified existing @task C113 report with fresh parent-clock UTC/unique complete result/ack BEFORE 1509. No reviewer activation/dispatch.
+
+<!-- re-start {"iteration": 1509, "iteration_id": "Iteration1509", "cycle_id": "RE-C114", "started_utc": "2026-11-01T19:22:26.553321+00:00"} -->
+
+<!-- re-report {"iteration": 1509, "iteration_id": "Iteration1509", "cycle_id": "RE-C114", "outcome": "completed", "body_sha256": "e70b5b5842c119664548df0c79a954bfb9aa26c5c90ab9d5d779c3730a9c92f4"} -->
+# Iteration 1509 — RE-C114 r1: the service initializer
+
+Outcome: COMPLETED (initializer located, 15 global services mapped; no product
+change).
+
+## `0x1405CBF0`
+
+SEH-framed initializer that first stores its first argument into the file service
+global, then fills 14 more globals from the init structure in `ecx`:
+
+| destination | source |
+|---|---|
+| `0x140891BC` | arg 1 — **file/stream service** |
+| `0x14088E24` | ebx |
+| `0x14088E2C` | esi |
+| `0x14088E30` | edi |
+| `0x14088E28`, `0x14088E20` | eax |
+| `0x14088DE4`, `0x14088DFC`, `0x14088E10`, `0x14088E0C`, `0x14088E08`, `0x14088DF0`, `0x14088DEC` | ecx (init struct +4, +0x10, +0x1c, +0x24, +0x34, +0x40, +0x4c, +0x70, +0x74, +0x84) |
+| `0x14088DF4` | edx |
+| `0x14088DC4` | eax |
+
+## Relevance
+
+- `0x14088DFC` is the object the `wpn_gun` destructor calls slot `+0x28` on to
+  resolve a resource UID.
+- `0x140891BC` is the same file/stream service the save writer uses, so the UID
+  registry and save I/O share one service object.
+
+## Unresolved
+
+No direct `call 0x1405CBF0` exists in the linear sweep, so the initializer is
+invoked indirectly or from outside the module. Recorded as unresolved rather than
+assumed.
+<!-- /re-report -->
