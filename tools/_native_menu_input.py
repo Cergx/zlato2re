@@ -477,6 +477,53 @@ def _vars_pointer_sample(pid, keys=(("L23_zevfira_povtor", 10.0), ("HeroHasParty
     return report
 
 
+def _roster_container_sample(pid, name="L2_1.P143_Zemfira", window=64):
+    """Two-level pointer follow from a person name toward its container.
+
+    Level 1: bytes equal to the name string address (a record referencing the
+    name). Level 2: bytes equal to a level-1 referrer (a list holding that
+    record). Each level-2 referrer window is dumped so a count or size field
+    can be inspected. Read-only: PROCESS_VM_READ only.
+    """
+    k = C.WinDLL("kernel32", use_last_error=True)
+    k.ReadProcessMemory.argtypes = [W.HANDLE, C.c_void_p, C.c_void_p, C.c_size_t,
+                                    C.POINTER(C.c_size_t)]
+    k.ReadProcessMemory.restype = W.BOOL
+    handle = _process_open_read(pid)
+    report = {"pid": pid, "sampler": "two-level pointer follow, PROCESS_VM_READ only",
+              "name": name, "levels": []}
+    try:
+        names, chunks = _scan_process(handle, name.encode("ascii"), max_hits=4)
+        report["name_addresses"] = [hex(a) for a in names]
+        report["name_scan_chunks"] = chunks
+        level1 = []
+        for addr in names:
+            refs, _ = _scan_process(handle, struct.pack("<I", addr), max_hits=4)
+            level1.extend((addr, ref) for ref in refs)
+        report["level1"] = [{"name": hex(a), "record": hex(r)} for a, r in level1]
+        for addr, record in level1[:4]:
+            refs, _ = _scan_process(handle, struct.pack("<I", record), max_hits=4)
+            for ref in refs:
+                read_from = max(ref - window // 2, 0)
+                buf = C.create_string_buffer(window + 16)
+                read = C.c_size_t(0)
+                if not k.ReadProcessMemory(handle, C.c_void_p(read_from), buf,
+                                           window + 16, C.byref(read)):
+                    continue
+                data = buf.raw[: read.value]
+                dwords = [struct.unpack_from("<I", data, off)[0]
+                          for off in range(0, max(1, len(data) - 4), 4)]
+                report["levels"].append({
+                    "name": hex(addr), "record": hex(record), "container_hit": hex(ref),
+                    "window_start": hex(read_from),
+                    "dwords": [hex(v) for v in dwords[:12]],
+                    "small_ints": [v for v in dwords if v < 32],
+                    "raw_hex": data[:window].hex()})
+    finally:
+        C.WinDLL("kernel32").CloseHandle(handle)
+    return report
+
+
 def _process_open_read(pid):
     """Open a process for read-only sampling: VM_READ + query, no write rights."""
     k = C.WinDLL("kernel32", use_last_error=True)
@@ -789,6 +836,9 @@ def main():
                 })
             elif name == "DOUBLE":
                 sent = _double_click(hwnd, x, y)
+            elif name == "SAMPLE4":
+                sent = _roster_container_sample(game_pid)
+                manifest["roster_container_sample"] = sent
             elif name == "SAMPLE3":
                 sent = _vars_pointer_sample(
                     game_pid, keys=(("L2_1.P143_Zemfira", None),))

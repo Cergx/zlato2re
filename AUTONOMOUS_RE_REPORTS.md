@@ -30,3 +30,38 @@ All THREE canonical COMPLETED starts/reports 1450–1452 are archived VERBATIM a
 C097/C096 CLOSED PARTIAL unchanged. C095/C094/C093 remain CLOSED COMPLETED. Calculated CAPTURED/ADMITTED/PORT_ONLY; G2/G5/G6 and whole project incomplete; optimization UNMEASURED.
 UA-C023-ATTACH optional/dormant; UA-OMO-VERSION fulfilled; no user-only blocker.
 LOOP/roles/drivers/STOP/pause/mode/owner/input/protected roots unchanged; only operator clears STOP; C089 clearance is not perpetual.
+
+<!-- re-start {"iteration": 1470, "iteration_id": "Iteration1470", "cycle_id": "RE-C105", "started_utc": "2026-11-01T11:54:05.743714+00:00"} -->
+
+<!-- re-report {"iteration": 1470, "iteration_id": "Iteration1470", "cycle_id": "RE-C105", "outcome": "completed", "body_sha256": "794bb9b9cafc3b636d3ac53e83c1afe1948c31a0ed6c547c25235dc70617f957"} -->
+# Iteration 1470 — RE-C105 r1 roster container probe
+
+Outcome: COMPLETED (container located; roster still undecodable; no product
+change).
+
+## Method
+
+`SAMPLE4` / `_roster_container_sample`, read-only (`PROCESS_VM_READ`):
+level 1 finds bytes equal to the person-name string address (the record that
+references the name); level 2 finds bytes equal to that record address (the
+container that holds it); the container window is dumped as dwords and raw hex.
+
+## Result — run `…T115406Z-input-5f5e7634`, pid 9772
+
+- Name `L2_1.P143_Zemfira` at `0x3f1f160` (4 addresses found in the scan).
+- Level 1: record `0x3f1f108` references the name.
+- Level 2: container hit `0x3f0b648`; window from `0x3f0b628` holds
+  `0x0, 0x0, 0x3f1c638, 0x0, 0x3f19bf8, 0x0, 0x3f1f558, 0x3f1f088, 0x3f1f108, 0x0, 0x0, 0x0`
+  — several heap pointers including the person record at +32, **no count or
+  size field** in the dumped window.
+
+Roster membership therefore remains UNOBSERVABLE; the only MATCH fields stay
+`L23_zevfira_povtor = 10.0` and `HeroHasParty = 2.0` (iteration 1468), with
+policies, flags and spatial fields also unobservable.
+
+## Cleanup
+
+`COMPLETED`, `hkcu_restored: true`, `disposable_reset_after: true`,
+`cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
+`base`.
+<!-- /re-report -->

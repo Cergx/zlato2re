@@ -1,0 +1,29 @@
+{
+ "cycle": "RE-C105",
+ "iteration": 1470,
+ "group": 2,
+ "kind": "r1-native-roster-container",
+ "recorded_utc": "2026-11-01T11:55:20+00:00",
+ "outcome": "COMPLETED",
+ "change": "Input tool only: `SAMPLE4` step and `_roster_container_sample`, a two-level pointer follow (name string -> record -> container). Read-only (PROCESS_VM_READ only). No product code changed.",
+ "acceptance": {
+  "run": {"run_dir": "runs/20261101T115406.154433Z-input-5f5e7634", "pid": 9772, "steps": 11, "status": "COMPLETED"},
+  "method": "level 1: bytes equal to the name-string address (the record that references the person name); level 2: bytes equal to that record address (the container that holds it); each container window dumped as dwords and as raw hex",
+  "result": {
+   "name_addresses": ["0x3f1f160", "0x4461a7b", "0x102a6e8e", "0x103a2024"],
+   "level1": [{"name": "0x3f1f160", "record": "0x3f1f108"}],
+   "container_hit": "0x3f0b648",
+   "window_start": "0x3f0b628",
+   "dwords": ["0x0", "0x0", "0x3f1c638", "0x0", "0x3f19bf8", "0x0", "0x3f1f558", "0x3f1f088", "0x3f1f108", "0x0", "0x0", "0x0"],
+   "observation": "the container window holds several heap pointers, including the person record 0x3f1f108 at +32; no count or size field is visible in the dumped 64 bytes, so roster membership and length are not decoded"
+  },
+  "join_against_save2": [
+   {"field": "session_overrides.L23_zevfira_povtor", "port": 10.0, "native": 10.0, "status": "MATCH", "source": "iteration 1468"},
+   {"field": "session_overrides.HeroHasParty", "port": 2.0, "native": 2.0, "status": "MATCH", "source": "iteration 1468"},
+   {"field": "party_members", "port": ["L2_1.P143_Zemfira"], "native": null, "status": "UNOBSERVABLE", "reason": "container located but neither a count nor a membership flag is decoded"},
+   {"field": "policies / policy_flags / spatial", "port": "code1 / {} / viewer state", "native": null, "status": "UNOBSERVABLE"}
+  ],
+  "counts": {"runs": 1, "containers_found": 1, "decoded_new_fields": 0, "product_files_changed": 0, "tool_files_changed": 1}
+ },
+ "state_integrity": {"recorded_at_iteration": 1470, "state_lesson_count": 136, "state_max_lesson": 136}
+}
