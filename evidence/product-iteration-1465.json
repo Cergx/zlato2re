@@ -1,0 +1,26 @@
+{
+ "cycle": "RE-C103",
+ "iteration": 1465,
+ "group": 2,
+ "kind": "r1-hud-sweep-spellbar",
+ "recorded_utc": "2026-11-01T10:55:30+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product or tool change; three bounded HUD probes after the proven slot load.",
+ "acceptance": {
+  "runs": [
+   {"run_dir": "runs/20261101T105001.293911Z-input-55944231", "pid": 18128, "probe": "click (833,745)", "result": "no visible change"},
+   {"run_dir": "runs/20261101T105207.733368Z-input-878e71a1", "pid": 8128, "probe": "hover (740,745), (790,745), (860,745), (920,745) for 2.5 s each", "result": "no tooltip or label appeared"},
+   {"run_dir": "runs/20261101T105423.371228Z-input-bd3c7c7d", "pid": 18092, "probe": "click (545,748)", "result": "opens a spell description panel ('Вдохновение': Очки действия 10, Затраты энергии 7, Мудрость +1, Интеллект +1, Удача +1)"}
+  ],
+  "hud_map": {
+   "character": [30, 645],
+   "spellbook_open": [902, 745],
+   "spellbook_close": [960, 745],
+   "spell_slot_icon": [545, 748],
+   "menu_with_save": "not found"
+  },
+  "conclusion": "the bottom bar holds character, spellbook and spell-slot icons; none of the tested points opens a game menu with save entries. The character-screen tab row and the left panel remain untested.",
+  "counts": {"runs": 3, "buttons_tested": 3, "screens_reached": 1, "product_files_changed": 0}
+ },
+ "state_integrity": {"recorded_at_iteration": 1465, "state_lesson_count": 136, "state_max_lesson": 136}
+}

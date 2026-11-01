@@ -95,3 +95,36 @@ game menu with save entries still unlocated.
 `cleanup_errors: []`, no artifacts; no GoldenLand/DXWnd process remains;
 `work` equals `base`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1465, "iteration_id": "Iteration1465", "cycle_id": "RE-C103", "started_utc": "2026-11-01T10:50:01.137285+00:00"} -->
+
+<!-- re-report {"iteration": 1465, "iteration_id": "Iteration1465", "cycle_id": "RE-C103", "outcome": "completed", "body_sha256": "725c1a61073845590c848636afd6d61b016c3a9d988330c1a1b19cb4f4e4a1fa"} -->
+# Iteration 1465 — RE-C103 r1 HUD sweep (bottom bar)
+
+Outcome: COMPLETED (three bounded probes; no product change).
+
+## Probes
+
+| run | pid | probe | result |
+|---|---|---|---|
+| `…T105001Z-input-55944231` | 18128 | click (833,745) | no visible change |
+| `…T105207Z-input-878e71a1` | 8128 | hover 740/790/860/920 at y 745 for 2.5 s each | no tooltip or label |
+| `…T105423Z-input-bd3c7c7d` | 18092 | click (545,748) | opens a spell description panel — "Вдохновение": Очки действия 10, Затраты энергии 7, Мудрость +1, Интеллект +1, Удача +1 |
+
+## HUD map
+
+- character `(30,645)`
+- spellbook open `(902,745)` / close `(960,745)`
+- spell slot icon `(545,748)`
+- **game menu with save entries: not found**
+
+The bottom bar holds character, spellbook and spell-slot icons; the
+character-screen tab row and the left panel remain untested. No save flow was
+attempted, and no mouse click opened a menu.
+
+## Cleanup
+
+All three runs `COMPLETED`, `hkcu_restored: true`,
+`disposable_reset_after: true`, `cleanup_errors: []`; no GoldenLand/DXWnd
+process remains; `work` equals `base`.
+<!-- /re-report -->
