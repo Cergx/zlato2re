@@ -54,3 +54,50 @@ without a recorded reason.
 
 696 → **697 tests OK**; floor for `test_sdb_content_layer.py` raised 9 → 10.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1522, "iteration_id": "Iteration1522", "cycle_id": "RE-C116", "started_utc": "2026-11-01T21:33:57.301176+00:00"} -->
+
+<!-- re-report {"iteration": 1522, "iteration_id": "Iteration1522", "cycle_id": "RE-C116", "outcome": "completed", "body_sha256": "dcaa0338dd734de320ac1222b92244d50fe2cd948fd15f682fbc3e0d81957c8d"} -->
+# Iteration 1522 — RE-C116 r1: value tokens expand from the save
+
+Outcome: COMPLETED (product change; suite 699 OK).
+
+## The evidence
+
+| source | content |
+|---|---|
+| save BT_VARS (slot1) | `money` 62333.0, `price` 0.0, `race_race` 0.0 |
+| phrase table | `%%money` in 6913, 16325; `%%price` in 16305; `%%race_race` in 10258, 10260, 10261 |
+
+The token names match the save variable names exactly, so the port no longer has
+to refuse them outright.
+
+## Product change
+
+- `replay/dialogue_text.py`: `expand_native_tokens(text, hero_name, values=None)`
+  and `expand_native_lines(lines, hero_name, values=None)`;
+  `SAVE_VALUE_TOKENS = ('money', 'price', 'race_race')`;
+  `format_value_token` renders **only integral values** (PORT_ONLY — the native's
+  numeric format is UNKNOWN) and raises otherwise.
+- `replay/input_play.py`: `_expand_zemfira_lines` accepts `save_values`, and
+  `_calculated_zemfira_page` passes the save rows it already had.
+
+| case | result |
+|---|---|
+| `… %%money  монет.` + `{money: 62333.0}` | `… 62333  монет.` |
+| same text, no value supplied | `UnsupportedDialogueToken` |
+| `%%price` with 1.5 | raises — formatting not guessed |
+| `%%price` with 0.0 | `0` |
+
+## Tests
+
+`tests/test_dialogue_text.py` is now 14 checks (floor 14).
+
+Suite: 697 → **699 tests OK**.
+
+## Limits
+
+None of the six token-bearing phrases is on the Zemfira RL_5 graph, so today this
+is capability rather than a visible difference: it removes the dead end where such
+a page would previously have raised and shown nothing.
+<!-- /re-report -->

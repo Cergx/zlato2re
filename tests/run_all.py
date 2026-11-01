@@ -96,7 +96,7 @@ FLOORS = {
     'test_zemfira_terminal.py': 35,
     'test_dialogue_keyboard_choices.py': 5,
     'test_live_companion_order.py': 6,
-    'test_dialogue_text.py': 12,
+    'test_dialogue_text.py': 14,
     'test_ally_policy.py': 14,
     'test_hero_record.py': 16,
     'test_hero_effective.py': 23,

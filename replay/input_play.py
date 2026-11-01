@@ -5930,7 +5930,7 @@ def apply_zemfira_branch(state, calculated):
 
 
 def _expand_zemfira_lines(source_lines, hero_name=None, area_key='RL_5',
-                         slot=1):
+                         slot=1, save_values=None):
     """The presented page text: the native token expansion.
 
     The hero name comes from the ADMITTED CAPTURE with its session scope, so
@@ -5938,9 +5938,9 @@ def _expand_zemfira_lines(source_lines, hero_name=None, area_key='RL_5',
     value, an unsupported packaged token or a wrong-context capture fails
     closed and the page is not published with a guessed expansion.
     """
-    from dialogue_text import (AdmittedCaptureError, UnsupportedDialogueToken,
-                               expand_native_lines, load_admitted_hero_name,
-                               token_names)
+    from dialogue_text import (AdmittedCaptureError, SAVE_VALUE_TOKENS,
+                               UnsupportedDialogueToken, expand_native_lines,
+                               load_admitted_hero_name, token_names)
     if hero_name is None and not any(token_names(line) for line in source_lines):
         # No packaged token in this text: the admitted value is not needed
         # and the page does not depend on it.
@@ -5962,8 +5962,15 @@ def _expand_zemfira_lines(source_lines, hero_name=None, area_key='RL_5',
         hero_name = admitted['hero_name']
     if not isinstance(hero_name, str) or not hero_name:
         raise ValueError('the admitted hero name is missing')
+    # Value tokens ('%%money', '%%price', '%%race_race') are expanded from the
+    # admitted save's OWN variables when the caller supplied them; a token with
+    # no admitted value still fails closed.
+    values = {}
+    for name in SAVE_VALUE_TOKENS:
+        if name in (save_values or {}):
+            values[name] = save_values[name]
     try:
-        return expand_native_lines(source_lines, hero_name)
+        return expand_native_lines(source_lines, hero_name, values)
     except UnsupportedDialogueToken as error:
         raise ValueError('the packaged dialogue text is not expandable: %s'
                          % error) from error
@@ -6013,7 +6020,8 @@ def _calculated_zemfira_page(pak_scripts, pak_sdb, save_rows,
     # native expansion of the admitted session value. The raw text stays
     # separately attributable in the page record.
     source_lines = [text for _key, text in rows]
-    lines = _expand_zemfira_lines(source_lines, hero_name)
+    lines = _expand_zemfira_lines(source_lines, hero_name,
+                                  save_values=save_rows)
     return {
         'title': 'calculated from compiled Zemfira CScript',
         'speaker': ZEMFIRA_DISPLAY_NAME,

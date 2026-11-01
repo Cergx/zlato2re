@@ -85,6 +85,25 @@ class TokenContractTests(unittest.TestCase):
         with self.assertRaises(UnsupportedDialogueToken):
             expand_native_lines(['%%HeroName', '%%money'], ADMITTED)
 
+    def test_value_tokens_expand_from_admitted_save_values(self):
+        """A value token expands only with a supplied save value."""
+        from dialogue_text import expand_native_tokens
+        text = 'Конечно. Вот ваши дивиденды. %%money  монет.'
+        self.assertEqual(
+            expand_native_tokens(text, 'Cergx', {'money': 62333.0}),
+            'Конечно. Вот ваши дивиденды. 62333  монет.')
+        with self.assertRaises(UnsupportedDialogueToken):
+            expand_native_tokens(text, 'Cergx')
+
+    def test_non_integral_value_token_fails_closed(self):
+        """The native numeric format is unknown, so only integers render."""
+        from dialogue_text import expand_native_tokens
+        with self.assertRaises(UnsupportedDialogueToken):
+            expand_native_tokens('Цена %%price', 'Cergx', {'price': 1.5})
+        self.assertEqual(
+            expand_native_tokens('Цена %%price', 'Cergx', {'price': 0.0}),
+            'Цена 0')
+
 
 if __name__ == '__main__':
     unittest.main()

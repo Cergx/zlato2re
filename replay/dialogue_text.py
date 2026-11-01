@@ -47,30 +47,69 @@ def token_names(text):
     return _TOKEN_RE.findall(text)
 
 
-def expand_native_tokens(text, hero_name):
+#: Value tokens whose runtime value the admitted save DOES carry, keyed by the
+#: save's own variable name. Measured on the configured slot1 save: BT_VARS
+#: holds `money` (62333.0), `price` (0.0) and `race_race` (0.0), and the phrase
+#: table uses exactly those three names after the '%%' marker.
+SAVE_VALUE_TOKENS = ('money', 'price', 'race_race')
+
+#: The native's numeric formatting for a value token was not recovered, so a
+#: value is rendered only when it is an exact integer. Anything else fails
+#: closed rather than inventing a decimal representation.
+def format_value_token(value):
+    """Render one stored variable as token text, or raise.
+
+    PORT_ONLY: the native formats these tokens itself and its formatting is
+    UNKNOWN here, so only integral values are rendered and they are rendered
+    without a decimal point.
+    """
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise UnsupportedDialogueToken('value token is not a number')
+    if isinstance(value, float):
+        if value != int(value):
+            raise UnsupportedDialogueToken(
+                'value token is not integral; native formatting is unknown')
+        value = int(value)
+    return str(value)
+
+
+def expand_native_tokens(text, hero_name, values=None):
     """Expand the packaged '%%' tokens the way the native dialogue server does.
 
-    The 'HeroName' token becomes the admitted session value. Any other token
-    is a value token whose runtime value this port does not have, so it fails
-    closed instead of being replaced by a guess.
+    The 'HeroName' token becomes the admitted session value. A value token is
+    expanded only when the caller supplies its value from the admitted save
+    (`values`, keyed case-insensitively). Any other token fails closed instead
+    of being replaced by a guess.
     """
     if not isinstance(text, str):
         raise UnsupportedDialogueToken('the packaged text is not a string')
     if not isinstance(hero_name, str) or not hero_name:
         raise UnsupportedDialogueToken('the admitted hero name is missing')
+    lookup = {}
+    for name, value in (values or {}).items():
+        lookup[str(name).casefold()] = format_value_token(value)
     for name in token_names(text):
-        if name.casefold() != HERO_NAME_TOKEN.casefold():
+        if name.casefold() == HERO_NAME_TOKEN.casefold():
+            continue
+        if name.casefold() not in lookup:
             raise UnsupportedDialogueToken(
                 'unsupported packaged token %r' % (TOKEN_MARKER + name,))
-    expanded = _TOKEN_RE.sub(lambda match: hero_name, text)
+
+    def _replace(match):
+        name = match.group(1)
+        if name.casefold() == HERO_NAME_TOKEN.casefold():
+            return hero_name
+        return lookup[name.casefold()]
+
+    expanded = _TOKEN_RE.sub(_replace, text)
     if TOKEN_MARKER in expanded:
         raise UnsupportedDialogueToken('an unexpanded token marker remains')
     return expanded
 
 
-def expand_native_lines(lines, hero_name):
+def expand_native_lines(lines, hero_name, values=None):
     """Expand every packaged line, or fail closed on the first unsupported one."""
-    return [expand_native_tokens(line, hero_name) for line in lines]
+    return [expand_native_tokens(line, hero_name, values) for line in lines]
 
 
 class AdmittedCaptureError(ValueError):
