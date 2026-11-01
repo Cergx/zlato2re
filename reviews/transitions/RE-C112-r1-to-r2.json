@@ -1,0 +1,67 @@
+{
+ "acceptance_met": false,
+ "archives": [
+  {
+   "kind": "reports",
+   "path": "reviews/archive/RE-C112/iteration-reports-before-r2.md",
+   "sha256": "ffec1ee41bd445cdbdb5d84c43d43be2f4881dfbefdfe6cd164dcfb66f4d2632"
+  },
+  {
+   "kind": "task_plan",
+   "path": "reviews/archive/RE-C112/task-plan-r1.md",
+   "sha256": "6f93000c3c05e9f84b84403c67e3784fed2a2e79c0628c9339b5fe94fb2f5058"
+  }
+ ],
+ "baseline_iteration": 1491,
+ "canonical_reports": [
+  {
+   "body_sha256": "4a138260da7913f60d244b0f7630ff377fd1cf39c3b2fd64b4d5d51ebd7d87fc",
+   "outcome": "completed"
+  },
+  {
+   "body_sha256": "f02b4ad6eee39bb8811c193d25b8d3b6e27a9cca6f15c45b02292256698c964b",
+   "outcome": "completed"
+  },
+  {
+   "body_sha256": "824dd4d425756ddf42762f4f9b4927c3bc5917664f25564beb9849e9feae6c97",
+   "outcome": "completed"
+  }
+ ],
+ "counted_iterations": 3,
+ "cycle_hard_max": 10,
+ "cycle_id": "RE-C112",
+ "cycle_remains_open": true,
+ "decision": "revise_approach",
+ "disposition_path": "reviews/archive/RE-C112/revision1-closure.json",
+ "disposition_sha256": "93e1bda04671a224cae3969014f1bbaad88ed7299376611152fc4f43187e8e30",
+ "global_plan_sha256": "d56a5d7443b26c2ba79aa9c44d4943d6c678f355b2b6e4fe0e669d59acee368a",
+ "kind": "in_cycle_plan_revision",
+ "next_cycle": "RE-C112",
+ "next_iteration": 1495,
+ "next_plan_sha256": "c8f429b48681da20b3ca324ddaf22f596da1542b7309e36fa6748bc1b2fc6e68",
+ "next_revision": 2,
+ "preserved_iterations": [
+  1492,
+  1493,
+  1494
+ ],
+ "project_complete": false,
+ "recovery_path": "reviews/transitions/RE-C112-r1-to-r2.pre-revision.json",
+ "remaining_in_cycle": 7,
+ "reporter_input_path": null,
+ "reporting_required": false,
+ "reports_reset": false,
+ "reports_sha256": "9c5076798543a4580223f25b2603404bda20c69d7e072a7616d7463ecbe6c1f6",
+ "review_baseline": 1494,
+ "review_budget": 3,
+ "review_by_iteration": 1497,
+ "review_path": "reviews/review-RE-C112-r1.md",
+ "review_sha256": "68e5d1e87b65bd5a1f3ebc5f4cbfe81bea9ecbb2ea949fca579b40038d79f981",
+ "reviewer_did_not_activate_revise_dispatch_start_product_test_build_commit": true,
+ "schema": 1,
+ "status": "ready",
+ "superseded_revision": 1,
+ "transition_id": "RE-C112-r1-to-r2",
+ "user_actions_sha256": "57f9632b4281d0185755d09c1aa566b1da913c1bb9f5d8acc855e1cfff84effa",
+ "user_only_blocker": null
+}

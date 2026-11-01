@@ -1,4 +1,13 @@
-# Autonomous RE global plan (RE-C111 closed — RE-C112 active)
+# Autonomous RE global plan (RE-C112 r1 reviewed — r2 active)
+
+**RE-C112 r1 review → r2/G2/N3**, `revise_approach`, acceptance_met:false, cycle_closed:false, project_complete:false. Preserve ALL THREE canonical COMPLETED starts/reports 1492–1494 with every start/report, original baseline 1491, new review baseline 1494, cycle 3/10, seven ceiling starts remaining; new interval 0/3, next 1495, review by 1497.
+
+1492 static chain join: `0x12040CF4` is an 8-case command dispatcher, `0x12047C4C` is the id-keyed registry key setter — no modifier add on the reader path across 388,301 decoded instructions. 1493 BT_HERO body framing exact (`859903 + 12 + 51359 = 911274`): displayed reputation 47 stored as keyed type-65 record `[-1,47,25,65,0]` at body 27,280 while the sheet dword +0x28 holds 51; the family is keyed (B), not stat-indexed. 1494 tag table `0x1408FF64` with strings `BT_VARS` `0x1408FF7C` / `BT_HERO` `0x1408FFAC` and five true-boundary xrefs; both BT_HERO sites are chunk dispatchers through the per-tag vtable call `[ebx+4]` on `[eax+0x28]` — the writer sits one vtable hop away. Plus the `prev_insn_end_ok` method correction (False at all five true-boundary Server.dll sites). Zero product files changed in all three starts; zero defects. Optimization UNMEASURED.
+
+Honest limit: per-tag vtable target and type-65 record writer VA unbound; keyed-B write offsets and input values unexplained; the port has no derived-sheet or keyed-record counterpart; policies/policy_flags and spatial fields have no byte decode; no actor/AI/audio claim; G2/G5/G6 and the whole project remain incomplete.
+
+Review: `reviews/review-RE-C112-r1.md`. Verbatim superseded r1 plan/pre-r2 reports/OPEN-cycle disposition: `reviews/archive/RE-C112/`. Recovery: `reviews/transitions/RE-C112-r1-to-r2.pre-revision.json`. Ready REVISION receipt LAST: `reviews/transitions/RE-C112-r1-to-r2.json`. Default verifies authentic bridge/actual agent_id and verify-revision, preserves 1492–1494 canonical COMPLETED bodies, Iteration1411/history/136 lessons and all accounting, aligns sole STATE/NEXT at 1494, then revises to r2/G2/N3. No closed-cycle activate, REPORTS reset or reporter. C111 CLOSED PARTIAL finalr1 preserved; C110 CLOSED PARTIAL finalr2; C109/C108/C107/C106/C105 PARTIAL, C104 COMPLETED, C103 PARTIAL, C102 COMPLETED, C101 PARTIAL, C100/C099/C098 COMPLETED preserved. No reviewer activate/dispatch/stage/commit.
+
 
 **RE-C111 r1 review → close PARTIAL finalr1/G2, acceptance_met:false, cycle_closed:true, project_complete:false.** Preserve BOTH canonical COMPLETED starts/reports 1490–1491 verbatim; no failed/partial/interrupted/research-only/unfinished IDs. Original baseline 1489, final review baseline 1489, counted 2/10 (interval 2/3), eight ceiling starts intentionally unused. No r2.
 

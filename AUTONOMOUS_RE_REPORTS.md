@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C112","revision":1,"review_baseline":1491,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C112","revision":2,"review_baseline":1494,"N":3} -->
 
 # Active autonomous RE iteration reports
 
@@ -47,7 +47,7 @@ C100 CLOSED COMPLETED finalr1 at 3/10, acceptance_met:true (full native route 88
 C099 CLOSED COMPLETED finalr1 at 2/10, acceptance_met:true.
 Both canonical COMPLETED starts/reports 1453–1454 are archived VERBATIM and byte-verified BEFORE the C100 genuine-cycle active-file initialization. Interval 2/3; eight ceiling starts intentionally unused. No prior revision closure exists for C099.
 
-PLANNED distinct outcome (r1): with NO game launch, NO input, NO debugger attach and NO memory writes, statically join the `0x1209C29B` post-reader path and the `0x12040CF4`/`0x12047C4C` downstream chain and join the observed read set against the modifier hypothesis over the observable subset; product change only on a bounded defect with a stated visible contract (expected: none); an unbound modifier set after the bounded static join closes partial with the exact reason. Do not repeat C111's INT3 watch shape or C110's static reader/caller/census shapes. The 1454 consumer acceptance, the C100 vicinity/differential, the C101 detector/negatives, the C102 onward leg plus keyboard/mouse contracts, the C103 HUD map and the C104/C105/C106/C107/C108/C109/C110/C111 joins stand and are not recertified; reuse them as producers.
+PLANNED same-outcome revision (r2, revised approach): from the anchored 1494 dispatcher sites (`0x14031DBA` read side, `0x140324CC` write side), resolve the per-tag vtable target behind `[ebx+4]` on `[eax+0x28]` through the `0x14027F7C` lookup chain and locate the type-65 record writer (function VA, keyed-B write offsets, input values) with section-mapped queries and an exact positive control for every zero claim; recover the small vtable-object producer first if that blocks target resolution, recording it as a producer, not as consumer acceptance; product change only on a bounded defect with a stated visible contract (expected: none); an unbound writer after the bounded queries closes partial with the exact reason. Do not repeat 1492's chain-window scan or 1493's body-enumeration shapes. The 1454 consumer acceptance, the C100 vicinity/differential, the C101 detector/negatives, the C102 onward leg plus keyboard/mouse contracts, the C103 HUD map and the C104/C105/C106/C107/C108/C109/C110/C111/C112-r1 joins stand and are not recertified; reuse them as producers.
 
 C098 CLOSED COMPLETED finalr2 at 3/10, acceptance_met:true.
 All THREE canonical COMPLETED starts/reports 1450–1452 are archived VERBATIM and byte-verified BEFORE the C099 genuine-cycle active-file initialization. Intervals 2+1; seven ceiling starts intentionally unused. Prior revision1 closure remains cycle_closed:false.
