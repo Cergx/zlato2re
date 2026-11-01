@@ -1,0 +1,32 @@
+{
+ "cycle": "RE-C100",
+ "iteration": 1456,
+ "group": 2,
+ "kind": "r1-native-reunion-close",
+ "recorded_utc": "2026-11-01T08:52:40+00:00",
+ "outcome": "COMPLETED",
+ "change": "Input tool only: tools/_native_menu_input.py gained a TALK step that locates the magenta NPC sprite in the live frame (_npc_head) and double-clicks its head, falling back to a fixed point when the window holds fewer than 8 matches. Product code unchanged.",
+ "acceptance": {
+  "runs": {
+   "reunion_page": {"run_dir": "runs/20261101T084148.409399Z-input-502bc58a", "pid": 17788, "steps": 8, "frame": "runs/20261101T084148.409399Z-input-502bc58a/screenshots/step-007-TALK.png", "talk": {"located": true, "client_point": [800, 363], "hits": 26}},
+   "reunion_close": {"run_dir": "runs/20261101T084851.713950Z-input-49cd3f89", "pid": 8028, "steps": 9, "page_frame": "runs/20261101T084851.713950Z-input-49cd3f89/screenshots/step-007-TALK.png", "close_frame": "runs/20261101T084851.713950Z-input-49cd3f89/screenshots/step-008-DRAG.png"},
+   "missed_retalk": {"run_dir": "runs/20261101T084424.334712Z-input-94729029", "pid": 11068, "steps": 8, "note": "located point had drifted; the double-click hit ground and no page opened"}
+  },
+  "native_route_executed": ["886", "6645", "899", "900", "15090", "15088"],
+  "native_pages": {
+   "886": {"say": "О чем ты хотел поговорить?", "answers": [892, 6645, 4391], "frame": "runs/20261101T081729.678031Z-input-33adab7b/screenshots/step-004-DOUBLE.png"},
+   "899": {"say": "Как скажешь, Серж. Только возвращайся, ладно?", "answers": [900], "frame": "runs/20261101T082046.362099Z-input-d49a48ca/screenshots/step-005-DRAG.png"},
+   "15090": {"say": "Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.", "answers_text": ["Конечно. Я буду рад видеть тебя рядом с собой."], "authored_selectable_key": 15088, "match": "text equals the port page 15090 lines", "frame": "runs/20261101T084851.713950Z-input-49cd3f89/screenshots/step-007-TALK.png"},
+   "15088_close": {"observed": "selecting the 15090 answer closed the dialogue; the party panel then shows the hero and Zemfira", "frame": "runs/20261101T084851.713950Z-input-49cd3f89/screenshots/step-008-DRAG.png"}
+  },
+  "differential_update": {
+   "party_members": {"port": ["L2_1.P143_Zemfira"], "native": "party panel holds Zemfira after the 15088 close; she follows the hero and owns the reunion page", "status": "MATCH_OBSERVED"},
+   "page_15090": {"port_lines": ["Рада тебя видеть, парень... Если ты не против, я хотела бы пойти с тобой.", "Конечно. Я буду рад видеть тебя рядом с собой."], "native": "identical text", "status": "MATCH"},
+   "page_15088_close": {"port": "D_CloseDialog(0) with L23_zevfira_povtor=10.0", "native": "dialogue closes on the 15090 answer", "status": "MATCH_BEHAVIOURAL"},
+   "persisted_values": {"source": "Saves/slot1.sav sha256 a52e2e8018…", "L23_zevfira_povtor": 10.0, "HeroHasParty": 2.0, "status": "MATCH_PRIOR_ITERATION"}
+  },
+  "not_observed": ["completed-state re-entry to page 886 after the close (the follow-up TALK moved the hero instead of opening a page)", "native save written after the close (the harness resets work)", "roster/policy bytes inside the native save"],
+  "counts": {"runs": 3, "native_pages_reached": 4, "product_files_changed": 0, "tool_files_changed": 1}
+ },
+ "state_integrity": {"recorded_at_iteration": 1456, "state_lesson_count": 136, "state_max_lesson": 136}
+}

@@ -117,3 +117,59 @@ with the same mtime. Run outputs stay under `runs/`; no save was written.
 Probe record: `runs/iteration1455-c100-native-probe/probe.json`;
 evidence: `evidence/product-iteration-1455.json`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1456, "iteration_id": "Iteration1456", "cycle_id": "RE-C100", "started_utc": "2026-11-01T08:40:20.106297+00:00"} -->
+
+<!-- re-report {"iteration": 1456, "iteration_id": "Iteration1456", "cycle_id": "RE-C100", "outcome": "completed", "body_sha256": "0e081c17fb1b877cdf4f4c891a13cc0fa07e84281470b08426c54246f4e70968"} -->
+# Iteration 1456 — RE-C100 r1 native reunion close
+
+Outcome: COMPLETED. Product code unchanged; one input-tool step added.
+
+## Tool
+
+`tools/_native_menu_input.py` gained `TALK` (optionally `TALK@x:y`). It grabs
+the live frame and runs `_npc_head`, which finds Zemfira's magenta top
+(`r>150, b>110, g<110, r-g>60, b-g>40`, party portrait excluded) and returns
+the head point above the cluster; fewer than 8 matches falls back to the given
+point and records `located: false`. Needed because her sprite drifts when the
+hero walks and after a removed member re-joins: the fixed coordinate from
+1455 missed.
+
+## Native route
+
+Three disposable runs, real pointer input in the verified foreground window:
+
+| run | pid | steps | result |
+|---|---|---|---|
+| `…T084148Z-input-502bc58a` | 17788 | 8 | `TALK` located `[800,363]` (26 hits) → page **15090** open |
+| `…T084424Z-input-94729029` | 11068 | 8 | located point had drifted; double-click hit ground, no page |
+| `…T084851Z-input-49cd3f89` | 8028 | 9 | page **15090** (step 7), answer click (step 8) **closes it** |
+
+Full native route now executed end to end: **886 → 6645 → 899 → 900 → 15090 →
+15088**. Page 15090 says "Рада тебя видеть, парень... Если ты не против, я
+хотела бы пойти с тобой." with "Конечно. Я буду рад видеть тебя рядом с
+собой." — character-for-character the port's 15090 lines, whose selectable
+key is 15088. After the close the party panel shows the hero and Zemfira.
+
+## Differential effect
+
+- `party_members`: port `[L2_1.P143_Zemfira]`; native panel holds Zemfira
+  after the 15088 close → MATCH, observed rather than inferred.
+- `page_15090` text and the 15088 close: MATCH.
+- Persisted `L23_zevfira_povtor = 10.0` and `HeroHasParty = 2.0` remain
+  byte-verified from the configured save (iteration 1455).
+- `policies`, `policy_flags`, spatial fields: still UNOBSERVABLE.
+
+## Not observed
+
+- Completed-state re-entry to page 886 after the close: the follow-up `TALK`
+  moved the hero instead of opening a page. That is iteration 1457's target.
+- A native save written after the close (the harness resets `runtime/
+  disposable/work` after each run, so no post-close `.sav` exists to read).
+
+## Cleanup
+
+All three runs `COMPLETED`, `hkcu_restored: true`,
+`disposable_reset_after: true`, `cleanup_errors: []`; no GoldenLand/DXWnd
+process remains; `work` equals `base`. Outputs under `runs/`.
+<!-- /re-report -->

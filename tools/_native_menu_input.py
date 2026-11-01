@@ -1,8 +1,10 @@
 """Bounded GoldenLand GUI-input runner that records frame changes.
 
-Launches the project-local disposable DXWnd/game, focuses the GX-Class window,
-waits for real content, then sends scripted input steps and captures a frame
-after each. Records frame statistics and pixel deltas.
+Launches the project-local disposable DXWnd/game and focuses the GX-Class window.
+Optionally starts clicking the client center only after the content-ready gate,
+then clicks every 0.25 s until the main-menu visual gate. Point clicks use the
+verified move-and-hold sequence. Numbered-key injection is available, but a
+game-side reply transition must be visibly confirmed.
 Restores HKCU and the disposable tree.
 """
 from __future__ import annotations
@@ -29,7 +31,9 @@ from automation.lifecycle import focus, norm, parent_map, stable_game_windows, t
 from automation.render_capture import (_INPUT, _is_child, _key_event, _profile_mapping,
                                        _reg_snapshot, _restore_registry, _validate_client)
 
-VK = {"ESC": 0x1B, "ENTER": 0x0D, "SPACE": 0x20, "UP": 0x26, "DOWN": 0x28,
+VK = {"0": 0x30, "1": 0x31, "2": 0x32, "3": 0x33, "4": 0x34,
+      "5": 0x35, "6": 0x36, "7": 0x37, "8": 0x38, "9": 0x39,
+      "ESC": 0x1B, "ENTER": 0x0D, "SPACE": 0x20, "UP": 0x26, "DOWN": 0x28,
       "LEFT": 0x25, "RIGHT": 0x27, "F1": 0x70, "TAB": 0x09}
 VK_SHIFTED = {"UP": 0x38, "DOWN": 0x50, "LEFT": 0x4B, "RIGHT": 0x4D, "ENTER": 0x1C, "SPACE": 0x1E}
 
@@ -84,7 +88,9 @@ def _delta(previous, current):
     return {"changed_ratio": round(changed / 3072.0, 6)}
 
 
-SCANCODE = {"ESC": 0x01, "BACK": 0x0E, "TAB": 0x0F, "ENTER": 0x1C, "SPACE": 0x39,
+SCANCODE = {"0": 0x0B, "1": 0x02, "2": 0x03, "3": 0x04, "4": 0x05,
+            "5": 0x06, "6": 0x07, "7": 0x08, "8": 0x09, "9": 0x0A,
+            "ESC": 0x01, "BACK": 0x0E, "TAB": 0x0F, "ENTER": 0x1C, "SPACE": 0x39,
             "A": 0x1E, "D": 0x20, "W": 0x11, "S": 0x1F,
             "Q": 0x10, "E": 0x12, "R": 0x13, "F": 0x21, "C": 0x2E, "X": 0x2D, "V": 0x2F,
             "UP": 0x48, "LEFT": 0x4B, "RIGHT": 0x4D, "DOWN": 0x50, "F1": 0x3B}
@@ -144,7 +150,7 @@ def _window_title(hwnd):
 
 
 def _send(name, count=1):
-    """Send a virtual key only; scan-code flags were mis-encoded and produced no game response."""
+    """Send virtual-key down/up events, including top-row dialogue digits."""
     user32 = C.WinDLL("user32", use_last_error=True)
     user32.SendInput.argtypes = [W.UINT, C.c_void_p, C.c_int]
     user32.SendInput.restype = W.UINT
@@ -158,40 +164,53 @@ def _send(name, count=1):
         raise RuntimeError(f"SendInput inserted {sent}/{expected} events for {name}")
     return {"key": name, "vk": f"0x{vk:02X}", "events": sent, "count": count}
 
-def _click(hwnd, x=None, y=None, delay=0.08):
-    """Click a client-relative point; the menu is a DirectDraw UI driven by the mouse."""
-    from automation.render_capture import _MOUSEINPUT
+def _click(hwnd, x=None, y=None):
+    """Use the verified move-and-hold mouse sequence for an ordinary click."""
+    return _move_and_click(hwnd, x, y)
 
-    user32 = C.WinDLL("user32", use_last_error=True)
-    user32.SendInput.argtypes = [W.UINT, C.c_void_p, C.c_int]
-    user32.SendInput.restype = W.UINT
-    user32.GetForegroundWindow.restype = W.HWND
-    user32.ClientToScreen.argtypes = [W.HWND, C.POINTER(W.POINT)]
-    user32.ClientToScreen.restype = W.BOOL
-    user32.SetCursorPos.argtypes = [C.c_int, C.c_int]
-    user32.SetCursorPos.restype = W.BOOL
-    if user32.GetForegroundWindow() != hwnd:
-        raise RuntimeError("refusing click: target window is not foreground")
-    client_origin = W.POINT(0, 0)
-    user32.ClientToScreen(hwnd, C.byref(client_origin))
-    point = W.POINT(client_origin.x + (x or 0), client_origin.y + (y or 0))
 
-    def event(flags):
-        item = _INPUT()
-        item.type = 0
-        item.mi = _MOUSEINPUT(0, 0, 0, flags, 0, 0)
-        return item
+def _startup_click(hwnd, state, started):
+    click_started_at = time.monotonic()
+    sent = _move_and_click(hwnd, *state["client_point"], hold=0.35, steps=6)
+    if (sent["move_events"], sent["down_events"], sent["up_events"]) != (6, 1, 1):
+        raise RuntimeError(f"incomplete startup mouse click event sequence: {sent}")
+    elapsed = time.perf_counter() - started
+    times = state["times"]
+    times.append(elapsed)
+    record = state["record"]
+    record.update(count=len(times),
+                  first_monotonic_s=round(times[0], 3),
+                  last_monotonic_s=round(elapsed, 3),
+                  move_events_total=record["move_events_total"] + sent["move_events"],
+                  left_down_events_total=record["left_down_events_total"] + sent["down_events"],
+                  left_up_events_total=record["left_up_events_total"] + sent["up_events"])
+    if len(times) == 1:
+        record["first_click_started_after_content_ready_s"] = round(
+            click_started_at - state["content_ready_at"], 3)
+        record["first_click_completed_after_content_ready_s"] = round(
+            time.monotonic() - state["content_ready_at"], 3)
+    state["next_click_at"] += state["interval_s"]
+    now = time.monotonic()
+    if state["next_click_at"] <= now:
+        state["next_click_at"] = now + state["interval_s"]
 
-    user32.SetCursorPos(point.x, point.y)
-    time.sleep(delay)
-    if user32.SendInput(2, (_INPUT * 2)(event(0x0002), event(0x0004)), C.sizeof(_INPUT)) != 2:
-        raise RuntimeError("SendInput inserted fewer than 2 mouse events")
-    return {"key": "CLICK", "screen_point": [point.x, point.y],
-            "client_point": [x or 0, y or 0], "events": 2, "count": 1}
+
+def _wait_startup_clicks(hwnd, state, started, duration):
+    if state is None:
+        time.sleep(duration)
+        return
+    deadline = time.monotonic() + duration
+    while time.monotonic() < deadline:
+        now = time.monotonic()
+        if now >= state["next_click_at"]:
+            _startup_click(hwnd, state, started)
+            continue
+        time.sleep(min(deadline, state["next_click_at"]) - now)
+
 
 
 def _move_and_click(hwnd, x, y, hold=0.35, steps=6):
-    """Walk the cursor in steps, then press and hold; a bare click may be swallowed entirely."""
+    """Move the cursor to a target and click; a bare click may be swallowed entirely."""
     from automation.render_capture import _MOUSEINPUT
 
     user32 = C.WinDLL("user32", use_last_error=True)
@@ -232,9 +251,71 @@ def _move_and_click(hwnd, x, y, hold=0.35, steps=6):
     pressed = user32.SendInput(1, C.pointer(button(True)), C.sizeof(_INPUT))
     time.sleep(hold)
     released = user32.SendInput(1, C.pointer(button(False)), C.sizeof(_INPUT))
-    return {"key": "DRAG", "screen_point": [end.x, end.y],
+    return {"key": "CLICK", "screen_point": [end.x, end.y],
             "client_point": [x or 0, y or 0], "move_events": moved,
             "down_events": pressed, "up_events": released, "hold_s": hold, "count": 1}
+
+def _double_click(hwnd, x, y, steps=6):
+    """Move to a client point, then send two left clicks inside Windows' double-click time."""
+    from automation.render_capture import _MOUSEINPUT
+
+    user32 = C.WinDLL("user32", use_last_error=True)
+    user32.SendInput.argtypes = [W.UINT, C.c_void_p, C.c_int]
+    user32.SendInput.restype = W.UINT
+    user32.GetForegroundWindow.restype = W.HWND
+    user32.ClientToScreen.argtypes = [W.HWND, C.POINTER(W.POINT)]
+    user32.ClientToScreen.restype = W.BOOL
+    if user32.GetForegroundWindow() != hwnd:
+        raise RuntimeError("refusing double-click: target window is not foreground")
+    origin = W.POINT(0, 0)
+    if not user32.ClientToScreen(hwnd, C.byref(origin)):
+        raise C.WinError(C.get_last_error())
+    start = W.POINT(origin.x + 8, origin.y + 8)
+    end = W.POINT(origin.x + x, origin.y + y)
+
+    def move(dx, dy):
+        item = _INPUT()
+        item.type = 0
+        item.mi = _MOUSEINPUT(dx, dy, 0, 0x0001, 0, 0)
+        return item
+
+    def button(down):
+        item = _INPUT()
+        item.type = 0
+        item.mi = _MOUSEINPUT(0, 0, 0, 0x0002 if down else 0x0004, 0, 0)
+        return item
+
+    user32.SetCursorPos(start.x, start.y)
+    time.sleep(0.2)
+    moved = 0
+    for _ in range(steps):
+        dx = (end.x - start.x) // steps
+        dy = (end.y - start.y) // steps
+        moved += user32.SendInput(1, C.pointer(move(dx, dy)), C.sizeof(_INPUT))
+        time.sleep(0.08)
+    if not user32.SetCursorPos(end.x, end.y):
+        raise C.WinError(C.get_last_error())
+    time.sleep(0.25)
+    double_click_ms = C.c_uint()
+    user32.GetDoubleClickTime.restype = W.UINT
+    double_click_ms.value = user32.GetDoubleClickTime()
+    gap = min(0.10, max(0.02, double_click_ms.value / 4000.0))
+    counts = []
+    counts.append(user32.SendInput(1, C.pointer(button(True)), C.sizeof(_INPUT)))
+    time.sleep(0.04)
+    counts.append(user32.SendInput(1, C.pointer(button(False)), C.sizeof(_INPUT)))
+    time.sleep(gap)
+    counts.append(user32.SendInput(1, C.pointer(button(True)), C.sizeof(_INPUT)))
+    time.sleep(0.04)
+    counts.append(user32.SendInput(1, C.pointer(button(False)), C.sizeof(_INPUT)))
+    if counts != [1, 1, 1, 1]:
+        raise RuntimeError(f"SendInput double-click sequence incomplete: {counts}")
+    return {"key": "DOUBLE", "screen_point": [end.x, end.y],
+            "client_point": [x, y], "move_events": moved,
+            "button_events": counts, "double_click_time_ms": double_click_ms.value,
+            "click_down_interval_ms": round((0.04 + gap) * 1000, 1)}
+
+
 def _hover(hwnd, x, y, seconds=8.0):
     """Move the cursor over a client-relative point without pressing a button."""
     user32 = C.WinDLL("user32", use_last_error=True)
@@ -256,23 +337,62 @@ def _hover(hwnd, x, y, seconds=8.0):
             "duration_s": seconds}
 
 
+def _npc_head(image, center=None, radius=90, exclude_left=80):
+    """Locate Zemfira's magenta top and return the head point above it.
+
+    Native dialogue needs a click on the character sprite, and the sprite
+    drifts as the hero walks and as a removed member re-joins. The magenta
+    signature (r>150, b>110, g<110, r-g>60, b-g>40) identifies her clothing
+    and not the party-portrait frame, the hero, or the green villagers.
+    Returns (x, y, hits) or (None, None, 0) when no pixel matches.
+    """
+    width, height = image.size
+    left, right = exclude_left, width
+    top, bottom = 0, height
+    if center is not None:
+        cx, cy = center
+        left = max(exclude_left, cx - radius)
+        right = min(width, cx + radius)
+        top = max(0, cy - radius)
+        bottom = min(height, cy + radius)
+    points = []
+    for y in range(top, bottom):
+        for x in range(left, right):
+            r, g, b = image.getpixel((x, y))
+            if r > 150 and b > 110 and g < 110 and r - g > 60 and b - g > 40:
+                points.append((x, y))
+    if len(points) < 8:
+        return None, None, len(points)
+    points.sort(key=lambda p: p[1])
+    head_band = points[: max(3, len(points) // 6)]
+    head_x = sum(p[0] for p in head_band) // len(head_band)
+    head_y = min(p[1] for p in points) - 6
+    return head_x, max(head_y, 0), len(points)
+
+
 def _parse_step(token):
-    """`NAME`, `NAME*count`, or `DRAG@x:y` / `HOVER@x:y` for a per-step point."""
+    """`NAME`, `NAME*count`, or a client-relative CLICK/HOVER/DOUBLE point."""
     name, _, count = token.partition("*")
     target = None
     if "@" in name:
         name, _, coords = name.partition("@")
         target = tuple(int(part) for part in coords.split(":"))
-    return name.strip().upper(), (int(count) if count else 1), target
+    count = int(count) if count else 1
+    if count < 1:
+        raise ValueError(f"step count must be positive: {token}")
+    return name.strip().upper(), count, target
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--steps", default="DOWN,ENTER",
-                        help="comma-separated steps: NAME, NAME*count, DRAG@x:y, or HOVER@x:y")
+                        help="comma-separated steps: KEY, SCAN:KEY, CLICK@x:y*count, HOVER@x:y, or DOUBLE@x:y; DRAG remains accepted")
     parser.add_argument("--click-x", type=int, default=768)
     parser.add_argument("--click-y", type=int, default=147)
     parser.add_argument("--wait-seconds", type=float, default=150.0)
-    parser.add_argument("--settle-seconds", type=float, default=2.5)
+    parser.add_argument("--settle-seconds", type=float, default=1.0,
+                        help="wait after each action before its screenshot; 0 captures immediately")
+    parser.add_argument("--startup-center-clicks", action="store_true",
+                        help="after the content-ready gate, click the client center every 0.25 s until the main-menu visual gate")
     parser.add_argument("--hover-seconds", type=float, default=8.0,
                         help="time to hold each HOVER target before capture")
     parser.add_argument("--menu-colors", type=int, default=1800,
@@ -287,16 +407,28 @@ def main():
     run_dir = ROOT / "runs" / (dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
                                + "-input-" + uuid.uuid4().hex[:8])
     (run_dir / "screenshots").mkdir(parents=True)
-    manifest = {"kind": "menu-input-sequence", "started_utc": _utc(), "run_dir": str(run_dir),
-                "planned_steps": [f"{name}@{target[0]}:{target[1]}" if target else name
-                                 for name, _, target in steps],
-                "content_threshold": args.content_threshold,
-                "steps": [], "note": "records frame stats and deltas; does not classify game state"}
+    manifest = {
+        "kind": "menu-input-sequence",
+        "started_utc": _utc(),
+        "run_dir": str(run_dir),
+        "planned_steps": [
+            (f"{name}@{target[0]}:{target[1]}" if target else name)
+            + (f"*{count}" if count != 1 else "")
+            for name, count, target in steps
+        ],
+        "content_threshold": args.content_threshold,
+        "settle_seconds": args.settle_seconds,
+        "startup_clicks": None,
+        "steps": [],
+        "note": "menu readiness uses a distinct-color gate; --settle-seconds is post-action and 0 captures immediately",
+    }
     save = lambda: (manifest.update(updated_utc=_utc()),
                     (run_dir / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8"))
     save()
 
     launcher = game_pid = snapshot = None
+    startup_click_state = None
+    startup_menu_gate_s = None
     tree_before = {}
     threshold = _content_predicate(args.content_threshold)
     try:
@@ -350,16 +482,49 @@ def main():
 
         end = time.monotonic() + args.wait_seconds
         content = None
+        startup_click_state = None
         while time.monotonic() < end:
             image = _grab(hwnd)
             stats = _stats(image)
             if stats["content_ratio"] > threshold:
+                content_ready_at = time.monotonic()
+                content_ready_elapsed_s = time.perf_counter() - started
                 content = image
-                manifest["content_ready"] = {"waited_s": round(time.perf_counter() - started, 3), **stats}
+                manifest["content_ready"] = {
+                    "waited_s": round(content_ready_elapsed_s, 3),
+                    "monotonic_s": round(content_ready_elapsed_s, 3), **stats}
                 break
-            time.sleep(1.0)
+            _wait_startup_clicks(hwnd, startup_click_state, started, 1.0)
         if content is None:
             raise RuntimeError(f"client rect never exceeded content threshold {threshold}")
+        if args.startup_center_clicks:
+            if time.monotonic() >= end:
+                raise RuntimeError("content gate passed after the startup-click wait window")
+            left, top, right, bottom = _crop_box(hwnd)
+            center = [(right - left) // 2, (bottom - top) // 2]
+            startup_record = {
+                "start_condition": f"content_ratio>{threshold}",
+                "content_ready_monotonic_s": round(content_ready_elapsed_s, 3),
+                "interval_target_s": 0.25,
+                "input_method": "6 MOUSEEVENTF_MOVE events, LEFTDOWN, 0.35 s hold, LEFTUP",
+                "move_events_per_click": 6,
+                "left_down_events_per_click": 1,
+                "left_up_events_per_click": 1,
+                "hold_s_per_click": 0.35,
+                "move_events_total": 0,
+                "left_down_events_total": 0,
+                "left_up_events_total": 0,
+                "client_point": center,
+                "count": 0,
+            }
+            manifest["startup_clicks"] = startup_record
+            startup_click_state = {
+                "interval_s": 0.25, "client_point": center,
+                "content_ready_at": content_ready_at,
+                "next_click_at": time.monotonic(), "times": [],
+                "record": startup_record,
+            }
+            _startup_click(hwnd, startup_click_state, started)
         # The menu animates (falling rain), so frame-stability never fires. Gate on visual
         # complexity instead: the 20261003T152725 timeline measured splash ~500 distinct colors,
         # the main menu ~2700.
@@ -369,10 +534,11 @@ def main():
             stats = _stats(image)
             if stats["distinct_colors"] >= args.menu_colors:
                 content = image
-                manifest["menu_gate"].update(waited_s=round(time.perf_counter() - started, 3), **stats)
+                startup_menu_gate_s = time.perf_counter() - started
+                manifest["menu_gate"].update(waited_s=round(startup_menu_gate_s, 3), **stats)
                 break
             content = image
-            time.sleep(1.0)
+            _wait_startup_clicks(hwnd, startup_click_state, started, 1.0)
         if stats["distinct_colors"] < args.menu_colors:
             raise RuntimeError(f"main menu never reached {args.menu_colors} distinct colors")
         baseline_path = run_dir / "screenshots" / "step-000-baseline.png"
@@ -384,19 +550,33 @@ def main():
         save()
 
         for index, (name, count, target) in enumerate(steps, start=1):
-            if name == "HOVER" and target is None:
-                raise ValueError("HOVER requires an explicit client point: HOVER@x:y")
-            time.sleep(args.settle_seconds)
+            if name in ("HOVER", "DOUBLE") and target is None:
+                raise ValueError(f"{name} requires an explicit client point: {name}@x:y")
             before = _grab(hwnd)
             before_path = None
             if name == "HOVER":
                 before_path = run_dir / "screenshots" / f"step-{index:03d}-before-hover.png"
                 before.save(before_path)
             x, y = target if target else (args.click_x, args.click_y)
-            if name == "DRAG":
-                sent = _move_and_click(hwnd, x, y)
-            elif name == "CLICK":
-                sent = _click(hwnd, x, y)
+            if name in ("CLICK", "DRAG"):
+                clicks = [_click(hwnd, x, y) for _ in range(count)]
+                sent = (clicks[0] if count == 1 else {
+                    "key": "CLICK", "client_point": [x or 0, y or 0],
+                    "count": count, "clicks": clicks,
+                })
+            elif name == "DOUBLE":
+                sent = _double_click(hwnd, x, y)
+            elif name == "TALK":
+                located = _npc_head(before, center=target, radius=90 if target else 460)
+                if located[0] is None:
+                    sent = {"key": "TALK", "located": False,
+                            "fallback_point": [x, y], "hits": located[2]}
+                    sent.update(_double_click(hwnd, x, y))
+                else:
+                    hx, hy, hits = located
+                    sent = {"key": "TALK", "located": True,
+                            "client_point": [hx, hy], "hits": hits}
+                    sent.update(_double_click(hwnd, hx, hy))
             elif name == "HOVER":
                 sent = _hover(hwnd, x, y, args.hover_seconds)
             elif name.startswith("SCAN:"):
@@ -508,6 +688,19 @@ def main():
         except Exception as exc:
             manifest["disposable_reset_after"] = False
             errors.append(f"reset: {exc}")
+        if startup_click_state is not None:
+            times = startup_click_state["times"]
+            intervals = [later - earlier for earlier, later in zip(times, times[1:])]
+            startup_click_state["record"].update(
+                mean_interval_s=round(sum(intervals) / len(intervals), 3) if intervals else None,
+                min_interval_s=round(min(intervals), 3) if intervals else None,
+                max_interval_s=round(max(intervals), 3) if intervals else None,
+                stopped_at_menu_gate=startup_menu_gate_s is not None,
+                menu_gate_monotonic_s=round(startup_menu_gate_s, 3)
+                if startup_menu_gate_s is not None else None,
+                all_clicks_pre_gate=startup_menu_gate_s is not None
+                and (not times or times[-1] <= startup_menu_gate_s),
+            )
         manifest["cleanup_errors"] = errors
         save()
     print(json.dumps({"run": str(run_dir), "status": manifest["status"],
