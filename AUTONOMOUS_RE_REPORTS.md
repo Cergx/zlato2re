@@ -96,3 +96,43 @@ byte, restore the original protection afterwards, and keep the readback check.
 No GoldenLand/DXWnd process remains; `work` equals `base` byte-for-byte and by
 mtime; all three patched bytes read back exactly at their original values.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1491, "iteration_id": "Iteration1491", "cycle_id": "RE-C111", "started_utc": "2026-11-01T15:17:28.309476+00:00"} -->
+
+<!-- re-report {"iteration": 1491, "iteration_id": "Iteration1491", "cycle_id": "RE-C111", "outcome": "completed", "body_sha256": "fd444362c9c29e00a88de4707a0a2a4fb6d4c4006fdb5aa04470ab15b104958e"} -->
+# Iteration 1491 — RE-C111 r1 INT3 patch lands, run freezes
+
+Outcome: COMPLETED (patch verified; the driven run freezes; no product change).
+
+## Fixes applied
+
+- `VirtualProtectEx` the site page to `PAGE_EXECUTE_READWRITE` before writing the
+  INT3 byte, then restore the original protection (old value `0x20` =
+  `PAGE_EXECUTE_READ`).
+- `WriteProcessMemory` now receives `create_string_buffer(...)`; the previous
+  `c_char` value was passed as an **address**, which is why nothing landed.
+
+## Result
+
+| check | value |
+|---|---|
+| `patch_landed` | **true** |
+| readback at all three sites | `0xcc` |
+| hits | 0 |
+| post-drive frame | distinct_colors 192, max_channel 11, mean 5.3 — almost black |
+
+The INT3 bytes really are installed now, but the driven run freezes before the
+character screen: the frame is near-black and no hit is recorded.
+
+## Blocker
+
+Harness-level: WOW64 breakpoint handling (re-arm + single-step + event drain) is
+not implemented, so the probe still cannot distinguish "the site is not on the
+path" from "the game froze under the debugger". A zero hit here remains
+non-evidence.
+
+## Cleanup
+
+No GoldenLand/DXWnd process remains; `work` equals `base` byte-for-byte and by
+mtime; all patched bytes were restored and read back exactly.
+<!-- /re-report -->

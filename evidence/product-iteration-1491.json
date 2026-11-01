@@ -1,0 +1,22 @@
+{
+ "cycle": "RE-C111",
+ "iteration": 1491,
+ "group": 2,
+ "kind": "r1-int3-watch-freeze",
+ "recorded_utc": "2026-11-01T15:20:30+00:00",
+ "outcome": "COMPLETED",
+ "change": "Harness fix only: `VirtualProtectEx` to PAGE_EXECUTE_READWRITE before the INT3 write (restoring the original protection afterwards) and `create_string_buffer` for the `WriteProcessMemory` source — the earlier `c_char` value was passed as an address, so the write never landed. No product code changed.",
+ "acceptance": {
+  "run": {"script": "runs/iteration1490-c111-watch/watch_probe.py", "status": "driven", "error": null},
+  "patch": {"patch_landed": true, "readback": {"0x1209c29b": "0xcc", "0x1203f6c8": "0xcc", "0x1209d794": "0xcc"},
+            "old_protections": {"0x1209c29b": 32, "0x1203f6c8": 32, "0x1209d794": 32}},
+  "hits": 0,
+  "post_drive_frame": {"distinct_colors": 192, "max_channel": 11, "mean_channel": 5.3,
+                       "reading": "the captured frame is almost black — the game stopped rendering under the debugger before the character screen was reached"},
+  "interpretation": "the INT3 bytes now really are installed (readback), but the driven run freezes: the frame is near-black and no hit is recorded, so the WOW64 breakpoint handling in this harness is incomplete (no re-arm/single-step after a hit, and the suspension handling across the drive is unverified). A zero hit here is again not evidence about the code path.",
+  "blocker": "harness-level: WOW64 INT3 handling (re-arm + single-step + drain) is not implemented, so the probe cannot yet distinguish 'site not on the path' from 'game frozen under the debugger'",
+  "cleanup": {"processes_left": 0, "work_equals_base": true, "bytes_restored_exact": true},
+  "counts": {"runs": 1, "hits": 0, "patch_landed": true, "product_files_changed": 0}
+ },
+ "state_integrity": {"recorded_at_iteration": 1491, "state_lesson_count": 136, "state_max_lesson": 136}
+}
