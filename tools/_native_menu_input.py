@@ -373,17 +373,27 @@ def _npc_head(image, center=None, radius=90, exclude_left=80):
     return head_x, max(head_y, 0), len(points)
 
 
-def _dialogue_open(image, threshold=1000):
-    """Light text pixels inside the page band mark an open dialogue page.
+def _dialogue_open(image, min_run=100):
+    """A dialogue page draws a long light border line across the page top.
 
-    Calibrated on real frames: page 886 and 15090 give 1616 light pixels in
-    y 505..660, gameplay frames 402 and 527, so 1000 separates them. Counting
-    the whole lower band false-positives on bright sand.
+    Calibrated on real frames: pages 886 and 15090 have a 317-pixel contiguous
+    light run at y=514 starting at x=297; gameplay frames peak at 0-4 pixels.
+    Counting light pixels in a band false-positives on bright sand.
     """
     width, height = image.size
-    band = image.crop((60, 505, width - 60, min(660, height))).convert("L")
-    light = sum(1 for value in band.getdata() if value >= 190)
-    return light >= threshold
+    band = image.crop((40, 495, width - 40, min(565, height))).convert("L")
+    data = band.load()
+    w, h = band.size
+    for y in range(h):
+        run = 0
+        for x in range(w):
+            if data[x, y] >= 190:
+                run += 1
+                if run >= min_run:
+                    return True
+            else:
+                run = 0
+    return False
 
 
 def _parse_step(token):

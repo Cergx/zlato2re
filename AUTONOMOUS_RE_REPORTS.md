@@ -135,3 +135,45 @@ All four runs `COMPLETED`, `hkcu_restored: true`,
 `disposable_reset_after: true`, `cleanup_errors: []`; no GoldenLand/DXWnd
 process remains; `work` equals `base`; outputs under `runs/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1460, "iteration_id": "Iteration1460", "cycle_id": "RE-C101", "started_utc": "2026-11-01T09:50:40.949173+00:00"} -->
+
+<!-- re-report {"iteration": 1460, "iteration_id": "Iteration1460", "cycle_id": "RE-C101", "outcome": "completed", "body_sha256": "c81c0ea73436c5cca56d7e447c8ba41f7483bd19d23ac748f9397ab3678d1884"} -->
+# Iteration 1460 — RE-C101 r1 native page gating
+
+Outcome: COMPLETED (page gating fixed; two negative findings; no product
+change).
+
+## Detector
+
+The light-count `_dialogue_open` false-positived on bright sand (it reported a
+page on plain gameplay). It now tests for the page's long light border line:
+pages 886 and 15090 both carry a 317-pixel contiguous light run at y = 514
+starting at x = 297, while gameplay frames peak at 0–4 pixels. Verified on
+three page frames and three gameplay frames.
+
+## Runs
+
+| run | pid | steps | result |
+|---|---|---|---|
+| `…T095047Z-input-539c7edb` | 4352 | 9 | digits 2 then 1 left page 886 open; pre-fix detector aborted the loop after one click |
+| `…T095528Z-input-e6ab5da5` | 15152 | 9 | border-line detector: page opened on the first attempt; digits again changed nothing |
+| `…T095845Z-input-1ee9c1d5` | 6684 | 11 | 886 → 899 → TALK needed two attempts (walk, then talk) and opened **15090**; answer clicks at y 551/573; F5 wrote nothing |
+
+## Findings
+
+- **Native dialogue answers are not selected by digit keys.** Pressing `2` then
+  `1` left page 886 open in two runs; selection is pointer-only.
+- **The answer row's y depends on the wrapped say text.** The two-line 15090
+  page puts its answer near y 549, the one-line variant near y 573, so a fixed
+  row coordinate cannot be trusted — a dynamic row locator is required.
+- **The walk-then-talk loop works**: TALK re-frames and retries; it opened the
+  page on the second attempt after the first click walked the hero.
+- **F5 still writes no save** through a virtual key or a DirectInput scan code.
+
+## Cleanup
+
+All three runs `COMPLETED`, `hkcu_restored: true`,
+`disposable_reset_after: true`, `cleanup_errors: []`; no GoldenLand/DXWnd
+process remains; `work` equals `base`; outputs under `runs/`.
+<!-- /re-report -->

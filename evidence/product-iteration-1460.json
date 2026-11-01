@@ -1,0 +1,25 @@
+{
+ "cycle": "RE-C101",
+ "iteration": 1460,
+ "group": 2,
+ "kind": "r1-native-page-gating",
+ "recorded_utc": "2026-11-01T09:59:20+00:00",
+ "outcome": "COMPLETED",
+ "change": "Input tool only: `_dialogue_open` now tests for the page's long light border line (317 px run at y=514 on pages 886/15090; gameplay peaks at 0-4 px) instead of a light-pixel count that false-positived on bright sand; the TALK walk-then-talk loop uses it and retries with a fresh frame. No product code changed.",
+ "acceptance": {
+  "detector_calibration": {"page_runs": {"886": 317, "15090": 317}, "gameplay_runs": [0, 4, 4], "threshold": 100, "verification": "three known page frames and three gameplay frames"},
+  "runs": [
+   {"run_dir": "runs/20261101T095047.586761Z-input-539c7edb", "pid": 4352, "steps": 9, "note": "digit keys 2 and 1 left page 886 open; the pre-fix detector had reported a false positive, so the loop aborted after one click"},
+   {"run_dir": "runs/20261101T095528.017182Z-input-e6ab5da5", "pid": 15152, "steps": 9, "note": "with the border-line detector the page opened on the first attempt; digits again left it open"},
+   {"run_dir": "runs/20261101T095845.890467Z-input-1ee9c1d5", "pid": 6684, "steps": 11, "note": "row-pair route: page 886, then 899, then TALK needed two attempts (walk, then talk) and opened page 15090; answer clicks at y 551 and 573; F5 produced no save"}
+  ],
+  "findings": [
+   "native dialogue answers are NOT selected by digit keys: pressing 2 then 1 left page 886 open in two runs",
+   "the answer row's y depends on how many lines the say text wraps to (15090 with a two-line say puts the answer near y 549, the one-line variant near y 573), so a fixed row coordinate is unreliable",
+   "the walk-then-talk loop works: TALK retried on a fresh frame and opened the page on the second attempt"
+  ],
+  "native_save": {"written": false, "injection_paths_tried": ["F5 virtual-key", "F5 DirectInput scan code 0x3F"], "artifacts": [], "blocker": "no file under the work game tree changed after F5, so the quick-save action did not run"},
+  "counts": {"runs": 3, "pages_reached": ["886", "899", "15090"], "native_saves_written": 0, "product_files_changed": 0, "tool_files_changed": 1}
+ },
+ "state_integrity": {"recorded_at_iteration": 1460, "state_lesson_count": 136, "state_max_lesson": 136}
+}
