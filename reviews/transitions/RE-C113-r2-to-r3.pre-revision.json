@@ -1,0 +1,51 @@
+{
+ "schema": 1,
+ "status": "pending",
+ "kind": "in_cycle_plan_revision",
+ "transition_id": "RE-C113-r2-to-r3",
+ "cycle_id": "RE-C113",
+ "next_cycle": "RE-C113",
+ "decision": "revise_approach",
+ "baseline_iteration": 1499,
+ "review_baseline": 1505,
+ "review_by_iteration": 1508,
+ "next_iteration": 1506,
+ "next_revision": 3,
+ "superseded_revision": 2,
+ "successor_revision": 3,
+ "counted_iterations": 6,
+ "remaining_in_cycle": 4,
+ "cycle_hard_max": 10,
+ "iteration_range": [
+  1500,
+  1505
+ ],
+ "preserved_iterations": [
+  1500,
+  1501,
+  1502,
+  1503,
+  1504,
+  1505
+ ],
+ "closed_cycle": null,
+ "cycle_remains_open": true,
+ "acceptance_met": false,
+ "project_complete": false,
+ "activation_owner": "default only; reviewer leaves workflow-status and STATE untouched",
+ "archives": [
+  {
+   "kind": "task_plan",
+   "path": "reviews/archive/RE-C113/task-plan-r2.md",
+   "sha256": "bc2475382ca3ab400571cf1bf7331ed215e297406aa3404737195578d61d91d9"
+  },
+  {
+   "kind": "reports",
+   "path": "reviews/archive/RE-C113/iteration-reports-before-r3.md",
+   "sha256": "780e78aba3c136596ffa6c35dce2a3cf23401812495316ff1977f490ed152172"
+  }
+ ],
+ "reports_reset": false,
+ "reporting_required": false,
+ "reviewer_did_not_activate_revise_dispatch_start_product_test_build_commit": true
+}

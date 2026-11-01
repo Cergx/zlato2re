@@ -1,0 +1,142 @@
+{
+ "schema": 1,
+ "status": "superseded",
+ "cycle_id": "RE-C113",
+ "cycle_closed": false,
+ "decision": "revise_approach",
+ "superseded_revision": 2,
+ "successor_revision": 3,
+ "baseline_iteration": 1499,
+ "review_baseline": 1505,
+ "prior_review_baseline": 1502,
+ "review_budget": 3,
+ "review_path": "reviews/review-RE-C113-r2.md",
+ "archives": [
+  {
+   "kind": "task_plan",
+   "path": "reviews/archive/RE-C113/task-plan-r2.md",
+   "sha256": "bc2475382ca3ab400571cf1bf7331ed215e297406aa3404737195578d61d91d9"
+  },
+  {
+   "kind": "reports",
+   "path": "reviews/archive/RE-C113/iteration-reports-before-r3.md",
+   "sha256": "780e78aba3c136596ffa6c35dce2a3cf23401812495316ff1977f490ed152172"
+  }
+ ],
+ "canonical_reports": [
+  {
+   "iteration": 1500,
+   "iteration_id": "Iteration1500",
+   "cycle_id": "RE-C113",
+   "outcome": "completed",
+   "body_sha256": "411b8a07059e1f94b29c0922c261ff2f2c3f4085c9fd9fa3761663e8898b5f82"
+  },
+  {
+   "iteration": 1501,
+   "iteration_id": "Iteration1501",
+   "cycle_id": "RE-C113",
+   "outcome": "completed",
+   "body_sha256": "036d21e0189cdd9915042e4be0dbf0ae9832eb2b4ec775fa3ded379ab5eafcd3"
+  },
+  {
+   "iteration": 1502,
+   "iteration_id": "Iteration1502",
+   "cycle_id": "RE-C113",
+   "outcome": "completed",
+   "body_sha256": "5db01d89807c2638be7ad8e333543873054e5f2541e56eb7b4a3dbc1fd2fc97c"
+  },
+  {
+   "iteration": 1503,
+   "iteration_id": "Iteration1503",
+   "cycle_id": "RE-C113",
+   "outcome": "completed",
+   "body_sha256": "3ae1ad98b395c405fdf0fa809ba117e85b0a7ec0cc2f407871a2d694a7eca60b"
+  },
+  {
+   "iteration": 1504,
+   "iteration_id": "Iteration1504",
+   "cycle_id": "RE-C113",
+   "outcome": "completed",
+   "body_sha256": "b286b59f4eb7e8e55b05b217cae4560914ad97ec65931f9d332e8dc81bcee1bc"
+  },
+  {
+   "iteration": 1505,
+   "iteration_id": "Iteration1505",
+   "cycle_id": "RE-C113",
+   "outcome": "completed",
+   "body_sha256": "2fd76d95d12c1317180adadebd3250c3017e6b853aa7a964d7531d9caf406ec8"
+  }
+ ],
+ "durable_starts": [
+  {
+   "iteration": 1500,
+   "iteration_id": "Iteration1500",
+   "cycle_id": "RE-C113",
+   "started_utc": "2026-11-01T18:13:03.809148+00:00"
+  },
+  {
+   "iteration": 1501,
+   "iteration_id": "Iteration1501",
+   "cycle_id": "RE-C113",
+   "started_utc": "2026-11-01T18:16:25.510239+00:00"
+  },
+  {
+   "iteration": 1502,
+   "iteration_id": "Iteration1502",
+   "cycle_id": "RE-C113",
+   "started_utc": "2026-11-01T18:19:12.935620+00:00"
+  },
+  {
+   "iteration": 1503,
+   "iteration_id": "Iteration1503",
+   "cycle_id": "RE-C113",
+   "started_utc": "2026-11-01T18:29:38.114102+00:00"
+  },
+  {
+   "iteration": 1504,
+   "iteration_id": "Iteration1504",
+   "cycle_id": "RE-C113",
+   "started_utc": "2026-11-01T18:33:23.834691+00:00"
+  },
+  {
+   "iteration": 1505,
+   "iteration_id": "Iteration1505",
+   "cycle_id": "RE-C113",
+   "started_utc": "2026-11-01T18:37:48.275327+00:00"
+  }
+ ],
+ "iterations": [
+  1500,
+  1501,
+  1502,
+  1503,
+  1504,
+  1505
+ ],
+ "completed_iteration_ids": [
+  1500,
+  1501,
+  1502,
+  1503,
+  1504,
+  1505
+ ],
+ "partial_iteration_ids": [],
+ "failed_iterations": [],
+ "interrupted_iterations": [],
+ "research_only_iterations": [],
+ "unfinished_iterations": [],
+ "iteration_range": [
+  1500,
+  1505
+ ],
+ "counted_iterations": 6,
+ "remaining_in_cycle": 4,
+ "cycle_hard_max": 10,
+ "acceptance_met": false,
+ "project_complete": false,
+ "preserve_all_original_acceptance_groups": true,
+ "reporting_required": false,
+ "reports_reset": false,
+ "route_disposition": "Same class-65 serializer and array-family join outcome, revised approach: descriptor-anchored — from the wpn_gun registration record (0x14092248 -> 0x1404F960 + inline name at Server.dll raw 549,448) resolve its type/vtable, bind the per-item property serializer and join the keyed-record question. Exceptions 26760/29108, the class-129 51-entry and class-65/129 property semantics are sub-steps of that anchor, not separate campaigns; no writer-window emission rescans, no body-wide re-enumeration."
+}
