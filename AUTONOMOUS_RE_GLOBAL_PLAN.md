@@ -1,3 +1,48 @@
+# Autonomous RE global plan (RE-C107 closed — RE-C108 active)
+
+**RE-C107 CLOSED PARTIAL finalr1/G2**, acceptance_met:false,
+project_complete:false. All THREE canonical COMPLETED starts/reports
+1476–1478 remain preserved verbatim; no unfinished/failed/partial/
+interrupted/research-only IDs. Original/review baseline 1475, interval
+3/3, seven ceiling starts intentionally unused. No r2.
+
+1476 visible join (pid 10260, 11 steps to the 15088 close, then the
+character screen at (30,645)) puts **Cergx — Сила 8, Телосложение 15,
+Ловкость 22, Внимание 14, Мудрость 9, Интеллект 11, Удача 11, Уровень 20,
+Опыт 19389/21000, Слава 47, Очки опыта 91, Жизнь 80/80** on screen →
+hero join 5 MATCH (strength, luck, experience 19389, person points 91,
+life 80) and 6 base-vs-derived mismatches (constitution +4, dexterity +2,
+perception +1, intelligence +2, wisdom +2, reputation −4). 1477 proves
+the equipment slots expose no hover tooltip or click description (pids
+14288/11700), so the gaps cannot be broken down through the UI — the
+base-vs-derived explanation stays structurally unproven there. 1478
+read-only scan of the BT_HERO body (51 359 B, same sha the port pins)
+proves the record holds only the base sheet (attributes at offset 12,
+reputation 51 at 40) with NONE of the derived screen values anywhere, so
+the screen sheet is computed at runtime and not serialized. No product
+defect is established (the port carries no derived-sheet field); the
+reputation −4 stays unexplained, hence PARTIAL. Zero product files
+changed in all three starts; zero defects; cleanup clean (1476/1477
+hkcu_restored, work==base; 1478 no process). Optimization UNMEASURED.
+
+Honest limit: attribute +1..+4 mechanism unproven; reputation 51→47
+transform unexplained; policies/policy_flags and spatial fields have no
+byte decode; no actor/AI/audio claim; G2/G5/G6 and the whole project
+remain incomplete.
+
+Review: `reviews/review-RE-C107-r1.md`. Verbatim finalr1 plan/ALL THREE
+reports/closure/reporter inputs: `reviews/archive/RE-C107/`.
+Recovery:
+`reviews/transitions/RE-C107-to-RE-C108.pre-transition.json`.
+Ready genuine-cycle receipt LAST:
+`reviews/transitions/RE-C107-to-RE-C108.json`. Default verifies
+authentic bridge/actual agent_id, verify-transition, aligns sole
+STATE/NEXT at 1478 preserving 1476–1478 canonical COMPLETED bodies,
+Iteration1411/history/136 lessons/all accounting, then activates
+successor. ONE verified existing @task C107 reporter with fresh
+parent-clock UTC/unique result/ack BEFORE 1479. No reviewer
+activation/dispatch.
+
 # Autonomous RE global plan (RE-C106 closed — RE-C107 active)
 
 **RE-C106 CLOSED PARTIAL finalr1/G2**, acceptance_met:false,
