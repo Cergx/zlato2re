@@ -1,4 +1,4 @@
-# Autonomous RE global plan (RE-C097 closed — RE-C098 active)
+# Autonomous RE global plan (RE-C098 closed — RE-C099 active)
 
 **RE-C038 CLOSED PARTIAL finalr3/G2,acceptance_met:false,1078–1087=10/10**:
 ten completed canonical reports,no unfinished/failed/interrupted IDs;
@@ -2779,4 +2779,66 @@ Default verifies authentic bridge/verify-revision, aligns sole STATE/NEXT
 Preserve canonical reports, 1411/history/136 lessons/accounting. No
 activate/reset/reporter. C097/C096 PARTIAL, C095/C094/C093 COMPLETED
 unchanged; G2/G5/G6 and whole project incomplete.
+
+## RE-C098 final close → distinct RE-C099
+
+**RE-C098 CLOSED COMPLETED finalr2/G2**, acceptance_met:true,
+project_complete:false. All THREE canonical COMPLETED starts/reports1450–1452
+remain preserved verbatim; no unfinished/failed/partial/interrupted/research-
+only IDs. Original1449, final review1451/N3; intervals2+1=3, seven ceiling
+starts intentionally unused. No r3.
+
+1450 proved 18/18 joined round-trip of the pre-reunion state (PIDs
+14072/18392, exits 0/0, 30 bounds); 1451 proved 20/20 post-Load re-entry
+adding the member back exactly once (PIDs 3212/18828, exits 0/0, 37 bounds);
+1452 recovered the packaged D143 producer first (15088 close writes
+povtor=10.0 + D_CloseDialog(0); 15090 page re-adds the member via
+RS_AddToHeroPartyName) and proved 19/19 joined persistence in ONE ordinary
+wrapper child (PIDs 7960/9728, exits 0/0, 30 bounds, save#1 1208B
+d2b9928e3703 -> save#2 1274B 20fe2e907e96, Load joins exactly, continued
+settled walk/pan/current talk re-enters authored 886; module 35/35 incl new
+reunion regression). Minimal bounded `'reunion'` kind (povtor=10.0 +/-
+HeroHasParty=2.0, member present); no new slot/schema, no gate widening.
+All five original groups SUPPORTED; configured-save pin retained; no product
+defect established. Verification was coherent in one cycle: producer
+recovery, implementation and consumer proof, no fragmentation. Optimization
+UNMEASURED. Housekeeping deleted only byte-identical duplicate game binaries
+from old runs/ dirs; reports/saves/unique fixtures intact.
+
+Honest limit: terminal-only. The Tk viewer classifier
+(`replay/input_play.py:_rl5_checkpoint_reentry_kind`) still refuses reunion
+states, so viewer checkpoint parity is unproven — the distinct successor.
+
+Review: `reviews/review-RE-C098-r2.md`. Verbatim finalr2 plan/ALL three
+reports/closure/reporter inputs: `reviews/archive/RE-C098/`.
+Recovery: `reviews/transitions/RE-C098-to-RE-C099.pre-transition.json`.
+Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C098-to-RE-C099.json`.
+Default verifies authentic bridge/actual agent_id/verify-transition, aligns
+sole STATE/NEXT at1452 preserving1450–1452 canonical COMPLETED bodies,
+Iteration1411/history/136 lessons/all accounting, then activates successor.
+ONE verified existing @task C098 reporter with fresh parent-clock UTC/
+unique result/ack BEFORE1453. No reviewer activation/dispatch.
+
+**RE-C099r1/G2/N3, same Tk-viewer reunion outcome**, original baseline1452,
+review baseline1452, ZERO starts/reports (0/10), interval0/3, next1453/
+mandatory review BY1455 (then 3/10), hard10. Admit the proven reunion
+boundary in the ordinary Tk RL_5 viewer checkpoint path and prove it with
+actual both-scale Tk consumer acceptance reusing 1452's joined route shape,
+with full viewer pins including the configured save; continued settled
+play/current talk after Load. New viewer capability, NOT C098
+recertification; reuse the 1452 producer contract without re-proving it.
+No user-only blocker/new approval gate; UA-C023-ATTACH optional/dormant,
+UA-OMO-VERSION fulfilled. Stable LOOP not stale and intentionally unchanged.
+Roles/drivers/common STOP/pause/mode/owner/input/protected roots unchanged;
+only operator clears STOP, C089 clearance not perpetual.
+Review: reviews/review-RE-C098-r2.md; final r2 archives/disposition:
+reviews/archive/RE-C098/. Recovery:
+reviews/transitions/RE-C098-to-RE-C099.pre-transition.json.
+Ready RECEIPT LAST: reviews/transitions/RE-C098-to-RE-C099.json.
+Default verifies authentic bridge/verify-transition, aligns sole STATE/NEXT
+1452 to r1/G2/N3, 0/10, interval0/3, next1453/by1455, then activate.
+Preserve canonical reports, 1411/history/136 lessons/accounting. No
+activate-by-reviewer/reset-by-reviewer/reporter-by-reviewer. C098 CLOSED
+COMPLETED; C097/C096 PARTIAL, C095/C094/C093 COMPLETED unchanged; G2/G5/G6
+and whole project incomplete.
 
