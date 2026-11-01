@@ -464,7 +464,8 @@ def _vars_pointer_sample(pid, keys=(("L23_zevfira_povtor", 10.0), ("HeroHasParty
                         value = struct.unpack_from("<d", data, off)[0]
                         if abs(value) < 1e7 and value == value:
                             values.append((off, round(value, 4)))
-                    match = [(off, v) for off, v in values if abs(v - expected) < 1e-6]
+                    match = ([(off, v) for off, v in values if abs(v - expected) < 1e-6]
+                             if expected is not None else [])
                     entry["pointer_hits"].append({
                         "name_string": hex(addr), "referrer": hex(ref),
                         "matches": match, "plausible_values": values[:8]})
@@ -788,6 +789,10 @@ def main():
                 })
             elif name == "DOUBLE":
                 sent = _double_click(hwnd, x, y)
+            elif name == "SAMPLE3":
+                sent = _vars_pointer_sample(
+                    game_pid, keys=(("L2_1.P143_Zemfira", None),))
+                manifest["roster_pointer_sample"] = sent
             elif name == "SAMPLE2":
                 sent = _vars_pointer_sample(game_pid)
                 manifest["vars_pointer_sample"] = sent

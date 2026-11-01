@@ -163,3 +163,38 @@ method that decodes the live table.
 `cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
 `base`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1469, "iteration_id": "Iteration1469", "cycle_id": "RE-C104", "started_utc": "2026-11-01T11:30:55.654303+00:00"} -->
+
+<!-- re-report {"iteration": 1469, "iteration_id": "Iteration1469", "cycle_id": "RE-C104", "outcome": "completed", "body_sha256": "2d893bf58b6d76c102e4538e0527d540bb26736ee9cad057e92515723c46ef9f"} -->
+# Iteration 1469 — RE-C104 r1 roster pointer probe
+
+Outcome: COMPLETED (roster still undecodable; cleanup deviation repaired and
+recorded; no product change).
+
+## Run
+
+`runs/20261101T113059.782069Z-input-98b8b717`, pid 4848, 11 steps: the proven
+route to the 15088 close, then `SAMPLE3` (pointer-follow for
+`L2_1.P143_Zemfira`, no expected double).
+
+## Result
+
+- 16 string occurrences of `L2_1.P143_Zemfira`.
+- 1 referrer (`0x3e7f108`) holding a pointer to the name; the surrounding
+  window contains only zero doubles — no membership structure or roster count.
+- Roster membership therefore stays **UNOBSERVABLE**; the two decoded fields
+  remain `L23_zevfira_povtor = 10.0` and `HeroHasParty = 2.0` (iteration 1468,
+  both MATCH Save#2), with policies, flags and spatial fields also
+  unobservable.
+
+## Cleanup deviation (recorded, repaired)
+
+The harness reported `disposable_reset_after: false` with
+`reset: [WinError 299] ReadProcessMemory or WriteProcessMemory was partially
+completed`. An explicit `automation.disposable.reset()` then returned
+`reset: true`, `baseline_hashes_match: true`, `external_writes: false`, and
+`work/game/GoldenLand.exe` matches `base` byte-for-byte with the same mtime.
+The disposable tree is therefore restored; the deviation and the repair are
+recorded here rather than smoothed over.
+<!-- /re-report -->
