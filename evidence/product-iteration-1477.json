@@ -1,0 +1,22 @@
+{
+ "cycle": "RE-C107",
+ "iteration": 1477,
+ "group": 2,
+ "kind": "r1-hero-sheet-modifier-probe",
+ "recorded_utc": "2026-11-01T12:55:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product or tool change; two bounded UI probes for an item/modifier breakdown.",
+ "acceptance": {
+  "runs": [
+   {"run_dir": "runs/20261101T125054.263755Z-input-c129f67b", "pid": 14288, "probe": "character screen, then 3 s hovers at (40,470), (215,480), (25,300)", "result": "no tooltip or item description appeared"},
+   {"run_dir": "runs/20261101T125321.457616Z-input-655c9cf7", "pid": 11700, "probe": "character screen, then click on the armour slot (40,470)", "result": "no item description and no change to the sheet values"}
+  ],
+  "observations": [
+   "the equipment slots expose neither a tooltip on hover nor a description on click in these runs",
+   "the attribute gaps recorded at 1476 therefore cannot be broken down through the visible UI, so the base-vs-derived explanation stays unproven",
+   "the port's attribute order (strength, constitution, dexterity, perception, intelligence, wisdom, luck) is the one its own doc records from the native client writer FUN_1209D794, so the join at 1476 used the right pairing; the character screen lists Мудрость before Интелект, which is a display order and does not change the pairing"
+  ],
+  "counts": {"runs": 2, "tooltips": 0, "item_descriptions": 0, "product_files_changed": 0}
+ },
+ "state_integrity": {"recorded_at_iteration": 1477, "state_lesson_count": 136, "state_max_lesson": 136}
+}

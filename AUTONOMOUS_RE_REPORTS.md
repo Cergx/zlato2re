@@ -88,3 +88,35 @@ discrepancies are recorded with that limit, not as a product defect.
 `cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
 `base`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1477, "iteration_id": "Iteration1477", "cycle_id": "RE-C107", "started_utc": "2026-11-01T12:50:54.105865+00:00"} -->
+
+<!-- re-report {"iteration": 1477, "iteration_id": "Iteration1477", "cycle_id": "RE-C107", "outcome": "completed", "body_sha256": "3d70fc3f8d361e38acdba49004c50172a09c98fe4741b1043fa65cb2161929fc"} -->
+# Iteration 1477 — RE-C107 r1 modifier probe
+
+Outcome: COMPLETED (no modifier breakdown available; no product change).
+
+## Probes
+
+| run | pid | probe | result |
+|---|---|---|---|
+| `…T125054Z-input-c129f67b` | 14288 | 3 s hovers at (40,470), (215,480), (25,300) on the character screen | no tooltip or item description |
+| `…T125321Z-input-655c9cf7` | 11700 | click on the armour slot (40,470) | no description; sheet values unchanged |
+
+## Consequences
+
+- The equipment slots expose neither a hover tooltip nor a click description, so
+  the attribute gaps recorded at 1476 cannot be broken down through the visible
+  UI; the base-vs-derived explanation stays **unproven**.
+- The port's attribute order (strength, constitution, dexterity, perception,
+  intelligence, wisdom, luck) is the one its own documentation records from the
+  native client writer `FUN_1209D794`, so the 1476 pairing was correct; the
+  character screen displays Мудрость before Интеллект, which is a display order
+  and does not change the pairing.
+
+## Cleanup
+
+Both runs `COMPLETED`, `hkcu_restored: true`, `disposable_reset_after: true`,
+`cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
+`base`.
+<!-- /re-report -->
