@@ -1,0 +1,27 @@
+{
+ "cycle": "RE-C112",
+ "iteration": 1493,
+ "group": 2,
+ "kind": "r1-hero-body-type65",
+ "recorded_utc": "2026-11-01T17:12:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. Decoded the BT_HERO body of three saves and enumerated the `[-1, A, B, 65, 0]` record family, the one place the body carries the displayed reputation value 47.",
+ "acceptance": {
+  "framing": {"slot1": {"tag_offset": 859903, "payload_len": 51359, "tag_plus_len_plus_payload": 911274, "decompressed_len": 911274, "exact": true}},
+  "base_sheet": {"slot1": [8, 11, 20, 13, 9, 7, 11, 51, 19389, 13, 91],
+                 "slot2": [8, 8, 19, 13, 9, 7, 11, 29, 9315, 13, 68],
+                 "slot3": [8, 8, 18, 13, 9, 7, 11, 14, 2889, 7, 18],
+                 "offset": 12, "note": "matches the C107/C108 base sheet for slot1 exactly, including reputation 51 at +0x28"},
+  "type65_records": {
+   "form": "five dwords `[-1, A, B, 65, 0]`, dword-aligned, found by exhaustive 4-byte scan of the body",
+   "slot1": {"count": 9, "records": [[4856, 11, 3], [11940, 0, 30], [27240, 29, 5], [27260, 42, 25], [27280, 47, 25], [27300, 44, 25], [27320, 28, -10], [28912, 27, 3], [29168, 11, 2]]},
+   "slot2": {"count": 4, "records": [[7332, 0, 30], [8216, 27, 3], [10020, 28, 10], [10040, 6, 2]]},
+   "slot3": {"count": 1, "records": [[7332, 0, 30]]}
+  },
+  "finding": "slot1 really does store the displayed reputation 47 — as A of the record `[-1, 47, 25, 65, 0]` at body offset 27280 — while the sheet dword at +0x28 holds 51. So the save carries 47 outside the root record; the earlier 'no save stores 47' statement was root-scoped and is now bounded accordingly.",
+  "elimination": "the type-65 family is not the derived sheet: across nine slot1 records A takes 29/42/47/44/28/27/11/11/0, so it contains neither the six observed deltas (+4,+2,+1,+2,+2,-4) nor four of the six derived values; only the reputation value coincides",
+  "reading": "the record family is keyed (B = 25 for the reputation entry, 5/3/2/10/30 for others), not indexed by stat, so the displayed 47 is a stored keyed entry whose writer — not a display-time computation — is the open question",
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1493, "state_lesson_count": 136, "state_max_lesson": 136}
+}

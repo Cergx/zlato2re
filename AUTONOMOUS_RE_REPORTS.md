@@ -97,3 +97,43 @@ unbound and the 51→47 transform remains unexplained.
 Limit: the callers of the two float sites were not walked, so "not on the
 reader path" is bounded by their context rather than a full xref closure.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1493, "iteration_id": "Iteration1493", "cycle_id": "RE-C112", "started_utc": "2026-11-01T17:00:44.758577+00:00"} -->
+
+<!-- re-report {"iteration": 1493, "iteration_id": "Iteration1493", "cycle_id": "RE-C112", "outcome": "completed", "body_sha256": "f02b4ad6eee39bb8811c193d25b8d3b6e27a9cca6f15c45b02292256698c964b"} -->
+# Iteration 1493 — RE-C112 r1: BT_HERO type-65 records
+
+Outcome: COMPLETED (the displayed reputation 47 is stored in the hero body; the
+record family is keyed, not stat-indexed; no product change).
+
+## Framing, verified
+
+slot1: tag `BT_HERO` at 859,903 in the 911,274-byte decompressed payload,
+`payload_len` 51,359, and `859903 + 12 + 51359 = 911274` exactly.
+
+Base sheet at body offset 12: `[8, 11, 20, 13, 9, 7, 11, 51, 19389, 13, 91]` —
+identical to the C107/C108 sheet.
+
+## The `[-1, A, B, 65, 0]` family
+
+Exhaustive 4-byte scan of the body finds five-dword records of that shape.
+
+| slot | count | records (offset, A, B) |
+|---|---|---|
+| slot1 | 9 | (4856,11,3) (11940,0,30) (27240,29,5) (27260,42,25) (27280,**47,25**) (27300,44,25) (27320,28,−10) (28912,27,3) (29168,11,2) |
+| slot2 | 4 | (7332,0,30) (8216,27,3) (10020,28,10) (10040,6,2) |
+| slot3 | 1 | (7332,0,30) |
+
+## Findings
+
+- **slot1 stores the displayed reputation 47**: it is `A` of the record at body
+  offset 27,280, while the sheet dword at +0x28 holds 51. The earlier "no save
+  stores 47" was root-scoped; the body does carry it.
+- The family is **not the derived sheet**: across the nine slot1 records `A`
+  takes 29/42/47/44/28/27/11/11/0 — neither the six deltas
+  (+4,+2,+1,+2,+2,−4) nor four of the six derived values appear. Only the
+  reputation value coincides.
+- The records are **keyed** (`B` = 25 for the reputation entry, 5/3/2/10/30 for
+  the rest), not indexed by stat. So the displayed 47 is a stored keyed entry,
+  and the open question is its **writer**, not a display-time computation.
+<!-- /re-report -->
