@@ -111,3 +111,31 @@ of those rows today. The rest are addressable in principle but need a scene rule
 unique-match fallback would settle **10 of the 20** bare keys and must fail closed
 on the ambiguous remainder.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1532, "iteration_id": "Iteration1532", "cycle_id": "RE-C118", "started_utc": "2026-11-01T22:44:25.571513+00:00"} -->
+
+<!-- re-report {"iteration": 1532, "iteration_id": "Iteration1532", "cycle_id": "RE-C118", "outcome": "completed", "body_sha256": "d856a88fae9261ddaa2531efb09379f06b1ab0630f22c78ad320bd3ae0d537a7"} -->
+# Iteration 1532 — RE-C118 r1: the placement surface is pinned
+
+Outcome: COMPLETED (new self-checking corpus test; suite 703 OK).
+
+## The test — `tests/test_dialogue_placement.py` (3 checks)
+
+1. **Control:** the SEF walk must actually see people — a blind scan reporting zero
+   rows cannot pass the rest.
+2. **Measured surface:** 1,427 person rows, **1,245** carrying a dialogue key,
+   **863** resolved by the port's constructor, **20** distinct bare keys.
+3. **Bare-key split** `{0: 2, 1: 10, 2: 6, 4: 1, 5: 1}`, plus the assertion that
+   `dialogue_member_for_key` **raises** on those keys instead of guessing a scene.
+
+## Why
+
+1531 measured the surface out-of-tree. The pin makes it a regression guard on both
+the packaged data and the port's constructor: a repack, or a constructor change
+that silently drops or invents reachable dialogues, now fails here instead of
+surfacing as "this NPC does nothing".
+
+## Suite
+
+700 → **703 tests OK**; floor `'test_dialogue_placement.py': 3` registered.
+<!-- /re-report -->

@@ -1,0 +1,20 @@
+{
+ "cycle": "RE-C118",
+ "iteration": 1532,
+ "group": 2,
+ "kind": "r1-placement-pin",
+ "recorded_utc": "2026-11-02T23:04:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "One new corpus test pins the placed-dialogue surface with its own control, so a repack or a constructor change cannot silently add or drop reachable dialogues.",
+ "acceptance": {
+  "test": {"file": "tests/test_dialogue_placement.py", "checks": 3,
+           "asserts": ["a control that the SEF walk actually sees people (a blind scan cannot pass)",
+                       "the measured surface: 1427 person rows, 1245 with a dialogue key, 863 resolved by the port's constructor, 20 distinct bare keys",
+                       "the bare-key split {0:2, 1:10, 2:6, 4:1, 5:1} and that `dialogue_member_for_key` raises on those keys rather than guessing a scene"]},
+  "why": "1531 measured the surface out-of-tree; the pin makes it a regression guard on both the packaged data and the port's constructor",
+  "floor": "'test_dialogue_placement.py': 3 registered in tests/run_all.py",
+  "suite": {"before": "700 tests OK", "after": "**703 tests OK**"},
+  "product_files_changed": ["tests/test_dialogue_placement.py (new)", "tests/run_all.py"]
+ },
+ "state_integrity": {"recorded_at_iteration": 1532, "state_lesson_count": 136, "state_max_lesson": 136}
+}

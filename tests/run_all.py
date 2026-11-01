@@ -81,6 +81,9 @@ FLOORS = {
     # packaged item names and descriptions for any UID, and one named
     # dialogue phrase set with its member digest).
     'test_sdb_content_layer.py': 10,
+    # Iteration1532: the placed-dialogue surface (control, measured counts,
+    # bare-key split) over the packaged levels and scripts.
+    'test_dialogue_placement.py': 3,
     'test_inventory.py': 12,
     'test_kotar_restart.py': 4,
     'test_kotar_session_checkpoint.py': 9,
