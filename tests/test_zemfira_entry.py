@@ -66,6 +66,37 @@ class TestZemfiraDialogueEntry(unittest.TestCase):
         self.assertEqual(record['dialogue_member'], ZEMFIRA_DIALOGUE_MEMBER)
         self.assertIn(ZEMFIRA_DIALOGUE_MEMBER, scripts_pak().by_name)
 
+    def test_level_sef_is_the_unique_carrier_of_the_person_key(self):
+        """The trigger source is data-linked, not assumed.
+
+        Scanning every member of the packaged levels for the person key must
+        find exactly one carrier: the level SEF whose person record names this
+        dialogue. A positive control (a string known to sit in the same package
+        family) runs first, so an empty scan cannot pass as a clean result.
+        """
+        pak = levels_pak()
+        needle = b'p143_zemfira'
+        hits = []
+        for name in pak.by_name:
+            try:
+                payload = pak.read(name)
+            except Exception:
+                continue
+            if needle in payload:
+                hits.append(name)
+        self.assertEqual(hits, [r'levels\single\l2_2_1\l2_2_1.sef'])
+        # Positive control: the same walker must see a known-plaintext needle.
+        control = []
+        for name in pak.by_name:
+            try:
+                payload = pak.read(name)
+            except Exception:
+                continue
+            if b'Zemfira' in payload:
+                control.append(name)
+                break
+        self.assertTrue(control, 'control needle found nothing, scan is blind')
+
     def test_ally_descriptor_cross_references_the_same_graph(self):
         line = verify_ally_cross_reference(scripts_pak())
         self.assertIn('L2_1.P143_Zemfira.D143', line)

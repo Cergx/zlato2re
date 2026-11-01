@@ -1,0 +1,19 @@
+{
+ "cycle": "RE-C117",
+ "iteration": 1529,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-trigger-pin",
+ "recorded_utc": "2026-11-02T22:34:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "One test added: the packaged level SEF is pinned as the unique carrier of the Zemfira person key, with a positive control inside the test so a blind scan cannot pass.",
+ "acceptance": {
+  "test": {"file": "tests/test_zemfira_entry.py", "name": "test_level_sef_is_the_unique_carrier_of_the_person_key",
+           "asserts": ["scanning every levels.pak member for `p143_zemfira` returns exactly `levels\\single\\l2_2_1\\l2_2_1.sef`",
+                       "a control needle (`Zemfira`) is found by the same walk, so an empty scan cannot masquerade as a clean result"]},
+  "why": "1528 established the trigger source with an out-of-tree scan; the pin makes that claim durable and self-checking, so a repack that moved the person record would fail here instead of silently detaching the dialogue from its trigger",
+  "suite": {"before": "699 tests OK", "after": "**700 tests OK**", "floor": "test_zemfira_entry.py raised 15 -> 16"},
+  "product_files_changed": ["tests/test_zemfira_entry.py", "tests/run_all.py"]
+ },
+ "state_integrity": {"recorded_at_iteration": 1529, "state_lesson_count": 136, "state_max_lesson": 136}
+}

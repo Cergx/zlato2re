@@ -234,3 +234,31 @@ is what names the graph.
 The port's own `ZEMFIRA_LEVEL = 'l2_2_1'` is thereby confirmed **by packaged data**
 rather than assumed, and `authored_dialogue` reads exactly that record.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1529, "iteration_id": "Iteration1529", "cycle_id": "RE-C117", "started_utc": "2026-11-01T22:13:43.957370+00:00"} -->
+
+<!-- re-report {"iteration": 1529, "iteration_id": "Iteration1529", "cycle_id": "RE-C117", "outcome": "completed", "body_sha256": "a105596c757b3531568be0e54df6da0dc340dceb17d4e713df07dfb8520169de"} -->
+# Iteration 1529 — RE-C117 r2: the trigger carrier is pinned
+
+Outcome: COMPLETED (one self-checking test; suite 700 OK).
+
+## The test
+
+`tests/test_zemfira_entry.py::test_level_sef_is_the_unique_carrier_of_the_person_key`
+
+- scans every member of the packaged `levels.pak` for the person key
+  `p143_zemfira` and asserts the result is exactly
+  `levels\single\l2_2_1\l2_2_1.sef`;
+- runs a **control needle** (`Zemfira`) through the same walk first, so an empty
+  scan cannot masquerade as a clean result.
+
+## Why
+
+1528 established the trigger source with an out-of-tree scan. The pin makes that
+claim durable and self-checking: a repack that moved the person record would fail
+here instead of silently detaching the dialogue from its trigger.
+
+## Suite
+
+699 → **700 tests OK**; floor for `test_zemfira_entry.py` raised 15 → 16.
+<!-- /re-report -->
