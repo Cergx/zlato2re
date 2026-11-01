@@ -1,4 +1,14 @@
-# Autonomous RE global plan (RE-C114 r1 reviewed — RE-C114 r2 active)
+# Autonomous RE global plan (RE-C114 r2 reviewed/closed — RE-C115 r1 active)
+
+**RE-C114 r2 review → close PARTIAL finalr2/G2, acceptance_met:false, cycle_closed:true, project_complete:false.** Preserve ALL SIX canonical COMPLETED starts/reports 1509–1514 verbatim; no failed/partial/interrupted/research-only/unfinished IDs. Original baseline 1508, final review baseline 1514, counted 6/10 (intervals 3+3), four ceiling starts intentionally unused. No r3.
+
+1509 initializer map (`0x1405CBF0` SEH frame: file service `0x140891BC`, registry object `0x14088DFC`, 14 more globals, indirect invocation honestly unresolved). 1510 dense UID space (`items\data\<uid>.itm` 0..1847, UID-100 152-B path record, 0 `wpn_gun` hits — tech names code-side). 1511 XOR-0xAA name tables (`tech_names.sdb`/`lit_names.sdb`, 1,848 entries each, samples 1 → `BRL_1_01_2`, 50 → `BRL_1_08_2`) joined to a bracelet inventory (header field two is the item UID; 64,846 excepted); `wpn_gun` is the generic item class. 1512 47/51 reframed as bracelet-instance properties of the same uid-1 item (reputation identification withdrawn; storage fact stands). 1513 property census (26/227 blocks with entries, two item types, 29 signed (class,key) pairs, class-65 dominance, negative keys). 1514 whole sdb layer decoded (45/45 tables, 21,518 records, 0 unparsed: plaintext `SDB `-magic offset-4 cp1251 vs XOR-0xAA offset-0; 8/12-offset error corrected by the all-256-key control). Zero product files changed; zero defects.
+
+Honest limit: code-side UID-to-class table unbound; 64,846 exception undispositioned; per-item property serializer VA unbound; keyed-record/port-save join open; G2/G5/G6 and the whole project remain incomplete.
+
+Review: `reviews/review-RE-C114-r2.md`. Verbatim final r2 plan/ALL SIX reports/closure/reporter inputs: `reviews/archive/RE-C114/`. Recovery: `reviews/transitions/RE-C114-to-RE-C115.pre-transition.json`. Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C114-to-RE-C115.json`. Default verifies authentic bridge/actual agent_id, verify-transition, preserves 1509–1514 canonical COMPLETED bodies, Iteration1411/history/lessons and all accounting, aligns sole STATE/NEXT at 1514, then activates successor. ONE verified existing @task C114 reporter with fresh parent-clock UTC/unique complete result/ack BEFORE 1515. C113 CLOSED PARTIAL finalr3 preserved; C112 CLOSED PARTIAL finalr3; C111 CLOSED PARTIAL finalr1; C110 CLOSED PARTIAL finalr2; C109/C108/C107/C106/C105 PARTIAL; C104 COMPLETED; C103 PARTIAL; C102 COMPLETED; C101 PARTIAL; C100/C099/C098 COMPLETED; C097/C096 PARTIAL; C095/C094/C093 COMPLETED unchanged.
+
+
 
 **RE-C114 r1 review → extend_budget, cycle remains open/G2, acceptance_met:false, cycle_closed:false, project_complete:false.** Preserve ALL THREE canonical COMPLETED starts/reports 1509–1511 verbatim; no failed/partial/interrupted/research-only/unfinished IDs. Original baseline 1508, new review baseline 1511, counted 3/10 (interval 3/3), seven ceiling starts remaining. Next interval 0/3, next 1512, review by 1514 (then 6/10).
 

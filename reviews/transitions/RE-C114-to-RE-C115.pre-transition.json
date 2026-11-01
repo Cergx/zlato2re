@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "status": "archives_verified_before_replacement",
+  "transition_id": "RE-C114-to-RE-C115",
+  "closed_cycle": "RE-C114",
+  "next_cycle": "RE-C115",
+  "baseline_iteration": 1508,
+  "review_baseline": 1514,
+  "counted_iterations": 6,
+  "iteration_range": [
+    1509,
+    1514
+  ],
+  "preserved_iterations": [
+    1509,
+    1510,
+    1511,
+    1512,
+    1513,
+    1514
+  ],
+  "unfinished_iterations": [],
+  "final_revision": 2,
+  "acceptance_met": false,
+  "project_complete": false,
+  "activation_owner": "default only; reviewer leaves workflow-status and STATE untouched",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C114/task-plan-r2.md",
+      "sha256": "5901263894c3e77297eb8b31f23984e68082fa552246ea4b4d453ae5778d1f19"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C114/iteration-reports.md",
+      "sha256": "b5a1152cfd8643ff8a9020b1b9193ab6f001e2ae7cd27ea7f7c9ea76e12d3c69"
+    }
+  ]
+}

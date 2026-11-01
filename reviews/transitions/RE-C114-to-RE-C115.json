@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C114-to-RE-C115",
+  "closed_cycle": "RE-C114",
+  "next_cycle": "RE-C115",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "user_only_blocker": null,
+  "activation_owner": "default only; reviewer leaves workflow-status and STATE untouched",
+  "reviewer_did_not_activate_revise_dispatch_start_product_test_build_commit": true,
+  "review_path": "reviews/review-RE-C114-r2.md",
+  "review_sha256": "080d508b9bee2aa6550e27a179ae281a187baeecb975f817d5ec8c5a4733218d",
+  "closure_path": "reviews/archive/RE-C114/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C114/task-plan-r2.md",
+      "sha256": "5901263894c3e77297eb8b31f23984e68082fa552246ea4b4d453ae5778d1f19"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C114/iteration-reports.md",
+      "sha256": "b5a1152cfd8643ff8a9020b1b9193ab6f001e2ae7cd27ea7f7c9ea76e12d3c69"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C114/closure.json",
+      "sha256": "4fa85cc7054662d839e8cd16e704a890cf975c22e3829392934746a5508a342a"
+    }
+  ],
+  "next_cycle_metadata": {
+    "cycle_id": "RE-C115",
+    "revision": 1,
+    "status": "active",
+    "type": "Content-layer consumption (dialogue/UI-anchored)",
+    "global_milestone": "G2",
+    "baseline_iteration": 1514,
+    "review_baseline": 1514,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C114-r2.md"
+  },
+  "next_plan_sha256": "0ec4d2f6fd189ac4e31973ea7da8bcee3bb78ef8cb5ca1cbad248fe4b493b030",
+  "global_plan_sha256": "911cb6861e304354ccb5f7da4d1995fd192d0885767a846eef8bb65105016008",
+  "user_actions_sha256": "4e00eafa3b37e87a4fb910a91fb7abf2a2fa829aed25cd78409ab339bbde7ebe",
+  "reports_sha256": "e4df53ad2d6b97b607f86855a1fc636d49ed636e8277e2f3391cc0a0e16c76cb",
+  "reporter_inputs_path": "reviews/archive/RE-C114/reporter-inputs.json",
+  "reporter_inputs_sha256": "5dc1cc361ddf65f0544c98da626dec2c16b73ae4593383bd60890bfaace4e6d4"
+}

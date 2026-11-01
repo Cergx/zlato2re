@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C114",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1508,
+  "review_baseline": 1514,
+  "final_revision": 2,
+  "review_budget": 3,
+  "counted_iterations": 6,
+  "iteration_range": [
+    1509,
+    1514
+  ],
+  "iterations": [
+    1509,
+    1510,
+    1511,
+    1512,
+    1513,
+    1514
+  ],
+  "completed_iteration_ids": [
+    1509,
+    1510,
+    1511,
+    1512,
+    1513,
+    1514
+  ],
+  "partial_iteration_ids": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "durable_starts": [
+    {
+      "cycle_id": "RE-C114",
+      "iteration": 1509,
+      "iteration_id": "Iteration1509",
+      "started_utc": "2026-11-01T19:22:26.553321+00:00"
+    },
+    {
+      "cycle_id": "RE-C114",
+      "iteration": 1510,
+      "iteration_id": "Iteration1510",
+      "started_utc": "2026-11-01T19:26:01.524523+00:00"
+    },
+    {
+      "cycle_id": "RE-C114",
+      "iteration": 1511,
+      "iteration_id": "Iteration1511",
+      "started_utc": "2026-11-01T19:32:33.226968+00:00"
+    },
+    {
+      "cycle_id": "RE-C114",
+      "iteration": 1512,
+      "iteration_id": "Iteration1512",
+      "started_utc": "2026-11-01T19:56:13.559369+00:00"
+    },
+    {
+      "cycle_id": "RE-C114",
+      "iteration": 1513,
+      "iteration_id": "Iteration1513",
+      "started_utc": "2026-11-01T19:59:52.107535+00:00"
+    },
+    {
+      "cycle_id": "RE-C114",
+      "iteration": 1514,
+      "iteration_id": "Iteration1514",
+      "started_utc": "2026-11-01T20:00:40.323471+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "body_sha256": "e70b5b5842c119664548df0c79a954bfb9aa26c5c90ab9d5d779c3730a9c92f4",
+      "cycle_id": "RE-C114",
+      "iteration": 1509,
+      "iteration_id": "Iteration1509",
+      "outcome": "completed"
+    },
+    {
+      "body_sha256": "a1d0bad9627e38dd3926986b303e3a2b8a7f4125009e30b467c58104025e047f",
+      "cycle_id": "RE-C114",
+      "iteration": 1510,
+      "iteration_id": "Iteration1510",
+      "outcome": "completed"
+    },
+    {
+      "body_sha256": "8c8e2e16a7b9d76d6c1294dfc7f8691f990c69446d7d263b44deda3e0f7c2c74",
+      "cycle_id": "RE-C114",
+      "iteration": 1511,
+      "iteration_id": "Iteration1511",
+      "outcome": "completed"
+    },
+    {
+      "body_sha256": "5cc1415142dd966faed40d2b9ef833706258b16864cabe9b9c409b1d4724b2ee",
+      "cycle_id": "RE-C114",
+      "iteration": 1512,
+      "iteration_id": "Iteration1512",
+      "outcome": "completed"
+    },
+    {
+      "body_sha256": "25f617110a71769c5520a3e9fc09e9ba2dd0d717e9d8504d6d1005605ca81625",
+      "cycle_id": "RE-C114",
+      "iteration": 1513,
+      "iteration_id": "Iteration1513",
+      "outcome": "completed"
+    },
+    {
+      "body_sha256": "8b3479a090079eb1043ba158f2106cedea39875ef4139199af51fd574966eae7",
+      "cycle_id": "RE-C114",
+      "iteration": 1514,
+      "iteration_id": "Iteration1514",
+      "outcome": "completed"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C114/task-plan-r2.md",
+      "sha256": "5901263894c3e77297eb8b31f23984e68082fa552246ea4b4d453ae5778d1f19"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C114/iteration-reports.md",
+      "sha256": "b5a1152cfd8643ff8a9020b1b9193ab6f001e2ae7cd27ea7f7c9ea76e12d3c69"
+    }
+  ],
+  "interval_counts": [
+    3,
+    3
+  ],
+  "final_interval_consumed": 3,
+  "final_interval_iterations": [
+    1512,
+    1513,
+    1514
+  ],
+  "cycle_closed": true,
+  "cycle_hard_max": 10,
+  "status": "completed",
+  "review_path": "reviews/review-RE-C114-r2.md",
+  "corrections": [],
+  "group_verdicts": {
+    "1": "supported registry/UID-space join: 1509 maps the service initializer (0x1405CBF0 SEH frame; file service 0x140891BC shared by save writer and UID registry; registry object 0x14088DFC the wpn_gun destructor resolves through slot +0x28; indirect invocation honestly unresolved); 1510 maps the dense item UID space 0..1847 (items/data/<uid>.itm; UID-100 152-B path record; 0 wpn_gun hits so tech names are code-side); 1511 decodes both name tables (tech/lit XOR-0xAA, 1848 entries each, joined to bracelet UIDs; wpn_gun is the generic item class; 64,846 excepted)",
+    "2": "supported 47/51 reframing: 1512 proves both values are properties of bracelet instances of the same UID (uid 1 BRL_1_01_2; block 27200 item 10247 entries (6,51,3,class 129) and (-1,47,25,class 65); block 31637 item 10251 (-1,47,20,class 65)); the 1501/1505 identification of the stored 47 with the character-screen reputation is withdrawn while the outside-root storage fact stands",
+    "3": "supported property-space census: 1513 maps 26 of 227 blocks with entries to two item types (uid 1 BRL_1_01_2: 65x48/129x11/68x2/11x2; uid 4 BRL_1_01_2_3: 65x1), 29 (class,key) pairs, class-65 dominance with small ranges, signed keys (-35,-10), constant 1125 at (11,9)",
+    "4": "supported content-layer decode with recorded correction: 1514 decodes all 45 sdb tables (21,518 records, 0 unparsed) in two variants (plaintext SDB-magic cp1251 at offset 4, 27 tables; XOR-0xAA no-magic at offset 0, 18 tables; [u32 uid][u32 len][len bytes]); the same-iteration 8/12-offset pass that reported 28 unparseable tables is corrected to an offset error by the all-256-key control; largest dialogsphrases 12022, item descriptions/lit/tech 1848 each",
+    "5": "partial for the registry-anchored acceptance: code-side UID-to-class table unbound; 64,846 exception undispositioned; per-item property serializer VA unbound; keyed-record/port-save join open",
+    "6": "supported bounds/no-change: zero product files changed in all six starts; static reads only, no game launch/input/debugger/memory writes; standing 1454 pins referenced, none recomputed; optimization UNMEASURED"
+  },
+  "outcome": "Item-registry UID-space and keyed-record join (registry-anchored): r1 mapped the service initializer, dense item UID space and both XOR-0xAA name tables joined to a bracelet inventory; r2 reframed 47/51 as bracelet-instance properties (reputation identification withdrawn), mapped the property-entry statistics, and decoded the whole sdb content layer (45/45 tables, 21,518 records) with the offset-8/12 error corrected; the UID-to-class table, 64,846 exception, serializer VA and keyed-record/port-save join stay open.",
+  "optimization": "UNMEASURED; no matched speedup/cost baseline.",
+  "successor_cycle": "RE-C115",
+  "successor_type": "Content-layer consumption (dialogue/UI-anchored)",
+  "successor_is_distinct": "Content-layer consumption: from the 1514-decoded sdb layer (dialogsphrases 12,022 phrases, user_interface 310 labels, item lit/descriptions) drive one bounded consumer (dialogue-phrase or UI-label join against the port) with a stated visible contract, then re-attempt the registry-anchored serializer only if that consumer needs it; a replaced outcome with a different anchor set (content tables, not the g_pItemTechName registry), not a silent r3 rename.",
+  "unused_cycle_starts": 4
+}

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C114",
+  "acceptance_met": false,
+  "activation_gate": "Do not dispatch until default verifies bridge/transition, aligns STATE/NEXT at 1514 and activates RE-C115. No reporter for earlier in-cycle revision closures (r1 closure exists with cycle_closed:false).",
+  "activation_owner": "default only; reviewer leaves workflow-status and STATE untouched",
+  "archived_plan": "reviews/archive/RE-C114/task-plan-r2.md",
+  "archived_reports": "reviews/archive/RE-C114/iteration-reports.md",
+  "closure": "reviews/archive/RE-C114/closure.json",
+  "review": "reviews/review-RE-C114-r2.md",
+  "evidence": [
+    "evidence/product-iteration-1509.json",
+    "evidence/product-iteration-1510.json",
+    "evidence/product-iteration-1511.json",
+    "evidence/product-iteration-1512.json",
+    "evidence/product-iteration-1513.json",
+    "evidence/product-iteration-1514.json"
+  ],
+  "iteration_range": [
+    1509,
+    1514
+  ],
+  "successor_plan": "AUTONOMOUS_RE_TASK_PLAN.md",
+  "ownership": "Only RESULTS_RU and reporter-owned temporary artifacts. No implementation/evidence/STATE/status/plans/tests/runtime/agents. Parent verifies authentic bridge and unique complete result, acknowledges reporting BEFORE 1515.",
+  "recorded_utc_source": "Default parent supplies fresh system-clock UTC immediately before the single reporter dispatch, not review/closure time.",
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "required_report_content": [
+    "Registry/UID-space join across three COMPLETED starts: 1509 maps the service initializer 0x1405CBF0 (SEH frame; arg 1 into file service 0x140891BC shared by save writer and UID registry; 14 more globals incl registry object 0x14088DFC resolved through slot +0x28; indirect invocation honestly unresolved); 1510 maps the dense item UID space 0..1847 (items/data/<uid>.itm; UID-100 152-B path record; 0 wpn_gun hits so tech names are code-side); 1511 decodes both XOR-0xAA name tables (tech/lit 1848 entries each, joined to bracelet UIDs; wpn_gun is the generic item class; 64,846 excepted).",
+    "47/51 reframing plus property census: 1512 proves both values are properties of bracelet instances of the same UID (uid 1 BRL_1_01_2; block 27200 item 10247 entries (6,51,3,class 129) and (-1,47,25,class 65); block 31637 item 10251 (-1,47,20,class 65)) and withdraws the 1501/1505 identification of the stored 47 with the character-screen reputation while the outside-root storage fact stands; 1513 maps 26 of 227 blocks with entries to two item types with 29 signed (class,key) pairs and class-65 dominance.",
+    "Content-layer decode with correction: 1514 decodes all 45 sdb tables (21,518 records, 0 unparsed) in two variants (plaintext SDB-magic cp1251 at offset 4, 27 tables; XOR-0xAA no-magic at offset 0, 18 tables; [u32 uid][u32 len][len bytes]) and corrects the same-iteration 8/12-offset pass (28 unparseable) to an offset error via the all-256-key control; largest dialogsphrases 12022, item descriptions/lit/tech 1848 each, single_quest lit+tech 555 each, user_interface 310, recipe_smith 284.",
+    "Cycle verdict CLOSE-PARTIAL: code-side UID-to-class table unbound; 64,846 exception undispositioned; per-item serializer VA unbound; keyed-record/port-save join open. No bounded defect, no product correction, no observing regression due. C113 PARTIAL finalr3, C112 PARTIAL finalr3, C111/C110/C109-C105 PARTIAL, C104/C102/C100/C099/C098 COMPLETED stand, not recertified.",
+    "Next DISTINCT RE-C115 r1/G2/N3: content-layer consumption (dialogue/UI-anchored) -- from the decoded sdb layer (dialogsphrases/user_interface/item lit) drive one bounded port consumer with a stated visible contract, then re-attempt the registry serializer only if needed. Calculated CAPTURED/ADMITTED/PORT_ONLY, whole project/G2/G5/G6 incomplete; C095/C094/C093 completed. Link final review."
+  ],
+  "result": "RE-C114 CLOSED PARTIAL finalr2/G2 at 6/10. All six canonical COMPLETED starts 1509-1514 retained; four ceiling starts unused. Initializer/UID-space/name-tables joined to a bracelet inventory; 47/51 reframed as item properties (reputation link withdrawn); property space censused; whole sdb layer decoded (45/45, 21518 records). Serializer VA, 64,846 exception and keyed-record join open. Zero product change, zero defects. Acceptance: items 1/2/4/5/6 supported, item 3 partial.",
+  "successor_cycle_note": "Successor RE-C115 r1/G2/N3 content-layer consumption, baseline/review 1514, next 1515/by 1517.",
+  "archived_task_plan_sha256": "5901263894c3e77297eb8b31f23984e68082fa552246ea4b4d453ae5778d1f19",
+  "archived_reports_sha256": "b5a1152cfd8643ff8a9020b1b9193ab6f001e2ae7cd27ea7f7c9ea76e12d3c69"
+}
