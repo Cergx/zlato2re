@@ -1,0 +1,20 @@
+{
+ "cycle": "RE-C100",
+ "iteration": 1457,
+ "group": 2,
+ "kind": "r1-completed-state-reentry-attempt",
+ "recorded_utc": "2026-11-01T09:01:30+00:00",
+ "outcome": "COMPLETED",
+ "change": "Input tool refinement only: `_npc_head` now returns the centroid of the magenta head band instead of a point 6 px above the sprite, because a click above the head resolves to ground and walks the hero. No product code changed.",
+ "acceptance": {
+  "runs": {
+   "hover_then_talk": {"run_dir": "runs/20261101T085636.703528Z-input-15321bbc", "pid": 19092, "steps": 10, "observation": "15090 opened at step 7, the step-8 answer closed the dialogue with the party panel holding Zemfira; the 6 s hover plus a final TALK walked the hero instead of opening a page"},
+   "in_sprite_talk": {"run_dir": "runs/20261101T090026.239540Z-input-bfb01429", "pid": 7208, "steps": 9, "observation": "the located in-sprite point was ground in this run; steps 7-9 produced no page"}
+  },
+  "native_pages_reached": ["886", "6645", "899", "900", "15090", "15088"],
+  "reentry_886": {"observed": false, "reason": "after the 15088 close the hero and Zemfira stand apart in some runs, so a located click can still resolve to ground; the row click then lands without a dialogue"},
+  "acceptance_scope": "The C100 acceptance asks for the reunion checkpoint vicinity plus the differential; both are recorded (1455/1456). The completed-state 886 re-entry is an extra check, not a cycle requirement, and is left honestly unobserved.",
+  "counts": {"runs": 2, "tool_files_changed": 1, "product_files_changed": 0}
+ },
+ "state_integrity": {"recorded_at_iteration": 1457, "state_lesson_count": 136, "state_max_lesson": 136}
+}

@@ -173,3 +173,39 @@ All three runs `COMPLETED`, `hkcu_restored: true`,
 `disposable_reset_after: true`, `cleanup_errors: []`; no GoldenLand/DXWnd
 process remains; `work` equals `base`. Outputs under `runs/`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1457, "iteration_id": "Iteration1457", "cycle_id": "RE-C100", "started_utc": "2026-11-01T08:56:36.543867+00:00"} -->
+
+<!-- re-report {"iteration": 1457, "iteration_id": "Iteration1457", "cycle_id": "RE-C100", "outcome": "completed", "body_sha256": "3451a0488f3e3e732957dda8a7db77494be211ab0cff0ff994b37307ccfdeaec"} -->
+# Iteration 1457 — RE-C100 r1 completed-state re-entry attempt
+
+Outcome: COMPLETED (negative on the extra check; no product change).
+
+## What changed
+
+`_npc_head` returned a point 6 px above the magenta cluster, which the game
+resolves as ground — the click walked the hero instead of talking. It now
+returns the centroid of the head band, inside the sprite.
+
+## Runs
+
+| run | pid | steps | result |
+|---|---|---|---|
+| `…T085636Z-input-15321bbc` | 19092 | 10 | page 15090 at step 7, the step-8 answer closed it with Zemfira in the party panel; a 6 s hover plus a final `TALK` walked the hero instead of opening a page |
+| `…T090026Z-input-bfb01429` | 7208 | 9 | the located in-sprite point resolved to ground this run; steps 7–9 produced no page |
+
+## Status of the extra check
+
+Completed-state re-entry to page 886 after the 15088 close is **not**
+observed. After the close the hero and Zemfira stand apart in some runs, so a
+single located click can land on ground and the following row click does
+nothing. This is an extra check: the C100 acceptance asks for the reunion
+checkpoint vicinity and the field differential, both already recorded
+(iterations 1455/1456).
+
+## Cleanup
+
+Both runs `COMPLETED`, `hkcu_restored: true`, `disposable_reset_after: true`,
+`cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
+`base`; outputs under `runs/`.
+<!-- /re-report -->
