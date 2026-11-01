@@ -105,3 +105,52 @@ as FAIL while its checks passed. Floor registered: `'test_sdb_content_layer.py':
 
 687 → **691 tests, OK**.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1517, "iteration_id": "Iteration1517", "cycle_id": "RE-C115", "started_utc": "2026-11-01T20:42:49.584521+00:00"} -->
+
+<!-- re-report {"iteration": 1517, "iteration_id": "Iteration1517", "cycle_id": "RE-C115", "outcome": "completed", "body_sha256": "b4cecee453f90745928cddb6e4f40d5f1d31e04fd9cb94de297e1f9187928b26"} -->
+# Iteration 1517 — RE-C115 r1: one sdb decoder
+
+Outcome: COMPLETED (the duplicate decoder is gone; suite green; census recorded).
+
+## Product change — `replay/inventory.py`
+
+`technical_item_references` carried its own copy of the container logic: magic
+detection, header parse, XOR 0xAA and the exact-EOF contract. It now calls the
+shared decoder:
+
+```python
+from sdb_text import XOR_KEY, walk_sdb
+
+result = {}
+for reference, name in walk_sdb(payload, XOR_KEY):
+    if name in result:
+        raise ValueError('duplicate technical name: ' + name)
+    result[name] = reference
+```
+
+The duplicate check and its `ValueError` text are unchanged.
+Behaviour check: still 1848 names, `BRL_1_01_1 -> 0`, `BRL_1_01_2 -> 1`,
+`BRL_1_01_2_1 -> 2`.
+
+## Deliberately not changed
+
+`replay/item_catalog.py::resolve_item_inspection_detail` hashes the **XOR-encoded
+bytes** against a pinned sha256. Switching it to decoded text would churn a guarded
+pin without changing behaviour, so it is recorded as the one remaining duplicate
+rather than rewritten.
+
+## Census (product decoder, whole package)
+
+| measure | value |
+|---|---|
+| tables | 45 |
+| records | 21,518 |
+| XOR tables | 16 |
+| plaintext tables | 29 (27 magic-bearing + the 2 magic-less ASCII tables from 1516) |
+
+## Suite
+
+**691 tests OK** — the count is unchanged and both inventory/item_catalog
+coverages still pass.
+<!-- /re-report -->

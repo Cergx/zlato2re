@@ -131,18 +131,16 @@ class NativeRandom32:
 
 
 def technical_item_references(payload):
-    """Exact-closure SDB records, native provider's XOR-AA technical names."""
-    offset = 4 if payload[:4] == b'SDB ' else 0
+    """Exact-closure SDB records, native provider's XOR-AA technical names.
+
+    Uses the shared `sdb_text.walk_sdb` decoder so the container has ONE
+    implementation: the inline copy that lived here was a second convention.
+    The exact-EOF contract, the duplicate check and the error type are kept.
+    """
+    from sdb_text import XOR_KEY, walk_sdb
+
     result = {}
-    while offset < len(payload):
-        if offset + 8 > len(payload):
-            raise ValueError('truncated technical-name header')
-        reference, length = struct.unpack_from('<II', payload, offset)
-        offset += 8
-        if length > len(payload) - offset:
-            raise ValueError('truncated technical name')
-        name = bytes(value ^ 0xaa for value in payload[offset:offset + length]).decode('ascii')
-        offset += length
+    for reference, name in walk_sdb(payload, XOR_KEY):
         if name in result:
             raise ValueError('duplicate technical name: ' + name)
         result[name] = reference

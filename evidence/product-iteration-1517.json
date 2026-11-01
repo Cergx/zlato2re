@@ -1,0 +1,22 @@
+{
+ "cycle": "RE-C115",
+ "iteration": 1517,
+ "group": 2,
+ "kind": "r1-single-decoder",
+ "recorded_utc": "2026-11-02T20:52:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "PRODUCT CODE: `replay/inventory.py::technical_item_references` now uses the shared `sdb_text.walk_sdb` decoder instead of its own inline copy, leaving one sdb implementation in the tree.",
+ "acceptance": {
+  "product_change": {"file": "replay/inventory.py",
+                     "before": "an inline loop that re-implemented magic detection, header parse, XOR 0xAA and the exact-EOF contract",
+                     "after": "`from sdb_text import XOR_KEY, walk_sdb` and a two-line body; the duplicate-name check and its ValueError text are unchanged",
+                     "behaviour_check": "`technical_item_references(tech_names.sdb)` still returns 1848 names, sample `BRL_1_01_1 -> 0`, `BRL_1_01_2 -> 1`, `BRL_1_01_2_1 -> 2`"},
+  "remaining_duplicate": {"site": "replay/item_catalog.py::resolve_item_inspection_detail",
+                          "why_left": "it hashes the XOR-encoded bytes against a pinned sha256, so switching it to decoded text would churn a guarded pin without changing behaviour; recorded rather than changed"},
+  "census": {"tables": 45, "records": 21518, "xor_tables": 16, "plain_tables": 29,
+             "note": "29 plaintext = 27 magic-bearing + the 2 magic-less ASCII technical tables established in 1516"},
+  "suite": {"result": "691 tests OK", "note": "unchanged count; inventory and item_catalog coverage both pass"},
+  "product_files_changed": ["replay/inventory.py"]
+ },
+ "state_integrity": {"recorded_at_iteration": 1517, "state_lesson_count": 136, "state_max_lesson": 136}
+}
