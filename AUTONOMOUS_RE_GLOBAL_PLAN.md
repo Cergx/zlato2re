@@ -1,4 +1,46 @@
-# Autonomous RE global plan (RE-C107 closed — RE-C108 active)
+# Autonomous RE global plan (RE-C108 closed — RE-C109 active)
+
+**RE-C108 CLOSED PARTIAL finalr1/G2**, acceptance_met:false,
+project_complete:false. All THREE canonical COMPLETED starts/reports
+1479–1481 remain preserved verbatim; no unfinished/failed/partial/
+interrupted/research-only IDs. Original/review baseline 1478, interval
+3/3, seven ceiling starts intentionally unused. No r2.
+
+1479 disposable-runtime run (pid 17644, proven route to the 15088 close,
+then the character screen) confirms displayed Слава 47 — stable 3/3
+across independent processes (1475 pid 2348, 1476 pid 10260, 1479 pid
+17644) against serialized root 51 at body offset 40; the save's only 47s
+sit inside repeating `[-1, v, n, 65, 0]` list values in non-root records
+(13-dword `0xFFFFFFFF` markers at 29717/32283) — not the reputation
+field. 1480 (pid 16520, 4 steps: menu → load slot1 → activate →
+character screen at (30,645), before any dialogue) records the identical
+sheet including Слава 47, so the reunion route does not cause the 51→47
+difference. 1481's read-only scan of all ten configured saves finds no 47
+in any hero root's first 120 dwords (slot1 dword 7 = 51) — the displayed
+value has no serialized counterpart and is computed at runtime. The
+51→47 transform stays unexplained, hence PARTIAL. Zero product files
+changed in all three starts; zero defects; cleanup clean (1479/1480
+hkcu_restored, work==base; 1481 no process). Optimization UNMEASURED.
+
+Honest limit: reputation 51→47 transform mechanism unexplained; the port
+has no derived-sheet counterpart; policies/policy_flags and spatial fields
+have no byte decode; no actor/AI/audio claim; G2/G5/G6 and the whole
+project remain incomplete.
+
+Review: `reviews/review-RE-C108-r1.md`. Verbatim finalr1 plan/ALL THREE
+reports/closure/reporter inputs: `reviews/archive/RE-C108/`.
+Recovery:
+`reviews/transitions/RE-C108-to-RE-C109.pre-transition.json`.
+Ready genuine-cycle receipt LAST:
+`reviews/transitions/RE-C108-to-RE-C109.json`. Default verifies
+authentic bridge/actual agent_id, verify-transition, aligns sole
+STATE/NEXT at 1481 preserving 1479–1481 canonical COMPLETED bodies,
+Iteration1411/history/136 lessons/all accounting, then activates
+successor. ONE verified existing @task C108 reporter with fresh
+parent-clock UTC/unique result/ack BEFORE 1482. No reviewer
+activation/dispatch.
+
+# Autonomous RE global plan (prior: RE-C107 closed — RE-C108 active; superseded by RE-C108 close above)
 
 **RE-C107 CLOSED PARTIAL finalr1/G2**, acceptance_met:false,
 project_complete:false. All THREE canonical COMPLETED starts/reports
