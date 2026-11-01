@@ -1,0 +1,27 @@
+{
+ "cycle": "RE-C112",
+ "iteration": 1499,
+ "revision": 3,
+ "group": 2,
+ "kind": "r3-class-id-and-array-family",
+ "recorded_utc": "2026-11-01T17:58:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. Tested the class-id hypothesis across four saves and located the 20-byte record array infrastructure, while showing the consumer there is a different record type.",
+ "acceptance": {
+  "class_id_distribution": {
+   "method": "exhaustive 4-byte scan for `[-1, A, B, X, 0]` in each BT_HERO body",
+   "slot1": {"65": 9, "0": 4, "129": 2, "68": 1, "255": 1, "16777215": 1},
+   "slot2": {"65": 4}, "slot3": {"65": 1}, "slot7": {"0": 3, "-1": 1},
+   "reading": "X varies across saves and records, so it is a class/type id rather than a universal marker; 65 is the class of the reputation-shaped entries"
+  },
+  "stride20_sites": {"server": ["0x14047438", "0x14058032"], "client": ["0x1202BE05", "0x1202F1CE", "0x120AB9CE", "0x120B3214"],
+                     "count": 6, "method": "pattern `lea r1,[r2+r2*4]; lea r3,[r1+r1]; add r3,r3` over both `.text` sections"},
+  "array_infrastructure": {"site": "0x14047438",
+   "shape": "`lea ebp,[esi+esi*4]; lea eax,[ebp+ebp]; add eax,eax` = esi*20; allocator `call [edx+4]` with (size, 0, 0); pointer stored at `[obj+0x7c]`, count `[obj+0x78]`; array zeroed with `rep stosd` using ecx = esi*5 dwords"},
+  "consumer_caution": {"site": "0x14058032",
+   "shape": "`mov edx,[obj+0x78]; add edi,edx` (index*20); `mov eax,[edi+8]; and eax,0x41; cmp eax,0x41` — the field tested at +8 is a bitmask, not the class id, and the class id in the save family sits at +0xc",
+   "reading": "this consumer handles a different 20-byte record type; the save family must not be assumed to share its layout"},
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1499, "state_lesson_count": 136, "state_max_lesson": 136}
+}

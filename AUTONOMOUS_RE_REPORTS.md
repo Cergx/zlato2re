@@ -352,3 +352,43 @@ through an item vtable.
 Identify the class-65 item serializer (an item vtable entry) instead of scanning
 the writer body further.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1499, "iteration_id": "Iteration1499", "cycle_id": "RE-C112", "started_utc": "2026-11-01T17:52:34.182403+00:00"} -->
+
+<!-- re-report {"iteration": 1499, "iteration_id": "Iteration1499", "cycle_id": "RE-C112", "outcome": "completed", "body_sha256": "8c57165b499a26595fda720f2f05f0a7e9ed9c25857d9ad6feca70070e79d51a"} -->
+# Iteration 1499 — RE-C112 r3: class id and the 20-byte array family
+
+Outcome: COMPLETED (X is a class id; the 20-byte array infrastructure is located;
+its consumer is a different record type; no product change).
+
+## Class-id distribution
+
+Exhaustive 4-byte scan for `[-1, A, B, X, 0]` in each BT_HERO body:
+
+| save | X values |
+|---|---|
+| slot1 | 65 ×9, 0 ×4, 129 ×2, 68 ×1, 255 ×1, 16777215 ×1 |
+| slot2 | 65 ×4 |
+| slot3 | 65 ×1 |
+| slot7 | 0 ×3, −1 ×1 |
+
+`X` varies, so it is a class/type id rather than a marker; 65 is the class of the
+reputation-shaped entries.
+
+## 20-byte array infrastructure
+
+Pattern `lea r1,[r2+r2*4]; lea r3,[r1+r1]; add r3,r3` (= index × 20) finds six
+sites: Server.dll `0x14047438`, `0x14058032`; Client.dll `0x1202BE05`,
+`0x1202F1CE`, `0x120AB9CE`, `0x120B3214`.
+
+At `0x14047438` the size is computed as `esi*20`, allocated through
+`call [edx+4]`, the pointer stored at `[obj+0x7c]`, the count at `[obj+0x78]`, and
+the array zeroed with `rep stosd` over `esi*5` dwords.
+
+## Caution
+
+The consumer at `0x14058032` indexes at stride 20 and tests `[edi+8]` with
+`and eax,0x41; cmp eax,0x41` — a **bitmask at +8**, whereas the save family keeps
+its class id at **+0xc**. That consumer therefore handles a different 20-byte
+record type; the save family must not be assumed to share its layout.
+<!-- /re-report -->
