@@ -1,3 +1,13 @@
+# Autonomous RE global plan (RE-C115 r1 reviewed — RE-C115 r2 active)
+
+**RE-C115 r1 review → extend_budget, cycle remains open/G2, acceptance_met:false, cycle_closed:false, project_complete:false.** Preserve ALL THREE canonical COMPLETED starts/reports 1515–1517 verbatim; no failed/partial/interrupted/research-only/unfinished IDs. Original baseline 1514, new review baseline 1517, counted 3/10 (interval 3/3), seven ceiling starts remaining. Next interval 0/3, next 1518, review by 1520 (then 6/10).
+
+1515 single decoder with XOR-0xAA text-only transform (`walk_sdb`/`walk_sdb_auto`, default byte-identical) plus two refreshed stale provenance pins, suite green. 1516 content-layer corpus test (4 checks, floor registered) falsifying the magic-decides-key claim with the measured 27 magic-plaintext / 16 magic-less-XOR / 2 magic-less-ASCII split; suite 691 OK. 1517 inventory on the shared decoder (1848 names, duplicate-check unchanged) with `item_catalog` deliberately left as the one duplicate (hashes XOR bytes against a pinned sha256); product census 45 tables, 21,518 records, 16 XOR + 29 plaintext.
+
+Honest limit: no named dialogsphrases phrase set or user_interface label row joined against a visible port surface; registry tail (UID-to-class, 64,846, serializer VA, keyed-record join) re-attempted only if the consumer needs it; G2/G5/G6 and the whole project remain incomplete.
+
+Review: `reviews/review-RE-C115-r1.md`. Superseded r1 plan/pre-revision reports/same-cycle disposition (cycle_closed:false): `reviews/archive/RE-C115/`. Recovery: `reviews/transitions/RE-C115-r1-to-r2.pre-revision.json`. Ready REVISION receipt LAST: `reviews/transitions/RE-C115-r1-to-r2.json`. Default verifies authentic bridge/actual agent_id and verify-revision, preserves 1515–1517 canonical COMPLETED bodies, Iteration1411/history/lessons and all accounting, aligns sole STATE/NEXT at 1517, then revises to r2/G2/N3. No REPORTS reset, no cycle activation, no reporter. Earlier cycles unchanged (C114 CLOSED PARTIAL finalr2; C113 finalr3; C112 finalr3; C111 finalr1; C110 finalr2; C109/C108/C107/C106/C105 PARTIAL; C104 COMPLETED; C103 PARTIAL; C102 COMPLETED; C101 PARTIAL; C100/C099/C098 COMPLETED).
+
 # Autonomous RE global plan (RE-C114 r2 reviewed/closed — RE-C115 r1 active)
 
 **RE-C114 r2 review → close PARTIAL finalr2/G2, acceptance_met:false, cycle_closed:true, project_complete:false.** Preserve ALL SIX canonical COMPLETED starts/reports 1509–1514 verbatim; no failed/partial/interrupted/research-only/unfinished IDs. Original baseline 1508, final review baseline 1514, counted 6/10 (intervals 3+3), four ceiling starts intentionally unused. No r3.
