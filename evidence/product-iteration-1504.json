@@ -1,0 +1,26 @@
+{
+ "cycle": "RE-C113",
+ "iteration": 1504,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-field-two-and-tail",
+ "recorded_utc": "2026-11-01T18:40:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. Field two of the block header is not an entry count; the tail after an entry list carries a pointer to a named resource descriptor ('wpn_gun'); two hex conversions recorded in 1495 are corrected.",
+ "supersedes": {"iterations": [1495],
+                "claim": "336142920 = 0x14091F48 and 490994320 = 0x1D43A9F0",
+                "replacement": "336142920 = **0x14092248** and 490994320 = **0x1D43FA90**",
+                "cause": "arithmetic error in the earlier hand conversion; the values themselves were read correctly"},
+ "acceptance": {
+  "blocks": {"count": 26, "field_two": "1 for 25 of 26 blocks (one block has 4)",
+             "entry_counts": [3, 2, 1, 2, 6, 3, 2, 2, 4, 1, 1, 9, 1, 2, 1, 3, 4, 1, 2, 1, 1, 1, 1, 2, 3, 5],
+             "elimination": "with field two = 1 and entry counts from 1 to 9, the field is not an entry count"},
+  "tail": {"constant_pointer": "0x14092248 in 21 of 26 blocks",
+           "descriptor": "at 0x14092248 (Server.dll raw 549448) the dword is 0x1404F960 and the bytes at +4 are `77 70 6e 5f 67 75 6e 00` = **'wpn_gun'**",
+           "reading": "the tail of a block points at a static descriptor whose +4 is an inline resource name; the name is a weapon class",
+           "non_uniform": "five blocks parse to small integers instead (0x2E, 0x18, 0x1, 0x2D, 0x0), so the terminator shape is not uniform — flagged, not smoothed"},
+  "identity_hint": "the block holding the nine-entry list (id 10251) is one of the non-uniform ones, so its own descriptor name is not yet resolved",
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1504, "state_lesson_count": 136, "state_max_lesson": 136}
+}

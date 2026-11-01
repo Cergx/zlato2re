@@ -211,3 +211,39 @@ block = [object_id][n][100][0][0]   (20 B header)
       + variable payload            (begins with a 20-byte entry list in 26/227 cases)
 ```
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1504, "iteration_id": "Iteration1504", "cycle_id": "RE-C113", "started_utc": "2026-11-01T18:33:23.834691+00:00"} -->
+
+<!-- re-report {"iteration": 1504, "iteration_id": "Iteration1504", "cycle_id": "RE-C113", "outcome": "completed", "body_sha256": "b286b59f4eb7e8e55b05b217cae4560914ad97ec65931f9d332e8dc81bcee1bc"} -->
+# Iteration 1504 — RE-C113 r2: field two and the block tail
+
+Outcome: COMPLETED (field two is not an entry count; tails point at named
+descriptors; two hex conversions corrected; no product change).
+
+## Corrections to 1495
+
+| value | recorded then | correct |
+|---|---|---|
+| 336142920 | 0x14091F48 | **0x14092248** |
+| 490994320 | 0x1D43A9F0 | **0x1D43FA90** |
+
+The values were read correctly; the hand conversion was wrong.
+
+## Field two is not a count
+
+26 blocks lead into an entry list. Field two is `1` in 25 of them (one block has
+`4`), while the entry counts are 3, 2, 1, 2, 6, 3, 2, 2, 4, 1, 1, 9, 1, 2, 1, 3,
+4, 1, 2, 1, 1, 1, 1, 2, 3, 5. So it is not an entry count.
+
+## The tail names a resource
+
+In 21 of 26 blocks the dword after the entry list is `0x14092248`. At that VA in
+Server.dll (raw 549,448) the dword is `0x1404F960`, and the bytes at +4 are
+`77 70 6e 5f 67 75 6e 00` = **`wpn_gun`**. The tail therefore points at a static
+descriptor carrying an inline resource name — a weapon class.
+
+Five blocks parse to small integers instead (`0x2E`, `0x18`, `0x1`, `0x2D`,
+`0x0`), so the terminator shape is not uniform. That includes the block whose
+nine-entry list holds the reputation entries — its descriptor name is not yet
+resolved.
+<!-- /re-report -->
