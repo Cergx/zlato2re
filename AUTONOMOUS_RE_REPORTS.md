@@ -247,3 +247,45 @@ Five blocks parse to small integers instead (`0x2E`, `0x18`, `0x1`, `0x2D`,
 nine-entry list holds the reputation entries — its descriptor name is not yet
 resolved.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1505, "iteration_id": "Iteration1505", "cycle_id": "RE-C113", "started_utc": "2026-11-01T18:37:48.275327+00:00"} -->
+
+<!-- re-report {"iteration": 1505, "iteration_id": "Iteration1505", "cycle_id": "RE-C113", "outcome": "completed", "body_sha256": "2fd76d95d12c1317180adadebd3250c3017e6b853aa7a964d7531d9caf406ec8"} -->
+# Iteration 1505 — RE-C113 r2: block grammar closed
+
+Outcome: COMPLETED (grammar verified on 129 of 131 blocks; the array is one class,
+`wpn_gun`; no product change).
+
+## Name pointers
+
+134 occurrences of a descriptor pointer in the hero body — **all** resolve to the
+same name. At `0x14092248` (Server.dll raw 549,448) the dword is `0x1404F960` and
+the inline name at +4 is `wpn_gun`.
+
+## Grammar
+
+```
+block = [id][n][100][0][0]         20 B header
+      + 1 dword                    at +20
+      + k × 20-byte entries        k = 0..6
+      + name pointer               at 24 + 20k
+```
+
+**129 of 131 blocks** satisfy this. Two do not (`26760`, `29108`) and are recorded
+as exceptions.
+
+Entry-count distribution: k=0 → 108 blocks, k=1 → 6, k=2 → 11, k=3 → 2, k=6 → 2.
+
+Sample block at 2228: `[10246, 50, 100, 0, 0, 0, 336142920, 490994320, 25, 40]` —
+header, one zero dword at +20, then the name pointer.
+
+## Identity
+
+Every block in the aligned array points at the same descriptor, so the array is a
+**single-class item inventory** and `10246`/`10247` are instance ids, not object
+types.
+
+Consequence: the 20-byte entry lists (classes 11/65/68/129) are **per-item
+properties inside an item block**, not global reputation tables — consistent with
+the reputation entry `47` appearing inside one item's property list.
+<!-- /re-report -->

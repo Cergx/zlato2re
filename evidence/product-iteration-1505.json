@@ -1,0 +1,25 @@
+{
+ "cycle": "RE-C113",
+ "iteration": 1505,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-block-grammar",
+ "recorded_utc": "2026-11-01T18:44:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. Closed the block grammar: header + one dword + k 20-byte entries + a name pointer, verified against 129 of 131 blocks, and identified the whole array as one class ('wpn_gun').",
+ "acceptance": {
+  "name_pointers": {"hits_in_body": 134, "distinct_names": {"wpn_gun": 134},
+                    "descriptor": "0x14092248 -> dword 0x1404F960, inline name at +4 = 'wpn_gun'"},
+  "grammar": {"formula": "block = `[id][n][100][0][0]` (20 B) + 1 dword at +20 + k x 20-byte entries + name pointer at 24 + 20k",
+              "verification": "129 of 131 blocks satisfy it",
+              "unmatched": [26760, 29108], "flag": "two blocks do not fit and are recorded as exceptions rather than dropped"},
+  "entry_count_distribution": {"0": 108, "1": 6, "2": 11, "3": 2, "6": 2},
+  "sample": {"header": 2228, "first_ten_dwords": [10246, 50, 100, 0, 0, 0, 336142920, 490994320, 25, 40],
+             "reading": "k=0 block: header, one zero dword at +20, then the name pointer"},
+  "identity": {"array_class": "every block in the aligned array points at the same descriptor 'wpn_gun', so the array is a single-class item inventory and the ids 10246/10247 are instance ids, not object types",
+               "ids": {"10246": 124, "10247": 7}},
+  "consequence": "the 20-byte entry lists (classes 11/65/68/129) are per-item properties inside an item block, not global reputation tables — which is consistent with the reputation entry 47 appearing inside an item's property list",
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1505, "state_lesson_count": 136, "state_max_lesson": 136}
+}
