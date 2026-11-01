@@ -1,0 +1,33 @@
+{
+ "cycle": "RE-C104",
+ "iteration": 1468,
+ "group": 2,
+ "kind": "r1-native-vars-pointer-sample",
+ "recorded_utc": "2026-11-01T11:28:30+00:00",
+ "outcome": "COMPLETED",
+ "change": "Input tool only: `SAMPLE2` step plus `_vars_pointer_sample`/`_scan_process`, which follow 4-byte pointers to the variable-name strings and read the surrounding window for the expected double. Read-only (PROCESS_VM_READ). No product code changed.",
+ "acceptance": {
+  "run": {"run_dir": "runs/20261101T112712.082575Z-input-2766d7a0", "pid": 11196, "status": "COMPLETED", "steps": 11},
+  "sampler": {"rights": "PROCESS_QUERY_INFORMATION | PROCESS_VM_READ only", "method": "find the name string, scan committed readable regions for a 4-byte pointer to it, then read a 96-byte window around each referrer and check doubles"},
+  "decoded_entries": [
+   {"name": "L23_zevfira_povtor", "string_hits": 36, "name_string": "0x104616c8",
+    "name_pointer_at": "0x104616b0", "value": 10.0,
+    "value_address": "0x10461698", "offset_within_window": 24,
+    "expected": 10.0, "status": "MATCH"},
+   {"name": "HeroHasParty", "string_hits": 12, "name_string": "0x1044efc8",
+    "name_pointer_at": "0x1044efb0", "value": 2.0,
+    "value_address": "0x1044ef98", "offset_within_window": 24,
+    "expected": 2.0, "status": "MATCH"}
+  ],
+  "layout_inference": "the runtime entry holds the double value 24 bytes before the dword that points at the ASCII name; this is the observed relation for both entries (one referrer each), not a general claim about the table",
+  "route": ["886 (TALK)", "6645", "899", "900", "15090 (TALK)", "15088 close", "SAMPLE2"],
+  "join_against_save2": [
+   {"field": "session_overrides.L23_zevfira_povtor", "port": 10.0, "native_memory": 10.0, "status": "MATCH"},
+   {"field": "session_overrides.HeroHasParty", "port": 2.0, "native_memory": 2.0, "status": "MATCH"},
+   {"field": "party_members", "port": ["L2_1.P143_Zemfira"], "native_memory": null, "status": "UNOBSERVABLE"},
+   {"field": "policies / policy_flags / spatial", "port": "code1 / {} / viewer state", "native_memory": null, "status": "UNOBSERVABLE"}
+  ],
+  "counts": {"runs": 1, "decoded_fields": 2, "matches": 2, "product_files_changed": 0, "tool_files_changed": 1}
+ },
+ "state_integrity": {"recorded_at_iteration": 1468, "state_lesson_count": 136, "state_max_lesson": 136}
+}

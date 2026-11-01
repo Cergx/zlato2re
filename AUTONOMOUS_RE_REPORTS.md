@@ -117,3 +117,49 @@ Both runs `COMPLETED`, `hkcu_restored: true`, `disposable_reset_after: true`,
 `cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
 `base`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1468, "iteration_id": "Iteration1468", "cycle_id": "RE-C104", "started_utc": "2026-11-01T11:27:11.902171+00:00"} -->
+
+<!-- re-report {"iteration": 1468, "iteration_id": "Iteration1468", "cycle_id": "RE-C104", "outcome": "completed", "body_sha256": "5f71f072633649e4f7269a40a2223ec000fc1c7e9bee58b8b0cbe0fb0aa1e650"} -->
+# Iteration 1468 — RE-C104 r1 pointer-follow variable sample
+
+Outcome: COMPLETED (both session overrides decoded natively; no product
+change).
+
+## Method
+
+`SAMPLE2` / `_vars_pointer_sample` in `tools/_native_menu_input.py`, read-only
+(`PROCESS_VM_READ`): find the variable's ASCII name, scan committed readable
+regions for a 4-byte pointer to that string, then read a 96-byte window around
+each referrer and look for the expected double.
+
+## Result — run `…T112712Z-input-2766d7a0`, pid 11196
+
+| variable | name string | pointer word | value address | value |
+|---|---|---|---|---|
+| `L23_zevfira_povtor` | `0x104616c8` | `0x104616b0` | `0x10461698` | **10.0** |
+| `HeroHasParty` | `0x1044efc8` | `0x1044efb0` | `0x1044ef98` | **2.0** |
+
+Both sampled **after** the 15088 close (the route ran first, `SAMPLE2` last).
+The value sits 24 bytes before the dword that points at the name — the observed
+relation for both entries, not a general claim about the table.
+
+## Join against port Save#2
+
+| field | port | native memory | status |
+|---|---|---|---|
+| `L23_zevfira_povtor` | 10.0 | 10.0 | MATCH |
+| `HeroHasParty` | 2.0 | 2.0 | MATCH |
+| party roster | `[L2_1.P143_Zemfira]` | not decoded | UNOBSERVABLE |
+| policies / flags / spatial | code1 / `{}` / viewer | not decoded | UNOBSERVABLE |
+
+Iteration 1467's name-anchored byte scan found 93 name occurrences but zero
+entries in the save's `[len][name][double]` layout; this pointer-follow is the
+method that decodes the live table.
+
+## Cleanup
+
+`COMPLETED`, `hkcu_restored: true`, `disposable_reset_after: true`,
+`cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
+`base`.
+<!-- /re-report -->

@@ -374,6 +374,108 @@ def _npc_head(image, center=None, radius=90, exclude_left=80):
     return head_x, max(head_y, 0), len(points)
 
 
+def _scan_process(handle, needle, max_hits=200):
+    """Return addresses where `needle` appears in committed readable regions."""
+    k = C.WinDLL("kernel32", use_last_error=True)
+    k.VirtualQueryEx.argtypes = [W.HANDLE, C.c_void_p, C.c_void_p, C.c_size_t]
+    k.ReadProcessMemory.argtypes = [W.HANDLE, C.c_void_p, C.c_void_p, C.c_size_t,
+                                    C.POINTER(C.c_size_t)]
+    k.ReadProcessMemory.restype = W.BOOL
+
+    class MBI(C.Structure):
+        _fields_ = [("BaseAddress", C.c_void_p), ("AllocationBase", C.c_void_p),
+                    ("AllocationProtect", W.DWORD), ("PartitionId", W.WORD),
+                    ("RegionSize", C.c_size_t), ("State", W.DWORD),
+                    ("Protect", W.DWORD), ("Type", W.DWORD)]
+
+    found = []
+    address = 0
+    chunks = 0
+    while address < 0x80000000 and len(found) < max_hits and chunks < 20000:
+        mbi = MBI()
+        if not k.VirtualQueryEx(handle, C.c_void_p(address), C.byref(mbi), C.sizeof(mbi)):
+            break
+        base = mbi.BaseAddress or 0
+        size = int(mbi.RegionSize or 0)
+        if size <= 0:
+            break
+        readable = (mbi.State == 0x1000) and (mbi.Protect & 0x02 or mbi.Protect & 0x04
+                                              or mbi.Protect & 0x20 or mbi.Protect & 0x40)
+        if readable:
+            offset = 0
+            while offset < size and len(found) < max_hits:
+                take = min(0x10000, size - offset)
+                buf = C.create_string_buffer(take)
+                read = C.c_size_t(0)
+                if k.ReadProcessMemory(handle, C.c_void_p(base + offset), buf, take,
+                                       C.byref(read)) and read.value:
+                    data = buf.raw[: read.value]
+                    chunks += 1
+                    start = 0
+                    while True:
+                        index = data.find(needle, start)
+                        if index < 0:
+                            break
+                        found.append(base + offset + index)
+                        start = index + 1
+                        if len(found) >= max_hits:
+                            break
+                offset += take
+        address = base + size
+    return found, chunks
+
+
+def _vars_pointer_sample(pid, keys=(("L23_zevfira_povtor", 10.0), ("HeroHasParty", 2.0)),
+                         window=96):
+    """Follow pointers to the variable-name strings and look for the value nearby.
+
+    The live table is not the BT_VARS byte layout (iteration 1467), so this
+    second hypothesis treats each name as a string and searches for a 4-byte
+    pointer to it, then reads the window around the referrer for the expected
+    double. Read-only: PROCESS_VM_READ only.
+    """
+    k = C.WinDLL("kernel32", use_last_error=True)
+    k.ReadProcessMemory.argtypes = [W.HANDLE, C.c_void_p, C.c_void_p, C.c_size_t,
+                                    C.POINTER(C.c_size_t)]
+    k.ReadProcessMemory.restype = W.BOOL
+    handle = _process_open_read(pid)
+    report = {"pid": pid, "sampler": "pointer-to-name follow, PROCESS_VM_READ only",
+              "keys": []}
+    try:
+        for name, expected in keys:
+            addrs, chunks = _scan_process(handle, name.encode("ascii"), max_hits=64)
+            entry = {"name": name, "expected": expected, "string_addresses":
+                     [hex(a) for a in addrs[:16]], "string_hits": len(addrs),
+                     "pointer_hits": [], "string_scan_chunks": chunks}
+            for addr in addrs[:16]:
+                pointers, pchunks = _scan_process(handle, struct.pack("<I", addr),
+                                                  max_hits=64)
+                entry["pointer_scan_chunks"] = entry.get("pointer_scan_chunks", 0) + pchunks
+                for ref in pointers:
+                    read_from = max(ref - window // 2, 0)
+                    buf = C.create_string_buffer(window)
+                    read = C.c_size_t(0)
+                    if not k.ReadProcessMemory(handle, C.c_void_p(read_from), buf, window,
+                                               C.byref(read)):
+                        continue
+                    data = buf.raw[: read.value]
+                    values = []
+                    for off in range(0, max(1, len(data) - 8), 4):
+                        value = struct.unpack_from("<d", data, off)[0]
+                        if abs(value) < 1e7 and value == value:
+                            values.append((off, round(value, 4)))
+                    match = [(off, v) for off, v in values if abs(v - expected) < 1e-6]
+                    entry["pointer_hits"].append({
+                        "name_string": hex(addr), "referrer": hex(ref),
+                        "matches": match, "plausible_values": values[:8]})
+                    if len(entry["pointer_hits"]) >= 24:
+                        break
+            report["keys"].append(entry)
+    finally:
+        C.WinDLL("kernel32").CloseHandle(handle)
+    return report
+
+
 def _process_open_read(pid):
     """Open a process for read-only sampling: VM_READ + query, no write rights."""
     k = C.WinDLL("kernel32", use_last_error=True)
@@ -686,6 +788,9 @@ def main():
                 })
             elif name == "DOUBLE":
                 sent = _double_click(hwnd, x, y)
+            elif name == "SAMPLE2":
+                sent = _vars_pointer_sample(game_pid)
+                manifest["vars_pointer_sample"] = sent
             elif name == "SAMPLE":
                 sent = _vars_sample(game_pid)
                 manifest["vars_sample"] = sent
