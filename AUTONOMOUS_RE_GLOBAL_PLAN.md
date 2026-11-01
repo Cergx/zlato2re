@@ -1,4 +1,4 @@
-# Autonomous RE global plan (RE-C100 closed — RE-C101 active)
+# Autonomous RE global plan (RE-C101 closed — RE-C102 active)
 
 **RE-C038 CLOSED PARTIAL finalr3/G2,acceptance_met:false,1078–1087=10/10**:
 ten completed canonical reports,no unfinished/failed/interrupted IDs;
@@ -2943,3 +2943,21 @@ activate-by-reviewer/reset-by-reviewer/reporter-by-reviewer. C100 CLOSED
 COMPLETED; C099 CLOSED COMPLETED; C098 CLOSED COMPLETED; C097/C096 PARTIAL,
 C095/C094/C093 CLOSED COMPLETED unchanged; G2/G5/G6 and whole project
 incomplete.
+
+**RE-C101 CLOSED PARTIAL finalr1/G2**, acceptance_met:false, project_complete:false. All THREE canonical COMPLETED starts/reports 1458–1460 remain preserved verbatim; no unfinished/failed/partial/interrupted/research-only IDs. Original/review baseline 1457, interval 3/3, seven ceiling starts intentionally unused. No r2.
+
+1458 left completed-state 886 re-entry UNOBSERVED after four disposable runs (Zemfira rejoins the party on proximity, but a click inside her sprite while the hero stands next to her opens no page — neither confirmed nor refuted, not a differential). 1459 found the native quick-save binding (`DIK_F5, vk_quick_save`) and ruled out the harness reset as a blocker (changed `WORK/game` files are preserved into `run_dir/game-artifacts/` before `reset()`), then delivered F5 as a VK event x3 and as a DirectInput scan code 0x3F x1 with zero artifacts. 1460 replaced the sand-false-positiving light-count `_dialogue_open` with the page's long light border test (317-px run at y 514 on pages 886/15090; gameplay 0–4 px; three page plus three gameplay frames), repaired the walk-then-talk loop (15090 opened on the second attempt), and recorded two durable native contracts: answers are pointer-only (digits 2 then 1 left page 886 open twice) and the answer-row y follows the wrapped say text (15090 near 549 vs 573). F5 VK plus scan code still wrote no save. No bounded defect, so zero product files changed; items 1/3/4/5 SUPPORTED (item 1 in blocked form), item 2 BLOCKED (no native checkpoint, empty comparison set for a stated cause), zero new joins, no pins recomputed. The C100 vicinity/differential stands and is not recertified. Optimization UNMEASURED. Housekeeping: harness-only `tools/_native_menu_input.py` TALK/detector steps; no observer framework.
+
+Honest limit: no post-close native save read, no roster/policy/spatial byte decode, no actor/AI/audio claim; G2/G5/G6 and the whole project remain incomplete.
+
+Review: `reviews/review-RE-C101-r1.md`. Verbatim finalr1 plan/ALL THREE reports/closure/reporter inputs: `reviews/archive/RE-C101/`.
+Recovery: `reviews/transitions/RE-C101-to-RE-C102.pre-transition.json`.
+Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C101-to-RE-C102.json`.
+Default verifies authentic bridge/actual agent_id/verify-transition, aligns sole STATE/NEXT at 1460 preserving 1458–1460 canonical COMPLETED bodies, Iteration1411/history/136 lessons/all accounting, then activates successor.
+ONE verified existing @task C101 reporter with fresh parent-clock UTC/unique result/ack BEFORE 1461. No reviewer activation/dispatch.
+
+**RE-C102 r1/G2/N3, first onward continuation after the proven reunion checkpoint**, original baseline 1460, review baseline 1460, ZERO starts/reports (0/10), interval 0/3, next 1461/mandatory review BY 1464 (then 3/10), hard 10. Probe the first onward leg from the SAME proven reunion checkpoint in the disposable runtime and record the reached native state with the port-continuation differential; port change only on a bounded defect; a blocked onward trigger closes partial with the exact reason, not a renamed continuation. The 1454 consumer acceptance, the C100 vicinity/differential and the C101 detector/loop/negatives stand and are not recertified; reuse them as producers without re-proving them. No user-only blocker/new approval gate; UA-C023-ATTACH optional/dormant, UA-OMO-VERSION fulfilled. Stable LOOP not stale and intentionally unchanged. Roles/drivers/common STOP/pause/mode/owner/input/protected roots unchanged; only operator clears STOP, C089 clearance not perpetual.
+Review: reviews/review-RE-C101-r1.md; final r1 archives/disposition: reviews/archive/RE-C101/. Recovery: reviews/transitions/RE-C101-to-RE-C102.pre-transition.json.
+Ready RECEIPT LAST: reviews/transitions/RE-C101-to-RE-C102.json.
+Default verifies authentic bridge/verify-transition, aligns sole STATE/NEXT 1460 to r1/G2/N3, 0/10, interval 0/3, next 1461/by 1464, then activate.
+Preserve canonical reports, 1411/history/136 lessons/accounting. No activate-by-reviewer/reset-by-reviewer/reporter-by-reviewer. C101 CLOSED PARTIAL; C100 CLOSED COMPLETED; C099 CLOSED COMPLETED; C098 CLOSED COMPLETED; C097/C096 PARTIAL, C095/C094/C093 CLOSED COMPLETED unchanged; G2/G5/G6 and whole project incomplete.
