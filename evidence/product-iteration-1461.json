@@ -1,0 +1,34 @@
+{
+ "cycle": "RE-C102",
+ "iteration": 1461,
+ "group": 2,
+ "kind": "r1-native-onward-leg",
+ "recorded_utc": "2026-11-01T10:25:30+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. One disposable run executed the proven route to the 15088 close and then walked onward twice, recording the native continuation state.",
+ "acceptance": {
+  "run": {"run_dir": "runs/20261101T102345.644168Z-input-11d479c5", "pid": 18248, "steps": 12, "status": "COMPLETED"},
+  "route": ["886 (TALK, 1 attempt)", "6645 (row click)", "899", "900 (row clicks)", "15090 (TALK, 2 attempts)", "15088 close", "onward walk 1", "onward walk 2"],
+  "frames": {
+   "886": "screenshots/step-004-TALK.png",
+   "15090": "screenshots/step-008-TALK.png",
+   "post_close": "screenshots/step-010-DRAG.png",
+   "onward_1": "screenshots/step-011-DRAG.png",
+   "onward_2": "screenshots/step-012-DRAG.png"
+  },
+  "observations": [
+   "after the 15088 close the party panel holds the hero and Zemfira",
+   "two onward ground clicks moved the hero; Zemfira moved with him across steps 10 to 12 (follow behaviour)",
+   "the dialogue stayed closed during the onward walks"
+  ],
+  "differential_against_port_continuation": [
+   {"field": "party_members after the checkpoint", "port": ["L2_1.P143_Zemfira"], "native": "hero + Zemfira in the party panel", "status": "MATCH"},
+   {"field": "movement after the checkpoint", "port": "settled walk from the loaded checkpoint (1453/1454 route)", "native": "two onward clicks moved the hero with Zemfira following", "status": "MATCH_BEHAVIOURAL"},
+   {"field": "world_position / cell / camera", "port": {"world_position": [882, 733], "cell": [73, 81], "camera": [176, 294]}, "native": null, "status": "UNOBSERVABLE", "provenance": "the native save/actor position is not decoded by any existing reader"},
+   {"field": "ally policy code", "port": 1, "native": null, "status": "UNOBSERVABLE"}
+  ],
+  "claims": {"captured": ["per-run screenshots of pages 886/15090, the close and two onward walks"], "admitted": ["panel membership and follow across frames"], "native": [], "unclaimed": ["world coordinates", "policy codes", "flags", "native save"]},
+  "counts": {"runs": 1, "onward_clicks": 2, "matched_fields": 2, "unobservable_fields": 2, "product_files_changed": 0}
+ },
+ "state_integrity": {"recorded_at_iteration": 1461, "state_lesson_count": 136, "state_max_lesson": 136}
+}
