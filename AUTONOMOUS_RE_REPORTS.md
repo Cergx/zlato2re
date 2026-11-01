@@ -70,3 +70,50 @@ at (40,105).
 `cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
 `base`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1474, "iteration_id": "Iteration1474", "cycle_id": "RE-C106", "started_utc": "2026-11-01T12:24:45.117121+00:00"} -->
+
+<!-- re-report {"iteration": 1474, "iteration_id": "Iteration1474", "cycle_id": "RE-C106", "outcome": "completed", "body_sha256": "7880b59584821d3bac2c70f0098a831be3f1ef746bf4efc060cc575920e40d2c"} -->
+# Iteration 1474 — RE-C106 r1 visible roster enumeration
+
+Outcome: COMPLETED (roster enumerated; scope difference recorded; no product
+change).
+
+## Run
+
+`runs/20261101T122445.276965Z-input-76cddd7a`, pid 17888, 12 steps, mouse-only:
+the proven route to the 15088 close, then a click on each party portrait.
+
+## Visible fields
+
+| click | status bar |
+|---|---|
+| portrait 1, (40,40) | **Илон, здоровье: 99/99, энергия: 59/59** |
+| portrait 2, (40,105) | **Земфіра, здоровье: 44/44, энергия: 86/86** |
+
+Frames: `screenshots/step-011-DRAG.png`, `screenshots/step-012-DRAG.png`. The
+panel holds exactly two portraits; the hero's own portrait is not part of the
+panel.
+
+## Join against Save#2
+
+| field | port | native visible | status |
+|---|---|---|---|
+| `party_members` | `["L2_1.P143_Zemfira"]` | `["Илон", "Земфіра"]` | mismatch, scope |
+| member health | not part of Save#2 | Илон 99/99, Земфіра 44/44 | captured, outside contract |
+| `L23_zevfira_povtor` / `HeroHasParty` | 10.0 / 2.0 | 10.0 / 2.0 (C104) | MATCH |
+| policies / flags / spatial | code1 / `{}` / viewer | — | UNOBSERVABLE |
+
+The roster difference is a **scope difference**: the native save is a full
+mid-game save whose party already holds a second companion (Илон) next to
+Zemfira, while the port's checkpoint roster is its RL_5 scenario party and lists
+Zemfira only. That is not a bounded defect with a stated native contract, so no
+product change is made — but the difference is recorded rather than smoothed
+over.
+
+## Cleanup
+
+`COMPLETED`, `hkcu_restored: true`, `disposable_reset_after: true`,
+`cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
+`base`.
+<!-- /re-report -->

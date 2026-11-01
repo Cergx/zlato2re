@@ -1,0 +1,29 @@
+{
+ "cycle": "RE-C106",
+ "iteration": 1474,
+ "group": 2,
+ "kind": "r1-visible-roster-enumeration",
+ "recorded_utc": "2026-11-01T12:26:30+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product or tool change; one bounded mouse-only run selecting both party portraits.",
+ "acceptance": {
+  "run": {"run_dir": "runs/20261101T122445.276965Z-input-76cddd7a", "pid": 17888, "steps": 12, "status": "COMPLETED", "screenshots": 12},
+  "route": ["886 (TALK)", "6645", "899", "900", "15090 (TALK)", "15088 close", "click portrait 1 (40,40)", "click portrait 2 (40,105)"],
+  "visible_fields": {
+   "panel": "two portraits only",
+   "portrait_1_status": "Илон, здоровье: 99/99, энергия: 59/59",
+   "portrait_2_status": "Земфіра, здоровье: 44/44, энергия: 86/86",
+   "frames": {"portrait_1": "screenshots/step-011-DRAG.png", "portrait_2": "screenshots/step-012-DRAG.png"}
+  },
+  "join_against_save2": [
+   {"field": "party_members", "port": ["L2_1.P143_Zemfira"], "native_visible": ["Илон", "Земфіра"], "status": "MISMATCH_SCOPE",
+    "interpretation": "the native save is a full mid-game save whose party already contains a second companion (Илон, 99/99) alongside Zemfira; the port's checkpoint roster is the scenario-level party for RL_5 and lists Zemfira only. The difference is a scope difference between the port's scene roster and the whole native save party, not a proven product defect, and the hero's own portrait is not part of the panel."},
+   {"field": "member health", "port": "not part of Save#2", "native_visible": {"Илон": "99/99", "Земфіра": "44/44"}, "status": "CAPTURED_NOT_CONTRACT"},
+   {"field": "session_overrides.L23_zevfira_povtor / HeroHasParty", "port": "10.0 / 2.0", "native": "10.0 / 2.0", "status": "MATCH", "source": "C104 1468/1472"},
+   {"field": "policies / policy_flags / spatial", "port": "code1 / {} / viewer state", "native_visible": null, "status": "UNOBSERVABLE"}
+  ],
+  "no_product_change_reason": "no bounded defect with a stated native contract: the roster difference is explained by save scope, and the port's field is defined for its own scenario roster",
+  "counts": {"runs": 1, "members_visible": 2, "matched_fields": 2, "mismatched_fields": 1, "product_files_changed": 0}
+ },
+ "state_integrity": {"recorded_at_iteration": 1474, "state_lesson_count": 136, "state_max_lesson": 136}
+}
