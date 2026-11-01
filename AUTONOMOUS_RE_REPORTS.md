@@ -1,8 +1,14 @@
-<!-- re-reports {"cycle_id":"RE-C109","revision":1,"review_baseline":1481,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C110","revision":1,"review_baseline":1484,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-C109 r1/G2/N3, original baseline 1481, review baseline 1481; ZERO starts/reports (0/10), interval 0/3, next 1482/review by 1485, hard 10. Prior C108 inputs archived BEFORE this genuine-cycle initialization: final r1 plan `reviews/archive/RE-C108/task-plan-r1.md`, ALL THREE reports `reviews/archive/RE-C108/iteration-reports.md`, closure `reviews/archive/RE-C108/closure.json`.
+C110 r1/G2/N3, original baseline 1484, review baseline 1484; ZERO starts/reports (0/10), interval 0/3, next 1485/review by 1488, hard 10. Prior C109 inputs archived BEFORE this genuine-cycle initialization: final r1 plan `reviews/archive/RE-C109/task-plan-r1.md`, ALL THREE reports `reviews/archive/RE-C109/iteration-reports.md`, closure `reviews/archive/RE-C109/closure.json`.
+C109 CLOSED PARTIAL finalr1 at 3/10, acceptance_met:false (live process holds only the serialized base sheet — 1482 pid 18212: derived 11-dword sheet 0 hits, base at 4 addresses; 1483 pid 12396: base byte-identical before/after the character screen, 51 retained; 1484 pid 9732: no 47 and no contiguous derived sequence in any 0x1800-byte neighbourhood — displayed values transient at draw time, 51→47 transform unexplained; zero product change; zero defects; seven ceiling starts unused). No prior revision closure exists for C109.
+Review: reviews/review-RE-C109-r1.md.
+Archives/closure/reporter inputs: reviews/archive/RE-C109/.
+Recovery: reviews/transitions/RE-C109-to-RE-C110.pre-transition.json.
+Ready genuine-cycle receipt LAST: reviews/transitions/RE-C109-to-RE-C110.json.
+Default verifies authentic bridge/verify-transition, aligns sole STATE/NEXT at 1484 preserving 1482-1484/1411/history/136 lessons/all accounting, activates, then ONE verified existing @task C109 report with fresh parent-clock UTC/unique complete result/ack BEFORE 1485. No reviewer activation/dispatch.
 C108 CLOSED PARTIAL finalr1 at 3/10, acceptance_met:false (displayed Слава 47 stable 3/3 across independent runs — 1479 pid 17644 plus 1475/1476 — and present already at load in 1480 pid 16520; serialized root 51 at body offset 40; non-root 47s are values inside repeating [-1,v,n,65,0] list groups, not the reputation field; 1481 all-ten-saves scan finds no 47 in any hero root — display value runtime-computed, 51→47 transform unexplained; zero product change; zero defects; seven ceiling starts unused). No prior revision closure exists for C108.
 Review: reviews/review-RE-C108-r1.md.
 Archives/closure/reporter inputs: reviews/archive/RE-C108/.
@@ -35,131 +41,10 @@ C100 CLOSED COMPLETED finalr1 at 3/10, acceptance_met:true (full native route 88
 C099 CLOSED COMPLETED finalr1 at 2/10, acceptance_met:true.
 Both canonical COMPLETED starts/reports 1453–1454 are archived VERBATIM and byte-verified BEFORE the C100 genuine-cycle active-file initialization. Interval 2/3; eight ceiling starts intentionally unused. No prior revision closure exists for C099.
 
-PLANNED distinct outcome: join the live derived-sheet computation read-only — from 1480's proven 4-step load state that already shows Слава 47, locate the displayed reputation value in process memory and join it against its computation inputs (base 51 plus modifiers), bounding whether the −4 is an arithmetic transform of the stored field; product change only on a bounded defect; an unbound computation closes partial with the exact reason. The 1454 consumer acceptance, the C100 vicinity/differential, the C101 detector/loop/negatives, the C102 onward leg plus keyboard/mouse contracts, the C103 HUD map and the C104/C105/C106/C107/C108 joins stand and are not recertified; reuse them as producers.
+PLANNED distinct outcome: join the static character-screen derivation site — through bounded section-mapped Ghidra headless queries with a positive control for every zero-hit claim (no game launch, no input, no memory reads/writes), name the draw-time computation site (function VA, caller chain, base-51 plus candidate-modifier input offsets), bounding whether the −4 is an arithmetic transform of the stored field; product change only on a bounded defect with a stated visible contract (expected: none); an unbound site after the bounded queries closes partial with the exact reason. The 1454 consumer acceptance, the C100 vicinity/differential, the C101 detector/loop/negatives, the C102 onward leg plus keyboard/mouse contracts, the C103 HUD map and the C104/C105/C106/C107/C108/C109 joins stand and are not recertified; reuse them as producers.
 
 C098 CLOSED COMPLETED finalr2 at 3/10, acceptance_met:true.
 All THREE canonical COMPLETED starts/reports 1450–1452 are archived VERBATIM and byte-verified BEFORE the C099 genuine-cycle active-file initialization. Intervals 2+1; seven ceiling starts intentionally unused. Prior revision1 closure remains cycle_closed:false.
 C097/C096 CLOSED PARTIAL unchanged. C095/C094/C093 remain CLOSED COMPLETED. Calculated CAPTURED/ADMITTED/PORT_ONLY; G2/G5/G6 and whole project incomplete; optimization UNMEASURED.
 UA-C023-ATTACH optional/dormant; UA-OMO-VERSION fulfilled; no user-only blocker.
 LOOP/roles/drivers/STOP/pause/mode/owner/input/protected roots unchanged; only operator clears STOP; C089 clearance is not perpetual.
-
-<!-- re-start {"iteration": 1482, "iteration_id": "Iteration1482", "cycle_id": "RE-C109", "started_utc": "2026-11-01T13:36:28.832151+00:00"} -->
-
-<!-- re-report {"iteration": 1482, "iteration_id": "Iteration1482", "cycle_id": "RE-C109", "outcome": "completed", "body_sha256": "41b22c7cc2ffb59b0319fa8f1727c429ad21f29ab08b0fd8ab31c078d5ee400d"} -->
-# Iteration 1482 — RE-C109 r1 sheet pattern memory scan
-
-Outcome: COMPLETED (base sheet present in memory, derived sheet nowhere;
-no product change).
-
-## Run
-
-`runs/20261101T133629.257085Z-input-990f003d`, pid 18212, 5 steps: slot load,
-character screen, then `SAMPLE6` (read-only scan of the live process for the
-two 11-dword sheet patterns).
-
-## Result
-
-| pattern | values | hits |
-|---|---|---|
-| derived sheet (as displayed) | `8, 15, 22, 14, 11, 9, 11, 47, 19389, 13, 91` | **0** |
-| base sheet (as serialized) | `8, 11, 20, 13, 9, 7, 11, 51, 19389, 13, 91` | **4** — `0x3ec4860`, `0x3f2cb68`, `0x406a068`, `0x10448728` |
-
-## Conclusion
-
-The live process holds the serialized **base** sheet as a contiguous record in
-four readable locations, while the **derived** sheet the character screen shows
-(constitution 15, dexterity 22, perception 14, intelligence 11, wisdom 9,
-reputation 47) is not materialized anywhere as a contiguous record.
-
-The displayed sheet is therefore computed field by field at draw time from the
-base record plus runtime modifiers — which explains why every static and memory
-search so far missed the 47 and the attribute deltas. No product defect is
-established and nothing was changed.
-
-## Cleanup
-
-`COMPLETED`, `hkcu_restored: true`, `disposable_reset_after: true`,
-`cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
-`base`.
-<!-- /re-report -->
-
-<!-- re-start {"iteration": 1483, "iteration_id": "Iteration1483", "cycle_id": "RE-C109", "started_utc": "2026-11-01T13:39:51.502286+00:00"} -->
-
-<!-- re-report {"iteration": 1483, "iteration_id": "Iteration1483", "cycle_id": "RE-C109", "outcome": "completed", "body_sha256": "378a65b9c9d735130d8ca5e207ef4090c3dcd7d03ff77cabeed997df6e520d49"} -->
-# Iteration 1483 — RE-C109 r1 base sheet before/after render
-
-Outcome: COMPLETED (no in-place transform; no product change).
-
-## Run
-
-`runs/20261101T133951.898970Z-input-b1743cba`, pid 12396, 6 steps:
-load → `SAMPLE7` (dump the base-sheet addresses) → character screen →
-`SAMPLE7` again.
-
-## Result
-
-| address | before the screen | after the screen |
-|---|---|---|
-| `0x4054860` | 8, 11, 20, 13, 9, 7, 11, **51** | unchanged |
-| `0x4055040` | same | unchanged |
-| `0x40bcb68` | same | unchanged |
-| transient copy | `0x1044a028` | `0x104563e8` (different address, same values) |
-
-The stored base record keeps reputation 51 and the same attributes in the same
-addresses before and after the character screen opens; only a transient copy
-address differs.
-
-## Conclusion
-
-Opening the character screen does **not** mutate the stored base sheet — there
-is no in-place 51→47 transform. Together with 1482 (the derived sheet is nowhere
-materialized), the displayed values are computed transiently during drawing and
-leave no readable trace. No product defect is established; nothing was changed.
-
-## Cleanup
-
-`COMPLETED`, `hkcu_restored: true`, `disposable_reset_after: true`,
-`cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
-`base`.
-<!-- /re-report -->
-
-<!-- re-start {"iteration": 1484, "iteration_id": "Iteration1484", "cycle_id": "RE-C109", "started_utc": "2026-11-01T13:43:06.561654+00:00"} -->
-
-<!-- re-report {"iteration": 1484, "iteration_id": "Iteration1484", "cycle_id": "RE-C109", "outcome": "completed", "body_sha256": "8fd090ca889c0e5737472ecb2f79fc2b1bca2e9a629a983169e6e96a044cde1b"} -->
-# Iteration 1484 — RE-C109 r1 sheet neighbourhood scan
-
-Outcome: COMPLETED (no derived cache near the base record; no product change).
-
-## Run
-
-`runs/20261101T134306.958659Z-input-17ad2d42`, pid 9732, 5 steps: slot load,
-character screen, then `SAMPLE8` — read 0x1800 bytes around each base-sheet
-address and list dwords in {15, 22, 14, 11, 9, 47}.
-
-## Result
-
-| value | occurrences in the four windows |
-|---|---|
-| 11 | 25 |
-| 9 | 16 |
-| 14 | 13 |
-| 15 | 11 |
-| 22 | 2 |
-| **47** | **0** |
-
-No contiguous derived sequence `[15, 22, 14, 11, 9]` exists in any window.
-
-## Conclusion
-
-The derived sheet is not cached next to the stored base record either: the
-windows hold only scattered small integers that also occur as attribute values,
-and the displayed reputation 47 never appears there. The displayed values are
-produced transiently at draw time; the 51→47 transform stays unexplained with
-exact evidence, and no product defect is established.
-
-## Cleanup
-
-`COMPLETED`, `hkcu_restored: true`, `disposable_reset_after: true`,
-`cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
-`base`.
-<!-- /re-report -->

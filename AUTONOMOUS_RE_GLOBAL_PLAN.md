@@ -1,4 +1,44 @@
-# Autonomous RE global plan (RE-C108 closed — RE-C109 active)
+# Autonomous RE global plan (RE-C109 closed — RE-C110 active)
+
+**RE-C109 CLOSED PARTIAL finalr1/G2**, acceptance_met:false,
+project_complete:false. All THREE canonical COMPLETED starts/reports
+1482–1484 remain preserved verbatim; no unfinished/failed/partial/
+interrupted/research-only IDs. Original/review baseline 1481, interval
+3/3, seven ceiling starts intentionally unused. No r2.
+
+1482 disposable-runtime run (pid 18212, `SAMPLE6` scan of the live process
+for the two 11-dword sheet patterns) finds the derived sheet
+`[8,15,22,14,11,9,11,47,19389,13,91]` at 0 hits while the base sheet
+`[8,11,20,13,9,7,11,51,19389,13,91]` sits contiguously at four addresses.
+1483 (pid 12396, `SAMPLE7` dumps before/after the character screen) keeps
+the stored base byte-identical with reputation 51; only a transient copy
+address differs — no in-place 51→47 transform. 1484 (pid 9732, `SAMPLE8`
+reads 0x1800 bytes around each base address) finds no 47 and no
+contiguous derived sequence `[15,22,14,11,9]` — only scattered small ints
+(11×25, 9×16, 14×13, 15×11, 22×2). The displayed values are produced
+transiently at draw time; the 51→47 transform stays unexplained, hence
+PARTIAL. Zero product files changed in all three starts; zero defects;
+cleanup clean (hkcu_restored, work==base). Optimization UNMEASURED.
+
+Honest limit: reputation 51→47 transform mechanism unexplained; the port
+has no derived-sheet counterpart; policies/policy_flags and spatial fields
+have no byte decode; no actor/AI/audio claim; G2/G5/G6 and the whole
+project remain incomplete.
+
+Review: `reviews/review-RE-C109-r1.md`. Verbatim finalr1 plan/ALL THREE
+reports/closure/reporter inputs: `reviews/archive/RE-C109/`.
+Recovery:
+`reviews/transitions/RE-C109-to-RE-C110.pre-transition.json`.
+Ready genuine-cycle receipt LAST:
+`reviews/transitions/RE-C109-to-RE-C110.json`. Default verifies
+authentic bridge/actual agent_id, verify-transition, aligns sole
+STATE/NEXT at 1484 preserving 1482–1484 canonical COMPLETED bodies,
+Iteration1411/history/136 lessons/all accounting, then activates
+successor. ONE verified existing @task C109 reporter with fresh
+parent-clock UTC/unique result/ack BEFORE 1485. No reviewer
+activation/dispatch.
+
+ # Autonomous RE global plan (RE-C108 closed — RE-C109 active; superseded by RE-C109 close above)
 
 **RE-C108 CLOSED PARTIAL finalr1/G2**, acceptance_met:false,
 project_complete:false. All THREE canonical COMPLETED starts/reports
