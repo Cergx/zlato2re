@@ -21,3 +21,42 @@ Archives/closure/reporter inputs: reviews/archive/RE-C110/.
 Recovery: reviews/transitions/RE-C110-to-RE-C111.pre-transition.json.
 Ready genuine-cycle receipt LAST: reviews/transitions/RE-C110-to-RE-C111.json.
 Default verifies authentic bridge/verify-transition, aligns sole STATE/NEXT at 1489 preserving 1485-1489/1411/history/136 lessons/all accounting, activates, then ONE verified existing @task C110 report with fresh parent-clock UTC/unique complete result/ack BEFORE 1490. No reviewer activation/dispatch.
+
+<!-- re-start {"iteration": 1500, "iteration_id": "Iteration1500", "cycle_id": "RE-C113", "started_utc": "2026-11-01T18:13:03.809148+00:00"} -->
+
+<!-- re-report {"iteration": 1500, "iteration_id": "Iteration1500", "cycle_id": "RE-C113", "outcome": "completed", "body_sha256": "411b8a07059e1f94b29c0922c261ff2f2c3f4085c9fd9fa3761663e8898b5f82"} -->
+# Iteration 1500 — RE-C113 r1: byte-aligned scan corrects the family
+
+Outcome: COMPLETED (21 records, not 9; prior counts superseded; no product
+change).
+
+## Supersession
+
+1493 and 1495 reported **9** class-65 records in slot1's hero body (and five
+consecutive at 27240-27320). Those scans walked the body on a dword grid. The
+hero body begins at payload offset **859,915**, which is not 4-aligned, and the
+records sit inside variable-length serialized structures — so the dword grid
+missed members. A scan at **every byte offset** (`dword[p] == -1`,
+`dword[p+0xc] == 65`, `dword[p+0x10] == 0`) finds **21**.
+
+## The 21 records
+
+| run | offsets |
+|---|---|
+| 5 at stride 20 | 27240, 27260, 27280, 27300, 27320 |
+| 5 at stride 20 | 31697, 31717, 31737, 31757, 31777 |
+| 2 | 33687, 33707 |
+| 2 | 33943, 33963 |
+| 2 | 51183, 51203 |
+| singleton | 4856, 11940, 28912, 29168, 44647 |
+
+Gaps are not uniform multiples of 20 (7084, 15300, 20×4, 1592, 2529, …), so the
+family is **not one array** — it appears inside several variable-length
+serialized structures.
+
+## New fact
+
+The value 47 occurs **twice with different keys**: `(27280, 47, 25)` and
+`(31757, 47, 20)`. The second field is therefore not a unique per-value key, and
+the earlier reading "Слава is entry 25" does not hold.
+<!-- /re-report -->

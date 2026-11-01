@@ -1,0 +1,30 @@
+{
+ "cycle": "RE-C113",
+ "iteration": 1500,
+ "group": 2,
+ "kind": "r1-byte-aligned-family",
+ "recorded_utc": "2026-11-01T18:17:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. Re-scanned the BT_HERO class-65 family at every byte offset and found 21 members, not 9 — the dword-stride scans in 1493 and 1495 were alignment-limited and are superseded.",
+ "supersedes": {"iterations": [1493, 1495],
+                "claim": "slot1 holds 9 class-65 records / five consecutive records",
+                "replacement": "slot1 holds 21 class-65 records found by a byte-aligned scan; the earlier 9 were the subset that happened to fall on the dword grid",
+                "cause": "the hero body starts at payload offset 859915 (not 4-aligned), and the records sit inside variable-length serialized structures, so both dword-stride grids miss members"},
+ "acceptance": {
+  "scan": {"method": "for every byte offset p in 1..len-21 test `dword[p]==-1`, `dword[p+0xc]==65`, `dword[p+0x10]==0`",
+           "hits": 21},
+  "records": [[4856, 11, 3], [11940, 0, 30], [27240, 29, 5], [27260, 42, 25], [27280, 47, 25], [27300, 44, 25],
+              [27320, 28, -10], [28912, 27, 3], [29168, 11, 2], [31697, 42, 20], [31717, 43, 20], [31737, 46, 20],
+              [31757, 47, 20], [31777, 44, 20], [33687, 28, 10], [33707, 6, 2], [33943, 27, 5], [33963, 8, -2],
+              [44647, 0, 30], [51183, 20, 29], [51203, 21, 29]],
+  "structure": {
+   "stride20_runs": ["27240-27320 (5)", "31697-31777 (5)", "33687-33707 (2)", "33943-33963 (2)", "51183-51203 (2)"],
+   "singletons": [4856, 11940, 28912, 29168, 44647],
+   "gap_check": "the gaps between records are not a uniform multiple of 20 (7084, 15300, 20×4, 1592, 2529, 20×4, 1910, 236, 10684, ...), so the family does not form one array — it appears inside several variable-length serialized structures"
+  },
+  "new_fact": {"statement": "the value 47 occurs twice with different keys: (27280, 47, 25) and (31757, 47, 20)",
+               "reading": "the second field is not a unique per-value key lookup, so it cannot be read as 'Слава is entry 25'"},
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1500, "state_lesson_count": 136, "state_max_lesson": 136}
+}
