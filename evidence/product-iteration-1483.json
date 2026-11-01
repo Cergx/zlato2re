@@ -1,0 +1,32 @@
+{
+ "cycle": "RE-C109",
+ "iteration": 1483,
+ "group": 2,
+ "kind": "r1-base-sheet-before-after-render",
+ "recorded_utc": "2026-11-01T13:41:10+00:00",
+ "outcome": "COMPLETED",
+ "change": "Input tool only: `SAMPLE7` step that dumps 44 bytes at every base-sheet address (PROCESS_VM_READ only). No product code changed.",
+ "acceptance": {
+  "run": {"run_dir": "runs/20261101T133951.898970Z-input-b1743cba", "pid": 12396, "steps": 6, "status": "COMPLETED"},
+  "dumps": {
+   "before_character_screen": {"addresses": 5,
+    "rows": [
+     {"address": "0x4054860", "dwords": [8, 11, 20, 13, 9, 7, 11, 51]},
+     {"address": "0x4055040", "dwords": [8, 11, 20, 13, 9, 7, 11, 51]},
+     {"address": "0x40bcb68", "dwords": [8, 11, 20, 13, 9, 7, 11, 51]},
+     {"address": "0x1044a028", "dwords": [8, 11, 20, 13, 9, 7, 11, 51]}
+    ]},
+   "after_character_screen": {"addresses": 4,
+    "rows": [
+     {"address": "0x4054860", "dwords": [8, 11, 20, 13, 9, 7, 11, 51]},
+     {"address": "0x4055040", "dwords": [8, 11, 20, 13, 9, 7, 11, 51]},
+     {"address": "0x40bcb68", "dwords": [8, 11, 20, 13, 9, 7, 11, 51]},
+     {"address": "0x104563e8", "dwords": [8, 11, 20, 13, 9, 7, 11, 51]}
+    ]}
+  },
+  "observation": "the stored base sheet keeps reputation 51 and the same attributes in the same addresses before and after the character screen is opened; only a transient copy address differs (0x1044a028 -> 0x104563e8)",
+  "conclusion": "opening the character screen does not mutate the stored base record — there is no in-place 51 -> 47 transform. Combined with 1482 (the derived sheet is not materialized), the displayed values are computed transiently during drawing and leave no readable trace.",
+  "counts": {"runs": 1, "stable_addresses": 3, "product_files_changed": 0}
+ },
+ "state_integrity": {"recorded_at_iteration": 1483, "state_lesson_count": 136, "state_max_lesson": 136}
+}

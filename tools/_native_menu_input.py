@@ -836,6 +836,31 @@ def main():
                 })
             elif name == "DOUBLE":
                 sent = _double_click(hwnd, x, y)
+            elif name == "SAMPLE7":
+                base = [8, 11, 20, 13, 9, 7, 11, 51, 19389, 13, 91]
+                needle = b"".join(struct.pack("<i", v) for v in base)
+                k = C.WinDLL("kernel32", use_last_error=True)
+                k.ReadProcessMemory.argtypes = [W.HANDLE, C.c_void_p, C.c_void_p,
+                                                C.c_size_t, C.POINTER(C.c_size_t)]
+                k.ReadProcessMemory.restype = W.BOOL
+                handle = _process_open_read(game_pid)
+                rows = []
+                try:
+                    addrs, chunks = _scan_process(handle, needle, max_hits=8)
+                    for addr in addrs:
+                        buf = C.create_string_buffer(88)
+                        read = C.c_size_t(0)
+                        if k.ReadProcessMemory(handle, C.c_void_p(addr), buf, 88,
+                                               C.byref(read)) and read.value:
+                            data = buf.raw[: read.value]
+                            rows.append({"address": hex(addr),
+                                         "dwords": [struct.unpack_from("<i", data, o)[0]
+                                                    for o in range(0, 44, 4)]})
+                finally:
+                    C.WinDLL("kernel32").CloseHandle(handle)
+                sent = {"sampler": "base-sheet dump, PROCESS_VM_READ only",
+                        "addresses": len(rows), "chunks": chunks, "rows": rows}
+                manifest.setdefault("sheet_dumps", []).append(sent)
             elif name == "SAMPLE6":
                 derived = [8, 15, 22, 14, 11, 9, 11, 47, 19389, 13, 91]
                 base = [8, 11, 20, 13, 9, 7, 11, 51, 19389, 13, 91]

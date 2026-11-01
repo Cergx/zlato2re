@@ -82,3 +82,43 @@ established and nothing was changed.
 `cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
 `base`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1483, "iteration_id": "Iteration1483", "cycle_id": "RE-C109", "started_utc": "2026-11-01T13:39:51.502286+00:00"} -->
+
+<!-- re-report {"iteration": 1483, "iteration_id": "Iteration1483", "cycle_id": "RE-C109", "outcome": "completed", "body_sha256": "378a65b9c9d735130d8ca5e207ef4090c3dcd7d03ff77cabeed997df6e520d49"} -->
+# Iteration 1483 — RE-C109 r1 base sheet before/after render
+
+Outcome: COMPLETED (no in-place transform; no product change).
+
+## Run
+
+`runs/20261101T133951.898970Z-input-b1743cba`, pid 12396, 6 steps:
+load → `SAMPLE7` (dump the base-sheet addresses) → character screen →
+`SAMPLE7` again.
+
+## Result
+
+| address | before the screen | after the screen |
+|---|---|---|
+| `0x4054860` | 8, 11, 20, 13, 9, 7, 11, **51** | unchanged |
+| `0x4055040` | same | unchanged |
+| `0x40bcb68` | same | unchanged |
+| transient copy | `0x1044a028` | `0x104563e8` (different address, same values) |
+
+The stored base record keeps reputation 51 and the same attributes in the same
+addresses before and after the character screen opens; only a transient copy
+address differs.
+
+## Conclusion
+
+Opening the character screen does **not** mutate the stored base sheet — there
+is no in-place 51→47 transform. Together with 1482 (the derived sheet is nowhere
+materialized), the displayed values are computed transiently during drawing and
+leave no readable trace. No product defect is established; nothing was changed.
+
+## Cleanup
+
+`COMPLETED`, `hkcu_restored: true`, `disposable_reset_after: true`,
+`cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
+`base`.
+<!-- /re-report -->
