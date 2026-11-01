@@ -1,0 +1,49 @@
+{
+ "acceptance_met": false,
+ "activation_owner": "default only; reviewer leaves workflow-status and STATE untouched",
+ "archives": [
+  {
+   "kind": "reports",
+   "path": "reviews/archive/RE-C118/iteration-reports-before-r2.md",
+   "sha256": "38b76f68a04bed484e3435ed902bac0ab61786cf37fe5c72540ee040b49e370f"
+  },
+  {
+   "kind": "task_plan",
+   "path": "reviews/archive/RE-C118/task-plan-r1.md",
+   "sha256": "315f9bded8a2d207845446eef648d2281752d2bf4d6ab9263955aa0397e1d471"
+  }
+ ],
+ "baseline_iteration": 1529,
+ "closed_cycle": null,
+ "counted_iterations": 3,
+ "cycle_id": "RE-C118",
+ "cycle_remains_open": true,
+ "decision": "extend_budget",
+ "iteration_range": [
+  1530,
+  1532
+ ],
+ "next_cycle": "RE-C118",
+ "preserved_iterations": [
+  1530,
+  1531,
+  1532
+ ],
+ "review_baseline": 1532,
+ "reviewer_did_not_activate_revise_dispatch_start_product_test_build_commit": true,
+ "schema": 1,
+ "status": "archives_verified_before_replacement",
+ "transition_id": "RE-C118-r1-to-r2",
+ "unfinished_iterations": [],
+ "kind": "in_cycle_plan_revision",
+ "cycle_hard_max": 10,
+ "project_complete": false,
+ "remaining_in_cycle": 7,
+ "reports_reset": false,
+ "reporting_required": false,
+ "review_by_iteration": 1535,
+ "next_iteration": 1533,
+ "next_revision": 2,
+ "successor_revision": 2,
+ "superseded_revision": 1
+}
