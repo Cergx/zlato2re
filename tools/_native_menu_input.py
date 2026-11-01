@@ -34,7 +34,7 @@ from automation.render_capture import (_INPUT, _is_child, _key_event, _profile_m
 VK = {"0": 0x30, "1": 0x31, "2": 0x32, "3": 0x33, "4": 0x34,
       "5": 0x35, "6": 0x36, "7": 0x37, "8": 0x38, "9": 0x39,
       "ESC": 0x1B, "ENTER": 0x0D, "SPACE": 0x20, "UP": 0x26, "DOWN": 0x28,
-      "LEFT": 0x25, "RIGHT": 0x27, "F1": 0x70, "TAB": 0x09}
+      "LEFT": 0x25, "RIGHT": 0x27, "F1": 0x70, "F5": 0x74, "TAB": 0x09}
 VK_SHIFTED = {"UP": 0x38, "DOWN": 0x50, "LEFT": 0x4B, "RIGHT": 0x4D, "ENTER": 0x1C, "SPACE": 0x1E}
 
 
@@ -93,7 +93,8 @@ SCANCODE = {"0": 0x0B, "1": 0x02, "2": 0x03, "3": 0x04, "4": 0x05,
             "ESC": 0x01, "BACK": 0x0E, "TAB": 0x0F, "ENTER": 0x1C, "SPACE": 0x39,
             "A": 0x1E, "D": 0x20, "W": 0x11, "S": 0x1F,
             "Q": 0x10, "E": 0x12, "R": 0x13, "F": 0x21, "C": 0x2E, "X": 0x2D, "V": 0x2F,
-            "UP": 0x48, "LEFT": 0x4B, "RIGHT": 0x4D, "DOWN": 0x50, "F1": 0x3B}
+            "UP": 0x48, "LEFT": 0x4B, "RIGHT": 0x4D, "DOWN": 0x50, "F1": 0x3B,
+            "F5": 0x3F}
 EXTENDED = {"UP", "LEFT", "RIGHT", "DOWN"}
 # VK_UP alone panned the camera without KEYEVENTF_EXTENDEDKEY, so the extended flag stays off.
 
@@ -372,6 +373,19 @@ def _npc_head(image, center=None, radius=90, exclude_left=80):
     return head_x, max(head_y, 0), len(points)
 
 
+def _dialogue_open(image, threshold=1000):
+    """Light text pixels inside the page band mark an open dialogue page.
+
+    Calibrated on real frames: page 886 and 15090 give 1616 light pixels in
+    y 505..660, gameplay frames 402 and 527, so 1000 separates them. Counting
+    the whole lower band false-positives on bright sand.
+    """
+    width, height = image.size
+    band = image.crop((60, 505, width - 60, min(660, height))).convert("L")
+    light = sum(1 for value in band.getdata() if value >= 190)
+    return light >= threshold
+
+
 def _parse_step(token):
     """`NAME`, `NAME*count`, or a client-relative CLICK/HOVER/DOUBLE point."""
     name, _, count = token.partition("*")
@@ -569,16 +583,27 @@ def main():
             elif name == "DOUBLE":
                 sent = _double_click(hwnd, x, y)
             elif name == "TALK":
-                located = _npc_head(before, center=target, radius=90 if target else 460)
-                if located[0] is None:
-                    sent = {"key": "TALK", "located": False,
-                            "fallback_point": [x, y], "hits": located[2]}
-                    sent.update(_double_click(hwnd, x, y))
-                else:
-                    hx, hy, hits = located
-                    sent = {"key": "TALK", "located": True,
-                            "client_point": [hx, hy], "hits": hits}
-                    sent.update(_double_click(hwnd, hx, hy))
+                # Walk-then-talk: one click at distance moves the hero, so repeat
+                # with a fresh frame until the dialogue page appears.
+                sent = {"key": "TALK", "attempts": []}
+                for attempt in range(4):
+                    frame = before if attempt == 0 else _grab(hwnd)
+                    if _dialogue_open(frame):
+                        sent["dialogue_open_before_click"] = True
+                        break
+                    located = _npc_head(frame, center=target, radius=90 if target else 460)
+                    hx, hy = (located[0], located[1]) if located[0] is not None else (x, y)
+                    record = {"attempt": attempt + 1, "located": located[0] is not None,
+                              "client_point": [hx, hy], "hits": located[2]}
+                    # A single click: on an adjacent NPC a double-click would open
+                    # the page and immediately select its first answer.
+                    record.update(_click(hwnd, hx, hy))
+                    sent["attempts"].append(record)
+                    time.sleep(1.5)
+                    if _dialogue_open(_grab(hwnd)):
+                        sent["dialogue_open_after_click"] = True
+                        break
+                sent.setdefault("dialogue_open_after_click", False)
             elif name == "HOVER":
                 sent = _hover(hwnd, x, y, args.hover_seconds)
             elif name.startswith("SCAN:"):

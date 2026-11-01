@@ -88,3 +88,50 @@ process remains; `work` equals `base`; outputs under `runs/`.
 Remaining C101 extra check: post-close native save persistence through the
 harness, which resets `runtime/disposable/work` after each run.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1459, "iteration_id": "Iteration1459", "cycle_id": "RE-C101", "started_utc": "2026-11-01T09:40:06.024834+00:00"} -->
+
+<!-- re-report {"iteration": 1459, "iteration_id": "Iteration1459", "cycle_id": "RE-C101", "outcome": "completed", "body_sha256": "34357fe42bcc37b087d242ee60d53f00312cf960198655447afe7bbac6530205"} -->
+# Iteration 1459 — RE-C101 r1 native quick-save path
+
+Outcome: COMPLETED (negative on the save; no product change).
+
+## Established
+
+- `runtime/disposable/work/game/GoldenLand.ini` binds `DIK_F5, vk_quick_save`
+  and `DIK_F9, vk_quick_load` — a native quick save exists.
+- The harness already preserves every changed file under `WORK/game` into
+  `run_dir/game-artifacts/` **before** `reset()`. The work reset is therefore
+  not a blocker for reading a save written during a run.
+- `_dialogue_open` calibrated on real frames: page 886 and 15090 give 1616
+  light pixels in the y 505–660 band, gameplay 402 and 527 → threshold 1000.
+- `TALK` now issues a **single** click: a double-click opened the page and
+  immediately selected its first answer, which is why earlier runs lost the
+  dialogue between steps.
+
+## Runs
+
+| run | pid | key sent | artifacts |
+|---|---|---|---|
+| `…T094033Z-input-9824fceb` | 14512 | F5 (VK) | 0 |
+| `…T094305Z-input-b43e03a9` | 15176 | F5 (VK) | 0 |
+| `…T094519Z-input-0c1f025f` | 17148 | F5 (VK) | 0 |
+| `…T094753Z-input-21af8ba5` | 6628 | SCAN:F5 (0x3F) | 0 |
+
+**No native save was written** by either injection path, so no post-close
+checkpoint exists to read. Exact blocker: the quick-save key does not take
+effect through SendInput VK or scan-code injection in this runtime.
+
+## Route stability
+
+Answer-row y drifts between runs (the 899 single row was at y 573 here, 551
+in the 1456 runs), so fixed row clicks can land on the page background and
+leave the page open. That is why the 15090/15088 steps reproduced only in some
+runs. Completed-state 886 re-entry remains unobserved.
+
+## Cleanup
+
+All four runs `COMPLETED`, `hkcu_restored: true`,
+`disposable_reset_after: true`, `cleanup_errors: []`; no GoldenLand/DXWnd
+process remains; `work` equals `base`; outputs under `runs/`.
+<!-- /re-report -->

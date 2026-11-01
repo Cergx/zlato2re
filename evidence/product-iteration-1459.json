@@ -1,0 +1,28 @@
+{
+ "cycle": "RE-C101",
+ "iteration": 1459,
+ "group": 2,
+ "kind": "r1-native-quicksave-path",
+ "recorded_utc": "2026-11-01T09:48:40+00:00",
+ "outcome": "COMPLETED",
+ "change": "Input tool only: VK and scancode entries for F5, a calibrated `_dialogue_open` (light pixels in the page band; page frames 1616, gameplay 402/527) used by a talk loop, and TALK now issues a single click instead of a double-click (a double-click opened the page and immediately selected its first answer). No product code changed.",
+ "acceptance": {
+  "quick_save_binding": {"file": "runtime/disposable/work/game/GoldenLand.ini", "lines": ["bind\tDIK_F5, vk_quick_save", "bind\tDIK_F9, vk_quick_load"], "provenance": "read-only read of the disposable work tree"},
+  "harness_artifact_preservation": {"behaviour": "before reset() the harness copies every changed file under WORK/game into run_dir/game-artifacts/", "source": "tools/_native_menu_input.py cleanup block", "consequence": "the reset is NOT a blocker for reading a native save written during a run"},
+  "runs": [
+   {"run_dir": "runs/20261101T094033.592068Z-input-9824fceb", "pid": 14512, "steps": 9, "key_sent": "F5 (VK)", "artifacts": 0},
+   {"run_dir": "runs/20261101T094305.237638Z-input-b43e03a9", "pid": 15176, "steps": 9, "key_sent": "F5 (VK)", "artifacts": 0},
+   {"run_dir": "runs/20261101T094519.456363Z-input-0c1f025f", "pid": 17148, "steps": 9, "key_sent": "F5 (VK)", "artifacts": 0},
+   {"run_dir": "runs/20261101T094753.744943Z-input-21af8ba5", "pid": 12740, "steps": 9, "key_sent": "SCAN:F5 (scancode 0x3F)", "artifacts": 0}
+  ],
+  "native_save": {"written": false, "game_artifacts": [], "blocker": "the quick-save key sent as a VK event and as a DirectInput scan code changed no file under the work game tree, so no native checkpoint was written to read"},
+  "dialogue_detector": {"calibration": {"page_886_frame": 1616, "page_15090_frame": 1616, "gameplay_frames": [402, 527]}, "threshold": 1000},
+  "route": {
+   "reached": ["886", "6645"],
+   "unstable": "answer-row y drifts between runs (the 899 single row sat at y 573 in these runs, 551 earlier), so a fixed row click can land on the page background and leave the page open",
+   "reentry_886": "still unobserved"
+  },
+  "counts": {"runs": 4, "native_saves_written": 0, "product_files_changed": 0, "tool_files_changed": 1}
+ },
+ "state_integrity": {"recorded_at_iteration": 1459, "state_lesson_count": 136, "state_max_lesson": 136}
+}
