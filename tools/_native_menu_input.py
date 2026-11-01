@@ -16,6 +16,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import struct
 import subprocess
 import shutil
 import sys
@@ -373,6 +374,99 @@ def _npc_head(image, center=None, radius=90, exclude_left=80):
     return head_x, max(head_y, 0), len(points)
 
 
+def _process_open_read(pid):
+    """Open a process for read-only sampling: VM_READ + query, no write rights."""
+    k = C.WinDLL("kernel32", use_last_error=True)
+    k.OpenProcess.argtypes = [W.DWORD, W.BOOL, W.DWORD]
+    k.OpenProcess.restype = W.HANDLE
+    handle = k.OpenProcess(0x0410, False, pid)  # PROCESS_QUERY_INFORMATION | PROCESS_VM_READ
+    if not handle:
+        raise C.WinError(C.get_last_error())
+    return handle
+
+
+def _vars_sample(pid, names=("L23_zevfira_povtor", "HeroHasParty", "LastPhrase")):
+    """Find the variable-table entries in the live process by their name bytes.
+
+    BT_VARS stores [u32 len][ASCII name][double value][u32 flags], so a name
+    hit lets the value be read without any prior offset knowledge. Read-only:
+    the handle carries PROCESS_VM_READ and nothing else can be written.
+    """
+    k = C.WinDLL("kernel32", use_last_error=True)
+    k.VirtualQueryEx.argtypes = [W.HANDLE, C.c_void_p, C.c_void_p, C.c_size_t]
+    k.ReadProcessMemory.argtypes = [W.HANDLE, C.c_void_p, C.c_void_p, C.c_size_t,
+                                    C.POINTER(C.c_size_t)]
+    k.ReadProcessMemory.restype = W.BOOL
+    handle = _process_open_read(pid)
+
+    class MBI(C.Structure):
+        _fields_ = [("BaseAddress", C.c_void_p), ("AllocationBase", C.c_void_p),
+                    ("AllocationProtect", W.DWORD), ("PartitionId", W.WORD),
+                    ("RegionSize", C.c_size_t), ("State", W.DWORD),
+                    ("Protect", W.DWORD), ("Type", W.DWORD)]
+
+    needles = [n.encode("ascii") for n in names]
+    hits = []
+    address = 0
+    read_chunks = 0
+    scanned_bytes = 0
+    try:
+        while address < 0x80000000:
+            mbi = MBI()
+            got = k.VirtualQueryEx(handle, C.c_void_p(address), C.byref(mbi), C.sizeof(mbi))
+            if not got:
+                break
+            base = mbi.BaseAddress or 0
+            size = int(mbi.RegionSize or 0)
+            if size <= 0:
+                break
+            readable = (mbi.State == 0x1000) and (mbi.Protect & 0x02 or mbi.Protect & 0x04
+                                                  or mbi.Protect & 0x20 or mbi.Protect & 0x40)
+            if readable:
+                offset = 0
+                while offset < size and read_chunks < 20000:
+                    take = min(0x10000, size - offset)
+                    buf = C.create_string_buffer(take)
+                    read = C.c_size_t(0)
+                    ok = k.ReadProcessMemory(handle, C.c_void_p(base + offset), buf, take,
+                                             C.byref(read))
+                    if ok and read.value:
+                        data = buf.raw[: read.value]
+                        scanned_bytes += len(data)
+                        read_chunks += 1
+                        for needle in needles:
+                            start = 0
+                            while True:
+                                index = data.find(needle, start)
+                                if index < 0:
+                                    break
+                                entry = {"name": needle.decode("ascii"),
+                                         "address": hex(base + offset + index),
+                                         "region_base": hex(base), "protect": mbi.Protect}
+                                value_at = index + len(needle)
+                                length_ok = index >= 4 and struct.unpack_from(
+                                    "<I", data, index - 4)[0] == len(needle)
+                                entry["length_prefix_ok"] = bool(length_ok)
+                                if value_at + 8 <= len(data):
+                                    value = struct.unpack_from("<d", data, value_at)[0]
+                                    entry["value"] = round(value, 6)
+                                    entry["plausible"] = bool(
+                                        length_ok and abs(value) < 1e7
+                                        and value == value)
+                                else:
+                                    entry["value"] = None
+                                    entry["plausible"] = False
+                                hits.append(entry)
+                                start = index + 1
+                        # the value may straddle a chunk boundary for the last bytes
+                    offset += take
+            address = base + size
+    finally:
+        C.WinDLL("kernel32").CloseHandle(handle)
+    return {"pid": pid, "sampler": "name-anchored BT_VARS scan, PROCESS_VM_READ only",
+            "read_chunks": read_chunks, "scanned_bytes": scanned_bytes, "hits": hits}
+
+
 def _dialogue_open(image, min_run=100):
     """A dialogue page draws a long light border line across the page top.
 
@@ -592,6 +686,9 @@ def main():
                 })
             elif name == "DOUBLE":
                 sent = _double_click(hwnd, x, y)
+            elif name == "SAMPLE":
+                sent = _vars_sample(game_pid)
+                manifest["vars_sample"] = sent
             elif name == "TALK":
                 # Walk-then-talk: one click at distance moves the hero, so repeat
                 # with a fresh frame until the dialogue page appears.

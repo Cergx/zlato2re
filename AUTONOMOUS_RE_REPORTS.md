@@ -73,3 +73,47 @@ incomplete; optimization UNMEASURED.
 UA-C023-ATTACH optional/dormant; UA-OMO-VERSION fulfilled; no user-only blocker.
 LOOP/roles/drivers/STOP/pause/mode/owner/input/protected roots unchanged;
 only operator clears STOP; C089 clearance is not perpetual.
+
+<!-- re-start {"iteration": 1467, "iteration_id": "Iteration1467", "cycle_id": "RE-C104", "started_utc": "2026-11-01T11:17:15.477068+00:00"} -->
+
+<!-- re-report {"iteration": 1467, "iteration_id": "Iteration1467", "cycle_id": "RE-C104", "outcome": "completed", "body_sha256": "397335a3b209d096142e44ba06a23fe84383608a3123d94ee6e5c7904494b49e"} -->
+# Iteration 1467 — RE-C104 r1 in-memory variable sample
+
+Outcome: COMPLETED (sample taken; undecodable with this layout; no product
+change).
+
+## Tool
+
+`tools/_native_menu_input.py` gained a `SAMPLE` step and `_vars_sample`:
+a read-only scan (`PROCESS_QUERY_INFORMATION | PROCESS_VM_READ` only) over the
+WOW64 address space, 64 KB `ReadProcessMemory` chunks, byte search for
+`L23_zevfira_povtor`, `HeroHasParty` and `LastPhrase`, then a decode of
+`[u32 len][name][double]`.
+
+Positive control: the same decode returns 10.0 and 2.0 from a synthetic
+len-prefixed buffer, so the parser fires when the layout is present.
+
+## Runs
+
+| run | pid | result |
+|---|---|---|
+| `…T111945Z-input-73baa480` | 15132 | first sample: 3911 chunks, 230 834 176 bytes, 67 name hits, values unparsed (no length check yet) |
+| `…T112306Z-input-0cf52ca7` | 16088 | refined decode: **93 name hits, 0 plausible entries** |
+
+Both runs executed the proven route to the 15088 close and sampled the live
+process afterwards.
+
+## Finding
+
+The variable names do exist in the readable address space (script/string data),
+but **no occurrence is followed by the length-prefixed double the save format
+uses**. The in-memory representation of the variable table is therefore not the
+BT_VARS layout, and no decoder for the runtime table exists — the sample is
+undecodable with this method, which is the exact blocker for this start.
+
+## Cleanup
+
+Both runs `COMPLETED`, `hkcu_restored: true`, `disposable_reset_after: true`,
+`cleanup_errors: []`; no GoldenLand/DXWnd process remains; `work` equals
+`base`.
+<!-- /re-report -->

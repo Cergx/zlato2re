@@ -1,0 +1,27 @@
+{
+ "cycle": "RE-C104",
+ "iteration": 1467,
+ "group": 2,
+ "kind": "r1-native-vars-memory-sample",
+ "recorded_utc": "2026-11-01T11:24:20+00:00",
+ "outcome": "COMPLETED",
+ "change": "Input tool only: `tools/_native_menu_input.py` gained a `SAMPLE` step and `_vars_sample`, a read-only (PROCESS_VM_READ | PROCESS_QUERY_INFORMATION) name-anchored scan for BT_VARS entries, plus the missing `struct` import. No product code changed.",
+ "acceptance": {
+  "sampler": {"function": "_vars_sample", "rights": "PROCESS_QUERY_INFORMATION | PROCESS_VM_READ only", "method": "VirtualQueryEx over the WOW64 address space, 64 KB ReadProcessMemory chunks over committed readable regions, byte search for L23_zevfira_povtor / HeroHasParty / LastPhrase, then decode [u32 len][name][double]"},
+  "parser_positive_control": {"input": "synthetic buffer with len-prefixed entries carrying 10.0 and 2.0", "decoded": [10.0, 2.0], "status": "parser fires when the layout is present"},
+  "runs": [
+   {"run_dir": "runs/20261101T111945.308725Z-input-73baa480", "pid": 15132, "note": "first sample: 3911 chunks, 230 834 176 bytes, 67 name hits, values unparsed (no length/plausibility check yet)", "status": "COMPLETED"},
+   {"run_dir": "runs/20261101T112306.321889Z-input-0cf52ca7", "pid": 16088, "note": "refined decode: 93 name hits, 0 plausible entries", "status": "COMPLETED"}
+  ],
+  "result": {
+   "name_hits": 93,
+   "plausible_entries": 0,
+   "interpretation": "the variable names exist in the readable address space (script/string data), but no occurrence is followed by the length-prefixed double that the save format uses, so the runtime representation of the variable table is not the BT_VARS layout",
+   "undecodable": true,
+   "blocker": "the in-memory variable table layout is unknown; the save-format decode does not apply to the live process, and no decoder for the runtime table exists"
+  },
+  "route": ["886 (TALK)", "6645", "899", "900", "15090 (TALK)", "15088 close", "SAMPLE"],
+  "counts": {"runs": 2, "name_hits": 93, "plausible": 0, "product_files_changed": 0, "tool_files_changed": 1}
+ },
+ "state_integrity": {"recorded_at_iteration": 1467, "state_lesson_count": 136, "state_max_lesson": 136}
+}
