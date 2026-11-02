@@ -278,3 +278,31 @@ exists yet.
 <!-- /re-report -->
 
 <!-- re-start {"iteration": 1558, "iteration_id": "Iteration1558", "cycle_id": "RE-C124", "started_utc": "2026-11-02T06:03:29.582276+00:00"} -->
+
+<!-- re-report {"iteration": 1558, "iteration_id": "Iteration1558", "cycle_id": "RE-C124", "outcome": "completed", "body_sha256": "11c81ccf2581daf611895818c733135725f42ab0793c9ce9a4f9d820274b35a4"} -->
+# Iteration 1558 — RE-C124 r4: the placed page, drawn
+
+Outcome: COMPLETED (product change; suite **733 OK**).
+
+## Artifact
+
+`python -m replay.input_play --slice` now renders and saves
+`.tmp/out/slice_l93_4_placed.png` through the **same** `compose_with_dialogue` call
+the viewer uses, with an ink-delta assertion (**1078 px** against a 200 floor).
+
+The frame shows:
+
+- speaker **«Слуга Чернобога»**
+- phrase **«Меня ждет суд... Меня ждет суд...»**
+- replies **«1. Какой суд?»** and **«2. \*уйти\*»**
+
+`*уйти*` is the packaged text of key **568**, so the second line is the game's own
+text, not a placeholder.
+
+## Honest limit
+
+This is the renderer's frame from a PORT_ONLY run — **not a captured Tk key press**.
+The handler is wired and the function it calls executes in a real run, but no
+interactive session was driven, so "player presses `p` and sees this" remains
+unobserved in a live window.
+<!-- /re-report -->
