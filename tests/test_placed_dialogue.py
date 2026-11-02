@@ -168,5 +168,29 @@ class TestPlacedDialogueViewer(unittest.TestCase):
             self.open(choose_placed_reply(first, 13764))
 
 
+    def test_the_viewer_forwards_the_random_stream_source(self):
+        """The random arm reaches the viewer only when a seed is forwarded.
+
+        `l8.p633_totalizgmur` sits at l36 (184,120) and calls
+        `RS_GetRandMinMaxI`; through `open_placed_dialogue` it yields page 16950
+        with seed 12345 and refuses with `no random stream source` without one.
+        This is the consumer-side half of the same contract the evaluator test
+        pins, so a future cutover cannot silently drop the seed.
+        """
+        def view(seed):
+            return open_placed_dialogue(
+                self.levels, self.scripts, self.texts, 'l36', (184, 120),
+                self.save_rows, person_parameters=self.parameters,
+                item_counts=self.counts, level_persons=self.persons,
+                dialog_enabled={2: 100.0}, random_seed=seed)
+
+        self.assertEqual(view(12345)['phrase_key'], 16950)
+        from cs_dialogue import UnsupportedDialogueScript
+
+        with self.assertRaises(UnsupportedDialogueScript) as caught:
+            view(None)
+        self.assertIn('no random stream source', str(caught.exception))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

@@ -1,0 +1,27 @@
+{
+ "cycle": "RE-C126",
+ "iteration": 1566,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-random-viewer-cutover",
+ "recorded_utc": "2026-11-02T18:57:18+00:00",
+ "outcome": "COMPLETED",
+ "change": "The random stream source is now part of the viewer's placed-dialogue contract: `placed_dialogue.open_placed_dialogue` and `input_play.placed_view_at_player_pixels` accept `random_seed` and forward it to the evaluator. Default None keeps the fail-closed behaviour, so no seed is invented.",
+ "product": {
+  "files": ["replay/placed_dialogue.py", "replay/input_play.py"],
+  "contract": "open_placed_dialogue(..., random_seed=None) -> placed_dialogue_page(random_seed=...); placed_view_at_player_pixels(..., random_seed=None) forwards the same value",
+  "test_added": "tests/test_placed_dialogue.py::test_the_viewer_forwards_the_random_stream_source",
+  "test_asserts": "l36 (184,120) `l8.p633_totalizgmur` yields page 16950 through the viewer with seed 12345 and raises `no random stream source` with None",
+  "floor": "tests/run_all.py test_placed_dialogue.py 6 -> 7"
+ },
+ "verification": {
+  "viewer_file": "7 tests OK",
+  "suite": "python tests/run_all.py TOTAL 743 tests OK (was 742)",
+  "no_runtime_side_effects": "unit tests only; no game launch, no input, no debugger"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1566,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

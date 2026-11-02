@@ -94,7 +94,8 @@ def open_placed_dialogue_at(levels_pak, scripts_pak, texts, level, position,
 def open_placed_dialogue(levels_pak, scripts_pak, texts, level, position,
                          save_rows, person_parameters=None, item_counts=None,
                          level_persons=None, dialog_enabled=None,
-                         state_overrides=None, party_members=()):
+                         state_overrides=None, party_members=(),
+                         random_seed=None):
     """One placed person's page, ready for the viewer.
 
     Everything the graph needs is passed explicitly: the caller owns the hero's
@@ -108,7 +109,8 @@ def open_placed_dialogue(levels_pak, scripts_pak, texts, level, position,
                                 level_persons=level_persons,
                                 dialog_enabled=dialog_enabled,
                                 state_overrides=state_overrides,
-                                party_members=party_members)
+                                party_members=party_members,
+                                random_seed=random_seed)
     return placed_dialogue_view(entry, page, texts)
 
 

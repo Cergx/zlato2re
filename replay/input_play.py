@@ -132,7 +132,8 @@ def _pan_viewport_offset(image_size, offset, dx, dy):
 
 def placed_view_at_player_pixels(levels_pak, scripts_pak, texts, scene_name,
                                  position_px, save_rows, item_counts,
-                                 people_by_level, max_distance=6):
+                                 people_by_level, max_distance=6,
+                                 random_seed=None):
     """The placed-dialogue view at a player PIXEL position, or None.
 
     The viewer stores the player in pixels while a level record stores cells, so
@@ -152,7 +153,7 @@ def placed_view_at_player_pixels(levels_pak, scripts_pak, texts, scene_name,
         person_parameters={'REPUTATION': float(values['slava'])},
         item_counts=item_counts,
         level_persons=people_by_level,
-        dialog_enabled={2: 100.0})
+        dialog_enabled={2: 100.0}, random_seed=random_seed)
 
 
 def apply_keys(player, keys):

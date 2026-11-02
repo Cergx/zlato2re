@@ -73,3 +73,28 @@ Actual:
 Next (1566, review boundary): review the C126 interval (1564 arm + 1565
 verification), then decide extend/close.
 <!-- /re-report -->
+<!-- re-start {"iteration": 1566, "iteration_id": "Iteration1566", "cycle_id": "RE-C126", "started_utc": "2026-11-02T18:48:38+00:00"} -->
+
+<!-- re-report {"iteration": 1566, "iteration_id": "Iteration1566", "cycle_id": "RE-C126", "outcome": "completed", "body_sha256": "471097b4dedd9cfab20f3c3ce157e12a3bef10a154a95371b6b0135f50f6f9ad"} -->
+# Iteration1566 — RE-C126 r1 (random viewer cutover)
+
+Intended: make the random stream source part of the viewer's own placed-dialogue
+contract, so the arm is reachable through the real consumer rather than only in
+tests.
+
+Actual:
+- `placed_dialogue.open_placed_dialogue` and
+  `input_play.placed_view_at_player_pixels` now take `random_seed` and forward it
+  to `placed_dialogue_page`; the default stays `None`, so nothing is invented and
+  graphs that need a draw still fail closed when the caller has no source.
+- new test `tests/test_placed_dialogue.py::test_the_viewer_forwards_the_random_stream_source`
+  drives `l36 (184,120)` `l8.p633_totalizgmur` through the viewer: page **16950**
+  with seed 12345, `no random stream source` without.
+- verification: viewer file 7 tests OK, full suite **743 OK** (was 742), floor
+  6 -> 7.
+
+Interval state: three starts used (1564 arm, 1565 corpus verification, 1566
+consumer cutover); review due at this boundary.
+
+Accounting note: this start was recorded by reconciliation after the work, because `begin` was skipped; the marker carries the real start time 2026-11-02T18:48:38+00:00 and the iteration is counted once.
+<!-- /re-report -->
