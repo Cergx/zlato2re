@@ -306,3 +306,35 @@ The handler is wired and the function it calls executes in a real run, but no
 interactive session was driven, so "player presses `p` and sees this" remains
 unobserved in a live window.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1559, "iteration_id": "Iteration1559", "cycle_id": "RE-C124", "started_utc": "2026-11-02T06:14:05.799111+00:00"} -->
+
+<!-- re-report {"iteration": 1559, "iteration_id": "Iteration1559", "cycle_id": "RE-C124", "outcome": "completed", "body_sha256": "73bd2bb0f3ea4e9e645ea5c0635254df2aa2024f90480bdda501757a54ebea4e"} -->
+# Iteration 1559 — RE-C124 r5: the live press is not reachable here
+
+Outcome: COMPLETED (no product change; the negative is scoped and the standing
+artifact is named).
+
+## What was attempted
+
+| step | result |
+|---|---|
+| driver `runs/iteration1559-c124-live-capture/drive.py` opened the PORT_ONLY viewer for l93_4 with the player seeded at Слуга Чернобога's cell (103, 122) | window `zlato2re port viewer — l93_4 [PORT_ONLY]` appeared, found by PID, scene drawn (`live_press_p.png`) |
+| `SendInput` **P** with the window verified foreground | no UI change |
+| mouse click into the canvas, then `SendInput` **P** | no UI change |
+| `SendInput` **V** — an *existing* binding (inventory toggle) | no UI change, so the window was not processing injected keys at all, not just `p` |
+| `PostMessage` `WM_KEYDOWN`/`WM_CHAR`/`WM_KEYUP` to the hwnd | window then gone; the grab came back empty |
+
+## Conclusion
+
+The live key press is **not reachable as driven in this session**. The negative is
+scoped to *injected input into this Tk window* — a mouse click and two different keys
+also did nothing — not to the join itself, which a real PORT_ONLY run already executed
+in 1557 (page 10082, replies [10086, 568]).
+
+Standing evidence: `.tmp/out/slice_l93_4_placed.png` from 1558 — speaker
+«Слуга Чернобога», phrase «Меня ждет суд... Меня ждет суд...», replies
+«1. Какой суд?» / «2. \*уйти\*», ink delta **1078 px**.
+
+No product files changed this iteration.
+<!-- /re-report -->
