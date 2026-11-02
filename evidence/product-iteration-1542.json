@@ -20,7 +20,7 @@
                              "non-hero item owners": 3, "'nap_dlg'": 3,
                              "one residual 'money'": "`money = RS_GetRandMinMaxI(...)` in l1_2.p396_tipograf_leader — a random range, not an item count"}},
   "tests": {"file": "tests/test_dialogue_placement.py", "added": 2, "total": 10, "floor": 10,
-            "added": ["test_hero_item_counts_join_the_wallet_to_technical_names (96 names, coin == wallet total, ARW_1_0_3 = 275)",
+            "added_names": ["test_hero_item_counts_join_the_wallet_to_technical_names (96 names, coin == wallet total, ARW_1_0_3 = 275)",
                       "test_the_item_arms_unlock_the_money_and_item_rows (323 graphs, 821 rows, operands 8, the residual money is the random call)"],
             "updated": "the parameter-arm test now expects the item arms' fail-closed message (29 rows) instead of 'slava'"}
  },
