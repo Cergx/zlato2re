@@ -1043,5 +1043,46 @@ class TestDaysFromBeginningReader(unittest.TestCase):
         self.assertIn('no clock source for the day count', str(caught.exception))
 
 
+def tag15_store_graph():
+    """`item = (a < b)` as a tag-50 store of a tag-15 comparison."""
+    def node(kind, value=None, text=None, links=None):
+        return SimpleNamespace(tag=kind, f64=value, s=text, dword=links or {})
+
+    return [
+        node(50, links={0x10: ('node', 1), 0x14: ('node', 2),
+                        0x0C: ('node', 7), 0x08: ('node', 7)}),
+        node(23, text=b'item'),
+        node(15, links={0x10: ('node', 3), 0x14: ('node', 4),
+                        0x0C: 0, 0x08: 0}),
+        node(23, text=b'svet_tipmoney_time_now'),
+        node(23, text=b'svet_tipmoney_time'),
+        node(24, 111.0),
+        node(49),
+        node(49),
+    ]
+
+
+class TestTag15StaysRefused(unittest.TestCase):
+    """Tag 15 must not be implemented on a guess.
+
+    The packaged record for a tag-15 node carries only the two operand links;
+    the native comparator lives at node+0x3C as a FUNCTION POINTER installed by
+    the constructor (`mov edi,[ebx+0x3C]; jmp edi`), and FUN_1403A010 switches on
+    that pointer. The 1527 experiment established the tag 10/11 sense only and
+    explicitly left tag 15 unimplemented because no supported page traverses it.
+    This test is the guard: a tag-15 store still raises, with a stable reason, so
+    a later refactor cannot silently turn a guess into behaviour.
+    """
+
+    state = {'LastPhrase': 0.0, 'LastAnswer': 0.0,
+             'svet_tipmoney_time_now': 1.0, 'svet_tipmoney_time': 2.0}
+
+    def test_a_tag15_store_is_refused_with_the_named_limit(self):
+        with self.assertRaises(UnsupportedDialogueScript) as caught:
+            evaluate_supported_dialogue(tag15_store_graph(), dict(self.state))
+        self.assertIn('unsupported tag-50 operation 23/15',
+                      str(caught.exception))
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -1,0 +1,33 @@
+{
+ "cycle": "RE-C128",
+ "iteration": 1569,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-tag15-selector-scope",
+ "recorded_utc": "2026-11-02T20:08:58+00:00",
+ "outcome": "COMPLETED",
+ "change": "No behaviour change: tag 15 stays refused, now with a guard test. The static reason is recorded: the packaged record carries only the operand links, and the native comparator is a function pointer installed at node+0x3C.",
+ "static_finding": {
+  "packaged_record": "tipograf node 860 (tag 15) carries only the links 0x10/0x14 and zero 0x0C/0x08; the store node 858 is `tag 50 {0x10: name 'item', 0x14: node 860}` — no comparator selector in the file",
+  "native_dispatch": "FUN_1403A010 switches on `*(param_1+0x3C)`; the constructor path shows `mov edi,[ebx+0x3C]; jmp edi`, so +0x3C is a FUNCTION POINTER selected by the node kind, not a small code stored in the package",
+  "case_bodies": "the function-pointer cases recurse into the children and compute FPU flag words (below/equal/unordered bits), so the sense is fixed by which pointer was installed",
+  "prior_evidence": "iteration 1527 validated the tag 10/11 sense only and explicitly left tag 15 unimplemented because no supported page traverses it; C123 withdrew the earlier 0x1201BC7F provenance claim",
+  "conclusion": "implementing `a < b` for tag 15 would be a guess with no observation able to check it, so the port keeps failing closed with the named reason"
+ },
+ "product": {
+  "test_added": "tests/test_cscript_dialogue_subset.py::TestTag15StaysRefused",
+  "asserts": "a tag-50 store whose right operand is tag 15 raises `unsupported tag-50 operation 23/15`",
+  "purpose": "a negative contract: a later refactor cannot silently turn an unverified tag into behaviour",
+  "floor": "tests/run_all.py test_cscript_dialogue_subset.py 35 -> 36"
+ },
+ "verification": {
+  "subset_file": "36 tests OK",
+  "suite": "python tests/run_all.py TOTAL 748 tests OK (was 747)",
+  "no_runtime_side_effects": "static reads and unit tests only"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1569,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
