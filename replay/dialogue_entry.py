@@ -31,7 +31,6 @@ from automation.host_paths import resolve_host_path
 
 ZEMFIRA_RESOURCE = 'L0.P1044_Zemfira'
 ZEMFIRA_PERSON_ID = 'L2_1.P143_Zemfira'
-ZEMFIRA_PERSON_SCRIPT = r'scripts\persons\l2_1.p143_zemfira.scr'
 ZEMFIRA_LEVEL = 'l2_2_1'
 ZEMFIRA_DISPLAY_NAME = 'Земфира'
 ZEMFIRA_DIALOGUE_KEY = r'zlato_czen_1\l2_1.p143_zemfira.d143.age'
@@ -83,9 +82,14 @@ def dialogue_member_for_key(key):
     return 'scripts\\dialogs\\' + key + '.cs'
 
 
-def authored_dialogue(pak_levels, pak_scripts, level=ZEMFIRA_LEVEL,
-                      display_name=ZEMFIRA_DISPLAY_NAME):
-    """The authored dialogue key of one level person, from the level record.
+def placed_person_entry(pak_levels, pak_scripts, level, position=None,
+                        display_name=None):
+    """The authored dialogue of ONE placed person, from the level record.
+
+    THIS IS THE GENERIC ENTRY. A dialogue key is not a speaker identity - 91 of
+    the 261 levels put one key on several persons - while no two persons share a
+    position in any level, so `position` is the identity and `display_name` is
+    only a convenience for callers that have no coordinate.
 
     The level person record is the loader input; the ally annotation is only a
     cross-reference. The person id is joined to its person script, whose
@@ -93,34 +97,66 @@ def authored_dialogue(pak_levels, pak_scripts, level=ZEMFIRA_LEVEL,
     """
     from sef_text import level_inhabitants
 
-    rows = [row for row in level_inhabitants(pak_levels, level)
-            if row[3] == display_name]
+    if (position is None) == (display_name is None):
+        raise DialogueEntryError(
+            'entry needs either a position or a display name, not both')
+    rows = level_inhabitants(pak_levels, level)
+    if position is not None:
+        wanted = (int(position[0]), int(position[1]))
+        rows = [row for row in rows if tuple(row[1]) == wanted]
+    else:
+        rows = [row for row in rows if row[3] == display_name]
     if len(rows) != 1:
         raise DialogueEntryError(
-            'expected one %s person in %s, found %d'
-            % (display_name, level, len(rows)))
-    person_id, _position, _direction, _name, scr_dialog, tribe, _mover, _inv = rows[0]
+            'expected one person at %r in %s, found %d'
+            % (position or display_name, level, len(rows)))
+    person_id, placed, _direction, name, scr_dialog, tribe, _mover, _inv = rows[0]
     if not scr_dialog:
         raise DialogueEntryError('person record carries no scr_dialog key')
-    if person_id != ZEMFIRA_PERSON_ID:
-        raise DialogueEntryError('person id is not %s' % ZEMFIRA_PERSON_ID)
     member = dialogue_member_for_key(scr_dialog)
     if member not in pak_scripts.by_name:
         raise DialogueEntryError('authored dialogue member is not packaged')
-    return {'person_id': person_id, 'scr_dialog': scr_dialog, 'tribe': tribe,
+    return {'person_id': person_id, 'position': list(placed),
+            'display_name': name, 'scr_dialog': scr_dialog, 'tribe': tribe,
             'dialogue_member': member,
-            'appearance_resource': person_script_resource(pak_scripts)}
+            'appearance_resource': person_script_resource(pak_scripts,
+                                                          person_id)}
 
 
-def person_script_resource(pak_scripts):
-    """The res_name the person script declares for the Zemfira person."""
-    text = pak_scripts.read(ZEMFIRA_PERSON_SCRIPT).decode('cp1251')
+def authored_dialogue(pak_levels, pak_scripts, level=ZEMFIRA_LEVEL,
+                      display_name=ZEMFIRA_DISPLAY_NAME):
+    """Земфира's entry: the generic entry plus her two pinned identities."""
+    entry = placed_person_entry(pak_levels, pak_scripts, level,
+                               display_name=display_name)
+    if entry['person_id'] != ZEMFIRA_PERSON_ID:
+        raise DialogueEntryError('person id is not %s' % ZEMFIRA_PERSON_ID)
+    resource = person_script_resource(pak_scripts, ZEMFIRA_PERSON_ID,
+                                      expected=ZEMFIRA_RESOURCE)
+    entry['appearance_resource'] = resource
+    return entry
+
+
+def person_script_member(person_id):
+    """The packaged person script the person id names."""
+    if not isinstance(person_id, str) or not person_id.strip():
+        raise DialogueEntryError('person id is not a name')
+    return 'scripts\\persons\\' + person_id.lower() + '.scr'
+
+
+def person_script_resource(pak_scripts, person_id, expected=None):
+    """The res_name the person's own script declares."""
+    member = person_script_member(person_id)
+    if member not in pak_scripts.by_name:
+        raise DialogueEntryError('person script is not packaged: %s' % member)
+    text = pak_scripts.read(member).decode('cp1251')
     names = [line.split(':', 1)[1].strip().strip('"')
              for line in text.splitlines()
              if line.strip().startswith('res_name:')]
-    if len(names) != 1 or names[0] != ZEMFIRA_RESOURCE:
+    if len(names) != 1:
+        raise DialogueEntryError('person script does not declare one res_name')
+    if expected is not None and names[0] != expected:
         raise DialogueEntryError('person script does not declare res_name %s'
-                                 % ZEMFIRA_RESOURCE)
+                                 % expected)
     return names[0]
 
 
@@ -262,6 +298,14 @@ def page_text(pak_sdb, phrase_key, reply_keys):
             for key in [phrase_key] + list(reply_keys)]
 
 
+def _save_rows_from_bytes(payload):
+    from save_reader import load_vars, load_world
+
+    _tag, world = load_world(payload)
+    _count, rows = load_vars(world)
+    return {name: value for name, value, _flags in rows}
+
+
 def configured_area_save_rows(area_key='RL_5'):
     """The persisted variables of the unique configured save in one area.
 
@@ -270,7 +314,6 @@ def configured_area_save_rows(area_key='RL_5'):
     ambiguous area fails closed instead of falling back to another slot.
     """
     from save_browser import configured_save_slots
-    from save_reader import load_vars, load_world
 
     matches = [slot for slot in configured_save_slots()
                if slot.saved_area_key == area_key]
@@ -279,9 +322,7 @@ def configured_area_save_rows(area_key='RL_5'):
             'expected one configured %s save, found %d' % (area_key, len(matches)))
     path = (resolve_host_path('authoritative_zlato2', must_exist=True) / 'Saves'
             / matches[0].file_name)
-    _tag, world = load_world(path.read_bytes())
-    _count, rows = load_vars(world)
-    return {name: value for name, value, _flags in rows}
+    return _save_rows_from_bytes(path.read_bytes())
 
 
 def zemfira_target_marker(camera):

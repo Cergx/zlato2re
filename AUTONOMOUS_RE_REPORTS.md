@@ -10,3 +10,45 @@ Recovery: `reviews/transitions/RE-C118-to-RE-C119.pre-transition.json`.
 Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C118-to-RE-C119.json`.
 Default verifies authentic bridge/verify-transition, aligns sole STATE/NEXT at 1535 preserving 1530-1535/1411/history/lessons/all accounting, activates, then ONE verified existing @task C118 reporter with fresh parent-clock UTC/unique complete result/ack BEFORE 1536. No reviewer activation/dispatch.
 C117 CLOSED PARTIAL finalr2 at 6/10 preserved; C116 CLOSED COMPLETED finalr1 at 3/10 preserved; C115 CLOSED PARTIAL finalr2 at 6/10 preserved; C114 CLOSED PARTIAL finalr2; C113 CLOSED PARTIAL finalr3; C112 CLOSED PARTIAL finalr3; C111 CLOSED PARTIAL finalr1; C110 CLOSED PARTIAL finalr2; C109/C108/C107/C106/C105 PARTIAL; C104 COMPLETED; C103 PARTIAL; C102 COMPLETED; C101 PARTIAL; C100/C099/C098 COMPLETED preserved; C097/C096 PARTIAL; C095/C094/C093 COMPLETED unchanged.
+
+<!-- re-start {"iteration": 1536, "iteration_id": "Iteration1536", "cycle_id": "RE-C119", "started_utc": "2026-11-01T23:52:42.382481+00:00"} -->
+
+<!-- re-report {"iteration": 1536, "iteration_id": "Iteration1536", "cycle_id": "RE-C119", "outcome": "completed", "body_sha256": "90c46cb3ca17585b3615768074e35010ac76e7df1c6748c5ded1b43c305e920d"} -->
+# Iteration 1536 — RE-C119 r1: the entry is generic and position-keyed
+
+Outcome: COMPLETED (product change; suite 707 → **711 OK**).
+
+## The change
+
+`replay/dialogue_entry.py`:
+
+- **New `placed_person_entry(pak_levels, pak_scripts, level, position=None,
+  display_name=None)`** — resolves *any* placed person to its dialogue. Position is
+  the identity (no level puts two persons at one position); a display name is only a
+  convenience for callers without a coordinate. Neither, or both, is a caller error.
+- **`authored_dialogue` is now that function plus Земфира's two pinned identities**
+  (person id and `res_name`), so the viewer and terminal run through the generic
+  core — a cutover, not a parallel path: the 18 pre-existing checks pass unchanged.
+- **`person_script_resource(pak_scripts, person_id, expected=None)`** derives the
+  person script from the person id (`scripts\persons\<id lower>.scr`), replacing the
+  Zemfira-only fixed path.
+- Dead `ZEMFIRA_PERSON_SCRIPT` constant removed.
+
+## Second person, same function
+
+| field | value |
+|---|---|
+| level / position | `l2_2_1` / (39, 18) |
+| person | `L2_2.P72_Alfey` — Алфей |
+| key / member | `l2_1\l2_2.p72_alfey.d72.age` → `scripts\dialogs\l2_1\l2_2.p72_alfey.d72.age.cs` |
+| appearance | `L0.P1175_Peasants_Male01` |
+| graph | **Tier A, closes exactly at 26920 bytes** |
+
+## Tests
+
+Four added (`tests/test_zemfira_entry.py`, 18 → 22): the second person enters by
+position and its graph loads; one identity exactly (neither/both are errors); an
+unplaced position fails closed; the person-script member follows the person id.
+
+Suite **711 tests OK**, floor 22.
+<!-- /re-report -->

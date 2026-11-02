@@ -1,0 +1,31 @@
+{
+ "cycle": "RE-C119",
+ "iteration": 1536,
+ "group": 2,
+ "kind": "r1-generic-entry",
+ "recorded_utc": "2026-11-02T23:59:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "The dialogue entry is now generic and position-keyed: `placed_person_entry` resolves ANY placed person to its dialogue, and `authored_dialogue` becomes the Zemfira-bound wrapper over it. A second person (Алфей) enters through the same function.",
+ "acceptance": {
+  "product": {
+   "new_function": "`replay/dialogue_entry.py::placed_person_entry(pak_levels, pak_scripts, level, position=None, display_name=None)`",
+   "identity_rule": "position is the identity (no level has two persons at one position); display name is a convenience for callers without a coordinate; passing neither or both is a caller error",
+   "reused": "`authored_dialogue` is now that function plus her two pinned identities (person id and res_name), so the existing viewer/terminal path runs through the generic core",
+   "generalised": "`person_script_resource(pak_scripts, person_id, expected=None)` derives the person script from the person id (`scripts\\persons\\<id lower>.scr`), replacing the Zemfira-only fixed path",
+   "removed": "dead `ZEMFIRA_PERSON_SCRIPT` constant (no remaining reference)"
+  },
+  "second_person": {"level": "l2_2_1", "position": [39, 18], "person_id": "L2_2.P72_Alfey", "display_name": "Алфей",
+                    "scr_dialog": "l2_1\\l2_2.p72_alfey.d72.age",
+                    "dialogue_member": "scripts\\dialogs\\l2_1\\l2_2.p72_alfey.d72.age.cs",
+                    "appearance_resource": "L0.P1175_Peasants_Male01",
+                    "graph": "Tier A, closes exactly at 26920 bytes"},
+  "tests": {"file": "tests/test_zemfira_entry.py", "added": 4, "total": 22,
+            "added_names": ["test_a_second_placed_person_enters_by_position",
+                            "test_the_entry_needs_exactly_one_identity",
+                            "test_an_unplaced_position_fails_closed",
+                            "test_person_script_member_follows_the_person_id"],
+            "regression": "the 18 pre-existing checks still pass unchanged, which is the evidence that the refactor cut over rather than forked"},
+  "floor": "'test_zemfira_entry.py': 22"
+ },
+ "state_integrity": {"recorded_at_iteration": 1536, "state_lesson_count": 136, "state_max_lesson": 136}
+}

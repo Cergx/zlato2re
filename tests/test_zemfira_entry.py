@@ -24,6 +24,7 @@ from dialogue_entry import (DialogueEntryError, ZEMFIRA_CAPTURE_CAMERA,
                             ZEMFIRA_PERSON_ID, ZEMFIRA_RESOURCE,
                             authored_dialogue, configured_area_save_rows,
                             dialogue_member_for_key, page_text,
+                            person_script_member, placed_person_entry,
                             verify_ally_cross_reference, zemfira_entry_state,
                             zemfira_initial_page, zemfira_target_hit,
                             zemfira_target_marker)
@@ -267,6 +268,48 @@ class TestZemfiraDialogueEntry(unittest.TestCase):
         """Placement is the gate: a level that does not place her has no entry."""
         with self.assertRaises(DialogueEntryError):
             authored_dialogue(levels_pak(), scripts_pak(), level='l10_1')
+
+    def test_a_second_placed_person_enters_by_position(self):
+        """The entry is generic: a different person in the same level enters.
+
+        Position is the identity because keys are shared (91 of 261 levels put
+        one key on several persons). Алфей sits at (39, 18) in l2_2_1 and is a
+        different person from Земфира, so this proves the entry is not a
+        Zemfira-only lookup table.
+        """
+        entry = placed_person_entry(levels_pak(), scripts_pak(), 'l2_2_1',
+                                    position=(39, 18))
+        self.assertEqual(entry['person_id'], 'L2_2.P72_Alfey')
+        self.assertEqual(entry['display_name'], 'Алфей')
+        self.assertEqual(entry['scr_dialog'], 'l2_1\\l2_2.p72_alfey.d72.age')
+        self.assertEqual(entry['dialogue_member'],
+                         'scripts\\dialogs\\l2_1\\l2_2.p72_alfey.d72.age.cs')
+        self.assertEqual(entry['appearance_resource'], 'L0.P1175_Peasants_Male01')
+        # And the graph it names really loads: Tier A, closing exactly.
+        from cs_reader import read_cs
+        parsed = read_cs(scripts_pak().read(entry['dialogue_member']))
+        self.assertEqual(parsed['tier'], 'A')
+        self.assertEqual(parsed['end'], len(scripts_pak().read(entry['dialogue_member'])))
+
+    def test_the_entry_needs_exactly_one_identity(self):
+        """Neither identity, or both, is a caller error rather than a guess."""
+        levels, scripts = levels_pak(), scripts_pak()
+        with self.assertRaises(DialogueEntryError):
+            placed_person_entry(levels, scripts, 'l2_2_1')
+        with self.assertRaises(DialogueEntryError):
+            placed_person_entry(levels, scripts, 'l2_2_1', position=(39, 18),
+                                display_name='Алфей')
+
+    def test_an_unplaced_position_fails_closed(self):
+        with self.assertRaises(DialogueEntryError):
+            placed_person_entry(levels_pak(), scripts_pak(), 'l2_2_1',
+                                position=(1, 1))
+
+    def test_person_script_member_follows_the_person_id(self):
+        self.assertEqual(person_script_member('L2_2.P72_Alfey'),
+                         'scripts\\persons\\l2_2.p72_alfey.scr')
+        with self.assertRaises(DialogueEntryError):
+            person_script_member('   ')
 
 
 if __name__ == '__main__':
