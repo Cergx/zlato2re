@@ -1,0 +1,22 @@
+{
+ "cycle": "RE-C119",
+ "iteration": 1537,
+ "group": 2,
+ "kind": "r1-entry-coverage",
+ "recorded_utc": "2026-11-03T00:06:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "The generic entry is measured over every placed person, not just the two named ones, and the property it satisfies is pinned: entry success and a loadable Tier-A graph are the same set.",
+ "acceptance": {
+  "measurement": {"rows": 1427,
+                  "accepted_by_placed_person_entry": 863,
+                  "graphs": "863/863 Tier A and closing exactly",
+                  "refusals": {"bare-key": 382, "no-key": 182, "member-missing": 0, "parse-error": 0, "other": 0}},
+  "reading": "the constructor never accepts a row whose graph fails to load, and every refusal has a named cause — a bare key or no key at all — so the 863 figure is a real capability limit, not a silent data loss",
+  "test": {"file": "tests/test_dialogue_placement.py", "added": 1, "total": 6,
+           "name": "test_every_entry_the_constructor_accepts_has_a_loadable_graph",
+           "asserts": ["accepted rows == 863", "tier map == {(A, closed): 863}", "bare-key refusals == 382", "no-key refusals == 182", "no unexplained refusal"]},
+  "floor": "'test_dialogue_placement.py': 6",
+  "product_files_changed": ["tests/test_dialogue_placement.py", "tests/run_all.py"]
+ },
+ "state_integrity": {"recorded_at_iteration": 1537, "state_lesson_count": 136, "state_max_lesson": 136}
+}

@@ -23,7 +23,9 @@ sys.path.insert(0, os.path.join(HERE, '..', 'replay'))
 
 from collections import Counter  # noqa: E402
 
-from dialogue_entry import DialogueEntryError, dialogue_member_for_key  # noqa: E402
+from cs_reader import read_cs  # noqa: E402
+from dialogue_entry import (DialogueEntryError, dialogue_member_for_key,  # noqa: E402
+                            placed_person_entry)
 from pak_reader import Pak  # noqa: E402
 from sef_text import level_inhabitants  # noqa: E402
 
@@ -122,6 +124,49 @@ class TestDialoguePlacement(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0][2], ZEMFIRA_POSITION[0])
         self.assertIn(rows[0][0], ('Земфира', 'Zemfira'))
+
+    def test_every_entry_the_constructor_accepts_has_a_loadable_graph(self):
+        """Entry success and a loadable Tier-A graph are the same set.
+
+        Over all 1,427 placed rows the generic entry resolves 863; every one of
+        those names a packaged member that parses as Tier A and closes exactly,
+        and every refusal is a bare key (382 rows) or a row with no key at all
+        (182 rows). Nothing is accepted and then unloadable, and nothing loadable
+        is refused for an unexplained reason.
+        """
+        accepted, tiers = 0, Counter()
+        bare_key, no_key, other = 0, 0, []
+        for member in self.levels.by_name:
+            if not member.lower().endswith('.sef'):
+                continue
+            parts = member.replace('/', '\\').split('\\')
+            level = parts[-2] if len(parts) >= 2 else parts[-1][:-4]
+            try:
+                rows = level_inhabitants(self.levels, level, sef_name=member)
+            except Exception:
+                continue
+            for row in rows:
+                try:
+                    entry = placed_person_entry(self.levels, self.scripts, level,
+                                                position=tuple(row[1]))
+                except DialogueEntryError as exc:
+                    message = str(exc)
+                    if 'not a scene-qualified' in message:
+                        bare_key += 1
+                    elif 'no scr_dialog' in message:
+                        no_key += 1
+                    else:
+                        other.append(message[:40])
+                    continue
+                accepted += 1
+                raw = self.scripts.read(entry['dialogue_member'])
+                parsed = read_cs(raw)
+                tiers[(parsed['tier'], parsed['end'] == len(raw))] += 1
+        self.assertEqual(accepted, EXPECTED_RESOLVED)
+        self.assertEqual(dict(tiers), {('A', True): EXPECTED_RESOLVED})
+        self.assertEqual(bare_key, 382)
+        self.assertEqual(no_key, 182)
+        self.assertEqual(other, [])
 
     def test_bare_keys_split_and_are_ambiguous_where_they_are(self):
         """Bare keys are refused by construction, not by missing data."""

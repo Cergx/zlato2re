@@ -52,3 +52,34 @@ unplaced position fails closed; the person-script member follows the person id.
 
 Suite **711 tests OK**, floor 22.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1537, "iteration_id": "Iteration1537", "cycle_id": "RE-C119", "started_utc": "2026-11-02T00:02:14.466569+00:00"} -->
+
+<!-- re-report {"iteration": 1537, "iteration_id": "Iteration1537", "cycle_id": "RE-C119", "outcome": "completed", "body_sha256": "21da459c0c8128d835e9907d21120863eceafc87e729533568181b7c8fca221c"} -->
+# Iteration 1537 — RE-C119 r1: entry success == a loadable graph
+
+Outcome: COMPLETED (suite 711 → **712 OK**).
+
+## Measured over every placed person
+
+| measure | value |
+|---|---|
+| person rows | 1427 |
+| accepted by `placed_person_entry` | **863** |
+| of those, a loadable graph | **863/863 — Tier A, closing exactly** |
+| refusals: bare key | 382 |
+| refusals: no `scr_dialog` | 182 |
+| refusals: member missing / parse error / other | **0 / 0 / 0** |
+
+## Reading
+
+The constructor never accepts a row whose graph fails to load, and every refusal
+has a named cause. So 863 is a real capability limit of the key rule, not silent
+data loss.
+
+## Pin
+
+`tests/test_dialogue_placement.py::test_every_entry_the_constructor_accepts_has_a_loadable_graph`
+asserts the accepted count, the tier map `{(A, closed): 863}`, both refusal counts,
+and that no refusal is unexplained. Suite **712 tests OK**, floor 6.
+<!-- /re-report -->
