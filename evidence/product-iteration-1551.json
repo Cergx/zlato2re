@@ -1,0 +1,25 @@
+{
+ "cycle": "RE-C124",
+ "iteration": 1551,
+ "group": 2,
+ "kind": "r1-native-page-state-binding",
+ "recorded_utc": "2026-11-03T04:13:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. The native page-state writer is bound: the phrase and the answers live in ONE per-server key list, and closure is one flag — the port's result shape matches it.",
+ "acceptance": {
+  "server_object": "the dialog server is the global `[0x14088DE8]`; the handlers check `[+0x2CC]` before writing",
+  "writers": {
+   "D_Say": {"handler": "0x1403FC10", "path": "0x14043D44 — clears the reply buffer at +0x1BC for 0x110 bytes, then calls 0x14043CF8 with its own argument (the phrase key)"},
+   "D_Answer": {"handler": "0x1403FC9C", "path": "0x14043CF8 with its argument (the reply key)"},
+   "D_CloseDialog": {"handler": "0x1403FC60", "path": "writes `[server+0x5528] = 1` — the close flag, no list node"}
+  },
+  "store": {"function": "0x14043CF8", "shape": "allocates an 8-byte node `{0, key}` through 0x140057CC and appends it to the singly-linked list whose head is `[server+0x2C4]` (walks `[node]` to the end)",
+            "consequence": "the said phrase and the answers of a page are the SAME list; the phrase is simply the first node appended, which is exactly the port's `phrase_key` + `reply_keys` shape",
+            "count": "0x14043E8C walks the same list and returns its length"},
+  "reading": "so the native 'session state' is per-server: a key list at +0x2C4 (page content, phrase first) plus a close flag at +0x5528. Nothing about the page is written into BT_VARS there — BT_VARS is read by the predicates, not written by D_Say/D_Answer",
+  "all_three_handlers_return": "0.0 (constants 0x14091320 / 0x14091328 / 0x14091330)",
+  "port_alignment": "the evaluator's result already carries phrase_key, reply_keys and close_requested in the same order and shape, so no product change is needed and none was made",
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1551, "state_lesson_count": 136, "state_max_lesson": 136}
+}
