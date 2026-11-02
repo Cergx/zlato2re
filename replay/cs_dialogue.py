@@ -45,6 +45,12 @@ RS_GET_ITEM_COUNT_I = 0x05000002
 # property of the loaded world, so the caller supplies the set of persons the
 # level places.
 RS_IS_PERSON_EXISTS_I = 0x04000004
+# `RS_GetDialogEnabled` (0x0700000E, handler 0x140410B4): the argument is a
+# NUMERIC dialog id, and every packaged call passes 2. The handler looks the id up
+# in the table at [ecx+0x1CF8], reads property type 0x15 of the object at
+# [0x14088E00] through 0x1400CB64, scales by 0.01 and normalises through the band
+# function 0x14006288 (thresholds 0.0 / 1.0), yielding 1.0 or 0.0.
+RS_GET_DIALOG_ENABLED = 0x0700000E
 #: The parameter names the handler accepts, in its comparison order.
 PERSON_PARAMETERS = ('EXPERIENCE', 'REPUTATION', 'INTELLIGENCE', 'WISDOM',
                      'STRENGTH', 'CONSTITUTION', 'DEXTERITY', 'LUCK',
@@ -198,7 +204,7 @@ def _predicate(nodes, index, state, active=None):
 
 def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                                 person_parameters=None, item_counts=None,
-                                level_persons=None):
+                                level_persons=None, dialog_enabled=None):
     """Calculate the supported Kotar graph, including its farewell requests.
 
     State writes and selected person/item arguments are calculated. The caller
@@ -276,10 +282,31 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                         and command not in (RS_GET_PERSON_PARAMETER_I,
                                             RS_TEST_PERSON_HAS_ITEM,
                                             RS_GET_ITEM_COUNT_I,
-                                            RS_IS_PERSON_EXISTS_I)
+                                            RS_IS_PERSON_EXISTS_I,
+                                            RS_GET_DIALOG_ENABLED)
                         and command not in (RS_ADD_TO_HERO_PARTY_NAME,
                                             RS_REMOVE_FROM_HERO_PARTY_NAME)):
                     raise UnsupportedDialogueScript('unsupported call result target %r' % name)
+                if command == RS_GET_DIALOG_ENABLED:
+                    arguments = _arguments(nodes, right, 1)
+                    dialog = _number(arguments[0], 'dialog id')
+                    if not isinstance(dialog_enabled, dict):
+                        raise UnsupportedDialogueScript(
+                            'no dialog enabled source for dialog %d' % dialog)
+                    if dialog not in dialog_enabled:
+                        raise UnsupportedDialogueScript(
+                            'dialog %d has no enabled value' % dialog)
+                    percent = dialog_enabled[dialog]
+                    if not isinstance(percent, (int, float)) or isinstance(percent, bool):
+                        raise UnsupportedDialogueScript(
+                            'dialog %d enabled value is not a number' % dialog)
+                    # Native: percentage x 0.01, then the band function returns
+                    # 1 only above its 0.0/1.0 thresholds; the arm yields 1.0 or 0.0.
+                    value = 1.0 if percent * 0.01 > 0.0 else 0.0
+                    state[name] = value
+                    state_writes.append((name, value))
+                    pc = true_next
+                    continue
                 if command == RS_IS_PERSON_EXISTS_I:
                     arguments = _arguments(nodes, right, 2)
                     level_name = _string(arguments[0], 'level name')

@@ -1,0 +1,24 @@
+{
+ "cycle": "RE-C122",
+ "iteration": 1545,
+ "group": 2,
+ "kind": "r1-dialog-enabled-arm",
+ "recorded_utc": "2026-11-03T02:16:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "`RS_GetDialogEnabled` is implemented as an arm with a supplied dialog value, and the census shows why that is the only honest shape: every packaged call passes the numeric id 2.",
+ "acceptance": {
+  "census": {"calls": 99, "distinct_arguments": 1, "argument": "the NUMBER 2.0 (tag 24), not a name",
+             "consequence": "the native argument is a dialog id; the port needs one value per id, not a name lookup"},
+  "arm": {"command": "0x0700000E", "normalisation": "percentage x 0.01, then the band function's 0.0/1.0 thresholds → 1.0 or 0.0 (so 1% and 100% agree)",
+          "requires": "`dialog_enabled` mapping; an absent id fails closed with 'dialog %d has no enabled value'",
+          "pass_through": "`placed_dialogue_page(..., dialog_enabled=None)`"},
+  "measured": {"without": "331/358 graphs, 829/863 rows", "with_id2": "**334/358 graphs, 832/863 rows**",
+               "both_1pct_and_100pct": "identical (334/832), which is the normalisation showing through",
+               "note": "the save carries no dialog-enabled table (only the script variables dialog1..dialog5, nap_dlg, dlg2), so the native value for id 2 is NOT claimed; the arm only makes the value explicit"},
+  "tests": {"file": "tests/test_dialogue_placement.py", "added": 1, "total": 12, "floor": 12,
+            "added_names": ["test_the_dialog_enabled_arm_needs_a_supplied_value"],
+            "asserts": ["omitting the value keeps the corpus at 331/829 (fail-closed)",
+                        "supplying 100% gives 334/832", "supplying 1% gives the same 334/832 (the normalisation)"]}
+ },
+ "state_integrity": {"recorded_at_iteration": 1545, "state_lesson_count": 136, "state_max_lesson": 136}
+}

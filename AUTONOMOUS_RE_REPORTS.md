@@ -10,3 +10,46 @@ Recovery: `reviews/transitions/RE-C121-to-RE-C122.pre-transition.json`.
 Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C121-to-RE-C122.json`.
 Default verifies authentic bridge/verify-transition, aligns sole STATE/NEXT at 1544 preserving 1542-1544/1411/history/lessons/all accounting, activates, then ONE verified existing @task C121 reporter with fresh parent-clock UTC/unique complete result/ack BEFORE 1545. No reviewer activation/dispatch.
 C120 CLOSED COMPLETED finalr1 at 3/10 preserved; C119 CLOSED PARTIAL finalr1 preserved; C118 CLOSED PARTIAL finalr2 at 6/10 preserved; C117 CLOSED PARTIAL finalr2 at 6/10 preserved; C116 CLOSED COMPLETED finalr1 at 3/10 preserved; C115 CLOSED PARTIAL finalr2 at 6/10 preserved; C114 CLOSED PARTIAL finalr2; C113 CLOSED PARTIAL finalr3; C112 CLOSED PARTIAL finalr3; C111 CLOSED PARTIAL finalr1; C110 CLOSED PARTIAL finalr2; C109/C108/C107/C106/C105 PARTIAL; C104 COMPLETED; C103 PARTIAL; C102 COMPLETED; C101 PARTIAL; C100/C099/C098 COMPLETED preserved; C097/C096 PARTIAL; C095/C094/C093 COMPLETED unchanged.
+
+<!-- re-start {"iteration": 1545, "iteration_id": "Iteration1545", "cycle_id": "RE-C122", "started_utc": "2026-11-02T02:10:23.754884+00:00"} -->
+
+<!-- re-report {"iteration": 1545, "iteration_id": "Iteration1545", "cycle_id": "RE-C122", "outcome": "completed", "body_sha256": "2ad30af7525ec24502fd6383391e57a62921684cc9005e040a010a0942f76cd1"} -->
+# Iteration 1545 — RE-C122 r1: dialog-enabled takes an ID, not a name
+
+Outcome: COMPLETED (product change; suite 720 → **721 OK**).
+
+## Census first
+
+| measure | value |
+|---|---|
+| `RS_GetDialogEnabled` calls in packaging | **99** |
+| distinct arguments | **1** |
+| the argument | the **number 2.0** (tag 24) — not a name |
+
+So the native argument is a **dialog id**, and the port needs one value per id
+rather than a name lookup. The save carries no dialog-enabled table (only the script
+variables `dialog1..dialog5`, `nap_dlg`, `dlg2`), so the native value for id 2 is
+**not** claimed.
+
+## The arm
+
+`0x0700000E`: percentage × 0.01, then the band function's 0.0/1.0 thresholds → 1.0
+or 0.0. The arm requires a `dialog_enabled` mapping and fails closed with
+"dialog %d has no enabled value" when an id is missing.
+
+## Effect
+
+| configuration | graphs | rows |
+|---|---|---|
+| no value supplied | 331/358 | 829/863 |
+| id 2 supplied (100 %) | **334/358** | **832/863** |
+| id 2 supplied (1 %) | 334/358 | 832/863 |
+
+The last two agreeing is the normalisation showing through — a positive percentage
+is 1.0.
+
+## Test
+
+`test_the_dialog_enabled_arm_needs_a_supplied_value` asserts 331/829 without a value
+and 334/832 with 1 % *and* with 100 %. Suite **721 OK**, floor 12.
+<!-- /re-report -->

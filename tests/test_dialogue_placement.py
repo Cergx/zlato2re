@@ -366,6 +366,62 @@ class TestDialoguePlacement(unittest.TestCase):
         self.assertEqual(len(persons), 247)
         self.assertEqual(persons['L2_2_1'] >= {'L2_1.P143_ZEMFIRA'.upper()}, True)
 
+    def test_the_dialog_enabled_arm_needs_a_supplied_value(self):
+        """`RS_GetDialogEnabled(2)` is answered only from a supplied value.
+
+        All 99 packaged calls pass the NUMERIC id 2, so the arm needs one value.
+        Supplying it (the native normalisation maps any positive percentage to
+        1.0) moves the corpus to 334 graphs / 832 rows; omitting it leaves the
+        eight graphs fail-closed at 331 / 829. Neither figure claims the native
+        value for dialog 2, which the save does not carry.
+        """
+        from dialogue_entry import hero_item_counts, placed_dialogue_page
+        from save_reader import load_vars, load_world
+
+        saves = os.path.join(os.path.dirname(BASE), 'Saves')
+        _tag, world = load_world(open(os.path.join(saves, 'slot1.sav'), 'rb').read())
+        _count, save_rows = load_vars(world)
+        stored = {name: float(value) for name, value, _flags in save_rows}
+        parameters = {'REPUTATION': stored['slava']}
+        counts = hero_item_counts(world, Pak(os.path.join(BASE, 'sdb.pak')))
+        persons = level_person_names(self.levels)
+
+        def measure(dialog_enabled):
+            graphs, pages = {}, 0
+            for member in self.levels.by_name:
+                if not member.lower().endswith('.sef'):
+                    continue
+                parts = member.replace('/', '\\').split('\\')
+                level = parts[-2] if len(parts) >= 2 else parts[-1][:-4]
+                try:
+                    rows = level_inhabitants(self.levels, level, sef_name=member)
+                except Exception:
+                    continue
+                for row in rows:
+                    try:
+                        entry = placed_person_entry(self.levels, self.scripts, level,
+                                                    position=tuple(row[1]))
+                    except DialogueEntryError:
+                        continue
+                    name = entry['dialogue_member']
+                    if name not in graphs:
+                        try:
+                            graphs[name] = ('ok', placed_dialogue_page(
+                                self.scripts, entry, save_rows,
+                                person_parameters=parameters, item_counts=counts,
+                                level_persons=persons,
+                                dialog_enabled=dialog_enabled)['phrase_key'])
+                        except Exception as exc:            # noqa: BLE001
+                            graphs[name] = ('fail', str(exc)[:48])
+                    if graphs[name][0] == 'ok':
+                        pages += 1
+            return (sum(1 for g in graphs.values() if g[0] == 'ok'), pages)
+
+        self.assertEqual(measure(None), (331, 829))
+        self.assertEqual(measure({2: 100.0}), (334, 832))
+        # The native arm normalises a percentage, so 1% and 100% agree.
+        self.assertEqual(measure({2: 1.0}), (334, 832))
+
     def test_bare_keys_split_and_are_ambiguous_where_they_are(self):
         """Bare keys are refused by construction, not by missing data."""
         _persons, _with_key, _resolved, bare = self.measured

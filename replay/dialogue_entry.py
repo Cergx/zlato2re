@@ -181,7 +181,8 @@ def hero_item_counts(world, sdb_pak):
 
 def placed_dialogue_page(pak_scripts, entry, save_rows, person_parameters=None,
                          state_overrides=None, party_members=(),
-                         item_counts=None, level_persons=None):
+                         item_counts=None, level_persons=None,
+                         dialog_enabled=None):
     """Calculate the page of ANY placed person's authored dialogue.
 
     The generic counterpart of `zemfira_calculated_page`: the entry names the
@@ -211,7 +212,8 @@ def placed_dialogue_page(pak_scripts, entry, save_rows, person_parameters=None,
                                        party_members=party_members,
                                        person_parameters=person_parameters,
                                        item_counts=item_counts,
-                                       level_persons=level_persons)
+                                       level_persons=level_persons,
+                                       dialog_enabled=dialog_enabled)
 
 
 def level_person_names(pak_levels, levels=None):
