@@ -123,3 +123,43 @@ New check pins 290 / 778 / "no `slava` refusal" / `money` = 29 / hold-out total.
 earlier coverage test now expects the arm's fail-closed message when no parameter
 source is given. Suite **717 OK**, floor 8.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1541, "iteration_id": "Iteration1541", "cycle_id": "RE-C120", "started_utc": "2026-11-02T01:08:21.036395+00:00"} -->
+
+<!-- re-report {"iteration": 1541, "iteration_id": "Iteration1541", "cycle_id": "RE-C120", "outcome": "completed", "body_sha256": "06132c1af638d9833857ea37f9da6b8a527a5125092412a908284e1d8b3191bc"} -->
+# Iteration 1541 — RE-C120 r1: the item arms reduce to one missing input
+
+Outcome: COMPLETED (analysis; no product change).
+
+## The two handlers
+
+| command | id | handler | body |
+|---|---|---|---|
+| `RS_TestPersonHasItem` | 0x05000000 | 0x14040144 | resolve person (0x1402914C) → inventory (0x1404BF8C, `[0x14088DF8]`, person+0x10) → count (0x1404C574); returns **1.0** if positive, else 0.0 |
+| `RS_GetItemCountI` | 0x05000002 | 0x14040D40 | same chain, returns the **count** as int→float |
+
+Both are a count of one item name in one person's inventory.
+
+## What the packaged graphs ask
+
+- `money = RS_GetItemCountI("Hero", "MON_1_0_1")` — **money is the coin-item count**, not a separate purse.
+- `item = RS_TestPersonHasItem(person, item_name)`.
+
+| measure | value |
+|---|---|
+| item calls | **629** |
+| graphs touching them | **178** of 358 |
+| on the hero | 602 |
+| distinct item names | **116** |
+| top names | `MON_1_0_1` 287, `QST_1_0_159` 21, `QST_1_0_9` 14, `QST_1_0_95` 14, `ARM_1_08_2` 12 |
+
+## The missing input
+
+One map: **hero inventory count by tech name** (116 names). It needs a BT_HERO
+item-list decode, which the port does not have — its inventory API is the
+current-owner runtime, not a saved-count map. Implementing the arms before that
+would mean inventing counts, so the arms stay unimplemented and fail closed.
+
+This is the next lever: the arms gate 178 of 358 placed graphs and the largest two
+hold-outs (`money` 29 rows, `item` 17 rows).
+<!-- /re-report -->

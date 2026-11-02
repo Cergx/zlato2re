@@ -1,0 +1,25 @@
+{
+ "cycle": "RE-C120",
+ "iteration": 1541,
+ "group": 2,
+ "kind": "r1-item-arms-analysis",
+ "recorded_utc": "2026-11-03T01:15:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. The two remaining big hold-outs are decoded to ONE missing input, and that input is quantified.",
+ "acceptance": {
+  "arms": {"RS_TestPersonHasItem": {"id": "0x05000000", "handler": "0x14040144",
+                                    "body": "0x1402914C resolves the person, 0x1404BF8C([0x14088DF8], person+0x10) gets its inventory, 0x1404C574(item name) counts; returns 1.0 when the count is positive, 0.0 otherwise (constants 0x140913A0 = 0.0, 0x14091398)"},
+           "RS_GetItemCountI": {"id": "0x05000002", "handler": "0x14040D40",
+                                "body": "same chain without the comparison; returns the count as int→float (0.0 when the script-call guard fails)"}},
+  "packaging_shapes": {"money": "`money = RS_GetItemCountI(\"Hero\", \"MON_1_0_1\")` — money is the count of the coin item `MON_1_0_1`, not a separate purse",
+                       "item": "`item = RS_TestPersonHasItem(person, item_name)`"},
+  "census": {"item_calls": 629, "graphs_touching_them": 178, "on_the_hero": 602,
+             "other_owners": {"L11.P528_Hustler": 6, "L8_1.P487_Mines_Boss": 5, "L7_1.P184_Garun": 4, "L9.P567_Baloon_Trader": 4, "others": 8},
+             "distinct_item_names": 116,
+             "top": [["MON_1_0_1", 287], ["QST_1_0_159", 21], ["QST_1_0_9", 14], ["QST_1_0_95", 14], ["ARM_1_08_2", 12]]},
+  "missing_input": "one map, hero inventory count by tech name (116 names). It needs a BT_HERO item-list decode; the port has no such reader (its inventory API is the current-owner runtime, not a saved-count map), so implementing the arms now would mean inventing counts",
+  "why_this_matters": "these two arms are the largest remaining hold-outs (`money` 29 rows, `item` 17 rows) and they gate 178 of the 358 placed graphs",
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1541, "state_lesson_count": 136, "state_max_lesson": 136}
+}
