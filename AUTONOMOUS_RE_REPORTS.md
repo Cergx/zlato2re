@@ -47,3 +47,40 @@ is the observing regression.
 `test_session_state_selects_the_page` pins the save value (7.0), that 7.0 and 1.0
 raise, and that 3.0 → 1825/1824 and 6.0 → 4472/2426. Suite **724 OK**, floor 15.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1549, "iteration_id": "Iteration1549", "cycle_id": "RE-C123", "started_utc": "2026-11-02T03:27:25.022775+00:00"} -->
+
+<!-- re-report {"iteration": 1549, "iteration_id": "Iteration1549", "cycle_id": "RE-C123", "outcome": "completed", "body_sha256": "a8ed3fcb016749c988bf4fd042db34d56f210a5f7db8c6d965ae556b78a82005"} -->
+# Iteration 1549 — RE-C123 r1: "no page" is not "unsupported"
+
+Outcome: COMPLETED (product change; suite 724 → **725 OK**).
+
+## The distinction
+
+`cs_dialogue.NoDialoguePage(UnsupportedDialogueScript)` — raised when the walk
+finishes **correctly** and selects no page. It derives from
+`UnsupportedDialogueScript`, so every existing fail-closed caller behaves exactly as
+before; only a consumer that wants to say *"этот NPC сейчас ничего не говорит"*
+instead of showing an error can now tell the two apart.
+
+Folding them together would either hide a recovered-subset limit or dress a limit up
+as game behaviour.
+
+## Classification of what remains
+
+| kind | graphs | rows |
+|---|---|---|
+| page | **334** | **832** |
+| no page (the graph's own answer) | **5** | 5 |
+| unsupported (named limit) | 19 | 26 |
+
+Unsupported causes: predicate operands 8, random `nap_dlg` 7, `item` 2, non-hero item
+owner 1, predicate tag 8 ×1, residual random `money` 1, non-finite INTELLIGENCE
+parameter 1.
+
+## Tests
+
+`test_the_remaining_outcomes_are_classified` pins 334 / 5 / 19. The session-state test
+now asserts the victim raises `NoDialoguePage` and that it is still an
+`UnsupportedDialogueScript`. Suite **725 OK**, floor 16.
+<!-- /re-report -->

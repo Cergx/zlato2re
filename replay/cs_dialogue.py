@@ -74,6 +74,17 @@ class UnsupportedDialogueScript(ValueError):
     """The parsed CScript path exceeds the recovered execution subset."""
 
 
+class NoDialoguePage(UnsupportedDialogueScript):
+    """The walk finished correctly and selected no page.
+
+    This is the graph's own answer for the state it was given — a value-driven
+    chain where no branch speaks — not a recovered-subset limit. It derives from
+    UnsupportedDialogueScript so existing callers keep failing closed, and a
+    consumer that wants to say "этот NPC сейчас ничего не говорит" can tell the
+    two apart.
+    """
+
+
 def _link(nodes, node, offset):
     value = node.dword.get(offset)
     if value is None or value == 0:
@@ -479,7 +490,7 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
         raise UnsupportedDialogueScript('unsupported node tag %d at %d' % (node.tag, pc))
 
     if phrase_key is None and not close_requested:
-        raise UnsupportedDialogueScript('path produced neither D_Say nor close request')
+        raise NoDialoguePage('path produced neither D_Say nor close request')
     return _result(phrase_key, reply_keys, state, audio_commands, state_writes,
                    deferred_commands, visited, item_commands, party_commands,
                    policy_commands, close_requested)

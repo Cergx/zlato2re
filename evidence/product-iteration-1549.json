@@ -1,0 +1,24 @@
+{
+ "cycle": "RE-C123",
+ "iteration": 1549,
+ "group": 2,
+ "kind": "r1-no-page-classification",
+ "recorded_utc": "2026-11-03T03:33:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "`NoDialoguePage` separates the graph's own answer from a recovered-subset limit, so a consumer can say \"this NPC has nothing to say now\" instead of showing an error — and the remaining outcomes are classified and pinned.",
+ "acceptance": {
+  "product": {"class": "`cs_dialogue.NoDialoguePage(UnsupportedDialogueScript)` — raised when the walk finishes correctly and selects no page",
+              "compatibility": "it derives from `UnsupportedDialogueScript`, so every existing fail-closed caller keeps its behaviour; only code that wants to distinguish now can",
+              "rationale": "folding the two together would either hide a limit or dress a limit up as game behaviour"},
+  "classification": {"graphs": {"page": 334, "no-page": 5, "unsupported": 19},
+                     "rows": {"page": 832, "no-page": 5, "unsupported": 26},
+                     "unsupported_causes": {"unsupported predicate operands": 8, "call result target 'nap_dlg' (random)": 7,
+                                            "call result target 'item'": 2, "non-hero item owner": 1,
+                                            "unsupported predicate tag 8": 1, "residual 'money' (random)": 1,
+                                            "non-finite INTELLIGENCE parameter": 1}},
+  "tests": {"file": "tests/test_dialogue_placement.py", "added": 1, "total": 16, "floor": 16,
+            "added_names": ["test_the_remaining_outcomes_are_classified"],
+            "updated": "the session-state test now asserts the victim raises `NoDialoguePage` and that it is still an `UnsupportedDialogueScript`"}
+ },
+ "state_integrity": {"recorded_at_iteration": 1549, "state_lesson_count": 136, "state_max_lesson": 136}
+}

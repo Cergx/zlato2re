@@ -538,15 +538,70 @@ class TestDialoguePlacement(unittest.TestCase):
                 state_overrides=(None if value is None
                                  else {'L02_2_Korchma_n3_Razborka': value}))
 
-        # The save's own value has no branch: the graph answers with nothing.
-        with self.assertRaises(ValueError):
+        # The save's own value has no branch: the graph answers with nothing,
+        # and that answer is distinguishable from an unsupported script.
+        from cs_dialogue import NoDialoguePage, UnsupportedDialogueScript
+        with self.assertRaises(NoDialoguePage) as caught:
             page(None)
+        self.assertIsInstance(caught.exception, UnsupportedDialogueScript)
         self.assertEqual(page(3.0)['phrase_key'], 1825)
         self.assertEqual(tuple(page(3.0)['reply_keys']), (1824,))
         self.assertEqual(page(6.0)['phrase_key'], 4472)
         self.assertEqual(tuple(page(6.0)['reply_keys']), (2426,))
         with self.assertRaises(ValueError):
             page(1.0)
+
+    def test_the_remaining_outcomes_are_classified(self):
+        """334 graphs page, 5 answer with no page, 19 hit a named limit.
+
+        The split matters: "no page" is the graph's own answer for the state it
+        was given, while "unsupported" is a recovered-subset limit. Folding them
+        together would either hide a limit or dress a limit up as game behaviour.
+        """
+        from cs_dialogue import NoDialoguePage, UnsupportedDialogueScript
+        from dialogue_entry import hero_item_counts, placed_dialogue_page
+        from save_reader import load_vars, load_world
+
+        saves = os.path.join(os.path.dirname(BASE), 'Saves')
+        _tag, world = load_world(open(os.path.join(saves, 'slot1.sav'), 'rb').read())
+        _count, save_rows = load_vars(world)
+        stored = {name: float(value) for name, value, _flags in save_rows}
+        parameters = {'REPUTATION': stored['slava']}
+        counts = hero_item_counts(world, Pak(os.path.join(BASE, 'sdb.pak')))
+        persons = level_person_names(self.levels)
+        graphs = {}
+        for member in self.levels.by_name:
+            if not member.lower().endswith('.sef'):
+                continue
+            parts = member.replace('/', '\\').split('\\')
+            level = parts[-2] if len(parts) >= 2 else parts[-1][:-4]
+            try:
+                rows = level_inhabitants(self.levels, level, sef_name=member)
+            except Exception:
+                continue
+            for row in rows:
+                try:
+                    entry = placed_person_entry(self.levels, self.scripts, level,
+                                                position=tuple(row[1]))
+                except DialogueEntryError:
+                    continue
+                name = entry['dialogue_member']
+                if name in graphs:
+                    continue
+                try:
+                    placed_dialogue_page(self.scripts, entry, save_rows,
+                                         person_parameters=parameters,
+                                         item_counts=counts, level_persons=persons,
+                                         dialog_enabled={2: 100.0})
+                    graphs[name] = 'page'
+                except NoDialoguePage:
+                    graphs[name] = 'no-page'
+                except UnsupportedDialogueScript:
+                    graphs[name] = 'unsupported'
+        counts_by_kind = Counter(graphs.values())
+        self.assertEqual(counts_by_kind['page'], 334)
+        self.assertEqual(counts_by_kind['no-page'], 5)
+        self.assertEqual(counts_by_kind['unsupported'], 19)
 
     def test_bare_keys_split_and_are_ambiguous_where_they_are(self):
         """Bare keys are refused by construction, not by missing data."""
