@@ -1,0 +1,48 @@
+{
+ "cycle": "RE-C126",
+ "iteration": 1564,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-random-range-reader",
+ "recorded_utc": "2026-11-02T18:39:14+00:00",
+ "outcome": "COMPLETED",
+ "change": "`RS_GetRandMinMaxI` (0x0700000A) is implemented with the native generator: the port now advances the same MSVC LCG from a caller-supplied seed and computes low + trunc((draw / 32768) * ((high - low) + 0.99999)), failing closed when no stream source is supplied. `dialogue_entry.placed_dialogue_page` forwards `random_seed`. Packaged re-entry paths that call the command now evaluate instead of refusing.",
+ "handler": {
+  "command": "RS_GetRandMinMaxI 0x0700000A",
+  "handler": "0x14041BF8",
+  "argument_gate": "0x14038C6C; failure returns the double at 0x14091510 = 0.0",
+  "body": "push [0x14089748] (high); push [0x14089740] (low); call 0x140061E4; fild result",
+  "range_helper": "0x140061E4: if high <= low return low, else draw from 0x1406C09F",
+  "generator": "0x1406C09F: state = state*0x343FD + 0x269EC3 (mask 32-bit); return (state>>16) & 0x7FFF",
+  "formula": "low + trunc((draw * 2^-15) * ((high - low) + 0.99999)); constants 0x1408D7B8 = 3.051850947599719e-05, 0x1408D7B0 = 0.99999",
+  "packaged_anchor": "893 call nodes in 117 members; re-entry examples `zlato_czen_1\\priest.age.cs` (priest_povtor = rand(0,7)), `scen2\\37_1_soul.age.cs` (soul_povtor), `zlato_scen2\\bear_1.age.cs` (bear_1_povtor = rand(0,3))"
+ },
+ "product": {
+  "file": "replay/cs_dialogue.py",
+  "arm": "RS_GET_RAND_MINMAX_I: two numeric args; one LCG advance per call; high<=low returns low; no seed -> UnsupportedDialogueScript 'no random stream source'",
+  "pass_through": "replay/dialogue_entry.py placed_dialogue_page(random_seed=...)",
+  "tests": [
+   "tests/test_cscript_dialogue_subset.py::TestRandomRangeReader (3): native formula for seed 12345 -> 1.0, inclusive low bound (5,5) -> 5.0, no seed -> refusal",
+   "tests/test_dialogue_placement.py::test_the_random_range_reader_reaches_a_packaged_reentry: priest.age.cs with LastPhrase 3950 / LastAnswer 568 writes priest_povtor 1.0 at seed 12345 and 0.0 at seed 7, and fails closed without a seed"
+  ],
+  "floors": "cscript_dialogue_subset 30 -> 33; dialogue_placement 18 -> 19"
+ },
+ "coverage": {
+  "measurement": "same corpus harness, person_parameters only, 358 graphs / 863 rows",
+  "without_seed": "290 graphs / 778 rows evaluate a page",
+  "with_seed_12345": "292 graphs / 782 rows evaluate a page",
+  "delta": "+2 graphs, +4 rows from the random arm alone",
+  "note": "the pinned full corpus (334/832) also supplies item counts and dialog-enabled values; those counts are unchanged by this arm"
+ },
+ "verification": {
+  "targeted": "tests.test_cscript_dialogue_subset + tests.test_dialogue_placement: 52 tests OK",
+  "suite": "python tests/run_all.py TOTAL 741 tests OK (was 736)",
+  "observing": "before this arm the same packaged path raised 'unsupported call result target nap_dlg' (or the money variant); after it the native value is produced",
+  "no_runtime_side_effects": "static reads and unit tests only; no game launch, no input, no debugger"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1564,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

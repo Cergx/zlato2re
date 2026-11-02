@@ -51,6 +51,19 @@ RS_IS_PERSON_EXISTS_I = 0x04000004
 # [0x14088E00] through 0x1400CB64, scales by 0.01 and normalises through the band
 # function 0x14006288 (thresholds 0.0 / 1.0), yielding 1.0 or 0.0.
 RS_GET_DIALOG_ENABLED = 0x0700000E
+# `RS_GetRandMinMaxI` (0x0700000A, handler 0x14041BF8): two NUMERIC arguments.
+# The handler calls the running MSVC LCG (0x1406C09F: state = state*0x343FD +
+# 0x269EC3; return (state>>16) & 0x7FFF) and computes
+#   low + trunc((rand15 / 32768.0) * ((high - low) + 0.99999))
+# in double precision, so the result is inclusive over [low, high]; when
+# high <= low the handler returns low unchanged. The caller supplies the LCG
+# seed, because the native stream state is session state and is not in the save.
+RS_GET_RAND_MINMAX_I = 0x0700000A
+#: The native 15-bit generator used by `RS_GetRandMinMaxI`.
+RAND_LCG_MULTIPLIER = 0x343FD
+RAND_LCG_INCREMENT = 0x269EC3
+RAND_LCG_SCALE = 2.0 ** -15
+RAND_LCG_BIAS = 0.99999
 #: The parameter names the handler accepts, in its comparison order.
 PERSON_PARAMETERS = ('EXPERIENCE', 'REPUTATION', 'INTELLIGENCE', 'WISDOM',
                      'STRENGTH', 'CONSTITUTION', 'DEXTERITY', 'LUCK',
@@ -213,7 +226,8 @@ def _predicate(nodes, index, state, active=None):
 
 def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                                 person_parameters=None, item_counts=None,
-                                level_persons=None, dialog_enabled=None):
+                                level_persons=None, dialog_enabled=None,
+                                random_seed=None):
     """Calculate the supported Kotar graph, including its farewell requests.
 
     State writes and selected person/item arguments are calculated. The caller
@@ -247,6 +261,8 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
     # the native party commands change. The result of a party command is
     # measured against the native party size, so the walk needs the roster.
     party = tuple(party_members)
+    random_state = [int(random_seed) & 0xFFFFFFFF
+                    if random_seed is not None else 0]
     close_requested = False
 
     while pc is not None:
@@ -288,7 +304,8 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                 name = _name(left)
                 command = _number(right, 'command ID')
                 if (name != 'result'
-                        and command not in (RS_GET_PERSON_PARAMETER_I,
+                        and command not in (RS_GET_RAND_MINMAX_I,
+                                            RS_GET_PERSON_PARAMETER_I,
                                             RS_TEST_PERSON_HAS_ITEM,
                                             RS_GET_ITEM_COUNT_I,
                                             RS_IS_PERSON_EXISTS_I,
@@ -349,6 +366,28 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                     value = (1.0 if count > 0 else 0.0
                              if command == RS_TEST_PERSON_HAS_ITEM
                              else float(count))
+                    state[name] = value
+                    state_writes.append((name, value))
+                    pc = true_next
+                    continue
+                if command == RS_GET_RAND_MINMAX_I:
+                    arguments = _arguments(nodes, right, 2)
+                    low = _number(arguments[0], 'random low bound')
+                    high = _number(arguments[1], 'random high bound')
+                    if random_seed is None:
+                        raise UnsupportedDialogueScript(
+                            'no random stream source for the range [%d, %d]'
+                            % (low, high))
+                    # Native: one shared LCG stream, advanced once per call.
+                    random_state[0] = ((random_state[0] * RAND_LCG_MULTIPLIER
+                                        + RAND_LCG_INCREMENT) & 0xFFFFFFFF)
+                    draw = (random_state[0] >> 16) & 0x7FFF
+                    if high <= low:
+                        value = float(low)
+                    else:
+                        scaled = ((draw * RAND_LCG_SCALE)
+                                  * ((high - low) + RAND_LCG_BIAS))
+                        value = float(low) + float(math.trunc(scaled))
                     state[name] = value
                     state_writes.append((name, value))
                     pc = true_next

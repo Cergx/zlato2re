@@ -950,5 +950,56 @@ class TestPersonParameterReader(unittest.TestCase):
         self.assertEqual(result['state_writes'], (('slava', 47.0),))
 
 
+def random_range_graph(low, high):
+    """`result = RS_GetRandMinMaxI(low, high)` then D_Say(111)."""
+    def node(kind, value=None, text=None, links=None):
+        return SimpleNamespace(tag=kind, f64=value, s=text, dword=links or {})
+
+    return [
+        node(50, links={0x10: ('node', 1), 0x14: ('node', 2),
+                        0x0C: ('node', 6), 0x08: ('node', 6)}),
+        node(23, text=b'result'),
+        node(48, float(0x0700000A), links={0x18: ('node', 3), 0x1C: ('node', 4)}),
+        node(24, float(low)), node(24, float(high)),
+        node(49),
+        node(50, links={0x10: ('node', 7), 0x14: ('node', 8),
+                        0x0C: ('node', 10), 0x08: ('node', 10)}),
+        node(23, text=b'result'),
+        node(48, float(0x01000004), links={0x18: ('node', 9)}),
+        node(24, 111.0),
+        node(49),
+    ]
+
+
+class TestRandomRangeReader(unittest.TestCase):
+    """`RS_GetRandMinMaxI` (0x0700000A, handler 0x14041BF8).
+
+    The handler advances the MSVC LCG (0x1406C09F: state = state*0x343FD +
+    0x269EC3, return (state>>16) & 0x7FFF) and returns
+    `low + trunc((draw / 32768) * ((high - low) + 0.99999))`; when high <= low it
+    returns low. The seed is caller-supplied because the native stream state is
+    session state, not save state.
+    """
+
+    state = {'LastPhrase': 0.0, 'LastAnswer': 0.0}
+
+    def test_the_draw_matches_the_native_formula(self):
+        result = evaluate_supported_dialogue(
+            random_range_graph(0, 7), dict(self.state), random_seed=12345)
+        self.assertEqual(result['state_writes'], (('result', 1.0),))
+        self.assertEqual(result['phrase_key'], 111)
+
+    def test_the_range_is_inclusive_of_the_low_bound(self):
+        result = evaluate_supported_dialogue(
+            random_range_graph(5, 5), dict(self.state), random_seed=7)
+        self.assertEqual(result['state_writes'], (('result', 5.0),))
+
+    def test_without_a_stream_source_the_graph_fails_closed(self):
+        with self.assertRaises(UnsupportedDialogueScript) as caught:
+            evaluate_supported_dialogue(
+                random_range_graph(0, 7), dict(self.state))
+        self.assertIn('no random stream source', str(caught.exception))
+
+
 if __name__ == '__main__':
     unittest.main()

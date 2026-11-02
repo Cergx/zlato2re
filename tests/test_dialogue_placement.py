@@ -695,5 +695,38 @@ class TestDialoguePlacement(unittest.TestCase):
         self.assertEqual(tuple(page(100.0)['reply_keys']), (14078, 14080))
 
 
+    def test_the_random_range_reader_reaches_a_packaged_reentry(self):
+        """`priest_povtor = RS_GetRandMinMaxI(0, 7)` runs on the re-entry path.
+
+        With LastPhrase 3950 and LastAnswer 568 the graph reaches the random
+        node and writes `priest_povtor`; the value follows the native LCG from
+        the supplied seed (12345 -> 1.0, 7 -> 0.0), which is the observable
+        join. Without a seed the same path fails closed.
+        """
+        from cs_dialogue import (UnsupportedDialogueScript,
+                                 evaluate_supported_dialogue)
+        from cs_reader import read_cs
+        from save_reader import load_vars, load_world
+
+        saves = os.path.join(os.path.dirname(BASE), 'Saves')
+        _tag, world = load_world(open(os.path.join(saves, 'slot1.sav'), 'rb').read())
+        _count, rows = load_vars(world)
+        state = {name: float(value) for name, value, _flags in rows}
+        state['LastPhrase'] = 3950.0
+        state['LastAnswer'] = 568.0
+        nodes = read_cs(self.scripts.read(
+            'scripts\\dialogs\\zlato_czen_1\\priest.age.cs'))['nodes']
+
+        def page(seed):
+            return evaluate_supported_dialogue(
+                nodes, dict(state), random_seed=seed)
+
+        self.assertEqual(page(12345)['state_writes'], (('priest_povtor', 1.0),))
+        self.assertEqual(page(7)['state_writes'], (('priest_povtor', 0.0),))
+        with self.assertRaises(UnsupportedDialogueScript) as caught:
+            evaluate_supported_dialogue(nodes, dict(state))
+        self.assertIn('no random stream source', str(caught.exception))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

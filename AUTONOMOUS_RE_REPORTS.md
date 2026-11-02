@@ -10,3 +10,40 @@ Recovery: `reviews/transitions/RE-C125-to-RE-C126.pre-transition.json`.
 Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C125-to-RE-C126.json`.
 Default verifies authentic completed bridge/verify-transition, aligns sole STATE/NEXT at 1563 preserving 1560-1563/1411/history/lessons/all accounting, activates, then ONE verified existing @task C125 reporter with fresh parent-clock UTC/unique complete result/ack BEFORE 1564. No reviewer activation/dispatch.
 C124 CLOSED PARTIAL finalr5 at 9/10 preserved; C123 CLOSED PARTIAL finalr1 preserved; C122 CLOSED PARTIAL finalr1 preserved; C121 CLOSED COMPLETED finalr1 preserved; C120 CLOSED COMPLETED finalr1 preserved; C119 CLOSED PARTIAL finalr1 preserved; C118 CLOSED PARTIAL finalr2; C117 CLOSED PARTIAL finalr2; C116 CLOSED COMPLETED finalr1 preserved; C115 CLOSED PARTIAL finalr2 preserved; C114 CLOSED PARTIAL finalr2; C113 CLOSED PARTIAL finalr3; C112 CLOSED PARTIAL finalr3; C111 CLOSED PARTIAL finalr1; C110 CLOSED PARTIAL finalr2; C109/C108/C107/C106/C105 PARTIAL; C104 COMPLETED; C103 PARTIAL; C102 COMPLETED; C101 PARTIAL; C100/C099/C098 COMPLETED preserved; C097/C096 PARTIAL; C095/C094/C093 COMPLETED unchanged.
+
+<!-- re-start {"iteration": 1564, "iteration_id": "Iteration1564", "cycle_id": "RE-C126", "started_utc": "2026-11-02T18:28:03.487611+00:00"} -->
+
+<!-- re-report {"iteration": 1564, "iteration_id": "Iteration1564", "cycle_id": "RE-C126", "outcome": "completed", "body_sha256": "4fa6f9840590a55c214d2f74fa119b3402a0e1b4b75255d5a024d91f4eca8e0d"} -->
+# Iteration1564 — RE-C126 r1 (random-range reader)
+
+Intended: implement the random-range call-result class with handler addresses,
+packaged anchors, and a port join plus an observing regression.
+
+Actual (static RE + product change + tests):
+- handler **0x14041BF8** for `RS_GetRandMinMaxI` 0x0700000A: argument gate
+  0x14038C6C (failure returns the double at 0x14091510 = 0.0); body pushes
+  `[0x14089748]` (high) and `[0x14089740]` (low) and calls **0x140061E4**, which
+  returns low when high <= low and otherwise calls the generator **0x1406C09F**:
+  `state = state*0x343FD + 0x269EC3`, return `(state>>16) & 0x7FFF`. The result is
+  `low + trunc((draw * 2^-15) * ((high - low) + 0.99999))` (0x1408D7B8 =
+  3.051850947599719e-05, 0x1408D7B0 = 0.99999).
+- packaged anchors: **893** call nodes in **117** members; re-entry examples
+  `priest.age.cs` (`priest_povtor = rand(0,7)`), `37_1_soul.age.cs`
+  (`soul_povtor`), `bear_1.age.cs` (`bear_1_povtor = rand(0,3)`).
+- product: the evaluator advances the same LCG from a caller-supplied
+  `random_seed`, one draw per call, and refuses with
+  `no random stream source` when absent; `placed_dialogue_page` forwards it.
+- observing: `priest.age.cs` with LastPhrase 3950 / LastAnswer 568 writes
+  `priest_povtor` **1.0** at seed 12345 and **0.0** at seed 7; without a seed the
+  same path raises. Before the arm the class refused as an unsupported call
+  result target.
+- coverage on the reduced corpus (person parameters only): 290/778 -> **292/782**
+  pages; the pinned 334/832 counts are unaffected.
+- verification: 52 targeted tests OK, full suite **741 OK** (was 736); floors
+  30->33 and 18->19.
+
+Native randomness is reproducible because the generator is a plain LCG whose
+state is session state; the seed is the supplied input. Next: the money variant
+(`l1_2.p396_tipograf_leader`) if it needs a different handler, or the same arm's
+second consumer class.
+<!-- /re-report -->
