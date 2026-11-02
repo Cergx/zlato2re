@@ -506,6 +506,48 @@ class TestDialoguePlacement(unittest.TestCase):
         self.assertEqual(pages, 832)
         self.assertEqual(missing, 0)
 
+    def test_session_state_selects_the_page(self):
+        """The state-driven graph answers only for values its branches cover.
+
+        `L2_1.P361_Otmorozok_Leader` in l2_2_1 walks a chain of tests over
+        `L02_2_Korchma_n3_Razborka`. The configured save holds 7.0, for which no
+        branch yields a page — that is the graph's answer, not a port defect.
+        Supplying 3.0 selects page 1825 and 6.0 selects page 4472, which is the
+        observing regression: the same graph and the same save, one variable
+        changed, a different real page.
+        """
+        from dialogue_entry import hero_item_counts, placed_dialogue_page
+        from save_reader import load_vars, load_world
+
+        saves = os.path.join(os.path.dirname(BASE), 'Saves')
+        _tag, world = load_world(open(os.path.join(saves, 'slot1.sav'), 'rb').read())
+        _count, save_rows = load_vars(world)
+        stored = {name: float(value) for name, value, _flags in save_rows}
+        self.assertEqual(stored['L02_2_Korchma_n3_Razborka'], 7.0)
+        entry = placed_person_entry(self.levels, self.scripts, 'l2_2_1',
+                                    position=(37, 31))
+        counts = hero_item_counts(world, Pak(os.path.join(BASE, 'sdb.pak')))
+        persons = level_person_names(self.levels)
+
+        def page(value):
+            return placed_dialogue_page(
+                self.scripts, entry, save_rows,
+                person_parameters={'REPUTATION': stored['slava']},
+                item_counts=counts, level_persons=persons,
+                dialog_enabled={2: 100.0},
+                state_overrides=(None if value is None
+                                 else {'L02_2_Korchma_n3_Razborka': value}))
+
+        # The save's own value has no branch: the graph answers with nothing.
+        with self.assertRaises(ValueError):
+            page(None)
+        self.assertEqual(page(3.0)['phrase_key'], 1825)
+        self.assertEqual(tuple(page(3.0)['reply_keys']), (1824,))
+        self.assertEqual(page(6.0)['phrase_key'], 4472)
+        self.assertEqual(tuple(page(6.0)['reply_keys']), (2426,))
+        with self.assertRaises(ValueError):
+            page(1.0)
+
     def test_bare_keys_split_and_are_ambiguous_where_they_are(self):
         """Bare keys are refused by construction, not by missing data."""
         _persons, _with_key, _resolved, bare = self.measured

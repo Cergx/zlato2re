@@ -11,3 +11,39 @@ Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C122-to-RE-C123.json`.
 Default verifies authentic bridge/verify-transition, aligns sole STATE/NEXT at 1547 preserving 1545-1547/1411/history/lessons/all accounting, activates, then ONE verified existing @task C122 reporter with fresh parent-clock UTC/unique complete result/ack BEFORE 1548. No reviewer activation/dispatch.
 C121 CLOSED COMPLETED finalr1 at 3/10 preserved; C120 CLOSED COMPLETED finalr1 preserved; C119 CLOSED PARTIAL finalr1 preserved; C118 CLOSED PARTIAL finalr2 at 6/10 preserved; C117 CLOSED PARTIAL finalr2 at 6/10 preserved; C116 CLOSED COMPLETED finalr1 at 3/10 preserved; C115 CLOSED PARTIAL finalr2 at 6/10 preserved; C114 CLOSED PARTIAL finalr2; C113 CLOSED PARTIAL finalr3; C112 CLOSED PARTIAL finalr3; C111 CLOSED PARTIAL finalr1; C110 CLOSED PARTIAL finalr2; C109/C108/C107/C106/C105 PARTIAL; C104 COMPLETED; C103 PARTIAL; C102 COMPLETED; C101 PARTIAL; C100/C099/C098 COMPLETED preserved; C097/C096 PARTIAL; C095/C094/C093 COMPLETED unchanged.
 
+
+<!-- re-start {"iteration": 1548, "iteration_id": "Iteration1548", "cycle_id": "RE-C123", "started_utc": "2026-11-02T03:17:15.947436+00:00"} -->
+
+<!-- re-report {"iteration": 1548, "iteration_id": "Iteration1548", "cycle_id": "RE-C123", "outcome": "completed", "body_sha256": "5014399d7e764d609f5ac3b9fa471db0d22db44e22b67f297a1200ce04d46f4c"} -->
+# Iteration 1548 — RE-C123 r1: the state lever, observed
+
+Outcome: COMPLETED (suite 723 → **724 OK**).
+
+## Subject
+
+`L2_1.P361_Otmorozok_Leader` in `l2_2_1` at (37, 31) —
+`l2_1.p361_otmorozok_leader.d361.age.cs`, the first of the five graphs that produced
+no page. Its chain tests `L02_2_Korchma_n3_Razborka` for equality with **3.0**
+(node 1473) and **6.0** (node 1478).
+
+## Observation — same graph, same save, one variable
+
+| value | result |
+|---|---|
+| **7.0** (the save's own) | **no page** — no branch covers it |
+| 3.0 | page **1825**, reply **1824** — «Круто! Знатная была потасовка! Спасибо тебе от всех наших ре…» |
+| 6.0 | page **4472**, reply **2426** — «Привет, друг! Рад тебя видеть. Слушай, зайди попозже, а? Я с…» |
+| 1.0 | no page |
+
+## Reading
+
+The five "neither D_Say" graphs are **value-driven**, and their silence under the
+configured save is the graph's own answer — not a port defect. The port already feeds
+every BT_VARS value into the evaluation, so the lever exists today; what was missing
+is the observing regression.
+
+## Test
+
+`test_session_state_selects_the_page` pins the save value (7.0), that 7.0 and 1.0
+raise, and that 3.0 → 1825/1824 and 6.0 → 4472/2426. Suite **724 OK**, floor 15.
+<!-- /re-report -->

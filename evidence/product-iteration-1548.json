@@ -1,0 +1,25 @@
+{
+ "cycle": "RE-C123",
+ "iteration": 1548,
+ "group": 2,
+ "kind": "r1-session-state-regression",
+ "recorded_utc": "2026-11-03T03:24:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "The state-driven graphs get an observing regression: the same graph and save, one variable changed, a different real page — and the save's own value is shown to be the reason there is no page.",
+ "acceptance": {
+  "subject": {"person": "L2_1.P361_Otmorozok_Leader in l2_2_1 at (37, 31)",
+              "member": "l2_1.p361_otmorozok_leader.d361.age.cs",
+              "chain": "tag-2/tag-7 tests over `L02_2_Korchma_n3_Razborka` (equality with 3.0 at node 1473 and with 6.0 at node 1478)"},
+  "observation": {"save_value": 7.0,
+                  "7.0": "no page — the graph has no branch for it (fail-closed, not a port defect)",
+                  "3.0": "page **1825**, reply **1824** — «Круто! Знатная была потасовка! Спасибо тебе от всех наших ре…»",
+                  "6.0": "page **4472**, reply **2426** — «Привет, друг! Рад тебя видеть. Слушай, зайди попозже, а? Я с…»",
+                  "1.0": "no page (no such branch)"},
+  "reading": "the five 'neither D_Say' graphs are **value-driven**, and their silence under the configured save is the graph's own answer. The port already passes every BT_VARS value into the evaluation, so the observable lever exists today; the test pins it so a future state-model change cannot quietly alter which page a value selects",
+  "tests": {"file": "tests/test_dialogue_placement.py", "added": 1, "total": 15, "floor": 15,
+            "added_names": ["test_session_state_selects_the_page"],
+            "asserts": ["the save holds 7.0", "7.0 raises (no page)", "3.0 -> page 1825 with reply 1824",
+                        "6.0 -> page 4472 with reply 2426", "1.0 raises"]}
+ },
+ "state_integrity": {"recorded_at_iteration": 1548, "state_lesson_count": 136, "state_max_lesson": 136}
+}
