@@ -168,6 +168,61 @@ class TestDialoguePlacement(unittest.TestCase):
         self.assertEqual(no_key, 182)
         self.assertEqual(other, [])
 
+    def test_most_placed_graphs_evaluate_a_page(self):
+        """Read variables are governed by the save, so most placed graphs run.
+
+        The predicate reads the script variable table; presence in the state
+        derived from the save is therefore the rule, and the old seven-name read
+        allowlist refused a second NPC's dialogue outright. With the rule fixed,
+        730 of the 863 entry rows evaluate to a page (252 of 358 distinct
+        graphs); the rest fail on named evaluator limits, which are pinned here
+        so a silent widening or narrowing is visible.
+        """
+        from cs_dialogue import evaluate_supported_dialogue
+        from save_reader import load_vars, load_world
+
+        saves = os.path.join(os.path.dirname(BASE), 'Saves')
+        _tag, world = load_world(open(os.path.join(saves, 'slot1.sav'), 'rb').read())
+        _count, rows = load_vars(world)
+        state = {name: float(value) for name, value, _flags in rows}
+        state['LastPhrase'] = 0.0
+        state['LastAnswer'] = 0.0
+        graphs, pages, reason_rows = {}, 0, Counter()
+        for member in self.levels.by_name:
+            if not member.lower().endswith('.sef'):
+                continue
+            parts = member.replace('/', '\\').split('\\')
+            level = parts[-2] if len(parts) >= 2 else parts[-1][:-4]
+            try:
+                rows = level_inhabitants(self.levels, level, sef_name=member)
+            except Exception:
+                continue
+            for row in rows:
+                try:
+                    entry = placed_person_entry(self.levels, self.scripts, level,
+                                                position=tuple(row[1]))
+                except DialogueEntryError:
+                    continue
+                name = entry['dialogue_member']
+                if name not in graphs:
+                    try:
+                        parsed = read_cs(self.scripts.read(name))
+                        graphs[name] = ('ok', evaluate_supported_dialogue(
+                            parsed['nodes'], state)['phrase_key'])
+                    except Exception as exc:              # noqa: BLE001
+                        graphs[name] = ('fail', str(exc)[:48])
+                if graphs[name][0] == 'ok':
+                    pages += 1
+                else:
+                    reason_rows[graphs[name][1]] += 1
+        self.assertEqual(len(graphs), 358)
+        self.assertEqual(sum(1 for g in graphs.values() if g[0] == 'ok'), 252)
+        self.assertEqual(pages, 730)
+        # The dominant hold-out is a call-result target the evaluator does not
+        # model yet; it is a named limit, not a silent refusal.
+        self.assertEqual(reason_rows["unsupported call result target 'slava'"], 57)
+        self.assertEqual(sum(reason_rows.values()), 863 - pages)
+
     def test_bare_keys_split_and_are_ambiguous_where_they_are(self):
         """Bare keys are refused by construction, not by missing data."""
         _persons, _with_key, _resolved, bare = self.measured

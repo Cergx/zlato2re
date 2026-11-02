@@ -1,0 +1,33 @@
+{
+ "cycle": "RE-C119",
+ "iteration": 1538,
+ "group": 2,
+ "kind": "r1-read-rule",
+ "recorded_utc": "2026-11-03T00:14:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "The evaluator's hardcoded seven-name read allowlist was the real multi-NPC gate. Reading is now governed by the save-derived state, which raises evaluated placed graphs from Zemfira-only to 252 of 358 distinct graphs (730 of 863 rows).",
+ "acceptance": {
+  "defect": {"symptom": "the second placed person's graph loaded (Tier A) but the evaluator refused it: `unsupported or absent state variable 'L23_alfey_povtor'`",
+             "cause": "`cs_dialogue.SUPPORTED_STATE` named seven variables; the predicate required membership, although every save carries `L23_alfey_povtor` (checked in all ten slots) and the native predicate reads the script variable table",
+             "why_it_matters": "entry was generic after 1536 but only Zemfira's graph could evaluate, so a second NPC's dialogue could never be shown"},
+  "fix": {"file": "replay/cs_dialogue.py",
+          "read_rule": "`name not in state` (absent) replaces `name not in SUPPORTED_STATE or name not in state`; presence in the save-derived state is the rule, and the value must be finite numeric as before",
+          "write_rule": "`WRITABLE_STATE` untouched — a write is an applied effect, so writing stays narrow",
+          "removed": "`SUPPORTED_STATE` (no remaining consumer)"},
+  "measured_after": {"distinct_placed_graphs": 358, "graphs_that_produce_a_page": 252,
+                     "person_rows": 863, "rows_that_produce_a_page": 730,
+                     "second_person": "Алфей's graph now evaluates: phrase 13762, replies 13763 and 13764",
+                     "named_holdouts": {"call result target 'slava'": 57, "'money'": 22, "'item'": 17,
+                                        "'dlg2'": 7, "'hero_has…'": 4, "'nap_dlg'": 3,
+                                        "unsupported predicate operands": 8,
+                                        "path produced neither D_Say nor close request": 5}},
+  "tests": {"file": "tests/test_dialogue_placement.py", "added": 1, "total": 7,
+            "name": "test_most_placed_graphs_evaluate_a_page",
+            "asserts": ["358 distinct graphs", "252 produce a page", "730 rows produce a page",
+                        "the dominant hold-out is the 'slava' call-result target (57 rows)",
+                        "the hold-out count equals 863 - pages, so no failure is unexplained"],
+            "regression": "22 Zemfira entry checks and 35 terminal checks pass unchanged — the proven route is unaffected"},
+  "floor": "'test_dialogue_placement.py': 7"
+ },
+ "state_integrity": {"recorded_at_iteration": 1538, "state_lesson_count": 136, "state_max_lesson": 136}
+}

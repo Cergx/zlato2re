@@ -26,13 +26,16 @@ RS_REMOVE_FROM_HERO_PARTY_NAME = 0x04000008
 # 0x14091BB0 ('RS_AllyCmd', handler 0x14042308). It takes TWO string
 # arguments - the person name and the policy name.
 RS_ALLY_CMD = 0x0400000A
+#: Names the evaluator may WRITE. Writing stays narrow: a write is an effect the
+#: caller applies, so a name outside this set still fails closed. Reading has no
+#: such list: the native predicate reads the script variable table, and every
+#: name the caller supplies in `state` came from that table (BT_VARS) or is an
+#: explicitly seeded session value, so presence is the read rule. The old
+#: hardcoded read allowlist named seven variables and refused 133 of the 358
+#: placed graphs for no native reason (it stopped a second NPC's dialogue from
+#: evaluating at all).
 WRITABLE_STATE = frozenset(('Kotar_povtor', 'L1_Svetlograd_s1_MainQuest',
                              'L23_zevfira_povtor', 'HeroHasParty'))
-SUPPORTED_STATE = frozenset(('LastPhrase', 'LastAnswer', 'L21_1_state',
-                             'L23_IvlisHome_HelpIvlis',
-                             'L23_zevfira_povtor',
-                             'HeroHasParty',
-                             'L1_Svetlograd_n1_GetWeapon')) | WRITABLE_STATE
 
 
 class UnsupportedDialogueScript(ValueError):
@@ -154,8 +157,8 @@ def _predicate(nodes, index, state, active=None):
         if expected is None:
             raise UnsupportedDialogueScript('unsupported predicate operands')
         name = _name(left)
-        if name not in SUPPORTED_STATE or name not in state:
-            raise UnsupportedDialogueScript('unsupported or absent state variable %r' % name)
+        if name not in state:
+            raise UnsupportedDialogueScript('absent state variable %r' % name)
         actual = state[name]
         if any(not isinstance(value, (int, float)) or not math.isfinite(value)
                for value in (actual, expected)):

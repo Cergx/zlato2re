@@ -83,7 +83,7 @@ FLOORS = {
     'test_sdb_content_layer.py': 10,
     # Iteration1532: the placed-dialogue surface (control, measured counts,
     # bare-key split) over the packaged levels and scripts.
-    'test_dialogue_placement.py': 6,
+    'test_dialogue_placement.py': 7,
     'test_inventory.py': 12,
     'test_kotar_restart.py': 4,
     'test_kotar_session_checkpoint.py': 9,

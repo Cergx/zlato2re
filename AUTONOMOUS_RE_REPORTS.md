@@ -83,3 +83,53 @@ data loss.
 asserts the accepted count, the tier map `{(A, closed): 863}`, both refusal counts,
 and that no refusal is unexplained. Suite **712 tests OK**, floor 6.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1538, "iteration_id": "Iteration1538", "cycle_id": "RE-C119", "started_utc": "2026-11-02T00:08:58.789634+00:00"} -->
+
+<!-- re-report {"iteration": 1538, "iteration_id": "Iteration1538", "cycle_id": "RE-C119", "outcome": "completed", "body_sha256": "e04261faa16bc485511e4b48806b8573bc6dfc638b09091dad019e8b42bd8c33"} -->
+# Iteration 1538 — RE-C119 r1: the read allowlist was the multi-NPC gate
+
+Outcome: COMPLETED (product change; suite 712 → **713 OK**).
+
+## What was wrong
+
+After 1536 the entry was generic, but the **evaluator** still refused a second NPC:
+Алфей's graph loaded as Tier A and then failed with
+
+```
+UnsupportedDialogueScript: unsupported or absent state variable 'L23_alfey_povtor'
+```
+
+`cs_dialogue.SUPPORTED_STATE` named **seven** variables and the predicate required
+membership — yet every save carries `L23_alfey_povtor` (checked in all ten slots) and
+the native predicate simply reads the script variable table.
+
+## Fix
+
+| rule | before | after |
+|---|---|---|
+| read | name ∈ 7-name allowlist **and** ∈ state | name ∈ state (finite numeric) |
+| write | `WRITABLE_STATE` | unchanged |
+
+`SUPPORTED_STATE` deleted (no consumer). Writing stays narrow: a write is an effect
+the caller applies.
+
+## Effect
+
+| measure | value |
+|---|---|
+| distinct placed graphs | 358 |
+| … that produce a page | **252** (was Zemfira-only) |
+| person rows that produce a page | **730 of 863** |
+| Алфей | phrase **13762**, replies **13763 / 13764** |
+
+Named hold-outs (not silent refusals): call-result target `slava` 57 rows, `money`
+22, `item` 17, `dlg2` 7, unsupported predicate operands 8, "path produced neither
+D_Say nor close request" 5.
+
+## Tests
+
+New check `test_most_placed_graphs_evaluate_a_page` pins 358 / 252 / 730, the
+dominant `slava` hold-out (57) and that the hold-out total is exactly `863 - pages`.
+The 22 Zemfira entry checks and 35 terminal checks pass unchanged. Suite **713 OK**.
+<!-- /re-report -->
