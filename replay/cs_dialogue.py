@@ -33,6 +33,13 @@ RS_ALLY_CMD = 0x0400000A
 # ENERGY. REPUTATION reads the person's reputation field (+0x6C) through
 # 0x1400CC0C, EXPERIENCE its experience field (+0x70) through 0x1400CC84.
 RS_GET_PERSON_PARAMETER_I = 0x04000000
+# `RS_TestPersonHasItem` (0x05000000, handler 0x14040144) and `RS_GetItemCountI`
+# (0x05000002, handler 0x14040D40) are ONE chain: resolve the person (0x1402914C),
+# get its inventory (0x1404BF8C with [0x14088DF8] and person+0x10), count the item
+# (0x1404C574). The first returns 1.0 when the count is positive and 0.0 otherwise;
+# the second returns the count.
+RS_TEST_PERSON_HAS_ITEM = 0x05000000
+RS_GET_ITEM_COUNT_I = 0x05000002
 #: The parameter names the handler accepts, in its comparison order.
 PERSON_PARAMETERS = ('EXPERIENCE', 'REPUTATION', 'INTELLIGENCE', 'WISDOM',
                      'STRENGTH', 'CONSTITUTION', 'DEXTERITY', 'LUCK',
@@ -185,7 +192,7 @@ def _predicate(nodes, index, state, active=None):
 
 
 def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
-                                person_parameters=None):
+                                person_parameters=None, item_counts=None):
     """Calculate the supported Kotar graph, including its farewell requests.
 
     State writes and selected person/item arguments are calculated. The caller
@@ -260,10 +267,33 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                 name = _name(left)
                 command = _number(right, 'command ID')
                 if (name != 'result'
-                        and command != RS_GET_PERSON_PARAMETER_I
+                        and command not in (RS_GET_PERSON_PARAMETER_I,
+                                            RS_TEST_PERSON_HAS_ITEM,
+                                            RS_GET_ITEM_COUNT_I)
                         and command not in (RS_ADD_TO_HERO_PARTY_NAME,
                                             RS_REMOVE_FROM_HERO_PARTY_NAME)):
                     raise UnsupportedDialogueScript('unsupported call result target %r' % name)
+                if command in (RS_TEST_PERSON_HAS_ITEM, RS_GET_ITEM_COUNT_I):
+                    arguments = _arguments(nodes, right, 2)
+                    owner = _string(arguments[0], 'item owner')
+                    item = _string(arguments[1], 'item name')
+                    if owner.upper() != PERSON_PARAMETER_OWNER:
+                        raise UnsupportedDialogueScript(
+                            'item owner %r is not the hero' % owner)
+                    if not isinstance(item_counts, dict):
+                        raise UnsupportedDialogueScript(
+                            'no item count source for %r' % item)
+                    count = item_counts.get(item.upper(), 0)
+                    if not isinstance(count, (int, float)) or isinstance(count, bool):
+                        raise UnsupportedDialogueScript(
+                            'item count for %r is not a number' % item)
+                    value = (1.0 if count > 0 else 0.0
+                             if command == RS_TEST_PERSON_HAS_ITEM
+                             else float(count))
+                    state[name] = value
+                    state_writes.append((name, value))
+                    pc = true_next
+                    continue
                 if command == RS_GET_PERSON_PARAMETER_I:
                     arguments = _arguments(nodes, right, 2)
                     owner = _string(arguments[0], 'parameter owner')

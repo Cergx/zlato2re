@@ -136,8 +136,52 @@ def authored_dialogue(pak_levels, pak_scripts, level=ZEMFIRA_LEVEL,
     return entry
 
 
+def hero_item_counts(world, sdb_pak):
+    """The hero's owned-item counts by technical name.
+
+    The saved wallet (`save_reader.load_hero_wallet`) holds each item's native
+    count reference at +0xa8 and its signed amount at +0xb0; the packaged
+    `sdb\\items\\tech_names.sdb` maps that reference to the technical name the
+    scripts use. The join is checked by the coin: the kind-0x12 total the wallet
+    computes itself must equal the count of the coin item it names, so a shifted
+    or mis-keyed reference cannot pass silently.
+
+    This is what `RS_GetItemCountI` and `RS_TestPersonHasItem` read: `money` in
+    the graphs is the count of `MON_1_0_1`, not a separate purse.
+    """
+    from collections import Counter
+
+    from inventory import technical_item_references
+    from save_reader import load_hero_wallet
+
+    wallet = load_hero_wallet(world)
+    by_reference = Counter()
+    for item in wallet.items:
+        by_reference[item.item_reference] += item.amount
+    references = technical_item_references(
+        sdb_pak.read(r'sdb\items\tech_names.sdb'))
+    name_of = {reference: name for name, reference in references.items()}
+    counts, unresolved = {}, []
+    for reference, amount in by_reference.items():
+        name = name_of.get(reference)
+        if name is None:
+            unresolved.append(reference)
+            continue
+        counts[name.upper()] = counts.get(name.upper(), 0) + amount
+    if unresolved:
+        raise DialogueEntryError(
+            'item references have no technical name: %r' % sorted(unresolved)[:5])
+    coin = counts.get('MON_1_0_1', 0)
+    if coin != wallet.money:
+        raise DialogueEntryError(
+            'coin count %d does not match the wallet total %d'
+            % (coin, wallet.money))
+    return counts
+
+
 def placed_dialogue_page(pak_scripts, entry, save_rows, person_parameters=None,
-                         state_overrides=None, party_members=()):
+                         state_overrides=None, party_members=(),
+                         item_counts=None):
     """Calculate the page of ANY placed person's authored dialogue.
 
     The generic counterpart of `zemfira_calculated_page`: the entry names the
@@ -165,7 +209,8 @@ def placed_dialogue_page(pak_scripts, entry, save_rows, person_parameters=None,
         state[name] = float(value)
     return evaluate_supported_dialogue(parsed['nodes'], state,
                                        party_members=party_members,
-                                       person_parameters=person_parameters)
+                                       person_parameters=person_parameters,
+                                       item_counts=item_counts)
 
 
 def person_script_member(person_id):

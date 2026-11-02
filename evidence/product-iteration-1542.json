@@ -1,0 +1,28 @@
+{
+ "cycle": "RE-C121",
+ "iteration": 1542,
+ "group": 2,
+ "kind": "r1-item-counts",
+ "recorded_utc": "2026-11-03T01:33:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "The `money`/`item` arms are implemented against a real source: the saved wallet joined to the packaged technical names. The 'missing input' C120 named was already in the port — what was missing was the join.",
+ "acceptance": {
+  "source": {"wallet": "`save_reader.load_hero_wallet` (pinned 864): each item's native count reference at +0xa8, signed amount at +0xb0",
+             "names": "`sdb\\items\\tech_names.sdb` via `inventory.technical_item_references` (1,848 names)",
+             "join_check": "the coin item `MON_1_0_1` must equal the wallet's own kind-0x12 total — 64,846 in slot1 — so a shifted or mis-keyed reference cannot pass silently",
+             "result": "96 distinct owned names, 0 unresolved references"},
+  "product": {"new_function": "`dialogue_entry.hero_item_counts(world, sdb_pak)` -> {TECH NAME: count}",
+              "evaluator": "`evaluate_supported_dialogue(..., item_counts=None)`; `RS_TestPersonHasItem` (0x05000000) returns 1.0/0.0, `RS_GetItemCountI` (0x05000002) returns the count; owner must be the hero, and a missing item is a genuine 0 because the join is complete",
+              "pass_through": "`placed_dialogue_page(..., item_counts=None)`"},
+  "measured": {"parameters_only": "290/358 graphs, 778/863 rows",
+               "with_item_counts": "**323/358 graphs, 821/863 rows**",
+               "remaining": {"unsupported predicate operands": 8, "call result target 'dlg2'": 8, "neither D_Say nor close request": 5,
+                             "non-hero item owners": 3, "'nap_dlg'": 3,
+                             "one residual 'money'": "`money = RS_GetRandMinMaxI(...)` in l1_2.p396_tipograf_leader — a random range, not an item count"}},
+  "tests": {"file": "tests/test_dialogue_placement.py", "added": 2, "total": 10, "floor": 10,
+            "added": ["test_hero_item_counts_join_the_wallet_to_technical_names (96 names, coin == wallet total, ARW_1_0_3 = 275)",
+                      "test_the_item_arms_unlock_the_money_and_item_rows (323 graphs, 821 rows, operands 8, the residual money is the random call)"],
+            "updated": "the parameter-arm test now expects the item arms' fail-closed message (29 rows) instead of 'slava'"}
+ },
+ "state_integrity": {"recorded_at_iteration": 1542, "state_lesson_count": 136, "state_max_lesson": 136}
+}

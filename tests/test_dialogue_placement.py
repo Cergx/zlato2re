@@ -271,9 +271,82 @@ class TestDialoguePlacement(unittest.TestCase):
                     reason_rows[graphs[name][1]] += 1
         self.assertEqual(sum(1 for g in graphs.values() if g[0] == 'ok'), 290)
         self.assertEqual(pages, 778)
-        # The `slava` hold-out is gone; the next blocker is `money`.
+        # The `slava` hold-out is gone. Without item counts the item arms fail
+        # closed, so the dominant hold-out is now that explicit refusal.
         self.assertNotIn("unsupported call result target 'slava'", reason_rows)
-        self.assertEqual(reason_rows["unsupported call result target 'money'"], 29)
+        self.assertEqual(reason_rows["no item count source for 'MON_1_0_1'"], 29)
+        self.assertEqual(sum(reason_rows.values()), 863 - pages)
+
+    def test_hero_item_counts_join_the_wallet_to_technical_names(self):
+        """`money` in the graphs is the coin item's count, and the join proves it.
+
+        The wallet names its items by the native count reference (+0xa8) and the
+        packaged table names them by technical name; the coin (`MON_1_0_1`)
+        must equal the kind-0x12 total the wallet computes itself.
+        """
+        from dialogue_entry import hero_item_counts
+        from save_reader import load_hero_wallet, load_world
+
+        saves = os.path.join(os.path.dirname(BASE), 'Saves')
+        _tag, world = load_world(open(os.path.join(saves, 'slot1.sav'), 'rb').read())
+        sdb = Pak(os.path.join(BASE, 'sdb.pak'))
+        counts = hero_item_counts(world, sdb)
+        wallet = load_hero_wallet(world)
+        self.assertEqual(len(counts), 96)
+        self.assertEqual(counts['MON_1_0_1'], 64846)
+        self.assertEqual(counts['MON_1_0_1'], wallet.money)
+        self.assertEqual(counts['ARW_1_0_3'], 275)
+
+    def test_the_item_arms_unlock_the_money_and_item_rows(self):
+        """`RS_GetItemCountI` / `RS_TestPersonHasItem` with the wallet counts."""
+        from dialogue_entry import hero_item_counts, placed_dialogue_page
+        from save_reader import load_vars, load_world
+
+        saves = os.path.join(os.path.dirname(BASE), 'Saves')
+        _tag, world = load_world(open(os.path.join(saves, 'slot1.sav'), 'rb').read())
+        _count, save_rows = load_vars(world)
+        stored = {name: float(value) for name, value, _flags in save_rows}
+        parameters = {'REPUTATION': stored['slava']}
+        counts = hero_item_counts(world, Pak(os.path.join(BASE, 'sdb.pak')))
+        graphs, pages, reason_rows = {}, 0, Counter()
+        for member in self.levels.by_name:
+            if not member.lower().endswith('.sef'):
+                continue
+            parts = member.replace('/', '\\').split('\\')
+            level = parts[-2] if len(parts) >= 2 else parts[-1][:-4]
+            try:
+                rows = level_inhabitants(self.levels, level, sef_name=member)
+            except Exception:
+                continue
+            for row in rows:
+                try:
+                    entry = placed_person_entry(self.levels, level,
+                                                position=tuple(row[1])) \
+                        if False else placed_person_entry(
+                            self.levels, self.scripts, level,
+                            position=tuple(row[1]))
+                except DialogueEntryError:
+                    continue
+                name = entry['dialogue_member']
+                if name not in graphs:
+                    try:
+                        graphs[name] = ('ok', placed_dialogue_page(
+                            self.scripts, entry, save_rows,
+                            person_parameters=parameters,
+                            item_counts=counts)['phrase_key'])
+                    except Exception as exc:              # noqa: BLE001
+                        graphs[name] = ('fail', str(exc)[:48])
+                if graphs[name][0] == 'ok':
+                    pages += 1
+                else:
+                    reason_rows[graphs[name][1]] += 1
+        self.assertEqual(sum(1 for g in graphs.values() if g[0] == 'ok'), 323)
+        self.assertEqual(pages, 821)
+        # One `money` assignment remains and it is not an item count: it is
+        # `money = RS_GetRandMinMaxI(...)` in l1_2.p396_tipograf_leader, i.e. a
+        # random range the port cannot reproduce.
+        self.assertEqual(reason_rows["unsupported call result target 'money'"], 1)
+        self.assertEqual(reason_rows['unsupported predicate operands'], 8)
         self.assertEqual(sum(reason_rows.values()), 863 - pages)
 
     def test_bare_keys_split_and_are_ambiguous_where_they_are(self):
