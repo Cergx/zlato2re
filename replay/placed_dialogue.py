@@ -73,6 +73,24 @@ def present_placed_dialogue(presentation, delivery, view):
     return next_delivery, result
 
 
+def open_placed_dialogue_at(levels_pak, scripts_pak, texts, level, position,
+                           save_rows, max_distance=6, **session):
+    """The page of the placed person nearest the viewer, or None when nobody is.
+
+    This is what the viewer's key calls: it resolves the target from the level
+    record rather than from a constant, so the join keeps working if a level
+    moves its people.
+    """
+    from sef_text import level_inhabitants
+
+    rows = level_inhabitants(levels_pak, level)
+    row = nearest_placed_person(rows, position, max_distance=max_distance)
+    if row is None:
+        return None
+    return open_placed_dialogue(levels_pak, scripts_pak, texts, level,
+                                tuple(row[1]), save_rows, **session)
+
+
 def open_placed_dialogue(levels_pak, scripts_pak, texts, level, position,
                          save_rows, person_parameters=None, item_counts=None,
                          level_persons=None, dialog_enabled=None,
@@ -92,6 +110,32 @@ def open_placed_dialogue(levels_pak, scripts_pak, texts, level, position,
                                 state_overrides=state_overrides,
                                 party_members=party_members)
     return placed_dialogue_view(entry, page, texts)
+
+
+def nearest_placed_person(rows, position, max_distance=6):
+    """The placed row nearest to `position`, within `max_distance` cells.
+
+    The viewer's join needs a target, and the level record is the target list:
+    positions are unique in every level (see the collision census), so the
+    nearest row is unambiguous whenever two rows are not the same distance away.
+    A tie is refused rather than broken arbitrarily.
+    """
+    if not isinstance(position, (tuple, list)) or len(position) != 2:
+        raise DialogueEntryError('viewer position is not a pair')
+    x, y = int(position[0]), int(position[1])
+    ranked = []
+    for row in rows:
+        row_position = tuple(row[1])
+        distance = max(abs(row_position[0] - x), abs(row_position[1] - y))
+        if distance <= max_distance:
+            ranked.append((distance, row))
+    if not ranked:
+        return None
+    ranked.sort(key=lambda item: item[0])
+    if len(ranked) > 1 and ranked[0][0] == ranked[1][0]:
+        raise DialogueEntryError(
+            'two placed persons are equally near %r' % (position,))
+    return ranked[0][1]
 
 
 def choose_placed_reply(view, selected_key):

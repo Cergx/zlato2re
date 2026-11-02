@@ -24,7 +24,8 @@ from dialogue_entry import DialogueEntryError  # noqa: E402
 from dialogue_entry import hero_item_counts, level_person_names  # noqa: E402
 from interaction import DialoguePresentation  # noqa: E402
 from pak_reader import Pak  # noqa: E402
-from placed_dialogue import (choose_placed_reply, open_placed_dialogue,  # noqa: E402
+from placed_dialogue import (choose_placed_reply, nearest_placed_person,  # noqa: E402
+                             open_placed_dialogue, open_placed_dialogue_at,
                              present_placed_dialogue)
 from save_reader import load_vars, load_world  # noqa: E402
 from sdb_text import phrase_by_key  # noqa: E402
@@ -83,6 +84,30 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         self.assertEqual(result, 'DISPLAYED')
         self.assertEqual(next_delivery.generation, 1)
         self.assertIs(presentation.content, view)
+
+    def test_the_viewer_finds_its_target_from_the_level_record(self):
+        """The join resolves the person from the placement, not from a constant.
+
+        Standing next to Алфей at (39, 18) finds him; standing in an empty corner
+        finds nobody; two equally near people are refused rather than guessed.
+        """
+        from sef_text import level_inhabitants
+
+        rows = level_inhabitants(self.levels, 'l2_2_1')
+        found = nearest_placed_person(rows, (40, 19))
+        self.assertEqual(found[0], 'L2_2.P72_Alfey')
+        self.assertIsNone(nearest_placed_person(rows, (1, 99), max_distance=2))
+        rows_for_tie = (('A', (10, 10), 0, 'A', '', '', False, ''),
+                        ('B', (12, 10), 0, 'B', '', '', False, ''))
+        with self.assertRaises(DialogueEntryError):
+            nearest_placed_person(rows_for_tie, (11, 10), max_distance=3)
+        view = open_placed_dialogue_at(
+            self.levels, self.scripts, self.texts, 'l2_2_1', (40, 19),
+            self.save_rows, person_parameters=self.parameters,
+            item_counts=self.counts, level_persons=self.persons,
+            dialog_enabled={2: 100.0})
+        self.assertEqual(view['person_id'], 'L2_2.P72_Alfey')
+        self.assertEqual(view['phrase_key'], 13762)
 
     def test_the_reply_closes_or_reenters_through_the_same_path(self):
         first = self.open()

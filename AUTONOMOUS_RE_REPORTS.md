@@ -163,3 +163,38 @@ remaining work is the key handling and the HUD hook, not the dialogue.
 
 Suite **730 OK**; floor 3 registered for the new file.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1555, "iteration_id": "Iteration1555", "cycle_id": "RE-C124", "started_utc": "2026-11-02T04:59:07.651980+00:00"} -->
+
+<!-- re-report {"iteration": 1555, "iteration_id": "Iteration1555", "cycle_id": "RE-C124", "outcome": "completed", "body_sha256": "7757b49c2fdab3b774123a93c93ffcc0f603a3bef89b79d462ea478684e23990"} -->
+# Iteration 1555 — RE-C124 r2: the viewer finds its target from the level
+
+Outcome: COMPLETED (product change; suite 730 → **731 OK**).
+
+## What was added
+
+| function | rule |
+|---|---|
+| `nearest_placed_person(rows, position, max_distance=6)` | the placed row nearest the viewer, by Chebyshev cell distance; `None` when nobody is near; **a tie is refused** — two equally near people is not a decision the port may invent |
+| `open_placed_dialogue_at(…, level, position, …)` | resolves the target from `level_inhabitants` and opens its page, so a level that moves its people keeps working |
+
+1554 had already proven that the viewer's own publishing objects accept a second
+NPC's page; what was missing was a target rule that is not a hardcoded coordinate.
+
+## Proven
+
+| case | result |
+|---|---|
+| standing at (40, 19) | finds **Алфей** (`L2_2.P72_Alfey`) |
+| an empty corner | finds nobody (`None`) |
+| two persons equally near | raises rather than choosing |
+| `open_placed_dialogue_at` | returns Алфей's page **13762** |
+
+## Honest limit
+
+The Tk keybinding inside `play()` is **still not wired**. Resolution, view and the
+presentation path are each proven; what remains is the key handler and the HUD hook
+— viewer mechanics, not dialogue.
+
+Suite **731 OK**; floor 4 for the placed-dialogue file.
+<!-- /re-report -->

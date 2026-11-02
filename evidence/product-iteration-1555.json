@@ -1,0 +1,24 @@
+{
+ "cycle": "RE-C124",
+ "iteration": 1555,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-viewer-target-resolution",
+ "recorded_utc": "2026-11-03T05:05:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "The viewer's join now resolves its target from the level record instead of a constant, and refuses ambiguity instead of guessing.",
+ "acceptance": {
+  "product": {"new_functions": {
+   "nearest_placed_person(rows, position, max_distance=6)": "the placed row nearest the viewer position, by Chebyshev cell distance; None when nobody is near; a TIE is refused (two equally near people is not a decision the port may invent)",
+   "open_placed_dialogue_at(levels_pak, scripts_pak, texts, level, position, save_rows, max_distance=6, **session)": "resolves the target from `level_inhabitants` and opens its page, so a level that moves its people keeps working"},
+   "why": "the view layer already published these pages through the delivery/presentation path (1554); what was missing was a target rule that is not a hardcoded coordinate"},
+  "tests": {"file": "tests/test_placed_dialogue.py", "added": 1, "total": 4, "floor": 4,
+            "added_names": ["test_the_viewer_finds_its_target_from_the_level_record"],
+            "asserts": ["standing at (40, 19) finds Алфей (L2_2.P72_Alfey)",
+                        "an empty corner finds nobody (None)",
+                        "two equally near persons raise instead of one being chosen",
+                        "open_placed_dialogue_at returns Алфей's page 13762"]},
+  "honest_limit": "the Tk keybinding inside `play()` is still not wired; the resolution, view and presentation path are all proven, and the remaining work is the key handler plus the HUD hook"
+ },
+ "state_integrity": {"recorded_at_iteration": 1555, "state_lesson_count": 136, "state_max_lesson": 136}
+}
