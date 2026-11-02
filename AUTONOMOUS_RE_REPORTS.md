@@ -10,3 +10,67 @@ Recovery: `reviews/transitions/RE-C119-to-RE-C120.pre-transition.json`.
 Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C119-to-RE-C120.json`.
 Default verifies authentic bridge/verify-transition, aligns sole STATE/NEXT at 1538 preserving 1536-1538/1411/history/lessons/all accounting, activates, then ONE verified existing @task C119 reporter with fresh parent-clock UTC/unique complete result/ack BEFORE 1539. No reviewer activation/dispatch.
 C118 CLOSED PARTIAL finalr2 at 6/10 preserved; C117 CLOSED PARTIAL finalr2 at 6/10 preserved; C116 CLOSED COMPLETED finalr1 at 3/10 preserved; C115 CLOSED PARTIAL finalr2 at 6/10 preserved; C114 CLOSED PARTIAL finalr2; C113 CLOSED PARTIAL finalr3; C112 CLOSED PARTIAL finalr3; C111 CLOSED PARTIAL finalr1; C110 CLOSED PARTIAL finalr2; C109/C108/C107/C106/C105 PARTIAL; C104 COMPLETED; C103 PARTIAL; C102 COMPLETED; C101 PARTIAL; C100/C099/C098 COMPLETED preserved; C097/C096 PARTIAL; C095/C094/C093 COMPLETED unchanged.
+
+<!-- re-start {"iteration": 1539, "iteration_id": "Iteration1539", "cycle_id": "RE-C120", "started_utc": "2026-11-02T00:45:16.272954+00:00"} -->
+
+<!-- re-report {"iteration": 1539, "iteration_id": "Iteration1539", "cycle_id": "RE-C120", "outcome": "completed", "body_sha256": "b8908672abbbf5d8c5d34364691e1488385241ff443fe7a67659a2aa0830a16c"} -->
+# Iteration 1539 — RE-C120 r1: the real command table, and the `slava` call
+
+Outcome: COMPLETED (suite 713 → **716 OK**). **Corrects C118 1530.**
+
+## The table
+
+Server.dll registers script commands in two calls:
+
+```
+push <id>; push <name ptr>; mov ecx,[0x14088DE0]; call 0x14005E78
+push <handler>; push <id>; mov ecx,[0x14088DDC]; call 0x14004D00
+```
+
+Scanning that idiom yields **65 commands** (name, id, handler), e.g.
+
+| id | name | handler |
+|---|---|---|
+| 0x01000004 | D_Say | 0x1403FC10 |
+| 0x01000006 | D_Answer | 0x1403FC9C |
+| **0x03000004** | **RS_StartDialog** | **0x14041FF0** |
+| **0x04000000** | **RS_GetPersonParameterI** | **0x140404F0** |
+| 0x04000009 | RS_TestHeroHasPartyName | 0x14041F20 |
+| 0x05000008 | RS_GetMoney | 0x14041120 |
+| 0x0700000A | RS_GetRandMinMaxI | 0x14041BF8 |
+
+## Correction
+
+C118 1530 claimed there is **no per-NPC start command**. That census matched only
+`push <handler>; push <name>; call [eax+4]` — a *different* registry. The CScript
+table registers a name class and a handler class separately, and it contains
+**`RS_StartDialog` (0x03000004 → 0x14041FF0)**.
+
+Still true: no packaged script in the all-11 census calls it for Земфира, so her
+entry remains placement/cache-driven *in the packaged content* — but the
+script-visible trigger exists.
+
+## What `slava` is
+
+In `scripts\dialogs\l2_1\l2_2.p72_alfey.d72.age.cs` (nodes 1418 and 1580):
+
+```
+slava = RS_GetPersonParameterI("Hero", "REPUTATION")
+```
+
+The handler 0x140404F0 looks the person up via 0x1402914C and compares the second
+argument against **EXPERIENCE, REPUTATION, INTELLIGENCE, WISDOM, STRENGTH,
+CONSTITUTION, DEXTERITY, LUCK, PERCEPTION, MAXIMUM LIFE, ENERGY**.
+
+So `slava` is written from the hero's REPUTATION parameter — consistent with C117's
+finding that it is a script variable, and it explains the BT_VARS value 47. Not
+implemented: the evaluator arm needs a reputation source, and the sheet (51) and
+BT_VARS (47) disagree, so the choice is a decision rather than a guess.
+
+## Test
+
+`tests/test_command_table.py` (3 checks, floor 3): the 65 entries with a control,
+`RS_StartDialog` present, and **all twelve evaluator constants matched to their
+binary names** — a wrong constant silently misreads a graph and no page-level test
+would catch it.
+<!-- /re-report -->

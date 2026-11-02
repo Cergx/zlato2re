@@ -1,0 +1,31 @@
+{
+ "cycle": "RE-C120",
+ "iteration": 1539,
+ "group": 2,
+ "kind": "r1-command-table",
+ "recorded_utc": "2026-11-03T00:52:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "The real CScript command table is read from Server.dll: 65 commands with names and handlers. It CORRECTS C118 1530 (a 20-command census that matched a different registration idiom) and identifies the `slava` call: RS_GetPersonParameterI.",
+ "acceptance": {
+  "table": {"entries": 65,
+            "registration": "`push <id>; push <name ptr>; mov ecx,[0x14088DE0]; call 0x14005E78` then `push <handler>; push <id>; mov ecx,[0x14088DDC]; call 0x14004D00`",
+            "sample": [["0x01000004", "D_Say", "0x1403FC10"], ["0x01000005", "D_CloseDialog", "0x1403FC60"],
+                       ["0x01000006", "D_Answer", "0x1403FC9C"], ["0x03000004", "RS_StartDialog", "0x14041FF0"],
+                       ["0x04000000", "RS_GetPersonParameterI", "0x140404F0"], ["0x04000009", "RS_TestHeroHasPartyName", "0x14041F20"],
+                       ["0x05000008", "RS_GetMoney", "0x14041120"], ["0x0700000A", "RS_GetRandMinMaxI", "0x14041BF8"]]},
+  "correction": {"claim_withdrawn": "C118 1530's 'there is no per-NPC start command in the registry'",
+                 "reason": "1530's scan matched only the `push <handler>; push <name>; call [eax+4]` idiom, which belongs to a different (C++-side) registry; the CScript table registers a *name class* and a *handler class* separately",
+                 "still_true": "no packaged script in the all-11 census calls RS_StartDialog for Zemfira, so her entry remains placement/cache-driven in the packaged content",
+                 "now_known": "the script-visible trigger exists: RS_StartDialog = 0x03000004 -> 0x14041FF0"},
+  "slava": {"call_shape": "`slava = RS_GetPersonParameterI(\"Hero\", \"REPUTATION\")` in `scripts\\dialogs\\l2_1\\l2_2.p72_alfey.d72.age.cs` (nodes 1418 and 1580, tag-50 with left tag-23 `slava`, right tag-48 id 0x04000000, args tag-22 `Hero` / `REPUTATION`)",
+            "parameter_table": ["EXPERIENCE", "REPUTATION", "INTELLIGENCE", "WISDOM", "STRENGTH", "CONSTITUTION", "DEXTERITY", "LUCK", "PERCEPTION", "MAXIMUM LIFE", "ENERGY"],
+            "handler": "0x140404F0 loads `[0x14089740]` and calls 0x1402914C (person lookup), then compares the second argument against those names",
+            "why_it_matters": "this is the mechanism that writes `slava` (BT_VARS 47.0 in the configured save): the script assigns it from the hero's REPUTATION parameter, which is consistent with C117's finding that `slava` is a script variable and not a transform of the sheet field",
+            "not_implemented": "the evaluator arm needs a hero-reputation source; the sheet and BT_VARS disagree (51 vs 47), so which value a replayed script must read is a decision, not a guess"},
+  "test": {"file": "tests/test_command_table.py", "checks": 3, "floor": 3,
+           "asserts": ["65 entries with a control (D_Say = 0x01000004 -> 0x1403FC10)",
+                       "RS_StartDialog = 0x03000004 -> 0x14041FF0 exists",
+                       "all twelve evaluator constants match their binary names, so a wrong constant cannot pass silently"]}
+ },
+ "state_integrity": {"recorded_at_iteration": 1539, "state_lesson_count": 136, "state_max_lesson": 136}
+}
