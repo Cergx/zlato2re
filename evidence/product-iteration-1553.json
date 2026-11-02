@@ -1,0 +1,27 @@
+{
+ "cycle": "RE-C124",
+ "iteration": 1553,
+ "group": 2,
+ "kind": "r1-second-npc-reentry",
+ "recorded_utc": "2026-11-03T04:26:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "The reply path now works for a non-Zemfira NPC: the write rule blocked it on exactly the same kind of artificial allowlist that blocked reads in C119, and widening it to carried variables lets Алфей's dialogue re-enter and close.",
+ "acceptance": {
+  "blocker_found": {"error": "`unsupported state write 'L23_alfey_povtor'` when re-entering Алфей's dialogue",
+                    "cause": "`WRITABLE_STATE` names four variables; the script writes `L23_alfey_povtor`, which every one of the ten save slots carries",
+                    "symmetry": "this is the same defect shape as the read allowlist fixed in C119 — a Zemfira-shaped list standing in for a name-agnostic native table"},
+  "fix": {"rule": "a write is allowed when the name is in `WRITABLE_STATE` OR already present in the state (the native script variable table plus seeded session values); an unknown name still fails closed",
+          "justification": "the native writer (manager `[0x1407F9A0]`, vtable +0x1C) is name-agnostic, so a carried variable is writable by construction",
+          "sites": "both write guards (tag-50 state write and the party-result write)"},
+  "observed": {"first_page": "13762 with replies 13763 / 13764",
+               "reply_13763": "re-entry → page **13765** with replies 13766 / 13767, writing `L23_alfey_povtor = 3.0`",
+               "reply_13764": "re-entry → **close request**, no phrase",
+               "corpus": "unchanged by the widening: 334 page / 5 no-page / 19 unsupported graphs, 832 rows"},
+  "tests": {"file": "tests/test_dialogue_placement.py", "added": 1, "total": 17, "floor": 17,
+            "added_names": ["test_a_second_npc_dialogue_re_enters"],
+            "asserts": ["the save carries L23_alfey_povtor", "page 13762 offers 13763/13764",
+                        "13763 → page 13765 with replies 13766/13767 and the write (L23_alfey_povtor, 3.0)",
+                        "13764 → close request with no phrase"]}
+ },
+ "state_integrity": {"recorded_at_iteration": 1553, "state_lesson_count": 136, "state_max_lesson": 136}
+}

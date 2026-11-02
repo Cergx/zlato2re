@@ -80,3 +80,44 @@ The strings `LastPhrase` (0x14091C64) and `LastAnswer` (0x14091C80) each have ex
 6645 → `{LastPhrase: 886.0, LastAnswer: 6645.0}`; a key not on the page refused; the
 phrase key refused as a selection; an empty page refused. Suite **726 OK**, floor 23.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1553, "iteration_id": "Iteration1553", "cycle_id": "RE-C124", "started_utc": "2026-11-02T04:18:27.838505+00:00"} -->
+
+<!-- re-report {"iteration": 1553, "iteration_id": "Iteration1553", "cycle_id": "RE-C124", "outcome": "completed", "body_sha256": "6bdf240b4844880bf65bc194f9aef980c194586516449f05ab5bb6454f774d4d"} -->
+# Iteration 1553 — RE-C124 r1: a second NPC re-enters and closes
+
+Outcome: COMPLETED (product change; suite 726 → **727 OK**).
+
+## The blocker was the same shape as C119's
+
+Re-entering Алфей's dialogue raised `unsupported state write 'L23_alfey_povtor'`.
+`WRITABLE_STATE` names four variables; the script writes `L23_alfey_povtor`, which
+**every one of the ten save slots carries**. That is the read-allowlist defect of
+C119, mirrored on the write side: a Zemfira-shaped list standing in for a
+name-agnostic native table.
+
+## Fix
+
+A write is allowed when the name is in `WRITABLE_STATE` **or already present in the
+state** (the native script variable table plus the seeded session values); an unknown
+name still fails closed. Justification: the native writer (manager `[0x1407F9A0]`,
+vtable **+0x1C**) is name-agnostic, so a carried variable is writable by
+construction. Both write guards (tag-50 state write, party-result write) use the new
+rule.
+
+## Observed
+
+| step | result |
+|---|---|
+| first page | **13762**, replies 13763 / 13764 |
+| choose 13763 | re-entry → page **13765**, replies 13766 / 13767, writing `L23_alfey_povtor = 3.0` |
+| choose 13764 | re-entry → **close request**, no phrase |
+
+Corpus unchanged by the widening: 334 page / 5 no-page / 19 unsupported graphs,
+832 rows.
+
+## Test
+
+`test_a_second_npc_dialogue_re_enters` pins all four observations. Suite **727 OK**,
+floor 17.
+<!-- /re-report -->

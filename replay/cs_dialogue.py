@@ -58,14 +58,12 @@ PERSON_PARAMETERS = ('EXPERIENCE', 'REPUTATION', 'INTELLIGENCE', 'WISDOM',
 #: The person the getter can resolve in this port: only the hero's sheet
 #: parameters are packaged.
 PERSON_PARAMETER_OWNER = 'HERO'
-#: Names the evaluator may WRITE. Writing stays narrow: a write is an effect the
-#: caller applies, so a name outside this set still fails closed. Reading has no
-#: such list: the native predicate reads the script variable table, and every
-#: name the caller supplies in `state` came from that table (BT_VARS) or is an
-#: explicitly seeded session value, so presence is the read rule. The old
-#: hardcoded read allowlist named seven variables and refused 133 of the 358
-#: placed graphs for no native reason (it stopped a second NPC's dialogue from
-#: evaluating at all).
+#: Names the evaluator may WRITE even when the caller's state does not carry them.
+#: A write is allowed when the name is in this set OR already present in the
+#: state, which is the native script variable table (BT_VARS) plus the seeded
+#: session values: the native writer (manager at [0x1407F9A0], vtable +0x1C) is
+#: name-agnostic, so a carried variable is writable by construction. An unknown
+#: name still fails closed, which keeps a typo or an unsupported path visible.
 WRITABLE_STATE = frozenset(('Kotar_povtor', 'L1_Svetlograd_s1_MainQuest',
                              'L23_zevfira_povtor', 'HeroHasParty'))
 
@@ -279,7 +277,7 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
             left, right = nodes[left_index], nodes[right_index]
             if left.tag == 23 and right.tag == 24:
                 name = _name(left)
-                if name not in WRITABLE_STATE:
+                if name not in WRITABLE_STATE and name not in state:
                     raise UnsupportedDialogueScript('unsupported state write %r' % name)
                 value = right.f64
                 if not isinstance(value, (int, float)) or not math.isfinite(value):
@@ -439,7 +437,7 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                         'result': result,
                     })
                     if name != 'result':
-                        if name not in WRITABLE_STATE:
+                        if name not in WRITABLE_STATE and name not in state:
                             raise UnsupportedDialogueScript(
                                 'unsupported party result variable %r' % name)
                         state[name] = result

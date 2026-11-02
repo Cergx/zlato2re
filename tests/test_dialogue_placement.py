@@ -603,6 +603,48 @@ class TestDialoguePlacement(unittest.TestCase):
         self.assertEqual(counts_by_kind['no-page'], 5)
         self.assertEqual(counts_by_kind['unsupported'], 19)
 
+    def test_a_second_npc_dialogue_re_enters(self):
+        """The reply path works for a non-Zemfira NPC, end to end.
+
+        Алфей's page 13762 offers 13763 and 13764. Choosing 13763 re-enters with
+        the native writer's variables (`LastPhrase` 13762, `LastAnswer` 13763) and
+        yields page 13765 while writing `L23_alfey_povtor = 3.0`; choosing 13764
+        closes the dialogue with no phrase. A write to a variable the save
+        carries is allowed (the native writer is name-agnostic), and this is the
+        first non-Zemfira re-entry the port performs.
+        """
+        from dialogue_entry import (hero_item_counts, native_reentry_state,
+                                    placed_dialogue_page)
+        from save_reader import load_vars, load_world
+
+        saves = os.path.join(os.path.dirname(BASE), 'Saves')
+        _tag, world = load_world(open(os.path.join(saves, 'slot1.sav'), 'rb').read())
+        _count, save_rows = load_vars(world)
+        stored = {name: float(value) for name, value, _flags in save_rows}
+        self.assertIn('L23_alfey_povtor', stored)
+        entry = placed_person_entry(self.levels, self.scripts, 'l2_2_1',
+                                    position=(39, 18))
+        counts = hero_item_counts(world, Pak(os.path.join(BASE, 'sdb.pak')))
+        persons = level_person_names(self.levels)
+
+        def page(overrides=None):
+            return placed_dialogue_page(
+                self.scripts, entry, save_rows,
+                person_parameters={'REPUTATION': stored['slava']},
+                item_counts=counts, level_persons=persons,
+                dialog_enabled={2: 100.0}, state_overrides=overrides)
+
+        first = page()
+        self.assertEqual(first['phrase_key'], 13762)
+        keys = (first['phrase_key'],) + tuple(first['reply_keys'])
+        second = page(native_reentry_state(keys, 13763))
+        self.assertEqual(second['phrase_key'], 13765)
+        self.assertEqual(tuple(second['reply_keys']), (13766, 13767))
+        self.assertIn(('L23_alfey_povtor', 3.0), second['state_writes'])
+        closed = page(native_reentry_state(keys, 13764))
+        self.assertIsNone(closed['phrase_key'])
+        self.assertTrue(closed['close_requested'])
+
     def test_bare_keys_split_and_are_ambiguous_where_they_are(self):
         """Bare keys are refused by construction, not by missing data."""
         _persons, _with_key, _resolved, bare = self.measured
