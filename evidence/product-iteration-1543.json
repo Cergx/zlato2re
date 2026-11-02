@@ -1,0 +1,30 @@
+{
+ "cycle": "RE-C121",
+ "iteration": 1543,
+ "group": 2,
+ "kind": "r1-exists-arm",
+ "recorded_utc": "2026-11-03T01:45:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "The largest remaining hold-out (`RS_IsPersonExistsI`, 26 assignments) is implemented against the level placement, and its argument shape was corrected from the graphs (two strings: level, person).",
+ "acceptance": {
+  "census_before": {"failing_graphs": 42,
+                    "ranked_targets": {"RS_IsPersonExistsI 0x04000004": 26, "RS_GetDialogEnabled 0x0700000E": 18,
+                                       "RS_GetRandMinMaxI 0x0700000A": 5, "item counts with non-hero owners 0x05000002": 3,
+                                       "RS_GetDayOrNight 0x06000000": 1}},
+  "static": {"handler": "0x14041CB4 calls 0x14036B58 with two pushed strings ([0x14089740], [0x14089748]) and returns its int result as a double",
+             "argument_shape_from_packaging": "`RS_IsPersonExistsI(\"L10_2\", \"L10.P550_Poacher\")` — the first argument is a LEVEL, the second a person",
+             "first_attempt": "passing one argument made 9 graphs fail with 'command has too many arguments'; the graphs corrected the shape"},
+  "product": {"arm": "the evaluator accepts 0x04000004, requires a `level_persons` mapping, fails closed on a level it does not have, and answers 1.0/0.0 from the level's placement rows",
+              "source": "`dialogue_entry.level_person_names(pak_levels)` -> {LEVEL: frozenset(person ids)} over 247 packaged levels",
+              "pass_through": "`placed_dialogue_page(..., level_persons=None)`"},
+  "measured": {"before": "323/358 graphs, 821/863 rows", "after": "**331/358 graphs, 829/863 rows**",
+               "remaining": {"unsupported predicate operands": 8, "call result target 'dlg2' (RS_GetDialogEnabled)": 8,
+                             "neither D_Say nor close request": 5, "'nap_dlg'": 3, "non-hero item owner": 1,
+                             "unsupported predicate tag 8": 1}},
+  "honesty": "the handler is PROVEN_STATIC; the VALUE SOURCE is the port's faithful analogue (the level's .sef placement), because that is what defines which persons a level places — recorded as such, not as a proven native equality",
+  "tests": {"file": "tests/test_dialogue_placement.py", "added": 1, "total": 11, "floor": 11,
+            "added_names": ["test_the_exists_arm_asks_the_levels_placement"],
+            "updated": "the item-arm corpus test now expects 331 graphs and 829 rows with the exists arm"}
+ },
+ "state_integrity": {"recorded_at_iteration": 1543, "state_lesson_count": 136, "state_max_lesson": 136}
+}

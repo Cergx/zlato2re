@@ -65,3 +65,58 @@ is `money = RS_GetRandMinMaxI(...)` — a random range, not an item count.
 Two added, floor 10: the join (96 names, coin == wallet total, a specific item), and
 the arms' effect (323/821, operands 8, the residual random `money`). Suite **719 OK**.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1543, "iteration_id": "Iteration1543", "cycle_id": "RE-C121", "started_utc": "2026-11-02T01:38:22.618543+00:00"} -->
+
+<!-- re-report {"iteration": 1543, "iteration_id": "Iteration1543", "cycle_id": "RE-C121", "outcome": "completed", "body_sha256": "c76cb6cac45b7542ce4294326a01b633dafabfba9eb78a5a73883d5fc27fdfdd"} -->
+# Iteration 1543 — RE-C121 r1: the exists arm, shaped by the graphs
+
+Outcome: COMPLETED (product change; suite 719 → **720 OK**).
+
+## Where the remaining graphs fail
+
+Ranked by command across the 42 failing graphs:
+
+| command | assignments |
+|---|---|
+| `RS_IsPersonExistsI` 0x04000004 | **26** |
+| `RS_GetDialogEnabled` 0x0700000E | 18 |
+| `RS_GetRandMinMaxI` 0x0700000A | 5 |
+| item counts with non-hero owners 0x05000002 | 3 |
+| `RS_GetDayOrNight` 0x06000000 | 1 |
+
+## The arm, corrected by the data
+
+Handler 0x14041CB4 pushes **two strings** into 0x14036B58. My first attempt passed
+one argument and 9 graphs failed with "command has too many arguments" — the graphs
+corrected the shape:
+
+```
+RS_IsPersonExistsI("L10_2", "L10.P550_Poacher")
+```
+
+First argument is a **level**, second a **person**. The port answers from that
+level's `.sef` placement (`level_person_names`, 247 levels), fails closed on a level
+it does not have, and returns 1.0/0.0.
+
+Honesty: the handler is PROVEN_STATIC; the **value source** is the port's faithful
+analogue (the level record), recorded as such rather than as a proven native
+equality.
+
+## Effect
+
+| configuration | graphs | rows |
+|---|---|---|
+| before | 323/358 | 821/863 |
+| **after** | **331/358** | **829/863** |
+
+Remaining: unsupported predicate operands 8, `RS_GetDialogEnabled` (`dlg2`) 8,
+"neither D_Say nor close request" 5, `nap_dlg` 3, one non-hero item owner, one
+unsupported predicate tag 8.
+
+## Tests
+
+`test_the_exists_arm_asks_the_levels_placement` pins the source (247 levels, a known
+person in `L10_2`, Zemfira in `L2_2_1`); the corpus test moves to 331/829. Suite
+**720 OK**, floor 11.
+<!-- /re-report -->

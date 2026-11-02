@@ -181,7 +181,7 @@ def hero_item_counts(world, sdb_pak):
 
 def placed_dialogue_page(pak_scripts, entry, save_rows, person_parameters=None,
                          state_overrides=None, party_members=(),
-                         item_counts=None):
+                         item_counts=None, level_persons=None):
     """Calculate the page of ANY placed person's authored dialogue.
 
     The generic counterpart of `zemfira_calculated_page`: the entry names the
@@ -210,7 +210,34 @@ def placed_dialogue_page(pak_scripts, entry, save_rows, person_parameters=None,
     return evaluate_supported_dialogue(parsed['nodes'], state,
                                        party_members=party_members,
                                        person_parameters=person_parameters,
-                                       item_counts=item_counts)
+                                       item_counts=item_counts,
+                                       level_persons=level_persons)
+
+
+def level_person_names(pak_levels, levels=None):
+    """Person ids by level name, upper-cased, for `RS_IsPersonExistsI`.
+
+    The native handler calls 0x14036B58 with TWO string arguments - a level and a
+    person - and returns the person's world index. Its value therefore depends on
+    which persons a level places, which is exactly what that level's `.sef`
+    carries. `levels` limits the scan; omitting it covers every packaged level.
+    """
+    from sef_text import level_inhabitants
+
+    names = {}
+    for member in pak_levels.by_name:
+        if not member.lower().endswith('.sef'):
+            continue
+        parts = member.replace('/', '\\').split('\\')
+        level = parts[-2] if len(parts) >= 2 else parts[-1][:-4]
+        if levels is not None and level not in levels:
+            continue
+        try:
+            rows = level_inhabitants(pak_levels, level, sef_name=member)
+        except Exception:
+            continue
+        names[level.upper()] = frozenset(row[0].upper() for row in rows)
+    return names
 
 
 def person_script_member(person_id):

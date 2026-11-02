@@ -40,6 +40,11 @@ RS_GET_PERSON_PARAMETER_I = 0x04000000
 # the second returns the count.
 RS_TEST_PERSON_HAS_ITEM = 0x05000000
 RS_GET_ITEM_COUNT_I = 0x05000002
+# `RS_IsPersonExistsI` (0x04000004, handler 0x14041CB4) calls 0x14036B58 with
+# the person name and returns its world index as a double: the value is a
+# property of the loaded world, so the caller supplies the set of persons the
+# level places.
+RS_IS_PERSON_EXISTS_I = 0x04000004
 #: The parameter names the handler accepts, in its comparison order.
 PERSON_PARAMETERS = ('EXPERIENCE', 'REPUTATION', 'INTELLIGENCE', 'WISDOM',
                      'STRENGTH', 'CONSTITUTION', 'DEXTERITY', 'LUCK',
@@ -192,7 +197,8 @@ def _predicate(nodes, index, state, active=None):
 
 
 def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
-                                person_parameters=None, item_counts=None):
+                                person_parameters=None, item_counts=None,
+                                level_persons=None):
     """Calculate the supported Kotar graph, including its farewell requests.
 
     State writes and selected person/item arguments are calculated. The caller
@@ -269,10 +275,27 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                 if (name != 'result'
                         and command not in (RS_GET_PERSON_PARAMETER_I,
                                             RS_TEST_PERSON_HAS_ITEM,
-                                            RS_GET_ITEM_COUNT_I)
+                                            RS_GET_ITEM_COUNT_I,
+                                            RS_IS_PERSON_EXISTS_I)
                         and command not in (RS_ADD_TO_HERO_PARTY_NAME,
                                             RS_REMOVE_FROM_HERO_PARTY_NAME)):
                     raise UnsupportedDialogueScript('unsupported call result target %r' % name)
+                if command == RS_IS_PERSON_EXISTS_I:
+                    arguments = _arguments(nodes, right, 2)
+                    level_name = _string(arguments[0], 'level name')
+                    person = _string(arguments[1], 'person name')
+                    if not isinstance(level_persons, dict):
+                        raise UnsupportedDialogueScript(
+                            'no level person source for %r' % level_name)
+                    placed = level_persons.get(level_name.upper())
+                    if placed is None:
+                        raise UnsupportedDialogueScript(
+                            'level %r is not packaged' % level_name)
+                    value = 1.0 if person.upper() in placed else 0.0
+                    state[name] = value
+                    state_writes.append((name, value))
+                    pc = true_next
+                    continue
                 if command in (RS_TEST_PERSON_HAS_ITEM, RS_GET_ITEM_COUNT_I):
                     arguments = _arguments(nodes, right, 2)
                     owner = _string(arguments[0], 'item owner')

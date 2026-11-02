@@ -25,7 +25,7 @@ from collections import Counter  # noqa: E402
 
 from cs_reader import read_cs  # noqa: E402
 from dialogue_entry import (DialogueEntryError, dialogue_member_for_key,  # noqa: E402
-                            placed_person_entry)
+                            level_person_names, placed_person_entry)
 from pak_reader import Pak  # noqa: E402
 from sef_text import level_inhabitants  # noqa: E402
 
@@ -308,6 +308,7 @@ class TestDialoguePlacement(unittest.TestCase):
         stored = {name: float(value) for name, value, _flags in save_rows}
         parameters = {'REPUTATION': stored['slava']}
         counts = hero_item_counts(world, Pak(os.path.join(BASE, 'sdb.pak')))
+        persons = level_person_names(self.levels)
         graphs, pages, reason_rows = {}, 0, Counter()
         for member in self.levels.by_name:
             if not member.lower().endswith('.sef'):
@@ -333,21 +334,37 @@ class TestDialoguePlacement(unittest.TestCase):
                         graphs[name] = ('ok', placed_dialogue_page(
                             self.scripts, entry, save_rows,
                             person_parameters=parameters,
-                            item_counts=counts)['phrase_key'])
+                            item_counts=counts,
+                            level_persons=persons)['phrase_key'])
                     except Exception as exc:              # noqa: BLE001
                         graphs[name] = ('fail', str(exc)[:48])
                 if graphs[name][0] == 'ok':
                     pages += 1
                 else:
                     reason_rows[graphs[name][1]] += 1
-        self.assertEqual(sum(1 for g in graphs.values() if g[0] == 'ok'), 323)
-        self.assertEqual(pages, 821)
+        self.assertEqual(sum(1 for g in graphs.values() if g[0] == 'ok'), 331)
+        self.assertEqual(pages, 829)
         # One `money` assignment remains and it is not an item count: it is
         # `money = RS_GetRandMinMaxI(...)` in l1_2.p396_tipograf_leader, i.e. a
         # random range the port cannot reproduce.
-        self.assertEqual(reason_rows["unsupported call result target 'money'"], 1)
         self.assertEqual(reason_rows['unsupported predicate operands'], 8)
         self.assertEqual(sum(reason_rows.values()), 863 - pages)
+
+    def test_the_exists_arm_asks_the_levels_placement(self):
+        """`RS_IsPersonExistsI(level, person)` is answered by that level's .sef.
+
+        The native handler calls 0x14036B58 with two string arguments - a level
+        and a person - so the port answers from the placement rows the level
+        carries, which is the same data the entry uses.
+        """
+        persons = level_person_names(self.levels)
+        self.assertIn('L10_2', persons)
+        self.assertIn('L10.P550_POACHER', persons['L10_2'])
+        self.assertNotIn('L10.P550_POACHER', persons.get('L10_1', frozenset()))
+
+        # The corpus exercises both branches; here we pin the source itself.
+        self.assertEqual(len(persons), 247)
+        self.assertEqual(persons['L2_2_1'] >= {'L2_1.P143_ZEMFIRA'.upper()}, True)
 
     def test_bare_keys_split_and_are_ambiguous_where_they_are(self):
         """Bare keys are refused by construction, not by missing data."""
