@@ -1,8 +1,8 @@
-<!-- re-reports {"cycle_id":"RE-C125","revision":1,"review_baseline":1559,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C125","revision":2,"review_baseline":1562,"N":1} -->
 
 # Active autonomous RE iteration reports
 
-C125 r1/G2/N3 (anchored entity-property reader — slava call-result target), baseline 1559, review baseline 1559; counted 0/10, interval 0/3, next 1560/review by 1562, hard 10. r5 inputs of C124 archived BEFORE the genuine-cycle close: final r5 plan `reviews/archive/RE-C124/task-plan-r5.md`, ALL NINE reports `reviews/archive/RE-C124/iteration-reports.md`, closure `reviews/archive/RE-C124/closure.json`, reporter inputs `reviews/archive/RE-C124/reporter-inputs.json` (cycle_closed:true). Review: `reviews/review-RE-C124-r5.md` (close_partial, successor RE-C125).
+C125 r2/G2/N1 (anchored entity-property reader — slava call-result target), baseline 1559, review baseline 1562; counted 3/10, interval 0/1, next 1563/review by 1563, hard 10. r1 inputs archived BEFORE the in-cycle revision: superseded r1 plan `reviews/archive/RE-C125/task-plan-r1.md`, pre-revision reports `reviews/archive/RE-C125/iteration-reports-before-r2.md`, disposition `reviews/archive/RE-C125/revision1-closure.json` (cycle_closed:false). Review: `reviews/review-RE-C125-r1.md` (extend_budget, cycle remains open). No REPORTS reset; 1560 COMPLETED, 1561 COMPLETED, 1562 PARTIAL preserved verbatim with their body_sha256/started_utc markers.
 C124 CLOSED PARTIAL finalr5 at 9/10, acceptance_met:false (1551 page-state binding, no product change; 1552 reply producer with input_play cutover, suite 726 OK; 1553 second-NPC re-entry with carried-write rule, suite 727 OK; 1554 viewer consumer through shared delivery/presentation, suite 730 OK; 1555 level-anchored target rule with tie refusal, suite 731 OK; 1556 key wiring with pixel helper, suite 732 OK; 1557 real-run join page 10082 replies [10086, 568] with triples fix, suite 733 OK; 1558 placed HUD frame ink delta 1078 px, suite 733 OK; 1559 live-press scoped negative — injected input into this Tk window not effective here, no product change; live Tk key press unobserved, one ceiling start unused).
 Review: reviews/review-RE-C124-r5.md.
 Archives/closure/reporter inputs: reviews/archive/RE-C124/.
@@ -113,4 +113,39 @@ Proposed next: either bind the tag-50 call into the manager by following
 FUN_140017E0's entry from 0x1400E993 upward, or close the reader contract on what
 is proven (reader + manager mechanism + packaged anchor + consumer join) and take
 the store site as a separate cycle.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1563, "iteration_id": "Iteration1563", "cycle_id": "RE-C125", "started_utc": "2026-11-02T17:03:49.984289+00:00"} -->
+
+<!-- re-report {"iteration": 1563, "iteration_id": "Iteration1563", "cycle_id": "RE-C125", "outcome": "completed", "body_sha256": "0cfcdf8fed42d573ebc324c4042383eaa3a26638f58fbf2005d582e680e0db0f"} -->
+# Iteration1563 — RE-C125 r2 (store site bounded out)
+
+Intended: bind the tag-50 assignment call into the manager `[0x1407F9A0]` vtable
++0x1C, or record the exact reason it is not reachable.
+
+Actual (static, read-only):
+- scanned all **33** `call [reg+0x1C]` sites in `.text`; **9** are preceded by a
+  direct `mov ecx,[0x1407F9A0]`. Seven of those pass **static** engine names —
+  `0x1408F6F4` bOpenDoor, `0x1408F700` bStateDoor, `0x1408FBD4` bOpenTrigger,
+  `0x14090048` torch — plus `0x14091C64` LastPhrase at `0x14043269` and the
+  LastAnswer writer at `0x14043AAE`; `0x14027909` builds its name in
+  `[ebp-0x144]` inside `FUN_14027494` (2140 bytes, next to the property table
+  `0x14027F7C`).
+- `FUN_140017E0` is **not** the assignment: it is entered at `0x1400E988` with
+  `mov ecx,[0x1407F9A0]` and `push 0x1408DF30`, and `0x1408DF30` =
+  `scripts\dialogs_special\zlato_vars.scr` (the caller region also holds
+  `0x1408DEF8` = `scripts\dialogs`), so those `+0x1C` writes are load-time
+  variable definitions.
+- Therefore the runtime assignment does not reach the manager through a direct
+  manager load; it must carry the manager in a register obtained elsewhere. A
+  bounded vtable-slot scan cannot bind it without following the interpreter's
+  own `this`, and **no VA is claimed**.
+
+Acceptance position: reader (1560), packaged anchor, and consumer join (1561) are
+bound; the write address is bound at mechanism level with its single call site
+left open and explained. Unchanged verification: suite 736 OK, placement 18 OK.
+
+Proposal: close C125 honestly on this reader contract — the remaining call site
+is an interpreter-internal path that needs a different method (its own `this`
+provenance), which belongs in a new cycle rather than another extension.
 <!-- /re-report -->

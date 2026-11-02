@@ -1,0 +1,46 @@
+{
+ "cycle": "RE-C125",
+ "iteration": 1563,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-store-site-bound",
+ "recorded_utc": "2026-11-02T17:07:15+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. The tag-50 assignment call into the named-variable writer is now excluded from the manager-direct call sites with evidence, and the reason it is not reachable by the bounded scan is recorded.",
+ "finding": {
+  "mechanism": "manager [0x1407F9A0], vtable +0x18 read / +0x1C write (name pointer, double)",
+  "scan": "all 33 `call [reg+0x1C]` sites in .text; 9 are preceded by a direct `mov ecx,[0x1407F9A0]` within 64 bytes",
+  "nine_sites": {
+   "0x140240D8": "static name 0x1408F6F4 = bOpenDoor",
+   "0x14024172": "static name 0x1408F700 = bStateDoor",
+   "0x14024191": "static name 0x1408F6F4 = bOpenDoor",
+   "0x14027909": "name built in the stack buffer [ebp-0x144] inside FUN_14027494 (2140 bytes, __fastcall; body 0x14027494..0x14027CEF, adjacent to the property table 0x14027F7C)",
+   "0x14028212": "static name 0x1408FBD4 = bOpenTrigger",
+   "0x1403348A": "static name 0x14090048 = torch",
+   "0x140416D6": "static name (engine-internal)",
+   "0x14043269": "static name 0x14091C64 = LastPhrase",
+   "0x14043AAE": "LastAnswer writer"
+  },
+  "loader_not_assignment": "FUN_140017E0 (2035 bytes) is entered at 0x1400E988 with `mov ecx,[0x1407F9A0]` and `push 0x1408DF30`, and 0x1408DF30 = `scripts\\dialogs_special\\zlato_vars.scr`; its caller region also references 0x1408DEF8 = `scripts\\dialogs` (the dialog cache). Its +0x1C writes are therefore load-time variable definitions, not the tag-50 runtime assignment.",
+  "conclusion": "the runtime assignment does not reach the manager through a direct `mov ecx,[0x1407F9A0]` load, so it must pass the manager in a register obtained elsewhere; a bounded static scan of the vtable-slot call sites cannot bind it without following the interpreter's own `this`",
+  "not_claimed": "no VA is asserted for the tag-50 assignment store"
+ },
+ "acceptance_position": {
+  "reader": "bound (1560): 0x140404F0, 12 names, REPUTATION arm 0x14040901 -> 0x1400CC0C, unknown name -> 0.0",
+  "packaged_anchor": "bound: 438 slava writes / 186 members, l4_1 P313 1672/1748 REPUTATIUON",
+  "consumer": "bound (1561): 13/358 placed graphs move; pinned l14.p238_volxv",
+  "write_address": "mechanism bound; the single tag-50 call site remains open with the reason above"
+ },
+ "verification": {
+  "query_runs": [
+   "runs/iteration1563-c125-store2 (FuncAt 0x14027909) — cleanup_verified true, content_unchanged true"
+  ],
+  "tests": "unchanged from 1560/1561: suite 736 OK, placement 18 OK",
+  "no_runtime_side_effects": "static reads only"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1563,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
