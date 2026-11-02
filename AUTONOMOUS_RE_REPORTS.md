@@ -84,3 +84,48 @@ parameter 1.
 now asserts the victim raises `NoDialoguePage` and that it is still an
 `UnsupportedDialogueScript`. Suite **725 OK**, floor 16.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1550, "iteration_id": "Iteration1550", "cycle_id": "RE-C123", "started_utc": "2026-11-02T03:36:43.658835+00:00"} -->
+
+<!-- re-report {"iteration": 1550, "iteration_id": "Iteration1550", "cycle_id": "RE-C123", "outcome": "completed", "body_sha256": "80b04488b69717d891bbea1a951cad541e9133651fb1492b187bf1140ddc22ab"} -->
+# Iteration 1550 — RE-C123 r1: 0x15 is a parameter type, and a caveat on tag 15
+
+Outcome: COMPLETED (analysis; no product change).
+
+## Search
+
+Both modules were scanned for a function containing `cmp <reg>, 7` **and**
+`cmp <reg>, 0x15` within ±40 instructions:
+
+| module | candidates |
+|---|---|
+| Client.dll | 0x1209731E, 0x120AFCC4 |
+| Server.dll | 0x1405BB24 |
+
+## What the Server candidate is
+
+`0x1405BB0C` range-checks `[ecx+0x20]` against 7, 0x16, 8 and 0x15, then computes
+from the fields at **+0x24** and **+0x28** with the constants at
+0x14092B00/B08/B10/B18/B1C.
+
+`[ecx+0x20]` is a **parameter type** in 7..0x15 — the same numbering the
+person-parameter getter uses, where 0x15 is the dialog-enabled property. The arms
+differ by type, not by dialogue-node tag.
+
+## Consequences
+
+1. `0x15` gives **no** meaning to the dialogue stream's tag 21, so the degenerate
+   tag-21 predicates stay fail-closed.
+2. **Caveat recorded:** C117 sourced tag 15's `a < b` meaning from the Client ladder
+   at `0x1201BC7F–0x1201BCFD`, and 1546 showed that ladder is a stat-class
+   computation (six field accessors summed), not a node-tag switch. The tag-15
+   **semantic** still stands on the 1527 experiment (as-is reproduces page 886;
+   inverting raises), but its **provenance** must be restated: the experiment is the
+   proof, that ladder is not.
+3. The node-tag switch is still unfound; a future search should key on a small-tag
+   dispatch that reaches a `D_Say` argument, not on the value 0x15.
+
+## State
+
+Pages unchanged: **334/358** graphs, **832/863** rows. No product files touched.
+<!-- /re-report -->
