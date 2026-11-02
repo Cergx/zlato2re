@@ -276,3 +276,5 @@ The **Tk key press** itself is still unobserved: the key is wired and the functi
 calls is executed by a real viewer run, but no screenshot of the HUD with that page
 exists yet.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1558, "iteration_id": "Iteration1558", "cycle_id": "RE-C124", "started_utc": "2026-11-02T06:03:29.582276+00:00"} -->

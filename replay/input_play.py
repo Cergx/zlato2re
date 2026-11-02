@@ -6990,6 +6990,21 @@ def slice_check(pak_scripts, level, scene, out_dir=OUT_DIR):
                   % (person_view['display_name'], person_view['person_id'],
                      person_view['phrase_key'], person_view['reply_keys']))
             print('   page line: %s' % person_view['lines'][0][:60])
+            # The HUD branch's own picture: the same compose_with_dialogue call
+            # the viewer uses, with the placed view's lines and speaker.
+            placed_frame = compose_with_dialogue(
+                scene, p, sprite, person_view['lines'], 1, box,
+                speaker=person_view['speaker'])
+            placed_lit = _lit_pixels(placed_frame, box)
+            blank_frame = compose_with_dialogue(scene, p, sprite, [], 1, box)
+            placed_dark = _lit_pixels(blank_frame, box)
+            assert placed_lit - placed_dark >= 200, (
+                'placed panel region changed by only %d px'
+                % (placed_lit - placed_dark))
+            placed_shot = os.path.join(out_dir, 'slice_%s_placed.png' % level)
+            placed_frame.save(placed_shot)
+            print('   placed frame: %s (%d px of text)'
+                  % (placed_shot, placed_lit - placed_dark))
             break
     except Exception as exc:                            # noqa: BLE001
         print('placed dialogue at the candidate: refused (%s)' % exc)
