@@ -160,6 +160,27 @@ def _string(node, label):
     return value
 
 
+def _person_parameter_value(parameter, person_parameters):
+    """One `RS_GetPersonParameterI` value with the native unknown-name rule.
+
+    Native handler 0x140404F0 initialises its result to 0.0 and lets an
+    unrecognised name fall through to the epilogue, so a name outside
+    PERSON_PARAMETERS is 0.0 without looking at the person; a known name still
+    needs a supplied finite source.
+    """
+    if parameter not in PERSON_PARAMETERS:
+        return 0.0
+    if not isinstance(person_parameters, dict):
+        raise UnsupportedDialogueScript(
+            'no person parameter source for %r' % parameter)
+    value = person_parameters.get(parameter)
+    if value is None or not isinstance(value, (int, float)) \
+            or isinstance(value, bool) or not math.isfinite(value):
+        raise UnsupportedDialogueScript(
+            'person parameter %r is not a finite number' % parameter)
+    return float(value)
+
+
 def _comparison_value(nodes, node):
     """The numeric value a comparison operand evaluates to.
 
@@ -182,7 +203,38 @@ def _comparison_value(nodes, node):
     return target.f64
 
 
-def _predicate(nodes, index, state, active=None):
+def _operand_value(nodes, node, state, person_parameters):
+    """A comparison operand: state name, number, tag-15 second child, or call.
+
+    Only `RS_GetPersonParameterI` may appear as an inline call operand in the
+    packaged graphs (six rows in l11.p522_desperados); any other command stays
+    refused instead of being guessed.
+    """
+    if node.tag == 23:
+        name = _name(node)
+        if name not in state:
+            raise UnsupportedDialogueScript('absent state variable %r' % name)
+        return state[name]
+    if node.tag == 24:
+        return node.f64
+    if node.tag == 15:
+        return _comparison_value(nodes, node)
+    if node.tag == 48:
+        command = _number(node, 'command ID')
+        if command != RS_GET_PERSON_PARAMETER_I:
+            raise UnsupportedDialogueScript(
+                'unsupported predicate call %d' % command)
+        arguments = _arguments(nodes, node, 2)
+        owner = _string(arguments[0], 'parameter owner')
+        parameter = _string(arguments[1], 'parameter name')
+        if owner.upper() != PERSON_PARAMETER_OWNER:
+            raise UnsupportedDialogueScript(
+                'person parameter owner %r is not the hero' % owner)
+        return _person_parameter_value(parameter, person_parameters)
+    return None
+
+
+def _predicate(nodes, index, state, person_parameters=None, active=None):
     """Finite numeric comparisons and the native short-circuit AND/OR arms.
 
     Native Server.dll FUN_1403A010 dispatches on node+0x3C. Its case 2 arm
@@ -205,23 +257,18 @@ def _predicate(nodes, index, state, active=None):
         if left_index is None or right_index is None:
             raise UnsupportedDialogueScript('incomplete dialogue predicate')
         if node.tag == 2:
-            return (_predicate(nodes, left_index, state, active)
-                    and _predicate(nodes, right_index, state, active))
+            return (_predicate(nodes, left_index, state, person_parameters, active)
+                    and _predicate(nodes, right_index, state, person_parameters, active))
         if node.tag == 0:
-            return (_predicate(nodes, left_index, state, active)
-                    or _predicate(nodes, right_index, state, active))
+            return (_predicate(nodes, left_index, state, person_parameters, active)
+                    or _predicate(nodes, right_index, state, person_parameters, active))
         if node.tag not in (7, 10, 11):
             raise UnsupportedDialogueScript('unsupported predicate tag %d' % node.tag)
         left, right = nodes[left_index], nodes[right_index]
-        if left.tag != 23:
+        actual = _operand_value(nodes, left, state, person_parameters)
+        expected = _operand_value(nodes, right, state, person_parameters)
+        if actual is None or expected is None:
             raise UnsupportedDialogueScript('unsupported predicate operands')
-        expected = _comparison_value(nodes, right)
-        if expected is None:
-            raise UnsupportedDialogueScript('unsupported predicate operands')
-        name = _name(left)
-        if name not in state:
-            raise UnsupportedDialogueScript('absent state variable %r' % name)
-        actual = state[name]
         if any(not isinstance(value, (int, float)) or not math.isfinite(value)
                for value in (actual, expected)):
             raise UnsupportedDialogueScript('predicate operand is not finite numeric state')
@@ -286,7 +333,9 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
             continue
 
         if node.tag in (0, 2, 7, 10, 11):
-            pc = _link(nodes, node, 0x0C if _predicate(nodes, pc, state) else 0x08)
+            pc = _link(nodes, node,
+                       0x0C if _predicate(nodes, pc, state, person_parameters)
+                       else 0x08)
             continue
 
         if node.tag == 50:
@@ -424,25 +473,9 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                     if owner.upper() != PERSON_PARAMETER_OWNER:
                         raise UnsupportedDialogueScript(
                             'person parameter owner %r is not the hero' % owner)
-                    if parameter not in PERSON_PARAMETERS:
-                        # Native: the handler initialises its result to 0.0
-                        # (0x14040518 loads the float at 0x140913E0) and every
-                        # unmatched name falls through the inline comparisons to
-                        # the epilogue at 0x14040937, so an unrecognised name
-                        # yields 0.0 without touching the person. The packaged
-                        # typo `REPUTATIUON` (2 nodes in l4_1 P313) hits this.
-                        value = 0.0
-                    else:
-                        if not isinstance(person_parameters, dict):
-                            raise UnsupportedDialogueScript(
-                                'no person parameter source for %r' % parameter)
-                        value = person_parameters.get(parameter)
-                        if value is None or not isinstance(value, (int, float)) \
-                                or isinstance(value, bool) \
-                                or not math.isfinite(value):
-                            raise UnsupportedDialogueScript(
-                                'person parameter %r is not a finite number'
-                                % parameter)
+                    # The shared resolver carries the native unknown-name rule
+                    # (0.0 default at 0x14040518, fall-through at 0x14040937).
+                    value = _person_parameter_value(parameter, person_parameters)
                     state[name] = float(value)
                     state_writes.append((name, float(value)))
                     pc = true_next

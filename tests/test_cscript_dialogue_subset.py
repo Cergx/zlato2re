@@ -1084,5 +1084,70 @@ class TestTag15StaysRefused(unittest.TestCase):
                       str(caught.exception))
 
 
+def call_operand_graph(command=0x04000000, number=40.0):
+    """`if RS_GetPersonParameterI("Hero","REPUTATION") > <number>` -> D_Say."""
+    nodes = []
+
+    def node(kind, value=None, text=None, links=None):
+        entry = SimpleNamespace(tag=kind, f64=value, s=text, dword=links or {})
+        nodes.append(entry)
+        return len(nodes) - 1
+
+    def say(key):
+        result_index = node(23, text=b'result')
+        number_index = node(24, float(key))
+        call_index = node(48, float(0x01000004),
+                          links={0x18: ('node', number_index)})
+        wrapper = node(50, links={0x10: ('node', result_index),
+                                  0x14: ('node', call_index)})
+        return wrapper, result_index
+
+    compare = node(10)
+    call = node(48, float(command))
+    true_branch, true_result = say(111)
+    false_branch, false_result = say(444)
+    number_node = node(24, float(number))
+    owner = node(22, text=b'Hero')
+    parameter = node(22, text=b'REPUTATION')
+    end = node(49)
+    nodes[compare].dword.update({0x10: ('node', call), 0x14: ('node', number_node),
+                                 0x0C: ('node', true_branch),
+                                 0x08: ('node', false_branch)})
+    nodes[call].dword.update({0x18: ('node', owner), 0x1C: ('node', parameter)})
+    for branch in (true_branch, false_branch):
+        nodes[branch].dword.update({0x0C: ('node', end), 0x08: ('node', end)})
+    return nodes
+
+
+class TestCallOperandsInPredicates(unittest.TestCase):
+    """A command call may be a comparison operand (desperados, 6 packaged rows).
+
+    Only `RS_GetPersonParameterI` appears as an inline call operand in the
+    packaged graphs; it is resolved through the same person-parameter contract
+    the tag-50 arm uses, including the native unknown-name 0.0.
+    """
+
+    state = {'LastPhrase': 0.0, 'LastAnswer': 0.0}
+
+    def test_the_call_operand_is_compared_with_its_value(self):
+        result = evaluate_supported_dialogue(
+            call_operand_graph(), dict(self.state),
+            person_parameters={'REPUTATION': 47.0})
+        self.assertEqual(result['phrase_key'], 111)
+
+    def test_a_lower_value_takes_the_other_branch(self):
+        result = evaluate_supported_dialogue(
+            call_operand_graph(number=80.0), dict(self.state),
+            person_parameters={'REPUTATION': 47.0})
+        self.assertEqual(result['phrase_key'], 444)
+
+    def test_another_command_as_an_operand_stays_refused(self):
+        with self.assertRaises(UnsupportedDialogueScript) as caught:
+            evaluate_supported_dialogue(
+                call_operand_graph(command=0x0700000A), dict(self.state),
+                person_parameters={'REPUTATION': 47.0})
+        self.assertIn('unsupported predicate call', str(caught.exception))
+
+
 if __name__ == '__main__':
     unittest.main()

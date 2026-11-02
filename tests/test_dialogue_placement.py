@@ -221,7 +221,7 @@ class TestDialoguePlacement(unittest.TestCase):
         # Without a person-parameter source the getter fails closed, so the
         # dominant hold-out is now that explicit refusal (see the parameter-arm
         # test for what supplying the value unlocks).
-        self.assertEqual(reason_rows['no person parameter source for \'REPUTATION\''], 57)
+        self.assertEqual(reason_rows['no person parameter source for \'REPUTATION\''], 58)
         self.assertEqual(sum(reason_rows.values()), 863 - pages)
 
     def test_the_person_parameter_arm_unlocks_the_slava_rows(self):
@@ -269,8 +269,8 @@ class TestDialoguePlacement(unittest.TestCase):
                     pages += 1
                 else:
                     reason_rows[graphs[name][1]] += 1
-        self.assertEqual(sum(1 for g in graphs.values() if g[0] == 'ok'), 290)
-        self.assertEqual(pages, 778)
+        self.assertEqual(sum(1 for g in graphs.values() if g[0] == 'ok'), 291)
+        self.assertEqual(pages, 779)
         # The `slava` hold-out is gone. Without item counts the item arms fail
         # closed, so the dominant hold-out is now that explicit refusal.
         self.assertNotIn("unsupported call result target 'slava'", reason_rows)
@@ -342,12 +342,12 @@ class TestDialoguePlacement(unittest.TestCase):
                     pages += 1
                 else:
                     reason_rows[graphs[name][1]] += 1
-        self.assertEqual(sum(1 for g in graphs.values() if g[0] == 'ok'), 331)
-        self.assertEqual(pages, 829)
-        # One `money` assignment remains and it is not an item count: it is
-        # `money = RS_GetRandMinMaxI(...)` in l1_2.p396_tipograf_leader, i.e. a
-        # random range the port cannot reproduce.
-        self.assertEqual(reason_rows['unsupported predicate operands'], 8)
+        self.assertEqual(sum(1 for g in graphs.values() if g[0] == 'ok'), 332)
+        self.assertEqual(pages, 830)
+        # Seven rows still carry an operand the evaluator refuses (tag-8,
+        # tag-21 and tag-6 operand classes measured in the census); the
+        # desperados inline-call rows are no longer among them.
+        self.assertEqual(reason_rows['unsupported predicate operands'], 7)
         self.assertEqual(sum(reason_rows.values()), 863 - pages)
 
     def test_the_exists_arm_asks_the_levels_placement(self):
@@ -417,10 +417,10 @@ class TestDialoguePlacement(unittest.TestCase):
                         pages += 1
             return (sum(1 for g in graphs.values() if g[0] == 'ok'), pages)
 
-        self.assertEqual(measure(None), (331, 829))
-        self.assertEqual(measure({2: 100.0}), (334, 832))
+        self.assertEqual(measure(None), (332, 830))
+        self.assertEqual(measure({2: 100.0}), (335, 833))
         # The native arm normalises a percentage, so 1% and 100% agree.
-        self.assertEqual(measure({2: 1.0}), (334, 832))
+        self.assertEqual(measure({2: 1.0}), (335, 833))
 
     def test_a_second_npc_page_resolves_to_packaged_text(self):
         """Алфей's page is a real page: phrase and replies have packaged text."""
@@ -503,7 +503,7 @@ class TestDialoguePlacement(unittest.TestCase):
                     text = phrase_by_key(phrases, key)
                     if text is None or not text.strip():
                         missing += 1
-        self.assertEqual(pages, 832)
+        self.assertEqual(pages, 833)
         self.assertEqual(missing, 0)
 
     def test_session_state_selects_the_page(self):
@@ -552,7 +552,7 @@ class TestDialoguePlacement(unittest.TestCase):
             page(1.0)
 
     def test_the_remaining_outcomes_are_classified(self):
-        """334 graphs page, 5 answer with no page, 19 hit a named limit.
+        """335 graphs page, 5 answer with no page, 18 hit a named limit.
 
         The split matters: "no page" is the graph's own answer for the state it
         was given, while "unsupported" is a recovered-subset limit. Folding them
@@ -599,9 +599,9 @@ class TestDialoguePlacement(unittest.TestCase):
                 except UnsupportedDialogueScript:
                     graphs[name] = 'unsupported'
         counts_by_kind = Counter(graphs.values())
-        self.assertEqual(counts_by_kind['page'], 334)
+        self.assertEqual(counts_by_kind['page'], 335)
         self.assertEqual(counts_by_kind['no-page'], 5)
-        self.assertEqual(counts_by_kind['unsupported'], 19)
+        self.assertEqual(counts_by_kind['unsupported'], 18)
 
     def test_a_second_npc_dialogue_re_enters(self):
         """The reply path works for a non-Zemfira NPC, end to end.
@@ -856,6 +856,32 @@ class TestDialoguePlacement(unittest.TestCase):
         reachable = {m for m in placed_members
                      if 'l1_2.p396_tipograf_leader' in m.lower()}
         self.assertEqual(len(reachable), 1)
+
+
+    def test_a_call_operand_predicate_reaches_its_page(self):
+        """`l11.p522_desperados` compares an inline reputation call.
+
+        Six packaged rows use `RS_GetPersonParameterI("Hero","REPUTATION")` as a
+        comparison operand; with the supplied value 47 the desperados page is
+        10001 with replies (10003, 10004, 10006). Before the operand support the
+        graph stopped at `unsupported predicate operands`.
+        """
+        from cs_dialogue import evaluate_supported_dialogue
+        from cs_reader import read_cs
+        from save_reader import load_vars, load_world
+
+        saves = os.path.join(os.path.dirname(BASE), 'Saves')
+        _tag, world = load_world(open(os.path.join(saves, 'slot1.sav'), 'rb').read())
+        _count, rows = load_vars(world)
+        state = {name: float(value) for name, value, _flags in rows}
+        state['LastPhrase'] = 0.0
+        state['LastAnswer'] = 0.0
+        nodes = read_cs(self.scripts.read(
+            'scripts\\dialogs\\l11_1\\l11.p522_desperados.d522.age.cs'))['nodes']
+        result = evaluate_supported_dialogue(
+            nodes, dict(state), person_parameters={'REPUTATION': state['slava']})
+        self.assertEqual(result['phrase_key'], 10001)
+        self.assertEqual(tuple(result['reply_keys']), (10003, 10004, 10006))
 
 
 if __name__ == '__main__':

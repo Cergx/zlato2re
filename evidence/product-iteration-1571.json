@@ -1,0 +1,45 @@
+{
+ "cycle": "RE-C129",
+ "iteration": 1571,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-call-operand-predicates",
+ "recorded_utc": "2026-11-02T20:40:51+00:00",
+ "outcome": "COMPLETED",
+ "change": "A command call may now be a comparison operand: the evaluator resolves tag-48 operands through the same person-parameter contract as the tag-50 arm (tag 23/24/15/48), comparing both sides. Six packaged rows (l11.p522_desperados) that refused with `unsupported predicate operands` now evaluate.",
+ "operand_census": {
+  "predicate operand tags that are not name/number/predicate": {"15": 217, "21": 24, "6": 11, "48": 8, "8": 1},
+  "tag48_sites": [
+   ["scripts\\dialogs\\l11_1\\l11.p522_desperados.d522.age.cs", [926, 939, 950, 963, 974, 985], "tag 10/11 over RS_GetPersonParameterI('Hero','REPUTATION')"],
+   ["scripts\\dialogs\\l4_1\\l4_2.p312_near_vine_guardian.d312.age.cs", [228, 253], "tag 0 over a tag-48 with command id 0 — still refused"]
+  ],
+  "tag8_site": ["scripts\\dialogs\\l1_1\\l1_2.p402_sister_of_mercy_leader.d402.age.cs", 459, "operand tag 8, still refused"]
+ },
+ "product": {
+  "files": ["replay/cs_dialogue.py"],
+  "helpers": "_person_parameter_value (shared with the tag-50 arm; native unknown-name 0.0) and _operand_value (23 = state name, 24 = number, 15 = second child, 48 = call)",
+  "call_operand_rule": "only RS_GET_PERSON_PARAMETER_I is accepted as an inline call operand; any other command raises `unsupported predicate call <id>`",
+  "predicate_change": "both operands are resolved through _operand_value; a None operand still raises `unsupported predicate operands`",
+  "tests": [
+   "tests/test_cscript_dialogue_subset.py::TestCallOperandsInPredicates (3): 47 > 40 takes the true branch, 47 > 80 takes the false branch, another command stays refused",
+   "tests/test_dialogue_placement.py::test_a_call_operand_predicate_reaches_its_page: desperados page 10001, replies (10003, 10004, 10006)"
+  ],
+  "floors": "cscript_dialogue_subset 36 -> 39; dialogue_placement 22 -> 23"
+ },
+ "corpus": {
+  "no_parameter_inputs": "252 graphs / 730 pages (unchanged); the desperados row moves from 'unsupported predicate operands' to 'no person parameter source for REPUTATION', so that holdout count is 57 -> 58",
+  "with_person_parameters": "290 -> 291 graphs / 829 -> 830 pages",
+  "with_full_inputs": "334 -> 335 graphs / 832 -> 833 pages; unsupported 19 -> 18",
+  "pins_updated": "the measured counts in the corpus tests were updated with the cause recorded; no wording or incidental-behaviour pin was touched"
+ },
+ "verification": {
+  "targeted": "tests.test_cscript_dialogue_subset + tests.test_dialogue_placement: 62 tests OK",
+  "suite": "python tests/run_all.py TOTAL 752 tests OK (was 748)",
+  "no_runtime_side_effects": "packaged reads and unit tests only"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1571,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
