@@ -201,11 +201,30 @@ def native_reentry_state(page_keys, selected_key):
     return {'LastPhrase': float(keys[0]), 'LastAnswer': float(selected_key)}
 
 
+def hero_parameters(world):
+    """The saved Hero sheet keyed by the native `RS_GetPersonParameterI` names.
+
+    `read_hero_sheet` locates the client's own sheet in the BT_HERO root object
+    and fails closed when the record is missing or ambiguous, so these are saved
+    values. The native reader 0x140404F0 resolves INTELLIGENCE to the manager
+    method 0x1400D4C0, which computes the person's stat; the saved sheet carries
+    the same seven attributes the client displays, so a supplied sheet value is
+    a measured save field and never an invented statistic.
+    """
+    from hero_record import ATTRIBUTE_DWORDS, read_hero_sheet
+
+    sheet = read_hero_sheet(world)
+    names = ('strength', 'constitution', 'dexterity', 'perception',
+             'intelligence', 'wisdom', 'luck')
+    return {name.upper(): float(sheet[ATTRIBUTE_DWORDS[name]])
+            for name in names}
+
+
 def placed_dialogue_page(pak_scripts, entry, save_rows, person_parameters=None,
                          state_overrides=None, party_members=(),
                          item_counts=None, level_persons=None,
                          dialog_enabled=None, random_seed=None,
-                         days_from_beginning=None):
+                         days_from_beginning=None, hero_sheet_parameters=None):
     """Calculate the page of ANY placed person's authored dialogue.
 
     The generic counterpart of `zemfira_calculated_page`: the entry names the
@@ -231,9 +250,11 @@ def placed_dialogue_page(pak_scripts, entry, save_rows, person_parameters=None,
             raise DialogueEntryError('session state override %r is not an '
                                      'entry input' % name)
         state[name] = float(value)
+    parameters = dict(hero_sheet_parameters or {})
+    parameters.update(person_parameters or {})
     return evaluate_supported_dialogue(parsed['nodes'], state,
                                        party_members=party_members,
-                                       person_parameters=person_parameters,
+                                       person_parameters=parameters,
                                        item_counts=item_counts,
                                        level_persons=level_persons,
                                        dialog_enabled=dialog_enabled,

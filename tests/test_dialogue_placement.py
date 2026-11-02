@@ -375,7 +375,8 @@ class TestDialoguePlacement(unittest.TestCase):
         eight graphs fail-closed at 331 / 829. Neither figure claims the native
         value for dialog 2, which the save does not carry.
         """
-        from dialogue_entry import hero_item_counts, placed_dialogue_page
+        from dialogue_entry import (hero_item_counts, hero_parameters,
+                                    placed_dialogue_page)
         from save_reader import load_vars, load_world
 
         saves = os.path.join(os.path.dirname(BASE), 'Saves')
@@ -385,6 +386,7 @@ class TestDialoguePlacement(unittest.TestCase):
         parameters = {'REPUTATION': stored['slava']}
         counts = hero_item_counts(world, Pak(os.path.join(BASE, 'sdb.pak')))
         persons = level_person_names(self.levels)
+        sheet = hero_parameters(world)
 
         def measure(dialog_enabled):
             graphs, pages = {}, 0
@@ -410,21 +412,23 @@ class TestDialoguePlacement(unittest.TestCase):
                                 self.scripts, entry, save_rows,
                                 person_parameters=parameters, item_counts=counts,
                                 level_persons=persons,
-                                dialog_enabled=dialog_enabled)['phrase_key'])
+                                dialog_enabled=dialog_enabled,
+                                hero_sheet_parameters=sheet)['phrase_key'])
                         except Exception as exc:            # noqa: BLE001
                             graphs[name] = ('fail', str(exc)[:48])
                     if graphs[name][0] == 'ok':
                         pages += 1
             return (sum(1 for g in graphs.values() if g[0] == 'ok'), pages)
 
-        self.assertEqual(measure(None), (338, 838))
-        self.assertEqual(measure({2: 100.0}), (342, 842))
+        self.assertEqual(measure(None), (339, 839))
+        self.assertEqual(measure({2: 100.0}), (343, 843))
         # The native arm normalises a percentage, so 1% and 100% agree.
-        self.assertEqual(measure({2: 1.0}), (342, 842))
+        self.assertEqual(measure({2: 1.0}), (343, 843))
 
     def test_a_second_npc_page_resolves_to_packaged_text(self):
         """Алфей's page is a real page: phrase and replies have packaged text."""
-        from dialogue_entry import hero_item_counts, placed_dialogue_page
+        from dialogue_entry import (hero_item_counts, hero_parameters,
+                                    placed_dialogue_page)
         from sdb_text import phrase_by_key
         from save_reader import load_vars, load_world
 
@@ -455,7 +459,8 @@ class TestDialoguePlacement(unittest.TestCase):
         rather than against itself: a page naming a key the game does not carry
         would be a fabricated page.
         """
-        from dialogue_entry import hero_item_counts, placed_dialogue_page
+        from dialogue_entry import (hero_item_counts, hero_parameters,
+                                    placed_dialogue_page)
         from sdb_text import phrase_by_key
         from save_reader import load_vars, load_world
 
@@ -490,7 +495,8 @@ class TestDialoguePlacement(unittest.TestCase):
                         page = placed_dialogue_page(
                             self.scripts, entry, save_rows,
                             person_parameters=parameters, item_counts=counts,
-                            level_persons=persons, dialog_enabled={2: 100.0})
+                            level_persons=persons, dialog_enabled={2: 100.0},
+                            hero_sheet_parameters=hero_parameters(world))
                         graphs[name] = ('ok', page['phrase_key'],
                                         tuple(page['reply_keys']))
                     except Exception as exc:            # noqa: BLE001
@@ -503,7 +509,7 @@ class TestDialoguePlacement(unittest.TestCase):
                     text = phrase_by_key(phrases, key)
                     if text is None or not text.strip():
                         missing += 1
-        self.assertEqual(pages, 842)
+        self.assertEqual(pages, 843)
         self.assertEqual(missing, 0)
 
     def test_session_state_selects_the_page(self):
@@ -552,14 +558,15 @@ class TestDialoguePlacement(unittest.TestCase):
             page(1.0)
 
     def test_the_remaining_outcomes_are_classified(self):
-        """342 graphs page, 6 answer with no page, 10 hit a named limit.
+        """343 graphs page, 6 answer with no page, 9 hit a named limit.
 
         The split matters: "no page" is the graph's own answer for the state it
         was given, while "unsupported" is a recovered-subset limit. Folding them
         together would either hide a limit or dress a limit up as game behaviour.
         """
         from cs_dialogue import NoDialoguePage, UnsupportedDialogueScript
-        from dialogue_entry import hero_item_counts, placed_dialogue_page
+        from dialogue_entry import (hero_item_counts, hero_parameters,
+                                    placed_dialogue_page)
         from save_reader import load_vars, load_world
 
         saves = os.path.join(os.path.dirname(BASE), 'Saves')
@@ -592,16 +599,17 @@ class TestDialoguePlacement(unittest.TestCase):
                     placed_dialogue_page(self.scripts, entry, save_rows,
                                          person_parameters=parameters,
                                          item_counts=counts, level_persons=persons,
-                                         dialog_enabled={2: 100.0})
+                                         dialog_enabled={2: 100.0},
+                                         hero_sheet_parameters=hero_parameters(world))
                     graphs[name] = 'page'
                 except NoDialoguePage:
                     graphs[name] = 'no-page'
                 except UnsupportedDialogueScript:
                     graphs[name] = 'unsupported'
         counts_by_kind = Counter(graphs.values())
-        self.assertEqual(counts_by_kind['page'], 342)
+        self.assertEqual(counts_by_kind['page'], 343)
         self.assertEqual(counts_by_kind['no-page'], 6)
-        self.assertEqual(counts_by_kind['unsupported'], 10)
+        self.assertEqual(counts_by_kind['unsupported'], 9)
 
     def test_a_second_npc_dialogue_re_enters(self):
         """The reply path works for a non-Zemfira NPC, end to end.
@@ -948,6 +956,44 @@ class TestDialoguePlacement(unittest.TestCase):
             self.assertIn('is not the hero', str(caught.exception))
             self.assertIn(owner.split('.')[-1].split('_')[0].lower(),
                           str(caught.exception).lower().replace('_', ' '))
+
+
+    def test_the_saved_hero_sheet_answers_an_attribute_parameter(self):
+        """`RS_GetPersonParameterI('Hero','INTELLIGENCE')` reads the saved sheet.
+
+        The native reader 0x140404F0 resolves INTELLIGENCE to the manager method
+        0x1400D4C0, so the value is a person statistic. `read_hero_sheet` locates
+        the client's own sheet in the BT_HERO root object and fails closed when it
+        is missing or ambiguous, so supplying it is a measured save field. The
+        `l1_3` row `l1.p618_svet_1zav` needs exactly that value: with the sheet it
+        answers page 2061 (reply 2063), without it the port keeps the named
+        refusal instead of inventing a statistic.
+        """
+        from cs_dialogue import UnsupportedDialogueScript
+        from dialogue_entry import (hero_item_counts, hero_parameters,
+                                    placed_dialogue_page)
+        from save_reader import load_vars, load_world
+
+        saves = os.path.join(os.path.dirname(BASE), 'Saves')
+        _tag, world = load_world(open(os.path.join(saves, 'slot1.sav'), 'rb').read())
+        _count, save_rows = load_vars(world)
+        stored = {name: float(value) for name, value, _flags in save_rows}
+        sheet = hero_parameters(world)
+        self.assertEqual(sheet['INTELLIGENCE'], 9.0)
+        common = dict(person_parameters={'REPUTATION': stored['slava']},
+                      item_counts=hero_item_counts(
+                          world, Pak(os.path.join(BASE, 'sdb.pak'))),
+                      level_persons=level_person_names(self.levels),
+                      dialog_enabled={2: 100.0})
+        entry = placed_person_entry(self.levels, self.scripts, 'l1_3',
+                                    position=(276, 114))
+        page = placed_dialogue_page(self.scripts, entry, save_rows,
+                                    hero_sheet_parameters=sheet, **common)
+        self.assertEqual(page['phrase_key'], 2061)
+        self.assertEqual(tuple(page['reply_keys']), (2063,))
+        with self.assertRaises(UnsupportedDialogueScript) as caught:
+            placed_dialogue_page(self.scripts, entry, save_rows, **common)
+        self.assertIn("'INTELLIGENCE'", str(caught.exception))
 
 
 if __name__ == '__main__':

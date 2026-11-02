@@ -44,3 +44,36 @@ Guidance for the review: either model packaged item transfers explicitly
 (order-dependent state, a real design decision) or take a page-widening slice
 that packaging or save data decides statically.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1578, "iteration_id": "Iteration1578", "cycle_id": "RE-C131", "started_utc": "2026-11-02T22:22:00.624476+00:00"} -->
+
+<!-- re-report {"iteration": 1578, "iteration_id": "Iteration1578", "cycle_id": "RE-C131", "outcome": "completed", "body_sha256": "7ed6f3c496dc25e37581ac0d2fb2f081fd646608a85672a8892d64b55954bc93"} -->
+# Iteration1578 — RE-C131 r1 (Hero sheet as a person-parameter source)
+
+Intended: give the `person parameter 'INTELLIGENCE'` refusal a real source.
+
+Actual (static binding + product change + tests):
+- the reader `0x140404F0` compares twelve names; INTELLIGENCE matches at
+  `0x140405A3` (literal `0x14091824`) and its arm at `0x140405D1` jumps to
+  `0x140408E5`, which calls the manager method `0x1400D4C0` with the person.
+- `0x1400D4C0` reads `[person+0x60]` and combines it through `0x14007FB0` (id 10)
+  and `0x1400619C` — a computed person statistic, not a raw member, so binding the
+  formula statically is a separate task.
+- the value itself is saved: `replay/hero_record.py` decodes the client's own
+  sheet from the BT_HERO root record (seven attributes, intelligence index 4) and
+  fails closed when it is missing or ambiguous. New
+  `dialogue_entry.hero_parameters(world)` returns those seven attributes, and
+  `placed_dialogue_page` / `open_placed_dialogue` accept
+  `hero_sheet_parameters`, which merge under caller-supplied values.
+- effect: `l1_3 (276,114)` `l1.p618_svet_1zav` now answers page **2061**
+  (reply 2063); without the sheet it still refuses with the named message. Corpus
+  342/842 -> **343/843**, failures 10 -> 9; items-only 338/838 -> 339/839.
+- verification: one new placement test (sheet value, page, reply, refusal), the
+  three corpus harnesses now supply the sheet, 26 placement tests OK, full suite
+  **759 OK** (was 758), floor 25 -> 26.
+
+Next (1579): the remaining 9 unsupported outcomes — three are random ranges with no
+supplied seed (a caller contract, not a missing rule), four are the non-hero item
+owners, one was this parameter, so the next slice should be chosen from what is
+still undecided rather than from the count alone.
+<!-- /re-report -->

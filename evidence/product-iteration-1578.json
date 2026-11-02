@@ -1,0 +1,41 @@
+{
+ "cycle": "RE-C131",
+ "iteration": 1578,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-hero-sheet-parameter",
+ "recorded_utc": "2026-11-02T22:37:13+00:00",
+ "outcome": "COMPLETED",
+ "change": "`RS_GetPersonParameterI` person statistics now have a real save source: the Hero's own sheet inside the BT_HERO root object. `dialogue_entry.hero_parameters` exposes the seven attributes, `placed_dialogue_page`/`open_placed_dialogue` accept them through `hero_sheet_parameters`, and caller-supplied values still win. The `l1_3` row `l1.p618_svet_1zav` answers page 2061 (reply 2063); without the sheet it keeps the named refusal.",
+ "static_evidence": {
+  "reader": "0x140404F0 compares the twelve parameter names; INTELLIGENCE matches at 0x140405A3 against 0x14091824",
+  "intelligence_arm": "0x140405D1 jumps to 0x140408E5: push person, ecx = [0x14088E00] manager, call 0x1400D4C0, then fild to double",
+  "getter": "0x1400D4C0 reads [person+0x60] with fild and combines it through 0x14007FB0 (id 10) and 0x1400619C, i.e. a computed person statistic rather than a raw member",
+  "source": "the same seven attributes the client displays are saved in the BT_HERO root record (replay/hero_record.py ATTRIBUTE_DWORDS: intelligence index 4), which read_hero_sheet locates and validates, failing closed when the record is missing or ambiguous"
+ },
+ "product": {
+  "files": ["replay/dialogue_entry.py", "replay/placed_dialogue.py"],
+  "api": "dialogue_entry.hero_parameters(world) -> {'STRENGTH': 8.0, 'CONSTITUTION': 11.0, 'DEXTERITY': 20.0, 'PERCEPTION': 13.0, 'INTELLIGENCE': 9.0, 'WISDOM': 7.0, 'LUCK': 11.0}; placed_dialogue_page(..., hero_sheet_parameters=None) merges the sheet under caller person_parameters",
+  "tests": [
+   "tests/test_dialogue_placement.py::test_the_saved_hero_sheet_answers_an_attribute_parameter pins the sheet value, page 2061, reply 2063 and the refusal without the sheet",
+   "the three corpus harnesses now supply the sheet, with counts updated to the measured values"
+  ],
+  "floors": "test_dialogue_placement.py 25 -> 26"
+ },
+ "corpus_measured": {
+  "with_dialog_enabled": "342/842 -> 343/843; failures 10 -> 9",
+  "items_only": "338/838 -> 339/839",
+  "none": "338/838 -> 339/839",
+  "svet_1zav_row": "l1_3 (276,114) `l1.p618_svet_1zav.d618` -> page 2061"
+ },
+ "verification": {
+  "targeted": "26 placement tests OK",
+  "suite": "python tests/run_all.py TOTAL 759 tests OK (was 758)",
+  "no_runtime_side_effects": "pak and save reads, unit tests only"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1578,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
