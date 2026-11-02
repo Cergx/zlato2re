@@ -1,0 +1,43 @@
+{
+ "cycle": "RE-C129",
+ "iteration": 1572,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-tag21-literal-operand",
+ "recorded_utc": "2026-11-02T20:56:12+00:00",
+ "outcome": "COMPLETED",
+ "change": "Tag 21 is accepted as a numeric comparison operand. It shares the tag-24 8-byte numeric payload; the packaged set is 37 nodes (36 x 0.0, one x 1.0) across 20 members, and 24 of them appear as predicate operands. The evaluator now reads them as numbers instead of refusing the graph.",
+ "evidence": {
+  "tag21_nodes": 37,
+  "values": {"0.0": 36, "1.0": 1},
+  "members": 20,
+  "predicate_operand_occurrences": 24,
+  "payload": "pass1 maps tags 21 and 24 to the same 8-byte numeric record kind",
+  "rule": "_operand_value and _comparison_value accept tag 21 exactly like tag 24; any non-finite value still fails closed"
+ },
+ "corpus_measured_after_the_change": {
+  "no_sources": "256 graphs / 736 pages (was 252 / 730); reputation holdout 58, item-source holdout 23",
+  "person_parameters": "295 graphs / 785 pages (was 291 / 779)",
+  "person_parameters_items_persons": "337 graphs / 837 pages (was 332 / 830); 'unsupported predicate operands' is now 0",
+  "with_dialog_enabled": "340 graphs / 840 pages (was 335 / 833); outcome split page 340 / no-page 5 / unsupported 13 (unsupported was 18)"
+ },
+ "product": {
+  "file": "replay/cs_dialogue.py",
+  "tests": [
+   "tests/test_cscript_dialogue_subset.py::TestTag21LiteralOperand: `flag == tag21(1.0)` takes the true branch",
+   "pinned corpus counts updated with the measured cause in tests/test_dialogue_placement.py"
+  ],
+  "floors": "cscript_dialogue_subset 39 -> 40"
+ },
+ "verification": {
+  "targeted": "63 tests OK across the two evaluator files",
+  "suite": "python tests/run_all.py TOTAL 753 tests OK (was 752)",
+  "file_integrity": "tests/test_dialogue_placement.py parses (AST: one class, 24 methods, 888 lines) and runs 23 tests OK; the concern about truncation is not reproducible",
+  "no_runtime_side_effects": "packaged reads and unit tests only"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1572,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

@@ -174,7 +174,7 @@ class TestDialoguePlacement(unittest.TestCase):
         The predicate reads the script variable table; presence in the state
         derived from the save is therefore the rule, and the old seven-name read
         allowlist refused a second NPC's dialogue outright. With the rule fixed,
-        730 of the 863 entry rows evaluate to a page (252 of 358 distinct
+        736 of the 863 entry rows evaluate to a page (256 of 358 distinct
         graphs); the rest fail on named evaluator limits, which are pinned here
         so a silent widening or narrowing is visible.
         """
@@ -216,8 +216,8 @@ class TestDialoguePlacement(unittest.TestCase):
                 else:
                     reason_rows[graphs[name][1]] += 1
         self.assertEqual(len(graphs), 358)
-        self.assertEqual(sum(1 for g in graphs.values() if g[0] == 'ok'), 252)
-        self.assertEqual(pages, 730)
+        self.assertEqual(sum(1 for g in graphs.values() if g[0] == 'ok'), 256)
+        self.assertEqual(pages, 736)
         # Without a person-parameter source the getter fails closed, so the
         # dominant hold-out is now that explicit refusal (see the parameter-arm
         # test for what supplying the value unlocks).
@@ -269,12 +269,12 @@ class TestDialoguePlacement(unittest.TestCase):
                     pages += 1
                 else:
                     reason_rows[graphs[name][1]] += 1
-        self.assertEqual(sum(1 for g in graphs.values() if g[0] == 'ok'), 291)
-        self.assertEqual(pages, 779)
+        self.assertEqual(sum(1 for g in graphs.values() if g[0] == 'ok'), 295)
+        self.assertEqual(pages, 785)
         # The `slava` hold-out is gone. Without item counts the item arms fail
         # closed, so the dominant hold-out is now that explicit refusal.
         self.assertNotIn("unsupported call result target 'slava'", reason_rows)
-        self.assertEqual(reason_rows["no item count source for 'MON_1_0_1'"], 29)
+        self.assertEqual(reason_rows["no item count source for 'MON_1_0_1'"], 30)
         self.assertEqual(sum(reason_rows.values()), 863 - pages)
 
     def test_hero_item_counts_join_the_wallet_to_technical_names(self):
@@ -342,12 +342,12 @@ class TestDialoguePlacement(unittest.TestCase):
                     pages += 1
                 else:
                     reason_rows[graphs[name][1]] += 1
-        self.assertEqual(sum(1 for g in graphs.values() if g[0] == 'ok'), 332)
-        self.assertEqual(pages, 830)
+        self.assertEqual(sum(1 for g in graphs.values() if g[0] == 'ok'), 337)
+        self.assertEqual(pages, 837)
         # Seven rows still carry an operand the evaluator refuses (tag-8,
         # tag-21 and tag-6 operand classes measured in the census); the
         # desperados inline-call rows are no longer among them.
-        self.assertEqual(reason_rows['unsupported predicate operands'], 7)
+        self.assertEqual(reason_rows['unsupported predicate operands'], 0)
         self.assertEqual(sum(reason_rows.values()), 863 - pages)
 
     def test_the_exists_arm_asks_the_levels_placement(self):
@@ -417,10 +417,10 @@ class TestDialoguePlacement(unittest.TestCase):
                         pages += 1
             return (sum(1 for g in graphs.values() if g[0] == 'ok'), pages)
 
-        self.assertEqual(measure(None), (332, 830))
-        self.assertEqual(measure({2: 100.0}), (335, 833))
+        self.assertEqual(measure(None), (337, 837))
+        self.assertEqual(measure({2: 100.0}), (340, 840))
         # The native arm normalises a percentage, so 1% and 100% agree.
-        self.assertEqual(measure({2: 1.0}), (335, 833))
+        self.assertEqual(measure({2: 1.0}), (340, 840))
 
     def test_a_second_npc_page_resolves_to_packaged_text(self):
         """Алфей's page is a real page: phrase and replies have packaged text."""
@@ -503,7 +503,7 @@ class TestDialoguePlacement(unittest.TestCase):
                     text = phrase_by_key(phrases, key)
                     if text is None or not text.strip():
                         missing += 1
-        self.assertEqual(pages, 833)
+        self.assertEqual(pages, 840)
         self.assertEqual(missing, 0)
 
     def test_session_state_selects_the_page(self):
@@ -552,7 +552,7 @@ class TestDialoguePlacement(unittest.TestCase):
             page(1.0)
 
     def test_the_remaining_outcomes_are_classified(self):
-        """335 graphs page, 5 answer with no page, 18 hit a named limit.
+        """340 graphs page, 5 answer with no page, 13 hit a named limit.
 
         The split matters: "no page" is the graph's own answer for the state it
         was given, while "unsupported" is a recovered-subset limit. Folding them
@@ -599,9 +599,9 @@ class TestDialoguePlacement(unittest.TestCase):
                 except UnsupportedDialogueScript:
                     graphs[name] = 'unsupported'
         counts_by_kind = Counter(graphs.values())
-        self.assertEqual(counts_by_kind['page'], 335)
+        self.assertEqual(counts_by_kind['page'], 340)
         self.assertEqual(counts_by_kind['no-page'], 5)
-        self.assertEqual(counts_by_kind['unsupported'], 18)
+        self.assertEqual(counts_by_kind['unsupported'], 13)
 
     def test_a_second_npc_dialogue_re_enters(self):
         """The reply path works for a non-Zemfira NPC, end to end.

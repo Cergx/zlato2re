@@ -190,7 +190,7 @@ def _comparison_value(nodes, node):
     evaluating the left child and returning the SECOND child's value, so the
     comparison reads the second child's number.
     """
-    if node.tag == 24:
+    if node.tag in (21, 24):
         return node.f64
     if node.tag != 15:
         return None
@@ -198,7 +198,7 @@ def _comparison_value(nodes, node):
     if second is None:
         return None
     target = nodes[second]
-    if target.tag != 24:
+    if target.tag not in (21, 24):
         return None
     return target.f64
 
@@ -215,7 +215,10 @@ def _operand_value(nodes, node, state, person_parameters):
         if name not in state:
             raise UnsupportedDialogueScript('absent state variable %r' % name)
         return state[name]
-    if node.tag == 24:
+    # Tag 21 shares the tag-24 payload shape (an 8-byte numeric literal); the
+    # packaged set is 37 nodes and every value is 0.0 or 1.0, so it reads as a
+    # number and not as a separate operand kind.
+    if node.tag in (21, 24):
         return node.f64
     if node.tag == 15:
         return _comparison_value(nodes, node)

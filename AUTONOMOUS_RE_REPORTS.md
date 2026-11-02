@@ -45,3 +45,34 @@ Actual (product change + tests):
 Next (1572): the remaining tag-8 / tag-21 / tag-6 operand classes, each needing
 its own evidence; none of them is guessed here.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1572, "iteration_id": "Iteration1572", "cycle_id": "RE-C129", "started_utc": "2026-11-02T20:42:11.124536+00:00"} -->
+
+<!-- re-report {"iteration": 1572, "iteration_id": "Iteration1572", "cycle_id": "RE-C129", "outcome": "completed", "body_sha256": "e15189b773ee6628d01be606cfdc47ed23e24f998dcfcfe798af0daf60d17822"} -->
+# Iteration1572 — RE-C129 r1 (tag-21 literal operand)
+
+Intended: bind the remaining decidable operand classes or record why they stay
+refused.
+
+Actual (product change + tests):
+- **tag 21** is a numeric literal: 37 packaged nodes (36 × 0.0, one × 1.0) across
+  20 members, and pass1 maps tags 21 and 24 to the same 8-byte numeric record.
+  24 of them appear as predicate operands.
+- the evaluator now accepts tag 21 exactly like tag 24 in `_operand_value` and in
+  the tag-15 second-child rule; non-finite values still fail closed.
+- measured corpus effect: no sources 252/730 -> **256/736**; person parameters
+  291/779 -> **295/785**; parameters + item counts + persons 332/830 ->
+  **337/837**; with dialog enabled 335/833 -> **340/840**, and the outcome split
+  is now page 340 / no-page 5 / **unsupported 13** (was 18). The corpus pins were
+  updated with this cause recorded.
+- still refused, each for a measured reason: tag 6 (11 operand sites) and tag 8
+  (1 site) are two-child operators whose sense is not established, and two
+  `near_vine_guardian` predicates carry a tag-48 with command id 0.
+- verification: one new synthetic test, 63 targeted tests OK, full suite
+  **753 OK** (was 752), floor 39 -> 40. `tests/test_dialogue_placement.py` parses
+  (AST: one class, 24 methods, 888 lines) and runs 23 tests OK; the reported
+  truncation is not reproducible.
+
+Next (1573): tag 6 / tag 8 operator senses need their own evidence, or the cycle
+closes on the two classes bound so far (inline call operands, tag-21 literals).
+<!-- /re-report -->

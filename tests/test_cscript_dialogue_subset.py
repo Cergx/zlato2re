@@ -1149,5 +1149,38 @@ class TestCallOperandsInPredicates(unittest.TestCase):
         self.assertIn('unsupported predicate call', str(caught.exception))
 
 
+class TestTag21LiteralOperand(unittest.TestCase):
+    """Tag 21 shares the tag-24 numeric payload (37 packaged nodes, 0.0/1.0).
+
+    The packaged set is small and every value is 0 or 1, so the operand reads as
+    a number; treating it as anything else would leave 24 predicate operands
+    refused for no measured reason.
+    """
+
+    def test_tag21_compares_as_its_number(self):
+        def node(kind, value=None, text=None, links=None):
+            return SimpleNamespace(tag=kind, f64=value, s=text, dword=links or {})
+
+        nodes = [
+            node(7, links={0x10: ('node', 1), 0x14: ('node', 2),
+                           0x0C: ('node', 3), 0x08: ('node', 4)}),
+            node(23, text=b'flag'),
+            node(21, 1.0),
+            node(50, links={0x10: ('node', 5), 0x14: ('node', 6),
+                            0x0C: ('node', 8), 0x08: ('node', 8)}),
+            node(50, links={0x10: ('node', 5), 0x14: ('node', 7),
+                            0x0C: ('node', 8), 0x08: ('node', 8)}),
+            node(23, text=b'result'),
+            node(48, float(0x01000004), links={0x18: ('node', 9)}),
+            node(48, float(0x01000004), links={0x18: ('node', 10)}),
+            node(49),
+            node(24, 111.0),
+            node(24, 222.0),
+        ]
+        state = {'LastPhrase': 0.0, 'LastAnswer': 0.0, 'flag': 1.0}
+        self.assertEqual(
+            evaluate_supported_dialogue(nodes, dict(state))['phrase_key'], 111)
+
+
 if __name__ == '__main__':
     unittest.main()
