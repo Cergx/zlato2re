@@ -1,0 +1,24 @@
+{
+ "cycle": "RE-C124",
+ "iteration": 1554,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-viewer-consumer",
+ "recorded_utc": "2026-11-03T04:55:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "The missing consumer now exists: `replay/placed_dialogue.py` publishes any placed person's page through the SAME `DialogueDelivery` / `DialoguePresentation` machinery the Zemfira route uses, and a test runs the whole loop for Алфей.",
+ "acceptance": {
+  "consumer": {"module": "replay/placed_dialogue.py",
+               "functions": {"placed_dialogue_view(entry, page, texts)": "viewer content: speaker, phrase line and numbered reply lines, `selectable_keys`; a key without packaged text fails closed",
+                             "present_placed_dialogue(presentation, delivery, view)": "publishes through `delivery.page(...)` + `presentation.receive(...)` and refuses any result other than DISPLAYED/UNCHANGED",
+                             "open_placed_dialogue(...)": "entry → page → view, with every session input passed explicitly",
+                             "choose_placed_reply(view, key)": "`native_reentry_state` on the view's key list"},
+               "shared_path": "no parallel machinery: the same delivery generation headers and the same presentation scope the Zemfira route uses"},
+  "test": {"file": "tests/test_placed_dialogue.py", "checks": 3, "floor": 3,
+           "asserts": ["control: the packaged text table is populated (a blind map would fail every page and prove nothing)",
+                       "Алфей's page 13762 through the presentation path: DISPLAYED, generation 0→1, presentation content is the view",
+                       "reply 13763 re-enters to page 13765 and is DISPLAYED through the same presentation, reply 13764 refuses because it carries a close request and no phrase"]},
+  "note": "the viewer's Tk keybinding is NOT wired this iteration; what is proven is that the viewer's own publishing objects accept a second NPC's page end to end"
+ },
+ "state_integrity": {"recorded_at_iteration": 1554, "state_lesson_count": 136, "state_max_lesson": 136}
+}

@@ -121,3 +121,45 @@ Corpus unchanged by the widening: 334 page / 5 no-page / 19 unsupported graphs,
 `test_a_second_npc_dialogue_re_enters` pins all four observations. Suite **727 OK**,
 floor 17.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1554, "iteration_id": "Iteration1554", "cycle_id": "RE-C124", "started_utc": "2026-11-02T04:45:21.685737+00:00"} -->
+
+<!-- re-report {"iteration": 1554, "iteration_id": "Iteration1554", "cycle_id": "RE-C124", "outcome": "completed", "body_sha256": "59d4c7ee989dfa702e7bad0f485d05fec106b22fdae0a18b81d52bea37b9dac2"} -->
+# Iteration 1554 — RE-C124 r2: the viewer consumer exists
+
+Outcome: COMPLETED (product change; suite 727 → **730 OK**).
+
+## What was missing
+
+The r1 review said it plainly: the two-NPC loop was proven, but **no viewer
+surface consumed it**. This iteration adds that consumer.
+
+## `replay/placed_dialogue.py`
+
+| function | job |
+|---|---|
+| `placed_dialogue_view(entry, page, texts)` | viewer content — speaker, phrase line, numbered reply lines, `selectable_keys`; a key without packaged text fails closed |
+| `present_placed_dialogue(presentation, delivery, view)` | publishes through `delivery.page(...)` + `presentation.receive(...)`, refusing any result other than DISPLAYED/UNCHANGED |
+| `open_placed_dialogue(...)` | entry → page → view, every session input passed explicitly |
+| `choose_placed_reply(view, key)` | `native_reentry_state` over the view's key list |
+
+No parallel machinery: it uses the same delivery generation headers and the same
+presentation scope the Zemfira route uses.
+
+## Proven loop (Алфей)
+
+| step | observation |
+|---|---|
+| open | page **13762**, speaker «Алфей», 3 lines, selectable 13763/13764 |
+| publish | `DISPLAYED`, generation 0 → 1, presentation content is the view |
+| choose 13763 | re-enters to page **13765**, published `DISPLAYED` through the same presentation |
+| choose 13764 | refused — that branch carries a close request and no phrase, so there is no page to draw |
+
+## Honest limit
+
+The viewer's **Tk keybinding is not wired** this iteration. What is proven is that
+the viewer's own publishing objects accept a second NPC's page end to end — the
+remaining work is the key handling and the HUD hook, not the dialogue.
+
+Suite **730 OK**; floor 3 registered for the new file.
+<!-- /re-report -->

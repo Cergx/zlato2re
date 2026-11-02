@@ -87,6 +87,9 @@ FLOORS = {
     # Iteration1539: the CScript command table read from Server.dll, and the
     # evaluator constants tied to it (65 entries; RS_StartDialog exists).
     'test_command_table.py': 3,
+    # Iteration1554: a second NPC's dialogue through the viewer's own
+    # DialogueDelivery/DialoguePresentation path (open, reply, re-entry, close).
+    'test_placed_dialogue.py': 3,
     'test_inventory.py': 12,
     'test_kotar_restart.py': 4,
     'test_kotar_session_checkpoint.py': 9,

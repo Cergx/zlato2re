@@ -1,0 +1,106 @@
+"""A second NPC's dialogue through the viewer's own presentation machinery.
+
+The loop under test is the one the viewer runs: `open_placed_dialogue` builds a
+page view, `present_placed_dialogue` publishes it through `DialogueDelivery` and
+`DialoguePresentation`, a reply goes through `native_reentry_state`, and the next
+page (or the close) is published the same way. Nothing here is Zemfira-shaped:
+the person is Алфей.
+"""
+import os
+import sys
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+_ROOT = os.path.dirname(HERE)
+for path in (_ROOT, os.path.join(_ROOT, 'replay'), os.path.join(_ROOT, 'automation')):
+    if path not in sys.path:
+        sys.path.insert(0, path)
+
+from automation.host_paths import resolve_host_path
+BASE = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+
+from dialogue_delivery import DialogueDelivery  # noqa: E402
+from dialogue_entry import DialogueEntryError  # noqa: E402
+from dialogue_entry import hero_item_counts, level_person_names  # noqa: E402
+from interaction import DialoguePresentation  # noqa: E402
+from pak_reader import Pak  # noqa: E402
+from placed_dialogue import (choose_placed_reply, open_placed_dialogue,  # noqa: E402
+                             present_placed_dialogue)
+from save_reader import load_vars, load_world  # noqa: E402
+from sdb_text import phrase_by_key  # noqa: E402
+
+SAVES = os.path.join(os.path.dirname(BASE), 'Saves')
+
+
+def packaged_texts(pak_sdb):
+    """Every phrase key the game carries, so a page either has text or fails."""
+    from sdb_text import walk_sdb
+
+    payload = pak_sdb.read(r'sdb\dialogs\dialogsphrases.sdb')
+    return dict(walk_sdb(payload))
+
+
+class TestPlacedDialogueViewer(unittest.TestCase):
+
+    @classmethod
+    def setUpClass(cls):
+        cls.levels = Pak(os.path.join(BASE, 'levels.pak'))
+        cls.scripts = Pak(os.path.join(BASE, 'scripts.pak'))
+        cls.sdb = Pak(os.path.join(BASE, 'sdb.pak'))
+        _tag, world = load_world(open(os.path.join(SAVES, 'slot1.sav'), 'rb').read())
+        _count, cls.save_rows = load_vars(world)
+        cls.stored = {name: float(value) for name, value, _flags in cls.save_rows}
+        cls.parameters = {'REPUTATION': cls.stored['slava']}
+        cls.counts = hero_item_counts(world, cls.sdb)
+        cls.persons = level_person_names(cls.levels)
+        cls.texts = packaged_texts(cls.sdb)
+
+    def open(self, overrides=None):
+        return open_placed_dialogue(
+            self.levels, self.scripts, self.texts, 'l2_2_1', (39, 18),
+            self.save_rows, person_parameters=self.parameters,
+            item_counts=self.counts, level_persons=self.persons,
+            dialog_enabled={2: 100.0}, state_overrides=overrides)
+
+    def test_control_the_text_table_is_populated(self):
+        """A blind text map would fail every page and prove nothing."""
+        self.assertGreater(len(self.texts), 1000)
+        self.assertTrue(self.texts.get(13762, '').strip())
+
+    def test_alfeys_page_through_the_presentation_path(self):
+        view = self.open()
+        self.assertEqual(view['person_id'], 'L2_2.P72_Alfey')
+        self.assertEqual(view['speaker'], 'Алфей')
+        self.assertEqual(view['phrase_key'], 13762)
+        self.assertEqual(view['selectable_keys'], [13763, 13764])
+        self.assertEqual(len(view['lines']), 3)
+        self.assertTrue(view['lines'][1].startswith('1. '))
+
+        presentation = DialoguePresentation(None)
+        delivery = DialogueDelivery(0, True)
+        next_delivery, result = present_placed_dialogue(
+            presentation, delivery, view)
+        self.assertEqual(result, 'DISPLAYED')
+        self.assertEqual(next_delivery.generation, 1)
+        self.assertIs(presentation.content, view)
+
+    def test_the_reply_closes_or_reenters_through_the_same_path(self):
+        first = self.open()
+        presentation = DialoguePresentation(None)
+        delivery, _result = present_placed_dialogue(
+            presentation, DialogueDelivery(0, True), first)
+
+        reentry = choose_placed_reply(first, 13763)
+        second = self.open(reentry)
+        self.assertEqual(second['phrase_key'], 13765)
+        _delivery, result = present_placed_dialogue(presentation, delivery, second)
+        self.assertEqual(result, 'DISPLAYED')
+
+        # Reply 13764 carries a close request and no phrase, so there is no
+        # page to show: the view refuses instead of drawing an empty box.
+        with self.assertRaises(DialogueEntryError):
+            self.open(choose_placed_reply(first, 13764))
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)
