@@ -1,0 +1,44 @@
+{
+ "cycle": "RE-C124",
+ "iteration": 1557,
+ "revision": 3,
+ "group": 2,
+ "kind": "r3-slice-consumer-run",
+ "recorded_utc": "2026-11-03T05:50:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "A real viewer run executes the placed join and prints a real page; doing so exposed and fixed a shape defect in the configured save inputs.",
+ "acceptance": {
+  "run": {
+   "command": "python -m replay.input_play --slice",
+   "observation": [
+    "placed dialogue at the candidate: nobody placed within reach",
+    "placed dialogue for \u0421\u043b\u0443\u0433\u0430 \u0427\u0435\u0440\u043d\u043e\u0431\u043e\u0433\u0430 (L93_2.P292_Chernobogs_Guardian2): page 10082, replies [10086, 568]",
+    "page line: \u041c\u0435\u043d\u044f \u0436\u0434\u0435\u0442 \u0441\u0443\u0434... \u041c\u0435\u043d\u044f \u0436\u0434\u0435\u0442 \u0441\u0443\u0434..."
+   ],
+   "significance": "this is the same function the `p` key calls, executed by the viewer's own PORT_ONLY mode rather than by a test harness"
+  },
+  "defect": {
+   "symptom": "`too many values to unpack (expected 3)` inside the slice",
+   "cause": "`configured_area_save_inputs` returned the variable dict while the page builder needs `(name, value, flags)` triples",
+   "fix": "it returns the triples from `load_vars`"
+  },
+  "tests": {
+   "file": "tests/test_placed_dialogue.py",
+   "added": 1,
+   "total": 6,
+   "floor": 6,
+   "added_names": [
+    "test_a_third_level_opens_through_the_same_join"
+   ],
+   "asserts": [
+    "l93_4's first placed person with a page is \u0421\u043b\u0443\u0433\u0430 \u0427\u0435\u0440\u043d\u043e\u0431\u043e\u0433\u0430 with page 10082 and replies (10086, 568) \u2014 the same numbers the SLICE run prints"
+   ]
+  },
+  "honest_limit": "the Tk key press itself is still unobserved: the key is wired, its function is executed by a real run, but no HUD screenshot with that page exists"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1557,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

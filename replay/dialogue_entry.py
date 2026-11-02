@@ -476,9 +476,11 @@ def configured_area_save_inputs(area_key='RL_5'):
             'expected one configured %s save, found %d' % (area_key, len(matches)))
     path = (resolve_host_path('authoritative_zlato2', must_exist=True) / 'Saves'
             / matches[0].file_name)
+    from save_reader import load_vars
+
     payload = path.read_bytes()
-    magic, world = _load_world(payload)
-    rows = _save_rows_from_bytes(payload)
+    _magic, world = _load_world(payload)
+    _count, rows = load_vars(world)
     sdb_pak = Pak(str(resolve_host_path('pak_data_dir', must_exist=True) / 'sdb.pak'))
     return rows, hero_item_counts(world, sdb_pak)
 

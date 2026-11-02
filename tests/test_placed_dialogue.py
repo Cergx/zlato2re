@@ -127,6 +127,29 @@ class TestPlacedDialogueViewer(unittest.TestCase):
             self.levels, self.scripts, self.texts, 'l2_2_1', (12, 12),
             self.save_rows, self.counts, self.persons))
 
+    def test_a_third_level_opens_through_the_same_join(self):
+        """l93_4's Слуга Чернобога opens too — the join is not level-specific.
+
+        This is the case the viewer's SLICE run prints, so the test and the
+        command-line consumer observe the same page.
+        """
+        from sef_text import level_inhabitants
+
+        rows = level_inhabitants(self.levels, 'l93_4')
+        people = level_person_names(self.levels)
+        seen = []
+        for row in rows:
+            view = placed_view_at_player_pixels(
+                self.levels, self.scripts, self.texts, 'l93_4',
+                (row[1][0] * 12, row[1][1] * 9), self.save_rows, self.counts,
+                people)
+            if view is not None:
+                seen.append((view['person_id'], view['phrase_key'],
+                             tuple(view['reply_keys'])))
+                break
+        self.assertEqual(seen, [('L93_2.P292_Chernobogs_Guardian2', 10082,
+                                 (10086, 568))])
+
     def test_the_reply_closes_or_reenters_through_the_same_path(self):
         first = self.open()
         presentation = DialoguePresentation(None)

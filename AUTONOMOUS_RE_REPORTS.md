@@ -235,3 +235,44 @@ named as such rather than claimed.
 
 Suite **732 OK**; floor 5.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1557, "iteration_id": "Iteration1557", "cycle_id": "RE-C124", "started_utc": "2026-11-02T05:40:02.491659+00:00"} -->
+
+<!-- re-report {"iteration": 1557, "iteration_id": "Iteration1557", "cycle_id": "RE-C124", "outcome": "completed", "body_sha256": "dc8b3a84aa7188662c466a2b4a29f9f41a1df571719069f21bf3a738218a667c"} -->
+# Iteration 1557 — RE-C124 r3: the viewer consumes it in a real run
+
+Outcome: COMPLETED (product change; suite 732 → **733 OK**).
+
+## What the SLICE run now prints
+
+`python -m replay.input_play --slice` executes the viewer's PORT_ONLY path and now,
+after the heuristic candidate text, prints the **placed join** — the same function
+the `p` key calls:
+
+```
+placed dialogue at the candidate: nobody placed within reach
+placed dialogue for Слуга Чернобога (L93_2.P292_Chernobogs_Guardian2): page 10082, replies [10086, 568]
+   page line: Меня ждет суд... Меня ждет суд...
+```
+
+So a real viewer run produced a real placed page with real text, through
+`placed_view_at_player_pixels` — not through a test harness.
+
+## Defect found and fixed while doing it
+
+`configured_area_save_inputs` returned the variable dict while the page builder
+expects `(name, value, flags)` triples; the slice surfaced it immediately
+(`too many values to unpack`). It now returns the triples from `load_vars`.
+
+## Tests
+
+`test_a_third_level_opens_through_the_same_join` pins the same observation the SLICE
+prints: l93_4's Слуга Чернобога → page **10082**, replies **(10086, 568)**. Suite
+**733 OK**, floor 6.
+
+## Honest limit
+
+The **Tk key press** itself is still unobserved: the key is wired and the function it
+calls is executed by a real viewer run, but no screenshot of the HUD with that page
+exists yet.
+<!-- /re-report -->

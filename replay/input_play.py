@@ -6947,6 +6947,52 @@ def slice_check(pak_scripts, level, scene, out_dir=OUT_DIR):
           % (hit['x'], hit['y'], len(path)))
     for text in lines[:3]:
         print('   candidate text: %s' % text[:60])
+    # The placed join, executed here so the SLICE run exercises the same code
+    # path the viewer's key uses (`p`). Heuristic candidate text above is the
+    # port's fallback; this is the authored page of the nearest placed person.
+    try:
+        from automation.host_paths import resolve_host_path
+        from dialogue_entry import (configured_area_save_inputs,
+                                    level_person_names)
+        from pak_reader import Pak
+        from sdb_text import walk_sdb
+
+        data = resolve_host_path('pak_data_dir', must_exist=True)
+        levels = Pak(str(data / 'levels.pak'))
+        sdb = Pak(str(data / 'sdb.pak'))
+        texts = dict(walk_sdb(sdb.read(r'sdb\dialogs\dialogsphrases.sdb')))
+        rows, counts = configured_area_save_inputs('RL_5')
+        view = placed_view_at_player_pixels(
+            levels, pak_scripts, texts, level, (hit['x'], hit['y']), rows,
+            counts, level_person_names(levels))
+        if view is None:
+            print('placed dialogue at the candidate: nobody placed within reach')
+        else:
+            print('placed dialogue at the candidate: %s (%s) page %d, replies %s'
+                  % (view['display_name'], view['person_id'],
+                     view['phrase_key'], view['reply_keys']))
+        # And the authored page of a placed person of this level, at that
+        # person's own cell: the positive case for the same code path.
+        from scene_render import PERSON_UNIT
+        from sef_text import level_inhabitants
+
+        people = level_person_names(levels)
+        for row in level_inhabitants(levels, level):
+            pixels = (row[1][0] * PERSON_UNIT[0], row[1][1] * PERSON_UNIT[1])
+            try:
+                person_view = placed_view_at_player_pixels(
+                    levels, pak_scripts, texts, level, pixels, rows, counts, people)
+            except Exception:                       # noqa: BLE001
+                continue
+            if person_view is None:
+                continue
+            print('placed dialogue for %s (%s): page %d, replies %s'
+                  % (person_view['display_name'], person_view['person_id'],
+                     person_view['phrase_key'], person_view['reply_keys']))
+            print('   page line: %s' % person_view['lines'][0][:60])
+            break
+    except Exception as exc:                            # noqa: BLE001
+        print('placed dialogue at the candidate: refused (%s)' % exc)
     print('frame: %s' % shot)
     return lines
 
