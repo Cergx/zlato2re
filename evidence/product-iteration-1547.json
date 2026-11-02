@@ -1,0 +1,21 @@
+{
+ "cycle": "RE-C122",
+ "iteration": 1547,
+ "group": 2,
+ "kind": "r1-page-text-verification",
+ "recorded_utc": "2026-11-03T02:36:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "Every evaluated page is checked against the packaged text tables, and a second NPC's page is shown to be a real page with real text.",
+ "acceptance": {
+  "corpus": {"pages": 832, "missing_phrase_text": 0, "missing_reply_text": 0,
+             "reading": "the evaluator's output is verified against the game's own text tables, not against itself: a page naming a key the game does not carry would be a fabricated page, and there are none"},
+  "second_npc": {"person": "Алфей (L2_2.P72_Alfey) in l2_2_1 at (39, 18)", "page": 13762, "replies": [13763, 13764],
+                 "phrase": "Ты похож на очередного неудачника, который сам не знает, чего хочет и поэтому медленно здесь спивается.",
+                 "reply_13763": "Я знаю, чего хочу. У меня есть цель.",
+                 "reply_13764": "Я не хочу с тобой разговаривать. Пока."},
+  "tests": {"file": "tests/test_dialogue_placement.py", "added": 2, "total": 14, "floor": 14,
+            "added_names": ["test_a_second_npc_page_resolves_to_packaged_text",
+                            "test_every_evaluated_page_has_packaged_text"]}
+ },
+ "state_integrity": {"recorded_at_iteration": 1547, "state_lesson_count": 136, "state_max_lesson": 136}
+}

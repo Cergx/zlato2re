@@ -97,3 +97,42 @@ a fabricated page.
 
 Pages unchanged: **334/358** graphs, **832/863** rows. No product files touched.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1547, "iteration_id": "Iteration1547", "cycle_id": "RE-C122", "started_utc": "2026-11-02T02:21:20.513640+00:00"} -->
+
+<!-- re-report {"iteration": 1547, "iteration_id": "Iteration1547", "cycle_id": "RE-C122", "outcome": "completed", "body_sha256": "e29ac44ce36486d3eadd4f34cf73d80c15501f018251e1cff6b861466f006b1e"} -->
+# Iteration 1547 — RE-C122 r1: pages verified against the game's own text
+
+Outcome: COMPLETED (suite 721 → **723 OK**).
+
+## The check
+
+Every one of the **832** evaluated pages, and every reply key on them, was looked up
+in `sdb\dialogs\dialogsphrases.sdb`:
+
+| measure | value |
+|---|---|
+| pages | 832 |
+| phrase keys with no packaged text | **0** |
+| reply keys with no packaged text | **0** |
+
+This verifies the evaluator's output against the game's own tables rather than
+against itself — a page naming a key the game does not carry would be a fabricated
+page, and there are none.
+
+## A second NPC's page, in full
+
+Алфей (`L2_2.P72_Alfey`) in `l2_2_1` at (39, 18) — page **13762**, replies
+**13763 / 13764**:
+
+> Ты похож на очередного неудачника, который сам не знает, чего хочет и поэтому
+> медленно здесь спивается.
+>
+> 1. Я знаю, чего хочу. У меня есть цель.
+> 2. Я не хочу с тобой разговаривать. Пока.
+
+## Tests
+
+Two added, floor 14: the second NPC's page and its text, and the corpus-wide
+resolution check (832 pages, 0 missing). Suite **723 OK**.
+<!-- /re-report -->

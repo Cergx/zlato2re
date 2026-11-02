@@ -422,6 +422,90 @@ class TestDialoguePlacement(unittest.TestCase):
         # The native arm normalises a percentage, so 1% and 100% agree.
         self.assertEqual(measure({2: 1.0}), (334, 832))
 
+    def test_a_second_npc_page_resolves_to_packaged_text(self):
+        """Алфей's page is a real page: phrase and replies have packaged text."""
+        from dialogue_entry import hero_item_counts, placed_dialogue_page
+        from sdb_text import phrase_by_key
+        from save_reader import load_vars, load_world
+
+        saves = os.path.join(os.path.dirname(BASE), 'Saves')
+        _tag, world = load_world(open(os.path.join(saves, 'slot1.sav'), 'rb').read())
+        _count, save_rows = load_vars(world)
+        stored = {name: float(value) for name, value, _flags in save_rows}
+        entry = placed_person_entry(self.levels, self.scripts, 'l2_2_1',
+                                    position=(39, 18))
+        page = placed_dialogue_page(
+            self.scripts, entry, save_rows,
+            person_parameters={'REPUTATION': stored['slava']},
+            item_counts=hero_item_counts(world, Pak(os.path.join(BASE, 'sdb.pak'))),
+            level_persons=level_person_names(self.levels),
+            dialog_enabled={2: 100.0})
+        self.assertEqual(page['phrase_key'], 13762)
+        self.assertEqual(tuple(page['reply_keys']), (13763, 13764))
+        phrases = Pak(os.path.join(BASE, 'sdb.pak')).read(
+            r'sdb\dialogs\dialogsphrases.sdb')
+        self.assertTrue(phrase_by_key(phrases, 13762).strip())
+        for key in page['reply_keys']:
+            self.assertTrue(phrase_by_key(phrases, key).strip())
+
+    def test_every_evaluated_page_has_packaged_text(self):
+        """832 pages, and every phrase and reply key resolves to real text.
+
+        This is the evaluator's output checked against the packaged text tables
+        rather than against itself: a page naming a key the game does not carry
+        would be a fabricated page.
+        """
+        from dialogue_entry import hero_item_counts, placed_dialogue_page
+        from sdb_text import phrase_by_key
+        from save_reader import load_vars, load_world
+
+        saves = os.path.join(os.path.dirname(BASE), 'Saves')
+        _tag, world = load_world(open(os.path.join(saves, 'slot1.sav'), 'rb').read())
+        _count, save_rows = load_vars(world)
+        stored = {name: float(value) for name, value, _flags in save_rows}
+        parameters = {'REPUTATION': stored['slava']}
+        counts = hero_item_counts(world, Pak(os.path.join(BASE, 'sdb.pak')))
+        persons = level_person_names(self.levels)
+        phrases = Pak(os.path.join(BASE, 'sdb.pak')).read(
+            r'sdb\dialogs\dialogsphrases.sdb')
+        graphs, pages, missing = {}, 0, 0
+        for member in self.levels.by_name:
+            if not member.lower().endswith('.sef'):
+                continue
+            parts = member.replace('/', '\\').split('\\')
+            level = parts[-2] if len(parts) >= 2 else parts[-1][:-4]
+            try:
+                rows = level_inhabitants(self.levels, level, sef_name=member)
+            except Exception:
+                continue
+            for row in rows:
+                try:
+                    entry = placed_person_entry(self.levels, self.scripts, level,
+                                                position=tuple(row[1]))
+                except DialogueEntryError:
+                    continue
+                name = entry['dialogue_member']
+                if name not in graphs:
+                    try:
+                        page = placed_dialogue_page(
+                            self.scripts, entry, save_rows,
+                            person_parameters=parameters, item_counts=counts,
+                            level_persons=persons, dialog_enabled={2: 100.0})
+                        graphs[name] = ('ok', page['phrase_key'],
+                                        tuple(page['reply_keys']))
+                    except Exception as exc:            # noqa: BLE001
+                        graphs[name] = ('fail', str(exc)[:48])
+                if graphs[name][0] != 'ok':
+                    continue
+                pages += 1
+                keys = (graphs[name][1],) + graphs[name][2]
+                for key in keys:
+                    text = phrase_by_key(phrases, key)
+                    if text is None or not text.strip():
+                        missing += 1
+        self.assertEqual(pages, 832)
+        self.assertEqual(missing, 0)
+
     def test_bare_keys_split_and_are_ambiguous_where_they_are(self):
         """Bare keys are refused by construction, not by missing data."""
         _persons, _with_key, _resolved, bare = self.measured
