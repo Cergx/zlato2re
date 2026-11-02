@@ -41,3 +41,34 @@ Actual (static binding + product change + tests):
 Next (1575): the remaining `unsupported call result target 'item'` (two graphs) and
 the non-hero item owner, or whatever the review selects.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1575, "iteration_id": "Iteration1575", "cycle_id": "RE-C130", "started_utc": "2026-11-02T21:27:44.230763+00:00"} -->
+
+<!-- re-report {"iteration": 1575, "iteration_id": "Iteration1575", "cycle_id": "RE-C130", "outcome": "completed", "body_sha256": "489c9b17f20d188fc24c927ce43ba3dbf1515bf36533f7e9803a7ecebb5437ef"} -->
+# Iteration1575 — RE-C130 r1 (party-name gate target)
+
+Intended: bind the remaining `unsupported call result target 'item'` hold-outs.
+
+Actual (static binding + product change + tests):
+- the `item`-target graphs call **`RS_TestHeroHasPartyName` 0x04000009**
+  (handler 0x14041F20), not an item command. The handler pushes **3** to the
+  argument check (`0x14041F31` → `0x14038C6C`) and returns the double at
+  **0x14091560 = 0.0** when the count differs.
+- every packaged call passes **one** string (`L0.A40(b)_Sheep2`), so the native
+  gate always fails and the answer is 0.0. The port now accepts the command with
+  that measured rule; a three-argument call would raise instead of guessing the
+  comparison against the party list.
+- effect: `l5_1 (216,65)` `l5_1.p371_skotik.d371` now reaches page **2642**
+  (reply 16306) instead of stopping at the target refusal; corpus 337/837 →
+  **338/838**, and with dialog enabled 340/840 → **342/842** (failures 12 → 10).
+  The pins were updated with that cause.
+- still refused: four graphs read an item count for a non-hero actor
+  (`L11.P528_Hustler`, `L7_1.P419_Radar_Seller`, `L7_1.P184_Garun`,
+  `L8_1.P487_Mines_Boss`); the port only reads the hero's wallet and no
+  save-derived source for those actors is established.
+- verification: one synthetic test, 67 targeted tests OK, full suite **757 OK**
+  (was 756), floor 42 → 43.
+
+Next (1576): the non-hero item-owner class, which needs a save-derived actor
+inventory source or a recorded reason it stays refused.
+<!-- /re-report -->

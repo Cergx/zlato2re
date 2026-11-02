@@ -1280,5 +1280,44 @@ class TestUnregisteredCommandId(unittest.TestCase):
             evaluate_supported_dialogue(nodes, dict(state))['phrase_key'], 111)
 
 
+class TestTestHeroHasPartyNameGate(unittest.TestCase):
+    """`RS_TestHeroHasPartyName` needs three arguments; packaged calls pass one.
+
+    The handler gate at 0x14041F31 pushes 3, and a count mismatch returns the
+    double at 0x14091560 = 0.0, so the packaged single-argument form is 0.0.
+    """
+
+    def test_the_single_argument_form_is_the_gate_failure_value(self):
+        nodes = []
+
+        def node(kind, value=None, text=None, links=None):
+            entry = SimpleNamespace(tag=kind, f64=value, s=text, dword=links or {})
+            nodes.append(entry)
+            return len(nodes) - 1
+
+        wrapper = node(50)
+        name = node(23, text=b'item')
+        call = node(48, float(0x04000009))
+        argument = node(22, text=b'L0.A40(b)_Sheep2')
+        say_result = node(23, text=b'result')
+        say_number = node(24, 111.0)
+        say_call = node(48, float(0x01000004),
+                        links={0x18: ('node', say_number)})
+        say_wrapper = node(50)
+        end = node(49)
+        nodes[wrapper].dword.update({0x10: ('node', name), 0x14: ('node', call),
+                                     0x0C: ('node', say_wrapper),
+                                     0x08: ('node', say_wrapper)})
+        nodes[call].dword.update({0x18: ('node', argument)})
+        nodes[say_wrapper].dword.update({0x10: ('node', say_result),
+                                         0x14: ('node', say_call),
+                                         0x0C: ('node', end),
+                                         0x08: ('node', end)})
+        result = evaluate_supported_dialogue(
+            nodes, {'LastPhrase': 0.0, 'LastAnswer': 0.0})
+        self.assertEqual(result['state_writes'], (('item', 0.0),))
+        self.assertEqual(result['phrase_key'], 111)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -59,6 +59,11 @@ RS_GET_DIALOG_ENABLED = 0x0700000E
 # (0x06000000, 0x14040D98) and `RS_GetCurrentTimeOfDayI` (0x06000001, 0x14040DB8)
 # are the sibling clock reads and stay out of this arm.
 RS_GET_DAYS_FROM_BEGINNING_I = 0x06000002
+# `RS_TestHeroHasPartyName` (0x04000009, handler 0x14041F20) requires THREE
+# arguments (the gate at 0x14041F31 pushes 3) and returns the double at
+# 0x14091560 = 0.0 when the count does not match. Every packaged call passes ONE
+# argument, so the native answer is that gate failure value.
+RS_TEST_HERO_PARTY_NAME = 0x04000009
 # `RS_GetRandMinMaxI` (0x0700000A, handler 0x14041BF8): two NUMERIC arguments.
 # The handler calls the running MSVC LCG (0x1406C09F: state = state*0x343FD +
 # 0x269EC3; return (state>>16) & 0x7FFF) and computes
@@ -407,7 +412,8 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                 name = _name(left)
                 command = _number(right, 'command ID')
                 if (name != 'result'
-                        and command not in (RS_GET_DAYS_FROM_BEGINNING_I,
+                        and command not in (RS_TEST_HERO_PARTY_NAME,
+                                            RS_GET_DAYS_FROM_BEGINNING_I,
                                             RS_GET_RAND_MINMAX_I,
                                             RS_GET_PERSON_PARAMETER_I,
                                             RS_TEST_PERSON_HAS_ITEM,
@@ -470,6 +476,16 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                     value = (1.0 if count > 0 else 0.0
                              if command == RS_TEST_PERSON_HAS_ITEM
                              else float(count))
+                    state[name] = value
+                    state_writes.append((name, value))
+                    pc = true_next
+                    continue
+                if command == RS_TEST_HERO_PARTY_NAME:
+                    arguments = _arguments(nodes, right, 1)
+                    _string(arguments[0], 'party person name')
+                    # Native needs three arguments; with the packaged single
+                    # argument the gate fails and the handler returns 0.0.
+                    value = 0.0
                     state[name] = value
                     state_writes.append((name, value))
                     pc = true_next

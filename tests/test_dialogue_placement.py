@@ -342,8 +342,8 @@ class TestDialoguePlacement(unittest.TestCase):
                     pages += 1
                 else:
                     reason_rows[graphs[name][1]] += 1
-        self.assertEqual(sum(1 for g in graphs.values() if g[0] == 'ok'), 337)
-        self.assertEqual(pages, 837)
+        self.assertEqual(sum(1 for g in graphs.values() if g[0] == 'ok'), 338)
+        self.assertEqual(pages, 838)
         # Seven rows still carry an operand the evaluator refuses (tag-8,
         # tag-21 and tag-6 operand classes measured in the census); the
         # desperados inline-call rows are no longer among them.
@@ -417,10 +417,10 @@ class TestDialoguePlacement(unittest.TestCase):
                         pages += 1
             return (sum(1 for g in graphs.values() if g[0] == 'ok'), pages)
 
-        self.assertEqual(measure(None), (337, 837))
-        self.assertEqual(measure({2: 100.0}), (340, 840))
+        self.assertEqual(measure(None), (338, 838))
+        self.assertEqual(measure({2: 100.0}), (342, 842))
         # The native arm normalises a percentage, so 1% and 100% agree.
-        self.assertEqual(measure({2: 1.0}), (340, 840))
+        self.assertEqual(measure({2: 1.0}), (342, 842))
 
     def test_a_second_npc_page_resolves_to_packaged_text(self):
         """Алфей's page is a real page: phrase and replies have packaged text."""
@@ -503,7 +503,7 @@ class TestDialoguePlacement(unittest.TestCase):
                     text = phrase_by_key(phrases, key)
                     if text is None or not text.strip():
                         missing += 1
-        self.assertEqual(pages, 840)
+        self.assertEqual(pages, 842)
         self.assertEqual(missing, 0)
 
     def test_session_state_selects_the_page(self):
@@ -552,7 +552,7 @@ class TestDialoguePlacement(unittest.TestCase):
             page(1.0)
 
     def test_the_remaining_outcomes_are_classified(self):
-        """340 graphs page, 6 answer with no page, 12 hit a named limit.
+        """342 graphs page, 6 answer with no page, 10 hit a named limit.
 
         The split matters: "no page" is the graph's own answer for the state it
         was given, while "unsupported" is a recovered-subset limit. Folding them
@@ -599,9 +599,9 @@ class TestDialoguePlacement(unittest.TestCase):
                 except UnsupportedDialogueScript:
                     graphs[name] = 'unsupported'
         counts_by_kind = Counter(graphs.values())
-        self.assertEqual(counts_by_kind['page'], 340)
+        self.assertEqual(counts_by_kind['page'], 342)
         self.assertEqual(counts_by_kind['no-page'], 6)
-        self.assertEqual(counts_by_kind['unsupported'], 12)
+        self.assertEqual(counts_by_kind['unsupported'], 10)
 
     def test_a_second_npc_dialogue_re_enters(self):
         """The reply path works for a non-Zemfira NPC, end to end.

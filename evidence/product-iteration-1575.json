@@ -1,0 +1,44 @@
+{
+ "cycle": "RE-C130",
+ "iteration": 1575,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-party-name-gate",
+ "recorded_utc": "2026-11-02T21:38:45+00:00",
+ "outcome": "COMPLETED",
+ "change": "`RS_TestHeroHasPartyName` (0x04000009) is accepted as a call-result target and yields the native argument-gate value: the handler requires three arguments and every packaged call passes one, so the answer is the failure constant 0.0. Two placed rows that refused with `unsupported call result target 'item'` now evaluate.",
+ "static_evidence": {
+  "command": "RS_TestHeroHasPartyName 0x04000009, handler 0x14041F20",
+  "gate": "0x14041F31 pushes 3 to the argument check 0x14038C6C; a count mismatch jumps to 0x14041F3F",
+  "failure_value": "0x14091560 = 0.0",
+  "packaged_shape": "every packaged call passes one string (e.g. `L0.A40(b)_Sheep2`), so the gate always fails and the native result is 0.0",
+  "note": "this is not an item command; it appeared under the `item` target name in two graphs"
+ },
+ "product": {
+  "file": "replay/cs_dialogue.py",
+  "arm": "RS_TEST_HERO_PARTY_NAME: read exactly one string argument, write 0.0 (the gate-failure value); a call with three arguments would raise instead of guessing the comparison",
+  "tests": [
+   "tests/test_cscript_dialogue_subset.py::TestTestHeroHasPartyNameGate: `item = RS_TestHeroHasPartyName(\"L0.A40(b)_Sheep2\")` writes ('item', 0.0) and the graph still pages 111",
+   "pinned corpus counts updated with the measured cause"
+  ],
+  "floors": "cscript_dialogue_subset 42 -> 43"
+ },
+ "corpus_measured": {
+  "person_parameters_items_persons": "337/837 -> 338/838",
+  "with_dialog_enabled": "340/840 -> 342/842; failures 12 -> 10",
+  "skotik_row": "l5_1 (216,65) `l5_1.p371_skotik.d371` -> page 2642, reply 16306"
+ },
+ "remaining": {
+  "non_hero_item_owner": "four graphs call RS_GetItemCountI/RS_TestPersonHasItem with another person (L11.P528_Hustler, L7_1.P419_Radar_Seller, L7_1.P184_Garun, L8_1.P487_Mines_Boss); the port only reads the hero's wallet and no save-derived source for those actors is established"
+ },
+ "verification": {
+  "targeted": "67 tests OK across the two evaluator files",
+  "suite": "python tests/run_all.py TOTAL 757 tests OK (was 756)",
+  "no_runtime_side_effects": "packaged reads and unit tests only"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1575,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
