@@ -42,3 +42,35 @@ Next (1570): either trace the loader's pointer installation to bind the selector
 (follows the constructor that writes +0x3C, which the direct-store scan did not
 find), or close the cycle on the recorded refusal.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1570, "iteration_id": "Iteration1570", "cycle_id": "RE-C128", "started_utc": "2026-11-02T20:10:01.275959+00:00"} -->
+
+<!-- re-report {"iteration": 1570, "iteration_id": "Iteration1570", "cycle_id": "RE-C128", "outcome": "completed", "body_sha256": "3347ee1ed88f85c3295ae7b70c41e0450ffa35233ba150212e52db17264543a4"} -->
+# Iteration1570 — RE-C128 r1 (tag-15 selector provenance)
+
+Intended: bind tag 15 statically or record the exact anchor-scoped reason.
+
+Actual (static, one read-only Ghidra query plus reading its log):
+- the node constructor **FUN_1403E020** copies `*(param_1 + 4)` into `node+0x3C`
+  and then switches on `*(node+0x3C)` over cases 0..0x32 while resolving links —
+  so `+0x3C` is the **tag**, not a separate comparator code (this corrects 1569's
+  wording: the field is assigned by the constructor, not "absent").
+- **FUN_1403A010** also switches on the tag; its case `0x0F` (tag 15) evaluates
+  both operand children and returns the **second child's value** — there is no
+  comparison in that arm.
+- the packaged tag-15 record (tipograf node 860) carries only the two operand
+  links; nothing in package or save selects a comparison sense. 1527's order
+  reversal is the only hint and was explicitly left unimplemented, and no
+  supported page traverses a tag-15 node.
+- verifier caveat recorded honestly: the runner reported
+  `positive_control_found:false` / `query_verifier_success:false` because the
+  requested address sits inside FUN_1403E020; the console log is kept and the
+  quotes above come from it, not from a verified query result.
+- no product change; tag 15 stays refused with its named message (guard test from
+  1569), suite 748 OK.
+
+Conclusion for the cycle: the semantics of tag 15 are not derivable from packaged
+or save inputs, which is the anchor-scoped reason the port keeps failing closed.
+The next useful method is a runtime observation of a traversed tag-15 node, not
+another static read.
+<!-- /re-report -->

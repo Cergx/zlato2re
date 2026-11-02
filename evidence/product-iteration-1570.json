@@ -1,0 +1,30 @@
+{
+ "cycle": "RE-C128",
+ "iteration": 1570,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-tag15-selector-provenance",
+ "recorded_utc": "2026-11-02T20:11:23+00:00",
+ "outcome": "COMPLETED",
+ "change": "No behaviour change. The selector at node+0x3C is proven to be the TAG copied from the record's first dword, and the evaluator's case for tag 15 does not compare — so the comparison sense is not derivable from packaged records, which is the anchor-scoped reason the port keeps refusing.",
+ "static_finding": {
+  "constructor": "FUN_1403E020 (body 0x1403E020..0x1403E8D5) copies `*(param_1 + 4)` to `node+0x3C` and then switches on `*(iVar5 + 0x3C)` over cases 0..0x32 while it resolves the node links (phase C), so node+0x3C is the TAG, not a separate comparator code",
+  "evaluator": "FUN_1403A010 also switches on `*(param_1 + 0x3C)`; its case 0x0F (tag 15) evaluates both operand children and returns the SECOND child's value — there is no comparison in that arm",
+  "record": "the packaged tag-15 record (tipograf node 860) carries only the two operand links; nothing in the file selects a comparison sense",
+  "consequence": "the sense cannot be read from package or save; 1527's derivation (order reversal, tag 15 = `actual > expected`) is the only hint and was explicitly left unimplemented, and no supported page traverses a tag-15 node, so no observation can check a guess",
+  "verifier_note": "the read-only runner returned positive_control_found:false and query_verifier_success:false for this query (it requested 0x1403E584, which lies inside FUN_1403E020); the console log is kept at runs/iteration1570-c128-ctor/query-console.log and the finding above is quoted from it, not asserted as a verified query"
+ },
+ "product": {
+  "change": "none; tag 15 remains refused with `unsupported tag-50 operation 23/15` (guard test added in 1569)",
+  "tests": "unchanged from 1569: subset 36 tests, suite 748 OK"
+ },
+ "verification": {
+  "suite": "748 tests OK (no change this iteration)",
+  "no_runtime_side_effects": "one read-only Ghidra project copy; no game launch, no input, no debugger"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1570,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
