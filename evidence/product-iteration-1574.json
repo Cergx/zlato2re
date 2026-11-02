@@ -1,0 +1,44 @@
+{
+ "cycle": "RE-C130",
+ "iteration": 1574,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-unregistered-command-id",
+ "recorded_utc": "2026-11-02T21:26:54+00:00",
+ "outcome": "COMPLETED",
+ "change": "A tag-48 node whose command id is not in the registry now reads as the native miss value 0.0, and a tag-48 node used directly as an AND/OR child is evaluated as a boolean. The `l4_2.p312_near_vine_guardian` graph reaches its own page instead of stopping at `incomplete dialogue predicate`.",
+ "static_evidence": {
+  "dispatch": "FUN_1403A010 case 0x30 (tag 48) calls FUN_14039888(*(double *)(node+0x40), node)",
+  "executor": "FUN_14039888 truncates the id, looks it up in [0x14088DDC] through 0x14004F14 and calls the handler only on a hit; the miss path at 0x140398ED loads the double at 0x14090530",
+  "miss_value": 0.0,
+  "registry": "the 65 registered ids start at 0x1000000; id 0 is absent",
+  "packaged": "51 tag-48 nodes carry id 0 across 7 members"
+ },
+ "product": {
+  "file": "replay/cs_dialogue.py",
+  "rules": [
+   "_operand_value: command id 0 returns 0.0 (registry miss); any other unsupported id still refuses",
+   "_predicate: a tag-48 node is handled before the 0x10/0x14 link requirement, because a call child has no such links, and is read as `value != 0`"
+  ],
+  "tests": [
+   "tests/test_cscript_dialogue_subset.py::TestUnregisteredCommandId: an id-0 call as an OR child reads false and the graph pages",
+   "tests/test_dialogue_placement.py::test_an_unregistered_command_id_reads_as_zero: l4_2.p312_near_vine_guardian -> page 3128, replies (3129, 3130)"
+  ],
+  "floors": "cscript_dialogue_subset 41 -> 42; dialogue_placement 23 -> 24"
+ },
+ "measured": {
+  "guardian_graph": "page 3128, replies (3129, 3130); before the change it raised `incomplete dialogue predicate`",
+  "corpus": "unchanged (256/736, 295/785, 337/837, 340/840) because the guardian graph is not a placed entry; the gain is a packaged graph that now evaluates",
+  "no_pin_changes": "no corpus pin moved this iteration"
+ },
+ "verification": {
+  "targeted": "66 tests OK across the two evaluator files",
+  "suite": "python tests/run_all.py TOTAL 756 tests OK (was 754)",
+  "no_runtime_side_effects": "packaged reads and unit tests only"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1574,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

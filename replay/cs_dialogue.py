@@ -241,6 +241,12 @@ def _operand_value(nodes, node, state, person_parameters):
         return _comparison_value(nodes, node)
     if node.tag == 48:
         command = _number(node, 'command ID')
+        if command == 0:
+            # Not a registry id: native executor FUN_14039888 looks the id up in
+            # [0x14088DDC] via 0x14004F14 and, on a miss, returns the double at
+            # 0x14090530 = 0.0 without running a handler. 51 packaged nodes carry
+            # id 0 (7 members), so the miss value is the measured answer.
+            return 0.0
         if command != RS_GET_PERSON_PARAMETER_I:
             raise UnsupportedDialogueScript(
                 'unsupported predicate call %d' % command)
@@ -273,6 +279,14 @@ def _predicate(nodes, index, state, person_parameters=None, active=None):
     active.add(index)
     try:
         node = nodes[index]
+        if node.tag == 48:
+            # A command call used directly as an AND/OR child has no 0x10/0x14
+            # links: native case 0x30 returns the handler's double and the
+            # boolean consumer reads it as nonzero.
+            value = _operand_value(nodes, node, state, person_parameters)
+            if value is None or not math.isfinite(value):
+                raise UnsupportedDialogueScript('unsupported predicate operands')
+            return value != 0
         left_index, right_index = _link(nodes, node, 0x10), _link(nodes, node, 0x14)
         if left_index is None or right_index is None:
             raise UnsupportedDialogueScript('incomplete dialogue predicate')

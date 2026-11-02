@@ -10,3 +10,34 @@ Recovery: `reviews/transitions/RE-C129-r1-to-RE-C130.pre-transition.json`.
 Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C129-r1-to-RE-C130.json`.
 Default verifies authentic completed bridge/verify-transition, aligns sole STATE/NEXT at 1573 preserving 1571-1573/1411/history/lessons/all accounting, activates, then ONE verified existing @task C129 reporter with fresh parent-clock UTC/unique complete result/ack BEFORE 1574. No reviewer activation/dispatch.
 C128 CLOSED PARTIAL finalr1 at 2/10 preserved; C127 CLOSED PARTIAL finalr1 preserved; C126 CLOSED PARTIAL finalr1 preserved; C125 CLOSED PARTIAL finalr2 preserved; C124 CLOSED PARTIAL finalr5 preserved; C123 CLOSED PARTIAL finalr1 preserved; C122 CLOSED PARTIAL finalr1 preserved; C121 CLOSED COMPLETED finalr1 preserved; C120 CLOSED COMPLETED finalr1 preserved; C119 CLOSED PARTIAL finalr1 preserved; C118 CLOSED PARTIAL finalr2; C117 CLOSED PARTIAL finalr2; C116 CLOSED COMPLETED finalr1 preserved; C115 CLOSED PARTIAL finalr2 preserved; C114 CLOSED PARTIAL finalr2; C113 CLOSED PARTIAL finalr3; C112 CLOSED PARTIAL finalr3; C111 CLOSED PARTIAL finalr1; C110 CLOSED PARTIAL finalr2; C109/C108/C107/C106/C105 PARTIAL; C104 COMPLETED; C103 PARTIAL; C102 COMPLETED preserved.
+
+<!-- re-start {"iteration": 1574, "iteration_id": "Iteration1574", "cycle_id": "RE-C130", "started_utc": "2026-11-02T21:16:38.627831+00:00"} -->
+
+<!-- re-report {"iteration": 1574, "iteration_id": "Iteration1574", "cycle_id": "RE-C130", "outcome": "completed", "body_sha256": "9748a76f5fef35a84269d127dcb7caab52d5f55a1d19043c7e626b7dcdacbe31"} -->
+# Iteration1574 — RE-C130 r1 (unregistered command id)
+
+Intended: bind the command-id-0 predicate operands with a registry answer, or
+record why they stay refused.
+
+Actual (static binding + product change + tests):
+- native dispatch: `FUN_1403A010` case **0x30** (tag 48) calls
+  `FUN_14039888(*(double *)(node+0x40), node)`; that executor truncates the id,
+  looks it up in `[0x14088DDC]` through **0x14004F14** and runs the handler only on
+  a hit. The miss path at **0x140398ED** loads the double at **0x14090530 = 0.0**.
+- the 65 registered ids start at `0x1000000`, so id 0 is a genuine registry miss;
+  **51** packaged tag-48 nodes carry id 0 across 7 members.
+- product: `_operand_value` returns 0.0 for id 0 and still refuses any other
+  unsupported id; `_predicate` now handles a tag-48 child **before** the
+  0x10/0x14 link requirement (a call child has no such links) and reads it as
+  `value != 0`.
+- effect: `l4_2.p312_near_vine_guardian` now reaches its own page **3128**
+  (replies 3129, 3130) instead of raising `incomplete dialogue predicate`.
+- measured corpus: unchanged (256/736, 295/785, 337/837, 340/840) because the
+  guardian graph is not a placed entry; the gain is a packaged graph that now
+  evaluates. No pin moved.
+- verification: 2 new tests, 66 targeted tests OK, full suite **756 OK** (was
+  754), floors 42/24.
+
+Next (1575): the remaining `unsupported call result target 'item'` (two graphs) and
+the non-hero item owner, or whatever the review selects.
+<!-- /re-report -->

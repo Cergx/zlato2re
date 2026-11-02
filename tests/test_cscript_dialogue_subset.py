@@ -1240,5 +1240,45 @@ class TestLessThanOperatorNodes(unittest.TestCase):
             evaluate_supported_dialogue(nodes, dict(state))['phrase_key'], 222)
 
 
+class TestUnregisteredCommandId(unittest.TestCase):
+    """Command id 0 is not a registry id, so the native executor misses to 0.0.
+
+    FUN_14039888 looks the id up in [0x14088DDC] through 0x14004F14 and, on a
+    miss, returns the double at 0x14090530 = 0.0 without running a handler.
+    """
+
+    def test_id_zero_reads_as_zero_and_can_be_a_boolean_child(self):
+        nodes = []
+
+        def node(kind, value=None, text=None, links=None):
+            entry = SimpleNamespace(tag=kind, f64=value, s=text, dword=links or {})
+            nodes.append(entry)
+            return len(nodes) - 1
+
+        entry = node(0)               # OR: (id-0 call) or (povtor > -1)
+        call = node(48, 0.0, links={0x18: ('node', node(24, 1.0))})
+        compare = node(10)
+        name = node(23, text=b'povtor')
+        minus_one = node(24, -1.0)
+        true_branch = node(50)
+        false_branch = node(50)
+        result = node(23, text=b'result')
+        number = node(24, 111.0)
+        say = node(48, float(0x01000004), links={0x18: ('node', number)})
+        end = node(49)
+        nodes[entry].dword.update({0x10: ('node', call), 0x14: ('node', compare),
+                                   0x0C: ('node', true_branch),
+                                   0x08: ('node', false_branch)})
+        nodes[compare].dword.update({0x10: ('node', name), 0x14: ('node', minus_one)})
+        for branch in (true_branch, false_branch):
+            nodes[branch].dword.update({0x10: ('node', result),
+                                        0x14: ('node', say),
+                                        0x0C: ('node', end),
+                                        0x08: ('node', end)})
+        state = {'LastPhrase': 0.0, 'LastAnswer': 0.0, 'povtor': 0.0}
+        self.assertEqual(
+            evaluate_supported_dialogue(nodes, dict(state))['phrase_key'], 111)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -41,7 +41,7 @@ def run(path):
 # because a lost test is not a failure. These floors turn that into a failure.
 FLOORS = {
     'test_compositor.py': 6, 'test_dialogue.py': 13, 'test_dialogue_corpus.py': 6,
-    'test_cscript_dialogue_subset.py': 41,
+    'test_cscript_dialogue_subset.py': 42,
     'test_dialogue_presentation.py': 6,
     'test_dialogue_delivery.py': 9,
     'test_global_map.py': 2, 'test_interaction.py': 4, 'test_movement.py': 8,
@@ -83,7 +83,7 @@ FLOORS = {
     'test_sdb_content_layer.py': 10,
     # Iteration1532: the placed-dialogue surface (control, measured counts,
     # bare-key split) over the packaged levels and scripts.
-    'test_dialogue_placement.py': 23,
+    'test_dialogue_placement.py': 24,
     # Iteration1539: the CScript command table read from Server.dll, and the
     # evaluator constants tied to it (65 entries; RS_StartDialog exists).
     'test_command_table.py': 3,

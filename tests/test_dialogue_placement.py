@@ -884,5 +884,30 @@ class TestDialoguePlacement(unittest.TestCase):
         self.assertEqual(tuple(result['reply_keys']), (10003, 10004, 10006))
 
 
+    def test_an_unregistered_command_id_reads_as_zero(self):
+        """`l4_2.p312_near_vine_guardian` carries command id 0 in an OR child.
+
+        The native executor misses to 0.0 for that id, so the guardian graph
+        reaches its page 3128 (replies 3129, 3130) instead of stopping at
+        `incomplete dialogue predicate`.
+        """
+        from cs_dialogue import evaluate_supported_dialogue
+        from cs_reader import read_cs
+        from save_reader import load_vars, load_world
+
+        saves = os.path.join(os.path.dirname(BASE), 'Saves')
+        _tag, world = load_world(open(os.path.join(saves, 'slot1.sav'), 'rb').read())
+        _count, rows = load_vars(world)
+        state = {name: float(value) for name, value, _flags in rows}
+        state['LastPhrase'] = 0.0
+        state['LastAnswer'] = 0.0
+        nodes = read_cs(self.scripts.read(
+            'scripts\\dialogs\\l4_1\\l4_2.p312_near_vine_guardian.d312.age.cs'))['nodes']
+        result = evaluate_supported_dialogue(
+            nodes, dict(state), person_parameters={'REPUTATION': state['slava']})
+        self.assertEqual(result['phrase_key'], 3128)
+        self.assertEqual(tuple(result['reply_keys']), (3129, 3130))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
