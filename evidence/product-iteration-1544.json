@@ -1,0 +1,23 @@
+{
+ "cycle": "RE-C121",
+ "iteration": 1544,
+ "group": 2,
+ "kind": "r1-dialog-enabled-and-tag21",
+ "recorded_utc": "2026-11-03T01:55:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. Both remaining non-random blockers are decoded far enough to say what they need, and one of them turns out not to be save state at all.",
+ "acceptance": {
+  "dialog_enabled": {"command": "0x0700000E -> 0x140410B4", "assignments": 18, "rows": 8,
+                     "chain": ["0x14027F7C looks the dialog name up in a table at [ecx+0x1CF8] with count [ecx+0x1CFC]",
+                               "0x14009F08(obj = [0x14088E00], index) reads **property type 0x15** through 0x1400CB64 (same entity-property family as reputation +0x6C and experience +0x70)",
+                               "the value is multiplied by 0.01 (constant 0x1409146C) and passed to the band function 0x14006288, which compares against 0.0 (0x1408D7CC) and 1.0 (0x1408D7C8) and yields 0/1",
+                               "the arm then returns 1.0 (0x14091468) or the 0.0 default (0x14091470)"],
+                     "conclusion": "the dialog-enabled flag is an **entity property (type 0x15)**, not a save variable; the port has no entity-property model, so this stays unimplemented and fails closed"},
+  "predicate_operands": {"failures": 8,
+                         "shape": "tag 7 equality whose LEFT operand is a **tag-21 node with no string, no dwords and f64 0.0** — a degenerate operand (e.g. in `l10_ruler.age.cs` node 101: tag 21 → tag 24 0.0)",
+                         "conclusion": "tag-21 semantics are unproven; the client-side tag ladder is the place to look, so this stays fail-closed rather than guessed"},
+  "state_after": {"pages": "331/358 graphs, 829/863 rows (unchanged this iteration)"},
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1544, "state_lesson_count": 136, "state_max_lesson": 136}
+}

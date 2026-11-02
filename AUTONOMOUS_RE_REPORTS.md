@@ -120,3 +120,35 @@ unsupported predicate tag 8.
 person in `L10_2`, Zemfira in `L2_2_1`); the corpus test moves to 331/829. Suite
 **720 OK**, floor 11.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1544, "iteration_id": "Iteration1544", "cycle_id": "RE-C121", "started_utc": "2026-11-02T01:47:34.518935+00:00"} -->
+
+<!-- re-report {"iteration": 1544, "iteration_id": "Iteration1544", "cycle_id": "RE-C121", "outcome": "completed", "body_sha256": "175fd3a1d28f912cc7033f7c4ab132e93a8f705d2d63f4843412003d34ed6eb3"} -->
+# Iteration 1544 — RE-C121 r1: what the last two blockers actually need
+
+Outcome: COMPLETED (analysis; no product change).
+
+## `RS_GetDialogEnabled` (18 assignments, 8 rows) is not save state
+
+| step | code |
+|---|---|
+| lookup | 0x14027F7C searches a table at `[ecx+0x1CF8]`, count `[ecx+0x1CFC]` |
+| read | 0x14009F08 → 0x1400CB64 reads **property type 0x15** of the object at `[0x14088E00]` — the same entity-property family as reputation (`+0x6C`) and experience (`+0x70`) |
+| normalise | value × 0.01 (const 0x1409146C), then the band function 0x14006288 against 0.0 and 1.0 → 0/1 |
+| result | 1.0 (0x14091468) or the 0.0 default (0x14091470) |
+
+So the flag lives in an **entity property**, not in the save. The port has no
+entity-property model, so the arm stays unimplemented and fails closed.
+
+## The 8 predicate-operand failures
+
+Tag 7 equality with a **degenerate left operand**: a tag-21 node carrying no string,
+no dwords, `f64 0.0` (e.g. `l10_ruler.age.cs` node 101: tag 21 vs tag 24 0.0). Tag-21
+semantics are unproven; the client-side tag ladder is where to look next. Fail-closed
+stands rather than guessing.
+
+## State
+
+Pages unchanged this iteration: **331/358** graphs, **829/863** rows. No product
+files touched.
+<!-- /re-report -->
