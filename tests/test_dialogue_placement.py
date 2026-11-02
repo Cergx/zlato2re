@@ -909,5 +909,46 @@ class TestDialoguePlacement(unittest.TestCase):
         self.assertEqual(tuple(result['reply_keys']), (3129, 3130))
 
 
+    def test_non_hero_item_owners_stay_refused_with_reason(self):
+        """Four placed rows read an item count for a NON-hero actor.
+
+        The native handlers resolve the person through the world lookup
+        (0x1402914C) and read that actor's inventory (0x1404BF8C with
+        person+0x10). The save reader decodes only the hero's wallet
+        (`load_hero_wallet`), so the port has no established source for another
+        actor's inventory and keeps the named refusal. Pinning the four rows
+        makes a future widening (or a silent invention) visible.
+        """
+        from cs_dialogue import UnsupportedDialogueScript
+        from dialogue_entry import (hero_item_counts, level_person_names,
+                                    placed_dialogue_page)
+        from save_reader import load_vars, load_world
+
+        saves = os.path.join(os.path.dirname(BASE), 'Saves')
+        _tag, world = load_world(open(os.path.join(saves, 'slot1.sav'), 'rb').read())
+        _count, save_rows = load_vars(world)
+        stored = {name: float(value) for name, value, _flags in save_rows}
+        counts = hero_item_counts(world, Pak(os.path.join(BASE, 'sdb.pak')))
+        persons = level_person_names(self.levels)
+        cases = [
+            ('l11_2', (74, 66), 'L11.P528_HUSTLER'),
+            ('l7_1', (114, 78), 'L7_1.P419_RADAR_SELLER'),
+            ('l7_2', (152, 84), 'L7_1.P184_GARUN'),
+            ('l8_1_1', (38, 41), 'L8_1.P487_MINES_BOSS'),
+        ]
+        for level, position, owner in cases:
+            entry = placed_person_entry(self.levels, self.scripts, level,
+                                        position=position)
+            with self.assertRaises(UnsupportedDialogueScript) as caught:
+                placed_dialogue_page(
+                    self.scripts, entry, save_rows,
+                    person_parameters={'REPUTATION': stored['slava']},
+                    item_counts=counts, level_persons=persons,
+                    dialog_enabled={2: 100.0})
+            self.assertIn('is not the hero', str(caught.exception))
+            self.assertIn(owner.split('.')[-1].split('_')[0].lower(),
+                          str(caught.exception).lower().replace('_', ' '))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

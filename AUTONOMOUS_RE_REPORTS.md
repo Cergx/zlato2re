@@ -72,3 +72,30 @@ Actual (static binding + product change + tests):
 Next (1576): the non-hero item-owner class, which needs a save-derived actor
 inventory source or a recorded reason it stays refused.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1576, "iteration_id": "Iteration1576", "cycle_id": "RE-C130", "started_utc": "2026-11-02T21:39:27.338265+00:00"} -->
+
+<!-- re-report {"iteration": 1576, "iteration_id": "Iteration1576", "cycle_id": "RE-C130", "outcome": "completed", "body_sha256": "93699f717141374794d25adff84c939bee949fef9fe440baeda843fb342027df"} -->
+# Iteration1576 — RE-C130 r1 (non-hero item owners: recorded reason)
+
+Intended: bind the non-hero item-owner class or record the anchor-scoped reason.
+
+Actual (research + guard test, no behaviour change):
+- four placed rows read an item count for a non-hero actor: `l11_2 (74,66)`
+  `L11.P528_Hustler`, `l7_1 (114,78)` `L7_1.P419_Radar_Seller`,
+  `l7_2 (152,84)` `L7_1.P184_Garun`, `l8_1_1 (38,41)` `L8_1.P487_Mines_Boss`.
+- natively the handlers resolve the person through the world lookup `0x1402914C`
+  and read that actor's inventory through `0x1404BF8C` with `person+0x10`
+  (the C120/C121 chain).
+- the port's save reader decodes only the hero: `load_hero_wallet` reads count
+  references at `+0xa8` and amounts at `+0xb0` of the hero record; there is no
+  per-actor inventory decode, so the value is not derivable from the save as the
+  port reads it.
+- therefore the named refusal `item owner %r is not the hero` stays, and a new
+  test pins all four rows — a future widening (or a silent invention) becomes
+  visible.
+- verification: 68 targeted tests OK, full suite **758 OK** (was 757), floor
+  24 -> 25.
+
+Interval now 3/3: review due at this boundary.
+<!-- /re-report -->

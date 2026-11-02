@@ -1,0 +1,37 @@
+{
+ "cycle": "RE-C130",
+ "iteration": 1576,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-non-hero-item-owner-reason",
+ "recorded_utc": "2026-11-02T21:47:57+00:00",
+ "outcome": "COMPLETED",
+ "change": "No behaviour change: the four non-hero item-owner rows stay refused, and the reason is recorded with a guard test. The save reader decodes only the hero's wallet, so no source exists for another actor's inventory.",
+ "class": {
+  "rows": [
+   ["l11_2", [74, 66], "scripts\\dialogs\\l11_2\\l11.p528_hustler.d528.age.cs", "L11.P528_HUSTLER"],
+   ["l7_1", [114, 78], "scripts\\dialogs\\l7_1\\l7_2.p418_prolem_ustranitel.d418.age.cs", "L7_1.P419_RADAR_SELLER"],
+   ["l7_2", [152, 84], "scripts\\dialogs\\l7_1\\l7_1.p184_garun.d184.age.cs", "L7_1.P184_GARUN"],
+   ["l8_1_1", [38, 41], "scripts\\dialogs\\l8_1\\l8_1.p487_mines_boss.d487.age.cs", "L8_1.P487_MINES_BOSS"]
+  ],
+  "native_chain": "the item handlers resolve the person through the world lookup 0x1402914C and read that actor's inventory through 0x1404BF8C with person+0x10 (C120/C121 chain)",
+  "port_source": "replay/save_reader.py decodes only the hero: load_hero_wallet reads count references at +0xa8 and amounts at +0xb0 of the hero record; no per-actor inventory decode exists",
+  "reason": "the value is not derivable from the save as the port reads it, so the named refusal `item owner %r is not the hero` stays in place instead of inventing counts"
+ },
+ "product": {
+  "change": "none",
+  "test_added": "tests/test_dialogue_placement.py::test_non_hero_item_owners_stay_refused_with_reason",
+  "asserts": "all four rows raise `is not the hero`, with the owner named in the message",
+  "floor": "tests/run_all.py test_dialogue_placement.py 24 -> 25"
+ },
+ "verification": {
+  "targeted": "68 tests OK across the two evaluator files",
+  "suite": "python tests/run_all.py TOTAL 758 tests OK (was 757)",
+  "no_runtime_side_effects": "packaged and save reads, unit tests only"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1576,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
