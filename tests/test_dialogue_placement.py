@@ -659,5 +659,41 @@ class TestDialoguePlacement(unittest.TestCase):
                 dialogue_member_for_key(key)
 
 
+    def test_the_reputation_reader_moves_a_placed_page(self):
+        """The `slava` reader output is a joined consumer input, not a constant.
+
+        `l14.p238_volxv` is placed at cell (186, 88) of l14_1 and feeds the
+        reader's value into a predicate: the page stays 14077 while reply 14079
+        is replaced by 14078 when the hero's reputation is 100. Both runs share
+        the same save-derived state, so only the reader's value moves. Thirteen
+        of the 358 placed graphs flip this way (`runs/iteration1561-c125/
+        slava_consumers.py`), which is the consumer join the reader contract
+        names; the native page/reply pairing itself stays PORT_ONLY.
+        """
+        from cs_dialogue import evaluate_supported_dialogue
+        from cs_reader import read_cs
+        from save_reader import load_vars, load_world
+
+        saves = os.path.join(os.path.dirname(BASE), 'Saves')
+        _tag, world = load_world(open(os.path.join(saves, 'slot1.sav'), 'rb').read())
+        _count, rows = load_vars(world)
+        state = {name: float(value) for name, value, _flags in rows}
+        state['LastPhrase'] = 0.0
+        state['LastAnswer'] = 0.0
+        entry = placed_person_entry(self.levels, self.scripts, 'l14_1',
+                                    position=(186, 88))
+        self.assertEqual(entry['dialogue_member'],
+                         'scripts\\dialogs\\scen1\\l14.p238_volxv.d238.age.cs')
+        nodes = read_cs(self.scripts.read(entry['dialogue_member']))['nodes']
+
+        def page(reputation):
+            return evaluate_supported_dialogue(
+                nodes, dict(state), person_parameters={'REPUTATION': reputation})
+
+        self.assertEqual(page(0.0)['phrase_key'], 14077)
+        self.assertEqual(tuple(page(0.0)['reply_keys']), (14079, 14080))
+        self.assertEqual(tuple(page(100.0)['reply_keys']), (14078, 14080))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

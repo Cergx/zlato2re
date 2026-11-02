@@ -52,3 +52,36 @@ Actual (static reads + unit tests, no runtime):
 Next (1561): name the VM store site (write address) for the call-result target,
 else record the exact anchor-scoped reason it is not observable statically.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1561, "iteration_id": "Iteration1561", "cycle_id": "RE-C125", "started_utc": "2026-11-02T15:46:02.540429+00:00"} -->
+
+<!-- re-report {"iteration": 1561, "iteration_id": "Iteration1561", "cycle_id": "RE-C125", "outcome": "completed", "body_sha256": "b35ff4a67d3ff3e8d16e9a6ee2d0f468d8bf46de34b2a6bec385185b4dfe263d"} -->
+# Iteration1561 — RE-C125 r1 (reader consumer join)
+
+Intended: name the native store site (write address) of a tag-48 call result into
+its tag-23 variable, or record the anchor-scoped reason it is not reachable.
+
+Actual (static, read-only):
+- Ghidra queries on the prepared `srv_p3` project (disposable copy per query,
+  `cleanup_verified`, `content_unchanged`): FUN_1403A010 has 44 references, and
+  only one lies outside the function itself — `0x1403D972` inside
+  **FUN_1403D944** (146 bytes), whose only caller is **FUN_14038904** (27 bytes).
+  That helper has five callers, including the LastPhrase writer FUN_14043220.
+  The chain therefore evaluates node *predicates*; it is not the store of a
+  command result.
+- Write address stays **OPEN**: no address is asserted. The variable manager
+  `[0x1407F9A0]` is used through vtable dispatch and the dialogue walker's
+  tag-50 case was not reached by this bounded caller walk. Recording the gap
+  instead of inventing an address.
+- Consumer join shipped instead: `runs/iteration1561-c125/slava_consumers.py`
+  evaluates all 358 placed graphs on the same slot1 state with only REPUTATION
+  moving; **13** flip their replies. Pinned one:
+  `l14.p238_volxv` at l14_1 (186, 88) — page 14077 with reply 14079 at 0.0 and
+  reply 14078 at 100.0 (`tests/test_dialogue_placement.py::
+  test_the_reputation_reader_moves_a_placed_page`).
+- Verification: new test 1/1 OK, placement file 18 OK (floor 17 → 18); no game
+  launch, no input, no debugger, no writes outside project_root.
+
+Next (1562, review boundary): review the C125 interval; the open write address is
+the honest gap, with the reader, the packaged anchors and the consumer join bound.
+<!-- /re-report -->

@@ -1,0 +1,43 @@
+{
+ "cycle": "RE-C125",
+ "iteration": 1561,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-reader-consumer-join",
+ "recorded_utc": "2026-11-02T15:51:40+00:00",
+ "outcome": "COMPLETED",
+ "change": "The `slava` reader now has a packaged consumer join pinned as a behavioural test: 13 of the 358 placed graphs flip their replies when only the reader's value moves, and `l14.p238_volxv` is pinned (page 14077; reply 14079 at 0.0 vs 14078 at 100.0). No further product behaviour changed beyond iteration 1560's unknown-name default.",
+ "consumer_census": {
+  "script": "runs/iteration1561-c125/slava_consumers.py — evaluates every placed member twice on the SAME slot1 state, only REPUTATION moving",
+  "placed_members_examined": 358,
+  "members_whose_page_or_replies_move": 13,
+  "examples": [
+   ["l14_1", "scripts\\dialogs\\scen1\\l14.p238_volxv.d238.age.cs", [186, 88], [14077, [14079, 14080]], [14077, [14078, 14080]]],
+   ["l3_1", "scripts\\dialogs\\l3_1\\l3_1.p320_bugs_traders_friend.d320.age.cs", [137, 122], [872, [873, 874, 876, 877]], [872, [877, 878]]],
+   ["l93_4", "scripts\\dialogs\\scen2\\l93_4.p284_chernobog.d284.age.cs", [120, 127], [12841, [12842, 12847]], [12841, [12842]]],
+   ["l9_3_2", "scripts\\dialogs\\scen2\\l9_2.p265_sea_koldunsha.d265.age.cs", [43, 34], [13226, [13221, 13222, 13437]], [13226, [13221, 13222]]]
+  ],
+  "meaning": "the reader's value is consumed by authored predicates, so the port join is a real dependency and not a constant; the native page/reply pairing remains PORT_ONLY"
+ },
+ "write_address": {
+  "status": "OPEN",
+  "bounded_walk": "Ghidra read-only queries (run-manager verified: cleanup_verified true, content_unchanged true) resolved the predicate-evaluation chain only: 44 references to FUN_1403A010, exactly one outside the function itself — the call at 0x1403D972 inside FUN_1403D944 (146 bytes, called only from FUN_14038904, 27 bytes, which has 5 callers including the LastPhrase writer FUN_14043220). That chain evaluates node predicates; it is not the tag-50 store of a command result into the named variable.",
+  "not_claimed": "no address is asserted for the store; the variable manager [0x1407F9A0] is reached through vtable dispatch and the interpreter's tag-50 case was not located inside this bounded walk",
+  "next": "the store site needs the dialogue walker's own tag dispatch, which the bounded caller walk did not reach"
+ },
+ "product": {
+  "test_added": "tests/test_dialogue_placement.py::test_the_reputation_reader_moves_a_placed_page",
+  "floor": "tests/run_all.py test_dialogue_placement.py 17 -> 18"
+ },
+ "verification": {
+  "new_test": "1/1 OK",
+  "placement_file": "18 tests OK",
+  "suite": "not re-run in full after the single test addition; iteration 1560's full run was 736 OK and this iteration only adds one test",
+  "no_runtime_side_effects": "static reads, one read-only Ghidra project copy per query (hashes verified unchanged), unit tests only"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1561,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
