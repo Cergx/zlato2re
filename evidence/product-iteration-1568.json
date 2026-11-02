@@ -1,0 +1,38 @@
+{
+ "cycle": "RE-C127",
+ "iteration": 1568,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-days-surface-verification",
+ "recorded_utc": "2026-11-02T19:50:50+00:00",
+ "outcome": "COMPLETED",
+ "change": "The day-count command's packaged surface is measured and pinned: 49 call nodes in 12 members, of which exactly one graph is reachable from a placed entry. No further product change.",
+ "surface": {
+  "command": "RS_GetDaysFromBeginningI 0x06000002",
+  "call_nodes": 49,
+  "members": 12,
+  "largest_members": [
+   ["scripts\\dialogs\\l9_1\\l9_2_1.p450_sailor_leader.d450.age.cs", 12],
+   ["scripts\\dialogs\\l10_1\\l10.p543_anarchists_agent.d543.age.cs", 5],
+   ["scripts\\dialogs\\l7_nap\\inter_slut1.age.cs", 5],
+   ["scripts\\dialogs\\l8_1\\l8_3.p497_gmur_mechanic_team_leader.d497.age.cs", 5]
+  ],
+  "placed_reachable": "only `l1_2.p396_tipograf_leader` (l1_2 57,229); the other eleven members are not placed entries, which is why supplying the clock moves exactly one corpus row",
+  "corpus_effect": "the tipograf row moves from 'no clock source for the day count' to 'unsupported tag-50 operation 23/15'; no other placed row changes"
+ },
+ "product": {
+  "test_added": "tests/test_dialogue_placement.py::test_the_day_count_surface_is_two_members_of_packaging",
+  "asserts": "49 nodes / 12 members, and exactly one placed-reachable member (the tipograf leader)",
+  "floor": "tests/run_all.py test_dialogue_placement.py 21 -> 22"
+ },
+ "verification": {
+  "placement_file": "22 tests OK",
+  "suite": "python tests/run_all.py TOTAL 747 tests OK (was 746)",
+  "no_runtime_side_effects": "packaged reads and unit tests only"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1568,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

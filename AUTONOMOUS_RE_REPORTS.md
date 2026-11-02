@@ -46,3 +46,27 @@ Next (1568): the `item = (a < b)` tag-15 store is the measured successor blocker
 within this cycle it can be verified as out of scope, or the cycle can close on
 the bound timer target.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1568, "iteration_id": "Iteration1568", "cycle_id": "RE-C127", "started_utc": "2026-11-02T19:42:09.874655+00:00"} -->
+
+<!-- re-report {"iteration": 1568, "iteration_id": "Iteration1568", "cycle_id": "RE-C127", "outcome": "completed", "body_sha256": "81ab1ee1d485dbfec467522f76247a55ae13fb6033d2e307522dd6b8aefce638"} -->
+# Iteration1568 — RE-C127 r1 (day-count surface verification)
+
+Intended: verify the 1567 day-count arm against the packaged surface and the
+placed corpus, and pin what it actually moves.
+
+Actual:
+- `RS_GetDaysFromBeginningI` 0x06000002 occurs in **49** call nodes across **12**
+  members; the largest are `l9_2_1.p450_sailor_leader` (12), then
+  `l10.p543_anarchists_agent`, `l7_nap\inter_slut1`, `l8_3.p497_gmur_mechanic_team_leader` (5 each).
+- exactly **one** of those members is reachable from a placed entry — the tipograf
+  leader — so supplying the clock moves exactly one corpus row, from
+  `no clock source for the day count` to `unsupported tag-50 operation 23/15`.
+- product: one census test pinning 49/12 and the single placed-reachable member,
+  so a repack or constructor change is visible; floor 21 -> 22.
+- verification: placement file 22 tests OK, full suite **747 OK** (was 746).
+
+The cycle's own target (`svet_tipmoney_time_now`) is bound; the measured next
+blocker is the tag-15 comparison stored into a variable, which is out of this
+cycle's scope. Interval now 2/3; one more start reaches the review boundary.
+<!-- /re-report -->

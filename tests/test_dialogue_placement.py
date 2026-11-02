@@ -815,5 +815,48 @@ class TestDialoguePlacement(unittest.TestCase):
         self.assertIn('unsupported tag-50 operation 23/15', str(caught.exception))
 
 
+    def test_the_day_count_surface_is_two_members_of_packaging(self):
+        """`RS_GetDaysFromBeginningI` is rare: 49 nodes in 12 members.
+
+        Only one of them is reachable from a placed entry (the tipograf leader),
+        which is why the arm moved exactly one corpus row. Pinning the surface
+        makes a repack or a constructor change visible instead of silently
+        shrinking the reachable set.
+        """
+        from cs_reader import read_cs
+
+        nodes = members = 0
+        placed_members = set()
+        for name in self.scripts.by_name:
+            if not name.lower().endswith('.cs'):
+                continue
+            parsed = read_cs(self.scripts.read(name))
+            count = sum(1 for node in parsed['nodes']
+                        if node.tag == 48 and node.f64 == 0x06000002)
+            if count:
+                members += 1
+                nodes += count
+        self.assertEqual((nodes, members), (49, 12))
+        for member in self.levels.by_name:
+            if not member.lower().endswith('.sef'):
+                continue
+            parts = member.replace('/', '\\').split('\\')
+            level = parts[-2] if len(parts) >= 2 else parts[-1][:-4]
+            try:
+                rows = level_inhabitants(self.levels, level, sef_name=member)
+            except Exception:                              # noqa: BLE001
+                continue
+            for row in rows:
+                try:
+                    entry = placed_person_entry(self.levels, self.scripts, level,
+                                                position=tuple(row[1]))
+                except DialogueEntryError:
+                    continue
+                placed_members.add(entry['dialogue_member'])
+        reachable = {m for m in placed_members
+                     if 'l1_2.p396_tipograf_leader' in m.lower()}
+        self.assertEqual(len(reachable), 1)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
