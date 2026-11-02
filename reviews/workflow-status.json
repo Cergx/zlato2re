@@ -2,17 +2,12 @@
   "schema": 1,
   "active_cycle": "RE-C124",
   "last_transition": {
-    "id": "RE-C124-r1-to-r2",
-    "receipt": "reviews/transitions/RE-C124-r1-to-r2.json",
+    "id": "RE-C124-r2-to-r3",
+    "receipt": "reviews/transitions/RE-C124-r2-to-r3.json",
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C124",
-    "reason": "RE-C124 r2 interval end (N=2, counted 5/10): 1554 added replay/placed_dialogue.py, a second NPC's page published through the same DialogueDelivery/DialoguePresentation path (Alfey 13762 DISPLAYED, 13763 -> 13765 DISPLAYED, 13764 refused as a close with no phrase); 1555 made the target rule a real rule (nearest placed person by Chebyshev, none when nobody is near, ties refused) and proved it finds Alfey from (40,19); suite 731 OK; the honest gap is that the Tk keybinding inside play() is not wired, so no player can press a key yet; 5 starts remain",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -26,23 +21,25 @@
   "reporting": null,
   "last_review": {
     "cycle_id": "RE-C124",
-    "revision": 1,
-    "review_path": "reviews/review-RE-C124-r1.md",
-    "receipt": "reviews/transitions/RE-C124-r1-to-r2.json",
-    "disposition": "reviews/archive/RE-C124/revision1-closure.json",
+    "revision": 2,
+    "review_path": "reviews/review-RE-C124-r2.md",
+    "receipt": "reviews/transitions/RE-C124-r2-to-r3.json",
+    "disposition": "reviews/archive/RE-C124/revision2-closure.json",
     "status": "resolved",
     "resolved_by": "default",
     "agent_id": null,
     "decision": "extend_budget",
     "authorized": {
-      "revision": 2,
+      "revision": 3,
       "review_budget": 2,
-      "review_baseline": 1553,
+      "review_baseline": 1555,
       "cycle_hard_max": 10,
       "starts_preserved": [
         1551,
         1552,
-        1553
+        1553,
+        1554,
+        1555
       ]
     }
   }
