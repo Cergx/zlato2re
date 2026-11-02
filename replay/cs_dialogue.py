@@ -51,6 +51,14 @@ RS_IS_PERSON_EXISTS_I = 0x04000004
 # [0x14088E00] through 0x1400CB64, scales by 0.01 and normalises through the band
 # function 0x14006288 (thresholds 0.0 / 1.0), yielding 1.0 or 0.0.
 RS_GET_DIALOG_ENABLED = 0x0700000E
+# `RS_GetDaysFromBeginningI` (0x06000002, handler 0x14040DE8): takes no
+# arguments; the handler reads the game clock object [0x14088E14] through its
+# vtable +0x18 and calls 0x1405B140, returning the day count as a double. The
+# value is clock/session state (the save carries the stored timestamp variable,
+# not this counter), so the caller supplies it. `RS_GetDayOrNight`
+# (0x06000000, 0x14040D98) and `RS_GetCurrentTimeOfDayI` (0x06000001, 0x14040DB8)
+# are the sibling clock reads and stay out of this arm.
+RS_GET_DAYS_FROM_BEGINNING_I = 0x06000002
 # `RS_GetRandMinMaxI` (0x0700000A, handler 0x14041BF8): two NUMERIC arguments.
 # The handler calls the running MSVC LCG (0x1406C09F: state = state*0x343FD +
 # 0x269EC3; return (state>>16) & 0x7FFF) and computes
@@ -227,7 +235,7 @@ def _predicate(nodes, index, state, active=None):
 def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                                 person_parameters=None, item_counts=None,
                                 level_persons=None, dialog_enabled=None,
-                                random_seed=None):
+                                random_seed=None, days_from_beginning=None):
     """Calculate the supported Kotar graph, including its farewell requests.
 
     State writes and selected person/item arguments are calculated. The caller
@@ -304,7 +312,8 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                 name = _name(left)
                 command = _number(right, 'command ID')
                 if (name != 'result'
-                        and command not in (RS_GET_RAND_MINMAX_I,
+                        and command not in (RS_GET_DAYS_FROM_BEGINNING_I,
+                                            RS_GET_RAND_MINMAX_I,
                                             RS_GET_PERSON_PARAMETER_I,
                                             RS_TEST_PERSON_HAS_ITEM,
                                             RS_GET_ITEM_COUNT_I,
@@ -366,6 +375,22 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                     value = (1.0 if count > 0 else 0.0
                              if command == RS_TEST_PERSON_HAS_ITEM
                              else float(count))
+                    state[name] = value
+                    state_writes.append((name, value))
+                    pc = true_next
+                    continue
+                if command == RS_GET_DAYS_FROM_BEGINNING_I:
+                    arguments = _arguments(nodes, right, 0)
+                    if arguments:
+                        raise UnsupportedDialogueScript(
+                            'days-from-beginning takes no arguments')
+                    if days_from_beginning is None:
+                        raise UnsupportedDialogueScript(
+                            'no clock source for the day count')
+                    value = float(days_from_beginning)
+                    if not math.isfinite(value):
+                        raise UnsupportedDialogueScript(
+                            'the day count is not finite')
                     state[name] = value
                     state_writes.append((name, value))
                     pc = true_next

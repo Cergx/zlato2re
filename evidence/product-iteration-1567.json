@@ -1,0 +1,42 @@
+{
+ "cycle": "RE-C127",
+ "iteration": 1567,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-days-from-beginning-reader",
+ "recorded_utc": "2026-11-02T19:41:10+00:00",
+ "outcome": "COMPLETED",
+ "change": "`RS_GetDaysFromBeginningI` (0x06000002) is bound and implemented: the handler takes no arguments, reads the clock object [0x14088E14] through vtable +0x18 and calls 0x1405B140, returning the day count. The port writes a caller-supplied day count and refuses without one. The arm is forwarded through `placed_dialogue_page` and `open_placed_dialogue`.",
+ "handler": {
+  "command": "RS_GetDaysFromBeginningI 0x06000002",
+  "handler": "0x14040DE8",
+  "argument_gate": "0x14038C6C with -1 (no arguments); failure returns the double at 0x14091420 = 0.0",
+  "body": "mov ecx,[0x14088E14]; call [eax+0x18] with a stack out-param; mov ecx,[0x14088E14]; push &stack; call 0x1405B140; fild result",
+  "siblings_out_of_scope": "RS_GetDayOrNight 0x06000000 -> 0x14040D98; RS_GetCurrentTimeOfDayI 0x06000001 -> 0x14040DB8",
+  "packaged_anchor": "scripts\\dialogs\\l1_1\\l1_2.p396_tipograf_leader.d396.age.cs nodes 466 (`svet_tipmoney_time`) and 855 (`svet_tipmoney_time_now`), both command 0x06000002 with no arguments"
+ },
+ "product": {
+  "files": ["replay/cs_dialogue.py", "replay/dialogue_entry.py", "replay/placed_dialogue.py"],
+  "arm": "RS_GET_DAYS_FROM_BEGINNING_I: no arguments; requires days_from_beginning; writes name = float(days); refuses with 'no clock source for the day count' or 'the day count is not finite'",
+  "tests": [
+   "tests/test_cscript_dialogue_subset.py::TestDaysFromBeginningReader (2): supplied count 5 -> ('svet_tipmoney_time_now', 5.0); no source -> refusal",
+   "tests/test_dialogue_placement.py::test_the_tipograf_timer_target_is_bound_and_names_the_next_limit: without days -> 'no clock source for the day count'; with days 410732 and seed 12345 -> 'unsupported tag-50 operation 23/15'"
+  ],
+  "floors": "cscript_dialogue_subset 33 -> 35; dialogue_placement 20 -> 21"
+ },
+ "meaning": {
+  "advance": "the tipograf leader graph clears node 855 (the time target) once the day count is supplied, so the timer arm is no longer the blocker",
+  "next_limit": "node 858 stores `item` from a tag-15 comparison over `svet_tipmoney_time_now` and `svet_tipmoney_time`; the evaluator does not support tag-15 as a stored value, which is the next named limit and out of this cycle",
+  "not_claimed": "no native page/reply pairing is claimed for the tipograf; the run stops on a named evaluator limit"
+ },
+ "verification": {
+  "targeted": "tests.test_cscript_dialogue_subset + tests.test_dialogue_placement: 56 tests OK",
+  "suite": "python tests/run_all.py TOTAL 746 tests OK (was 743)",
+  "no_runtime_side_effects": "static reads and unit tests only"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1567,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

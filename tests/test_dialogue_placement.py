@@ -775,5 +775,45 @@ class TestDialoguePlacement(unittest.TestCase):
             self.assertIn('no random stream source', str(caught.exception))
 
 
+    def test_the_tipograf_timer_target_is_bound_and_names_the_next_limit(self):
+        """`svet_tipmoney_time_now = RS_GetDaysFromBeginningI()` is the blocker.
+
+        With both the day count and a random seed the tipograf leader graph
+        clears the time target (node 855) and then stops on a DIFFERENT named
+        limit: `unsupported tag-50 operation 23/15`, the `item = (now < time)`
+        store at node 858. That distinction is the measurement: the timer arm is
+        no longer what blocks the page.
+        """
+        from cs_dialogue import UnsupportedDialogueScript
+        from dialogue_entry import (hero_item_counts, level_person_names,
+                                    placed_dialogue_page)
+        from save_reader import load_vars, load_world
+
+        saves = os.path.join(os.path.dirname(BASE), 'Saves')
+        _tag, world = load_world(open(os.path.join(saves, 'slot1.sav'), 'rb').read())
+        _count, save_rows = load_vars(world)
+        stored = {name: float(value) for name, value, _flags in save_rows}
+        entry = placed_person_entry(self.levels, self.scripts, 'l1_2',
+                                    position=(57, 229))
+        self.assertEqual(
+            entry['dialogue_member'],
+            'scripts\\dialogs\\l1_1\\l1_2.p396_tipograf_leader.d396.age.cs')
+
+        def page(days, seed):
+            return placed_dialogue_page(
+                self.scripts, entry, save_rows,
+                person_parameters={'REPUTATION': stored['slava']},
+                item_counts=hero_item_counts(world, Pak(os.path.join(BASE, 'sdb.pak'))),
+                level_persons=level_person_names(self.levels),
+                random_seed=seed, days_from_beginning=days)
+
+        with self.assertRaises(UnsupportedDialogueScript) as caught:
+            page(None, 12345)
+        self.assertIn('no clock source for the day count', str(caught.exception))
+        with self.assertRaises(UnsupportedDialogueScript) as caught:
+            page(410732, 12345)
+        self.assertIn('unsupported tag-50 operation 23/15', str(caught.exception))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

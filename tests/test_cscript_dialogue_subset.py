@@ -1001,5 +1001,47 @@ class TestRandomRangeReader(unittest.TestCase):
         self.assertIn('no random stream source', str(caught.exception))
 
 
+def days_graph():
+    """`x = RS_GetDaysFromBeginningI()` then D_Say(111)."""
+    def node(kind, value=None, text=None, links=None):
+        return SimpleNamespace(tag=kind, f64=value, s=text, dword=links or {})
+
+    return [
+        node(50, links={0x10: ('node', 1), 0x14: ('node', 2),
+                        0x0C: ('node', 3), 0x08: ('node', 3)}),
+        node(23, text=b'svet_tipmoney_time_now'),
+        node(48, float(0x06000002), links={}),
+        node(50, links={0x10: ('node', 4), 0x14: ('node', 5),
+                        0x0C: ('node', 7), 0x08: ('node', 7)}),
+        node(23, text=b'result'),
+        node(48, float(0x01000004), links={0x18: ('node', 6)}),
+        node(24, 111.0),
+        node(49),
+    ]
+
+
+class TestDaysFromBeginningReader(unittest.TestCase):
+    """`RS_GetDaysFromBeginningI` (0x06000002, handler 0x14040DE8).
+
+    The handler takes no arguments, reads the clock object [0x14088E14] through
+    its vtable +0x18 and calls 0x1405B140, returning the day count as a double.
+    That count is clock/session state, so the caller supplies it; the arm refuses
+    without a source instead of inventing a day.
+    """
+
+    state = {'LastPhrase': 0.0, 'LastAnswer': 0.0}
+
+    def test_the_supplied_day_count_reaches_the_writer(self):
+        result = evaluate_supported_dialogue(
+            days_graph(), dict(self.state), days_from_beginning=5)
+        self.assertEqual(result['state_writes'], (('svet_tipmoney_time_now', 5.0),))
+        self.assertEqual(result['phrase_key'], 111)
+
+    def test_without_a_clock_source_the_graph_fails_closed(self):
+        with self.assertRaises(UnsupportedDialogueScript) as caught:
+            evaluate_supported_dialogue(days_graph(), dict(self.state))
+        self.assertIn('no clock source for the day count', str(caught.exception))
+
+
 if __name__ == '__main__':
     unittest.main()
