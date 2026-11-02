@@ -1,0 +1,22 @@
+{
+ "cycle": "RE-C122",
+ "iteration": 1546,
+ "group": 2,
+ "kind": "r1-negative-and-state-dependent",
+ "recorded_utc": "2026-11-03T02:26:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. Two remaining hold-out classes are explained, one of them by a negative that prevents a wrong inference.",
+ "acceptance": {
+  "client_ladder": {"negative": "the ladder at 0x1201BC7F is NOT the dialogue-node tag switch",
+                    "evidence": "it groups 0x14/0x15 and routes them to 0x1201BE84, an arm that calls six field accessors (0x12020050, 0x120200D8, 0x12020160, 0x120201E8, 0x12020270, 0x120202F8) and sums them — a stat-class computation, not a node evaluator; the default arm simply returns",
+                    "consequence": "it does not answer tag-21 semantics, so the 8 degenerate-predicate graphs stay fail-closed instead of being given a guessed meaning"},
+  "neither_d_say": {"count": 5,
+                    "example": "l2_1.p361_otmorozok_leader.d361.age.cs in l2_2_1",
+                    "trace": "entry `LastPhrase == 0` is TRUE (fresh state), then the walk passes nodes 1455, 1464, 1473, 1478, 1483, 1492, 1501, 1510 — a chain of tag-2/tag-7 tests that ALL evaluate false, so the path ends without a D_Say",
+                    "reading": "the graph is state-dependent and the port's fresh state satisfies none of its branches; this is not a parser or evaluator defect, and inventing a branch would be a fabricated page",
+                    "check": "the walk itself was replayed node by node with the evaluator's own predicate function"},
+  "state_after": {"pages": "334/358 graphs, 832/863 rows (unchanged this iteration)"},
+  "product_files_changed": 0
+ },
+ "state_integrity": {"recorded_at_iteration": 1546, "state_lesson_count": 136, "state_max_lesson": 136}
+}

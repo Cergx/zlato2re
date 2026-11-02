@@ -53,3 +53,47 @@ is 1.0.
 `test_the_dialog_enabled_arm_needs_a_supplied_value` asserts 331/829 without a value
 and 334/832 with 1 % *and* with 100 %. Suite **721 OK**, floor 12.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1546, "iteration_id": "Iteration1546", "cycle_id": "RE-C122", "started_utc": "2026-11-02T02:18:31.698928+00:00"} -->
+
+<!-- re-report {"iteration": 1546, "iteration_id": "Iteration1546", "cycle_id": "RE-C122", "outcome": "completed", "body_sha256": "a2604fd57988562f2c25fbb1ffb7f5eea6dcda684c3f5b1ef4eabb87003ed555"} -->
+# Iteration 1546 — RE-C122 r1: one negative and one state-dependent class
+
+Outcome: COMPLETED (analysis; no product change).
+
+## The client ladder is not the node-tag switch
+
+`0x1201BC7F` groups **0x14/0x15** and routes them to `0x1201BE84`, an arm that calls
+six field accessors (0x12020050, 0x120200D8, 0x12020160, 0x120201E8, 0x12020270,
+0x120202F8) and sums them — a **stat-class** computation. The default arm simply
+returns.
+
+So it does **not** give tag-21 its meaning. The 8 degenerate-predicate graphs stay
+fail-closed rather than being handed a guessed semantics.
+
+## The five "neither D_Say nor close request" graphs are state-dependent
+
+Replaying `l2_1.p361_otmorozok_leader.d361.age.cs` (in `l2_2_1`) node by node with
+the evaluator's own predicate function:
+
+```
+0 tag49 → 1 tag7  (LastPhrase == 0)      → TRUE
+1454 → 1455 tag2  → FALSE
+1462…1464 tag2    → FALSE
+1471…1473 tag7    → FALSE
+1478 tag7         → FALSE
+1483 tag2         → FALSE
+1492 tag2         → FALSE
+1501 tag2         → FALSE
+1510 tag2         → FALSE
+```
+
+A chain of tests that **all** evaluate false, so the walk ends without a page. That is
+the graph being state-dependent — the port's fresh state satisfies none of its
+branches. It is not a parser or evaluator defect, and forcing a branch would produce
+a fabricated page.
+
+## State
+
+Pages unchanged: **334/358** graphs, **832/863** rows. No product files touched.
+<!-- /re-report -->
