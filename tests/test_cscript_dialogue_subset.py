@@ -898,5 +898,57 @@ class TestKotarCscriptSubset(unittest.TestCase):
             repeat_settled, (settled_quests, settled_diary, ()))
 
 
+def person_parameter_graph(parameter=b'REPUTATION'):
+    """`slava = RS_GetPersonParameterI("Hero", <parameter>)` then D_Say(111)."""
+    def node(kind, value=None, text=None, links=None):
+        return SimpleNamespace(tag=kind, f64=value, s=text, dword=links or {})
+
+    return [
+        node(50, links={0x10: ('node', 1), 0x14: ('node', 2),
+                        0x0C: ('node', 5), 0x08: ('node', 5)}),
+        node(23, text=b'slava'),
+        node(48, float(0x04000000), links={0x18: ('node', 3), 0x1C: ('node', 4)}),
+        node(22, text=b'Hero'), node(22, text=parameter),
+        node(50, links={0x10: ('node', 6), 0x14: ('node', 7),
+                        0x0C: ('node', 9), 0x08: ('node', 9)}),
+        node(23, text=b'result'),
+        node(48, float(0x01000004), links={0x18: ('node', 8)}),
+        node(24, 111.0),
+        node(49),
+    ]
+
+
+class TestPersonParameterReader(unittest.TestCase):
+    """The native `RS_GetPersonParameterI` name rule (Server.dll 0x140404F0).
+
+    The handler initialises its result to 0.0 at 0x14040518 and compares the
+    second argument against twelve names; an unrecognised name falls through to
+    the epilogue at 0x14040937 and returns that 0.0. The packaged scripts contain
+    exactly two such nodes (`REPUTATIUON`, l4_1 P313), so the port must write
+    0.0 there instead of refusing the whole graph.
+    """
+
+    state = {'LastPhrase': 0.0, 'LastAnswer': 0.0}
+
+    def test_an_unknown_parameter_name_yields_the_native_zero(self):
+        result = evaluate_supported_dialogue(
+            person_parameter_graph(b'REPUTATIUON'), dict(self.state))
+        self.assertEqual(result['phrase_key'], 111)
+        self.assertEqual(result['state_writes'], (('slava', 0.0),))
+
+    def test_a_known_parameter_without_a_source_still_fails_closed(self):
+        with self.assertRaises(UnsupportedDialogueScript) as caught:
+            evaluate_supported_dialogue(
+                person_parameter_graph(), dict(self.state))
+        self.assertIn("no person parameter source for 'REPUTATION'",
+                      str(caught.exception))
+
+    def test_a_known_parameter_uses_the_supplied_value(self):
+        result = evaluate_supported_dialogue(
+            person_parameter_graph(), dict(self.state),
+            person_parameters={'REPUTATION': 47.0})
+        self.assertEqual(result['state_writes'], (('slava', 47.0),))
+
+
 if __name__ == '__main__':
     unittest.main()

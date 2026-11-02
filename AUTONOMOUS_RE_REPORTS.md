@@ -10,3 +10,45 @@ Recovery: `reviews/transitions/RE-C124-to-RE-C125.pre-transition.json`.
 Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C124-to-RE-C125.json`.
 Default verifies authentic bridge/verify-transition, aligns sole STATE/NEXT at 1559 preserving 1551-1559/1411/history/lessons/all accounting, activates, then ONE verified existing @task C124 reporter with fresh parent-clock UTC/unique complete result/ack BEFORE 1560. No reviewer activation/dispatch.
 C123 CLOSED PARTIAL finalr1 at 3/10 preserved; C122 CLOSED PARTIAL finalr1 preserved; C121 CLOSED COMPLETED finalr1 preserved; C120 CLOSED COMPLETED finalr1 preserved; C119 CLOSED PARTIAL finalr1 preserved; C118 CLOSED PARTIAL finalr2; C117 CLOSED PARTIAL finalr2; C116 CLOSED COMPLETED finalr1 preserved; C115 CLOSED PARTIAL finalr2 preserved; C114 CLOSED PARTIAL finalr2; C113 CLOSED PARTIAL finalr3; C112 CLOSED PARTIAL finalr3; C111 CLOSED PARTIAL finalr1; C110 CLOSED PARTIAL finalr2; C109/C108/C107/C106/C105 PARTIAL; C104 COMPLETED; C103 PARTIAL; C102 COMPLETED; C101 PARTIAL; C100/C099/C098 COMPLETED preserved; C097/C096 PARTIAL; C095/C094/C093 COMPLETED unchanged.
+
+<!-- re-start {"iteration": 1560, "iteration_id": "Iteration1560", "cycle_id": "RE-C125", "started_utc": "2026-11-02T15:15:26.555183+00:00"} -->
+
+<!-- re-report {"iteration": 1560, "iteration_id": "Iteration1560", "cycle_id": "RE-C125", "outcome": "completed", "body_sha256": "e62511691f9d81c3badc8342e26b17197d12ebcba46e28a8c4e49f2b4242c5d2"} -->
+# Iteration1560 — RE-C125 r1 (entity-property reader)
+
+Intended: bind one anchored entity-property reader behind the `slava` call-result
+target — session variable, reader and write addresses, exact packaged anchor — and
+land one bounded, observing product correction.
+
+Actual (static reads + unit tests, no runtime):
+- reader bound: `RS_GetPersonParameterI` 0x04000000, handler **0x140404F0** (32-bit
+  PE; machine 0x14C). Its result is initialised to **0.0** at 0x14040518 (float
+  literal 0x140913E0) and compared against exactly twelve names — compare sites
+  0x1404053B..0x14040773 with literals 0x14091840 (EXPERIENCE) … 0x140917C0
+  (ENERGY). REPUTATION's arm is 0x14040901 → `call 0x1400CC0C` on
+  `[0x14088E00]` with the person at `[ebp+4]`.
+- unknown-name rule proven: the ENERGY comparison's mismatch arm is
+  0x140407A1 `jne 0x14040937`, the epilogue that returns the initialised 0.0 —
+  no person read, no refusal.
+- packaged census (all 555 `.cs`, `runs/iteration1560-c125/count_slava.py`):
+  468 getter calls in 8 distinct (owner, parameter) pairs; 442 REPUTATION, 10
+  INTELLIGENCE, 4 each EXPERIENCE/LIFE/MAXIMUM LIFE, 1 each CONSTITUTION/WISDOM,
+  and **2** `REPUTATIUON`. `slava` is written by 438 call-result rows across 186
+  members and read by 319 predicate operands; it is the largest target class
+  after `result` (32612) and ahead of money (288) and item (285).
+- packaged anchor: `scripts\dialogs\l4_1\l4_1.p313_karcer_leader.d313.age.cs`
+  nodes 1672 and 1748. Both sit behind tag-2 guards the slot1 state does not take,
+  which is why the corpus counts do not move.
+- product change: `replay/cs_dialogue.py` now writes 0.0 for a name outside
+  `PERSON_PARAMETERS` (native default) and still fails closed for a known name
+  with no finite source. Red-before-green: the pre-fix module (from HEAD) raised
+  `no person parameter source for 'REPUTATIUON'` on the same graph; the shipped
+  arm emits `('slava', 0.0)` and still delivers page 111.
+- verification: 3 new tests OK (`TestPersonParameterReader`), targeted
+  placement/placed 23 OK, full suite **736 OK** (floor 27 → 30).
+- open: the interpreter opcode/address that stores a tag-48 call result into the
+  tag-23 variable is still unnamed (write address). No native page/reply claim.
+
+Next (1561): name the VM store site (write address) for the call-result target,
+else record the exact anchor-scoped reason it is not observable statically.
+<!-- /re-report -->

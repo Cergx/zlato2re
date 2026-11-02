@@ -360,14 +360,25 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                     if owner.upper() != PERSON_PARAMETER_OWNER:
                         raise UnsupportedDialogueScript(
                             'person parameter owner %r is not the hero' % owner)
-                    if not isinstance(person_parameters, dict):
-                        raise UnsupportedDialogueScript(
-                            'no person parameter source for %r' % parameter)
-                    value = person_parameters.get(parameter.upper())
-                    if value is None or not isinstance(value, (int, float)) \
-                            or isinstance(value, bool) or not math.isfinite(value):
-                        raise UnsupportedDialogueScript(
-                            'person parameter %r is not a finite number' % parameter)
+                    if parameter not in PERSON_PARAMETERS:
+                        # Native: the handler initialises its result to 0.0
+                        # (0x14040518 loads the float at 0x140913E0) and every
+                        # unmatched name falls through the inline comparisons to
+                        # the epilogue at 0x14040937, so an unrecognised name
+                        # yields 0.0 without touching the person. The packaged
+                        # typo `REPUTATIUON` (2 nodes in l4_1 P313) hits this.
+                        value = 0.0
+                    else:
+                        if not isinstance(person_parameters, dict):
+                            raise UnsupportedDialogueScript(
+                                'no person parameter source for %r' % parameter)
+                        value = person_parameters.get(parameter)
+                        if value is None or not isinstance(value, (int, float)) \
+                                or isinstance(value, bool) \
+                                or not math.isfinite(value):
+                            raise UnsupportedDialogueScript(
+                                'person parameter %r is not a finite number'
+                                % parameter)
                     state[name] = float(value)
                     state_writes.append((name, float(value)))
                     pc = true_next

@@ -1,0 +1,82 @@
+{
+ "cycle": "RE-C125",
+ "iteration": 1560,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-entity-property-reader",
+ "recorded_utc": "2026-11-02T15:33:38+00:00",
+ "outcome": "COMPLETED",
+ "change": "The `RS_GetPersonParameterI` reader is now bound end-to-end and the port mirrors its unknown-name rule: a parameter name outside the handler's twelve literals writes 0.0 (native default) instead of refusing the graph. Packaged scripts contain exactly two such nodes (`REPUTATIUON`, l4_1 P313 nodes 1672/1748). replay/cs_dialogue.py gained the name-scoped fallback; tests/test_cscript_dialogue_subset.py gained three behavioural checks; tests/run_all.py floor 27 -> 30.",
+ "reader": {
+  "command": "RS_GetPersonParameterI 0x04000000 (registered name pointer 0x140917A8)",
+  "handler": "0x140404F0 (32-bit PE, machine 0x14C, image base 0x14000000)",
+  "argument_count_failure": "0x14040507 test/jne skips to 0x1404050B, which loads the double at 0x140913D8 = 0.0 and returns",
+  "default_result": "[esp+0x28] initialised at 0x14040518 from the float at 0x140913E0 = 0.0",
+  "name_comparisons": [
+   ["0x1404053B", "0x14091840", "EXPERIENCE"],
+   ["0x1404056F", "0x14091834", "REPUTATION"],
+   ["0x140405A3", "0x14091824", "INTELLIGENCE"],
+   ["0x140405D7", "0x1409181C", "WISDOM"],
+   ["0x1404060B", "0x14091810", "STRENGTH"],
+   ["0x1404063F", "0x14091800", "CONSTITUTION"],
+   ["0x14040673", "0x140917F4", "DEXTERITY"],
+   ["0x140406A7", "0x140917EC", "LUCK"],
+   ["0x140406DB", "0x140917E0", "PERCEPTION"],
+   ["0x1404070F", "0x140917D0", "MAXIMUM LIFE"],
+   ["0x14040743", "0x140917C8", "LIFE"],
+   ["0x14040773", "0x140917C0", "ENERGY"]
+  ],
+  "reputation_arm": "0x14040901 push [ebp+4]; mov ecx,[0x14088E00]; call 0x1400CC0C; fild/fstp [esp+0x28]; jmp 0x14040937 (epilogue fld [esp+0x28])",
+  "unknown_name_path": "the ENERGY comparison's mismatch arm is 0x140407A1 jne 0x14040937, so an unmatched name returns the initialised 0.0 without reading the person",
+  "write_address": "OPEN: the interpreter opcode that stores a tag-48 call result into the tag-23 named variable is not named; this iteration bound the reader and the packaged writers, not the VM store"
+ },
+ "packaged_census": {
+  "scripts_scanned": 555,
+  "getter_calls": 468,
+  "getter_pairs": {
+   "('Hero','REPUTATION')": 442,
+   "('Hero','INTELLIGENCE')": 10,
+   "('Hero','EXPERIENCE')": 4,
+   "('Hero','LIFE')": 4,
+   "('Hero','MAXIMUM LIFE')": 4,
+   "('Hero','REPUTATIUON')": 2,
+   "('Hero','CONSTITUTION')": 1,
+   "('Hero','WISDOM')": 1
+  },
+  "slava_call_result_writes": 438,
+  "slava_members": 186,
+  "slava_predicate_operand_rows": 319,
+  "typo_anchor": "scripts\\dialogs\\l4_1\\l4_1.p313_karcer_leader.d313.age.cs nodes 1672 and 1748, both `slava = RS_GetPersonParameterI(\"Hero\",\"REPUTATIUON\")`; both reached only after the tag-2 guard at 0x1494-style chains, not taken by the slot1 state, so they did not change the corpus counts",
+  "call_result_target_names": {
+   "result": 32612,
+   "slava": 438,
+   "money": 288,
+   "item": 285,
+   "dlg2": 101,
+   "uni_guard_povtor": 85,
+   "HeroHasParty": 54,
+   "item1": 52
+  }
+ },
+ "product": {
+  "file": "replay/cs_dialogue.py",
+  "rule": "after the owner check: `if parameter not in PERSON_PARAMETERS: value = 0.0` else require a supplied finite source and fail closed",
+  "constants_reused": "PERSON_PARAMETERS (12 names in the handler's comparison order, already documented against 0x140404F0)",
+  "tests_added": 3,
+  "test_file": "tests/test_cscript_dialogue_subset.py::TestPersonParameterReader",
+  "floor": "tests/run_all.py test_cscript_dialogue_subset.py 27 -> 30"
+ },
+ "verification": {
+  "red_before_green": "the pre-fix module loaded from HEAD raised `no person parameter source for 'REPUTATIUON'` on the same graph; the shipped arm writes ('slava', 0.0) and still delivers page 111",
+  "new_tests": "3/3 OK (unknown -> 0.0; known without source -> fail closed; known with 47.0 -> ('slava', 47.0))",
+  "targeted": "tests.test_dialogue_placement + tests.test_placed_dialogue 23 tests OK",
+  "suite": "python tests/run_all.py TOTAL 736 tests OK (was 733)",
+  "corpus_unchanged": "the pinned placement counts (252/730 without parameters, 334/832 with them) still pass",
+  "no_runtime_side_effects": "static reads and unit tests only; no game launch, no input, no debugger, no memory write, no authoritative/legacy write"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1560,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
