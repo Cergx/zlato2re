@@ -1,8 +1,8 @@
-<!-- re-reports {"cycle_id":"RE-C124","revision":4,"review_baseline":1557,"N":1} -->
+<!-- re-reports {"cycle_id":"RE-C124","revision":5,"review_baseline":1558,"N":1} -->
 
 # Active autonomous RE iteration reports
 
-C124 r4/G2/N1 (anchored session-state producer — viewer Tk key-press capture), original baseline 1550, review baseline 1557; counted 7/10, interval 0/1, next 1558/review by 1558, hard 10. r3 inputs archived BEFORE the in-cycle revision: superseded r3 plan `reviews/archive/RE-C124/task-plan-r3.md`, pre-revision reports `reviews/archive/RE-C124/iteration-reports-before-r4.md`, disposition `reviews/archive/RE-C124/revision3-closure.json` (cycle_closed:false). Review: `reviews/review-RE-C124-r3.md` (extend_budget, cycle remains open).
+C124 r5/G2/N1 (anchored session-state producer — viewer Tk key-press capture), original baseline 1550, review baseline 1558; counted 8/10, interval 0/1, next 1559/review by 1559, hard 10. r4 inputs archived BEFORE the in-cycle revision: superseded r4 plan `reviews/archive/RE-C124/task-plan-r4.md`, pre-revision reports `reviews/archive/RE-C124/iteration-reports-before-r5.md`, disposition `reviews/archive/RE-C124/revision4-closure.json` (cycle_closed:false). Review: `reviews/review-RE-C124-r4.md` (extend_budget, cycle remains open).
 C123 CLOSED PARTIAL finalr1 at 3/10, acceptance_met:false (1548 one-variable lever on Otmorozok-Leader with observing regression, suite 724 OK; 1549 NoDialoguePage distinction with 334/5/19 census and named causes, suite 725 OK; 1550 parameter-type 0x15 negative with tag-15 provenance caveat, no product change).
 Review: reviews/review-RE-C123-r1.md.
 Archives/closure/reporter inputs: reviews/archive/RE-C123/.
