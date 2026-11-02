@@ -1,0 +1,36 @@
+{
+ "cycle": "RE-C126",
+ "iteration": 1565,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-random-consumer-verification",
+ "recorded_utc": "2026-11-02T18:48:38+00:00",
+ "outcome": "COMPLETED",
+ "change": "Consumer verification of the random arm on the full placed corpus: exactly three placed rows change, two of them to pages. Pinned as one behavioural test; no further product change.",
+ "consumer_result": {
+  "measurement": "placed_dialogue_page with person parameters, item counts and level persons over all 358 placed graphs, seed supplied vs absent",
+  "without_seed": "331 graphs / 829 rows evaluate a page",
+  "with_seed_12345": "333 graphs / 833 rows evaluate a page",
+  "three_changed_rows": [
+   ["l36", [184, 120], "scripts\\dialogs\\l8_1\\l8.p633_totalizgmur.d633.age.cs", "no seed -> 'no random stream source'; seed 12345 -> page 16950"],
+   ["l5_1", [206, 149], "scripts\\dialogs\\l5_1_nap\\l5_male2.age.cs", "no seed -> 'no random stream source'; seed 12345 -> page 2671"],
+   ["l1_2", [57, 229], "scripts\\dialogs\\l1_1\\l1_2.p396_tipograf_leader.d396.age.cs", "clears the random arm, then fails on the next named limit"]
+  ],
+  "residual_class": "unsupported call result target 'svet_tipmoney_time_now' (the tipograf leader graph) — the next hold-out, not part of this cycle"
+ },
+ "product": {
+  "test_added": "tests/test_dialogue_placement.py::test_the_seed_unlocks_two_placed_graphs_and_one_residual",
+  "asserts": "page 16950 for l8.p633_totalizgmur, page 2671 for l5_male2, and 'no random stream source' for both without a seed",
+  "floor": "tests/run_all.py test_dialogue_placement.py 19 -> 20"
+ },
+ "verification": {
+  "placement_file": "20 tests OK",
+  "suite": "python tests/run_all.py TOTAL 742 tests OK (was 741)",
+  "no_runtime_side_effects": "static reads and unit tests only"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1565,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

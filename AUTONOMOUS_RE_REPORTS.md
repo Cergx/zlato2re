@@ -47,3 +47,29 @@ state is session state; the seed is the supplied input. Next: the money variant
 (`l1_2.p396_tipograf_leader`) if it needs a different handler, or the same arm's
 second consumer class.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1565, "iteration_id": "Iteration1565", "cycle_id": "RE-C126", "started_utc": "2026-11-02T18:40:07.273325+00:00"} -->
+
+<!-- re-report {"iteration": 1565, "iteration_id": "Iteration1565", "cycle_id": "RE-C126", "outcome": "completed", "body_sha256": "66b2c9a9c18d9b4090c5e249fd3ebd1452f475e2d5c1d0a2a68774022b016c53"} -->
+# Iteration1565 — RE-C126 r1 (random consumer verification)
+
+Intended: verify the 1564 random arm against the placed corpus and pin its effect.
+
+Actual:
+- with the full corpus inputs (person parameters, item counts, level persons) the
+  seed moves exactly **three** placed rows: `l8.p633_totalizgmur` (l36 184,120)
+  -> page **16950** and `l5_male2` (l5_1 206,149) -> page **2671**, both of which
+  stop at `no random stream source` without a seed; `l1_2.p396_tipograf_leader`
+  (l1_2 57,229) clears the random arm and then fails on the next named limit,
+  `unsupported call result target 'svet_tipmoney_time_now'`.
+- corpus pages: 331/358 graphs (829 rows) without a seed -> **333/358 (833 rows)**
+  with seed 12345 under these inputs.
+- product: one behavioural test pinning the two pages and the two refusals;
+  `test_dialogue_placement.py` floor 19 -> 20.
+- verification: placement file 20 tests OK, full suite **742 OK** (was 741).
+- no new mechanism claimed; the residual `svet_tipmoney_time_now` is the next
+  hold-out and is explicitly out of this cycle.
+
+Next (1566, review boundary): review the C126 interval (1564 arm + 1565
+verification), then decide extend/close.
+<!-- /re-report -->

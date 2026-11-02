@@ -728,5 +728,52 @@ class TestDialoguePlacement(unittest.TestCase):
         self.assertIn('no random stream source', str(caught.exception))
 
 
+    def test_the_seed_unlocks_two_placed_graphs_and_one_residual(self):
+        """The random arm moves exactly these three placed rows.
+
+        With the full corpus inputs (person parameters, item counts, level
+        persons) the seed changes three rows: `l8.p633_totalizgmur` -> page
+        16950 and `l5_male2` -> page 2671 evaluate, while
+        `l1_2.p396_tipograf_leader` clears the random arm and fails on the next
+        named limit (`svet_t...`), which is the residual class. Without a seed
+        all three stop at `no random stream source`.
+        """
+        from cs_dialogue import UnsupportedDialogueScript
+        from dialogue_entry import (hero_item_counts, level_person_names,
+                                    placed_dialogue_page)
+        from save_reader import load_vars, load_world
+
+        saves = os.path.join(os.path.dirname(BASE), 'Saves')
+        _tag, world = load_world(open(os.path.join(saves, 'slot1.sav'), 'rb').read())
+        _count, save_rows = load_vars(world)
+        stored = {name: float(value) for name, value, _flags in save_rows}
+        parameters = {'REPUTATION': stored['slava']}
+        counts = hero_item_counts(world, Pak(os.path.join(BASE, 'sdb.pak')))
+        persons = level_person_names(self.levels)
+
+        def page(level, position, member, seed):
+            entry = placed_person_entry(self.levels, self.scripts, level,
+                                        position=position)
+            self.assertEqual(entry['dialogue_member'], member)
+            return placed_dialogue_page(
+                self.scripts, entry, save_rows, person_parameters=parameters,
+                item_counts=counts, level_persons=persons, random_seed=seed)
+
+        self.assertEqual(page('l36', (184, 120),
+                              'scripts\\dialogs\\l8_1\\l8.p633_totalizgmur.d633.age.cs',
+                              12345)['phrase_key'], 16950)
+        self.assertEqual(page('l5_1', (206, 149),
+                              'scripts\\dialogs\\l5_1_nap\\l5_male2.age.cs',
+                              12345)['phrase_key'], 2671)
+        for level, position, member in (
+                ('l36', (184, 120),
+                 'scripts\\dialogs\\l8_1\\l8.p633_totalizgmur.d633.age.cs'),
+                ('l5_1', (206, 149),
+                 'scripts\\dialogs\\l5_1_nap\\l5_male2.age.cs')):
+            with self.assertRaises(UnsupportedDialogueScript) as caught:
+                page(level, position, member, None)
+            self.assertIn('no random stream source', str(caught.exception))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
