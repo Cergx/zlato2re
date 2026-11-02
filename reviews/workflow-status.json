@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C124",
+    "reason": "RE-C124 r2 interval end (N=2, counted 5/10): 1554 added replay/placed_dialogue.py, a second NPC's page published through the same DialogueDelivery/DialoguePresentation path (Alfey 13762 DISPLAYED, 13763 -> 13765 DISPLAYED, 13764 refused as a close with no phrase); 1555 made the target rule a real rule (nearest placed person by Chebyshev, none when nobody is near, ties refused) and proved it finds Alfey from (40,19); suite 731 OK; the honest gap is that the Tk keybinding inside play() is not wired, so no player can press a key yet; 5 starts remain",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

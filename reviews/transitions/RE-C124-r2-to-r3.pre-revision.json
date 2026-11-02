@@ -1,0 +1,61 @@
+{
+ "acceptance_met": false,
+ "activation_owner": "default only; reviewer leaves workflow-status and STATE untouched",
+ "archives": [
+  {
+   "kind": "task_plan",
+   "path": "reviews/archive/RE-C124/task-plan-r2.md",
+   "sha256": "e3eb42e92392fbda168c345453d93dc9afd88f9b331e48d5c328f9002d2cd6d9"
+  },
+  {
+   "kind": "reports",
+   "path": "reviews/archive/RE-C124/iteration-reports-before-r3.md",
+   "sha256": "286ec0a0aaf982460f11812d779414e036bcd17cd969f2deb17b29a3868008c1"
+  },
+  {
+   "kind": "closure",
+   "path": "reviews/archive/RE-C124/revision2-closure.json",
+   "sha256": "4cb6a55e912775994d3577392c474ee8a2bbfb8e529671ea79685287823e9973"
+  }
+ ],
+ "baseline_iteration": 1550,
+ "closed_cycle": null,
+ "cycle_id": "RE-C124",
+ "cycle_remains_open": true,
+ "decision": "extend_budget",
+ "disposition_path": "reviews/archive/RE-C124/revision2-closure.json",
+ "disposition_sha256": "4cb6a55e912775994d3577392c474ee8a2bbfb8e529671ea79685287823e9973",
+ "global_plan_sha256": "415d8e4fefcfcbdd8dac59a4f49142e70af69df23",
+ "kind": "in_cycle_plan_revision",
+ "next_cycle": "RE-C124",
+ "next_iteration": 1556,
+ "next_plan_sha256": "db63ed8755d2d7f3b13e166c9b945c33c83fdcbef3735fdaaeac096f11f52b6f",
+ "next_revision": 3,
+ "preserved_iterations": [
+  1551,
+  1552,
+  1553,
+  1554,
+  1555
+ ],
+ "project_complete": false,
+ "recovery_path": "reviews/transitions/RE-C124-r2-to-r3.pre-revision.json",
+ "reporter_input_path": null,
+ "reporting_required": false,
+ "reports_reset": false,
+ "reports_sha256": "161651ab5d59ea108790a06183185122279a10c54e706ce847884b0b1c096e30",
+ "review_baseline": 1555,
+ "review_budget": 2,
+ "review_by_iteration": 1557,
+ "review_path": "reviews/review-RE-C124-r2.md",
+ "review_sha256": "9ae28d28415ea5232f58198a6d812e2b2f83182e73700f77c1409d024eddcf4e",
+ "reviewer_did_not_activate_revise_dispatch_start_product_test_build_commit": true,
+ "schema": 1,
+ "status": "ready",
+ "successor_revision": 3,
+ "superseded_revision": 2,
+ "transition_id": "RE-C124-r2-to-r3",
+ "unfinished_iterations": [],
+ "user_actions_sha256": "33f1216ed142f24508e4892506ef0804aadc2c0d9b58fc37eb1344b7ff924ba0",
+ "user_only_blocker": null
+}
