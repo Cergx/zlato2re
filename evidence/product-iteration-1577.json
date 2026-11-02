@@ -1,0 +1,31 @@
+{
+ "cycle": "RE-C131",
+ "iteration": 1577,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-inventory-source-scope",
+ "recorded_utc": "2026-11-02T22:21:16+00:00",
+ "outcome": "COMPLETED",
+ "change": "No product change. The plan premise 'save-derived per-actor inventory' is falsified by measurement, and the real ownership mechanism is identified: packaged item-transfer commands, i.e. script state, not save state.",
+ "findings": {
+  "save": "the 114 per-level records of slot1 carry no person name and no item technical name (0 payloads contain `P528` or `QST_1_0_44`); only the hero record (`BT_HERO`) holds a decoded wallet",
+  "person_records": "the four owners' `scripts\\persons\\<name>.scr` bodies have no inventory block; the measured key sets are res_name, radius_see, radius_hear, level, six stats, reputation, experience_value, reputation_delta, weapon, skills, magic, ai and sometimes trade_panel",
+  "ownership_mechanism": "non-hero item ownership is established by the packaged item commands RS_PersonTransferItemI 0x05000001, RS_PersonTransferAllItemsI 0x05000003, RS_PersonAddItem 0x05000004 and RS_PersonRemoveItem 0x05000005 — 796 calls across the package naming 64 distinct owners (619 Hero, then L4_2.P159_Buyer_Of_Stolen 14, L1_3.P1_Kotar 10, L25_3.P106_Mine_Gmur1 10)",
+  "the_four_rows": "17 transfer calls name one of the four owners, all inside their own graphs. Every packaged transfer of `QST_1_0_44` is either Hero -> L11.P526_Literate_Smith (three calls in the smith graph) or L11.P528_Hustler -> Hero (one call in the hustler graph, guarded by the very query being evaluated), so no packaged path grants the item to the hustler",
+  "conclusion": "a per-actor answer depends on cross-graph transfer order and on runtime trade, so a save decoder cannot supply it; the port keeps the named refusal `item owner %r is not the hero` and the four-row guard from 1576 stands"
+ },
+ "product": {
+  "change": "none",
+  "tests": "unchanged; the 1576 guard test already pins all four rows and their message"
+ },
+ "cycle_guidance": "the successor should either model packaged item transfers explicitly (order-dependent graph state, a real design decision) or pick a page-widening slice that packaging or save data decides statically",
+ "verification": {
+  "suite": "unchanged 758 tests OK (no product change)",
+  "measured_reads_only": "pak and save reads, no runtime"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1577,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
