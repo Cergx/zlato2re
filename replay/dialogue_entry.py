@@ -224,7 +224,8 @@ def placed_dialogue_page(pak_scripts, entry, save_rows, person_parameters=None,
                          state_overrides=None, party_members=(),
                          item_counts=None, level_persons=None,
                          dialog_enabled=None, random_seed=None,
-                         days_from_beginning=None, hero_sheet_parameters=None):
+                         days_from_beginning=None, hero_sheet_parameters=None,
+                         day_night=None):
     """Calculate the page of ANY placed person's authored dialogue.
 
     The generic counterpart of `zemfira_calculated_page`: the entry names the
@@ -259,7 +260,8 @@ def placed_dialogue_page(pak_scripts, entry, save_rows, person_parameters=None,
                                        level_persons=level_persons,
                                        dialog_enabled=dialog_enabled,
                                        random_seed=random_seed,
-                                       days_from_beginning=days_from_beginning)
+                                       days_from_beginning=days_from_beginning,
+                                       day_night=day_night)
 
 
 def level_person_names(pak_levels, levels=None):

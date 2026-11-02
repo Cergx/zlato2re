@@ -59,6 +59,13 @@ RS_GET_DIALOG_ENABLED = 0x0700000E
 # (0x06000000, 0x14040D98) and `RS_GetCurrentTimeOfDayI` (0x06000001, 0x14040DB8)
 # are the sibling clock reads and stay out of this arm.
 RS_GET_DAYS_FROM_BEGINNING_I = 0x06000002
+# `RS_GetDayOrNight` (0x06000000, handler 0x14040D98): the no-argument gate
+# (`push -1` at 0x14040D98) passes for the packaged zero-argument calls, and the
+# success path at 0x14040DAB reads the clock object [0x14088E14] and calls its
+# vtable slot +0xC, the same session clock `RS_GetDaysFromBeginningI` reads at
+# +0x18. Its value is session state, so the caller supplies it and a missing
+# value fails closed instead of guessing day or night.
+RS_GET_DAY_OR_NIGHT = 0x06000000
 # `RS_TestHeroHasPartyName` (0x04000009, handler 0x14041F20) requires THREE
 # arguments (the gate at 0x14041F31 pushes 3) and returns the double at
 # 0x14091560 = 0.0 when the count does not match. Every packaged call passes ONE
@@ -333,7 +340,8 @@ def _predicate(nodes, index, state, person_parameters=None, active=None):
 def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                                 person_parameters=None, item_counts=None,
                                 level_persons=None, dialog_enabled=None,
-                                random_seed=None, days_from_beginning=None):
+                                random_seed=None, days_from_beginning=None,
+                                day_night=None):
     """Calculate the supported Kotar graph, including its farewell requests.
 
     State writes and selected person/item arguments are calculated. The caller
@@ -413,6 +421,7 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                 command = _number(right, 'command ID')
                 if (name != 'result'
                         and command not in (RS_TEST_HERO_PARTY_NAME,
+                                            RS_GET_DAY_OR_NIGHT,
                                             RS_GET_DAYS_FROM_BEGINNING_I,
                                             RS_GET_RAND_MINMAX_I,
                                             RS_GET_PERSON_PARAMETER_I,
@@ -486,6 +495,18 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                     # Native needs three arguments; with the packaged single
                     # argument the gate fails and the handler returns 0.0.
                     value = 0.0
+                    state[name] = value
+                    state_writes.append((name, value))
+                    pc = true_next
+                    continue
+                if command == RS_GET_DAY_OR_NIGHT:
+                    _arguments(nodes, right, 0)
+                    if day_night is None or not isinstance(day_night, (int, float)) \
+                            or isinstance(day_night, bool) \
+                            or not math.isfinite(day_night):
+                        raise UnsupportedDialogueScript(
+                            'no clock source for the day/night flag')
+                    value = float(day_night)
                     state[name] = value
                     state_writes.append((name, value))
                     pc = true_next

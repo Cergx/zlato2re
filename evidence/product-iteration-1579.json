@@ -1,0 +1,47 @@
+{
+ "cycle": "RE-C131",
+ "iteration": 1579,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-day-or-night-arm",
+ "recorded_utc": "2026-11-02T22:48:48+00:00",
+ "outcome": "COMPLETED",
+ "change": "`RS_GetDayOrNight` (0x06000000) is implemented as a call-result arm fed by a caller-supplied session clock value. The `unsupported call result target 'daytime'` refusal is gone and one more placed graph answers.",
+ "static_evidence": {
+  "handler": "0x14040D98",
+  "gate": "`push -1` at 0x14040D98 passes for the packaged zero-argument calls",
+  "success_path": "0x14040DAB loads the clock object [0x14088E14], reads its vtable and calls slot +0x0C — the same clock `RS_GetDaysFromBeginningI` reads at +0x18",
+  "gate_failure_constant": "0x14091410 = 0.0, not used by the packaged calls because the gate passes",
+  "packaged_callers": "four packaged calls in three graphs: l14_2.p507_astrologist_leader node 922, l9_3.p456_port_slut node 1955, l9_3.p433_docks_ghost nodes 524 and 551"
+ },
+ "product": {
+  "files": ["replay/cs_dialogue.py", "replay/dialogue_entry.py", "replay/placed_dialogue.py"],
+  "api": "evaluate_supported_dialogue(..., day_night=None); placed_dialogue_page/open_placed_dialogue forward `day_night`; a missing or non-finite value raises `no clock source for the day/night flag`",
+  "tests": [
+   "tests/test_cscript_dialogue_subset.py::TestDayOrNightArm: the supplied value is written to `daytime`, the graph pages 222, and an absent value refuses",
+   "the three corpus harnesses supply day_night=1.0 and their pins moved to the measured counts"
+  ],
+  "floors": "cscript_dialogue_subset 43 -> 44"
+ },
+ "corpus_measured": {
+  "with_dialog_enabled": "343/843 -> 344/844; failures 9 -> 8",
+  "no_dialog_enabled": "339/839 -> 340/840",
+  "flipped_rows": "l14_2.p507_astrologist_leader -> page 8450 (8451, 8452, 8454); l9_3.p456_port_slut -> page 6017 (306, 1848, 308); l9_3.p433_docks_ghost still refuses for a different reason",
+  "day_night_sensitivity": "1.0 and 0.0 give the same page count, so the flipped rows do not branch on the flag value at this state"
+ },
+ "remaining_failures": {
+  "count": 8,
+  "item_owners": 4,
+  "random_without_seed": 4
+ },
+ "verification": {
+  "targeted": "70 tests OK across the two evaluator files",
+  "suite": "python tests/run_all.py TOTAL 760 tests OK (was 759)",
+  "no_runtime_side_effects": "pak and save reads, unit tests only"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1579,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

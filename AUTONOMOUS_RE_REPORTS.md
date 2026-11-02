@@ -77,3 +77,32 @@ supplied seed (a caller contract, not a missing rule), four are the non-hero ite
 owners, one was this parameter, so the next slice should be chosen from what is
 still undecided rather than from the count alone.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1579, "iteration_id": "Iteration1579", "cycle_id": "RE-C131", "started_utc": "2026-11-02T22:38:13.680548+00:00"} -->
+
+<!-- re-report {"iteration": 1579, "iteration_id": "Iteration1579", "cycle_id": "RE-C131", "outcome": "completed", "body_sha256": "a3c20b94621dfa34a6dec2219891fa7ca4e3955707c76a2aff038930f2f1b594"} -->
+# Iteration1579 — RE-C131 r1 (day/night call-result target)
+
+Intended: pick the statically decidable slice among the nine remaining refusals.
+
+Actual (static binding + product change + tests):
+- the last non-item, non-random refusal was `unsupported call result target
+  'daytime'`, whose call is **`RS_GetDayOrNight` 0x06000000** (handler 0x14040D98).
+  The handler's `push -1` gate passes for the packaged zero-argument calls, and its
+  success path at `0x14040DAB` reads the clock object `[0x14088E14]` and calls its
+  vtable slot **+0x0C** — the same session clock `RS_GetDaysFromBeginningI` reads at
+  +0x18. The gate-failure constant `0x14091410` is 0.0 and is never reached by these
+  calls.
+- the arm now accepts the command as a call-result target and writes the
+  caller-supplied value; a missing value raises
+  `no clock source for the day/night flag` instead of guessing day or night.
+- effect: `l14_2.p507_astrologist_leader` pages **8450** (8451, 8452, 8454) and
+  `l9_3.p456_port_slut` pages **6017** (306, 1848, 308); `l9_3.p433_docks_ghost`
+  still refuses elsewhere. Corpus 343/843 -> **344/844**, failures 9 -> 8.
+- remaining 8: four non-hero item owners (script-transfer state) and four random
+  ranges without a supplied seed (caller contract).
+- verification: one synthetic test, three harnesses supply the flag, 70 targeted
+  tests OK, full suite **760 OK** (was 759), floor 43 -> 44.
+
+Interval 3/3: review due at this boundary.
+<!-- /re-report -->

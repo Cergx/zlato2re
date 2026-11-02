@@ -1319,5 +1319,48 @@ class TestTestHeroHasPartyNameGate(unittest.TestCase):
         self.assertEqual(result['phrase_key'], 111)
 
 
+class TestDayOrNightArm(unittest.TestCase):
+    """`RS_GetDayOrNight` reads the session clock slot, so the caller supplies it.
+
+    Handler 0x14040D98 passes the no-argument gate and its success path at
+    0x14040DAB calls the clock object's vtable slot +0xC, the same clock
+    `RS_GetDaysFromBeginningI` reads at +0x18. A missing value fails closed
+    instead of guessing day or night.
+    """
+
+    def test_the_flag_is_supplied_and_written_to_its_name(self):
+        nodes = []
+
+        def node(kind, value=None, text=None, links=None):
+            entry = SimpleNamespace(tag=kind, f64=value, s=text, dword=links or {})
+            nodes.append(entry)
+            return len(nodes) - 1
+
+        wrapper = node(50)
+        name = node(23, text=b'daytime')
+        call = node(48, float(0x06000000))
+        say_result = node(23, text=b'result')
+        say_number = node(24, 222.0)
+        say_call = node(48, float(0x01000004),
+                        links={0x18: ('node', say_number)})
+        say_wrapper = node(50)
+        end = node(49)
+        nodes[wrapper].dword.update({0x10: ('node', name), 0x14: ('node', call),
+                                     0x0C: ('node', say_wrapper),
+                                     0x08: ('node', say_wrapper)})
+        nodes[say_wrapper].dword.update({0x10: ('node', say_result),
+                                         0x14: ('node', say_call),
+                                         0x0C: ('node', end),
+                                         0x08: ('node', end)})
+        result = evaluate_supported_dialogue(
+            nodes, {'LastPhrase': 0.0, 'LastAnswer': 0.0}, day_night=1.0)
+        self.assertEqual(result['state_writes'], (('daytime', 1.0),))
+        self.assertEqual(result['phrase_key'], 222)
+        with self.assertRaises(UnsupportedDialogueScript) as caught:
+            evaluate_supported_dialogue(
+                nodes, {'LastPhrase': 0.0, 'LastAnswer': 0.0})
+        self.assertIn('day/night', str(caught.exception))
+
+
 if __name__ == '__main__':
     unittest.main()

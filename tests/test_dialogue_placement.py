@@ -413,17 +413,18 @@ class TestDialoguePlacement(unittest.TestCase):
                                 person_parameters=parameters, item_counts=counts,
                                 level_persons=persons,
                                 dialog_enabled=dialog_enabled,
-                                hero_sheet_parameters=sheet)['phrase_key'])
+                                hero_sheet_parameters=sheet,
+                                day_night=1.0)['phrase_key'])
                         except Exception as exc:            # noqa: BLE001
                             graphs[name] = ('fail', str(exc)[:48])
                     if graphs[name][0] == 'ok':
                         pages += 1
             return (sum(1 for g in graphs.values() if g[0] == 'ok'), pages)
 
-        self.assertEqual(measure(None), (339, 839))
-        self.assertEqual(measure({2: 100.0}), (343, 843))
+        self.assertEqual(measure(None), (340, 840))
+        self.assertEqual(measure({2: 100.0}), (344, 844))
         # The native arm normalises a percentage, so 1% and 100% agree.
-        self.assertEqual(measure({2: 1.0}), (343, 843))
+        self.assertEqual(measure({2: 1.0}), (344, 844))
 
     def test_a_second_npc_page_resolves_to_packaged_text(self):
         """Алфей's page is a real page: phrase and replies have packaged text."""
@@ -496,7 +497,8 @@ class TestDialoguePlacement(unittest.TestCase):
                             self.scripts, entry, save_rows,
                             person_parameters=parameters, item_counts=counts,
                             level_persons=persons, dialog_enabled={2: 100.0},
-                            hero_sheet_parameters=hero_parameters(world))
+                            hero_sheet_parameters=hero_parameters(world),
+                            day_night=1.0)
                         graphs[name] = ('ok', page['phrase_key'],
                                         tuple(page['reply_keys']))
                     except Exception as exc:            # noqa: BLE001
@@ -509,7 +511,7 @@ class TestDialoguePlacement(unittest.TestCase):
                     text = phrase_by_key(phrases, key)
                     if text is None or not text.strip():
                         missing += 1
-        self.assertEqual(pages, 843)
+        self.assertEqual(pages, 844)
         self.assertEqual(missing, 0)
 
     def test_session_state_selects_the_page(self):
@@ -558,7 +560,7 @@ class TestDialoguePlacement(unittest.TestCase):
             page(1.0)
 
     def test_the_remaining_outcomes_are_classified(self):
-        """343 graphs page, 6 answer with no page, 9 hit a named limit.
+        """344 graphs page, 6 answer with no page, 8 hit a named limit.
 
         The split matters: "no page" is the graph's own answer for the state it
         was given, while "unsupported" is a recovered-subset limit. Folding them
@@ -600,16 +602,17 @@ class TestDialoguePlacement(unittest.TestCase):
                                          person_parameters=parameters,
                                          item_counts=counts, level_persons=persons,
                                          dialog_enabled={2: 100.0},
-                                         hero_sheet_parameters=hero_parameters(world))
+                                         hero_sheet_parameters=hero_parameters(world),
+                                         day_night=1.0)
                     graphs[name] = 'page'
                 except NoDialoguePage:
                     graphs[name] = 'no-page'
                 except UnsupportedDialogueScript:
                     graphs[name] = 'unsupported'
         counts_by_kind = Counter(graphs.values())
-        self.assertEqual(counts_by_kind['page'], 343)
+        self.assertEqual(counts_by_kind['page'], 344)
         self.assertEqual(counts_by_kind['no-page'], 6)
-        self.assertEqual(counts_by_kind['unsupported'], 9)
+        self.assertEqual(counts_by_kind['unsupported'], 8)
 
     def test_a_second_npc_dialogue_re_enters(self):
         """The reply path works for a non-Zemfira NPC, end to end.
