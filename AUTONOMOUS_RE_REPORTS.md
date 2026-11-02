@@ -85,3 +85,32 @@ Actual (static, read-only):
 Next (1562, review boundary): review the C125 interval; the open write address is
 the honest gap, with the reader, the packaged anchors and the consumer join bound.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1562, "iteration_id": "Iteration1562", "cycle_id": "RE-C125", "started_utc": "2026-11-02T16:32:22.892520+00:00"} -->
+
+<!-- re-report {"iteration": 1562, "iteration_id": "Iteration1562", "cycle_id": "RE-C125", "outcome": "partial", "body_sha256": "67bcb1da5fb569bbd001b64d9e3061796e3c2a3b5e354e8ff62f90cc93601db3"} -->
+# Iteration1562 — RE-C125 r1 (variable store mechanism)
+
+Intended: name the store address of a tag-50 call result into its tag-23 variable.
+
+Actual (static, read-only; two disposable Ghidra queries, both `cleanup_verified`
+and `content_unchanged`):
+- the named-variable store is the manager object `[0x1407F9A0]`:
+  **vtable +0x18 = read**, **vtable +0x1C = write** (`(const char *name, double)`).
+- concrete write instructions: `0x14043269` (LastPhrase writer FUN_14043220, name
+  pointer `0x14091C64`) and `0x14001EF4` (name in `[ebp-0x540]`, value from
+  `[ebp-0x548]`) inside **FUN_140017E0** — 2035 bytes, `__thiscall(this, param_1)`,
+  entered from **FUN_140351EC** (377 bytes, `__fastcall`) and from `0x1400E993`.
+  FUN_140017E0 builds a 260-byte name buffer from the template block at
+  `0x1408C040` and formats it with the `int`/`DWORD` literals at
+  `0x1408C438`/`0x1408C43C`.
+- **still open**: the dialogue walker's tag-50 arm call site. The bounded walk
+  reached an executor and its wrapper, not the walker, so no VA is claimed for
+  the assignment store. No product change this iteration.
+- unchanged verification: 736 suite OK, placement 18 OK (from 1560/1561).
+
+Proposed next: either bind the tag-50 call into the manager by following
+FUN_140017E0's entry from 0x1400E993 upward, or close the reader contract on what
+is proven (reader + manager mechanism + packaged anchor + consumer join) and take
+the store site as a separate cycle.
+<!-- /re-report -->

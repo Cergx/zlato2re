@@ -1,0 +1,41 @@
+{
+ "cycle": "RE-C125",
+ "iteration": 1562,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-variable-store-mechanism",
+ "recorded_utc": "2026-11-02T16:33:27+00:00",
+ "outcome": "PARTIAL",
+ "change": "No product change. The engine's named-variable store is now named: the manager object at [0x1407F9A0] exposes the variable read at vtable +0x18 and the write at vtable +0x1C, called with a name pointer and a double. The dialogue walker's tag-50 assignment call site is still unbound.",
+ "store_mechanism": {
+  "manager": "[0x1407F9A0]",
+  "read_slot": "vtable +0x18",
+  "write_slot": "vtable +0x1C (name pointer in [esp], double in [esp+4])",
+  "concrete_write_examples": [
+   ["0x14043269", "name pointer 0x14091C64 (LastPhrase), value from fild/ebx+8 — the LastPhrase writer FUN_14043220"],
+   ["0x14001EF4", "name in the stack buffer [ebp-0x540], value from [ebp-0x548], inside FUN_140017E0"]
+  ],
+  "functions_bound": {
+   "FUN_140017E0": "2035 bytes, __thiscall(this, param_1), body 0x140017E0..0x14001FD2; entry references from FUN_140351EC (0x14035258) and from an unnamed site at 0x1400E993; builds a 260-byte name buffer from the template block at 0x1408C040 and formats it (0x14074260) with 'int'/'DWORD' type literals at 0x1408C438/0x1408C43C",
+   "FUN_140351EC": "377 bytes, __fastcall(param_1), body 0x140351EC..0x14035364; calls FUN_140017E0"
+  }
+ },
+ "open": {
+  "item": "the tag-50 assignment's own call into the manager",
+  "reason": "the bounded walk reached an executor (FUN_140017E0) and its caller wrapper (FUN_140351EC); neither is proven to be the dialogue walker's tag-50 arm, and no address is asserted for that call",
+  "not_claimed": "no VA is claimed for the script-assignment store site; the mechanism (manager +0x1C) is claimed, the specific tag-50 call site is not"
+ },
+ "verification": {
+  "query_runs": [
+   "runs/iteration1562-c125-store (FuncAt 0x14001EF4) — cleanup_verified true, content_unchanged true",
+   "runs/iteration1562-c125-walker (FuncAt 0x140351EC) — cleanup_verified true, content_unchanged true"
+  ],
+  "product_tests": "unchanged from iteration 1560/1561: 736 suite OK, placement 18 OK",
+  "no_runtime_side_effects": "static reads and disposable Ghidra project copies only; no game launch, no input, no debugger"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1562,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
