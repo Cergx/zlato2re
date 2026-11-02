@@ -198,3 +198,40 @@ presentation path are each proven; what remains is the key handler and the HUD h
 
 Suite **731 OK**; floor 4 for the placed-dialogue file.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1556, "iteration_id": "Iteration1556", "cycle_id": "RE-C124", "started_utc": "2026-11-02T05:26:54.386312+00:00"} -->
+
+<!-- re-report {"iteration": 1556, "iteration_id": "Iteration1556", "cycle_id": "RE-C124", "outcome": "completed", "body_sha256": "ca20bc68e3d0c8ccf860ae3b11145d5bb367fa2b65a7714eb6dc2854f514cc33"} -->
+# Iteration 1556 — RE-C124 r3: the viewer key is wired
+
+Outcome: COMPLETED (product change; suite 731 → **732 OK**).
+
+## Wiring
+
+| piece | what |
+|---|---|
+| state | `placed_view` / `placed_error` |
+| HUD | a new branch draws `placed_view['lines']` and `['speaker']` through the same `overlay_dialogue` / `compose_with_dialogue` used for PORT_ONLY text, in both fit and scaled modes |
+| keys | `p` opens the nearest placed person's page (PORT_ONLY mode only), digits **1–9** choose a reply, **Escape** dismisses; every outcome writes a status line |
+| helper | `input_play.placed_view_at_player_pixels(...)` — the one place player **pixels** are related to level **cells**, via the renderer's own `PERSON_UNIT`, so no new constant was invented |
+
+## Session inputs
+
+New `dialogue_entry.configured_area_save_inputs(area_key)` returns the configured
+save's **variables and the hero's item counts from the same payload**, so a caller
+cannot mix two sessions by accident.
+
+## Verified
+
+`test_the_viewer_pixel_path_maps_to_the_placed_person` drives the exact function the
+key handler calls: pixel (480, 171) = cell (40, 19) finds **Алфей** and page
+**13762**; pixel (12, 12) finds nobody and returns `None`.
+
+## Honest limit
+
+Nobody has yet **pressed the key in a launched Tk viewer**. The handler is wired and
+its called function is verified, but that press remains the unverified step and is
+named as such rather than claimed.
+
+Suite **732 OK**; floor 5.
+<!-- /re-report -->

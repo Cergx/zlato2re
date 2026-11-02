@@ -130,6 +130,31 @@ def _pan_viewport_offset(image_size, offset, dx, dy):
     return clamp_viewport_offset(image_size, (x + dx, y + dy))
 
 
+def placed_view_at_player_pixels(levels_pak, scripts_pak, texts, scene_name,
+                                 position_px, save_rows, item_counts,
+                                 people_by_level, max_distance=6):
+    """The placed-dialogue view at a player PIXEL position, or None.
+
+    The viewer stores the player in pixels while a level record stores cells, so
+    this is the one place the two are related: `PERSON_UNIT` is the renderer's
+    own cell size, not a new constant. Everything the graph needs is passed in;
+    a missing value raises rather than being defaulted.
+    """
+    import placed_dialogue
+    from scene_render import PERSON_UNIT
+
+    position = (int(position_px[0]) // PERSON_UNIT[0],
+                int(position_px[1]) // PERSON_UNIT[1])
+    values = {name: value for name, value, _flags in save_rows}
+    return placed_dialogue.open_placed_dialogue_at(
+        levels_pak, scripts_pak, texts, scene_name, position, save_rows,
+        max_distance=max_distance,
+        person_parameters={'REPUTATION': float(values['slava'])},
+        item_counts=item_counts,
+        level_persons=people_by_level,
+        dialog_enabled={2: 100.0})
+
+
 def apply_keys(player, keys):
     """Step the player for a sequence of key names. Returns the path taken."""
     path = [(player.x, player.y)]
@@ -787,6 +812,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'dialogue_callback_epoch': 0, 'dialogue_reply_selected': False,
         'kotar_dismiss_button': [], 'kotar_dismiss_epoch': None,
         'port_only_active': False, 'port_only_speaker': None, 'walking': False,
+        'placed_view': None, 'placed_error': None,
         'scene_changed': False, 'travel_status': None,
         'inventory_visible': False, 'inventory_panel': None,
         'inventory_items_pak': None,
@@ -2549,6 +2575,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 img = overlay_dialogue(
                     img, page['lines'], box=dialogue_box,
                     speaker=page['speaker'])
+        elif port_only_mode and state['placed_view'] is not None:
+            placed = state['placed_view']
+            if display_fit_mode:
+                img = compose_world_view()
+                display_dialogue = (placed['lines'], placed['speaker'])
+            else:
+                img = compose_with_dialogue(
+                    scene, player, sprite, placed['lines'], scale,
+                    dialogue_box, speaker=placed['speaker'],
+                    viewport_offset=viewport_offset)
         elif port_only_mode and state['port_only_active']:
             if display_fit_mode:
                 img = compose_world_view()
@@ -4332,6 +4368,101 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             and delivery.generation == presentation.mirror_id)
 
 
+    def open_placed_here():
+        """Open the placed person nearest the player (PORT_ONLY viewer join).
+
+        The target comes from the level record, the page from the shared entry,
+        and the hero's values from the same configured save. Nothing is
+        invented: a missing value raises and is reported in the status line.
+        """
+        import placed_dialogue
+        from dialogue_entry import (DialogueEntryError,
+                                    configured_area_save_inputs,
+                                    level_person_names)
+        from scene_render import PERSON_UNIT
+
+        if not port_only_mode or player is None or scene is None:
+            set_port_status('placed dialogue needs the PORT_ONLY level viewer')
+            return
+        try:
+            rows, counts = configured_area_save_inputs('RL_5')
+            values = {name: value for name, value, _flags in rows}
+            view = placed_view_at_player_pixels(
+                levels_pak, scripts_pak, phrase_texts(), scene.name,
+                (player.x, player.y), rows, counts,
+                level_person_names(levels_pak))
+        except (DialogueEntryError, KeyError) as exc:
+            state['placed_view'] = None
+            state['placed_error'] = str(exc)
+            set_port_status('placed dialogue: %s' % exc)
+            refresh()
+            return
+        if view is None:
+            state['placed_view'] = None
+            set_port_status(
+                'placed dialogue: nobody is placed within reach of (%d, %d)'
+                % (player.x // PERSON_UNIT[0], player.y // PERSON_UNIT[1]))
+            refresh()
+            return
+        state['placed_view'] = view
+        state['placed_error'] = None
+        set_port_status(
+            'PORT_ONLY placed dialogue: %s (%s), page %d, %d replies. '
+            'Digits choose a reply; Escape dismisses.'
+            % (view['display_name'], view['person_id'], view['phrase_key'],
+               len(view['reply_keys'])))
+        refresh()
+
+    def choose_placed_reply_by_number(number):
+        import placed_dialogue
+        from dialogue_entry import configured_area_save_inputs, level_person_names
+        from scene_render import PERSON_UNIT
+
+        view = state['placed_view']
+        if view is None or not 1 <= number <= len(view['reply_keys']):
+            return False
+        selected = view['reply_keys'][number - 1]
+        try:
+            reentry = placed_dialogue.choose_placed_reply(view, selected)
+            rows, counts = configured_area_save_inputs('RL_5')
+            next_view = placed_dialogue.open_placed_dialogue_at(
+                levels_pak, scripts_pak, phrase_texts(), scene.name,
+                (player.x // PERSON_UNIT[0], player.y // PERSON_UNIT[1]), rows,
+                max_distance=6,
+                person_parameters={'REPUTATION': float({n: v for n, v, _f in rows}['slava'])},
+                item_counts=counts,
+                level_persons=level_person_names(levels_pak),
+                dialog_enabled={2: 100.0}, state_overrides=reentry)
+        except Exception as exc:                       # noqa: BLE001
+            state['placed_view'] = None
+            state['placed_error'] = str(exc)
+            set_port_status('placed dialogue: %s' % exc)
+            refresh()
+            return True
+        if next_view is None:
+            state['placed_view'] = None
+            state['placed_error'] = None
+            set_port_status('placed dialogue: the reply closed the conversation')
+        else:
+            state['placed_view'] = next_view
+            state['placed_error'] = None
+            set_port_status(
+                'PORT_ONLY placed dialogue: page %d, %d replies'
+                % (next_view['phrase_key'], len(next_view['reply_keys'])))
+        refresh()
+        return True
+
+    def phrase_texts():
+        nonlocal placed_text_cache
+        if placed_text_cache is None:
+            from sdb_text import walk_sdb
+
+            placed_text_cache = dict(walk_sdb(
+                sdb_pak.read(r'sdb\dialogs\dialogsphrases.sdb')))
+        return placed_text_cache
+
+    placed_text_cache = None
+
     def on_key(event):
         key = (event.keysym or '').lower()
         if display_fit_mode and key == _JOURNAL_KEYSYM:
@@ -4340,6 +4471,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 # Open/raise only; open_quest_journal reuses the existing window.
                 open_quest_journal()
             # In fitted l1_3, refused J input must not fall through to PAN_KEYMAP.
+            return 'break'
+        if state['placed_view'] is not None and key in '123456789':
+            if choose_placed_reply_by_number(int(key)):
+                return 'break'
+        if key == 'escape' and state['placed_view'] is not None:
+            state['placed_view'] = None
+            set_port_status('PORT_ONLY placed dialogue dismissed')
+            refresh()
             return 'break'
         if key in ('1', '2') and _dialogue_digit_key_allowed(event, root):
             if key in held_dialogue_digits:
@@ -4363,6 +4502,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             toggle_inventory()
         elif port_only_mode and key in ('return', 'r'):
             run_port_only_approach()
+        elif port_only_mode and key == 'p':
+            open_placed_here()
         elif key in PAN_KEYMAP:
             pan_dx, pan_dy = PAN_KEYMAP[key]
             pan_viewport(pan_dx * VIEWPORT_STEP, pan_dy * VIEWPORT_STEP)

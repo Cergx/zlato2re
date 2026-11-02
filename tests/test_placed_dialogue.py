@@ -24,6 +24,7 @@ from dialogue_entry import DialogueEntryError  # noqa: E402
 from dialogue_entry import hero_item_counts, level_person_names  # noqa: E402
 from interaction import DialoguePresentation  # noqa: E402
 from pak_reader import Pak  # noqa: E402
+from input_play import placed_view_at_player_pixels  # noqa: E402
 from placed_dialogue import (choose_placed_reply, nearest_placed_person,  # noqa: E402
                              open_placed_dialogue, open_placed_dialogue_at,
                              present_placed_dialogue)
@@ -108,6 +109,23 @@ class TestPlacedDialogueViewer(unittest.TestCase):
             dialog_enabled={2: 100.0})
         self.assertEqual(view['person_id'], 'L2_2.P72_Alfey')
         self.assertEqual(view['phrase_key'], 13762)
+
+    def test_the_viewer_pixel_path_maps_to_the_placed_person(self):
+        """The viewer's own mapping: player pixels -> level cells -> page.
+
+        `PERSON_UNIT` is the renderer's cell size (12x9), so standing at pixel
+        (480, 171) is cell (40, 19) — next to Алфей. This is the exact function
+        the viewer's key handler calls.
+        """
+        view = placed_view_at_player_pixels(
+            self.levels, self.scripts, self.texts, 'l2_2_1', (480, 171),
+            self.save_rows, self.counts, self.persons)
+        self.assertEqual(view['person_id'], 'L2_2.P72_Alfey')
+        self.assertEqual(view['phrase_key'], 13762)
+        # Far away from anyone: the join declines instead of guessing.
+        self.assertIsNone(placed_view_at_player_pixels(
+            self.levels, self.scripts, self.texts, 'l2_2_1', (12, 12),
+            self.save_rows, self.counts, self.persons))
 
     def test_the_reply_closes_or_reenters_through_the_same_path(self):
         first = self.open()

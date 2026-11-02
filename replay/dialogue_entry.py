@@ -426,6 +426,12 @@ def page_text(pak_sdb, phrase_key, reply_keys):
             for key in [phrase_key] + list(reply_keys)]
 
 
+def _load_world(payload):
+    from save_reader import load_world
+
+    return load_world(payload)
+
+
 def _save_rows_from_bytes(payload):
     from save_reader import load_vars, load_world
 
@@ -451,6 +457,30 @@ def configured_area_save_rows(area_key='RL_5'):
     path = (resolve_host_path('authoritative_zlato2', must_exist=True) / 'Saves'
             / matches[0].file_name)
     return _save_rows_from_bytes(path.read_bytes())
+
+
+def configured_area_save_inputs(area_key='RL_5'):
+    """The persisted variables AND the hero's item counts of one area's save.
+
+    The viewer's placed-dialogue join needs both: the variables the graph reads
+    and the hero's item counts for `RS_GetItemCountI`. Both come from the same
+    configured save, so a caller cannot mix two different sessions by accident.
+    """
+    from save_browser import configured_save_slots
+    from pak_reader import Pak
+
+    matches = [slot for slot in configured_save_slots()
+               if slot.saved_area_key == area_key]
+    if len(matches) != 1:
+        raise DialogueEntryError(
+            'expected one configured %s save, found %d' % (area_key, len(matches)))
+    path = (resolve_host_path('authoritative_zlato2', must_exist=True) / 'Saves'
+            / matches[0].file_name)
+    payload = path.read_bytes()
+    magic, world = _load_world(payload)
+    rows = _save_rows_from_bytes(payload)
+    sdb_pak = Pak(str(resolve_host_path('pak_data_dir', must_exist=True) / 'sdb.pak'))
+    return rows, hero_item_counts(world, sdb_pak)
 
 
 def zemfira_target_marker(camera):
