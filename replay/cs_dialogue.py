@@ -220,6 +220,23 @@ def _operand_value(nodes, node, state, person_parameters):
     # number and not as a separate operand kind.
     if node.tag in (21, 24):
         return node.f64
+    if node.tag in (6, 8):
+        # Native FUN_1403A010 cases 0x6 and 0x8 evaluate the two children and
+        # return the FPU flag word of `first < second` (below bit 8, unordered
+        # bit 10, equal bit 14) — captured in
+        # runs/iteration1144-c045-node-exec/query-console.log. A consumer that
+        # uses the node as a boolean reads that word as nonzero, so the port
+        # yields 1.0 / 0.0 and treats an unordered comparison as a refusal.
+        first_index, second_index = _link(nodes, node, 0x10), _link(nodes, node, 0x14)
+        if first_index is None or second_index is None:
+            return None
+        first = _operand_value(nodes, nodes[first_index], state, person_parameters)
+        second = _operand_value(nodes, nodes[second_index], state, person_parameters)
+        if first is None or second is None:
+            return None
+        if not (math.isfinite(first) and math.isfinite(second)):
+            raise UnsupportedDialogueScript('unordered comparison operand')
+        return 1.0 if first < second else 0.0
     if node.tag == 15:
         return _comparison_value(nodes, node)
     if node.tag == 48:
@@ -265,6 +282,18 @@ def _predicate(nodes, index, state, person_parameters=None, active=None):
         if node.tag == 0:
             return (_predicate(nodes, left_index, state, person_parameters, active)
                     or _predicate(nodes, right_index, state, person_parameters, active))
+        if node.tag in (6, 8):
+            # Cases 0x6/0x8 of FUN_1403A010 compare the two children and return
+            # an FPU flag word; a boolean consumer reads it as `first < second`.
+            first = _operand_value(nodes, nodes[left_index], state,
+                                   person_parameters)
+            second = _operand_value(nodes, nodes[right_index], state,
+                                    person_parameters)
+            if first is None or second is None:
+                raise UnsupportedDialogueScript('unsupported predicate operands')
+            if not (math.isfinite(first) and math.isfinite(second)):
+                raise UnsupportedDialogueScript('unordered comparison operand')
+            return first < second
         if node.tag not in (7, 10, 11):
             raise UnsupportedDialogueScript('unsupported predicate tag %d' % node.tag)
         left, right = nodes[left_index], nodes[right_index]

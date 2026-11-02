@@ -76,3 +76,33 @@ Actual (product change + tests):
 Next (1573): tag 6 / tag 8 operator senses need their own evidence, or the cycle
 closes on the two classes bound so far (inline call operands, tag-21 literals).
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1573, "iteration_id": "Iteration1573", "cycle_id": "RE-C129", "started_utc": "2026-11-02T20:56:55.209315+00:00"} -->
+
+<!-- re-report {"iteration": 1573, "iteration_id": "Iteration1573", "cycle_id": "RE-C129", "outcome": "completed", "body_sha256": "3856c252e7186616cd2bd96da9cbc1ec3f1c9ee0f40eb096ce930bf5cef5d056"} -->
+# Iteration1573 — RE-C129 r1 (less-than operator nodes)
+
+Intended: bind the remaining decidable operand classes or record why they stay
+refused.
+
+Actual (static binding + product change + tests):
+- `FUN_1403A010` cases **0x6** and **0x8** evaluate both children and return the
+  FPU flag word of `first < second` (below bit 8, unordered bit 10, equal bit 14);
+  the capture is `runs/iteration1144-c045-node-exec/query-console.log`. A boolean
+  consumer (tag-2 AND / tag-0 OR) reads that word as nonzero, so the port now
+  yields 1.0 / 0.0 and refuses an unordered comparison rather than guessing.
+- the packaged sites: the tag-8 node `l1_2.p402_sister_of_mercy_leader` 463
+  (`monkleader_povtor < 1.0`, child of an AND) and 11 tag-6 operands of the same
+  shape.
+- effect: that leader graph now answers the game's own result — page **5714**
+  (replies 5724, 10813, 5725) at `monkleader_povtor = 0`, and `NoDialoguePage` at
+  1 or 2 — instead of stopping at `unsupported predicate tag 8`.
+- measured corpus (full inputs): page 340 unchanged, **no-page 5 -> 6**,
+  **unsupported 13 -> 12**; the pins were updated with that cause.
+- verification: one synthetic test, 64 targeted tests OK, full suite **754 OK**
+  (was 753), floor 40 -> 41.
+- still refused: two `near_vine_guardian` predicates whose tag-48 carries command
+  id 0 (an id the registry does not define), and the tag-15 store from C128.
+
+Interval now 3/3: review due at this boundary.
+<!-- /re-report -->

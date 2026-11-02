@@ -1,0 +1,39 @@
+{
+ "cycle": "RE-C129",
+ "iteration": 1573,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-less-than-operator-nodes",
+ "recorded_utc": "2026-11-02T21:08:39+00:00",
+ "outcome": "COMPLETED",
+ "change": "Tags 6 and 8 are now evaluated as `first < second` operators, both as predicate children and as comparison operands. The packaged tag-8 site (monkleader_povtor < 1) is the one that changes behaviour: the sister-of-mercy leader graph now answers its own page or no-page instead of stopping at a named evaluator limit.",
+ "static_evidence": {
+  "dispatcher": "FUN_1403A010 cases 0x6 and 0x8 evaluate the two children and return the FPU flag word of `first < second` (below bit 8, unordered bit 10, equal bit 14); captured in runs/iteration1144-c045-node-exec/query-console.log",
+  "consumer": "a boolean consumer (tag-2 AND / tag-0 OR) reads that word as nonzero, so the port yields 1.0 / 0.0 and refuses an unordered comparison instead of guessing",
+  "packaged_sites": ["tag 8: l1_2.p402_sister_of_mercy_leader node 463 (`monkleader_povtor < 1.0`, child of an AND)", "tag 6: 11 operand sites of the same two-child shape"]
+ },
+ "product": {
+  "file": "replay/cs_dialogue.py",
+  "predicate_arm": "tag 6/8 in _predicate: resolve both children through _operand_value and return first < second",
+  "operand_arm": "tag 6/8 in _operand_value: same comparison as 1.0 / 0.0",
+  "tests": [
+   "tests/test_cscript_dialogue_subset.py::TestLessThanOperatorNodes: `povtor < 1` inside an AND takes the true branch at 0.0 and the false branch at 1.0"
+  ],
+  "floors": "cscript_dialogue_subset 40 -> 41"
+ },
+ "measured": {
+  "leader_graph": "povtor 0.0 -> page 5714 (replies 5724, 10813, 5725); povtor 1.0 and 2.0 -> NoDialoguePage, the graph's own answer",
+  "corpus_full_inputs": "page 340 unchanged, no-page 5 -> 6, unsupported 13 -> 12",
+  "interpretation": "one row moved from a named evaluator limit to the graph's own answer, which is the distinction the corpus test exists to keep"
+ },
+ "verification": {
+  "targeted": "64 tests OK across the two evaluator files",
+  "suite": "python tests/run_all.py TOTAL 754 tests OK (was 753)",
+  "no_runtime_side_effects": "packaged reads and unit tests only"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1573,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

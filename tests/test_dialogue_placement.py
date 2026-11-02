@@ -552,7 +552,7 @@ class TestDialoguePlacement(unittest.TestCase):
             page(1.0)
 
     def test_the_remaining_outcomes_are_classified(self):
-        """340 graphs page, 5 answer with no page, 13 hit a named limit.
+        """340 graphs page, 6 answer with no page, 12 hit a named limit.
 
         The split matters: "no page" is the graph's own answer for the state it
         was given, while "unsupported" is a recovered-subset limit. Folding them
@@ -600,8 +600,8 @@ class TestDialoguePlacement(unittest.TestCase):
                     graphs[name] = 'unsupported'
         counts_by_kind = Counter(graphs.values())
         self.assertEqual(counts_by_kind['page'], 340)
-        self.assertEqual(counts_by_kind['no-page'], 5)
-        self.assertEqual(counts_by_kind['unsupported'], 13)
+        self.assertEqual(counts_by_kind['no-page'], 6)
+        self.assertEqual(counts_by_kind['unsupported'], 12)
 
     def test_a_second_npc_dialogue_re_enters(self):
         """The reply path works for a non-Zemfira NPC, end to end.

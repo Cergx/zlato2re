@@ -1182,5 +1182,63 @@ class TestTag21LiteralOperand(unittest.TestCase):
             evaluate_supported_dialogue(nodes, dict(state))['phrase_key'], 111)
 
 
+class TestLessThanOperatorNodes(unittest.TestCase):
+    """Tags 6 and 8 are `first < second` operators (FUN_1403A010 cases 0x6/0x8).
+
+    Both cases evaluate the two children and return the FPU flag word of the
+    comparison; a boolean consumer reads it as `first < second`. The packaged
+    tag-8 site is `monkleader_povtor < 1` inside an AND, and the tag-6 sites are
+    the same shape.
+    """
+
+    def graph(self):
+        nodes = []
+
+        def node(kind, value=None, text=None, links=None):
+            entry = SimpleNamespace(tag=kind, f64=value, s=text, dword=links or {})
+            nodes.append(entry)
+            return len(nodes) - 1
+
+        def say(key):
+            result_index = node(23, text=b'result')
+            number_index = node(24, float(key))
+            call_index = node(48, float(0x01000004),
+                              links={0x18: ('node', number_index)})
+            return node(50, links={0x10: ('node', result_index),
+                                   0x14: ('node', call_index)})
+
+        entry = node(2)
+        compare = node(8)
+        name_index = node(23, text=b'povtor')
+        number_index = node(24, 1.0)
+        always = node(10)
+        other_name = node(23, text=b'povtor')
+        minus_one = node(24, -1.0)
+        true_branch = say(111)
+        false_branch = say(222)
+        nodes[compare].dword.update({0x10: ('node', name_index),
+                                     0x14: ('node', number_index)})
+        nodes[always].dword.update({0x10: ('node', other_name),
+                                    0x14: ('node', minus_one)})
+        nodes[entry].dword.update({0x10: ('node', compare),
+                                   0x14: ('node', always),
+                                   0x0C: ('node', true_branch),
+                                   0x08: ('node', false_branch)})
+        end = node(49)
+        for branch in (true_branch, false_branch):
+            nodes[branch].dword.update({0x0C: ('node', end),
+                                        0x08: ('node', end)})
+        return nodes
+
+    def test_tag8_behaves_as_less_than(self):
+        state = {'LastPhrase': 0.0, 'LastAnswer': 0.0, 'povtor': 0.0}
+        nodes = self.graph()
+        self.assertEqual(
+            evaluate_supported_dialogue(nodes, dict(state))['phrase_key'], 111)
+        state['povtor'] = 1.0
+        self.assertEqual(
+            evaluate_supported_dialogue(nodes, dict(state))['phrase_key'], 222)
+
+
 if __name__ == '__main__':
     unittest.main()
