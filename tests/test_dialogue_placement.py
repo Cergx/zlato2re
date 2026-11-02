@@ -218,9 +218,62 @@ class TestDialoguePlacement(unittest.TestCase):
         self.assertEqual(len(graphs), 358)
         self.assertEqual(sum(1 for g in graphs.values() if g[0] == 'ok'), 252)
         self.assertEqual(pages, 730)
-        # The dominant hold-out is a call-result target the evaluator does not
-        # model yet; it is a named limit, not a silent refusal.
-        self.assertEqual(reason_rows["unsupported call result target 'slava'"], 57)
+        # Without a person-parameter source the getter fails closed, so the
+        # dominant hold-out is now that explicit refusal (see the parameter-arm
+        # test for what supplying the value unlocks).
+        self.assertEqual(reason_rows['no person parameter source for \'REPUTATION\''], 57)
+        self.assertEqual(sum(reason_rows.values()), 863 - pages)
+
+    def test_the_person_parameter_arm_unlocks_the_slava_rows(self):
+        """`slava = RS_GetPersonParameterI("Hero","REPUTATION")` now evaluates.
+
+        The getter's value is per-actor and is not in the packaged template
+        sheet (that block carries reputation 0), so the caller supplies it. The
+        save's own `slava` is the value the same getter wrote when the save was
+        taken, which is why the corpus uses it here and nowhere else.
+        """
+        from dialogue_entry import placed_dialogue_page
+        from save_reader import load_vars, load_world
+
+        saves = os.path.join(os.path.dirname(BASE), 'Saves')
+        _tag, world = load_world(open(os.path.join(saves, 'slot1.sav'), 'rb').read())
+        _count, save_rows = load_vars(world)
+        stored = {name: float(value) for name, value, _flags in save_rows}
+        self.assertEqual(stored['slava'], 47.0)
+        parameters = {'REPUTATION': stored['slava']}
+        graphs, pages, reason_rows = {}, 0, Counter()
+        for member in self.levels.by_name:
+            if not member.lower().endswith('.sef'):
+                continue
+            parts = member.replace('/', '\\').split('\\')
+            level = parts[-2] if len(parts) >= 2 else parts[-1][:-4]
+            try:
+                rows = level_inhabitants(self.levels, level, sef_name=member)
+            except Exception:
+                continue
+            for row in rows:
+                try:
+                    entry = placed_person_entry(self.levels, self.scripts, level,
+                                                position=tuple(row[1]))
+                except DialogueEntryError:
+                    continue
+                name = entry['dialogue_member']
+                if name not in graphs:
+                    try:
+                        graphs[name] = ('ok', placed_dialogue_page(
+                            self.scripts, entry, save_rows,
+                            person_parameters=parameters)['phrase_key'])
+                    except Exception as exc:              # noqa: BLE001
+                        graphs[name] = ('fail', str(exc)[:48])
+                if graphs[name][0] == 'ok':
+                    pages += 1
+                else:
+                    reason_rows[graphs[name][1]] += 1
+        self.assertEqual(sum(1 for g in graphs.values() if g[0] == 'ok'), 290)
+        self.assertEqual(pages, 778)
+        # The `slava` hold-out is gone; the next blocker is `money`.
+        self.assertNotIn("unsupported call result target 'slava'", reason_rows)
+        self.assertEqual(reason_rows["unsupported call result target 'money'"], 29)
         self.assertEqual(sum(reason_rows.values()), 863 - pages)
 
     def test_bare_keys_split_and_are_ambiguous_where_they_are(self):

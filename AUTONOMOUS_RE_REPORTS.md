@@ -74,3 +74,52 @@ BT_VARS (47) disagree, so the choice is a decision rather than a guess.
 binary names** — a wrong constant silently misreads a graph and no page-level test
 would catch it.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1540, "iteration_id": "Iteration1540", "cycle_id": "RE-C120", "started_utc": "2026-11-02T00:56:36.881856+00:00"} -->
+
+<!-- re-report {"iteration": 1540, "iteration_id": "Iteration1540", "cycle_id": "RE-C120", "outcome": "completed", "body_sha256": "f27cd5cf7da294aea75bed8a78e952957b1e49c453ab56378a0299852c8ee32f"} -->
+# Iteration 1540 — RE-C120 r1: the person-parameter getter arm
+
+Outcome: COMPLETED (product change; suite 716 → **717 OK**).
+
+## What the getter really is
+
+`RS_GetPersonParameterI` handler 0x140404F0:
+
+| parameter | how the value is obtained |
+|---|---|
+| REPUTATION | person field **+0x6C** via 0x1400CC0C, clamped to [+4, +8] |
+| EXPERIENCE | person field **+0x70** via 0x1400CC84, clamped to [0, 500000] |
+| LIFE / MAXIMUM LIFE | **computed** through 0x1400C280, not stored |
+| the rest | attribute arms |
+
+So the value is **per-actor**, not the packaged template sheet — and the sheet's
+`Default` block really does carry reputation 0 and experience 0. A helper that
+derived the value from that sheet would have fabricated it; it was written, caught
+and **deleted before commit**.
+
+## Product
+
+- `cs_dialogue.evaluate_supported_dialogue(..., person_parameters=None)` accepts
+  `0x04000000`, requires the owner to be the hero, requires a finite numeric value,
+  writes it to the named variable and continues.
+- New `dialogue_entry.placed_dialogue_page(pak_scripts, entry, save_rows,
+  person_parameters=None, ...)` — the generic page for **any** placed person.
+
+## Effect
+
+| measure | before | after |
+|---|---|---|
+| distinct placed graphs producing a page | 252/358 | **290/358** |
+| person rows producing a page | 730/863 | **778/863** |
+
+Supplied value: `REPUTATION` = the save's own `slava` (47.0) — the number that same
+getter wrote when the save was taken. The `slava` refusal is gone; the next blockers
+are `money` 29 rows, `item` 17, unsupported predicate operands 8, `dlg2` 7.
+
+## Tests
+
+New check pins 290 / 778 / "no `slava` refusal" / `money` = 29 / hold-out total. The
+earlier coverage test now expects the arm's fail-closed message when no parameter
+source is given. Suite **717 OK**, floor 8.
+<!-- /re-report -->

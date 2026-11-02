@@ -26,6 +26,20 @@ RS_REMOVE_FROM_HERO_PARTY_NAME = 0x04000008
 # 0x14091BB0 ('RS_AllyCmd', handler 0x14042308). It takes TWO string
 # arguments - the person name and the policy name.
 RS_ALLY_CMD = 0x0400000A
+# `RS_GetPersonParameterI` (0x0400000C is GetPersonSkillI). Registered with
+# the name pointer 0x140917A8 and handler 0x140404F0; the handler compares
+# its second argument against EXPERIENCE, REPUTATION, INTELLIGENCE, WISDOM,
+# STRENGTH, CONSTITUTION, DEXTERITY, LUCK, PERCEPTION, MAXIMUM LIFE, LIFE and
+# ENERGY. REPUTATION reads the person's reputation field (+0x6C) through
+# 0x1400CC0C, EXPERIENCE its experience field (+0x70) through 0x1400CC84.
+RS_GET_PERSON_PARAMETER_I = 0x04000000
+#: The parameter names the handler accepts, in its comparison order.
+PERSON_PARAMETERS = ('EXPERIENCE', 'REPUTATION', 'INTELLIGENCE', 'WISDOM',
+                     'STRENGTH', 'CONSTITUTION', 'DEXTERITY', 'LUCK',
+                     'PERCEPTION', 'MAXIMUM LIFE', 'LIFE', 'ENERGY')
+#: The person the getter can resolve in this port: only the hero's sheet
+#: parameters are packaged.
+PERSON_PARAMETER_OWNER = 'HERO'
 #: Names the evaluator may WRITE. Writing stays narrow: a write is an effect the
 #: caller applies, so a name outside this set still fails closed. Reading has no
 #: such list: the native predicate reads the script variable table, and every
@@ -170,7 +184,8 @@ def _predicate(nodes, index, state, active=None):
         active.remove(index)
 
 
-def evaluate_supported_dialogue(nodes, initial_state, party_members=()):
+def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
+                                person_parameters=None):
     """Calculate the supported Kotar graph, including its farewell requests.
 
     State writes and selected person/item arguments are calculated. The caller
@@ -245,9 +260,29 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=()):
                 name = _name(left)
                 command = _number(right, 'command ID')
                 if (name != 'result'
+                        and command != RS_GET_PERSON_PARAMETER_I
                         and command not in (RS_ADD_TO_HERO_PARTY_NAME,
                                             RS_REMOVE_FROM_HERO_PARTY_NAME)):
                     raise UnsupportedDialogueScript('unsupported call result target %r' % name)
+                if command == RS_GET_PERSON_PARAMETER_I:
+                    arguments = _arguments(nodes, right, 2)
+                    owner = _string(arguments[0], 'parameter owner')
+                    parameter = _string(arguments[1], 'parameter name')
+                    if owner.upper() != PERSON_PARAMETER_OWNER:
+                        raise UnsupportedDialogueScript(
+                            'person parameter owner %r is not the hero' % owner)
+                    if not isinstance(person_parameters, dict):
+                        raise UnsupportedDialogueScript(
+                            'no person parameter source for %r' % parameter)
+                    value = person_parameters.get(parameter.upper())
+                    if value is None or not isinstance(value, (int, float)) \
+                            or isinstance(value, bool) or not math.isfinite(value):
+                        raise UnsupportedDialogueScript(
+                            'person parameter %r is not a finite number' % parameter)
+                    state[name] = float(value)
+                    state_writes.append((name, float(value)))
+                    pc = true_next
+                    continue
                 count = (3 if command == RS_PERSON_ADD_ITEM else
                          2 if command in (RS_STAGE_ENABLE, RS_SET_LOCATION_ACCESS,
                                           RS_ALLY_CMD) else 1)

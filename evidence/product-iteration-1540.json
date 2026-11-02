@@ -1,0 +1,26 @@
+{
+ "cycle": "RE-C120",
+ "iteration": 1540,
+ "group": 2,
+ "kind": "r1-person-parameter-arm",
+ "recorded_utc": "2026-11-03T01:04:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "`RS_GetPersonParameterI` is implemented as an evaluator arm with an explicit parameter source, and the generic page function `placed_dialogue_page` is added so any placed person's graph can be evaluated. The `slava` hold-out disappears: 778 of 863 rows produce a page.",
+ "acceptance": {
+  "static": {"handler": "0x140404F0 compares the second argument against EXPERIENCE, REPUTATION, INTELLIGENCE, WISDOM, STRENGTH, CONSTITUTION, DEXTERITY, LUCK, PERCEPTION, MAXIMUM LIFE, LIFE, ENERGY",
+             "values": "REPUTATION reads the person's field +0x6C through 0x1400CC0C (clamped to [+4, +8]); EXPERIENCE reads +0x70 through 0x1400CC84 (clamped to [0, 500000]); LIFE and MAXIMUM LIFE go through 0x1400C280, i.e. they are computed, not stored",
+             "consequence": "the getter's value is per-actor, NOT the packaged template sheet: the sheet's Default block carries reputation 0 and experience 0"},
+  "product": {"evaluator": "`cs_dialogue.evaluate_supported_dialogue(..., person_parameters=None)`; the tag-50 call arm accepts 0x04000000, requires the owner to be the hero, requires a finite numeric value for the named parameter, writes it to the named variable and continues",
+              "new_function": "`dialogue_entry.placed_dialogue_page(pak_scripts, entry, save_rows, person_parameters=None, state_overrides=None, party_members=())`",
+              "removed": "a `hero_person_parameters` draft that would have fabricated the value from the template sheet (reputation 0) — deleted before commit"},
+  "measured": {"before": "252/358 graphs, 730/863 rows", "after": "**290/358 graphs, 778/863 rows**",
+               "supplied": "REPUTATION = the save's own `slava` (47.0), which is the value the same getter wrote when the save was taken",
+               "remaining_holdouts": {"call result target 'money'": 29, "'item'": 17, "unsupported predicate operands": 8, "'dlg2'": 7}},
+  "tests": {"file": "tests/test_dialogue_placement.py", "added": 1, "total": 8, "floor": 8,
+            "name": "test_the_person_parameter_arm_unlocks_the_slava_rows",
+            "asserts": ["290 graphs produce a page", "778 rows produce a page", "the `slava` refusal is gone",
+                        "the next blocker is `money` at 29 rows", "hold-out total == 863 - pages"],
+            "updated": "the earlier coverage test now expects the arm's fail-closed message (57 rows) when no parameter source is supplied"}
+ },
+ "state_integrity": {"recorded_at_iteration": 1540, "state_lesson_count": 136, "state_max_lesson": 136}
+}

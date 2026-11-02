@@ -136,6 +136,38 @@ def authored_dialogue(pak_levels, pak_scripts, level=ZEMFIRA_LEVEL,
     return entry
 
 
+def placed_dialogue_page(pak_scripts, entry, save_rows, person_parameters=None,
+                         state_overrides=None, party_members=()):
+    """Calculate the page of ANY placed person's authored dialogue.
+
+    The generic counterpart of `zemfira_calculated_page`: the entry names the
+    packaged member, the save supplies the script variable table, and
+    `person_parameters` supplies what `RS_GetPersonParameterI` returns.
+    """
+    from cs_dialogue import evaluate_supported_dialogue
+    from cs_reader import read_cs
+
+    member = entry['dialogue_member'] if isinstance(entry, dict) else entry
+    if member not in pak_scripts.by_name:
+        raise DialogueEntryError('authored dialogue member is not packaged')
+    try:
+        parsed = read_cs(pak_scripts.read(member))
+    except Exception as exc:
+        raise DialogueEntryError('authored dialogue %s could not be read: %s'
+                                 % (member, exc))
+    state = {name: float(value) for name, value, _flags in save_rows}
+    state['LastPhrase'] = 0.0
+    state['LastAnswer'] = 0.0
+    for name, value in (state_overrides or {}).items():
+        if name not in state:
+            raise DialogueEntryError('session state override %r is not an '
+                                     'entry input' % name)
+        state[name] = float(value)
+    return evaluate_supported_dialogue(parsed['nodes'], state,
+                                       party_members=party_members,
+                                       person_parameters=person_parameters)
+
+
 def person_script_member(person_id):
     """The packaged person script the person id names."""
     if not isinstance(person_id, str) or not person_id.strip():
