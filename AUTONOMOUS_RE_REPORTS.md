@@ -46,3 +46,37 @@ The evaluator's result already carries `phrase_key`, `reply_keys` and
 and none was made. What was missing was the **address-level binding**, which is now
 recorded.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1552, "iteration_id": "Iteration1552", "cycle_id": "RE-C124", "started_utc": "2026-11-02T04:08:48.796637+00:00"} -->
+
+<!-- re-report {"iteration": 1552, "iteration_id": "Iteration1552", "cycle_id": "RE-C124", "outcome": "completed", "body_sha256": "1f38b838341add847a17e1ecf18c37a3fbdcf404347cfee564434eff46b6c6fa"} -->
+# Iteration 1552 — RE-C124 r1: the reply write is a producer, not a coincidence
+
+Outcome: COMPLETED (product change; suite 725 → **726 OK**).
+
+## The native reply path
+
+| variable | writer |
+|---|---|
+| `LastAnswer` | 0x14043AA7 — sets it through the variable manager at `[0x1407F9A0]` (vtable **+0x1C**, name + double), then clears the close flag at `+0x5528` |
+| `LastPhrase` | 0x14043220 (called right after) — same manager, name pointer 0x14091C64, value from `[server+8]` |
+
+The strings `LastPhrase` (0x14091C64) and `LastAnswer` (0x14091C80) each have exactly
+**one** code xref — these two writers.
+
+## Product
+
+- `dialogue_entry.native_reentry_state(page_keys, selected_key)` →
+  `{'LastPhrase': keys[0], 'LastAnswer': selected}`.
+- Guards: empty page refused; a key that is not one of the page's replies refused;
+  and because it takes the page's key **list**, the two values cannot be swapped.
+- **Cutover:** `replay/input_play.py` computed this inline
+  (`last_phrase=page['keys'][0], last_answer=selected_key`) at the reply site; it now
+  calls the producer, so the native rule has one source.
+
+## Test
+
+`test_the_native_reentry_state_is_the_page_and_the_choice`: `(886, 892, 6645)` with
+6645 → `{LastPhrase: 886.0, LastAnswer: 6645.0}`; a key not on the page refused; the
+phrase key refused as a selection; an empty page refused. Suite **726 OK**, floor 23.
+<!-- /re-report -->

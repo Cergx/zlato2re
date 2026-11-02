@@ -3989,9 +3989,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 or selected_key not in page.get('selectable_keys', ())):
             return
         try:
+            from dialogue_entry import native_reentry_state
+            reentry = native_reentry_state(page['keys'], selected_key)
             calculated = _calculated_zemfira_page(
                 scripts_pak, sdb_pak, state['zemfira_save_rows'],
-                last_phrase=page['keys'][0], last_answer=selected_key,
+                last_phrase=reentry['LastPhrase'],
+                last_answer=reentry['LastAnswer'],
                 state_overrides=state['zemfira_session_state'],
                 party_members=state['hero_party_members'] or ())
         except ValueError as exc:

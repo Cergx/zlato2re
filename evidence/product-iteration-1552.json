@@ -1,0 +1,23 @@
+{
+ "cycle": "RE-C124",
+ "iteration": 1552,
+ "group": 2,
+ "kind": "r1-reentry-producer",
+ "recorded_utc": "2026-11-03T04:16:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "The native reply-selection write is now a named producer, and the viewer's ad-hoc two-value computation is cut over to it.",
+ "acceptance": {
+  "native": {"LastAnswer": "0x14043AA7 sets it through the variable manager at `[0x1407F9A0]` (vtable +0x1C, name + double), then clears the close flag at `+0x5528`",
+             "LastPhrase": "the call that follows, 0x14043220, sets it from `[server+8]` with the same manager and name pointer 0x14091C64",
+             "strings": "`LastPhrase` at 0x14091C64 and `LastAnswer` at 0x14091C80 each have exactly ONE code xref, the two writers above"},
+  "product": {"new_function": "`dialogue_entry.native_reentry_state(page_keys, selected_key)` → `{'LastPhrase': keys[0], 'LastAnswer': selected}`",
+              "guards": "empty page refused; a key that is not one of the page's replies refused; taking the page's key list means the two values cannot be swapped",
+              "cutover": "`replay/input_play.py` computed this inline (`last_phrase=page['keys'][0], last_answer=selected_key`) at the reply site; it now calls the producer, so the native rule has one source"},
+  "tests": {"file": "tests/test_zemfira_entry.py", "added": 1, "total": 23, "floor": 23,
+            "added_names": ["test_the_native_reentry_state_is_the_page_and_the_choice"],
+            "asserts": ["(886, 892, 6645) + 6645 -> {LastPhrase: 886.0, LastAnswer: 6645.0}",
+                        "a key not on the page is refused", "the phrase key alone is refused as a selection",
+                        "an empty page is refused"]}
+ },
+ "state_integrity": {"recorded_at_iteration": 1552, "state_lesson_count": 136, "state_max_lesson": 136}
+}

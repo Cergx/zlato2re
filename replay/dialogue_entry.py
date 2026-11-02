@@ -179,6 +179,28 @@ def hero_item_counts(world, sdb_pak):
     return counts
 
 
+def native_reentry_state(page_keys, selected_key):
+    """The script variables a native reply selection writes.
+
+    The server's reply path (0x14043AA7) sets `LastAnswer` to the selected key
+    through the variable manager at `[0x1407F9A0]` (vtable +0x1C, name + double),
+    clears its close flag at `+0x5528`, and then calls 0x14043220, which sets
+    `LastPhrase` to the phrase the page showed. So the two values are exactly
+    "the page's first key" and "the key the player chose", and the next evaluation
+    re-enters the graph with them.
+
+    page_keys is the page's key list in page order (phrase first), so a caller
+    cannot pass the two values in the wrong order by accident.
+    """
+    keys = tuple(page_keys or ())
+    if not keys:
+        raise DialogueEntryError('page has no phrase key')
+    if selected_key not in keys[1:]:
+        raise DialogueEntryError(
+            'selected key %r is not a reply of this page' % (selected_key,))
+    return {'LastPhrase': float(keys[0]), 'LastAnswer': float(selected_key)}
+
+
 def placed_dialogue_page(pak_scripts, entry, save_rows, person_parameters=None,
                          state_overrides=None, party_members=(),
                          item_counts=None, level_persons=None,

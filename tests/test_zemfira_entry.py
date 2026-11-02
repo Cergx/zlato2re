@@ -23,7 +23,8 @@ from dialogue_entry import (DialogueEntryError, ZEMFIRA_CAPTURE_CAMERA,
                             ZEMFIRA_DIALOGUE_KEY, ZEMFIRA_DIALOGUE_MEMBER,
                             ZEMFIRA_PERSON_ID, ZEMFIRA_RESOURCE,
                             authored_dialogue, configured_area_save_rows,
-                            dialogue_member_for_key, page_text,
+                            dialogue_member_for_key, native_reentry_state,
+                            page_text,
                             person_script_member, placed_person_entry,
                             verify_ally_cross_reference, zemfira_entry_state,
                             zemfira_initial_page, zemfira_target_hit,
@@ -263,6 +264,23 @@ class TestZemfiraDialogueEntry(unittest.TestCase):
         self.assertEqual(dialogue_member_for_key(entry['scr_dialog']),
                          ZEMFIRA_DIALOGUE_MEMBER)
         self.assertEqual(entry['dialogue_member'], ZEMFIRA_DIALOGUE_MEMBER)
+
+    def test_the_native_reentry_state_is_the_page_and_the_choice(self):
+        """The reply path's variables, produced in one place.
+
+        Native: 0x14043AA7 sets `LastAnswer` to the selected key, clears the
+        close flag at `+0x5528`, then 0x14043220 sets `LastPhrase` to the shown
+        phrase. The producer takes the page's key list so the two cannot be
+        swapped, and refuses a key that is not a reply of that page.
+        """
+        self.assertEqual(native_reentry_state((886, 892, 6645), 6645),
+                         {'LastPhrase': 886.0, 'LastAnswer': 6645.0})
+        with self.assertRaises(DialogueEntryError):
+            native_reentry_state((886, 892, 6645), 4391)
+        with self.assertRaises(DialogueEntryError):
+            native_reentry_state((886, 892), 886)
+        with self.assertRaises(DialogueEntryError):
+            native_reentry_state((), 886)
 
     def test_a_level_without_the_person_fails_closed(self):
         """Placement is the gate: a level that does not place her has no entry."""
