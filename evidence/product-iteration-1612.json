@@ -1,0 +1,40 @@
+{
+ "cycle": "RE-C142",
+ "iteration": 1612,
+ "revision": 1,
+ "group": 6,
+ "kind": "r1-reference-decoder-comparison",
+ "recorded_utc": "2026-11-03T20:18:47+00:00",
+ "outcome": "COMPLETED",
+ "change": "The undecodable resource is compared against a reference decoder and against a playing resource's cursor trajectory. The file is VALID; DARE aborts its stream ~600 ms after `StreamPlay`.",
+ "measured": {
+  "reference_decoder": "libsndfile through `soundfile` 0.14.0 decodes all three sampled resources: `Kotar\\\\tak_vot.ogg` 1176000 samples, `King\\\\pered_toboj.ogg` 359386, `Canceler\\\\vy_po_delu.ogg` **44747** samples at 44100 Hz, peak **31050** — so the failing file is not corrupt or truncated",
+  "vorbis_headers": "both files: version 0, 1 channel, 44100 Hz, nominal 160000, blocksize byte 0xB8, framing 1; setup packets differ in size (4250 vs 4119) but nothing in the compared fields separates them",
+  "cursor_trajectory": {
+   "King\\\\pered_toboj.ogg": "play=1; 100 ms: 176400, 300 ms: 176400, 600 ms: 176400, 900 ms: 264600, 1500 ms: 441000, 2500 ms: 617400",
+   "Canceler\\\\vy_po_delu.ogg": "play=1; 100 ms: **0**, 300 ms: **0**, 600 ms: **-1**, and -1 for the rest of the run"
+  },
+  "smallest_five": "the five smallest placed references (13675, 15758, 16570, 21666, 28957 bytes) all read 0 at 400 ms, so the abort is not unique to the 1607 anchor",
+  "conclusion": "the failure is inside DARE's decoder for short resources (the cursor turns negative after the first buffers), not in the packaging, the headers or the port's copy; a size/duration threshold is the working hypothesis, not yet proven",
+  "corpus": "68 unique references across the placed corpus"
+ },
+ "environment_note": "`soundfile` 0.14.0 (libsndfile) was installed into the user-local Python packages to obtain a reference decoder; no other tooling changed",
+ "boundary_note": {
+  "tree_used": "`runtime/disposable/work/game` for every probe copy; `_dare_small/` and `_dare_traj/` were removed in the same runs (verified absent)",
+  "base_untouched": "no write to `base` in this iteration"
+ },
+ "product": {
+  "change": "none",
+  "test_note": "no suite test added (needs a 32-bit PowerShell worker and a writable game tree)",
+  "floors_note": "unchanged (22)"
+ },
+ "verification": {
+  "suite": "not re-run (no product change); last full run 790 OK",
+  "splits_unchanged": "not re-measured (no evaluator change)"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1612,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

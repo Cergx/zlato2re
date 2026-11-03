@@ -10,3 +10,33 @@ Recovery: `reviews/transitions/RE-C141-r2-to-RE-C142.pre-transition.json`.
 Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C141-r2-to-RE-C142.json`.
 Default verifies authentic completed bridge/verify-transition, aligns sole STATE/NEXT at 1611 preserving 1607-1611/1411/history/lessons/all accounting, activates, then ONE verified existing @task C141 reporter with fresh parent-clock UTC/unique complete result/ack BEFORE 1612. No reviewer activation/dispatch.
 C140 CLOSED COMPLETED finalr1 at 3/10 preserved; C139 CLOSED PARTIAL finalr1 at 3/10 preserved; C138 CLOSED COMPLETED finalr1 at 3/10 preserved; C137 CLOSED COMPLETED finalr1 preserved; C136 CLOSED COMPLETED finalr1 preserved; C135 CLOSED COMPLETED finalr1 preserved; C134 CLOSED COMPLETED finalr1 preserved; C133 CLOSED COMPLETED finalr1 preserved; C132 CLOSED COMPLETED finalr1 preserved; C131 CLOSED PARTIAL finalr1 preserved; C130 CLOSED COMPLETED finalr1 preserved; C129 CLOSED COMPLETED finalr1 preserved; C128 CLOSED PARTIAL finalr1 preserved; C127 CLOSED PARTIAL finalr1 preserved; C126 CLOSED PARTIAL finalr1 preserved; C125 CLOSED PARTIAL finalr2 preserved; C124 CLOSED PARTIAL finalr5 preserved; C123 CLOSED PARTIAL finalr1 preserved; C122 CLOSED PARTIAL finalr1 preserved; C121 CLOSED COMPLETED finalr1 preserved; C120 CLOSED COMPLETED finalr1 preserved; C119 CLOSED PARTIAL finalr1 preserved; C118 CLOSED PARTIAL finalr2 preserved; C117 CLOSED PARTIAL finalr2 preserved; C116 CLOSED COMPLETED finalr1 preserved; C115 CLOSED PARTIAL finalr2 preserved; C114 CLOSED PARTIAL finalr2 preserved; C113 CLOSED PARTIAL finalr3 preserved; C112 CLOSED PARTIAL finalr3 preserved; C111 CLOSED PARTIAL finalr1 preserved; C110 CLOSED PARTIAL finalr2 preserved; C109/C108/C107/C106/C105 PARTIAL preserved; C104 COMPLETED preserved; C103 PARTIAL preserved; C102 COMPLETED preserved.
+
+<!-- re-start {"iteration": 1612, "iteration_id": "Iteration1612", "cycle_id": "RE-C142", "started_utc": "2026-11-03T20:17:26.094498+00:00"} -->
+
+<!-- re-report {"iteration": 1612, "iteration_id": "Iteration1612", "cycle_id": "RE-C142", "outcome": "completed", "body_sha256": "4df7992ac9295122c2ed2463732643913e8969fb6b708a318addbd318503329c"} -->
+# Iteration1612 — RE-C142 r1 (reference decoder: the file is fine, DARE is not)
+
+Intended: compare the undecodable resource against a playing one with a reference decoder.
+
+Actual:
+- **libsndfile (`soundfile` 0.14.0) decodes the failing file**: `Canceler\vy_po_delu.ogg` gives
+  **44747** samples at 44100 Hz, peak **31050**. `Kotar\tak_vot.ogg` gives 1176000 and
+  `King\pered_toboj.ogg` 359386. The resource is neither corrupt nor truncated.
+- Vorbis headers do not separate them: both version 0, 1 channel, 44100 Hz, nominal 160000,
+  blocksize byte 0xB8, framing 1; setup packets differ in size (4250 vs 4119) only.
+- cursor trajectories are decisive:
+  - `King\pered_toboj.ogg` — play=1; **176400** at 100/300/600 ms, then 264600, 441000, 617400.
+  - `Canceler\vy_po_delu.ogg` — play=1; **0** at 100/300 ms, then **-1** for the rest of the run.
+- the five smallest placed references (13675, 15758, 16570, 21666, 28957 bytes) all read 0 at
+  400 ms, so the abort is **not** unique to the 1607 anchor.
+
+Conclusion: DARE accepts the stream, starts it, and then **aborts** it about 600 ms in for short
+resources. A size/duration threshold is the working hypothesis, not yet proven; the packaging,
+the headers and the port's copy are all exonerated.
+
+Environment note: `soundfile` was installed into the user-local Python packages to get a reference
+decoder. Boundary: every probe copy lived in `runtime/disposable/work/game` and was removed in the
+same run (`_dare_small/`, `_dare_traj/` verified absent); `base` untouched.
+
+No product change.
+<!-- /re-report -->
