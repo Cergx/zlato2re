@@ -10,3 +10,40 @@ Recovery: `reviews/transitions/RE-C133-r1-to-RE-C134.pre-transition.json`.
 Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C133-r1-to-RE-C134.json`.
 Default verifies authentic completed bridge/verify-transition, aligns sole STATE/NEXT at 1585 preserving 1583-1585/1411/history/lessons/all accounting, activates, then ONE verified existing @task C133 reporter with fresh parent-clock UTC/unique complete result/ack BEFORE 1586. No reviewer activation/dispatch.
 C132 CLOSED COMPLETED finalr1 at 3/10 preserved; C131 CLOSED PARTIAL finalr1 at 3/10 preserved; C130 CLOSED COMPLETED finalr1 at 3/10 preserved; C129 CLOSED COMPLETED finalr1 at 3/10 preserved; C128 CLOSED PARTIAL finalr1 at 2/10 preserved; C127 CLOSED PARTIAL finalr1 preserved; C126 CLOSED PARTIAL finalr1 preserved; C125 CLOSED PARTIAL finalr2 preserved; C124 CLOSED PARTIAL finalr5 preserved; C123 CLOSED PARTIAL finalr1 preserved; C122 CLOSED PARTIAL finalr1 preserved; C121 CLOSED COMPLETED finalr1 preserved; C120 CLOSED COMPLETED finalr1 preserved; C119 CLOSED PARTIAL finalr1 preserved; C118 CLOSED PARTIAL finalr2; C117 CLOSED PARTIAL finalr2; C116 CLOSED COMPLETED finalr1 preserved; C115 CLOSED PARTIAL finalr2 preserved; C114 CLOSED PARTIAL finalr2; C113 CLOSED PARTIAL finalr3; C112 CLOSED PARTIAL finalr3; C111 CLOSED PARTIAL finalr1 preserved; C110 CLOSED PARTIAL finalr2; C109/C108/C107/C106/C105 PARTIAL; C104 COMPLETED; C103 PARTIAL; C102 COMPLETED preserved.
+
+<!-- re-start {"iteration": 1586, "iteration_id": "Iteration1586", "cycle_id": "RE-C134", "started_utc": "2026-11-03T05:02:33.335785+00:00"} -->
+
+<!-- re-report {"iteration": 1586, "iteration_id": "Iteration1586", "cycle_id": "RE-C134", "outcome": "completed", "body_sha256": "0d487aa616ded763a6022ff21900bca8e8d186fa121cac8d33fa2e8af9940ff2"} -->
+# Iteration1586 — RE-C134 r1 (observed Tk placed-dialogue admission)
+
+Intended: admit the placed-dialogue key through the just-landed session-input wiring in
+the REAL viewer window, with capture proof and cleanup — or state the anchor-scoped
+reason it cannot be observed that way.
+
+Actual (real Tk run + a real defect fixed + a stated boundary):
+- driver `runs/iteration1586-c134/tk_talk_admission.py` builds the viewer through
+  `input_play.play` with `port_only_seed` placed beside cell (131,115) of l93_4, records
+  the status label, sends a real Tk `<Key>` event for `p` to the focused widget, records
+  the label again and captures the window.
+- first attempt exposed a genuine defect: `AttributeError: 'NoneType' object has no
+  attribute 'read'` in `phrase_texts`, because `main` builds the sdb pak only for the
+  non-l93_4 branch while the placed overlay needs it. That is exactly the kind of break
+  a function-level test cannot see.
+- fixed by extracting `input_play.dialogue_phrase_texts(sdb_pak=None)`, which opens the
+  configured `sdb.pak` lazily and returns both the pak and the keyed table; a test pins
+  it (None -> opened pak, explicit pak -> used as given).
+- observed admission after the fix: the status line becomes
+  `PORT_ONLY placed dialogue: Слуга Чернобога (L93_2.P292_Chernobogs_Guardian2),
+  page 10082, 2 replies.` The two captures (550x663) differ by **93,647 pixels** inside
+  bbox (71,132)-(479,478) — the panel and its text. The window was destroyed and no
+  viewer process remains.
+- `--slice` regression: still page 10082 with replies [10086, 568] and its placed frame.
+- boundary, stated plainly: the row the plan names for the session-input join,
+  `l1.p618_svet_1zav`, cannot be admitted through this key — `p` exists only in
+  PORT_ONLY mode, which the viewer enables only for the l93_4 seed bootstrap, while
+  l1_3 runs the Kotar path. The three l93_4 persons also answer the same page with and
+  without the new inputs (10082, 10082, 12841), so l93_4 cannot demonstrate a page that
+  the session inputs change; that join is exercised through the reply handler and the
+  1584 test instead.
+- verification: suite **766 OK** (was 765), floor 8 -> 9.
+<!-- /re-report -->

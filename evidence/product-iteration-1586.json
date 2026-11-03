@@ -1,0 +1,39 @@
+{
+ "cycle": "RE-C134",
+ "iteration": 1586,
+ "revision": 1,
+ "group": 6,
+ "kind": "r1-observed-tk-talk-admission",
+ "recorded_utc": "2026-11-03T05:32:59+00:00",
+ "outcome": "COMPLETED",
+ "change": "The viewer's placed-dialogue key was admitted by the real Tk window and it exposed a real defect: the PORT_ONLY l93_4 bootstrap passes no `sdb_pak`, so the key raised AttributeError on a None pak. The phrase loader now opens the configured `sdb.pak` lazily and the key answers its page.",
+ "observation": {
+  "driver": "runs/iteration1586-c134/tk_talk_admission.py — builds the real viewer through `input_play.play` with `port_only_seed` placed beside cell (131,115) of l93_4, records the status label before the key, sends a real Tk `<Key>` event with keysym `p` to the focused widget, then records the label and captures the window",
+  "before": "no placed-dialogue status line",
+  "after": "`PORT_ONLY placed dialogue: Слуга Чернобога (L93_2.P292_Chernobogs_Guardian2), page 10082, 2 replies. Digits choose a reply; Escape dismisses.`",
+  "pixel_proof": "c134-before-talk.png vs c134-after-talk.png (550x663): 93647 changed pixels in bbox (71,132)-(479,478) — the dialogue panel and its text",
+  "cleanup": "the window was destroyed by the driver, the run exited, and a process scan afterwards shows no viewer process (only the MCP bridges and the session runner)",
+  "slice_regression": "`python replay/input_play.py --slice` still prints the guardian page 10082 with replies [10086, 568] and writes its placed frame"
+ },
+ "defect_found_and_fixed": {
+  "symptom": "`AttributeError: 'NoneType' object has no attribute 'read'` inside `phrase_texts` when the placed key ran in the l93_4 PORT_ONLY mode",
+  "cause": "`main` only builds the sdb pak for the non-l93_4 branch, while the placed overlay needs it",
+  "fix": "`input_play.dialogue_phrase_texts(sdb_pak=None)` opens the configured `sdb.pak` when the viewer passes None and returns both the pak and the keyed table; the viewer's closure now calls it",
+  "test": "tests/test_placed_dialogue.py::test_the_phrase_loader_opens_the_sdb_pak_when_the_viewer_passes_none",
+  "floors": "test_placed_dialogue.py 8 -> 9"
+ },
+ "anchor_scoped_reason": {
+  "row": "`l1.p618_svet_1zav` (page 2061, reply 2063) cannot be admitted through the placed key",
+  "why": "the `p` key is bound only when `port_only_mode` is true, and the viewer enables that mode only for the l93_4 seed bootstrap; l1_3 runs the Kotar path (`d`). The session-input join therefore reaches l1_3 through the reply handler and `configured_session_inputs`, which the 1584 test drives, not through this key",
+  "measured": "the three l93_4 placed persons answer the same page with and without the new session inputs (10082, 10082, 12841), so l93_4 cannot demonstrate a page that the session inputs change"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 766 tests OK (was 765)",
+  "no_game_or_debugger": "the observation ran the project's own Tk viewer only; no game launch, no external input injection, no debugger"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1586,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

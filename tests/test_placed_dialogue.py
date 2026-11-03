@@ -223,5 +223,25 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         self.assertIn("'INTELLIGENCE'", str(caught.exception))
 
 
+    def test_the_phrase_loader_opens_the_sdb_pak_when_the_viewer_passes_none(self):
+        """The PORT_ONLY bootstrap passes no sdb pak; the loader must cope.
+
+        Found by sending the real `p` key to the real Tk viewer window in the
+        l93_4 PORT_ONLY mode: the placed-dialogue key raised AttributeError on a
+        None pak. The viewer now calls this helper, which opens the configured
+        `sdb.pak` and returns both the pak and the keyed phrase table.
+        """
+        from input_play import dialogue_phrase_texts
+
+        pak, texts = dialogue_phrase_texts(None)
+        self.assertIsNotNone(pak)
+        self.assertGreater(len(texts), 10000)
+        self.assertIn(10082, texts)
+        # An explicit pak is used as given rather than reopened.
+        same_pak, same_texts = dialogue_phrase_texts(self.sdb)
+        self.assertIs(same_pak, self.sdb)
+        self.assertEqual(len(same_texts), len(texts))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

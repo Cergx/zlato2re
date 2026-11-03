@@ -130,6 +130,24 @@ def _pan_viewport_offset(image_size, offset, dx, dy):
     return clamp_viewport_offset(image_size, (x + dx, y + dy))
 
 
+def dialogue_phrase_texts(sdb_pak=None):
+    """The phrase table the placed overlay draws, opening the sdb pak if needed.
+
+    The PORT_ONLY l93_4 bootstrap calls `play` without an `sdb_pak`, so the
+    placed-dialogue key raised AttributeError on a None pak until the lazy open
+    below was added — found by sending the real `p` key to the real viewer
+    window, not by a unit test. Returns the pak that was used (or opened) and the
+    keyed text so the caller can keep both.
+    """
+    from pak_reader import Pak
+    from sdb_text import walk_sdb
+
+    if sdb_pak is None:
+        sdb_pak = Pak(os.path.join(pak_data_dir(), 'sdb.pak'))
+    texts = dict(walk_sdb(sdb_pak.read(r'sdb\dialogs\dialogsphrases.sdb')))
+    return sdb_pak, texts
+
+
 def placed_view_at_player_pixels(levels_pak, scripts_pak, texts, scene_name,
                                  position_px, save_rows, item_counts,
                                  people_by_level, max_distance=6,
@@ -4469,12 +4487,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         return True
 
     def phrase_texts():
-        nonlocal placed_text_cache
+        nonlocal placed_text_cache, sdb_pak
         if placed_text_cache is None:
-            from sdb_text import walk_sdb
-
-            placed_text_cache = dict(walk_sdb(
-                sdb_pak.read(r'sdb\dialogs\dialogsphrases.sdb')))
+            sdb_pak, placed_text_cache = dialogue_phrase_texts(sdb_pak)
         return placed_text_cache
 
     placed_text_cache = None
