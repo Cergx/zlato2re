@@ -46,3 +46,34 @@ Actual (exact disassembly + product change + measured effect):
   over-broad deletion also cut the `call_operand_graph` helper (three tests broke) and
   was restored. Suite **763 OK**, floors 46/27.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1584, "iteration_id": "Iteration1584", "cycle_id": "RE-C133", "started_utc": "2026-11-03T03:56:44.975084+00:00"} -->
+
+<!-- re-report {"iteration": 1584, "iteration_id": "Iteration1584", "cycle_id": "RE-C133", "outcome": "completed", "body_sha256": "6e0e8bcc52cfd722243c76ab2611f0551d1edfa5b5e04e1b59fdadb1b80c9c3e"} -->
+# Iteration1584 — RE-C133 r1 (viewer session-input forwarding)
+
+Intended (the plan's ordered alternative): close the gap where the interactive
+viewer forwards only a subset of the session inputs the corpus harness supplies.
+
+Actual (product wiring + consumer test + CLI run):
+- gap: both viewer entry points passed `person_parameters`, `item_counts`,
+  `level_persons`, `dialog_enabled` and optionally `random_seed` — but not the Hero
+  sheet, the item-move census, `day_night` or `days_from_beginning`. The concrete
+  symptom is `l1.p618_svet_1zav`, which needs
+  `RS_GetPersonParameterI('Hero','INTELLIGENCE')` and refused interactively with
+  `person parameter 'INTELLIGENCE' is not a finite number` after the corpus solved it.
+- fix: `dialogue_entry.configured_session_inputs` assembles everything one configured
+  save can supply — the Hero sheet (INTELLIGENCE 9.0 for slot1), the 232-pair item
+  census, the level person table, `dialog_enabled {2: 100.0}`, `day_night` and the
+  caller's `days_from_beginning`/`random_seed`. The TALK key handler passes it, the
+  reply handler passes it via `**session`, and `placed_view_at_player_pixels` accepts
+  `session_inputs` while keeping its old defaults for callers that omit it.
+- the same pixel path now yields page **2061** (reply 2063) for that person with the
+  session inputs and keeps the named refusal without them.
+- consumer check: `python replay/input_play.py --slice` still resolves the l93_4
+  guardian (page 10082, replies [10086, 568]) and writes its placed frame, so the
+  explicit-input consumers are unaffected.
+- limit stated honestly: the Tk TALK key was not clicked; the test drives the exact
+  function that handler calls, and the CLI slice consumer was run for real.
+- verification: 8 placed-dialogue tests OK, full suite **764 OK** (was 763), floor 7 -> 8.
+<!-- /re-report -->

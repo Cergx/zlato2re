@@ -192,5 +192,36 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         self.assertIn('no random stream source', str(caught.exception))
 
 
+    def test_the_viewer_pixel_path_forwards_the_full_session_inputs(self):
+        """The viewer supplies what the save can supply, and it changes the page.
+
+        `l1.p618_svet_1zav` at l1_3 (276,114) needs
+        `RS_GetPersonParameterI('Hero','INTELLIGENCE')`, which the saved Hero
+        sheet carries. `configured_session_inputs` assembles the sheet, the
+        packaged item census, the level persons and the dialog flag from the
+        configured save; forwarding it through the viewer's own pixel path gives
+        page 2061, while omitting it keeps the named refusal.
+        """
+        from cs_dialogue import UnsupportedDialogueScript
+        from dialogue_entry import configured_session_inputs
+
+        pixels = (276 * 12, 114 * 9)
+        session = configured_session_inputs('RL_5')
+        self.assertEqual(session['hero_sheet_parameters']['INTELLIGENCE'], 9.0)
+        self.assertEqual(len(session['item_grants']), 232)
+        self.assertEqual(session['dialog_enabled'], {2: 100.0})
+        view = placed_view_at_player_pixels(
+            self.levels, self.scripts, self.texts, 'l1_3', pixels,
+            self.save_rows, self.counts, self.persons,
+            session_inputs=session)
+        self.assertEqual(view['phrase_key'], 2061)
+        self.assertEqual(tuple(view['reply_keys']), (2063,))
+        with self.assertRaises(UnsupportedDialogueScript) as caught:
+            placed_view_at_player_pixels(
+                self.levels, self.scripts, self.texts, 'l1_3', pixels,
+                self.save_rows, self.counts, self.persons)
+        self.assertIn("'INTELLIGENCE'", str(caught.exception))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

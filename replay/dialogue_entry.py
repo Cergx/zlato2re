@@ -569,6 +569,41 @@ def configured_area_save_inputs(area_key='RL_5'):
     return rows, hero_item_counts(world, sdb_pak)
 
 
+def configured_session_inputs(area_key='RL_5', day_night=1.0,
+                             days_from_beginning=None, random_seed=None):
+    """Every session input one configured save can supply, as call kwargs.
+
+    The viewer's placed-dialogue join needs the same inputs the corpus harness
+    uses, so they are assembled in one place: the Hero's saved sheet
+    (`hero_parameters`), the packaged item-move census (`packaged_item_grants`),
+    the level person table, the dialog flag and the caller's session values. A
+    caller that supplies nothing still gets the save-derived parts and therefore
+    cannot silently fall back to refusals the port has already solved.
+    """
+    from save_browser import configured_save_slots
+    from pak_reader import Pak
+
+    matches = [slot for slot in configured_save_slots()
+               if slot.saved_area_key == area_key]
+    if len(matches) != 1:
+        raise DialogueEntryError(
+            'expected one configured %s save, found %d' % (area_key, len(matches)))
+    path = (resolve_host_path('authoritative_zlato2', must_exist=True) / 'Saves'
+            / matches[0].file_name)
+    payload = path.read_bytes()
+    _magic, world = _load_world(payload)
+    pak_root = resolve_host_path('pak_data_dir', must_exist=True)
+    return {
+        'hero_sheet_parameters': hero_parameters(world),
+        'item_grants': packaged_item_grants(Pak(str(pak_root / 'scripts.pak'))),
+        'level_persons': level_person_names(Pak(str(pak_root / 'levels.pak'))),
+        'dialog_enabled': {2: 100.0},
+        'day_night': day_night,
+        'days_from_beginning': days_from_beginning,
+        'random_seed': random_seed,
+    }
+
+
 def zemfira_target_marker(camera):
     """The PORT_ONLY target marker of the registered Земфира actor.
 

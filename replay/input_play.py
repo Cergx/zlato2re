@@ -133,7 +133,7 @@ def _pan_viewport_offset(image_size, offset, dx, dy):
 def placed_view_at_player_pixels(levels_pak, scripts_pak, texts, scene_name,
                                  position_px, save_rows, item_counts,
                                  people_by_level, max_distance=6,
-                                 random_seed=None):
+                                 random_seed=None, session_inputs=None):
     """The placed-dialogue view at a player PIXEL position, or None.
 
     The viewer stores the player in pixels while a level record stores cells, so
@@ -147,13 +147,20 @@ def placed_view_at_player_pixels(levels_pak, scripts_pak, texts, scene_name,
     position = (int(position_px[0]) // PERSON_UNIT[0],
                 int(position_px[1]) // PERSON_UNIT[1])
     values = {name: value for name, value, _flags in save_rows}
+    session = dict(session_inputs or {})
+    # `session_inputs` carries what the configured save can supply (the Hero
+    # sheet, the packaged item census, the level persons, the dialog flag), so a
+    # caller that omits it keeps the older explicit-input behaviour while the
+    # viewer passes the full set.
+    session.setdefault('level_persons', people_by_level)
+    session.setdefault('dialog_enabled', {2: 100.0})
+    session.setdefault('random_seed', random_seed)
     return placed_dialogue.open_placed_dialogue_at(
         levels_pak, scripts_pak, texts, scene_name, position, save_rows,
         max_distance=max_distance,
         person_parameters={'REPUTATION': float(values['slava'])},
         item_counts=item_counts,
-        level_persons=people_by_level,
-        dialog_enabled={2: 100.0}, random_seed=random_seed)
+        **session)
 
 
 def apply_keys(player, keys):
@@ -4388,10 +4395,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         try:
             rows, counts = configured_area_save_inputs('RL_5')
             values = {name: value for name, value, _flags in rows}
+            # The interactive path supplies every session input the configured
+            # save can produce, so a graph that needs the Hero sheet, the item
+            # census or the dialog flag answers here exactly as in the corpus.
+            from dialogue_entry import configured_session_inputs
             view = placed_view_at_player_pixels(
                 levels_pak, scripts_pak, phrase_texts(), scene.name,
                 (player.x, player.y), rows, counts,
-                level_person_names(levels_pak))
+                level_person_names(levels_pak),
+                session_inputs=configured_session_inputs('RL_5'))
         except (DialogueEntryError, KeyError) as exc:
             state['placed_view'] = None
             state['placed_error'] = str(exc)
@@ -4416,7 +4428,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
     def choose_placed_reply_by_number(number):
         import placed_dialogue
-        from dialogue_entry import configured_area_save_inputs, level_person_names
+        from dialogue_entry import (configured_area_save_inputs,
+                                    configured_session_inputs)
         from scene_render import PERSON_UNIT
 
         view = state['placed_view']
@@ -4426,14 +4439,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         try:
             reentry = placed_dialogue.choose_placed_reply(view, selected)
             rows, counts = configured_area_save_inputs('RL_5')
+            # Every session input the save and packaging can supply, so the
+            # interactive path answers what the corpus answers instead of
+            # stopping on a refusal the port has already solved.
+            session = configured_session_inputs('RL_5')
             next_view = placed_dialogue.open_placed_dialogue_at(
                 levels_pak, scripts_pak, phrase_texts(), scene.name,
                 (player.x // PERSON_UNIT[0], player.y // PERSON_UNIT[1]), rows,
                 max_distance=6,
                 person_parameters={'REPUTATION': float({n: v for n, v, _f in rows}['slava'])},
-                item_counts=counts,
-                level_persons=level_person_names(levels_pak),
-                dialog_enabled={2: 100.0}, state_overrides=reentry)
+                item_counts=counts, state_overrides=reentry, **session)
         except Exception as exc:                       # noqa: BLE001
             state['placed_view'] = None
             state['placed_error'] = str(exc)

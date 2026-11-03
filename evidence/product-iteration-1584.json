@@ -1,0 +1,35 @@
+{
+ "cycle": "RE-C133",
+ "iteration": 1584,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-viewer-session-forwarding",
+ "recorded_utc": "2026-11-03T04:23:34+00:00",
+ "outcome": "COMPLETED",
+ "change": "The viewer now forwards every session input the configured save can supply. `dialogue_entry.configured_session_inputs` assembles the Hero sheet, the packaged item-move census, the level persons, the dialog flag and the caller's session values in one place; the TALK key path and `placed_view_at_player_pixels` accept and forward it, so the interactive consumer answers what the corpus answers.",
+ "gap_found": "both viewer entry points passed only `person_parameters`, `item_counts`, `level_persons`, `dialog_enabled` and optionally `random_seed`. The Hero sheet, the item census, `day_night` and `days_from_beginning` were missing, so a graph that needs any of them refused interactively after the corpus had solved it (`l1.p618_svet_1zav` was the concrete case: `person parameter 'INTELLIGENCE' is not a finite number`).",
+ "product": {
+  "files": ["replay/dialogue_entry.py", "replay/input_play.py"],
+  "api": "configured_session_inputs(area_key='RL_5', day_night=1.0, days_from_beginning=None, random_seed=None) -> {hero_sheet_parameters, item_grants, level_persons, dialog_enabled, day_night, days_from_beginning, random_seed}; placed_view_at_player_pixels(..., random_seed=None, session_inputs=None) forwards it and keeps its old defaults for callers that omit it",
+  "wiring": "the TALK key handler passes `session_inputs=configured_session_inputs('RL_5')`; the reply-number handler passes the same via `**session`",
+  "tests": "tests/test_placed_dialogue.py::test_the_viewer_pixel_path_forwards_the_full_session_inputs — the sheet value 9.0, the 232-pair census and the dialog flag come from the configured save, the same pixel path yields page 2061 (reply 2063) with the session and keeps the named `INTELLIGENCE` refusal without it",
+  "floors": "test_placed_dialogue.py 7 -> 8"
+ },
+ "measured": {
+  "session_inputs": "hero sheet INTELLIGENCE 9.0, 232 item-move pairs, level persons for every level, dialog_enabled {2: 100.0}",
+  "consumer": "`python replay/input_play.py --slice` still resolves the l93_4 guardian (page 10082, replies [10086, 568]) and writes its placed frame, so the explicit-input consumers are unaffected"
+ },
+ "limits": {
+  "tk_click": "the Tk TALK key was not clicked in this iteration; the test drives the exact function that handler calls, and the CLI slice consumer was run for real. No game launch, no input, no debugger."
+ },
+ "verification": {
+  "targeted": "8 placed-dialogue tests OK",
+  "suite": "python tests/run_all.py TOTAL 764 tests OK (was 763)",
+  "cli": "`--slice` run observed with page 10082 and the placed frame written"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1584,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
