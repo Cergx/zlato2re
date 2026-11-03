@@ -1,0 +1,53 @@
+{
+ "cycle": "RE-C142",
+ "iteration": 1613,
+ "revision": 1,
+ "group": 6,
+ "kind": "r1-duration-threshold-measured",
+ "recorded_utc": "2026-11-03T20:20:41+00:00",
+ "outcome": "COMPLETED",
+ "change": "The size/duration hypothesis is measured across the WHOLE placed corpus: 68 references, 61 play, 7 fail, and the two groups do not overlap in decoded duration.",
+ "measured": {
+  "corpus": "68 unique placed references, each played once with a 700 ms cursor read",
+  "played": 61,
+  "failed": 7,
+  "failed_files": [
+   "Ra_Town_Smith\\\\a2.ogg — 23254 samples, 13675 bytes",
+   "Ra_Town_Smith\\\\bud_zdorov.ogg — 29253 samples, 15758 bytes",
+   "NaviaQ\\\\govori.ogg — 31722 samples, 16570 bytes",
+   "Canceler\\\\vy_po_delu.ogg — 44747 samples, 21666 bytes",
+   "Low_Rebel_Leader\\\\togda_ty_umresh.ogg — 62258 samples, 28957 bytes",
+   "Piven\\\\novosti_to_est.ogg — 63033 samples, 30536 bytes",
+   "Shurba_Hals_Girlfriend\\\\zdravstvuj_eshe_raz.ogg — 73996 samples, 34303 bytes"
+  ],
+  "played_shortest": [
+   "Canceler\\\\togda_izvinite.ogg — 102018 samples, 45250 bytes",
+   "Bone_Chamber_Wizard\\\\privet_kak.ogg — 108193 samples, 47872 bytes",
+   "Gertranger\\\\o_pravda_chto.ogg — 114772 samples, 47233 bytes"
+  ],
+  "separation": "every failing file is at or below **73996 samples (1.68 s)** and **34303 bytes**; every playing file is at or above **102018 samples (2.31 s)** and **43279 bytes** — no overlap, so the threshold lies between those two bounds",
+  "conclusion": "DARE aborts the stream for short resources, and the boundary is a decoded-duration/size threshold near 2 s, not the resource family, the path, the tree or the session"
+ },
+ "artifacts": {
+  "probe_script": "runs/iteration1613-c142/probe_all.py",
+  "results": "runs/iteration1613-c142/probe-results.json (68 rows: reference, bytes, samples, play, pos)"
+ },
+ "boundary_note": {
+  "tree_used": "`runtime/disposable/work/game` for every probe copy; `_dare_all/` removed in the same run",
+  "base_untouched": "no write to `base`"
+ },
+ "product": {
+  "change": "none",
+  "test_note": "no suite test added (needs a 32-bit PowerShell worker and a writable game tree); the results file is the durable record",
+  "floors_note": "unchanged (22)"
+ },
+ "verification": {
+  "suite": "not re-run (no product change); last full run 790 OK",
+  "splits_unchanged": "not re-measured (no evaluator change)"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1613,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

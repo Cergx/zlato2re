@@ -40,3 +40,35 @@ same run (`_dare_small/`, `_dare_traj/` verified absent); `base` untouched.
 
 No product change.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1613, "iteration_id": "Iteration1613", "cycle_id": "RE-C142", "started_utc": "2026-11-03T20:19:23.851288+00:00"} -->
+
+<!-- re-report {"iteration": 1613, "iteration_id": "Iteration1613", "cycle_id": "RE-C142", "outcome": "completed", "body_sha256": "188daf8307d7ee5b5e8fe35cade85a31a7751f2ee8e1aaf699cd3039622f13c3"} -->
+# Iteration1613 — RE-C142 r1 (the threshold is measured, not guessed)
+
+Intended: test the size/duration hypothesis across the whole placed corpus.
+
+Actual — 68 unique placed references, each played once with a 700 ms cursor read:
+
+| группа | количество | границы |
+|---|---|---|
+| играют | **61** | минимум **102018** сэмплов (2.31 с), **43279** байт |
+| обрываются | **7** | максимум **73996** сэмплов (1.68 с), **34303** байт |
+
+Обрывки: `Ra_Town_Smith\a2` (23254), `Ra_Town_Smith\bud_zdorov` (29253), `NaviaQ\govori`
+(31722), `Canceler\vy_po_delu` (44747), `Low_Rebel_Leader\togda_ty_umresh` (62258),
+`Piven\novosti_to_est` (63033), `Shurba_Hals_Girlfriend\zdravstvuj_eshe_raz` (73996).
+
+Самые короткие играющие: `Canceler\togda_izvinite` (102018), `Bone_Chamber_Wizard\privet_kak`
+(108193), `Gertranger\o_pravda_chto` (114772).
+
+**Перекрытия нет**: порог лежит между 73996 и 102018 сэмплами (1.68–2.31 с). Значит DARE
+обрывает поток для коротких ресурсов, и граница — длительность/размер, а не семейство ресурса,
+путь, дерево или сессия.
+
+Артефакты: `runs/iteration1613-c142/probe_all.py` и `probe-results.json` (68 строк: reference,
+bytes, samples, play, pos). Границы: все копии в `runtime/disposable/work/game`, `_dare_all/`
+удалён в том же прогоне; `base` не тронут.
+
+Продукт не менялся: порог — измерение, а не повод заявлять воспроизведение.
+<!-- /re-report -->
