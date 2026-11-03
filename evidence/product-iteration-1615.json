@@ -1,0 +1,33 @@
+{
+ "cycle": "RE-C143",
+ "iteration": 1615,
+ "revision": 1,
+ "group": 6,
+ "kind": "r1-dll-condition-and-location-fix",
+ "recorded_utc": "2026-11-03T21:36:50+00:00",
+ "outcome": "COMPLETED",
+ "change": "Two findings: the -1 the port called 'cursor invalid' is `StreamGetFilePosition` returning -1 with error 5 exactly when the stream slot is empty (a FINISHED stream), and DARE only streams a file that lives inside the game directory — the backend now copies resources into `runtime/disposable/work/game`.",
+ "measured": {
+  "static_condition": "dare.dll export `_DARE_StreamGetFilePosition@8` at RVA 0x72B0: it indexes a stream table at 0x1002F030 (`lea eax,[eax+eax*8]; shl eax,3`), and when the slot dword is 0 it writes `[0x10161078] = 5` and returns `or eax,-1`",
+  "location_control": "same bytes, same worker: in `runs/` `StreamCreateFile` returns **0** (creation fails) regardless of cwd; inside `runtime/disposable/work/game` it returns **1610612737**, `play=1`, `pos=176400` at 400 ms",
+  "worker_after_fix": "`Canceler\\\\togda_izvinite.ogg` now returns rc 0 with `{\"position_after\":176400,\"ended\":false}`; the short resources still return rc 1, now with the honest message `DARE stream ended before reporting any position`",
+  "short_resources_still_fail": "`Canceler\\\\vy_po_delu.ogg`, `Ra_Town_Smith\\\\a2.ogg`, `Piven\\\\novosti_to_est.ogg` failed 3/3 repetitions from the new location",
+  "self_inflicted_measurement_error": "my first post-fix run reported rc 0 for the failing resource; the wait loop used `len(b.results) < 1` against an accumulator that already held the previous result, so it printed the PREVIOUS file's result. Re-run with a per-call baseline showed rc 1 three times. The false success was mine, not DARE's"
+ },
+ "product": {
+  "change": "replay/dare_audio.py: playback copies go to `runtime_work/game` (`_dare_play_<uuid>`), stale `runs/dplay-audio` root removed, docstring states the measurement; the worker distinguishes 'ended after reporting a position' (finished) from 'ended before reporting any position' (abort)",
+  "test_note": "no new suite test: the criterion lives in the PowerShell worker text",
+  "floors_note": "test_placed_dialogue.py stays 22"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 790 tests OK",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits_unchanged": "placed entry 352 pages with zero refusals; reply 268 pages / 338 closes / 0 refusals / 1 no-page",
+  "cleanup": "one leftover `_dare_play_*` directory from the interrupted run was removed; none remain"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1615,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

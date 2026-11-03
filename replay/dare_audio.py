@@ -45,7 +45,10 @@ class DareAudioBackend:
     The native DARE module is 32-bit, so a 64-bit game viewer launches the
     Windows x86 PowerShell host as a short-lived audio worker. Each worker owns
     one DARE stream and frees it after the backend file cursor stops advancing.
-    Temporary decoded-input copies and worker output stay under `runs/`.
+    The resource copy must live inside the GAME directory: measured in iteration
+    1615, the same bytes in `runs/` make `StreamCreateFile` return 0, while in
+    `runtime/disposable/work/game` they return a valid token and play. Copies are
+    therefore made in the writable `work` tree and removed with the worker.
     """
 
     def __init__(self, sounds_pak):
@@ -56,14 +59,20 @@ class DareAudioBackend:
         powershell_root = 'SysWOW64' if host_is_64_bit else 'System32'
         self._powershell = windows / powershell_root / 'WindowsPowerShell' / 'v1.0' / 'powershell.exe'
         self._game_dir = resolve_host_path('runtime_base', must_exist=True) / 'game'
+        # Measured (iterations 1609/1615): DARE only streams a file that lives
+        # inside the game directory. A copy anywhere else gets a valid token,
+        # `StreamPlay` returns 1, and the stream slot is already empty at the
+        # first position read (-1, error 5). The writable game tree is `work`,
+        # never `base`, so the resource copy goes there and is removed with the
+        # worker's run directory.
+        work_game = resolve_host_path('runtime_work', must_exist=True) / 'game'
+        self._play_dir = work_game
         self._dare = self._game_dir / 'dare.dll'
         if not self._powershell.is_file():
             raise AudioPlaybackError('Windows x86 PowerShell host is unavailable')
         if not self._dare.is_file():
             raise AudioPlaybackError('configured baseline dare.dll is unavailable')
         self._sounds_pak = sounds_pak
-        self._run_root = resolve_host_path('project_root') / 'runs' / 'dplay-audio'
-        assert_writable_target(self._run_root, label='DARE audio output directory')
         self._processes = set()
         self._lock = threading.Lock()
         self._results = []
@@ -141,9 +150,11 @@ class DareAudioBackend:
                 process.wait(timeout=3)
 
     def _new_run_dir(self):
-        assert_writable_target(self._run_root, label='DARE audio output directory')
-        self._run_root.mkdir(parents=True, exist_ok=True)
-        path = self._run_root / uuid.uuid4().hex
+        # The resource must sit inside the game directory for DARE to stream it,
+        # so the worker's directory is created there (the writable `work` tree),
+        # not under `runs/`.
+        assert_writable_target(self._play_dir, label='DARE playback directory')
+        path = self._play_dir / ('_dare_play_' + uuid.uuid4().hex)
         assert_writable_target(path, label='DARE audio worker directory')
         path.mkdir()
         return path
@@ -214,11 +225,21 @@ try {{
   $stable = 0
   $elapsed = 0
   $sawAdvance = $false
+  $sawNonzero = ($last -gt 0)
+  $ended = $false
   while ($elapsed -lt 60000) {{
     Start-Sleep -Milliseconds 100
     $elapsed += 100
     $position = [ZlatoDareAudio]::StreamGetFilePosition($token, 0)
-    if ($position -lt 0) {{ throw 'DARE stream cursor became invalid' }}
+    if ($position -lt 0) {{
+      # Measured (iteration 1615): the export returns -1 with error 5 exactly when
+      # the stream slot is empty, which is what DARE does when the stream has
+      # ENDED. A line that reported a position and then ended is finished, not
+      # broken; a line that never reported one never played.
+      if ($sawNonzero) {{ $ended = $true; break }}
+      throw 'DARE stream ended before reporting any position'
+    }}
+    if ($position -gt 0) {{ $sawNonzero = $true }}
     if ($position -gt $last) {{
       $last = $position
       $stable = 0
@@ -227,10 +248,10 @@ try {{
       $stable += 1
     }}
     if ($sawAdvance -and $stable -ge 8) {{ break }}
-    if (-not $sawAdvance -and $elapsed -ge 5000) {{ throw 'DARE stream cursor did not advance' }}
+    if (-not $sawNonzero -and $elapsed -ge 5000) {{ throw 'DARE stream reported no position' }}
   }}
-  if (-not $sawAdvance) {{ throw 'DARE stream cursor did not advance' }}
-  [pscustomobject]@{{ init=$init; start=$start; token=$token; play=$play; position_before=$positionBefore; position_after=$last; elapsed_ms=$elapsed }} | ConvertTo-Json -Compress
+  if (-not $sawNonzero) {{ throw 'DARE stream reported no position' }}
+  [pscustomobject]@{{ init=$init; start=$start; token=$token; play=$play; position_before=$positionBefore; position_after=$last; elapsed_ms=$elapsed; ended=$ended }} | ConvertTo-Json -Compress
 }} finally {{
   if ($token -ne 0 -and $token -ne -1) {{ [void][ZlatoDareAudio]::StreamFree($token) }}
   if ($initialized) {{ [void][ZlatoDareAudio]::Stop(); [void][ZlatoDareAudio]::CDFree(); [void][ZlatoDareAudio]::Free() }}
