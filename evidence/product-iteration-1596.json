@@ -1,0 +1,31 @@
+{
+ "cycle": "RE-C137",
+ "iteration": 1596,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-trade-request-corpus-pin",
+ "recorded_utc": "2026-11-03T12:02:56+00:00",
+ "outcome": "COMPLETED",
+ "change": "The trade-request join is pinned at its measured size: exactly 21 placed runs record `RS_PassToTradePanel`, and the viewer's own pixel path returns the `placed_close` view carrying the flag. A future change that silently drops or adds requests now fails a test.",
+ "measured": {
+  "recorded_requests": 21,
+  "scope": "both halves — every placed page and each of its replies, with the session inputs",
+  "anchors": "l13_1 (81,46) l13_1.p517_boat_trader reply 3498; l14_1 (118,205) l10_1_smith reply 10383; l19 (253,120) l89_1_diimer reply 6666; l1_2 (155,123) l0_inter_traider2 reply 10784; l2_1 (149,126) l2.p589_kor_aferistfriend reply 10575",
+  "viewer_path": "`placed_view_at_player_pixels` with `session_inputs` gives page 8868 for the boat trader and, with the reply's reentry state, a `placed_close` view with `trade_panel_requested: true`"
+ },
+ "product": {
+  "change": "none (pin iteration)",
+  "test": "tests/test_dialogue_placement.py::test_the_recorded_trade_panel_requests_across_the_corpus",
+  "floors": "test_dialogue_placement.py 28 -> 29"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 780 tests OK (was 779)",
+  "splits_unchanged": "placed entry 352 pages with zero refusals; reply 268 pages / 338 closes / 0 refusals / 1 no-page",
+  "slice": "`python replay/input_play.py --slice` unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1596,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

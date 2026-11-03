@@ -37,3 +37,25 @@ Actual (anchor corrected by measurement + join + tests):
 - verification: one new test covering the flag, the preview and the negative case; suite
   **779 OK** (was 778), floor 12 → 13.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1596, "iteration_id": "Iteration1596", "cycle_id": "RE-C137", "started_utc": "2026-11-03T11:36:26.579934+00:00"} -->
+
+<!-- re-report {"iteration": 1596, "iteration_id": "Iteration1596", "cycle_id": "RE-C137", "outcome": "completed", "body_sha256": "e2377b0b9d57eb4fe65edff772fd698b5b272c078aab0e9467ffbed51f3c8692"} -->
+# Iteration1596 — RE-C137 r1 (trade-request join pinned at its measured size)
+
+Intended: make the trade-request join observable over the corpus instead of one anchor.
+
+Actual (measurement + pin; no product change):
+- exactly **21** placed runs record `RS_PassToTradePanel`, counted over both halves (every
+  placed page and each of its replies) with the session inputs. The named anchors:
+  `l13_1 (81,46) boat_trader` reply 3498, `l14_1 (118,205) l10_1_smith` reply 10383,
+  `l19 (253,120) l89_1_diimer` reply 6666, `l1_2 (155,123) l0_inter_traider2` reply 10784,
+  `l2_1 (149,126) kor_aferistfriend` reply 10575.
+- the viewer's own pixel path is covered too: `placed_view_at_player_pixels` with
+  `session_inputs` gives page 8868 for the boat trader, and with the reply's reentry state
+  it returns the `placed_close` view with `trade_panel_requested: true` — so the handler's
+  branch is exercised through the consumer entry point, not only through the opener.
+- a change that silently drops a request, or adds one, now fails a test.
+- verification: suite **780 OK** (was 779), floor 28 → 29; the evaluator splits and
+  `--slice` are unchanged.
+<!-- /re-report -->

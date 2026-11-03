@@ -1156,5 +1156,100 @@ class TestDialoguePlacement(unittest.TestCase):
                                        'no-page': 1})
 
 
+    def test_the_recorded_trade_panel_requests_across_the_corpus(self):
+        """21 placed runs record `RS_PassToTradePanel`, and the viewer shows them.
+
+        The request is an effect with no return value, so it changes no page; what
+        matters is that it is not dropped. Measured over both halves (each placed
+        page and each of its replies) exactly 21 runs record it, and the viewer's
+        own pixel path returns the `placed_close` view carrying the flag for the
+        pinned anchor `l13_1` (81,46) reply 3498.
+        """
+        from dialogue_entry import (configured_session_inputs, hero_item_counts,
+                                    placed_dialogue_page, placed_person_entry)
+        from input_play import placed_view_at_player_pixels
+        from placed_dialogue import choose_placed_reply
+        from save_reader import load_vars, load_world
+
+        saves = os.path.join(os.path.dirname(BASE), 'Saves')
+        _tag, world = load_world(open(os.path.join(saves, 'slot1.sav'), 'rb').read())
+        _count, save_rows = load_vars(world)
+        stored = {name: float(value) for name, value, _flags in save_rows}
+        session = configured_session_inputs('RL_5')
+        common = dict(person_parameters={'REPUTATION': stored['slava']},
+                      item_counts=hero_item_counts(
+                          world, Pak(os.path.join(BASE, 'sdb.pak'))),
+                      level_persons=level_person_names(self.levels),
+                      hero_sheet_parameters=session['hero_sheet_parameters'],
+                      item_grants=session['item_grants'],
+                      dialog_enabled={2: 100.0}, day_night=1.0,
+                      random_seed=12345, days_from_beginning=410732.0)
+
+        def requests(page):
+            return any(isinstance(command, dict)
+                       and command.get('effect') == 'trade-panel'
+                       for command in page.get('policy_commands') or ())
+
+        recorded = 0
+        seen = set()
+        for member in self.levels.by_name:
+            if not member.lower().endswith('.sef'):
+                continue
+            parts = member.replace('/', '\\').split('\\')
+            level = parts[-2] if len(parts) >= 2 else parts[-1][:-4]
+            try:
+                rows = level_inhabitants(self.levels, level, sef_name=member)
+            except Exception:
+                continue
+            for row in rows:
+                try:
+                    entry = placed_person_entry(self.levels, self.scripts, level,
+                                                position=tuple(row[1]))
+                except DialogueEntryError:
+                    continue
+                name = entry['dialogue_member']
+                if name in seen:
+                    continue
+                seen.add(name)
+                try:
+                    first = placed_dialogue_page(self.scripts, entry, save_rows,
+                                                 **common)
+                except Exception:                   # noqa: BLE001
+                    continue
+                if requests(first):
+                    recorded += 1
+                for reply in first['reply_keys']:
+                    try:
+                        second = placed_dialogue_page(
+                            self.scripts, entry, save_rows,
+                            state_overrides=choose_placed_reply(first, reply),
+                            **common)
+                    except Exception:               # noqa: BLE001
+                        continue
+                    if requests(second):
+                        recorded += 1
+        self.assertEqual(recorded, 21)
+
+        # The viewer's own pixel path returns the close view with the flag.
+        from sdb_text import walk_sdb
+
+        texts = dict(walk_sdb(Pak(os.path.join(BASE, 'sdb.pak')).read(
+            r'sdb\dialogs\dialogsphrases.sdb')))
+        first = placed_person_entry(self.levels, self.scripts, 'l13_1',
+                                    position=(81, 46))
+        view = placed_view_at_player_pixels(
+            self.levels, self.scripts, texts, 'l13_1', (81 * 12, 46 * 9),
+            save_rows, common['item_counts'], common['level_persons'],
+            session_inputs=session)
+        self.assertEqual(view['phrase_key'], 8868)
+        closed = placed_view_at_player_pixels(
+            self.levels, self.scripts, texts, 'l13_1', (81 * 12, 46 * 9),
+            save_rows, common['item_counts'], common['level_persons'],
+            session_inputs=dict(session,
+                                state_overrides=choose_placed_reply(view, 3498)))
+        self.assertEqual(closed['kind'], 'placed_close')
+        self.assertTrue(closed['trade_panel_requested'])
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
