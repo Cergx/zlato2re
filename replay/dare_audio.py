@@ -27,12 +27,14 @@ class AudioPlaybackError(RuntimeError):
 MEASURED_PLAYBACK_FLOOR_BYTES = 43279
 """The smallest packaged voice resource DARE actually played, measured.
 
-Iteration 1613 played all 68 placed-corpus references through this DLL: 61 advanced
-the stream cursor and 7 did not, with **no overlap** — every failing file was at or
-below 34303 bytes (73996 decoded samples, 1.68 s) and every playing file was at or
-above 43279 bytes (102018 samples, 2.31 s). A resource below this floor is expected
-to abort about 600 ms after `StreamPlay`, so the viewer can say so instead of
-letting the worker's failure look like a random fault.
+Iteration 1613 played all 68 placed-corpus references through this DLL: 61 reported
+a stable stream position and 7 did not, with **no overlap** — every failing file was
+at or below 34303 bytes (73996 decoded samples, 1.68 s) and every playing file was
+at or above 43279 bytes (102018 samples, 2.31 s). Iteration 1618 refined what "fails"
+means here: the position is not a monotone progress signal (`Ra_Town_Smith\a2` reports
+46508 once and then 0; `Canceler\vy_po_delu` reports 0 and then -1), so a resource
+below this floor is announced as expected NOT to report a stable position — not as
+proof that it was silent.
 
 This is a measured bound from one corpus, not a property of the format: a smaller
 resource may still play, and the check below only ever ANNOUNCES the risk.

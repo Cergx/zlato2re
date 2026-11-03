@@ -1,0 +1,35 @@
+{
+ "cycle": "RE-C144",
+ "iteration": 1618,
+ "revision": 1,
+ "group": 6,
+ "kind": "r1-slot-teardown-and-cursor-unreliability",
+ "recorded_utc": "2026-11-03T23:11:15+00:00",
+ "outcome": "COMPLETED",
+ "change": "The slot-clearing code is located and the cursor's meaning is corrected: the position is NOT a monotone progress signal, so the port's floor message now says 'expected not to report a stable position' instead of 'expected to abort'.",
+ "measured": {
+  "slot_clear_site": "0x100017C0-0x10001819 is a TEARDOWN routine: it calls vtable slot +8 on the objects at +0x1002F08C, +0x1002F094 and +0x1002F090, zeroes those fields, then `mov [esi+0x1002F030], 0` and `mov [esi+0x1002F034], 0` — the module-level teardown clears exactly the slot that `_DARE_StreamGetFilePosition@8` tests for emptiness (which is why a cleared stream yields -1 with error 5)",
+  "immediate_polling": {
+   "Canceler\\\\vy_po_delu.ogg": "play=1; 0 ms: 0, 5 ms: 0, 10 ms: 0, 20 ms: 0, 40 ms: 0, 80 ms: 0, 160 ms: 0, 320 ms: 0 (never nonzero; -1 later)",
+   "Ra_Town_Smith\\\\a2.ogg": "play=1; 0 ms: **46508**, then **0** for every later sample — it reports once and resets",
+   "Canceler\\\\togda_izvinite.ogg": "play=1; 0 ms: 88200, 5 ms: 176400, then 176400 for every later sample"
+  },
+  "interpretation": "the file cursor is a decoder-internal quantity that can reset or disappear; the 61/7 split of 1613/1616 is a split of CURSOR BEHAVIOUR, not of audibility, and the seven files are exactly those that never report a stable position",
+  "not_claimed": "no audible playback is claimed for any file; nothing in this iteration distinguishes 'decoded' from 'heard'"
+ },
+ "product": {
+  "change": "replay/dare_audio.py docstring and replay/input_play.py status wording corrected to the measured meaning",
+  "test": "tests/test_placed_dialogue.py::test_a_placed_page_plays_its_recorded_audio asserts the new wording",
+  "floors_note": "test_placed_dialogue.py stays 22"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 790 tests OK",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits_unchanged": "placed entry 352 pages with zero refusals; reply 268 pages / 338 closes / 0 refusals / 1 no-page"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1618,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

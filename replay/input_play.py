@@ -6089,7 +6089,8 @@ def play_view_audio(view):
         from dare_audio import MEASURED_PLAYBACK_FLOOR_BYTES
 
         return (' (%d voice line(s) started on the DARE worker; %d below the '
-                'measured DARE floor of %d bytes, expected to abort)'
+                'measured DARE floor of %d bytes, expected not to report a '
+                'stable position)'
                 % (len(started), below, MEASURED_PLAYBACK_FLOOR_BYTES))
     return (' (%d voice line(s) started on the DARE worker; result not yet known)'
             % len(started))

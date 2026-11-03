@@ -831,6 +831,8 @@ class TestPlacedDialogueViewer(unittest.TestCase):
             input_play.state = {'audio_backend': SizingPlayer()}
             self.assertIn('below the measured DARE floor of 43279 bytes',
                           input_play.play_view_audio(page))
+            self.assertIn('expected not to report a stable position',
+                          input_play.play_view_audio(page))
             class LargePlayer(Player):
                 def reference_bytes(self, reference):
                     return 506882
