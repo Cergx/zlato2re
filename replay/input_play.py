@@ -6057,10 +6057,21 @@ def play_view_audio(view):
     try:
         from placed_dialogue import play_placed_audio
 
-        play_placed_audio(view, backend)
+        started = play_placed_audio(view, backend)
     except Exception as exc:                       # noqa: BLE001
         return ' (%d voice line(s) failed: %s)' % (len(references), exc)
-    return ' (%d voice line(s) playing)' % len(references)
+    # A started worker is not a played line: the stream result arrives later, and
+    # the measured worker failure (returncode 1, 'DARE stream cursor became
+    # invalid') shows that reporting 'playing' here would be a claim this code
+    # cannot make. Report what is known, and surface any finished worker error.
+    failed = [result for result in getattr(backend, 'results', ())
+              if result.get('returncode')]
+    if failed:
+        return (' (%d voice line(s) started; %d worker(s) failed: %s)'
+                % (len(started), len(failed),
+                   failed[-1].get('stderr', '').strip().splitlines()[-1:]))
+    return (' (%d voice line(s) started on the DARE worker; result not yet known)'
+            % len(started))
 
 
 def placed_effect_text(state):

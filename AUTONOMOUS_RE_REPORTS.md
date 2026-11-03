@@ -36,3 +36,29 @@ Actual:
 Not observed, stated plainly: audible output through `dare.dll` was not captured — the test
 proves the reference reaches the backend, not that the audio device played it.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1608, "iteration_id": "Iteration1608", "cycle_id": "RE-C141", "started_utc": "2026-11-03T18:43:26.826676+00:00"} -->
+
+<!-- re-report {"iteration": 1608, "iteration_id": "Iteration1608", "cycle_id": "RE-C141", "outcome": "completed", "body_sha256": "acc903ce31c22b3fb05bc1be59497e7dc5793896ad57ccd9a9cc9430912ce33c"} -->
+# Iteration1608 — RE-C141 r1 (real DARE playback attempted; the status corrected)
+
+Intended: prove the recorded reference actually plays through the DARE backend.
+
+Actual — a real attempt, and a real failure:
+- `play_placed_audio({'audio_commands': ('Canceler\vy_po_delu.ogg',)}, backend)` starts the
+  worker: `{'status': 'STARTED_PORT_ONLY_DARE_STREAM', 'worker_pid': 15368,
+  'resource_bytes': 21666}`.
+- the worker exits with **returncode 1** and `DARE stream cursor became invalid`
+  (its own line 47, column 28). The reference and the 21666-byte OGG resource reach the worker,
+  but the stream does not play in this session.
+- so audible output is **NOT verified**, and 1607's status suffix `(N voice line(s) playing)`
+  was a claim this code cannot make. It now reports
+  `(N voice line(s) started on the DARE worker; result not yet known)` and, when a finished
+  worker failed, `(N voice line(s) started; M worker(s) failed: …)` with the worker's message.
+- the test pins all three suffixes (started, no backend, failing worker named after the measured
+  message).
+- verification: suite **789 OK**, `--slice` unchanged, evaluator splits unchanged.
+
+Boundary: this iteration did not fix the DARE stream failure; it measured it and stopped the
+status from hiding it.
+<!-- /re-report -->

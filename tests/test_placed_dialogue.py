@@ -770,6 +770,8 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         import input_play
 
         class Player:
+            results = ()
+
             def play_dialogue_ref(self, reference):
                 return reference
 
@@ -777,10 +779,21 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         saved = dict(input_play.__dict__)
         try:
             input_play.state = played_state
-            self.assertEqual(
-                input_play.play_view_audio(page), ' (1 voice line(s) playing)')
+            self.assertIn(
+                'started on the DARE worker; result not yet known',
+                input_play.play_view_audio(page))
             input_play.state = {'audio_backend': None}
             self.assertIn('no audio backend',
+                          input_play.play_view_audio(page))
+            # A finished worker that failed must be named, not hidden behind
+            # 'started': the measured real failure is returncode 1 with
+            # 'DARE stream cursor became invalid'.
+            class FailingPlayer(Player):
+                results = ({'returncode': 1,
+                            'stderr': 'DARE stream cursor became invalid'},)
+
+            input_play.state = {'audio_backend': FailingPlayer()}
+            self.assertIn('1 worker(s) failed',
                           input_play.play_view_audio(page))
             input_play.state = {'audio_backend': Player()}
             self.assertEqual(

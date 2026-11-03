@@ -1,0 +1,33 @@
+{
+ "cycle": "RE-C141",
+ "iteration": 1608,
+ "revision": 1,
+ "group": 6,
+ "kind": "r1-real-dare-playback-measured-and-status-corrected",
+ "recorded_utc": "2026-11-03T19:11:42+00:00",
+ "outcome": "COMPLETED",
+ "change": "A real DARE playback was attempted and its measured failure recorded, and the viewer's status no longer claims playback it cannot confirm: it reports the started worker count, or the failed worker count with the worker's own message.",
+ "measured": {
+  "attempt": "`DareAudioBackend(sounds_pak).play_dialogue_ref('Canceler\\\\vy_po_delu.ogg')` via `placed_dialogue.play_placed_audio`",
+  "started": "{'reference': 'Canceler\\\\vy_po_delu.ogg', 'status': 'STARTED_PORT_ONLY_DARE_STREAM', 'worker_pid': 15368, 'resource_bytes': 21666}",
+  "result": "{'worker_pid': 15368, 'returncode': 1, 'stderr': 'DARE stream cursor became invalid' (worker line 47, column 28)}",
+  "conclusion": "the reference and the resource reach the worker, but the DARE stream does not play in this session; audible output is NOT verified and the defect is real, not a missing wire",
+  "status_fix": "the previous suffix '(N voice line(s) playing)' was an unverifiable claim; it is now '(N voice line(s) started on the DARE worker; result not yet known)' and, when a finished worker failed, '(N voice line(s) started; M worker(s) failed: …)'"
+ },
+ "product": {
+  "change": "replay/input_play.py `play_view_audio` reports started/failed honestly",
+  "test": "tests/test_placed_dialogue.py::test_a_placed_page_plays_its_recorded_audio (started suffix, no-backend suffix, and a failing worker named)",
+  "floors_note": "test_placed_dialogue.py stays 21 (same test, stronger assertions)"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 789 tests OK",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits_unchanged": "placed entry 352 pages with zero refusals; reply 268 pages / 338 closes / 0 refusals / 1 no-page",
+  "external_effect": "one DARE worker process (pid 15368) started and exited inside `runs/dplay-audio/`; the backend removes its run directory on collection and `close()` was called"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1608,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
