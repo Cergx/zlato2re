@@ -39,3 +39,23 @@ Actual (a real product gap found and fixed):
   the Zemfira page), suite **782 OK** (was 780), floors 13 → 15; evaluator splits unchanged
   (352/0 and 268/338/0/1) and `--slice` intact.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1599, "iteration_id": "Iteration1599", "cycle_id": "RE-C138", "started_utc": "2026-11-03T13:16:23.350795+00:00"} -->
+
+<!-- re-report {"iteration": 1599, "iteration_id": "Iteration1599", "cycle_id": "RE-C138", "outcome": "completed", "body_sha256": "f0eec03ce5aaabe631d10a25d0397f8df996c20998ab00c0f35271c3354707b6"} -->
+# Iteration1599 — RE-C138 r1 (effect surface pinned)
+
+Intended: make the effect family behind 1598 observable as a whole rather than one anchor.
+
+Actual (measurement + pin):
+- counted over every placed page and every reply, with the session inputs:
+  **463** state writes (95 pages, 309 replies), **9** item moves (6 replies), **27** policy
+  effects (all on replies), **69** audio commands (35 pages, 34 replies) and **1** deferred
+  quest request (a reply).
+- `party_commands` is **0** in placed runs: the party commands belong to the Kotar route,
+  which is not a placed graph. That absence is a fact about the corpus, not a modelling gap,
+  and the test's docstring says so.
+- the pin splits every count by page vs reply, so a shift between the halves shows up as
+  well as a change in the total.
+- verification: suite **783 OK** (was 782), floor 29 → 30; evaluator splits unchanged.
+<!-- /re-report -->

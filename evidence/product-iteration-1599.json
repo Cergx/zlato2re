@@ -1,0 +1,33 @@
+{
+ "cycle": "RE-C138",
+ "iteration": 1599,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-effect-surface-pin",
+ "recorded_utc": "2026-11-03T13:44:06+00:00",
+ "outcome": "COMPLETED",
+ "change": "The recorded effect surface of the placed corpus is measured and pinned as one regression net: 463 state writes (95 pages, 309 replies), 9 item moves (6 replies), 27 policy effects (all replies), 69 audio commands (35 pages, 34 replies) and 1 deferred quest request (a reply).",
+ "measured": {
+  "state_writes": 463,
+  "item_commands": 9,
+  "policy_commands": 27,
+  "audio_commands": 69,
+  "deferred_commands": 1,
+  "party_commands": "0 — the party commands live in the Kotar route, which is not a placed graph; that is a fact about the corpus, not a modelling gap",
+  "note": "every count is split by page vs reply in the test, so a shift between halves is visible too"
+ },
+ "product": {
+  "change": "none (pin iteration)",
+  "test": "tests/test_dialogue_placement.py::test_the_recorded_effect_surface_of_the_placed_corpus",
+  "floors": "test_dialogue_placement.py 29 -> 30"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 783 tests OK (was 782)",
+  "splits_unchanged": "placed entry 352 pages with zero refusals; reply 268 pages / 338 closes / 0 refusals / 1 no-page"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1599,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

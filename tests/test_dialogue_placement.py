@@ -1313,5 +1313,90 @@ class TestDialoguePlacement(unittest.TestCase):
         self.assertTrue(closed['trade_panel_requested'])
 
 
+    def test_the_recorded_effect_surface_of_the_placed_corpus(self):
+        """The effect counts a consumer can see, pinned as one regression net.
+
+        Measured over every placed page and every reply, with the session inputs:
+        463 state writes (95 pages, 309 replies), 9 item moves (6 replies), 27
+        policy effects (all on replies), 69 audio commands (35 pages, 34 replies)
+        and 1 deferred quest request (a reply). `party_commands` is 0 because the
+        party commands live in the Kotar route, which is not a placed graph — that
+        absence is a fact about the corpus, not a modelling gap.
+        """
+        from collections import Counter
+
+        from dialogue_entry import (configured_session_inputs, hero_item_counts,
+                                    placed_dialogue_page, placed_person_entry)
+        from placed_dialogue import choose_placed_reply
+        from save_reader import load_vars, load_world
+
+        saves = os.path.join(os.path.dirname(BASE), 'Saves')
+        _tag, world = load_world(open(os.path.join(saves, 'slot1.sav'), 'rb').read())
+        _count, save_rows = load_vars(world)
+        stored = {name: float(value) for name, value, _flags in save_rows}
+        session = configured_session_inputs('RL_5')
+        common = dict(person_parameters={'REPUTATION': stored['slava']},
+                      item_counts=hero_item_counts(
+                          world, Pak(os.path.join(BASE, 'sdb.pak'))),
+                      level_persons=level_person_names(self.levels),
+                      hero_sheet_parameters=session['hero_sheet_parameters'],
+                      item_grants=session['item_grants'],
+                      dialog_enabled={2: 100.0}, day_night=1.0,
+                      random_seed=12345, days_from_beginning=410732.0)
+        totals = Counter()
+        runs = Counter()
+        seen = set()
+        for member in self.levels.by_name:
+            if not member.lower().endswith('.sef'):
+                continue
+            parts = member.replace('/', '\\').split('\\')
+            level = parts[-2] if len(parts) >= 2 else parts[-1][:-4]
+            try:
+                rows = level_inhabitants(self.levels, level, sef_name=member)
+            except Exception:
+                continue
+            for row in rows:
+                try:
+                    entry = placed_person_entry(self.levels, self.scripts, level,
+                                                position=tuple(row[1]))
+                except DialogueEntryError:
+                    continue
+                name = entry['dialogue_member']
+                if name in seen:
+                    continue
+                seen.add(name)
+                try:
+                    first = placed_dialogue_page(self.scripts, entry, save_rows,
+                                                 **common)
+                except Exception:                   # noqa: BLE001
+                    continue
+                pages = [('page', first)]
+                for reply in first['reply_keys']:
+                    try:
+                        pages.append(('reply', placed_dialogue_page(
+                            self.scripts, entry, save_rows,
+                            state_overrides=choose_placed_reply(first, reply),
+                            **common)))
+                    except Exception:               # noqa: BLE001
+                        pass
+                for kind, page in pages:
+                    for field in ('item_commands', 'party_commands',
+                                  'policy_commands', 'deferred_commands',
+                                  'state_writes', 'audio_commands'):
+                        count = len(page.get(field) or ())
+                        if count:
+                            totals[field] += count
+                            runs[(field, kind)] += 1
+        self.assertEqual(dict(totals), {'state_writes': 463, 'item_commands': 9,
+                                        'policy_commands': 27, 'audio_commands': 69,
+                                        'deferred_commands': 1})
+        self.assertEqual(dict(runs), {
+            ('state_writes', 'page'): 95, ('state_writes', 'reply'): 309,
+            ('item_commands', 'reply'): 6, ('policy_commands', 'reply'): 27,
+            ('audio_commands', 'page'): 35, ('audio_commands', 'reply'): 34,
+            ('deferred_commands', 'reply'): 1,
+        })
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
