@@ -78,3 +78,28 @@ Actual (observed admission + two drawing defects fixed + test):
 - verification: suite **767 OK** (was 766), floor 9 → 10; `--slice` unchanged; no viewer
   process left behind.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1588, "iteration_id": "Iteration1588", "cycle_id": "RE-C134", "started_utc": "2026-11-03T06:01:52.789497+00:00"} -->
+
+<!-- re-report {"iteration": 1588, "iteration_id": "Iteration1588", "cycle_id": "RE-C134", "outcome": "completed", "body_sha256": "d17dad1cd1254582ae4d045a017fbe7b7a032f393463fbe1387d7009718212c3"} -->
+# Iteration1588 — RE-C134 r1 (reply/reentry with the session inputs; Tk reply step not observed)
+
+Intended: extend the observed admission to the reply and dismissal steps of the placed
+dialogue key.
+
+Actual:
+- the reply half is now pinned at the function level, which is what the digit handler
+  runs: `configured_session_inputs('RL_5')` through `placed_view_at_player_pixels` gives
+  page **2061** with reply **2063**, and `choose_placed_reply` accepts that key
+  (`test_the_reply_path_reenters_with_the_session_inputs`).
+- the Tk reply step was NOT observed, and that is stated plainly. A second driver
+  (`runs/iteration1588-c134/tk_reply_l13.py`) sends `p`, then `1`, then `Escape`, but the
+  page no longer opens at all; the unchanged 1587 driver now fails the same way, and the
+  scheduled probes report no key delivery. A five-line isolated Tk program on the same
+  host DOES deliver `<Key>` through both `event_generate` and
+  `tk.call('event','generate',…)`, so the mechanism works and the failure is specific to
+  the viewer window's focus/visibility in a non-foreground process.
+- conclusion: the 1587 admission remains the cycle's observed evidence; the reply and
+  dismissal steps are function-level only, and no window-level claim is made for them.
+- verification: suite **768 OK** (was 767), floor 10 -> 11; no viewer process left behind.
+<!-- /re-report -->

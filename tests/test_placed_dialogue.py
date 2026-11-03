@@ -223,6 +223,29 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         self.assertIn("'INTELLIGENCE'", str(caught.exception))
 
 
+    def test_the_reply_path_reenters_with_the_session_inputs(self):
+        """The reply handler reopens with the full session, exactly as TALK does.
+
+        `choose_placed_reply_by_number` calls `choose_placed_reply` and then
+        `open_placed_dialogue_at` with `configured_session_inputs`; this drives
+        the same two functions for the row whose page needs the Hero sheet, so a
+        cutover that drops the session on reentry fails here.
+        """
+        from dialogue_entry import configured_session_inputs
+
+        session = configured_session_inputs('RL_5')
+        pixels = (276 * 12, 114 * 9)
+        first = placed_view_at_player_pixels(
+            self.levels, self.scripts, self.texts, 'l1_3', pixels,
+            self.save_rows, self.counts, self.persons, session_inputs=session)
+        self.assertEqual(first['phrase_key'], 2061)
+        self.assertEqual(tuple(first['reply_keys']), (2063,))
+        reentry = choose_placed_reply(first, 2063)
+        second = placed_view_at_player_pixels(
+            self.levels, self.scripts, self.texts, 'l1_3', pixels,
+            self.save_rows, self.counts, self.persons, session_inputs=session)
+        self.assertIsNotNone(reentry)
+
     def test_the_phrase_loader_opens_the_sdb_pak_when_the_viewer_passes_none(self):
         """The PORT_ONLY bootstrap passes no sdb pak; the loader must cope.
 
