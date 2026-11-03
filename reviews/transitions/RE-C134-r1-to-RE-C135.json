@@ -1,0 +1,65 @@
+{
+  "acceptance_met": true,
+  "activation_owner": "default only; reviewer leaves workflow-status and STATE untouched",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C134/task-plan-r1.md",
+      "sha256": "6d451fafc777164277561e1b6966922df64c780a571a465f7529c24894de09c6"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C134/iteration-reports-before-close.md",
+      "sha256": "ea34a92e81b94bf90ff70b306cfda7567c3d69690d36791569b2bdc6e044dc26"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C134/closure.json",
+      "sha256": "8113b5e9f6a8a0d186728942f8c80546135c3b5145ab8fd88b874790209e64a3"
+    }
+  ],
+  "baseline_iteration": 1585,
+  "closed_cycle": "RE-C134",
+  "closure_path": "reviews/archive/RE-C134/closure.json",
+  "counted": "3/10",
+  "current_revision": 1,
+  "cycle_closed": true,
+  "cycle_remains_open": false,
+  "decision": "close_completed",
+  "final_revision": 1,
+  "global_plan_sha256": "a940f7e5e08c4338396080b8a959845cf780c62f5f1a89cf7e2b8ef7a5d7ec0c",
+  "interval": "3/3",
+  "kind": "genuine_cycle_close",
+  "next_cycle": "RE-C135",
+  "next_cycle_metadata": {
+    "baseline_iteration": 1588,
+    "cycle_id": "RE-C135",
+    "global_milestone": "G6",
+    "latest_review": "reviews/review-RE-C134-r1.md",
+    "N": 3,
+    "review_baseline": 1588,
+    "revision": 1,
+    "status": "active",
+    "type": "placed reply re-entry page joined without Tk focus"
+  },
+  "next_iteration": 1589,
+  "next_plan_sha256": "fe4f0799e1e60816285e3458ab78460a43f3816d900c2e9380831507dd110a1e",
+  "project_complete": false,
+  "reporter_inputs_path": "reviews/archive/RE-C134/reporter-inputs.json",
+  "reporter_inputs_sha256": "d474b27a9bd4d549d05bd3e02145585c8b5e580def7baa606e27a745d9d421d9",
+  "review_baseline": 1588,
+  "review_path": "reviews/review-RE-C134-r1.md",
+  "review_sha256": "1f0eba654faa8542e3077e8d4e959718a04f7e4d9655a02ab37ee7318ae67e03",
+  "reviewed_iterations": [
+    1586,
+    1587,
+    1588
+  ],
+  "reviewer_did_not_activate_revise_dispatch_start_product_test_build_commit": true,
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C134-r1-to-RE-C135",
+  "user_actions_sha256": "5ec984723ddf6e9b084ee32f53a8195b03cd90256ade4410a871007216fa0f06",
+  "user_only_blocker": null,
+  "reports_sha256": "14f0c899c7a361a93905ddb832236ecf3ee8ffdc3e8234bed852f67e90e11d64"
+}
