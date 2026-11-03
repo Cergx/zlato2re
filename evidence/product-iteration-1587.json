@@ -1,0 +1,37 @@
+{
+ "cycle": "RE-C134",
+ "iteration": 1587,
+ "revision": 1,
+ "group": 6,
+ "kind": "r1-tk-talk-l13-session-row",
+ "recorded_utc": "2026-11-03T06:01:13+00:00",
+ "outcome": "COMPLETED",
+ "change": "The exact row the cycle named — `l1.p618_svet_1zav` — is now admitted through the real Tk placed key with the session inputs, and the two drawing defects that hid it are fixed: the fitted panel re-lays its text with a smaller readable font so a 109px frame shows the whole page, and the drawing loop uses the same line height it measured.",
+ "observation": {
+  "driver": "runs/iteration1587-c134/tk_talk_l13.py — the real viewer on l1_3 in PORT_ONLY mode with the seed placed so the player stands beside cell (276,114), a real Tk `<Key>` event for `p`, label capture before/after and a window grab",
+  "status": "`PORT_ONLY placed dialogue: Заведующий складом (L1.P618_Svet_1Zav), page 2061, 1 replies. Digits choose a reply; Escape dismisses.`",
+  "pixel_proof": "1920x1009 captures differ by 21195 pixels in bbox (660,78)-(1243,220)",
+  "errors": "none after the fixes (before them the render raised twice, see below)",
+  "cleanup": "window destroyed, run exited, zero input_play processes remain, `--slice` still prints page 10082 with replies [10086, 568]"
+ },
+ "defects_found_and_fixed": {
+  "first": {
+   "symptom": "`ValueError: fitted dialogue content exceeds displayed frame: 206px required, 109px available` while drawing the resolved page",
+   "second_symptom": "after a blunt clamp, `AssertionError: fitted dialogue layout clipped wrapped text` — the layout refuses to clip text",
+   "fix": "`overlay_dialogue` now tries the UI font downwards (18 -> 10) and wraps with each candidate until every line fits; it still refuses when even the smallest font cannot fit, so no text is ever silently clipped",
+   "follow_up": "the drawing loop used a fixed 24px advance while the fit measured `line_height`, so a fitted layout could still trip its own assertion; both now use the same value"
+  },
+  "test": "tests/test_placed_dialogue.py::test_a_short_fitted_frame_shows_the_whole_panel — 600x109 frame draws the whole panel (>500 changed pixels) and a 600x10 frame still refuses",
+  "floors": "test_placed_dialogue.py 9 -> 10"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 767 tests OK (was 766)",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "no_game_or_debugger": "the project's own Tk viewer only; no game launch, no external input injection, no debugger"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1587,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

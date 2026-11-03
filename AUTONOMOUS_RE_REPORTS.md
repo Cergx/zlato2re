@@ -47,3 +47,34 @@ Actual (real Tk run + a real defect fixed + a stated boundary):
   1584 test instead.
 - verification: suite **766 OK** (was 765), floor 8 -> 9.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1587, "iteration_id": "Iteration1587", "cycle_id": "RE-C134", "started_utc": "2026-11-03T05:33:43.124261+00:00"} -->
+
+<!-- re-report {"iteration": 1587, "iteration_id": "Iteration1587", "cycle_id": "RE-C134", "outcome": "completed", "body_sha256": "64ab2104e55cab439d3fa4a64287432b9268560d12df86fd505fbd5c9c3767c3"} -->
+# Iteration1587 — RE-C134 r1 (l1_3 placed page admitted in the real viewer)
+
+Intended: the row the cycle named, `l1.p618_svet_1zav`, could not be admitted through the
+placed key in 1586 because that key only exists in PORT_ONLY mode, which the viewer
+enabled only for l93_4. This iteration ran the real viewer on l1_3 in PORT_ONLY mode.
+
+Actual (observed admission + two drawing defects fixed + test):
+- driver `runs/iteration1587-c134/tk_talk_l13.py`: real viewer on l1_3, `port_only_seed`
+  placed so the player stands beside cell (276,114), a real Tk `<Key>` event for `p`,
+  label capture before/after and a window grab.
+- observed: `PORT_ONLY placed dialogue: Заведующий складом (L1.P618_Svet_1Zav),
+  page 2061, 1 replies.` — the session-input join (Hero sheet) reaching the real window;
+  the captures (1920x1009) differ by **21,195 pixels** in bbox (660,78)-(1243,220).
+- first defect: drawing raised `fitted dialogue content exceeds displayed frame: 206px
+  required, 109px available` — the l1_3 fitted frame is 109px tall. A blunt clamp then
+  tripped the layout's own `fitted dialogue layout clipped wrapped text` assertion, so the
+  panel may not clip.
+- fix: `overlay_dialogue` tries the UI font downwards (18 → 10), re-wrapping with each
+  candidate until every line fits; it still refuses when even the smallest font cannot
+  fit. Follow-up: the drawing loop advanced a fixed 24px while the fit measured
+  `line_height`, so a fitted layout could still fail its own assertion — both now use the
+  same value.
+- test: 600x109 frame draws the whole panel (>500 changed pixels); a 600x10 frame still
+  refuses.
+- verification: suite **767 OK** (was 766), floor 9 → 10; `--slice` unchanged; no viewer
+  process left behind.
+<!-- /re-report -->

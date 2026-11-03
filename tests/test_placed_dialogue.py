@@ -243,5 +243,34 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         self.assertEqual(len(same_texts), len(texts))
 
 
+    def test_a_short_fitted_frame_shows_the_whole_panel(self):
+        """A 109px frame cannot hold a 206px panel at the UI font size.
+
+        The l1_3 fitted viewport is that short, and both refusing and clipping
+        hid a resolved page (observed through the real `p` key in the real
+        viewer). The overlay now re-lays the text out with a smaller readable
+        font until every wrapped line fits, and it still refuses only when even
+        the smallest font cannot fit.
+        """
+        from PIL import Image
+
+        from input_play import overlay_dialogue
+
+        lines = ['Меня ждет суд, и я не могу больше ждать.']
+        frame = Image.new('RGB', (600, 109))
+        before = frame.copy()
+        drawn = overlay_dialogue(frame, lines, speaker='Заведующий складом',
+                                 fit_to_content=True)
+        self.assertEqual(drawn.size, (600, 109))
+        changed = sum(1 for left, right in zip(drawn.getdata(),
+                                               before.getdata())
+                      if left != right)
+        self.assertGreater(changed, 500)
+        # A frame that cannot hold even one line still refuses.
+        tiny = Image.new('RGB', (600, 10))
+        with self.assertRaises(ValueError):
+            overlay_dialogue(tiny, lines, speaker='X', fit_to_content=True)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

@@ -318,17 +318,27 @@ def overlay_dialogue(frame, lines, box=(12, 12, 1010, 235), speaker=None,
     if fit_to_content:
         margin = 8
         width = max(1, min(frame.width - margin * 2, 720))
-        wrapped = _wrap_dialogue(lines, font, max(1, width - 20))
-        line_height = 24
-        height = 8 + (line_height if speaker else 0) + len(wrapped) * line_height + 6
-        vertical_margin = margin
-        max_height = frame.height - margin * 2
-        if height > max_height:
-            # Reclaim exterior vertical gutters without changing the font,
-            # line spacing, or horizontal wrapping.
-            vertical_margin = 0
-            max_height = frame.height
-        if height > max_height:
+        # The panel must show the WHOLE text inside the frame: a fitted frame can
+        # be as short as 109px while the page needs 206px, and both refusing and
+        # clipping hid a page the join had already resolved (found by sending the
+        # real `p` key to the real viewer). So the text is re-laid out with a
+        # smaller readable font until it fits, and every candidate is measured
+        # with the same wrapping the drawing below uses.
+        for size in range(getattr(font, 'size', 18) or 18, 9, -1):
+            candidate = ui_font(size)
+            wrapped = _wrap_dialogue(lines, candidate, max(1, width - 20))
+            line_height = max(12, int(round(size * 24 / 18.0)))
+            height = 8 + (line_height if speaker else 0) \
+                + len(wrapped) * line_height + 6
+            vertical_margin = margin
+            max_height = frame.height - margin * 2
+            if height > max_height:
+                vertical_margin = 0
+                max_height = frame.height
+            if height <= max_height:
+                font = candidate
+                break
+        else:
             raise ValueError(
                 'fitted dialogue content exceeds displayed frame: '
                 '%dpx required, %dpx available' % (height, max_height))
@@ -336,19 +346,20 @@ def overlay_dialogue(frame, lines, box=(12, 12, 1010, 235), speaker=None,
                vertical_margin + height)
     else:
         wrapped = _wrap_dialogue(lines, font, box[2] - box[0] - 20)
+        line_height = 24
     d = ImageDraw.Draw(frame)
     d.rectangle(list(box), fill=(8, 8, 16), outline=(210, 180, 90))
     y = box[1] + 8
     if speaker:
         d.text((box[0] + 10, y), speaker, fill=(255, 220, 130), font=font)
-        y += 24
+        y += line_height
     for line in wrapped:
-        if y + 22 > box[3] - 4:
+        if y + line_height - 2 > box[3] - 4:
             if fit_to_content:
                 raise AssertionError('fitted dialogue layout clipped wrapped text')
             break
         d.text((box[0] + 10, y), line, fill=(255, 240, 190), font=font)
-        y += 24
+        y += line_height
     return frame
 
 
