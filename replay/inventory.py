@@ -204,6 +204,81 @@ def initialize_fresh_hero_inventory(scripts_pak, sdb_pak, items_pak, *,
     return CurrentInventory(tuple(items), world_level, rng.state)
 
 
+def apply_person_item_moves(current_person_owner, commands, sdb_pak, items_pak):
+    """Create or merge the real current-owner records for a reply's Hero moves.
+
+    This is a DIFFERENT path from `apply_person_item_commands`: that one models
+    the fresh-branch cap-one grant, whose record is required to be kind 0x19 with
+    flags 0x28 and limit 1. A recorded dialogue move carries no such restriction,
+    and its record's own header is the packaged template's header — the same three
+    fields the cap-one check compares, taken from `items\\data\\<ref>.itm` instead
+    of being pinned to one constant triple. Nothing is invented: an item whose
+    template does not parse, or whose technical name is unknown, refuses.
+
+    A move naming another person is skipped (that inventory is not modelled), a
+    zero amount is a no-op, and an outgoing move of an item the owner does not
+    carry refuses rather than going negative.
+    """
+    if not isinstance(current_person_owner, ScriptPersonOwnerBinding):
+        raise UnsupportedInventory(
+            'person item move requires an explicit name/current-owner binding')
+    owner = current_person_owner.current_owner
+    items = list(owner.items)
+    references = None
+    for command in commands or ():
+        if command.get('person') != current_person_owner.person_name:
+            continue
+        name = command.get('reference')
+        amount = command.get('amount')
+        if not isinstance(name, str) or not isinstance(amount, (int, float)) \
+                or isinstance(amount, bool):
+            raise UnsupportedInventory('item move needs a name and a number')
+        if not amount:
+            continue
+        if references is None:
+            references = technical_item_references(
+                sdb_pak.read(r'sdb\items\tech_names.sdb'))
+        try:
+            reference = references[name]
+        except KeyError as error:
+            raise UnsupportedInventory('unknown technical item name') from error
+        template = parse_tag4_item_record(
+            items_pak.read(r'items\data\%d.itm' % reference))
+        if template['template_id'] != reference:
+            raise UnsupportedInventory('technical-name/template identity mismatch')
+        kind, flags, limit = template['unresolved_header']
+        direction = command.get('direction', 'in')
+        index = next((position for position, item in enumerate(items)
+                      if item.item_reference == reference), None)
+        if direction == 'in':
+            if index is None:
+                items.append(CurrentItem(kind, reference, int(amount), flags, limit))
+            else:
+                item = items[index]
+                items[index] = CurrentItem(item.kind, item.item_reference,
+                                           item.amount + int(amount),
+                                           item.raw_flags, item.stack_limit)
+        else:
+            if index is None:
+                raise UnsupportedInventory(
+                    'outgoing move of an item the owner does not carry')
+            item = items[index]
+            left = item.amount - int(amount)
+            if left < 0:
+                raise UnsupportedInventory('outgoing move exceeds the carried amount')
+            if left == 0:
+                del items[index]
+            else:
+                items[index] = CurrentItem(item.kind, item.item_reference, left,
+                                           item.raw_flags, item.stack_limit)
+    if tuple(items) == owner.items:
+        return current_person_owner
+    return ScriptPersonOwnerBinding(
+        current_person_owner.person_name,
+        CurrentInventory(tuple(items), owner.world_level,
+                         owner.rng_state_after_fill))
+
+
 def apply_person_item_commands(current_person_owner, commands, sdb_pak, items_pak):
     """Apply the closed item-command subset through an explicit Hero binding."""
     if not isinstance(current_person_owner, ScriptPersonOwnerBinding):

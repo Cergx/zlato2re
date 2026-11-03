@@ -4524,6 +4524,27 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     state['hero_item_counts'] = applied
                     state['placed_applied_effect'] = (
                         tuple(next_view['item_commands']), applied)
+                # The record side: the same moves become real current-owner
+                # records, so the inventory detail and the carried weight see
+                # them instead of only the count query.
+                binding = state.get('current_person_owner')
+                if binding is not None:
+                    try:
+                        from inventory import apply_person_item_moves
+
+                        items_pak = state.get('inventory_items_pak')
+                        if items_pak is None:
+                            from pak_reader import Pak
+
+                            items_pak = Pak(os.path.join(pak_data_dir(),
+                                                         'items.pak'))
+                            state['inventory_items_pak'] = items_pak
+                        state['current_person_owner'] = apply_person_item_moves(
+                            binding, next_view['item_commands'], sdb_pak,
+                            items_pak)
+                        state['carried_weight_units'] = None
+                    except Exception as exc:           # noqa: BLE001
+                        notes.append('records not updated (%s)' % exc)
             if next_view.get('party_commands'):
                 notes.append('%d party change(s)' % len(
                     next_view['party_commands']))

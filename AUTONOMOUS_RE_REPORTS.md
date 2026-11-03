@@ -10,3 +10,33 @@ Recovery: `reviews/transitions/RE-C139-r1-to-RE-C140.pre-transition.json`.
 Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C139-r1-to-RE-C140.json`.
 Default verifies authentic completed bridge/verify-transition, aligns sole STATE/NEXT at 1603 preserving 1601-1603/1411/history/lessons/all accounting, activates, then ONE verified existing @task C139 reporter with fresh parent-clock UTC/unique complete result/ack BEFORE 1604. No reviewer activation/dispatch.
 C138 CLOSED COMPLETED finalr1 at 3/10 preserved; C137 CLOSED COMPLETED finalr1 at 3/10 preserved; C136 CLOSED COMPLETED finalr1 at 3/10 preserved; C135 CLOSED COMPLETED finalr1 at 3/10 preserved; C134 CLOSED COMPLETED finalr1 preserved; C133 CLOSED COMPLETED finalr1 preserved; C132 CLOSED COMPLETED finalr1 preserved; C131 CLOSED PARTIAL finalr1 preserved; C130 CLOSED COMPLETED finalr1 preserved; C129 CLOSED COMPLETED finalr1 preserved; C128 CLOSED PARTIAL finalr1 preserved; C127 CLOSED PARTIAL finalr1 preserved; C126 CLOSED PARTIAL finalr1 preserved; C125 CLOSED PARTIAL finalr2 preserved; C124 CLOSED PARTIAL finalr5 preserved; C123 CLOSED PARTIAL finalr1 preserved; C122 CLOSED PARTIAL finalr1 preserved; C121 CLOSED COMPLETED finalr1 preserved; C120 CLOSED COMPLETED finalr1 preserved; C119 CLOSED PARTIAL finalr1 preserved; C118 CLOSED PARTIAL finalr2; C117 CLOSED PARTIAL finalr2; C116 CLOSED COMPLETED finalr1 preserved; C115 CLOSED PARTIAL finalr2 preserved; C114 CLOSED PARTIAL finalr2; C113 CLOSED PARTIAL finalr3; C112 CLOSED PARTIAL finalr3; C111 CLOSED PARTIAL finalr1 preserved; C110 CLOSED PARTIAL finalr2; C109/C108/C107/C106/C105 PARTIAL; C104 COMPLETED; C103 PARTIAL; C102 COMPLETED preserved.
+
+<!-- re-start {"iteration": 1604, "iteration_id": "Iteration1604", "cycle_id": "RE-C140", "started_utc": "2026-11-03T16:16:47.926916+00:00"} -->
+
+<!-- re-report {"iteration": 1604, "iteration_id": "Iteration1604", "cycle_id": "RE-C140", "outcome": "completed", "body_sha256": "308983cb93438c5d5253f8990f72f1c35f305db73a7326074165f2219964cd10"} -->
+# Iteration1604 — RE-C140 r1 (a recorded move becomes a real record)
+
+Intended: turn one recorded placed move into a real `CurrentInventory` record whose packaged
+weight participates in `carried_weight`.
+
+Actual:
+- `inventory.apply_person_item_moves(binding, commands, sdb_pak, items_pak)` is a **second
+  path**, deliberately distinct from `apply_person_item_commands`. The latter models the
+  fresh-branch cap-one grant and requires exactly kind 0x19 / flags 0x28 / limit 1; a dialogue
+  move carries no such restriction, and its record's header is the **packaged template's** own
+  three fields — the same fields, read from `items\data\<ref>.itm` instead of pinned to one
+  triple. Nothing is invented: an unknown name, an identity mismatch or an unparseable template
+  refuses.
+- anchor `l10_1` (210,125) reply 7629: `SWR_1_02_1` (532) becomes
+  `CurrentItem(kind=0x00, reference=532, amount=1, raw_flags=0x84, stack_limit=1)` and
+  `carried_weight` goes **0 → 20** native units (2.0 kg). A second identical move merges
+  (amount 2) instead of duplicating; removing 2 empties the record; removing what the owner does
+  not carry refuses.
+- template census: SWR_1_02_1 `(0x00, 0x84, 1)` w20, SWR_2_14_1 `(0x00, 0xA5, 1)` w50,
+  MON_1_0_1 `(0x12, 0xC0000000, 100000000)` w0, QST_1_0_39 `(0x19, 0x80000028, 1)` w1.
+- the viewer's reply handler applies the moves to `state['current_person_owner']` and clears the
+  stale carried weight so the inventory detail recomputes it.
+- one fixture gap of my own: the test class had no `items` pak, added to `setUpClass`.
+- verification: suite **787 OK** (was 786), floor 18 → 19, `--slice` unchanged, evaluator
+  splits unchanged.
+<!-- /re-report -->

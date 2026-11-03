@@ -49,6 +49,7 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         cls.levels = Pak(os.path.join(BASE, 'levels.pak'))
         cls.scripts = Pak(os.path.join(BASE, 'scripts.pak'))
         cls.sdb = Pak(os.path.join(BASE, 'sdb.pak'))
+        cls.items = Pak(os.path.join(BASE, 'items.pak'))
         _tag, world = load_world(open(os.path.join(SAVES, 'slot1.sav'), 'rb').read())
         _count, cls.save_rows = load_vars(world)
         cls.stored = {name: float(value) for name, value, _flags in cls.save_rows}
@@ -647,6 +648,48 @@ class TestPlacedDialogueViewer(unittest.TestCase):
             ('l102', 5022): (('SWR_2_14_1', 0, 1.0),),
             ('l4_2', 5546): (('MON_1_0_1', 64846, 64847.0),),
         })
+
+
+    def test_a_recorded_move_becomes_a_real_current_owner_record(self):
+        """The commander's sword becomes a record whose header is its template's.
+
+        `l10_1` (210,125) reply 7629 moves `SWR_1_02_1` to the Hero. The record
+        path takes kind/flags/limit from the packaged `.itm` (0x00/0x84/1, the
+        same three fields the cap-one check compares) instead of pinning them to
+        the cap-one triple, and the packaged weight (20 native units) then
+        participates in `carried_weight`.
+        """
+        from inventory import (CurrentInventory, apply_person_item_moves,
+                               bind_fresh_hero_current_owner, carried_weight)
+
+        binding = bind_fresh_hero_current_owner(CurrentInventory((), 1, 0))
+        self.assertEqual(carried_weight(binding.current_owner, self.items), 0)
+        commands = ({'command_id': 0x05000004, 'person': 'Hero',
+                     'reference': 'SWR_1_02_1', 'amount': 1.0, 'direction': 'in'},)
+        moved = apply_person_item_moves(binding, commands, self.sdb, self.items)
+        self.assertEqual(len(moved.current_owner.items), 1)
+        record = moved.current_owner.items[0]
+        self.assertEqual((record.item_reference, record.amount, record.kind,
+                          record.raw_flags, record.stack_limit),
+                         (532, 1, 0x00, 0x84, 1))
+        self.assertEqual(carried_weight(moved.current_owner, self.items), 20)
+        # A second copy merges into the same record instead of duplicating it.
+        again = apply_person_item_moves(moved, commands, self.sdb, self.items)
+        self.assertEqual(len(again.current_owner.items), 1)
+        self.assertEqual(again.current_owner.items[0].amount, 2)
+        # Removing what is carried works; removing what is not refuses.
+        emptied = apply_person_item_moves(again, ({
+            'command_id': 0x05000004, 'person': 'Hero',
+            'reference': 'SWR_1_02_1', 'amount': 2.0, 'direction': 'out'},),
+            self.sdb, self.items)
+        self.assertEqual(emptied.current_owner.items, ())
+        from inventory import UnsupportedInventory
+
+        with self.assertRaises(UnsupportedInventory):
+            apply_person_item_moves(binding, ({
+                'command_id': 0x05000004, 'person': 'Hero',
+                'reference': 'SWR_1_02_1', 'amount': 1.0,
+                'direction': 'out'},), self.sdb, self.items)
 
 
 if __name__ == '__main__':

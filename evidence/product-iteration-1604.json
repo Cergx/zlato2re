@@ -1,0 +1,39 @@
+{
+ "cycle": "RE-C140",
+ "iteration": 1604,
+ "revision": 1,
+ "group": 3,
+ "kind": "r1-record-from-template-header",
+ "recorded_utc": "2026-11-03T16:46:39+00:00",
+ "outcome": "COMPLETED",
+ "change": "A recorded placed move now creates a REAL current-owner record: `inventory.apply_person_item_moves` builds the record from the packaged template's own header (the same kind/flags/limit triple the cap-one check compares, taken from `items\\\\data\\\\<ref>.itm`), and the packaged weight then participates in `carried_weight`.",
+ "measured": {
+  "anchor": "`l10_1` (210,125) reply 7629 `SWR_1_02_1`",
+  "record": "CurrentItem(kind=0x00, item_reference=532, amount=1, raw_flags=0x84, stack_limit=1)",
+  "weight": "carried_weight 0 -> 20 native units (2.0 kg)",
+  "merge": "a second identical move merges into the same record (amount 2), no duplicate",
+  "removal": "removing 2 empties the record; removing what the owner does not carry refuses",
+  "templates": {
+   "SWR_1_02_1": "532 header (0x00, 0x84, 1) weight 20",
+   "SWR_2_14_1": "617 header (0x00, 0xA5, 1) weight 50",
+   "MON_1_0_1": "812 header (0x12, 0xC0000000, 100000000) weight 0",
+   "QST_1_0_39": "1008 header (0x19, 0x80000028, 1) weight 1"
+  },
+  "why_a_second_path": "`apply_person_item_commands` models the fresh-branch cap-one grant and requires exactly 0x19/0x28/1; a dialogue move carries no such restriction and its record's header is the template's. Nothing is invented: an unparseable template or unknown name still refuses"
+ },
+ "product": {
+  "change": "replay/inventory.py `apply_person_item_moves`; replay/input_play.py reply handler applies it to `state['current_person_owner']` and clears the stale carried weight",
+  "test": "tests/test_placed_dialogue.py::test_a_recorded_move_becomes_a_real_current_owner_record",
+  "floors": "test_placed_dialogue.py 18 -> 19"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 787 tests OK (was 786)",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits_unchanged": "placed entry 352 pages with zero refusals; reply 268 pages / 338 closes / 0 refusals / 1 no-page"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1604,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
