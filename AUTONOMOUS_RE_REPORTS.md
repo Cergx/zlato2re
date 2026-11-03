@@ -59,3 +59,23 @@ Actual (measurement + pin; no product change):
 - verification: suite **780 OK** (was 779), floor 28 → 29; the evaluator splits and
   `--slice` are unchanged.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1597, "iteration_id": "Iteration1597", "cycle_id": "RE-C137", "started_utc": "2026-11-03T12:03:39.266768+00:00"} -->
+
+<!-- re-report {"iteration": 1597, "iteration_id": "Iteration1597", "cycle_id": "RE-C137", "outcome": "completed", "body_sha256": "b08c6ad2c75dbf98516241abccf53ce4a9dd411e83f61be5ac171f6a00696b5b"} -->
+# Iteration1597 — RE-C137 r1 (every trade request becomes a view)
+
+Intended: turn the single-anchor trade join into a corpus-wide one.
+
+Actual (pin strengthened; no product change):
+- the pin now walks **all 21** recording runs instead of a sample. For each one it builds
+  the view through `open_placed_dialogue` with that run's reentry state and asserts
+  `trade_panel_requested` is true — page-level views for requests that precede a page, and
+  `placed_close` views for the closing replies that were the majority (both shapes occur).
+- it also renders one preview through `trade_preview_for_dialogue` and asserts the game's
+  own 1024×768 `trade.scr` art.
+- consequence: a change that drops the request on any anchor, or a preview regression,
+  fails on the run itself rather than on a single sample.
+- verification: suite **780 OK**; evaluator splits unchanged (352 pages / 0 refusals at the
+  entry half, 268/338/0/1 at the reply half).
+<!-- /re-report -->

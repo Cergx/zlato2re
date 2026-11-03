@@ -1230,6 +1230,68 @@ class TestDialoguePlacement(unittest.TestCase):
                         recorded += 1
         self.assertEqual(recorded, 21)
 
+        from sdb_text import walk_sdb as _walk
+
+        texts = dict(_walk(Pak(os.path.join(BASE, 'sdb.pak')).read(
+            r'sdb\dialogs\dialogsphrases.sdb')))
+        # Every recording run must become a view that asks for the preview, and
+        # the preview itself must render — the same `trade.scr` art each time.
+        from dialogue_entry import placed_dialogue_page as page_of
+        from placed_dialogue import open_placed_dialogue
+        from ui_panel import trade_preview_for_dialogue
+
+        resources = Pak(os.path.join(BASE, 'engineres.pak'))
+        seen = set()
+        views = 0
+        preview = None
+        for member in self.levels.by_name:
+            if not member.lower().endswith('.sef'):
+                continue
+            parts = member.replace('/', '\\').split('\\')
+            level = parts[-2] if len(parts) >= 2 else parts[-1][:-4]
+            try:
+                rows = level_inhabitants(self.levels, level, sef_name=member)
+            except Exception:
+                continue
+            for row in rows:
+                try:
+                    entry = placed_person_entry(self.levels, self.scripts, level,
+                                                position=tuple(row[1]))
+                except DialogueEntryError:
+                    continue
+                name = entry['dialogue_member']
+                if name in seen:
+                    continue
+                seen.add(name)
+                try:
+                    first = page_of(self.scripts, entry, save_rows, **common)
+                except Exception:                   # noqa: BLE001
+                    continue
+                candidates = [None]
+                candidates += [choose_placed_reply(first, reply)
+                               for reply in first['reply_keys']]
+                for reentry in candidates:
+                    try:
+                        page = page_of(self.scripts, entry, save_rows,
+                                       state_overrides=reentry, **common) \
+                            if reentry is not None else first
+                    except Exception:               # noqa: BLE001
+                        continue
+                    if not requests(page):
+                        continue
+                    view = open_placed_dialogue(
+                        self.levels, self.scripts, texts, level,
+                        tuple(row[1]), save_rows, state_overrides=reentry,
+                        **common)
+                    self.assertIsNotNone(view)
+                    self.assertTrue(view.get('trade_panel_requested'))
+                    views += 1
+                    if preview is None:
+                        preview = trade_preview_for_dialogue(
+                            view, self.scripts, resources, scale=1)
+        self.assertEqual(views, 21)
+        self.assertEqual(preview.size, (1024, 768))
+
         # The viewer's own pixel path returns the close view with the flag.
         from sdb_text import walk_sdb
 

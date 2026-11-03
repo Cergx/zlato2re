@@ -1,0 +1,29 @@
+{
+ "cycle": "RE-C137",
+ "iteration": 1597,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-trade-views-all-runs",
+ "recorded_utc": "2026-11-03T12:30:07+00:00",
+ "outcome": "COMPLETED",
+ "change": "The trade-request pin now walks every recording run instead of a sample: all 21 runs become a view that asks for the preview, and the preview renders.",
+ "measured": {
+  "views_built": 21,
+  "assertion": "each of the 21 recording runs yields a view with `trade_panel_requested` true (page-level or `placed_close`), and `trade_preview_for_dialogue` renders the 1024x768 `trade.scr` art",
+  "why_it_matters": "an opener change that drops the request on one anchor, or a preview regression, now fails on the run itself rather than on a single sample"
+ },
+ "product": {
+  "change": "none (test strengthening)",
+  "test": "tests/test_dialogue_placement.py::test_the_recorded_trade_panel_requests_across_the_corpus extended with the per-run view walk and the render assertion",
+  "floors": "unchanged (same test, stronger assertions)"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 780 tests OK",
+  "splits_unchanged": "placed entry 352 pages with zero refusals; reply 268 pages / 338 closes / 0 refusals / 1 no-page"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1597,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
