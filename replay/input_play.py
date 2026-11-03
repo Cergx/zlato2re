@@ -4488,13 +4488,25 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             state['placed_view'] = None
             state['placed_error'] = None
             set_port_status('placed dialogue: the reply closed the conversation')
-        elif next_view.get('trade_panel_requested'):
-            # The evaluator recorded `RS_PassToTradePanel`; show it through the
-            # existing trade resource preview instead of dropping the request.
+        elif (next_view.get('trade_panel_requested')
+                or next_view.get('item_commands')
+                or next_view.get('party_commands')):
+            # The evaluator recorded authored effects; name them instead of
+            # dropping them. The trade request is answered by the existing
+            # `trade.scr` preview; item and party changes are listed as recorded.
+            notes = []
+            if next_view.get('trade_panel_requested'):
+                notes.append('requested the trade panel (trade.scr preview)')
+            if next_view.get('item_commands'):
+                notes.append('%d authored item change(s)' % len(
+                    next_view['item_commands']))
+            if next_view.get('party_commands'):
+                notes.append('%d party change(s)' % len(
+                    next_view['party_commands']))
             state['placed_view'] = next_view
             state['placed_error'] = None
             set_port_status('placed dialogue: reply closed the conversation and '
-                            'requested the trade panel (trade.scr preview)')
+                            + ', '.join(notes))
         else:
             state['placed_view'] = next_view
             state['placed_error'] = None

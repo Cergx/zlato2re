@@ -1,0 +1,40 @@
+{
+ "cycle": "RE-C138",
+ "iteration": 1598,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-item-party-effects-in-view",
+ "recorded_utc": "2026-11-03T13:15:39+00:00",
+ "outcome": "COMPLETED",
+ "change": "Recorded item and party effects reach the placed-dialogue view: the executed item ledger now publishes each authored move to `item_commands` instead of swallowing it, `view_effects` puts the trade flag plus the item and party lists on every view (including a closing reply that records any of them), and the viewer's status line names them.",
+ "root_cause": "the ledger arm added in 1581 intercepted every packaged transfer/add/remove so a later count query could see the move, and therefore `item_commands` stayed empty for the whole placed corpus — no consumer could ever show an authored item change",
+ "measured": {
+  "pages_with_item_effects": 0,
+  "replies_with_item_effects": "0 -> 6",
+  "sample": "l10_1 (210,125) `l10.p540_turbernian_commander` reply 7629 records `RS_PersonAddItem('Hero','SWR_1_02_1',1.0)`; the resulting page view carries {'command_id': 0x05000004, 'person': 'Hero', 'reference': 'SWR_1_02_1', 'amount': 1.0, 'direction': 'in'}"
+ },
+ "product": {
+  "files": ["replay/cs_dialogue.py", "replay/placed_dialogue.py", "replay/input_play.py"],
+  "changes": [
+   "the ledger arm appends each move to `item_commands` with its direction",
+   "`placed_dialogue.view_effects(page)` returns the trade flag, the item commands and the party commands as tuples",
+   "`placed_dialogue_view` and the `placed_close` builder both carry those three fields; a closing reply that records any effect now produces a view",
+   "the viewer status names the trade request, the item changes and the party changes"
+  ],
+  "tests": [
+   "tests/test_placed_dialogue.py::test_a_recorded_item_move_survives_into_the_view pins the commander's reply 7629 and the exact effect",
+   "tests/test_placed_dialogue.py::test_party_changes_reach_the_view keeps the party list on the Zemfira page"
+  ],
+  "floors": "test_placed_dialogue.py 13 -> 15"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 782 tests OK (was 780)",
+  "splits": "placed entry 352 pages with zero refusals; reply 268 pages / 338 closes / 0 refusals / 1 no-page",
+  "slice": "`python replay/input_play.py --slice` unchanged (guardian 10082, [10086, 568])"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1598,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

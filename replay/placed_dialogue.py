@@ -26,6 +26,28 @@ from dialogue_entry import (DialogueEntryError, native_reentry_state,
                             placed_dialogue_page, placed_person_entry)
 
 
+def view_effects(page):
+    """The recorded effects of one evaluated page, in the view's own shape.
+
+    The evaluator publishes `policy_commands` (the trade-panel request),
+    `item_commands` (authored item moves) and `party_commands` (party changes); a
+    viewer that dropped them would show a page whose side effects vanished. Each
+    list is returned as a tuple so a view cannot be mutated by a consumer.
+    """
+    policy = page.get('policy_commands') or ()
+    return {
+        'trade_panel_requested': any(
+            isinstance(command, dict) and command.get('effect') == 'trade-panel'
+            for command in policy),
+        'item_commands': tuple(command for command in
+                               (page.get('item_commands') or ())
+                               if isinstance(command, dict)),
+        'party_commands': tuple(command for command in
+                                (page.get('party_commands') or ())
+                                if isinstance(command, dict)),
+    }
+
+
 def placed_dialogue_view(level_entry, page, texts):
     """Viewer content for one calculated placed page.
 
@@ -43,16 +65,12 @@ def placed_dialogue_view(level_entry, page, texts):
         if text is None or not text.strip():
             raise DialogueEntryError('reply %d has no packaged text' % number)
         lines.append('%d. %s' % (number, text.strip()))
-    policy = page.get('policy_commands') or ()
-    trade_panel = any(isinstance(command, dict)
-                      and command.get('effect') == 'trade-panel'
-                      for command in policy)
+    effects = view_effects(page)
     return {
         'kind': 'placed_dialogue',
-        # The evaluator records the `RS_PassToTradePanel` request; the viewer
-        # shows it through the existing `trade.scr` resource preview, so the view
-        # carries the fact instead of dropping it.
-        'trade_panel_requested': trade_panel,
+        'trade_panel_requested': effects['trade_panel_requested'],
+        'item_commands': effects['item_commands'],
+        'party_commands': effects['party_commands'],
         'person_id': level_entry['person_id'],
         'display_name': level_entry['display_name'],
         'dialogue_member': level_entry['dialogue_member'],
@@ -129,9 +147,9 @@ def open_placed_dialogue(levels_pak, scripts_pak, texts, level, position,
         # A reply that ends the conversation can still carry a recorded request;
         # `RS_PassToTradePanel` is the one that matters to the viewer, so a close
         # with that request becomes a view instead of a bare None.
-        if not any(isinstance(command, dict)
-                   and command.get('effect') == 'trade-panel'
-                   for command in (page.get('policy_commands') or ())):
+        effects = view_effects(page)
+        if not (effects['trade_panel_requested'] or effects['item_commands']
+                or effects['party_commands']):
             return None
         return {
             'kind': 'placed_close',
@@ -143,7 +161,9 @@ def open_placed_dialogue(levels_pak, scripts_pak, texts, level, position,
             'selectable_keys': (),
             'speaker': entry['display_name'],
             'lines': (),
-            'trade_panel_requested': True,
+            'trade_panel_requested': effects['trade_panel_requested'],
+            'item_commands': effects['item_commands'],
+            'party_commands': effects['party_commands'],
             'policy': 'PORT_ONLY calculated placed dialogue; the trade request is '
                       'recorded, the native trade window is not modelled.',
         }

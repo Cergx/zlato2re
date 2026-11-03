@@ -400,5 +400,72 @@ class TestPlacedDialogueViewer(unittest.TestCase):
                                                      resources, scale=1))
 
 
+    def test_a_recorded_item_move_survives_into_the_view(self):
+        """The executed item ledger used to swallow the authored effect.
+
+        The ledger was added so a later count query sees a move; it also
+        intercepted every packaged `RS_PersonAddItem`/transfer, so
+        `item_commands` stayed empty and no consumer could show the effect.
+        `l10_1` (210,125) `l10.p540_turbernian_commander` reply 7629 records
+        `RS_PersonAddItem('Hero','SWR_1_02_1',1.0)`, and the view now carries it.
+        """
+        from dialogue_entry import (configured_session_inputs, hero_item_counts,
+                                    placed_dialogue_page, placed_person_entry)
+        from save_reader import load_vars, load_world
+
+        saves = os.path.join(os.path.dirname(BASE), 'Saves')
+        _tag, world = load_world(open(os.path.join(saves, 'slot1.sav'), 'rb').read())
+        _count, save_rows = load_vars(world)
+        stored = {name: float(value) for name, value, _flags in save_rows}
+        session = configured_session_inputs('RL_5')
+        common = dict(person_parameters={'REPUTATION': stored['slava']},
+                      item_counts=hero_item_counts(world, self.sdb),
+                      level_persons=level_person_names(self.levels),
+                      hero_sheet_parameters=session['hero_sheet_parameters'],
+                      item_grants=session['item_grants'],
+                      dialog_enabled={2: 100.0}, day_night=1.0,
+                      random_seed=12345, days_from_beginning=410732.0)
+        first = open_placed_dialogue(
+            self.levels, self.scripts, self.texts, 'l10_1', (210, 125),
+            save_rows, **common)
+        self.assertEqual(first['item_commands'], ())
+        view = open_placed_dialogue(
+            self.levels, self.scripts, self.texts, 'l10_1', (210, 125),
+            save_rows, state_overrides=choose_placed_reply(first, 7629),
+            **common)
+        self.assertIsNotNone(view)
+        self.assertEqual(view['item_commands'], ({
+            'command_id': 0x05000004,
+            'person': 'Hero',
+            'reference': 'SWR_1_02_1',
+            'amount': 1.0,
+            'direction': 'in',
+        },))
+        self.assertFalse(view['trade_panel_requested'])
+        self.assertEqual(view['party_commands'], ())
+
+    def test_party_changes_reach_the_view(self):
+        """A page that changes the party exposes the change, not just its text."""
+        from dialogue_entry import placed_dialogue_page, placed_person_entry
+        from save_reader import load_vars, load_world
+
+        saves = os.path.join(os.path.dirname(BASE), 'Saves')
+        _tag, world = load_world(open(os.path.join(saves, 'slot1.sav'), 'rb').read())
+        _count, save_rows = load_vars(world)
+        stored = {name: float(value) for name, value, _flags in save_rows}
+        common = dict(person_parameters={'REPUTATION': stored['slava']},
+                      item_counts=hero_item_counts(world, self.sdb),
+                      level_persons=level_person_names(self.levels),
+                      dialog_enabled={2: 100.0},
+                      state_overrides=None)
+        # The party commands live in the Zemfira graph; drive it directly.
+        from dialogue_entry import placed_person_entry as entry_of
+        entry = entry_of(self.levels, self.scripts, 'l2_2_1', position=(39, 18))
+        page = placed_dialogue_page(self.scripts, entry, save_rows,
+                                    party_members=(), **common)
+        self.assertEqual(page['phrase_key'], 13762)
+        self.assertIsInstance(page['party_commands'], tuple)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

@@ -10,3 +10,32 @@ Recovery: `reviews/transitions/RE-C137-r1-to-RE-C138.pre-transition.json`.
 Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C137-r1-to-RE-C138.json`.
 Default verifies authentic completed bridge/verify-transition, aligns sole STATE/NEXT at 1597 preserving 1595-1597/1411/history/lessons/all accounting, activates, then ONE verified existing @task C137 reporter with fresh parent-clock UTC/unique complete result/ack BEFORE 1598. No reviewer activation/dispatch.
 C136 CLOSED COMPLETED finalr1 at 3/10 preserved; C135 CLOSED COMPLETED finalr1 at 3/10 preserved; C134 CLOSED COMPLETED finalr1 at 3/10 preserved; C133 CLOSED COMPLETED finalr1 preserved; C132 CLOSED COMPLETED finalr1 preserved; C131 CLOSED PARTIAL finalr1 preserved; C130 CLOSED COMPLETED finalr1 preserved; C129 CLOSED COMPLETED finalr1 preserved; C128 CLOSED PARTIAL finalr1 preserved; C127 CLOSED PARTIAL finalr1 preserved; C126 CLOSED PARTIAL finalr1 preserved; C125 CLOSED PARTIAL finalr2 preserved; C124 CLOSED PARTIAL finalr5 preserved; C123 CLOSED PARTIAL finalr1 preserved; C122 CLOSED PARTIAL finalr1 preserved; C121 CLOSED COMPLETED finalr1 preserved; C120 CLOSED COMPLETED finalr1 preserved; C119 CLOSED PARTIAL finalr1 preserved; C118 CLOSED PARTIAL finalr2; C117 CLOSED PARTIAL finalr2; C116 CLOSED COMPLETED finalr1 preserved; C115 CLOSED PARTIAL finalr2 preserved; C114 CLOSED PARTIAL finalr2; C113 CLOSED PARTIAL finalr3; C112 CLOSED PARTIAL finalr3; C111 CLOSED PARTIAL finalr1 preserved; C110 CLOSED PARTIAL finalr2; C109/C108/C107/C106/C105 PARTIAL; C104 COMPLETED; C103 PARTIAL; C102 COMPLETED preserved.
+
+<!-- re-start {"iteration": 1598, "iteration_id": "Iteration1598", "cycle_id": "RE-C138", "started_utc": "2026-11-03T12:45:17.255092+00:00"} -->
+
+<!-- re-report {"iteration": 1598, "iteration_id": "Iteration1598", "cycle_id": "RE-C138", "outcome": "completed", "body_sha256": "6d952be3b5d71bd545adbc5a7bcf02c683861dc9d2641a5e168bcf0f2e446f5b"} -->
+# Iteration1598 — RE-C138 r1 (item and party effects reach the view)
+
+Intended: surface one recorded `item_commands` or `party_commands` effect through the
+placed-dialogue viewer path.
+
+Actual (a real product gap found and fixed):
+- the first scan found **zero** pages and zero replies recording item effects — not because
+  the graphs have none, but because the **executed item ledger added in 1581 intercepted
+  every packaged `RS_PersonAddItem`/transfer**: it updated its own counts and never filled
+  `item_commands`, so no consumer could see an authored item change at all.
+- fix: the ledger now appends each move to `item_commands` (person, item, amount,
+  `direction` in/out) while still answering later count queries.
+- `placed_dialogue.view_effects(page)` now returns the trade flag plus the item and party
+  lists as tuples; both the page view and the `placed_close` builder carry all three, and a
+  closing reply that records any of them produces a view instead of None. The viewer's
+  status line names them ("requested the trade panel", "N authored item change(s)",
+  "N party change(s)").
+- measured: replies with item effects **0 → 6**. Pinned anchor: `l10_1 (210,125)`
+  `l10.p540_turbernian_commander` reply 7629 →
+  `{'command_id': 0x05000004, 'person': 'Hero', 'reference': 'SWR_1_02_1', 'amount': 1.0,
+  'direction': 'in'}`.
+- verification: two new tests (the exact effect on the commander view; the party list on
+  the Zemfira page), suite **782 OK** (was 780), floors 13 → 15; evaluator splits unchanged
+  (352/0 and 268/338/0/1) and `--slice` intact.
+<!-- /re-report -->

@@ -542,6 +542,18 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                 key = (destination.upper(), item.upper())
                 moved = run_grants.get(key, 0) + sign * amount
                 run_grants[key] = max(0, moved)
+                # The ledger exists so a later count query sees the move; the
+                # move itself is also an authored effect, so it is published to
+                # the same `item_commands` list the item arm fills. Without this
+                # the ledger swallowed every packaged move and the viewer had no
+                # item effect to show.
+                item_commands.append({
+                    'command_id': move,
+                    'person': destination,
+                    'reference': item,
+                    'amount': amount,
+                    'direction': 'in' if sign > 0 else 'out',
+                })
                 pc = true_next
                 continue
             if left.tag == 23 and right.tag == 24:
