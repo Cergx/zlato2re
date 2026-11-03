@@ -6064,12 +6064,26 @@ def play_view_audio(view):
     # the measured worker failure (returncode 1, 'DARE stream cursor became
     # invalid') shows that reporting 'playing' here would be a claim this code
     # cannot make. Report what is known, and surface any finished worker error.
-    failed = [result for result in getattr(backend, 'results', ())
-              if result.get('returncode')]
+    results = tuple(getattr(backend, 'results', ()))
+    failed = [result for result in results if result.get('returncode')]
+    finished = [result for result in results
+                if not result.get('returncode')
+                and '"ended":true' in str(result.get('stdout', ''))]
     if failed:
-        return (' (%d voice line(s) started; %d worker(s) failed: %s)'
-                % (len(started), len(failed),
-                   failed[-1].get('stderr', '').strip().splitlines()[-1:]))
+        message = str(failed[-1].get('stderr', '')).strip()
+        named = ''
+        for phrase in ('DARE stream ended before reporting any position',
+                       'DARE stream reported no position',
+                       'DARE_StreamCreateFile failed',
+                       'DARE stream cursor became invalid'):
+            if phrase in message:
+                named = ': ' + phrase
+                break
+        return (' (%d voice line(s) started; %d worker(s) failed%s)'
+                % (len(started), len(failed), named))
+    if finished:
+        return (' (%d voice line(s) finished on the DARE worker)'
+                % len(finished))
     below = measured_below_floor(references, backend)
     if below:
         from dare_audio import MEASURED_PLAYBACK_FLOOR_BYTES

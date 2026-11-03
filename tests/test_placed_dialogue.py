@@ -802,10 +802,24 @@ class TestPlacedDialogueViewer(unittest.TestCase):
             # 'DARE stream cursor became invalid'.
             class FailingPlayer(Player):
                 results = ({'returncode': 1,
-                            'stderr': 'DARE stream cursor became invalid'},)
+                            'stderr': 'DARE stream ended before reporting any '
+                                      'position'},)
 
             input_play.state = {'audio_backend': FailingPlayer()}
             self.assertIn('1 worker(s) failed',
+                          input_play.play_view_audio(page))
+            # The measured abort message is named, not dumped as CLIXML noise.
+            self.assertIn('DARE stream ended before reporting any position',
+                          input_play.play_view_audio(page))
+
+            # A finished line is reported as finished, which the worker can now
+            # tell apart from an abort (iteration 1615's criterion).
+            class FinishedPlayer(Player):
+                results = ({'returncode': 0,
+                            'stdout': '{"token":1,"ended":true}'},)
+
+            input_play.state = {'audio_backend': FinishedPlayer()}
+            self.assertIn('1 voice line(s) finished on the DARE worker',
                           input_play.play_view_audio(page))
 
             # A resource below the measured DARE floor is announced, because the

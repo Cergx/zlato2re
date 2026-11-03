@@ -74,3 +74,27 @@ directories remain, `base` untouched.
 
 No product change.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1617, "iteration_id": "Iteration1617", "cycle_id": "RE-C143", "started_utc": "2026-11-03T21:42:15.752498+00:00"} -->
+
+<!-- re-report {"iteration": 1617, "iteration_id": "Iteration1617", "cycle_id": "RE-C143", "outcome": "completed", "body_sha256": "b87a8a5181fd53ce3de3596ca53272378e3f941df0a6e9db1ed6b480a1359143"} -->
+# Iteration1617 — RE-C143 r1 (finished vs aborted, named)
+
+Intended: use 1615's criterion on the consumer side.
+
+Actual:
+- `play_view_audio` now separates three outcomes instead of two:
+  - **finished** — a worker result with returncode 0 and `"ended":true` in its JSON →
+    `(N voice line(s) finished on the DARE worker)`;
+  - **aborted** — a failing worker whose message matches one of the measured phrases
+    (`DARE stream ended before reporting any position`, `DARE stream reported no position`,
+    `DARE_StreamCreateFile failed`, `DARE stream cursor became invalid`) →
+    `(N voice line(s) started; M worker(s) failed: <phrase>)`, with the phrase only, not the
+    CLIXML dump;
+  - **started** — still running, or nothing reported yet.
+- the test fixture was updated from the retired message to the measured one; the finished case is
+  pinned with a synthetic worker result.
+- verification: suite **790 OK**, `--slice` unchanged, evaluator splits unchanged.
+
+Interval 3/3: review due at this boundary.
+<!-- /re-report -->

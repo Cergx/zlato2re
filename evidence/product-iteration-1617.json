@@ -1,0 +1,30 @@
+{
+ "cycle": "RE-C143",
+ "iteration": 1617,
+ "revision": 1,
+ "group": 6,
+ "kind": "r1-status-distinguishes-finished-from-aborted",
+ "recorded_utc": "2026-11-03T22:12:01+00:00",
+ "outcome": "COMPLETED",
+ "change": "The viewer now distinguishes a finished voice line from an aborted one and names the measured reason: `(N voice line(s) finished on the DARE worker)` versus `(N voice line(s) started; M worker(s) failed: DARE stream ended before reporting any position)`.",
+ "measured": {
+  "finished": "a worker result with returncode 0 and `\"ended\":true` in its JSON is reported as finished",
+  "aborted": "a failing worker's message is matched against the measured phrases (`DARE stream ended before reporting any position`, `DARE stream reported no position`, `DARE_StreamCreateFile failed`, `DARE stream cursor became invalid`) and only the phrase is shown, instead of the CLIXML dump",
+  "why": "iteration 1615 gave the worker a criterion that separates a finished stream (slot cleared after a reported position) from an abort (slot cleared before any position); the status now says which happened"
+ },
+ "product": {
+  "change": "replay/input_play.py `play_view_audio`",
+  "test": "tests/test_placed_dialogue.py::test_a_placed_page_plays_its_recorded_audio extended with the named abort message and a finished worker",
+  "floors_note": "test_placed_dialogue.py stays 22"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 790 tests OK",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits_unchanged": "placed entry 352 pages with zero refusals; reply 268 pages / 338 closes / 0 refusals / 1 no-page"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1617,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
