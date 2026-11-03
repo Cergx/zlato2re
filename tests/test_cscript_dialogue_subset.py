@@ -1362,5 +1362,66 @@ class TestDayOrNightArm(unittest.TestCase):
         self.assertIn('day/night', str(caught.exception))
 
 
+class TestNonHeroItemGrantRule(unittest.TestCase):
+    """A non-hero item answer comes from the packaged-transfer census.
+
+    With the census the port answers 0 for an (owner, item) pair no packaged
+    script grants, and refuses when one does — the value is then order-dependent
+    graph state. Without the census the whole class stays fail-closed.
+    """
+
+    def _graph(self, owner, item):
+        nodes = []
+
+        def node(kind, value=None, text=None, links=None):
+            entry = SimpleNamespace(tag=kind, f64=value, s=text, dword=links or {})
+            nodes.append(entry)
+            return len(nodes) - 1
+
+        wrapper = node(50)
+        name = node(23, text=b'item')
+        call = node(48, float(0x05000000))
+        owner_node = node(22, text=owner.encode())
+        item_node = node(22, text=item.encode())
+        say_result = node(23, text=b'result')
+        say_number = node(24, 333.0)
+        say_call = node(48, float(0x01000004),
+                        links={0x18: ('node', say_number)})
+        say_wrapper = node(50)
+        end = node(49)
+        nodes[wrapper].dword.update({0x10: ('node', name), 0x14: ('node', call),
+                                     0x0C: ('node', say_wrapper),
+                                     0x08: ('node', say_wrapper)})
+        nodes[call].dword.update({0x18: ('node', owner_node),
+                                  0x1C: ('node', item_node)})
+        nodes[say_wrapper].dword.update({0x10: ('node', say_result),
+                                         0x14: ('node', say_call),
+                                         0x0C: ('node', end),
+                                         0x08: ('node', end)})
+        return nodes
+
+    def test_an_ungranted_pair_is_zero_and_a_granted_pair_refuses(self):
+        state = {'LastPhrase': 0.0, 'LastAnswer': 0.0}
+        result = evaluate_supported_dialogue(
+            self._graph('L11.P528_Hustler', 'QST_1_0_44'), dict(state),
+            item_grants={('L11.P528_HUSTLER', 'QST_1_0_46')})
+        self.assertEqual(result['state_writes'], (('item', 0.0),))
+        self.assertEqual(result['phrase_key'], 333)
+        with self.assertRaises(UnsupportedDialogueScript) as caught:
+            evaluate_supported_dialogue(
+                self._graph('L11.P528_Hustler', 'QST_1_0_44'), dict(state),
+                item_grants={('L11.P528_HUSTLER', 'QST_1_0_44')})
+        self.assertIn('order-dependent', str(caught.exception))
+        with self.assertRaises(UnsupportedDialogueScript) as caught:
+            evaluate_supported_dialogue(
+                self._graph('L11.P528_Hustler', 'QST_1_0_44'), dict(state),
+                item_grants={('L11.P528_HUSTLER', '*')})
+        self.assertIn('order-dependent', str(caught.exception))
+        with self.assertRaises(UnsupportedDialogueScript) as caught:
+            evaluate_supported_dialogue(
+                self._graph('L11.P528_Hustler', 'QST_1_0_44'), dict(state))
+        self.assertIn('is not the hero', str(caught.exception))
+
+
 if __name__ == '__main__':
     unittest.main()

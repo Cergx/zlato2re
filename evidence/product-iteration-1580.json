@@ -1,0 +1,47 @@
+{
+ "cycle": "RE-C132",
+ "iteration": 1580,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-packaged-transfer-ownership",
+ "recorded_utc": "2026-11-03T00:09:34+00:00",
+ "outcome": "COMPLETED",
+ "change": "Non-hero item ownership is now modelled from the packaged-transfer census: the port answers 0 for an (owner, item) pair no packaged script grants, and keeps a named order-dependent refusal when one does. Three of the four rows page; `L7_1.P419_Radar_Seller` stays refused because the package does hand it its queried item.",
+ "static_evidence": {
+  "save_scope": "the BT_HERO body is 51359 bytes with three 71-dword candidate records at 12 (the Hero root), 29529 (`zlato_czen_1\\l2_1.p143_zemfira.d143.age` with `party\\zemfira`) and 32095 (`...ghost.age` with `party\\ghost`); only the Hero and party members have saved actor records, so a non-party actor's inventory is not persisted and is recreated from its `.scr`",
+  "person_records": "`scripts\\persons\\<name>.scr` bodies have no inventory block (established in 1577)",
+  "grant_census": "796 packaged item-command calls reduce to 232 (owner, item) destination pairs; the Hustler's grants are QST_1_0_45, QST_1_0_46 and MON_1_0_1 — QST_1_0_44 is not among them, which is exactly the row's query",
+  "argument_order": "`RS_PersonTransferItemI(from, to, item)` names the destination second, `...AllItemsI(from, to)` implies `(owner, '*')`, and `RS_PersonAddItem(owner, item)` names it first; trade-window commands are not grants"
+ },
+ "product": {
+  "files": ["replay/cs_dialogue.py", "replay/dialogue_entry.py", "replay/placed_dialogue.py"],
+  "api": "dialogue_entry.packaged_item_grants(pak_scripts) -> set of (OWNER, ITEM) pairs, `(OWNER, '*')` for all-items transfers; evaluate_supported_dialogue(..., item_grants=None); placed_dialogue_page/open_placed_dialogue forward `item_grants`",
+  "rule": "owner != Hero: absent census -> named refusal `item owner %r is not the hero`; pair present -> `packaged scripts grant ... in an order-dependent path`; otherwise 0 for both RS_TestPersonHasItem and RS_GetItemCountI",
+  "tests": [
+   "tests/test_cscript_dialogue_subset.py::TestNonHeroItemGrantRule: ungranted pair -> 0 and page 333, granted pair and all-items pair -> order-dependent refusal, missing census -> fail-closed",
+   "tests/test_dialogue_placement.py::test_non_hero_item_owners_follow_the_packaged_grants replaces the 1576 guard: three rows page (203, 15693, 9551) and the seller keeps the order-dependent refusal"
+  ],
+  "floors": "cscript_dialogue_subset 44 -> 45"
+ },
+ "corpus_measured": {
+  "with_dialog_enabled": "344/844 -> 347/847; failures 8 -> 5",
+  "items_only": "339/839 -> 343/843",
+  "resolved_rows": "l11_2 (74,66) page 203 (204, 205, 206); l7_2 (152,84) page 15693 (808); l8_1_1 (38,41) page 9551 (1677, 17094)",
+  "still_refused": "l7_1 (114,78) `L7_1.P419_Radar_Seller`: the package grants it QST_1_0_159, so the answer is order-dependent"
+ },
+ "remaining_failures": {
+  "count": 5,
+  "random_without_seed": 4,
+  "order_dependent_owner": 1
+ },
+ "verification": {
+  "targeted": "26 placement tests OK; grant-rule test OK",
+  "suite": "python tests/run_all.py TOTAL 761 tests OK (was 760)",
+  "no_runtime_side_effects": "pak and save reads, unit tests only"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1580,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

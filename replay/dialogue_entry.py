@@ -201,6 +201,63 @@ def native_reentry_state(page_keys, selected_key):
     return {'LastPhrase': float(keys[0]), 'LastAnswer': float(selected_key)}
 
 
+RS_PERSON_TRANSFER_ITEM = 0x05000001
+RS_PERSON_TRANSFER_ALL_ITEMS = 0x05000003
+RS_PERSON_ADD_ITEM = 0x05000004
+
+
+def packaged_item_grants(pak_scripts):
+    """The (owner, item) pairs packaged scripts hand to a NON-hero actor.
+
+    The four transfer commands take the destination as their second argument
+    (`RS_PersonTransferItemI(from, to, item)`, `...AllItemsI(from, to)`) and
+    `RS_PersonAddItem` takes the owner first, so the destination is the second
+    or the first argument respectively. `RS_PersonAddItemToTrade` and
+    `RS_PersonRemoveItemToTrade` only fill the trade window and are not grants.
+    `RS_PersonRemoveItem` revokes, so it is not a grant either.
+
+    A `(owner, '*')` pair means an all-items transfer to that owner, which can
+    hand it any item and therefore keeps every item query order-dependent.
+    """
+    from cs_reader import read_cs
+
+    pairs = set()
+    for name in pak_scripts.by_name:
+        if not name.lower().endswith('.cs'):
+            continue
+        try:
+            nodes = read_cs(pak_scripts.read(name))['nodes']
+        except Exception:
+            continue
+        for node in nodes:
+            if node.tag != 48:
+                continue
+            try:
+                command = int(node.f64)
+            except Exception:
+                continue
+            if command not in (RS_PERSON_TRANSFER_ITEM,
+                               RS_PERSON_TRANSFER_ALL_ITEMS,
+                               RS_PERSON_ADD_ITEM):
+                continue
+            args = []
+            for step in range(3):
+                link = node.dword.get(0x18 + step * 4)
+                if not link or link[0] != 'node':
+                    break
+                args.append(nodes[link[1]])
+            texts = [arg.s.decode('cp1251', 'replace')
+                     for arg in args
+                     if arg.tag == 22 and isinstance(arg.s, bytes)]
+            if command == RS_PERSON_ADD_ITEM and len(texts) >= 2:
+                pairs.add((texts[0].upper(), texts[1].upper()))
+            elif command == RS_PERSON_TRANSFER_ITEM and len(texts) >= 3:
+                pairs.add((texts[1].upper(), texts[2].upper()))
+            elif command == RS_PERSON_TRANSFER_ALL_ITEMS and len(texts) >= 2:
+                pairs.add((texts[1].upper(), '*'))
+    return pairs
+
+
 def hero_parameters(world):
     """The saved Hero sheet keyed by the native `RS_GetPersonParameterI` names.
 
@@ -225,7 +282,7 @@ def placed_dialogue_page(pak_scripts, entry, save_rows, person_parameters=None,
                          item_counts=None, level_persons=None,
                          dialog_enabled=None, random_seed=None,
                          days_from_beginning=None, hero_sheet_parameters=None,
-                         day_night=None):
+                         day_night=None, item_grants=None):
     """Calculate the page of ANY placed person's authored dialogue.
 
     The generic counterpart of `zemfira_calculated_page`: the entry names the
@@ -261,7 +318,8 @@ def placed_dialogue_page(pak_scripts, entry, save_rows, person_parameters=None,
                                        dialog_enabled=dialog_enabled,
                                        random_seed=random_seed,
                                        days_from_beginning=days_from_beginning,
-                                       day_night=day_night)
+                                       day_night=day_night,
+                                       item_grants=item_grants)
 
 
 def level_person_names(pak_levels, levels=None):

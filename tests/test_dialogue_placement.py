@@ -376,7 +376,7 @@ class TestDialoguePlacement(unittest.TestCase):
         value for dialog 2, which the save does not carry.
         """
         from dialogue_entry import (hero_item_counts, hero_parameters,
-                                    placed_dialogue_page)
+                                    packaged_item_grants, placed_dialogue_page)
         from save_reader import load_vars, load_world
 
         saves = os.path.join(os.path.dirname(BASE), 'Saves')
@@ -414,22 +414,23 @@ class TestDialoguePlacement(unittest.TestCase):
                                 level_persons=persons,
                                 dialog_enabled=dialog_enabled,
                                 hero_sheet_parameters=sheet,
-                                day_night=1.0)['phrase_key'])
+                                day_night=1.0,
+                                item_grants=packaged_item_grants(self.scripts))['phrase_key'])
                         except Exception as exc:            # noqa: BLE001
                             graphs[name] = ('fail', str(exc)[:48])
                     if graphs[name][0] == 'ok':
                         pages += 1
             return (sum(1 for g in graphs.values() if g[0] == 'ok'), pages)
 
-        self.assertEqual(measure(None), (340, 840))
-        self.assertEqual(measure({2: 100.0}), (344, 844))
+        self.assertEqual(measure(None), (343, 843))
+        self.assertEqual(measure({2: 100.0}), (347, 847))
         # The native arm normalises a percentage, so 1% and 100% agree.
-        self.assertEqual(measure({2: 1.0}), (344, 844))
+        self.assertEqual(measure({2: 1.0}), (347, 847))
 
     def test_a_second_npc_page_resolves_to_packaged_text(self):
         """Алфей's page is a real page: phrase and replies have packaged text."""
         from dialogue_entry import (hero_item_counts, hero_parameters,
-                                    placed_dialogue_page)
+                                    packaged_item_grants, placed_dialogue_page)
         from sdb_text import phrase_by_key
         from save_reader import load_vars, load_world
 
@@ -461,7 +462,7 @@ class TestDialoguePlacement(unittest.TestCase):
         would be a fabricated page.
         """
         from dialogue_entry import (hero_item_counts, hero_parameters,
-                                    placed_dialogue_page)
+                                    packaged_item_grants, placed_dialogue_page)
         from sdb_text import phrase_by_key
         from save_reader import load_vars, load_world
 
@@ -474,6 +475,7 @@ class TestDialoguePlacement(unittest.TestCase):
         persons = level_person_names(self.levels)
         phrases = Pak(os.path.join(BASE, 'sdb.pak')).read(
             r'sdb\dialogs\dialogsphrases.sdb')
+        grants = packaged_item_grants(self.scripts)
         graphs, pages, missing = {}, 0, 0
         for member in self.levels.by_name:
             if not member.lower().endswith('.sef'):
@@ -498,7 +500,8 @@ class TestDialoguePlacement(unittest.TestCase):
                             person_parameters=parameters, item_counts=counts,
                             level_persons=persons, dialog_enabled={2: 100.0},
                             hero_sheet_parameters=hero_parameters(world),
-                            day_night=1.0)
+                            day_night=1.0,
+                            item_grants=packaged_item_grants(self.scripts))
                         graphs[name] = ('ok', page['phrase_key'],
                                         tuple(page['reply_keys']))
                     except Exception as exc:            # noqa: BLE001
@@ -511,7 +514,7 @@ class TestDialoguePlacement(unittest.TestCase):
                     text = phrase_by_key(phrases, key)
                     if text is None or not text.strip():
                         missing += 1
-        self.assertEqual(pages, 844)
+        self.assertEqual(pages, 847)
         self.assertEqual(missing, 0)
 
     def test_session_state_selects_the_page(self):
@@ -560,7 +563,7 @@ class TestDialoguePlacement(unittest.TestCase):
             page(1.0)
 
     def test_the_remaining_outcomes_are_classified(self):
-        """344 graphs page, 6 answer with no page, 8 hit a named limit.
+        """347 graphs page, 6 answer with no page, 5 hit a named limit.
 
         The split matters: "no page" is the graph's own answer for the state it
         was given, while "unsupported" is a recovered-subset limit. Folding them
@@ -568,7 +571,7 @@ class TestDialoguePlacement(unittest.TestCase):
         """
         from cs_dialogue import NoDialoguePage, UnsupportedDialogueScript
         from dialogue_entry import (hero_item_counts, hero_parameters,
-                                    placed_dialogue_page)
+                                    packaged_item_grants, placed_dialogue_page)
         from save_reader import load_vars, load_world
 
         saves = os.path.join(os.path.dirname(BASE), 'Saves')
@@ -578,6 +581,7 @@ class TestDialoguePlacement(unittest.TestCase):
         parameters = {'REPUTATION': stored['slava']}
         counts = hero_item_counts(world, Pak(os.path.join(BASE, 'sdb.pak')))
         persons = level_person_names(self.levels)
+        grants = packaged_item_grants(self.scripts)
         graphs = {}
         for member in self.levels.by_name:
             if not member.lower().endswith('.sef'):
@@ -603,16 +607,16 @@ class TestDialoguePlacement(unittest.TestCase):
                                          item_counts=counts, level_persons=persons,
                                          dialog_enabled={2: 100.0},
                                          hero_sheet_parameters=hero_parameters(world),
-                                         day_night=1.0)
+                                         day_night=1.0, item_grants=grants)
                     graphs[name] = 'page'
                 except NoDialoguePage:
                     graphs[name] = 'no-page'
                 except UnsupportedDialogueScript:
                     graphs[name] = 'unsupported'
         counts_by_kind = Counter(graphs.values())
-        self.assertEqual(counts_by_kind['page'], 344)
+        self.assertEqual(counts_by_kind['page'], 347)
         self.assertEqual(counts_by_kind['no-page'], 6)
-        self.assertEqual(counts_by_kind['unsupported'], 8)
+        self.assertEqual(counts_by_kind['unsupported'], 5)
 
     def test_a_second_npc_dialogue_re_enters(self):
         """The reply path works for a non-Zemfira NPC, end to end.
@@ -920,19 +924,21 @@ class TestDialoguePlacement(unittest.TestCase):
         self.assertEqual(tuple(result['reply_keys']), (3129, 3130))
 
 
-    def test_non_hero_item_owners_stay_refused_with_reason(self):
-        """Four placed rows read an item count for a NON-hero actor.
+    def test_non_hero_item_owners_follow_the_packaged_grants(self):
+        """A non-hero owner's item answer is the packaged-transfer state.
 
-        The native handlers resolve the person through the world lookup
-        (0x1402914C) and read that actor's inventory (0x1404BF8C with
-        person+0x10). The save reader decodes only the hero's wallet
-        (`load_hero_wallet`), so the port has no established source for another
-        actor's inventory and keeps the named refusal. Pinning the four rows
-        makes a future widening (or a silent invention) visible.
+        The save stores no record for a non-party actor (the BT_HERO chunk holds
+        the Hero root record plus the party members), so ownership is what the
+        packaged scripts hand out. `packaged_item_grants` lists the destination
+        pairs of `RS_PersonTransferItemI` / `...AllItemsI` / `RS_PersonAddItem`.
+        Three of the four rows query an item no packaged path grants them, so the
+        count is natively 0 and they page; `L7_1.P419_Radar_Seller` queries an
+        item the package DOES hand it (`QST_1_0_159`), so that row stays
+        order-dependent and keeps the named refusal.
         """
         from cs_dialogue import UnsupportedDialogueScript
-        from dialogue_entry import (hero_item_counts, level_person_names,
-                                    placed_dialogue_page)
+        from dialogue_entry import (hero_item_counts, hero_parameters,
+                                    packaged_item_grants, placed_dialogue_page)
         from save_reader import load_vars, load_world
 
         saves = os.path.join(os.path.dirname(BASE), 'Saves')
@@ -941,25 +947,37 @@ class TestDialoguePlacement(unittest.TestCase):
         stored = {name: float(value) for name, value, _flags in save_rows}
         counts = hero_item_counts(world, Pak(os.path.join(BASE, 'sdb.pak')))
         persons = level_person_names(self.levels)
+        grants = packaged_item_grants(self.scripts)
+        common = dict(person_parameters={'REPUTATION': stored['slava']},
+                      item_counts=counts, level_persons=persons,
+                      dialog_enabled={2: 100.0},
+                      hero_sheet_parameters=hero_parameters(world),
+                      day_night=1.0, item_grants=grants)
         cases = [
-            ('l11_2', (74, 66), 'L11.P528_HUSTLER'),
-            ('l7_1', (114, 78), 'L7_1.P419_RADAR_SELLER'),
-            ('l7_2', (152, 84), 'L7_1.P184_GARUN'),
-            ('l8_1_1', (38, 41), 'L8_1.P487_MINES_BOSS'),
+            (('l11_2', (74, 66)), 203, (204, 205, 206)),
+            (('l7_2', (152, 84)), 15693, (808,)),
+            (('l8_1_1', (38, 41)), 9551, (1677, 17094)),
         ]
-        for level, position, owner in cases:
+        for (level, position), page, replies in cases:
             entry = placed_person_entry(self.levels, self.scripts, level,
                                         position=position)
-            with self.assertRaises(UnsupportedDialogueScript) as caught:
-                placed_dialogue_page(
-                    self.scripts, entry, save_rows,
-                    person_parameters={'REPUTATION': stored['slava']},
-                    item_counts=counts, level_persons=persons,
-                    dialog_enabled={2: 100.0})
-            self.assertIn('is not the hero', str(caught.exception))
-            self.assertIn(owner.split('.')[-1].split('_')[0].lower(),
-                          str(caught.exception).lower().replace('_', ' '))
+            result = placed_dialogue_page(self.scripts, entry, save_rows, **common)
+            self.assertEqual(result['phrase_key'], page)
+            self.assertEqual(tuple(result['reply_keys']), replies)
 
+        seller = placed_person_entry(self.levels, self.scripts, 'l7_1',
+                                     position=(114, 78))
+        with self.assertRaises(UnsupportedDialogueScript) as caught:
+            placed_dialogue_page(self.scripts, seller, save_rows, **common)
+        self.assertIn('order-dependent', str(caught.exception))
+        # Without the census the whole class stays fail-closed.
+        without = dict(common)
+        without.pop('item_grants')
+        with self.assertRaises(UnsupportedDialogueScript) as caught:
+            placed_dialogue_page(self.scripts, placed_person_entry(
+                self.levels, self.scripts, 'l11_2', position=(74, 66)),
+                save_rows, **without)
+        self.assertIn('is not the hero', str(caught.exception))
 
     def test_the_saved_hero_sheet_answers_an_attribute_parameter(self):
         """`RS_GetPersonParameterI('Hero','INTELLIGENCE')` reads the saved sheet.

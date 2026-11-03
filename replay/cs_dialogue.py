@@ -341,7 +341,7 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                                 person_parameters=None, item_counts=None,
                                 level_persons=None, dialog_enabled=None,
                                 random_seed=None, days_from_beginning=None,
-                                day_night=None):
+                                day_night=None, item_grants=None):
     """Calculate the supported Kotar graph, including its farewell requests.
 
     State writes and selected person/item arguments are calculated. The caller
@@ -473,8 +473,30 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                     owner = _string(arguments[0], 'item owner')
                     item = _string(arguments[1], 'item name')
                     if owner.upper() != PERSON_PARAMETER_OWNER:
-                        raise UnsupportedDialogueScript(
-                            'item owner %r is not the hero' % owner)
+                        # The save stores no record for a non-party actor (the
+                        # BT_HERO chunk holds the Hero root record plus the party
+                        # members: zemfira and ghost), so a non-hero owner's
+                        # inventory is the packaged-transfer state. A packaged
+                        # script that grants the item to that owner makes the
+                        # answer order-dependent; with no grant the owner never
+                        # receives the item and the count is natively 0.
+                        key = (owner.upper(), item.upper())
+                        if not isinstance(item_grants, (set, frozenset)):
+                            raise UnsupportedDialogueScript(
+                                'item owner %r is not the hero' % owner)
+                        if key in item_grants \
+                                or (owner.upper(), '*') in item_grants:
+                            raise UnsupportedDialogueScript(
+                                'packaged scripts grant %r to %r in an order-'
+                                'dependent path' % (item, owner))
+                        # Both item commands answer 0 for an item the owner
+                        # never receives: the count is zero, so the presence
+                        # test is false.
+                        value = 0.0
+                        state[name] = value
+                        state_writes.append((name, value))
+                        pc = true_next
+                        continue
                     if not isinstance(item_counts, dict):
                         raise UnsupportedDialogueScript(
                             'no item count source for %r' % item)
