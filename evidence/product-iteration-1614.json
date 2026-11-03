@@ -1,0 +1,32 @@
+{
+ "cycle": "RE-C142",
+ "iteration": 1614,
+ "revision": 1,
+ "group": 6,
+ "kind": "r1-floor-announced-to-the-consumer",
+ "recorded_utc": "2026-11-03T20:50:29+00:00",
+ "outcome": "COMPLETED",
+ "change": "The measured DARE floor reaches the consumer: `dare_audio.MEASURED_PLAYBACK_FLOOR_BYTES = 43279` documents the split, `DareAudioBackend.reference_bytes` reads a packaged size, and the viewer status announces how many voice lines are below the floor and expected to abort.",
+ "measured": {
+  "constant": "MEASURED_PLAYBACK_FLOOR_BYTES = 43279 — the smallest resource DARE played; every failing file was at or below 34303 bytes, so the bound is measured, not chosen",
+  "sizes": "`Canceler\\\\vy_po_delu.ogg` = 21666 (below), `Kotar\\\\tak_vot.ogg` = 506882 (above), an unknown reference = None",
+  "status": "'(N voice line(s) started on the DARE worker; K below the measured DARE floor of 43279 bytes, expected to abort)'",
+  "advisory_only": "the count never changes whether a line is attempted — the worker still starts every reference",
+  "honesty": "the message states an expectation derived from the measurement; it does not claim that the line was not heard"
+ },
+ "product": {
+  "change": "replay/dare_audio.py (`MEASURED_PLAYBACK_FLOOR_BYTES`, `reference_bytes`); replay/input_play.py (`measured_below_floor`, status suffix)",
+  "test": "tests/test_placed_dialogue.py::test_a_placed_page_plays_its_recorded_audio extended with a below-floor and an above-floor backend",
+  "floors_note": "test_placed_dialogue.py stays 22 (same test, stronger assertions)"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 790 tests OK",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits_unchanged": "placed entry 352 pages with zero refusals; reply 268 pages / 338 closes / 0 refusals / 1 no-page"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1614,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

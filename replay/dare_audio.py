@@ -24,6 +24,21 @@ class AudioPlaybackError(RuntimeError):
     """The command reference or configured DARE playback route is unavailable."""
 
 
+MEASURED_PLAYBACK_FLOOR_BYTES = 43279
+"""The smallest packaged voice resource DARE actually played, measured.
+
+Iteration 1613 played all 68 placed-corpus references through this DLL: 61 advanced
+the stream cursor and 7 did not, with **no overlap** — every failing file was at or
+below 34303 bytes (73996 decoded samples, 1.68 s) and every playing file was at or
+above 43279 bytes (102018 samples, 2.31 s). A resource below this floor is expected
+to abort about 600 ms after `StreamPlay`, so the viewer can say so instead of
+letting the worker's failure look like a random fault.
+
+This is a measured bound from one corpus, not a property of the format: a smaller
+resource may still play, and the check below only ever ANNOUNCES the risk.
+"""
+
+
 class DareAudioBackend:
     """Play exact OGG resources via the configured x86 DARE DLL.
 
@@ -52,6 +67,13 @@ class DareAudioBackend:
         self._processes = set()
         self._lock = threading.Lock()
         self._results = []
+
+    def reference_bytes(self, reference):
+        """The packaged size of a reference, or None when it does not resolve."""
+        raw = resolve(self._sounds_pak, reference)
+        if raw is None:
+            raw = vo_for_dialogue_ref(self._sounds_pak, reference)
+        return None if raw is None else len(raw)
 
     def play_dialogue_ref(self, reference):
         """Resolve a CScript reference and start asynchronous OGG playback.

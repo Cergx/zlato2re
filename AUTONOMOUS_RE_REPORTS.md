@@ -72,3 +72,28 @@ bytes, samples, play, pos). Границы: все копии в `runtime/dispos
 
 Продукт не менялся: порог — измерение, а не повод заявлять воспроизведение.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1614, "iteration_id": "Iteration1614", "cycle_id": "RE-C142", "started_utc": "2026-11-03T20:21:42.737414+00:00"} -->
+
+<!-- re-report {"iteration": 1614, "iteration_id": "Iteration1614", "cycle_id": "RE-C142", "outcome": "completed", "body_sha256": "ad903eae50aaed5c7f71c20fe2b4b67214d44108c2379bfa03c855f253ddd290"} -->
+# Iteration1614 — RE-C142 r1 (the measured floor reaches the consumer)
+
+Intended: turn 1613's measured split into something a user sees, without claiming playback.
+
+Actual:
+- `dare_audio.MEASURED_PLAYBACK_FLOOR_BYTES = 43279` — the smallest resource DARE actually
+  played (every failing file was at or below 34303 bytes). Its docstring states the measurement,
+  the split, and that it is a corpus bound rather than a property of the format.
+- `DareAudioBackend.reference_bytes(reference)` reads a packaged size (None when the reference
+  does not resolve); `input_play.measured_below_floor` counts the references under the floor.
+- the viewer status now says
+  `(N voice line(s) started on the DARE worker; K below the measured DARE floor of 43279 bytes,
+  expected to abort)` — an expectation derived from the measurement, not a claim that nothing
+  was heard, and the count never changes whether a line is attempted.
+- checked against the real pak: `Canceler\vy_po_delu.ogg` = 21666 (below), `Kotar\tak_vot.ogg`
+  = 506882 (above), unknown reference = None.
+- one self-inflicted defect: the new import sat outside its `if`, giving
+  `UnboundLocalError: cannot access local variable 'MEASURED_PLAYBACK_FLOOR_BYTES'`; fixed by
+  indenting it into the branch, then re-run.
+- verification: suite **790 OK**, `--slice` unchanged, evaluator splits unchanged.
+<!-- /re-report -->

@@ -6070,8 +6070,39 @@ def play_view_audio(view):
         return (' (%d voice line(s) started; %d worker(s) failed: %s)'
                 % (len(started), len(failed),
                    failed[-1].get('stderr', '').strip().splitlines()[-1:]))
+    below = measured_below_floor(references, backend)
+    if below:
+        from dare_audio import MEASURED_PLAYBACK_FLOOR_BYTES
+
+        return (' (%d voice line(s) started on the DARE worker; %d below the '
+                'measured DARE floor of %d bytes, expected to abort)'
+                % (len(started), below, MEASURED_PLAYBACK_FLOOR_BYTES))
     return (' (%d voice line(s) started on the DARE worker; result not yet known)'
             % len(started))
+
+
+def measured_below_floor(references, backend):
+    """How many references are smaller than the smallest one DARE played.
+
+    Iteration 1613 measured the split over the whole placed corpus: nothing at or
+    below 34303 bytes played and everything at or above 43279 bytes did, so a
+    resource below the floor is announced as expected to abort. The count is
+    advisory — it never changes whether the line is attempted.
+    """
+    from dare_audio import MEASURED_PLAYBACK_FLOOR_BYTES
+
+    reader = getattr(backend, 'reference_bytes', None)
+    if reader is None:
+        return 0
+    count = 0
+    for reference in references:
+        try:
+            size = reader(reference)
+        except Exception:                          # noqa: BLE001
+            continue
+        if size is not None and size < MEASURED_PLAYBACK_FLOOR_BYTES:
+            count += 1
+    return count
 
 
 def placed_effect_text(state):

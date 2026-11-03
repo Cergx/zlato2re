@@ -807,6 +807,23 @@ class TestPlacedDialogueViewer(unittest.TestCase):
             input_play.state = {'audio_backend': FailingPlayer()}
             self.assertIn('1 worker(s) failed',
                           input_play.play_view_audio(page))
+
+            # A resource below the measured DARE floor is announced, because the
+            # worker would abort it about 600 ms after StreamPlay.
+            class SizingPlayer(Player):
+                def reference_bytes(self, reference):
+                    return 21666
+
+            input_play.state = {'audio_backend': SizingPlayer()}
+            self.assertIn('below the measured DARE floor of 43279 bytes',
+                          input_play.play_view_audio(page))
+            class LargePlayer(Player):
+                def reference_bytes(self, reference):
+                    return 506882
+
+            input_play.state = {'audio_backend': LargePlayer()}
+            self.assertNotIn('below the measured DARE floor',
+                             input_play.play_view_audio(page))
             input_play.state = {'audio_backend': Player()}
             self.assertEqual(
                 input_play.play_view_audio({'audio_commands': ()}), '')
