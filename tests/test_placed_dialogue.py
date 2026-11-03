@@ -444,6 +444,19 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         self.assertFalse(view['trade_panel_requested'])
         self.assertEqual(view['party_commands'], ())
 
+        # The viewer's own pixel path must carry the same effect.
+        from dialogue_entry import configured_session_inputs as _session
+
+        session = _session('RL_5')
+        pixel_view = placed_view_at_player_pixels(
+            self.levels, self.scripts, self.texts, 'l10_1',
+            (210 * 12, 125 * 9), save_rows, self.counts, self.persons,
+            session_inputs=dict(session,
+                                state_overrides=choose_placed_reply(first, 7629)))
+        self.assertIsNotNone(pixel_view)
+        self.assertEqual(pixel_view['item_commands'],
+                         view['item_commands'])
+
     def test_party_changes_reach_the_view(self):
         """A page that changes the party exposes the change, not just its text."""
         from dialogue_entry import placed_dialogue_page, placed_person_entry

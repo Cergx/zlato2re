@@ -59,3 +59,24 @@ Actual (measurement + pin):
   well as a change in the total.
 - verification: suite **783 OK** (was 782), floor 29 → 30; evaluator splits unchanged.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1600, "iteration_id": "Iteration1600", "cycle_id": "RE-C138", "started_utc": "2026-11-03T13:44:45.221996+00:00"} -->
+
+<!-- re-report {"iteration": 1600, "iteration_id": "Iteration1600", "cycle_id": "RE-C138", "outcome": "completed", "body_sha256": "a3e11bc0bffb79559e306fa1cfb0629d06cc2583a8307e43a68eff343cc312f7"} -->
+# Iteration1600 — RE-C138 r1 (item effect through the viewer's pixel path)
+
+Intended: make the surfacing of 1598 hold on the consumer entry point, not only on the
+opener.
+
+Actual (pin strengthening; no product change):
+- the commander row `l10_1 (210,125)` `l10.p540_turbernian_commander` reply 7629 records
+  `{'command_id': 0x05000004, 'person': 'Hero', 'reference': 'SWR_1_02_1', 'amount': 1.0,
+  'direction': 'in'}`.
+- `placed_view_at_player_pixels` with the session inputs plus the reply's reentry state
+  returns the **same** tuple, so the viewer's handler branch sees the effect — the assertion
+  now covers that entry point too.
+- verification: suite **783 OK**, `--slice` unchanged, evaluator splits unchanged (352/0 at
+  the entry half, 268/338/0/1 at the reply half).
+
+Interval 3/3: review due at this boundary.
+<!-- /re-report -->

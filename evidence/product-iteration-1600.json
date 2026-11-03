@@ -1,0 +1,30 @@
+{
+ "cycle": "RE-C138",
+ "iteration": 1600,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-item-effect-consumer-path",
+ "recorded_utc": "2026-11-03T14:10:45+00:00",
+ "outcome": "COMPLETED",
+ "change": "The recorded item effect is now pinned through the viewer's own pixel path, not only through `open_placed_dialogue`: the commander row's reply 7629 yields the same `item_commands` from `placed_view_at_player_pixels` with the session inputs.",
+ "measured": {
+  "anchor": "l10_1 (210,125) `l10.p540_turbernian_commander` reply 7629",
+  "effect": "`{'command_id': 0x05000004, 'person': 'Hero', 'reference': 'SWR_1_02_1', 'amount': 1.0, 'direction': 'in'}`",
+  "consumer_path": "`placed_view_at_player_pixels(..., session_inputs={..., 'state_overrides': choose_placed_reply(first, 7629)})` returns the same tuple, so the handler's branch sees the effect"
+ },
+ "product": {
+  "change": "none (pin strengthening)",
+  "test": "tests/test_placed_dialogue.py::test_a_recorded_item_move_survives_into_the_view extended with the pixel-path assertion",
+  "floors": "unchanged (same test, stronger assertions)"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 783 tests OK",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits_unchanged": "placed entry 352 pages with zero refusals; reply 268 pages / 338 closes / 0 refusals / 1 no-page"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1600,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
