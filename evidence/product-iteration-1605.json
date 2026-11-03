@@ -1,0 +1,30 @@
+{
+ "cycle": "RE-C140",
+ "iteration": 1605,
+ "revision": 1,
+ "group": 3,
+ "kind": "r1-caption-shows-record-and-carried-weight",
+ "recorded_utc": "2026-11-03T17:14:40+00:00",
+ "outcome": "COMPLETED",
+ "change": "The inventory caption now states the applied effect, the count the consumer reports AND the native carried total: `placed_effect_caption(commands, counts, carried=None)` appends `Carried weight: N native unit(s) (K kg)`, and the viewer computes it from the updated binding through `inventory.carried_weight` when the cached value is absent.",
+ "measured": {
+  "caption": "Placed dialogue item effects applied to the Hero: SWR_1_02_1 +1. (SWR_1_02_1 now 1). Carried weight: 20 native unit(s) (2.0 kg).",
+  "empty_case": "no moves and no carried total -> the empty string",
+  "defect_fixed": "the function's own `(name now value)` text reused the name `carried`, which shadowed the new parameter and produced a TypeError; renamed to `counts_text`"
+ },
+ "product": {
+  "change": "replay/placed_dialogue.py `placed_effect_caption` gains `carried`; replay/input_play.py computes and caches `state['carried_weight_units']` for the caption",
+  "test": "tests/test_placed_dialogue.py::test_the_applied_effect_is_named_in_the_inventory_caption extended with the carried-weight line",
+  "floors": "unchanged (same test, stronger assertion)"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 787 tests OK",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits_unchanged": "placed entry 352 pages with zero refusals; reply 268 pages / 338 closes / 0 refusals / 1 no-page"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1605,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

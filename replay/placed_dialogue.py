@@ -26,12 +26,14 @@ from dialogue_entry import (DialogueEntryError, native_reentry_state,
                             placed_dialogue_page, placed_person_entry)
 
 
-def placed_effect_caption(commands, counts):
+def placed_effect_caption(commands, counts, carried=None):
     """One caption line for the item moves a placed reply recorded.
 
     The Hero's own moves are named with their item and amount and with the count
     the consumer now reports; a move naming another person is named as that
-    person's, because its inventory is not the Hero's. No moves -> empty text.
+    person's, because its inventory is not the Hero's. `carried` adds the native
+    carried total when the caller has computed it. No moves and no carried total
+    -> empty text.
     """
     if not commands:
         return ''
@@ -52,12 +54,15 @@ def placed_effect_caption(commands, counts):
         parts.append('Placed dialogue item effects applied to the Hero: %s'
                      % ', '.join(text for _name, text in hero))
         if counts is not None:
-            carried = ', '.join('%s now %g' % (name, counts[name])
-                                for name, _text in hero if name in counts)
-            if carried:
-                parts.append('(%s)' % carried)
+            counts_text = ', '.join('%s now %g' % (name, counts[name])
+                                    for name, _text in hero if name in counts)
+            if counts_text:
+                parts.append('(%s)' % counts_text)
     if others:
         parts.append('Other owners in the same reply: %s' % ', '.join(others))
+    if carried is not None:
+        parts.append('Carried weight: %d native unit(s) (%.1f kg)'
+                     % (carried, carried / 10.0))
     return '. '.join(parts) + '.'
 
 

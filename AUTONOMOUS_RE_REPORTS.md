@@ -40,3 +40,23 @@ Actual:
 - verification: suite **787 OK** (was 786), floor 18 → 19, `--slice` unchanged, evaluator
   splits unchanged.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1605, "iteration_id": "Iteration1605", "cycle_id": "RE-C140", "started_utc": "2026-11-03T16:47:36.953402+00:00"} -->
+
+<!-- re-report {"iteration": 1605, "iteration_id": "Iteration1605", "cycle_id": "RE-C140", "outcome": "completed", "body_sha256": "31f4c631cecf9a675e66b45253b24af4188842054eef9ecb24712f5f83fd7667"} -->
+# Iteration1605 — RE-C140 r1 (the caption shows the record and the carried weight)
+
+Intended: make the record detail and the carried total visible in the inventory caption.
+
+Actual:
+- `placed_dialogue.placed_effect_caption(commands, counts, carried=None)` now appends
+  `Carried weight: 20 native unit(s) (2.0 kg)` after the effect and count text, so one line
+  states what moved, what the count query answers, and what the owner now carries.
+- the viewer computes that total from the updated binding through `inventory.carried_weight`
+  when `state['carried_weight_units']` is absent, and caches it; a missing or corrupt weight
+  source leaves it unstated rather than showing a partial total.
+- one defect of my own, caught by the first run: the function's existing `(name now value)`
+  text had a local named `carried`, which shadowed the new parameter and produced
+  `TypeError: unsupported operand type(s) for /: 'str' and 'float'`. Renamed to `counts_text`.
+- verification: suite **787 OK**, `--slice` unchanged, evaluator splits unchanged.
+<!-- /re-report -->

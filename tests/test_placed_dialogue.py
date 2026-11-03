@@ -569,6 +569,10 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         self.assertIn('MON_1_0_1 -1 to L4_1.P308_Provider', caption)
         # No recorded move -> no line, so a caller cannot show a stale effect.
         self.assertEqual(placed_effect_caption((), {'MON_1_0_1': 1.0}), '')
+        # The carried total joins the same line when the caller computed it.
+        with_weight = placed_effect_caption(
+            commands, applied, carried=20)
+        self.assertIn('Carried weight: 20 native unit(s) (2.0 kg)', with_weight)
 
 
     def test_every_recorded_effect_applies_and_five_move_a_count(self):
