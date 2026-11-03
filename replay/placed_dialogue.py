@@ -26,6 +26,41 @@ from dialogue_entry import (DialogueEntryError, native_reentry_state,
                             placed_dialogue_page, placed_person_entry)
 
 
+def placed_effect_caption(commands, counts):
+    """One caption line for the item moves a placed reply recorded.
+
+    The Hero's own moves are named with their item and amount and with the count
+    the consumer now reports; a move naming another person is named as that
+    person's, because its inventory is not the Hero's. No moves -> empty text.
+    """
+    if not commands:
+        return ''
+    hero = []
+    others = []
+    for command in commands:
+        name = command.get('reference')
+        amount = command.get('amount')
+        direction = command.get('direction', 'in')
+        sign = '+' if direction == 'in' else '-'
+        if command.get('person') == 'Hero':
+            hero.append((name, '%s %s%g' % (name, sign, amount)))
+        else:
+            others.append('%s %s%g to %s'
+                          % (name, sign, amount, command.get('person')))
+    parts = []
+    if hero:
+        parts.append('Placed dialogue item effects applied to the Hero: %s'
+                     % ', '.join(text for _name, text in hero))
+        if counts is not None:
+            carried = ', '.join('%s now %g' % (name, counts[name])
+                                for name, _text in hero if name in counts)
+            if carried:
+                parts.append('(%s)' % carried)
+    if others:
+        parts.append('Other owners in the same reply: %s' % ', '.join(others))
+    return '. '.join(parts) + '.'
+
+
 def view_effects(page):
     """The recorded effects of one evaluated page, in the view's own shape.
 

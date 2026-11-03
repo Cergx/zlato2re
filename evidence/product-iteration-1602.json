@@ -1,0 +1,30 @@
+{
+ "cycle": "RE-C139",
+ "iteration": 1602,
+ "revision": 1,
+ "group": 3,
+ "kind": "r1-effect-visible-in-the-inventory-caption",
+ "recorded_utc": "2026-11-03T15:17:17+00:00",
+ "outcome": "COMPLETED",
+ "change": "The applied Hero effect is now visible in an inventory consumer: `placed_dialogue.placed_effect_caption(commands, counts)` names the Hero's move with the count the consumer reports and names the paired move of another person separately, and the viewer's inventory caption renders it from `state['placed_applied_effect']`.",
+ "measured": {
+  "caption": "Placed dialogue item effects applied to the Hero: MON_1_0_1 +1. (MON_1_0_1 now 64847). Other owners in the same reply: MON_1_0_1 -1 to L4_1.P308_Provider.",
+  "empty_case": "no recorded move renders as the empty string, so a caller cannot show a stale effect",
+  "source_note": "the file's CRLF endings defeated a `\\n` matcher once; the repair was made with the exact bytes in hand, and the helper was then re-checked by import"
+ },
+ "product": {
+  "change": "replay/placed_dialogue.py `placed_effect_caption`; replay/input_play.py caption renders the applied effect",
+  "test": "tests/test_placed_dialogue.py::test_the_applied_effect_is_named_in_the_inventory_caption",
+  "floors": "test_placed_dialogue.py 16 -> 17"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 785 tests OK (was 784)",
+  "slice": "`python replay/input_play.py --slice` unchanged and still writes its frame",
+  "splits_unchanged": "placed entry 352 pages with zero refusals; reply 268 pages / 338 closes / 0 refusals / 1 no-page"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1602,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

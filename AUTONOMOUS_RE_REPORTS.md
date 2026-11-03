@@ -39,3 +39,27 @@ Actual:
 - verification: suite **784 OK** (was 783), floor 15 → 16, `--slice` unchanged, evaluator
   splits unchanged.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1602, "iteration_id": "Iteration1602", "cycle_id": "RE-C139", "started_utc": "2026-11-03T14:49:14.438665+00:00"} -->
+
+<!-- re-report {"iteration": 1602, "iteration_id": "Iteration1602", "cycle_id": "RE-C139", "outcome": "completed", "body_sha256": "0ff23642a54b1170374931bbeb986debe25174961928e08b9a0b60805e5c0f57"} -->
+# Iteration1602 — RE-C139 r1 (the effect is visible in the inventory caption)
+
+Intended: make the applied Hero effect visible in an inventory consumer.
+
+Actual:
+- `placed_dialogue.placed_effect_caption(commands, counts)` renders
+  `Placed dialogue item effects applied to the Hero: MON_1_0_1 +1. (MON_1_0_1 now 64847).
+  Other owners in the same reply: MON_1_0_1 -1 to L4_1.P308_Provider.`
+  — the Hero's move with the count the consumer now reports, and the paired move of another
+  person named separately, because that inventory is not the Hero's. With no recorded move
+  the function returns the empty string, so a caller cannot display a stale effect.
+- the viewer's inventory caption renders that line from `state['placed_applied_effect']`,
+  which the reply handler fills from the same tuple it applied in 1601.
+- two self-inflicted defects were repaired in place, both from the file's CRLF endings
+  defeating a `\n`-based matcher: a duplicated `def` header, and a count lookup that split
+  the rendered text to recover the item name (now the name is carried as a pair). Each was
+  re-checked by import and by the caption test before moving on.
+- verification: suite **785 OK** (was 784), floor 16 → 17, `--slice` unchanged, evaluator
+  splits unchanged.
+<!-- /re-report -->

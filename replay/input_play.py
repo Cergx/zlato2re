@@ -1310,7 +1310,15 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'Other world/actor state is NOT restored.\n' %
                 (state['saved_wallet_slot'], wallet.money,
                  root_state.current_life))
-        return current_text + wallet_text + inventory_notice
+        applied = state.get('placed_applied_effect')
+        effect_text = ''
+        if applied is not None:
+            from placed_dialogue import placed_effect_caption
+
+            line = placed_effect_caption(*applied)
+            if line:
+                effect_text = line + '\n'
+        return current_text + wallet_text + effect_text + inventory_notice
 
 
     def clear_inventory_detail_buttons():
@@ -4514,6 +4522,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                                  % (len(next_view['item_commands']),
                                     applied.get('MON_1_0_1', 0)))
                     state['hero_item_counts'] = applied
+                    state['placed_applied_effect'] = (
+                        tuple(next_view['item_commands']), applied)
             if next_view.get('party_commands'):
                 notes.append('%d party change(s)' % len(
                     next_view['party_commands']))

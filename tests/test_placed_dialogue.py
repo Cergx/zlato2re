@@ -27,7 +27,7 @@ from pak_reader import Pak  # noqa: E402
 from input_play import placed_view_at_player_pixels  # noqa: E402
 from placed_dialogue import (choose_placed_reply, nearest_placed_person,  # noqa: E402
                              open_placed_dialogue, open_placed_dialogue_at,
-                             present_placed_dialogue)
+                             placed_effect_caption, present_placed_dialogue)
 from save_reader import load_vars, load_world  # noqa: E402
 from sdb_text import phrase_by_key  # noqa: E402
 
@@ -534,6 +534,30 @@ class TestPlacedDialogueViewer(unittest.TestCase):
                 'command_id': 0x05000004, 'person': 'Hero',
                 'reference': 'SWR_1_02_1', 'amount': 1.0,
                 'direction': 'in'},))
+
+
+    def test_the_applied_effect_is_named_in_the_inventory_caption(self):
+        """The caption consumer states the Hero's move and the other owner's.
+
+        The caption is what an inventory panel shows; a recorded move that the
+        Hero owns must appear there with the count the consumer now reports, and
+        the paired move of another person is named as that person's.
+        """
+        from dialogue_entry import apply_item_commands
+
+        commands = (
+            {'command_id': 0x05000004, 'person': 'Hero',
+             'reference': 'MON_1_0_1', 'amount': 1.0, 'direction': 'in'},
+            {'command_id': 0x05000005, 'person': 'L4_1.P308_Provider',
+             'reference': 'MON_1_0_1', 'amount': 1.0, 'direction': 'out'},
+        )
+        applied = apply_item_commands({'MON_1_0_1': 64846.0}, commands)
+        caption = placed_effect_caption(commands, applied)
+        self.assertIn('item effects applied to the Hero: MON_1_0_1 +1', caption)
+        self.assertIn('MON_1_0_1 now 64847', caption)
+        self.assertIn('MON_1_0_1 -1 to L4_1.P308_Provider', caption)
+        # No recorded move -> no line, so a caller cannot show a stale effect.
+        self.assertEqual(placed_effect_caption((), {'MON_1_0_1': 1.0}), '')
 
 
 if __name__ == '__main__':
