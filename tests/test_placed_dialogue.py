@@ -27,7 +27,8 @@ from pak_reader import Pak  # noqa: E402
 from input_play import placed_view_at_player_pixels  # noqa: E402
 from placed_dialogue import (choose_placed_reply, nearest_placed_person,  # noqa: E402
                              open_placed_dialogue, open_placed_dialogue_at,
-                             placed_effect_caption, present_placed_dialogue)
+                             placed_effect_caption, play_placed_audio,
+                             present_placed_dialogue)
 from save_reader import load_vars, load_world  # noqa: E402
 from sdb_text import phrase_by_key  # noqa: E402
 
@@ -729,6 +730,64 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         self.assertEqual(state['carried_weight_units'], 20)
         self.assertEqual(
             input_play.placed_effect_text({'placed_applied_effect': None}), '')
+
+
+    def test_a_placed_page_plays_its_recorded_audio(self):
+        """The canceller's page records one voice reference; the player gets it.
+
+        `l10_2_1` (269,34) page 14529 records `Canceler\\vy_po_delu.ogg`. The
+        placed path had no audio consumer before this, so the reference was
+        recorded and dropped.
+        """
+        from dialogue_entry import (configured_session_inputs, placed_dialogue_page,
+                                    placed_person_entry)
+
+        session = configured_session_inputs('RL_5')
+        entry = placed_person_entry(self.levels, self.scripts, 'l10_2_1',
+                                    position=(269, 34))
+        page = placed_dialogue_page(
+            self.scripts, entry, self.save_rows, person_parameters=self.parameters,
+            item_counts=self.counts, level_persons=self.persons,
+            hero_sheet_parameters=session['hero_sheet_parameters'],
+            item_grants=session['item_grants'], dialog_enabled={2: 100.0},
+            day_night=1.0, random_seed=12345, days_from_beginning=410732.0)
+        self.assertEqual(page['audio_commands'],
+                         ('Canceler\\vy_po_delu.ogg',))
+        played = []
+
+        class Recorder:
+            def play_dialogue_ref(self, reference):
+                played.append(reference)
+                return {'reference': reference}
+
+        self.assertEqual(play_placed_audio(page, Recorder()),
+                         ({'reference': 'Canceler\\vy_po_delu.ogg'},))
+        self.assertEqual(played, ['Canceler\\vy_po_delu.ogg'])
+        # A page without audio asks the player for nothing.
+        self.assertEqual(play_placed_audio({'audio_commands': ()}, Recorder()), ())
+
+        # The viewer's status suffix states what happened to the voice lines.
+        import input_play
+
+        class Player:
+            def play_dialogue_ref(self, reference):
+                return reference
+
+        played_state = {'audio_backend': Player()}
+        saved = dict(input_play.__dict__)
+        try:
+            input_play.state = played_state
+            self.assertEqual(
+                input_play.play_view_audio(page), ' (1 voice line(s) playing)')
+            input_play.state = {'audio_backend': None}
+            self.assertIn('no audio backend',
+                          input_play.play_view_audio(page))
+            input_play.state = {'audio_backend': Player()}
+            self.assertEqual(
+                input_play.play_view_audio({'audio_commands': ()}), '')
+        finally:
+            input_play.__dict__.clear()
+            input_play.__dict__.update(saved)
 
 
 if __name__ == '__main__':

@@ -798,6 +798,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             current_diary = DiaryRegistrations()
     audio_backend = None
     audio_backend_error = None
+    state['audio_backend'] = None
     if dialogue_pages:
         from dare_audio import AudioPlaybackError, DareAudioBackend
         from pak_reader import Pak
@@ -806,6 +807,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             audio_backend = DareAudioBackend(sounds_pak)
         except (AudioPlaybackError, OSError) as exc:
             audio_backend_error = str(exc)
+        state['audio_backend'] = audio_backend
     # RE-C027: the RL_5 controlled entity is drawn from the admitted
     # resource-backed locomotion presentation instead of the static
     # character-generator bitmap. That bitmap stays the visual proxy for the
@@ -4449,11 +4451,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             return
         state['placed_view'] = view
         state['placed_error'] = None
+        audio_note = play_view_audio(view)
         set_port_status(
             'PORT_ONLY placed dialogue: %s (%s), page %d, %d replies. '
-            'Digits choose a reply; Escape dismisses.'
+            'Digits choose a reply; Escape dismisses.%s'
             % (view['display_name'], view['person_id'], view['phrase_key'],
-               len(view['reply_keys'])))
+               len(view['reply_keys']), audio_note))
         refresh()
 
     def choose_placed_reply_by_number(number):
@@ -4543,14 +4546,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     next_view['party_commands']))
             state['placed_view'] = next_view
             state['placed_error'] = None
+            audio_note = play_view_audio(next_view)
             set_port_status('placed dialogue: reply closed the conversation and '
-                            + ', '.join(notes))
+                            + ', '.join(notes) + audio_note)
         else:
             state['placed_view'] = next_view
             state['placed_error'] = None
+            audio_note = play_view_audio(next_view)
             set_port_status(
-                'PORT_ONLY placed dialogue: page %d, %d replies'
-                % (next_view['phrase_key'], len(next_view['reply_keys'])))
+                'PORT_ONLY placed dialogue: page %d, %d replies%s'
+                % (next_view['phrase_key'], len(next_view['reply_keys']),
+                   audio_note))
         refresh()
         return True
 
@@ -6033,6 +6039,28 @@ def _calculated_kotar_page(pak_levels, pak_sdb, level, nodes, source_page,
     return _kotar_page_from_state(
         pak_levels, pak_sdb, level, nodes, initial_state, audio_player,
         current_person_owner, items_pak)
+
+
+def play_view_audio(view):
+    """Play a placed view's recorded voice lines through the viewer's backend.
+
+    Returns the status suffix, so a missing backend or an unresolvable reference
+    is visible in the status line instead of silently dropping the line. The
+    placed path recorded these references from the start and had no consumer.
+    """
+    references = tuple((view or {}).get('audio_commands') or ())
+    if not references:
+        return ''
+    backend = state.get('audio_backend')
+    if backend is None:
+        return ' (%d voice line(s) not played: no audio backend)' % len(references)
+    try:
+        from placed_dialogue import play_placed_audio
+
+        play_placed_audio(view, backend)
+    except Exception as exc:                       # noqa: BLE001
+        return ' (%d voice line(s) failed: %s)' % (len(references), exc)
+    return ' (%d voice line(s) playing)' % len(references)
 
 
 def placed_effect_text(state):

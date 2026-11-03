@@ -26,6 +26,24 @@ from dialogue_entry import (DialogueEntryError, native_reentry_state,
                             placed_dialogue_page, placed_person_entry)
 
 
+def play_placed_audio(view, player):
+    """Play every `D_PlaySound` reference a placed view recorded.
+
+    The placed path recorded these references from the first cycle onward but had
+    no consumer: the Kotar route already plays them through `DareAudioBackend`.
+    This is the same call, so a placed page speaks instead of only listing its
+    references. A view without audio returns an empty tuple; a player that cannot
+    resolve a reference raises `AudioPlaybackError`, which the caller must show
+    rather than swallow, because a missing voice line is not a silent success.
+    """
+    if not view:
+        return ()
+    playbacks = []
+    for reference in view.get('audio_commands') or ():
+        playbacks.append(player.play_dialogue_ref(reference))
+    return tuple(playbacks)
+
+
 def placed_effect_caption(commands, counts, carried=None):
     """One caption line for the item moves a placed reply recorded.
 

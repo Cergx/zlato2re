@@ -10,3 +10,29 @@ Recovery: `reviews/transitions/RE-C140-r1-to-RE-C141.pre-transition.json`.
 Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C140-r1-to-RE-C141.json`.
 Default verifies authentic completed bridge/verify-transition, aligns sole STATE/NEXT at 1606 preserving 1604-1606/1411/history/lessons/all accounting, activates, then ONE verified existing @task C140 reporter with fresh parent-clock UTC/unique complete result/ack BEFORE 1607. No reviewer activation/dispatch.
 C139 CLOSED PARTIAL finalr1 at 3/10 preserved; C138 CLOSED COMPLETED finalr1 at 3/10 preserved; C137 CLOSED COMPLETED finalr1 preserved; C136 CLOSED COMPLETED finalr1 preserved; C135 CLOSED COMPLETED finalr1 preserved; C134 CLOSED COMPLETED finalr1 preserved; C133 CLOSED COMPLETED finalr1 preserved; C132 CLOSED COMPLETED finalr1 preserved; C131 CLOSED PARTIAL finalr1 preserved; C130 CLOSED COMPLETED finalr1 preserved; C129 CLOSED COMPLETED finalr1 preserved; C128 CLOSED PARTIAL finalr1 preserved; C127 CLOSED PARTIAL finalr1 preserved; C126 CLOSED PARTIAL finalr1 preserved; C125 CLOSED PARTIAL finalr2 preserved; C124 CLOSED PARTIAL finalr5 preserved; C123 CLOSED PARTIAL finalr1 preserved; C122 CLOSED PARTIAL finalr1 preserved; C121 CLOSED COMPLETED finalr1 preserved; C120 CLOSED COMPLETED finalr1 preserved; C119 CLOSED PARTIAL finalr1 preserved; C118 CLOSED PARTIAL finalr2 preserved; C117 CLOSED PARTIAL finalr2 preserved; C116 CLOSED COMPLETED finalr1 preserved; C115 CLOSED PARTIAL finalr2 preserved; C114 CLOSED PARTIAL finalr2 preserved; C113 CLOSED PARTIAL finalr3 preserved; C112 CLOSED PARTIAL finalr3 preserved; C111 CLOSED PARTIAL finalr1 preserved; C110 CLOSED PARTIAL finalr2 preserved; C109/C108/C107/C106/C105 PARTIAL preserved; C104 COMPLETED preserved; C103 PARTIAL preserved; C102 COMPLETED preserved.
+
+<!-- re-start {"iteration": 1607, "iteration_id": "Iteration1607", "cycle_id": "RE-C141", "started_utc": "2026-11-03T18:11:45.920345+00:00"} -->
+
+<!-- re-report {"iteration": 1607, "iteration_id": "Iteration1607", "cycle_id": "RE-C141", "outcome": "completed", "body_sha256": "a14cea1da531d0c3e103d951e1befa4681010348a617fae9823c01086a060a0e"} -->
+# Iteration1607 — RE-C141 r1 (placed audio has a consumer)
+
+Intended: carry one recorded placed audio command through the viewer path and play it through
+the existing DARE backend.
+
+Actual:
+- the placed route recorded `D_PlaySound` references from the first cycle and **dropped** them:
+  only the Kotar route played anything. `placed_dialogue.play_placed_audio(view, player)` is the
+  missing consumer — it plays every recorded reference through the same `DareAudioBackend`.
+- anchor `l10_2_1` (269,34) page 14529 records exactly `Canceler\vy_po_delu.ogg`; the recorder
+  receives it once, and a view without audio asks the player for nothing.
+- the viewer now keeps `state['audio_backend']` and calls `play_view_audio` on open and on reply,
+  appending a status suffix: `(1 voice line(s) playing)`, `(N voice line(s) failed: …)` or
+  `(N voice line(s) not played: no audio backend)`. A missing backend is **stated**, not silent.
+- corpus: 35 pages and 34 replies record audio (69 references), so this closes a class, not one
+  anchor.
+- verification: suite **789 OK** (was 788), floor 20 → 21, `--slice` unchanged, evaluator splits
+  unchanged.
+
+Not observed, stated plainly: audible output through `dare.dll` was not captured — the test
+proves the reference reaches the backend, not that the audio device played it.
+<!-- /re-report -->
