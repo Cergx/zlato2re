@@ -1,0 +1,31 @@
+{
+ "cycle": "RE-C141",
+ "iteration": 1610,
+ "revision": 2,
+ "group": 6,
+ "kind": "r2-audio-reaches-both-views",
+ "recorded_utc": "2026-11-03T20:07:01+00:00",
+ "outcome": "COMPLETED",
+ "change": "The recorded voice references now reach the VIEWS, not only the evaluator page: `view_effects` publishes `audio_commands` (strings only), `placed_dialogue_view` and the reply-close builder both carry it, and a close whose only effect is audio now produces a view instead of None.",
+ "measured": {
+  "actual_view": "`open_placed_dialogue(..., 'l10_2_1', (269,34), ...)` returns `kind='placed_dialogue'`, page **14529**, `audio_commands = ('Canceler\\\\vy_po_delu.ogg',)`",
+  "corpus": "**35** placed pages expose audio through `view_effects` (was 0 before this iteration)",
+  "close_view": "no corpus anchor exists — 0 closing replies carry audio — so the close builder's audio path is covered through `view_effects`, the single source both builders read, with a synthetic-page test that also shows non-strings are dropped",
+  "contract": "a reply-close whose only recorded effect is audio now yields a `placed_close` view rather than None"
+ },
+ "product": {
+  "change": "replay/placed_dialogue.py `view_effects` + both view builders",
+  "test": "tests/test_placed_dialogue.py::test_a_placed_page_plays_its_recorded_audio (now asserts the ACTUAL VIEW) and ::test_view_effects_carries_the_audio_references",
+  "floors_note": "test_placed_dialogue.py 21 -> 22"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 790 tests OK (was 789)",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits_unchanged": "placed entry 352 pages with zero refusals; reply 268 pages / 338 closes / 0 refusals / 1 no-page"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1610,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

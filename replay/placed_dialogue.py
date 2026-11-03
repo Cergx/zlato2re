@@ -88,9 +88,10 @@ def view_effects(page):
     """The recorded effects of one evaluated page, in the view's own shape.
 
     The evaluator publishes `policy_commands` (the trade-panel request),
-    `item_commands` (authored item moves) and `party_commands` (party changes); a
-    viewer that dropped them would show a page whose side effects vanished. Each
-    list is returned as a tuple so a view cannot be mutated by a consumer.
+    `item_commands` (authored item moves), `party_commands` (party changes) and
+    `audio_commands` (the `D_PlaySound` references); a viewer that dropped them
+    would show a page whose side effects vanished. Each list is returned as a
+    tuple so a view cannot be mutated by a consumer.
     """
     policy = page.get('policy_commands') or ()
     return {
@@ -103,6 +104,9 @@ def view_effects(page):
         'party_commands': tuple(command for command in
                                 (page.get('party_commands') or ())
                                 if isinstance(command, dict)),
+        'audio_commands': tuple(reference for reference in
+                                (page.get('audio_commands') or ())
+                                if isinstance(reference, str)),
     }
 
 
@@ -129,6 +133,7 @@ def placed_dialogue_view(level_entry, page, texts):
         'trade_panel_requested': effects['trade_panel_requested'],
         'item_commands': effects['item_commands'],
         'party_commands': effects['party_commands'],
+        'audio_commands': effects['audio_commands'],
         'person_id': level_entry['person_id'],
         'display_name': level_entry['display_name'],
         'dialogue_member': level_entry['dialogue_member'],
@@ -207,7 +212,7 @@ def open_placed_dialogue(levels_pak, scripts_pak, texts, level, position,
         # with that request becomes a view instead of a bare None.
         effects = view_effects(page)
         if not (effects['trade_panel_requested'] or effects['item_commands']
-                or effects['party_commands']):
+                or effects['party_commands'] or effects['audio_commands']):
             return None
         return {
             'kind': 'placed_close',
@@ -222,6 +227,7 @@ def open_placed_dialogue(levels_pak, scripts_pak, texts, level, position,
             'trade_panel_requested': effects['trade_panel_requested'],
             'item_commands': effects['item_commands'],
             'party_commands': effects['party_commands'],
+            'audio_commands': effects['audio_commands'],
             'policy': 'PORT_ONLY calculated placed dialogue; the trade request is '
                       'recorded, the native trade window is not modelled.',
         }

@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C141","revision":1,"review_baseline":1606,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C141","revision":2,"review_baseline":1609,"N":2} -->
 
 # Active autonomous RE iteration reports
 
@@ -92,4 +92,28 @@ not repeated.
 
 No product change: the audio path is exactly as 1608 left it, and its status still reports
 started/failed honestly.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1610, "iteration_id": "Iteration1610", "cycle_id": "RE-C141", "started_utc": "2026-11-03T19:36:36.499263+00:00"} -->
+
+<!-- re-report {"iteration": 1610, "iteration_id": "Iteration1610", "cycle_id": "RE-C141", "outcome": "completed", "body_sha256": "8d49a1dba2519882b7dc80125828eda7480b545654c91c65b6557b271ba23ad7"} -->
+# Iteration1610 — RE-C141 r2 (the views carry the voice references)
+
+Intended (r2 step 1): carry `audio_commands` through `view_effects` so **both** viewer views
+expose the recorded references, verified against the actual view.
+
+Actual:
+- `view_effects` now publishes `audio_commands` as a tuple of strings (non-strings dropped);
+  `placed_dialogue_view` and the reply-close builder both take it from there, and a close whose
+  only recorded effect is audio now yields a `placed_close` view instead of `None`.
+- verified against the **actual view**: `open_placed_dialogue(..., 'l10_2_1', (269,34), ...)`
+  returns `kind='placed_dialogue'`, page **14529**,
+  `audio_commands = ('Canceler\vy_po_delu.ogg',)`.
+- corpus: **35** placed pages expose audio through `view_effects` — the evaluator's 35 pages now
+  reach consumers; before this iteration the views carried **0**.
+- honest gap: no corpus anchor exists for a closing reply with audio (measured **0**), so the
+  close builder's audio path is covered through `view_effects` — the single source both builders
+  read — with a synthetic page that also shows non-strings are dropped.
+- verification: suite **790 OK** (was 789), floor 21 → 22, `--slice` unchanged, evaluator splits
+  unchanged.
 <!-- /re-report -->

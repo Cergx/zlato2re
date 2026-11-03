@@ -753,6 +753,18 @@ class TestPlacedDialogueViewer(unittest.TestCase):
             day_night=1.0, random_seed=12345, days_from_beginning=410732.0)
         self.assertEqual(page['audio_commands'],
                          ('Canceler\\vy_po_delu.ogg',))
+        # The ACTUAL VIEW must carry it too: the evaluator page is not what a
+        # consumer sees.
+        view = open_placed_dialogue(
+            self.levels, self.scripts, self.texts, 'l10_2_1', (269, 34),
+            self.save_rows, person_parameters=self.parameters,
+            item_counts=self.counts, level_persons=self.persons,
+            dialog_enabled={2: 100.0}, day_night=1.0, random_seed=12345,
+            days_from_beginning=410732.0,
+            hero_sheet_parameters=session['hero_sheet_parameters'],
+            item_grants=session['item_grants'])
+        self.assertEqual(view['kind'], 'placed_dialogue')
+        self.assertEqual(view['audio_commands'], ('Canceler\\vy_po_delu.ogg',))
         played = []
 
         class Recorder:
@@ -801,6 +813,26 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         finally:
             input_play.__dict__.clear()
             input_play.__dict__.update(saved)
+
+
+    def test_view_effects_carries_the_audio_references(self):
+        """`view_effects` is the single source both view builders read.
+
+        Both `placed_dialogue_view` and the reply-close builder take their effect
+        fields from it, so the audio references must survive here or neither view
+        can see them. Non-string entries are dropped rather than passed through.
+        """
+        from placed_dialogue import view_effects
+
+        effects = view_effects({'audio_commands': ('Canceler\\vy_po_delu.ogg',),
+                                'item_commands': (), 'party_commands': (),
+                                'policy_commands': ()})
+        self.assertEqual(effects['audio_commands'],
+                         ('Canceler\\vy_po_delu.ogg',))
+        self.assertEqual(
+            view_effects({'audio_commands': ('a.ogg', 7, None)})['audio_commands'],
+            ('a.ogg',))
+        self.assertEqual(view_effects({})['audio_commands'], ())
 
 
 if __name__ == '__main__':
