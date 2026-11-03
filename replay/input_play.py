@@ -1310,26 +1310,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 'Other world/actor state is NOT restored.\n' %
                 (state['saved_wallet_slot'], wallet.money,
                  root_state.current_life))
-        applied = state.get('placed_applied_effect')
-        effect_text = ''
-        if applied is not None:
-            from placed_dialogue import placed_effect_caption
-
-            binding = state.get('current_person_owner')
-            items_pak = state.get('inventory_items_pak')
-            carried = state.get('carried_weight_units')
-            if carried is None and binding is not None and items_pak is not None:
-                try:
-                    from inventory import carried_weight
-
-                    carried = carried_weight(binding.current_owner, items_pak)
-                    state['carried_weight_units'] = carried
-                except (KeyError, OSError, ValueError):
-                    carried = None
-            line = placed_effect_caption(*applied, carried=carried)
-            if line:
-                effect_text = line + '\n'
-        return current_text + wallet_text + effect_text + inventory_notice
+        return (current_text + wallet_text + placed_effect_text(state)
+                + inventory_notice)
 
 
     def clear_inventory_detail_buttons():
@@ -6051,6 +6033,34 @@ def _calculated_kotar_page(pak_levels, pak_sdb, level, nodes, source_page,
     return _kotar_page_from_state(
         pak_levels, pak_sdb, level, nodes, initial_state, audio_player,
         current_person_owner, items_pak)
+
+
+def placed_effect_text(state):
+    """The caption block for an applied placed effect, as the viewer renders it.
+
+    Kept at module level so the consumer path is observable without a Tk window:
+    the caption calls exactly this function. The carried total is computed from
+    the state's binding when the cache is empty, and a missing or corrupt weight
+    source leaves it unstated rather than showing a partial total.
+    """
+    applied = state.get('placed_applied_effect')
+    if applied is None:
+        return ''
+    from placed_dialogue import placed_effect_caption
+
+    binding = state.get('current_person_owner')
+    items_pak = state.get('inventory_items_pak')
+    carried = state.get('carried_weight_units')
+    if carried is None and binding is not None and items_pak is not None:
+        try:
+            from inventory import carried_weight
+
+            carried = carried_weight(binding.current_owner, items_pak)
+            state['carried_weight_units'] = carried
+        except (KeyError, OSError, ValueError):
+            carried = None
+    line = placed_effect_caption(*applied, carried=carried)
+    return line + '\n' if line else ''
 
 
 def _initial_kotar_page(pak_levels, pak_sdb, level, nodes, world_state,

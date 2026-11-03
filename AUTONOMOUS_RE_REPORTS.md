@@ -60,3 +60,27 @@ Actual:
   `TypeError: unsupported operand type(s) for /: 'str' and 'float'`. Renamed to `counts_text`.
 - verification: suite **787 OK**, `--slice` unchanged, evaluator splits unchanged.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1606, "iteration_id": "Iteration1606", "cycle_id": "RE-C140", "started_utc": "2026-11-03T17:16:11.057958+00:00"} -->
+
+<!-- re-report {"iteration": 1606, "iteration_id": "Iteration1606", "cycle_id": "RE-C140", "outcome": "completed", "body_sha256": "e53685139e2997a5fe369dafb0919e733cf55dc4df058d26bfd374f388e60cb5"} -->
+# Iteration1606 — RE-C140 r1 (the live caption consumer, exercised)
+
+Intended: confirm the caption renders the record and the carried weight on the real consumer
+path, not only in a helper's unit test.
+
+Actual:
+- the caption block was a nested closure inside the viewer's `main`, so it could not be
+  exercised at all. It now lives at module level as `input_play.placed_effect_text(state)`,
+  and the caption calls exactly that function.
+- exercised directly:
+  `'Placed dialogue item effects applied to the Hero: SWR_1_02_1 +1. (SWR_1_02_1 now 1).
+  Carried weight: 20 native unit(s) (2.0 kg).\n'`, with `state['carried_weight_units']`
+  filled from `None` to **20** — the weight comes from the packaged per-item weight through
+  the real record created in 1604, not from a constant.
+- with no applied effect the helper returns `''`, so a stale line cannot appear.
+- verification: suite **788 OK** (was 787), floor 19 → 20, `--slice` unchanged, evaluator
+  splits unchanged.
+
+Interval 3/3: review due at this boundary.
+<!-- /re-report -->

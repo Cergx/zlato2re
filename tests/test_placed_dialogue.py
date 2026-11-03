@@ -696,5 +696,40 @@ class TestPlacedDialogueViewer(unittest.TestCase):
                 'direction': 'out'},), self.sdb, self.items)
 
 
+    def test_the_viewer_caption_text_states_the_record_and_the_weight(self):
+        """The viewer's caption block, exercised without a Tk window.
+
+        `input_play.placed_effect_text(state)` is what the caption calls: given an
+        applied effect, a binding and the items pak it must state the move, the
+        count and the native carried total, and it must cache that total back into
+        the state. With no applied effect it must return the empty string.
+        """
+        import input_play
+        from dialogue_entry import apply_item_commands
+        from inventory import (CurrentInventory, apply_person_item_moves,
+                               bind_fresh_hero_current_owner)
+
+        commands = ({'command_id': 0x05000004, 'person': 'Hero',
+                     'reference': 'SWR_1_02_1', 'amount': 1.0,
+                     'direction': 'in'},)
+        binding = bind_fresh_hero_current_owner(CurrentInventory((), 1, 0))
+        state = {
+            'placed_applied_effect': (
+                commands, apply_item_commands({}, commands)),
+            'current_person_owner': apply_person_item_moves(
+                binding, commands, self.sdb, self.items),
+            'inventory_items_pak': self.items,
+            'carried_weight_units': None,
+        }
+        text = input_play.placed_effect_text(state)
+        self.assertIn('SWR_1_02_1 +1', text)
+        self.assertIn('SWR_1_02_1 now 1', text)
+        self.assertIn('Carried weight: 20 native unit(s) (2.0 kg)', text)
+        self.assertTrue(text.endswith('\n'))
+        self.assertEqual(state['carried_weight_units'], 20)
+        self.assertEqual(
+            input_play.placed_effect_text({'placed_applied_effect': None}), '')
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

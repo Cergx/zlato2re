@@ -1,0 +1,32 @@
+{
+ "cycle": "RE-C140",
+ "iteration": 1606,
+ "revision": 1,
+ "group": 3,
+ "kind": "r1-live-caption-consumer-verified",
+ "recorded_utc": "2026-11-03T17:43:40+00:00",
+ "outcome": "COMPLETED",
+ "change": "The caption block moved out of the nested closure into `input_play.placed_effect_text(state)`, so the consumer path is exercised without a Tk window; the caption calls exactly that function.",
+ "measured": {
+  "text": "'Placed dialogue item effects applied to the Hero: SWR_1_02_1 +1. (SWR_1_02_1 now 1). Carried weight: 20 native unit(s) (2.0 kg).\\n'",
+  "cache": "the helper writes the computed total back to `state['carried_weight_units']` (None -> 20)",
+  "empty": "no applied effect -> '' (no stale line)",
+  "record": "the binding it reads carries the real record created in 1604, so the weight comes from the packaged per-item weight, not a constant"
+ },
+ "product": {
+  "change": "replay/input_play.py `placed_effect_text` extracted to module level and used by `inventory_caption`",
+  "test": "tests/test_placed_dialogue.py::test_the_viewer_caption_text_states_the_record_and_the_weight",
+  "floors": "test_placed_dialogue.py 19 -> 20"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 788 tests OK (was 787)",
+  "note": "the earlier 'TOTAL 787' lines in this file's siblings were the pre-1606 values",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits_unchanged": "placed entry 352 pages with zero refusals; reply 268 pages / 338 closes / 0 refusals / 1 no-page"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1606,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
