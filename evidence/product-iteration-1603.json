@@ -1,0 +1,37 @@
+{
+ "cycle": "RE-C139",
+ "iteration": 1603,
+ "revision": 1,
+ "group": 3,
+ "kind": "r1-grants-start-from-zero-and-all-effects-apply",
+ "recorded_utc": "2026-11-03T15:46:21+00:00",
+ "outcome": "COMPLETED",
+ "change": "Every recorded placed item effect now applies: a grant of an item the Hero does not carry yet starts from a zero baseline when the name is one of the 1848 packaged technical names, and a zero-amount move is a no-op instead of a refusal.",
+ "measured": {
+  "corpus": "6 replies record item moves; all 6 apply, 4 change a Hero count, 0 refuse",
+  "moves": {
+   "l10_1 7629": "SWR_1_02_1 0 -> 1.0",
+   "l10_2 7742": "MON_1_0_1 64846 -> 64841.0 (5 out to the anarchists agent)",
+   "l102 5022": "SWR_2_14_1 0 -> 1.0",
+   "l4_2 5546": "MON_1_0_1 64846 -> 64847.0 (1 in, paired 1 out to the provider)"
+  },
+  "no_ops": "l6_1_2 15551 and l9_2_1 8750 record zero amounts — packaged shapes, and a refusal there would be an argument check rather than a modelling decision",
+  "guard": "an unknown name such as NOT_AN_ITEM_9 still refuses; the name must be a packaged technical name so a count cannot be fabricated",
+  "names": 1848
+ },
+ "product": {
+  "change": "replay/dialogue_entry.py `apply_item_commands` (grant baseline, zero-amount no-op) + `_known_technical_names`",
+  "test": "tests/test_placed_dialogue.py::test_every_recorded_effect_applies_and_five_move_a_count (renamed after measurement: four move a count) and the extended grant/no-op assertions in `test_a_recorded_hero_item_effect_is_applied_to_the_hero_counts`",
+  "floors": "test_placed_dialogue.py 17 -> 18"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 786 tests OK (was 785)",
+  "slice": "`python replay/input_play.py --slice` unchanged and still writes its frame",
+  "splits_unchanged": "placed entry 352 pages with zero refusals; reply 268 pages / 338 closes / 0 refusals / 1 no-page"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1603,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

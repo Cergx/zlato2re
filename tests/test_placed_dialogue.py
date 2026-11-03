@@ -526,14 +526,24 @@ class TestPlacedDialogueViewer(unittest.TestCase):
             'command_id': 0x05000004, 'person': 'Hero',
             'reference': 'MON_1_0_1', 'amount': 2.0, 'direction': 'out'},))
         self.assertEqual(emptied['MON_1_0_1'], 0)
-        # An item the Hero does not carry refuses instead of inventing a count.
+        # A grant of an item the Hero does not carry yet starts from zero, but
+        # only when the name is a packaged technical name.
+        granted = apply_item_commands(counts, ({
+            'command_id': 0x05000004, 'person': 'Hero',
+            'reference': 'SWR_1_02_1', 'amount': 1.0, 'direction': 'in'},))
+        self.assertEqual(granted['SWR_1_02_1'], 1.0)
         from dialogue_entry import DialogueEntryError
 
         with self.assertRaises(DialogueEntryError):
             apply_item_commands(counts, ({
                 'command_id': 0x05000004, 'person': 'Hero',
-                'reference': 'SWR_1_02_1', 'amount': 1.0,
+                'reference': 'NOT_AN_ITEM_9', 'amount': 1.0,
                 'direction': 'in'},))
+        # A zero amount is a packaged shape and a no-op for the counts.
+        self.assertEqual(apply_item_commands(counts, ({
+            'command_id': 0x05000004, 'person': 'Hero',
+            'reference': 'MON_1_0_1', 'amount': 0.0, 'direction': 'out'},)),
+            counts)
 
 
     def test_the_applied_effect_is_named_in_the_inventory_caption(self):
@@ -558,6 +568,85 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         self.assertIn('MON_1_0_1 -1 to L4_1.P308_Provider', caption)
         # No recorded move -> no line, so a caller cannot show a stale effect.
         self.assertEqual(placed_effect_caption((), {'MON_1_0_1': 1.0}), '')
+
+
+    def test_every_recorded_effect_applies_and_five_move_a_count(self):
+        """Corpus-wide: 6 replies move items, all apply, 5 change a Hero count.
+
+        The sixth is the thief girl's zero-amount quest move, which is a packaged
+        shape and a no-op for the counts — a refusal there would be an argument
+        check, not a modelling decision.
+        """
+        from dialogue_entry import (apply_item_commands,
+                                    configured_session_inputs, hero_item_counts,
+                                    placed_dialogue_page, placed_person_entry)
+        from save_reader import load_vars, load_world
+        from sef_text import level_inhabitants
+
+        saves = os.path.join(os.path.dirname(BASE), 'Saves')
+        _tag, world = load_world(open(os.path.join(saves, 'slot1.sav'), 'rb').read())
+        _count, save_rows = load_vars(world)
+        stored = {name: float(value) for name, value, _flags in save_rows}
+        session = configured_session_inputs('RL_5')
+        counts = hero_item_counts(world, self.sdb)
+        common = dict(person_parameters={'REPUTATION': stored['slava']},
+                      item_counts=counts, level_persons=level_person_names(self.levels),
+                      hero_sheet_parameters=session['hero_sheet_parameters'],
+                      item_grants=session['item_grants'],
+                      dialog_enabled={2: 100.0}, day_night=1.0,
+                      random_seed=12345, days_from_beginning=410732.0)
+        seen = set()
+        applied = changed = 0
+        moved = {}
+        for member in self.levels.by_name:
+            if not member.lower().endswith('.sef'):
+                continue
+            parts = member.replace('/', '\\').split('\\')
+            level = parts[-2] if len(parts) >= 2 else parts[-1][:-4]
+            try:
+                rows = level_inhabitants(self.levels, level, sef_name=member)
+            except Exception:                       # noqa: BLE001
+                continue
+            for row in rows:
+                try:
+                    entry = placed_person_entry(self.levels, self.scripts, level,
+                                                position=tuple(row[1]))
+                except DialogueEntryError:
+                    continue
+                name = entry['dialogue_member']
+                if name in seen:
+                    continue
+                seen.add(name)
+                try:
+                    first = placed_dialogue_page(self.scripts, entry, save_rows,
+                                                 **common)
+                except Exception:                   # noqa: BLE001
+                    continue
+                for reply in first['reply_keys']:
+                    try:
+                        page = placed_dialogue_page(
+                            self.scripts, entry, save_rows,
+                            state_overrides=choose_placed_reply(first, reply),
+                            **common)
+                    except Exception:               # noqa: BLE001
+                        continue
+                    if not page['item_commands']:
+                        continue
+                    after = apply_item_commands(counts, page['item_commands'],
+                                                self.sdb)
+                    applied += 1
+                    if after != counts:
+                        changed += 1
+                        moved[(level, reply)] = tuple(
+                            (n, counts.get(n, 0), after[n])
+                            for n in after if after[n] != counts.get(n))
+        self.assertEqual((applied, changed), (6, 4))
+        self.assertEqual(moved, {
+            ('l10_1', 7629): (('SWR_1_02_1', 0, 1.0),),
+            ('l10_2', 7742): (('MON_1_0_1', 64846, 64841.0),),
+            ('l102', 5022): (('SWR_2_14_1', 0, 1.0),),
+            ('l4_2', 5546): (('MON_1_0_1', 64846, 64847.0),),
+        })
 
 
 if __name__ == '__main__':

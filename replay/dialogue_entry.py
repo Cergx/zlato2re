@@ -258,7 +258,38 @@ def packaged_item_grants(pak_scripts):
     return pairs
 
 
-def apply_item_commands(item_counts, commands):
+_TECHNICAL_NAMES_CACHE = {}
+
+
+def _known_technical_names(sdb_pak=None):
+    """The packaged technical item names, as an uppercase set.
+
+    Read once from `sdb\\items\\tech_names.sdb` through the configured pak data
+    directory. A missing pak is a refusal, never an empty set that would let an
+    unprefixed name through.
+    """
+    key = id(sdb_pak)
+    if key in _TECHNICAL_NAMES_CACHE:
+        return _TECHNICAL_NAMES_CACHE[key]
+    import os
+
+    from inventory import technical_item_references
+    from pak_reader import Pak
+
+    if sdb_pak is None:
+        from automation.host_paths import resolve_host_path
+
+        sdb_pak = Pak(os.path.join(
+            os.fspath(resolve_host_path('pak_data_dir', must_exist=True)),
+            'sdb.pak'))
+    names = set(technical_item_references(
+        sdb_pak.read(r'sdb\items\tech_names.sdb')))
+    names = {name.upper() for name in names}
+    _TECHNICAL_NAMES_CACHE[key] = names
+    return names
+
+
+def apply_item_commands(item_counts, commands, sdb_pak=None):
     """Apply recorded `RS_PersonAddItem`/transfer moves to the Hero item counts.
 
     The counts map is what `RS_GetItemCountI` reads (name -> amount), and the
@@ -286,12 +317,22 @@ def apply_item_commands(item_counts, commands):
         if not isinstance(name, str) or not name:
             raise DialogueEntryError('item command has no item name')
         amount = command.get('amount')
-        if not isinstance(amount, (int, float)) or isinstance(amount, bool) \
-                or not amount:
+        if not isinstance(amount, (int, float)) or isinstance(amount, bool):
             raise DialogueEntryError('item command amount is not a number')
         key = name.upper()
         if key not in counts:
-            raise DialogueEntryError('item %r is not in the Hero counts' % name)
+            # A grant of an item the Hero does not carry yet: the name must be a
+            # packaged technical name, because an invented one would fabricate a
+            # count. The baseline is zero, which is what the count query would
+            # have answered before the move.
+            if key not in _known_technical_names():
+                raise DialogueEntryError(
+                    'item %r is not a packaged technical name' % name)
+            if not amount:
+                # A zero-amount grant of an item the Hero does not carry changes
+                # nothing, and materialising a zero key would fake a change.
+                continue
+            counts[key] = 0
         direction = command.get('direction', 'in')
         delta = amount if direction == 'in' else -amount
         counts[key] = max(0, counts.get(key, 0) + delta)

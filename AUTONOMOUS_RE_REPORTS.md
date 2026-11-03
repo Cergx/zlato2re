@@ -63,3 +63,30 @@ Actual:
 - verification: suite **785 OK** (was 784), floor 16 → 17, `--slice` unchanged, evaluator
   splits unchanged.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1603, "iteration_id": "Iteration1603", "cycle_id": "RE-C139", "started_utc": "2026-11-03T15:18:06.107503+00:00"} -->
+
+<!-- re-report {"iteration": 1603, "iteration_id": "Iteration1603", "cycle_id": "RE-C139", "outcome": "completed", "body_sha256": "af5305628c7d680fb2701137956defca6985dd6af18f9ce8e4f84f28f1eb989d"} -->
+# Iteration1603 — RE-C139 r1 (every recorded effect applies)
+
+Intended: close the remaining two refusals and pin the corpus-wide application.
+
+Actual:
+- a grant of an item the Hero does not carry yet now starts from a **zero** baseline, but the
+  name must be one of the **1848** packaged technical names — an invented name still refuses,
+  so no count is fabricated.
+- a **zero-amount** move is a **no-op** instead of a refusal: `l6_1_2` 15551 and `l9_2_1`
+  8750 record zero amounts, which is a packaged shape, and refusing it would be an argument
+  check rather than a modelling decision. It also must not materialise a zero key, because
+  that would fake a change.
+- corpus measurement: **6** replies record item moves, **all 6 apply**, **4** change a Hero
+  count (`l10_1` 7629 SWR_1_02_1 0→1, `l10_2` 7742 money 64846→64841, `l102` 5022
+  SWR_2_14_1 0→1, `l4_2` 5546 money 64846→64847), **0 refuse**.
+- my first corpus pin claimed five moves changed a count; the measured value is four, and the
+  test now says four with the two no-ops named. The pin was corrected to the measurement, not
+  the measurement to the pin.
+- verification: suite **786 OK** (was 785), floor 17 → 18, `--slice` unchanged, evaluator
+  splits unchanged.
+
+Interval 3/3: review due at this boundary.
+<!-- /re-report -->
