@@ -49,3 +49,28 @@ per-call baseline gave rc 1 three times.
 Verification: suite **790 OK**, `--slice` unchanged, evaluator splits unchanged. One leftover
 `_dare_play_*` directory from the interrupted run was removed; none remain.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1616, "iteration_id": "Iteration1616", "cycle_id": "RE-C143", "started_utc": "2026-11-03T21:38:19.175565+00:00"} -->
+
+<!-- re-report {"iteration": 1616, "iteration_id": "Iteration1616", "cycle_id": "RE-C143", "outcome": "completed", "body_sha256": "94e4cbb9ce96d32eb62b0bfd4789e5aa58c39da8d28f0d8ffdee2ebecb614c28"} -->
+# Iteration1616 — RE-C143 r1 (the corpus re-measured through the fixed backend)
+
+Intended: check whether 1615's location fix moved the corpus split.
+
+Actual — it did not:
+- 68 unique placed references played through `DareAudioBackend` (copies in `work/game`), each with a
+  **per-call result baseline**, so the 1615 measurement bug is not repeated.
+- **61 play / 7 abort**, the same seven files as 1613 and the same boundary: the shortest playing
+  resource is still **102018** samples.
+- every failure carries `DARE stream ended before reporting any position`; no success reports
+  `ended:true`, because the poll ends on the stable-cursor rule before a line finishes.
+- conclusion: the location defect caused **spurious worker failures for playable resources**; it did
+  not change which resources DARE can play. That is what 1615 fixed, and 1616 shows the fix was
+  exactly that and no more.
+
+Artifacts: `runs/iteration1616-c143/remeasure.py`, `remeasure-results.json` (68 rows with
+returncode, stdout and stderr tail). Boundary: only `work/game` was written, no `_dare_play_*`
+directories remain, `base` untouched.
+
+No product change.
+<!-- /re-report -->

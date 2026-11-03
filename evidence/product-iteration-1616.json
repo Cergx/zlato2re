@@ -1,0 +1,41 @@
+{
+ "cycle": "RE-C143",
+ "iteration": 1616,
+ "revision": 1,
+ "group": 6,
+ "kind": "r1-corpus-remeasured-through-the-fixed-backend",
+ "recorded_utc": "2026-11-03T21:41:33+00:00",
+ "outcome": "COMPLETED",
+ "change": "The whole corpus is re-measured through the FIXED backend (copies in `work/game`): the split is unchanged — 61 play, 7 abort — so 1613's boundary stands and the location fix removed only false worker failures.",
+ "measured": {
+  "corpus": "68 unique placed references, each played through `DareAudioBackend` with a per-call result baseline (the 1615 measurement bug is not repeated)",
+  "ok": 61,
+  "failed": 7,
+  "failed_set": "`Canceler\\\\vy_po_delu.ogg` (44747 samples), `Low_Rebel_Leader\\\\togda_ty_umresh.ogg` (62258), `NaviaQ\\\\govori.ogg` (31722), `Piven\\\\novosti_to_est.ogg` (63033), `Ra_Town_Smith\\\\a2.ogg` (23254), `Ra_Town_Smith\\\\bud_zdorov.ogg` (29253), `Shurba_Hals_Girlfriend\\\\zdravstvuj_eshe_raz.ogg` (73996)",
+  "boundary": "the shortest playing resource is still 102018 samples — identical to 1613, so the fix did not move the threshold",
+  "messages": "every failure carries `DARE stream ended before reporting any position`, and no success reports `ended:true` (the poll ends on the stable-cursor rule before a line finishes)",
+  "conclusion": "the location defect (1615) caused spurious worker failures for playable resources; it did not change which resources DARE can play"
+ },
+ "artifacts": {
+  "script": "runs/iteration1616-c143/remeasure.py",
+  "results": "runs/iteration1616-c143/remeasure-results.json (68 rows with returncode, stdout, stderr tail)"
+ },
+ "boundary_note": {
+  "tree_used": "`runtime/disposable/work/game` (the backend's own playback directory); no leftover `_dare_play_*` directories remain",
+  "base_untouched": "no write to `base`"
+ },
+ "product": {
+  "change": "none",
+  "test_note": "no suite test (needs a 32-bit PowerShell worker and a writable game tree)",
+  "floors_note": "unchanged (22)"
+ },
+ "verification": {
+  "suite": "not re-run (no product change); last full run 790 OK",
+  "splits_unchanged": "not re-measured (no evaluator change)"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1616,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
