@@ -4488,6 +4488,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             state['placed_view'] = None
             state['placed_error'] = None
             set_port_status('placed dialogue: the reply closed the conversation')
+        elif next_view.get('trade_panel_requested'):
+            # The evaluator recorded `RS_PassToTradePanel`; show it through the
+            # existing trade resource preview instead of dropping the request.
+            state['placed_view'] = next_view
+            state['placed_error'] = None
+            set_port_status('placed dialogue: reply closed the conversation and '
+                            'requested the trade panel (trade.scr preview)')
         else:
             state['placed_view'] = next_view
             state['placed_error'] = None

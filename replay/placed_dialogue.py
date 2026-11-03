@@ -43,8 +43,16 @@ def placed_dialogue_view(level_entry, page, texts):
         if text is None or not text.strip():
             raise DialogueEntryError('reply %d has no packaged text' % number)
         lines.append('%d. %s' % (number, text.strip()))
+    policy = page.get('policy_commands') or ()
+    trade_panel = any(isinstance(command, dict)
+                      and command.get('effect') == 'trade-panel'
+                      for command in policy)
     return {
         'kind': 'placed_dialogue',
+        # The evaluator records the `RS_PassToTradePanel` request; the viewer
+        # shows it through the existing `trade.scr` resource preview, so the view
+        # carries the fact instead of dropping it.
+        'trade_panel_requested': trade_panel,
         'person_id': level_entry['person_id'],
         'display_name': level_entry['display_name'],
         'dialogue_member': level_entry['dialogue_member'],
@@ -117,6 +125,28 @@ def open_placed_dialogue(levels_pak, scripts_pak, texts, level, position,
                                 days_from_beginning=days_from_beginning,
                                 day_night=day_night,
                                 item_grants=item_grants)
+    if page['phrase_key'] is None:
+        # A reply that ends the conversation can still carry a recorded request;
+        # `RS_PassToTradePanel` is the one that matters to the viewer, so a close
+        # with that request becomes a view instead of a bare None.
+        if not any(isinstance(command, dict)
+                   and command.get('effect') == 'trade-panel'
+                   for command in (page.get('policy_commands') or ())):
+            return None
+        return {
+            'kind': 'placed_close',
+            'person_id': entry['person_id'],
+            'display_name': entry['display_name'],
+            'dialogue_member': entry['dialogue_member'],
+            'phrase_key': None,
+            'reply_keys': (),
+            'selectable_keys': (),
+            'speaker': entry['display_name'],
+            'lines': (),
+            'trade_panel_requested': True,
+            'policy': 'PORT_ONLY calculated placed dialogue; the trade request is '
+                      'recorded, the native trade window is not modelled.',
+        }
     return placed_dialogue_view(entry, page, texts)
 
 

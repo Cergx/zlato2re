@@ -504,6 +504,19 @@ def render_trade_preview(scripts_pak, engine_resources, scale=2):
         scripts_pak, engine_resources, 'trade.scr', scale)
 
 
+def trade_preview_for_dialogue(view, scripts_pak, engine_resources, scale=2):
+    """The `trade.scr` preview for a placed-dialogue view that asked for it.
+
+    The evaluator records `RS_PassToTradePanel` as an effect; a view carrying that
+    request is answered with the game's own trade resource preview, so the request
+    becomes visible through an existing consumer instead of being a dropped flag.
+    A view without the request returns None.
+    """
+    if not view or not view.get('trade_panel_requested'):
+        return None
+    return render_trade_preview(scripts_pak, engine_resources, scale)
+
+
 def render_save_load_preview(scripts_pak, engine_resources, scale=2):
     """Render save_load_menu.scr button art; no save/load action is modeled."""
     return render_script_ui_preview(

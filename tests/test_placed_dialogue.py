@@ -162,10 +162,11 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         _delivery, result = present_placed_dialogue(presentation, delivery, second)
         self.assertEqual(result, 'DISPLAYED')
 
-        # Reply 13764 carries a close request and no phrase, so there is no
-        # page to show: the view refuses instead of drawing an empty box.
-        with self.assertRaises(DialogueEntryError):
-            self.open(choose_placed_reply(first, 13764))
+        # Reply 13764 carries a close request and no phrase, so there is no page
+        # and the opener answers None — the viewer's "the reply closed the
+        # conversation" branch. A close that also recorded `RS_PassToTradePanel`
+        # returns a `placed_close` view instead, which the trade preview test pins.
+        self.assertIsNone(self.open(choose_placed_reply(first, 13764)))
 
 
     def test_the_viewer_forwards_the_random_stream_source(self):
@@ -350,6 +351,53 @@ class TestPlacedDialogueViewer(unittest.TestCase):
             state_overrides=choose_placed_reply(first, 8750), **common)
         self.assertEqual(second['phrase_key'], 16338)
         self.assertEqual(tuple(second['reply_keys']), (3261,))
+
+
+    def test_a_recorded_trade_request_reaches_the_trade_preview(self):
+        """`RS_PassToTradePanel` on a closing reply becomes a visible request.
+
+        `l13_1` (81,46) `l13_1.p517_boat_trader` answers page 8868 and its reply
+        3498 records the trade-panel effect and ends the conversation. The opener
+        returns a `placed_close` view carrying `trade_panel_requested`, and the
+        existing `trade.scr` resource preview answers it with the game's own art.
+        The plan's named anchor `l7_1` (114,78) reply 12220 records nothing — the
+        scan of the corpus found 21 rows that do, and this is one of them.
+        """
+        from dialogue_entry import (configured_session_inputs, hero_item_counts,
+                                    placed_dialogue_page, placed_person_entry)
+        from ui_panel import trade_preview_for_dialogue
+        from save_reader import load_vars, load_world
+
+        saves = os.path.join(os.path.dirname(BASE), 'Saves')
+        _tag, world = load_world(open(os.path.join(saves, 'slot1.sav'), 'rb').read())
+        _count, save_rows = load_vars(world)
+        stored = {name: float(value) for name, value, _flags in save_rows}
+        session = configured_session_inputs('RL_5')
+        common = dict(person_parameters={'REPUTATION': stored['slava']},
+                      item_counts=hero_item_counts(world, self.sdb),
+                      level_persons=level_person_names(self.levels),
+                      hero_sheet_parameters=session['hero_sheet_parameters'],
+                      item_grants=session['item_grants'],
+                      dialog_enabled={2: 100.0}, day_night=1.0,
+                      random_seed=12345, days_from_beginning=410732.0)
+        first = open_placed_dialogue(
+            self.levels, self.scripts, self.texts, 'l13_1', (81, 46),
+            save_rows, **common)
+        self.assertEqual(first['phrase_key'], 8868)
+        self.assertEqual(tuple(first['reply_keys']), (3498, 4214))
+        closed = open_placed_dialogue(
+            self.levels, self.scripts, self.texts, 'l13_1', (81, 46),
+            save_rows, state_overrides=choose_placed_reply(first, 3498),
+            **common)
+        self.assertEqual(closed['kind'], 'placed_close')
+        self.assertTrue(closed['trade_panel_requested'])
+        resources = Pak(os.path.join(BASE, 'engineres.pak'))
+        preview = trade_preview_for_dialogue(closed, self.scripts, resources,
+                                             scale=1)
+        self.assertEqual(preview.size, (1024, 768))
+        # A view without the request gets no preview.
+        self.assertIsNone(trade_preview_for_dialogue(first, self.scripts,
+                                                     resources, scale=1))
 
 
 if __name__ == '__main__':

@@ -1,0 +1,42 @@
+{
+ "cycle": "RE-C137",
+ "iteration": 1595,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-trade-panel-preview-join",
+ "recorded_utc": "2026-11-03T11:35:46+00:00",
+ "outcome": "COMPLETED",
+ "change": "A recorded `RS_PassToTradePanel` request now reaches the existing `trade.scr` resource preview. A reply that closes the conversation while recording the request yields a `placed_close` view carrying `trade_panel_requested`, and `ui_panel.trade_preview_for_dialogue` answers it with the game's own 1024x768 trade preview; the viewer's status line names it.",
+ "anchor_correction": {
+  "plan_anchor": "`l7_1` (114,78) `L7_1.P419_Radar_Seller` page 6292 reply 12220",
+  "measured": "that reply closes the conversation with NO recorded request (`policy_commands` empty), so the plan's anchor cannot demonstrate the join",
+  "found_instead": "a corpus scan of both halves found 21 rows that DO record the request; the pinned anchor is `l13_1` (81,46) `l13_1.p517_boat_trader` page 8868 reply 3498",
+  "other_examples": "l14_1 (118,205) l10_1_smith reply 10383; l19 (253,120) l89_1_diimer reply 6666; l1_2 (155,123) l0_inter_traider2 reply 10784; l2_1 (149,126) l2.p589_kor_aferistfriend reply 10575"
+ },
+ "product": {
+  "files": ["replay/placed_dialogue.py", "replay/ui_panel.py", "replay/input_play.py"],
+  "changes": [
+   "`placed_dialogue_page` results already carry `policy_commands`; `placed_dialogue_view` now exposes `trade_panel_requested`",
+   "`open_placed_dialogue` returns a `placed_close` view (instead of None) only when a closing reply recorded the trade request; a plain close still returns None, which is the viewer's \"reply closed the conversation\" branch",
+   "`ui_panel.trade_preview_for_dialogue(view, scripts_pak, engine_resources, scale)` renders `trade.scr` for such a view and returns None otherwise",
+   "the viewer's reply handler shows a status line naming the recorded request"
+  ],
+  "tests": [
+   "tests/test_placed_dialogue.py::test_a_recorded_trade_request_reaches_the_trade_preview: boat trader 8868 -> reply 3498 -> `placed_close` with the flag, preview 1024x768, and no preview for a view without the request",
+   "the older close expectation updated: a plain closing reply now answers None rather than raising"
+  ],
+  "floors": "test_placed_dialogue.py 12 -> 13"
+ },
+ "measured": {
+  "evaluator_splits": "unchanged — placed entry 352 pages / 857 with zero refusals; reply 268 pages / 338 closes / 0 refusals / 1 no-page",
+  "slice": "`python replay/input_play.py --slice` unchanged (guardian 10082, [10086, 568])"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 779 tests OK (was 778)"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1595,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
