@@ -39,3 +39,34 @@ Actual (verified handler + measured shapes + product arm + tests):
   unknown name writes nothing), the corpus pin updated with the reason, the diagnostics
   test retargeted to the still-unmodelled command, suite **775 OK** (was 773).
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1593, "iteration_id": "Iteration1593", "cycle_id": "RE-C136", "started_utc": "2026-11-03T09:10:56.781405+00:00"} -->
+
+<!-- re-report {"iteration": 1593, "iteration_id": "Iteration1593", "cycle_id": "RE-C136", "outcome": "completed", "body_sha256": "6351029aef6a84621909d913157e7b4c4e32c7a9eb4f6d693b8492dd3d51cda4"} -->
+# Iteration1593 — RE-C136 r1 (tribes relation, AddTime and item amounts)
+
+Intended: bind the two remaining unmodelled reply-side commands.
+
+Actual (binary evidence + arms + measurement):
+- `RS_SetTribesRelation` 0x03000002 (handler 0x14040078): the gate pushes three arguments
+  and the packaged calls pass three strings, but the body then reads three **globals**
+  (0x14089740, 0x14089748, 0x14089750) instead of its arguments, resolves two ids and a
+  value and calls 0x140162B0 — and every path returns the constant at **0x14091388 = 0.0**.
+  The relation table is native state the port does not model, so the request is recorded
+  and 0.0 returned.
+- `RS_AddTime` 0x06000003 (handler 0x14040F34): the gate pushes **zero** while the packaged
+  calls pass two numeric arguments, so the gate always fails and the handler returns
+  **0x14091448 = 0.0**. A zero-argument call would take the unmodelled success path and is
+  refused rather than guessed.
+- `RS_PersonAddItem`'s amount is a variable in five packaged calls and a literal in the
+  rest, so it is now read as an operand; a missing operand still refuses.
+- effect: reply re-entries 266/334/**6**/1 → **266 further pages / 338 closes / 2
+  refusals / 1 no-page**; the placed corpus stays 352 with zero refusals; `--slice`
+  unchanged.
+- residual, named and probed: two `RS_PersonAddItem` re-entries whose amount operand has no
+  value (`l7_2.p178_top_rebel_leader` reply 15551, `l9_2.p438_thief_girl` reply 8750). The
+  exact call sites were inspected (the thief girl's amount is the variable `mon_1`) but the
+  value gap is not closed here.
+- verification: three tests (tribes constant, AddTime gate value, diagnostics retargeted to
+  `RS_DelPerson`), corpus pin 266/338/2/1, suite **777 OK** (was 775), floors 55/28.
+<!-- /re-report -->

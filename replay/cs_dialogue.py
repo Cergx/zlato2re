@@ -26,6 +26,18 @@ RS_PASS_TO_TRADE_PANEL = 0x0700000D
 #: caller-supplied parameter table the reader consults, so a later read in the same
 #: run sees the new value.
 RS_SET_PERSON_PARAMETER_I = 0x04000001
+#: `RS_SetTribesRelation` (0x03000002, handler 0x14040078): the gate wants three
+#: arguments, and the packaged calls pass three strings. The body then reads three
+#: GLOBALS (0x14089740, 0x14089748, 0x14089750) instead of its arguments, resolves
+#: two ids and a value and calls 0x140162B0 — and it returns the constant at
+#: 0x14091388 = 0.0 either way. The relation table itself is native state the port
+#: does not model, so the request is recorded and 0.0 is returned.
+RS_SET_TRIBES_RELATION = 0x03000002
+#: `RS_AddTime` (0x06000003, handler 0x14040F34): its gate pushes ZERO, while the
+#: packaged calls pass two numeric arguments, so the gate always fails and the
+#: handler returns the constant at 0x14091448 = 0.0. A zero-argument call would
+#: take the unmodelled success path and is refused.
+RS_ADD_TIME = 0x06000003
 RS_PERSON_TRANSFER_ITEM = 0x05000001
 RS_PERSON_TRANSFER_ALL_ITEMS = 0x05000003
 RS_PERSON_REMOVE_ITEM = 0x05000005
@@ -109,7 +121,7 @@ HANDLED_COMMANDS = frozenset((
     RS_ALLY_CMD, RS_ADD_TO_HERO_PARTY_NAME, RS_REMOVE_FROM_HERO_PARTY_NAME,
     RS_PERSON_ADD_ITEM, RS_STORYLINE_ENABLE, RS_STAGE_ENABLE,
     RS_SET_LOCATION_ACCESS, RS_PASS_TO_TRADE_PANEL,
-    RS_SET_PERSON_PARAMETER_I,
+    RS_SET_PERSON_PARAMETER_I, RS_SET_TRIBES_RELATION, RS_ADD_TIME,
 ))
 
 #: The native 15-bit generator used by `RS_GetRandMinMaxI`.
@@ -722,10 +734,44 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                         'unsupported command 0x%08X' % command)
                 count = (0 if command == RS_PASS_TO_TRADE_PANEL else
                          3 if command in (RS_PERSON_ADD_ITEM,
-                                          RS_SET_PERSON_PARAMETER_I) else
+                                          RS_SET_PERSON_PARAMETER_I,
+                                          RS_SET_TRIBES_RELATION) else
+                         2 if command == RS_ADD_TIME else
                          2 if command in (RS_STAGE_ENABLE, RS_SET_LOCATION_ACCESS,
                                           RS_ALLY_CMD) else 1)
-                arguments = _arguments(nodes, right, count)
+                arguments_missing = False
+                try:
+                    arguments = _arguments(nodes, right, count)
+                except UnsupportedDialogueScript:
+                    if command != RS_ADD_TIME:
+                        raise
+                    arguments_missing = True
+                    arguments = []
+                if command == RS_SET_TRIBES_RELATION:
+                    # Arguments are read for shape only: the native body ignores
+                    # them and works on globals.
+                    _string(arguments[0], 'tribe')
+                    _string(arguments[1], 'tribe')
+                    _string(arguments[2], 'relation')
+                    policy_commands.append({
+                        'command_id': command,
+                        'effect': 'set-tribes-relation',
+                    })
+                    state[name] = 0.0
+                    state_writes.append((name, 0.0))
+                    pc = true_next
+                    continue
+                if command == RS_ADD_TIME:
+                    if arguments_missing:
+                        raise UnsupportedDialogueScript(
+                            'zero-argument RS_AddTime takes the unmodelled '
+                            'success path')
+                    # Two packaged numeric arguments fail the zero-argument gate,
+                    # so the handler returns 0.0 without touching the clock.
+                    state[name] = 0.0
+                    state_writes.append((name, 0.0))
+                    pc = true_next
+                    continue
                 if command == RS_SET_PERSON_PARAMETER_I:
                     # The packaged third argument is a VARIABLE (223 of 234 calls
                     # are `(string, string, name)`; the rest are literals or
@@ -831,13 +877,18 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                         state[name] = result
                         state_writes.append((name, result))
                 elif command == RS_PERSON_ADD_ITEM:
-                    if arguments[2].tag != 24:
+                    # The amount is a variable or a literal depending on the call
+                    # (`(string,string,name)` five times, `(string,string,number)`
+                    # in the rest), so it is read as an operand.
+                    amount = _operand_value(nodes, arguments[2], state,
+                                            person_parameters)
+                    if amount is None or not math.isfinite(amount):
                         raise UnsupportedDialogueScript('item count is not numeric')
                     item_commands.append({
                         'command_id': command,
                         'person': _string(arg, 'RS_PersonAddItem person'),
                         'reference': _string(arguments[1], 'RS_PersonAddItem item'),
-                        'amount': _number(arguments[2], 'item count'),
+                        'amount': amount,
                     })
                 elif command in (RS_STORYLINE_ENABLE, RS_STAGE_ENABLE):
                     request = {

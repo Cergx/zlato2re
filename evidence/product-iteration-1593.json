@@ -1,0 +1,38 @@
+{
+ "cycle": "RE-C136",
+ "iteration": 1593,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-tribes-addtime-item-amount",
+ "recorded_utc": "2026-11-03T09:45:17+00:00",
+ "outcome": "COMPLETED",
+ "change": "The two remaining unmodelled reply-side commands are bound and the last item-amount shape is read as an operand. Reply re-entry refusals drop from 6 to 2.",
+ "static_evidence": {
+  "set_tribes_relation": "0x03000002, handler 0x14040078: the gate pushes three arguments (packaged calls pass three strings), then the body reads three GLOBALS (0x14089740, 0x14089748, 0x14089750), resolves two ids and a value and calls 0x140162B0 — and every path returns the constant at 0x14091388 = 0.0. The relation table is native state the port does not model, so the request is recorded and 0.0 returned",
+  "add_time": "0x06000003, handler 0x14040F34: the gate pushes ZERO while the packaged calls pass two numeric arguments, so the gate always fails and the handler returns the constant at 0x14091448 = 0.0; a zero-argument call would take the unmodelled success path and is refused instead",
+  "item_amount": "`RS_PersonAddItem`'s amount is a variable in five packaged calls and a literal in the rest, so it is read as an operand; a missing operand still refuses"
+ },
+ "product": {
+  "files": ["replay/cs_dialogue.py"],
+  "arms": "RS_SET_TRIBES_RELATION records {'effect':'set-tribes-relation'} and writes 0.0; RS_ADD_TIME writes the gate-failure 0.0 for the packaged two-argument shape; the item-move and add-item amounts go through `_operand_value`",
+  "tests": [
+   "tests/test_cscript_dialogue_subset.py: the tribes request returns the constant and is recorded; the two-argument AddTime takes the gate-failure value; the diagnostics test retargeted to `RS_DelPerson` 0x04000006"
+  ],
+  "floors": "test_cscript_dialogue_subset.py 53 -> 55"
+ },
+ "corpus_measured": {
+  "reply_reentry": "607 re-entries: 266/334/6/1 -> 266 further pages / 338 closes / 2 refusals / 1 no-page",
+  "placed_pages": "unchanged at 352 with zero refusals",
+  "residual": "two `RS_PersonAddItem` re-entries whose amount operand has no value: `l7_2.p178_top_rebel_leader` reply 15551 and `l9_2.p438_thief_girl` reply 8750. Both were probed directly and the exact call sites inspected; the remaining value gap is not resolved in this iteration"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 777 tests OK (was 775)",
+  "slice": "`python replay/input_play.py --slice` unchanged (guardian 10082, [10086, 568])",
+  "pins": "corpus split updated to 266/338/2/1 with the residual named"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1593,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

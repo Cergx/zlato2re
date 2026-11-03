@@ -1729,13 +1729,33 @@ class TestUnmodelledCommandDiagnostics(unittest.TestCase):
         nodes[entry].dword[0x0C] = ('node', effect)
         return nodes
 
+    def test_the_tribes_relation_request_returns_the_constant(self):
+        # Handler 0x14040078 works on globals and returns 0.0 (0x14091388) on
+        # every path, so the port records the request and writes 0.0.
+        result = evaluate_supported_dialogue(
+            self._graph(0x03000002, (22, 22, 22)),
+            {'LastPhrase': 0.0, 'LastAnswer': 0.0, 'result': 0.0})
+        self.assertEqual(result['phrase_key'], 777)
+        self.assertIn({'command_id': 0x03000002,
+                       'effect': 'set-tribes-relation'},
+                      result['policy_commands'])
+
+    def test_the_two_argument_add_time_takes_the_gate_failure_value(self):
+        # Handler 0x14040F34 gates on ZERO arguments while the packaged calls pass
+        # two, so the gate fails and the handler returns 0.0 (0x14091448).
+        result = evaluate_supported_dialogue(
+            self._graph(0x06000003, (24, 24)),
+            {'LastPhrase': 0.0, 'LastAnswer': 0.0, 'result': 0.0})
+        self.assertEqual(result['phrase_key'], 777)
+        self.assertEqual(result['state_writes'], (('result', 0.0),))
+
     def test_an_unmodelled_command_is_named(self):
-        # `RS_SetTribesRelation` 0x03000002 is still unmodelled; the assertion is
-        # about the DIAGNOSTIC, so it must name the command rather than its arity.
+        # `RS_DelPerson` 0x04000006 is still unmodelled; the assertion is about the
+        # DIAGNOSTIC, so it must name the command rather than its arity.
         with self.assertRaises(UnsupportedDialogueScript) as caught:
-            evaluate_supported_dialogue(self._graph(0x03000002, (22, 22, 22)),
+            evaluate_supported_dialogue(self._graph(0x04000006, (22,)),
                                         {'LastPhrase': 0.0, 'LastAnswer': 0.0})
-        self.assertIn('0x03000002', str(caught.exception))
+        self.assertIn('0x04000006', str(caught.exception))
 
     def test_the_trade_panel_request_is_recorded(self):
         result = evaluate_supported_dialogue(self._graph(0x0700000D, ()),
