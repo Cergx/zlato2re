@@ -1,0 +1,45 @@
+{
+ "cycle": "RE-C133",
+ "iteration": 1583,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-arithmetic-operator-family",
+ "recorded_utc": "2026-11-03T03:55:51+00:00",
+ "outcome": "COMPLETED",
+ "change": "The tag-15 store is bound as native ARITHMETIC, not as a comparison or a second-child read: case 0x0F at 0x1403A314 applies `fsubrp st(1)`, i.e. left - right. The whole operator family 0x0E..0x11 is implemented from the same table, and with the session inputs the placed corpus now has ZERO refusals.",
+ "static_evidence": {
+  "dispatch": "FUN_1403A010 reads `[node+0x3C]`, bounds it with `cmp eax, 0x32` and jumps through the table at 0x14090580; entries are absolute VAs",
+  "tag_0x0e": "0x1403A33E evaluates both children and `faddp` -> left + right",
+  "tag_0x0f": "0x1403A314 evaluates the +0x10 child into [esp+0x20], evaluates the +0x14 child, `fld [esp+0x20]` and `fsubrp st(1)` — bytes `de e1` = FSUBRP ST(1),ST(0), so ST(1) = ST(0) - ST(1) with ST(0) the left child -> left - right",
+  "tag_0x10": "0x1403A2EA evaluates both children and `fmulp` -> left * right",
+  "tag_0x11": "0x1403A2A1 evaluates the RIGHT child first, compares it with the constant at 0x14090560 (0.0) and returns the constant at 0x14090550 (10000000000.0) on a zero divisor; otherwise evaluates the left child and `fdiv` -> left / right",
+  "withdrawal": "the earlier note that case 0x0F returned its SECOND child came from a captured console log and is withdrawn; tags 6/8 are the comparisons (`fcompp`)"
+ },
+ "product": {
+  "files": ["replay/cs_dialogue.py"],
+  "api": "ARITHMETIC_TAGS = (14, 15, 16, 17), DIVISION_BY_ZERO = 1e10, `_arithmetic_value`; used by the operand path and by a new `tag-50 (name, arithmetic)` store arm",
+  "tests": [
+   "tests/test_cscript_dialogue_subset.py::TestArithmeticOperators: +, -, *, / and the zero-divisor constant through a store",
+   "tests/test_dialogue_placement.py::test_the_session_inputs_close_every_placed_refusal now pins 352 pages and ZERO refusals",
+   "obsolete `TestTag15StaysRefused` removed (the class it guarded no longer exists)"
+  ],
+  "floors": "test_cscript_dialogue_subset.py 47 -> 46 (one guard removed, one class added)"
+ },
+ "corpus_measured": {
+  "with_session_inputs": "352 pages / 857, 6 no-page, 0 refusals (was 351 pages and the tag-15 refusal)",
+  "without_session_inputs": "348 pages / 848, 4 refusals, all `no random stream source`",
+  "tipograf_row": "l1_2 (57,229) `l1_2.p396_tipograf_leader` -> page 5484 (5485, 5487) once the day count is supplied",
+  "withdrawn_pin": "`l14.p238_volxv` replies were pinned from the second-child misread; with `0.0 - 11.0 = -11` the boundary is -11 (14079 at or below -11, 14078 above), and the test now records that withdrawal"
+ },
+ "verification": {
+  "targeted": "46 subset tests OK, 27 placement tests OK, checkpoint suite OK",
+  "suite": "python tests/run_all.py TOTAL 763 tests OK",
+  "regressions_caught": "the first removal of the obsolete guard also cut the module-level `call_operand_graph` helper and broke three tests; it was restored",
+  "no_runtime_side_effects": "pak and save reads, unit tests only — no game launch, no debugger"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1583,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

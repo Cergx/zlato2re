@@ -10,3 +10,39 @@ Recovery: `reviews/transitions/RE-C132-r1-to-RE-C133.pre-transition.json`.
 Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C132-r1-to-RE-C133.json`.
 Default verifies authentic completed bridge/verify-transition, aligns sole STATE/NEXT at 1582 preserving 1580-1582/1411/history/lessons/all accounting, activates, then ONE verified existing @task C132 reporter with fresh parent-clock UTC/unique complete result/ack BEFORE 1583. No reviewer activation/dispatch.
 C131 CLOSED PARTIAL finalr1 at 3/10 preserved; C130 CLOSED COMPLETED finalr1 at 3/10 preserved; C129 CLOSED COMPLETED finalr1 at 3/10 preserved; C128 CLOSED PARTIAL finalr1 at 2/10 preserved; C127 CLOSED PARTIAL finalr1 preserved; C126 CLOSED PARTIAL finalr1 preserved; C125 CLOSED PARTIAL finalr2 preserved; C124 CLOSED PARTIAL finalr5 preserved; C123 CLOSED PARTIAL finalr1 preserved; C122 CLOSED PARTIAL finalr1 preserved; C121 CLOSED COMPLETED finalr1 preserved; C120 CLOSED COMPLETED finalr1 preserved; C119 CLOSED PARTIAL finalr1 preserved; C118 CLOSED PARTIAL finalr2; C117 CLOSED PARTIAL finalr2; C116 CLOSED COMPLETED finalr1 preserved; C115 CLOSED PARTIAL finalr2 preserved; C114 CLOSED PARTIAL finalr2; C113 CLOSED PARTIAL finalr3; C112 CLOSED PARTIAL finalr3; C111 CLOSED PARTIAL finalr1 preserved; C110 CLOSED PARTIAL finalr2; C109/C108/C107/C106/C105 PARTIAL; C104 COMPLETED; C103 PARTIAL; C102 COMPLETED preserved.
+
+<!-- re-start {"iteration": 1583, "iteration_id": "Iteration1583", "cycle_id": "RE-C133", "started_utc": "2026-11-03T01:50:58.240855+00:00"} -->
+
+<!-- re-report {"iteration": 1583, "iteration_id": "Iteration1583", "cycle_id": "RE-C133", "outcome": "completed", "body_sha256": "2a8ed812146df6153cd17025a42f53ff58935d895c81372aeedd6c2403a495a2"} -->
+# Iteration1583 — RE-C133 r1 (arithmetic operator family; tag-15 bound)
+
+Intended: bind the tag-15 store with the C128-named method (packaged anchors, native
+binding, port join). The static case body was decisive, so no runtime observation was
+needed.
+
+Actual (exact disassembly + product change + measured effect):
+- `FUN_1403A010` switches on `[node+0x3C]` with `cmp eax, 0x32` through the absolute
+  table at `0x14090580`. The case targets:
+  - 0x0E → `0x1403A33E` `faddp` — left + right
+  - **0x0F → `0x1403A314` `fsubrp st(1)` (bytes `de e1`) — left − right**
+  - 0x10 → `0x1403A2EA` `fmulp` — left * right
+  - 0x11 → `0x1403A2A1` evaluates the right child first, compares it with 0.0
+    (`0x14090560`) and returns `10000000000.0` (`0x14090550`) on a zero divisor,
+    otherwise `fdiv` — left / right
+- so tag 15 is arithmetic, not a comparison and not "the second child". That earlier
+  reading came from a captured console log and is **withdrawn**; tags 6/8 are the
+  comparisons (`fcompp`).
+- the port now has `_arithmetic_value` for tags 14..17 used by the operand path and by
+  a new `tag-50 (name, arithmetic)` store arm.
+- effect: the tipograf leader `l1_2 (57,229)` answers page **5484** (5485, 5487) once
+  the day count is supplied, and with the session inputs the placed corpus reaches
+  **352 pages / 857 with zero refusals**. Without a seed it stays 348 with the four
+  `no random stream source` refusals.
+- one pinned expectation moved because the withdrawal was real: `l14.p238_volxv` used a
+  `0.0 - 11.0` node, so the predicate is `-11 < slava` (14079 at or below -11, 14078
+  above); the test records the withdrawal instead of silently re-pinning.
+- verification: `TestArithmeticOperators` covers all four operators and the zero
+  divisor; the obsolete `TestTag15StaysRefused` guard was deleted with its class; an
+  over-broad deletion also cut the `call_operand_graph` helper (three tests broke) and
+  was restored. Suite **763 OK**, floors 46/27.
+<!-- /re-report -->

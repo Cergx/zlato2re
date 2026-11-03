@@ -678,12 +678,13 @@ class TestDialoguePlacement(unittest.TestCase):
         """The `slava` reader output is a joined consumer input, not a constant.
 
         `l14.p238_volxv` is placed at cell (186, 88) of l14_1 and feeds the
-        reader's value into a predicate: the page stays 14077 while reply 14079
-        is replaced by 14078 when the hero's reputation is 100. Both runs share
-        the same save-derived state, so only the reader's value moves. Thirteen
-        of the 358 placed graphs flip this way (`runs/iteration1561-c125/
-        slava_consumers.py`), which is the consumer join the reader contract
-        names; the native page/reply pairing itself stays PORT_ONLY.
+        reader's value into a predicate built on the tag-15 arithmetic node
+        `0.0 - 11.0`: the native case 0x0F applies `fsubrp st(1)`, so the node is
+        -11 and the predicate is `-11 < slava`. Reply 14079 holds while the
+        reputation is at or below -11 and 14078 above it; the page stays 14077.
+        Both runs share the save-derived state, so only the reader's value moves.
+        Withdrawal: this test previously read the node as its second child (11)
+        and therefore placed the boundary at 11.
         """
         from cs_dialogue import evaluate_supported_dialogue
         from cs_reader import read_cs
@@ -706,7 +707,9 @@ class TestDialoguePlacement(unittest.TestCase):
                 nodes, dict(state), person_parameters={'REPUTATION': reputation})
 
         self.assertEqual(page(0.0)['phrase_key'], 14077)
-        self.assertEqual(tuple(page(0.0)['reply_keys']), (14079, 14080))
+        self.assertEqual(tuple(page(-20.0)['reply_keys']), (14079, 14080))
+        self.assertEqual(tuple(page(-11.0)['reply_keys']), (14079, 14080))
+        self.assertEqual(tuple(page(0.0)['reply_keys']), (14078, 14080))
         self.assertEqual(tuple(page(100.0)['reply_keys']), (14078, 14080))
 
 
@@ -791,13 +794,13 @@ class TestDialoguePlacement(unittest.TestCase):
 
 
     def test_the_tipograf_timer_target_is_bound_and_names_the_next_limit(self):
-        """`svet_tipmoney_time_now = RS_GetDaysFromBeginningI()` is the blocker.
+        """The timer target is bound AND the arithmetic store behind it resolves.
 
-        With both the day count and a random seed the tipograf leader graph
-        clears the time target (node 855) and then stops on a DIFFERENT named
-        limit: `unsupported tag-50 operation 23/15`, the `item = (now < time)`
-        store at node 858. That distinction is the measurement: the timer arm is
-        no longer what blocks the page.
+        With the day count and a random seed the tipograf leader graph clears the
+        time target (node 855), writes the arithmetic store at node 858 and
+        answers page 5484 (replies 5485, 5487). Without the day count it still
+        refuses with `no clock source for the day count`, so the timer arm is the
+        measured difference.
         """
         from cs_dialogue import UnsupportedDialogueScript
         from dialogue_entry import (hero_item_counts, level_person_names,
@@ -825,9 +828,9 @@ class TestDialoguePlacement(unittest.TestCase):
         with self.assertRaises(UnsupportedDialogueScript) as caught:
             page(None, 12345)
         self.assertIn('no clock source for the day count', str(caught.exception))
-        with self.assertRaises(UnsupportedDialogueScript) as caught:
-            page(410732, 12345)
-        self.assertIn('unsupported tag-50 operation 23/15', str(caught.exception))
+        result = page(410732, 12345)
+        self.assertEqual(result['phrase_key'], 5484)
+        self.assertEqual(tuple(result['reply_keys']), (5485, 5487))
 
 
     def test_the_day_count_surface_is_two_members_of_packaging(self):
@@ -1012,16 +1015,17 @@ class TestDialoguePlacement(unittest.TestCase):
         self.assertIn("'INTELLIGENCE'", str(caught.exception))
 
 
-    def test_the_session_inputs_close_every_refusal_except_the_tag15_store(self):
-        """With the session inputs supplied, only the tag-15 store still refuses.
+    def test_the_session_inputs_close_every_placed_refusal(self):
+        """With the session inputs supplied, no placed graph refuses.
 
         `RS_GetRandMinMaxI` advances the native LCG whose state lives in the
         thread block (`0x1406C09F` reads `[eax+0x14]` from the block
         `0x1406EC31` returns), so a seed is session state and the caller owns it;
         `RS_GetDaysFromBeginningI` reads the same clock object at vtable +0x18.
-        Supplying both makes four more placed graphs answer, so the last refusal
-        over the whole corpus is the tag-15 store, which needs a runtime
-        observation.
+        Supplying both makes four more placed graphs answer, and with the
+        arithmetic operator family bound the last refusal over the whole corpus
+        disappears: 352 pages, 6 graphs whose own answer is "no page", and zero
+        refusals.
         """
         from cs_dialogue import NoDialoguePage
         from dialogue_entry import (hero_item_counts, hero_parameters,
@@ -1077,8 +1081,7 @@ class TestDialoguePlacement(unittest.TestCase):
         self.assertEqual((pages, len(failures)), (348, 4))
         self.assertTrue(all('random stream source' in text for text in failures))
         pages, failures = measure(random_seed=12345, days_from_beginning=410732.0)
-        self.assertEqual((pages, len(failures)), (351, 1))
-        self.assertIn('tag-50 operation 23/15', failures[0])
+        self.assertEqual((pages, len(failures)), (352, 0))
 
 
 if __name__ == '__main__':

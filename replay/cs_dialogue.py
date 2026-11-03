@@ -202,26 +202,56 @@ def _person_parameter_value(parameter, person_parameters):
     return float(value)
 
 
-def _comparison_value(nodes, node):
-    """The numeric value a comparison operand evaluates to.
+ARITHMETIC_TAGS = (14, 15, 16, 17)
+DIVISION_BY_ZERO = 10000000000.0
 
-    A plain number node (tag 24) is its own value. A tag-15 node is the
-    native operator case 0xf: the captured native operator table
-    (runs/iteration903-tag2-consumer/query-console.log) shows that case
-    evaluating the left child and returning the SECOND child's value, so the
-    comparison reads the second child's number.
+
+def _arithmetic_value(nodes, node, state=None, person_parameters=None):
+    """The value of a native arithmetic operator node (tags 0x0E..0x11).
+
+    `FUN_1403A010` switches on `node+0x3C` through the table at 0x14090580
+    (bounds `cmp eax, 0x32`), so each case below is the operator itself:
+      0x0E 0x1403A33E  evaluates both children, `faddp`        -> left + right
+      0x0F 0x1403A314  evaluates both children, `fsubrp st(1)` -> left - right
+      0x10 0x1403A2EA  evaluates both children, `fmulp`        -> left * right
+      0x11 0x1403A2A1  evaluates the RIGHT child first, compares it to the
+           constant at 0x14090560 (0.0) and returns the constant at 0x14090550
+           (1e10) on a zero divisor; otherwise evaluates the left child and
+           `fdiv` -> left / right
+    The comparison tags 6 and 8 use `fcompp` instead, so 0x0F is arithmetic and
+    the earlier note that it returned its second child is withdrawn.
     """
     if node.tag in (21, 24):
         return node.f64
-    if node.tag != 15:
+    if node.tag not in ARITHMETIC_TAGS:
         return None
-    second = _link(nodes, node, 0x14)
-    if second is None:
+    first_index, second_index = _link(nodes, node, 0x10), _link(nodes, node, 0x14)
+    if first_index is None or second_index is None:
         return None
-    target = nodes[second]
-    if target.tag not in (21, 24):
+    state = state or {}
+    if node.tag == 17:
+        divisor = _operand_value(nodes, nodes[second_index], state,
+                                 person_parameters)
+        if divisor is None or not math.isfinite(divisor):
+            return None
+        if divisor == 0:
+            return DIVISION_BY_ZERO
+        dividend = _operand_value(nodes, nodes[first_index], state,
+                                  person_parameters)
+        if dividend is None or not math.isfinite(dividend):
+            return None
+        return dividend / divisor
+    first = _operand_value(nodes, nodes[first_index], state, person_parameters)
+    second = _operand_value(nodes, nodes[second_index], state, person_parameters)
+    if first is None or second is None:
         return None
-    return target.f64
+    if not (math.isfinite(first) and math.isfinite(second)):
+        raise UnsupportedDialogueScript('non-finite arithmetic operand')
+    if node.tag == 14:
+        return first + second
+    if node.tag == 15:
+        return first - second
+    return first * second
 
 
 def _operand_value(nodes, node, state, person_parameters):
@@ -258,8 +288,8 @@ def _operand_value(nodes, node, state, person_parameters):
         if not (math.isfinite(first) and math.isfinite(second)):
             raise UnsupportedDialogueScript('unordered comparison operand')
         return 1.0 if first < second else 0.0
-    if node.tag == 15:
-        return _comparison_value(nodes, node)
+    if node.tag in ARITHMETIC_TAGS:
+        return _arithmetic_value(nodes, node, state, person_parameters)
     if node.tag == 48:
         command = _number(node, 'command ID')
         if command == 0:
@@ -457,6 +487,19 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                 value = right.f64
                 if not isinstance(value, (int, float)) or not math.isfinite(value):
                     raise UnsupportedDialogueScript('state-write value is not finite')
+                state[name] = value
+                state_writes.append((name, value))
+            elif left.tag == 23 and right.tag in ARITHMETIC_TAGS:
+                # `item = <arithmetic>`: the operator case evaluates its
+                # children and the store writes the result.
+                name = _name(left)
+                if name not in WRITABLE_STATE and name not in state:
+                    raise UnsupportedDialogueScript(
+                        'unsupported state write %r' % name)
+                value = _arithmetic_value(nodes, right, state, person_parameters)
+                if value is None:
+                    raise UnsupportedDialogueScript(
+                        'arithmetic operand has no supported value')
                 state[name] = value
                 state_writes.append((name, value))
             elif left.tag == 23 and right.tag == 48:

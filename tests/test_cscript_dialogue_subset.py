@@ -1062,28 +1062,6 @@ def tag15_store_graph():
     ]
 
 
-class TestTag15StaysRefused(unittest.TestCase):
-    """Tag 15 must not be implemented on a guess.
-
-    The packaged record for a tag-15 node carries only the two operand links;
-    the native comparator lives at node+0x3C as a FUNCTION POINTER installed by
-    the constructor (`mov edi,[ebx+0x3C]; jmp edi`), and FUN_1403A010 switches on
-    that pointer. The 1527 experiment established the tag 10/11 sense only and
-    explicitly left tag 15 unimplemented because no supported page traverses it.
-    This test is the guard: a tag-15 store still raises, with a stable reason, so
-    a later refactor cannot silently turn a guess into behaviour.
-    """
-
-    state = {'LastPhrase': 0.0, 'LastAnswer': 0.0,
-             'svet_tipmoney_time_now': 1.0, 'svet_tipmoney_time': 2.0}
-
-    def test_a_tag15_store_is_refused_with_the_named_limit(self):
-        with self.assertRaises(UnsupportedDialogueScript) as caught:
-            evaluate_supported_dialogue(tag15_store_graph(), dict(self.state))
-        self.assertIn('unsupported tag-50 operation 23/15',
-                      str(caught.exception))
-
-
 def call_operand_graph(command=0x04000000, number=40.0):
     """`if RS_GetPersonParameterI("Hero","REPUTATION") > <number>` -> D_Say."""
     nodes = []
@@ -1466,6 +1444,56 @@ class TestNonHeroItemGrantRule(unittest.TestCase):
             nodes, {'LastPhrase': 0.0, 'LastAnswer': 0.0},
             item_grants={('HUSTLER', 'STONE')})
         self.assertEqual(result['state_writes'], (('item', 2.0),))
+
+
+class TestArithmeticOperators(unittest.TestCase):
+    """The native operator cases 0x0E..0x11 are arithmetic, not comparisons.
+
+    `FUN_1403A010` switches on `node+0x3C` through the table at 0x14090580:
+    0x0E `faddp`, 0x0F `fsubrp st(1)`, 0x10 `fmulp`, 0x11 `fdiv` with a zero
+    divisor answered by the constant at 0x14090550 (1e10). The store writes the
+    operator's value.
+    """
+
+    def _graph(self, op, left, right):
+        nodes = []
+
+        def node(kind, value=None, text=None, links=None):
+            entry = SimpleNamespace(tag=kind, f64=value, s=text, dword=links or {})
+            nodes.append(entry)
+            return len(nodes) - 1
+
+        entry = node(49)
+        name = node(23, text=b'item')
+        left_node = node(24, float(left))
+        right_node = node(24, float(right))
+        operator = node(op, links={0x10: ('node', left_node),
+                                   0x14: ('node', right_node)})
+        store = node(50, links={0x10: ('node', name), 0x14: ('node', operator),
+                                0x0C: ('node', None), 0x08: ('node', None)})
+        say_number = node(24, 555.0)
+        say_call = node(48, float(0x01000004),
+                        links={0x18: ('node', say_number)})
+        say_wrapper = node(50)
+        end = node(49)
+        nodes[entry].dword[0x0C] = ('node', store)
+        nodes[store].dword[0x0C] = ('node', say_wrapper)
+        nodes[store].dword[0x08] = ('node', say_wrapper)
+        nodes[say_wrapper].dword.update({0x10: ('node', node(23, text=b'result')),
+                                         0x14: ('node', say_call),
+                                         0x0C: ('node', end),
+                                         0x08: ('node', end)})
+        return nodes
+
+    def test_each_operator_writes_its_value(self):
+        state = {'LastPhrase': 0.0, 'LastAnswer': 0.0, 'item': 0.0}
+        cases = [(14, 7, 2, 9.0), (15, 7, 2, 5.0), (16, 7, 2, 14.0),
+                 (17, 7, 2, 3.5), (17, 7, 0, 1e10)]
+        for op, left, right, expected in cases:
+            result = evaluate_supported_dialogue(
+                self._graph(op, left, right), dict(state))
+            self.assertEqual(result['state_writes'], (('item', expected),), (op, left, right))
+            self.assertEqual(result['phrase_key'], 555)
 
 
 if __name__ == '__main__':
