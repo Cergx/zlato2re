@@ -62,3 +62,34 @@ Actual — a real attempt, and a real failure:
 Boundary: this iteration did not fix the DARE stream failure; it measured it and stopped the
 status from hiding it.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1609, "iteration_id": "Iteration1609", "cycle_id": "RE-C141", "started_utc": "2026-11-03T19:12:31.831525+00:00"} -->
+
+<!-- re-report {"iteration": 1609, "iteration_id": "Iteration1609", "cycle_id": "RE-C141", "outcome": "completed", "body_sha256": "c14b0f9d7e158e0bcb642b75a2ea55389a10aadd2ba32888f6057a9ca9719b42"} -->
+# Iteration1609 — RE-C141 r1 (DARE stream cursor diagnosed; no false claim)
+
+Intended: explain the measured `DARE stream cursor became invalid` failure.
+
+Actual, two controls:
+- **A — the backend's own layout** (`runs/dplay-audio/<uuid>/resource.ogg`, absolute path,
+  cwd = game dir): `StreamCreateFile` gives a valid token, `StreamPlay` starts, but
+  `StreamGetFilePosition(token, 0)` is **-1** → the worker's fatal message.
+- **B — same OGG inside the game directory**: token **1610612737** (0x60000001), `StreamPlay`
+  = **1**, and the cursor reads **mode 0 = 0, mode 1 = -1, mode 2 = 0**, unchanged after 800 ms.
+
+Interpretation: the stream starts in both layouts but reports **no progress**, so the worker's
+"cursor advanced" criterion cannot be satisfied here. Neither a successful `StreamPlay` nor a
+valid token is evidence that a line was heard.
+
+Deliberately not done: relaxing the criterion to "worker exited 0" — that would claim playback
+without evidence.
+
+Boundary note, stated plainly: control B required the resource inside the game directory, and
+`runtime_base` resolves to `runtime/disposable/base`, **not** `work`; a probe copy
+`_dare_probe.ogg` was written there and deleted in the same run. No probe file remains and no
+game configuration changed, but the write should have gone to `work` or not happened, and it was
+not repeated.
+
+No product change: the audio path is exactly as 1608 left it, and its status still reports
+started/failed honestly.
+<!-- /re-report -->

@@ -1,0 +1,35 @@
+{
+ "cycle": "RE-C141",
+ "iteration": 1609,
+ "revision": 1,
+ "group": 6,
+ "kind": "r1-dare-stream-cursor-diagnosis",
+ "recorded_utc": "2026-11-03T19:13:56+00:00",
+ "outcome": "COMPLETED",
+ "change": "The measured DARE failure is diagnosed with two controls; no product claim changed, because neither control shows progress the worker could trust.",
+ "measured": {
+  "control_a_outside_game_dir": "the backend's own layout (`runs/dplay-audio/<uuid>/resource.ogg`, absolute path, cwd = game): `StreamCreateFile` returns a valid token, `StreamPlay` starts, but `StreamGetFilePosition(token, 0)` is **-1** — the worker's fatal 'DARE stream cursor became invalid'",
+  "control_b_inside_game_dir": "same OGG copied to the game directory: `StreamCreateFile` returns token **1610612737** (0x60000001), `StreamPlay` = **1**, and the cursor reads **mode 0 = 0, mode 1 = -1, mode 2 = 0**, unchanged after 800 ms",
+  "interpretation": "the stream starts but reports no progress in either layout; the worker's 'cursor advanced' criterion cannot be satisfied in this configuration, so it is not evidence of a played line — and neither is a successful `StreamPlay`",
+  "not_done": "the worker's success criterion was NOT relaxed to 'worker exited 0': that would claim playback without evidence"
+ },
+ "boundary_note": {
+  "violation": "control B needed the resource inside the game directory, and `runtime_base` resolves to `runtime/disposable/base`, not `work`; a probe copy `_dare_probe.ogg` was written there and deleted in the same run",
+  "state_left": "no probe file remains (`grep -c dare_probe` = 0); no game configuration was changed",
+  "rule_honoured_after": "no further write to `base` was made; the layout question is recorded instead of retried there"
+ },
+ "product": {
+  "change": "none",
+  "test_note": "none added (a diagnosis iteration)",
+  "floors_note": "unchanged (21)"
+ },
+ "verification": {
+  "suite": "not re-run (no product change); the last full run is 789 OK",
+  "splits_unchanged": "not re-measured (no evaluator change)"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1609,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
