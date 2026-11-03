@@ -70,3 +70,26 @@ Actual (binary evidence + arms + measurement):
 - verification: three tests (tribes constant, AddTime gate value, diagnostics retargeted to
   `RS_DelPerson`), corpus pin 266/338/2/1, suite **777 OK** (was 775), floors 55/28.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1594, "iteration_id": "Iteration1594", "cycle_id": "RE-C136", "started_utc": "2026-11-03T09:45:55.627241+00:00"} -->
+
+<!-- re-report {"iteration": 1594, "iteration_id": "Iteration1594", "cycle_id": "RE-C136", "outcome": "completed", "body_sha256": "1c6895811d0d1f8d274bacd89b06c7498a4f7213f747aa8a50a743c806191c6a"} -->
+# Iteration1594 — RE-C136 r1 (item amount as an operand; reply half refusal-free)
+
+Intended: close the last two reply re-entries.
+
+Actual (root cause found + fix + pins):
+- the two refusals came from the **executed ledger arm introduced in 1581**: it read the
+  item amount with `_number` while the packed calls pass a variable. 1593 fixed the
+  *generic* item arm but not the ledger one, so `l9_2.p438_thief_girl` (which writes
+  `mon_1 = 1.0` and then reads it as the amount) still refused.
+- fix: both ledger amounts (transfer and add/remove) now go through `_operand_value`; a
+  missing or non-finite operand still refuses.
+- effect: the thief girl re-entry answers page **16338** (reply 3261) instead of raising,
+  and the whole reply half is now measured at **268 further pages / 338 closes / 0
+  refusals / 1 no-page** over 607 re-entries. The placed corpus stays 352 with zero
+  refusals, and the corpus pin now states that any new refusal is a regression rather than
+  a known limit.
+- verification: one new test pinning the row through the ledger, suite **778 OK**
+  (was 777), floor 11 → 12, `--slice` unchanged.
+<!-- /re-report -->

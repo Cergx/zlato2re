@@ -518,18 +518,25 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                 if move == RS_PERSON_TRANSFER_ALL_ITEMS:
                     raise UnsupportedDialogueScript(
                         'all-items transfer is not enumerable')
+                # The amount is an operand: packaged calls pass a literal in most
+                # places but a variable in five (`mon_1` and friends), and the
+                # native handler reads the script value in either case.
                 if move == RS_PERSON_TRANSFER_ITEM:
                     arguments = _arguments(nodes, right, 4)
                     destination = _string(arguments[1], 'item destination')
                     item = _string(arguments[2], 'item name')
-                    amount = _number(arguments[3], 'item count')
+                    amount = _operand_value(nodes, arguments[3], state,
+                                            person_parameters)
                     sign = 1
                 else:
                     arguments = _arguments(nodes, right, 3)
                     destination = _string(arguments[0], 'item owner')
                     item = _string(arguments[1], 'item name')
-                    amount = _number(arguments[2], 'item count')
+                    amount = _operand_value(nodes, arguments[2], state,
+                                            person_parameters)
                     sign = 1 if move == RS_PERSON_ADD_ITEM else -1
+                if amount is None or not math.isfinite(amount):
+                    raise UnsupportedDialogueScript('item count is not numeric')
                 if amount < 0:
                     raise UnsupportedDialogueScript('negative item count')
                 key = (destination.upper(), item.upper())

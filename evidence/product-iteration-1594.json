@@ -1,0 +1,33 @@
+{
+ "cycle": "RE-C136",
+ "iteration": 1594,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-item-amount-operand",
+ "recorded_utc": "2026-11-03T10:14:34+00:00",
+ "outcome": "COMPLETED",
+ "change": "The last two reply re-entries are joined: the executed item-move ledger read its amount as a number, while the packaged calls pass a variable (`mon_1`). Reading it as an operand makes the reply half of the placed corpus refusal-free.",
+ "root_cause": "the ledger arm introduced in 1581 used `_number(arguments[2])` for `RS_PersonAddItem` and `_number(arguments[3])` for the transfer; the generic arm was fixed in 1593 but the ledger one was not, so a variable amount still refused",
+ "evidence": "`l9_2.p438_thief_girl` at l9_2_1 (165,58) writes `mon_1 = 1.0` in its first run and reads it as the item amount on the re-entry; before the fix the re-entry raised `item count is not numeric`, after it the re-entry answers page 16338 with reply 3261",
+ "product": {
+  "files": ["replay/cs_dialogue.py"],
+  "change": "both ledger amounts (transfer and add/remove) go through `_operand_value`; a missing or non-finite operand still refuses",
+  "test": "tests/test_placed_dialogue.py::test_an_item_amount_read_from_a_variable_reenters pins 8749 -> reply 8750 -> page 16338 with reply 3261 through the executed ledger",
+  "floors": "test_placed_dialogue.py 11 -> 12"
+ },
+ "corpus_measured": {
+  "reply_reentry": "607 re-entries: 268 further pages / 338 closes / 0 refusals / 1 no-page",
+  "placed_pages": "unchanged at 352 with zero refusals",
+  "meaning": "the reply half of the placed corpus has no refusals left; any new refusal is now a regression rather than a known limit"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 778 tests OK (was 777)",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "pins": "corpus split updated to 268/338/no-page-only with the meaning stated"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1594,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

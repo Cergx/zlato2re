@@ -312,5 +312,45 @@ class TestPlacedDialogueViewer(unittest.TestCase):
             overlay_dialogue(tiny, lines, speaker='X', fit_to_content=True)
 
 
+    def test_an_item_amount_read_from_a_variable_reenters(self):
+        """The last reply refusal came from a `RS_PersonAddItem` amount variable.
+
+        `l9_2.p438_thief_girl` at l9_2_1 (165,58) writes `mon_1 = 1.0` in its first
+        run and reads that variable as the item amount on the re-entry; the ledger
+        arm read it as a number and refused. Reading it as an operand resolves the
+        page: 8749 -> reply 8750 -> page 16338 with reply 3261.
+        """
+        from dialogue_entry import (configured_session_inputs, hero_item_counts,
+                                    placed_dialogue_page, placed_person_entry)
+        from save_reader import load_vars, load_world
+
+        saves = os.path.join(os.path.dirname(BASE), 'Saves')
+        _tag, world = load_world(open(os.path.join(saves, 'slot1.sav'), 'rb').read())
+        _count, save_rows = load_vars(world)
+        stored = {name: float(value) for name, value, _flags in save_rows}
+        session = configured_session_inputs('RL_5')
+        common = dict(person_parameters={'REPUTATION': stored['slava']},
+                      item_counts=hero_item_counts(
+                          world, Pak(os.path.join(BASE, 'sdb.pak'))),
+                      hero_sheet_parameters=session['hero_sheet_parameters'],
+                      item_grants=session['item_grants'],
+                      level_persons=level_person_names(self.levels),
+                      dialog_enabled={2: 100.0}, day_night=1.0,
+                      random_seed=12345, days_from_beginning=410732.0)
+        entry = placed_person_entry(self.levels, self.scripts, 'l9_2_1',
+                                    position=(165, 58))
+        self.assertEqual(entry['dialogue_member'],
+                         'scripts\\dialogs\\l9_1\\l9_2.p438_thief_girl.d438.age.cs')
+        first = placed_dialogue_page(self.scripts, entry, save_rows, **common)
+        self.assertEqual(first['phrase_key'], 8749)
+        self.assertEqual(tuple(first['reply_keys']), (8750,))
+        self.assertEqual(first['state_writes'], (('mon_1', 1.0),))
+        second = placed_dialogue_page(
+            self.scripts, entry, save_rows,
+            state_overrides=choose_placed_reply(first, 8750), **common)
+        self.assertEqual(second['phrase_key'], 16338)
+        self.assertEqual(tuple(second['reply_keys']), (3261,))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
