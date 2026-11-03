@@ -1,0 +1,40 @@
+{
+ "cycle": "RE-C132",
+ "iteration": 1581,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-executed-item-move-ledger",
+ "recorded_utc": "2026-11-03T01:06:26+00:00",
+ "outcome": "COMPLETED",
+ "change": "A non-hero owner's item answer is now the item moves the current run has applied: the evaluator executes `RS_PersonTransferItemI` / `RS_PersonAddItem` / `RS_PersonRemoveItem` in graph order into a per-run ledger, so a query placed before a grant sees 0. The last order-dependent row resolves and only the seed-less random rows remain refused.",
+ "static_evidence": {
+  "packaged_shapes": "census of the four move commands: RS_PersonTransferItemI 282 calls of shape (string, string, string, number); RS_PersonAddItem 278 calls of shape (string, string, number); RS_PersonRemoveItem 240 calls of shape (string, string, number); the all-items command has ZERO packaged calls",
+  "argument_meaning": "transfer = (from, to, item, count), add/remove = (owner, item, count) — the count is the fourth or third numeric argument, so a move is additive and a removal subtracts",
+  "ordering": "the move is an effect with no result, so it is applied when the evaluation reaches it; a query that runs first sees the pre-move count"
+ },
+ "product": {
+  "files": ["replay/cs_dialogue.py"],
+  "rule": "item_grants (the packaged census) gates the class; with it, move commands update `run_grants[(owner, item)]`, an all-items transfer or an all-items census entry refuses as `not enumerable`, and a non-hero query answers the ledger count; without the census nothing changes, so the established Kotar inventory contract still raises its own unsupported-inventory error",
+  "tests": [
+   "tests/test_cscript_dialogue_subset.py::TestNonHeroItemGrantRule: census-gated 0, all-items refusal, absent census refusal, and an executed 4-argument transfer setting the count to 2",
+   "tests/test_dialogue_placement.py::test_non_hero_item_owners_follow_the_executed_item_moves now pins all four rows"
+  ],
+  "floors": "cscript_dialogue_subset 45 -> 46"
+ },
+ "corpus_measured": {
+  "with_dialog_enabled": "347/847 -> 348/848; failures 5 -> 4",
+  "resolved_row": "l7_1 (114,78) `L7_1.P419_Radar_Seller` -> page 6292 (reply 12220), because its query runs before the packaged grant of QST_1_0_159",
+  "remaining": "four random ranges with no supplied seed — a caller contract, not a missing rule"
+ },
+ "regressions_caught": "the first arm shape (guessing two/three arguments) broke four Kotar tests and the terminal checkpoint suite with `command has too many arguments`; the measured census fixed the shapes, and scoping the arm to the census context restored the established unsupported-inventory contract",
+ "verification": {
+  "targeted": "95 tests OK across cscript_dialogue_subset and kotar_terminal_checkpoint; 26 placement tests OK",
+  "suite": "python tests/run_all.py TOTAL 762 tests OK (was 761)",
+  "no_runtime_side_effects": "pak and save reads, unit tests only"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1581,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

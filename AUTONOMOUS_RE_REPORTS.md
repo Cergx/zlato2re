@@ -42,3 +42,34 @@ Actual (save evidence + static census + product rule + tests):
   the refusal), a synthetic rule test covers ungranted/granted/all-items/absent
   census, 26 placement tests OK, suite **761 OK** (was 760), floor 44 -> 45.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1581, "iteration_id": "Iteration1581", "cycle_id": "RE-C132", "started_utc": "2026-11-03T00:10:22.286345+00:00"} -->
+
+<!-- re-report {"iteration": 1581, "iteration_id": "Iteration1581", "cycle_id": "RE-C132", "outcome": "completed", "body_sha256": "fae7cd6ec5d26a374c736e24c2a5c78f2a86b1467cb343af7eb06c169a0e2c06"} -->
+# Iteration1581 — RE-C132 r1 (executed item-move ledger)
+
+Intended: close the last order-dependent owner row with a packaged execution-order
+rule rather than a static guess.
+
+Actual (measured call shapes + product rule + tests):
+- census of the four move commands over the package: `RS_PersonTransferItemI` 282
+  calls of shape `(string, string, string, number)`, `RS_PersonAddItem` 278 and
+  `RS_PersonRemoveItem` 240 of shape `(string, string, number)`, and **zero**
+  packaged calls of the all-items command. The trailing number is the item count.
+- the move is an effect with no result, so the evaluator now applies it when it
+  reaches it: `run_grants[(owner, item)]` is incremented or decremented, and a
+  non-hero query answers that ledger. A query that runs before the grant sees 0;
+  an all-items transfer (or an all-items census entry) refuses as not enumerable.
+- the arm is scoped to the census context: without `item_grants` nothing changes,
+  so the established Kotar inventory contract still raises its own
+  unsupported-inventory error.
+- effect: `l7_1 (114,78)` `L7_1.P419_Radar_Seller` pages **6292** (reply 12220) —
+  its query runs before the packaged grant of `QST_1_0_159`. Corpus 347/847 ->
+  **348/848**, failures 5 -> 4, and the remaining four are random ranges with no
+  supplied seed (a caller contract).
+- a real regression was caught and fixed on the way: the first arm guessed two and
+  three arguments and broke four Kotar tests plus the terminal-checkpoint suite
+  with `command has too many arguments`; the measured shapes fixed it.
+- verification: 95 tests OK across the evaluator and checkpoint suites, 26 placement
+  tests OK, full suite **762 OK** (was 761), floor 45 -> 46.
+<!-- /re-report -->

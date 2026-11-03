@@ -422,10 +422,10 @@ class TestDialoguePlacement(unittest.TestCase):
                         pages += 1
             return (sum(1 for g in graphs.values() if g[0] == 'ok'), pages)
 
-        self.assertEqual(measure(None), (343, 843))
-        self.assertEqual(measure({2: 100.0}), (347, 847))
+        self.assertEqual(measure(None), (344, 844))
+        self.assertEqual(measure({2: 100.0}), (348, 848))
         # The native arm normalises a percentage, so 1% and 100% agree.
-        self.assertEqual(measure({2: 1.0}), (347, 847))
+        self.assertEqual(measure({2: 1.0}), (348, 848))
 
     def test_a_second_npc_page_resolves_to_packaged_text(self):
         """Алфей's page is a real page: phrase and replies have packaged text."""
@@ -514,7 +514,7 @@ class TestDialoguePlacement(unittest.TestCase):
                     text = phrase_by_key(phrases, key)
                     if text is None or not text.strip():
                         missing += 1
-        self.assertEqual(pages, 847)
+        self.assertEqual(pages, 848)
         self.assertEqual(missing, 0)
 
     def test_session_state_selects_the_page(self):
@@ -563,7 +563,7 @@ class TestDialoguePlacement(unittest.TestCase):
             page(1.0)
 
     def test_the_remaining_outcomes_are_classified(self):
-        """347 graphs page, 6 answer with no page, 5 hit a named limit.
+        """348 graphs page, 6 answer with no page, 4 hit a named limit.
 
         The split matters: "no page" is the graph's own answer for the state it
         was given, while "unsupported" is a recovered-subset limit. Folding them
@@ -614,9 +614,9 @@ class TestDialoguePlacement(unittest.TestCase):
                 except UnsupportedDialogueScript:
                     graphs[name] = 'unsupported'
         counts_by_kind = Counter(graphs.values())
-        self.assertEqual(counts_by_kind['page'], 347)
+        self.assertEqual(counts_by_kind['page'], 348)
         self.assertEqual(counts_by_kind['no-page'], 6)
-        self.assertEqual(counts_by_kind['unsupported'], 5)
+        self.assertEqual(counts_by_kind['unsupported'], 4)
 
     def test_a_second_npc_dialogue_re_enters(self):
         """The reply path works for a non-Zemfira NPC, end to end.
@@ -924,17 +924,16 @@ class TestDialoguePlacement(unittest.TestCase):
         self.assertEqual(tuple(result['reply_keys']), (3129, 3130))
 
 
-    def test_non_hero_item_owners_follow_the_packaged_grants(self):
-        """A non-hero owner's item answer is the packaged-transfer state.
+    def test_non_hero_item_owners_follow_the_executed_item_moves(self):
+        """A non-hero owner's count is the item moves THIS run has applied.
 
         The save stores no record for a non-party actor (the BT_HERO chunk holds
-        the Hero root record plus the party members), so ownership is what the
-        packaged scripts hand out. `packaged_item_grants` lists the destination
-        pairs of `RS_PersonTransferItemI` / `...AllItemsI` / `RS_PersonAddItem`.
-        Three of the four rows query an item no packaged path grants them, so the
-        count is natively 0 and they page; `L7_1.P419_Radar_Seller` queries an
-        item the package DOES hand it (`QST_1_0_159`), so that row stays
-        order-dependent and keeps the named refusal.
+        the Hero root record plus the party members), so ownership is packaged
+        state. `packaged_item_grants` supplies the census (whether such a move
+        exists at all) and the evaluator applies `RS_PersonTransferItemI` /
+        `RS_PersonAddItem` / `RS_PersonRemoveItem` in graph order, so a query that
+        runs before the grant sees 0. All four rows page; the census stays
+        required, so without it the whole class is fail-closed.
         """
         from cs_dialogue import UnsupportedDialogueScript
         from dialogue_entry import (hero_item_counts, hero_parameters,
@@ -955,6 +954,7 @@ class TestDialoguePlacement(unittest.TestCase):
                       day_night=1.0, item_grants=grants)
         cases = [
             (('l11_2', (74, 66)), 203, (204, 205, 206)),
+            (('l7_1', (114, 78)), 6292, (12220,)),
             (('l7_2', (152, 84)), 15693, (808,)),
             (('l8_1_1', (38, 41)), 9551, (1677, 17094)),
         ]
@@ -965,11 +965,6 @@ class TestDialoguePlacement(unittest.TestCase):
             self.assertEqual(result['phrase_key'], page)
             self.assertEqual(tuple(result['reply_keys']), replies)
 
-        seller = placed_person_entry(self.levels, self.scripts, 'l7_1',
-                                     position=(114, 78))
-        with self.assertRaises(UnsupportedDialogueScript) as caught:
-            placed_dialogue_page(self.scripts, seller, save_rows, **common)
-        self.assertIn('order-dependent', str(caught.exception))
         # Without the census the whole class stays fail-closed.
         without = dict(common)
         without.pop('item_grants')

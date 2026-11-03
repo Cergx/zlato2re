@@ -1363,11 +1363,13 @@ class TestDayOrNightArm(unittest.TestCase):
 
 
 class TestNonHeroItemGrantRule(unittest.TestCase):
-    """A non-hero item answer comes from the packaged-transfer census.
+    """A non-hero item answer is the item moves the run has applied so far.
 
-    With the census the port answers 0 for an (owner, item) pair no packaged
-    script grants, and refuses when one does — the value is then order-dependent
-    graph state. Without the census the whole class stays fail-closed.
+    The census says whether such a move exists at all and gates the class; the
+    evaluator applies `RS_PersonTransferItemI` / `RS_PersonAddItem` /
+    `RS_PersonRemoveItem` in graph order, so a query that runs before the move
+    sees 0. An all-items transfer cannot be enumerated and keeps a named refusal;
+    without the census the class stays fail-closed.
     """
 
     def _graph(self, owner, item):
@@ -1400,27 +1402,70 @@ class TestNonHeroItemGrantRule(unittest.TestCase):
                                          0x08: ('node', end)})
         return nodes
 
-    def test_an_ungranted_pair_is_zero_and_a_granted_pair_refuses(self):
+    def test_the_census_gates_the_class_and_the_run_decides_the_count(self):
         state = {'LastPhrase': 0.0, 'LastAnswer': 0.0}
+        census = {('L11.P528_HUSTLER', 'QST_1_0_44')}
         result = evaluate_supported_dialogue(
             self._graph('L11.P528_Hustler', 'QST_1_0_44'), dict(state),
-            item_grants={('L11.P528_HUSTLER', 'QST_1_0_46')})
+            item_grants=census)
         self.assertEqual(result['state_writes'], (('item', 0.0),))
         self.assertEqual(result['phrase_key'], 333)
         with self.assertRaises(UnsupportedDialogueScript) as caught:
             evaluate_supported_dialogue(
                 self._graph('L11.P528_Hustler', 'QST_1_0_44'), dict(state),
-                item_grants={('L11.P528_HUSTLER', 'QST_1_0_44')})
-        self.assertIn('order-dependent', str(caught.exception))
-        with self.assertRaises(UnsupportedDialogueScript) as caught:
-            evaluate_supported_dialogue(
-                self._graph('L11.P528_Hustler', 'QST_1_0_44'), dict(state),
                 item_grants={('L11.P528_HUSTLER', '*')})
-        self.assertIn('order-dependent', str(caught.exception))
+        self.assertIn('not enumerable', str(caught.exception))
         with self.assertRaises(UnsupportedDialogueScript) as caught:
             evaluate_supported_dialogue(
                 self._graph('L11.P528_Hustler', 'QST_1_0_44'), dict(state))
         self.assertIn('is not the hero', str(caught.exception))
+
+    def test_an_executed_move_before_the_query_sets_the_count(self):
+        """The ledger, not the census, decides the number."""
+        nodes = []
+
+        def node(kind, value=None, text=None, links=None):
+            entry = SimpleNamespace(tag=kind, f64=value, s=text, dword=links or {})
+            nodes.append(entry)
+            return len(nodes) - 1
+
+        entry = node(49)          # tag 49 continuation at index 0
+        say_number = node(24, 444.0)
+        say_call = node(48, float(0x01000004),
+                        links={0x18: ('node', say_number)})
+        say_wrapper = node(50)
+        end = node(49)
+        for text, offset in ((b'MOVE', None),):
+            pass
+        move_args = [node(22, text=t) for t in (b'Hero', b'Hustler', b'STONE')]
+        move_args.append(node(24, 2.0))
+        move_call = node(48, float(0x05000001))
+        for step, arg in enumerate(move_args):
+            nodes[move_call].dword[0x18 + step * 4] = ('node', arg)
+        move = node(50, links={0x10: ('node', node(24, 0.0)),
+                               0x14: ('node', move_call),
+                               0x0C: ('node', None), 0x08: ('node', None)})
+        query_name = node(23, text=b'item')
+        query_call = node(48, float(0x05000002))
+        owner_node = node(22, text=b'Hustler')
+        item_node = node(22, text=b'STONE')
+        query = node(50, links={0x10: ('node', query_name),
+                                0x14: ('node', query_call),
+                                0x0C: ('node', say_wrapper),
+                                0x08: ('node', say_wrapper)})
+        nodes[query_call].dword.update({0x18: ('node', owner_node),
+                                        0x1C: ('node', item_node)})
+        nodes[move].dword[0x0C] = ('node', query)
+        nodes[move].dword[0x08] = ('node', query)
+        nodes[entry].dword[0x0C] = ('node', move)
+        nodes[say_wrapper].dword.update({0x10: ('node', node(23, text=b'result')),
+                                         0x14: ('node', say_call),
+                                         0x0C: ('node', end),
+                                         0x08: ('node', end)})
+        result = evaluate_supported_dialogue(
+            nodes, {'LastPhrase': 0.0, 'LastAnswer': 0.0},
+            item_grants={('HUSTLER', 'STONE')})
+        self.assertEqual(result['state_writes'], (('item', 2.0),))
 
 
 if __name__ == '__main__':

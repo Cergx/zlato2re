@@ -13,6 +13,15 @@ D_QUEST_COMPLETE = 0x07000000
 D_PLAY_SOUND = 0x01000007
 D_CLOSE_DIALOG = 0x01000005
 RS_PERSON_ADD_ITEM = 0x05000004
+RS_PERSON_TRANSFER_ITEM = 0x05000001
+RS_PERSON_TRANSFER_ALL_ITEMS = 0x05000003
+RS_PERSON_REMOVE_ITEM = 0x05000005
+#: The four item moves `RS_GetItemCountI`/`RS_TestPersonHasItem` can observe. A
+#: non-hero owner's count is the number of moves THIS run has applied for that
+#: (owner, item) pair, so the packaged execution order decides it and nothing is
+#: invented; the package census only says whether such a move exists at all.
+ITEM_MOVE_COMMANDS = (RS_PERSON_TRANSFER_ITEM, RS_PERSON_TRANSFER_ALL_ITEMS,
+                      RS_PERSON_ADD_ITEM, RS_PERSON_REMOVE_ITEM)
 RS_STORYLINE_ENABLE = 0x07000004
 RS_STAGE_ENABLE = 0x07000001
 RS_SET_LOCATION_ACCESS = 0x07000008
@@ -367,6 +376,8 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
     reply_keys = []
     audio_commands = []
     state_writes = []
+    run_grants = {}
+    ambiguous_owners = set()
     deferred_commands = []
     item_commands = []
     party_commands = []
@@ -407,6 +418,38 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
             if left_index is None or right_index is None:
                 raise UnsupportedDialogueScript('incomplete tag-50 operation')
             left, right = nodes[left_index], nodes[right_index]
+            if item_grants is not None and right.tag == 48 \
+                    and isinstance(right.f64, (int, float)) \
+                    and not isinstance(right.f64, bool) \
+                    and _number(right, 'command ID') in ITEM_MOVE_COMMANDS:
+                # The packaged shapes are fixed: `RS_PersonTransferItemI` takes
+                # (from, to, item, count), `RS_PersonAddItem` and
+                # `RS_PersonRemoveItem` take (owner, item, count). No packaged
+                # call uses the all-items command, so encountering it refuses
+                # instead of guessing what "all" means for an owner.
+                move = _number(right, 'command ID')
+                if move == RS_PERSON_TRANSFER_ALL_ITEMS:
+                    raise UnsupportedDialogueScript(
+                        'all-items transfer is not enumerable')
+                if move == RS_PERSON_TRANSFER_ITEM:
+                    arguments = _arguments(nodes, right, 4)
+                    destination = _string(arguments[1], 'item destination')
+                    item = _string(arguments[2], 'item name')
+                    amount = _number(arguments[3], 'item count')
+                    sign = 1
+                else:
+                    arguments = _arguments(nodes, right, 3)
+                    destination = _string(arguments[0], 'item owner')
+                    item = _string(arguments[1], 'item name')
+                    amount = _number(arguments[2], 'item count')
+                    sign = 1 if move == RS_PERSON_ADD_ITEM else -1
+                if amount < 0:
+                    raise UnsupportedDialogueScript('negative item count')
+                key = (destination.upper(), item.upper())
+                moved = run_grants.get(key, 0) + sign * amount
+                run_grants[key] = max(0, moved)
+                pc = true_next
+                continue
             if left.tag == 23 and right.tag == 24:
                 name = _name(left)
                 if name not in WRITABLE_STATE and name not in state:
@@ -484,19 +527,19 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                         if not isinstance(item_grants, (set, frozenset)):
                             raise UnsupportedDialogueScript(
                                 'item owner %r is not the hero' % owner)
-                        if key in item_grants \
-                                or (owner.upper(), '*') in item_grants:
+                        if (owner.upper(), '*') in item_grants \
+                                or owner.upper() in ambiguous_owners:
                             raise UnsupportedDialogueScript(
-                                'packaged scripts grant %r to %r in an order-'
-                                'dependent path' % (item, owner))
-                        # Both item commands answer 0 for an item the owner
-                        # never receives: the count is zero, so the presence
-                        # test is false.
-                        value = 0.0
+                                'packaged scripts move all items to %r, so %r is '
+                                'not enumerable' % (owner, item))
+                        value = float(run_grants.get(key, 0))
+                        if command == RS_TEST_PERSON_HAS_ITEM:
+                            value = 1.0 if value > 0 else 0.0
                         state[name] = value
                         state_writes.append((name, value))
                         pc = true_next
                         continue
+
                     if not isinstance(item_counts, dict):
                         raise UnsupportedDialogueScript(
                             'no item count source for %r' % item)
