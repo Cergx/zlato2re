@@ -117,3 +117,32 @@ Actual:
 - verification: suite **790 OK** (was 789), floor 21 → 22, `--slice` unchanged, evaluator splits
   unchanged.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1611, "iteration_id": "Iteration1611", "cycle_id": "RE-C141", "started_utc": "2026-11-03T20:07:38.246783+00:00"} -->
+
+<!-- re-report {"iteration": 1611, "iteration_id": "Iteration1611", "cycle_id": "RE-C141", "outcome": "completed", "body_sha256": "c5d6d3646e820957ea46508783471998e188d2ea8f63459cdb24a9cd502a8b29"} -->
+# Iteration1611 — RE-C141 r2 (audibility is resource-dependent)
+
+Intended: face audibility honestly with the resource in the writable tree.
+
+Actual — a positive control changes the picture:
+- **`Kotar\tak_vot.ogg` (506882 bytes) plays**: `StreamPlay` = 1 and the file cursor advances
+  **0 → 176400** in 900 ms, reproducing iteration 805's record inside `runtime/disposable/work`.
+- five-resource sample: `Canceler\vy_po_delu.ogg` (21666) stays at **0**; `King\pered_toboj.ogg`
+  (152659), `Volxv\privet_paren.ogg` (62583), `Mangaur_Leader\bud_ostorozhen_v_oroge.ogg`
+  (101720) and `Serugen_Marksman_Leader\privet_chuzhak_ty.ogg` (87595) all reach **176400**.
+- so the worker's cursor criterion is **valid** — it fires for four of five sampled resources —
+  and the failure measured in 1608/1609 belongs to the **1607 anchor resource**, not to the
+  backend, the session or the tree.
+- the failing file is a structurally complete Ogg Vorbis (7 pages, last page ends exactly at
+  21666 bytes, 1 channel, 44100 Hz), so this is not truncation the port introduced.
+- API probe: `StreamGetLength` returns **0 for every resource** (not a usable signal) and
+  `IsMusicPlaying()` is **0** before and after `StreamPlay` even for the working ones.
+
+Boundary: every probe copy lived in `runtime/disposable/work/game`; `_dare_probe2.ogg`,
+`_dare_probe3.ogg`, `_dare_batch/` and `_dare_batch2/` were removed in the same runs (verified
+absent). The `base` write from 1609 was not repeated.
+
+No product change: the status already reports started/failed honestly, and nothing here justifies
+claiming playback for the whole corpus.
+<!-- /re-report -->

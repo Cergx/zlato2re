@@ -1,0 +1,41 @@
+{
+ "cycle": "RE-C141",
+ "iteration": 1611,
+ "revision": 2,
+ "group": 6,
+ "kind": "r2-audibility-is-resource-dependent",
+ "recorded_utc": "2026-11-03T20:09:41+00:00",
+ "outcome": "COMPLETED",
+ "change": "Audibility is faced with a positive control: DARE playback DOES work for most packaged voice resources, and the 1607 anchor is the one resource in the sample that DARE does not decode. No product claim changed; the measured facts are recorded.",
+ "measured": {
+  "positive_control": "`Kotar\\\\tak_vot.ogg` (506882 bytes): `StreamPlay` = 1 and `StreamGetFilePosition(token, 0)` advances **0 -> 176400** in 900 ms — the same result iteration 805 recorded, reproduced in the `work` tree",
+  "sample": {
+   "Canceler\\\\vy_po_delu.ogg": "21666 bytes, play=1, pos=**0** (does not advance)",
+   "King\\\\pered_toboj.ogg": "152659 bytes, play=1, pos=176400",
+   "Volxv\\\\privet_paren.ogg": "62583 bytes, play=1, pos=176400",
+   "Mangaur_Leader\\\\bud_ostorozhen_v_oroge.ogg": "101720 bytes, play=1, pos=176400",
+   "Serugen_Marksman_Leader\\\\privet_chuzhak_ty.ogg": "87595 bytes, play=1, pos=176400"
+  },
+  "structure_check": "the failing resource is a structurally complete Ogg Vorbis (7 pages, last page ends exactly at 21666 bytes, 1 channel, 44100 Hz) — so this is not a truncation the port introduced",
+  "api_probe": "`StreamGetLength` returns 0 for every resource, so it is not a usable length signal; `IsMusicPlaying()` is 0 before and after `StreamPlay` even for the working resources",
+  "conclusion": "the worker's file-cursor criterion is VALID (it fires for four of five sampled resources); the failure 1608/1609 measured is specific to the 1607 anchor resource, not to the backend or the environment"
+ },
+ "boundary_note": {
+  "tree_used": "`runtime/disposable/work/game` (the writable tree) for every probe copy; the probe files `_dare_probe2.ogg`, `_dare_probe3.ogg`, `_dare_batch/`, `_dare_batch2/` were removed in the same runs (verified absent)",
+  "base_untouched": "the earlier `base` write from 1609 was not repeated"
+ },
+ "product": {
+  "change": "none",
+  "test_note": "no suite test added: exercising dare.dll needs a 32-bit PowerShell worker and a writable game tree, so this stays a recorded observation rather than a permanent test",
+  "floors_note": "unchanged (22)"
+ },
+ "verification": {
+  "suite": "not re-run (no product change); last full run 790 OK",
+  "splits_unchanged": "not re-measured (no evaluator change)"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1611,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
