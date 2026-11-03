@@ -38,6 +38,12 @@ encoder (so content and encoder are held constant): 0.5 s never reports a positi
 about 2 s (88200 decoded samples), and a byte count is only a PROXY for it: a long
 low-bitrate file could sit below this constant and still play.
 
+Iteration 1620 confirmed the duration reading on the packaged corpus itself: every
+one of the 68 placed references decoded with libsndfile, and the split is exactly a
+duration split — the longest failing resource is **1.678 s** and the shortest
+playing one **2.313 s**, with nothing in between. The constant below is therefore
+kept only because the port does not decode OGG at runtime.
+
 Iteration 1618 refined what "fails" means: the position is not a monotone progress
 signal (`Ra_Town_Smith\a2` reports 46508 once and then 0; `Canceler\vy_po_delu`
 reports 0 and then -1), so a resource below this floor is announced as expected NOT

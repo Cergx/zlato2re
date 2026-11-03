@@ -1,0 +1,40 @@
+{
+ "cycle": "RE-C144",
+ "iteration": 1620,
+ "revision": 1,
+ "group": 6,
+ "kind": "r1-corpus-duration-split-confirmed",
+ "recorded_utc": "2026-11-03T23:44:25+00:00",
+ "outcome": "COMPLETED",
+ "change": "The duration reading is confirmed on the packaged corpus: the split between the 61 playing and 7 failing references is exactly a duration split, with the boundary between 1.678 s and 2.313 s.",
+ "measured": {
+  "method": "every one of the 68 placed references decoded with libsndfile and joined to the 1616 play/fail result",
+  "longest_failing": "`Shurba_Hals_Girlfriend\\\\zdravstvuj_eshe_raz.ogg` — 73996 samples, **1.678 s**",
+  "shortest_playing": "`Canceler\\\\togda_izvinite.ogg` — 102018 samples, **2.313 s**",
+  "failing_set_with_durations": [
+   "Ra_Town_Smith\\\\a2.ogg — 0.53 s",
+   "Ra_Town_Smith\\\\bud_zdorov.ogg — 0.66 s",
+   "NaviaQ\\\\govori.ogg — 0.72 s",
+   "Canceler\\\\vy_po_delu.ogg — 1.01 s",
+   "Low_Rebel_Leader\\\\togda_ty_umresh.ogg — 1.41 s",
+   "Piven\\\\novosti_to_est.ogg — 1.43 s",
+   "Shurba_Hals_Girlfriend\\\\zdravstvuj_eshe_raz.ogg — 1.68 s"
+  ],
+  "conclusion": "no overlap in duration: nothing failing is at or above 1.678 s and nothing playing is at or below 2.313 s, which matches the synthesized boundary (1.6 s fails, 2.0 s plays) and makes the byte constant a documented proxy"
+ },
+ "product": {
+  "change": "replay/dare_audio.py docstring now records the corpus duration split and why the byte constant is kept (the port does not decode OGG at runtime)",
+  "test_note": "no suite test: decoding 68 packaged OGGs would add a runtime dependency (libsndfile) to the suite",
+  "floors_note": "test_placed_dialogue.py stays 22"
+ },
+ "verification": {
+  "suite": "last full run 790 tests OK (this iteration changed a docstring only)",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits_unchanged": "placed entry 352 pages with zero refusals; reply 268 pages / 338 closes / 0 refusals / 1 no-page"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1620,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

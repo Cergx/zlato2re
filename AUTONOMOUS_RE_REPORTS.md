@@ -71,3 +71,35 @@ content and encoder are constant and only duration varies.
 Тесты **790 OK**, `--slice` и сплиты неизменны. Синтезированные тона жили в
 `runtime/disposable/work/game/_dare_synth` и удалены в том же прогоне; остатков `_dare*` нет.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1620, "iteration_id": "Iteration1620", "cycle_id": "RE-C144", "started_utc": "2026-11-03T23:43:46.908519+00:00"} -->
+
+<!-- re-report {"iteration": 1620, "iteration_id": "Iteration1620", "cycle_id": "RE-C144", "outcome": "completed", "body_sha256": "700799a9833a3ac6a5fc6530ebabf807d19f8ad31d92b560ededf8a6738b3861"} -->
+# Iteration1620 — RE-C144 r1 (the corpus split is a duration split)
+
+Intended: check the duration reading against the packaged corpus itself.
+
+Method: every one of the 68 placed references decoded with libsndfile, joined to the 1616
+play/fail result.
+
+| файл | длительность |
+|---|---|
+| `Ra_Town_Smith\a2.ogg` | 0.53 s |
+| `Ra_Town_Smith\bud_zdorov.ogg` | 0.66 s |
+| `NaviaQ\govori.ogg` | 0.72 s |
+| `Canceler\vy_po_delu.ogg` | 1.01 s |
+| `Low_Rebel_Leader\togda_ty_umresh.ogg` | 1.41 s |
+| `Piven\novosti_to_est.ogg` | 1.43 s |
+| `Shurba_Hals_Girlfriend\zdravstvuj_eshe_raz.ogg` | **1.678 s** — самый длинный сбойный |
+| `Canceler\togda_izvinite.ogg` | **2.313 s** — самый короткий играющий |
+
+Перекрытия нет: ни один сбойный не достигает 1.678 с, ни один играющий не опускается до 2.313 с.
+Это согласуется с синтетической границей (1.6 с падает, 2.0 с играет) и окончательно делает
+байтовую константу документированным **прокси**: она сохранена только потому, что порт не
+декодирует OGG во время работы.
+
+Тесты не добавлены: декодирование 68 упакованных OGG добавило бы в набор зависимость от
+libsndfile. `--slice` и сплиты неизменны.
+
+Interval 3/3: review due at this boundary.
+<!-- /re-report -->
