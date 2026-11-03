@@ -1012,5 +1012,74 @@ class TestDialoguePlacement(unittest.TestCase):
         self.assertIn("'INTELLIGENCE'", str(caught.exception))
 
 
+    def test_the_session_inputs_close_every_refusal_except_the_tag15_store(self):
+        """With the session inputs supplied, only the tag-15 store still refuses.
+
+        `RS_GetRandMinMaxI` advances the native LCG whose state lives in the
+        thread block (`0x1406C09F` reads `[eax+0x14]` from the block
+        `0x1406EC31` returns), so a seed is session state and the caller owns it;
+        `RS_GetDaysFromBeginningI` reads the same clock object at vtable +0x18.
+        Supplying both makes four more placed graphs answer, so the last refusal
+        over the whole corpus is the tag-15 store, which needs a runtime
+        observation.
+        """
+        from cs_dialogue import NoDialoguePage
+        from dialogue_entry import (hero_item_counts, hero_parameters,
+                                    packaged_item_grants, placed_dialogue_page)
+        from save_reader import load_vars, load_world
+
+        saves = os.path.join(os.path.dirname(BASE), 'Saves')
+        _tag, world = load_world(open(os.path.join(saves, 'slot1.sav'), 'rb').read())
+        _count, save_rows = load_vars(world)
+        stored = {name: float(value) for name, value, _flags in save_rows}
+        common = dict(person_parameters={'REPUTATION': stored['slava']},
+                      item_counts=hero_item_counts(
+                          world, Pak(os.path.join(BASE, 'sdb.pak'))),
+                      level_persons=level_person_names(self.levels),
+                      dialog_enabled={2: 100.0},
+                      hero_sheet_parameters=hero_parameters(world),
+                      day_night=1.0,
+                      item_grants=packaged_item_grants(self.scripts))
+
+        def measure(**session):
+            pages, failures = 0, []
+            seen = set()
+            for member in self.levels.by_name:
+                if not member.lower().endswith('.sef'):
+                    continue
+                parts = member.replace('/', '\\').split('\\')
+                level = parts[-2] if len(parts) >= 2 else parts[-1][:-4]
+                try:
+                    rows = level_inhabitants(self.levels, level, sef_name=member)
+                except Exception:
+                    continue
+                for row in rows:
+                    try:
+                        entry = placed_person_entry(self.levels, self.scripts, level,
+                                                    position=tuple(row[1]))
+                    except DialogueEntryError:
+                        continue
+                    name = entry['dialogue_member']
+                    if name in seen:
+                        continue
+                    seen.add(name)
+                    try:
+                        placed_dialogue_page(self.scripts, entry, save_rows,
+                                             **common, **session)
+                        pages += 1
+                    except NoDialoguePage:
+                        pass        # the graph's own answer for this state
+                    except Exception as exc:            # noqa: BLE001
+                        failures.append(str(exc))
+            return pages, failures
+
+        pages, failures = measure()
+        self.assertEqual((pages, len(failures)), (348, 4))
+        self.assertTrue(all('random stream source' in text for text in failures))
+        pages, failures = measure(random_seed=12345, days_from_beginning=410732.0)
+        self.assertEqual((pages, len(failures)), (351, 1))
+        self.assertIn('tag-50 operation 23/15', failures[0])
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

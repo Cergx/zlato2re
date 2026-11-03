@@ -1,0 +1,35 @@
+{
+ "cycle": "RE-C132",
+ "iteration": 1582,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-session-input-closure",
+ "recorded_utc": "2026-11-03T01:33:47+00:00",
+ "outcome": "COMPLETED",
+ "change": "No new arm. The remaining four refusals are shown to be one caller-contract class, and the whole placed corpus is pinned in both states: without a seed four graphs refuse with `no random stream source`, with a seed and the day count every graph answers except the tag-15 store.",
+ "static_evidence": {
+  "random_state": "0x1406C09F calls 0x1406EC31 for a block and advances `[eax+0x14]` with `state*0x343FD + 0x269EC3`, then returns `(state>>16) & 0x7FFF`. The state lives in that thread block, not in the save, so a seed is session state and the caller owns it — the C126 decision is confirmed by the state address",
+  "clock": "`RS_GetDaysFromBeginningI` reads the same clock object [0x14088E14] at vtable +0x18, also session state"
+ },
+ "product": {
+  "change": "none",
+  "test_added": "tests/test_dialogue_placement.py::test_the_session_inputs_close_every_refusal_except_the_tag15_store",
+  "asserts": "without a seed: 348 pages and 4 failures, every one containing `random stream source`; with random_seed=12345 and days_from_beginning=410732: 351 pages and exactly 1 failure, `unsupported tag-50 operation 23/15`",
+  "floors": "test_dialogue_placement.py 26 -> 27"
+ },
+ "corpus_measured": {
+  "without_seed": "348 pages / 856, 6 no-page, 4 refusals",
+  "with_seed_and_day_count": "351 pages / 856, 6 no-page, 1 refusal (tag-15 store)",
+  "note": "three of the four seed-dependent graphs page; the fourth was already at its page through another branch once the seed existed"
+ },
+ "verification": {
+  "targeted": "27 placement tests OK",
+  "suite": "python tests/run_all.py TOTAL 763 tests OK (was 762)",
+  "no_runtime_side_effects": "pak and save reads, unit tests only"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1582,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

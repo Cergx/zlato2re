@@ -73,3 +73,28 @@ Actual (measured call shapes + product rule + tests):
 - verification: 95 tests OK across the evaluator and checkpoint suites, 26 placement
   tests OK, full suite **762 OK** (was 761), floor 45 -> 46.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1582, "iteration_id": "Iteration1582", "cycle_id": "RE-C132", "started_utc": "2026-11-03T01:07:04.926710+00:00"} -->
+
+<!-- re-report {"iteration": 1582, "iteration_id": "Iteration1582", "cycle_id": "RE-C132", "outcome": "completed", "body_sha256": "d3a36f3f42c26f2971be729b1b540b182be461ae0f0bd02dfbd3a7c72929b0e0"} -->
+# Iteration1582 — RE-C132 r1 (session-input closure)
+
+Intended: show whether the four remaining refusals are a missing rule or a caller
+contract, without inventing a second class.
+
+Actual (static state address + corpus measurement + one guard):
+- the native random state is NOT save state: `0x1406C09F` calls `0x1406EC31` for a
+  block and advances `[eax+0x14]` (`state*0x343FD + 0x269EC3`), so the LCG lives in
+  that thread block. The C126 decision that a seed is a caller input is thereby
+  confirmed by the state address itself.
+- measured: without a seed the corpus is 348 pages / 856 with four refusals, all of
+  them `no random stream source`. Supplying `random_seed=12345` and
+  `days_from_beginning=410732` gives **351 pages** and exactly **one** refusal over
+  the whole placed corpus — the tag-15 store.
+- so the four rows were never a missing rule: they are the caller-contract class, and
+  the port answers them as soon as a session seed exists.
+- new test pins both states (348/4 and 351/1 with the tag-15 message), 27 placement
+  tests OK, full suite **763 OK** (was 762), floor 26 -> 27.
+
+Interval 3/3: review due at this boundary.
+<!-- /re-report -->
