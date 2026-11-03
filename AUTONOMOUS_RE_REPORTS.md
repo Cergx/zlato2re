@@ -39,3 +39,35 @@ audible playback exists anywhere in this path.
 
 Verification: suite **790 OK**, `--slice` unchanged, evaluator splits unchanged.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1619, "iteration_id": "Iteration1619", "cycle_id": "RE-C144", "started_utc": "2026-11-03T23:12:18.622637+00:00"} -->
+
+<!-- re-report {"iteration": 1619, "iteration_id": "Iteration1619", "cycle_id": "RE-C144", "outcome": "completed", "body_sha256": "01e1c8a684266ab9cd139b7ba60592983ea12534ded65623d1077ca719469892"} -->
+# Iteration1619 — RE-C144 r1 (controlled tones: the boundary is duration, not size)
+
+Intended: test whether the cutoff is a byte count or a duration.
+
+Design: six tones encoded by the **same** encoder (libsndfile OGG/Vorbis, 440 Hz, 44100 Hz mono), so
+content and encoder are constant and only duration varies.
+
+| длительность | байт | 5 мс | 50 мс | 200 мс | 500 мс |
+|---|---|---|---|---|---|
+| 0.5 s | 4564 | 0 | 0 | 0 | 0 |
+| 1.0 s | 5353 | 88200 | 0 | 0 | 0 |
+| 1.6 s | 6302 | 88200 | 0 | 0 | 0 |
+| 2.0 s | 6826 | 88200 | **176400** | 176400 | 176400 |
+| 2.5 s | 7636 | 88200 | **176400** | 176400 | 176400 |
+| 4.0 s | 9820 | 88200 | **176400** | 176400 | 176400 |
+
+Вывод: граница лежит между **1.6 с и 2.0 с** (70560 и 88200 сэмплов), а не между размерами в
+байтах. Все синтезированные файлы намного меньше 34303 байт, которые разделяли упакованный
+корпус, — значит корреляция 1613 по байтам была **прокси**, а не причиной. Длинный файл с низким
+битрейтом может быть меньше 43279 байт и всё равно играть.
+
+Применено: docstring константы теперь описывает измерение по длительности и прямо называет
+`MEASURED_PLAYBACK_FLOOR_BYTES` прокси; статус зрителя говорит
+`measured DARE byte proxy for the ~2 s duration floor`; неиспользуемый импорт убран.
+
+Тесты **790 OK**, `--slice` и сплиты неизменны. Синтезированные тона жили в
+`runtime/disposable/work/game/_dare_synth` и удалены в том же прогоне; остатков `_dare*` нет.
+<!-- /re-report -->

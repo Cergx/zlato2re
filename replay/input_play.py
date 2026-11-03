@@ -6086,12 +6086,10 @@ def play_view_audio(view):
                 % len(finished))
     below = measured_below_floor(references, backend)
     if below:
-        from dare_audio import MEASURED_PLAYBACK_FLOOR_BYTES
-
         return (' (%d voice line(s) started on the DARE worker; %d below the '
-                'measured DARE floor of %d bytes, expected not to report a '
-                'stable position)'
-                % (len(started), below, MEASURED_PLAYBACK_FLOOR_BYTES))
+                'measured DARE byte proxy for the ~2 s duration floor, expected '
+                'not to report a stable position)'
+                % (len(started), below))
     return (' (%d voice line(s) started on the DARE worker; result not yet known)'
             % len(started))
 

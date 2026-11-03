@@ -29,12 +29,19 @@ MEASURED_PLAYBACK_FLOOR_BYTES = 43279
 
 Iteration 1613 played all 68 placed-corpus references through this DLL: 61 reported
 a stable stream position and 7 did not, with **no overlap** — every failing file was
-at or below 34303 bytes (73996 decoded samples, 1.68 s) and every playing file was
-at or above 43279 bytes (102018 samples, 2.31 s). Iteration 1618 refined what "fails"
-means here: the position is not a monotone progress signal (`Ra_Town_Smith\a2` reports
-46508 once and then 0; `Canceler\vy_po_delu` reports 0 and then -1), so a resource
-below this floor is announced as expected NOT to report a stable position — not as
-proof that it was silent.
+at or below 34303 bytes and every playing file at or above 43279 bytes.
+
+Iteration 1619 showed what the real variable is, with SYNTHESIZED tones from one
+encoder (so content and encoder are held constant): 0.5 s never reports a position,
+1.0 s and 1.6 s report 88200 once and then 0, and 2.0 s, 2.5 s and 4.0 s hold
+176400 — all of them far below 34303 bytes. The boundary is therefore a DURATION of
+about 2 s (88200 decoded samples), and a byte count is only a PROXY for it: a long
+low-bitrate file could sit below this constant and still play.
+
+Iteration 1618 refined what "fails" means: the position is not a monotone progress
+signal (`Ra_Town_Smith\a2` reports 46508 once and then 0; `Canceler\vy_po_delu`
+reports 0 and then -1), so a resource below this floor is announced as expected NOT
+to report a stable position — not as proof that it was silent.
 
 This is a measured bound from one corpus, not a property of the format: a smaller
 resource may still play, and the check below only ever ANNOUNCES the risk.

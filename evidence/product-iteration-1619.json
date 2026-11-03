@@ -1,0 +1,39 @@
+{
+ "cycle": "RE-C144",
+ "iteration": 1619,
+ "revision": 1,
+ "group": 6,
+ "kind": "r1-controlled-duration-experiment",
+ "recorded_utc": "2026-11-03T23:42:44+00:00",
+ "outcome": "COMPLETED",
+ "change": "A controlled experiment with synthesized tones proves the boundary is a DURATION of about 2 s, not a byte count: the port's byte floor is now documented as a PROXY and the status says so.",
+ "measured": {
+  "design": "six tones encoded by the same encoder (libsndfile OGG/Vorbis, 440 Hz, 44100 Hz mono), so content and encoder are constant and only duration varies",
+  "results": {
+   "0.5 s (4564 bytes)": "play=1; 5 ms: 0, 50 ms: 0, 200 ms: 0, 500 ms: 0 — never a position",
+   "1.0 s (5353 bytes)": "play=1; 5 ms: 88200, then 0 at 50/200/500 ms",
+   "1.6 s (6302 bytes)": "play=1; 5 ms: 88200, then 0 at 50/200/500 ms",
+   "2.0 s (6826 bytes)": "play=1; 5 ms: 88200, 50/200/500 ms: **176400**",
+   "2.5 s (7636 bytes)": "play=1; 5 ms: 88200, 50/200/500 ms: **176400**",
+   "4.0 s (9820 bytes)": "play=1; 5 ms: 88200, 50/200/500 ms: **176400**"
+  },
+  "conclusion": "the boundary lies between 1.6 s and 2.0 s (70560 and 88200 decoded samples), and every synthesized file is far below the 34303-byte figure that separated the packaged corpus — so the 1613 byte correlation was a proxy, not the cause",
+  "refutation": "a long low-bitrate file could be smaller than 43279 bytes and still play, so `MEASURED_PLAYBACK_FLOOR_BYTES` must be labelled a proxy"
+ },
+ "product": {
+  "change": "replay/dare_audio.py docstring now states the duration finding and calls the constant a proxy; replay/input_play.py status says 'measured DARE byte proxy for the ~2 s duration floor'; the now-unused import was removed",
+  "test": "tests/test_placed_dialogue.py::test_a_placed_page_plays_its_recorded_audio asserts the new wording",
+  "floors_note": "test_placed_dialogue.py stays 22"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 790 tests OK",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits_unchanged": "placed entry 352 pages with zero refusals; reply 268 pages / 338 closes / 0 refusals / 1 no-page",
+  "cleanup": "the synthesized tones lived in `runtime/disposable/work/game/_dare_synth` and were removed in the same run; no `_dare*` leftovers"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1619,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
