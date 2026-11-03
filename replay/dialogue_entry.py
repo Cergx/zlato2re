@@ -258,6 +258,46 @@ def packaged_item_grants(pak_scripts):
     return pairs
 
 
+def apply_item_commands(item_counts, commands):
+    """Apply recorded `RS_PersonAddItem`/transfer moves to the Hero item counts.
+
+    The counts map is what `RS_GetItemCountI` reads (name -> amount), and the
+    packaged moves name their item and amount. Applying them in order is the
+    authored effect the dialogue produced, and it is the only inventory consumer
+    the port can update without inventing a native record: the strict
+    cap-one grant path (`apply_person_item_commands`) accepts only kind 0x19 items
+    with flags 0x28, while the placed corpus moves money (`MON_1_0_1`, kind 0x12),
+    swords (kind 0x00) and quest items with flags 0x80000028.
+
+    A move naming another person is skipped (it is outside the Hero consumer), an
+    unknown item name or a non-numeric amount refuses, and an outgoing move floors
+    at zero.
+    """
+    counts = dict(item_counts or {})
+    for command in commands or ():
+        if not isinstance(command, dict):
+            raise DialogueEntryError('item command is not a record')
+        if command.get('person') != 'Hero':
+            # The counts map is the HERO's inventory; a move naming another
+            # person is outside this consumer (the provider's paired transfer is
+            # the packaged shape `Hero in 1 / L4_1.P308_Provider out 1`).
+            continue
+        name = command.get('reference')
+        if not isinstance(name, str) or not name:
+            raise DialogueEntryError('item command has no item name')
+        amount = command.get('amount')
+        if not isinstance(amount, (int, float)) or isinstance(amount, bool) \
+                or not amount:
+            raise DialogueEntryError('item command amount is not a number')
+        key = name.upper()
+        if key not in counts:
+            raise DialogueEntryError('item %r is not in the Hero counts' % name)
+        direction = command.get('direction', 'in')
+        delta = amount if direction == 'in' else -amount
+        counts[key] = max(0, counts.get(key, 0) + delta)
+    return counts
+
+
 def hero_parameters(world):
     """The saved Hero sheet keyed by the native `RS_GetPersonParameterI` names.
 

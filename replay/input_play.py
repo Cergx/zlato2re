@@ -4498,8 +4498,22 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if next_view.get('trade_panel_requested'):
                 notes.append('requested the trade panel (trade.scr preview)')
             if next_view.get('item_commands'):
-                notes.append('%d authored item change(s)' % len(
-                    next_view['item_commands']))
+                # The Hero side of a recorded move is applied to the counts the
+                # count queries read, so the effect is not only named but owned.
+                applied = None
+                try:
+                    from dialogue_entry import apply_item_commands
+
+                    applied = apply_item_commands(
+                        counts, next_view['item_commands'])
+                except Exception as exc:               # noqa: BLE001
+                    notes.append('%d authored item change(s) (%s)'
+                                 % (len(next_view['item_commands']), exc))
+                if applied is not None:
+                    notes.append('%d authored item change(s), Hero now carries %d'
+                                 % (len(next_view['item_commands']),
+                                    applied.get('MON_1_0_1', 0)))
+                    state['hero_item_counts'] = applied
             if next_view.get('party_commands'):
                 notes.append('%d party change(s)' % len(
                     next_view['party_commands']))

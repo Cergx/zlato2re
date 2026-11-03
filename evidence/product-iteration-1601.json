@@ -1,0 +1,36 @@
+{
+ "cycle": "RE-C139",
+ "iteration": 1601,
+ "revision": 1,
+ "group": 3,
+ "kind": "r1-recorded-effect-owned-by-the-hero",
+ "recorded_utc": "2026-11-03T14:48:16+00:00",
+ "outcome": "COMPLETED",
+ "change": "A recorded placed item move is now applied to the Hero's own inventory counts for the first time: `dialogue_entry.apply_item_commands(counts, commands)` takes the Hero side of a move and skips another person's side, and the viewer applies it after a reply so the count the count-queries read reflects it.",
+ "measured": {
+  "anchor": "`l4_2` (181,131) `l4_1.p308_provider` reply 5546",
+  "recorded_pair": [
+   "{'command_id': 0x05000004, 'person': 'Hero', 'reference': 'MON_1_0_1', 'amount': 1.0, 'direction': 'in'}",
+   "{'command_id': 0x05000005, 'person': 'L4_1.P308_Provider', 'reference': 'MON_1_0_1', 'amount': 1.0, 'direction': 'out'}"
+  ],
+  "applied": "Hero money 64846 -> 64847.0; the input map is not mutated; an outgoing move floors at zero",
+  "refusal": "an item the Hero does not carry (SWR_1_02_1, the commander's kind-0x00 grant) refuses instead of inventing a count",
+  "why_not_the_strict_binding": "`apply_person_item_commands` accepts only kind 0x19 flags 0x28 limit 1 records; the placed corpus moves money (kind 0x12), swords (kind 0x00) and quest items with flags 0x80000028, so the counts consumer is the only one the recorded shapes can reach",
+  "transfer_side_command_id": "0x05000005, distinct from the 0x05000004 add — measured, not assumed"
+ },
+ "product": {
+  "change": "replay/dialogue_entry.py `apply_item_commands`; replay/input_play.py reply handler applies the Hero side and records it in `state['hero_item_counts']`",
+  "test": "tests/test_placed_dialogue.py::test_a_recorded_hero_item_effect_is_applied_to_the_hero_counts",
+  "floors": "test_placed_dialogue.py 15 -> 16"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 784 tests OK (was 783)",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits_unchanged": "placed entry 352 pages with zero refusals; reply 268 pages / 338 closes / 0 refusals / 1 no-page"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1601,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

@@ -480,5 +480,61 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         self.assertIsInstance(page['party_commands'], tuple)
 
 
+    def test_a_recorded_hero_item_effect_is_applied_to_the_hero_counts(self):
+        """The provider's reply moves one coin to the Hero; the consumer applies it.
+
+        `l4_2` (181,131) `l4_1.p308_provider` reply 5546 records the packaged pair
+        `Hero in 1 MON_1_0_1` and `L4_1.P308_Provider out 1 MON_1_0_1`. The Hero
+        counts consumer takes the Hero side (64846 -> 64847) and skips the other
+        person's move, which belongs to a different inventory.
+        """
+        from dialogue_entry import (apply_item_commands,
+                                    configured_session_inputs, hero_item_counts,
+                                    placed_dialogue_page, placed_person_entry)
+        from save_reader import load_vars, load_world
+
+        saves = os.path.join(os.path.dirname(BASE), 'Saves')
+        _tag, world = load_world(open(os.path.join(saves, 'slot1.sav'), 'rb').read())
+        _count, save_rows = load_vars(world)
+        stored = {name: float(value) for name, value, _flags in save_rows}
+        session = configured_session_inputs('RL_5')
+        counts = hero_item_counts(world, self.sdb)
+        self.assertEqual(counts['MON_1_0_1'], 64846)
+        entry = placed_person_entry(self.levels, self.scripts, 'l4_2',
+                                    position=(181, 131))
+        common = dict(person_parameters={'REPUTATION': stored['slava']},
+                      item_counts=counts, level_persons=level_person_names(self.levels),
+                      hero_sheet_parameters=session['hero_sheet_parameters'],
+                      item_grants=session['item_grants'],
+                      dialog_enabled={2: 100.0}, day_night=1.0,
+                      random_seed=12345, days_from_beginning=410732.0)
+        first = placed_dialogue_page(self.scripts, entry, save_rows, **common)
+        page = placed_dialogue_page(
+            self.scripts, entry, save_rows,
+            state_overrides=choose_placed_reply(first, 5546), **common)
+        self.assertEqual(page['item_commands'], (
+            {'command_id': 0x05000004, 'person': 'Hero', 'reference': 'MON_1_0_1',
+             'amount': 1.0, 'direction': 'in'},
+            {'command_id': 0x05000005, 'person': 'L4_1.P308_Provider',
+             'reference': 'MON_1_0_1', 'amount': 1.0, 'direction': 'out'},
+        ))
+        applied = apply_item_commands(counts, page['item_commands'])
+        self.assertEqual(applied['MON_1_0_1'], 64847.0)
+        # The input map is not mutated, and an outgoing move floors at zero.
+        self.assertEqual(counts['MON_1_0_1'], 64846)
+        emptied = apply_item_commands({'MON_1_0_1': 0}, ({
+            'command_id': 0x05000004, 'person': 'Hero',
+            'reference': 'MON_1_0_1', 'amount': 2.0, 'direction': 'out'},))
+        self.assertEqual(emptied['MON_1_0_1'], 0)
+        # An item the Hero does not carry refuses instead of inventing a count.
+        from dialogue_entry import DialogueEntryError
+
+        with self.assertRaises(DialogueEntryError):
+            apply_item_commands(counts, ({
+                'command_id': 0x05000004, 'person': 'Hero',
+                'reference': 'SWR_1_02_1', 'amount': 1.0,
+                'direction': 'in'},))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
