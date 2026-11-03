@@ -1,0 +1,31 @@
+{
+ "cycle": "RE-C135",
+ "iteration": 1589,
+ "revision": 1,
+ "group": 6,
+ "kind": "r1-reply-reentry-outcome",
+ "recorded_utc": "2026-11-03T07:08:57+00:00",
+ "outcome": "COMPLETED",
+ "change": "The reply re-entry half is joined with its real outcome instead of a non-null check: reply 2063 of `l1.p618_svet_1zav` writes the two native variables (`LastPhrase` 2061.0, `LastAnswer` 2063.0) and the next evaluation re-enters and CLOSES the conversation (no phrase, no replies). The same values come out through the viewer's own entry point, and none of it needs Tk focus.",
+ "measured": {
+  "first_page": "page 2061, replies (2063,)",
+  "reentry_state": "{'LastPhrase': 2061.0, 'LastAnswer': 2063.0} — exactly the two values the server writes on a reply (0x14043AA7 sets LastAnswer through [0x1407F9A0] vtable +0x1C, then 0x14043220 sets LastPhrase)",
+  "second_evaluation": "no phrase and no replies — the re-entry ends the conversation, so the viewer's `next_view is None` branch is the correct one for this row",
+  "viewer_entry": "`placed_view_at_player_pixels` with `session_inputs` gives the same page 2061, so the function-level join and the viewer agree"
+ },
+ "product": {
+  "change": "none (test iteration)",
+  "test": "tests/test_placed_dialogue.py::test_the_reply_reentry_closes_without_tk_focus replaces the earlier non-null assertion and pins the re-entry state and the close",
+  "floors": "unchanged (test replaced one-for-one)"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 768 tests OK",
+  "slice": "`python replay/input_play.py --slice` still prints the l93_4 guardian page 10082 with replies [10086, 568] and writes its placed frame",
+  "no_tk_focus_needed": "the whole path is plain function calls; the 1588 window limitation does not apply"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1589,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

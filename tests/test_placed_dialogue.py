@@ -223,28 +223,45 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         self.assertIn("'INTELLIGENCE'", str(caught.exception))
 
 
-    def test_the_reply_path_reenters_with_the_session_inputs(self):
-        """The reply handler reopens with the full session, exactly as TALK does.
+    def test_the_reply_reentry_closes_without_tk_focus(self):
+        """Reply 2063 re-enters the graph with the native variables and closes.
 
-        `choose_placed_reply_by_number` calls `choose_placed_reply` and then
-        `open_placed_dialogue_at` with `configured_session_inputs`; this drives
-        the same two functions for the row whose page needs the Hero sheet, so a
-        cutover that drops the session on reentry fails here.
+        `choose_placed_reply` returns the two values the server writes on a reply
+        (`LastPhrase` = the page's phrase, `LastAnswer` = the chosen key), and the
+        next evaluation re-enters with them. For `l1.p618_svet_1zav` that re-entry
+        ends the conversation: no phrase and no replies. Driving it through the
+        viewer's own functions needs no Tk focus, which is what the 1588 window
+        attempt could not guarantee.
         """
-        from dialogue_entry import configured_session_inputs
+        from dialogue_entry import (configured_session_inputs,
+                                    placed_dialogue_page, placed_person_entry)
 
         session = configured_session_inputs('RL_5')
-        pixels = (276 * 12, 114 * 9)
-        first = placed_view_at_player_pixels(
-            self.levels, self.scripts, self.texts, 'l1_3', pixels,
-            self.save_rows, self.counts, self.persons, session_inputs=session)
+        save_rows = self.save_rows
+        stored = self.stored
+        entry = placed_person_entry(self.levels, self.scripts, 'l1_3',
+                                    position=(276, 114))
+        common = dict(person_parameters=self.parameters, item_counts=self.counts,
+                      hero_sheet_parameters=session['hero_sheet_parameters'],
+                      item_grants=session['item_grants'],
+                      level_persons=session['level_persons'],
+                      dialog_enabled={2: 100.0}, day_night=1.0,
+                      random_seed=12345, days_from_beginning=410732.0)
+        first = placed_dialogue_page(self.scripts, entry, save_rows, **common)
         self.assertEqual(first['phrase_key'], 2061)
         self.assertEqual(tuple(first['reply_keys']), (2063,))
         reentry = choose_placed_reply(first, 2063)
-        second = placed_view_at_player_pixels(
-            self.levels, self.scripts, self.texts, 'l1_3', pixels,
-            self.save_rows, self.counts, self.persons, session_inputs=session)
-        self.assertIsNotNone(reentry)
+        self.assertEqual(reentry, {'LastPhrase': 2061.0, 'LastAnswer': 2063.0})
+        second = placed_dialogue_page(self.scripts, entry, save_rows,
+                                      state_overrides=reentry, **common)
+        self.assertIsNone(second['phrase_key'])
+        self.assertEqual(tuple(second['reply_keys']), ())
+        # The same values through the viewer's own entry point agree.
+        view = placed_view_at_player_pixels(
+            self.levels, self.scripts, self.texts, 'l1_3', (276 * 12, 114 * 9),
+            save_rows, self.counts, self.persons, session_inputs=session)
+        self.assertEqual(view['phrase_key'], 2061)
+        self.assertEqual(stored['slava'], 47.0)
 
     def test_the_phrase_loader_opens_the_sdb_pak_when_the_viewer_passes_none(self):
         """The PORT_ONLY bootstrap passes no sdb pak; the loader must cope.
