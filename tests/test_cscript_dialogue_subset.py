@@ -1534,6 +1534,74 @@ class TestArithmeticCensus(unittest.TestCase):
         self.assertNotIn(18, nodes_by_tag)
 
 
+class TestScriptCreatedVariables(unittest.TestCase):
+    """A script write may create a variable, like the native manager.
+
+    The packaged repeat flags (`L10_ruler_povtor`, `L10_smith_povtor`, `uznik1`,
+    `L11_ruler_povtor`, `L06_P16_Witch_povtor1`) are written and read inside their
+    own graphs and none is in the save, so the first visit must create the value
+    for the second visit to see it. A name that is not an identifier still refuses.
+    """
+
+    def test_the_second_visit_reads_the_created_value(self):
+        nodes = []
+
+        def node(kind, value=None, text=None, links=None):
+            entry = SimpleNamespace(tag=kind, f64=value, s=text, dword=links or {})
+            nodes.append(entry)
+            return len(nodes) - 1
+
+        entry = node(49)
+        write = node(50)
+        name = node(23, text=b'L10_ruler_povtor')
+        value = node(24, 1.0)
+        compare = node(7)
+        read = node(23, text=b'L10_ruler_povtor')
+        zero = node(24, 0.0)
+        then_say = node(50)
+        else_say = node(50)
+        end = node(49)
+        nodes[entry].dword[0x0C] = ('node', write)
+        nodes[write].dword.update({0x10: ('node', name), 0x14: ('node', value),
+                                   0x0C: ('node', compare),
+                                   0x08: ('node', compare)})
+        nodes[compare].dword.update({0x10: ('node', read), 0x14: ('node', zero),
+                                     0x0C: ('node', then_say),
+                                     0x08: ('node', else_say)})
+        for branch, key in ((then_say, 901.0), (else_say, 902.0)):
+            number = node(24, key)
+            say = node(48, float(0x01000004), links={0x18: ('node', number)})
+            nodes[branch].dword.update({0x10: ('node', node(23, text=b'result')),
+                                        0x14: ('node', say),
+                                        0x0C: ('node', end),
+                                        0x08: ('node', end)})
+        result = evaluate_supported_dialogue(nodes, {'LastPhrase': 0.0,
+                                                     'LastAnswer': 0.0})
+        self.assertEqual(result['state_writes'], (('L10_ruler_povtor', 1.0),))
+        self.assertEqual(result['phrase_key'], 902)   # written 1.0 != 0.0
+
+    def test_a_name_that_is_not_an_identifier_still_refuses(self):
+        nodes = []
+
+        def node(kind, value=None, text=None, links=None):
+            entry = SimpleNamespace(tag=kind, f64=value, s=text, dword=links or {})
+            nodes.append(entry)
+            return len(nodes) - 1
+
+        entry = node(49)
+        write = node(50)
+        end = node(49)
+        nodes[entry].dword[0x0C] = ('node', write)
+        nodes[write].dword.update({0x10: ('node', node(23, text=b'bad name!')),
+                                   0x14: ('node', node(24, 1.0)),
+                                   0x0C: ('node', end),
+                                   0x08: ('node', end)})
+        with self.assertRaises(UnsupportedDialogueScript) as caught:
+            evaluate_supported_dialogue(nodes, {'LastPhrase': 0.0,
+                                                'LastAnswer': 0.0})
+        self.assertIn('unsupported state write', str(caught.exception))
+
+
 class TestUnmodelledCommandDiagnostics(unittest.TestCase):
     """An unmodelled command names itself instead of failing on its arguments.
 

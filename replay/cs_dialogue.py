@@ -5,6 +5,7 @@ state, cycle, or record shapes fail closed rather than falling back to captures.
 """
 
 import math
+import re
 
 
 D_SAY = 0x01000004
@@ -214,6 +215,27 @@ def _person_parameter_value(parameter, person_parameters):
         raise UnsupportedDialogueScript(
             'person parameter %r is not a finite number' % parameter)
     return float(value)
+
+
+WRITE_NAME = re.compile(r'[A-Za-z_][A-Za-z0-9_]*\Z')
+
+
+def _check_write_name(name, state):
+    """A script write may create a variable, as the native manager does.
+
+    The packaged graphs write-and-read their own repeat flags
+    (`L10_ruler_povtor` twice each in `l10_ruler`, `L10_smith_povtor` in
+    `l10_1_smith`, `uznik1` four times in `uznik`), and none of those names is in
+    the save: the first visit writes the flag and the second visit reads it, which
+    only works if the write creates the value. So a syntactically plausible
+    variable name is accepted whether or not the save carries it, and the write is
+    recorded in `state` exactly like a saved variable. A name that is not an
+    identifier is still refused.
+    """
+    if name in state or name in WRITABLE_STATE:
+        return
+    if not WRITE_NAME.match(name or ''):
+        raise UnsupportedDialogueScript('unsupported state write %r' % name)
 
 
 ARITHMETIC_TAGS = (14, 15, 16, 17)
@@ -496,8 +518,7 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                 continue
             if left.tag == 23 and right.tag == 24:
                 name = _name(left)
-                if name not in WRITABLE_STATE and name not in state:
-                    raise UnsupportedDialogueScript('unsupported state write %r' % name)
+                _check_write_name(name, state)
                 value = right.f64
                 if not isinstance(value, (int, float)) or not math.isfinite(value):
                     raise UnsupportedDialogueScript('state-write value is not finite')
@@ -507,9 +528,7 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                 # `item = <arithmetic>`: the operator case evaluates its
                 # children and the store writes the result.
                 name = _name(left)
-                if name not in WRITABLE_STATE and name not in state:
-                    raise UnsupportedDialogueScript(
-                        'unsupported state write %r' % name)
+                _check_write_name(name, state)
                 value = _arithmetic_value(nodes, right, state, person_parameters)
                 if value is None:
                     raise UnsupportedDialogueScript(

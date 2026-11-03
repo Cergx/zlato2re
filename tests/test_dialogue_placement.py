@@ -1088,11 +1088,11 @@ class TestDialoguePlacement(unittest.TestCase):
         """Every placed page's replies are re-entered and classified.
 
         Measured over the 352 placed pages with the session inputs: 607 reply
-        re-entries give 261 further pages, 328 conversations that close, 17
+        re-entries give 263 further pages, 334 conversations that close, 9
         refusals and 1 no-page answer. The refusals are the honest residual —
-        unmodelled commands (`RS_SetPersonParameterI`, `RS_SetTribesRelation`),
-        variables the save does not carry, and non-numeric item counts — so a
-        change of that number means a change of coverage.
+        unmodelled commands (`RS_SetPersonParameterI`, `RS_SetTribesRelation`,
+        `RS_AddTime`) and non-numeric item counts — so a change of that number
+        means a change of coverage.
         """
         from collections import Counter
 
@@ -1153,8 +1153,8 @@ class TestDialoguePlacement(unittest.TestCase):
                         tally['no-page'] += 1
                     except Exception:                   # noqa: BLE001
                         tally['refused'] += 1
-        self.assertEqual(dict(tally), {'page': 261, 'close': 328,
-                                       'refused': 17, 'no-page': 1})
+        self.assertEqual(dict(tally), {'page': 263, 'close': 334,
+                                       'refused': 9, 'no-page': 1})
 
 
 if __name__ == '__main__':

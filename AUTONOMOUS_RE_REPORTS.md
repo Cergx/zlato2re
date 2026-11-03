@@ -60,3 +60,29 @@ Actual (measurement + two real fixes + pins):
   coverage cannot pass silently.
 - verification: suite **771 OK** (was 768), floors 49/28.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1591, "iteration_id": "Iteration1591", "cycle_id": "RE-C135", "started_utc": "2026-11-03T07:38:52.476612+00:00"} -->
+
+<!-- re-report {"iteration": 1591, "iteration_id": "Iteration1591", "cycle_id": "RE-C135", "outcome": "completed", "body_sha256": "f09e19142950e6f3811622c5d9d9d644c9ba804c8aac8b6ac8645f908dd116f8"} -->
+# Iteration1591 — RE-C135 r1 (script-created variables)
+
+Intended: close the ten reply re-entries that refused with `unsupported state write`.
+
+Actual (packaged evidence + product rule + pins):
+- measured: the five names are written **and read inside their own graphs** —
+  `L10_ruler_povtor` 2 writes / 2 reads in `l10_ruler`, `L10_smith_povtor` 2/2 in
+  `l10_1_smith`, `L11_ruler_povtor` 2/2 in `l11_ruler`, `uznik1` 4/4 in `uznik`,
+  `L06_P16_Witch_povtor1` 2/2 in `l0.p473_izergil`. None of them is in slot1's 945
+  variables, exact or case-insensitive.
+- so the first visit must create the value: the second visit reads the flag the first
+  visit wrote. Refusing the write made those dialogues unreachable rather than unknown.
+- rule (`_check_write_name`): existing names are written as before, any other
+  syntactically valid identifier is created, and a name that is not an identifier still
+  refuses with the same message.
+- effect: reply re-entries 261/328/**17**/1 -> **263 further pages / 334 closes /
+  9 refusals / 1 no-page**; the placed corpus itself stays 352 pages with zero refusals.
+- residual named: `RS_SetPersonParameterI` ×3, `RS_SetTribesRelation` ×3, `RS_AddTime` ×1,
+  non-numeric item counts ×2.
+- verification: one new test class (creation visible to a later read; non-identifier still
+  refuses), corpus pin updated with the reason, suite **773 OK** (was 771), floors 49/51.
+<!-- /re-report -->

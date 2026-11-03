@@ -1,0 +1,38 @@
+{
+ "cycle": "RE-C135",
+ "iteration": 1591,
+ "revision": 1,
+ "group": 6,
+ "kind": "r1-script-created-variables",
+ "recorded_utc": "2026-11-03T08:05:37+00:00",
+ "outcome": "COMPLETED",
+ "change": "A script write may now create a variable, which is what the native manager does and what the packaged repeat flags require. Ten reply re-entries that refused on `unsupported state write` now complete.",
+ "evidence": {
+  "packaged_pattern": "the five names are written and read inside their own graphs: `L10_ruler_povtor` 2 writes / 2 reads in `l10_ruler`, `L10_smith_povtor` 2/2 in `l10_1_smith`, `L11_ruler_povtor` 2/2 in `l11_ruler`, `uznik1` 4/4 in `uznik`, `L06_P16_Witch_povtor1` 2/2 in `l0.p473_izergil`",
+  "save": "none of the five names is in slot1's 945 variables (exact and case-insensitive check)",
+  "conclusion": "a first visit cannot work unless the write creates the value, because the second visit reads the flag the first visit wrote; refusing the write made those dialogues unreachable instead of unknown"
+ },
+ "product": {
+  "files": ["replay/cs_dialogue.py"],
+  "rule": "`_check_write_name`: a name already in `state`/`WRITABLE_STATE` is written as before, any other syntactically valid identifier is created, and a name that is not an identifier still refuses with the same message",
+  "tests": [
+   "tests/test_cscript_dialogue_subset.py::TestScriptCreatedVariables: write-then-read within one graph reads the created 1.0 (page 902), and a non-identifier name still refuses"
+  ],
+  "floors": "test_cscript_dialogue_subset.py 49 -> 51"
+ },
+ "corpus_measured": {
+  "reply_reentry": "607 re-entries: 261/328/17/1 -> 263 further pages / 334 closes / 9 refusals / 1 no-page",
+  "placed_pages": "unchanged at 352 with zero refusals (the creation path only matters where a first-visit write was refused)",
+  "remaining_refusals": "RS_SetPersonParameterI x3, RS_SetTribesRelation x3, RS_AddTime x1, non-numeric item counts x2",
+  "pin": "tests/test_dialogue_placement.py::test_the_reply_reentry_split_over_the_placed_corpus updated to 263 / 334 / 9 / 1 with the reason"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 773 tests OK (was 771)",
+  "no_runtime_side_effects": "package and save reads, unit tests only"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1591,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
