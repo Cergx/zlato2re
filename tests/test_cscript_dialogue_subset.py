@@ -1496,5 +1496,43 @@ class TestArithmeticOperators(unittest.TestCase):
             self.assertEqual(result['phrase_key'], 555)
 
 
+class TestArithmeticCensus(unittest.TestCase):
+    """The packaged operator surface, so a repack cannot shrink it silently.
+
+    Measured over all 4485 `.cs` members: tag 14 has 157 nodes in 83 members,
+    tag 15 has 344 in 118, tags 16 and 17 have one each, and tags 13/18 have no
+    packaged node at all — so the implemented family covers every packaged
+    operator. Reachability is a separate fact: the placed corpus evaluates tag 15
+    twenty-three times, tags 16 and 17 once each, and tag 14 never, which is why
+    the sum arm has a synthetic test and no placed page to observe it.
+    """
+
+    def test_the_packaged_operator_nodes_and_members(self):
+        from cs_reader import read_cs
+        from pak_reader import Pak
+
+        import os
+        from automation.host_paths import resolve_host_path
+
+        base = os.fspath(resolve_host_path('pak_data_dir', must_exist=True))
+        scripts = Pak(os.path.join(base, 'scripts.pak'))
+        nodes_by_tag, members_by_tag = {}, {}
+        for name in scripts.by_name:
+            if not name.lower().endswith('.cs'):
+                continue
+            parsed = read_cs(scripts.read(name))
+            local = {}
+            for node in parsed['nodes']:
+                if 13 <= node.tag <= 18:
+                    local[node.tag] = local.get(node.tag, 0) + 1
+            for tag, count in local.items():
+                nodes_by_tag[tag] = nodes_by_tag.get(tag, 0) + count
+                members_by_tag[tag] = members_by_tag.get(tag, 0) + 1
+        self.assertEqual(nodes_by_tag, {14: 157, 15: 344, 16: 1, 17: 1})
+        self.assertEqual(members_by_tag, {14: 83, 15: 118, 16: 1, 17: 1})
+        self.assertNotIn(13, nodes_by_tag)
+        self.assertNotIn(18, nodes_by_tag)
+
+
 if __name__ == '__main__':
     unittest.main()

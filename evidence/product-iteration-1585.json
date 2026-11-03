@@ -1,0 +1,33 @@
+{
+ "cycle": "RE-C133",
+ "iteration": 1585,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-operator-surface-census",
+ "recorded_utc": "2026-11-03T04:50:01+00:00",
+ "outcome": "COMPLETED",
+ "change": "The packaged operator surface is measured and pinned, and the one reachability gap is recorded: the implemented family covers every packaged operator, but the sum arm (tag 14) has no placed page that observes it.",
+ "census": {
+  "packaged_nodes": {"14": 157, "15": 344, "16": 1, "17": 1},
+  "packaged_members": {"14": 83, "15": 118, "16": 1, "17": 1},
+  "absent_tags": "tags 13 and 18 have ZERO packaged nodes, so nothing is missing from the implemented family",
+  "evaluated_by_placed_corpus": {"15": 23, "16": 1, "17": 1, "14": 0},
+  "relevance": "the sum arm is packaged in 83 members but never evaluated from a placed entry, which is why it is covered by a synthetic test rather than a placed page; a future graph can reach it without a placed-side observation"
+ },
+ "product": {
+  "change": "none",
+  "test_added": "tests/test_cscript_dialogue_subset.py::TestArithmeticCensus",
+  "asserts": "the exact node and member counts per tag, and that tags 13/18 carry no packaged node",
+  "floors": "test_cscript_dialogue_subset.py 46 -> 47"
+ },
+ "verification": {
+  "targeted": "census test OK",
+  "suite": "python tests/run_all.py TOTAL 765 tests OK (was 764)",
+  "no_runtime_side_effects": "package reads and a corpus evaluation only"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1585,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

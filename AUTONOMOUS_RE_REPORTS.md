@@ -77,3 +77,25 @@ Actual (product wiring + consumer test + CLI run):
   function that handler calls, and the CLI slice consumer was run for real.
 - verification: 8 placed-dialogue tests OK, full suite **764 OK** (was 763), floor 7 -> 8.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1585, "iteration_id": "Iteration1585", "cycle_id": "RE-C133", "started_utc": "2026-11-03T04:24:15.837089+00:00"} -->
+
+<!-- re-report {"iteration": 1585, "iteration_id": "Iteration1585", "cycle_id": "RE-C133", "outcome": "completed", "body_sha256": "53bcbcf19a8698f1f0921b1727b68266c86f01a770ff8c39577920313884427d"} -->
+# Iteration1585 — RE-C133 r1 (operator surface census)
+
+Intended: make the coverage claim for the new arithmetic family exact instead of
+implied by a zero-refusal corpus count.
+
+Actual (census + pin; no product change):
+- over all packaged `.cs` members: tag 14 has **157 nodes in 83 members**, tag 15 has
+  **344 in 118**, tags 16 and 17 have **one each**, and tags **13 and 18 have no
+  packaged node at all** — so the implemented family covers every packaged operator
+  and nothing is silently missing.
+- reachability is a different fact and it is now recorded: the placed corpus evaluates
+  tag 15 **23 times**, tags 16 and 17 **once each**, and tag 14 **never**. The sum arm
+  is packaged widely but has no placed page that observes it, which is why it is
+  covered by a synthetic test rather than by a placed acceptance.
+- pinned in `TestArithmeticCensus` (node counts, member counts, absence of 13/18) so a
+  repack or a member change becomes visible.
+- verification: census test OK, full suite **765 OK** (was 764), floor 46 -> 47.
+<!-- /re-report -->
