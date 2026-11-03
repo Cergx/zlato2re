@@ -13,6 +13,10 @@ D_QUEST_COMPLETE = 0x07000000
 D_PLAY_SOUND = 0x01000007
 D_CLOSE_DIALOG = 0x01000005
 RS_PERSON_ADD_ITEM = 0x05000004
+#: `RS_PassToTradePanel` (0x0700000D, handler 0x14041558) takes no arguments and
+#: only opens the trade window, so the port records the request as an effect and
+#: invents no trade state.
+RS_PASS_TO_TRADE_PANEL = 0x0700000D
 RS_PERSON_TRANSFER_ITEM = 0x05000001
 RS_PERSON_TRANSFER_ALL_ITEMS = 0x05000003
 RS_PERSON_REMOVE_ITEM = 0x05000005
@@ -88,6 +92,16 @@ RS_TEST_HERO_PARTY_NAME = 0x04000009
 # high <= low the handler returns low unchanged. The caller supplies the LCG
 # seed, because the native stream state is session state and is not in the save.
 RS_GET_RAND_MINMAX_I = 0x0700000A
+
+#: The commands the generic tag-50 arm models. Anything else is refused by name
+#: rather than by an argument-count accident.
+HANDLED_COMMANDS = frozenset((
+    D_SAY, D_ANSWER, D_PLAY_SOUND, D_QUEST_COMPLETE, D_CLOSE_DIALOG,
+    RS_ALLY_CMD, RS_ADD_TO_HERO_PARTY_NAME, RS_REMOVE_FROM_HERO_PARTY_NAME,
+    RS_PERSON_ADD_ITEM, RS_STORYLINE_ENABLE, RS_STAGE_ENABLE,
+    RS_SET_LOCATION_ACCESS, RS_PASS_TO_TRADE_PANEL,
+))
+
 #: The native 15-bit generator used by `RS_GetRandMinMaxI`.
 RAND_LCG_MULTIPLIER = 0x343FD
 RAND_LCG_INCREMENT = 0x269EC3
@@ -671,10 +685,23 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                     state_writes.append((name, float(value)))
                     pc = true_next
                     continue
-                count = (3 if command == RS_PERSON_ADD_ITEM else
+                # An unmodelled command must name itself: parsing arguments
+                # first made `RS_SetPersonParameterI` (3 args) fail as
+                # `command has too many arguments`, which hid the real reason
+                # from every later investigation.
+                if command not in HANDLED_COMMANDS:
+                    raise UnsupportedDialogueScript(
+                        'unsupported command 0x%08X' % command)
+                count = (0 if command == RS_PASS_TO_TRADE_PANEL else
+                         3 if command == RS_PERSON_ADD_ITEM else
                          2 if command in (RS_STAGE_ENABLE, RS_SET_LOCATION_ACCESS,
                                           RS_ALLY_CMD) else 1)
                 arguments = _arguments(nodes, right, count)
+                if command == RS_PASS_TO_TRADE_PANEL:
+                    policy_commands.append({'command_id': command,
+                                            'effect': 'trade-panel'})
+                    pc = true_next
+                    continue
                 arg = arguments[0]
                 if command == D_SAY:
                     if arg.tag != 24:

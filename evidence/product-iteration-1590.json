@@ -1,0 +1,37 @@
+{
+ "cycle": "RE-C135",
+ "iteration": 1590,
+ "revision": 1,
+ "group": 6,
+ "kind": "r1-reply-reentry-corpus-and-diagnostics",
+ "recorded_utc": "2026-11-03T07:38:10+00:00",
+ "outcome": "COMPLETED",
+ "change": "The reply half is measured over the whole placed corpus and two real defects are fixed: an unmodelled command now names itself instead of failing on its argument count, and `RS_PassToTradePanel` (0x0700000D, no arguments, opens the trade window) is recorded as an effect instead of being refused.",
+ "measured": {
+  "before": "607 reply re-entries: 260 further pages, 309 closes, 37 refusals, 1 no-page",
+  "after": "607 reply re-entries: 261 further pages, 328 closes, 17 refusals, 1 no-page",
+  "refusal_classes_before": "36 arity errors that hid the command (`command has no supported argument` / `too many arguments`), 10 writes to variables the save does not carry, 2 non-numeric item counts",
+  "refusal_classes_after": "6 unmodelled commands by name (RS_SetPersonParameterI 0x04000001 x3, RS_SetTribesRelation 0x03000002 x3), 10 absent-variable writes, non-numeric item counts — the honest residual"
+ },
+ "product": {
+  "files": ["replay/cs_dialogue.py"],
+  "changes": [
+   "HANDLED_COMMANDS: the generic tag-50 arm refuses an unmodelled command by name before parsing any arguments",
+   "RS_PASS_TO_TRADE_PANEL 0x0700000D modelled as a no-argument effect recorded in `policy_commands` as {'command_id':…, 'effect':'trade-panel'}; no trade state is invented"
+  ],
+  "tests": [
+   "tests/test_cscript_dialogue_subset.py::TestUnmodelledCommandDiagnostics: `0x04000001` with three arguments names itself; the trade-panel request is recorded and the graph still pages 777",
+   "tests/test_dialogue_placement.py::test_the_reply_reentry_split_over_the_placed_corpus pins 261 / 328 / 17 / 1"
+  ],
+  "floors": "test_cscript_dialogue_subset.py 47 -> 49; test_dialogue_placement.py 27 -> 28"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 771 tests OK (was 768)",
+  "no_runtime_side_effects": "package and save reads, unit tests only"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1590,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

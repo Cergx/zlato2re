@@ -33,3 +33,30 @@ Actual (exact chain + real outcome + regression):
 - verification: suite **768 OK**; `--slice` still prints the l93_4 guardian page 10082
   with replies [10086, 568] and writes its placed frame.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1590, "iteration_id": "Iteration1590", "cycle_id": "RE-C135", "started_utc": "2026-11-03T07:09:36.614561+00:00"} -->
+
+<!-- re-report {"iteration": 1590, "iteration_id": "Iteration1590", "cycle_id": "RE-C135", "outcome": "completed", "body_sha256": "2f1bafe5241ba60839219517ed5651549baa107a98955a5f6d997989d69f20c7"} -->
+# Iteration1590 — RE-C135 r1 (reply re-entry over the corpus; diagnostics fixed)
+
+Intended: move the reply half from one row to the whole placed corpus.
+
+Actual (measurement + two real fixes + pins):
+- measured: 607 reply re-entries over the 352 placed pages. Before the fixes they split
+  into 260 further pages, 309 closes, **37 refusals**, 1 no-page.
+- the 37 refusals were mostly a port defect of *reporting*, not of semantics: the generic
+  tag-50 arm parsed arguments before deciding whether it models the command, so
+  `RS_SetPersonParameterI` (three arguments) reported `command has too many arguments`,
+  and an unmodelled no-argument command reported `command has no supported argument`.
+  Both hid which command was actually unsupported. `HANDLED_COMMANDS` now refuses an
+  unmodelled command by name before any argument parsing.
+- `RS_PassToTradePanel` 0x0700000D takes no arguments and only opens the trade window, so
+  it is modelled as a recorded effect (`{'command_id':…, 'effect':'trade-panel'}`) with no
+  invented trade state. That alone moved 21 re-entries.
+- after: **261 further pages, 328 closes, 17 refusals, 1 no-page**. The residual is named:
+  `RS_SetPersonParameterI` ×3, `RS_SetTribesRelation` ×3, ten writes to variables the save
+  does not carry, and non-numeric item counts.
+- pins: the synthetic diagnostics pair and the corpus split (261/328/17/1) so a change of
+  coverage cannot pass silently.
+- verification: suite **771 OK** (was 768), floors 49/28.
+<!-- /re-report -->

@@ -1534,5 +1534,58 @@ class TestArithmeticCensus(unittest.TestCase):
         self.assertNotIn(18, nodes_by_tag)
 
 
+class TestUnmodelledCommandDiagnostics(unittest.TestCase):
+    """An unmodelled command names itself instead of failing on its arguments.
+
+    The generic arm parsed arguments before deciding whether it models the
+    command, so `RS_SetPersonParameterI` (three arguments) reported
+    `command has too many arguments` and hid the real reason. `RS_PassToTradePanel`
+    (no arguments) only opens the trade window and is recorded as an effect.
+    """
+
+    def _graph(self, command, arg_kinds):
+        nodes = []
+
+        def node(kind, value=None, text=None, links=None):
+            entry = SimpleNamespace(tag=kind, f64=value, s=text, dword=links or {})
+            nodes.append(entry)
+            return len(nodes) - 1
+
+        entry = node(49)                      # index 0: the evaluation entry
+        call = node(48, float(command))
+        for step, kind in enumerate(arg_kinds):
+            argument = node(kind, 1.0, text=b'X' if kind == 22 else None)
+            nodes[call].dword[0x18 + step * 4] = ('node', argument)
+        say_number = node(24, 777.0)
+        say = node(48, float(0x01000004), links={0x18: ('node', say_number)})
+        finish = node(50)
+        end = node(49)
+        nodes[finish].dword.update({0x10: ('node', node(23, text=b'result')),
+                                    0x14: ('node', say),
+                                    0x0C: ('node', end),
+                                    0x08: ('node', end)})
+        effect = node(50)
+        nodes[effect].dword.update({0x10: ('node', node(23, text=b'result')),
+                                    0x14: ('node', call),
+                                    0x0C: ('node', finish),
+                                    0x08: ('node', finish)})
+        nodes[entry].dword[0x0C] = ('node', effect)
+        return nodes
+
+    def test_an_unmodelled_command_is_named(self):
+        with self.assertRaises(UnsupportedDialogueScript) as caught:
+            evaluate_supported_dialogue(self._graph(0x04000001, (24, 22, 24)),
+                                        {'LastPhrase': 0.0, 'LastAnswer': 0.0})
+        self.assertIn('0x04000001', str(caught.exception))
+
+    def test_the_trade_panel_request_is_recorded(self):
+        result = evaluate_supported_dialogue(self._graph(0x0700000D, ()),
+                                             {'LastPhrase': 0.0,
+                                              'LastAnswer': 0.0})
+        self.assertEqual(result['phrase_key'], 777)
+        self.assertIn({'command_id': 0x0700000D, 'effect': 'trade-panel'},
+                      result['policy_commands'])
+
+
 if __name__ == '__main__':
     unittest.main()

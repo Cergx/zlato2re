@@ -1084,5 +1084,78 @@ class TestDialoguePlacement(unittest.TestCase):
         self.assertEqual((pages, len(failures)), (352, 0))
 
 
+    def test_the_reply_reentry_split_over_the_placed_corpus(self):
+        """Every placed page's replies are re-entered and classified.
+
+        Measured over the 352 placed pages with the session inputs: 607 reply
+        re-entries give 261 further pages, 328 conversations that close, 17
+        refusals and 1 no-page answer. The refusals are the honest residual —
+        unmodelled commands (`RS_SetPersonParameterI`, `RS_SetTribesRelation`),
+        variables the save does not carry, and non-numeric item counts — so a
+        change of that number means a change of coverage.
+        """
+        from collections import Counter
+
+        from cs_dialogue import NoDialoguePage
+        from dialogue_entry import (configured_session_inputs, hero_item_counts,
+                                    placed_dialogue_page, placed_person_entry)
+        from placed_dialogue import choose_placed_reply
+        from save_reader import load_vars, load_world
+
+        saves = os.path.join(os.path.dirname(BASE), 'Saves')
+        _tag, world = load_world(open(os.path.join(saves, 'slot1.sav'), 'rb').read())
+        _count, save_rows = load_vars(world)
+        stored = {name: float(value) for name, value, _flags in save_rows}
+        session = configured_session_inputs('RL_5')
+        common = dict(person_parameters={'REPUTATION': stored['slava']},
+                      item_counts=hero_item_counts(
+                          world, Pak(os.path.join(BASE, 'sdb.pak'))),
+                      hero_sheet_parameters=session['hero_sheet_parameters'],
+                      item_grants=session['item_grants'],
+                      level_persons=level_person_names(self.levels),
+                      dialog_enabled={2: 100.0}, day_night=1.0,
+                      random_seed=12345, days_from_beginning=410732.0)
+        tally = Counter()
+        seen = set()
+        for member in self.levels.by_name:
+            if not member.lower().endswith('.sef'):
+                continue
+            parts = member.replace('/', '\\').split('\\')
+            level = parts[-2] if len(parts) >= 2 else parts[-1][:-4]
+            try:
+                rows = level_inhabitants(self.levels, level, sef_name=member)
+            except Exception:
+                continue
+            for row in rows:
+                try:
+                    entry = placed_person_entry(self.levels, self.scripts, level,
+                                                position=tuple(row[1]))
+                except DialogueEntryError:
+                    continue
+                name = entry['dialogue_member']
+                if name in seen:
+                    continue
+                seen.add(name)
+                try:
+                    first = placed_dialogue_page(self.scripts, entry, save_rows,
+                                                 **common)
+                except (NoDialoguePage, Exception):     # noqa: B014
+                    continue
+                for reply in first['reply_keys']:
+                    try:
+                        reentry = choose_placed_reply(first, reply)
+                        second = placed_dialogue_page(
+                            self.scripts, entry, save_rows,
+                            state_overrides=reentry, **common)
+                        tally['close' if second['phrase_key'] is None
+                              else 'page'] += 1
+                    except NoDialoguePage:
+                        tally['no-page'] += 1
+                    except Exception:                   # noqa: BLE001
+                        tally['refused'] += 1
+        self.assertEqual(dict(tally), {'page': 261, 'close': 328,
+                                       'refused': 17, 'no-page': 1})
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
