@@ -1534,6 +1534,95 @@ class TestArithmeticCensus(unittest.TestCase):
         self.assertNotIn(18, nodes_by_tag)
 
 
+class TestSetPersonParameter(unittest.TestCase):
+    """`RS_SetPersonParameterI` writes the parameter table the reader consults.
+
+    Handler 0x140409D4 passes its three-argument gate (`push 3; push 3`), maps the
+    parameter name through the same literal table as the reader and writes the
+    value; the packaged third argument is a VARIABLE in 223 of 234 calls, so it is
+    read as an operand. A later read in the same run sees the written value.
+    """
+
+    def test_the_written_value_is_read_back(self):
+        nodes = []
+
+        def node(kind, value=None, text=None, links=None):
+            entry = SimpleNamespace(tag=kind, f64=value, s=text, dword=links or {})
+            nodes.append(entry)
+            return len(nodes) - 1
+
+        entry = node(49)
+        setter = node(48, float(0x04000001),
+                      links={0x18: ('node', node(22, text=b'Hero')),
+                             0x1C: ('node', node(22, text=b'REPUTATION')),
+                             0x20: ('node', node(24, 100.0))})
+        reader = node(48, float(0x04000000),
+                      links={0x18: ('node', node(22, text=b'Hero')),
+                             0x1C: ('node', node(22, text=b'REPUTATION'))})
+        threshold = node(24, 100.0)
+        compare = node(7)                       # equality, the supported kind
+        then_say = node(50)
+        else_say = node(50)
+        end = node(49)
+        nodes[compare].dword.update({0x10: ('node', reader),
+                                     0x14: ('node', threshold),
+                                     0x0C: ('node', then_say),
+                                     0x08: ('node', else_say)})
+        for branch, key in ((then_say, 801.0), (else_say, 802.0)):
+            number = node(24, key)
+            say = node(48, float(0x01000004), links={0x18: ('node', number)})
+            nodes[branch].dword.update({0x10: ('node', node(23, text=b'result')),
+                                        0x14: ('node', say),
+                                        0x0C: ('node', end),
+                                        0x08: ('node', end)})
+        guard = node(50)
+        nodes[guard].dword.update({0x10: ('node', node(23, text=b'result')),
+                                   0x14: ('node', setter),
+                                   0x0C: ('node', compare),
+                                   0x08: ('node', compare)})
+        nodes[entry].dword[0x0C] = ('node', guard)
+        result = evaluate_supported_dialogue(
+            nodes, {'LastPhrase': 0.0, 'LastAnswer': 0.0},
+            person_parameters={'REPUTATION': 7.0})
+        self.assertEqual(result['phrase_key'], 801)   # 100.0 == 100.0
+        self.assertIn({'command_id': 0x04000001, 'effect': 'set-person-parameter',
+                       'person': 'Hero', 'parameter': 'REPUTATION', 'value': 100.0},
+                      result['policy_commands'])
+
+    def test_an_unknown_parameter_name_writes_nothing(self):
+        nodes = []
+
+        def node(kind, value=None, text=None, links=None):
+            entry = SimpleNamespace(tag=kind, f64=value, s=text, dword=links or {})
+            nodes.append(entry)
+            return len(nodes) - 1
+
+        entry = node(49)
+        setter = node(48, float(0x04000001),
+                      links={0x18: ('node', node(22, text=b'Hero')),
+                             0x1C: ('node', node(22, text=b'NOT_A_PARAMETER')),
+                             0x20: ('node', node(24, 5.0))})
+        number = node(24, 803.0)
+        say = node(48, float(0x01000004), links={0x18: ('node', number)})
+        finish = node(50)
+        end = node(49)
+        nodes[finish].dword.update({0x10: ('node', node(23, text=b'result')),
+                                    0x14: ('node', say),
+                                    0x0C: ('node', end),
+                                    0x08: ('node', end)})
+        guard = node(50)
+        nodes[guard].dword.update({0x10: ('node', node(23, text=b'result')),
+                                   0x14: ('node', setter),
+                                   0x0C: ('node', finish),
+                                   0x08: ('node', finish)})
+        nodes[entry].dword[0x0C] = ('node', guard)
+        result = evaluate_supported_dialogue(
+            nodes, {'LastPhrase': 0.0, 'LastAnswer': 0.0},
+            person_parameters={'REPUTATION': 7.0})
+        self.assertEqual(result['phrase_key'], 803)
+        self.assertEqual(result['policy_commands'], ())
+
+
 class TestScriptCreatedVariables(unittest.TestCase):
     """A script write may create a variable, like the native manager.
 
@@ -1641,10 +1730,12 @@ class TestUnmodelledCommandDiagnostics(unittest.TestCase):
         return nodes
 
     def test_an_unmodelled_command_is_named(self):
+        # `RS_SetTribesRelation` 0x03000002 is still unmodelled; the assertion is
+        # about the DIAGNOSTIC, so it must name the command rather than its arity.
         with self.assertRaises(UnsupportedDialogueScript) as caught:
-            evaluate_supported_dialogue(self._graph(0x04000001, (24, 22, 24)),
+            evaluate_supported_dialogue(self._graph(0x03000002, (22, 22, 22)),
                                         {'LastPhrase': 0.0, 'LastAnswer': 0.0})
-        self.assertIn('0x04000001', str(caught.exception))
+        self.assertIn('0x03000002', str(caught.exception))
 
     def test_the_trade_panel_request_is_recorded(self):
         result = evaluate_supported_dialogue(self._graph(0x0700000D, ()),

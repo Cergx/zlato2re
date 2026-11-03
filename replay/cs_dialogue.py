@@ -18,6 +18,14 @@ RS_PERSON_ADD_ITEM = 0x05000004
 #: only opens the trade window, so the port records the request as an effect and
 #: invents no trade state.
 RS_PASS_TO_TRADE_PANEL = 0x0700000D
+#: `RS_SetPersonParameterI` (0x04000001, handler 0x140409D4): three arguments
+#: (owner, parameter, value). The handler's gate (`push 3; push 3`) passes for the
+#: packaged shape and returns 0.0 at 0x140913F8 when it fails; the body then
+#: compares the parameter name against the same literal table the reader uses and
+#: writes the value through the person manager. The port writes it into the same
+#: caller-supplied parameter table the reader consults, so a later read in the same
+#: run sees the new value.
+RS_SET_PERSON_PARAMETER_I = 0x04000001
 RS_PERSON_TRANSFER_ITEM = 0x05000001
 RS_PERSON_TRANSFER_ALL_ITEMS = 0x05000003
 RS_PERSON_REMOVE_ITEM = 0x05000005
@@ -101,6 +109,7 @@ HANDLED_COMMANDS = frozenset((
     RS_ALLY_CMD, RS_ADD_TO_HERO_PARTY_NAME, RS_REMOVE_FROM_HERO_PARTY_NAME,
     RS_PERSON_ADD_ITEM, RS_STORYLINE_ENABLE, RS_STAGE_ENABLE,
     RS_SET_LOCATION_ACCESS, RS_PASS_TO_TRADE_PANEL,
+    RS_SET_PERSON_PARAMETER_I,
 ))
 
 #: The native 15-bit generator used by `RS_GetRandMinMaxI`.
@@ -712,10 +721,44 @@ def evaluate_supported_dialogue(nodes, initial_state, party_members=(),
                     raise UnsupportedDialogueScript(
                         'unsupported command 0x%08X' % command)
                 count = (0 if command == RS_PASS_TO_TRADE_PANEL else
-                         3 if command == RS_PERSON_ADD_ITEM else
+                         3 if command in (RS_PERSON_ADD_ITEM,
+                                          RS_SET_PERSON_PARAMETER_I) else
                          2 if command in (RS_STAGE_ENABLE, RS_SET_LOCATION_ACCESS,
                                           RS_ALLY_CMD) else 1)
                 arguments = _arguments(nodes, right, count)
+                if command == RS_SET_PERSON_PARAMETER_I:
+                    # The packaged third argument is a VARIABLE (223 of 234 calls
+                    # are `(string, string, name)`; the rest are literals or
+                    # arithmetic), so it is read as an operand rather than as a
+                    # number.
+                    owner = _string(arguments[0], 'parameter owner')
+                    parameter = _string(arguments[1], 'parameter name')
+                    if owner.upper() != PERSON_PARAMETER_OWNER:
+                        raise UnsupportedDialogueScript(
+                            'person parameter owner %r is not the hero' % owner)
+                    if parameter not in PERSON_PARAMETERS:
+                        # The native body falls through its name table for an
+                        # unknown name, so there is nothing to write.
+                        pc = true_next
+                        continue
+                    if not isinstance(person_parameters, dict):
+                        raise UnsupportedDialogueScript(
+                            'no person parameter source for %r' % parameter)
+                    value = _operand_value(nodes, arguments[2], state,
+                                           person_parameters)
+                    if value is None or not math.isfinite(value):
+                        raise UnsupportedDialogueScript(
+                            'person parameter value is not finite')
+                    person_parameters[parameter] = float(value)
+                    policy_commands.append({
+                        'command_id': command,
+                        'effect': 'set-person-parameter',
+                        'person': owner,
+                        'parameter': parameter,
+                        'value': float(value),
+                    })
+                    pc = true_next
+                    continue
                 if command == RS_PASS_TO_TRADE_PANEL:
                     policy_commands.append({'command_id': command,
                                             'effect': 'trade-panel'})

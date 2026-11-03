@@ -1,0 +1,37 @@
+{
+ "cycle": "RE-C136",
+ "iteration": 1592,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-set-person-parameter-arm",
+ "recorded_utc": "2026-11-03T09:10:21+00:00",
+ "outcome": "COMPLETED",
+ "change": "`RS_SetPersonParameterI` 0x04000001 is modelled: it writes the caller-supplied parameter table the reader consults, so a later read in the same run sees the new value. Three reply re-entries that refused on this command now complete.",
+ "static_evidence": {
+  "handler": "0x140409D4",
+  "gate": "`push -1; push 0; push 3; push 3` then 0x14038C6C; a failed gate returns the double at 0x140913F8 = 0.0",
+  "body": "the success path compares the parameter name against the same literal table the reader uses (0x140917C8 and neighbours) and writes through the person manager",
+  "packaged_shapes": "234 packaged calls: 223 `(string, string, NAME-variable)`, 7 `(string, string, number)`, 2 `(string, string, tag-15)`, 2 `(string, string, tag-14)` — so the third argument is an operand, not always a number",
+  "withdrawal": "the assignment's assumed handler was checked against the binary and matches (0x140409D4), so no correction was needed"
+ },
+ "product": {
+  "files": ["replay/cs_dialogue.py"],
+  "arm": "owner must be `Hero` (any other owner refuses as before); an unknown parameter name writes nothing, matching the native name-table fall-through; the value is read as an operand and must be finite; the write goes into the same dict `RS_GetPersonParameterI` reads and is recorded in `policy_commands` as {'effect':'set-person-parameter', person, parameter, value}"
+ },
+ "corpus_measured": {
+  "reply_reentry": "607 re-entries: 263/334/9/1 -> 266 further pages / 334 closes / 6 refusals / 1 no-page",
+  "placed_pages": "unchanged at 352 with zero refusals",
+  "remaining_refusals": "RS_SetTribesRelation 0x03000002 x3, RS_AddTime 0x06000003 x1, non-numeric item counts x2"
+ },
+ "verification": {
+  "targeted": "53 subset tests OK",
+  "suite": "python tests/run_all.py TOTAL 775 tests OK (was 773)",
+  "slice": "`python replay/input_play.py --slice` unchanged (guardian page 10082, replies [10086, 568])",
+  "pins": "corpus re-entry split updated to 266/334/6/1 with the reason; the diagnostics test retargeted to the still-unmodelled `RS_SetTribesRelation`"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1592,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
