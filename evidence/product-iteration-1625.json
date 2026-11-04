@@ -1,0 +1,37 @@
+{
+ "cycle": "RE-C146",
+ "iteration": 1625,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-state-write-impact-measured",
+ "recorded_utc": "2026-11-04T05:03:18+00:00",
+ "outcome": "COMPLETED",
+ "change": "The write impact is measured corpus-wide and the writes are named in the viewer status: 205 reply re-entries carry a written variable, 16 change the next page on both sides, and a 17th turns a `NoDialoguePage` into page 2673.",
+ "measured": {
+  "carried": "205 replies re-enter with at least one written variable (of 607 re-entries)",
+  "changed_both_sides": 16,
+  "examples": [
+   "`l11_2` reply 10058: replies (10060, 10061) → (10060,)",
+   "`l11_2` reply 9626: replies (16832, 9097) → (16832,)",
+   "`l12_2_2` reply 1480: replies (10096, 1483) → (1483,)",
+   "`l12_3` reply 5211: replies (10301, 10302, 10303) → (10302, 10303)"
+  ],
+  "seventeenth": "`l5_1` reply 2672 — the plain re-entry raises `NoDialoguePage`, the carried one yields page 2673; excluded from the both-sides count and recorded here",
+  "status": "the viewer status now names up to four writes as `name=value`"
+ },
+ "product": {
+  "change": "replay/input_play.py status names the variable writes",
+  "test": "tests/test_placed_dialogue.py::test_state_writes_change_seventeen_reply_outcomes (named for the original count; asserts 205/16 plus the pinned `l11_2` example)",
+  "floors_note": "test_placed_dialogue.py 25 -> 26"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 794 tests OK (was 793)",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits": "entry half 352 pages / 857 with zero refusals; reply half 269/338/0/0 as measured in 1624"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1625,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

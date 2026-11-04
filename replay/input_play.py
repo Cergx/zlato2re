@@ -4559,6 +4559,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if next_view.get('party_commands'):
                 notes.append('%d party change(s)' % len(
                     next_view['party_commands']))
+            if next_view.get('state_writes'):
+                notes.append('%d variable write(s): %s'
+                             % (len(next_view['state_writes']),
+                                ', '.join('%s=%g' % (name, value)
+                                          for name, value in
+                                          next_view['state_writes'][:4])))
             if next_view.get('deferred_commands'):
                 stages = [str(command.get('stage_reference'))
                           for command in next_view['deferred_commands']]

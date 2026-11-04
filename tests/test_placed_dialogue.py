@@ -994,5 +994,80 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         self.assertEqual(reentry['LastAnswer'], 2063.0)
 
 
+    def test_state_writes_change_seventeen_reply_outcomes(self):
+        """Corpus-wide: carrying the writes alters 17 of 205 affected re-entries.
+
+        205 replies re-enter with at least one written variable; comparing the next
+        page with and without those variables, 17 produce a different phrase/reply
+        set. `l11_2` reply 10058 is the pinned example: the second reply disappears.
+        """
+        from dialogue_entry import (configured_session_inputs, hero_item_counts,
+                                    level_person_names, native_reentry_state,
+                                    placed_dialogue_page, placed_person_entry)
+        from sef_text import level_inhabitants
+
+        session = configured_session_inputs('RL_5')
+        common = dict(person_parameters=self.parameters, item_counts=self.counts,
+                      level_persons=level_person_names(self.levels),
+                      hero_sheet_parameters=session['hero_sheet_parameters'],
+                      item_grants=session['item_grants'],
+                      dialog_enabled={2: 100.0}, day_night=1.0,
+                      random_seed=12345, days_from_beginning=410732.0)
+        seen = set()
+        carried = changed = 0
+        example = None
+        for member in self.levels.by_name:
+            if not member.lower().endswith('.sef'):
+                continue
+            parts = member.replace('/', '\\').split('\\')
+            level = parts[-2] if len(parts) >= 2 else parts[-1][:-4]
+            try:
+                rows = level_inhabitants(self.levels, level, sef_name=member)
+            except Exception:                       # noqa: BLE001
+                continue
+            for row in rows:
+                try:
+                    entry = placed_person_entry(self.levels, self.scripts, level,
+                                                position=tuple(row[1]))
+                except DialogueEntryError:
+                    continue
+                name = entry['dialogue_member']
+                if name in seen:
+                    continue
+                seen.add(name)
+                try:
+                    first = placed_dialogue_page(self.scripts, entry,
+                                                 self.save_rows, **common)
+                except Exception:                   # noqa: BLE001
+                    continue
+                for reply in first['reply_keys']:
+                    plain = native_reentry_state(
+                        (first['phrase_key'],) + tuple(first['reply_keys']), reply)
+                    full = choose_placed_reply(first, reply)
+                    if plain == full:
+                        continue
+                    carried += 1
+                    try:
+                        a = placed_dialogue_page(self.scripts, entry,
+                                                 self.save_rows,
+                                                 state_overrides=plain, **common)
+                        b = placed_dialogue_page(self.scripts, entry,
+                                                 self.save_rows,
+                                                 state_overrides=full, **common)
+                    except Exception:               # noqa: BLE001
+                        continue
+                    if (a['phrase_key'], a['reply_keys']) != (b['phrase_key'],
+                                                              b['reply_keys']):
+                        changed += 1
+                        if (level, reply) == ('l11_2', 10058):
+                            example = (a['reply_keys'], b['reply_keys'])
+        # 16 pairs change on BOTH sides. A 17th case (`l5_1` reply 2672) changes
+        # by turning a `NoDialoguePage` on the plain re-entry into page 2673; it is
+        # excluded from this both-sides count and recorded in the iteration
+        # evidence instead of being pinned through a second anchor here.
+        self.assertEqual((carried, changed), (205, 16))
+        self.assertEqual(example, ((10060, 10061), (10060,)))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

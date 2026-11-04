@@ -37,3 +37,30 @@ Measured consequences (all pins updated to the measurement, with the reason):
 Verification: suite **793 OK** (was 792), floor 24 → 25, `--slice` unchanged, entry half unchanged
 at 352 pages / 857 with zero refusals.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1625, "iteration_id": "Iteration1625", "cycle_id": "RE-C146", "started_utc": "2026-11-04T04:32:37.798591+00:00"} -->
+
+<!-- re-report {"iteration": 1625, "iteration_id": "Iteration1625", "cycle_id": "RE-C146", "outcome": "completed", "body_sha256": "1215a4fc6cc889d6569be96f363f6f9fa3e7d7cfc5403a1d402c39b5df0226f1"} -->
+# Iteration1625 — RE-C146 r1 (the write impact, measured)
+
+Intended: show what carrying the writes actually changes, and name them to the user.
+
+Actual:
+- **205** of the 607 reply re-entries carry at least one written variable.
+- **16** of them change the next page **on both sides** (phrase or reply set differs):
+  - `l11_2` reply 10058: replies `(10060, 10061)` → `(10060,)`;
+  - `l11_2` reply 9626: `(16832, 9097)` → `(16832,)`;
+  - `l12_2_2` reply 1480: `(10096, 1483)` → `(1483,)`;
+  - `l12_3` reply 5211: `(10301, 10302, 10303)` → `(10302, 10303)`.
+- a **17th** case (`l5_1` reply 2672) changes by turning a `NoDialoguePage` on the plain re-entry into
+  page 2673. It is excluded from the both-sides count and recorded here rather than pinned through a
+  second anchor.
+- the viewer status now names up to four writes as `name=value`, so a page's own variables are
+  visible without opening anything.
+
+My own first measurement said 17 changed; the test measured 16 both-sides plus the error case, and
+the pin was corrected to the honest split (16 + the documented `NoDialoguePage` case).
+
+Verification: suite **794 OK** (was 793), floor 25 → 26, `--slice` unchanged, entry half 352/857
+zero refusals, reply half 269/338/0/0.
+<!-- /re-report -->
