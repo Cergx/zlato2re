@@ -1,0 +1,34 @@
+{
+ "cycle": "RE-C150",
+ "iteration": 1639,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-ordinary-input-route-without-teleport",
+ "recorded_utc": "2026-11-04T13:44:25+00:00",
+ "outcome": "COMPLETED",
+ "change": "The whole placed-dialogue route now runs on ordinary viewer input: arrow keys walk the actor from (83,162) to the guardian at (103,122), `p` opens page 10082, `2` closes with the effect, and the live status names it. No teleport and no position writes.",
+ "measured": {
+  "movement": "48 recorded cells, (85,162) ... (102,122), target reached at cell (103,122) — `Player.step` moves 0.5 sub-cell per press and refuses void, so the harness switches axis when a press changes nothing",
+  "arrival": "phase `walk_arrived_103_122` recorded after 49 ticks of arrow-key input",
+  "page": "PORT_ONLY placed dialogue: Слуга Чернобога (L93_2.P292_Chernobogs_Guardian2), page 10082, 2 replies. Digits choose a reply; Escape dismisses.",
+  "reply": "placed dialogue: reply closed the conversation and 1 variable write(s): soul_povtor=2",
+  "errors": "[]",
+  "why_1636_failed": "1636 read the actor cell from the status TEXT, which is empty until a proximity message is set, so its walk steered from a stale cell; reading `player.x/player.y` from the live object fixes it",
+  "artifacts": "runs/iteration1639-c150/status.json (cells + ticks), window.png, live_status_capture.py"
+ },
+ "product": {
+  "change": "none (harness-only iteration; the product path needed no change)",
+  "test_note": "no suite test: this is a Tk viewer-level run; the string it prints is already pinned by the 1638 headless test",
+  "floors_note": "unchanged (36 for test_placed_dialogue.py, 804 total)"
+ },
+ "verification": {
+  "suite": "not re-run (no product change); last full run 804 OK",
+  "slice": "not re-run (no product change)",
+  "splits": "unchanged (no evaluator change)"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1639,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
