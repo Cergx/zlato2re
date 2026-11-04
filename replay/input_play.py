@@ -7177,6 +7177,38 @@ def self_check(scene, out_dir=OUT_DIR):
     print('input self-check passed')
 
 
+def _has_placed_dialogue(scripts_pak, level):
+    """True when the level's packaged scripts carry a placed dialogue member.
+
+    A level without one has nothing for the placed key to open, so the viewer
+    keeps its plain mode instead of raising.
+    """
+    from dialogue_entry import dialogue_member_for_key
+    from sef_text import level_inhabitants
+
+    levels_pak = _levels_pak_for(level)
+    if levels_pak is None:
+        return False
+    for row in level_inhabitants(levels_pak, level):
+        key = row[4] if len(row) > 4 else None
+        try:
+            member = dialogue_member_for_key(key)
+        except Exception:                      # noqa: BLE001
+            continue
+        try:
+            scripts_pak.read(member)
+        except Exception:                      # noqa: BLE001
+            continue
+        return True
+    return False
+
+
+def _levels_pak_for(level):
+    from pak_reader import Pak
+
+    return Pak(os.path.join(pak_data_dir(), 'levels.pak'))
+
+
 def _approachable(scene):
     """Choose a walkable placement reachable by the port's heuristic helper.
 
@@ -7417,14 +7449,20 @@ def main(argv=None):
                        persons_pak=persons)
 
     if args.play:
-        if level.lower() == 'l93_4':
-            from interaction import dialogue_for_level
-            seed = _approachable(scene)
-            if seed is None:
-                raise RuntimeError('no reachable l93_4 placement')
+        from interaction import dialogue_for_level
+
+        # PORT_ONLY is a capability of the level, not a name: any level whose
+        # scene offers a reachable placement AND whose packaged scripts carry
+        # placed dialogue gets the same placed-dialogue key. l93_4 was the first
+        # such level; pinning it by name made every other anchor unreachable
+        # from the viewer (found when l3_3/l14_1 refused to open a page).
+        seed = _approachable(scene) if _has_placed_dialogue(scripts, level) else None
+        if seed is not None:
+            # The level-wide text candidates are a HEURISTIC list used only by
+            # the `r` approach path; levels whose dialogue lives in packaged
+            # `scripts\dialogs\*.cs` legitimately have none, and the placed key
+            # (`p`) does not depend on them.
             text = dialogue_for_level(scripts, level)
-            if not text:
-                raise RuntimeError('l93_4 has no port-only text candidates')
             play(scene, scale, args.output,
                  port_only_seed=seed, port_only_text=text,
                  levels_pak=levels, scripts_pak=scripts,

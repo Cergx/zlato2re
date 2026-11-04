@@ -1,0 +1,33 @@
+{
+ "cycle": "RE-C150",
+ "iteration": 1640,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-port-only-bootstrap-generalized",
+ "recorded_utc": "2026-11-04T14:37:22+00:00",
+ "outcome": "PARTIAL",
+ "change": "The PORT_ONLY viewer bootstrap was pinned to the level name `l93_4`; it is now a capability of the level. Any level whose packaged scripts carry a placed dialogue member and whose scene offers a reachable placement gets the placed-dialogue key and the PORT_ONLY start.",
+ "measured": {
+  "defect": "`if level.lower() == 'l93_4'` in `main()` — every other champion level launched a plain viewer, so `p` did nothing and the second-anchor live capture was impossible",
+  "capability_check": "`_has_placed_dialogue(scripts_pak, level)` walks `level_inhabitants`, resolves the key through `dialogue_member_for_key` and requires the member to exist in scripts.pak: l93_4/l3_3/l14_1/l1_3/l9_2_1 all True",
+  "empty_text_is_legitimate": "`dialogue_for_level` returns a HEURISTIC level-wide text list used only by the `r` approach path; l3_3 has none because its dialogue lives in packaged `scripts\\dialogs\\*.cs`. The previous `raise RuntimeError('has no port-only text candidates')` made that a hard failure; it is now passed through as an empty list",
+  "l3_3_live_run": "the viewer launched in PORT_ONLY mode and the actor walked with arrow keys along column 81 from cell (81,294) to (81,237) where the greedy walk was boxed in; the anchor at (173,152) was NOT reached",
+  "honest_limit": "the harness walks greedily (largest axis first, switching axis when a press changes nothing); it has no pathfinding, so a corridor blocks it — this is a harness limit, not a product claim"
+ },
+ "product": {
+  "change": "replay/input_play.py: `_has_placed_dialogue`, `_levels_pak_for`, the `--play` branch generalized, the empty-text raise removed",
+  "test_note": "no new suite test: the change is CLI dispatch (the suite does not launch the viewer); exercised by the live l3_3/l93_4 runs and by 804 OK",
+  "floors_note": "unchanged (804 total)"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 804 tests OK",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "viewer_tests": "tests.test_dialogue_viewer_pages + test_placed_dialogue + test_dialogue_placement 68 tests OK",
+  "splits": "unchanged (no evaluator change)"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1640,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
