@@ -1136,5 +1136,82 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         self.assertEqual(reentry['intel'], 9.0)
 
 
+    def test_the_view_path_carries_205_replies_and_changes_17(self):
+        """Measured through the VIEW path, which is what the viewer uses.
+
+        Every placed entry is opened with `open_placed_dialogue`, each reply is
+        re-entered with `choose_placed_reply(stored_view, ...)`, and the next view
+        is opened both with and without the carried writes: 352 views open, 205
+        replies carry a write, and 17 produce a different view. A standalone
+        script measured 348/197/13 because it ran WITHOUT the fixed session
+        parameters this test passes (`dialog_enabled`, `random_seed`,
+        `days_from_beginning`), which change which pages exist.
+        """
+        from dialogue_entry import (configured_session_inputs, hero_item_counts,
+                                    level_person_names, native_reentry_state,
+                                    placed_person_entry)
+        from sef_text import level_inhabitants
+
+        session = configured_session_inputs('RL_5')
+        kwargs = dict(person_parameters=self.parameters, item_counts=self.counts,
+                      level_persons=level_person_names(self.levels),
+                      hero_sheet_parameters=session['hero_sheet_parameters'],
+                      item_grants=session['item_grants'],
+                      dialog_enabled={2: 100.0}, day_night=1.0,
+                      random_seed=12345, days_from_beginning=410732.0)
+        seen = set()
+        views = carried = changed = 0
+        for member in self.levels.by_name:
+            if not member.lower().endswith('.sef'):
+                continue
+            parts = member.replace('/', '\\').split('\\')
+            level = parts[-2] if len(parts) >= 2 else parts[-1][:-4]
+            try:
+                rows = level_inhabitants(self.levels, level, sef_name=member)
+            except Exception:                       # noqa: BLE001
+                continue
+            for row in rows:
+                try:
+                    entry = placed_person_entry(self.levels, self.scripts, level,
+                                                position=tuple(row[1]))
+                except DialogueEntryError:
+                    continue
+                key = entry['dialogue_member']
+                if key in seen:
+                    continue
+                seen.add(key)
+                try:
+                    view = open_placed_dialogue(
+                        self.levels, self.scripts, self.texts, level,
+                        tuple(row[1]), self.save_rows, **kwargs)
+                except Exception:                   # noqa: BLE001
+                    continue
+                if view is None:
+                    continue
+                views += 1
+                for reply in view['reply_keys']:
+                    plain = native_reentry_state(
+                        (view['phrase_key'],) + tuple(view['reply_keys']), reply)
+                    full = choose_placed_reply(view, reply)
+                    if plain == full:
+                        continue
+                    carried += 1
+                    outs = []
+                    for overrides in (plain, full):
+                        try:
+                            nxt = open_placed_dialogue(
+                                self.levels, self.scripts, self.texts, level,
+                                tuple(row[1]), self.save_rows,
+                                state_overrides=overrides, **kwargs)
+                            outs.append(None if nxt is None else
+                                        (nxt['kind'], nxt['phrase_key'],
+                                         tuple(nxt['reply_keys'])))
+                        except Exception:           # noqa: BLE001
+                            outs.append('ERR')
+                    if outs[0] != outs[1]:
+                        changed += 1
+        self.assertEqual((views, carried, changed), (352, 205, 17))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

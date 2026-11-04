@@ -117,3 +117,25 @@ model; with the view fixed the viewer now takes the same path.
 Verification: suite **796 OK** (was 795), floor 27 → 28, `--slice` unchanged, entry half 352/857 zero
 refusals, reply half 269/338/0/0.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1628, "iteration_id": "Iteration1628", "cycle_id": "RE-C146", "started_utc": "2026-11-04T06:50:41.446723+00:00"} -->
+
+<!-- re-report {"iteration": 1628, "iteration_id": "Iteration1628", "cycle_id": "RE-C146", "outcome": "completed", "body_sha256": "90d9a36cc908e1963c5314fd5b6a8f4dcdb6aee8d686ee5aef2749640b8043b5"} -->
+# Iteration1628 — RE-C146 r2 (the view path, measured)
+
+Intended: measure the write-carrying on the path the viewer actually uses.
+
+Actual:
+- through `open_placed_dialogue` → `choose_placed_reply(stored_view, ...)` → next view, with the same
+  fixed session parameters as the rest of the suite: **352** views open, **205** replies carry a
+  write, **17** produce a different view.
+- a standalone script (`runs/iteration1628-c146/measure_view_path.py`) measured **348/197/13** because
+  it ran **without** those fixed session parameters (`dialog_enabled`, `random_seed`,
+  `days_from_beginning`). Its own JSON records that note instead of the difference being explained
+  away, and the test is the durable pin.
+- the carried total (205) now agrees between the page path (1625) and the view path, and the view path
+  is the one the viewer takes.
+
+Verification: suite **797 OK** (was 796), floor 28 → 29, `--slice` unchanged, entry half 352/857 zero
+refusals, reply half 269/338/0/0.
+<!-- /re-report -->

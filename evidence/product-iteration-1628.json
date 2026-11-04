@@ -1,0 +1,39 @@
+{
+ "cycle": "RE-C146",
+ "iteration": 1628,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-view-path-corpus-measured",
+ "recorded_utc": "2026-11-04T07:19:56+00:00",
+ "outcome": "COMPLETED",
+ "change": "The write-carrying is now measured through the VIEW path the viewer actually uses: 352 views open, 205 replies carry a write, and 17 produce a different view.",
+ "measured": {
+  "view_path": {
+   "views": 352,
+   "carried": 205,
+   "changed": 17
+  },
+  "inputs": "the same fixed session parameters as the rest of the suite (`dialog_enabled {2: 100.0}`, `random_seed 12345`, `days_from_beginning 410732.0`)",
+  "standalone_script": "runs/iteration1628-c146/measure_view_path.py measured 348/197/13 because it ran WITHOUT those fixed session parameters — recorded in its own JSON note rather than explained away",
+  "why_it_matters": "the page-path count of 1625 (205/16 both-sides) and the view-path count (205 carried / 17 changed) now agree on the carried total, and the view path is the one the viewer takes"
+ },
+ "artifacts": {
+  "script": "runs/iteration1628-c146/measure_view_path.py",
+  "results": "runs/iteration1628-c146/measure_view_path.json"
+ },
+ "product": {
+  "change": "none (measurement iteration)",
+  "test": "tests/test_placed_dialogue.py::test_the_view_path_carries_205_replies_and_changes_17",
+  "floors_note": "test_placed_dialogue.py 28 -> 29"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 797 tests OK (was 796)",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits": "entry half 352 pages / 857 with zero refusals; reply half 269/338/0/0"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1628,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
