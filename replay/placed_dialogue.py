@@ -111,6 +111,9 @@ def view_effects(page):
         'deferred_commands': tuple(command for command in
                                    (page.get('deferred_commands') or ())
                                    if isinstance(command, dict)),
+        'state_writes': tuple((name, value) for name, value in
+                              (page.get('state_writes') or ())
+                              if isinstance(name, str)),
     }
 
 
@@ -268,6 +271,16 @@ def nearest_placed_person(rows, position, max_distance=6):
 
 
 def choose_placed_reply(view, selected_key):
-    """The native re-entry variables for a reply of a placed page."""
-    return native_reentry_state((view['phrase_key'],) + tuple(view['reply_keys']),
-                                selected_key)
+    """The native re-entry variables for a reply of a placed page.
+
+    The reply path sets `LastAnswer`/`LastPhrase`, and the graph's own variable
+    writes go through the same native variable manager, so they persist into the
+    next evaluation. The evaluator already applied them to its state while
+    producing the page (`state[name] = value`); carrying them here is what makes
+    the next page see the same values the native would.
+    """
+    reentry = native_reentry_state(
+        (view['phrase_key'],) + tuple(view['reply_keys']), selected_key)
+    for name, value in view.get('state_writes') or ():
+        reentry.setdefault(name, value)
+    return reentry

@@ -1088,10 +1088,11 @@ class TestDialoguePlacement(unittest.TestCase):
         """Every placed page's replies are re-entered and classified.
 
         Measured over the 352 placed pages with the session inputs: 607 reply
-        re-entries give 268 further pages, 338 conversations that close, NO
-        refusals and 1 no-page answer — the reply half of the placed corpus is
+        re-entries give 269 further pages, 338 conversations that close, NO
+        refusals and NO no-page answer — the reply half of the placed corpus is
         refusal-free, so any new refusal is a regression rather than a known
-        limit.
+        limit. The last no-page answer became a page in iteration 1624, when a
+        page's own variable writes started travelling with the re-entry.
         """
         from collections import Counter
 
@@ -1152,8 +1153,7 @@ class TestDialoguePlacement(unittest.TestCase):
                         tally['no-page'] += 1
                     except Exception:                   # noqa: BLE001
                         tally['refused'] += 1
-        self.assertEqual(dict(tally), {'page': 268, 'close': 338,
-                                       'no-page': 1})
+        self.assertEqual(dict(tally), {'page': 269, 'close': 338})
 
 
     def test_the_recorded_trade_panel_requests_across_the_corpus(self):
@@ -1387,11 +1387,14 @@ class TestDialoguePlacement(unittest.TestCase):
                         if count:
                             totals[field] += count
                             runs[(field, kind)] += 1
-        self.assertEqual(dict(totals), {'state_writes': 463, 'item_commands': 9,
+        # 464 state writes since iteration 1624: the reply half gained one page
+        # (269 instead of 268) once a page's own writes travelled with the
+        # re-entry, and that page carries one more write.
+        self.assertEqual(dict(totals), {'state_writes': 464, 'item_commands': 9,
                                         'policy_commands': 27, 'audio_commands': 69,
                                         'deferred_commands': 1})
         self.assertEqual(dict(runs), {
-            ('state_writes', 'page'): 95, ('state_writes', 'reply'): 309,
+            ('state_writes', 'page'): 95, ('state_writes', 'reply'): 310,
             ('item_commands', 'reply'): 6, ('policy_commands', 'reply'): 27,
             ('audio_commands', 'page'): 35, ('audio_commands', 'reply'): 34,
             ('deferred_commands', 'reply'): 1,

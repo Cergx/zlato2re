@@ -1,0 +1,32 @@
+{
+ "cycle": "RE-C146",
+ "iteration": 1624,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-state-writes-travel-with-the-reentry",
+ "recorded_utc": "2026-11-04T04:31:19+00:00",
+ "outcome": "COMPLETED",
+ "change": "A page's own variable writes now persist into the reply's evaluation: `view_effects` publishes `state_writes`, and `choose_placed_reply` merges them into the re-entry beside `LastPhrase`/`LastAnswer`, which is what the native variable manager does.",
+ "measured": {
+  "gap": "the evaluator already applied writes to its own state (`state[name] = value`), but the re-entry carried only the two native reply variables, so the next page saw the PRE-write values",
+  "anchor": "`l1_3` (276,114) `l1.p618_svet_1zav` page 2061 writes `{'intel': 9.0, 'item': 0.0}`; the re-entry for reply 2063 now carries both",
+  "corpus_item_split": "6 replies record item moves, all apply, and now **all 6** change a Hero count (was 4): `l6_1_2` 15551 moves `QST_1_0_131` 1→0 and `l9_2_1` 8750 moves money 64846→64845, because their amounts are computed from the written variables",
+  "corpus_reply_split": "**269 pages / 338 closes / 0 refusals / 0 no-page** (was 268/338/0/1) — the last no-page answer became a page",
+  "effect_surface": "state writes **464** (95 pages / 310 replies), item 9, policy 27, audio 69, deferred 1"
+ },
+ "product": {
+  "change": "replay/placed_dialogue.py `view_effects` publishes `state_writes`; `choose_placed_reply` merges them into the re-entry",
+  "test": "tests/test_placed_dialogue.py::test_a_state_write_reaches_the_next_page (new) plus the two existing pins updated to the MEASURED values with the reason",
+  "floors_note": "test_placed_dialogue.py 24 -> 25"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 793 tests OK (was 792)",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits": "entry half unchanged at 352 pages / 857 with zero refusals; reply half improved to 269/338/0/0 as measured"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1624,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

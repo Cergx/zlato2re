@@ -254,7 +254,10 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         self.assertEqual(first['phrase_key'], 2061)
         self.assertEqual(tuple(first['reply_keys']), (2063,))
         reentry = choose_placed_reply(first, 2063)
-        self.assertEqual(reentry, {'LastPhrase': 2061.0, 'LastAnswer': 2063.0})
+        # The page's own variable writes persist through the native variable
+        # manager, so the re-entry now carries them as well (measured 1624).
+        self.assertEqual(reentry, {'LastPhrase': 2061.0, 'LastAnswer': 2063.0,
+                                   'intel': 9.0, 'item': 0.0})
         second = placed_dialogue_page(self.scripts, entry, save_rows,
                                       state_overrides=reentry, **common)
         self.assertIsNone(second['phrase_key'])
@@ -646,12 +649,17 @@ class TestPlacedDialogueViewer(unittest.TestCase):
                         moved[(level, reply)] = tuple(
                             (n, counts.get(n, 0), after[n])
                             for n in after if after[n] != counts.get(n))
-        self.assertEqual((applied, changed), (6, 4))
+        # Measured 1624, after the page's own variable writes are carried into
+        # the re-entry: all six replies now move a count, and the two that used
+        # to record a zero amount compute a real amount from those variables.
+        self.assertEqual((applied, changed), (6, 6))
         self.assertEqual(moved, {
             ('l10_1', 7629): (('SWR_1_02_1', 0, 1.0),),
             ('l10_2', 7742): (('MON_1_0_1', 64846, 64841.0),),
             ('l102', 5022): (('SWR_2_14_1', 0, 1.0),),
             ('l4_2', 5546): (('MON_1_0_1', 64846, 64847.0),),
+            ('l6_1_2', 15551): (('QST_1_0_131', 1, 0),),
+            ('l9_2_1', 8750): (('MON_1_0_1', 64846, 64845.0),),
         })
 
 
@@ -952,6 +960,38 @@ class TestPlacedDialogueViewer(unittest.TestCase):
                 'clock': GameClock.fresh(tick_ms=int(_time.monotonic() * 1000))}
         note = input_play.apply_deferred_requests(real, commands)
         self.assertIn('refused: stage requires an admitted or queued root', note)
+
+
+    def test_a_state_write_reaches_the_next_page(self):
+        """A page's variable write must persist into the reply's evaluation.
+
+        The evaluator applies writes to its own state while producing the page, and
+        the native variable manager persists them; before this iteration the
+        re-entry carried only `LastPhrase`/`LastAnswer`, so the next page saw the
+        pre-write values. `svet_1zav` (l1_3) reply 2063 is the pinned case: the page
+        writes `intel` 9.0 and `item` 0.0, and both now travel with the re-entry.
+        """
+        from dialogue_entry import (configured_session_inputs, placed_dialogue_page,
+                                    placed_person_entry)
+
+        session = configured_session_inputs('RL_5')
+        entry = placed_person_entry(self.levels, self.scripts, 'l1_3',
+                                    position=(276, 114))
+        first = placed_dialogue_page(
+            self.scripts, entry, self.save_rows,
+            person_parameters=self.parameters, item_counts=self.counts,
+            level_persons=self.persons,
+            dialog_enabled={2: 100.0}, day_night=1.0, random_seed=12345,
+            days_from_beginning=410732.0,
+            hero_sheet_parameters=session['hero_sheet_parameters'],
+            item_grants=session['item_grants'])
+        self.assertEqual(first['phrase_key'], 2061)
+        self.assertEqual(dict(first['state_writes']), {'intel': 9.0, 'item': 0.0})
+        reentry = choose_placed_reply(first, 2063)
+        self.assertEqual(reentry['intel'], 9.0)
+        self.assertEqual(reentry['item'], 0.0)
+        self.assertEqual(reentry['LastPhrase'], 2061.0)
+        self.assertEqual(reentry['LastAnswer'], 2063.0)
 
 
 if __name__ == '__main__':
