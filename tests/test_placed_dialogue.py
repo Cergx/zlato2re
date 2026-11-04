@@ -1243,5 +1243,34 @@ class TestPlacedDialogueViewer(unittest.TestCase):
             {'command_id': 0x03000002, 'effect': 'set-tribes-relation'},))
 
 
+    def test_a_recorded_person_parameter_set_reaches_the_view(self):
+        """The third policy effect family: `RS_SetPersonParameterI` from a reply.
+
+        `l1_1` (173,189) `l1.p619_svet_3circusworker1` reply 5190 records
+        `{'command_id': 0x04000001, 'effect': 'set-person-parameter', 'person':
+        'Hero', 'parameter': 'REPUTATION', 'value': 46.0}`. It must reach the
+        stored view like the trade request and the tribe relation do.
+        """
+        from dialogue_entry import configured_session_inputs, level_person_names
+
+        session = configured_session_inputs('RL_5')
+        kwargs = dict(person_parameters=self.parameters, item_counts=self.counts,
+                      level_persons=level_person_names(self.levels),
+                      dialog_enabled={2: 100.0}, day_night=1.0,
+                      random_seed=12345, days_from_beginning=410732.0,
+                      hero_sheet_parameters=session['hero_sheet_parameters'],
+                      item_grants=session['item_grants'])
+        first = open_placed_dialogue(self.levels, self.scripts, self.texts,
+                                     'l1_1', (173, 189), self.save_rows, **kwargs)
+        self.assertEqual(first['person_parameters_set'], ())
+        nxt = open_placed_dialogue(
+            self.levels, self.scripts, self.texts, 'l1_1', (173, 189),
+            self.save_rows, state_overrides=choose_placed_reply(first, 5190),
+            **kwargs)
+        self.assertEqual(nxt['person_parameters_set'], (
+            {'command_id': 0x04000001, 'effect': 'set-person-parameter',
+             'person': 'Hero', 'parameter': 'REPUTATION', 'value': 46.0},))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

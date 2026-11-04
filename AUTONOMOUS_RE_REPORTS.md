@@ -25,3 +25,36 @@ Actual:
 - verification: suite **798 OK** (was 797), floor 29 → 30, `--slice` unchanged, entry half 352/857
   zero refusals, reply half 269/338/0/0.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1630, "iteration_id": "Iteration1630", "cycle_id": "RE-C147", "started_utc": "2026-11-04T08:24:16.564807+00:00"} -->
+
+<!-- re-report {"iteration": 1630, "iteration_id": "Iteration1630", "cycle_id": "RE-C147", "outcome": "completed", "body_sha256": "41cb8f690d4295ebb5274d1023c6bb53c546c7664e191bc88aaa109b91386943"} -->
+# Iteration1630 — RE-C147 r1 (the whole policy family is carried)
+
+Intended: complete the policy family, not just the tribe relation.
+
+Census first — the plan quotes "27 replies" for `set-tribes-relation`, and that number is the
+**policy total**, not the tribe subset:
+
+| effect | count |
+|---|---|
+| `trade-panel` | 21 |
+| `set-tribes-relation` | **3** |
+| `set-person-parameter` | **3** |
+| всего | **27** |
+
+The third family had no surface, so it is carried now:
+- `view_effects` publishes `person_parameters_set`; both builders carry it; the close gate includes
+  it, so a close whose only effect is a parameter set stays a `placed_close`.
+- anchor: `l1_1` (173,189) `l1.p619_svet_3circusworker1` reply 5190 records
+  `{'command_id': 0x04000001, 'effect': 'set-person-parameter', 'person': 'Hero',
+  'parameter': 'REPUTATION', 'value': 46.0}`; the stored view carries it and the initial page carries
+  an empty tuple.
+- the reply-handler status names `N recorded person-parameter set(s): REPUTATION=46`.
+
+Verification: suite **799 OK** (was 798), floor 30 → 31, `--slice` unchanged, entry half 352/857 zero
+refusals, reply half 269/338/0/0.
+
+With this, every recorded placed effect family reaches a consumer: items, party, trade flag, audio
+references, deferred quests, state writes, tribe relations and person parameters.
+<!-- /re-report -->

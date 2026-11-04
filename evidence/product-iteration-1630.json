@@ -1,0 +1,31 @@
+{
+ "cycle": "RE-C147",
+ "iteration": 1630,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-policy-family-completed",
+ "recorded_utc": "2026-11-04T08:51:33+00:00",
+ "outcome": "COMPLETED",
+ "change": "The whole policy family is now carried: the census shows three effects (trade-panel 21, set-tribes-relation 3, set-person-parameter 3 = 27), and the third one — `RS_SetPersonParameterI` — now reaches both views and the status like the other two.",
+ "measured": {
+  "census": "`trade-panel` 21, `set-tribes-relation` 3, `set-person-parameter` 3 — **27** policy commands in total, which is the number the plan quotes; the tribe subset is 3, not 27",
+  "new_anchor": "`l1_1` (173,189) `l1.p619_svet_3circusworker1` reply 5190 records `{'command_id': 0x04000001, 'effect': 'set-person-parameter', 'person': 'Hero', 'parameter': 'REPUTATION', 'value': 46.0}`",
+  "view": "the stored view carries that record; the initial page carries an empty tuple",
+  "status": "the reply handler names `N recorded person-parameter set(s): REPUTATION=46`"
+ },
+ "product": {
+  "change": "replay/placed_dialogue.py `view_effects` + both builders + close gate for `person_parameters_set`; replay/input_play.py status",
+  "test": "tests/test_placed_dialogue.py::test_a_recorded_person_parameter_set_reaches_the_view",
+  "floors_note": "test_placed_dialogue.py 30 -> 31"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 799 tests OK (was 798)",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits": "entry half 352 pages / 857 with zero refusals; reply half 269/338/0/0"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1630,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
