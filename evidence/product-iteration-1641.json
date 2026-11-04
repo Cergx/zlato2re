@@ -1,0 +1,31 @@
+{
+ "cycle": "RE-C150",
+ "iteration": 1641,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-capability-gate-pinned",
+ "recorded_utc": "2026-11-04T15:04:56+00:00",
+ "outcome": "COMPLETED",
+ "change": "The 1640 product change (PORT_ONLY gated by capability instead of the level name) is now pinned by a regression test, in both directions.",
+ "measured": {
+  "test": "tests/test_placed_dialogue.py::…test_port_only_is_a_level_capability",
+  "positive": "l93_4, l3_3, l14_1 all return True from `_has_placed_dialogue`",
+  "negative": "l10_4 returns False — its people carry no resolvable placed dialogue member, so the viewer keeps its plain mode instead of raising",
+  "why_it_matters": "the name check made every level except l93_4 launch a plain viewer where `p` did nothing; a silent regression back to a name list now fails the test"
+ },
+ "product": {
+  "change": "tests/test_placed_dialogue.py (1 test), tests/run_all.py (floor 36 -> 37)",
+  "test_note": "the regression covers the capability gate in both directions",
+  "floors_note": "test_placed_dialogue.py 37"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 805 tests OK (was 804)",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits": "unchanged (no evaluator change)"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1641,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

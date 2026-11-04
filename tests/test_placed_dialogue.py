@@ -1485,6 +1485,23 @@ class TestPlacedDialogueViewer(unittest.TestCase):
             'placed dialogue: reply closed the conversation and '
             '1 variable write(s): soul_povtor=2')
 
+    def test_port_only_is_a_level_capability(self):
+        """The viewer key is offered by capability, not by a level name.
+
+        `main()` used to gate PORT_ONLY on `level.lower() == 'l93_4'`, so every
+        other level launched a plain viewer and the placed key did nothing
+        (found live at 1640). `_has_placed_dialogue` is the gate: a level whose
+        packaged scripts carry a placed dialogue member qualifies, and a level
+        without one does not.
+        """
+        import input_play
+
+        self.assertTrue(input_play._has_placed_dialogue(self.scripts, 'l93_4'))
+        self.assertTrue(input_play._has_placed_dialogue(self.scripts, 'l3_3'))
+        self.assertTrue(input_play._has_placed_dialogue(self.scripts, 'l14_1'))
+        # l10_4's people carry no resolvable placed dialogue member.
+        self.assertFalse(input_play._has_placed_dialogue(self.scripts, 'l10_4'))
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
