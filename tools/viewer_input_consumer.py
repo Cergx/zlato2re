@@ -106,8 +106,28 @@ def _run_viewer(out, record, intervene=False):
             record['keys_delivered'] += 1
             return True
 
+        def shot(tag):
+            """Grab the real window: the exit/movement proof is visual too."""
+            try:
+                from PIL import ImageGrab
+
+                x = root.winfo_rootx()
+                y = root.winfo_rooty()
+                w = root.winfo_width()
+                h = root.winfo_height()
+                name = 'viewer-%s.png' % tag
+                ImageGrab.grab(bbox=(x, y, x + w, y + h)).save(out / name)
+                record.setdefault('screenshots', []).append(
+                    {'tag': tag, 'file': name, 'size': [w, h]})
+                return True
+            except Exception as exc:                # noqa: BLE001
+                record.setdefault('screenshot_errors', []).append(
+                    '%s: %s' % (tag, exc))
+                return False
+
         def steps():
             record['positions'].append({'tag': 'initial', 'xy': position()})
+            shot('before')
             press('Right', 'key Right')
             press('Right', 'key Right')
             if intervene:
@@ -128,6 +148,7 @@ def _run_viewer(out, record, intervene=False):
                     user32.GetForegroundWindow() or 0)
             press('Up', 'key Up')
             record['positions'].append({'tag': 'after_short_walk', 'xy': position()})
+            shot('after_walk')
             press('q', 'key q')
             try:
                 alive = bool(root.winfo_exists())

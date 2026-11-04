@@ -1,0 +1,33 @@
+{
+ "cycle": "RE-C151",
+ "iteration": 1653,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-viewer-mode-visual-proof-of-movement-and-exit",
+ "recorded_utc": "2026-11-04T20:40:46+00:00",
+ "outcome": "COMPLETED",
+ "change": "The retained tool's viewer mode now captures the real window before and after the short walk, so the movement and the exit are proven VISUALLY inside one run rather than only through reported coordinates.",
+ "measured": {
+  "screenshots": "`viewer-before.png` and `viewer-after_walk.png`, both 1444x1061, from the SAME run",
+  "visible_change": "the two frames differ with a bounded bounding box (419,674)-(1085,1026) — the actor's ground area — and 9582 changed pixels above the 8-level threshold",
+  "positions": "[1029,1461] -> [1053,1449] px (two cells right, one up) from the same run that produced the frames",
+  "gate": "4 keys requested / 4 delivered, 4 control rereads, refusals [], `viewer_returned: true`",
+  "acceptance": "`tests/test_viewer_input_consumer.py` now asserts the two screenshots exist by tag, that no screenshot error was recorded, and that their bytes differ",
+  "suite": "822 OK (unchanged count; the existing viewer-mode test grew stronger)"
+ },
+ "product": {
+  "change": "tools/viewer_input_consumer.py (`shot()` in viewer mode, `screenshots`/`screenshot_errors` in the record), tests/test_viewer_input_consumer.py",
+  "test_note": "the acceptance pins tag order, absence of capture errors and byte difference between the two frames",
+  "floors_note": "unchanged (`test_viewer_input_consumer.py` 5)"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 822 tests OK",
+  "slice": "not re-run (no render/evaluator change)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1653,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

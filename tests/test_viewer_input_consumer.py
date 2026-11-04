@@ -25,10 +25,13 @@ class ViewerInputConsumerTest(unittest.TestCase):
                 cwd=str(ROOT), capture_output=True, text=True, timeout=180)
             path = Path(tmp) / ('gate-%s.json' % mode)
             self.assertTrue(path.exists(), result.stdout + result.stderr)
-            return json.loads(path.read_text(encoding='utf-8')), result
+            payload = json.loads(path.read_text(encoding='utf-8'))
+            blobs = {name: Path(tmp, name).read_bytes()
+                     for name in os.listdir(tmp) if name.endswith('.png')}
+            return payload, result, blobs
 
     def test_refuse_mode_delivers_no_key(self):
-        record, result = self._run('refuse')
+        record, result, _blobs = self._run('refuse')
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(record['keys_requested'], 3)
         self.assertEqual(record['keys_delivered'], 0)
@@ -38,7 +41,7 @@ class ViewerInputConsumerTest(unittest.TestCase):
         self.assertEqual(record['owner_branch_own'], 'admitted')
 
     def test_admit_mode_reaches_every_press_through_the_gate(self):
-        record, result = self._run('admit')
+        record, result, _blobs = self._run('admit')
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(record['keys_delivered'], record['keys_requested'])
         self.assertEqual(record['refusals'], [])
@@ -46,7 +49,7 @@ class ViewerInputConsumerTest(unittest.TestCase):
         self.assertEqual(record['control']['owner_status'], 'active')
 
     def test_viewer_mode_drives_the_real_viewer_through_the_gate(self):
-        record, result = self._run('viewer')
+        record, result, blobs = self._run('viewer')
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(record.get('viewer_returned'))
         self.assertEqual(record['keys_delivered'], record['keys_requested'])
@@ -56,6 +59,14 @@ class ViewerInputConsumerTest(unittest.TestCase):
         start = record['positions'][0]['xy']
         end = record['positions'][1]['xy']
         self.assertNotEqual(start, end)
+        # The movement is visible, not only reported: the two window grabs of
+        # the SAME run must differ, and the actor's region must carry the change.
+        shots = record.get('screenshots') or []
+        self.assertEqual([s['tag'] for s in shots], ['before', 'after_walk'])
+        self.assertFalse(record.get('screenshot_errors'))
+        first = blobs[shots[0]['file']]
+        second = blobs[shots[1]['file']]
+        self.assertNotEqual(first, second)
 
     def test_a_mid_run_intervention_latches_and_suppresses_the_rest(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -74,7 +85,7 @@ class ViewerInputConsumerTest(unittest.TestCase):
                             for r in record['refusals']))
 
     def test_the_control_state_is_read_before_any_window_is_created(self):
-        record, _result = self._run('refuse')
+        record, _result, _blobs = self._run('refuse')
         self.assertIn('owner', record['control'])
         self.assertIsNone(record['control_refusal'])
 
