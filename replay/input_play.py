@@ -4559,6 +4559,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if next_view.get('party_commands'):
                 notes.append('%d party change(s)' % len(
                     next_view['party_commands']))
+            if next_view.get('tribe_relations'):
+                notes.append('%d recorded tribe-relation change(s)'
+                             % len(next_view['tribe_relations']))
             if next_view.get('state_writes'):
                 notes.append('%d variable write(s): %s'
                              % (len(next_view['state_writes']),

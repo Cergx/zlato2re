@@ -1213,5 +1213,35 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         self.assertEqual((views, carried, changed), (352, 205, 17))
 
 
+    def test_a_recorded_tribe_relation_reaches_the_close_view(self):
+        """The last recorded effect family without a surface now has one.
+
+        `l10_1_3` (45,37) `l10.p545_capitol_anarchist` reply 4456 records
+        `{'command_id': 0x03000002, 'effect': 'set-tribes-relation'}` and closes;
+        the close is a `placed_close` view carrying the effect instead of `None`.
+        Verified through the STORED view, as the r2 plan requires.
+        """
+        from dialogue_entry import configured_session_inputs, level_person_names
+
+        session = configured_session_inputs('RL_5')
+        kwargs = dict(person_parameters=self.parameters, item_counts=self.counts,
+                      level_persons=level_person_names(self.levels),
+                      dialog_enabled={2: 100.0}, day_night=1.0,
+                      random_seed=12345, days_from_beginning=410732.0,
+                      hero_sheet_parameters=session['hero_sheet_parameters'],
+                      item_grants=session['item_grants'])
+        first = open_placed_dialogue(self.levels, self.scripts, self.texts,
+                                     'l10_1_3', (45, 37), self.save_rows, **kwargs)
+        self.assertEqual(first['tribe_relations'], ())
+        close = open_placed_dialogue(
+            self.levels, self.scripts, self.texts, 'l10_1_3', (45, 37),
+            self.save_rows, state_overrides=choose_placed_reply(first, 4456),
+            **kwargs)
+        self.assertEqual(close['kind'], 'placed_close')
+        self.assertEqual(close['phrase_key'], None)
+        self.assertEqual(close['tribe_relations'], (
+            {'command_id': 0x03000002, 'effect': 'set-tribes-relation'},))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

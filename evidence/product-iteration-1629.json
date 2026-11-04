@@ -1,0 +1,36 @@
+{
+ "cycle": "RE-C147",
+ "iteration": 1629,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-tribe-relation-reaches-both-views",
+ "recorded_utc": "2026-11-04T08:23:43+00:00",
+ "outcome": "COMPLETED",
+ "change": "The last recorded placed effect family without a surface now has one: `view_effects` publishes `tribe_relations`, both view builders carry it, a close whose only effect is a tribe relation stays a `placed_close`, and the reply-handler status names it.",
+ "measured": {
+  "corpus": "3 replies record `set-tribes-relation` (`command_id` 50331650 = 0x03000002)",
+  "anchors": [
+   "`l10_1_3` (45,37) `l10.p545_capitol_anarchist` reply 4456",
+   "`l3_3` (173,152) `l3_1.p333_shantagist1` reply 4649",
+   "`l9_2_1` (192,84) `l9_3.p434_redeye_joe` reply 8827"
+  ],
+  "actual_view": "open_placed_dialogue(l10_1_3, (45,37), state_overrides=choose_placed_reply(first, 4456)) returns kind=placed_close, phrase_key=None, tribe_relations = ({command_id: 50331650, effect: set-tribes-relation},)",
+  "initial_view": "the page view carries an empty tuple, so the field is present and empty",
+  "status": "the reply handler names `N recorded tribe-relation change(s)`"
+ },
+ "product": {
+  "change": "replay/placed_dialogue.py `view_effects` + both builders + the close gate; replay/input_play.py status",
+  "test": "tests/test_placed_dialogue.py::test_a_recorded_tribe_relation_reaches_the_close_view",
+  "floors_note": "test_placed_dialogue.py 29 -> 30"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 798 tests OK (was 797)",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits": "entry half 352 pages / 857 with zero refusals; reply half 269/338/0/0"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1629,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

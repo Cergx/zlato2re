@@ -89,9 +89,10 @@ def view_effects(page):
 
     The evaluator publishes `policy_commands` (the trade-panel request),
     `item_commands` (authored item moves), `party_commands` (party changes),
-    `audio_commands` (the `D_PlaySound` references) and `deferred_commands` (the
-    quest-stage requests); a viewer that dropped them would show a page whose side
-    effects vanished. Each list is returned as a tuple so a view cannot be mutated
+    `audio_commands` (the `D_PlaySound` references), `deferred_commands` (the
+    quest-stage requests) and `tribe_relations` (the recorded
+    `RS_SetTribesRelation` effects); a viewer that dropped them would show a page
+    whose side effects vanished. Each list is returned as a tuple so a view cannot be mutated
     by a consumer.
     """
     policy = page.get('policy_commands') or ()
@@ -99,6 +100,9 @@ def view_effects(page):
         'trade_panel_requested': any(
             isinstance(command, dict) and command.get('effect') == 'trade-panel'
             for command in policy),
+        'tribe_relations': tuple(command for command in policy
+                                 if isinstance(command, dict)
+                                 and command.get('effect') == 'set-tribes-relation'),
         'item_commands': tuple(command for command in
                                (page.get('item_commands') or ())
                                if isinstance(command, dict)),
@@ -138,6 +142,7 @@ def placed_dialogue_view(level_entry, page, texts):
     return {
         'kind': 'placed_dialogue',
         'trade_panel_requested': effects['trade_panel_requested'],
+        'tribe_relations': effects['tribe_relations'],
         'item_commands': effects['item_commands'],
         'party_commands': effects['party_commands'],
         'audio_commands': effects['audio_commands'],
@@ -222,7 +227,8 @@ def open_placed_dialogue(levels_pak, scripts_pak, texts, level, position,
         effects = view_effects(page)
         if not (effects['trade_panel_requested'] or effects['item_commands']
                 or effects['party_commands'] or effects['audio_commands']
-                or effects['deferred_commands'] or effects['state_writes']):
+                or effects['deferred_commands'] or effects['state_writes']
+                or effects['tribe_relations']):
             return None
         return {
             'kind': 'placed_close',
@@ -235,6 +241,7 @@ def open_placed_dialogue(levels_pak, scripts_pak, texts, level, position,
             'speaker': entry['display_name'],
             'lines': (),
             'trade_panel_requested': effects['trade_panel_requested'],
+            'tribe_relations': effects['tribe_relations'],
             'item_commands': effects['item_commands'],
             'party_commands': effects['party_commands'],
             'audio_commands': effects['audio_commands'],
