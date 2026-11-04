@@ -4518,12 +4518,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             # The evaluator recorded authored effects; name them instead of
             # dropping them. The trade request is answered by the existing
             # `trade.scr` preview; item and party changes are listed as recorded.
-            notes = []
-            if next_view.get('trade_panel_requested'):
-                notes.append('requested the trade panel (trade.scr preview)')
+            notes = effect_status_notes(next_view)
+            # The mutation half stays here: the naming half lives in
+            # `effect_status_notes`, which the routing test checks field by field.
             if next_view.get('item_commands'):
-                # The Hero side of a recorded move is applied to the counts the
-                # count queries read, so the effect is not only named but owned.
                 applied = None
                 try:
                     from dialogue_entry import apply_item_commands
@@ -4531,18 +4529,14 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                     applied = apply_item_commands(
                         counts, next_view['item_commands'])
                 except Exception as exc:               # noqa: BLE001
-                    notes.append('%d authored item change(s) (%s)'
-                                 % (len(next_view['item_commands']), exc))
+                    notes.append('item moves not applied (%s)' % exc)
                 if applied is not None:
-                    notes.append('%d authored item change(s), Hero now carries %d'
+                    notes[-1] = ('%d authored item change(s), Hero now carries %d'
                                  % (len(next_view['item_commands']),
                                     applied.get('MON_1_0_1', 0)))
                     state['hero_item_counts'] = applied
                     state['placed_applied_effect'] = (
                         tuple(next_view['item_commands']), applied)
-                # The record side: the same moves become real current-owner
-                # records, so the inventory detail and the carried weight see
-                # them instead of only the count query.
                 binding = state.get('current_person_owner')
                 if binding is not None:
                     try:
@@ -4561,34 +4555,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                         state['carried_weight_units'] = None
                     except Exception as exc:           # noqa: BLE001
                         notes.append('records not updated (%s)' % exc)
-            if next_view.get('party_commands'):
-                notes.append('%d party change(s)' % len(
-                    next_view['party_commands']))
-            if next_view.get('person_parameters_set'):
-                notes.append('%d recorded person-parameter set(s): %s'
-                             % (len(next_view['person_parameters_set']),
-                                ', '.join('%s=%g' % (command.get('parameter'),
-                                                     command.get('value'))
-                                          for command in
-                                          next_view['person_parameters_set'][:3])))
-            if next_view.get('tribe_relations'):
-                notes.append('%d recorded tribe-relation change(s)'
-                             % len(next_view['tribe_relations']))
-            if next_view.get('state_writes'):
-                notes.append('%d variable write(s): %s'
-                             % (len(next_view['state_writes']),
-                                ', '.join('%s=%g' % (name, value)
-                                          for name, value in
-                                          next_view['state_writes'][:4])))
             if next_view.get('deferred_commands'):
-                stages = [str(command.get('stage_reference'))
-                          for command in next_view['deferred_commands']]
-                notes.append('%d deferred quest request(s): %s'
-                             % (len(stages), ', '.join(stages)))
-                applied = apply_deferred_requests(
+                applied_note = apply_deferred_requests(
                     state, next_view['deferred_commands'])
-                if applied:
-                    notes.append(applied.strip().strip('()'))
+                if applied_note:
+                    notes.append(applied_note.strip().strip('()'))
             state['placed_view'] = next_view
             state['placed_error'] = None
             audio_note = play_view_audio(next_view)
@@ -6093,6 +6064,45 @@ def _calculated_kotar_page(pak_levels, pak_sdb, level, nodes, source_page,
     return _kotar_page_from_state(
         pak_levels, pak_sdb, level, nodes, initial_state, audio_player,
         current_person_owner, items_pak)
+
+
+def effect_status_notes(view):
+    """The naming half of the reply-handler status, without any mutation.
+
+    Every carried effect family is named here so the handler cannot forget one
+    when it grows: the branch condition and this list are checked together by
+    `test_every_effect_family_routes_to_the_effect_branch`. Audio is named by
+    `play_view_audio`, which also starts the worker, so it is not listed here.
+    """
+    notes = []
+    if not view:
+        return notes
+    if view.get('trade_panel_requested'):
+        notes.append('requested the trade panel (trade.scr preview)')
+    if view.get('item_commands'):
+        notes.append('%d authored item change(s)' % len(view['item_commands']))
+    if view.get('party_commands'):
+        notes.append('%d party change(s)' % len(view['party_commands']))
+    if view.get('deferred_commands'):
+        stages = [str(command.get('stage_reference'))
+                  for command in view['deferred_commands']]
+        notes.append('%d deferred quest request(s): %s'
+                     % (len(stages), ', '.join(stages)))
+    if view.get('state_writes'):
+        notes.append('%d variable write(s): %s'
+                     % (len(view['state_writes']),
+                        ', '.join('%s=%g' % (name, value)
+                                  for name, value in view['state_writes'][:4])))
+    if view.get('tribe_relations'):
+        notes.append('%d recorded tribe-relation change(s)'
+                     % len(view['tribe_relations']))
+    if view.get('person_parameters_set'):
+        notes.append('%d recorded person-parameter set(s): %s'
+                     % (len(view['person_parameters_set']),
+                        ', '.join('%s=%g' % (command.get('parameter'),
+                                             command.get('value'))
+                                  for command in view['person_parameters_set'][:3])))
+    return notes
 
 
 def apply_deferred_requests(state, commands):

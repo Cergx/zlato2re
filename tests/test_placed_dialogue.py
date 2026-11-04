@@ -1335,5 +1335,37 @@ class TestPlacedDialogueViewer(unittest.TestCase):
             self.assertIn("next_view.get('%s')" % field, branch)
 
 
+    def test_one_view_with_every_family_is_named_completely(self):
+        """A single view carrying all families must produce one note per family.
+
+        The handler's naming half is `effect_status_notes`; a synthetic view with
+        every field set proves no family is silently dropped, and the order is the
+        order the handler prints.
+        """
+        import input_play
+
+        view = {
+            'kind': 'placed_close',
+            'trade_panel_requested': True,
+            'item_commands': ({'reference': 'SWR_1_02_1'},),
+            'party_commands': ({}, {}),
+            'deferred_commands': ({'stage_reference': 'amulet_3'},),
+            'state_writes': (('intel', 9.0), ('item', 0.0)),
+            'tribe_relations': ({'effect': 'set-tribes-relation'},),
+            'person_parameters_set': ({'parameter': 'REPUTATION', 'value': 46.0},),
+        }
+        notes = input_play.effect_status_notes(view)
+        self.assertEqual(notes, [
+            'requested the trade panel (trade.scr preview)',
+            '1 authored item change(s)',
+            '2 party change(s)',
+            '1 deferred quest request(s): amulet_3',
+            '2 variable write(s): intel=9, item=0',
+            '1 recorded tribe-relation change(s)',
+            '1 recorded person-parameter set(s): REPUTATION=46',
+        ])
+        self.assertEqual(input_play.effect_status_notes(None), [])
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

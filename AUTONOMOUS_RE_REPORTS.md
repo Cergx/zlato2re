@@ -28,3 +28,26 @@ future edit that drops one fails directly.
 Verification: suite **801 OK** (was 800), floor 32 → 33, `--slice` unchanged, entry half 352/857 zero
 refusals, reply half 269/338/0/0.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1633, "iteration_id": "Iteration1633", "cycle_id": "RE-C148", "started_utc": "2026-11-04T10:07:22.391221+00:00"} -->
+
+<!-- re-report {"iteration": 1633, "iteration_id": "Iteration1633", "cycle_id": "RE-C148", "outcome": "completed", "body_sha256": "637cc1cc4a915c9da0f24d50a785647d39262028d5872cfc1f13905d0947ad35"} -->
+# Iteration1633 — RE-C148 r1 (the naming half is extracted and pinned)
+
+Intended: make the handler's effect naming verifiable, not just its branch condition.
+
+Actual:
+- `input_play.effect_status_notes(view)` is now a **pure** function returning one note per family, in
+  the order the handler prints; the handler calls it and keeps only the mutations (item counts and
+  records, deferred enqueue).
+- a synthetic view carrying **all** families produces exactly:
+  `requested the trade panel (trade.scr preview)`, `1 authored item change(s)`,
+  `2 party change(s)`, `1 deferred quest request(s): amulet_3`,
+  `2 variable write(s): intel=9, item=0`, `1 recorded tribe-relation change(s)`,
+  `1 recorded person-parameter set(s): REPUTATION=46`.
+- `effect_status_notes(None)` returns an empty list.
+- why this matters: the notes were built inside a Tk closure and could not be tested at all; 1632's
+  routing test only checked the branch condition, so a family could be routed and still unnamed.
+- verification: suite **802 OK** (was 801), floor 33 → 34, `--slice` unchanged, entry half 352/857
+  zero refusals, reply half 269/338/0/0.
+<!-- /re-report -->

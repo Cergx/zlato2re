@@ -1,0 +1,39 @@
+{
+ "cycle": "RE-C148",
+ "iteration": 1633,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-naming-extracted-and-pinned",
+ "recorded_utc": "2026-11-04T10:35:06+00:00",
+ "outcome": "COMPLETED",
+ "change": "The handler's naming half is now `input_play.effect_status_notes(view)`, a pure function, so every family's wording is pinned in one place; the mutation half (items, records, deferred enqueue) stays in the handler.",
+ "measured": {
+  "synthetic_all_families": [
+   "requested the trade panel (trade.scr preview)",
+   "1 authored item change(s)",
+   "2 party change(s)",
+   "1 deferred quest request(s): amulet_3",
+   "2 variable write(s): intel=9, item=0",
+   "1 recorded tribe-relation change(s)",
+   "1 recorded person-parameter set(s): REPUTATION=46"
+  ],
+  "order": "the order above is the order the handler prints, so a reordering is visible",
+  "empty": "`effect_status_notes(None)` returns an empty list",
+  "why": "the notes were built inline inside a Tk closure and could not be tested at all; the 1632 routing test only checked the branch condition"
+ },
+ "product": {
+  "change": "replay/input_play.py `effect_status_notes` extracted; the handler calls it and keeps only the mutations",
+  "test": "tests/test_placed_dialogue.py::test_one_view_with_every_family_is_named_completely",
+  "floors_note": "test_placed_dialogue.py 33 -> 34"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 802 tests OK (was 801)",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits": "entry half 352 pages / 857 with zero refusals; reply half 269/338/0/0"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1633,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
