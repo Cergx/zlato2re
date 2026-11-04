@@ -1,12 +1,18 @@
-<!-- re-reports {"cycle_id":"RE-C150","revision":4,"review_baseline":1645,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C150","revision":5,"review_baseline":1647,"N":1} -->
 
 # Active autonomous RE iteration reports
 
-RE-C150 r4/G2/N3, same ordinary l93_4 movement-to-dialogue outcome; original baseline1638, review baseline1645, starts7/10 preserved (1639 COMPLETED,1640 PARTIAL,1641 COMPLETED,1642 COMPLETED,1643 COMPLETED,1644 PARTIAL,1645 COMPLETED), interval0/3, next1646, review by1648 at10/10 or early on achieved acceptance. r1/r2/r3 superseded, cycle open; no unfinished/failed/interrupted/research-only starts, report reset or closed-cycle reporter.
+RE-C150 r5/G2/N1, same ordinary l93_4 movement-to-dialogue outcome; original baseline1638, review baseline1647, all nine starts1639–1647 preserved (PARTIAL1640/1644; others COMPLETED), no failed/interrupted/research-only/unfinished starts. Interval0/1, next1648, mandatory review at hard ceiling10/10: honest closure/reselection, not extension or renamed residual. R1–r4 superseded revisions, same open cycle; no report reset or closed-cycle reporter.
 
 RE-C149 CLOSED COMPLETED finalr2, full range1635–1638, four starts/10, final interval1/1:1635/1636 PARTIAL,1637/1638 COMPLETED. Final r2 plan, full pre-reset REPORTS and four canonical bodies were byte-verified under `reviews/archive/RE-C149/` before this reset. Earlier r1 revision archives remain unchanged.
 
 Review `reviews/review-RE-C149-r2.md`; closure `reviews/transitions/RE-C149-r2-to-RE-C150.json`; separate ready receipt LAST `reviews/transitions/RE-C149-r2-to-RE-C150.receipt.json`. Parent verifies/activates the receipt and completes/acknowledges one verified C149 reporter before1639. This header does not activate the successor or acknowledge reporting.
+
+## Current r5 review interpretation (canonical bodies below unchanged)
+
+Review reviews/review-RE-C150-r4.md chooses revise_approach, acceptance_met:false. R4 consumed two of N3, not three; early achieved-outcome request is not exhausted-budget acceptance.1646 repairs an actual off-screen status layout: window-after_reply.png now visibly names soul_povtor=2 and joins current568/placed_close/state_writes. Intermediate/stable synchronous Player arrival, reopen/dismiss and durable exit are supported; no invented asynchronous settled flag is required. Explicit invocation supports l93_4/scale2, but there is no player sample before first input.1647 fixes backend assignment before state creation on l1_3 and guards pack parent identity; both branches reported successful, retained smoke.json contains only final l93_4.
+
+Existing safety remains incomplete: first foreground setup precedes STOP; no live mode/owner/session/intervention checks; press() does not honor latched aborted in later dialogue phases. No interference is alleged. R5 reuses the existing fully gated driver before any setup/action, terminates input on refusal, and records pre-input configured/live start in the same original joined route. No second anchor, new controller, extra scale, suite-only start or old-cycle recertification. Verbatim r4 plan/full pre-revision reports/disposition under reviews/archive/RE-C150/; recovery reviews/transitions/RE-C150-r4-to-r5.pre-revision.json; ready revision receipt LAST reviews/transitions/RE-C150-r4-to-r5.json. Parent verify-revision/revise, not activate; preserve every canonical start/body below and all history.
 
 ## Current r4 review interpretation (canonical bodies below unchanged)
 
@@ -324,4 +330,58 @@ after_dismiss `5814525c…`), а верхняя полоса скриншота 
 
 Урок: запись `state[...]` перед `state = {...}` невидима и для `--slice`, и для набора тестов —
 нужен smoke, который реально стартует окно в каждой ветке.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1648, "iteration_id": "Iteration1648", "cycle_id": "RE-C150", "started_utc": "2026-11-04T17:11:56.101970+00:00"} -->
+
+<!-- re-report {"iteration": 1648, "iteration_id": "Iteration1648", "cycle_id": "RE-C150", "outcome": "completed", "body_sha256": "56ad9bb86b932b591d30d57acfe351214f32d93a9ba769ce2784bc84d0fdd8d4"} -->
+# Iteration1648 — RE-C150 r5 (состояние управления до ввода, защёлкнутый abort, стартовая позиция)
+
+Последний старт цикла. Все четыре требования обзора r4 закрыты в одном прогоне.
+
+## 1. Состояние управления — до любого действия с окном
+
+Первая запись в `status.json` — `control_before_input`, снятая **до** `SetForegroundWindow`/`lift`:
+
+```
+{stop_marker: false,
+ owner: '01a11dde-38fe-7171-beb2-a6b56a148bee',
+ owner_status: 'active',
+ owner_environment: 'OMP'}
+```
+
+При наличии `runs/opencode-control/STOP` или неактивного владельца прогон возвращается, **не отправляя
+ни одного нажатия**.
+
+## 2. Защёлкнутый abort
+
+`press()` первым делом проверяет `aborted`/`done`: после отказа или маркера ни одно последующее
+действие — включая шаги диалога — не нажимает ничего, а в `errors` пишется причина подавления.
+
+## 3. Стартовая позиция до первого ввода
+
+Фаза `initial` записана **до** первого нажатия: клетка **[85, 162]**. Прежняя оценка (83,162) бралась
+из текста статуса и была неверной — авторитетно значение из живого объекта.
+
+## 4. Маршрут
+
+| фаза | клетка / строка |
+|---|---|
+| initial | [85,162] |
+| walk_mid | [85,137] |
+| walk_settled | [103,122] |
+| after_p | `PORT_ONLY placed dialogue: … page 10082, 2 replies` |
+| after_reply | `placed dialogue: reply closed the conversation and 1 variable write(s): soul_povtor=2` |
+| after_reopen | та же страница |
+| after_dismiss | `PORT_ONLY placed dialogue dismissed` |
+| after_quit | `alive {before: true, after: false}`, `mainloop_returned: true` |
+
+Вырезки строки статуса на месте и mapped — исправление вёрстки из 1646 держится.
+
+## Что НЕ проверено
+
+Ветки отказа (STOP присутствует / владелец неактивен) **не исполнялись**: создавать STOP может только
+оператор. Код написан и читается, но прогоном не доказан.
+
+`errors: []`. Продукт не менялся; последний полный прогон 805 OK.
 <!-- /re-report -->

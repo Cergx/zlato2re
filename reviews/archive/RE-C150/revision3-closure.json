@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "kind": "superseded_plan_revision",
+  "cycle_id": "RE-C150",
+  "from_revision": 3,
+  "to_revision": 4,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1638,
+  "old_review_baseline": 1644,
+  "new_review_baseline": 1645,
+  "old_N": 3,
+  "new_N": 3,
+  "iteration_range": [
+    1639,
+    1645
+  ],
+  "cycle_started_iterations": 7,
+  "unique_started_iterations": [
+    1639,
+    1640,
+    1641,
+    1642,
+    1643,
+    1644,
+    1645
+  ],
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1645
+  ],
+  "completed_iterations": [
+    1639,
+    1641,
+    1642,
+    1643,
+    1645
+  ],
+  "partial_iterations": [
+    1640,
+    1644
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1639,
+      "iteration_id": "Iteration1639",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T13:40:40.706403+00:00"
+    },
+    {
+      "iteration": 1640,
+      "iteration_id": "Iteration1640",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T13:45:54.674335+00:00"
+    },
+    {
+      "iteration": 1641,
+      "iteration_id": "Iteration1641",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T14:38:04.772544+00:00"
+    },
+    {
+      "iteration": 1642,
+      "iteration_id": "Iteration1642",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T15:11:04.284831+00:00"
+    },
+    {
+      "iteration": 1643,
+      "iteration_id": "Iteration1643",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T15:38:32.981789+00:00"
+    },
+    {
+      "iteration": 1644,
+      "iteration_id": "Iteration1644",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T15:41:45.672866+00:00"
+    },
+    {
+      "iteration": 1645,
+      "iteration_id": "Iteration1645",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T15:54:13.660362+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1639,
+      "iteration_id": "Iteration1639",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "cef2ade8c1513136bff3b839fb52056402360b2f4c9009e24201e75362f94a00"
+    },
+    {
+      "iteration": 1640,
+      "iteration_id": "Iteration1640",
+      "cycle_id": "RE-C150",
+      "outcome": "partial",
+      "body_sha256": "58028d7bef0448c75bafbbf5bf15ce5f78f9930c2cdda64f2f17f736d31c566b"
+    },
+    {
+      "iteration": 1641,
+      "iteration_id": "Iteration1641",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "e36fae1de37439713ce03549b5bf4525b860817b06ae13ce6c781ae883fb6245"
+    },
+    {
+      "iteration": 1642,
+      "iteration_id": "Iteration1642",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "edf3720e2c59ad003beaa9320bba0eda3e2847f5930c4f18e8487313c16195db"
+    },
+    {
+      "iteration": 1643,
+      "iteration_id": "Iteration1643",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "b2d06ac2db582ae718deb71c1a84f5ecd842782854937864371e2beabf7e94c9"
+    },
+    {
+      "iteration": 1644,
+      "iteration_id": "Iteration1644",
+      "cycle_id": "RE-C150",
+      "outcome": "partial",
+      "body_sha256": "0c4b8505671ea2be9f85d58d54269997372cbfb1ae4197266299c2b9bcca9241"
+    },
+    {
+      "iteration": 1645,
+      "iteration_id": "Iteration1645",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "cf04b3169dee7b88a7f6a671387cff42b7b9fc4971b412578ade028ea6f94056"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C150/task-plan-r3.md",
+      "sha256": "f3608b5b643511b0d88574da117585772900ba47615985af971e6e734b9db10d"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C150/iteration-reports-before-r4.md",
+      "sha256": "6b6eae5cc5cd2eb544e9f91bf615f0a33980bcebd5c35b0c40d0225416b547da"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "1645 retains real-input phase screenshots, offered568/placed_close/state_writes and durable root death. Its after_reply screenshot does not display the required named effect/status; startup/effective scale/settled-state observation remains absent. press() reacquires focus on gate failure and has no live STOP/mode/owner/intervention checks. Complete unchanged acceptance safely in the same cycle; no second anchor."
+}

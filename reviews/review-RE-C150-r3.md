@@ -1,0 +1,48 @@
+# RE-C150 r3 early review — retained evidence is progress, not full visible acceptance
+
+## Decision and accounting
+
+**revise_approach; acceptance_met:false; cycle_closed:false; project_complete:false.** RE-C150 r4/G2/N3, original baseline1638, review baseline1645, next1646, review by1648 at the hard ceiling10/10, earlier on achieved acceptance. Preserve all seven starts1639–1645 and canonical outcomes COMPLETED/PARTIAL/COMPLETED/COMPLETED/COMPLETED/PARTIAL/COMPLETED. No failed, interrupted, research-only or unfinished starts. One start consumed in the r3 interval; three ceiling starts remain. This is the same outcome, not a renamed missing edge or reporter event.
+
+The assignment's achieved-outcome assertion exceeds the retained artifacts. This is not a reason to repeat the second anchor, require native parity or launch tests. The remaining requirements already appear in r3's unchanged acceptance and input boundaries.
+
+## Independent assessment
+
+Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md, then STATE/NEXT, LOOP, GLOBAL_PLAN/TASK_PLAN/REPORTS/status/user actions, r2 review/receipt/disposition, product evidence1645 and its complete retained harness/status/directory. Visually inspected window-walk_mid.png, window-walk_settled.png, window-after_p.png and window-after_reply.png. No game, debugger, input, harness, test, build, formatter, workflow CLI, agent, staging or commit launched. Only file operations, parsing and hashing for owner artifacts.
+
+1. **Real viewer input: supported, not native-game input parity.** live_status_capture.py:103–121 uses Win32 keybd_event after foreground-HWND comparison against root.wm_frame(). That is real OS input to the actual intended port viewer, not Tk event_generate or callback invocation, and is the correct target class for this PORT_ONLY acceptance. The passive Player read and real-key route support no-teleport movement. status.json contains49 walk ticks and cells ending103,122; intermediate and arrival screenshots visibly place the port sprite at different scene positions. Do not equate ticks with keypress count: the arrival tick returns before sending another arrow. The first sampled cell is85,162, not a recorded configured-startup83,162. The capture has no startup phase, effective-scale record, per-phase player coordinates or settled-state observation; walk_settled is named solely on cell equality. The script's scale defaults to2 but allows VIEWER_SCALE; a default is not an execution-time effective-value pin.
+
+2. **Offered reply and close payload: now durably supported.** after_p records placed_dialogue/10082 and reply_keys[10086,568]; its screenshot visibly shows the two numbered Russian replies. The product's choose_placed_reply_by_number reads the current view and selects reply_keys[number-1]; real key2 therefore joins to current568. after_reply records placed_close with state_writes[['soul_povtor',2.0]] and the exact live label text. This closes r2's missing offered-list/view observation. It is the live recorded write payload, not a separately sampled persistent world/override map; view_now serializes no such map. Reopening uses configured save inputs again. Do not promote the payload to native save/world parity or invent a new persistence requirement here.
+
+3. **Required visible named effect: still unproved, with contrary pixels.** window-after_reply.png shows the scene, top viewport text/toolbar and Quit viewer, followed by the Windows taskbar and black lower area. It does not show `placed dialogue: reply closed the conversation and 1 variable write(s): soul_povtor=2`. The after_p dialogue overlay is visible, but the named close is not. Product input_play.py:1186–1194 creates/packs the separate status label; :4563–4568 updates it from the close view. A cget read proves label content, not that the user can see that widget. Six nonblank PNGs and their mean brightness do not prove visibility of this particular required line. A clipped/off-screen status or unsuitable window configuration is a plausible cause, not a proven product defect. Use a supported fitted/scale configuration that actually exposes the existing consumer, with same-phase bounds/pixels; repair product layout only if its supported ordinary path proves broken. Do not substitute a harness overlay or weaker acceptance.
+
+4. **Continuation and root destruction: supported.** after_reopen retains the same page/replies; after_dismiss records dismissal. after_quit and final status durably record alive_before:true/alive_after:false and mainloop_returned:true. The earlier lost-write issue is repaired. Real q uses the same product quit_viewer path as the visible Quit viewer control; no extra pointer-only exit requirement is introduced. Caveat: the script sets mainloop_returned:true unconditionally in its outer finally, including exception exits. The root death observation is genuine; that flag alone is not independent successful-return proof. Move the success marker after the actual call returns in the joined completion; preserve the existing record honestly.
+
+5. **Existing safety boundary remains unmet by this driver.** press():108–114 calls setup_foreground again on a failed identity gate, then can deliver the key. A recovered refusal is not added to errors, so errors:[] does not prove that focus never changed. The complete script contains no live STOP/mode/owner/user-intervention checks. This is neither evidence that intervention occurred nor an acceptable abort-on-intervention implementation. R3 explicitly required setup once and abort afterwards; reuse the existing fully gated driver and verify it before another foreground run. No new safety policy or authorization request is needed.
+
+1642's specialized l1_3/rl_5 exclusion remains a structural repair, not fresh dynamic startup/checkpoint certification; retain the already-planned bounded affected l1_3 startup observation if absent, without recertifying whole old cycles. 1644's second-anchor shortfall remains outside C150 acceptance.
+
+## Coherent remaining route and operational assessment
+
+Do not turn each missing field into another RE iteration. In one joined completion, repair the existing run-local gating/capture configuration, passively record configured startup/effective scale, intermediate displayed position and actual settled arrival, then current10082/568, close payload plus genuinely visible named status, reopen/dismiss and durable clean exit. Use existing product controls only; no teleport, movement-model call, synthetic callback acceptance, new pathfinder, second anchor, corpus census or full-suite-only start. If the ordinary layout has a demonstrated product fault, fix its owning layer and exercise the same consumer in that iteration.
+
+Caching the Player once addresses the reported gc.get_objects scan hang in the observer; no matched baseline was retained. **Optimization UNMEASURED.** The operational bottleneck is still incomplete passive observation and unsafe focus recovery, not an established locomotion/evaluator defect.1645 makes substantial progress, but another assertion that retained pixels imply visible status would repeat the same verification fragmentation. All behavior remains calculated PORT_ONLY with declared seed12345; native locomotion/RNG/session/save/world parity and other anchors' live capture remain unclaimed. G2 and the whole project are incomplete. No user-only prerequisite; UA-C023-ATTACH stays optional/deferred. LOOP/STOP/mode/ownership policy unchanged.
+
+## Owner artifacts and parent application
+
+Every created/modified path:
+
+- reviews/review-RE-C150-r3.md — this review.
+- reviews/archive/RE-C150/task-plan-r3.md — verbatim superseded r3 plan.
+- reviews/archive/RE-C150/iteration-reports-before-r4.md — verbatim pre-revision REPORTS, all seven starts/bodies.
+- reviews/archive/RE-C150/revision3-closure.json — revision disposition only, cycle_closed:false.
+- reviews/transitions/RE-C150-r3-to-r4.pre-revision.json — archive/hash recovery before replacement.
+- AUTONOMOUS_RE_TASK_PLAN.md — r4, same outcome/original acceptance, seven preserved starts, N3/review1645.
+- AUTONOMOUS_RE_GLOBAL_PLAN.md — current decision prepended, historical entries retained.
+- AUTONOMOUS_RE_USER_ACTIONS.md — concise Russian current advice, unresolved IDs retained.
+- AUTONOMOUS_RE_REPORTS.md — metadata/current interpretation only; canonical starts/bodies unchanged, no reset.
+- reviews/transitions/RE-C150-r3-to-r4.json — ready revision receipt LAST after file/hash/accounting checks.
+
+Revision materialization includes the protocol-required plan/global/user-actions/REPORTS metadata surfaces under strategist ownership; the assignment's narrow write enumeration cannot replace the repository's archive-and-revision protocol. STATE/status/RESULTS_RU/LOOP/product/tests/evidence and prior archives/receipts remain unchanged. No closed-cycle closure, successor activation or reporter input is produced.
+
+Parent verifies authentic completed specialist bridge execution and actual usage/result, then runs verify-revision and revise with reviews/transitions/RE-C150-r3-to-r4.json, not verify-transition/activate. Recommended sole STATE/NEXT: keep Iteration1645 and all history/lessons; correct stale r1 label to RE-C150 r4/G2/N3, original baseline1638/review1645, cycle7/10, interval0/3, next1646, review by1648 or earlier on acceptance. Replace the unsupported full-acceptance claim with the supported1645 observations and precise remaining visible-status/startup/settled/gating limits. Preserve canonical COMPLETED1645 and PARTIAL1640/1644; C149 reporting stays acknowledged. No user-only blocker; application remains parent-owned and pending until verified.

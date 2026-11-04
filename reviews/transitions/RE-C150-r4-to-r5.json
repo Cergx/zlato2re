@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C150-r4-to-r5",
+  "cycle_id": "RE-C150",
+  "next_cycle": "RE-C150",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "current_revision": 4,
+  "next_revision": 5,
+  "cycle_hard_max": 10,
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "project_complete": false,
+  "baseline_iteration": 1638,
+  "review_baseline": 1647,
+  "review_budget": 1,
+  "preserved_iterations": [
+    1639,
+    1640,
+    1641,
+    1642,
+    1643,
+    1644,
+    1645,
+    1646,
+    1647
+  ],
+  "cycle_started_iterations": 9,
+  "iteration_range": [
+    1639,
+    1647
+  ],
+  "old_interval_starts_consumed": 2,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1648,
+  "review_after_iteration": 1648,
+  "review_path": "reviews/review-RE-C150-r4.md",
+  "review_sha256": "4830e8173b9e32a3a36d8670aaa5b385a2391ff3d3ebd9fe58c750fab6277376",
+  "disposition_path": "reviews/archive/RE-C150/revision4-closure.json",
+  "disposition_sha256": "419b57667111e315cdb586651c1616520f27f382145aebde1540584286cd7353",
+  "next_plan_sha256": "be6c629ed86a828cbcfcf0c6495f357e830b5f83b6bb799f8046bc29b95f4ffd",
+  "global_plan_sha256": "0ea49a1171a717b23625ffc863595aafdbc57c943e63e4558a6effffe3ebc3d1",
+  "user_actions_sha256": "6acd746fa0565468174492f2af390b9a86024cb7e85d26d4a58205b668441a00",
+  "reports_sha256": "d6e5ba630ae0016992a81b9ec1c70691308dcdad2f67d75904b3583e5a1dc6e2",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C150/task-plan-r4.md",
+      "sha256": "a9b6ff54dd961825cbdb5a521315881454aede95b9ea2028c4c92b81de84ea82"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C150/iteration-reports-before-r5.md",
+      "sha256": "fc291541c3969f57b4197410c1c18c90da51636e83725f8c4373646c9cdd320d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C150/revision4-closure.json",
+      "sha256": "419b57667111e315cdb586651c1616520f27f382145aebde1540584286cd7353"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C150-r4-to-r5.pre-revision.json",
+  "recovery_sha256": "15bd83d474303dff83264c5f496a28661ef58fb7472130c97070025a61538fff",
+  "verification": {
+    "archives_byte_identical": true,
+    "all_nine_canonical_starts_and_bodies_byte_identical": true,
+    "all_nine_original_body_hashes_verified": true,
+    "original_outcome_and_acceptance_preserved": true,
+    "plan_reports_metadata_consistent": true,
+    "state_workflow_status_loop_product_selected_evidence_unchanged": true,
+    "runtime_tests_builds_workflow_commands_run": false
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "activation_owner": "default verifies authentic completed bridge then verify-revision/revise; not activate",
+  "user_only_blocker": null
+}

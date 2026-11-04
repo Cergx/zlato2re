@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "kind": "superseded_plan_revision",
+  "cycle_id": "RE-C150",
+  "from_revision": 2,
+  "to_revision": 3,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1638,
+  "old_review_baseline": 1641,
+  "new_review_baseline": 1644,
+  "old_N": 3,
+  "new_N": 3,
+  "iteration_range": [
+    1639,
+    1644
+  ],
+  "cycle_started_iterations": 6,
+  "unique_started_iterations": [
+    1639,
+    1640,
+    1641,
+    1642,
+    1643,
+    1644
+  ],
+  "final_interval_iterations": 3,
+  "final_interval_iteration_ids": [
+    1642,
+    1643,
+    1644
+  ],
+  "completed_iterations": [
+    1639,
+    1641,
+    1642,
+    1643
+  ],
+  "partial_iterations": [
+    1640,
+    1644
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1639,
+      "iteration_id": "Iteration1639",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T13:40:40.706403+00:00"
+    },
+    {
+      "iteration": 1640,
+      "iteration_id": "Iteration1640",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T13:45:54.674335+00:00"
+    },
+    {
+      "iteration": 1641,
+      "iteration_id": "Iteration1641",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T14:38:04.772544+00:00"
+    },
+    {
+      "iteration": 1642,
+      "iteration_id": "Iteration1642",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T15:11:04.284831+00:00"
+    },
+    {
+      "iteration": 1643,
+      "iteration_id": "Iteration1643",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T15:38:32.981789+00:00"
+    },
+    {
+      "iteration": 1644,
+      "iteration_id": "Iteration1644",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T15:41:45.672866+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1639,
+      "iteration_id": "Iteration1639",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "cef2ade8c1513136bff3b839fb52056402360b2f4c9009e24201e75362f94a00"
+    },
+    {
+      "iteration": 1640,
+      "iteration_id": "Iteration1640",
+      "cycle_id": "RE-C150",
+      "outcome": "partial",
+      "body_sha256": "58028d7bef0448c75bafbbf5bf15ce5f78f9930c2cdda64f2f17f736d31c566b"
+    },
+    {
+      "iteration": 1641,
+      "iteration_id": "Iteration1641",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "e36fae1de37439713ce03549b5bf4525b860817b06ae13ce6c781ae883fb6245"
+    },
+    {
+      "iteration": 1642,
+      "iteration_id": "Iteration1642",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "edf3720e2c59ad003beaa9320bba0eda3e2847f5930c4f18e8487313c16195db"
+    },
+    {
+      "iteration": 1643,
+      "iteration_id": "Iteration1643",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "b2d06ac2db582ae718deb71c1a84f5ecd842782854937864371e2beabf7e94c9"
+    },
+    {
+      "iteration": 1644,
+      "iteration_id": "Iteration1644",
+      "cycle_id": "RE-C150",
+      "outcome": "partial",
+      "body_sha256": "0c4b8505671ea2be9f85d58d54269997372cbfb1ae4197266299c2b9bcca9241"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C150/task-plan-r2.md",
+      "sha256": "2e4520b6887542fc906df1f156e1c7b390af066aa730ac804c143e94029f7a37"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C150/iteration-reports-before-r3.md",
+      "sha256": "4dba4805b49bf52b248eb869c6d013a32b9fb57c37e7b174812ff71a6d622d14"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "1643 supports real Win32 walking/open/close/reopen/dismiss and q delivery, but no same-run screenshot, current reply568/live overrides, settled displayed-position join or durable root/mainloop teardown record. These were already required by r2. 1644 second-anchor shortfall is outside acceptance and is not the reason for revision. 1642 restores specialized routing statically; no new old-cycle recertification."
+}

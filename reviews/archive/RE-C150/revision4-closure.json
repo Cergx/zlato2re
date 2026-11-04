@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "kind": "superseded_plan_revision",
+  "cycle_id": "RE-C150",
+  "from_revision": 4,
+  "to_revision": 5,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1638,
+  "old_review_baseline": 1645,
+  "new_review_baseline": 1647,
+  "old_N": 3,
+  "new_N": 1,
+  "iteration_range": [
+    1639,
+    1647
+  ],
+  "cycle_started_iterations": 9,
+  "unique_started_iterations": [
+    1639,
+    1640,
+    1641,
+    1642,
+    1643,
+    1644,
+    1645,
+    1646,
+    1647
+  ],
+  "final_interval_iterations": 2,
+  "final_interval_iteration_ids": [
+    1646,
+    1647
+  ],
+  "completed_iterations": [
+    1639,
+    1641,
+    1642,
+    1643,
+    1645,
+    1646,
+    1647
+  ],
+  "partial_iterations": [
+    1640,
+    1644
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1639,
+      "iteration_id": "Iteration1639",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T13:40:40.706403+00:00"
+    },
+    {
+      "iteration": 1640,
+      "iteration_id": "Iteration1640",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T13:45:54.674335+00:00"
+    },
+    {
+      "iteration": 1641,
+      "iteration_id": "Iteration1641",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T14:38:04.772544+00:00"
+    },
+    {
+      "iteration": 1642,
+      "iteration_id": "Iteration1642",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T15:11:04.284831+00:00"
+    },
+    {
+      "iteration": 1643,
+      "iteration_id": "Iteration1643",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T15:38:32.981789+00:00"
+    },
+    {
+      "iteration": 1644,
+      "iteration_id": "Iteration1644",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T15:41:45.672866+00:00"
+    },
+    {
+      "iteration": 1645,
+      "iteration_id": "Iteration1645",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T15:54:13.660362+00:00"
+    },
+    {
+      "iteration": 1646,
+      "iteration_id": "Iteration1646",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T16:07:51.063982+00:00"
+    },
+    {
+      "iteration": 1647,
+      "iteration_id": "Iteration1647",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T16:38:13.019958+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1639,
+      "iteration_id": "Iteration1639",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "cef2ade8c1513136bff3b839fb52056402360b2f4c9009e24201e75362f94a00"
+    },
+    {
+      "iteration": 1640,
+      "iteration_id": "Iteration1640",
+      "cycle_id": "RE-C150",
+      "outcome": "partial",
+      "body_sha256": "58028d7bef0448c75bafbbf5bf15ce5f78f9930c2cdda64f2f17f736d31c566b"
+    },
+    {
+      "iteration": 1641,
+      "iteration_id": "Iteration1641",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "e36fae1de37439713ce03549b5bf4525b860817b06ae13ce6c781ae883fb6245"
+    },
+    {
+      "iteration": 1642,
+      "iteration_id": "Iteration1642",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "edf3720e2c59ad003beaa9320bba0eda3e2847f5930c4f18e8487313c16195db"
+    },
+    {
+      "iteration": 1643,
+      "iteration_id": "Iteration1643",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "b2d06ac2db582ae718deb71c1a84f5ecd842782854937864371e2beabf7e94c9"
+    },
+    {
+      "iteration": 1644,
+      "iteration_id": "Iteration1644",
+      "cycle_id": "RE-C150",
+      "outcome": "partial",
+      "body_sha256": "0c4b8505671ea2be9f85d58d54269997372cbfb1ae4197266299c2b9bcca9241"
+    },
+    {
+      "iteration": 1645,
+      "iteration_id": "Iteration1645",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "cf04b3169dee7b88a7f6a671387cff42b7b9fc4971b412578ade028ea6f94056"
+    },
+    {
+      "iteration": 1646,
+      "iteration_id": "Iteration1646",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "d8567a649f7317c9e2cdf4f52b930da891df092717198e9a609e0b4a65e2e402"
+    },
+    {
+      "iteration": 1647,
+      "iteration_id": "Iteration1647",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "19009d55d582b55a78b668c9e016fb79cd2a9fec8de5378873b6624c8b86a22d"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C150/task-plan-r4.md",
+      "sha256": "a9b6ff54dd961825cbdb5a521315881454aede95b9ea2028c4c92b81de84ea82"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C150/iteration-reports-before-r5.md",
+      "sha256": "fc291541c3969f57b4197410c1c18c90da51636e83725f8c4373646c9cdd320d"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Visible named effect and startup-order product repairs are supported. Live mode/owner/intervention gates remain absent; initial foreground setup precedes STOP; refusal is not latched across dialogue actions. No pre-input startup player record. Complete original acceptance in the one remaining start; at ten starts close honestly and reselect."
+}

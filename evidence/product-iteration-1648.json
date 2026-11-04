@@ -1,0 +1,36 @@
+{
+ "cycle": "RE-C150",
+ "iteration": 1648,
+ "revision": 5,
+ "group": 2,
+ "kind": "r5-control-state-before-input-latched-abort-and-initial-position",
+ "recorded_utc": "2026-11-04T17:12:30+00:00",
+ "outcome": "COMPLETED",
+ "change": "All four r5 gaps are closed in one run: control state is read before any foreground work, the owner/mode record is captured and enforced, a refusal latches and silences every later action, and the starting position is recorded before the first key.",
+ "measured": {
+  "control_before_input": "first record in status.json is `control_before_input`, taken before `SetForegroundWindow`/`lift`: {stop_marker: false, owner: '01a11dde-38fe-7171-beb2-a6b56a148bee', owner_status: 'active', owner_environment: 'OMP'}. A STOP marker or a non-active owner status returns WITHOUT delivering input",
+  "initial_position": "`initial` phase recorded BEFORE the first key: player cell **[85, 162]** (the status-text estimate of 83,162 used earlier was wrong; the object value is authoritative)",
+  "walk": "walk_mid [85,137] -> walk_settled [103,122]",
+  "dialogue": "after_p page 10082 with replies [10086, 568]; after_reply `placed dialogue: reply closed the conversation and 1 variable write(s): soul_povtor=2`; after_reopen same page; after_dismiss `PORT_ONLY placed dialogue dismissed`",
+  "status_visible": "status crops present and mapped for the four dialogue phases (the 1646 layout fix holds in this run)",
+  "quit": "`alive_after_quit {before: true, after: false}`, `mainloop_returned: true` from the call's own return",
+  "abort_latch": "`press()` returns without delivering anything when `aborted` or `done` is set (a refusal no longer lets later dialogue steps keep pressing)",
+  "not_exercised": "the STOP-present and non-active-owner refusal branches were NOT exercised (creating a STOP marker is operator-only); they are written and read as above, not proven by a run",
+  "errors": "[]"
+ },
+ "product": {
+  "change": "none (harness-only iteration)",
+  "test_note": "no suite test",
+  "floors_note": "unchanged (805 total)"
+ },
+ "verification": {
+  "suite": "not re-run (no product change); last full run 805 OK",
+  "slice": "not re-run (no product change)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1648,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

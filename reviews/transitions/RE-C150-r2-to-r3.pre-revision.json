@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "status": "archives_verified_before_replacement",
+  "transition_id": "RE-C150-r2-to-r3",
+  "cycle_id": "RE-C150",
+  "from_revision": 2,
+  "to_revision": 3,
+  "cycle_closed": false,
+  "baseline_iteration": 1638,
+  "old_review_baseline": 1641,
+  "next_review_baseline": 1644,
+  "old_N": 3,
+  "next_N": 3,
+  "unique_started_iterations": [
+    1639,
+    1640,
+    1641,
+    1642,
+    1643,
+    1644
+  ],
+  "unfinished_iterations": [],
+  "pending_review_preserved": true,
+  "report_reset": false,
+  "reporter_required": false,
+  "disposition_path": "reviews/archive/RE-C150/revision2-closure.json",
+  "disposition_sha256": "d8a4d592c1b5612bb70399eb1d9eb33fbee23c6d53a2e4e1f8da2ede886645cb",
+  "archives_verified_byte_identical": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C150/task-plan-r2.md",
+      "sha256": "2e4520b6887542fc906df1f156e1c7b390af066aa730ac804c143e94029f7a37",
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "bytes": 7621
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C150/iteration-reports-before-r3.md",
+      "sha256": "4dba4805b49bf52b248eb869c6d013a32b9fb57c37e7b174812ff71a6d622d14",
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "bytes": 16098
+    }
+  ]
+}
