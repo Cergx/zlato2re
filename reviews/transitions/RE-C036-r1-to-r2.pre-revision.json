@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "status": "pre-revision-inputs-verified",
+  "cycle_id": "RE-C036",
+  "from_revision": 1,
+  "to_revision": 2,
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "baseline_iteration": 1064,
+  "review_baseline": 1068,
+  "new_interval_budget": 3,
+  "preserved_iterations": [
+    1065,
+    1066,
+    1067,
+    1068
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C036/task-plan-r1.md",
+      "sha256": "2d6e8f99a1598b9eb02d41597fd2597c450577d692b2625f43da83c68eb6482e"
+    },
+    {
+      "kind": "reports",
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C036/iteration-reports-before-r2.md",
+      "sha256": "0f33b62b15c9304e0a6072f506734ce189655a69f301c139e4cb18071e2c88cf"
+    },
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C036/global-plan-before-r2.md",
+      "sha256": "7725add786ce458e0ba158f79421b3a07a6cb0358e20e008a53caafad681f090"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C036/user-actions-before-r2.md",
+      "sha256": "3c2ddd7c3c82c69332561aebb680423d08ffa579630120053719a0f6f8f8e18f"
+    }
+  ],
+  "canonical_report_suffix_sha256": "712bdaf0cd60baa38bf91972ce7a5ae04ca2c6adf8da07e9523654e6932b11c4",
+  "nonowner_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "e3f5ab018383fbeb7a4fa9ae9ffc368626b4a7d9ace3ac95c7fbd813fd5c4ac1",
+    "reviews/workflow-status.json": "1af28bec171415adaad9a1b06bbf05aec91f956656f3565e63eaa6021553b935",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "1675d6c9b333b0bd6fc17aa584af6818382de91c82390bb4085d700616be5cec",
+    "replay/input_play.py": "05f931df1c9d5979aa47c7f270265e4065e35c24c014f83f5cbc98d0d11a2df9",
+    "replay/dialogue_entry.py": "d8ada3fa04c90afb4ab2f8b00734c2ff6f2c40f2c0498065fdaaf8d8468e1783",
+    "evidence/product-iteration-1065.json": "3084c0e0124586c4c8ab83531fdf77b1e52376858f7665c3539b1d2ab014e548",
+    "evidence/product-iteration-1066.json": "20932e08651f45baaf7dc2eb71490248100b840fdeaa75f356afda8f76d933d7",
+    "evidence/product-iteration-1067.json": "8c11847d1ef15576e291ce2403b7d6c6735a402542ba999a6fc1c4ade414c1f7",
+    "evidence/product-iteration-1068.json": "9e19372f268f8a724fe8997e466c57460f9da3090d3818d5ec0eda517b16f638"
+  },
+  "review_pending_preserved": true
+}

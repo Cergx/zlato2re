@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "cycle_id": "RE-C062",
+  "superseded_revision": 2,
+  "next_revision": 3,
+  "cycle_closed": false,
+  "preserved_iterations": [
+    1262,
+    1263,
+    1264,
+    1265,
+    1266,
+    1267,
+    1268
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C062/task-plan-r2.md",
+      "sha256": "df87284b96f0ef10b6adcca55743ec53393d639751037d8a430cc73f2e53ba43"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C062/iteration-reports-through-r2.md",
+      "sha256": "289a18fcf1bbe92a12a8e8f18a7ef20f3d4061c0dc74c7fc11bbd4f1b89e6091"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C062/revision2-closure.json",
+      "sha256": "3a2bb969d0a1660027989822d85cf5f717a041aa05c0883e764540df5b8782df"
+    }
+  ],
+  "pre_revision_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "df87284b96f0ef10b6adcca55743ec53393d639751037d8a430cc73f2e53ba43",
+    "AUTONOMOUS_RE_REPORTS.md": "289a18fcf1bbe92a12a8e8f18a7ef20f3d4061c0dc74c7fc11bbd4f1b89e6091",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "295fbc8d5ec7b743ffd33bf29477bcc782edad256ef862f7a3ebdea5ff01a4fe",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "36158560414abbde38eee32a15e6eff2750a9112552a77c0e36882a0bcb8dd32",
+    "AUTONOMOUS_RE_STATE.md": "9a06af1eb0783a5dc7c3d5e923e85f88f4d73a5d204d4d9027260f781a73a848",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "reviews/workflow-status.json": "e0864f25a9fcc40ff8afd132139d53d11bc1937f2f7b9c3c3a4c53fc531b63b5",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "e76f7cafdb769321102af220e6ebc432c653feb0fc3d2bd7710bf18637ca12e6",
+    "AGENTS.md": "9c6c48398b3eecb433379d179aa389be022dfaa1c17626e7a2742c8adb194a1a",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "703d22d606e4a1a19f118eae8324b35e4e526ce104b83eb6b625f19f2bf89c66",
+    "replay/l13_movement.py": "d3c8fcc279ef202614cda38b781bbc0ee9104963e759cc242ecb22c9f0ee24b1",
+    "replay/input_play.py": "660dfee4a36f99b0c8d82d55948b6db5adbe46c5f6c38cbc86c90f44d3d93c13",
+    "replay/README.md": "24a489005d6d6bea4850d310879ad652b4d8b3b7dc20b0a70f8f057cff02a250",
+    "evidence/product-iteration-1266.json": "9e92fae3a8dc3544e467bb27d0269f98b19ca85d3082bf879734afb62dd8ae40",
+    "evidence/product-iteration-1267.json": "fb5f73ec13ca55e3c5a4cdf527edb56283f68e3b3adac63f9b313f0fd3d0aa3a",
+    "evidence/product-iteration-1268.json": "8c19a748ead4195df14eab1158305bd468e5af7e557695cac6c91360c36b1029"
+  },
+  "accounting": "Seven starts and seven PARTIAL reports; r2 interval1266-1268 spent3/3, cycle7/10; no unfinished IDs. Preserve every report byte after the first metadata line; no reset.",
+  "pending_review_preserved": true,
+  "application_owner": "default"
+}

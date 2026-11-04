@@ -4563,17 +4563,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             state['placed_view'] = next_view
             state['placed_error'] = None
             audio_note = play_view_audio(next_view)
-            # A page that carries effects is NOT a closure: the old wording said
-            # "closed the conversation" for both, which mis-stated a page.
-            if next_view.get('kind') == 'placed_close':
-                set_port_status(
-                    'placed dialogue: reply closed the conversation and '
-                    + ', '.join(notes) + audio_note)
-            else:
-                set_port_status(
-                    'placed dialogue: page %d, %d replies; %s%s'
-                    % (next_view['phrase_key'], len(next_view['reply_keys']),
-                       ', '.join(notes), audio_note))
+            # A page that carries effects is NOT a closure: `placed_reply_status`
+            # says "closed the conversation" only for a `placed_close`.
+            set_port_status(placed_reply_status(next_view, notes, audio_note))
         else:
             state['placed_view'] = next_view
             state['placed_error'] = None
@@ -6126,6 +6118,22 @@ def effect_status_notes(view):
                                              command.get('value'))
                                   for command in view['person_parameters_set'][:3])))
     return notes
+
+
+def placed_reply_status(next_view, notes, audio_note=''):
+    """The reply handler's status line, as a pure function.
+
+    Extracted so the exact string the running viewer prints can be pinned
+    headlessly: 1637 captured `placed dialogue: reply closed the conversation
+    and 1 variable write(s): soul_povtor=2` from the live window, and this
+    function is the only place that composes it.
+    """
+    if next_view.get('kind') == 'placed_close':
+        return ('placed dialogue: reply closed the conversation and '
+                + ', '.join(notes) + audio_note)
+    return ('placed dialogue: page %d, %d replies; %s%s'
+            % (next_view['phrase_key'], len(next_view['reply_keys']),
+               ', '.join(notes), audio_note))
 
 
 def apply_deferred_requests(state, commands):

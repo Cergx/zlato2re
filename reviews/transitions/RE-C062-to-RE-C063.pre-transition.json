@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "transition_id": "RE-C062-to-RE-C063",
+  "status": "pre-transition-preserved",
+  "closed_cycle": "RE-C062",
+  "next_cycle": "RE-C063",
+  "cycle_closed": true,
+  "counted_iterations": 10,
+  "preserved_iterations": [
+    1262,
+    1263,
+    1264,
+    1265,
+    1266,
+    1267,
+    1268,
+    1269,
+    1270,
+    1271
+  ],
+  "canonical_outcomes": "all partial",
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C062/task-plan-r3.md",
+      "sha256": "4b1a1276924966d75df6b4186735fbba98cfec4b0b6f2bfea06a9260dc07c9ac"
+    },
+    {
+      "path": "reviews/archive/RE-C062/iteration-reports.md",
+      "sha256": "8c963cd926347e7146f27856700fdb3d545365b9fd5f6a775e69de9bc0a6367e"
+    },
+    {
+      "path": "reviews/archive/RE-C062/global-plan-before-close.md",
+      "sha256": "7a7d582b987b5ac9714223da69ee462035969e224682060fbaafcdea3ea06187"
+    },
+    {
+      "path": "reviews/archive/RE-C062/user-actions-before-close.md",
+      "sha256": "a06bd2f7152c38ad854328624834fafd453ac6df5f4e299d78f65f9efdfb44e1"
+    }
+  ],
+  "protected_preimages_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "bcec70a19b4a0ab3ff5a60b9f0fec394b26545cb0c1521ac30403c94d94af2dd",
+    "reviews/workflow-status.json": "954f699bb0390590110b6b4dd8f9ac16396b005eadb11dd5f009d649bf0d472e",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "AGENTS.md": "9c6c48398b3eecb433379d179aa389be022dfaa1c17626e7a2742c8adb194a1a",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "703d22d606e4a1a19f118eae8324b35e4e526ce104b83eb6b625f19f2bf89c66"
+  },
+  "pending_status_owner": "default",
+  "note": "Verbatim final plan/reports archived and byte-checked before owner replacement/reset. Existing r1/r2 revision archives unchanged. This record does not activate or verify role execution."
+}

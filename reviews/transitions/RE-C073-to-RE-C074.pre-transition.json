@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "status": "archives_verified_before_owner_replacement",
+  "transition_id": "RE-C073-to-RE-C074",
+  "closed_cycle": "RE-C073",
+  "next_cycle": "RE-C074",
+  "review_path": "reviews/review-RE-C073-r2.md",
+  "review_sha256": "bd5b44d00245b286e7672bbb99465c4d0c52598ddcb3c1413feed403fef51dad",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C073/task-plan-r2.md",
+      "sha256": "86814a6043aa09f6840abef230d9f2f97746989f3c19c1fafe58d1519f4d51af"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C073/iteration-reports.md",
+      "sha256": "4f8a505a4f1069cb8b3da564bac93ca6968473054615544b1752b30568f5cbdf"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C073/closure.json",
+      "sha256": "0626cf8c9a01325b40bd43aa755440d7bca745d6e616d501bf2d4199c1d70a9e"
+    }
+  ],
+  "state_high_water": 1301,
+  "preserved_iterations": [
+    1297,
+    1298,
+    1299,
+    1300,
+    1301
+  ],
+  "workflow_status_sha256_at_review": "7bbf0eff2f84380eb316e408bd6f5fb696a20bd52b39e9de1e4be6ecfa746d50",
+  "reporting_at_review": null,
+  "review_remains_pending": true,
+  "recovery": "Finalr2 plan and all five starts/reports are preserved verbatim before replacement. Complete the SAME transition; do not create another begin/review/reset or overwrite immutable archives. Default verifies actual strategist bridge and transition before activate; one closed-C073 reporter follows activation."
+}

@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "status": "prepared",
+  "transition_id": "RE-C084-r2-to-r3",
+  "cycle_id": "RE-C084",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "decision": "revise_approach",
+  "review_baseline": 1389,
+  "review_budget": 3,
+  "preserved_iterations": [
+    1383,
+    1384,
+    1385,
+    1386,
+    1387,
+    1388,
+    1389
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C084/task-plan-r2.md",
+      "sha256": "5a467aaf3db14eda5294cb1057f021afb8f235e237702044f4c2369a3c4996c0"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C084/iteration-reports-pre-r3.md",
+      "sha256": "2ad811c43a3b47f91374bc8d337d98aa9cd88cdd36c6d8c868e63962322c5b9b"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C084/revision2-closure.json",
+      "sha256": "82977d0d81ea44b84bb5326052ee9c02e492b4357cfa6bc7ee238cc4fe5dfb46"
+    }
+  ],
+  "original_owner_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "5a467aaf3db14eda5294cb1057f021afb8f235e237702044f4c2369a3c4996c0",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "f5b11b7f6106908646f5a0688a257ef78b6748d1abd3a3a821c4ac18031f8908",
+    "AUTONOMOUS_RE_REPORTS.md": "2ad811c43a3b47f91374bc8d337d98aa9cd88cdd36c6d8c868e63962322c5b9b",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "e62efd51e27ca221a918fc2ebbafc871e5188d7784b2a0330ce8d08e2397bca5"
+  },
+  "protected_owner_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "7949be490ac2501dfe68c58ed1e8c76056fe80b6f836874c03bc2f5c4866ac1d",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "88954fbb86ee8ab5253fcb1481ec89df98d3c7c227695ca2c93a1367f9684511",
+    "reviews/workflow-status.json": "5dbcf7e1bde1ea700562040e6a4d1253f5ebaf6422e5b44f1aec6fa0a5811787"
+  },
+  "reporter_required": false,
+  "recovery_note": "Ready receipt not yet written. Preserve pending review and all seven starts; recover this same revision, never create a close/reset or another begin."
+}

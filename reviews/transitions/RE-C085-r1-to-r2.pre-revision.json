@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "cycle_id": "RE-C085",
+  "from_revision": 1,
+  "to_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "preserved_iterations": [
+    1393,
+    1394,
+    1395
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C085/task-plan-r1.md",
+      "sha256": "61762b13672b5bab314075535bf678dce2a3fa07e000096b8e679d52eb738b1b"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C085/iteration-reports-pre-r2.md",
+      "sha256": "3893e1a3294d18c254e413aab94e3c263cb0358feccec6878eb3a87f5fe6b0e3"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C085/revision1-closure.json",
+      "sha256": "cda86a13a4ede2033cc25a56f5ec33938d5e25b402a695d4b1b9291635d6edc1"
+    }
+  ],
+  "original_active_plan_sha256": "61762b13672b5bab314075535bf678dce2a3fa07e000096b8e679d52eb738b1b",
+  "original_active_reports_sha256": "3893e1a3294d18c254e413aab94e3c263cb0358feccec6878eb3a87f5fe6b0e3",
+  "original_global_plan_sha256": "fa42e1db3e46152708f0bdaae69c8789c82ec160fc0be646f1982733fa90629a",
+  "original_user_actions_sha256": "9c54220fb5b9d25aadd6f668cf73fff347a9c3ebf3bedbe03373ac0deb01e255",
+  "review_pending_preserved": true,
+  "reporter_required": false,
+  "recovery_instruction": "Complete the same r2 revision; retain reports and pending review. Default verifies actual specialist bridge and applies verify-revision/revise; no cycle close or reporter."
+}

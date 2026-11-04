@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_recovery",
+  "cycle_id": "RE-C037",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "preserved_iterations": [
+    1074,
+    1075,
+    1076
+  ],
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C037/task-plan-r1.md",
+      "sha256": "7d026c0f031b92e60eb0a25d7ab9fc93f42756af1ef00f646b8f7eddf142a05e"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C037/iteration-reports-before-r2.md",
+      "sha256": "0dd1aaa777fee13249e6cd3bd5bcf8fe5b256196dea80ee88733c6935c45a8a1"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C037/global-plan-before-r2.md",
+      "sha256": "3d863ed8d316ae07c0d9ae523b01606ac945219c51f401244a692332cba0dfb7"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C037/user-actions-before-r2.md",
+      "sha256": "4f7fa1dc6d68bc84cc87ae76374dd062b87c58b6cc8241a43cca976a737d3423"
+    }
+  ],
+  "nonowner_before": {
+    "AUTONOMOUS_RE_STATE.md": "1467a14f78f91f13b4f25d4e44e41568645620bd2eee481d87d16e0c5adf07ab",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "6ee351b84b3babd99bc25b2bea01f2677af5c16d736bd13e0b212997d03799c8",
+    "reviews/workflow-status.json": "0cf3519541e826205e776553299609604f143a48bcfe5f91fd1fec494e27fcb4"
+  },
+  "status": "preimages_verified_before_owner_replacement"
+}

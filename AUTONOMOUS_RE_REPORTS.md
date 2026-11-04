@@ -1,8 +1,8 @@
-<!-- re-reports {"cycle_id":"RE-C149","revision":1,"review_baseline":1634,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C149","revision":2,"review_baseline":1637,"N":1} -->
 
 # Active autonomous RE iteration reports
 
-C149 r1/G2/N3 (live Tk status-line capture for effect-carrying reply closes — drive the viewer reply path with foreground input and screenshot the named status), original baseline 1634, review baseline 1634; counted 0/10, interval 0/3, next 1635/review by 1638, hard 10. r1 inputs of C148 archived BEFORE this genuine-cycle close: final r1 plan `reviews/archive/RE-C148/task-plan-r1.md`, all three reports `reviews/archive/RE-C148/iteration-reports-before-close.md`, disposition `reviews/archive/RE-C148/closure.json` (cycle_closed:true). Review: `reviews/review-RE-C148-r1.md` (close_completed, cycle closed). No REPORTS reset by reviewer beyond this next-cycle header; 1632 COMPLETED, 1633 COMPLETED, 1634 COMPLETED preserved verbatim. Suites 801->802->803, floors 33->34->35.
+C149 r2/G2/N1 (stored-view pin of the captured live close-with-effect status plus seed — lock the l93_4 soul_povtor=2 wording, the seed fix and both call sites), original baseline 1634, review baseline 1637; counted 3/10, interval 0/1, next 1638/review by 1639, hard 10. r1 inputs of C149 archived BEFORE this in-cycle revision: superseded r1 plan `reviews/archive/RE-C149/task-plan-r1.md`, pre-revision reports `reviews/archive/RE-C149/iteration-reports-before-r2.md`, disposition `reviews/archive/RE-C149/revision1-closure.json` (cycle_closed:false). Review: `reviews/review-RE-C149-r1.md` (revise_approach, cycle open). No REPORTS reset by reviewer beyond this r2 metadata; 1635 PARTIAL, 1636 PARTIAL, 1637 COMPLETED preserved verbatim below and in the archives with their body_sha256/started_utc markers.
 
 <!-- re-start {"iteration": 1635, "iteration_id": "Iteration1635", "cycle_id": "RE-C149", "started_utc": "2026-11-04T11:13:16.342463+00:00"} -->
 
@@ -92,4 +92,40 @@ placed dialogue: reply closed the conversation and 1 variable write(s): soul_pov
 Тесты **803 OK**, `--slice` и корпусные пины (352/857, 269/338/0/0) неизменны.
 
 Interval 3/3: review due at this boundary.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1638, "iteration_id": "Iteration1638", "cycle_id": "RE-C149", "started_utc": "2026-11-04T13:02:34.423512+00:00"} -->
+
+<!-- re-report {"iteration": 1638, "iteration_id": "Iteration1638", "cycle_id": "RE-C149", "outcome": "completed", "body_sha256": "903fc311a907d764c0975de48e77bc37c233b51b16245bf257373011b5487bdf"} -->
+# Iteration1638 — RE-C149 r2 (живая строка закреплена тестом)
+
+Ревизия r1 закрылась решением **revise_approach** с одним конкретным остатком: «одна дешёвая
+headless-проверка точной захваченной строки через stored view с объявленным зерном». Сделано.
+
+## Что закреплено
+
+```
+placed dialogue: reply closed the conversation and 1 variable write(s): soul_povtor=2
+```
+
+— ровно та строка, которую 1637 снял с работающего окна.
+
+- `input_play.placed_reply_status(next_view, notes, audio_note)` — единственное место, где
+  собирается строка; обработчик теперь вызывает его, поэтому формулировка не может разойтись с
+  тестом (раньше сборка была внутри ветки).
+- Тест `test_the_live_close_status_string_is_reproduced_headlessly` строит тот же вид
+  (`l93_4` / `L93_2.P292_Chernobogs_Guardian2` (103,122), страница 10082, ответ 568) через
+  `choose_placed_reply` + `open_placed_dialogue_at` с `placed_session_inputs('RL_5')` и сверяет строку.
+- Отдельная проверка `session['random_seed'] == PORT_ONLY_RANDOM_SEED` — если зерно уберут, тест
+  упадёт, а не откажет молча в рантайме.
+
+## Проверка
+
+- `tests/run_all.py` — **804 OK** (было 803), пол `test_placed_dialogue.py` 35 → 36.
+- `python replay/input_play.py --slice` — без изменений (тот же кадр).
+- Разбиения корпуса не менялись (оценщик не трогали).
+
+Остаток r1, который ревизия признала необязательным для этой цели (живые пиксели для остальных
+якорей, движение без вмешательства, нативное зерно из блока потока), остаётся открытым и не
+заявляется сделанным.
 <!-- /re-report -->

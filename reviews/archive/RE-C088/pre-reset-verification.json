@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "status": "verified_before_reports_reset",
+  "transition_id": "RE-C088-to-RE-C089",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C088/task-plan-r2.md",
+      "sha256": "ee46287c862c51f6f799f64a116f925b3bfbd4ec168a716af526a6cf569a5d62"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C088/iteration-reports.md",
+      "sha256": "f6e8a6d61764956d1b12b515749d0912c87e0d16b1506c6b3de99959fe1cf121"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C088/closure.json",
+      "sha256": "a4fd0060087b4fb8f79fa4cc8a07d6108500eb2fb4b1512c59e75307ee7bceee"
+    }
+  ],
+  "archive_bytes_equal_original": true,
+  "canonical_starts": [
+    1409,
+    1410
+  ],
+  "canonical_completed_reports": [
+    1409,
+    1410
+  ],
+  "new_plan_metadata": {
+    "cycle_id": "RE-C089",
+    "revision": 1,
+    "status": "active",
+    "type": "Explicit atomic same-window Kotar checkpoint reload",
+    "global_milestone": "G5",
+    "baseline_iteration": 1410,
+    "review_baseline": 1410,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C088-r2.md"
+  },
+  "review_sha256": "3dbe002adff9dbbabe222fd9df37dfca541136c48473bf4003ea86996b451ce1",
+  "next_plan_sha256": "90ba2ae9dfaf01aafd1dbd35335843fc2483d4b026c211bb13f5fc36f3f12d15",
+  "global_plan_sha256": "21208b0f769e5076a11e9ceca8149b8c810f3ce9d48c96338f8a34665f01bb29",
+  "user_actions_sha256": "08e1b9982cfacbbbde675f4784706ea667955c1dce42ef38853291217e3c3e99",
+  "reports_pre_reset_sha256": "f6e8a6d61764956d1b12b515749d0912c87e0d16b1506c6b3de99959fe1cf121",
+  "reporter_input_sha256": "765f06577a2389a6140770780531f06094b38cb5dec5b493330ea54753faf5fc",
+  "unchanged_owner_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "66a36edc3144d073e35d7f511970ae99d236626b49611755661862b61c2f42bf",
+    "reviews/workflow-status.json": "94d82e8c0508a5f57dc98633a2eadde9a871c1cf411dc25b45be738afae5234d",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "45902231229c556db6221aabdc565b0eb47e9cc02fee919998303308622ec80f",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3"
+  },
+  "independent_artifact_verification": {
+    "event_and_journal_pngs": 33,
+    "finite_current_source_files": 7,
+    "executed_observer_sha256": "c6b9cfee10ef4d0be245ae434124e21617a38ca784b87d3a70b828ca975f3b6c",
+    "manifest_sha256": "9fa001a560cb0fa3c24c5f97594928780d08514e6e2ca47215b96620c914d980"
+  },
+  "note": "No runtime/tests/builds or activation by strategist; parent verifies bridge and transition, aligns STATE, activates and performs closed-cycle reporting."
+}

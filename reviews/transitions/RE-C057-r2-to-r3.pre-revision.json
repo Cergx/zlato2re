@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "status": "pre-revision-archives-verified",
+  "kind": "in_cycle_plan_revision_recovery",
+  "recorded_utc": "2026-10-25T20:46:03.305686+00:00",
+  "cycle_id": "RE-C057",
+  "old_revision": 2,
+  "next_revision": 3,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "preserved_iterations": [
+    1231,
+    1232,
+    1233
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C057/task-plan-r2.md",
+      "sha256": "39cd4f20b10007e7efde6e7d5eb8eda6fb1dcb442b6d8e8dd9ad3504349dbb7c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C057/iteration-reports-through-r2.md",
+      "sha256": "544cc0021513896d0185583630fe61f706d542459e1b76b6db9451f2d942549e"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C057/revision2-closure.json",
+      "sha256": "7d6a5d8244fffcdcebb224b80bc0027b31e8275521b8d49a647d53a4a2415bb6"
+    }
+  ],
+  "original_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "39cd4f20b10007e7efde6e7d5eb8eda6fb1dcb442b6d8e8dd9ad3504349dbb7c",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "cc5da6593b0f4df66f4389929ce7cf29b17b9b5ce0b3d21389fed127bb9df2a7",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "8ddf272b1216c0d58919fc5d313d510213a437c25f0add7d5df08c60e6bf5f9a",
+    "AUTONOMOUS_RE_REPORTS.md": "544cc0021513896d0185583630fe61f706d542459e1b76b6db9451f2d942549e"
+  },
+  "nonowner_before_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "223e3a9d31d73b26d353745a34a07dcb7b54057aec6f74e134735fdf1a9ae58a",
+    "reviews/workflow-status.json": "db86fb68156fa184da448fb69d1f23819ffa9e6dc67764bf0f6ffbb95ef72878",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "81416af734426da26a77c2a2cf2ab1313367827d818e5d6ca2c24c71eabf96d4",
+    "AUTONOMOUS_RE_LOOP.md": "a31bb0c67413e723f24bf92dc664051a0f423569d5e8c0e4055687b769bc86e3",
+    "replay/input_play.py": "df241c4fe330969ede47df0126bb02c54325cbf64bc56cc1bb76e874f7afcf56",
+    "replay/README.md": "0e4ca10ac5d6848fee2061f8717ca36429277f2f43e29c15231d071e6d87fe4f",
+    "evidence/product-iteration-1233.json": "40898e05aef4b763e2a3c8378ba90d11fc9be3e0ccd3238854f1236b4594c0f2",
+    "runs/iteration1233-c057-admitted-navigation/observe_viewer.py": "b9ce1caab9814740cdd25372d7eb452ddde4be39fd23ffaf02e558392b2538d7"
+  },
+  "reports_after_first_line_sha256": "24f553136a6d7f8b34ad337e041f81a07af45161ee2870a10b8c1f84918321b6",
+  "review_path": "reviews/review-RE-C057-r2.md",
+  "review_sha256": "c65b1dc36d78733b2f112df0c5a9805532ab5dd430458555fc9cdf8b4e13bd12",
+  "ready_receipt": "reviews/transitions/RE-C057-r2-to-r3.json",
+  "report_reset": false,
+  "reporter_required": false,
+  "recovery_instruction": "Pending review blocks RE. Finish the SAME r2-to-r3 revision preserving all three canonical starts/reports. Required REPORTS machine header only changes; no reset, activation or reporting."
+}

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "cycle_id": "RE-C085",
+  "from_revision": 3,
+  "to_revision": 4,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "preserved_iterations": [
+    1393,
+    1394,
+    1395,
+    1396,
+    1397,
+    1398,
+    1399,
+    1400,
+    1401
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C085/task-plan-r3.md",
+      "sha256": "9e9e1aca3c2e2e71be829fd58b2dc142a44fba0481c6cd04432db199382c1c26"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C085/iteration-reports-pre-r4.md",
+      "sha256": "0341169c889f7d9c8baa43a2646e58246927477d6a4e9995b4c43e49efb79afd"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C085/revision3-closure.json",
+      "sha256": "05429f926a1b1b3cd30c71f8712dab8882ad26c2158dc1b02a3e40208ddc84d3"
+    }
+  ],
+  "original_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "9e9e1aca3c2e2e71be829fd58b2dc142a44fba0481c6cd04432db199382c1c26",
+    "AUTONOMOUS_RE_REPORTS.md": "0341169c889f7d9c8baa43a2646e58246927477d6a4e9995b4c43e49efb79afd",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "75eb8f27829bf25d54cbffa89192f5a0130b0b5c60ecdcf767a6e6c40fc67eb9",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "568f68754cb774897235de38f09d77c2bfa78ed42b55735c6011fe8384ad8f0c"
+  },
+  "review_pending_preserved": true,
+  "reporter_required": false,
+  "recovery_instruction": "Complete this same r4/N1 revision with unchanged acceptance and nine starts/reports. Default verifies actual bridge and revision receipt, aligns factual STATE, applies revise. No activate/reset/reporter. Mandatory honest closure after final start1402; no eleventh start or renamed overview acceptance."
+}

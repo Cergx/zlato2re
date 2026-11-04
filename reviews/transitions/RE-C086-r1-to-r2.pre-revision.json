@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "cycle_id": "RE-C086",
+  "from_revision": 1,
+  "to_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "preserved_iterations": [
+    1403,
+    1404,
+    1405
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C086/task-plan-r1.md",
+      "sha256": "54ac46aaa8236bc45001fd3dd91df3c3eabbd24d76759e28fc0fbd2e254ed4e5"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C086/iteration-reports-pre-r2.md",
+      "sha256": "8103f7408de1c1d0f03e8e65e47478291544a656d6105d0f25e18c47cea8176a"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C086/revision1-closure.json",
+      "sha256": "23bcff217cf21d63dfcd7954ba27f8672657ff0737dc3ad0b1ba505102bd5921"
+    }
+  ],
+  "original_active_plan_sha256": "54ac46aaa8236bc45001fd3dd91df3c3eabbd24d76759e28fc0fbd2e254ed4e5",
+  "original_active_reports_sha256": "8103f7408de1c1d0f03e8e65e47478291544a656d6105d0f25e18c47cea8176a",
+  "original_global_plan_sha256": null,
+  "original_global_hash_limitation": "Initial raw read was paginated; its partial-text digest is discarded. No detailed global history was compacted; the existing active-cycle block alone was replaced. Required original plan/reports archives were byte-verified.",
+  "original_user_actions_sha256": "cdb20c1b2750b35440b7f0276a915e749f75adcbeaa3bc5e30b38dda8b37ecc8",
+  "review_pending_preserved": true,
+  "reporter_required": false,
+  "recovery_instruction": "Finish this same r2 revision; preserve reports and pending review. Default verifies actual specialist bridge and applies verify-revision/revise. No close, activation or reporter."
+}

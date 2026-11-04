@@ -1443,6 +1443,48 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         self.assertEqual(multi, ['1 variable write(s): result=0',
                                  '1 recorded tribe-relation change(s)'])
 
+    def test_the_live_close_status_string_is_reproduced_headlessly(self):
+        """1637 captured this exact line from the running viewer window.
+
+        The live run needed the declared `PORT_ONLY_RANDOM_SEED`, because
+        `configured_session_inputs('RL_5')` supplies no seed and reply 568 asks
+        the random stream for [1, 7]. This test builds the same view with the
+        same session inputs and pins the string the window printed, through the
+        two pure halves the handler uses (`effect_status_notes` and
+        `placed_reply_status`).
+        """
+        import input_play
+        import placed_dialogue
+        from dialogue_entry import (configured_area_save_inputs,
+                                    level_person_names)
+        from sef_text import level_inhabitants
+
+        session = input_play.placed_session_inputs('RL_5')
+        self.assertEqual(session['random_seed'],
+                         input_play.PORT_ONLY_RANDOM_SEED)
+        people = level_person_names(self.levels)
+        view = placed_view_at_player_pixels(
+            self.levels, self.scripts, self.texts, 'l93_4',
+            (103 * 12, 122 * 9), self.save_rows, self.counts, people,
+            session_inputs=session)
+        self.assertEqual(view['person_id'], 'L93_2.P292_Chernobogs_Guardian2')
+        self.assertEqual(view['phrase_key'], 10082)
+        self.assertIn(568, view['reply_keys'])
+        reentry = placed_dialogue.choose_placed_reply(view, 568)
+        rows, counts = configured_area_save_inputs('RL_5')
+        next_view = placed_dialogue.open_placed_dialogue_at(
+            self.levels, self.scripts, self.texts, 'l93_4', (103, 122), rows,
+            max_distance=6,
+            person_parameters={'REPUTATION': float(
+                {name: value for name, value, _flags in rows}['slava'])},
+            item_counts=counts, state_overrides=reentry, **session)
+        self.assertEqual(next_view['kind'], 'placed_close')
+        self.assertEqual(
+            input_play.placed_reply_status(
+                next_view, input_play.effect_status_notes(next_view)),
+            'placed dialogue: reply closed the conversation and '
+            '1 variable write(s): soul_povtor=2')
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

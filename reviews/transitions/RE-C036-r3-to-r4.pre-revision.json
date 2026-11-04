@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "status": "pre_revision_archives_verified",
+  "kind": "in_cycle_plan_revision_recovery",
+  "cycle_id": "RE-C036",
+  "from_revision": 3,
+  "to_revision": 4,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "review_path": "reviews/review-RE-C036-r3.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C036/task-plan-r3.md",
+      "sha256": "032c9082b4286eb67f15b2e5728581ec69d3fb67f9fd4a53199526bb5874bc61"
+    },
+    {
+      "kind": "reports",
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C036/iteration-reports-before-r4.md",
+      "sha256": "0a6848f558464315a71da0a3a6f6ff95adcdd76ee34d43b587513fa8ce54559b"
+    },
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C036/global-plan-before-r4.md",
+      "sha256": "63ed055d24c95d3a46d65b3a6c141e6f2f540ee3ec0095c027f670b637ccc39a"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C036/user-actions-before-r4.md",
+      "sha256": "66bf13292a06b91b0a4b4882b4e2c36ca57d8f009d99fb403f1fa7e1f5c73911"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C036/revision3-closure.json",
+      "sha256": "96df7a12d3ac90181f0e63e8268857d876b1b4c49cbf0e732061186866480fb1"
+    }
+  ],
+  "nonowner_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "174c3872d32114a87eb59a8c6265bc8584cdf5aee8345371f21fa543e6b011ab",
+    "reviews/workflow-status.json": "a120b3df7b9986c27ab23d32ebb4d594a972121767a0dc5f40731ff773c015a3",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "1675d6c9b333b0bd6fc17aa584af6818382de91c82390bb4085d700616be5cec",
+    "replay/input_play.py": "045a9ebd9f892d06551ffb8e1d557cbbc56779d2024940b6d95e1cdc8882cc63",
+    "replay/dialogue_text.py": "1504fb3e3aad6e98b59beaab9439764c87cad72572739adaa0c0bbdf78be85b3",
+    "replay/party.py": "6a137c7c0332cffb160fc164e83bbd43430262954a318b7f38dea214b1620386",
+    "evidence/product-iteration-1071.json": "0bfc3bccbdf442e4321884c3f11f0297bbf1db5248f1d5def2415af7aef1838f",
+    "evidence/rl5-hero-name-capture.json": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d"
+  },
+  "preserved_iterations": [
+    1065,
+    1066,
+    1067,
+    1068,
+    1069,
+    1070,
+    1071
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "acceptance_met": false
+}

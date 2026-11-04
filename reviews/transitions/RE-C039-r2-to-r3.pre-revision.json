@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "cycle_id": "RE-C039",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "cycle_closed": false,
+  "preserved_iterations": [1088,1089,1090,1091,1092,1093,1094],
+  "counted_starts": 7,
+  "completed_reports": 7,
+  "unfinished_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "review_baseline": 1094,
+  "next_N": 3,
+  "archives": [
+    {"kind":"task_plan","source":"AUTONOMOUS_RE_TASK_PLAN.md","path":"reviews/archive/RE-C039/task-plan-r2.md","sha256":"46941a71c961efdff56999531d5121c91d670ae32cefdc9eee4d33fdac9417fd"},
+    {"kind":"reports","source":"AUTONOMOUS_RE_REPORTS.md","path":"reviews/archive/RE-C039/iteration-reports-before-r3.md","sha256":"c8f6e2c53dc6cc47b19523b9c5798cb937cd5a0b4dfa48dbc13e46c9701b6579"},
+    {"kind":"global_plan","source":"AUTONOMOUS_RE_GLOBAL_PLAN.md","path":"reviews/archive/RE-C039/global-plan-before-r3.md","sha256":"e3cdbe628f271660faae51f7d277bd10ce5742a4f084db558eb637bea2921804"},
+    {"kind":"user_actions","source":"AUTONOMOUS_RE_USER_ACTIONS.md","path":"reviews/archive/RE-C039/user-actions-before-r3.md","sha256":"0a749d825b662249b182c9d3d1f9c6d1ad044b666db2e261aa1367feb8be0e4b"}
+  ],
+  "canonical_report_suffix_sha256": "ac5f04d963d4ba82360b835af89d2f1c7103f1bdbc3e23857606603dae15dadf",
+  "original_consumer_acceptance_text_sha256": "d068ac107915e0f0fa8617594525f9a85d2af0398a0934cbc923bd2cc1ef24f8",
+  "nonowner_preimage_sha256": {
+    "AUTONOMOUS_RE_STATE.md":"56b9359abd038001d56599a3092ffe58197941414d907e1864015e5d40a7c4f7",
+    "AUTONOMOUS_RE_LOOP.md":"3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "AUTONOMOUS_RE_RESULTS_RU.md":"20d6b3badbe29d6cf895e6c3950dc16ab37df4366e0e94386b453eafb4cfa839",
+    "reviews/workflow-status.json":"c30717543696663784b508c4e0f0c76ce01d26240fe8b719d2ccdc28af438b01",
+    "replay/inventory.py":"8633c148b977c320a5ef515cc20c5957875e9e8957ec64b362d19528cc0f1cef",
+    "replay/input_play.py":"0d5dcd979c305717f1a51b8804e19e3feb66051f3009d2327e6db257edef6fc7",
+    "tools/ghidra/GlobalDataRefs.java":"f771ea32b3e00584075762e4a2854f7239b33f166db51167270f0b0f7502eac0",
+    "evidence/product-iteration-1092.json":"0fb50648afcd30b59580db067d574bd6f21cf2cc5fb00346df0bf0bc69a7d1bb",
+    "evidence/product-iteration-1093.json":"a2b71ea9feac42da5f2028c970a564eb06fa141f8720651e11e73c408dfb7b11",
+    "evidence/product-iteration-1094.json":"3b9cb8a1953979b2a88c06ba91f6aa17dc9d598b8f39e2ee9f4dfe8473716ca8"
+  },
+  "archive_bytes_verified": true,
+  "report_reset": false,
+  "reporter_required": false
+}

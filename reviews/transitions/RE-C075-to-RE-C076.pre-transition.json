@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "status": "archives_verified_before_replacement",
+  "transition_id": "RE-C075-to-RE-C076",
+  "closed_cycle": "RE-C075",
+  "next_cycle": "RE-C076",
+  "decision": "close_completed",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C075/task-plan-r3.md",
+      "sha256": "69f5e075462d20105f4afc5a1108af62509867fa40618122d6038194cafb7ea0"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C075/iteration-reports.md",
+      "sha256": "cd907072ebe807e5664776c823510e738bfa0ba0f2ce45ac9d3ee04b0cd6aa66"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C075/closure.json",
+      "sha256": "71a2dd9ec1cc23de05e528c300dba9174180a8a7471aa30a9bed45d4f5d0dad3"
+    }
+  ],
+  "source_hashes_before_replacement": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "69f5e075462d20105f4afc5a1108af62509867fa40618122d6038194cafb7ea0",
+    "AUTONOMOUS_RE_REPORTS.md": "cd907072ebe807e5664776c823510e738bfa0ba0f2ce45ac9d3ee04b0cd6aa66",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "5e87d0ced4e0d3dada8f6eee7526c01dc83e854967b93283988eec75842626dc",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "79aa746f007c91ec4a35b0ee412164d9c92c0d4969d82742248e7a257e7a0ce0"
+  },
+  "preserved_iterations": [
+    1303,
+    1304,
+    1305,
+    1306,
+    1307,
+    1308,
+    1309
+  ],
+  "counted_starts": 7,
+  "unfinished_iterations": [],
+  "state_high_water": 1309,
+  "review_pending_preserved": true,
+  "recovery": "Resume this same transition; original reports remain live until verified final archives/closure/review/successor plan. Never create another begin, reset accounting on failure, overwrite different immutable archives or dispatch duplicate review. Ready receipt written last. Parent alone verifies bridge/applies/activates/reports."
+}

@@ -1,0 +1,32 @@
+{
+ "cycle": "RE-C149",
+ "iteration": 1638,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-headless-pin-of-the-live-close-string",
+ "recorded_utc": "2026-11-04T13:30:12+00:00",
+ "outcome": "COMPLETED",
+ "change": "The exact status line 1637 captured from the running window is now reproduced headlessly by a regression test, through the same two pure halves the handler uses.",
+ "measured": {
+  "extraction": "`input_play.placed_reply_status(next_view, notes, audio_note)` is the single place that composes the reply status; the handler now calls it instead of composing inline, so the wording cannot drift from the test",
+  "pinned_string": "placed dialogue: reply closed the conversation and 1 variable write(s): soul_povtor=2",
+  "anchor": "l93_4 / L93_2.P292_Chernobogs_Guardian2 at (103,122), page 10082, reply 568, closed through `choose_placed_reply` + `open_placed_dialogue_at` with `input_play.placed_session_inputs('RL_5')`",
+  "seed_pin": "the test asserts `session['random_seed'] == input_play.PORT_ONLY_RANDOM_SEED`, so removing the declared seed fails the test instead of silently refusing at runtime",
+  "test": "tests/test_placed_dialogue.py::...test_the_live_close_status_string_is_reproduced_headlessly"
+ },
+ "product": {
+  "change": "replay/input_play.py (`placed_reply_status`), tests/test_placed_dialogue.py (1 test), tests/run_all.py (floor 35 -> 36)",
+  "test_note": "the regression pins the live string and the seed constant",
+  "floors_note": "test_placed_dialogue.py 35 -> 36"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 804 tests OK (was 803)",
+  "slice": "`python replay/input_play.py --slice` unchanged (same frame path)",
+  "splits": "unchanged (no evaluator change)"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1638,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

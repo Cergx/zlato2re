@@ -1,0 +1,21 @@
+{
+  "schema":1,
+  "status":"prepared_not_ready",
+  "transition_id":"RE-C046-to-RE-C047",
+  "closed_cycle":"RE-C046",
+  "next_cycle":"RE-C047",
+  "decision":"close_partial",
+  "acceptance_met":false,
+  "review_path":"reviews/review-RE-C046-r3.md",
+  "review_sha256":"f684dbc6b3efde2ccbf573cf7196dbe9a0cc40377a40ea8e0a6322e05a414048",
+  "closure_path":"reviews/archive/RE-C046/closure.json",
+  "pre_reset_verification":"reviews/archive/RE-C046/pre-reset-verification.json",
+  "preserved_plan":"reviews/archive/RE-C046/task-plan-r3.md",
+  "preserved_reports":"reviews/archive/RE-C046/iteration-reports.md",
+  "preserved_global":"reviews/archive/RE-C046/global-plan-before-close.md",
+  "preserved_actions":"reviews/archive/RE-C046/user-actions-before-close.md",
+  "preserved_iterations":[1147,1148,1149,1150,1151,1152,1153,1154,1155,1156],
+  "interrupted_iterations":[1156],
+  "unfinished_iterations":[],
+  "recovery":"Resume this same pending close; never create a second close,begin or reviewer while this reviewer is live. Verify immutable archives. Finish successor owner files,validate,reset reports only after archives verified,and write ready receipt last. Default alone verifies bridge,aligns STATE,activates and dispatches/acknowledges reporter. No new RE before reporting gate."
+}

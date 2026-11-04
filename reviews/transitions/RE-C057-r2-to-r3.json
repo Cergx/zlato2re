@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C057-r2-to-r3",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C057",
+  "next_cycle": "RE-C057",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1233,
+  "preserved_iterations": [
+    1231,
+    1232,
+    1233
+  ],
+  "review_path": "reviews/review-RE-C057-r2.md",
+  "review_sha256": "c65b1dc36d78733b2f112df0c5a9805532ab5dd430458555fc9cdf8b4e13bd12",
+  "next_plan_sha256": "99d5897505047cf6b3a90d7dd20fbc7dd550edaf234aee3d829d0ee61d54b9bd",
+  "global_plan_sha256": "a235750fbb936859754f1e57c20bf374d36477b9f7e6f1cd7a8f1be6e549fd89",
+  "user_actions_sha256": "dfab5fbc57263e8ccb299406a44e55b0908b0503721baf191543e1deecfe9bc4",
+  "reports_sha256": "a44d2a2f42352292971e0f73ec1dccc1304327975697292bd45485ff78539f06",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C057/task-plan-r2.md",
+      "sha256": "39cd4f20b10007e7efde6e7d5eb8eda6fb1dcb442b6d8e8dd9ad3504349dbb7c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C057/iteration-reports-through-r2.md",
+      "sha256": "544cc0021513896d0185583630fe61f706d542459e1b76b6db9451f2d942549e"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C057/revision2-closure.json",
+      "sha256": "7d6a5d8244fffcdcebb224b80bc0027b31e8275521b8d49a647d53a4a2415bb6"
+    }
+  ],
+  "disposition_path": "reviews/archive/RE-C057/revision2-closure.json",
+  "disposition_sha256": "7d6a5d8244fffcdcebb224b80bc0027b31e8275521b8d49a647d53a4a2415bb6",
+  "verification_path": "reviews/archive/RE-C057/revision3-verification.json",
+  "verification_sha256": "c0545e13eab4c70f22184d6a2afd0ccbac962f9383b5041a74b33c951016deab",
+  "recovery_path": "reviews/transitions/RE-C057-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "5bb8a6acc647e6b072159f13c37144e5edbd46179ee31dfda4abf13873e9c470",
+  "baseline_iteration": 1230,
+  "old_revision": 2,
+  "next_revision": 3,
+  "cycle_started_iterations": 3,
+  "completed_iterations": [
+    1231,
+    1232,
+    1233
+  ],
+  "partial_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "first_unused_iteration": 1234,
+  "review_by_iteration": 1236,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 7,
+  "acceptance_met": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "prior_activation_receipt": "reviews/transitions/RE-C056-to-RE-C057.json",
+  "application_owner": "default",
+  "unresolved_blocker": null,
+  "remaining_acceptance_gap": "Final accepted scale1 and scale2 observer hashes differ; all other74 source entries and16 archives agree. Each route individually passes supported navigation with sequential text readability. Freeze one final observer and repeat the SAME original r2 route serially at both scales, without weakening acceptance or inventing production defects.",
+  "evidence_correction_required": "product-iteration-1233.json scale2.pins.includes_observer_sha256 must explicitly identify b9ce1caab9814740cdd25372d7eb452ddde4be39fd23ffaf02e558392b2538d7, not scale1 ce86a0a67048a90f5caa0fda4e53018af95af2b53e8757b0cc5c9965eca5bddc. Default owns correction; old pins and canonical reports remain unchanged.",
+  "state_alignment": [
+    "Retain factual high-water1233 and all three canonical COMPLETED milestones1231–1233;C057 remains OPEN,acceptance_met:false,project_complete:false.",
+    "Supported actual unanswered initial-page/delivery navigation,owner summary/row/detail,two explicit close/reopen cycles across before/after pan/real HWND resize/restoration and clean exits remain factual. Sequential views satisfy relevant text readability;18px/1px label-box clipping is not an alleged production defect.",
+    "Qualify final common-revision claim:scale1 observer ce86 differs from scale2/current b9ce;all other74 sources and16 archives match;each before/after pin pair is unchanged. Correct scale2 evidence hash explicitly without rewriting canonical1233 report.",
+    "Replace review-dispatch NEXT with SAME C057r3/G6 final frozen-observer serial both-scale original route;review baseline1233/N3,first1234/reviewby1236;3/10 consumed,seven remaining.",
+    "Parent independently verifies actual bridge role/definition/success/usage/nonempty result and real agent_id;verify-revision,align STATE/sole NEXT,revise/status. No activate/verify-transition/reset/reporter. Do not redispatch this completed review.",
+    "Keep all six1233 failed attempts failed and immutable;attempt1 foreground restoration false. Preserve other prior cycle verdicts and optional user IDs. Pass live STOP/mode/single-primary/accounting/review gates before1234."
+  ],
+  "default_commands": [
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C057-r2-to-r3.json",
+    "After actual bridge/agent_id verification and factual STATE/NEXT alignment: python tools/re_workflow.py revise --receipt reviews/transitions/RE-C057-r2-to-r3.json",
+    "python tools/re_workflow.py status"
+  ],
+  "changed_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "reviews/review-RE-C057-r2.md",
+    "reviews/archive/RE-C057/task-plan-r2.md",
+    "reviews/archive/RE-C057/iteration-reports-through-r2.md",
+    "reviews/archive/RE-C057/revision2-closure.json",
+    "reviews/archive/RE-C057/revision3-verification.json",
+    "reviews/transitions/RE-C057-r2-to-r3.pre-revision.json",
+    "reviews/transitions/RE-C057-r2-to-r3.json"
+  ],
+  "report_metadata_note": "Only required first machine header changes under authoritative in-cycle protocol;all remaining bytes,canonical starts/reports and completed outcomes remain verbatim. No reset.",
+  "verification_limits": "Read-only retained artifact, image, hashes, canonical-body and owner-metadata checks; assigned status command only. No viewer/game/runtime, RE, tests/builds, lifecycle application, agents, staging or commit. Parent verifies bridge and runs verify-revision/revise after owner completion.",
+  "routing_usage_verification": "Parent independently verifies exact specialist @slow invocation,definition identity,successful execution,actual usage and nonempty result. Self-label is not role proof;no mapping change."
+}

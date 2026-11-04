@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C088",
+  "final_revision": 2,
+  "status": "completed",
+  "decision": "close_completed",
+  "cycle_closed": true,
+  "acceptance_met": true,
+  "project_complete": false,
+  "outcome": "All five original fitted-Kotar repair acceptance groups met: shared source-backed layout repair plus settled both-scale actual Tk source/choice/widget epochs, earned Journal/repeat/movement, precise fault/exact restore/same-refresh retry and finite execution identities.",
+  "baseline_iteration": 1408,
+  "review_baseline": 1409,
+  "review_budget": 3,
+  "interval_counts": [
+    1,
+    1
+  ],
+  "final_interval_iterations": [
+    1410
+  ],
+  "final_interval_consumed": 1,
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "unused_cycle_starts": 8,
+  "iteration_range": [
+    1409,
+    1410
+  ],
+  "iterations": [
+    1409,
+    1410
+  ],
+  "completed_iteration_ids": [
+    1409,
+    1410
+  ],
+  "partial_iteration_ids": [],
+  "unfinished_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1409,
+      "iteration_id": "Iteration1409",
+      "cycle_id": "RE-C088",
+      "started_utc": "2026-10-29T08:49:29.443509+00:00"
+    },
+    {
+      "iteration": 1410,
+      "iteration_id": "Iteration1410",
+      "cycle_id": "RE-C088",
+      "started_utc": "2026-10-29T10:06:04.591415+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1409,
+      "iteration_id": "Iteration1409",
+      "cycle_id": "RE-C088",
+      "outcome": "completed",
+      "body_sha256": "52e6b23e7aac70e4641314ee5484a2608945188fb4c89a421b7e487507289013"
+    },
+    {
+      "iteration": 1410,
+      "iteration_id": "Iteration1410",
+      "cycle_id": "RE-C088",
+      "outcome": "completed",
+      "body_sha256": "248eae23513742907d02c33025b60579639b9648f571a7e2a7d3beda78cc9bd4"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C088/task-plan-r2.md",
+      "sha256": "ee46287c862c51f6f799f64a116f925b3bfbd4ec168a716af526a6cf569a5d62"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C088/iteration-reports.md",
+      "sha256": "f6e8a6d61764956d1b12b515749d0912c87e0d16b1506c6b3de99959fe1cf121"
+    }
+  ],
+  "review_path": "reviews/review-RE-C088-r2.md",
+  "snapshot_reconciliation": "Archived finalr2 plan retains one-start snapshot and active report preamble zero; both canonical completed starts/reports give actual2/10. Preserve r1 acceptance qualification and cycle-open disposition.",
+  "qualification": "Calculated PORT_ONLY, captured/admitted identity; no native parity, arbitrary-page fitting or project completion. Original repaint cause remains unknown; settling resolves discrepancy with no1410 product-source change.",
+  "optimization": "UNMEASURED; two starts are workload proxy, not matched timing/cost baseline.",
+  "successor_cycle": "RE-C089",
+  "successor_type": "Explicit atomic same-window Kotar checkpoint reload",
+  "successor_is_distinct": "New in-process Tk load action; not parked fresh-process checkpoint/native-save/restart acceptance, or a renamed fitting/native-action campaign."
+}

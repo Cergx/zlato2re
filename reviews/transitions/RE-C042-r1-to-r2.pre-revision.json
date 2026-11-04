@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_recovery",
+  "status": "pre_revision_preserved",
+  "cycle_id": "RE-C042",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "iterations": [
+    1113,
+    1114,
+    1115,
+    1116
+  ],
+  "counted_starts": 4,
+  "recorded_outcomes": {
+    "1113": "completed",
+    "1114": "completed",
+    "1115": "completed",
+    "1116": "completed"
+  },
+  "unfinished_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "old_review_baseline": 1112,
+  "old_N": 4,
+  "unused_old_interval_starts": 0,
+  "next_review_baseline": 1116,
+  "next_N": 3,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_files": [
+    {
+      "kind": "task_plan",
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C042/task-plan-r1.md",
+      "sha256": "223f445098e1a61b19860275f5d2dd58596bb2e9b281a09cdfce8cdcd3ef9b71"
+    },
+    {
+      "kind": "reports",
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C042/iteration-reports-before-r2.md",
+      "sha256": "a32c28d4b9d25923f7507f263be8ab436975f852884557be5536bc7d84527e9f"
+    },
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C042/global-plan-before-r2.md",
+      "sha256": "420c59d723a502110c93f147be1f789a1c0f8835875e5e9be9a5aa750c68f939"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C042/user-actions-before-r2.md",
+      "sha256": "69d7a2f4582dc5bed048909c3018a4d2dad708f96ddf25ee275136ecc9ff2769"
+    }
+  ],
+  "canonical_report_suffix_sha256": "0d0dc05de15f2601fc64aa83e471040d700aa929e75f4dda3a7b0253637c4813",
+  "original_completed_means_sha256": "0c9ff3a830c563db0888b2363c9014fcad4e621a3ba18804ce36180775752263",
+  "original_workflow_status_sha256": "7b81bed68b682c3cfe058c793a5bbe6096a2b6de9b18f1cf97501ca8d6c7767e",
+  "original_state_sha256": "7695e7f02b84f8ec9c79559524f7140f34ded3c0d1a89565e994c9bf63e45807"
+}

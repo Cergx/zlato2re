@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "status": "pending",
+  "transition_id": "RE-C088-to-RE-C089",
+  "closed_cycle": "RE-C088",
+  "next_cycle": "RE-C089",
+  "original_plan_sha256": "ee46287c862c51f6f799f64a116f925b3bfbd4ec168a716af526a6cf569a5d62",
+  "original_reports_sha256": "f6e8a6d61764956d1b12b515749d0912c87e0d16b1506c6b3de99959fe1cf121",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C088/task-plan-r2.md",
+      "sha256": "ee46287c862c51f6f799f64a116f925b3bfbd4ec168a716af526a6cf569a5d62"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C088/iteration-reports.md",
+      "sha256": "f6e8a6d61764956d1b12b515749d0912c87e0d16b1506c6b3de99959fe1cf121"
+    }
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1409,
+      "iteration_id": "Iteration1409",
+      "cycle_id": "RE-C088",
+      "started_utc": "2026-10-29T08:49:29.443509+00:00"
+    },
+    {
+      "iteration": 1410,
+      "iteration_id": "Iteration1410",
+      "cycle_id": "RE-C088",
+      "started_utc": "2026-10-29T10:06:04.591415+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1409,
+      "iteration_id": "Iteration1409",
+      "cycle_id": "RE-C088",
+      "outcome": "completed",
+      "body_sha256": "52e6b23e7aac70e4641314ee5484a2608945188fb4c89a421b7e487507289013"
+    },
+    {
+      "iteration": 1410,
+      "iteration_id": "Iteration1410",
+      "cycle_id": "RE-C088",
+      "outcome": "completed",
+      "body_sha256": "248eae23513742907d02c33025b60579639b9648f571a7e2a7d3beda78cc9bd4"
+    }
+  ],
+  "unchanged_owner_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "66a36edc3144d073e35d7f511970ae99d236626b49611755661862b61c2f42bf",
+    "reviews/workflow-status.json": "94d82e8c0508a5f57dc98633a2eadde9a871c1cf411dc25b45be738afae5234d",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "45902231229c556db6221aabdc565b0eb47e9cc02fee919998303308622ec80f",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3"
+  },
+  "note": "Final r2 plan and both canonical starts/reports archived verbatim before replacement/reset. R1 cycle-open revision archives remain immutable. Actual accounting is two completed starts, intervals1+1, not stale plan/report preambles."
+}

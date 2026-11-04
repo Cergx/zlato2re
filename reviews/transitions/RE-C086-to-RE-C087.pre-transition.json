@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "transition_id": "RE-C086-to-RE-C087",
+  "status": "pending",
+  "closed_cycle": "RE-C086",
+  "next_cycle": "RE-C087",
+  "original_plan_sha256": "f3471cc4ef2612536a3bb9359f40587b82f8c2d21254f16b483a62a7d08a5580",
+  "original_reports_sha256": "9581f592d65dd63da7bd8e9e3489f6e47afe40adda62f7935b74e89c66f38b9e",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C086/task-plan-r2.md",
+      "sha256": "f3471cc4ef2612536a3bb9359f40587b82f8c2d21254f16b483a62a7d08a5580"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C086/iteration-reports.md",
+      "sha256": "9581f592d65dd63da7bd8e9e3489f6e47afe40adda62f7935b74e89c66f38b9e"
+    }
+  ],
+  "preserved_iterations": [
+    1403,
+    1404,
+    1405,
+    1406
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1403,
+      "iteration_id": "Iteration1403",
+      "cycle_id": "RE-C086",
+      "outcome": "partial",
+      "body_sha256": "805159d2517b9a860fdd770e3800e1b2cbd7eced7cd4b890f9abe471c4a362f5"
+    },
+    {
+      "iteration": 1404,
+      "iteration_id": "Iteration1404",
+      "cycle_id": "RE-C086",
+      "outcome": "partial",
+      "body_sha256": "1f8e6d0cfebf15ff05efdbdf22a944a278ef7db4c39ede5529cce658f92ddc0a"
+    },
+    {
+      "iteration": 1405,
+      "iteration_id": "Iteration1405",
+      "cycle_id": "RE-C086",
+      "outcome": "partial",
+      "body_sha256": "8903605cadf3adf5c359f35dbf9ad5741cd3201e9544471f52b50410d5d5e456"
+    },
+    {
+      "iteration": 1406,
+      "iteration_id": "Iteration1406",
+      "cycle_id": "RE-C086",
+      "outcome": "completed",
+      "body_sha256": "f79235b9c10a7b7a4a53486942d011e2befdcf440ce2aa639e798d99f2444562"
+    }
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1403,
+      "iteration_id": "Iteration1403",
+      "cycle_id": "RE-C086",
+      "started_utc": "2026-10-29T04:31:57.495881+00:00"
+    },
+    {
+      "iteration": 1404,
+      "iteration_id": "Iteration1404",
+      "cycle_id": "RE-C086",
+      "started_utc": "2026-10-29T04:47:08.351208+00:00"
+    },
+    {
+      "iteration": 1405,
+      "iteration_id": "Iteration1405",
+      "cycle_id": "RE-C086",
+      "started_utc": "2026-10-29T04:49:31.271764+00:00"
+    },
+    {
+      "iteration": 1406,
+      "iteration_id": "Iteration1406",
+      "cycle_id": "RE-C086",
+      "started_utc": "2026-10-29T05:03:41.953684+00:00"
+    }
+  ],
+  "unchanged_owner_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "a3796692d4148cc825a2e28d727a46138d04edb50756db11bffcc97a042c95ec",
+    "reviews/workflow-status.json": "57a96226a29c5234212a650d5ec498884c5fc0331fd5caab5fa6bc50fa5997eb",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "d67d92d08bea683fe34e9328741209df684dda067115c65b0e3654b2f937e0c9",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3"
+  },
+  "note": "Recovery record before successor owner edits or report reset. Four starts preserved; only final revision closure closes C086. r1 disposition remains cycle_closed:false."
+}

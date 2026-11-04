@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "status": "pre_revision_archives_verified",
+  "kind": "in_cycle_plan_revision_recovery",
+  "cycle_id": "RE-C036",
+  "from_revision": 2,
+  "to_revision": 3,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "review_path": "reviews/review-RE-C036-r2.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C036/task-plan-r2.md",
+      "sha256": "7056c5867d5b4d1b731e136c82299843378d225bb15de7af27f681943bfaef55"
+    },
+    {
+      "kind": "reports",
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C036/iteration-reports-before-r3.md",
+      "sha256": "517349c9594825c67dbbdd49510a8f8bdd0eff28718ad6593e2e7356948c5baa"
+    },
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C036/global-plan-before-r3.md",
+      "sha256": "6ddcde78529ff579529eea0ab764d3b2826d35b865f933894d8f9c3d593fc739"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C036/user-actions-before-r3.md",
+      "sha256": "06450d53c2ec3483e8c748f6a5b4653f955d55a5cda959e1738926a798241a5e"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C036/revision2-closure.json",
+      "sha256": "fdb8e3706be068809999e6569efe6265990888edea4a7d14cbfda8fcb077b43b"
+    }
+  ],
+  "nonowner_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "3d682ac40d4c5e4dc7298a7d37df0c1a2c071bc27e66a4e2753eaefb15ec5ae7",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "1675d6c9b333b0bd6fc17aa584af6818382de91c82390bb4085d700616be5cec",
+    "reviews/workflow-status.json": "d6e792816365fd39f294d58d4bc364502c71785b9572fc431655e9710be98867",
+    "replay/dialogue_text.py": "1504fb3e3aad6e98b59beaab9439764c87cad72572739adaa0c0bbdf78be85b3",
+    "replay/input_play.py": "045a9ebd9f892d06551ffb8e1d557cbbc56779d2024940b6d95e1cdc8882cc63",
+    "evidence/product-iteration-1069.json": "10ca883131a621a3579d120b607dcfcddc6fed5d8b52902dff0ee62aeb79a002",
+    "evidence/product-iteration-1070.json": "dff9590760b0b26c18ed68aa8725c734cce62d2b99e52b43c71b857f5415435d",
+    "evidence/rl5-hero-name-capture.json": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d"
+  },
+  "preserved_iterations": [
+    1065,
+    1066,
+    1067,
+    1068,
+    1069,
+    1070
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "acceptance_met": false
+}

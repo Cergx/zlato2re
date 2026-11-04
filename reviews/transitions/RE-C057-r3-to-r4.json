@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C057-r3-to-r4",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_id": "RE-C057",
+  "next_cycle": "RE-C057",
+  "decision": "revise_approach",
+  "review_budget": 3,
+  "review_baseline": 1234,
+  "preserved_iterations": [
+    1231,
+    1232,
+    1233,
+    1234
+  ],
+  "review_path": "reviews/review-RE-C057-r3.md",
+  "review_sha256": "655c3d7f7068cb60afa75292c7b9d1e197f7c8c3119c220d559fb07f15d4fbc7",
+  "next_plan_sha256": "b6d1dfc18666229d8279788a8faaa30d9972e65d72ac4f46f80eb825a3873103",
+  "global_plan_sha256": "349caaa5e228e8ae69b54545c57f52ca51fa9516b36a86183d3d21e753b88d59",
+  "user_actions_sha256": "2eddf9f8f9b1dca9e95f5c93b002d3838b0350fab18e5132809df8bc7a85bd37",
+  "reports_sha256": "9fe3a76b5036f0c797fa0ed3d53807704eeb99c9ab9bfeab327b9ae2b10eb500",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C057/task-plan-r3.md",
+      "sha256": "99d5897505047cf6b3a90d7dd20fbc7dd550edaf234aee3d829d0ee61d54b9bd"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C057/iteration-reports-through-r3.md",
+      "sha256": "67dd3fb6e968d5acba856f929548feaa1cf054a1c5856f3c2eeca9e8ed172434"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C057/revision3-closure.json",
+      "sha256": "194c28b2ee754591ebd4c3a37f9488704ae60f0b5a3db1b8d515ceb53a9ffb9c"
+    }
+  ],
+  "disposition_path": "reviews/archive/RE-C057/revision3-closure.json",
+  "disposition_sha256": "194c28b2ee754591ebd4c3a37f9488704ae60f0b5a3db1b8d515ceb53a9ffb9c",
+  "verification_path": "reviews/archive/RE-C057/revision4-verification.json",
+  "verification_sha256": "267173fa510fdd2636c985a8168487d3f2753d74cc0ed1328e9d981c31071c76",
+  "recovery_path": "reviews/transitions/RE-C057-r3-to-r4.pre-revision.json",
+  "recovery_sha256": "d68e48b9da580e0b9eae69fb7fb5802d2a3a23d5ee90435e7a0e516519571e10",
+  "baseline_iteration": 1230,
+  "old_revision": 3,
+  "next_revision": 4,
+  "cycle_started_iterations": 4,
+  "completed_iterations": [
+    1231,
+    1232,
+    1233,
+    1234
+  ],
+  "partial_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "first_unused_iteration": 1235,
+  "review_by_iteration": 1237,
+  "cycle_hard_max": 10,
+  "remaining_cycle_starts": 6,
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "project_complete": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "prior_activation_receipt": "reviews/transitions/RE-C056-to-RE-C057.json",
+  "application_owner": "default",
+  "unresolved_blocker": null,
+  "remaining_acceptance_gap": "Original pre-viewer process identity is missing: observer216 captures HWND/cursor before input_play.main, but first process baseline is captured at start_mainloop997 after viewer construction. Later revalidation/matching restoration is supported, not a pre-viewer process binding. Freeze a corrected observer with immutable full identity before construction, then repeat SAME final serial both-scale route. No harmful restoration/production regression is alleged.",
+  "common_observer_gap_resolved": true,
+  "common_observer_sha256": "b9ce1caab9814740cdd25372d7eb452ddde4be39fd23ffaf02e558392b2538d7",
+  "state_alignment": [
+    "Keep factual high-water1234 and all four canonical COMPLETED milestones1231–1234;C057 remains OPEN,4/10 consumed,six remaining,no unfinished IDs.",
+    "Retain common observer/source/pre-post/cross-scale integrity and both-scale unanswered-page/navigation/two-reopen/pan/resize/Quit/cleanup positives.1234 PASS labels describe executed checks,not original complete acceptance.",
+    "Qualify prior broad pre-run identity wording:HWND saved before viewer,but full process baseline resolved only after viewer construction. No harmful restoration or production regression observed. Do not rewrite canonical reports or old pins/reviews.",
+    "Sole NEXT after actual bridge verification and revision application:C057r4/G6,N3,baseline1230/review1234,first1235/reviewby1237;capture immutable full original foreground identity before viewer construction,freeze corrected observer and repeat SAME serial both-scale final route.",
+    "Bind this already completed review to actual verified bridge/agent_id in default-owned status before applying;observed status had review:null. No duplicate reviewer/closed-cycle reporting/activation/reset.",
+    "C056 remains CLOSED PARTIAL,C054/C055 completed,all prior parked verdicts and failed attempts unchanged. No native/source/HUD/owner campaign,role/driver/policy change or user-only prerequisite. Pass live STOP/mode/single-primary/accounting gates;only operator clears STOP."
+  ],
+  "default_commands": [
+    "After actual bridge/agent_id verification, associate this completed achieved-outcome review with its real bridge run in workflow status under default ownership;do not redispatch.",
+    "python tools/re_workflow.py verify-revision --receipt reviews/transitions/RE-C057-r3-to-r4.json",
+    "Align factual STATE/sole NEXT at1234 without rewriting owner files.",
+    "python tools/re_workflow.py revise --receipt reviews/transitions/RE-C057-r3-to-r4.json",
+    "python tools/re_workflow.py status"
+  ],
+  "changed_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "reviews/review-RE-C057-r3.md",
+    "reviews/archive/RE-C057/task-plan-r3.md",
+    "reviews/archive/RE-C057/iteration-reports-through-r3.md",
+    "reviews/archive/RE-C057/revision3-closure.json",
+    "reviews/transitions/RE-C057-r3-to-r4.pre-revision.json",
+    "reviews/archive/RE-C057/revision4-verification.json",
+    "reviews/transitions/RE-C057-r3-to-r4.json"
+  ],
+  "report_metadata_note": "Required first machine header alone updated under authoritative AGENTS/workflow despite assignment blanket REPORTS restriction;every later byte unchanged. No reset or reporter.",
+  "verification_limits": "Read-only retained artifacts/images/hashes,canonical bodies,guarded paths,metadata checks and assigned status command only. No RE/runtime/tests/builds/lifecycle application/agents/staging/commit. Parent verifies bridge then runs verify-revision/revise after owner completion.",
+  "routing_usage_verification": "Parent independently verifies exact specialist role invocation,definition identity,success,actual usage and nonempty result. Self-label is not proof;no role/model mapping changes."
+}

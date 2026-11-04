@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "status": "pre_revision_archives_verified",
+  "kind": "in_cycle_plan_revision_recovery",
+  "cycle_id": "RE-C036",
+  "from_revision": 4,
+  "to_revision": 5,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "review_path": "reviews/review-RE-C036-r4.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C036/task-plan-r4.md",
+      "sha256": "677452b0a2fa4b29ca2c0623727440be8b035328c10b96227939a2ca8745e436"
+    },
+    {
+      "kind": "reports",
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C036/iteration-reports-before-r5.md",
+      "sha256": "aebe84a61f5f93174c6cb9e366411d35ad200ed8d1a61bbc7c4a7d26025b77f3"
+    },
+    {
+      "kind": "global_plan",
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C036/global-plan-before-r5.md",
+      "sha256": "23e532918f2e106e363845b11cb67965ae199394b0afd9b90cd45c8c291c67fb"
+    },
+    {
+      "kind": "user_actions",
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C036/user-actions-before-r5.md",
+      "sha256": "0635aecee0a21c691bfc5ec64907198ab8341f7477c57846093b1a66cd2d14f0"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C036/revision4-closure.json",
+      "sha256": "d65920735dceaace2d510e16886ff0591245f78bfb1a5e7faad6f918c2918cad"
+    }
+  ],
+  "nonowner_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "3de9eff4c1b4ca94c20014d02d545678ef278051343773b3ceec1ad3a5e0f3e4",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "reviews/workflow-status.json": "3b778e57632232e3382c2234d301a66ec9089b72f3be31ec1e0379c87ad8cd3a",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "1675d6c9b333b0bd6fc17aa584af6818382de91c82390bb4085d700616be5cec",
+    "evidence/product-iteration-1072.json": "b0a502ce12819fa5e104f2b1e0b4abdd6e40a9b0b9189dab90c635d672816903",
+    "evidence/rl5-hero-name-capture.json": "87a0c4af323ab2b08f9595515505536e57a83b97b0082f44d5b8dbe586fa8e2d",
+    "replay/input_play.py": "045a9ebd9f892d06551ffb8e1d557cbbc56779d2024940b6d95e1cdc8882cc63",
+    "replay/dialogue_entry.py": "d8ada3fa04c90afb4ab2f8b00734c2ff6f2c40f2c0498065fdaaf8d8468e1783",
+    "replay/cs_dialogue.py": "728677cff76cdfd400fa00f572a6aca683bd3108f8a5aa7fa0997d4229715433",
+    "replay/interaction.py": "fb8ef4a4d6d6190218db3db24a45b16e26ea475a85075fd6d0fe5d3d0041b780",
+    "replay/dialogue_delivery.py": "c097360f62e831746efd5febf9780d3b364879068dcbc45026e26c98cfba0b40",
+    "replay/ground_movement.py": "d3e5b8cdfd6226b1b6a244c6f6cccaefd9342acbee35a0f6484625c8ef1b9044",
+    "replay/dialogue_text.py": "1504fb3e3aad6e98b59beaab9439764c87cad72572739adaa0c0bbdf78be85b3",
+    "replay/party.py": "6a137c7c0332cffb160fc164e83bbd43430262954a318b7f38dea214b1620386"
+  },
+  "preserved_iterations": [
+    1065,
+    1066,
+    1067,
+    1068,
+    1069,
+    1070,
+    1071,
+    1072
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "acceptance_met": false,
+  "ordering_note": "Verbatim preimages were written and byte-verified before owner replacements; this recovery index was emitted after owner edits. Pending review/status untouched; archives preserve all input bytes. edit and edit-MV newline normalization was repaired using the verified full reports replacement through write; canonical suffix is now byte-exact."
+}

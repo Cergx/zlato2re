@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C076-to-RE-C077",
+  "decision": "close_completed",
+  "closed_cycle": "RE-C076",
+  "next_cycle": "RE-C077",
+  "review_path": "reviews/review-RE-C076-r5.md",
+  "review_sha256": "4cb406666586cb666dedafbe7714604f984ba475a200270f14c4ba361664793d",
+  "next_plan_sha256": "9598a4394b9bf64c4bbc428b0834e7655f17db90c667d6a1c6312b843eff2a3e",
+  "global_plan_sha256": "b7bb329570c4e9a7845860599b68fabae51c92a4b9efc590ea08095c6000ead5",
+  "user_actions_sha256": "8a59f20121fd56da263d62a83d482754087be16a52fd0abec3182199efc3de29",
+  "reports_sha256": "2cbe3756a0cb975e84b8fe58f5742a0b3912d72852f1de861ad3060af6d8c519",
+  "closure_path": "reviews/archive/RE-C076/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C076/task-plan-r5.md",
+      "sha256": "6b7141f368b4064ec7b6b6ff20b2feff4de56573fd08d5eb00b4bcf1c6761cb4"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C076/iteration-reports.md",
+      "sha256": "2931390192983a46c257416089464028ad89c06e3e21010dee2b62f5e0830c4a"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C076/closure.json",
+      "sha256": "00297c14550312d17ca842d230277f73f9e3d195be9d6d2e9062a4cc561b104d"
+    }
+  ],
+  "acceptance_met": true,
+  "project_complete": false,
+  "preserved_iterations": [
+    1310,
+    1311,
+    1312,
+    1313,
+    1314,
+    1315,
+    1316,
+    1317,
+    1318,
+    1319
+  ],
+  "counted_starts": 10,
+  "partial_iteration_ids": [],
+  "unfinished_iterations": [],
+  "reporter_input_path": "reviews/archive/RE-C076/reporter-inputs.json",
+  "reporter_input_sha256": "2bf7582aef159772bbb373163e6415f5f6aaea0335487be4b34d4a336f9b300a",
+  "pre_reset_verification_path": "reviews/archive/RE-C076/pre-reset-verification.json",
+  "pre_reset_verification_sha256": "89fc37138e95580abc62aeb1187ca87f0ae866436ca7e92850b44b2c140bb17c",
+  "recovery_path": "reviews/transitions/RE-C076-to-RE-C077.pre-transition.json",
+  "parent_actions": [
+    "Verify actual specialist bridge role/definition/success/usage/nonempty result",
+    "verify-transition",
+    "Align factual1319 and sole NEXT to C077r1/G5/N4 baseline/review1319 zero starts first1320/by1323;C076 CLOSED COMPLETED acceptance true/project false;preserve all prior milestone qualifications",
+    "activate",
+    "One verified closed-C076 @task result with fresh parent-clock recorded_utc;acknowledge before begin1320"
+  ],
+  "reviewer_did_not_activate_dispatch_start_test_build_commit": true
+}

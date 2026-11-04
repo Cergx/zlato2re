@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "pre_revision_verified",
+  "kind": "in_cycle_plan_revision_recovery",
+  "transition_id": "RE-C032-r2-to-r3",
+  "cycle_id": "RE-C032",
+  "cycle_closed": false,
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "review_baseline": 1045,
+  "N": 3,
+  "preserved_iterations": [
+    1039,
+    1040,
+    1041,
+    1042,
+    1043,
+    1044,
+    1045
+  ],
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C032/task-plan-r2.md",
+      "sha256": "08e22964b31bd4b78b8d5e0e006c6eb9f19cdc40268c03cdf3ac2d3f6ce95679"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C032/reports-before-r3.md",
+      "sha256": "2a934f74d45de31887ff4d063c8ad1b831cdad1098aa828fe22cbe03dfab3ee2"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C032/global-plan-before-r3.md",
+      "sha256": "2d486a3512685db23732f5b8e80df9f1dab4f89e1eec0cd7ace65fe984a8449e"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C032/user-actions-before-r3.md",
+      "sha256": "117b163974f97079c6b91d419994b7b4f86b5f051377d4bf3e0f7f526de2edeb"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C032/revision2-closure.json",
+  "closure_sha256": "1c092aabfbf0a7b7c4b7be4fcf43e7e84c020d6a142a1c55571adec0e721072b",
+  "canonical_report_suffix_sha256": "518e608f662f607fe55aaf35a6af01c2ef6a69e9c0e6ae63d11d3018b6d83325",
+  "untouched_preimages": {
+    "AUTONOMOUS_RE_STATE.md": "ac45e365103c82404aacd862bda7113a2e1debc8cb6109ff9c024e21d5f2abd3",
+    "AUTONOMOUS_RE_LOOP.md": "3aefc55256f69d81777d9f2278272c8aece051341fcbd4fceb882b54d498537d",
+    "reviews/workflow-status.json": "e6501eab43ea803119d4c3d41ab21de34031dd0e8a43c7511dea8d1983983789"
+  },
+  "recovery_instructions": "Archives byte-verified before owner-file replacement. Preserve active canonical report suffix verbatim; only header metadata changes. No STATE/status edit by strategist, no cycle close/reset/reporter. Finish this same revision before default verify-revision/revise."
+}

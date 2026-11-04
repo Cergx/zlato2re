@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "cycle_id": "RE-C062",
+  "superseded_revision": 1,
+  "next_revision": 2,
+  "cycle_closed": false,
+  "preserved_iterations": [
+    1262,
+    1263,
+    1264,
+    1265
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C062/task-plan-r1.md",
+      "sha256": "f84651de9b31505b46d602008974ead838af559822c5c6f96b55ed09f87f0588"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C062/iteration-reports-through-r1.md",
+      "sha256": "cf6b6b49001e47acc8dacc936e96c71b2dfa1a9699ee1a4273459e7709a2e9e7"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C062/revision1-closure.json",
+      "sha256": "d8753c3e2cf9913b4b79180fb8df1ecd4f89a4e007720395c5782c08994e17f1"
+    }
+  ],
+  "pre_revision_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "f84651de9b31505b46d602008974ead838af559822c5c6f96b55ed09f87f0588",
+    "AUTONOMOUS_RE_REPORTS.md": "cf6b6b49001e47acc8dacc936e96c71b2dfa1a9699ee1a4273459e7709a2e9e7",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "45ce95cdcaeb75bb797619a20938885acdcac60a762727e01b2a3d4559486edf",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "329b1a5c20135770785fc72dee5f120324207cae639b6d194305278f273bea95",
+    "AUTONOMOUS_RE_STATE.md": "0499e4c5f3ab946143855457aeea50ac9ed65747154b1c47ad59e4b00ddea960",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "reviews/workflow-status.json": "7d261d6c78d10f9189348d89096e37686295f4293f2bf252459d8a6f02d41744",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "e76f7cafdb769321102af220e6ebc432c653feb0fc3d2bd7710bf18637ca12e6",
+    "AGENTS.md": "9c6c48398b3eecb433379d179aa389be022dfaa1c17626e7a2742c8adb194a1a",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "703d22d606e4a1a19f118eae8324b35e4e526ce104b83eb6b625f19f2bf89c66",
+    "evidence/product-iteration-1262.json": "295033fceac9d8e3d906411c805eb7c1c95f3d2f51fe63b8a480ab3daecebbfa",
+    "evidence/product-iteration-1263.json": "2afeb38f995d3abd24ff4d394ce192bfec666ecb5836d2c51be672bc45a46035",
+    "evidence/product-iteration-1264.json": "0760a90b0c74faa4fbcb0a7d513e19714fdaa9e3fb47abb24e66723cb18a21f8",
+    "evidence/product-iteration-1265.json": "6598322f8f4e2383e2f24a40ea4bfc9de3e96f6fad888faa1a0b61f7455e519e",
+    "replay/l13_movement.py": "faf8260495e3ee7230a5234176b4bec1de9ffb63f6e2781a3e9aba565cfd69f1",
+    "replay/input_play.py": "9370347723a2808c023e8ae8f483ee35f77d04d351d0e1e5000c60acaa492ef3",
+    "replay/README.md": "f0da8aefabd1200fb23baa072980945384aa182ae9e405e89e1a5fc76433e106",
+    "tests/test_l13_movement.py": "5ca1ca91c328f23b57c45de658a57eafc499e8181ed72c2019f8fcd6faddbda0"
+  },
+  "accounting": "Four starts and four PARTIAL reports; no unfinished IDs. Preserve reports verbatim except first metadata line; no reset.",
+  "pending_review_preserved": true,
+  "application_owner": "default"
+}
