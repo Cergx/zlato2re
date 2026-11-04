@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C151",
+  "final_revision": 4,
+  "status": "partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "iteration_range": [
+    1649,
+    1658
+  ],
+  "cycle_started_iterations": 10,
+  "final_interval_iterations": 1,
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "archived_plan": "reviews/archive/RE-C151/task-plan-r4.md",
+  "archived_plan_sha256": "bda41ae7d36dfa7ee5820da594be46f8f7a5a1b708f1fb5dd0ed5a03b3182e66",
+  "archived_reports": "reviews/archive/RE-C151/iteration-reports.md",
+  "archived_reports_sha256": "6fb46f78138794389ab7c004fda4118f063de0894586b3893ffc96dda38681f2",
+  "canonical_report_bodies": [
+    "reviews/archive/RE-C151/iteration1649-report.md",
+    "reviews/archive/RE-C151/iteration1650-report.md",
+    "reviews/archive/RE-C151/iteration1651-report.md",
+    "reviews/archive/RE-C151/iteration1652-report.md",
+    "reviews/archive/RE-C151/iteration1653-report.md",
+    "reviews/archive/RE-C151/iteration1654-report.md",
+    "reviews/archive/RE-C151/iteration1655-report.md",
+    "reviews/archive/RE-C151/iteration1656-report.md",
+    "reviews/archive/RE-C151/iteration1657-report.md",
+    "reviews/archive/RE-C151/iteration1658-report.md"
+  ],
+  "canonical_report_hashes": {
+    "reviews/archive/RE-C151/iteration1649-report.md": "3dbaa914434ec652447791bbc96e697f23728227fece039b0ec72b519b97a179",
+    "reviews/archive/RE-C151/iteration1650-report.md": "f65ba55401da52a79ff4898b83a194df3c01c95b058ed8005cbcc14572b781b8",
+    "reviews/archive/RE-C151/iteration1651-report.md": "a0156579ce108d76666785b874dd29e0f9f82048caf6de58ccbadd09c172e58a",
+    "reviews/archive/RE-C151/iteration1652-report.md": "efa6f380838eddea7ecbf2266dfcf29ea9dc7021ba1c32a52f1073a95f1ce447",
+    "reviews/archive/RE-C151/iteration1653-report.md": "24b95ea22e784c87c305058530bbc8fcbaeeb3bfa78c212108bc8322cf970c6a",
+    "reviews/archive/RE-C151/iteration1654-report.md": "c2913b0c998b28b788162593059d9e25bb1fd4970b5cacbc4f0172c603175965",
+    "reviews/archive/RE-C151/iteration1655-report.md": "72a60a566fbfe6e870805fd4e877641a796eba95f7f306862ae60bc58a4195ba",
+    "reviews/archive/RE-C151/iteration1656-report.md": "8700c41e401640ac93da3c74bc6c5418361b2492d3b2dc659f396592270354e1",
+    "reviews/archive/RE-C151/iteration1657-report.md": "3d46d297a38ae4954c55448c88c76b3ff4088c910d0a53438dfa639667fd96e3",
+    "reviews/archive/RE-C151/iteration1658-report.md": "64648346960ee0f15588eef0df2ab292de5c48e1e806f8b34dbf82b439d31257"
+  },
+  "review": "reviews/review-RE-C151-r4.md",
+  "review_sha256": "998b77a143088b6d49ae4858b16045987f85fa8f42f7429630db0f8dcc45257b",
+  "closure": "reviews/transitions/RE-C151-r4-to-RE-C152.json",
+  "closure_sha256": "1ef3d4bba0e446dfc0adfb449e4cb606effc1c5cbd0157a4af43f3ccc78a2d79",
+  "transition_receipt": "reviews/transitions/RE-C151-r4-to-RE-C152.receipt.json",
+  "evidence": [
+    "evidence/product-iteration-1658.json"
+  ],
+  "capture": [
+    "runs/iteration1658-c151/gate-viewer.json",
+    "runs/iteration1658-c151/refusal-matrix.json",
+    "runs/iteration1658-c151/refusal_matrix.py",
+    "runs/iteration1658-c151/viewer-before.png",
+    "runs/iteration1658-c151/viewer-after_walk.png"
+  ],
+  "activation_gate": "Only after authentic reviewer bridge, verify-transition and activation, then exactly one verified existing @task reporter and acknowledgement BEFORE1659.",
+  "recorded_utc_source": "Fresh parent-clock UTC supplied immediately before dispatch; use verbatim. This immutable input file does not supply or invent it.",
+  "ownership": "Only RESULTS_RU and reporter-owned temporary artifacts; no STATE/status/plans/implementation/tests/evidence/runtime, other agents or route changes.",
+  "required_report_content": [
+    "C151 CLOSED PARTIAL finalr4/G2 at hard10/10, full1649-1658, final interval1/1. All ten canonical COMPLETED iterations preserved; acceptance false is a cycle verdict, not rewritten iteration accounting.",
+    "Shared control/window checks and retained real viewer mode are implemented; final positive run has non-null environment/session pins, TID8672, LastInputInfo baseline, 4/4 keys/control rereads, visible short movement and ordinary q/root death/main return. Prior click return/wrong-PID and key-latch-after-eligibility proof supported.",
+    "Do not repeat1658 all-requirements-closed claim: workflow metadata logging is not live operating-mode admission, and13 matrix negatives call helpers rather than the retained consumer. Observation-error/cleanup, per-action trace, unconditional live tests and stale docs remain incomplete; explicit restoration probe still changes focus after latch. No unsafe delivery observed or alleged.",
+    "No real operator STOP set; isolated control refusals only. Viewer is calculated PORT_ONLY, not native gameplay parity. New work in this cycle is operational input tooling, not new game rules or a newly completed gameplay subsystem. Reported suite834 was not rerun by reviewer; optimization UNMEASURED.",
+    "Distinct C152 r1/G2/N3 baseline/review1658, next1659/review by1661: foreground-free ordinary placed-dialogue CLI, current10082/568 and carried soul_povtor=2 close/reentry/refusal/retry/quit. Not C151 safety completion or native/locomotion proof. C150 remains CLOSED PARTIAL and acknowledged; G2/whole game incomplete."
+  ],
+  "suggested_user_check": "No action required. Do not suggest running the uncertified viewer-input consumer or its unconditional live tests; successor CLI command is not implemented yet."
+}

@@ -1,0 +1,274 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C151",
+  "final_revision": 4,
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1648,
+  "review_baseline": 1657,
+  "review_budget": 1,
+  "iteration_range": [
+    1649,
+    1658
+  ],
+  "cycle_started_iterations": 10,
+  "cycle_started_iteration_ids": [
+    1649,
+    1650,
+    1651,
+    1652,
+    1653,
+    1654,
+    1655,
+    1656,
+    1657,
+    1658
+  ],
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1658
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 0,
+  "iterations": [
+    1649,
+    1650,
+    1651,
+    1652,
+    1653,
+    1654,
+    1655,
+    1656,
+    1657,
+    1658
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1649,
+      "iteration_id": "Iteration1649",
+      "cycle_id": "RE-C151",
+      "started_utc": "2026-11-04T17:22:14.621943+00:00"
+    },
+    {
+      "iteration": 1650,
+      "iteration_id": "Iteration1650",
+      "cycle_id": "RE-C151",
+      "started_utc": "2026-11-04T18:44:07.367190+00:00"
+    },
+    {
+      "iteration": 1651,
+      "iteration_id": "Iteration1651",
+      "cycle_id": "RE-C151",
+      "started_utc": "2026-11-04T19:12:02.467519+00:00"
+    },
+    {
+      "iteration": 1652,
+      "iteration_id": "Iteration1652",
+      "cycle_id": "RE-C151",
+      "started_utc": "2026-11-04T19:44:57.980184+00:00"
+    },
+    {
+      "iteration": 1653,
+      "iteration_id": "Iteration1653",
+      "cycle_id": "RE-C151",
+      "started_utc": "2026-11-04T20:13:14.946333+00:00"
+    },
+    {
+      "iteration": 1654,
+      "iteration_id": "Iteration1654",
+      "cycle_id": "RE-C151",
+      "started_utc": "2026-11-04T20:41:26.000562+00:00"
+    },
+    {
+      "iteration": 1655,
+      "iteration_id": "Iteration1655",
+      "cycle_id": "RE-C151",
+      "started_utc": "2026-11-04T20:48:06.157998+00:00"
+    },
+    {
+      "iteration": 1656,
+      "iteration_id": "Iteration1656",
+      "cycle_id": "RE-C151",
+      "started_utc": "2026-11-04T21:17:25.891442+00:00"
+    },
+    {
+      "iteration": 1657,
+      "iteration_id": "Iteration1657",
+      "cycle_id": "RE-C151",
+      "started_utc": "2026-11-04T21:46:03.054581+00:00"
+    },
+    {
+      "iteration": 1658,
+      "iteration_id": "Iteration1658",
+      "cycle_id": "RE-C151",
+      "started_utc": "2026-11-04T22:19:54.469895+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1649,
+      "iteration_id": "Iteration1649",
+      "cycle_id": "RE-C151",
+      "outcome": "completed",
+      "body_sha256": "3dbaa914434ec652447791bbc96e697f23728227fece039b0ec72b519b97a179"
+    },
+    {
+      "iteration": 1650,
+      "iteration_id": "Iteration1650",
+      "cycle_id": "RE-C151",
+      "outcome": "completed",
+      "body_sha256": "f65ba55401da52a79ff4898b83a194df3c01c95b058ed8005cbcc14572b781b8"
+    },
+    {
+      "iteration": 1651,
+      "iteration_id": "Iteration1651",
+      "cycle_id": "RE-C151",
+      "outcome": "completed",
+      "body_sha256": "a0156579ce108d76666785b874dd29e0f9f82048caf6de58ccbadd09c172e58a"
+    },
+    {
+      "iteration": 1652,
+      "iteration_id": "Iteration1652",
+      "cycle_id": "RE-C151",
+      "outcome": "completed",
+      "body_sha256": "efa6f380838eddea7ecbf2266dfcf29ea9dc7021ba1c32a52f1073a95f1ce447"
+    },
+    {
+      "iteration": 1653,
+      "iteration_id": "Iteration1653",
+      "cycle_id": "RE-C151",
+      "outcome": "completed",
+      "body_sha256": "24b95ea22e784c87c305058530bbc8fcbaeeb3bfa78c212108bc8322cf970c6a"
+    },
+    {
+      "iteration": 1654,
+      "iteration_id": "Iteration1654",
+      "cycle_id": "RE-C151",
+      "outcome": "completed",
+      "body_sha256": "c2913b0c998b28b788162593059d9e25bb1fd4970b5cacbc4f0172c603175965"
+    },
+    {
+      "iteration": 1655,
+      "iteration_id": "Iteration1655",
+      "cycle_id": "RE-C151",
+      "outcome": "completed",
+      "body_sha256": "72a60a566fbfe6e870805fd4e877641a796eba95f7f306862ae60bc58a4195ba"
+    },
+    {
+      "iteration": 1656,
+      "iteration_id": "Iteration1656",
+      "cycle_id": "RE-C151",
+      "outcome": "completed",
+      "body_sha256": "8700c41e401640ac93da3c74bc6c5418361b2492d3b2dc659f396592270354e1"
+    },
+    {
+      "iteration": 1657,
+      "iteration_id": "Iteration1657",
+      "cycle_id": "RE-C151",
+      "outcome": "completed",
+      "body_sha256": "3d46d297a38ae4954c55448c88c76b3ff4088c910d0a53438dfa639667fd96e3"
+    },
+    {
+      "iteration": 1658,
+      "iteration_id": "Iteration1658",
+      "cycle_id": "RE-C151",
+      "outcome": "completed",
+      "body_sha256": "64648346960ee0f15588eef0df2ab292de5c48e1e806f8b34dbf82b439d31257"
+    }
+  ],
+  "completed_iteration_ids": [
+    1649,
+    1650,
+    1651,
+    1652,
+    1653,
+    1654,
+    1655,
+    1656,
+    1657,
+    1658
+  ],
+  "partial_iteration_ids": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "archived_reports": [
+    "reviews/archive/RE-C151/iteration1649-report.md",
+    "reviews/archive/RE-C151/iteration1650-report.md",
+    "reviews/archive/RE-C151/iteration1651-report.md",
+    "reviews/archive/RE-C151/iteration1652-report.md",
+    "reviews/archive/RE-C151/iteration1653-report.md",
+    "reviews/archive/RE-C151/iteration1654-report.md",
+    "reviews/archive/RE-C151/iteration1655-report.md",
+    "reviews/archive/RE-C151/iteration1656-report.md",
+    "reviews/archive/RE-C151/iteration1657-report.md",
+    "reviews/archive/RE-C151/iteration1658-report.md"
+  ],
+  "archived_report_hashes": {
+    "reviews/archive/RE-C151/iteration1649-report.md": "3dbaa914434ec652447791bbc96e697f23728227fece039b0ec72b519b97a179",
+    "reviews/archive/RE-C151/iteration1650-report.md": "f65ba55401da52a79ff4898b83a194df3c01c95b058ed8005cbcc14572b781b8",
+    "reviews/archive/RE-C151/iteration1651-report.md": "a0156579ce108d76666785b874dd29e0f9f82048caf6de58ccbadd09c172e58a",
+    "reviews/archive/RE-C151/iteration1652-report.md": "efa6f380838eddea7ecbf2266dfcf29ea9dc7021ba1c32a52f1073a95f1ce447",
+    "reviews/archive/RE-C151/iteration1653-report.md": "24b95ea22e784c87c305058530bbc8fcbaeeb3bfa78c212108bc8322cf970c6a",
+    "reviews/archive/RE-C151/iteration1654-report.md": "c2913b0c998b28b788162593059d9e25bb1fd4970b5cacbc4f0172c603175965",
+    "reviews/archive/RE-C151/iteration1655-report.md": "72a60a566fbfe6e870805fd4e877641a796eba95f7f306862ae60bc58a4195ba",
+    "reviews/archive/RE-C151/iteration1656-report.md": "8700c41e401640ac93da3c74bc6c5418361b2492d3b2dc659f396592270354e1",
+    "reviews/archive/RE-C151/iteration1657-report.md": "3d46d297a38ae4954c55448c88c76b3ff4088c910d0a53438dfa639667fd96e3",
+    "reviews/archive/RE-C151/iteration1658-report.md": "64648346960ee0f15588eef0df2ab292de5c48e1e806f8b34dbf82b439d31257"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C151/task-plan-r4.md",
+      "sha256": "bda41ae7d36dfa7ee5820da594be46f8f7a5a1b708f1fb5dd0ed5a03b3182e66"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C151/iteration-reports.md",
+      "sha256": "6fb46f78138794389ab7c004fda4118f063de0894586b3893ffc96dda38681f2"
+    }
+  ],
+  "review_path": "reviews/review-RE-C151-r4.md",
+  "review_sha256": "998b77a143088b6d49ae4858b16045987f85fa8f42f7429630db0f8dcc45257b",
+  "outcome": "Pinned retained viewer short movement/q and shared control/identity helper refusals are supported; all original safety acceptance is not met. Close C151 PARTIAL at hard10/10; defer exact residual without renamed safety continuation. Select independently useful foreground-free ordinary placed-dialogue CLI C152.",
+  "limits": [
+    "Live operating mode is not enforced: _read_mode logs workflow active_cycle/decision/revision once, not STATE runtime permission or per-action mode admission.",
+    "13 negative matrix cases execute helpers directly, not the retained consumer with observing focus/key/pointer sinks, later changes, recovery/queued suppression and cleanup.",
+    "LastInputInfo errors can escape the named latch or be swallowed during refresh; post-root.update refresh does not demonstrate owned-input attribution.",
+    "Per-action observed control/identity/decision trace is absent; unconditional live-desktop tests and admitted-field-presence pseudo-order test remain; docs omit mandatory pins and full target/intervention predicates.",
+    "Explicit --restore-foreground still mutates focus after latch; accepted historical proof is terminal key suppression, not whole-interface no-focus-after-latch.",
+    "No real operator STOP set; isolated control refusals only. No actual unintended input is alleged.",
+    "Calculated PORT_ONLY viewer and seed12345, not native actor/locomotion/input/RNG/session/save/world parity; G2/whole game incomplete."
+  ],
+  "positive_run": "runs/iteration1658-c151/gate-viewer.json",
+  "positive_observations": {
+    "keys_requested": 4,
+    "keys_delivered": 4,
+    "control_rereads": 4,
+    "owner_tid": 8672,
+    "input_baseline": 319257437,
+    "positions": [
+      [
+        1029,
+        1461
+      ],
+      [
+        1053,
+        1449
+      ]
+    ],
+    "alive_after": false,
+    "viewer_returned": true
+  },
+  "optimization": "UNMEASURED; no matched baseline or proxy",
+  "successor_cycle": "RE-C152",
+  "successor_is_distinct": true,
+  "successor_type": "foreground-free ordinary placed-dialogue consumer with carried reply state and source-backed reentry",
+  "successor_distinction": "Playable authored dialogue through stdin/stdout without Tk/OS input. Not C151 safety completion/recertification or a restart of C150 locomotion.",
+  "activation_owner": "default after authentic bridge verification and verify-transition; reviewer does not activate",
+  "ready_receipt_path": "reviews/transitions/RE-C151-r4-to-RE-C152.receipt.json"
+}

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "kind": "genuine_cycle_close_recovery",
+  "status": "archives_verified_before_reports_reset",
+  "closed_cycle": "RE-C151",
+  "next_cycle": "RE-C152",
+  "review_path": "reviews/review-RE-C151-r4.md",
+  "source_plan_sha256": "bda41ae7d36dfa7ee5820da594be46f8f7a5a1b708f1fb5dd0ed5a03b3182e66",
+  "source_reports_sha256": "6fb46f78138794389ab7c004fda4118f063de0894586b3893ffc96dda38681f2",
+  "source_global_sha256": "6ca6ea2d5fcab0114a208aa73be333c4d38db538675c0835887c56a39a4df991",
+  "source_user_actions_sha256": "c1127e2453a4d89b6f17b52ad58f3bf00780ecdf84bce4c620d0ec0ed2c8217b",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C151/task-plan-r4.md",
+      "sha256": "bda41ae7d36dfa7ee5820da594be46f8f7a5a1b708f1fb5dd0ed5a03b3182e66"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C151/iteration-reports.md",
+      "sha256": "6fb46f78138794389ab7c004fda4118f063de0894586b3893ffc96dda38681f2"
+    }
+  ],
+  "canonical_reports": [
+    "reviews/archive/RE-C151/iteration1649-report.md",
+    "reviews/archive/RE-C151/iteration1650-report.md",
+    "reviews/archive/RE-C151/iteration1651-report.md",
+    "reviews/archive/RE-C151/iteration1652-report.md",
+    "reviews/archive/RE-C151/iteration1653-report.md",
+    "reviews/archive/RE-C151/iteration1654-report.md",
+    "reviews/archive/RE-C151/iteration1655-report.md",
+    "reviews/archive/RE-C151/iteration1656-report.md",
+    "reviews/archive/RE-C151/iteration1657-report.md",
+    "reviews/archive/RE-C151/iteration1658-report.md"
+  ],
+  "canonical_report_hashes": {
+    "reviews/archive/RE-C151/iteration1649-report.md": "3dbaa914434ec652447791bbc96e697f23728227fece039b0ec72b519b97a179",
+    "reviews/archive/RE-C151/iteration1650-report.md": "f65ba55401da52a79ff4898b83a194df3c01c95b058ed8005cbcc14572b781b8",
+    "reviews/archive/RE-C151/iteration1651-report.md": "a0156579ce108d76666785b874dd29e0f9f82048caf6de58ccbadd09c172e58a",
+    "reviews/archive/RE-C151/iteration1652-report.md": "efa6f380838eddea7ecbf2266dfcf29ea9dc7021ba1c32a52f1073a95f1ce447",
+    "reviews/archive/RE-C151/iteration1653-report.md": "24b95ea22e784c87c305058530bbc8fcbaeeb3bfa78c212108bc8322cf970c6a",
+    "reviews/archive/RE-C151/iteration1654-report.md": "c2913b0c998b28b788162593059d9e25bb1fd4970b5cacbc4f0172c603175965",
+    "reviews/archive/RE-C151/iteration1655-report.md": "72a60a566fbfe6e870805fd4e877641a796eba95f7f306862ae60bc58a4195ba",
+    "reviews/archive/RE-C151/iteration1656-report.md": "8700c41e401640ac93da3c74bc6c5418361b2492d3b2dc659f396592270354e1",
+    "reviews/archive/RE-C151/iteration1657-report.md": "3d46d297a38ae4954c55448c88c76b3ff4088c910d0a53438dfa639667fd96e3",
+    "reviews/archive/RE-C151/iteration1658-report.md": "64648346960ee0f15588eef0df2ab292de5c48e1e806f8b34dbf82b439d31257"
+  },
+  "closure_path": "reviews/transitions/RE-C151-r4-to-RE-C152.json",
+  "closure_sha256": "1ef3d4bba0e446dfc0adfb449e4cb606effc1c5cbd0157a4af43f3ccc78a2d79",
+  "closure_archive_path": "reviews/archive/RE-C151/closure.json",
+  "next_plan_sha256": "ee8454f27bd8ad53787dab220347f872d44c67969c5f1a930adc358de6da9c4a",
+  "global_plan_sha256": "f672bd033896847f34496a3b9e80a197506bc1d49ea55c565822293f2c4c97e0",
+  "user_actions_sha256": "638bebfb32c01468f22634298fe7f5030307d9a0c636561a1a2c8f2bc6897c99",
+  "review_sha256": "998b77a143088b6d49ae4858b16045987f85fa8f42f7429630db0f8dcc45257b",
+  "ready_receipt_path": "reviews/transitions/RE-C151-r4-to-RE-C152.receipt.json",
+  "parent_must_verify_apply_and_report": true,
+  "reviewer_did_not_activate": true
+}
