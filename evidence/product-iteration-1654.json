@@ -1,0 +1,31 @@
+{
+ "cycle": "RE-C151",
+ "iteration": 1654,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-input-safety-doc-for-the-retained-tool",
+ "recorded_utc": "2026-11-04T20:41:53+00:00",
+ "outcome": "COMPLETED",
+ "change": "The two boundaries and the retained consumer are documented in one place (`docs/INPUT_SAFETY.md`), with the measured evidence per claim and an explicit 'not claimed' section; the tool's docstring points at it.",
+ "measured": {
+  "doc": "docs/INPUT_SAFETY.md — control rules table, gate semantics, the three tool modes, a per-claim measurement table (1649-1653), and the honest limits",
+  "honest_limits": "the real STOP marker is operator-only, so no run set it: the boundary is proven by executed refusals over throwaway control directories and by unit tests, not by a live STOP; the viewer is the PORT viewer, not the native game",
+  "docs_only": "no product code changed; the tool docstring now references the document",
+  "tests": "`tests/test_viewer_input_consumer.py` still 5 OK after the docstring change"
+ },
+ "product": {
+  "change": "docs/INPUT_SAFETY.md (new), tools/viewer_input_consumer.py (docstring pointer)",
+  "test_note": "documentation-only iteration; the acceptance tests were re-run",
+  "floors_note": "unchanged"
+ },
+ "verification": {
+  "suite": "not re-run in full (documentation + docstring only); `tests.test_viewer_input_consumer` 5 OK after the change",
+  "slice": "not re-run",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1654,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

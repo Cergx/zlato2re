@@ -13,6 +13,8 @@ input: the counters in the written JSON record requests and deliveries separatel
     python tools/viewer_input_consumer.py admit    # admitted -> keys delivered
 
 `--out DIR` writes `gate-<mode>.json`; the default is the current directory.
+`viewer` additionally drives the REAL replay viewer and captures two frames of the
+same run; `--intervene` proves the terminal latch. See docs/INPUT_SAFETY.md.
 """
 from __future__ import annotations
 
