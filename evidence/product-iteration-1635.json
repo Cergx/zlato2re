@@ -1,0 +1,32 @@
+{
+ "cycle": "RE-C149",
+ "iteration": 1635,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-live-viewer-launch-and-status-captured",
+ "recorded_utc": "2026-11-04T11:23:41+00:00",
+ "outcome": "PARTIAL",
+ "change": "The real viewer was launched and driven on its own Tk loop, and a live status line was captured from the running window. The walk to a placed person did not complete, and the reason is now precise.",
+ "measured": {
+  "harness": "runs/iteration1635-c149/live_status_capture.py runs `input_play.main(['--play','l93_4','--scale','4'])` with `tkinter.Tk.mainloop` intercepted, injects keys with `root.event_generate('<Key>', keysym=…)`, reads the live status label, and writes `status.json` + `window.png` (507 KB)",
+  "live_status_captured": "'placed dialogue: nobody is placed within reach of (89, 150)' — the status label of the RUNNING window, not a model",
+  "regression_found_and_fixed": "`state['audio_backend']` and the placed quest surface were written at line ~801 while `state = {...}` is created at line 859, so `--play` raised `UnboundLocalError: state`. Both blocks moved after the dict; `--slice` had masked it",
+  "walk_blocked": "258 arrow-key presses moved the player only a few cells: the dispatcher ignores keys while `state['walking']` (`elif state['walking']: return`), so presses sent during an animation are dropped",
+  "next_step": "a settle-aware walk (press, wait for `walking` to clear, press again) is required; that is the next iteration's job"
+ },
+ "product": {
+  "change": "replay/input_play.py: the placed quest surface and `state['audio_backend']` are now assigned AFTER the state dict (regression repair)",
+  "test_note": "no suite test: the defect only shows on the `--play` path, which the suite does not launch",
+  "floors_note": "unchanged (35)"
+ },
+ "verification": {
+  "suite": "last full run 803 OK (before this iteration's edit); the edit is a move of two blocks and `--slice` was re-run afterwards",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits": "not re-measured (no evaluator change)"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1635,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

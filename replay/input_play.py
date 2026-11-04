@@ -798,22 +798,6 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             current_diary = DiaryRegistrations()
     audio_backend = None
     audio_backend_error = None
-    state['audio_backend'] = None
-    # A placed reply can record a quest-stage request, and the registrations model
-    # answers it with its own rule instead of 'no surface'. The catalog and clock
-    # are the same packaged objects the Kotar session uses; the registrations start
-    # empty, so a request for an unadmitted root is refused BY NAME.
-    try:
-        from game_clock import GameClock as _PlacedClock
-        from quest_registration import QuestCatalog as _PlacedCatalog
-        from quest_registration import QuestRegistrations as _PlacedQuests
-
-        state['quest_catalog'] = _PlacedCatalog.from_pak(sdb_pak)
-        state['quests'] = _PlacedQuests()
-        state['clock'] = _PlacedClock.fresh(
-            tick_ms=int(time.monotonic() * 1000))
-    except Exception as exc:                       # noqa: BLE001
-        state['quest_surface_error'] = str(exc)
     if dialogue_pages:
         from dare_audio import AudioPlaybackError, DareAudioBackend
         from pak_reader import Pak
@@ -941,6 +925,23 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'journal_hint_hovered': False,
         'journal_hint_text': None,
     }
+    # The placed path's own surfaces. A reply can record a quest-stage request,
+    # and the registrations model answers it with its own rule instead of 'no
+    # surface'; the catalog and clock are the same packaged objects the Kotar
+    # session uses, and the registrations start empty so an unadmitted root is
+    # refused BY NAME. Audio stays None until a backend is built below.
+    state['audio_backend'] = None
+    try:
+        from game_clock import GameClock as _PlacedClock
+        from quest_registration import QuestCatalog as _PlacedCatalog
+        from quest_registration import QuestRegistrations as _PlacedQuests
+
+        state['quest_catalog'] = _PlacedCatalog.from_pak(sdb_pak)
+        state['quests'] = _PlacedQuests()
+        state['clock'] = _PlacedClock.fresh(
+            tick_ms=int(time.monotonic() * 1000))
+    except Exception as exc:                       # noqa: BLE001
+        state['quest_surface_error'] = str(exc)
     inventory_hud_rect = None
     journal_hud_rect = None
     scaled_point_in_rect = None
