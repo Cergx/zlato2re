@@ -1,0 +1,36 @@
+{
+ "cycle": "RE-C149",
+ "iteration": 1636,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-settle-aware-and-click-walk-attempts",
+ "recorded_utc": "2026-11-04T11:53:58+00:00",
+ "outcome": "PARTIAL",
+ "change": "Two movement strategies were tried in the live viewer; neither brought the actor to a placed person, and the reason is now precise for each.",
+ "measured": {
+  "settle_aware_keys": "pressing only when the live `state['walking']` flag is clear: 256 ticks, no error, status unchanged — the arrow branch (`player.step`) is not taken, so the flag was never the limiter",
+  "click_to_move": "clicking the target cell's screen position through the image label: 423 ticks, no error, status unchanged; `live_movement()` (an object with `command_screen`, `controlled` and `camera`) was not found through `gc`, so no click was actually issued",
+  "live_status_still_works": "the 1635 capture stands: `p` on the running window produced `placed dialogue: nobody is placed within reach of (89, 150)`",
+  "conclusion": "the live actor cannot be walked to the NPC from this harness with the two strategies tried; reaching the placed page needs either the mover object resolved (to click a real cell) or a scene whose start is adjacent to a placed person"
+ },
+ "artifacts": {
+  "harness": "runs/iteration1636-c149/live_status_capture.py (settle-aware keys + click attempt)",
+  "status": "runs/iteration1636-c149/status.json (phases before/after_approach/after_screenshot, errors [])",
+  "ticks": "runs/iteration1636-c149/walk_ticks.txt (423)",
+  "screenshot": "runs/iteration1636-c149/window.png"
+ },
+ "product": {
+  "change": "none",
+  "test_note": "no suite test (viewer-level capture)",
+  "floors_note": "unchanged (35)"
+ },
+ "verification": {
+  "suite": "not re-run (no product change); last full run 803 OK",
+  "slice": "not re-run (no product change)"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1636,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

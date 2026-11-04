@@ -31,3 +31,28 @@ Actual — a **PARTIAL** with one real regression found and fixed:
 Next: a settle-aware walk — press, wait for `walking` to clear, press again — then `p`, then `2`
 (reply 568, which closes with `soul_povtor = 2.0`) and read the named status.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1636, "iteration_id": "Iteration1636", "cycle_id": "RE-C149", "started_utc": "2026-11-04T11:50:53.282296+00:00"} -->
+
+<!-- re-report {"iteration": 1636, "iteration_id": "Iteration1636", "cycle_id": "RE-C149", "outcome": "partial", "body_sha256": "9cc268ff407d64c2b85083542b7e329c1442a0f184a611bfcb3e0a36a5a8b01b"} -->
+# Iteration1636 — RE-C149 r1 (two movement strategies, both blocked)
+
+Intended: walk the live actor to the l93_4 guardian so `p` opens a page whose reply closes with an
+effect.
+
+Actual — **PARTIAL**, with the limiter pinned for each strategy:
+
+| стратегия | результат |
+|---|---|
+| settle-aware клавиши (нажимать только когда `state['walking']` снят) | 256 тиков, ошибок нет, статус не изменился — ветка `player.step` не выполняется, значит флаг `walking` не был ограничителем |
+| click-to-move по экранной позиции целевой клетки | 423 тика, ошибок нет, статус не изменился; `live_movement()` (объект с `command_screen`, `controlled`, `camera`) через `gc` не нашёлся, поэтому клик фактически не отправлялся |
+
+Живой статус из 1635 остаётся в силе: `p` в работающем окне даёт
+`placed dialogue: nobody is placed within reach of (89, 150)`.
+
+Вывод: актёра нельзя довести до NPC этими двумя способами из данного harness. Нужен либо объект
+mover'а (чтобы кликнуть реальную клетку), либо сцена, где старт уже рядом с размещённым человеком.
+
+Артефакты: `runs/iteration1636-c149/live_status_capture.py`, `status.json` (errors `[]`),
+`walk_ticks.txt` (423), `window.png`.
+<!-- /re-report -->
