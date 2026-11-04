@@ -13,8 +13,19 @@ import tempfile
 import unittest
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from automation.control_state import read_control_state  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 TOOL = ROOT / 'tools' / 'viewer_input_consumer.py'
+
+
+def _owner_pins():
+    """The live owner record, used to pin the acceptance run explicitly."""
+    state = read_control_state(ROOT)
+    return ['--require-environment', str(state['owner_environment']),
+            '--require-session', str(state['owner'])]
 
 
 class ViewerInputConsumerTest(unittest.TestCase):
@@ -49,7 +60,7 @@ class ViewerInputConsumerTest(unittest.TestCase):
         self.assertEqual(record['control']['owner_status'], 'active')
 
     def test_viewer_mode_drives_the_real_viewer_through_the_gate(self):
-        record, result, blobs = self._run('viewer')
+        record, result, blobs = self._run('viewer', *_owner_pins())
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(record.get('viewer_returned'))
         self.assertEqual(record['keys_delivered'], record['keys_requested'])
@@ -72,7 +83,7 @@ class ViewerInputConsumerTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             result = subprocess.run(
                 [sys.executable, str(TOOL), 'viewer', '--intervene',
-                 '--out', tmp],
+                 *_owner_pins(), '--out', tmp],
                 cwd=str(ROOT), capture_output=True, text=True, timeout=180)
             record = json.loads(
                 (Path(tmp) / 'gate-viewer.json').read_text(encoding='utf-8'))
@@ -93,7 +104,7 @@ class ViewerInputConsumerTest(unittest.TestCase):
         self.assertEqual(record['keys_delivered'], 0)
 
     def test_the_real_environment_is_admitted(self):
-        record, result, _blobs = self._run('viewer', '--require-environment', 'OMP')
+        record, result, _blobs = self._run('viewer', *_owner_pins())
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIsNone(record['control_refusal'])
         self.assertGreater(record['keys_delivered'], 0)
@@ -102,7 +113,7 @@ class ViewerInputConsumerTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             result = subprocess.run(
                 [sys.executable, str(TOOL), 'viewer', '--intervene',
-                 '--out', tmp],
+                 '--restore-foreground', *_owner_pins(), '--out', tmp],
                 cwd=str(ROOT), capture_output=True, text=True, timeout=180)
             record = json.loads(
                 (Path(tmp) / 'gate-viewer.json').read_text(encoding='utf-8'))
@@ -112,6 +123,12 @@ class ViewerInputConsumerTest(unittest.TestCase):
         self.assertTrue(any('after eligibility returned' in r
                             for r in record['refusals']))
         self.assertLess(record['keys_requested'], 4)
+
+    def test_viewer_refuses_without_an_explicit_owner_pin(self):
+        record, result, _blobs = self._run('viewer')
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('explicit owner pin', record['control_refusal'])
+        self.assertEqual(record['keys_delivered'], 0)
 
     def test_the_control_state_is_read_before_any_window_is_created(self):
         record, _result, _blobs = self._run('refuse')

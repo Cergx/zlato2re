@@ -1,0 +1,36 @@
+{
+ "cycle": "RE-C151",
+ "iteration": 1658,
+ "revision": 4,
+ "group": 2,
+ "kind": "r4-pinned-acceptance-run-refusal-matrix-and-fail-closed-input-baseline",
+ "recorded_utc": "2026-11-04T22:48:20+00:00",
+ "outcome": "COMPLETED",
+ "change": "Every remaining r3 item is closed in one grouped start: the viewer requires an explicit owner pin, the run records its mode, its owner thread and its input baseline, a failed baseline is fatal instead of disabling the check, the latch is proven without a silent focus restore, and every isolatable refusal is exercised in one matrix.",
+ "measured": {
+  "explicit_pins": "`viewer` refuses unless `--require-environment` AND `--require-session` are given: `viewer mode requires an explicit owner pin: --require-environment, --require-session`, exit code 2, **0 keys delivered**; the accepted run records `required {environment: 'OMP', session: '01a11dde-38fe-7171-beb2-a6b56a148bee'}`",
+  "mode_recorded": "`mode` is read from `reviews/workflow-status.json` (active_cycle `RE-C151`), not assumed",
+  "owner_tid": "the run pins the window's creating thread (8672) and passes it to every press",
+  "input_baseline_fail_closed": "a last-input read that raises now aborts the run instead of leaving `input_baseline` null (the check can no longer be silently disabled)",
+  "no_silent_restore": "`--intervene` no longer restores the foreground; restoration is a separate explicit `--restore-foreground` probe, so the default latch proof is 'key suppressed with no later focus mutation by the harness'",
+  "acceptance_run": "4 requested / 4 delivered, 4 control rereads, refusals [], two same-run screenshots (`before`, `after_walk`), `input_baseline` 319257437",
+  "refusal_matrix": "`runs/iteration1658-c151/refusal-matrix.json` — 13 cases through the SAME reader/refuser and gate: not foreground, null foreground, foreign owner PID, foreign owner thread, wrong title, outside desktop input, STOP marker, missing owner, unreadable owner, non-object owner, inactive owner, environment mismatch, session mismatch — all refused; active matching owner admitted",
+  "tests": "`tests/test_viewer_input_consumer.py` 9 (floor 9) including the unpinned refusal",
+  "suite": "834 OK (was 833)"
+ },
+ "product": {
+  "change": "tools/viewer_input_consumer.py (required pins, mode, owner_tid, fail-closed baseline, --restore-foreground), tests/test_viewer_input_consumer.py, tests/run_all.py (floor 9)",
+  "test_note": "the unpinned refusal is pinned as a test with exit code 2 and zero delivered keys",
+  "floors_note": "`test_viewer_input_consumer.py` 8 -> 9"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 834 tests OK",
+  "slice": "not re-run (no render/evaluator change)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1658,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

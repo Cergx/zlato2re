@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C151","revision":3,"review_baseline":1654,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C151","revision":4,"review_baseline":1657,"N":1} -->
 
 # Active autonomous RE iteration reports
 
@@ -13,6 +13,8 @@ Review reviews/review-RE-C150-r5.md; closure reviews/transitions/RE-C150-r5-to-R
 **C151 r1 review correction (canonical entries below unchanged):** revise_approach, acceptance_met:false, same open C151 r2/G2/N3; original baseline1648/review1651, cycle3/10, new interval0/3, next1652/review by1654. Shared HWND/PID refusals and actual short viewer movement/ordinary exit are supported, but the promoted tool is a separate blank-window probe without per-action live controls or terminal latch. Actual viewer_short.py retains startup done/flush initialization and pre-focus control-order gaps. Review reviews/review-RE-C151-r1.md; ready revision receipt reviews/transitions/RE-C151-r1-to-r2.json. R1 plan/full REPORTS archived verbatim before this metadata-only revision. No reset, cycle close, activation or reporter; parent verifies bridge and verify-revision/revise.
 
 **C151 r2 review correction (all six canonical entries below unchanged):** revise_approach, acceptance_met:false, same open C151 r3/G2/N3; baseline1648/review1654, cycle6/10, new interval0/3, next1655/review by1657. Actual-viewer integration, per-key control rereads, genuine foreground-loss latch, visible short movement and ordinary q/root death are supported. Remaining original requirements are absent: live mode and expected primary session/environment, non-object-owner refusal, TID/title/LastInputInfo identity, observing isolated same-consumer control refusals and terminal suppression after eligibility recovery. Source repairs to click return and old refusal initialization are retained; their isolated caller execution is not supplied by the assigned evidence. Review reviews/review-RE-C151-r2.md; ready receipt reviews/transitions/RE-C151-r2-to-r3.json. R2 plan/full REPORTS archived byte-identically before this metadata-only revision. No reset/close/activate/reporter; parent verifies bridge and verify-revision/revise.
+
+**C151 r3 review correction (all nine canonical entries below unchanged):** revise_approach, acceptance_met:false, same open C151 r4/G2/N1; baseline1648/review1657, cycle9/10, interval0/1, next1658/final review1658 at10/10, then honest closure/reselection. Actual corrected click return/one observed Button-1/wrong-PID refusal and terminal key suppression after eligibility restoration are supported. Full original safety acceptance is not: no live mode read, optional primary environment/session (1657 records null/null), no consumer owner_tid, initial LastInputInfo error disables its check, no same-consumer isolated control/identity/error refusal matrix or per-action observation join. The --intervene branch restores foreground with SetForegroundWindow after latching, proving key suppression but not no-focus-after-refusal. Unconditional live-desktop tests and the admitted-field-presence pseudo-order test remain. Review reviews/review-RE-C151-r3.md; final one-start revision receipt reviews/transitions/RE-C151-r3-to-r4.json. R3 plan/full pre-revision REPORTS archived verbatim; no reset, cycle close, activate or reporter. Parent verifies bridge and verify-revision/revise; real operator records unchanged.
 
 <!-- re-start {"iteration": 1649, "iteration_id": "Iteration1649", "cycle_id": "RE-C151", "started_utc": "2026-11-04T17:22:14.621943+00:00"} -->
 
@@ -316,4 +318,44 @@ JSON object (list)): refusing input`.
 ## Тесты
 
 `tests/test_viewer_input_consumer.py` — 8 (пол 8). Набор: **833 OK** (было 832).
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1658, "iteration_id": "Iteration1658", "cycle_id": "RE-C151", "started_utc": "2026-11-04T22:19:54.469895+00:00"} -->
+
+<!-- re-report {"iteration": 1658, "iteration_id": "Iteration1658", "cycle_id": "RE-C151", "outcome": "completed", "body_sha256": "64648346960ee0f15588eef0df2ab292de5c48e1e806f8b34dbf82b439d31257"} -->
+# Iteration1658 — RE-C151 r4 (пиннинг владельца обязателен, режим и поток записаны, матрица отказов)
+
+Последний старт цикла. Все оставшиеся пункты r3 закрыты одной сгруппированной итерацией.
+
+## Обязательный пиннинг владельца
+
+`viewer` больше не запускается без явных `--require-environment` и `--require-session`:
+
+```
+viewer mode requires an explicit owner pin: --require-environment, --require-session
+```
+
+код возврата 2, **0 нажатий доставлено**. Принятый прогон записывает
+`required {environment: 'OMP', session: '01a11dde-…'}` — оба значения не `null`.
+
+## Что ещё записано и ужесточено
+
+- `mode` читается из `reviews/workflow-status.json` (active_cycle `RE-C151`), а не подразумевается;
+- `owner_tid` пиннится (8672) и передаётся в каждый пресс;
+- сбой чтения `GetLastInputInfo` теперь **фатален** — проверка вмешательства больше не может быть
+  тихо отключена;
+- `--intervene` больше не возвращает фокус сам: возврат — отдельная явная проба
+  `--restore-foreground`, поэтому базовое доказательство защёлки — «нажатие подавлено, и harness
+  после этого фокус не трогал».
+
+## Матрица отказов (одна, через те же границы)
+
+`refusal-matrix.json`: 13 случаев — не foreground, нулевой foreground, чужой PID, чужой поток, чужой
+заголовок, внешний ввод на рабочем столе, STOP, нет записи владельца, нечитаемая запись,
+не-объектная запись, неактивный владелец, несовпадение окружения, несовпадение сессии — **все
+отказали**; активный совпадающий владелец допущен.
+
+Принятый прогон: 4 запрошено / 4 доставлено, 4 перечитывания, отказов нет, два кадра одного прогона.
+
+Набор: **834 OK** (было 833), пол `test_viewer_input_consumer.py` 9.
 <!-- /re-report -->

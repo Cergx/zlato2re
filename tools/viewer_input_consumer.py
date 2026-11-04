@@ -39,6 +39,18 @@ VK = {'Left': 0x25, 'Up': 0x26, 'Right': 0x27, 'Down': 0x28, 'q': 0x51}
 
 
 
+def _read_mode():
+    """The workflow's own mode facts, read rather than assumed."""
+    try:
+        status = json.loads(
+            (ROOT / 'reviews' / 'workflow-status.json').read_text(encoding='utf-8'))
+    except Exception as exc:                       # noqa: BLE001
+        return {'error': str(exc)}
+    return {'active_cycle': status.get('active_cycle'),
+            'decision': status.get('decision'),
+            'revision': status.get('revision')}
+
+
 def _run_viewer(out, record, intervene=False, require=None):
     """Drive the REAL replay viewer through both boundaries.
 
@@ -70,15 +82,13 @@ def _run_viewer(out, record, intervene=False, require=None):
         record['hwnd'] = hwnd
         record['pid'] = pid
         # The attended-session baseline: any later desktop input stops the run.
-        try:
-            # `GetLastInputInfo` counts our OWN injected keys too, so the value
-            # is refreshed after every delivery; the check then means "no input
-            # arrived from anywhere else since our last press".
-            baseline_input = [last_input_tick(user32=user32)]
-            record['input_baseline'] = baseline_input[0]
-        except Exception as exc:                    # noqa: BLE001
-            baseline_input = None
-            record['input_baseline_error'] = str(exc)
+        # Fail closed: an unreadable last-input timestamp means the
+        # intervention check cannot run, so the run must not start.
+        baseline_input = [last_input_tick(user32=user32)]
+        record['input_baseline'] = baseline_input[0]
+        record['mode'] = _read_mode()
+        record['owner_tid'] = int(user32.GetWindowThreadProcessId(
+            ctypes.c_void_p(hwnd), ctypes.byref(ctypes.c_ulong())))
         latched = [False]
 
         def position():
@@ -111,6 +121,7 @@ def _run_viewer(out, record, intervene=False, require=None):
                     require_no_new_input(baseline_input[0], what=label,
                                          user32=user32)
                 require_foreground(hwnd, pid, what=label, user32=user32,
+                                   owner_tid=record['owner_tid'],
                                    title_prefix='zlato2re port viewer')
             except ForegroundRefused as exc:
                 record['refusals'].append('%s: %s' % (label, exc))
@@ -169,7 +180,7 @@ def _run_viewer(out, record, intervene=False, require=None):
                 record['foreground_after_intervention'] = int(
                     user32.GetForegroundWindow() or 0)
             press('Up', 'key Up')
-            if intervene:
+            if intervene and record.get('restore_foreground'):
                 # Eligibility RETURNS: our window is foreground again with the
                 # right owner. The latch must still suppress everything.
                 user32.SetForegroundWindow(ctypes.c_void_p(hwnd))
@@ -221,6 +232,8 @@ def main(argv=None):
                         help='refuse unless the owner record names this environment')
     parser.add_argument('--require-session', default=None,
                         help='refuse unless the owner record names this session')
+    parser.add_argument('--restore-foreground', action='store_true',
+                        help='with --intervene: restore our window, then press again')
     parser.add_argument('--intervene', action='store_true',
                         help='viewer mode: steal the foreground after two presses, '
                              'then assert the terminal latch')
@@ -248,6 +261,17 @@ def main(argv=None):
         return 0
 
     if args.mode == 'viewer':
+        missing = [name for name, value in require.items() if value is None]
+        if missing:
+            record['control_refusal'] = (
+                'viewer mode requires an explicit owner pin: %s'
+                % ', '.join('--require-' + name for name in missing))
+            (out / 'gate-viewer.json').write_text(
+                json.dumps(record, indent=1, ensure_ascii=False),
+                encoding='utf-8')
+            print(json.dumps(record, ensure_ascii=False)[:300])
+            return 2
+        record['restore_foreground'] = bool(args.restore_foreground)
         return _run_viewer(out, record, intervene=args.intervene,
                            require=require)
 
