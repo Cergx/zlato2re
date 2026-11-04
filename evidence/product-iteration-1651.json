@@ -1,0 +1,32 @@
+{
+ "cycle": "RE-C151",
+ "iteration": 1651,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-consumer-promoted-and-acceptance-pinned",
+ "recorded_utc": "2026-11-04T19:39:14+00:00",
+ "outcome": "COMPLETED",
+ "change": "The input consumer is now a retained tool (`tools/viewer_input_consumer.py`) rather than a run-local script, and its refusal is pinned by a real-subprocess acceptance test — C151 explicitly required the RETAINED consumer, not a fixture, to refuse with zero keys.",
+ "measured": {
+  "tool": "`tools/viewer_input_consumer.py {refuse|admit} [--out DIR]` — creates the Tk target, reads the control records first, sends every press through `automation.input_gate.require_foreground`, separates `keys_requested` from `keys_delivered`, and writes `gate-<mode>.json`",
+  "executed_refuse": "requested 3, **delivered 0**, 3 refusals (`refusing key Right: target HWND is not foreground (expected 3017590, got 6554546)`), wrong-owner branch `refused: … PID 22340, expected 22341`, own window `admitted`",
+  "executed_admit": "requested 4, delivered 4, refusals [] — control state `stop_marker False`, `owner_status active`",
+  "acceptance_test": "`tests/test_viewer_input_consumer.py` (3 tests, floor 3) runs the tool in a real subprocess for both modes and asserts the counters and the gate branches",
+  "suite": "820 OK (was 817)"
+ },
+ "product": {
+  "change": "tools/viewer_input_consumer.py (new), tests/test_viewer_input_consumer.py (new), tests/run_all.py (floor 3)",
+  "test_note": "the acceptance asserts zero delivered keys in refuse mode and equal requested/delivered in admit mode, through the real tool",
+  "floors_note": "new floor `test_viewer_input_consumer.py` 3"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 820 tests OK",
+  "slice": "not re-run (no render/evaluator change)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1651,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
