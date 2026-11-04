@@ -1,0 +1,34 @@
+{
+ "cycle": "RE-C145",
+ "iteration": 1622,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-deferred-request-consumed",
+ "recorded_utc": "2026-11-04T01:10:00+00:00",
+ "outcome": "COMPLETED",
+ "change": "The deferred quest request is now CONSUMED, not only displayed: `input_play.apply_deferred_requests` enqueues it through the existing `QuestRegistrations.enqueue`, and the reply handler calls it. A session without a quest surface, or a request the registrations refuse, is stated in the status line.",
+ "measured": {
+  "shape_match": "the deferred record `{'command_id': 0x07000001, 'reference': 'amulet', 'stage_reference': 'amulet_3'}` is exactly `STAGE_ENABLE` (`quest_registration.STAGE_ENABLE = 0x07000001`) with a root `reference` and a `stage_reference` child — the shape `enqueue` already models",
+  "outcomes": {
+   "queued": "'(1 deferred quest request(s) queued)' and the registrations object is replaced with the enqueued result",
+   "refused": "'(1 deferred quest request(s) refused: stage requires an admitted or queued root)' — the registrations' own reason, because the amulet root is not admitted in the placed session",
+   "no_surface": "'(1 deferred quest request(s) not applied: no quest surface)' — the placed viewer is PORT_ONLY and holds no quest registrations"
+  },
+  "why_it_was_missing": "the placed path never called `enqueue`; only the non-PORT_ONLY Kotar session builds quest registrations"
+ },
+ "product": {
+  "change": "replay/input_play.py `apply_deferred_requests` + the reply handler calls it after naming the stages",
+  "test": "tests/test_placed_dialogue.py::test_deferred_requests_are_enqueued_or_stated",
+  "floors_note": "test_placed_dialogue.py 23 -> 24"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 792 tests OK (was 791)",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits_unchanged": "placed entry 352 pages with zero refusals; reply 268 pages / 338 closes / 0 refusals / 1 no-page"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1622,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

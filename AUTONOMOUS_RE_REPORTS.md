@@ -35,3 +35,28 @@ Actual:
 - verification: suite **791 OK** (was 790), floor 22 → 23, `--slice` unchanged, evaluator splits
   unchanged.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1622, "iteration_id": "Iteration1622", "cycle_id": "RE-C145", "started_utc": "2026-11-04T00:39:03.761019+00:00"} -->
+
+<!-- re-report {"iteration": 1622, "iteration_id": "Iteration1622", "cycle_id": "RE-C145", "outcome": "completed", "body_sha256": "2af5243ef4fa9a506019572e3ef1ac7eb1c39099d67612ad1c40241b43d9924e"} -->
+# Iteration1622 — RE-C145 r1 (the deferred request is consumed)
+
+Intended: turn 1621's visible request into an applied one.
+
+Actual:
+- the deferred record `{'command_id': 0x07000001, 'reference': 'amulet', 'stage_reference':
+  'amulet_3'}` is exactly `STAGE_ENABLE` (`quest_registration.STAGE_ENABLE = 0x07000001`) with a root
+  `reference` and a `stage_reference` child — the shape `QuestRegistrations.enqueue` already models.
+- `input_play.apply_deferred_requests(state, commands)` enqueues it, and the reply handler calls it
+  after naming the stages. Three outcomes are pinned by test:
+  - **queued** — `(1 deferred quest request(s) queued)`, and the state's registrations are replaced
+    with the enqueued result;
+  - **refused** — `(1 deferred quest request(s) refused: stage requires an admitted or queued root)`,
+    the registrations' own reason, which is what happens when the amulet root is not admitted;
+  - **no surface** — `(1 deferred quest request(s) not applied: no quest surface)`, because the
+    placed viewer is PORT_ONLY and holds no quest registrations.
+- why it was missing: only the non-PORT_ONLY Kotar session builds quest registrations, so the placed
+  path never had anything to enqueue into.
+- verification: suite **792 OK** (was 791), floor 23 → 24, `--slice` unchanged, evaluator splits
+  unchanged.
+<!-- /re-report -->

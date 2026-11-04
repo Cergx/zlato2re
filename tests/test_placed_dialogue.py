@@ -901,5 +901,45 @@ class TestPlacedDialogueViewer(unittest.TestCase):
              'stage_reference': 'amulet_3'},))
 
 
+    def test_deferred_requests_are_enqueued_or_stated(self):
+        """A recorded quest request must be applied, refused by name, or stated.
+
+        The placed path never called `QuestRegistrations.enqueue`, so the single
+        corpus request was visible but never applied. Three outcomes are pinned:
+        queued, refused with the registrations' own reason, and no surface at all.
+        """
+        import input_play
+
+        commands = ({'command_id': 0x07000001, 'reference': 'amulet',
+                     'stage_reference': 'amulet_3'},)
+
+        class Quests:
+            def __init__(self):
+                self.calls = []
+
+            def enqueue(self, cmds, catalog, clock):
+                self.calls.append((tuple(cmds), catalog, clock))
+                return 'ENQUEUED'
+
+        class Refusing:
+            def enqueue(self, cmds, catalog, clock):
+                raise ValueError('stage requires an admitted or queued root')
+
+        surface = {'quests': Quests(), 'quest_catalog': 'catalog',
+                   'clock': 'clock'}
+        note = input_play.apply_deferred_requests(surface, commands)
+        self.assertIn('1 deferred quest request(s) queued', note)
+        self.assertEqual(surface['quests'], 'ENQUEUED')
+
+        refused = {'quests': Refusing(), 'quest_catalog': 'catalog',
+                   'clock': 'clock'}
+        note = input_play.apply_deferred_requests(refused, commands)
+        self.assertIn('refused: stage requires an admitted or queued root', note)
+
+        note = input_play.apply_deferred_requests({}, commands)
+        self.assertIn('not applied: no quest surface', note)
+        self.assertEqual(input_play.apply_deferred_requests(surface, ()), '')
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

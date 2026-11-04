@@ -4549,6 +4549,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                           for command in next_view['deferred_commands']]
                 notes.append('%d deferred quest request(s): %s'
                              % (len(stages), ', '.join(stages)))
+                applied = apply_deferred_requests(
+                    state, next_view['deferred_commands'])
+                if applied:
+                    notes.append(applied.strip().strip('()'))
             state['placed_view'] = next_view
             state['placed_error'] = None
             audio_note = play_view_audio(next_view)
@@ -6044,6 +6048,32 @@ def _calculated_kotar_page(pak_levels, pak_sdb, level, nodes, source_page,
     return _kotar_page_from_state(
         pak_levels, pak_sdb, level, nodes, initial_state, audio_player,
         current_person_owner, items_pak)
+
+
+def apply_deferred_requests(state, commands):
+    """Enqueue a placed view's deferred quest requests into the session surface.
+
+    `QuestRegistrations.enqueue` already models the native registration buffer and
+    accepts exactly this shape (`STAGE_ENABLE` with a root `reference` and a
+    `stage_reference` child). The placed path never called it, so a recorded quest
+    request was visible but never applied. A session without a quest surface, or a
+    request the registrations refuse, is STATED — never silently dropped.
+    """
+    commands = tuple(commands or ())
+    if not commands:
+        return ''
+    quests = state.get('quests')
+    catalog = state.get('quest_catalog')
+    clock = state.get('clock')
+    if quests is None or catalog is None or clock is None:
+        return (' (%d deferred quest request(s) not applied: no quest surface)'
+                % len(commands))
+    try:
+        state['quests'] = quests.enqueue(commands, catalog, clock)
+    except Exception as exc:                       # noqa: BLE001
+        return (' (%d deferred quest request(s) refused: %s)'
+                % (len(commands), exc))
+    return ' (%d deferred quest request(s) queued)' % len(commands)
 
 
 def play_view_audio(view):
