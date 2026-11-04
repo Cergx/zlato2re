@@ -1367,5 +1367,82 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         self.assertEqual(input_play.effect_status_notes(None), [])
 
 
+    def test_closes_by_effect_family_count(self):
+        """Corpus-wide: 211 effect-carrying closes, 204 single, 7 with two families.
+
+        Measured through the stored view with `effect_status_notes`, which is what
+        the handler prints. `l10_1_3` reply 4456 is the pinned multi case: a state
+        write plus a tribe relation in one close.
+        """
+        from collections import Counter
+
+        from dialogue_entry import (configured_session_inputs, hero_item_counts,
+                                    level_person_names, placed_person_entry)
+        from sef_text import level_inhabitants
+
+        import input_play
+
+        session = configured_session_inputs('RL_5')
+        kwargs = dict(person_parameters=self.parameters, item_counts=self.counts,
+                      level_persons=level_person_names(self.levels),
+                      dialog_enabled={2: 100.0}, day_night=1.0,
+                      random_seed=12345, days_from_beginning=410732.0,
+                      hero_sheet_parameters=session['hero_sheet_parameters'],
+                      item_grants=session['item_grants'])
+        seen = set()
+        closes = 0
+        families = Counter()
+        multi = None
+        for member in self.levels.by_name:
+            if not member.lower().endswith('.sef'):
+                continue
+            parts = member.replace('/', '\\').split('\\')
+            level = parts[-2] if len(parts) >= 2 else parts[-1][:-4]
+            try:
+                rows = level_inhabitants(self.levels, level, sef_name=member)
+            except Exception:                       # noqa: BLE001
+                continue
+            for row in rows:
+                try:
+                    entry = placed_person_entry(self.levels, self.scripts, level,
+                                                position=tuple(row[1]))
+                except DialogueEntryError:
+                    continue
+                key = entry['dialogue_member']
+                if key in seen:
+                    continue
+                seen.add(key)
+                try:
+                    first = open_placed_dialogue(
+                        self.levels, self.scripts, self.texts, level,
+                        tuple(row[1]), self.save_rows, **kwargs)
+                except Exception:                   # noqa: BLE001
+                    continue
+                if first is None:
+                    continue
+                for reply in first['reply_keys']:
+                    try:
+                        nxt = open_placed_dialogue(
+                            self.levels, self.scripts, self.texts, level,
+                            tuple(row[1]), self.save_rows,
+                            state_overrides=choose_placed_reply(first, reply),
+                            **kwargs)
+                    except Exception:               # noqa: BLE001
+                        continue
+                    if nxt is None or nxt['kind'] != 'placed_close':
+                        continue
+                    notes = input_play.effect_status_notes(nxt)
+                    if not notes:
+                        continue
+                    closes += 1
+                    families[len(notes)] += 1
+                    if len(notes) > 1 and (level, reply) == ('l10_1_3', 4456):
+                        multi = notes
+        self.assertEqual(closes, 211)
+        self.assertEqual(dict(families), {1: 204, 2: 7})
+        self.assertEqual(multi, ['1 variable write(s): result=0',
+                                 '1 recorded tribe-relation change(s)'])
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

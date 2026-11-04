@@ -51,3 +51,32 @@ Actual:
 - verification: suite **802 OK** (was 801), floor 33 → 34, `--slice` unchanged, entry half 352/857
   zero refusals, reply half 269/338/0/0.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1634, "iteration_id": "Iteration1634", "cycle_id": "RE-C148", "started_utc": "2026-11-04T10:36:50.327962+00:00"} -->
+
+<!-- re-report {"iteration": 1634, "iteration_id": "Iteration1634", "cycle_id": "RE-C148", "outcome": "completed", "body_sha256": "322d5efe78700ad218b8b368007f2e88c62aba76c4365fcfdfbf0815769a6beb"} -->
+# Iteration1634 — RE-C148 r1 (the effect-carrying closes, censused)
+
+Intended: verify the close path across the whole corpus, including multi-family closes.
+
+Actual — measured through the stored view with `effect_status_notes`, which is what the handler
+prints:
+
+| closes with effects | by family count |
+|---|---|
+| **211** | 1 family: **204**, 2 families: **7** |
+
+Multi-family examples:
+- `l14_1` reply 10383 — trade panel + `L10_smith_povtor=1`;
+- `l10_1_3` reply 4456 — `result=0` + tribe relation (pinned);
+- `l19_2` reply 312 — trade panel + `L19_Volkodlak_povtor=1`.
+
+A standalone probe measured 140 closes because it omitted the fixed session parameters; the test loop
+(with `dialog_enabled`, `random_seed`, `days_from_beginning`) is the authoritative 211 — the same
+input-difference trap as in 1628, recorded rather than explained away.
+
+Verification: suite **803 OK** (was 802), floor 34 → 35, `--slice` unchanged, entry half 352/857 zero
+refusals, reply half 269/338/0/0.
+
+Interval 3/3: review due at this boundary.
+<!-- /re-report -->

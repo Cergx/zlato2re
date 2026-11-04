@@ -1,0 +1,36 @@
+{
+ "cycle": "RE-C148",
+ "iteration": 1634,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-close-family-census",
+ "recorded_utc": "2026-11-04T11:05:20+00:00",
+ "outcome": "COMPLETED",
+ "change": "The effect-carrying closes are censused through the stored view: 211 closes, 204 with one family and 7 with two, and the multi-family cases are pinned.",
+ "measured": {
+  "closes": 211,
+  "split": "1 family: 204, 2 families: 7",
+  "multi_examples": [
+   "`l14_1` reply 10383 — trade panel + `L10_smith_povtor=1`",
+   "`l10_1_3` reply 4456 — `result=0` + tribe relation",
+   "`l19_2` reply 312 — trade panel + `L19_Volkodlak_povtor=1`"
+  ],
+  "pinned_multi": "`l10_1_3` reply 4456 → `['1 variable write(s): result=0', '1 recorded tribe-relation change(s)']`",
+  "input_discrepancy": "a standalone probe measured 140 closes because it omitted the fixed session parameters; the test loop (with `dialog_enabled`, `random_seed`, `days_from_beginning`) is the authoritative 211"
+ },
+ "product": {
+  "change": "none (measurement iteration)",
+  "test": "tests/test_placed_dialogue.py::test_closes_by_effect_family_count",
+  "floors_note": "test_placed_dialogue.py 34 -> 35"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 803 tests OK (was 802)",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits": "entry half 352 pages / 857 with zero refusals; reply half 269/338/0/0"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1634,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
