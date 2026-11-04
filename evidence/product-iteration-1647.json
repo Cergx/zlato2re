@@ -1,0 +1,33 @@
+{
+ "cycle": "RE-C150",
+ "iteration": 1647,
+ "revision": 4,
+ "group": 2,
+ "kind": "r4-second-state-order-crash-and-pack-guard",
+ "recorded_utc": "2026-11-04T17:05:32+00:00",
+ "outcome": "COMPLETED",
+ "change": "A second instance of the 1635 crash class is fixed: the `dialogue_pages` branch wrote `state['audio_backend']` before the state dict exists, so `--play l1_3` raised `UnboundLocalError` at startup. The pack of the status label is also guarded for layouts whose details live in their own frame.",
+ "measured": {
+  "crash": "`python runs/iteration1647-c150/smoke_branches.py l1_3` -> `UnboundLocalError: cannot access local variable 'state'` at `replay/input_play.py:809` in the `if dialogue_pages:` branch",
+  "why_it_hid": "the `--play l93_4` path has no dialogue pages and the suite never launches the viewer, so only a branch smoke reaches it",
+  "fix": "the backend is built in that branch but assigned into `state` AFTER the dict (`state['audio_backend'] = audio_backend` replaces the `None` placeholder), with a comment naming the class",
+  "pack_guard": "`status_label.pack(side='top', fill='x', before=label)` only when `status_label.master is label.master`; the scrolling/fit layouts move the details into their own frame, where `before=` would name a foreign sibling and Tk would refuse",
+  "smoke": "l1_3 -> opens, `zlato2re port viewer — l1_3 [CSCRIPT SLICE / CAPTURED CHECKPOINTS]`, 6 children; l93_4 -> opens, `[PORT_ONLY]`, 19 children; both without exception",
+  "lesson": "second occurrence of the same class this cycle — a `state[...]` write placed before `state = {...}` is invisible to `--slice` and to the suite"
+ },
+ "product": {
+  "change": "replay/input_play.py — audio backend assigned after the state dict; status-label pack guarded by parent identity",
+  "test_note": "no suite test: the defect needs the Tk viewer to start; the branch smoke under runs/ is the proof, and it now covers both viewer branches",
+  "floors_note": "unchanged (805 total)"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 805 tests OK",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1647,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

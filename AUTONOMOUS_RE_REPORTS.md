@@ -288,3 +288,40 @@ after_dismiss `5814525c…`), а верхняя полоса скриншота 
 
 Проверка: **805 OK**.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1647, "iteration_id": "Iteration1647", "cycle_id": "RE-C150", "started_utc": "2026-11-04T16:38:13.019958+00:00"} -->
+
+<!-- re-report {"iteration": 1647, "iteration_id": "Iteration1647", "cycle_id": "RE-C150", "outcome": "completed", "body_sha256": "19009d55d582b55a78b668c9e016fb79cd2a9fec8de5378873b6624c8b86a22d"} -->
+# Iteration1647 — RE-C150 r4 (второй экземпляр того же краха + защита pack)
+
+## Найдено веточным smoke
+
+Смоук обеих ветвей зрителя (`smoke_branches.py`) дал:
+
+- `l1_3` → **`UnboundLocalError: cannot access local variable 'state'`** на
+  `replay/input_play.py:809` в ветке `if dialogue_pages:`;
+- `l93_4` → окно открывается нормально.
+
+Причина: ветка страниц диалога строит `DareAudioBackend` и сразу пишет `state['audio_backend']` —
+**до** создания словаря `state`. Путь `--play l93_4` страниц не имеет, а набор тестов зритель не
+запускает, поэтому дефект был невидим. Это второй экземпляр класса из 1635.
+
+## Исправление
+
+- Бэкенд по-прежнему строится в ветке (он может отказать рано), но записывается в `state` уже после
+  словаря: `state['audio_backend'] = audio_backend` вместо заглушки `None`.
+- `status_label.pack(..., before=label)` выполняется только если `status_label.master is
+  label.master`; в раскладках со своей рамкой деталей `before=` назвал бы чужого соседа и Tk отказал бы.
+
+## Проверка
+
+| ветка | результат |
+|---|---|
+| `--play l1_3` | окно открылось: `zlato2re port viewer — l1_3 [CSCRIPT SLICE / CAPTURED CHECKPOINTS]`, 6 дочерних виджетов |
+| `--play l93_4` | окно открылось: `[PORT_ONLY]`, 19 виджетов |
+
+Исключений нет. Набор: **805 OK**, `--slice` без изменений.
+
+Урок: запись `state[...]` перед `state = {...}` невидима и для `--slice`, и для набора тестов —
+нужен smoke, который реально стартует окно в каждой ветке.
+<!-- /re-report -->

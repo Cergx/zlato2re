@@ -806,7 +806,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             audio_backend = DareAudioBackend(sounds_pak)
         except (AudioPlaybackError, OSError) as exc:
             audio_backend_error = str(exc)
-        state['audio_backend'] = audio_backend
+        # `state` does not exist yet: this runs before the state dict is built,
+        # so the backend is assigned into it further down (the same defect class
+        # as 1635's `--play` crash, reachable here only through the dialogue-page
+        # branch; found by the 1647 branch smoke on `--play l1_3`).
     # RE-C027: the RL_5 controlled entity is drawn from the admitted
     # resource-backed locomotion presentation instead of the static
     # character-generator bitmap. That bitmap stays the visual proxy for the
@@ -930,7 +933,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     # surface'; the catalog and clock are the same packaged objects the Kotar
     # session uses, and the registrations start empty so an unadmitted root is
     # refused BY NAME. Audio stays None until a backend is built below.
-    state['audio_backend'] = None
+    state['audio_backend'] = audio_backend
     try:
         from game_clock import GameClock as _PlacedClock
         from quest_registration import QuestCatalog as _PlacedCatalog
@@ -1197,7 +1200,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         # the effect line was not visible at all (found at 1646: the label reported
         # `winfo_ismapped() == False` and no screenshot showed the line). Packing
         # it FIRST at the top keeps it inside the visible area at every scale.
-        status_label.pack(side='top', fill='x', before=label, anchor='w')
+        if status_label.master is label.master:
+            status_label.pack(side='top', fill='x', before=label, anchor='w')
+        else:
+            # In the scrolling/fit layouts the details live in their own frame,
+            # so `before=` would name a sibling in a different parent and Tk
+            # would refuse the pack outright.
+            status_label.pack(side='top', fill='x', anchor='w')
     elif dialogue_pages:
         dialogue_notice_label = tkinter.Label(
             details_parent if display_fit_mode else root,
