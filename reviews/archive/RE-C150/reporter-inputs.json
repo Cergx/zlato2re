@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C150",
+  "final_revision": 5,
+  "status": "partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "iteration_range": [
+    1639,
+    1648
+  ],
+  "cycle_started_iterations": 10,
+  "final_interval_iterations": 1,
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "archived_plan": "reviews/archive/RE-C150/task-plan-r5.md",
+  "archived_plan_sha256": "be6c629ed86a828cbcfcf0c6495f357e830b5f83b6bb799f8046bc29b95f4ffd",
+  "archived_reports": "reviews/archive/RE-C150/iteration-reports.md",
+  "archived_reports_sha256": "5ef5e2524258974e9dba75a9e005a83ad247dac92e5c3438d3a6ac1b780b1c9d",
+  "canonical_report_bodies": [
+    "reviews/archive/RE-C150/iteration1639-report.md",
+    "reviews/archive/RE-C150/iteration1640-report.md",
+    "reviews/archive/RE-C150/iteration1641-report.md",
+    "reviews/archive/RE-C150/iteration1642-report.md",
+    "reviews/archive/RE-C150/iteration1643-report.md",
+    "reviews/archive/RE-C150/iteration1644-report.md",
+    "reviews/archive/RE-C150/iteration1645-report.md",
+    "reviews/archive/RE-C150/iteration1646-report.md",
+    "reviews/archive/RE-C150/iteration1647-report.md",
+    "reviews/archive/RE-C150/iteration1648-report.md"
+  ],
+  "canonical_report_hashes": {
+    "reviews/archive/RE-C150/iteration1639-report.md": "e50b96176073dddb9f466d6322b01d21eb2d94313854b0d450635f6ba2e10630",
+    "reviews/archive/RE-C150/iteration1640-report.md": "e45631f239663d7b5caf1015db10d16618868b983bb5e411651b36f1f9562684",
+    "reviews/archive/RE-C150/iteration1641-report.md": "06c172f8bd533b4eaf4847c2f389b53561799a5ba3268b19952584588deaa378",
+    "reviews/archive/RE-C150/iteration1642-report.md": "7e9766c5290b1eb93b4d0fde87d48e306cab7397164c36f49cb9005c05ad0a26",
+    "reviews/archive/RE-C150/iteration1643-report.md": "7a424bf905a1177654901dce84f366dbf974b0fb9389531e20408e4c275e33a6",
+    "reviews/archive/RE-C150/iteration1644-report.md": "efd0fe3b85dbad5e39de1c6176442735d8bb15640412b4fe4841874402a101ec",
+    "reviews/archive/RE-C150/iteration1645-report.md": "c09d2b500026e3259f361cd299d9e85bafc174f0bd389401e4038e7a934c6a28",
+    "reviews/archive/RE-C150/iteration1646-report.md": "f5fa799d9eab016c5d016d568e5e5967556d18a7d5c2c5d411832c04f9a6dfe0",
+    "reviews/archive/RE-C150/iteration1647-report.md": "8bb3f87329525731430ad994bb26fb08d4e57308abff24732d7e7f7fc3090dac",
+    "reviews/archive/RE-C150/iteration1648-report.md": "0bbea43e5b8eeea0681aec66d2bc0c4722ad8b1c10af0c84205d91dd50405af6"
+  },
+  "review": "reviews/review-RE-C150-r5.md",
+  "closure": "reviews/transitions/RE-C150-r5-to-RE-C151.json",
+  "closure_sha256": "90807fee1cc74068b3aec962f88b319a23bcef8eb7975c7d084fcd2d0a49a65c",
+  "transition_receipt": "reviews/transitions/RE-C150-r5-to-RE-C151.receipt.json",
+  "evidence": [
+    "evidence/product-iteration-1648.json"
+  ],
+  "capture": [
+    "runs/iteration1648-c150/status.json",
+    "runs/iteration1648-c150/live_status_capture.py",
+    "runs/iteration1648-c150/window-initial.png",
+    "runs/iteration1648-c150/window-walk_mid.png",
+    "runs/iteration1648-c150/window-after_p.png",
+    "runs/iteration1648-c150/window-after_reply.png"
+  ],
+  "activation_gate": "Parent verifies actual completed reviewer bridge and verify-transition, aligns sole STATE/NEXT1648 and activates .receipt.json; exactly one verified existing re-results-reporter @task, then acknowledgement BEFORE1649. No reporter for superseded revisions.",
+  "recorded_utc_source": "Fresh parent-clock UTC supplied immediately before dispatch; use verbatim, not closure/review time.",
+  "ownership": "Only RESULTS_RU and reporter-owned temporary artifacts; no STATE/status/plans/implementation/tests/evidence/runtime, other agents or role changes.",
+  "required_report_content": [
+    "RE-C150 CLOSED PARTIAL finalr5/G2 at hard10/10; full1639-1648, final interval1/1. PARTIAL1640/1644; eight COMPLETED including1648. All ten starts/canonical bodies preserved; no further extension.",
+    "Positive calculated PORT_ONLY ordinary-key route supported: initial pre-input85,162 -> mid85,137 -> stable103,122, page10082/current[10086,568] -> key2 -> placed_close/state_writes soul_povtor2.0 and visibly named status, reopen/dismiss and ordinary q/root death/successful main return. Correct earlier status-text83,162 estimate; no teleport or direct movement call in retained1648 driver.",
+    "Cycle product repairs: capability-based PORT_ONLY selection with specialized l1_3/rl_5 exclusions, visible existing status-label layout1646 and l1_3 backend/state ordering plus parent-aware pack1647. Suite805 last parent-reported product run;1648/reviewer did not rerun. Earlier l3_3 attempts1640/1644 did not reach second anchor and are outside original C150 acceptance.",
+    "Full acceptance false, not merely untested STOP:1648 lacks live mode/intervention checks and primary session/environment enforcement, owner-status None/unreadable passes, owner only read once. Startup STOP/non-active branches reference done/flush before initialization (source-read inference of failure, not observed run). Fresh STOP check still follows first press focus setup. Abort latch is present; no refusal was exercised. Do not repeat evidence1648 claim that all four gaps are closed. No actual interference or wrong-owner delivery alleged; canonical COMPLETED outcome retained separately from cycle verdict.",
+    "RNG seed12345, debug movement/proximity/actor remain PORT_ONLY, not native locomotion/input/RNG/session/save/world parity; other live anchors unproved; G2/whole project incomplete. Optimization UNMEASURED.",
+    "Successor C151 r1/G2/N3, baseline/review1648, next1649/review by1651: independently useful fail-closed retained viewer-input integration plus executed no-input refusal and short real movement/exit proof. Not a renamed guardian-route residual or retroactive C150 acceptance upgrade; no new controller/native driver or authorization gate. No user-only prerequisite. Only operator clears actual STOP."
+  ],
+  "suggested_user_check": "No action required. When safe, the ordinary viewer now visibly names soul_povtor=2; this does not certify the remaining input-safety contract or native gameplay."
+}

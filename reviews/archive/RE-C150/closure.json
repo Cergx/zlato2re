@@ -1,0 +1,257 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C150",
+  "final_revision": 5,
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1638,
+  "review_baseline": 1647,
+  "review_budget": 1,
+  "iteration_range": [
+    1639,
+    1648
+  ],
+  "cycle_started_iterations": 10,
+  "cycle_started_iteration_ids": [
+    1639,
+    1640,
+    1641,
+    1642,
+    1643,
+    1644,
+    1645,
+    1646,
+    1647,
+    1648
+  ],
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1648
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 0,
+  "iterations": [
+    1639,
+    1640,
+    1641,
+    1642,
+    1643,
+    1644,
+    1645,
+    1646,
+    1647,
+    1648
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1639,
+      "iteration_id": "Iteration1639",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T13:40:40.706403+00:00"
+    },
+    {
+      "iteration": 1640,
+      "iteration_id": "Iteration1640",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T13:45:54.674335+00:00"
+    },
+    {
+      "iteration": 1641,
+      "iteration_id": "Iteration1641",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T14:38:04.772544+00:00"
+    },
+    {
+      "iteration": 1642,
+      "iteration_id": "Iteration1642",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T15:11:04.284831+00:00"
+    },
+    {
+      "iteration": 1643,
+      "iteration_id": "Iteration1643",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T15:38:32.981789+00:00"
+    },
+    {
+      "iteration": 1644,
+      "iteration_id": "Iteration1644",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T15:41:45.672866+00:00"
+    },
+    {
+      "iteration": 1645,
+      "iteration_id": "Iteration1645",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T15:54:13.660362+00:00"
+    },
+    {
+      "iteration": 1646,
+      "iteration_id": "Iteration1646",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T16:07:51.063982+00:00"
+    },
+    {
+      "iteration": 1647,
+      "iteration_id": "Iteration1647",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T16:38:13.019958+00:00"
+    },
+    {
+      "iteration": 1648,
+      "iteration_id": "Iteration1648",
+      "cycle_id": "RE-C150",
+      "started_utc": "2026-11-04T17:11:56.101970+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1639,
+      "iteration_id": "Iteration1639",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "cef2ade8c1513136bff3b839fb52056402360b2f4c9009e24201e75362f94a00"
+    },
+    {
+      "iteration": 1640,
+      "iteration_id": "Iteration1640",
+      "cycle_id": "RE-C150",
+      "outcome": "partial",
+      "body_sha256": "58028d7bef0448c75bafbbf5bf15ce5f78f9930c2cdda64f2f17f736d31c566b"
+    },
+    {
+      "iteration": 1641,
+      "iteration_id": "Iteration1641",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "e36fae1de37439713ce03549b5bf4525b860817b06ae13ce6c781ae883fb6245"
+    },
+    {
+      "iteration": 1642,
+      "iteration_id": "Iteration1642",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "edf3720e2c59ad003beaa9320bba0eda3e2847f5930c4f18e8487313c16195db"
+    },
+    {
+      "iteration": 1643,
+      "iteration_id": "Iteration1643",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "b2d06ac2db582ae718deb71c1a84f5ecd842782854937864371e2beabf7e94c9"
+    },
+    {
+      "iteration": 1644,
+      "iteration_id": "Iteration1644",
+      "cycle_id": "RE-C150",
+      "outcome": "partial",
+      "body_sha256": "0c4b8505671ea2be9f85d58d54269997372cbfb1ae4197266299c2b9bcca9241"
+    },
+    {
+      "iteration": 1645,
+      "iteration_id": "Iteration1645",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "cf04b3169dee7b88a7f6a671387cff42b7b9fc4971b412578ade028ea6f94056"
+    },
+    {
+      "iteration": 1646,
+      "iteration_id": "Iteration1646",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "d8567a649f7317c9e2cdf4f52b930da891df092717198e9a609e0b4a65e2e402"
+    },
+    {
+      "iteration": 1647,
+      "iteration_id": "Iteration1647",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "19009d55d582b55a78b668c9e016fb79cd2a9fec8de5378873b6624c8b86a22d"
+    },
+    {
+      "iteration": 1648,
+      "iteration_id": "Iteration1648",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "56ad9bb86b932b591d30d57acfe351214f32d93a9ba769ce2784bc84d0fdd8d4"
+    }
+  ],
+  "partial_iteration_ids": [
+    1640,
+    1644
+  ],
+  "completed_iteration_ids": [
+    1639,
+    1641,
+    1642,
+    1643,
+    1645,
+    1646,
+    1647,
+    1648
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "archived_reports": [
+    "reviews/archive/RE-C150/iteration1639-report.md",
+    "reviews/archive/RE-C150/iteration1640-report.md",
+    "reviews/archive/RE-C150/iteration1641-report.md",
+    "reviews/archive/RE-C150/iteration1642-report.md",
+    "reviews/archive/RE-C150/iteration1643-report.md",
+    "reviews/archive/RE-C150/iteration1644-report.md",
+    "reviews/archive/RE-C150/iteration1645-report.md",
+    "reviews/archive/RE-C150/iteration1646-report.md",
+    "reviews/archive/RE-C150/iteration1647-report.md",
+    "reviews/archive/RE-C150/iteration1648-report.md"
+  ],
+  "archived_report_hashes": {
+    "reviews/archive/RE-C150/iteration1639-report.md": "e50b96176073dddb9f466d6322b01d21eb2d94313854b0d450635f6ba2e10630",
+    "reviews/archive/RE-C150/iteration1640-report.md": "e45631f239663d7b5caf1015db10d16618868b983bb5e411651b36f1f9562684",
+    "reviews/archive/RE-C150/iteration1641-report.md": "06c172f8bd533b4eaf4847c2f389b53561799a5ba3268b19952584588deaa378",
+    "reviews/archive/RE-C150/iteration1642-report.md": "7e9766c5290b1eb93b4d0fde87d48e306cab7397164c36f49cb9005c05ad0a26",
+    "reviews/archive/RE-C150/iteration1643-report.md": "7a424bf905a1177654901dce84f366dbf974b0fb9389531e20408e4c275e33a6",
+    "reviews/archive/RE-C150/iteration1644-report.md": "efd0fe3b85dbad5e39de1c6176442735d8bb15640412b4fe4841874402a101ec",
+    "reviews/archive/RE-C150/iteration1645-report.md": "c09d2b500026e3259f361cd299d9e85bafc174f0bd389401e4038e7a934c6a28",
+    "reviews/archive/RE-C150/iteration1646-report.md": "f5fa799d9eab016c5d016d568e5e5967556d18a7d5c2c5d411832c04f9a6dfe0",
+    "reviews/archive/RE-C150/iteration1647-report.md": "8bb3f87329525731430ad994bb26fb08d4e57308abff24732d7e7f7fc3090dac",
+    "reviews/archive/RE-C150/iteration1648-report.md": "0bbea43e5b8eeea0681aec66d2bc0c4722ad8b1c10af0c84205d91dd50405af6"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C150/task-plan-r5.md",
+      "sha256": "be6c629ed86a828cbcfcf0c6495f357e830b5f83b6bb799f8046bc29b95f4ffd"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C150/iteration-reports.md",
+      "sha256": "5ef5e2524258974e9dba75a9e005a83ad247dac92e5c3438d3a6ac1b780b1c9d"
+    }
+  ],
+  "before_close_reports_path": "reviews/archive/RE-C150/iteration-reports-before-close.md",
+  "before_close_reports_sha256": "5ef5e2524258974e9dba75a9e005a83ad247dac92e5c3438d3a6ac1b780b1c9d",
+  "review_path": "reviews/review-RE-C150-r5.md",
+  "review_sha256": "99514d9e7a0dbd553eb983f17621d5e487ef5e7e4c5e5430f7a385b4260451b1",
+  "outcome": "Positive ordinary Win32 no-teleport l93_4 movement from observed85,162 through85,137 to103,122, current10082/[10086,568], visible named soul_povtor=2 placed_close, reopen/dismiss and durable q/root/main return are supported. Full original acceptance remains false because required live safety enforcement/refusal is incomplete; final1648 adds pre-key start, pre-focus control snapshot and terminal press latch but does not close the safety contract. Cycle closed PARTIAL at hard10/10; no further C150 starts.",
+  "limits": [
+    "Calculated PORT_ONLY debug movement/proximity/actor and seed12345, not native locomotion/input/RNG/session/save/world parity.",
+    "Safety acceptance unmet: no live mode/intervention checks; owner session/environment recorded but not enforced; missing/unreadable owner accepted; owner not rechecked per action.",
+    "Startup refusal branches unexercised and reference done/flush before initialization (code-read inference, not runtime observation).",
+    "Fresh STOP check in press still follows first focus setup; no exercised terminal refusal/cleanup proof.",
+    "Other-anchor live routes unproved; l3_3 attempts1640/1644 partial and outside C150 acceptance.",
+    "1647 both-branch success reported, retained smoke JSON only l93_4; suite805 last parent-reported run, not rerun here.",
+    "Optimization UNMEASURED; G2 and whole project incomplete."
+  ],
+  "optimization": "UNMEASURED; no matched baseline or proxy",
+  "successor_cycle": "RE-C151",
+  "successor_is_distinct": true,
+  "successor_type": "retained viewer-input fail-closed preflight and terminal-refusal integration",
+  "successor_distinction": "Replace the guardian traversal outcome with an independently useful current viewer-input safety capability. No guardian recapture, no C150 restart/relabel, no retroactive acceptance upgrade.",
+  "activation_owner": "default after authentic bridge and verify-transition; reviewer does not activate",
+  "ready_receipt_path": "reviews/transitions/RE-C150-r5-to-RE-C151.receipt.json"
+}

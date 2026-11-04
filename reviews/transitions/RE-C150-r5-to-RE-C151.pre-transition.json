@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "status": "archives_verified_before_successor_reset",
+  "transition_id": "RE-C150-r5-to-RE-C151",
+  "closed_cycle": "RE-C150",
+  "next_cycle": "RE-C151",
+  "iteration_range": [
+    1639,
+    1648
+  ],
+  "cycle_started_iterations": 10,
+  "final_interval_iterations": 1,
+  "source_plan_sha256": "be6c629ed86a828cbcfcf0c6495f357e830b5f83b6bb799f8046bc29b95f4ffd",
+  "source_reports_sha256": "5ef5e2524258974e9dba75a9e005a83ad247dac92e5c3438d3a6ac1b780b1c9d",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C150/task-plan-r5.md",
+      "sha256": "be6c629ed86a828cbcfcf0c6495f357e830b5f83b6bb799f8046bc29b95f4ffd"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C150/iteration-reports.md",
+      "sha256": "5ef5e2524258974e9dba75a9e005a83ad247dac92e5c3438d3a6ac1b780b1c9d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/transitions/RE-C150-r5-to-RE-C151.json",
+      "sha256": "90807fee1cc74068b3aec962f88b319a23bcef8eb7975c7d084fcd2d0a49a65c"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1639,
+      "iteration_id": "Iteration1639",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "cef2ade8c1513136bff3b839fb52056402360b2f4c9009e24201e75362f94a00"
+    },
+    {
+      "iteration": 1640,
+      "iteration_id": "Iteration1640",
+      "cycle_id": "RE-C150",
+      "outcome": "partial",
+      "body_sha256": "58028d7bef0448c75bafbbf5bf15ce5f78f9930c2cdda64f2f17f736d31c566b"
+    },
+    {
+      "iteration": 1641,
+      "iteration_id": "Iteration1641",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "e36fae1de37439713ce03549b5bf4525b860817b06ae13ce6c781ae883fb6245"
+    },
+    {
+      "iteration": 1642,
+      "iteration_id": "Iteration1642",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "edf3720e2c59ad003beaa9320bba0eda3e2847f5930c4f18e8487313c16195db"
+    },
+    {
+      "iteration": 1643,
+      "iteration_id": "Iteration1643",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "b2d06ac2db582ae718deb71c1a84f5ecd842782854937864371e2beabf7e94c9"
+    },
+    {
+      "iteration": 1644,
+      "iteration_id": "Iteration1644",
+      "cycle_id": "RE-C150",
+      "outcome": "partial",
+      "body_sha256": "0c4b8505671ea2be9f85d58d54269997372cbfb1ae4197266299c2b9bcca9241"
+    },
+    {
+      "iteration": 1645,
+      "iteration_id": "Iteration1645",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "cf04b3169dee7b88a7f6a671387cff42b7b9fc4971b412578ade028ea6f94056"
+    },
+    {
+      "iteration": 1646,
+      "iteration_id": "Iteration1646",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "d8567a649f7317c9e2cdf4f52b930da891df092717198e9a609e0b4a65e2e402"
+    },
+    {
+      "iteration": 1647,
+      "iteration_id": "Iteration1647",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "19009d55d582b55a78b668c9e016fb79cd2a9fec8de5378873b6624c8b86a22d"
+    },
+    {
+      "iteration": 1648,
+      "iteration_id": "Iteration1648",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "56ad9bb86b932b591d30d57acfe351214f32d93a9ba769ce2784bc84d0fdd8d4"
+    }
+  ],
+  "archived_reports": [
+    "reviews/archive/RE-C150/iteration1639-report.md",
+    "reviews/archive/RE-C150/iteration1640-report.md",
+    "reviews/archive/RE-C150/iteration1641-report.md",
+    "reviews/archive/RE-C150/iteration1642-report.md",
+    "reviews/archive/RE-C150/iteration1643-report.md",
+    "reviews/archive/RE-C150/iteration1644-report.md",
+    "reviews/archive/RE-C150/iteration1645-report.md",
+    "reviews/archive/RE-C150/iteration1646-report.md",
+    "reviews/archive/RE-C150/iteration1647-report.md",
+    "reviews/archive/RE-C150/iteration1648-report.md"
+  ],
+  "archive_hashes": {
+    "reviews/archive/RE-C150/task-plan-r5.md": "be6c629ed86a828cbcfcf0c6495f357e830b5f83b6bb799f8046bc29b95f4ffd",
+    "reviews/archive/RE-C150/iteration-reports.md": "5ef5e2524258974e9dba75a9e005a83ad247dac92e5c3438d3a6ac1b780b1c9d",
+    "reviews/archive/RE-C150/iteration-reports-before-close.md": "5ef5e2524258974e9dba75a9e005a83ad247dac92e5c3438d3a6ac1b780b1c9d",
+    "reviews/archive/RE-C150/iteration1639-report.md": "e50b96176073dddb9f466d6322b01d21eb2d94313854b0d450635f6ba2e10630",
+    "reviews/archive/RE-C150/iteration1640-report.md": "e45631f239663d7b5caf1015db10d16618868b983bb5e411651b36f1f9562684",
+    "reviews/archive/RE-C150/iteration1641-report.md": "06c172f8bd533b4eaf4847c2f389b53561799a5ba3268b19952584588deaa378",
+    "reviews/archive/RE-C150/iteration1642-report.md": "7e9766c5290b1eb93b4d0fde87d48e306cab7397164c36f49cb9005c05ad0a26",
+    "reviews/archive/RE-C150/iteration1643-report.md": "7a424bf905a1177654901dce84f366dbf974b0fb9389531e20408e4c275e33a6",
+    "reviews/archive/RE-C150/iteration1644-report.md": "efd0fe3b85dbad5e39de1c6176442735d8bb15640412b4fe4841874402a101ec",
+    "reviews/archive/RE-C150/iteration1645-report.md": "c09d2b500026e3259f361cd299d9e85bafc174f0bd389401e4038e7a934c6a28",
+    "reviews/archive/RE-C150/iteration1646-report.md": "f5fa799d9eab016c5d016d568e5e5967556d18a7d5c2c5d411832c04f9a6dfe0",
+    "reviews/archive/RE-C150/iteration1647-report.md": "8bb3f87329525731430ad994bb26fb08d4e57308abff24732d7e7f7fc3090dac",
+    "reviews/archive/RE-C150/iteration1648-report.md": "0bbea43e5b8eeea0681aec66d2bc0c4722ad8b1c10af0c84205d91dd50405af6"
+  },
+  "workflow_status_snapshot": {
+    "schema": 1,
+    "active_cycle": "RE-C150",
+    "last_transition": {
+      "id": "RE-C150-r4-to-r5",
+      "receipt": "reviews/transitions/RE-C150-r4-to-r5.json",
+      "kind": "in_cycle_plan_revision",
+      "cycle_remains_open": true
+    },
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C150",
+      "reason": "RE-C150 r5 at the 10/10 ceiling: 1648 closes the four r4 gaps (control state before input, latched abort, initial position, visible effect line); cycle must close honestly and select the next task",
+      "agent_id": null
+    },
+    "unconfirmed_review_dispatches": [
+      {
+        "agent_id": "C059ScaleReview1250",
+        "agent": "re-strategist",
+        "dispatch": "native OMP task; not tools/omp_specialist_bridge.py",
+        "status": "unconfirmed",
+        "reason": "The task result and transcript do not provide the mandated bridge receipt proving role, agent identity, success, actual usage and result.",
+        "transcript": "history://C059ScaleReview1250"
+      }
+    ],
+    "reporting": null,
+    "last_review": {
+      "cycle_id": "RE-C150",
+      "revision": 4,
+      "review_path": "reviews/review-RE-C150-r4.md",
+      "receipt": "reviews/transitions/RE-C150-r4-to-r5.json",
+      "disposition": "reviews/archive/RE-C150/revision4-closure.json",
+      "status": "resolved",
+      "resolved_by": "default",
+      "agent_id": null,
+      "decision": "revise_approach",
+      "authorized": {
+        "revision": 5,
+        "review_budget": 1,
+        "review_baseline": 1647,
+        "cycle_hard_max": 10,
+        "starts_preserved": [
+          1639,
+          1640,
+          1641,
+          1642,
+          1643,
+          1644,
+          1645,
+          1646,
+          1647
+        ]
+      }
+    }
+  },
+  "receipt_path": "reviews/transitions/RE-C150-r5-to-RE-C151.receipt.json",
+  "activation_performed": false
+}
