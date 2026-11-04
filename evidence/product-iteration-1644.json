@@ -1,0 +1,32 @@
+{
+ "cycle": "RE-C150",
+ "iteration": 1644,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-harness-route-planner-and-gated-press-cost",
+ "recorded_utc": "2026-11-04T15:47:00+00:00",
+ "outcome": "PARTIAL",
+ "change": "The live harness gained a real route planner over the viewer's OWN walkability predicate and a cheaper gated press; on l3_3 it walked 171 cells with real keys but did not reach the anchor inside its window.",
+ "measured": {
+  "route_planner": "BFS over `Player.blocked` cell centres (the product's own void mask) — offline it finds a 234-cell path from (81,294) to the l3_3 anchor (173,152) in ~2 s over 82585 visited cells; no new walkability rule is invented",
+  "press_cost": "each press originally re-ran lift + topmost + SetForegroundWindow (~1 s), starving the walk; the foreground is now asserted once and re-asserted only when the gate actually fails, so the gate stays real",
+  "measured_run": "171 real-key presses took the actor (81,294) -> (173,291); the 207 s window ended the run before the remaining 139 cells (about 1.2 s per cell)",
+  "limit": "the anchor was NOT reached, so no second-anchor status was captured; this is a harness timing limit, not a product claim",
+  "gate": "`gate()` still compares `GetForegroundWindow()` with `root.wm_frame()` before every press"
+ },
+ "product": {
+  "change": "none (harness-only)",
+  "test_note": "no suite test",
+  "floors_note": "unchanged (805 total)"
+ },
+ "verification": {
+  "suite": "not re-run (no product change); last full run 805 OK",
+  "slice": "not re-run (no product change)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1644,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
