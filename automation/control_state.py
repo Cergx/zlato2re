@@ -47,14 +47,25 @@ def read_control_state(root=None):
     except Exception as exc:                       # noqa: BLE001
         state['owner_error'] = str(exc)
         return state
+    if not isinstance(owner, dict):
+        # A well-formed JSON array/string/number is not an owner record; it used
+        # to raise AttributeError from `.get` instead of refusing by name.
+        state['owner_error'] = ('owner record is not a JSON object (%s)'
+                                % type(owner).__name__)
+        return state
     state['owner'] = owner.get('session_id')
     state['owner_status'] = owner.get('status')
     state['owner_environment'] = owner.get('environment')
     return state
 
 
-def require_control_ready(state):
-    """Raise `ControlRefused` unless the records permit input."""
+def require_control_ready(state, environment=None, session=None):
+    """Raise `ControlRefused` unless the records permit input.
+
+    `environment` and `session`, when supplied, pin WHICH owner is acceptable:
+    a run that expects the OMP environment or a specific session refuses when
+    the record names another one, instead of accepting any active owner.
+    """
     if state.get('stop_marker'):
         raise ControlRefused('STOP marker present: no input is permitted')
     if not state.get('owner_file_present'):
@@ -65,4 +76,11 @@ def require_control_ready(state):
     if state.get('owner_status') != ACTIVE:
         raise ControlRefused('owner status is %r, expected %r: refusing input'
                              % (state.get('owner_status'), ACTIVE))
+    if environment is not None and state.get('owner_environment') != environment:
+        raise ControlRefused(
+            'owner environment is %r, expected %r: refusing input'
+            % (state.get('owner_environment'), environment))
+    if session is not None and state.get('owner') != session:
+        raise ControlRefused('owner session is %r, expected %r: refusing input'
+                             % (state.get('owner'), session))
     return True

@@ -62,6 +62,31 @@ class ControlStateTest(unittest.TestCase):
                 control_state.read_control_state(self.root))
         self.assertIn("'stopped'", str(caught.exception))
 
+    def test_a_json_value_that_is_not_an_object_refuses_by_name(self):
+        for payload in ('[1, 2, 3]', '"a string"', '7'):
+            (self.base / 'owner.json').write_text(payload, encoding='utf-8')
+            state = control_state.read_control_state(self.root)
+            with self.assertRaises(control_state.ControlRefused) as caught:
+                control_state.require_control_ready(state)
+            self.assertIn('not a JSON object', str(caught.exception))
+
+    def test_an_environment_mismatch_refuses(self):
+        self.write_owner({'session_id': 'abc', 'status': 'active',
+                          'environment': 'OMP'})
+        state = control_state.read_control_state(self.root)
+        self.assertTrue(control_state.require_control_ready(
+            state, environment='OMP', session='abc'))
+        with self.assertRaises(control_state.ControlRefused) as caught:
+            control_state.require_control_ready(state, environment='OPENCODE')
+        self.assertIn("'OPENCODE'", str(caught.exception))
+
+    def test_a_session_mismatch_refuses(self):
+        self.write_owner({'session_id': 'abc', 'status': 'active'})
+        state = control_state.read_control_state(self.root)
+        with self.assertRaises(control_state.ControlRefused) as caught:
+            control_state.require_control_ready(state, session='other')
+        self.assertIn("'other'", str(caught.exception))
+
     def test_the_real_control_directory_is_readable(self):
         """The live records must satisfy the same rule the tests pin."""
         state = control_state.read_control_state()

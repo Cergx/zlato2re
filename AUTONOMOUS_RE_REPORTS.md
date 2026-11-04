@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C151","revision":2,"review_baseline":1651,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C151","revision":3,"review_baseline":1654,"N":3} -->
 
 # Active autonomous RE iteration reports
 
@@ -11,6 +11,8 @@ The successful ordinary movement/current10082/568/visible soul_povtor=2/reopen/d
 Review reviews/review-RE-C150-r5.md; closure reviews/transitions/RE-C150-r5-to-RE-C151.json; recovery .pre-transition.json; separate ready receipt LAST reviews/transitions/RE-C150-r5-to-RE-C151.receipt.json. Parent verifies/activates the receipt and completes/acknowledges one verified C150 reporter using reviews/archive/RE-C150/reporter-inputs.json before1649. This empty header does not activate the successor or acknowledge reporting. C149 reporting remains historically acknowledged.
 
 **C151 r1 review correction (canonical entries below unchanged):** revise_approach, acceptance_met:false, same open C151 r2/G2/N3; original baseline1648/review1651, cycle3/10, new interval0/3, next1652/review by1654. Shared HWND/PID refusals and actual short viewer movement/ordinary exit are supported, but the promoted tool is a separate blank-window probe without per-action live controls or terminal latch. Actual viewer_short.py retains startup done/flush initialization and pre-focus control-order gaps. Review reviews/review-RE-C151-r1.md; ready revision receipt reviews/transitions/RE-C151-r1-to-r2.json. R1 plan/full REPORTS archived verbatim before this metadata-only revision. No reset, cycle close, activation or reporter; parent verifies bridge and verify-revision/revise.
+
+**C151 r2 review correction (all six canonical entries below unchanged):** revise_approach, acceptance_met:false, same open C151 r3/G2/N3; baseline1648/review1654, cycle6/10, new interval0/3, next1655/review by1657. Actual-viewer integration, per-key control rereads, genuine foreground-loss latch, visible short movement and ordinary q/root death are supported. Remaining original requirements are absent: live mode and expected primary session/environment, non-object-owner refusal, TID/title/LastInputInfo identity, observing isolated same-consumer control refusals and terminal suppression after eligibility recovery. Source repairs to click return and old refusal initialization are retained; their isolated caller execution is not supplied by the assigned evidence. Review reviews/review-RE-C151-r2.md; ready receipt reviews/transitions/RE-C151-r2-to-r3.json. R2 plan/full REPORTS archived byte-identically before this metadata-only revision. No reset/close/activate/reporter; parent verifies bridge and verify-revision/revise.
 
 <!-- re-start {"iteration": 1649, "iteration_id": "Iteration1649", "cycle_id": "RE-C151", "started_utc": "2026-11-04T17:22:14.621943+00:00"} -->
 
@@ -211,4 +213,37 @@ inactive owner   -> refused: owner status is 'stopped', expected 'active': refus
 
 Docstring инструмента теперь ссылается на документ. Продуктовый код не менялся; приёмочные тесты
 прогнаны — 5 OK.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1655, "iteration_id": "Iteration1655", "cycle_id": "RE-C151", "started_utc": "2026-11-04T20:48:06.157998+00:00"} -->
+
+<!-- re-report {"iteration": 1655, "iteration_id": "Iteration1655", "cycle_id": "RE-C151", "outcome": "completed", "body_sha256": "72a60a566fbfe6e870805fd4e877641a796eba95f7f306862ae60bc58a4195ba"} -->
+# Iteration1655 — RE-C151 r3 (не-объектный owner не падает, а отказывает; владелец пиннится)
+
+## Настоящий дефект
+
+`owner.json`, содержащий валидный JSON, но **не объект** (`[1,2,3]`, `"a string"`, `7`), приводил к
+`AttributeError: 'list' object has no attribute 'get'` — то есть к необъявленному падению вместо отказа.
+
+Исправление: такие значения дают `owner_error = 'owner record is not a JSON object (list)'`, и
+`require_control_ready` отказывает **по имени**: `owner record is unreadable (owner record is not a
+JSON object (list)): refusing input`.
+
+## Пиннинг владельца
+
+`require_control_ready(state, environment=None, session=None)` — при передаче значений отказывает,
+если запись называет другое окружение или другую сессию. Потребитель получил
+`--require-environment` / `--require-session`, требование записывается в `required` и применяется при
+**каждом** повторном чтении.
+
+| прогон | результат |
+|---|---|
+| `viewer --require-environment OMP` | 4 запрошено / 4 доставлено |
+| `viewer --require-environment OPENCODE` | отказ `owner environment is 'OMP', expected 'OPENCODE': refusing input`, **0 запрошено / 0 доставлено** |
+
+## Тесты
+
+`test_control_state.py` — 9 (пол 9): три не-объектных payload, пиннинг окружения и сессии.
+`test_viewer_input_consumer.py` — 7 (пол 7): отказ при несовпадении окружения и допуск при верном.
+Набор: **827 OK** (было 822).
 <!-- /re-report -->

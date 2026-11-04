@@ -38,7 +38,7 @@ VK = {'Left': 0x25, 'Up': 0x26, 'Right': 0x27, 'Down': 0x28, 'q': 0x51}
 
 
 
-def _run_viewer(out, record, intervene=False):
+def _run_viewer(out, record, intervene=False, require=None):
     """Drive the REAL replay viewer through both boundaries.
 
     Differences from the blank-window modes, and the reason this mode exists:
@@ -88,7 +88,7 @@ def _run_viewer(out, record, intervene=False):
             state = read_control_state(ROOT)
             record['control_rereads'] += 1
             try:
-                require_control_ready(state)
+                require_control_ready(state, **(require or {}))
             except ControlRefused as exc:
                 record['refusals'].append('%s: %s' % (label, exc))
                 latched[0] = True
@@ -189,6 +189,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('mode', choices=('refuse', 'admit', 'viewer'))
     parser.add_argument('--out', default='.', help='directory for gate-<mode>.json')
+    parser.add_argument('--require-environment', default=None,
+                        help='refuse unless the owner record names this environment')
+    parser.add_argument('--require-session', default=None,
+                        help='refuse unless the owner record names this session')
     parser.add_argument('--intervene', action='store_true',
                         help='viewer mode: steal the foreground after two presses, '
                              'then assert the terminal latch')
@@ -202,8 +206,11 @@ def main(argv=None):
 
     control = read_control_state(ROOT)
     record['control'] = control
+    require = {'environment': args.require_environment,
+               'session': args.require_session}
+    record['required'] = require
     try:
-        require_control_ready(control)
+        require_control_ready(control, **require)
     except ControlRefused as exc:
         # No window is created and no key is sent: the refusal is the result.
         record['control_refusal'] = str(exc)
@@ -213,7 +220,8 @@ def main(argv=None):
         return 0
 
     if args.mode == 'viewer':
-        return _run_viewer(out, record, intervene=args.intervene)
+        return _run_viewer(out, record, intervene=args.intervene,
+                           require=require)
 
     user32 = ctypes.WinDLL('user32', use_last_error=True)
     user32.GetForegroundWindow.restype = ctypes.c_void_p

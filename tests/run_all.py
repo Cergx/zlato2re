@@ -96,10 +96,10 @@ FLOORS = {
     'test_input_gate.py': 6,
     # Iteration1650: the control-state boundary (STOP, missing/unreadable
     # owner, inactive owner) refuses; only a readable active owner admits.
-    'test_control_state.py': 6,
+    'test_control_state.py': 9,
     # Iteration1651: the RETAINED consumer refuses with zero keys delivered
     # (real subprocess, not a fixture), and admits only the foreground owner.
-    'test_viewer_input_consumer.py': 5,
+    'test_viewer_input_consumer.py': 7,
     'test_inventory.py': 12,
     'test_kotar_restart.py': 4,
     'test_kotar_session_checkpoint.py': 9,

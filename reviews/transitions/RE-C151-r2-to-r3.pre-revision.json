@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "status": "archives_verified_before_replacement",
+  "transition_id": "RE-C151-r2-to-r3",
+  "cycle_id": "RE-C151",
+  "from_revision": 2,
+  "to_revision": 3,
+  "cycle_closed": false,
+  "baseline_iteration": 1648,
+  "old_review_baseline": 1651,
+  "next_review_baseline": 1654,
+  "old_N": 3,
+  "next_N": 3,
+  "unique_started_iterations": [
+    1649,
+    1650,
+    1651,
+    1652,
+    1653,
+    1654
+  ],
+  "unfinished_iterations": [],
+  "pending_review_preserved": true,
+  "report_reset": false,
+  "reporter_required": false,
+  "disposition_path": "reviews/archive/RE-C151/revision2-closure.json",
+  "disposition_sha256": "9a3cfd119c54d0b477c888351e7fa5fbc6ef368257382948801b195d0309720a",
+  "archives_verified_byte_identical": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C151/task-plan-r2.md",
+      "sha256": "bee537f2874b3e8a07bc1e604f1bdb56100fc036c0a98f4afcfadce3af1b11fc"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C151/iteration-reports-before-r3.md",
+      "sha256": "3ace7f3923bab15e026a0e3c46c45e0881375c3e1c529f677e2941359afd4bff"
+    }
+  ]
+}

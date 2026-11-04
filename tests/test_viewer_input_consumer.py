@@ -84,6 +84,20 @@ class ViewerInputConsumerTest(unittest.TestCase):
         self.assertTrue(any('suppressed after latch' in r
                             for r in record['refusals']))
 
+    def test_a_required_environment_mismatch_refuses_before_any_key(self):
+        record, result, _blobs = self._run('viewer', '--require-environment',
+                                           'NOT-THIS-ENVIRONMENT')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('expected', record['control_refusal'])
+        self.assertEqual(record['keys_requested'], 0)
+        self.assertEqual(record['keys_delivered'], 0)
+
+    def test_the_real_environment_is_admitted(self):
+        record, result, _blobs = self._run('viewer', '--require-environment', 'OMP')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIsNone(record['control_refusal'])
+        self.assertGreater(record['keys_delivered'], 0)
+
     def test_the_control_state_is_read_before_any_window_is_created(self):
         record, _result, _blobs = self._run('refuse')
         self.assertIn('owner', record['control'])
