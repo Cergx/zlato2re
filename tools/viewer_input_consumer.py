@@ -35,10 +35,140 @@ from automation.input_gate import ForegroundRefused, require_foreground  # noqa:
 VK = {'Left': 0x25, 'Up': 0x26, 'Right': 0x27, 'Down': 0x28, 'q': 0x51}
 
 
+
+def _run_viewer(out, record, intervene=False):
+    """Drive the REAL replay viewer through both boundaries.
+
+    Differences from the blank-window modes, and the reason this mode exists:
+    the target is `input_play`'s own Tk window, the control records are re-read
+    before EVERY press (a STOP raised mid-run stops the run), and a refusal
+    latches terminally — nothing is delivered after it.
+    """
+    replay = ROOT / 'replay'
+    if str(replay) not in sys.path:
+        sys.path.insert(0, str(replay))
+    import input_play
+
+    user32 = ctypes.WinDLL('user32', use_last_error=True)
+    user32.GetForegroundWindow.restype = ctypes.c_void_p
+    vk = {'Left': 0x25, 'Up': 0x26, 'Right': 0x27, 'Down': 0x28,
+          'p': 0x50, '1': 0x31, '2': 0x32, 'q': 0x51, 'Escape': 0x1B}
+
+    old_mainloop = tkinter.Tk.mainloop
+    record.update({'keys_requested': 0, 'keys_delivered': 0, 'refusals': [],
+                   'control_rereads': 0, 'latched': False, 'positions': []})
+
+    def run_mainloop(root, *a, **kw):
+        root.geometry('+12+12')
+        root.update()
+        hwnd = (int(root.wm_frame(), 16) if isinstance(root.wm_frame(), str)
+                else int(root.wm_frame()))
+        pid = os.getpid()
+        record['hwnd'] = hwnd
+        record['pid'] = pid
+        latched = [False]
+
+        def position():
+            for obj in __import__('gc').get_objects():
+                try:
+                    if (type(obj).__name__ == 'Player' and hasattr(obj, 'step')
+                            and hasattr(obj, 'x') and hasattr(obj, 'y')):
+                        return [obj.x, obj.y]
+                except Exception:
+                    continue
+            return None
+
+        def press(keysym, label):
+            if latched[0]:
+                record['refusals'].append('suppressed after latch: %s' % label)
+                return False
+            # Per-action control reread: a STOP written mid-run wins immediately.
+            state = read_control_state(ROOT)
+            record['control_rereads'] += 1
+            try:
+                require_control_ready(state)
+            except ControlRefused as exc:
+                record['refusals'].append('%s: %s' % (label, exc))
+                latched[0] = True
+                record['latched'] = True
+                return False
+            record['keys_requested'] += 1
+            try:
+                require_foreground(hwnd, pid, what=label, user32=user32)
+            except ForegroundRefused as exc:
+                record['refusals'].append('%s: %s' % (label, exc))
+                latched[0] = True
+                record['latched'] = True
+                return False
+            user32.keybd_event(vk[keysym], 0, 0, 0)
+            user32.keybd_event(vk[keysym], 0, 2, 0)
+            root.update()
+            record['keys_delivered'] += 1
+            return True
+
+        def steps():
+            record['positions'].append({'tag': 'initial', 'xy': position()})
+            press('Right', 'key Right')
+            press('Right', 'key Right')
+            if intervene:
+                # Mid-run intervention: another window takes the foreground. The
+                # next press must refuse, latch, and suppress everything after it.
+                other = tkinter.Toplevel(root)
+                other.title('viewer-input-consumer-intervention')
+                other.geometry('+420+420')
+                tkinter.Label(other, text='intervention').pack()
+                other.update()
+                other_hwnd = (int(other.wm_frame(), 16)
+                              if isinstance(other.wm_frame(), str)
+                              else int(other.wm_frame()))
+                user32.SetForegroundWindow(ctypes.c_void_p(other_hwnd))
+                other.update()
+                record['intervened'] = True
+                record['foreground_after_intervention'] = int(
+                    user32.GetForegroundWindow() or 0)
+            press('Up', 'key Up')
+            record['positions'].append({'tag': 'after_short_walk', 'xy': position()})
+            press('q', 'key q')
+            try:
+                alive = bool(root.winfo_exists())
+            except Exception:
+                alive = False
+            record['alive_before'] = True
+            record['alive_after'] = alive
+            (out / 'gate-viewer.json').write_text(
+                json.dumps(record, indent=1, ensure_ascii=False), encoding='utf-8')
+            try:
+                root.destroy()
+            except Exception:
+                pass
+
+        root.after(800, steps)
+        return old_mainloop(root, *a, **kw)
+
+    tkinter.Tk.mainloop = run_mainloop
+    try:
+        input_play.main(['--play', 'l93_4', '--scale', '2'])
+        record['viewer_returned'] = True
+    except SystemExit:
+        record['viewer_returned'] = True
+    finally:
+        tkinter.Tk.mainloop = old_mainloop
+        (out / 'gate-viewer.json').write_text(
+            json.dumps(record, indent=1, ensure_ascii=False), encoding='utf-8')
+    print(json.dumps({k: record.get(k) for k in ('mode', 'keys_requested',
+                                                 'keys_delivered', 'refusals',
+                                                 'latched', 'control_rereads')},
+                     ensure_ascii=False)[:500])
+    return 0
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('mode', choices=('refuse', 'admit'))
+    parser.add_argument('mode', choices=('refuse', 'admit', 'viewer'))
     parser.add_argument('--out', default='.', help='directory for gate-<mode>.json')
+    parser.add_argument('--intervene', action='store_true',
+                        help='viewer mode: steal the foreground after two presses, '
+                             'then assert the terminal latch')
     args = parser.parse_args(argv)
 
     out = Path(args.out)
@@ -58,6 +188,9 @@ def main(argv=None):
             json.dumps(record, indent=1, ensure_ascii=False), encoding='utf-8')
         print(json.dumps(record, ensure_ascii=False)[:400])
         return 0
+
+    if args.mode == 'viewer':
+        return _run_viewer(out, record, intervene=args.intervene)
 
     user32 = ctypes.WinDLL('user32', use_last_error=True)
     user32.GetForegroundWindow.restype = ctypes.c_void_p

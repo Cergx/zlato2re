@@ -1,0 +1,34 @@
+{
+ "cycle": "RE-C151",
+ "iteration": 1652,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-viewer-mode-per-action-reread-and-latch-plus-two-real-bugs",
+ "recorded_utc": "2026-11-04T20:12:33+00:00",
+ "outcome": "COMPLETED",
+ "change": "The retained tool now drives the REAL replay viewer (not a blank window), re-reads the control records before EVERY press and latches terminally on the first refusal. Two real defects the review inferred from source were confirmed and fixed.",
+ "measured": {
+  "viewer_mode": "`tools/viewer_input_consumer.py viewer [--intervene]`: monkeypatches `Tk.mainloop`, runs `input_play.main(['--play','l93_4','--scale','2'])`, and records `control_rereads` (one per action), `keys_requested`, `keys_delivered`, `positions`",
+  "happy_run": "requested 4 / delivered 4, 4 control rereads, movement [1029,1461] -> [1053,1449] px (two cells right, one up), `viewer_returned: true`, refusals []",
+  "mid_run_intervention_executed": "`viewer --intervene`: after two presses another Toplevel takes the foreground; the third press refused (`refusing key Up: target HWND is not foreground (expected 7930918, got 3474624)`), `latched: true`, and the fourth press was **suppressed** — `keys_requested` is 3, not 4, with `suppressed after latch: key q` recorded",
+  "bug_1_render_capture": "the 1649 refactor removed the local `owner` but the click return still read `owner.value`; it now returns `game_pid` (the value the boundary already verified)",
+  "bug_2_refusal_ordering": "the viewer harness's control-refusal block ran before `done`/`flush` were defined, so a refusal would have raised `NameError` instead of refusing; the block now runs after the record machinery and before any scheduled input",
+  "tests": "`tests/test_viewer_input_consumer.py` now 5 (floor 5): refuse, admit, viewer happy path, mid-run intervention latch, control state read first",
+  "suite": "822 OK (was 820)"
+ },
+ "product": {
+  "change": "automation/render_capture.py (return value), tools/viewer_input_consumer.py (viewer mode, per-action reread, terminal latch, --intervene), tests/test_viewer_input_consumer.py, tests/run_all.py (floor 5)",
+  "test_note": "both new acceptance tests run the real tool in a subprocess; the latch test asserts the suppressed key was never requested",
+  "floors_note": "`test_viewer_input_consumer.py` 3 -> 5"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 822 tests OK",
+  "slice": "not re-run (no render-path change beyond the click return value, which the suite covers)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1652,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

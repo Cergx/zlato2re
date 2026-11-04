@@ -18,10 +18,10 @@ TOOL = ROOT / 'tools' / 'viewer_input_consumer.py'
 
 
 class ViewerInputConsumerTest(unittest.TestCase):
-    def _run(self, mode):
+    def _run(self, mode, *extra):
         with tempfile.TemporaryDirectory() as tmp:
             result = subprocess.run(
-                [sys.executable, str(TOOL), mode, '--out', tmp],
+                [sys.executable, str(TOOL), mode, *extra, '--out', tmp],
                 cwd=str(ROOT), capture_output=True, text=True, timeout=180)
             path = Path(tmp) / ('gate-%s.json' % mode)
             self.assertTrue(path.exists(), result.stdout + result.stderr)
@@ -44,6 +44,34 @@ class ViewerInputConsumerTest(unittest.TestCase):
         self.assertEqual(record['refusals'], [])
         self.assertEqual(record['control']['stop_marker'], False)
         self.assertEqual(record['control']['owner_status'], 'active')
+
+    def test_viewer_mode_drives_the_real_viewer_through_the_gate(self):
+        record, result = self._run('viewer')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(record.get('viewer_returned'))
+        self.assertEqual(record['keys_delivered'], record['keys_requested'])
+        self.assertEqual(record['refusals'], [])
+        # one control reread per action, not one per run
+        self.assertEqual(record['control_rereads'], record['keys_requested'])
+        start = record['positions'][0]['xy']
+        end = record['positions'][1]['xy']
+        self.assertNotEqual(start, end)
+
+    def test_a_mid_run_intervention_latches_and_suppresses_the_rest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result = subprocess.run(
+                [sys.executable, str(TOOL), 'viewer', '--intervene',
+                 '--out', tmp],
+                cwd=str(ROOT), capture_output=True, text=True, timeout=180)
+            record = json.loads(
+                (Path(tmp) / 'gate-viewer.json').read_text(encoding='utf-8'))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(record['intervened'])
+        self.assertTrue(record['latched'])
+        self.assertLess(record['keys_delivered'], 4)
+        self.assertTrue(any('not foreground' in r for r in record['refusals']))
+        self.assertTrue(any('suppressed after latch' in r
+                            for r in record['refusals']))
 
     def test_the_control_state_is_read_before_any_window_is_created(self):
         record, _result = self._run('refuse')

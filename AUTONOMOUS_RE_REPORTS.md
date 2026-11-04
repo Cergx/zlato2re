@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C151","revision":1,"review_baseline":1648,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C151","revision":2,"review_baseline":1651,"N":3} -->
 
 # Active autonomous RE iteration reports
 
@@ -9,6 +9,8 @@ RE-C150 CLOSED PARTIAL finalr5, full1639–1648 span, ten starts/10, final inter
 The successful ordinary movement/current10082/568/visible soul_povtor=2/reopen/dismiss/q route is supported calculated PORT_ONLY evidence. Safety acceptance remains false: live mode/session/intervention enforcement is incomplete, missing owner can pass, startup refusal references uninitialized done/flush (code-read inference), and refusal branches were not exercised. Preserve canonical COMPLETED1648 while recording this review correction separately.
 
 Review reviews/review-RE-C150-r5.md; closure reviews/transitions/RE-C150-r5-to-RE-C151.json; recovery .pre-transition.json; separate ready receipt LAST reviews/transitions/RE-C150-r5-to-RE-C151.receipt.json. Parent verifies/activates the receipt and completes/acknowledges one verified C150 reporter using reviews/archive/RE-C150/reporter-inputs.json before1649. This empty header does not activate the successor or acknowledge reporting. C149 reporting remains historically acknowledged.
+
+**C151 r1 review correction (canonical entries below unchanged):** revise_approach, acceptance_met:false, same open C151 r2/G2/N3; original baseline1648/review1651, cycle3/10, new interval0/3, next1652/review by1654. Shared HWND/PID refusals and actual short viewer movement/ordinary exit are supported, but the promoted tool is a separate blank-window probe without per-action live controls or terminal latch. Actual viewer_short.py retains startup done/flush initialization and pre-focus control-order gaps. Review reviews/review-RE-C151-r1.md; ready revision receipt reviews/transitions/RE-C151-r1-to-r2.json. R1 plan/full REPORTS archived verbatim before this metadata-only revision. No reset, cycle close, activation or reporter; parent verifies bridge and verify-revision/revise.
 
 <!-- re-start {"iteration": 1649, "iteration_id": "Iteration1649", "cycle_id": "RE-C151", "started_utc": "2026-11-04T17:22:14.621943+00:00"} -->
 
@@ -125,4 +127,41 @@ inactive owner   -> refused: owner status is 'stopped', expected 'active': refus
 подпроцессом** в обоих режимах и проверяет счётчики и ветки гейта.
 
 Набор: **820 OK** (было 817).
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1652, "iteration_id": "Iteration1652", "cycle_id": "RE-C151", "started_utc": "2026-11-04T19:44:57.980184+00:00"} -->
+
+<!-- re-report {"iteration": 1652, "iteration_id": "Iteration1652", "cycle_id": "RE-C151", "outcome": "completed", "body_sha256": "efa6f380838eddea7ecbf2266dfcf29ea9dc7021ba1c32a52f1073a95f1ce447"} -->
+# Iteration1652 — RE-C151 r2 (реальный зритель, повторное чтение на каждое действие, защёлка)
+
+Обзор r1 назвал три пробела и два подозрения по исходникам. Оба подозрения оказались **настоящими
+дефектами** и исправлены.
+
+## Режим `viewer` в сохранённом инструменте
+
+`tools/viewer_input_consumer.py viewer [--intervene]` запускает **настоящий** `input_play`
+(`--play l93_4 --scale 2`), а не пустое окно:
+
+- записи управления перечитываются **перед каждым нажатием** (`control_rereads` = числу действий);
+- первое же нарушение защёлкивается терминально: после него ничего не отправляется;
+- каждое нажатие идёт через `automation.input_gate.require_foreground`.
+
+| прогон | результат |
+|---|---|
+| обычный | 4 запрошено / 4 доставлено, 4 перечитывания, движение [1029,1461] → [1053,1449] px, `viewer_returned: true` |
+| `--intervene` | после двух нажатий фокус забирает другое окно: третье нажатие **отказано** (`target HWND is not foreground (expected 7930918, got 3474624)`), `latched: true`, четвёртое **подавлено** — `keys_requested` = 3, а не 4, запись `suppressed after latch: key q` |
+
+## Два настоящих дефекта
+
+1. **`automation/render_capture.py`**: рефакторинг 1649 убрал локальный `owner`, но возврат клика
+   всё ещё читал `owner.value` → `NameError`. Теперь возвращается `game_pid` — то значение, которое
+   граница уже проверила.
+2. **Порядок отказа**: блок проверки управления исполнялся до определения `done`/`flush`, поэтому
+   отказ упал бы с `NameError` вместо отказа. Блок перенесён после машинерии записи и до планирования
+   ввода.
+
+## Приёмка
+
+`tests/test_viewer_input_consumer.py` — 5 (пол 5): отказ, допуск, счастливый путь реального зрителя,
+защёлка при вмешательстве, чтение управления до окна. Набор: **822 OK** (было 820).
 <!-- /re-report -->

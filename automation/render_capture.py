@@ -226,7 +226,7 @@ def _click_client_point(hwnd, x, y, game_pid):
     time.sleep(0.08)
     user32.mouse_event(leftup, 0, 0, 0, None)
     return {"client_x": x, "client_y": y, "screen_x": screen[0],
-            "screen_y": screen[1], "owner_pid": owner.value}
+            "screen_y": screen[1], "owner_pid": game_pid}
 
 
 def _send_screenshot_key(hwnd, game_pid):

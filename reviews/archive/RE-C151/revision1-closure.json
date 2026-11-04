@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "kind": "superseded_plan_revision",
+  "cycle_id": "RE-C151",
+  "from_revision": 1,
+  "to_revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1648,
+  "old_review_baseline": 1648,
+  "new_review_baseline": 1651,
+  "old_N": 3,
+  "new_N": 3,
+  "iteration_range": [
+    1649,
+    1651
+  ],
+  "cycle_started_iterations": 3,
+  "unique_started_iterations": [
+    1649,
+    1650,
+    1651
+  ],
+  "final_interval_iterations": 3,
+  "final_interval_iteration_ids": [
+    1649,
+    1650,
+    1651
+  ],
+  "completed_iterations": [
+    1649,
+    1650,
+    1651
+  ],
+  "partial_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1649,
+      "iteration_id": "Iteration1649",
+      "cycle_id": "RE-C151",
+      "started_utc": "2026-11-04T17:22:14.621943+00:00"
+    },
+    {
+      "iteration": 1650,
+      "iteration_id": "Iteration1650",
+      "cycle_id": "RE-C151",
+      "started_utc": "2026-11-04T18:44:07.367190+00:00"
+    },
+    {
+      "iteration": 1651,
+      "iteration_id": "Iteration1651",
+      "cycle_id": "RE-C151",
+      "started_utc": "2026-11-04T19:12:02.467519+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1649,
+      "iteration_id": "Iteration1649",
+      "cycle_id": "RE-C151",
+      "outcome": "completed",
+      "body_sha256": "3dbaa914434ec652447791bbc96e697f23728227fece039b0ec72b519b97a179"
+    },
+    {
+      "iteration": 1650,
+      "iteration_id": "Iteration1650",
+      "cycle_id": "RE-C151",
+      "outcome": "completed",
+      "body_sha256": "f65ba55401da52a79ff4898b83a194df3c01c95b058ed8005cbcc14572b781b8"
+    },
+    {
+      "iteration": 1651,
+      "iteration_id": "Iteration1651",
+      "cycle_id": "RE-C151",
+      "outcome": "completed",
+      "body_sha256": "a0156579ce108d76666785b874dd29e0f9f82048caf6de58ccbadd09c172e58a"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C151/task-plan-r1.md",
+      "sha256": "4422aead64e07b204d981effd2d09c183db30ae919f96d016518bf0a7c6168f0"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C151/iteration-reports-before-r2.md",
+      "sha256": "f7855426269af4cda447524ae04067fc467ff3ebffe009f66ebff86f1c8b294d"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Shared HWND/PID extraction and positive movement are supported, but the retained tool is a separate blank-window probe; actual viewer control ordering, live mode/primary/intervention checks and consumer refusal-latch acceptance remain unmet. Repair the extraction-induced undefined click return as an affected caller dependency."
+}
