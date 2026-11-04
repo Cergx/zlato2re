@@ -940,6 +940,19 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         self.assertIn('not applied: no quest surface', note)
         self.assertEqual(input_play.apply_deferred_requests(surface, ()), '')
 
+        # With the REAL packaged surface the request is refused by the
+        # registrations' own rule, because the amulet root is not admitted.
+        import time as _time
+
+        from game_clock import GameClock
+        from quest_registration import QuestCatalog, QuestRegistrations
+
+        real = {'quests': QuestRegistrations(),
+                'quest_catalog': QuestCatalog.from_pak(self.sdb),
+                'clock': GameClock.fresh(tick_ms=int(_time.monotonic() * 1000))}
+        note = input_play.apply_deferred_requests(real, commands)
+        self.assertIn('refused: stage requires an admitted or queued root', note)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

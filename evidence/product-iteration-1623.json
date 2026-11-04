@@ -1,0 +1,30 @@
+{
+ "cycle": "RE-C145",
+ "iteration": 1623,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-placed-viewer-has-a-real-quest-surface",
+ "recorded_utc": "2026-11-04T01:41:47+00:00",
+ "outcome": "COMPLETED",
+ "change": "The placed viewer now builds the real packaged quest surface (catalog from `sdb.pak`, a fresh clock, empty registrations), so a recorded stage request is answered by the registrations' own rule instead of 'no surface'.",
+ "measured": {
+  "real_surface_refusal": "with `QuestCatalog.from_pak(sdb.pak)`, a fresh `GameClock` and empty `QuestRegistrations`, enqueuing the deferred record raises `UnsupportedQuestRegistration: stage requires an admitted or queued root`",
+  "meaning": "the amulet root is not admitted in a fresh session, so the request is legitimately refused — the port now reports that rule by name instead of hiding behind a missing surface",
+  "viewer_state": "`state['quest_catalog']`, `state['quests']` and `state['clock']` are created for every viewer run; a construction failure is recorded in `state['quest_surface_error']` rather than crashing the viewer"
+ },
+ "product": {
+  "change": "replay/input_play.py creates the placed quest surface at startup",
+  "test": "tests/test_placed_dialogue.py::test_deferred_requests_are_enqueued_or_stated now also asserts the REAL packaged surface refusal",
+  "floors_note": "test_placed_dialogue.py stays 24"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 792 tests OK",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits_unchanged": "placed entry 352 pages with zero refusals; reply 268 pages / 338 closes / 0 refusals / 1 no-page"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1623,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

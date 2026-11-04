@@ -60,3 +60,24 @@ Actual:
 - verification: suite **792 OK** (was 791), floor 23 → 24, `--slice` unchanged, evaluator splits
   unchanged.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1623, "iteration_id": "Iteration1623", "cycle_id": "RE-C145", "started_utc": "2026-11-04T01:11:20.429504+00:00"} -->
+
+<!-- re-report {"iteration": 1623, "iteration_id": "Iteration1623", "cycle_id": "RE-C145", "outcome": "completed", "body_sha256": "12729be93be8efa56aaf92e0fd09907ac66ffa729d1e10f5770422ba0a9e7e03"} -->
+# Iteration1623 — RE-C145 r1 (the placed viewer has a real quest surface)
+
+Intended: stop the request from being answered with "no surface" when a real one can exist.
+
+Actual:
+- the placed viewer now builds the **real packaged** surface at startup: `QuestCatalog.from_pak(sdb.pak)`,
+  a fresh `GameClock`, and empty `QuestRegistrations`, stored as `state['quest_catalog']`,
+  `state['quests']`, `state['clock']`. A construction failure is recorded in
+  `state['quest_surface_error']` instead of crashing the viewer.
+- with that surface the deferred record is answered by the registrations' **own rule**:
+  `refused: stage requires an admitted or queued root`. That is the honest answer — a fresh session
+  has not admitted the `amulet` root, so a stage enable for it is not legitimate yet. The port no
+  longer hides this behind a missing surface.
+- the test now pins all four outcomes: queued (stub), refused by stub reason, no surface, and the
+  **real packaged surface refusal**.
+- verification: suite **792 OK**, `--slice` unchanged, evaluator splits unchanged.
+<!-- /re-report -->
