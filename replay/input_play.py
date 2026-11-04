@@ -4509,7 +4509,12 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             set_port_status('placed dialogue: the reply closed the conversation')
         elif (next_view.get('trade_panel_requested')
                 or next_view.get('item_commands')
-                or next_view.get('party_commands')):
+                or next_view.get('party_commands')
+                or next_view.get('audio_commands')
+                or next_view.get('deferred_commands')
+                or next_view.get('state_writes')
+                or next_view.get('tribe_relations')
+                or next_view.get('person_parameters_set')):
             # The evaluator recorded authored effects; name them instead of
             # dropping them. The trade request is answered by the existing
             # `trade.scr` preview; item and party changes are listed as recorded.
@@ -4587,8 +4592,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             state['placed_view'] = next_view
             state['placed_error'] = None
             audio_note = play_view_audio(next_view)
-            set_port_status('placed dialogue: reply closed the conversation and '
-                            + ', '.join(notes) + audio_note)
+            # A page that carries effects is NOT a closure: the old wording said
+            # "closed the conversation" for both, which mis-stated a page.
+            if next_view.get('kind') == 'placed_close':
+                set_port_status(
+                    'placed dialogue: reply closed the conversation and '
+                    + ', '.join(notes) + audio_note)
+            else:
+                set_port_status(
+                    'placed dialogue: page %d, %d replies; %s%s'
+                    % (next_view['phrase_key'], len(next_view['reply_keys']),
+                       ', '.join(notes), audio_note))
         else:
             state['placed_view'] = next_view
             state['placed_error'] = None

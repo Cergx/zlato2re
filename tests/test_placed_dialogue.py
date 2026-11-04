@@ -1313,5 +1313,27 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         self.assertEqual(len(nxt['person_parameters_set']), 1)
 
 
+    def test_every_effect_family_routes_to_the_effect_branch(self):
+        """The reply-handler branch condition must cover every carried family.
+
+        Before iteration 1632 the branch tested only the trade flag and the item
+        and party lists, so a close carrying only a tribe relation, a parameter
+        set, a state write or a deferred request took the "page" branch. This
+        pins the field list the handler checks against the families the views
+        actually carry.
+        """
+        import inspect
+
+        import input_play
+
+        source = inspect.getsource(input_play)
+        start = source.index("elif (next_view.get('trade_panel_requested')")
+        branch = source[start:start + 700]
+        for field in ('trade_panel_requested', 'item_commands', 'party_commands',
+                      'audio_commands', 'deferred_commands', 'state_writes',
+                      'tribe_relations', 'person_parameters_set'):
+            self.assertIn("next_view.get('%s')" % field, branch)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

@@ -1,0 +1,30 @@
+{
+ "cycle": "RE-C148",
+ "iteration": 1632,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-effect-branch-covers-every-family",
+ "recorded_utc": "2026-11-04T10:06:16+00:00",
+ "outcome": "COMPLETED",
+ "change": "The reply handler's effect branch now covers every carried family, and its wording follows the view kind: a page carrying effects is no longer reported as 'closed the conversation'.",
+ "measured": {
+  "defect": "the branch tested only `trade_panel_requested`, `item_commands` and `party_commands`, so a close carrying only a tribe relation, a parameter set, a state write or a deferred request fell through to the plain-page branch (and a page with those effects was described as a closure)",
+  "fix": "the condition now also tests `audio_commands`, `deferred_commands`, `state_writes`, `tribe_relations` and `person_parameters_set`; the status text branches on `next_view['kind']` — `placed_close` says the reply closed the conversation, `placed_dialogue` names the page and its replies",
+  "pinned": "an inspection test asserts all eight fields appear in the branch condition"
+ },
+ "product": {
+  "change": "replay/input_play.py reply-handler branch + status wording",
+  "test": "tests/test_placed_dialogue.py::test_every_effect_family_routes_to_the_effect_branch",
+  "floors_note": "test_placed_dialogue.py 32 -> 33"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 801 tests OK (was 800)",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits": "entry half 352 pages / 857 with zero refusals; reply half 269/338/0/0"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1632,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
