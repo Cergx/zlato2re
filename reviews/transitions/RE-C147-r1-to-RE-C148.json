@@ -1,0 +1,80 @@
+{
+ "acceptance_met": false,
+ "activation_owner": "default only; reviewer leaves workflow-status and STATE untouched",
+ "archives": [
+  {
+   "kind": "closure",
+   "path": "reviews/archive/RE-C147/closure.json",
+   "sha256": "b57721083123e05a46fb7d86edeedebea0d96fc4340cd87c44073b684a177971"
+  },
+  {
+   "kind": "reports",
+   "path": "reviews/archive/RE-C147/iteration-reports-before-close.md",
+   "sha256": "26089ead5e4f4ce39f333aed1555b1bd942809d96f736171c5470340f92dec7c"
+  },
+  {
+   "kind": "task_plan",
+   "path": "reviews/archive/RE-C147/task-plan-r1.md",
+   "sha256": "6840ac9c62816e9d7f770013bec2c03775c0faa32904d265cf217f56876362dd"
+  }
+ ],
+ "baseline_iteration": 1628,
+ "closed_cycle": "RE-C147",
+ "closure_path": "reviews/archive/RE-C147/closure.json",
+ "closure_sha256": "b57721083123e05a46fb7d86edeedebea0d96fc4340cd87c44073b684a177971",
+ "counted": "3/10",
+ "current_revision": 1,
+ "cycle_closed": true,
+ "cycle_remains_open": false,
+ "cycle_started_iterations": [
+  1629,
+  1630,
+  1631
+ ],
+ "decision": "close_partial",
+ "final_interval_iterations": [
+  1629,
+  1630,
+  1631
+ ],
+ "final_revision": 1,
+ "global_plan_sha256": "aeb85cc01e971d40c3391f91054b4277417b756cbb39a08a985c0463ab5e337d",
+ "interval": "3/3",
+ "iteration_range": [
+  1629,
+  1631
+ ],
+ "kind": "genuine_cycle_close",
+ "next_cycle": "RE-C148",
+ "next_cycle_metadata": {
+  "N": 3,
+  "baseline_iteration": 1631,
+  "cycle_id": "RE-C148",
+  "global_milestone": "G2",
+  "latest_review": "reviews/review-RE-C147-r1.md",
+  "review_baseline": 1631,
+  "revision": 1,
+  "status": "active",
+  "type": "live reply-path routing for every carried effect family — name tribe/param/writes/deferred closes in the reply-handler status and repair the close fallback, verified against stored views"
+ },
+ "next_iteration": 1632,
+ "next_plan_sha256": "a29f3ab0bbb8a599d1c4b3dcf0b66826ba4e6ddcb80e4d1078d266b61791e05f",
+ "project_complete": false,
+ "reporter_inputs_path": "reviews/archive/RE-C147/reporter-inputs.json",
+ "reporter_inputs_sha256": "72dc395efffb7ad673e5c2f432249dafe38560c3c7960d73407c18629b4502dd",
+ "reports_sha256": "517c17d388b42e10989c826875e78dea8c6a2859312c5f6992fcf42e46b2ad68",
+ "review_baseline": 1631,
+ "review_path": "reviews/review-RE-C147-r1.md",
+ "review_sha256": "8296f71be8e6d6b75c01026cc52df3dd348b10886cb94494f090df3eb06fd86a",
+ "reviewed_iterations": [
+  1629,
+  1630,
+  1631
+ ],
+ "reviewer_did_not_activate_revise_dispatch_start_test_build_commit": true,
+ "schema": 1,
+ "status": "ready",
+ "transition_id": "RE-C147-r1-to-RE-C148",
+ "user_actions_sha256": "f599f020f3a72c77dd8ad8e1e61967e19dac11cf0b4545fd3e2bf74b87002021",
+ "user_only_blocker": null
+}
