@@ -32,7 +32,8 @@ if str(ROOT) not in sys.path:
 
 from automation.control_state import (ControlRefused, read_control_state,  # noqa: E402
                                       require_control_ready)
-from automation.input_gate import ForegroundRefused, require_foreground  # noqa: E402
+from automation.input_gate import (ForegroundRefused, last_input_tick,  # noqa: E402
+                                   require_foreground, require_no_new_input)
 
 VK = {'Left': 0x25, 'Up': 0x26, 'Right': 0x27, 'Down': 0x28, 'q': 0x51}
 
@@ -68,6 +69,16 @@ def _run_viewer(out, record, intervene=False, require=None):
         pid = os.getpid()
         record['hwnd'] = hwnd
         record['pid'] = pid
+        # The attended-session baseline: any later desktop input stops the run.
+        try:
+            # `GetLastInputInfo` counts our OWN injected keys too, so the value
+            # is refreshed after every delivery; the check then means "no input
+            # arrived from anywhere else since our last press".
+            baseline_input = [last_input_tick(user32=user32)]
+            record['input_baseline'] = baseline_input[0]
+        except Exception as exc:                    # noqa: BLE001
+            baseline_input = None
+            record['input_baseline_error'] = str(exc)
         latched = [False]
 
         def position():
@@ -96,7 +107,11 @@ def _run_viewer(out, record, intervene=False, require=None):
                 return False
             record['keys_requested'] += 1
             try:
-                require_foreground(hwnd, pid, what=label, user32=user32)
+                if baseline_input is not None:
+                    require_no_new_input(baseline_input[0], what=label,
+                                         user32=user32)
+                require_foreground(hwnd, pid, what=label, user32=user32,
+                                   title_prefix='zlato2re port viewer')
             except ForegroundRefused as exc:
                 record['refusals'].append('%s: %s' % (label, exc))
                 latched[0] = True
@@ -106,6 +121,11 @@ def _run_viewer(out, record, intervene=False, require=None):
             user32.keybd_event(vk[keysym], 0, 2, 0)
             root.update()
             record['keys_delivered'] += 1
+            if baseline_input is not None:
+                try:
+                    baseline_input[0] = last_input_tick(user32=user32)
+                except Exception:
+                    pass
             return True
 
         def shot(tag):

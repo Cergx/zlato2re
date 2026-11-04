@@ -1,0 +1,33 @@
+{
+ "cycle": "RE-C151",
+ "iteration": 1656,
+ "revision": 3,
+ "group": 2,
+ "kind": "r3-tid-title-and-last-input-intervention-checks",
+ "recorded_utc": "2026-11-04T21:45:18+00:00",
+ "outcome": "COMPLETED",
+ "change": "The gate now checks the window THREAD and TITLE and the desktop's last-input timestamp, and the retained consumer uses all three: a foreign window, a wrong title, or any outside input stops the run.",
+ "measured": {
+  "gate": "`require_foreground(..., owner_tid=, title_prefix=)` refuses on a thread mismatch (`window thread is 5, expected 6`) and on a title mismatch (`window title '…' does not start with …`); `last_input_tick()` + `require_no_new_input(baseline)` refuse when the desktop saw input since the baseline (`desktop input changed since the run started`)",
+  "own_input_lesson": "`GetLastInputInfo` counts our OWN injected keys: the first run latched after one press with `baseline 313773953, now 313922593`. The baseline is now refreshed after every delivery, so the check means 'no input arrived from anywhere else since our last press' — and that first firing is itself proof the check observes real changes",
+  "consumer": "every press checks the refreshed baseline, the foreground window, its owner PID AND its title prefix (`zlato2re port viewer`), then the control records",
+  "runs": "`viewer` -> 4 requested / 4 delivered, no refusals; `viewer --intervene` -> third press refused on the foreground change, `latched: true`, fourth press suppressed (`keys_requested` 3, not 4)",
+  "tests": "`tests/test_input_gate.py` 11 (floor 11): adds thread mismatch, title mismatch, title admission, changed last input, unchanged last input",
+  "suite": "832 OK (was 827)"
+ },
+ "product": {
+  "change": "automation/input_gate.py (thread/title/last-input), tools/viewer_input_consumer.py (baseline + title prefix), tests/test_input_gate.py, tests/run_all.py (floor 11)",
+  "test_note": "five new gate tests pin both outcomes of each added check",
+  "floors_note": "`test_input_gate.py` 6 -> 11"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 832 tests OK",
+  "slice": "not re-run (no render/evaluator change)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1656,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
