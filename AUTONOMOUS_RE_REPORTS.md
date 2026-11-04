@@ -1,12 +1,18 @@
-<!-- re-reports {"cycle_id":"RE-C150","revision":3,"review_baseline":1644,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C150","revision":4,"review_baseline":1645,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C150 r3/G2/N3, same ordinary l93_4 movement-to-dialogue outcome; original baseline1638, review baseline1644, starts6/10 preserved (1639 COMPLETED,1640 PARTIAL,1641 COMPLETED,1642 COMPLETED,1643 COMPLETED,1644 PARTIAL), interval0/3, next1645, review after1647 at latest or early on achieved acceptance. r1/r2 superseded, cycle open; no unfinished/failed/interrupted/research-only starts, report reset or closed-cycle reporter.
+RE-C150 r4/G2/N3, same ordinary l93_4 movement-to-dialogue outcome; original baseline1638, review baseline1645, starts7/10 preserved (1639 COMPLETED,1640 PARTIAL,1641 COMPLETED,1642 COMPLETED,1643 COMPLETED,1644 PARTIAL,1645 COMPLETED), interval0/3, next1646, review by1648 at10/10 or early on achieved acceptance. r1/r2/r3 superseded, cycle open; no unfinished/failed/interrupted/research-only starts, report reset or closed-cycle reporter.
 
 RE-C149 CLOSED COMPLETED finalr2, full range1635–1638, four starts/10, final interval1/1:1635/1636 PARTIAL,1637/1638 COMPLETED. Final r2 plan, full pre-reset REPORTS and four canonical bodies were byte-verified under `reviews/archive/RE-C149/` before this reset. Earlier r1 revision archives remain unchanged.
 
 Review `reviews/review-RE-C149-r2.md`; closure `reviews/transitions/RE-C149-r2-to-RE-C150.json`; separate ready receipt LAST `reviews/transitions/RE-C149-r2-to-RE-C150.receipt.json`. Parent verifies/activates the receipt and completes/acknowledges one verified C149 reporter before1639. This header does not activate the successor or acknowledge reporting.
+
+## Current r4 review interpretation (canonical bodies below unchanged)
+
+Review reviews/review-RE-C150-r3.md chooses revise_approach, acceptance_met:false.1645 retains real Win32 route images, current replies[10086,568], placed_close/state_writes soul_povtor=2.0, live status text, reopen/dismiss and durable root death. Its after_reply screenshot does not display the required named effect line; configured startup/effective scale/settled-state observation remains absent. Its focus-recovery retry and absent live STOP/mode/owner/intervention checks do not meet the existing abort-on-intervention boundary. The finally mainloop_returned flag is unconditional, not independent successful-return proof. Preserve genuine progress and COMPLETED1645 without promoting payload/label reads to visible status or native world parity.
+
+Verbatim r3 plan/pre-revision REPORTS/disposition under reviews/archive/RE-C150/; recovery reviews/transitions/RE-C150-r3-to-r4.pre-revision.json; ready revision receipt LAST reviews/transitions/RE-C150-r3-to-r4.json. Parent verifies authentic completed bridge then verify-revision/revise, not activate. No report reset/reporter; all seven starts preserved. Same original acceptance and safety boundary, no second anchor or extra subsystem.
 
 ## Current r3 review interpretation (canonical bodies below unchanged)
 
@@ -233,4 +239,52 @@ topmost, `SetForegroundWindow`, и **гейт**: `GetForegroundWindow()` обя�
 кэшируется один раз.
 
 `errors: []`. Продукт не менялся; последний полный прогон 805 OK.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1646, "iteration_id": "Iteration1646", "cycle_id": "RE-C150", "started_utc": "2026-11-04T16:07:51.063982+00:00"} -->
+
+<!-- re-report {"iteration": 1646, "iteration_id": "Iteration1646", "cycle_id": "RE-C150", "outcome": "completed", "body_sha256": "d8567a649f7317c9e2cdf4f52b930da891df092717198e9a609e0b4a65e2e402"} -->
+# Iteration1646 — RE-C150 r4 (строка эффекта не отображалась — настоящий дефект вёрстки)
+
+Обзор r4 был прав: `window-after_reply.png` не показывал строку эффекта. Причина оказалась не в
+снимке, а в **продукте**: окно порта никогда её не показывало.
+
+## Дефект
+
+`status_label.pack()` ставил метку **после** высокой картинки. Измерено на живом окне:
+
+- `winfo_ismapped() == False`,
+- `winfo_width() == 1`,
+- метка лежала на y=1083, а клиентская область окна кончалась на 1061.
+
+При scale 2 и scale 1 окно выше экрана 1080p, поэтому строка эффекта была вне видимой области всегда.
+
+## Исправление
+
+`status_label.pack(side='top', fill='x', before=label, anchor='w')` — метка пакуется **до** картинки
+и всегда занимает видимое место.
+
+## Что теперь измерено в прогоне
+
+| фаза | метка отображена | строка |
+|---|---|---|
+| after_p | bbox [20,43,1444,21], mapped | `PORT_ONLY placed dialogue: … page 10082, 2 replies` |
+| after_reply | mapped | `placed dialogue: reply closed the conversation and 1 variable write(s): soul_povtor=2` |
+| after_reopen | mapped | та же страница |
+| after_dismiss | mapped | `PORT_ONLY placed dialogue dismissed` |
+
+Пиксельные хеши строк различаются по фазам (after_p `88cf699f…`, after_reply `546d5a85…`,
+after_dismiss `5814525c…`), а верхняя полоса скриншота окна содержит те же 29 440 «чернильных»
+пикселей, что и вырезка метки — то есть строка видна **в окне**, а не только в JSON.
+
+## Также в этом прогоне
+
+- сохранены конфигурация запуска (`level l93_4`, `scale 2`), состояние позиции по фазам (клетка
+  `[103,122]`), живые виды (ответы `[10086, 568]`, `placed_close` с `[['soul_povtor', 2.0]]`),
+  шесть скриншотов окна и четыре вырезки строки;
+- `mainloop_returned` выставляется только по фактическому возврату вызова, не в `finally`;
+- `press()` больше не перехватывает foreground после отказа гейта (ввода в чужое окно нет) и
+  отказывает при наличии `runs/opencode-control/STOP`.
+
+Проверка: **805 OK**.
 <!-- /re-report -->

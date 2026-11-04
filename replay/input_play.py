@@ -1191,7 +1191,13 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                   'speaker label are heuristics; native dialogue display and '
                   'VM behavior are UNKNOWN.'),
             wraplength=max(260, frame_width))
-        status_label.pack()
+        # The status line NAMES the effect of a reply, so it must stay inside the
+        # window. Packed after the (much taller) image it was pushed past the
+        # window bottom — and the window is already taller than a 1080p screen, so
+        # the effect line was not visible at all (found at 1646: the label reported
+        # `winfo_ismapped() == False` and no screenshot showed the line). Packing
+        # it FIRST at the top keeps it inside the visible area at every scale.
+        status_label.pack(side='top', fill='x', before=label, anchor='w')
     elif dialogue_pages:
         dialogue_notice_label = tkinter.Label(
             details_parent if display_fit_mode else root,

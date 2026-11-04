@@ -1,0 +1,35 @@
+{
+ "cycle": "RE-C150",
+ "iteration": 1646,
+ "revision": 4,
+ "group": 2,
+ "kind": "r4-status-line-was-invisible-real-layout-defect",
+ "recorded_utc": "2026-11-04T16:37:38+00:00",
+ "outcome": "COMPLETED",
+ "change": "The r4 review was right that the screenshot did not show the effect line — because the port viewer NEVER showed it: the status label was packed after the image and landed past the window bottom. The line is now packed first at the top and is visibly inside the window at every phase.",
+ "measured": {
+  "defect": "`status_label.pack()` placed the label after the (much taller) image; the label reported `winfo_ismapped() == False`, `winfo_width() == 1` and sat at y=1083 while the window client area ended at 1061. At scale 2 and scale 1 alike the window is taller than a 1080p screen, so the effect line was never on screen",
+  "fix": "`status_label.pack(side='top', fill='x', before=label, anchor='w')` — packed BEFORE the image so it always occupies visible space",
+  "displayed_now": "label mapped True at bbox [20, 43, 1444, 21]; the window screenshot's top row carries 29440 ink pixels, identical to the label's own crop",
+  "per_phase_text_proven": "the status crops differ by phase: after_p 88cf699f…, after_reply 546d5a85…, after_reopen 88cf699f… (same page again), after_dismiss 5814525c…",
+  "retained_this_run": "startup {level l93_4, scale 2, argv []}; settled state per phase (player cell [103,122]); live views (offered replies [10086,568]; placed_close with [['soul_povtor',2.0]]); 6 window screenshots + 4 status crops; `alive_after_quit {before true, after false}`; `mainloop_returned` set only from the call's own return",
+  "input_safety": "`press()` now refuses without reacquiring the foreground when the gate fails (nothing is delivered into another window), and refuses when `runs/opencode-control/STOP` exists",
+  "harness_fix": "the first attempt hung because every tick scanned `gc.get_objects()`; the Player object is cached once",
+  "errors": "[]"
+ },
+ "product": {
+  "change": "replay/input_play.py — the PORT_ONLY status label is packed first at the top of the window",
+  "test_note": "no suite test: the defect is a Tk layout fact (unmapped label), and the suite has no Tk surface test for it; it is proven by the live run's mapped/bbox/ink measurements",
+  "floors_note": "unchanged (805 total)"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 805 tests OK",
+  "slice": "not re-run (layout-only change; the suite covers the render paths)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1646,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
