@@ -1,12 +1,18 @@
-<!-- re-reports {"cycle_id":"RE-C150","revision":2,"review_baseline":1641,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C150","revision":3,"review_baseline":1644,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C150 r2/G2/N3, same ordinary l93_4 movement-to-dialogue outcome; original baseline1638, review baseline1641, starts3/10 preserved (1639 COMPLETED,1640 PARTIAL,1641 COMPLETED), interval0/3, next1642, review after1644 at latest or early on achieved acceptance. r1 superseded, cycle open; no unfinished/failed/interrupted starts, no report reset or closed-cycle reporter.
+RE-C150 r3/G2/N3, same ordinary l93_4 movement-to-dialogue outcome; original baseline1638, review baseline1644, starts6/10 preserved (1639 COMPLETED,1640 PARTIAL,1641 COMPLETED,1642 COMPLETED,1643 COMPLETED,1644 PARTIAL), interval0/3, next1645, review after1647 at latest or early on achieved acceptance. r1/r2 superseded, cycle open; no unfinished/failed/interrupted/research-only starts, report reset or closed-cycle reporter.
 
 RE-C149 CLOSED COMPLETED finalr2, full range1635–1638, four starts/10, final interval1/1:1635/1636 PARTIAL,1637/1638 COMPLETED. Final r2 plan, full pre-reset REPORTS and four canonical bodies were byte-verified under `reviews/archive/RE-C149/` before this reset. Earlier r1 revision archives remain unchanged.
 
 Review `reviews/review-RE-C149-r2.md`; closure `reviews/transitions/RE-C149-r2-to-RE-C150.json`; separate ready receipt LAST `reviews/transitions/RE-C149-r2-to-RE-C150.receipt.json`. Parent verifies/activates the receipt and completes/acknowledges one verified C149 reporter before1639. This header does not activate the successor or acknowledge reporting.
+
+## Current r3 review interpretation (canonical bodies below unchanged)
+
+Review `reviews/review-RE-C150-r2.md` chooses revise_approach, acceptance_met:false. 1643 supports real Win32 delivery, guardian arrival/status close, continued reopen/dismiss and q delivery. It retains no window screenshot, current offered568/live overrides, displayed intermediate/settled join or durable root/mainloop-return result; root-alive is appended after the final write. 1642 restores specialized l1_3/rl_5 routing structurally, without a new dynamic resume certification. 1644 remains PARTIAL and outside C150 acceptance; the second anchor is not the reason for revision. Preserve every canonical outcome/body below; correct interpretations in STATE, not history.
+
+Verbatim r2 plan/pre-revision REPORTS/disposition under `reviews/archive/RE-C150/`; recovery `reviews/transitions/RE-C150-r2-to-r3.pre-revision.json`; ready revision receipt LAST `reviews/transitions/RE-C150-r2-to-r3.json`. Parent verifies authentic completed bridge, verify-revision/revise, not activate. No report reset or reporter; all six starts retained.
 
 ## Current r2 review interpretation (canonical bodies below unchanged)
 
@@ -196,4 +202,35 @@ topmost, `SetForegroundWindow`, и **гейт**: `GetForegroundWindow()` обя�
 вне приёмки C150.
 
 Продукт не менялся; последний полный прогон 805 OK.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1645, "iteration_id": "Iteration1645", "cycle_id": "RE-C150", "started_utc": "2026-11-04T15:54:13.660362+00:00"} -->
+
+<!-- re-report {"iteration": 1645, "iteration_id": "Iteration1645", "cycle_id": "RE-C150", "outcome": "completed", "body_sha256": "cf04b3169dee7b88a7f6a671387cff42b7b9fc4971b412578ade028ea6f94056"} -->
+# Iteration1645 — RE-C150 r3 (скриншоты, живой вид и наблюдение выхода — в одном прогоне)
+
+Обзор r2 требовал, чтобы прогон **сохранял**, а не только печатал: скриншоты ходьбы и фаз, текущие
+предложенные ответы и получившийся вид/переопределения, и долговечное наблюдение уничтожения root и
+возврата mainloop.
+
+## Что сохранено (реальный Win32 ввод, каждый пресс под гейтом foreground)
+
+| фаза | наблюдение |
+|---|---|
+| walk_mid / walk_settled | скриншоты `window-walk_mid.png`, `window-walk_settled.png`; 49 настоящих нажатий до (103,122) |
+| after_p | живой вид: `kind=placed_dialogue`, страница 10082, **reply_keys [10086, 568]**, записей нет |
+| after_reply | живой вид: `kind=placed_close`, **state_writes [['soul_povtor', 2.0]]**; статус `placed dialogue: reply closed the conversation and 1 variable write(s): soul_povtor=2` |
+| after_reopen | та же страница и те же ответы |
+| after_dismiss | статус `PORT_ONLY placed dialogue dismissed` |
+| after_quit | `alive_after_quit {before: true, after: false}`, `mainloop_returned: true` |
+
+Шесть PNG (1444×1061) различимы по содержимому: средняя яркость 36,3 при открытом окне диалога против
+38,0 без него — то есть это не пустые кадры.
+
+## Исправление harness
+
+Первая попытка зависла: каждый тик сканировал `gc.get_objects()` в поисках `Player`. Объект теперь
+кэшируется один раз.
+
+`errors: []`. Продукт не менялся; последний полный прогон 805 OK.
 <!-- /re-report -->

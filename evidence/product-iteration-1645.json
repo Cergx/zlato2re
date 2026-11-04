@@ -1,0 +1,36 @@
+{
+ "cycle": "RE-C150",
+ "iteration": 1645,
+ "revision": 3,
+ "group": 2,
+ "kind": "r3-retained-screenshots-view-overrides-and-quit-observation",
+ "recorded_utc": "2026-11-04T16:01:53+00:00",
+ "outcome": "COMPLETED",
+ "change": "One run now RETAINS the three things the r2 review said 1643 did not: same-run screenshots of the walk and every phase, the current offered replies plus the resulting live view/overrides, and a durable root-destruction/mainloop-return observation.",
+ "measured": {
+  "input": "real Win32 `keybd_event` per press, each gated on `GetForegroundWindow() == root.wm_frame()`; foreground asserted once and re-asserted only on refusal",
+  "walk": "49 real-key ticks from the PORT_ONLY start to (103,122); screenshots `window-walk_mid.png` and `window-walk_settled.png`",
+  "offered_replies": "live view after `p`: kind `placed_dialogue`, phrase 10082, reply_keys **[10086, 568]**, no writes",
+  "result": "after `2`: kind `placed_close`, state_writes **[['soul_povtor', 2.0]]**, status `placed dialogue: reply closed the conversation and 1 variable write(s): soul_povtor=2`",
+  "continued_interaction": "`p` again -> same page/replies; `Escape` -> `PORT_ONLY placed dialogue dismissed`",
+  "quit_observation": "durable in status.json: `alive_after_quit {before: true, after: false}` and `mainloop_returned: true` — the viewer's own `q` destroyed the root and the loop returned, recorded AFTER the last write",
+  "screenshots": "6 same-run PNGs (walk_mid, walk_settled, after_p, after_reply, after_reopen, after_dismiss), 1444x1061, non-degenerate (mean 36.3 with the box vs 38.0 without)",
+  "errors": "[]",
+  "harness_fix": "the first attempt hung because every tick scanned `gc.get_objects()` for the Player; the object is now cached once"
+ },
+ "product": {
+  "change": "none (verification iteration)",
+  "test_note": "no suite test (Win32 input to a Tk window)",
+  "floors_note": "unchanged (805 total)"
+ },
+ "verification": {
+  "suite": "not re-run (no product change); last full run 805 OK",
+  "slice": "not re-run (no product change)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1645,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
