@@ -1,0 +1,32 @@
+{
+ "cycle": "RE-C151",
+ "iteration": 1650,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-control-state-boundary-shared-and-executed",
+ "recorded_utc": "2026-11-04T19:11:36+00:00",
+ "outcome": "COMPLETED",
+ "change": "The control-state checks that C150 kept rewriting inside each harness are now one module (`automation/control_state.py`) with fail-closed rules, used by the retained viewer consumer, and its refusals are EXECUTED against throwaway control directories.",
+ "measured": {
+  "rules": "STOP present -> refuse; owner record missing -> refuse (an unknown owner is not the same as no owner, which was a C150 r5 gap); owner unreadable -> refuse; owner status not 'active' -> refuse; readable active owner -> admit",
+  "executed": "runs/iteration1650-c151/control_refusal.py over temp control dirs: `active owner -> admitted`; `stop marker -> refused: STOP marker present…`; `missing owner -> refused: owner record is missing…`; `unreadable owner -> refused: owner record is unreadable…`; `inactive owner -> refused: owner status is 'stopped', expected 'active'…`",
+  "consumer": "runs/iteration1649-c151/viewer_short.py now calls `read_control_state` + `require_control_ready` before its first key; the run records the live control state (`owner 01a11dde…`, status active, environment OMP) and completes the route with `errors: []`",
+  "tests": "tests/test_control_state.py 6 tests, floor 6, including one that reads the REAL control directory and asserts an owner record is present",
+  "suite": "817 OK (was 811)"
+ },
+ "product": {
+  "change": "automation/control_state.py (new), tests/test_control_state.py (new), tests/run_all.py (floor 6)",
+  "test_note": "five refusal/admit shapes pinned; the executed probe covers the same five against real directories on disk",
+  "floors_note": "new floor `test_control_state.py` 6"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 817 tests OK",
+  "slice": "not re-run (no render/evaluator change)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1650,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

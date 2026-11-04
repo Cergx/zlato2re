@@ -94,6 +94,9 @@ FLOORS = {
     # uses (refuse when not foreground, when the owner PID differs, or when the
     # owner cannot be read; admit only the expected window and owner).
     'test_input_gate.py': 6,
+    # Iteration1650: the control-state boundary (STOP, missing/unreadable
+    # owner, inactive owner) refuses; only a readable active owner admits.
+    'test_control_state.py': 6,
     'test_inventory.py': 12,
     'test_kotar_restart.py': 4,
     'test_kotar_session_checkpoint.py': 9,

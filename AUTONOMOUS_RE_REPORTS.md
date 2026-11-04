@@ -49,3 +49,47 @@ Review reviews/review-RE-C150-r5.md; closure reviews/transitions/RE-C150-r5-to-R
 `tests/test_input_gate.py` — 6 тестов (пол 6): не-foreground, нулевой foreground, чужой владелец,
 нечитаемый владелец, допуск пары, опциональность проверки владельца. Набор: **811 OK** (было 805).
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1650, "iteration_id": "Iteration1650", "cycle_id": "RE-C151", "started_utc": "2026-11-04T18:44:07.367190+00:00"} -->
+
+<!-- re-report {"iteration": 1650, "iteration_id": "Iteration1650", "cycle_id": "RE-C151", "outcome": "completed", "body_sha256": "f65ba55401da52a79ff4898b83a194df3c01c95b058ed8005cbcc14572b781b8"} -->
+# Iteration1650 — RE-C151 r1 (граница состояния управления: одна, fail-closed, отказы исполнены)
+
+Обзоры C150 повторяли один и тот же упрёк: проверки STOP/владельца писались внутри конкретного
+harness, поэтому следующий harness получал слегка другую копию. Здесь они вынесены в модуль и
+проверены исполнением.
+
+## Правила (`automation/control_state.py`)
+
+| ситуация | вердикт |
+|---|---|
+| маркер `STOP` | **отказ** (всегда) |
+| записи владельца нет | **отказ** — неизвестный владелец не то же самое, что отсутствие владельца (это был пробел C150 r5) |
+| запись нечитаема | **отказ** |
+| `status` не `active` | **отказ** |
+| читаемый активный владелец | допуск |
+
+## Исполнено (не только тесты)
+
+`runs/iteration1650-c151/control_refusal.py` строит временные каталоги управления и спрашивает ту же
+границу, что и потребитель перед первым нажатием:
+
+```
+active owner     -> admitted
+stop marker      -> refused: STOP marker present: no input is permitted
+missing owner    -> refused: owner record is missing: refusing input
+unreadable owner -> refused: owner record is unreadable (…)
+inactive owner   -> refused: owner status is 'stopped', expected 'active': refusing input
+```
+
+## Потребитель зрителя
+
+`viewer_short.py` теперь вызывает `read_control_state` + `require_control_ready` до первого нажатия и
+записывает живое состояние управления (`owner 01a11dde…`, `active`, `OMP`); прогон проходит маршрут с
+`errors: []`.
+
+## Тесты
+
+`tests/test_control_state.py` — 6 (пол 6), включая чтение **настоящего** каталога управления и
+проверку наличия записи владельца. Набор: **817 OK** (было 811).
+<!-- /re-report -->
