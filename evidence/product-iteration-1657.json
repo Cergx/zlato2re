@@ -1,0 +1,31 @@
+{
+ "cycle": "RE-C151",
+ "iteration": 1657,
+ "revision": 3,
+ "group": 2,
+ "kind": "r3-click-return-proof-and-latch-after-eligibility",
+ "recorded_utc": "2026-11-04T22:13:20+00:00",
+ "outcome": "COMPLETED",
+ "change": "The corrected click caller is proven by execution, and the terminal latch is proven to survive eligibility coming back.",
+ "measured": {
+  "click_return": "`automation.render_capture._click_client_point(own_hwnd, 20, 20, own_pid)` returned `{'client_x': 20, 'client_y': 20, 'screen_x': 88, 'screen_y': 111, 'owner_pid': 12828}` and the probe window saw exactly **1** Button-1 event; with a wrong PID the same call refused `refusing click: HWND owner is PID 12828, expected 12829`. The click is aimed at the probe's OWN window, so the real input can only land there",
+  "latch_after_return": "`viewer --intervene`: the third press refused on the foreground change, then the foreground was restored (`eligible_again: true`) and the next press was still suppressed — `keys_requested` 3, `keys_delivered` 2, refusals include `suppressed after latch: key Down (after eligibility returned)` and `suppressed after latch: key q`",
+  "tests": "`tests/test_viewer_input_consumer.py` 8 (floor 8): adds the eligibility-return case; the gate/consumer suites were re-run together (18 OK before this addition)",
+  "suite": "833 OK (was 832)"
+ },
+ "product": {
+  "change": "tools/viewer_input_consumer.py (restore-then-press probe under --intervene), tests/test_viewer_input_consumer.py, tests/run_all.py (floor 8)",
+  "test_note": "the click proof lives in runs/iteration1657-c151/click_return.py; the latch case is a permanent test",
+  "floors_note": "`test_viewer_input_consumer.py` 7 -> 8"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 833 tests OK",
+  "slice": "not re-run (no render/evaluator change)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1657,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

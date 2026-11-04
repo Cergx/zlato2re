@@ -169,6 +169,14 @@ def _run_viewer(out, record, intervene=False, require=None):
                 record['foreground_after_intervention'] = int(
                     user32.GetForegroundWindow() or 0)
             press('Up', 'key Up')
+            if intervene:
+                # Eligibility RETURNS: our window is foreground again with the
+                # right owner. The latch must still suppress everything.
+                user32.SetForegroundWindow(ctypes.c_void_p(hwnd))
+                root.update()
+                record['eligible_again'] = bool(
+                    int(user32.GetForegroundWindow() or 0) == hwnd)
+                press('Down', 'key Down (after eligibility returned)')
             record['positions'].append({'tag': 'after_short_walk', 'xy': position()})
             shot('after_walk')
             press('q', 'key q')

@@ -98,6 +98,21 @@ class ViewerInputConsumerTest(unittest.TestCase):
         self.assertIsNone(record['control_refusal'])
         self.assertGreater(record['keys_delivered'], 0)
 
+    def test_the_latch_survives_eligibility_returning(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result = subprocess.run(
+                [sys.executable, str(TOOL), 'viewer', '--intervene',
+                 '--out', tmp],
+                cwd=str(ROOT), capture_output=True, text=True, timeout=180)
+            record = json.loads(
+                (Path(tmp) / 'gate-viewer.json').read_text(encoding='utf-8'))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(record['eligible_again'])
+        self.assertTrue(record['latched'])
+        self.assertTrue(any('after eligibility returned' in r
+                            for r in record['refusals']))
+        self.assertLess(record['keys_requested'], 4)
+
     def test_the_control_state_is_read_before_any_window_is_created(self):
         record, _result, _blobs = self._run('refuse')
         self.assertIn('owner', record['control'])
