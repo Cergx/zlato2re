@@ -1,0 +1,31 @@
+{
+ "cycle": "RE-C150",
+ "iteration": 1642,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-l1_3-compatibility-risk-closed",
+ "recorded_utc": "2026-11-04T15:38:11+00:00",
+ "outcome": "COMPLETED",
+ "change": "The r1 review's compatibility risk is closed: the generic PORT_ONLY branch no longer takes l1_3 or rl_5, whose specialised `--play` branches supply inputs the generic bootstrap does not.",
+ "measured": {
+  "risk": "1640's generic branch would have taken `--play l1_3`, dropping the observed Kotar pages, the checkpoint/resume inputs and the smoke inputs; rl_5 would have lost its community movement and native snapshot",
+  "fix": "`_SPECIALISED_PLAY_LEVELS = {'l1_3','rl_5'}` and `_port_only_eligible(level, scripts_pak)` — the name test survives only as an EXCLUSION (a fact about specialised code), not as an allowlist of one lucky level",
+  "measured_gate": "l93_4 True, l3_3 True, l14_1 True, l1_3 False, rl_5 False, l10_4 False (no resolvable placed dialogue member)",
+  "test": "the capability test now pins the dispatch gate too, both directions"
+ },
+ "product": {
+  "change": "replay/input_play.py (`_SPECIALISED_PLAY_LEVELS`, `_port_only_eligible`), tests/test_placed_dialogue.py (same test extended)",
+  "test_note": "the test pins eligibility, not just the membership helper",
+  "floors_note": "unchanged (37 for test_placed_dialogue.py)"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 805 tests OK",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits": "unchanged (no evaluator change)"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1642,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

@@ -1,12 +1,18 @@
-<!-- re-reports {"cycle_id":"RE-C150","revision":1,"review_baseline":1638,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C150","revision":2,"review_baseline":1641,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C150 r1/G2/N3, ordinary l93_4 viewer-input movement to guardian and continuous placed-dialogue reply; baseline/review1638, starts0/10, interval0/3, next1639, review after1641 at latest. No starts or final reports yet.
+RE-C150 r2/G2/N3, same ordinary l93_4 movement-to-dialogue outcome; original baseline1638, review baseline1641, starts3/10 preserved (1639 COMPLETED,1640 PARTIAL,1641 COMPLETED), interval0/3, next1642, review after1644 at latest or early on achieved acceptance. r1 superseded, cycle open; no unfinished/failed/interrupted starts, no report reset or closed-cycle reporter.
 
 RE-C149 CLOSED COMPLETED finalr2, full range1635–1638, four starts/10, final interval1/1:1635/1636 PARTIAL,1637/1638 COMPLETED. Final r2 plan, full pre-reset REPORTS and four canonical bodies were byte-verified under `reviews/archive/RE-C149/` before this reset. Earlier r1 revision archives remain unchanged.
 
 Review `reviews/review-RE-C149-r2.md`; closure `reviews/transitions/RE-C149-r2-to-RE-C150.json`; separate ready receipt LAST `reviews/transitions/RE-C149-r2-to-RE-C150.receipt.json`. Parent verifies/activates the receipt and completes/acknowledges one verified C149 reporter before1639. This header does not activate the successor or acknowledge reporting.
+
+## Current r2 review interpretation (canonical bodies below unchanged)
+
+Review `reviews/review-RE-C150-r1.md` chooses revise_approach, acceptance_met:false. 1639 used synthetic Tk `event_generate`, not required real target-gated input; no-teleport movement and visible named close are supported, while post-close input and visible Quit were not exercised (`finish()` directly destroys the root). 1641 tests the packaged capability helper, not `main()` dispatch. l3_3's second anchor is outside C150 acceptance; the directly affected l1_3 startup/SDB/checkpoint/resume contract needs bounded verification before treating1640's broad branch as accepted.
+
+Verbatim r1 plan/pre-revision REPORTS and revision disposition: `reviews/archive/RE-C150/`; pre-replacement recovery: `reviews/transitions/RE-C150-r1-to-r2.pre-revision.json`; ready revision receipt LAST: `reviews/transitions/RE-C150-r1-to-r2.json`. Parent verifies completed specialist bridge and verify-revision/revise, not activate; STATE/status remain parent-owned. All start markers, canonical bodies, outcomes and original hashes below are retained verbatim.
 
 <!-- re-start {"iteration": 1639, "iteration_id": "Iteration1639", "cycle_id": "RE-C150", "started_utc": "2026-11-04T13:40:40.706403+00:00"} -->
 
@@ -96,4 +102,34 @@ placed dialogue: reply closed the conversation and 1 variable write(s): soul_pov
 Остаток цикла: живой захват второго якоря требует поиска пути в harness (жадный ход встаёт в
 коридоре `l3_3`), живые пиксели прочих якорей, нативное зерно блока потока, паритет сессии/мира —
 открыты и не заявляются сделанными.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1642, "iteration_id": "Iteration1642", "cycle_id": "RE-C150", "started_utc": "2026-11-04T15:11:04.284831+00:00"} -->
+
+<!-- re-report {"iteration": 1642, "iteration_id": "Iteration1642", "cycle_id": "RE-C150", "outcome": "completed", "body_sha256": "edf3720e2c59ad003beaa9320bba0eda3e2847f5930c4f18e8487313c16195db"} -->
+# Iteration1642 — RE-C150 r2 (риск совместимости l1_3 закрыт)
+
+Обзор r1 назвал конкретный риск: обобщённая ветка PORT_ONLY (1640) забрала бы `--play l1_3`, у
+которого есть собственная специализированная ветка — наблюдаемые страницы Котара, checkpoint/resume
+и входы smoke; `rl_5` потерял бы community-движение и нативный снимок.
+
+## Изменение
+
+- `_SPECIALISED_PLAY_LEVELS = {'l1_3', 'rl_5'}` и `_port_only_eligible(level, scripts_pak)`.
+- Проверка по имени сохранилась **только как исключение** — это факт о специализированном коде, а не
+  allowlist из одного «удачного» уровня.
+- Тест `test_port_only_is_a_level_capability` теперь закрепляет и сам гейт `--play`, в обе стороны.
+
+## Замер
+
+| уровень | eligible |
+|---|---|
+| l93_4, l3_3, l14_1 | True |
+| l1_3, rl_5 | **False** (свои ветки) |
+| l10_4 | False (нет разрешимого члена диалога) |
+
+Проверка: **805 OK**, `--slice` без изменений, разбиения не менялись.
+
+Остаток r2 из обзора: ввод должен быть настоящим target-gated (не синтетический `event_generate`),
+после закрытия — продолжение взаимодействия, и видимый Quit.
 <!-- /re-report -->

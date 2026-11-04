@@ -1,3 +1,15 @@
+# Autonomous RE global plan (RE-C150 r1 reviewed — RE-C150 r2 selected)
+
+**RE-C150 r1 → revise_approach, acceptance_met:false, cycle_closed:false, project_complete:false.** Preserve starts1639–1641 and canonical outcomes COMPLETED/PARTIAL/COMPLETED; cycle3/10, no unfinished/failed/interrupted starts. Same outcome, original baseline1638; r2/G2/N3, review baseline1641, interval0/3, next1642, review after1644 at latest or early on achieved acceptance.
+
+1639 proves no-teleport calculated movement and a visible named close through **synthetic Tk events**, not the original plan's real-input acceptance. Its harness directly destroyed the root; post-close input and visible Quit were not exercised. 1640 broadens bootstrap selection to packaged capability and permits empty heuristic text; l3_3 startup/walking measured, second anchor not reached and not part of C150 acceptance. 1641 pins helper capability for three positives/one negative (reported suite805 OK), not actual `main()` dispatch: reintroducing a name gate there would not fail the inspected test. Canonical reports remain unchanged; default corrects factual interpretation in STATE.
+
+R2 reuses the traversed l93_4 route/live-player read and existing identity-gated real input driver for startup/intermediate/settled arrival, page10082/current568, visible `soul_povtor=2`, continued input and visible Quit/cleanup. No new pathfinder or second-anchor detour. Bounded directly affected compatibility dependency: generic bootstrap selection also qualifies l1_3 per1640, while that branch drops the specialized dialogue/SDB/checkpoint/resume inputs; actual regression is unverified and must be resolved through its existing consumer, not hidden by suite success. Repair only demonstrated defects in the owning layer and exercise their real path in the same iteration.
+
+Calculated PORT_ONLY only; seed12345 is not native RNG parity. Native session/save/world parity, other live anchors and whole-project completion remain open. Optimization UNMEASURED. No user-only prerequisite or policy change; LOOP/STOP/mode/owner/input safeguards unchanged.
+
+Review `reviews/review-RE-C150-r1.md`; verbatim r1 plan/full pre-revision REPORTS/revision disposition under `reviews/archive/RE-C150/`; recovery `reviews/transitions/RE-C150-r1-to-r2.pre-revision.json`; ready revision receipt LAST `reviews/transitions/RE-C150-r1-to-r2.json`. Parent verifies authentic completed specialist execution, then verify-revision/revise; preserves STATE Iteration1641/history/lessons and aligns sole NEXT. No cycle-close activation, REPORTS reset or reporter. Prior C149 closure/reporting and all earlier verdicts remain historical and unchanged.
+
 # Autonomous RE global plan (RE-C149 finalr2 closed — RE-C150 r1 selected)
 
 **RE-C149 close COMPLETED, finalr2/G2, acceptance_met:true, cycle_closed:true, project_complete:false.** Full range1635–1638, four starts/10 (1635/1636 PARTIAL, 1637/1638 COMPLETED), final interval1/1, six ceiling starts unused. No failed/interrupted/research-only/unfinished starts. All canonical reports and final r2 plan archived verbatim; r1 revision remains historical, not a separate cycle close.

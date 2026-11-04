@@ -1501,6 +1501,15 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         self.assertTrue(input_play._has_placed_dialogue(self.scripts, 'l14_1'))
         # l10_4's people carry no resolvable placed dialogue member.
         self.assertFalse(input_play._has_placed_dialogue(self.scripts, 'l10_4'))
+        # The `--play` gate itself: levels with a specialised viewer path keep
+        # their own branch, because it supplies inputs this bootstrap does not
+        # (l1_3: observed pages + checkpoint/resume; rl_5: native snapshot and
+        # the community movement).
+        self.assertTrue(input_play._port_only_eligible('l93_4', self.scripts))
+        self.assertTrue(input_play._port_only_eligible('l3_3', self.scripts))
+        self.assertFalse(input_play._port_only_eligible('l1_3', self.scripts))
+        self.assertFalse(input_play._port_only_eligible('rl_5', self.scripts))
+        self.assertFalse(input_play._port_only_eligible('l10_4', self.scripts))
 
 
 if __name__ == '__main__':

@@ -7177,6 +7177,24 @@ def self_check(scene, out_dir=OUT_DIR):
     print('input self-check passed')
 
 
+_SPECIALISED_PLAY_LEVELS = frozenset({'l1_3', 'rl_5'})
+"""Levels whose `--play` branch supplies inputs this generic bootstrap does not.
+
+`l1_3` builds its observed Kotar pages plus the checkpoint/resume and smoke
+inputs; `rl_5` builds the community movement plus the native snapshot. Letting
+the generic PORT_ONLY branch take them would silently drop those inputs, so the
+name test that used to gate PORT_ONLY survives HERE — as an exclusion, where it
+is a fact about specialised code rather than an allowlist of one lucky level.
+"""
+
+
+def _port_only_eligible(level, scripts_pak):
+    """True when `--play <level>` should use the generic PORT_ONLY bootstrap."""
+    if str(level).casefold() in _SPECIALISED_PLAY_LEVELS:
+        return False
+    return _has_placed_dialogue(scripts_pak, level)
+
+
 def _has_placed_dialogue(scripts_pak, level):
     """True when the level's packaged scripts carry a placed dialogue member.
 
@@ -7456,7 +7474,8 @@ def main(argv=None):
         # placed dialogue gets the same placed-dialogue key. l93_4 was the first
         # such level; pinning it by name made every other anchor unreachable
         # from the viewer (found when l3_3/l14_1 refused to open a page).
-        seed = _approachable(scene) if _has_placed_dialogue(scripts, level) else None
+        seed = (_approachable(scene)
+                if _port_only_eligible(level, scripts) else None)
         if seed is not None:
             # The level-wide text candidates are a HEURISTIC list used only by
             # the `r` approach path; levels whose dialogue lives in packaged

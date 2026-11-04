@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "status": "archives_verified_before_replacement",
+  "transition_id": "RE-C150-r1-to-r2",
+  "cycle_id": "RE-C150",
+  "from_revision": 1,
+  "to_revision": 2,
+  "cycle_closed": false,
+  "baseline_iteration": 1638,
+  "old_review_baseline": 1638,
+  "next_review_baseline": 1641,
+  "old_N": 3,
+  "next_N": 3,
+  "unique_started_iterations": [
+    1639,
+    1640,
+    1641
+  ],
+  "unfinished_iterations": [],
+  "pending_review_preserved": true,
+  "report_reset": false,
+  "reporter_required": false,
+  "archives_verified_byte_identical": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C150/task-plan-r1.md",
+      "sha256": "07cc193b4cd176dafb8e71ff26cc7e6eff10e759dc5b95213029e4f607cc1df5",
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "bytes": 6630
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C150/iteration-reports-before-r2.md",
+      "sha256": "9ea8b099fff36491c8fccaa7db622047812b7d2a08b6714d3e21b1a63e369936",
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "bytes": 8125
+    }
+  ]
+}

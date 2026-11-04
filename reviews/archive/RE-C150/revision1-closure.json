@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "kind": "superseded_plan_revision",
+  "cycle_id": "RE-C150",
+  "from_revision": 1,
+  "to_revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1638,
+  "old_review_baseline": 1638,
+  "new_review_baseline": 1641,
+  "old_N": 3,
+  "new_N": 3,
+  "iteration_range": [
+    1639,
+    1641
+  ],
+  "cycle_started_iterations": 3,
+  "unique_started_iterations": [
+    1639,
+    1640,
+    1641
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "unfinished_iterations": [],
+  "canonical_reports": [
+    {
+      "iteration": 1639,
+      "iteration_id": "Iteration1639",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "cef2ade8c1513136bff3b839fb52056402360b2f4c9009e24201e75362f94a00"
+    },
+    {
+      "iteration": 1640,
+      "iteration_id": "Iteration1640",
+      "cycle_id": "RE-C150",
+      "outcome": "partial",
+      "body_sha256": "58028d7bef0448c75bafbbf5bf15ce5f78f9930c2cdda64f2f17f736d31c566b"
+    },
+    {
+      "iteration": 1641,
+      "iteration_id": "Iteration1641",
+      "cycle_id": "RE-C150",
+      "outcome": "completed",
+      "body_sha256": "e36fae1de37439713ce03549b5bf4525b860817b06ae13ce6c781ae883fb6245"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C150/task-plan-r1.md",
+      "sha256": "07cc193b4cd176dafb8e71ff26cc7e6eff10e759dc5b95213029e4f607cc1df5"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C150/iteration-reports-before-r2.md",
+      "sha256": "9ea8b099fff36491c8fccaa7db622047812b7d2a08b6714d3e21b1a63e369936"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "1639 demonstrates no-teleport movement and named close through synthetic Tk events, not the required target-gated real input; post-close input and visible Quit were not exercised. Second-anchor work does not replace l93_4 acceptance."
+}

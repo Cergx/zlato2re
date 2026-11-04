@@ -1,0 +1,33 @@
+<!-- re-plan {"cycle_id":"RE-C150","revision":1,"status":"active","type":"ordinary l93_4 viewer-input movement to guardian and continuous placed-dialogue reply","global_milestone":"G2","baseline_iteration":1638,"review_baseline":1638,"N":3,"latest_review":"reviews/review-RE-C149-r2.md"} -->
+
+# RE-C150 — ordinary movement to the guardian, then placed dialogue
+
+## Outcome and accounting
+
+Reach the l93_4 guardian from the ordinary viewer startup using supported viewer controls, without teleport or movement-state injection; open page 10082 and choose reply 568 on the same live route. This is calculated PORT_ONLY movement-to-dialogue integration, not native locomotion or RNG parity.
+
+RE-C150 r1/G2/N3, baseline/review 1638, starts 0/10, interval 0/3, next 1639, mandatory review after 1641 at latest. Every unique substantive start counts, including failed, research-only or interrupted work. N is a maximum between reviews, not three compulsory microtasks. C149 CLOSED COMPLETED finalr2 at 4/10 (1635/1636 PARTIAL, 1637/1638 COMPLETED); earlier verdicts remain unchanged.
+
+## Required inputs and dependent work
+
+1. Reuse the existing l93_4 startup, Player/debug controls or the movement implementation actually selected for this scene, packaged guardian placement (103,122), existing projection/viewport helpers, placed session inputs and C149 reply/status join. Inspect `play`, `on_key`, image/ground-click dispatch and animation/state gates before choosing input. C1636's unsuccessful `gc` mover lookup is a harness limitation, not proof a mover must exist. Observe the actual live input/state transition and select a reachable approach through the existing controls. Do not repeat the stale status-coordinate heuristic or two failed strategies without a changed, source-backed reason.
+2. Correct the demonstrated blocker in the owning layer: harness if delivery/targeting/settling was wrong; product only if ordinary input exposes a product defect. Reuse existing conventions and controls; no hardcoded guardian special case, direct `Player.x/y` assignment, injected `command_screen`/step call, changed startup coordinate, scripted auto-arrival, new pathfinder or alternate movement controller. Any needed supported source/caller fix and its consumer observation belong together, not separate one-query cycles.
+3. Exercise the continuous actual Tk route: ordinary startup -> supported input movement with intermediate and settled position -> in-reach `p` -> page10082 -> current offered reply568 -> named close/effect -> continued viewer input and visible Quit. Keep artifacts under the named run and document exact event provenance, coordinates, state and screenshots. A pure/headless probe may diagnose the issue, but cannot replace the intended-consumer run.
+
+## Observable intended-consumer acceptance
+
+1. In one ordinary l93_4 viewer process at one supported declared scale, start at the configured ordinary position and reach the guardian through the existing user-facing controls. Observe at least one intermediate position and settled arrival within the existing reach predicate, joined to the displayed player position. No position assignment, startup relocation or injected movement-model call. Test harness reads may observe but not move the player.
+2. At that arrival, actual target-gated viewer input opens guardian `L93_2.P292_Chernobogs_Guardian2`, page10082 with offered reply568; selecting the current reply produces `placed_close` and the visible `placed dialogue: reply closed the conversation and 1 variable write(s): soul_povtor=2`. Join live state and screenshot in the same process. Keep seed12345 explicitly PORT_ONLY. C149's teleported/Tk-generated capture is reused only as a status oracle, not movement or physical-input proof.
+3. Continued ordinary viewer input after dismissal/close remains usable, and visible Quit closes the owned viewer cleanly. Preserve configured saves/resources and report input/refusal/cleanup observations honestly. If a product defect is fixed, retain a behavioral regression for the observed failure where practical and verify the changed actual path; no source-inspection or wiring-only permanent test.
+
+## Verification and boundaries
+
+Use the selected native driver's existing ownership and STOP/mode gates; no second primary, new driver or role-route change. Before foreground input read live operator/owner/mode/intervention state and use existing target-identity-gated real input. Synthetic Tk events or callback invocation are diagnostic only and must be labelled, never presented as physical input. Stop input on identity change or user intervention. Standing authorization is not a bypass of attended-session rules; C089 clearance is not perpetual.
+
+Resolve paths through `automation.host_paths`; guard all writes inside project_root, outside authoritative/legacy roots. Runtime mutations only under `runtime/disposable/work`, never base. No native game/debugger launch is required for this port-only outcome, no protected input writes, new persistence, global policy change, unrelated process termination or save/schema changes. No native actor/AI/combat/travel work, whole movement subsystem, extra per-anchor naming captures, corpus recounts, new evaluator semantics or old-cycle recertification. Existing evidence and tests are reused; run focused checks for changed behavior and an actual consumer smoke. Optimization UNMEASURED unless a matched baseline is measured.
+
+Default may repair queries/harnesses and change in-plan methods without review. Review after three starts or early only on achieved outcome, materially invalidated route/scope, necessary protected-file change, repeated equivalent failures with no useful in-plan alternative, or immediate safety stop. At ten unique starts close honestly; do not rename an unresolved edge to reset accounting. No user-only prerequisite is currently known.
+
+## Activation and reporting handoff
+
+Review `reviews/review-RE-C149-r2.md`; C149 final plan/full reports/four canonical bodies under `reviews/archive/RE-C149/`. Closure `reviews/transitions/RE-C149-r2-to-RE-C150.json`; separate ready receipt LAST `reviews/transitions/RE-C149-r2-to-RE-C150.receipt.json`. Parent verifies authentic completed specialist execution and receipt, aligns sole STATE/NEXT at Iteration1638, then activates the **receipt**, not the closure. One verified C149 @task reporter from `reviews/archive/RE-C149/reporter-inputs.json`, with fresh parent-clock recorded_utc and acknowledged completion, is required before1639. Reviewer does not activate, dispatch, edit STATE/status/RESULTS_RU/product/evidence, stage or commit.
