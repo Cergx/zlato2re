@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C149",
+  "iteration_range": [
+    1635,
+    1638
+  ],
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "archived_plan": "reviews/archive/RE-C149/task-plan-r2.md",
+  "archived_plan_sha256": "73bbb826357f86886495d3f890acddbe95b7b972086d8d5170f4cbf033c13ec5",
+  "archived_reports": "reviews/archive/RE-C149/iteration-reports.md",
+  "archived_reports_sha256": "5082c9ff1a85e2fd4013a1743de06ba9e03304af2bc96b5d9efb726dc2793d16",
+  "canonical_report_bodies": [
+    "reviews/archive/RE-C149/iteration1635-report.md",
+    "reviews/archive/RE-C149/iteration1636-report.md",
+    "reviews/archive/RE-C149/iteration1637-report.md",
+    "reviews/archive/RE-C149/iteration1638-report.md"
+  ],
+  "review": "reviews/review-RE-C149-r2.md",
+  "closure": "reviews/transitions/RE-C149-r2-to-RE-C150.json",
+  "closure_sha256": "6a6b201e460456a0e4f1088758385114c70cbbfb07eb48772c13aa12a0bacca2",
+  "transition_receipt": "reviews/transitions/RE-C149-r2-to-RE-C150.receipt.json",
+  "evidence": [
+    "evidence/product-iteration-1635.json",
+    "evidence/product-iteration-1636.json",
+    "evidence/product-iteration-1637.json",
+    "evidence/product-iteration-1638.json"
+  ],
+  "capture": [
+    "runs/iteration1637-c149/status.json",
+    "runs/iteration1637-c149/window.png",
+    "runs/iteration1637-c149/live_status_capture.py"
+  ],
+  "activation_gate": "Parent verifies authentic completed reviewer bridge and verify-transition, aligns STATE1638 and activates .receipt.json. Exactly one verified existing re-results-reporter @task for the genuine C149 close; none for superseded r1 revision. Acknowledge before1639.",
+  "recorded_utc_source": "Fresh parent-clock UTC supplied immediately before dispatch; reporter uses it verbatim, never closure/review time.",
+  "ownership": "Only RESULTS_RU and reporter-owned temporary artifacts; no implementation/evidence/STATE/status/plans/runtime or other agents.",
+  "required_report_content": [
+    "RE-C149 CLOSED COMPLETED finalr2/G2, full1635-1638 range, four starts/10:1635/1636 PARTIAL,1637/1638 COMPLETED; all canonical starts/bodies preserved, six ceiling starts unused.",
+    "1635 fixed real --play UnboundLocalError masked by --slice;1636 harness movement attempts did not establish locomotion;1637 captured live guardian page10082 and close with soul_povtor=2 after declared teleport using synthetic Tk p/2 events, and supplied declared PORT_ONLY seed12345 to both live placed paths.",
+    "1638 extracted placed_reply_status used by live handler and pinned the exact captured close/effect string through seeded packaged stored view/reply568; reported suite804 OK, module floor35->36, slice unchanged, evaluator splits unchanged/not recounted. Reviewer did not rerun tests or runtime.",
+    "Close against r2 residual, not original all-anchor scope. One live anchor, teleport, synthetic Tk events do not prove ordinary locomotion or physical keyboard delivery. Other anchors/native thread RNG/native session/save/world parity remain open; recorded tribe/person effects are not new modelling. No new native gameplay system; calculated PORT_ONLY only; whole project/G2 incomplete; optimization unmeasured.",
+    "Successor C150 r1/G2/N3 is distinct ordinary-input movement from startup to guardian then continuous page/reply/effect route without teleport or injected movement. Baseline/review1638, next1639, review by1641. Review reference required; no user-only action currently needed."
+  ],
+  "suggested_user_check": "When safe in the ordinary port viewer, observe the named close; do not claim the C149 teleported capture demonstrates walking. No user action required to unblock successor."
+}

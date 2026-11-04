@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "genuine_cycle_close",
+  "transition_id": "RE-C149-r2-to-RE-C150",
+  "decision": "close_completed",
+  "closed_cycle": "RE-C149",
+  "next_cycle": "RE-C150",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "cycle_remains_open": false,
+  "project_complete": false,
+  "current_revision": 2,
+  "final_revision": 2,
+  "baseline_iteration": 1634,
+  "review_baseline": 1637,
+  "iteration_range": [
+    1635,
+    1638
+  ],
+  "cycle_started_iterations": 4,
+  "cycle_started_iteration_ids": [
+    1635,
+    1636,
+    1637,
+    1638
+  ],
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1638
+  ],
+  "counted": "4/10",
+  "interval": "1/1",
+  "reviewed_iterations": [
+    1635,
+    1636,
+    1637,
+    1638
+  ],
+  "archived_reports": [
+    "reviews/archive/RE-C149/iteration1635-report.md",
+    "reviews/archive/RE-C149/iteration1636-report.md",
+    "reviews/archive/RE-C149/iteration1637-report.md",
+    "reviews/archive/RE-C149/iteration1638-report.md"
+  ],
+  "review_path": "reviews/review-RE-C149-r2.md",
+  "review_sha256": "febe1c0354947636245de546682976ea5feffdf617ceb0a2c4e2710cbfa0e4c9",
+  "next_plan_sha256": "07cc193b4cd176dafb8e71ff26cc7e6eff10e759dc5b95213029e4f607cc1df5",
+  "global_plan_sha256": "55746e5912de40fd7056be60ddb46c2284c0d8f2cd7cdd676a8f2f8186a69732",
+  "user_actions_sha256": "3c6ac294c0ebb5678f79f3ac6f9ae45a707147b4ce5882bae47cc0671c2a10d3",
+  "reports_sha256": "11999f446c10dbfff6bb670e55b77f16a1fef6c803713f7bdf5a64f58196dba8",
+  "closure_path": "reviews/transitions/RE-C149-r2-to-RE-C150.json",
+  "closure_sha256": "6a6b201e460456a0e4f1088758385114c70cbbfb07eb48772c13aa12a0bacca2",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C149/task-plan-r2.md",
+      "sha256": "73bbb826357f86886495d3f890acddbe95b7b972086d8d5170f4cbf033c13ec5"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C149/iteration-reports.md",
+      "sha256": "5082c9ff1a85e2fd4013a1743de06ba9e03304af2bc96b5d9efb726dc2793d16"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/transitions/RE-C149-r2-to-RE-C150.json",
+      "sha256": "6a6b201e460456a0e4f1088758385114c70cbbfb07eb48772c13aa12a0bacca2"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C149/reporter-inputs.json",
+  "reporter_inputs_sha256": "aa6be25bae77f8934f201ac631ef826d71902f64ed1168a4281bbae20e8d0398",
+  "next_cycle_metadata": {
+    "cycle_id": "RE-C150",
+    "revision": 1,
+    "status": "active",
+    "type": "ordinary l93_4 viewer-input movement to guardian and continuous placed-dialogue reply",
+    "global_milestone": "G2",
+    "baseline_iteration": 1638,
+    "review_baseline": 1638,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C149-r2.md"
+  },
+  "next_iteration": 1639,
+  "activation_owner": "default only after bridge verification and verify-transition; pass this .receipt.json, not the closure JSON",
+  "user_only_blocker": null,
+  "reviewer_did_not_activate_revise_dispatch_start_test_build_commit": true,
+  "verification": "Read-only code/capture review; guarded destinations; verbatim archive byte comparisons; canonical body, archive and closure SHA256 checks; successor metadata/empty accounting checks. Parent must run workflow/evidence commands after owners finish."
+}

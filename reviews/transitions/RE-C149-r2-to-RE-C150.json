@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C149",
+  "final_revision": 2,
+  "status": "completed",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1634,
+  "review_baseline": 1637,
+  "review_budget": 1,
+  "iteration_range": [
+    1635,
+    1638
+  ],
+  "cycle_started_iterations": 4,
+  "cycle_started_iteration_ids": [
+    1635,
+    1636,
+    1637,
+    1638
+  ],
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1638
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 6,
+  "iterations": [
+    1635,
+    1636,
+    1637,
+    1638
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1635,
+      "iteration_id": "Iteration1635",
+      "cycle_id": "RE-C149",
+      "started_utc": "2026-11-04T11:13:16.342463+00:00"
+    },
+    {
+      "iteration": 1636,
+      "iteration_id": "Iteration1636",
+      "cycle_id": "RE-C149",
+      "started_utc": "2026-11-04T11:50:53.282296+00:00"
+    },
+    {
+      "iteration": 1637,
+      "iteration_id": "Iteration1637",
+      "cycle_id": "RE-C149",
+      "started_utc": "2026-11-04T11:55:00.850606+00:00"
+    },
+    {
+      "iteration": 1638,
+      "iteration_id": "Iteration1638",
+      "cycle_id": "RE-C149",
+      "started_utc": "2026-11-04T13:02:34.423512+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1635,
+      "iteration_id": "Iteration1635",
+      "cycle_id": "RE-C149",
+      "outcome": "partial",
+      "body_sha256": "b52246efaa7efbec8f2f41c8d27f1b1f402671ea87c505857cab453467d6e238"
+    },
+    {
+      "iteration": 1636,
+      "iteration_id": "Iteration1636",
+      "cycle_id": "RE-C149",
+      "outcome": "partial",
+      "body_sha256": "9cc268ff407d64c2b85083542b7e329c1442a0f184a611bfcb3e0a36a5a8b01b"
+    },
+    {
+      "iteration": 1637,
+      "iteration_id": "Iteration1637",
+      "cycle_id": "RE-C149",
+      "outcome": "completed",
+      "body_sha256": "26dbf8f5356637481e33c90a06fed0936a374722d65075c3e5617bb9d3d45a7a"
+    },
+    {
+      "iteration": 1638,
+      "iteration_id": "Iteration1638",
+      "cycle_id": "RE-C149",
+      "outcome": "completed",
+      "body_sha256": "903fc311a907d764c0975de48e77bc37c233b51b16245bf257373011b5487bdf"
+    }
+  ],
+  "partial_iteration_ids": [
+    1635,
+    1636
+  ],
+  "completed_iteration_ids": [
+    1637,
+    1638
+  ],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "archived_reports": [
+    "reviews/archive/RE-C149/iteration1635-report.md",
+    "reviews/archive/RE-C149/iteration1636-report.md",
+    "reviews/archive/RE-C149/iteration1637-report.md",
+    "reviews/archive/RE-C149/iteration1638-report.md"
+  ],
+  "archived_report_hashes": {
+    "reviews/archive/RE-C149/iteration1635-report.md": "37ac8f41dd8777b56b5696e0443ac17f116cfa2ef9dd4f439707f43a116b40cd",
+    "reviews/archive/RE-C149/iteration1636-report.md": "017ee69fd173218b333fd57cb8fd4c36f9d8ca41c0454f8d62c99c4bdbe687b3",
+    "reviews/archive/RE-C149/iteration1637-report.md": "431345fe5bae09e7dbae7b382ff6e8339d3439c00e14ddc5cccaf4af091d5655",
+    "reviews/archive/RE-C149/iteration1638-report.md": "d3d41acaec838d76d8adfe83affc0794013932f4fa5b3a1ef9fa4e195ad62d11"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C149/task-plan-r2.md",
+      "sha256": "73bbb826357f86886495d3f890acddbe95b7b972086d8d5170f4cbf033c13ec5"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C149/iteration-reports.md",
+      "sha256": "5082c9ff1a85e2fd4013a1743de06ba9e03304af2bc96b5d9efb726dc2793d16"
+    }
+  ],
+  "review_path": "reviews/review-RE-C149-r2.md",
+  "outcome": "Live Tk close/effect status for l93_4 guardian reply568 captured in1637 after declared teleport and synthetic Tk events;1638 reproduces that exact string through the seeded packaged stored view and the extracted composer used by the handler. Both r2 acceptance items met. Reported suite804 OK, floor36, slice/splits unchanged; not rerun by reviewer.",
+  "limits": [
+    "One teleported live anchor, not locomotion or physical-input proof",
+    "Other-anchor live pixels not captured",
+    "Seed12345 is a declared PORT_ONLY convention, not native thread RNG state",
+    "Headless test does not independently execute both nested live handlers",
+    "Tribe/person parameters recorded, not modelled; native session/save/world parity open"
+  ],
+  "optimization": "UNMEASURED; no matched baseline or proxy",
+  "successor_cycle": "RE-C150",
+  "successor_is_distinct": true,
+  "successor_type": "ordinary l93_4 viewer-input movement to guardian and continuous placed-dialogue reply",
+  "activation_owner": "default after authentic bridge and verify-transition; reviewer does not activate",
+  "ready_receipt_path": "reviews/transitions/RE-C149-r2-to-RE-C150.receipt.json"
+}
