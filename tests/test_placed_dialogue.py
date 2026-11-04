@@ -868,5 +868,38 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         self.assertEqual(view_effects({})['audio_commands'], ())
 
 
+    def test_a_recorded_quest_request_reaches_the_view(self):
+        """The hermit's reply defers a quest stage; the actual view must carry it.
+
+        `l91` (52,31) `l91.p216_fisherman_hermit` reply 15869 leads to page 6626
+        and records `{'command_id': 0x07000001, 'reference': 'amulet',
+        'stage_reference': 'amulet_3'}`. The corpus has exactly one such command,
+        so this anchor is the whole family.
+        """
+        from dialogue_entry import configured_session_inputs, level_person_names
+
+        session = configured_session_inputs('RL_5')
+        kwargs = dict(person_parameters=self.parameters,
+                      item_counts=self.counts,
+                      level_persons=level_person_names(self.levels),
+                      dialog_enabled={2: 100.0}, day_night=1.0,
+                      random_seed=12345, days_from_beginning=410732.0,
+                      hero_sheet_parameters=session['hero_sheet_parameters'],
+                      item_grants=session['item_grants'])
+        first = open_placed_dialogue(self.levels, self.scripts, self.texts,
+                                     'l91', (52, 31), self.save_rows, **kwargs)
+        self.assertEqual(first['phrase_key'], 15868)
+        self.assertEqual(first['deferred_commands'], ())
+        second = open_placed_dialogue(
+            self.levels, self.scripts, self.texts, 'l91', (52, 31),
+            self.save_rows, state_overrides=choose_placed_reply(first, 15869),
+            **kwargs)
+        self.assertEqual(second['kind'], 'placed_dialogue')
+        self.assertEqual(second['phrase_key'], 6626)
+        self.assertEqual(second['deferred_commands'], (
+            {'command_id': 0x07000001, 'reference': 'amulet',
+             'stage_reference': 'amulet_3'},))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

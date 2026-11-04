@@ -10,3 +10,28 @@ Recovery: `reviews/transitions/RE-C144-r1-to-RE-C145.pre-transition.json`.
 Ready genuine-cycle receipt LAST: `reviews/transitions/RE-C144-r1-to-RE-C145.json`.
 Default verifies authentic completed bridge/verify-transition, aligns sole STATE/NEXT at 1620 preserving 1618-1620/1411/history/lessons/all accounting, activates, then ONE verified existing @task C144 reporter with fresh parent-clock UTC/unique complete result/ack BEFORE 1621. No reviewer activation/dispatch.
 C143 CLOSED PARTIAL finalr1 at 3/10 preserved; C142 CLOSED COMPLETED finalr1 preserved; C141 CLOSED COMPLETED finalr2 preserved; C140 CLOSED COMPLETED finalr1 preserved; C139 CLOSED PARTIAL finalr1 preserved; C138 CLOSED COMPLETED finalr1 preserved; C137 CLOSED COMPLETED finalr1 preserved; C136 CLOSED COMPLETED finalr1 preserved; C135 CLOSED COMPLETED finalr1 preserved; C134 CLOSED COMPLETED finalr1 preserved; C133 CLOSED COMPLETED finalr1 preserved; C132 CLOSED COMPLETED finalr1 preserved; C131 CLOSED PARTIAL finalr1 preserved; C130 CLOSED COMPLETED finalr1 preserved; C129 CLOSED COMPLETED finalr1 preserved; C128 CLOSED PARTIAL finalr1 preserved; C127 CLOSED PARTIAL finalr1 preserved; C126 CLOSED PARTIAL finalr1 preserved; C125 CLOSED PARTIAL finalr2 preserved; C124 CLOSED PARTIAL finalr5 preserved; C123 CLOSED PARTIAL finalr1 preserved; C122 CLOSED PARTIAL finalr1 preserved; C121 CLOSED COMPLETED finalr1 preserved; C120 CLOSED COMPLETED finalr1 preserved; C119 CLOSED PARTIAL finalr1 preserved; C118 CLOSED PARTIAL finalr2 preserved; C117 CLOSED PARTIAL finalr2 preserved; C116 CLOSED COMPLETED finalr1 preserved; C115 CLOSED PARTIAL finalr2 preserved; C114 CLOSED PARTIAL finalr1 preserved; C113 CLOSED PARTIAL finalr3 preserved; C112 CLOSED PARTIAL finalr1 preserved; C111 CLOSED PARTIAL finalr1 preserved; C110 CLOSED PARTIAL finalr2 preserved; C109/C108/C107/C106/C105 PARTIAL preserved; C104 COMPLETED preserved; C103 PARTIAL preserved; C102 COMPLETED preserved.
+
+<!-- re-start {"iteration": 1621, "iteration_id": "Iteration1621", "cycle_id": "RE-C145", "started_utc": "2026-11-04T00:07:16.354728+00:00"} -->
+
+<!-- re-report {"iteration": 1621, "iteration_id": "Iteration1621", "cycle_id": "RE-C145", "outcome": "completed", "body_sha256": "723ca933e9c87e4f1dd5e207d4d27ddb32cc4e0f39ba41846d652fd4f32dfa4a"} -->
+# Iteration1621 — RE-C145 r1 (the deferred quest request reaches the view)
+
+Intended: carry the corpus's single recorded deferred command to the placed consumer.
+
+Actual:
+- anchor: `l91` (52,31) `l91.p216_fisherman_hermit`, reply **15869** → page **6626**, record
+  `{'command_id': 0x07000001, 'reference': 'amulet', 'stage_reference': 'amulet_3'}`.
+- `view_effects` now publishes `deferred_commands` (dicts only); both `placed_dialogue_view` and the
+  reply-close builder carry it, and a close whose **only** recorded effect is a deferred request now
+  yields a `placed_close` instead of `None`.
+- verified against the **actual view**: `open_placed_dialogue('l91', (52,31),
+  state_overrides=choose_placed_reply(first, 15869))` returns `kind='placed_dialogue'`, page 6626,
+  with that exact tuple; the initial page 15868 carries an **empty** tuple, so the field is present
+  rather than missing.
+- the viewer status now names the requested stage(s), so a deferred quest is visible instead of
+  silent.
+- the corpus has exactly one such command, so this anchor is the whole family — no sampling claim
+  is being made beyond it.
+- verification: suite **791 OK** (was 790), floor 22 → 23, `--slice` unchanged, evaluator splits
+  unchanged.
+<!-- /re-report -->

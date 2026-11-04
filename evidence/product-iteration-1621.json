@@ -1,0 +1,32 @@
+{
+ "cycle": "RE-C145",
+ "iteration": 1621,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-deferred-quest-request-reaches-the-view",
+ "recorded_utc": "2026-11-04T00:37:54+00:00",
+ "outcome": "COMPLETED",
+ "change": "The corpus's single deferred quest request now reaches both placed views: `view_effects` publishes `deferred_commands`, both builders carry it, a close whose only effect is a deferred request now yields a `placed_close`, and the viewer status names the requested stage.",
+ "measured": {
+  "anchor": "`l91` (52,31) `l91.p216_fisherman_hermit` reply **15869** → page **6626**",
+  "record": "{'command_id': 117440513 (0x07000001), 'reference': 'amulet', 'stage_reference': 'amulet_3'}",
+  "actual_view": "`open_placed_dialogue('l91', (52,31), state_overrides=choose_placed_reply(first, 15869))` returns `kind='placed_dialogue'`, page 6626, `deferred_commands` equal to that record",
+  "initial_page": "page 15868 carries an empty tuple, so the field is present and empty rather than missing",
+  "corpus": "exactly one deferred command exists in the placed corpus, so this anchor is the whole family"
+ },
+ "product": {
+  "change": "replay/placed_dialogue.py `view_effects` + both view builders; replay/input_play.py status names the requested stage",
+  "test": "tests/test_placed_dialogue.py::test_a_recorded_quest_request_reaches_the_view",
+  "floors_note": "test_placed_dialogue.py 22 -> 23"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 791 tests OK (was 790)",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits_unchanged": "placed entry 352 pages with zero refusals; reply 268 pages / 338 closes / 0 refusals / 1 no-page"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1621,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

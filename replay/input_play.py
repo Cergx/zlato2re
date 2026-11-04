@@ -4544,6 +4544,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if next_view.get('party_commands'):
                 notes.append('%d party change(s)' % len(
                     next_view['party_commands']))
+            if next_view.get('deferred_commands'):
+                stages = [str(command.get('stage_reference'))
+                          for command in next_view['deferred_commands']]
+                notes.append('%d deferred quest request(s): %s'
+                             % (len(stages), ', '.join(stages)))
             state['placed_view'] = next_view
             state['placed_error'] = None
             audio_note = play_view_audio(next_view)
