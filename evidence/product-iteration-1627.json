@@ -1,0 +1,31 @@
+{
+ "cycle": "RE-C146",
+ "iteration": 1627,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-views-carry-writes-and-the-close-gate-keeps-them",
+ "recorded_utc": "2026-11-04T06:33:52+00:00",
+ "outcome": "COMPLETED",
+ "change": "A real defect found by the r2 plan's 'verify against the stored view': the VIEW did not carry `state_writes`, so the viewer's own reply path carried nothing — 1624's tests passed only because they called `choose_placed_reply` on the PAGE. Both view builders now carry `state_writes`, and a close whose only effect is a write stays a `placed_close` instead of None.",
+ "measured": {
+  "defect": "`open_placed_dialogue('l1_3', (276,114))` returned a view WITHOUT `state_writes`, and `choose_placed_reply(view, 2063)` gave only `{'LastPhrase': 2061.0, 'LastAnswer': 2063.0}`",
+  "after": "the view carries `(('item', 0.0), ('intel', 9.0))` and the re-entry is `{'LastPhrase': 2061.0, 'LastAnswer': 2063.0, 'item': 0.0, 'intel': 9.0}`",
+  "close_gate": "`l2_2` `P72_Alfey` reply 13764 closes with no phrase and records `L23_alfey_povtor = 3.0`; it now returns a `placed_close` view carrying that write instead of None",
+  "meaning": "the write-carrying shipped in 1624 was inert on the real path; the 1625/1626 counts were measured through the page, so they describe the model rather than the viewer"
+ },
+ "product": {
+  "change": "replay/placed_dialogue.py: both view builders carry `state_writes`; the close gate includes them",
+  "test": "tests/test_placed_dialogue.py::test_the_stored_view_carries_the_writes_into_the_reentry (new) and the close-case pin in ::test_the_reply_closes_or_reenters_through_the_same_path updated to the measured `placed_close`",
+  "floors_note": "test_placed_dialogue.py 27 -> 28"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 796 tests OK (was 795)",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits": "entry half 352 pages / 857 with zero refusals; reply half 269/338/0/0"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1627,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

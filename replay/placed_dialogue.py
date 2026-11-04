@@ -142,6 +142,7 @@ def placed_dialogue_view(level_entry, page, texts):
         'party_commands': effects['party_commands'],
         'audio_commands': effects['audio_commands'],
         'deferred_commands': effects['deferred_commands'],
+        'state_writes': effects['state_writes'],
         'person_id': level_entry['person_id'],
         'display_name': level_entry['display_name'],
         'dialogue_member': level_entry['dialogue_member'],
@@ -221,7 +222,7 @@ def open_placed_dialogue(levels_pak, scripts_pak, texts, level, position,
         effects = view_effects(page)
         if not (effects['trade_panel_requested'] or effects['item_commands']
                 or effects['party_commands'] or effects['audio_commands']
-                or effects['deferred_commands']):
+                or effects['deferred_commands'] or effects['state_writes']):
             return None
         return {
             'kind': 'placed_close',
@@ -238,6 +239,7 @@ def open_placed_dialogue(levels_pak, scripts_pak, texts, level, position,
             'party_commands': effects['party_commands'],
             'audio_commands': effects['audio_commands'],
             'deferred_commands': effects['deferred_commands'],
+            'state_writes': effects['state_writes'],
             'policy': 'PORT_ONLY calculated placed dialogue; the trade request is '
                       'recorded, the native trade window is not modelled.',
         }

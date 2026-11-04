@@ -164,11 +164,14 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         _delivery, result = present_placed_dialogue(presentation, delivery, second)
         self.assertEqual(result, 'DISPLAYED')
 
-        # Reply 13764 carries a close request and no phrase, so there is no page
-        # and the opener answers None — the viewer's "the reply closed the
-        # conversation" branch. A close that also recorded `RS_PassToTradePanel`
-        # returns a `placed_close` view instead, which the trade preview test pins.
-        self.assertIsNone(self.open(choose_placed_reply(first, 13764)))
+        # Reply 13764 closes with no phrase and records a variable write
+        # (`L23_alfey_povtor = 3.0`), so since iteration 1627 the close gate keeps
+        # it as a `placed_close` view instead of answering None. The write travels
+        # in the view, which is what the reply handler's status names.
+        close = self.open(choose_placed_reply(first, 13764))
+        self.assertEqual(close['kind'], 'placed_close')
+        self.assertEqual(close['phrase_key'], None)
+        self.assertEqual(close['state_writes'], (('L23_alfey_povtor', 3.0),))
 
 
     def test_the_viewer_forwards_the_random_stream_source(self):
@@ -1104,6 +1107,33 @@ class TestPlacedDialogueViewer(unittest.TestCase):
             self.scripts, entry, self.save_rows,
             state_overrides=choose_placed_reply(first, 2672), **common)
         self.assertEqual(second['phrase_key'], 2673)
+
+
+    def test_the_stored_view_carries_the_writes_into_the_reentry(self):
+        """The ACTUAL viewer path: open a view, reply through it, get the writes.
+
+        1624's tests called `choose_placed_reply` on the PAGE, which has
+        `state_writes`; the stored VIEW did not, so the real handler carried
+        nothing. `l1_3` (276,114) page 2061 is the anchor: the view now carries
+        `(('item', 0.0), ('intel', 9.0))` and the reply re-entry includes both.
+        """
+        from dialogue_entry import (configured_session_inputs, hero_item_counts,
+                                    level_person_names)
+
+        session = configured_session_inputs('RL_5')
+        view = open_placed_dialogue(
+            self.levels, self.scripts, self.texts, 'l1_3', (276, 114),
+            self.save_rows, person_parameters=self.parameters,
+            item_counts=self.counts, level_persons=self.persons,
+            dialog_enabled={2: 100.0}, day_night=1.0, random_seed=12345,
+            days_from_beginning=410732.0,
+            hero_sheet_parameters=session['hero_sheet_parameters'],
+            item_grants=session['item_grants'])
+        self.assertEqual(view['phrase_key'], 2061)
+        self.assertEqual(dict(view['state_writes']), {'item': 0.0, 'intel': 9.0})
+        reentry = choose_placed_reply(view, 2063)
+        self.assertEqual(reentry['item'], 0.0)
+        self.assertEqual(reentry['intel'], 9.0)
 
 
 if __name__ == '__main__':

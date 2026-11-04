@@ -1,7 +1,8 @@
-<!-- re-reports {"cycle_id":"RE-C146","revision":1,"review_baseline":1623,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C146","revision":2,"review_baseline":1626,"N":2} -->
 
 # Active autonomous RE iteration reports
 
+C146 r2/G2/N2 (one recorded placed state write carried through both viewer views and named in the reply-handler status, verified against the stored viewer view), original baseline 1623, review baseline 1626; counted 3/10, interval 0/2, next 1627/review by 1629, hard 10. r1 inputs of C146 archived BEFORE this in-cycle revision: superseded r1 plan `reviews/archive/RE-C146/task-plan-r1.md`, pre-revision reports `reviews/archive/RE-C146/iteration-reports-before-r2.md`, disposition `reviews/archive/RE-C146/revision1-closure.json` (cycle_closed:false). Review: `reviews/review-RE-C146-r1.md` (revise_approach, cycle open). No REPORTS reset by reviewer beyond this r2 metadata; 1624 COMPLETED, 1625 COMPLETED, 1626 COMPLETED preserved verbatim below and in the archives with their body_sha256/started_utc markers.
 C146 r1/G2/N3 (placed state-write visibility — carry one recorded state write to a visible consumer), baseline 1623, review baseline 1623; counted 0/10, interval 0/3, next 1624/review by 1627, hard 10. r1 inputs of C145 archived BEFORE the genuine-cycle close: final r1 plan `reviews/archive/RE-C145/task-plan-r1.md`, all three reports `reviews/archive/RE-C145/iteration-reports-before-close.md`, disposition `reviews/archive/RE-C145/closure.json` (cycle_closed:true). Review: `reviews/review-RE-C145-r1.md` (close_partial, cycle closed). No REPORTS reset by reviewer beyond this next-cycle header; 1621 COMPLETED, 1622 COMPLETED, 1623 COMPLETED preserved verbatim in the archives with their body_sha256/started_utc markers.
 C145 CLOSED PARTIAL finalr1 at 3/10, acceptance_met:false (1621 names the l91 hermit 15869 → 6626 amulet/amulet_3 record at the evaluator and carries it to both views — suite 791 OK; 1622 consumes it through QuestRegistrations.enqueue — suite 792 OK; 1623 builds the real packaged quest surface so the fresh-session answer is the rule's own refused-by-name — suite 792 OK; seven ceiling starts unused).
 Review: reviews/review-RE-C145-r1.md.
@@ -84,4 +85,35 @@ Actual:
   zero refusals, reply half 269/338/0/0.
 
 Interval 3/3: review due at this boundary.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1627, "iteration_id": "Iteration1627", "cycle_id": "RE-C146", "started_utc": "2026-11-04T06:02:17.095139+00:00"} -->
+
+<!-- re-report {"iteration": 1627, "iteration_id": "Iteration1627", "cycle_id": "RE-C146", "outcome": "completed", "body_sha256": "274fa95f07ab950348372121ca42139c8046c982a2c911967c5e927302c5b722"} -->
+# Iteration1627 — RE-C146 r2 (the view carries the writes; the close gate keeps them)
+
+The r2 plan's own instruction — *verify against the stored viewer view* — found a real defect.
+
+**Defect.** `view_effects` published `state_writes` and `choose_placed_reply` merged them, but neither
+view builder put the field into the view dict. So on the real path:
+`open_placed_dialogue('l1_3', (276,114))` → no `state_writes`, and
+`choose_placed_reply(view, 2063)` → `{'LastPhrase': 2061.0, 'LastAnswer': 2063.0}` only.
+1624's tests passed because they called `choose_placed_reply` on the **page**, which has the field —
+the shipped write-carrying was inert in the viewer.
+
+**Fix.**
+- both view builders now carry `state_writes`;
+- the close gate includes them, so a close whose only effect is a write stays a `placed_close`:
+  `l2_2` `P72_Alfey` reply 13764 records `L23_alfey_povtor = 3.0` and now returns a close view
+  instead of `None`.
+
+**After.**
+- view: `(('item', 0.0), ('intel', 9.0))`;
+- re-entry: `{'LastPhrase': 2061.0, 'LastAnswer': 2063.0, 'item': 0.0, 'intel': 9.0}`.
+
+The 1625/1626 counts (205 carried, 16 changed) were measured through the page, so they describe the
+model; with the view fixed the viewer now takes the same path.
+
+Verification: suite **796 OK** (was 795), floor 27 → 28, `--slice` unchanged, entry half 352/857 zero
+refusals, reply half 269/338/0/0.
 <!-- /re-report -->
