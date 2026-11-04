@@ -1,0 +1,36 @@
+{
+ "cycle": "RE-C150",
+ "iteration": 1643,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-real-input-continued-interaction-visible-quit",
+ "recorded_utc": "2026-11-04T15:41:14+00:00",
+ "outcome": "COMPLETED",
+ "change": "The r2 requirements are met with REAL Win32 input: keys are delivered with `keybd_event` to the actual window and every press is gated on foreground identity. The route continues after the close (page reopened, dismissed) and ends with the viewer's own visible quit.",
+ "measured": {
+  "input": "`user32.keybd_event(VK, 0, 0/2, 0)` per press, preceded by `root.lift()` + brief topmost + `SetForegroundWindow`; `gate()` refuses unless `GetForegroundWindow()` equals our frame handle (`root.wm_frame()`), so no keystroke can land in another window",
+  "walk": "48 cells with real arrow keys: (83,162) ... (103,122), phase `walk_arrived_103_122`",
+  "open": "`p` -> `PORT_ONLY placed dialogue: Слуга Чернобога (L93_2.P292_Chernobogs_Guardian2), page 10082, 2 replies. Digits choose a reply; Escape dismisses`",
+  "close": "`2` -> `placed dialogue: reply closed the conversation and 1 variable write(s): soul_povtor=2`",
+  "continued_interaction": "`p` again -> the same page reopened; `Escape` -> `PORT_ONLY placed dialogue dismissed`",
+  "visible_quit": "`q` -> the viewer destroyed its root and the mainloop returned (the harness then exits); the post-quit phase is empty because the window no longer exists, and `debug.log` records the full press sequence through `press 'q' done`",
+  "isolation_probe": "`probe_keys.py` proves the mechanism first: a plain Tk window received Right and p via `keybd_event` with foreground match True and survived",
+  "errors": "[]",
+  "durability_lesson": "the first run recorded nothing because `q` destroys the root before the scheduled writer; the record is now written after EVERY phase"
+ },
+ "product": {
+  "change": "none (verification iteration)",
+  "test_note": "no suite test: Win32 input to a Tk window is not unit-testable here; the mechanism is proven by the isolated probe",
+  "floors_note": "unchanged (805 total)"
+ },
+ "verification": {
+  "suite": "not re-run (no product change); last full run 805 OK",
+  "slice": "not re-run (no product change)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1643,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
