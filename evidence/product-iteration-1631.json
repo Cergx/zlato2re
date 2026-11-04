@@ -1,0 +1,34 @@
+{
+ "cycle": "RE-C147",
+ "iteration": 1631,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-all-policy-anchors-pinned",
+ "recorded_utc": "2026-11-04T09:20:02+00:00",
+ "outcome": "COMPLETED",
+ "change": "All four policy anchors are pinned through the stored view: the three tribe-relation replies each close with exactly one relation record, and the person-parameter reply keeps a page and carries a parameter set.",
+ "measured": {
+  "tribe_anchors": [
+   "`l10_1_3` (45,37) reply 4456 → `placed_close`, 1 tribe relation",
+   "`l3_3` (173,152) reply 4649 → `placed_close`, 1 tribe relation",
+   "`l9_2_1` (192,84) reply 8827 → `placed_close`, 1 tribe relation"
+  ],
+  "contrast": "`l1_1` (173,189) reply 5190 → `placed_dialogue` (keeps a page), 0 tribe relations, 1 person-parameter set",
+  "meaning": "the close gate and the page path are both exercised, so a regression in either shows up"
+ },
+ "product": {
+  "change": "none (verification iteration)",
+  "test": "tests/test_placed_dialogue.py::test_all_three_tribe_replies_close_with_the_relation",
+  "floors_note": "test_placed_dialogue.py 31 -> 32"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 800 tests OK (was 799)",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits": "entry half 352 pages / 857 with zero refusals; reply half 269/338/0/0"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1631,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

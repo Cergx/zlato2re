@@ -1272,5 +1272,46 @@ class TestPlacedDialogueViewer(unittest.TestCase):
              'person': 'Hero', 'parameter': 'REPUTATION', 'value': 46.0},))
 
 
+    def test_all_three_tribe_replies_close_with_the_relation(self):
+        """Every corpus tribe-relation reply, through the stored view.
+
+        The three anchors are `l10_1_3` (45,37) reply 4456, `l3_3` (173,152) reply
+        4649 and `l9_2_1` (192,84) reply 8827; each closes the conversation and the
+        close must carry exactly one `set-tribes-relation` record. `l1_1` (173,189)
+        reply 5190 is the contrasting case: it keeps a page and carries a
+        person-parameter set instead.
+        """
+        from dialogue_entry import configured_session_inputs, level_person_names
+
+        session = configured_session_inputs('RL_5')
+        kwargs = dict(person_parameters=self.parameters, item_counts=self.counts,
+                      level_persons=level_person_names(self.levels),
+                      dialog_enabled={2: 100.0}, day_night=1.0,
+                      random_seed=12345, days_from_beginning=410732.0,
+                      hero_sheet_parameters=session['hero_sheet_parameters'],
+                      item_grants=session['item_grants'])
+        anchors = (('l10_1_3', (45, 37), 4456), ('l3_3', (173, 152), 4649),
+                   ('l9_2_1', (192, 84), 8827))
+        for level, position, reply in anchors:
+            first = open_placed_dialogue(self.levels, self.scripts, self.texts,
+                                         level, position, self.save_rows, **kwargs)
+            nxt = open_placed_dialogue(
+                self.levels, self.scripts, self.texts, level, position,
+                self.save_rows, state_overrides=choose_placed_reply(first, reply),
+                **kwargs)
+            self.assertEqual(nxt['kind'], 'placed_close', level)
+            self.assertEqual(len(nxt['tribe_relations']), 1, level)
+            self.assertEqual(nxt['person_parameters_set'], (), level)
+        first = open_placed_dialogue(self.levels, self.scripts, self.texts,
+                                     'l1_1', (173, 189), self.save_rows, **kwargs)
+        nxt = open_placed_dialogue(
+            self.levels, self.scripts, self.texts, 'l1_1', (173, 189),
+            self.save_rows, state_overrides=choose_placed_reply(first, 5190),
+            **kwargs)
+        self.assertEqual(nxt['kind'], 'placed_dialogue')
+        self.assertEqual(nxt['tribe_relations'], ())
+        self.assertEqual(len(nxt['person_parameters_set']), 1)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

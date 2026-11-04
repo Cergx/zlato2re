@@ -58,3 +58,25 @@ refusals, reply half 269/338/0/0.
 With this, every recorded placed effect family reaches a consumer: items, party, trade flag, audio
 references, deferred quests, state writes, tribe relations and person parameters.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1631, "iteration_id": "Iteration1631", "cycle_id": "RE-C147", "started_utc": "2026-11-04T08:52:18.982603+00:00"} -->
+
+<!-- re-report {"iteration": 1631, "iteration_id": "Iteration1631", "cycle_id": "RE-C147", "outcome": "completed", "body_sha256": "c03075223c52a36064d8d20577c2a41cbffee91488a5527566cc82b31e890fbd"} -->
+# Iteration1631 — RE-C147 r1 (all policy anchors pinned)
+
+Intended: pin the whole policy family through the stored view, not one anchor.
+
+| якорь | результат |
+|---|---|
+| `l10_1_3` (45,37) реплика 4456 | `placed_close`, 1 запись отношения племён |
+| `l3_3` (173,152) реплика 4649 | `placed_close`, 1 запись |
+| `l9_2_1` (192,84) реплика 8827 | `placed_close`, 1 запись |
+| `l1_1` (173,189) реплика 5190 | `placed_dialogue` (страница остаётся), 0 отношений, 1 параметр персонажа |
+
+Проверка через сохранённый вид покрывает оба пути — закрытие и страницу, — поэтому регрессия в
+любом из них будет видна.
+
+Тесты **800 OK** (было 799), floor 31 → 32, `--slice` и сплиты неизменны.
+
+Interval 3/3: review due at this boundary.
+<!-- /re-report -->
