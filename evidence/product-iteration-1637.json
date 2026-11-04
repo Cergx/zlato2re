@@ -1,0 +1,33 @@
+{
+ "cycle": "RE-C149",
+ "iteration": 1637,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-live-status-capture-achieved",
+ "recorded_utc": "2026-11-04T12:23:05+00:00",
+ "outcome": "COMPLETED",
+ "change": "The live Tk status line for an effect-carrying close is captured from the running viewer, and the run exposed and fixed a real defect: the viewer's placed path supplied NO random seed, so every RNG reply refused.",
+ "measured": {
+  "live_status_after_p": "PORT_ONLY placed dialogue: Слуга Чернобога (L93_2.P292_Chernobogs_Guardian2), page 10082, 2 replies. Digits choose a reply; Escape dismisses.",
+  "live_status_after_reply": "placed dialogue: reply closed the conversation and 1 variable write(s): soul_povtor=2",
+  "defect_found_live": "`configured_session_inputs('RL_5')` returns `random_seed: None`, so reply 568 refused with `no random stream source for the range [1, 7]` — a live-observed defect, not a harness error",
+  "fix": "`input_play.PORT_ONLY_RANDOM_SEED = 12345` with a docstring declaring it a port convention (the native seed lives in the runtime thread block and is not recoverable); `placed_session_inputs()` passes it, and both live paths (open and reply) use it, so the viewer answers what the corpus answers",
+  "intervention": "the actor position was set in-process to (103,122) so the viewer's own `p` and `2` keys could be exercised; the reply path itself was untouched, and the intervention is declared in the harness",
+  "artifacts": "runs/iteration1637-c149/status.json, window.png, live_status_capture.py"
+ },
+ "product": {
+  "change": "replay/input_play.py: `PORT_ONLY_RANDOM_SEED`, `placed_session_inputs`, used by both live placed paths",
+  "test_note": "no suite test (viewer-level capture); the seed constant is exercised by the live run",
+  "floors_note": "unchanged (35)"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 803 tests OK",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits": "entry half 352 pages / 857 with zero refusals; reply half 269/338/0/0 (corpus pins unchanged)"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1637,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

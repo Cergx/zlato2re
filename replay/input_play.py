@@ -4446,12 +4446,11 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             # The interactive path supplies every session input the configured
             # save can produce, so a graph that needs the Hero sheet, the item
             # census or the dialog flag answers here exactly as in the corpus.
-            from dialogue_entry import configured_session_inputs
             view = placed_view_at_player_pixels(
                 levels_pak, scripts_pak, phrase_texts(), scene.name,
                 (player.x, player.y), rows, counts,
                 level_person_names(levels_pak),
-                session_inputs=configured_session_inputs('RL_5'))
+                session_inputs=placed_session_inputs('RL_5'))
         except (DialogueEntryError, KeyError) as exc:
             state['placed_view'] = None
             state['placed_error'] = str(exc)
@@ -4491,7 +4490,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             # Every session input the save and packaging can supply, so the
             # interactive path answers what the corpus answers instead of
             # stopping on a refusal the port has already solved.
-            session = configured_session_inputs('RL_5')
+            session = placed_session_inputs('RL_5')
             next_view = placed_dialogue.open_placed_dialogue_at(
                 levels_pak, scripts_pak, phrase_texts(), scene.name,
                 (player.x // PERSON_UNIT[0], player.y // PERSON_UNIT[1]), rows,
@@ -6065,6 +6064,29 @@ def _calculated_kotar_page(pak_levels, pak_sdb, level, nodes, source_page,
     return _kotar_page_from_state(
         pak_levels, pak_sdb, level, nodes, initial_state, audio_player,
         current_person_owner, items_pak)
+
+
+PORT_ONLY_RANDOM_SEED = 12345
+"""The seed the placed-corpus measurements use, declared as PORT_ONLY.
+
+The native seed lives in the runtime thread block and is not recoverable from a
+save, so the viewer cannot read it. Every corpus pin in this project (352 pages /
+857 entry half, 269/338/0/0 reply half, 205 carried writes, ...) was measured with
+this value, so the live viewer uses it too and therefore answers what the corpus
+answers. It is a port convention, not a native value.
+"""
+
+
+def placed_session_inputs(area_key='RL_5'):
+    """`configured_session_inputs` plus the declared PORT_ONLY seed.
+
+    Without a seed every RNG reply refuses in the live viewer (`no random stream
+    source`), which the 1637 live run observed on the l93_4 guardian's reply 568.
+    """
+    from dialogue_entry import configured_session_inputs
+
+    return configured_session_inputs(area_key,
+                                     random_seed=PORT_ONLY_RANDOM_SEED)
 
 
 def effect_status_notes(view):
