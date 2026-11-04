@@ -1069,5 +1069,42 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         self.assertEqual(example, ((10060, 10061), (10060,)))
 
 
+    def test_the_viewer_reply_path_carries_the_writes(self):
+        """The consumer path, not only the helper: a reply re-enters with its writes.
+
+        `l5_1` (206,149) `L0.P775_citizen29` page 2671 has replies (2672, 1506).
+        Reply 2672 raises `NoDialoguePage` when the re-entry carries only the two
+        native variables, and yields page 2673 once the page's own writes travel
+        with it — exactly what the viewer's reply handler now does.
+        """
+        from dialogue_entry import (configured_session_inputs, hero_item_counts,
+                                    level_person_names, native_reentry_state,
+                                    placed_dialogue_page, placed_person_entry)
+
+        session = configured_session_inputs('RL_5')
+        entry = placed_person_entry(self.levels, self.scripts, 'l5_1',
+                                    position=(206, 149))
+        common = dict(person_parameters=self.parameters, item_counts=self.counts,
+                      level_persons=level_person_names(self.levels),
+                      hero_sheet_parameters=session['hero_sheet_parameters'],
+                      item_grants=session['item_grants'],
+                      dialog_enabled={2: 100.0}, day_night=1.0,
+                      random_seed=12345, days_from_beginning=410732.0)
+        first = placed_dialogue_page(self.scripts, entry, self.save_rows, **common)
+        self.assertEqual(first['phrase_key'], 2671)
+        self.assertEqual(tuple(first['reply_keys']), (2672, 1506))
+        self.assertTrue(first['state_writes'])
+        plain = native_reentry_state((2671, 2672, 1506), 2672)
+        from cs_dialogue import NoDialoguePage
+
+        with self.assertRaises(NoDialoguePage):
+            placed_dialogue_page(self.scripts, entry, self.save_rows,
+                                 state_overrides=plain, **common)
+        second = placed_dialogue_page(
+            self.scripts, entry, self.save_rows,
+            state_overrides=choose_placed_reply(first, 2672), **common)
+        self.assertEqual(second['phrase_key'], 2673)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

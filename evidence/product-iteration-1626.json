@@ -1,0 +1,31 @@
+{
+ "cycle": "RE-C146",
+ "iteration": 1626,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-consumer-path-carries-writes",
+ "recorded_utc": "2026-11-04T05:36:28+00:00",
+ "outcome": "COMPLETED",
+ "change": "The write-carrying is verified on the consumer path, not only on the helper: `l5_1` (206,149) page 2671 reply 2672 raises `NoDialoguePage` with the plain re-entry and yields page 2673 with the view's own re-entry — the exact call the viewer's reply handler makes.",
+ "measured": {
+  "anchor": "`l5_1` (206,149) `L0.P775_citizen29`, page **2671**, replies **(2672, 1506)**, non-empty `state_writes`",
+  "plain_reentry": "`native_reentry_state((2671, 2672, 1506), 2672)` raises `NoDialoguePage`",
+  "view_reentry": "`choose_placed_reply(first, 2672)` yields page **2673**",
+  "meaning": "this is the same 17th case recorded in 1625, now pinned through the public path rather than the corpus loop"
+ },
+ "product": {
+  "change": "none (verification iteration)",
+  "test": "tests/test_placed_dialogue.py::test_the_viewer_reply_path_carries_the_writes",
+  "floors_note": "test_placed_dialogue.py 26 -> 27"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 795 tests OK (was 794)",
+  "slice": "`python replay/input_play.py --slice` unchanged",
+  "splits": "entry half 352 pages / 857 with zero refusals; reply half 269/338/0/0"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1626,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

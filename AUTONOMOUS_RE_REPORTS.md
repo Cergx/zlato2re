@@ -64,3 +64,24 @@ the pin was corrected to the honest split (16 + the documented `NoDialoguePage` 
 Verification: suite **794 OK** (was 793), floor 25 → 26, `--slice` unchanged, entry half 352/857
 zero refusals, reply half 269/338/0/0.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1626, "iteration_id": "Iteration1626", "cycle_id": "RE-C146", "started_utc": "2026-11-04T05:06:28.883462+00:00"} -->
+
+<!-- re-report {"iteration": 1626, "iteration_id": "Iteration1626", "cycle_id": "RE-C146", "outcome": "completed", "body_sha256": "47fd9692b32de23f86cc51aeecc6d14904d10729d956f8ff1592b2c77cf746af"} -->
+# Iteration1626 — RE-C146 r1 (the consumer path carries the writes)
+
+Intended: verify 1624's change on the path a consumer actually takes.
+
+Actual:
+- anchor `l5_1` (206,149) `L0.P775_citizen29`, page **2671**, replies **(2672, 1506)**, with non-empty
+  `state_writes`.
+- with the plain re-entry (`LastPhrase`/`LastAnswer` only) reply 2672 raises **`NoDialoguePage`**;
+- with `choose_placed_reply(first, 2672)` — the call the viewer's reply handler makes — it yields
+  page **2673**.
+- this is the same 17th case recorded in 1625, now pinned through the public path rather than through
+  the corpus loop, so a regression in the handler's re-entry would fail here directly.
+- verification: suite **795 OK** (was 794), floor 26 → 27, `--slice` unchanged, entry half 352/857
+  zero refusals, reply half 269/338/0/0.
+
+Interval 3/3: review due at this boundary.
+<!-- /re-report -->
