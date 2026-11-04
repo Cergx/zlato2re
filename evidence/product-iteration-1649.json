@@ -1,0 +1,34 @@
+{
+ "cycle": "RE-C151",
+ "iteration": 1649,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-shared-fail-closed-gate-with-executed-refusals",
+ "recorded_utc": "2026-11-04T18:43:32+00:00",
+ "outcome": "COMPLETED",
+ "change": "The project's fail-closed input boundary is now ONE module (`automation/input_gate.py`) used by `automation/render_capture` and by the retained viewer consumer, and its refusals are EXECUTED rather than merely written: no-foreground and wrong-owner both refuse with zero keys delivered, and a short ordinary viewer movement plus visible exit runs through the same gate.",
+ "measured": {
+  "extraction": "`automation/input_gate.require_foreground(hwnd, owner_pid=None, what='input', user32=None)` raises `ForegroundRefused` unless the window is foreground and (when given) its owner PID matches; `render_capture`'s click and screenshot-hotkey paths now call it instead of their two inline copies",
+  "tests": "`tests/test_input_gate.py` (6 tests, floor 6): not-foreground, null foreground, foreign owner, unreadable owner, admit only the expected pair, owner check optional. Suite **811 OK** (was 805)",
+  "no_foreground_refusal_executed": "runs/iteration1649-c151/gate-consumer refuse: 3 keys requested, **0 delivered**, 3 refusals recorded — `refusing key Right: target HWND is not foreground (expected 4129982, got 6161584)`. The non-foreground condition was produced with a second live window, since a Tk window takes the foreground when created",
+  "wrong_owner_refusal_executed": "on the live window: `refusing wrong owner: HWND owner is PID 9648, expected 9649`; the same window with its real PID is admitted",
+  "admitted_path": "gate-consumer admit: 4 keys requested and delivered, 0 refusals",
+  "viewer_consumer": "runs/iteration1649-c151/viewer_short.py uses the shared gate and runs a SHORT ordinary movement: initial [85,162] -> walk_settled [95,162], then `q`; `alive_after_quit {before true, after false}`, `mainloop_returned: true`, `errors: []`",
+  "control_before_input": "the viewer run still records control state (STOP/owner) before touching the foreground"
+ },
+ "product": {
+  "change": "automation/input_gate.py (new), automation/render_capture.py (uses it, re-exports `ForegroundRefused`), tests/test_input_gate.py (new), tests/run_all.py (floor 6)",
+  "test_note": "the gate's four refusal shapes and the admit path are pinned; the live refusal and the viewer run are executable evidence",
+  "floors_note": "new floor `test_input_gate.py` 6; total suite 811"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 811 tests OK",
+  "slice": "not re-run (no evaluator/render change beyond the gate refactor, covered by the suite)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1649,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

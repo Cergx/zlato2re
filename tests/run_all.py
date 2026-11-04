@@ -90,6 +90,10 @@ FLOORS = {
     # Iteration1554: a second NPC's dialogue through the viewer's own
     # DialogueDelivery/DialoguePresentation path (open, reply, re-entry, close).
     'test_placed_dialogue.py': 37,
+    # Iteration1649: the single fail-closed input gate every real-input path
+    # uses (refuse when not foreground, when the owner PID differs, or when the
+    # owner cannot be read; admit only the expected window and owner).
+    'test_input_gate.py': 6,
     'test_inventory.py': 12,
     'test_kotar_restart.py': 4,
     'test_kotar_session_checkpoint.py': 9,

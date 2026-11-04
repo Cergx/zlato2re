@@ -9,3 +9,43 @@ RE-C150 CLOSED PARTIAL finalr5, full1639–1648 span, ten starts/10, final inter
 The successful ordinary movement/current10082/568/visible soul_povtor=2/reopen/dismiss/q route is supported calculated PORT_ONLY evidence. Safety acceptance remains false: live mode/session/intervention enforcement is incomplete, missing owner can pass, startup refusal references uninitialized done/flush (code-read inference), and refusal branches were not exercised. Preserve canonical COMPLETED1648 while recording this review correction separately.
 
 Review reviews/review-RE-C150-r5.md; closure reviews/transitions/RE-C150-r5-to-RE-C151.json; recovery .pre-transition.json; separate ready receipt LAST reviews/transitions/RE-C150-r5-to-RE-C151.receipt.json. Parent verifies/activates the receipt and completes/acknowledges one verified C150 reporter using reviews/archive/RE-C150/reporter-inputs.json before1649. This empty header does not activate the successor or acknowledge reporting. C149 reporting remains historically acknowledged.
+
+<!-- re-start {"iteration": 1649, "iteration_id": "Iteration1649", "cycle_id": "RE-C151", "started_utc": "2026-11-04T17:22:14.621943+00:00"} -->
+
+<!-- re-report {"iteration": 1649, "iteration_id": "Iteration1649", "cycle_id": "RE-C151", "outcome": "completed", "body_sha256": "3dbaa914434ec652447791bbc96e697f23728227fece039b0ec72b519b97a179"} -->
+# Iteration1649 — RE-C151 r1 (единая fail-closed граница, отказы исполнены)
+
+Обзор C150 указал на «дрейф политики ввода»: успешные прогоны оттачивались, а **отказы никогда не
+исполнялись**. Здесь наоборот — сначала граница и её отказы, потом короткий живой прогон.
+
+## Одна граница вместо трёх копий
+
+`automation/input_gate.require_foreground(hwnd, owner_pid=None, what='input', user32=None)` бросает
+`ForegroundRefused`, если окно не на переднем плане или его владелец — не тот процесс.
+`automation/render_capture` (клик и горячая клавиша скриншота) теперь вызывает её вместо двух своих
+внутренних копий; проверяемый потребитель ввода использует её же.
+
+## Отказы исполнены (не только написаны)
+
+| проверка | результат |
+|---|---|
+| окно не на переднем плане | 3 запрошенных нажатия, **0 доставлено**, 3 отказа: `refusing key Right: target HWND is not foreground (expected 4129982, got 6161584)` |
+| чужой владелец на живом окне | `refusing wrong owner: HWND owner is PID 9648, expected 9649` |
+| своё окно с верным PID | допущено |
+| режим admit | 4 запрошено, 4 доставлено, отказов нет |
+
+Условие «не на переднем плане» создано **вторым живым окном**: только что созданное Tk-окно само
+получает фокус, поэтому «не трогать фокус» отказа бы не дало — первая попытка так и показала (3 из 3
+доставлено).
+
+## Потребитель зрителя на той же границе
+
+`runs/iteration1649-c151/viewer_short.py`: `control_before_input` → `initial [85,162]` →
+`walk_settled [95,162]` (короткое обычное движение) → `q` → `alive {before true, after false}`,
+`mainloop_returned: true`, `errors: []`.
+
+## Тесты
+
+`tests/test_input_gate.py` — 6 тестов (пол 6): не-foreground, нулевой foreground, чужой владелец,
+нечитаемый владелец, допуск пары, опциональность проверки владельца. Набор: **811 OK** (было 805).
+<!-- /re-report -->

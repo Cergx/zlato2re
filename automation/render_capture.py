@@ -15,6 +15,7 @@ import uuid
 
 from automation.disposable import DXWND_SOURCE, GAME_SOURCE, ROOT, WORK, reset, tree_hashes
 from automation.goldenctl import _api, _modules, process_rows
+from automation.input_gate import ForegroundRefused, require_foreground
 from automation.lifecycle import focus, norm, parent_map, stable_game_windows, terminate_owned
 
 HOTKEY = 0x7B
@@ -212,13 +213,9 @@ def _click_client_point(hwnd, x, y, game_pid):
     user32.GetWindowThreadProcessId.argtypes = [W.HWND, C.POINTER(W.DWORD)]
     user32.GetWindowThreadProcessId.restype = W.DWORD
     user32.ClientToScreen.restype = W.BOOL
-    if user32.GetForegroundWindow() != hwnd:
-        raise RuntimeError("refusing click: target HWND is not foreground")
-    owner = W.DWORD()
-    if (not user32.GetWindowThreadProcessId(hwnd, C.byref(owner))
-            or owner.value != game_pid):
-        raise RuntimeError(
-            "refusing click: HWND owner is not GoldenLand PID %d" % game_pid)
+    # One boundary for every real input in the project: reuse it instead of a
+    # third inline copy (see automation/input_gate.py).
+    require_foreground(hwnd, game_pid, what='click', user32=user32)
     if not user32.ClientToScreen(hwnd, C.byref(origin)):
         raise C.WinError(C.get_last_error())
     screen = (origin.x + x, origin.y + y)
@@ -247,11 +244,7 @@ def _send_screenshot_key(hwnd, game_pid):
     user32.GetForegroundWindow.restype = W.HWND
     user32.GetWindowThreadProcessId.argtypes = [W.HWND, C.POINTER(W.DWORD)]
     user32.GetWindowThreadProcessId.restype = W.DWORD
-    if user32.GetForegroundWindow() != hwnd:
-        raise RuntimeError("refusing screenshot key: target HWND is not foreground")
-    owner = W.DWORD()
-    if not user32.GetWindowThreadProcessId(hwnd, C.byref(owner)) or owner.value != game_pid:
-        raise RuntimeError(f"refusing screenshot key: HWND owner is not GoldenLand PID {game_pid}")
+    require_foreground(hwnd, game_pid, what='screenshot key', user32=user32)
     events = (_key_event(HOTKEY, 0), _key_event(HOTKEY, 2))
     batch = (_INPUT * len(events))(*events)
     user32.SendInput.argtypes = [W.UINT, C.POINTER(_INPUT), C.c_int]
