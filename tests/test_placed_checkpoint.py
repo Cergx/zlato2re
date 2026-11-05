@@ -1,0 +1,147 @@
+"""The guardian progress checkpoint: explicit save, strict resume, refusals."""
+import io
+import os
+import sys
+import tempfile
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, 'replay'))
+
+import placed_checkpoint  # noqa: E402
+from placed_terminal import PlacedTerminalRefused, PlacedTerminalSession  # noqa: E402
+
+
+def _session():
+    return PlacedTerminalSession()
+
+
+def _run(session, script):
+    out = io.StringIO()
+    code = session.run(stdin=io.StringIO(script), stdout=out)
+    return code, out.getvalue()
+
+
+class PlacedCheckpointTest(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.path = os.path.join(self._tmp.name, 'guardian.json')
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def _committed_session(self):
+        session = _session()
+        session.open()
+        session.choose(568)
+        self.assertEqual(session.committed, {'soul_povtor': 2.0})
+        return session
+
+    def test_save_writes_a_closed_boundary_document_and_a_reader_resumes_it(self):
+        writer = self._committed_session()
+        writer.checkpoint_path = self.path
+        saved = writer.save()
+        self.assertEqual(saved['bytes'], os.path.getsize(self.path))
+        with open(self.path, 'rb') as stream:
+            payload = stream.read()
+        import json
+        document = json.loads(payload)
+        self.assertEqual(document['profile'], placed_checkpoint.PROFILE)
+        self.assertEqual(document['boundary'], 'closed')
+        self.assertEqual(document['committed'], {'soul_povtor': 2.0})
+        self.assertEqual(document['identity']['target'], [103, 122])
+        self.assertNotIn('view', document)
+        self.assertNotIn('last_reply', document)
+        self.assertNotIn('delivery', document)
+
+        reader = _session()
+        committed = reader.resume(self.path)
+        self.assertEqual(committed, {'soul_povtor': 2.0})
+        page = reader.open()                     # evaluated from the override
+        self.assertEqual(page['phrase_key'], 10090)
+        self.assertEqual(list(page['reply_keys']), [568])
+
+    def test_save_refuses_on_an_active_page_and_writes_nothing(self):
+        session = _session()
+        session.open()
+        session.checkpoint_path = self.path
+        with self.assertRaises(PlacedTerminalRefused) as caught:
+            session.save()
+        self.assertIn('cannot save while a page is open', str(caught.exception))
+        self.assertFalse(os.path.exists(self.path))
+
+    def test_save_refuses_without_a_selected_path(self):
+        session = self._committed_session()
+        with self.assertRaises(PlacedTerminalRefused):
+            session.save()
+
+    def test_resume_refuses_corrupt_bytes(self):
+        with open(self.path, 'wb') as stream:
+            stream.write(b'{not json')
+        with self.assertRaises(placed_checkpoint.PlacedCheckpointError):
+            _session().resume(self.path)
+
+    def test_resume_refuses_a_foreign_profile(self):
+        self._committed_session().save(self.path)
+        import json
+        document = json.loads(open(self.path, encoding='utf-8').read())
+        document['profile'] = 'calculated-kotar-closed-session-v1'
+        open(self.path, 'w', encoding='utf-8').write(json.dumps(document))
+        with self.assertRaises(placed_checkpoint.PlacedCheckpointError) as caught:
+            _session().resume(self.path)
+        self.assertIn('profile', str(caught.exception))
+
+    def test_resume_refuses_a_resource_mismatch(self):
+        self._committed_session().save(self.path)
+        import json
+        document = json.loads(open(self.path, encoding='utf-8').read())
+        key = sorted(document['resource_sha256'])[0]
+        document['resource_sha256'][key] = '0' * 64
+        open(self.path, 'w', encoding='utf-8').write(json.dumps(document))
+        with self.assertRaises(placed_checkpoint.PlacedCheckpointError) as caught:
+            _session().resume(self.path)
+        self.assertIn('resource identity', str(caught.exception))
+
+    def test_resume_refuses_an_identity_mismatch(self):
+        self._committed_session().save(self.path)
+        import json
+        document = json.loads(open(self.path, encoding='utf-8').read())
+        document['identity']['target'] = [104, 122]
+        open(self.path, 'w', encoding='utf-8').write(json.dumps(document))
+        with self.assertRaises(placed_checkpoint.PlacedCheckpointError) as caught:
+            _session().resume(self.path)
+        self.assertIn('does not match this target', str(caught.exception))
+
+    def test_quit_never_writes_the_checkpoint(self):
+        session = self._committed_session()
+        session.checkpoint_path = self.path
+        _run(session, 'quit\n')
+        self.assertFalse(os.path.exists(self.path))
+
+    def test_a_writer_edge_failure_preserves_the_previous_file(self):
+        session = self._committed_session()
+        session.checkpoint_path = self.path
+        session.save()
+        before = open(self.path, 'rb').read()
+        real = placed_checkpoint.save_checkpoint
+        calls = {'n': 0}
+
+        def once(*args, **kwargs):
+            calls['n'] += 1
+            raise OSError('injected writer-edge failure')
+
+        placed_checkpoint.save_checkpoint = once
+        try:
+            with self.assertRaises(OSError):
+                session.save()
+        finally:
+            placed_checkpoint.save_checkpoint = real
+        self.assertEqual(open(self.path, 'rb').read(), before)
+        self.assertEqual(session.committed, {'soul_povtor': 2.0})
+        # The same save, with the exact callable restored, still works.
+        self.assertEqual(session.save()['bytes'], len(before))
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)

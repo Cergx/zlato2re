@@ -24,6 +24,7 @@ import json
 import os
 import sys
 import time
+from pathlib import Path
 
 _REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _REPO not in sys.path:
@@ -39,6 +40,7 @@ from interaction import DialoguePresentation  # noqa: E402
 from host_data import pak_data_dir  # noqa: E402
 import input_play  # noqa: E402
 from pak_reader import Pak  # noqa: E402
+import placed_checkpoint  # noqa: E402
 import placed_dialogue  # noqa: E402
 
 DEFAULT_LEVEL = 'l93_4'
@@ -81,10 +83,12 @@ class PlacedTerminalSession:
         self.last_reply = None
         self.published = None          # (phrase_key, reply_keys) after publication
         self.last_clear_header = None  # the Client-shaped retirement record
+        self.checkpoint_path = None
+        self.resumed = False
         self.publish = publish or placed_dialogue.present_placed_dialogue
 
     # -- source / identity -------------------------------------------------
-    def identity(self):
+    def present_identity(self):
         person = None
         if self.view is not None:
             person = self.view.get('person_id')
@@ -137,6 +141,55 @@ class PlacedTerminalSession:
         self.published = (candidate.get('phrase_key'),
                           tuple(candidate.get('reply_keys') or ()))
         return candidate
+
+    # -- checkpoint identity ----------------------------------------------
+    def resource_blobs(self):
+        """The finite packaged members a placed page actually depends on."""
+        entry_key = None
+        candidate = self._evaluate(dict(self.committed))
+        if candidate is not None:
+            entry_key = candidate.get('dialogue_member')
+        if not entry_key:
+            # Without a page the member is still derivable from the level record.
+            from dialogue_entry import placed_person_entry
+            entry = placed_person_entry(self.levels, self.scripts, self.level,
+                                        position=self.target)
+            entry_key = entry['dialogue_member']
+        name = self.level + '.lvl'
+        level_member = 'levels\\lvl\\%s' % name
+        return {
+            level_member: self.levels.read(level_member),
+            entry_key: self.scripts.read(entry_key),
+        }
+
+    def identity(self):
+        return {'level': self.level, 'target': list(self.target),
+                'area_key': 'RL_5', 'seed': self.seed}
+
+    def save(self, path=None):
+        """Explicit save at a CLOSED boundary; refuses on an active page."""
+        if self.view is not None:
+            raise PlacedTerminalRefused(
+                'cannot save while a page is open; dismiss or answer it first')
+        target = path or self.checkpoint_path
+        if not target:
+            raise PlacedTerminalRefused('no checkpoint path was selected')
+        size = placed_checkpoint.save_checkpoint(
+            target, self.identity(), self.committed, self.resource_blobs())
+        self.checkpoint_path = target
+        return {'path': os.path.abspath(target), 'bytes': size,
+                'committed': dict(self.committed)}
+
+    def resume(self, path):
+        """Strict resume BEFORE any page is published."""
+        payload = Path(path).read_bytes()
+        committed = placed_checkpoint.decode_checkpoint(
+            payload, self.identity(), self.resource_blobs())
+        # Only after a complete validation does the live state move.
+        self.committed = committed
+        self.checkpoint_path = path
+        self.resumed = True
+        return committed
 
     # -- commands ----------------------------------------------------------
     def open(self):
@@ -249,7 +302,9 @@ class PlacedTerminalSession:
 
     def print_inspect(self, stream):
         print(json.dumps({
-            'identity': self.identity(),
+            'identity': self.present_identity(),
+            'checkpoint_identity': self.identity(),
+            'resumed': self.resumed,
             'page': None if self.view is None else self.view['phrase_key'],
             'replies': [] if self.view is None else list(self.view['reply_keys']),
             'committed_overrides': self.committed,
@@ -269,7 +324,10 @@ class PlacedTerminalSession:
 
     def print_help(self, stream):
         print('Commands: a reply key shown on the page, open, dismiss, inspect, '
-              'help, quit. EOF closes the session.', file=stream)
+              'save, load <path>, help, quit. EOF closes the session.',
+              file=stream)
+        print('save writes only at a closed boundary; quit/EOF never autosave.',
+              file=stream)
         print('Dismiss closes the open page; open re-evaluates the target from '
               'the packaged source.', file=stream)
 
@@ -313,6 +371,36 @@ class PlacedTerminalSession:
                 return 0
             if folded == 'help':
                 self.print_help(stdout)
+                continue
+            if folded == 'save':
+                try:
+                    saved = self.save()
+                except (PlacedTerminalRefused, placed_checkpoint.PlacedCheckpointError,
+                        OSError) as exc:
+                    print('Refused: %s; state unchanged.' % exc, file=stdout)
+                else:
+                    print('Saved %d bytes to %s (committed: %s).'
+                          % (saved['bytes'], saved['path'],
+                             ', '.join('%s=%g' % item
+                                       for item in sorted(saved['committed'].items()))
+                             or 'none'), file=stdout)
+                continue
+            if folded.startswith('load'):
+                parts = command.split()
+                path = parts[1] if len(parts) == 2 else None
+                if path is None:
+                    print('Refused: use load <checkpoint-path>; state unchanged.',
+                          file=stdout)
+                    continue
+                try:
+                    committed = self.resume(path)
+                except (OSError, placed_checkpoint.PlacedCheckpointError) as exc:
+                    print('Refused: %s; state unchanged.' % exc, file=stdout)
+                    continue
+                print('Resumed committed: %s.'
+                      % (', '.join('%s=%g' % item
+                                   for item in sorted(committed.items())) or 'none'),
+                      file=stdout)
                 continue
             if folded == 'inspect':
                 self.print_inspect(stdout)
@@ -375,13 +463,26 @@ def main(argv=None):
     parser.add_argument('--x', type=int, default=DEFAULT_TARGET[0])
     parser.add_argument('--y', type=int, default=DEFAULT_TARGET[1])
     parser.add_argument('--area-key', default='RL_5')
+    parser.add_argument('--checkpoint-path', default=None,
+                        help='project-local path an explicit save writes')
+    parser.add_argument('--resume-checkpoint', default=None,
+                        help='consume this checkpoint before publishing any page')
     args = parser.parse_args(argv)
     try:
         session = PlacedTerminalSession(args.level, (args.x, args.y),
                                         area_key=args.area_key)
+        session.checkpoint_path = args.checkpoint_path
     except (OSError, ValueError, KeyError, DialogueEntryError) as exc:
         print('Placed terminal refused: %s' % exc, file=sys.stderr)
         return 2
+    if args.resume_checkpoint:
+        try:
+            session.resume(args.resume_checkpoint)
+        except (OSError, placed_checkpoint.PlacedCheckpointError) as exc:
+            # Strict: a refused resume publishes nothing and does not fall back
+            # to the fresh startup page.
+            print('Placed terminal refused resume: %s' % exc, file=sys.stderr)
+            return 2
     return session.run()
 
 

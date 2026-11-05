@@ -1,0 +1,37 @@
+{
+ "cycle": "RE-C153",
+ "iteration": 1669,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-guardian-progress-checkpoint-across-a-real-process-exit",
+ "recorded_utc": "2026-11-05T06:11:26+00:00",
+ "outcome": "COMPLETED",
+ "change": "The ordinary placed terminal gained an explicit, resource/session-bound progress checkpoint: a writer commits `soul_povtor=2`, saves at a closed boundary and exits; a DIFFERENT process resumes those exact bytes and re-evaluates the packaged source to page 10090/[568] instead of returning to startup 10082.",
+ "measured": {
+  "profile": "`replay/placed_checkpoint.py` — `schema 1`, `profile 'calculated-placed-guardian-closed-progress-v1'`, `boundary 'closed'`, identity {level, target, area_key, seed}, numeric `committed` overrides, and `resource_sha256` over the level `.lvl` member and the authored dialogue member. Only a closed boundary is representable; no view, presentation, delivery, last_reply, PID or timing is persisted",
+  "writer": "`python -m replay.placed_terminal --checkpoint-path …` with stdin `568, inspect, save, quit`: argv `--checkpoint-path …`, pid **4164**, committed `soul_povtor=2`, `Saved 447 bytes … (committed: soul_povtor=2)`, exit 0",
+  "reader": "a distinct process (pid **22448**) with `--resume-checkpoint …` shows **Page 10090** with reply [568] and `\"committed_overrides\": {\"soul_povtor\": 2.0}`; its transient delivery is fresh (`generation 1, active true`) and no persisted delivery id is used",
+  "byte_join": "the checkpoint sha256 `5c3423d0…` and size 447 are identical before and after the reader's inspect/quit — resume does not rewrite it",
+  "plain_launch": "an unresumed launch still starts at **Page 10082**, so resumption is the only thing that changes the re-entry page",
+  "refusals": "active-page save -> `cannot save while a page is open` and NO file is created; corrupt bytes -> exit 2 `checkpoint is not complete UTF-8 JSON`; foreign profile -> exit 2 `profile 'calculated-kotar-closed-session-v1' is not supported`; resource mismatch -> exit 2 `resource identity does not match the configured sources`; identity mismatch -> exit 2 `does not match this target`. Each resume refusal exits 2 to stderr and publishes NO page, so there is no silent fallback to 10082",
+  "writer_edge": "a one-shot failure at the real write connection (`placed_checkpoint.save_checkpoint`): the previous file's bytes are preserved, `committed` survives, the exact callable is restored (`retry_used_original: true`), and the same `save` succeeds (447 bytes, identical content)",
+  "no_autosave": "quit/EOF never write the checkpoint (pinned)",
+  "tests": "`tests/test_placed_checkpoint.py` 9 (floor 9): save+resume to 10090, active-page refusal, missing path refusal, corrupt/foreign/resource/identity refusals, quit-never-writes, writer-edge preservation",
+  "suite": "859 OK (was 850)"
+ },
+ "product": {
+  "change": "replay/placed_checkpoint.py (new profile), replay/placed_terminal.py (`save`/`load` commands, `--checkpoint-path`/`--resume-checkpoint`, identity/resource helpers, strict resume before publication), tests/test_placed_checkpoint.py (new), tests/run_all.py (floor 9)",
+  "test_note": "the document's fields are asserted explicitly (no view/last_reply/delivery), and every refusal shape is pinned",
+  "floors_note": "new floor `test_placed_checkpoint.py` 9"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 859 tests OK",
+  "slice": "not re-run (no render/evaluator change)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1669,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
