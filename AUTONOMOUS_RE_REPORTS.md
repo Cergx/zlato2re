@@ -247,3 +247,38 @@ foreground недоступен.
 
 Набор: **846 OK** (было 845), пол `test_placed_terminal.py` 12.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1666, "iteration_id": "Iteration1666", "cycle_id": "RE-C152", "started_utc": "2026-11-05T04:06:42.289218+00:00"} -->
+
+<!-- re-report {"iteration": 1666, "iteration_id": "Iteration1666", "cycle_id": "RE-C152", "outcome": "completed", "body_sha256": "082ea036e76d7f139b45160fd79de62aa1d4f9d4ee5ba695993e3fbd5f4b717a"} -->
+# Iteration1666 — RE-C152 r3 (отсутствующий источник диалога и пины потреблённых входов)
+
+## 1. Отсутствующий **источник диалога**, а не отсутствующая цель
+
+Обзор r2 верно разделил два случая: `no_such_level` доказывает только отказ разрешения цели. Теперь
+есть настоящий случай отсутствующего обязательного источника: сессии передаётся реальный пак без
+`scripts\dialogs\*` (sdb.pak) —
+
+```
+Refused: authored dialogue member is not packaged; state unchanged.
+```
+
+страницы нет, `inspect` даёт `"page": null`.
+
+Паки сделаны параметрами конструктора (`scripts_pak=`, `levels_pak=`) — это зависимость, а не API
+управления сбоями, поэтому отказ доказан без прикосновения к настроенным архивам.
+
+## 2. Пины потреблённых входов
+
+`runs/iteration1663-c152/envelope.json` теперь содержит `consumed_inputs`:
+
+| вход | sha256 |
+|---|---|
+| `slot1.sav` (настроенное сохранение) | `a52e2e80…` |
+| `levels\lvl\l93_4.lvl` | `1e58fda1…` |
+| `scripts\dialogs\scen2\37_1_soul.age.cs` | `db8e3b63…` |
+
+Это конечные пины того, что прогон реально потреблял, без пересчёта корпуса.
+
+Набор: **847 OK** (было 846), пол `test_placed_terminal.py` 13.
+<!-- /re-report -->

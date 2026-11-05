@@ -56,15 +56,18 @@ class PlacedTerminalSession:
     """One placed conversation with its committed overrides and publication."""
 
     def __init__(self, level=DEFAULT_LEVEL, target=DEFAULT_TARGET,
-                 area_key='RL_5', pak_dir=None, publish=None):
+                 area_key='RL_5', pak_dir=None, publish=None,
+                 scripts_pak=None, levels_pak=None):
         if 'tkinter' in sys.modules:
             raise ValueError(
                 'the placed terminal refuses a process that has imported Tk')
         data = pak_dir or pak_data_dir()
         self.level = level
         self.target = tuple(target)
-        self.levels = Pak(os.path.join(data, 'levels.pak'))
-        self.scripts = Pak(os.path.join(data, 'scripts.pak'))
+        self.levels = levels_pak or Pak(os.path.join(data, 'levels.pak'))
+        # The paks are injectable so a test can prove the missing-source refusal
+        # without touching the configured archives.
+        self.scripts = scripts_pak or Pak(os.path.join(data, 'scripts.pak'))
         _sdb, self.texts = input_play.dialogue_phrase_texts()
         self.rows, self.counts = configured_area_save_inputs(area_key)
         self.session = input_play.placed_session_inputs(area_key)

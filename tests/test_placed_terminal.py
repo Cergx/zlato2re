@@ -110,6 +110,29 @@ class PlacedTerminalTest(unittest.TestCase):
         self.assertEqual(session.committed, {})
         self.assertIn('"page": null', text)
 
+    def test_a_missing_required_dialogue_source_refuses_before_any_page(self):
+        """The target resolves, but the packaged dialogue member is absent.
+
+        That is a missing REQUIRED SOURCE, not a target-resolution failure: the
+        level still names the person, while the scripts pak handed in does not
+        carry the member the person's key maps to.
+        """
+        from pak_reader import Pak
+        from host_data import pak_data_dir
+        import os
+
+        # sdb.pak is a real pak that does NOT contain scripts\dialogs\*.
+        wrong_scripts = Pak(os.path.join(pak_data_dir(), 'sdb.pak'))
+        session = PlacedTerminalSession(scripts_pak=wrong_scripts)
+        out = io.StringIO()
+        code = session.run(stdin=io.StringIO('inspect\nquit\n'), stdout=out)
+        text = out.getvalue()
+        self.assertEqual(code, 0)
+        self.assertIn('authored dialogue member is not packaged', text)
+        self.assertNotIn('Page ', text)
+        self.assertIsNone(session.view)
+        self.assertIn('"page": null', text)
+
     def test_eof_closes_the_session_without_error(self):
         session = _session()
         code, text = _run(session, '')

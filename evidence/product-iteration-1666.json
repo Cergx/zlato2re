@@ -1,0 +1,32 @@
+{
+ "cycle": "RE-C152",
+ "iteration": 1666,
+ "revision": 3,
+ "group": 2,
+ "kind": "r3-missing-dialogue-source-refusal-and-consumed-input-pins",
+ "recorded_utc": "2026-11-05T04:32:34+00:00",
+ "outcome": "COMPLETED",
+ "change": "The two remaining r3 gaps are closed: a missing required DIALOGUE SOURCE refuses by name before any page (distinct from target resolution), and the process envelope pins the finite consumed inputs by sha256.",
+ "measured": {
+  "missing_source": "with a real pak handed in that carries no `scripts\\dialogs\\*` (sdb.pak), the session refuses `authored dialogue member is not packaged; state unchanged.`, prints no page and `inspect` reports `\"page\": null`. This is the missing-required-source case the r2 review distinguished from `no_such_level` (which only proves target resolution)",
+  "injectable_paks": "`PlacedTerminalSession(scripts_pak=..., levels_pak=...)` — a dependency input, not a fault API, so the refusal is proven without touching configured archives",
+  "consumed_pins": "`runs/iteration1663-c152/envelope.json` now carries `consumed_inputs`: the configured save `slot1.sav` sha256 `a52e2e80…`, the level member `levels\\lvl\\l93_4.lvl` sha256 `1e58fda1…`, and the authored dialogue member `scripts\\dialogs\\scen2\\37_1_soul.age.cs` sha256 `db8e3b63…`",
+  "tests": "`test_a_missing_required_dialogue_source_refuses_before_any_page` (floor 13)",
+  "suite": "847 OK (was 846)"
+ },
+ "product": {
+  "change": "replay/placed_terminal.py (injectable paks), tests/test_placed_terminal.py, tests/run_all.py (floor 13)",
+  "test_note": "the refusal is pinned with its exact text and with no page and a null inspect page",
+  "floors_note": "`test_placed_terminal.py` 12 -> 13"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 847 tests OK",
+  "slice": "not re-run (no render/evaluator change)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1666,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
