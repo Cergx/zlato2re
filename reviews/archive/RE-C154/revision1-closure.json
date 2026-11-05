@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "kind": "superseded_plan_revision",
+  "cycle_id": "RE-C154",
+  "from_revision": 1,
+  "to_revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1678,
+  "old_review_baseline": 1678,
+  "new_review_baseline": 1681,
+  "old_N": 3,
+  "new_N": 3,
+  "iteration_range": [
+    1679,
+    1681
+  ],
+  "cycle_started_iterations": 3,
+  "unique_started_iterations": [
+    1679,
+    1680,
+    1681
+  ],
+  "final_interval_iterations": 3,
+  "final_interval_iteration_ids": [
+    1679,
+    1680,
+    1681
+  ],
+  "completed_iterations": [
+    1679,
+    1680,
+    1681
+  ],
+  "partial_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1679,
+      "iteration_id": "Iteration1679",
+      "cycle_id": "RE-C154",
+      "started_utc": "2026-11-05T11:00:42.149335+00:00"
+    },
+    {
+      "iteration": 1680,
+      "iteration_id": "Iteration1680",
+      "cycle_id": "RE-C154",
+      "started_utc": "2026-11-05T11:30:54.572550+00:00"
+    },
+    {
+      "iteration": 1681,
+      "iteration_id": "Iteration1681",
+      "cycle_id": "RE-C154",
+      "started_utc": "2026-11-05T11:58:00.191498+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1679,
+      "iteration_id": "Iteration1679",
+      "cycle_id": "RE-C154",
+      "outcome": "completed",
+      "body_sha256": "984679b55248890c35ae0dd59c07bd9d3da03b438fa2b047590e5b964cf8f7a5"
+    },
+    {
+      "iteration": 1680,
+      "iteration_id": "Iteration1680",
+      "cycle_id": "RE-C154",
+      "outcome": "completed",
+      "body_sha256": "6ecf9dbf53b5293f389b84d3ac03d90882fc16a0f717f4658f16fc84280bd39a"
+    },
+    {
+      "iteration": 1681,
+      "iteration_id": "Iteration1681",
+      "cycle_id": "RE-C154",
+      "outcome": "completed",
+      "body_sha256": "544181959f2520fb8d267d9420c3c629fadb3ad1d7e7f6427189f6d6c164b124"
+    }
+  ],
+  "review_path": "reviews/review-RE-C154-r1.md",
+  "archived_plan": "reviews/archive/RE-C154/task-plan-r1.md",
+  "archived_plan_sha256": "ca677bea08e628d5dd038bdd30e5e9784c33dd071eceb848bc9a16932bb04134",
+  "archived_reports": "reviews/archive/RE-C154/iteration-reports-before-r2.md",
+  "archived_reports_sha256": "0f7090df2fbc7e624322e00a7c3dea16980c2bddf9dd6ce4f1ea326dc3c0a23a",
+  "report_reset": false,
+  "reporter_required": false,
+  "outcome": "Original whole ordinary-suite no-window outcome remains open: known unguarded withdrawn Tk root, only one runner child measured, incomplete side-effect sinks and hidden skipped counts."
+}

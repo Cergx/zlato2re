@@ -1,14 +1,14 @@
-<!-- re-reports {"cycle_id":"RE-C154","revision":1,"review_baseline":1678,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C154","revision":2,"review_baseline":1681,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C154 r1/G6/N3; baseline/review1678; cycle0/10, interval0/3, next1679/review by1681 or achieved outcome. Foreground-free ordinary-suite admission repair and isolated desktop-test refusal coverage; no real desktop operations or live-input recertification.
+RE-C154 r2/G6/N3; original baseline1678/review1681; preserve COMPLETED starts1679–1681, cycle3/10, new interval0/3, next1682/review by1684 or achieved outcome. SAME whole ordinary-suite foreground-free outcome; no real desktop operations, cycle close, report reset or reporter.
 
 RE-C153 CLOSED PARTIAL finalr4, full1669–1678,10/10 starts, final interval1/1; ten canonical COMPLETED bodies and final plan archived before this reset under reviews/archive/RE-C153/. Full raw REPORTS remains byte-identical; accounting-recovery.json documents its misplaced1677 closing marker/unmarked duplicate1678 draft. Ten separate canonical body hashes match the original markers; no start/body/outcome dropped or invented.
 
 Accepted: explicit837-byte schema2/v2 guardian closed progress, writer6880/distinct reader19892 and EOF/control joins, soul_povtor=2→10090/[568], fifteen encoded-dimension refusals, guardian admission, module path guard and immediate in-process ordinary-save fault/exact restoration/retry. Not accepted: complete consumed-snapshot identity, actual required game-source restoration, still-running-child fault or finite consumed source/session/product pre/post equality. PORT_ONLY one guardian only; no native variable/save/world parity, active page, other NPC, locomotion or actor admission. C150/C151/C152 remain CLOSED PARTIAL. Optimization UNMEASURED; whole project incomplete.
 
-Review reviews/review-RE-C153-r4.md; closure reviews/transitions/RE-C153-r4-to-RE-C154.json; ready receipt LAST reviews/transitions/RE-C153-r4-to-RE-C154.receipt.json. Parent verifies authentic completed bridge and verify-transition/activate with the receipt, aligns sole STATE/NEXT1678 to C154 r1/G6/N3, then acknowledges ONE verified closed-cycle C153 @task report from reviews/archive/RE-C153/reporter-inputs.json with fresh parent-clock recorded_utc BEFORE1679. No RE start recorded by this transition; workflow status remains default-owned and pending until application.
+R1 review `reviews/review-RE-C154-r1.md`: revise_approach, acceptance_met:false, cycle_closed:false. Consumer module containment/isolated refusals/opt-in evidence accepted; whole command still creates withdrawn Tk in test_save_r2_legs, narrow observer misses full runner/capture/effective WinDLL boundaries, ordinary output hides skips. R1 plan and full pre-revision REPORTS archived verbatim under reviews/archive/RE-C154/ with revision1-closure.json (NOT cycle closure). Recovery reviews/transitions/RE-C154-r1-to-r2.pre-revision.json; ready revision receipt LAST reviews/transitions/RE-C154-r1-to-r2.json. Parent verifies authentic completed bridge then verify-revision/revise, aligns sole STATE/NEXT1681 to r2/G6/N3 baseline1678/review1681, cycle3/10, interval0/3, next1682/by1684. No activate/reset/reporter; all canonical starts and report bodies below remain verbatim.
 
 <!-- re-start {"iteration": 1679, "iteration_id": "Iteration1679", "cycle_id": "RE-C154", "started_utc": "2026-11-05T11:00:42.149335+00:00"} -->
 
@@ -122,4 +122,49 @@ offline_cases_unaffected: true, opt_in_does_not_bypass_stop: true
 
 Набор: **880 OK** — итерация добавляет доказательства, не продукт; постоянным тестом не закреплено,
 потому что это проверка выбранной ветки по переменной окружения (wiring).
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1682, "iteration_id": "Iteration1682", "cycle_id": "RE-C154", "started_utc": "2026-11-05T12:29:24.966792+00:00"} -->
+
+<!-- re-report {"iteration": 1682, "iteration_id": "Iteration1682", "cycle_id": "RE-C154", "outcome": "completed", "body_sha256": "ef2bbc64181637028218d2d15e4414b11672344afb283ce13df2949fdf30d534"} -->
+# Iteration1682 — RE-C154 r2 (полная обычная команда под корректным стоком; видимость пропусков)
+
+## 1. Последний безусловный корень Tk закрыт
+
+`tests/test_save_r2_legs.py`: `setUpClass` больше не создаёт корень; `_root()` создаёт скрытый корень
+только внутри дела с opt-in (скрытый корень — всё равно окно). Без opt-in: 3 теста, 2 пропуска; с
+`ZLATO2RE_LIVE_DESKTOP=1`: 3 теста, 0 пропусков, OK.
+
+## 2. Сток перехватывает те же объекты, что используют инструменты
+
+Сток патчил **новый** экземпляр `ctypes.WinDLL('user32')`, а инструменты создают свой. Теперь
+оборачивается сама фабрика `ctypes.WinDLL` и кэш `ctypes.windll.user32`, а `tkinter`/`PIL.ImageGrab`
+патчатся через `sys.meta_path` **после** выполнения модуля. Шесть положительных контролей срабатывают:
+`tkinter_Tk`, `win_dll_keybd_event`, `win_dll_foreground`, `windll_cached`, `send_input`, `screen_grab`
+— `every_entry_point_guarded: true`.
+
+## 3. Сток не делает каждый процесс «Tk-процессом»
+
+Импортирующий сток ломал четыре модуля (`terminal Kotar refuses a process that has imported Tk`).
+С ленивым meta-path стоком `test_kotar_terminal_checkpoint.py` снова проходит (49 тестов).
+
+## 4. Полная обычная команда
+
+Реальный `python tests/run_all.py` (pid **12112**) без opt-in, со стоком в `PYTHONPATH` для раннера и
+всех детей:
+
+```
+exit_zero: true, sink_not_tripped: true, skips_visible: true, green_total: true
+TOTAL 880 tests OK
+SKIPPED skipped=8 (test_save_r2_legs.py:2, test_viewer_input_consumer.py:6)
+```
+
+Пины (живые записи управления, продукт) до/после совпадают.
+
+## 5. Пропуски видны
+
+Раннер печатает `M SKIPPED` в строке файла и отдельную строку `SKIPPED skipped=D (…)` над итогом —
+зелёный итог больше не скрывает невыполненные живые дела.
+
+Набор: **880 OK**, пропусков 8. `docs/INPUT_SAFETY.md` обновлён.
 <!-- /re-report -->

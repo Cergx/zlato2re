@@ -24,6 +24,19 @@ sys.path.insert(0, os.path.join(_ROOT, 'replay'))
 import tkinter
 from tkinter import ttk
 
+LIVE_DESKTOP = os.environ.get('ZLATO2RE_LIVE_DESKTOP') == '1'
+
+
+def _requires_live_desktop(test):
+    """A `Tk` root IS a window; the ordinary suite must not create one."""
+    def wrapper(self, *a, **kw):
+        if not LIVE_DESKTOP:
+            self.skipTest('creates a Tk window: set ZLATO2RE_LIVE_DESKTOP=1')
+        return test(self, *a, **kw)
+    wrapper.__name__ = test.__name__
+    wrapper.__doc__ = test.__doc__
+    return wrapper
+
 from automation.host_paths import resolve_host_path
 from save_browser import SaveSlot, configured_save_slots
 from save_reader import SavError
@@ -56,16 +69,24 @@ def publish_rows(tree, slots):
 class TestR2UnitLegs(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.root = tkinter.Tk()
-        cls.root.withdraw()
+        cls.root = None
 
     @classmethod
     def tearDownClass(cls):
-        cls.root.destroy()
+        if cls.root is not None:
+            cls.root.destroy()
 
+    def _root(self):
+        # Created ONLY by the opt-in cases: a withdrawn root is still a window.
+        if type(self).root is None:
+            type(self).root = tkinter.Tk()
+            type(self).root.withdraw()
+        return type(self).root
+
+    @_requires_live_desktop
     def test_positive_publication(self):
         slots = {s.number: s for s in configured_save_slots()}
-        tree = ttk.Treeview(self.root, columns=('w', 'n', 'name', 'cap',
+        tree = ttk.Treeview(self._root(), columns=('w', 'n', 'name', 'cap',
                                                 'tag', 'time'))
         try:
             publish_rows(tree, slots.values())
@@ -73,7 +94,7 @@ class TestR2UnitLegs(unittest.TestCase):
             self.assertEqual(values[2], 'Вертас')
             self.assertEqual(values[3], 'Храм Великих Героев.')
             self.assertEqual(values[4], 'Quick save')
-            label = tkinter.Label(self.root)
+            label = tkinter.Label(self._root())
             try:
                 label.configure(text=detail_text(slots[0]))
                 self.assertIn('Вертас', label.cget('text'))
@@ -82,11 +103,12 @@ class TestR2UnitLegs(unittest.TestCase):
         finally:
             tree.destroy()
 
+    @_requires_live_desktop
     def test_ablation_loss_and_exact_restore(self):
         slots = list(configured_save_slots())
         blanked = [s._replace(user_name='', caption='', row_tag='',
                               saved_time=(0, 0, 0, 0, 0, 0)) for s in slots]
-        tree = ttk.Treeview(self.root, columns=('w', 'n', 'name', 'cap',
+        tree = ttk.Treeview(self._root(), columns=('w', 'n', 'name', 'cap',
                                                 'tag', 'time'))
         try:
             # Loss: technical metadata intact, identity blank.

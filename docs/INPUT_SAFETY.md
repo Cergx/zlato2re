@@ -74,8 +74,17 @@ this module and the real `tests/run_all.py` child with `ZLATO2RE_LIVE_DESKTOP` r
 `SendInput` and `BlockInput` raise. The run passes with six named skips, so no window and no input call
 happened, and the pinned control/product bytes are unchanged.
 
-Residual: `tests/test_save_r2_legs.py` still creates a **withdrawn** Tk root for its Treeview model
-tests. That is outside this module's boundary and is not claimed as desktop-free.
+`tests/test_save_r2_legs.py` also gates its two Treeview cases the same way: `setUpClass` no longer
+creates a root, and `_root()` builds one only inside an opted-in case (a withdrawn root is still a
+window). Its pure-data refusal matrix still runs everywhere.
+
+`tests/run_all.py` reports skipped cases in its own output (`<file>  N tests  OK  M SKIPPED` plus a
+`SKIPPED  skipped=D (file:M, …)` line), so a green total cannot hide live-desktop cases that never ran.
+
+The sink is installed through `sys.meta_path`, so `tkinter`/`PIL.ImageGrab` are patched **after** their
+module executes and only if the process really imports them — importing them in `sitecustomize` would
+make every child look like a Tk process, and several tools refuse that by design (measured: four modules
+failed for exactly that reason before the fix).
 
 ## Not claimed
 

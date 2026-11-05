@@ -1,0 +1,34 @@
+{
+ "cycle": "RE-C154",
+ "iteration": 1682,
+ "revision": 2,
+ "group": 6,
+ "kind": "r2-full-ordinary-command-under-a-correct-sink-and-skip-visibility",
+ "recorded_utc": "2026-11-05T14:40:07+00:00",
+ "outcome": "COMPLETED",
+ "change": "All four r2 gaps are answered: the last unconditional Tk root is gated, the FULL ordinary command is measured under the sink, the sink now patches the same function objects the tools use (and capture), and the runner shows skipped cases instead of hiding them behind a green total.",
+ "measured": {
+  "full_command": "the real `python tests/run_all.py` process (pid **12112**) with `ZLATO2RE_LIVE_DESKTOP` absent and the sink on `PYTHONPATH` for the runner AND every child: `exit_zero: true`, `sink_not_tripped: true`, `skips_visible: true`, `green_total: true`, TOTAL **880 tests OK**, pins unchanged",
+  "sink_correctness": "the sink patched a NEW `ctypes.WinDLL('user32')` instance, not the one the tools build. It now wraps `ctypes.WinDLL` itself and `ctypes.windll.user32`, and patches `tkinter`/`PIL.ImageGrab` through `sys.meta_path` after their module executes. Six unit-level positive controls fire: `tkinter_Tk`, `win_dll_keybd_event`, `win_dll_foreground`, `windll_cached`, `send_input`, `screen_grab` — `every_entry_point_guarded: true`",
+  "sink_laziness": "an importing sink made every child look like a Tk process: `test_kotar_terminal_checkpoint.py` and three terminal modules failed with `terminal Kotar refuses a process that has imported Tk`. With the meta-path sink they pass (49 tests) — the sink patches only what the process actually imports",
+  "tk_root_gated": "`tests/test_save_r2_legs.py`: `setUpClass` no longer creates a root; `_root()` creates the withdrawn root only inside an opted-in case. Without the opt-in: 3 tests, 2 skipped; with `ZLATO2RE_LIVE_DESKTOP=1`: 3 tests, 0 skipped, OK",
+  "skip_visibility": "`tests/run_all.py` now prints `<file>  N tests  OK  M SKIPPED` per file and `SKIPPED  skipped=8 (test_save_r2_legs.py:2, test_viewer_input_consumer.py:6)` above the total",
+  "probe_bug_fixed": "the first full-command attempt crashed the runner's own summary line (`'tuple' object has no attribute 'replace'`) — the format was applied to a tuple; the line is now a separate `SKIPPED` row",
+  "suite": "880 OK with 8 skips"
+ },
+ "product": {
+  "change": "tests/test_save_r2_legs.py (Tk root gated), tests/run_all.py (skip reporting), docs/INPUT_SAFETY.md",
+  "test_note": "the skip visibility is verified by the runner's own output in the full-command record, and the gated module passes both with and without the opt-in",
+  "floors_note": "floors unchanged: `test_save_r2_legs.py` has no floor entry and still reports 3 tests"
+ },
+ "verification": {
+  "suite": "python -m tests.run_all TOTAL 880 tests OK (skipped=8)",
+  "slice": "not re-run (no render/evaluator change)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1682,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C154-r1-to-r2",
+  "cycle_id": "RE-C154",
+  "next_cycle": "RE-C154",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "current_revision": 1,
+  "next_revision": 2,
+  "cycle_hard_max": 10,
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "project_complete": false,
+  "baseline_iteration": 1678,
+  "review_baseline": 1681,
+  "review_budget": 3,
+  "preserved_iterations": [
+    1679,
+    1680,
+    1681
+  ],
+  "cycle_started_iterations": 3,
+  "iteration_range": [
+    1679,
+    1681
+  ],
+  "old_interval_starts_consumed": 3,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1682,
+  "review_after_iteration": 1684,
+  "review_path": "reviews/review-RE-C154-r1.md",
+  "review_sha256": "8cf140d0f6975e120b46d892085789a4928d113d600258abdb4285373429446f",
+  "disposition_path": "reviews/archive/RE-C154/revision1-closure.json",
+  "disposition_sha256": "0d646f102f305c22b269751fc189e40b7d162d1a036b44290622c87d85cef8f5",
+  "next_plan_sha256": "ead4ac1c0cce640afc25eb5cd54544e506610ed08279c1d92d390fb3aa49ef6e",
+  "global_plan_sha256": "9b4accb77a93726bc113a2d6f56e1ec8ddea8ecfb35cc647c74867331d6870a6",
+  "user_actions_sha256": "db23b414c371a8fe64479dc6bf253e6ab9611c6ee8a5e743192bb903d9550248",
+  "reports_sha256": "d858caf88a7a46a5a46dfaf168061c340cbce469efeb37897b59fe5ed3807d48",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C154/task-plan-r1.md",
+      "sha256": "ca677bea08e628d5dd038bdd30e5e9784c33dd071eceb848bc9a16932bb04134"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C154/iteration-reports-before-r2.md",
+      "sha256": "0f7090df2fbc7e624322e00a7c3dea16980c2bddf9dd6ce4f1ea326dc3c0a23a"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C154/revision1-closure.json",
+      "sha256": "0d646f102f305c22b269751fc189e40b7d162d1a036b44290622c87d85cef8f5"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C154-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "18dd83d8bf5070b77a7314e336baa6bf0c39d3a75cdf0dbf754f8fd438f15f2c",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "verification": {
+    "archives_byte_identical": true,
+    "canonical_start_report_tail_byte_identical": true,
+    "all_three_canonical_body_hashes_verified": true,
+    "four_original_acceptance_groups_byte_identical": true,
+    "original_coherent_outcome_byte_identical": true,
+    "historical_global_plan_suffix_byte_identical": true,
+    "plan_reports_metadata_consistent": true,
+    "state_status_loop_results_product_and_selected_raw_evidence_unchanged": true,
+    "runtime_tests_builds_workflow_commands_run": false,
+    "mechanical_archive_hash_accounting_checks_only": true
+  },
+  "remaining_original_acceptance": [
+    "Contain the known unguarded withdrawn Tk root on the discovered ordinary-suite route; preserve meaningful offline checks",
+    "Observe actual full ordinary runner and inner children, not one run_all.run module wrapper",
+    "Effective process-local Tk/focus/input/capture failing sinks with per-boundary positive controls and independent attempt records",
+    "Ordinary command output distinguishes executed passes and skips; failures propagate",
+    "Finite real owner/STOP/mode/config/product pre/post equality and isolated admitted/refused controls"
+  ],
+  "modified_paths": [
+    "reviews/review-RE-C154-r1.md",
+    "reviews/archive/RE-C154/task-plan-r1.md",
+    "reviews/archive/RE-C154/iteration-reports-before-r2.md",
+    "reviews/archive/RE-C154/revision1-closure.json",
+    "reviews/transitions/RE-C154-r1-to-r2.pre-revision.json",
+    "reviews/transitions/RE-C154-r1-to-r2.json",
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md"
+  ],
+  "intentionally_unchanged": [
+    "AUTONOMOUS_RE_STATE.md",
+    "reviews/workflow-status.json",
+    "AUTONOMOUS_RE_LOOP.md",
+    "AUTONOMOUS_RE_RESULTS_RU.md",
+    "tests/test_save_r2_legs.py",
+    "tests/test_viewer_input_consumer.py",
+    "tests/run_all.py",
+    "tools/viewer_input_consumer.py",
+    "docs/INPUT_SAFETY.md",
+    "runs/iteration1679-c154/desktop-admission.json",
+    "runs/iteration1681-c154/opt-in-selection.json"
+  ],
+  "recommended_state_alignment": {
+    "iteration": 1681,
+    "cycle_id": "RE-C154",
+    "revision": 2,
+    "global_milestone": "G6",
+    "type": "foreground-free whole ordinary suite admission and truthful skipped execution reporting",
+    "N": 3,
+    "baseline_iteration": 1678,
+    "review_baseline": 1681,
+    "cycle_starts_consumed": 3,
+    "interval_starts_consumed": 0,
+    "next_iteration": 1682,
+    "review_after_iteration": 1684,
+    "remove_stale_leading_C153_checkpoint_target_from_current_NEXT": true,
+    "preserve_canonical_reports_history_and_136_lessons": true,
+    "correct_overclaims_separately": true
+  },
+  "activation_owner": "default: verify completed authentic specialist bridge and verify-revision/revise; no verify-transition/activate or reporter",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED"
+}

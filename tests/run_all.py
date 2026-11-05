@@ -33,7 +33,11 @@ def run(path):
     m = re.search(r'Ran (\d+) tests?', out)
     n = int(m.group(1)) if m else (len(re.findall(r'^PASS ', out, re.M)))
     ok = p.returncode == 0 and (not out.strip() or 'FAILED' not in out)
-    return n, ok, out
+    # A skip is NOT a pass: the ordinary run must show it, or a green total would
+    # hide live-desktop cases that never executed.
+    m = re.search(r'(?:\(skipped=(\d+)\)|skipped[= ](\d+))', out)
+    skipped = int(m.group(1) or m.group(2)) if m else 0
+    return n, ok, out, skipped
 
 
 # Recorded test counts per file. String-anchored patching silently deleted a
@@ -132,10 +136,15 @@ FLOORS = {
 
 if __name__ == '__main__':
     total = 0
+    total_skipped = 0
+    skipped_files = []
     bad = []
     for f in FILES:
-        n, ok, out = run(f)
+        n, ok, out, skipped = run(f)
         total += n
+        total_skipped += skipped
+        if skipped:
+            skipped_files.append('%s:%d' % (f, skipped))
         floor = FLOORS.get(f)
         short = (floor is not None and n < floor)
         # A new test file has no floor, so it would be unguarded in silence.
@@ -148,16 +157,20 @@ if __name__ == '__main__':
             note = '  RAISE THE FLOOR TO %d' % n
         else:
             note = ''
+        skip_note = '  %d SKIPPED' % skipped if skipped else ''
         if note:
-            print('%-28s %3d tests  %s%s' % (f, n, 'OK' if ok else 'FAIL', note))
+            print('%-28s %3d tests  %s%s%s' % (f, n, 'OK' if ok else 'FAIL', skip_note, note))
         else:
-            print('%-28s %3d tests  %s' % (f, n, 'OK' if ok else 'FAIL'))
+            print('%-28s %3d tests  %s%s' % (f, n, 'OK' if ok else 'FAIL', skip_note))
         if short or floor is None:
             bad.append(f)
         if not ok:
             bad.append(f)
             print(out[-2500:])
     print('-' * 46)
+    if total_skipped:
+        print('%-28s skipped=%d (%s)'
+              % ('SKIPPED', total_skipped, ', '.join(skipped_files)))
     print('%-28s %3d tests  %s' % ('TOTAL', total,
                                    'OK' if not bad else 'FAIL: %s' % bad))
     sys.exit(1 if bad else 0)

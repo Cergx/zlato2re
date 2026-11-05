@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "cycle_id": "RE-C154",
+  "cycle_closed": false,
+  "from_revision": 1,
+  "to_revision": 2,
+  "baseline_iteration": 1678,
+  "review_baseline": 1681,
+  "preserved_iterations": [
+    1679,
+    1680,
+    1681
+  ],
+  "old_plan_sha256": "ca677bea08e628d5dd038bdd30e5e9784c33dd071eceb848bc9a16932bb04134",
+  "old_reports_sha256": "0f7090df2fbc7e624322e00a7c3dea16980c2bddf9dd6ce4f1ea326dc3c0a23a",
+  "old_global_plan_sha256": "c81b39c6c566934d40692ad9f65e28c26f8e8ae41512cc3ed104c14ceafa9edc",
+  "old_user_actions_sha256": "bc36d949f38c21face0783e3bfc9628c34ce2b789fcd77b4cd51d970392c6aad",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C154/task-plan-r1.md",
+      "sha256": "ca677bea08e628d5dd038bdd30e5e9784c33dd071eceb848bc9a16932bb04134"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C154/iteration-reports-before-r2.md",
+      "sha256": "0f7090df2fbc7e624322e00a7c3dea16980c2bddf9dd6ce4f1ea326dc3c0a23a"
+    }
+  ],
+  "unchanged_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "c216173d33aaf4935ad253a9e43e1a83fe45f8c0b39a13a4020470bb5799e089",
+    "reviews/workflow-status.json": "22d274abb3c97bb5b4762e73f57b81e8d092ad304edbbbf90c4367daa657ead8",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "b794cddb4f2fad8285a9fc9b86ab687d74af0b5c42f135200e43f1bf6db87eaa",
+    "tests/test_save_r2_legs.py": "99b8dcd7d469fde1276e339cc3ae9a204f29b478e350ad95e4f82c4556e76577",
+    "tests/test_viewer_input_consumer.py": "3693672fb4be342797b375ac901743a49416615031fe804c22677b684e78a67a",
+    "tests/run_all.py": "35865f2786943435d638a8ece30ea3a1a0c47c0da4e51ab74ab900aa9f99fb08",
+    "tools/viewer_input_consumer.py": "205e0a351fd35a3b6abaa1b5187512f749caf32a3a3584f78b9f51ebaed95b63",
+    "docs/INPUT_SAFETY.md": "6c5166e69c46d11659aa8c54373fb0509b580bcea66cecc10fc75d4cae9edb1e",
+    "runs/iteration1679-c154/desktop-admission.json": "adec73bedd276959404c613e3d426ab8078ae5e02b29883f7e3d1ed3083cc7ad",
+    "runs/iteration1681-c154/opt-in-selection.json": "49ebbbfbbddb82f0add99f0dccd8fd79f0bdd2b280c1c8e3fdc9adf44acd4c16"
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "apply_owner": "default after independently verified completed specialist bridge and verify-revision/revise"
+}
