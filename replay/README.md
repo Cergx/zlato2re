@@ -1887,6 +1887,28 @@ Handing the terminal a scripts pak that does not carry the person's dialogue
 member refuses with `authored dialogue member is not packaged` before any page —
 that is a missing required source, distinct from an unresolvable target.
 
+### Guardian progress checkpoint (explicit, no autosave)
+
+```text
+python -m replay.placed_terminal --checkpoint-path runs/port-checkpoints/guardian-l93_4.json
+python -m replay.placed_terminal --resume-checkpoint runs/port-checkpoints/guardian-l93_4.json
+```
+
+`save` writes only at a **closed** boundary (an open page refuses and writes
+nothing) and only when a checkpoint path was selected; `quit`/EOF never autosave.
+The document is `schema 1`, profile
+`calculated-placed-guardian-closed-progress-v1`, `boundary "closed"`, and holds the
+level/target/area/seed identity, the numeric committed overrides and the sha256 of
+the `.lvl` member and the authored dialogue member. It holds no view,
+presentation, delivery, last-reply or process/timing data.
+
+A writer that answers `568` (committing `soul_povtor=2`), saves and exits leaves
+447 bytes; a **different** process resuming those bytes shows page **10090** with
+reply 568 instead of the startup page 10082, and the file stays byte-identical
+through inspect/open/dismiss/quit/EOF. A corrupt file, a foreign profile, a
+resource mismatch, an identity mismatch or a missing file refuses with exit code 2
+on stderr and publishes no page.
+
 Limits: this is calculated PORT_ONLY dialogue input. The target (103,122) is
 explicit packaged target selection, not a moved hero; native actor admission,
 proximity, movement, timing, audio, native RNG and native variable persistence

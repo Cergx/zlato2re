@@ -113,6 +113,32 @@ class PlacedCheckpointTest(unittest.TestCase):
             _session().resume(self.path)
         self.assertIn('does not match this target', str(caught.exception))
 
+    def test_a_reader_lifecycle_never_rewrites_the_file(self):
+        self._committed_session().save(self.path)
+        before = open(self.path, 'rb').read()
+        reader = _session()
+        reader.resume(self.path)
+        page = reader.open()
+        self.assertEqual(page['phrase_key'], 10090)
+        reader.dismiss()
+        self.assertIsNone(reader.view)
+        reader2 = _session()
+        reader2.resume(self.path)
+        self.assertEqual(reader2.open()['phrase_key'], 10090)
+        self.assertEqual(open(self.path, 'rb').read(), before)
+
+    def test_a_missing_checkpoint_refuses_and_restoring_the_bytes_recovers(self):
+        self._committed_session().save(self.path)
+        payload = open(self.path, 'rb').read()
+        os.unlink(self.path)
+        with self.assertRaises(OSError):
+            _session().resume(self.path)
+        with open(self.path, 'wb') as stream:
+            stream.write(payload)
+        reader = _session()
+        self.assertEqual(reader.resume(self.path), {'soul_povtor': 2.0})
+        self.assertEqual(reader.open()['phrase_key'], 10090)
+
     def test_quit_never_writes_the_checkpoint(self):
         session = self._committed_session()
         session.checkpoint_path = self.path

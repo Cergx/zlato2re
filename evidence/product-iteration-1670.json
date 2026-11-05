@@ -1,0 +1,33 @@
+{
+ "cycle": "RE-C153",
+ "iteration": 1670,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-reader-lifecycle-hash-invariance-and-dependency-recovery",
+ "recorded_utc": "2026-11-05T06:39:13+00:00",
+ "outcome": "COMPLETED",
+ "change": "The reader now exercises the whole post-resume lifecycle in a real process, the checkpoint bytes are proven invariant through it (and through EOF), and an unavailable dependency is refused then recovered by restoring the exact bytes.",
+ "measured": {
+  "reader_lifecycle": "the reader process (pid 22448, `--resume-checkpoint`) runs `inspect, open, inspect, dismiss, inspect, quit`: it shows **Page 10090**, `Dismissed; the page is closed.` and the same `committed_overrides {\"soul_povtor\": 2.0}`; the checkpoint sha256 `5c3423d0…`/447 bytes are identical before and after",
+  "eof_reader": "a second reader drives EOF instead of `quit`: same Page 10090 and the file is unchanged",
+  "dependency_recovery": "resuming a path that does not exist refuses with exit 2 (stderr, no page); writing the **exact same bytes** back to that path makes the SAME invocation succeed in another process and publish Page 10090",
+  "tests": "`tests/test_placed_checkpoint.py` 11 (floor 11): adds the reader lifecycle without rewriting and the missing-file-then-restore recovery",
+  "docs": "`replay/README.md` documents `--checkpoint-path`/`--resume-checkpoint`, the closed-boundary save rule, the document contents and the refusal shapes",
+  "suite": "861 OK (was 859)"
+ },
+ "product": {
+  "change": "tests/test_placed_checkpoint.py, tests/run_all.py (floor 11), replay/README.md",
+  "test_note": "hash invariance across inspect/open/dismiss/reopen and the dependency restoration are pinned",
+  "floors_note": "`test_placed_checkpoint.py` 9 -> 11"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 861 tests OK",
+  "slice": "not re-run (no render/evaluator change)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1670,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
