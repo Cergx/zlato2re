@@ -1881,6 +1881,12 @@ unknown and unoffered commands are named refusals that leave the published page
 and the committed overrides untouched, and a publication-edge failure is a named
 refusal whose candidate is withheld.
 
+`inspect` also reports the shared delivery (`generation`, `active`): a close or a
+dismissal retires it, and a new page re-activates it at the next generation.
+Handing the terminal a scripts pak that does not carry the person's dialogue
+member refuses with `authored dialogue member is not packaged` before any page —
+that is a missing required source, distinct from an unresolvable target.
+
 Limits: this is calculated PORT_ONLY dialogue input. The target (103,122) is
 explicit packaged target selection, not a moved hero; native actor admission,
 proximity, movement, timing, audio, native RNG and native variable persistence

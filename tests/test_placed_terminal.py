@@ -55,6 +55,17 @@ class PlacedTerminalTest(unittest.TestCase):
         self.assertIn('Replies: 568', text)
         self.assertEqual(session.committed, {'soul_povtor': 2.0})
 
+    def test_inspect_exposes_the_shared_delivery_retirement(self):
+        """A finished page retires the delivery; a new page re-activates it."""
+        session = _session()
+        code, text = _run(
+            session, 'inspect\n568\ninspect\nopen\ninspect\ndismiss\ninspect\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('"delivery": {"generation": 1, "active": true}', text)
+        self.assertIn('"delivery": {"generation": 2, "active": false}', text)
+        self.assertIn('"delivery": {"generation": 3, "active": true}', text)
+        self.assertIn('"delivery": {"generation": 4, "active": false}', text)
+
     def test_dismiss_after_the_carried_reentry_keeps_the_overrides(self):
         session = _session()
         code, text = _run(session, '568\nopen\ndismiss\ninspect\nquit\n')

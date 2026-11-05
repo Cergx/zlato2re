@@ -248,6 +248,10 @@ class PlacedTerminalSession:
                 'reply_keys': list(self.published[1]),
             },
             'closed_kind': (self.closed_view or {}).get('kind'),
+            # The shared delivery is part of the live state: a finished page
+            # leaves it retired, a new page re-activates it.
+            'delivery': {'generation': self.delivery.generation,
+                         'active': self.delivery.active},
         }, ensure_ascii=False), file=stream)
 
     def print_help(self, stream):

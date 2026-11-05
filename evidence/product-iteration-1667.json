@@ -1,0 +1,32 @@
+{
+ "cycle": "RE-C152",
+ "iteration": 1667,
+ "revision": 3,
+ "group": 2,
+ "kind": "r3-inspect-exposes-the-shared-delivery",
+ "recorded_utc": "2026-11-05T04:58:28+00:00",
+ "outcome": "COMPLETED",
+ "change": "`inspect` now reports the shared delivery generation and activity, so the retirement the r3 review asked for is visible in the consumer's own evidence instead of only in the code.",
+ "measured": {
+  "sequence": "`inspect` -> `{\"generation\": 1, \"active\": true}`; `568` (close) -> `{\"generation\": 2, \"active\": false}`; `open` -> `{\"generation\": 3, \"active\": true}`; `dismiss` -> `{\"generation\": 4, \"active\": false}`",
+  "reading": "each accepted transition advances the generation exactly once: a close and a dismissal retire the delivery, an opened page re-activates it",
+  "tests": "`test_inspect_exposes_the_shared_delivery_retirement` (floor 14)",
+  "docs": "`replay/README.md` documents the delivery fields and the missing-source refusal",
+  "suite": "848 OK (was 847)"
+ },
+ "product": {
+  "change": "replay/placed_terminal.py (`inspect` delivery), tests/test_placed_terminal.py, replay/README.md, tests/run_all.py (floor 14)",
+  "test_note": "the four generation/activity states are pinned in order",
+  "floors_note": "`test_placed_terminal.py` 13 -> 14"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 848 tests OK",
+  "slice": "not re-run (no render/evaluator change)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1667,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
