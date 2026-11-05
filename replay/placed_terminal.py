@@ -195,6 +195,15 @@ class PlacedTerminalSession:
         return {'level': self.level, 'target': list(self.target),
                 'area_key': self.area_key, 'seed': self.seed}
 
+    def session_values(self):
+        """The session numbers that change what the page says."""
+        return {
+            'day_night': self.session.get('day_night'),
+            'days_from_beginning': self.session.get('days_from_beginning'),
+            'dialog_enabled': dict(self.session.get('dialog_enabled') or {}),
+            'seed': self.seed,
+        }
+
     def save(self, path=None):
         """Explicit save at a CLOSED boundary; refuses on an active page."""
         if self.view is not None:
@@ -207,7 +216,8 @@ class PlacedTerminalSession:
         # project root and outside every immutable input root.
         target = input_play._project_output_dir(target)
         size = placed_checkpoint.save_checkpoint(
-            target, self.identity(), self.committed, self.resource_blobs())
+            target, self.identity(), self.committed, self.resource_blobs(),
+            self.session_values())
         self.checkpoint_path = target
         return {'path': os.path.abspath(target), 'bytes': size,
                 'committed': dict(self.committed)}
@@ -217,7 +227,8 @@ class PlacedTerminalSession:
         path = input_play._project_output_dir(path)
         payload = Path(path).read_bytes()
         committed = placed_checkpoint.decode_checkpoint(
-            payload, self.identity(), self.resource_blobs())
+            payload, self.identity(), self.resource_blobs(),
+            self.session_values())
         # Only after a complete validation does the live state move.
         self.committed = committed
         self.checkpoint_path = path

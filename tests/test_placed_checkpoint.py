@@ -212,6 +212,28 @@ class PlacedCheckpointTest(unittest.TestCase):
         self.assertIn('sdb\\dialogs\\dialogsphrases.sdb',
                       document['resource_sha256'])
 
+    def test_the_session_values_are_part_of_the_identity(self):
+        session = self._committed_session()
+        session.checkpoint_path = self.path
+        session.save()
+        import json
+        document = json.loads(open(self.path, encoding='utf-8').read())
+        self.assertEqual(document['schema'], 2)
+        self.assertEqual(set(document['session']),
+                         {'day_night', 'days_from_beginning',
+                          'dialog_enabled', 'seed'})
+        self.assertEqual(document['session']['seed'], float(session.seed))
+
+    def test_resume_refuses_a_session_mismatch(self):
+        self._committed_session().save(self.path)
+        import json
+        document = json.loads(open(self.path, encoding='utf-8').read())
+        document['session']['day_night'] = 0.5
+        open(self.path, 'w', encoding='utf-8').write(json.dumps(document))
+        with self.assertRaises(placed_checkpoint.PlacedCheckpointError) as caught:
+            _session().resume(self.path)
+        self.assertIn('does not match this session', str(caught.exception))
+
     def test_quit_never_writes_the_checkpoint(self):
         session = self._committed_session()
         session.checkpoint_path = self.path

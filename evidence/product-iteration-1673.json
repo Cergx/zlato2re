@@ -1,0 +1,33 @@
+{
+ "cycle": "RE-C153",
+ "iteration": 1673,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-session-identity-schema-2-and-joined-writer-reader-record",
+ "recorded_utc": "2026-11-05T08:13:10+00:00",
+ "outcome": "COMPLETED",
+ "change": "The checkpoint identity now carries the session values that change what the page says, and the writer/reader evidence is one joined record instead of two separate runs.",
+ "measured": {
+  "schema_2": "profile `calculated-placed-guardian-closed-progress-v2`, schema 2, with a `session` block of `day_night`, `days_from_beginning`, `dialog_enabled` and `seed` (measured: `{day_night: 1.0, days_from_beginning: null, dialog_enabled: {'2': 100.0}, seed: 12345.0}`). A session mismatch refuses with `checkpoint session 'day_night' … does not match this session`",
+  "joined_record": "`runs/iteration1673-c153/checkpoint-join.json` carries both processes: writer pid **16440** (argv with `--checkpoint-path`, exit 0, `Saved …` line), reader pid **19112** (argv with `--resume-checkpoint`, exit 0, pages 10090 twice, full inspect lines), the control launch (page 10082), the checkpoint hash/size before and after (`equal: true`), and the document's schema/profile/identity/session/resources",
+  "join_flags": "`different_pids: true`, `reader_saw_the_write: true`, `reader_page_is_reentry: true`, `control_page_is_startup: true`",
+  "evidence_bug_fixed": "the first joined record truncated each inspect line to 160 chars, which cut off the committed value and reported `reader_saw_the_write: false`; the full line is kept now",
+  "tests": "`tests/test_placed_checkpoint.py` 19 (floor 19): adds the session block and the session-mismatch refusal",
+  "suite": "869 OK (was 867)"
+ },
+ "product": {
+  "change": "replay/placed_checkpoint.py (schema 2 + session block), replay/placed_terminal.py (`session_values`), tests/test_placed_checkpoint.py, tests/run_all.py (floor 19)",
+  "test_note": "the session block fields and a session mismatch are pinned",
+  "floors_note": "`test_placed_checkpoint.py` 17 -> 19"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 869 tests OK",
+  "slice": "not re-run (no render/evaluator change)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1673,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
