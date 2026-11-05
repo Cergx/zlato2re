@@ -1,0 +1,33 @@
+{
+ "cycle": "RE-C153",
+ "iteration": 1674,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-one-authoritative-record-for-checkpoint-evidence",
+ "recorded_utc": "2026-11-05T08:40:29+00:00",
+ "outcome": "COMPLETED",
+ "change": "The checkpoint evidence is consolidated into ONE record: writer, reader, control launch, ALL seven refusal shapes and the handler-level writer edge now live in `checkpoint-join.json` instead of three partial artifacts.",
+ "measured": {
+  "record": "`runs/iteration1673-c153/checkpoint-join.json` — writer pid 18248, reader pid 11936, control launch, `equal: true` on the checkpoint hash/size, join flags all true, `refusals` with seven entries, `writer_edge_through_handler`",
+  "refusals_joined": "active-page save (exit 0 with `Refused: cannot save while a page is open`, `file_created: false`); corrupt, foreign profile, resource mismatch, identity mismatch, session mismatch and a missing path — each exit 2 to stderr with NO page line",
+  "writer_edge_joined": "the fault prints `Refused: injected writer-edge failure; state unchanged.`, the exact callable is restored before the retry (`restored_is_original: true`, wrapper called once), and the same `save` then prints `Saved 748 bytes … (committed: soul_povtor=2)`",
+  "size": "the document is now 748 bytes with schema 2 (session block included)",
+  "docs": "`replay/README.md` states the 748-byte size and names the session block",
+  "suite": "869 OK (unchanged count; no product change in this iteration)"
+ },
+ "product": {
+  "change": "replay/README.md (size and session block), run-local consolidation of the evidence",
+  "test_note": "no new test: the iteration consolidates evidence; the behaviours were pinned in 1672/1673",
+  "floors_note": "unchanged"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 869 tests OK",
+  "slice": "not re-run (no product change beyond documentation)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1674,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
