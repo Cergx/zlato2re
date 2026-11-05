@@ -97,3 +97,29 @@ skip_count: 6, skips_are_reported: true, pins_unchanged: true, sink_is_live: tru
 
 Набор: **880 OK** (было 879), пол `test_viewer_input_consumer.py` 15.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1681, "iteration_id": "Iteration1681", "cycle_id": "RE-C154", "started_utc": "2026-11-05T11:58:00.191498+00:00"} -->
+
+<!-- re-report {"iteration": 1681, "iteration_id": "Iteration1681", "cycle_id": "RE-C154", "outcome": "completed", "body_sha256": "544181959f2520fb8d267d9420c3c629fadb3ad1d7e7f6427189f6d6c164b124"} -->
+# Iteration1681 — RE-C154 r1 (явный opt-in и отсутствие обхода управления)
+
+Последний пункт приёмки плана: «явный opt-in распознаётся на существующей границе допуска, но не
+обходит проверки режима/STOP/владельца/фокуса; проверять только со стоком».
+
+## Измерено (сток установлен, реальных операций стола нет)
+
+| прогон | результат |
+|---|---|
+| шесть живых дел **с** opt-in | `skipped: 0`, все шесть падают на стоке (`sink_tripped: true`) — opt-in потреблён, работа остановлена на границе окна |
+| те же шесть **без** opt-in | `skipped: 6`, exit 0, сток не сработал |
+| пять офлайн-дел **с** opt-in | exit 0, `skipped: 0`, сток не сработал |
+| `STOP` + opt-in | отказ `STOP marker present: no input is permitted`, `hwnd_present: false`, `keys_requested: 0` |
+
+```
+opt_in_is_consumed: true, opt_in_reaches_only_the_sink: true,
+offline_cases_unaffected: true, opt_in_does_not_bypass_stop: true
+```
+
+Набор: **880 OK** — итерация добавляет доказательства, не продукт; постоянным тестом не закреплено,
+потому что это проверка выбранной ветки по переменной окружения (wiring).
+<!-- /re-report -->

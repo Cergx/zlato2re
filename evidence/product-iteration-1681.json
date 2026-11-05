@@ -1,0 +1,33 @@
+{
+ "cycle": "RE-C154",
+ "iteration": 1681,
+ "revision": 1,
+ "group": 6,
+ "kind": "explicit-live-opt-in-selection-and-its-non-bypass-of-control",
+ "recorded_utc": "2026-11-05T12:24:39+00:00",
+ "outcome": "COMPLETED",
+ "change": "The plan's last acceptance item is measured: with the sink installed, `ZLATO2RE_LIVE_DESKTOP=1` is consumed at the existing admission boundary (the six live cases stop skipping and are stopped at the sink), and it does not weaken the control boundary.",
+ "measured": {
+  "opt_in_consumed": "with the opt-in AND the sink: 6 live cases, `skipped: 0`, all six listed as failures and `sink_tripped: true` — they ran and were stopped at the window boundary, so nothing real happened",
+  "without_opt_in": "the same six: `skipped: 6`, `exit: 0`, sink not tripped",
+  "offline_unaffected": "the five offline cases under the opt-in: `exit: 0`, `skipped: 0`, sink not tripped",
+  "no_control_bypass": "with `ZLATO2RE_LIVE_DESKTOP=1` and an isolated `STOP` fixture, the consumer still refuses `STOP marker present: no input is permitted`, `hwnd_present: false`, `keys_requested: 0`",
+  "summary": "`opt_in_is_consumed: true`, `opt_in_reaches_only_the_sink: true`, `offline_cases_unaffected: true`, `opt_in_does_not_bypass_stop: true`",
+  "suite": "880 OK (unchanged: this iteration adds evidence, not product code)"
+ },
+ "product": {
+  "change": "none (run-local probe `runs/iteration1681-c154/opt_in_selection.py`)",
+  "test_note": "not pinned as a permanent test: it would require the sink inside the suite and only asserts the env-selected branch, which is wiring",
+  "floors_note": "unchanged"
+ },
+ "verification": {
+  "suite": "python -m tests.run_all TOTAL 880 tests OK",
+  "slice": "not re-run (no render/evaluator change)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1681,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
