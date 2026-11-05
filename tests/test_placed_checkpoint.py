@@ -265,6 +265,23 @@ class PlacedCheckpointTest(unittest.TestCase):
         self.assertIn('Refused:', text)          # the guard is a refusal, not a crash
         self.assertNotIn('Traceback', text)
 
+    def test_the_module_itself_refuses_an_outside_path(self):
+        # Calling the writer DIRECTLY, bypassing the terminal, still cannot write.
+        outside = os.path.join(tempfile.gettempdir(), 'direct-guardian.json')
+        session = self._committed_session()
+        with self.assertRaises(ValueError) as caught:
+            placed_checkpoint.save_checkpoint(
+                outside, session.identity(), session.committed,
+                session.resource_blobs(), session.session_values(),
+                evaluation_digest=session.evaluation_digest())
+        self.assertIn('project root', str(caught.exception))
+        self.assertFalse(os.path.exists(outside))
+        with self.assertRaises(ValueError):
+            placed_checkpoint.read_checkpoint(
+                outside, session.identity(), session.resource_blobs(),
+                session.session_values(),
+                evaluation_digest=session.evaluation_digest())
+
     def test_quit_never_writes_the_checkpoint(self):
         session = self._committed_session()
         session.checkpoint_path = self.path

@@ -1,0 +1,33 @@
+{
+ "cycle": "RE-C153",
+ "iteration": 1676,
+ "revision": 3,
+ "group": 2,
+ "kind": "r3-single-path-boundary-inside-the-checkpoint-module",
+ "recorded_utc": "2026-11-05T09:46:12+00:00",
+ "outcome": "COMPLETED",
+ "change": "The project/protected-path boundary moved INTO `replay/placed_checkpoint.py` (`resolve_path`, used by `save_checkpoint` and the new `read_checkpoint`), so no caller can bypass it by using the module directly; the terminal's duplicate call was deleted.",
+ "measured": {
+  "single_boundary": "`placed_checkpoint.resolve_path` calls `input_play._project_output_dir`; `save_checkpoint` resolves before writing and `read_checkpoint` resolves before opening. The terminal now has ZERO `_project_output_dir` calls for the checkpoint (grep: none)",
+  "direct_call": "a direct `save_checkpoint(outside_path, …)` raises `ValueError: output must stay inside the resolved project root` and creates no file; a direct `read_checkpoint(outside_path, …)` raises the same — both pinned",
+  "reader": "`PlacedTerminalSession.resume` is now `_require_guardian_profile()` then `placed_checkpoint.read_checkpoint(...)`; the bounded-size check and the decode live in the module",
+  "joined_record": "refreshed after the cutover: writer pid 14776, reader pid 20884, `equal: true`, all join flags true",
+  "tests": "`tests/test_placed_checkpoint.py` 23 (floor 23)",
+  "suite": "873 OK (was 872)"
+ },
+ "product": {
+  "change": "replay/placed_checkpoint.py (`resolve_path`, `read_checkpoint`, internal resolution), replay/placed_terminal.py (duplicate guard deleted, reader uses the module loader), tests/test_placed_checkpoint.py, tests/run_all.py (floor 23)",
+  "test_note": "the module-level refusal is pinned by calling the writer and reader directly",
+  "floors_note": "`test_placed_checkpoint.py` 22 -> 23"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 873 tests OK",
+  "slice": "not re-run (no render/evaluator change)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1676,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

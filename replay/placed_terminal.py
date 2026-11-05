@@ -246,9 +246,8 @@ class PlacedTerminalSession:
         target = path or self.checkpoint_path
         if not target:
             raise PlacedTerminalRefused('no checkpoint path was selected')
-        # The checkpoint is project-local output: it must resolve inside the
-        # project root and outside every immutable input root.
-        target = input_play._project_output_dir(target)
+        # The path boundary lives in `placed_checkpoint.resolve_path`, so the
+        # module cannot be bypassed by calling it directly.
         size = placed_checkpoint.save_checkpoint(
             target, self.identity(), self.committed, self.resource_blobs(),
             self.session_values(), evaluation_digest=self.evaluation_digest())
@@ -259,10 +258,8 @@ class PlacedTerminalSession:
     def resume(self, path):
         """Strict resume BEFORE any page is published."""
         self._require_guardian_profile()
-        path = input_play._project_output_dir(path)
-        payload = Path(path).read_bytes()
-        committed = placed_checkpoint.decode_checkpoint(
-            payload, self.identity(), self.resource_blobs(),
+        committed = placed_checkpoint.read_checkpoint(
+            path, self.identity(), self.resource_blobs(),
             self.session_values(), evaluation_digest=self.evaluation_digest())
         # Only after a complete validation does the live state move.
         self.committed = committed

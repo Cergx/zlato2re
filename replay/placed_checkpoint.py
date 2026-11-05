@@ -222,9 +222,34 @@ def decode_checkpoint(payload, expected_identity, resource_blobs,
     return {name: float(value) for name, value in committed.items()}
 
 
+def resolve_path(path):
+    """THE single path boundary for this profile.
+
+    A checkpoint may only live inside the resolved project root and outside every
+    immutable input root. Both writer and reader resolve here, so no caller can
+    bypass the guard by using this module directly.
+    """
+    from replay import input_play as _input_play
+
+    return _input_play._project_output_dir(path)
+
+
+def read_checkpoint(path, identity, resource_blobs, session_values,
+                    evaluation_digest):
+    """Resolve, bound, decode: the reader's whole path handling lives here."""
+    path = resolve_path(path)
+    with open(path, 'rb') as stream:
+        payload = stream.read(MAX_CHECKPOINT_BYTES + 1)
+    if len(payload) > MAX_CHECKPOINT_BYTES:
+        raise PlacedCheckpointError('checkpoint exceeds the bounded size')
+    return decode_checkpoint(payload, identity, resource_blobs, session_values,
+                             evaluation_digest)
+
+
 def save_checkpoint(path, identity, committed, resource_blobs, session_values,
                     evaluation_digest):
     """Write atomically: a failure leaves any previous file untouched."""
+    path = resolve_path(path)
     payload = encode_checkpoint(identity, committed, resource_blobs,
                                 session_values, evaluation_digest)
     directory = os.path.dirname(os.path.abspath(path))
