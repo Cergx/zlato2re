@@ -202,6 +202,8 @@ def main(argv=None):
     parser.add_argument('--area-key', default='RL_5')
     parser.add_argument('--reply', type=int, default=568,
                         help='the reply used by the default script')
+    parser.add_argument('--out', default=None,
+                        help='write the event transcript as JSON to this path')
     parser.add_argument('--script', default=None,
                         help='comma separated steps; default walks the full '
                              'lifecycle with --reply')
@@ -211,7 +213,18 @@ def main(argv=None):
               'reply:%d' % args.reply, 'reopen', 'quit'])
     session = PlacedSession(args.level, (args.x, args.y),
                             area_key=args.area_key)
-    run_script(session, steps)
+    events = []
+    sink = print
+    if args.out:
+        def sink(line):                       # noqa: E306 - keep stdout behaviour
+            print(line)
+            events.append(json.loads(line))
+    run_script(session, steps, emit=sink)
+    if args.out:
+        Path(args.out).write_text(
+            json.dumps({'steps': steps, 'events': events,
+                        'final_state': session.state},
+                       indent=1, ensure_ascii=False), encoding='utf-8')
     return 0
 
 

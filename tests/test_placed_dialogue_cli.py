@@ -11,6 +11,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(
 
 import placed_dialogue_cli as cli  # noqa: E402
 
+ROOT = __import__('pathlib').Path(__file__).resolve().parents[1]
+
 
 def _session():
     return cli.PlacedSession('l93_4', (103, 122))
@@ -91,6 +93,32 @@ class PlacedDialogueCliTest(unittest.TestCase):
         session.dismiss()
         with self.assertRaises(cli.PlacedDialogueStateError):
             session.reply(568)              # dismissed, not open
+
+    def test_the_committed_transcript_matches_a_fresh_run(self):
+        """Golden transcript: the whole default lifecycle, event by event.
+
+        `tests/fixtures/placed_cli_transcript.json` is produced BY the tool
+        (`--out`), so a behaviour change shows up as a fixture difference rather
+        than as a silent drift between the CLI and the tests.
+        """
+        import json
+        import tempfile
+
+        fixture = json.loads((ROOT / 'tests' / 'fixtures' /
+                              'placed_cli_transcript.json').read_text(
+                                  encoding='utf-8'))
+        with tempfile.TemporaryDirectory() as tmp:
+            target = os.path.join(tmp, 'transcript.json')
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                code = cli.main(['--out', target])
+            self.assertEqual(code, 0)
+            fresh = json.loads(open(target, encoding='utf-8').read())
+        self.assertEqual(fresh, fixture)
+        self.assertEqual([e['event'] for e in fresh['events']],
+                         ['open', 'bad:569', 'reply:568', 'reopen', 'quit'])
+        close = fresh['events'][2]
+        self.assertEqual(close['state_writes'], [['soul_povtor', 2.0]])
 
     def test_the_cli_entry_point_returns_zero(self):
         import contextlib

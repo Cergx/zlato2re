@@ -74,3 +74,26 @@ quit      -> quit
 `tests/test_placed_dialogue_cli.py` — 6 (пол 6): добавлен путь с двумя ответами и закрытие без
 страницы. Набор: **840 OK** (было 839).
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1661, "iteration_id": "Iteration1661", "cycle_id": "RE-C152", "started_utc": "2026-11-05T00:42:52.443869+00:00"} -->
+
+<!-- re-report {"iteration": 1661, "iteration_id": "Iteration1661", "cycle_id": "RE-C152", "outcome": "completed", "body_sha256": "cc37adcde568de7ee36da96ccaa20b3edceaaa2e6b43e537dd7bc118da4f46ea"} -->
+# Iteration1661 — RE-C152 r1 (золотой транскрипт жизненного цикла CLI)
+
+## Что добавлено
+
+- `--out PATH` — инструмент пишет свой транскрипт `{steps, events, final_state}`, продолжая печатать
+  те же строки в stdout.
+- `tests/fixtures/placed_cli_transcript.json` — фикстура, **сгенерированная самим инструментом**:
+  шаги `open, bad:569, reply:568, reopen, quit`, финальное состояние `quit`, закрытие несёт
+  `[['soul_povtor', 2.0]]`.
+- Тест `test_the_committed_transcript_matches_a_fresh_run` перегенерирует транскрипт во временном
+  каталоге и сравнивает с фикстурой: любое изменение поведения падает громко, а не расходится тихо.
+
+## Проверка
+
+`tests/test_placed_dialogue_cli.py` — 7 (пол 7). Набор: **841 OK** (было 840).
+
+Остаётся в цикле: живой (Tk) потребитель на том же CLI-контракте пока не заявлен — это не входит в
+цель «без foreground».
+<!-- /re-report -->
