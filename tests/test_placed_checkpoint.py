@@ -234,6 +234,37 @@ class PlacedCheckpointTest(unittest.TestCase):
             _session().resume(self.path)
         self.assertIn('does not match this session', str(caught.exception))
 
+    def test_only_the_guardian_target_may_use_the_checkpoint(self):
+        other = PlacedTerminalSession('l93_4', (131, 115))
+        other.open()
+        other.choose(568)
+        other.checkpoint_path = self.path
+        with self.assertRaises(PlacedTerminalRefused) as caught:
+            other.save()
+        self.assertIn('supports only', str(caught.exception))
+        self.assertFalse(os.path.exists(self.path))
+
+    def test_the_evaluation_snapshot_is_part_of_the_identity(self):
+        session = self._committed_session()
+        session.checkpoint_path = self.path
+        session.save()
+        import json
+        document = json.loads(open(self.path, encoding='utf-8').read())
+        self.assertEqual(len(document['evaluation_sha256']), 64)
+        document['evaluation_sha256'] = '2' * 64
+        open(self.path, 'w', encoding='utf-8').write(json.dumps(document))
+        with self.assertRaises(placed_checkpoint.PlacedCheckpointError) as caught:
+            _session().resume(self.path)
+        self.assertIn('evaluation snapshot', str(caught.exception))
+
+    def test_an_outside_path_is_a_named_refusal_in_the_loop(self):
+        session = self._committed_session()
+        outside = os.path.join(tempfile.gettempdir(), 'guardian-loop.json')
+        code, text = _run(session, 'save\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('Refused:', text)          # the guard is a refusal, not a crash
+        self.assertNotIn('Traceback', text)
+
     def test_quit_never_writes_the_checkpoint(self):
         session = self._committed_session()
         session.checkpoint_path = self.path

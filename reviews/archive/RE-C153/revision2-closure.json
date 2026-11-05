@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "kind": "superseded_plan_revision",
+  "cycle_id": "RE-C153",
+  "from_revision": 2,
+  "to_revision": 3,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1668,
+  "old_review_baseline": 1671,
+  "new_review_baseline": 1674,
+  "old_N": 3,
+  "new_N": 3,
+  "iteration_range": [
+    1669,
+    1674
+  ],
+  "cycle_started_iterations": 6,
+  "unique_started_iterations": [
+    1669,
+    1670,
+    1671,
+    1672,
+    1673,
+    1674
+  ],
+  "final_interval_iterations": 3,
+  "final_interval_iteration_ids": [
+    1672,
+    1673,
+    1674
+  ],
+  "completed_iterations": [
+    1669,
+    1670,
+    1671,
+    1672,
+    1673,
+    1674
+  ],
+  "failed_iterations": [],
+  "partial_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1669,
+      "iteration_id": "Iteration1669",
+      "cycle_id": "RE-C153",
+      "started_utc": "2026-11-05T05:42:52.041520+00:00"
+    },
+    {
+      "iteration": 1670,
+      "iteration_id": "Iteration1670",
+      "cycle_id": "RE-C153",
+      "started_utc": "2026-11-05T06:12:22.508254+00:00"
+    },
+    {
+      "iteration": 1671,
+      "iteration_id": "Iteration1671",
+      "cycle_id": "RE-C153",
+      "started_utc": "2026-11-05T06:40:02.228971+00:00"
+    },
+    {
+      "iteration": 1672,
+      "iteration_id": "Iteration1672",
+      "cycle_id": "RE-C153",
+      "started_utc": "2026-11-05T07:13:23.705760+00:00"
+    },
+    {
+      "iteration": 1673,
+      "iteration_id": "Iteration1673",
+      "cycle_id": "RE-C153",
+      "started_utc": "2026-11-05T07:44:35.407250+00:00"
+    },
+    {
+      "iteration": 1674,
+      "iteration_id": "Iteration1674",
+      "cycle_id": "RE-C153",
+      "started_utc": "2026-11-05T08:13:53.612473+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1669,
+      "iteration_id": "Iteration1669",
+      "cycle_id": "RE-C153",
+      "outcome": "completed",
+      "body_sha256": "40b049a170e7d8c8edab11cfc8791431073d3a8eb0046c45ce7280c1ca5f3fbd"
+    },
+    {
+      "iteration": 1670,
+      "iteration_id": "Iteration1670",
+      "cycle_id": "RE-C153",
+      "outcome": "completed",
+      "body_sha256": "8a3d76f29248071aae1b13a49563a618ccc84dc400d51cfc76b8ceb3f01dc094"
+    },
+    {
+      "iteration": 1671,
+      "iteration_id": "Iteration1671",
+      "cycle_id": "RE-C153",
+      "outcome": "completed",
+      "body_sha256": "88e9180cdf72bca94b3ffc6b931502351faad0d0bf9235122e6286affd918863"
+    },
+    {
+      "iteration": 1672,
+      "iteration_id": "Iteration1672",
+      "cycle_id": "RE-C153",
+      "outcome": "completed",
+      "body_sha256": "9cfc23f5e9072c70feea4a296629ecefc8fb93e588405ec537b4165a2815ad02"
+    },
+    {
+      "iteration": 1673,
+      "iteration_id": "Iteration1673",
+      "cycle_id": "RE-C153",
+      "outcome": "completed",
+      "body_sha256": "aa8c55f1de59a9d2034fb6f0be7151f7c54344b241696908ad97eb38de1dc385"
+    },
+    {
+      "iteration": 1674,
+      "iteration_id": "Iteration1674",
+      "cycle_id": "RE-C153",
+      "outcome": "completed",
+      "body_sha256": "439e3b0bdab272941d40b99fbf31c51b650e2bf3bb05c6c960cabed15008020e"
+    }
+  ],
+  "review_path": "reviews/review-RE-C153-r2.md",
+  "report_reset": false,
+  "reporter_required": false,
+  "outcome": "Revision superseded, cycle remains open: core positive process persistence and successful reentry accepted; profile admission, direct writer guard/named errors, consumed-input identity, immediate failed-write preservation and joined recovery/immutability remain incomplete."
+}

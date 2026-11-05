@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "status": "pre-revision-inputs-verified",
+  "kind": "in_cycle_plan_revision_recovery",
+  "transition_id": "RE-C153-r2-to-r3",
+  "cycle_id": "RE-C153",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "from_revision": 2,
+  "to_revision": 3,
+  "decision": "revise_approach",
+  "preserved_iterations": [
+    1669,
+    1670,
+    1671,
+    1672,
+    1673,
+    1674
+  ],
+  "cycle_started_iterations": 6,
+  "baseline_iteration": 1668,
+  "review_baseline": 1674,
+  "review_budget": 3,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C153/task-plan-r2.md",
+      "sha256": "077497d18cc970b5c2f5e1f6d5cae21db3104a42b486d08b6b98309b66ee2764"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C153/iteration-reports-before-r3.md",
+      "sha256": "2527604deda50859f280ec0e3ad8b3145147048550ec18d7a946ced595eaa77f"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C153/revision2-closure.json",
+      "sha256": "7e82cf63015be85021b775cef59504185ca32f4ac5b0930efd1d9de49f87af01"
+    }
+  ],
+  "original_active_plan_sha256": "077497d18cc970b5c2f5e1f6d5cae21db3104a42b486d08b6b98309b66ee2764",
+  "original_active_reports_sha256": "2527604deda50859f280ec0e3ad8b3145147048550ec18d7a946ced595eaa77f",
+  "review_path": "reviews/review-RE-C153-r2.md",
+  "review_sha256": "ad5cbe6f17230b03458f794321453519abfd9766d53bda77582833d1a2483e18",
+  "unchanged_preimages": {
+    "AUTONOMOUS_RE_STATE.md": "1f6c6f2af53e4c92a3184d6dc1de453b00b2943c3c7cc6d66694fffcfd9a4fd7",
+    "reviews/workflow-status.json": "33fe27fb91877a8f5a5f3fa24ec82a5189e2b3176047ee83d2cc60b20218023c",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "f31f861670759e23194038c47a5940168aacc24130f1d10f1fb184c79ede98cf",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "337fe782591bcb6f69edb02ec23961e04f39de7c9249cc08a11ccf213013ba09",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "635c99d90ed215293e15548638d1e123c5b1e4cf896ae045556bc33f8181a09d"
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "recovery": "Archives are verbatim preimages; preserve all six starts/reports. Complete r3 plan/report metadata and ready receipt, then default independently verifies bridge and verify-revision/revise; no cycle activation."
+}

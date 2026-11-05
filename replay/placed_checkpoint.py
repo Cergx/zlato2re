@@ -78,6 +78,16 @@ def resource_fingerprints(resource_blobs):
 _SESSION_KEYS = ('day_night', 'days_from_beginning', 'dialog_enabled', 'seed')
 
 
+def _digest(value):
+    if not isinstance(value, str) or len(value) != 64:
+        raise PlacedCheckpointError('evaluation digest must be a sha256 hex string')
+    try:
+        int(value, 16)
+    except ValueError as exc:
+        raise PlacedCheckpointError('evaluation digest is not hexadecimal') from exc
+    return value
+
+
 def _session_block(session_values):
     """The session values that change what the page says, bounded to numbers."""
     if not isinstance(session_values, dict):
@@ -110,7 +120,8 @@ def _same_number(left, right):
     return abs(float(left) - float(right)) <= 1e-9
 
 
-def encode_checkpoint(identity, committed, resource_blobs, session_values):
+def encode_checkpoint(identity, committed, resource_blobs, session_values,
+                      evaluation_digest):
     """Serialize one closed-boundary progress document.
 
     `identity` carries the level/target/area/seed; `committed` is the closed
@@ -146,6 +157,7 @@ def encode_checkpoint(identity, committed, resource_blobs, session_values):
                      'seed': int(identity['seed'])},
         'committed': clean,
         'session': _session_block(session_values),
+        'evaluation_sha256': _digest(evaluation_digest),
         'resource_sha256': resource_fingerprints(resource_blobs),
     }
     return json.dumps(document, sort_keys=True,
@@ -153,11 +165,12 @@ def encode_checkpoint(identity, committed, resource_blobs, session_values):
 
 
 def decode_checkpoint(payload, expected_identity, resource_blobs,
-                      expected_session):
+                      expected_session, evaluation_digest):
     """Decode and validate; raises `PlacedCheckpointError` on ANY divergence."""
     document = _json_loads(payload)
     _keys(document, ('schema', 'profile', 'boundary', 'identity',
-                     'committed', 'session', 'resource_sha256'), 'checkpoint')
+                     'committed', 'session', 'evaluation_sha256',
+                     'resource_sha256'), 'checkpoint')
     if document['schema'] != SCHEMA:
         raise PlacedCheckpointError('checkpoint schema %r is not supported'
                                     % document['schema'])
@@ -178,6 +191,10 @@ def decode_checkpoint(payload, expected_identity, resource_blobs,
         raise PlacedCheckpointError(
             'checkpoint identity %r does not match this target %r'
             % (identity, expected))
+    if document['evaluation_sha256'] != _digest(evaluation_digest):
+        raise PlacedCheckpointError(
+            'checkpoint evaluation snapshot does not match the configured '
+            'packaged grants')
     stored_session = _session_block(document['session'])
     expected_block = _session_block(expected_session)
     for key in _SESSION_KEYS:
@@ -205,10 +222,11 @@ def decode_checkpoint(payload, expected_identity, resource_blobs,
     return {name: float(value) for name, value in committed.items()}
 
 
-def save_checkpoint(path, identity, committed, resource_blobs, session_values):
+def save_checkpoint(path, identity, committed, resource_blobs, session_values,
+                    evaluation_digest):
     """Write atomically: a failure leaves any previous file untouched."""
     payload = encode_checkpoint(identity, committed, resource_blobs,
-                                session_values)
+                                session_values, evaluation_digest)
     directory = os.path.dirname(os.path.abspath(path))
     os.makedirs(directory, exist_ok=True)
     fd, temporary = tempfile.mkstemp(prefix='.placed-checkpoint-', suffix='.tmp',

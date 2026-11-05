@@ -1,0 +1,34 @@
+{
+ "cycle": "RE-C153",
+ "iteration": 1675,
+ "revision": 3,
+ "group": 2,
+ "kind": "r3-guardian-admission-evaluation-binding-and-immediate-fault-snapshot",
+ "recorded_utc": "2026-11-05T09:16:54+00:00",
+ "outcome": "COMPLETED",
+ "change": "The checkpoint is admitted only for the guardian target, the guard's ValueError is a named refusal instead of a crash, the packaged evaluation snapshot is bound into the identity, and the fault helper snapshots immediately after the fault.",
+ "measured": {
+  "guardian_only": "`save`/`resume` call `_require_guardian_profile()`: a session at the OTHER l93_4 cell (131,115) refuses with `the progress checkpoint supports only l93_4 at [103, 122] in RL_5, not l93_4 at [131, 115] in RL_5` and writes no file (pinned)",
+  "valueerror_refusal": "the `save`, `load` and `--resume-checkpoint` paths now catch `ValueError` too, so the project-path guard is a `Refused: …` line instead of an escaped traceback (pinned by a loop test that asserts no `Traceback`)",
+  "evaluation_binding": "the document carries `evaluation_sha256` — a digest over the sorted packaged `item_grants` census the evaluation reads. A mutated digest refuses with `checkpoint evaluation snapshot does not match the configured packaged grants` (pinned). Document size 837 bytes",
+  "immediate_fault_snapshot": "the writer-edge helper now records the bytes, the committed state and the page **immediately** after the fault, before any restoration: `immediate_bytes_equal_before: true`, `immediate_state {'soul_povtor': 2.0}`, `immediate_page None`",
+  "joined_record_growth": "`checkpoint-join.json` now also carries an EOF reader (Page 10090, checkpoint unchanged), complete process records (`exits_zero: true`, `stderr_empty: true`) and the required-source recovery (missing path exit 2 with no page, then the SAME invocation after restoring the exact bytes → Page 10090 in another pid)",
+  "tests": "`tests/test_placed_checkpoint.py` 22 (floor 22): adds guardian-only admission, the evaluation digest and the loop-level named refusal",
+  "suite": "872 OK (was 869)"
+ },
+ "product": {
+  "change": "replay/placed_terminal.py (guardian admission, ValueError catches, evaluation digest), replay/placed_checkpoint.py (evaluation_sha256), tests/test_placed_checkpoint.py, tests/run_all.py (floor 22)",
+  "test_note": "the admission, the digest mismatch and the named-refusal path are pinned",
+  "floors_note": "`test_placed_checkpoint.py` 19 -> 22"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 872 tests OK",
+  "slice": "not re-run (no render/evaluator change)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1675,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

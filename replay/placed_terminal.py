@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import json
 import os
 import sys
 import time
@@ -176,6 +177,20 @@ class PlacedTerminalSession:
         blobs.update(self.text_blobs)
         return blobs
 
+    def evaluation_digest(self):
+        """A finite digest of the packaged grant census the evaluation reads.
+
+        `item_grants` comes from `scripts.pak`; hashing the whole package would
+        be neither finite nor necessary, so the sorted grant tuples are digested
+        instead — a different census changes this value.
+        """
+        import hashlib
+
+        grants = sorted(tuple(str(part) for part in grant)
+                        for grant in (self.session.get('item_grants') or ()))
+        payload = json.dumps(grants, ensure_ascii=False).encode('utf-8')
+        return hashlib.sha256(payload).hexdigest()
+
     def save_blobs(self, area_key):
         """The configured save this session evaluates against."""
         from automation.host_paths import resolve_host_path
@@ -204,11 +219,30 @@ class PlacedTerminalSession:
             'seed': self.seed,
         }
 
+    GUARDIAN_PROFILE = {'level': 'l93_4', 'target': (103, 122), 'area_key': 'RL_5'}
+
+    def _require_guardian_profile(self):
+        """The checkpoint profile supports exactly one packaged target.
+
+        Anything else refuses: the document's fields (its identity and the
+        resource members) are only meaningful for this person.
+        """
+        if (self.level != self.GUARDIAN_PROFILE['level']
+                or tuple(self.target) != self.GUARDIAN_PROFILE['target']
+                or self.area_key != self.GUARDIAN_PROFILE['area_key']):
+            raise PlacedTerminalRefused(
+                'the progress checkpoint supports only %s at %s in %s, not %s at %s in %s'
+                % (self.GUARDIAN_PROFILE['level'],
+                   list(self.GUARDIAN_PROFILE['target']),
+                   self.GUARDIAN_PROFILE['area_key'],
+                   self.level, list(self.target), self.area_key))
+
     def save(self, path=None):
         """Explicit save at a CLOSED boundary; refuses on an active page."""
         if self.view is not None:
             raise PlacedTerminalRefused(
                 'cannot save while a page is open; dismiss or answer it first')
+        self._require_guardian_profile()
         target = path or self.checkpoint_path
         if not target:
             raise PlacedTerminalRefused('no checkpoint path was selected')
@@ -217,18 +251,19 @@ class PlacedTerminalSession:
         target = input_play._project_output_dir(target)
         size = placed_checkpoint.save_checkpoint(
             target, self.identity(), self.committed, self.resource_blobs(),
-            self.session_values())
+            self.session_values(), evaluation_digest=self.evaluation_digest())
         self.checkpoint_path = target
         return {'path': os.path.abspath(target), 'bytes': size,
                 'committed': dict(self.committed)}
 
     def resume(self, path):
         """Strict resume BEFORE any page is published."""
+        self._require_guardian_profile()
         path = input_play._project_output_dir(path)
         payload = Path(path).read_bytes()
         committed = placed_checkpoint.decode_checkpoint(
             payload, self.identity(), self.resource_blobs(),
-            self.session_values())
+            self.session_values(), evaluation_digest=self.evaluation_digest())
         # Only after a complete validation does the live state move.
         self.committed = committed
         self.checkpoint_path = path
@@ -420,7 +455,7 @@ class PlacedTerminalSession:
                 try:
                     saved = self.save()
                 except (PlacedTerminalRefused, placed_checkpoint.PlacedCheckpointError,
-                        OSError) as exc:
+                        OSError, ValueError) as exc:
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
                 else:
                     print('Saved %d bytes to %s (committed: %s).'
@@ -438,7 +473,8 @@ class PlacedTerminalSession:
                     continue
                 try:
                     committed = self.resume(path)
-                except (OSError, placed_checkpoint.PlacedCheckpointError) as exc:
+                except (OSError, ValueError,
+                        placed_checkpoint.PlacedCheckpointError) as exc:
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
                     continue
                 print('Resumed committed: %s.'
@@ -522,7 +558,8 @@ def main(argv=None):
     if args.resume_checkpoint:
         try:
             session.resume(args.resume_checkpoint)
-        except (OSError, placed_checkpoint.PlacedCheckpointError) as exc:
+        except (OSError, ValueError,
+                placed_checkpoint.PlacedCheckpointError) as exc:
             # Strict: a refused resume publishes nothing and does not fall back
             # to the fresh startup page.
             print('Placed terminal refused resume: %s' % exc, file=sys.stderr)

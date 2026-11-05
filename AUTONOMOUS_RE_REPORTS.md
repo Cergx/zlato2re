@@ -1,12 +1,12 @@
-<!-- re-reports {"cycle_id":"RE-C153","revision":2,"review_baseline":1671,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C153","revision":3,"review_baseline":1674,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C153 r2/G5/N3; original baseline1668/review1671; cycle3/10, interval0/3, next1672/review by1674 or achieved outcome. Same resource/session-bound PORT_ONLY guardian closed-progress checkpoint; all three canonical COMPLETED starts1669–1671 below preserved. Review found real writer/reader persistence, but guarded output, consumed text/session identity/profile admission and actual reader dismiss-then-reopen/joined recovery remain incomplete. R1 superseded, cycle NOT closed; original four acceptance groups unchanged. No autosave/native persistence/C152 recertification.
+RE-C153 r3/G5/N3; original baseline1668/review1674; cycle6/10, interval0/3, next1675/review by1677 or achieved outcome. Same resource/session-bound PORT_ONLY guardian closed-progress checkpoint; all six canonical COMPLETED starts1669–1674 below preserved. R2 adds terminal path guard, text/session fields and real reader dismiss/reopen; core writer/reader process persistence accepted. Guardian-only admission, direct writer guard/named refusals, consumed-snapshot identity, immediate failed-save preservation and full input/process/recovery join remain incomplete. R2 superseded, cycle NOT closed; original four acceptance groups unchanged. No autosave/native persistence/C152 recertification.
 
 RE-C152 CLOSED PARTIAL finalr4 at10/10, full1659–1668; ten canonical COMPLETED starts/bodies preserved under reviews/archive/RE-C152/. Clear bytes remain undelivered to presentation; effectless output, real mutable-edge fault/full snapshots, exact-source recovery and product/text/game-session identity agreement remain incomplete. Six live tests are opt-in but an unguarded refuse test still prevents blanket background-suite certification. C150/C151 remain acknowledged CLOSED PARTIAL. Optimization UNMEASURED; whole project incomplete.
 
-Current review reviews/review-RE-C153-r1.md; r1 plan/pre-revision REPORTS/disposition reviews/archive/RE-C153/; recovery reviews/transitions/RE-C153-r1-to-r2.pre-revision.json; ready revision receipt LAST reviews/transitions/RE-C153-r1-to-r2.json. Parent verifies authentic completed specialist bridge then verify-revision/revise, aligns sole STATE/NEXT1671; no reset, activate or closed-cycle reporter. C152 reporting already acknowledged. Pending workflow/status remain default-owned. No new start recorded by this strategic revision. GLOBAL_PLAN/USER_ACTIONS/LOOP intentionally unchanged; stale C152-open prose is superseded by this live plan/review/receipt.
+Current review reviews/review-RE-C153-r2.md; r2 plan/all-six-start REPORTS/disposition reviews/archive/RE-C153/; recovery reviews/transitions/RE-C153-r2-to-r3.pre-revision.json; ready revision receipt LAST reviews/transitions/RE-C153-r2-to-r3.json. Parent verifies authentic completed specialist bridge then verify-revision/revise, aligns sole STATE/NEXT1674 to r3; no reset, activate or closed-cycle reporter. C152 reporting already acknowledged. Pending workflow/status remain default-owned. No new start recorded by this strategic revision. GLOBAL_PLAN/USER_ACTIONS/LOOP intentionally unchanged; stale C152-open prose is superseded by this live plan/review/receipt.
 
 <!-- re-start {"iteration": 1669, "iteration_id": "Iteration1669", "cycle_id": "RE-C153", "started_utc": "2026-11-05T05:42:52.041520+00:00"} -->
 
@@ -221,4 +221,41 @@ closed.`, затем **успешный** `open` снова публикует P
 Размер документа — 748 байт (schema 2 с блоком сессии); `replay/README.md` обновлён.
 
 Набор: **869 OK** (продукт не менялся, только консолидация доказательств и документация).
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1675, "iteration_id": "Iteration1675", "cycle_id": "RE-C153", "started_utc": "2026-11-05T08:47:59.793490+00:00"} -->
+
+<!-- re-report {"iteration": 1675, "iteration_id": "Iteration1675", "cycle_id": "RE-C153", "outcome": "completed", "body_sha256": "c501261b0ed28bee050f786b8d4bc32078008cf91e284321128eddc9f08b5bd8"} -->
+# Iteration1675 — RE-C153 r3 (допуск только для стража, снимок оценки, мгновенный снимок сбоя)
+
+## 1. Чекпойнт допускается только для цели-стража
+
+`save`/`resume` вызывают `_require_guardian_profile()`: сессия на **другой** клетке (`131,115`)
+получает отказ `the progress checkpoint supports only l93_4 at [103, 122] in RL_5, not l93_4 at
+[131, 115] in RL_5` и файла не создаёт (закреплено).
+
+## 2. `ValueError` из защиты путей больше не вылетает
+
+Обработчики `save`, `load` и `--resume-checkpoint` ловят `ValueError`, поэтому защита путей — это
+строка `Refused: …`, а не трейсбек (закреплено тестом, который проверяет отсутствие `Traceback`).
+
+## 3. Снимок оценки связан с идентичностью
+
+Документ содержит `evaluation_sha256` — дайджест по отсортированному упакованному списку
+`item_grants`, который читает оценка. Подмена дайджеста даёт отказ `checkpoint evaluation snapshot
+does not match the configured packaged grants`. Размер документа — 837 байт.
+
+## 4. Мгновенный снимок сбоя
+
+Помощник сбоя теперь фиксирует байты, закоммиченное состояние и страницу **сразу** после сбоя, до
+восстановления: `immediate_bytes_equal_before: true`, `immediate_state {'soul_povtor': 2.0}`,
+`immediate_page None`.
+
+## 5. Запись полнее
+
+`checkpoint-join.json` теперь включает читателя через EOF (Page 10090, файл не изменён), полные
+записи процессов (`exits_zero: true`, `stderr_empty: true`) и восстановление обязательного источника
+(нет пути → exit 2 без страницы; после возврата тех же байтов — тот же вызов в другом pid → Page 10090).
+
+Набор: **872 OK** (было 869), пол `test_placed_checkpoint.py` 22.
 <!-- /re-report -->

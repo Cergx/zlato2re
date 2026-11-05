@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C153-r2-to-r3",
+  "cycle_id": "RE-C153",
+  "next_cycle": "RE-C153",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "current_revision": 2,
+  "next_revision": 3,
+  "cycle_hard_max": 10,
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "project_complete": false,
+  "baseline_iteration": 1668,
+  "review_baseline": 1674,
+  "review_budget": 3,
+  "preserved_iterations": [
+    1669,
+    1670,
+    1671,
+    1672,
+    1673,
+    1674
+  ],
+  "cycle_started_iterations": 6,
+  "iteration_range": [
+    1669,
+    1674
+  ],
+  "old_interval_starts_consumed": 3,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1675,
+  "review_after_iteration": 1677,
+  "review_path": "reviews/review-RE-C153-r2.md",
+  "review_sha256": "ad5cbe6f17230b03458f794321453519abfd9766d53bda77582833d1a2483e18",
+  "disposition_path": "reviews/archive/RE-C153/revision2-closure.json",
+  "disposition_sha256": "7e82cf63015be85021b775cef59504185ca32f4ac5b0930efd1d9de49f87af01",
+  "next_plan_sha256": "95df0233fe322bd28b79725f15278e27605ab04fe22ee2ff71f399849114f42f",
+  "global_plan_sha256": "f31f861670759e23194038c47a5940168aacc24130f1d10f1fb184c79ede98cf",
+  "user_actions_sha256": "337fe782591bcb6f69edb02ec23961e04f39de7c9249cc08a11ccf213013ba09",
+  "reports_sha256": "703bd2a334aba804ef00eb1759a0afd8f27328746ebfaa4260fe7015eb82f2b6",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C153/task-plan-r2.md",
+      "sha256": "077497d18cc970b5c2f5e1f6d5cae21db3104a42b486d08b6b98309b66ee2764"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C153/iteration-reports-before-r3.md",
+      "sha256": "2527604deda50859f280ec0e3ad8b3145147048550ec18d7a946ced595eaa77f"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C153/revision2-closure.json",
+      "sha256": "7e82cf63015be85021b775cef59504185ca32f4ac5b0930efd1d9de49f87af01"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C153-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "9018ac5d568edb252caee10d8eaaec22c97518d51fa6a908827ac7198a80d6ee",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "verification": {
+    "archives_byte_identical": true,
+    "canonical_start_report_tail_byte_identical": true,
+    "all_six_canonical_body_hashes_verified": true,
+    "four_original_acceptance_groups_byte_identical": true,
+    "reuse_and_boundaries_byte_identical": true,
+    "only_planned_line_changes": true,
+    "plan_reports_metadata_consistent": true,
+    "state_status_global_user_actions_loop_results_unchanged": true,
+    "runtime_tests_builds_workflow_commands_run": false,
+    "mechanical_archive_hash_accounting_checks_only": true
+  },
+  "accepted_process_evidence": {
+    "path": "runs/iteration1673-c153/checkpoint-join.json",
+    "writer_pid": 18248,
+    "reader_pid": 11936,
+    "control_pid": 12688,
+    "checkpoint_bytes": 748,
+    "checkpoint_sha256": "b67ddc21a6e6955e14e67fc5847e2d26a8d271a514f30d12bf2decf1f6fb2bd0",
+    "writer_reader_join_real": true,
+    "successful_dismiss_then_reopen": true,
+    "fault_section_is_separate_in_process_handler_evidence": true,
+    "identity_sufficient_for_full_original_acceptance": false
+  },
+  "remaining_original_acceptance": [
+    "Guardian-only checkpoint level/target/area admission absent",
+    "Direct writer API unguarded; plain guard ValueError omitted from named CLI refusal catches",
+    "Consumed evaluation snapshot and relevant derived inputs not fully bound; later rereads and silent phrase-blob omission",
+    "Writer fault samples state only after retry and final size only, not immediate raw bytes/live state or child process",
+    "Current-schema EOF/full process transcripts, required-source exact restore/retry and configured-input/product pre/post identity/immutability join incomplete"
+  ],
+  "modified_paths": [
+    "reviews/review-RE-C153-r2.md",
+    "reviews/archive/RE-C153/task-plan-r2.md",
+    "reviews/archive/RE-C153/iteration-reports-before-r3.md",
+    "reviews/archive/RE-C153/revision2-closure.json",
+    "reviews/transitions/RE-C153-r2-to-r3.pre-revision.json",
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "reviews/transitions/RE-C153-r2-to-r3.json"
+  ],
+  "intentionally_unchanged": [
+    "AUTONOMOUS_RE_STATE.md",
+    "reviews/workflow-status.json",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_LOOP.md",
+    "AUTONOMOUS_RE_RESULTS_RU.md"
+  ],
+  "activation_owner": "default independently verifies authenticated completed bridge/usage/result then verify-revision/revise; never verify-transition/activate",
+  "recommended_state_alignment": {
+    "iteration": 1674,
+    "cycle_id": "RE-C153",
+    "revision": 3,
+    "global_milestone": "G5",
+    "N": 3,
+    "baseline_iteration": 1668,
+    "review_baseline": 1674,
+    "cycle_starts_consumed": 6,
+    "interval_starts_consumed": 0,
+    "next_iteration": 1675,
+    "review_after_iteration": 1677,
+    "preserve_canonical_reports_history_and_lessons": true,
+    "correct_overclaims_separately": true
+  },
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED"
+}
