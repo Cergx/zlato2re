@@ -1,0 +1,35 @@
+{
+ "cycle": "RE-C152",
+ "iteration": 1663,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-process-envelope-and-missing-source-refusal",
+ "recorded_utc": "2026-11-05T02:17:48+00:00",
+ "outcome": "COMPLETED",
+ "change": "The real process envelope is retained for four stdin scenarios, and a missing required source refuses before any page is published.",
+ "measured": {
+  "envelope": "`runs/iteration1663-c152/envelope.py` runs `python -m replay.placed_terminal` as a SUBPROCESS and records argv, the declared pid, exit code, stdin, every stdout line, stderr and the declared identity line",
+  "lifecycle": "exit 0; `Page 10082 (L93_2.P292_Chernobogs_Guardian2)` then, after the close and `open`, `Page 10090 (…Guardian2)`; the close prints `committed soul_povtor=2`; stderr empty",
+  "refusals": "exit 0; three refusals (`unknown command or reply key`, `reply 999 is not offered (offered: 10086, 568)`, `reply key is outside the supported unsigned 32-bit range`); still on page 10082; stderr empty",
+  "missing_source": "`--level no_such_level`: exit 0, **no page lines**, refusal `expected one person at (103, 122) in no_such_level, found 0`, `inspect` shows `\"page\": null` and empty overrides",
+  "eof": "exit 0 on immediate EOF, with the page printed and no refusal",
+  "prompt_join_lesson": "prompts are written without a trailing newline, so a page/refusal line can follow `reply> ` on the SAME line; the first filter (`startswith`) reported zero refusals for a run that printed three — matched anywhere now",
+  "test": "`test_a_missing_required_source_refuses_before_any_page` (floor 10)",
+  "suite": "844 OK (was 843)"
+ },
+ "product": {
+  "change": "tests/test_placed_terminal.py, tests/run_all.py (floor 10)",
+  "test_note": "the missing-source refusal is pinned with no page, empty overrides and a null inspect page",
+  "floors_note": "`test_placed_terminal.py` 9 -> 10"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 844 tests OK",
+  "slice": "not re-run (no render/evaluator change)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1663,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

@@ -84,6 +84,20 @@ class PlacedTerminalTest(unittest.TestCase):
         with self.assertRaises(PlacedTerminalRefused):
             session.choose(568)
 
+    def test_a_missing_required_source_refuses_before_any_page(self):
+        """No person at the selected target refuses instead of inventing a page."""
+        session = PlacedTerminalSession(level='no_such_level')
+        out = io.StringIO()
+        code = session.run(stdin=io.StringIO('inspect\nquit\n'), stdout=out)
+        text = out.getvalue()
+        self.assertEqual(code, 0)
+        self.assertIn('Refused: expected one person at (103, 122) in '
+                      'no_such_level, found 0', text)
+        self.assertNotIn('Page ', text)
+        self.assertIsNone(session.view)
+        self.assertEqual(session.committed, {})
+        self.assertIn('"page": null', text)
+
     def test_eof_closes_the_session_without_error(self):
         session = _session()
         code, text = _run(session, '')
