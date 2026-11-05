@@ -261,6 +261,36 @@ class ViewerInputConsumerTest(unittest.TestCase):
         self.assertIn('live control directory cannot be substituted', result.stderr)
         self.assertFalse((out / 'gate-refuse.json').exists())
 
+    def test_an_admitted_looking_fixture_stops_at_the_desktop_boundary(self):
+        # An ACTIVE fixture owner admits the control check, so the tool goes on
+        # to its window. A failing sink installed for that child proves the
+        # boundary is exactly there and that nothing real can happen.
+        control_root = Path(self.tmp) / 'project'
+        (control_root / 'runs' / 'opencode-control').mkdir(parents=True)
+        (control_root / 'runs' / 'opencode-control' / 'owner.json').write_text(
+            json.dumps({'session_id': 'fixture', 'status': 'active',
+                        'environment': 'fixture-env'}), encoding='utf-8')
+        sink = Path(self.tmp) / 'sink'
+        sink.mkdir()
+        (sink / 'sitecustomize.py').write_text(
+            'import tkinter\n'
+            'def _boom(*a, **kw):\n'
+            "    raise RuntimeError('desktop sink reached')\n"
+            'tkinter.Tk = _boom\ntkinter.Toplevel = _boom\n',
+            encoding='utf-8')
+        out = Path(self.tmp) / 'out'
+        env = dict(os.environ)
+        env['PYTHONPATH'] = str(sink)
+        env.pop('ZLATO2RE_LIVE_DESKTOP', None)
+        result = subprocess.run(
+            [sys.executable, str(TOOL), 'refuse', '--control-root',
+             str(control_root), '--out', str(out)],
+            cwd=str(ROOT), capture_output=True, text=True, env=env, timeout=120)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('desktop sink reached', result.stderr)
+        # The sink fired BEFORE any window: no gate record was written.
+        self.assertFalse((out / 'gate-refuse.json').exists())
+
     def test_a_control_root_outside_the_project_is_refused(self):
         out = Path(self.tmp) / 'out'
         result = subprocess.run(

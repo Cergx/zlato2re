@@ -1,0 +1,33 @@
+{
+ "cycle": "RE-C154",
+ "iteration": 1680,
+ "revision": 1,
+ "group": 6,
+ "kind": "admitted-looking-boundary-observation-and-sink-positive-control",
+ "recorded_utc": "2026-11-05T11:57:26+00:00",
+ "outcome": "COMPLETED",
+ "change": "The plan's 'admitted-looking' state is now covered: an ACTIVE fixture owner admits the control check, and a failing sink proves the tool stops exactly at the window boundary; the probe also carries a positive control that the sink is live, plus real child PIDs and the child environment.",
+ "measured": {
+  "admitted_looking_case": "`test_an_admitted_looking_fixture_stops_at_the_desktop_boundary` — an active fixture owner plus a `sitecustomize` sink: the child exits non-zero with `desktop sink reached`, and NO `gate-refuse.json` is written (the sink fired before any window existed)",
+  "positive_control": "the same tool with an active fixture owner under the sink trips it: `exit: 1`, `sink_tripped: true`, `record_written: false`, `RuntimeError: desktop sink reached: a window or focus call happened` — so 'the sink never tripped' in the two measured routes means something",
+  "process_records": "both routes now record the real child `pid` (18360 module, 15208 runner) and the child environment (`ZLATO2RE_LIVE_DESKTOP: null`, the sink `PYTHONPATH`)",
+  "summary": "`no_sink_tripped: true`, `module_exit_ok: true`, `runner_route_ok: true`, `skip_count: 6`, `skips_are_reported: true`, `pins_unchanged: true`, `sink_is_live: true`",
+  "tests": "`tests/test_viewer_input_consumer.py` 15 (floor 15)",
+  "suite": "880 OK (was 879)"
+ },
+ "product": {
+  "change": "tests/test_viewer_input_consumer.py (admitted-looking sink case), tests/run_all.py (floor 15)",
+  "test_note": "the case proves both the boundary location and that no record is produced when the window call fails",
+  "floors_note": "`test_viewer_input_consumer.py` 14 -> 15"
+ },
+ "verification": {
+  "suite": "python -m tests.run_all TOTAL 880 tests OK",
+  "slice": "not re-run (no render/evaluator change)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1680,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
