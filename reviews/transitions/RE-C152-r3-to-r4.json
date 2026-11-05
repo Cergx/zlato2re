@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C152-r3-to-r4",
+  "cycle_id": "RE-C152",
+  "next_cycle": "RE-C152",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "current_revision": 3,
+  "next_revision": 4,
+  "cycle_hard_max": 10,
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "project_complete": false,
+  "baseline_iteration": 1658,
+  "review_baseline": 1667,
+  "review_budget": 1,
+  "preserved_iterations": [
+    1659,
+    1660,
+    1661,
+    1662,
+    1663,
+    1664,
+    1665,
+    1666,
+    1667
+  ],
+  "cycle_started_iterations": 9,
+  "iteration_range": [
+    1659,
+    1667
+  ],
+  "old_interval_starts_consumed": 3,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1668,
+  "review_after_iteration": 1668,
+  "mandatory_closure_at_next_review": true,
+  "review_path": "reviews/review-RE-C152-r3.md",
+  "review_sha256": "0f65c889ae0010d308880571fa8d5f857383501f8bbca8fa72f924e5b2c33b9d",
+  "disposition_path": "reviews/archive/RE-C152/revision3-closure.json",
+  "disposition_sha256": "fe09135747ed5f79a7b5ed17e04f60884c2950eb5ecb3e50549cf2641e915dcf",
+  "next_plan_sha256": "d4ae27633d278274cdf01e83819a5cf602a723e96add773afc6ff585e5b165ed",
+  "global_plan_sha256": "f31f861670759e23194038c47a5940168aacc24130f1d10f1fb184c79ede98cf",
+  "user_actions_sha256": "337fe782591bcb6f69edb02ec23961e04f39de7c9249cc08a11ccf213013ba09",
+  "reports_sha256": "936b24e970eb92772e6dcf55b8e18ad54dbf4708cdbfc4ceb91074ed022b4d3b",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C152/task-plan-r3.md",
+      "sha256": "966c782c0bfd58c79744c88fb5e96650b5711f78a7e25be381a9d59a6491a185"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C152/iteration-reports-before-r4.md",
+      "sha256": "508df116e9b9c9422593f7d237809dc815021ef02335a2f3515e2400774b165a"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C152/revision3-closure.json",
+      "sha256": "fe09135747ed5f79a7b5ed17e04f60884c2950eb5ecb3e50549cf2641e915dcf"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C152-r3-to-r4.pre-revision.json",
+  "recovery_sha256": "2d3fa64af3554143d2f5525f0efbdbbaee83b24255c108c988b63402be1ddc53",
+  "verification": {
+    "archives_byte_identical": true,
+    "all_nine_canonical_starts_and_bodies_byte_identical": true,
+    "all_nine_original_body_hashes_verified": true,
+    "original_outcome_and_four_acceptance_groups_preserved": true,
+    "plan_reports_metadata_consistent": true,
+    "global_prior_history_byte_identical": true,
+    "selected_state_status_loop_results_product_tests_docs_evidence_and_raw_runs_unchanged": true,
+    "runtime_tests_builds_workflow_commands_run": false,
+    "mechanical_archive_hash_accounting_checks_only": true
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "modified_paths": [
+    "reviews/review-RE-C152-r3.md",
+    "reviews/archive/RE-C152/task-plan-r3.md",
+    "reviews/archive/RE-C152/iteration-reports-before-r4.md",
+    "reviews/archive/RE-C152/revision3-closure.json",
+    "reviews/transitions/RE-C152-r3-to-r4.pre-revision.json",
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "reviews/transitions/RE-C152-r3-to-r4.json"
+  ],
+  "activation_owner": "default independently verifies authentic completed specialist bridge/usage/result, then verify-revision/revise; never verify-transition/activate",
+  "recommended_state_alignment": {
+    "iteration": 1667,
+    "cycle_id": "RE-C152",
+    "revision": 4,
+    "global_milestone": "G2",
+    "N": 1,
+    "baseline_iteration": 1658,
+    "review_baseline": 1667,
+    "cycle_starts_consumed": 9,
+    "interval_starts_consumed": 0,
+    "next_iteration": 1668,
+    "review_after_iteration": 1668,
+    "preserve_canonical_reports_history_and_lessons": true,
+    "correct_overclaims_separately": true
+  },
+  "user_only_blocker": null
+}

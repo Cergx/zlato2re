@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "pre_revision_recovery",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C152-r3-to-r4",
+  "cycle_id": "RE-C152",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "decision": "revise_approach",
+  "from_revision": 3,
+  "to_revision": 4,
+  "baseline_iteration": 1658,
+  "review_baseline": 1667,
+  "review_budget": 1,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1659,
+    1660,
+    1661,
+    1662,
+    1663,
+    1664,
+    1665,
+    1666,
+    1667
+  ],
+  "cycle_started_iterations": 9,
+  "old_interval_starts_consumed": 3,
+  "next_iteration": 1668,
+  "review_after_iteration": 1668,
+  "review_path": "reviews/review-RE-C152-r3.md",
+  "review_sha256": "0f65c889ae0010d308880571fa8d5f857383501f8bbca8fa72f924e5b2c33b9d",
+  "disposition_path": "reviews/archive/RE-C152/revision3-closure.json",
+  "disposition_sha256": "fe09135747ed5f79a7b5ed17e04f60884c2950eb5ecb3e50549cf2641e915dcf",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C152/task-plan-r3.md",
+      "sha256": "966c782c0bfd58c79744c88fb5e96650b5711f78a7e25be381a9d59a6491a185"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C152/iteration-reports-before-r4.md",
+      "sha256": "508df116e9b9c9422593f7d237809dc815021ef02335a2f3515e2400774b165a"
+    }
+  ],
+  "original_plan_sha256": "966c782c0bfd58c79744c88fb5e96650b5711f78a7e25be381a9d59a6491a185",
+  "original_reports_sha256": "508df116e9b9c9422593f7d237809dc815021ef02335a2f3515e2400774b165a",
+  "report_reset": false,
+  "reporter_required": false,
+  "recovery_action": "Pending parent-owned review blocks substantive work. Reuse immutable r3 archives and finish the same r4 revision; preserve all nine canonical starts/reports. Do not activate, reset or report a closed cycle."
+}

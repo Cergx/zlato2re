@@ -144,6 +144,27 @@ class PlacedTerminalTest(unittest.TestCase):
         self.assertIsNone(session.view)
         self.assertIn('"page": null', text)
 
+    def test_quit_retires_the_shared_delivery_and_keeps_the_clear_header(self):
+        session = _session()
+        code, text = _run(session, 'quit\n')
+        self.assertEqual(code, 0)
+        self.assertTrue(session.delivery.active is False)
+        self.assertIsNotNone(session.last_clear_header)
+        self.assertEqual(len(session.last_clear_header), 12)   # three words
+        # The transcript has no inspect line here: read the state directly.
+        self.assertFalse(session.delivery.active)
+
+    def test_the_effectless_end_is_named_and_retired(self):
+        session = _session()
+        session.open()
+        result = session.choose(10086)          # page 10133 carrying the write
+        self.assertEqual(result['phrase_key'], 10133)
+        end = session.choose(568)               # no page, no effects
+        self.assertEqual(end['kind'], 'closed_without_page')
+        self.assertIsNone(session.view)
+        self.assertFalse(session.delivery.active)
+        self.assertIsNotNone(session.last_clear_header)
+
     def test_eof_closes_the_session_without_error(self):
         session = _session()
         code, text = _run(session, '')
@@ -197,7 +218,8 @@ class PlacedTerminalTest(unittest.TestCase):
                     'committed': dict(session.committed),
                     'published': session.published,
                     'generation': session.delivery.generation,
-                    'active': session.delivery.active}
+                    'active': session.delivery.active,
+                    'presentation_cached_id': session.presentation.cached_id}
 
         before = snapshot()
         armed['on'] = True

@@ -80,6 +80,7 @@ class PlacedTerminalSession:
         self.closed_view = None
         self.last_reply = None
         self.published = None          # (phrase_key, reply_keys) after publication
+        self.last_clear_header = None  # the Client-shaped retirement record
         self.publish = publish or placed_dialogue.present_placed_dialogue
 
     # -- source / identity -------------------------------------------------
@@ -113,19 +114,25 @@ class PlacedTerminalSession:
         """Publish a candidate; on failure nothing published changes."""
         if candidate is None or candidate.get('kind') != 'placed_dialogue':
             return None
-        if not self.delivery.active:
-            # A finished conversation's delivery is retired; a NEW page starts a
-            # new active generation from the retained number.
-            self.delivery = DialogueDelivery(self.delivery.generation, True)
+        # A finished conversation's delivery is retired; a NEW page starts a new
+        # active generation. The candidate is built LOCALLY: a publication that
+        # then fails must not have touched the live delivery at all.
+        live_delivery = self.delivery
+        if not live_delivery.active:
+            live_delivery = DialogueDelivery(live_delivery.generation, True)
+        # Publish into a CANDIDATE presentation/delivery so a failure cannot
+        # leave the live ones half-updated.
+        candidate_presentation = DialoguePresentation(self.presentation.cached_id,
+                                                      self.presentation.content)
         try:
             next_delivery, _result = self.publish(
-                self.presentation, self.delivery, candidate)
+                candidate_presentation, live_delivery, candidate)
         except Exception as exc:                   # noqa: BLE001
             # The publication edge is a boundary: whatever it raises becomes a
-            # named refusal, and nothing was published because the handles only
-            # move after the call returns.
+            # named refusal, and the live presentation/delivery never moved.
             raise PlacedTerminalRefused('publication failed: %s' % exc)
         # Only after the publication succeeded do the live handles move.
+        self.presentation = candidate_presentation
         self.delivery = next_delivery
         self.published = (candidate.get('phrase_key'),
                           tuple(candidate.get('reply_keys') or ()))
@@ -139,6 +146,7 @@ class PlacedTerminalSession:
         if candidate is None:
             # No page AND no effects: the graph ended without anything to show.
             self.closed_view = {'kind': 'closed_without_page'}
+            self._retire()
             return self.closed_view
         if candidate.get('kind') == 'placed_close':
             self.closed_view = candidate
@@ -164,7 +172,7 @@ class PlacedTerminalSession:
             if candidate is None:
                 self.closed_view = {'kind': 'closed_without_page'}
                 self.view = None
-                self.published = None
+                self._retire()
                 self.last_reply = key
                 return self.closed_view
             if candidate.get('kind') == 'placed_close':
@@ -203,11 +211,14 @@ class PlacedTerminalSession:
         """
         try:
             if dismissed:
-                self.delivery, _ = self.delivery.dismiss_port_only()
+                self.delivery, clear = self.delivery.dismiss_port_only()
             else:
-                self.delivery, _ = self.delivery.close()
+                self.delivery, clear = self.delivery.close()
+            # The clear header is part of the evidence: it is the Client-shaped
+            # retirement record, not a value to throw away.
+            self.last_clear_header = clear
         except ValueError:
-            pass                     # already inactive: nothing to retire
+            self.last_clear_header = None   # already inactive
         self.published = None
 
     def dismiss(self):
@@ -252,6 +263,8 @@ class PlacedTerminalSession:
             # leaves it retired, a new page re-activates it.
             'delivery': {'generation': self.delivery.generation,
                          'active': self.delivery.active},
+            'retired_header': (None if self.last_clear_header is None
+                               else self.last_clear_header.hex()),
         }, ensure_ascii=False), file=stream)
 
     def print_help(self, stream):
@@ -285,6 +298,7 @@ class PlacedTerminalSession:
             stdout.flush()
             raw = stdin.readline()
             if raw == '':
+                self._retire(dismissed=self.view is not None)
                 print('EOF: no page remains; session closed.', file=stdout)
                 return 0
             command = raw.strip()
@@ -294,6 +308,7 @@ class PlacedTerminalSession:
                 continue
             folded = command.casefold()
             if folded in ('quit', 'exit'):
+                self._retire(dismissed=self.view is not None)
                 print('Session closed.', file=stdout)
                 return 0
             if folded == 'help':
@@ -340,7 +355,8 @@ class PlacedTerminalSession:
                 print('Refused: %s; state unchanged.' % exc, file=stdout)
                 continue
             if result is None:
-                print('Closed without a page (closed_without_page).', file=stdout)
+                print('Closed without a page (closed_without_page); the shared '
+                      'delivery is retired.', file=stdout)
             elif result.get('kind') == 'placed_close':
                 writes = ', '.join('%s=%g' % (name, value)
                                    for name, value in

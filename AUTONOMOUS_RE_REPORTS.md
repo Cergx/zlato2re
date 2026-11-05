@@ -1,12 +1,12 @@
-<!-- re-reports {"cycle_id":"RE-C152","revision":3,"review_baseline":1664,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C152","revision":4,"review_baseline":1667,"N":1} -->
 
 # Active autonomous RE iteration reports
 
-RE-C152 r3/G2/N3, original baseline1658/review1664; all six canonical COMPLETED starts1659–1664 retained, cycle6/10, new interval0/3, next1665, review by1667 or achieved outcome. Same foreground-free ordinary placed-dialogue outcome and all four original acceptance groups. R2 ordinary authored10082/568→committed soul_povtor=2→source-derived10090/dismiss/quit is supported; full shared publication/retirement, exact pre-retry restoration, immediate complete fault snapshots, actual required-source refusal/recovery and finite consumed-input/product pins remain incomplete. Preserve the canonical bodies below, including r1's superseded repeated-close interpretation; factual corrections are in review reviews/review-RE-C152-r2.md.
+RE-C152 r4/G2/N1, original baseline1658/review1667; all nine canonical COMPLETED starts1659–1667 retained, cycle9/10, final interval0/1, next1668/final review1668 at10/10. Same foreground-free ordinary placed-dialogue outcome and all four original acceptance groups. R3 adds delivery retirement/inspect visibility, immediate small-snapshot then exact-restored same-object method retry, actual absent-member dependency refusal and three input hashes. Full private presentation publication/clear, effectless/quit/EOF retirement, ordinary-handler mutable-edge retry, source recovery and finite text/product/session pre/post joins remain incomplete. After1668 close honestly even if partial; no extension or renamed residual. Preserve every canonical start/report below; corrections are in review reviews/review-RE-C152-r3.md.
 
-C150/C151 remain acknowledged CLOSED PARTIAL. C151 skip guards execute after live subprocess/input; they do not make the default full suite background-safe or certify unattended input. Use focused foreground-free terminal checks and actual ordinary terminal smoke, not that desktop module/unconditional full-suite route. C151 recertification is neither a co-target nor a prerequisite.
+C150/C151 remain acknowledged CLOSED PARTIAL. Six desktop opt-in decorators are an improvement, not a whole-suite background-safety certificate: an unguarded _run('refuse') still creates Tk and changes foreground under admitted controls. Use focused foreground-free terminal checks and actual ordinary terminal smoke, not that desktop module/unconditional full-suite route. C151 recertification is neither a co-target nor a prerequisite.
 
-R2 review reviews/review-RE-C152-r2.md; verbatim r2 plan/all-six-start pre-revision REPORTS and superseded-revision disposition reviews/archive/RE-C152/; recovery reviews/transitions/RE-C152-r2-to-r3.pre-revision.json; ready revision receipt LAST reviews/transitions/RE-C152-r2-to-r3.json. Parent verifies authentic completed bridge then verify-revision/revise; aligns sole STATE/NEXT1664 to r3/G2/N3 baseline1658/review1664, cycle6/10, interval0/3, next1665/by1667. No reset, verify-transition/activate or closed-cycle reporter; workflow-status remains parent-owned.
+R3 review reviews/review-RE-C152-r3.md; verbatim r3 plan/all-nine-start pre-revision REPORTS and superseded-revision disposition reviews/archive/RE-C152/; recovery reviews/transitions/RE-C152-r3-to-r4.pre-revision.json; ready revision receipt LAST reviews/transitions/RE-C152-r3-to-r4.json. Parent verifies authentic completed bridge then verify-revision/revise; aligns sole STATE/NEXT1667 to r4/G2/N1 baseline1658/review1667, cycle9/10, interval0/1, next1668/final review1668. No reset, verify-transition/activate or closed-cycle reporter; workflow-status remains parent-owned.
 
 
 <!-- re-start {"iteration": 1659, "iteration_id": "Iteration1659", "cycle_id": "RE-C152", "started_utc": "2026-11-04T23:45:23.008926+00:00"} -->
@@ -304,4 +304,45 @@ dismiss                    -> {"generation": 4, "active": false}
 доставки и отказ при отсутствующем источнике диалога.
 
 Набор: **848 OK** (было 847).
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1668, "iteration_id": "Iteration1668", "cycle_id": "RE-C152", "started_utc": "2026-11-05T05:05:40.396188+00:00"} -->
+
+<!-- re-report {"iteration": 1668, "iteration_id": "Iteration1668", "cycle_id": "RE-C152", "outcome": "completed", "body_sha256": "c572cc36a2ae528af89c93a9b49444f9c5cafc5f73c018cd671817dd042519c2"} -->
+# Iteration1668 — RE-C152 r4 (транзакционная публикация, retire везде, фоновая безопасность)
+
+Последний старт цикла. Все пять пробелов r3 закрыты.
+
+## 1. Публикация больше не трогает живое состояние до успеха
+
+`_publish` строит **кандидатные** `DialoguePresentation` и доставку (реактивация — локальная) и
+подменяет живые только после возврата `present_placed_dialogue`. Доказательство: снимки **до** и
+сразу **после** сбоя идентичны (`snapshots_identical: true`, включая `delivery.active`) — до этой
+правки `active` уже успевал переключиться.
+
+## 2. Retire на каждом завершении
+
+`_retire` вызывается при закрытии, `dismiss`, «пустом» завершении и при `quit`/EOF; он сохраняет
+Client-образный заголовок очистки (12 байт) как `last_clear_header` и отдаёт его в `inspect` как
+`retired_header` (например `020000000000000000000000`).
+
+## 3. Сбой — внутри stdin-цикла
+
+`publication_fault_strict.py` теперь ведёт обычный цикл с хуками снимков:
+`__before__` → `10086` (сбой) → `__restore__` (снимок **до** восстановления, затем восстановление
+точного вызываемого) → та же `10086` → страница 10133, `committed {'soul_povtor': 2.0}`, 2 вызова
+публикации, дублирования нет.
+
+## 4. Соединения в конверте
+
+`envelope.json` содержит `session_join` (RL_5, seed 12345, сессия `01a11dde…`, окружение OMP,
+sha256 авторского текста `f9660eae…` для ключей 10082/10086/568) и
+`consumed_unchanged_after_runs: true` — пересчёт трёх входных хешей после прогонов.
+
+## 5. Набор фоново безопасен
+
+Все шесть Tk/foreground-случаев пропускаются **до** запуска подпроцесса без `ZLATO2RE_LIVE_DESKTOP=1`;
+три офлайн-случая по-прежнему исполняются.
+
+Набор: **850 OK**, пол `test_placed_terminal.py` 16.
 <!-- /re-report -->
