@@ -1,12 +1,12 @@
-<!-- re-reports {"cycle_id":"RE-C152","revision":1,"review_baseline":1658,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C152","revision":2,"review_baseline":1661,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C152 r1/G2/N3, baseline/review1658, starts0/10, interval0/3, next1659, review by1661 or achieved outcome. Foreground-free ordinary placed-dialogue consumer: packaged l93_4 guardian, current10082/568, carried soul_povtor=2 close, reentry/refusal/retry/dismiss/quit in one process. Explicit target selection is not locomotion or native actor admission.
+RE-C152 r2/G2/N3, original baseline1658/review1661, starts3/10 retained, interval0/3, next1662, review by1664 or achieved outcome. Same foreground-free ordinary placed-dialogue outcome: packaged guardian10082/568, committed soul_povtor=2, source-derived reentry/refusal/exact-command fault retry/dismiss/quit. R1 scripted event payload is not authored stdin/inspect/transactional-publication acceptance; canonical COMPLETED1659–1661 below remain verbatim.
 
 C151 CLOSED PARTIAL finalr4 at10/10/full1649–1658; all ten canonical COMPLETED starts/bodies and final plan are byte/hash-verified under reviews/archive/RE-C151/. Original safety acceptance remains false: workflow metadata is not live operating-mode admission; the13 negative matrix cases execute helpers, not the retained consumer. Observation-error/latch cleanup, per-action trace, docs and background-safe test isolation remain incomplete. Do not treat the input consumer or its unconditional live tests as certified unattended automation. C150 CLOSED PARTIAL/reporting acknowledgement unchanged.
 
-Review reviews/review-RE-C151-r4.md; closure reviews/transitions/RE-C151-r4-to-RE-C152.json; recovery .pre-transition.json; ready receipt LAST .receipt.json. Parent verifies authentic reviewer bridge and verify-transition, aligns sole STATE/NEXT1658, activates and completes/acknowledges one verified C151 @task report using reviews/archive/RE-C151/reporter-inputs.json with fresh parent-clock recorded_utc BEFORE1659. This empty header neither activates C152 nor acknowledges reporting; workflow-status remains parent-owned.
+R1 review reviews/review-RE-C152-r1.md; verbatim r1 plan/full pre-revision REPORTS and revision disposition reviews/archive/RE-C152/; recovery reviews/transitions/RE-C152-r1-to-r2.pre-revision.json; ready revision receipt LAST reviews/transitions/RE-C152-r1-to-r2.json. Parent verifies authentic completed bridge then verify-revision/revise, aligns sole STATE/NEXT1661 to r2/G2/N3 baseline1658/review1661, cycle3/10 and next1662/by1664. No reset, verify-transition/activate or closed-cycle reporter; workflow-status remains parent-owned.
 
 
 <!-- re-start {"iteration": 1659, "iteration_id": "Iteration1659", "cycle_id": "RE-C152", "started_utc": "2026-11-04T23:45:23.008926+00:00"} -->

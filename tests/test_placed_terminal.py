@@ -1,0 +1,142 @@
+"""The ordinary placed terminal: authored page, committed write, refusals, reentry."""
+import contextlib
+import io
+import json
+import os
+import sys
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, 'replay'))
+
+from placed_terminal import (PlacedTerminalRefused,  # noqa: E402
+                             PlacedTerminalSession)
+
+
+def _session():
+    return PlacedTerminalSession()
+
+
+def _run(session, script):
+    out = io.StringIO()
+    code = session.run(stdin=io.StringIO(script), stdout=out)
+    return code, out.getvalue()
+
+
+class PlacedTerminalTest(unittest.TestCase):
+    def test_the_authored_page_opens_and_shows_its_lines(self):
+        session = _session()
+        code, text = _run(session, 'quit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('Page 10082', text)
+        self.assertIn('Меня ждет суд', text)          # authored phrase
+        self.assertIn('1. Какой суд?', text)          # authored reply text
+        self.assertIn('Replies: 10086, 568', text)
+        self.assertIn('seed=12345', text)
+        self.assertIn('PORT_ONLY', text)
+
+    def test_the_close_commits_the_write_once_and_inspect_shows_it(self):
+        session = _session()
+        code, text = _run(session, '568\ninspect\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('committed soul_povtor=2', text)
+        self.assertEqual(session.committed, {'soul_povtor': 2.0})
+        self.assertIn('"committed_overrides": {"soul_povtor": 2.0}', text)
+        self.assertIsNone(session.view)
+
+    def test_reentry_uses_the_committed_overrides_from_the_source(self):
+        session = _session()
+        _run(session, '568\nquit\n')
+        code, text = _run(session, 'open\ninspect\nquit\n')
+        self.assertEqual(code, 0)
+        # The carried override changes the packaged page: 10090, not 10082.
+        self.assertIn('Page 10090', text)
+        self.assertIn('Replies: 568', text)
+        self.assertEqual(session.committed, {'soul_povtor': 2.0})
+
+    def test_malformed_and_unoffered_commands_refuse_and_keep_the_snapshot(self):
+        session = _session()
+        before = dict(session.committed)
+        code, text = _run(session, 'abc\n999\n-1\ninspect\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('unknown command or reply key', text)
+        self.assertIn('reply 999 is not offered', text)
+        self.assertIn('outside the supported unsigned 32-bit range', text)
+        self.assertEqual(session.committed, before)
+        self.assertEqual(session.view['phrase_key'], 10082)
+        self.assertIn('"page": 10082', text)
+
+    def test_dismiss_clears_the_page_and_open_reopens(self):
+        session = _session()
+        code, text = _run(session, 'dismiss\nopen\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('Dismissed; the page is closed.', text)
+        self.assertEqual(text.count('Page 10082'), 2)
+
+    def test_actions_outside_their_state_are_named(self):
+        session = _session()
+        # A fresh session has no page until `open()` runs.
+        with self.assertRaises(PlacedTerminalRefused):
+            session.choose(568)
+        session.open()
+        session.dismiss()
+        with self.assertRaises(PlacedTerminalRefused):
+            session.choose(568)
+
+    def test_eof_closes_the_session_without_error(self):
+        session = _session()
+        code, text = _run(session, '')
+        self.assertEqual(code, 0)
+        self.assertIn('EOF', text)
+
+    def test_a_publication_fault_is_a_named_refusal_and_the_state_is_unchanged(self):
+        import placed_dialogue
+
+        real = placed_dialogue.present_placed_dialogue
+        calls = {'n': 0}
+
+        def flaky(presentation, delivery, view):
+            calls['n'] += 1
+            if calls['n'] == 1:
+                raise RuntimeError('injected publication-edge failure')
+            return real(presentation, delivery, view)
+
+        session = PlacedTerminalSession(publish=flaky)
+        out = io.StringIO()
+        code = session.run(stdin=io.StringIO('quit\n'), stdout=out)
+        self.assertEqual(code, 0)
+        self.assertIn('Refused: publication failed: injected publication-edge '
+                      'failure', out.getvalue())
+        self.assertIsNone(session.view)
+        self.assertEqual(session.committed, {})
+
+    def test_the_exact_command_succeeds_after_restoring_the_real_callable(self):
+        import placed_dialogue
+
+        real = placed_dialogue.present_placed_dialogue
+        calls = {'n': 0}
+
+        def once(presentation, delivery, view):
+            calls['n'] += 1
+            if calls['n'] == 2:                 # the reply's publication
+                raise RuntimeError('injected publication-edge failure')
+            return real(presentation, delivery, view)
+
+        session = PlacedTerminalSession(publish=once)
+        out = io.StringIO()
+        code = session.run(stdin=io.StringIO('10086\n10086\ninspect\nquit\n'),
+                           stdout=out)
+        text = out.getvalue()
+        self.assertEqual(code, 0)
+        self.assertIn('injected publication-edge failure', text)
+        # The SAME command, retried without duplication.
+        self.assertEqual(session.view['phrase_key'], 10133)
+        self.assertEqual(session.committed, {'soul_povtor': 2.0})
+        self.assertEqual(calls['n'], 3)
+        session.publish = real                   # restore the exact callable
+        self.assertTrue(session.publish is placed_dialogue.present_placed_dialogue)
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)

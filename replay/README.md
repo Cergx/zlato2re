@@ -1857,6 +1857,35 @@ python -m replay.kotar_terminal --checkpoint-path runs/port-checkpoints/kotar-l1
 python -m replay.kotar_terminal --resume-checkpoint runs/port-checkpoints/kotar-l1_3-v1.json
 ```
 
+### Ordinary placed-dialogue terminal (PORT_ONLY, no window)
+
+`replay.placed_terminal` is the foreground-free consumer for a packaged placed
+person. It resolves the target from the level record, prints the authored phrase
+and reply text, publishes through the shared `present_placed_dialogue` path and
+commits a reply's returned variable writes to the live session exactly once.
+
+```text
+python -m replay.placed_terminal                 # packaged l93_4 guardian at (103,122)
+python -m replay.placed_terminal --level l93_4 --x 103 --y 122
+```
+
+Commands: a reply key shown on the page, `open` (source-derived reentry from the
+committed overrides), `dismiss`, `inspect` (the live session, committed
+overrides and published page), `help`, `quit`; EOF closes the session.
+
+Measured: page 10082 shows `Меня ждет суд...` with replies `10086` and `568`;
+reply `568` closes and commits `soul_povtor=2`; a later `open` evaluates the
+packaged source *with* that override and shows page **10090**; reply `10086`
+opens page **10133**, and `568` from there closes without a page. Malformed,
+unknown and unoffered commands are named refusals that leave the published page
+and the committed overrides untouched, and a publication-edge failure is a named
+refusal whose candidate is withheld.
+
+Limits: this is calculated PORT_ONLY dialogue input. The target (103,122) is
+explicit packaged target selection, not a moved hero; native actor admission,
+proximity, movement, timing, audio, native RNG and native variable persistence
+are not claimed.
+
 Resume validates the checkpoint path under the project root and outside immutable
 input roots, then checks the existing exact resource/item identities before
 restoring a settled phase; refusal never falls back to a fresh session. The

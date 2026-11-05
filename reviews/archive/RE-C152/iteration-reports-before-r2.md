@@ -1,0 +1,99 @@
+<!-- re-reports {"cycle_id":"RE-C152","revision":1,"review_baseline":1658,"N":3} -->
+
+# Active autonomous RE iteration reports
+
+RE-C152 r1/G2/N3, baseline/review1658, starts0/10, interval0/3, next1659, review by1661 or achieved outcome. Foreground-free ordinary placed-dialogue consumer: packaged l93_4 guardian, current10082/568, carried soul_povtor=2 close, reentry/refusal/retry/dismiss/quit in one process. Explicit target selection is not locomotion or native actor admission.
+
+C151 CLOSED PARTIAL finalr4 at10/10/full1649–1658; all ten canonical COMPLETED starts/bodies and final plan are byte/hash-verified under reviews/archive/RE-C151/. Original safety acceptance remains false: workflow metadata is not live operating-mode admission; the13 negative matrix cases execute helpers, not the retained consumer. Observation-error/latch cleanup, per-action trace, docs and background-safe test isolation remain incomplete. Do not treat the input consumer or its unconditional live tests as certified unattended automation. C150 CLOSED PARTIAL/reporting acknowledgement unchanged.
+
+Review reviews/review-RE-C151-r4.md; closure reviews/transitions/RE-C151-r4-to-RE-C152.json; recovery .pre-transition.json; ready receipt LAST .receipt.json. Parent verifies authentic reviewer bridge and verify-transition, aligns sole STATE/NEXT1658, activates and completes/acknowledges one verified C151 @task report using reviews/archive/RE-C151/reporter-inputs.json with fresh parent-clock recorded_utc BEFORE1659. This empty header neither activates C152 nor acknowledges reporting; workflow-status remains parent-owned.
+
+
+<!-- re-start {"iteration": 1659, "iteration_id": "Iteration1659", "cycle_id": "RE-C152", "started_utc": "2026-11-04T23:45:23.008926+00:00"} -->
+
+<!-- re-report {"iteration": 1659, "iteration_id": "Iteration1659", "cycle_id": "RE-C152", "outcome": "completed", "body_sha256": "3b10298874adca8cbdb85abb33a8b28acedcc11823ad9a97c3b67da26e091d4e"} -->
+# Iteration1659 — RE-C152 r1 (CLI диалога без foreground)
+
+Цель цикла: прогнать жизненный цикл размещённого диалога **без окна и ввода**. Сделано.
+
+## `replay/placed_dialogue_cli.py`
+
+Маленькая явная машина состояний поверх тех же упакованных функций, что и зритель; каждая строка —
+JSON-событие.
+
+```
+open      -> страница 10082, ответы [10086, 568]
+bad:569   -> отказ: reply 569 is not offered (offered: 10086, 568), состояние остаётся open
+reply:568 -> placed_close, state_writes [['soul_povtor', 2.0]]
+reopen    -> повторный вход САМ ЗАВЕРШАЕТ разговор (phrase_key None, ответов нет) -> closed
+quit      -> quit
+```
+
+## Находка
+
+После записи `soul_povtor=2` повторный вход вычисляется сразу в закрытие. Первая реализация считала
+это «страницей с нулём ответов» и падала на следующем ответе; теперь немедленное закрытие
+репортится как `closed` — это и есть реальный исход.
+
+## Ещё проверено
+
+- `open, dismiss, open` → `dismissed`, вид очищен, затем та же страница снова;
+- `reply` до `open` и после `dismiss` → `PlacedDialogueStateError` с именем состояния;
+- окна, фокуса и клавиш нет вообще: `input_play` используется только для `pak_data_dir`,
+  `dialogue_phrase_texts` и `placed_session_inputs`.
+
+## Тесты
+
+`tests/test_placed_dialogue_cli.py` — 5 (пол 5). Набор: **839 OK** (было 834).
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1660, "iteration_id": "Iteration1660", "cycle_id": "RE-C152", "started_utc": "2026-11-05T00:14:26.962257+00:00"} -->
+
+<!-- re-report {"iteration": 1660, "iteration_id": "Iteration1660", "cycle_id": "RE-C152", "outcome": "completed", "body_sha256": "8c683252be5071441bae615fc486725de06a9f5686c9fd297096c4ea22462fc4"} -->
+# Iteration1660 — RE-C152 r1 (вторая ветка ответа и имя для закрытия без страницы)
+
+## Измерено
+
+| шаг | результат |
+|---|---|
+| `open` | страница 10082, ответы [10086, 568] |
+| `reply:10086` | страница **10133**, ответ **[568]**, `state_writes [['soul_povtor', 2.0]]` |
+| `reply:568` | **нет страницы и нет эффектов** |
+
+## Исправленное состояние
+
+`open_placed_dialogue` возвращает `None` ровно тогда, когда граф закончился без страницы и без
+эффектов. CLI считал это `refused`, то есть законный конец разговора выглядел как ошибка. Теперь это
+`closed` с видом `closed_without_page`.
+
+Полный транскрипт `open → reply:10086 → reply:568 → reopen → quit` проходит, у каждого шага есть имя
+состояния; повторный вход после «пустого» закрытия снова даёт `closed_without_page`.
+
+## Тесты
+
+`tests/test_placed_dialogue_cli.py` — 6 (пол 6): добавлен путь с двумя ответами и закрытие без
+страницы. Набор: **840 OK** (было 839).
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1661, "iteration_id": "Iteration1661", "cycle_id": "RE-C152", "started_utc": "2026-11-05T00:42:52.443869+00:00"} -->
+
+<!-- re-report {"iteration": 1661, "iteration_id": "Iteration1661", "cycle_id": "RE-C152", "outcome": "completed", "body_sha256": "cc37adcde568de7ee36da96ccaa20b3edceaaa2e6b43e537dd7bc118da4f46ea"} -->
+# Iteration1661 — RE-C152 r1 (золотой транскрипт жизненного цикла CLI)
+
+## Что добавлено
+
+- `--out PATH` — инструмент пишет свой транскрипт `{steps, events, final_state}`, продолжая печатать
+  те же строки в stdout.
+- `tests/fixtures/placed_cli_transcript.json` — фикстура, **сгенерированная самим инструментом**:
+  шаги `open, bad:569, reply:568, reopen, quit`, финальное состояние `quit`, закрытие несёт
+  `[['soul_povtor', 2.0]]`.
+- Тест `test_the_committed_transcript_matches_a_fresh_run` перегенерирует транскрипт во временном
+  каталоге и сравнивает с фикстурой: любое изменение поведения падает громко, а не расходится тихо.
+
+## Проверка
+
+`tests/test_placed_dialogue_cli.py` — 7 (пол 7). Набор: **841 OK** (было 840).
+
+Остаётся в цикле: живой (Tk) потребитель на том же CLI-контракте пока не заявлен — это не входит в
+цель «без foreground».
+<!-- /re-report -->

@@ -1,0 +1,39 @@
+{
+ "cycle": "RE-C152",
+ "iteration": 1662,
+ "revision": 2,
+ "group": 2,
+ "kind": "r2-ordinary-placed-terminal-with-committed-writes-and-transactional-publication",
+ "recorded_utc": "2026-11-05T01:47:43+00:00",
+ "outcome": "COMPLETED",
+ "change": "The selected ordinary terminal exists: `replay.placed_terminal` (stdin/stdout, authored text, read-only inspect, shared publication, one-time commit of returned writes, transactional publication, named refusals, exact-command retry). The r1 CLI and its fixture are retired, not kept as a second machine.",
+ "measured": {
+  "authored_output": "`python -m replay.placed_terminal` prints the admission/policy line, `argv`, pid, level, target and seed 12345, then `Page 10082 (L93_2.P292_Chernobogs_Guardian2)`, the authored phrase `Меня ждет суд... Меня ждет суд...`, the authored replies `1. Какой суд?` / `2. *уйти*` and `Replies: 10086, 568`",
+  "commit_once": "reply `568` prints `Closed the conversation; committed soul_povtor=2.` and `session.committed == {'soul_povtor': 2.0}`; `inspect` prints `\"committed_overrides\": {\"soul_povtor\": 2.0}` joined to the same live session",
+  "source_derived_reentry": "after that close, `open` evaluates the packaged source WITH the committed override (no retained LastPhrase/LastAnswer) and shows page **10090** (`*молча смотрит на вас*`, reply 568) — a different page, so the r1 'reopen repeats the close' reading was an artefact of passing the reply re-entry as overrides",
+  "replies_not_committed_until_accepted": "a page transition now commits its own returned writes at the accepted transition (reply `10086` -> page 10133 commits `soul_povtor=2` immediately, verified by `inspect`)",
+  "transactional_publication": "`_publish` moves `delivery`/`published` only after `present_placed_dialogue` returns; any exception becomes `publication failed: <exc>`",
+  "fault_and_exact_retry": "run-local probe `runs/iteration1662-c152/publication_fault.py` fails the REPLY's publication once: the consumer prints `Refused: publication failed: injected publication-edge failure` with `committed` unchanged and no page advanced, then the SAME command `10086` succeeds (3 publish calls total, page 10133, `soul_povtor=2` committed)",
+  "refusals": "malformed (`abc`), unoffered (`999`) and out-of-range (`-1`) commands are named refusals that leave `page` and `committed_overrides` untouched (pinned)",
+  "dismiss_and_quit": "`dismiss` closes the page and prints `Dismissed; the page is closed.`; `open` reopens 10082; `quit` and EOF both exit 0",
+  "cutover": "`replay/placed_dialogue_cli.py`, `tests/test_placed_dialogue_cli.py` and `tests/fixtures/placed_cli_transcript.json` are DELETED; the floor moved to `test_placed_terminal.py` 9",
+  "docs": "`replay/README.md` documents the runnable invocation, the measured flows and the PORT_ONLY limits",
+  "tests": "`tests/test_placed_terminal.py` 9 (floor 9)",
+  "suite": "843 OK (was 841)"
+ },
+ "product": {
+  "change": "replay/placed_terminal.py (new), replay/README.md, tests/test_placed_terminal.py (new), tests/run_all.py (floor 9); removed replay/placed_dialogue_cli.py, tests/test_placed_dialogue_cli.py, tests/fixtures/placed_cli_transcript.json",
+  "test_note": "authored text, commit-once + inspect join, source-derived reentry (10090), refusals, dismiss/reopen, EOF, publication fault and exact-command retry are pinned",
+  "floors_note": "`test_placed_dialogue_cli.py` removed (7), `test_placed_terminal.py` 9"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 843 tests OK",
+  "slice": "not re-run (no render/evaluator change)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1662,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

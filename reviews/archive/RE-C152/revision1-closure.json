@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "kind": "superseded_plan_revision",
+  "cycle_id": "RE-C152",
+  "from_revision": 1,
+  "to_revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1658,
+  "old_review_baseline": 1658,
+  "new_review_baseline": 1661,
+  "old_N": 3,
+  "new_N": 3,
+  "iteration_range": [
+    1659,
+    1661
+  ],
+  "cycle_started_iterations": 3,
+  "unique_started_iterations": [
+    1659,
+    1660,
+    1661
+  ],
+  "final_interval_iterations": 3,
+  "final_interval_iteration_ids": [
+    1659,
+    1660,
+    1661
+  ],
+  "completed_iterations": [
+    1659,
+    1660,
+    1661
+  ],
+  "partial_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1659,
+      "iteration_id": "Iteration1659",
+      "cycle_id": "RE-C152",
+      "started_utc": "2026-11-04T23:45:23.008926+00:00"
+    },
+    {
+      "iteration": 1660,
+      "iteration_id": "Iteration1660",
+      "cycle_id": "RE-C152",
+      "started_utc": "2026-11-05T00:14:26.962257+00:00"
+    },
+    {
+      "iteration": 1661,
+      "iteration_id": "Iteration1661",
+      "cycle_id": "RE-C152",
+      "started_utc": "2026-11-05T00:42:52.443869+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1659,
+      "iteration_id": "Iteration1659",
+      "cycle_id": "RE-C152",
+      "outcome": "completed",
+      "body_sha256": "3b10298874adca8cbdb85abb33a8b28acedcc11823ad9a97c3b67da26e091d4e"
+    },
+    {
+      "iteration": 1660,
+      "iteration_id": "Iteration1660",
+      "cycle_id": "RE-C152",
+      "outcome": "completed",
+      "body_sha256": "8c683252be5071441bae615fc486725de06a9f5686c9fd297096c4ea22462fc4"
+    },
+    {
+      "iteration": 1661,
+      "iteration_id": "Iteration1661",
+      "cycle_id": "RE-C152",
+      "outcome": "completed",
+      "body_sha256": "cc37adcde568de7ee36da96ccaa20b3edceaaa2e6b43e537dd7bc118da4f46ea"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C152/task-plan-r1.md",
+      "sha256": "ee8454f27bd8ad53787dab220347f872d44c67969c5f1a930adc358de6da9c4a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C152/iteration-reports-before-r2.md",
+      "sha256": "f601efa119fcfaf5c54edad1fd3db8e99bec0500c7d3c35ac15298197349360d"
+    }
+  ],
+  "review_path": "reviews/review-RE-C152-r1.md",
+  "review_sha256": "58c572bc8843b745ce745a65ac5868d01363116473da37f7a1edd6d6928aa129",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "reason": "Scripted event projection is useful; original ordinary stdin/authored text/committed-state/transactional-publication/refusal-retry/retained-process acceptance remains incomplete."
+}
