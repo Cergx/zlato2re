@@ -222,6 +222,12 @@ class ViewerInputConsumerTest(unittest.TestCase):
         self.assertNotIn('hwnd', record)
         self.assertNotIn('pid', record)
         self.assertEqual(record['keys_requested'], 0)
+        # Isolation: the record names the FIXTURE root, never the live one, so
+        # the case is deterministic whatever the real owner/foreground is.
+        self.assertEqual(Path(record['control_root']).resolve(),
+                         (Path(self.tmp) / 'project').resolve())
+        self.assertTrue(str(record['control']['root']).startswith(
+            str((Path(self.tmp) / 'project').resolve())))
 
     def test_an_unreadable_control_record_refuses_before_any_window_exists(self):
         record, result = self._run_isolated(

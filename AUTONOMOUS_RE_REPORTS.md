@@ -168,3 +168,37 @@ SKIPPED skipped=8 (test_save_r2_legs.py:2, test_viewer_input_consumer.py:6)
 
 Набор: **880 OK**, пропусков 8. `docs/INPUT_SAFETY.md` обновлён.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1683, "iteration_id": "Iteration1683", "cycle_id": "RE-C154", "started_utc": "2026-11-05T14:40:49.040123+00:00"} -->
+
+<!-- re-report {"iteration": 1683, "iteration_id": "Iteration1683", "cycle_id": "RE-C154", "outcome": "completed", "body_sha256": "ee8834aa6ba21241e6b039484456555b2f4abbe117c88b4d9bd6e55dbed32d3c"} -->
+# Iteration1683 — RE-C154 r2 (изоляция офлайн-дел и распространение сбоя в раннере)
+
+## 1. Изоляция теперь утверждается, а не подразумевается
+
+`test_a_missing_control_record_refuses_before_any_window_exists` дополнительно требует, чтобы
+`record['control_root']` указывал на фиктивный проект, а `record['control']['root']` лежал внутри него.
+Значит, дело детерминировано независимо от реального владельца и фокуса.
+
+## 2. Сбой ребёнка доходит до кода выхода
+
+`runs/iteration1683-c154/runner-propagation.json`:
+
+| измерение | результат |
+|---|---|
+| `run()` на падающем scratch-модуле | `ok: false`, `AssertionError` ребёнка захвачен |
+| реальное тело `__main__` с падающим ребёнком | ненулевой код |
+| scratch-модуль без пола | помечен `NO FLOOR RECORDED` (ожидаемое поведение) |
+| реальный модуль с полом, который проходит | код выхода **0** |
+
+Оба scratch-модуля лежат в `runs/iteration1683-c154/`, **не** в `tests/`, поэтому обнаружение не
+может их подхватить.
+
+## 3. Исправленные дефекты зонда
+
+Первые две попытки выполняли весь файл раннера через `exec` — он заново считал `FILES` и запускал
+полный набор на 26 минут, затем падал на отсутствующем `__file__`. Итог: `glob.glob` сужается, а
+файл исполняется через `runpy.run_path(..., run_name='__main__')`.
+
+Набор: **880 OK**, пропусков 8.
+<!-- /re-report -->

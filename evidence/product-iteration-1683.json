@@ -1,0 +1,32 @@
+{
+ "cycle": "RE-C154",
+ "iteration": 1683,
+ "revision": 2,
+ "group": 6,
+ "kind": "r2-control-isolation-asserted-and-runner-failure-propagation-measured",
+ "recorded_utc": "2026-11-05T15:12:58+00:00",
+ "outcome": "COMPLETED",
+ "change": "The offline cases now ASSERT their isolation (they name the fixture root, never the live one), and the ordinary runner's failure propagation is measured end to end with scratch modules kept outside `tests/`.",
+ "measured": {
+  "isolation_asserted": "`test_a_missing_control_record_refuses_before_any_window_exists` also asserts `record['control_root']` resolves to the fixture project and `record['control']['root']` lies under it — so the case is deterministic whatever the real owner/foreground is",
+  "propagation": "`runs/iteration1683-c154/runner-propagation.json`: `run()` on a failing scratch module returns `ok: false` with the child's `AssertionError` captured; the real `__main__` body (executed with discovery narrowed through `glob.glob`) exits non-zero for the failing child, flags a scratch module with no floor (`NO FLOOR RECORDED`), and exits zero for a real floored module that passes",
+  "scratch_location": "both scratch modules live under `runs/iteration1683-c154/`, never inside `tests/`, so discovery can never pick them up mid-run",
+  "probe_bugs_fixed": "the first two attempts exec'd the whole runner file (which re-computed `FILES` and ran the full 26-minute suite) and then lacked `__file__`; narrowing `glob.glob` under `runpy.run_path` runs the file's real `__main__` body with one child",
+  "suite": "880 OK (skipped=8)"
+ },
+ "product": {
+  "change": "tests/test_viewer_input_consumer.py (isolation assertions inside the existing case; no new case)",
+  "test_note": "propagation is not pinned separately: the runner is exercised on every suite run, and exit-code wiring alone would be a tautology",
+  "floors_note": "unchanged (`test_viewer_input_consumer.py` 15)"
+ },
+ "verification": {
+  "suite": "python -m tests.run_all TOTAL 880 tests OK (skipped=8)",
+  "slice": "not re-run (no render/evaluator change)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1683,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
