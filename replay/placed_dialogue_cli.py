@@ -77,8 +77,13 @@ class PlacedSession:
                 'cannot open from state %r' % self.state)
         view = self._page(self.carried or None)
         if view is None:
-            self.state = 'refused'
-            return None
+            # No page AND no effects: the graph ended without producing anything
+            # to show. That is a close, not a refusal — `open_placed_dialogue`
+            # only returns None for that case (an unreachable person raises).
+            self.closed_view = {'kind': 'closed_without_page'}
+            self.view = None
+            self.state = 'closed'
+            return self.closed_view
         if view.get('kind') == 'placed_close':
             # Re-entry can END the conversation: the graph evaluates straight to
             # a close (phrase_key None, no replies). That is a real outcome, not
@@ -105,8 +110,10 @@ class PlacedSession:
         reentry = placed_dialogue.choose_placed_reply(self.view, key)
         nxt = self._page(reentry)
         if nxt is None:
-            self.state = 'refused'
-            return None
+            self.closed_view = {'kind': 'closed_without_page'}
+            self.view = None
+            self.state = 'closed'
+            return self.closed_view
         self.closed_view = nxt if nxt.get('kind') == 'placed_close' else None
         if nxt.get('kind') == 'placed_close':
             self.view = None

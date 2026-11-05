@@ -44,6 +44,22 @@ class PlacedDialogueCliTest(unittest.TestCase):
         self.assertEqual(records[3]['state'], 'quit')
         self.assertEqual(session.state, 'quit')
 
+    def test_the_two_reply_page_and_its_effectless_close(self):
+        """Reply 10086 opens page 10133 (carrying the write); 568 then ends it.
+
+        The second reply produces no page AND no effects, which
+        `open_placed_dialogue` reports as None. That is a close, not a refusal,
+        and the CLI must say so instead of entering an error state.
+        """
+        records, session = _run(['open', 'reply:10086', 'reply:568'])
+        self.assertEqual(records[0]['reply_keys'], [10086, 568])
+        self.assertEqual(records[1]['phrase_key'], 10133)
+        self.assertEqual(records[1]['reply_keys'], [568])
+        self.assertEqual(records[1]['state_writes'], [['soul_povtor', 2.0]])
+        self.assertEqual(records[2]['state'], 'closed')
+        self.assertEqual(records[2]['kind'], 'closed_without_page')
+        self.assertEqual(session.state, 'closed')
+
     def test_an_unoffered_reply_refuses_and_changes_nothing(self):
         session = _session()
         session.open()
