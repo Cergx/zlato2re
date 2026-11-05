@@ -9,7 +9,7 @@
  "change": "The offline cases now ASSERT their isolation (they name the fixture root, never the live one), and the ordinary runner's failure propagation is measured end to end with scratch modules kept outside `tests/`.",
  "measured": {
   "isolation_asserted": "`test_a_missing_control_record_refuses_before_any_window_exists` also asserts `record['control_root']` resolves to the fixture project and `record['control']['root']` lies under it — so the case is deterministic whatever the real owner/foreground is",
-  "propagation": "`runs/iteration1683-c154/runner-propagation.json`: `run()` on a failing scratch module returns `ok: false` with the child's `AssertionError` captured; the real `__main__` body (executed with discovery narrowed through `glob.glob`) exits non-zero for the failing child, flags a scratch module with no floor (`NO FLOOR RECORDED`), and exits zero for a real floored module that passes",
+  "propagation": "`runs/iteration1683-c154/runner-propagation.json`: `run()` on a failing scratch module returns `ok: false` with the child’s `AssertionError` captured. The `__main__` route in that probe is NOT valid (see `correction`) and supports nothing.",
   "scratch_location": "both scratch modules live under `runs/iteration1683-c154/`, never inside `tests/`, so discovery can never pick them up mid-run",
   "probe_bugs_fixed": "the first two attempts exec'd the whole runner file (which re-computed `FILES` and ran the full 26-minute suite) and then lacked `__file__`; narrowing `glob.glob` under `runpy.run_path` runs the file's real `__main__` body with one child",
   "suite": "880 OK (skipped=8)"
@@ -28,5 +28,13 @@
   "recorded_at_iteration": 1683,
   "state_lesson_count": 136,
   "state_max_lesson": 136
+ },
+ "correction": {
+  "recorded_utc": "2026-11-05T16:35:00+00:00",
+  "iteration": 1683,
+  "by_review": "reviews/review-RE-C154-r2.md (RE-C154 r2 close_partial)",
+  "falsified_claim": "the original `propagation` text claimed the real `__main__` body exited non-zero for the failing child and zero for a floored module; the reviewer measured that BOTH scratch files produced 0-test / missing-file / missing-floor failures, because the runner discovers BASENAMES while the narrowed `glob.glob` returned a path",
+  "standing_claim": "only `run()` is supported: it returns `ok: false` with the child\\u2019s `AssertionError` captured (also confirmed independently by the reviewer)",
+  "unverified_by_this_evidence": "exit-code propagation through the runner\\u2019s `__main__` body, and the `NO FLOOR RECORDED` observation for scratch modules"
  }
 }

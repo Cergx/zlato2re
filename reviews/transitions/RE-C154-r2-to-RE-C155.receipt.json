@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "genuine_cycle_close",
+  "transition_id": "RE-C154-r2-to-RE-C155",
+  "decision": "close_partial",
+  "closed_cycle": "RE-C154",
+  "next_cycle": "RE-C155",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "cycle_remains_open": false,
+  "project_complete": false,
+  "current_revision": 2,
+  "final_revision": 2,
+  "baseline_iteration": 1678,
+  "review_baseline": 1681,
+  "iteration_range": [
+    1679,
+    1683
+  ],
+  "cycle_started_iterations": 5,
+  "cycle_started_iteration_ids": [
+    1679,
+    1680,
+    1681,
+    1682,
+    1683
+  ],
+  "final_interval_iterations": 2,
+  "final_interval_iteration_ids": [
+    1682,
+    1683
+  ],
+  "counted": "5/10",
+  "interval": "2/3",
+  "reviewed_iterations": [
+    1679,
+    1680,
+    1681,
+    1682,
+    1683
+  ],
+  "archived_reports": [
+    "reviews/archive/RE-C154/iteration1679-report.md",
+    "reviews/archive/RE-C154/iteration1680-report.md",
+    "reviews/archive/RE-C154/iteration1681-report.md",
+    "reviews/archive/RE-C154/iteration1682-report.md",
+    "reviews/archive/RE-C154/iteration1683-report.md"
+  ],
+  "archived_report_hashes": {
+    "reviews/archive/RE-C154/iteration1679-report.md": "984679b55248890c35ae0dd59c07bd9d3da03b438fa2b047590e5b964cf8f7a5",
+    "reviews/archive/RE-C154/iteration1680-report.md": "6ecf9dbf53b5293f389b84d3ac03d90882fc16a0f717f4658f16fc84280bd39a",
+    "reviews/archive/RE-C154/iteration1681-report.md": "544181959f2520fb8d267d9420c3c629fadb3ad1d7e7f6427189f6d6c164b124",
+    "reviews/archive/RE-C154/iteration1682-report.md": "ef2bbc64181637028218d2d15e4414b11672344afb283ce13df2949fdf30d534",
+    "reviews/archive/RE-C154/iteration1683-report.md": "ee8834aa6ba21241e6b039484456555b2f4abbe117c88b4d9bd6e55dbed32d3c"
+  },
+  "review_path": "reviews/review-RE-C154-r2.md",
+  "review_sha256": "78ea8925113088b277de5d48e5d7b63c2c506a8146b01c68b3ba4cbf02444fa0",
+  "next_plan_sha256": "03b43d0ef8ebe7473f4244df334e1933d22d0a2deb33a62867242ae7c2999ce5",
+  "global_plan_sha256": "7c0be98be7dc96cf646aa58e021022beb0a850bc47e2797a516adac4110133ed",
+  "user_actions_sha256": "f99b3cfc5341c1afa95a5eab87ad3e08a0b7372b86c6d64291bf00f506c2aeb2",
+  "reports_sha256": "08f85ee3fd00c10e04d185ed7e5fda2c8044df57dd8cf9d5437e2a02b77461f0",
+  "closure_path": "reviews/transitions/RE-C154-r2-to-RE-C155.json",
+  "closure_sha256": "c9f6201ea097209591c58d00b03233722abe07ed9e723d0dc4a18941722800ed",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C154/task-plan-r2.md",
+      "sha256": "ead4ac1c0cce640afc25eb5cd54544e506610ed08279c1d92d390fb3aa49ef6e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C154/iteration-reports.md",
+      "sha256": "f6fa0f6b62043fefd592420be16aee66deb5db934f3a609dac8c290bb4df013c"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/transitions/RE-C154-r2-to-RE-C155.json",
+      "sha256": "c9f6201ea097209591c58d00b03233722abe07ed9e723d0dc4a18941722800ed"
+    }
+  ],
+  "closure_archive_path": "reviews/archive/RE-C154/closure.json",
+  "closure_archive_sha256": "c9f6201ea097209591c58d00b03233722abe07ed9e723d0dc4a18941722800ed",
+  "reporter_inputs_path": "reviews/archive/RE-C154/reporter-inputs.json",
+  "reporter_inputs_sha256": "1cfa89331c105efeda93ebf2349ec07d3736721fa795fb0f930f4df87b606b16",
+  "recovery_path": "reviews/transitions/RE-C154-r2-to-RE-C155.pre-transition.json",
+  "recovery_sha256": "b127588a126b53986e312462470595ef7f7873a959c58d37433718aea1420af2",
+  "next_cycle_metadata": {
+    "cycle_id": "RE-C155",
+    "revision": 1,
+    "status": "active",
+    "type": "calculated Hero item-move commitment through ordinary placed dialogue",
+    "global_milestone": "G2",
+    "baseline_iteration": 1683,
+    "review_baseline": 1683,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C154-r2.md"
+  },
+  "next_iteration": 1684,
+  "review_by_iteration": 1687,
+  "activation_owner": "Default only after authentic completed bridge verification and verify-transition. Use this .receipt.json, NOT the closure JSON; then activate and acknowledge one C154 reporter before1684.",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED",
+  "reviewer_did_not_activate_revise_dispatch_start_test_build_commit": true,
+  "verification": "File-only source/artifact review and metadata/hash checks; byte-exact final plan/full raw REPORTS archives; five separate canonical body hashes match original LF-normalized workflow hashes, preserving raw CRLF archive; unique starts/reports1679-1683; paired closure bytes equal; successor plan/report metadata match and active accounting empty; STATE1683/status/LOOP/RESULTS_RU hashes unchanged. No workflow CLI, runtime, probes, tests/builds, formatter, agents, staging or commits run. Parent owns official verify-transition/activate/evidence checks.",
+  "intentionally_unchanged": [
+    "AUTONOMOUS_RE_STATE.md",
+    "reviews/workflow-status.json",
+    "AUTONOMOUS_RE_LOOP.md",
+    "AUTONOMOUS_RE_RESULTS_RU.md",
+    "implementation/tests/evidence/raw runs/prior archives and receipts"
+  ],
+  "modified_paths": [
+    "reviews/review-RE-C154-r2.md",
+    "reviews/archive/RE-C154/task-plan-r2.md",
+    "reviews/archive/RE-C154/iteration-reports.md",
+    "reviews/archive/RE-C154/iteration1679-report.md",
+    "reviews/archive/RE-C154/iteration1680-report.md",
+    "reviews/archive/RE-C154/iteration1681-report.md",
+    "reviews/archive/RE-C154/iteration1682-report.md",
+    "reviews/archive/RE-C154/iteration1683-report.md",
+    "reviews/archive/RE-C154/closure.json",
+    "reviews/transitions/RE-C154-r2-to-RE-C155.json",
+    "reviews/transitions/RE-C154-r2-to-RE-C155.pre-transition.json",
+    "reviews/archive/RE-C154/reporter-inputs.json",
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "reviews/transitions/RE-C154-r2-to-RE-C155.receipt.json"
+  ],
+  "recommended_state_next": "Preserve Iteration1683/history/all136 lessons and five canonical COMPLETED starts1679-1683. C154 CLOSED PARTIAL finalr2, full1679-1683,5/10 starts, final interval2/3, acceptance false with review limits. Replace the stale leading C153 checkpoint/r1 direction in the sole Current NEXT: C155 r1/G2/N4, baseline/review1683, cycle0/10 interval0/4, next1684/review by1687. Correct blanket background-safe/880-executed-pass claims separately from canonical reports. Verify authentic completed bridge and verify-transition using .receipt.json, align STATE/NEXT, activate and verify/ack ONE C154 @task reporter with fresh parent-clock recorded_utc BEFORE1684. Do not reopen C153 or relabel its deferred obligations accepted.",
+  "unaccepted_limits": [
+    "Independent attempt records despite caught sink exceptions and successful-child output suppression",
+    "Full mode/config/control identity pins and per-discovered-child lifecycle capture",
+    "Scratch main loses directory via basename and conflates missing file/floor with assertion failure; direct run failure capture stands",
+    "No real desktop input recertification or native/gameplay parity"
+  ]
+}

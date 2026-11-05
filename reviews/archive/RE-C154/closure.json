@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C154",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1678,
+  "review_baseline": 1681,
+  "review_budget": 3,
+  "iteration_range": [
+    1679,
+    1683
+  ],
+  "cycle_started_iterations": 5,
+  "cycle_started_iteration_ids": [
+    1679,
+    1680,
+    1681,
+    1682,
+    1683
+  ],
+  "final_interval_iterations": 2,
+  "final_interval_iteration_ids": [
+    1682,
+    1683
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 5,
+  "iterations": [
+    1679,
+    1680,
+    1681,
+    1682,
+    1683
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1679,
+      "iteration_id": "Iteration1679",
+      "cycle_id": "RE-C154",
+      "started_utc": "2026-11-05T11:00:42.149335+00:00"
+    },
+    {
+      "iteration": 1680,
+      "iteration_id": "Iteration1680",
+      "cycle_id": "RE-C154",
+      "started_utc": "2026-11-05T11:30:54.572550+00:00"
+    },
+    {
+      "iteration": 1681,
+      "iteration_id": "Iteration1681",
+      "cycle_id": "RE-C154",
+      "started_utc": "2026-11-05T11:58:00.191498+00:00"
+    },
+    {
+      "iteration": 1682,
+      "iteration_id": "Iteration1682",
+      "cycle_id": "RE-C154",
+      "started_utc": "2026-11-05T12:29:24.966792+00:00"
+    },
+    {
+      "iteration": 1683,
+      "iteration_id": "Iteration1683",
+      "cycle_id": "RE-C154",
+      "started_utc": "2026-11-05T14:40:49.040123+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1679,
+      "iteration_id": "Iteration1679",
+      "cycle_id": "RE-C154",
+      "outcome": "completed",
+      "body_sha256": "984679b55248890c35ae0dd59c07bd9d3da03b438fa2b047590e5b964cf8f7a5"
+    },
+    {
+      "iteration": 1680,
+      "iteration_id": "Iteration1680",
+      "cycle_id": "RE-C154",
+      "outcome": "completed",
+      "body_sha256": "6ecf9dbf53b5293f389b84d3ac03d90882fc16a0f717f4658f16fc84280bd39a"
+    },
+    {
+      "iteration": 1681,
+      "iteration_id": "Iteration1681",
+      "cycle_id": "RE-C154",
+      "outcome": "completed",
+      "body_sha256": "544181959f2520fb8d267d9420c3c629fadb3ad1d7e7f6427189f6d6c164b124"
+    },
+    {
+      "iteration": 1682,
+      "iteration_id": "Iteration1682",
+      "cycle_id": "RE-C154",
+      "outcome": "completed",
+      "body_sha256": "ef2bbc64181637028218d2d15e4414b11672344afb283ce13df2949fdf30d534"
+    },
+    {
+      "iteration": 1683,
+      "iteration_id": "Iteration1683",
+      "cycle_id": "RE-C154",
+      "outcome": "completed",
+      "body_sha256": "ee8834aa6ba21241e6b039484456555b2f4abbe117c88b4d9bd6e55dbed32d3c"
+    }
+  ],
+  "completed_iteration_ids": [
+    1679,
+    1680,
+    1681,
+    1682,
+    1683
+  ],
+  "partial_iteration_ids": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "archived_reports": [
+    "reviews/archive/RE-C154/iteration1679-report.md",
+    "reviews/archive/RE-C154/iteration1680-report.md",
+    "reviews/archive/RE-C154/iteration1681-report.md",
+    "reviews/archive/RE-C154/iteration1682-report.md",
+    "reviews/archive/RE-C154/iteration1683-report.md"
+  ],
+  "archived_report_hashes": {
+    "reviews/archive/RE-C154/iteration1679-report.md": "984679b55248890c35ae0dd59c07bd9d3da03b438fa2b047590e5b964cf8f7a5",
+    "reviews/archive/RE-C154/iteration1680-report.md": "6ecf9dbf53b5293f389b84d3ac03d90882fc16a0f717f4658f16fc84280bd39a",
+    "reviews/archive/RE-C154/iteration1681-report.md": "544181959f2520fb8d267d9420c3c629fadb3ad1d7e7f6427189f6d6c164b124",
+    "reviews/archive/RE-C154/iteration1682-report.md": "ef2bbc64181637028218d2d15e4414b11672344afb283ce13df2949fdf30d534",
+    "reviews/archive/RE-C154/iteration1683-report.md": "ee8834aa6ba21241e6b039484456555b2f4abbe117c88b4d9bd6e55dbed32d3c"
+  },
+  "outcome": "Foreground-free ordinary-suite containment and visible eight skips supported; complete independent attempt observation, mode/config equality, per-child lifecycle capture and isolated main assertion-failure control remain unaccepted. No added gameplay or live input recertification.",
+  "review_path": "reviews/review-RE-C154-r2.md",
+  "review_sha256": "78ea8925113088b277de5d48e5d7b63c2c506a8146b01c68b3ba4cbf02444fa0",
+  "next_cycle": "RE-C155",
+  "next_revision": 1,
+  "next_type": "calculated Hero item-move commitment through ordinary placed dialogue",
+  "next_global_milestone": "G2",
+  "next_N": 4,
+  "optimization": "UNMEASURED",
+  "user_only_blocker": null
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "kind": "pre_transition_recovery",
+  "closed_cycle": "RE-C154",
+  "final_revision": 2,
+  "next_cycle": "RE-C155",
+  "decision": "close_partial",
+  "iteration_range": [
+    1679,
+    1683
+  ],
+  "cycle_started_iterations": 5,
+  "final_interval_iterations": 2,
+  "archives_before_reset": {
+    "reviews/archive/RE-C154/task-plan-r2.md": "ead4ac1c0cce640afc25eb5cd54544e506610ed08279c1d92d390fb3aa49ef6e",
+    "reviews/archive/RE-C154/iteration-reports.md": "f6fa0f6b62043fefd592420be16aee66deb5db934f3a609dac8c290bb4df013c",
+    "reviews/archive/RE-C154/iteration1679-report.md": "984679b55248890c35ae0dd59c07bd9d3da03b438fa2b047590e5b964cf8f7a5",
+    "reviews/archive/RE-C154/iteration1680-report.md": "6ecf9dbf53b5293f389b84d3ac03d90882fc16a0f717f4658f16fc84280bd39a",
+    "reviews/archive/RE-C154/iteration1681-report.md": "544181959f2520fb8d267d9420c3c629fadb3ad1d7e7f6427189f6d6c164b124",
+    "reviews/archive/RE-C154/iteration1682-report.md": "ef2bbc64181637028218d2d15e4414b11672344afb283ce13df2949fdf30d534",
+    "reviews/archive/RE-C154/iteration1683-report.md": "ee8834aa6ba21241e6b039484456555b2f4abbe117c88b4d9bd6e55dbed32d3c"
+  },
+  "closure_path": "reviews/transitions/RE-C154-r2-to-RE-C155.json",
+  "closure_sha256": "c9f6201ea097209591c58d00b03233722abe07ed9e723d0dc4a18941722800ed",
+  "review_path": "reviews/review-RE-C154-r2.md",
+  "review_sha256": "78ea8925113088b277de5d48e5d7b63c2c506a8146b01c68b3ba4cbf02444fa0",
+  "preserved_owner_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "468a5ef75af744514f19ccc7fa63b1ccec334e03fa3252293fd958ad521cc6ad",
+    "reviews/workflow-status.json": "8e9ff0b25f0319953c46d6e2d4dced7544a7d11f3efcb4ea59c52033168fd0dd",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "b794cddb4f2fad8285a9fc9b86ab687d74af0b5c42f135200e43f1bf6db87eaa"
+  },
+  "pending_status_unchanged": true,
+  "instruction": "Resume this same close if interrupted. Never reset accounting before verifying immutable archives. Parent alone verifies/activates and dispatches one reporter."
+}
