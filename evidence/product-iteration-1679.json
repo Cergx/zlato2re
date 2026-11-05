@@ -1,0 +1,36 @@
+{
+ "cycle": "RE-C154",
+ "iteration": 1679,
+ "revision": 1,
+ "group": 6,
+ "kind": "foreground-free-admission-repair-of-the-input-consumer-module",
+ "recorded_utc": "2026-11-05T11:30:15+00:00",
+ "outcome": "COMPLETED",
+ "change": "The one unguarded desktop case in `tests/test_viewer_input_consumer.py` is replaced by five isolated control-fixture cases plus two substitution refusals, and a failing-sink probe measures that the module and the real suite-runner child touch no window, focus or input entrypoint.",
+ "measured": {
+  "defect": "`test_the_control_state_is_read_before_any_window_is_created` called `_run('refuse')` WITHOUT the live-desktop gate, so the ordinary suite spawned the consumer, which creates a Tk window; its assertions only inspected owner fields",
+  "replacement": "five offline cases through the new `--control-root` switch: missing record, unreadable record (`[1, 2, 3]`), inactive owner (`paused`), `STOP` marker — each asserts the named refusal AND that the record has no `hwnd`/`pid` (i.e. no window existed) — plus `--control-root <project>` targeting the live control directory and a root outside the project, both exit 2 by name",
+  "switch": "`--control-root PROJECT` reads `<PROJECT>/runs/opencode-control`; refused when that directory IS the live one and when the root is outside the project",
+  "sink_probe": "`runs/iteration1679-c154/desktop_admission.py` runs the module directly and through `run_all.run(...)` with `ZLATO2RE_LIVE_DESKTOP` removed and a `sitecustomize` that makes `tkinter.Tk`/`Toplevel`, `SetForegroundWindow`, `keybd_event`, `SendInput` and `BlockInput` raise: `no_sink_tripped: true`, `module_exit_ok: true`, `runner_route_ok: true`, `skip_count: 6`, `skips_are_reported: true`, `pins_unchanged: true`",
+  "skips": "six named live cases skip before spawning: `test_refuse_mode_delivers_no_key`, `test_admit_mode_reaches_every_press_through_the_gate`, `test_viewer_mode_drives_the_real_viewer_through_the_gate`, `test_a_mid_run_intervention_latches_and_suppresses_the_rest`, `test_the_real_environment_is_admitted`, `test_the_latch_survives_eligibility_returning`",
+  "pins": "sha256 of `runs/opencode-control/owner.json`, its `STOP`, `tools/viewer_input_consumer.py`, the test module and `automation/control_state.py` — identical before and after both runs",
+  "docs": "`docs/INPUT_SAFETY.md` documents the switch, the offline/live split and the measured abstention, and names the residual (`tests/test_save_r2_legs.py` still creates a withdrawn Tk root)",
+  "tests": "`tests/test_viewer_input_consumer.py` 14 (floor 14, was 9): the desktop case was replaced, not added",
+  "suite": "879 OK (was 874: +5 offline cases)"
+ },
+ "product": {
+  "change": "tools/viewer_input_consumer.py (`--control-root` fixture switch with two named refusals), tests/test_viewer_input_consumer.py (desktop case replaced by five offline + two refusal cases), tests/run_all.py (floor 14), docs/INPUT_SAFETY.md",
+  "test_note": "the offline cases prove ordering by the ABSENCE of `hwnd`/`pid` in the record, not by field presence",
+  "floors_note": "`test_viewer_input_consumer.py` 9 -> 14"
+ },
+ "verification": {
+  "suite": "python -m tests.run_all TOTAL 879 tests OK",
+  "slice": "not re-run (no render/evaluator change)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1679,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

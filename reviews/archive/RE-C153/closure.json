@@ -1,0 +1,260 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C153",
+  "final_revision": 4,
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1668,
+  "review_baseline": 1677,
+  "review_budget": 1,
+  "iteration_range": [
+    1669,
+    1678
+  ],
+  "cycle_started_iterations": 10,
+  "cycle_started_iteration_ids": [
+    1669,
+    1670,
+    1671,
+    1672,
+    1673,
+    1674,
+    1675,
+    1676,
+    1677,
+    1678
+  ],
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1678
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 0,
+  "iterations": [
+    1669,
+    1670,
+    1671,
+    1672,
+    1673,
+    1674,
+    1675,
+    1676,
+    1677,
+    1678
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1669,
+      "iteration_id": "Iteration1669",
+      "cycle_id": "RE-C153",
+      "started_utc": "2026-11-05T05:42:52.041520+00:00"
+    },
+    {
+      "iteration": 1670,
+      "iteration_id": "Iteration1670",
+      "cycle_id": "RE-C153",
+      "started_utc": "2026-11-05T06:12:22.508254+00:00"
+    },
+    {
+      "iteration": 1671,
+      "iteration_id": "Iteration1671",
+      "cycle_id": "RE-C153",
+      "started_utc": "2026-11-05T06:40:02.228971+00:00"
+    },
+    {
+      "iteration": 1672,
+      "iteration_id": "Iteration1672",
+      "cycle_id": "RE-C153",
+      "started_utc": "2026-11-05T07:13:23.705760+00:00"
+    },
+    {
+      "iteration": 1673,
+      "iteration_id": "Iteration1673",
+      "cycle_id": "RE-C153",
+      "started_utc": "2026-11-05T07:44:35.407250+00:00"
+    },
+    {
+      "iteration": 1674,
+      "iteration_id": "Iteration1674",
+      "cycle_id": "RE-C153",
+      "started_utc": "2026-11-05T08:13:53.612473+00:00"
+    },
+    {
+      "iteration": 1675,
+      "iteration_id": "Iteration1675",
+      "cycle_id": "RE-C153",
+      "started_utc": "2026-11-05T08:47:59.793490+00:00"
+    },
+    {
+      "iteration": 1676,
+      "iteration_id": "Iteration1676",
+      "cycle_id": "RE-C153",
+      "started_utc": "2026-11-05T09:18:00.752940+00:00"
+    },
+    {
+      "iteration": 1677,
+      "iteration_id": "Iteration1677",
+      "cycle_id": "RE-C153",
+      "started_utc": "2026-11-05T09:47:02.337747+00:00"
+    },
+    {
+      "iteration": 1678,
+      "iteration_id": "Iteration1678",
+      "cycle_id": "RE-C153",
+      "started_utc": "2026-11-05T10:17:00.000000+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1669,
+      "iteration_id": "Iteration1669",
+      "cycle_id": "RE-C153",
+      "outcome": "completed",
+      "body_sha256": "40b049a170e7d8c8edab11cfc8791431073d3a8eb0046c45ce7280c1ca5f3fbd"
+    },
+    {
+      "iteration": 1670,
+      "iteration_id": "Iteration1670",
+      "cycle_id": "RE-C153",
+      "outcome": "completed",
+      "body_sha256": "8a3d76f29248071aae1b13a49563a618ccc84dc400d51cfc76b8ceb3f01dc094"
+    },
+    {
+      "iteration": 1671,
+      "iteration_id": "Iteration1671",
+      "cycle_id": "RE-C153",
+      "outcome": "completed",
+      "body_sha256": "88e9180cdf72bca94b3ffc6b931502351faad0d0bf9235122e6286affd918863"
+    },
+    {
+      "iteration": 1672,
+      "iteration_id": "Iteration1672",
+      "cycle_id": "RE-C153",
+      "outcome": "completed",
+      "body_sha256": "9cfc23f5e9072c70feea4a296629ecefc8fb93e588405ec537b4165a2815ad02"
+    },
+    {
+      "iteration": 1673,
+      "iteration_id": "Iteration1673",
+      "cycle_id": "RE-C153",
+      "outcome": "completed",
+      "body_sha256": "aa8c55f1de59a9d2034fb6f0be7151f7c54344b241696908ad97eb38de1dc385"
+    },
+    {
+      "iteration": 1674,
+      "iteration_id": "Iteration1674",
+      "cycle_id": "RE-C153",
+      "outcome": "completed",
+      "body_sha256": "439e3b0bdab272941d40b99fbf31c51b650e2bf3bb05c6c960cabed15008020e"
+    },
+    {
+      "iteration": 1675,
+      "iteration_id": "Iteration1675",
+      "cycle_id": "RE-C153",
+      "outcome": "completed",
+      "body_sha256": "c501261b0ed28bee050f786b8d4bc32078008cf91e284321128eddc9f08b5bd8"
+    },
+    {
+      "iteration": 1676,
+      "iteration_id": "Iteration1676",
+      "cycle_id": "RE-C153",
+      "outcome": "completed",
+      "body_sha256": "a1909723216b9fbb3070ade8aef17fd58f070704d9761dbefd92ede9525d0364"
+    },
+    {
+      "iteration": 1677,
+      "iteration_id": "Iteration1677",
+      "cycle_id": "RE-C153",
+      "outcome": "completed",
+      "body_sha256": "b60991206e8bad29c62ea78f38c2051dd34a1099040b8f8d0723f0ecaa9277aa"
+    },
+    {
+      "iteration": 1678,
+      "iteration_id": "Iteration1678",
+      "cycle_id": "RE-C153",
+      "outcome": "completed",
+      "body_sha256": "35bfed38ad90fae70cf1173f1cd5581903117f898610c7e81da5112ea5f1e13e"
+    }
+  ],
+  "completed_iteration_ids": [
+    1669,
+    1670,
+    1671,
+    1672,
+    1673,
+    1674,
+    1675,
+    1676,
+    1677,
+    1678
+  ],
+  "partial_iteration_ids": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "archived_reports": [
+    "reviews/archive/RE-C153/iteration1669-report.md",
+    "reviews/archive/RE-C153/iteration1670-report.md",
+    "reviews/archive/RE-C153/iteration1671-report.md",
+    "reviews/archive/RE-C153/iteration1672-report.md",
+    "reviews/archive/RE-C153/iteration1673-report.md",
+    "reviews/archive/RE-C153/iteration1674-report.md",
+    "reviews/archive/RE-C153/iteration1675-report.md",
+    "reviews/archive/RE-C153/iteration1676-report.md",
+    "reviews/archive/RE-C153/iteration1677-report.md",
+    "reviews/archive/RE-C153/iteration1678-report.md"
+  ],
+  "archived_report_hashes": {
+    "reviews/archive/RE-C153/iteration1669-report.md": "40b049a170e7d8c8edab11cfc8791431073d3a8eb0046c45ce7280c1ca5f3fbd",
+    "reviews/archive/RE-C153/iteration1670-report.md": "8a3d76f29248071aae1b13a49563a618ccc84dc400d51cfc76b8ceb3f01dc094",
+    "reviews/archive/RE-C153/iteration1671-report.md": "88e9180cdf72bca94b3ffc6b931502351faad0d0bf9235122e6286affd918863",
+    "reviews/archive/RE-C153/iteration1672-report.md": "9cfc23f5e9072c70feea4a296629ecefc8fb93e588405ec537b4165a2815ad02",
+    "reviews/archive/RE-C153/iteration1673-report.md": "aa8c55f1de59a9d2034fb6f0be7151f7c54344b241696908ad97eb38de1dc385",
+    "reviews/archive/RE-C153/iteration1674-report.md": "439e3b0bdab272941d40b99fbf31c51b650e2bf3bb05c6c960cabed15008020e",
+    "reviews/archive/RE-C153/iteration1675-report.md": "c501261b0ed28bee050f786b8d4bc32078008cf91e284321128eddc9f08b5bd8",
+    "reviews/archive/RE-C153/iteration1676-report.md": "a1909723216b9fbb3070ade8aef17fd58f070704d9761dbefd92ede9525d0364",
+    "reviews/archive/RE-C153/iteration1677-report.md": "b60991206e8bad29c62ea78f38c2051dd34a1099040b8f8d0723f0ecaa9277aa",
+    "reviews/archive/RE-C153/iteration1678-report.md": "35bfed38ad90fae70cf1173f1cd5581903117f898610c7e81da5112ea5f1e13e"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C153/task-plan-r4.md",
+      "sha256": "27598e29dd3e63631674773861a37f95423fb51cfbe61c86c14f1a84ae45ab41"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C153/iteration-reports.md",
+      "sha256": "b1500468b37af2c9dca63d7d121ab977cbae50a5ee5d05bca0dbdc4c7832cb38"
+    }
+  ],
+  "accounting_recovery_path": "reviews/archive/RE-C153/accounting-recovery.json",
+  "accounting_recovery_sha256": "5bc0849fdf9f2c15afcde847e00e5b486642579172635bedff04d67c4ce8abe8",
+  "review_path": "reviews/review-RE-C153-r4.md",
+  "review_sha256": "a2e868026896c9bddf43af8d2603eb45c0212f7ce16127a67c411533f54c95c9",
+  "outcome": "Explicit837-byte guardian closed-progress checkpoint survives real writer exit and distinct reader reaches source-derived10090/[568] with soul_povtor=2. Positive persistence, fifteen encoded comparisons, guardian admission, module path guard and in-process save fault are accepted. Full original consumed-snapshot/source-recovery/child-fault/input-pin acceptance remains partial; mandatory hard-ceiling close and genuinely distinct suite-admission task selected.",
+  "limits": [
+    "Consumed-input identity is assembled via independent rereads; complete evaluated save/text/SDB/hero/session/person snapshot or bounded-route irrelevance is unproven. Fifteen encoded-field refusals do not establish completeness.",
+    "evaluation_sha256 binds only the packaged grant census, not all scripts.pak or evaluation inputs. Whole-package hashing is not required.",
+    "Checkpoint missing-path recovery restores checkpoint bytes, not required packaged/save/text game-source bytes.",
+    "Immediate save fault/exact callable/same-save retry is ordinary-handler evidence in-process, not the required still-running child.",
+    "Finite consumed-source/session/product pre/post equality and configured-input immutability envelope remain unjoined.",
+    "Adjacent README Hero/inventory/Journal/clock/delivery restoration prose is not guardian-checkpoint behavior.",
+    "Calculated PORT_ONLY persistence for one guardian closed boundary only; no arbitrary NPC, active-page continuation, locomotion, native actor admission or native variable/save/world parity. Project incomplete; optimization UNMEASURED."
+  ],
+  "next_cycle": "RE-C154",
+  "next_revision": 1,
+  "next_global_milestone": "G6",
+  "next_review_budget": 3,
+  "next_baseline_iteration": 1678,
+  "next_review_baseline": 1678,
+  "next_iteration": 1679,
+  "review_by_iteration": 1681,
+  "reporter_inputs_path": "reviews/archive/RE-C153/reporter-inputs.json",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED"
+}

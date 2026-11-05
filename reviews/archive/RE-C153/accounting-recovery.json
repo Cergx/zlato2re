@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C153",
+  "status": "canonical_bodies_recovered_without_source_mutation",
+  "raw_reports_path": "reviews/archive/RE-C153/iteration-reports.md",
+  "raw_reports_sha256": "b1500468b37af2c9dca63d7d121ab977cbae50a5ee5d05bca0dbdc4c7832cb38",
+  "problem": "The1677 /re-report marker appears after start1678 and an unmarked duplicate1678 draft. Ten unique start headers and ten unique report headers exist; counts are10/10, not11.",
+  "extraction": "For body extraction only, move the closer immediately preceding the canonical1678 report to immediately before start1678. Leave all prose, starts, final report headers and metadata untouched. Strip each recovered canonical body using the workflow finish convention. All ten SHA-256 values match the original marker body_sha256. The immutable full archive remains byte-identical to the live pre-reset file.",
+  "canonical_bodies": {
+    "reviews/archive/RE-C153/iteration1669-report.md": "40b049a170e7d8c8edab11cfc8791431073d3a8eb0046c45ce7280c1ca5f3fbd",
+    "reviews/archive/RE-C153/iteration1670-report.md": "8a3d76f29248071aae1b13a49563a618ccc84dc400d51cfc76b8ceb3f01dc094",
+    "reviews/archive/RE-C153/iteration1671-report.md": "88e9180cdf72bca94b3ffc6b931502351faad0d0bf9235122e6286affd918863",
+    "reviews/archive/RE-C153/iteration1672-report.md": "9cfc23f5e9072c70feea4a296629ecefc8fb93e588405ec537b4165a2815ad02",
+    "reviews/archive/RE-C153/iteration1673-report.md": "aa8c55f1de59a9d2034fb6f0be7151f7c54344b241696908ad97eb38de1dc385",
+    "reviews/archive/RE-C153/iteration1674-report.md": "439e3b0bdab272941d40b99fbf31c51b650e2bf3bb05c6c960cabed15008020e",
+    "reviews/archive/RE-C153/iteration1675-report.md": "c501261b0ed28bee050f786b8d4bc32078008cf91e284321128eddc9f08b5bd8",
+    "reviews/archive/RE-C153/iteration1676-report.md": "a1909723216b9fbb3070ade8aef17fd58f070704d9761dbefd92ede9525d0364",
+    "reviews/archive/RE-C153/iteration1677-report.md": "b60991206e8bad29c62ea78f38c2051dd34a1099040b8f8d0723f0ecaa9277aa",
+    "reviews/archive/RE-C153/iteration1678-report.md": "35bfed38ad90fae70cf1173f1cd5581903117f898610c7e81da5112ea5f1e13e"
+  },
+  "iteration_ids": [
+    1669,
+    1670,
+    1671,
+    1672,
+    1673,
+    1674,
+    1675,
+    1676,
+    1677,
+    1678
+  ],
+  "outcomes": {
+    "1669": "completed",
+    "1670": "completed",
+    "1671": "completed",
+    "1672": "completed",
+    "1673": "completed",
+    "1674": "completed",
+    "1675": "completed",
+    "1676": "completed",
+    "1677": "completed",
+    "1678": "completed"
+  },
+  "no_start_report_or_outcome_dropped": true
+}

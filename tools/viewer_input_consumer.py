@@ -30,7 +30,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from automation.control_state import (ControlRefused, read_control_state,  # noqa: E402
+from automation.control_state import (CONTROL_DIR, ControlRefused,  # noqa: E402
+                                      control_dir, read_control_state,
                                       require_control_ready)
 from automation.input_gate import (ForegroundRefused, last_input_tick,  # noqa: E402
                                    require_foreground, require_no_new_input)
@@ -228,6 +229,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('mode', choices=('refuse', 'admit', 'viewer'))
     parser.add_argument('--out', default='.', help='directory for gate-<mode>.json')
+    parser.add_argument('--control-root', default=None,
+                        help='read the control records from this project-local '
+                             'project root (its runs\opencode-control) instead of '
+                             'the live one: offline fixtures')
     parser.add_argument('--require-environment', default=None,
                         help='refuse unless the owner record names this environment')
     parser.add_argument('--require-session', default=None,
@@ -245,7 +250,24 @@ def main(argv=None):
               'refusals': [], 'control': None, 'control_refusal': None,
               'alive_before': None, 'alive_after': None}
 
-    control = read_control_state(ROOT)
+    control_root = ROOT
+    if args.control_root is not None:
+        candidate = Path(args.control_root).resolve()
+        live = control_dir(ROOT).resolve()
+        if control_dir(candidate) == live:
+            print('refusing --control-root: the live control directory cannot be '
+                  'substituted', file=sys.stderr)
+            return 2
+        try:
+            candidate.relative_to(ROOT.resolve())
+        except ValueError:
+            print('refusing --control-root: must stay inside the project root',
+                  file=sys.stderr)
+            return 2
+        control_root = candidate
+
+    control = read_control_state(control_root)
+    record['control_root'] = str(control_root)
     record['control'] = control
     require = {'environment': args.require_environment,
                'session': args.require_session}

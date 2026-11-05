@@ -181,10 +181,95 @@ class ViewerInputConsumerTest(unittest.TestCase):
         self.assertIn('explicit owner pin', record['control_refusal'])
         self.assertEqual(record['keys_delivered'], 0)
 
-    def test_the_control_state_is_read_before_any_window_is_created(self):
-        record, _result, _blobs = self._run('refuse')
-        self.assertIn('owner', record['control'])
-        self.assertIsNone(record['control_refusal'])
+    def _run_isolated(self, mode, control_files):
+        """Run the real tool against PROJECT-LOCAL control fixtures.
+
+        No window may be created: a refusing control state is the observable
+        result, and the record must not even carry `hwnd`/`pid`.
+        """
+        # `--control-root` is a PROJECT root; records live under its
+        # runs/opencode-control, exactly like the live layout.
+        control_root = Path(self.tmp) / 'project'
+        (control_root / 'runs' / 'opencode-control').mkdir(parents=True)
+        for name, payload in control_files.items():
+            if payload is not None:
+                (control_root / 'runs' / 'opencode-control' / name).write_text(
+                    payload, encoding='utf-8')
+        out = Path(self.tmp) / 'out'
+        result = subprocess.run(
+            [sys.executable, str(TOOL), mode, '--control-root', str(control_root),
+             '--out', str(out)],
+            cwd=str(ROOT), capture_output=True, text=True, timeout=120)
+        path = out / ('gate-%s.json' % mode)
+        self.assertTrue(path.exists(), result.stdout + result.stderr)
+        return json.loads(path.read_text(encoding='utf-8')), result
+
+    def setUp(self):
+        import uuid
+        base = ROOT / 'runs' / 'tmp-consumer-tests' / uuid.uuid4().hex
+        base.mkdir(parents=True, exist_ok=True)
+        self.tmp = base
+
+    def tearDown(self):
+        import shutil
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def test_a_missing_control_record_refuses_before_any_window_exists(self):
+        record, result = self._run_isolated('refuse', {})
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('owner record is missing', record['control_refusal'])
+        # No window: the refusal happens before `tkinter` is ever touched.
+        self.assertNotIn('hwnd', record)
+        self.assertNotIn('pid', record)
+        self.assertEqual(record['keys_requested'], 0)
+
+    def test_an_unreadable_control_record_refuses_before_any_window_exists(self):
+        record, result = self._run_isolated(
+            'refuse', {'owner.json': '[1, 2, 3]'})
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('not a JSON object', record['control_refusal'])
+        self.assertNotIn('hwnd', record)
+        self.assertEqual(record['keys_requested'], 0)
+
+    def test_an_inactive_owner_refuses_before_any_window_exists(self):
+        record, result = self._run_isolated('refuse', {
+            'owner.json': json.dumps({'session_id': 'fixture', 'status': 'paused',
+                                      'environment': 'fixture-env'})})
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("owner status is 'paused'", record['control_refusal'])
+        self.assertNotIn('hwnd', record)
+
+    def test_a_stop_marker_refuses_before_any_window_exists(self):
+        record, result = self._run_isolated('refuse', {
+            'STOP': '',
+            'owner.json': json.dumps({'session_id': 'fixture', 'status': 'active',
+                                      'environment': 'fixture-env'})})
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('STOP marker present', record['control_refusal'])
+        self.assertNotIn('hwnd', record)
+
+    def test_the_live_control_directory_cannot_be_substituted(self):
+        # Pointing the fixture switch at the project itself would silently read
+        # the LIVE records; that is refused by name.
+        out = Path(self.tmp) / 'out'
+        result = subprocess.run(
+            [sys.executable, str(TOOL), 'refuse',
+             '--control-root', str(ROOT),
+             '--out', str(out)],
+            cwd=str(ROOT), capture_output=True, text=True, timeout=120)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('live control directory cannot be substituted', result.stderr)
+        self.assertFalse((out / 'gate-refuse.json').exists())
+
+    def test_a_control_root_outside_the_project_is_refused(self):
+        out = Path(self.tmp) / 'out'
+        result = subprocess.run(
+            [sys.executable, str(TOOL), 'refuse',
+             '--control-root', str(Path(tempfile.gettempdir()) / 'elsewhere'),
+             '--out', str(out)],
+            cwd=str(ROOT), capture_output=True, text=True, timeout=120)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('must stay inside the project root', result.stderr)
 
 
 if __name__ == '__main__':

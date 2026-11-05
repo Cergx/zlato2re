@@ -32,6 +32,9 @@ python tools/viewer_input_consumer.py viewer   [--intervene] [--out DIR]
 ```
 
 * `refuse` and `admit` act on a plain Tk window and exist to exercise the gate itself.
+* `--control-root PROJECT` reads the control records from a **project-local fixture** project root
+  (its `runs/opencode-control`) instead of the live one, so refusal behaviour is testable offline. It
+  refuses `PROJECT` whose control directory IS the live one, and anything outside the project root.
 * `viewer` drives the **real** replay viewer (`--play l93_4 --scale 2`), re-reads the control records
   **before every press**, latches on the first refusal, and captures `viewer-before.png` /
   `viewer-after_walk.png` from the same run.
@@ -55,14 +58,24 @@ refusal is proven by the absence of delivery rather than by a later inspection. 
 
 ## Test scope: the live-desktop cases skip, they do not pass
 
-`tests/test_viewer_input_consumer.py` has two kinds of case. The offline counters
-(`refuse`/`admit` requested-vs-delivered, the control-record refusals) run
-anywhere. The cases that need the REAL foreground — the admitted run, the
-mid-run intervention and the eligibility-return latch — **skip with a measured
-reason** when another process holds the foreground, because a background suite
-run cannot guarantee it. A skip is not a pass; the refusal semantics they depend
-on are pinned offline in `tests/test_input_gate.py` and
-`tests/test_control_state.py`.
+`tests/test_viewer_input_consumer.py` has two kinds of case.
+
+* **Offline** (always run, no Tk window): five control-fixture cases through
+  `--control-root` — missing record, unreadable record, inactive owner, `STOP` marker, and the two
+  substitutions the switch itself refuses. Each asserts the named refusal **and** that the record has
+  no `hwnd`/`pid`, i.e. the refusal happened before any window existed.
+* **Live desktop** (six cases: the counters, the admitted run, the viewer drive, the intervention latch,
+  the eligibility-return latch): gated on `ZLATO2RE_LIVE_DESKTOP=1` and skipped **before** the child is
+  spawned. A skip is not a pass.
+
+The desktop abstention is measured, not assumed: `runs/iteration1679-c154/desktop_admission.py` runs
+this module and the real `tests/run_all.py` child with `ZLATO2RE_LIVE_DESKTOP` removed and a failing
+`sitecustomize` sink that makes `tkinter.Tk`/`Toplevel`, `SetForegroundWindow`, `keybd_event`,
+`SendInput` and `BlockInput` raise. The run passes with six named skips, so no window and no input call
+happened, and the pinned control/product bytes are unchanged.
+
+Residual: `tests/test_save_r2_legs.py` still creates a **withdrawn** Tk root for its Treeview model
+tests. That is outside this module's boundary and is not claimed as desktop-free.
 
 ## Not claimed
 

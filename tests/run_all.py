@@ -105,7 +105,7 @@ FLOORS = {
     'test_control_state.py': 9,
     # Iteration1651: the RETAINED consumer refuses with zero keys delivered
     # (real subprocess, not a fixture), and admits only the foreground owner.
-    'test_viewer_input_consumer.py': 9,
+    'test_viewer_input_consumer.py': 14,
     'test_inventory.py': 12,
     'test_kotar_restart.py': 4,
     'test_kotar_session_checkpoint.py': 9,
