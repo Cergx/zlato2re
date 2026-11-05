@@ -403,7 +403,7 @@ def configured_area_hero_record(area_key='RL_5'):
         raise HeroRecordError('the configured save is unreadable: %s'
                               % exc) from exc
     try:
-        user_name, saved_area = load_info_fields(world)
+        user_name, _caption, saved_area = load_info_fields(world)
     except SavError as exc:
         raise HeroRecordError('the configured save has no usable BT_INFO: %s'
                               % exc) from exc
