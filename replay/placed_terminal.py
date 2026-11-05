@@ -71,7 +71,14 @@ class PlacedTerminalSession:
         # without touching the configured archives.
         self.scripts = scripts_pak or Pak(os.path.join(data, 'scripts.pak'))
         _sdb, self.texts = input_play.dialogue_phrase_texts()
+        self.text_blobs = {}
+        try:
+            member = 'sdb\\dialogs\\dialogsphrases.sdb'
+            self.text_blobs[member] = _sdb.read(member)
+        except Exception:                          # noqa: BLE001
+            self.text_blobs = {}
         self.rows, self.counts = configured_area_save_inputs(area_key)
+        self.area_key = area_key
         self.session = input_play.placed_session_inputs(area_key)
         self.persons = level_person_names(self.levels)
         self.seed = input_play.PORT_ONLY_RANDOM_SEED
@@ -163,10 +170,13 @@ class PlacedTerminalSession:
         }
         # The configured SAVE feeds the evaluation rows (REPUTATION and the item
         # counts), so a checkpoint made against a different save must not resume.
-        blobs.update(self.save_blobs())
+        blobs.update(self.save_blobs(self.area_key))
+        # The authored TEXT is part of what the page means: a different
+        # phrase table must not resume into different words.
+        blobs.update(self.text_blobs)
         return blobs
 
-    def save_blobs(self, area_key='RL_5'):
+    def save_blobs(self, area_key):
         """The configured save this session evaluates against."""
         from automation.host_paths import resolve_host_path
         from save_browser import configured_save_slots
@@ -183,7 +193,7 @@ class PlacedTerminalSession:
 
     def identity(self):
         return {'level': self.level, 'target': list(self.target),
-                'area_key': 'RL_5', 'seed': self.seed}
+                'area_key': self.area_key, 'seed': self.seed}
 
     def save(self, path=None):
         """Explicit save at a CLOSED boundary; refuses on an active page."""
@@ -193,6 +203,9 @@ class PlacedTerminalSession:
         target = path or self.checkpoint_path
         if not target:
             raise PlacedTerminalRefused('no checkpoint path was selected')
+        # The checkpoint is project-local output: it must resolve inside the
+        # project root and outside every immutable input root.
+        target = input_play._project_output_dir(target)
         size = placed_checkpoint.save_checkpoint(
             target, self.identity(), self.committed, self.resource_blobs())
         self.checkpoint_path = target
@@ -201,6 +214,7 @@ class PlacedTerminalSession:
 
     def resume(self, path):
         """Strict resume BEFORE any page is published."""
+        path = input_play._project_output_dir(path)
         payload = Path(path).read_bytes()
         committed = placed_checkpoint.decode_checkpoint(
             payload, self.identity(), self.resource_blobs())

@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "kind": "superseded_plan_revision",
+  "cycle_id": "RE-C153",
+  "from_revision": 1,
+  "to_revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1668,
+  "old_review_baseline": 1668,
+  "new_review_baseline": 1671,
+  "old_N": 3,
+  "new_N": 3,
+  "iteration_range": [
+    1669,
+    1671
+  ],
+  "cycle_started_iterations": 3,
+  "unique_started_iterations": [
+    1669,
+    1670,
+    1671
+  ],
+  "final_interval_iterations": 3,
+  "final_interval_iteration_ids": [
+    1669,
+    1670,
+    1671
+  ],
+  "completed_iterations": [
+    1669,
+    1670,
+    1671
+  ],
+  "failed_iterations": [],
+  "partial_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1669,
+      "iteration_id": "Iteration1669",
+      "cycle_id": "RE-C153",
+      "started_utc": "2026-11-05T05:42:52.041520+00:00"
+    },
+    {
+      "iteration": 1670,
+      "iteration_id": "Iteration1670",
+      "cycle_id": "RE-C153",
+      "started_utc": "2026-11-05T06:12:22.508254+00:00"
+    },
+    {
+      "iteration": 1671,
+      "iteration_id": "Iteration1671",
+      "cycle_id": "RE-C153",
+      "started_utc": "2026-11-05T06:40:02.228971+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1669,
+      "iteration_id": "Iteration1669",
+      "cycle_id": "RE-C153",
+      "outcome": "completed",
+      "body_sha256": "40b049a170e7d8c8edab11cfc8791431073d3a8eb0046c45ce7280c1ca5f3fbd"
+    },
+    {
+      "iteration": 1670,
+      "iteration_id": "Iteration1670",
+      "cycle_id": "RE-C153",
+      "outcome": "completed",
+      "body_sha256": "8a3d76f29248071aae1b13a49563a618ccc84dc400d51cfc76b8ceb3f01dc094"
+    },
+    {
+      "iteration": 1671,
+      "iteration_id": "Iteration1671",
+      "cycle_id": "RE-C153",
+      "outcome": "completed",
+      "body_sha256": "88e9180cdf72bca94b3ffc6b931502351faad0d0bf9235122e6286affd918863"
+    }
+  ],
+  "review_path": "reviews/review-RE-C153-r1.md",
+  "report_reset": false,
+  "reporter_required": false,
+  "outcome": "Revision superseded; real checkpoint process persistence accepted, original guarded output, finite consumed identity/admission and joined continuation/recovery acceptance remain incomplete."
+}

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "status": "pre_revision_recovery",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C153-r1-to-r2",
+  "cycle_id": "RE-C153",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "decision": "revise_approach",
+  "from_revision": 1,
+  "to_revision": 2,
+  "baseline_iteration": 1668,
+  "review_baseline": 1671,
+  "review_budget": 3,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1669,
+    1670,
+    1671
+  ],
+  "cycle_started_iterations": 3,
+  "old_interval_starts_consumed": 3,
+  "next_iteration": 1672,
+  "review_after_iteration": 1674,
+  "review_path": "reviews/review-RE-C153-r1.md",
+  "original_plan_sha256": "5b234240f894787697b0c3547cbe314c165ea099e3f8bc256cc6cc814f1cd14b",
+  "original_reports_sha256": "84cde884153df3f1d99c03c48c8a464a5770f396d591ac6c7c82a7ec3368f404",
+  "report_reset": false,
+  "reporter_required": false,
+  "recovery_action": "Keep pending review; preserve immutable r1 plan/reports and all three canonical starts/bodies. Finish this same r2 revision and verify-revision/revise only after authenticated specialist completion; no activation/reset/reporter."
+}

@@ -1,12 +1,12 @@
-<!-- re-reports {"cycle_id":"RE-C153","revision":1,"review_baseline":1668,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C153","revision":2,"review_baseline":1671,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C153 r1/G5/N3; baseline/review1668; cycle0/10, interval0/3, next1669, review by1671 or achieved outcome. Explicit resource/session-bound PORT_ONLY guardian progress checkpoint across real process exit; ordinary writer/save/quit and distinct fresh resume reader must join exact checkpoint bytes, carried soul_povtor=2 and source-derived10090. No autosave, native persistence or C152 recertification.
+RE-C153 r2/G5/N3; original baseline1668/review1671; cycle3/10, interval0/3, next1672/review by1674 or achieved outcome. Same resource/session-bound PORT_ONLY guardian closed-progress checkpoint; all three canonical COMPLETED starts1669–1671 below preserved. Review found real writer/reader persistence, but guarded output, consumed text/session identity/profile admission and actual reader dismiss-then-reopen/joined recovery remain incomplete. R1 superseded, cycle NOT closed; original four acceptance groups unchanged. No autosave/native persistence/C152 recertification.
 
 RE-C152 CLOSED PARTIAL finalr4 at10/10, full1659–1668; ten canonical COMPLETED starts/bodies preserved under reviews/archive/RE-C152/. Clear bytes remain undelivered to presentation; effectless output, real mutable-edge fault/full snapshots, exact-source recovery and product/text/game-session identity agreement remain incomplete. Six live tests are opt-in but an unguarded refuse test still prevents blanket background-suite certification. C150/C151 remain acknowledged CLOSED PARTIAL. Optimization UNMEASURED; whole project incomplete.
 
-Closure reviews/transitions/RE-C152-r4-to-RE-C153.json; review reviews/review-RE-C152-r4.md; recovery .pre-transition.json; ready receipt LAST .receipt.json. Parent verifies authentic completed bridge then verify-transition/activate on the receipt, aligns sole STATE/NEXT1668, and completes ONE verified C152 @task reporter/ack using reviews/archive/RE-C152/reporter-inputs.json BEFORE1669. Pending workflow/status remain default-owned. No new start recorded by this strategic transition.
+Current review reviews/review-RE-C153-r1.md; r1 plan/pre-revision REPORTS/disposition reviews/archive/RE-C153/; recovery reviews/transitions/RE-C153-r1-to-r2.pre-revision.json; ready revision receipt LAST reviews/transitions/RE-C153-r1-to-r2.json. Parent verifies authentic completed specialist bridge then verify-revision/revise, aligns sole STATE/NEXT1671; no reset, activate or closed-cycle reporter. C152 reporting already acknowledged. Pending workflow/status remain default-owned. No new start recorded by this strategic revision. GLOBAL_PLAN/USER_ACTIONS/LOOP intentionally unchanged; stale C152-open prose is superseded by this live plan/review/receipt.
 
 <!-- re-start {"iteration": 1669, "iteration_id": "Iteration1669", "cycle_id": "RE-C153", "started_utc": "2026-11-05T05:42:52.041520+00:00"} -->
 
@@ -106,4 +106,46 @@ writer exit 0, 535 байт, sha256 `9f5f3a03…`; reader показывает P
 запуск по-прежнему 10082; отказы active-page/corrupt/foreign-profile/resource/identity — exit 2.
 
 Набор: **864 OK** (было 861), пол `test_placed_checkpoint.py` 14.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1672, "iteration_id": "Iteration1672", "cycle_id": "RE-C153", "started_utc": "2026-11-05T07:13:23.705760+00:00"} -->
+
+<!-- re-report {"iteration": 1672, "iteration_id": "Iteration1672", "cycle_id": "RE-C153", "outcome": "completed", "body_sha256": "9cfc23f5e9072c70feea4a296629ecefc8fb93e588405ec537b4165a2815ad02"} -->
+# Iteration1672 — RE-C153 r2 (защищённый путь, привязка текста, успешный повторный вход, сбой через обработчик)
+
+## 1. Защищённый путь записи
+
+`save`/`resume` проходят через `input_play._project_output_dir`: чекпойнт вне корня проекта или внутри
+неизменяемого входа — отказ (`output must stay inside the resolved project root`). Тесты поэтому
+пишут во временные каталоги **внутри** проекта (закреплено отдельным тестом).
+
+## 2. Идентичность расширена
+
+`resource_sha256` теперь по четырём членам:
+
+```
+Saves\slot1.sav
+levels\lvl\l93_4.lvl
+scripts\dialogs\scen2\37_1_soul.age.cs
+sdb\dialogs\dialogsphrases.sdb
+```
+
+`area_key` берётся из сессии, а не из литерала `'RL_5'`. Документ — 639 байт.
+
+## 3. Успешный повторный вход у читателя
+
+Читатель: `inspect, dismiss, inspect, open, inspect, quit` → Page 10090, `Dismissed; the page is
+closed.`, затем **успешный** `open` снова публикует Page 10090 (две строки страницы, ни одного
+отказа), байты чекпойнта не меняются.
+
+## 4. Сбой записи — через обычный обработчик
+
+Ввод через stdin: `568`, `save`, маркер восстановления, `save`, `quit`. Первый `save` печатает
+`Refused: injected writer-edge failure; state unchanged.`, точный вызываемый восстанавливается **до**
+повтора (`restored_is_original: true`, обёртка вызвана один раз), второй `save` печатает
+`Saved 639 bytes … (committed: soul_povtor=2)`, размер файла не изменился.
+
+Обычный запуск по-прежнему даёт Page 10082.
+
+Набор: **867 OK** (было 864), пол `test_placed_checkpoint.py` 17.
 <!-- /re-report -->

@@ -95,7 +95,7 @@ FLOORS = {
     'test_placed_terminal.py': 16,
     # Iteration1669: the bounded guardian progress checkpoint (explicit save at a
     # closed boundary, strict resource/session-bound resume, named refusals).
-    'test_placed_checkpoint.py': 14,
+    'test_placed_checkpoint.py': 17,
     # Iteration1649: the single fail-closed input gate every real-input path
     # uses (refuse when not foreground, when the owner PID differs, or when the
     # owner cannot be read; admit only the expected window and owner).

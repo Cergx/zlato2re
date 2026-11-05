@@ -25,11 +25,17 @@ def _run(session, script):
 
 class PlacedCheckpointTest(unittest.TestCase):
     def setUp(self):
-        self._tmp = tempfile.TemporaryDirectory()
-        self.path = os.path.join(self._tmp.name, 'guardian.json')
+        # The checkpoint must live inside the project root (the writer refuses
+        # anything else), so the temporary directory is project-local.
+        import uuid
+        base = os.path.join(ROOT, 'runs', 'tmp-checkpoint-tests', uuid.uuid4().hex)
+        os.makedirs(base, exist_ok=True)
+        self._tmp = base
+        self.path = os.path.join(base, 'guardian.json')
 
     def tearDown(self):
-        self._tmp.cleanup()
+        import shutil
+        shutil.rmtree(self._tmp, ignore_errors=True)
 
     def _committed_session(self):
         session = _session()
@@ -127,6 +133,16 @@ class PlacedCheckpointTest(unittest.TestCase):
         self.assertEqual(reader2.open()['phrase_key'], 10090)
         self.assertEqual(open(self.path, 'rb').read(), before)
 
+    def test_a_path_outside_the_project_is_refused(self):
+        session = self._committed_session()
+        outside = os.path.join(tempfile.gettempdir(), 'guardian-outside.json')
+        if os.path.exists(outside):
+            os.unlink(outside)
+        with self.assertRaises(ValueError) as caught:
+            session.save(outside)
+        self.assertIn('project root', str(caught.exception))
+        self.assertFalse(os.path.exists(outside))
+
     def test_a_missing_checkpoint_refuses_and_restoring_the_bytes_recovers(self):
         self._committed_session().save(self.path)
         payload = open(self.path, 'rb').read()
@@ -174,6 +190,27 @@ class PlacedCheckpointTest(unittest.TestCase):
         self.assertFalse(session.resumed)
         self.assertIsNone(session.view)
         self.assertIsNone(session.checkpoint_path)
+
+    def test_the_reader_reenters_successfully_after_a_dismissal(self):
+        self._committed_session().save(self.path)
+        reader = _session()
+        reader.resume(self.path)
+        self.assertEqual(reader.open()['phrase_key'], 10090)
+        reader.dismiss()
+        page = reader.open()                  # a SUCCESSFUL re-entry, not a refusal
+        self.assertEqual(page['phrase_key'], 10090)
+        self.assertEqual(list(page['reply_keys']), [568])
+
+    def test_the_phrase_table_is_part_of_the_identity(self):
+        session = self._committed_session()
+        names = sorted(session.resource_blobs())
+        self.assertIn('sdb\\dialogs\\dialogsphrases.sdb', names)
+        session.checkpoint_path = self.path
+        session.save()
+        import json
+        document = json.loads(open(self.path, encoding='utf-8').read())
+        self.assertIn('sdb\\dialogs\\dialogsphrases.sdb',
+                      document['resource_sha256'])
 
     def test_quit_never_writes_the_checkpoint(self):
         session = self._committed_session()
