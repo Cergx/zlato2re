@@ -157,10 +157,29 @@ class PlacedTerminalSession:
             entry_key = entry['dialogue_member']
         name = self.level + '.lvl'
         level_member = 'levels\\lvl\\%s' % name
-        return {
+        blobs = {
             level_member: self.levels.read(level_member),
             entry_key: self.scripts.read(entry_key),
         }
+        # The configured SAVE feeds the evaluation rows (REPUTATION and the item
+        # counts), so a checkpoint made against a different save must not resume.
+        blobs.update(self.save_blobs())
+        return blobs
+
+    def save_blobs(self, area_key='RL_5'):
+        """The configured save this session evaluates against."""
+        from automation.host_paths import resolve_host_path
+        from save_browser import configured_save_slots
+
+        matches = [slot for slot in configured_save_slots()
+                   if slot.saved_area_key == area_key]
+        if len(matches) != 1:
+            raise PlacedTerminalRefused(
+                'expected one configured %s save, found %d'
+                % (area_key, len(matches)))
+        path = (resolve_host_path('authoritative_zlato2', must_exist=True)
+                / 'Saves' / matches[0].file_name)
+        return {'Saves\\' + matches[0].file_name: path.read_bytes()}
 
     def identity(self):
         return {'level': self.level, 'target': list(self.target),

@@ -1899,11 +1899,12 @@ nothing) and only when a checkpoint path was selected; `quit`/EOF never autosave
 The document is `schema 1`, profile
 `calculated-placed-guardian-closed-progress-v1`, `boundary "closed"`, and holds the
 level/target/area/seed identity, the numeric committed overrides and the sha256 of
-the `.lvl` member and the authored dialogue member. It holds no view,
-presentation, delivery, last-reply or process/timing data.
+the `.lvl` member, the authored dialogue member **and the configured save** the
+evaluation reads. It holds no view, presentation, delivery, last-reply or
+process/timing data.
 
 A writer that answers `568` (committing `soul_povtor=2`), saves and exits leaves
-447 bytes; a **different** process resuming those bytes shows page **10090** with
+535 bytes; a **different** process resuming those bytes shows page **10090** with
 reply 568 instead of the startup page 10082, and the file stays byte-identical
 through inspect/open/dismiss/quit/EOF. A corrupt file, a foreign profile, a
 resource mismatch, an identity mismatch or a missing file refuses with exit code 2

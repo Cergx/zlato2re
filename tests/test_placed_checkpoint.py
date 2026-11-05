@@ -139,6 +139,42 @@ class PlacedCheckpointTest(unittest.TestCase):
         self.assertEqual(reader.resume(self.path), {'soul_povtor': 2.0})
         self.assertEqual(reader.open()['phrase_key'], 10090)
 
+    def test_the_checkpoint_binds_the_configured_save(self):
+        session = self._committed_session()
+        blobs = session.resource_blobs()
+        saves = [name for name in blobs if name.startswith('Saves')]
+        self.assertEqual(len(saves), 1)
+        self.assertTrue(saves[0].endswith('.sav'))
+        session.checkpoint_path = self.path
+        session.save()
+        import json
+        document = json.loads(open(self.path, encoding='utf-8').read())
+        self.assertIn(saves[0], document['resource_sha256'])
+
+    def test_resume_refuses_a_save_mismatch(self):
+        self._committed_session().save(self.path)
+        import json
+        document = json.loads(open(self.path, encoding='utf-8').read())
+        key = [name for name in document['resource_sha256']
+               if name.startswith('Saves')][0]
+        document['resource_sha256'][key] = '1' * 64
+        open(self.path, 'w', encoding='utf-8').write(json.dumps(document))
+        with self.assertRaises(placed_checkpoint.PlacedCheckpointError) as caught:
+            _session().resume(self.path)
+        self.assertIn('resource identity', str(caught.exception))
+
+    def test_a_refused_resume_leaves_no_partial_state(self):
+        self._committed_session().save(self.path)
+        with open(self.path, 'wb') as stream:
+            stream.write(b'{"schema": 1')
+        session = _session()
+        with self.assertRaises(placed_checkpoint.PlacedCheckpointError):
+            session.resume(self.path)
+        self.assertEqual(session.committed, {})
+        self.assertFalse(session.resumed)
+        self.assertIsNone(session.view)
+        self.assertIsNone(session.checkpoint_path)
+
     def test_quit_never_writes_the_checkpoint(self):
         session = self._committed_session()
         session.checkpoint_path = self.path

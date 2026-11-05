@@ -1,0 +1,35 @@
+{
+ "cycle": "RE-C153",
+ "iteration": 1671,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-save-bound-identity-and-no-partial-restore",
+ "recorded_utc": "2026-11-05T07:07:36+00:00",
+ "outcome": "COMPLETED",
+ "change": "The checkpoint identity now binds the configured SAVE the evaluation reads, and a refused resume is proven to leave no partial state.",
+ "measured": {
+  "save_binding": "`resource_blobs()` returns three members: `Saves\\slot1.sav`, `levels\\lvl\\l93_4.lvl` and `scripts\\dialogs\\scen2\\37_1_soul.age.cs`. The document grew from 447 to **535 bytes**; its `resource_sha256` carries all three",
+  "why": "the evaluation rows (REPUTATION, item counts) come from the configured save, so a checkpoint made against a different save must refuse instead of resuming into subtly different answers",
+  "refusal": "a mutated save hash refuses with `resource identity does not match the configured sources` (pinned)",
+  "no_partial_state": "after a refused resume (truncated document) the session keeps `committed {}`, `resumed false`, `view None`, `checkpoint_path None` — nothing is partially restored (pinned)",
+  "writer_reader_rerun": "writer exit 0, 535 bytes, sha256 `9f5f3a03…`; reader shows Page 10090 and the file is unchanged; plain launch still 10082; active-page/corrupt/foreign-profile/resource/identity refusals still exit 2",
+  "tests": "`tests/test_placed_checkpoint.py` 14 (floor 14): adds the save binding, the save-mismatch refusal and the no-partial-state case",
+  "docs": "`replay/README.md` names the save in the identity and the 535-byte size",
+  "suite": "864 OK (was 861)"
+ },
+ "product": {
+  "change": "replay/placed_terminal.py (`save_blobs`, resource identity), tests/test_placed_checkpoint.py, tests/run_all.py (floor 14), replay/README.md",
+  "test_note": "the three bound members, the save-mismatch refusal and the absence of partial state are pinned",
+  "floors_note": "`test_placed_checkpoint.py` 11 -> 14"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 864 tests OK",
+  "slice": "not re-run (no render/evaluator change)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1671,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
