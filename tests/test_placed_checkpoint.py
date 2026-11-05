@@ -282,6 +282,42 @@ class PlacedCheckpointTest(unittest.TestCase):
                 session.session_values(),
                 evaluation_digest=session.evaluation_digest())
 
+    def test_every_identity_dimension_refuses_on_its_own(self):
+        # The matrix as a guard: each dimension is perturbed ALONE and must refuse.
+        import copy
+        import json
+        session = self._committed_session()
+        session.checkpoint_path = self.path
+        session.save()
+        base = json.loads(open(self.path, encoding='utf-8').read())
+        identity, blobs = session.identity(), session.resource_blobs()
+        values = session.session_values()
+        digest = session.evaluation_digest()
+
+        def refuses(mutate, label):
+            document = copy.deepcopy(base)
+            mutate(document)
+            payload = json.dumps(document).encode('utf-8')
+            with self.assertRaises(placed_checkpoint.PlacedCheckpointError,
+                                   msg=label):
+                placed_checkpoint.decode_checkpoint(payload, identity, blobs,
+                                                    values, digest)
+
+        for member in sorted(base['resource_sha256']):
+            refuses(lambda d, m=member: d['resource_sha256'].__setitem__(m, '3' * 64),
+                    member)
+        for key in ('level', 'target', 'area_key', 'seed'):
+            def mutate(document, key=key):
+                value = document['identity'][key]
+                document['identity'][key] = ([value[0] + 1, value[1]]
+                                             if isinstance(value, list)
+                                             else (value + 1
+                                                   if isinstance(value, (int, float))
+                                                   else value + 'x'))
+            refuses(mutate, key)
+        refuses(lambda d: d.__setitem__('evaluation_sha256', '4' * 64), 'evaluation')
+        refuses(lambda d: d.__setitem__('schema', 1), 'schema')
+
     def test_quit_never_writes_the_checkpoint(self):
         session = self._committed_session()
         session.checkpoint_path = self.path
