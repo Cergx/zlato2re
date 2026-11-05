@@ -1,0 +1,34 @@
+{
+ "cycle": "RE-C152",
+ "iteration": 1659,
+ "revision": 1,
+ "group": 2,
+ "kind": "r1-foreground-free-placed-dialogue-cli",
+ "recorded_utc": "2026-11-05T00:13:54+00:00",
+ "outcome": "COMPLETED",
+ "change": "A foreground-free CLI now drives the whole placed-dialogue lifecycle as an explicit state machine: open → refusal → reply → re-entry → quit/dismiss, printing one JSON line per transition, with no window, no focus and no keys.",
+ "measured": {
+  "lifecycle": "`python replay/placed_dialogue_cli.py`: `open` → page **10082**, replies **[10086, 568]**; `bad:569` → refused (`reply 569 is not offered (offered: 10086, 568)`), state stays `open`; `reply:568` → `placed_close` with `state_writes [['soul_povtor', 2.0]]`; `reopen` → **the re-entry itself is a close** (phrase_key None, no replies), recorded as `closed`; `quit` → `quit`",
+  "reentry_finding": "after that write the graph evaluates straight to a close on re-entry. The first implementation treated it as an open page with zero replies and then raised on the next reply; the CLI now reports an immediate close as `closed`, which is the real outcome",
+  "dismiss": "`open, dismiss, open` → `dismissed`, view cleared, then the same page again",
+  "state_errors": "`reply` before `open`, and `reply` after `dismiss`, both raise `PlacedDialogueStateError` naming the wrong state",
+  "no_input": "no Tk, no `keybd_event`, no foreground check: the module imports `input_play` only for `pak_data_dir`, `dialogue_phrase_texts` and `placed_session_inputs`",
+  "tests": "`tests/test_placed_dialogue_cli.py` 5 (floor 5): lifecycle, refusal immutability, dismiss+reopen, state errors, entry point",
+  "suite": "839 OK (was 834)"
+ },
+ "product": {
+  "change": "replay/placed_dialogue_cli.py (new), tests/test_placed_dialogue_cli.py (new), tests/run_all.py (floor 5)",
+  "test_note": "the lifecycle, the refusal's non-mutation, the re-entry close and the state errors are pinned",
+  "floors_note": "new floor `test_placed_dialogue_cli.py` 5"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 839 tests OK",
+  "slice": "not re-run (no render/evaluator change)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1659,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

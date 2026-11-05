@@ -90,6 +90,9 @@ FLOORS = {
     # Iteration1554: a second NPC's dialogue through the viewer's own
     # DialogueDelivery/DialoguePresentation path (open, reply, re-entry, close).
     'test_placed_dialogue.py': 37,
+    # Iteration1659: the foreground-free placed-dialogue CLI (open, reply,
+    # re-entry close, refusal, dismiss, quit).
+    'test_placed_dialogue_cli.py': 5,
     # Iteration1649: the single fail-closed input gate every real-input path
     # uses (refuse when not foreground, when the owner PID differs, or when the
     # owner cannot be read; admit only the expected window and owner).
