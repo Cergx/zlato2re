@@ -53,6 +53,17 @@ refusal is proven by the absence of delivery rather than by a later inspection. 
 | visible exit | `alive_after: false`, `viewer_returned: true` | 1652 |
 | control refusals | STOP / missing owner / unreadable owner / inactive owner all refused | 1650 |
 
+## Test scope: the live-desktop cases skip, they do not pass
+
+`tests/test_viewer_input_consumer.py` has two kinds of case. The offline counters
+(`refuse`/`admit` requested-vs-delivered, the control-record refusals) run
+anywhere. The cases that need the REAL foreground — the admitted run, the
+mid-run intervention and the eligibility-return latch — **skip with a measured
+reason** when another process holds the foreground, because a background suite
+run cannot guarantee it. A skip is not a pass; the refusal semantics they depend
+on are pinned offline in `tests/test_input_gate.py` and
+`tests/test_control_state.py`.
+
 ## Not claimed
 
 The real `STOP` marker is operator-only, so no run has set it: the boundary is proven by the executed

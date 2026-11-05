@@ -138,6 +138,7 @@ class PlacedTerminalSession:
             self._commit(candidate)
             return candidate
         self.view = self._publish(candidate)
+        self.closed_view = None
         return self.view
 
     def choose(self, key):
@@ -189,6 +190,9 @@ class PlacedTerminalSession:
             raise PlacedTerminalRefused('no page is open')
         self.view = None
         self.published = None
+        # A dismissal is not a close: the previous close kind must not linger in
+        # `inspect` as if the current state were still closed by a reply.
+        self.closed_view = None
         return 'dismissed'
 
     # -- printing ----------------------------------------------------------

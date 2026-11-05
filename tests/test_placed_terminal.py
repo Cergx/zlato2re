@@ -55,6 +55,18 @@ class PlacedTerminalTest(unittest.TestCase):
         self.assertIn('Replies: 568', text)
         self.assertEqual(session.committed, {'soul_povtor': 2.0})
 
+    def test_dismiss_after_the_carried_reentry_keeps_the_overrides(self):
+        session = _session()
+        code, text = _run(session, '568\nopen\ndismiss\ninspect\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('Page 10090', text)          # re-entry from the override
+        self.assertIn('Dismissed; the page is closed.', text)
+        # The dismissal is not a close, and the committed override survives it.
+        self.assertEqual(session.committed, {'soul_povtor': 2.0})
+        self.assertIsNone(session.closed_view)
+        self.assertIn('"closed_kind": null', text)
+        self.assertIn('"committed_overrides": {"soul_povtor": 2.0}', text)
+
     def test_malformed_and_unoffered_commands_refuse_and_keep_the_snapshot(self):
         session = _session()
         before = dict(session.committed)

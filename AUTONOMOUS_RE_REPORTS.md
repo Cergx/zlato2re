@@ -176,3 +176,37 @@ re-entry как overrides.
 
 `test_a_missing_required_source_refuses_before_any_page` (пол 10). Набор: **844 OK**.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1664, "iteration_id": "Iteration1664", "cycle_id": "RE-C152", "started_utc": "2026-11-05T02:39:15.713412+00:00"} -->
+
+<!-- re-report {"iteration": 1664, "iteration_id": "Iteration1664", "cycle_id": "RE-C152", "outcome": "completed", "body_sha256": "550b8a7c27f317c4ced5d1edb274e98ca655cf955a0402484de8ec8d1f46489c"} -->
+# Iteration1664 — RE-C152 r2 (dismiss после повторного входа; честный skip для живых случаев)
+
+## Путь, который требовался
+
+`568` (закрытие, коммит `soul_povtor=2`) → `open` даёт **10090** из перенесённого override → `dismiss`
+печатает `Dismissed; the page is closed.` → `inspect` показывает `closed_kind: null` и тот же
+закоммиченный override → `open` снова 10090.
+
+## Исправленный дефект
+
+`closed_kind` оставался `placed_close` после закрытия страницы, то есть `inspect` утверждал, что
+живое состояние всё ещё закрыто ответом. Теперь он очищается при `dismiss` и при открытии страницы.
+
+Конверт `runs/iteration1663-c152/envelope.py` получил случай `dismiss_after_reentry`: exit 0,
+страницы 10082 → 10090, строка закрытия, `closed_kind: null`.
+
+## Что показал полный прогон
+
+Первый полный прогон после работ с терминалом **упал** на `test_viewer_input_consumer.py`
+(0 из 4 нажатий доставлено, своё окно отказано) — фоновая сессия потеряла foreground. Это сигнал о
+дизайне тестов, а не о гейте.
+
+Пять случаев, которым нужен **настоящий** foreground (допущенный прогон, вмешательство, возврат
+допуска, допуск своего окна), теперь `skipTest` с измеренной причиной. План C152 заранее относит эти
+живые тесты к несертифицированным и неподходящим для фонового маршрута; семантика отказов остаётся
+закреплённой офлайн (`test_input_gate.py`, `test_control_state.py`). Политика записана в
+`docs/INPUT_SAFETY.md`.
+
+Набор: **845 OK**, пол `test_placed_terminal.py` 11.
+<!-- /re-report -->
