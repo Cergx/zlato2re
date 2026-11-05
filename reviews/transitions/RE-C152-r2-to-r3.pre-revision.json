@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "transition_id": "RE-C152-r2-to-r3",
+  "cycle_id": "RE-C152",
+  "from_revision": 2,
+  "to_revision": 3,
+  "cycle_closed": false,
+  "baseline_iteration": 1658,
+  "review_baseline": 1664,
+  "preserved_iterations": [
+    1659,
+    1660,
+    1661,
+    1662,
+    1663,
+    1664
+  ],
+  "source_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "b360d2ba01cbbe74a3abfa8a1262782ddfddac21a156258d25a5ed30aeaac499",
+    "AUTONOMOUS_RE_REPORTS.md": "d57cb4b78c7bc1b9ca994cf0b56fb6fa91590f542ac339c5f9dfb9b089dc87ae",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "c43d52de716e7a905e01410044aad4249daa86fcfe5074ee21d31c3646091ac5",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "b7f798a9d853cd64b72c63e780311801bc6dbc7b817258c3961ccd2af2759e37"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C152/task-plan-r2.md",
+      "sha256": "b360d2ba01cbbe74a3abfa8a1262782ddfddac21a156258d25a5ed30aeaac499"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C152/iteration-reports-before-r3.md",
+      "sha256": "d57cb4b78c7bc1b9ca994cf0b56fb6fa91590f542ac339c5f9dfb9b089dc87ae"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C152/revision2-closure.json",
+      "sha256": "3b0008d85adf60fcc96d5cbb850ccab496ce8ec4644948466267bad3437b3c5f"
+    }
+  ],
+  "review_path": "reviews/review-RE-C152-r2.md",
+  "review_sha256": "1d4fa653ab9509fec0c7e3621983f8e5d5077329f83f9b37d0b1b8c846de49cc",
+  "unchanged_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "798627cbdae9cd6702350804a48a898578acb223ea6ab634bada754104abed38",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "6ca0c9e33a5ed2ffd05c7192219ebc06d640c9d90857ca8abfeeb9fe1c0a5e9b",
+    "reviews/workflow-status.json": "cdf496216d3acdb0cbd0bb05f3fb9da0c1b0248b24bc93e010980925df3fe9b2",
+    "replay/placed_terminal.py": "8ddc69696f855a781fbf0829f3f19d494f7e9bffe80e0112af41731467d96517",
+    "replay/placed_dialogue.py": "4ca6f96fe085449fceca902a95687adcce9a27dcbbc87474f06faf06a79fd69f",
+    "replay/interaction.py": "24a80c77a98103cdc7e82013c8f09e6fc232ea4af101fe056f56ca26d0de995e",
+    "replay/dialogue_delivery.py": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795",
+    "replay/README.md": "89d8cfcd7496e371cef870f970df1b73726630bd94ee21312e1297c90f6dcd87",
+    "tests/test_placed_terminal.py": "35917a557c76e42a92784049f0a19d6545d477a8f1b866a313086520120a6643",
+    "tests/test_viewer_input_consumer.py": "6e5ef30a105d8886c1228f994de038a027a69fa503aa40482c9b66b313d44eac",
+    "tests/run_all.py": "672fb2487c8c8624fe4c45ae4b8cd42c70ebc826c25d7ca424de179c2c5dd2bb",
+    "docs/INPUT_SAFETY.md": "5fc9e182e00d354b08d3af7d5511855ad97fce9e3938274d8b9ac0765d0ece2a",
+    "evidence/product-iteration-1659.json": "dae195e3c4c5eed09aa476e6028e11981c6a69614e4de8772eeab6ec51c49da9",
+    "evidence/product-iteration-1660.json": "1d8e26cf8f7a74196e050a6e9375dab41ca13bc393b001c430c0afc5c6c84ddb",
+    "evidence/product-iteration-1661.json": "dc30d5b929ea8a1dae154a6c8d3752215ab6a896778edee5f2f42b22d0c22319",
+    "evidence/product-iteration-1662.json": "3e2cb9b3a08b1dc772e4b1018f954ffc5a2eaed675a5b658b5fb2f914c96de26",
+    "evidence/product-iteration-1663.json": "40876bc8ca4bf09e09e9806d528e5cb124d108d1d91484bf83c6b62b202504d0",
+    "evidence/product-iteration-1664.json": "d3257c9edad29d21af48ba136ef2e7620fd12a1a50c22dcd44757ee31db8dc94",
+    "runs/iteration1662-c152/publication_fault.py": "64dffea3b42f618a75005dc83dae477d79e1f7d1925e59d0d8dd39dbb8ffb69e",
+    "runs/iteration1662-c152/publication-fault.json": "093b9f48cb5e558e27a16027a1ec33628424e1a219ad88b39d48b3f7b958f56c",
+    "runs/iteration1663-c152/envelope.py": "fb140b7e3dad3e239ecc015ff2085e946013a951cbc4074a013907a9d5963a0e",
+    "runs/iteration1663-c152/envelope.json": "5bcad2a7e0dd5fef4e5e344deaf46efdaee0207ba63f12c6fb4f313c6ecafbb6"
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "recovery_instruction": "Preserve pending review and every canonical start/report; finish the same r2-to-r3 revision. Do not reset reports, activate a closed-cycle transition or create reporting. Owner artifacts complete only with ready receipt last."
+}

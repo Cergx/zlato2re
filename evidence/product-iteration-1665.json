@@ -1,0 +1,32 @@
+{
+ "cycle": "RE-C152",
+ "iteration": 1665,
+ "revision": 3,
+ "group": 2,
+ "kind": "r3-delivery-retire-strict-fault-order-and-live-desktop-gate",
+ "recorded_utc": "2026-11-05T04:06:11+00:00",
+ "outcome": "COMPLETED",
+ "change": "Three r3 gaps are closed: the shared delivery is retired on close and on dismiss, the publication fault is proven in the required strict order, and the live-desktop cases no longer execute in a background suite.",
+ "measured": {
+  "delivery_retire": "on a close the terminal calls `DialogueDelivery.close()` and on a dismissal `dismiss_port_only()`, so `delivery.active` goes false; a NEW page re-activates the delivery from the retained generation. `inspect` shows the transition: page 10082 -> generation 1 active, close -> retired, re-open -> generation 2 active",
+  "strict_fault_order": "`runs/iteration1665-c152/publication_fault_strict.py`: open (publish call 1) -> arm -> the SAME session types `10086` (call 2 fails) -> **immediate** snapshot identical to the pre-fault one (`page 10082`, `committed {}`, `published 10082`, `delivery gen 1 active`) -> restore the EXACT callable (`restored_is_original: true`) -> the SAME command `10086` -> page **10133**, `committed {'soul_povtor': 2.0}`, delivery gen 2, 2 publish calls total, no duplicated effect",
+  "test": "`test_the_fault_keeps_an_identical_snapshot_and_retries_the_exact_command` pins that order in-session (floor 12)",
+  "live_desktop_gate": "the six live cases in `tests/test_viewer_input_consumer.py` now skip BEFORE any window is created unless `ZLATO2RE_LIVE_DESKTOP=1`; with the flag they still skip by measurement when the foreground is unavailable (`OK (skipped=5)`), so the default suite is background-safe",
+  "suite": "846 OK (was 845)"
+ },
+ "product": {
+  "change": "replay/placed_terminal.py (`_retire`, re-activation), tests/test_placed_terminal.py (strict order), tests/test_viewer_input_consumer.py (opt-in gate), tests/run_all.py (floor 12)",
+  "test_note": "the retry ordering, the identical immediate snapshot and the delivery retirement are pinned",
+  "floors_note": "`test_placed_terminal.py` 11 -> 12"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 846 tests OK",
+  "slice": "not re-run (no render/evaluator change)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1665,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}

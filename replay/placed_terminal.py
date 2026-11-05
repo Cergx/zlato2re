@@ -110,6 +110,10 @@ class PlacedTerminalSession:
         """Publish a candidate; on failure nothing published changes."""
         if candidate is None or candidate.get('kind') != 'placed_dialogue':
             return None
+        if not self.delivery.active:
+            # A finished conversation's delivery is retired; a NEW page starts a
+            # new active generation from the retained number.
+            self.delivery = DialogueDelivery(self.delivery.generation, True)
         try:
             next_delivery, _result = self.publish(
                 self.presentation, self.delivery, candidate)
@@ -136,6 +140,7 @@ class PlacedTerminalSession:
         if candidate.get('kind') == 'placed_close':
             self.closed_view = candidate
             self._commit(candidate)
+            self._retire()
             return candidate
         self.view = self._publish(candidate)
         self.closed_view = None
@@ -162,6 +167,7 @@ class PlacedTerminalSession:
             if candidate.get('kind') == 'placed_close':
                 self.closed_view = candidate
                 self._commit(candidate)
+                self._retire()
                 self.view = None
                 self.published = None
                 self.last_reply = key
@@ -185,11 +191,27 @@ class PlacedTerminalSession:
         for name, value in view.get('state_writes') or ():
             self.committed[name] = value
 
+    def _retire(self, dismissed=False):
+        """Retire the shared delivery/presentation for the finished page.
+
+        Without this the delivery stays `active` after a close or a dismissal,
+        and the next publication would claim a continuation of a conversation
+        that already ended.
+        """
+        try:
+            if dismissed:
+                self.delivery, _ = self.delivery.dismiss_port_only()
+            else:
+                self.delivery, _ = self.delivery.close()
+        except ValueError:
+            pass                     # already inactive: nothing to retire
+        self.published = None
+
     def dismiss(self):
         if self.view is None:
             raise PlacedTerminalRefused('no page is open')
         self.view = None
-        self.published = None
+        self._retire(dismissed=True)
         # A dismissal is not a close: the previous close kind must not linger in
         # `inspect` as if the current state were still closed by a reply.
         self.closed_view = None

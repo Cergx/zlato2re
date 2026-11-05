@@ -28,6 +28,25 @@ def _owner_pins():
             '--require-session', str(state['owner'])]
 
 
+LIVE_DESKTOP = os.environ.get('ZLATO2RE_LIVE_DESKTOP') == '1'
+
+
+def _requires_live_desktop(test):
+    """The live-desktop cases run only when the operator opts in.
+
+    Post-run skips still executed the subprocess; a background suite must not do
+    that at all, so these cases are gated on `ZLATO2RE_LIVE_DESKTOP=1` and
+    otherwise skip BEFORE any window is created.
+    """
+    def wrapper(self, *a, **kw):
+        if not LIVE_DESKTOP:
+            self.skipTest('live-desktop case: set ZLATO2RE_LIVE_DESKTOP=1')
+        return test(self, *a, **kw)
+    wrapper.__name__ = test.__name__
+    wrapper.__doc__ = test.__doc__
+    return wrapper
+
+
 def _foreground_lost(record):
     """True when the desktop refused to keep our window in front.
 
@@ -53,6 +72,7 @@ class ViewerInputConsumerTest(unittest.TestCase):
                      for name in os.listdir(tmp) if name.endswith('.png')}
             return payload, result, blobs
 
+    @_requires_live_desktop
     def test_refuse_mode_delivers_no_key(self):
         record, result, _blobs = self._run('refuse')
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -66,6 +86,7 @@ class ViewerInputConsumerTest(unittest.TestCase):
                           % record['owner_branch_own'])
         self.assertEqual(record['owner_branch_own'], 'admitted')
 
+    @_requires_live_desktop
     def test_admit_mode_reaches_every_press_through_the_gate(self):
         record, result, _blobs = self._run('admit')
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -77,6 +98,7 @@ class ViewerInputConsumerTest(unittest.TestCase):
         self.assertEqual(record['control']['stop_marker'], False)
         self.assertEqual(record['control']['owner_status'], 'active')
 
+    @_requires_live_desktop
     def test_viewer_mode_drives_the_real_viewer_through_the_gate(self):
         record, result, blobs = self._run('viewer', *_owner_pins())
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -100,6 +122,7 @@ class ViewerInputConsumerTest(unittest.TestCase):
         second = blobs[shots[1]['file']]
         self.assertNotEqual(first, second)
 
+    @_requires_live_desktop
     def test_a_mid_run_intervention_latches_and_suppresses_the_rest(self):
         with tempfile.TemporaryDirectory() as tmp:
             result = subprocess.run(
@@ -124,6 +147,7 @@ class ViewerInputConsumerTest(unittest.TestCase):
         self.assertEqual(record['keys_requested'], 0)
         self.assertEqual(record['keys_delivered'], 0)
 
+    @_requires_live_desktop
     def test_the_real_environment_is_admitted(self):
         record, result, _blobs = self._run('viewer', *_owner_pins())
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -133,6 +157,7 @@ class ViewerInputConsumerTest(unittest.TestCase):
                           % record['refusals'][0])
         self.assertGreater(record['keys_delivered'], 0)
 
+    @_requires_live_desktop
     def test_the_latch_survives_eligibility_returning(self):
         with tempfile.TemporaryDirectory() as tmp:
             result = subprocess.run(

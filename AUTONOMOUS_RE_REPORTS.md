@@ -1,12 +1,12 @@
-<!-- re-reports {"cycle_id":"RE-C152","revision":2,"review_baseline":1661,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C152","revision":3,"review_baseline":1664,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C152 r2/G2/N3, original baseline1658/review1661, starts3/10 retained, interval0/3, next1662, review by1664 or achieved outcome. Same foreground-free ordinary placed-dialogue outcome: packaged guardian10082/568, committed soul_povtor=2, source-derived reentry/refusal/exact-command fault retry/dismiss/quit. R1 scripted event payload is not authored stdin/inspect/transactional-publication acceptance; canonical COMPLETED1659–1661 below remain verbatim.
+RE-C152 r3/G2/N3, original baseline1658/review1664; all six canonical COMPLETED starts1659–1664 retained, cycle6/10, new interval0/3, next1665, review by1667 or achieved outcome. Same foreground-free ordinary placed-dialogue outcome and all four original acceptance groups. R2 ordinary authored10082/568→committed soul_povtor=2→source-derived10090/dismiss/quit is supported; full shared publication/retirement, exact pre-retry restoration, immediate complete fault snapshots, actual required-source refusal/recovery and finite consumed-input/product pins remain incomplete. Preserve the canonical bodies below, including r1's superseded repeated-close interpretation; factual corrections are in review reviews/review-RE-C152-r2.md.
 
-C151 CLOSED PARTIAL finalr4 at10/10/full1649–1658; all ten canonical COMPLETED starts/bodies and final plan are byte/hash-verified under reviews/archive/RE-C151/. Original safety acceptance remains false: workflow metadata is not live operating-mode admission; the13 negative matrix cases execute helpers, not the retained consumer. Observation-error/latch cleanup, per-action trace, docs and background-safe test isolation remain incomplete. Do not treat the input consumer or its unconditional live tests as certified unattended automation. C150 CLOSED PARTIAL/reporting acknowledgement unchanged.
+C150/C151 remain acknowledged CLOSED PARTIAL. C151 skip guards execute after live subprocess/input; they do not make the default full suite background-safe or certify unattended input. Use focused foreground-free terminal checks and actual ordinary terminal smoke, not that desktop module/unconditional full-suite route. C151 recertification is neither a co-target nor a prerequisite.
 
-R1 review reviews/review-RE-C152-r1.md; verbatim r1 plan/full pre-revision REPORTS and revision disposition reviews/archive/RE-C152/; recovery reviews/transitions/RE-C152-r1-to-r2.pre-revision.json; ready revision receipt LAST reviews/transitions/RE-C152-r1-to-r2.json. Parent verifies authentic completed bridge then verify-revision/revise, aligns sole STATE/NEXT1661 to r2/G2/N3 baseline1658/review1661, cycle3/10 and next1662/by1664. No reset, verify-transition/activate or closed-cycle reporter; workflow-status remains parent-owned.
+R2 review reviews/review-RE-C152-r2.md; verbatim r2 plan/all-six-start pre-revision REPORTS and superseded-revision disposition reviews/archive/RE-C152/; recovery reviews/transitions/RE-C152-r2-to-r3.pre-revision.json; ready revision receipt LAST reviews/transitions/RE-C152-r2-to-r3.json. Parent verifies authentic completed bridge then verify-revision/revise; aligns sole STATE/NEXT1664 to r3/G2/N3 baseline1658/review1664, cycle6/10, interval0/3, next1665/by1667. No reset, verify-transition/activate or closed-cycle reporter; workflow-status remains parent-owned.
 
 
 <!-- re-start {"iteration": 1659, "iteration_id": "Iteration1659", "cycle_id": "RE-C152", "started_utc": "2026-11-04T23:45:23.008926+00:00"} -->
@@ -209,4 +209,41 @@ re-entry как overrides.
 `docs/INPUT_SAFETY.md`.
 
 Набор: **845 OK**, пол `test_placed_terminal.py` 11.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1665, "iteration_id": "Iteration1665", "cycle_id": "RE-C152", "started_utc": "2026-11-05T03:39:34.745339+00:00"} -->
+
+<!-- re-report {"iteration": 1665, "iteration_id": "Iteration1665", "cycle_id": "RE-C152", "outcome": "completed", "body_sha256": "c4e87d13b1f207db555bb94f022f3e8051d887bbae62ab6245c1b281a0307046"} -->
+# Iteration1665 — RE-C152 r3 (retire доставки, строгий порядок сбоя, гейт живых тестов)
+
+Три пробела обзора r3 закрыты.
+
+## 1. Общая доставка теперь завершается
+
+При закрытии терминал вызывает `DialogueDelivery.close()`, при `dismiss` — `dismiss_port_only()`,
+поэтому `delivery.active` становится `false`. Новая страница реактивирует доставку от сохранённой
+генерации. В `inspect`: страница 10082 → генерация 1 active; закрытие → завершена; `open` →
+генерация 2 active.
+
+## 2. Строгий порядок сбоя
+
+`runs/iteration1665-c152/publication_fault_strict.py` делает ровно то, что требовалось:
+
+1. открытие (вызов публикации 1);
+2. взвод сбоя → **та же сессия** вводит `10086` (вызов 2 падает);
+3. **немедленный** снимок идентичен дорыночному (`page 10082`, `committed {}`, `published 10082`,
+   `delivery gen 1 active`);
+4. восстановление **точного** вызываемого (`restored_is_original: true`);
+5. **та же** команда `10086` → страница **10133**, `committed {'soul_povtor': 2.0}`, генерация 2,
+   всего 2 вызова публикации, дублирования нет.
+
+Порядок закреплён тестом `test_the_fault_keeps_an_identical_snapshot_and_retries_the_exact_command`.
+
+## 3. Фоновая безопасность набора
+
+Шесть живых случаев `tests/test_viewer_input_consumer.py` теперь пропускаются **до** создания окна,
+если не задан `ZLATO2RE_LIVE_DESKTOP=1`; с флагом они по-прежнему пропускаются по измерению, когда
+foreground недоступен.
+
+Набор: **846 OK** (было 845), пол `test_placed_terminal.py` 12.
 <!-- /re-report -->

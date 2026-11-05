@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "kind": "superseded_plan_revision",
+  "cycle_id": "RE-C152",
+  "from_revision": 2,
+  "to_revision": 3,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1658,
+  "old_review_baseline": 1661,
+  "new_review_baseline": 1664,
+  "old_N": 3,
+  "new_N": 3,
+  "iteration_range": [
+    1659,
+    1664
+  ],
+  "cycle_started_iterations": 6,
+  "unique_started_iterations": [
+    1659,
+    1660,
+    1661,
+    1662,
+    1663,
+    1664
+  ],
+  "final_interval_iterations": 3,
+  "final_interval_iteration_ids": [
+    1662,
+    1663,
+    1664
+  ],
+  "completed_iterations": [
+    1659,
+    1660,
+    1661,
+    1662,
+    1663,
+    1664
+  ],
+  "partial_iterations": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "durable_starts": [
+    {
+      "iteration": 1659,
+      "iteration_id": "Iteration1659",
+      "cycle_id": "RE-C152",
+      "started_utc": "2026-11-04T23:45:23.008926+00:00"
+    },
+    {
+      "iteration": 1660,
+      "iteration_id": "Iteration1660",
+      "cycle_id": "RE-C152",
+      "started_utc": "2026-11-05T00:14:26.962257+00:00"
+    },
+    {
+      "iteration": 1661,
+      "iteration_id": "Iteration1661",
+      "cycle_id": "RE-C152",
+      "started_utc": "2026-11-05T00:42:52.443869+00:00"
+    },
+    {
+      "iteration": 1662,
+      "iteration_id": "Iteration1662",
+      "cycle_id": "RE-C152",
+      "started_utc": "2026-11-05T01:20:00+00:00"
+    },
+    {
+      "iteration": 1663,
+      "iteration_id": "Iteration1663",
+      "cycle_id": "RE-C152",
+      "started_utc": "2026-11-05T01:49:48.481236+00:00"
+    },
+    {
+      "iteration": 1664,
+      "iteration_id": "Iteration1664",
+      "cycle_id": "RE-C152",
+      "started_utc": "2026-11-05T02:39:15.713412+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1659,
+      "iteration_id": "Iteration1659",
+      "cycle_id": "RE-C152",
+      "outcome": "completed",
+      "body_sha256": "3b10298874adca8cbdb85abb33a8b28acedcc11823ad9a97c3b67da26e091d4e",
+      "archive_path": "reviews/archive/RE-C152/iteration-reports-before-r3.md",
+      "body_hash_verified": true
+    },
+    {
+      "iteration": 1660,
+      "iteration_id": "Iteration1660",
+      "cycle_id": "RE-C152",
+      "outcome": "completed",
+      "body_sha256": "8c683252be5071441bae615fc486725de06a9f5686c9fd297096c4ea22462fc4",
+      "archive_path": "reviews/archive/RE-C152/iteration-reports-before-r3.md",
+      "body_hash_verified": true
+    },
+    {
+      "iteration": 1661,
+      "iteration_id": "Iteration1661",
+      "cycle_id": "RE-C152",
+      "outcome": "completed",
+      "body_sha256": "cc37adcde568de7ee36da96ccaa20b3edceaaa2e6b43e537dd7bc118da4f46ea",
+      "archive_path": "reviews/archive/RE-C152/iteration-reports-before-r3.md",
+      "body_hash_verified": true
+    },
+    {
+      "iteration": 1662,
+      "iteration_id": "Iteration1662",
+      "cycle_id": "RE-C152",
+      "outcome": "completed",
+      "body_sha256": "8868350cd7cae402ff547bb79ce481c69a26bceef12c5e3b20e0b138a07cd558",
+      "archive_path": "reviews/archive/RE-C152/iteration-reports-before-r3.md",
+      "body_hash_verified": true
+    },
+    {
+      "iteration": 1663,
+      "iteration_id": "Iteration1663",
+      "cycle_id": "RE-C152",
+      "outcome": "completed",
+      "body_sha256": "7bf886d9c0001155da72a7149345adc78ddba6a247de296460f733853374e043",
+      "archive_path": "reviews/archive/RE-C152/iteration-reports-before-r3.md",
+      "body_hash_verified": true
+    },
+    {
+      "iteration": 1664,
+      "iteration_id": "Iteration1664",
+      "cycle_id": "RE-C152",
+      "outcome": "completed",
+      "body_sha256": "550b8a7c27f317c4ced5d1edb274e98ca655cf955a0402484de8ec8d1f46489c",
+      "archive_path": "reviews/archive/RE-C152/iteration-reports-before-r3.md",
+      "body_hash_verified": true
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C152/task-plan-r2.md",
+      "sha256": "b360d2ba01cbbe74a3abfa8a1262782ddfddac21a156258d25a5ed30aeaac499"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C152/iteration-reports-before-r3.md",
+      "sha256": "d57cb4b78c7bc1b9ca994cf0b56fb6fa91590f542ac339c5f9dfb9b089dc87ae"
+    }
+  ],
+  "review_path": "reviews/review-RE-C152-r2.md",
+  "review_sha256": "1d4fa653ab9509fec0c7e3621983f8e5d5077329f83f9b37d0b1b8c846de49cc",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "reason": "Ordinary authored terminal and committed source-derived reentry supported; shared retirement/transaction isolation, full fault snapshot and exact pre-retry restoration, actual required-source refusal and finite consumed-input pins remain incomplete."
+}

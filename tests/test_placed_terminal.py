@@ -137,6 +137,48 @@ class PlacedTerminalTest(unittest.TestCase):
         self.assertIsNone(session.view)
         self.assertEqual(session.committed, {})
 
+    def test_the_fault_keeps_an_identical_snapshot_and_retries_the_exact_command(self):
+        """Strict order: fault -> identical snapshot -> restore -> same command.
+
+        The r2 review rejected the earlier probe because the retry preceded the
+        restoration, used a different session/command, and recorded post-retry
+        values instead of the immediate snapshot. This pins the required order.
+        """
+        import placed_dialogue
+
+        real = placed_dialogue.present_placed_dialogue
+        armed = {'on': False}
+
+        def flaky(presentation, delivery, view):
+            if armed['on']:
+                armed['on'] = False
+                raise RuntimeError('injected publication-edge failure')
+            return real(presentation, delivery, view)
+
+        session = PlacedTerminalSession(publish=flaky)
+        session.open()
+
+        def snapshot():
+            return {'page': None if session.view is None else session.view['phrase_key'],
+                    'committed': dict(session.committed),
+                    'published': session.published,
+                    'generation': session.delivery.generation,
+                    'active': session.delivery.active}
+
+        before = snapshot()
+        armed['on'] = True
+        with self.assertRaises(PlacedTerminalRefused) as caught:
+            session.choose(10086)
+        self.assertIn('publication failed', str(caught.exception))
+        self.assertEqual(snapshot(), before)        # immediate, unchanged
+        session.publish = real
+        self.assertIs(session.publish,
+                      placed_dialogue.present_placed_dialogue)
+        result = session.choose(10086)              # the SAME command
+        self.assertEqual(result['phrase_key'], 10133)
+        self.assertEqual(session.committed, {'soul_povtor': 2.0})
+        self.assertEqual(result['reply_keys'], [568])
+
     def test_the_exact_command_succeeds_after_restoring_the_real_callable(self):
         import placed_dialogue
 
