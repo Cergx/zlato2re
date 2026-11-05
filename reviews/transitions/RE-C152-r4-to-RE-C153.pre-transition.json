@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "kind": "genuine_cycle_close_recovery",
+  "closed_cycle": "RE-C152",
+  "next_cycle": "RE-C153",
+  "final_revision": 4,
+  "iteration_range": [
+    1659,
+    1668
+  ],
+  "cycle_started_iterations": 10,
+  "final_interval_iterations": 1,
+  "archives_verified_before_reset": true,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C152/task-plan-r4.md",
+      "sha256": "d4ae27633d278274cdf01e83819a5cf602a723e96add773afc6ff585e5b165ed"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C152/iteration-reports.md",
+      "sha256": "4e5bcd823af6043a646d4cde68bad8a42c4c6e231e0342e8b967830c5467d45b"
+    }
+  ],
+  "archived_reports": [
+    "reviews/archive/RE-C152/iteration1659-report.md",
+    "reviews/archive/RE-C152/iteration1660-report.md",
+    "reviews/archive/RE-C152/iteration1661-report.md",
+    "reviews/archive/RE-C152/iteration1662-report.md",
+    "reviews/archive/RE-C152/iteration1663-report.md",
+    "reviews/archive/RE-C152/iteration1664-report.md",
+    "reviews/archive/RE-C152/iteration1665-report.md",
+    "reviews/archive/RE-C152/iteration1666-report.md",
+    "reviews/archive/RE-C152/iteration1667-report.md",
+    "reviews/archive/RE-C152/iteration1668-report.md"
+  ],
+  "archived_report_hashes": {
+    "reviews/archive/RE-C152/iteration1659-report.md": "3b10298874adca8cbdb85abb33a8b28acedcc11823ad9a97c3b67da26e091d4e",
+    "reviews/archive/RE-C152/iteration1660-report.md": "8c683252be5071441bae615fc486725de06a9f5686c9fd297096c4ea22462fc4",
+    "reviews/archive/RE-C152/iteration1661-report.md": "cc37adcde568de7ee36da96ccaa20b3edceaaa2e6b43e537dd7bc118da4f46ea",
+    "reviews/archive/RE-C152/iteration1662-report.md": "8868350cd7cae402ff547bb79ce481c69a26bceef12c5e3b20e0b138a07cd558",
+    "reviews/archive/RE-C152/iteration1663-report.md": "7bf886d9c0001155da72a7149345adc78ddba6a247de296460f733853374e043",
+    "reviews/archive/RE-C152/iteration1664-report.md": "550b8a7c27f317c4ced5d1edb274e98ca655cf955a0402484de8ec8d1f46489c",
+    "reviews/archive/RE-C152/iteration1665-report.md": "c4e87d13b1f207db555bb94f022f3e8051d887bbae62ab6245c1b281a0307046",
+    "reviews/archive/RE-C152/iteration1666-report.md": "082ea036e76d7f139b45160fd79de62aa1d4f9d4ee5ba695993e3fbd5f4b717a",
+    "reviews/archive/RE-C152/iteration1667-report.md": "95001451d2cb6fe45c7d964838f503449826092c0e323fea57ed72ecc2461113",
+    "reviews/archive/RE-C152/iteration1668-report.md": "c572cc36a2ae528af89c93a9b49444f9c5cafc5f73c018cd671817dd042519c2"
+  },
+  "closure_path": "reviews/transitions/RE-C152-r4-to-RE-C153.json",
+  "closure_sha256": "1ebd9861a0d91f314ca1fd4b3afc536e9beb1f9476a9135b9cad6eff4a3e75c9",
+  "review_path": "reviews/review-RE-C152-r4.md",
+  "review_sha256": "e763d6c62cb760362e190e0e55622cc5e6bacaf470790e5f5d756c41470092e5",
+  "original_plan_metadata": {
+    "cycle_id": "RE-C152",
+    "revision": 4,
+    "status": "active",
+    "type": "foreground-free ordinary placed-dialogue consumer with carried reply state and source-backed reentry",
+    "global_milestone": "G2",
+    "baseline_iteration": 1658,
+    "review_baseline": 1667,
+    "N": 1,
+    "latest_review": "reviews/review-RE-C152-r3.md"
+  },
+  "original_report_metadata": {
+    "cycle_id": "RE-C152",
+    "revision": 4,
+    "review_baseline": 1667,
+    "N": 1
+  },
+  "workflow_status_sha256": "b6ba321348c5c412bc64a0f36c33f0e13707cd046b8264f9bb5d48f09e5f4928",
+  "workflow_status_owner": "default; untouched; pending review remains until verified activation",
+  "state_high_water": 1668,
+  "ready_receipt_path": "reviews/transitions/RE-C152-r4-to-RE-C153.receipt.json",
+  "instruction": "Finish this same transition; never create another start, reset lost accounting, activate the closure JSON or dispatch duplicate review. Verbatim originals and all canonical bodies are preserved. Receipt is written only after successor reports initialization and artifact checks."
+}

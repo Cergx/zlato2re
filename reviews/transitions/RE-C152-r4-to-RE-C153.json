@@ -1,0 +1,258 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C152",
+  "final_revision": 4,
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1658,
+  "review_baseline": 1667,
+  "review_budget": 1,
+  "iteration_range": [
+    1659,
+    1668
+  ],
+  "cycle_started_iterations": 10,
+  "cycle_started_iteration_ids": [
+    1659,
+    1660,
+    1661,
+    1662,
+    1663,
+    1664,
+    1665,
+    1666,
+    1667,
+    1668
+  ],
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1668
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 0,
+  "iterations": [
+    1659,
+    1660,
+    1661,
+    1662,
+    1663,
+    1664,
+    1665,
+    1666,
+    1667,
+    1668
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1659,
+      "iteration_id": "Iteration1659",
+      "cycle_id": "RE-C152",
+      "started_utc": "2026-11-04T23:45:23.008926+00:00"
+    },
+    {
+      "iteration": 1660,
+      "iteration_id": "Iteration1660",
+      "cycle_id": "RE-C152",
+      "started_utc": "2026-11-05T00:14:26.962257+00:00"
+    },
+    {
+      "iteration": 1661,
+      "iteration_id": "Iteration1661",
+      "cycle_id": "RE-C152",
+      "started_utc": "2026-11-05T00:42:52.443869+00:00"
+    },
+    {
+      "iteration": 1662,
+      "iteration_id": "Iteration1662",
+      "cycle_id": "RE-C152",
+      "started_utc": "2026-11-05T01:20:00+00:00"
+    },
+    {
+      "iteration": 1663,
+      "iteration_id": "Iteration1663",
+      "cycle_id": "RE-C152",
+      "started_utc": "2026-11-05T01:49:48.481236+00:00"
+    },
+    {
+      "iteration": 1664,
+      "iteration_id": "Iteration1664",
+      "cycle_id": "RE-C152",
+      "started_utc": "2026-11-05T02:39:15.713412+00:00"
+    },
+    {
+      "iteration": 1665,
+      "iteration_id": "Iteration1665",
+      "cycle_id": "RE-C152",
+      "started_utc": "2026-11-05T03:39:34.745339+00:00"
+    },
+    {
+      "iteration": 1666,
+      "iteration_id": "Iteration1666",
+      "cycle_id": "RE-C152",
+      "started_utc": "2026-11-05T04:06:42.289218+00:00"
+    },
+    {
+      "iteration": 1667,
+      "iteration_id": "Iteration1667",
+      "cycle_id": "RE-C152",
+      "started_utc": "2026-11-05T04:33:01.421376+00:00"
+    },
+    {
+      "iteration": 1668,
+      "iteration_id": "Iteration1668",
+      "cycle_id": "RE-C152",
+      "started_utc": "2026-11-05T05:05:40.396188+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1659,
+      "iteration_id": "Iteration1659",
+      "cycle_id": "RE-C152",
+      "outcome": "completed",
+      "body_sha256": "3b10298874adca8cbdb85abb33a8b28acedcc11823ad9a97c3b67da26e091d4e"
+    },
+    {
+      "iteration": 1660,
+      "iteration_id": "Iteration1660",
+      "cycle_id": "RE-C152",
+      "outcome": "completed",
+      "body_sha256": "8c683252be5071441bae615fc486725de06a9f5686c9fd297096c4ea22462fc4"
+    },
+    {
+      "iteration": 1661,
+      "iteration_id": "Iteration1661",
+      "cycle_id": "RE-C152",
+      "outcome": "completed",
+      "body_sha256": "cc37adcde568de7ee36da96ccaa20b3edceaaa2e6b43e537dd7bc118da4f46ea"
+    },
+    {
+      "iteration": 1662,
+      "iteration_id": "Iteration1662",
+      "cycle_id": "RE-C152",
+      "outcome": "completed",
+      "body_sha256": "8868350cd7cae402ff547bb79ce481c69a26bceef12c5e3b20e0b138a07cd558"
+    },
+    {
+      "iteration": 1663,
+      "iteration_id": "Iteration1663",
+      "cycle_id": "RE-C152",
+      "outcome": "completed",
+      "body_sha256": "7bf886d9c0001155da72a7149345adc78ddba6a247de296460f733853374e043"
+    },
+    {
+      "iteration": 1664,
+      "iteration_id": "Iteration1664",
+      "cycle_id": "RE-C152",
+      "outcome": "completed",
+      "body_sha256": "550b8a7c27f317c4ced5d1edb274e98ca655cf955a0402484de8ec8d1f46489c"
+    },
+    {
+      "iteration": 1665,
+      "iteration_id": "Iteration1665",
+      "cycle_id": "RE-C152",
+      "outcome": "completed",
+      "body_sha256": "c4e87d13b1f207db555bb94f022f3e8051d887bbae62ab6245c1b281a0307046"
+    },
+    {
+      "iteration": 1666,
+      "iteration_id": "Iteration1666",
+      "cycle_id": "RE-C152",
+      "outcome": "completed",
+      "body_sha256": "082ea036e76d7f139b45160fd79de62aa1d4f9d4ee5ba695993e3fbd5f4b717a"
+    },
+    {
+      "iteration": 1667,
+      "iteration_id": "Iteration1667",
+      "cycle_id": "RE-C152",
+      "outcome": "completed",
+      "body_sha256": "95001451d2cb6fe45c7d964838f503449826092c0e323fea57ed72ecc2461113"
+    },
+    {
+      "iteration": 1668,
+      "iteration_id": "Iteration1668",
+      "cycle_id": "RE-C152",
+      "outcome": "completed",
+      "body_sha256": "c572cc36a2ae528af89c93a9b49444f9c5cafc5f73c018cd671817dd042519c2"
+    }
+  ],
+  "completed_iteration_ids": [
+    1659,
+    1660,
+    1661,
+    1662,
+    1663,
+    1664,
+    1665,
+    1666,
+    1667,
+    1668
+  ],
+  "partial_iteration_ids": [],
+  "failed_iterations": [],
+  "interrupted_iterations": [],
+  "research_only_iterations": [],
+  "unfinished_iterations": [],
+  "archived_reports": [
+    "reviews/archive/RE-C152/iteration1659-report.md",
+    "reviews/archive/RE-C152/iteration1660-report.md",
+    "reviews/archive/RE-C152/iteration1661-report.md",
+    "reviews/archive/RE-C152/iteration1662-report.md",
+    "reviews/archive/RE-C152/iteration1663-report.md",
+    "reviews/archive/RE-C152/iteration1664-report.md",
+    "reviews/archive/RE-C152/iteration1665-report.md",
+    "reviews/archive/RE-C152/iteration1666-report.md",
+    "reviews/archive/RE-C152/iteration1667-report.md",
+    "reviews/archive/RE-C152/iteration1668-report.md"
+  ],
+  "archived_report_hashes": {
+    "reviews/archive/RE-C152/iteration1659-report.md": "3b10298874adca8cbdb85abb33a8b28acedcc11823ad9a97c3b67da26e091d4e",
+    "reviews/archive/RE-C152/iteration1660-report.md": "8c683252be5071441bae615fc486725de06a9f5686c9fd297096c4ea22462fc4",
+    "reviews/archive/RE-C152/iteration1661-report.md": "cc37adcde568de7ee36da96ccaa20b3edceaaa2e6b43e537dd7bc118da4f46ea",
+    "reviews/archive/RE-C152/iteration1662-report.md": "8868350cd7cae402ff547bb79ce481c69a26bceef12c5e3b20e0b138a07cd558",
+    "reviews/archive/RE-C152/iteration1663-report.md": "7bf886d9c0001155da72a7149345adc78ddba6a247de296460f733853374e043",
+    "reviews/archive/RE-C152/iteration1664-report.md": "550b8a7c27f317c4ced5d1edb274e98ca655cf955a0402484de8ec8d1f46489c",
+    "reviews/archive/RE-C152/iteration1665-report.md": "c4e87d13b1f207db555bb94f022f3e8051d887bbae62ab6245c1b281a0307046",
+    "reviews/archive/RE-C152/iteration1666-report.md": "082ea036e76d7f139b45160fd79de62aa1d4f9d4ee5ba695993e3fbd5f4b717a",
+    "reviews/archive/RE-C152/iteration1667-report.md": "95001451d2cb6fe45c7d964838f503449826092c0e323fea57ed72ecc2461113",
+    "reviews/archive/RE-C152/iteration1668-report.md": "c572cc36a2ae528af89c93a9b49444f9c5cafc5f73c018cd671817dd042519c2"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C152/task-plan-r4.md",
+      "sha256": "d4ae27633d278274cdf01e83819a5cf602a723e96add773afc6ff585e5b165ed"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C152/iteration-reports.md",
+      "sha256": "4e5bcd823af6043a646d4cde68bad8a42c4c6e231e0342e8b967830c5467d45b"
+    }
+  ],
+  "review_path": "reviews/review-RE-C152-r4.md",
+  "review_sha256": "e763d6c62cb760362e190e0e55622cc5e6bacaf470790e5f5d756c41470092e5",
+  "outcome": "Ordinary authored guardian dialogue, carried soul_povtor=2 and source-backed reentry are supported. Full original shared lifecycle, mutable-edge withholding/recovery, required-source recovery and identity/docs agreement remain incomplete. Close PARTIAL at hard10/10 and select distinct explicit progress checkpoint continuity across process exit.",
+  "limits": [
+    "Clear headers are retained, not received by DialoguePresentation; presentation content/counters remain stale after retirement; quit/EOF leave self.view non-null.",
+    "Effectless completion returns a dictionary while run names it only for None; the ordinary printed named result is not implemented.",
+    "Strict probe raises before the real publisher, omits presentation/full state, reuses an already-quit session, and retains no full recovery snapshot. Wrapper call count/dictionary size do not prove nonduplication.",
+    "Missing required dialogue member is refused with a real wrong pak, but exact required-source restoration and recovered consumption are not captured.",
+    "Only three input hashes are compared pre/post. Text hash is pre-run only; product and actual configured game-session identities are absent; autonomous primary identity is not game-session state.",
+    "Six opt-in desktop cases are not passes. The unguarded control-state test still launches refuse mode; whole default-suite background safety is uncertified.",
+    "Calculated PORT_ONLY explicit packaged target selection only; no native actor/proximity/movement/timing/audio/RNG/variable persistence or native save/world parity. Project incomplete; optimization UNMEASURED."
+  ],
+  "next_cycle": "RE-C153",
+  "next_revision": 1,
+  "next_global_milestone": "G5",
+  "next_review_budget": 3,
+  "next_baseline_iteration": 1668,
+  "next_review_baseline": 1668,
+  "next_iteration": 1669,
+  "review_by_iteration": 1671,
+  "reporter_inputs_path": "reviews/archive/RE-C152/reporter-inputs.json",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED"
+}

@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C152",
+  "final_revision": 4,
+  "status": "partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "iteration_range": [
+    1659,
+    1668
+  ],
+  "cycle_started_iterations": 10,
+  "final_interval_iterations": 1,
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "archived_plan": "reviews/archive/RE-C152/task-plan-r4.md",
+  "archived_plan_sha256": "d4ae27633d278274cdf01e83819a5cf602a723e96add773afc6ff585e5b165ed",
+  "archived_reports": "reviews/archive/RE-C152/iteration-reports.md",
+  "archived_reports_sha256": "4e5bcd823af6043a646d4cde68bad8a42c4c6e231e0342e8b967830c5467d45b",
+  "canonical_report_bodies": [
+    "reviews/archive/RE-C152/iteration1659-report.md",
+    "reviews/archive/RE-C152/iteration1660-report.md",
+    "reviews/archive/RE-C152/iteration1661-report.md",
+    "reviews/archive/RE-C152/iteration1662-report.md",
+    "reviews/archive/RE-C152/iteration1663-report.md",
+    "reviews/archive/RE-C152/iteration1664-report.md",
+    "reviews/archive/RE-C152/iteration1665-report.md",
+    "reviews/archive/RE-C152/iteration1666-report.md",
+    "reviews/archive/RE-C152/iteration1667-report.md",
+    "reviews/archive/RE-C152/iteration1668-report.md"
+  ],
+  "canonical_report_hashes": {
+    "reviews/archive/RE-C152/iteration1659-report.md": "3b10298874adca8cbdb85abb33a8b28acedcc11823ad9a97c3b67da26e091d4e",
+    "reviews/archive/RE-C152/iteration1660-report.md": "8c683252be5071441bae615fc486725de06a9f5686c9fd297096c4ea22462fc4",
+    "reviews/archive/RE-C152/iteration1661-report.md": "cc37adcde568de7ee36da96ccaa20b3edceaaa2e6b43e537dd7bc118da4f46ea",
+    "reviews/archive/RE-C152/iteration1662-report.md": "8868350cd7cae402ff547bb79ce481c69a26bceef12c5e3b20e0b138a07cd558",
+    "reviews/archive/RE-C152/iteration1663-report.md": "7bf886d9c0001155da72a7149345adc78ddba6a247de296460f733853374e043",
+    "reviews/archive/RE-C152/iteration1664-report.md": "550b8a7c27f317c4ced5d1edb274e98ca655cf955a0402484de8ec8d1f46489c",
+    "reviews/archive/RE-C152/iteration1665-report.md": "c4e87d13b1f207db555bb94f022f3e8051d887bbae62ab6245c1b281a0307046",
+    "reviews/archive/RE-C152/iteration1666-report.md": "082ea036e76d7f139b45160fd79de62aa1d4f9d4ee5ba695993e3fbd5f4b717a",
+    "reviews/archive/RE-C152/iteration1667-report.md": "95001451d2cb6fe45c7d964838f503449826092c0e323fea57ed72ecc2461113",
+    "reviews/archive/RE-C152/iteration1668-report.md": "c572cc36a2ae528af89c93a9b49444f9c5cafc5f73c018cd671817dd042519c2"
+  },
+  "review": "reviews/review-RE-C152-r4.md",
+  "review_sha256": "e763d6c62cb760362e190e0e55622cc5e6bacaf470790e5f5d756c41470092e5",
+  "closure": "reviews/transitions/RE-C152-r4-to-RE-C153.json",
+  "closure_sha256": "1ebd9861a0d91f314ca1fd4b3afc536e9beb1f9476a9135b9cad6eff4a3e75c9",
+  "transition_receipt": "reviews/transitions/RE-C152-r4-to-RE-C153.receipt.json",
+  "evidence": [
+    "evidence/product-iteration-1665.json",
+    "evidence/product-iteration-1666.json",
+    "evidence/product-iteration-1667.json",
+    "evidence/product-iteration-1668.json"
+  ],
+  "capture": [
+    "runs/iteration1663-c152/envelope.json",
+    "runs/iteration1663-c152/envelope.py",
+    "runs/iteration1665-c152/publication-fault-strict.json",
+    "runs/iteration1665-c152/publication_fault_strict.py"
+  ],
+  "activation_gate": "Only after verified completed reviewer bridge, verify-transition and successor activation; ONE existing @task reporter and acknowledgement before1669.",
+  "recorded_utc_source": "Fresh parent-clock UTC supplied immediately before reporter dispatch; use verbatim. This immutable input does not invent it.",
+  "ownership": "RESULTS_RU and reporter-owned temporary artifacts only; no implementation/evidence/STATE/status/plans/tests/runtime/agents.",
+  "required_report_content": [
+    "C152 CLOSED PARTIAL finalr4, full1659–1668,10/10 starts and ten canonical COMPLETED outcomes; acceptance false is separate cycle verdict.",
+    "Ordinary foreground-free terminal prints authored10082/current568, commits soul_povtor=2 in the live session and reopens source-derived10090/[568]; dismissal/quit/EOF and delivery-generation/clear-header evidence exist. CLI/fixture were retired in favor of this consumer.",
+    "Do not repeat all-gaps-closed claims. Clear bytes are not received by presentation, effectless dictionary is not visibly named, fault wrapper precedes publisher mutation and lacks full snapshots, exact-source recovery is absent, and finite product/text/session joins remain incomplete. Six opt-in cases are skipped, not passed; unguarded refuse test prevents blanket suite-safety claim.",
+    "Calculated PORT_ONLY packaged target selection, not moved hero/native admission. No new native game rules or end-to-end playable-game completion; native movement/audio/RNG/persistence parity unclaimed. Optimization UNMEASURED; reported850 suite not rerun by reviewer.",
+    "Distinct C153 r1/G5/N3 baseline/review1668, next1669/review by1671: explicit resource/session-bound checkpoint of calculated guardian progress across actual process exit. C152 residual deferred, not recertified under new name; C150/C151 remain CLOSED PARTIAL."
+  ],
+  "suggested_user_check": "No user action required. Existing python -m replay.placed_terminal can show the limited dialogue; successor checkpoint feature is not implemented yet. Do not recommend the uncertified viewer-input/default desktop suite."
+}
