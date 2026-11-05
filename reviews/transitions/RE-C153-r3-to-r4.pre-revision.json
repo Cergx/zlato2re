@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "status": "pre-revision-inputs-verified",
+  "kind": "in_cycle_plan_revision_recovery",
+  "transition_id": "RE-C153-r3-to-r4",
+  "cycle_id": "RE-C153",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "from_revision": 3,
+  "to_revision": 4,
+  "decision": "revise_approach",
+  "preserved_iterations": [
+    1669,
+    1670,
+    1671,
+    1672,
+    1673,
+    1674,
+    1675,
+    1676,
+    1677
+  ],
+  "cycle_started_iterations": 9,
+  "baseline_iteration": 1668,
+  "review_baseline": 1677,
+  "review_budget": 1,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C153/task-plan-r3.md",
+      "sha256": "95df0233fe322bd28b79725f15278e27605ab04fe22ee2ff71f399849114f42f"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C153/iteration-reports-before-r4.md",
+      "sha256": "9f4281bc898d6f984324a093a35b9e9879e04e8b83ea392e0ffc2f06d95080e3"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C153/revision3-closure.json",
+      "sha256": "7a971c7e562848fb08b57fd88c7e36c364922c3e974589a0d3865c026c992caf"
+    }
+  ],
+  "original_active_plan_sha256": "95df0233fe322bd28b79725f15278e27605ab04fe22ee2ff71f399849114f42f",
+  "original_active_reports_sha256": "9f4281bc898d6f984324a093a35b9e9879e04e8b83ea392e0ffc2f06d95080e3",
+  "review_path": "reviews/review-RE-C153-r3.md",
+  "review_sha256": "654b55b983a8d319732b95c433d8a6e3abe5282d74ba7c6c301cd32956fbd08c",
+  "unchanged_preimages": {
+    "AUTONOMOUS_RE_STATE.md": "f03080d72deb19f76a2333f7893a337c3684c2693d50d7273c91a332efa6ac1c",
+    "reviews/workflow-status.json": "80bd66635e0554057a8bde93bdfd91ed9a9f3d1f7a3b49702e430b45598fc713",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "f31f861670759e23194038c47a5940168aacc24130f1d10f1fb184c79ede98cf",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "337fe782591bcb6f69edb02ec23961e04f39de7c9249cc08a11ccf213013ba09",
+    "AUTONOMOUS_RE_LOOP.md": "be261d5324a361191a5013279cc7d03c5ca8a5589a9e7bbd904822b8eef21ff3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "635c99d90ed215293e15548638d1e123c5b1e4cf896ae045556bc33f8181a09d",
+    "replay/placed_terminal.py": "a036275d0f96df9e70c012e3748dd38aac87dc93bbd59a9003b2f9227cc5db3d",
+    "replay/placed_checkpoint.py": "2a0307422864f9bada10c35d3a80d757f6b2576db38e8fff50b8cfad9c4517ab",
+    "tests/test_placed_checkpoint.py": "a35c474e3862a7bc31df0e749cb40698cad2ae24e63aac67dbc64007710f156b",
+    "replay/README.md": "bc106f91137266b09a0cf41dd1c613f90746b55d5af30316082ee08d5ea65197",
+    "runs/iteration1673-c153/checkpoint-join.json": "fe44ea01ec98025838a7b2c4e7752603ea6a94c02b5ec4f8d22e35d785a90917",
+    "runs/iteration1677-c153/identity-matrix.json": "baf9a9436275930b1963c52f03d9990a5a1aab65a02d17b7f09eb465e9841db5"
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "recovery": "Verbatim plan/reports and nine canonical body hashes verified before active edits. Finish r4 metadata/plan and receipt LAST; default verifies completed bridge then verify-revision/revise. Never activate/reset/report this revision. One final start1678, then honest close/reselect at10/10."
+}

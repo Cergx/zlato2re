@@ -260,10 +260,15 @@ class PlacedCheckpointTest(unittest.TestCase):
     def test_an_outside_path_is_a_named_refusal_in_the_loop(self):
         session = self._committed_session()
         outside = os.path.join(tempfile.gettempdir(), 'guardian-loop.json')
-        code, text = _run(session, 'save\nquit\n')
+        # The path MUST be selected, or the test would just save to self.path.
+        session.checkpoint_path = outside
+        # `run` opens the page first, so answer the closure, THEN save.
+        code, text = _run(session, '568\nsave\nquit\n')
         self.assertEqual(code, 0)
-        self.assertIn('Refused:', text)          # the guard is a refusal, not a crash
+        self.assertIn('Refused: output must stay inside the resolved project root',
+                      text)                       # the guard is a refusal, not a crash
         self.assertNotIn('Traceback', text)
+        self.assertFalse(os.path.exists(outside))
 
     def test_the_module_itself_refuses_an_outside_path(self):
         # Calling the writer DIRECTLY, bypassing the terminal, still cannot write.

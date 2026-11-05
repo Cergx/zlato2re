@@ -1896,17 +1896,18 @@ python -m replay.placed_terminal --resume-checkpoint runs/port-checkpoints/guard
 
 `save` writes only at a **closed** boundary (an open page refuses and writes
 nothing) and only when a checkpoint path was selected; `quit`/EOF never autosave.
-The document is `schema 1`, profile
-`calculated-placed-guardian-closed-progress-v1`, `boundary "closed"`, and holds the
-level/target/area/seed identity, the session block, the numeric committed
-overrides and the sha256 of
-the `.lvl` member, the authored dialogue member **and the configured save** the
-evaluation reads. It holds no view, presentation, delivery, last-reply or
-process/timing data.
+The document is `schema 2`, profile
+`calculated-placed-guardian-closed-progress-v2`, `boundary "closed"`, and holds the
+level/target/area/seed identity, the **session block** (`day_night`,
+`days_from_beginning`, `dialog_enabled`, `seed`), the numeric committed
+overrides, an `evaluation_sha256` over the packaged grant census and the sha256
+of **four** members the evaluation reads: the configured save, the `.lvl` member,
+the authored dialogue member and the consumed phrase table. It holds no view,
+presentation, delivery, last-reply or process/timing data. The profile admits
+exactly one target — `l93_4` at `[103, 122]` in `RL_5` — and refuses any other.
 
 A writer that answers `568` (committing `soul_povtor=2`), saves and exits leaves
-748 bytes (schema 2: the session block adds `day_night`, `days_from_beginning`,
-`dialog_enabled` and `seed`); a **different** process resuming those bytes shows page **10090** with
+**837 bytes** (schema 2); a **different** process resuming those bytes shows page **10090** with
 reply 568 instead of the startup page 10082, and the file stays byte-identical
 through inspect/open/dismiss/quit/EOF. A corrupt file, a foreign profile, a
 resource mismatch, an identity mismatch or a missing file refuses with exit code 2
@@ -1917,8 +1918,10 @@ explicit packaged target selection, not a moved hero; native actor admission,
 proximity, movement, timing, audio, native RNG and native variable persistence
 are not claimed.
 
-Resume validates the checkpoint path under the project root and outside immutable
-input roots, then checks the existing exact resource/item identities before
+The path boundary lives in `replay/placed_checkpoint.py` (`resolve_path`, used by
+`save_checkpoint` and `read_checkpoint`), so calling the module directly is
+refused too; the path must be under the project root and outside immutable input
+roots. Resume then checks the existing exact resource/item identities before
 restoring a settled phase; refusal never falls back to a fresh session. The
 checkpoint preserves the modeled Hero, inventory, script state, Journal, clock,
 and synchronized closed delivery generation. Save intentionally updates the

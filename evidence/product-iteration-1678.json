@@ -1,0 +1,34 @@
+{
+ "cycle": "RE-C153",
+ "iteration": 1678,
+ "revision": 4,
+ "group": 2,
+ "kind": "r4-real-defects-from-the-r3-review-and-honest-closure-input",
+ "recorded_utc": "2026-11-05T10:50:24+00:00",
+ "outcome": "COMPLETED",
+ "change": "The r3 review named four real defects; three are fixed (a vacuous test, contradictory documentation, incomplete process records) and the cycle is put in a position to close honestly at the 10-start ceiling.",
+ "measured": {
+  "vacuous_test_fixed": "`test_an_outside_path_is_a_named_refusal_in_the_loop` declared an outside path but saved to the configured project path. It now SELECTS `session.checkpoint_path = outside`, answers the closure (`568`) because `run` opens the page first, then asserts `Refused: output must stay inside the resolved project root`, no `Traceback`, and no file at the outside path",
+  "documentation_fixed": "`replay/README.md` claimed `schema 1`/`calculated-placed-guardian-closed-progress-v1`, three members and 748 bytes. It now states `schema 2`, the `-v2` profile, the session block, `evaluation_sha256`, the FOUR bound members, the single admitted target and **837 bytes**",
+  "process_records": "`checkpoint-join.json` now keeps each process's `stdin` text and FULL `stdout` (writer 14 lines, reader 17 lines) alongside argv/pid/exit/stderr",
+  "joined_record": "writer pid 6880, reader pid 19892, `equal: true`, all join flags true",
+  "tests": "`tests/test_placed_checkpoint.py` 24 (floor 24, now genuinely exercising the guard)",
+  "suite": "874 OK",
+  "not_fixed_and_stated": "the grant digest binds the packaged grant census, not the whole `scripts.pak`; the 'required-source recovery' evidence restores the checkpoint file, not a packaged source; the writer edge runs in-process, not in a child process"
+ },
+ "product": {
+  "change": "tests/test_placed_checkpoint.py (vacuous case repaired), replay/README.md (schema/profile/members/size)",
+  "test_note": "the repaired test is the permanent guard for the loop-level path refusal",
+  "floors_note": "`test_placed_checkpoint.py` unchanged at 24 (the case was replaced, not added)"
+ },
+ "verification": {
+  "suite": "python tests/run_all.py TOTAL 874 tests OK",
+  "slice": "not re-run (no render/evaluator change)",
+  "splits": "unchanged"
+ },
+ "state_integrity": {
+  "recorded_at_iteration": 1678,
+  "state_lesson_count": 136,
+  "state_max_lesson": 136
+ }
+}
