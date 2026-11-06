@@ -6,6 +6,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -24,6 +25,22 @@ def _run(session, script):
     out = io.StringIO()
     code = session.run(stdin=io.StringIO(script), stdout=out)
     return code, out.getvalue()
+
+
+def _transition_snapshot(session):
+    """Freeze supported mutable state, not aliases to the live containers."""
+    return json.loads(json.dumps({
+        'identity': session.identity(), 'entry_point': session.entry_point,
+        'view': session.view, 'closed_view': session.closed_view,
+        'owner': session._owner_json(), 'committed': session.committed,
+        'quest_requests': session.quest_requests,
+        'delivery': vars(session.delivery),
+        'presentation': vars(session.presentation),
+        'published': session.published, 'last_reply': session.last_reply,
+        'last_clear_header': (None if session.last_clear_header is None
+                              else session.last_clear_header.hex()),
+        'resumed': session.resumed, 'checkpoint_path': session.checkpoint_path,
+    }))
 
 
 class PlacedTerminalTest(unittest.TestCase):
@@ -183,6 +200,97 @@ class PlacedTerminalTest(unittest.TestCase):
         self.assertFalse(session.delivery.active)
         self.assertEqual(session.presentation.cached_id, session.delivery.generation)
         self.assertEqual(session.presentation.mirror_id, session.delivery.generation)
+
+    def test_retirement_refusal_keeps_the_exact_transition_retryable(self):
+        from interaction import DialoguePresentation
+
+        requests = [
+            {'command_id': 0x07000002, 'reference': 'L10_money',
+             'stage_reference': 'hvarung'},
+            {'command_id': 0x07000001, 'reference': 'L10_money',
+             'stage_reference': 'L10_money_1'},
+        ]
+        cases = [
+            ('owner', 'l10_1', (210, 125), (7629, 'dismiss', 'open', 7628),
+             7632, {'L12_Colonel_povtor': 1.0}, [], 'placed_close', 7644),
+            ('effectless', 'l93_4', (103, 122), (10086,), 568,
+             {'soul_povtor': 2.0}, [], 'closed_without_page', 10090),
+            ('requests', 'l10_1_4', (29, 40), (8004, 8008, 9732), 9734,
+             {'L11_Turbern_Capital_n3_GetMoney': 1.0}, requests,
+             'placed_close', 5175),
+            ('dismiss', 'l10_1', (210, 125), (7629,), None, {}, [], None, 7807),
+        ]
+        for name, level, target, prefix, key, committed, diagnostics, kind, page in cases:
+            with self.subTest(name=name):
+                session = PlacedTerminalSession(level=level, target=target)
+                session.open()
+                for command in prefix:
+                    if isinstance(command, int):
+                        session.choose(command)
+                    else:
+                        getattr(session, command)()
+                before = _transition_snapshot(session)
+                handles = {field: getattr(session, field) for field in (
+                    'view', 'closed_view', 'hero_owner', 'committed',
+                    'quest_requests', 'delivery', 'presentation', 'published')}
+                action = session.dismiss if key is None else lambda: session.choose(key)
+                with patch.object(DialoguePresentation, 'receive',
+                                  return_value='REJECTED_CLEAR'):
+                    with self.assertRaises(PlacedSessionRefused):
+                        action()
+                    self.assertEqual(_transition_snapshot(session), before)
+                    for field, original in handles.items():
+                        self.assertIs(getattr(session, field), original, field)
+                action()  # same action after restoring the exact clear receiver
+                self.assertIsNone(session.view)
+                self.assertIsNone(session.published)
+                self.assertFalse(session.delivery.active)
+                self.assertTrue(session.presentation.closed)
+                self.assertEqual(session.delivery.generation,
+                                 (before['delivery']['generation'] + 1) & 0xffffffff)
+                self.assertEqual(session.presentation.cached_id, session.delivery.generation)
+                self.assertEqual(session.presentation.mirror_id, session.delivery.generation)
+                self.assertIs(session.hero_owner, handles['hero_owner'])
+                self.assertEqual(session.committed, committed)
+                self.assertEqual(session.quest_requests, diagnostics)
+                self.assertEqual((session.closed_view or {}).get('kind'), kind)
+                if key is not None:
+                    closed = _transition_snapshot(session)
+                    with self.assertRaises(PlacedSessionRefused):
+                        session.choose(key)
+                    self.assertEqual(_transition_snapshot(session), closed)
+                self.assertEqual(session.open()['phrase_key'], page)
+                self.assertEqual(session.quest_requests, diagnostics)
+
+    def test_unpublished_opening_end_waits_for_an_accepted_clear(self):
+        """Synthetic initial graph ends supplement the real reply-close routes."""
+        from interaction import DialoguePresentation
+
+        candidates = [None, {
+            'kind': 'placed_close', 'state_writes': [('opening_test', 1.0)],
+            'deferred_commands': [{'command_id': 0x07000002,
+                                   'reference': 'test', 'stage_reference': 'test'}],
+        }]
+        for candidate in candidates:
+            with self.subTest(candidate=candidate):
+                session = _session()
+                before = _transition_snapshot(session)
+                with patch.object(session, '_evaluate', return_value=candidate):
+                    with patch.object(DialoguePresentation, 'receive',
+                                      return_value='REJECTED_CLEAR'):
+                        with self.assertRaises(PlacedSessionRefused):
+                            session.open()
+                        self.assertEqual(_transition_snapshot(session), before)
+                    result = session.open()
+                self.assertEqual(result['kind'], 'placed_close' if candidate
+                                 else 'closed_without_page')
+                self.assertIsNone(session.view)
+                self.assertFalse(session.delivery.active)
+                self.assertTrue(session.presentation.closed)
+                self.assertEqual(session.committed,
+                                 {'opening_test': 1.0} if candidate else {})
+                self.assertEqual(session.quest_requests,
+                                 candidate['deferred_commands'] if candidate else [])
 
     def test_eof_closes_the_session_without_error(self):
         session = _session()

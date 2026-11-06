@@ -1,0 +1,187 @@
+{
+  "iteration": 1727,
+  "cycle_id": "RE-C163",
+  "revision": 1,
+  "kind": "shared authored-close/retirement atomicity: reproduced defect, repair, ordinary-child acceptance",
+  "recorded_utc": "2026-11-06T22:37:23Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1727
+  },
+  "status": "COMPLETED_IMPLEMENTATION",
+  "outcome": "completed",
+  "defect": {
+    "source_claim": "choose() set closed_view/view/hero_owner/committed and _commit() appended quest requests BEFORE the fallible _retire(); open() close branches did the same.",
+    "reproduced_in": [
+      "commander authored close 7632",
+      "effectless end 568",
+      "P551 authored close 9734"
+    ],
+    "not_reproduced_control": "dismissal already mutated only after _retire",
+    "red_core_sha256": "5bf2036380d1973bb8c5625b312bb1dcaf63783313f5af3003c911cae9d6d29d",
+    "red_children": {
+      "owner": {
+        "defect_reproduced": true,
+        "error_is_named_refusal": true,
+        "changed_fields": [
+          "closed_view",
+          "identities",
+          "whole_exposed"
+        ]
+      },
+      "effectless": {
+        "defect_reproduced": true,
+        "error_is_named_refusal": true,
+        "changed_fields": [
+          "closed_view",
+          "identities",
+          "view",
+          "whole_exposed"
+        ]
+      },
+      "requests": {
+        "defect_reproduced": true,
+        "error_is_named_refusal": true,
+        "changed_fields": [
+          "closed_view",
+          "identities",
+          "quest_requests",
+          "whole_exposed"
+        ]
+      },
+      "dismiss": {
+        "defect_reproduced": false,
+        "error_is_named_refusal": true,
+        "changed_fields": []
+      }
+    },
+    "red_output": "C:\\re\\zlato2re\\runs\\iteration1727-c163-atomic\\red-9f380d76606a4cb281acb4701f44ca0b\\result.json"
+  },
+  "repair": {
+    "product_change": "one core: `_effects_after` prepares writes/requests (deduplicated) without touching live containers; `_owner_after_item_commands` still prepares the owner; every fallible preparation and the clear receive now precede publication and installation; the retired delivery/presentation/closed kind are installed after the accepted clear.",
+    "removed": "`_commit` (its only caller was the mutation path) and the defensive try/except rollback that copied committed/hero_owner.",
+    "shared_callers": "GUI `replay/input_play.py` l10_1 placed session and the foreground-free terminal use the same PlacedSession."
+  },
+  "regressions": {
+    "added": [
+      "test_retirement_refusal_keeps_the_exact_transition_retryable",
+      "test_unpublished_opening_end_waits_for_an_accepted_clear"
+    ],
+    "failing_before": {
+      "exit": "FAILED (failures=5)",
+      "ran": 2,
+      "subtests": "owner/effectless/requests + both synthetic ends"
+    },
+    "passing_after": {
+      "test_placed_terminal.py": "Ran 46 tests OK",
+      "test_placed_checkpoint.py": "Ran 24 tests OK"
+    },
+    "floor": "tests/run_all.py FLOORS test_placed_terminal.py 42 -> 46 (measured)"
+  },
+  "acceptance": {
+    "verdict_checks": {
+      "red_used_pinned_pre_repair_core": true,
+      "green_used_product_core": true,
+      "green_product_core_sha": true,
+      "red_defect_reproduced_in_authored_close_paths": true,
+      "red_dismiss_was_already_atomic": true,
+      "red_pins_unchanged": true,
+      "all_green_checks": true
+    },
+    "green_checks_all_true": true,
+    "green_output": "C:\\re\\zlato2re\\runs\\iteration1727-c163-atomic\\green-862edf88f31a4791b991e0a3f319c298\\result.json",
+    "children": {
+      "owner": {
+        "pid": 8948,
+        "returncode": 0,
+        "core_sha256": "5f94a3563a9e664307ff628df0a972d6dcb405c37130488547715c3e9c264106",
+        "checkpoint_sha256": "08af751f7640d03710d4435356b469d1894c0a84e91ef5da8a77327d70240445"
+      },
+      "effectless": {
+        "pid": 7120,
+        "returncode": 0,
+        "core_sha256": "5f94a3563a9e664307ff628df0a972d6dcb405c37130488547715c3e9c264106",
+        "checkpoint_sha256": "1315a116f3939566d858fa59eca91026f56ca336c33fcc74c744b8cceb08860d"
+      },
+      "requests": {
+        "pid": 19796,
+        "returncode": 0,
+        "core_sha256": "5f94a3563a9e664307ff628df0a972d6dcb405c37130488547715c3e9c264106",
+        "checkpoint_sha256": null
+      },
+      "dismiss": {
+        "pid": 20692,
+        "returncode": 0,
+        "core_sha256": "5f94a3563a9e664307ff628df0a972d6dcb405c37130488547715c3e9c264106",
+        "checkpoint_sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+      },
+      "fresh": {
+        "pid": 21252,
+        "returncode": 0,
+        "core_sha256": "5f94a3563a9e664307ff628df0a972d6dcb405c37130488547715c3e9c264106",
+        "checkpoint_sha256": "08af751f7640d03710d4435356b469d1894c0a84e91ef5da8a77327d70240445"
+      },
+      "eof": {
+        "pid": 21308,
+        "returncode": 0,
+        "core_sha256": "5f94a3563a9e664307ff628df0a972d6dcb405c37130488547715c3e9c264106",
+        "checkpoint_sha256": "08af751f7640d03710d4435356b469d1894c0a84e91ef5da8a77327d70240445"
+      }
+    },
+    "desktop_controls": {
+      "all_guarded": true,
+      "one_independent_attempt_per_control": true
+    },
+    "guarded_children_attempts": {
+      "owner": 0,
+      "effectless": 0,
+      "requests": 0,
+      "dismiss": 0,
+      "fresh": 0,
+      "eof": 0
+    },
+    "pins": {
+      "count": 86,
+      "equal_before_after": true
+    },
+    "fresh_reader": "resumed the writer schema3 checkpoint, restored owner 812/1000 + 532/1 and L12_Colonel_povtor=1 without replaying 7629, then 7645 closed with povtor=2 and no duplicate owner row."
+  },
+  "suite": {
+    "total": [
+      [
+        "929",
+        "OK"
+      ]
+    ],
+    "skips": [
+      "8"
+    ],
+    "placed_terminal_row": [
+      "The run used FLOORS['test_placed_terminal.py'] = 42, so its row printed"
+    ],
+    "desktop_attempts": 0,
+    "command": "PYTHONPATH=runs/iteration1727-c163-atomic/sink ATOMIC_DESKTOP_LOG=runs/iteration1727-c163-atomic/suite.desktop.jsonl python -B -m tests.run_all",
+    "output": "runs/iteration1727-c163-atomic/suite-final.txt"
+  },
+  "product_hashes": {
+    "replay/placed_session.py": "5f94a3563a9e664307ff628df0a972d6dcb405c37130488547715c3e9c264106",
+    "replay/README.md": "836025ca2fc960b25725e4c3d36af4ed5859d75ec727340079c8bb86f3995c45",
+    "tests/test_placed_terminal.py": "ac81f483732f6e342c0f3369e7cff588a1178ec00097e4420c3a2b437c74e006",
+    "tests/run_all.py": "ade2fff0b09ec32cc5aefb996630b15bd5d77fe408eb039ff27448c2cf120fda"
+  },
+  "harness_hashes": {
+    "observe_terminal.py": "a9072b6a784f1b5496766ecd311309272b2185569fa9e5cbd93b0867e8aea035",
+    "pipe_acceptance.py": "b8916b4adaad8137d4962d341eb0ed154e53dc296f04bd3b138542d814c7f910",
+    "finalize.py": "d168cc6618ae59d61dcbb8cba11067c2f59503625a4638197f00c6bb9b450f83",
+    "prove_desktop_guard.py": "15b04ea7a7fc9971f88b1fdb1a5c9f32fa9084a0467d5a67ec175ca22741e73c",
+    "sink/sitecustomize.py": "75c015dcaa9aba260544a9ed00a432389114706e1725855b810f703b7246b7f0",
+    "pre-repair-placed_session.py": "5bf2036380d1973bb8c5625b312bb1dcaf63783313f5af3003c911cae9d6d29d",
+    "verdict.json": "5a460e3d441371e380771140ff7517723ffd59af4d5efa687d6b88f16bea3dc7"
+  },
+  "limits": [
+    "Calculated PORT_ONLY: no native startup, actor admission, proximity, world, camera, save or RNG parity is claimed.",
+    "The consumed failure was injected at the real DialoguePresentation.receive clear edge; no native clear failure was observed.",
+    "Committed quest/stage requests remain diagnostics, not a recovered quest receiver.",
+    "C162 scale1 full-field GUI envelope remains unexecuted; desktop operations stay paused for this run.",
+    "No Tk or live viewer was launched in this iteration."
+  ]
+}

@@ -99,7 +99,9 @@ FLOORS = {
     'test_placed_dialogue.py': 37,
     # Iteration1662: the ordinary foreground-free placed terminal (authored
     # page, committed write, inspect join, refusals, publication-fault retry).
-    'test_placed_terminal.py': 42,
+    # Iteration1727 adds the fallible-retirement transaction: a refused clear
+    # must keep the exact transition retryable, plus the synthetic initial-end.
+    'test_placed_terminal.py': 46,
     # Iteration1669: the bounded guardian progress checkpoint (explicit save at a
     # closed boundary, strict resource/session-bound resume, named refusals).
     'test_placed_checkpoint.py': 24,

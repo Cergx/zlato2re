@@ -503,6 +503,7 @@ class PlacedSession:
 
     # -- same-level speaker selection -------------------------------------
     def _snapshot_transition(self):
+        """Retain live handles; prepared transitions replace their effects."""
         return {
             'target': self.target,
             'entry_point': self.entry_point,
@@ -512,8 +513,8 @@ class PlacedSession:
             'last_clear_header': self.last_clear_header,
             'presentation': self.presentation,
             'delivery': self.delivery,
-            'committed': dict(self.committed),
-            'quest_requests': list(self.quest_requests),
+            'committed': self.committed,
+            'quest_requests': self.quest_requests,
             'hero_owner': self.hero_owner,
             'last_reply': self.last_reply,
             'resumed': self.resumed,
@@ -578,14 +579,16 @@ class PlacedSession:
             raise PlacedSessionRefused('a page is already open')
         candidate = self._evaluate(dict(self.committed))
         if candidate is None:
-            # No page AND no effects: the graph ended without anything to show.
-            self.closed_view = {'kind': 'closed_without_page'}
+            closed = {'kind': 'closed_without_page'}
             self._retire()
-            return self.closed_view
+            self.closed_view = closed
+            return closed
         if candidate.get('kind') == 'placed_close':
-            self.closed_view = candidate
-            self._commit(candidate)
+            committed, requests = self._effects_after(candidate)
             self._retire()
+            self.committed = committed
+            self.quest_requests = requests
+            self.closed_view = candidate
             return candidate
         self.view = self._publish(candidate)
         self.closed_view = None
@@ -601,51 +604,40 @@ class PlacedSession:
                 % (key, ', '.join(str(k) for k in offered)))
         reentry = placed_dialogue.choose_placed_reply(self.view, key)
         candidate = self._evaluate(reentry)
-        committed_before = dict(self.committed)
-        owner_before = self.hero_owner
-        # Preparation is private: an unsupported item template/source refuses
-        # before any publication or commit can move the live owner.
-        owner_after = self._owner_after_item_commands(candidate)
-        try:
-            if candidate is None:
-                self.closed_view = {'kind': 'closed_without_page'}
-                self.view = None
-                self._retire()
-                self.last_reply = key
-                return self.closed_view
-            if candidate.get('kind') == 'placed_close':
-                self.closed_view = candidate
-                self._commit(candidate)
-                self.hero_owner = owner_after
-                self._retire()
-                self.view = None
-                self.published = None
-                self.last_reply = key
-                return candidate
-            published = self._publish(candidate)
-            # A page transition can carry its own writes; they are accepted
-            # effects of this transition, so they are committed HERE, once,
-            # rather than only when some later reply happens to close.
-            self._commit(published)
-            self.hero_owner = owner_after
-            self.view = published
+        if candidate is None:
+            closed = {'kind': 'closed_without_page'}
+            self._retire()
+            self.view = None
+            self.closed_view = closed
             self.last_reply = key
-            return published
-        except Exception:
-            # The transaction failed: restore exactly what was published and
-            # committed, then let the caller refuse.
-            self.committed = committed_before
-            self.hero_owner = owner_before
-            raise
+            return closed
+        # Every fallible effect/owner preparation precedes the publication edge.
+        # A refusal therefore leaves the live containers and handles untouched.
+        owner = self._owner_after_item_commands(candidate)
+        committed, requests = self._effects_after(candidate)
+        if candidate.get('kind') == 'placed_close':
+            self._retire()
+            self.view = None
+            self.closed_view = candidate
+        else:
+            self.view = self._publish(candidate)
+        self.committed = committed
+        self.quest_requests = requests
+        self.hero_owner = owner
+        self.last_reply = key
+        return candidate
 
-    def _commit(self, view):
-        """Apply the reply's returned writes ONCE to the live session."""
+    def _effects_after(self, view):
+        """Prepare accepted writes/diagnostics without editing live containers."""
+        committed = dict(self.committed)
+        requests = list(self.quest_requests)
         for name, value in view.get('state_writes') or ():
-            self.committed[name] = value
+            committed[name] = value
         for request in view.get('deferred_commands') or ():
             item = dict(request)
-            if item not in self.quest_requests:
-                self.quest_requests.append(item)
+            if item not in requests:
+                requests.append(item)
+        return committed, requests
 
     def _retire(self, dismissed=False):
         """Retire the shared delivery/presentation for the finished page.

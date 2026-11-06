@@ -392,10 +392,21 @@ These JSON files restore the supported owner/committed session only, not the
 native world. Native proximity, actor identity, RNG and save parity are unclaimed.
 Dismissal and authored closure retire both the shared delivery and presentation
 with the same clear header, keeping their generation caches synchronized.
+The shared transaction now prepares every fallible effect first (accepted
+writes, deferred requests, prepared owner) and calls the fallible clear before
+installing any of them, so a `retirement did not clear the presentation`
+refusal leaves the page, closed kind, owner, overrides, request diagnostics,
+delivery/presentation handles and the selected checkpoint exactly unchanged; the
+same ordinary command then retries in the same process and closes once.
 Iteration1726 exercised real gated writers and separate fresh readers at fitted
 1024x768 and512x384: exact item532 details, walk/reentry, changed-state Load,
 publication-fault retry and visible Quit with no Tk timers left. Fresh readers
 did not replay7629 and accepted a new authored change after restoration.
+Iteration1727 reproduced the earlier premature-mutation defect in
+foreground-free children (commander close leaked the closed kind, the
+effectless end dropped its page before retiring, and the P551 close appended
+both diagnostic requests before refusing) and re-ran the same four routes
+after the repair under 11 guarded desktop entry points.
 Save/Load refuse open pages, visible inventory, foreign speaker profiles and
 live quest/stage requests that schema3 cannot represent. These requests remain
 diagnostics, not a recovered native quest receiver or general world-save state.
