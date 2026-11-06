@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C162",
+  "final_revision": 1,
+  "status": "partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "iteration_range": [
+    1724,
+    1726
+  ],
+  "cycle_started_iterations": 3,
+  "cycle_started_iteration_ids": [
+    1724,
+    1725,
+    1726
+  ],
+  "final_interval_iterations": 3,
+  "final_interval_iteration_ids": [
+    1724,
+    1725,
+    1726
+  ],
+  "unused_ceiling_starts": 7,
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "archived_plan": "reviews/archive/RE-C162/task-plan-r1.md",
+  "archived_plan_sha256": "efba845cf434d0052c7060ab7c4ef7c78f86d15605dba93dfc466b1b14700f59",
+  "archived_reports": "reviews/archive/RE-C162/iteration-reports.md",
+  "archived_reports_sha256": "82a08deb6a3f7c285af5e251ae4720496891498572d4632861727b5fd82f20ca",
+  "canonical_reports": [
+    {
+      "iteration": 1724,
+      "iteration_id": "Iteration1724",
+      "cycle_id": "RE-C162",
+      "outcome": "partial",
+      "body_sha256": "4d672625fb01b04fd6f7fff14965ee67d9b65b763c6ef8610725bba2921f1339"
+    },
+    {
+      "iteration": 1725,
+      "iteration_id": "Iteration1725",
+      "cycle_id": "RE-C162",
+      "outcome": "partial",
+      "body_sha256": "6e0256a24ee3517b38af4e0c2ef40c1b25ed0b6404cc7532f41109ce6c3b1ded"
+    },
+    {
+      "iteration": 1726,
+      "iteration_id": "Iteration1726",
+      "cycle_id": "RE-C162",
+      "outcome": "partial",
+      "body_sha256": "2c951f0214915f5cfbfa660064ff37a2f1123aeaaad6f5259f3067cf22aa2d1b"
+    }
+  ],
+  "review": "reviews/review-RE-C162-r1.md",
+  "review_sha256": "ede17d9593bf13bfea3f2030e5c60c1a58d7f5d7701dcd5a10237b54698fc7cb",
+  "closure": "reviews/archive/RE-C162/closure.json",
+  "closure_sha256": "ae5b88535dbc627e879961a00cab0cf2c0358b8c3575d19b82b7f0ac567a6d3c",
+  "transition_receipt": "reviews/transitions/RE-C162-r1-to-RE-C163.receipt.json",
+  "capture": [
+    "evidence/product-iteration-1724.json",
+    "evidence/product-iteration-1725.json",
+    "evidence/product-iteration-1726.json",
+    "runs/iteration1726-c162-gui/acceptance-summary.json",
+    "runs/iteration1726-c162-gui/joined-four-process-summary.json",
+    "runs/iteration1726-c162-gui/desktop-safety-stop.json",
+    "reviews/archive/RE-C162/reviewer-verification.json"
+  ],
+  "activation_gate": "Parent authentic bridge verification, verify-transition/activate C163, then ONE verified existing @task C162 reporter and acknowledgement BEFORE1727; reviewer dispatches nobody.",
+  "recorded_utc_source": "Fresh parent-clock UTC ISO8601 sampled immediately before reporter dispatch; use supplied value verbatim, not archive close time.",
+  "ownership": "RESULTS_RU/reporter artifacts only; no STATE/status/plans/code/tests/evidence/runtime/agents.",
+  "required_report_content": [
+    "C162 CLOSED PARTIAL finalr1, canonical PARTIAL1724–1726 preserved,3/10/final interval3/4/seven unused ceiling starts; original groups1/2 supported and full groups3/4 incomplete, not a narrowed completed verdict.",
+    "1724 extracted shared PlacedSession for terminal and existing graphical l10_1; terminal Tk-import refusal remains.1725 fixed stale retirement presentation with failing-before/passing-after regression.1726 adds actual consumer evidence, no new product code.",
+    "Both fitted1024x768/512x384 writers21616/22136 choose actual offered7629 from7807, show8390, exact packaged sword532 name/details and SAME812/1000+532/1. Ordinary dismissal/seven-step away/back/reentry retains owner; no duplicate grant.",
+    "Both writers Save, authored7628/7632 changes L12_Colonel_povtor=1, ordinary same-window Load restores saved{} and owner; distinct readers6240/16092 resume schema3 without7629 and make a new authored change. All four81-entry pre/post maps match; same1583-byte checkpoint6dd630…0aa0d.",
+    "Both-scale primary disabled active/away pairs and publication fault/exact-callable-before-same-visible-reply retry supported. Scale2 PID22068 has nine full-field state/file refusal pairs, publication equality except declared placed_error, exact selected-file restore before ordinary Load retry,28 session/86 GUI/3 player/1 viewport fields with declared opaque handles. All five visible Quit/root/mainloop/timer teardown records agree.",
+    "Scale2 ordinary233-step walk to P548(32,52), offered8391/7815/7818/7819/7820/7822 produces two L10_grifons request diagnostics;233-step return/reentry commander then enabled Save and Load refuse representability unchanged. Diagnostic requests do NOT recover quest receiver or complete C158.",
+    "Scale1 FULL-FIELD supplement never launched: guarded cooldown LastInputInfo486137000→486198000, zero new window/focus/input/capture, producer attribution unavailable. Original missing evidence stays missing. No automatic desktop retry for this run or mode/STOP/owner/role mutation.",
+    "Calculated PORT_ONLY only; no native startup/admission/proximity/actor/world/camera/save/RNG parity, item actions, quest receiver or ending. C155/C156/C159/C160/C161 COMPLETED and C157/C158 PARTIAL unchanged; project incomplete. Optimization UNMEASURED; prior terminal44/checkpoint24 are1725 parent results and inherited full-suite timeout is not a pass.",
+    "Distinct C163r1/G1/N3 baseline/review1726 next1727/by1729 selects BACKGROUND-ONLY shared authored close/retirement atomicity: reproduce source-identified risk, repair actual incomplete transaction, ordinary same-child fault/restoration/retry and owner/nonempty overrides Save/fresh reader. Planned, not implemented; runtime defect remains inference until reproduced. It does not replace C162 scale1 evidence or reopen C157/C158. No user help needed; optional UA-C023-ATTACH deferred, UA-OMO-VERSION fulfilled."
+  ],
+  "suggested_user_check": "No desktop check in this paused run. Optional future manual PORT_ONLY GUI check requires independently permitted desktop availability; no action is prerequisite for selected background work."
+}

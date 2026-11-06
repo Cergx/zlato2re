@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "transition_id": "RE-C162-r1-to-RE-C163",
+  "closed_cycle": "RE-C162",
+  "next_cycle": "RE-C163",
+  "decision": "close_partial",
+  "baseline_iteration": 1723,
+  "review_baseline": 1723,
+  "N": 4,
+  "preserved_iterations": [
+    1724,
+    1725,
+    1726
+  ],
+  "canonical_outcomes": {
+    "1724": "partial",
+    "1725": "partial",
+    "1726": "partial"
+  },
+  "preimages": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "archive": "reviews/archive/RE-C162/task-plan-r1.md",
+      "sha256": "efba845cf434d0052c7060ab7c4ef7c78f86d15605dba93dfc466b1b14700f59"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "archive": "reviews/archive/RE-C162/iteration-reports.md",
+      "sha256": "82a08deb6a3f7c285af5e251ae4720496891498572d4632861727b5fd82f20ca"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "archive": "reviews/archive/RE-C162/global-plan-before-close.md",
+      "sha256": "96db92b263a89740a06462f5b677eb66c18ae7501e9938ff2e756bd804d7e29d"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "archive": "reviews/archive/RE-C162/user-actions-before-close.md",
+      "sha256": "26e8633e13f6f34903b38aaf8c5456d8ccd0080dd269de7e6a6c727467d6ca21"
+    }
+  ],
+  "workflow_status_sha256": "83b4981d8b603f93382fe1ea183fd18db2798b1c95aefefa88b0a07c11648e91",
+  "state_sha256": "b1087ffc34d202fc495ab5491dfc4a15f206e1bf8ea3c52aa3dda6b0659c5f8c",
+  "safety": "No further Tk/focus/input/capture in this run; preserve mode, STOP, ownership and standing authorization. Successor background-safe only.",
+  "recorded_utc": "2026-11-06T21:17:39.776540+00:00"
+}

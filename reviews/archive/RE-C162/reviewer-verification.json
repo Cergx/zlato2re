@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C162",
+  "scope": "Offline retained-artifact and workflow verification only; no runtime/tests/build/capture/input",
+  "result_files": [
+    {
+      "name": "writer1",
+      "path": "runs\\iteration1726-c162-gui\\actual-input\\attempt-92f44c72483343ba8ce3fc43d39111b4\\result.json",
+      "pid": 21616,
+      "scale": 1,
+      "role": "writer",
+      "keys_delivered": 25,
+      "clicks_delivered": 8,
+      "wheels_delivered": 37,
+      "sha256": "123c9df605176cb57a264d4ed72854ae37123467a782614439af1d069693cced"
+    },
+    {
+      "name": "reader1",
+      "path": "runs\\iteration1726-c162-gui\\actual-input\\attempt-cc2466400abe46988057bf906f3c0e38\\result.json",
+      "pid": 6240,
+      "scale": 1,
+      "role": "reader",
+      "keys_delivered": 5,
+      "clicks_delivered": 2,
+      "wheels_delivered": 37,
+      "sha256": "5a7648f14616c7eca8f7f1aece0d9e8e02c56222d633d63441c2257809ce86f2"
+    },
+    {
+      "name": "writer2",
+      "path": "runs\\iteration1726-c162-gui\\actual-input\\attempt-ae54c7213b424055b99e401a2e439803\\result.json",
+      "pid": 22136,
+      "scale": 2,
+      "role": "writer",
+      "keys_delivered": 25,
+      "clicks_delivered": 8,
+      "wheels_delivered": 1,
+      "sha256": "f65162601c0117d46ca8a98de6b5b8e1d9641a30f2735178231d54752cecaf13"
+    },
+    {
+      "name": "reader2",
+      "path": "runs\\iteration1726-c162-gui\\actual-input\\attempt-e8e0353fdeb247b49a6102ab80836e1c\\result.json",
+      "pid": 16092,
+      "scale": 2,
+      "role": "reader",
+      "keys_delivered": 5,
+      "clicks_delivered": 2,
+      "wheels_delivered": 1,
+      "sha256": "90818746813f4d0d92dee55742815d787b6c6082930f319b0f34eb7e626b1998"
+    },
+    {
+      "name": "full_refusals2",
+      "path": "runs\\iteration1726-c162-gui\\actual-input\\attempt-9b0cae68aa804fbfaf77cee734b9c982\\result.json",
+      "pid": 22068,
+      "scale": 2,
+      "role": "fresh earned-owner reader plus authored refusal route",
+      "keys_delivered": 486,
+      "clicks_delivered": 6,
+      "sha256": "d137112463c7a97b6ecca58b296e535c00d7748003b55d463f84f1da8990f0f2"
+    }
+  ],
+  "result_hashes_match": true,
+  "primary_four_pre_post_maps_equal": true,
+  "primary_pins_match_current_files": true,
+  "primary_pin_count": 81,
+  "supplement_pre_post_maps_equal": true,
+  "supplement_pin_count": 84,
+  "supplement_contains_primary_map": true,
+  "four_primary_disabled_pairs_per_writer_equal": true,
+  "two_primary_publication_pairs_equal": true,
+  "writer_authored_change_then_load_restoration_joined": true,
+  "two_distinct_reader_no_replay_continuations_joined": true,
+  "supplement_nine_state_file_pairs_equal": true,
+  "supplement_publication_equal_except_declared_placed_error": true,
+  "whole_exposed_fields": {
+    "session": 28,
+    "viewer_state": 86,
+    "player": 3,
+    "viewport": 1
+  },
+  "all_five_clean_visible_quit_records": true,
+  "supplement_route_observed_steps": 466,
+  "native_quest_receiver_recovered": false,
+  "scale1_full_field_supplement_executed": false,
+  "archive_preimages_equal": true,
+  "historical_bytes_preserved_as_suffix": true,
+  "canonical_iterations": [
+    1724,
+    1725,
+    1726
+  ],
+  "canonical_outcomes": [
+    "partial",
+    "partial",
+    "partial"
+  ],
+  "recorded_utc": "2026-11-06T21:17:39.776540+00:00"
+}

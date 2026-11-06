@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C162",
+  "final_revision": 1,
+  "status": "partial",
+  "outcome": "Both-scale shared graphical earned/restored owner continuation is observed, but original full both-scale refusal/recovery envelope is incomplete: scale1 full-field supplementary launch refused before Tk after new input. Close honestly PARTIAL; no acceptance narrowing or automatic desktop retry.",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1723,
+  "review_baseline": 1723,
+  "review_budget": 4,
+  "iteration_range": [
+    1724,
+    1726
+  ],
+  "cycle_started_iterations": 3,
+  "cycle_started_iteration_ids": [
+    1724,
+    1725,
+    1726
+  ],
+  "counted_iterations": 3,
+  "final_interval_iterations": 3,
+  "final_interval_iteration_ids": [
+    1724,
+    1725,
+    1726
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 7,
+  "durable_starts": [
+    {
+      "iteration": 1724,
+      "iteration_id": "Iteration1724",
+      "cycle_id": "RE-C162",
+      "started_utc": "2026-11-06T18:59:39.508381+00:00"
+    },
+    {
+      "iteration": 1725,
+      "iteration_id": "Iteration1725",
+      "cycle_id": "RE-C162",
+      "started_utc": "2026-11-06T20:22:50.181648+00:00"
+    },
+    {
+      "iteration": 1726,
+      "iteration_id": "Iteration1726",
+      "cycle_id": "RE-C162",
+      "started_utc": "2026-11-06T20:48:08.619229+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1724,
+      "iteration_id": "Iteration1724",
+      "cycle_id": "RE-C162",
+      "outcome": "partial",
+      "body_sha256": "4d672625fb01b04fd6f7fff14965ee67d9b65b763c6ef8610725bba2921f1339"
+    },
+    {
+      "iteration": 1725,
+      "iteration_id": "Iteration1725",
+      "cycle_id": "RE-C162",
+      "outcome": "partial",
+      "body_sha256": "6e0256a24ee3517b38af4e0c2ef40c1b25ed0b6404cc7532f41109ce6c3b1ded"
+    },
+    {
+      "iteration": 1726,
+      "iteration_id": "Iteration1726",
+      "cycle_id": "RE-C162",
+      "outcome": "partial",
+      "body_sha256": "2c951f0214915f5cfbfa660064ff37a2f1123aeaaad6f5259f3067cf22aa2d1b"
+    }
+  ],
+  "review_path": "reviews/review-RE-C162-r1.md",
+  "review_sha256": "ede17d9593bf13bfea3f2030e5c60c1a58d7f5d7701dcd5a10237b54698fc7cb",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C162/task-plan-r1.md",
+      "sha256": "efba845cf434d0052c7060ab7c4ef7c78f86d15605dba93dfc466b1b14700f59"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C162/iteration-reports.md",
+      "sha256": "82a08deb6a3f7c285af5e251ae4720496891498572d4632861727b5fd82f20ca"
+    }
+  ],
+  "accepted_groups": {
+    "1": "supported at calculated scope",
+    "2": "supported",
+    "3": "partial: functional persistence observed; complete refusal boundary scale1 absent",
+    "4": "partial: complete both-scale exposed-state envelope absent"
+  },
+  "missing_original_requirements": [
+    "Scale1 supplementary whole-exposed-session/presentation/owner/checkpoint refusal pairs for applicable unsettled/active/foreign-profile/file/diagnostic state",
+    "Scale1 full-field publication recovery observation; existing selected-field primary publication fault/retry is retained, not promoted"
+  ],
+  "capture_paths": [
+    "evidence/product-iteration-1724.json",
+    "evidence/product-iteration-1725.json",
+    "evidence/product-iteration-1726.json",
+    "runs/iteration1726-c162-gui/acceptance-summary.json",
+    "runs/iteration1726-c162-gui/joined-four-process-summary.json",
+    "runs/iteration1726-c162-gui/desktop-safety-stop.json"
+  ],
+  "reviewer_verification_path": "reviews/archive/RE-C162/reviewer-verification.json",
+  "reviewer_verification_sha256": "7fde267b365992677a343d742e1e6a4a0089b35e1d011f3398209ec92e22fe44",
+  "unchanged_prior_verdicts": {
+    "RE-C155": "completed",
+    "RE-C156": "completed",
+    "RE-C157": "partial",
+    "RE-C158": "partial",
+    "RE-C159": "completed",
+    "RE-C160": "completed",
+    "RE-C161": "completed"
+  },
+  "limitations": [
+    "Calculated PORT_ONLY only; no natural native startup/admission/proximity/world/camera/native-save/RNG parity",
+    "Quest requests remain diagnostics; no quest receiver or completion recovered",
+    "Desktop paused for this run; successor is foreground-free background-only",
+    "Optimization unmeasured; inherited full-suite timeout is not a pass",
+    "Source-identified successor retirement failure is inference, not reproduced by reviewer"
+  ],
+  "recorded_utc": "2026-11-06T21:17:39.776540+00:00"
+}
