@@ -21,9 +21,9 @@ can load into the generic debug mover only after an explicit user-entered
 source-pixel start; it does not restore actor identity, position, or world
 state. The viewer never writes native saves.
 `--play --checkpoint-path PATH` saves and `--play --resume-checkpoint PATH`
-supports the calculated closed Kotar l1_3 and settled RL_5 PORT_ONLY profiles.
-The project-local JSON checkpoints are resource-checked, not native saves or
-world restores.
+supports the calculated closed Kotar l1_3, settled RL_5, and original-profile
+l10_1 Hero-owner PORT_ONLY sessions. Project-local JSON checkpoints are
+resource-checked, not native saves or world restores.
 `--smoke` checks only the record-backed l1_3 checkpoints and exits without
 launching GoldenLand. `--play rl_5` runs the native-supported movement corridor
 at scale 1. Left clicks command entity1 through the captured native occupancy
@@ -51,6 +51,8 @@ from host_data import pak_data_dir
 from scene_render import (DEBUG_MARK, Player, _composite_persons,
                           load_player_bmp, render_with_player)
 from ui_font import ui_font
+from placed_session import (PlacedSession, PlacedSessionRefused,
+                            dialogue_phrase_texts, placed_session_inputs)
 
 KEYMAP = {
     'right': (1, 0),
@@ -130,22 +132,6 @@ def _pan_viewport_offset(image_size, offset, dx, dy):
     return clamp_viewport_offset(image_size, (x + dx, y + dy))
 
 
-def dialogue_phrase_texts(sdb_pak=None):
-    """The phrase table the placed overlay draws, opening the sdb pak if needed.
-
-    The PORT_ONLY l93_4 bootstrap calls `play` without an `sdb_pak`, so the
-    placed-dialogue key raised AttributeError on a None pak until the lazy open
-    below was added — found by sending the real `p` key to the real viewer
-    window, not by a unit test. Returns the pak that was used (or opened) and the
-    keyed text so the caller can keep both.
-    """
-    from pak_reader import Pak
-    from sdb_text import walk_sdb
-
-    if sdb_pak is None:
-        sdb_pak = Pak(os.path.join(pak_data_dir(), 'sdb.pak'))
-    texts = dict(walk_sdb(sdb_pak.read(r'sdb\dialogs\dialogsphrases.sdb')))
-    return sdb_pak, texts
 
 
 def placed_view_at_player_pixels(levels_pak, scripts_pak, texts, scene_name,
@@ -475,10 +461,14 @@ def _journal_keyboard_action_allowed(event, main_window, context_allowed):
 # Tk keysyms and press/release policy below remain PORT_ONLY.
 def _dialogue_digit_key_allowed(event, main_window):
     keysym = getattr(event, 'keysym', None)
+    return (isinstance(keysym, str) and keysym.casefold() in ('1', '2')
+            and _primary_key_event_allowed(event, main_window))
+
+
+def _primary_key_event_allowed(event, main_window):
+    """Unmodified key from the primary noneditable viewer surface."""
     key_state = getattr(event, 'state', None)
-    if (not isinstance(keysym, str)
-            or keysym.casefold() not in ('1', '2')
-            or not isinstance(key_state, int)
+    if (not isinstance(key_state, int)
             or key_state & ~_JOURNAL_KEY_LOCK_STATE_MASK):
         return False
     widget = getattr(event, 'widget', None)
@@ -661,15 +651,19 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if port_only_mode:
                 raise ValueError('the RL_5 checkpoint resume is not a '
                                  'port-only seed run')
+        elif scene.name.casefold() == 'l10_1':
+            resume_checkpoint_path = _project_output_dir(resume_checkpoint_path)
         elif (scene.name.casefold() != 'l1_3' or port_only_mode
                 or not dialogue_pages):
             raise ValueError('Kotar checkpoint resume is supported only on l1_3')
-        resume_checkpoint_path = _project_output_dir(resume_checkpoint_path)
+        else:
+            resume_checkpoint_path = _project_output_dir(resume_checkpoint_path)
     if checkpoint_path is None:
         checkpoint_path = os.path.join(
             _REPO, 'runs', 'port-checkpoints',
             'rl5-v1.json' if scene.name.casefold() == 'rl_5'
-            else 'kotar-l1_3-v1.json')
+            else ('l10_1-owner-v1.json' if scene.name.casefold() == 'l10_1'
+                  else 'kotar-l1_3-v1.json'))
     if dialogue_pages and not port_only_mode:
         checkpoint_path = _project_output_dir(checkpoint_path)
     rl5_checkpoint_slot_paths = None
@@ -699,6 +693,21 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         steps = (REACH + 24) // Player.STEP
         start = (port_only_seed['x'] + steps * Player.STEP,
                  port_only_seed['y'])
+
+    placed_session = None
+    if port_only_mode and scene.name.casefold() == 'l10_1':
+        if levels_pak is None or scripts_pak is None:
+            raise ValueError('l10_1 placed play requires level and script packages')
+        from pak_reader import Pak
+        if sdb_pak is None:
+            sdb_pak = Pak(os.path.join(pak_data_dir(), 'sdb.pak'))
+        checkpoint_path = _project_output_dir(checkpoint_path)
+        placed_session = PlacedSession(
+            level='l10_1', target=(210, 125), levels_pak=levels_pak,
+            scripts_pak=scripts_pak, sdb_pak=sdb_pak)
+        placed_session.checkpoint_path = checkpoint_path
+        if resume_checkpoint_path is not None:
+            placed_session.resume(resume_checkpoint_path)
 
     travel_edge = None
     if scene.name.casefold() in ('l1_3', 'l3_1') and levels_pak is not None:
@@ -854,6 +863,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'kotar_dismiss_button': [], 'kotar_dismiss_epoch': None,
         'port_only_active': False, 'port_only_speaker': None, 'walking': False,
         'placed_view': None, 'placed_error': None,
+        'placed_session': placed_session,
         'scene_changed': False, 'travel_status': None,
         'inventory_visible': False, 'inventory_panel': None,
         'inventory_items_pak': None,
@@ -861,7 +871,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         'inventory_inspection_rows': None,
         'inventory_inspection_selection': None,
         'inventory_inspection_buttons': [],
-        'current_person_owner': current_person_owner,
+        'current_person_owner': (placed_session.hero_owner
+                                 if placed_session is not None else
+                                 current_person_owner),
         'script_state': (resumed_session.script_state
                          if resumed_session is not None else {}),
         'current_quests': current_quests,
@@ -963,7 +975,7 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             if journal_control is not None:
                 journal_hud_rect = rect_of(journal_control)
     display_fit_mode = (
-        movement is None and scene.name.casefold() == 'l1_3')
+        movement is None and scene.name.casefold() in ('l1_3', 'l10_1'))
     journal_hint_source_path = sdb_pak_path
     if journal_hud_rect is not None and journal_hint_source_path is None:
         journal_hint_source_path = os.path.join(pak_data_dir(), 'sdb.pak')
@@ -1188,7 +1200,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
     dialogue_notice_label = None
     if port_only_mode:
         status_label = tkinter.Label(
-            details_parent if display_fit_mode else root,
+            primary_controls_frame if placed_session is not None else
+            (details_parent if display_fit_mode else root),
             text=('PORT_ONLY/UNSUPPORTED: arrow movement, the 96px proximity '
                   'trigger, placement-to-text join, and nearest-person '
                   'speaker label are heuristics; native dialogue display and '
@@ -1321,15 +1334,20 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         person_owner = state['current_person_owner']
         current = (person_owner.current_owner
                    if person_owner is not None else None)
+        bootstrap = (
+            'Packaged Hero fill and authored grant; PORT_ONLY seed%d. '
+            'Schema3 restores this owner/session only, not player/camera/world.\n'
+            % placed_session.seed if placed_session is not None else
+            'Native-backed fill/grant; PORT_ONLY seed1/zero-reset bootstrap.\n')
         current_text = (
             'Calculated Hero current owner: %d money; %d item records.\n'
-            'References/amounts: %s.\n'
-            'Native-backed fill/grant; PORT_ONLY seed1/zero-reset bootstrap.\n'
-            'Native RNG sequence, visible actor identity, item actions, '
-            'quest completion and persistence remain unsupported.\n'
+            'References/amounts: %s.\n%s'
+            'Native RNG sequence, visible actor identity, item actions and '
+            'quest completion remain unsupported.\n'
             % (current.money, len(current.items),
                ', '.join('%d/%d' % (item.item_reference, item.amount)
-                         for item in current.items)) if current is not None else '')
+                         for item in current.items), bootstrap)
+            if current is not None else '')
         wallet = state['saved_wallet']
         if wallet is None:
             wallet_text = ('Wallet unavailable: choose a save slot and load '
@@ -1388,9 +1406,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 sdb_pak, item.kind, item.item_reference)
         except (KeyError, OSError, ValueError):
             try:
-                from item_catalog import resolve_item_display_name
-                name = resolve_item_display_name(
-                    sdb_pak, item.kind, item.item_reference).text
+                from item_catalog import packaged_item_name
+                name = packaged_item_name(sdb_pak, item.item_reference)
             except (KeyError, OSError, ValueError):
                 name = None
             # The native-confirmed detail covers two pinned tuples only, so
@@ -1403,9 +1420,9 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
                 packaged_description = None
             message = (
                 'PORT_ONLY current-owner selection\n%s\n%s\n%s\n'
-                'No packaged inspection description is supported for this '
-                'record; item use/equip semantics remain unsupported.'
-                % ((name + '\n') if name else '',
+                'Packaged text is PORT_ONLY, not native inspection parity; '
+                'item use/equip semantics remain unsupported.'
+                % ((name + '\n(packaged name)\n') if name else '',
                    (packaged_description + '\n(packaged description)\n')
                    if packaged_description else '',
                    raw))
@@ -3232,6 +3249,18 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             scene.name, state, presentation)
 
     def refresh_checkpoint_button():
+        if scene.name.casefold() == 'l10_1' and state.get('placed_session') is not None:
+            session = state['placed_session']
+            ready = placed_action_refusal(closed=True, original=True) is None
+            if checkpoint_button is not None:
+                checkpoint_button.configure(
+                    state='normal' if ready and session.hero_owner is not None else 'disabled',
+                    text='Save Hero session (PORT_ONLY)')
+            if checkpoint_load_button is not None:
+                checkpoint_load_button.configure(
+                    state='normal' if ready else 'disabled',
+                    text='Load Hero session (PORT_ONLY)')
+            return
         if scene.name.casefold() == 'rl_5':
             if checkpoint_button is not None:
                 rl5_enabled = rl5_checkpoint_ready()
@@ -3673,6 +3702,102 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         refresh()
         refresh_scene_overview()
 
+
+    def placed_action_refusal(*, closed=False, original=False):
+        """Admission from actual viewer state; no player repositioning."""
+        if (state['done'] or state['scene_changed'] or state['walking']
+                or state['inventory_visible'] or player is None):
+            return 'requires a settled current scene with inventory hidden'
+        if any(state[name] is not None for name in (
+                'quest_window', 'global_map_window', 'trade_window',
+                'save_window', 'save_scene_window', 'spell_window',
+                'saved_owner_items_window', 'scene_overview_window')):
+            return 'close secondary windows first'
+        session = state['placed_session']
+        if session is None or scene.name.casefold() != session.level.casefold():
+            return 'the shared placed session does not match the current scene'
+        if closed and (session.view is not None or state['placed_view'] is not None):
+            return 'dismiss the open page first'
+        if original:
+            if session.identity() != {
+                    'level': 'l10_1', 'target': [210, 125],
+                    'area_key': 'RL_5', 'seed': 12345}:
+                return 'return to the original l10_1 commander profile'
+            try:
+                row = placed_person_near_player()
+            except Exception as exc:
+                return 'commander source refused: %s' % exc
+            if row is None or tuple(row[1]) != (210, 125):
+                return 'walk back within commander reach before Save/Load'
+        return None
+
+    def placed_person_near_player():
+        from placed_dialogue import nearest_placed_person
+        from scene_render import PERSON_UNIT
+        from sef_text import level_inhabitants
+        return nearest_placed_person(
+            level_inhabitants(levels_pak, scene.name),
+            (int(player.x) // PERSON_UNIT[0], int(player.y) // PERSON_UNIT[1]),
+            max_distance=6)
+
+    def save_placed_session():
+        session = state.get('placed_session')
+        if session is None:
+            return
+        reason = placed_action_refusal(closed=True, original=True)
+        if reason:
+            checkpoint_status_label.configure(text='Save refused: %s.' % reason)
+            return
+        try:
+            saved = session.save(checkpoint_path)
+        except Exception as exc:
+            checkpoint_status_label.configure(
+                text='Save refused; live session unchanged: %s' % exc)
+            return
+        checkpoint_status_label.configure(
+            text='Saved %d-byte calculated l10_1 Hero session to %s '
+                 '(PORT_ONLY; not a native save).'
+                 % (saved['bytes'], saved['path']))
+        refresh_checkpoint_button()
+
+    def load_placed_session():
+        session = state.get('placed_session')
+        if session is None:
+            return
+        reason = placed_action_refusal(closed=True, original=True)
+        if reason:
+            checkpoint_status_label.configure(text='Load refused: %s.' % reason)
+            return
+        try:
+            session.resume(checkpoint_path)
+        except Exception as exc:
+            checkpoint_status_label.configure(
+                text='Load refused; live l10_1 session unchanged: %s' % exc)
+            return
+        state['current_person_owner'] = session.hero_owner
+        state['placed_view'] = None
+        checkpoint_status_label.configure(
+            text='Loaded calculated l10_1 Hero session from %s (PORT_ONLY; '
+                 'not a native save).' % checkpoint_path)
+        refresh_checkpoint_button()
+        refresh()
+
+    def dismiss_placed_page():
+        if placed_session is not None:
+            try:
+                reason = placed_action_refusal()
+                if reason:
+                    raise PlacedSessionRefused(reason)
+                placed_session.dismiss()
+            except Exception as exc:
+                state['placed_error'] = str(exc)
+                set_port_status('Dismiss refused: %s' % exc)
+                return
+            state['current_person_owner'] = placed_session.hero_owner
+        state['placed_view'] = None
+        state['placed_error'] = None
+        set_port_status('PORT_ONLY placed dialogue dismissed')
+        refresh()
 
     def save_kotar_checkpoint():
         if not kotar_checkpoint_ready():
@@ -4232,6 +4357,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
     def quit_viewer():
         state['done'] = True
+        nonlocal fitted_display_refresh_id
+        if fitted_display_refresh_id is not None:
+            root.after_cancel(fitted_display_refresh_id)
+            fitted_display_refresh_id = None
         refresh_calculated_clock_controls()
         after_id = state.get('clock_after_id')
         if after_id is not None:
@@ -4334,6 +4463,10 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
     def run_port_only_approach():
         if not port_only_mode or state['walking']:
+            return
+        if placed_session is not None:
+            set_port_status('Use ordinary arrow steps; commander admission uses '
+                            'the current player position, not the placement replay.')
             return
         path, hit = walk_from_outside_reach(scene, port_only_seed)
         if not path or hit is None:
@@ -4455,6 +4588,36 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if not port_only_mode or player is None or scene is None:
             set_port_status('placed dialogue needs the PORT_ONLY level viewer')
             return
+        if state.get('placed_session') is not None:
+            try:
+                reason = placed_action_refusal(closed=True)
+                if reason:
+                    raise PlacedSessionRefused(reason)
+                row = placed_person_near_player()
+                if row is None:
+                    raise PlacedSessionRefused('nobody is placed within reach')
+                view = placed_session.select_speaker(*row[1])
+            except Exception as exc:
+                state['placed_error'] = str(exc)
+                set_port_status('placed dialogue: %s' % exc)
+                refresh()
+                return
+            if placed_session.view is None:
+                state['placed_view'] = None
+                set_port_status('placed dialogue: the authored conversation closed')
+                refresh()
+                return
+            state['placed_view'] = placed_session.view
+            state['placed_error'] = None
+            state['current_person_owner'] = state['placed_session'].hero_owner
+            audio_note = play_view_audio(view)
+            set_port_status(
+                'PORT_ONLY placed dialogue: %s (%s), page %d, %d replies. '
+                'Digits choose a reply; Escape dismisses.%s'
+                % (view['display_name'], view['person_id'], view['phrase_key'],
+                   len(view['reply_keys']), audio_note))
+            refresh()
+            return
         try:
             rows, counts = configured_area_save_inputs('RL_5')
             values = {name: value for name, value, _flags in rows}
@@ -4499,6 +4662,33 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         if view is None or not 1 <= number <= len(view['reply_keys']):
             return False
         selected = view['reply_keys'][number - 1]
+        if state.get('placed_session') is not None:
+            try:
+                reason = placed_action_refusal()
+                if reason:
+                    raise PlacedSessionRefused(reason)
+                if view is not placed_session.view:
+                    raise PlacedSessionRefused('the displayed page is stale')
+                next_view = placed_session.choose(selected)
+                state['current_person_owner'] = placed_session.hero_owner
+            except Exception as exc:
+                state['placed_error'] = str(exc)
+                set_port_status('placed dialogue: %s' % exc)
+                refresh()
+                return True
+            if placed_session.view is None:
+                state['placed_view'] = None
+                set_port_status('placed dialogue: the reply closed the conversation')
+            else:
+                state['placed_view'] = placed_session.view
+                state['placed_error'] = None
+                audio_note = play_view_audio(next_view)
+                set_port_status(
+                    'PORT_ONLY placed dialogue: page %d, %d replies%s'
+                    % (next_view['phrase_key'], len(next_view['reply_keys']),
+                       audio_note))
+            refresh()
+            return True
         try:
             reentry = placed_dialogue.choose_placed_reply(view, selected)
             rows, counts = configured_area_save_inputs('RL_5')
@@ -4602,7 +4792,8 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
 
     def on_key(event):
         key = (event.keysym or '').lower()
-        if display_fit_mode and key == _JOURNAL_KEYSYM:
+        if (display_fit_mode and scene.name.casefold() == 'l1_3'
+                and key == _JOURNAL_KEYSYM):
             if _journal_keyboard_action_allowed(
                     event, root, journal_action_context_allowed()):
                 # Open/raise only; open_quest_journal reuses the existing window.
@@ -4610,12 +4801,17 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             # In fitted l1_3, refused J input must not fall through to PAN_KEYMAP.
             return 'break'
         if state['placed_view'] is not None and key in '123456789':
+            if not _primary_key_event_allowed(event, root):
+                return 'break'
+            if key in held_dialogue_digits:
+                return 'break'
+            held_dialogue_digits.add(key)
             if choose_placed_reply_by_number(int(key)):
                 return 'break'
         if key == 'escape' and state['placed_view'] is not None:
-            state['placed_view'] = None
-            set_port_status('PORT_ONLY placed dialogue dismissed')
-            refresh()
+            if placed_session is not None and not _primary_key_event_allowed(event, root):
+                return 'break'
+            dismiss_placed_page()
             return 'break'
         if key in ('1', '2') and _dialogue_digit_key_allowed(event, root):
             if key in held_dialogue_digits:
@@ -4640,11 +4836,16 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
         elif port_only_mode and key in ('return', 'r'):
             run_port_only_approach()
         elif port_only_mode and key == 'p':
+            if placed_session is not None and not _primary_key_event_allowed(event, root):
+                return 'break'
             open_placed_here()
         elif key in PAN_KEYMAP:
             pan_dx, pan_dy = PAN_KEYMAP[key]
             pan_viewport(pan_dx * VIEWPORT_STEP, pan_dy * VIEWPORT_STEP)
         elif key in KEYMAP and movement is None and player is not None:
+            if placed_session is not None and state['placed_view'] is not None:
+                set_port_status('Dismiss the placed page before walking.')
+                return 'break'
             player.step(*KEYMAP[key])
             if port_only_mode:
                 update_port_proximity()
@@ -4961,9 +5162,32 @@ def play(scene, scale=7, out_dir=OUT_DIR, start=(2088, 1566),
             command=toggle_route_control)
         pack_content(route_control_button)
     if port_only_mode:
-        tkinter.Button(
-            details_parent, text='Run PORT_ONLY approach path',
-            command=run_port_only_approach).pack()
+        if placed_session is None:
+            tkinter.Button(
+                details_parent, text='Run PORT_ONLY approach path',
+                command=run_port_only_approach).pack()
+        if state.get('placed_session') is not None:
+            tkinter.Button(
+                primary_action_buttons, text='Open nearby person [P]',
+                command=open_placed_here).pack(side='left')
+            tkinter.Button(
+                primary_action_buttons, text='Dismiss [Esc]',
+                command=dismiss_placed_page).pack(side='left')
+            checkpoint_status_label = tkinter.Label(
+                primary_controls_frame,
+                text=('Calculated l10_1 commander session (PORT_ONLY). '
+                      'Save/Load require a closed original profile within reach; '
+                      'player/camera/world are not restored.'),
+                wraplength=max(260, frame_width))
+            checkpoint_status_label.pack()
+            checkpoint_button = tkinter.Button(
+                primary_action_buttons, text='Save Hero session (PORT_ONLY)',
+                command=save_placed_session, state='disabled')
+            checkpoint_button.pack(side='left')
+            checkpoint_load_button = tkinter.Button(
+                primary_action_buttons, text='Load Hero session (PORT_ONLY)',
+                command=load_placed_session, state='disabled')
+            checkpoint_load_button.pack(side='left')
     elif movement is None:
         kotar_button = tkinter.Button(
             primary_action_buttons if display_fit_mode else details_parent,
@@ -6073,27 +6297,6 @@ def _calculated_kotar_page(pak_levels, pak_sdb, level, nodes, source_page,
         current_person_owner, items_pak)
 
 
-PORT_ONLY_RANDOM_SEED = 12345
-"""The seed the placed-corpus measurements use, declared as PORT_ONLY.
-
-The native seed lives in the runtime thread block and is not recoverable from a
-save, so the viewer cannot read it. Every corpus pin in this project (352 pages /
-857 entry half, 269/338/0/0 reply half, 205 carried writes, ...) was measured with
-this value, so the live viewer uses it too and therefore answers what the corpus
-answers. It is a port convention, not a native value.
-"""
-
-
-def placed_session_inputs(area_key='RL_5'):
-    """`configured_session_inputs` plus the declared PORT_ONLY seed.
-
-    Without a seed every RNG reply refuses in the live viewer (`no random stream
-    source`), which the 1637 live run observed on the l93_4 guardian's reply 568.
-    """
-    from dialogue_entry import configured_session_inputs
-
-    return configured_session_inputs(area_key,
-                                     random_seed=PORT_ONLY_RANDOM_SEED)
 
 
 def effect_status_notes(view):
@@ -7444,10 +7647,10 @@ def main(argv=None):
     parser.add_argument('--output', default=OUT_DIR)
     parser.add_argument(
         '--checkpoint-path',
-        help='project-local destination for a calculated l1_3 Kotar or RL_5 checkpoint')
+        help='project-local calculated l1_3, RL_5 or l10_1 owner-session checkpoint')
     parser.add_argument(
         '--resume-checkpoint',
-        help='resume a validated PORT_ONLY l1_3 Kotar or RL_5 checkpoint')
+        help='resume a validated PORT_ONLY l1_3, RL_5 or l10_1 owner-session checkpoint')
     parser.add_argument(
         '--native-snapshot',
         help='admit a labelled captured RL_5 command-time occupancy snapshot '
@@ -7457,18 +7660,18 @@ def main(argv=None):
 
     default_level = 'l93_4' if args.slice else 'l1_3'
     level = args.level or default_level
-    default_scale = 1 if args.play and level.lower() == 'rl_5' else (7 if args.play else 4)
+    default_scale = 1 if args.play and level.lower() in ('rl_5', 'l10_1') else (7 if args.play else 4)
     scale = args.scale if args.scale is not None else default_scale
     if scale < 1:
         parser.error('--scale must be a positive integer')
     if args.resume_checkpoint is not None:
         # RE-C042: the calculated RL_5 session has its own strict PORT_ONLY
         # checkpoint profile, so the resume is admitted for it as well.
-        if not args.play or level.casefold() not in ('l1_3', 'rl_5'):
-            parser.error('--resume-checkpoint requires --play l1_3 or rl_5')
+        if not args.play or level.casefold() not in ('l1_3', 'rl_5', 'l10_1'):
+            parser.error('--resume-checkpoint requires --play l1_3, rl_5 or l10_1')
     if args.checkpoint_path is not None:
-        if not args.play or level.casefold() not in ('l1_3', 'rl_5'):
-            parser.error('--checkpoint-path requires --play l1_3 or rl_5')
+        if not args.play or level.casefold() not in ('l1_3', 'rl_5', 'l10_1'):
+            parser.error('--checkpoint-path requires --play l1_3, rl_5 or l10_1')
     if args.smoke and level.lower() != 'l1_3':
         parser.error('--smoke is pinned to the recovered l1_3 checkpoint')
     if args.native_snapshot is not None:
@@ -7491,6 +7694,17 @@ def main(argv=None):
         # from the viewer (found when l3_3/l14_1 refused to open a page).
         seed = (_approachable(scene)
                 if _port_only_eligible(level, scripts) else None)
+        if seed is not None and level.casefold() == 'l10_1':
+            from dialogue_entry import placed_person_entry
+            from scene_render import PERSON_UNIT
+            from interaction import REACH
+            entry = placed_person_entry(
+                levels, scripts, level, position=(210, 125))
+            steps = (REACH + 24) // Player.STEP
+            # Explicit PORT_ONLY player placement; the packaged speaker remains
+            # separate, and every subsequent open resolves nearest from live XY.
+            seed = {'x': entry['position'][0] * PERSON_UNIT[0] - steps * Player.STEP,
+                    'y': entry['position'][1] * PERSON_UNIT[1]}
         if seed is not None:
             # The level-wide text candidates are a HEURISTIC list used only by
             # the `r` approach path; levels whose dialogue lives in packaged
@@ -7500,7 +7714,9 @@ def main(argv=None):
             play(scene, scale, args.output,
                  port_only_seed=seed, port_only_text=text,
                  levels_pak=levels, scripts_pak=scripts,
-                 persons_pak=persons)
+                 persons_pak=persons,
+                 checkpoint_path=args.checkpoint_path,
+                 resume_checkpoint_path=args.resume_checkpoint)
         else:
             sdb = Pak(os.path.join(data, 'sdb.pak'))
             pages = _observed_kotar_pages(levels, sdb, level)

@@ -1,0 +1,678 @@
+"""Shared PORT_ONLY placed dialogue session and persistence."""
+from __future__ import annotations
+
+import json
+import os
+import sys
+
+_REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if _REPO not in sys.path:
+    sys.path.insert(0, _REPO)
+_REPLAY = os.path.dirname(os.path.abspath(__file__))
+if _REPLAY not in sys.path:
+    sys.path.insert(0, _REPLAY)
+
+from dialogue_delivery import DialogueDelivery  # noqa: E402
+from dialogue_entry import (DialogueEntryError,  # noqa: E402
+                            configured_area_save_inputs, level_person_names,
+                            placed_person_entry)
+from interaction import DialoguePresentation  # noqa: E402
+from host_data import pak_data_dir  # noqa: E402
+from inventory import (bind_fresh_hero_current_owner,  # noqa: E402
+                       initialize_fresh_hero_inventory,
+                       apply_person_item_moves, technical_item_references)
+from pak_reader import Pak  # noqa: E402
+from sef_text import level_inhabitants  # noqa: E402
+from travel import (destination_entry_point, exits_from, load_exits)  # noqa: E402
+import placed_checkpoint  # noqa: E402
+import placed_dialogue  # noqa: E402
+DEFAULT_LEVEL = 'l93_4'
+DEFAULT_TARGET = (103, 122)
+POLICY = ('PORT_ONLY calculated placed dialogue; the packaged page, replies, '
+          'carried variables and text are real. Native actor admission, '
+          'proximity, movement, timing, audio and native RNG are not claimed.')
+
+
+def dialogue_phrase_texts(sdb_pak=None):
+    """The phrase table the placed overlay draws, opening the sdb pak if needed.
+
+    The PORT_ONLY l93_4 bootstrap calls `play` without an `sdb_pak`, so the
+    placed-dialogue key raised AttributeError on a None pak until the lazy open
+    below was added — found by sending the real `p` key to the real viewer
+    window, not by a unit test. Returns the pak that was used (or opened) and the
+    keyed text so the caller can keep both.
+    """
+    from pak_reader import Pak
+    from sdb_text import walk_sdb
+
+    if sdb_pak is None:
+        sdb_pak = Pak(os.path.join(pak_data_dir(), 'sdb.pak'))
+    texts = dict(walk_sdb(sdb_pak.read(r'sdb\dialogs\dialogsphrases.sdb')))
+    return sdb_pak, texts
+
+PORT_ONLY_RANDOM_SEED = 12345
+"""The seed the placed-corpus measurements use, declared as PORT_ONLY.
+
+The native seed lives in the runtime thread block and is not recoverable from a
+save, so the viewer cannot read it. Every corpus pin in this project (352 pages /
+857 entry half, 269/338/0/0 reply half, 205 carried writes, ...) was measured with
+this value, so the live viewer uses it too and therefore answers what the corpus
+answers. It is a port convention, not a native value.
+"""
+
+
+def placed_session_inputs(area_key='RL_5'):
+    """`configured_session_inputs` plus the declared PORT_ONLY seed.
+
+    Without a seed every RNG reply refuses in the live viewer (`no random stream
+    source`), which the 1637 live run observed on the l93_4 guardian's reply 568.
+    """
+    from dialogue_entry import configured_session_inputs
+
+    return configured_session_inputs(area_key,
+                                     random_seed=PORT_ONLY_RANDOM_SEED)
+
+
+
+class PlacedSessionRefused(RuntimeError):
+    """A command the live session cannot perform; published state is unchanged."""
+
+
+class PlacedSession:
+    """One placed conversation with its committed overrides and publication."""
+
+    def __init__(self, level=DEFAULT_LEVEL, target=DEFAULT_TARGET,
+                 area_key='RL_5', pak_dir=None, publish=None,
+                 scripts_pak=None, levels_pak=None, sdb_pak=None,
+                 items_pak=None):
+        data = pak_dir or pak_data_dir()
+        self.level = level
+        self.target = tuple(target)
+        self.levels = levels_pak or Pak(os.path.join(data, 'levels.pak'))
+        # The paks are injectable so a test can prove the missing-source refusal
+        # without touching the configured archives.
+        self.scripts = scripts_pak or Pak(os.path.join(data, 'scripts.pak'))
+        self.sdb = sdb_pak
+        self.items = items_pak
+        _sdb, self.texts = dialogue_phrase_texts()
+        self.text_blobs = {}
+        try:
+            member = 'sdb\\dialogs\\dialogsphrases.sdb'
+            self.text_blobs[member] = _sdb.read(member)
+        except Exception:                          # noqa: BLE001
+            self.text_blobs = {}
+        self.rows, self.counts = configured_area_save_inputs(area_key)
+        self.area_key = area_key
+        self.session = placed_session_inputs(area_key)
+        self.persons = level_person_names(self.levels)
+        self.seed = PORT_ONLY_RANDOM_SEED
+        # The calculated Hero owner is created lazily: a page with no item
+        # command never opens items.pak/sdb.pak, so a missing optional source
+        # cannot change the existing page/refusal behavior.
+        self.hero_owner = None
+        self.presentation = DialoguePresentation(None)
+        self.delivery = DialogueDelivery(0, True)
+        self.view = None
+        self.committed = {}            # carried overrides, accepted transitions only
+        self.quest_requests = []       # deferred quest/stage requests, committed once
+        self.closed_view = None
+        self.last_reply = None
+        self.published = None          # (phrase_key, reply_keys) after publication
+        self.last_clear_header = None  # the Client-shaped retirement record
+        self.entry_point = None          # last packaged WD_LoadArea entry input
+        self.checkpoint_path = None
+        self.resumed = False
+        self.publish = publish or placed_dialogue.present_placed_dialogue
+
+    # -- source / identity -------------------------------------------------
+    def present_identity(self):
+        person = None
+        if self.view is not None:
+            person = self.view.get('person_id')
+        return {
+            'level': self.level,
+            'target': list(self.target),
+            'area_key': 'RL_5',
+            'seed': self.seed,
+            'person_id': person,
+            'entry_point': self.entry_point,
+            'policy': POLICY,
+        }
+
+    # -- calculated Hero owner --------------------------------------------
+    def _owner_init(self):
+        if self.hero_owner is not None:
+            return self.hero_owner
+        if self.sdb is None:
+            self.sdb = Pak(os.path.join(pak_data_dir(), 'sdb.pak'))
+        if self.items is None:
+            self.items = Pak(os.path.join(pak_data_dir(), 'items.pak'))
+        return bind_fresh_hero_current_owner(
+            initialize_fresh_hero_inventory(
+                self.scripts, self.sdb, self.items,
+                world_level=0, rng_seed=self.seed))
+
+    def _owner_after_item_commands(self, candidate):
+        """Calculate a private owner update; no live state moves here."""
+        commands = (candidate or {}).get('item_commands') or ()
+        if not commands:
+            return self.hero_owner
+        for command in commands:
+            if (not isinstance(command, dict)
+                    or command.get('person') != 'Hero'
+                    or command.get('direction', 'in') not in ('in', 'out')):
+                raise PlacedSessionRefused(
+                    'unsupported mixed/non-Hero item effect; no partial publication')
+        unsupported = ('trade_panel_requested', 'party_commands',
+                       'deferred_commands', 'audio_commands',
+                       'tribe_relations', 'person_parameters_set')
+        if any((candidate or {}).get(key) for key in unsupported):
+            raise PlacedSessionRefused(
+                'mixed item and unsupported effect families; no partial publication')
+        try:
+            base = self._owner_init()
+            return apply_person_item_moves(base, commands, self.sdb, self.items)
+        except (OSError, KeyError, ValueError) as exc:
+            # Keep the native/source refusal name, but make it a named terminal
+            # refusal and leave the live owner exactly where it was.
+            raise PlacedSessionRefused(
+                'item owner preparation refused: %s' % exc) from exc
+
+    def _owner_json(self):
+        owner = self.hero_owner
+        if owner is None:
+            return None
+        names = {}
+        try:
+            if self.sdb is not None:
+                names = {reference: name for name, reference in
+                         technical_item_references(
+                             self.sdb.read(r'sdb\items\tech_names.sdb')).items()}
+        except Exception:                          # noqa: BLE001
+            names = {}
+        return {
+            'person_name': owner.person_name,
+            'provenance': ('calculated fresh Hero owner from '
+                           r'scripts\inventory\hero_items.inv; '
+                           'PORT_ONLY seed=%d' % self.seed),
+            'world_level': owner.current_owner.world_level,
+            'rng_state_after_fill': owner.current_owner.rng_state_after_fill,
+            'items': [
+                {'kind_u32': item.kind,
+                 'item_reference': item.item_reference,
+                 'technical_name': names.get(item.item_reference),
+                 'amount': item.amount,
+                 'raw_flags': item.raw_flags,
+                 'stack_limit': item.stack_limit}
+                for item in owner.current_owner.items
+            ],
+        }
+
+    def _live_item_counts(self):
+        """Derive supported Hero queries from the live owner, not save counts."""
+        if self.hero_owner is None:
+            return self.counts
+        items, sdb = self._owner_paks()
+        try:
+            references = technical_item_references(
+                sdb.read(r'sdb\items\tech_names.sdb'))
+        except (KeyError, OSError, ValueError) as exc:
+            raise PlacedSessionRefused(
+                'live Hero item-count source refused: %s' % exc) from exc
+        names = {reference: name for name, reference in references.items()}
+        counts = {}
+        for item in self.hero_owner.current_owner.items:
+            name = names.get(item.item_reference)
+            if name is None:
+                raise PlacedSessionRefused(
+                    'live Hero item reference %d has no technical name'
+                    % item.item_reference)
+            counts[name.upper()] = counts.get(name.upper(), 0) + item.amount
+        return counts
+
+    # -- evaluation (private) ---------------------------------------------
+    def _evaluate(self, overrides):
+        """Evaluate a page privately; nothing published or committed here."""
+        return placed_dialogue.open_placed_dialogue(
+            self.levels, self.scripts, self.texts, self.level, self.target,
+            self.rows,
+            person_parameters={'REPUTATION': float(
+                {name: value for name, value, _flags in self.rows}['slava'])},
+            item_counts=self._live_item_counts(),
+            state_overrides=overrides or None,
+            **self.session)
+
+    # -- publication (transactional) --------------------------------------
+    def _publish(self, candidate):
+        """Publish a candidate; on failure nothing published changes."""
+        if candidate is None or candidate.get('kind') != 'placed_dialogue':
+            return None
+        # A finished conversation's delivery is retired; a NEW page starts a new
+        # active generation. The candidate is built LOCALLY: a publication that
+        # then fails must not have touched the live delivery at all.
+        live_delivery = self.delivery
+        if not live_delivery.active:
+            live_delivery = DialogueDelivery(live_delivery.generation, True)
+        # Publish into a CANDIDATE presentation/delivery so a failure cannot
+        # leave the live ones half-updated.
+        candidate_presentation = DialoguePresentation(self.presentation.cached_id,
+                                                      self.presentation.content)
+        try:
+            next_delivery, _result = self.publish(
+                candidate_presentation, live_delivery, candidate)
+        except Exception as exc:                   # noqa: BLE001
+            # The publication edge is a boundary: whatever it raises becomes a
+            # named refusal, and the live presentation/delivery never moved.
+            raise PlacedSessionRefused('publication failed: %s' % exc)
+        # Only after the publication succeeded do the live handles move.
+        self.presentation = candidate_presentation
+        self.delivery = next_delivery
+        self.published = (candidate.get('phrase_key'),
+                          tuple(candidate.get('reply_keys') or ()))
+        return candidate
+
+    # -- checkpoint identity ----------------------------------------------
+    def resource_blobs(self):
+        """The finite packaged members a placed page actually depends on."""
+        entry_key = None
+        candidate = self._evaluate(dict(self.committed))
+        if candidate is not None:
+            entry_key = candidate.get('dialogue_member')
+        if not entry_key:
+            # Without a page the member is still derivable from the level record.
+            from dialogue_entry import placed_person_entry
+            entry = placed_person_entry(self.levels, self.scripts, self.level,
+                                        position=self.target)
+            entry_key = entry['dialogue_member']
+        name = self.level + '.lvl'
+        level_member = 'levels\\lvl\\%s' % name
+        blobs = {
+            level_member: self.levels.read(level_member),
+            entry_key: self.scripts.read(entry_key),
+        }
+        # The configured SAVE feeds the evaluation rows (REPUTATION and the item
+        # counts), so a checkpoint made against a different save must not resume.
+        blobs.update(self.save_blobs(self.area_key))
+        # The authored TEXT is part of what the page means: a different
+        # phrase table must not resume into different words.
+        blobs.update(self.text_blobs)
+        return blobs
+
+    def evaluation_digest(self):
+        """A finite digest of the packaged grant census the evaluation reads.
+
+        `item_grants` comes from `scripts.pak`; hashing the whole package would
+        be neither finite nor necessary, so the sorted grant tuples are digested
+        instead — a different census changes this value.
+        """
+        import hashlib
+
+        grants = sorted(tuple(str(part) for part in grant)
+                        for grant in (self.session.get('item_grants') or ()))
+        payload = json.dumps(grants, ensure_ascii=False).encode('utf-8')
+        return hashlib.sha256(payload).hexdigest()
+
+    def owner_evaluation_digest(self):
+        """Bind the full consumed session inputs for the owner profile.
+
+        The guardian digest is deliberately unchanged; this profile additionally
+        binds the configured Hero sheet and level-person table that feed the
+        evaluator, not only the packaged item-grant census.
+        """
+        import hashlib
+
+        grants = sorted(tuple(str(part) for part in grant)
+                        for grant in (self.session.get('item_grants') or ()))
+        hero = self.session.get('hero_sheet_parameters') or {}
+        hero_items = sorted((str(name), float(value))
+                            for name, value in hero.items())
+        level_persons = self.session.get('level_persons') or {}
+        levels = sorted((str(level), sorted(str(person) for person in persons))
+                        for level, persons in level_persons.items())
+        payload = json.dumps({'item_grants': grants,
+                              'hero_sheet_parameters': hero_items,
+                              'level_persons': levels},
+                             ensure_ascii=False, sort_keys=True).encode('utf-8')
+        return hashlib.sha256(payload).hexdigest()
+
+    def save_blobs(self, area_key):
+        """The configured save this session evaluates against."""
+        from automation.host_paths import resolve_host_path
+        from save_browser import configured_save_slots
+
+        matches = [slot for slot in configured_save_slots()
+                   if slot.saved_area_key == area_key]
+        if len(matches) != 1:
+            raise PlacedSessionRefused(
+                'expected one configured %s save, found %d'
+                % (area_key, len(matches)))
+        path = (resolve_host_path('authoritative_zlato2', must_exist=True)
+                / 'Saves' / matches[0].file_name)
+        return {'Saves\\' + matches[0].file_name: path.read_bytes()}
+
+    def identity(self):
+        return {'level': self.level, 'target': list(self.target),
+                'area_key': self.area_key, 'seed': self.seed}
+
+    def session_values(self):
+        """The session numbers that change what the page says."""
+        return {
+            'day_night': self.session.get('day_night'),
+            'days_from_beginning': self.session.get('days_from_beginning'),
+            'dialog_enabled': dict(self.session.get('dialog_enabled') or {}),
+            'seed': self.seed,
+        }
+
+    GUARDIAN_PROFILE = {'level': 'l93_4', 'target': (103, 122), 'area_key': 'RL_5'}
+    OWNER_PROFILE = {'level': 'l10_1', 'target': (210, 125), 'area_key': 'RL_5'}
+
+    def _owner_paks(self):
+        if self.sdb is None:
+            self.sdb = Pak(os.path.join(pak_data_dir(), 'sdb.pak'))
+        if self.items is None:
+            self.items = Pak(os.path.join(pak_data_dir(), 'items.pak'))
+        return self.items, self.sdb
+
+    def _checkpoint_profile(self, require_owner=False):
+        """Select one explicit profile; a mismatch refuses rather than guessing."""
+        if (self.level == self.GUARDIAN_PROFILE['level']
+                and tuple(self.target) == self.GUARDIAN_PROFILE['target']
+                and self.area_key == self.GUARDIAN_PROFILE['area_key']):
+            if require_owner and self.hero_owner is not None                     and self.hero_owner.current_owner.items:
+                raise PlacedSessionRefused(
+                    'the guardian checkpoint cannot represent a calculated Hero owner')
+            return 'guardian'
+        if (self.level == self.OWNER_PROFILE['level']
+                and tuple(self.target) == self.OWNER_PROFILE['target']
+                and self.area_key == self.OWNER_PROFILE['area_key']):
+            if require_owner and (self.hero_owner is None
+                                  or not self.hero_owner.current_owner.items):
+                raise PlacedSessionRefused(
+                    'no earned calculated Hero owner is available to save')
+            return 'owner'
+        raise PlacedSessionRefused(
+            'the progress checkpoint supports only %s at %s and %s at %s in %s, not %s at %s in %s'
+            % (self.GUARDIAN_PROFILE['level'],
+               list(self.GUARDIAN_PROFILE['target']),
+               self.OWNER_PROFILE['level'], list(self.OWNER_PROFILE['target']),
+               self.OWNER_PROFILE['area_key'], self.level,
+               list(self.target), self.area_key))
+
+    def owner_resource_blobs(self):
+        """Base sources needed to decode this calculated Hero owner."""
+        items, sdb = self._owner_paks()
+        blobs = self.resource_blobs()
+        blobs[r'scripts\inventory\hero_items.inv'] = self.scripts.read(
+            r'scripts\inventory\hero_items.inv')
+        blobs[r'sdb\items\tech_names.sdb'] = sdb.read(
+            r'sdb\items\tech_names.sdb')
+        return blobs
+
+    def save(self, path=None):
+        """Explicit save at a CLOSED boundary; refuses on an active page."""
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot save while a page is open; dismiss or answer it first')
+        if self.quest_requests:
+            raise PlacedSessionRefused(
+                'the progress checkpoint does not represent committed quest/stage requests')
+        profile = self._checkpoint_profile(require_owner=True)
+        target = path or self.checkpoint_path
+        if not target:
+            raise PlacedSessionRefused('no checkpoint path was selected')
+        if profile == 'owner':
+            items, sdb = self._owner_paks()
+            size = placed_checkpoint.save_owner_checkpoint(
+                target, self.identity(), self.committed, self.hero_owner,
+                self.owner_resource_blobs(), self.session_values(),
+                evaluation_digest=self.owner_evaluation_digest(),
+                items_pak=items, sdb_pak=sdb)
+        else:
+            # The path boundary lives in `placed_checkpoint.resolve_path`, so
+            # the module cannot be bypassed by calling it directly.
+            size = placed_checkpoint.save_checkpoint(
+                target, self.identity(), self.committed, self.resource_blobs(),
+                self.session_values(), evaluation_digest=self.evaluation_digest())
+        self.checkpoint_path = target
+        return {'path': os.path.abspath(target), 'bytes': size,
+                'committed': dict(self.committed), 'profile': profile}
+
+    def resume(self, path):
+        """Strict resume BEFORE any page is published."""
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot load while a page is open; dismiss it first')
+        if self.quest_requests:
+            raise PlacedSessionRefused(
+                'the live quest/stage requests are not representable by this checkpoint')
+        profile = self._checkpoint_profile(require_owner=False)
+        owner = None
+        if profile == 'owner':
+            items, sdb = self._owner_paks()
+            committed, owner = placed_checkpoint.read_owner_checkpoint(
+                path, self.identity(), self.owner_resource_blobs(),
+                self.session_values(), evaluation_digest=self.owner_evaluation_digest(),
+                items_pak=items, sdb_pak=sdb)
+        else:
+            committed = placed_checkpoint.read_checkpoint(
+                path, self.identity(), self.resource_blobs(),
+                self.session_values(), evaluation_digest=self.evaluation_digest())
+        # Only after a complete validation does the live state move.
+        if owner is not None:
+            self.hero_owner = owner
+        self.committed = committed
+        self.checkpoint_path = path
+        self.resumed = True
+        return committed
+
+    # -- packaged load-area travel ----------------------------------------
+    def travel_to(self, target_level):
+        """Set one exact packaged outgoing level/entry, without opening a page."""
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot travel while a page is open; dismiss it first')
+        want = str(target_level).casefold()
+        exits = [edge for edge in exits_from(self.level, load_exits(self.levels)[0])
+                 if edge.target_level.casefold() == want]
+        if not exits:
+            raise PlacedSessionRefused(
+                'no packaged outgoing edge from %s to %s'
+                % (self.level, target_level))
+        if len(exits) != 1:
+            raise PlacedSessionRefused(
+                'multiple packaged outgoing edges from %s to %s; ambiguous'
+                % (self.level, target_level))
+        edge = exits[0]
+        entry = destination_entry_point(self.levels, edge)
+        if entry is None:
+            raise PlacedSessionRefused(
+                'destination entry %s for %s is unavailable'
+                % (edge.entry, edge.target_level))
+        level_key = 'levels\\lvl\\' + edge.target_level.casefold() + '.lvl'
+        if level_key not in self.levels.by_name:
+            raise PlacedSessionRefused(
+                'destination level resource %s is unavailable' % level_key)
+        self.level = edge.target_level.casefold()
+        self.target = (entry.x, entry.y)
+        self.entry_point = {
+            'name': entry.name, 'x': entry.x, 'y': entry.y,
+            'direction': entry.direction, 'source_level': edge.source_level,
+            'script_name': edge.script_name, 'target_level': edge.target_level,
+        }
+        return self.entry_point
+
+    # -- same-level speaker selection -------------------------------------
+    def _snapshot_transition(self):
+        return {
+            'target': self.target,
+            'entry_point': self.entry_point,
+            'view': self.view,
+            'closed_view': self.closed_view,
+            'published': self.published,
+            'last_clear_header': self.last_clear_header,
+            'presentation': self.presentation,
+            'delivery': self.delivery,
+            'committed': dict(self.committed),
+            'quest_requests': list(self.quest_requests),
+            'hero_owner': self.hero_owner,
+            'last_reply': self.last_reply,
+            'resumed': self.resumed,
+        }
+
+    def _restore_transition(self, snapshot):
+        for key, value in snapshot.items():
+            setattr(self, key, value)
+
+    def speaker_rows(self):
+        """Exact packaged same-level placed speakers and dialogue members."""
+        rows = []
+        for row in level_inhabitants(self.levels, self.level):
+            person_id, placed, _direction, display_name, scr_dialog = row[:5]
+            if not scr_dialog:
+                continue
+            try:
+                entry = placed_person_entry(
+                    self.levels, self.scripts, self.level,
+                    position=tuple(placed))
+            except (DialogueEntryError, OSError, KeyError, ValueError):
+                continue
+            rows.append({
+                'position': list(entry['position']),
+                'person_id': entry['person_id'],
+                'display_name': entry['display_name'],
+                'scr_dialog': entry['scr_dialog'],
+                'dialogue_member': entry['dialogue_member'],
+            })
+        return sorted(rows, key=lambda row: (row['position'], row['person_id']))
+
+    def select_speaker(self, x, y):
+        """Publish one exact same-level speaker as a transactional target."""
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot select a speaker while a page is open; dismiss it first')
+        try:
+            placed_person_entry(self.levels, self.scripts, self.level,
+                                position=(x, y))
+        except (DialogueEntryError, OSError, KeyError, ValueError) as exc:
+            raise PlacedSessionRefused(
+                'speaker target refused: %s' % exc) from exc
+        snapshot = self._snapshot_transition()
+        self.target = (x, y)
+        try:
+            result = self.open()
+        except (DialogueEntryError, PlacedSessionRefused, OSError, KeyError,
+                ValueError) as exc:
+            self._restore_transition(snapshot)
+            raise PlacedSessionRefused(
+                'speaker transition refused: %s' % exc) from exc
+        if result is None or self.view is None:
+            self._restore_transition(snapshot)
+            raise PlacedSessionRefused(
+                'speaker %d,%d has no supported opening page; state unchanged'
+                % (x, y))
+        return self.view
+
+    # -- commands ----------------------------------------------------------
+    def open(self):
+        if self.view is not None:
+            raise PlacedSessionRefused('a page is already open')
+        candidate = self._evaluate(dict(self.committed))
+        if candidate is None:
+            # No page AND no effects: the graph ended without anything to show.
+            self.closed_view = {'kind': 'closed_without_page'}
+            self._retire()
+            return self.closed_view
+        if candidate.get('kind') == 'placed_close':
+            self.closed_view = candidate
+            self._commit(candidate)
+            self._retire()
+            return candidate
+        self.view = self._publish(candidate)
+        self.closed_view = None
+        return self.view
+
+    def choose(self, key):
+        if self.view is None:
+            raise PlacedSessionRefused('no page is open')
+        offered = list(self.view['reply_keys'])
+        if key not in offered:
+            raise PlacedSessionRefused(
+                'reply %s is not offered (offered: %s)'
+                % (key, ', '.join(str(k) for k in offered)))
+        reentry = placed_dialogue.choose_placed_reply(self.view, key)
+        candidate = self._evaluate(reentry)
+        committed_before = dict(self.committed)
+        owner_before = self.hero_owner
+        # Preparation is private: an unsupported item template/source refuses
+        # before any publication or commit can move the live owner.
+        owner_after = self._owner_after_item_commands(candidate)
+        try:
+            if candidate is None:
+                self.closed_view = {'kind': 'closed_without_page'}
+                self.view = None
+                self._retire()
+                self.last_reply = key
+                return self.closed_view
+            if candidate.get('kind') == 'placed_close':
+                self.closed_view = candidate
+                self._commit(candidate)
+                self.hero_owner = owner_after
+                self._retire()
+                self.view = None
+                self.published = None
+                self.last_reply = key
+                return candidate
+            published = self._publish(candidate)
+            # A page transition can carry its own writes; they are accepted
+            # effects of this transition, so they are committed HERE, once,
+            # rather than only when some later reply happens to close.
+            self._commit(published)
+            self.hero_owner = owner_after
+            self.view = published
+            self.last_reply = key
+            return published
+        except Exception:
+            # The transaction failed: restore exactly what was published and
+            # committed, then let the caller refuse.
+            self.committed = committed_before
+            self.hero_owner = owner_before
+            raise
+
+    def _commit(self, view):
+        """Apply the reply's returned writes ONCE to the live session."""
+        for name, value in view.get('state_writes') or ():
+            self.committed[name] = value
+        for request in view.get('deferred_commands') or ():
+            item = dict(request)
+            if item not in self.quest_requests:
+                self.quest_requests.append(item)
+
+    def _retire(self, dismissed=False):
+        """Retire the shared delivery/presentation for the finished page.
+
+        Without this the delivery stays `active` after a close or a dismissal,
+        and the next publication would claim a continuation of a conversation
+        that already ended.
+        """
+        try:
+            if dismissed:
+                self.delivery, clear = self.delivery.dismiss_port_only()
+            else:
+                self.delivery, clear = self.delivery.close()
+            # The clear header is part of the evidence: it is the Client-shaped
+            # retirement record, not a value to throw away.
+            self.last_clear_header = clear
+        except ValueError:
+            self.last_clear_header = None   # already inactive
+        self.published = None
+
+    def dismiss(self):
+        if self.view is None:
+            raise PlacedSessionRefused('no page is open')
+        self.view = None
+        self._retire(dismissed=True)
+        # A dismissal is not a close: the previous close kind must not linger in
+        # `inspect` as if the current state were still closed by a reply.
+        self.closed_view = None
+        return 'dismissed'
+

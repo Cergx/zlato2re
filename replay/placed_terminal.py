@@ -21,11 +21,8 @@ from __future__ import annotations
 
 import argparse
 import json
-import json
 import os
 import sys
-import time
-from pathlib import Path
 
 _REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _REPO not in sys.path:
@@ -34,331 +31,78 @@ _REPLAY = os.path.dirname(os.path.abspath(__file__))
 if _REPLAY not in sys.path:
     sys.path.insert(0, _REPLAY)
 
-from dialogue_delivery import DialogueDelivery  # noqa: E402
-from dialogue_entry import (DialogueEntryError,  # noqa: E402
-                            configured_area_save_inputs, level_person_names)
-from interaction import DialoguePresentation  # noqa: E402
-from host_data import pak_data_dir  # noqa: E402
-import input_play  # noqa: E402
-from pak_reader import Pak  # noqa: E402
+from dialogue_entry import DialogueEntryError  # noqa: E402
+from item_catalog import (ItemTemplateError, packaged_item_description,  # noqa: E402
+                          packaged_item_name)
+from inventory import technical_item_references  # noqa: E402
+from pak_reader import Pak, PakError  # noqa: E402
+from travel import destination_entry_point, exits_from, load_exits  # noqa: E402
 import placed_checkpoint  # noqa: E402
-import placed_dialogue  # noqa: E402
-
-DEFAULT_LEVEL = 'l93_4'
-DEFAULT_TARGET = (103, 122)
-POLICY = ('PORT_ONLY calculated placed dialogue; the packaged page, replies, '
-          'carried variables and text are real. Native actor admission, '
-          'proximity, movement, timing, audio and native RNG are not claimed.')
+from placed_session import (DEFAULT_LEVEL, DEFAULT_TARGET, POLICY,  # noqa: E402
+                            PlacedSession, PlacedSessionRefused)
 
 
-class PlacedTerminalRefused(RuntimeError):
-    """A command the live session cannot perform; published state is unchanged."""
+class _ReloadingPak:
+    """Fault-injection wrapper that re-reads one explicit package path per read."""
+
+    def __init__(self, path):
+        self.path = path
+
+    @property
+    def by_name(self):
+        return Pak(self.path).by_name
+
+    @property
+    def entries(self):
+        return Pak(self.path).entries
+
+    def __contains__(self, name):
+        return name in self.by_name
+
+    def read(self, name):
+        return Pak(self.path).read(name)
 
 
-class PlacedTerminalSession:
-    """One placed conversation with its committed overrides and publication."""
+class PlacedTerminalSession(PlacedSession):
+    """Line consumer with an unconditional Tk-import refusal."""
 
-    def __init__(self, level=DEFAULT_LEVEL, target=DEFAULT_TARGET,
-                 area_key='RL_5', pak_dir=None, publish=None,
-                 scripts_pak=None, levels_pak=None):
+    def __init__(self, *args, **kwargs):
         if 'tkinter' in sys.modules:
             raise ValueError(
                 'the placed terminal refuses a process that has imported Tk')
-        data = pak_dir or pak_data_dir()
-        self.level = level
-        self.target = tuple(target)
-        self.levels = levels_pak or Pak(os.path.join(data, 'levels.pak'))
-        # The paks are injectable so a test can prove the missing-source refusal
-        # without touching the configured archives.
-        self.scripts = scripts_pak or Pak(os.path.join(data, 'scripts.pak'))
-        _sdb, self.texts = input_play.dialogue_phrase_texts()
-        self.text_blobs = {}
-        try:
-            member = 'sdb\\dialogs\\dialogsphrases.sdb'
-            self.text_blobs[member] = _sdb.read(member)
-        except Exception:                          # noqa: BLE001
-            self.text_blobs = {}
-        self.rows, self.counts = configured_area_save_inputs(area_key)
-        self.area_key = area_key
-        self.session = input_play.placed_session_inputs(area_key)
-        self.persons = level_person_names(self.levels)
-        self.seed = input_play.PORT_ONLY_RANDOM_SEED
-        self.presentation = DialoguePresentation(None)
-        self.delivery = DialogueDelivery(0, True)
-        self.view = None
-        self.committed = {}            # carried overrides, accepted transitions only
-        self.closed_view = None
-        self.last_reply = None
-        self.published = None          # (phrase_key, reply_keys) after publication
-        self.last_clear_header = None  # the Client-shaped retirement record
-        self.checkpoint_path = None
-        self.resumed = False
-        self.publish = publish or placed_dialogue.present_placed_dialogue
+        super().__init__(*args, **kwargs)
 
-    # -- source / identity -------------------------------------------------
-    def present_identity(self):
-        person = None
-        if self.view is not None:
-            person = self.view.get('person_id')
-        return {
-            'level': self.level,
-            'target': list(self.target),
-            'area_key': 'RL_5',
-            'seed': self.seed,
-            'person_id': person,
-            'policy': POLICY,
-        }
-
-    # -- evaluation (private) ---------------------------------------------
-    def _evaluate(self, overrides):
-        """Evaluate a page privately; nothing published or committed here."""
-        return placed_dialogue.open_placed_dialogue(
-            self.levels, self.scripts, self.texts, self.level, self.target,
-            self.rows,
-            person_parameters={'REPUTATION': float(
-                {name: value for name, value, _flags in self.rows}['slava'])},
-            item_counts=self.counts,
-            state_overrides=overrides or None,
-            **self.session)
-
-    # -- publication (transactional) --------------------------------------
-    def _publish(self, candidate):
-        """Publish a candidate; on failure nothing published changes."""
-        if candidate is None or candidate.get('kind') != 'placed_dialogue':
-            return None
-        # A finished conversation's delivery is retired; a NEW page starts a new
-        # active generation. The candidate is built LOCALLY: a publication that
-        # then fails must not have touched the live delivery at all.
-        live_delivery = self.delivery
-        if not live_delivery.active:
-            live_delivery = DialogueDelivery(live_delivery.generation, True)
-        # Publish into a CANDIDATE presentation/delivery so a failure cannot
-        # leave the live ones half-updated.
-        candidate_presentation = DialoguePresentation(self.presentation.cached_id,
-                                                      self.presentation.content)
-        try:
-            next_delivery, _result = self.publish(
-                candidate_presentation, live_delivery, candidate)
-        except Exception as exc:                   # noqa: BLE001
-            # The publication edge is a boundary: whatever it raises becomes a
-            # named refusal, and the live presentation/delivery never moved.
-            raise PlacedTerminalRefused('publication failed: %s' % exc)
-        # Only after the publication succeeded do the live handles move.
-        self.presentation = candidate_presentation
-        self.delivery = next_delivery
-        self.published = (candidate.get('phrase_key'),
-                          tuple(candidate.get('reply_keys') or ()))
-        return candidate
-
-    # -- checkpoint identity ----------------------------------------------
-    def resource_blobs(self):
-        """The finite packaged members a placed page actually depends on."""
-        entry_key = None
-        candidate = self._evaluate(dict(self.committed))
-        if candidate is not None:
-            entry_key = candidate.get('dialogue_member')
-        if not entry_key:
-            # Without a page the member is still derivable from the level record.
-            from dialogue_entry import placed_person_entry
-            entry = placed_person_entry(self.levels, self.scripts, self.level,
-                                        position=self.target)
-            entry_key = entry['dialogue_member']
-        name = self.level + '.lvl'
-        level_member = 'levels\\lvl\\%s' % name
-        blobs = {
-            level_member: self.levels.read(level_member),
-            entry_key: self.scripts.read(entry_key),
-        }
-        # The configured SAVE feeds the evaluation rows (REPUTATION and the item
-        # counts), so a checkpoint made against a different save must not resume.
-        blobs.update(self.save_blobs(self.area_key))
-        # The authored TEXT is part of what the page means: a different
-        # phrase table must not resume into different words.
-        blobs.update(self.text_blobs)
-        return blobs
-
-    def evaluation_digest(self):
-        """A finite digest of the packaged grant census the evaluation reads.
-
-        `item_grants` comes from `scripts.pak`; hashing the whole package would
-        be neither finite nor necessary, so the sorted grant tuples are digested
-        instead — a different census changes this value.
-        """
-        import hashlib
-
-        grants = sorted(tuple(str(part) for part in grant)
-                        for grant in (self.session.get('item_grants') or ()))
-        payload = json.dumps(grants, ensure_ascii=False).encode('utf-8')
-        return hashlib.sha256(payload).hexdigest()
-
-    def save_blobs(self, area_key):
-        """The configured save this session evaluates against."""
-        from automation.host_paths import resolve_host_path
-        from save_browser import configured_save_slots
-
-        matches = [slot for slot in configured_save_slots()
-                   if slot.saved_area_key == area_key]
-        if len(matches) != 1:
-            raise PlacedTerminalRefused(
-                'expected one configured %s save, found %d'
-                % (area_key, len(matches)))
-        path = (resolve_host_path('authoritative_zlato2', must_exist=True)
-                / 'Saves' / matches[0].file_name)
-        return {'Saves\\' + matches[0].file_name: path.read_bytes()}
-
-    def identity(self):
-        return {'level': self.level, 'target': list(self.target),
-                'area_key': self.area_key, 'seed': self.seed}
-
-    def session_values(self):
-        """The session numbers that change what the page says."""
-        return {
-            'day_night': self.session.get('day_night'),
-            'days_from_beginning': self.session.get('days_from_beginning'),
-            'dialog_enabled': dict(self.session.get('dialog_enabled') or {}),
-            'seed': self.seed,
-        }
-
-    GUARDIAN_PROFILE = {'level': 'l93_4', 'target': (103, 122), 'area_key': 'RL_5'}
-
-    def _require_guardian_profile(self):
-        """The checkpoint profile supports exactly one packaged target.
-
-        Anything else refuses: the document's fields (its identity and the
-        resource members) are only meaningful for this person.
-        """
-        if (self.level != self.GUARDIAN_PROFILE['level']
-                or tuple(self.target) != self.GUARDIAN_PROFILE['target']
-                or self.area_key != self.GUARDIAN_PROFILE['area_key']):
-            raise PlacedTerminalRefused(
-                'the progress checkpoint supports only %s at %s in %s, not %s at %s in %s'
-                % (self.GUARDIAN_PROFILE['level'],
-                   list(self.GUARDIAN_PROFILE['target']),
-                   self.GUARDIAN_PROFILE['area_key'],
-                   self.level, list(self.target), self.area_key))
-
-    def save(self, path=None):
-        """Explicit save at a CLOSED boundary; refuses on an active page."""
-        if self.view is not None:
-            raise PlacedTerminalRefused(
-                'cannot save while a page is open; dismiss or answer it first')
-        self._require_guardian_profile()
-        target = path or self.checkpoint_path
-        if not target:
-            raise PlacedTerminalRefused('no checkpoint path was selected')
-        # The path boundary lives in `placed_checkpoint.resolve_path`, so the
-        # module cannot be bypassed by calling it directly.
-        size = placed_checkpoint.save_checkpoint(
-            target, self.identity(), self.committed, self.resource_blobs(),
-            self.session_values(), evaluation_digest=self.evaluation_digest())
-        self.checkpoint_path = target
-        return {'path': os.path.abspath(target), 'bytes': size,
-                'committed': dict(self.committed)}
-
-    def resume(self, path):
-        """Strict resume BEFORE any page is published."""
-        self._require_guardian_profile()
-        committed = placed_checkpoint.read_checkpoint(
-            path, self.identity(), self.resource_blobs(),
-            self.session_values(), evaluation_digest=self.evaluation_digest())
-        # Only after a complete validation does the live state move.
-        self.committed = committed
-        self.checkpoint_path = path
-        self.resumed = True
-        return committed
-
-    # -- commands ----------------------------------------------------------
-    def open(self):
-        if self.view is not None:
-            raise PlacedTerminalRefused('a page is already open')
-        candidate = self._evaluate(dict(self.committed))
-        if candidate is None:
-            # No page AND no effects: the graph ended without anything to show.
-            self.closed_view = {'kind': 'closed_without_page'}
-            self._retire()
-            return self.closed_view
-        if candidate.get('kind') == 'placed_close':
-            self.closed_view = candidate
-            self._commit(candidate)
-            self._retire()
-            return candidate
-        self.view = self._publish(candidate)
-        self.closed_view = None
-        return self.view
-
-    def choose(self, key):
-        if self.view is None:
-            raise PlacedTerminalRefused('no page is open')
-        offered = list(self.view['reply_keys'])
-        if key not in offered:
-            raise PlacedTerminalRefused(
-                'reply %s is not offered (offered: %s)'
-                % (key, ', '.join(str(k) for k in offered)))
-        reentry = placed_dialogue.choose_placed_reply(self.view, key)
-        candidate = self._evaluate(reentry)
-        committed_before = dict(self.committed)
-        try:
-            if candidate is None:
-                self.closed_view = {'kind': 'closed_without_page'}
-                self.view = None
-                self._retire()
-                self.last_reply = key
-                return self.closed_view
-            if candidate.get('kind') == 'placed_close':
-                self.closed_view = candidate
-                self._commit(candidate)
-                self._retire()
-                self.view = None
-                self.published = None
-                self.last_reply = key
-                return candidate
-            published = self._publish(candidate)
-            # A page transition can carry its own writes; they are accepted
-            # effects of this transition, so they are committed HERE, once,
-            # rather than only when some later reply happens to close.
-            self._commit(published)
-            self.view = published
-            self.last_reply = key
-            return published
-        except Exception:
-            # The transaction failed: restore exactly what was published and
-            # committed, then let the caller refuse.
-            self.committed = committed_before
-            raise
-
-    def _commit(self, view):
-        """Apply the reply's returned writes ONCE to the live session."""
-        for name, value in view.get('state_writes') or ():
-            self.committed[name] = value
-
-    def _retire(self, dismissed=False):
-        """Retire the shared delivery/presentation for the finished page.
-
-        Without this the delivery stays `active` after a close or a dismissal,
-        and the next publication would claim a continuation of a conversation
-        that already ended.
-        """
-        try:
-            if dismissed:
-                self.delivery, clear = self.delivery.dismiss_port_only()
+    def print_exits(self, stream):
+        exits = exits_from(self.level, load_exits(self.levels)[0])
+        print('Exits from %s (packaged WD_LoadArea; PORT_ONLY travel):'
+              % self.level, file=stream)
+        if not exits:
+            print('  (no outgoing packaged LoadArea edge)', file=stream)
+            return
+        for edge in exits:
+            entry = destination_entry_point(self.levels, edge)
+            if entry is None:
+                print('  travel %s script=%s entry=%s (entry unavailable)'
+                      % (edge.target_level, edge.script_name, edge.entry),
+                      file=stream)
             else:
-                self.delivery, clear = self.delivery.close()
-            # The clear header is part of the evidence: it is the Client-shaped
-            # retirement record, not a value to throw away.
-            self.last_clear_header = clear
-        except ValueError:
-            self.last_clear_header = None   # already inactive
-        self.published = None
+                print('  travel %s script=%s entry=%s x=%d y=%d direction=%d'
+                      % (edge.target_level, edge.script_name, edge.entry,
+                         entry.x, entry.y, entry.direction), file=stream)
 
-    def dismiss(self):
-        if self.view is None:
-            raise PlacedTerminalRefused('no page is open')
-        self.view = None
-        self._retire(dismissed=True)
-        # A dismissal is not a close: the previous close kind must not linger in
-        # `inspect` as if the current state were still closed by a reply.
-        self.closed_view = None
-        return 'dismissed'
+    def print_speakers(self, stream):
+        rows = self.speaker_rows()
+        print('Speakers in %s (packaged placements; PORT_ONLY admission):'
+              % self.level, file=stream)
+        if not rows:
+            print('  (no packaged speaker with a supported dialogue member)',
+                  file=stream)
+            return
+        for row in rows:
+            print('  x=%d y=%d person=%s display=%s member=%s'
+                  % (row['position'][0], row['position'][1],
+                     row['person_id'], row['display_name'],
+                     row['dialogue_member']), file=stream)
 
     # -- printing ----------------------------------------------------------
     def _print_page(self, stream):
@@ -376,6 +120,93 @@ class PlacedTerminalSession:
         print('Replies: %s' % ', '.join(str(k) for k in view['reply_keys']),
               file=stream)
 
+    def _inventory_rows(self):
+        """Resolve the live owner's rows and packaged text without mutating it."""
+        if self.hero_owner is None:
+            return None
+        owner = self.hero_owner
+        items, sdb = self._owner_paks()
+        references = technical_item_references(
+            sdb.read(r'sdb\items\tech_names.sdb'))
+        names = {}
+        for name, reference in references.items():
+            names.setdefault(reference, []).append(name)
+        rows = []
+        for item in owner.current_owner.items:
+            technical = names.get(item.item_reference) or []
+            rows.append({
+                'kind': item.kind,
+                'reference': item.item_reference,
+                'amount': item.amount,
+                'raw_flags': item.raw_flags,
+                'stack_limit': item.stack_limit,
+                'technical_name': technical[0] if len(technical) == 1 else None,
+                'technical_name_ambiguous': len(technical) > 1,
+                'packaged_name': packaged_item_name(sdb, item.item_reference),
+            })
+        return rows
+
+    def print_inventory(self, stream):
+        """Read-only list of the current calculated Hero owner."""
+        if self.hero_owner is None:
+            print('Inventory unavailable: no earned or restored Hero owner exists; '
+                  'configured save counts are not owned records.', file=stream)
+            return
+        rows = self._inventory_rows()
+        print('Inventory: Hero (calculated owner; PORT_ONLY):', file=stream)
+        if not rows:
+            print('  (no owned records)', file=stream)
+            return
+        for row in rows:
+            technical = (row['technical_name']
+                         if row['technical_name'] is not None else
+                         ('ambiguous unavailable'
+                          if row['technical_name_ambiguous'] else 'unavailable'))
+            packaged = (row['packaged_name']
+                        if row['packaged_name'] is not None else 'unavailable')
+            print('  kind=%d reference=%d amount=%d raw_flags=%d '
+                  'stack_limit=%d technical=%s packaged_name=%s'
+                  % (row['kind'], row['reference'], row['amount'],
+                     row['raw_flags'], row['stack_limit'], technical, packaged),
+                  file=stream)
+
+    def print_item_detail(self, kind, reference, stream):
+        """Resolve exactly one owned row and its packaged text, read-only."""
+        if self.hero_owner is None:
+            print('Item unavailable: no earned or restored Hero owner exists.',
+                  file=stream)
+            return
+        rows = self._inventory_rows()
+        matches = [row for row in rows
+                   if row['kind'] == kind and row['reference'] == reference]
+        if not matches:
+            raise PlacedSessionRefused(
+                'item kind=%d reference=%d is not owned by the current Hero'
+                % (kind, reference))
+        if len(matches) != 1:
+            raise PlacedSessionRefused(
+                'item kind=%d reference=%d is ambiguous: %d owned records'
+                % (kind, reference, len(matches)))
+        row = matches[0]
+        _items, sdb = self._owner_paks()
+        description = packaged_item_description(sdb, reference)
+        technical = (row['technical_name']
+                     if row['technical_name'] is not None else
+                     ('ambiguous unavailable'
+                      if row['technical_name_ambiguous'] else 'unavailable'))
+        packaged = (row['packaged_name']
+                    if row['packaged_name'] is not None else 'unavailable')
+        print('Item: kind=%d reference=%d amount=%d raw_flags=%d stack_limit=%d'
+              % (row['kind'], row['reference'], row['amount'],
+                 row['raw_flags'], row['stack_limit']), file=stream)
+        print('  technical_name: %s' % technical, file=stream)
+        print('  packaged_name: %s (provenance: sdb\\items\\lit_names.sdb; '
+              'PORT_ONLY, not native-confirmed)' % packaged, file=stream)
+        print('  packaged_description: %s (provenance: '
+              'sdb\\items\\descriptions.sdb; PORT_ONLY, not native-confirmed)'
+              % (description if description is not None else 'unavailable'),
+              file=stream)
+
     def print_inspect(self, stream):
         print(json.dumps({
             'identity': self.present_identity(),
@@ -384,6 +215,8 @@ class PlacedTerminalSession:
             'page': None if self.view is None else self.view['phrase_key'],
             'replies': [] if self.view is None else list(self.view['reply_keys']),
             'committed_overrides': self.committed,
+            'quest_requests': self.quest_requests,
+            'current_owner': self._owner_json(),
             'last_reply': self.last_reply,
             'published': None if self.published is None else {
                 'phrase_key': self.published[0],
@@ -400,8 +233,13 @@ class PlacedTerminalSession:
 
     def print_help(self, stream):
         print('Commands: a reply key shown on the page, open, dismiss, inspect, '
-              'save, load <path>, help, quit. EOF closes the session.',
-              file=stream)
+              'exits, travel <target-level>, speakers, speaker <x> <y>, inventory, '
+              'item <kind> <reference>, save, load <path>, help, quit. EOF closes '
+              'the session.', file=stream)
+        print('exits/travel use packaged WD_LoadArea edges; speaker publishes an '
+              'exact placed person only at a closed boundary.', file=stream)
+        print('inventory/item are read-only and show the live calculated Hero '
+              'owner, never configured save counts.', file=stream)
         print('save writes only at a closed boundary; quit/EOF never autosave.',
               file=stream)
         print('Dismiss closes the open page; open re-evaluates the target from '
@@ -419,7 +257,7 @@ class PlacedTerminalSession:
         # Ordinary start: open the target's page straight away.
         try:
             opened = self.open()
-        except (DialogueEntryError, PlacedTerminalRefused, OSError, KeyError) as exc:
+        except (DialogueEntryError, PlacedSessionRefused, OSError, KeyError) as exc:
             print('Refused: %s; state unchanged.' % exc, file=stdout)
             opened = None
         if opened is not None and self.view is not None:
@@ -451,7 +289,7 @@ class PlacedTerminalSession:
             if folded == 'save':
                 try:
                     saved = self.save()
-                except (PlacedTerminalRefused, placed_checkpoint.PlacedCheckpointError,
+                except (PlacedSessionRefused, placed_checkpoint.PlacedCheckpointError,
                         OSError, ValueError) as exc:
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
                 else:
@@ -470,7 +308,7 @@ class PlacedTerminalSession:
                     continue
                 try:
                     committed = self.resume(path)
-                except (OSError, ValueError,
+                except (OSError, ValueError, PlacedSessionRefused,
                         placed_checkpoint.PlacedCheckpointError) as exc:
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
                     continue
@@ -479,13 +317,103 @@ class PlacedTerminalSession:
                                    for item in sorted(committed.items())) or 'none'),
                       file=stdout)
                 continue
+            if folded == 'exits':
+                try:
+                    self.print_exits(stdout)
+                except (OSError, KeyError, ValueError) as exc:
+                    print('Refused: exit source read failed: %s; state unchanged.'
+                          % exc, file=stdout)
+                continue
+            if folded == 'travel' or folded.startswith('travel '):
+                parts = command.split()
+                if len(parts) != 2:
+                    print('Refused: use travel <target-level>; state unchanged.',
+                          file=stdout)
+                    continue
+                try:
+                    entry = self.travel_to(parts[1])
+                except (OSError, KeyError, ValueError) as exc:
+                    print('Refused: travel source read failed: %s; state unchanged.'
+                          % exc, file=stdout)
+                except PlacedSessionRefused as exc:
+                    print('Refused: %s; state unchanged.' % exc, file=stdout)
+                else:
+                    print('Travelled to %s entry=%s x=%d y=%d direction=%d '
+                          '(PORT_ONLY; entry is not an actor).'
+                          % (self.level, entry['name'], entry['x'], entry['y'],
+                             entry['direction']), file=stdout)
+                continue
+            if folded == 'speakers':
+                try:
+                    self.print_speakers(stdout)
+                except (DialogueEntryError, OSError, KeyError, ValueError) as exc:
+                    print('Refused: speaker source read failed: %s; state unchanged.'
+                          % exc, file=stdout)
+                continue
+            if folded.startswith('speaker '):
+                parts = command.split()
+                if len(parts) != 3:
+                    print('Refused: use speaker <x> <y>; state unchanged.',
+                          file=stdout)
+                    continue
+                try:
+                    x = int(parts[1], 10)
+                    y = int(parts[2], 10)
+                except ValueError:
+                    print('Refused: speaker x and y must be unsigned integers; '
+                          'state unchanged.', file=stdout)
+                    continue
+                if x < 0 or x > 0xffffffff or y < 0 or y > 0xffffffff:
+                    print('Refused: speaker x and y must be unsigned 32-bit '
+                          'integers; state unchanged.', file=stdout)
+                    continue
+                try:
+                    self.select_speaker(x, y)
+                except PlacedSessionRefused as exc:
+                    print('Refused: %s; state unchanged.' % exc, file=stdout)
+                else:
+                    self._print_page(stdout)
+                continue
+            if folded == 'inventory':
+                try:
+                    self.print_inventory(stdout)
+                except (ItemTemplateError, OSError, KeyError, ValueError, PakError) as exc:
+                    print('Refused: inventory source read failed: %s; state unchanged.'
+                          % exc, file=stdout)
+                continue
+            if folded.startswith('item '):
+                parts = command.split()
+                if len(parts) != 3:
+                    print('Refused: use item <kind> <reference>; state unchanged.',
+                          file=stdout)
+                    continue
+                try:
+                    kind = int(parts[1], 10)
+                    reference = int(parts[2], 10)
+                except ValueError:
+                    print('Refused: item kind and reference must be unsigned integers; '
+                          'state unchanged.', file=stdout)
+                    continue
+                if (kind < 0 or kind > 0xffffffff
+                        or reference < 0 or reference > 0xffffffff):
+                    print('Refused: item kind and reference must be unsigned 32-bit '
+                          'integers; state unchanged.', file=stdout)
+                    continue
+                try:
+                    self.print_item_detail(kind, reference, stdout)
+                except (ItemTemplateError, OSError, KeyError, ValueError, PakError) as exc:
+                    print('Refused: item detail source read failed: %s; state unchanged.'
+                          % exc, file=stdout)
+                except PlacedSessionRefused as exc:
+                    print('Refused: %s; state unchanged.' % exc, file=stdout)
+                continue
             if folded == 'inspect':
                 self.print_inspect(stdout)
                 continue
             if folded == 'dismiss':
                 try:
                     self.dismiss()
-                except PlacedTerminalRefused as exc:
+                except PlacedSessionRefused as exc:
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
                 else:
                     print('Dismissed; the page is closed.', file=stdout)
@@ -493,7 +421,7 @@ class PlacedTerminalSession:
             if folded == 'open':
                 try:
                     opened = self.open()
-                except (DialogueEntryError, PlacedTerminalRefused, OSError,
+                except (DialogueEntryError, PlacedSessionRefused, OSError,
                         KeyError) as exc:
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
                     continue
@@ -515,7 +443,7 @@ class PlacedTerminalSession:
                 continue
             try:
                 result = self.choose(key)
-            except (DialogueEntryError, PlacedTerminalRefused, OSError,
+            except (DialogueEntryError, PlacedSessionRefused, OSError,
                     KeyError) as exc:
                 print('Refused: %s; state unchanged.' % exc, file=stdout)
                 continue
@@ -542,12 +470,18 @@ def main(argv=None):
     parser.add_argument('--area-key', default='RL_5')
     parser.add_argument('--checkpoint-path', default=None,
                         help='project-local path an explicit save writes')
+    parser.add_argument('--sdb-pak', default=None,
+                        help='optional project-local sdb.pak for fault injection')
+    parser.add_argument('--scripts-pak', default=None,
+                        help='optional project-local scripts.pak for fault injection')
     parser.add_argument('--resume-checkpoint', default=None,
                         help='consume this checkpoint before publishing any page')
     args = parser.parse_args(argv)
     try:
-        session = PlacedTerminalSession(args.level, (args.x, args.y),
-                                        area_key=args.area_key)
+        session = PlacedTerminalSession(
+            args.level, (args.x, args.y), area_key=args.area_key,
+            sdb_pak=None if args.sdb_pak is None else _ReloadingPak(args.sdb_pak),
+            scripts_pak=None if args.scripts_pak is None else _ReloadingPak(args.scripts_pak))
         session.checkpoint_path = args.checkpoint_path
     except (OSError, ValueError, KeyError, DialogueEntryError) as exc:
         print('Placed terminal refused: %s' % exc, file=sys.stderr)
@@ -555,7 +489,7 @@ def main(argv=None):
     if args.resume_checkpoint:
         try:
             session.resume(args.resume_checkpoint)
-        except (OSError, ValueError,
+        except (OSError, ValueError, PlacedSessionRefused,
                 placed_checkpoint.PlacedCheckpointError) as exc:
             # Strict: a refused resume publishes nothing and does not fall back
             # to the fresh startup page.

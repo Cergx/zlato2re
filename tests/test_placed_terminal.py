@@ -4,14 +4,16 @@ import io
 import json
 import os
 import sys
+import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, 'replay'))
 
-from placed_terminal import (PlacedTerminalRefused,  # noqa: E402
-                             PlacedTerminalSession)
+import placed_checkpoint  # noqa: E402
+from placed_session import PlacedSessionRefused  # noqa: E402
+from placed_terminal import PlacedTerminalSession  # noqa: E402
 
 
 def _session():
@@ -100,11 +102,11 @@ class PlacedTerminalTest(unittest.TestCase):
     def test_actions_outside_their_state_are_named(self):
         session = _session()
         # A fresh session has no page until `open()` runs.
-        with self.assertRaises(PlacedTerminalRefused):
+        with self.assertRaises(PlacedSessionRefused):
             session.choose(568)
         session.open()
         session.dismiss()
-        with self.assertRaises(PlacedTerminalRefused):
+        with self.assertRaises(PlacedSessionRefused):
             session.choose(568)
 
     def test_a_missing_required_source_refuses_before_any_page(self):
@@ -223,7 +225,7 @@ class PlacedTerminalTest(unittest.TestCase):
 
         before = snapshot()
         armed['on'] = True
-        with self.assertRaises(PlacedTerminalRefused) as caught:
+        with self.assertRaises(PlacedSessionRefused) as caught:
             session.choose(10086)
         self.assertIn('publication failed', str(caught.exception))
         self.assertEqual(snapshot(), before)        # immediate, unchanged
@@ -260,6 +262,594 @@ class PlacedTerminalTest(unittest.TestCase):
         self.assertEqual(calls['n'], 3)
         session.publish = real                   # restore the exact callable
         self.assertTrue(session.publish is placed_dialogue.present_placed_dialogue)
+
+    def test_l10_1_4_quest_enable_requests_commit_once(self):
+        session = PlacedTerminalSession(level='l10_1_4', target=(29, 40))
+        code = session.run(stdin=io.StringIO('8004\n8008\n9732\n9734\ninspect\nquit\n'),
+                           stdout=io.StringIO())
+        self.assertEqual(code, 0)
+        self.assertEqual(session.committed,
+                         {'L11_Turbern_Capital_n3_GetMoney': 1.0})
+        self.assertEqual(session.quest_requests, [
+            {'command_id': 0x07000002, 'reference': 'L10_money',
+             'stage_reference': 'hvarung'},
+            {'command_id': 0x07000001, 'reference': 'L10_money',
+             'stage_reference': 'L10_money_1'},
+        ])
+        self.assertEqual(session.last_reply, 9734)
+
+    def test_l10_1_4_quest_reentry_shows_authored_followup_once(self):
+        session = PlacedTerminalSession(level='l10_1_4', target=(29, 40))
+        code = session.run(stdin=io.StringIO(
+            '8004\n8008\n9732\n9734\nopen\ninspect\nquit\n'),
+            stdout=io.StringIO())
+        self.assertEqual(code, 0)
+        self.assertEqual(session.view['phrase_key'], 5175)
+        self.assertEqual(list(session.view['reply_keys']), [8036])
+        self.assertEqual(session.committed,
+                         {'L11_Turbern_Capital_n3_GetMoney': 1.0})
+        self.assertEqual(len(session.quest_requests), 2)
+
+    def test_quest_request_session_refuses_the_owner_checkpoint(self):
+        session = PlacedTerminalSession(level='l10_1_4', target=(29, 40))
+        session.run(stdin=io.StringIO('8004\n8008\n9732\n9734\nquit\n'),
+                    stdout=io.StringIO())
+        with self.assertRaises(PlacedSessionRefused) as caught:
+            session.save('runs/iteration1711-c158-quest/refused.json')
+        self.assertIn('does not represent committed quest/stage requests',
+                      str(caught.exception))
+
+    def test_live_owner_counts_feed_the_evaluator_after_the_grant(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        self.assertEqual(session._live_item_counts()['MON_1_0_1'], 64846)
+        session.open()
+        self.assertNotIn('SWR_1_02_1', session._live_item_counts())
+        session.choose(7629)
+        counts = session._live_item_counts()
+        self.assertEqual(counts['MON_1_0_1'], 1000)
+        self.assertEqual(counts['SWR_1_02_1'], 1)
+        session.dismiss()
+        self.assertEqual(session._live_item_counts()['SWR_1_02_1'], 1)
+        self.assertEqual(session._evaluate({})['phrase_key'], 7807)
+
+
+
+
+
+    def test_tk_import_refuses_terminal_in_isolated_child(self):
+        import subprocess
+
+        code = """
+import sys
+import placed_session
+assert 'input_play' not in sys.modules
+assert 'tkinter' not in sys.modules
+import tkinter
+import placed_terminal
+assert placed_terminal.main([]) == 2
+try:
+    placed_terminal.PlacedTerminalSession()
+except ValueError:
+    pass
+else:
+    raise AssertionError('constructor accepted imported Tk')
+"""
+        result = subprocess.run([sys.executable, '-c', code], cwd=ROOT,
+                                env={**os.environ, 'PYTHONPATH': os.path.join(ROOT, 'replay')},
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_cross_level_travel_retains_owner_and_returns_to_commander(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        _run(session, '7629\ndismiss\n')
+        before = session.hero_owner.current_owner
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
+            path = os.path.join(directory, 'owner-checkpoint.json')
+            session.checkpoint_path = path
+            code, text = _run(
+                session,
+                'dismiss\nsave\nexits\ntravel L10_2\ninspect\nspeakers\n'
+                'speaker 247 129\ntravel L10_1\n3285\nsave\nload ' + path +
+                '\ninventory\nitem 0 532\ntravel L10_1\n'
+                'speaker 210 125\ndismiss\ninspect\nsave\nquit\n')
+            self.assertEqual(code, 0)
+            self.assertIn('Exits from l10_1', text)
+            self.assertIn('travel L10_2 script=tg_exit_L10_2.scr', text)
+            self.assertIn('Travelled to l10_2 entry=L10_2_e_L10_1', text)
+            self.assertIn('Page 1620', text)
+            self.assertIn('Чего?', text)
+            self.assertIn('cannot travel while a page is open', text)
+            self.assertIn('the progress checkpoint supports only', text)
+            self.assertIn('kind=0 reference=532 amount=1', text)
+            self.assertIn('Travelled to l10_1 entry=L10_1_e_L10_2', text)
+            self.assertIn('Page 7807', text)
+            self.assertIn('"entry_point": {"name": "L10_2_e_L10_1"', text)
+            self.assertIn('"entry_point": {"name": "L10_1_e_L10_2"', text)
+            self.assertTrue(os.path.exists(path))
+            self.assertEqual(session.hero_owner.current_owner, before)
+            fresh = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            fresh.resume(path)
+            code2, text2 = _run(fresh, 'inventory\nitem 0 532\ninspect\nquit\n')
+            self.assertEqual(code2, 0)
+            self.assertIn('kind=0 reference=532 amount=1', text2)
+            self.assertIn('"last_reply": null', text2)
+            self.assertEqual(fresh.hero_owner.current_owner, before)
+
+    def test_travel_refusals_keep_the_current_level_target_and_owner(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        _run(session, '7629\n')
+        before = session.hero_owner.current_owner
+        code, text = _run(
+            session,
+            'travel L10_2\ndismiss\ntravel\ntravel NOPE\n'
+            'travel l10_1\ninspect\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('cannot travel while a page is open', text)
+        self.assertIn('use travel <target-level>; state unchanged.', text)
+        self.assertIn('no packaged outgoing edge from l10_1 to NOPE', text)
+        self.assertEqual(session.level, 'l10_1')
+        self.assertEqual(tuple(session.target), (210, 125))
+        self.assertEqual(session.hero_owner.current_owner, before)
+
+    def test_speaker_handoff_retains_earned_owner_and_returns_to_commander(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        _run(session, '7629\ndismiss\n')
+        before = session.hero_owner.current_owner
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
+            path = os.path.join(directory, 'owner-checkpoint.json')
+            session.checkpoint_path = path
+            code, text = _run(
+                session,
+                'dismiss\nspeakers\nspeaker 32 52\n8391\ninventory\nitem 0 532\n'
+                'inspect\ndismiss\nsave\nspeaker 210 125\ndismiss\n'
+                'inspect\nsave\nquit\n')
+            self.assertEqual(code, 0)
+            self.assertIn('Speakers in l10_1', text)
+            self.assertIn('x=32 y=52 person=L10.P548_Suburb_Starosta', text)
+            self.assertIn('Page 7817', text)
+            self.assertIn('Page 1601', text)
+            self.assertIn('kind=0 reference=532 amount=1', text)
+            self.assertIn('Item: kind=0 reference=532 amount=1', text)
+            self.assertIn('the progress checkpoint supports only', text)
+            self.assertIn('Page 7807', text)
+            self.assertTrue(os.path.exists(path))
+            self.assertEqual(session.hero_owner.current_owner, before)
+            self.assertEqual(tuple(session.target), (210, 125))
+            fresh = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            fresh.resume(path)
+            code2, text2 = _run(fresh, 'inventory\nitem 0 532\ninspect\nquit\n')
+            self.assertEqual(code2, 0)
+            self.assertIn('kind=0 reference=532 amount=1', text2)
+            self.assertIn('"last_reply": null', text2)
+            self.assertEqual(fresh.hero_owner.current_owner, before)
+
+    def test_speaker_selection_refuses_active_malformed_and_absent_transactionally(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        _run(session, '7629\n')
+        before = session.hero_owner.current_owner
+        target_before = tuple(session.target)
+        code, text = _run(
+            session,
+            'speaker 32 52\ninspect\ndismiss\n'
+            'speaker 999999 999999\nspeaker x y\nspeaker 32\n'
+            'inspect\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('cannot select a speaker while a page is open', text)
+        self.assertIn('speaker target refused', text)
+        self.assertIn('use speaker <x> <y>; state unchanged.', text)
+        self.assertEqual(tuple(session.target), target_before)
+        self.assertEqual(session.hero_owner.current_owner, before)
+        self.assertIsNone(session.view)
+
+    def test_speaker_publication_fault_restores_old_target_and_same_command_retries(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        _run(session, '7629\ndismiss\n')
+        before = session.hero_owner.current_owner
+        original_publish = session.publish
+
+        def failing_publish(*args, **kwargs):
+            raise RuntimeError('speaker publication edge')
+
+        session.publish = failing_publish
+        code, text = _run(session, 'dismiss\nspeaker 32 52\ninspect\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('speaker transition refused: publication failed', text)
+        self.assertEqual(tuple(session.target), (210, 125))
+        self.assertEqual(session.hero_owner.current_owner, before)
+        session.publish = original_publish
+        code2, text2 = _run(session, 'dismiss\nspeaker 32 52\nquit\n')
+        self.assertEqual(code2, 0)
+        self.assertIn('Page 7817', text2)
+        self.assertEqual(tuple(session.target), (32, 52))
+
+    def test_inventory_is_unavailable_before_an_earned_owner(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        code, text = _run(session, 'inventory\nitem 18 812\ninspect\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('Inventory unavailable: no earned or restored Hero owner',
+                      text)
+        self.assertIn('configured save counts are not owned records', text)
+        self.assertIn('Item unavailable: no earned or restored Hero owner', text)
+        self.assertIsNone(session.hero_owner)
+        self.assertIn('"current_owner": null', text)
+
+    def test_earned_owner_inventory_and_selected_item_show_packaged_text(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        code, text = _run(
+            session,
+            '7629\ninventory\nitem 18 812\nitem 0 532\ninspect\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('Inventory: Hero (calculated owner; PORT_ONLY):', text)
+        self.assertIn('kind=18 reference=812 amount=1000', text)
+        self.assertIn('technical=MON_1_0_1 packaged_name=Деньги', text)
+        self.assertIn('kind=0 reference=532 amount=1', text)
+        self.assertIn('technical=SWR_1_02_1 packaged_name=Качественный стальной меч',
+                      text)
+        self.assertIn('Item: kind=18 reference=812 amount=1000', text)
+        self.assertIn('packaged_description: Это монеты, принятые для хождения',
+                      text)
+        self.assertIn('Item: kind=0 reference=532 amount=1', text)
+        self.assertIn('packaged_description: Хороший стальной меч.', text)
+        self.assertEqual(len(session.hero_owner.current_owner.items), 2)
+        self.assertEqual(session.last_reply, 7629)
+
+    def test_inventory_selection_refuses_unowned_and_malformed_read_only(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        _run(session, '7629\n')
+        before = session.hero_owner.current_owner
+        code, text = _run(
+            session,
+            'item 0 999\nitem 0\nitem x y\nitem 18 812 extra\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('is not owned by the current Hero; state unchanged.', text)
+        self.assertIn('use item <kind> <reference>; state unchanged.', text)
+        self.assertIn('must be unsigned integers; state unchanged.', text)
+        self.assertEqual(session.hero_owner.current_owner, before)
+        self.assertEqual(session.committed, {})
+
+    def test_inventory_catalog_fault_is_named_and_preserves_owner(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        _run(session, '7629\n')
+        before = session.hero_owner.current_owner
+
+        class FaultyCatalog:
+            def __init__(self, base):
+                self.base = base
+
+            def read(self, member):
+                if member == r'sdb\items\lit_names.sdb':
+                    raise OSError('catalog member unavailable')
+                return self.base.read(member)
+
+        session.sdb = FaultyCatalog(session.sdb)
+        code, text = _run(session, 'inventory\nitem 18 812\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('inventory source read failed: catalog member unavailable',
+                      text)
+        self.assertIn('item detail source read failed: catalog member unavailable',
+                      text)
+        self.assertEqual(session.hero_owner.current_owner, before)
+
+    def test_inventory_survives_distinct_schema3_resume_without_replay(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        _run(session, '7629\ndismiss\n')
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
+            path = os.path.join(directory, 'owner-checkpoint.json')
+            session.save(path)
+            fresh = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            fresh.resume(path)
+            code, text = _run(
+                fresh, 'inventory\nitem 0 532\ninspect\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertTrue(fresh.resumed)
+        self.assertIn('kind=0 reference=532 amount=1', text)
+        self.assertIn('technical=SWR_1_02_1', text)
+        self.assertIn('Item: kind=0 reference=532 amount=1', text)
+        self.assertIn('"last_reply": null', text)
+        self.assertEqual(fresh.committed, {})
+        self.assertEqual(len(fresh.hero_owner.current_owner.items), 2)
+
+    def test_l10_1_item_move_commits_owner_and_inspect_reads_raw_row(self):
+        """One packaged placed reply changes the calculated Hero owner once."""
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        code, text = _run(session, '7629\n999\ninspect\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('Page 8390', text)
+        self.assertIn('reply 999 is not offered', text)
+        self.assertIn('"current_owner"', text)
+        self.assertIn('"item_reference": 532', text)
+        self.assertIn('"technical_name": "SWR_1_02_1"', text)
+        self.assertIn('"amount": 1', text)
+        self.assertIn('"kind_u32": 0', text)
+        owner = session.hero_owner
+        self.assertIsNotNone(owner)
+        self.assertEqual(owner.person_name, 'Hero')
+        self.assertEqual([(item.kind, item.item_reference, item.amount)
+                          for item in owner.current_owner.items],
+                         [(0x12, 812, 1000), (0, 532, 1)])
+        # The unoffered command did not duplicate the committed move.
+        self.assertEqual(len(owner.current_owner.items), 2)
+
+    def test_l10_1_item_owner_publication_fault_rolls_back_and_retries(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.open()
+
+        def snapshot():
+            return {
+                'page': None if session.view is None else session.view['phrase_key'],
+                'owner': session.hero_owner,
+                'committed': dict(session.committed),
+                'published': session.published,
+                'delivery': (session.delivery.generation, session.delivery.active),
+                'presentation': (session.presentation.cached_id,
+                                 session.presentation.content),
+            }
+
+        before = snapshot()
+        real = session.publish
+
+        def fail(presentation, delivery, view):
+            raise RuntimeError('injected publication-edge failure')
+
+        session.publish = fail
+        with self.assertRaises(PlacedSessionRefused) as caught:
+            session.choose(7629)
+        self.assertIn('publication failed', str(caught.exception))
+        self.assertEqual(snapshot(), before)       # owner/view/delivery unchanged
+        session.publish = real
+        result = session.choose(7629)               # same reply, same process
+        self.assertEqual(result['phrase_key'], 8390)
+        self.assertEqual(len(session.hero_owner.current_owner.items), 2)
+
+    def test_l10_1_missing_item_source_refuses_then_restores(self):
+        from host_data import pak_data_dir
+        from pak_reader import Pak
+
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.open()
+        real_items = session.items
+        # sdb.pak is a real archive with no items\data member.
+        session.items = Pak(os.path.join(pak_data_dir(), 'sdb.pak'))
+        with self.assertRaises(PlacedSessionRefused) as caught:
+            session.choose(7629)
+        self.assertIn('item owner preparation refused', str(caught.exception))
+        self.assertIsNone(session.hero_owner)
+        self.assertEqual(session.view['phrase_key'], 7807)
+        self.assertEqual(session.committed, {})
+        session.items = real_items or Pak(os.path.join(pak_data_dir(), 'items.pak'))
+        result = session.choose(7629)
+        self.assertEqual(result['phrase_key'], 8390)
+        self.assertEqual(len(session.hero_owner.current_owner.items), 2)
+
+    def test_l10_1_item_owner_checkpoint_roundtrips_into_a_fresh_session(self):
+        import shutil
+        import uuid
+
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.open()
+        session.choose(7629)
+        session.dismiss()
+        before = [(item.kind, item.item_reference, item.amount,
+                   item.raw_flags, item.stack_limit)
+                  for item in session.hero_owner.current_owner.items]
+        before_rng = session.hero_owner.current_owner.rng_state_after_fill
+        base = os.path.join(ROOT, 'runs', 'tmp-terminal-owner', uuid.uuid4().hex)
+        os.makedirs(base, exist_ok=True)
+        path = os.path.join(base, 'owner-checkpoint.json')
+        try:
+            saved = session.save(path)
+            self.assertEqual(saved['profile'], 'owner')
+            self.assertTrue(os.path.exists(path))
+            with open(path, encoding='utf-8') as stream:
+                document = json.load(stream)
+            self.assertEqual(document['schema'], placed_checkpoint.OWNER_SCHEMA)
+            self.assertEqual(document['profile'], placed_checkpoint.OWNER_PROFILE)
+            self.assertEqual(document['owner']['person_name'], 'Hero')
+            self.assertNotIn('sav', document)
+            reader = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            self.assertEqual(reader.resume(path), {})
+            self.assertEqual(
+                [(item.kind, item.item_reference, item.amount,
+                  item.raw_flags, item.stack_limit)
+                 for item in reader.hero_owner.current_owner.items],
+                before)
+            self.assertEqual(reader.hero_owner.current_owner.rng_state_after_fill,
+                             before_rng)
+            self.assertEqual(reader.open()['phrase_key'], 7807)
+            self.assertEqual(reader.committed, {})
+            self.assertEqual(len(reader.hero_owner.current_owner.items), 2)
+        finally:
+            shutil.rmtree(base, ignore_errors=True)
+
+    def test_l10_1_publication_fault_through_the_stdin_loop(self):
+        import placed_dialogue
+
+        real = placed_dialogue.present_placed_dialogue
+        calls = {'n': 0}
+
+        def fail_first_reply(presentation, delivery, view):
+            calls['n'] += 1
+            if calls['n'] == 2:                 # initial open is call 1
+                session.publish = real
+                raise RuntimeError('injected stdin publication failure')
+            return real(presentation, delivery, view)
+
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125),
+                                        publish=fail_first_reply)
+        code, text = _run(session, '7629\ninspect\n7629\ninspect\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('injected stdin publication failure', text)
+        self.assertIs(session.publish, real)
+        self.assertEqual(session.view['phrase_key'], 8390)
+        self.assertEqual([[item.kind, item.item_reference, item.amount]
+                          for item in session.hero_owner.current_owner.items],
+                         [[18, 812, 1000], [0, 532, 1]])
+
+    def test_l10_1_mixed_or_non_hero_item_effects_refuse_before_publication(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.open()
+        with self.assertRaises(PlacedSessionRefused) as caught:
+            session._owner_after_item_commands({'item_commands': ({
+                'command_id': 0x05000004, 'person': 'Other',
+                'reference': 'SWR_1_02_1', 'amount': 1.0,
+                'direction': 'in'},)})
+        self.assertIn('mixed/non-Hero', str(caught.exception))
+        with self.assertRaises(PlacedSessionRefused) as caught:
+            session._owner_after_item_commands({
+                'item_commands': ({'command_id': 0x05000004, 'person': 'Hero',
+                                   'reference': 'SWR_1_02_1', 'amount': 1.0,
+                                   'direction': 'in'},),
+                'party_commands': ({'effect': 'party'},)})
+        self.assertIn('mixed item and unsupported', str(caught.exception))
+        self.assertIsNone(session.hero_owner)
+
+    def test_l10_1_item_bearing_load_missing_checkpoint_refuses_and_session_continues(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.open()
+        session.choose(7629)
+        session.dismiss()
+        code, text = _run(session, 'dismiss\nload no-such-checkpoint\ninspect\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('No such file', text)
+        self.assertIn('"current_owner"', text)
+        self.assertEqual([[item.kind, item.item_reference, item.amount]
+                          for item in session.hero_owner.current_owner.items],
+                         [[18, 812, 1000], [0, 532, 1]])
+
+    def test_l10_1_mixed_effect_refusal_through_the_ordinary_command_loop(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        calls = {'n': 0}
+        original_evaluate = session._evaluate
+
+        def mixed_evaluate(overrides):
+            calls['n'] += 1
+            if calls['n'] >= 2:
+                return {'kind': 'placed_dialogue', 'phrase_key': 8390,
+                        'reply_keys': [7634],
+                        'item_commands': ({'command_id': 0x05000004,
+                                           'person': 'Other',
+                                           'reference': 'SWR_1_02_1',
+                                           'amount': 1.0,
+                                           'direction': 'in'},)}
+            return original_evaluate(overrides)
+
+        session._evaluate = mixed_evaluate
+        code, text = _run(session, '7629\ninspect\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('mixed/non-Hero item effect', text)
+        self.assertEqual(session.view['phrase_key'], 7807)
+        self.assertIsNone(session.hero_owner)
+        self.assertEqual(session.committed, {})
+
+    def test_a_second_load_is_refused_while_a_page_is_open(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.open()
+        with self.assertRaises(PlacedSessionRefused) as caught:
+            session.resume('no-such-checkpoint.json')
+        self.assertIn('cannot load while a page is open', str(caught.exception))
+        self.assertEqual(session.view['phrase_key'], 7807)
+        self.assertIsNone(session.hero_owner)
+        self.assertFalse(session.resumed)
+
+    def test_l10_1_owner_writer_fault_preserves_the_previous_checkpoint(self):
+        import shutil
+        import uuid
+
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.open()
+        session.choose(7629)
+        session.dismiss()
+        base = os.path.join(ROOT, 'runs', 'tmp-terminal-owner', uuid.uuid4().hex)
+        os.makedirs(base, exist_ok=True)
+        path = os.path.join(base, 'owner-checkpoint.json')
+        try:
+            session.save(path)
+            before = open(path, 'rb').read()
+            rows = [(item.kind, item.item_reference, item.amount)
+                    for item in session.hero_owner.current_owner.items]
+            real = placed_checkpoint.save_owner_checkpoint
+
+            def fail(*args, **kwargs):
+                raise OSError('injected owner writer failure')
+
+            placed_checkpoint.save_owner_checkpoint = fail
+            try:
+                with self.assertRaises(OSError):
+                    session.save(path)
+            finally:
+                placed_checkpoint.save_owner_checkpoint = real
+            self.assertEqual(open(path, 'rb').read(), before)
+            self.assertEqual([(item.kind, item.item_reference, item.amount)
+                              for item in session.hero_owner.current_owner.items],
+                             rows)
+            self.assertEqual(session.save(path)['profile'], 'owner')
+        finally:
+            shutil.rmtree(base, ignore_errors=True)
+
+    def test_l10_1_owner_resume_refuses_foreign_bytes_without_mutation(self):
+        import shutil
+        import uuid
+
+        writer = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        writer.open(); writer.choose(7629); writer.dismiss()
+        base = os.path.join(ROOT, 'runs', 'tmp-terminal-owner', uuid.uuid4().hex)
+        os.makedirs(base, exist_ok=True)
+        path = os.path.join(base, 'owner-checkpoint.json')
+        try:
+            writer.save(path)
+            with open(path, 'rb') as stream:
+                good = stream.read()
+            reader = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            reader.open(); reader.choose(7629); reader.dismiss()
+            before = [(item.kind, item.item_reference, item.amount)
+                      for item in reader.hero_owner.current_owner.items]
+            import json
+            document = json.loads(good)
+            document['profile'] = 'foreign-profile'
+            with open(path, 'w', encoding='utf-8') as stream:
+                stream.write(json.dumps(document))
+            with self.assertRaises(placed_checkpoint.PlacedCheckpointError) as caught:
+                reader.resume(path)
+            self.assertIn('profile', str(caught.exception))
+            self.assertEqual([(item.kind, item.item_reference, item.amount)
+                              for item in reader.hero_owner.current_owner.items],
+                             before)
+            with open(path, 'wb') as stream:
+                stream.write(good)
+            self.assertEqual(reader.resume(path), {})
+            self.assertEqual([(item.kind, item.item_reference, item.amount)
+                              for item in reader.hero_owner.current_owner.items],
+                             before)
+        finally:
+            shutil.rmtree(base, ignore_errors=True)
+
+    def test_l10_1_owner_checkpoint_refuses_a_tampered_template_claim(self):
+        import json
+        import shutil
+        import uuid
+
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.open()
+        session.choose(7629)
+        session.dismiss()
+        base = os.path.join(ROOT, 'runs', 'tmp-terminal-owner', uuid.uuid4().hex)
+        os.makedirs(base, exist_ok=True)
+        path = os.path.join(base, 'owner-checkpoint.json')
+        try:
+            session.save(path)
+            document = json.loads(open(path, encoding='utf-8').read())
+            document['owner']['items'][1]['raw_flags'] = 0
+            with open(path, 'w', encoding='utf-8') as stream:
+                stream.write(json.dumps(document))
+            reader = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            with self.assertRaises(placed_checkpoint.PlacedCheckpointError) as caught:
+                reader.resume(path)
+            self.assertIn('does not match its packaged template',
+                          str(caught.exception))
+            self.assertIsNone(reader.hero_owner)
+            self.assertEqual(reader.committed, {})
+        finally:
+            shutil.rmtree(base, ignore_errors=True)
 
 
 if __name__ == '__main__':

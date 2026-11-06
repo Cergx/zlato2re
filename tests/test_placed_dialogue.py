@@ -280,7 +280,7 @@ class TestPlacedDialogueViewer(unittest.TestCase):
         None pak. The viewer now calls this helper, which opens the configured
         `sdb.pak` and returns both the pak and the keyed phrase table.
         """
-        from input_play import dialogue_phrase_texts
+        from placed_session import dialogue_phrase_texts
 
         pak, texts = dialogue_phrase_texts(None)
         self.assertIsNotNone(pak)
@@ -1459,9 +1459,9 @@ class TestPlacedDialogueViewer(unittest.TestCase):
                                     level_person_names)
         from sef_text import level_inhabitants
 
-        session = input_play.placed_session_inputs('RL_5')
-        self.assertEqual(session['random_seed'],
-                         input_play.PORT_ONLY_RANDOM_SEED)
+        from placed_session import placed_session_inputs, PORT_ONLY_RANDOM_SEED
+        session = placed_session_inputs('RL_5')
+        self.assertEqual(session['random_seed'], PORT_ONLY_RANDOM_SEED)
         people = level_person_names(self.levels)
         view = placed_view_at_player_pixels(
             self.levels, self.scripts, self.texts, 'l93_4',

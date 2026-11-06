@@ -58,6 +58,9 @@ FLOORS = {
     'test_travel.py': 9,
     'test_progress.py': 6,
     'test_native_movement.py': 4, 'test_native_interaction.py': 3,
+    'test_native_state_gates.py': 5,
+    'test_native_kotar_acceptance.py': 10,
+    'test_native_burst_input.py': 4,
     'test_ground_movement.py': 32,
     'test_l13_movement.py': 12,
     'test_tdsc.py': 7,
@@ -96,7 +99,7 @@ FLOORS = {
     'test_placed_dialogue.py': 37,
     # Iteration1662: the ordinary foreground-free placed terminal (authored
     # page, committed write, inspect join, refusals, publication-fault retry).
-    'test_placed_terminal.py': 16,
+    'test_placed_terminal.py': 42,
     # Iteration1669: the bounded guardian progress checkpoint (explicit save at a
     # closed boundary, strict resource/session-bound resume, named refusals).
     'test_placed_checkpoint.py': 24,

@@ -1,0 +1,55 @@
+{
+  "iteration": 1724,
+  "cycle_id": "RE-C162",
+  "revision": 1,
+  "state_integrity": {"recorded_at_iteration": 1724},
+  "title": "shared placed-session core and bounded graphical commander smoke",
+  "recorded_utc": "2026-11-06T20:18:37Z",
+  "status": "PARTIAL_IMPLEMENTATION",
+  "outcome": "partial",
+  "implementation": {
+    "shared_authority": "replay/placed_session.py owns the existing calculated placed-session transaction; the CLI adapter retains its outer Tk-import refusal and the graphical l10_1 path consumes the same core",
+    "allow_tk_bridge_WITHDRAWN": "The intermediate allow_tk constructor bypass was removed; the graphical consumer no longer imports the terminal adapter.",
+    "viewer": "PORT_ONLY player starts at packaged commander coordinates; P resolves nearest placed person from live player XY. The supported original profile exposes explicit schema3 session-only Save/Load; neither restores player, camera or world.",
+    "item_text": "Existing read-only current-owner inspection can expose the packaged name and description for reference532; no native selection or item action is claimed."
+  },
+  "bounded_actual_tk_smoke": {
+    "scope": "Two separate real Win32-input smoke processes, scales1 and2; this is not the joined C162 acceptance envelope.",
+    "scale1": "runs/iteration1724-c162-gui/actual-input/attempt-9c11539b4648479ea7ea5c9220c3340b/result.json",
+    "scale2": "runs/iteration1724-c162-gui/actual-input/attempt-b637a3c207af400fbfe3888ed1c142de/result.json",
+    "harness": "runs/iteration1724-c162-gui/actual-input/smoke.py",
+    "observed_each": "User-away mode, recorded OMP host foreground and idle checks passed before Tk creation; owner/STOP, target HWND/PID/TID/title and LastInput gates were checked per input/capture. Eight keys and one pointer click delivered; opened7807, selected offered7629, displayed8390 with one live Hero owner containing 812/1000 and 532/1, dismissed, took one ordinary step away and back, reopened7807 with owner retained, and saved a 1583-byte schema3 checkpoint. Q returned the mainloop and viewer; no recorded callback errors; declared source/config pins matched before/after.",
+    "checkpoint_sha256_each": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+    "limits": "Only one step each way, not an out-of-reach walk. No graphical item detail, post-save ordinary state change and Load restoration, distinct graphical resume, failure injection/retry, full refusal pairs or explicit timer-teardown proof."
+  },
+  "prior_synthetic_tk_smoke": {
+    "result": "runs/iteration1724-c162-gui/tk-checkpoint-smoke-result.json",
+    "screenshot": "runs/iteration1724-c162-gui/tk-smoke.png",
+    "limit": "Earlier event_generate/Button.invoke smoke had no recorded foreground/owner/intervention gate; retained only as synthetic debugging evidence, not ordinary input or safety acceptance."
+  },
+  "legacy_leads": "runs/iteration1724-c162-gui/legacy-leads.json",
+  "verification": {
+    "focused": "Placed-terminal43, placed-checkpoint24, placed-dialogue37 and dialogue-keyboard5 passed; pre-existing ResourceWarnings appeared.",
+    "cli": "A real foreground-free terminal process opened7807, selected7629, displayed8390 and the live owner/detail, then dismissed, reopened and quit.",
+    "full_suite": "The inherited mixed-tree run timed out after 1800 seconds before completion; no full-suite pass is claimed."
+  },
+  "sha256": {
+    "replay/placed_session.py": "240bb6288e26b73aede3a3a439433a7276cab2a66e01b3fd9a207613a28d879a",
+    "replay/placed_terminal.py": "0f43f035f14a411ae9b15c68348a27c925ef7b881f8ed0867abc6c527ecb25ca",
+    "replay/input_play.py": "d7492ea34f4799d63836df6b38e4dae66c1051ef91c6510e05b02fa8c0f47751",
+    "replay/README.md": "3d18295dbd40098fd57b369b209e9a674ecf05a93a2568b8ac69d28cdee4075a",
+    "tests/test_placed_terminal.py": "2303dfde239d7d1ea8a5164eca1d421047d6880bae4a4498672d2b2a6acf4ebf",
+    "tests/test_placed_checkpoint.py": "5cb781daa9cac6e0203a09eb67ac5b7a0a54ea5becbeb053a160c295728b4f2a",
+    "tests/test_placed_dialogue.py": "dc431c9ce4fee7b0e2db81e04c8c8828136e46d4659e140525af03f64f000675",
+    "tests/run_all.py": "d2869e046e37235c4ce73c6e3a461dc3a040c63b5ed3e25d5d54d8a325a37015",
+    "runs/iteration1724-c162-gui/legacy-leads.json": "9ddaee05bf8a1b575960cc60a9b138263c46a284335216990adc3577789e2627",
+    "runs/iteration1724-c162-gui/actual-input/smoke.py": "0dccc76f4d1f20f26d44f091081c4061131d247873fe32e729ca76522eb7c6f1",
+    "runs/iteration1724-c162-gui/actual-input/attempt-9c11539b4648479ea7ea5c9220c3340b/result.json": "0c4a6930c290f0b41d3a683e65d30667142d9f137c9a69f728a07195d9ea33dc",
+    "runs/iteration1724-c162-gui/actual-input/attempt-b637a3c207af400fbfe3888ed1c142de/result.json": "4612bbadea5083b5a4ddada2d53b3cba20704841e40f7aff0aac9f0cfc856f97"
+  },
+  "limits": [
+    "C162 outcome remains partial; actual joined same-window restore, distinct resume and recovery envelope remain.",
+    "PORT_ONLY only; native admission, proximity, player identity and native-save parity are unproven.",
+    "C157/C158 remain PARTIAL."
+  ]
+}

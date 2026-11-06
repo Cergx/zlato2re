@@ -10,7 +10,8 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, 'replay'))
 
 import placed_checkpoint  # noqa: E402
-from placed_terminal import PlacedTerminalRefused, PlacedTerminalSession  # noqa: E402
+from placed_session import PlacedSessionRefused  # noqa: E402
+from placed_terminal import PlacedTerminalSession  # noqa: E402
 
 
 def _session():
@@ -72,14 +73,14 @@ class PlacedCheckpointTest(unittest.TestCase):
         session = _session()
         session.open()
         session.checkpoint_path = self.path
-        with self.assertRaises(PlacedTerminalRefused) as caught:
+        with self.assertRaises(PlacedSessionRefused) as caught:
             session.save()
         self.assertIn('cannot save while a page is open', str(caught.exception))
         self.assertFalse(os.path.exists(self.path))
 
     def test_save_refuses_without_a_selected_path(self):
         session = self._committed_session()
-        with self.assertRaises(PlacedTerminalRefused):
+        with self.assertRaises(PlacedSessionRefused):
             session.save()
 
     def test_resume_refuses_corrupt_bytes(self):
@@ -239,7 +240,7 @@ class PlacedCheckpointTest(unittest.TestCase):
         other.open()
         other.choose(568)
         other.checkpoint_path = self.path
-        with self.assertRaises(PlacedTerminalRefused) as caught:
+        with self.assertRaises(PlacedSessionRefused) as caught:
             other.save()
         self.assertIn('supports only', str(caught.exception))
         self.assertFalse(os.path.exists(self.path))

@@ -297,6 +297,122 @@ unmodeled owner, item, quest, diary or RNG state.
 Iteration1417 attempt18 returned harness PASS at fitted1024×768 and512×384, but verified r3 review found original code1/no-flag slot2 B was overwritten before any ordinary Load; groups2/5 remained partial and the final comparison was stale. Iteration1418 attempt19 addresses that r4 gap: after absent-party A reunion/walk, ordinary Load/hash-joined original B before the writer fault, then retained the same-raw-hash retry under a separate version identity and bound final comparisons to consumed hashes before Restart/Loads. Attempt19 returned PASS at both scales (47 target-gated actions,305 gate observations and69 screenshots each; clean visible Quit/root/mainloop teardown). Verified r4 review accepted all five original C092 groups and closed the cycle COMPLETED (`reviews/review-RE-C092-r4.md`; verified bridge `20261030T002434Z-9ba8f2cd`). This accepts calculated two-slot RL_5 branching only, not native slots/save/world/input parity; see `evidence/product-iteration-1418.json`, `runs/iteration1418-c092-original-b-load/attempt19/acceptance.json` and both scale manifests.
 Iteration1419 C093 attempt6 returned harness PASS, but its center-only row check left complete row visibility unproved. Attempt7 added whole-widget/viewport bounds assertions; all 18 checks per scale passed, and the screenshots show both summaries fully readable. The actual ordinary viewer returned PASS at fitted1024×768 and512×384. Both distinct saved documents were hash-joined to their displayed cell/camera/party/order/flag/overrides; Refresh preserved live state/render/selection/files, absent/corrupt slot1 cleared stale text while slot2 stayed readable, and exact same-path restoration recovered both rows. Load reread changed current bytes, then settled walking and calculated dialogue completed. Scale1/2 recorded214/43 target-gated inputs,789/276 gate observations and68 screenshots each; input abort was null, no errors occurred, and both visible Quit paths destroyed the root and returned the mainloop. Focused RL_5 checkpoint tests:19 OK; full suite:658 OK. Calculated PORT_ONLY only; no native parity. Evidence: `evidence/product-iteration-1419.json`, `runs/iteration1419-c093-saved-preview/attempt7/acceptance.json`, both manifests and full-row screenshots.
 
+### Calculated placed Hero-owner checkpoint (PORT_ONLY)
+
+`python -m replay.placed_terminal --level l10_1 --x 210 --y 125` can explicitly
+save the earned calculated Hero owner at a closed/dismissed boundary with
+`--checkpoint-path` (and `save`). The document is the port's own
+`calculated-placed-hero-owner-closed-progress-v1` schema-3 JSON checkpoint; it
+is not an original-game `.sav` and does not claim native save compatibility.
+It records the raw owner rows (`kind`, `item_reference`, `amount`, `raw_flags`,
+`stack_limit`), `world_level`, post-fill RNG state, committed dialogue
+overrides, target/session identity and packaged-member fingerprints. Each row
+is checked against its packaged `items\data\<ref>.itm` template and technical
+SDB name before a fresh process publishes it.
+
+A fresh process resumes with
+`--resume-checkpoint <project-local path>` and opens the source-evaluated page
+without replaying the saved item grant. Once a live calculated owner exists,
+supported Hero `RS_GetItemCountI`/`RS_TestPersonHasItem` evaluator inputs are
+derived from that owner's raw rows and technical names rather than from the
+configured-save constructor counts; this is PORT_ONLY wiring, not proof that a
+particular authored branch has yet been exercised. Inspect shows the same owner
+rows and `resumed: true`; open/dismiss remains available. Loading while a page is open
+refuses, and malformed, foreign, resource-mismatched or checkpoint bytes leave
+the live session unchanged. This is calculated PORT_ONLY continuity, not a
+native save, world restore, native inventory action or RNG claim.
+
+### Calculated P551 quest-request route (PORT_ONLY)
+
+The ordinary placed terminal also supports the authored P551 `l10_1_4` reply chain
+`8004 -> 8008 -> 9732 -> 9734`. Reply `9734` records the packaged
+`RS_QuestEnable(L10_money, hvarung)` and `RS_StageEnable(L10_money, L10_money_1)`
+requests and commits `L11_Turbern_Capital_n3_GetMoney=1.0`; a later `open` shows
+the authored follow-up page `5175` and does not duplicate the requests. This is a
+bounded request representation: the native quest receiver/Journal effect is not
+modelled, and no native admission, save or RNG behavior is claimed.
+
+### Calculated earned-Hero inventory inspection (PORT_ONLY)
+
+At the ordinary `l10_1` `(210,125)` commander page, the authored reply `7629`
+earns the calculated Hero owner (money `(kind 18, reference 812, amount 1000)`
+and `(kind 0, reference 532, amount 1)` `SWR_1_02_1`). The placed terminal's
+`inventory` command lists the live owner's raw rows with technical and packaged
+names; `item <kind> <reference>` selects exactly one owned row and resolves its
+packaged name and description. Both commands are read-only and resolve the
+whole response before printing, so a missing catalog member yields a named
+refusal rather than a partial success. Money and item text come from the
+packaged `sdb\items\lit_names.sdb` and `descriptions.sdb`; missing, duplicate
+or blank text is reported as unavailable, and none of this is a
+native-confirmed name, category, slot, equipment or item action. Before an
+owner exists the commands report unavailable and never expose configured-save
+counts as owned records. Existing schema3 owner save/resume restores the same
+owner for inspection in a distinct process without replaying `7629`; a
+checkpoint never stores a second inventory ledger.
+
+### Same-level placed-speaker handoff (PORT_ONLY)
+
+The ordinary placed terminal also exposes `speakers` and
+`speaker <x> <y>` for packaged same-level placements. `speakers` lists the
+exact person id, position, display name and authored dialogue member resolved
+from the level `.sef`/sibling `.sdb` and `scripts.pak`; selection is only a
+PORT_ONLY admission and never claims native proximity or movement. `speaker`
+is accepted only at a closed boundary and publishes the resolved candidate
+transactionally: an absent/ambiguous/active target or a publication/source
+failure leaves the old target, page, owner, committed overrides, quest requests,
+presentation and delivery unchanged.
+
+On `l10_1`, `speaker 32 52` selects `L10.P548_Suburb_Starosta`, page `7817`;
+reply `8391` reaches page `1601`. The real `7629`-earned Hero owner and its
+`812/1000` plus `532/1` records remain available through `inventory` and
+`item`; returning with `speaker 210 125` restores the commander target. The
+switched target deliberately refuses the owner schema3 `save`/`load` profile;
+return to `(210,125)`, dismiss, and use the existing accepted checkpoint path.
+No checkpoint schema is expanded, no owner is rebuilt, and no native item,
+quest, movement or save parity is claimed.
+
+### Graphical l10_1 commander session (PORT_ONLY)
+
+`python -m replay.input_play --play l10_1 --scale 1` admits a PORT_ONLY player
+at the packaged commander cell `(210,125)`; `--scale 2` uses the fitted half-size
+presentation. This is an explicit port start, not native player identity.
+`P` / **Open nearby person** resolves the nearest packaged person from the
+current player pixels. Offered reply `7629` (row 2 on page `7807`) earns the
+calculated Hero owner and page `8390`; `V` opens its existing inventory/details.
+The shared `replay/placed_session.py` transaction is used by both GUI and CLI;
+the terminal adapter still unconditionally refuses a Tk-imported process.
+
+Escape / **Dismiss** closes the page; ordinary arrows can then walk away/back.
+**Save Hero session** and **Load Hero session** use strict schema3 at the
+closed, settled original l10_1 commander profile within reach, with inventory
+and secondary windows closed. Loading never moves the player or camera.
+Use `--checkpoint-path runs/<name>.json` for explicit Save/Load, or
+`--resume-checkpoint runs/<name>.json` in a fresh graphical process.
+These JSON files restore the supported owner/committed session only, not the
+native world. Native proximity, actor identity, RNG and save parity are unclaimed.
+Both-scale gated graphical acceptance remains pending; the earlier synthetic
+Tk-event/callback smoke is not ordinary-input acceptance.
+
+### Packaged cross-level round trip (PORT_ONLY)
+
+The ordinary placed terminal exposes `exits` and `travel <target-level>` for
+packaged SEF trigger/script `WD_LoadArea(level, entry)` edges. `exits` shows
+the exact script, target and resolved named entry cell/facing; `travel` is
+accepted only at a closed boundary and changes only the session's level and
+entry input, never the Hero owner or committed variables. The entry is a
+spawn input, not an actor: `speakers` and `speaker <x> <y>` remain the explicit
+PORT_ONLY conversation admission. Destination Save/Load must refuse while the
+strict checkpoint profile is switched; return to `l10_1(210,125)`/`RL_5` and
+use the existing schema3 profile.
+
+The supported route is `l10_1` edge `tg_exit_L10_2.scr` → `L10_2` entry
+`L10_2_e_L10_1` `(26,277)` direction7, destination speaker
+`L10.P552_Debtor` at `(247,129)` page1620 reply3285, then reverse
+`tg_exit_L10_1.scr` → `L10_1` entry `L10_1_e_L10_2` `(223,66)` direction3 and
+commander `(210,125)`. The real7629-earned owner remains available throughout.
+No native trigger/proximity/movement, actor spawn, world-save or general travel
+graph claim is made.
+
 ### Restarting the calculated RL_5 scenario (PORT_ONLY)
 
 At a settled, synchronized, closed-dialogue boundary, use **Restart calculated
@@ -1886,6 +2002,19 @@ dismissal retires it, and a new page re-activates it at the next generation.
 Handing the terminal a scripts pak that does not carry the person's dialogue
 member refuses with `authored dialogue member is not packaged` before any page —
 that is a missing required source, distinct from an unresolvable target.
+
+The terminal also owns a calculated Hero current-owner ledger when a selected
+placed reply carries a supported Hero item move. The source-backed `l10_1`
+candidate at `(210,125)` reply `7629` uses the three-argument
+`RS_PersonAddItem` shape (`0x05000004`, `Hero`, `SWR_1_02_1`, `1`); it creates
+the packaged template record `kind=0`, `item_reference=532`, `amount=1` (flags
+`132`, stack limit `1`) over the calculated fresh money owner. `inspect` reports
+`current_owner` with raw rows and the packaged technical name; the move is
+prepared privately, published/committed once, and reentry/dismissal does not
+duplicate it. A missing item-template source refuses with
+`item owner preparation refused: ...` without moving the owner/page. The existing
+guardian checkpoint refuses an item-bearing calculated owner instead of
+serializing or dropping it.
 
 ### Guardian progress checkpoint (explicit, no autosave)
 
