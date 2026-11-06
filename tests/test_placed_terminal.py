@@ -388,6 +388,82 @@ class PlacedTerminalTest(unittest.TestCase):
         session.publish = real                   # restore the exact callable
         self.assertTrue(session.publish is placed_dialogue.present_placed_dialogue)
 
+    def test_journey_profile_roundtrips_the_destination_and_refuses_other_consumers(self):
+        from placed_session import PlacedSession
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
+            path = os.path.join(directory, 'journey.json')
+            writer = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            writer.checkpoint_path = path
+            _run(writer, '7629\ndismiss\nopen\n7628\n7632\ntravel L10_2\n'
+                         'speaker 247 129\n3285\nsave\nquit\n')
+            self.assertEqual(writer.level, 'l10_2')
+            self.assertEqual(tuple(writer.target), (247, 129))
+            self.assertEqual(writer.entry_point['name'], 'L10_2_e_L10_1')
+            with open(path, encoding='utf-8') as stream:
+                document = json.load(stream)
+            self.assertEqual(document['schema'], 4)
+            self.assertEqual(document['profile'],
+                             'calculated-placed-hero-journey-closed-progress-v1')
+            self.assertEqual(document['identity']['level'], 'l10_2')
+            self.assertEqual(document['identity']['target'], [247, 129])
+            self.assertEqual(document['identity']['entry_point']['name'],
+                             'L10_2_e_L10_1')
+            self.assertEqual(document['committed'], {'L12_Colonel_povtor': 1.0})
+            fresh = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            self.assertEqual(fresh.resume(path), {'L12_Colonel_povtor': 1.0})
+            self.assertEqual(fresh.level, 'l10_2')
+            self.assertEqual(tuple(fresh.target), (247, 129))
+            self.assertEqual(fresh.entry_point['name'], 'L10_2_e_L10_1')
+            self.assertEqual([row.item_reference for row in
+                              fresh.hero_owner.current_owner.items], [812, 532])
+            code, text = _run(fresh, 'inspect\nquit\n')
+            self.assertEqual(code, 0)
+            self.assertIn('"page": 1620', text)
+            self.assertIn('"level": "l10_2"', text)
+            # The graphical l10_1 session opts out: it must not re-place its
+            # displayed scene/target from a journey document.
+            gui = PlacedSession(level='l10_1', target=(210, 125))
+            before = _transition_snapshot(gui)
+            with self.assertRaises(PlacedSessionRefused) as caught:
+                gui.resume(path)
+            self.assertIn('cannot load a travel-aware journey checkpoint',
+                          str(caught.exception))
+            self.assertEqual(_transition_snapshot(gui), before)
+            self.assertEqual(gui.level, 'l10_1')
+
+    def test_journey_identity_must_match_the_reconstructed_packaged_route(self):
+        import placed_checkpoint
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
+            path = os.path.join(directory, 'journey.json')
+            writer = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            writer.checkpoint_path = path
+            _run(writer, '7629\ndismiss\nopen\n7628\n7632\ntravel L10_2\n'
+                         'speaker 247 129\n3285\nsave\nquit\n')
+            with open(path, encoding='utf-8') as stream:
+                document = json.load(stream)
+            for rename, mutate, message in (
+                    ('entry name', lambda d: d['identity']['entry_point'].update(
+                        name='L10_2_e_NOPE'),
+                     'travel entry does not match the packaged edge'),
+                    ('target', lambda d: d['identity'].update(target=[1, 1]),
+                     'expected one person at (1, 1) in l10_2')):
+                payload = json.loads(json.dumps(document))
+                mutate(payload)
+                tampered = os.path.join(directory, 'tampered-%s.json' % rename.replace(' ', '-'))
+                with open(tampered, 'w', encoding='utf-8') as stream:
+                    json.dump(payload, stream)
+                fresh = PlacedTerminalSession(level='l10_1', target=(210, 125))
+                before = _transition_snapshot(fresh)
+                with self.assertRaises((PlacedSessionRefused,
+                                        placed_checkpoint.PlacedCheckpointError)) as caught:
+                    fresh.resume(tampered)
+                self.assertIn(message, str(caught.exception))
+                self.assertEqual(_transition_snapshot(fresh), before)
+                self.assertEqual(fresh.level, 'l10_1')
+                self.assertIsNone(fresh.hero_owner)
+
     def test_l10_1_4_quest_enable_requests_commit_once(self):
         session = PlacedTerminalSession(level='l10_1_4', target=(29, 40))
         code = session.run(stdin=io.StringIO('8004\n8008\n9732\n9734\ninspect\nquit\n'),
@@ -473,7 +549,7 @@ else:
             session.checkpoint_path = path
             code, text = _run(
                 session,
-                'dismiss\nsave\nexits\ntravel L10_2\ninspect\nspeakers\n'
+                'dismiss\nsave\nopen\n7628\n7632\nexits\ntravel L10_2\ninspect\nspeakers\n'
                 'speaker 247 129\ntravel L10_1\n3285\nsave\nload ' + path +
                 '\ninventory\nitem 0 532\ntravel L10_1\n'
                 'speaker 210 125\ndismiss\ninspect\nsave\nquit\n')
@@ -484,10 +560,14 @@ else:
             self.assertIn('Page 1620', text)
             self.assertIn('Чего?', text)
             self.assertIn('cannot travel while a page is open', text)
-            self.assertIn('the progress checkpoint supports only', text)
+            # The destination Save now uses the travel-aware journey profile; the
+            # earlier l10_1 Save still prints no overrides.
+            self.assertEqual(text.count('(committed: L12_Colonel_povtor=1)'), 2)
+            self.assertIn('(committed: none)', text)
             self.assertIn('kind=0 reference=532 amount=1', text)
             self.assertIn('Travelled to l10_1 entry=L10_1_e_L10_2', text)
-            self.assertIn('Page 7807', text)
+            # The restored override selects the authored 7644 page, not 7807.
+            self.assertIn('Page 7644', text)
             self.assertIn('"entry_point": {"name": "L10_2_e_L10_1"', text)
             self.assertIn('"entry_point": {"name": "L10_1_e_L10_2"', text)
             self.assertTrue(os.path.exists(path))
@@ -550,7 +630,9 @@ else:
             reader = PlacedTerminalSession(level='l10_1', target=(210, 125))
             reader.resume(path)
             before = _transition_snapshot(reader)
-            with patch.object(placed_checkpoint, 'read_owner_checkpoint',
+            # `resume` reads the bounded payload once and dispatches by the
+            # document profile, so the real read edge is `read_payload`.
+            with patch.object(placed_checkpoint, 'read_payload',
                               side_effect=ValueError('injected reader failure')):
                 with self.assertRaises(ValueError):
                     reader.resume(path)

@@ -71,6 +71,10 @@ class PlacedTerminalSession(PlacedSession):
             raise ValueError(
                 'the placed terminal refuses a process that has imported Tk')
         super().__init__(*args, **kwargs)
+        # This consumer owns the bounded travel-aware journey profile; the
+        # graphical l10_1 session keeps refusing it (it must not re-place the
+        # displayed scene/target).
+        self.allow_journey = True
 
     def print_exits(self, stream):
         exits = exits_from(self.level, load_exits(self.levels)[0])

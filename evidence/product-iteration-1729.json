@@ -1,0 +1,125 @@
+{
+  "iteration": 1729,
+  "cycle_id": "RE-C164",
+  "revision": 1,
+  "kind": "travel-aware journey checkpoint profile implemented in the shared core",
+  "recorded_utc": "2026-11-06T23:55:41Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1729
+  },
+  "status": "COMPLETED_IMPLEMENTATION",
+  "outcome": "completed",
+  "before_evidence": {
+    "probe": "C:\\re\\zlato2re\\runs\\iteration1729-c164-journey\\before-refusal\\result.json",
+    "pid": 17468,
+    "returncode": 0,
+    "refusal_text": "session> Refused: the progress checkpoint supports only l93_4 at [103, 122] and l10_1 at [210, 125] in RL_5, not l10_2 at [247, 129] in RL_5; state unchanged.",
+    "checkpoint_created": false,
+    "route": "earn 7629, author L12_Colonel_povtor=1 (7628/7632), travel L10_2, real P552(247,129)/page1620, reply 3285, save"
+  },
+  "implementation": {
+    "codec": "replay/placed_checkpoint.py adds JOURNEY_SCHEMA=4, JOURNEY_PROFILE, _journey_entry_block/_journey_identity_block, encode/read_journey_identity/decode/save_journey_checkpoint, read_payload and document_profile. The identity carries the exact packaged entry; decode requires the caller-reconstructed identity and the same evaluation/session/resource blocks as the owner profile.",
+    "session": "replay/placed_session.py selects the journey profile when a packaged travel entry is present, binds resource blobs to the destination .lvl, the selected dialogue member and every exact levels\\<source>\\scripts\\<edge>.scr copy, rebuilds the route from current packaged resources on load (unique edge, entry name/script/x/y/direction, exactly one placed person at the target), and dispatches resume by the DOCUMENT profile with an explicit live-context check. `allow_journey` defaults False, so the graphical l10_1 session refuses the journey profile by name.",
+    "terminal": "replay/placed_terminal.py opts the terminal into the journey profile; no other consumer changed."
+  },
+  "consumer_smoke": {
+    "result": "C:\\re\\zlato2re\\runs\\iteration1729-c164-journey\\attempt3-smoke\\result.json",
+    "checkpoint_sha256": "e4d033d65dbef295e89862e7f1412d5e5205cd9a4284bae98c876f3c65b04b75",
+    "writer": {
+      "saved_journey": true,
+      "journey_load_resumed": true,
+      "first_level": "l10_2",
+      "last_level": "l10_2",
+      "last_target": [
+        247,
+        129
+      ],
+      "last_entry": "L10_2_e_L10_1",
+      "last_page": null,
+      "last_overrides": {
+        "L12_Colonel_povtor": 1.0
+      },
+      "pages": [
+        7807
+      ],
+      "overrides_2": true
+    },
+    "reader": {
+      "saved_journey": false,
+      "journey_load_resumed": false,
+      "first_level": "l10_2",
+      "last_level": "l10_1",
+      "last_target": [
+        210,
+        125
+      ],
+      "last_entry": "L10_1_e_L10_2",
+      "last_page": null,
+      "last_overrides": {
+        "L12_Colonel_povtor": 2.0
+      },
+      "pages": [
+        1620
+      ],
+      "overrides_2": true
+    },
+    "returncodes": [
+      0,
+      0
+    ],
+    "writer_pid": 13776,
+    "reader_pid": 16916,
+    "stdout": {
+      "writer": {
+        "path": "C:\\re\\zlato2re\\runs\\iteration1729-c164-journey\\attempt3-smoke\\writer.stdout",
+        "bytes": 8086,
+        "sha256": "f3dc9c9c747a1214004db33220f4fe788d79f7cd8238cb43b4d677467d78c8be"
+      },
+      "reader": {
+        "path": "C:\\re\\zlato2re\\runs\\iteration1729-c164-journey\\attempt3-smoke\\reader.stdout",
+        "bytes": 5948,
+        "sha256": "e9c3d5379a968714b9fd6d35ab41a66d24047dd92e5edb52e27aa3f7878168d6"
+      }
+    }
+  },
+  "tests": {
+    "terminal": [
+      "Ran 50 tests in 103.067s",
+      "OK"
+    ],
+    "checkpoint": [
+      "Ran 24 tests in 59.325s",
+      "OK"
+    ],
+    "floor": {
+      "passes": true,
+      "meets_floor": true,
+      "floor_not_stale_low": true
+    },
+    "suite": [
+      "test_placed_terminal.py       50 tests  OK",
+      "SKIPPED                      skipped=8 (test_save_r2_legs.py:2, test_viewer_input_consumer.py:6)",
+      "TOTAL                        933 tests  OK"
+    ]
+  },
+  "product_hashes": {
+    "replay/placed_checkpoint.py": "d9fc3c41bf6cd485a3fca56656b8c3d900dcbd4f83178b2295ad8d21c64d07c1",
+    "replay/placed_session.py": "d0ee866b2100e72faf45a2aa26b97f35040f81023fe70bbd29bd8698297ed6ac",
+    "replay/placed_terminal.py": "63c1fad525c1f175c43edf4d7d91fb7327b011201908011857a311b82f78c742",
+    "replay/README.md": "1f186d83c21ecb5d88083ae18987820406426dae6b45eef4a0b20a5d663945a0",
+    "tests/test_placed_terminal.py": "25a4bcdc5dd8e77279d99a058059ca2d6c26fbbd9034d2186ebaa6a9fda3918a",
+    "tests/run_all.py": "53fc3aa836aacc6e58f3f67fd3224001b57820cd3873e6d373ff18c350adcc9d"
+  },
+  "harness_hashes": {
+    "refusal_probe.py": "ea899bc1ced5dc6bfb4aa772ab71077393ad70de16284256015247c775613ea5",
+    "smoke.py": "253a73aab0f36c320d73a00295b6f14aa0342a13a64fa39022086e98faf04f5a",
+    "write_evidence.py": "1551ae1745a8efbc4c16155bd436d8034bbdcd77e6396b60470ef617918005b8"
+  },
+  "limits": [
+    "Calculated PORT_ONLY; no native world/location/save parity and no graphical journey UI.",
+    "The journey profile is bounded to the l10_1 commander <-> l10_2 P552 route actually exercised; other destinations are not claimed.",
+    "Committed quest/stage requests still refuse the progress checkpoint.",
+    "Desktop operations remain paused; no Tk or viewer was launched.",
+    "The 1728 reader pin now injects at read_payload, because resume reads the bounded payload once and dispatches by document profile."
+  ]
+}

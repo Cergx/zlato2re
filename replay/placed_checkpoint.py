@@ -24,6 +24,10 @@ import tempfile
 
 SCHEMA = 2
 PROFILE = 'calculated-placed-guardian-closed-progress-v2'
+OWNER_SCHEMA = 3
+OWNER_PROFILE = 'calculated-placed-hero-owner-closed-progress-v1'
+JOURNEY_SCHEMA = 4
+JOURNEY_PROFILE = 'calculated-placed-hero-journey-closed-progress-v1'
 MAX_CHECKPOINT_BYTES = 262_144
 
 
@@ -220,6 +224,418 @@ def decode_checkpoint(payload, expected_identity, resource_blobs,
             raise PlacedCheckpointError(
                 'committed override %r is not a number' % name)
     return {name: float(value) for name, value in committed.items()}
+
+
+def _owner_identity_block(identity):
+    _keys(identity, ('level', 'target', 'area_key', 'seed'), 'identity')
+    if (not isinstance(identity['level'], str) or not identity['level']
+            or not isinstance(identity['target'], (list, tuple))
+            or len(identity['target']) != 2
+            or not all(isinstance(v, int) and v >= 0 for v in identity['target'])
+            or not isinstance(identity['area_key'], str) or not identity['area_key']
+            or not isinstance(identity['seed'], int) or identity['seed'] < 0):
+        raise PlacedCheckpointError('identity values are unsupported')
+    return {'level': identity['level'],
+            'target': [int(identity['target'][0]), int(identity['target'][1])],
+            'area_key': identity['area_key'], 'seed': int(identity['seed'])}
+
+
+def _owner_committed_block(committed):
+    if not isinstance(committed, dict):
+        raise PlacedCheckpointError('committed overrides must be an object')
+    clean = {}
+    for name, value in committed.items():
+        if not isinstance(name, str) or not name or '\x00' in name:
+            raise PlacedCheckpointError('committed override name is invalid')
+        if not isinstance(value, (int, float)) or isinstance(value, bool):
+            raise PlacedCheckpointError(
+                'committed override %r is not a number' % name)
+        clean[name] = float(value)
+    return clean
+
+
+def _u32(value, context):
+    if (not isinstance(value, int) or isinstance(value, bool)
+            or value < 0 or value > 0xffffffff):
+        raise PlacedCheckpointError('%s must be an unsigned 32-bit integer' % context)
+    return value
+
+
+def _owner_item_block(item, names, items_pak):
+    from inventory import CurrentItem
+    from item_catalog import parse_tag4_item_record
+
+    if not isinstance(item, CurrentItem):
+        raise PlacedCheckpointError('owner contains an unsupported item record')
+    kind = _u32(item.kind, 'owner item kind')
+    reference = _u32(item.item_reference, 'owner item reference')
+    amount = _u32(item.amount, 'owner item amount')
+    flags = _u32(item.raw_flags, 'owner item raw_flags')
+    limit = _u32(item.stack_limit, 'owner item stack_limit')
+    name = names.get(reference)
+    if not name:
+        raise PlacedCheckpointError(
+            'owner item reference %d has no packaged technical name' % reference)
+    try:
+        template_bytes = items_pak.read(r'items\data\%d.itm' % reference)
+        template = parse_tag4_item_record(template_bytes)
+    except (KeyError, OSError, ValueError) as error:
+        raise PlacedCheckpointError(
+            'owner item template %d is unavailable' % reference) from error
+    if (template['template_id'] != reference
+            or tuple(template['unresolved_header']) != (kind, flags, limit)):
+        raise PlacedCheckpointError(
+            'owner item %d header does not match its packaged template' % reference)
+    return {'kind_u32': kind, 'item_reference': reference,
+            'amount': amount, 'raw_flags': flags, 'stack_limit': limit,
+            'technical_name': name,
+            'template_sha256': hashlib.sha256(template_bytes).hexdigest()}
+
+
+def _owner_block(owner, items_pak, sdb_pak):
+    from inventory import CurrentInventory, ScriptPersonOwnerBinding, technical_item_references
+
+    if not isinstance(owner, ScriptPersonOwnerBinding):
+        raise PlacedCheckpointError('owner must be an explicit Hero binding')
+    if owner.person_name != 'Hero':
+        raise PlacedCheckpointError('only the calculated Hero owner is supported')
+    current = owner.current_owner
+    if not isinstance(current, CurrentInventory):
+        raise PlacedCheckpointError('owner has no supported current inventory')
+    if (not isinstance(current.world_level, int)
+            or isinstance(current.world_level, bool) or current.world_level < 0):
+        raise PlacedCheckpointError('owner world level is unsupported')
+    rng = _u32(current.rng_state_after_fill, 'owner RNG state')
+    try:
+        references = technical_item_references(
+            sdb_pak.read(r'sdb\items\tech_names.sdb'))
+    except (KeyError, OSError, ValueError) as error:
+        raise PlacedCheckpointError('packaged technical item names are unavailable') from error
+    names = {reference: name for name, reference in references.items()}
+    if not current.items:
+        raise PlacedCheckpointError('owner has no item rows to persist')
+    return {'person_name': 'Hero', 'world_level': current.world_level,
+            'rng_state_after_fill': rng,
+            'items': [_owner_item_block(item, names, items_pak)
+                      for item in current.items]}
+
+
+def _decode_owner_block(block, items_pak, sdb_pak):
+    from inventory import CurrentInventory, CurrentItem, ScriptPersonOwnerBinding, technical_item_references
+    from item_catalog import parse_tag4_item_record
+
+    _keys(block, ('person_name', 'world_level', 'rng_state_after_fill', 'items'),
+          'owner')
+    if block['person_name'] != 'Hero':
+        raise PlacedCheckpointError('only the calculated Hero owner is supported')
+    world_level = block['world_level']
+    if (not isinstance(world_level, int) or isinstance(world_level, bool)
+            or world_level < 0):
+        raise PlacedCheckpointError('owner world level is unsupported')
+    rng = _u32(block['rng_state_after_fill'], 'owner RNG state')
+    if not isinstance(block['items'], list) or not block['items']:
+        raise PlacedCheckpointError('owner item rows are missing')
+    try:
+        references = technical_item_references(
+            sdb_pak.read(r'sdb\items\tech_names.sdb'))
+    except (KeyError, OSError, ValueError) as error:
+        raise PlacedCheckpointError('packaged technical item names are unavailable') from error
+    names = {reference: name for name, reference in references.items()}
+    items = []
+    for row in block['items']:
+        _keys(row, ('kind_u32', 'item_reference', 'amount', 'raw_flags',
+                    'stack_limit', 'technical_name', 'template_sha256'), 'owner item')
+        kind = _u32(row['kind_u32'], 'owner item kind')
+        reference = _u32(row['item_reference'], 'owner item reference')
+        amount = _u32(row['amount'], 'owner item amount')
+        flags = _u32(row['raw_flags'], 'owner item raw_flags')
+        limit = _u32(row['stack_limit'], 'owner item stack_limit')
+        name = row['technical_name']
+        if not isinstance(name, str) or not name or names.get(reference) != name:
+            raise PlacedCheckpointError('owner item technical name is unsupported')
+        digest = _digest(row['template_sha256'])
+        try:
+            template_bytes = items_pak.read(r'items\data\%d.itm' % reference)
+            template = parse_tag4_item_record(template_bytes)
+        except (KeyError, OSError, ValueError) as error:
+            raise PlacedCheckpointError(
+                'owner item template %d is unavailable' % reference) from error
+        if (hashlib.sha256(template_bytes).hexdigest() != digest
+                or template['template_id'] != reference
+                or tuple(template['unresolved_header']) != (kind, flags, limit)):
+            raise PlacedCheckpointError(
+                'owner item %d does not match its packaged template' % reference)
+        items.append(CurrentItem(kind, reference, amount, flags, limit))
+    return ScriptPersonOwnerBinding(
+        'Hero', CurrentInventory(tuple(items), world_level, rng))
+
+
+def encode_owner_checkpoint(identity, committed, owner, resource_blobs,
+                            session_values, evaluation_digest, items_pak, sdb_pak):
+    """Serialize the supported calculated Hero-owner progress document."""
+    document = {
+        'schema': OWNER_SCHEMA,
+        'profile': OWNER_PROFILE,
+        'boundary': 'closed',
+        'identity': _owner_identity_block(identity),
+        'committed': _owner_committed_block(committed),
+        'session': _session_block(session_values),
+        'evaluation_sha256': _digest(evaluation_digest),
+        'resource_sha256': resource_fingerprints(resource_blobs),
+        'owner': _owner_block(owner, items_pak, sdb_pak),
+    }
+    return json.dumps(document, sort_keys=True,
+                      ensure_ascii=False).encode('utf-8')
+
+
+def decode_owner_checkpoint(payload, expected_identity, resource_blobs,
+                            expected_session, evaluation_digest, items_pak, sdb_pak):
+    """Decode the calculated-owner profile; no live state is touched here."""
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'committed',
+                     'session', 'evaluation_sha256', 'resource_sha256', 'owner'),
+          'checkpoint')
+    if document['schema'] != OWNER_SCHEMA:
+        raise PlacedCheckpointError('checkpoint schema %r is not supported'
+                                    % document['schema'])
+    if document['profile'] != OWNER_PROFILE:
+        raise PlacedCheckpointError('checkpoint profile %r is not supported'
+                                    % document['profile'])
+    if document['boundary'] != 'closed':
+        raise PlacedCheckpointError('checkpoint boundary %r is not supported'
+                                    % document['boundary'])
+    if document['identity'] != _owner_identity_block(expected_identity):
+        raise PlacedCheckpointError('checkpoint identity does not match this target')
+    if document['evaluation_sha256'] != _digest(evaluation_digest):
+        raise PlacedCheckpointError(
+            'checkpoint evaluation snapshot does not match the configured packaged grants')
+    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+        raise PlacedCheckpointError(
+            'checkpoint resource identity does not match the configured sources')
+    stored_session = _session_block(document['session'])
+    expected_block = _session_block(expected_session)
+    for key in _SESSION_KEYS:
+        left, right = stored_session[key], expected_block[key]
+        if isinstance(left, dict) or isinstance(right, dict):
+            if left != right:
+                raise PlacedCheckpointError(
+                    'checkpoint session %r does not match this session' % key)
+        elif not _same_number(left, right):
+            raise PlacedCheckpointError(
+                'checkpoint session %r does not match this session' % key)
+    committed = document['committed']
+    if not isinstance(committed, dict):
+        raise PlacedCheckpointError('committed overrides must be an object')
+    for name, value in committed.items():
+        if not isinstance(name, str) or not name:
+            raise PlacedCheckpointError('committed override name is invalid')
+        if not isinstance(value, (int, float)) or isinstance(value, bool):
+            raise PlacedCheckpointError('committed override %r is not a number' % name)
+    owner = _decode_owner_block(document['owner'], items_pak, sdb_pak)
+    return ({name: float(value) for name, value in committed.items()}, owner)
+
+
+
+_ENTRY_KEYS = ('name', 'x', 'y', 'direction', 'source_level', 'script_name',
+               'target_level')
+
+
+def _journey_entry_block(entry):
+    """The packaged travel entry that placed the session at its current level."""
+    _keys(entry, _ENTRY_KEYS, 'entry point')
+    for name in ('name', 'source_level', 'script_name', 'target_level'):
+        value = entry[name]
+        if not isinstance(value, str) or not value or '\x00' in value:
+            raise PlacedCheckpointError('entry point %s is invalid' % name)
+    return {'name': entry['name'],
+            'x': _u32(entry['x'], 'entry point x'),
+            'y': _u32(entry['y'], 'entry point y'),
+            'direction': _u32(entry['direction'], 'entry point direction'),
+            'source_level': entry['source_level'],
+            'script_name': entry['script_name'],
+            'target_level': entry['target_level']}
+
+
+def _journey_identity_block(identity):
+    _keys(identity, ('level', 'target', 'area_key', 'seed', 'entry_point'),
+          'identity')
+    block = _owner_identity_block({key: identity[key] for key in
+                                   ('level', 'target', 'area_key', 'seed')})
+    block['entry_point'] = _journey_entry_block(identity['entry_point'])
+    return block
+
+
+def encode_journey_checkpoint(identity, committed, owner, resource_blobs,
+                              session_values, evaluation_digest, items_pak, sdb_pak):
+    """Serialize one closed destination journey document.
+
+    The identity additionally carries the packaged travel entry, so a reader can
+    reconstruct the bounded route instead of trusting a caller-selected level.
+    """
+    document = {
+        'schema': JOURNEY_SCHEMA,
+        'profile': JOURNEY_PROFILE,
+        'boundary': 'closed',
+        'identity': _journey_identity_block(identity),
+        'committed': _owner_committed_block(committed),
+        'session': _session_block(session_values),
+        'evaluation_sha256': _digest(evaluation_digest),
+        'resource_sha256': resource_fingerprints(resource_blobs),
+        'owner': _owner_block(owner, items_pak, sdb_pak),
+    }
+    return json.dumps(document, sort_keys=True,
+                      ensure_ascii=False).encode('utf-8')
+
+
+def read_payload(path):
+    """Resolve, bound and return the raw checkpoint bytes."""
+    path = resolve_path(path)
+    with open(path, 'rb') as stream:
+        payload = stream.read(MAX_CHECKPOINT_BYTES + 1)
+    if len(payload) > MAX_CHECKPOINT_BYTES:
+        raise PlacedCheckpointError('checkpoint exceeds the bounded size')
+    return payload
+
+
+def document_profile(payload):
+    """The declared profile of a parsed checkpoint, before any profile decode."""
+    document = _json_loads(payload)
+    schema = document.get('schema')
+    profile = document.get('profile')
+    if not isinstance(schema, int) or isinstance(schema, bool) or not isinstance(profile, str):
+        raise PlacedCheckpointError('checkpoint schema/profile is missing')
+    return profile
+
+
+def read_journey_identity(payload):
+    """Structural read of the journey identity; no resource comparison here."""
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'committed',
+                     'session', 'evaluation_sha256', 'resource_sha256', 'owner'),
+          'checkpoint')
+    if document['schema'] != JOURNEY_SCHEMA:
+        raise PlacedCheckpointError('checkpoint schema %r is not supported'
+                                    % document['schema'])
+    if document['profile'] != JOURNEY_PROFILE:
+        raise PlacedCheckpointError('checkpoint profile %r is not supported'
+                                    % document['profile'])
+    if document['boundary'] != 'closed':
+        raise PlacedCheckpointError('checkpoint boundary %r is not supported'
+                                    % document['boundary'])
+    return _journey_identity_block(document['identity'])
+
+
+def decode_journey_checkpoint(payload, expected_identity, resource_blobs,
+                              expected_session, evaluation_digest, items_pak, sdb_pak):
+    """Decode the journey profile against the RECONSTRUCTED route context."""
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'committed',
+                     'session', 'evaluation_sha256', 'resource_sha256', 'owner'),
+          'checkpoint')
+    if document['schema'] != JOURNEY_SCHEMA:
+        raise PlacedCheckpointError('checkpoint schema %r is not supported'
+                                    % document['schema'])
+    if document['profile'] != JOURNEY_PROFILE:
+        raise PlacedCheckpointError('checkpoint profile %r is not supported'
+                                    % document['profile'])
+    if document['boundary'] != 'closed':
+        raise PlacedCheckpointError('checkpoint boundary %r is not supported'
+                                    % document['boundary'])
+    if document['identity'] != _journey_identity_block(expected_identity):
+        raise PlacedCheckpointError(
+            'checkpoint journey identity does not match the reconstructed route')
+    if document['evaluation_sha256'] != _digest(evaluation_digest):
+        raise PlacedCheckpointError(
+            'checkpoint evaluation snapshot does not match the configured packaged grants')
+    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+        raise PlacedCheckpointError(
+            'checkpoint resource identity does not match the configured sources')
+    stored_session = _session_block(document['session'])
+    expected_block = _session_block(expected_session)
+    for key in _SESSION_KEYS:
+        left, right = stored_session[key], expected_block[key]
+        if isinstance(left, dict) or isinstance(right, dict):
+            if left != right:
+                raise PlacedCheckpointError(
+                    'checkpoint session %r does not match this session' % key)
+        elif not _same_number(left, right):
+            raise PlacedCheckpointError(
+                'checkpoint session %r does not match this session' % key)
+    committed = document['committed']
+    if not isinstance(committed, dict):
+        raise PlacedCheckpointError('committed overrides must be an object')
+    for name, value in committed.items():
+        if not isinstance(name, str) or not name:
+            raise PlacedCheckpointError('committed override name is invalid')
+        if not isinstance(value, (int, float)) or isinstance(value, bool):
+            raise PlacedCheckpointError('committed override %r is not a number' % name)
+    owner = _decode_owner_block(document['owner'], items_pak, sdb_pak)
+    return ({name: float(value) for name, value in committed.items()}, owner)
+
+
+def save_journey_checkpoint(path, identity, committed, owner, resource_blobs,
+                            session_values, evaluation_digest, items_pak, sdb_pak):
+    """Write the journey profile atomically."""
+    path = resolve_path(path)
+    payload = encode_journey_checkpoint(
+        identity, committed, owner, resource_blobs, session_values,
+        evaluation_digest, items_pak, sdb_pak)
+    directory = os.path.dirname(os.path.abspath(path))
+    os.makedirs(directory, exist_ok=True)
+    fd, temporary = tempfile.mkstemp(prefix='.placed-journey-checkpoint-',
+                                     suffix='.tmp', dir=directory)
+    try:
+        with os.fdopen(fd, 'wb') as stream:
+            stream.write(payload)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    except BaseException:
+        try:
+            os.unlink(temporary)
+        except FileNotFoundError:
+            pass
+        raise
+    return len(payload)
+
+
+def save_owner_checkpoint(path, identity, committed, owner, resource_blobs,
+                          session_values, evaluation_digest, items_pak, sdb_pak):
+    """Write the calculated-owner profile atomically."""
+    path = resolve_path(path)
+    payload = encode_owner_checkpoint(
+        identity, committed, owner, resource_blobs, session_values,
+        evaluation_digest, items_pak, sdb_pak)
+    directory = os.path.dirname(os.path.abspath(path))
+    os.makedirs(directory, exist_ok=True)
+    fd, temporary = tempfile.mkstemp(prefix='.placed-owner-checkpoint-',
+                                     suffix='.tmp', dir=directory)
+    try:
+        with os.fdopen(fd, 'wb') as stream:
+            stream.write(payload)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    except BaseException:
+        try:
+            os.unlink(temporary)
+        except FileNotFoundError:
+            pass
+        raise
+    return len(payload)
+
+
+def read_owner_checkpoint(path, identity, resource_blobs, session_values,
+                          evaluation_digest, items_pak, sdb_pak):
+    """Resolve, bound, decode and validate the calculated-owner profile."""
+    path = resolve_path(path)
+    with open(path, 'rb') as stream:
+        payload = stream.read(MAX_CHECKPOINT_BYTES + 1)
+    if len(payload) > MAX_CHECKPOINT_BYTES:
+        raise PlacedCheckpointError('checkpoint exceeds the bounded size')
+    return decode_owner_checkpoint(
+        payload, identity, resource_blobs, session_values,
+        evaluation_digest, items_pak, sdb_pak)
 
 
 def resolve_path(path):

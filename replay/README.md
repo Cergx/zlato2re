@@ -415,6 +415,29 @@ same way and pinned the travel-source and reader-edge retries.
 Save/Load refuse open pages, visible inventory, foreign speaker profiles and
 live quest/stage requests that schema3 cannot represent. These requests remain
 diagnostics, not a recovered native quest receiver or general world-save state.
+A closed boundary reached through a packaged travel edge uses the separate
+travel-aware journey profile (`schema 4`,
+`calculated-placed-hero-journey-closed-progress-v1`, Iteration1729). Its identity
+stores the current level, target and the exact packaged entry
+(`name/x/y/direction/source_level/script_name/target_level`) plus the calculated
+Hero owner and nonempty overrides; resource fingerprints bind the destination
+`.lvl`, the selected person's dialogue member, every exact
+`levels\<source>\scripts\<edge>.scr` copy, the configured RL5 save and the phrase
+table. Load rebuilds the route from current packaged resources — the edge must
+still be the single packaged edge between those levels, its entry must resolve
+to the stored cell/facing, and the stored target must still be exactly one
+packaged placed person — before anything live moves; the endpoint is bound to
+those resources, never to the document's strings. The graphical `l10_1` session
+deliberately refuses this profile (`this consumer cannot load a travel-aware
+journey checkpoint`) so it can never re-place its displayed scene/target, and
+the guardian/schema3/owner profiles keep their existing meaning.
+Iteration1729 exercised one ordinary writer/fresh-reader pair through real
+commands: earn `7629`, commit `L12_Colonel_povtor=1`, travel `L10_2`, read P552
+page `1620`, reply `3285`, save `2006` bytes, then change the live journey
+(reverse travel, commander `7644`, reply `7645`) and ordinary `load` restored
+`l10_2/(247,129)/L10_2_e_L10_1` with the owner and `povtor=1`; a distinct fresh
+process resumed the same bytes before publishing, opened page `1620`, and
+continued through reverse travel and `7645` to `povtor=2`.
 Earlier synthetic Tk events are not acceptance.
 
 ### Packaged cross-level round trip (PORT_ONLY)

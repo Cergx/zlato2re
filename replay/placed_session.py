@@ -122,6 +122,9 @@ class PlacedSession:
         self.entry_point = None          # last packaged WD_LoadArea entry input
         self.checkpoint_path = None
         self.resumed = False
+        # A travel-aware journey document may re-place the session at another
+        # level, so only a consumer that can represent that opts in.
+        self.allow_journey = False
         self.publish = publish or placed_dialogue.present_placed_dialogue
 
     # -- source / identity -------------------------------------------------
@@ -373,8 +376,97 @@ class PlacedSession:
             self.items = Pak(os.path.join(pak_data_dir(), 'items.pak'))
         return self.items, self.sdb
 
+    def journey_resource_blobs(self, identity):
+        """The finite packaged members that place and describe one journey end."""
+        level = identity['level']
+        target = tuple(identity['target'])
+        entry = identity['entry_point']
+        record = placed_person_entry(self.levels, self.scripts, level,
+                                     position=target)
+        level_member = 'levels\\lvl\\%s.lvl' % level
+        # The exit script is packaged once per level variant (single/multiplayer);
+        # the port does not model that mode, so every exact copy is bound.
+        script = entry['script_name'].casefold()
+        source = entry['source_level'].casefold()
+        members = sorted(name for name in self.levels.by_name
+                         if name.casefold().endswith('\\scripts\\' + script)
+                         and ('\\' + source + '\\') in name.casefold())
+        if not members or len(members) > 4:
+            raise PlacedSessionRefused(
+                'entry script %s is not finitely packaged for %s'
+                % (entry['script_name'], entry['source_level']))
+        blobs = {level_member: self.levels.read(level_member),
+                 record['dialogue_member']: self.scripts.read(record['dialogue_member'])}
+        for member in members:
+            blobs[member] = self.levels.read(member)
+        blobs.update(self.save_blobs(self.area_key))
+        blobs.update(self.text_blobs)
+        return blobs
+
+    def journey_owner_resource_blobs(self, identity):
+        items, sdb = self._owner_paks()
+        blobs = self.journey_resource_blobs(identity)
+        blobs[r'scripts\inventory\hero_items.inv'] = self.scripts.read(
+            r'scripts\inventory\hero_items.inv')
+        blobs[r'sdb\items\tech_names.sdb'] = sdb.read(r'sdb\items\tech_names.sdb')
+        return blobs
+
+    def reconstructed_journey_identity(self, stored):
+        """Named refusal for any packaged-route divergence."""
+        try:
+            return self._reconstructed_journey_identity(stored)
+        except PlacedSessionRefused:
+            raise
+        except (DialogueEntryError, OSError, KeyError, ValueError) as exc:
+            raise PlacedSessionRefused(
+                'checkpoint journey context refused: %s' % exc) from exc
+
+    def _reconstructed_journey_identity(self, stored):
+        """Rebuild the bounded route from packaged resources, never from strings."""
+        level = stored['level']
+        target = tuple(stored['target'])
+        entry = stored['entry_point']
+        if entry['target_level'].casefold() != level.casefold():
+            raise PlacedSessionRefused(
+                'checkpoint entry targets %s, not its stored level %s'
+                % (entry['target_level'], level))
+        source = entry['source_level']
+        exits = [edge for edge in exits_from(source, load_exits(self.levels)[0])
+                 if edge.target_level.casefold() == level.casefold()]
+        if len(exits) != 1:
+            raise PlacedSessionRefused(
+                'the packaged route %s -> %s is not a single supported edge'
+                % (source, level))
+        edge = exits[0]
+        if (edge.source_level.casefold() != source.casefold()
+                or edge.script_name.casefold() != entry['script_name'].casefold()
+                or edge.entry.casefold() != entry['name'].casefold()):
+            raise PlacedSessionRefused(
+                'checkpoint travel entry does not match the packaged edge')
+        resolved = destination_entry_point(self.levels, edge)
+        if resolved is None:
+            raise PlacedSessionRefused(
+                'packaged entry %s is unavailable' % edge.entry)
+        rebuilt = {'name': resolved.name, 'x': resolved.x, 'y': resolved.y,
+                   'direction': resolved.direction,
+                   'source_level': edge.source_level,
+                   'script_name': edge.script_name,
+                   'target_level': edge.target_level}
+        if rebuilt != entry:
+            raise PlacedSessionRefused(
+                'checkpoint travel entry does not match the packaged entry')
+        placed_person_entry(self.levels, self.scripts, level, position=target)
+        return {'level': level, 'target': list(target), 'area_key': self.area_key,
+                'seed': self.seed, 'entry_point': rebuilt}
+
     def _checkpoint_profile(self, require_owner=False):
         """Select one explicit profile; a mismatch refuses rather than guessing."""
+        if self.entry_point is not None:
+            if require_owner and (self.hero_owner is None
+                                  or not self.hero_owner.current_owner.items):
+                raise PlacedSessionRefused(
+                    'no earned calculated Hero owner is available to save')
+            return 'journey'
         if (self.level == self.GUARDIAN_PROFILE['level']
                 and tuple(self.target) == self.GUARDIAN_PROFILE['target']
                 and self.area_key == self.GUARDIAN_PROFILE['area_key']):
@@ -420,7 +512,15 @@ class PlacedSession:
         target = path or self.checkpoint_path
         if not target:
             raise PlacedSessionRefused('no checkpoint path was selected')
-        if profile == 'owner':
+        if profile == 'journey':
+            items, sdb = self._owner_paks()
+            identity = dict(self.identity(), entry_point=self.entry_point)
+            size = placed_checkpoint.save_journey_checkpoint(
+                target, identity, self.committed, self.hero_owner,
+                self.journey_owner_resource_blobs(identity), self.session_values(),
+                evaluation_digest=self.owner_evaluation_digest(),
+                items_pak=items, sdb_pak=sdb)
+        elif profile == 'owner':
             items, sdb = self._owner_paks()
             size = placed_checkpoint.save_owner_checkpoint(
                 target, self.identity(), self.committed, self.hero_owner,
@@ -445,17 +545,50 @@ class PlacedSession:
         if self.quest_requests:
             raise PlacedSessionRefused(
                 'the live quest/stage requests are not representable by this checkpoint')
-        profile = self._checkpoint_profile(require_owner=False)
-        owner = None
-        if profile == 'owner':
+        payload = placed_checkpoint.read_payload(path)
+        profile = placed_checkpoint.document_profile(payload)
+        if profile == placed_checkpoint.JOURNEY_PROFILE:
+            if not self.allow_journey:
+                raise PlacedSessionRefused(
+                    'this consumer cannot load a travel-aware journey checkpoint; '
+                    'use the placed terminal')
+            stored = placed_checkpoint.read_journey_identity(payload)
+            identity = self.reconstructed_journey_identity(stored)
             items, sdb = self._owner_paks()
-            committed, owner = placed_checkpoint.read_owner_checkpoint(
-                path, self.identity(), self.owner_resource_blobs(),
+            committed, owner = placed_checkpoint.decode_journey_checkpoint(
+                payload, identity, self.journey_owner_resource_blobs(identity),
+                self.session_values(), self.owner_evaluation_digest(),
+                items_pak=items, sdb_pak=sdb)
+            self.level = identity['level']
+            self.target = tuple(identity['target'])
+            self.entry_point = identity['entry_point']
+            self.committed = committed
+            self.hero_owner = owner
+            self.checkpoint_path = path
+            self.resumed = True
+            return committed
+        if profile not in (placed_checkpoint.OWNER_PROFILE, placed_checkpoint.PROFILE):
+            raise placed_checkpoint.PlacedCheckpointError(
+                'checkpoint profile %r is not supported' % profile)
+        context = self._checkpoint_profile(require_owner=False)
+        owner = None
+        if profile == placed_checkpoint.OWNER_PROFILE:
+            if context != 'owner':
+                raise PlacedSessionRefused(
+                    'this checkpoint describes the l10_1 commander owner, but the '
+                    'live context is %s' % context)
+            items, sdb = self._owner_paks()
+            committed, owner = placed_checkpoint.decode_owner_checkpoint(
+                payload, self.identity(), self.owner_resource_blobs(),
                 self.session_values(), evaluation_digest=self.owner_evaluation_digest(),
                 items_pak=items, sdb_pak=sdb)
         else:
-            committed = placed_checkpoint.read_checkpoint(
-                path, self.identity(), self.resource_blobs(),
+            if context != 'guardian':
+                raise PlacedSessionRefused(
+                    'this checkpoint describes the l93_4 guardian, but the live '
+                    'context is %s' % context)
+            committed = placed_checkpoint.decode_checkpoint(
+                payload, self.identity(), self.resource_blobs(),
                 self.session_values(), evaluation_digest=self.evaluation_digest())
         # Only after a complete validation does the live state move.
         if owner is not None:
