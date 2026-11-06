@@ -1,0 +1,224 @@
+{
+  "iteration": 1728,
+  "cycle_id": "RE-C163",
+  "revision": 1,
+  "kind": "remaining shared-core boundaries: travel/speaker/save/load refusal pairs, injected edges, observability mutants",
+  "recorded_utc": "2026-11-06T22:49:56Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1728
+  },
+  "status": "COMPLETED_VERIFICATION",
+  "outcome": "completed",
+  "product_change": "none; the two 1728 additions are regression pins",
+  "outcome_summary": {
+    "demonstrated_defect": false,
+    "measured": "every remaining fallible boundary already preserved the named state pair",
+    "children": {
+      "travel": {
+        "pid": 16952,
+        "returncode": 0,
+        "core_sha256": null,
+        "faults": 1,
+        "refusals": 3,
+        "desktop_attempts": 0
+      },
+      "speaker": {
+        "pid": 16452,
+        "returncode": 0,
+        "core_sha256": null,
+        "faults": 1,
+        "refusals": 3,
+        "desktop_attempts": 0
+      },
+      "save": {
+        "pid": 9896,
+        "returncode": 0,
+        "core_sha256": null,
+        "faults": 1,
+        "refusals": 2,
+        "desktop_attempts": 0
+      },
+      "writer": {
+        "pid": 19108,
+        "returncode": 0,
+        "core_sha256": null,
+        "faults": 0,
+        "refusals": 1,
+        "desktop_attempts": 0
+      },
+      "reader": {
+        "pid": 19244,
+        "returncode": 0,
+        "core_sha256": null,
+        "faults": 1,
+        "refusals": 2,
+        "desktop_attempts": 0
+      }
+    },
+    "checks": {
+      "travel": {
+        "exit_zero": true,
+        "stderr_empty": true,
+        "starts_from_closed_page_or_named_page": true,
+        "no_tk_import": true,
+        "desktop_guard_live": true,
+        "no_desktop_attempt": true,
+        "pid_argv_cwd": true,
+        "one_edge_fault": true,
+        "edge_restored_exactly": true,
+        "successful_edge_recorded": true,
+        "three_refusals": true,
+        "unknown_target_keeps_entry": true,
+        "wrong_source_keeps_entry": true,
+        "source_failure_keeps_entry": true,
+        "same_command_retried": true,
+        "checkpoint_untouched": true
+      },
+      "speaker": {
+        "exit_zero": true,
+        "stderr_empty": true,
+        "starts_from_closed_page_or_named_page": true,
+        "no_tk_import": true,
+        "desktop_guard_live": true,
+        "no_desktop_attempt": true,
+        "pid_argv_cwd": true,
+        "one_edge_fault": true,
+        "edge_restored_exactly": true,
+        "absent_target_refused_unchanged": true,
+        "publication_fault_refused_unchanged": true,
+        "startup_page_was_published_then_dismissed": true,
+        "same_command_retried": true
+      },
+      "save": {
+        "exit_zero": true,
+        "stderr_empty": true,
+        "starts_from_closed_page_or_named_page": true,
+        "no_tk_import": true,
+        "desktop_guard_live": true,
+        "no_desktop_attempt": true,
+        "pid_argv_cwd": true,
+        "one_edge_fault": true,
+        "edge_restored_exactly": true,
+        "page_open_refused_unchanged": true,
+        "writer_fault_refused_unchanged": true,
+        "writer_fault_kept_previous_bytes": true,
+        "same_command_rewrote_identical_bytes": true,
+        "checkpoint_bound_after_retry": true
+      },
+      "writer": {
+        "exit_zero": true,
+        "stderr_empty": true,
+        "starts_from_closed_page_or_named_page": true,
+        "no_tk_import": true,
+        "desktop_guard_live": true,
+        "no_desktop_attempt": true,
+        "pid_argv_cwd": true,
+        "writer_saved_owner": true,
+        "writer_two_progress_saves": true,
+        "writer_bytes_recorded": true
+      },
+      "reader": {
+        "exit_zero": true,
+        "stderr_empty": true,
+        "starts_from_closed_page_or_named_page": true,
+        "no_tk_import": true,
+        "desktop_guard_live": true,
+        "no_desktop_attempt": true,
+        "pid_argv_cwd": true,
+        "one_edge_fault": true,
+        "edge_restored_exactly": true,
+        "startup_resume_restored_owner": true,
+        "corrupt_refused_unchanged": true,
+        "reader_fault_refused_unchanged": true,
+        "reader_fault_kept_owner_and_path": true,
+        "same_command_retried": true,
+        "checkpoint_bytes_unchanged": true
+      }
+    },
+    "totals": {
+      "pins_unchanged": true,
+      "pin_count": 81,
+      "children_zero_attempts": true,
+      "all_cases_pass": true
+    },
+    "pins": {
+      "count": 81,
+      "equal_before_after": true
+    },
+    "injected_edges": [
+      "travel_entry -> placed_session.destination_entry_point (ValueError, consumer-named \"travel source read failed\")",
+      "speaker_publish -> the session publish callable inside _publish",
+      "save_writer -> placed_checkpoint.save_owner_checkpoint (ValueError)",
+      "load_reader -> placed_checkpoint.read_owner_checkpoint (ValueError)"
+    ],
+    "refusal_pairs": {
+      "travel": "unknown target, wrong source from l10_2, and the injected source failure all left level/target/entry_point, owner, overrides, delivery/presentation and the 1583-byte checkpoint untouched; the same travel then moved to l10_1 entry L10_1_e_L10_2 at (223,66).",
+      "speaker": "absent (999,999) and the injected publication failure both left the whole pair unchanged; the same speaker command then published page 7807.",
+      "save": "the page-open refusal and the injected writer failure both kept the first 1583-byte checkpoint byte-identical; the same save retried and rewrote the same bytes.",
+      "load": "a distinct reader resumed the 1608-byte writer checkpoint (owner 812/1000+532/1, L12_Colonel_povtor=1); a corrupt file and the injected reader failure both left owner, overrides, resumed flag, path and bytes untouched; the same load then resumed."
+    }
+  },
+  "regressions": {
+    "added": [
+      "test_travel_source_fault_keeps_the_entry_and_retries_the_same_command",
+      "test_reader_fault_keeps_owner_and_path_and_retries_the_same_load"
+    ],
+    "observability": {
+      "cases": [
+        {
+          "case": "travel",
+          "test": "test_travel_source_fault_keeps_the_entry_and_retries_the_same_command",
+          "shadow": "C:\\re\\zlato2re\\mutant_1728_travel\\replay\\placed_session.py",
+          "shadow_sha256": "a60673e75b2589882149af0909119d4390c1f64a4f4e1c80e8c36032a6aa6c26",
+          "product_sha256": "5f94a3563a9e664307ff628df0a972d6dcb405c37130488547715c3e9c264106",
+          "returncode": 0,
+          "stdout": "RESULT 1 0\nTRACEBACK Traceback (most recent call last): |   File \"C:\\re\\zlato2re\\tests\\test_placed_terminal.py\", line 531, in test_travel_source_fault_keeps_the_entry_and_retries_the_same_command |     self.assertEqual(_transition_snapshot(session), before) |     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError: {'ide[18 chars]'l10_1', 'target': [26, 277], 'area_key': 'RL_[962 chars]None} != {'ide[18 chars]'l10_2', 'target': [26, 277], 'area_key': 'RL_[962 chars]None} | Diff is 1775 characters long. Set self.maxDiff to None to see it. | \n",
+          "stderr": "======================================================================\nFAIL: test_travel_source_fault_keeps_the_entry_and_retries_the_same_command (tests.test_placed_terminal.PlacedTerminalTest.test_travel_source_fault_keeps_the_entry_and_retries_the_same_command)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\re\\zlato2re\\tests\\test_placed_terminal.py\", line 531, in test_travel_source_fault_keeps_the_entry_and_retries_the_same_command\n    self.assertEqual(_transition_snapshot(session), before)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'ide[18 chars]'l10_1', 'target': [26, 277], 'area_key': 'RL_[962 chars]None} != {'ide[18 chars]'l10_2', 'target': [26, 277], 'area_key': 'RL_[962 chars]None}\nDiff is 1775 characters long. Set self.maxDiff to None to see it.\n\n----------------------------------------------------------------------\nRan 1 test in 1.515s\n\nFAILED (failures=1)\n",
+          "failed_as_expected": true
+        },
+        {
+          "case": "reader",
+          "test": "test_reader_fault_keeps_owner_and_path_and_retries_the_same_load",
+          "shadow": "C:\\re\\zlato2re\\mutant_1728_reader\\replay\\placed_session.py",
+          "shadow_sha256": "bf590d00eaab08869cedccccf0bf3a5de362e6a94a237ce1730e628052495e60",
+          "product_sha256": "5f94a3563a9e664307ff628df0a972d6dcb405c37130488547715c3e9c264106",
+          "returncode": 0,
+          "stdout": "RESULT 1 0\nTRACEBACK Traceback (most recent call last): |   File \"C:\\re\\zlato2re\\tests\\test_placed_terminal.py\", line 557, in test_reader_fault_keeps_owner_and_path_and_retries_the_same_load |     self.assertEqual(_transition_snapshot(reader), before) |     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError: {'ide[616 chars]d': {}, 'quest_requests': [], 'delivery': {'ge[283 chars]son'} != {'ide[616 chars]d': {'L12_Colonel_povtor': 1.0}, 'quest_reques[308 chars]son'} | Diff is 1525 characters long. Set self.maxDiff to None to see it. | \n",
+          "stderr": "======================================================================\nFAIL: test_reader_fault_keeps_owner_and_path_and_retries_the_same_load (tests.test_placed_terminal.PlacedTerminalTest.test_reader_fault_keeps_owner_and_path_and_retries_the_same_load)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\re\\zlato2re\\tests\\test_placed_terminal.py\", line 557, in test_reader_fault_keeps_owner_and_path_and_retries_the_same_load\n    self.assertEqual(_transition_snapshot(reader), before)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'ide[616 chars]d': {}, 'quest_requests': [], 'delivery': {'ge[283 chars]son'} != {'ide[616 chars]d': {'L12_Colonel_povtor': 1.0}, 'quest_reques[308 chars]son'}\nDiff is 1525 characters long. Set self.maxDiff to None to see it.\n\n----------------------------------------------------------------------\nRan 1 test in 3.140s\n\nFAILED (failures=1)\n",
+          "failed_as_expected": true
+        }
+      ],
+      "product_sha256_before": "5f94a3563a9e664307ff628df0a972d6dcb405c37130488547715c3e9c264106",
+      "product_sha256_after": "5f94a3563a9e664307ff628df0a972d6dcb405c37130488547715c3e9c264106",
+      "product_unchanged": true,
+      "all_failed_as_expected": true
+    },
+    "module_totals": "test_placed_terminal.py 48 tests OK; test_placed_checkpoint.py 24 tests OK",
+    "floor": {
+      "passes": true,
+      "meets_floor": true,
+      "floor_not_stale_low": true
+    }
+  },
+  "product_hashes": {
+    "replay/placed_session.py": "5f94a3563a9e664307ff628df0a972d6dcb405c37130488547715c3e9c264106",
+    "tests/test_placed_terminal.py": "72dbac4354b391f1ea3657da9b2d67b2cfa04f661be981cf63dd3de687f98c7e",
+    "tests/run_all.py": "4b355574102107d2a9ce76b5fc817fc548a641c2bf29a2db3170ad85a17c892d"
+  },
+  "harness_hashes": {
+    "observe_boundaries.py": "9a2ba10591f97cc947f3b6ede544620f115f721925aa96697acba0a4ad9a03b3",
+    "pipe_boundaries.py": "3e4bb04a9cf02804a7102dd723b81427ecf6f7ed1c29a74e17cb93c030f9aed4",
+    "finalize_boundaries.py": "7ce73cc47955bfec6ce5957d3bca122983740042736be1779ce5040631a9a10e",
+    "mutant_verification.py": "b02501502286c53ccd7267f7ff2ffcff0d31fe7f73113a4826fd3ce113de93f0",
+    "floor_check.py": "c0e290d71bd1e24e58593eff62e5a5da49ccdd85445afbb7e3e76080d557d7df",
+    "verdict.json": "06e37b5327d9742508efcd8959e9c356dd14c42fda3f710ed3d7b30358133228",
+    "mutant-verification.json": "24386af8418375be56ee8f9dcf5e28a16499b1e30e9c8abe719b62fd619312ca",
+    "floor-check.json": "eb31c4aa230faa545196d8fc8d4d0baa332a2ef12c5883b74619754378e80779"
+  },
+  "limits": [
+    "Calculated PORT_ONLY; every injected failure is harness-side and no native source or reader failure was observed.",
+    "Only the two affected modules and the runner floor comparison were re-run; the product core was unchanged since the 1729-test suite in Iteration1727 (929 OK).",
+    "Travel/speaker/load/save remain bounded port behaviors, not native map-load, actor, checkpoint or save parity.",
+    "No desktop operation was performed."
+  ]
+}

@@ -516,6 +516,56 @@ else:
         self.assertEqual(tuple(session.target), (210, 125))
         self.assertEqual(session.hero_owner.current_owner, before)
 
+    def test_travel_source_fault_keeps_the_entry_and_retries_the_same_command(self):
+        import placed_session
+
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        _run(session, '7629\ndismiss\ntravel L10_2\n')
+        self.assertEqual(session.level, 'l10_2')
+        self.assertEqual(session.entry_point['name'], 'L10_2_e_L10_1')
+        before = _transition_snapshot(session)
+        with patch.object(placed_session, 'destination_entry_point',
+                          side_effect=ValueError('injected travel source failure')):
+            with self.assertRaises(ValueError):
+                session.travel_to('L10_1')
+        self.assertEqual(_transition_snapshot(session), before)
+        self.assertEqual(session.level, 'l10_2')
+        self.assertEqual(tuple(session.target), (26, 277))
+        self.assertEqual(session.entry_point['name'], 'L10_2_e_L10_1')
+        entry = session.travel_to('L10_1')      # the SAME command
+        self.assertEqual(session.level, 'l10_1')
+        self.assertEqual(entry['name'], 'L10_1_e_L10_2')
+        self.assertEqual(tuple(session.target), (223, 66))
+
+    def test_reader_fault_keeps_owner_and_path_and_retries_the_same_load(self):
+        import placed_checkpoint
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
+            path = os.path.join(directory, 'owner-checkpoint.json')
+            writer = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            writer.checkpoint_path = path
+            _run(writer, '7629\ndismiss\nopen\n7628\n7632\ndismiss\nsave\nquit\n')
+            with open(path, 'rb') as stream:
+                saved = stream.read()
+            reader = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            reader.resume(path)
+            before = _transition_snapshot(reader)
+            with patch.object(placed_checkpoint, 'read_owner_checkpoint',
+                              side_effect=ValueError('injected reader failure')):
+                with self.assertRaises(ValueError):
+                    reader.resume(path)
+            self.assertEqual(_transition_snapshot(reader), before)
+            self.assertEqual(reader.checkpoint_path, path)
+            self.assertEqual(reader.committed, {'L12_Colonel_povtor': 1.0})
+            self.assertTrue(reader.resumed)
+            reader.resume(path)                 # the SAME load
+            self.assertTrue(reader.resumed)
+            self.assertEqual(reader.committed, {'L12_Colonel_povtor': 1.0})
+            self.assertEqual([row.item_reference for row in
+                              reader.hero_owner.current_owner.items], [812, 532])
+            with open(path, 'rb') as stream:
+                self.assertEqual(stream.read(), saved)
+
     def test_speaker_handoff_retains_earned_owner_and_returns_to_commander(self):
         session = PlacedTerminalSession(level='l10_1', target=(210, 125))
         _run(session, '7629\ndismiss\n')

@@ -101,7 +101,8 @@ FLOORS = {
     # page, committed write, inspect join, refusals, publication-fault retry).
     # Iteration1727 adds the fallible-retirement transaction: a refused clear
     # must keep the exact transition retryable, plus the synthetic initial-end.
-    'test_placed_terminal.py': 46,
+    # Iteration1728 adds the travel-source and reader-edge refusal pairs.
+    'test_placed_terminal.py': 48,
     # Iteration1669: the bounded guardian progress checkpoint (explicit save at a
     # closed boundary, strict resource/session-bound resume, named refusals).
     'test_placed_checkpoint.py': 24,
