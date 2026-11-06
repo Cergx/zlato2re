@@ -131,19 +131,29 @@
       "all_guarded": true,
       "one_independent_attempt_per_control": true
     },
-    "guarded_children_attempts": {
-      "owner": 0,
-      "effectless": 0,
-      "requests": 0,
-      "dismiss": 0,
-      "fresh": 0,
-      "eof": 0
-    },
     "pins": {
       "count": 86,
       "equal_before_after": true
     },
-    "fresh_reader": "resumed the writer schema3 checkpoint, restored owner 812/1000 + 532/1 and L12_Colonel_povtor=1 without replaying 7629, then 7645 closed with povtor=2 and no duplicate owner row."
+    "fresh_reader": "resumed the writer schema3 checkpoint, restored owner 812/1000 + 532/1 and L12_Colonel_povtor=1 without replaying 7629, then 7645 closed with povtor=2 and no duplicate owner row.",
+    "guarded_children_attempts_SUPERSEDED_BY_desktop_evidence_scope": ">>> SUPERSEDED (Iteration1728 review, verified strategist 20261106T225047Z-08cc58e6): this key listed empty attempt lists for all six children, but only fresh/eof ran with the failing sink. The four fault children (owner/effectless/requests/dismiss) were unguarded, so their empty lists are NOT an abstention proof. Original values: {\"owner\": 0, \"effectless\": 0, \"requests\": 0, \"dismiss\": 0, \"fresh\": 0, \"eof\": 0}",
+    "desktop_evidence_scope": {
+      "corrected_by": "reviews/review-RE-C163-r1.md",
+      "positive_controls": "11/11 independent controls fired (Tk, Toplevel, grab, the five Win32 input/focus entries, cached SetForegroundWindow) before the fault children ran.",
+      "sink_covered_children": [
+        "fresh",
+        "eof"
+      ],
+      "sink_covered_children_attempts": 0,
+      "unguarded_children": [
+        "owner",
+        "effectless",
+        "requests",
+        "dismiss"
+      ],
+      "unguarded_children_note": "no sink, so no abstention claim; what is retained for them is the recorded absence of a Tk import and of desktop modules at run_end, plus the empty suite-level sink log.",
+      "suite_sink_attempts": 0
+    }
   },
   "suite": {
     "total": [

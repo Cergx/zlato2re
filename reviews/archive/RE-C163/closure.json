@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C163",
+  "final_revision": 1,
+  "status": "completed",
+  "outcome": "All four original bounded atomic authored-close/retirement groups supported: reproduced pre-repair leaks, one shared repair, unchanged refusal and exact-restoration same-child retries, coherent retirement/effects, strict owner/nonempty overrides fresh continuation; background sink claims scoped honestly.",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1726,
+  "review_baseline": 1726,
+  "review_budget": 3,
+  "iteration_range": [
+    1727,
+    1728
+  ],
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    1727,
+    1728
+  ],
+  "counted_iterations": 2,
+  "final_interval_iterations": 2,
+  "final_interval_iteration_ids": [
+    1727,
+    1728
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "durable_starts": [
+    {
+      "iteration": 1727,
+      "iteration_id": "Iteration1727",
+      "cycle_id": "RE-C163",
+      "started_utc": "2026-11-06T21:32:53.448762+00:00"
+    },
+    {
+      "iteration": 1728,
+      "iteration_id": "Iteration1728",
+      "cycle_id": "RE-C163",
+      "started_utc": "2026-11-06T22:39:47.443999+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1727,
+      "iteration_id": "Iteration1727",
+      "cycle_id": "RE-C163",
+      "outcome": "completed",
+      "body_sha256": "7dfc6f62e911a255bc370344b8270dba855b5781092b13ea59432033303b5435"
+    },
+    {
+      "iteration": 1728,
+      "iteration_id": "Iteration1728",
+      "cycle_id": "RE-C163",
+      "outcome": "completed",
+      "body_sha256": "e177c40d184786b49b320b64dddcdbf16815bdf07d286d83e0b87b4cdf678d6f"
+    }
+  ],
+  "review_path": "reviews/review-RE-C163-r1.md",
+  "review_sha256": "46948824de38c531ac24820964ce4adf59e09f4143d03fa08ed2196caefd35df",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C163/task-plan-r1.md",
+      "sha256": "79d095fcaf5d67f332407d45e7f4d8fd4e4fc6e77b759875120f5aa1d5a6b6bc"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C163/iteration-reports.md",
+      "sha256": "85dd398c69644f02633e853da68041f6de8f01d703bb9decf7d6c48a41357f09"
+    }
+  ],
+  "accepted_groups": {
+    "1": "supported: three real ordinary-child pre-repair authored failures, dismissal negative control",
+    "2": "supported: one candidate-before-installation shared close/end authority",
+    "3": "supported: four whole-pair same-child recovery routes and owner/nonempty-overrides distinct reader",
+    "4": "supported at scoped optional-sink level, not blanket abstention; four 1727 fault children unguarded"
+  },
+  "missing_original_requirements": [],
+  "reviewer_verification_path": "reviews/archive/RE-C163/reviewer-verification.json",
+  "reviewer_verification_sha256": "6e4d03129bb4a84e3ce6f7dd1eb38c394d7547c0f0351310b7a11697e8794de5",
+  "capture_paths": [
+    "evidence/product-iteration-1727.json",
+    "evidence/product-iteration-1728.json",
+    "runs/iteration1727-c163-atomic/verdict.json",
+    "runs/iteration1728-c163-boundaries/verdict.json",
+    "runs/iteration1728-c163-boundaries/mutant-verification.json",
+    "runs/iteration1728-c163-boundaries/floor-check.json"
+  ],
+  "scope_corrections": [
+    "1727 owner/effectless/requests/dismiss children were NOT sink-instrumented (desktop_guarded=false and guard_installed=false); no-Tk/module observations are retained, not zero-attempt proofs. 1727 fresh/eof and all five 1728 children were guarded; 11 independent positive controls verified. The recorded full-suite sink run is parent-reported, not rerun by reviewer.",
+    "Recorded TOTAL 929 includes eight skips; not 929 executed passes. 1728 limits text says 1729-test suite, a typo: retained log says 929. Existing test floor was updated, no new floor mechanism.",
+    "1727 whole vars(session) plus supported state and mutable handle identities. 1728 excludes lazy sdb/items cache handles from whole_exposed; their archive content pins remain bound. No native/OS global-state proof."
+  ],
+  "unchanged_prior_verdicts": {
+    "RE-C155": "completed",
+    "RE-C156": "completed",
+    "RE-C157": "partial",
+    "RE-C158": "partial",
+    "RE-C159": "completed",
+    "RE-C160": "completed",
+    "RE-C161": "completed",
+    "RE-C162": "partial"
+  },
+  "limitations": [
+    "Calculated PORT_ONLY only; induced edge failures are not native observations.",
+    "Quest/stage requests remain diagnostic, no receiver/quest completion.",
+    "C162 scale1 full-field graphical envelope absent; desktop pause terminal for this run.",
+    "No native startup/admission/world/player/camera/save/RNG parity or whole-project completion.",
+    "Optimization unmeasured; recorded full-suite total929 includes8 skips."
+  ],
+  "recorded_utc": "2026-11-06T22:57:39.433735+00:00"
+}

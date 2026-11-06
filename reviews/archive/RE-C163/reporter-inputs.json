@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C163",
+  "final_revision": 1,
+  "status": "completed",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false,
+  "iteration_range": [
+    1727,
+    1728
+  ],
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    1727,
+    1728
+  ],
+  "final_interval_iterations": 2,
+  "final_interval_iteration_ids": [
+    1727,
+    1728
+  ],
+  "unused_ceiling_starts": 8,
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "archived_plan": "reviews/archive/RE-C163/task-plan-r1.md",
+  "archived_plan_sha256": "79d095fcaf5d67f332407d45e7f4d8fd4e4fc6e77b759875120f5aa1d5a6b6bc",
+  "archived_reports": "reviews/archive/RE-C163/iteration-reports.md",
+  "archived_reports_sha256": "85dd398c69644f02633e853da68041f6de8f01d703bb9decf7d6c48a41357f09",
+  "canonical_reports": [
+    {
+      "iteration": 1727,
+      "iteration_id": "Iteration1727",
+      "cycle_id": "RE-C163",
+      "outcome": "completed",
+      "body_sha256": "7dfc6f62e911a255bc370344b8270dba855b5781092b13ea59432033303b5435"
+    },
+    {
+      "iteration": 1728,
+      "iteration_id": "Iteration1728",
+      "cycle_id": "RE-C163",
+      "outcome": "completed",
+      "body_sha256": "e177c40d184786b49b320b64dddcdbf16815bdf07d286d83e0b87b4cdf678d6f"
+    }
+  ],
+  "review": "reviews/review-RE-C163-r1.md",
+  "review_sha256": "46948824de38c531ac24820964ce4adf59e09f4143d03fa08ed2196caefd35df",
+  "closure": "reviews/archive/RE-C163/closure.json",
+  "closure_sha256": "e8bb803722b3f89bcedbf2299bd90266c12bfdffc2e6f5a0d4d434c2fbbf7d79",
+  "transition_receipt": "reviews/transitions/RE-C163-r1-to-RE-C164.receipt.json",
+  "capture": [
+    "evidence/product-iteration-1727.json",
+    "evidence/product-iteration-1728.json",
+    "runs/iteration1727-c163-atomic/verdict.json",
+    "runs/iteration1728-c163-boundaries/verdict.json",
+    "runs/iteration1728-c163-boundaries/mutant-verification.json",
+    "runs/iteration1728-c163-boundaries/floor-check.json",
+    "reviews/archive/RE-C163/reviewer-verification.json"
+  ],
+  "activation_gate": "Parent authentic bridge verification, verify-transition/activate C164, then ONE verified existing @task C163 reporter and acknowledgement BEFORE1729. Reviewer dispatches nobody.",
+  "recorded_utc_source": "Fresh parent-clock UTC ISO8601 sampled immediately before reporter dispatch; supplied structured recorded_utc used verbatim, not archive close time.",
+  "ownership": "RESULTS_RU/reporter artifacts only; no STATE/status/plans/code/tests/evidence/runtime/agents.",
+  "required_report_content": [
+    "C163 CLOSED COMPLETED finalr1, canonical COMPLETED1727/1728,2/10/final interval2/3/eight unused ceiling starts; all four ORIGINAL bounded atomicity groups accepted, not full-project/native completion.",
+    "1727 reproduced three actual ordinary-terminal premature-clear mutations with pinned pre-repair core; dismissal already atomic. One shared candidate-before-installation repair, _commit/partial rollback removed.",
+    "Four green real packaged routes preserve entire supported state/checkpoint/identity pair on refusal; exact receiver restored BEFORE identical action retries in same PID, one consistent retirement/effect commit. Fresh reader restores earned812/1000+532/1 and NONEMPTY commander override1 without7629, then7645 authors2; Quit/EOF never autosave.",
+    "1728 adds no product change: travel/speaker/save/load named refusal pairs and exact restoration/same-child retry are observed. Two new behavioral pins fail under narrow premature-mutation reintroductions. Parent terminal48/checkpoint24 OK; existing floor46→48, not a new floor mechanism.",
+    "Scope correction:1727 four fault children were NOT sink-instrumented; no-Tk/module observations only, empty attempt lists are not measured zero. Its fresh/EOF and all five1728 children WERE guarded with zero attempts;11 independent controls verified. No blanket suite/host abstention. Recorded runner TOTAL929 includes8 skips, not929 executed passes;1728 evidence1729-test wording is a typo.",
+    "Calculated PORT_ONLY only; no native failure/admission/world/save/RNG parity or quest receiver. C162 remains CLOSED PARTIAL with unexecuted scale1 full-field GUI envelope; desktop pause terminal for this run. C155/C156/C159/C160/C161 COMPLETED and C157/C158 PARTIAL unchanged; project incomplete; optimization UNMEASURED.",
+    "Successor C164r1/G5/N4 baseline/review1728 next1729/by1732 plans NEW bounded commander↔l10_2/P552 journey checkpoint with saved verified location/entry/owner/nonempty overrides, ordinary Load/fresh resume/continuation. Planned, not implemented; no reopening C153/C157/C158 or graphical journey UI. No user help required."
+  ],
+  "suggested_user_check": "No desktop check in this paused run; no user action prerequisite. A future permitted manual terminal journey check is possible only after C164 implementation, not claimed available now."
+}

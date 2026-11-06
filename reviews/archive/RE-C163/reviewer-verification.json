@@ -1,0 +1,333 @@
+{
+  "recorded_utc": "2026-11-06T22:52:36.680673+00:00",
+  "scope": "Offline artifact/source audit only; no product execution, desktop, tests or delegation",
+  "raw": {
+    "red/owner": {
+      "pid": 20004,
+      "streams_and_trace_verified": true,
+      "guarded": false,
+      "no_tk": true
+    },
+    "red/effectless": {
+      "pid": 5936,
+      "streams_and_trace_verified": true,
+      "guarded": false,
+      "no_tk": true
+    },
+    "red/requests": {
+      "pid": 6780,
+      "streams_and_trace_verified": true,
+      "guarded": false,
+      "no_tk": true
+    },
+    "red/dismiss": {
+      "pid": 6416,
+      "streams_and_trace_verified": true,
+      "guarded": false,
+      "no_tk": true
+    },
+    "red/fresh": {
+      "pid": 21628,
+      "streams_and_trace_verified": true,
+      "guarded": true,
+      "no_tk": true
+    },
+    "red/eof": {
+      "pid": 19120,
+      "streams_and_trace_verified": true,
+      "guarded": true,
+      "no_tk": true
+    },
+    "green/owner": {
+      "pid": 8948,
+      "streams_and_trace_verified": true,
+      "guarded": false,
+      "no_tk": true
+    },
+    "green/effectless": {
+      "pid": 7120,
+      "streams_and_trace_verified": true,
+      "guarded": false,
+      "no_tk": true
+    },
+    "green/requests": {
+      "pid": 19796,
+      "streams_and_trace_verified": true,
+      "guarded": false,
+      "no_tk": true
+    },
+    "green/dismiss": {
+      "pid": 20692,
+      "streams_and_trace_verified": true,
+      "guarded": false,
+      "no_tk": true
+    },
+    "green/fresh": {
+      "pid": 21252,
+      "streams_and_trace_verified": true,
+      "guarded": true,
+      "no_tk": true
+    },
+    "green/eof": {
+      "pid": 21308,
+      "streams_and_trace_verified": true,
+      "guarded": true,
+      "no_tk": true
+    },
+    "bound/travel": {
+      "pid": 16952,
+      "streams_and_trace_verified": true,
+      "guarded": true,
+      "no_tk": true
+    },
+    "bound/speaker": {
+      "pid": 16452,
+      "streams_and_trace_verified": true,
+      "guarded": true,
+      "no_tk": true
+    },
+    "bound/save": {
+      "pid": 9896,
+      "streams_and_trace_verified": true,
+      "guarded": true,
+      "no_tk": true
+    },
+    "bound/writer": {
+      "pid": 19108,
+      "streams_and_trace_verified": true,
+      "guarded": true,
+      "no_tk": true
+    },
+    "bound/reader": {
+      "pid": 19244,
+      "streams_and_trace_verified": true,
+      "guarded": true,
+      "no_tk": true
+    }
+  },
+  "pins": {
+    "red": {
+      "count": 86,
+      "pre_post_equal": true,
+      "changed_since_run": [
+        "C:\\re\\zlato2re\\tests\\test_placed_terminal.py"
+      ]
+    },
+    "green": {
+      "count": 86,
+      "pre_post_equal": true,
+      "changed_since_run": [
+        "C:\\re\\zlato2re\\tests\\test_placed_terminal.py"
+      ]
+    },
+    "bound": {
+      "count": 81,
+      "pre_post_equal": true,
+      "changed_since_run": [
+        "C:\\re\\zlato2re\\tests\\test_placed_terminal.py"
+      ]
+    }
+  },
+  "retirement": {
+    "red/owner": {
+      "pair_equal": false,
+      "changed_fields": [
+        "closed_view",
+        "identities",
+        "whole_exposed"
+      ]
+    },
+    "red/effectless": {
+      "pair_equal": false,
+      "changed_fields": [
+        "closed_view",
+        "identities",
+        "view",
+        "whole_exposed"
+      ]
+    },
+    "red/requests": {
+      "pair_equal": false,
+      "changed_fields": [
+        "closed_view",
+        "identities",
+        "quest_requests",
+        "whole_exposed"
+      ]
+    },
+    "red/dismiss": {
+      "pair_equal": true,
+      "changed_fields": []
+    },
+    "green/owner": {
+      "pair_equal": true,
+      "changed_fields": [],
+      "same_pid_exact_action_after_restoration": true,
+      "retired_consistently": true,
+      "committed": {
+        "L12_Colonel_povtor": 1.0
+      },
+      "requests": []
+    },
+    "green/effectless": {
+      "pair_equal": true,
+      "changed_fields": [],
+      "same_pid_exact_action_after_restoration": true,
+      "retired_consistently": true,
+      "committed": {
+        "soul_povtor": 2.0
+      },
+      "requests": []
+    },
+    "green/requests": {
+      "pair_equal": true,
+      "changed_fields": [],
+      "same_pid_exact_action_after_restoration": true,
+      "retired_consistently": true,
+      "committed": {
+        "L11_Turbern_Capital_n3_GetMoney": 1.0
+      },
+      "requests": [
+        {
+          "command_id": 117440514,
+          "reference": "L10_money",
+          "stage_reference": "hvarung"
+        },
+        {
+          "command_id": 117440513,
+          "reference": "L10_money",
+          "stage_reference": "L10_money_1"
+        }
+      ]
+    },
+    "green/dismiss": {
+      "pair_equal": true,
+      "changed_fields": [],
+      "same_pid_exact_action_after_restoration": true,
+      "retired_consistently": true,
+      "committed": {},
+      "requests": []
+    }
+  },
+  "boundaries": {
+    "travel": {
+      "refusals": 3,
+      "all_named_pairs_equal": true,
+      "guard_installed": true,
+      "exact_restore_before_identical_same_pid_retry": true
+    },
+    "speaker": {
+      "refusals": 3,
+      "all_named_pairs_equal": true,
+      "guard_installed": true,
+      "exact_restore_before_identical_same_pid_retry": true
+    },
+    "save": {
+      "refusals": 2,
+      "all_named_pairs_equal": true,
+      "guard_installed": true,
+      "exact_restore_before_identical_same_pid_retry": true
+    },
+    "writer": {
+      "refusals": 1,
+      "all_named_pairs_equal": true,
+      "guard_installed": true
+    },
+    "reader": {
+      "refusals": 2,
+      "all_named_pairs_equal": true,
+      "guard_installed": true,
+      "exact_restore_before_identical_same_pid_retry": true
+    }
+  },
+  "persistence": {
+    "distinct_writer_reader": true,
+    "restored_nonempty_overrides_and_owner": true,
+    "continued_to_povtor2_without_grant_replay": true,
+    "quit_eof_checkpoint_unchanged": true
+  },
+  "desktop_scope_correction": "1727 owner/effectless/requests/dismiss children were NOT sink-instrumented (desktop_guarded=false and guard_installed=false); no-Tk/module observations are retained, not zero-attempt proofs. 1727 fresh/eof and all five 1728 children were guarded; 11 independent positive controls verified. The recorded full-suite sink run is parent-reported, not rerun by reviewer.",
+  "suite_scope_correction": "Recorded TOTAL 929 includes eight skips; not 929 executed passes. 1728 limits text says 1729-test suite, a typo: retained log says 929. Existing test floor was updated, no new floor mechanism.",
+  "core_sha256": "5f94a3563a9e664307ff628df0a972d6dcb405c37130488547715c3e9c264106",
+  "closure_verification": {
+    "history_suffix_preserved": true,
+    "strategy_surgical_boundaries_verified": [
+      [
+        "replace",
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        "replace",
+        24,
+        24,
+        24,
+        24
+      ],
+      [
+        "replace",
+        28,
+        28,
+        28,
+        28
+      ],
+      [
+        "replace",
+        32,
+        32,
+        32,
+        32
+      ],
+      [
+        "replace",
+        41,
+        41,
+        41,
+        41
+      ],
+      [
+        "replace",
+        49,
+        49,
+        49,
+        49
+      ],
+      [
+        "replace",
+        53,
+        53,
+        53,
+        53
+      ],
+      [
+        "replace",
+        61,
+        61,
+        61,
+        61
+      ],
+      [
+        "insert",
+        67,
+        66,
+        67,
+        67
+      ]
+    ],
+    "canonical_report_hashes_verified": true,
+    "all_started_iterations_accounted": [
+      1727,
+      1728
+    ],
+    "immutable_final_archives_equal_original": true,
+    "no_tests_build_or_runtime_launched": true
+  },
+  "snapshot_scope": "1727 whole vars(session) plus supported state and mutable handle identities. 1728 excludes lazy sdb/items cache handles from whole_exposed; their archive content pins remain bound. No native/OS global-state proof.",
+  "identity_sources": {
+    "red": "C:\\re\\zlato2re\\runs\\iteration1727-c163-atomic\\red-9f380d76606a4cb281acb4701f44ca0b\\result.json",
+    "green": "C:\\re\\zlato2re\\runs\\iteration1727-c163-atomic\\green-862edf88f31a4791b991e0a3f319c298\\result.json",
+    "boundaries": "C:\\re\\zlato2re\\runs\\iteration1728-c163-boundaries\\run3-90ca85181e244f94a9ed15c8c34982d5\\result.json"
+  }
+}

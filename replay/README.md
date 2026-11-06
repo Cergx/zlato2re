@@ -406,7 +406,12 @@ Iteration1727 reproduced the earlier premature-mutation defect in
 foreground-free children (commander close leaked the closed kind, the
 effectless end dropped its page before retiring, and the P551 close appended
 both diagnostic requests before refusing) and re-ran the same four routes
-after the repair under 11 guarded desktop entry points.
+after the repair. Those four fault children ran without the failing desktop
+sink, so their empty attempt lists are not an abstention proof; only the two
+guarded fresh/EOF children, the empty suite-level sink log and the 11 positive
+controls (Tk, grab and the five Win32 input/focus entries) carry that claim.
+Iteration1728 verified the remaining travel/speaker/save/load refusal pairs the
+same way and pinned the travel-source and reader-edge retries.
 Save/Load refuse open pages, visible inventory, foreign speaker profiles and
 live quest/stage requests that schema3 cannot represent. These requests remain
 diagnostics, not a recovered native quest receiver or general world-save state.
