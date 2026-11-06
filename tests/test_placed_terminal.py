@@ -167,6 +167,23 @@ class PlacedTerminalTest(unittest.TestCase):
         self.assertFalse(session.delivery.active)
         self.assertIsNotNone(session.last_clear_header)
 
+    def test_retirement_clears_presentation_before_reentry(self):
+        session = _session()
+        session.open()
+        self.assertFalse(session.presentation.closed)
+        session.dismiss()
+        self.assertTrue(session.presentation.closed)
+        self.assertFalse(session.delivery.active)
+        self.assertEqual(session.presentation.cached_id, session.delivery.generation)
+        self.assertEqual(session.presentation.mirror_id, session.delivery.generation)
+        self.assertEqual(session.open()['phrase_key'], 10082)
+        session.choose(10086)
+        session.choose(568)
+        self.assertTrue(session.presentation.closed)
+        self.assertFalse(session.delivery.active)
+        self.assertEqual(session.presentation.cached_id, session.delivery.generation)
+        self.assertEqual(session.presentation.mirror_id, session.delivery.generation)
+
     def test_eof_closes_the_session_without_error(self):
         session = _session()
         code, text = _run(session, '')

@@ -654,23 +654,30 @@ class PlacedSession:
         and the next publication would claim a continuation of a conversation
         that already ended.
         """
-        try:
-            if dismissed:
-                self.delivery, clear = self.delivery.dismiss_port_only()
-            else:
-                self.delivery, clear = self.delivery.close()
-            # The clear header is part of the evidence: it is the Client-shaped
-            # retirement record, not a value to throw away.
-            self.last_clear_header = clear
-        except ValueError:
-            self.last_clear_header = None   # already inactive
+        if not self.delivery.active:
+            self.last_clear_header = None
+            self.published = None
+            return
+        if dismissed:
+            delivery, clear = self.delivery.dismiss_port_only()
+        else:
+            delivery, clear = self.delivery.close()
+        presentation = DialoguePresentation(
+            self.presentation.cached_id, self.presentation.content)
+        presentation.mirror_id = self.presentation.mirror_id
+        presentation.unsupported = self.presentation.unsupported
+        if presentation.receive(clear, lambda _record: None) != 'CLEARED':
+            raise PlacedSessionRefused('retirement did not clear the presentation')
+        self.delivery = delivery
+        self.presentation = presentation
+        self.last_clear_header = clear
         self.published = None
 
     def dismiss(self):
         if self.view is None:
             raise PlacedSessionRefused('no page is open')
-        self.view = None
         self._retire(dismissed=True)
+        self.view = None
         # A dismissal is not a close: the previous close kind must not linger in
         # `inspect` as if the current state were still closed by a reply.
         self.closed_view = None

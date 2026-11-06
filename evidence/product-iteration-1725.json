@@ -1,0 +1,54 @@
+{
+  "iteration": 1725,
+  "cycle_id": "RE-C162",
+  "revision": 1,
+  "state_integrity": {"recorded_at_iteration": 1725},
+  "recorded_utc": "2026-11-06T20:43:56Z",
+  "title": "joined scale1 commander lifecycle and synchronized presentation retirement",
+  "status": "PARTIAL_SAFETY_STOP",
+  "outcome": "partial",
+  "implementation": {
+    "file": "replay/placed_session.py",
+    "defect": "Retirement advanced delivery and produced a clear header but never delivered it to the presentation; dismissed/closed sessions retained stale page content and a stale cache generation.",
+    "fix": "Retirement prepares a candidate delivery and presentation, consumes the same clear header and publishes both only after CLEARED. Dismiss clears the view after retirement succeeds. The already-inactive branch remains explicit; invalid active delivery is no longer swallowed as an inactive one.",
+    "regression": "test_retirement_clears_presentation_before_reentry failed before the fix and passed afterward; it checks dismissal, reentry and effectless close/cache-generation synchronization."
+  },
+  "actual_scale1": {
+    "result": "runs/iteration1725-c162-gui/actual-input/attempt-f5b55903c8d9476dad14c4f45ad420bb/result.json",
+    "display_size": [1024, 768],
+    "scope": "Real gated Win32 ordinary controls in one viewer window; PORT_ONLY only.",
+    "earned": "7807 offered7629 ->8390; the same calculated Hero owner had money812/1000 and sword532/1. Real inventory-row selection showed the exact packaged sword name and description in the scrollable consumer.",
+    "continuation": "Dismissed, saved schema3, walked seven ordinary right steps (2520,1125)->(2604,1125), returned seven left steps, reopened7807 and retained the same owner without repeating7629.",
+    "persistence": "After Save, offered7628->7631 then7632 closed with L12_Colonel_povtor=1.0. The ordinary same-window Load restored committed={} and the one-sword owner without moving the player or rewriting checkpoint bytes.",
+    "refusals": "Active Save/Load disabled-control observations preserved complete recorded protected pairs (no checkpoint existed yet); away Save/Load disabled-control observations preserved complete recorded protected pairs including the existing1583-byte file. These are disabled-control boundaries, not consumed loader/writer refusals.",
+    "fault": "One actually consumed publication-edge OSError on visible reply7628 preserved the prior page/presentation/delivery/owner/committed state and checkpoint bytes. The exact session.publish callable was restored before the same visible row1 retry succeeded. No duplicate item grant was used as a test action.",
+    "lifecycle": "Visible Quit; root destroyed; mainloop and viewer returned; done=true, clock/movement/fitted after IDs null and after_info empty before destruction. No callback/input errors or gate latch. Declared81 source/config/harness/profile pins matched prelaunch/postexit.",
+    "input_counts": {"keys_requested": 25, "keys_delivered": 25, "clicks_requested": 8, "clicks_delivered": 8, "wheels_requested": 37, "wheels_delivered": 37, "gate_observations": 136},
+    "checkpoint_sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+  },
+  "other_attempts": [
+    {"result": "runs/iteration1725-c162-gui/actual-input/attempt-776e0d9ac80b45f48441ffe1c54b0985/result.json", "limit": "First writer exposed stale presentation retirement and an int(None) harness-exit bug; not acceptance. Original builder/harness bytes preserved as *-attempt1.py."},
+    {"result": "runs/iteration1725-c162-gui/actual-input/attempt-f0236b09e18f4d8f88ac3c132281a20c/result.json", "limit": "Repaired writer succeeded at its covered route; later sequencing moved Save before away refusal to retain existing-file pairs. Original builder/harness bytes preserved as *-attempt2.py."}
+  ],
+  "safety_stop": "runs/iteration1725-c162-gui/desktop-safety-stop.json",
+  "verification": {
+    "focused": "Placed-terminal44 and placed-checkpoint24 passed; existing ResourceWarnings remain.",
+    "real_cli": "A real terminal process selected7629, dismissed/reopened, selected7628/7632, retained the owner and committed L12_Colonel_povtor=1 before Quit.",
+    "full_suite": "Not rerun; the inherited Iteration1724 mixed-tree suite timed out. No blanket suite safety or full acceptance claim."
+  },
+  "sha256": {
+    "replay/placed_session.py": "5bf2036380d1973bb8c5625b312bb1dcaf63783313f5af3003c911cae9d6d29d",
+    "tests/test_placed_terminal.py": "601126944ae9a30cd8883cb7fc55a426a2fbad4f1e20434cb4c76618f0ea2464",
+    "runs/iteration1725-c162-gui/actual-input/build_accept-attempt3.py": "2465ae7121b2e448058f1ebf024bcaa9db99b5a9fb4d8b4675ed9979dfc82f14",
+    "runs/iteration1725-c162-gui/actual-input/viewer_accept-attempt3.py": "a7c96e7572c1dcbf9946b4c667bf38734947d3fca1dbaeefefb8ea7cd0b8dfc4",
+    "runs/iteration1725-c162-gui/actual-input/attempt-f5b55903c8d9476dad14c4f45ad420bb/result.json": "75a12ad93c51153fe38f3c3c2862ee8059bb323a2dc875455148e7e4a588f088",
+    "runs/iteration1725-c162-gui/actual-input/build_accept.py": "378954b8ec9e889ba5f4ef62be98effb0a3f242555b1128062cac2e1810853fe",
+    "runs/iteration1725-c162-gui/actual-input/viewer_accept.py": "f1475ad646013152cf024d78a81482cc6c94bbebb9ce800b44e189d9bc28236b"
+  },
+  "remaining": [
+    "Joined scale2 lifecycle and distinct graphical reader processes remain unexecuted.",
+    "Latest harness moves active disabled-control observations after Save; that latest revision refused before Tk and is not accepted.",
+    "Unsettled, foreign-profile and unrepresentable-request boundaries have not received a complete graphical refusal envelope; no private success-state injection was used.",
+    "Native actor/admission/proximity, world/camera save, equipment and native save parity remain unsupported; C157/C158 PARTIAL unchanged."
+  ]
+}

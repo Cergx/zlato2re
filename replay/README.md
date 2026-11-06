@@ -390,8 +390,14 @@ Use `--checkpoint-path runs/<name>.json` for explicit Save/Load, or
 `--resume-checkpoint runs/<name>.json` in a fresh graphical process.
 These JSON files restore the supported owner/committed session only, not the
 native world. Native proximity, actor identity, RNG and save parity are unclaimed.
-Both-scale gated graphical acceptance remains pending; the earlier synthetic
-Tk-event/callback smoke is not ordinary-input acceptance.
+Dismissal and authored closure retire both the shared delivery and presentation
+with the same clear header, keeping their generation caches synchronized.
+Iteration1725 verified the joined scale1 ordinary-input route through item532
+details, seven-step walk/reentry, changed-state Load, publication-fault retry and
+visible Quit with no remaining Tk timers. Its next launch refused before Tk on
+the desktop inactivity gate; later unattributed desktop input paused runtime
+continuation. Joined scale2, distinct graphical resume and the remaining refusal
+envelope are still unverified. Earlier synthetic Tk events are not acceptance.
 
 ### Packaged cross-level round trip (PORT_ONLY)
 
