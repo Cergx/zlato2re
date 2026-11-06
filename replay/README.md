@@ -392,12 +392,14 @@ These JSON files restore the supported owner/committed session only, not the
 native world. Native proximity, actor identity, RNG and save parity are unclaimed.
 Dismissal and authored closure retire both the shared delivery and presentation
 with the same clear header, keeping their generation caches synchronized.
-Iteration1725 verified the joined scale1 ordinary-input route through item532
-details, seven-step walk/reentry, changed-state Load, publication-fault retry and
-visible Quit with no remaining Tk timers. Its next launch refused before Tk on
-the desktop inactivity gate; later unattributed desktop input paused runtime
-continuation. Joined scale2, distinct graphical resume and the remaining refusal
-envelope are still unverified. Earlier synthetic Tk events are not acceptance.
+Iteration1726 exercised real gated writers and separate fresh readers at fitted
+1024x768 and512x384: exact item532 details, walk/reentry, changed-state Load,
+publication-fault retry and visible Quit with no Tk timers left. Fresh readers
+did not replay7629 and accepted a new authored change after restoration.
+Save/Load refuse open pages, visible inventory, foreign speaker profiles and
+live quest/stage requests that schema3 cannot represent. These requests remain
+diagnostics, not a recovered native quest receiver or general world-save state.
+Earlier synthetic Tk events are not acceptance.
 
 ### Packaged cross-level round trip (PORT_ONLY)
 

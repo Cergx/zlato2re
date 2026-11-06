@@ -1,0 +1,180 @@
+{
+  "iteration": 1726,
+  "cycle_id": "RE-C162",
+  "revision": 1,
+  "state_integrity": {
+    "recorded_at_iteration": 1726
+  },
+  "recorded_utc": "2026-11-06T21:11:06Z",
+  "title": "both fitted graphical writer/reader lifecycles and authored live-request refusal envelope",
+  "status": "PARTIAL_SAFETY_STOP",
+  "outcome": "partial",
+  "runtime_authorization": "New operator continue after1725 pause; same OMP session/owner7936 and absent STOP verified. Initial desktop active, so no Tk before fresh >=60-second inactivity. No owner/mode/policy/STOP mutation.",
+  "implementation": "No new product code. Exercises the shared session and clear-header retirement from1724/1725; replay/README.md now documents measured two-scale persistence and its limits.",
+  "canonical_summary": "runs\\iteration1726-c162-gui\\acceptance-summary.json",
+  "actual_runs": {
+    "writer1": {
+      "path": "runs\\iteration1726-c162-gui\\actual-input\\attempt-92f44c72483343ba8ce3fc43d39111b4\\result.json",
+      "pid": 21616,
+      "scale": 1,
+      "role": "writer",
+      "keys_delivered": 25,
+      "clicks_delivered": 8,
+      "wheels_delivered": 37,
+      "sha256": "123c9df605176cb57a264d4ed72854ae37123467a782614439af1d069693cced"
+    },
+    "reader1": {
+      "path": "runs\\iteration1726-c162-gui\\actual-input\\attempt-cc2466400abe46988057bf906f3c0e38\\result.json",
+      "pid": 6240,
+      "scale": 1,
+      "role": "reader",
+      "keys_delivered": 5,
+      "clicks_delivered": 2,
+      "wheels_delivered": 37,
+      "sha256": "5a7648f14616c7eca8f7f1aece0d9e8e02c56222d633d63441c2257809ce86f2"
+    },
+    "writer2": {
+      "path": "runs\\iteration1726-c162-gui\\actual-input\\attempt-ae54c7213b424055b99e401a2e439803\\result.json",
+      "pid": 22136,
+      "scale": 2,
+      "role": "writer",
+      "keys_delivered": 25,
+      "clicks_delivered": 8,
+      "wheels_delivered": 1,
+      "sha256": "f65162601c0117d46ca8a98de6b5b8e1d9641a30f2735178231d54752cecaf13"
+    },
+    "reader2": {
+      "path": "runs\\iteration1726-c162-gui\\actual-input\\attempt-e8e0353fdeb247b49a6102ab80836e1c\\result.json",
+      "pid": 16092,
+      "scale": 2,
+      "role": "reader",
+      "keys_delivered": 5,
+      "clicks_delivered": 2,
+      "wheels_delivered": 1,
+      "sha256": "90818746813f4d0d92dee55742815d787b6c6082930f319b0f34eb7e626b1998"
+    },
+    "full_refusals2": {
+      "path": "runs\\iteration1726-c162-gui\\actual-input\\attempt-9b0cae68aa804fbfaf77cee734b9c982\\result.json",
+      "pid": 22068,
+      "scale": 2,
+      "role": "fresh earned-owner reader plus authored refusal route",
+      "keys_delivered": 486,
+      "clicks_delivered": 6,
+      "sha256": "d137112463c7a97b6ecca58b296e535c00d7748003b55d463f84f1da8990f0f2"
+    }
+  },
+  "ordinary_success": {
+    "earned": "Both writers open source commander(210,125)/7807, select offered7629→8390 and show the same Hero812/1000+532/1 owner. Real row selection/scrolling exposes exact packaged item532 name and description.",
+    "walk": "Dismiss; Save schema3; seven supported arrow steps away (2520,1125)->(2604,1125), seven back; actual reentry7807 retains owner without a second grant.",
+    "same_window_load": "After Save, actual offered7628→7631 then7632 commits L12_Colonel_povtor=1. Ordinary enabled Load restores committed={} and the one-sword owner without repositioning or rewriting checkpoint bytes.",
+    "fresh_readers": "Separate OS PIDs6240/16092 resume the respective writer files, expose restored inventory/details, open7807 without7629 and create new authored L12_Colonel_povtor=1 via7628/7632. Both reader files remain unchanged.",
+    "writers": [
+      21616,
+      22136
+    ],
+    "readers": [
+      6240,
+      16092
+    ],
+    "fitted_sizes": [
+      [
+        1024,
+        768
+      ],
+      [
+        512,
+        384
+      ]
+    ],
+    "checkpoint_bytes": 1583,
+    "checkpoint_sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+  },
+  "full_field_refusals_scale2": {
+    "result": "runs\\iteration1726-c162-gui\\actual-input\\attempt-9b0cae68aa804fbfaf77cee734b9c982\\result.json",
+    "field_counts": {
+      "session": 28,
+      "viewer_state": 86,
+      "player": 3,
+      "viewport": 1
+    },
+    "observation": "Every exposed field indexed and value-fingerprinted recursively, including model dataclasses/ordinary attributes and complete state containers. Declared immutable Pak/Tcl/Scene handles are opaque identity descriptors backed by finite source pins; this is not external OS/world state.",
+    "nine_exact_pairs": [
+      "inventory-unsettled save",
+      "inventory-unsettled load",
+      "active save",
+      "active load",
+      "foreign checkpoint Load",
+      "foreign live speaker-profile save",
+      "foreign live speaker-profile load",
+      "live diagnostic requests Save",
+      "live diagnostic requests Load"
+    ],
+    "callback_scope": "Inventory-visible/unsettled, active and foreign-profile bound callbacks are supplemental refusal probes, not ordinary success. Their states were reached by real V/P/Escape/arrows, not by changing model flags. Primary writers also physically clicked disabled active/away Save and Load at both scales with existing-file pairs.",
+    "actual_buttons": "A foreign checkpoint in this attempt-only copy refused through ordinary enabled Load; exact valid bytes were restored at the SAME selected path before ordinary Load retry. Writer originals were never changed. With real authored requests retained after return to the commander, ordinary enabled Save and Load each consumed the named nonrepresentability guard.",
+    "publication": "An actually consumed session.publish OSError preserves the entire recorded session/owner/presentation/file and every GUI field except placed_error (the expected visible diagnostic). The full record retains that diagnostic field; equality permits only its declared change. Exact original callable restoration precedes same-window same-visible-first-reply retry and authored close.",
+    "source_route": "runs/iteration1726-c162-gui/starosta-port-only-route.json",
+    "ordinary_steps": 466
+  },
+  "diagnostic_producer": {
+    "source_target": [
+      32,
+      52
+    ],
+    "person_id": "L10.P548_Suburb_Starosta",
+    "member": "scripts\\dialogs\\l10_1\\l10.p548_suburb_starosta.d548.age.cs",
+    "member_sha256": "4949622fa809b5b8f99b552919f67bbe23274b2674de7824e2082702caa987b7",
+    "offered_choices": [
+      8391,
+      7815,
+      7818,
+      7819,
+      7820,
+      7822
+    ],
+    "page": 4223,
+    "observed_requests": [
+      {
+        "command_id": 117440514,
+        "reference": "L10_grifons",
+        "stage_reference": "hvarung"
+      },
+      {
+        "command_id": 117440513,
+        "reference": "L10_grifons",
+        "stage_reference": "L10_grifons_1"
+      }
+    ],
+    "committed": {
+      "L11_Turbern_Capital_n2_Grifons": 1.0,
+      "L41_state": 2.0
+    },
+    "meaning": "A source-produced live nonrepresentable state for the existing save/load guard, not a recovered quest receiver. Core route search is exploratory; actual GUI steps/choices provide the consumer observation. P630 search found no requests in its sampled paths, not global absence."
+  },
+  "lifecycle_and_identity": "All five canonical processes visibly Quit, destroy root, return mainloop/viewer with clock/movement/fitted timer IDs null and after_info empty. No callback errors or gate latch in accepted runs. All81 pins agree across the four primary runs; all84 full2 pre/post pins equal and include those identical81 primary pins.",
+  "early_attempts": [
+    {
+      "path": "runs/iteration1726-c162-gui/reader-preflight-refusal.json",
+      "meaning": "Early reader launch refused before Tk/input on own-input cooldown; later fresh launch passed unchanged gates. No bypass."
+    },
+    {
+      "path": "runs\\iteration1726-c162-gui\\actual-input\\attempt-a044655959224dbaa6510f2ed51446a4\\result.json",
+      "meaning": "First successful scale2 authored refusal envelope; full publication-field proof added afterward. Its original observer/builder bytes preserved as *refusals-attempt1.py."
+    }
+  ],
+  "safety_stop": {
+    "path": "runs/iteration1726-c162-gui/desktop-safety-stop.json",
+    "reason": "Input changed during guarded cooldown486137000→486198000, so the scale1 full-field supplement was never invoked. Zero new Tk/focus/input/capture; no retry after the refusal."
+  },
+  "verification": "Actual graphical programs and exact recorded pairs are the verification; no changed product path needed new unit tests. Prior terminal44/checkpoint24 results belong to1725. No new full-suite safety claim.",
+  "remaining": [
+    "Scale1 supplemental full-field refusal/fault envelope unexecuted; do not infer it from scale2.",
+    "Independent early safety-stop review must decide original acceptance or honest partial closure/revision and background-safe continuation.",
+    "C157/C158 closed partial and native actor/admission/quest receiver/world restore remain unsupported."
+  ],
+  "harness_sha256": {
+    "build_accept.py": "1fd210998bdf410efec8edb52a0175f1446775520d32fec2d6f6c46321477c47",
+    "viewer_accept.py": "296de8488cf2629f64c9e893c6d637cbc750a9344658ab428d71f3d2062acd45",
+    "build_refusals.py": "84727f85043d2d9b0cfe591fecb30b4e03cd75c74484794e480455c3986473cf",
+    "viewer_refusals.py": "ed9a910e01cfc44bbcdd48944ed80f2dca2b9a42231de194179dab1810d2f253"
+  }
+}

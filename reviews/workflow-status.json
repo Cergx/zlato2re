@@ -1,11 +1,16 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C155",
+  "active_cycle": "RE-C162",
   "last_transition": {
-    "id": "RE-C154-r2-to-RE-C155",
-    "receipt": "reviews/transitions/RE-C154-r2-to-RE-C155.receipt.json"
+    "id": "RE-C161-r2-to-RE-C162",
+    "receipt": "reviews/transitions/RE-C161-r2-to-RE-C162.receipt.json"
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C162",
+    "reason": "Immediate desktop input safety stop after both-scale writer-reader success and full scale2 refusal envelope; scale1 supplement never launched. Judge original scope and select executable background-safe continuation.",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -18,11 +23,11 @@
   ],
   "reporting": null,
   "last_review": {
-    "cycle_id": "RE-C154",
+    "cycle_id": "RE-C161",
     "revision": 1,
-    "review_path": "reviews/review-RE-C154-r1.md",
-    "receipt": "reviews/transitions/RE-C154-r1-to-r2.json",
-    "disposition": "reviews/archive/RE-C154/revision1-closure.json",
+    "review_path": "reviews/review-RE-C161-r1.md",
+    "receipt": "reviews/transitions/RE-C161-r1-to-r2.json",
+    "disposition": "reviews/archive/RE-C161/revision1-closure.json",
     "status": "resolved",
     "resolved_by": "default",
     "agent_id": null,
@@ -30,12 +35,10 @@
     "authorized": {
       "revision": 2,
       "review_budget": 3,
-      "review_baseline": 1681,
+      "review_baseline": 1722,
       "cycle_hard_max": 10,
       "starts_preserved": [
-        1679,
-        1680,
-        1681
+        1722
       ]
     }
   }
