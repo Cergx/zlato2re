@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "kind": "in_cycle_plan_revision",
+  "cycle_id": "RE-C179",
+  "current_revision": 1,
+  "next_revision": 2,
+  "decision": "extend_budget",
+  "cycle_closed": false,
+  "closed_cycle": null,
+  "baseline_iteration": 1825,
+  "review_baseline": 1828,
+  "review_budget": 4,
+  "preserved_iterations": [
+    1826,
+    1827,
+    1828
+  ],
+  "outcomes": {
+    "completed": [],
+    "partial": [],
+    "failed": [],
+    "research-only": [
+      1826,
+      1827,
+      1828
+    ],
+    "interrupted": []
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C179/task-plan-r1.md",
+      "sha256": "7c9e055b6f79367bc6c5dd6cb692770104ef6839fd9e86edf2590566198c077b",
+      "bytes": 10322
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C179/iteration-reports-before-r2.md",
+      "sha256": "f7abd4d5917ad6eb01e8c33c9906e4762143edb38acf7dbafda4fd8eff9759f6",
+      "bytes": 10551
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C179/global-plan-before-r2.md",
+      "sha256": "b7190181bbeebcfb4f54a1ba9b36893e886b012e616098e0fc018cf3253dd08b",
+      "bytes": 12940
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C179/user-actions-before-r2.md",
+      "sha256": "3f4bbd0c29165811c47f2c4612270bd60fd4408efca7dcd011ed6eeeda14884f",
+      "bytes": 2309
+    }
+  ],
+  "protected_owner_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "62d2e1a3a15d612f0bdc86f54b0a4aa9b362f88f441a4c15ec67ca232c38a6ef",
+    "reviews/workflow-status.json": "85bdbf17167698cd076c7a45b8277ba16c1792e4e48cbec3064146836740671d",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "evidence/product-iteration-1826.json": "38b52ceb2677440d62aaefec2b822ce2667f145be07d97dd464e797b76c8f06f",
+    "evidence/product-iteration-1827.json": "db911cb157b6a4633d468ce3bc59bf6f32db75e6c2ec4313cd6baea2e529adc2",
+    "evidence/product-iteration-1828.json": "a5f5b55f30c8731a9383ecbd7334f50fc086aeea4e7fd521e55b1c569351ad65"
+  },
+  "old_history_sha256": "5deb09ff87617de0396f235b38d3677f074caacb51a5ac95fea99cb75c25863a",
+  "recorded_utc": "2026-11-07T21:54:08.204744+00:00"
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C179",
+  "revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "decision": "extend_budget",
+  "cycle_closed": false,
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "baseline_iteration": 1825,
+  "review_baseline": 1828,
+  "iteration_range": [
+    1826,
+    1828
+  ],
+  "started_iterations": [
+    1826,
+    1827,
+    1828
+  ],
+  "counted_iterations": 3,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "old_interval_starts_consumed": 3,
+  "old_review_budget": 4,
+  "next_review_budget": 4,
+  "outcomes": {
+    "completed": [],
+    "partial": [],
+    "failed": [],
+    "research-only": [
+      1826,
+      1827,
+      1828
+    ],
+    "interrupted": []
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C179-r1.md",
+  "reason": "Early route correction, not N exhaustion: receiver and constructor did not bind row consumption. Extend the same four-group purchase outcome on the named loader-handle/row/transaction path, not another acquisition-only cycle.",
+  "recorded_utc": "2026-11-07T21:54:08.190725+00:00"
+}
