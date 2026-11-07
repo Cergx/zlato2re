@@ -134,3 +134,19 @@ So the container is loaded **per person record**, gated by that record's `scr_in
 
 Limits: static only, no runtime tracing, no native parity; the template text is Ghidra's rendering of the bytes at `0x1408e57c`; nothing implemented and no row is buyable, floor stays 116.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1833, "iteration_id": "Iteration1833", "cycle_id": "RE-C179", "started_utc": "2026-11-07T22:34:02.190672+00:00"} -->
+
+<!-- re-report {"iteration": 1833, "iteration_id": "Iteration1833", "cycle_id": "RE-C179", "outcome": "research-only", "body_sha256": "203dcc9229202f0109011d1733f91c08ac4d547f2b48f23d0322ca29b4f2a536"} -->
+Iteration 1833 established the handle representation, which is the first step r3 named, and it settles a question two prior iterations had guessed at.
+
+**The "handle" is a number.** `FUN_1404bc04(int param_1)` increments a counter at `param_1+8`, allocates a **0x13c (316) byte** object with `FUN_140057cc`, constructs it with that id via `FUN_1404f090(this, id)`, registers it in the manager map at `param_1+0xc` through `FUN_14004d00(map, id, this)`, and **returns the id** — not the object. So the value `FUN_140489ec` hands back, and therefore the value stored at `person+0x10`, is a numeric id that cannot be dereferenced. r3's suspicion was correct, and my earlier remark that the returned object's vtable governs row iteration stays withdrawn.
+
+**The map API is now known in both directions.** Insert is `FUN_14004d00(map at manager+0xc, id, object)`; lookup is `FUN_14004f14(map at manager+0xc, id, &out)`. The existence wrapper `FUN_1404bf8c` calls that lookup with an out-parameter and, as decompiled, returns 0 on both branches — recorded as observed rather than explained, since that is either a stub in this build or a decompiler mis-modelling of the out-value.
+
+**Consequence for the route.** An id must be resolved back to its 316-byte object through `FUN_14004f14` before any row can be read, so the consumer C179 needs is whatever caller resolves `person+0x10` and then reads that object. The 316-byte layout is deliberately not characterised here: no availability, quantity, price field or vtable is claimed.
+
+**r3 step status.** "Complete loader and resolver to establish the handle representation" is done. Remaining: join an actual read of this person's `+0x10` through the manager to a row consumer, then follow that consumer's offer/purchase caller backward to source fields and forward through funds, debit and transfer.
+
+Limits: static only, no runtime tracing, no native parity; nothing implemented, no row buyable, floor stays 116.
+<!-- /re-report -->

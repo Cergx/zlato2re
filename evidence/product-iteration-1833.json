@@ -1,0 +1,58 @@
+{
+  "iteration": 1833,
+  "cycle_id": "RE-C179",
+  "revision": 3,
+  "kind": "handle representation established: the value at person+0x10 is a numeric id into a manager map, not a dereferenceable object",
+  "recorded_utc": "2026-11-08T00:25:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1833
+  },
+  "status": "REPORTED",
+  "outcome": "research-only",
+  "method": "Ghidra headless DispatchDump on the loader's resolver FUN_1404bc04 and the existence lookup FUN_1404bf8c",
+  "measured": {
+    "resolver_FUN_1404bc04": {
+      "signature": "undefined4 __fastcall FUN_1404bc04(int param_1)",
+      "body": [
+        "*(int*)(param_1 + 8) = *(int*)(param_1 + 8) + 1  // a monotonically increasing ID counter",
+        "this = FUN_140057cc(0x13c, 1, 0, 0)                // allocate 0x13c = 316 bytes",
+        "when non-null: FUN_1404f090(this, *(undefined4*)(param_1 + 8))  // construct with that id",
+        "FUN_14004d00((void*)(param_1 + 0xc), *(uint*)(param_1 + 8), this)  // map[id at manager+0xc] = this",
+        "return *(undefined4*)(param_1 + 8)                 // RETURNS THE ID, not the object"
+      ],
+      "conclusion": "the value FUN_140489ec hands back, and therefore the value stored at person+0x10, is a NUMERIC ID. It is not a pointer and cannot be dereferenced. The r3 suspicion is confirmed and my earlier remark that 'the returned object's vtable governs row iteration' remains withdrawn."
+    },
+    "container_object": {
+      "size": "0x13c = 316 bytes",
+      "allocator": "FUN_140057cc(0x13c, 1, 0, 0)",
+      "constructor": "FUN_1404f090(object, id)",
+      "registered_in": "manager map at manager+0xc, keyed by the id",
+      "note": "what the 316-byte object contains is NOT measured; no row, field or vtable claim is made"
+    },
+    "reverse_lookup": {
+      "wrapper": "FUN_1404bf8c(void *this, int param_1)",
+      "body_observed": "iVar1 = FUN_14004f14((void*)((int)this + 0xc), param_1, (undefined4*)&stack0xfffffffc); if (iVar1 != 0) return 0; return 0;",
+      "reading": "the wrapper calls the map LOOKUP FUN_14004f14 with an out-parameter and both visible branches return 0, which is either a stub in this build or a decompiler mis-modelling of the out-value; stated as observed rather than interpreted",
+      "map_api_established": {
+        "insert": "FUN_14004d00(map at manager+0xc, id, object)",
+        "lookup": "FUN_14004f14(map at manager+0xc, id, &out)"
+      },
+      "consequence": "an id can be resolved back to its 316-byte object through FUN_14004f14, so any caller that wants rows must do exactly that rather than dereference person+0x10"
+    },
+    "r3_step_status": {
+      "complete_loader_and_resolver_to_establish_the_handle_representation": "DONE — the representation is an integer id into the manager map at DAT_14088df8+0xc, with a 316-byte object behind it",
+      "still_to_do": [
+        "join an actual read of this person's +0x10 through the manager to a ROW consumer (a caller that resolves the id and reads the 316-byte object)",
+        "follow that consumer's offer/purchase caller backward to source fields and forward through funds, debit and transfer"
+      ]
+    }
+  },
+  "limits": [
+    "Static only; no runtime tracing and no native parity claim.",
+    "The 316-byte object's layout is unmeasured, so no availability, quantity or price field is claimed.",
+    "FUN_1404bf8c's always-zero return is reported as observed, not explained.",
+    "Nothing implemented; no row buyable; floor stays 116."
+  ],
+  "change_hashes": {},
+  "desktop_required": false
+}
