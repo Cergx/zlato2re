@@ -1,0 +1,97 @@
+{
+  "iteration": 1750,
+  "cycle_id": "RE-C168",
+  "revision": 2,
+  "kind": "saved Hero sheet values read; skill enum order still unbound",
+  "recorded_utc": "2026-11-07T04:35:56Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1750
+  },
+  "status": "RESEARCH_ONLY_SHEET_VALUES",
+  "outcome": "research-only",
+  "product_change": "none",
+  "record": {
+    "source": "configured RL_5 save slot1.sav BT_HERO root record",
+    "total_dwords": 71,
+    "attributes": {
+      "strength": 8,
+      "constitution": 11,
+      "dexterity": 20,
+      "perception": 13,
+      "intelligence": 9,
+      "wisdom": 7,
+      "luck": 11,
+      "reputation": 51,
+      "experience": 19389,
+      "skill_points": 13,
+      "person_points": 91
+    },
+    "skill_block_dwords_11_37": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      15,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      5,
+      1,
+      1,
+      2,
+      5,
+      1,
+      1,
+      1,
+      5,
+      1,
+      1
+    ],
+    "optional_table_dwords_47_59": [
+      44,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      2,
+      3,
+      -1,
+      -1
+    ],
+    "candidates": 3,
+    "record_offsets": [
+      12,
+      29529,
+      32095
+    ]
+  },
+  "measured": {
+    "producer": "save_reader.load -> load_hero -> hero_sheet_candidates on the configured RL_5 slot1.sav; the root record is 71 dwords and matches the documented attribute order",
+    "skill_block": "dwords 11..37 hold 27 small integers matching the 27 nSKILL_* names (ALCHEMY..WPN_THROW); one value 15 stands out at index 9",
+    "eligibility_impact": "under the tail->row hypothesis the sword requirement is row+0x50 = 8 and pairs with getter 0x12020468 (spec 0xa and 0x15); the result depends on which skill index spec 0xa denotes, so eligibility is still UNDETERMINED",
+    "hero_script": "scripts\\hero.scr carries per-preset skills: blocks with SKILL_<NAME> <value> entries (Fighter: ATHLETIC 2, WPN_SWORD 1, CRITICAL_HIT 2, TACTIC 2), so the tag names are packaged and the engine maps them to record slots"
+  },
+  "next_step": "decode the server person-script skill tag mapping (the loader that resolves SKILL_<NAME> tags to consecutive actor-record dwords, the same mechanism already proven for strength..reputation at +0x0FF0..), to recover the 27-slot enum order; then evaluate spec 0xa/0x15 for this record and decide eligibility for 532",
+  "desktop_required_so_far": false,
+  "limits": [
+    "Read-only configured-save/static analysis; no runtime, no product change, no desktop attempt.",
+    "The skill enum order and the .itm tail->row mapping remain unconfirmed, so no eligibility claim is made."
+  ],
+  "product_hashes": {
+    "replay/hero_record.py": "45545981a6c19aa2367b3092f4683b0e1e6d2173403068c2dad076d19beb8c6e",
+    "replay/hero_attributes.py": "2b9f2f2f6e59b3e15e342bf9367cbd36dafe2a2476409b5798559e8e3abfa070",
+    "replay/save_reader.py": "f68ba5d761fb785b88404602e8dbfff4cae6f81c590cb77b34ec2104412c5cf2"
+  }
+}

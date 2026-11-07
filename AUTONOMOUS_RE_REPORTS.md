@@ -93,3 +93,19 @@ Iteration1749 (RE-C168 r2/G3/N3, first start of the extension) bound the Client 
 
 **Limits.** Static and retained evidence plus repo documents only; no runtime, no product change, no desktop attempt.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1750, "iteration_id": "Iteration1750", "cycle_id": "RE-C168", "started_utc": "2026-11-07T04:30:06.205496+00:00"} -->
+
+<!-- re-report {"iteration": 1750, "iteration_id": "Iteration1750", "cycle_id": "RE-C168", "outcome": "research-only", "body_sha256": "a03805374ec6041de0a6e6ca618fee35eece96ec245f4258dbc7f9df1b2fec73"} -->
+Iteration1750 read the configured Hero's sheet from the save; no product change.
+
+**Record.** The configured RL_5 `slot1.sav` BT_HERO root record (three candidates; root at body offset 12) decodes with the documented order: strength 8, constitution 11, dexterity 20, perception 13, intelligence 9, wisdom 7, luck 11, reputation 51, experience 19389, skill points 13, person points 91. Dwords 11..37 hold 27 small integers `[1,1,1,1,1,1,1,0,0,15,0,0,0,0,0,2,5,1,1,2,5,1,1,1,5,1,1]`, matching the 27 `nSKILL_*` names; dwords 47..59 hold the optional table `[44,-1x8,2,3,-1,-1]`.
+
+**Eligibility impact.** Under the tail→row hypothesis the sword requirement is `row+0x50 = 8`, served by getter `0x12020468` (spec `0xa`, plus 2 when spec `0x15` ≥ `0xa`, clamped to at least 1). Whether 8 passes therefore depends on which skill slot spec `0xa` denotes. The skill block contains several values ≥5 (15, 5, 5, 5) and mostly 1s, so the answer may go either way; eligibility remains undetermined.
+
+**Producer availability.** `scripts\hero.scr` carries per-preset `skills:` blocks with `SKILL_<NAME> <value>` tags (Fighter: ATHLETIC 2, WPN_SWORD 1, CRITICAL_HIT 2, TACTIC 2). The tag names are packaged; the engine maps them to record slots.
+
+**Next.** Decode the server person-script skill-tag mapping — the same loader mechanism already proven for strength..reputation at `+0x0FF0..` — to recover the 27-slot enum order, then evaluate spec `0xa`/`0x15` against this record.
+
+**Limits.** Read-only configured-save and static analysis; no runtime, no product change, no desktop attempt. Skill enum order and `.itm` tail→row mapping remain unconfirmed, so no eligibility claim is made.
+<!-- /re-report -->
