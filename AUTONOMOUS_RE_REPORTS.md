@@ -77,3 +77,19 @@ Iteration1748 (RE-C168 r1/G3/N4, fourth and final start of the interval) consoli
 
 **Next.** The four-start interval is spent, so the mandatory interval review is requested now; no implementation or closure starts before the verified strategist decision.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1749, "iteration_id": "Iteration1749", "cycle_id": "RE-C168", "started_utc": "2026-11-07T04:27:34.607664+00:00"} -->
+
+<!-- re-report {"iteration": 1749, "iteration_id": "Iteration1749", "cycle_id": "RE-C168", "outcome": "research-only", "body_sha256": "32e9b2e081f0b59bd946d639fd5c80c08915cf6e52df9820fb80e550ce29d200"} -->
+Iteration1749 (RE-C168 r2/G3/N3, first start of the extension) bound the Client sheet/service identity offline; no product change.
+
+**Manager and selection.** `DAT_12110f28` is the Client party manager, whose vtable-initialized constructor is `FUN_120c92f8` (body `0x120c92f8..0x120c9552`, 603 bytes, one data entry reference at `0x12133384`). `FUN_120c54dc(manager)` resolves the selected character id: it checks `manager+0x434` against `-1` and the bitmap at `+0x3ec`/`+0x3f0`, otherwise returns `-1`. That id is the first argument the eligibility predicate receives.
+
+**Sheet copy.** `FUN_1201b034(id)` selects the character record through vtable `+4`, stores the id at `+0x14`, copies `0x47` dwords to `+0x50`, then runs vtable `+0xc`/`+0x10` to recompute the derived fields. Because the base spec table sits at `+0x7c`, its entry 0 corresponds to record dword 11, so the 27-entry table maps onto record dwords 11..37.
+
+**Existing repo knowledge.** `replay/hero_record.py` already documents the client's 71-dword Hero record order (`+0x04` strength, `+0x08` constitution, `+0x0c` dexterity, `+0x10` perception, `+0x14` intelligence, `+0x18` wisdom, `+0x1c` luck, `+0x20` reputation, `+0x24` experience, `+0x28` skill_points, `+0x2c` person_points) and states the configured save carries that record. `replay/hero_attributes.py` documents three of the seven predicate getters: `FUN_12020620` effective Strength (record `+0x04` through modifier type 6, bonus `+0x16C`, clamp `[1, DAT_12106AC0+0x8C]`), `FUN_120205B8` effective Constitution (record `+0x08`, modifier type 7, bonus `+0x170`), and `FUN_1201FB10` derived base from record `+0x70`.
+
+**Next.** Read the configured RL_5 save's Hero record, extract dwords 11..37, and evaluate the sword requirement (`row+0x50 = 8` under the tail hypothesis) through the documented getter semantics. That is the cheapest discriminator for whether eligibility can come from a supported configured source. The `.itm` tail→row mapping and the spec-index↔IDSPEC mapping remain unconfirmed.
+
+**Limits.** Static and retained evidence plus repo documents only; no runtime, no product change, no desktop attempt.
+<!-- /re-report -->

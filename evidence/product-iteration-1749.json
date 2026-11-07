@@ -1,0 +1,39 @@
+{
+  "iteration": 1749,
+  "cycle_id": "RE-C168",
+  "revision": 2,
+  "kind": "sheet/service identity bound; existing record layout relevance found",
+  "recorded_utc": "2026-11-07T04:29:19Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1749
+  },
+  "status": "RESEARCH_ONLY_SHEET_IDENTITY",
+  "outcome": "research-only",
+  "product_change": "none",
+  "measured": {
+    "manager": "DAT_12110f28 is the Client party manager (0x718 bytes); FUN_120c92f8 is its vtable-initialized constructor (body 0x120c92f8..0x120c9552, 603 bytes, one data entry reference at 0x12133384), writing fields at +0x5ac/+0x6dc/+0x6e0/+0x6e4/+0x6e8/+0x710/+0x714 and +0x438..0x448",
+    "selected_id": "FUN_120c54dc(manager) resolves the selected character id: checks manager+0x434 against -1 and the bitmap at +0x3ec/+0x3f0, else returns -1; the predicate receives this id",
+    "sheet_copy": "FUN_1201b034(id) selects a character record through vtable +4, stores the id at +0x14 and copies 0x47 dwords to +0x50 before vtable +0xc/+0x10 recompute derived fields",
+    "spec_table": "FUN_1201fab4 indexes [manager+spec*4+0x7c] and [manager+spec*4+0x198]; with the 0x47-dword copy at +0x50, base[0] corresponds to record dword 11, so the 27-entry spec table maps to record dwords 11..37"
+  },
+  "existing_repo_knowledge": {
+    "hero_record.py": "documents the client 71-dword Hero record in client writing order: +0x04 strength, +0x08 constitution, +0x0c dexterity, +0x10 perception, +0x14 intelligence, +0x18 wisdom, +0x1c luck, +0x20 reputation, +0x24 experience, +0x28 skill_points, +0x2c person_points; the configured save carries that record",
+    "hero_attributes.py": "documents FUN_12020620 as effective Strength (record +0x04 through modifier type 6, bonus +0x16C when +0x0C set, clamp [1, DAT_12106AC0+0x8C]), FUN_120205B8 as effective Constitution (record +0x08, modifier type 7, bonus +0x170), FUN_1201FB10 as derived base from record +0x70 clamped [0, 500000] and reduced 1..99",
+    "consequence": "three of the seven predicate getters are already documented in the repo; the remaining four and the spec block still need binding"
+  },
+  "next_step": "read the configured RL_5 save Hero record through replay/hero_record.py, extract dwords 11..37, and evaluate the sword requirement (row+0x50=8 under the tail hypothesis) through the documented getter semantics; this is the cheapest discriminator for whether eligibility can be produced from a supported configured source",
+  "desktop_required_so_far": false,
+  "limits": [
+    "Static/retained evidence and repo documents only; no runtime, no product change, no desktop attempt.",
+    "The .itm tail->row mapping and the spec index->IDSPEC mapping remain unconfirmed."
+  ],
+  "harness_hashes": {
+    "listing-0x120c92f8.log": "dd573ded69483ab267a3e3ce18e499edfe1fa8f7ec25f1ab87c6fcabbdbda577",
+    "listing-0x120c54dc.log": "eb83b71befc377f653f88a1e546feac531266c8592f3ab59949f37ce21736056",
+    "funcat-120c92f8.log": "cc47325d4ec0b508a11301a5461386302101ecf1421df2ae089a589eae2448bd"
+  },
+  "product_hashes": {
+    "replay/hero_record.py": "45545981a6c19aa2367b3092f4683b0e1e6d2173403068c2dad076d19beb8c6e",
+    "replay/hero_attributes.py": "2b9f2f2f6e59b3e15e342bf9367cbd36dafe2a2476409b5798559e8e3abfa070"
+  }
+}
