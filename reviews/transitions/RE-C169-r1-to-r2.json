@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C169-r1-to-r2",
+  "cycle_id": "RE-C169",
+  "next_cycle": "RE-C169",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 1754,
+  "old_review_baseline": 1754,
+  "review_baseline": 1757,
+  "old_review_budget": 3,
+  "review_budget": 3,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1755,
+    1756,
+    1757
+  ],
+  "cycle_started_iterations": 3,
+  "iteration_range": [
+    1755,
+    1757
+  ],
+  "outcomes": {
+    "1755": "research-only",
+    "1756": "research-only",
+    "1757": "research-only"
+  },
+  "old_interval_starts_consumed": 3,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1758,
+  "review_after_iteration": 1760,
+  "review_path": "reviews/review-RE-C169-r1.md",
+  "review_sha256": "936f2ff909c3d75a5c570bde6a1be1c599eab9c58855e53d2f7a56e3fac3c480",
+  "disposition_path": "reviews/archive/RE-C169/revision1-closure.json",
+  "disposition_sha256": "625d0e1c2cda5f94f114a8204bac825e2f35e9a46ec5d796dad49b6c6d09ff90",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C169/task-plan-r1.md",
+      "sha256": "6a54e4e76f2cb9bfd580382e043e5325a2034dd9ec5be3ad8ef96a8d0e010048"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C169/iteration-reports-before-r2.md",
+      "sha256": "e5bfd66d4d0bf9a478c6326ac3d062a1f358678bdafdfd3949d0123240accf8d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C169/revision1-closure.json",
+      "sha256": "625d0e1c2cda5f94f114a8204bac825e2f35e9a46ec5d796dad49b6c6d09ff90"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C169-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "edd2b925fb5c81e5dafb16f7bbb783f6f7b990ebc5c5c0bb044e7c33c9162b5d",
+  "audit_path": "reviews/archive/RE-C169/reviewer-verification-r1.json",
+  "audit_sha256": "69cf575a8931be77880715c5619cfa135b977e7ad440381a45d613ad4773957c",
+  "next_plan_sha256": "65bdc100f4028470c3475193d83165176510576b97119d7342da88739b4597f6",
+  "global_plan_sha256": "a2d244215971ed38fe1ce50eed319df7cfe14ec8d2c35e8ade68e1e630e71a90",
+  "user_actions_sha256": "5fd9874f4460291691a5d888a9f31397ffc9f76450490ec1efc8f14fea2a67c7",
+  "reports_sha256": "cd7a1dc9637ab7bd51286bcfe09a6134ee6f0d1ae050a7241c1ed2781392002c",
+  "history_sha256": "e45b1aeccbdc09cbe14802d16e9c25d388c5752c223067444da6f44d4709388e",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "recommended_state_alignment": {
+    "iteration": 1757,
+    "cycle_id": "RE-C169",
+    "revision": 2,
+    "global_milestone": "G3",
+    "N": 3,
+    "baseline_iteration": 1754,
+    "review_baseline": 1757,
+    "cycle_starts": 3,
+    "interval_starts": 0,
+    "next_iteration": 1758,
+    "review_by_iteration": 1760,
+    "current_next": "RE-C169 r2/G3/N3; baseline1754; review1757;3/10;interval0/3;next1758/review by1760;BACKGROUND ONLY after authentic bridge and verify-revision/revise. Exact532 -> actual table population/copy -> semantic values first, then supported existing detail implementation and ordinary consumer proof in the same milestone. Original four groups unchanged/unmet.",
+    "factual_supersession": [
+      "Three filtered immediate matches do not establish mostly-PIE executable architecture or exhausted static routes.",
+      "Helper virtual+0x58 receiver/table/target provenance unbound; slot equality does not prove predicate dispatch.",
+      "Host/server-only row writer is a hypothesis; no supported desktop necessity established.",
+      "First-RET getter/helper windows omit reached branches; keep semantic claims scoped."
+    ],
+    "preserve": "All canonical starts/reports and Iteration1757/history/lessons; row+4 bias and getter-name leads, no values for532. Prior closed-cycle verdicts and all controls unchanged. No reporter."
+  },
+  "activation_owner": "Default verifies authentic specialist bridge and verify-revision, aligns factual STATE/NEXT, then applies revise NOT activate. Reviewer leaves pending workflow status unchanged.",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED",
+  "verification": {
+    "audit_path": "reviews/archive/RE-C169/reviewer-verification-r1.json",
+    "archives_byte_exact": true,
+    "canonical_bodies_and_start_markers_preserved": true,
+    "all_original_acceptance_groups_byte_exact": true,
+    "state_status_results_loop_implementation_evidence_unchanged": true,
+    "prior_history_suffix_preserved": true,
+    "reviewer_runtime_tests_builds_or_new_research": false,
+    "specialist_execution_proof": "Not self-attested; parent independently verifies actual bridge role/identity/usage/result."
+  },
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/archive/RE-C169/task-plan-r1.md",
+    "reviews/archive/RE-C169/iteration-reports-before-r2.md",
+    "reviews/archive/RE-C169/global-plan-before-r2.md",
+    "reviews/archive/RE-C169/user-actions-before-r2.md",
+    "reviews/review-RE-C169-r1.md",
+    "reviews/archive/RE-C169/revision1-closure.json",
+    "reviews/archive/RE-C169/reviewer-verification-r1.json",
+    "reviews/transitions/RE-C169-r1-to-r2.pre-revision.json",
+    "reviews/transitions/RE-C169-r1-to-r2.json"
+  ],
+  "recorded_utc": "2026-11-07T05:21:36.637292+00:00"
+}

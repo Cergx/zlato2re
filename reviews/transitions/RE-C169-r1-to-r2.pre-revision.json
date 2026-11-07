@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "status": "inputs_preserved",
+  "kind": "in_cycle_revision_recovery",
+  "transition_id": "RE-C169-r1-to-r2",
+  "cycle_id": "RE-C169",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "superseded_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 1754,
+  "old_review_baseline": 1754,
+  "review_baseline": 1757,
+  "review_budget": 3,
+  "preserved_iterations": [
+    1755,
+    1756,
+    1757
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1755,
+      "iteration_id": "Iteration1755",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "1dd91f3aee5e30a7640f77df729d8ad4f6184c8f6e82c6d499777f179dc11ecd"
+    },
+    {
+      "iteration": 1756,
+      "iteration_id": "Iteration1756",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "2865427b477b2f9c3cc9d9d2a7874548da62670575e3e4ddf2d644faeba7f86e"
+    },
+    {
+      "iteration": 1757,
+      "iteration_id": "Iteration1757",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "eeb079625b31b56eefeb6fb9ff3d6303a0d3920eb977a9a10632393aa4615f01"
+    }
+  ],
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C169/task-plan-r1.md",
+      "sha256": "6a54e4e76f2cb9bfd580382e043e5325a2034dd9ec5be3ad8ef96a8d0e010048"
+    },
+    {
+      "path": "reviews/archive/RE-C169/iteration-reports-before-r2.md",
+      "sha256": "e5bfd66d4d0bf9a478c6326ac3d062a1f358678bdafdfd3949d0123240accf8d"
+    },
+    {
+      "path": "reviews/archive/RE-C169/global-plan-before-r2.md",
+      "sha256": "7d93b0338d590b70acf7ff8e205c6f94e57653d9622099d23cef523d74e9a446"
+    },
+    {
+      "path": "reviews/archive/RE-C169/user-actions-before-r2.md",
+      "sha256": "87453ff7dfb95d538e302fc9da761ed15b8641bd6ca631bfacc1c4b66ac4439d"
+    }
+  ],
+  "protected_input_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "8cc84ae72a44507d3525047de1827a08a587003b14a7a2b577565234ecde8084",
+    "reviews/workflow-status.json": "6e0d744481c376b68a2bf4cc6b6908d383993d9c8330be2ab4dba4ba3888b4bf",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "bb445a8c8e14994b3696d5ee0192a65874711947912c7bf31e2aea6437300080",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "replay/item_catalog.py": "ae79117f54725e21c7e042d5e098ef4929271eaa532329f4d01b57c5bf5f162a",
+    "replay/placed_terminal.py": "07803c1b928b94063447f215375ec75e10c332715fa7e1d7c581f0586b679c86",
+    "evidence/product-iteration-1752.json": "893e7ad61cfa3b85e27815667bb51982bea414630f800e7712c6fa99fa1c4d24",
+    "evidence/product-iteration-1753.json": "2f5f2831b60e4c43c4d38cf8921f6b6edba406d4bef7789b397f41838c1472d9",
+    "evidence/product-iteration-1754.json": "c2a80b5c859cc61ad318aaaf61e0703d3cfab950c7bbc4dee9a54395ade88840",
+    "evidence/product-iteration-1755.json": "cc34005c7baac8638d11444829a4573e1fce0ea6f9f769a0695a10e1be21cdc1",
+    "evidence/product-iteration-1756.json": "27dad181e2600c8f5d78f202ec00957d8ebd10b39638bd522cca64f43db35b52",
+    "evidence/product-iteration-1757.json": "31ece0a2869814e745e2eb70eb7a3b17c72d5efa406100aa9531d0aa00046f56"
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "recorded_utc": "2026-11-07T05:17:43.734314+00:00"
+}

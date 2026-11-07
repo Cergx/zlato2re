@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C169",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded_revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1754,
+  "old_review_baseline": 1754,
+  "review_baseline": 1757,
+  "old_review_budget": 3,
+  "review_budget": 3,
+  "cycle_hard_max": 10,
+  "cycle_started_iterations": 3,
+  "cycle_started_iteration_ids": [
+    1755,
+    1756,
+    1757
+  ],
+  "iteration_range": [
+    1755,
+    1757
+  ],
+  "old_interval_iterations": 3,
+  "old_interval_iteration_ids": [
+    1755,
+    1756,
+    1757
+  ],
+  "new_interval_iterations": 0,
+  "durable_starts": [
+    {
+      "iteration": 1755,
+      "iteration_id": "Iteration1755",
+      "cycle_id": "RE-C169",
+      "started_utc": "2026-11-07T05:04:35.645711+00:00"
+    },
+    {
+      "iteration": 1756,
+      "iteration_id": "Iteration1756",
+      "cycle_id": "RE-C169",
+      "started_utc": "2026-11-07T05:10:31.429725+00:00"
+    },
+    {
+      "iteration": 1757,
+      "iteration_id": "Iteration1757",
+      "cycle_id": "RE-C169",
+      "started_utc": "2026-11-07T05:13:01.727250+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1755,
+      "iteration_id": "Iteration1755",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "1dd91f3aee5e30a7640f77df729d8ad4f6184c8f6e82c6d499777f179dc11ecd"
+    },
+    {
+      "iteration": 1756,
+      "iteration_id": "Iteration1756",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "2865427b477b2f9c3cc9d9d2a7874548da62670575e3e4ddf2d644faeba7f86e"
+    },
+    {
+      "iteration": 1757,
+      "iteration_id": "Iteration1757",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "eeb079625b31b56eefeb6fb9ff3d6303a0d3920eb977a9a10632393aa4615f01"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C169/task-plan-r1.md",
+      "sha256": "6a54e4e76f2cb9bfd580382e043e5325a2034dd9ec5be3ad8ef96a8d0e010048"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C169/iteration-reports-before-r2.md",
+      "sha256": "e5bfd66d4d0bf9a478c6326ac3d062a1f358678bdafdfd3949d0123240accf8d"
+    }
+  ],
+  "review_path": "reviews/review-RE-C169-r1.md",
+  "review_sha256": "936f2ff909c3d75a5c570bde6a1be1c599eab9c58855e53d2f7a56e3fac3c480",
+  "remaining": "All four original native-backed read-only owned-sword requirement-detail acceptance groups unchanged/unmet. Bind source-to-row values via actual population/copy edges, then supported implementation and ordinary consumer acceptance.",
+  "corrections": [
+    "Three filtered immediate matches do not establish mostly-PIE executable architecture or exhausted static routes.",
+    "Helper virtual+0x58 receiver/table/target provenance unbound; slot equality does not prove predicate dispatch.",
+    "Host/server-only row writer is a hypothesis; no supported desktop necessity established.",
+    "First-RET getter/helper windows omit reached branches; keep semantic claims scoped."
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "recorded_utc": "2026-11-07T05:21:13.753473+00:00"
+}

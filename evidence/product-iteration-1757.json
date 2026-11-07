@@ -34,5 +34,13 @@
     "g-0x12020380.log": "f948f388599402408a520a8e17894e936daaabaac1e412d2742eb8c5683517fb",
     "g-0x12020550.log": "003f982e67835fe77e9c69898f4a5c2fa9af01656d572399decc3b88426ce0b7",
     "g-0x120204e8.log": "6201dadad3f6bd21c4e7086ca5566f0a914db45b018e9bf294838601059988c1"
+  },
+  "corrections": {
+    "recorded_utc": "2026-11-07T05:20:33Z",
+    "by": "reviews/review-RE-C169-r1.md",
+    "items": [
+      "SCOPED: helper->predicate dispatch through FUN_120a9ba8 is a reachability observation, not a proven semantic consumer; the predicate identity as the item-requirement check remains the earlier cycle hypothesis.",
+      "SCOPED: weight plus names cannot substitute for requirement values; no partial detail based on them may be presented as the C169 outcome."
+    ]
   }
 }

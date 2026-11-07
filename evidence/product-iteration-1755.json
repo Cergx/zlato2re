@@ -69,5 +69,13 @@
   "harness_hashes": {
     "refs.log": "2d5882438323f51989eac1672eabeb5a3cae80138ca4c150be70e1fad90a4bf9",
     "control3.log": "ad64c5a6aa64bc023a0e1e54d869b40c1d66bf939a22a9d553c00911addf21cc"
+  },
+  "corrections": {
+    "recorded_utc": "2026-11-07T05:20:33Z",
+    "by": "reviews/review-RE-C169-r1.md",
+    "items": [
+      "SCOPED: the \"mostly position-independent\" reading came from an immediate-only scan and is unproven. A corrected scan counts 2002 absolute memory operands in .text (563 with a displacement in the data range), so the image does reference data absolutely; the items literal itself still has no absolute reference, but that is not evidence about the loading architecture.",
+      "SCOPED: the host-only item loading claim is unproven; the client item table rows and their writer are still open."
+    ]
   }
 }

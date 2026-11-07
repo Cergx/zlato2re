@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C169",
+  "revision": 1,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "canonical_reports": [
+    {
+      "iteration": 1755,
+      "iteration_id": "Iteration1755",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "1dd91f3aee5e30a7640f77df729d8ad4f6184c8f6e82c6d499777f179dc11ecd"
+    },
+    {
+      "iteration": 1756,
+      "iteration_id": "Iteration1756",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "2865427b477b2f9c3cc9d9d2a7874548da62670575e3e4ddf2d644faeba7f86e"
+    },
+    {
+      "iteration": 1757,
+      "iteration_id": "Iteration1757",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "eeb079625b31b56eefeb6fb9ff3d6303a0d3920eb977a9a10632393aa4615f01"
+    }
+  ],
+  "durable_start_ids": [
+    1755,
+    1756,
+    1757
+  ],
+  "archives_byte_exact": true,
+  "all_original_acceptance_groups_byte_exact": true,
+  "reports_changes": "Metadata first line only; every other byte preserved.",
+  "prior_history_bytes_preserved": true,
+  "unchanged_surgical_boundaries_preserved": true,
+  "unchanged_protected_files": {
+    "AUTONOMOUS_RE_STATE.md": "8cc84ae72a44507d3525047de1827a08a587003b14a7a2b577565234ecde8084",
+    "reviews/workflow-status.json": "6e0d744481c376b68a2bf4cc6b6908d383993d9c8330be2ab4dba4ba3888b4bf",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "bb445a8c8e14994b3696d5ee0192a65874711947912c7bf31e2aea6437300080",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "replay/item_catalog.py": "ae79117f54725e21c7e042d5e098ef4929271eaa532329f4d01b57c5bf5f162a",
+    "replay/placed_terminal.py": "07803c1b928b94063447f215375ec75e10c332715fa7e1d7c581f0586b679c86",
+    "evidence/product-iteration-1752.json": "893e7ad61cfa3b85e27815667bb51982bea414630f800e7712c6fa99fa1c4d24",
+    "evidence/product-iteration-1753.json": "2f5f2831b60e4c43c4d38cf8921f6b6edba406d4bef7789b397f41838c1472d9",
+    "evidence/product-iteration-1754.json": "c2a80b5c859cc61ad318aaaf61e0703d3cfab950c7bbc4dee9a54395ade88840",
+    "evidence/product-iteration-1755.json": "cc34005c7baac8638d11444829a4573e1fce0ea6f9f769a0695a10e1be21cdc1",
+    "evidence/product-iteration-1756.json": "27dad181e2600c8f5d78f202ec00957d8ebd10b39638bd522cca64f43db35b52",
+    "evidence/product-iteration-1757.json": "31ece0a2869814e745e2eb70eb7a3b17c72d5efa406100aa9531d0aa00046f56"
+  },
+  "retained_listing_hashes": {
+    "runs/iteration1755-c169-row/listing-0x120a48f8.log": "809f45ef071132e63f9030a8fee0186fbecd512eca76f3f7a61b7c75434ce8fe",
+    "runs/iteration1755-c169-row/listing-0x120a4b24.log": "730ca501a03616385bfa154f248213b7365d6643de40ab88a5035f17125e6215",
+    "runs/iteration1755-c169-row/funcat-a9c.log": "a5f9c7721079513fd9b9be69636b4b2655731cb110bfdaea33fcfd0f6aa04148",
+    "runs/iteration1755-c169-row/helper.log": "2180f5f3e2d5a73fbc466f830219975520af17c5c5c4b1f01928aae6b53bd5c4",
+    "runs/iteration1755-c169-row/funcat-pred.log": "62689fa5165b662f89cf296c47e9ca42a5d91d8a3d320c934479734ae8bd49cb",
+    "runs/iteration1755-c169-exe/refs.log": "2d5882438323f51989eac1672eabeb5a3cae80138ca4c150be70e1fad90a4bf9",
+    "runs/iteration1755-c169-exe/control3.log": "ad64c5a6aa64bc023a0e1e54d869b40c1d66bf939a22a9d553c00911addf21cc",
+    "runs/iteration1757-c169-getters/g-0x12020380.log": "f948f388599402408a520a8e17894e936daaabaac1e412d2742eb8c5683517fb",
+    "runs/iteration1757-c169-getters/g-0x12020550.log": "003f982e67835fe77e9c69898f4a5c2fa9af01656d572399decc3b88426ce0b7",
+    "runs/iteration1757-c169-getters/g-0x120204e8.log": "6201dadad3f6bd21c4e7086ca5566f0a914db45b018e9bf294838601059988c1",
+    "runs/iteration1746-c168-comparator/listing.log": "73adc0f3d7a1ed056b7e57e93c5d1dc73bd75e43229e33bb71a64fc14b1473ed",
+    "runs/iteration1746-c168-comparator/listing2.log": "f061c3a50aa4b25157a6843ea8ff13907bf0ca17d756d4c759f30eda51da3d56"
+  },
+  "evidence_named_hashes_verified": 5,
+  "parent_template_extraction_not_rerun": true,
+  "reviewer_research_runtime_tests_builds_agents_git": false,
+  "verification_limit": "Retained source/artifact review and workflow/accounting validation only; parent independently verifies actual specialist invocation and usage.",
+  "recorded_utc": "2026-11-07T05:21:13.762538+00:00"
+}
