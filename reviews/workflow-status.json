@@ -2,15 +2,12 @@
   "schema": 1,
   "active_cycle": "RE-C181",
   "last_transition": {
-    "id": "RE-C180-r3-to-RE-C181",
-    "receipt": "reviews/transitions/RE-C180-r3-to-RE-C181.receipt.json"
+    "id": "RE-C181-r1-to-r2",
+    "receipt": "reviews/transitions/RE-C181-r1-to-r2.json",
+    "kind": "in_cycle_plan_revision",
+    "cycle_remains_open": true
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C181",
-    "reason": "planned outcome delivered and proven in the real terminal: retained noncurrent orders are a labelled read-only diagnostic with no decision claim, the stored map is provably unchanged, the roster counts exclude them, and restart removes them; verifier 11/11 plus a real mutation that fails three checks",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -22,30 +19,23 @@
     }
   ],
   "last_review": {
-    "cycle_id": "RE-C180",
-    "revision": 3,
-    "review_path": "reviews/review-RE-C180-r3.md",
-    "receipt": "reviews/transitions/RE-C180-r3-to-RE-C181.receipt.json",
-    "closure": "reviews/archive/RE-C180/closure.json",
+    "cycle_id": "RE-C181",
+    "revision": 1,
+    "review_path": "reviews/review-RE-C181-r1.md",
+    "receipt": "reviews/transitions/RE-C181-r1-to-r2.json",
+    "disposition": "reviews/archive/RE-C181/revision1-closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261107T232253Z-0cc8816a",
-    "decision": "close_completed",
-    "acceptance_met": true,
-    "cycle_closed": true,
-    "next_cycle": "RE-C181",
+    "agent_id": null,
+    "decision": "extend_budget",
     "authorized": {
-      "revision": 1,
-      "global_milestone": "G1",
+      "revision": 2,
       "review_budget": 3,
-      "review_baseline": 1840,
+      "review_baseline": 1842,
       "cycle_hard_max": 10,
       "starts_preserved": [
-        1836,
-        1837,
-        1838,
-        1839,
-        1840
+        1841,
+        1842
       ]
     }
   },

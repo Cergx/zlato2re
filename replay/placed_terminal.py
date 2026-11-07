@@ -292,6 +292,14 @@ class PlacedTerminalSession(PlacedSession):
                   % readout['level'], file=stream)
             print('  companions: unavailable', file=stream)
             print('  total including Hero: unavailable', file=stream)
+            retained = readout.get('retained') or ()
+            if retained:
+                print('  retained orders (membership unavailable, inactive; NOT an '
+                      'active companion and NOT counted above):', file=stream)
+                for entry in retained:
+                    print('    %s: code=%s flag=%s active=no' % (
+                        entry['person'], entry['policy_code'],
+                        entry['state_flag']), file=stream)
         else:
             members = readout['members']
             if members:
@@ -603,7 +611,16 @@ class PlacedTerminalSession(PlacedSession):
                     print('Refused: party takes no arguments; state unchanged.',
                           file=stdout)
                     continue
-                self.print_party(stdout)
+                # The readout touches stored policy state, so a source or state
+                # failure must refuse at this boundary like every other command
+                # instead of escaping the command loop.
+                try:
+                    self.print_party(stdout)
+                except PlacedSessionRefused as exc:
+                    print('Refused: %s; state unchanged.' % exc, file=stdout)
+                except (OSError, ValueError, KeyError) as exc:
+                    print('Refused: party readout failed: %s; state unchanged.'
+                          % exc, file=stdout)
                 continue
             if folded == 'inspect':
                 self.print_inspect(stdout)

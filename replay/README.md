@@ -2176,6 +2176,18 @@ reported after the roster as an explicitly **noncurrent** diagnostic:
 - `party_readout()` exposes the same records as `retained` with `active: False`,
   and reading them neither clears nor migrates the stored map.
 
+When the level has no roster authority the readout still reports stored orders,
+because their existence is known state even though *membership* is not:
+
+- `retained orders (membership unavailable, inactive; NOT an active companion and
+  NOT counted above):` with the same `code`/`flag`/`active=no` lines;
+- the roster lines stay `unavailable` and `party_readout()` returns
+  `membership: 'unavailable'`, so an unknown roster is never presented as empty.
+
+A failure inside the readout refuses at the command boundary —
+`Refused: party readout failed: <error>; state unchanged.` — instead of escaping
+the command loop, matching every other command's refusal channel.
+
 A level with no packaged party authority prints `roster: unavailable` (never an
 empty roster or zero companions). The last authored result is the stored native
 command result, not a re-computation from the current membership. `inspect` keeps

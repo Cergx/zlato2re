@@ -2606,6 +2606,61 @@ else:
                 {'command_id': 0x0400000A, 'person': 'L10.P540_Turbernian_Commander',
                  'policy': 'CMD_ALLY_ALL_TARGET'},)})
 
+    def test_party_refuses_at_the_boundary_when_the_readout_fails(self):
+        """A supported readout fault must refuse, not escape the command loop."""
+        import placed_session
+
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        session.open()
+        session.dismiss()
+        original = placed_session.PlacedSession.party_readout
+        calls = []
+
+        def faulty(self):
+            calls.append(1)
+            raise ValueError('injected readout fault')
+
+        placed_session.PlacedSession.party_readout = faulty
+        try:
+            stream = io.StringIO()
+            code = session.run(io.StringIO('party\nparty\nquit\n'), stream)
+        finally:
+            placed_session.PlacedSession.party_readout = original
+        text = stream.getvalue()
+        self.assertEqual(code, 0)
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(text.count('Refused: party readout failed: injected '
+                                    'readout fault; state unchanged.'), 2)
+        self.assertIn('Session closed.', text)
+
+    def test_stored_order_is_reported_when_membership_is_unavailable(self):
+        """Traveling to a level without roster authority keeps the order visible."""
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        session.open()
+        session.choose(4391)
+        session.choose(4462)
+        session.choose(568)
+        if session.view is not None:
+            session.dismiss()
+        self.assertTrue(session.policy_state.has_orders())
+
+        session.travel_to('L2_1')
+        if session.view is not None:
+            session.dismiss()
+        readout = session.party_readout()
+        self.assertEqual(readout['authority'], 'unavailable')
+        self.assertEqual(readout['membership'], 'unavailable')
+        self.assertEqual(readout['retained'],
+                         [{'person': 'L2_1.P143_Zemfira', 'policy_code': 0,
+                           'state_flag': 1, 'active': False}])
+
+        stream = io.StringIO()
+        session.print_party(stream)
+        text = stream.getvalue()
+        self.assertIn('retained orders (membership unavailable, inactive', text)
+        self.assertIn('L2_1.P143_Zemfira: code=0 flag=1 active=no', text)
+        self.assertNotIn('decision=', text)
+
     def test_retained_noncurrent_order_is_reported_as_inactive(self):
         """A stored order for a removed member is a noncurrent diagnostic."""
         session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))

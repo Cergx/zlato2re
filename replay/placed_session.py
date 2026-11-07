@@ -176,9 +176,21 @@ class PlacedSession:
     def party_readout(self):
         """The player-readable live roster; read-only and evaluator-free."""
         if self.party is None:
+            # No roster authority here, so current MEMBERSHIP is unknown. Stored
+            # orders are still known state and must not disappear from the
+            # readout: they are reported as inactive, with membership declared
+            # unavailable rather than assumed empty or assumed current.
+            stored = [
+                {'person': person,
+                 'policy_code': self.policy_state.policy_of(person),
+                 'state_flag': self.policy_state.flag_of(person),
+                 'active': False}
+                for person in sorted(self.policy_state.stored()['policies'])
+                if self.policy_state.policy_of(person) is not None]
             return {'authority': 'unavailable', 'level': self.level,
                     'members': None, 'companions': None, 'total': None,
-                    'result': self.party_result}
+                    'result': self.party_result,
+                    'membership': 'unavailable', 'retained': stored}
         members = list(self.party.members)
         policies = [self.policy_state.readback(member) for member in members]
         # Stored orders survive for members who are no longer in the roster (the

@@ -1,0 +1,63 @@
+{
+  "iteration": 1843,
+  "cycle_id": "RE-C181",
+  "revision": 2,
+  "kind": "reproduced readout fault escaping the command loop, and the unavailable-membership stored-order gap",
+  "recorded_utc": "2026-11-08T04:20:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1843
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_changes": [
+    {
+      "file": "replay/placed_terminal.py",
+      "change": "the `party` dispatch now refuses at the command boundary: PlacedSessionRefused prints 'Refused: <error>; state unchanged.' and OSError/ValueError/KeyError print 'Refused: party readout failed: <error>; state unchanged.'"
+    },
+    {
+      "file": "replay/placed_session.py",
+      "change": "party_readout's no-roster branch now reports stored orders as retained diagnostics and declares membership 'unavailable', instead of returning before consulting the stored map"
+    },
+    {
+      "file": "replay/placed_terminal.py",
+      "change": "print_party prints 'retained orders (membership unavailable, inactive; NOT an active companion and NOT counted above):' when the roster is unavailable"
+    }
+  ],
+  "reproduced_before_the_fix": {
+    "defect": "a fault raised from the real consumed readout escaped print_party AND the whole command loop",
+    "tested_types": [
+      "ValueError",
+      "KeyError",
+      "placed_session.PlacedSessionRefused"
+    ],
+    "observed_before": "every one of the three escaped the loop (the child would have crashed with a traceback) while every other command already had a refusal channel",
+    "observed_after": "each type now refuses twice across two `party` commands, the loop survives and exits 0, and the normal party output is unchanged"
+  },
+  "unavailable_membership_gap": {
+    "reviewer_point": "party_readout returns before consulting stored orders when party is None, and print_party prints no stored-order diagnostic in that branch",
+    "reachability_established": "a SUPPORTED transition reaches it: the authored order at l2_2_1/(110,63) survives travel_to('L2_1'), where the packaged level has no roster authority, so party is None with has_orders() true",
+    "observed_now": "roster/companions/total stay 'unavailable', and the block 'retained orders (membership unavailable, inactive; NOT an active companion and NOT counted above):' reports 'L2_1.P143_Zemfira: code=0 flag=1 active=no'; the readout returns membership 'unavailable' and retained with active False",
+    "why_this_matters": "an unknown roster is never presented as empty, and the stored order that blocks Save/Load stays visible"
+  },
+  "verification": {
+    "new_tests": [
+      "tests/test_placed_terminal.py::test_party_refuses_at_the_boundary_when_the_readout_fails",
+      "tests/test_placed_terminal.py::test_stored_order_is_reported_when_membership_is_unavailable"
+    ],
+    "failing_before": "both behaviours were reproduced without the fixes (the loop escaped; the unavailable branch printed no retained block), so neither test is vacuous",
+    "module": "Ran 120 tests in 277.866s — OK",
+    "floor": "tests/run_all.py test_placed_terminal.py 118 -> 120",
+    "docs": "replay/README.md documents both the membership-unavailable block and the readout refusal channel"
+  },
+  "still_open_for_the_cycle": [
+    "a joined ordinary lifecycle that also exercises Save/Load refusals while ordered, repeated retained reads, the same valid Load after Restart and a fresh post-Load order",
+    "a C181-owned observer and launcher with its own pins, sink installation and live-receiver binding, replacing the copied C180 files and stale pins",
+    "a reached readout fault in that run with whole-model/file pairs, exact callable restoration before the identical retry, and a live failing-sink control"
+  ],
+  "limits": [
+    "Read-only diagnostics and boundary refusal only; nothing is cleared, migrated, activated or persisted.",
+    "The readout refusal reports the error text; it does not classify or retry.",
+    "No native AI/LIFE/target semantics for a retained order."
+  ],
+  "desktop_required": false
+}
