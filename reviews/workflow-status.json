@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C169",
+    "reason": "interval 3/3 of RE-C169 r2: requirement semantics bound, values need the host row or native observation; both unavailable statically; decision needed",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

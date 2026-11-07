@@ -1,0 +1,29 @@
+{
+  "iteration": 1760,
+  "cycle_id": "RE-C169",
+  "revision": 2,
+  "kind": "client row-builder scan bounded; client only formats the icon path",
+  "recorded_utc": "2026-11-07T05:28:42Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1760
+  },
+  "status": "RESEARCH_ONLY_ROW_BUILDER_NEGATIVE",
+  "outcome": "research-only",
+  "product_change": "none",
+  "measured": {
+    "write_pattern_scan": "a store-pattern scan for functions writing at least four of {0x38,0x3c,0x40,0x44,0x48,0x4c,0x50} on one register found only module-wide aggregates (registers reused across functions), so no row builder is identified by that pattern",
+    "client_strings": "Client.dll contains exactly one item-data literal, \"items\\res\\%s\" at file offset 0x10d294, which formats an ICON path taken from the row; it holds no items\\data or .itm literal",
+    "config_keys": "Client.dll carries d_info_* configuration keys including d_info_items at file offset 0x107e1c, consistent with item information arriving as a data-information message rather than a client-side file load",
+    "consequence": "the client cannot build row requirement values from packaged .itm data; the row content (including the seven requirement fields) is supplied from the host side of the session"
+  },
+  "interval_conclusion": "requirement SEMANTICS are bound (seven fields, getter identity and the packaged template set); requirement VALUES for 532 need the host row or a native observation, neither of which is available under the current static-only, desktop-paused conditions",
+  "next_step": "interval review due: decide whether a further bounded host-side route (e.g. the d_info_items message writer) is feasible or whether the cycle closes honestly with the semantics-only outcome",
+  "desktop_required_so_far": false,
+  "limits": [
+    "Static only; no runtime, no product change, no desktop attempt.",
+    "The write-pattern negative is bounded to the pattern tried."
+  ],
+  "harness_hashes": {
+    "report-body.md": "63ac4e47c382df7723b695b7105d11e0cc53bdf718bf948768dfe7eefe7e2139"
+  }
+}

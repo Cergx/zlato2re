@@ -101,3 +101,19 @@ Iteration1759 produced bounded negatives on the item-table population edge and c
 
 **Limits.** Static only; no runtime, no product change, no desktop attempt. Both searches were bounded scans, so their negatives are bounded to the patterns tried, not to the whole module.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1760, "iteration_id": "Iteration1760", "cycle_id": "RE-C169", "started_utc": "2026-11-07T05:28:07.882568+00:00"} -->
+
+<!-- re-report {"iteration": 1760, "iteration_id": "Iteration1760", "cycle_id": "RE-C169", "outcome": "research-only", "body_sha256": "91650562f6291c7a1251b9ca1476766ec46de9b2202cc2bb40b95ea9f01ce533"} -->
+Iteration1760 closed the interval's static route with bounded negatives; no product change.
+
+**Row-builder scan.** A store-pattern scan for functions writing at least four of `{0x38, 0x3c, 0x40, 0x44, 0x48, 0x4c, 0x50}` on one register found only module-wide aggregates (registers reused across functions), so no row builder is identified by that pattern.
+
+**Client literals.** `Client.dll` contains exactly one item-data literal, `items\res\%s` at file offset `0x10d294`, which formats an ICON path taken from the row. It holds no `items\data` or `.itm` literal, and its `d_info_*` keys include `d_info_items` at `0x107e1c` — consistent with item information arriving as a data-information message rather than a client-side file load.
+
+**Consequence.** The client cannot build row requirement values from packaged `.itm` data; the row content, including the seven requirement fields, is supplied from the host side of the session.
+
+**Interval conclusion.** Requirement semantics are bound (seven fields, getter identity, packaged template set). Requirement values for 532 need the host row or a native observation, and neither is available under the current static-only, desktop-paused conditions.
+
+**Limits.** Static only; no runtime, no product change, no desktop attempt. The write-pattern negative is bounded to the pattern tried. Interval review is due.
+<!-- /re-report -->
