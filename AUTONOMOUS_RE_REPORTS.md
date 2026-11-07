@@ -25,3 +25,21 @@ Iteration1755 opened RE-C169 on the Client item table and corrected a method ass
 
 **Limits.** Static and packaged-file analysis only; no runtime, no product change, no desktop attempt.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1756, "iteration_id": "Iteration1756", "cycle_id": "RE-C169", "started_utc": "2026-11-07T05:10:31.429725+00:00"} -->
+
+<!-- re-report {"iteration": 1756, "iteration_id": "Iteration1756", "cycle_id": "RE-C169", "outcome": "research-only", "body_sha256": "2865427b477b2f9c3cc9d9d2a7874548da62670575e3e4ddf2d644faeba7f86e"} -->
+Iteration1756 recovered the packaged semantic vocabulary for item requirements; no product change.
+
+**Source.** `sdb\items\itemdescparts.sdb` holds 53 plain CP1251 templates, read through the existing `sdb_text.walk_sdb` path.
+
+**Requirement templates.** Keys 17–23 are `Требования силы/ловкости/внимания/уровня/телосложения/интеллекта/мудрости: %d` — the game's own seven requirement labels. Neighbouring keys cover slashing/piercing/crushing damage ranges (12–14), action points (15), max distance (16), resistances (30–32), armor class (33), health and energy (34–37), difficulty (38), indestructible (39), durability (40), weight (41), unidentified (42) and material (43).
+
+**Candidate alignment.** The 532 tail carries seven adjacent dwords at `tail[0x38..0x50] = 1,1,1,1,0,0,8`, the same count as the seven requirement templates. This remains a **candidate only**: ordinal adjacency is not proof of meaning and no row writer/reader link exists yet.
+
+**Loader addressing.** The exe shows no call-pop getPC sequence and no LEA that resolves the items literal from any candidate base; only three absolute data immediates exist in `.text`. The loader therefore uses neither mechanism, and the earlier zero-reference finding stays a method artifact rather than evidence about item semantics.
+
+**Next.** 1757 binds the description generator or the Client row writer so the templates join real offsets; the review is due at 1757.
+
+**Limits.** Only packaged templates were read. No item field was assigned a semantic meaning and no eligibility or equipment claim was made. Static analysis only; no runtime, no product change, no desktop attempt.
+<!-- /re-report -->

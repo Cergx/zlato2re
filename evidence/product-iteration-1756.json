@@ -1,0 +1,52 @@
+{
+  "iteration": 1756,
+  "cycle_id": "RE-C169",
+  "revision": 1,
+  "kind": "packaged item description templates recovered (semantic anchor)",
+  "recorded_utc": "2026-11-07T05:12:21Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1756
+  },
+  "status": "RESEARCH_ONLY_DESCPARTS",
+  "outcome": "research-only",
+  "product_change": "none",
+  "measured": {
+    "member": "sdb\\items\\itemdescparts.sdb, 53 plain CP1251 templates, read through the existing sdb_text.walk_sdb path",
+    "requirement_templates": {
+      "17": "Требования силы: %d",
+      "18": "Требования ловкости: %d",
+      "19": "Требования внимания: %d",
+      "20": "Требования уровня: %d",
+      "21": "Требования телосложения: %d",
+      "22": "Требования интеллекта: %d",
+      "23": "Требования мудрости: %d"
+    },
+    "other_semantic_templates": {
+      "12..14": "slashing/piercing/crushing damage %d - %d",
+      "15": "action points %d",
+      "16": "max distance %d",
+      "30..32": "resistances %d",
+      "33": "armor class %d",
+      "34/35": "health +%d / %d",
+      "36/37": "energy",
+      "38": "difficulty",
+      "39": "indestructible",
+      "40": "durability %d%%",
+      "41": "weight %g kg",
+      "42": "unidentified",
+      "43": "material %s"
+    },
+    "record_532_tail_candidate": "the 100-byte tail carries seven adjacent dwords at tail[0x38..0x50] = 1,1,1,1,0,0,8 — the same count as the seven requirement templates; this remains a candidate only, because ordinal adjacency is not proof of meaning and no row writer/reader link is established",
+    "exe_addressing": "the exe has no call-pop getPC sequence and no LEA that resolves to the items literal from any candidate base; only three absolute data immediates exist in .text, so the loader uses neither of those two mechanisms"
+  },
+  "corrects": "the .itm path literal being unreferenced is consistent with a runtime-built or pak-enumerated member name; it is not evidence about item semantics",
+  "next_step": "bind the description generator or the Client row writer to the tail fields so the seven templates join real offsets; the requirement templates now supply the semantic vocabulary",
+  "desktop_required_so_far": false,
+  "limits": [
+    "Only packaged templates were read; no item field was assigned a semantic meaning and no eligibility/equipment claim was made.",
+    "Static analysis only; no runtime, no product change, no desktop attempt."
+  ],
+  "source_hashes": {
+    "sdb\\items\\itemdescparts.sdb": "12c672bdc08639c0e395a95c3e8384b6694dadeab36167698f6abfc09701829e"
+  }
+}
