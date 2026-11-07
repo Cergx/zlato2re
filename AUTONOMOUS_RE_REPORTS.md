@@ -117,3 +117,21 @@ Iteration1760 closed the interval's static route with bounded negatives; no prod
 
 **Limits.** Static only; no runtime, no product change, no desktop attempt. The write-pattern negative is bounded to the pattern tried. Interval review is due.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1761, "iteration_id": "Iteration1761", "cycle_id": "RE-C169", "started_utc": "2026-11-07T05:36:47.521788+00:00"} -->
+
+<!-- re-report {"iteration": 1761, "iteration_id": "Iteration1761", "cycle_id": "RE-C169", "outcome": "research-only", "body_sha256": "5afbdcb8cefb5a9b5056c09f4d4dcb800dd4ad6749e8ff62bf0340dd71df7f14"} -->
+Iteration1761 followed the insert candidate and found a size mismatch that matters; no product change.
+
+**Insert helper.** `FUN_120a481c(this, id)` (`0x120a481c..0x120a48f5`, 218 bytes) returns the existing entry for `id` from the map at `this+8`, or creates one: operator new of **0x2c** bytes at `0x120a489f`, initializer `FUN_120a68a0`, then map set `FUN_120037c0` at `0x120a48d6`. Id `-1` returns null.
+
+**Entry type.** `FUN_120a68a0` initializes a 0x2c-byte object with vtables `0x1212ea98` (`[0]`), `0x1212ea9c` (`[+8]`) and `0x12127eb0` (`[+0x18]`), the id at `+4` and zeros at `+0xc`/`+0x10`/`+0x14`/`+0x1c`/`+0x20`/`+0x24`/`+0x28`.
+
+**Consequence.** That table stores 0x2c-byte objects, so it cannot be the structure whose fields `+0x38..+0x50` the requirement predicate compares. The predicate argument is a different record.
+
+**Call-site shape.** The virtual `+0x58` call at `0x120b2cb0` is made from proxy slot logic with two arguments — `push [edi+esi*2]` (an element of a 16-bit array) and `push [ebp+8]` — so the predicate is invoked with an item/slot identifier plus a record.
+
+**Next.** 1762 identifies the record the predicate actually reads and follows the `[ebp+8]` argument.
+
+**Limits.** Static only; no runtime, no product change, no desktop attempt. The 0x2c object is bound as a table entry type; its role is not yet named.
+<!-- /re-report -->

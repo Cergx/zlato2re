@@ -1,0 +1,31 @@
+{
+  "iteration": 1761,
+  "cycle_id": "RE-C169",
+  "revision": 3,
+  "kind": "insert helper and its 0x2c object bound; predicate call-site shape observed",
+  "recorded_utc": "2026-11-07T05:38:24Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1761
+  },
+  "status": "RESEARCH_ONLY_INSERT_HELPER",
+  "outcome": "research-only",
+  "product_change": "none",
+  "measured": {
+    "insert_helper": "FUN_120a481c(this, id) (0x120a481c..0x120a48f5, 218 bytes) returns the existing entry for id from the map at this+8, or creates one: operator new 0x2c bytes (0x120a489f), initializer FUN_120a68a0, then map set FUN_120037c0 (0x120a48d6). id -1 returns null",
+    "row_object": "FUN_120a68a0 initializes a 0x2c-byte object with vtables 0x1212ea98 ([0]), 0x1212ea9c ([+8]) and 0x12127eb0 ([+0x18]), the id at +4, and zero at +0xc/+0x10/+0x14/+0x1c/+0x20/+0x24/+0x28",
+    "consequence": "this table stores 0x2c-byte objects, so it cannot be the structure whose fields +0x38..+0x50 the requirement predicate compares; the predicate argument is a different record",
+    "predicate_call_site": "the virtual +0x58 call at 0x120b2cb0 is made from proxy slot logic with two arguments (push [edi+esi*2]; push [ebp+8]), the first being an element of a 16-bit array, so the predicate is invoked with an item/slot identifier plus a record"
+  },
+  "next_step": "1762: identify the record type the predicate actually reads at +0x38..+0x50 by following the [ebp+8] argument at the 0x120b2cb0 call site and the other +0x58 call sites that pass the same shape",
+  "desktop_required_so_far": false,
+  "limits": [
+    "Static only; no runtime, no product change, no desktop attempt.",
+    "The 0x2c object is bound as a table entry type; its role is not yet named."
+  ],
+  "harness_hashes": {
+    "funcat.log": "541be5d5c05c29b5462ba31ab363688e26d42b1c849b4532a2f7826e6b66f557",
+    "listing.log": "7054d5e4a826ef5d79ec2fd52bd813b923975a3c075bcbf12359725500202d81",
+    "listing2.log": "8f3808326f947a86602081528c6003f6c41872271b20e394f5ab0360ecaf491a",
+    "ctor.log": "d3ea86e7c06362f13ab6225e0e73a7770c8c2d9935d589657648990ec802eaf4"
+  }
+}
