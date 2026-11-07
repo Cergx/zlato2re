@@ -1,0 +1,92 @@
+{
+  "iteration": 1826,
+  "cycle_id": "RE-C179",
+  "revision": 1,
+  "kind": "required-input acquisition for one supported purchase: who populates merchant stock, and what the .inv row fields actually are",
+  "recorded_utc": "2026-11-07T22:05:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1826
+  },
+  "status": "REPORTED",
+  "outcome": "research-only",
+  "measured": {
+    "trade_panel_callers": {
+      "members_calling_RS_PassToTradePanel": 37,
+      "members_calling_RS_PersonAddItemToTrade_or_Remove": 0,
+      "method": "parse every packaged .cs and count tag-48 command nodes for 0x0700000D, 0x05000006 and 0x05000007",
+      "finding": "no authored dialogue script populates or empties the trade container; only the panel-opening request is authored",
+      "consequence": "merchant stock cannot come from dialogue-script Add/Remove calls, so the panel must read the person's own SEF inventory resource. This is consistent with C177's chain (inv009_armor_trader) but does NOT yet bind how the panel reads it, nor availability, quantity or price."
+    },
+    "p55_member": {
+      "member": "scripts\\dialogs\\l2_1\\l2_1.p55_korchma_trader1.d55.age.cs",
+      "nodes": 121,
+      "counts": {
+        "panel": 1,
+        "add": 0,
+        "remove": 0
+      },
+      "reading": "the exact C177 bound person carries only the panel request, so the purchase inputs come from the native panel plus the SEF inventory resource, not from the dialogue"
+    },
+    "inv_row_shape": {
+      "member": "scripts\\inventory\\inv009_armor_trader.inv",
+      "rows": 417,
+      "row_shape": "{'id': <technical item id>, 'nums': [five numbers]}",
+      "distinct_ids": 403,
+      "money_rows": "MON_1_0_1 appears 15 times, matching C177",
+      "sample_ids": [
+        "HLM_1_01_1",
+        "HLM_1_01_2",
+        "HLM_1_02_1",
+        "HLM_1_03_1"
+      ],
+      "distinct_numeric_tuples": 31,
+      "ratios_between_the_last_two_numbers": {
+        "2.0": "for example 500 -> 1000, 625 -> 1250, 785 -> 1570, 985 -> 1970, 1235 -> 2470, 1545 -> 3090",
+        "3.0": "for example 1 -> 3",
+        "6.0": "for example 1 -> 6"
+      },
+      "reading": "the last pair is consistently a multiple of the preceding value (2x, 3x or 6x), which is a candidate price relation — NOT a bound price, quantity or availability. The first three numbers also vary (1/10/100, 3/13/100, 6/16/100, 9/19/100).",
+      "correction_of_my_own_sampling": "a six-row print showed only MON_1_0_1 rows and briefly suggested every row was money; the full count is 403 distinct technical item ids and that impression was wrong"
+    },
+    "existing_native_leads_cited_not_reproduced": {
+      "source": "evidence/product-iteration-786.json",
+      "registration": [
+        {
+          "command": "RS_PersonAddItemToTrade",
+          "command_id": "0x05000006",
+          "callback": "0x140412A4"
+        },
+        {
+          "command": "RS_PersonRemoveItemToTrade",
+          "command_id": "0x05000007",
+          "callback": "0x14041400"
+        },
+        {
+          "command": "RS_PassToTradePanel",
+          "command_id": "0x0700000D",
+          "callback": "0x14041558"
+        }
+      ],
+      "recorded_semantics": "the add callback resolves the object selected by DAT_14089740, looks up a mapped item container using that object's +0x0C value, and calls FUN_1404CD28(container, DAT_14089748, DAT_14089750); when the helper returns an item object it changes its +0x18 dword from 0 to 1 or from nonzero to 2",
+      "relevance": "this is the runtime trade-container state machine (0/1/2), and it is the native path a purchase would use; it has not been reproduced or bound to the panel's stock and price reads in this iteration"
+    },
+    "not_acquired": [
+      "the exact native receiver behaviour of 0x14041558 beyond opening the panel",
+      "how the panel maps a SEF inventory row to an offered row, and what makes a row available",
+      "quantity semantics",
+      "the finite price derivation and all of its inputs",
+      "the Hero funds test",
+      "ownership transfer and debit order, and failure behaviour"
+    ]
+  },
+  "route_state": "C179's outcome is not yet reachable: one indispensable input chain (stock projection plus price derivation plus funds test) is still unbound. Nothing was implemented, no row was made buyable, and the floor stays 116.",
+  "limits": [
+    "Static command census over packaged .cs only; runtime container behaviour is cited from prior evidence, not reproduced.",
+    "The 2x/3x/6x ratio is an observation about the packaged data, not a price formula.",
+    "No product change and no native parity claim."
+  ],
+  "change_hashes": {
+    "runs/iteration1826-c179-purchase/trade-commands.json": "5373a0c4d99398dd5f031324d5d75e58281e45d800c4992e076e19ec0eb5d679"
+  },
+  "desktop_required": false
+}
