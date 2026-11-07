@@ -77,3 +77,23 @@ Iteration1768 recorded the scoped background proof; no product change.
 
 **Limits.** The sink and controls are the retained project harness; their results are background-process facts, not native-game evidence. No native map, discovery, travel or graphical parity claim.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1769, "iteration_id": "Iteration1769", "cycle_id": "RE-C170", "started_utc": "2026-11-07T07:23:32.609893+00:00"} -->
+
+<!-- re-report {"iteration": 1769, "iteration_id": "Iteration1769", "cycle_id": "RE-C170", "outcome": "partial", "body_sha256": "171ae5714c24f142f0176ae987d740829f4c0422d4337029c8bf968f8c2b4f33"} -->
+Iteration1769 closed the three r2 acceptance gaps with tests and a stream manifest.
+
+**Read neutrality.** `test_atlas_leaves_full_live_state_unchanged_around_each_read` compares the full `_transition_snapshot` before and after one `atlas` read at a closed boundary, repeats the comparison with a page open, and saves, reads across an atlas read and compares the checkpoint bytes.
+
+**Callable restoration and continuation.** `test_atlas_fault_restores_the_exact_callable_and_retries_then_continues` captures the bound `read`, injects a one-shot failure of the exact `sdb\user_interface.sdb` read, verifies the same child's identical `atlas` retry succeeds, identity-checks the restored callable, and shows authored continuation (page `7631`) in that child.
+
+**Streams and identities.** `runs/iteration1769-c170-gaps/streams.py` produced `manifest.json`: writer, reader and fault children each with pid, argv, cwd, return code, and byte counts plus sha256 for stdin, stdout and stderr (all clean); the consumed member's before/after digest is unchanged; the checkpoint identity is 2085 bytes with SHA-256 `48bcb76c…`.
+
+**Verification.** `tests/test_placed_terminal.py` runs **64 tests OK** (floor 62→64).
+
+**Environment note.** The untouched `test_dialogue_placement.py` reached 15 of 30 "ok" in about twenty minutes standalone and was stopped, so the earlier full-suite stall is corpus runtime rather than a deadlock and is unrelated to the atlas change.
+
+**Next.** 1770 is the interval's last start; the review then decides whether the r2 gaps are closed and the cycle can close.
+
+**Limits.** No native map, discovery or travel claim; the injected read failure remains a callable simulation inside a real ordinary process.
+<!-- /re-report -->

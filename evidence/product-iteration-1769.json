@@ -1,0 +1,108 @@
+{
+  "iteration": 1769,
+  "cycle_id": "RE-C170",
+  "revision": 2,
+  "kind": "the three r2 gaps closed: read neutrality, callable restoration + continuation, stream/identity manifest",
+  "recorded_utc": "2026-11-07T07:31:25Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1769
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "tests": [
+      "test_atlas_leaves_full_live_state_unchanged_around_each_read: at a closed boundary and again with a page open, the FULL _transition_snapshot is compared before/after one atlas read, and checkpoint bytes are saved, read across an atlas read and compared",
+      "test_atlas_fault_restores_the_exact_callable_and_retries_then_continues: the bound method read is captured, a one-shot fault refuses the exact sdb\\user_interface.sdb read, the SAME child retries atlas successfully, the restored callable is identity-checked, and authored continuation (page 7631) follows in that child"
+    ],
+    "floor": "test_placed_terminal 62 -> 64 (64 tests OK)"
+  },
+  "measured": {
+    "focused_suite": "python -m unittest tests.test_placed_terminal -> 64 tests OK",
+    "streams_manifest": {
+      "script": "runs/iteration1769-c170-gaps/streams.py",
+      "manifest": "runs/iteration1769-c170-gaps/manifest.json",
+      "all_clean": true,
+      "consumed_member": "sdb\\user_interface.sdb",
+      "member_unchanged": true,
+      "children": [
+        {
+          "name": "writer",
+          "pid": 12860,
+          "returncode": 0,
+          "stdout": {
+            "bytes": 3249,
+            "sha256": "f2a6a5317fd36fa8b36605898d35e13af66a70368b3bcd9d0ccfa39c89ce612e"
+          },
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdin": {
+            "path": "C:\\re\\zlato2re\\runs\\iteration1769-c170-gaps\\writer.in",
+            "bytes": 65,
+            "sha256": "cb4a99973f14c0194ff76564933a1702d3dcfc08720461a31edbfc41160999a7"
+          },
+          "cwd": "C:\\re\\zlato2re"
+        },
+        {
+          "name": "reader",
+          "pid": 17876,
+          "returncode": 0,
+          "stdout": {
+            "bytes": 16305,
+            "sha256": "ad99ae99e44ec978e564a9209afa5f80f2cdca8435c19d6d60ae588804e2c6cd"
+          },
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdin": {
+            "path": "C:\\re\\zlato2re\\runs\\iteration1769-c170-gaps\\reader.in",
+            "bytes": 102,
+            "sha256": "89cf6cf3655aa44e217856d410c7266074c6009a64bf64473773a0177565af0b"
+          },
+          "cwd": "C:\\re\\zlato2re"
+        },
+        {
+          "name": "fault",
+          "pid": 21796,
+          "returncode": 0,
+          "stdout": {
+            "bytes": 260,
+            "sha256": "581af85e88cdcc9c6e837ba506e5e5d2ecd10f97cc52608b2007b3e5488c4fde"
+          },
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdin": {
+            "path": "C:\\re\\zlato2re\\runs\\iteration1769-c170-gaps\\fault.in",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "cwd": "C:\\re\\zlato2re"
+        }
+      ],
+      "checkpoint": {
+        "path": "C:\\re\\zlato2re\\runs\\iteration1769-c170-gaps\\dest.json",
+        "bytes": 2085,
+        "sha256": "48bcb76c3599157aea4072bbba426577a241a2f9b2327bc4c5719b631c3397f1"
+      }
+    },
+    "placement_corpus_timing": "the untouched tests/test_dialogue_placement.py (30 tests) reached 15 of 30 \"ok\" in about twenty minutes standalone and was stopped, so the earlier full-suite stall is this corpus runtime rather than a deadlock and is unrelated to the atlas change"
+  },
+  "change_hashes": {
+    "tests/test_placed_terminal.py": "5443cd0e501e6c80ee35e3d4beb356718c4f90cb1192c923cd8a5820bfed6a44",
+    "tests/run_all.py": "2553c9ecfd0785bab008512192dec22e1beba0b970c8a1f71391440ee49f1e6c",
+    "runs/iteration1769-c170-gaps/streams.py": "9b6ec6a234d3c5bf7fd9a70f148f73c3a46d0be376a4f6d5e7123e77dcc7063a",
+    "runs/iteration1769-c170-gaps/manifest.json": "2b797cca51cd15309d6b91e2b0b278d53e97a62a8571f1d247b39db1f6540799",
+    "runs/iteration1769-c170-gaps/writer.stdout": "f2a6a5317fd36fa8b36605898d35e13af66a70368b3bcd9d0ccfa39c89ce612e",
+    "runs/iteration1769-c170-gaps/reader.stdout": "ad99ae99e44ec978e564a9209afa5f80f2cdca8435c19d6d60ae588804e2c6cd",
+    "runs/iteration1769-c170-gaps/fault.stdout": "581af85e88cdcc9c6e837ba506e5e5d2ecd10f97cc52608b2007b3e5488c4fde"
+  },
+  "next_step": "interval 0/2 of r2 has one start left before the review by 1770; the review decides whether the r2 gaps are closed and the cycle can close",
+  "desktop_required": false,
+  "limits": [
+    "No native map/discovery/travel claim; the injected read failure remains a callable simulation in a real ordinary process."
+  ]
+}

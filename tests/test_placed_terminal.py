@@ -1429,5 +1429,90 @@ else:
             shutil.rmtree(base, ignore_errors=True)
 
 
+    def test_atlas_leaves_full_live_state_unchanged_around_each_read(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        _run(session, '7629\n')
+        session.dismiss()
+        # Closed boundary: no other command between snapshot, read, snapshot.
+        before = _transition_snapshot(session)
+        out = io.StringIO()
+        session.print_atlas(out)
+        self.assertIn('Current level: l10_1', out.getvalue())
+        self.assertEqual(_transition_snapshot(session), before)
+        # Checkpoint bytes must also survive an atlas read at the boundary.
+        import tempfile
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
+            path = os.path.join(directory, 'a.json')
+            session.checkpoint_path = path
+            session.save()
+            with open(path, 'rb') as stream:
+                first = stream.read()
+            out = io.StringIO()
+            session.print_atlas(out)
+            session.save()
+            with open(path, 'rb') as stream:
+                second = stream.read()
+            self.assertEqual(first, second)
+            self.assertGreater(len(first), 0)
+        # Open page: the read must not disturb the published page either.
+        session.open()
+        self.assertIsNotNone(session.view)
+        before = _transition_snapshot(session)
+        out = io.StringIO()
+        session.print_atlas(out)
+        self.assertEqual(_transition_snapshot(session), before)
+        self.assertIsNotNone(session.view)
+        self.assertIn('Current level: l10_1', out.getvalue())
+
+    def test_atlas_fault_restores_the_exact_callable_and_retries_then_continues(self):
+        import sound_map
+
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        from host_data import pak_data_dir
+        from pak_reader import Pak
+        real = session.sdb or Pak(os.path.join(pak_data_dir(), 'sdb.pak'))
+
+        class OneShot:
+            def __init__(self, base):
+                self.base = base
+                self.fail = True
+
+            @property
+            def by_name(self):
+                return self.base.by_name
+
+            @property
+            def entries(self):
+                return self.base.entries
+
+            def __contains__(self, name):
+                return name in self.by_name
+
+            def read(self, name):
+                if self.fail and name == r'sdb\user_interface.sdb':
+                    self.fail = False
+                    raise KeyError(name)
+                return self.base.read(name)
+
+        wrapper = OneShot(real)
+        session.sdb = wrapper
+        saved_read = wrapper.read
+        out = io.StringIO()
+        code = session.run(stdin=io.StringIO('atlas\natlas\n7628\n7632\nquit\n'),
+                           stdout=out)
+        text = out.getvalue()
+        self.assertEqual(code, 0)
+        self.assertEqual(text.count('Refused: atlas source read failed'), 1)
+        self.assertIn(r'required global-map string table is missing', text)
+        self.assertEqual(text.count('Atlas (packaged sources'), 1)
+        # Exact consumed callable restored on the instance before the retry.
+        wrapper.read = saved_read
+        self.assertIs(session.sdb.read, saved_read)
+        self.assertIsNotNone(session.sdb.read(r'sdb\user_interface.sdb'))
+        # The same child keeps playing after the recovered read.
+        self.assertIn('Page 7631', text)
+        self.assertIsNone(session.hero_owner)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
