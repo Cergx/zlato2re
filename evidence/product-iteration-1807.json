@@ -1,0 +1,156 @@
+{
+  "iteration": 1807,
+  "cycle_id": "RE-C174",
+  "revision": 1,
+  "kind": "final ID-route capture with explicit ID-selection before/after boundary objects, pre-command restoration and environment identity",
+  "recorded_utc": "2026-11-07T13:28:48Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1807
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "measured": {
+    "child": {
+      "pid": 5384,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-m",
+        "replay.placed_terminal",
+        "--level",
+        "l10_1",
+        "--x",
+        "210",
+        "--y",
+        "125"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "stdin": {
+        "bytes": 366,
+        "sha256": "9bb85b916db0214cf76a0c3f3bdf420901c37152c94c5e1a182fcb00ca47a7a3"
+      },
+      "stdout": {
+        "bytes": 10884,
+        "sha256": "6aa648b5b2b1236a2ec0cfcca9d0b2cb976ec8f6dac9149915f5556f9a1d5018"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "attempt_log_created": false,
+      "checkpoint_files": []
+    },
+    "environment": {
+      "ORCA_WSL_HOSTS_GATE_STATE": "closed",
+      "PYTHONIOENCODING": "utf-8",
+      "PYTHONPATH": "C:\\re\\zlato2re\\runs\\iteration1807-c174-final\\observe",
+      "PYTHONUNBUFFERED": "1",
+      "PYTHONUSERBASE": "C:\\Users\\serfe\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\local-packages",
+      "PYTHONUTF8": "1",
+      "SYSTEMROOT": "C:\\WINDOWS"
+    },
+    "overrides_applied": {
+      "PYTHONPATH": "C:\\re\\zlato2re\\runs\\iteration1807-c174-final\\observe",
+      "CLI_FAULT_PAGE": "7741",
+      "ATOMIC_DESKTOP_LOG": "C:\\re\\zlato2re\\runs\\iteration1807-c174-final\\attempts.log"
+    },
+    "no_root_override": true,
+    "id_boundaries": {
+      "selected": [
+        {
+          "person": "L10.P540_Turbernian_Commander",
+          "page": 7807
+        },
+        {
+          "person": "L10.P543_Anarchists_Agent",
+          "page": 7741
+        },
+        {
+          "person": "L10.P543_Anarchists_Agent",
+          "page": 7741
+        }
+      ],
+      "refusals": [
+        {
+          "person_id": "L0.P000_None",
+          "error": "no packaged speaker with person id L0.P000_None at l10_2",
+          "unchanged": true
+        },
+        {
+          "person_id": "L10.P540_Turbernian_Commander",
+          "error": "no packaged speaker with person id L10.P540_Turbernian_Commander at l10_2",
+          "unchanged": true
+        },
+        {
+          "person_id": "L0.P728_bandit4",
+          "error": "person id L0.P728_bandit4 is ambiguous at l10_2: 3 placements (17,260), (137,194), (235,269)",
+          "unchanged": true
+        },
+        {
+          "person_id": "L10.P543_Anarchists_Agent",
+          "error": "speaker transition refused: publication failed: injected ordinal publication failure",
+          "unchanged": true
+        }
+      ]
+    },
+    "recovery": {
+      "publication_refusal": "publication failed: injected ordinal publication failure",
+      "restored_command": "speaker L10.P543_Anarchists_Agent",
+      "restored_identity": true,
+      "restored_equals_precommand": true,
+      "fault_inflight_differs": true
+    },
+    "route": {
+      "pages": [
+        7807,
+        7807,
+        8390,
+        7741,
+        7750,
+        7748,
+        7741
+      ],
+      "money_1000": 1,
+      "money_995": 1,
+      "agent_effect_once": true
+    },
+    "stability": {
+      "product_code_unchanged": true,
+      "paks_unchanged": true,
+      "sink_unchanged": true,
+      "config_unchanged": true,
+      "observer_unchanged": true
+    },
+    "controls": {
+      "all_guarded": true,
+      "one_independent_attempt_per_control": true
+    },
+    "verification": {
+      "ok": true,
+      "failures": [],
+      "id_selected": [
+        "L10.P540_Turbernian_Commander",
+        "L10.P543_Anarchists_Agent",
+        "L10.P543_Anarchists_Agent"
+      ],
+      "id_refusals": 4,
+      "pak_reads": 1499,
+      "file_reads": 14,
+      "calls": 3483
+    }
+  },
+  "change_hashes": {
+    "runs/iteration1807-c174-final/observe/sitecustomize.py": "f690e4ab10247d58d786f755a480fb608f602ddc30e841bc838bbc5cc44abb96",
+    "runs/iteration1807-c174-final/run.py": "48ece06fc4df60499c4f550921085c8157ca8c9c4f957889f82b533a0144e4e0",
+    "runs/iteration1807-c174-final/verify.py": "781bbeff37d1a8df63c12d2f229b48fa831ad5e8ba35935b1d3defc86112d3c5",
+    "runs/iteration1807-c174-final/manifest.json": "b9892e2a3bb852243fa455ef96bfea1855da36e75fa9b225e85eaf6bf440a5d0",
+    "runs/iteration1807-c174-final/verify.json": "829fbead11a85411f09697d25c7164efdbb61add1a68b0a181142d670165a755",
+    "runs/iteration1807-c174-final/controls.json": "b8d828f6632e3a28552a7747cb352100a7888915c8e67759de5ca5101fea96c6"
+  },
+  "next_step": "interval 3/3 spent; the mandatory review by 1807 decides the disposition",
+  "desktop_required": false,
+  "limits": [
+    "PORT_ONLY; the refusal is reached inside the real transactional selector and restoration happens at readline before the retry is parsed."
+  ]
+}

@@ -39,3 +39,19 @@ Iteration1806 ran one ordinary child through the ID interface and the commander/
 
 **Limits.** PORT_ONLY; the refusal is reached inside the real transactional selector; restoration happens at `readline` before the retry is parsed.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1807, "iteration_id": "Iteration1807", "cycle_id": "RE-C174", "started_utc": "2026-11-07T13:27:49.187310+00:00"} -->
+
+<!-- re-report {"iteration": 1807, "iteration_id": "Iteration1807", "cycle_id": "RE-C174", "outcome": "partial", "body_sha256": "a614964f563ea7faf30f550463735efcd606a0aa60a26d719ffbe615cfea074f"} -->
+Iteration1807 ran the final ID-route capture with explicit ID-selection boundary objects.
+
+**ID boundaries.** `id-selected` for commander 7807 and agent 7741 (plus reselect), and four `id-refused` rows (unknown, stale cross-level, real ambiguous, faulted agent selection), each with **before==after** — the pre-command state is unchanged.
+
+**Recovery.** The publication refusal's in-flight object differs from the pre-command object; the exact callable was restored at `readline` (`restored_identity=True`, restored snapshot equals the pre-command object) before the identical `speaker L10.P543_Anarchists_Agent` retry, which published 7741 and was followed by 7750 (995 + agent effect once) and 7748.
+
+**Delivery.** The environment population is captured (PYTHON*/PYTHONPATH keys; no ZLATO2RE_* root override), pre/post product/pak/sink/config/observer stability holds, the retained controls are 11/11 guarded with one attempt each, and the independent verifier recomputed all digests (1,499 pak reads, 14 file reads, 3,483 ordered calls) with zero failures (`runs/iteration1807-c174-final`).
+
+**Next.** The interval is 3/3 spent; the mandatory review by 1807 decides the disposition.
+
+**Limits.** PORT_ONLY; the refusal is reached inside the real transactional selector and restoration happens at `readline` before the retry is parsed.
+<!-- /re-report -->

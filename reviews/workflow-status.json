@@ -5,7 +5,12 @@
     "id": "RE-C173-r4-to-RE-C174",
     "receipt": "reviews/transitions/RE-C173-r4-to-RE-C174.receipt.json"
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C174",
+    "reason": "interval 3/3 of RE-C174 r1: exact ID selection, one ordinary commander/agent route, ID before/after refusals, pre-command restoration, environment and stability identities plus 11/11 controls are evidenced — extend, revise or close",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
