@@ -47,6 +47,62 @@ def _transition_snapshot(session):
     }))
 
 
+def _json_inputs(inputs):
+    """The session inputs in JSON shape; person sets become sorted names."""
+    shaped = {}
+    for name, value in inputs.items():
+        if isinstance(value, dict):
+            shaped[name] = {
+                key: (sorted(item) if isinstance(item, (set, frozenset)) else item)
+                for key, item in value.items()}
+        elif isinstance(value, (set, frozenset)):
+            shaped[name] = sorted(value)
+        else:
+            shaped[name] = value
+    return json.loads(json.dumps(shaped, default=repr))
+
+
+def _whole_transition_snapshot(session):
+    """Freeze transition state and the live inputs used by the evaluator."""
+    snapshot = _transition_snapshot(session)
+    snapshot['script_owners'] = {person: dict(rows)
+                                 for person, rows in session.script_owners.items()}
+    snapshot['session_inputs'] = _json_inputs(session.session)
+    snapshot['session_values'] = session.session_values()
+    snapshot['invocation_identity'] = session.invocation_identity
+    snapshot['level'] = session.level
+    snapshot['target'] = session.target
+    snapshot['area_key'] = session.area_key
+    snapshot['seed'] = session.seed
+    snapshot['allow_journey'] = session.allow_journey
+    snapshot['save_rows'] = session.rows
+    snapshot['save_counts'] = session.counts
+    snapshot['live_item_counts'] = dict(session._live_item_counts())
+    return json.loads(json.dumps(snapshot))
+
+
+def _raw_ally_page(phrase_key):
+    """The raw evaluated-page shape for ONE authored ally order.
+
+    API shape only, not a packaged page and no native claim: `phrase_key` None
+    is a page that ends the conversation, any other key publishes that page.
+    The single `RS_ALLY_CMD` targets the admitted companion and asks for the
+    native zero-order case (`CMD_ALLY_DO_NOT_FIGHT`), whose decision is the
+    bounded native-backed FLEE branch. Every other effect family is absent, so
+    the ally-only effects-presence predicate in `open_placed_dialogue` is
+    exactly what decides whether the no-page shape becomes a `placed_close`.
+    """
+    from cs_dialogue import RS_ALLY_CMD
+
+    return {'phrase_key': phrase_key,
+            'reply_keys': (),
+            'selectable_keys': (),
+            'lines': (),
+            'policy_commands': ({'command_id': RS_ALLY_CMD,
+                                 'person': 'L2_1.P143_Zemfira',
+                                 'policy': 'CMD_ALLY_DO_NOT_FIGHT'},)}
+
+
 class PlacedTerminalTest(unittest.TestCase):
     def test_the_authored_page_opens_and_shows_its_lines(self):
         session = _session()
@@ -2568,24 +2624,100 @@ else:
         self.assertEqual(session.policy_state.flag_of('L2_1.P143_Zemfira'), None)
 
     def test_ally_only_entry_and_no_page_effects_install(self):
+        """A raw API fixture reaches the real entry and no-page builders."""
+        import placed_dialogue
+
+        name = 'L2_1.P143_Zemfira'
+        for phrase, kind in ((4512, 'placed_dialogue'), (None, 'placed_close')):
+            with self.subTest(phrase=phrase):
+                session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+                with patch.object(placed_dialogue, 'placed_dialogue_page',
+                                  return_value=_raw_ally_page(phrase)):
+                    result = session.open()
+                self.assertEqual(result['kind'], kind)
+                self.assertEqual(session.policy_state.stored(),
+                                 {'policies': {name: 0}, 'flags': {name: 1}})
+                self.assertEqual(session.policy_result['readback'], 'NO_POLICY')
+                self.assertEqual(session.policy_result['decision'], 'FLEE')
+                if phrase is None:
+                    self.assertFalse(session.delivery.active)
+
+    def test_entry_publication_refusal_restores_the_callable_and_installs_once(self):
+        import placed_dialogue
+        import placed_session
+
         session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
-        entry = session._evaluate({'LastPhrase': 4394.0, 'LastAnswer': 4462.0})
-        self.assertEqual(entry['phrase_key'], 4512)
-        session.open()
-        session.dismiss()
-        session._evaluate = lambda overrides: entry
-        page = session.open()
-        self.assertEqual(page['phrase_key'], 4512)
+        original_publish = session.publish
+        original_policy = session.policy_state
+        apply_policy = placed_session.apply_policy_command
+        prepared = []
+
+        def prepare(*args, **kwargs):
+            result = apply_policy(*args, **kwargs)
+            prepared.append(result)
+            return result
+
+        with patch.object(placed_dialogue, 'placed_dialogue_page',
+                          return_value=_raw_ally_page(4512)), \
+                patch.object(placed_session, 'apply_policy_command', prepare):
+            with patch.object(session, 'publish',
+                              side_effect=RuntimeError('injected entry publication')) as fault:
+                before = _whole_transition_snapshot(session)
+                with self.assertRaisesRegex(PlacedSessionRefused, 'publication failed'):
+                    session.open()
+                self.assertEqual(_whole_transition_snapshot(session), before)
+                self.assertIs(session.policy_state, original_policy)
+                self.assertEqual(len(prepared), 1)  # privately prepared, not installed
+            self.assertEqual(fault.call_count, 1)
+            self.assertIs(session.publish, original_publish)
+            self.assertEqual(_whole_transition_snapshot(session), before)
+            result = session.open()
+
+        self.assertEqual(result['kind'], 'placed_dialogue')
+        self.assertEqual(len(prepared), 2)
+        self.assertIs(session.policy_state, prepared[1][0])
+        self.assertIsNot(session.policy_state, prepared[0][0])
         self.assertEqual(session.policy_state.policy_of('L2_1.P143_Zemfira'), 0)
-        close = json.loads(json.dumps(entry))
-        close.update({'kind': 'placed_close', 'phrase_key': None,
-                      'reply_keys': (), 'lines': ()})
-        closed = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
-        closed._evaluate = lambda overrides: close
-        result = closed.open()
-        self.assertIsNotNone(result)
+
+    def test_no_page_retirement_refusal_restores_receive_and_installs_once(self):
+        import placed_dialogue
+        import placed_session
+        from interaction import DialoguePresentation
+
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        original_receive = DialoguePresentation.receive
+        original_policy = session.policy_state
+        apply_policy = placed_session.apply_policy_command
+        prepared = []
+
+        def prepare(*args, **kwargs):
+            result = apply_policy(*args, **kwargs)
+            prepared.append(result)
+            return result
+
+        with patch.object(placed_dialogue, 'placed_dialogue_page',
+                          return_value=_raw_ally_page(None)), \
+                patch.object(placed_session, 'apply_policy_command', prepare):
+            with patch.object(DialoguePresentation, 'receive',
+                              return_value='REJECTED_CLEAR') as fault:
+                before = _whole_transition_snapshot(session)
+                with self.assertRaisesRegex(PlacedSessionRefused,
+                                            'retirement did not clear'):
+                    session.open()
+                self.assertEqual(_whole_transition_snapshot(session), before)
+                self.assertIs(session.policy_state, original_policy)
+                self.assertEqual(len(prepared), 1)  # privately prepared, not installed
+            self.assertEqual(fault.call_count, 1)
+            self.assertIs(DialoguePresentation.receive, original_receive)
+            self.assertEqual(_whole_transition_snapshot(session), before)
+            result = session.open()
+
         self.assertEqual(result['kind'], 'placed_close')
-        self.assertEqual(closed.policy_state.policy_of('L2_1.P143_Zemfira'), 0)
+        self.assertFalse(session.delivery.active)
+        self.assertEqual(len(prepared), 2)
+        self.assertIs(session.policy_state, prepared[1][0])
+        self.assertIsNot(session.policy_state, prepared[0][0])
+        self.assertEqual(session.policy_state.policy_of('L2_1.P143_Zemfira'), 0)
 
     def test_order_then_authored_removal_keeps_noncurrent_order_and_save_refuses(self):
         session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
