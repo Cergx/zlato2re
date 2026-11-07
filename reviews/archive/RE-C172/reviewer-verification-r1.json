@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C172",
+  "revision": 1,
+  "decision": "extend_budget",
+  "acceptance_met": false,
+  "scope": "Read-only retained artifact/accounting/hash inspection; no product/test/build/desktop execution",
+  "workflow_status_observed": "review_pending",
+  "preserved_iterations": [
+    1785,
+    1786,
+    1787
+  ],
+  "canonical_outcomes": [
+    {
+      "iteration": 1785,
+      "iteration_id": "Iteration1785",
+      "cycle_id": "RE-C172",
+      "outcome": "partial",
+      "body_sha256": "8b4d1e6cf8d4e494ba84c6fc78a9ae29d6556473b68022220ee1b5d9425b4abd"
+    },
+    {
+      "iteration": 1786,
+      "iteration_id": "Iteration1786",
+      "cycle_id": "RE-C172",
+      "outcome": "partial",
+      "body_sha256": "b93f969e2f839e6210b2289490e96b5c21ee81be217a9a605fec3d7fd6182698"
+    },
+    {
+      "iteration": 1787,
+      "iteration_id": "Iteration1787",
+      "cycle_id": "RE-C172",
+      "outcome": "partial",
+      "body_sha256": "578d1206b9303acc785b5a598c709a5688fd7fcdc776daa0d0eec84631846e41"
+    }
+  ],
+  "observed_files": {
+    "runs/iteration1785-c172-saveas/route.out": {
+      "bytes": 2670,
+      "sha256": "e91abcfa8ca58c89df4161c7b5087901bdd752b26e3530ed91ab33dac51edd9f"
+    },
+    "runs/iteration1786-c172-branches/writer.in": {
+      "bytes": 200,
+      "sha256": "13fb582fdb9de2c8213360b91b830e00a479b03c2886e08537ca0e6ca85e9446"
+    },
+    "runs/iteration1786-c172-branches/writer.out": {
+      "bytes": 6237,
+      "sha256": "adbe7dfc41a26ce4c76cb0b54a28921e130c9eb0703457314be94b1b023011a4"
+    },
+    "runs/iteration1786-c172-branches/writer.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/iteration1786-c172-branches/loaderA.out": {
+      "bytes": 3792,
+      "sha256": "68b02e7a078c0824263b8f6142d21be637c73ce2b4ec63416a13c4ec0a3d2e1e"
+    },
+    "runs/iteration1786-c172-branches/loaderA.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/iteration1786-c172-branches/loaderB.out": {
+      "bytes": 3916,
+      "sha256": "dd130b678049b22ab24f7e14b563152f3f402f34049354388140e2617fcb6f36"
+    },
+    "runs/iteration1786-c172-branches/loaderB.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/iteration1787-c172-reader/readerD.out": {
+      "bytes": 4138,
+      "sha256": "8335272e2bcf8ca5621afefddf3a03f324dd1dcb76a14d19e9b7704f2c316fc6"
+    },
+    "runs/iteration1787-c172-reader/readerD.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/iteration1787-c172-reader/child.out": {
+      "bytes": 2203,
+      "sha256": "9f4a70bd53ae05f64319c28ae0d32fb06dfec25a18c80a115d1ef2aeadbffa55"
+    },
+    "runs/iteration1787-c172-reader/fault_child.py": {
+      "bytes": 5412,
+      "sha256": "aa28ab9012f5aa924b2140e27e7fe9ada1363138794f1a607ee381bf3f48d03c"
+    },
+    "runs/iteration1787-c172-reader/fault.out": {
+      "bytes": 387,
+      "sha256": "ab8964a7ed8eef2f4f1b5f46a21e1744f527ec3ae2ed7b991e1f22cae8e98cbe"
+    },
+    "runs/iteration1787-c172-reader/fault.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/iteration1787-c172-reader/manifest.json": {
+      "bytes": 1160,
+      "sha256": "127794a1280040d398565163d83215b9da4574541e9f910890eb5e9f6ce43093"
+    },
+    "runs/iteration1786-c172-branches/A.json": {
+      "bytes": 1583,
+      "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+    },
+    "runs/iteration1786-c172-branches/B.json": {
+      "bytes": 2056,
+      "sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9"
+    },
+    "runs/iteration1786-c172-branches/C.json": {
+      "bytes": 1583,
+      "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+    },
+    "runs/iteration1787-c172-reader/D.json": {
+      "bytes": 2056,
+      "sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9"
+    },
+    "runs/iteration1787-c172-reader/D2.json": {
+      "bytes": 1583,
+      "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+    }
+  },
+  "branch_relations": {
+    "A_equals_C_equals_D2": true,
+    "B_equals_D": true
+  },
+  "acceptance": {
+    "1": "supported",
+    "2": "partial: writer never loads either branch; item and full boundary pairs absent",
+    "3": "functional distinct readers and continuation supported; joined pre-action semantic/identity envelope partial",
+    "4": "partial snapshot and discarded state objects, synthetic fault stdin, immediate file pairs and complete identity/sink-control proof missing"
+  },
+  "unchanged_before_review": {
+    "AUTONOMOUS_RE_STATE.md": "ac108ad4d0c3a84a6b0acc6311756bb4c79d63799ae16c46242d2e0e00921fb1",
+    "reviews/workflow-status.json": "2743bd740913d07d7ef7d271c39229fb9894656900538a3c888114b2d377a506",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "ef6fdb56819d8d2c1bd5289738cee052cbe3988668a85a564bd2584d95c66751",
+    "replay/placed_terminal.py": "28dbf9fd10ee51f7dbd690a3c4270bb3ea23fb411f3f2f366eaedea3c6ecfb2b",
+    "replay/placed_session.py": "e2147de75fb05f8bf6e3c4833e66818975a56782cb64cac200169ed3781c8693",
+    "replay/placed_checkpoint.py": "fd6f113e3b9ebccc98301ae5594afbfcd05a522746f1a804da62a1f4f40a3ae2",
+    "tests/test_placed_terminal.py": "16bc4755c31a732ddba91a3168da2edbd511ce809a795e45b6189483f7305b58",
+    "tests/run_all.py": "04dfb4ed4138b2f9ba1ffc10ffb1221c7bd91ab768c52f2f3b3831d5d4767b3c",
+    "evidence/product-iteration-1785.json": "a0e1ecfe0da4cc40165e96b60842d9220953085557abf71498c53e0513914499",
+    "evidence/product-iteration-1786.json": "8972fdcdfc993b48a43207eb18551be21f4bb842ca082715dba4e583c3cc3eec",
+    "evidence/product-iteration-1787.json": "734ad9271b470ac9c82dcb7a03a0e24b5ce61e1243d76d15d7fc06d912ea642b"
+  },
+  "recorded_utc": "2026-11-07T10:56:05.094466+00:00"
+}

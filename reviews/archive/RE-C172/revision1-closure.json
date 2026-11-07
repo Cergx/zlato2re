@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C172",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded_revision",
+  "decision": "extend_budget",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1784,
+  "old_review_baseline": 1784,
+  "review_baseline": 1787,
+  "old_review_budget": 3,
+  "review_budget": 3,
+  "cycle_hard_max": 10,
+  "cycle_started_iterations": 3,
+  "cycle_started_iteration_ids": [
+    1785,
+    1786,
+    1787
+  ],
+  "iteration_range": [
+    1785,
+    1787
+  ],
+  "old_interval_iterations": 3,
+  "new_interval_iterations": 0,
+  "durable_starts": [
+    {
+      "iteration": 1785,
+      "iteration_id": "Iteration1785",
+      "cycle_id": "RE-C172",
+      "started_utc": "2026-11-07T10:26:29.901205+00:00"
+    },
+    {
+      "iteration": 1786,
+      "iteration_id": "Iteration1786",
+      "cycle_id": "RE-C172",
+      "started_utc": "2026-11-07T10:39:24.539083+00:00"
+    },
+    {
+      "iteration": 1787,
+      "iteration_id": "Iteration1787",
+      "cycle_id": "RE-C172",
+      "started_utc": "2026-11-07T10:45:52.145141+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1785,
+      "iteration_id": "Iteration1785",
+      "cycle_id": "RE-C172",
+      "outcome": "partial",
+      "body_sha256": "8b4d1e6cf8d4e494ba84c6fc78a9ae29d6556473b68022220ee1b5d9425b4abd"
+    },
+    {
+      "iteration": 1786,
+      "iteration_id": "Iteration1786",
+      "cycle_id": "RE-C172",
+      "outcome": "partial",
+      "body_sha256": "b93f969e2f839e6210b2289490e96b5c21ee81be217a9a605fec3d7fd6182698"
+    },
+    {
+      "iteration": 1787,
+      "iteration_id": "Iteration1787",
+      "cycle_id": "RE-C172",
+      "outcome": "partial",
+      "body_sha256": "578d1206b9303acc785b5a598c709a5688fd7fcdc776daa0d0eec84631846e41"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C172/task-plan-r1.md",
+      "sha256": "01a84f4db7fd9a99c41c3da01700435ca4447f9f43a39a5c41da36a7ccbd8daa"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C172/iteration-reports-before-r2.md",
+      "sha256": "45bc45307c5fcf16cddbbe26f603d6ba419640b3c28c100936aa75205e115ecd"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C172/global-plan-before-r2.md",
+      "sha256": "2814eda77667232742f3db8dbfe260c2e79a20ed2e98d7305b6b5d16472f76c3"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C172/user-actions-before-r2.md",
+      "sha256": "ebd3fd4802c90a7675bd6f61464543c9f72b94aa79600de3b6c57b7a5c2c7cb5"
+    }
+  ],
+  "review_path": "reviews/review-RE-C172-r1.md",
+  "review_sha256": "1e02e340e08cc6456bc2904a4a17c1a016a3f7e3ac3a8b7129a5e4a0a17d4603",
+  "audit_path": "reviews/archive/RE-C172/reviewer-verification-r1.json",
+  "audit_sha256": "8d670496c0afeed846be64a192d63144116a82b6cda1c52d56783bef22cb86f3",
+  "report_reset": false,
+  "reporter_required": false,
+  "remaining": "Same-writer ordinary loads/all read-only consumers; immediate complete live/file pairs; actual raw stdin and complete scoped canonical-child/source/module/observer/sink identity and controls.",
+  "recorded_utc": "2026-11-07T10:56:05.094466+00:00"
+}

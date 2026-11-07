@@ -1,3 +1,17 @@
+# Autonomous RE global plan (2026-11-07 — RE-C172 r1 reviewed → SAME OPEN r2)
+
+**extend_budget; acceptance_met:false; cycle_closed:false; project_complete:false.** Three canonical PARTIAL starts1785–1787 preserved, cycle3/10, spent interval3/3. Same outcome/all four original groups; r2/G5/N3 baseline1784/review1787,new interval0/3,next1788/by1790. No REPORTS reset, cycle rename or reporter.
+
+Ordinary `save [<path>]` is implemented with guarded success-only adoption and spaced destinations. Actual writer12848 earns A1583 bytes/money1000+one532 and B2056 bytes/money995+agent5. Distinct readers load A/B; Save As C and bare Save keep A/B unchanged. Ordinary reader21340 continues A via authored travel/P543/7742 and saves D byte-identical to B. Fault child19584 reaches a real owner-writer refusal, snapshots before exact callable restoration, retries in ONE run and saves D2 byte-identical to A; restoration order is supported.
+
+Acceptance remains partial: writer.in never Loads A/B before quit; separate loader sessions do not fill same-writer matrix, and `item`/complete immediate pairs are missing. Fault snapshot omits presentation/last reply/clear header/party and full evaluation inputs; only equality boolean persists. A/B identities are before/after run, not immediate refusal/retry pairs. Test helper additionally omits script_owners/invocation/session inputs. Fault commands are synthetic RestoringStdin SCRIPT, not retained OS stdin; child lacks complete scoped source/module/cache/environment/observer/sink identity and affirmative loaded-sink/control binding. Missing attempts log is not zero-attempt proof. No product defect established; do not weaken original acceptance.
+
+Extend the sound route, repair one complete ordinary-process observer, then join ONE writer's earned branches/Loads/all four read-only consumers/Save As and distinct readers' pre-action semantics/continuation with immediate complete refusal/recovery/file/identity capture. No mandatory split, new profile/slot framework, companion/atlas finalizer, broad census or desktop retry. Repeated subset-boolean/count capture is an observed bottleneck; optimization UNMEASURED. Parent focused87 retained;949 OK/8 skipped predates C172, not final-tree certification. Reviewer runs no product/tests/build/desktop work.
+
+Review reviews/review-RE-C172-r1.md; verbatim r1 plan/full reports, owner snapshots, offline hash/accounting audit and revision1-closure under reviews/archive/RE-C172/. Recovery/ready receipts reviews/transitions/RE-C172-r1-to-r2*. Parent independently verifies authentic bridge and verify-revision, aligns sole STATE/NEXT then revise, NOT activate. Stable LOOP/STATE/status/RESULTS_RU/product/tests/evidence unchanged by reviewer. No reporter input.
+
+BACKGROUND ONLY; desktop terminally paused; mode/STOP/pause/owner/roles/standing authorization unchanged. C170/C171 PARTIAL; C166/C168/C169 BLOCKED and C157/C158/C162 PARTIAL unchanged. Project incomplete. UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled. Сейчас помощь пользователя не требуется.
+
 # Autonomous RE global plan (2026-11-07 — RE-C171 finalr3 CLOSED PARTIAL — DISTINCT RE-C172 selected)
 
 **close_partial; acceptance_met:false; cycle_closed:true; project_complete:false.** Ten unique starts/canonical PARTIAL1775–1784,10/10,final interval1782–1784=3/3,zero unused starts. Late-recorded1776 and all prior revision archives remain intact. At the hard ceiling no extension, fourth interval or renamed companion finalizer is available.
