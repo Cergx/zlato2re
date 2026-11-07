@@ -2,17 +2,12 @@
   "schema": 1,
   "active_cycle": "RE-C171",
   "last_transition": {
-    "id": "RE-C171-r1-to-r2",
-    "receipt": "reviews/transitions/RE-C171-r1-to-r2.json",
+    "id": "RE-C171-r2-to-r3",
+    "receipt": "reviews/transitions/RE-C171-r2-to-r3.json",
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C171",
-    "reason": "interval 3/3 of RE-C171 r2: persisted native result, shared publication boundary with byte-identical file, per-child consumed-source attribution, restart roster semantics and refusal edges are evidenced; extend, revise or close",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -26,24 +21,27 @@
   "reporting": null,
   "last_review": {
     "cycle_id": "RE-C171",
-    "revision": 1,
-    "review_path": "reviews/review-RE-C171-r1.md",
-    "receipt": "reviews/transitions/RE-C171-r1-to-r2.json",
-    "disposition": "reviews/archive/RE-C171/revision1-closure.json",
+    "revision": 2,
+    "review_path": "reviews/review-RE-C171-r2.md",
+    "receipt": "reviews/transitions/RE-C171-r2-to-r3.json",
+    "disposition": "reviews/archive/RE-C171/revision2-closure.json",
     "status": "resolved",
     "resolved_by": "default",
     "agent_id": null,
     "decision": "revise_approach",
     "authorized": {
-      "revision": 2,
+      "revision": 3,
       "review_budget": 3,
-      "review_baseline": 1778,
+      "review_baseline": 1781,
       "cycle_hard_max": 10,
       "starts_preserved": [
         1775,
         1776,
         1777,
-        1778
+        1778,
+        1779,
+        1780,
+        1781
       ]
     }
   }

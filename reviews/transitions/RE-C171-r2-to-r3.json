@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C171-r2-to-r3",
+  "cycle_id": "RE-C171",
+  "next_cycle": "RE-C171",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 2,
+  "next_revision": 3,
+  "baseline_iteration": 1774,
+  "old_review_baseline": 1778,
+  "review_baseline": 1781,
+  "old_review_budget": 3,
+  "review_budget": 3,
+  "cycle_hard_max": 10,
+  "cycle_started_iterations": 7,
+  "preserved_iterations": [
+    1775,
+    1776,
+    1777,
+    1778,
+    1779,
+    1780,
+    1781
+  ],
+  "iteration_range": [
+    1775,
+    1781
+  ],
+  "outcomes": {
+    "partial": [
+      1775,
+      1776,
+      1777,
+      1778,
+      1779,
+      1780,
+      1781
+    ],
+    "completed": [],
+    "failed": [],
+    "interrupted": [],
+    "research-only": []
+  },
+  "old_interval_starts_consumed": 3,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1782,
+  "review_after_iteration": 1784,
+  "review_path": "reviews/review-RE-C171-r2.md",
+  "review_sha256": "e5e3fefaa59afba5114889a12fe6ce3e81ec5aeea5ed81706003a0cd3166a1c3",
+  "disposition_path": "reviews/archive/RE-C171/revision2-closure.json",
+  "disposition_sha256": "f7afafc448fbffce7cd5c2511abf63d56b69a9323875eb1e8000fcbd56670680",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C171/task-plan-r2.md",
+      "sha256": "a65b513da0f662dbe3f8dd47a56efb744f30ded99548be982e44fe58adeacff2"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C171/iteration-reports-before-r3.md",
+      "sha256": "9c03266dc4a6b51353d5c4701d3d4ef1505a455d7dea4429fc63cde3dc583370"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C171/revision2-closure.json",
+      "sha256": "f7afafc448fbffce7cd5c2511abf63d56b69a9323875eb1e8000fcbd56670680"
+    }
+  ],
+  "owner_snapshot_archives": [
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C171/global-plan-before-r3.md",
+      "sha256": "0e09c2cfd27fedca1d5f5a71d6e7b206e6a496f049b8320db5df13f12a9557b5"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C171/user-actions-before-r3.md",
+      "sha256": "ff5c869f2e6c1a417d55237e160fb98c488963c6224f35c7d47c3ecec7559e9d"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C171-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "4b7c26a7ed558dedddeae9ba706fdaea01b46ea5762cc71664207b8c4ba89d54",
+  "audit_path": "reviews/archive/RE-C171/reviewer-verification-r2.json",
+  "audit_sha256": "fe2946e7d163895328c94c993628d8647d5dfd3bf1640275156fd27b3f9f0920",
+  "next_plan_sha256": "f14a51eec93a677a64018d99acb32ae492f08d01d044c64d7e419fda5955c5b9",
+  "global_plan_sha256": "33dc574f06d9b4cf05a47767467125535636c058ee3c643eed02eb95f9f8ae77",
+  "user_actions_sha256": "b314031d73ea65fb671a84681ba6da97b0ce67a9d8f7a64ba4f4eb03b14b9cf2",
+  "reports_sha256": "509f122e335c173738a9c368f482a60b9ad7888cecd67ea8b00cbcd942d6d65d",
+  "history_sha256": "93e6da283aa6c00fc2cf6b14f265c237c632e4a582f7852e942cd1cd42e909d4",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "recommended_state_alignment": {
+    "iteration": 1781,
+    "cycle_id": "RE-C171",
+    "revision": 3,
+    "global_milestone": "G1",
+    "N": 3,
+    "baseline_iteration": 1774,
+    "review_baseline": 1781,
+    "cycle_started_iterations": 7,
+    "interval_started_iterations": 0,
+    "next_iteration": 1782,
+    "review_by_iteration": 1784,
+    "background_only": true,
+    "desktop_terminally_paused": true,
+    "factual_corrections": [
+      "Result persistence and restart supported; source binding/writer validation and original shared/recovery groups remain partial.",
+      "Do not call selected snapshot FULL or digest-only/assigned-True manifest complete attribution.",
+      "Correct later PID attribution to manifest/evidence3736/16172/17936, without rewriting canonical report bodies.",
+      "Preserve all seven PARTIAL reports, late1776, Iteration1781 and all history/lessons.",
+      "Reached15090-dismissal Save/resume discrepancy is source-derived INFERENCE, reproduce before repair."
+    ]
+  },
+  "activation_owner": "Default verifies authentic bridge and verify-revision, aligns STATE/NEXT then revise NOT activate. Reviewer leaves workflow pending.",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED",
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C171-r2.md",
+    "reviews/archive/RE-C171/task-plan-r2.md",
+    "reviews/archive/RE-C171/iteration-reports-before-r3.md",
+    "reviews/archive/RE-C171/global-plan-before-r3.md",
+    "reviews/archive/RE-C171/user-actions-before-r3.md",
+    "reviews/archive/RE-C171/revision2-closure.json",
+    "reviews/transitions/RE-C171-r2-to-r3.pre-revision.json",
+    "reviews/archive/RE-C171/reviewer-verification-r2.json",
+    "reviews/transitions/RE-C171-r2-to-r3.json"
+  ],
+  "recorded_utc": "2026-11-07T09:49:17.579375+00:00"
+}

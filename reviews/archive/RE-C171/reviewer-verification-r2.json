@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C171",
+  "reviewed_revision": 2,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "project_complete": false,
+  "next_revision": 3,
+  "next_review_budget": 3,
+  "baseline_iteration": 1774,
+  "review_baseline": 1781,
+  "preserved_iterations": [
+    1775,
+    1776,
+    1777,
+    1778,
+    1779,
+    1780,
+    1781
+  ],
+  "canonical_report_outcomes": {
+    "partial": [
+      1775,
+      1776,
+      1777,
+      1778,
+      1779,
+      1780,
+      1781
+    ]
+  },
+  "checks": {
+    "archive_inputs_byte_identical": true,
+    "seven_canonical_accounting_blocks_byte_identical": true,
+    "four_original_acceptance_groups_identical": true,
+    "history_existing_bytes_preserved_as_suffix": true,
+    "recorded_late_1776_preserved": true,
+    "nonowner_hashes_unchanged": true,
+    "write_destinations_resolved_project_only": true
+  },
+  "acceptance": {
+    "group1": "supported within admitted PORT_ONLY scope",
+    "group2": "partial: non-null dismissal and mixed-effect transaction remain unproved; selected in-process publication retention is useful",
+    "group3": "partial: result loss repaired, restart supported; complete source binding/writer validation and immutable distinct-process pre-open result unjoined",
+    "group4": "partial: old held-loop exact restoration accepted; reached changed-state/existing-file full pairs and complete raw attribution unjoined"
+  },
+  "attribution_correction": {
+    "manifest_and_evidence_pids": [
+      3736,
+      16172,
+      17936
+    ],
+    "assignment_and_report_pids": [
+      12252,
+      9976,
+      9968
+    ],
+    "stdout_stderr": "hashed then discarded by observer",
+    "reader_stdout_has_result": "assigned True unconditionally"
+  },
+  "inspected_artifact_hashes": {
+    "runs/iteration1780-c171-boundary/attribution.py": "ca7dc5ac25b9cb70d5f45b729d61c3425be6576f5fd57438c0637b5c8950a58b",
+    "runs/iteration1780-c171-boundary/manifest.json": "0170e42b427357c980a2791e9e17461b0deed4bbfb83c0ca8ac3aa38a525af48",
+    "runs/iteration1780-c171-boundary/removed.json": "d1477994bb29d8d2f110bc3794eb24a681d4dc531db7b92ea0797cbe93f5ffac",
+    "runs/iteration1779-c171-result/writer.out": "e7d689c925193f3be985712a22f30ee8231b3d8257a514226a9d7ba6a640b1f5",
+    "runs/iteration1779-c171-result/reader.out": "70d4447b6c5a8479aa3df05dacdc6381e23b4a128eda51f4a5d84a8b2de1f391",
+    "runs/iteration1779-c171-result/removed.json": "d1477994bb29d8d2f110bc3794eb24a681d4dc531db7b92ea0797cbe93f5ffac",
+    "runs/iteration1781-c171-restart/route.out": "d025e60e1a980bb5ee8fbd7d307702916191eef5e507676639cf7c48714ac3ca",
+    "runs/iteration1781-c171-restart/removed.json": "3a9e08ede08289430bb65cf7c1e603825325d5c923e0c4f90f498506eb2e3a43",
+    "runs/iteration1777-c171-proof/recovery_child.py": "255f6efae2bd13cb2d53f877bb983b3762247e86040ad96cdb7af5822345d6b1",
+    "runs/iteration1777-c171-proof/manifest.json": "e1c9a06c42e0db1a5ae507f8b51c698455d662443124f0edf52d2122aae8008e"
+  },
+  "unchanged_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "cc2aa5a400c1463825e8915c9ac8d806d77f1d96d71492024e7a9313e59edacb",
+    "reviews/workflow-status.json": "81fe92a5584fd9afc9d804339bf0e62fa1107492ec2673eb0f5133d8238617de",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "0ed2007bb09f9551112ea9662bf8c7994fc6715d522e6cb2a96ef072b3b1ff9d",
+    "replay/placed_session.py": "4212ea4665c4c4acf33db8597b17015a612df8000078cb2c3aee510dd02fddfe",
+    "replay/placed_checkpoint.py": "fd6f113e3b9ebccc98301ae5594afbfcd05a522746f1a804da62a1f4f40a3ae2",
+    "replay/placed_terminal.py": "f0ba03b45ee9dc7b3dcf8a8d2449b923a80259477f6905d1644ce018fbdff4df",
+    "replay/party.py": "283618847c3b295069a53a7f96c06f728bfa294632c61bac0643bbc5616d8b6c",
+    "tests/test_placed_terminal.py": "1c2ab6c98155f34d9838bcb6a40460aa75fec301db1ba817f4eb3e2bd2953998",
+    "tests/run_all.py": "34cb1e5531b8bc9625903dbc2d305b06fb57f17cbbc759e0c93ae7b143ca5ad7",
+    "evidence/product-iteration-1775.json": "97122d06eaeda6dc5757dc6579ac5b9b0574096a5d98dfb81c9549b90eb54578",
+    "evidence/product-iteration-1776.json": "3c55619bb8a68c44e2e351d18b3ca98351e7cc76e698a4f834659e383ef4002b",
+    "evidence/product-iteration-1777.json": "83428f303faf7daad50545a7ff708246b312089546b3a89c81c6bc2cd834ef2c",
+    "evidence/product-iteration-1778.json": "997160d99077e1aa71661b3fba56f24463db2e9e4c7077e2470b33060bd0201c",
+    "evidence/product-iteration-1779.json": "c31902ba1a442eaff836aa23fa8356dac040b6df52ba1b42fabd39dfa5219fa5",
+    "evidence/product-iteration-1780.json": "4e5d5ef2da0dbf5eed46503f15c9f556d234bf74e268f53c581f8711bbe48c23",
+    "evidence/product-iteration-1781.json": "8762937a6a3b0a0248c4460d071f9fca03b9c03e9c57d610c15a3c77c46be4e5"
+  },
+  "owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "f14a51eec93a677a64018d99acb32ae492f08d01d044c64d7e419fda5955c5b9",
+    "AUTONOMOUS_RE_REPORTS.md": "509f122e335c173738a9c368f482a60b9ad7888cecd67ea8b00cbcd942d6d65d",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "33dc574f06d9b4cf05a47767467125535636c058ee3c643eed02eb95f9f8ae77",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "b314031d73ea65fb671a84681ba6da97b0ce67a9d8f7a64ba4f4eb03b14b9cf2"
+  },
+  "history_preimage_sha256": "f25e6b38fe3daf22b7c00f23129b09bc55152067b4dd5991e3c0b80714d078ef",
+  "history_sha256": "93e6da283aa6c00fc2cf6b14f265c237c632e4a582f7852e942cd1cd42e909d4",
+  "review_sha256": "e5e3fefaa59afba5114889a12fe6ce3e81ec5aeea5ed81706003a0cd3166a1c3",
+  "verification_executed": "Workflow status and offline file/metadata/hash/accounting invariants; no product/tests/build/game/native research. Ready receipt verifier follows creation.",
+  "reported_not_rerun": {
+    "focused": "78 OK",
+    "full_suite": "949 OK / 8 skipped on earlier C170-baseline tree, not final C171 proof"
+  },
+  "optimization": "UNMEASURED",
+  "recorded_utc": "2026-11-07T09:49:17.566848+00:00"
+}

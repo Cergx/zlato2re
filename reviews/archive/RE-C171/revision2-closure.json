@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C171",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "superseded_revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1774,
+  "old_review_baseline": 1778,
+  "review_baseline": 1781,
+  "old_review_budget": 3,
+  "review_budget": 3,
+  "cycle_hard_max": 10,
+  "cycle_started_iterations": 7,
+  "cycle_started_iteration_ids": [
+    1775,
+    1776,
+    1777,
+    1778,
+    1779,
+    1780,
+    1781
+  ],
+  "iteration_range": [
+    1775,
+    1781
+  ],
+  "old_interval_iterations": 3,
+  "new_interval_iterations": 0,
+  "durable_starts": [
+    {
+      "iteration": 1775,
+      "iteration_id": "Iteration1775",
+      "cycle_id": "RE-C171",
+      "started_utc": "2026-11-07T08:50:51.644633+00:00"
+    },
+    {
+      "iteration": 1776,
+      "iteration_id": "Iteration1776",
+      "cycle_id": "RE-C171",
+      "started_utc": "2026-11-07T09:11:08.170881+00:00",
+      "recorded_late": true,
+      "note": "started after the protocol begin step was omitted; the work was performed in this iteration and the durable start is recorded now, counted normally"
+    },
+    {
+      "iteration": 1777,
+      "iteration_id": "Iteration1777",
+      "cycle_id": "RE-C171",
+      "started_utc": "2026-11-07T09:12:28.536392+00:00"
+    },
+    {
+      "iteration": 1778,
+      "iteration_id": "Iteration1778",
+      "cycle_id": "RE-C171",
+      "started_utc": "2026-11-07T09:18:03.231003+00:00"
+    },
+    {
+      "iteration": 1779,
+      "iteration_id": "Iteration1779",
+      "cycle_id": "RE-C171",
+      "started_utc": "2026-11-07T09:28:56.549634+00:00"
+    },
+    {
+      "iteration": 1780,
+      "iteration_id": "Iteration1780",
+      "cycle_id": "RE-C171",
+      "started_utc": "2026-11-07T09:33:43.569683+00:00"
+    },
+    {
+      "iteration": 1781,
+      "iteration_id": "Iteration1781",
+      "cycle_id": "RE-C171",
+      "started_utc": "2026-11-07T09:38:30.377779+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1775,
+      "iteration_id": "Iteration1775",
+      "cycle_id": "RE-C171",
+      "outcome": "partial",
+      "body_sha256": "6497ae63fcd777c38a91b84f56e28517784b063c4b595be4a8e486bc502af29e"
+    },
+    {
+      "iteration": 1776,
+      "iteration_id": "Iteration1776",
+      "cycle_id": "RE-C171",
+      "outcome": "partial",
+      "body_sha256": "2a83c07de953694933f967d7b050e59351a7a18c1709776b05c248dbe6a555b5"
+    },
+    {
+      "iteration": 1777,
+      "iteration_id": "Iteration1777",
+      "cycle_id": "RE-C171",
+      "outcome": "partial",
+      "body_sha256": "1997a78bcc80f80197191b2ff3b71d1b17435f7cd6667e7dd72a53da7e1728b9"
+    },
+    {
+      "iteration": 1778,
+      "iteration_id": "Iteration1778",
+      "cycle_id": "RE-C171",
+      "outcome": "partial",
+      "body_sha256": "9b8bf4b4797030ad5ff254d75e9b092c7ced6b14878edb3747bc88e41ff83e5d"
+    },
+    {
+      "iteration": 1779,
+      "iteration_id": "Iteration1779",
+      "cycle_id": "RE-C171",
+      "outcome": "partial",
+      "body_sha256": "eada4ef5b55224c858de08d6a6f962348f9a1979cd94568db0e71be68e8eb2e3"
+    },
+    {
+      "iteration": 1780,
+      "iteration_id": "Iteration1780",
+      "cycle_id": "RE-C171",
+      "outcome": "partial",
+      "body_sha256": "809c152257ee4bccce9afbddae75023a5721d5da7df72307b8d9abeb166edac8"
+    },
+    {
+      "iteration": 1781,
+      "iteration_id": "Iteration1781",
+      "cycle_id": "RE-C171",
+      "outcome": "partial",
+      "body_sha256": "18d72b1dbb6434052bf5a689fb79a042245235cf86712b515053c77b689ed510"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C171/task-plan-r2.md",
+      "sha256": "a65b513da0f662dbe3f8dd47a56efb744f30ded99548be982e44fe58adeacff2"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C171/iteration-reports-before-r3.md",
+      "sha256": "9c03266dc4a6b51353d5c4701d3d4ef1505a455d7dea4429fc63cde3dc583370"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C171/global-plan-before-r3.md",
+      "sha256": "0e09c2cfd27fedca1d5f5a71d6e7b206e6a496f049b8320db5df13f12a9557b5"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C171/user-actions-before-r3.md",
+      "sha256": "ff5c869f2e6c1a417d55237e160fb98c488963c6224f35c7d47c3ecec7559e9d"
+    }
+  ],
+  "review_path": "reviews/review-RE-C171-r2.md",
+  "review_sha256": "e5e3fefaa59afba5114889a12fe6ce3e81ec5aeea5ed81706003a0cd3166a1c3",
+  "report_reset": false,
+  "reporter_required": false,
+  "remaining": "Full consumed admission/evaluation binding and writer validation; immutable removed/rejoined distinct-reader pre-open result; non-null dismissal/real mixed-effect transaction; changed-state existing-file held-child recovery and complete retained canonical attribution.",
+  "recorded_utc": "2026-11-07T09:45:16.997032+00:00"
+}
