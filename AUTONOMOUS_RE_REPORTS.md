@@ -131,3 +131,17 @@ Iteration1771 replaced the misleading recovery claim with an honest sequence and
 
 **Limits.** No native map, discovery or travel claim; the injected failure remains a callable simulation inside a real ordinary session.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1772, "iteration_id": "Iteration1772", "cycle_id": "RE-C170", "started_utc": "2026-11-07T07:50:56.590882+00:00"} -->
+
+<!-- re-report {"iteration": 1772, "iteration_id": "Iteration1772", "cycle_id": "RE-C170", "outcome": "partial", "body_sha256": "19e70140383a6a7f24a149695521f5b8a4c584123d1707bd756aaf2fc03b41c8"} -->
+Iteration1772 ran the corrected recovery as a real child process under the retained desktop sink and completed the r3 interval.
+
+**Real-child proof.** `runs/iteration1772-c170-proof/recovery_child.py` exited 0 with both commands returning 0. The first run produced exactly one named atlas refusal and no atlas block. The consumed edge was then restored to the exact real callable (identity checked), and the identical retry printed one atlas block with no refusal and reached continuation page `7631`. The owner stayed `None`, the consumed member digest was unchanged (8641 bytes, `553bcd…`), 150 modules loaded with no forbidden module, and the attempt log was never created — zero desktop attempts. stderr was empty.
+
+**Combined evidence.** With the 65-test terminal suite and the full-state journey neutrality comparison, the r3 gaps are addressed: read neutrality, honest restoration before the retry, and attributable background evidence.
+
+**Next.** Review due; 1773 follows the decision.
+
+**Limits.** No native map, discovery, route or travel claim; the injected failure remains a callable simulation inside a real ordinary process.
+<!-- /re-report -->

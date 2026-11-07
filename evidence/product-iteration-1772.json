@@ -1,0 +1,64 @@
+{
+  "iteration": 1772,
+  "cycle_id": "RE-C170",
+  "revision": 3,
+  "kind": "real-child attributable recovery proof under the desktop sink",
+  "recorded_utc": "2026-11-07T07:53:40Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1772
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "measured": {
+    "child": "runs/iteration1772-c170-proof/recovery_child.py executed as a real process under PYTHONPATH=runs/iteration1727-c163-atomic/sink with ATOMIC_DESKTOP_LOG set",
+    "pid": 14420,
+    "codes": [
+      0,
+      0
+    ],
+    "first": {
+      "lines": 18,
+      "refusals": 1,
+      "atlas_blocks": 0
+    },
+    "second": {
+      "lines": 87,
+      "atlas_blocks": 1,
+      "refusals": 0,
+      "continuation_7631": true
+    },
+    "restored_identity": true,
+    "owner_none": true,
+    "committed": {
+      "L12_Colonel_povtor": 1.0
+    },
+    "member_before": {
+      "bytes": 8641,
+      "sha256": "553bcd7385b3aaee52799e75e4a215b823ecc7712d57f18cbe229fcf3a00dcd2"
+    },
+    "member_after": {
+      "bytes": 8641,
+      "sha256": "553bcd7385b3aaee52799e75e4a215b823ecc7712d57f18cbe229fcf3a00dcd2"
+    },
+    "member_unchanged": true,
+    "modules": 150,
+    "forbidden_modules": [],
+    "desktop_attempts_log": "never created (zero attempts)",
+    "streams": {
+      "stdout": "runs/iteration1772-c170-proof/child.out",
+      "stderr": "runs/iteration1772-c170-proof/child.err",
+      "stderr_bytes": 0
+    },
+    "focused_suite": "tests/test_placed_terminal.py 65 tests OK"
+  },
+  "change_hashes": {
+    "runs/iteration1772-c170-proof/recovery_child.py": "802ac63424adbd34ad18082e1da09fe64d2b8c91748ed7f10039fa9f2e511db9",
+    "runs/iteration1772-c170-proof/recovery.json": "d11cfb5421c5f91af0f7bd37373cb85dd07c0a1c50fc5bddb694e3d4c6b70ec8",
+    "runs/iteration1772-c170-proof/child.out": "2e5335ae474ec0451b71c5458bb5d58b0efd9902511e5bb0b0c824817bdbd3d9"
+  },
+  "next_step": "interval 2/2 of r3 is spent; the review decides whether the corrected recovery, full-state neutrality and attributable real-child proof close the cycle",
+  "desktop_required": false,
+  "limits": [
+    "No native map/discovery/travel or graphical claim; the injected failure is a callable simulation inside a real ordinary process."
+  ]
+}
