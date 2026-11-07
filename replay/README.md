@@ -2114,6 +2114,22 @@ refused with the live state unchanged. A bare reply key (for example `7629`) rem
 the advanced source-key interface and is not an ordinal alias; the mapping always
 reflects the page that is currently open.
 
+### Reading the live party
+
+`party` prints the current admitted roster without evaluating or publishing a page:
+
+- `Party (PORT_ONLY admitted roster; not native presence):`
+- one line per companion in current order with its exact packaged member id, or
+  `members: (none)` for a supported empty roster;
+- `companions: N` and `total including Hero: N + 1`;
+- `last authored result: <value>` or `unset`.
+
+A level with no packaged party authority prints `roster: unavailable` (never an
+empty roster or zero companions). The last authored result is the stored native
+command result, not a re-computation from the current membership. `inspect` keeps
+its JSON form and the command is read-only: it does not open, reply, commit, save
+or change files. `party` takes no arguments.
+
 ### Selecting a speaker by packaged identity
 
 `speakers` lists the current level's supported placed speakers, one per line, with

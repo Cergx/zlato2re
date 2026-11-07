@@ -108,7 +108,7 @@ FLOORS = {
     # script-owner move and its journey round trip (schema 5); Iteration1741 adds
     # the atomic restart pins (invocation identity, open-page refusal, resume
     # identity, publication-fault retention and same-child retry).
-    'test_placed_terminal.py': 102,
+    'test_placed_terminal.py': 105,
     # Iteration1669: the bounded guardian progress checkpoint (explicit save at a
     # closed boundary, strict resource/session-bound resume, named refusals).
     'test_placed_checkpoint.py': 24,

@@ -13,6 +13,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, 'replay'))
 
 import placed_checkpoint  # noqa: E402
+from party import HeroParty  # noqa: E402
 from placed_session import PlacedSessionRefused  # noqa: E402
 from placed_terminal import PlacedTerminalSession  # noqa: E402
 
@@ -2437,6 +2438,68 @@ else:
             ('L10.P540_Turbernian_Commander',))['phrase_key'], 7807)
         session.dismiss()
         self.assertEqual(session.select_speaker_tokens(('210', '125'))['phrase_key'], 7807)
+
+    def test_party_readout_distinguishes_unavailable_empty_and_unset(self):
+        unavailable = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        out = io.StringIO()
+        unavailable.print_party(out)
+        text = out.getvalue()
+        self.assertIn('roster: unavailable', text)
+        self.assertIn('companions: unavailable', text)
+        self.assertNotIn('companions: 0', text)
+        self.assertIn('last authored result: unset', text)
+
+        admitted = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        out = io.StringIO()
+        admitted.print_party(out)
+        text = out.getvalue()
+        self.assertIn('1. L2_1.P143_Zemfira', text)
+        self.assertIn('companions: 1', text)
+        self.assertIn('total including Hero: 2', text)
+        self.assertIn('last authored result: unset', text)
+        self.assertNotIn('last authored result: 0', text)
+
+        admitted.party = HeroParty(())
+        out = io.StringIO()
+        admitted.print_party(out)
+        text = out.getvalue()
+        self.assertIn('members: (none)', text)
+        self.assertIn('companions: 0', text)
+        self.assertIn('total including Hero: 1', text)
+        self.assertNotIn('unavailable', text)
+
+        admitted.party_result = 3.0
+        out = io.StringIO()
+        admitted.print_party(out)
+        self.assertIn('last authored result: 3.0', out.getvalue())
+
+    def test_party_readout_is_read_only_and_refuses_arguments(self):
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        session.open()
+        before = _transition_snapshot(session)
+        out = io.StringIO()
+        code = session.run(stdin=io.StringIO('party\nparty extra\ninspect\n'
+                                             'dismiss\nparty\nquit\n'),
+                           stdout=out)
+        self.assertEqual(code, 0)
+        text = out.getvalue()
+        self.assertIn('party takes no arguments', text)
+        self.assertIn('companions: 1', text)
+        self.assertGreaterEqual(text.count('last authored result: unset'), 2)
+        session.dismiss() if session.view is not None else None
+        self.assertEqual(session.party.members, ('L2_1.P143_Zemfira',))
+        self.assertIsNone(session.party_result)
+        self.assertIsNone(session.checkpoint_path)
+
+    def test_cli_party_readout_matches_the_live_authority(self):
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        out = io.StringIO()
+        code = session.run(stdin=io.StringIO('party\ninspect\nquit\n'), stdout=out)
+        self.assertEqual(code, 0)
+        text = out.getvalue()
+        self.assertIn('companions: 1', text)
+        self.assertIn('total including Hero: 2', text)
+        self.assertIn('"party": {"members": ["L2_1.P143_Zemfira"], "size": 2}', text)
 
     def test_save_as_keeps_earlier_branches_and_load_adopts(self):
         import tempfile

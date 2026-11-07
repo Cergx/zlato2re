@@ -5,7 +5,12 @@
     "id": "RE-C174-r4-to-RE-C175",
     "receipt": "reviews/transitions/RE-C174-r4-to-RE-C175.receipt.json"
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C175",
+    "reason": "achieved outcome at interval 1/3 of RE-C175: truthful unavailable/empty/unset readout, one changing-state consumer with removal/reunion/close, read-only pairs including the malformed boundary, no-evaluation/no-publication control, 105 focused tests and full attribution — close or extend",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

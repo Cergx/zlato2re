@@ -263,6 +263,28 @@ class PlacedTerminalSession(PlacedSession):
               % (description if description is not None else 'unavailable'),
               file=stream)
 
+    def print_party(self, stream):
+        """Player-readable live roster; read-only, no publication or evaluation."""
+        readout = self.party_readout()
+        print('Party (PORT_ONLY admitted roster; not native presence):', file=stream)
+        if readout['authority'] == 'unavailable':
+            print('  roster: unavailable (no packaged party authority at %s)'
+                  % readout['level'], file=stream)
+            print('  companions: unavailable', file=stream)
+            print('  total including Hero: unavailable', file=stream)
+        else:
+            members = readout['members']
+            if members:
+                for index, member in enumerate(members, 1):
+                    print('  %d. %s' % (index, member), file=stream)
+            else:
+                print('  members: (none)', file=stream)
+            print('  companions: %d' % readout['companions'], file=stream)
+            print('  total including Hero: %d' % readout['total'], file=stream)
+        print('  last authored result: %s'
+              % ('unset' if readout['result'] is None else readout['result']),
+              file=stream)
+
     def print_inspect(self, stream):
         print(json.dumps({
             'identity': self.present_identity(),
@@ -307,8 +329,8 @@ class PlacedTerminalSession(PlacedSession):
     def print_help(self, stream):
         print('Commands: a reply key shown on the page, open, dismiss, inspect, '
               'exits, travel <target-level>, speakers, speaker <x> <y>, inventory, '
-              'item <kind> <reference>, owners, atlas, restart, save [<path>], load <path>, '
-              'choose <n>, speaker <person-id>, '
+              'item <kind> <reference>, party, owners, atlas, restart, save [<path>], '
+              'load <path>, choose <n>, speaker <person-id>, '
               'help, quit. EOF closes '
               'the session.', file=stream)
         print('exits/travel use packaged WD_LoadArea edges; speaker <person-id> '
@@ -539,6 +561,13 @@ class PlacedTerminalSession(PlacedSession):
                           % exc, file=stdout)
                 except PlacedSessionRefused as exc:
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
+                continue
+            if folded == 'party' or folded.startswith('party '):
+                if folded != 'party':
+                    print('Refused: party takes no arguments; state unchanged.',
+                          file=stdout)
+                    continue
+                self.print_party(stdout)
                 continue
             if folded == 'inspect':
                 self.print_inspect(stdout)

@@ -165,6 +165,17 @@ class PlacedSession:
         """The live roster as the evaluator's explicit party input."""
         return tuple(self.party.members) if self.party is not None else ()
 
+    def party_readout(self):
+        """The player-readable live roster; read-only and evaluator-free."""
+        if self.party is None:
+            return {'authority': 'unavailable', 'level': self.level,
+                    'members': None, 'companions': None, 'total': None,
+                    'result': self.party_result}
+        members = list(self.party.members)
+        return {'authority': 'available', 'level': self.level,
+                'members': members, 'companions': len(members),
+                'total': 1 + len(members), 'result': self.party_result}
+
     def party_json(self):
         return None if self.party is None else {
             'members': list(self.party.members),

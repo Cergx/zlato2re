@@ -1,0 +1,286 @@
+{
+  "iteration": 1813,
+  "cycle_id": "RE-C175",
+  "revision": 1,
+  "kind": "read-only ordinary-terminal party readout with changing-state and no-authority consumer children",
+  "recorded_utc": "2026-11-07T14:34:04Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1813
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "session": "PlacedSession.party_readout(): authority available/unavailable, exact ordered members, companions, total including Hero, last stored result",
+    "cli": "party prints the readout (no JSON); extra arguments refuse; help documents it; inspect keeps its JSON form",
+    "tests": [
+      "test_party_readout_distinguishes_unavailable_empty_and_unset",
+      "test_party_readout_is_read_only_and_refuses_arguments",
+      "test_cli_party_readout_matches_the_live_authority"
+    ],
+    "floor": "test_placed_terminal 102 -> 105",
+    "docs": "replay/README.md documents the readout and the unavailable/unset distinctions"
+  },
+  "measured": {
+    "children": [
+      {
+        "name": "changing",
+        "pid": 16604,
+        "returncode": 0,
+        "argv": [
+          "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+          "-m",
+          "replay.placed_terminal",
+          "--level",
+          "l2_2_1",
+          "--x",
+          "110",
+          "--y",
+          "63"
+        ],
+        "cwd": "C:\\re\\zlato2re",
+        "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "stdin": {
+          "bytes": 110,
+          "sha256": "66367fbc732f37f839e19648e3028f8ff4266e271d2d2b64334ea90c19453d89"
+        },
+        "stdout": {
+          "bytes": 4829,
+          "sha256": "e9b7b7c88da0d2f720dbdef1339a146a2df53d26066f1a58563fd8adea28bad0"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "noauthority",
+        "pid": 17764,
+        "returncode": 0,
+        "argv": [
+          "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+          "-m",
+          "replay.placed_terminal",
+          "--level",
+          "l10_1",
+          "--x",
+          "210",
+          "--y",
+          "125"
+        ],
+        "cwd": "C:\\re\\zlato2re",
+        "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "stdin": {
+          "bytes": 13,
+          "sha256": "0a1394c1797ed42f0094b3255b79b28b93b0b8ac54a51a7b15ca2dd9deabf144"
+        },
+        "stdout": {
+          "bytes": 2573,
+          "sha256": "bf90f14b7f89bccdb442903b326a8e5a8d4f24ea7e02557bbb6d8505d760cbc4"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "control",
+        "pid": 21332,
+        "returncode": 0,
+        "argv": [
+          "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+          "-m",
+          "replay.placed_terminal",
+          "--level",
+          "l2_2_1",
+          "--x",
+          "110",
+          "--y",
+          "63"
+        ],
+        "cwd": "C:\\re\\zlato2re",
+        "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "stdin": {
+          "bytes": 39,
+          "sha256": "4f17548521b3106affe635b70c1aaea4cc9f9159419815f714f80c6643582f05"
+        },
+        "stdout": {
+          "bytes": 2837,
+          "sha256": "2467e7101258a13a97e947803bb832f9d067f88b8410e96e4ae373b0d98970b2"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ],
+    "changing_states": [
+      [
+        [
+          "L2_1.P143_Zemfira"
+        ],
+        1,
+        2,
+        null
+      ],
+      [
+        [
+          "L2_1.P143_Zemfira"
+        ],
+        1,
+        2,
+        null
+      ],
+      [
+        [],
+        0,
+        1,
+        3.0
+      ],
+      [
+        [
+          "L2_1.P143_Zemfira"
+        ],
+        1,
+        2,
+        2.0
+      ],
+      [
+        [
+          "L2_1.P143_Zemfira"
+        ],
+        1,
+        2,
+        2.0
+      ],
+      [
+        [
+          "L2_1.P143_Zemfira"
+        ],
+        1,
+        2,
+        2.0
+      ],
+      [
+        [
+          "L2_1.P143_Zemfira"
+        ],
+        1,
+        2,
+        2.0
+      ]
+    ],
+    "changing_reads": 7,
+    "all_reads_unchanged": true,
+    "malformed_pair": true,
+    "reads_do_not_evaluate": {
+      "changing": 5,
+      "route_control": 5,
+      "equal": true
+    },
+    "noauthority": "unavailable, companions/total/result None, unchanged",
+    "inspect_crosscheck": "{\"members\": [], \"size\": 1} with party_result 3.0 at the removal boundary",
+    "stability": {
+      "product_code_unchanged": true,
+      "observer_unchanged": true,
+      "config_unchanged": true
+    },
+    "controls": {
+      "harness_digest": {
+        "bytes": 3605,
+        "sha256": "15b04ea7a7fc9971f88b1fdb1a5c9f32fa9084a0467d5a67ec175ca22741e73c"
+      },
+      "reused_result": "C:\\re\\zlato2re\\runs\\iteration1812-c174-provenance\\controls.json",
+      "reused_result_digest": {
+        "bytes": 21210,
+        "sha256": "f89caa4c11e6d556368b55a8c1f09623e6209bfb2f5ed80882e9b26cdf95d5cf"
+      },
+      "checks": {
+        "all_guarded": true,
+        "one_independent_attempt_per_control": true
+      }
+    },
+    "checkpoint_files": [],
+    "verification": {
+      "ok": true,
+      "failures": [],
+      "changing_reads": 7,
+      "states": [
+        [
+          [
+            "L2_1.P143_Zemfira"
+          ],
+          1,
+          2,
+          null
+        ],
+        [
+          [
+            "L2_1.P143_Zemfira"
+          ],
+          1,
+          2,
+          null
+        ],
+        [
+          [],
+          0,
+          1,
+          3.0
+        ],
+        [
+          [
+            "L2_1.P143_Zemfira"
+          ],
+          1,
+          2,
+          2.0
+        ],
+        [
+          [
+            "L2_1.P143_Zemfira"
+          ],
+          1,
+          2,
+          2.0
+        ],
+        [
+          [
+            "L2_1.P143_Zemfira"
+          ],
+          1,
+          2,
+          2.0
+        ],
+        [
+          [
+            "L2_1.P143_Zemfira"
+          ],
+          1,
+          2,
+          2.0
+        ]
+      ],
+      "changing_evals": 5,
+      "control_evals": 5,
+      "neutral_unavailable": true
+    },
+    "focused_suite": "tests/test_placed_terminal.py 105 tests OK"
+  },
+  "change_hashes": {
+    "replay/placed_session.py": "ac9dfbf6f7b9376cb35586f19cbf9a5efe006eae8c06e8b649b02bf6ff9d3f1a",
+    "replay/placed_terminal.py": "6736fa28829f2a49d1c8d3259b5599a48ec07c09722869590efb3c2e95563948",
+    "replay/README.md": "6bc85a23b4ff93438c1aeef30bd069bd62c2d1ada42ac08e09e9a8bcdd96d7ea",
+    "tests/test_placed_terminal.py": "c9eba630d9705948910002af53c019de9bf739461d1ac31e78035ce70e60fdb6",
+    "tests/run_all.py": "9376557c78d56c50279220665ac14abfe6b50450eb06fbe178ce05918f33b26f",
+    "runs/iteration1813-c175-party/observe/sitecustomize.py": "6674b6b26d0470324a1341c2b848051693caa6c640d05b67d988e0aeddf00d30",
+    "runs/iteration1813-c175-party/run.py": "fd67cfeb9d20fd9e3905aa19142aabb0e15d7ed8f77d3122199dd6026bbd9398",
+    "runs/iteration1813-c175-party/verify.py": "7d66a9d1dead9f599b55dd31aacfc30718d7724b10fdfe362fa89038265b814b",
+    "runs/iteration1813-c175-party/manifest.json": "14644f8036db1b8849f87f376469005c0f6aa4f58131ef39d94c11a25b3f7e90",
+    "runs/iteration1813-c175-party/verify.json": "93838774250238ba3faad2f27894dc3ec8bcbd61200809b9abb447232753a72b"
+  },
+  "next_step": "achieved outcome; request the early review at interval 1/3",
+  "desktop_required": false,
+  "limits": [
+    "PORT_ONLY admitted roster, not native presence; the readout is read-only and does not evaluate or publish."
+  ]
+}
