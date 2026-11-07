@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision_disposition",
+  "cycle_id": "RE-C176",
+  "revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1814,
+  "review_baseline": 1814,
+  "next_review_baseline": 1815,
+  "old_review_budget": 4,
+  "next_review_budget": 3,
+  "iteration_range": [
+    1815,
+    1815
+  ],
+  "interval_iteration_range": [
+    1815,
+    1815
+  ],
+  "old_interval_starts_consumed": 1,
+  "preserved_iterations": [
+    1815
+  ],
+  "started_count": 1,
+  "failed_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "completed": [],
+    "partial": [
+      1815
+    ],
+    "failed": [],
+    "research-only": [],
+    "interrupted": []
+  },
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "review_path": "reviews/review-RE-C176-r1.md",
+  "review_sha256": "e0388fa4f7f837b36d157a50cd705566aabd368ef2929ed2d1f3aed77f828ba6",
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C176/task-plan-r1.md",
+      "sha256": "a5643937f7162e5ce4e52c0b5fdf0199b285d9417ff3e4dc3529668e26e017c8",
+      "bytes": 8319
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C176/iteration-reports-before-r2.md",
+      "sha256": "8e2b0a6cd0df3d312a6b43f14c8ae43740aac6c85d551612a69b7a2e96b41371",
+      "bytes": 3642
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C176/global-plan-before-r2.md",
+      "sha256": "8a95e1bb7f8e00ba76519a24dab41d573e737e85ed73eef20cd3a4415fa45a73",
+      "bytes": 48515
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C176/user-actions-before-r2.md",
+      "sha256": "46a890ff07f273db1bc3d6fec9a4623b99cc50c73732aeb1752acf0d7053d847",
+      "bytes": 1745
+    }
+  ],
+  "audit_path": "reviews/archive/RE-C176/reviewer-verification-r1.json",
+  "audit_sha256": "0d59dfa06e0fddd9a886d53cc157d043d63225568302c4947993d20176ede099",
+  "recovery_path": "reviews/transitions/RE-C176-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "45f3e11492861fa2ccab9c0aadbfbc543e96584ccd72fe599b67ed15e23e4ba7",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "remaining_gaps": [
+    "No save/restart/malformed boundary tags; only published snapshots, five party reads, publication refusal and command-read restoration",
+    "Publication and read snapshots omit policy_state/policy_result",
+    "checkpoint_files is a literal empty array in launcher/exit observer; no retained before/refused/after checkpoint byte objects",
+    "Verifier checks booleans/readbacks, not immediate whole model/file equality; current source hashes do not replace missing snapshots",
+    "Source-identified ally-only entry/no-page drops require bounded reproduction and repair",
+    "Current-member-only stored-order Save guard leaves noncurrent retained orders unexamined; reproduce order/remove/Save"
+  ],
+  "verification": {
+    "canonical_start_report_bytes_preserved": true,
+    "original_four_acceptance_groups_unchanged": true,
+    "archives_verified": true,
+    "reviewer_product_tests_builds_controls_desktop_executed": false,
+    "state_untouched": true,
+    "workflow_status_untouched": true
+  },
+  "recorded_utc": "2026-11-07T15:12:52.674261+00:00"
+}

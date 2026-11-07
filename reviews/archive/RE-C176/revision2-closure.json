@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision_disposition",
+  "cycle_id": "RE-C176",
+  "revision": 2,
+  "successor_revision": 3,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1814,
+  "review_baseline": 1815,
+  "next_review_baseline": 1816,
+  "old_review_budget": 3,
+  "next_review_budget": 2,
+  "iteration_range": [
+    1815,
+    1816
+  ],
+  "interval_iteration_range": [
+    1816,
+    1816
+  ],
+  "old_interval_starts_consumed": 1,
+  "preserved_iterations": [
+    1815,
+    1816
+  ],
+  "started_count": 2,
+  "failed_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "completed": [],
+    "partial": [
+      1815,
+      1816
+    ],
+    "failed": [],
+    "research-only": [],
+    "interrupted": []
+  },
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "review_path": "reviews/review-RE-C176-r2.md",
+  "review_sha256": "cc05e95b812aa811212563d1a8f14c52be4dbf22b8f2d6c42f435a925f95bf0e",
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C176/task-plan-r2.md",
+      "bytes": 9682,
+      "sha256": "1277531d88a06e39187de34a03ebee893f49e395e0d1e7ddd182598c0308143d"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C176/iteration-reports-before-r3.md",
+      "bytes": 5287,
+      "sha256": "8fd35b4c99c4d4f45326d3a9e2ed35eac976b7677e15342b9dc0397744ea7c2a"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C176/global-plan-before-r3.md",
+      "bytes": 48869,
+      "sha256": "35aff1791a46f2ab176674b53ccf6c263fe64db6241719dba3204ba99f7d102e"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C176/user-actions-before-r3.md",
+      "bytes": 1788,
+      "sha256": "61ba37890e68dc6a73553634f38dd30de31931b6781a1a06e4360e694fe455a7"
+    }
+  ],
+  "audit_path": "reviews/archive/RE-C176/reviewer-verification-r2.json",
+  "audit_sha256": "d28e393408852b4a74f47160db1e45ffc27dc54c36e48795fa976da178b88873",
+  "recovery_path": "reviews/transitions/RE-C176-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "63945e4f7140478c3525ca19311acceeed4a191abf3eba46d1b2c1694414fe13",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "remaining_gaps": [
+    "No ally-only entry/no-page runtime or API-shape reproduction retained; existing three policy tests exercise offered replies only",
+    "No authored order then removal then Save capture; current stored-order Save row still has Zemfira in roster",
+    "No immediate whole pre-4462 object: prior published snapshot precedes caller installation, differs from refusal in view and last_reply; refusal==restored checks only post-failure neutrality",
+    "No declared checkpoint path/file pair around publication fault; save captures requested absent ally.sav.json, restart samples checkpoint_path None rather than that requested file",
+    "Duplicate ally_policy_commands key remains at placed_dialogue.py close dictionary lines258-259 despite r2 cleanup instruction"
+  ],
+  "recorded_utc": "2026-11-07T15:25:55.866685+00:00"
+}

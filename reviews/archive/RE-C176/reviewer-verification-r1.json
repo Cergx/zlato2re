@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C176",
+  "revision": 1,
+  "method": "Offline artifact/hash and source review only; no product, tests, controls, builds or desktop execution",
+  "recorded_utc": "2026-11-07T15:10:08.370995+00:00",
+  "streams": {
+    "child.in": {
+      "equal": true,
+      "bytes": 159
+    },
+    "child.out": {
+      "equal": true,
+      "bytes": 5996
+    },
+    "child.err": {
+      "equal": true,
+      "bytes": 0
+    }
+  },
+  "pre_post_equal": {
+    "product_sources": true,
+    "paks": true,
+    "saves": true,
+    "sinks": true,
+    "config": true,
+    "observer": true
+  },
+  "current_pins": {
+    "count": 84,
+    "mismatches": []
+  },
+  "module_identities": {
+    "rows": 119,
+    "mismatches": []
+  },
+  "proof_join": true,
+  "inputs_join": true,
+  "modules_join": true,
+  "readback_sequence": [
+    [
+      null,
+      null,
+      "NO_POLICY",
+      null
+    ],
+    [
+      0,
+      1,
+      "NO_POLICY",
+      "FLEE"
+    ],
+    [
+      1,
+      1,
+      "POLICY_SET",
+      null
+    ],
+    [
+      null,
+      null,
+      "NO_POLICY",
+      null
+    ],
+    [
+      0,
+      1,
+      "NO_POLICY",
+      "FLEE"
+    ]
+  ],
+  "five_declared_read_pairs_equal": true,
+  "mutable_policy_snapshot_missing": true,
+  "tags": {
+    "exit": 1,
+    "party-read": 5,
+    "product-evaluation": 14,
+    "publication-refused": 1,
+    "published": 9,
+    "restored-at-command-read": 1
+  },
+  "fault": {
+    "reached": "publication failed: injected ordinal publication failure",
+    "restored_identity": true,
+    "retry_command": "4462",
+    "prior_refused_declared_equal": false,
+    "refused_restored_declared_equal": true,
+    "before_command_pair_present": false,
+    "policy_state_and_result_in_snapshot": false,
+    "prior_snapshot_limit": "Published rows are sampled inside _publish before caller installation; view/last_reply differ from later refused boundary and cannot substitute for immediate pre-command snapshot."
+  },
+  "boundary_gaps": [
+    "No save/restart/malformed boundary tags; only published snapshots, five party reads, publication refusal and command-read restoration",
+    "Publication and read snapshots omit policy_state/policy_result",
+    "checkpoint_files is a literal empty array in launcher/exit observer; no retained before/refused/after checkpoint byte objects",
+    "Verifier checks booleans/readbacks, not immediate whole model/file equality; current source hashes do not replace missing snapshots"
+  ],
+  "source_findings": [
+    {
+      "path": "replay/placed_dialogue.py",
+      "lines": "235-245",
+      "finding": "Pure ally-only no-page result not included in effects-presence predicate; returns None. Source observation, not a reproduced packaged case."
+    },
+    {
+      "path": "replay/placed_session.py",
+      "lines": "1095-1124",
+      "finding": "open prepares policy state but only installs on placed_close or party_commands; ally-only entry falls through publication without policy installation. Source observation, authored entry reachability unmeasured."
+    },
+    {
+      "path": "replay/placed_session.py",
+      "lines": "717-720",
+      "finding": "Save checks policies only for current roster members, not all retained policy state. Order-then-remove/reunion persistence loss is a risk requiring bounded reproduction, not accepted proof."
+    }
+  ],
+  "verdict": {
+    "groups": {
+      "1": "partial",
+      "2": "supported for observed offered reply route",
+      "3": "partial",
+      "4": "supported finite immutable-source/derived-input envelope"
+    },
+    "decision": "revise_approach",
+    "acceptance_met": false,
+    "cycle_closed": false
+  },
+  "controls": {
+    "count": 11,
+    "attempt_count": 11,
+    "checks": {
+      "all_guarded": true,
+      "one_independent_attempt_per_control": true
+    },
+    "identity_join_failures": []
+  }
+}

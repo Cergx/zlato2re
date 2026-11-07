@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_pre_revision_recovery",
+  "cycle_id": "RE-C176",
+  "revision": 3,
+  "successor_revision": 4,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "preserved_iterations": [
+    1815,
+    1816,
+    1817
+  ],
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C176/task-plan-r3.md",
+      "bytes": 10512,
+      "sha256": "ec172da2eb41dc9b3119c329cba41ee2ab7172722b42f29763b270e473050f9c"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C176/iteration-reports-before-r4.md",
+      "bytes": 7102,
+      "sha256": "af7bdd61473adfb0893de86764b730fc3df1ad5109601d386712d70317cad9aa"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C176/global-plan-before-r4.md",
+      "bytes": 49724,
+      "sha256": "e70607ce7a445674fe293f62254b8846cd1da2ac61064a94e99272c4ee388e22"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C176/user-actions-before-r4.md",
+      "bytes": 1846,
+      "sha256": "cc8fa22ef138ccd9497e0260c27c725543d75c52066407b62b1f82fdf0230376"
+    }
+  ],
+  "workflow_status_sha256": "cfe0cf345dfa0812b914d4fa47e596f677a6a292f63f23b7a45abb4d1586adf9",
+  "recorded_utc": "2026-11-07T15:39:49.893046+00:00"
+}

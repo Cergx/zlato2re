@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C176",
+  "revision": 3,
+  "recorded_utc": "2026-11-07T15:39:49.893046+00:00",
+  "method": "Offline parsing/hashing and selective source review only; no product/test/build/control/desktop run",
+  "child": {
+    "pid": 22000,
+    "returncode": 0,
+    "raw_stream_mismatches": [],
+    "raw_manifest_objects_equal": true,
+    "inputs_modules_raw_equal": true,
+    "proof_tags": {
+      "product-evaluation": 17,
+      "published": 11,
+      "party-read": 6,
+      "publication-refused": 1,
+      "command-before": 19,
+      "restored-at-command-read": 1,
+      "save-refused": 1,
+      "restart": 1,
+      "exit": 1
+    },
+    "publication_refused_index_zero_based": 8,
+    "command_before_4462_indices_zero_based": [
+      9,
+      51
+    ],
+    "evaluation_origins": {
+      "product": 15,
+      "observer": 2
+    }
+  },
+  "finite_identity": {
+    "pins_current_mismatches": [],
+    "pre_post_equal": true,
+    "total_pins": 84,
+    "observer_files": 1,
+    "product_sources": 66,
+    "archives": 4,
+    "saves": 10,
+    "sinks": 2,
+    "config": 1,
+    "module_rows": 119,
+    "module_mismatches": [],
+    "control_cases": 11,
+    "control_raw_streams": 22,
+    "control_stream_mismatches": [],
+    "control_pid_case_join": true,
+    "control_attempt_log_equals_embedded": true,
+    "scope": "Finite immutable-source/derived-input envelope; not total consumer bytes/OS I/O or blanket desktop abstention"
+  },
+  "accepted_observations": {
+    "all_six_read_objects_equal": true,
+    "stored_maps": [
+      {
+        "policies": {},
+        "flags": {}
+      },
+      {
+        "policies": {
+          "L2_1.P143_Zemfira": 0
+        },
+        "flags": {
+          "L2_1.P143_Zemfira": 1
+        }
+      },
+      {
+        "policies": {
+          "L2_1.P143_Zemfira": 1
+        },
+        "flags": {
+          "L2_1.P143_Zemfira": 1
+        }
+      },
+      {
+        "policies": {
+          "L2_1.P143_Zemfira": 1
+        },
+        "flags": {
+          "L2_1.P143_Zemfira": 1
+        }
+      },
+      {
+        "policies": {},
+        "flags": {}
+      },
+      {
+        "policies": {
+          "L2_1.P143_Zemfira": 0
+        },
+        "flags": {
+          "L2_1.P143_Zemfira": 1
+        }
+      }
+    ],
+    "removal_roster": {
+      "members": [],
+      "size": 1
+    },
+    "removal_result": 3.0,
+    "save_immediate_model_equal": true,
+    "save_matches_command_before": true,
+    "save_file_pair": [
+      {
+        "exists": false
+      },
+      {
+        "exists": false
+      }
+    ],
+    "restart_checkpoint_paths": [
+      null,
+      null
+    ],
+    "restart_clears": true,
+    "refused_equals_retry_baseline": true,
+    "exact_callable_restored": true
+  },
+  "canonical_body_hashes_verified": [
+    1815,
+    1816,
+    1817
+  ],
+  "remaining_gaps": [
+    "Fault occurs at proof index8 before first command-before4462 at index9. STATE.session binds only while arming the fault; equality is refused-to-retry baseline, not failing-command atomicity.",
+    "No checkpoint-file objects in command-before or publication-refused; Restart samples checkpoint_path None rather than the requested Save path. Literal checkpoint_files:[] is not measured inventory.",
+    "No-page test supplies an already-built placed_close via _evaluate lambda; it never reaches open_placed_dialogue effects-presence predicate. No retained packaged-case acquisition artifact supports a corpus negative.",
+    "New entry/no-page API checks do not exercise reached publish/retire refusal retention; remove observation-only policy_stored from semantic transition snapshot because _restore_transition installs every key as a session attribute."
+  ],
+  "group_verdicts": {
+    "1": "partial: offered and entry API state supported; actual no-page predicate and branch refusal gaps",
+    "2": "supported observed offered reply/removal route",
+    "3": "partial: pre-failure command baseline/files absent",
+    "4": "supported finite immutable-source/derived-input envelope"
+  },
+  "parent_focused_tests": "110 reported; not rerun by reviewer",
+  "optimization": "UNMEASURED",
+  "protected_before": {
+    "AUTONOMOUS_RE_STATE.md": {
+      "bytes": 147350,
+      "sha256": "d64014539e49badffdca70e032144f4664e0a3a95b810ec8a9aa4e84fa39eda6"
+    },
+    "reviews/workflow-status.json": {
+      "bytes": 1628,
+      "sha256": "cfe0cf345dfa0812b914d4fa47e596f677a6a292f63f23b7a45abb4d1586adf9"
+    },
+    "AUTONOMOUS_RE_LOOP.md": {
+      "bytes": 37017,
+      "sha256": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74"
+    },
+    "AUTONOMOUS_RE_RESULTS_RU.md": {
+      "bytes": 639494,
+      "sha256": "56729aa2c8a416e2470297fbffe02222a0d6522ddb20cf249f606081ff7ad9fd"
+    }
+  }
+}

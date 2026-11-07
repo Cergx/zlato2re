@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C176-r3-to-r4",
+  "cycle_id": "RE-C176",
+  "next_cycle": "RE-C176",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 3,
+  "next_revision": 4,
+  "baseline_iteration": 1814,
+  "old_review_baseline": 1816,
+  "review_baseline": 1817,
+  "old_review_budget": 2,
+  "review_budget": 2,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1815,
+    1816,
+    1817
+  ],
+  "cycle_started_iterations": 3,
+  "iteration_range": [
+    1815,
+    1817
+  ],
+  "outcomes": {
+    "completed": [],
+    "partial": [
+      1815,
+      1816,
+      1817
+    ],
+    "failed": [],
+    "research-only": [],
+    "interrupted": []
+  },
+  "old_interval_starts_consumed": 1,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1818,
+  "review_after_iteration": 1819,
+  "review_path": "reviews/review-RE-C176-r3.md",
+  "review_sha256": "cd7246ead369f9bcb462488cfcee45b28725397fae49cb1aeb9dc68da1ceec6b",
+  "disposition_path": "reviews/archive/RE-C176/revision3-closure.json",
+  "disposition_sha256": "05c208d16daf40b7065b00314c19ac417420be3305fc72c720cd2ed14f860299",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C176/task-plan-r3.md",
+      "sha256": "ec172da2eb41dc9b3119c329cba41ee2ab7172722b42f29763b270e473050f9c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C176/iteration-reports-before-r4.md",
+      "sha256": "af7bdd61473adfb0893de86764b730fc3df1ad5109601d386712d70317cad9aa"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C176/revision3-closure.json",
+      "sha256": "05c208d16daf40b7065b00314c19ac417420be3305fc72c720cd2ed14f860299"
+    }
+  ],
+  "owner_snapshot_archives": [
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C176/global-plan-before-r4.md",
+      "bytes": 49724,
+      "sha256": "e70607ce7a445674fe293f62254b8846cd1da2ac61064a94e99272c4ee388e22"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C176/user-actions-before-r4.md",
+      "bytes": 1846,
+      "sha256": "cc8fa22ef138ccd9497e0260c27c725543d75c52066407b62b1f82fdf0230376"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C176-r3-to-r4.pre-revision.json",
+  "recovery_sha256": "5654616fe044f61d34efb418edb1351577668a19f13c9c2e9f7b545a432bf457",
+  "audit_path": "reviews/archive/RE-C176/reviewer-verification-r3.json",
+  "audit_sha256": "fb4cd31584e1b33d135a27e273dea669b6d8ff13d0213a6c85791c06455ceb5c",
+  "next_plan_sha256": "032c3c3d5f2e8dfeca1efa28974fa032961c70b8e85a246433f3be0c7fefd00b",
+  "global_plan_sha256": "940ed7848aee9dba949115b4ec5b09af31381ab1b06f2eb9dc1f1ad68f2959c8",
+  "user_actions_sha256": "ed88692a9ebae4d78450267480f0acf249d467be5143b2021987fcb885b22325",
+  "reports_sha256": "7fb8b25483db9b071e8b25cae8f99df717c13a02b865d5f27228caef7a2e4f78",
+  "global_history_sha256": "508bcda09488864ba96aa02f22fc15e6c0eb8ac483086edac2012f6b7beedd72",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "recommended_state_alignment": {
+    "iteration": 1817,
+    "cycle_id": "RE-C176",
+    "revision": 4,
+    "global_milestone": "G1",
+    "baseline_iteration": 1814,
+    "review_baseline": 1817,
+    "review_budget": 2,
+    "counted_iterations": 3,
+    "interval_starts_consumed": 0,
+    "next_iteration": 1818,
+    "review_after_iteration": 1819,
+    "acceptance_met": false,
+    "groups": {
+      "1": "partial: offered and entry API state supported; actual no-page predicate and branch refusal gaps",
+      "2": "supported observed offered reply/removal route",
+      "3": "partial: pre-failure command baseline/files absent",
+      "4": "supported finite immutable-source/derived-input envelope"
+    },
+    "current_next": "Finish SAME authored-order outcome: actual no-page builder/session plus branch refusals; bind observer before first command, verify first-attempt chronology and declared whole model/finite checkpoint-path file pairs around refusal/exact-before-identical-retry/Save/Restart; reuse real noncurrent order removal and fresh continuation. Prefer one start.",
+    "corrections": [
+      "Fault occurs at proof index8 before first command-before4462 at index9. STATE.session binds only while arming the fault; equality is refused-to-retry baseline, not failing-command atomicity.",
+      "No checkpoint-file objects in command-before or publication-refused; Restart samples checkpoint_path None rather than the requested Save path. Literal checkpoint_files:[] is not measured inventory.",
+      "No-page test supplies an already-built placed_close via _evaluate lambda; it never reaches open_placed_dialogue effects-presence predicate. No retained packaged-case acquisition artifact supports a corpus negative.",
+      "New entry/no-page API checks do not exercise reached publish/retire refusal retention; remove observation-only policy_stored from semantic transition snapshot because _restore_transition installs every key as a session attribute.",
+      "Preserve canonical PARTIAL1815–1817 and all starts/history/lessons/deferred verdicts; no reset/close/reporter; desktop terminally paused."
+    ]
+  },
+  "activation_owner": "Default verifies authentic bridge and verify-revision, aligns STATE then applies revise NOT activate; reviewer leaves workflow-status pending.",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED",
+  "verification": {
+    "canonical_start_report_bytes_preserved": true,
+    "history_suffix_byte_identical": true,
+    "original_four_acceptance_groups_unchanged": true,
+    "archives_verified": true,
+    "reviewer_product_tests_builds_controls_desktop_executed": false,
+    "state_untouched": true,
+    "workflow_status_untouched": true
+  },
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C176-r3.md",
+    "reviews/archive/RE-C176/task-plan-r3.md",
+    "reviews/archive/RE-C176/iteration-reports-before-r4.md",
+    "reviews/archive/RE-C176/global-plan-before-r4.md",
+    "reviews/archive/RE-C176/user-actions-before-r4.md",
+    "reviews/archive/RE-C176/reviewer-verification-r3.json",
+    "reviews/archive/RE-C176/revision3-closure.json",
+    "reviews/transitions/RE-C176-r3-to-r4.pre-revision.json",
+    "reviews/transitions/RE-C176-r3-to-r4.json"
+  ],
+  "recorded_utc": "2026-11-07T15:43:36.447065+00:00"
+}

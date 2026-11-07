@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C176",
+  "revision": 2,
+  "recorded_utc": "2026-11-07T15:25:13.359613+00:00",
+  "method": "Offline artifact parsing/hashing and selective source review only; no product/test/build/control/desktop run",
+  "child": {
+    "pid": 16488,
+    "returncode": 0,
+    "streams_match": true,
+    "manifest_raw_objects_match": true,
+    "proof_tags": {
+      "product-evaluation": 14,
+      "published": 9,
+      "party-read": 6,
+      "publication-refused": 1,
+      "restored-at-command-read": 1,
+      "save-refused": 1,
+      "restart": 1,
+      "exit": 1
+    },
+    "evaluation_origins": {
+      "product": 12,
+      "observer": 2
+    }
+  },
+  "finite_identity": {
+    "pins_current_mismatches": [],
+    "pre_post_equal": true,
+    "product_sources": 66,
+    "archives": 4,
+    "saves": 10,
+    "sinks": 2,
+    "config": 1,
+    "observer_files": 1,
+    "total_pins": 84,
+    "module_rows": 119,
+    "control_cases": 11,
+    "control_raw_streams": 22,
+    "control_identity_mismatches": [],
+    "scope": "Immutable-source/derived-input envelope, not total byte/OS trace or blanket desktop abstention"
+  },
+  "accepted_observations": {
+    "party_reads": 6,
+    "all_read_objects_equal": true,
+    "malformed_model_bracket_equal": true,
+    "save_model_equal": true,
+    "save_files": [
+      {
+        "exists": false
+      },
+      {
+        "exists": false
+      }
+    ],
+    "save_policy_stored": {
+      "policies": {
+        "L2_1.P143_Zemfira": 1
+      },
+      "flags": {
+        "L2_1.P143_Zemfira": 1
+      }
+    },
+    "save_roster": {
+      "members": [
+        "L2_1.P143_Zemfira"
+      ],
+      "size": 2
+    },
+    "restart_clears": true,
+    "restart_checkpoint_paths": [
+      null,
+      null
+    ],
+    "refused_equals_restored": true,
+    "restored_identity": true,
+    "retry_command": "4462"
+  },
+  "remaining_gaps": [
+    "No ally-only entry/no-page runtime or API-shape reproduction retained; existing three policy tests exercise offered replies only",
+    "No authored order then removal then Save capture; current stored-order Save row still has Zemfira in roster",
+    "No immediate whole pre-4462 object: prior published snapshot precedes caller installation, differs from refusal in view and last_reply; refusal==restored checks only post-failure neutrality",
+    "No declared checkpoint path/file pair around publication fault; save captures requested absent ally.sav.json, restart samples checkpoint_path None rather than that requested file",
+    "Duplicate ally_policy_commands key remains at placed_dialogue.py close dictionary lines258-259 despite r2 cleanup instruction"
+  ],
+  "group_verdicts": {
+    "1": "partial",
+    "2": "supported for observed offered reply route",
+    "3": "partial",
+    "4": "supported finite immutable-source/derived-input envelope"
+  },
+  "optimization": "UNMEASURED",
+  "parent_focused_tests": "108 reported; not rerun by reviewer",
+  "protected_before": {
+    "AUTONOMOUS_RE_STATE.md": {
+      "bytes": 147337,
+      "sha256": "af46d1f1da853390dfe01e0b1f261aeac98fcbed65772a44facb75c5c6cb2b53"
+    },
+    "reviews/workflow-status.json": {
+      "bytes": 1602,
+      "sha256": "7a8123b02dac466956d7984e70e825a998e1485cbc2e1a61a01ae5ac3dc93ac5"
+    },
+    "AUTONOMOUS_RE_LOOP.md": {
+      "bytes": 37017,
+      "sha256": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74"
+    },
+    "AUTONOMOUS_RE_RESULTS_RU.md": {
+      "bytes": 639494,
+      "sha256": "56729aa2c8a416e2470297fbffe02222a0d6522ddb20cf249f606081ff7ad9fd"
+    }
+  }
+}

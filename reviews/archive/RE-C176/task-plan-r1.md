@@ -1,0 +1,41 @@
+<!-- re-plan {"cycle_id":"RE-C176","revision":1,"status":"active","type":"authored named-member ally orders in shared placed terminal","global_milestone":"G1","baseline_iteration":1814,"review_baseline":1814,"N":4,"latest_review":"reviews/review-RE-C175-r2.md"} -->
+
+# RE-C176 r1 — authored ally orders become live shared-session state
+
+## Coherent outcome and budget
+
+An ordinary placed-terminal player follows the real offered Zemfira orders and sees the named companion's stored code/name/flag and bounded decision change in the SAME shared session. Reuse the existing native-backed party policy model; do not merely print evaluator command dictionaries. This is new integration of authored order effects, not C175 roster readout polishing or C171 persistence reacceptance.
+
+G1; baseline/review1814; N4 maximum, cycle0/10, interval0/4, next1815/review by1818. Combine source/producers, implementation and intended-consumer acceptance; no compulsory four starts. Early review on achieved outcome, material route invalidation, protected-file need or repeated equivalent failure without an in-plan alternative; otherwise review by1818. Every failed/research-only/interrupted substantive start counts; at10 honest closure/reselection only.
+
+C175 CLOSED COMPLETED finalr2 at2/10/final1/2; both canonical PARTIAL1813–1814 retained verbatim. Original four bounded roster-readout groups accepted, not native presence or companion persistence. Review/archives/closure/reporter inputs: reviews/review-RE-C175-r2.md and reviews/archive/RE-C175/.
+
+## Reuse and contract
+
+- `cs_dialogue.py` RS_ALLY_CMD emits named person/policy in `policy_commands`. Recover the exact reached shapes through the existing packaged resolver; no guessed command IDs, name aliases or coordinate substitutions. `placed_dialogue.view_effects` currently drops this particular policy family while exposing other families; preserve it explicitly through actual caller/view paths.
+- Reuse `party.AllyPolicyState`, `apply_policy_command`, code lookup and `readback`; inspect existing `input_play` Zemfira producer/application as concrete implementation leads. No parallel policy table or state machine. Target is the command's byte-exact named CURRENT roster member, not automatically the interlocutor. Missing authority/member/unknown policy fails closed.
+- Code0 is EXPLICIT CMD_ALLY_DO_NOT_FIGHT, bounded NO_POLICY/FLEE with stored flag1 after the supported application. Unset is distinct from0. Code1 CMD_ALLY_ALL_TARGET is POLICY_SET; prior flag1 is retained; no new native attack/target/LIFE decision can be inferred. Readout reports stored state and must not call evaluate/apply or mutate flags.
+- Keep policy state alongside the existing shared session authority, candidate-before-publication/retirement installation and rollback surfaces. Entry/reply/no-page/reentry paths must not silently drop or prematurely install reached order effects. Preserve roster/result/owner/overrides and existing consumers; do not extend unrelated effect families.
+- Persistence is NOT this outcome. Existing checkpoint readers cannot silently restore an empty policy state after accepted orders: reject any Save that cannot represent current order state before file/path adoption, with exact model/file retention. Restart legitimately discards order state and keeps checkpoint bytes/path; legacy checkpoints retain their documented meaning. No new schema or general companion save campaign.
+
+## Dependent work
+
+1. Bind existing native-backed model, actual evaluator→view→shared-session call chain and real packaged4391 order route in one bounded acquisition. Reproduce dropped/uninstalled order behavior through the ordinary terminal before fixing; if actual behavior differs, follow evidence and repair within this outcome. Read relevant skills. Inspect configured legacy equivalent read-only only as a lead when needed; never authority or a copied implementation.
+2. Carry/apply named order effects transactionally using existing model, update all affected callers, snapshots/reset and persistence guards; add player-readable stored policy readback using the existing party consumer style. Update docs and observing behavioral tests only where meaningful; no wiring/source-text/test-count checks.
+3. Drive one real ordinary child from admitted/unset through offered4391→4462/code0, acknowledgement568, legitimate reentry→4391→4443/code1, acknowledgement568, readback and continued dialogue. Resolve actual offered pages/order from current authorities; never invent an unavailable selection or call helper setters as a producer. Exercise refusal/recovery at the actual consumed publication edge and order-aware persistence refusal in that same loop where possible. Retain immediate whole model/file pairs and exact callable restoration BEFORE identical same-child retry.
+4. Independently join raw output, actual command/evaluation inputs and finite current/pre-post identity envelope once, including relevant environment, config, archives/loose producers, product, observer and BOTH sinks. Reuse identity-matching safety controls rather than making a control/hash/suite-only start. Review early when all four original groups pass; tests do not replace actual consumer proof.
+
+## Observable intended-consumer acceptance — all four required
+
+1. **Source-backed order state:** actual offered authored command reaches shared state for the byte-exact current member; unset/code0/code1, stored flags and bounded readback retain the existing native-backed meanings. All touched publication/rollback/reset paths account for policy state; readout is evaluator-free/read-only and explicit PORT_ONLY. Unknown/nonmember contexts refuse without partial changes.
+2. **Joined ordinary consumer:** real stdin child exposes unset→authored0/flag1/FLEE→authored1/retained1/unsupported decision, legitimate acknowledgement/reentry/continued dialogue and readable live values, not observer-seeded state or command echoes. Existing party roster/result remain correct. No combat/follow/formation or native parity claim.
+3. **Atomic/refusal/reset boundary:** immediate declared whole session/files remain equal on malformed/read-only commands, reached publication/retirement failure and unsupported order persistence. Restore EXACT consumed callable before identical same-child retry; accepted order installs once. Ordinary closed Restart clears policy state without file/path mutation, then fresh authored interaction remains possible. Unsupported mixed families refuse before partial changes if they occur; do not reopen C171's broad campaign or manufacture arbitrary faults.
+4. **Reproducible background envelope:** canonical argv/cwd/executable/PID/environment/unset interpretation/raw streams/exits, actual inputs and finite product/source/config/observer/BOTH-sink identities with pre/post equality. Declare immutable archives/loose producers, derived caches/inputs and observer work honestly; separate hash probes are not consumer bytes. Focused observing checks and actual child proof, no suite/count/OS-wide audit requirement.
+
+## Gates and boundaries
+
+Parent verifies authentic bridge plus verify-transition --receipt reviews/transitions/RE-C175-r2-to-RE-C176.receipt.json, aligns factual STATE/sole NEXT, activates and completes ONE verified acknowledged C175 reporter with fresh parent-clock recorded_utc BEFORE1815. Staged files do not activate. Preserve both PARTIAL1813/1814 reports, starts, all history/lessons and deferred verdicts.
+
+BACKGROUND ONLY; desktop terminally paused: no Tk/Tcl/game/DXWnd/focus/input/capture/native-memory/debugger/audio/desktop retry. Mode/STOP/pause/owner/roles/standing authorization unchanged; only operator clears STOP. Resolve roots through automation.host_paths; guard every write inside project_root outside authoritative/legacy roots; runtime writes only runtime/disposable/work. No new driver/resolver/adapter/scheduler/watcher, general AI/combat/equipment/quest subsystem, native producer or checkpoint schema. C166/C168/C169 BLOCKED and C157/C158/C162/C170/C171/C172/C173 PARTIAL remain deferred. Whole project incomplete; optimization UNMEASURED.
+
+No user-only prerequisite. UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled. Сейчас помощь пользователя не требуется.

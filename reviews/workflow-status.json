@@ -2,17 +2,12 @@
   "schema": 1,
   "active_cycle": "RE-C176",
   "last_transition": {
-    "id": "RE-C176-r2-to-r3",
-    "receipt": "reviews/transitions/RE-C176-r2-to-r3.json",
+    "id": "RE-C176-r3-to-r4",
+    "receipt": "reviews/transitions/RE-C176-r3-to-r4.json",
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C176",
-    "reason": "achieved outcome after the r2 revision: entry/no-page API-shape coverage, order→removal→save with noncurrent order, true pre-command fault/save pairs, restart and fresh order, 110 focused tests — close or extend",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -26,22 +21,23 @@
   "reporting": null,
   "last_review": {
     "cycle_id": "RE-C176",
-    "revision": 2,
-    "review_path": "reviews/review-RE-C176-r2.md",
-    "receipt": "reviews/transitions/RE-C176-r2-to-r3.json",
-    "disposition": "reviews/archive/RE-C176/revision2-closure.json",
+    "revision": 3,
+    "review_path": "reviews/review-RE-C176-r3.md",
+    "receipt": "reviews/transitions/RE-C176-r3-to-r4.json",
+    "disposition": "reviews/archive/RE-C176/revision3-closure.json",
     "status": "resolved",
     "resolved_by": "default",
     "agent_id": null,
     "decision": "revise_approach",
     "authorized": {
-      "revision": 3,
+      "revision": 4,
       "review_budget": 2,
-      "review_baseline": 1816,
+      "review_baseline": 1817,
       "cycle_hard_max": 10,
       "starts_preserved": [
         1815,
-        1816
+        1816,
+        1817
       ]
     }
   }
