@@ -1,0 +1,95 @@
+{
+  "iteration": 1746,
+  "cycle_id": "RE-C168",
+  "revision": 1,
+  "kind": "eligibility predicate fully decoded; derived-getter dependency identified",
+  "recorded_utc": "2026-11-07T04:12:15Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1746
+  },
+  "status": "RESEARCH_ONLY_ELIGIBILITY_CHAIN",
+  "outcome": "research-only",
+  "product_change": "none",
+  "predicate": {
+    "function": "FUN_120b2fb8 (Client.dll vtable 0x12131340 slot +0x58 at 0x12131398)",
+    "table": "DAT_12110edc rows: count +0x18, bitmap +0x1c, array +0x14",
+    "algorithm": [
+      "row = table[index] after count/bitmap check; null row -> 0",
+      "base = row + 4",
+      "for each (field, getter) pair: if field > 1 and getter(context) < field -> return 0",
+      "return 1"
+    ],
+    "pairs": [
+      {
+        "field": "row+0x38",
+        "getter": "0x1201fb10"
+      },
+      {
+        "field": "row+0x3c",
+        "getter": "0x12020620"
+      },
+      {
+        "field": "row+0x40",
+        "getter": "0x120205b8"
+      },
+      {
+        "field": "row+0x44",
+        "getter": "0x12020380"
+      },
+      {
+        "field": "row+0x48",
+        "getter": "0x12020550"
+      },
+      {
+        "field": "row+0x4c",
+        "getter": "0x120204e8"
+      },
+      {
+        "field": "row+0x50",
+        "getter": "0x12020468"
+      }
+    ],
+    "field_compare": "CMP getter, field / JC fail (or JNC fail for the last): getter must be >= field"
+  },
+  "getter_0x12020468": {
+    "function": "0x12020468",
+    "shape": "derived numeric value, not a raw hero-sheet field",
+    "steps": [
+      "if arg != this+0x14: call 0x1201b034(arg)",
+      "FILD [this+0x60]; call 0x1201b1c4(this, 0xa, float)",
+      "call 0x12004794 (float->int)",
+      "if [this+0xc] != 0: add [this+0x17c]",
+      "call 0x1201fab4(this, arg, 0x15); if result >= 0xa: add 2",
+      "clamp to [1, [[0x12106ac0]+0x8c]]"
+    ],
+    "consequence": "the +0x50 requirement (if the sword row carries it) needs the Client character-sheet derivation chain, not a configured hero-sheet scalar"
+  },
+  "candidate_row_mapping": {
+    "tail_offset": 95,
+    "file_length": 195,
+    "tail_dwords_0x38_to_0x50_from_tail_base": [
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      8
+    ],
+    "mapping_status": "HYPOTHESIS: record base == .itm opaque tail start; weight at +0x0c matches the known weight_units=20, but the requirement block mapping is not confirmed by a loader decode",
+    "requirement_if_mapping_holds": "only row+0x50 = 8 exceeds 1, so eligibility would require getter 0x12020468(context) >= 8"
+  },
+  "method": "created the undefined function 0x120b2fb8 in a disposable copy of the retained Client project and listed the compiled body; listed the getter body; no runtime, no desktop, no native execution",
+  "harness_note": "CreateAndDump decompilation returned empty C for these functions, so the hand-checked instruction listings are the evidence; the decompiler limitation is recorded, not worked around with guesses",
+  "next_offline_work": "confirm the .itm tail -> Client row mapping for reference 532 and decode the four helpers of getter 0x12020468 (0x1201b034, 0x1201b1c4, 0x12004794, 0x1201fab4) to size the derivation chain; if its input object is only constructible from unmodelled Client creation state, request a route-invalidation review instead of fabricating stats",
+  "desktop_required_so_far": false,
+  "harness_hashes": {
+    "listing.log": "73adc0f3d7a1ed056b7e57e93c5d1dc73bd75e43229e33bb71a64fc14b1473ed",
+    "listing2.log": "f061c3a50aa4b25157a6843ea8ff13907bf0ca17d756d4c759f30eda51da3d56",
+    "getter7-listing.log": "576da8f6dbfe4baab331329e11be8bffadc497b8df979710155f2baa96eb8690",
+    "create-dump.log": "66edd370507c8de4bd9d69ed8d251df23ac2a69a50b48a988197a45cad3a26f1"
+  },
+  "product_hashes": {
+    "replay/inventory.py": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4"
+  }
+}

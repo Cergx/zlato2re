@@ -27,3 +27,19 @@ Iteration1745 (RE-C168 r1/G3/N4, first start) recovered a bounded equipment-acti
 
 **Limits.** Static/retained-evidence contract only; the sword is not equipped, nothing ran natively, and no product or test changed.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1746, "iteration_id": "Iteration1746", "cycle_id": "RE-C168", "started_utc": "2026-11-07T04:07:12.348918+00:00"} -->
+
+<!-- re-report {"iteration": 1746, "iteration_id": "Iteration1746", "cycle_id": "RE-C168", "outcome": "research-only", "body_sha256": "55c43a33b83a07e5240813b28e78cff22acfb4728ca3be778e1c998a90c5aa61"} -->
+Iteration1746 (RE-C168 r1/G3/N4, second start) completed the equipment eligibility predicate decode offline; no runtime and no product change.
+
+**Method.** `FUN_120b2fb8` (Client vtable `0x12131340` slot `+0x58`, slot word at `0x12131398`) had no defined function boundary in the retained project, so it was created in a disposable copy and its compiled body listed. `CreateAndDump`'s decompiler output was empty for this program, so the hand-checked instruction listing is the evidence; that limitation is recorded rather than guessed around.
+
+**Predicate.** Fetch the Client table row by index (count `+0x18`, bitmap `+0x1c`, array `+0x14`); a null row returns 0. Then for seven (field, getter) pairs — `row+0x38` → `0x1201fb10`, `+0x3c` → `0x12020620`, `+0x40` → `0x120205b8`, `+0x44` → `0x12020380`, `+0x48` → `0x12020550`, `+0x4c` → `0x120204e8`, `+0x50` → `0x12020468` — any field above 1 requires the corresponding getter to return at least that value, otherwise the predicate returns 0. It returns 1 when all checks pass.
+
+**Critical finding.** The seventh getter `0x12020468` is a derived numeric value, not a configured hero-sheet scalar: it converts `[this+0x60]` through `0x1201b034`/`0x1201b1c4`/`0x12004794`, adds `[this+0x17c]` when `[this+0xc]` is set, adds 2 when `0x1201fab4(this, arg, 0x15) >= 0xa`, and clamps to `[1, [[0x12106ac0]+0x8c]]`. So eligibility for any item whose `row+0x50` exceeds 1 needs that Client character-sheet derivation chain.
+
+**Candidate mapping.** For the sword `532`, the `.itm` opaque tail base as the Client row base remains a hypothesis; it is supported by the known weight field (`tail+0x0c` = `weight_units` 20). Under it the seven requirement dwords are `1, 1, 1, 1, 0, 0, 8`, so only `row+0x50` would demand a derived value of at least 8. This is stated as a hypothesis, not a joined fact.
+
+**Next.** Confirm the tail→row mapping for `532` and decode the four helper functions to size the derivation chain. If its input object is constructible only from unmodelled Client creation state, the honest outcome is a route-invalidation review, not fabricated stats. No desktop dependency has been established so far.
+<!-- /re-report -->
