@@ -5,7 +5,12 @@
     "id": "RE-C169-r3-to-RE-C170",
     "receipt": "reviews/transitions/RE-C169-r3-to-RE-C170.receipt.json"
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C170",
+    "reason": "interval 4/4 of RE-C170 r1: atlas delivered, journey/resume children proven, background proof recorded; close decision needed",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

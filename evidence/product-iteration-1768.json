@@ -1,0 +1,78 @@
+{
+  "iteration": 1768,
+  "cycle_id": "RE-C170",
+  "revision": 1,
+  "kind": "scoped background proof: sink zero attempts, controls fire, module inventory",
+  "recorded_utc": "2026-11-07T07:14:53Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1768
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "measured": {
+    "sink_child": {
+      "runner": "runs/iteration1768-c170-proof/modules_child.py",
+      "env": "PYTHONPATH=runs/iteration1727-c163-atomic/sink; ATOMIC_DESKTOP_LOG=runs/iteration1768-c170-proof/attempts.log",
+      "exit": 0,
+      "stderr_bytes": 0,
+      "modules": 150,
+      "forbidden_modules": [],
+      "atlas_blocks": 1,
+      "attempts_log": "not created (zero desktop attempts)"
+    },
+    "canonical_children_under_sink": {
+      "writer": {
+        "exit": 0,
+        "saved_bytes": 2056,
+        "stderr_bytes": 0,
+        "attempts_log": "not created"
+      },
+      "fault_child": {
+        "exit": 0,
+        "consumed": 1,
+        "refusals": 1,
+        "state_equal": true,
+        "restored_read": true,
+        "attempts_log": "not created"
+      }
+    },
+    "positive_controls": {
+      "runner": "runs/iteration1727-c163-atomic/prove_desktop_guard.py",
+      "output": "runs/iteration1768-c170-proof/controls.json",
+      "exit": 0,
+      "checks": {
+        "all_guarded": true,
+        "one_independent_attempt_per_control": true
+      },
+      "cases": [
+        "Tk",
+        "Toplevel",
+        "screen_grab",
+        "SetForegroundWindow",
+        "cached_foreground",
+        "keybd_event",
+        "SendInput",
+        "BlockInput",
+        "mouse_event",
+        "SetCursorPos",
+        "SetWindowPos"
+      ],
+      "attempts": 11
+    },
+    "full_suite": "the clean unbuffered run (service suite1766, log runs/iteration1766-c170-journey/suite-1766.log) is still in progress at this record (11 of 80 files passed, no FAIL); the environment runs about 1.5 files per minute, so completion is not claimed."
+  },
+  "change_hashes": {
+    "runs/iteration1768-c170-proof/modules_child.py": "85068e674f6b0599c101dceb5aaf16df54e4ceeac36ea9e95b25e3be771de960",
+    "runs/iteration1768-c170-proof/child.out": "ba7ef256a365eb7fae85567d4884daa168417e64ac5a17ed7e4cb9c97b9b8908",
+    "runs/iteration1768-c170-proof/controls.json": "1bc7e4aff8de62ae28519b3fe931b8f91b9dca2360b53b973fc971e86b770095",
+    "runs/iteration1768-c170-proof/writer.out": "b947811aab635febb7f0a36a369ab0cde57df3cad2a23cc70f1fba3d076055ad",
+    "runs/iteration1768-c170-proof/fault.out": "581af85e88cdcc9c6e837ba506e5e5d2ecd10f97cc52608b2007b3e5488c4fde",
+    "runs/iteration1768-c170-proof/modules.json": "0a6bdd183a8d553264ce97328e69352339de6fa9a4c1a51da076cc6cc5309fd8"
+  },
+  "next_step": "interval 4/4 is spent: the review decides the cycle outcome with the atlas delivered, the journey and resume children proven and the background proof recorded",
+  "desktop_required": false,
+  "limits": [
+    "The sink and its controls are the project's retained failing-sink harness; their zero/positive results are background-process facts, not native-game evidence.",
+    "No native map, discovery, travel or graphical parity claim."
+  ]
+}

@@ -59,3 +59,21 @@ Iteration1767 proved resume and recovery with real children; no product change.
 
 **Limits.** PORT_ONLY read-only atlas; the fault child is a real ordinary process but its injected reader failure is a callable simulation, not a native observation.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1768, "iteration_id": "Iteration1768", "cycle_id": "RE-C170", "started_utc": "2026-11-07T07:12:57.577491+00:00"} -->
+
+<!-- re-report {"iteration": 1768, "iteration_id": "Iteration1768", "cycle_id": "RE-C170", "outcome": "partial", "body_sha256": "046f915b4f4d389706791f6118503faca3eb905082dcac1a3db5d42db9773544"} -->
+Iteration1768 recorded the scoped background proof; no product change.
+
+**Sink-installed consumer.** A canonical child (`runs/iteration1768-c170-proof/modules_child.py`) ran the ordinary atlas consumer with the retained failing sink installed (`PYTHONPATH=runs/iteration1727-c163-atomic/sink`, `ATOMIC_DESKTOP_LOG=runs/iteration1768-c170-proof/attempts.log`): exit 0, empty stderr, **150 modules, no forbidden module**, one real atlas block, and the attempt log was never created — zero desktop attempts.
+
+**Canonical children.** The writer child and the fault child also ran under the sink with zero attempts: the writer saved 2056 bytes; the fault child consumed its one injected refusal, kept state equal and restored the read.
+
+**Positive controls.** The independent `prove_desktop_guard.py` run passes with `all_guarded=true` and `one_independent_attempt_per_control=true` over all eleven cases — Tk, Toplevel, screen_grab, SetForegroundWindow, cached_foreground, keybd_event, SendInput, BlockInput, mouse_event, SetCursorPos, SetWindowPos — so the sink demonstrably fires when a desktop entry point is touched.
+
+**Suite status.** The clean full suite (`suite1766`) is still in progress — 11 of 80 files passed, no FAIL, at roughly 1.5 files per minute — and is not claimed complete.
+
+**Review.** The interval is 4/4 spent; the review decides the cycle outcome with the atlas command delivered, the journey and resume children proven, and the background proof recorded.
+
+**Limits.** The sink and controls are the retained project harness; their results are background-process facts, not native-game evidence. No native map, discovery, travel or graphical parity claim.
+<!-- /re-report -->
