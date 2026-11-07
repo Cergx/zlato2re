@@ -1958,6 +1958,71 @@ else:
         self.assertEqual((_transition_snapshot(session), session.party,
                           session.party_result), before)
 
+    def test_save_as_writes_and_adopts_a_new_path_with_spaces(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            target = os.path.join(base, 'branch a.json')
+            session = PlacedTerminalSession(level='l93_4', target=(103, 122))
+            out = io.StringIO()
+            code = session.run(
+                stdin=io.StringIO('dismiss\nsave %s\nsave\nquit\n' % target),
+                stdout=out)
+            self.assertEqual(code, 0)
+            self.assertTrue(os.path.exists(target))
+            self.assertEqual(session.checkpoint_path, target)
+            self.assertEqual(os.path.getsize(target), 819)
+            self.assertIn('Saved 819 bytes', out.getvalue())
+
+    def test_save_as_refuses_an_active_page_and_outside_destination(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            target = os.path.join(base, 'ok.json')
+            session = PlacedTerminalSession(level='l93_4', target=(103, 122))
+            out = io.StringIO()
+            session.run(stdin=io.StringIO('save %s\nquit\n' % target), stdout=out)
+            self.assertFalse(os.path.exists(target))
+            self.assertIsNone(session.checkpoint_path)
+            outside = os.path.join(ROOT, '..', 'escape.json')
+            out = io.StringIO()
+            code = session.run(
+                stdin=io.StringIO('dismiss\nsave %s\nquit\n' % outside),
+                stdout=out)
+            self.assertEqual(code, 0)
+            self.assertIn('Refused:', out.getvalue())
+            self.assertIsNone(session.checkpoint_path)
+            self.assertFalse(os.path.exists(os.path.abspath(outside)))
+
+    def test_save_as_keeps_earlier_branches_and_load_adopts(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            a = os.path.join(base, 'a.json')
+            b = os.path.join(base, 'b.json')
+            c = os.path.join(base, 'c.json')
+            session = PlacedTerminalSession(level='l93_4', target=(103, 122))
+            out = io.StringIO()
+            session.run(stdin=io.StringIO(
+                'dismiss\nsave %s\nsave %s\nquit\n' % (a, b)), stdout=out)
+            self.assertEqual(session.checkpoint_path, b)
+            with open(a, 'rb') as stream:
+                a_before = stream.read()
+            with open(b, 'rb') as stream:
+                b_before = stream.read()
+            out = io.StringIO()
+            session.run(stdin=io.StringIO('dismiss\nload %s\n' % a), stdout=out)
+            self.assertEqual(session.checkpoint_path, a)
+            out = io.StringIO()
+            session.run(stdin=io.StringIO('dismiss\nsave %s\nsave\nquit\n' % c),
+                        stdout=out)
+            self.assertEqual(session.checkpoint_path, c)
+            with open(a, 'rb') as stream:
+                self.assertEqual(stream.read(), a_before)
+            with open(b, 'rb') as stream:
+                self.assertEqual(stream.read(), b_before)
+            self.assertTrue(os.path.exists(c))
+
     def test_a_companion_checkpoint_refuses_another_live_context(self):
         import tempfile
 

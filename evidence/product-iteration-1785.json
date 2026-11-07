@@ -1,0 +1,37 @@
+{
+  "iteration": 1785,
+  "cycle_id": "RE-C172",
+  "revision": 1,
+  "kind": "ordinary command save [<path>] (Save As) with guarded destination adoption",
+  "recorded_utc": "2026-11-07T10:38:32Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1785
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "terminal": "the ordinary loop accepts `save [<path>]`: a bare save keeps the selected path, an explicit path is used verbatim (spaces work; matching quotes are unwrapped) and is adopted only after the write succeeds; empty targets refuse; the existing error list and staged atomic writer are reused, so guarded project-local paths are enforced by the existing resolver",
+    "help": "usage/help text updated for save [<path>] and the adoption rule",
+    "tests": [
+      "test_save_as_writes_and_adopts_a_new_path_with_spaces",
+      "test_save_as_refuses_an_active_page_and_outside_destination",
+      "test_save_as_keeps_earlier_branches_and_load_adopts (load adopts its own path; later Save As leaves earlier files byte-identical; bare save targets the new one)"
+    ],
+    "floor": "test_placed_terminal 81 -> 84"
+  },
+  "measured": {
+    "smoke": "ordinary CLI at l93_4: `save runs/.../a with space.json` wrote 819 bytes, `inspect` shows the adopted checkpoint path, bare `save` reused it; exit 0, empty stderr (runs/iteration1785-c172-saveas)",
+    "focused_suite": "tests/test_placed_terminal.py 84 tests OK"
+  },
+  "change_hashes": {
+    "replay/placed_terminal.py": "28dbf9fd10ee51f7dbd690a3c4270bb3ea23fb411f3f2f366eaedea3c6ecfb2b",
+    "tests/test_placed_terminal.py": "91eebd964905f1c1135f4db2f4b77bc771949efe06e2dea35a87ebad02eda987",
+    "tests/run_all.py": "cfcd4ca63e764528da921167f6dc8f6216a8e6d19ff6e5b8810a9280dc6fce9d",
+    "runs/iteration1785-c172-saveas/route.out": "e91abcfa8ca58c89df4161c7b5087901bdd752b26e3530ed91ab33dac51edd9f"
+  },
+  "next_step": "1786 earns A before the debit and saves it, performs the authored transfer and saves B at another destination, then loads each through ordinary commands",
+  "desktop_required": false,
+  "limits": [
+    "Guardian-profile grammar smoke only; the earned-Hero A/B matrix is the next start. No native save or new profile."
+  ]
+}

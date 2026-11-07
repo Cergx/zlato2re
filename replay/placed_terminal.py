@@ -297,7 +297,7 @@ class PlacedTerminalSession(PlacedSession):
     def print_help(self, stream):
         print('Commands: a reply key shown on the page, open, dismiss, inspect, '
               'exits, travel <target-level>, speakers, speaker <x> <y>, inventory, '
-              'item <kind> <reference>, owners, atlas, restart, save, load <path>, '
+              'item <kind> <reference>, owners, atlas, restart, save [<path>], load <path>, '
               'help, quit. EOF closes '
               'the session.', file=stream)
         print('exits/travel use packaged WD_LoadArea edges; speaker publishes an '
@@ -312,7 +312,9 @@ class PlacedTerminalSession(PlacedSession):
               'progress, accepts a fresh opening at the invocation level/target '
               'and leaves the checkpoint path and file bytes untouched.',
               file=stream)
-        print('save writes only at a closed boundary; quit/EOF never autosave.',
+        print('save [<path>] writes only at a closed boundary; the new path is '
+              'adopted only after the write succeeds, and bare save keeps using it. '
+              'quit/EOF never autosave.',
               file=stream)
         print('Dismiss closes the open page; open re-evaluates the target from '
               'the packaged source.', file=stream)
@@ -358,9 +360,19 @@ class PlacedTerminalSession(PlacedSession):
             if folded == 'help':
                 self.print_help(stdout)
                 continue
-            if folded == 'save':
+            if folded == 'save' or folded.startswith('save '):
+                target = None
+                if folded != 'save':
+                    target = command[len('save '):].strip()
+                    if len(target) >= 2 and target[0] == target[-1] \
+                            and target[0] in ('"', "'"):
+                        target = target[1:-1]
+                    if not target:
+                        print('Refused: use save [<path>]; state unchanged.',
+                              file=stdout)
+                        continue
                 try:
-                    saved = self.save()
+                    saved = self.save(target)
                 except (PlacedSessionRefused, placed_checkpoint.PlacedCheckpointError,
                         OSError, ValueError) as exc:
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
