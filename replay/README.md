@@ -362,7 +362,9 @@ transactionally: an absent/ambiguous/active target or a publication/source
 failure leaves the old target, page, owner, committed overrides, quest requests,
 presentation and delivery unchanged.
 
-On `l10_1`, `speaker 32 52` selects `L10.P548_Suburb_Starosta`, page `7817`;
+On `l10_2`, `speaker 158 283` selects `L10.P543_Anarchists_Agent` (page `7741`);
+reply `7742` is the authored paired item move. On `l10_1`, `speaker 32 52`
+selects `L10.P548_Suburb_Starosta`, page `7817`;
 reply `8391` reaches page `1601`. The real `7629`-earned Hero owner and its
 `812/1000` plus `532/1` records remain available through `inventory` and
 `item`; returning with `speaker 210 125` restores the commander target. The
@@ -416,14 +418,18 @@ Save/Load refuse open pages, visible inventory, foreign speaker profiles and
 live quest/stage requests that schema3 cannot represent. These requests remain
 diagnostics, not a recovered native quest receiver or general world-save state.
 A closed boundary reached through a packaged travel edge uses the separate
-travel-aware journey profile (`schema 4`,
-`calculated-placed-hero-journey-closed-progress-v1`, Iteration1729). Its identity
+travel-aware journey profile (`schema 5`,
+`calculated-placed-hero-journey-closed-progress-v1`, Iteration1729; schema 5 adds
+the script-owner block in Iteration1736). Its identity
 stores the current level, target and the exact packaged entry
 (`name/x/y/direction/source_level/script_name/target_level`) plus the calculated
 Hero owner and nonempty overrides; resource fingerprints bind the destination
 `.lvl`, the selected person's dialogue member, every exact
 `levels\<source>\scripts\<edge>.scr` copy, the configured RL5 save and the phrase
-table. Load rebuilds the route from current packaged resources — the edge must
+table. Schema 5 additionally stores the ordered non-Hero item moves this run
+applied (`script_owners`, person -> packaged technical name -> amount); decoding
+accepts only names that still exist in the packaged `tech_names.sdb`, so a
+document cannot invent an owner row. Load rebuilds the route from current packaged resources — the edge must
 still be the single packaged edge between those levels, its entry must resolve
 to the stored cell/facing, and the stored target must still be exactly one
 packaged placed person — before anything live moves; the endpoint is bound to
@@ -438,7 +444,15 @@ page `1620`, reply `3285`, save `2006` bytes, then change the live journey
 `l10_2/(247,129)/L10_2_e_L10_1` with the owner and `povtor=1`; a distinct fresh
 process resumed the same bytes before publishing, opened page `1620`, and
 continued through reverse travel and `7645` to `povtor=2`.
-Earlier synthetic Tk events are not acceptance.
+Iteration1736 bound the first authored outgoing Hero action and implemented its
+missing dependency: the `l10_2` placed `L10.P543_Anarchists_Agent` at `(158,283)`
+authors a paired move (Hero `MON_1_0_1` -5 and the agent +5) whose pages are gated
+only by the `LastPhrase`/`LastAnswer` chain. The shared transaction now prepares
+and installs both edges together: the Hero row moves by the packaged amount and
+the named script person gets its own ordered ledger row. The `owners` command and
+`inspect`'s `script_owners` show the ledger read-only; the owner/guardian
+profiles refuse to save while that ledger is nonempty, because only schema 5
+represents it. Earlier synthetic Tk events are not acceptance.
 
 ### Packaged cross-level round trip (PORT_ONLY)
 

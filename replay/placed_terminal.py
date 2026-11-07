@@ -221,6 +221,9 @@ class PlacedTerminalSession(PlacedSession):
             'committed_overrides': self.committed,
             'quest_requests': self.quest_requests,
             'current_owner': self._owner_json(),
+            'script_owners': {person: dict(sorted(rows.items()))
+                              for person, rows in
+                              sorted(self.script_owners.items())},
             'last_reply': self.last_reply,
             'published': None if self.published is None else {
                 'phrase_key': self.published[0],
@@ -235,15 +238,28 @@ class PlacedTerminalSession(PlacedSession):
                                else self.last_clear_header.hex()),
         }, ensure_ascii=False), file=stream)
 
+    def print_owners(self, stream):
+        """Read-only list of the ordered non-Hero item moves this run applied."""
+        print('Script owners: packaged non-Hero item moves this run '
+              '(calculated; PORT_ONLY):', file=stream)
+        if not self.script_owners:
+            print('  (no authored non-Hero moves)', file=stream)
+            return
+        for person in sorted(self.script_owners):
+            for reference, amount in sorted(self.script_owners[person].items()):
+                print('  person=%s item=%s amount=%g'
+                      % (person, reference, amount), file=stream)
+
     def print_help(self, stream):
         print('Commands: a reply key shown on the page, open, dismiss, inspect, '
               'exits, travel <target-level>, speakers, speaker <x> <y>, inventory, '
-              'item <kind> <reference>, save, load <path>, help, quit. EOF closes '
+              'item <kind> <reference>, owners, save, load <path>, help, quit. EOF closes '
               'the session.', file=stream)
         print('exits/travel use packaged WD_LoadArea edges; speaker publishes an '
               'exact placed person only at a closed boundary.', file=stream)
         print('inventory/item are read-only and show the live calculated Hero '
-              'owner, never configured save counts.', file=stream)
+              'owner, never configured save counts; owners shows the ordered '
+              'non-Hero moves this run applied.', file=stream)
         print('save writes only at a closed boundary; quit/EOF never autosave.',
               file=stream)
         print('Dismiss closes the open page; open re-evaluates the target from '
@@ -377,6 +393,9 @@ class PlacedTerminalSession(PlacedSession):
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
                 else:
                     self._print_page(stdout)
+                continue
+            if folded == 'owners':
+                self.print_owners(stdout)
                 continue
             if folded == 'inventory':
                 try:

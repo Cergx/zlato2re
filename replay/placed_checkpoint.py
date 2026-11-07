@@ -26,7 +26,7 @@ SCHEMA = 2
 PROFILE = 'calculated-placed-guardian-closed-progress-v2'
 OWNER_SCHEMA = 3
 OWNER_PROFILE = 'calculated-placed-hero-owner-closed-progress-v1'
-JOURNEY_SCHEMA = 4
+JOURNEY_SCHEMA = 5
 JOURNEY_PROFILE = 'calculated-placed-hero-journey-closed-progress-v1'
 MAX_CHECKPOINT_BYTES = 262_144
 
@@ -465,8 +465,60 @@ def _journey_identity_block(identity):
     return block
 
 
+def _script_owners_block(ledger, sdb_pak):
+    """The ordered non-Hero item moves this run applied.
+
+    A row is a packaged technical item name and a finite non-negative amount;
+    the name must exist in the packaged table, so a document cannot invent one.
+    """
+    from inventory import technical_item_references
+
+    if not isinstance(ledger, dict):
+        raise PlacedCheckpointError('script owners must be an object')
+    try:
+        references = technical_item_references(
+            sdb_pak.read(r'sdb\items\tech_names.sdb'))
+    except (KeyError, OSError, ValueError) as error:
+        raise PlacedCheckpointError(
+            'packaged technical item names are unavailable') from error
+    names = {name.upper(): name for name in references}
+    block = {}
+    for person, rows in ledger.items():
+        if not isinstance(person, str) or not person or '\x00' in person:
+            raise PlacedCheckpointError('script owner name is invalid')
+        if person == 'Hero':
+            raise PlacedCheckpointError(
+                'the Hero owner has its own supported block')
+        if not isinstance(rows, dict) or not rows:
+            raise PlacedCheckpointError('script owner rows are missing')
+        encoded = {}
+        for reference, amount in rows.items():
+            if not isinstance(reference, str) or not reference:
+                raise PlacedCheckpointError('script owner item name is invalid')
+            canonical = names.get(reference.upper())
+            if canonical is None:
+                raise PlacedCheckpointError(
+                    'script owner item %r is not packaged' % reference)
+            if canonical in encoded:
+                raise PlacedCheckpointError(
+                    'script owner item %r is duplicated' % canonical)
+            if (not isinstance(amount, (int, float)) or isinstance(amount, bool)
+                    or amount != int(amount) or amount < 0):
+                raise PlacedCheckpointError(
+                    'script owner amount is not a non-negative integer')
+            encoded[canonical] = int(amount)
+        block[person] = encoded
+    return block
+
+
+def _decode_script_owners_block(block, sdb_pak):
+    return {person: dict(rows)
+            for person, rows in _script_owners_block(block, sdb_pak).items()}
+
+
 def encode_journey_checkpoint(identity, committed, owner, resource_blobs,
-                              session_values, evaluation_digest, items_pak, sdb_pak):
+                              session_values, evaluation_digest, items_pak, sdb_pak,
+                              script_owners=None):
     """Serialize one closed destination journey document.
 
     The identity additionally carries the packaged travel entry, so a reader can
@@ -482,6 +534,7 @@ def encode_journey_checkpoint(identity, committed, owner, resource_blobs,
         'evaluation_sha256': _digest(evaluation_digest),
         'resource_sha256': resource_fingerprints(resource_blobs),
         'owner': _owner_block(owner, items_pak, sdb_pak),
+        'script_owners': _script_owners_block(script_owners or {}, sdb_pak),
     }
     return json.dumps(document, sort_keys=True,
                       ensure_ascii=False).encode('utf-8')
@@ -511,7 +564,8 @@ def read_journey_identity(payload):
     """Structural read of the journey identity; no resource comparison here."""
     document = _json_loads(payload)
     _keys(document, ('schema', 'profile', 'boundary', 'identity', 'committed',
-                     'session', 'evaluation_sha256', 'resource_sha256', 'owner'),
+                     'session', 'evaluation_sha256', 'resource_sha256', 'owner',
+                     'script_owners'),
           'checkpoint')
     if document['schema'] != JOURNEY_SCHEMA:
         raise PlacedCheckpointError('checkpoint schema %r is not supported'
@@ -530,7 +584,8 @@ def decode_journey_checkpoint(payload, expected_identity, resource_blobs,
     """Decode the journey profile against the RECONSTRUCTED route context."""
     document = _json_loads(payload)
     _keys(document, ('schema', 'profile', 'boundary', 'identity', 'committed',
-                     'session', 'evaluation_sha256', 'resource_sha256', 'owner'),
+                     'session', 'evaluation_sha256', 'resource_sha256', 'owner',
+                     'script_owners'),
           'checkpoint')
     if document['schema'] != JOURNEY_SCHEMA:
         raise PlacedCheckpointError('checkpoint schema %r is not supported'
@@ -570,16 +625,20 @@ def decode_journey_checkpoint(payload, expected_identity, resource_blobs,
         if not isinstance(value, (int, float)) or isinstance(value, bool):
             raise PlacedCheckpointError('committed override %r is not a number' % name)
     owner = _decode_owner_block(document['owner'], items_pak, sdb_pak)
-    return ({name: float(value) for name, value in committed.items()}, owner)
+    script_owners = _decode_script_owners_block(
+        document['script_owners'], sdb_pak)
+    return ({name: float(value) for name, value in committed.items()}, owner,
+            script_owners)
 
 
 def save_journey_checkpoint(path, identity, committed, owner, resource_blobs,
-                            session_values, evaluation_digest, items_pak, sdb_pak):
+                            session_values, evaluation_digest, items_pak, sdb_pak,
+                            script_owners=None):
     """Write the journey profile atomically."""
     path = resolve_path(path)
     payload = encode_journey_checkpoint(
         identity, committed, owner, resource_blobs, session_values,
-        evaluation_digest, items_pak, sdb_pak)
+        evaluation_digest, items_pak, sdb_pak, script_owners=script_owners)
     directory = os.path.dirname(os.path.abspath(path))
     os.makedirs(directory, exist_ok=True)
     fd, temporary = tempfile.mkstemp(prefix='.placed-journey-checkpoint-',

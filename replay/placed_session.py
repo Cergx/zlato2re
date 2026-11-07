@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import sys
 
@@ -110,6 +111,10 @@ class PlacedSession:
         # command never opens items.pak/sdb.pak, so a missing optional source
         # cannot change the existing page/refusal behavior.
         self.hero_owner = None
+        # Ordered non-Hero item moves this run applied, person -> item -> amount.
+        # The native inventories are actor state the port does not model; this
+        # ledger is exactly the packaged moves the run executed.
+        self.script_owners = {}
         self.presentation = DialoguePresentation(None)
         self.delivery = DialogueDelivery(0, True)
         self.view = None
@@ -155,31 +160,86 @@ class PlacedSession:
                 self.scripts, self.sdb, self.items,
                 world_level=0, rng_seed=self.seed))
 
-    def _owner_after_item_commands(self, candidate):
-        """Calculate a private owner update; no live state moves here."""
+    def _owners_after_item_commands(self, candidate):
+        """Calculate the private Hero owner and script-owner ledger; no install.
+
+        A packaged reply may move items between the Hero and a named script
+        person in one result. Every command is validated before any state is
+        built, and the pair is returned only after the whole set is supported;
+        the caller installs both edges together.
+        """
         commands = (candidate or {}).get('item_commands') or ()
         if not commands:
-            return self.hero_owner
-        for command in commands:
-            if (not isinstance(command, dict)
-                    or command.get('person') != 'Hero'
-                    or command.get('direction', 'in') not in ('in', 'out')):
-                raise PlacedSessionRefused(
-                    'unsupported mixed/non-Hero item effect; no partial publication')
+            return self.hero_owner, dict(self.script_owners)
         unsupported = ('trade_panel_requested', 'party_commands',
                        'deferred_commands', 'audio_commands',
                        'tribe_relations', 'person_parameters_set')
         if any((candidate or {}).get(key) for key in unsupported):
             raise PlacedSessionRefused(
                 'mixed item and unsupported effect families; no partial publication')
+        hero_commands = []
+        ledger = {person: dict(rows) for person, rows in self.script_owners.items()}
         try:
-            base = self._owner_init()
-            return apply_person_item_moves(base, commands, self.sdb, self.items)
+            names = self._technical_items()
         except (OSError, KeyError, ValueError) as exc:
-            # Keep the native/source refusal name, but make it a named terminal
-            # refusal and leave the live owner exactly where it was.
             raise PlacedSessionRefused(
                 'item owner preparation refused: %s' % exc) from exc
+        for command in commands:
+            if not isinstance(command, dict):
+                raise PlacedSessionRefused(
+                    'unsupported item effect shape; no partial publication')
+            person = command.get('person')
+            reference = command.get('reference')
+            direction = command.get('direction', 'in')
+            amount = command.get('amount')
+            if not isinstance(person, str) or not person:
+                raise PlacedSessionRefused(
+                    'item effect has no supported person name; no partial publication')
+            if not isinstance(reference, str) or not reference:
+                raise PlacedSessionRefused(
+                    'item effect has no supported item name; no partial publication')
+            if direction not in ('in', 'out'):
+                raise PlacedSessionRefused(
+                    'item effect direction is unsupported; no partial publication')
+            if (not isinstance(amount, (int, float)) or isinstance(amount, bool)
+                    or not math.isfinite(amount) or amount < 0):
+                raise PlacedSessionRefused(
+                    'item effect amount is unsupported; no partial publication')
+            canonical = names.get(reference.upper())
+            if canonical is None:
+                raise PlacedSessionRefused(
+                    'item effect reference %r is not packaged; no partial publication'
+                    % reference)
+            if person == 'Hero':
+                hero_commands.append(dict(command, reference=canonical))
+                continue
+            rows = ledger.setdefault(person, {})
+            moved = rows.get(canonical, 0) + (
+                amount if direction == 'in' else -amount)
+            if moved > 0:
+                rows[canonical] = moved
+            else:
+                rows.pop(canonical, None)
+            if not rows:
+                ledger.pop(person, None)
+        owner = self.hero_owner
+        if hero_commands:
+            try:
+                owner = apply_person_item_moves(
+                    self._owner_init(), hero_commands, self.sdb, self.items)
+            except (OSError, KeyError, ValueError) as exc:
+                # Keep the native/source refusal name, but make it a named
+                # terminal refusal and leave the live owner exactly where it was.
+                raise PlacedSessionRefused(
+                    'item owner preparation refused: %s' % exc) from exc
+        return owner, ledger
+
+    def _technical_items(self):
+        """The packaged technical item names, upper-case key -> canonical."""
+        items, sdb = self._owner_paks()
+        references = technical_item_references(
+            sdb.read(r'sdb\items\tech_names.sdb'))
+        return {name.upper(): name for name in references}
 
     def _owner_json(self):
         owner = self.hero_owner
@@ -526,8 +586,12 @@ class PlacedSession:
                 target, identity, self.committed, self.hero_owner,
                 blobs, self.session_values(),
                 evaluation_digest=self.owner_evaluation_digest(),
-                items_pak=items, sdb_pak=sdb)
+                items_pak=items, sdb_pak=sdb,
+                script_owners=self.script_owners)
         elif profile == 'owner':
+            if self.script_owners:
+                raise PlacedSessionRefused(
+                    'the owner checkpoint does not represent script-person item moves')
             items, sdb = self._owner_paks()
             size = placed_checkpoint.save_owner_checkpoint(
                 target, self.identity(), self.committed, self.hero_owner,
@@ -535,6 +599,9 @@ class PlacedSession:
                 evaluation_digest=self.owner_evaluation_digest(),
                 items_pak=items, sdb_pak=sdb)
         else:
+            if self.script_owners:
+                raise PlacedSessionRefused(
+                    'the guardian checkpoint does not represent script-person item moves')
             # The path boundary lives in `placed_checkpoint.resolve_path`, so
             # the module cannot be bypassed by calling it directly.
             size = placed_checkpoint.save_checkpoint(
@@ -569,7 +636,7 @@ class PlacedSession:
             except (DialogueEntryError, OSError, KeyError, ValueError) as exc:
                 raise PlacedSessionRefused(
                     'journey source refused: %s' % exc) from exc
-            committed, owner = placed_checkpoint.decode_journey_checkpoint(
+            committed, owner, script_owners = placed_checkpoint.decode_journey_checkpoint(
                 payload, identity, blobs,
                 self.session_values(), self.owner_evaluation_digest(),
                 items_pak=items, sdb_pak=sdb)
@@ -578,12 +645,16 @@ class PlacedSession:
             self.entry_point = identity['entry_point']
             self.committed = committed
             self.hero_owner = owner
+            self.script_owners = script_owners
             self.checkpoint_path = path
             self.resumed = True
             return committed
         if profile not in (placed_checkpoint.OWNER_PROFILE, placed_checkpoint.PROFILE):
             raise placed_checkpoint.PlacedCheckpointError(
                 'checkpoint profile %r is not supported' % profile)
+        if self.script_owners:
+            raise PlacedSessionRefused(
+                'the live script-person item moves are not representable by this checkpoint')
         context = self._checkpoint_profile(require_owner=False)
         owner = None
         if profile == placed_checkpoint.OWNER_PROFILE:
@@ -663,6 +734,8 @@ class PlacedSession:
             'committed': self.committed,
             'quest_requests': self.quest_requests,
             'hero_owner': self.hero_owner,
+            'script_owners': {person: dict(rows)
+                              for person, rows in self.script_owners.items()},
             'last_reply': self.last_reply,
             'resumed': self.resumed,
         }
@@ -760,7 +833,7 @@ class PlacedSession:
             return closed
         # Every fallible effect/owner preparation precedes the publication edge.
         # A refusal therefore leaves the live containers and handles untouched.
-        owner = self._owner_after_item_commands(candidate)
+        owner, script_owners = self._owners_after_item_commands(candidate)
         committed, requests = self._effects_after(candidate)
         if candidate.get('kind') == 'placed_close':
             self._retire()
@@ -771,6 +844,7 @@ class PlacedSession:
         self.committed = committed
         self.quest_requests = requests
         self.hero_owner = owner
+        self.script_owners = script_owners
         self.last_reply = key
         return candidate
 

@@ -402,7 +402,7 @@ class PlacedTerminalTest(unittest.TestCase):
             self.assertEqual(writer.entry_point['name'], 'L10_2_e_L10_1')
             with open(path, encoding='utf-8') as stream:
                 document = json.load(stream)
-            self.assertEqual(document['schema'], 4)
+            self.assertEqual(document['schema'], 5)
             self.assertEqual(document['profile'],
                              'calculated-placed-hero-journey-closed-progress-v1')
             self.assertEqual(document['identity']['level'], 'l10_2')
@@ -431,6 +431,43 @@ class PlacedTerminalTest(unittest.TestCase):
                           str(caught.exception))
             self.assertEqual(_transition_snapshot(gui), before)
             self.assertEqual(gui.level, 'l10_1')
+
+    def test_a_paired_script_owner_move_roundtrips_through_the_journey_profile(self):
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
+            path = os.path.join(directory, 'journey.json')
+            writer = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            writer.checkpoint_path = path
+            _run(writer, '7629\ndismiss\ntravel L10_2\nspeaker 158 283\n'
+                         '7742\ndismiss\nsave\nquit\n')
+            self.assertEqual([(item.item_reference, item.amount) for item in
+                              writer.hero_owner.current_owner.items],
+                             [(812, 995), (532, 1)])
+            self.assertEqual(writer.script_owners,
+                             {'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5.0}})
+            with open(path, encoding='utf-8') as stream:
+                document = json.load(stream)
+            self.assertEqual(document['schema'], 5)
+            self.assertEqual(document['script_owners'],
+                             {'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5}})
+            fresh = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            fresh.resume(path)
+            self.assertEqual([(item.item_reference, item.amount) for item in
+                              fresh.hero_owner.current_owner.items],
+                             [(812, 995), (532, 1)])
+            self.assertEqual(fresh.script_owners, writer.script_owners)
+            self.assertEqual(fresh.open()['phrase_key'], 7741)
+            # A document cannot invent a script-owner item: the name must be
+            # packaged, and the refusal keeps every live field and the bytes.
+            document['script_owners'] = {'L10.P543_Anarchists_Agent':
+                                         {'NOT_A_PACKAGED_ITEM': 5}}
+            with open(path, 'w', encoding='utf-8') as stream:
+                json.dump(document, stream, sort_keys=True)
+            tampered = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            with self.assertRaises(placed_checkpoint.PlacedCheckpointError) as caught:
+                tampered.resume(path)
+            self.assertIn('is not packaged', str(caught.exception))
+            self.assertIsNone(tampered.hero_owner)
+            self.assertEqual(tampered.script_owners, {})
 
     def test_journey_identity_must_match_the_reconstructed_packaged_route(self):
         import placed_checkpoint
@@ -1004,23 +1041,37 @@ else:
                           for item in session.hero_owner.current_owner.items],
                          [[18, 812, 1000], [0, 532, 1]])
 
-    def test_l10_1_mixed_or_non_hero_item_effects_refuse_before_publication(self):
+    def test_l10_1_supported_script_owner_move_is_prepared_without_install(self):
         session = PlacedTerminalSession(level='l10_1', target=(210, 125))
         session.open()
+        owner, ledger = session._owners_after_item_commands({
+            'item_commands': (
+                {'command_id': 0x05000004, 'person': 'Hero',
+                 'reference': 'mon_1_0_1', 'amount': 1.0, 'direction': 'in'},
+                {'command_id': 0x05000004, 'person': 'Other',
+                 'reference': 'SWR_1_02_1', 'amount': 1.0, 'direction': 'in'})})
+        # Prepared privately: the live handles are untouched, the Hero row moved
+        # by one and the script-person ledger records the authored move.
+        self.assertIsNone(session.hero_owner)
+        self.assertEqual(session.script_owners, {})
+        self.assertEqual([[item.item_reference, item.amount] for item in
+                          owner.current_owner.items], [[812, 1001]])
+        self.assertEqual(ledger, {'Other': {'SWR_1_02_1': 1.0}})
         with self.assertRaises(PlacedSessionRefused) as caught:
-            session._owner_after_item_commands({'item_commands': ({
-                'command_id': 0x05000004, 'person': 'Other',
-                'reference': 'SWR_1_02_1', 'amount': 1.0,
-                'direction': 'in'},)})
-        self.assertIn('mixed/non-Hero', str(caught.exception))
-        with self.assertRaises(PlacedSessionRefused) as caught:
-            session._owner_after_item_commands({
+            session._owners_after_item_commands({
                 'item_commands': ({'command_id': 0x05000004, 'person': 'Hero',
                                    'reference': 'SWR_1_02_1', 'amount': 1.0,
                                    'direction': 'in'},),
                 'party_commands': ({'effect': 'party'},)})
         self.assertIn('mixed item and unsupported', str(caught.exception))
+        with self.assertRaises(PlacedSessionRefused) as caught:
+            session._owners_after_item_commands({'item_commands': ({
+                'command_id': 0x05000004, 'person': 'Other',
+                'reference': 'NOT_A_PACKAGED_ITEM', 'amount': 1.0,
+                'direction': 'in'},)})
+        self.assertIn('is not packaged', str(caught.exception))
         self.assertIsNone(session.hero_owner)
+        self.assertEqual(session.script_owners, {})
 
     def test_l10_1_item_bearing_load_missing_checkpoint_refuses_and_session_continues(self):
         session = PlacedTerminalSession(level='l10_1', target=(210, 125))
@@ -1047,7 +1098,7 @@ else:
                         'reply_keys': [7634],
                         'item_commands': ({'command_id': 0x05000004,
                                            'person': 'Other',
-                                           'reference': 'SWR_1_02_1',
+                                           'reference': 'NOT_A_PACKAGED_ITEM',
                                            'amount': 1.0,
                                            'direction': 'in'},)}
             return original_evaluate(overrides)
@@ -1055,7 +1106,7 @@ else:
         session._evaluate = mixed_evaluate
         code, text = _run(session, '7629\ninspect\nquit\n')
         self.assertEqual(code, 0)
-        self.assertIn('mixed/non-Hero item effect', text)
+        self.assertIn('is not packaged; no partial publication', text)
         self.assertEqual(session.view['phrase_key'], 7807)
         self.assertIsNone(session.hero_owner)
         self.assertEqual(session.committed, {})

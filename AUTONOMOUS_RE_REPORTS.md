@@ -39,3 +39,19 @@ Iteration1735 (RE-C165 r1/G3/N4, second start) bound the authored outgoing candi
 
 **Limits.** Calculated PORT_ONLY from packaged bytes; no native receiver/admission/save parity, no NPC-owner serialization claim, and no runtime or desktop operation of any kind.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1736, "iteration_id": "Iteration1736", "cycle_id": "RE-C165", "started_utc": "2026-11-07T01:32:54.210614+00:00"} -->
+
+<!-- re-report {"iteration": 1736, "iteration_id": "Iteration1736", "cycle_id": "RE-C165", "outcome": "completed", "body_sha256": "454e89cf5790b5ea0ce7fe037cca87d408234295172b87387186f433dffa86f8"} -->
+Iteration1736 (RE-C165 r1/G3/N4, third start) implemented the dependency 1735 demonstrated; it is the cycle's only product change.
+
+**Change.** `PlacedSession._owners_after_item_commands` now validates every authored command, prepares the Hero owner and an ordered non-Hero ledger together, and `choose` installs both only after every fallible edge has accepted — the Iteration1727 publication/retirement order is untouched. Non-Hero rows are keyed by the packaged technical name; an out-move that nets to zero drops the row, exactly as the evaluator's in-run grant ledger clamps. The journey document became schema 5 with a `script_owners` block whose names must still exist in the packaged `tech_names.sdb`; the owner and guardian profiles refuse to save while the ledger is nonempty because only schema 5 represents it. The terminal adds the read-only `owners` consumer, and `inspect` reports `script_owners`.
+
+**Ordinary behavior.** On the bound route — `l10_1` `7629`, travel `L10_2`, `speaker 158 283`, reply `7742` — the Hero row moves `MON_1_0_1` 1000→995 exactly once and `L10.P543_Anarchists_Agent` gets `+5`; page `7750` follows. Closing, saving at `l10_2` writes 2056 bytes, and a fresh reader restores Hero 995 plus the agent row and opens page `7741`. Unsupported effect families still refuse, an unpackaged item reference refuses during preparation, and a tampered document refuses at decode with `is not packaged`.
+
+**Checks.** `test_placed_terminal.py` 53 tests OK (floor raised 52→53), `test_placed_checkpoint.py` 24 OK, full suite **936 tests OK** with the 8 pre-existing live-desktop skips and zero sink attempts (the sink log was never created). A mutation that removes the paired ledger install leaves the Hero move intact but empties the ledger, and the new pin asserts exactly that difference.
+
+**Limits.** The ledger is exactly the ordered packaged moves this run applied, not a native actor inventory. Schema 5 is this port's own document. No native receiver, admission, save or graphical parity is claimed, and desktop operations stay paused.
+
+**Next.** Iteration1737 runs the full ordinary acceptance (before/action/after inventory, reentry and rejected-repeat without extra debit, closed Save, distinct fresh resume and continuation, natural invalid controls, one reached fault with exact restore and same-child retry), then the interval's mandatory review.
+<!-- /re-report -->

@@ -1,0 +1,51 @@
+{
+  "iteration": 1736,
+  "cycle_id": "RE-C165",
+  "revision": 1,
+  "kind": "receiving script-person owner for the authored paired move",
+  "recorded_utc": "2026-11-07T02:02:25Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1736
+  },
+  "status": "COMPLETED_IMPLEMENTATION",
+  "outcome": "completed",
+  "product_change": "`PlacedSession._owners_after_item_commands` validates and prepares the Hero owner AND an ordered non-Hero ledger together; `choose` installs both after every fallible edge accepted (publication/retirement unchanged from Iteration1727). The journey document is schema 5 with a `script_owners` block validated against packaged tech_names.sdb; owner/guardian profiles refuse to save a nonempty ledger; the terminal adds the read-only `owners` consumer and `inspect` shows the ledger.",
+  "demonstrated_dependency": {
+    "source": "evidence/product-iteration-1735.json",
+    "reason": "the ordinary route refused the authored pair with `unsupported mixed/non-Hero item effect; no partial publication`"
+  },
+  "acceptance_evidence": {
+    "ordinary_route": "l10_1 7629 -> travel L10_2 -> speaker 158 283 -> reply 7742 applies Hero MON_1_0_1 -5 exactly once and records the agent +5; page 7750 follows",
+    "persistence": "journey save writes 2056 bytes schema 5; a fresh reader restores Hero 995 and the agent ledger row, then opens page 7741",
+    "refusals_kept": "unsupported effect families still refuse; an unpackaged item reference refuses at preparation and at decode"
+  },
+  "checks": {
+    "terminal_suite": "53 tests OK",
+    "checkpoint_suite": "24 tests OK",
+    "floor": "test_placed_terminal.py raised 52 -> 53",
+    "full_suite": {
+      "total": 936,
+      "verdict": "OK",
+      "skipped": 8,
+      "desktop_attempts": 0
+    },
+    "mutation": "{\"pin\": \"test_a_paired_script_owner_move_roundtrips_through_the_journey_profile\", \"mutant_returncode\": 0, \"stdout\": \"hero [(812, 995), (532, 1)]\\nledger {}\", \"stderr\": \"\"}\nmutation caught: the paired hero move survives, the ledger install does not, and the new pin asserts exactly that difference"
+  },
+  "limits": [
+    "Calculated PORT_ONLY; the non-Hero ledger is exactly the ordered packaged moves this run applied, not a native actor inventory.",
+    "No native receiver/admission/save parity and no graphical claim.",
+    "Schema 5 is this port's document; no native save format is implied.",
+    "Desktop operations remain paused; the suite ran under the retained sink with zero attempts."
+  ],
+  "product_hashes": {
+    "replay/placed_session.py": "1910eee10976efc0f44d96cd954b7b946fc9c50168dd121238e6ca510e8b4448",
+    "replay/placed_checkpoint.py": "5fc4ab9063aa8baf677024a660a13803500d87c6dc32fba60f82a4f934930924",
+    "replay/placed_terminal.py": "cd00614c3f6a0367efcf96921d2abbc50a0073bf7d9227992dd4bd79798942e5",
+    "tests/test_placed_terminal.py": "e2f5c74d0464234efe6c0c8e681337b1752d4caa91ae5e6b465dafa4ae924a28",
+    "tests/run_all.py": "c9c34096ff658b8535c1c4f591e69f98e6f2e988362dcda9da63184f94e747cb",
+    "replay/README.md": "a172e2f2b79fccfe86d842780051903249d0822c0e0ad946a9cada1edddeb9db"
+  },
+  "harness_hashes": {
+    "mutant_check.py": "b32521d2c561f81285710b2faf97de2835c51c6f2b72cdae8fd14f984f4edf4d"
+  }
+}
