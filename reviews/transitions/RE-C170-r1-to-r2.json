@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C170-r1-to-r2",
+  "cycle_id": "RE-C170",
+  "next_cycle": "RE-C170",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 1764,
+  "old_review_baseline": 1764,
+  "review_baseline": 1768,
+  "old_review_budget": 4,
+  "review_budget": 2,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1765,
+    1766,
+    1767,
+    1768
+  ],
+  "cycle_started_iterations": 4,
+  "iteration_range": [
+    1765,
+    1768
+  ],
+  "outcomes": {
+    "partial": [
+      1765,
+      1766,
+      1767,
+      1768
+    ],
+    "completed": [],
+    "failed": [],
+    "research-only": [],
+    "interrupted": []
+  },
+  "old_interval_starts_consumed": 4,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1769,
+  "review_after_iteration": 1770,
+  "review_path": "reviews/review-RE-C170-r1.md",
+  "review_sha256": "60fe57a908731e4636014cba2ca8cadb93459462eb96134c167db83907521e3c",
+  "disposition_path": "reviews/archive/RE-C170/revision1-closure.json",
+  "disposition_sha256": "e7d2045fe5f805a97fbb643a589fa6078291cb2543de68d4636c88ca41e1298a",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C170/task-plan-r1.md",
+      "sha256": "061a2ecc0e1148a856300f5a878b9e89590fe704dbbeed23eb6ecac644776d18"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C170/iteration-reports-before-r2.md",
+      "sha256": "4a1b4921212cc3a4f955973dc338bfbffe63667a9f9d9fdba17ac3a8b40eda0f"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C170/revision1-closure.json",
+      "sha256": "e7d2045fe5f805a97fbb643a589fa6078291cb2543de68d4636c88ca41e1298a"
+    }
+  ],
+  "owner_snapshot_archives": [
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C170/global-plan-before-r2.md",
+      "sha256": "3b62179b37c977197ece909b4779b2b644e79544feaf3b6f6896a637af1b5d74"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C170/user-actions-before-r2.md",
+      "sha256": "595b6298f5bf701cc11abdd646eb55d7b6cd1a9b4e097105193928b741d8374d"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C170-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "df50c20d88edd414adafa20744bf657e664f4ed32fd6abe69ae425d8a219fc9c",
+  "audit_path": "reviews/archive/RE-C170/reviewer-verification-r1.json",
+  "audit_sha256": "abc7e473c82349484ae8979b20538ab9bdb1ed585e217d9ed7433a7915d55879",
+  "next_plan_sha256": "a138c04f2a97cff3a405a492f6ce6d81684353d81009a25f2a586c51a7df0740",
+  "global_plan_sha256": "a1257c056960b282486895f8c70fce2c7f9203af3cefb783371accc65155465d",
+  "user_actions_sha256": "a8ffb44620dffcd0389094dd1e7e74651adadec4d56a447cd18f9d81df0d0d27",
+  "reports_sha256": "748685f8aeb174d639b67023cdbdde27f9bd8042e0fcbb4252642b5e52ebeec3",
+  "history_sha256": "376deb101b7b12b5e5fa7726ed6279e225c4b19c1db6bf2d48194b424a861279",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "recommended_state_alignment": {
+    "iteration": 1768,
+    "cycle_id": "RE-C170",
+    "revision": 2,
+    "global_milestone": "G6",
+    "baseline_iteration": 1764,
+    "review_baseline": 1768,
+    "N": 2,
+    "counted_starts": 4,
+    "interval_starts": 0,
+    "next_iteration": 1769,
+    "review_by": 1770,
+    "background_only": true,
+    "corrections": "Exact sourced atlas/journey/distinct resume supported; final checkpoint equality is persisted not whole-live read neutrality. Fault wrapper self-disarms rather than restoring captured callable before retry; selected state only/no file pair/earned-owner continuation/raw product output. Scoped controls/modules supported, full canonical process/finite consumed pre-post identity envelope incomplete. Append factual supersession; canonical reports unchanged."
+  },
+  "activation_owner": "Default verifies authentic bridge and verify-revision, aligns STATE/NEXT then revise NOT activate. Reviewer leaves pending workflow status unchanged.",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED",
+  "verification_warnings": [
+    "Clean suite1766 completion not claimed; collect running result without duplicate launch.",
+    "Retained control artifacts independently audited; no fresh product/test/runtime execution by reviewer.",
+    "No blanket background-suite safety or native/graphical map parity accepted."
+  ],
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C170-r1.md",
+    "reviews/archive/RE-C170/task-plan-r1.md",
+    "reviews/archive/RE-C170/iteration-reports-before-r2.md",
+    "reviews/archive/RE-C170/global-plan-before-r2.md",
+    "reviews/archive/RE-C170/user-actions-before-r2.md",
+    "reviews/archive/RE-C170/revision1-closure.json",
+    "reviews/archive/RE-C170/reviewer-verification-r1.json",
+    "reviews/transitions/RE-C170-r1-to-r2.pre-revision.json",
+    "reviews/transitions/RE-C170-r1-to-r2.json"
+  ],
+  "recorded_utc": "2026-11-07T07:21:46.851028+00:00"
+}

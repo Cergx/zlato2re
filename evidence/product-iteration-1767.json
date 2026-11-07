@@ -63,5 +63,12 @@
   "desktop_required": false,
   "limits": [
     "PORT_ONLY read-only atlas; the fault child is a real ordinary process but the injected reader failure is a callable simulation, not a native observation."
-  ]
+  ],
+  "corrections": {
+    "recorded_utc": "2026-11-07T07:22:26Z",
+    "by": "reviews/review-RE-C170-r1.md",
+    "items": [
+      "SCOPED: the fault child restored the exact consumed wrapper read and showed the identical retry printing the real atlas, but it did not demonstrate supported continuation play after the retry, nor full raw streams for every canonical child, nor consumed-source pre/post identities."
+    ]
+  }
 }

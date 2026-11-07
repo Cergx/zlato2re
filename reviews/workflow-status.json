@@ -2,15 +2,12 @@
   "schema": 1,
   "active_cycle": "RE-C170",
   "last_transition": {
-    "id": "RE-C169-r3-to-RE-C170",
-    "receipt": "reviews/transitions/RE-C169-r3-to-RE-C170.receipt.json"
+    "id": "RE-C170-r1-to-r2",
+    "receipt": "reviews/transitions/RE-C170-r1-to-r2.json",
+    "kind": "in_cycle_plan_revision",
+    "cycle_remains_open": true
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C170",
-    "reason": "interval 4/4 of RE-C170 r1: atlas delivered, journey/resume children proven, background proof recorded; close decision needed",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -23,27 +20,25 @@
   ],
   "reporting": null,
   "last_review": {
-    "cycle_id": "RE-C169",
-    "revision": 2,
-    "review_path": "reviews/review-RE-C169-r2.md",
-    "receipt": "reviews/transitions/RE-C169-r2-to-r3.json",
-    "disposition": "reviews/archive/RE-C169/revision2-closure.json",
+    "cycle_id": "RE-C170",
+    "revision": 1,
+    "review_path": "reviews/review-RE-C170-r1.md",
+    "receipt": "reviews/transitions/RE-C170-r1-to-r2.json",
+    "disposition": "reviews/archive/RE-C170/revision1-closure.json",
     "status": "resolved",
     "resolved_by": "default",
     "agent_id": null,
     "decision": "revise_approach",
     "authorized": {
-      "revision": 3,
-      "review_budget": 4,
-      "review_baseline": 1760,
+      "revision": 2,
+      "review_budget": 2,
+      "review_baseline": 1768,
       "cycle_hard_max": 10,
       "starts_preserved": [
-        1755,
-        1756,
-        1757,
-        1758,
-        1759,
-        1760
+        1765,
+        1766,
+        1767,
+        1768
       ]
     }
   }

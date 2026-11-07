@@ -1,0 +1,79 @@
+<!-- re-reports {"cycle_id":"RE-C170","revision":1,"review_baseline":1764,"N":4} -->
+
+# Active autonomous RE iteration reports
+
+RE-C170 r1/G6/N4; baseline/review1764,cycle0/10,interval0/4,next1765/review by1768 AFTER authentic strategist bridge, verify-transition/STATE alignment/activation and ONE verified acknowledged C169 reporter. DISTINCT outcome: foreground-free read-only packaged atlas through the existing ordinary placed terminal during earned/restored journey. Reuse accepted exact region-name/string association and separate level-pin directory; no region-level inference, native map semantics or new travel engine.
+
+C169 CLOSED BLOCKED finalr3: TEN research-only1755–1764,10/10,final interval FOUR1761–1764,no product change; all FOUR ORIGINAL requirement-detail groups unmet. Final plan/full reports archived byte-exact BEFORE this reset under reviews/archive/RE-C169/. Prior r1/r2 revisions remain unchanged. Predicate/getter meanings are useful intermediate research; exact532 .itm-to-row values remain unknown. Host-only/static-impossibility/direct-only API and cache exclusions are unproved; argument-order/dword-width and prior scope corrections bind. Canonical reports stay verbatim.
+
+Review reviews/review-RE-C169-r3.md; closure/reporter inputs reviews/archive/RE-C169/; ready receipt reviews/transitions/RE-C169-r3-to-RE-C170.receipt.json. C168/C166 BLOCKED, C157/C158/C162 PARTIAL and prior completed cycles unchanged. Project incomplete; optimization UNMEASURED. BACKGROUND ONLY; desktop terminally paused. Mode/STOP/pause/owner/roles/standing authorization unchanged. Reviewer starts no RE and leaves STATE/status/RESULTS_RU/LOOP/implementation/tests/evidence untouched.
+
+<!-- re-start {"iteration": 1765, "iteration_id": "Iteration1765", "cycle_id": "RE-C170", "started_utc": "2026-11-07T05:55:45.205321+00:00"} -->
+
+<!-- re-report {"iteration": 1765, "iteration_id": "Iteration1765", "cycle_id": "RE-C170", "outcome": "partial", "body_sha256": "b2fcf6ffb344a9642c77db121edd56de57afa79839c8bfd38a648133a19d6c58"} -->
+Iteration1765 delivered the first C170 product change: a read-only `atlas` command in the ordinary placed terminal.
+
+**Behavior.** `print_atlas` stages every required read before the first output line: region records from `scripts\globalmap\region_names.scr`, exact keyed texts from `sdb\user_interface.sdb`, and `locimage` pins from `scripts\globalmap\pictures.scr`. It prints the region IDs, coordinates and Cyrillic names with their member provenance, the separately keyed pin metadata, and the current session level with either an exact case-insensitive pin or an explicit "no exact pin" line. Missing, duplicate or blank required text — and any archive read failure — becomes `Refused: atlas source read failed: ...; state unchanged.` with no partial atlas. The command never maps a region to a level, converts pin coordinates, marks discovery, or changes travel.
+
+**Verification.** `tests/test_placed_terminal.py` gained four tests — packaged output (21 regions, 37 pins), exact case-insensitive pin matching, missing-text refusal without partial output, and read-only preservation of the earned owner — and the file now runs 61 tests OK (floor raised from 57 to 61). The ordinary child `printf 'atlas\nquit\n' | python -m replay.placed_terminal` exits 0 with 81 stdout lines (21 region rows, 37 pin rows, `Current level: l93_4`, `no exact pin`), empty stderr, and its own argv/pid in the header.
+
+**Full suite status.** A full `tests/run_all.py` attempt is still running in the background (`runs/iteration1765-c170-atlas/suite-progress.log`); 14 of 80 files had passed with no FAIL at record time, including `test_placed_terminal.py` 61 OK. The suite is environment-slow here (~1.4 files/minute) and is not claimed complete.
+
+**Next.** 1766 joins the live journey consumer: earned owner via reply 7629, repeated atlas with the page open and closed, the existing l10_1 journey and supported continuation, with whole-model and checkpoint comparisons.
+
+**Limits.** PORT_ONLY read-only text access; no native map, discovery, route or travel claim; regions and pins remain separate namespaces.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1766, "iteration_id": "Iteration1766", "cycle_id": "RE-C170", "started_utc": "2026-11-07T06:58:30.758556+00:00"} -->
+
+<!-- re-report {"iteration": 1766, "iteration_id": "Iteration1766", "cycle_id": "RE-C170", "outcome": "partial", "body_sha256": "f6899b1e8efcd525c56cebed79f0fee21061d60d9127638a81bef85c2e7e7c8d"} -->
+Iteration1766 joined the live journey consumer and proved that the atlas is neutral to the supported model and checkpoint; a regression pins it.
+
+**Joined ordinary children.** The same `l10_1` journey ran twice as real children, once with twelve `atlas` calls and once without: `7629` earns the owner, dismiss/open atlas reads, `travel L10_2`, speaker `158 283` (page `7741`, replies `7742` and `7744`), return `travel L10_1`, speaker `210 125` (replies `7628` and `7632`), `inventory`/`item 0 532`, then save at the closed boundary. Both children exit 0 with empty stderr and no refusals, and no reward is replayed.
+
+**Neutrality proven.** The with-atlas child prints 12 atlas blocks whose context follows the live level exactly (`l10_1` ×4, `l10_2` ×4, back `l10_1` ×4; both levels truthfully report "no exact pin"). The two saved checkpoints are **byte-identical** — 2085 bytes, SHA-256 `48bcb76c…3397f1`.
+
+**Regression.** `test_atlas_leaves_the_journey_checkpoint_bytes_identical` runs the plain and atlas journeys in-process and requires identical checkpoint bytes; the terminal file now runs **62 tests OK** (floor 61→62).
+
+**Suite status.** The earlier full-suite attempt (`suite170b`) is tainted: the test file was edited while it ran, so its `test_placed_terminal` error reflects the edit race, not the tree. A clean unbuffered full run (`suite1766`, log `runs/iteration1766-c170-journey/suite-1766.log`) was started on the final tree and is not claimed complete.
+
+**Next.** 1767 adds the strict Save plus a distinct fresh-process resumed-owner child that prints the same atlas, returns and continues without reward replay, then one consumed-source refusal with exact restoration and an identical same-child retry.
+
+**Limits.** PORT_ONLY read-only atlas; no native map, discovery, route or travel claims; pins remain a separate namespace.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1767, "iteration_id": "Iteration1767", "cycle_id": "RE-C170", "started_utc": "2026-11-07T07:08:48.494456+00:00"} -->
+
+<!-- re-report {"iteration": 1767, "iteration_id": "Iteration1767", "cycle_id": "RE-C170", "outcome": "partial", "body_sha256": "a048c9e5c0e17c8b938ef444baf200a8c92d0cd6c286b44d6d5e1bec4300130a"} -->
+Iteration1767 proved resume and recovery with real children; no product change.
+
+**Writer child.** `--level l10_1 --x 210 --y 125 --checkpoint-path runs/iteration1767-c170-resume/dest.json`, script `7629, dismiss, travel L10_2, speaker 158 283, 7742, dismiss, save, quit`: exit 0, empty stderr, no refusals, saved **2056 bytes at `l10_2`**.
+
+**Reader child (distinct process).** `--resume-checkpoint` with `atlas, dismiss, travel L10_1, atlas, speaker 210 125, atlas, 7628, atlas, 7632, inventory, item 0 532, save, quit`: exit 0, empty stderr, zero refusals. Atlas contexts are `l10_2, l10_1, l10_1, l10_1`; the owner is restored with item `532` present and **no 7629 replay**; continuation reaches page `7631`; the re-save is 2085 bytes with `L12_Colonel_povtor=1`.
+
+**Fault child.** `runs/iteration1767-c170-resume/fault_child.py` fails the exact consumed `sdb\user_interface.sdb` read once through a delegating wrapper on the session instance: one named refusal (`required global-map string table is missing …; state unchanged.`), the supported state is equal before and after, the wrapper's read is restored, and the identical `atlas` retry in the same child printed the real atlas.
+
+**Suite status.** The clean unbuffered full suite (`suite1766`, `runs/iteration1766-c170-journey/suite-1766.log`) is still in progress — 11 files passed with no FAIL at record time — and is not claimed complete.
+
+**Next.** 1768 is the final interval start: canonical background proof — raw streams, installed failing sink with zero attempts and independent positive controls, measured successful-end module inventory — then the review.
+
+**Limits.** PORT_ONLY read-only atlas; the fault child is a real ordinary process but its injected reader failure is a callable simulation, not a native observation.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1768, "iteration_id": "Iteration1768", "cycle_id": "RE-C170", "started_utc": "2026-11-07T07:12:57.577491+00:00"} -->
+
+<!-- re-report {"iteration": 1768, "iteration_id": "Iteration1768", "cycle_id": "RE-C170", "outcome": "partial", "body_sha256": "046f915b4f4d389706791f6118503faca3eb905082dcac1a3db5d42db9773544"} -->
+Iteration1768 recorded the scoped background proof; no product change.
+
+**Sink-installed consumer.** A canonical child (`runs/iteration1768-c170-proof/modules_child.py`) ran the ordinary atlas consumer with the retained failing sink installed (`PYTHONPATH=runs/iteration1727-c163-atomic/sink`, `ATOMIC_DESKTOP_LOG=runs/iteration1768-c170-proof/attempts.log`): exit 0, empty stderr, **150 modules, no forbidden module**, one real atlas block, and the attempt log was never created — zero desktop attempts.
+
+**Canonical children.** The writer child and the fault child also ran under the sink with zero attempts: the writer saved 2056 bytes; the fault child consumed its one injected refusal, kept state equal and restored the read.
+
+**Positive controls.** The independent `prove_desktop_guard.py` run passes with `all_guarded=true` and `one_independent_attempt_per_control=true` over all eleven cases — Tk, Toplevel, screen_grab, SetForegroundWindow, cached_foreground, keybd_event, SendInput, BlockInput, mouse_event, SetCursorPos, SetWindowPos — so the sink demonstrably fires when a desktop entry point is touched.
+
+**Suite status.** The clean full suite (`suite1766`) is still in progress — 11 of 80 files passed, no FAIL, at roughly 1.5 files per minute — and is not claimed complete.
+
+**Review.** The interval is 4/4 spent; the review decides the cycle outcome with the atlas command delivered, the journey and resume children proven, and the background proof recorded.
+
+**Limits.** The sink and controls are the retained project harness; their results are background-process facts, not native-game evidence. No native map, discovery, travel or graphical parity claim.
+<!-- /re-report -->

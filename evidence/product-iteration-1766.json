@@ -52,5 +52,12 @@
   "limits": [
     "PORT_ONLY read-only atlas; no native map/discovery/travel claims.",
     "Pins remain a separate namespace and were not treated as level-region associations."
-  ]
+  ],
+  "corrections": {
+    "recorded_utc": "2026-11-07T07:22:26Z",
+    "by": "reviews/review-RE-C170-r1.md",
+    "items": [
+      "SCOPED: the two-children checkpoint comparison proves the SAVED file is identical, not that every live-state field is unchanged around each atlas read; the in-process test deliberately excluded last_clear_header/presentation/delivery, which the review now asks to cover."
+    ]
+  }
 }

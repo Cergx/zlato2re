@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision_recovery",
+  "cycle_id": "RE-C170",
+  "from_revision": 1,
+  "to_revision": 2,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "baseline_iteration": 1764,
+  "old_review_baseline": 1764,
+  "review_baseline": 1768,
+  "review_budget": 2,
+  "preserved_iterations": [
+    1765,
+    1766,
+    1767,
+    1768
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C170/task-plan-r1.md",
+      "sha256": "061a2ecc0e1148a856300f5a878b9e89590fe704dbbeed23eb6ecac644776d18"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C170/iteration-reports-before-r2.md",
+      "sha256": "4a1b4921212cc3a4f955973dc338bfbffe63667a9f9d9fdba17ac3a8b40eda0f"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C170/global-plan-before-r2.md",
+      "sha256": "3b62179b37c977197ece909b4779b2b644e79544feaf3b6f6896a637af1b5d74"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C170/user-actions-before-r2.md",
+      "sha256": "595b6298f5bf701cc11abdd646eb55d7b6cd1a9b4e097105193928b741d8374d"
+    }
+  ],
+  "preimage_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "061a2ecc0e1148a856300f5a878b9e89590fe704dbbeed23eb6ecac644776d18",
+    "AUTONOMOUS_RE_REPORTS.md": "4a1b4921212cc3a4f955973dc338bfbffe63667a9f9d9fdba17ac3a8b40eda0f",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "3b62179b37c977197ece909b4779b2b644e79544feaf3b6f6896a637af1b5d74",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "595b6298f5bf701cc11abdd646eb55d7b6cd1a9b4e097105193928b741d8374d"
+  },
+  "unchanged_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "88b397c20f79e0c7d0a281545225a373aca7cbc341392d18929faa29b585e0a1",
+    "reviews/workflow-status.json": "465b3464878a150946edcaae327066ebdc59ccf5dd7bdd5f174d60194d4fbe64",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "2996f59df6b5078ee15457eb522cd4580a755e6a6947b25e5e15a8fabc90910f",
+    "replay/placed_terminal.py": "c137f8202e691fb2ec87ca5b6cb7fcb7f033695dc6e9addaed8893a2f8930477",
+    "tests/test_placed_terminal.py": "9df2466b531b206d91426f6d6e02c436414a323afba20e1cf2365016dbaf0c99",
+    "tests/run_all.py": "214d7ec21a884c8f17c14477a16f259370700a6f2a78ba9406ba05f309272cc1"
+  },
+  "report_reset": false,
+  "reporter_required": false
+}

@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "kind": "read_only_strategic_artifact_audit",
+  "cycle_id": "RE-C170",
+  "revision": 1,
+  "fresh_product_execution": false,
+  "tests_run": false,
+  "canonical_report_hashes_verified": [
+    {
+      "iteration": 1765,
+      "iteration_id": "Iteration1765",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "b2fcf6ffb344a9642c77db121edd56de57afa79839c8bfd38a648133a19d6c58"
+    },
+    {
+      "iteration": 1766,
+      "iteration_id": "Iteration1766",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "f6899b1e8efcd525c56cebed79f0fee21061d60d9127638a81bef85c2e7e7c8d"
+    },
+    {
+      "iteration": 1767,
+      "iteration_id": "Iteration1767",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "a048c9e5c0e17c8b938ef444baf200a8c92d0cd6c286b44d6d5e1bec4300130a"
+    },
+    {
+      "iteration": 1768,
+      "iteration_id": "Iteration1768",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "046f915b4f4d389706791f6118503faca3eb905082dcac1a3db5d42db9773544"
+    }
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1765,
+      "iteration_id": "Iteration1765",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T05:55:45.205321+00:00"
+    },
+    {
+      "iteration": 1766,
+      "iteration_id": "Iteration1766",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T06:58:30.758556+00:00"
+    },
+    {
+      "iteration": 1767,
+      "iteration_id": "Iteration1767",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T07:08:48.494456+00:00"
+    },
+    {
+      "iteration": 1768,
+      "iteration_id": "Iteration1768",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T07:12:57.577491+00:00"
+    }
+  ],
+  "byte_identical_journey_checkpoint": {
+    "bytes": 2085,
+    "sha256": "48bcb76c3599157aea4072bbba426577a241a2f9b2327bc4c5719b631c3397f1"
+  },
+  "control_streams_verified": [
+    "runs/iteration1768-c170-proof/Tk.stdout",
+    "runs/iteration1768-c170-proof/Tk.stderr",
+    "runs/iteration1768-c170-proof/Toplevel.stdout",
+    "runs/iteration1768-c170-proof/Toplevel.stderr",
+    "runs/iteration1768-c170-proof/screen_grab.stdout",
+    "runs/iteration1768-c170-proof/screen_grab.stderr",
+    "runs/iteration1768-c170-proof/SetForegroundWindow.stdout",
+    "runs/iteration1768-c170-proof/SetForegroundWindow.stderr",
+    "runs/iteration1768-c170-proof/cached_foreground.stdout",
+    "runs/iteration1768-c170-proof/cached_foreground.stderr",
+    "runs/iteration1768-c170-proof/keybd_event.stdout",
+    "runs/iteration1768-c170-proof/keybd_event.stderr",
+    "runs/iteration1768-c170-proof/SendInput.stdout",
+    "runs/iteration1768-c170-proof/SendInput.stderr",
+    "runs/iteration1768-c170-proof/BlockInput.stdout",
+    "runs/iteration1768-c170-proof/BlockInput.stderr",
+    "runs/iteration1768-c170-proof/mouse_event.stdout",
+    "runs/iteration1768-c170-proof/mouse_event.stderr",
+    "runs/iteration1768-c170-proof/SetCursorPos.stdout",
+    "runs/iteration1768-c170-proof/SetCursorPos.stderr",
+    "runs/iteration1768-c170-proof/SetWindowPos.stdout",
+    "runs/iteration1768-c170-proof/SetWindowPos.stderr"
+  ],
+  "controls": {
+    "cases": 11,
+    "independent_attempts": 11,
+    "checks": {
+      "all_guarded": true,
+      "one_independent_attempt_per_control": true
+    }
+  },
+  "retained_module_inventory": {
+    "count": 150,
+    "forbidden_matches": [],
+    "limit": "Inventory belongs to the summary-only modules child, not every journey/resume child."
+  },
+  "current_artifact_hashes_verified": {
+    "tests/test_placed_terminal.py": "9df2466b531b206d91426f6d6e02c436414a323afba20e1cf2365016dbaf0c99",
+    "runs/iteration1768-c170-proof/fault.out": "581af85e88cdcc9c6e837ba506e5e5d2ecd10f97cc52608b2007b3e5488c4fde",
+    "runs/iteration1767-c170-resume/reader.out": "b0502fa224c533ca277e91d03f39716790dea639c2a34e3108fbca017b138ed3",
+    "replay/README.md": "38463f7999f56b96724dd26a1903d4a075995edc08cd0f6c5533a2a8436d547f",
+    "runs/iteration1768-c170-proof/modules_child.py": "85068e674f6b0599c101dceb5aaf16df54e4ceeac36ea9e95b25e3be771de960",
+    "runs/iteration1768-c170-proof/child.out": "ba7ef256a365eb7fae85567d4884daa168417e64ac5a17ed7e4cb9c97b9b8908",
+    "runs/iteration1767-c170-resume/fault.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/iteration1766-c170-journey/with.json": "48bcb76c3599157aea4072bbba426577a241a2f9b2327bc4c5719b631c3397f1",
+    "tests/run_all.py": "214d7ec21a884c8f17c14477a16f259370700a6f2a78ba9406ba05f309272cc1",
+    "runs/iteration1767-c170-resume/dest.json": "48bcb76c3599157aea4072bbba426577a241a2f9b2327bc4c5719b631c3397f1",
+    "runs/iteration1768-c170-proof/modules.json": "0a6bdd183a8d553264ce97328e69352339de6fa9a4c1a51da076cc6cc5309fd8",
+    "runs/iteration1767-c170-resume/fault.out": "581af85e88cdcc9c6e837ba506e5e5d2ecd10f97cc52608b2007b3e5488c4fde",
+    "runs/iteration1767-c170-resume/writer.out": "a6f8266647ecb7cf6575c6c1ec1e4f389c2f994ebafacb612b54e096fc8a233c",
+    "runs/iteration1768-c170-proof/writer.out": "b947811aab635febb7f0a36a369ab0cde57df3cad2a23cc70f1fba3d076055ad",
+    "runs/iteration1768-c170-proof/controls.json": "1bc7e4aff8de62ae28519b3fe931b8f91b9dca2360b53b973fc971e86b770095",
+    "runs/iteration1766-c170-journey/child-with-atlas.out": "7deba2fa276b0dc1f31d1009c6ecd9b116656ca394079dc81f889694ef40c1ac",
+    "runs/iteration1765-c170-atlas/atlas-smoke.out": "b4b338f26d2cd2020418e8f6be5e4150c10354cb3ff004c86c2df955de776d38",
+    "runs/iteration1766-c170-journey/child-without-atlas.out": "c4ad2ee4f6a043e9aef99d7cf529866fc42ec74906763a69fef2bd87c1c92553",
+    "runs/iteration1766-c170-journey/without.json": "48bcb76c3599157aea4072bbba426577a241a2f9b2327bc4c5719b631c3397f1",
+    "replay/placed_terminal.py": "c137f8202e691fb2ec87ca5b6cb7fcb7f033695dc6e9addaed8893a2f8930477"
+  },
+  "gaps": [
+    "No actual consumed callable restoration before retry in fault_child.py; wrapper self-disarms before raising.",
+    "Fault state() covers six selected fields, no checkpoint byte pair, no earned owner or authored continuation.",
+    "Fault/modules children suppress raw product stdout and raw command input; canonical process envelopes incomplete.",
+    "No finite consumed source/config/product/observer pre/post identity set retained for joined runs.",
+    "Journey end checkpoints equal; per-read whole session/view/RNG/request neutrality not demonstrated.",
+    "Clean full suite in progress; no completion claimed."
+  ],
+  "recorded_utc": "2026-11-07T07:18:08.389261+00:00"
+}
