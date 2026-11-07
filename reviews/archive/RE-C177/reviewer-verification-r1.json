@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C177",
+  "kind": "read_only_retained_artifact_review",
+  "recorded_utc": "2026-11-07T21:02:07.742892+00:00",
+  "errors": [],
+  "product_run": false,
+  "tests_build_controls_research_desktop_run": false,
+  "finite_pin_files": 84,
+  "module_rows": 120,
+  "raw_streams_joined": [
+    "child.in",
+    "child.out",
+    "child.err",
+    "proof.jsonl",
+    "modules.json",
+    "inputs.json"
+  ],
+  "both_sink_current_hashes_match": true,
+  "fault_chronology": {
+    "true_first_command": 0,
+    "refusal": 1,
+    "retry_read": 2,
+    "exact_restoration_inside_readline": 3,
+    "preview_preparation": 4,
+    "accepted_next_command": 5
+  },
+  "whole_24_field_model_equal_rows": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "protected_17_fields_equal_all_command_observations": true,
+  "all_13_file_observations_equal": true,
+  "checkpoint_exists": false,
+  "preview_preparation_whole_before_after_equal": [
+    4,
+    10
+  ],
+  "raw_preview_blocks_equal": true,
+  "following_preview_digest_equal": true,
+  "negative_artifact_cases": 13,
+  "negative_checks_all_targeted": true,
+  "verifier_limit": "Does not itself assert full refusal model equality or protected-state neutrality; previews_identical compares count/member only. Reviewer separately compares retained rows/raw blocks.",
+  "archives_verbatim_equal": true,
+  "canonical_bodies_verified": [
+    1821,
+    1822
+  ],
+  "unchanged_preimage_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "1de3d2420d5797aed758fab6c9c25926c0f8c5c4520af782f41d25eb9c4ea0f4",
+    "reviews/workflow-status.json": "e54675b336a57f3c1f64e2a7d1f2c0503075041e213fa2e4b8eac7ce16b72445",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "e6ea39be8c90e74052d674bdad97871c9f8598da9226550b00958236affe3630"
+  },
+  "canonical_hashing": "Same universal-newline normalization as re_workflow.text/finish; archives remain byte-verbatim."
+}

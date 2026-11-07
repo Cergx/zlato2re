@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C177",
+  "final_revision": 1,
+  "status": "completed",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1820,
+  "review_baseline": 1820,
+  "review_budget": 4,
+  "iteration_range": [
+    1821,
+    1822
+  ],
+  "cycle_started_iterations": 2,
+  "counted_iterations": 2,
+  "cycle_started_iteration_ids": [
+    1821,
+    1822
+  ],
+  "final_interval_iterations": 2,
+  "final_interval_iteration_ids": [
+    1821,
+    1822
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "durable_starts": [
+    {
+      "iteration": 1821,
+      "iteration_id": "Iteration1821",
+      "cycle_id": "RE-C177",
+      "started_utc": "2026-11-07T20:31:26.334726+00:00"
+    },
+    {
+      "iteration": 1822,
+      "iteration_id": "Iteration1822",
+      "cycle_id": "RE-C177",
+      "started_utc": "2026-11-07T20:55:06.206163+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1821,
+      "iteration_id": "Iteration1821",
+      "cycle_id": "RE-C177",
+      "outcome": "partial",
+      "body_sha256": "7ff044b04699d488e29f5a179ed35392eb23eadaf63bfef00ce3927b896a22fa"
+    },
+    {
+      "iteration": 1822,
+      "iteration_id": "Iteration1822",
+      "cycle_id": "RE-C177",
+      "outcome": "partial",
+      "body_sha256": "16517a3b5351542f6a730a1689ce5ed6f1e9a9bff5a86449a520caabe78b1b74"
+    }
+  ],
+  "accepted_groups": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "partial_groups": [],
+  "outcome": "All four original bounded exact-person inventory-resource preview groups supported by the retained ordinary child and independent boundary/identity audit. PORT_ONLY; absent checkpoint non-mutation, not Save or current stock/price/quantity/transaction/native UI acceptance.",
+  "review_path": "reviews/review-RE-C177-r1.md",
+  "next_cycle": "RE-C178",
+  "user_only_blocker": null,
+  "optimization": "Global UNMEASURED; 1821 reports a bounded preview-build proxy29.72s to1.54s, not independently timed here."
+}
