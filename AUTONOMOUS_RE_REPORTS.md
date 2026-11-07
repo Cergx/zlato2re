@@ -164,3 +164,19 @@ Iteration 1834 revealed the layout of the 316-byte object behind the manager id,
 
 Limits: static only, no runtime tracing, no native parity; the three pointers are observed install sites, not characterised method sets; nothing implemented and no row is buyable, floor stays 116.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1835, "iteration_id": "Iteration1835", "cycle_id": "RE-C179", "started_utc": "2026-11-07T22:36:07.763950+00:00"} -->
+
+<!-- re-report {"iteration": 1835, "iteration_id": "Iteration1835", "cycle_id": "RE-C179", "outcome": "research-only", "body_sha256": "302ff7c9135e8601a927d0e91c049ed6a4d90a7d925963d5a210c4ceefc61d4b"} -->
+Iteration 1835 read the container's three pointer targets directly from the image, and corrected one of them.
+
+**Two real interfaces, not three.** `0x14092190` (object `+0`) has distinct methods at `+0x00` (`0x1404f40c`) and `+0x04` (`0x1404f3ec`), a run of zeros, then a shared default `0x1404f701` with `0x1404f696` among it. `0x14092194` (object `+0x12C`) begins with the same `0x1404f3ec`, repeats the default `0x1404f701` six times, and adds `0x1404f696` and a distinct final `0x1404f688` — so the two interfaces are views over one implementation.
+
+**`+8` is not an interface.** The target `0x1409203c` decodes as little-endian ASCII: `Inde` `x er` `ror ` `- Ou` `t of` ` bou` `ndar` `ies` — **"Index error - Out of boundaries"**. It is a bounds-error message, and `0x1404c290` is simply the code preceding that string in the image. This corrects iteration 1834's "three interfaces" reading: the object installs two interfaces and one error-string pointer, which is itself informative about how row indexing fails.
+
+**Where the cycle stands.** Bound natively: the SEF record's `scr_inv` at `0x388` drives `scripts\inventory\%s.inv` through the engine's own template; the loaded value is a numeric id from the manager counter resolving through `FUN_14004f14(map at manager+0xc, id, &out)` to a 316-byte object with the id at `+4`, two interfaces at `+0` and `+0x12C`, the bounds-error string at `+8`, and a release path that writes `-1`. Still unbound: which interface method iterates rows and the row layout, availability and quantity, any price field with its derivation and inputs, the Hero funds test, and the ownership-transfer/debit order with its failure behaviour.
+
+With the final substantive start consumed, the chain does not yet produce complete source-supported stock, quantity, price, funds and admission inputs, so no row was made buyable, nothing was implemented and the floor stays 116.
+
+Limits: static image read only; the method bodies behind the two interfaces are not characterised, so neither is asserted to carry rows or prices; the string decode is unambiguous over the visible 24 bytes.
+<!-- /re-report -->

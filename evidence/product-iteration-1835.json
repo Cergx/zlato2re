@@ -1,0 +1,55 @@
+{
+  "iteration": 1835,
+  "cycle_id": "RE-C179",
+  "revision": 3,
+  "kind": "interface tables of the container read; the +8 pointer is a bounds-error string, not a vtable",
+  "recorded_utc": "2026-11-08T00:45:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1835
+  },
+  "status": "REPORTED",
+  "outcome": "research-only",
+  "method": "direct read of the three pointer targets from the authoritative Server.dll PE image (section-mapped), listing each target's first twelve dwords",
+  "measured": {
+    "0x14092190": {
+      "entries": ["+0x00 0x1404f40c CODE", "+0x04 0x1404f3ec CODE", "+0x08 0", "+0x0c 0", "+0x10..+0x24 0x1404f701 (six slots)", "+0x28 0x1404f696 CODE", "+0x2c 0x1404f701 CODE"],
+      "reading": "a real interface: at least two distinct methods at +0 and +4, a run of zeros, then a shared default 0x1404f701 with two distinct members (0x1404f696 and a final 0x1404f701)"
+    },
+    "0x1409203c": {
+      "entries": ["+0x00 0x1404c290 CODE", "+0x04 0x65646e49", "+0x08 0x72652078", "+0x0c 0x20726f72"],
+      "decoded_text": "0x65646e49 = 'Inde', 0x72652078 = 'x er', 0x20726f72 = 'ror ', 0x754f202d = '- Ou', 0x666f2074 = 't of', 0x756f6220 = ' bou', 0x7261646e = 'ndar', 0x00736569 = 'ies' -> \"Index error - Out of boundaries\"",
+      "reading": "NOT a vtable. The pointer installed at object+8 addresses an ASCII message, and 0x1404c290 is simply the code immediately before that string in the image. This CORRECTS iteration 1834, which listed +8 as a third interface; the object has TWO real interfaces, and +8 is a bounds-error message pointer (the text an index failure would report)."
+    },
+    "0x14092194": {
+      "entries": ["+0x00 0x1404f3ec CODE", "+0x04 0", "+0x08 0", "+0x0c..+0x20 0x1404f701 (six slots)", "+0x24 0x1404f696 CODE", "+0x28 0x1404f701 CODE", "+0x2c 0x1404f688 CODE"],
+      "reading": "the second real interface, sharing 0x1404f3ec with the first at +0 and adding a distinct final method 0x1404f688"
+    },
+    "shared_methods": {
+      "0x1404f701": "a shared default occupying many slots in both interfaces",
+      "0x1404f3ec": "appears as +0x04 of interface 1 and as +0x00 of interface 2, so the two interfaces are views over one implementation"
+    }
+  },
+  "cycle_outcome_position": {
+    "bound_natively": [
+      "the SEF person record's scr_inv field at 0x388 drives scripts\\inventory\\%s.inv through the engine's own template (1832)",
+      "the loaded value is a numeric id from the manager counter, resolving through FUN_14004f14 to a 316-byte object carrying the id at +4 (1833)",
+      "that object exposes two real interfaces at +0 (0x14092190) and +0x12C (0x14092194), with +8 pointing at the bounds-error message (1834 corrected here)",
+      "the handle's release path exists (slot 5 writes -1)"
+    ],
+    "not_bound": [
+      "which interface method iterates inventory rows, and the row record layout",
+      "availability and quantity semantics",
+      "any price field, its derivation and its inputs",
+      "the Hero funds test",
+      "the ownership transfer and debit order with its failure behaviour"
+    ],
+    "honest_position": "with the final substantive start consumed, the chain does not yet produce complete source-supported stock, quantity, price, funds and admission inputs. No row was made buyable, nothing was implemented, and the floor stays 116."
+  },
+  "limits": [
+    "Static image read only; method bodies behind the two interfaces are not characterised, so no row/price role is asserted for either.",
+    "The string decode is from little-endian ASCII dwords and is unambiguous for the visible 24 bytes.",
+    "Nothing implemented; no row buyable; floor stays 116."
+  ],
+  "change_hashes": {},
+  "desktop_required": false
+}
