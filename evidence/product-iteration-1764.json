@@ -22,5 +22,14 @@
   "limits": [
     "Static only; no runtime, no product change, no desktop attempt.",
     "The negative about the literal is bounded to absolute references and pointer slots; a name-parsing loader remains unfound, not excluded."
-  ]
+  ],
+  "corrections": {
+    "recorded_utc": "2026-11-07T05:54:01Z",
+    "by": "reviews/review-RE-C169-r3.md",
+    "items": [
+      "SCOPED: \"the template rows are host-provided\" is an inference from the missing client allocation path, not a proof; host-only loading remains unproved.",
+      "SCOPED: \"no remaining start can complete a code-shape search\" is a budget statement, not evidence that the loader is unreachable.",
+      "CONFIRMED: finish's declared body_sha256 is the SHA-256 of the STRIPPED body text, not of the raw file bytes; the 1760 and 1764 hash differences are this normalization, not corruption."
+    ]
+  }
 }

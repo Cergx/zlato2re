@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C169",
+  "final_revision": 3,
+  "review_kind": "retained-source strategic closure only",
+  "canonical_body_hashes_verified": [
+    1755,
+    1756,
+    1757,
+    1758,
+    1759,
+    1760,
+    1761,
+    1762,
+    1763,
+    1764
+  ],
+  "all_ten_starts_reports_preserved": true,
+  "final_plan_reports_byte_exact": true,
+  "retained_listing_hashes": [
+    {
+      "path": "runs/iteration1761-c169-insert/funcat.log",
+      "sha256": "541be5d5c05c29b5462ba31ab363688e26d42b1c849b4532a2f7826e6b66f557"
+    },
+    {
+      "path": "runs/iteration1761-c169-insert/listing.log",
+      "sha256": "7054d5e4a826ef5d79ec2fd52bd813b923975a3c075bcbf12359725500202d81"
+    },
+    {
+      "path": "runs/iteration1761-c169-insert/listing2.log",
+      "sha256": "8f3808326f947a86602081528c6003f6c41872271b20e394f5ab0360ecaf491a"
+    },
+    {
+      "path": "runs/iteration1761-c169-insert/ctor.log",
+      "sha256": "d3ea86e7c06362f13ab6225e0e73a7770c8c2d9935d589657648990ec802eaf4"
+    },
+    {
+      "path": "runs/iteration1762-c169-arg/ghidra-ListingAt-0x120b2fb8.log",
+      "sha256": "71f56799c6b13a89acfda39a8acdb1f23bb2ef0abb5fecce25f3cc431d2621cb"
+    },
+    {
+      "path": "runs/iteration1762-c169-arg/ghidra-ListingAt-0x120b3050.log",
+      "sha256": "7a7dbe0b129e2595a2c5cb29d1fdf20312ddd11ac68d84c04b7e0c97f54829e8"
+    },
+    {
+      "path": "runs/iteration1762-c169-arg/ghidra-FuncAt-0x120b2cb0.log",
+      "sha256": "873e253fe42bc1bf13560b6f3b8c26343f232a9b16fe281079f646d5f6b182aa"
+    }
+  ],
+  "old_history_bytes_preserved": true,
+  "global_only_named_original_lines_replaced": [
+    1,
+    24,
+    30,
+    33,
+    41,
+    53,
+    55
+  ],
+  "global_history_insert_lines": 2,
+  "next_cycle_metadata": {
+    "cycle_id": "RE-C170",
+    "revision": 1,
+    "status": "active",
+    "type": "foreground-free read-only packaged atlas in ordinary journey",
+    "global_milestone": "G6",
+    "baseline_iteration": 1764,
+    "review_baseline": 1764,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C169-r3.md"
+  },
+  "new_reports_empty_of_starts_and_reports": true,
+  "new_reports_line_endings": "Existing CRLF retained by write tool; hashes below cover stored bytes.",
+  "untouched_surfaces": {
+    "AUTONOMOUS_RE_STATE.md": "2eb98e88ad979603f4b898aef5521bc8e1c13ad9e357c45996d4b9238c343184",
+    "reviews/workflow-status.json": "66664a6109bba8630d19fc3fec53ff9375ceb2c4823dbd35dfe733cec529a35b",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "bb445a8c8e14994b3696d5ee0192a65874711947912c7bf31e2aea6437300080",
+    "replay/placed_terminal.py": "07803c1b928b94063447f215375ec75e10c332715fa7e1d7c581f0586b679c86",
+    "replay/placed_session.py": "65d772bf92fef85366fb4631e9d0f9efbd7cbb6fb83760825ac2ebec505329eb",
+    "replay/item_catalog.py": "ae79117f54725e21c7e042d5e098ef4929271eaa532329f4d01b57c5bf5f162a",
+    "replay/sound_map.py": "ab8eb3eaf637c9f59ec3fffd2405ad939ce8640b1acf6858d40f6b0d5c546319",
+    "evidence/product-iteration-1755.json": "ec7a0abb53f01b88e2fe1ad3f7c62705a5309ad8bf5e7ef0f99534da5255fe24",
+    "evidence/product-iteration-1756.json": "27dad181e2600c8f5d78f202ec00957d8ebd10b39638bd522cca64f43db35b52",
+    "evidence/product-iteration-1757.json": "843d11dcf9162c39878a4afefe6493f41b0fb222d43a239a02bde4eef6d50552",
+    "evidence/product-iteration-1758.json": "d2bc316db2718780ae0944f6f8d9974a7617ef602f55d37bb517eb7016a0ef68",
+    "evidence/product-iteration-1759.json": "5f5b36226bbd66b3252fb592572cdb001efacee8a6f02ed8eaa55b60a200efc2",
+    "evidence/product-iteration-1760.json": "669421ce23b40efdc266bb36fff4c1d5dd91257c54b0701d9ddc1c640cf4df09",
+    "evidence/product-iteration-1761.json": "c299d9949f7ece2fb25aaf8cfe559bc00aa28e48580e9bff8acb907677dd03d5",
+    "evidence/product-iteration-1762.json": "aa4cfce562936b37cd0b540affd7bb18bc282a3ef7a536a8225857315c918518",
+    "evidence/product-iteration-1763.json": "a04bc394d321252141dfe01cf05cf7db16ef221a030fce87d8295c04fc304ded",
+    "evidence/product-iteration-1764.json": "8ee851eb93bb53cf4f7c82ff7fea7715d1079f5fddf3dd0fc437c509ef8b44ef"
+  },
+  "untouched_surfaces_equal_preimages": true,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C169/task-plan-r3.md",
+      "sha256": "f0d541215228bb9af9dcb6e23e159aa2410b9eada9355e2ea2597ab7b48d607e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C169/iteration-reports.md",
+      "sha256": "65ade525e5431510d935d61cebe1e3642e1bf6573c04b91163f7dd0303e8be1a"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C169/closure.json",
+      "sha256": "5f6f7dbdcdbf084eb02492178e1ab59e660800bb114b4fcaa9d4ef0df374af69"
+    }
+  ],
+  "final_owner_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "061a2ecc0e1148a856300f5a878b9e89590fe704dbbeed23eb6ecac644776d18",
+    "AUTONOMOUS_RE_REPORTS.md": "f5ae151d85ef4ce40f972deb6e0bb00bcf94ebc679a23487ae91be9d08650ee8",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "3b62179b37c977197ece909b4779b2b644e79544feaf3b6f6896a637af1b5d74",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "595b6298f5bf701cc11abdd646eb55d7b6cd1a9b4e097105193928b741d8374d",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "b1f7743d2863d21c7e6fc750d05121c025022235925d696b429107f1b359b88c",
+    "reviews/review-RE-C169-r3.md": "5df8db44a93056714af7497ba20d270eb4ad503191fe544cf309c62b77d1e187",
+    "reviews/archive/RE-C169/reporter-inputs.json": "91a82ec434e201f8cca5e44912b2848c3f859771ae6660a60dde09ef0705a156"
+  },
+  "not_run": [
+    "research query",
+    "game/desktop/input/capture/native memory/debugger/audio",
+    "ordinary product/CLI execution",
+    "tests/build/formatter",
+    "agents/advisors",
+    "git staging/commit"
+  ],
+  "recorded_utc": "2026-11-07T05:53:26.777941+00:00"
+}

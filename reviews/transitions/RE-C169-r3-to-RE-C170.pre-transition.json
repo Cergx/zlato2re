@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "status": "prepared_archives_verified",
+  "transition_id": "RE-C169-r3-to-RE-C170",
+  "closed_cycle": "RE-C169",
+  "next_cycle": "RE-C170",
+  "review_path": "reviews/review-RE-C169-r3.md",
+  "review_sha256": "5df8db44a93056714af7497ba20d270eb4ad503191fe544cf309c62b77d1e187",
+  "closure_path": "reviews/archive/RE-C169/closure.json",
+  "closure_sha256": "5f6f7dbdcdbf084eb02492178e1ab59e660800bb114b4fcaa9d4ef0df374af69",
+  "preimage_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "f0d541215228bb9af9dcb6e23e159aa2410b9eada9355e2ea2597ab7b48d607e",
+    "AUTONOMOUS_RE_REPORTS.md": "65ade525e5431510d935d61cebe1e3642e1bf6573c04b91163f7dd0303e8be1a",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "ae4a97a485818d4f57b2ac79b2a98379c8468c227a6f401f816ec40c895b3446",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "4947f01b9ce1443ac7c33b010a0343a2bcaf46a6eae1bfe3fc9dd149989a4394",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "8f3a71759ad6f2f981e0020d9ede8c449c197a3b61f0895f7f7e048cacd5c3c6",
+    "AUTONOMOUS_RE_STATE.md": "2eb98e88ad979603f4b898aef5521bc8e1c13ad9e357c45996d4b9238c343184",
+    "reviews/workflow-status.json": "66664a6109bba8630d19fc3fec53ff9375ceb2c4823dbd35dfe733cec529a35b",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "bb445a8c8e14994b3696d5ee0192a65874711947912c7bf31e2aea6437300080",
+    "replay/placed_terminal.py": "07803c1b928b94063447f215375ec75e10c332715fa7e1d7c581f0586b679c86",
+    "replay/placed_session.py": "65d772bf92fef85366fb4631e9d0f9efbd7cbb6fb83760825ac2ebec505329eb",
+    "replay/item_catalog.py": "ae79117f54725e21c7e042d5e098ef4929271eaa532329f4d01b57c5bf5f162a",
+    "replay/sound_map.py": "ab8eb3eaf637c9f59ec3fffd2405ad939ce8640b1acf6858d40f6b0d5c546319",
+    "evidence/product-iteration-1755.json": "ec7a0abb53f01b88e2fe1ad3f7c62705a5309ad8bf5e7ef0f99534da5255fe24",
+    "evidence/product-iteration-1756.json": "27dad181e2600c8f5d78f202ec00957d8ebd10b39638bd522cca64f43db35b52",
+    "evidence/product-iteration-1757.json": "843d11dcf9162c39878a4afefe6493f41b0fb222d43a239a02bde4eef6d50552",
+    "evidence/product-iteration-1758.json": "d2bc316db2718780ae0944f6f8d9974a7617ef602f55d37bb517eb7016a0ef68",
+    "evidence/product-iteration-1759.json": "5f5b36226bbd66b3252fb592572cdb001efacee8a6f02ed8eaa55b60a200efc2",
+    "evidence/product-iteration-1760.json": "669421ce23b40efdc266bb36fff4c1d5dd91257c54b0701d9ddc1c640cf4df09",
+    "evidence/product-iteration-1761.json": "c299d9949f7ece2fb25aaf8cfe559bc00aa28e48580e9bff8acb907677dd03d5",
+    "evidence/product-iteration-1762.json": "aa4cfce562936b37cd0b540affd7bb18bc282a3ef7a536a8225857315c918518",
+    "evidence/product-iteration-1763.json": "a04bc394d321252141dfe01cf05cf7db16ef221a030fce87d8295c04fc304ded",
+    "evidence/product-iteration-1764.json": "8ee851eb93bb53cf4f7c82ff7fea7715d1079f5fddf3dd0fc437c509ef8b44ef"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C169/task-plan-r3.md",
+      "sha256": "f0d541215228bb9af9dcb6e23e159aa2410b9eada9355e2ea2597ab7b48d607e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C169/iteration-reports.md",
+      "sha256": "65ade525e5431510d935d61cebe1e3642e1bf6573c04b91163f7dd0303e8be1a"
+    }
+  ],
+  "preserved_iterations": [
+    1755,
+    1756,
+    1757,
+    1758,
+    1759,
+    1760,
+    1761,
+    1762,
+    1763,
+    1764
+  ],
+  "report_reset_allowed_only_after": "Verified final plan/reports byte-exact archives and canonical body hashes; closure and finalized successor owners verified.",
+  "recorded_utc": "2026-11-07T05:50:26.038862+00:00"
+}

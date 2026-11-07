@@ -1,18 +1,11 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C169",
+  "active_cycle": "RE-C170",
   "last_transition": {
-    "id": "RE-C169-r2-to-r3",
-    "receipt": "reviews/transitions/RE-C169-r2-to-r3.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C169-r3-to-RE-C170",
+    "receipt": "reviews/transitions/RE-C169-r3-to-RE-C170.receipt.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C169",
-    "reason": "cycle ceiling 10/10 reached: predicate proven, semantics bound, .itm values host-owned and loader unfound; close decision needed",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

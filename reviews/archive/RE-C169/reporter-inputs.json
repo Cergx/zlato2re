@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C169",
+  "final_revision": 3,
+  "status": "blocked",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "iteration_range": [
+    1755,
+    1764
+  ],
+  "cycle_started_iterations": 10,
+  "cycle_started_iteration_ids": [
+    1755,
+    1756,
+    1757,
+    1758,
+    1759,
+    1760,
+    1761,
+    1762,
+    1763,
+    1764
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1755,
+      "iteration_id": "Iteration1755",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "1dd91f3aee5e30a7640f77df729d8ad4f6184c8f6e82c6d499777f179dc11ecd"
+    },
+    {
+      "iteration": 1756,
+      "iteration_id": "Iteration1756",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "2865427b477b2f9c3cc9d9d2a7874548da62670575e3e4ddf2d644faeba7f86e"
+    },
+    {
+      "iteration": 1757,
+      "iteration_id": "Iteration1757",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "eeb079625b31b56eefeb6fb9ff3d6303a0d3920eb977a9a10632393aa4615f01"
+    },
+    {
+      "iteration": 1758,
+      "iteration_id": "Iteration1758",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "f02630936b841206395324c0e1f50545d1360f0c3e991a5d11697017d16d23ea"
+    },
+    {
+      "iteration": 1759,
+      "iteration_id": "Iteration1759",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "10e541306653adb3eaf0bd7dee8714548144c268d3423ac072a6af4f03ba296e"
+    },
+    {
+      "iteration": 1760,
+      "iteration_id": "Iteration1760",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "91650562f6291c7a1251b9ca1476766ec46de9b2202cc2bb40b95ea9f01ce533"
+    },
+    {
+      "iteration": 1761,
+      "iteration_id": "Iteration1761",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "5afbdcb8cefb5a9b5056c09f4d4dcb800dd4ad6749e8ff62bf0340dd71df7f14"
+    },
+    {
+      "iteration": 1762,
+      "iteration_id": "Iteration1762",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "88920e3bf82371689115dad4f4f9396a7c05d6b58882945d19c822026a9ad9a9"
+    },
+    {
+      "iteration": 1763,
+      "iteration_id": "Iteration1763",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "1b0adb10ee79c50269381237ad1f895ee1eb0040e107f1944e59f1237e395afc"
+    },
+    {
+      "iteration": 1764,
+      "iteration_id": "Iteration1764",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "5507a5a882b4252ae0509388099b3af0b4adb02c09d535c1dcbc6a1ab4e7a32a"
+    }
+  ],
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "archived_plan": "reviews/archive/RE-C169/task-plan-r3.md",
+  "archived_plan_sha256": "f0d541215228bb9af9dcb6e23e159aa2410b9eada9355e2ea2597ab7b48d607e",
+  "archived_reports": "reviews/archive/RE-C169/iteration-reports.md",
+  "archived_reports_sha256": "65ade525e5431510d935d61cebe1e3642e1bf6573c04b91163f7dd0303e8be1a",
+  "review": "reviews/review-RE-C169-r3.md",
+  "review_sha256": "5df8db44a93056714af7497ba20d270eb4ad503191fe544cf309c62b77d1e187",
+  "closure": "reviews/archive/RE-C169/closure.json",
+  "closure_sha256": "5f6f7dbdcdbf084eb02492178e1ab59e660800bb114b4fcaa9d4ef0df374af69",
+  "transition_receipt": "reviews/transitions/RE-C169-r3-to-RE-C170.receipt.json",
+  "capture": [
+    "evidence/product-iteration-1755.json",
+    "evidence/product-iteration-1756.json",
+    "evidence/product-iteration-1757.json",
+    "evidence/product-iteration-1758.json",
+    "evidence/product-iteration-1759.json",
+    "evidence/product-iteration-1760.json",
+    "evidence/product-iteration-1761.json",
+    "evidence/product-iteration-1762.json",
+    "evidence/product-iteration-1763.json",
+    "evidence/product-iteration-1764.json",
+    "reviews/archive/RE-C169/reviewer-verification-r3.json"
+  ],
+  "required_report_content": [
+    "C169 CLOSED BLOCKED finalr3; TEN research-only1755–1764,10/10, final interval FOUR1761–1764; no gameplay/product change and all FOUR ORIGINAL requirement-detail groups unmet.",
+    "Client indexed requirement predicate/getter meanings and packaged label vocabulary are useful intermediate research; exact532 .itm-to-row values remain unbound. No requirement output, eligibility, equipment action or native parity accepted.",
+    "First stack argument actor getter key, second table index; receiver separate. Caller PUSH is dword despite scale2. Bounded writer/allocation/vtable/literal/root searches do not prove host-owned rows, no client allocation, direct-only API, no cache, static impossibility or mandatory native recording. Earlier r1/r2 corrections remain binding; canonical reports verbatim.",
+    "Existing calculated PORT_ONLY earned-owner inventory/details, transfers, journey/checkpoint/restart and prior cycle verdicts unchanged; C168/C166 BLOCKED and C157/C158/C162 PARTIAL stay unaccepted.",
+    "DISTINCT C170r1/G6/N4 baseline/review1764,next1765/by1768 selects ordinary read-only packaged atlas: exact region names/source IDs plus separate pin directory and truthful current level, no inferred region-level mapping or new/native travel semantics. Not another requirements/equipment budget.",
+    "Desktop terminally paused, project incomplete, optimization UNMEASURED; no user prerequisite. Review reviews/review-RE-C169-r3.md."
+  ],
+  "recorded_utc_source": "Parent supplies fresh timezone-aware UTC immediately before the single reporter bridge dispatch; do not use archive/review time.",
+  "activation_gate": "ONE verified existing @task reporter AFTER authentic strategist bridge and verify-transition/activate; acknowledged before1765. Reviewer launches nobody.",
+  "ownership": "RESULTS_RU and own reporter artifacts only; no plans/STATE/status/evidence/code/tests/runtime/agents."
+}
