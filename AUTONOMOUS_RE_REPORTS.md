@@ -69,3 +69,19 @@ Iteration 1843 reproduced two real defects in the readout path and fixed both.
 
 Limits: read-only diagnostics and boundary refusal only; nothing is cleared, migrated, activated or persisted; the refusal reports the error text without classifying or retrying; no native AI/LIFE/target semantics are claimed.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1844, "iteration_id": "Iteration1844", "cycle_id": "RE-C181", "started_utc": "2026-11-07T23:51:58.637844+00:00"} -->
+
+<!-- re-report {"iteration": 1844, "iteration_id": "Iteration1844", "cycle_id": "RE-C181", "outcome": "completed", "body_sha256": "9f61d0ee62ef0fcce7e20161b2b4beca347e6da9955f206cdf9d2b3646475fc4"} -->
+Iteration 1844 delivered the joined lifecycle the review asked for, with a C181-owned observer instead of the copied one.
+
+**One ordinary child, the whole route.** `save` writes 964 bytes; the authored order `4391`/`4462`/`568` installs a current order and `party` prints the roster with **no** retained block; `load` is refused; a repeated `party` gives the same readout; the authored removal `6645`/`900` empties the roster and prints the retained block with `L2_1.P143_Zemfira: code=0 flag=1 active=no`; a **second** `party` prints a byte-identical block; `load` and `save` are both refused for the retained order; `restart` discards; the next `party` hits the injected readout fault and refuses by name; the **identical** `party` prints the diagnostics; the same `load` then reports `Resumed committed: none.`; the restored roster is order-free; and ordinary dialogue installs a fresh order before a clean quit.
+
+**The fault is placed where it belongs.** It targets the real consumed `PlacedSession.party_readout` and is armed only when the explicit `Restart` completes, so no pre-restart readout can consume it — no boundary before the restart records `fault_consumed`, and exactly one fault line appears, after it. The exact callable is restored inside the stdin readline that returns the retry, asserted by identity (`same_object: true`) and position.
+
+**The envelope is real this time.** The child runs with `PYTHONPATH` pointing at the observer that joins the C163 sink, so `sink_installed` is `True` with a null error and the empty attempt log is abstention evidence rather than missing instrumentation. Pins name **this** run's `run.py`, `verify.py` and observer; the selected environment includes `PYTHONPATH`, `CLI_PROOF_LOG` and `CLI_FILES` with declared unset keys; derived inputs are inventoried.
+
+**Verification and falsification.** 20 checks, 0 failures. Two retained mutations: disarming the arming step fails 6 checks (including the fault being named once and the retry), and skipping the restore fails 4 (identity, position and both equality checks). Both restored the observer byte-identically; the canonical run was regenerated to 20/20 afterwards.
+
+Limits: read-only diagnostics and boundary refusal only; one injected readout failure at one consumed callable is not a fault campaign; PORT_ONLY with no native AI/LIFE/target semantics.
+<!-- /re-report -->

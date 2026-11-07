@@ -1,0 +1,159 @@
+{
+  "iteration": 1844,
+  "cycle_id": "RE-C181",
+  "revision": 2,
+  "kind": "joined ordinary lifecycle with a C181-owned observer, installed child sink and a reached readout fault",
+  "recorded_utc": "2026-11-08T04:45:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1844
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": "none; the iteration exercises the readout and the boundary refusal added in 1841/1843",
+  "measured": {
+    "run": {
+      "directory": "runs/iteration1844-c181-joined",
+      "pid": 20304,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "stdout_lines": 129,
+      "note": "a C181-owned directory; the accepted C180 run was neither rerun nor cleaned"
+    },
+    "joined_lifecycle_as_observed": [
+      {
+        "step": "save",
+        "observed": "964 bytes through the strict writer"
+      },
+      {
+        "step": "authored order 4391/4462/568",
+        "observed": "current order, roster printed, no retained block"
+      },
+      {
+        "step": "load (current order)",
+        "observed": "Refused: the checkpoint schema does not represent stored ally orders"
+      },
+      {
+        "step": "party repeated",
+        "observed": "the same current readout, no retained block"
+      },
+      {
+        "step": "authored removal 6645/900",
+        "observed": "roster empty; retained block with L2_1.P143_Zemfira code=0 flag=1 active=no"
+      },
+      {
+        "step": "party repeated",
+        "observed": "the retained block is byte-identical to the first"
+      },
+      {
+        "step": "load then save (noncurrent order)",
+        "observed": "both refused with the same message"
+      },
+      {
+        "step": "restart",
+        "observed": "orders discarded; checkpoint file untouched"
+      },
+      {
+        "step": "party (faulted)",
+        "observed": "Refused: party readout failed: injected readout fault; state unchanged."
+      },
+      {
+        "step": "party (identical retry)",
+        "observed": "the diagnostic prints normally"
+      },
+      {
+        "step": "load (same path)",
+        "observed": "Resumed committed: none."
+      },
+      {
+        "step": "party",
+        "observed": "restored roster, order-free, no retained block"
+      },
+      {
+        "step": "authored dialogue after the load",
+        "observed": "fresh code0/flag1/FLEE order"
+      },
+      {
+        "step": "quit",
+        "observed": "clean exit"
+      }
+    ],
+    "fault_placement": {
+      "target": "PlacedSession.party_readout - the real consumed readout the party command prints",
+      "arming": "the observer arms it only when the explicit Restart completes, so no pre-restart readout can consume it",
+      "observed": "no boundary before restart records fault_consumed true; exactly one 'injected readout fault' line appears, and it is after the restart"
+    },
+    "restoration": {
+      "identity": {
+        "module": "placed_session",
+        "qualname": "PlacedSession.party_readout",
+        "same_object": true
+      },
+      "when": "inside the stdin readline that returns the retry line, before the product parses it"
+    },
+    "verification": {
+      "verifier": "runs/iteration1844-c181-joined/verify.py",
+      "result": "20 checks passed, 0 failures",
+      "covers": [
+        "the current and retained refusals",
+        "the retained block printed twice identically",
+        "the fault armed only after restart and named once",
+        "the retry printing the diagnostics",
+        "exact callable restoration before the retry",
+        "whole-model and path-keyed file equality across the fault",
+        "resumed -> order-free -> fresh-order order in the live sequence",
+        "live-receiver binding",
+        "installed child sink",
+        "own harness pins",
+        "selected environment",
+        "byte-stable pins",
+        "964-byte checkpoint",
+        "zero desktop attempts",
+        "live after-run control"
+      ]
+    },
+    "child_sink": {
+      "installed": true,
+      "error": null,
+      "meaning": "the sink is installed IN the child (PYTHONPATH points at the observer that joins it), so an empty attempt log is abstention evidence rather than an absence of instrumentation"
+    },
+    "mutations": [
+      {
+        "name": "disarm_readout_fault",
+        "what": "restart no longer arms the fault",
+        "failures": 6,
+        "failed": [
+          "fault_is_named_once_and_refused",
+          "retry_prints_the_diagnostics",
+          "callable_restored_exactly",
+          "restore_precedes_the_identical_retry",
+          "model_equal_across_the_fault",
+          "files_equal_across_the_fault"
+        ]
+      },
+      {
+        "name": "skip_restore",
+        "what": "the wrapper is never uninstalled",
+        "failures": 4,
+        "failed": [
+          "callable_restored_exactly",
+          "restore_precedes_the_identical_retry",
+          "model_equal_across_the_fault",
+          "files_equal_across_the_fault"
+        ]
+      }
+    ],
+    "mutation_artifacts": "four raw copies plus mutation-summary.json, all retained; both mutations restored the observer byte-identically and the canonical run was regenerated to 20/20 afterwards"
+  },
+  "review_group_position": {
+    "group1": "closed in 1843 (unavailable-membership diagnostics) and exercised here",
+    "group2": "met: one ordinary child covers Save/Load refusals while ordered (current and noncurrent), repeated retained reads, the same Load after Restart and a fresh post-Load order",
+    "group3": "met for the declared finite model: live-receiver snapshots and path-keyed files equal across the reached readout refusal, exact restoration before the retry, and the retry succeeds once",
+    "group4": "met: own pins, selected environment with CLI_* and declared unset keys, derived inputs, the sink installed in the child, a live after-run control, and two retained mutations"
+  },
+  "limits": [
+    "Read-only diagnostics and boundary refusal only; nothing is cleared, migrated, activated or persisted.",
+    "One injected readout failure at one consumed callable is not a fault campaign.",
+    "No native AI/LIFE/target semantics; PORT_ONLY throughout."
+  ],
+  "desktop_required": false
+}
