@@ -43,3 +43,29 @@ Iteration1756 recovered the packaged semantic vocabulary for item requirements; 
 
 **Limits.** Only packaged templates were read. No item field was assigned a semantic meaning and no eligibility or equipment claim was made. Static analysis only; no runtime, no product change, no desktop attempt.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1757, "iteration_id": "Iteration1757", "cycle_id": "RE-C169", "started_utc": "2026-11-07T05:13:01.727250+00:00"} -->
+
+<!-- re-report {"iteration": 1757, "iteration_id": "Iteration1757", "cycle_id": "RE-C169", "outcome": "research-only", "body_sha256": "eeb079625b31b56eefeb6fb9ff3d6303a0d3920eb977a9a10632393aa4615f01"} -->
+Iteration1757 bound the semantics of the seven requirement fields the item predicate checks; no product change.
+
+**Getter identities.** By each getter's own record-field read (not by ordinal adjacency):
+
+| row field | getter | stat | record source |
+|---|---|---|---|
+| `+0x38` | `0x1201fb10` | level-derived | dword 8 (experience, proxy `+0x70`), clamped `[0,500000]`, reduced 1..99 |
+| `+0x3c` | `0x12020620` | Strength | dword 0 (proxy `+0x50`), spec 6 |
+| `+0x40` | `0x120205b8` | Constitution | dword 1 (proxy `+0x54`), spec 7 |
+| `+0x44` | `0x12020380` | Wisdom | dword 5 (proxy `+0x64`), spec `0xb`, bonus `+0x180` |
+| `+0x48` | `0x12020550` | Perception | dword 3 (proxy `+0x5c`), spec 8, bonus `+0x178` |
+| `+0x4c` | `0x120204e8` | Dexterity | dword 2 (proxy `+0x58`), spec 9, bonus `+0x174` |
+| `+0x50` | `0x12020468` | Intelligence | dword 4 (proxy `+0x60`), spec `0xa`, bonus `+0x17c`, +2 when spec `0x15` ≥ spec `0xa` |
+
+**Independent cross-check.** The seven fields cover exactly the seven stat names in the packaged templates (`itemdescparts` keys 17–23: strength, dexterity, perception, level, constitution, intelligence, wisdom) and no other stat, even though the field order differs from the template order.
+
+**Still unbound.** The `.itm` tail-to-row offset mapping. `tail[0x38..0x50] = 1,1,1,1,0,0,8` remains a candidate base; a shift changes the values, so no requirement value is claimed for item 532.
+
+**Why it stops here.** The remaining link is the host/server-side row writer; the client holds no item tables. Settling it statically needs the host parser and settling it natively needs desktop, which is paused.
+
+**Limits.** Static analysis only; no runtime, no product change, no desktop attempt. Interval review is due.
+<!-- /re-report -->

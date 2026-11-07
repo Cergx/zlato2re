@@ -5,7 +5,12 @@
     "id": "RE-C168-r3-to-RE-C169",
     "receipt": "reviews/transitions/RE-C168-r3-to-RE-C169.receipt.json"
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C169",
+    "reason": "interval 3/3 of RE-C169 r1: row requirement field semantics bound by getter identity, tail-to-row mapping unbound and host-side; decision needed",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

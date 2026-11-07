@@ -1,0 +1,38 @@
+{
+  "iteration": 1757,
+  "cycle_id": "RE-C169",
+  "revision": 1,
+  "kind": "seven row requirement fields get their semantics from getter identity",
+  "recorded_utc": "2026-11-07T05:15:04Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1757
+  },
+  "status": "RESEARCH_ONLY_REQUIREMENT_SEMANTICS",
+  "outcome": "research-only",
+  "product_change": "none",
+  "measured": {
+    "getters": {
+      "row+0x38 -> 0x1201fb10": "reads record dword 8 (the experience field at proxy +0x70), clamps [0, 500000] and reduces to 1..99: a level/experience-derived value",
+      "row+0x3c -> 0x12020620": "effective Strength: record dword 0 (proxy +0x50), modifier spec 6 (documented earlier)",
+      "row+0x40 -> 0x120205b8": "effective Constitution: record dword 1 (proxy +0x54), modifier spec 7 (documented earlier)",
+      "row+0x44 -> 0x12020380": "reads proxy +0x64 = record dword 5 = WISDOM, spec 0xb, bonus [proxy+0x180] when [proxy+0xc]",
+      "row+0x48 -> 0x12020550": "reads proxy +0x5c = record dword 3 = PERCEPTION, spec 8, bonus [proxy+0x178]",
+      "row+0x4c -> 0x120204e8": "reads proxy +0x58 = record dword 2 = DEXTERITY, spec 9, bonus [proxy+0x174]",
+      "row+0x50 -> 0x12020468": "reads proxy +0x60 = record dword 4 = INTELLIGENCE, spec 0xa, bonus [proxy+0x17c], +2 when spec 0x15 >= spec 0xa"
+    },
+    "cross_check": "the seven fields cover exactly the seven stat names the packaged item description templates expose (itemdescparts keys 17..23: strength, dexterity, perception, level, constitution, intelligence, wisdom) and no other stat, so the set aligns even though the field order differs from the template order",
+    "bound": "row field SEMANTICS and their getter identities are bound by the getters' own record-field reads (not by ordinal adjacency): +0x38 level-ish, +0x3c strength, +0x40 constitution, +0x44 wisdom, +0x48 perception, +0x4c dexterity, +0x50 intelligence",
+    "not_bound": "the mapping from .itm tail offsets to these row fields: tail[0x38..0x50] = 1,1,1,1,0,0,8 is a candidate base, and a +-shift would change the values, so no requirement VALUE is claimed for item 532"
+  },
+  "next_step": "the remaining link is the row writer that places .itm stat values at row+0x38..+0x50; it is host/server-side (the client holds no item tables), so settling it statically needs the host parser, and settling it natively needs desktop (paused)",
+  "desktop_required_now": false,
+  "limits": [
+    "Static analysis only; no runtime, no product change, no desktop attempt.",
+    "No requirement value is claimed for item 532; only field semantics are bound."
+  ],
+  "harness_hashes": {
+    "g-0x12020380.log": "f948f388599402408a520a8e17894e936daaabaac1e412d2742eb8c5683517fb",
+    "g-0x12020550.log": "003f982e67835fe77e9c69898f4a5c2fa9af01656d572399decc3b88426ce0b7",
+    "g-0x120204e8.log": "6201dadad3f6bd21c4e7086ca5566f0a914db45b018e9bf294838601059988c1"
+  }
+}
