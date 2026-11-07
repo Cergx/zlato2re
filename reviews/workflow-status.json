@@ -1,18 +1,11 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C173",
+  "active_cycle": "RE-C174",
   "last_transition": {
-    "id": "RE-C173-r3-to-r4",
-    "receipt": "reviews/transitions/RE-C173-r3-to-r4.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C173-r4-to-RE-C174",
+    "receipt": "reviews/transitions/RE-C173-r4-to-RE-C174.receipt.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C173",
-    "reason": "cycle ceiling 10/10 reached: all four acceptance groups were addressed with the final connected acquisition, including pathlib/io save+config reads, the ordered call log, the full evaluation snapshot, joined no-page refusal, pre/post stability and same-capture controls; only honest closure and reselection remain",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -23,7 +16,14 @@
       "transcript": "history://C059ScaleReview1250"
     }
   ],
-  "reporting": null,
+  "reporting": {
+    "status": "pending",
+    "cycle_id": "RE-C173",
+    "kind": "cycle_result",
+    "agent_id": null,
+    "input_receipt": "reviews/transitions/RE-C173-r4-to-RE-C174.receipt.json",
+    "recorded_utc_required": true
+  },
   "last_review": {
     "cycle_id": "RE-C173",
     "revision": 3,

@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision_disposition",
+  "cycle_id": "RE-C173",
+  "revision": 3,
+  "successor_revision": 4,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1794,
+  "review_baseline": 1800,
+  "next_review_baseline": 1803,
+  "old_review_budget": 4,
+  "next_review_budget": 1,
+  "iteration_range": [
+    1795,
+    1803
+  ],
+  "interval_iteration_range": [
+    1801,
+    1803
+  ],
+  "preserved_iterations": [
+    1795,
+    1796,
+    1797,
+    1798,
+    1799,
+    1800,
+    1801,
+    1802,
+    1803
+  ],
+  "started_count": 9,
+  "failed_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "partial": [
+      1795,
+      1796,
+      1797,
+      1798,
+      1799,
+      1800,
+      1801,
+      1802,
+      1803
+    ]
+  },
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 1,
+  "review_path": "reviews/review-RE-C173-r3.md",
+  "review_sha256": "455d1dc6537c6d7d48c7a2267a5555f641d0b9d1ae56c1cca690ec98dbdbe2d5",
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C173/task-plan-r3.md",
+      "sha256": "95bda531e0ac93ea125d241909bb608ca9b945f7ee84207bea58d8a689d145e1",
+      "bytes": 10827
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C173/iteration-reports-before-r4.md",
+      "sha256": "8b158e90acc7e2972ebb12b01418bacebd967248024d19b5b03e56d602056979",
+      "bytes": 17161
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C173/global-plan-before-r4.md",
+      "sha256": "969df72f8e395351b5279732082be2076086bb3a96e581de3451eb7656ee9c46",
+      "bytes": 41114
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C173/user-actions-before-r4.md",
+      "sha256": "ff64ec9f48943bd78d25614c59637759f4812a3861f3d82d9a88a78f62f65f27",
+      "bytes": 2159
+    }
+  ],
+  "audit_path": "reviews/archive/RE-C173/reviewer-verification-r3.json",
+  "audit_sha256": "78935a1167fa164cd5737d1a47ff2562a66d168b213d46deff771213e02df395",
+  "recovery_path": "reviews/transitions/RE-C173-r3-to-r4.pre-revision.json",
+  "recovery_sha256": "3379bb831e169232136579a6996bb5f0d23c58fafa681a8606e070dd4dd21b77",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "verification": {
+    "canonical_start_report_bytes_preserved": true,
+    "original_acceptance_verbatim": true,
+    "history_prior_bytes_preserved": true,
+    "archives_verified_before_edits": true,
+    "global_edit_ranges": [
+      [
+        "replace",
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        "replace",
+        24,
+        24,
+        24,
+        24
+      ],
+      [
+        "replace",
+        29,
+        29,
+        29,
+        29
+      ],
+      [
+        "replace",
+        41,
+        41,
+        41,
+        41
+      ],
+      [
+        "insert",
+        72,
+        71,
+        72,
+        73
+      ]
+    ],
+    "state_status_results_stable_loop_unchanged": true
+  },
+  "remaining_gaps": [
+    "builtins.open hook does not intercept pathlib.Path.read_bytes/Path.read_text using io.open; configured save selection/slot1.sav and host config are unbound by loose trace",
+    "snapshot uses session_values(), omits rows/counts/full session/persons; immutable/cache classification not measured",
+    "corrected child contains five malformed/range requests and one publication refusal, no no-page ordinal",
+    "module hashes captured at exit/current verifier; no complete before/after config/source population stability"
+  ],
+  "recorded_utc": "2026-11-07T12:58:17.527202+00:00"
+}

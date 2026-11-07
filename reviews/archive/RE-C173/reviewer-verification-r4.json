@@ -1,0 +1,975 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C173",
+  "final_revision": 4,
+  "recorded_utc": "2026-11-07T13:06:12.683221+00:00",
+  "scope": "Read-only source/artifact/accounting/hash inspection and workflow status; no product/test/build/desktop/native execution. No rerun of parent verifier.",
+  "canonical_reports_verified": [
+    {
+      "iteration": 1795,
+      "iteration_id": "Iteration1795",
+      "cycle_id": "RE-C173",
+      "outcome": "partial",
+      "body_sha256": "a8d7fe69c43b8c76c90b1847ecfb912051ddde90a4f9f090800bd45d97d33253"
+    },
+    {
+      "iteration": 1796,
+      "iteration_id": "Iteration1796",
+      "cycle_id": "RE-C173",
+      "outcome": "partial",
+      "body_sha256": "ddaeac028ef4adaa0e8ce4b65f2ba73b53b5cf193b38422fbc47a296e3bc9dce"
+    },
+    {
+      "iteration": 1797,
+      "iteration_id": "Iteration1797",
+      "cycle_id": "RE-C173",
+      "outcome": "partial",
+      "body_sha256": "b8e5b7a1128cdc97054b38d5670975f390bcd766e0291c0a21664453ca77e012"
+    },
+    {
+      "iteration": 1798,
+      "iteration_id": "Iteration1798",
+      "cycle_id": "RE-C173",
+      "outcome": "partial",
+      "body_sha256": "f1e7fea5577aa0eecaa88ffa3afb4e70dd3e04a2eec85a9607b74b636838ad57"
+    },
+    {
+      "iteration": 1799,
+      "iteration_id": "Iteration1799",
+      "cycle_id": "RE-C173",
+      "outcome": "partial",
+      "body_sha256": "d256d3992864677da15ef944a1c450037b6b6ea72f97199a651c9428cf76429e"
+    },
+    {
+      "iteration": 1800,
+      "iteration_id": "Iteration1800",
+      "cycle_id": "RE-C173",
+      "outcome": "partial",
+      "body_sha256": "a065f71940a4c8142f5ba07309f267ddee2d9540fdef4d4520a839804936e160"
+    },
+    {
+      "iteration": 1801,
+      "iteration_id": "Iteration1801",
+      "cycle_id": "RE-C173",
+      "outcome": "partial",
+      "body_sha256": "5119013e278f0e4cb9199e0e5f0ade3e0bb6d8102a0b48dd3dc7bf6086a358ec"
+    },
+    {
+      "iteration": 1802,
+      "iteration_id": "Iteration1802",
+      "cycle_id": "RE-C173",
+      "outcome": "partial",
+      "body_sha256": "3a88ebe20ecd599285baf1cfc6b6a1c0783dedcd1da5d6994eede8189c7b54cb"
+    },
+    {
+      "iteration": 1803,
+      "iteration_id": "Iteration1803",
+      "cycle_id": "RE-C173",
+      "outcome": "partial",
+      "body_sha256": "2fdd66653274b1d21fd0ad0fa4ac6f2146f80d0f366de15988051e4aca0a7ff7"
+    },
+    {
+      "iteration": 1804,
+      "iteration_id": "Iteration1804",
+      "cycle_id": "RE-C173",
+      "outcome": "partial",
+      "body_sha256": "8c98d04bd7ab56fc388cac35ce86e5aab7314cd6738c5849ca4aab333b37e78f"
+    }
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1795,
+      "iteration_id": "Iteration1795",
+      "cycle_id": "RE-C173",
+      "started_utc": "2026-11-07T11:47:52.035391+00:00"
+    },
+    {
+      "iteration": 1796,
+      "iteration_id": "Iteration1796",
+      "cycle_id": "RE-C173",
+      "started_utc": "2026-11-07T11:54:46.815133+00:00"
+    },
+    {
+      "iteration": 1797,
+      "iteration_id": "Iteration1797",
+      "cycle_id": "RE-C173",
+      "started_utc": "2026-11-07T11:56:19.304550+00:00"
+    },
+    {
+      "iteration": 1798,
+      "iteration_id": "Iteration1798",
+      "cycle_id": "RE-C173",
+      "started_utc": "2026-11-07T12:29:44.194921+00:00"
+    },
+    {
+      "iteration": 1799,
+      "iteration_id": "Iteration1799",
+      "cycle_id": "RE-C173",
+      "started_utc": "2026-11-07T12:38:22.783315+00:00"
+    },
+    {
+      "iteration": 1800,
+      "iteration_id": "Iteration1800",
+      "cycle_id": "RE-C173",
+      "started_utc": "2026-11-07T12:40:29.208213+00:00"
+    },
+    {
+      "iteration": 1801,
+      "iteration_id": "Iteration1801",
+      "cycle_id": "RE-C173",
+      "started_utc": "2026-11-07T12:49:08.879910+00:00"
+    },
+    {
+      "iteration": 1802,
+      "iteration_id": "Iteration1802",
+      "cycle_id": "RE-C173",
+      "started_utc": "2026-11-07T12:50:56.553164+00:00"
+    },
+    {
+      "iteration": 1803,
+      "iteration_id": "Iteration1803",
+      "cycle_id": "RE-C173",
+      "started_utc": "2026-11-07T12:52:14.138025+00:00"
+    },
+    {
+      "iteration": 1804,
+      "iteration_id": "Iteration1804",
+      "cycle_id": "RE-C173",
+      "started_utc": "2026-11-07T13:01:20.044247+00:00"
+    }
+  ],
+  "module_checks": [
+    {
+      "module": "__future__",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\__future__.py",
+      "matches": true
+    },
+    {
+      "module": "__main__",
+      "path": "C:\\re\\zlato2re\\replay\\placed_terminal.py",
+      "matches": true
+    },
+    {
+      "module": "_bz2",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\DLLs\\_bz2.pyd",
+      "matches": true
+    },
+    {
+      "module": "_collections_abc",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\_collections_abc.py",
+      "matches": true
+    },
+    {
+      "module": "_compression",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\_compression.py",
+      "matches": true
+    },
+    {
+      "module": "_ctypes",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\DLLs\\_ctypes.pyd",
+      "matches": true
+    },
+    {
+      "module": "_distutils_hack",
+      "path": "C:\\Users\\serfe\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\local-packages\\Python313\\site-packages\\_distutils_hack\\__init__.py",
+      "matches": true
+    },
+    {
+      "module": "_frozen_importlib",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\importlib\\_bootstrap.py",
+      "matches": true
+    },
+    {
+      "module": "_frozen_importlib_external",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\importlib\\_bootstrap_external.py",
+      "matches": true
+    },
+    {
+      "module": "_hashlib",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\DLLs\\_hashlib.pyd",
+      "matches": true
+    },
+    {
+      "module": "_lzma",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\DLLs\\_lzma.pyd",
+      "matches": true
+    },
+    {
+      "module": "_opcode_metadata",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\_opcode_metadata.py",
+      "matches": true
+    },
+    {
+      "module": "_sitebuiltins",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\_sitebuiltins.py",
+      "matches": true
+    },
+    {
+      "module": "_weakrefset",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\_weakrefset.py",
+      "matches": true
+    },
+    {
+      "module": "abc",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\abc.py",
+      "matches": true
+    },
+    {
+      "module": "argparse",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\argparse.py",
+      "matches": true
+    },
+    {
+      "module": "ast",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\ast.py",
+      "matches": true
+    },
+    {
+      "module": "automation.host_paths",
+      "path": "C:\\re\\zlato2re\\automation\\host_paths.py",
+      "matches": true
+    },
+    {
+      "module": "bisect",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\bisect.py",
+      "matches": true
+    },
+    {
+      "module": "bz2",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\bz2.py",
+      "matches": true
+    },
+    {
+      "module": "c163_retained_desktop_sink",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1682-c154\\sink\\sitecustomize.py",
+      "matches": true
+    },
+    {
+      "module": "codecs",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\codecs.py",
+      "matches": true
+    },
+    {
+      "module": "collections",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\collections\\__init__.py",
+      "matches": true
+    },
+    {
+      "module": "collections.abc",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\_collections_abc.py",
+      "matches": true
+    },
+    {
+      "module": "contextlib",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\contextlib.py",
+      "matches": true
+    },
+    {
+      "module": "copy",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\copy.py",
+      "matches": true
+    },
+    {
+      "module": "copyreg",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\copyreg.py",
+      "matches": true
+    },
+    {
+      "module": "cs_dialogue",
+      "path": "C:\\re\\zlato2re\\replay\\cs_dialogue.py",
+      "matches": true
+    },
+    {
+      "module": "cs_reader",
+      "path": "C:\\re\\zlato2re\\replay\\cs_reader.py",
+      "matches": true
+    },
+    {
+      "module": "ctypes",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\ctypes\\__init__.py",
+      "matches": true
+    },
+    {
+      "module": "ctypes._endian",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\ctypes\\_endian.py",
+      "matches": true
+    },
+    {
+      "module": "dataclasses",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\dataclasses.py",
+      "matches": true
+    },
+    {
+      "module": "dialogue_delivery",
+      "path": "C:\\re\\zlato2re\\replay\\dialogue_delivery.py",
+      "matches": true
+    },
+    {
+      "module": "dialogue_entry",
+      "path": "C:\\re\\zlato2re\\replay\\dialogue_entry.py",
+      "matches": true
+    },
+    {
+      "module": "dialogue_render",
+      "path": "C:\\re\\zlato2re\\replay\\dialogue_render.py",
+      "matches": true
+    },
+    {
+      "module": "dis",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\dis.py",
+      "matches": true
+    },
+    {
+      "module": "encodings",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\encodings\\__init__.py",
+      "matches": true
+    },
+    {
+      "module": "encodings.aliases",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\encodings\\aliases.py",
+      "matches": true
+    },
+    {
+      "module": "encodings.cp1251",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\encodings\\cp1251.py",
+      "matches": true
+    },
+    {
+      "module": "encodings.utf_8",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\encodings\\utf_8.py",
+      "matches": true
+    },
+    {
+      "module": "encodings.utf_8_sig",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\encodings\\utf_8_sig.py",
+      "matches": true
+    },
+    {
+      "module": "enum",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\enum.py",
+      "matches": true
+    },
+    {
+      "module": "fnmatch",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\fnmatch.py",
+      "matches": true
+    },
+    {
+      "module": "functools",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\functools.py",
+      "matches": true
+    },
+    {
+      "module": "genericpath",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\genericpath.py",
+      "matches": true
+    },
+    {
+      "module": "gettext",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\gettext.py",
+      "matches": true
+    },
+    {
+      "module": "glob",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\glob.py",
+      "matches": true
+    },
+    {
+      "module": "hashlib",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\hashlib.py",
+      "matches": true
+    },
+    {
+      "module": "hero_record",
+      "path": "C:\\re\\zlato2re\\replay\\hero_record.py",
+      "matches": true
+    },
+    {
+      "module": "host_data",
+      "path": "C:\\re\\zlato2re\\replay\\host_data.py",
+      "matches": true
+    },
+    {
+      "module": "importlib",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\importlib\\__init__.py",
+      "matches": true
+    },
+    {
+      "module": "importlib._abc",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\importlib\\_abc.py",
+      "matches": true
+    },
+    {
+      "module": "importlib._bootstrap",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\importlib\\_bootstrap.py",
+      "matches": true
+    },
+    {
+      "module": "importlib._bootstrap_external",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\importlib\\_bootstrap_external.py",
+      "matches": true
+    },
+    {
+      "module": "importlib.abc",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\importlib\\abc.py",
+      "matches": true
+    },
+    {
+      "module": "importlib.machinery",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\importlib\\machinery.py",
+      "matches": true
+    },
+    {
+      "module": "importlib.resources",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\importlib\\resources\\__init__.py",
+      "matches": true
+    },
+    {
+      "module": "importlib.resources._common",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\importlib\\resources\\_common.py",
+      "matches": true
+    },
+    {
+      "module": "importlib.resources._functional",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\importlib\\resources\\_functional.py",
+      "matches": true
+    },
+    {
+      "module": "importlib.resources.abc",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\importlib\\resources\\abc.py",
+      "matches": true
+    },
+    {
+      "module": "importlib.util",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\importlib\\util.py",
+      "matches": true
+    },
+    {
+      "module": "inspect",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\inspect.py",
+      "matches": true
+    },
+    {
+      "module": "interaction",
+      "path": "C:\\re\\zlato2re\\replay\\interaction.py",
+      "matches": true
+    },
+    {
+      "module": "inv_reader",
+      "path": "C:\\re\\zlato2re\\replay\\inv_reader.py",
+      "matches": true
+    },
+    {
+      "module": "inventory",
+      "path": "C:\\re\\zlato2re\\replay\\inventory.py",
+      "matches": true
+    },
+    {
+      "module": "io",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\io.py",
+      "matches": true
+    },
+    {
+      "module": "item_catalog",
+      "path": "C:\\re\\zlato2re\\replay\\item_catalog.py",
+      "matches": true
+    },
+    {
+      "module": "json",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\json\\__init__.py",
+      "matches": true
+    },
+    {
+      "module": "json.decoder",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\json\\decoder.py",
+      "matches": true
+    },
+    {
+      "module": "json.encoder",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\json\\encoder.py",
+      "matches": true
+    },
+    {
+      "module": "json.scanner",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\json\\scanner.py",
+      "matches": true
+    },
+    {
+      "module": "keyword",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\keyword.py",
+      "matches": true
+    },
+    {
+      "module": "linecache",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\linecache.py",
+      "matches": true
+    },
+    {
+      "module": "locale",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\locale.py",
+      "matches": true
+    },
+    {
+      "module": "lzma",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\lzma.py",
+      "matches": true
+    },
+    {
+      "module": "ntpath",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\ntpath.py",
+      "matches": true
+    },
+    {
+      "module": "opcode",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\opcode.py",
+      "matches": true
+    },
+    {
+      "module": "operator",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\operator.py",
+      "matches": true
+    },
+    {
+      "module": "os",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\os.py",
+      "matches": true
+    },
+    {
+      "module": "os.path",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\ntpath.py",
+      "matches": true
+    },
+    {
+      "module": "pak_reader",
+      "path": "C:\\re\\zlato2re\\replay\\pak_reader.py",
+      "matches": true
+    },
+    {
+      "module": "party",
+      "path": "C:\\re\\zlato2re\\replay\\party.py",
+      "matches": true
+    },
+    {
+      "module": "pathlib",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\pathlib\\__init__.py",
+      "matches": true
+    },
+    {
+      "module": "pathlib._abc",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\pathlib\\_abc.py",
+      "matches": true
+    },
+    {
+      "module": "pathlib._local",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\pathlib\\_local.py",
+      "matches": true
+    },
+    {
+      "module": "placed_checkpoint",
+      "path": "C:\\re\\zlato2re\\replay\\placed_checkpoint.py",
+      "matches": true
+    },
+    {
+      "module": "placed_dialogue",
+      "path": "C:\\re\\zlato2re\\replay\\placed_dialogue.py",
+      "matches": true
+    },
+    {
+      "module": "placed_session",
+      "path": "C:\\re\\zlato2re\\replay\\placed_session.py",
+      "matches": true
+    },
+    {
+      "module": "placed_terminal",
+      "path": "C:\\re\\zlato2re\\replay\\placed_terminal.py",
+      "matches": true
+    },
+    {
+      "module": "posixpath",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\posixpath.py",
+      "matches": true
+    },
+    {
+      "module": "random",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\random.py",
+      "matches": true
+    },
+    {
+      "module": "re",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\re\\__init__.py",
+      "matches": true
+    },
+    {
+      "module": "re._casefix",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\re\\_casefix.py",
+      "matches": true
+    },
+    {
+      "module": "re._compiler",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\re\\_compiler.py",
+      "matches": true
+    },
+    {
+      "module": "re._constants",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\re\\_constants.py",
+      "matches": true
+    },
+    {
+      "module": "re._parser",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\re\\_parser.py",
+      "matches": true
+    },
+    {
+      "module": "reprlib",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\reprlib.py",
+      "matches": true
+    },
+    {
+      "module": "retained_sink_join",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1727-c163-atomic\\sink\\sitecustomize.py",
+      "matches": true
+    },
+    {
+      "module": "runpy",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\runpy.py",
+      "matches": true
+    },
+    {
+      "module": "save_browser",
+      "path": "C:\\re\\zlato2re\\replay\\save_browser.py",
+      "matches": true
+    },
+    {
+      "module": "save_reader",
+      "path": "C:\\re\\zlato2re\\replay\\save_reader.py",
+      "matches": true
+    },
+    {
+      "module": "script_parser",
+      "path": "C:\\re\\zlato2re\\replay\\script_parser.py",
+      "matches": true
+    },
+    {
+      "module": "sdb_text",
+      "path": "C:\\re\\zlato2re\\replay\\sdb_text.py",
+      "matches": true
+    },
+    {
+      "module": "sef_text",
+      "path": "C:\\re\\zlato2re\\replay\\sef_text.py",
+      "matches": true
+    },
+    {
+      "module": "shutil",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\shutil.py",
+      "matches": true
+    },
+    {
+      "module": "site",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\site.py",
+      "matches": true
+    },
+    {
+      "module": "sitecustomize",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\observe\\sitecustomize.py",
+      "matches": true
+    },
+    {
+      "module": "stat",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\stat.py",
+      "matches": true
+    },
+    {
+      "module": "struct",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\struct.py",
+      "matches": true
+    },
+    {
+      "module": "sysconfig",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\sysconfig\\__init__.py",
+      "matches": true
+    },
+    {
+      "module": "tempfile",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\tempfile.py",
+      "matches": true
+    },
+    {
+      "module": "threading",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\threading.py",
+      "matches": true
+    },
+    {
+      "module": "token",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\token.py",
+      "matches": true
+    },
+    {
+      "module": "tokenize",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\tokenize.py",
+      "matches": true
+    },
+    {
+      "module": "travel",
+      "path": "C:\\re\\zlato2re\\replay\\travel.py",
+      "matches": true
+    },
+    {
+      "module": "types",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\types.py",
+      "matches": true
+    },
+    {
+      "module": "typing",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\typing.py",
+      "matches": true
+    },
+    {
+      "module": "warnings",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\warnings.py",
+      "matches": true
+    },
+    {
+      "module": "weakref",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\weakref.py",
+      "matches": true
+    },
+    {
+      "module": "zipimport",
+      "path": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\zipimport.py",
+      "matches": true
+    }
+  ],
+  "child_streams": [
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\child.in",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\child.out",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\child.err",
+      "matches": true
+    }
+  ],
+  "control_streams": [
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\Tk.stdout",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\Tk.stderr",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\Toplevel.stdout",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\Toplevel.stderr",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\screen_grab.stdout",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\screen_grab.stderr",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\SetForegroundWindow.stdout",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\SetForegroundWindow.stderr",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\cached_foreground.stdout",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\cached_foreground.stderr",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\keybd_event.stdout",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\keybd_event.stderr",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\SendInput.stdout",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\SendInput.stderr",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\BlockInput.stdout",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\BlockInput.stderr",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\mouse_event.stdout",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\mouse_event.stderr",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\SetCursorPos.stdout",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\SetCursorPos.stderr",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\SetWindowPos.stdout",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\SetWindowPos.stderr",
+      "matches": true
+    }
+  ],
+  "current_loose_file_checks": [
+    {
+      "path": "C:\\re\\zlato2game\\Data\\items.pak",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Data\\levels.pak",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Data\\scripts.pak",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Data\\sdb.pak",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot0.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot2.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot3.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot4.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot5.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot6.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot7.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot8.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot9.sav",
+      "matches": true
+    }
+  ],
+  "prepost_recorded_equality": {
+    "product_modules": true,
+    "paks": true,
+    "sink": true,
+    "config": true,
+    "observer": true
+  },
+  "publication_chain_equal": true,
+  "restored_command": "choose 1",
+  "restored_identity": true,
+  "refusals": [
+    {
+      "token": "'0'",
+      "error": "choose <n> needs a positive integer",
+      "scoped_equal": true
+    },
+    {
+      "token": "'-1'",
+      "error": "choose <n> needs a positive integer",
+      "scoped_equal": true
+    },
+    {
+      "token": "'99'",
+      "error": "choose 99 is outside the current page (1..3)",
+      "scoped_equal": true
+    },
+    {
+      "token": "'x'",
+      "error": "choose <n> needs a positive integer",
+      "scoped_equal": true
+    },
+    {
+      "token": "None",
+      "error": "use choose <n> for a displayed current-page choice",
+      "scoped_equal": true
+    },
+    {
+      "token": "'1'",
+      "error": "publication failed: injected ordinal publication failure",
+      "scoped_equal": true
+    },
+    {
+      "token": "'1'",
+      "error": "no page is open",
+      "scoped_equal": true
+    }
+  ],
+  "input_populations": {
+    "unique_pak_member_keys": 1487,
+    "pak_call_events": 2939,
+    "unique_game_file_paths": 14,
+    "open_events": 769,
+    "ordered_events": 3708
+  },
+  "limits": [
+    "session_full hashes only session.session; rows/counts/persons/texts/text_blobs and reached caches have no explicit derived-input stability classification.",
+    "File-open digests come from separate probe handles, not the returned consumer handle; captures include observer resource_blobs re-evaluations and module-hash reads.",
+    "Read hook is installed after placed_session/placed_terminal imports and BASE_ROOT pak_data_dir config resolution.",
+    "Pre/post source pins cover four paks but not ten save files; later current-byte matches are not historical post-state capture.",
+    "Environment records only seven harness variables, omitting root/config override inputs.",
+    "Sink controls confirm guarded entry points, not blanket desktop abstention or native parity."
+  ],
+  "protected_unchanged_baseline": {
+    "AUTONOMOUS_RE_STATE.md": "c956a972da7d4d0032010f0de1b9f0f9ddc3de7e9e343f587b754be92077651d",
+    "reviews/workflow-status.json": "a43be40653e50a3f6a61d885b606d5098707ca5095fba8d6e7a807d73a4a3316",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AGENTS.md": "9e340b99836455033bc70ea8aa303e514d2edd5fcaa3d269294328a54220ec37",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "9ca4fc861aa8838ea8f97bd4717700a0b6961a437754f6dabcdeb942e36afab3",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "3e26e21cb606f2c2a5bb94a6c3f6909326d4c685289fc24ffcb8b15e10ab1521"
+  }
+}

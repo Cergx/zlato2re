@@ -120,5 +120,13 @@
   "desktop_required": false,
   "limits": [
     "Fault injection and observation are harness-side; the refusal is reached inside the real product _publish and restoration happens at the stdin readline boundary before the retry token is parsed."
-  ]
+  ],
+  "corrections": {
+    "recorded_utc": "2026-11-07T13:11:09Z",
+    "by": "reviews/review-RE-C173-r4.md",
+    "items": [
+      "CLARIFIED: 1,487 is the count of UNIQUE pak path/member dictionary entries; the ordered call log has 3,708 entries and is not 1,487 invocations.",
+      "CLARIFIED: the capture does not establish historical source/env stability or a complete evaluation/cache classification; those remain open gaps of the partial closure."
+    ]
+  }
 }

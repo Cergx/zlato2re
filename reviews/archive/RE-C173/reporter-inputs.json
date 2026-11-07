@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "closed_cycle_reporter_inputs",
+  "cycle_id": "RE-C173",
+  "status": "pending_parent_activation_and_dispatch",
+  "iteration_range": [
+    1795,
+    1804
+  ],
+  "verdict": "PARTIAL",
+  "acceptance_met": false,
+  "archived_plan": "reviews/archive/RE-C173/task-plan-r4.md",
+  "archived_reports": "reviews/archive/RE-C173/iteration-reports.md",
+  "review_path": "reviews/review-RE-C173-r4.md",
+  "closure_path": "reviews/archive/RE-C173/closure.json",
+  "audit_path": "reviews/archive/RE-C173/reviewer-verification-r4.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1795.json",
+    "evidence/product-iteration-1796.json",
+    "evidence/product-iteration-1797.json",
+    "evidence/product-iteration-1798.json",
+    "evidence/product-iteration-1799.json",
+    "evidence/product-iteration-1800.json",
+    "evidence/product-iteration-1801.json",
+    "evidence/product-iteration-1802.json",
+    "evidence/product-iteration-1803.json",
+    "evidence/product-iteration-1804.json"
+  ],
+  "actual_behavior": "Current-page choose <n> source-key mapping; one ordinary commander/agent route, one532/1000 then995+agent5 once; real publication refusal/exact consumed callable restoration before identical same-loop retry; joined dismiss/no-page refusal/reopen/quit. Calculated PORT_ONLY.",
+  "mandatory_limits": [
+    "Original full groups3/4 remain partial: session_full digest is session.session only, not whole evaluation/derived/cache classification; separate probe-handle file hashes and late hook installation are not full actual-consumption provenance.",
+    "1487 is UNIQUE pak/member keys;2939 pak call events plus769 opens make3708 ordered events,including observer evaluation/hash reads.14 distinct game-file paths cover4 archives and10 slots.",
+    "Historical pre/post pins omit ten saves; relevant root/config override env is omitted. Parent zero-failure verifier validates its population, not completeness.",
+    "Seven scoped equal refusal objects, exact pre-command restoration and11 guarded controls are supported, not blanket desktop abstention.",
+    "Ten canonical PARTIAL starts1795–1804 stay unchanged; no native input/admission/parity or whole-project completion. Optimization UNMEASURED."
+  ],
+  "next_cycle_context": "DISTINCT RE-C174r1/G2/N3 exact packaged speaker-ID admission,not C173 finalizer.",
+  "instructions": "Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md. Write only RESULTS_RU with one unique RE-C173 cycle_result block, normally60–120 Russian words, preserving all other blocks. Parent supplies fresh UTC recorded_utc immediately before ONE dispatch AFTER verified successor activation; no timestamp invented here. Correct archive overclaims using final review. No product/test/desktop/agent work.",
+  "user_check": "Existing terminal choose <n> and displayed Choices mapping; PORT_ONLY only. No user action required.",
+  "user_only_blocker": null
+}

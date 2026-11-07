@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C173",
+  "revision": 3,
+  "preserved_iterations": [
+    1795,
+    1796,
+    1797,
+    1798,
+    1799,
+    1800,
+    1801,
+    1802,
+    1803
+  ],
+  "canonical_report_hashes_verified": 9,
+  "canonical_hash_normalization": "CRLF to LF, strip surrounding whitespace; no appended newline",
+  "child": {
+    "pid": 17480,
+    "returncode": 0,
+    "raw_streams": {
+      "stdin": "fb8ce6b5da966ccbf4a18765fb194cb5b2943a0949f7427dd05db24802e6c453",
+      "stdout": "9a760391033f7f0da94f274e2be70ac315239c689300955d8fd383b16e48ef91",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "module_path_hashes_current": 120,
+    "all_recorded_refusals_equal": true,
+    "refusal_tokens": [
+      "'0'",
+      "'-1'",
+      "'99'",
+      "'x'",
+      "None",
+      "'1'"
+    ],
+    "restored_identity": true,
+    "restored_equals_refused": true
+  },
+  "control_raw_stream_pairs_verified": 11,
+  "observed_input_population": {
+    "unique_pak_path_member_keys": 1486,
+    "loose_paths": [
+      "C:\\re\\zlato2game\\Data\\items.pak",
+      "C:\\re\\zlato2game\\Data\\levels.pak",
+      "C:\\re\\zlato2game\\Data\\scripts.pak",
+      "C:\\re\\zlato2game\\Data\\sdb.pak"
+    ],
+    "note": "Dictionary keys deduplicate reads; 1486 is not an invocation count. The four loose paths are the same archive files, not configured saves/config."
+  },
+  "gaps": [
+    "builtins.open hook does not intercept pathlib.Path.read_bytes/Path.read_text using io.open; configured save selection/slot1.sav and host config are unbound by loose trace",
+    "snapshot uses session_values(), omits rows/counts/full session/persons; immutable/cache classification not measured",
+    "corrected child contains five malformed/range requests and one publication refusal, no no-page ordinal",
+    "module hashes captured at exit/current verifier; no complete before/after config/source population stability"
+  ],
+  "scope": "Read-only source/artifact/accounting/hash inspection and workflow status only; no test/build/product/desktop/native execution",
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C173/task-plan-r3.md",
+      "sha256": "95bda531e0ac93ea125d241909bb608ca9b945f7ee84207bea58d8a689d145e1",
+      "bytes": 10827
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C173/iteration-reports-before-r4.md",
+      "sha256": "8b158e90acc7e2972ebb12b01418bacebd967248024d19b5b03e56d602056979",
+      "bytes": 17161
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C173/global-plan-before-r4.md",
+      "sha256": "969df72f8e395351b5279732082be2076086bb3a96e581de3451eb7656ee9c46",
+      "bytes": 41114
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C173/user-actions-before-r4.md",
+      "sha256": "ff64ec9f48943bd78d25614c59637759f4812a3861f3d82d9a88a78f62f65f27",
+      "bytes": 2159
+    }
+  ],
+  "recorded_utc": "2026-11-07T12:55:17.845070+00:00"
+}

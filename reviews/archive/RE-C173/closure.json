@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C173",
+  "final_revision": 4,
+  "status": "partial",
+  "decision": "close_partial",
+  "outcome": "Current-page ordinal mapping, ordinary commander/agent effects and joined same-loop pre-command publication recovery/no-page refusal delivered; original full evaluation-input/cache classification and reproducible source/env stability envelope remain incomplete. Distinct exact packaged speaker-ID admission selected, no ordinal finalizer.",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1794,
+  "review_baseline": 1803,
+  "review_budget": 1,
+  "iteration_range": [
+    1795,
+    1804
+  ],
+  "cycle_started_iterations": 10,
+  "cycle_started_iteration_ids": [
+    1795,
+    1796,
+    1797,
+    1798,
+    1799,
+    1800,
+    1801,
+    1802,
+    1803,
+    1804
+  ],
+  "counted_iterations": 10,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1804
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 0,
+  "durable_starts": [
+    {
+      "iteration": 1795,
+      "iteration_id": "Iteration1795",
+      "cycle_id": "RE-C173",
+      "started_utc": "2026-11-07T11:47:52.035391+00:00"
+    },
+    {
+      "iteration": 1796,
+      "iteration_id": "Iteration1796",
+      "cycle_id": "RE-C173",
+      "started_utc": "2026-11-07T11:54:46.815133+00:00"
+    },
+    {
+      "iteration": 1797,
+      "iteration_id": "Iteration1797",
+      "cycle_id": "RE-C173",
+      "started_utc": "2026-11-07T11:56:19.304550+00:00"
+    },
+    {
+      "iteration": 1798,
+      "iteration_id": "Iteration1798",
+      "cycle_id": "RE-C173",
+      "started_utc": "2026-11-07T12:29:44.194921+00:00"
+    },
+    {
+      "iteration": 1799,
+      "iteration_id": "Iteration1799",
+      "cycle_id": "RE-C173",
+      "started_utc": "2026-11-07T12:38:22.783315+00:00"
+    },
+    {
+      "iteration": 1800,
+      "iteration_id": "Iteration1800",
+      "cycle_id": "RE-C173",
+      "started_utc": "2026-11-07T12:40:29.208213+00:00"
+    },
+    {
+      "iteration": 1801,
+      "iteration_id": "Iteration1801",
+      "cycle_id": "RE-C173",
+      "started_utc": "2026-11-07T12:49:08.879910+00:00"
+    },
+    {
+      "iteration": 1802,
+      "iteration_id": "Iteration1802",
+      "cycle_id": "RE-C173",
+      "started_utc": "2026-11-07T12:50:56.553164+00:00"
+    },
+    {
+      "iteration": 1803,
+      "iteration_id": "Iteration1803",
+      "cycle_id": "RE-C173",
+      "started_utc": "2026-11-07T12:52:14.138025+00:00"
+    },
+    {
+      "iteration": 1804,
+      "iteration_id": "Iteration1804",
+      "cycle_id": "RE-C173",
+      "started_utc": "2026-11-07T13:01:20.044247+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1795,
+      "iteration_id": "Iteration1795",
+      "cycle_id": "RE-C173",
+      "outcome": "partial",
+      "body_sha256": "a8d7fe69c43b8c76c90b1847ecfb912051ddde90a4f9f090800bd45d97d33253"
+    },
+    {
+      "iteration": 1796,
+      "iteration_id": "Iteration1796",
+      "cycle_id": "RE-C173",
+      "outcome": "partial",
+      "body_sha256": "ddaeac028ef4adaa0e8ce4b65f2ba73b53b5cf193b38422fbc47a296e3bc9dce"
+    },
+    {
+      "iteration": 1797,
+      "iteration_id": "Iteration1797",
+      "cycle_id": "RE-C173",
+      "outcome": "partial",
+      "body_sha256": "b8e5b7a1128cdc97054b38d5670975f390bcd766e0291c0a21664453ca77e012"
+    },
+    {
+      "iteration": 1798,
+      "iteration_id": "Iteration1798",
+      "cycle_id": "RE-C173",
+      "outcome": "partial",
+      "body_sha256": "f1e7fea5577aa0eecaa88ffa3afb4e70dd3e04a2eec85a9607b74b636838ad57"
+    },
+    {
+      "iteration": 1799,
+      "iteration_id": "Iteration1799",
+      "cycle_id": "RE-C173",
+      "outcome": "partial",
+      "body_sha256": "d256d3992864677da15ef944a1c450037b6b6ea72f97199a651c9428cf76429e"
+    },
+    {
+      "iteration": 1800,
+      "iteration_id": "Iteration1800",
+      "cycle_id": "RE-C173",
+      "outcome": "partial",
+      "body_sha256": "a065f71940a4c8142f5ba07309f267ddee2d9540fdef4d4520a839804936e160"
+    },
+    {
+      "iteration": 1801,
+      "iteration_id": "Iteration1801",
+      "cycle_id": "RE-C173",
+      "outcome": "partial",
+      "body_sha256": "5119013e278f0e4cb9199e0e5f0ade3e0bb6d8102a0b48dd3dc7bf6086a358ec"
+    },
+    {
+      "iteration": 1802,
+      "iteration_id": "Iteration1802",
+      "cycle_id": "RE-C173",
+      "outcome": "partial",
+      "body_sha256": "3a88ebe20ecd599285baf1cfc6b6a1c0783dedcd1da5d6994eede8189c7b54cb"
+    },
+    {
+      "iteration": 1803,
+      "iteration_id": "Iteration1803",
+      "cycle_id": "RE-C173",
+      "outcome": "partial",
+      "body_sha256": "2fdd66653274b1d21fd0ad0fa4ac6f2146f80d0f366de15988051e4aca0a7ff7"
+    },
+    {
+      "iteration": 1804,
+      "iteration_id": "Iteration1804",
+      "cycle_id": "RE-C173",
+      "outcome": "partial",
+      "body_sha256": "8c98d04bd7ab56fc388cac35ce86e5aab7314cd6738c5849ca4aab333b37e78f"
+    }
+  ],
+  "review_path": "reviews/review-RE-C173-r4.md",
+  "audit_path": "reviews/archive/RE-C173/reviewer-verification-r4.json",
+  "accepted_groups": [
+    1,
+    2
+  ],
+  "partial_groups": [
+    3,
+    4
+  ],
+  "optimization": "UNMEASURED",
+  "next_cycle": "RE-C174",
+  "user_only_blocker": null
+}
