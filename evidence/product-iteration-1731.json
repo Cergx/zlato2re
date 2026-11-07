@@ -1,0 +1,51 @@
+{
+  "iteration": 1731,
+  "cycle_id": "RE-C164",
+  "revision": 1,
+  "kind": "pin the resumed-document default save path discovered by the 1730 acceptance",
+  "recorded_utc": "2026-11-07T00:08:31Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1731
+  },
+  "status": "COMPLETED_IMPLEMENTATION",
+  "outcome": "completed",
+  "product_change": "tests only: one consumer-visible pin; no replay/ change",
+  "measured_contract": "PlacedSession.resume adopts the resumed document path as checkpoint_path, so a later explicit Save rewrites that same document. Iteration1730 discovered this when a second --checkpoint-path did not survive resume.",
+  "pin": {
+    "name": "test_a_resumed_document_is_the_default_save_path",
+    "verifies": "journey resume sets checkpoint_path to the resumed path; an ordinary Save after new authored progress rewrites the SAME bytes to l10_1/[210,125]/L10_1_e_L10_2 with povtor=2, printed as (committed: L12_Colonel_povtor=2), and the path is unchanged"
+  },
+  "observability": {
+    "test": "test_a_resumed_document_is_the_default_save_path",
+    "shadow_sha256": null,
+    "product_sha256_before": "d0ee866b2100e72faf45a2aa26b97f35040f81023fe70bbd29bd8698297ed6ac",
+    "product_sha256_after": "d0ee866b2100e72faf45a2aa26b97f35040f81023fe70bbd29bd8698297ed6ac",
+    "product_unchanged": true,
+    "returncode": 0,
+    "stdout": "RESULT 1 0\nTRACEBACK Traceback (most recent call last): |   File \"C:\\re\\zlato2re\\tests\\test_placed_terminal.py\", line 479, in test_a_resumed_document_is_the_default_save_path |     self.assertEqual(reader.checkpoint_path, path) |     ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError: None != 'C:\\\\re\\\\zlato2re\\\\runs\\\\tmph4oi7ivi\\\\journey.json' | \n",
+    "stderr": "================================================================\nFAIL: test_a_resumed_document_is_the_default_save_path (tests.test_placed_terminal.PlacedTerminalTest.test_a_resumed_document_is_the_default_save_path)\nA reader adopts the resumed path, so its explicit Save rewrites it.\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\re\\zlato2re\\tests\\test_placed_terminal.py\", line 479, in test_a_resumed_document_is_the_default_save_path\n    self.assertEqual(reader.checkpoint_path, path)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: None != 'C:\\\\re\\\\zlato2re\\\\runs\\\\tmph4oi7ivi\\\\journey.json'\n\n----------------------------------------------------------------------\nRan 1 test in 3.070s\n\nFAILED (failures=1)\n",
+    "failed_as_expected": true
+  },
+  "tests": {
+    "terminal": [
+      "Ran 51 tests in 104.945s",
+      "OK"
+    ],
+    "floor": {
+      "passes": true,
+      "meets_floor": true,
+      "floor_not_stale_low": true
+    }
+  },
+  "product_hashes": {
+    "replay/placed_session.py": "d0ee866b2100e72faf45a2aa26b97f35040f81023fe70bbd29bd8698297ed6ac",
+    "replay/placed_checkpoint.py": "d9fc3c41bf6cd485a3fca56656b8c3d900dcbd4f83178b2295ad8d21c64d07c1",
+    "replay/placed_terminal.py": "63c1fad525c1f175c43edf4d7d91fb7327b011201908011857a311b82f78c742",
+    "tests/test_placed_terminal.py": "ddfd6e273e54d2e46410e76d1ca541c6d5746e355665e2db6d6fcbad4c8d81ed",
+    "tests/run_all.py": "b60437d8f151b5c80ca8728e5973b5960fb4ffdfeb756c979046a3f87b6cb471"
+  },
+  "limitations": [
+    "Calculated PORT_ONLY; no native or graphical claim.",
+    "The full suite was not re-run: only a test file and the floor constant changed, and the product core is unchanged since the 933-test run."
+  ]
+}

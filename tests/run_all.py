@@ -102,8 +102,9 @@ FLOORS = {
     # Iteration1727 adds the fallible-retirement transaction: a refused clear
     # must keep the exact transition retryable, plus the synthetic initial-end.
     # Iteration1728 adds the travel-source and reader-edge refusal pairs.
-    # Iteration1729 adds the travel-aware journey profile and its route bind.
-    'test_placed_terminal.py': 50,
+    # Iteration1729 adds the travel-aware journey profile and its route bind;
+    # Iteration1731 pins the resumed-document default save path.
+    'test_placed_terminal.py': 51,
     # Iteration1669: the bounded guardian progress checkpoint (explicit save at a
     # closed boundary, strict resource/session-bound resume, named refusals).
     'test_placed_checkpoint.py': 24,

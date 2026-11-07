@@ -464,6 +464,37 @@ class PlacedTerminalTest(unittest.TestCase):
                 self.assertEqual(fresh.level, 'l10_1')
                 self.assertIsNone(fresh.hero_owner)
 
+    def test_a_resumed_document_is_the_default_save_path(self):
+        """A reader adopts the resumed path, so its explicit Save rewrites it."""
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
+            path = os.path.join(directory, 'journey.json')
+            writer = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            writer.checkpoint_path = path
+            _run(writer, '7629\ndismiss\nopen\n7628\n7632\ntravel L10_2\n'
+                         'speaker 247 129\n3285\nsave\nquit\n')
+            with open(path, 'rb') as stream:
+                before = stream.read()
+            reader = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            reader.resume(path)
+            self.assertEqual(reader.checkpoint_path, path)
+            code, text = _run(reader, 'dismiss\ntravel L10_1\nspeaker 210 125\n7645\n'
+                                      'dismiss\nsave\ninspect\nquit\n')
+            self.assertEqual(code, 0)
+            self.assertEqual(reader.checkpoint_path, path)
+            self.assertEqual(reader.level, 'l10_1')
+            self.assertEqual(reader.committed, {'L12_Colonel_povtor': 2.0})
+            with open(path, 'rb') as stream:
+                after = stream.read()
+            self.assertNotEqual(after, before)      # the SAME document was rewritten
+            document = json.loads(after.decode('utf-8'))
+            self.assertEqual(document['identity']['level'], 'l10_1')
+            self.assertEqual(document['identity']['target'], [210, 125])
+            self.assertEqual(document['identity']['entry_point']['name'],
+                             'L10_1_e_L10_2')
+            self.assertEqual(document['committed'], {'L12_Colonel_povtor': 2.0})
+            self.assertIn('(committed: L12_Colonel_povtor=2)', text)
+            self.assertEqual(reader.checkpoint_path, path)
+
     def test_l10_1_4_quest_enable_requests_commit_once(self):
         session = PlacedTerminalSession(level='l10_1_4', target=(29, 40))
         code = session.run(stdin=io.StringIO('8004\n8008\n9732\n9734\ninspect\nquit\n'),

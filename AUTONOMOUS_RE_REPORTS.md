@@ -41,3 +41,17 @@ Iteration1730 (RE-C164 r1/G5/N4, second start; begin `2026-11-06T23:56:54.978471
 
 **Limits.** Calculated PORT_ONLY for the bounded `l10_1` commander ↔ `l10_2` P552 route; no native world/location/save parity, no graphical journey UI, no desktop operation, and no full-suite re-run because the product is unchanged since the 933-test run in Iteration1729.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1731, "iteration_id": "Iteration1731", "cycle_id": "RE-C164", "started_utc": "2026-11-07T00:04:17.868476+00:00"} -->
+
+<!-- re-report {"iteration": 1731, "iteration_id": "Iteration1731", "cycle_id": "RE-C164", "outcome": "completed", "body_sha256": "870869b8f4e7edebb094ad8490644c2988b35aaef15bf04f2b1caa8beb8c5d00"} -->
+Iteration1731 (RE-C164 r1/G5/N4, third start; begin `2026-11-07T00:04:17.868476+00:00`) pinned the one consumer-visible contract the 1730 acceptance discovered rather than invented: the terminal adopts the resumed document path as its save path, so a later explicit Save rewrites that same document.
+
+**Measured contract.** `PlacedSession.resume` sets `checkpoint_path` to the resumed path for both the journey and the older profiles. In 1730 a second `--checkpoint-path` therefore did not survive resume, and the resumed reader's explicit Save rewrote its own document with new authored progress. Iteration1731 freezes that behaviour in `test_a_resumed_document_is_the_default_save_path`: resume journey A (saved at `l10_2/[247,129]/L10_2_e_L10_1`), travel back, select the commander page `7644`, choose `7645` (`povtor=2`), dismiss and `save`; the SAME file is rewritten to `l10_1/[210,125]/L10_1_e_L10_2` with `povtor=2`, printed as `(committed: L12_Colonel_povtor=2)`, and `checkpoint_path` is unchanged.
+
+**Observability.** The pin was proved observing without touching the tree: a shadow copy of `placed_session.py` with the journey-branch `self.checkpoint_path = path` assignment deleted fails the pin on `checkpoint_path`, and the product SHA-256 is identical before and after (`runs/iteration1731-c164-contract/mutant-verification.json`).
+
+**Checks.** `test_placed_terminal.py` 51 tests OK; `FLOORS` re-baselined 50→51 and re-verified through the runner's own comparison. Only a test file and the floor constant changed, so the product-wide result remains the 933-test suite from Iteration1729.
+
+**Limits.** Calculated PORT_ONLY; no native or graphical claim. C164's four original acceptance groups were exercised in Iteration1730; the next checkpoint is the interval-end review (or an early achieved-outcome review). Desktop operations stay paused.
+<!-- /re-report -->
