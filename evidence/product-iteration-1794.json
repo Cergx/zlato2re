@@ -84,5 +84,12 @@
   "desktop_required": false,
   "limits": [
     "The fault and its restoration are observer-side wrappers around the product save (the CLI cannot be fault-injected otherwise); the wrapper fails the second save once and the tee restores it after the observed refusal, before the identical retry."
-  ]
+  ],
+  "corrections": {
+    "recorded_utc": "2026-11-07T11:47:00Z",
+    "by": "reviews/review-RE-C172-r3.md",
+    "items": [
+      "WITHDRAWN: this start is not an atomic-writer recovery proof. The injected failure occurred in the observer wrapper BEFORE the product save ran, and `restored=True` never replaced a real consumed callable — the retry simply called the untouched original. The claim \"canonical CLI writer failure and same-loop restoration\" is downgraded accordingly."
+    ]
+  }
 }

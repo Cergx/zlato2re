@@ -1,18 +1,11 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C172",
+  "active_cycle": "RE-C173",
   "last_transition": {
-    "id": "RE-C172-r2-to-r3",
-    "receipt": "reviews/transitions/RE-C172-r2-to-r3.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C172-r3-to-RE-C173",
+    "receipt": "reviews/transitions/RE-C172-r3-to-RE-C173.receipt.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C172",
-    "reason": "cycle ceiling 10/10: the one-writer matrix, complete boundary pairs, CLI-sink attribution and same-loop CLI writer recovery are evidenced; the review must close RE-C172 honestly",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

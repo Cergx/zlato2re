@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "kind": "genuine_cycle_close_recovery",
+  "closed_cycle": "RE-C172",
+  "next_cycle": "RE-C173",
+  "decision": "close_partial",
+  "cycle_started_iteration_ids": [
+    1785,
+    1786,
+    1787,
+    1788,
+    1789,
+    1790,
+    1791,
+    1792,
+    1793,
+    1794
+  ],
+  "input_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "7adc7f4a84d2da5f8c3696bbdcf4fba0e310b6a717d3dcf26046c5afdcbdba22",
+    "AUTONOMOUS_RE_REPORTS.md": "09e2946026c193a68b821a3c7b8c6b419ecc60de5b4c210cb245c2658e9b7959",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "11949f8669907f866ddbb323f99dab3d8eeae76ebd0dd84a8b6df78484635717",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "b6d193d2f7dccdbd77d57bc123f252cee8bb628eca7921ebd8f3a81cd846200f",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "97424ec891c5d0a528b7fa9e861a817a4d5b154ecabefbaba1a64b9949d0a8b5",
+    "AUTONOMOUS_RE_STATE.md": "6baad028894483cf2b049c97b053eef780960470610c3309b88fed76e85b7c4d",
+    "reviews/workflow-status.json": "0ed465723614e5a9a22d452b4f2d867ee882f3449cc2f06d7cd2bce568e52b26",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C172/task-plan-r3.md",
+      "sha256": "7adc7f4a84d2da5f8c3696bbdcf4fba0e310b6a717d3dcf26046c5afdcbdba22"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C172/iteration-reports.md",
+      "sha256": "09e2946026c193a68b821a3c7b8c6b419ecc60de5b4c210cb245c2658e9b7959"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C172/global-plan-before-close.md",
+      "sha256": "11949f8669907f866ddbb323f99dab3d8eeae76ebd0dd84a8b6df78484635717"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C172/user-actions-before-close.md",
+      "sha256": "b6d193d2f7dccdbd77d57bc123f252cee8bb628eca7921ebd8f3a81cd846200f"
+    }
+  ],
+  "warning": "Archives verified before owner replacement; ready receipt is written last. Default owns status/STATE, activation and reporter dispatch."
+}
