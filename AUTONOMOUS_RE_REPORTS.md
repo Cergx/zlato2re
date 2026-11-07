@@ -25,3 +25,21 @@ Iteration1741 (RE-C167 r1/G2/N3, first start) implemented the atomic explicit pl
 
 **Next.** Iteration1742 runs the joined ordinary writer acceptance (real nonempty override, travel/select, Save, closed restart, consumption, one newly earned owner, load the preserved checkpoint and continue); 1743 then adds the distinct-resume/fault child, closes the three-start interval and reaches the mandatory review.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1742, "iteration_id": "Iteration1742", "cycle_id": "RE-C167", "started_utc": "2026-11-07T03:37:12.639031+00:00"} -->
+
+<!-- re-report {"iteration": 1742, "iteration_id": "Iteration1742", "cycle_id": "RE-C167", "outcome": "completed", "body_sha256": "08d3bccb5de0026a2d7fdd184e4e16ec855d6c8ca8ee27773e49a6a18b7935f2"} -->
+Iteration1742 (RE-C167 r1/G2/N3, second start) completed the joined ordinary writer acceptance with no product change.
+
+**Real progress first.** One sink-guarded child earned `7629` (Hero `1000`/`1`), committed the real override `L12_Colonel_povtor=1` through `7628`/`7632`, travelled `L10_2`, selected `L10.P543_Anarchists_Agent` at `(158,283)`, executed reply `7742` (Hero `995`/`1`, agent `MON_1_0_1=5`) and wrote a closed 2081-byte journey document.
+
+**Restart.** The recorded `restart` transition moved that live pair from `l10_2` changed progress to `l10_1/(210,125)` page `7807` with no owner, an empty script-owner ledger, empty committed overrides, `entry_point=None` and `resumed=False`; the checkpoint bytes and sha were unchanged. `inventory` and `item` then reported no earned owner, `owners` reported no authored non-Hero moves, and the offered `7629` reply produced exactly one new `1000/1` owner rather than the old accumulated `995`.
+
+**Preserved progress.** The SAME child then loaded the saved document: `l10_2/(158,283)` with `995`/`1`, agent `5`, `povtor=1`, `resumed=True`, the same bytes/sha, followed by the authored page `7741`.
+
+**Envelope.** `runs/iteration1742-c167-restart-accept/verdict.json`: all checks pass, 82 pre/post pins equal, child sink-installed with zero attempts and no Tk import, 11/11 independent positive controls, exit 0. The retained observer now wraps `restart`, so its whole-pair transition is recorded like the other state-changing methods.
+
+**Limits.** Calculated PORT_ONLY lifecycle feature, not a native New Game; no world/save/RNG/actor parity. This iteration covers the writer only; the distinct-resume/fault child and the interval review remain for Iteration1743. Desktop operations stay paused.
+
+**Next.** Iteration1743 adds the distinct fresh-reader restart check and one injected preparation/publication fault with exact restore and same-child retry, then closes the three-start interval and reaches the mandatory review.
+<!-- /re-report -->
