@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C165",
+  "final_revision": 2,
+  "status": "completed",
+  "outcome": "All four original bounded outgoing-item groups supported: real P5437742 Hero debit1000->995/agent5, actual before/after inventory/item/owners/inspect, continuation/reentry without replay, strict schema5 closed Save/distinct reader, atomic preparation refusal/exact-restoration/same-child retry and scoped background envelope. Calculated PORT_ONLY only.",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1733,
+  "review_baseline": 1737,
+  "review_budget": 2,
+  "iteration_range": [
+    1734,
+    1739
+  ],
+  "cycle_started_iterations": 6,
+  "cycle_started_iteration_ids": [
+    1734,
+    1735,
+    1736,
+    1737,
+    1738,
+    1739
+  ],
+  "counted_iterations": 6,
+  "final_interval_iterations": 2,
+  "final_interval_iteration_ids": [
+    1738,
+    1739
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 4,
+  "durable_starts": [
+    {
+      "iteration": 1734,
+      "iteration_id": "Iteration1734",
+      "cycle_id": "RE-C165",
+      "started_utc": "2026-11-07T01:10:24.838091+00:00"
+    },
+    {
+      "iteration": 1735,
+      "iteration_id": "Iteration1735",
+      "cycle_id": "RE-C165",
+      "started_utc": "2026-11-07T01:13:16.275193+00:00"
+    },
+    {
+      "iteration": 1736,
+      "iteration_id": "Iteration1736",
+      "cycle_id": "RE-C165",
+      "started_utc": "2026-11-07T01:32:54.210614+00:00"
+    },
+    {
+      "iteration": 1737,
+      "iteration_id": "Iteration1737",
+      "cycle_id": "RE-C165",
+      "started_utc": "2026-11-07T02:05:21.980277+00:00"
+    },
+    {
+      "iteration": 1738,
+      "iteration_id": "Iteration1738",
+      "cycle_id": "RE-C165",
+      "started_utc": "2026-11-07T02:16:00.042741+00:00"
+    },
+    {
+      "iteration": 1739,
+      "iteration_id": "Iteration1739",
+      "cycle_id": "RE-C165",
+      "started_utc": "2026-11-07T02:18:21.824366+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1734,
+      "iteration_id": "Iteration1734",
+      "cycle_id": "RE-C165",
+      "outcome": "research-only",
+      "body_sha256": "4f5d33ff87e601454623129ac65a60d2f945ffa3cc7ef6dcb71f8f01fe2ad4b0"
+    },
+    {
+      "iteration": 1735,
+      "iteration_id": "Iteration1735",
+      "cycle_id": "RE-C165",
+      "outcome": "completed",
+      "body_sha256": "538f037850bd3a61cfdd268bd69f959717bb6b004edbef08ad6933cd71ddae45"
+    },
+    {
+      "iteration": 1736,
+      "iteration_id": "Iteration1736",
+      "cycle_id": "RE-C165",
+      "outcome": "completed",
+      "body_sha256": "454e89cf5790b5ea0ce7fe037cca87d408234295172b87387186f433dffa86f8"
+    },
+    {
+      "iteration": 1737,
+      "iteration_id": "Iteration1737",
+      "cycle_id": "RE-C165",
+      "outcome": "completed",
+      "body_sha256": "795f26864ad7236487f831594344b41f6ad166828e976ae70525ee4862355395"
+    },
+    {
+      "iteration": 1738,
+      "iteration_id": "Iteration1738",
+      "cycle_id": "RE-C165",
+      "outcome": "completed",
+      "body_sha256": "b2e3aa009c3401204a2a405be8dc585995b413ff594fbb2ce368a5b3a8703eca"
+    },
+    {
+      "iteration": 1739,
+      "iteration_id": "Iteration1739",
+      "cycle_id": "RE-C165",
+      "outcome": "completed",
+      "body_sha256": "6bc47490bf1448ccccc64e86347b1d0cfcdc49033edd53d9e2401ed9bcaf1a27"
+    }
+  ],
+  "review_path": "reviews/review-RE-C165-r2.md",
+  "review_sha256": "e3e39329de69fa71cff607ac0f0de0324f99923a95119feaa953c6b6979ad197",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C165/task-plan-r2.md",
+      "sha256": "1e4fa4abe2c7fa402bc6379c2ae1c37eaa4407625ee7c9cf3f9fac71cddf2786"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C165/iteration-reports.md",
+      "sha256": "b43b26178420bbed9c91c1794e67c622af4ffc87aefd3b8ca3982f8522b6d96b"
+    }
+  ],
+  "accepted_groups": {
+    "1": "supported",
+    "2": "supported",
+    "3": "supported",
+    "4": "supported"
+  },
+  "missing_original_requirements": [],
+  "reviewer_verification_path": "reviews/archive/RE-C165/reviewer-verification-r2.json",
+  "reviewer_verification_sha256": "8427fcde99540a912918a2704ad10c6dffc5990b8f69de8c8bb727a5a9d9d414",
+  "capture_paths": [
+    "evidence/product-iteration-1734.json",
+    "evidence/product-iteration-1735.json",
+    "evidence/product-iteration-1736.json",
+    "evidence/product-iteration-1737.json",
+    "evidence/product-iteration-1738.json",
+    "evidence/product-iteration-1739.json"
+  ],
+  "scope_corrections": [
+    "1734 raw byte census superseded by1735 parsed calls; preserve canonical report and research-only start.",
+    "1736 reconstructed start preserved; only product-changing iteration in this cycle.",
+    "1737 inventory/item missing;1738 supplies narrow output and1739 supplies full joined requirement.",
+    "999 is unoffered key only; reentry offers7742 again; no permanent lockout or demonstrated natural insufficient boundary.",
+    "1737 bytes predicate repaired to save.after.checkpoint.bytes==2056; retained verdict passes; no reviewer rerun.",
+    "TOTAL936 includes8 skips; no blanket suite safety or native/graphical parity."
+  ],
+  "limitations": [
+    "Ordered executed moves, not native NPC inventory; strict port schema5.",
+    "PORT_ONLY finite l10_2 P543 route; no native item/admission/save/RNG/graphical parity.",
+    "C162 scale1 graphical gap and C157/C158 original missing acceptance unchanged; desktop terminally paused.",
+    "Project incomplete; optimization UNMEASURED."
+  ],
+  "recorded_utc": "2026-11-07T02:25:48.454606+00:00"
+}

@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C165",
+  "final_revision": 2,
+  "status": "completed",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false,
+  "iteration_range": [
+    1734,
+    1739
+  ],
+  "cycle_started_iterations": 6,
+  "cycle_started_iteration_ids": [
+    1734,
+    1735,
+    1736,
+    1737,
+    1738,
+    1739
+  ],
+  "final_interval_iterations": 2,
+  "final_interval_iteration_ids": [
+    1738,
+    1739
+  ],
+  "unused_ceiling_starts": 4,
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "archived_plan": "reviews/archive/RE-C165/task-plan-r2.md",
+  "archived_plan_sha256": "1e4fa4abe2c7fa402bc6379c2ae1c37eaa4407625ee7c9cf3f9fac71cddf2786",
+  "archived_reports": "reviews/archive/RE-C165/iteration-reports.md",
+  "archived_reports_sha256": "b43b26178420bbed9c91c1794e67c622af4ffc87aefd3b8ca3982f8522b6d96b",
+  "canonical_reports": [
+    {
+      "iteration": 1734,
+      "iteration_id": "Iteration1734",
+      "cycle_id": "RE-C165",
+      "outcome": "research-only",
+      "body_sha256": "4f5d33ff87e601454623129ac65a60d2f945ffa3cc7ef6dcb71f8f01fe2ad4b0"
+    },
+    {
+      "iteration": 1735,
+      "iteration_id": "Iteration1735",
+      "cycle_id": "RE-C165",
+      "outcome": "completed",
+      "body_sha256": "538f037850bd3a61cfdd268bd69f959717bb6b004edbef08ad6933cd71ddae45"
+    },
+    {
+      "iteration": 1736,
+      "iteration_id": "Iteration1736",
+      "cycle_id": "RE-C165",
+      "outcome": "completed",
+      "body_sha256": "454e89cf5790b5ea0ce7fe037cca87d408234295172b87387186f433dffa86f8"
+    },
+    {
+      "iteration": 1737,
+      "iteration_id": "Iteration1737",
+      "cycle_id": "RE-C165",
+      "outcome": "completed",
+      "body_sha256": "795f26864ad7236487f831594344b41f6ad166828e976ae70525ee4862355395"
+    },
+    {
+      "iteration": 1738,
+      "iteration_id": "Iteration1738",
+      "cycle_id": "RE-C165",
+      "outcome": "completed",
+      "body_sha256": "b2e3aa009c3401204a2a405be8dc585995b413ff594fbb2ce368a5b3a8703eca"
+    },
+    {
+      "iteration": 1739,
+      "iteration_id": "Iteration1739",
+      "cycle_id": "RE-C165",
+      "outcome": "completed",
+      "body_sha256": "6bc47490bf1448ccccc64e86347b1d0cfcdc49033edd53d9e2401ed9bcaf1a27"
+    }
+  ],
+  "review": "reviews/review-RE-C165-r2.md",
+  "review_sha256": "e3e39329de69fa71cff607ac0f0de0324f99923a95119feaa953c6b6979ad197",
+  "closure": "reviews/archive/RE-C165/closure.json",
+  "closure_sha256": "d44c34a9b875d7c6fa0dfd570c10b51d2302fe15a55cd5ce90088ab39a78761b",
+  "transition_receipt": "reviews/transitions/RE-C165-r2-to-RE-C166.receipt.json",
+  "capture": [
+    "evidence/product-iteration-1735.json",
+    "evidence/product-iteration-1736.json",
+    "evidence/product-iteration-1737.json",
+    "evidence/product-iteration-1738.json",
+    "evidence/product-iteration-1739.json",
+    "runs/iteration1739-c165-joined/verdict.json",
+    "reviews/archive/RE-C165/reviewer-verification-r2.json"
+  ],
+  "activation_gate": "Parent verifies authentic strategist bridge and verify-transition/activate C166, then ONE verified existing @task C165 reporter and acknowledgement BEFORE1740. Reviewer launches nobody.",
+  "recorded_utc_source": "Fresh parent-clock UTC ISO8601 sampled immediately before reporter dispatch; supply structured recorded_utc and use verbatim, not this archive time.",
+  "ownership": "RESULTS_RU and reporter artifacts only; no STATE/status/plans/code/tests/evidence/runtime/agents.",
+  "required_report_content": [
+    "C165 CLOSED COMPLETED finalr2: all four ORIGINAL bounded groups supported; preserve research-only1734/completed1735–1739,six starts6/10,final interval2/2,four unused ceiling starts; whole project incomplete.",
+    "1735 bound P543(158,283)/7742 paired Hero REMOVE5/agent ADD5 and reproduced refusal;1736 is the ONLY product change: paired private owner/ledger preparation, installation after acceptance, schema5 persistence, owners consumer.1734 byte census superseded by parsed calls; preserve reconstructed1736 start.",
+    "1737 source/fault/persistence accepted but omitted inventory/item;1738 supplies their real1000->995 output;1739 joins inventory/item18/812/item0/532/owners/inspect before/after, sword532/1 unchanged, agent5, continuation7744->7748 and reentry7741 without debit.",
+    "Distinct fresh14416 reads writer11572 SAME2056-byte schema5 document, shows995/1+agent5 through actual consumers before reverse travel/commander7807 without7629/debit replay or byte rewrite.1737 preparation fault18832 retains whole observed pair/bytes, exact five-callable restoration precedes identical7742 same-child retry.1737 bytes-named predicate repaired to actual save checkpoint.bytes==2056.",
+    "Scoped evidence:84 raw stream size/digests checked across six1737–1739 acceptance children plus33 controls;82 equal pins per run, zero sink attempts, successful end no desktop modules. Parent terminal53/checkpoint24/TOTAL936 includes8 skips at1736; no reviewer rerun/blanket suite or host-safety claim.",
+    "Calculated PORT_ONLY bounded P543 route; ledger ordered executed moves, not native NPC inventory.999 unoffered only/reentry offers7742; no permanent lockout or demonstrated natural unowned/insufficient boundary. No native item/admission/save/RNG/graphical parity. C162 scale1 graphical and C157/C158 original gaps unchanged; desktop terminally paused; optimization UNMEASURED.",
+    "Successor C166r1/G1/N4 baseline/review1739,next1740/by1743 selects DISTINCT entry-origin item-publication correctness: open bypasses choose item preparation, but consumer defect/reachability only INFERENCE. First bind actual authored route and selecting-state producers, reproduce before supported integration, then ordinary output/persistence/atomic retry. Not implemented C166 behavior, another C165 finalizer or renamed C157/C158 task. No user help prerequisite."
+  ],
+  "suggested_user_check": "No desktop check in this paused run. Existing ordinary terminal P543 route shows reduced inventory and strict resume; C166 route not established yet."
+}

@@ -1,0 +1,109 @@
+{
+  "iteration": 1739,
+  "cycle_id": "RE-C165",
+  "revision": 2,
+  "kind": "joined ordinary consumer acceptance for the reduced Hero owner",
+  "recorded_utc": "2026-11-07T02:19:44Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1739
+  },
+  "status": "COMPLETED_ACCEPTANCE",
+  "outcome": "completed",
+  "product_change": "none; harness change only (the retained 1737 finalizer bytes predicate)",
+  "canonical_run": "C:\\re\\zlato2re\\runs\\iteration1739-c165-joined\\attempt1-6bbf4984c1324861801c31cbe7fa9d33",
+  "harness_change": {
+    "file": "runs/iteration1737-c165-acceptance/finalize.py",
+    "old": "journey_document_is_2056_bytes = run_end exists",
+    "new": "checkpoint.bytes == 2056 from the save command row",
+    "recomputed": "1737 verdict recomputed and still all-cases-pass"
+  },
+  "children": {
+    "writer": {
+      "pid": 11572,
+      "returncode": 0,
+      "checkpoint_sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9",
+      "desktop_attempts": 0
+    },
+    "fresh": {
+      "pid": 14416,
+      "returncode": 0,
+      "checkpoint_sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9",
+      "desktop_attempts": 0
+    }
+  },
+  "checks": {
+    "writer": {
+      "exit_zero": true,
+      "guard_installed": true,
+      "no_tk_import": true,
+      "no_desktop_modules": true,
+      "zero_desktop_attempts": true,
+      "pid_argv_cwd": true,
+      "streams_exist": true,
+      "before_consumers_show_1000_and_sword": true,
+      "before_owners_is_empty": true,
+      "before_inspect_matches": true,
+      "after_consumers_show_995_sword_and_agent": true,
+      "after_inspect_matches": true,
+      "row_fields_unchanged": true,
+      "inspection_did_not_mutate": true,
+      "continuation_kept_the_pair": true,
+      "reentry_did_not_debit": true,
+      "closed_save_is_2056_schema5": true,
+      "no_refusal_in_the_writer": true
+    },
+    "fresh": {
+      "exit_zero": true,
+      "guard_installed": true,
+      "no_tk_import": true,
+      "no_desktop_modules": true,
+      "zero_desktop_attempts": true,
+      "pid_argv_cwd": true,
+      "streams_exist": true,
+      "resumed_reduced_pair": true,
+      "startup_page_is_the_agent": true,
+      "fresh_consumers_show_the_same_pair": true,
+      "fresh_inspect_matches": true,
+      "continued_to_the_commander": true,
+      "no_grant_or_debit_replay": true,
+      "pair_unchanged_through_continuation": true,
+      "bytes_unchanged_by_the_reader": true
+    }
+  },
+  "totals": {
+    "all_cases_pass": true,
+    "pins_unchanged": true,
+    "pin_count": 82,
+    "children_zero_attempts": true,
+    "desktop_controls": {
+      "all_guarded": true,
+      "one_independent_attempt_per_control": true
+    },
+    "journey_sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9"
+  },
+  "measured": {
+    "writer_before": "inventory/item 18 812/item 0 532/owners/inspect printed Hero 1000, sword 532/1 with raw_flags 132 and limit 1, an empty script-owner ledger and the matching inspect rows",
+    "writer_after": "the same five consumers after reply 7742 printed Hero 995, the unchanged sword row, the agent 5 ledger row and the matching inspect rows",
+    "continuation": "reply 7744 -> page 7748 with the pair unchanged",
+    "reentry": "dismiss and speaker 158 283 -> page 7741 with no automatic debit",
+    "save": "closed save wrote 2056 bytes; reading the bytes/sha is stable for both children",
+    "fresh": "resume restored Hero 995 + sword 1 + agent 5; all five consumers and the startup page 7741 matched; the reader then travelled back to l10_1, opened commander 7807 and never replayed 7629 or the debit"
+  },
+  "limits": [
+    "Calculated PORT_ONLY for the bounded l10_2 P543 route.",
+    "Reply 999 remains only an unoffered-key refusal; reentry offers 7742 again, so no permanent single-payment lockout is claimed.",
+    "No demonstrated natural unowned/insufficient boundary exists on this route; no balance was injected and no payment was ground.",
+    "No native inventory/admission/save parity; desktop operations paused; both children sink-installed with zero attempts and 11/11 controls."
+  ],
+  "product_hashes": {
+    "replay/placed_session.py": "1910eee10976efc0f44d96cd954b7b946fc9c50168dd121238e6ca510e8b4448",
+    "replay/placed_terminal.py": "cd00614c3f6a0367efcf96921d2abbc50a0073bf7d9227992dd4bd79798942e5",
+    "tests/test_placed_terminal.py": "e2f5c74d0464234efe6c0c8e681337b1752d4caa91ae5e6b465dafa4ae924a28",
+    "tests/run_all.py": "c9c34096ff658b8535c1c4f591e69f98e6f2e988362dcda9da63184f94e747cb"
+  },
+  "harness_hashes": {
+    "acceptance.py": "44d37fd32426f235e116abe4ce55452d17ef44e3d615cc256348f43f6997be1b",
+    "finalize.py": "a9764a0a3b60fe90f3813d760127d5dcf707387d8168958caf33c18f0c0e9846",
+    "verdict.json": "988a6f7a2ec34de0d9ab55cd01199c20501478c3c8a72743409ce990df95b7f2"
+  }
+}

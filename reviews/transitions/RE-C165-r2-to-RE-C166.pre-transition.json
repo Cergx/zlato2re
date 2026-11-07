@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "kind": "genuine_cycle_close_recovery",
+  "closed_cycle": "RE-C165",
+  "next_cycle": "RE-C166",
+  "review_pending_preserved": true,
+  "state_high_water": 1739,
+  "recorded_utc": "2026-11-07T02:25:48.468678+00:00",
+  "preserved_iterations": [
+    1734,
+    1735,
+    1736,
+    1737,
+    1738,
+    1739
+  ],
+  "preimages": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": {
+      "sha256": "1e4fa4abe2c7fa402bc6379c2ae1c37eaa4407625ee7c9cf3f9fac71cddf2786",
+      "bytes": 11755
+    },
+    "AUTONOMOUS_RE_REPORTS.md": {
+      "sha256": "b43b26178420bbed9c91c1794e67c622af4ffc87aefd3b8ca3982f8522b6d96b",
+      "bytes": 17485
+    },
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": {
+      "sha256": "728004efe3b335b948f587384cdcabd6de5800c42e1b40c811fc44218b596c0e",
+      "bytes": 21919
+    },
+    "AUTONOMOUS_RE_USER_ACTIONS.md": {
+      "sha256": "a73bd180cefc86c63715edc33c4fe41436088a534ec92ada6817e8ff887847cc",
+      "bytes": 2404
+    },
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": {
+      "sha256": "373c927f00457c038b60a9920e127d499cb9760a0eea95c0a7bb5115bcaffa1f",
+      "bytes": 536775
+    },
+    "AUTONOMOUS_RE_STATE.md": {
+      "sha256": "0a1e69bf5467efbd7b3a795a8a7bd10757ccabf9ef4df21784db9eb3084a4e04",
+      "bytes": 147516
+    },
+    "AUTONOMOUS_RE_LOOP.md": {
+      "sha256": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+      "bytes": 37017
+    },
+    "reviews/workflow-status.json": {
+      "sha256": "da4e9dfabc07795c445f3d43bf35afde823e3a835c66eef6d88c018278990373",
+      "bytes": 1922
+    }
+  },
+  "verified_archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C165/task-plan-r2.md",
+      "sha256": "1e4fa4abe2c7fa402bc6379c2ae1c37eaa4407625ee7c9cf3f9fac71cddf2786"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C165/iteration-reports.md",
+      "sha256": "b43b26178420bbed9c91c1794e67c622af4ffc87aefd3b8ca3982f8522b6d96b"
+    }
+  ],
+  "closure_path": "reviews/archive/RE-C165/closure.json",
+  "closure_sha256": "d44c34a9b875d7c6fa0dfd570c10b51d2302fe15a55cd5ce90088ab39a78761b",
+  "recovery_rule": "No substantive work before complete ready receipt, parent authentic bridge verification, verify-transition/activate and one verified/acknowledged C165 reporter. STATE/status/STOP/owner/roles remain parent/operator-owned."
+}
