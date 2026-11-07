@@ -155,3 +155,17 @@ Iteration1793 captured save pairs from the canonical ordinary CLI matrix under t
 
 **Limits.** Pair capture is observer instrumentation around the successful product save; the CLI cannot otherwise publish internal snapshots.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1794, "iteration_id": "Iteration1794", "cycle_id": "RE-C172", "started_utc": "2026-11-07T11:26:17.853226+00:00"} -->
+
+<!-- re-report {"iteration": 1794, "iteration_id": "Iteration1794", "cycle_id": "RE-C172", "outcome": "partial", "body_sha256": "7c84ac7cb29f522335c83749b70f92906acb86116b2fc4fcbae2bd9c21d9055f"} -->
+Iteration1794 spent the cycle's final start on the canonical ordinary CLI writer failure and same-loop restoration.
+
+**Sequence.** The CLI saved A6 (1583 bytes `6dd630…`), then the observer-side wrapper failed the next save. The CLI printed `Refused: injected CLI writer failure; state unchanged` and B6 was absent. The stdout tee observed the refusal and armed restoration; the **identical retry recorded `restored=True`** and wrote B6 with the same identity, and bare `save` then adopted B6.
+
+**Attribution.** The retained sink was installed (`sink_installed=True`), zero desktop attempts, empty stderr, and the module list plus `refusals=1`/`restored=True` markers are recorded (`runs/iteration1794-c172-final`).
+
+**Status.** All ten cycle starts are consumed; the mandatory review must close the cycle or record the blocked outcome.
+
+**Limits.** The fault and its restoration are observer-side wrappers around the product save; the wrapper fails the second save once and the tee restores it after the observed refusal, before the identical retry.
+<!-- /re-report -->

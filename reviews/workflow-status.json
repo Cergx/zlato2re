@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C172",
+    "reason": "cycle ceiling 10/10: the one-writer matrix, complete boundary pairs, CLI-sink attribution and same-loop CLI writer recovery are evidenced; the review must close RE-C172 honestly",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

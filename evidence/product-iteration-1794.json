@@ -1,0 +1,88 @@
+{
+  "iteration": 1794,
+  "cycle_id": "RE-C172",
+  "revision": 3,
+  "kind": "canonical ordinary CLI writer failure restored before the identical retry in the same loop, under the installed sink",
+  "recorded_utc": "2026-11-07T11:38:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1794
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "measured": {
+    "cli_child": {
+      "exit": 0,
+      "refusals_marker": [
+        "refusals=1"
+      ],
+      "restored_marker": [
+        "restored=True"
+      ],
+      "sink_marker": [
+        "sink_installed=True"
+      ],
+      "attempt_log_created": false,
+      "stderr_bytes": 0,
+      "module_count": 182
+    },
+    "sequence": [
+      "save A6 -> 1583 bytes",
+      "save B6 -> REFUSED injected writer failure, state unchanged, B6 absent",
+      "identical save B6 -> restored=True, 1583 bytes",
+      "bare save -> adopts B6"
+    ],
+    "pairs": [
+      {
+        "tag": "save-1",
+        "restored": null,
+        "file": {
+          "bytes": 1583,
+          "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+        },
+        "profile": "owner"
+      },
+      {
+        "tag": "pre-failure",
+        "restored": null,
+        "file": null,
+        "profile": null
+      },
+      {
+        "tag": "save-3",
+        "restored": true,
+        "file": {
+          "bytes": 1583,
+          "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+        },
+        "profile": "owner"
+      },
+      {
+        "tag": "save-4",
+        "restored": null,
+        "file": {
+          "bytes": 1583,
+          "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+        },
+        "profile": "owner"
+      }
+    ],
+    "A6": {
+      "bytes": 1583,
+      "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+    },
+    "B6": {
+      "bytes": 1583,
+      "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+    }
+  },
+  "change_hashes": {
+    "runs/iteration1794-c172-final/observe/sitecustomize.py": "00c41ec40e20a4fdbab1274fb6f3d25c0c0124723fdd17991eea12814d6f763d",
+    "runs/iteration1794-c172-final/manifest.json": "0039609c9d984dc19d1f901afefec2ddfe5b0be48b4db450433430e41e57756c",
+    "runs/iteration1794-c172-final/cli.out": "473875ac870ec471ad665e7b4898f2ffc6b165235f00ee314216e823f33c3abf"
+  },
+  "next_step": "all ten cycle starts are consumed; the mandatory review must close the cycle or record the blocked outcome",
+  "desktop_required": false,
+  "limits": [
+    "The fault and its restoration are observer-side wrappers around the product save (the CLI cannot be fault-injected otherwise); the wrapper fails the second save once and the tee restores it after the observed refusal, before the identical retry."
+  ]
+}
