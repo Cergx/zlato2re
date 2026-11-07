@@ -1,0 +1,37 @@
+{
+  "iteration": 1795,
+  "cycle_id": "RE-C173",
+  "revision": 1,
+  "kind": "explicit choose <n> ordinal dialogue input with displayed source-key mapping",
+  "recorded_utc": "2026-11-07T11:53:55Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1795
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "command": "the ordinary loop accepts `choose <n>` (positive integer): it prints `Choice n -> reply <key>` and calls the shared PlacedSession.choose(key); malformed, zero/negative, out-of-range and no-page requests print named refusals with state unchanged; bare reply keys remain the advanced source-key interface",
+    "output": "each page now prints a `Choices:` line mapping 1..N to the current source keys from the same structured reply order",
+    "tests": [
+      "test_choose_ordinal_maps_the_displayed_choice_and_updates_immediately",
+      "test_choose_ordinal_refusals_leave_state_unchanged",
+      "test_choose_ordinal_is_reused_on_a_new_page_without_duplicate_effect"
+    ],
+    "floor": "test_placed_terminal 90 -> 93"
+  },
+  "measured": {
+    "smoke": "ordinary CLI: 7807 Choices 1=7628,2=7629,3=7630; choose 2 -> 7629 -> 8390 with money 1000; refusals for 0/9/x/bare; 7741 Choices 1=7742 -> 7750 money 995 (one debit); 7750 Choices 1=7744 -> 7748; exit 0, empty stderr (runs/iteration1795-c173-choose)",
+    "focused_suite": "tests/test_placed_terminal.py 93 tests OK"
+  },
+  "change_hashes": {
+    "replay/placed_terminal.py": "4a04da67e15b11ea9c1d7f79aff6c66b33db57a196435ee402152bb819be84fa",
+    "tests/test_placed_terminal.py": "8c48ee8a72aa7586e2f6ad69eb5c91e7d451158c4796a1def10816210f5e6986",
+    "tests/run_all.py": "90d963ea3c8cbe1d79c5b282c2dded44602af28e938fcc7565bda3091b69cdf2",
+    "runs/iteration1795-c173-choose/route.out": "5d53ad830bf6754d49fe1b8573509d59ab20d5b8cec58d943ed4f1c8a9e0f11c"
+  },
+  "next_step": "1796 uses the ordinal interface in one real ordinary CLI child through commander and agent with live consumer output and boundary captures",
+  "desktop_required": false,
+  "limits": [
+    "No native input claim; the mapping is derived from the current structured reply order only."
+  ]
+}

@@ -163,8 +163,12 @@ class PlacedTerminalSession(PlacedSession):
                 print(line, file=stream)
         else:
             print('(the packaged page carries no authored lines)', file=stream)
-        print('Replies: %s' % ', '.join(str(k) for k in view['reply_keys']),
-              file=stream)
+        keys = [key for key in view['reply_keys']]
+        print('Replies: %s' % ', '.join(str(k) for k in keys), file=stream)
+        if keys:
+            print('Choices: %s' % ', '.join(
+                'choose %d=%d' % (index, key) for index, key in enumerate(keys, 1)),
+                file=stream)
 
     def _inventory_rows(self):
         """Resolve the live owner's rows and packaged text without mutating it."""
@@ -298,6 +302,7 @@ class PlacedTerminalSession(PlacedSession):
         print('Commands: a reply key shown on the page, open, dismiss, inspect, '
               'exits, travel <target-level>, speakers, speaker <x> <y>, inventory, '
               'item <kind> <reference>, owners, atlas, restart, save [<path>], load <path>, '
+              'choose <n>, '
               'help, quit. EOF closes '
               'the session.', file=stream)
         print('exits/travel use packaged WD_LoadArea edges; speaker publishes an '
@@ -306,6 +311,9 @@ class PlacedTerminalSession(PlacedSession):
               'level pins; it never maps a region to a level or changes travel.',
               file=stream)
         print('inventory/item are read-only and show the live calculated Hero '
+              'choose <n> selects the displayed current-page choice by its 1..N ordinal '
+              '(the Choices line maps it to the packaged source key); a bare reply key '
+              'remains the advanced source-key interface. '
               'owner, never configured save counts; owners shows the ordered '
               'non-Hero moves this run applied.', file=stream)
         print('restart is accepted only at a closed boundary: it discards live '
@@ -359,6 +367,41 @@ class PlacedTerminalSession(PlacedSession):
                 return 0
             if folded == 'help':
                 self.print_help(stdout)
+                continue
+            if folded == 'choose' or folded.startswith('choose '):
+                parts = command.split()
+                if len(parts) != 2:
+                    print('Refused: use choose <n> for a displayed current-page '
+                          'choice; state unchanged.', file=stdout)
+                    continue
+                try:
+                    ordinal = int(parts[1], 10)
+                except ValueError:
+                    print('Refused: choose <n> needs a positive integer; '
+                          'state unchanged.', file=stdout)
+                    continue
+                if ordinal < 1:
+                    print('Refused: choose <n> needs a positive integer; '
+                          'state unchanged.', file=stdout)
+                    continue
+                if self.view is None:
+                    print('Refused: no page is open; state unchanged.', file=stdout)
+                    continue
+                keys = list(self.view['reply_keys'])
+                if ordinal > len(keys):
+                    print('Refused: choose %d is outside the current page '
+                          '(1..%d); state unchanged.' % (ordinal, len(keys)),
+                          file=stdout)
+                    continue
+                key = keys[ordinal - 1]
+                print('Choice %d -> reply %d.' % (ordinal, key), file=stdout)
+                try:
+                    self.choose(key)
+                except PlacedSessionRefused as exc:
+                    print('Refused: %s; state unchanged.' % exc, file=stdout)
+                    continue
+                if self.view is not None:
+                    self._print_page(stdout)
                 continue
             if folded == 'save' or folded.startswith('save '):
                 target = None

@@ -2249,6 +2249,65 @@ else:
             self.assertEqual(session.script_owners,
                              {'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5.0}})
 
+    def test_choose_ordinal_maps_the_displayed_choice_and_updates_immediately(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        out = io.StringIO()
+        code = session.run(stdin=io.StringIO('choose 2\ninventory\nquit\n'),
+                           stdout=out)
+        self.assertEqual(code, 0)
+        text = out.getvalue()
+        self.assertIn('Choices: choose 1=7628, choose 2=7629, choose 3=7630', text)
+        self.assertIn('Choice 2 -> reply 7629', text)
+        self.assertIn('Page 8390', text)
+        self.assertIn('amount=1000', text)
+        self.assertEqual(session.hero_owner.current_owner.items[0].amount, 1000)
+
+        bare = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        out = io.StringIO()
+        bare.run(stdin=io.StringIO('7629\nquit\n'), stdout=out)
+        self.assertIn('Page 8390', out.getvalue())
+
+    def test_choose_ordinal_refusals_leave_state_unchanged(self):
+        control = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        control.run(stdin=io.StringIO('choose 2\n'), stdout=io.StringIO())
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        out = io.StringIO()
+        code = session.run(stdin=io.StringIO(
+            'choose 2\nchoose 0\nchoose -1\nchoose 99\nchoose x\nchoose\n'),
+            stdout=out)
+        self.assertEqual(code, 0)
+        text = out.getvalue()
+        for phrase in ('needs a positive integer', 'is outside the current page',
+                       'use choose <n>'):
+            self.assertIn(phrase, text)
+        self.assertEqual(_transition_snapshot(session), _transition_snapshot(control))
+
+        closed_control = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        closed_control.run(stdin=io.StringIO('dismiss\n'), stdout=io.StringIO())
+        closed = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        out = io.StringIO()
+        closed.run(stdin=io.StringIO('dismiss\nchoose 1\n'), stdout=out)
+        self.assertIn('no page is open', out.getvalue())
+        self.assertEqual(_transition_snapshot(closed), _transition_snapshot(closed_control))
+
+    def test_choose_ordinal_is_reused_on_a_new_page_without_duplicate_effect(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        out = io.StringIO()
+        code = session.run(stdin=io.StringIO(
+            'choose 2\ndismiss\ntravel L10_2\nspeaker 158 283\n'
+            'choose 1\ninventory\nchoose 1\nquit\n'), stdout=out)
+        self.assertEqual(code, 0)
+        text = out.getvalue()
+        self.assertIn('Choices: choose 1=7742, choose 2=7289', text)
+        self.assertIn('Choices: choose 1=7744, choose 2=2114', text)
+        self.assertIn('Page 7750', text)
+        self.assertIn('Page 7748', text)
+        money = [item.amount for item in session.hero_owner.current_owner.items
+                 if item.item_reference == 812]
+        self.assertEqual(money, [995])
+        self.assertEqual(session.script_owners,
+                         {'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5.0}})
+
     def test_save_as_keeps_earlier_branches_and_load_adopts(self):
         import tempfile
 
