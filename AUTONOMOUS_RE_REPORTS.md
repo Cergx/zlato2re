@@ -57,3 +57,19 @@ Iteration 1828 narrowed where a purchase price could come from and found the row
 
 Consequence: on this route the only remaining price carrier is the `.inv` row itself, and its semantics cannot be asserted before that consumer is bound. Nothing was implemented and no row was made buyable; the floor stays 116. Limits: the `.itm` scan tests for the specific values present in `inv009_armor_trader` and so does not prove no item file anywhere has a price field; the `(4, ref, N)` reading is an observation over three payloads, not a schema; static decompilation only, no native parity.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1829, "iteration_id": "Iteration1829", "cycle_id": "RE-C179", "started_utc": "2026-11-07T21:57:29.490952+00:00"} -->
+
+<!-- re-report {"iteration": 1829, "iteration_id": "Iteration1829", "cycle_id": "RE-C179", "outcome": "research-only", "body_sha256": "91c01b1ae1455f599ffccf1ab55e0a3a5fdc90d11082bf605f66972ed9c7b3f5"} -->
+Iteration 1829 followed the loader-handle route r2 named and found that direct xref chasing ends at the constructor, which redirects the method rather than the goal.
+
+**The inventory constructor has no direct caller.** `FUN_140233d4` has exactly **one** reference and it is a **DATA** reference from `0x1408f534` — a table slot, with no instruction at the source and no containing function. So it is a **vtable slot implementation**, and every invocation is an indirect dispatch. A caller walk cannot progress from here.
+
+**The slot itself has zero attributed readers.** `GlobalDataRefs.java 0x1408f534` returns reference count **0**, so Ghidra does not attribute the dispatch. Per the project's own method note this is a missing attribution, not proof of unreachability — the same caution that says `CALLERS: (none)` is not disproof.
+
+**What this rules out and what it requires.** It rules out continuing to chase call sites from `FUN_140233d4`, and it rules out treating `0x140233d4` as a called helper in a straight-line load chain. It requires identifying the vtable base and the class it implements, resolving the slot index of `0x1408f534`, and finding the invoker by slot or mask analysis — the repository already carries `VtableSlotDump.java` and `MaskSlotCallers.java` for exactly this — before the row parser and the offer/price reader can be reached through the virtual method.
+
+The route is therefore redirected, not exhausted. Availability, quantity, price inputs, the Hero funds test and the paired debit remain unbound; nothing was implemented and the floor stays 116.
+
+Limits: static queries only, no runtime tracing; a zero reference count reflects Ghidra attribution on a stripped binary rather than a proof of unreachability; no native parity or price semantics claimed.
+<!-- /re-report -->

@@ -1,0 +1,48 @@
+{
+  "iteration": 1829,
+  "cycle_id": "RE-C179",
+  "revision": 2,
+  "kind": "loader-handle route: the inventory constructor is vtable-dispatched, so direct xref chasing ends at this node",
+  "recorded_utc": "2026-11-07T22:42:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1829
+  },
+  "status": "REPORTED",
+  "outcome": "research-only",
+  "method": "Ghidra headless re-query of the analysed project srv_p3 (`-process Server.dll -noanalysis`), CallersOf.java and GlobalDataRefs.java",
+  "measured": {
+    "constructor_callers": {
+      "function": "FUN_140233d4",
+      "caller_count": 1,
+      "only_reference": {
+        "from": "1408f534",
+        "reference_type": "DATA",
+        "function": "UNKNOWN",
+        "instruction": "NO_INSTRUCTION"
+      },
+      "reading": "the inventory-object constructor has NO direct code caller. Its single reference sits in a table at 0x1408f534, so it is a VTABLE SLOT implementation and every invocation is an indirect dispatch."
+    },
+    "slot_readers": {
+      "address": "0x1408f534",
+      "reading": "Ghidra records no references to the slot address itself, so the dispatch is unattributed rather than absent. Per the project's own method note, a zero or '(none)' caller count on a stripped binary is a missing attribution, not proof that the path is unused.",
+      "ghidra_reference_count": 0
+    },
+    "what_this_rules_out": [
+      "continuing to chase direct call sites from FUN_140233d4 — there is exactly one reference and it is data, so a caller walk cannot progress from here",
+      "treating 0x140233d4 as a called helper in a straight-line inventory load chain"
+    ],
+    "what_this_requires_instead": [
+      "identify the vtable base and the class it implements, then resolve the slot index of 0x1408f534",
+      "find the invoker by slot/mask analysis (the repository already carries VtableSlotDump.java and MaskSlotCallers.java for exactly this) rather than by xref",
+      "only then reach the row parser and the offer/price reader reached from the virtual method"
+    ]
+  },
+  "route_state": "the loader-handle route named by r2 is not exhausted by this result — it is redirected. The next hop is slot/mask analysis from the vtable entry, not further caller walking. Availability, quantity, price inputs, Hero funds and the paired debit remain unbound, and nothing was implemented; the floor stays 116.",
+  "limits": [
+    "Static decompilation and xref queries only; no runtime tracing.",
+    "A zero reference count reflects Ghidra attribution on this stripped binary, not a proof of unreachability.",
+    "No native parity claim and no price semantics claimed."
+  ],
+  "change_hashes": {},
+  "desktop_required": false
+}
