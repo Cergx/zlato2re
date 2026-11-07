@@ -39,3 +39,19 @@ Iteration1796 ran one real ordinary CLI child through the ordinal interface, wit
 
 **Limits.** The ordinals reuse the same structured reply order; the debit appears exactly once, while the ledger is echoed by each consumer output by design.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1797, "iteration_id": "Iteration1797", "cycle_id": "RE-C173", "started_utc": "2026-11-07T11:56:19.304550+00:00"} -->
+
+<!-- re-report {"iteration": 1797, "iteration_id": "Iteration1797", "cycle_id": "RE-C173", "outcome": "partial", "body_sha256": "b8e5b7a1128cdc97054b38d5670975f390bcd766e0291c0a21664453ca77e012"} -->
+Iteration1797 proved a reached product publication failure on an ordinal choice, with the exact callable restored before the identical retry.
+
+**Sequence.** In one ordinary CLI child, `choose 0` and `choose 99` refused with state unchanged. `choose 2` reached the REAL `PlacedSession._publish`, whose publish callable had been replaced by a failing one: `Refused: publication failed: injected ordinal publication failure; state unchanged`, and the armed and restored snapshots are **equal**. The stdout tee then reinstated the **exact original callable** (`restored_identity=True`) before the identical `choose 2` retry, which published `Page 8390`. The route continued to 7741 and `choose 1` → 7750 with money **995 exactly once**.
+
+**Attribution.** The retained sink was installed, zero desktop attempts, 155 modules, empty stderr; the proof rows record the original and failing callables and the pre/restored snapshots (`runs/iteration1797-c173-pubfail`).
+
+**Verification.** `tests/test_placed_terminal.py` runs **94 tests OK** (floor 93→94), including the publication-failure regression.
+
+**Next.** The interval is 3/3 spent; the mandatory review by 1797 decides the disposition.
+
+**Limits.** The failure is injected by replacing the session publish callable; the real product `_publish` calls it, and the exact original callable is reinstated before the retry with in-process identity verified.
+<!-- /re-report -->

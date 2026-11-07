@@ -5,7 +5,12 @@
     "id": "RE-C172-r3-to-RE-C173",
     "receipt": "reviews/transitions/RE-C172-r3-to-RE-C173.receipt.json"
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C173",
+    "reason": "interval 3/3 of RE-C173 r1: ordinal choose, one-child progression, refusals and the reached publication failure with exact callable restoration are evidenced; extend, revise or close",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

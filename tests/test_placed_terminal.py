@@ -2308,6 +2308,25 @@ else:
         self.assertEqual(session.script_owners,
                          {'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5.0}})
 
+    def test_a_reached_publication_failure_preserves_state_and_the_retry_succeeds(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.open()
+        real_publish = session.publish
+
+        def failing(*args, **kwargs):
+            raise RuntimeError('injected publication failure')
+
+        session.publish = failing
+        before = _transition_snapshot(session)
+        with self.assertRaises(PlacedSessionRefused):
+            session.choose(7629)
+        self.assertEqual(_transition_snapshot(session), before)
+        self.assertIs(session.publish, failing)
+        session.publish = real_publish
+        self.assertIs(session.publish, real_publish)
+        page = session.choose(7629)
+        self.assertEqual(page['phrase_key'], 8390)
+
     def test_save_as_keeps_earlier_branches_and_load_adopts(self):
         import tempfile
 

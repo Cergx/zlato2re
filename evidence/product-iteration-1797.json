@@ -1,0 +1,93 @@
+{
+  "iteration": 1797,
+  "cycle_id": "RE-C173",
+  "revision": 1,
+  "kind": "reached product publication failure on an ordinal choice with the exact consumed callable restored before the identical retry",
+  "recorded_utc": "2026-11-07T12:01:21Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1797
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "test": "test_a_reached_publication_failure_preserves_state_and_the_retry_succeeds: an injected failure in the session publish callable leaves the whole transition snapshot unchanged; after replacing the callable the identical choice publishes 8390",
+    "floor": "test_placed_terminal 93 -> 94"
+  },
+  "measured": {
+    "child": {
+      "pid": 5964,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-m",
+        "replay.placed_terminal",
+        "--level",
+        "l10_1",
+        "--x",
+        "210",
+        "--y",
+        "125"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "environment": {
+        "PYTHONPATH": "C:\\re\\zlato2re\\runs\\iteration1797-c173-pubfail\\observe",
+        "CLI_MODULES_LOG": "C:\\re\\zlato2re\\runs\\iteration1797-c173-pubfail\\modules.txt",
+        "CLI_PROOF_LOG": "C:\\re\\zlato2re\\runs\\iteration1797-c173-pubfail\\proof.jsonl",
+        "ATOMIC_DESKTOP_LOG": "C:\\re\\zlato2re\\runs\\iteration1797-c173-pubfail\\attempts.log"
+      },
+      "stdin": {
+        "bytes": 119,
+        "sha256": "b6129232fb827e9c0afe2562c87d509e3fb5afa08ee22112799d6e689d303a74"
+      },
+      "stdout": {
+        "bytes": 4417,
+        "sha256": "dcd6c9119c8545802ff49c738ac1c592462660cbe26e7a8c6d598a37dbcf2d2b"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "attempt_log_created": false
+    },
+    "orders": {
+      "armed_original": "<function present_placed_dialogue at 0x000001F125125F80>",
+      "armed_failing": "<function observed_publish.<locals>.failing at 0x000001F13D7F0860>",
+      "restored_identity": true,
+      "snapshots_equal_before_and_restored": true
+    },
+    "sequence": [
+      "choose 0 refused",
+      "choose 99 refused",
+      "choose 2 -> 7629 -> REFUSED publication failed (state unchanged)",
+      "identical choose 2 -> restored callable -> Page 8390",
+      "travel/speaker -> 7741",
+      "choose 1 -> 7742 -> 7750 with money 995 once",
+      "quit"
+    ],
+    "refusals_marker": [
+      "refusals=3"
+    ],
+    "restored_marker": [
+      "restored_identity=True"
+    ],
+    "sink_marker": [
+      "sink_installed=True"
+    ],
+    "module_count": 156,
+    "stderr_bytes": 0,
+    "focused_suite": "tests/test_placed_terminal.py 94 tests OK"
+  },
+  "change_hashes": {
+    "tests/test_placed_terminal.py": "4862f5256f481ba1ef5f4bfe4c3f0880616bf73f41b84e6c60259ada52a170f0",
+    "tests/run_all.py": "0f8f60afb3646fb9c5eab0fc1088343159f125f7aaed0fd407d8f69f68655e24",
+    "runs/iteration1797-c173-pubfail/observe/sitecustomize.py": "99066c42d0cf9a26ba4fe67ba287371d03425f029761de442249932407e7a78e",
+    "runs/iteration1797-c173-pubfail/run.py": "672827151965b2c05846b58b017b3cfa999141f7edd24af486e73bddede3624f",
+    "runs/iteration1797-c173-pubfail/manifest.json": "90db0191fde0e13d6b7b77823f4b2a11af40b70949ec2215d84a302e4e672cc6"
+  },
+  "next_step": "the interval is 3/3 spent; the mandatory review by 1797 decides the disposition",
+  "desktop_required": false,
+  "limits": [
+    "The failure is injected by replacing the session publish callable; the REAL product _publish calls it, the refusal is named, and the exact original callable is reinstated before the identical ordinal retry with identity verified in-process."
+  ]
+}
