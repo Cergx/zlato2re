@@ -1,0 +1,67 @@
+{
+  "iteration": 1767,
+  "cycle_id": "RE-C170",
+  "revision": 1,
+  "kind": "distinct-process resume with atlas, plus a consumed-source refusal child",
+  "recorded_utc": "2026-11-07T07:12:18Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1767
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "measured": {
+    "writer_child": {
+      "command": "python -m replay.placed_terminal --level l10_1 --x 210 --y 125 --checkpoint-path runs/iteration1767-c170-resume/dest.json",
+      "script": "7629, dismiss, travel L10_2, speaker 158 283, 7742, dismiss, save, quit",
+      "exit": 0,
+      "stderr_bytes": 0,
+      "refusals": 0,
+      "saved_bytes": 2056,
+      "saved_level": "l10_2"
+    },
+    "reader_child": {
+      "command": "python -m replay.placed_terminal --resume-checkpoint runs/iteration1767-c170-resume/dest.json",
+      "script": "atlas, dismiss, travel L10_1, atlas, speaker 210 125, atlas, 7628, atlas, 7632, inventory, item 0 532, save, quit",
+      "exit": 0,
+      "stderr_bytes": 0,
+      "refusals": 0,
+      "atlas_levels": [
+        "l10_2",
+        "l10_1",
+        "l10_1",
+        "l10_1"
+      ],
+      "restored_owner_item_532": true,
+      "replayed_7629": false,
+      "resaved_bytes": 2085,
+      "committed": "L12_Colonel_povtor=1"
+    },
+    "fault_child": {
+      "path": "runs/iteration1767-c170-resume/fault_child.py",
+      "fault": "the exact consumed member sdb\\user_interface.sdb fails once through a delegating reader wrapper on the session instance",
+      "result": {
+        "exit": 0,
+        "consumed": 1,
+        "refusals": 1,
+        "refusal_text": "Refused: atlas source read failed: required global-map string table is missing: sdb\\user_interface.sdb; state unchanged.",
+        "state_equal": true,
+        "restored_read": true,
+        "second_atlas_blocks": 1,
+        "retry": "identical atlas in the same child after restoring the wrapper read printed the real atlas"
+      }
+    },
+    "full_suite": "the clean unbuffered run started at iteration1766 (service suite1766, log runs/iteration1766-c170-journey/suite-1766.log) is still in progress; at record time 11 files had passed with no FAIL. Not claimed complete."
+  },
+  "change_hashes": {
+    "runs/iteration1767-c170-resume/dest.json": "48bcb76c3599157aea4072bbba426577a241a2f9b2327bc4c5719b631c3397f1",
+    "runs/iteration1767-c170-resume/writer.out": "a6f8266647ecb7cf6575c6c1ec1e4f389c2f994ebafacb612b54e096fc8a233c",
+    "runs/iteration1767-c170-resume/reader.out": "b0502fa224c533ca277e91d03f39716790dea639c2a34e3108fbca017b138ed3",
+    "runs/iteration1767-c170-resume/fault.out": "581af85e88cdcc9c6e837ba506e5e5d2ecd10f97cc52608b2007b3e5488c4fde",
+    "runs/iteration1767-c170-resume/fault.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "next_step": "1768 (final interval start): canonical background-proof children with raw streams, installed failing sink with zero attempts, independent positive controls, measured successful-end module inventory, then hand the interval to the review",
+  "desktop_required": false,
+  "limits": [
+    "PORT_ONLY read-only atlas; the fault child is a real ordinary process but the injected reader failure is a callable simulation, not a native observation."
+  ]
+}

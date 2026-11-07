@@ -41,3 +41,21 @@ Iteration1766 joined the live journey consumer and proved that the atlas is neut
 
 **Limits.** PORT_ONLY read-only atlas; no native map, discovery, route or travel claims; pins remain a separate namespace.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1767, "iteration_id": "Iteration1767", "cycle_id": "RE-C170", "started_utc": "2026-11-07T07:08:48.494456+00:00"} -->
+
+<!-- re-report {"iteration": 1767, "iteration_id": "Iteration1767", "cycle_id": "RE-C170", "outcome": "partial", "body_sha256": "a048c9e5c0e17c8b938ef444baf200a8c92d0cd6c286b44d6d5e1bec4300130a"} -->
+Iteration1767 proved resume and recovery with real children; no product change.
+
+**Writer child.** `--level l10_1 --x 210 --y 125 --checkpoint-path runs/iteration1767-c170-resume/dest.json`, script `7629, dismiss, travel L10_2, speaker 158 283, 7742, dismiss, save, quit`: exit 0, empty stderr, no refusals, saved **2056 bytes at `l10_2`**.
+
+**Reader child (distinct process).** `--resume-checkpoint` with `atlas, dismiss, travel L10_1, atlas, speaker 210 125, atlas, 7628, atlas, 7632, inventory, item 0 532, save, quit`: exit 0, empty stderr, zero refusals. Atlas contexts are `l10_2, l10_1, l10_1, l10_1`; the owner is restored with item `532` present and **no 7629 replay**; continuation reaches page `7631`; the re-save is 2085 bytes with `L12_Colonel_povtor=1`.
+
+**Fault child.** `runs/iteration1767-c170-resume/fault_child.py` fails the exact consumed `sdb\user_interface.sdb` read once through a delegating wrapper on the session instance: one named refusal (`required global-map string table is missing …; state unchanged.`), the supported state is equal before and after, the wrapper's read is restored, and the identical `atlas` retry in the same child printed the real atlas.
+
+**Suite status.** The clean unbuffered full suite (`suite1766`, `runs/iteration1766-c170-journey/suite-1766.log`) is still in progress — 11 files passed with no FAIL at record time — and is not claimed complete.
+
+**Next.** 1768 is the final interval start: canonical background proof — raw streams, installed failing sink with zero attempts and independent positive controls, measured successful-end module inventory — then the review.
+
+**Limits.** PORT_ONLY read-only atlas; the fault child is a real ordinary process but its injected reader failure is a callable simulation, not a native observation.
+<!-- /re-report -->
