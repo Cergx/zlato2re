@@ -43,3 +43,19 @@ Iteration1746 (RE-C168 r1/G3/N4, second start) completed the equipment eligibili
 
 **Next.** Confirm the tail→row mapping for `532` and decode the four helper functions to size the derivation chain. If its input object is constructible only from unmodelled Client creation state, the honest outcome is a route-invalidation review, not fabricated stats. No desktop dependency has been established so far.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1747, "iteration_id": "Iteration1747", "cycle_id": "RE-C168", "started_utc": "2026-11-07T04:13:03.063873+00:00"} -->
+
+<!-- re-report {"iteration": 1747, "iteration_id": "Iteration1747", "cycle_id": "RE-C168", "outcome": "research-only", "body_sha256": "4bbafa946ff2e7fc7bf045a017b01435376a80e7d03a2a3a41d78744025e5752"} -->
+Iteration1747 (RE-C168 r1/G3/N4, third start) decoded all four derivation helpers of the eligibility getter offline; no runtime, no product change.
+
+**Helpers.** `0x12004794` is a pure float→int rounding helper (constant compare plus rounding bias, then `FISTP`). `0x1201fab4(spec)` reads a base value at `[sheet+spec*4+0x7c]`, adds modifiers at `[sheet+spec*4+0x198]` when `[sheet+0xc]` is set, refuses spec indices ≥ `0x1b`, and clamps to `[1, [[0x12106ac4]+0x8c]]`. `0x1201b1c4` evaluates one spec over the selected sheet record. `0x1201b034` selects a sheet record by id through vtable `+4`, stores the id at `[sheet+0x14]`, copies `0x47` dwords to `[sheet+0x50]`, then runs vtable `+0xc`/`+0x10` to rebuild the derived sheet.
+
+**Getter.** `0x12020468` therefore evaluates spec `0xa`, rounds it, adds `[sheet+0x17c]` when `[sheet+0xc]` is set, adds 2 when spec `0x15` is at least `0xa`, and clamps to `[1, [[0x12106ac0]+0x8c]]`. So a requirement field above 1 needs the Client character-sheet spec evaluation — not a raw configured hero-sheet scalar.
+
+**Consequence for the sword.** Under the still-unconfirmed `.itm` tail→row mapping, only `row+0x50` would carry a requirement (8), so eligibility would depend on that derived value. The chain is offline-recoverable, so no desktop dependency is established, but it needs three more facts: what configured hero data constructs the sheet object, the spec-index↔field mapping (the 78-name `IDSPEC_` table in `GoldenLand.exe` is the lead), and confirmation of the tail→row mapping for reference 532.
+
+**Method.** Compiled-body listings from the retained disposable Client project; the `CreateAndDump` decompiler returned empty C for these functions, so instruction listings are the evidence and the limitation is recorded.
+
+**Next.** Iteration1748 completes the interval and must then reach the mandatory review, which has to decide whether to invest in the spec chain or invalidate the route. No fabricated stats, no desktop attempt.
+<!-- /re-report -->

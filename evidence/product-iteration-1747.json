@@ -1,0 +1,37 @@
+{
+  "iteration": 1747,
+  "cycle_id": "RE-C168",
+  "revision": 1,
+  "kind": "derivation helpers decoded; spec-sheet dependency identified",
+  "recorded_utc": "2026-11-07T04:19:25Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1747
+  },
+  "status": "RESEARCH_ONLY_SPEC_DEPENDENCY",
+  "outcome": "research-only",
+  "product_change": "none",
+  "helpers": {
+    "0x12004794": "float->int with rounding bias: compares against the constant at 0x12123530 and adds 0x12123528 or 0x1212352c before FISTP; a pure rounding helper, no state",
+    "0x1201fab4": "spec lookup: base [sheet+spec*4+0x7c], plus modifiers [sheet+spec*4+0x198] when [sheet+0xc] is nonzero, clamped to [1, [[0x12106ac4]+0x8c]]; refuses spec >= 0x1b",
+    "0x1201b1c4": "per-spec evaluation over the selected character-sheet record; reads [sheet+0x48]/[sheet+0x18] and the float argument, allocates a 0x2c8c stack frame",
+    "0x1201b034": "sheet selector: fetches the record for an id through vtable +4, stores the id at [sheet+0x14], copies 0x47 dwords to [sheet+0x50], then runs vtable +0xc and +0x10 to rebuild the derived sheet",
+    "getter_0x12020468": "calls 0x1201b034 when the argument is not the current sheet id, evaluates spec 0xa via 0x1201b1c4, rounds with 0x12004794, adds [sheet+0x17c] when [sheet+0xc] is set, adds 2 when spec 0x15 >= 0xa, clamps to [1, [[0x12106ac0]+0x8c]]"
+  },
+  "consequence": "eligibility for a requirement field >1 needs the Client character-sheet spec evaluation (base + modifier + clamp), not a raw configured scalar; the sheet object and spec-index mapping are the remaining dependency",
+  "remaining_dependency": [
+    "sheet object construction (which configured hero data feeds the base spec table)",
+    "spec index <-> field mapping for the seven requirement comparisons (the 78-name IDSPEC table in GoldenLand.exe is the lead)",
+    "confirmation of the .itm tail -> Client row mapping for reference 532"
+  ],
+  "desktop_required_so_far": false,
+  "method": "compiled-body listings from the retained disposable Client project; no runtime, no desktop, no native execution",
+  "harness_hashes": {
+    "listing-0x1201b034.log": "e84c8d045afafcc367a6e66f146cb0fa4f864eb3a88e6dea1c987fbdf10f1667",
+    "listing-0x1201b1c4.log": "e4ea07680ca8fea21d2d2c3ded1a15a3e5d917ef645cf5d67a00753e3a2c0fa2",
+    "listing-0x12004794.log": "d02210291374c0ebf791b23c51c9521a557b9d27a6fc86a19dc3ceb45ffe0023",
+    "listing-0x1201fab4.log": "58d29452e7fb45dd1c3bac33db7db9d2e24b0c82a379985a46a8bf0a51a72aa2"
+  },
+  "product_hashes": {
+    "replay/inventory.py": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4"
+  }
+}
