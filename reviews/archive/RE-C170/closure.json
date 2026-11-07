@@ -1,0 +1,192 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C170",
+  "final_revision": 4,
+  "status": "partial",
+  "decision": "close_partial",
+  "outcome": "Read-only PORT_ONLY sourced atlas delivered in the existing placed terminal; original output group supported and earned/restored journey/persisted neutrality supported. Complete immediate whole-state/file pairs, held-loop earned-owner recovery, canonical-child module/source attribution remain incomplete. Ten partial starts consumed; no extension or renamed atlas finalizer. Distinct shared placed-session companion roster integration selected.",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1764,
+  "review_baseline": 1772,
+  "review_budget": 2,
+  "iteration_range": [
+    1765,
+    1774
+  ],
+  "cycle_started_iterations": 10,
+  "cycle_started_iteration_ids": [
+    1765,
+    1766,
+    1767,
+    1768,
+    1769,
+    1770,
+    1771,
+    1772,
+    1773,
+    1774
+  ],
+  "counted_iterations": 10,
+  "final_interval_iterations": 2,
+  "final_interval_iteration_ids": [
+    1773,
+    1774
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 0,
+  "durable_starts": [
+    {
+      "iteration": 1765,
+      "iteration_id": "Iteration1765",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T05:55:45.205321+00:00"
+    },
+    {
+      "iteration": 1766,
+      "iteration_id": "Iteration1766",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T06:58:30.758556+00:00"
+    },
+    {
+      "iteration": 1767,
+      "iteration_id": "Iteration1767",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T07:08:48.494456+00:00"
+    },
+    {
+      "iteration": 1768,
+      "iteration_id": "Iteration1768",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T07:12:57.577491+00:00"
+    },
+    {
+      "iteration": 1769,
+      "iteration_id": "Iteration1769",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T07:23:32.609893+00:00"
+    },
+    {
+      "iteration": 1770,
+      "iteration_id": "Iteration1770",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T07:32:21.634662+00:00"
+    },
+    {
+      "iteration": 1771,
+      "iteration_id": "Iteration1771",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T07:45:13.256506+00:00"
+    },
+    {
+      "iteration": 1772,
+      "iteration_id": "Iteration1772",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T07:50:56.590882+00:00"
+    },
+    {
+      "iteration": 1773,
+      "iteration_id": "Iteration1773",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T08:00:51.204640+00:00"
+    },
+    {
+      "iteration": 1774,
+      "iteration_id": "Iteration1774",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T08:05:08.620810+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1765,
+      "iteration_id": "Iteration1765",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "b2fcf6ffb344a9642c77db121edd56de57afa79839c8bfd38a648133a19d6c58"
+    },
+    {
+      "iteration": 1766,
+      "iteration_id": "Iteration1766",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "f6899b1e8efcd525c56cebed79f0fee21061d60d9127638a81bef85c2e7e7c8d"
+    },
+    {
+      "iteration": 1767,
+      "iteration_id": "Iteration1767",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "a048c9e5c0e17c8b938ef444baf200a8c92d0cd6c286b44d6d5e1bec4300130a"
+    },
+    {
+      "iteration": 1768,
+      "iteration_id": "Iteration1768",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "046f915b4f4d389706791f6118503faca3eb905082dcac1a3db5d42db9773544"
+    },
+    {
+      "iteration": 1769,
+      "iteration_id": "Iteration1769",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "171ae5714c24f142f0176ae987d740829f4c0422d4337029c8bf968f8c2b4f33"
+    },
+    {
+      "iteration": 1770,
+      "iteration_id": "Iteration1770",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "1c2ed25f1186bb9cf32246d52d5136b23ae6debb08e5649d73a93ddc88e6901f"
+    },
+    {
+      "iteration": 1771,
+      "iteration_id": "Iteration1771",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "f71f9d3a2eec5bd9d8b3bb4cb27a96358c48a8db7f68f6afa8764cd355b4511e"
+    },
+    {
+      "iteration": 1772,
+      "iteration_id": "Iteration1772",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "19e70140383a6a7f24a149695521f5b8a4c584123d1707bd756aaf2fc03b41c8"
+    },
+    {
+      "iteration": 1773,
+      "iteration_id": "Iteration1773",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "70b1e23610e1d17f265a2f98412ab0081ad19473de36cee4abd9d6f35f1f0ecb"
+    },
+    {
+      "iteration": 1774,
+      "iteration_id": "Iteration1774",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "b20505c9028b3aa0df608cdd6f5efd5526c0b820ab06a5a007aa06319d9f44d7"
+    }
+  ],
+  "review_path": "reviews/review-RE-C170-r4.md",
+  "review_sha256": "9d35703df93145f6cea89015f328a3ade4a7d28f686473d26304290d14f98db9",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C170/task-plan-r4.md",
+      "sha256": "8ec39edaec223bd4909135a87efe81e43ec63426300aeff31d1369788e4cef60"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C170/iteration-reports.md",
+      "sha256": "77e0f63b5540bed8f95d32c2b7d4fd5562e652ad1aa15592edf2332bf6db6514"
+    }
+  ],
+  "successor_cycle": "RE-C171",
+  "next_outcome": "Source-backed Zemfira removal/reunion as live shared placed-session roster effects with bounded strict persistence and ordinary consumer recovery.",
+  "desktop_limit": "Terminally paused; background only.",
+  "optimization": "UNMEASURED",
+  "recorded_utc": "2026-11-07T08:13:10.288589+00:00"
+}

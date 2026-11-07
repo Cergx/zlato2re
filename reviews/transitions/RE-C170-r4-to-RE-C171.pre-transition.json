@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "kind": "genuine_cycle_close_recovery",
+  "closed_cycle": "RE-C170",
+  "next_cycle": "RE-C171",
+  "final_revision": 4,
+  "iteration_range": [
+    1765,
+    1774
+  ],
+  "archive_before_reset": {
+    "reviews/archive/RE-C170/task-plan-r4.md": "8ec39edaec223bd4909135a87efe81e43ec63426300aeff31d1369788e4cef60",
+    "reviews/archive/RE-C170/iteration-reports.md": "77e0f63b5540bed8f95d32c2b7d4fd5562e652ad1aa15592edf2332bf6db6514",
+    "reviews/archive/RE-C170/global-plan-before-close.md": "dae8fd240d28dadd1e15cf74466fc37c60f1e3a856af1db322b216e5169c2b08",
+    "reviews/archive/RE-C170/user-actions-before-close.md": "fe3a4d3c47045b616c7d8cd3cb7a69f45525a12f9e163f36d4bab67e20309032"
+  },
+  "closure_path": "reviews/archive/RE-C170/closure.json",
+  "closure_sha256": "1b28595bc1173ae8e82e5b813f93f50af4f99c4451be2b44ef51f9b9cdf0d9ad",
+  "review_path": "reviews/review-RE-C170-r4.md",
+  "review_sha256": "9d35703df93145f6cea89015f328a3ade4a7d28f686473d26304290d14f98db9",
+  "prior_history_sha256": "27a45421612f576f88530b1906501926102e6fce1052a6c349bb4525a493a496",
+  "prior_history_bytes": 583210,
+  "prior_state_sha256": "306a8d77ce2f4cc7525651f2740b5badf3aa16aecc4e96a2beb4dc3c097c831f",
+  "prior_status_sha256": "75b75e092fca5da4461505235c616c88d7f33d4ca4f61f4c5fb4cedb67012090",
+  "ready_receipt": "reviews/transitions/RE-C170-r4-to-RE-C171.receipt.json",
+  "instruction": "Pending review remains. Final plan/reports are byte-exact archived. Finish successor owner files and verification before resetting REPORTS; write ready receipt last. Default independently verifies bridge and transition then aligns STATE/activates and obtains one C170 reporter.",
+  "recorded_utc": "2026-11-07T08:13:10.309636+00:00"
+}

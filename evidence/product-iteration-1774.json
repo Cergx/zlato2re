@@ -28,5 +28,12 @@
   "desktop_required": false,
   "limits": [
     "No native map/discovery/travel or graphical claim; corpus-suite completion is environment-limited."
-  ]
+  ],
+  "corrections": {
+    "recorded_utc": "2026-11-07T08:09:35Z",
+    "items": [
+      "SUPERSEDES the earlier \"still 11 of 80 files / not claimed\" note: the run started at Iteration1770 completed with exit 0 — TOTAL 948 tests OK, 8 skipped, zero FAIL (runs/iteration1770-c170-boundary/suite-1770.log). It exercised the tree as of that start, before the 1771-1774 test changes; those later changes are covered by the focused 66-test run.",
+      "A fresh full run on the final tree was started (service suitefinal, log runs/iteration1774-c170-final/suite-final.log) and is in progress."
+    ]
+  }
 }
