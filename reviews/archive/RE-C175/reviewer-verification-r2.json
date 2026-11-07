@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "kind": "independent_read_only_retained_artifact_review",
+  "cycle_id": "RE-C175",
+  "revision": 2,
+  "failures": [],
+  "pins": {
+    "product_sources": 66,
+    "paks": 4,
+    "saves": 10,
+    "sinks": 2,
+    "config": 1,
+    "observer": 1
+  },
+  "children": [
+    {
+      "name": "changing",
+      "pid": 16852,
+      "module_rows": 119,
+      "party_reads": 7,
+      "product_evaluations": 5,
+      "pages": [
+        886,
+        899,
+        15090
+      ],
+      "readouts": [
+        {
+          "authority": "available",
+          "level": "l2_2_1",
+          "members": [
+            "L2_1.P143_Zemfira"
+          ],
+          "companions": 1,
+          "total": 2,
+          "result": null
+        },
+        {
+          "authority": "available",
+          "level": "l2_2_1",
+          "members": [
+            "L2_1.P143_Zemfira"
+          ],
+          "companions": 1,
+          "total": 2,
+          "result": null
+        },
+        {
+          "authority": "available",
+          "level": "l2_2_1",
+          "members": [],
+          "companions": 0,
+          "total": 1,
+          "result": 3.0
+        },
+        {
+          "authority": "available",
+          "level": "l2_2_1",
+          "members": [
+            "L2_1.P143_Zemfira"
+          ],
+          "companions": 1,
+          "total": 2,
+          "result": 2.0
+        },
+        {
+          "authority": "available",
+          "level": "l2_2_1",
+          "members": [
+            "L2_1.P143_Zemfira"
+          ],
+          "companions": 1,
+          "total": 2,
+          "result": 2.0
+        },
+        {
+          "authority": "available",
+          "level": "l2_2_1",
+          "members": [
+            "L2_1.P143_Zemfira"
+          ],
+          "companions": 1,
+          "total": 2,
+          "result": 2.0
+        },
+        {
+          "authority": "available",
+          "level": "l2_2_1",
+          "members": [
+            "L2_1.P143_Zemfira"
+          ],
+          "companions": 1,
+          "total": 2,
+          "result": 2.0
+        }
+      ]
+    },
+    {
+      "name": "noauthority",
+      "pid": 18820,
+      "module_rows": 119,
+      "party_reads": 1,
+      "product_evaluations": 1,
+      "pages": [
+        7807
+      ],
+      "readouts": [
+        {
+          "authority": "unavailable",
+          "level": "l10_1",
+          "members": null,
+          "companions": null,
+          "total": null,
+          "result": null
+        }
+      ]
+    },
+    {
+      "name": "control",
+      "pid": 12280,
+      "module_rows": 119,
+      "party_reads": 0,
+      "product_evaluations": 5,
+      "pages": [
+        886,
+        899,
+        15090
+      ],
+      "readouts": []
+    }
+  ],
+  "control_cases": 11,
+  "control_streams": 22,
+  "durable_starts": [
+    {
+      "iteration": 1813,
+      "iteration_id": "Iteration1813",
+      "cycle_id": "RE-C175",
+      "started_utc": "2026-11-07T14:24:16.623253+00:00"
+    },
+    {
+      "iteration": 1814,
+      "iteration_id": "Iteration1814",
+      "cycle_id": "RE-C175",
+      "started_utc": "2026-11-07T14:41:20.089910+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1813,
+      "iteration_id": "Iteration1813",
+      "cycle_id": "RE-C175",
+      "outcome": "partial",
+      "body_sha256": "3a02aaab628cb5ea4f7af231d4fa841fccdbc72dd17c6e423d68a679df2a506d"
+    },
+    {
+      "iteration": 1814,
+      "iteration_id": "Iteration1814",
+      "cycle_id": "RE-C175",
+      "outcome": "partial",
+      "body_sha256": "af77be0cb032e976d6078132635e20711caca11a933f1d84e188abe8415b1def"
+    }
+  ],
+  "limits": [
+    "No product/control/test/build/desktop execution by reviewer",
+    "Finite immutable-source and derived-input classification; not OS-wide I/O or consumer-returned byte attestation",
+    "ATOMIC_DESKTOP_LOG is retained inherited project-local C170 path, not a fresh zero-attempt log for these consumers",
+    "Root/config overrides absent from exhaustively prefix-selected environment dictionary are unset; only desktop/log keys have separate marker entries"
+  ],
+  "recorded_utc": "2026-11-07T14:51:14.357002+00:00"
+}

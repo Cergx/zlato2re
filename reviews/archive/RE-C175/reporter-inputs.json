@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "closed_cycle_reporter_inputs",
+  "cycle_id": "RE-C175",
+  "status": "pending_parent_activation_and_dispatch",
+  "iteration_range": [
+    1813,
+    1814
+  ],
+  "verdict": "COMPLETED",
+  "acceptance_met": true,
+  "archived_plan": "reviews/archive/RE-C175/task-plan-r2.md",
+  "archived_reports": "reviews/archive/RE-C175/iteration-reports.md",
+  "review_path": "reviews/review-RE-C175-r2.md",
+  "closure_path": "reviews/archive/RE-C175/closure.json",
+  "audit_path": "reviews/archive/RE-C175/reviewer-verification-r2.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1813.json",
+    "evidence/product-iteration-1814.json"
+  ],
+  "actual_behavior": "Ordinary party command exposes exact current admitted companions/count/total/last stored result; real removal empty/3.0 and reunion one/2.0; unavailable distinct from empty, unset distinct from0; seven changing/one unavailable equal read pairs and malformed bracket; control route same five evaluations/pages.",
+  "mandatory_limits": [
+    "All four original bounded C175 groups accepted under finite immutable-source plus derived-input identity classification, not consumer-byte/OS-wide attestation.",
+    "Root/config unset overrides are absent from selected relevant environment dictionary; separate explicit markers cover desktop/log only. Inherited C170 sink-log path is not a fresh isolated consumer zero-attempt proof.",
+    "Both canonical PARTIAL1813 and1814 reports and starts remain verbatim despite completed cycle verdict. Final dismiss was refused; authored close/reentry supplies boundary.",
+    "PORT_ONLY admitted roster, not native presence/following/formation/combat or new companion persistence; C171 remains partial.",
+    "C166/C168/C169 BLOCKED and C157/C158/C162/C170/C171/C172/C173 PARTIAL remain deferred; desktop paused; project incomplete; optimization UNMEASURED."
+  ],
+  "next_cycle_context": "DISTINCT C176r1/G1/N4 authored named-member ally-order integration in shared placed session; baseline/review1814,next1815/by1818; not yet implemented/accepted.",
+  "instructions": "Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md. Write only RESULTS_RU with one unique RE-C175 cycle_result block, normally60–120 Russian words, preserving all other blocks. Parent supplies fresh UTC recorded_utc immediately before ONE dispatch AFTER verified successor activation; do not invent timestamp. Final review qualifies historical reports. No product/test/desktop/agent work.",
+  "user_check": "Existing placed terminal party command; PORT_ONLY; no user action required.",
+  "user_only_blocker": null
+}

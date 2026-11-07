@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C175",
+  "final_revision": 2,
+  "status": "completed",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1812,
+  "review_baseline": 1813,
+  "review_budget": 2,
+  "iteration_range": [
+    1813,
+    1814
+  ],
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    1813,
+    1814
+  ],
+  "counted_iterations": 2,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1814
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "durable_starts": [
+    {
+      "iteration": 1813,
+      "iteration_id": "Iteration1813",
+      "cycle_id": "RE-C175",
+      "started_utc": "2026-11-07T14:24:16.623253+00:00"
+    },
+    {
+      "iteration": 1814,
+      "iteration_id": "Iteration1814",
+      "cycle_id": "RE-C175",
+      "started_utc": "2026-11-07T14:41:20.089910+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1813,
+      "iteration_id": "Iteration1813",
+      "cycle_id": "RE-C175",
+      "outcome": "partial",
+      "body_sha256": "3a02aaab628cb5ea4f7af231d4fa841fccdbc72dd17c6e423d68a679df2a506d"
+    },
+    {
+      "iteration": 1814,
+      "iteration_id": "Iteration1814",
+      "cycle_id": "RE-C175",
+      "outcome": "partial",
+      "body_sha256": "af77be0cb032e976d6078132635e20711caca11a933f1d84e188abe8415b1def"
+    }
+  ],
+  "outcome": "All four original bounded live-party readout groups supported; PORT_ONLY admitted roster, finite delivery envelope, no new companion mutation/persistence/native semantics.",
+  "accepted_groups": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "partial_groups": [],
+  "review_path": "reviews/review-RE-C175-r2.md",
+  "audit_path": "reviews/archive/RE-C175/reviewer-verification-r2.json",
+  "next_cycle": "RE-C176",
+  "optimization": "UNMEASURED",
+  "user_only_blocker": null
+}

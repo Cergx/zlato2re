@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "pre_transition_recovery",
+  "closed_cycle": "RE-C175",
+  "next_cycle": "RE-C176",
+  "recorded_utc": "2026-11-07T14:51:14.357002+00:00",
+  "cycle_started_iteration_ids": [
+    1813,
+    1814
+  ],
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C175/task-plan-r2.md",
+      "sha256": "33b1289ef1e520b27d386dcae2c1083f3474f8f902379502ad238474a38ddbec"
+    },
+    {
+      "path": "reviews/archive/RE-C175/iteration-reports.md",
+      "sha256": "84463b35fdcd67dd689e1c66f32e80e4a92f57339e374ed5ecfcca355528e64d"
+    },
+    {
+      "path": "reviews/archive/RE-C175/global-plan-before-close.md",
+      "sha256": "5ecdb79af7da5cf86f384bc5db9eef3ce45e3b8632c24e0ff5b5619d927ce361"
+    },
+    {
+      "path": "reviews/archive/RE-C175/user-actions-before-close.md",
+      "sha256": "9d85a4b8395857de501cac87ed58c9dedccd67e12b4778b928d9337ff38148d2"
+    },
+    {
+      "path": "reviews/archive/RE-C175/closure.json",
+      "sha256": "ed2f734325ea81ef7ece5660797d5de7e4db71b1ccf6e1dd650a8c464c0f2a67"
+    }
+  ],
+  "workflow_status_sha256": "485c96ac50e38bb06ff1d240fe0a5dae35d1a458b44f9aa2732247c8baf79c52",
+  "state_sha256": "d707ed89fea1cc4413e171caaf1d789849f1b76ac6550b7401b8ecaa96c35039",
+  "review_pending": true,
+  "activation_owner": "default; reviewer does not alter STATE/status, activate or dispatch"
+}
