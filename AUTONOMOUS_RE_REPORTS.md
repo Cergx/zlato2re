@@ -139,3 +139,19 @@ Iteration1792 captured the complete immediate state/file pairs at the matrix sav
 
 **Limits.** Pairs are captured inside the product-session loop because the CLI cannot publish internal snapshots without product changes; the CLI matrix itself is 1791.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1793, "iteration_id": "Iteration1793", "cycle_id": "RE-C172", "started_utc": "2026-11-07T11:25:16.171542+00:00"} -->
+
+<!-- re-report {"iteration": 1793, "iteration_id": "Iteration1793", "cycle_id": "RE-C172", "outcome": "partial", "body_sha256": "1ae417a5dceddb43836d195f32d23e327d76d8aab31ce31c2bbac6212005538e"} -->
+Iteration1793 captured save pairs from the canonical ordinary CLI matrix under the sink.
+
+**Observer.** The single CLI writer performed the whole matrix (earn → save A5 → load A5 → travel/speaker/7742/7744 → save B5 → load B5 → Save As E5). The observer imported the retained sink and wrapped the product save **after** it returned, so pairs came from the real CLI child without changing product code or any return value.
+
+**Pairs.** Three saves: owner profile at `l10_1` with money 1000 (1583 bytes `6dd630…`); journey at `l10_2` with money 995, agent ledger and entry point (2056 bytes `b7cdbc…`); journey Save As E5 byte-identical to B5. Sink installed, attempt log absent, 183 modules, empty stderr, consumed members unchanged.
+
+**Verification.** No product change, so the focused suite remains **90 tests OK**.
+
+**Next.** 1794 is the interval's fourth start; the review by 1794 follows.
+
+**Limits.** Pair capture is observer instrumentation around the successful product save; the CLI cannot otherwise publish internal snapshots.
+<!-- /re-report -->

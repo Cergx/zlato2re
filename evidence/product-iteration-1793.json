@@ -1,0 +1,128 @@
+{
+  "iteration": 1793,
+  "cycle_id": "RE-C172",
+  "revision": 3,
+  "kind": "observer-captured save pairs from the canonical ordinary CLI matrix, under the sink",
+  "recorded_utc": "2026-11-07T11:25:41Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1793
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "measured": {
+    "child": {
+      "pid": 20652,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-m",
+        "replay.placed_terminal"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "environment": {
+        "PYTHONPATH": "C:\\re\\zlato2re\\runs\\iteration1793-c172-clipairs\\observe",
+        "CLI_MODULES_LOG": "C:\\re\\zlato2re\\runs\\iteration1793-c172-clipairs\\modules.txt",
+        "CLI_PAIRS_LOG": "C:\\re\\zlato2re\\runs\\iteration1793-c172-clipairs\\pairs.jsonl",
+        "ATOMIC_DESKTOP_LOG": "C:\\re\\zlato2re\\runs\\iteration1793-c172-clipairs\\attempts.log"
+      },
+      "stdin": {
+        "bytes": 383,
+        "sha256": "8328fbddb5711e8383b82789d960d2a06d5d099b6f8b0ad993c041577c34ec74"
+      },
+      "stdout": {
+        "bytes": 3822,
+        "sha256": "9951bc6b2cdab4f8f4e2bf154814e3812fdda7c3e52fe8c3255b0cbfcaf30b07"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "attempt_log_created": false,
+      "members_unchanged": true,
+      "A": {
+        "bytes": 1583,
+        "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+      },
+      "B": {
+        "bytes": 2056,
+        "sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9"
+      },
+      "E": {
+        "bytes": 2056,
+        "sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9"
+      },
+      "stderr_bytes": 0
+    },
+    "sink_installed": [
+      "sink_installed=True"
+    ],
+    "module_count": 183,
+    "pairs": [
+      {
+        "profile": "owner",
+        "file": {
+          "bytes": 1583,
+          "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+        },
+        "level": "l10_1",
+        "money": [
+          1000
+        ],
+        "script_owners": {},
+        "entry_point": false,
+        "path_tail": "A5.json",
+        "checkpoint_path_tail": "A5.json"
+      },
+      {
+        "profile": "journey",
+        "file": {
+          "bytes": 2056,
+          "sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9"
+        },
+        "level": "l10_2",
+        "money": [
+          995
+        ],
+        "script_owners": {
+          "L10.P543_Anarchists_Agent": {
+            "MON_1_0_1": 5.0
+          }
+        },
+        "entry_point": true,
+        "path_tail": "B5.json",
+        "checkpoint_path_tail": "B5.json"
+      },
+      {
+        "profile": "journey",
+        "file": {
+          "bytes": 2056,
+          "sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9"
+        },
+        "level": "l10_2",
+        "money": [
+          995
+        ],
+        "script_owners": {
+          "L10.P543_Anarchists_Agent": {
+            "MON_1_0_1": 5
+          }
+        },
+        "entry_point": true,
+        "path_tail": "E5.json",
+        "checkpoint_path_tail": "E5.json"
+      }
+    ],
+    "focused_suite": "tests/test_placed_terminal.py remains 90 tests OK (observer only, no product change)"
+  },
+  "change_hashes": {
+    "runs/iteration1793-c172-clipairs/observe/sitecustomize.py": "e988afc9864d4b2d55806648671c0aebf24d84f5a10e6226b3ae017ffe2a578f",
+    "runs/iteration1793-c172-clipairs/observe/run.py": "459134ff6d94264e833f7cfd32c2fefa876d70ceb9eea09fdc9d9ae39c960780",
+    "runs/iteration1793-c172-clipairs/manifest.json": "03d0722b813c2a03742442b18568b9cf2fa5ae1bec0ed561846961689447efbd"
+  },
+  "next_step": "1794 is the interval's fourth start and the review follows by 1794",
+  "desktop_required": false,
+  "limits": [
+    "The pair capture is observer instrumentation that wraps the product save AFTER it returns; it changes no product code or return value. The CLI cannot otherwise publish internal snapshots."
+  ]
+}
