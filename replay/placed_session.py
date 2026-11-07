@@ -515,9 +515,16 @@ class PlacedSession:
         if profile == 'journey':
             items, sdb = self._owner_paks()
             identity = dict(self.identity(), entry_point=self.entry_point)
+            try:
+                blobs = self.journey_owner_resource_blobs(identity)
+            except PlacedSessionRefused:
+                raise
+            except (DialogueEntryError, OSError, KeyError, ValueError) as exc:
+                raise PlacedSessionRefused(
+                    'journey sources refused: %s' % exc) from exc
             size = placed_checkpoint.save_journey_checkpoint(
                 target, identity, self.committed, self.hero_owner,
-                self.journey_owner_resource_blobs(identity), self.session_values(),
+                blobs, self.session_values(),
                 evaluation_digest=self.owner_evaluation_digest(),
                 items_pak=items, sdb_pak=sdb)
         elif profile == 'owner':
@@ -555,8 +562,15 @@ class PlacedSession:
             stored = placed_checkpoint.read_journey_identity(payload)
             identity = self.reconstructed_journey_identity(stored)
             items, sdb = self._owner_paks()
+            try:
+                blobs = self.journey_owner_resource_blobs(identity)
+            except PlacedSessionRefused:
+                raise
+            except (DialogueEntryError, OSError, KeyError, ValueError) as exc:
+                raise PlacedSessionRefused(
+                    'journey source refused: %s' % exc) from exc
             committed, owner = placed_checkpoint.decode_journey_checkpoint(
-                payload, identity, self.journey_owner_resource_blobs(identity),
+                payload, identity, blobs,
                 self.session_values(), self.owner_evaluation_digest(),
                 items_pak=items, sdb_pak=sdb)
             self.level = identity['level']

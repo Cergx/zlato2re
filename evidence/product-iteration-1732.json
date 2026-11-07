@@ -1,0 +1,139 @@
+{
+  "iteration": 1732,
+  "cycle_id": "RE-C164",
+  "revision": 2,
+  "kind": "journey active-page refusals and packaged-source refusal/restoration",
+  "recorded_utc": "2026-11-07T00:52:05Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1732
+  },
+  "status": "COMPLETED_IMPLEMENTATION",
+  "outcome": "completed",
+  "product_change": "journey save/resume now convert a failed packaged-source read into a named PlacedSessionRefused (`journey sources refused` / `journey source refused`) instead of surfacing a bare OSError; one consumer-visible regression pins the pair/retry.",
+  "canonical_run": "C:\\re\\zlato2re\\runs\\iteration1732-c164-refusals\\attempt3-38cb029ce3274525bc2e37f01ae180c2",
+  "superseded_attempts": {
+    "attempt1": "the refusal child lacked --resume-checkpoint and started fresh; no claim was made",
+    "attempt2": "the observer re-armed the source edge after it had been consumed, so both the faulted load and its retry were hidden; the arm is now guarded by fault[consumed]"
+  },
+  "children": {
+    "writer": {
+      "pid": 11580,
+      "returncode": 0,
+      "checkpoint_sha256": "e4d033d65dbef295e89862e7f1412d5e5205cd9a4284bae98c876f3c65b04b75",
+      "desktop_attempts": 0
+    },
+    "refusals": {
+      "pid": 19068,
+      "returncode": 0,
+      "checkpoint_sha256": "e4d033d65dbef295e89862e7f1412d5e5205cd9a4284bae98c876f3c65b04b75",
+      "desktop_attempts": 0
+    },
+    "source-startup": {
+      "pid": 8488,
+      "returncode": 2,
+      "checkpoint_sha256": "e4d033d65dbef295e89862e7f1412d5e5205cd9a4284bae98c876f3c65b04b75",
+      "desktop_attempts": 0
+    }
+  },
+  "checks": {
+    "writer": {
+      "exit_as_expected": true,
+      "guard_installed": true,
+      "no_tk_import": true,
+      "no_desktop_modules": true,
+      "zero_desktop_attempts": true,
+      "pid_argv_cwd": true,
+      "streams_exist": true,
+      "journey_saved_at_destination": true
+    },
+    "refusals": {
+      "exit_as_expected": true,
+      "guard_installed": true,
+      "no_tk_import": true,
+      "no_desktop_modules": true,
+      "zero_desktop_attempts": true,
+      "pid_argv_cwd": true,
+      "streams_exist": true,
+      "resumed_earned_journey": true,
+      "active_page_was_p552": true,
+      "active_save_refused_unchanged": true,
+      "active_load_refused_unchanged": true,
+      "close_after_refusals": true,
+      "post_close_save_ok": true,
+      "source_hidden_is_the_guarded_pak": true,
+      "source_restored_exactly": true,
+      "source_refusal_named_and_unchanged": true,
+      "same_load_retried_after_restore": true,
+      "continuation_reopened_p552": true,
+      "checkpoint_bytes_unchanged": true
+    },
+    "source-startup": {
+      "exit_as_expected": true,
+      "guard_installed": true,
+      "no_tk_import": true,
+      "no_desktop_modules": true,
+      "zero_desktop_attempts": true,
+      "pid_argv_cwd": true,
+      "streams_exist": true,
+      "refused_before_publication": true,
+      "named_source_refusal": true,
+      "journey_untouched": true
+    }
+  },
+  "totals": {
+    "all_cases_pass": true,
+    "pins_unchanged": true,
+    "pin_count": 83,
+    "children_zero_attempts": true,
+    "desktop_controls": {
+      "all_guarded": true,
+      "one_independent_attempt_per_control": true
+    },
+    "journey_sha256": "e4d033d65dbef295e89862e7f1412d5e5205cd9a4284bae98c876f3c65b04b75",
+    "guarded_pak_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+  },
+  "measured": {
+    "active_page": "journey resumed at l10_2/(247,129) with page 1620 open; `save` and `load` refused by name and left the whole pair and bytes unchanged",
+    "close_and_retry": "3285 closed the page; the same save then wrote the identical journey bytes and the now-closed boundary is the only change",
+    "source_refusal": "with a byte-identical guarded scripts.pak passed as --scripts-pak, one journey blob read was made while the member file was renamed aside: load refused `journey source refused: [Errno 2] ...`, the pair and bytes stayed unchanged, and the file was restored exactly (same sha256) inside the same call",
+    "retry": "the identical load then succeeded at l10_2 with povtor=1 and the P552 page 1620 reopened through ordinary selection",
+    "startup": "a fresh process resuming the journey with a scripts pak that lacks the dialogue member exited 2, published nothing and named `checkpoint journey context refused: authored dialogue member is not packaged`"
+  },
+  "tests": {
+    "terminal": [
+      "Ran 52 tests in 108.391s",
+      "OK"
+    ],
+    "checkpoint": [
+      "Ran 24 tests in 58.638s",
+      "OK"
+    ],
+    "floor": {
+      "passes": true,
+      "meets_floor": true,
+      "floor_not_stale_low": true
+    },
+    "suite": [
+      "test_placed_terminal.py       52 tests  OK",
+      "SKIPPED                      skipped=8 (test_save_r2_legs.py:2, test_viewer_input_consumer.py:6)",
+      "TOTAL                        935 tests  OK"
+    ]
+  },
+  "product_hashes": {
+    "replay/placed_session.py": "54100f8b97a6c3ccd56ac8070a75b25450a8a40184d5a6da950c8400e38dc0b5",
+    "replay/placed_checkpoint.py": "d9fc3c41bf6cd485a3fca56656b8c3d900dcbd4f83178b2295ad8d21c64d07c1",
+    "replay/placed_terminal.py": "63c1fad525c1f175c43edf4d7d91fb7327b011201908011857a311b82f78c742",
+    "tests/test_placed_terminal.py": "5e9464a3e5166bbf3817eefce588c07bee26d162254bb759c2a2afcd00affe67",
+    "tests/run_all.py": "d09c30f879d943608f92d8847276e82051e32a67c01ee017c8c640ab5f79f7b3"
+  },
+  "harness_hashes": {
+    "acceptance.py": "21d526e41eac7d5651e28480c68afd153a0096408df0151c0e52d43a3523cf94",
+    "finalize.py": "742e8d58a82651498d9ebccf0b5b9e86489fb734ec4fff13e56d685ddf5ee3f9",
+    "verdict.json": "eddad3e329dad709e2d49a1bcbcdce787c5581d2984826a76fdbebfb18ae5e4f"
+  },
+  "limits": [
+    "Calculated PORT_ONLY for the bounded l10_1 commander <-> l10_2 P552 route; no native world/location/save parity and no graphical journey UI.",
+    "The source boundary is a byte-identical guarded copy hidden for exactly one blob read inside the child; immutable packaged sources were never modified.",
+    "Desktop operations stay paused; the sink was installed in every child with an import-time record and zero attempts, and the 11 positive controls are separate."
+  ]
+}

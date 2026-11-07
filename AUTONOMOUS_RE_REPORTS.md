@@ -1,12 +1,12 @@
-<!-- re-reports {"cycle_id":"RE-C164","revision":1,"review_baseline":1728,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C164","revision":2,"review_baseline":1731,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C164 r1/G5/N4; baseline/review1728, cycle0/10/interval0/4, next1729/review by1732 AFTER authentic bridge verification, verify-transition/activate and ONE verified/acknowledged C163 closed-cycle reporter. NEW bounded travel-aware persistence for existing commander↔l10_2/P552 journey: verified saved level/target/entry, earned Hero and NONEMPTY commander overrides, ordinary Load after live changes, fresh resume and authored continuation. Planned, not implemented; original-profile destination refusal is deliberate, not a regression. BACKGROUND ONLY: no Tk/game/focus/input/capture or renewed desktop attempt; mode/STOP/owner/roles unchanged.
+RE-C164 r2/G5/N3; SAME OPEN journey outcome, original baseline1728/review1731, canonical COMPLETED1729–1731 preserved, cycle3/10/new interval0/3,next1732/review by1734 after authentic bridge/verify-revision/revise. Original groups1/2/4 supported; group3 PARTIAL: packaged-route source refusal/exact restoration/same-child journey Load and applicable active/ambiguous refusals remain. Review reviews/review-RE-C164-r1.md; r1 reports archived verbatim at reviews/archive/RE-C164/iteration-reports-before-r2.md. No reset/activation/reporter. BACKGROUND ONLY; mode/STOP/owner/roles unchanged.
 
 C163 finalr1 CLOSED COMPLETED: canonical COMPLETED1727/1728,2/10/final interval2/3/eight ceiling starts unused; all four ORIGINAL bounded atomic close/retirement groups supported. Final plan/full reports preserved verbatim at reviews/archive/RE-C163/task-plan-r1.md and iteration-reports.md; closure/reporter inputs/offline review there, review reviews/review-RE-C163-r1.md. Scope correction:1727 four fault children unguarded; only fresh/EOF plus all1728 children sink-proven, not blanket abstention. Recorded TOTAL929 includes8 skips;1728's “1729-test suite” phrase is a typo. Canonical evidence/reports unchanged.
 
-C162 stays CLOSED PARTIAL with missing full-field scale1 graphical envelope; C155/C156/C159/C160/C161 COMPLETED and C157/C158 PARTIAL unchanged. Calculated PORT_ONLY; requests are diagnostics, no native parity or general saved world. Project incomplete; optimization UNMEASURED. No C164 start or report exists yet.
+C162 stays CLOSED PARTIAL with missing full-field scale1 graphical envelope; C155/C156/C159/C160/C161/C163 COMPLETED and C157/C158 PARTIAL unchanged. Calculated PORT_ONLY; requests are diagnostics, no native parity or general saved world. Project incomplete; optimization UNMEASURED. Review corrections, canonical bodies preserved:1729 smoke writer13776 (not21736);1731 all-four-groups wording overstates original group3. TOTAL933 includes8 skips. The entries below remain verbatim.
 
 <!-- re-start {"iteration": 1729, "iteration_id": "Iteration1729", "cycle_id": "RE-C164", "started_utc": "2026-11-06T23:01:54.608405+00:00"} -->
 
@@ -54,4 +54,22 @@ Iteration1731 (RE-C164 r1/G5/N4, third start; begin `2026-11-07T00:04:17.868476+
 **Checks.** `test_placed_terminal.py` 51 tests OK; `FLOORS` re-baselined 50→51 and re-verified through the runner's own comparison. Only a test file and the floor constant changed, so the product-wide result remains the 933-test suite from Iteration1729.
 
 **Limits.** Calculated PORT_ONLY; no native or graphical claim. C164's four original acceptance groups were exercised in Iteration1730; the next checkpoint is the interval-end review (or an early achieved-outcome review). Desktop operations stay paused.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1732, "iteration_id": "Iteration1732", "cycle_id": "RE-C164", "started_utc": "2026-11-07T00:15:29.512113+00:00"} -->
+
+<!-- re-report {"iteration": 1732, "iteration_id": "Iteration1732", "cycle_id": "RE-C164", "outcome": "completed", "body_sha256": "ac974cc846ba7b47687020f4bec53e3a5c04f34ad2c457f56eb46dc81d44da08"} -->
+Iteration1732 (RE-C164 r2/G5/N3, first start; begin `2026-11-07T00:15:29.512113+00:00`) closed the r1 review's group-3 gap in one joined ordinary child and made the journey source refusal explicit in the shared core.
+
+**Active-page refusals, then the same operations after a legitimate close.** A child resumed the earned journey (`l10_2/(247,129)`, owner `812/1000`+`532/1`, `povtor=1`) with P552 page `1620` active: `save` and `load` each refused by name (`cannot save/load while a page is open`) with the entire session/checkpoint pair and the file bytes unchanged. Reply `3285` closed the page and the same `save` then rewrote byte-identical journey bytes.
+
+**Packaged-source refusal and exact restoration.** The child ran with a byte-identical project-local `scripts.pak` (`--scripts-pak`). For exactly one journey blob read inside `resume`, the observer renamed that member file aside, so the packaged read failed and `load` refused `journey source refused: [Errno 2] …` while the whole pair and bytes stayed unchanged; the member was restored inside the same call with the identical SHA-256, and the identical `load` then succeeded at `l10_2` and reopened P552 `1620` through ordinary selection. A fresh process resuming the same journey with a scripts pak that lacks the dialogue member exited 2, published nothing and named `checkpoint journey context refused: authored dialogue member is not packaged`.
+
+**Product change (observed gap, same core).** Journey `save`/`resume` previously let a failed packaged-source read surface as a bare `OSError`; both now convert it into a named `PlacedSessionRefused` (`journey sources refused` / `journey source refused`). New regression `test_journey_source_refusal_keeps_the_pair_and_retries_the_same_load` pins the unchanged pair and the retried load after the failure; the source file is untouched.
+
+**Checks.** `test_placed_terminal.py` 52 tests OK, `test_placed_checkpoint.py` 24 tests OK, `FLOORS` 51→52 re-verified through the runner, full suite **935 tests OK** with the 8 pre-existing skips and zero sink attempts; 83 pre/post pins equal; 11/11 independent desktop positive controls; every child records guard installation, no Tk import and no desktop modules. Verdict: `runs/iteration1732-c164-refusals/verdict.json` (`all_cases_pass: true`).
+
+**Harness history.** Attempt1 omitted `--resume-checkpoint` in the refusal child; attempt2 re-armed the source edge after consumption, faulting the retry as well. Both are retained; the canonical attempt3 fixes the arm guard (`fault[consumed]`).
+
+**Limits.** Calculated PORT_ONLY for the bounded `l10_1` commander ↔ `l10_2` P552 route; the hidden member is a guarded byte-identical copy and immutable sources were never modified; no native world/location/save parity, no graphical journey UI, and desktop operations stay paused.
 <!-- /re-report -->

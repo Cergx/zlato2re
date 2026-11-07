@@ -464,6 +464,37 @@ class PlacedTerminalTest(unittest.TestCase):
                 self.assertEqual(fresh.level, 'l10_1')
                 self.assertIsNone(fresh.hero_owner)
 
+    def test_journey_source_refusal_keeps_the_pair_and_retries_the_same_load(self):
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
+            path = os.path.join(directory, 'journey.json')
+            writer = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            writer.checkpoint_path = path
+            _run(writer, '7629\ndismiss\nopen\n7628\n7632\ntravel L10_2\n'
+                         'speaker 247 129\n3285\nsave\nquit\n')
+            with open(path, 'rb') as stream:
+                saved = stream.read()
+            reader = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            before = _transition_snapshot(reader)
+            real = reader.journey_owner_resource_blobs
+
+            def missing(identity):
+                raise OSError('injected missing journey source')
+
+            reader.journey_owner_resource_blobs = missing
+            with self.assertRaises(PlacedSessionRefused) as caught:
+                reader.resume(path)
+            self.assertIn('journey source refused', str(caught.exception))
+            self.assertEqual(_transition_snapshot(reader), before)
+            self.assertEqual(reader.level, 'l10_1')
+            self.assertIsNone(reader.hero_owner)
+            del reader.journey_owner_resource_blobs      # restore the bound method
+            self.assertEqual(reader.resume(path), {'L12_Colonel_povtor': 1.0})
+            self.assertEqual(reader.level, 'l10_2')
+            self.assertEqual(tuple(reader.target), (247, 129))
+            with open(path, 'rb') as stream:
+                self.assertEqual(stream.read(), saved)
+            self.assertTrue(callable(real))
+
     def test_a_resumed_document_is_the_default_save_path(self):
         """A reader adopts the resumed path, so its explicit Save rewrites it."""
         with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
