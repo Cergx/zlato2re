@@ -2474,9 +2474,9 @@ else:
         self.assertIn('last authored result: 3.0', out.getvalue())
 
     def test_party_readout_is_read_only_and_refuses_arguments(self):
+        control = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        control.run(stdin=io.StringIO('dismiss\nquit\n'), stdout=io.StringIO())
         session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
-        session.open()
-        before = _transition_snapshot(session)
         out = io.StringIO()
         code = session.run(stdin=io.StringIO('party\nparty extra\ninspect\n'
                                              'dismiss\nparty\nquit\n'),
@@ -2486,7 +2486,7 @@ else:
         self.assertIn('party takes no arguments', text)
         self.assertIn('companions: 1', text)
         self.assertGreaterEqual(text.count('last authored result: unset'), 2)
-        session.dismiss() if session.view is not None else None
+        self.assertEqual(_transition_snapshot(session), _transition_snapshot(control))
         self.assertEqual(session.party.members, ('L2_1.P143_Zemfira',))
         self.assertIsNone(session.party_result)
         self.assertIsNone(session.checkpoint_path)

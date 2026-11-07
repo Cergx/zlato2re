@@ -25,3 +25,19 @@ Iteration1813 delivered the read-only ordinary-terminal `party` readout.
 
 **Limits.** PORT_ONLY admitted roster, not native presence; the readout is read-only.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1814, "iteration_id": "Iteration1814", "cycle_id": "RE-C175", "started_utc": "2026-11-07T14:41:20.089910+00:00"} -->
+
+<!-- re-report {"iteration": 1814, "iteration_id": "Iteration1814", "cycle_id": "RE-C175", "outcome": "partial", "body_sha256": "af77be0cb032e976d6078132635e20711caca11a933f1d84e188abe8415b1def"} -->
+Iteration1814 reran the same three-child party route with the complete delivery envelope.
+
+**Environment and pins.** Each child retains its relevant environment values, unset markers and resolved immutable roots; the acquisition pins **66 product sources, 4 paks, 10 saves, both sinks (C163 + nested C154), config and observer** with pre/post equality. The retained controls were **rerun in this acquisition** (11/11 guarded, one attempt each, sink digest matching the pin).
+
+**Consumer.** All three children exit 0 with empty stderr. The changing child keeps the same 7 read-only pairs and states (member/unset ×2 → removal empty/0/1/result 3.0 → reunion member/1/2/result 2.0 → close → after malformed `party extra`); the no-authority child prints unavailable; the route-only control again has the same 5 evaluations and published pages. The earlier dismiss wording is corrected: the final dismiss is refused and the authored close/reentry supplies the boundary.
+
+**Verification.** `tests/test_placed_terminal.py` runs **105 tests OK**; the read-only regression now compares a dismissing control run.
+
+**Next.** Achieved outcome: the early review decides the disposition.
+
+**Limits.** PORT_ONLY; environment/root markers are retained and the pins cover the declared finite populations.
+<!-- /re-report -->

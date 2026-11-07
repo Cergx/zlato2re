@@ -1,0 +1,379 @@
+{
+  "iteration": 1814,
+  "cycle_id": "RE-C175",
+  "revision": 2,
+  "kind": "same three-child party route with the complete delivery envelope: environment, game sources, both sinks and fresh controls",
+  "recorded_utc": "2026-11-07T14:47:40Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1814
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "measured": {
+    "children": [
+      {
+        "name": "changing",
+        "pid": 16852,
+        "returncode": 0,
+        "argv": [
+          "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+          "-m",
+          "replay.placed_terminal",
+          "--level",
+          "l2_2_1",
+          "--x",
+          "110",
+          "--y",
+          "63"
+        ],
+        "cwd": "C:\\re\\zlato2re",
+        "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "stdin": {
+          "bytes": 110,
+          "sha256": "66367fbc732f37f839e19648e3028f8ff4266e271d2d2b64334ea90c19453d89"
+        },
+        "stdout": {
+          "bytes": 4829,
+          "sha256": "25ff849b80ea4397f88347cdd57a6f2a39f65f67766d15ada93dbc244e227dab"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "noauthority",
+        "pid": 18820,
+        "returncode": 0,
+        "argv": [
+          "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+          "-m",
+          "replay.placed_terminal",
+          "--level",
+          "l10_1",
+          "--x",
+          "210",
+          "--y",
+          "125"
+        ],
+        "cwd": "C:\\re\\zlato2re",
+        "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "stdin": {
+          "bytes": 13,
+          "sha256": "0a1394c1797ed42f0094b3255b79b28b93b0b8ac54a51a7b15ca2dd9deabf144"
+        },
+        "stdout": {
+          "bytes": 2573,
+          "sha256": "67aae82c369ddf37922d3da67f44279e6a1ea6e3d93f08b88c6ad1435b43a7bd"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "control",
+        "pid": 12280,
+        "returncode": 0,
+        "argv": [
+          "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+          "-m",
+          "replay.placed_terminal",
+          "--level",
+          "l2_2_1",
+          "--x",
+          "110",
+          "--y",
+          "63"
+        ],
+        "cwd": "C:\\re\\zlato2re",
+        "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "stdin": {
+          "bytes": 30,
+          "sha256": "fc04494d5af2c2cd96e4054fa2dc4555c87e8824544620c4c20abb7d82ea28f8"
+        },
+        "stdout": {
+          "bytes": 2785,
+          "sha256": "bb5aa1349dae8bb6c31e48c0510507a599a33a5addf4dd19045fb333989a4789"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ],
+    "environment": {
+      "changing": {
+        "values": {
+          "ORCA_WSL_HOSTS_GATE_STATE": "closed",
+          "PYTHONIOENCODING": "utf-8",
+          "PYTHONPATH": "C:\\re\\zlato2re\\runs\\iteration1814-c175-envelope\\observe",
+          "PYTHONUNBUFFERED": "1",
+          "PYTHONUSERBASE": "C:\\Users\\serfe\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\local-packages",
+          "PYTHONUTF8": "1",
+          "SYSTEMROOT": "C:\\WINDOWS"
+        },
+        "markers": {
+          "ZLATO2RE_LIVE_DESKTOP": "<unset>",
+          "ATOMIC_DESKTOP_LOG": "C:/re/zlato2re/runs/iteration1772-c170-proof/attempts.log"
+        },
+        "resolved_roots": {
+          "authoritative_zlato2": "C:\\re\\zlato2game",
+          "authoritative_dxwnd": "C:\\re\\dxwnd",
+          "legacy_zlato2": "C:\\re\\zlato2legacy"
+        }
+      },
+      "noauthority": {
+        "values": {
+          "ORCA_WSL_HOSTS_GATE_STATE": "closed",
+          "PYTHONIOENCODING": "utf-8",
+          "PYTHONPATH": "C:\\re\\zlato2re\\runs\\iteration1814-c175-envelope\\observe",
+          "PYTHONUNBUFFERED": "1",
+          "PYTHONUSERBASE": "C:\\Users\\serfe\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\local-packages",
+          "PYTHONUTF8": "1",
+          "SYSTEMROOT": "C:\\WINDOWS"
+        },
+        "markers": {
+          "ZLATO2RE_LIVE_DESKTOP": "<unset>",
+          "ATOMIC_DESKTOP_LOG": "C:/re/zlato2re/runs/iteration1772-c170-proof/attempts.log"
+        },
+        "resolved_roots": {
+          "authoritative_zlato2": "C:\\re\\zlato2game",
+          "authoritative_dxwnd": "C:\\re\\dxwnd",
+          "legacy_zlato2": "C:\\re\\zlato2legacy"
+        }
+      },
+      "control": {
+        "values": {
+          "ORCA_WSL_HOSTS_GATE_STATE": "closed",
+          "PYTHONIOENCODING": "utf-8",
+          "PYTHONPATH": "C:\\re\\zlato2re\\runs\\iteration1814-c175-envelope\\observe",
+          "PYTHONUNBUFFERED": "1",
+          "PYTHONUSERBASE": "C:\\Users\\serfe\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\local-packages",
+          "PYTHONUTF8": "1",
+          "SYSTEMROOT": "C:\\WINDOWS"
+        },
+        "markers": {
+          "ZLATO2RE_LIVE_DESKTOP": "<unset>",
+          "ATOMIC_DESKTOP_LOG": "C:/re/zlato2re/runs/iteration1772-c170-proof/attempts.log"
+        },
+        "resolved_roots": {
+          "authoritative_zlato2": "C:\\re\\zlato2game",
+          "authoritative_dxwnd": "C:\\re\\dxwnd",
+          "legacy_zlato2": "C:\\re\\zlato2legacy"
+        }
+      }
+    },
+    "pins": {
+      "product_sources": 66,
+      "paks": 4,
+      "saves": 10,
+      "sinks": 2,
+      "config": 1,
+      "observer": 2
+    },
+    "stability": {
+      "product_sources_unchanged": true,
+      "paks_unchanged": true,
+      "saves_unchanged": true,
+      "sinks_unchanged": true,
+      "config_unchanged": true,
+      "observer_unchanged": true
+    },
+    "controls": {
+      "result": {
+        "all_guarded": true,
+        "one_independent_attempt_per_control": true
+      },
+      "attempts": 11,
+      "harness": {
+        "bytes": 3605,
+        "sha256": "15b04ea7a7fc9971f88b1fdb1a5c9f32fa9084a0467d5a67ec175ca22741e73c"
+      },
+      "sink_used": {
+        "bytes": 1235,
+        "sha256": "75c015dcaa9aba260544a9ed00a432389114706e1725855b810f703b7246b7f0"
+      },
+      "sink_matches_pin": true,
+      "attempt_cases": [
+        "BlockInput",
+        "SendInput",
+        "SetCursorPos",
+        "SetForegroundWindow",
+        "SetWindowPos",
+        "Tk",
+        "Toplevel",
+        "cached_foreground",
+        "keybd_event",
+        "mouse_event",
+        "screen_grab"
+      ]
+    },
+    "party": {
+      "states": [
+        [
+          [
+            "L2_1.P143_Zemfira"
+          ],
+          1,
+          2,
+          null
+        ],
+        [
+          [
+            "L2_1.P143_Zemfira"
+          ],
+          1,
+          2,
+          null
+        ],
+        [
+          [],
+          0,
+          1,
+          3.0
+        ],
+        [
+          [
+            "L2_1.P143_Zemfira"
+          ],
+          1,
+          2,
+          2.0
+        ],
+        [
+          [
+            "L2_1.P143_Zemfira"
+          ],
+          1,
+          2,
+          2.0
+        ],
+        [
+          [
+            "L2_1.P143_Zemfira"
+          ],
+          1,
+          2,
+          2.0
+        ],
+        [
+          [
+            "L2_1.P143_Zemfira"
+          ],
+          1,
+          2,
+          2.0
+        ]
+      ],
+      "changing_reads": 7,
+      "malformed_pair": true,
+      "all_reads_unchanged": true,
+      "evals": [
+        5,
+        5
+      ],
+      "unavailable": true
+    },
+    "corrections": [
+      "the final dismiss is refused because no page is open; the authored close/reentry supplies the boundary"
+    ],
+    "verification": {
+      "ok": true,
+      "failures": [],
+      "pins": {
+        "product_sources": 66,
+        "paks": 4,
+        "saves": 10,
+        "sinks": 2,
+        "config": 1,
+        "observer": 2
+      },
+      "children": [
+        "changing",
+        "noauthority",
+        "control"
+      ],
+      "changing_reads": 7,
+      "states": [
+        [
+          [
+            "L2_1.P143_Zemfira"
+          ],
+          1,
+          2,
+          null
+        ],
+        [
+          [
+            "L2_1.P143_Zemfira"
+          ],
+          1,
+          2,
+          null
+        ],
+        [
+          [],
+          0,
+          1,
+          3.0
+        ],
+        [
+          [
+            "L2_1.P143_Zemfira"
+          ],
+          1,
+          2,
+          2.0
+        ],
+        [
+          [
+            "L2_1.P143_Zemfira"
+          ],
+          1,
+          2,
+          2.0
+        ],
+        [
+          [
+            "L2_1.P143_Zemfira"
+          ],
+          1,
+          2,
+          2.0
+        ],
+        [
+          [
+            "L2_1.P143_Zemfira"
+          ],
+          1,
+          2,
+          2.0
+        ]
+      ],
+      "evals": [
+        5,
+        5
+      ],
+      "controls": {
+        "all_guarded": true,
+        "one_independent_attempt_per_control": true
+      },
+      "sink_match": true
+    },
+    "focused_suite": "tests/test_placed_terminal.py 105 tests OK"
+  },
+  "change_hashes": {
+    "tests/test_placed_terminal.py": "bd9685016ba4a8c423c28b018ee64aea3242bd5a25290482f99fe75e28f41327",
+    "runs/iteration1814-c175-envelope/observe/sitecustomize.py": "6674b6b26d0470324a1341c2b848051693caa6c640d05b67d988e0aeddf00d30",
+    "runs/iteration1814-c175-envelope/run.py": "78e6f99dd62f0b66917f4d2d4f2a0bf4ca3ad84c7eb9ec56a5130df9c4f26633",
+    "runs/iteration1814-c175-envelope/verify.py": "b10f6aafe3b874fdb731cc4040eee83e0007df60e245cbdcd0c23167c3b59d7e",
+    "runs/iteration1814-c175-envelope/manifest.json": "3cfc100724a4202e502fd53ef590a856aa8c5c9f5c01a8e74633f150c0470f3d",
+    "runs/iteration1814-c175-envelope/verify.json": "14b5e8fca7fcbe7d6357192532680418bd67527eee917265d61e2fe213874584"
+  },
+  "next_step": "achieved outcome; request the early review at interval 1/2",
+  "desktop_required": false,
+  "limits": [
+    "PORT_ONLY; environment/root markers are retained and the pins cover the declared finite populations."
+  ]
+}
