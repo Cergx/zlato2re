@@ -5,7 +5,12 @@
     "id": "RE-C170-r4-to-RE-C171",
     "receipt": "reviews/transitions/RE-C170-r4-to-RE-C171.receipt.json"
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C171",
+    "reason": "interval 4/4 of RE-C171 r1: source-backed roster, companion persistence, held-loop recovery and shared-state continuity are evidenced; extend, revise or close",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

@@ -1645,6 +1645,54 @@ else:
         self.assertEqual(session.committed['L23_zevfira_povtor'], 10.0)
         self.assertEqual((session.closed_view or {}).get('kind'), 'placed_close')
 
+    def test_the_roster_and_result_survive_dismiss_reopen_with_unrelated_state(self):
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        owner = session.hero_owner
+        script_owners = dict(session.script_owners)
+        requests = list(session.quest_requests)
+        self.assertEqual(session.open()['phrase_key'], 886)
+        self.assertEqual(session.choose(6645)['phrase_key'], 899)
+        # A dismissal ends the conversation; reopening starts the entry page
+        # again, but the roster and every carried field stay live.
+        session.dismiss()
+        self.assertEqual(session.party.members, ('L2_1.P143_Zemfira',))
+        self.assertEqual(session.open()['phrase_key'], 886)
+        self.assertEqual(session.choose(6645)['phrase_key'], 899)
+        closed = session.choose(900)
+        self.assertEqual(closed['kind'], 'placed_close')
+        self.assertEqual(session.party.members, ())
+        self.assertEqual(session.party_result, 3.0)
+        self.assertEqual(session.committed, {'L23_zevfira_povtor': 4.0})
+        entry = session.select_speaker(110, 63)
+        self.assertEqual(entry['phrase_key'], 15090)
+        self.assertEqual(session.party.members, ('L2_1.P143_Zemfira',))
+        self.assertEqual(session.party_result, 2.0)
+        self.assertEqual(session.committed,
+                         {'L23_zevfira_povtor': 4.0, 'HeroHasParty': 2.0})
+        closed = session.choose(15088)
+        self.assertEqual(closed['kind'], 'placed_close')
+        self.assertEqual(session.committed['L23_zevfira_povtor'], 10.0)
+        self.assertEqual(session.party.members, ('L2_1.P143_Zemfira',))
+        self.assertIs(session.hero_owner, owner)
+        self.assertEqual(session.script_owners, script_owners)
+        self.assertEqual(session.quest_requests, requests)
+
+    def test_an_unknown_party_command_refuses_atomically_with_state_unchanged(self):
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        session.open()
+        session.choose(6645)
+        session.choose(900)
+        before = (_transition_snapshot(session), session.party, session.party_result)
+        candidate = {
+            'party_commands': ({'command_id': 0x04000009,
+                                'person': 'L2_1.P143_Zemfira'},),
+            'state_writes': (('ShouldNotCommit', 1.0),),
+        }
+        with self.assertRaises(PlacedSessionRefused):
+            session._apply_party(candidate)
+        self.assertEqual((_transition_snapshot(session), session.party,
+                          session.party_result), before)
+
     def test_the_companion_checkpoint_resumes_the_removed_and_rejoined_states(self):
         import tempfile
         from placed_checkpoint import PlacedCheckpointError

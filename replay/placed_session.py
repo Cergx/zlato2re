@@ -23,8 +23,8 @@ from inventory import (bind_fresh_hero_current_owner,  # noqa: E402
                        initialize_fresh_hero_inventory,
                        apply_person_item_moves, technical_item_references)
 from pak_reader import Pak  # noqa: E402
-from party import (HeroParty, admitted_party, native_party_result,  # noqa: E402
-                   party_size)
+from party import (HeroParty, PartyError, admitted_party,  # noqa: E402
+                   native_party_result, party_size)
 from sef_text import level_inhabitants  # noqa: E402
 from travel import (destination_entry_point, exits_from, load_exits)  # noqa: E402
 import placed_checkpoint  # noqa: E402
@@ -112,6 +112,8 @@ class PlacedSession:
         # a configured save value: a level with no 'party\' person has no
         # roster authority and a party command there refuses.
         self.party = admitted_party(self.levels, level)
+        # The native-shaped result of the last accepted party command.
+        self.party_result = None
         self.seed = PORT_ONLY_RANDOM_SEED
         # The invocation identity is what an explicit restart returns to; it is
         # captured before resume/travel/selection can change the live values.
@@ -179,15 +181,19 @@ class PlacedSession:
         """
         commands = tuple(candidate.get('party_commands') or ())
         if not commands:
-            return self.party
+            return self.party, self.party_result
         if self.party is None:
             raise PlacedSessionRefused(
                 'the live party roster is not source-backed at %s' % self.level)
         roster = self.party
+        result = None
         for command in commands:
             if not isinstance(command, dict):
                 raise PlacedSessionRefused('party command is not an object')
-            roster, changed = roster.apply(command)
+            try:
+                roster, changed = roster.apply(command)
+            except PartyError as exc:
+                raise PlacedSessionRefused(str(exc)) from exc
             result = command.get('result')
             if result is not None:
                 expected = native_party_result(roster.members)
@@ -197,7 +203,8 @@ class PlacedSession:
                     raise PlacedSessionRefused(
                         'party command result %r does not match the live roster %r'
                         % (result, expected))
-        return roster
+                result = float(result)
+        return roster, result
 
     def _owner_init(self):
         if self.hero_owner is not None:
@@ -750,6 +757,7 @@ class PlacedSession:
                     'removed or rejoined states')
             self.committed = committed
             self.party = HeroParty(tuple(members))
+            self.party_result = None
             self.checkpoint_path = path
             self.resumed = True
             return committed
@@ -827,6 +835,7 @@ class PlacedSession:
                               for person, rows in fresh.script_owners.items()}
         self.hero_owner = fresh.hero_owner
         self.party = fresh.party
+        self.party_result = fresh.party_result
         self.presentation = fresh.presentation
         self.delivery = fresh.delivery
         self.view = fresh.view
@@ -866,6 +875,7 @@ class PlacedSession:
         self.level = edge.target_level.casefold()
         self.target = (entry.x, entry.y)
         self.party = destination_party
+        self.party_result = None
         self.entry_point = {
             'name': entry.name, 'x': entry.x, 'y': entry.y,
             'direction': entry.direction, 'source_level': edge.source_level,
@@ -891,6 +901,7 @@ class PlacedSession:
             'script_owners': {person: dict(rows)
                               for person, rows in self.script_owners.items()},
             'party': self.party,
+            'party_result': self.party_result,
             'last_reply': self.last_reply,
             'resumed': self.resumed,
         }
@@ -958,13 +969,14 @@ class PlacedSession:
             self._retire()
             self.closed_view = closed
             return closed
-        party = self._apply_party(candidate)
+        party, party_result = self._apply_party(candidate)
         if candidate.get('kind') == 'placed_close':
             committed, requests = self._effects_after(candidate)
             self._retire()
             self.committed = committed
             self.quest_requests = requests
             self.party = party
+            self.party_result = party_result
             self.closed_view = candidate
             return candidate
         if candidate.get('party_commands'):
@@ -975,6 +987,7 @@ class PlacedSession:
             self.committed = committed
             self.quest_requests = requests
             self.party = party
+            self.party_result = party_result
             self.view = view
             self.closed_view = None
             return self.view
@@ -999,7 +1012,7 @@ class PlacedSession:
             self.closed_view = closed
             self.last_reply = key
             return closed
-        party = self._apply_party(candidate)
+        party, party_result = self._apply_party(candidate)
         # Every fallible effect/owner preparation precedes the publication edge.
         # A refusal therefore leaves the live containers and handles untouched.
         owner, script_owners = self._owners_after_item_commands(candidate)
@@ -1015,6 +1028,7 @@ class PlacedSession:
         self.hero_owner = owner
         self.script_owners = script_owners
         self.party = party
+        self.party_result = party_result
         self.last_reply = key
         return candidate
 

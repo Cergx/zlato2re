@@ -1,0 +1,41 @@
+{
+  "iteration": 1778,
+  "cycle_id": "RE-C171",
+  "revision": 1,
+  "kind": "native-shaped party result exposure, dismiss/reopen continuity and atomic unknown-command refusal",
+  "recorded_utc": "2026-11-07T09:22:23Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1778
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "result": "PlacedSession records the last accepted native-shaped party result (4 - roster size) and inspect prints it",
+    "refusal": "a party command that PartyError refuses is normalised to PlacedSessionRefused so the ordinary consumer reports a named refusal with state unchanged",
+    "tests": [
+      "test_the_roster_and_result_survive_dismiss_reopen_with_unrelated_state: the roster and party result survive a dismissal/reopen, the reopened page is the entry page (a dismissal ends the conversation), removal prints 3.0 and the reunion entry 2.0, and owner/script-owner/request fields are untouched",
+      "test_an_unknown_party_command_refuses_atomically_with_state_unchanged: an unknown command with a state write refuses and leaves the whole transition snapshot, roster and result identical"
+    ],
+    "floor": "test_placed_terminal 71 -> 73"
+  },
+  "measured": {
+    "smoke": "the ordinary terminal at l2_2_1 (110,63) prints party null/absent, then after 900 an empty roster with result 3.0, then the reunion member with result 2.0 and saves 883 bytes; exit 0, empty stderr",
+    "checkpoint": {
+      "bytes": 883,
+      "sha256": "5347eca368729e5e5ee3fdafce83854f79d768b01af2148001c62a808b5c233e"
+    },
+    "focused_suite": "tests/test_placed_terminal.py 73 tests OK"
+  },
+  "change_hashes": {
+    "replay/placed_session.py": "18e8b762fd97e68f8e94122ee41858fd9fefc65389d414668abf89fa7c14b970",
+    "replay/placed_terminal.py": "f0ba03b45ee9dc7b3dcf8a8d2449b923a80259477f6905d1644ce018fbdff4df",
+    "tests/test_placed_terminal.py": "673450fb80e190c3784aacf2506b93e11ed189c55d78389edb880e49c1e01345",
+    "tests/run_all.py": "15bf26dfe6c26b17d2606a422618ef8a25540a318bf4c6192a7b09560c9b7875",
+    "runs/iteration1778-c171-continuity/route.out": "7713ab676f1d3ec17d644d426713487b2c5f49f6b9f26c8116920687260d98b1"
+  },
+  "next_step": "the interval is 4/4 spent; the mandatory review decides the interval disposition",
+  "desktop_required": false,
+  "limits": [
+    "The dismissal ends the conversation (the reopened page is the entry page); the roster and all carried fields stay live. No actor/native claim."
+  ]
+}

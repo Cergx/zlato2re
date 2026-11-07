@@ -63,3 +63,23 @@ Iteration1777 proved exact-edge restoration before an identical retry inside one
 
 **Limits.** The failure is a callable simulation inside a real ordinary process; the supported save path loads the renderer font helper exactly as before this route.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1778, "iteration_id": "Iteration1778", "cycle_id": "RE-C171", "started_utc": "2026-11-07T09:18:03.231003+00:00"} -->
+
+<!-- re-report {"iteration": 1778, "iteration_id": "Iteration1778", "cycle_id": "RE-C171", "outcome": "partial", "body_sha256": "9b8bf4b4797030ad5ff254d75e9b092c7ced6b14878edb3747bc88e41ff83e5d"} -->
+Iteration1778 completed the shared-state acceptance group and spent the interval's fourth start.
+
+**Party result and refusal shape.** `PlacedSession` now records the last accepted native-shaped party result (`4 - roster size`), and `inspect` prints it. A `PartyError` refusal is normalised to `PlacedSessionRefused`, so the ordinary consumer reports a named refusal with state unchanged.
+
+**Continuity.** A new regression proves the roster and result survive a dismissal and reopen — a dismissal ends the conversation, so the reopened page is the entry page — while owner, script-owner and request fields stay untouched. Removal shows result 3.0 and the reunion entry shows 2.0.
+
+**Atomicity.** An unknown party command combined with a state write refuses with the whole transition snapshot, roster and result identical.
+
+**Smoke.** The ordinary terminal: initial roster present with no result; after 900 an empty roster with result 3.0; the reunion entry restores the member with result 2.0; save writes 883 bytes. Exit 0, empty stderr (`runs/iteration1778-c171-continuity`).
+
+**Verification.** `tests/test_placed_terminal.py` runs **73 tests OK** (floor 71→73).
+
+**Next.** The interval is 4/4 spent; the mandatory review is now due and must decide extend, revise or close before 1779.
+
+**Limits.** A dismissal ends the conversation (the reopened page is the entry page); roster and all carried fields stay live. No actor or native claim.
+<!-- /re-report -->

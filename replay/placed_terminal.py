@@ -264,6 +264,7 @@ class PlacedTerminalSession(PlacedSession):
             'quest_requests': self.quest_requests,
             'current_owner': self._owner_json(),
             'party': self.party_json(),
+            'party_result': self.party_result,
             'script_owners': {person: dict(sorted(rows.items()))
                               for person, rows in
                               sorted(self.script_owners.items())},
