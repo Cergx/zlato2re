@@ -1,0 +1,123 @@
+{
+  "iteration": 1737,
+  "cycle_id": "RE-C165",
+  "revision": 1,
+  "kind": "ordinary acceptance of the authored paired Hero->NPC item action",
+  "recorded_utc": "2026-11-07T02:08:35Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1737
+  },
+  "status": "COMPLETED_ACCEPTANCE",
+  "outcome": "completed",
+  "product_change": "none in this iteration",
+  "canonical_run": "C:\\re\\zlato2re\\runs\\iteration1737-c165-acceptance\\attempt5-f053e1ff60644e179a47aa0e5fda620d",
+  "children": {
+    "writer": {
+      "pid": 12852,
+      "returncode": 0,
+      "checkpoint_sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9",
+      "desktop_attempts": 0
+    },
+    "fault": {
+      "pid": 18832,
+      "returncode": 0,
+      "checkpoint_sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9",
+      "desktop_attempts": 0
+    },
+    "fresh": {
+      "pid": 20048,
+      "returncode": 0,
+      "checkpoint_sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9",
+      "desktop_attempts": 0
+    }
+  },
+  "checks": {
+    "writer": {
+      "exit_zero": true,
+      "guard_installed": true,
+      "no_tk_import": true,
+      "no_desktop_modules": true,
+      "zero_desktop_attempts": true,
+      "pid_argv_cwd": true,
+      "streams_exist": true,
+      "earned_owner_at_commander": true,
+      "travelled_to_p552": true,
+      "selected_the_agent": true,
+      "authored_pair_applied_once": true,
+      "authored_continuation_kept_the_pair": true,
+      "reentry_did_not_debit": true,
+      "rejected_repeat_changed_nothing": true,
+      "closed_save_wrote_the_schema5_pair": true,
+      "journey_document_is_2056_bytes": true
+    },
+    "fault": {
+      "exit_zero": true,
+      "guard_installed": true,
+      "no_tk_import": true,
+      "no_desktop_modules": true,
+      "zero_desktop_attempts": true,
+      "pid_argv_cwd": true,
+      "streams_exist": true,
+      "fault_reached_the_real_edge": true,
+      "refusal_kept_the_whole_pair": true,
+      "edge_restored_exactly": true,
+      "identical_retry_succeeded_same_child": true,
+      "no_second_debit": true,
+      "bytes_unchanged": true
+    },
+    "fresh": {
+      "exit_zero": true,
+      "guard_installed": true,
+      "no_tk_import": true,
+      "no_desktop_modules": true,
+      "zero_desktop_attempts": true,
+      "pid_argv_cwd": true,
+      "streams_exist": true,
+      "resumed_pair_without_replay": true,
+      "startup_page_is_the_agent": true,
+      "travelled_back_and_reopened_commander": true,
+      "no_earning_replay": true,
+      "pair_unchanged_through_continuation": true,
+      "bytes_unchanged_by_the_reader": true
+    }
+  },
+  "totals": {
+    "all_cases_pass": true,
+    "pins_unchanged": true,
+    "pin_count": 82,
+    "children_zero_attempts": true,
+    "desktop_controls": {
+      "all_guarded": true,
+      "one_independent_attempt_per_control": true
+    },
+    "journey_sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9"
+  },
+  "measured": {
+    "ordinary_before_action_after": "earned 7629 (hero 1000/1), travel L10_2, speaker 158 283 -> page 7741; reply 7742 -> page 7750 with hero 995/1 and L10.P543_Anarchists_Agent MON_1_0_1=5",
+    "continuation": "reply 7744 -> page 7748 with the pair unchanged",
+    "reentry": "dismiss, speaker 158 283 reopens 7741 with no debit",
+    "rejected_repeat": "reply 999 refused `is not offered`, whole pair unchanged",
+    "save": "closed save wrote 2056 bytes schema 5; the journey sha is stable for all three children",
+    "fresh": "resume restored hero 995/1 and the agent row, startup page 7741, dismiss, travel back l10_1, commander page 7807, no 7629 replay, bytes unchanged",
+    "fault": "injected ValueError in the real owner-preparation source read surfaced as `item owner preparation refused: injected owner preparation failure`, whole pair and bytes unchanged; all five callables restored exactly; the IDENTICAL reply 7742 succeeded in the SAME child with one debit only"
+  },
+  "limits": [
+    "Calculated PORT_ONLY for the bounded l10_2 P543 route; the ledger is the ordered packaged moves this run applied, not a native actor inventory.",
+    "No native receiver/admission/save/RNG parity and no graphical claim.",
+    "Desktop operations remain paused; both children were sink-installed with zero attempts and 11/11 independent positive controls fired.",
+    "The injected edge is a real callable-failure simulation, not a native observation."
+  ],
+  "product_hashes": {
+    "replay/placed_session.py": "1910eee10976efc0f44d96cd954b7b946fc9c50168dd121238e6ca510e8b4448",
+    "replay/placed_checkpoint.py": "5fc4ab9063aa8baf677024a660a13803500d87c6dc32fba60f82a4f934930924",
+    "replay/placed_terminal.py": "cd00614c3f6a0367efcf96921d2abbc50a0073bf7d9227992dd4bd79798942e5",
+    "tests/test_placed_terminal.py": "e2f5c74d0464234efe6c0c8e681337b1752d4caa91ae5e6b465dafa4ae924a28",
+    "tests/run_all.py": "c9c34096ff658b8535c1c4f591e69f98e6f2e988362dcda9da63184f94e747cb"
+  },
+  "harness_hashes": {
+    "acceptance.py": "b2c0840335f8de857caf42155b177d8831b7d36f6d93c33aa958f50869e55f77",
+    "finalize.py": "f2779f1b0d66aef68307f4b2ac090849bfa7fbda76d3563589aece6bd3640743",
+    "observe.py": "0405ca429382bb96374037a98165cddde3566d0d2576e21a693ec4498db628dd",
+    "verdict.json": "67898335134a74db154044941df8333025ec7b40133d1621a9d1a1451822973e"
+  }
+}

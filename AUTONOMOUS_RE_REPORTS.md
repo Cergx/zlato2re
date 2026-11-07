@@ -1,12 +1,12 @@
-<!-- re-reports {"cycle_id":"RE-C165","revision":1,"review_baseline":1733,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C165","revision":2,"review_baseline":1737,"N":2} -->
 
 # Active autonomous RE iteration reports
 
-RE-C165 r1/G3/N4 baseline/review1733; cycle0/10/interval0/4, next1734/review by1737 AFTER authentic bridge verification, verify-transition/activate and ONE verified/acknowledged C164 closed-cycle reporter. ONE real authored outgoing Hero item/payment action with earned-owner/inventory/continuation and strict fresh reduced-owner persistence. Actual source/selecting-chain feasibility remains unproven; no invented state or claimed implementation. BACKGROUND ONLY; desktop pause/mode/STOP/owner/roles unchanged.
+RE-C165 SAME OPEN r2/G3/N2 original baseline1733/review1737; preserve all four starts1734–1737 (research-only1734/completed1735–1737), cycle4/10/interval0/2, next1738/review by1739 after verified bridge/verify-revision/revise. Original groups1/3/4 supported;2 missing actual reduced-owner inventory/item output. Reuse accepted P5437742 debit1000→995/agent5, schema5/fresh resume/fault recovery; one joined ordinary writer/detail/fresh-reader remainder. No close/reset/activate/reporter. BACKGROUND ONLY; desktop pause/mode/STOP/owner/roles unchanged.
 
 C164 finalr3 CLOSED COMPLETED: five canonical COMPLETED1729–1733,5/10/final interval1/1/five unused ceiling starts; all four ORIGINAL bounded journey groups supported. Final plan/full reports preserved verbatim at reviews/archive/RE-C164/task-plan-r3.md and iteration-reports.md; closure/reporter inputs/offline audit there, review reviews/review-RE-C164-r3.md. Corrections:1729 smoke writer13776/not21736;1729/1731/1732 did not prove ambiguity,1733 now does;1732 hid WHOLE guarded scripts.pak, not one embedded member. Failed startup has import-time sink/zero attempts but no end-module observation. Parent TOTAL935 includes8 skips, terminal52/checkpoint24; no reviewer reruns or blanket suite safety.
 
-C162 stays CLOSED PARTIAL/full-field scale1 graphical envelope missing. C157/C158 PARTIAL and C155/C156/C159/C160/C161/C163 COMPLETED unchanged. Calculated PORT_ONLY, not native world/location/save/RNG parity or graphical journey UI; requests remain diagnostics. Project incomplete; optimization UNMEASURED. No C165 iteration started yet.
+C162 stays CLOSED PARTIAL/full-field scale1 graphical envelope missing. C157/C158 PARTIAL and C155/C156/C159/C160/C161/C163 COMPLETED unchanged. Calculated PORT_ONLY, not native inventory/admission/save/RNG or graphical parity; ordered non-Hero moves are not native NPC inventory. Project incomplete; optimization UNMEASURED.
 
 <!-- re-start {"iteration": 1734, "iteration_id": "Iteration1734", "cycle_id": "RE-C165", "started_utc": "2026-11-07T01:10:24.838091+00:00"} -->
 
@@ -55,3 +55,25 @@ Iteration1736 (RE-C165 r1/G3/N4, third start) implemented the dependency 1735 de
 
 **Next.** Iteration1737 runs the full ordinary acceptance (before/action/after inventory, reentry and rejected-repeat without extra debit, closed Save, distinct fresh resume and continuation, natural invalid controls, one reached fault with exact restore and same-child retry), then the interval's mandatory review.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1737, "iteration_id": "Iteration1737", "cycle_id": "RE-C165", "started_utc": "2026-11-07T02:05:21.980277+00:00"} -->
+
+<!-- re-report {"iteration": 1737, "iteration_id": "Iteration1737", "cycle_id": "RE-C165", "outcome": "completed", "body_sha256": "795f26864ad7236487f831594344b41f6ad166828e976ae70525ee4862355395"} -->
+Iteration1737 (RE-C165 r1/G3/N4, fourth and final start of the interval) completed the ordinary acceptance with no product change.
+
+**Ordinary route, before/action/after.** The writer child earned `7629` at the commander (`l10_1`, page `7807` → `8390`, Hero `1000`/`1`), travelled `L10_2`, selected `L10.P543_Anarchists_Agent` at `(158,283)` (page `7741`) and chose the authored reply `7742`: page `7750` shows Hero `MON_1_0_1` 995 and the agent ledger `MON_1_0_1=5`. Continuation reply `7744` reached page `7748` with the pair untouched; a dismissal and re-selection reopened `7741` without any debit; reply `999` was refused as `is not offered` with the pair unchanged; the closed `save` wrote 2056 bytes schema 5.
+
+**Reached fault and exact restore.** In a second child a real `ValueError` inside the owner-preparation source read surfaced through the session's own wrapping as `item owner preparation refused: injected owner preparation failure`; the whole session/checkpoint pair and the file bytes were unchanged. All five callables were restored exactly and the IDENTICAL reply `7742` then succeeded in the SAME still-running child with a single debit.
+
+**Distinct fresh reader.** A third child resumed the same bytes: Hero `995`/`1` and the agent ledger row came back, the startup page was `7741`, and after an ordinary dismissal it travelled back to `l10_1`, opened the commander page `7807`, never replayed `7629`, and left the bytes untouched.
+
+**Envelope.** Verdict `runs/iteration1737-c165-acceptance/verdict.json`: `all_cases_pass: true`, 82 pre/post pins equal, both children sink-installed with zero attempts, no Tk import and 11/11 independent positive controls.
+
+**Limits.** Calculated PORT_ONLY for the bounded `l10_2` P543 route; the ledger is exactly the ordered packaged moves this run applied, not a native actor inventory; no native receiver, admission, save, RNG or graphical parity; the injected edge simulates a callable failure and is not a native observation; desktop operations stay paused.
+
+**Next.** The interval is fully spent (4/4), so the mandatory review is requested now; no closure or reporter is started before the verified strategist decision.
+<!-- /re-report -->
+
+## Strategist r1 interval disposition (not a substantive iteration)
+
+`reviews/review-RE-C165-r1.md`: extend_budget, acceptance_met:false, cycle_closed:false. All four canonical starts/reports above preserved verbatim;1736's reconstructed start remains counted. Original group2 requires actual ordinary inventory/item/inspect observation: acceptance1737's THREE children exercised only owners/inspect, not inventory/item. Reply999 is unoffered-key refusal, not refused repeat payment; reentry offers7742. Actual document2056/schema5/hash verified offline; the finalizer's bytes-named check merely tests run_end presence. TOTAL936 includes8 skips. r2/G3/N2 review1737,next1738/by1739 completes missing consumer proof using accepted identities; no recensus/broad suite or forced product change. Ready revision receipt reviews/transitions/RE-C165-r1-to-r2.json; default verifies authentic bridge/verify-revision/revise and aligns STATE. No cycle close/reset/reporter or desktop continuation.

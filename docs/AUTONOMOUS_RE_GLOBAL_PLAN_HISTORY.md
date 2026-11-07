@@ -1,3 +1,17 @@
+# Autonomous RE global plan (2026-11-07 — RE-C165 r1 reviewed — SAME OPEN r2)
+
+**extend_budget; acceptance_met:false; cycle_closed:false; project_complete:false.** Preserve research-only1734 and completed1735–1737, all four durable starts/reports, original baseline1733 and cycle4/10. r2/G3/N2 review_baseline1737, interval0/2,next1738/review by1739; bounded consumer-proof remainder, review early on achieved outcome, no quota or reset/reporter.
+
+Original groups1/3/4 supported:1735 supersedes raw byte census with parsed calls and binds exact P543(158,283) REMOVE/ADD5 pair; retained ordinary pre-change refusal demonstrates the required ledger dependency.1736 stages Hero/ordered receiving moves and persists schema5 without relaxing old profile/graphical boundaries.1737 writer12852 executes Hero1000→995/agent5, continuation7748 and reentry7741; fault18832 preserves whole observed pair/bytes, restores five callables exactly and retries7742 once; distinct fresh20048 resumes same bytes and returns to commander7807 without replay.
+
+Original group2 remains partial: all THREE1737 acceptance stdin streams omit inventory/item. Actual owners/inspect and snapshots are not the originally required ordinary reduced-owner inventory/details consumer. Reuse the existing route/observer in one joined writer before/after inventory/item18/812 plus unrelated sword, closed Save and distinct reader display/continuation. No product defect established, no recensus/broad suite/floor churn. Reuse accepted fault/refusal proof by current identity.
+
+Offline reviewer verifies31 raw size/digest records (9 acceptance and22 controls),82 equal pre/post pins, five current product/test/floor hashes, actual2056/schema5/hash, both recorded refusal pairs, chronological exact restoration/same-PID retry and11 guarded controls. Corrections:999 is unoffered key, not refused repeat payment; reentry offers7742. The finalizer bytes-named boolean tests only run_end; actual bytes independently verified. TOTAL936 includes8 skips.1736 reconstructed start stays counted. Canonical report bodies preserved verbatim.
+
+PORT_ONLY bounded P543, ordered moves not native NPC inventory; no native receiver/admission/save/RNG/graphical parity. C162 graphical and C157/C158 gaps unchanged. Desktop terminally paused; mode/STOP/owner/roles/standing authorization unchanged. Optimization UNMEASURED; no user prerequisite; UA-C023-ATTACH optional/deferred and UA-OMO-VERSION fulfilled.
+
+Review reviews/review-RE-C165-r1.md; verbatim r1 plan/reports/pre-edit global/user-actions/audit/revision disposition reviews/archive/RE-C165/; recovery reviews/transitions/RE-C165-r1-to-r2.pre-revision.json; ready revision receipt LAST reviews/transitions/RE-C165-r1-to-r2.json. Default verifies authentic bridge/verify-revision/revise (NOT activate), aligns STATE high-water1737/SAME OPEN C165r2 G3 N2 baseline1733/review1737 cycle4/10 interval0/2 next1738/by1739 BACKGROUND ONLY. Reviewer leaves STATE/status/RESULTS_RU/LOOP untouched.
+
 # Autonomous RE global plan (2026-11-07 — RE-C164 finalr3 CLOSED COMPLETED — RE-C165 r1 selected)
 
 **close_completed; acceptance_met:true; cycle_closed:true; project_complete:false.** All four ORIGINAL bounded journey-checkpoint groups supported. Preserve five canonical COMPLETED1729–1733, baseline1728/final review1732/N1, cycle5/10/final interval1/1/five unused ceiling starts. Verbatim finalr3 plan and complete REPORTS archived before reset; earlier r1/r2 revision records remain historical and unchanged.

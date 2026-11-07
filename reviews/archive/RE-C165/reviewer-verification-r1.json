@@ -1,0 +1,327 @@
+{
+  "schema": 1,
+  "kind": "independent_offline_review",
+  "recorded_utc": "2026-11-07T02:11:07.241592+00:00",
+  "cycle_id": "RE-C165",
+  "revision": 1,
+  "source_result": "C:\\re\\zlato2re\\runs\\iteration1737-c165-acceptance\\attempt5-f053e1ff60644e179a47aa0e5fda620d\\result.json",
+  "stream_records_verified": 31,
+  "stream_checks": [
+    {
+      "case": "writer",
+      "stream": "stdin",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "writer",
+      "stream": "stdout",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "writer",
+      "stream": "stderr",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "fault",
+      "stream": "stdin",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "fault",
+      "stream": "stdout",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "fault",
+      "stream": "stderr",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "fresh",
+      "stream": "stdin",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "fresh",
+      "stream": "stdout",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "fresh",
+      "stream": "stderr",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "Tk",
+      "stream": "stdout",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "Tk",
+      "stream": "stderr",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "Toplevel",
+      "stream": "stdout",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "Toplevel",
+      "stream": "stderr",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "screen_grab",
+      "stream": "stdout",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "screen_grab",
+      "stream": "stderr",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "SetForegroundWindow",
+      "stream": "stdout",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "SetForegroundWindow",
+      "stream": "stderr",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "cached_foreground",
+      "stream": "stdout",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "cached_foreground",
+      "stream": "stderr",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "keybd_event",
+      "stream": "stdout",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "keybd_event",
+      "stream": "stderr",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "SendInput",
+      "stream": "stdout",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "SendInput",
+      "stream": "stderr",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "BlockInput",
+      "stream": "stdout",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "BlockInput",
+      "stream": "stderr",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "mouse_event",
+      "stream": "stdout",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "mouse_event",
+      "stream": "stderr",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "SetCursorPos",
+      "stream": "stdout",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "SetCursorPos",
+      "stream": "stderr",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "SetWindowPos",
+      "stream": "stdout",
+      "bytes_equal": true,
+      "digest_equal": true
+    },
+    {
+      "case": "SetWindowPos",
+      "stream": "stderr",
+      "bytes_equal": true,
+      "digest_equal": true
+    }
+  ],
+  "pin_maps_equal": true,
+  "pin_count": 82,
+  "current_product_hash_matches": {
+    "replay/placed_session.py": true,
+    "replay/placed_checkpoint.py": true,
+    "replay/placed_terminal.py": true,
+    "tests/test_placed_terminal.py": true,
+    "tests/run_all.py": true
+  },
+  "inputs": {
+    "writer": [
+      "7629",
+      "dismiss",
+      "travel L10_2",
+      "speaker 158 283",
+      "owners",
+      "inspect",
+      "7742",
+      "owners",
+      "inspect",
+      "7744",
+      "dismiss",
+      "speaker 158 283",
+      "owners",
+      "999",
+      "dismiss",
+      "inspect",
+      "save",
+      "quit"
+    ],
+    "fault": [
+      "7629",
+      "dismiss",
+      "travel L10_2",
+      "speaker 158 283",
+      "7742",
+      "7742",
+      "dismiss",
+      "inspect",
+      "quit"
+    ],
+    "fresh": [
+      "inspect",
+      "owners",
+      "dismiss",
+      "travel l10_1",
+      "speaker 210 125",
+      "inspect",
+      "owners",
+      "quit"
+    ]
+  },
+  "consumer_inventory_item_exercised": false,
+  "refusals": [
+    {
+      "case": "writer",
+      "action": {
+        "args": [
+          999
+        ],
+        "method": "choose"
+      },
+      "before_after_equal": true,
+      "error": {
+        "message": "reply 999 is not offered (offered: 7742, 7289)",
+        "type": "PlacedSessionRefused"
+      }
+    },
+    {
+      "case": "fault",
+      "action": {
+        "args": [
+          7742
+        ],
+        "method": "choose"
+      },
+      "before_after_equal": true,
+      "error": {
+        "message": "item owner preparation refused: injected owner preparation failure",
+        "type": "PlacedSessionRefused"
+      }
+    }
+  ],
+  "fault_order": {
+    "refusal_index": 9,
+    "restoration_index": 10,
+    "retry_index": 11,
+    "same_pid": true
+  },
+  "all_five_restorations_exact": true,
+  "pids": {
+    "writer": 12852,
+    "fault": 18832,
+    "fresh": 20048
+  },
+  "children_sink_installed": {
+    "writer": true,
+    "fault": true,
+    "fresh": true
+  },
+  "children_attempts": {
+    "writer": [],
+    "fault": [],
+    "fresh": []
+  },
+  "controls_count": 11,
+  "controls_all_guarded": true,
+  "actual_saved_bytes": 2056,
+  "actual_saved_schema": 5,
+  "actual_saved_sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9",
+  "saved_committed": {},
+  "reentry_reply_keys": [
+    7742,
+    7289
+  ],
+  "scope_corrections": [
+    "Three acceptance children, not two.",
+    "999 is an unoffered-key refusal, not repeat-payment refusal; reentry offers 7742.",
+    "Finalizer journey_document_is_2056_bytes merely tests run_end existence; actual bytes independently verified.",
+    "TOTAL936 includes8 skips; not936 executed passes."
+  ],
+  "acceptance_groups": {
+    "1": "supported",
+    "2": "partial: missing ordinary inventory/item output for reduced owner",
+    "3": "supported for this route and reached edge",
+    "4": "supported scoped three-child envelope"
+  },
+  "decision": "extend_budget",
+  "acceptance_met": false,
+  "cycle_closed": false
+}

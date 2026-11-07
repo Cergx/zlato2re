@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C165",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded_revision",
+  "decision": "extend_budget",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1733,
+  "old_review_baseline": 1733,
+  "review_baseline": 1737,
+  "old_review_budget": 4,
+  "review_budget": 2,
+  "cycle_started_iterations": 4,
+  "cycle_started_iteration_ids": [
+    1734,
+    1735,
+    1736,
+    1737
+  ],
+  "iteration_range": [
+    1734,
+    1737
+  ],
+  "old_interval_iterations": 4,
+  "durable_starts": [
+    {
+      "iteration": 1734,
+      "iteration_id": "Iteration1734",
+      "cycle_id": "RE-C165",
+      "started_utc": "2026-11-07T01:10:24.838091+00:00"
+    },
+    {
+      "iteration": 1735,
+      "iteration_id": "Iteration1735",
+      "cycle_id": "RE-C165",
+      "started_utc": "2026-11-07T01:13:16.275193+00:00"
+    },
+    {
+      "iteration": 1736,
+      "iteration_id": "Iteration1736",
+      "cycle_id": "RE-C165",
+      "started_utc": "2026-11-07T01:32:54.210614+00:00"
+    },
+    {
+      "iteration": 1737,
+      "iteration_id": "Iteration1737",
+      "cycle_id": "RE-C165",
+      "started_utc": "2026-11-07T02:05:21.980277+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1734,
+      "iteration_id": "Iteration1734",
+      "cycle_id": "RE-C165",
+      "outcome": "research-only",
+      "body_sha256": "4f5d33ff87e601454623129ac65a60d2f945ffa3cc7ef6dcb71f8f01fe2ad4b0"
+    },
+    {
+      "iteration": 1735,
+      "iteration_id": "Iteration1735",
+      "cycle_id": "RE-C165",
+      "outcome": "completed",
+      "body_sha256": "538f037850bd3a61cfdd268bd69f959717bb6b004edbef08ad6933cd71ddae45"
+    },
+    {
+      "iteration": 1736,
+      "iteration_id": "Iteration1736",
+      "cycle_id": "RE-C165",
+      "outcome": "completed",
+      "body_sha256": "454e89cf5790b5ea0ce7fe037cca87d408234295172b87387186f433dffa86f8"
+    },
+    {
+      "iteration": 1737,
+      "iteration_id": "Iteration1737",
+      "cycle_id": "RE-C165",
+      "outcome": "completed",
+      "body_sha256": "795f26864ad7236487f831594344b41f6ad166828e976ae70525ee4862355395"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C165/task-plan-r1.md",
+      "sha256": "1bf39a4f428463f248fc5860636e3cb0aa4d9bf68563ad413d506b134a6b5080"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C165/iteration-reports-before-r2.md",
+      "sha256": "656c01835f1bb9f9ea9af7e89419b7f581a1654572902a54a8856863e6510cc6"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C165/global-plan-before-r2.md",
+      "sha256": "cb27109dda46aa2e66590f18b9dbcb8ca81a8fbe517b7ddcf1bc18bb4ffca36b"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C165/user-actions-before-r2.md",
+      "sha256": "3d7e53988a0ca4446447e014b95ec8ff7391e83cec98bb0c54f2918be121a490"
+    }
+  ],
+  "review_path": "reviews/review-RE-C165-r1.md",
+  "review_sha256": "91f0c92e12c435b268e833c2d3c29270b2109a753e4190aade1937a5211e4c03",
+  "remaining": "Original group2 ordinary inventory/item output for the outgoing owner, plus joined distinct fresh reduced-owner display; live debit, authored continuation, persistence and reached fault recovery supported. No demonstrated product defect.",
+  "report_reset": false,
+  "reporter_required": false,
+  "recorded_utc": "2026-11-07T02:12:29.309303+00:00"
+}
