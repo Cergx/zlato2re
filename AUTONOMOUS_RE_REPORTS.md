@@ -55,3 +55,19 @@ Iteration1807 ran the final ID-route capture with explicit ID-selection boundary
 
 **Limits.** PORT_ONLY; the refusal is reached inside the real transactional selector and restoration happens at `readline` before the retry is parsed.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1808, "iteration_id": "Iteration1808", "cycle_id": "RE-C174", "started_utc": "2026-11-07T13:35:36.470298+00:00"} -->
+
+<!-- re-report {"iteration": 1808, "iteration_id": "Iteration1808", "cycle_id": "RE-C174", "outcome": "partial", "body_sha256": "02ca651aaed101200aae53fcc4b52bad71687e70cc62bf654011b2a7a52a9f8c"} -->
+Iteration1808 built the source-derived evaluation inventory and ran one joined acquisition constrained by it.
+
+**Inventory.** The `_evaluate` call into `placed_dialogue.open_placed_dialogue` takes six positional inputs (levels/scripts/texts/level/target/save rows), derived `person_parameters`/`item_counts`/`state_overrides`/`party_members`, and session keys (day_night, days_from_beginning, dialog_enabled, hero sheet, grants, level persons, seed). There are **no product caches**; the observer `_resource_keys` cache is classified observer-only.
+
+**Joined acquisition.** The observer records **product-evaluation rows with digests of the actual consumed arguments** (10 rows, targets (210,125)/(158,283)) and labels every read `origin=product|observer` (29 observer reads). The route adds the real-loop **active-page ID refusal** and **malformed `speaker 1 2 3`**; five ID refusals are unchanged and the publication fault restores at `readline` before the identical retry.
+
+**Pins and stability.** The 4 pak archives, **10 loose save slots**, replay+host_paths sources, config, sink and observer are all stable pre/post; retained controls are 11/11 guarded. Independent verification passes all checks (`runs/iteration1808-c174-inventory`).
+
+**Next.** 1809 re-verifies and closes residual classification; review by 1810.
+
+**Limits.** PORT_ONLY; consumer coverage is the product-argument digests at the evaluation call site plus declared immutable-source pre/post equality, with observer reads labelled separately.
+<!-- /re-report -->

@@ -1,0 +1,198 @@
+{
+  "iteration": 1808,
+  "cycle_id": "RE-C174",
+  "revision": 2,
+  "kind": "source-derived evaluation inventory constraining ONE joined acquisition with product-argument digests, full pins and real-loop refusals",
+  "recorded_utc": "2026-11-07T13:37:31Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1808
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {},
+  "measured": {
+    "inventory": {
+      "call": "placed_session._evaluate -> placed_dialogue.open_placed_dialogue",
+      "positional": [
+        "levels",
+        "scripts",
+        "texts",
+        "level",
+        "target",
+        "save_rows"
+      ],
+      "derived_kwargs": [
+        "person_parameters",
+        "item_counts",
+        "state_overrides",
+        "party_members"
+      ],
+      "session_keys": [
+        "day_night",
+        "days_from_beginning",
+        "dialog_enabled",
+        "hero_sheet_parameters",
+        "item_grants",
+        "level_persons",
+        "random_seed"
+      ],
+      "product_caches": "none (no lru_cache/functools.cache)",
+      "observer_cache": "_resource_keys, classified observer-only"
+    },
+    "child": {
+      "pid": 21180,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-m",
+        "replay.placed_terminal",
+        "--level",
+        "l10_1",
+        "--x",
+        "210",
+        "--y",
+        "125"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "stdin": {
+        "bytes": 420,
+        "sha256": "0d06ba9ce395cf015c8fdd0bf24c169bc544a3194075a7866abb333534305b04"
+      },
+      "stdout": {
+        "bytes": 11059,
+        "sha256": "989eb971467156c4e9cd8f8b2263415530a7405861778f38d7685617d0034392"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "attempt_log_created": false,
+      "checkpoint_files": []
+    },
+    "joined": {
+      "product_evaluations": 10,
+      "evaluation_targets": [
+        [
+          158,
+          283
+        ],
+        [
+          210,
+          125
+        ]
+      ],
+      "evaluation_inputs": [
+        "item_counts_count",
+        "item_counts_digest",
+        "level_persons_count",
+        "party_members",
+        "person_parameters",
+        "save_rows_count",
+        "save_rows_digest",
+        "session",
+        "state_overrides"
+      ],
+      "active_page_id_refusal": true,
+      "malformed_arity_refusal": true,
+      "id_refusals": [
+        {
+          "person_id": "L10.P540_Turbernian_Commander",
+          "error": "cannot select a speaker while a page is open; dismiss it first",
+          "unchanged": true
+        },
+        {
+          "person_id": "L0.P000_None",
+          "error": "no packaged speaker with person id L0.P000_None at l10_2",
+          "unchanged": true
+        },
+        {
+          "person_id": "L10.P540_Turbernian_Commander",
+          "error": "no packaged speaker with person id L10.P540_Turbernian_Commander at l10_2",
+          "unchanged": true
+        },
+        {
+          "person_id": "L0.P728_bandit4",
+          "error": "person id L0.P728_bandit4 is ambiguous at l10_2: 3 placements (17,260), (137,194), (235,269)",
+          "unchanged": true
+        },
+        {
+          "person_id": "L10.P543_Anarchists_Agent",
+          "error": "speaker transition refused: publication failed: injected ordinal publication failure",
+          "unchanged": true
+        }
+      ],
+      "restored_identity": true,
+      "restored_equals_precommand": true,
+      "pages": [
+        7807,
+        7807,
+        8390,
+        7741,
+        7750,
+        7748,
+        7741
+      ],
+      "money_995": 1,
+      "agent_effect_once": true
+    },
+    "inputs": {
+      "pak_reads": 1499,
+      "file_reads": 14,
+      "calls": 3483,
+      "observer_origin_calls": 29,
+      "product_origin_calls": 3454
+    },
+    "pins": {
+      "product_modules": 66,
+      "paks": 4,
+      "saves": 10,
+      "config": 1
+    },
+    "stability": {
+      "product_code_unchanged": true,
+      "paks_unchanged": true,
+      "saves_unchanged": true,
+      "sink_unchanged": true,
+      "config_unchanged": true,
+      "observer_unchanged": true
+    },
+    "controls": {
+      "all_guarded": true,
+      "one_independent_attempt_per_control": true
+    },
+    "verification": {
+      "ok": true,
+      "failures": [],
+      "product_evaluations": 10,
+      "id_selected": [
+        "L10.P540_Turbernian_Commander",
+        "L10.P543_Anarchists_Agent",
+        "L10.P543_Anarchists_Agent"
+      ],
+      "id_refusals": 5,
+      "origins": [
+        "observer",
+        "product"
+      ],
+      "pak_reads": 1499,
+      "file_reads": 14,
+      "calls": 3483
+    }
+  },
+  "change_hashes": {
+    "runs/iteration1808-c174-inventory/inventory.py": "c0b07a345232c09691655156067ca6ed4b4ee8cd9c5442cdb1f28536c9762d8b",
+    "runs/iteration1808-c174-inventory/inventory.json": "2fcd6d76c91f78140970e460ad7382842753c6de5282d26258ec5fd3739d1f1a",
+    "runs/iteration1808-c174-inventory/observe/sitecustomize.py": "50a3bdb50993697514db56df373d8531de7bdf4b47f47efc5da91e02fd519bc0",
+    "runs/iteration1808-c174-inventory/run.py": "031eee84554ae8cc2e27d1cda3983455cc3a38792b9ce600cd80d9b9ccfc4861",
+    "runs/iteration1808-c174-inventory/verify.py": "d4e1c217221b3e0918d63ef326fbbbd72ea01b955f310c425619318011473123",
+    "runs/iteration1808-c174-inventory/manifest.json": "6200bc3197c28b17d218381d5cefe0c58a88f4f671ad0ba0fd6d3fa5d0dc20b7",
+    "runs/iteration1808-c174-inventory/verify.json": "1edd0840bdc41719a8a1325d543898d9f80bac9fcee3aedc9656963ff8924445",
+    "runs/iteration1808-c174-inventory/controls.json": "b54339ac4a5ad9d4040af4d0229b613d6fcd25b254ab972ba8a93bb1bc6df71e"
+  },
+  "next_step": "1809 independently re-verifies the capture and closes residual classification; review by 1810",
+  "desktop_required": false,
+  "limits": [
+    "PORT_ONLY; consumer bytes are covered by the product-argument digests at the evaluation call site plus declared immutable-source pre/post equality; observer reads are labelled separately from product reads."
+  ]
+}
