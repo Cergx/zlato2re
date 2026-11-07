@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "status": "prepared_not_ready",
+  "transition_id": "RE-C180-r3-to-RE-C181",
+  "closed_cycle": "RE-C180",
+  "next_cycle": "RE-C181",
+  "recorded_utc": "2026-11-07T23:25:14.440801+00:00",
+  "source_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "2b15b679872e1cb3de95492593ca62294044dbffede36f94ae1670d85900385b",
+    "AUTONOMOUS_RE_REPORTS.md": "cedcd1baa859dc68d03155d51bbec556cb785a4f9fc5b4e87e281c81374da7d4",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "1216ff077d8aa838f2ef58056426b714c5067cc7df3631c8e1d5470b8735797e",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "bcf8b1a0bf24feea9ff8b1ad46389d693cff7944386cde43a00883a7682eabd7",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "180f4cd6537ec1f43759891182a42b24caaf0b6f3230abcdba8257440742f07a"
+  },
+  "archives": {
+    "task-plan-r3.md": "2b15b679872e1cb3de95492593ca62294044dbffede36f94ae1670d85900385b",
+    "iteration-reports.md": "cedcd1baa859dc68d03155d51bbec556cb785a4f9fc5b4e87e281c81374da7d4",
+    "global-plan-before-close.md": "1216ff077d8aa838f2ef58056426b714c5067cc7df3631c8e1d5470b8735797e",
+    "user-actions-before-close.md": "bcf8b1a0bf24feea9ff8b1ad46389d693cff7944386cde43a00883a7682eabd7"
+  },
+  "closure_path": "reviews/archive/RE-C180/closure.json",
+  "closure_sha256": "2a69771c92420454d0b99f326fd125a38982f78f5b2092f3fa5d98939e228a70",
+  "accounting": {
+    "starts": [
+      1836,
+      1837,
+      1838,
+      1839,
+      1840
+    ],
+    "all_outcomes": "completed",
+    "recorded_late": [
+      1837,
+      1838
+    ]
+  },
+  "instructions": "Prepared genuine close; parent must not continue until ready receipt, authentic bridge, verify-transition, STATE alignment, activation and required C180 reporter acknowledged. No new begin."
+}

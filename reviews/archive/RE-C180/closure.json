@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C180",
+  "final_revision": 3,
+  "status": "completed",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1835,
+  "review_baseline": 1839,
+  "review_budget": 2,
+  "iteration_range": [
+    1836,
+    1840
+  ],
+  "cycle_started_iterations": 5,
+  "counted_iterations": 5,
+  "cycle_started_iteration_ids": [
+    1836,
+    1837,
+    1838,
+    1839,
+    1840
+  ],
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1840
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 5,
+  "durable_starts": [
+    {
+      "iteration": 1836,
+      "iteration_id": "Iteration1836",
+      "cycle_id": "RE-C180",
+      "started_utc": "2026-11-07T22:47:44.084365+00:00"
+    },
+    {
+      "iteration": 1837,
+      "iteration_id": "Iteration1837",
+      "cycle_id": "RE-C180",
+      "started_utc": "2026-11-07T23:00:46.46Z",
+      "recorded_late": true,
+      "note": "started after the protocol begin step was omitted; the work was performed in this iteration and the durable start is recorded now, counted normally"
+    },
+    {
+      "iteration": 1838,
+      "iteration_id": "Iteration1838",
+      "cycle_id": "RE-C180",
+      "started_utc": "2026-11-07T23:04:25.25Z",
+      "recorded_late": true,
+      "note": "SECOND occurrence in C180: the harness work ran before the protocol begin step; the durable start is recorded now and the iteration is counted normally"
+    },
+    {
+      "iteration": 1839,
+      "iteration_id": "Iteration1839",
+      "cycle_id": "RE-C180",
+      "started_utc": "2026-11-07T23:11:23.712332+00:00"
+    },
+    {
+      "iteration": 1840,
+      "iteration_id": "Iteration1840",
+      "cycle_id": "RE-C180",
+      "started_utc": "2026-11-07T23:19:55.470449+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1836,
+      "iteration_id": "Iteration1836",
+      "cycle_id": "RE-C180",
+      "outcome": "completed",
+      "body_sha256": "0508b2f0b639085512c2301150522ecfa4db61e6c4656a8b76b93c69cfd46329"
+    },
+    {
+      "iteration": 1837,
+      "iteration_id": "Iteration1837",
+      "cycle_id": "RE-C180",
+      "outcome": "completed",
+      "body_sha256": "6328bc26efc8ce30e06f8f8b2351184406712873cf205248e704d5a78fb0f047"
+    },
+    {
+      "iteration": 1838,
+      "iteration_id": "Iteration1838",
+      "cycle_id": "RE-C180",
+      "outcome": "completed",
+      "body_sha256": "5abb18b4ea3d6ab72834ebdb82f5186cabec690fc602194396dce2b5d81d5148"
+    },
+    {
+      "iteration": 1839,
+      "iteration_id": "Iteration1839",
+      "cycle_id": "RE-C180",
+      "outcome": "completed",
+      "body_sha256": "7fd69f7681ae20dc36a0f4d38a64a81fec7a143e41a24649a55ccfda60c49b2e"
+    },
+    {
+      "iteration": 1840,
+      "iteration_id": "Iteration1840",
+      "cycle_id": "RE-C180",
+      "outcome": "completed",
+      "body_sha256": "c6e1ac53a3e45d8df86abbde05e005c2b07d150af6c85a09e0c3a7d53eddaead"
+    }
+  ],
+  "accepted_groups": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "partial_groups": [],
+  "unmet_groups": [],
+  "outcome": "Completed bounded PORT_ONLY live-order Load admission: ordinary current/noncurrent authored orders refuse before checkpoint reads with whole declared model/files unchanged; explicit Restart discard, reached read fault/exact restore/identical retry, order-free resume and fresh authored ordering in one canonical stdin child. Not order persistence or native AI/save parity.",
+  "review_path": "reviews/review-RE-C180-r3.md",
+  "next_cycle": "RE-C181",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED"
+}

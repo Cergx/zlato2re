@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-11-07T23:16:11.875421+00:00",
+  "cycle_id": "RE-C180",
+  "reviewed_revision": 2,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "method": "Read-only retained source/artifact/JSON inspection and hashing; no product/harness/test/build execution.",
+  "canonical_run": {
+    "path": "runs/iteration1837-c180-load-child",
+    "pid": 19340,
+    "returncode": 0,
+    "stdout_sha256": "a4aa3f19e25b369666a559c22b6ddba2563831a5aedd8e476ac403c1f03821d1",
+    "proof_sha256": "57879c9589ce0fbd8794d4feda441e3a2cd4b6c4b02dea01731c0c8d46bca985",
+    "rows_total": 27,
+    "boundary_restoration_rows": 26,
+    "receiver_ids": [
+      1712727135232
+    ],
+    "all_26_boundary_rows_live": true,
+    "summary_has_live_flag": false,
+    "constructions": 2,
+    "sink_installed": true,
+    "sink_error": null,
+    "checkpoint_bytes": 964,
+    "checkpoint_sha256": "0c7f284d50240743ee91fa76127623d2a925dbd3bfbe58ba472b63dde452168f"
+  },
+  "independent_pairs": [
+    {
+      "before_index": 7,
+      "after_index": 8,
+      "snapshot_equal": true,
+      "files_equal": true
+    },
+    {
+      "before_index": 12,
+      "after_index": 13,
+      "snapshot_equal": true,
+      "files_equal": true
+    },
+    {
+      "before_index": 16,
+      "after_index": 17,
+      "snapshot_equal": true,
+      "files_equal": true
+    },
+    {
+      "before_index": 16,
+      "after_index": 18,
+      "snapshot_equal": true,
+      "files_equal": true
+    }
+  ],
+  "declared_snapshot_keys": [
+    "checkpoint_path",
+    "closed_view",
+    "committed",
+    "delivery",
+    "entry_point",
+    "identity",
+    "invocation_identity",
+    "last_reply",
+    "level",
+    "live_item_counts",
+    "owner",
+    "party",
+    "party_result",
+    "policy_result",
+    "policy_state",
+    "presentation",
+    "published",
+    "quest_requests",
+    "resumed",
+    "script_owners",
+    "session_inputs",
+    "target",
+    "view"
+  ],
+  "missing_required_fields": [
+    "rows",
+    "counts",
+    "last_clear_header",
+    "trade_preview"
+  ],
+  "structural_sets_supported": false,
+  "retained_verifier_asserts_current_noncurrent_pairs": false,
+  "retained_verifier_report": {
+    "passed": 31,
+    "failures": 0,
+    "rerun_by_reviewer": false
+  },
+  "mutation_artifacts": {
+    "cited_observer_mutations_json_exists": false,
+    "guard_bypass_metadata_exists": true,
+    "restore_disarm_wrong_object_raw_results": "not retained at supplied canonical path; reported counts only"
+  },
+  "harness_pins_match_current": true,
+  "product_source_pins_match_current": true,
+  "stream_pins_match_current": {
+    "stdin": true,
+    "stdout": true,
+    "stderr": true
+  },
+  "verification": {
+    "verbatim_archives_verified": true,
+    "canonical_start_report_suffix_preserved": true,
+    "original_acceptance_section_byte_identical": true,
+    "history_prior_bytes_preserved": true,
+    "state_and_workflow_status_and_loop_unchanged": true,
+    "preserved_iterations": [
+      1836,
+      1837,
+      1838,
+      1839
+    ],
+    "recorded_late_iterations": [
+      1837,
+      1838
+    ]
+  },
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C180/task-plan-r2.md",
+      "sha256": "e0ae7ba997302fb5865bd66793ee6bb12b9c94c50fcadf3cbe872a9d6c8877ad"
+    },
+    {
+      "path": "reviews/archive/RE-C180/iteration-reports-before-r3.md",
+      "sha256": "f73a5dffb7a356283bf60eeb31d9e02c28344f3f918e6cb4e78e006d270608bb"
+    },
+    {
+      "path": "reviews/archive/RE-C180/global-plan-before-r3.md",
+      "sha256": "0d51dad8b88e7d31eb18f4ffeaceaff2666c8c2093d9e172fbed50923a56f9d9"
+    },
+    {
+      "path": "reviews/archive/RE-C180/user-actions-before-r3.md",
+      "sha256": "80ccc20f8508ae8f505685cb40dfbe85cdc6f55177468a1533046c7b23886ed9"
+    }
+  ],
+  "original_owner_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "e0ae7ba997302fb5865bd66793ee6bb12b9c94c50fcadf3cbe872a9d6c8877ad",
+    "AUTONOMOUS_RE_REPORTS.md": "f73a5dffb7a356283bf60eeb31d9e02c28344f3f918e6cb4e78e006d270608bb",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "0d51dad8b88e7d31eb18f4ffeaceaff2666c8c2093d9e172fbed50923a56f9d9",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "80ccc20f8508ae8f505685cb40dfbe85cdc6f55177468a1533046c7b23886ed9",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "15784f98630c712ab5f6bbb5f110a930e63f94b1c8afd8cf1156e5eb5fee37e5",
+    "AUTONOMOUS_RE_STATE.md": "3814989f39781d90bd9f4e2385c97086bacefbf1fa47ace93af787a3bfd402a2",
+    "reviews/workflow-status.json": "413fbbe6a8dff23bc8682d6b3fcd444c2d0ea596757e91331f84b8f65a049771",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74"
+  },
+  "next_plan_sha256": "2b15b679872e1cb3de95492593ca62294044dbffede36f94ae1670d85900385b",
+  "global_plan_sha256": "1216ff077d8aa838f2ef58056426b714c5067cc7df3631c8e1d5470b8735797e",
+  "reports_sha256": "31ac39a7c418e21c195fd576f86d93a5b267769253071b13c326ea7859776e26",
+  "user_actions_sha256": "bcf8b1a0bf24feea9ff8b1ad46389d693cff7944386cde43a00883a7682eabd7",
+  "global_history_sha256": "180f4cd6537ec1f43759891182a42b24caaf0b6f3230abcdba8257440742f07a",
+  "review_path": "reviews/review-RE-C180-r2.md",
+  "review_sha256": "285d5f33f47101dce151d42d87e7e501bfd0608941c80159009190f9156a899e"
+}

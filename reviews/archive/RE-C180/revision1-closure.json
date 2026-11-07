@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C180",
+  "revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "baseline_iteration": 1835,
+  "review_baseline": 1835,
+  "superseded_interval_budget": 3,
+  "interval_started_iterations": [
+    1836,
+    1837,
+    1838
+  ],
+  "preserved_iterations": [
+    1836,
+    1837,
+    1838
+  ],
+  "recorded_late_iterations": [
+    1837,
+    1838
+  ],
+  "iteration_range": [
+    1836,
+    1838
+  ],
+  "counted_iterations": 3,
+  "outcomes": {
+    "completed": [
+      1836,
+      1837,
+      1838
+    ]
+  },
+  "next_review_baseline": 1838,
+  "next_review_budget": 2,
+  "remaining_ceiling_starts": 7,
+  "review_path": "reviews/review-RE-C180-r1.md",
+  "reason": "Post-Restart observer follows discarded sibling, invalidating live model fault/retry proof; original finite envelope identities also incomplete.",
+  "recorded_utc": "2026-11-07T23:07:43.171488+00:00"
+}

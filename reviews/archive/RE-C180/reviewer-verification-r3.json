@@ -1,0 +1,267 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C180",
+  "revision": 3,
+  "recorded_utc": "2026-11-07T23:25:14.440801+00:00",
+  "method": "Independent read-only retained artifact/source inspection and byte hashing; no product/test/build/research/native run. Role/execution verification belongs to parent bridge.",
+  "canonical": {
+    "pid": 21492,
+    "returncode": 0,
+    "stderr_bytes": 0,
+    "proof_rows": 27,
+    "boundary_restoration_rows": 26,
+    "snapshot_keys": [
+      "checkpoint_path",
+      "closed_view",
+      "committed",
+      "counts",
+      "delivery",
+      "entry_point",
+      "identity",
+      "invocation_identity",
+      "last_clear_header",
+      "last_reply",
+      "level",
+      "live_item_counts",
+      "owner",
+      "party",
+      "party_result",
+      "policy_result",
+      "policy_state",
+      "presentation",
+      "published",
+      "quest_requests",
+      "resumed",
+      "rows",
+      "script_owners",
+      "session_inputs",
+      "target",
+      "trade_preview",
+      "view"
+    ],
+    "snapshots_have_27_keys": true,
+    "receiver_id": 2696721536000,
+    "constructions": [
+      1,
+      2
+    ],
+    "ordered_transitions": {
+      "restored": 18,
+      "resumed_order_free": 19,
+      "fresh_order": 23
+    },
+    "same_fault_retry_commands": true,
+    "checkpoint_readback_join": true,
+    "immediate_pairs": [
+      {
+        "before": 7,
+        "after": 8,
+        "model_equal": true,
+        "files_equal": true
+      },
+      {
+        "before": 12,
+        "after": 13,
+        "model_equal": true,
+        "files_equal": true
+      },
+      {
+        "before": 16,
+        "after": 17,
+        "model_equal": true,
+        "files_equal": true
+      },
+      {
+        "before": 16,
+        "after": 18,
+        "model_equal": true,
+        "files_equal": true
+      }
+    ],
+    "current_pins_match_recorded": true,
+    "canonical_stream_hashes_match_manifest": true,
+    "both_sinks_pinned": true,
+    "sink_installed": true,
+    "sink_error": null,
+    "desktop": {
+      "child_attempts": [],
+      "child_attempt_count": 0,
+      "child_log": "C:\\re\\zlato2re\\runs\\iteration1837-c180-load-child\\desktop.attempts.jsonl",
+      "after_run_returncode": 0,
+      "after_run_guarded": true,
+      "after_run_log": "C:\\re\\zlato2re\\runs\\iteration1837-c180-load-child\\desktop.after-run.jsonl"
+    },
+    "retained_verifier": {
+      "passed": 31,
+      "failures": 0
+    }
+  },
+  "mutations": [
+    {
+      "name": "guard_bypass",
+      "child": {
+        "pid": 10748,
+        "returncode": 0,
+        "stderr_bytes": 0
+      },
+      "failures": 8,
+      "failed": [
+        "refusal_before_removal_with_current_order",
+        "refusal_events_before_restart",
+        "save_refusal_matches_load_refusal",
+        "load_accepted_after_restart",
+        "reader_untouched_before_restart",
+        "restore_precedes_the_identical_retry",
+        "retry_succeeds_once_after_the_fault",
+        "current_and_noncurrent_refusals_preserve_the_pair"
+      ],
+      "proof_rows": 27,
+      "raw_stdout_join": true,
+      "instrument_identity": {
+        "original": {
+          "bytes": 67187,
+          "sha256": "542078279fb27706efd1c90fc7b9ca92466cdf597e40ac212ca64f9f0f2880cb"
+        },
+        "mutated": {
+          "bytes": 65421,
+          "sha256": "d5f3a9b69c7f91b6c2bdc754ced365f1c8c2ae57277feabe3b0d118bd82e7bc4"
+        },
+        "restored": {
+          "bytes": 67187,
+          "sha256": "542078279fb27706efd1c90fc7b9ca92466cdf597e40ac212ca64f9f0f2880cb"
+        },
+        "restored_identical": true
+      },
+      "artifacts": {
+        "mutation-guard_bypass-child.out": "d15462ce1b280e271ad26afa5289995828921cc9058b752c8f23e5e09efc1e24",
+        "mutation-guard_bypass-proof.jsonl": "70ada8f64f0c35925667a5f2948719c6b250bb90f305c3484ddde7769b6a7f07",
+        "mutation-guard_bypass-verify.json": "00857305b90a26b4d2fd7e0ed46bf4db67e7bf90122a91aaa00e5e7ff546284e"
+      },
+      "current_target_matches_restored": true
+    },
+    {
+      "name": "restore_disarm",
+      "child": {
+        "pid": 20296,
+        "returncode": 0,
+        "stderr_bytes": 0
+      },
+      "failures": 5,
+      "failed": [
+        "callable_restored_exactly",
+        "restore_precedes_the_identical_retry",
+        "model_equal_across_the_refusal",
+        "files_equal_across_the_refusal",
+        "sequence_is_resumed_then_fresh_order"
+      ],
+      "proof_rows": 26,
+      "raw_stdout_join": true,
+      "instrument_identity": {
+        "original": {
+          "bytes": 10843,
+          "sha256": "7fd05165d67c2ba53f9a308b13a91c9d14afc081ce114c42c7d886ab125a71ec"
+        },
+        "mutated": {
+          "bytes": 10544,
+          "sha256": "41a9a81c5f0f1bce1ac49115dfe8db211df6c8e24b4acad083b16cb379b01ce0"
+        },
+        "restored": {
+          "bytes": 10843,
+          "sha256": "7fd05165d67c2ba53f9a308b13a91c9d14afc081ce114c42c7d886ab125a71ec"
+        },
+        "restored_identical": true
+      },
+      "artifacts": {
+        "mutation-restore_disarm-child.out": "7b8bd6c731ab2bcd710851c80b09d80d8df8680d18018d29aac7d2325e428c64",
+        "mutation-restore_disarm-proof.jsonl": "8ab29bad04282226dd3e1a6519542869366aecf685e5f3d45c60a2e49fac0f78",
+        "mutation-restore_disarm-verify.json": "04c16ea820f131647c46c5e4f997d0fc7f1783ea6fb8ae8b49353c5931f710b7"
+      },
+      "current_target_matches_restored": true
+    },
+    {
+      "name": "wrong_object_binding",
+      "child": {
+        "pid": 16608,
+        "returncode": 0,
+        "stderr_bytes": 0
+      },
+      "failures": 2,
+      "failed": [
+        "observer_bound_to_the_live_receiver",
+        "sequence_is_resumed_then_fresh_order"
+      ],
+      "proof_rows": 27,
+      "raw_stdout_join": true,
+      "instrument_identity": {
+        "original": {
+          "bytes": 10843,
+          "sha256": "7fd05165d67c2ba53f9a308b13a91c9d14afc081ce114c42c7d886ab125a71ec"
+        },
+        "mutated": {
+          "bytes": 10685,
+          "sha256": "36ad6ad4ec3f9512e5a53dbf61f8e220b78a7a45f57a5d7e70f234903e29bf74"
+        },
+        "restored": {
+          "bytes": 10843,
+          "sha256": "7fd05165d67c2ba53f9a308b13a91c9d14afc081ce114c42c7d886ab125a71ec"
+        },
+        "restored_identical": true
+      },
+      "artifacts": {
+        "mutation-wrong_object_binding-child.out": "9d1ac06acd2ece8001055f4ee8e4649d944e0e831239316d0dde1efda8ba41d2",
+        "mutation-wrong_object_binding-proof.jsonl": "7dd45fe90f0ed53d1100553ac718339f264bc8369f00ec1693081b0dc5198f16",
+        "mutation-wrong_object_binding-verify.json": "50bc003a7ab1464b168a2be1d67aeb5581be9050cc32d67205307221a6696241"
+      },
+      "current_target_matches_restored": true
+    }
+  ],
+  "canonical_body_hash_checks_universal_newlines": [
+    {
+      "iteration": 1836,
+      "declared": "0508b2f0b639085512c2301150522ecfa4db61e6c4656a8b76b93c69cfd46329",
+      "normalized_body_matches": true
+    },
+    {
+      "iteration": 1837,
+      "declared": "6328bc26efc8ce30e06f8f8b2351184406712873cf205248e704d5a78fb0f047",
+      "normalized_body_matches": true
+    },
+    {
+      "iteration": 1838,
+      "declared": "5abb18b4ea3d6ab72834ebdb82f5186cabec690fc602194396dce2b5d81d5148",
+      "normalized_body_matches": true
+    },
+    {
+      "iteration": 1839,
+      "declared": "7fd69f7681ae20dc36a0f4d38a64a81fec7a143e41a24649a55ccfda60c49b2e",
+      "normalized_body_matches": true
+    },
+    {
+      "iteration": 1840,
+      "declared": "c6e1ac53a3e45d8df86abbde05e005c2b07d150af6c85a09e0c3a7d53eddaead",
+      "normalized_body_matches": true
+    }
+  ],
+  "archives_byte_identical": {
+    "task-plan-r3.md": true,
+    "iteration-reports.md": true,
+    "global-plan-before-close.md": true,
+    "user-actions-before-close.md": true
+  },
+  "history_preexisting_bytes_preserved": true,
+  "global_unrelated_lines_preserved": true,
+  "accepted_groups": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "limits": [
+    "PORT_ONLY lifecycle, no order persistence/native AI/save/LIFE parity/C171 acceptance.",
+    "Three declared mutations, not a fault campaign; restore-disarm missing-row failures not corruption discrimination.",
+    "13 mutation files include summary; nine raw copies are stdout/proof/verifier, not full mutation manifests.",
+    "Frozen accepted run; clean deletes other unwhitelisted files, mutations script does not preserve canonical automatically."
+  ],
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED"
+}

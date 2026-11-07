@@ -1,0 +1,41 @@
+{
+  "iteration": 1840,
+  "cycle_id": "RE-C180",
+  "revision": 3,
+  "kind": "supplement: the r3 review's two counting corrections to iteration 1840's evidence",
+  "recorded_utc": "2026-11-08T03:30:00Z",
+  "state_integrity": {"recorded_at_iteration": 1840},
+  "status": "REPORTED",
+  "corrections": [
+    {
+      "reviewer_point": "the earlier 24-key snapshot description plus four additions does not imply 28 current fields",
+      "accepted": true,
+      "actual": "the current declared snapshot population is 27 keys, verified directly from the summary row",
+      "my_evidence_said": "27 keys - which was right; the correction guards against reading my '24 + 4' narrative as 28"
+    },
+    {
+      "reviewer_point": "the mutation population is 13 files INCLUDING mutation-summary.json",
+      "accepted": true,
+      "actual": "13 = three mutation-<name>.json records + nine raw copies (child.out, proof.jsonl, verify.json per mutation) + mutation-summary.json",
+      "my_evidence_said": "'13 mutation-* files (three records plus nine raw copies)' which omitted the summary from the description; the count was right and the composition was incomplete"
+    },
+    {
+      "reviewer_point": "copied raw streams are stdout, proof and verifier; stderr and exit are metadata, not separately retained mutation manifests",
+      "accepted": true,
+      "consequence": "the retained mutation evidence covers those three artifacts plus exit/pid metadata inside the record; it is not a full child manifest per mutation"
+    },
+    {
+      "reviewer_point": "clean() now preserves mutation-* and observe/ but still deletes other unwhitelisted artifacts, and mutations.py does not itself preserve canonical artifacts despite its docstring",
+      "accepted": true,
+      "consequence": "the docstring overstates the guarantee. clean() preserves the declared names only, and the canonical run was regenerated after the mutations finished rather than preserved by mutations.py"
+    }
+  ],
+  "operator_guidance_carried_forward": [
+    "do not rerun clean() or mutations.py against this accepted unique run; freeze the identities",
+    "begin the durable start marker before substantive work",
+    "preserve unique proof before any cleanup step"
+  ],
+  "limits": ["No new claim; this file only records the counting corrections so the accepted evidence is not overstated."],
+  "change_hashes": {},
+  "desktop_required": false
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C180",
+  "revision": 2,
+  "successor_revision": 3,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "baseline_iteration": 1835,
+  "review_baseline": 1838,
+  "superseded_interval_budget": 2,
+  "interval_started_iterations": [
+    1839
+  ],
+  "preserved_iterations": [
+    1836,
+    1837,
+    1838,
+    1839
+  ],
+  "recorded_late_iterations": [
+    1837,
+    1838
+  ],
+  "iteration_range": [
+    1836,
+    1839
+  ],
+  "counted_iterations": 4,
+  "outcomes": {
+    "completed": [
+      1836,
+      1837,
+      1838,
+      1839
+    ]
+  },
+  "next_review_baseline": 1839,
+  "next_review_budget": 2,
+  "remaining_ceiling_starts": 6,
+  "review_path": "reviews/review-RE-C180-r2.md",
+  "reason": "Live receiver repair supported; explicit full finite model/structural-set requirements still omitted and cited observer-mutations.json absent. Same outcome, one joined proof correction.",
+  "recorded_utc": "2026-11-07T23:16:11.875421+00:00"
+}

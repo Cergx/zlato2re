@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "kind": "strategist_read_only_artifact_review",
+  "cycle_id": "RE-C180",
+  "revision": 1,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "review_path": "reviews/review-RE-C180-r1.md",
+  "review_sha256": "575547a4182f2eb7d9cb643ef673495479d42f7880997327bcde73a9e29b93a2",
+  "canonical_child": {
+    "pid": 17044,
+    "exit": 0,
+    "stdout_bytes": 6571,
+    "stderr_bytes": 0
+  },
+  "retained_artifact_hashes": {
+    "run.py": "b0dcfb57d8eaef59dc978e90d863a55ab55ecdf9eb54359b647f15f3235a6cf5",
+    "verify.py": "972a51feb1a20314a2c42bee9a9bdea45be28cb8538a746061c4f9e0b76f531f",
+    "verify.json": "d1a22070a72f932437c1468ce9f56c695043334060656de0d821060a1c6e7df4",
+    "manifest.json": "33ae4aa23f2a54d6fa75ee55dd29d4d86808fa395c1e14fc428021903ec63cf7",
+    "proof.jsonl": "b7d59567d15bd79b59058edcb9ac7ef8dee7c8c0352c94e517c47c16d9d7f46d",
+    "child.out": "feee30e23c8c1b801912413a595b157326f6e35e243b231f7b03458e2a992d5e",
+    "child.in": "a338957d8642c2ec658d06f1cbbe2a59c6832880b6675ba608dff495ddcea0c9",
+    "child.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bypass.json": "ec8379d733ab80ab1970f58b61b8f3ba8321cfade2022e6627033274d699908d",
+    "state.sav.json": "0c7f284d50240743ee91fa76127623d2a925dbd3bfbe58ba472b63dde452168f",
+    "observe/sitecustomize.py": "9130e9be66a46b9ea3c76ee59b4bd9c6a859f7f3ea63e2e1ab3b885bb70be239"
+  },
+  "stream_and_proof_hashes_match_manifest": true,
+  "manifest_before_after_equal": true,
+  "current_product_source_mismatches": [],
+  "adjacent_pairs": [
+    {
+      "label": "current-order load",
+      "command_index": 8,
+      "next_command": "open",
+      "snapshot_equal": true,
+      "files_equal": true,
+      "snapshot_fields": 23,
+      "proof_limit": "24-field projection; omissions named in review"
+    },
+    {
+      "label": "noncurrent-order load",
+      "command_index": 13,
+      "next_command": "save",
+      "snapshot_equal": true,
+      "files_equal": true,
+      "snapshot_fields": 23,
+      "proof_limit": "24-field projection; omissions named in review"
+    },
+    {
+      "label": "stored-order save",
+      "command_index": 14,
+      "next_command": "restart",
+      "snapshot_equal": true,
+      "files_equal": true,
+      "snapshot_fields": 23,
+      "proof_limit": "24-field projection; omissions named in review"
+    },
+    {
+      "label": "post-discard fault (WRONG OBJECT)",
+      "command_index": 17,
+      "next_command": "load runs/iteration1837-c180-load-child/state.sav.json",
+      "snapshot_equal": true,
+      "files_equal": true,
+      "snapshot_fields": 23,
+      "proof_limit": "abandoned Restart sibling"
+    }
+  ],
+  "post_restart_observed_projection": [
+    {
+      "command_index": 16,
+      "command": "dismiss",
+      "observed_view": 886,
+      "observed_resumed": false,
+      "observed_policy_state": {
+        "flags": {},
+        "policies": {}
+      }
+    },
+    {
+      "command_index": 17,
+      "command": "load runs/iteration1837-c180-load-child/state.sav.json",
+      "observed_view": 886,
+      "observed_resumed": false,
+      "observed_policy_state": {
+        "flags": {},
+        "policies": {}
+      }
+    },
+    {
+      "command_index": 18,
+      "command": "load runs/iteration1837-c180-load-child/state.sav.json",
+      "observed_view": 886,
+      "observed_resumed": false,
+      "observed_policy_state": {
+        "flags": {},
+        "policies": {}
+      }
+    },
+    {
+      "command_index": 19,
+      "command": "party",
+      "observed_view": 886,
+      "observed_resumed": false,
+      "observed_policy_state": {
+        "flags": {},
+        "policies": {}
+      }
+    },
+    {
+      "command_index": 20,
+      "command": "open",
+      "observed_view": 886,
+      "observed_resumed": false,
+      "observed_policy_state": {
+        "flags": {},
+        "policies": {}
+      }
+    },
+    {
+      "command_index": 21,
+      "command": "4391",
+      "observed_view": 886,
+      "observed_resumed": false,
+      "observed_policy_state": {
+        "flags": {},
+        "policies": {}
+      }
+    },
+    {
+      "command_index": 22,
+      "command": "4462",
+      "observed_view": 886,
+      "observed_resumed": false,
+      "observed_policy_state": {
+        "flags": {},
+        "policies": {}
+      }
+    },
+    {
+      "command_index": 23,
+      "command": "568",
+      "observed_view": 886,
+      "observed_resumed": false,
+      "observed_policy_state": {
+        "flags": {},
+        "policies": {}
+      }
+    },
+    {
+      "command_index": 24,
+      "command": "party",
+      "observed_view": 886,
+      "observed_resumed": false,
+      "observed_policy_state": {
+        "flags": {},
+        "policies": {}
+      }
+    },
+    {
+      "command_index": 25,
+      "command": "quit",
+      "observed_view": 886,
+      "observed_resumed": false,
+      "observed_policy_state": {
+        "flags": {},
+        "policies": {}
+      }
+    }
+  ],
+  "decisive_source_chain": {
+    "observer": "observed_init unconditionally replaces STATE.session, lines58–61",
+    "restart": "fresh=PlacedSession lines974–978; original self receives copied fields lines988–1008",
+    "resume": "companion branch sets original self.resumed=True at923",
+    "contradiction": "observed view886 after dismiss and resumed:false/policies empty after real successful load/fresh order"
+  },
+  "original_acceptance_groups_unchanged": true,
+  "canonical_start_report_suffix_byte_identical": true,
+  "historical_suffix_byte_identical": true,
+  "state_and_workflow_status_unchanged": true,
+  "verbatim_archives_verified": true,
+  "reported_tests_not_rerun": true,
+  "reviewer_game_tests_builds_or_research_launched": false,
+  "report_reset": false,
+  "reporter_required": false,
+  "next_review_budget": 2,
+  "next_review_baseline": 1838,
+  "recorded_utc": "2026-11-07T23:10:32.349394+00:00"
+}
