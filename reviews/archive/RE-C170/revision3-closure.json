@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C170",
+  "superseded_revision": 3,
+  "successor_revision": 4,
+  "status": "superseded_revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1764,
+  "old_review_baseline": 1770,
+  "review_baseline": 1772,
+  "old_review_budget": 2,
+  "review_budget": 2,
+  "cycle_hard_max": 10,
+  "cycle_started_iterations": 8,
+  "cycle_started_iteration_ids": [
+    1765,
+    1766,
+    1767,
+    1768,
+    1769,
+    1770,
+    1771,
+    1772
+  ],
+  "iteration_range": [
+    1765,
+    1772
+  ],
+  "old_interval_iterations": 2,
+  "old_interval_iteration_ids": [
+    1771,
+    1772
+  ],
+  "new_interval_iterations": 0,
+  "durable_starts": [
+    {
+      "iteration": 1765,
+      "iteration_id": "Iteration1765",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T05:55:45.205321+00:00"
+    },
+    {
+      "iteration": 1766,
+      "iteration_id": "Iteration1766",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T06:58:30.758556+00:00"
+    },
+    {
+      "iteration": 1767,
+      "iteration_id": "Iteration1767",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T07:08:48.494456+00:00"
+    },
+    {
+      "iteration": 1768,
+      "iteration_id": "Iteration1768",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T07:12:57.577491+00:00"
+    },
+    {
+      "iteration": 1769,
+      "iteration_id": "Iteration1769",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T07:23:32.609893+00:00"
+    },
+    {
+      "iteration": 1770,
+      "iteration_id": "Iteration1770",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T07:32:21.634662+00:00"
+    },
+    {
+      "iteration": 1771,
+      "iteration_id": "Iteration1771",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T07:45:13.256506+00:00"
+    },
+    {
+      "iteration": 1772,
+      "iteration_id": "Iteration1772",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T07:50:56.590882+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1765,
+      "iteration_id": "Iteration1765",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "b2fcf6ffb344a9642c77db121edd56de57afa79839c8bfd38a648133a19d6c58"
+    },
+    {
+      "iteration": 1766,
+      "iteration_id": "Iteration1766",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "f6899b1e8efcd525c56cebed79f0fee21061d60d9127638a81bef85c2e7e7c8d"
+    },
+    {
+      "iteration": 1767,
+      "iteration_id": "Iteration1767",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "a048c9e5c0e17c8b938ef444baf200a8c92d0cd6c286b44d6d5e1bec4300130a"
+    },
+    {
+      "iteration": 1768,
+      "iteration_id": "Iteration1768",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "046f915b4f4d389706791f6118503faca3eb905082dcac1a3db5d42db9773544"
+    },
+    {
+      "iteration": 1769,
+      "iteration_id": "Iteration1769",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "171ae5714c24f142f0176ae987d740829f4c0422d4337029c8bf968f8c2b4f33"
+    },
+    {
+      "iteration": 1770,
+      "iteration_id": "Iteration1770",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "1c2ed25f1186bb9cf32246d52d5136b23ae6debb08e5649d73a93ddc88e6901f"
+    },
+    {
+      "iteration": 1771,
+      "iteration_id": "Iteration1771",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "f71f9d3a2eec5bd9d8b3bb4cb27a96358c48a8db7f68f6afa8764cd355b4511e"
+    },
+    {
+      "iteration": 1772,
+      "iteration_id": "Iteration1772",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "19e70140383a6a7f24a149695521f5b8a4c584123d1707bd756aaf2fc03b41c8"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C170/task-plan-r3.md",
+      "sha256": "deecc69f7760e0fbd8d705a5a05e044ab56fa8d51362b33802e60b52c215263a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C170/iteration-reports-before-r4.md",
+      "sha256": "dfbf0200cf45e35f69f614cd0706e8345d2d34a889ee2edef1dcfd810d9037d2"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C170/global-plan-before-r4.md",
+      "sha256": "51067ae62c753e5f76ce0f55abe56d217497ead971488177fe251c49b46d7f90"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C170/user-actions-before-r4.md",
+      "sha256": "aa1732470a09ef24f28aac4869fe16d99f57f175b34935839f84585a75a506cb"
+    }
+  ],
+  "review_path": "reviews/review-RE-C170-r3.md",
+  "review_sha256": "1c007581a4566639d03b977a884be1dde9b71be26a732b6517627f7b6774448f",
+  "remaining": "Original immediate actual-command whole model/existing-checkpoint pairs, earned/restored-owner held-loop recovery/raw output, and complete attributable finite consumed identity/sink/module/environment envelope. Ordering of real callable restoration before retry is now supported.",
+  "report_reset": false,
+  "reporter_required": false,
+  "recorded_utc": "2026-11-07T07:56:20.703711+00:00"
+}

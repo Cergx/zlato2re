@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C170",
+  "review_revision": 3,
+  "recorded_utc": "2026-11-07T07:58:48.385556+00:00",
+  "method": "Offline byte/hash/accounting inspection; no product/test/game execution. Ready receipt is separately checked with re_workflow verify-revision after writing it.",
+  "canonical_report_body_hashes_verified": [
+    {
+      "iteration": 1765,
+      "iteration_id": "Iteration1765",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "b2fcf6ffb344a9642c77db121edd56de57afa79839c8bfd38a648133a19d6c58"
+    },
+    {
+      "iteration": 1766,
+      "iteration_id": "Iteration1766",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "f6899b1e8efcd525c56cebed79f0fee21061d60d9127638a81bef85c2e7e7c8d"
+    },
+    {
+      "iteration": 1767,
+      "iteration_id": "Iteration1767",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "a048c9e5c0e17c8b938ef444baf200a8c92d0cd6c286b44d6d5e1bec4300130a"
+    },
+    {
+      "iteration": 1768,
+      "iteration_id": "Iteration1768",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "046f915b4f4d389706791f6118503faca3eb905082dcac1a3db5d42db9773544"
+    },
+    {
+      "iteration": 1769,
+      "iteration_id": "Iteration1769",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "171ae5714c24f142f0176ae987d740829f4c0422d4337029c8bf968f8c2b4f33"
+    },
+    {
+      "iteration": 1770,
+      "iteration_id": "Iteration1770",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "1c2ed25f1186bb9cf32246d52d5136b23ae6debb08e5649d73a93ddc88e6901f"
+    },
+    {
+      "iteration": 1771,
+      "iteration_id": "Iteration1771",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "f71f9d3a2eec5bd9d8b3bb4cb27a96358c48a8db7f68f6afa8764cd355b4511e"
+    },
+    {
+      "iteration": 1772,
+      "iteration_id": "Iteration1772",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "19e70140383a6a7f24a149695521f5b8a4c584123d1707bd756aaf2fc03b41c8"
+    }
+  ],
+  "durable_starts_verified": [
+    {
+      "iteration": 1765,
+      "iteration_id": "Iteration1765",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T05:55:45.205321+00:00"
+    },
+    {
+      "iteration": 1766,
+      "iteration_id": "Iteration1766",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T06:58:30.758556+00:00"
+    },
+    {
+      "iteration": 1767,
+      "iteration_id": "Iteration1767",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T07:08:48.494456+00:00"
+    },
+    {
+      "iteration": 1768,
+      "iteration_id": "Iteration1768",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T07:12:57.577491+00:00"
+    },
+    {
+      "iteration": 1769,
+      "iteration_id": "Iteration1769",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T07:23:32.609893+00:00"
+    },
+    {
+      "iteration": 1770,
+      "iteration_id": "Iteration1770",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T07:32:21.634662+00:00"
+    },
+    {
+      "iteration": 1771,
+      "iteration_id": "Iteration1771",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T07:45:13.256506+00:00"
+    },
+    {
+      "iteration": 1772,
+      "iteration_id": "Iteration1772",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T07:50:56.590882+00:00"
+    }
+  ],
+  "archive_equalities_verified": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C170/task-plan-r3.md",
+      "sha256": "deecc69f7760e0fbd8d705a5a05e044ab56fa8d51362b33802e60b52c215263a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C170/iteration-reports-before-r4.md",
+      "sha256": "dfbf0200cf45e35f69f614cd0706e8345d2d34a889ee2edef1dcfd810d9037d2"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C170/global-plan-before-r4.md",
+      "sha256": "51067ae62c753e5f76ce0f55abe56d217497ead971488177fe251c49b46d7f90"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C170/user-actions-before-r4.md",
+      "sha256": "aa1732470a09ef24f28aac4869fe16d99f57f175b34935839f84585a75a506cb"
+    }
+  ],
+  "active_reports_only_first_line_changed": true,
+  "original_four_acceptance_groups_unchanged": true,
+  "history_old_suffix_sha256": "bfe4b000a30db06ab5859bd15a82ed87798942f5b926e0475a88871dc524185d",
+  "history_old_suffix_exact_hash_match": true,
+  "unchanged_surfaces_verified": {
+    "AUTONOMOUS_RE_STATE.md": "25a4aa286c22e338a619c91b1c0b19d32cc6d6a5f881bd9aeb8da608314a08d1",
+    "reviews/workflow-status.json": "d41fccb174cc0932cb5444b4ed4953bad84010919e38645cc368d77b832875ea",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "2996f59df6b5078ee15457eb522cd4580a755e6a6947b25e5e15a8fabc90910f",
+    "replay/placed_session.py": "65d772bf92fef85366fb4631e9d0f9efbd7cbb6fb83760825ac2ebec505329eb",
+    "replay/placed_terminal.py": "c137f8202e691fb2ec87ca5b6cb7fcb7f033695dc6e9addaed8893a2f8930477",
+    "tests/test_placed_terminal.py": "81c297e68c7b04e2f56a483ee043cad5794e290b63b7001fd49b41a32a323972",
+    "tests/run_all.py": "a7917e07759cfabd2659b2583cdb8d8bc92f807a4e02263093bdde6358c6e9d8",
+    "evidence/product-iteration-1765.json": "b7bdb9636ab43cfd7982b3aedaf47dfddb07f8aa11c4d17bfc619025d096e212",
+    "evidence/product-iteration-1766.json": "aee944f2c97478826bf05dfa7f41acd69932dcf376dfff25cdbea345c99930f6",
+    "evidence/product-iteration-1767.json": "9989809ed6c2412dbd689438f44cef011c27bf75f01d0de5eb4f1af3a6e0f58f",
+    "evidence/product-iteration-1768.json": "80600396adc1520dc3d6340f572bef151d8aff24ac580867da91ee0e073e918c",
+    "evidence/product-iteration-1769.json": "af27d7e3d327d13064100a162f66de2e7850a5f8b6ae1355c79875303d7cbf3a",
+    "evidence/product-iteration-1770.json": "cfa917c70d992b636ee8e8220ff1661c5de353a7bf86930e3c71fefc9aac32ba",
+    "evidence/product-iteration-1771.json": "f5881d566b1251785c200811f6b09094a6e3c07315bb18e7cc7e422d631271d6",
+    "evidence/product-iteration-1772.json": "c8fa6c9f46e57a9f4e7e14ebdf7e787f8b14992604187a942863e5781865bf4b"
+  },
+  "current_1772_artifact_hashes_verified": [
+    {
+      "path": "runs/iteration1772-c170-proof/recovery_child.py",
+      "sha256": "802ac63424adbd34ad18082e1da09fe64d2b8c91748ed7f10039fa9f2e511db9",
+      "bytes": 3330
+    },
+    {
+      "path": "runs/iteration1772-c170-proof/recovery.json",
+      "sha256": "d11cfb5421c5f91af0f7bd37373cb85dd07c0a1c50fc5bddb694e3d4c6b70ec8",
+      "bytes": 797
+    },
+    {
+      "path": "runs/iteration1772-c170-proof/child.out",
+      "sha256": "2e5335ae474ec0451b71c5458bb5d58b0efd9902511e5bb0b0c824817bdbd3d9",
+      "bytes": 117
+    }
+  ],
+  "child_stderr_bytes": 0,
+  "observed_recovery": {
+    "pid": 14420,
+    "argv": [
+      "runs/iteration1772-c170-proof/recovery_child.py"
+    ],
+    "cwd": "C:\\re\\zlato2re",
+    "codes": [
+      0,
+      0
+    ],
+    "first": {
+      "lines": 18,
+      "refusals": 1,
+      "atlas_blocks": 0
+    },
+    "second": {
+      "lines": 87,
+      "atlas_blocks": 1,
+      "refusals": 0,
+      "continuation_7631": true
+    },
+    "restored_identity": true,
+    "owner_none": true,
+    "committed": {
+      "L12_Colonel_povtor": 1.0
+    },
+    "member_before": {
+      "bytes": 8641,
+      "sha256": "553bcd7385b3aaee52799e75e4a215b823ecc7712d57f18cbe229fcf3a00dcd2"
+    },
+    "member_after": {
+      "bytes": 8641,
+      "sha256": "553bcd7385b3aaee52799e75e4a215b823ecc7712d57f18cbe229fcf3a00dcd2"
+    },
+    "member_unchanged": true,
+    "modules": 150,
+    "forbidden_modules": []
+  },
+  "scope_corrections": [
+    "Same-object/PID pre-retry real-callable identity is supported; no earned owner/checkpoint/full boundary pairs.",
+    "child.out117-byte summary is not raw product output.",
+    "Snapshot helper still omits script_owners and live session inputs.",
+    "One-member equality and module count do not establish complete finite consumed identity/canonical-child envelope."
+  ],
+  "parent_reported_focused_tests": "65 OK; not rerun by reviewer",
+  "full_suite": "Not claimed complete; not alone a bounded acceptance blocker",
+  "optimization": "UNMEASURED",
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "reporter_required": false
+}

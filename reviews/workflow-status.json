@@ -2,17 +2,12 @@
   "schema": 1,
   "active_cycle": "RE-C170",
   "last_transition": {
-    "id": "RE-C170-r2-to-r3",
-    "receipt": "reviews/transitions/RE-C170-r2-to-r3.json",
+    "id": "RE-C170-r3-to-r4",
+    "receipt": "reviews/transitions/RE-C170-r3-to-r4.json",
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C170",
-    "reason": "interval 2/2 of RE-C170 r3: corrected recovery proven in a real child under the sink, full-state neutrality and 65 focused tests; close decision needed",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -26,18 +21,18 @@
   "reporting": null,
   "last_review": {
     "cycle_id": "RE-C170",
-    "revision": 2,
-    "review_path": "reviews/review-RE-C170-r2.md",
-    "receipt": "reviews/transitions/RE-C170-r2-to-r3.json",
-    "disposition": "reviews/archive/RE-C170/revision2-closure.json",
+    "revision": 3,
+    "review_path": "reviews/review-RE-C170-r3.md",
+    "receipt": "reviews/transitions/RE-C170-r3-to-r4.json",
+    "disposition": "reviews/archive/RE-C170/revision3-closure.json",
     "status": "resolved",
     "resolved_by": "default",
     "agent_id": null,
     "decision": "revise_approach",
     "authorized": {
-      "revision": 3,
+      "revision": 4,
       "review_budget": 2,
-      "review_baseline": 1770,
+      "review_baseline": 1772,
       "cycle_hard_max": 10,
       "starts_preserved": [
         1765,
@@ -45,7 +40,9 @@
         1767,
         1768,
         1769,
-        1770
+        1770,
+        1771,
+        1772
       ]
     }
   }
