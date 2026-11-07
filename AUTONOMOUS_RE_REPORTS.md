@@ -31,3 +31,27 @@ Iteration 1823 was the C178 r1 acquisition step: acquire one ACTUALLY OFFERED au
 
 Recorded honestly as research-only: no product change, no test change (floor stays 116), no native semantic claim. Limits: bounded to SEF placed persons with an authored dialogue, a depth-3 walk from each entry page, and literal setter values; this does not prove that no reputation-dependent consumer exists anywhere in the game. Artifacts are hashed in `evidence/product-iteration-1823.json`.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1824, "iteration_id": "Iteration1824", "cycle_id": "RE-C178", "started_utc": "2026-11-07T21:22:52.219712+00:00"} -->
+
+<!-- re-report {"iteration": 1824, "iteration_id": "Iteration1824", "cycle_id": "RE-C178", "outcome": "research-only", "body_sha256": "57779da7e57e6be1bf69c6c70e5a7e25b48de06215f9d462c080615d5a7235cf"} -->
+Iteration 1824 was the r2 carried-trajectory acquisition. It first corrected 1823 and then invalidated the route on evidence the r1 probe could not have produced.
+
+**Correction, accepted in full.** 1823's negative came from a probe that rebuilt `person_parameters` from the configured baseline on every evaluation and only overrode `LastPhrase`/`LastAnswer`, so it could never see a carried trajectory. Re-measured with the value carried, all three acquired setters are **baseline-relative decrements**:
+
+| writer | entry / reply | 0.0 | 10.0 | 47.0 | 90.0 | derivation |
+|---|---|---|---|---|---|---|
+| `L10.P630_Brakoner_Knower` | 7937 / 7939 | −2 | 8 | 45 | 88 | incoming − 2 |
+| `L14_2.P505_Biologist` | 8392 / 9763 | −1 | 9 | 46 | 89 | incoming − 1 |
+| `L1.P620_Svet_3CircusWorker2` | 5188 / 5190 | −1 | 9 | 46 | 89 | incoming − 1 |
+
+The P630 write is also **repeatable**: re-entering page 7937 keeps offering `[7939, 7940, 7959]`, and carrying each written value gives 45, 43, 41 … down to 15 over sixteen cycles. So an accumulating authored trajectory genuinely exists, and 1823's "disjoint populations" conclusion is withdrawn as falsified.
+
+**Then the trajectory was aimed at the readers, and the aim failed.** Running the ladder over **all 150** reader-bearing members — not only the 21 extreme-sensitive ones — leaves exactly **four** that respond to any value: `L1_2.P404_Sister_Of_Mercy2` (55 and above), `L3_1.P320_Bugs_Traders_Friend` (0/5/10 and 55 and above), `L3_3_1.P148_Ra_Town_Governor` (0 only) and `L6_1.P460_Mad_Scientist` (55 and above).
+
+**Only one of the four is reachable.** The packaged load-exit graph puts `l1_2` inside the `l1_1` writer realm, but `l1_2`'s reader distinguishes only at 55 and above while `l1_1`'s writer subtracts one, moving reputation away from that band. The two below-baseline readers sit in `l3_1` and `l3_3_1`, which no writer level reaches within six hops from any of the three writer levels. Every acquired authored writer decreases reputation and no increasing writer exists in the acquired population, so no sequence of actually offered authored writes can make any reachable reader distinguish.
+
+This is not the 1823 mistake repeated: the value is carried between evaluations, repeatability is measured over sixteen cycles rather than assumed, the ladder covers every reader rather than a preselected 21, and reachability comes from the packaged exit graph rather than assumption.
+
+Recorded as research-only: no product change, floor still 116, no native semantic claim. Limits are binding — the population is SEF placed persons with an authored dialogue, the ladder samples fourteen values, and setters outside that population are not enumerated. Per the r2 instruction this concrete route invalidation goes to an early review rather than deeper graph sweeping, so the decision between an honest partial and a differently shaped outcome stays with the strategist.
+<!-- /re-report -->

@@ -1,0 +1,189 @@
+{
+  "iteration": 1824,
+  "cycle_id": "RE-C178",
+  "revision": 2,
+  "kind": "carried-trajectory acquisition and concrete route invalidation",
+  "recorded_utc": "2026-11-07T21:40:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1824
+  },
+  "status": "REPORTED",
+  "outcome": "research-only",
+  "correction_of_iteration_1823": {
+    "withdrawn_claim": "1823 concluded that the writer and reader populations are disjoint because authored setters produce only 45/46. That claim was an artifact of its probe, which rebuilt person_parameters from the configured baseline on EVERY evaluation and only overrode LastPhrase/LastAnswer, so it could never observe a carried trajectory.",
+    "measured_replacement": "the three acquired setters are baseline-relative decrements, and the P630 write is repeatable"
+  },
+  "measured": {
+    "relative_writes": {
+      "method": "evaluate each acquired setter with incoming REPUTATION 0, 10, 47 and 90",
+      "results": {
+        "l10_1/L10.P630_Brakoner_Knower entry 7937 reply 7939": {
+          "0.0": -2.0,
+          "10.0": 8.0,
+          "47.0": 45.0,
+          "90.0": 88.0,
+          "derivation": "incoming - 2"
+        },
+        "l14_1/L14_2.P505_Biologist entry 8392 reply 9763": {
+          "0.0": -1.0,
+          "10.0": 9.0,
+          "47.0": 46.0,
+          "90.0": 89.0,
+          "derivation": "incoming - 1"
+        },
+        "l1_1/L1.P620_Svet_3CircusWorker2 entry 5188 reply 5190": {
+          "0.0": -1.0,
+          "10.0": 9.0,
+          "47.0": 46.0,
+          "90.0": 89.0,
+          "derivation": "incoming - 1"
+        }
+      },
+      "direction": "every acquired authored writer DECREASES reputation; no increasing writer was found in the acquired population"
+    },
+    "repeatability": {
+      "method": "re-open page 7937 and take reply 7939 sixteen times, carrying the written value into the next evaluation",
+      "observed": [
+        45.0,
+        43.0,
+        41.0,
+        39.0,
+        37.0,
+        35.0,
+        33.0,
+        31.0,
+        29.0,
+        27.0,
+        25.0,
+        23.0,
+        21.0,
+        19.0,
+        17.0,
+        15.0
+      ],
+      "entry_offered": [
+        7939,
+        7940,
+        7959
+      ],
+      "finding": "reply 7939 is offered on every re-entry, so the decrement is repeatable and accumulates: the authored route can reach any odd value down to 15 in 16 cycles"
+    },
+    "reader_ladder_all_150": {
+      "method": "for EVERY one of the 150 reader-bearing placed members, walk its page graph (depth 3, cap 150) at each ladder value 0, 5, 10, 15, 20, 25, 30, 35, 40, 55, 70, 100, 200 and compare with the 47.0 baseline",
+      "members_responding_at_any_ladder_value": 4,
+      "rows": [
+        {
+          "level": "l1_1",
+          "person": "L1_2.P404_Sister_Of_Mercy2",
+          "low": [],
+          "high": [
+            55,
+            70,
+            100,
+            200
+          ],
+          "reachable_from_writers": [
+            "l1_1"
+          ]
+        },
+        {
+          "level": "l3_1",
+          "person": "L3_1.P320_Bugs_Traders_Friend",
+          "low": [
+            0,
+            5,
+            10
+          ],
+          "high": [
+            55,
+            70,
+            100,
+            200
+          ],
+          "reachable_from_writers": []
+        },
+        {
+          "level": "l3_3_1",
+          "person": "L3_3_1.P148_Ra_Town_Governor",
+          "low": [
+            0
+          ],
+          "high": [],
+          "reachable_from_writers": []
+        },
+        {
+          "level": "l6_1_1",
+          "person": "L6_1.P460_Mad_Scientist",
+          "low": [],
+          "high": [
+            55,
+            70,
+            100,
+            200
+          ],
+          "reachable_from_writers": []
+        }
+      ],
+      "artifact": "runs/iteration1823-c178-reputation/reachable-readers.json"
+    },
+    "travel_geometry": {
+      "source": "packaged load exits (300 records, 2 load-area sets)",
+      "writer_realms": {
+        "l10_1": [
+          "l10_1",
+          "l10_1_1",
+          "l10_1_2",
+          "l10_1_3",
+          "l10_1_5",
+          "l10_1_6",
+          "l10_1_7",
+          "l10_2",
+          "l10_5",
+          "rl_24",
+          "..."
+        ],
+        "l14_1": [
+          "l14_1",
+          "l14_1_1",
+          "l14_1_3",
+          "l14_2",
+          "l14_3",
+          "l41",
+          "..."
+        ],
+        "l1_1": [
+          "l1_1",
+          "l1_1_1",
+          "l1_1_3",
+          "l1_1_4",
+          "l1_2",
+          "..."
+        ]
+      },
+      "l3_1_reachable_from_any_writer": false,
+      "l3_3_1_reachable_from_any_writer": false,
+      "l6_1_1_reachable_from_any_writer": false
+    },
+    "invalidated_join": {
+      "only_reachable_reader": "l1_1/L1_2.P404_Sister_Of_Mercy2 in l1_2, inside the l1_1 writer realm",
+      "requirement": "it distinguishes only at reputation 55 and above",
+      "writer_it_would_need": "L1.P620_Svet_3CircusWorker2 writes incoming - 1, i.e. it can only move 47 downward",
+      "conclusion": "the direction is the opposite of the requirement, and every other responding reader lies in a level region no writer can reach. No carried sequence of actually offered authored writes can make any reachable reader distinguish."
+    }
+  },
+  "why_this_is_not_the_1823_mistake": [
+    "The parameter value is CARRIED here: each evaluation receives the value the previous write produced, which is exactly what 1823 failed to do.",
+    "Repeatability was measured over 16 consecutive cycles rather than assumed.",
+    "The ladder now covers all 150 readers rather than only the 21 extreme-sensitive ones, so a reader gating at 15/20/25/30/35/40 could not be missed.",
+    "Reachability uses the packaged load-exit graph, so a reader that exists but cannot be walked to is excluded on evidence rather than assumption."
+  ],
+  "limits": [
+    "Bounded to SEF placed persons with an authored dialogue; authored setters outside that population are not enumerated.",
+    "The ladder samples 14 values, so a reader gating on a value outside it (for example exactly 41) could be missed; the only reachable responding reader is high-gated, so this does not affect the invalidation.",
+    "No product change, no test change (floor 116), no native semantic claim."
+  ],
+  "change_hashes": {
+    "runs/iteration1823-c178-reputation/reachable-readers.json": "1e705f196c9efbd558bf9e76eb0adbaff7ebcbed1b91fd777a0411ade6bf8728"
+  },
+  "desktop_required": false
+}

@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C178",
+    "reason": "concrete route invalidation: the value is carried and repeatable, but every acquired authored writer decreases reputation while the only reader reachable from a writer realm requires 55 and above, and the decrement-compatible readers lie in level regions no writer can reach",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
