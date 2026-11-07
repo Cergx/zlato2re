@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "kind": "offline_strategic_artifact_verification",
+  "cycle_id": "RE-C171",
+  "review_revision": 1,
+  "decision": "revise_approach",
+  "product_executed": false,
+  "tests_executed": false,
+  "workflow_status_observed": "review_pending",
+  "preserved_iterations": [
+    1775,
+    1776,
+    1777,
+    1778
+  ],
+  "actual_unique_starts": 4,
+  "canonical_start_report_tail_byte_equal": true,
+  "original_acceptance_text_unchanged": true,
+  "late_start_preserved": {
+    "iteration": 1776,
+    "iteration_id": "Iteration1776",
+    "cycle_id": "RE-C171",
+    "started_utc": "2026-11-07T09:11:08.170881+00:00",
+    "recorded_late": true,
+    "note": "started after the protocol begin step was omitted; the work was performed in this iteration and the durable start is recorded now, counted normally"
+  },
+  "unchanged_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "35a43cfb9453051686c8a666223353657e665e260c495f9011abc55d75344928",
+    "reviews/workflow-status.json": "fe36855b8fcca85507ee6f3f3e63938cd29598468832a1e876a1fa241c19c04a",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "0ed2007bb09f9551112ea9662bf8c7994fc6715d522e6cb2a96ef072b3b1ff9d",
+    "replay/party.py": "283618847c3b295069a53a7f96c06f728bfa294632c61bac0643bbc5616d8b6c",
+    "replay/placed_session.py": "18e8b762fd97e68f8e94122ee41858fd9fefc65389d414668abf89fa7c14b970",
+    "replay/placed_terminal.py": "f0ba03b45ee9dc7b3dcf8a8d2449b923a80259477f6905d1644ce018fbdff4df",
+    "replay/placed_checkpoint.py": "1fc5caa9d76b343d0416f3da82d006a405e344d11fcf34c0a8b273ac4fcba94d",
+    "tests/test_placed_terminal.py": "673450fb80e190c3784aacf2506b93e11ed189c55d78389edb880e49c1e01345",
+    "tests/run_all.py": "15bf26dfe6c26b17d2606a422618ef8a25540a318bf4c6192a7b09560c9b7875",
+    "evidence/product-iteration-1775.json": "97122d06eaeda6dc5757dc6579ac5b9b0574096a5d98dfb81c9549b90eb54578",
+    "evidence/product-iteration-1776.json": "3c55619bb8a68c44e2e351d18b3ca98351e7cc76e698a4f834659e383ef4002b",
+    "evidence/product-iteration-1777.json": "83428f303faf7daad50545a7ff708246b312089546b3a89c81c6bc2cd834ef2c",
+    "evidence/product-iteration-1778.json": "997160d99077e1aa71661b3fba56f24463db2e9e4c7077e2470b33060bd0201c"
+  },
+  "archive_hashes_verified": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C171/task-plan-r1.md",
+      "sha256": "c98de51d8d0fe170841a8f7eb3b81b9516ab7490527be5534d4ef7961e2ed8dd"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C171/iteration-reports-before-r2.md",
+      "sha256": "48645dce10db859f5369d9998bb798cfa6c56915b7c63ca6c3d652fce3ed1d16"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C171/global-plan-before-r2.md",
+      "sha256": "6fad52b7078fc2155db62ef627cad12d39a0353a422fea6b9d534ca57c21b933"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C171/user-actions-before-r2.md",
+      "sha256": "f392123d005a5b616d28c04dadc2b588a5c60db705cdd56a123ac5ece80010ae"
+    }
+  ],
+  "current1778_product_stream_hashes_match": {
+    "replay/placed_session.py": "18e8b762fd97e68f8e94122ee41858fd9fefc65389d414668abf89fa7c14b970",
+    "replay/placed_terminal.py": "f0ba03b45ee9dc7b3dcf8a8d2449b923a80259477f6905d1644ce018fbdff4df",
+    "tests/test_placed_terminal.py": "673450fb80e190c3784aacf2506b93e11ed189c55d78389edb880e49c1e01345",
+    "tests/run_all.py": "15bf26dfe6c26b17d2606a422618ef8a25540a318bf4c6192a7b09560c9b7875",
+    "runs/iteration1778-c171-continuity/route.out": "7713ab676f1d3ec17d644d426713487b2c5f49f6b9f26c8116920687260d98b1"
+  },
+  "recovery_child_manifest_sha256": "e1c9a06c42e0db1a5ae507f8b51c698455d662443124f0edf52d2122aae8008e",
+  "recovery_observer_sha256": "255f6efae2bd13cb2d53f877bb983b3762247e86040ad96cdb7af5822345d6b1",
+  "sink_controls_verified": {
+    "cases": 11,
+    "independent_attempts": 11,
+    "checks": {
+      "all_guarded": true,
+      "one_independent_attempt_per_control": true
+    },
+    "controls_sha256": "13b9f39eb7478c79131e5edcedae7c939e0dd6e507b90ed012b34ac1f1863481"
+  },
+  "removed_document_current": {
+    "bytes": 883,
+    "sha256": "5347eca368729e5e5ee3fdafce83854f79d768b01af2148001c62a808b5c233e",
+    "writer_stdout_recorded_bytes": 842,
+    "writer_original_bytes_retained": false
+  },
+  "limitations": [
+    "Offline review only; no product/test/game execution.",
+    "Same-loop exact restoration/raw recovery supported; no retained full state/file snapshots.",
+    "Manifest stores module count, not complete module names/paths/hashes.",
+    "Reviewer does not clear pending review or activate revision."
+  ],
+  "recorded_utc": "2026-11-07T09:28:05.674379+00:00"
+}

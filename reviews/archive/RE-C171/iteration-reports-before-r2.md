@@ -1,0 +1,85 @@
+<!-- re-reports {"cycle_id":"RE-C171","revision":1,"review_baseline":1774,"N":4} -->
+
+# Active autonomous RE iteration reports
+
+RE-C171 r1/G1/N4; baseline/review1774,cycle0/10,interval0/4,next1775/review by1778 AFTER authentic strategist bridge, verify-transition/STATE alignment/activation and ONE verified acknowledged C170 reporter. DISTINCT outcome: source-backed Zemfira removal/reunion as live roster effects in the existing shared placed-session/ordinary terminal, strict bounded removed/rejoined persistence, distinct reader continuation and same-held-loop recovery. Initial membership requires its supported admission/input producer; configured/admitted policy remains PORT_ONLY, not natural native membership. No new consumer, general party engine or atlas finalizer.
+
+C170 CLOSED PARTIAL finalr4: TEN canonical PARTIAL1765–1774,10/10,final interval1773–1774 (2/2),zero unused starts. Final plan and full reports archived byte-exact BEFORE reset under reviews/archive/RE-C170/. Useful sourced read-only PORT_ONLY atlas, earned/restored journey and persisted neutrality supported. Complete immediate command-state/file pairs, held-loop earned-owner recovery and canonical-child attribution remain incomplete; no extension/renaming this outcome. Exact callable restoration BEFORE retry and real earned-owner recovered text are supported, not full held-loop recovery. Canonical report bodies remain verbatim; default supersedes1773/1774 FULL/all-four/held-loop/complete-attribution overclaims in STATE/evidence.
+
+Review reviews/review-RE-C170-r4.md; closure/reporter inputs reviews/archive/RE-C170/; ready receipt reviews/transitions/RE-C170-r4-to-RE-C171.receipt.json. Staged successor plan/reports are NOT activation. Completed suite1770 reported TOTAL948 including8 skips on an earlier tree, not final-tree acceptance; suitefinal was pending at review. No duplicate suite/wait-only substantive start or optimization claim. C166/C168/C169 BLOCKED and C157/C158/C162 PARTIAL unchanged; project incomplete, optimization UNMEASURED.
+
+BACKGROUND ONLY; desktop terminally paused. Mode/STOP/pause/owner/roles/standing authorization unchanged; only operator clears STOP. No windows/focus/input/capture/native-memory/debugger/audio/desktop retry. Reviewer starts no RE, activates nothing, dispatches nobody and leaves STATE/status/RESULTS_RU/LOOP/implementation/tests/evidence untouched. No user-only prerequisite.
+
+<!-- re-start {"iteration": 1775, "iteration_id": "Iteration1775", "cycle_id": "RE-C171", "started_utc": "2026-11-07T08:50:51.644633+00:00"} -->
+
+<!-- re-report {"iteration": 1775, "iteration_id": "Iteration1775", "cycle_id": "RE-C171", "outcome": "partial", "body_sha256": "6497ae63fcd777c38a91b84f56e28517784b063c4b595be4a8e486bc502af29e"} -->
+Iteration1775 integrated the live companion roster into the shared placed consumer; no persistence yet.
+
+**Source-backed roster.** `party.admitted_party(pak_levels, level)` returns the level's admitted party — the person whose packaged `scr_inv` is a `party\` reference — or `None` when the level admits nobody; a level with more than one such person still fails closed.
+
+**Live consumer.** `PlacedSession` initialises the roster from that admission. A candidate's authored `party_commands` are applied in order and each native `4 - size` result is verified **before** publication; a command on a level without roster authority or a wrong result refuses with state unchanged. Entry pages that carry the native per-tick add commit roster and writes with the publication. The evaluator receives the live party input and the live `HeroHasParty`; snapshots, restart and travel carry or recompute the roster; `inspect` reports it.
+
+**Smoke.** The ordinary terminal at `l2_2_1 (110,63)`: page 886 with the admitted Zemfira roster (native size 2) → 6645 opens 899 → 900 closes with the roster **empty** and `L23_zevfira_povtor=4.0` → the reunion entry publishes 15090 that **re-adds** Zemfira with `HeroHasParty=2.0` → 15088 writes 10.0 with the roster retained → 892 closes. Exit 0, empty stderr (`runs/iteration1775-c171-roster`).
+
+**Verification.** `tests/test_placed_terminal.py` runs **68 tests OK** (floor 66→68), including the authored removal/reunion sequence and atomic refusal outside roster authority.
+
+**Next.** The bounded companion checkpoint profile for the removed and rejoined closed states, then a distinct-process resume and the ordinary-loop fault proof.
+
+**Limits.** No actor movement, follow, formation or native membership claim; persistence of the new state is not implemented yet.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1776, "iteration_id": "Iteration1776", "cycle_id": "RE-C171", "started_utc": "2026-11-07T09:11:08.170881+00:00", "recorded_late": true, "note": "started after the protocol begin step was omitted; the work was performed in this iteration and the durable start is recorded now, counted normally"} -->
+
+<!-- re-report {"iteration": 1776, "iteration_id": "Iteration1776", "cycle_id": "RE-C171", "outcome": "partial", "body_sha256": "2a83c07de953694933f967d7b050e59351a7a18c1709776b05c248dbe6a555b5"} -->
+**Accounting note.** The durable start marker for 1776 was recorded late: the protocol `begin` step was omitted before the work, the work belongs to this iteration, and the start is now recorded and counted normally.
+
+Iteration1776 added the bounded companion checkpoint and proved distinct-process continuation.
+
+**Checkpoint.** `placed_checkpoint` gains schema 6 with a companion profile carrying identity, committed writes, session values, evaluation and resource identity, and the ordered party roster. Decode accepts only the level's admitted roster or its removal; a foreign member is refused. The file is written atomically.
+
+**Session contract.** The profile is selected only at the bounded `l2_2_1 (110,63)` target. It refuses with a calculated Hero owner, without a source-backed roster, or with script-person item moves, and resume accepts a companion document only in that context. The two supported closed states are cross-checked against the authored world write.
+
+**Distinct-process proof.** The writer child saved the removed state (842 bytes, exit 0). A reader child resumed it, auto-opened page 15090 (the authored re-add) with `L23_zevfira_povtor=4.0`, chose 15088 (reunion write 10.0) and re-saved (883 bytes). A third process resumed the rejoined document with the roster present. All stderr was empty (`runs/iteration1776-c171-companion`).
+
+**Verification.** `tests/test_placed_terminal.py` runs **70 tests OK** (floor 68→70), including tampered-roster refusal and foreign-context refusal.
+
+**Next.** The ordinary-loop fault/restoration proof with raw streams and the installed sink for this route.
+
+**Limits.** The profile is bounded to `l2_2_1 (110,63)`; no other level, actor movement, follow, formation or native save is claimed.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1777, "iteration_id": "Iteration1777", "cycle_id": "RE-C171", "started_utc": "2026-11-07T09:12:28.536392+00:00"} -->
+
+<!-- re-report {"iteration": 1777, "iteration_id": "Iteration1777", "cycle_id": "RE-C171", "outcome": "partial", "body_sha256": "1997a78bcc80f80197191b2ff3b71d1b17435f7cd6667e7dd72a53da7e1728b9"} -->
+Iteration1777 proved exact-edge restoration before an identical retry inside one held ordinary loop, on the companion route.
+
+**Child proof.** A real child drove `PlacedTerminalSession.run` from a real stdin pipe. A wrapper that **never self-repairs** failed the exact Zemfira dialogue member, so the opening printed the named refusal with state unchanged. A restoring stdin edge then put the **exact real callable** back before the identical `open` retry *in the same loop*, and the authored route continued — 886, 899, 15090, then the reunion close — with the roster and carried writes correct.
+
+**Measured.** pid 20416, exit 0, one refusal, `restored_before_retry` true, final roster Zemfira with `L23_zevfira_povtor=10.0`, checkpoint 883 bytes (`5347ec…`), 181 modules with no Tk/input/DXWnd module, zero desktop attempts, empty stderr (`runs/iteration1777-c171-proof`). The retained sink controls passed **11/11** (`all_guarded`, one independent attempt per control).
+
+**Verification.** `tests/test_placed_terminal.py` runs **71 tests OK** (floor 70→71), including the held-loop restoration regression.
+
+**Next.** 1778 is the interval's fourth start; the mandatory review follows.
+
+**Limits.** The failure is a callable simulation inside a real ordinary process; the supported save path loads the renderer font helper exactly as before this route.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1778, "iteration_id": "Iteration1778", "cycle_id": "RE-C171", "started_utc": "2026-11-07T09:18:03.231003+00:00"} -->
+
+<!-- re-report {"iteration": 1778, "iteration_id": "Iteration1778", "cycle_id": "RE-C171", "outcome": "partial", "body_sha256": "9b8bf4b4797030ad5ff254d75e9b092c7ced6b14878edb3747bc88e41ff83e5d"} -->
+Iteration1778 completed the shared-state acceptance group and spent the interval's fourth start.
+
+**Party result and refusal shape.** `PlacedSession` now records the last accepted native-shaped party result (`4 - roster size`), and `inspect` prints it. A `PartyError` refusal is normalised to `PlacedSessionRefused`, so the ordinary consumer reports a named refusal with state unchanged.
+
+**Continuity.** A new regression proves the roster and result survive a dismissal and reopen — a dismissal ends the conversation, so the reopened page is the entry page — while owner, script-owner and request fields stay untouched. Removal shows result 3.0 and the reunion entry shows 2.0.
+
+**Atomicity.** An unknown party command combined with a state write refuses with the whole transition snapshot, roster and result identical.
+
+**Smoke.** The ordinary terminal: initial roster present with no result; after 900 an empty roster with result 3.0; the reunion entry restores the member with result 2.0; save writes 883 bytes. Exit 0, empty stderr (`runs/iteration1778-c171-continuity`).
+
+**Verification.** `tests/test_placed_terminal.py` runs **73 tests OK** (floor 71→73).
+
+**Next.** The interval is 4/4 spent; the mandatory review is now due and must decide extend, revise or close before 1779.
+
+**Limits.** A dismissal ends the conversation (the reopened page is the entry page); roster and all carried fields stay live. No actor or native claim.
+<!-- /re-report -->
