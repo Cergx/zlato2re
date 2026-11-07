@@ -1385,5 +1385,49 @@ else:
         self.assertIsNone(session.checkpoint_path)
 
 
+    def test_atlas_leaves_the_journey_checkpoint_bytes_identical(self):
+        import shutil
+        base = tempfile.mkdtemp(prefix='c170-atlas-',
+                                dir=os.path.join(ROOT, 'runs'))
+        try:
+            journey = ('7629\ndismiss\nopen\ndismiss\ntravel L10_2\n'
+                       'speaker 158 283\n7742\n7744\ndismiss\ntravel L10_1\n'
+                       'speaker 210 125\n7628\n7632\n'
+                       'inventory\nitem 0 532\nsave\nquit\n')
+            with_atlas = ('atlas\n7629\natlas\ndismiss\natlas\nopen\n'
+                          'atlas\ndismiss\ntravel L10_2\natlas\n'
+                          'speaker 158 283\natlas\n7742\natlas\n7744\n'
+                          'atlas\ndismiss\ntravel L10_1\natlas\n'
+                          'speaker 210 125\natlas\n7628\natlas\n7632\n'
+                          'inventory\nitem 0 532\natlas\nsave\nquit\n')
+
+            def run(path, script):
+                session = PlacedTerminalSession(level='l10_1',
+                                                target=(210, 125))
+                session.checkpoint_path = path
+                out = io.StringIO()
+                code = session.run(stdin=io.StringIO(script), stdout=out)
+                self.assertEqual(code, 0)
+                return out.getvalue()
+
+            plain_path = os.path.join(base, 'plain.json')
+            atlas_path = os.path.join(base, 'atlas.json')
+            plain = run(plain_path, journey)
+            atlas = run(atlas_path, with_atlas)
+            self.assertNotIn('Atlas (packaged sources', plain)
+            self.assertEqual(atlas.count('Atlas (packaged sources'), 12)
+            self.assertIn('Current level: l10_2', atlas)
+            self.assertIn('Current level: l10_1', atlas)
+            self.assertNotIn('Refused', atlas)
+            with open(plain_path, 'rb') as stream:
+                plain_bytes = stream.read()
+            with open(atlas_path, 'rb') as stream:
+                atlas_bytes = stream.read()
+            self.assertEqual(atlas_bytes, plain_bytes)
+            self.assertGreater(len(plain_bytes), 0)
+        finally:
+            shutil.rmtree(base, ignore_errors=True)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

@@ -1,0 +1,56 @@
+{
+  "iteration": 1766,
+  "cycle_id": "RE-C170",
+  "revision": 1,
+  "kind": "joined journey consumer with atlas; checkpoint-neutrality proven",
+  "recorded_utc": "2026-11-07T07:07:38Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1766
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "regression": "tests/test_placed_terminal.py gains test_atlas_leaves_the_journey_checkpoint_bytes_identical: the same ordinary journey is run with and without twelve atlas calls, and the saved checkpoints must be byte-identical",
+    "floor": "test_placed_terminal floor 61 -> 62 (62 tests OK)"
+  },
+  "measured": {
+    "joined_children": {
+      "command": "python -m replay.placed_terminal --level l10_1 --x 210 --y 125 --checkpoint-path <run path> with scripts runs/iteration1766-c170-journey/child-{with,without}-atlas.in",
+      "with_atlas": {
+        "exit": 0,
+        "stdout_bytes": 43978,
+        "stderr_bytes": 0,
+        "atlas_blocks": 12,
+        "refusals": 0,
+        "levels": "l10_1 x4, l10_2 x4, l10_1 x4"
+      },
+      "without_atlas": {
+        "exit": 0,
+        "stdout_bytes": 6009,
+        "stderr_bytes": 0,
+        "refusals": 0
+      },
+      "checkpoint_bytes": 2085,
+      "checkpoint_sha256": "48bcb76c3599157aea4072bbba426577a241a2f9b2327bc4c5719b631c3397f1",
+      "checkpoints_identical": true
+    },
+    "journey_route": "7629 earns the owner; dismiss/open atlas reads; travel L10_2; speaker 158 283 page 7741; replies 7742 and 7744; return travel L10_1; speaker 210 125; replies 7628 and 7632; inventory/item 0 532; save at the closed boundary; no reward replay, no refusals",
+    "atlas_context": "follows the live session level exactly (l10_1, l10_2, l10_1); both levels report no exact pin, which is the truthful result",
+    "focused_suite": "python -m unittest tests.test_placed_terminal -> 62 tests OK",
+    "full_suite": "the earlier full-suite attempt (service suite170b) is TAINTED: the test file was edited while it ran, so its test_placed_terminal error reflects the edit race, not the tree. A clean unbuffered run (service suite1766, log runs/iteration1766-c170-journey/suite-1766.log) was started on the final tree and is NOT claimed complete here."
+  },
+  "change_hashes": {
+    "tests/test_placed_terminal.py": "9df2466b531b206d91426f6d6e02c436414a323afba20e1cf2365016dbaf0c99",
+    "tests/run_all.py": "214d7ec21a884c8f17c14477a16f259370700a6f2a78ba9406ba05f309272cc1",
+    "runs/iteration1766-c170-journey/with.json": "48bcb76c3599157aea4072bbba426577a241a2f9b2327bc4c5719b631c3397f1",
+    "runs/iteration1766-c170-journey/without.json": "48bcb76c3599157aea4072bbba426577a241a2f9b2327bc4c5719b631c3397f1",
+    "runs/iteration1766-c170-journey/child-with-atlas.out": "7deba2fa276b0dc1f31d1009c6ecd9b116656ca394079dc81f889694ef40c1ac",
+    "runs/iteration1766-c170-journey/child-without-atlas.out": "c4ad2ee4f6a043e9aef99d7cf529866fc42ec74906763a69fef2bd87c1c92553"
+  },
+  "next_step": "1767: strict Save plus a DISTINCT fresh-process resumed-owner child that prints the same atlas with resumed level, returns and continues without reward replay, then one consumed-source refusal with exact restoration and identical same-child retry",
+  "desktop_required": false,
+  "limits": [
+    "PORT_ONLY read-only atlas; no native map/discovery/travel claims.",
+    "Pins remain a separate namespace and were not treated as level-region associations."
+  ]
+}

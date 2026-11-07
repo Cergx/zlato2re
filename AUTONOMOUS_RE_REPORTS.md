@@ -23,3 +23,21 @@ Iteration1765 delivered the first C170 product change: a read-only `atlas` comma
 
 **Limits.** PORT_ONLY read-only text access; no native map, discovery, route or travel claim; regions and pins remain separate namespaces.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1766, "iteration_id": "Iteration1766", "cycle_id": "RE-C170", "started_utc": "2026-11-07T06:58:30.758556+00:00"} -->
+
+<!-- re-report {"iteration": 1766, "iteration_id": "Iteration1766", "cycle_id": "RE-C170", "outcome": "partial", "body_sha256": "f6899b1e8efcd525c56cebed79f0fee21061d60d9127638a81bef85c2e7e7c8d"} -->
+Iteration1766 joined the live journey consumer and proved that the atlas is neutral to the supported model and checkpoint; a regression pins it.
+
+**Joined ordinary children.** The same `l10_1` journey ran twice as real children, once with twelve `atlas` calls and once without: `7629` earns the owner, dismiss/open atlas reads, `travel L10_2`, speaker `158 283` (page `7741`, replies `7742` and `7744`), return `travel L10_1`, speaker `210 125` (replies `7628` and `7632`), `inventory`/`item 0 532`, then save at the closed boundary. Both children exit 0 with empty stderr and no refusals, and no reward is replayed.
+
+**Neutrality proven.** The with-atlas child prints 12 atlas blocks whose context follows the live level exactly (`l10_1` ×4, `l10_2` ×4, back `l10_1` ×4; both levels truthfully report "no exact pin"). The two saved checkpoints are **byte-identical** — 2085 bytes, SHA-256 `48bcb76c…3397f1`.
+
+**Regression.** `test_atlas_leaves_the_journey_checkpoint_bytes_identical` runs the plain and atlas journeys in-process and requires identical checkpoint bytes; the terminal file now runs **62 tests OK** (floor 61→62).
+
+**Suite status.** The earlier full-suite attempt (`suite170b`) is tainted: the test file was edited while it ran, so its `test_placed_terminal` error reflects the edit race, not the tree. A clean unbuffered full run (`suite1766`, log `runs/iteration1766-c170-journey/suite-1766.log`) was started on the final tree and is not claimed complete.
+
+**Next.** 1767 adds the strict Save plus a distinct fresh-process resumed-owner child that prints the same atlas, returns and continues without reward replay, then one consumed-source refusal with exact restoration and an identical same-child retry.
+
+**Limits.** PORT_ONLY read-only atlas; no native map, discovery, route or travel claims; pins remain a separate namespace.
+<!-- /re-report -->
