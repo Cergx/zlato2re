@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C173",
+    "reason": "interval 3/3 of RE-C173 r2: the joined capture is independently verified (1799) and the agent-page publication fault restores the exact callable before the identical retry with the authored effects applied once (1800); groups 1-4 are addressed — extend, revise or close",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

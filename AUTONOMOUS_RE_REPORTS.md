@@ -89,3 +89,17 @@ Iteration1799 verified the joined capture independently and classified its pinne
 
 **Limits.** Verification is read-only and offline; no new product behavior was added in this start.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1800, "iteration_id": "Iteration1800", "cycle_id": "RE-C173", "started_utc": "2026-11-07T12:40:29.208213+00:00"} -->
+
+<!-- re-report {"iteration": 1800, "iteration_id": "Iteration1800", "cycle_id": "RE-C173", "outcome": "partial", "body_sha256": "a065f71940a4c8142f5ba07309f267ddee2d9540fdef4d4520a839804936e160"} -->
+Iteration1800 extended the recovery proof to the agent page, whose retry carries authored effects.
+
+**Fault and restoration.** One ordinary CLI child reached the real `_publish` refusal on the publication of page 7750 (`Refused: publication failed...; state unchanged`); the refused snapshot equals the ordinal refusal boundary. The exact original callable was reinstated (`restored_identity=True`, pre-retry snapshot equal to the refused) before the identical `choose 1` retry, which published 7750 with money **995 once** and the agent ledger effect once. The route continued to 7744/7748.
+
+**Attribution.** Exit 0, empty stderr, sink installed, no attempt log, 119 modules with path+sha256 (23 under replay/), four packaged resources hashed (`runs/iteration1800-c173-agent-fault`).
+
+**Next.** The interval is 3/3 spent; the mandatory review by 1800 decides the disposition.
+
+**Limits.** Fault injection and observation are harness-side; the refusal is reached inside the real product `_publish` at the agent page, and the exact callable is reinstated before the retry.
+<!-- /re-report -->

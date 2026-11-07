@@ -1,0 +1,106 @@
+{
+  "iteration": 1800,
+  "cycle_id": "RE-C173",
+  "revision": 2,
+  "kind": "publication fault at the agent page with exact-callable restoration before the identical retry, whose authored effects apply exactly once",
+  "recorded_utc": "2026-11-07T12:40:57Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1800
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "measured": {
+    "child": {
+      "pid": 20996,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-m",
+        "replay.placed_terminal",
+        "--level",
+        "l10_1",
+        "--x",
+        "210",
+        "--y",
+        "125"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "environment": {
+        "PYTHONPATH": "C:\\re\\zlato2re\\runs\\iteration1800-c173-agent-fault\\observe",
+        "CLI_MODULES_LOG": "C:\\re\\zlato2re\\runs\\iteration1800-c173-agent-fault\\modules.json",
+        "CLI_RESOURCES_LOG": "C:\\re\\zlato2re\\runs\\iteration1800-c173-agent-fault\\resources.json",
+        "CLI_PROOF_LOG": "C:\\re\\zlato2re\\runs\\iteration1800-c173-agent-fault\\proof.jsonl",
+        "CLI_FAULT_PAGE": "7750",
+        "ATOMIC_DESKTOP_LOG": "C:\\re\\zlato2re\\runs\\iteration1800-c173-agent-fault\\attempts.log"
+      },
+      "stdin": {
+        "bytes": 125,
+        "sha256": "23b85640f2f9dc2614402e4b404eb2ecd1b7de25f68655ed652915d05e8b7255"
+      },
+      "stdout": {
+        "bytes": 6236,
+        "sha256": "d38f9bf13bfd12f0f0bc9e3ad4ee2e84cb8f2b334a2162bf76dafcaed2e87b51"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "attempt_log_created": false,
+      "checkpoint_files": []
+    },
+    "fault": {
+      "error": "publication failed: injected ordinal publication failure",
+      "armed_original": "<function present_placed_dialogue at 0x0000017E58021F80>",
+      "armed_failing": "<function observed_publish.<locals>.failing at 0x0000017E706DB4C0>",
+      "refused_equals_ordinal_boundary": true
+    },
+    "restore": {
+      "restored_identity": true,
+      "snapshot_equals_refused": true
+    },
+    "continuation": {
+      "pages": [
+        7807,
+        8390,
+        7741,
+        7750,
+        7748
+      ],
+      "money_995": 1,
+      "agent_ledger_effect_once": true,
+      "exit_zero": true,
+      "stderr_bytes": 0
+    },
+    "identity": {
+      "modules_with_path_and_sha256": 119,
+      "project_modules": 23,
+      "observer": {
+        "bytes": 8650,
+        "sha256": "acc6026472c2662f10ed455a958fff09fdb749aaaa006ce362baf0d3a3de456a"
+      },
+      "sink": {
+        "bytes": 1235,
+        "sha256": "75c015dcaa9aba260544a9ed00a432389114706e1725855b810f703b7246b7f0"
+      },
+      "sink_installed": true,
+      "packaged_resources": [
+        "Saves\\slot1.sav",
+        "levels\\lvl\\l10_1.lvl",
+        "scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs",
+        "sdb\\dialogs\\dialogsphrases.sdb"
+      ]
+    }
+  },
+  "change_hashes": {
+    "runs/iteration1800-c173-agent-fault/observe/sitecustomize.py": "acc6026472c2662f10ed455a958fff09fdb749aaaa006ce362baf0d3a3de456a",
+    "runs/iteration1800-c173-agent-fault/run.py": "a4e89267de3db60c4d567352a79182d3cc9d0d5eac42106b678b27b7ef461f98",
+    "runs/iteration1800-c173-agent-fault/manifest.json": "5d0687ad48cf50ee8a3c85ab000c4a2f1df7d7a4789be8b6c083e65c5c236182",
+    "runs/iteration1800-c173-agent-fault/child.out": "d38f9bf13bfd12f0f0bc9e3ad4ee2e84cb8f2b334a2162bf76dafcaed2e87b51"
+  },
+  "next_step": "the interval is 3/3 spent; the mandatory review by 1800 decides the disposition",
+  "desktop_required": false,
+  "limits": [
+    "Fault injection and observation are harness-side; the refusal is reached in the real product _publish at the agent page and the exact callable is reinstated before the identical retry."
+  ]
+}
