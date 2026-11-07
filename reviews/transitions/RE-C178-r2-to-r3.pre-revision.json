@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "kind": "in_cycle_plan_revision",
+  "cycle_id": "RE-C178",
+  "current_revision": 2,
+  "next_revision": 3,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "closed_cycle": null,
+  "baseline_iteration": 1822,
+  "review_baseline": 1824,
+  "review_budget": 3,
+  "preserved_iterations": [
+    1823,
+    1824
+  ],
+  "outcomes": {
+    "research-only": [
+      1823,
+      1824
+    ]
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C178/task-plan-r2.md",
+      "sha256": "3df2d22f157ba91d1d3ebfcf65f49a2d1ae4d35b4133a34b3006a13defeea59a",
+      "bytes": 12157
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C178/iteration-reports-before-r3.md",
+      "sha256": "5ce0f9f6c7dd8a2cd9304cd10af99a8891bceaa4275e1ba142e640f29996a1bb",
+      "bytes": 8996
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C178/global-plan-before-r3.md",
+      "sha256": "926f17ace3a0117ab7c184e7f55a69f6df4e974d2cf6eed13867e9b9341a3b95",
+      "bytes": 13010
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C178/user-actions-before-r3.md",
+      "sha256": "ec8405f304ba285d7b3e8b0cbca7e65050ceca30e27bc516a5580425b7ea5345",
+      "bytes": 2272
+    }
+  ],
+  "protected_owner_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "8823d2166dc865135e8a17f3f36e87566a84377c73797f709bf2fcb4325f72e5",
+    "reviews/workflow-status.json": "4e6e2d87e0216c8dd3ef0c36ff1195e9bc236d3310d852bceb2655f3d8893005",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74"
+  },
+  "recorded_utc": "2026-11-07T21:28:23.024115+00:00"
+}

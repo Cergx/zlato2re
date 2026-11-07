@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C178",
+  "revision": 2,
+  "successor_revision": 3,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "baseline_iteration": 1822,
+  "review_baseline": 1824,
+  "iteration_range": [
+    1823,
+    1824
+  ],
+  "started_iterations": [
+    1823,
+    1824
+  ],
+  "counted_iterations": 2,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 8,
+  "old_interval_starts_consumed": 1,
+  "old_review_budget": 3,
+  "next_review_budget": 3,
+  "outcomes": {
+    "completed": [],
+    "partial": [],
+    "failed": [],
+    "research-only": [
+      1823,
+      1824
+    ],
+    "interrupted": []
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C178-r2.md",
+  "reason": "Three-writer invalidation omits the already acquired P519 closing writer and l13_1 realm. One finite different named producer route; original outcome/acceptance/accounting preserved, no corpus resweep.",
+  "recorded_utc": "2026-11-07T21:30:53.614555+00:00"
+}

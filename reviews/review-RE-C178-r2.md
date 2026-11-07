@@ -1,0 +1,23 @@
+# RE-C178 r2 early review — revise to the omitted closing writer
+
+Decision: **revise_approach; acceptance_met:false; cycle_closed:false.** SAME Hero REPUTATION continuity outcome, all four original acceptance groups unchanged. r3/G1/N3; baseline1822/review1824; preserve research-only1823/1824 and both starts (2/10), eight ceiling starts remain; new interval0/3, next1825/review by1827. No cycle close, report reset or reporter.
+
+## Actual result and bounded invalidation
+
+1824 corrects the baseline-reset error: the three entry-offered writers record incoming−2 (P630) or incoming−1 (P505/P620), and its evidence records sixteen P630 repeats,45→15. No product implementation, ordinary-child continuity, native semantic binding or new playable behavior was delivered. Test floor116 is parent-reported, not rerun here. The source-level fresh-slava gap remains a candidate defect, not accepted consumer-visible breakage.
+
+The supplied reachable-readers artifact records four responding members at sampled inputs, with only P404 in the three measured writer realms. Accept failure to acquire a distinguishing route from those THREE writer levels, not global impossibility. P404 is recorded at level **l1_1** (person namespace L1_2); calling its placed level l1_2 is inconsistent with that artifact. The 55+ values are sampled separations, not independently bound exact comparison thresholds. A fourteen-value ladder including baseline, bounded page depth/cap and six-hop travel exploration cannot exclude every intermediate-value/deeper/longer route. These qualifications do not authorize another sweep.
+
+## Independent omitted dependency and executable decision
+
+`offered-writes.json` rows1–3 already records a FOURTH writer: **l13_1 / L13_1.P519_Criminals_Victim**, page8745/reply8747 and page8758/reply9782, each output45 at input47 with no next page. `setters.json` binds its member `scripts\\dialogs\\l13_1\\l13_1.p519_criminals_victim.d519.age.cs`, position75,99, and the entry replies leading onward. Neither 1824's relative-write table nor its realm dictionary covers l13_1. Therefore “every acquired writer decreases” and “no reachable consumer” are not established for ALL acquired writers. P519 may also decrement, but its direction, actual closing effects, authored carry and travel connectivity are **unobserved** here. No increasing writer or joined route is claimed.
+
+Select ONE different named route: **P519's offered closing write → its actual destination/continued session → P320 or P148 below-baseline reader**. First bind the exact source operands, entry-to-offered reply chain, no-page effect shape, and packaged travel connection from l13_1 to l3_1 or l3_3_1. Preserve full ordered script/parameter effects. Do not force an authored gate or invent a load/global-map edge. Inspect the exact reader comparison and its required inputs, rather than infer a threshold from samples. If this finite route cannot distinguish at the real configured baseline, request closure review with that bounded result; no broader writer/reader population, deeper uniform sweep, substitute field or repeated P630 work. This is an omitted required-input producer, not a fourth census or renamed cycle.
+
+If joined, proceed directly to supported candidate-before-publication integration and ONE ordinary stdin child: actual offered closing write, committed value, downstream real discriminating authored evaluation, continued interaction, lifecycle/Save honesty, immediate full model/file refusal and exact-callable restoration before identical retry. Source, integration and intended-consumer proof are dependent work within N3, not compulsory separate starts. A closing-write fixture alone is not acceptance.
+
+## Limits and handoff
+
+Calculated PORT_ONLY only; no native actor/stat/combat/parity. Desktop operations remain terminally paused. No user-only prerequisite. Optional UA-C023-ATTACH deferred; UA-OMO-VERSION fulfilled. All deferred cycle verdicts unchanged; project incomplete; optimization UNMEASURED. Operational bottleneck is population/shape omission in negative interpretation, not measured product speed. A finite missing producer is preferable to another broad survey or an unobserved continuity feature.
+
+Review only: supplied evidence/source selectively read; workflow status returned review_pending. No game/research/tests/builds/delegation/staging/commit. Parent verifies bridge authenticity and ready revision receipt, aligns sole STATE NEXT to r3/G1/N3/review1824/cycle2/10/interval0/3, retains Iteration1824 and canonical reports, and applies verify-revision then revise, NOT activate. Append the above qualifications without rewriting canonical evidence/reports. STATE/status/LOOP remain untouched; no closed-cycle reporter inputs.
