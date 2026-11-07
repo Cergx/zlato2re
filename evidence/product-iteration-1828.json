@@ -1,0 +1,53 @@
+{
+  "iteration": 1828,
+  "cycle_id": "RE-C179",
+  "revision": 1,
+  "kind": "price-carrier location: the .inv tuple is row-local, and the row consumer is still unfound",
+  "recorded_utc": "2026-11-07T22:30:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1828
+  },
+  "status": "REPORTED",
+  "outcome": "research-only",
+  "measured": {
+    "item_reference_resolution": {
+      "tech_names_member": "sdb\\items\\tech_names.sdb",
+      "payload": "39076 bytes, walks under the XOR-0xAA key with 1848 records",
+      "note": "inventory.technical_item_references(payload) raised on this payload because it calls walk_sdb(payload, XOR_KEY) directly; sdb_text.walk_sdb_auto(payload) walks it cleanly, so the product helper is fine when given the decoded table while my ad-hoc call was not",
+      "resolved": {"HLM_1_01_1": 249, "MON_1_0_1": 812}
+    },
+    "itm_payload": {
+      "members": "items\\data\\<reference>.itm",
+      "ref_249": {"bytes": 173, "header_words": [4, 249, 11, 132, 1, 26], "contains_any_inv_tuple_number": false},
+      "ref_812": {"bytes": 118, "header_words": [4, 812, 18, 3221225472, 100000000, 0], "contains_any_inv_tuple_number": false},
+      "ref_248": {"bytes": 206, "header_words": [4, 248, 17, 2147483820, 1, 18], "contains_any_inv_tuple_number": false},
+      "method": "scan every 32-bit word of the payload for 500, 1000, 625, 1250 and 785, the values the inventory tuple actually carries",
+      "finding": "the .itm payload does NOT contain the inventory-row numbers, so the row tuple is row-local data and is not projected from the item file"
+    },
+    "inv_load_site": {
+      "requested_address": "0x14023718",
+      "resolved_function": "FUN_140233d4",
+      "signature": "void __thiscall FUN_140233d4(void *this, void *param_1, undefined4 param_2)",
+      "body_read": [
+        "sets *(this+4) = param_2",
+        "reads the object's string via FUN_14001214, clamps its length to 0x103 and strncpy into local_74c",
+        "copies 0x42 dwords from the length/local into this+0x48",
+        "sets *(this+0x2c) from FUN_1400129c(param_1, 0xffffffff) and calls it again"
+      ],
+      "reading": "this is a streaming-object CONSTRUCTOR that captures a clamped name, copies it into this+0x48 and takes two integers from a helper. It is not the code that consumes an inventory row's 4-6 integers."
+    },
+    "prior_note_confirmed": {
+      "source": "client-dialogue-cs-20261004.json, AUDIT__INV_CHAIN entry",
+      "quote": "Item-row num semantics (price vs level-gate) need the row consumer - one hop open.",
+      "status": "still open after this iteration; the load site resolves to construction, so the consumer must be reached from the loader handle path rather than from this constructor"
+    }
+  },
+  "route_consequence": "the price carrier is not the .itm file, so the only remaining candidate on this route is the .inv row itself, and its semantics cannot be asserted until the row consumer is bound. Nothing was implemented and no row was made buyable; the floor stays 116.",
+  "limits": [
+    "The .itm scan tests for the specific tuple values present in inv009_armor_trader; it does not prove that no item file anywhere carries a price field.",
+    "The decode of the .itm header words (4, ref, N) is an observation about three payloads, not a schema.",
+    "Static decompilation only, with Ghidra's overlapping-global alias caveat; no native parity claim."
+  ],
+  "change_hashes": {},
+  "desktop_required": false
+}

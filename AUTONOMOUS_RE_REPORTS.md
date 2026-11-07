@@ -41,3 +41,19 @@ Iteration 1827 bound the native trade-panel receiver statically, through the exi
 
 Nothing was implemented; the floor stays 116. Limits: static decompilation only, with Ghidra's known overlapping-global alias caveat, so offsets are reported as decompiled rather than re-derived from the byte stream, and no native parity is claimed.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1828, "iteration_id": "Iteration1828", "cycle_id": "RE-C179", "started_utc": "2026-11-07T21:49:43.577040+00:00"} -->
+
+<!-- re-report {"iteration": 1828, "iteration_id": "Iteration1828", "cycle_id": "RE-C179", "outcome": "research-only", "body_sha256": "51eff1549c53e712f5cd2969f4f0570e6ac52afc4fe2169b6903dceaaed64c0c"} -->
+Iteration 1828 narrowed where a purchase price could come from and found the row consumer still unbound.
+
+**The item file does not carry the tuple.** Resolving `HLM_1_01_1` through `sdb\items\tech_names.sdb` (39076 bytes, 1848 records, XOR-0xAA) gives reference **249**, and `items\data\249.itm` is 173 bytes with header words `(4, 249, 11, 132, 1, 26)`. Scanning every 32-bit word for the values the inventory row actually holds — 500, 1000, 625, 1250, 785 — finds **none** of them; the same holds for ref 812 (money, 118 bytes) and ref 248. So the `.inv` row tuple is **row-local** and is not projected from item data.
+
+**A correction to my own tooling note.** `inventory.technical_item_references(payload)` raised `truncated header at 0 of 2` on that payload because it calls `sdb_text.walk_sdb(payload, XOR_KEY)` directly, while `walk_sdb_auto` walks the same bytes cleanly under key 170. The product helper is correct when handed the decoded table; my ad-hoc call was not. Recorded rather than glossed over.
+
+**The load site is construction, not consumption.** `0x14023718` resolves to `FUN_140233d4` — `void __thiscall (this, param_1, param_2)` — which sets `*(this+4) = param_2`, clamps the object's string to `0x103` and copies it into `this+0x48`, copies `0x42` dwords alongside, and takes two integers from `FUN_1400129c(param_1, 0xffffffff)`. That captures a name and two integers; it does not read a row's four-to-six integers.
+
+**This confirms a recorded open hop rather than inventing a result.** The 2026-10-04 audit already stated "item-row num semantics (price vs level-gate) need the row consumer — one hop open". It is still open: the consumer must be reached from the loader's handle path, not from this constructor.
+
+Consequence: on this route the only remaining price carrier is the `.inv` row itself, and its semantics cannot be asserted before that consumer is bound. Nothing was implemented and no row was made buyable; the floor stays 116. Limits: the `.itm` scan tests for the specific values present in `inv009_armor_trader` and so does not prove no item file anywhere has a price field; the `(4, ref, N)` reading is an observation over three payloads, not a schema; static decompilation only, no native parity.
+<!-- /re-report -->
