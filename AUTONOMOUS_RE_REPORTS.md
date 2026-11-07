@@ -71,3 +71,17 @@ Iteration1808 built the source-derived evaluation inventory and ran one joined a
 
 **Limits.** PORT_ONLY; consumer coverage is the product-argument digests at the evaluation call site plus declared immutable-source pre/post equality, with observer reads labelled separately.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1809, "iteration_id": "Iteration1809", "cycle_id": "RE-C174", "started_utc": "2026-11-07T13:37:50.531408+00:00"} -->
+
+<!-- re-report {"iteration": 1809, "iteration_id": "Iteration1809", "cycle_id": "RE-C174", "outcome": "partial", "body_sha256": "c0907d57ac4740beb48b1361397480b2045e3e33f93a576753ee0673d44aedd3"} -->
+Iteration1809 completed the producer map for every evaluation input and checked it against the capture trace.
+
+**Producers.** Levels/scripts (paks); `texts`/`text_blobs` from `sdb\dialogs\dialogsphrases.sdb`; `save_rows`/`counts` from configured area save inputs (the trace records all **10 save slots**); `persons` from level person names; `party_members` from the live roster; `item_counts` from `tech_names.sdb` plus the live owner; `state_overrides` from committed + HeroHasParty; `session` from `placed_session_inputs`. No product caches exist; the observer `_resource_keys` cache is classified observer-only.
+
+**Checks.** Every packaged producer is confirmed by a recorded read entry, and the 1808 capture verifier still passes all checks (`runs/iteration1809-c174-producers`).
+
+**Next.** 1810 is the interval boundary: the review decides the disposition.
+
+**Limits.** The producer map is source-derived; packaged producers are confirmed by the capture's recorded reads.
+<!-- /re-report -->

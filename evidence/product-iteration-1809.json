@@ -1,0 +1,137 @@
+{
+  "iteration": 1809,
+  "cycle_id": "RE-C174",
+  "revision": 2,
+  "kind": "producer map for every evaluation input, checked against the capture read trace",
+  "recorded_utc": "2026-11-07T13:38:31Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1809
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "measured": {
+    "producers": {
+      "levels": {
+        "class": "packaged",
+        "producer": "Pak(levels.pak)",
+        "site": {
+          "line": 94,
+          "text": "self.levels = levels_pak or Pak(os.path.join(data, 'levels.pak'))"
+        }
+      },
+      "scripts": {
+        "class": "packaged",
+        "producer": "Pak(scripts.pak)",
+        "site": {
+          "line": 97,
+          "text": "self.scripts = scripts_pak or Pak(os.path.join(data, 'scripts.pak'))"
+        }
+      },
+      "texts": {
+        "class": "packaged-derived",
+        "producer": "dialogue_phrase_texts()",
+        "site": {
+          "line": 100,
+          "text": "_sdb, self.texts = dialogue_phrase_texts()"
+        },
+        "input": "sdb\\dialogs\\dialogsphrases.sdb"
+      },
+      "text_blobs": {
+        "class": "packaged",
+        "producer": "text_blobs[member]",
+        "site": {
+          "line": 104,
+          "text": "self.text_blobs[member] = _sdb.read(member)"
+        },
+        "input": "sdb\\dialogs\\dialogsphrases.sdb"
+      },
+      "save_rows": {
+        "class": "derived-save",
+        "producer": "configured_area_save_inputs",
+        "site": {
+          "line": 18,
+          "text": "configured_area_save_inputs, level_person_names,"
+        },
+        "input": "Saves/slot*.sav"
+      },
+      "counts": {
+        "class": "derived-save",
+        "producer": "configured_area_save_inputs",
+        "site": {
+          "line": 107,
+          "text": "self.rows, self.counts = configured_area_save_inputs(area_key)"
+        }
+      },
+      "persons": {
+        "class": "packaged-derived",
+        "producer": "level_person_names",
+        "site": {
+          "line": 110,
+          "text": "self.persons = level_person_names(self.levels)"
+        }
+      },
+      "party_members": {
+        "class": "derived-live",
+        "producer": "party_members_input()",
+        "site": {
+          "line": 164,
+          "text": "def party_members_input(self):"
+        }
+      },
+      "item_counts": {
+        "class": "derived-live",
+        "producer": "_live_item_counts()",
+        "site": {
+          "line": 332,
+          "text": "def _live_item_counts(self):"
+        },
+        "input": "sdb\\items\\tech_names.sdb"
+      },
+      "state_overrides": {
+        "class": "derived-session",
+        "producer": "committed + HeroHasParty",
+        "site": {
+          "line": 358,
+          "text": "if self.party is not None and 'HeroHasParty' not in live:"
+        }
+      },
+      "session": {
+        "class": "session",
+        "producer": "placed_session_inputs(area_key)",
+        "site": {
+          "line": 109,
+          "text": "self.session = placed_session_inputs(area_key)"
+        }
+      }
+    },
+    "checks": {
+      "sdb\\dialogs\\dialogsphrases.sdb": true,
+      "tech_names.sdb": true,
+      "save_slots": 10,
+      "observer_cache": "observer-only; classified"
+    },
+    "trace": {
+      "pak_members": 1499,
+      "files": 14
+    },
+    "class_counts": {
+      "derived-live": 2,
+      "derived-save": 2,
+      "derived-session": 1,
+      "packaged": 3,
+      "packaged-derived": 2,
+      "session": 1
+    },
+    "capture_reverify": "runs/iteration1808-c174-inventory/verify.py passes all checks"
+  },
+  "change_hashes": {
+    "runs/iteration1809-c174-producers/producers.py": "3cb4fd5e9af19d094a6dfb1be5f6b1536eb518244c8ddc2c7e34183ce9666a1d",
+    "runs/iteration1809-c174-producers/producers.json": "deddefc07b5da5c00dfbab969fca55dda3e5d55a95a6c429ee4bf0d30f90031d",
+    "runs/iteration1809-c174-producers/producers.out": "a8d3aa6594becf53bfddfa7688c1dda02804cb8123443f791f62a8fffeec22cc"
+  },
+  "next_step": "interval 3/3 spent after the next boundary; the review by 1810 decides",
+  "desktop_required": false,
+  "limits": [
+    "Producer map is source-derived; each packaged producer is confirmed by a recorded read entry in the 1808 capture trace."
+  ]
+}
