@@ -1,0 +1,58 @@
+{
+  "iteration": 1823,
+  "cycle_id": "RE-C178",
+  "revision": 1,
+  "kind": "supplement to evidence/product-iteration-1823.json: reader thresholds and the complete offered-write population",
+  "recorded_utc": "2026-11-07T21:20:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1823
+  },
+  "status": "REPORTED",
+  "reason": "the main measurement showed that 45/46 and 47 are indistinguishable for every evaluable reader, which on its own leaves open whether some other authored route writes a value that DOES cross a threshold. These two measurements close that question.",
+  "threshold_scale": {
+    "method": "for each of the 21 reputation-sensitive members, walk its page graph (depth 3, cap 200) at each ladder value and compare against the 47.0 baseline",
+    "ladder": [
+      0.0,
+      5.0,
+      10.0,
+      20.0,
+      30.0,
+      40.0,
+      47.0,
+      55.0,
+      70.0,
+      90.0,
+      120.0,
+      200.0,
+      500.0,
+      1000.0,
+      10000.0
+    ],
+    "findings": {
+      "identical_at_every_ladder_value": 11,
+      "sensitive_only_below_the_baseline": "l3_3_1/L3_3_1.P148_Ra_Town_Govern differs only at 0.0 (identical at 5.0 and above); l3_1/L3_1.P320_Bugs_Traders_Friend differs at 0/5/10 and at 55 and above, identical across 20..47",
+      "sensitive_just_above_the_baseline": "l1_1/L1_2.P404_Sister_Of_Mercy2 and l6_1_1/L6_1.P460_Mad_Scientist differ at 55, 70, 90, 120, 200 and 500 while identical across 0..47",
+      "nearest_threshold_to_the_baseline": "the 20..47 band is IDENTICAL for every one of the 21 candidates; the closest separating values are 55 above and 10 below"
+    },
+    "artifact": "runs/iteration1823-c178-reputation/threshold-ladder.json"
+  },
+  "complete_offered_write_population": {
+    "method": "walk ALL 152 members that contain a parameter command (not only their entry replies) to depth 4, cap 300 states, at the 47.0 baseline, and collect every person_parameters_set REPUTATION effect the evaluator actually produces",
+    "members_walked": 152,
+    "observed_writes": 6,
+    "distinct_values": [
+      45.0,
+      46.0
+    ],
+    "writes_outside_the_20_to_47_dead_band": 0,
+    "interpretation": "on the evaluable authored corpus, REPUTATION can only ever leave a setter as 45 or 46, while every reputation-sensitive reader is identical across 20..47. The two populations are disjoint, so no authored writer can move any evaluable reader.",
+    "artifact": "runs/iteration1823-c178-reputation/offered-writes.json",
+    "limit": "still bounded to SEF placed persons with an authored dialogue and depth 4 from their entry page; it does not enumerate .cs members outside the placed-person population, and 23 members refuse as unsupported"
+  },
+  "conclusion": "C178's planned outcome is not reachable on the evaluable corpus: writers produce only 45/46, readers separate only at <=10 or >=55, and no authored route joins them. Implementing committed-reputation carry would still be unobservable, so a substitute or partial route must be chosen by the review rather than assumed.",
+  "change_hashes": {
+    "runs/iteration1823-c178-reputation/threshold-ladder.json": "0b7619f6d7748aec60ef194978b214e2b558813b19d829fee98e5784deb404b5",
+    "runs/iteration1823-c178-reputation/offered-writes.json": "58fa794289f3bf7523978f48b9446a8ef2a62c024da09259de1adead97b2f713"
+  },
+  "desktop_required": false
+}
