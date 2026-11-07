@@ -119,3 +119,19 @@ Iteration1801 repaired the remaining observer edge and ran one joined ordinary r
 
 **Limits.** The fault is harness-injected into the real product `_publish`; the pak trace records actual bytes read from the immutable product archives.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1802, "iteration_id": "Iteration1802", "cycle_id": "RE-C173", "started_utc": "2026-11-07T12:50:56.553164+00:00"} -->
+
+<!-- re-report {"iteration": 1802, "iteration_id": "Iteration1802", "cycle_id": "RE-C173", "outcome": "partial", "body_sha256": "3a88ebe20ecd599285baf1cfc6b6a1c0783dedcd1da5d6994eede8189c7b54cb"} -->
+Iteration1802 reran the joined route with a loose-open trace and independently recomputed every digest.
+
+**Verification.** A separate verifier recomputed all **1,486 pak member reads** (items/levels/scripts/sdb) and all **4 loose inputs** from bytes — all match — plus all 120 module paths+hashes, the observer, sink and stdin/stdout/stderr. The hash join classifies product code, packaged sources, loose inputs, observer/sink and declares caches empty.
+
+**Refusal chain.** The nested refusal is unchanged, the refused object equals the nested boundary, restoration happens at `readline` with command `choose 1` (`restored_identity=True`), and the restored snapshot equals the refused one.
+
+**Route.** Money 995 once, agent effect once, exit 0, empty stderr, sink installed, no attempt log, no checkpoint files (`runs/iteration1802-c173-inputs-verify`).
+
+**Next.** 1803 joins the retained independent controls to this capture and confirms the mutable-field population; the review by 1804 decides the disposition.
+
+**Limits.** The loose trace covers read opens under the game root; the pak trace covers every pak member read; all digests are recomputed independently.
+<!-- /re-report -->

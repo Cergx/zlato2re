@@ -1,0 +1,156 @@
+{
+  "iteration": 1802,
+  "cycle_id": "RE-C173",
+  "revision": 3,
+  "kind": "full-route input trace (pak + loose) with independent recomputation and a pre/post hash join",
+  "recorded_utc": "2026-11-07T12:51:56Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1802
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "measured": {
+    "child": {
+      "pid": 17480,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-m",
+        "replay.placed_terminal",
+        "--level",
+        "l10_1",
+        "--x",
+        "210",
+        "--y",
+        "125"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "environment": {
+        "PYTHONPATH": "C:\\re\\zlato2re\\runs\\iteration1802-c173-inputs-verify\\observe",
+        "CLI_MODULES_LOG": "C:\\re\\zlato2re\\runs\\iteration1802-c173-inputs-verify\\modules.json",
+        "CLI_RESOURCES_LOG": "C:\\re\\zlato2re\\runs\\iteration1802-c173-inputs-verify\\resources.json",
+        "CLI_INPUTS_LOG": "C:\\re\\zlato2re\\runs\\iteration1802-c173-inputs-verify\\inputs.json",
+        "CLI_PROOF_LOG": "C:\\re\\zlato2re\\runs\\iteration1802-c173-inputs-verify\\proof.jsonl",
+        "CLI_FAULT_PAGE": "7750",
+        "ATOMIC_DESKTOP_LOG": "C:\\re\\zlato2re\\runs\\iteration1802-c173-inputs-verify\\attempts.log"
+      },
+      "stdin": {
+        "bytes": 175,
+        "sha256": "fb8ce6b5da966ccbf4a18765fb194cb5b2943a0949f7427dd05db24802e6c453"
+      },
+      "stdout": {
+        "bytes": 6610,
+        "sha256": "9a760391033f7f0da94f274e2be70ac315239c689300955d8fd383b16e48ef91"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "attempt_log_created": false,
+      "checkpoint_files": []
+    },
+    "refusals": [
+      "'0'",
+      "'-1'",
+      "'99'",
+      "'x'",
+      "None",
+      "'1'"
+    ],
+    "fault_chain": {
+      "refused_equals_nested": true,
+      "nested_before_equals_after": true,
+      "restored_identity": true,
+      "restored_command": "choose 1",
+      "restored_equals_refused": true
+    },
+    "inputs": {
+      "pak_reads": 1486,
+      "distinct_paks": [
+        "C:\\re\\zlato2game\\Data\\items.pak",
+        "C:\\re\\zlato2game\\Data\\levels.pak",
+        "C:\\re\\zlato2game\\Data\\scripts.pak",
+        "C:\\re\\zlato2game\\Data\\sdb.pak"
+      ],
+      "loose_opens": [
+        "C:\\re\\zlato2game\\Data\\items.pak",
+        "C:\\re\\zlato2game\\Data\\levels.pak",
+        "C:\\re\\zlato2game\\Data\\scripts.pak",
+        "C:\\re\\zlato2game\\Data\\sdb.pak"
+      ]
+    },
+    "verification": {
+      "script": "runs/iteration1802-c173-inputs-verify/verify.py",
+      "ok": true,
+      "failures": [],
+      "pak_members_recomputed": 1486,
+      "hash_join": {
+        "product_code": {
+          "modules": 120,
+          "project_modules": 24,
+          "all_hashes_match_current": true
+        },
+        "packaged_sources": {
+          "pak_files": {
+            "C:\\re\\zlato2game\\Data\\items.pak": {
+              "bytes": 4044708,
+              "sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0"
+            },
+            "C:\\re\\zlato2game\\Data\\levels.pak": {
+              "bytes": 402004345,
+              "sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614"
+            },
+            "C:\\re\\zlato2game\\Data\\scripts.pak": {
+              "bytes": 3000694,
+              "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+            },
+            "C:\\re\\zlato2game\\Data\\sdb.pak": {
+              "bytes": 542847,
+              "sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+            }
+          },
+          "members_verified": 1486
+        },
+        "loose_inputs": {
+          "C:\\re\\zlato2game\\Data\\items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+          "C:\\re\\zlato2game\\Data\\levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+          "C:\\re\\zlato2game\\Data\\scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+          "C:\\re\\zlato2game\\Data\\sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+        },
+        "observer": {
+          "bytes": 10801,
+          "sha256": "90dc9af6d4187430b37e0f07ced32e8ecd7fe3cd983184a532d9347d59d7a1b6"
+        },
+        "sink": {
+          "bytes": 1235,
+          "sha256": "75c015dcaa9aba260544a9ed00a432389114706e1725855b810f703b7246b7f0"
+        },
+        "caches": {
+          "declared": [],
+          "note": "no cache rows were involved"
+        }
+      }
+    },
+    "route": {
+      "money_995": 1,
+      "agent_effect_once": true,
+      "stderr_bytes": 0,
+      "exit_zero": true,
+      "sink_installed": true
+    }
+  },
+  "change_hashes": {
+    "runs/iteration1802-c173-inputs-verify/observe/sitecustomize.py": "90dc9af6d4187430b37e0f07ced32e8ecd7fe3cd983184a532d9347d59d7a1b6",
+    "runs/iteration1802-c173-inputs-verify/run.py": "7220a50b6eb41e34452e0df94937f5cc18203a18efdbef45aa50523d64885603",
+    "runs/iteration1802-c173-inputs-verify/verify.py": "127147b14a2aa986d665c8def0779f1b67bd7a6ddc599a0cfaccb5a1ef979372",
+    "runs/iteration1802-c173-inputs-verify/manifest.json": "93bf2e2751d055bc3aa464a1f404aba06b8ad76f0f7faac80cdaddab8ca534bc",
+    "runs/iteration1802-c173-inputs-verify/verify.json": "0f80d12e468f545d8f93f61354ae971829b498ebed01f4ec5aaf5a236258c81a",
+    "runs/iteration1802-c173-inputs-verify/inputs.json": "ee92ccf7233ca3fa9d33eb7f56ecaa9dafb72fb9341da0ff02c86ad73fc3a911"
+  },
+  "next_step": "1803 joins the retained independent controls to this capture and confirms the mutable-field population; then the review by 1804",
+  "desktop_required": false,
+  "limits": [
+    "The loose-open trace covers read opens under the game root; the pak trace covers every pak member read. The verifier recomputes all digests from bytes."
+  ]
+}
