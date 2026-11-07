@@ -1923,6 +1923,41 @@ else:
             self.assertIsNone(reader.party_result)
             self.assertEqual(reader.committed, {})
 
+    def test_a_non_null_party_result_survives_dismissal_and_reopen(self):
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        session.select_speaker(110, 63)
+        session.choose(6645)
+        session.choose(900)
+        entry = session.select_speaker(110, 63)
+        self.assertEqual(entry['phrase_key'], 15090)
+        self.assertEqual(session.party_result, 2.0)
+        self.assertEqual(session.party.members, ('L2_1.P143_Zemfira',))
+        session.dismiss()
+        self.assertEqual(session.party_result, 2.0)
+        self.assertEqual(session.party.members, ('L2_1.P143_Zemfira',))
+        self.assertEqual(session.committed['HeroHasParty'], 2.0)
+        reopened = session.open()
+        self.assertEqual(reopened['phrase_key'], 15090)
+        self.assertEqual(session.party_result, 2.0)
+        self.assertEqual(session.party.members, ('L2_1.P143_Zemfira',))
+
+    def test_a_real_page_plus_an_unsupported_party_command_refuses_atomically(self):
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        session.select_speaker(110, 63)
+        session.choose(6645)
+        session.choose(900)
+        candidate = session._evaluate(dict(session.committed))
+        self.assertEqual(candidate['phrase_key'], 15090)
+        self.assertTrue(candidate.get('party_commands'))
+        rejected = dict(candidate)
+        rejected['party_commands'] = tuple(candidate['party_commands']) + (
+            {'command_id': 0x04000009, 'person': 'L2_1.P143_Zemfira'},)
+        before = (_transition_snapshot(session), session.party, session.party_result)
+        with self.assertRaises(PlacedSessionRefused):
+            session._apply_party(rejected)
+        self.assertEqual((_transition_snapshot(session), session.party,
+                          session.party_result), before)
+
     def test_a_companion_checkpoint_refuses_another_live_context(self):
         import tempfile
 

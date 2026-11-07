@@ -153,3 +153,21 @@ Iteration1782 repaired the companion admission/evaluation binding.
 
 **Limits.** The binding covers the finite admission/level/script/text/save members for this route, not a broad archive census.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1783, "iteration_id": "Iteration1783", "cycle_id": "RE-C171", "started_utc": "2026-11-07T09:55:29.732700+00:00"} -->
+
+<!-- re-report {"iteration": 1783, "iteration_id": "Iteration1783", "cycle_id": "RE-C171", "outcome": "partial", "body_sha256": "52d24519ba636bb8d26113b4198976de8c14b5a2a5d0efa26af74bfe087e3349"} -->
+Iteration1783 closed the observer and artifact priorities.
+
+**Immutable artifacts.** The writer (ordinary CLI) saves `removed.json` (969 bytes, `1d3311…`). A distinct real reader process resumes it and reports the **pre-open** state — empty roster, native result **3.0**, write 4.0 — before opening 15090, closing 15088 and saving `rejoined.json` (1010 bytes, `4f3548…`). A third real reader reports the pre-open rejoined state: the member, result **2.0**, write 10.0. The removed file is re-hashed after the reader and is **unchanged**.
+
+**Attribution.** Every child records pid, argv, cwd, executable, Python version and environment and keeps its raw stdout/stderr; all exit 0 with empty stderr and **zero sink attempts**.
+
+**Regressions.** The non-null result 2.0 and the member survive a dismissal and the reopen of 15090; the real 15090 candidate with one extra unsupported party command refuses with the whole snapshot, roster and result unchanged.
+
+**Verification.** `tests/test_placed_terminal.py` runs **81 tests OK** (floor 79→81).
+
+**Next.** 1784 is the final start: earn and save the changed state before a reached fault in one running ordinary child with complete immediate state/file pairs, then the review by 1784.
+
+**Limits.** The readers are real processes using the product session API (the CLI cannot re-point its save path after resume); the writer is the ordinary CLI.
+<!-- /re-report -->

@@ -1,0 +1,159 @@
+{
+  "iteration": 1783,
+  "cycle_id": "RE-C171",
+  "revision": 3,
+  "kind": "immutable removed/rejoined artifacts, pre-open distinct readers, non-null dismissal and real-page mixed-effect refusal",
+  "recorded_utc": "2026-11-07T09:59:57Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1783
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "observer": "runs/iteration1783-c171-observer/observer.py: the writer is the ordinary CLI saving removed.json; a distinct real reader process resumes it and reports the PRE-OPEN state (empty roster, result 3.0, write 4.0), then opens 15090, closes 15088 and saves rejoined.json (1010 B); a third real reader resumes rejoined.json and reports the pre-open state (member, result 2.0, 10.0); the removed artifact is re-hashed after the reader and is unchanged",
+    "tests": [
+      "test_a_non_null_party_result_survives_dismissal_and_reopen: after the reunion entry the non-null result 2.0 and the member survive a dismissal and the reopen of 15090",
+      "test_a_real_page_plus_an_unsupported_party_command_refuses_atomically: the real 15090 candidate with one extra unsupported party command refuses with the whole snapshot, roster and result unchanged"
+    ],
+    "floor": "test_placed_terminal 79 -> 81"
+  },
+  "measured": {
+    "children": [
+      {
+        "name": "writer",
+        "pid": 14556,
+        "returncode": 0,
+        "argv": [
+          "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+          "-m",
+          "replay.placed_terminal",
+          "--level",
+          "l2_2_1",
+          "--x",
+          "110",
+          "--y",
+          "63",
+          "--checkpoint-path",
+          "C:\\re\\zlato2re\\runs\\iteration1783-c171-observer\\removed.json"
+        ],
+        "cwd": "C:\\re\\zlato2re",
+        "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "python": "3.13.14",
+        "environment": {
+          "PYTHONPATH": "C:/re/zlato2re/runs/iteration1727-c163-atomic/sink",
+          "ATOMIC_DESKTOP_LOG": "C:/re/zlato2re/runs/iteration1783-c171-observer/attempts.log"
+        },
+        "stdin": {
+          "bytes": 32,
+          "sha256": "5a61cada213f4bba44e2941d51dcf6dca5568ae5f6cbea636d3a3fbf1d9defc4"
+        },
+        "stdout": {
+          "bytes": 2927,
+          "sha256": "6326572f723208a70c31e176bac134a16c500ea1971c1d9addd92a80738c45b4"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "reader",
+        "pid": 11012,
+        "returncode": 0,
+        "argv": [
+          "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+          "C:\\re\\zlato2re\\runs\\iteration1783-c171-observer\\api_child.py",
+          "--mode",
+          "reader",
+          "--resume",
+          "C:\\re\\zlato2re\\runs\\iteration1783-c171-observer\\removed.json",
+          "--save",
+          "C:\\re\\zlato2re\\runs\\iteration1783-c171-observer\\rejoined.json"
+        ],
+        "cwd": "C:\\re\\zlato2re",
+        "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "python": "3.13.14",
+        "environment": {
+          "PYTHONPATH": "C:/re/zlato2re/runs/iteration1727-c163-atomic/sink",
+          "ATOMIC_DESKTOP_LOG": "C:/re/zlato2re/runs/iteration1783-c171-observer/attempts.log"
+        },
+        "stdin": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 471,
+          "sha256": "5f832caea18af5928b3de904a61cb68c303e151f9bf66d7e34ed30fe80803fc9"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "third",
+        "pid": 4092,
+        "returncode": 0,
+        "argv": [
+          "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+          "C:\\re\\zlato2re\\runs\\iteration1783-c171-observer\\api_child.py",
+          "--mode",
+          "third",
+          "--resume",
+          "C:\\re\\zlato2re\\runs\\iteration1783-c171-observer\\rejoined.json"
+        ],
+        "cwd": "C:\\re\\zlato2re",
+        "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "python": "3.13.14",
+        "environment": {
+          "PYTHONPATH": "C:/re/zlato2re/runs/iteration1727-c163-atomic/sink",
+          "ATOMIC_DESKTOP_LOG": "C:/re/zlato2re/runs/iteration1783-c171-observer/attempts.log"
+        },
+        "stdin": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 301,
+          "sha256": "a9ba3d80472d081a153b8539831f7f2e5434419032d36f845679aa1131cc5418"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ],
+    "removed": {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1783-c171-observer\\removed.json",
+      "after_writer": {
+        "bytes": 969,
+        "sha256": "1d3311875d983612a2905901cdbab0b2ed3913d993cf8762d9eb1399a162991b"
+      },
+      "after_reader": {
+        "bytes": 969,
+        "sha256": "1d3311875d983612a2905901cdbab0b2ed3913d993cf8762d9eb1399a162991b"
+      },
+      "unchanged": true
+    },
+    "rejoined": {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1783-c171-observer\\rejoined.json",
+      "bytes": 1010,
+      "sha256": "4f354877004250b92b72da58abdedf86edb2f78284b4bc65b3f8377d92899e19"
+    },
+    "attempt_log_created": false,
+    "all_clean": true,
+    "focused_suite": "tests/test_placed_terminal.py 81 tests OK"
+  },
+  "change_hashes": {
+    "tests/test_placed_terminal.py": "c8995d9145b42c2ec61b03c6dff8ae83018a3fe4592e5e26e4c1bc7de525602b",
+    "tests/run_all.py": "17fd0f641fd6a17a0820dd501f9fdbe1b0a234c28722bb26eaf13309cf738967",
+    "runs/iteration1783-c171-observer/observer.py": "ab9462158f1a218b3badff709a25bb51c7554ff1d1a4ec85a1bae8dcf07f3b6d",
+    "runs/iteration1783-c171-observer/api_child.py": "3de474b7a0749d5d5e2341c3d75c85ca8d2382f03a11a6c05d2ff2a3ac7fa428",
+    "runs/iteration1783-c171-observer/manifest.json": "019d31ae1da2b51dbc5c15125bbc55431aff8e48fc0c67e1e73b351d59c71baa"
+  },
+  "next_step": "1784 is the final start: earn and save the changed state before a reached fault in one running ordinary child with complete immediate state/file pairs and raw identity, then the review by 1784",
+  "desktop_required": false,
+  "limits": [
+    "The readers are real processes using the product session API (the CLI cannot re-point its save path after resume); the writer is the ordinary CLI. No desktop operations; zero sink attempts."
+  ]
+}
