@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C176",
+  "final_revision": 6,
+  "status": "completed",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1814,
+  "review_baseline": 1819,
+  "review_budget": 2,
+  "iteration_range": [
+    1815,
+    1820
+  ],
+  "cycle_started_iterations": 6,
+  "cycle_started_iteration_ids": [
+    1815,
+    1816,
+    1817,
+    1818,
+    1819,
+    1820
+  ],
+  "counted_iterations": 6,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1820
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 4,
+  "durable_starts": [
+    {
+      "iteration": 1815,
+      "iteration_id": "Iteration1815",
+      "cycle_id": "RE-C176",
+      "started_utc": "2026-11-07T14:58:14.971051+00:00"
+    },
+    {
+      "iteration": 1816,
+      "iteration_id": "Iteration1816",
+      "cycle_id": "RE-C176",
+      "started_utc": "2026-11-07T15:14:18.873635+00:00"
+    },
+    {
+      "iteration": 1817,
+      "iteration_id": "Iteration1817",
+      "cycle_id": "RE-C176",
+      "started_utc": "2026-11-07T15:31:13.998442+00:00"
+    },
+    {
+      "iteration": 1818,
+      "iteration_id": "Iteration1818",
+      "cycle_id": "RE-C176",
+      "started_utc": "2026-11-07T15:45:06.151601+00:00"
+    },
+    {
+      "iteration": 1819,
+      "iteration_id": "Iteration1819",
+      "cycle_id": "RE-C176",
+      "started_utc": "2026-11-07T15:54:01.972839+00:00"
+    },
+    {
+      "iteration": 1820,
+      "iteration_id": "Iteration1820",
+      "cycle_id": "RE-C176",
+      "started_utc": "2026-11-07T16:09:37.643831+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1815,
+      "iteration_id": "Iteration1815",
+      "cycle_id": "RE-C176",
+      "outcome": "partial",
+      "body_sha256": "cdde79cfaf449ff591e568e51a9afd051efec9554fa2ed6f9785b79492a4baeb"
+    },
+    {
+      "iteration": 1816,
+      "iteration_id": "Iteration1816",
+      "cycle_id": "RE-C176",
+      "outcome": "partial",
+      "body_sha256": "9cb8e7a3cfc8da372e65610365ffb5c9dd03819d5bfa611d023c451ec5e95c13"
+    },
+    {
+      "iteration": 1817,
+      "iteration_id": "Iteration1817",
+      "cycle_id": "RE-C176",
+      "outcome": "partial",
+      "body_sha256": "7170267d5034c873514a6b92cd67dc9673d451e22f4281331c78380c7ced0ea3"
+    },
+    {
+      "iteration": 1818,
+      "iteration_id": "Iteration1818",
+      "cycle_id": "RE-C176",
+      "outcome": "partial",
+      "body_sha256": "f20b8a44b061a3951c56bb5ed9d7bbb8d7fd1627bffb93d8a080307658360e69"
+    },
+    {
+      "iteration": 1819,
+      "iteration_id": "Iteration1819",
+      "cycle_id": "RE-C176",
+      "outcome": "partial",
+      "body_sha256": "0c1599d8068e28ac4fc2fc5474578ae1d7f418f03bcb73181cabb3feac787564"
+    },
+    {
+      "iteration": 1820,
+      "iteration_id": "Iteration1820",
+      "cycle_id": "RE-C176",
+      "outcome": "partial",
+      "body_sha256": "0b03a809e724df510c214d938e09caa435fd21e14e4ffad1389aaefa8390c890"
+    }
+  ],
+  "outcome": "All four original bounded authored named-member ally-order groups supported; accepted offered route, raw API builder/edge coverage, immediate same-population model/files and finite background envelope. PORT_ONLY; no stored-order persistence schema, combat or native parity.",
+  "accepted_groups": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "partial_groups": [],
+  "review_path": "reviews/review-RE-C176-r6.md",
+  "audit_path": "reviews/archive/RE-C176/reviewer-verification-r6.json",
+  "next_cycle": "RE-C177",
+  "optimization": "UNMEASURED",
+  "user_only_blocker": null,
+  "verification_limit": "Current test-only nonvacuity addition postdates captured focused log; parent checks current changed test after specialist finishes, not a new RE start."
+}

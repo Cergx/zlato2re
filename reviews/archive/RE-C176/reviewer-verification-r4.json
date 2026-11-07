@@ -1,0 +1,527 @@
+{
+  "schema": 1,
+  "kind": "offline_strategic_review",
+  "cycle_id": "RE-C176",
+  "revision": 4,
+  "recorded_utc": "2026-11-07T15:49:18.955660+00:00",
+  "product_executed": false,
+  "tests_rerun": false,
+  "raw_joins": {
+    "proof": true,
+    "inputs": true,
+    "modules": true
+  },
+  "pins": {
+    "population": 84,
+    "current_all_match": true,
+    "pre_post_equal": true,
+    "checks": [
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\compositor.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\cs_dialogue.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\cs_reader.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\csx.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\dare_audio.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\dialogue_delivery.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\dialogue_entry.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\dialogue_key.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\dialogue_render.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\dialogue_text.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\entity_presentation.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\game_clock.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\global_map.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\ground_movement.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\ground_routes.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\hero_attributes.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\hero_effective.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\hero_record.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\host_data.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\input_play.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\interaction.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\inv_reader.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\inventory.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\item_catalog.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\kotar_checkpoint.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\kotar_session.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\kotar_terminal.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\l13_movement.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\lvl_reader.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\mask_consumer.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\native_clip.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\native_interaction.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\native_movement.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\pak_reader.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\party.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\person_script.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\placed_checkpoint.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\placed_dialogue.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\placed_session.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\placed_terminal.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\progress.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\quest_registration.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\render_exits.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\rl5_checkpoint.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\save_browser.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\save_reader.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\scene_overview.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\scene_render.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\script_parser.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\sdb_text.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\sdsc_reader.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\sef_text.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\server_dialogue.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\shader_script.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\sound_map.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\spell_fx.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\tdsc_reader.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\test_cs_corpus.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\test_person_corpus.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\test_script_parser.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\test_shader_corpus.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\travel.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\ui_font.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\ui_panel.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\replay\\zemfira_terminal.py",
+        "matches": true
+      },
+      {
+        "group": "product_sources",
+        "path": "C:\\re\\zlato2re\\automation\\host_paths.py",
+        "matches": true
+      },
+      {
+        "group": "paks",
+        "path": "C:\\re\\zlato2game\\Data\\items.pak",
+        "matches": true
+      },
+      {
+        "group": "paks",
+        "path": "C:\\re\\zlato2game\\Data\\levels.pak",
+        "matches": true
+      },
+      {
+        "group": "paks",
+        "path": "C:\\re\\zlato2game\\Data\\scripts.pak",
+        "matches": true
+      },
+      {
+        "group": "paks",
+        "path": "C:\\re\\zlato2game\\Data\\sdb.pak",
+        "matches": true
+      },
+      {
+        "group": "saves",
+        "path": "C:\\re\\zlato2game\\Saves\\slot0.sav",
+        "matches": true
+      },
+      {
+        "group": "saves",
+        "path": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+        "matches": true
+      },
+      {
+        "group": "saves",
+        "path": "C:\\re\\zlato2game\\Saves\\slot2.sav",
+        "matches": true
+      },
+      {
+        "group": "saves",
+        "path": "C:\\re\\zlato2game\\Saves\\slot3.sav",
+        "matches": true
+      },
+      {
+        "group": "saves",
+        "path": "C:\\re\\zlato2game\\Saves\\slot4.sav",
+        "matches": true
+      },
+      {
+        "group": "saves",
+        "path": "C:\\re\\zlato2game\\Saves\\slot5.sav",
+        "matches": true
+      },
+      {
+        "group": "saves",
+        "path": "C:\\re\\zlato2game\\Saves\\slot6.sav",
+        "matches": true
+      },
+      {
+        "group": "saves",
+        "path": "C:\\re\\zlato2game\\Saves\\slot7.sav",
+        "matches": true
+      },
+      {
+        "group": "saves",
+        "path": "C:\\re\\zlato2game\\Saves\\slot8.sav",
+        "matches": true
+      },
+      {
+        "group": "saves",
+        "path": "C:\\re\\zlato2game\\Saves\\slot9.sav",
+        "matches": true
+      },
+      {
+        "group": "sinks",
+        "path": "C:\\re\\zlato2re\\runs\\iteration1727-c163-atomic\\sink\\sitecustomize.py",
+        "matches": true
+      },
+      {
+        "group": "sinks",
+        "path": "C:\\re\\zlato2re\\runs\\iteration1682-c154\\sink\\sitecustomize.py",
+        "matches": true
+      },
+      {
+        "group": "config",
+        "path": "C:\\re\\zlato2re\\local\\host.json",
+        "matches": true
+      },
+      {
+        "group": "observer",
+        "path": "C:\\re\\zlato2re\\runs\\iteration1818-c176-filepairs\\observe\\sitecustomize.py",
+        "matches": true
+      }
+    ]
+  },
+  "raw_streams": {
+    "stdin": true,
+    "stdout": true,
+    "stderr": true
+  },
+  "module_rows": 144,
+  "module_digest_mismatches": [],
+  "controls": {
+    "count": 11,
+    "attempts": 11,
+    "pid_case_one_each": true,
+    "streams": 22,
+    "stream_hashes_match": true
+  },
+  "canonical_bodies": [
+    {
+      "iteration": 1815,
+      "matches": true
+    },
+    {
+      "iteration": 1816,
+      "matches": true
+    },
+    {
+      "iteration": 1817,
+      "matches": true
+    },
+    {
+      "iteration": 1818,
+      "matches": true
+    }
+  ],
+  "chronology": {
+    "first_4462": 16,
+    "refusal": 18,
+    "retry_command_read": 19,
+    "exact_restoration": 20,
+    "pre_refused_restored_equal": true
+  },
+  "party_reads": {
+    "count": 6,
+    "equal": true
+  },
+  "checkpoint": {
+    "artifact": {
+      "bytes": 964,
+      "sha256": "0c7f284d50240743ee91fa76127623d2a925dbd3bfbe58ba472b63dde452168f"
+    },
+    "save_model_equal": true,
+    "save_files_equal": true,
+    "restart_files_equal": true,
+    "same_checkpoint_path": true
+  },
+  "remaining_gaps": [
+    "No file observations at command entry, publication refusal or restoration; read-only rows lack files; manifest/exit checkpoint_files literal empty and exit checkpoint_path None despite real artifact.",
+    "1818 stdin omits malformed party extra bracket; no merged claimed coverage.",
+    "No-page test still replaces _evaluate with prebuilt placed_close, bypassing actual open_placed_dialogue predicate; no reached entry/no-page publish/retire refusal checks.",
+    "Semantic _snapshot_transition still contains policy_stored and restore setattr installs every key.",
+    "Depth-3/10-state no-page search reported in evidence but no retained search code/output/visited population in assigned run; not independently reproducible from supplied artifacts."
+  ],
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C176/task-plan-r4.md",
+      "bytes": 11247,
+      "sha256": "032c3c3d5f2e8dfeca1efa28974fa032961c70b8e85a246433f3be0c7fefd00b"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C176/iteration-reports-before-r5.md",
+      "bytes": 8839,
+      "sha256": "e071cc05938fd665a412ec4c2303c55bfa3877e29b7bf853fdd23bdde36166b8"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C176/global-plan-before-r5.md",
+      "bytes": 50657,
+      "sha256": "940ed7848aee9dba949115b4ec5b09af31381ab1b06f2eb9dc1f1ad68f2959c8"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C176/user-actions-before-r5.md",
+      "bytes": 1905,
+      "sha256": "ed88692a9ebae4d78450267480f0acf249d467be5143b2021987fcb885b22325"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "kind": "genuine_cycle_close",
+  "closed_cycle": "RE-C176",
+  "next_cycle": "RE-C177",
+  "baseline_iteration": 1820,
+  "review_path": "reviews/review-RE-C176-r6.md",
+  "archive_equality_verified": true,
+  "pre_close_files": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "94fff173e7936a75d743dc77870d7a15e15c70d7c4bede06c5e47799624cb3e1",
+    "AUTONOMOUS_RE_REPORTS.md": "7ac2df70db0ea85b746f853ffc52bd4622f0c146406e749d0788b65819d1ebba",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "d08b971e1c4160ca4ed3644477085b519e6f203f119698654db2349854761a12",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "4efd830615043b8f682ee4701d95f3d7a5caabc7235afd7da0923318293ce65a",
+    "AUTONOMOUS_RE_STATE.md": "c443ffc0426fa80a4edffefeb378d8fb5f4747b46dbcccedb08b4cc968d7be24",
+    "reviews/workflow-status.json": "f921e242ce93508c52d4a5fa5fc57f74dbdf0cd83409c1202a965f51178fc9a4"
+  },
+  "archive_inputs": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C176/task-plan-r6.md",
+      "sha256": "94fff173e7936a75d743dc77870d7a15e15c70d7c4bede06c5e47799624cb3e1"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C176/iteration-reports.md",
+      "sha256": "7ac2df70db0ea85b746f853ffc52bd4622f0c146406e749d0788b65819d1ebba"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C176/global-plan-before-close.md",
+      "sha256": "d08b971e1c4160ca4ed3644477085b519e6f203f119698654db2349854761a12"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C176/user-actions-before-close.md",
+      "sha256": "4efd830615043b8f682ee4701d95f3d7a5caabc7235afd7da0923318293ce65a"
+    }
+  ],
+  "instruction": "Finish this same prepared close; preserve six canonical starts/reports. Parent alone applies transition and reporting; reviewer does not mutate STATE/status. Ready receipt written last."
+}

@@ -1,19 +1,11 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C176",
+  "active_cycle": "RE-C177",
   "last_transition": {
-    "id": "RE-C176-r5-to-r6",
-    "receipt": "reviews/transitions/RE-C176-r5-to-r6.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C176-r6-to-RE-C177",
+    "receipt": "reviews/transitions/RE-C176-r6-to-RE-C177.receipt.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C176",
-    "reason": "achieved outcome for groups 1/3: the actual ally builder and both reached failure edges are now exercised, and one path-keyed file population is joined to one ordinary consumer with a falsified verifier",
-    "agent_id": "20261107T181527Z-29f10a03",
-    "assignment": "runs/iteration1820-c176-complete-pairs/reviewer-assignment.md"
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -24,29 +16,45 @@
       "transcript": "history://C059ScaleReview1250"
     }
   ],
-  "reporting": null,
   "last_review": {
     "cycle_id": "RE-C176",
-    "revision": 5,
-    "review_path": "reviews/review-RE-C176-r5.md",
-    "receipt": "reviews/transitions/RE-C176-r5-to-r6.json",
-    "disposition": "reviews/archive/RE-C176/revision5-closure.json",
+    "revision": 6,
+    "review_path": "reviews/review-RE-C176-r6.md",
+    "receipt": "reviews/transitions/RE-C176-r6-to-RE-C177.receipt.json",
+    "closure": "reviews/archive/RE-C176/closure.json",
+    "audit": "reviews/archive/RE-C176/reviewer-verification-r6.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": null,
-    "decision": "revise_approach",
+    "agent_id": "20261107T201916Z-20fd8982",
+    "decision": "close_completed",
+    "acceptance_met": true,
+    "cycle_closed": true,
+    "next_cycle": "RE-C177",
     "authorized": {
-      "revision": 6,
-      "review_budget": 2,
-      "review_baseline": 1819,
+      "revision": 1,
+      "global_milestone": "G3",
+      "review_budget": 4,
+      "review_baseline": 1820,
       "cycle_hard_max": 10,
       "starts_preserved": [
         1815,
         1816,
         1817,
         1818,
-        1819
+        1819,
+        1820
       ]
-    }
+    },
+    "dispatch_note": "two dispatches (20261107T181527Z-29f10a03, 20261107T191627Z-20fd8982) timed out with zero stdout and empty session transcripts; probe 20261107T201828Z-bedb96a1 completed in 23 s, and the compact proven-shape assignment 20261107T201916Z-20fd8982 succeeded in 9 min"
+  },
+  "reporting": null,
+  "last_reporting": {
+    "status": "acknowledged",
+    "cycle_id": "RE-C176",
+    "kind": "cycle_result",
+    "agent_id": "20261107T202944Z-d680e2f7",
+    "input_receipt": "reviews/transitions/RE-C176-r6-to-RE-C177.receipt.json",
+    "recorded_utc": "2026-11-07T20:29:06Z",
+    "result_file": "runs/opencode-migration/20261107T202944Z-d680e2f7-result.md"
   }
 }

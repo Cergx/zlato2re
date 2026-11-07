@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "closed_cycle": "RE-C176",
+  "final_revision": 6,
+  "iteration_range": [
+    1815,
+    1820
+  ],
+  "status": "completed",
+  "acceptance_met": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C176-r6.md",
+  "closure_path": "reviews/archive/RE-C176/closure.json",
+  "task_plan_path": "reviews/archive/RE-C176/task-plan-r6.md",
+  "reports_path": "reviews/archive/RE-C176/iteration-reports.md",
+  "audit_path": "reviews/archive/RE-C176/reviewer-verification-r6.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1820.json",
+    "runs/iteration1820-c176-complete-pairs/manifest.json",
+    "runs/iteration1820-c176-complete-pairs/child.out",
+    "runs/iteration1820-c176-predicate-proof-v2.json",
+    "runs/iteration1820-c176-verifier-negatives/negatives.json"
+  ],
+  "accepted_behavior": "Ordinary PORT_ONLY authored Zemfira orders0/1, live named-member readout, acknowledgements/reentry, removal/noncurrent retention, atomic publication/retirement, Save refusal/Restart discard/fresh order; all four original bounded groups accepted.",
+  "limits": [
+    "No combat/target/LIFE/native admission or parity; only code0/flag1/FLEE decision supported.",
+    "Synthetic raw-page entry/no-page fixtures are not packaged reachability.",
+    "No stored-order persistence schema; Save refuses and Restart discards.",
+    "Finite pins/failing-sink evidence, not consumer-byte or OS-wide audit.",
+    "Parent seven-test log predates one later nonvacuity assertion; no final-tree/full-suite claim.",
+    "Canonical mutation count eight is stale; actual retained verifier negatives fifteen."
+  ],
+  "optimization": "UNMEASURED",
+  "successor": "Distinct C177 person-bound inventory-resource preview; direction only, not yet implemented.",
+  "reporter_instructions": "After parent activation only: explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md; one60–120-word Russian closed-cycle block in RESULTS_RU only. Preserve canonical reports and deferred verdicts. No agents, code/evidence/plans/STATE or experiments."
+}

@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C176",
+  "revision": 6,
+  "recorded_utc": "2026-11-07T20:22:33.709636+00:00",
+  "method": "Independent offline retained-object/source/hash inspection; read-only workflow status and targeted Git history to resolve a test-only identity discrepancy. No product, tests, builds, research, controls or desktop execution.",
+  "canonical_reports": [
+    {
+      "iteration": 1815,
+      "iteration_id": "Iteration1815",
+      "cycle_id": "RE-C176",
+      "outcome": "partial",
+      "body_sha256": "cdde79cfaf449ff591e568e51a9afd051efec9554fa2ed6f9785b79492a4baeb",
+      "hash_equal": true
+    },
+    {
+      "iteration": 1816,
+      "iteration_id": "Iteration1816",
+      "cycle_id": "RE-C176",
+      "outcome": "partial",
+      "body_sha256": "9cb8e7a3cfc8da372e65610365ffb5c9dd03819d5bfa611d023c451ec5e95c13",
+      "hash_equal": true
+    },
+    {
+      "iteration": 1817,
+      "iteration_id": "Iteration1817",
+      "cycle_id": "RE-C176",
+      "outcome": "partial",
+      "body_sha256": "7170267d5034c873514a6b92cd67dc9673d451e22f4281331c78380c7ced0ea3",
+      "hash_equal": true
+    },
+    {
+      "iteration": 1818,
+      "iteration_id": "Iteration1818",
+      "cycle_id": "RE-C176",
+      "outcome": "partial",
+      "body_sha256": "f20b8a44b061a3951c56bb5ed9d7bbb8d7fd1627bffb93d8a080307658360e69",
+      "hash_equal": true
+    },
+    {
+      "iteration": 1819,
+      "iteration_id": "Iteration1819",
+      "cycle_id": "RE-C176",
+      "outcome": "partial",
+      "body_sha256": "0c1599d8068e28ac4fc2fc5474578ae1d7f418f03bcb73181cabb3feac787564",
+      "hash_equal": true
+    },
+    {
+      "iteration": 1820,
+      "iteration_id": "Iteration1820",
+      "cycle_id": "RE-C176",
+      "outcome": "partial",
+      "body_sha256": "0b03a809e724df510c214d938e09caa435fd21e14e4ffad1389aaefa8390c890",
+      "hash_equal": true
+    }
+  ],
+  "durable_starts": [
+    {
+      "iteration": 1815,
+      "iteration_id": "Iteration1815",
+      "cycle_id": "RE-C176",
+      "started_utc": "2026-11-07T14:58:14.971051+00:00"
+    },
+    {
+      "iteration": 1816,
+      "iteration_id": "Iteration1816",
+      "cycle_id": "RE-C176",
+      "started_utc": "2026-11-07T15:14:18.873635+00:00"
+    },
+    {
+      "iteration": 1817,
+      "iteration_id": "Iteration1817",
+      "cycle_id": "RE-C176",
+      "started_utc": "2026-11-07T15:31:13.998442+00:00"
+    },
+    {
+      "iteration": 1818,
+      "iteration_id": "Iteration1818",
+      "cycle_id": "RE-C176",
+      "started_utc": "2026-11-07T15:45:06.151601+00:00"
+    },
+    {
+      "iteration": 1819,
+      "iteration_id": "Iteration1819",
+      "cycle_id": "RE-C176",
+      "started_utc": "2026-11-07T15:54:01.972839+00:00"
+    },
+    {
+      "iteration": 1820,
+      "iteration_id": "Iteration1820",
+      "cycle_id": "RE-C176",
+      "started_utc": "2026-11-07T16:09:37.643831+00:00"
+    }
+  ],
+  "finite_pin_files": 84,
+  "pin_groups": {
+    "product_sources": 66,
+    "paks": 4,
+    "saves": 10,
+    "sinks": 2,
+    "config": 1,
+    "observer": 1
+  },
+  "pin_errors": [],
+  "module_rows": 144,
+  "module_errors": [],
+  "raw_streams_verified": [
+    "child.in",
+    "child.out",
+    "child.err"
+  ],
+  "raw_auxiliary_hashes_verified": [
+    "proof.jsonl",
+    "inputs.json",
+    "modules.json"
+  ],
+  "child": {
+    "pid": 5372,
+    "exit": 0,
+    "stderr_bytes": 0
+  },
+  "proof_rows": 69,
+  "tag_population": {
+    "product-evaluation": 17,
+    "published": 12,
+    "command-before": 27,
+    "save-written": 1,
+    "party-read": 7,
+    "publication-refused": 1,
+    "restored-at-command-read": 1,
+    "save-refused": 1,
+    "restart": 1,
+    "exit": 1
+  },
+  "fault_chronology_zero_based": {
+    "first_command": 14,
+    "refusal": 16,
+    "retry_command_read": 17,
+    "exact_restoration_in_readline": 18,
+    "completed_before_next_command": 21
+  },
+  "model_and_file_fault_pairs_equal": true,
+  "exact_restoration_before_parse": true,
+  "accepted_retry_publications": 1,
+  "whole_read_model_file_pairs": 7,
+  "reads_evaluator_free": true,
+  "malformed_immediate_model_file_pair_equal": true,
+  "file_population": [
+    "C:\\re\\zlato2re\\runs\\iteration1820-c176-complete-pairs\\state.sav.json"
+  ],
+  "checkpoint": {
+    "bytes": 964,
+    "sha256": "0c7f284d50240743ee91fa76127623d2a925dbd3bfbe58ba472b63dde452168f"
+  },
+  "save_refusal_whole_model_files_equal": true,
+  "restart_file_path_retention_and_policy_clear": true,
+  "builder_coverage": "Raw placed_dialogue_page fixture only; real entry/no-page builder and session paths inspected. Synthetic API shape, not packaged/native.",
+  "consumed_edges": "Entry session.publish failure inside real _publish; class DialoguePresentation.receive rejection inside real _retire; exact identity restoration and two real private preparations/accepted result installation asserted.",
+  "predicate_capture": "green/red/green retained; in-memory deletion yields closed_without_page != placed_close; product source digest matches current.",
+  "negative_controls": {
+    "cases": 15,
+    "targeted_rejections": 15,
+    "tracebacks": 0,
+    "verifier_identity_equal": true,
+    "rerun": false
+  },
+  "desktop": {
+    "child_log_absent": true,
+    "child_attempts": 0,
+    "raw_after_run_attempts": [
+      {
+        "event": "desktop_sink_attempt",
+        "pid": 19764,
+        "case": "after-run",
+        "caller": {
+          "file": "<string>",
+          "function": "<module>",
+          "line": 5
+        }
+      }
+    ],
+    "raw_after_run_matches_manifest": true,
+    "scope": "failing-sink proof, not OS-wide audit; inherited eleven C163 controls not reacquired/relabelled as fresh"
+  },
+  "focused_parent_result": "7 tests OK/0 skipped; log digest matches; source digests equal during that capture.",
+  "parent_module_result": "113 tests OK reported by parent; not reviewer rerun/full-suite/final-tree certification.",
+  "post_capture_test_delta": {
+    "captured_sha256": "b9a7d7220f5bb74d48c4f183e4fa7b3cdcf320bacf5748c3db046d4b1555513c",
+    "current_sha256": "c6f21b2059165ce0186b832c6633997635da9c01f1e6df9bc0d2cd0396cdb981",
+    "commit": "3a2bed5202e88447a35e377ae3f0edabe2492cad",
+    "exactly_added_nonvacuity_assertion": true,
+    "in_memory_removal_reconstructs_capture_digest": true,
+    "limit": "Retained focused result predates this assertion. Parent verifies current changed test after owners finish; no extra substantive start or suite-only campaign."
+  },
+  "corrections": [
+    "Iteration1819 six-level absence claim withdrawn/superseded; no new search prerequisite.",
+    "Iteration1820 canonical report says eight mutations; retained population is fifteen. Preserve canonical body and append factual correction in parent-owned STATE/evidence."
+  ],
+  "errors": [],
+  "archive_equality_verified_before_reset": true,
+  "unmodified_safety_surfaces_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "c443ffc0426fa80a4edffefeb378d8fb5f4747b46dbcccedb08b4cc968d7be24",
+    "reviews/workflow-status.json": "f921e242ce93508c52d4a5fa5fc57f74dbdf0cd83409c1202a965f51178fc9a4",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74"
+  }
+}
