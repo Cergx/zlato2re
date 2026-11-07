@@ -1,0 +1,46 @@
+{
+  "iteration": 1779,
+  "cycle_id": "RE-C171",
+  "revision": 2,
+  "kind": "party result persistence in the bounded companion checkpoint",
+  "recorded_utc": "2026-11-07T09:32:45Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1779
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "checkpoint": "COMPANION_SCHEMA is now 7 and the document carries the last accepted native party result (number or null); encode validates it, decode returns it and refuses a non-numeric value",
+    "session": "save passes the live party result and resume installs it, so the native result survives the checkpoint boundary",
+    "test": "test_the_companion_checkpoint_carries_the_native_party_result: removed resumes with result 3.0 and an empty roster, the authored continuation restores result 2.0, the rejoined document resumes with 2.0 and the member, and a tampered result refuses",
+    "floor": "test_placed_terminal 73 -> 74"
+  },
+  "measured": {
+    "in_process": "save removed/save rejoined and resume in fresh sessions restores 3.0 and 2.0 respectively; a foreign result string is refused",
+    "cli": {
+      "writer_exit": 0,
+      "reader_exit": 0,
+      "third_exit": 0,
+      "reader_result": 2.0,
+      "third_result": 2.0,
+      "checkpoint": {
+        "bytes": 904,
+        "sha256": "d1477994bb29d8d2f110bc3794eb24a681d4dc531db7b92ea0797cbe93f5ffac"
+      },
+      "stderr_bytes": 0
+    },
+    "focused_suite": "tests/test_placed_terminal.py 74 tests OK"
+  },
+  "change_hashes": {
+    "replay/placed_checkpoint.py": "fd6f113e3b9ebccc98301ae5594afbfcd05a522746f1a804da62a1f4f40a3ae2",
+    "replay/placed_session.py": "4212ea4665c4c4acf33db8597b17015a612df8000078cb2c3aee510dd02fddfe",
+    "tests/test_placed_terminal.py": "b5bf986450d36afe283ba3205c7815bbaa1fe62a66f6c90d63c40fa2fb2612b3",
+    "tests/run_all.py": "744b3d91060c60d3a74a30fe93dca89d8bbadab68e69b16adfbf52fe17946632",
+    "runs/iteration1779-c171-result/reader.out": "70d4447b6c5a8479aa3df05dacdc6381e23b4a128eda51f4a5d84a8b2de1f391"
+  },
+  "next_step": "the review asked for a shared-boundary proof and fuller recovery/attribution; those remain for the next start",
+  "desktop_required": false,
+  "limits": [
+    "The ordinary loop auto-opens the target, so a resumed removed state applies the authored re-add before the first command; the resumed 3.0 is shown by the in-process resume, and the 2.0 persists to the file and the third process."
+  ]
+}

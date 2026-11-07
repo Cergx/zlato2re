@@ -677,7 +677,7 @@ class PlacedSession:
                     'the companion checkpoint does not represent script-person item moves')
             size = placed_checkpoint.save_companion_checkpoint(
                 target, self.identity(), self.committed, self.party.members,
-                self.resource_blobs(), self.session_values(),
+                self.party_result, self.resource_blobs(), self.session_values(),
                 evaluation_digest=self.evaluation_digest())
         elif profile == 'owner':
             if self.script_owners:
@@ -748,16 +748,18 @@ class PlacedSession:
                     'context is %s' % context)
             admitted = admitted_party(self.levels, self.level)
             admitted_members = () if admitted is None else admitted.members
-            committed, members = placed_checkpoint.decode_companion_checkpoint(
-                payload, self.identity(), admitted_members, self.resource_blobs(),
-                self.session_values(), self.evaluation_digest())
+            committed, members, party_result = (
+                placed_checkpoint.decode_companion_checkpoint(
+                    payload, self.identity(), admitted_members,
+                    self.resource_blobs(), self.session_values(),
+                    self.evaluation_digest()))
             if not self._companion_state_supported(members, committed):
                 raise placed_checkpoint.PlacedCheckpointError(
                     'checkpoint companion state is not one of the supported closed '
                     'removed or rejoined states')
             self.committed = committed
             self.party = HeroParty(tuple(members))
-            self.party_result = None
+            self.party_result = party_result
             self.checkpoint_path = path
             self.resumed = True
             return committed

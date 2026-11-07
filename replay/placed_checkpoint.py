@@ -27,7 +27,7 @@ PROFILE = 'calculated-placed-guardian-closed-progress-v2'
 OWNER_SCHEMA = 3
 OWNER_PROFILE = 'calculated-placed-hero-owner-closed-progress-v1'
 JOURNEY_SCHEMA = 5
-COMPANION_SCHEMA = 6
+COMPANION_SCHEMA = 7
 COMPANION_PROFILE = 'companion'
 JOURNEY_PROFILE = 'calculated-placed-hero-journey-closed-progress-v1'
 MAX_CHECKPOINT_BYTES = 262_144
@@ -481,9 +481,14 @@ def _party_block(members):
     return clean
 
 
-def encode_companion_checkpoint(identity, committed, members, resource_blobs,
-                                session_values, evaluation_digest):
-    """Serialize the bounded companion progress: roster plus closed writes."""
+def encode_companion_checkpoint(identity, committed, members, party_result,
+                                resource_blobs, session_values,
+                                evaluation_digest):
+    """Serialize the bounded companion progress: roster, result and closed writes."""
+    if party_result is not None and not (
+            isinstance(party_result, (int, float))
+            and not isinstance(party_result, bool)):
+        raise PlacedCheckpointError('party result is not a number')
     return json.dumps({
         'schema': COMPANION_SCHEMA,
         'profile': COMPANION_PROFILE,
@@ -494,6 +499,7 @@ def encode_companion_checkpoint(identity, committed, members, resource_blobs,
         'evaluation_sha256': _digest(evaluation_digest),
         'resource_sha256': resource_fingerprints(resource_blobs),
         'party': _party_block(members),
+        'party_result': (None if party_result is None else float(party_result)),
     }, sort_keys=True, ensure_ascii=False).encode('utf-8')
 
 
@@ -503,7 +509,8 @@ def decode_companion_checkpoint(payload, expected_identity, admitted_members,
     """Decode the companion profile; only the supported roster states pass."""
     document = _json_loads(payload)
     _keys(document, ('schema', 'profile', 'boundary', 'identity', 'committed',
-                     'session', 'evaluation_sha256', 'resource_sha256', 'party'),
+                     'session', 'evaluation_sha256', 'resource_sha256', 'party',
+                     'party_result'),
           'checkpoint')
     if document['schema'] != COMPANION_SCHEMA:
         raise PlacedCheckpointError('checkpoint schema %r is not supported'
@@ -546,17 +553,24 @@ def decode_companion_checkpoint(payload, expected_identity, admitted_members,
     if members not in (admitted, []):
         raise PlacedCheckpointError(
             'checkpoint party %r is not the admitted roster or its removal' % (members,))
+    party_result = document['party_result']
+    if party_result is not None and not (
+            isinstance(party_result, (int, float))
+            and not isinstance(party_result, bool)):
+        raise PlacedCheckpointError('party result is not a number')
     return ({name: float(value) for name, value in committed.items()},
-            tuple(members))
+            tuple(members),
+            None if party_result is None else float(party_result))
 
 
-def save_companion_checkpoint(path, identity, committed, members, resource_blobs,
-                              session_values, evaluation_digest):
+def save_companion_checkpoint(path, identity, committed, members, party_result,
+                              resource_blobs, session_values,
+                              evaluation_digest):
     """Write atomically: a failure leaves any previous file untouched."""
     path = resolve_path(path)
     payload = encode_companion_checkpoint(identity, committed, members,
-                                          resource_blobs, session_values,
-                                          evaluation_digest)
+                                          party_result, resource_blobs,
+                                          session_values, evaluation_digest)
     directory = os.path.dirname(os.path.abspath(path))
     os.makedirs(directory, exist_ok=True)
     fd, temporary = tempfile.mkstemp(prefix='.placed-checkpoint-', suffix='.tmp',

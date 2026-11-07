@@ -1735,6 +1735,40 @@ else:
             with self.assertRaises(PlacedCheckpointError):
                 fourth.resume(tampered)
 
+    def test_the_companion_checkpoint_carries_the_native_party_result(self):
+        import tempfile
+        from placed_checkpoint import PlacedCheckpointError
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            removed = os.path.join(base, 'removed.json')
+            rejoined = os.path.join(base, 'rejoined.json')
+            writer = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            writer.select_speaker(110, 63)
+            writer.choose(6645)
+            writer.choose(900)
+            writer.save(removed)
+            reader = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            reader.resume(removed)
+            self.assertEqual(reader.party_result, 3.0)
+            self.assertEqual(reader.party.members, ())
+            reader.open()
+            reader.choose(15088)
+            self.assertEqual(reader.party_result, 2.0)
+            reader.save(rejoined)
+            third = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            third.resume(rejoined)
+            self.assertEqual(third.party_result, 2.0)
+            self.assertEqual(third.party.members, ('L2_1.P143_Zemfira',))
+
+            raw = json.loads(open(rejoined, encoding='utf-8').read())
+            raw['party_result'] = 'not-a-result'
+            tampered = os.path.join(base, 'tampered-result.json')
+            with open(tampered, 'w', encoding='utf-8') as stream:
+                json.dump(raw, stream)
+            fourth = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            with self.assertRaises(PlacedCheckpointError):
+                fourth.resume(tampered)
+
     def test_a_companion_checkpoint_refuses_another_live_context(self):
         import tempfile
 

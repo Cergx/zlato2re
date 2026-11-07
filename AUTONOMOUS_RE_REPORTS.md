@@ -83,3 +83,19 @@ Iteration1778 completed the shared-state acceptance group and spent the interval
 
 **Limits.** A dismissal ends the conversation (the reopened page is the entry page); roster and all carried fields stay live. No actor or native claim.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1779, "iteration_id": "Iteration1779", "cycle_id": "RE-C171", "started_utc": "2026-11-07T09:28:56.549634+00:00"} -->
+
+<!-- re-report {"iteration": 1779, "iteration_id": "Iteration1779", "cycle_id": "RE-C171", "outcome": "partial", "body_sha256": "eada4ef5b55224c858de08d6a6f962348f9a1979cd94568db0e71be68e8eb2e3"} -->
+Iteration1779 repaired the native party-result persistence the review named.
+
+**Checkpoint.** The companion profile is now schema 7 and carries the last accepted native party result (a number or null). Encode validates it, decode returns it and refuses a non-numeric value, `save` passes the live result and `resume` installs it.
+
+**Proof.** In fresh sessions, the removed document resumes with result **3.0** and an empty roster; the authored continuation restores **2.0**; the rejoined document resumes with **2.0** and the member; a tampered result string is refused. Over the ordinary CLI, writer, reader and third children all exit 0; the reader re-saved a 904-byte document carrying 2.0, which the third process shows (`runs/iteration1779-c171-result`), with empty stderr.
+
+**Verification.** `tests/test_placed_terminal.py` runs **74 tests OK** (floor 73→74), including the result-persistence regression.
+
+**Next.** The review's shared-boundary proof and fuller recovery/attribution remain for the next start.
+
+**Limits.** The ordinary loop auto-opens the target, so a resumed removed state applies the authored re-add before the first command; the resumed 3.0 is shown by the in-process resume, and 2.0 persists to the file.
+<!-- /re-report -->
