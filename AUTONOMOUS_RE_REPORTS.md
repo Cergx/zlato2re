@@ -117,3 +117,21 @@ Iteration1780 closed the review's shared-boundary and attribution gaps.
 
 **Limits.** The consumed identities cover the route members, not a broader archive census; the failure is injected at the supported publication edge.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1781, "iteration_id": "Iteration1781", "cycle_id": "RE-C171", "started_utc": "2026-11-07T09:38:30.377779+00:00"} -->
+
+<!-- re-report {"iteration": 1781, "iteration_id": "Iteration1781", "cycle_id": "RE-C171", "outcome": "partial", "body_sha256": "18d72b1dbb6434052bf5a689fb79a042245235cf86712b515053c77b689ed510"} -->
+Iteration1781 closed the persistence-refusal edge and spent the r2 interval's third start.
+
+**Restart semantics.** After the authored removal and a save, restart publishes the invocation entry page again with the **admitted roster**, no native result and empty committed writes, and the checkpoint file bytes stay untouched.
+
+**Refusals.** A corrupt payload raises `PlacedCheckpointError` with the whole snapshot unchanged and no checkpoint path set; a resume while a page is open refuses with the active snapshot unchanged.
+
+**Smoke.** The ordinary terminal saved 863 bytes, restarted to the admitted roster with `party_result: null` and empty committed writes, and the file remained 863 bytes. Exit 0, empty stderr (`runs/iteration1781-c171-restart`).
+
+**Verification.** `tests/test_placed_terminal.py` runs **78 tests OK** (floor 76→78).
+
+**Next.** The r2 interval is 3/3 spent; the mandatory review is due now and must decide extend, revise or close before 1782.
+
+**Limits.** Restart is the explicit PORT_ONLY lifecycle; the roster it installs is the level admission, not a native New Game.
+<!-- /re-report -->

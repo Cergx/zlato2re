@@ -1830,6 +1830,56 @@ else:
             self.assertEqual(document['identity']['level'], session.level)
             self.assertEqual(document['identity']['target'], list(session.target))
 
+    def test_restart_returns_the_roster_to_the_admitted_source(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            path = os.path.join(base, 'removed.json')
+            session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            session.checkpoint_path = path
+            session.open()
+            session.choose(6645)
+            session.choose(900)
+            session.save()
+            with open(path, 'rb') as stream:
+                before = stream.read()
+            self.assertEqual(session.party.members, ())
+            reopened = session.restart()
+            self.assertEqual(reopened['phrase_key'], 886)
+            self.assertEqual(session.party.members, ('L2_1.P143_Zemfira',))
+            self.assertIsNone(session.party_result)
+            self.assertEqual(session.committed, {})
+            with open(path, 'rb') as stream:
+                self.assertEqual(stream.read(), before)
+
+    def test_a_corrupt_or_active_checkpoint_refuses_before_mutation(self):
+        import tempfile
+        from placed_checkpoint import PlacedCheckpointError
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            good = os.path.join(base, 'good.json')
+            writer = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            writer.select_speaker(110, 63)
+            writer.choose(6645)
+            writer.choose(900)
+            writer.save(good)
+
+            corrupt = os.path.join(base, 'corrupt.json')
+            with open(corrupt, 'wb') as stream:
+                stream.write(b'{not json')
+            session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            before = _transition_snapshot(session)
+            with self.assertRaises(PlacedCheckpointError):
+                session.resume(corrupt)
+            self.assertEqual(_transition_snapshot(session), before)
+            self.assertIsNone(session.checkpoint_path)
+
+            session.open()
+            active = _transition_snapshot(session)
+            with self.assertRaises(PlacedSessionRefused):
+                session.resume(good)
+            self.assertEqual(_transition_snapshot(session), active)
+
     def test_a_companion_checkpoint_refuses_another_live_context(self):
         import tempfile
 
