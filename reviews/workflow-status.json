@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C178",
+    "reason": "bounded r3 result: the fourth writer l13_1/P519 writes incoming-2 at three closing writes and its eight-hop realm reaches none of the four responding readers, while the reader comparison against 10/11 is authored in the member, so the route cannot distinguish at the configured baseline",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

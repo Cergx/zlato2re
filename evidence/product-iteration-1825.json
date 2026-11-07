@@ -1,0 +1,131 @@
+{
+  "iteration": 1825,
+  "cycle_id": "RE-C178",
+  "revision": 3,
+  "kind": "binding of the omitted l13_1 writer, its direction, and the source-level reader comparison",
+  "recorded_utc": "2026-11-07T21:50:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1825
+  },
+  "status": "REPORTED",
+  "outcome": "research-only",
+  "omission_acknowledged": {
+    "what_r2_review_found": "runs/iteration1823-c178-reputation/offered-writes.json rows 1-3 record a fourth writer, l13_1/L13_1.P519_Criminals_Victim, which neither the 1824 relative-write table nor its writer-realm dictionary covered. The r2 claim 'every acquired writer decreases' was therefore not established for all acquired writers.",
+    "resolution": "bound here in full; the omission is real and the r2 conclusion is now reduced to what the measurement supports"
+  },
+  "measured": {
+    "p519_exact_chain": {
+      "placement": "l13_1 at (75, 99), person L13_1.P519_Criminals_Victim",
+      "member": "scripts\\dialogs\\l13_1\\l13_1.p519_criminals_victim.d519.age.cs",
+      "entry_page": 8798,
+      "entry_replies": [
+        8739,
+        8740,
+        8742,
+        8763
+      ],
+      "paths": [
+        {
+          "path": "8798 -> 8739 -> 8745",
+          "carrier_page": 8745,
+          "offered_reply": 8747,
+          "next_page": null
+        },
+        {
+          "path": "8798 -> 8742 -> 8761",
+          "carrier_page": 8761,
+          "offered_reply": 8747,
+          "next_page": null
+        },
+        {
+          "path": "8798 -> 8739 -> 8745 -> 8748 -> 8758",
+          "carrier_page": 8758,
+          "offered_reply": 9782,
+          "next_page": null
+        }
+      ],
+      "effect_shape": "all three writes are CLOSING writes: the reply produces no next page, so the recorded effect arrives as the dialogue ends"
+    },
+    "p519_direction": {
+      "method": "evaluate each of the three carrier pages with incoming REPUTATION 0, 10, 47, 90 and take the offered closing reply",
+      "results": {
+        "0.0": [
+          -2.0,
+          -2.0,
+          -2.0
+        ],
+        "10.0": [
+          8.0,
+          8.0,
+          8.0
+        ],
+        "47.0": [
+          45.0,
+          45.0,
+          45.0
+        ],
+        "90.0": [
+          88.0,
+          88.0,
+          88.0
+        ]
+      },
+      "derivation": "incoming - 2 at every one of the three closing writes",
+      "conclusion": "the fourth writer also DECREASES reputation, with the same magnitude as l10_1/L10.P630_Brakoner_Knower, so 'every acquired writer decreases' now holds with the fourth writer actually measured rather than assumed"
+    },
+    "p519_travel_realm": {
+      "direct_exits_from_l13_1": [
+        "l13_1_1",
+        "l13_1_2",
+        "l13_2"
+      ],
+      "reachable": {
+        "l1_1": false,
+        "l1_2": false,
+        "l3_1": false,
+        "l3_3_1": false,
+        "l6_1_1": false
+      },
+      "method": "breadth-first walk of the packaged load-exit graph from l13_1, eight hops",
+      "conclusion": "the l13_1 writer cannot reach any of the four responding readers, so its closing write cannot be aimed at a consumer"
+    },
+    "reader_comparison_bound_in_source": {
+      "member": "scripts\\dialogs\\l3_1\\l3_1.p320_bugs_traders_friend.d320.age.cs",
+      "nodes": 1305,
+      "getter_call_indices": [
+        873,
+        1097,
+        1138,
+        1212,
+        1235
+      ],
+      "exact_comparisons": [
+        {
+          "getter": 1138,
+          "operands": "11.0 then 0.0 then 11.0 with tags 11/15 at 1142-1151"
+        },
+        {
+          "getter": 1235,
+          "operands": "0.0 then 10.0, and 50.0 at 1247 with tag 11 at 1238 and 1245"
+        }
+      ],
+      "reading": "the packaged member compares the person parameter against 10.0 and 11.0 (and separately 50.0), which is exactly the boundary the evaluator reproduced: distinct pages at 10 and below, identical at 11 and above",
+      "significance": "the r3 requirement to inspect the real comparison rather than infer a threshold from samples is satisfied: the 10/11 boundary is authored in the member, so a decrement trajectory from 47 genuinely crosses it — the mechanism works, and only reachability fails"
+    },
+    "route_verdict": {
+      "writers": "four acquired, all decreasing: L10.P630_Brakoner_Knower -2, L13_1.P519_Criminals_Victim -2 (three closing writes), L14_2.P505_Biologist -1, L1.P620_Svet_3CircusWorker2 -1",
+      "responding_readers": "four: L1_2.P404_Sister_Of_Mercy2 (>=55, reachable only from l1_1), L3_1.P320_Bugs_Traders_Friend (<=10 and >=55, l3_1), L3_3_1.P148_Ra_Town_Governor (0 only, l3_3_1), L6_1.P460_Mad_Scientist (>=55, l6_1_1)",
+      "join": "none. Every writer decreases; the only reader a writer realm can reach requires 55 and above; the readers that a decrement could satisfy lie in l3_1 and l3_3_1, which no writer level reaches in eight hops from l10_1, l14_1, l1_1 or l13_1.",
+      "conclusion": "at the real configured baseline of 47, no carried sequence of actually offered authored writes can make any reachable reader distinguish. This is the bounded result r3 asked for."
+    }
+  },
+  "limits": [
+    "Bounded to the packaged SEF placed-person dialogue population and to the packaged load-exit graph at eight hops.",
+    "The comparison operands 10/11 and 50 are read from node positions around the getter calls; the exact operand-to-comparison binding is a reading of adjacent tags rather than an executed semantics trace.",
+    "No product change, no test change (floor 116), no native actor or stat semantics claimed."
+  ],
+  "change_hashes": {
+    "evidence/product-iteration-1825.json": "self"
+  },
+  "desktop_required": false
+}

@@ -55,3 +55,29 @@ This is not the 1823 mistake repeated: the value is carried between evaluations,
 
 Recorded as research-only: no product change, floor still 116, no native semantic claim. Limits are binding — the population is SEF placed persons with an authored dialogue, the ladder samples fourteen values, and setters outside that population are not enumerated. Per the r2 instruction this concrete route invalidation goes to an early review rather than deeper graph sweeping, so the decision between an honest partial and a differently shaped outcome stays with the strategist.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1825, "iteration_id": "Iteration1825", "cycle_id": "RE-C178", "started_utc": "2026-11-07T21:31:53.398791+00:00"} -->
+
+<!-- re-report {"iteration": 1825, "iteration_id": "Iteration1825", "cycle_id": "RE-C178", "outcome": "research-only", "body_sha256": "6034f6fcc99c5faf619e1d3ac891c749208b99226946d3ade5f8c98237bcee40"} -->
+Iteration 1825 executed the r3 route exactly and returned the bounded result r3 authorized.
+
+**The omission was real, and it is now measured.** `l13_1` / `L13_1.P519_Criminals_Victim` at (75, 99) has entry page **8798** offering `[8739, 8740, 8742, 8763]`, and three distinct paths carry a reputation write:
+
+| path | carrier page | offered reply | after |
+|---|---|---|---|
+| 8798 → 8739 → 8745 | 8745 | 8747 | closes |
+| 8798 → 8742 → 8761 | 8761 | 8747 | closes |
+| 8798 → 8739 → 8745 → 8748 → 8758 | 8758 | 9782 | closes |
+
+All three are **closing writes** — the reply produces no next page, so the effect arrives as the dialogue ends.
+
+**Its direction is downward, like the others.** Evaluating each carrier page at incoming reputation 0, 10, 47 and 90 gives −2, 8, 45, 88 respectively at every one of the three writes: `incoming − 2`, the same magnitude as P630. So "every acquired writer decreases" now holds with the fourth writer actually measured rather than assumed.
+
+**And it cannot reach a consumer.** The packaged load-exit graph from `l13_1` yields only `l13_1_1`, `l13_1_2` and `l13_2`, and an eight-hop walk reaches none of `l1_1`, `l1_2`, `l3_1`, `l3_3_1` or `l6_1_1`.
+
+**The reader comparison is now bound in source, not inferred.** `l3_1.p320_bugs_traders_friend.d320.age.cs` holds five getter calls; around getters 1138 and 1235 the member compares the parameter against **11.0, 10.0 and 0.0**, and separately **50.0** at node 1247. That is precisely the boundary the evaluator reproduced — distinct pages at 10 and below, identical at 11 and above — so the mechanism a decrement would use genuinely exists in the authored content. Only reachability fails.
+
+**Verdict.** Four writers, all decreasing (−2, −2, −1, −1); four responding readers, of which the one reachable from any writer realm requires 55 and above, while the readers a decrement could satisfy sit in `l3_1` and `l3_3_1`, unreachable from `l10_1`, `l14_1`, `l1_1` or `l13_1` within eight hops. At the real configured baseline of 47, no carried sequence of actually offered authored writes can make any reachable reader distinguish.
+
+Recorded honestly: no product change, floor still 116, no native actor or stat semantics claimed. Limits — the comparison operands are read from node positions adjacent to the getter calls rather than traced at execution, and the population remains the packaged SEF placed-person dialogue set with the packaged exit graph at eight hops. Per r3 this goes to a closure review with that bounded result rather than to any broader sweep.
+<!-- /re-report -->
