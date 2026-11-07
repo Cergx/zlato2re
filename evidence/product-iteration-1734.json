@@ -1,0 +1,45 @@
+{
+  "iteration": 1734,
+  "cycle_id": "RE-C165",
+  "revision": 1,
+  "kind": "source-feasibility probe for one authored outgoing Hero item action",
+  "recorded_utc": "2026-11-07T01:11:27Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1734
+  },
+  "status": "RESEARCH_ONLY",
+  "outcome": "research-only",
+  "product_change": "none",
+  "measured": {
+    "corpus": "555 packaged .cs dialogue members in scripts.pak",
+    "opcode_census": {
+      "remove_0x05000005": {
+        "occurrences": 53,
+        "members": 43
+      },
+      "transfer_0x05000001": {
+        "occurrences": 317,
+        "members": 240
+      },
+      "add_0x05000004": {
+        "occurrences": 83,
+        "members": 64
+      }
+    },
+    "commander_member": "scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs carries exactly one REMOVE opcode and one ADD opcode; the commander is the already-supported placed speaker at l10_1/(210,125)",
+    "walk": "a depth-limited reply walk from the earned-owner start over the commander graph (fresh PlacedTerminalSession per path, committed overrides preserved) reached no page whose view carried an item move, so the REMOVE node is not bound yet: it is behind a branch or selecting state the walk did not reach, or the view path does not expose it"
+  },
+  "next_step": "Decode the commander member around its REMOVE node to identify the enclosing phrase/reply and the tag-50 selecting conditions, then run the ordinary earned-owner path to that reply; if the selecting state is unreachable from the supported placed entry, widen the census to the other placed speakers with REMOVE nodes before proposing the candidate to the review.",
+  "limits": [
+    "Static opcode census plus one bounded walk only; no product change, no acceptance claim, no native semantics.",
+    "Desktop operations remain paused; no runtime of any kind was started."
+  ],
+  "harness_hashes": {
+    "none": null
+  },
+  "product_hashes": {
+    "replay/cs_dialogue.py": "6e81579fd0a3b5fe5a5da1d91f169336a6a20838f0f5dbbd2fcc1d9590725ede",
+    "replay/placed_session.py": "54100f8b97a6c3ccd56ac8070a75b25450a8a40184d5a6da950c8400e38dc0b5",
+    "tests/test_placed_terminal.py": "5e9464a3e5166bbf3817eefce588c07bee26d162254bb759c2a2afcd00affe67"
+  }
+}
