@@ -163,3 +163,19 @@ Iteration1773 proved all four r4 gaps in a single real child under the retained 
 
 **Limits.** No native map, discovery, route or travel claim; the injected failure remains a callable simulation inside a real ordinary process.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1774, "iteration_id": "Iteration1774", "cycle_id": "RE-C170", "started_utc": "2026-11-07T08:05:08.620810+00:00"} -->
+
+<!-- re-report {"iteration": 1774, "iteration_id": "Iteration1774", "cycle_id": "RE-C170", "outcome": "partial", "body_sha256": "b20505c9028b3aa0df608cdd6f5efd5526c0b820ab06a5a007aa06319d9f44d7"} -->
+Iteration1774 translated the child proofs into permanent regressions; all ten cycle starts are now consumed.
+
+**Every-command neutrality.** `test_atlas_leaves_every_command_boundary_unchanged` snapshots the whole supported state at every prompt. The plain and atlas journeys produce equal snapshot sequences once the atlas commands are removed, and every atlas command is proven a no-op — neutrality holds at each command boundary.
+
+**Earned-owner recovery.** The recovery test now earns the Hero owner first. The exact-edge failure produces one named refusal with owner and committed unchanged; the edge is restored to the exact real callable and identity-checked before the identical retry; the retry prints one atlas block and page `7631`, and the owner remains the earned one.
+
+**Verification.** `tests/test_placed_terminal.py` runs **66 tests OK** (floor 65→66).
+
+**Status.** Ten of the maximum ten starts are consumed. Only honest closure and re-selection remain; the accepted scope is the read-only packaged atlas inside the placed terminal with every-command state neutrality, earned-owner recovery and attributed raw-stream evidence.
+
+**Limits.** No native map, discovery, route or travel claim; the corpus-suite completion is environment-limited and is not claimed.
+<!-- /re-report -->

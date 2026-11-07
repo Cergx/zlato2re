@@ -1474,6 +1474,11 @@ else:
         from pak_reader import Pak
 
         session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        # Earn the Hero owner before the fault so recovery must preserve it.
+        self.assertEqual(session.run(stdin=io.StringIO('7629\ndismiss\n'),
+                                     stdout=io.StringIO()), 0)
+        owner = _transition_snapshot(session)['owner']
+        self.assertIsNotNone(owner)
         real = session.sdb or Pak(os.path.join(pak_data_dir(), 'sdb.pak'))
 
         class OneShot:
@@ -1507,18 +1512,58 @@ else:
         self.assertEqual(code, 0)
         self.assertEqual(first.getvalue().count('Refused: atlas source read failed'), 1)
         self.assertNotIn('Atlas (packaged sources', first.getvalue())
-        self.assertIsNone(session.hero_owner)
-        self.assertEqual(session.committed, {})
+        refused = _transition_snapshot(session)
+        self.assertEqual(refused['owner'], owner)
+        self.assertEqual(refused['committed'], {})
         # Restore the consumed edge to the exact real callable BEFORE the retry.
         session.sdb.read = real_read
         self.assertIs(session.sdb.read, real_read)
         second = io.StringIO()
-        code = session.run(stdin=io.StringIO('atlas\n7628\n7632\n'), stdout=second)
+        code = session.run(stdin=io.StringIO('atlas\n7628\n'), stdout=second)
         text = second.getvalue()
         self.assertEqual(code, 0)
         self.assertEqual(text.count('Atlas (packaged sources'), 1)
         self.assertIn('Page 7631', text)
         self.assertNotIn('Refused: atlas source read failed', text)
+        self.assertEqual(_transition_snapshot(session)['owner'], owner)
+
+    def test_atlas_leaves_every_command_boundary_unchanged(self):
+        class Tee(io.StringIO):
+            """Snapshots the whole supported state at every prompt."""
+
+            def __init__(self, session, marks):
+                super().__init__()
+                self.session = session
+                self.marks = marks
+
+            def write(self, data):
+                if data in ('reply> ', 'session> '):
+                    self.marks.append(_transition_snapshot(self.session))
+                return super().write(data)
+
+        plain_commands = ['7629', 'dismiss', 'travel L10_2', 'speaker 158 283',
+                          '7742', 'dismiss']
+        atlas_commands = ['7629', 'dismiss', 'atlas', 'travel L10_2',
+                          'speaker 158 283', '7742', 'atlas', 'dismiss']
+
+        def drive(commands):
+            session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            marks = []
+            out = Tee(session, marks)
+            code = session.run(
+                stdin=io.StringIO(''.join(c + '\n' for c in commands) + 'quit\n'),
+                stdout=out)
+            self.assertEqual(code, 0)
+            return marks
+
+        plain = drive(plain_commands)
+        atlas = drive(atlas_commands)
+        kept = [state for index, state in enumerate(atlas)
+                if index == 0 or atlas_commands[index - 1] != 'atlas']
+        self.assertEqual(kept, plain)
+        for index in range(1, len(atlas)):
+            if atlas_commands[index - 1] == 'atlas':
+                self.assertEqual(atlas[index], atlas[index - 1])
 
     def test_atlas_marks_only_an_exact_pin_and_never_fuzzily_matches(self):
         from host_data import pak_data_dir

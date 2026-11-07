@@ -1,0 +1,32 @@
+{
+  "iteration": 1774,
+  "cycle_id": "RE-C170",
+  "revision": 4,
+  "kind": "the child proofs translated into permanent regressions; cycle ceiling reached",
+  "recorded_utc": "2026-11-07T08:08:58Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1774
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "every_command_test": "test_atlas_leaves_every_command_boundary_unchanged: a prompt tee snapshots the whole supported state at every command boundary; the plain and atlas journeys yield equal sequences after the atlas commands are removed, and every atlas command is proven a no-op",
+    "earned_owner_test": "test_atlas_fault_restores_the_exact_callable_and_retries_then_continues now earns the Hero owner first, shows the named refusal leaves owner and committed unchanged, restores the edge to the exact real callable (identity checked) before the retry, and preserves the owner through page 7631",
+    "floor": "test_placed_terminal 65 -> 66"
+  },
+  "measured": {
+    "focused_suite": "python -m unittest tests.test_placed_terminal -> 66 tests OK",
+    "child_proof": "runs/iteration1773-c170-r4/manifest.json (unattended real child)",
+    "full_suite": "still 11 of 80 files; the untouched corpus file is the bottleneck and the run is not claimed complete",
+    "cycle_starts": "10 of the hard maximum 10 are consumed; only honest closure and re-selection remain"
+  },
+  "change_hashes": {
+    "tests/test_placed_terminal.py": "36d78340bfada3bb48969b731d1f541db314fb5d579888688ec8684b110edb5e",
+    "tests/run_all.py": "1a6719888cc5e0f47df0e8a16795f07616939df7df2c4a51dfd1fa3e2751927f"
+  },
+  "next_step": "the review must close the cycle honestly; the accepted scope is the read-only packaged atlas inside the placed terminal with every-command state neutrality, earned-owner recovery and attributed raw-stream evidence, and the limitations stay as recorded",
+  "desktop_required": false,
+  "limits": [
+    "No native map/discovery/travel or graphical claim; corpus-suite completion is environment-limited."
+  ]
+}
