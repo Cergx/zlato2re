@@ -489,7 +489,7 @@ class PlacedTerminalSession(PlacedSession):
                     print('Refused: speaker source read failed: %s; state unchanged.'
                           % exc, file=stdout)
                 continue
-            if folded.startswith('speaker '):
+            if folded == 'speaker' or folded.startswith('speaker '):
                 try:
                     self.select_speaker_tokens(command.split()[1:])
                 except PlacedSessionRefused as exc:

@@ -2412,11 +2412,13 @@ else:
         session = PlacedTerminalSession(level='l10_1', target=(210, 125))
         out = io.StringIO()
         code = session.run(stdin=io.StringIO('dismiss\nspeaker 1 2 3\n'
-                                             'speaker 1 2 3 4\nquit\n'),
+                                             'speaker 1 2 3 4\nspeaker\n'
+                                             'speaker -1 2\nquit\n'),
                            stdout=out)
         self.assertEqual(code, 0)
         self.assertEqual(out.getvalue().count(
-            'use speaker <person-id> or speaker <x> <y>; state unchanged.'), 2)
+            'use speaker <person-id> or speaker <x> <y>; state unchanged.'), 3)
+        self.assertIn('unsigned 32-bit', out.getvalue())
         self.assertEqual(_transition_snapshot(session), _transition_snapshot(control))
 
     def test_select_speaker_tokens_covers_every_command_form(self):

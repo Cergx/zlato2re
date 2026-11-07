@@ -1,0 +1,164 @@
+{
+  "iteration": 1812,
+  "cycle_id": "RE-C174",
+  "revision": 4,
+  "kind": "provenance-corrected observer (prior-origin restore, scoped snapshots and exit hashing) with bare/range speaker forms in one joined acquisition",
+  "recorded_utc": "2026-11-07T14:13:12Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1812
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "cli": "bare `speaker` now delegates to select_speaker_tokens (empty token list) and refuses with the named arity message; the joined child also exercises unsigned range `speaker -1 2`",
+    "tests": "malformed-arity test extended with bare speaker and unsigned range (still 102 tests)"
+  },
+  "measured": {
+    "child": {
+      "pid": 7144,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-m",
+        "replay.placed_terminal",
+        "--level",
+        "l10_1",
+        "--x",
+        "210",
+        "--y",
+        "125"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "stdin": {
+        "bytes": 456,
+        "sha256": "c06d70f0e5bd184caf285a9b52df140138fcb231cf4ecdcd1679e66fa0ec176e"
+      },
+      "stdout": {
+        "bytes": 11294,
+        "sha256": "a27c56881d4eb2441d02bddec433239e5d5262cd357f5b6b02454e3ccd6211bc"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "attempt_log_created": false,
+      "checkpoint_files": []
+    },
+    "provenance": {
+      "scope": "origin stack saves/restores the previous origin; the whole snapshot (including owner reads) and exit hashing run inside the observer scope",
+      "py_hashing_events": 30,
+      "py_hashing_product": 0,
+      "exit_events_observer": true,
+      "origins": {
+        "product": 3349,
+        "observer": 134
+      },
+      "evaluations": {
+        "product": 8,
+        "observer": 2
+      }
+    },
+    "refusals": {
+      "count": 9,
+      "pairs_equal": true,
+      "forms": [
+        [
+          "L10.P540_Turbernian_Commander"
+        ],
+        [
+          "1",
+          "2",
+          "3"
+        ],
+        [
+          "x",
+          "y"
+        ],
+        [],
+        [
+          "-1",
+          "2"
+        ],
+        [
+          "L0.P000_None"
+        ],
+        [
+          "L10.P540_Turbernian_Commander"
+        ],
+        [
+          "L0.P728_bandit4"
+        ],
+        [
+          "L10.P543_Anarchists_Agent"
+        ]
+      ]
+    },
+    "selections": [
+      "L10.P540_Turbernian_Commander",
+      "L10.P543_Anarchists_Agent",
+      "L10.P543_Anarchists_Agent"
+    ],
+    "pins": {
+      "modules": 66,
+      "paks": 4,
+      "saves": 10,
+      "sinks": {
+        "c163": {
+          "bytes": 1235,
+          "sha256": "75c015dcaa9aba260544a9ed00a432389114706e1725855b810f703b7246b7f0"
+        },
+        "c154_nested": {
+          "bytes": 2462,
+          "sha256": "4a58f533d074a4f8ebba20c94d3db2266f4a6bc86671deb0795f162269cd8c4d"
+        }
+      },
+      "config": 1
+    },
+    "stability": {
+      "product_code_unchanged": true,
+      "paks_unchanged": true,
+      "saves_unchanged": true,
+      "sinks_unchanged": true,
+      "config_unchanged": true,
+      "observer_unchanged": true
+    },
+    "controls": {
+      "all_guarded": true,
+      "one_independent_attempt_per_control": true
+    },
+    "verification": {
+      "ok": true,
+      "failures": [],
+      "speaker_commands": 12,
+      "refusals": 9,
+      "product_evaluations": 8,
+      "observer_evaluations": 2,
+      "py_hashing_events": 30,
+      "origins": {
+        "product": 3349,
+        "observer": 134
+      },
+      "controls": {
+        "all_guarded": true,
+        "one_independent_attempt_per_control": true
+      }
+    },
+    "focused_suite": "tests/test_placed_terminal.py 102 tests OK"
+  },
+  "change_hashes": {
+    "replay/placed_terminal.py": "cbcbcb1f1ea32e3f517f0df3fe290f0ebfb4dd8f5720e57bd3961fa25cafe7aa",
+    "tests/test_placed_terminal.py": "d455a2b511d5167455dcf0decbd6a0382829b1b7c18cf486b9ea58d469af4085",
+    "tests/run_all.py": "95e4b71b68238a544f2a126352e50476f802cdecb155b2903cd646cdabce62aa",
+    "runs/iteration1812-c174-provenance/observe/sitecustomize.py": "f90807ab214f1a70a0d9db66f71574ebb7e4e09937bd8b376ceffed1fa5ef609",
+    "runs/iteration1812-c174-provenance/run.py": "f838afc9f76c971fcfcfbb3ec3cd00c9825f42a5bd2a34b40ff4e90b095257e9",
+    "runs/iteration1812-c174-provenance/verify.py": "68b6e2c2d633246eabf48576f74e9929cbf90204602efcaca5c49722ce53cbd5",
+    "runs/iteration1812-c174-provenance/manifest.json": "c32b1871bb5ff4a66233e4b59e382dbed171aad8e996b6b8af9e7aad17e47a83",
+    "runs/iteration1812-c174-provenance/verify.json": "9aac28f75c4d4c04a02724e1cab19da00fd8f5f1503675a8bd138d4274b29d81"
+  },
+  "next_step": "review at 1812; honest full or partial",
+  "desktop_required": false,
+  "limits": [
+    "PORT_ONLY; the nested sink identity is pinned pre/post; provenance labels are verified for the exit phase and evaluation split, not a total byte audit."
+  ]
+}

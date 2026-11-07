@@ -1,8 +1,8 @@
-<!-- re-reports {"cycle_id":"RE-C174","revision":3,"review_baseline":1810,"N":2} -->
+<!-- re-reports {"cycle_id":"RE-C174","revision":4,"review_baseline":1811,"N":1} -->
 
 # Active autonomous RE iteration reports
 
-RE-C174r3/G2/N2; baseline1804/review1810,cycle6/10,interval0/2,next1811/review by1812. SAME exact packaged speaker-ID admission. Groups1/2,five ID refusal pairs and exact same-child restoration are supported. Original groups3/4 still lack malformed immediate command pair,complete observer attribution and nested sink pre/post identity. Preserve ALL canonical starts/reports below. Verbatim r2 plan/full pre-revision REPORTS: reviews/archive/RE-C174/. Parent verifies bridge/revision,aligns STATE then applies revise before1811; no reset/close/reporter. Earlier handoff text below is historical.
+RE-C174r4/G2/N1; baseline1804/review1811,cycle7/10,interval0/1,next1812/review at1812. SAME exact packaged speaker-ID outcome. Original groups1/2/3 supported; group4 observer origin restoration/snapshot owner reads/exit hash attribution still incomplete. Preserve ALL seven canonical starts/reports below,including1811's reconciled late begin. Verbatim r3 plan/full pre-revision REPORTS and review audit: reviews/archive/RE-C174/. Parent verifies bridge/revision,aligns STATE then applies revise before1812; no reset/close/reporter. Earlier handoff prose is historical.
 
 C173 CLOSED PARTIAL finalr4: all ten canonical PARTIAL starts1795–1804 and final plan archived verbatim,hashes verified BEFORE reset under reviews/archive/RE-C173/. Review reviews/review-RE-C173-r4.md supports mapping/progression,exact pre-command publication recovery and joined no-page refusal. Full evaluation/derived/cache classification,actual consumer-read provenance and historical all-source/env stability remain incomplete.1487 unique pak/member keys are not invocation count;2939 pak events+769 opens=3708 ordered events include observer reads. No C173 extension or renamed remainder.
 
@@ -116,4 +116,20 @@ Iteration1811 fixed all four r2 measurement gaps in one joined acquisition.
 **Next.** Achieved outcome: the early review decides the disposition; 1812 is a bounded reserve.
 
 **Limits.** PORT_ONLY; observation is harness-side and the nested sink identity is pinned pre/post.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1812, "iteration_id": "Iteration1812", "cycle_id": "RE-C174", "started_utc": "2026-11-07T14:07:07.329213+00:00"} -->
+
+<!-- re-report {"iteration": 1812, "iteration_id": "Iteration1812", "cycle_id": "RE-C174", "outcome": "partial", "body_sha256": "da3bef405d198e1cd32ac9e7fd1470ccdb26dbb8e4b49fa62a7a56496a47700f"} -->
+Iteration1812 fixed the r3 provenance gaps in one joined run.
+
+**Provenance.** The observer's origin scope now **saves and restores the previous origin** (stack with `finally`); the **whole snapshot** (including owner reads) and **exit hashing** run inside the observer scope. The capture has **8 product + 2 observer evaluations**; all 30 `.py` hashing events are observer and the exit phase is fully observer (3,349 product / 134 observer read events).
+
+**Command surface.** Bare `speaker` now dispatches to the shared token authority too, and the child exercises unsigned range `speaker -1 2`: **12 speaker commands with 9 equal refusal pairs** (active page, malformed arity, bad integers, bare, range, unknown, stale, real ambiguity, reached publication fault) and 3 selections (commander, agent, reselect).
+
+**Delivery.** Pins cover 66 sources, 4 paks, 10 saves, both sinks, config and observer, all stable; controls 11/11; the independent verifier passes every check (`runs/iteration1812-c174-provenance`); `tests/test_placed_terminal.py` is **102 tests OK**.
+
+**Next.** The review at 1812 decides full/partial closure.
+
+**Limits.** PORT_ONLY; the nested sink identity is pinned pre/post; provenance labels are verified for the exit phase and evaluation split, not a total byte audit.
 <!-- /re-report -->
