@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C171",
+  "kind": "cycle_result",
+  "status": "exhausted_pending",
+  "findings": [
+    "opening marker lacks kind/cycle_id",
+    "a second re-result header was nested inside the block body",
+    "reported refuses: missing, incomplete or duplicate result"
+  ],
+  "required": "single marker {\"kind\":\"cycle_result\",\"cycle_id\":\"RE-C171\",\"recorded_utc\":\"2026-11-07T10:17:46Z\"} and no nested re-result line",
+  "timestamp_preservation": "2026-11-07T10:17:46Z byte-for-byte",
+  "preimages": {
+    "AUTONOMOUS_RE_RESULTS_RU.md": "d93266fb8f7a6f12637edfe4f4638c9b77cb248f3eca050dda28d7f1bd8a9bc1",
+    "reviews/workflow-status.json": "306868338b243ca00ef36dfb7e9821834ce42218bb5f56a14accc9caba9e0d5e"
+  },
+  "attempts_allowed": 2,
+  "attempts": [
+    {
+      "slot": 1,
+      "assignment": "runs/iteration1784-c171-final/reporter-repair-assignment.md",
+      "receipt": "runs/opencode-migration/20261107T101949Z-a925c82a.json",
+      "result": "runs/opencode-migration/20261107T101949Z-a925c82a-result.md",
+      "outcome": "refused without change (timestamp-preservation concern; reported assigned to parent)"
+    },
+    {
+      "slot": 2,
+      "assignment": "runs/iteration1784-c171-final/reporter-repair2-assignment.md",
+      "status": "to_dispatch",
+      "receipt": "runs/opencode-migration/20261107T102146Z-8700125e.json",
+      "result": "runs/opencode-migration/20261107T102146Z-8700125e-result.md",
+      "outcome": "refused without change: claimed the durable reservation/preimage verification was missing and that only the body may be replaced; no edit"
+    }
+  ],
+  "recorded_utc": "2026-11-07T10:22:46Z",
+  "post_preimages": {
+    "AUTONOMOUS_RE_RESULTS_RU.md": "d93266fb8f7a6f12637edfe4f4638c9b77cb248f3eca050dda28d7f1bd8a9bc1",
+    "reviews/workflow-status.json": "306868338b243ca00ef36dfb7e9821834ce42218bb5f56a14accc9caba9e0d5e"
+  },
+  "unchanged": true
+}
