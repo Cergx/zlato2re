@@ -73,3 +73,19 @@ Iteration1798 ran ONE corrected joined ordinary-loop capture.
 
 **Limits.** Fault injection and observation are harness-side; the refusal is reached inside the real product `_publish`, and the exact callable is reinstated before the retry.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1799, "iteration_id": "Iteration1799", "cycle_id": "RE-C173", "started_utc": "2026-11-07T12:38:22.783315+00:00"} -->
+
+<!-- re-report {"iteration": 1799, "iteration_id": "Iteration1799", "cycle_id": "RE-C173", "outcome": "partial", "body_sha256": "d256d3992864677da15ef944a1c450037b6b6ea72f97199a651c9428cf76429e"} -->
+Iteration1799 verified the joined capture independently and classified its pinned inputs.
+
+**Recomputation.** A separate reader process recomputed every manifest hash from bytes: all 119 module paths, the observer and sink, stdin/stdout/stderr, and all four packaged members (three read through the pak resolver) — zero discrepancies.
+
+**Object chain.** The reader rechecked the six ordinal refusal rows (unchanged before/after), the reached publication refusal, `restored_identity=True`, the restored snapshot equal to the refused one, the zero-attempt log, the empty checkpoint-file population, empty stderr and exit 0, and the retained 11-case controls (`all_guarded`, one attempt per control).
+
+**Pins.** Immutable evaluation inputs (four packaged members with digests, baseline root), code identity (119 modules with paths+hashes, 23 under replay/), harness identity (observer and sink digests, controls digest), caches declared empty, checkpoint files empty, and the mutable session/publication fields named.
+
+**Next.** The last r2 start completes the residual checks and the review by 1800 decides the disposition.
+
+**Limits.** Verification is read-only and offline; no new product behavior was added in this start.
+<!-- /re-report -->

@@ -1,0 +1,46 @@
+{
+  "iteration": 1799,
+  "cycle_id": "RE-C173",
+  "revision": 2,
+  "kind": "independent read-only verification of the joined capture and input classification",
+  "recorded_utc": "2026-11-07T12:39:51Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1799
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "measured": {
+    "reader": "runs/iteration1799-c173-verify/verify.py (separate process)",
+    "failures": [],
+    "checks_ok": true,
+    "recomputed_modules": 119,
+    "resources_recomputed": 4,
+    "resources_method": "slot1.sav loose under the baseline game root; level/script/sdb members read through replay.pak_reader from the same baseline",
+    "controls": {
+      "path": "runs/iteration1727-c163-atomic/prove_desktop_guard.py",
+      "digest": {
+        "bytes": 3605,
+        "sha256": "15b04ea7a7fc9971f88b1fdb1a5c9f32fa9084a0467d5a67ec175ca22741e73c"
+      },
+      "cases": 11,
+      "all_guarded": true
+    },
+    "caches": {
+      "declared": [],
+      "note": "no cache rows were involved in this capture"
+    },
+    "checkpoint_files": [],
+    "mutable_fields": 18,
+    "correction": "replaces the earlier 1797 module-count wording: the capture carries 119 modules with path+sha256 and 23 project modules; no line-count claim remains"
+  },
+  "change_hashes": {
+    "runs/iteration1799-c173-verify/verify.py": "7b01aa12e97aed88c7b1130c63f869149816661e27e60375a49083fa735a6875",
+    "runs/iteration1799-c173-verify/verify.json": "8f9f89439552a39c840181d3ad3548356d89a9beb213b26f09660cd658167b5e",
+    "runs/iteration1799-c173-verify/verify.out": "37e78d5d61c146c2b0214754da27d4feaa83b9e911ab72b4bed5538df1033250"
+  },
+  "next_step": "1800 is the last r2 start: complete residual checks and the review by 1800",
+  "desktop_required": false,
+  "limits": [
+    "Read-only verification; no product behavior changed in this start."
+  ]
+}
