@@ -137,6 +137,11 @@ class PlacedSession:
         self.committed = {}            # carried overrides, accepted transitions only
         self.quest_requests = []       # deferred quest/stage requests, committed once
         self.closed_view = None
+        # The person-bound, read-only inventory-RESOURCE preview of the last
+        # closed trade request. Derived from packaged sources only; cleared
+        # wherever the closed view is cleared so it cannot migrate to another
+        # speaker, level or reset.
+        self.trade_preview = None
         self.last_reply = None
         self.published = None          # (phrase_key, reply_keys) after publication
         self.last_clear_header = None  # the Client-shaped retirement record
@@ -260,6 +265,88 @@ class PlacedSession:
             except UnsupportedPolicy as exc:
                 raise PlacedSessionRefused(str(exc)) from exc
         return state, result
+
+    @staticmethod
+    def _packaged_text_table(sdb_pak, member, shape):
+        """One packaged keyed text table, decoded once.
+
+        Mirrors `packaged_item_name`/`packaged_item_description`: a key with
+        more than one record, or a record that shapes to blank, is absent from
+        the returned map, so a duplicate never resolves by file order.
+        """
+        from sdb_text import walk_sdb_auto
+        records, _key = walk_sdb_auto(sdb_pak.read(member))
+        seen, duplicated = {}, set()
+        for key, text in records:
+            shaped = shape(text)
+            if key in seen:
+                duplicated.add(key)
+            seen[key] = shaped
+        return {key: value for key, value in seen.items()
+                if key not in duplicated and value}
+
+    def _trade_preview(self, candidate):
+        """The read-only inventory resource bound to THIS page's placed person.
+
+        The chain is exact: the evaluated page's own `person_id` and its SEF
+        `inventory_reference` decide the packaged `.inv` member, and rows are
+        labelled through the existing technical-name and item-text sources.
+        A page with no person-bound reference refuses; nothing is inferred from
+        a nearest or first inventory, and no row is called stock, a price or a
+        quantity.
+        """
+        person = candidate.get('person_id')
+        reference = candidate.get('inventory_reference')
+        if not person:
+            raise PlacedSessionRefused(
+                'the trade request has no placed person identity')
+        if not reference:
+            raise PlacedSessionRefused(
+                'placed person %s carries no SEF inventory reference; '
+                'no resource preview is published' % person)
+        from ui_panel import load_sef_inventory_rows
+        try:
+            member, items = load_sef_inventory_rows(self.scripts, reference)
+        except KeyError:
+            raise PlacedSessionRefused(
+                'placed person %s inventory resource %r is not packaged'
+                % (person, reference)) from None
+        _items_pak, sdb = self._owner_paks()
+        from inventory import technical_item_references
+        references = technical_item_references(
+            sdb.read(r'sdb\items\tech_names.sdb'))
+        # The per-UID helpers decode the whole table on EVERY call, which costs
+        # ~30 s for a 417-row resource. Decode each table once and reproduce the
+        # same contract: exactly one non-blank record, otherwise None.
+        names = self._packaged_text_table(
+            sdb, r'sdb\items\lit_names.sdb', str.strip)
+        descriptions = self._packaged_text_table(
+            sdb, r'sdb\items\descriptions.sdb', lambda text: text.rstrip('\r\n'))
+        rows = []
+        for item in items:
+            identifier = item.get('id')
+            numbers = list(item.get('nums') or ())
+            item_reference = references.get(identifier)
+            name = (names.get(item_reference)
+                    if item_reference is not None else None)
+            description = (descriptions.get(item_reference)
+                           if item_reference is not None else None)
+            rows.append({'id': identifier,
+                         'item_reference': item_reference,
+                         'packaged_name': name,
+                         'packaged_description': description,
+                         'raw_numbers': numbers})
+        return {
+            'person_id': person,
+            'display_name': candidate.get('display_name'),
+            'position': list(candidate.get('position') or ()),
+            'inventory_reference': reference,
+            'resource_member': member,
+            'rows': rows,
+            'policy': ('PORT_ONLY read-only inventory RESOURCE of this exact '
+                       'placed person. Not merchant identity, owned or current '
+                       'stock, price or quantity; numeric tuples are raw.'),
+        }
 
     def _owners_after_item_commands(self, candidate):
         """Calculate the private Hero owner and script-owner ledger; no install.
@@ -910,6 +997,7 @@ class PlacedSession:
         self.delivery = fresh.delivery
         self.view = fresh.view
         self.closed_view = fresh.closed_view
+        self.trade_preview = None
         self.published = fresh.published
         self.last_clear_header = fresh.last_clear_header
         return self.view if self.view is not None else self.closed_view
@@ -961,6 +1049,7 @@ class PlacedSession:
             'entry_point': self.entry_point,
             'view': self.view,
             'closed_view': self.closed_view,
+            'trade_preview': self.trade_preview,
             'published': self.published,
             'last_clear_header': self.last_clear_header,
             'presentation': self.presentation,
@@ -1090,11 +1179,17 @@ class PlacedSession:
             closed = {'kind': 'closed_without_page'}
             self._retire()
             self.closed_view = closed
+            self.trade_preview = None
             return closed
         party, party_result = self._apply_party(candidate)
         policy_state, policy_result = self._apply_policy(candidate)
         if candidate.get('kind') == 'placed_close':
             committed, requests = self._effects_after(candidate)
+            # Prepared before any live handle moves: a person-bound resource
+            # that cannot be resolved refuses the whole transition instead of
+            # publishing an unrelated one.
+            preview = (self._trade_preview(candidate)
+                       if candidate.get('trade_panel_requested') else None)
             self._retire()
             self.committed = committed
             self.quest_requests = requests
@@ -1103,6 +1198,7 @@ class PlacedSession:
             self.policy_state = policy_state
             self.policy_result = policy_result
             self.closed_view = candidate
+            self.trade_preview = preview
             return candidate
         if candidate.get('party_commands') or candidate.get('ally_policy_commands'):
             # An entry page may carry the native per-tick roster or ally-order
@@ -1120,6 +1216,7 @@ class PlacedSession:
             return self.view
         self.view = self._publish(candidate)
         self.closed_view = None
+        self.trade_preview = None
         return self.view
 
     def select_ordinal(self, token):
@@ -1169,6 +1266,7 @@ class PlacedSession:
             self._retire()
             self.view = None
             self.closed_view = closed
+            self.trade_preview = None
             self.last_reply = key
             return closed
         party, party_result = self._apply_party(candidate)
@@ -1177,12 +1275,17 @@ class PlacedSession:
         # A refusal therefore leaves the live containers and handles untouched.
         owner, script_owners = self._owners_after_item_commands(candidate)
         committed, requests = self._effects_after(candidate)
+        preview = (self._trade_preview(candidate)
+                   if candidate.get('kind') == 'placed_close'
+                   and candidate.get('trade_panel_requested') else None)
         if candidate.get('kind') == 'placed_close':
             self._retire()
             self.view = None
             self.closed_view = candidate
+            self.trade_preview = preview
         else:
             self.view = self._publish(candidate)
+            self.trade_preview = None
         self.committed = committed
         self.quest_requests = requests
         self.hero_owner = owner
@@ -1240,5 +1343,6 @@ class PlacedSession:
         # A dismissal is not a close: the previous close kind must not linger in
         # `inspect` as if the current state were still closed by a reply.
         self.closed_view = None
+        self.trade_preview = None
         return 'dismissed'
 

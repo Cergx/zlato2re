@@ -263,6 +263,26 @@ class PlacedTerminalSession(PlacedSession):
               % (description if description is not None else 'unavailable'),
               file=stream)
 
+    def print_trade_preview(self, stream, preview):
+        """The person-bound inventory RESOURCE of the closed trade request."""
+        rows = preview['rows']
+        print('Trade request from %s (%s) -> %s'
+              % (preview['display_name'] or preview['person_id'],
+                 preview['person_id'], preview['resource_member']),
+              file=stream)
+        print('  PORT_ONLY read-only inventory RESOURCE: not merchant identity, '
+              'owned/current stock, a price or a quantity; numeric tuples are raw.',
+              file=stream)
+        print('  rows: %d' % len(rows), file=stream)
+        for row in rows:
+            label = row['packaged_name'] or '(no packaged item name)'
+            reference = ('ref %s' % row['item_reference']
+                         if row['item_reference'] is not None else 'ref unknown')
+            print('  %s\t%s\t%s\t%s'
+                  % (row['id'], reference, label,
+                     ','.join(str(value) for value in row['raw_numbers'])),
+                  file=stream)
+
     def print_party(self, stream):
         """Player-readable live roster; read-only, no publication or evaluation."""
         readout = self.party_readout()
@@ -627,6 +647,8 @@ class PlacedTerminalSession(PlacedSession):
                 print('Closed the conversation%s.'
                       % (('; committed ' + writes) if writes else ''),
                       file=stdout)
+                if self.trade_preview is not None:
+                    self.print_trade_preview(stdout, self.trade_preview)
             else:
                 self._print_page(stdout)
 

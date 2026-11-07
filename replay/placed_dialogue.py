@@ -152,6 +152,8 @@ def placed_dialogue_view(level_entry, page, texts):
     return {
         'kind': 'placed_dialogue',
         'trade_panel_requested': effects['trade_panel_requested'],
+        'inventory_reference': level_entry.get('inventory_reference'),
+        'position': list(level_entry['position']),
         'ally_policy_commands': effects['ally_policy_commands'],
         'tribe_relations': effects['tribe_relations'],
         'person_parameters_set': effects['person_parameters_set'],
@@ -249,6 +251,11 @@ def open_placed_dialogue(levels_pak, scripts_pak, texts, level, position,
             'person_id': entry['person_id'],
             'display_name': entry['display_name'],
             'dialogue_member': entry['dialogue_member'],
+            # The exact placed person's own SEF inventory stem, carried so a
+            # consumer can bind a resource preview to THIS speaker. It is a
+            # resource reference, never merchant or stock proof.
+            'inventory_reference': entry.get('inventory_reference'),
+            'position': list(entry['position']),
             'phrase_key': None,
             'reply_keys': (),
             'selectable_keys': (),

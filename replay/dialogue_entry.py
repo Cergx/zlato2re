@@ -110,7 +110,7 @@ def placed_person_entry(pak_levels, pak_scripts, level, position=None,
         raise DialogueEntryError(
             'expected one person at %r in %s, found %d'
             % (position or display_name, level, len(rows)))
-    person_id, placed, _direction, name, scr_dialog, tribe, _mover, _inv = rows[0]
+    person_id, placed, _direction, name, scr_dialog, tribe, _mover, inv = rows[0]
     if not scr_dialog:
         raise DialogueEntryError('person record carries no scr_dialog key')
     member = dialogue_member_for_key(scr_dialog)
@@ -119,6 +119,10 @@ def placed_person_entry(pak_levels, pak_scripts, level, position=None,
     return {'person_id': person_id, 'position': list(placed),
             'display_name': name, 'scr_dialog': scr_dialog, 'tribe': tribe,
             'dialogue_member': member,
+            # The SEF row's own inventory reference, forwarded verbatim. It is a
+            # resource stem, not proof that the person is a merchant or that the
+            # rows are owned/current stock.
+            'inventory_reference': inv or None,
             'appearance_resource': person_script_resource(pak_scripts,
                                                           person_id)}
 

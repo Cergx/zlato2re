@@ -1,0 +1,154 @@
+{
+  "iteration": 1821,
+  "cycle_id": "RE-C177",
+  "revision": 1,
+  "kind": "offered trade-request chain acquisition and a person-bound read-only inventory-resource preview",
+  "recorded_utc": "2026-11-07T21:05:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1821
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "placed_person_entry": "forwards the SEF row's own inventory reference verbatim as `inventory_reference` (a resource stem, never merchant/stock proof)",
+    "placed_dialogue": "both view shapes carry the person's `inventory_reference` and `position`",
+    "placed_session": "PlacedSession._trade_preview resolves THIS page's person to its own packaged .inv member and labels rows through the existing technical-name and item-text sources; `trade_preview` is prepared before any live handle moves, installed on both close paths, cleared on open/dismiss/restart/closed_without_page and carried in the transition snapshot; the packaged name/description tables are decoded ONCE per preview (the per-UID helpers decode the whole table on every call, which cost ~30 s for 417 rows)",
+    "placed_terminal": "prints the bound preview after a close that carries the recorded trade request",
+    "tests": [
+      "test_offered_trade_request_opens_the_person_bound_preview",
+      "test_trade_preview_refuses_without_a_person_bound_resource",
+      "test_trade_preview_cannot_migrate_past_its_close"
+    ],
+    "floor": "test_placed_terminal 113 -> 116"
+  },
+  "measured": {
+    "acquisition": {
+      "levels_with_sef": 247,
+      "persons_with_dialogue": 1146,
+      "persons_with_inventory": 1236,
+      "persons_with_both": 1114,
+      "unique_dialogue_members": 342,
+      "members_containing_trade_call_node": 25,
+      "members_evaluated": 25,
+      "members_offering_an_actual_trade_reply": 15,
+      "method": "static tag-48/command-0x0700000D presence is only a prefilter; the OFFERED reply is decided by the real evaluator",
+      "artifacts": [
+        "runs/iteration1821-c177-trade-request/candidates.json",
+        "runs/iteration1821-c177-trade-request/offers-v2.json"
+      ],
+      "note": "the SEF inventory reference is near-universal (1236 of 247 levels' persons), so it is NOT a merchant marker; the discriminator used here is the actual recorded trade command plus the actually offered reply"
+    },
+    "bound_chain": {
+      "level": "l2_1",
+      "person_id": "L2_1.P55_Korchma_Trader1",
+      "display_name": "Торговец броней Межко",
+      "position": [
+        233,
+        155
+      ],
+      "scr_dialog": "l2_1\\l2_1.p55_korchma_trader1.d55.age",
+      "dialogue_member": "scripts\\dialogs\\l2_1\\l2_1.p55_korchma_trader1.d55.age.cs",
+      "dialogue_nodes": 121,
+      "trade_call_nodes": 1,
+      "entry_phrase_key": 11654,
+      "entry_replies": [
+        4293,
+        2661
+      ],
+      "offered_trade_reply": 4293,
+      "offered_trade_page": "placed_close",
+      "inventory_reference": "inv009_armor_trader",
+      "resource_member": "scripts\\inventory\\inv009_armor_trader.inv",
+      "rows": 417,
+      "rows_with_packaged_name": 417,
+      "rows_with_packaged_description": 417,
+      "money_rows": 15,
+      "money_sample": {
+        "id": "MON_1_0_1",
+        "item_reference": 812,
+        "packaged_name": "Деньги",
+        "raw_numbers": [
+          1,
+          10,
+          100,
+          500,
+          1000
+        ]
+      }
+    },
+    "other_offering_members": [
+      {
+        "level": "l14_1",
+        "person": "L11.P526_Literate_Smith",
+        "scr_inv": "inv008_weapon_trader",
+        "entry": 10382,
+        "reply": 10383
+      },
+      {
+        "level": "l2_1",
+        "person": "L2.P589_Kor_AferistFriend",
+        "scr_inv": "inv019_jeveler",
+        "entry": 1927,
+        "reply": 10575
+      },
+      {
+        "level": "l2_1",
+        "person": "L2_1.P56_Korchma_Trader2",
+        "scr_inv": "inv019_alchemist_trader",
+        "entry": 16803,
+        "reply": 11670
+      },
+      {
+        "level": "l2_1",
+        "person": "L2_1.P57_Korchma_Trader3",
+        "scr_inv": "inv020_caster_trader",
+        "entry": 11663,
+        "reply": 11664
+      },
+      {
+        "level": "l7_1",
+        "person": "L0.P735_weapontraider3",
+        "scr_inv": "inv009_armor_trader",
+        "entry": 3910,
+        "reply": 6628
+      }
+    ],
+    "consumer": {
+      "terminal_route": "python -m replay.placed_terminal --level l2_1 --x 233 --y 155; page 11654, reply 4293",
+      "observed": "the close prints 'Trade request from Торговец броней Межко (L2_1.P55_Korchma_Trader1) -> scripts\\inventory\\inv009_armor_trader.inv', the PORT_ONLY disclaimer, 'rows: 417' and one line per row with raw ids, resolved references, packaged Russian names and raw numeric tuples",
+      "boundary": "the preview is read-only; no purchase, sale, ownership, stock, price or quantity is claimed"
+    },
+    "refusals": {
+      "no_person_bound_resource": "a closed trade view with no `inventory_reference` refuses with 'carries no SEF inventory reference' and leaves the whole transition snapshot equal",
+      "unpackaged_reference": "an absent .inv member refuses rather than substituting another resource",
+      "no_migration": "open of a new page, dismissal and restart each clear the preview"
+    },
+    "focused_suite": "three preview regressions pass individually (2.5 s, 34 s and 34 s); the full test_placed_terminal module runs 116 tests on the final tree",
+    "performance": {
+      "before": "417 rows x packaged_item_name + packaged_item_description = 29.72 s",
+      "after": "single decode per table = 1.54 s for the same 417 rows",
+      "equivalence": "the regression compares the batched tables with the per-UID helpers on 12 sampled references of the same resource"
+    },
+    "full_module": "python -B -m unittest tests.test_placed_terminal: Ran 116 tests in 277.319s, OK (final tree, after the table-batching fix; the earlier pre-fix run was 116 OK in 338.140s)"
+  },
+  "change_hashes": {
+    "replay/dialogue_entry.py": "37299be555d4787d9d9fa5af1041d440cbeec320cca87d4106fdb3e50114d204",
+    "replay/placed_dialogue.py": "f7b5f0205826cad090e34dc8459583c75d40dc63d11ba7729fa103b5f3d6c234",
+    "replay/placed_session.py": "5c0269cb2d3b471ba07942d1730f2dddd8b1ae7d4fa1971bdb630208b5ee8660",
+    "replay/placed_terminal.py": "fadae607be0fbd1465736d895994e9d3ce08b7f80885d0b775271c91a1d50bab",
+    "tests/test_placed_terminal.py": "ec07227438b9e532eb514ec8fbe7333a4663cf76ef493c330ec71937dc4c1255",
+    "tests/run_all.py": "62f422892280b65dfaa9dbe84b725331853c80ac9759f2f538d319fd12255df4",
+    "runs/iteration1821-c177-trade-request/candidates.json": "68cfd73e446f37a92f6534e40db6cd4ea33dc1622cf7a5908aff750b6ae199ae",
+    "runs/iteration1821-c177-trade-request/offers-v2.json": "ccafccd122222bd1be731160dc10e7ca13d6432ecc09f8b62efa9fcf860a348c",
+    "runs/iteration1821-c177-trade-request/probe.py": "7c72f0f8ff93045c9a784f2927f4007e573633c22089996a5bfa6b2cce1d31b7",
+    "runs/iteration1821-c177-trade-request/probe_offers.py": "a7872864752315dc2487c362183ae21dffc5585bc5e694fd1b215887f3e3ba20",
+    "replay/README.md": "82c090f3fad724e6f1d0fe1b26755326811567b788657ed3457637bb92a2ef0b"
+  },
+  "next_step": "the unconsumed part of this cycle: one canonical stdin child that selects the offered reply, shows the bound preview, returns and continues ordinary dialogue, plus a reached changed-source failure with immediate model/file equality, exact callable restoration and identical retry",
+  "desktop_required": false,
+  "limits": [
+    "PORT_ONLY: the preview is a packaged inventory RESOURCE of the exact placed person, not merchant identity, owned/current stock, price or quantity; numeric tuples stay raw.",
+    "The chain is calculated: no native trade window, no native merchant admission and no transaction is claimed.",
+    "The static trade-call prefilter covers the 342 unique dialogue members of SEF persons declaring both scr_dialog and scr_inv; members outside that population were not parsed."
+  ]
+}

@@ -1113,6 +1113,27 @@ establish that the person is a merchant or that rows are owned/current stock.
 Numeric-field meanings, ownership, selection, price/quantity, and buy/sell
 transaction behavior remain UNKNOWN; static art state/compositing is PORT_ONLY.
 
+### Person-bound trade-request preview in the placed terminal (Iteration1821)
+
+The ordinary line terminal does **not** use the viewer's first-SEF-resource
+shortcut. When an offered authored reply actually carries the recorded
+`RS_PassToTradePanel` request, the close binds a preview to **that page's own**
+placed person: the person id and the SEF row's own `inventory_reference` decide
+the packaged `scripts\inventory\<reference>.inv` member, and every row is
+labelled from the packaged `lit_names.sdb` / `descriptions.sdb` tables and the
+`tech_names` reference map. Example (calculated PORT_ONLY): `l2_1`,
+`L2_1.P55_Korchma_Trader1` «Торговец броней Межко» at (233,155), page `11654`,
+reply `4293` → `inv009_armor_trader` → 417 rows, all named and described.
+
+A trade request with no person-bound reference, or a reference whose `.inv`
+member is not packaged, refuses the whole transition instead of publishing an
+unrelated resource; the preview is cleared on `open`, `dismiss`, `restart` and
+a `closed_without_page` close, so it cannot migrate to another speaker or level.
+Rows keep their raw numeric tuples: this is an inventory **resource**, never
+merchant identity, owned/current stock, price or quantity, and no purchase,
+sale or transaction is modelled. The acquisition census and the offered-reply
+join are `runs/iteration1821-c177-trade-request/{candidates.json,offers-v2.json}`.
+
 ## Read-only spell-effect frame preview
 
 From either main viewer mode, “Preview BoilingBlood effect frames

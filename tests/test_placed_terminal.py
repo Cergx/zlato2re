@@ -2726,6 +2726,101 @@ else:
         self.assertIsNot(session.policy_state, prepared[0][0])
         self.assertEqual(session.policy_state.policy_of('L2_1.P143_Zemfira'), 0)
 
+    def test_offered_trade_request_opens_the_person_bound_preview(self):
+        """The offered 4293 close binds the preview to THAT placed person."""
+        session = PlacedTerminalSession(level='l2_1', target=(233, 155))
+        entry = session.open()
+        self.assertEqual(entry['phrase_key'], 11654)
+        self.assertEqual(entry['inventory_reference'], 'inv009_armor_trader')
+        self.assertIsNone(session.trade_preview)
+        closed = session.choose(4293)
+        self.assertEqual(closed['kind'], 'placed_close')
+        self.assertTrue(closed['trade_panel_requested'])
+        preview = session.trade_preview
+        self.assertEqual(preview['person_id'], 'L2_1.P55_Korchma_Trader1')
+        self.assertEqual(preview['position'], [233, 155])
+        self.assertEqual(preview['inventory_reference'], 'inv009_armor_trader')
+        self.assertEqual(preview['resource_member'],
+                         'scripts' + chr(92) + 'inventory' + chr(92)
+                         + 'inv009_armor_trader.inv')
+        self.assertEqual(len(preview['rows']), 417)
+        # Every row is labelled from the packaged technical-name/item-text
+        # sources, never from an invented table.
+        self.assertTrue(all(row['packaged_name'] for row in preview['rows']))
+        self.assertTrue(all(row['packaged_description']
+                            for row in preview['rows']))
+        money = [row for row in preview['rows'] if row['id'] == 'MON_1_0_1']
+        self.assertEqual(len(money), 15)
+        # Raw tuples stay raw: no price/quantity/stock label is produced.
+        self.assertEqual(money[0]['raw_numbers'], [1, 10, 100, 500, 1000])
+        self.assertEqual(money[0]['item_reference'], 812)
+        self.assertEqual(money[0]['packaged_name'], 'Деньги')
+        self.assertIn('Not merchant identity', preview['policy'])
+        # The batched table must agree with the per-UID packaged helpers, or a
+        # silent re-implementation could relabel rows.
+        from item_catalog import packaged_item_description, packaged_item_name
+        from placed_session import PlacedSession
+        _items, sdb = session._owner_paks()
+        names = PlacedSession._packaged_text_table(
+            sdb, 'sdb' + chr(92) + 'items' + chr(92) + 'lit_names.sdb', str.strip)
+        descriptions = PlacedSession._packaged_text_table(
+            sdb, 'sdb' + chr(92) + 'items' + chr(92) + 'descriptions.sdb',
+            lambda text: text.rstrip('\r\n'))
+        checked = 0
+        for row in preview['rows']:
+            reference = row['item_reference']
+            if reference is None:
+                continue
+            self.assertEqual(names.get(reference),
+                             packaged_item_name(sdb, reference))
+            self.assertEqual(
+                descriptions.get(reference),
+                packaged_item_description(sdb, reference))
+            checked += 1
+            if checked == 12:      # the per-UID helpers decode per call
+                break
+        self.assertEqual(checked, 12)
+
+    def test_trade_preview_refuses_without_a_person_bound_resource(self):
+        """A trade request with no SEF inventory reference installs nothing."""
+        import placed_dialogue
+        import placed_session
+
+        raw = {'kind': 'placed_close', 'phrase_key': None, 'reply_keys': (),
+               'selectable_keys': (), 'trade_panel_requested': True,
+               'lines': (), 'person_id': 'L2_1.P55_Korchma_Trader1',
+               'display_name': 'no-resource fixture', 'position': [233, 155],
+               'dialogue_member': 'fixture', 'inventory_reference': None,
+               'policy_commands': ({'command_id': 0x0700000D,
+                                    'effect': 'trade-panel'},)}
+        session = PlacedTerminalSession(level='l2_1', target=(233, 155))
+        session.open()
+        session.dismiss()
+        original = session._evaluate
+        session._evaluate = lambda overrides: dict(raw)
+        try:
+            before = _whole_transition_snapshot(session)
+            with self.assertRaisesRegex(PlacedSessionRefused,
+                                        'no SEF inventory reference'):
+                session.open()
+            self.assertEqual(_whole_transition_snapshot(session), before)
+            self.assertIsNone(session.trade_preview)
+        finally:
+            session._evaluate = original
+
+    def test_trade_preview_cannot_migrate_past_its_close(self):
+        """Dismissal, a new page and restart all clear the bound preview."""
+        session = PlacedTerminalSession(level='l2_1', target=(233, 155))
+        session.open()
+        session.choose(4293)
+        self.assertIsNotNone(session.trade_preview)
+        session.open()
+        self.assertIsNone(session.trade_preview)
+        session.dismiss()
+        self.assertIsNone(session.trade_preview)
+        session.restart()
+        self.assertIsNone(session.trade_preview)
+
     def test_order_then_authored_removal_keeps_noncurrent_order_and_save_refuses(self):
         session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
         session.open()
