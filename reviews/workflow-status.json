@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C180",
+    "reason": "r3 gaps closed: 27-key snapshot with the four named fields and structural set serialization, exclusion list declared, current/noncurrent pair equality and resumed-to-fresh-order sequence asserted on the live receiver, and three mutations retained with raw child/proof/verify copies and byte-identical restoration",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
