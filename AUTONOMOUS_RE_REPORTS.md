@@ -135,3 +135,21 @@ Iteration1781 closed the persistence-refusal edge and spent the r2 interval's th
 
 **Limits.** Restart is the explicit PORT_ONLY lifecycle; the roster it installs is the level admission, not a native New Game.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1782, "iteration_id": "Iteration1782", "cycle_id": "RE-C171", "started_utc": "2026-11-07T09:50:12.681968+00:00"} -->
+
+<!-- re-report {"iteration": 1782, "iteration_id": "Iteration1782", "cycle_id": "RE-C171", "outcome": "partial", "body_sha256": "8036ced8becaccbd1280b2689643914d0240ac7942d35147a410b8370f73891c"} -->
+Iteration1782 repaired the companion admission/evaluation binding.
+
+**Admission source.** When a level admits a party, `resource_blobs` now reads and includes its SEF admission member, so a checkpoint made against a different admission fails the resource identity.
+
+**Evaluation digest.** Companion checkpoints use a companion digest that binds the packaged item grants plus the **source admission members** rather than the live roster, so save and a distinct resume agree while a changed admission changes the digest.
+
+**Regression.** A reader whose levels pak returns the same SEF plus one changed byte refuses the resume and leaves the live state untouched. A removed document is now 969 bytes; resume restores result 3.0 and an empty roster, and the rejoined document resumes with 2.0 and the member.
+
+**Verification.** `tests/test_placed_terminal.py` runs **79 tests OK** (floor 78→79).
+
+**Next.** Immutable removed and rejoined artifacts, a distinct reader observing the pre-open restored result, a non-null dismissal observation, and the earned-fault ordinary child remain.
+
+**Limits.** The binding covers the finite admission/level/script/text/save members for this route, not a broad archive census.
+<!-- /re-report -->

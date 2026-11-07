@@ -1880,6 +1880,49 @@ else:
                 session.resume(good)
             self.assertEqual(_transition_snapshot(session), active)
 
+    def test_the_companion_checkpoint_binds_the_admission_source(self):
+        import tempfile
+        from placed_checkpoint import PlacedCheckpointError
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            path = os.path.join(base, 'removed.json')
+            writer = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            writer.select_speaker(110, 63)
+            writer.choose(6645)
+            writer.choose(900)
+            writer.save(path)
+
+            class AlteredLevels:
+                """Same level records, one changed admission SEF byte."""
+
+                def __init__(self, base_pak):
+                    self.base = base_pak
+
+                @property
+                def by_name(self):
+                    return self.base.by_name
+
+                @property
+                def entries(self):
+                    return self.base.entries
+
+                def __contains__(self, name):
+                    return name in self.by_name
+
+                def read(self, name):
+                    blob = self.base.read(name)
+                    if name.lower().endswith('.sef'):
+                        return blob + b'\n'
+                    return blob
+
+            reader = PlacedTerminalSession(
+                level='l2_2_1', target=(110, 63),
+                levels_pak=AlteredLevels(writer.levels))
+            with self.assertRaises(PlacedCheckpointError):
+                reader.resume(path)
+            self.assertIsNone(reader.party_result)
+            self.assertEqual(reader.committed, {})
+
     def test_a_companion_checkpoint_refuses_another_live_context(self):
         import tempfile
 

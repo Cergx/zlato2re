@@ -417,6 +417,14 @@ class PlacedSession:
             level_member: self.levels.read(level_member),
             entry_key: self.scripts.read(entry_key),
         }
+        if self.party is not None:
+            # The admission that produced the live roster is a consumed source:
+            # a checkpoint made against a different level SEF must not resume.
+            for prefix in ('levels\\single\\', 'levels\\multiplayer\\'):
+                member = prefix + self.level + '\\' + self.level + '.sef'
+                if member in self.levels.by_name:
+                    blobs[member] = self.levels.read(member)
+                    break
         # The configured SAVE feeds the evaluation rows (REPUTATION and the item
         # counts), so a checkpoint made against a different save must not resume.
         blobs.update(self.save_blobs(self.area_key))
@@ -437,6 +445,18 @@ class PlacedSession:
         grants = sorted(tuple(str(part) for part in grant)
                         for grant in (self.session.get('item_grants') or ()))
         payload = json.dumps(grants, ensure_ascii=False).encode('utf-8')
+        return hashlib.sha256(payload).hexdigest()
+
+    def companion_evaluation_digest(self):
+        """Bind the packaged admission that feeds the companion evaluation."""
+        import hashlib
+
+        grants = sorted(tuple(str(part) for part in grant)
+                        for grant in (self.session.get('item_grants') or ()))
+        source = admitted_party(self.levels, self.level)
+        admitted = [] if source is None else sorted(source.members)
+        payload = json.dumps({'item_grants': grants, 'admitted_party': admitted},
+                             ensure_ascii=False, sort_keys=True).encode('utf-8')
         return hashlib.sha256(payload).hexdigest()
 
     def owner_evaluation_digest(self):
@@ -678,7 +698,7 @@ class PlacedSession:
             size = placed_checkpoint.save_companion_checkpoint(
                 target, self.identity(), self.committed, self.party.members,
                 self.party_result, self.resource_blobs(), self.session_values(),
-                evaluation_digest=self.evaluation_digest())
+                evaluation_digest=self.companion_evaluation_digest())
         elif profile == 'owner':
             if self.script_owners:
                 raise PlacedSessionRefused(
@@ -752,7 +772,7 @@ class PlacedSession:
                 placed_checkpoint.decode_companion_checkpoint(
                     payload, self.identity(), admitted_members,
                     self.resource_blobs(), self.session_values(),
-                    self.evaluation_digest()))
+                    self.companion_evaluation_digest()))
             if not self._companion_state_supported(members, committed):
                 raise placed_checkpoint.PlacedCheckpointError(
                     'checkpoint companion state is not one of the supported closed '

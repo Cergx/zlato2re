@@ -1,0 +1,32 @@
+{
+  "iteration": 1782,
+  "cycle_id": "RE-C171",
+  "revision": 3,
+  "kind": "companion admission/evaluation source binding in save and resume",
+  "recorded_utc": "2026-11-07T09:54:34Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1782
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "resource_blobs": "when the level admits a party, its SEF admission member is read and included, so a checkpoint made against a different admission fails the resource identity",
+    "digest": "companion checkpoints use companion_evaluation_digest, which binds the packaged item grants and the source admission members (not the live roster), so save and a distinct resume agree while a changed admission changes the digest",
+    "test": "test_the_companion_checkpoint_binds_the_admission_source: a reader whose levels pak returns the same SEF plus one changed byte refuses the resume and leaves the live state untouched",
+    "floor": "test_placed_terminal 78 -> 79"
+  },
+  "measured": {
+    "sizes": "a removed companion document is now 969 bytes (admission identity and companion digest included); resume restores result 3.0 and an empty roster, the rejoined document resumes with 2.0 and the member",
+    "focused_suite": "tests/test_placed_terminal.py 79 tests OK"
+  },
+  "change_hashes": {
+    "replay/placed_session.py": "e2147de75fb05f8bf6e3c4833e66818975a56782cb64cac200169ed3781c8693",
+    "tests/test_placed_terminal.py": "080775b2086be7ae10ddbcb9a1a92f9b7383f07aeca29ed4e9a671a8b67a7a7d",
+    "tests/run_all.py": "7869639bafaf8f99305c5dd4c5149c3a1e2916d16ed64bf568f931686d12485c"
+  },
+  "next_step": "immutable removed/rejoined artifacts, a distinct reader observing the pre-open restored result, a non-null dismissal and the earned-fault ordinary child remain for the rest of r3",
+  "desktop_required": false,
+  "limits": [
+    "The binding is the finite admission/level/script/text/save members for this route, not a broad archive census."
+  ]
+}
