@@ -183,3 +183,21 @@ Iteration1763 searched for the template-array writer and recorded bounded negati
 
 **Limits.** Static only; no runtime, no product change, no desktop attempt. All negatives are bounded to the scans described. Last start 1764 probes the host-side template dump or hands the interval to the review.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1764, "iteration_id": "Iteration1764", "cycle_id": "RE-C169", "started_utc": "2026-11-07T05:46:30.214227+00:00"} -->
+
+<!-- re-report {"iteration": 1764, "iteration_id": "Iteration1764", "cycle_id": "RE-C169", "outcome": "research-only", "body_sha256": "5507a5a882b4252ae0509388099b3af0b4adb02c09d535c1dcbc6a1ab4e7a32a"} -->
+Iteration1764 bounded the item-loader route; no product change.
+
+**Pak layout.** Each PAK index entry is `{u32 namelen, CP1251 name, u32 usize, u32 data_offset}` with no numeric id field, so a member cannot be addressed by item id through the directory alone.
+
+**Game root.** The authoritative root holds only the paks under `Data\` (engineres, items, levels, magic, music plus `.update.3` variants), `Saves\slotN.sav`, `Screenshots` and `bugreport`. There is no preprocessed item cache the engine could read instead of the paks.
+
+**Literal status.** The full `items\data\%i.itm` literal at VA `0x450820` has no absolute reference and no pointer slot. A loader that parses member names (for example reading a numeric suffix) would need no such literal, and locating it therefore requires a code-shape search that no remaining cycle start can complete.
+
+**Cycle state.** The requirement predicate and its field order are proven; semantics are bound; the template rows are host-provided and their `.itm` values remain unbound, so no requirement value for item 532 is producible under static-only, desktop-paused conditions.
+
+**Review.** The interval review falls due at the 10/10 ceiling; the honest outcome is a close with successor selection.
+
+**Limits.** Static only; no runtime, no product change, no desktop attempt. The literal negative is bounded to absolute references and pointer slots; a name-parsing loader remains unfound, not excluded.
+<!-- /re-report -->

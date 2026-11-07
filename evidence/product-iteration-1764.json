@@ -1,0 +1,26 @@
+{
+  "iteration": 1764,
+  "cycle_id": "RE-C169",
+  "revision": 3,
+  "kind": "pak has names only; item-name construction route bounded",
+  "recorded_utc": "2026-11-07T05:47:01Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1764
+  },
+  "status": "RESEARCH_ONLY_PAK_BOUND",
+  "outcome": "research-only",
+  "product_change": "none",
+  "measured": {
+    "pak_layout": "each PAK index entry is {u32 namelen, CP1251 name, u32 usize, u32 data_offset} with no numeric id field, so a member cannot be addressed by item id through the directory alone",
+    "game_root": "the authoritative root holds only paks under Data\\ (engineres, items, levels, magic, music plus .update.3 variants), Saves\\slotN.sav, Screenshots and bugreport; there is no preprocessed item cache file the engine could read instead of the paks",
+    "literal_status": "the full items\\data\\%i.itm literal at VA 0x450820 has no absolute reference and no pointer slot; a loader that parses member names (e.g. reading the numeric suffix) would need no such literal",
+    "consequence": "the .itm loader cannot be located by its literal; locating it needs a code-shape search (pak index iteration plus numeric-suffix parsing), which no remaining cycle start can complete"
+  },
+  "cycle_state": "the requirement predicate and its field order are PROVEN; semantics are bound; the template rows are host-provided and their .itm values remain unbound, so no requirement value for 532 can be produced under the static-only, desktop-paused conditions",
+  "next_step": "interval review due at the 10/10 ceiling: close the cycle honestly and select a successor, or decide a different in-plan route if one exists",
+  "desktop_required_so_far": false,
+  "limits": [
+    "Static only; no runtime, no product change, no desktop attempt.",
+    "The negative about the literal is bounded to absolute references and pointer slots; a name-parsing loader remains unfound, not excluded."
+  ]
+}
