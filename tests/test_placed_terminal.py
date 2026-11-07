@@ -1994,6 +1994,60 @@ else:
             self.assertIsNone(session.checkpoint_path)
             self.assertFalse(os.path.exists(os.path.abspath(outside)))
 
+    def test_two_earned_branches_save_load_and_save_as_preserve_originals(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            a = os.path.join(base, 'A.json')
+            b = os.path.join(base, 'B.json')
+            c = os.path.join(base, 'C.json')
+            session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            out = io.StringIO()
+            code = session.run(stdin=io.StringIO(
+                '7629\ndismiss\n'
+                'save %s\n'
+                'travel L10_2\nspeaker 158 283\n7742\n7744\ndismiss\n'
+                'save %s\nquit\n' % (a, b)), stdout=out)
+            self.assertEqual(code, 0)
+            self.assertEqual(os.path.getsize(a), 1583)
+            self.assertEqual(os.path.getsize(b), 2056)
+            self.assertEqual(session.hero_owner.current_owner.items[0].amount, 995)
+            self.assertEqual(session.script_owners,
+                             {'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5.0}})
+            with open(a, 'rb') as stream:
+                a_bytes = stream.read()
+            with open(b, 'rb') as stream:
+                b_bytes = stream.read()
+
+            loader = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            out = io.StringIO()
+            code = loader.run(stdin=io.StringIO(
+                'dismiss\nload %s\nsave %s\nsave\nquit\n' % (a, c)),
+                stdout=out)
+            self.assertEqual(code, 0)
+            self.assertEqual(loader.hero_owner.current_owner.items[0].amount, 1000)
+            self.assertEqual(loader.checkpoint_path, c)
+            with open(c, 'rb') as stream:
+                self.assertEqual(stream.read(), a_bytes)
+            with open(a, 'rb') as stream:
+                self.assertEqual(stream.read(), a_bytes)
+            with open(b, 'rb') as stream:
+                self.assertEqual(stream.read(), b_bytes)
+
+            reader = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            out = io.StringIO()
+            code = reader.run(stdin=io.StringIO(
+                'dismiss\nload %s\nquit\n' % b), stdout=out)
+            self.assertEqual(code, 0)
+            self.assertEqual(reader.level, 'l10_2')
+            self.assertEqual(reader.hero_owner.current_owner.items[0].amount, 995)
+            self.assertEqual(reader.script_owners,
+                             {'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5.0}})
+            with open(a, 'rb') as stream:
+                self.assertEqual(stream.read(), a_bytes)
+            with open(b, 'rb') as stream:
+                self.assertEqual(stream.read(), b_bytes)
+
     def test_save_as_keeps_earlier_branches_and_load_adopts(self):
         import tempfile
 

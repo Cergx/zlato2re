@@ -23,3 +23,19 @@ Iteration1785 delivered the ordinary `save [<path>]` (Save As) command.
 
 **Limits.** This start proves the command grammar on the guardian profile; the earned-Hero A/B matrix is the next start. No native save or new profile.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1786, "iteration_id": "Iteration1786", "cycle_id": "RE-C172", "started_utc": "2026-11-07T10:39:24.539083+00:00"} -->
+
+<!-- re-report {"iteration": 1786, "iteration_id": "Iteration1786", "cycle_id": "RE-C172", "outcome": "partial", "body_sha256": "b93f969e2f839e6210b2289490e96b5c21ee81be217a9a605fec3d7fd6182698"} -->
+Iteration1786 proved the earned-branch matrix through the ordinary CLI.
+
+**Writer.** Earned the commander owner (7629) and saved **A = 1583 bytes** — money 1000, sword 532. Travelled to `l10_2`, spoke to P543 and executed 7742/7744: money **995**, sword 532, ordered agent ledger `L10.P543_Anarchists_Agent: {MON_1_0_1: 5}`; saved **B = 2056 bytes**. Zero refusals, empty stderr.
+
+**Distinct readers.** One CLI reader resumed **A**, showed money **1000**, saved **C = 1583 bytes** via Save As — byte-identical to A — and bare `save` adopted C. Another resumed **B** at `l10_2` with money **995** and the agent ledger, without grant replay. A and B stayed byte-identical throughout (`runs/iteration1786-c172-branches`).
+
+**Verification.** `tests/test_placed_terminal.py` runs **85 tests OK** (floor 84→85), including the two-branch save/load/Save-As regression.
+
+**Next.** 1787 performs the distinct-reader authored continuation, refusal pairs and the atomic writer-failure same-loop recovery before the review by 1787.
+
+**Limits.** PORT_ONLY earned owner/journey branches; no native save or world claim.
+<!-- /re-report -->

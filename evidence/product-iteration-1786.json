@@ -1,0 +1,87 @@
+{
+  "iteration": 1786,
+  "cycle_id": "RE-C172",
+  "revision": 1,
+  "kind": "two earned branches saved and loaded through the ordinary CLI, Save As preserving originals",
+  "recorded_utc": "2026-11-07T10:45:19Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1786
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "measured": {
+    "writer": {
+      "exit": 0,
+      "saved": [
+        "A 1583 bytes",
+        "B 2056 bytes"
+      ],
+      "before_transfer_money": 1000,
+      "after_transfer_money": 995,
+      "after_script_owners": {
+        "L10.P543_Anarchists_Agent": {
+          "MON_1_0_1": 5.0
+        }
+      },
+      "stderr_bytes": 0
+    },
+    "loaderA": {
+      "exit": 0,
+      "resumed_money": 1000,
+      "save_as": "C 1583 bytes",
+      "bare_save_adopts": "C",
+      "refusals": 0,
+      "stderr_bytes": 0
+    },
+    "loaderB": {
+      "exit": 0,
+      "resumed_money": 995,
+      "resumed_script_owners": {
+        "L10.P543_Anarchists_Agent": {
+          "MON_1_0_1": 5.0
+        }
+      },
+      "level": "l10_2",
+      "refusals": 0,
+      "stderr_bytes": 0
+    },
+    "files": {
+      "A.json": {
+        "bytes": 1583,
+        "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+      },
+      "B.json": {
+        "bytes": 2056,
+        "sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9"
+      },
+      "C.json": {
+        "bytes": 1583,
+        "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+      },
+      "writer.out": {
+        "bytes": 6237,
+        "sha256": "adbe7dfc41a26ce4c76cb0b54a28921e130c9eb0703457314be94b1b023011a4"
+      },
+      "loaderA.out": {
+        "bytes": 3792,
+        "sha256": "68b02e7a078c0824263b8f6142d21be637c73ce2b4ec63416a13c4ec0a3d2e1e"
+      },
+      "loaderB.out": {
+        "bytes": 3916,
+        "sha256": "dd130b678049b22ab24f7e14b563152f3f402f34049354388140e2617fcb6f36"
+      }
+    },
+    "identity": "C is byte-identical to A; A and B are unchanged after Save As",
+    "focused_suite": "tests/test_placed_terminal.py 85 tests OK (floor 84 -> 85)",
+    "test": "test_two_earned_branches_save_load_and_save_as_preserve_originals"
+  },
+  "change_hashes": {
+    "tests/test_placed_terminal.py": "a63f987dc3eb53490bcf70c4ea638640ba6581a10054837b394da1ba1dce425e",
+    "tests/run_all.py": "59970e6fe039513a9a43e0e5dd396e68735b43ecd47a769dfe2413408224bd2c"
+  },
+  "next_step": "1787 is the third start of the interval: distinct ordinary CLI readers perform a new authored continuation, refusal pairs, and the atomic writer-failure recovery in the same running loop before the review",
+  "desktop_required": false,
+  "limits": [
+    "PORT_ONLY earned owner/journey branches; no native save or world claim. The save-as command is the product change from 1785; this start proves it on earned progress."
+  ]
+}
