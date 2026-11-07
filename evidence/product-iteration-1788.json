@@ -1,0 +1,120 @@
+{
+  "iteration": 1788,
+  "cycle_id": "RE-C172",
+  "revision": 2,
+  "kind": "same-writer A/B loads with immediate pairs and canonical attribution",
+  "recorded_utc": "2026-11-07T11:04:38Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1788
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "measured": {
+    "cli_writer": {
+      "exit": 0,
+      "D3": "2056 bytes equal to B",
+      "second_A_load_refused": "the live script-person item moves are not representable by this checkpoint; state unchanged",
+      "stderr_bytes": 0
+    },
+    "pairs_child": {
+      "pairs": [
+        "load-A",
+        "load-B",
+        "save-D3",
+        "refused-load-A-after-B"
+      ],
+      "files_stable": true,
+      "refused_second_A_load": {
+        "error": "the live script-person item moves are not representable by this checkpoint",
+        "snapshot_equals_previous": true
+      },
+      "module_count": 182,
+      "module_list_sha256": "9041f664ba4ad3127966fa2da3fa2770de56fa7920246db72c3f459443571b56",
+      "forbidden_modules": []
+    },
+    "attribution": {
+      "all_clean": true,
+      "members_unchanged": true,
+      "children": [
+        {
+          "name": "writer2",
+          "pid": 15912,
+          "returncode": 0,
+          "argv": [
+            "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+            "-m",
+            "replay.placed_terminal",
+            "--level",
+            "l10_1",
+            "--x",
+            "210",
+            "--y",
+            "125"
+          ],
+          "cwd": "C:\\re\\zlato2re",
+          "stdin": {
+            "bytes": 201,
+            "sha256": "0817d99b0aca60b7b4abe732ca7a6bfad6ee83a29e636e6005b1d8d59f29fdf7"
+          },
+          "stdout": {
+            "bytes": 2149,
+            "sha256": "2de9656f3868075e5e475f5876099bbb830650cd24910cb05bc0f3aa1e19ffff"
+          },
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "environment": {
+            "PYTHONPATH": "C:/re/zlato2re/runs/iteration1727-c163-atomic/sink",
+            "ATOMIC_DESKTOP_LOG": "C:/re/zlato2re/runs/iteration1772-c170-proof/attempts.log"
+          }
+        },
+        {
+          "name": "pairs2",
+          "pid": 12476,
+          "returncode": 0,
+          "argv": [
+            "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+            "C:\\re\\zlato2re\\runs\\iteration1788-c172-samewriter\\pairs_child.py"
+          ],
+          "cwd": "C:\\re\\zlato2re",
+          "stdin": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 1242,
+            "sha256": "0adade58ccceb6c9585202f5049704c8c03583b1be2c4eb71cef80a28e67147a"
+          },
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "environment": {
+            "PYTHONPATH": "C:/re/zlato2re/runs/iteration1727-c163-atomic/sink",
+            "ATOMIC_DESKTOP_LOG": "C:/re/zlato2re/runs/iteration1772-c170-proof/attempts.log"
+          }
+        }
+      ],
+      "D4": {
+        "bytes": 2056,
+        "sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9"
+      },
+      "pairs_module_count": 182
+    },
+    "focused_suite": "tests/test_placed_terminal.py 88 tests OK (floor 87 -> 88)"
+  },
+  "change_hashes": {
+    "tests/test_placed_terminal.py": "419f9a16a72c064c13e5cac223cb801070bc24b5935b553ac1128e3c0b0f36dd",
+    "tests/run_all.py": "ae8cd979f24c49809b3713e79126f420b99c67619bfb3f722459bb6c32c36bb1",
+    "runs/iteration1788-c172-samewriter/pairs_child.py": "304c2232b02024e89199c3f351a0deabbb9e47fd2e8abffb927f0cdd76f7fcd4",
+    "runs/iteration1788-c172-samewriter/attribution.py": "77307f15e6987ea096f00fb81d4f32ad74af270791b9d04172661f2073a1a2d7",
+    "runs/iteration1788-c172-samewriter/pairs.json": "ea30792ee6699a37becf83eaa3724fc19b5ae04e46a33d5af6cffc465524142a",
+    "runs/iteration1788-c172-samewriter/manifest.json": "b1c348711ea1e3c22466822aeeb7b80432904c2a8e339f5ee4f7c23c64f15182"
+  },
+  "next_step": "interval 1/3 of r2; the review by 1790 decides the disposition",
+  "desktop_required": false,
+  "limits": [
+    "The order A-then-B is the supported same-writer order; loading A again after B refuses because the item-move ledger cannot be represented by the owner checkpoint (no silent loss)."
+  ]
+}

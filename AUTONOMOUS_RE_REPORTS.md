@@ -57,3 +57,21 @@ Iteration1787 proved the distinct-reader continuation and the same-loop writer r
 
 **Limits.** The writer-failure child uses the product session API driven by the ordinary run loop, since the CLI cannot inject a fault without modifying product code.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1788, "iteration_id": "Iteration1788", "cycle_id": "RE-C172", "started_utc": "2026-11-07T10:59:30.750536+00:00"} -->
+
+<!-- re-report {"iteration": 1788, "iteration_id": "Iteration1788", "cycle_id": "RE-C172", "outcome": "partial", "body_sha256": "f64625152f19d3da9fe1cef14eba7b55b56b236ac41592efa203aabed3c599af"} -->
+Iteration1788 closed the r2 same-writer and attribution gaps.
+
+**Same-writer loads.** One ordinary CLI writer loaded **A then B** in a single process; both resumes succeeded, and Save As wrote **D3 = 2056 bytes equal to B**. A later `load A` **refused** — the live script-person item moves are not representable by that checkpoint, state unchanged — so no ledger is silently lost.
+
+**Immediate pairs.** A real child recorded state/file pairs at `load-A`, `load-B`, `save-D3` and the refused second `load-A`: A and B file identities are unchanged at every boundary, D3 equals B, and the refusal snapshot equals the previous one.
+
+**Attribution.** Both children are clean; the consumed members (l10_1/l10_2 level records, l10_2 SEF, hero_items, tech_names, phrase table) are unchanged; the full module list is recorded (182 modules, `9041f664…`) with no Tk/input/DXWnd module; D4 equals B (`runs/iteration1788-c172-samewriter`).
+
+**Verification.** `tests/test_placed_terminal.py` runs **88 tests OK** (floor 87→88).
+
+**Next.** 1789 continues the r2 interval.
+
+**Limits.** A-then-B is the supported same-writer order; loading A again after B refuses rather than dropping the ledger.
+<!-- /re-report -->

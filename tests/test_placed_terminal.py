@@ -2149,6 +2149,44 @@ else:
             self.assertEqual(_transition_snapshot(session), closed)
             self.assertFalse(os.path.exists(os.path.abspath(outside)))
 
+    def test_one_writer_loads_both_earned_branches_and_save_as_matches(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            a = os.path.join(base, 'A.json')
+            b = os.path.join(base, 'B.json')
+            d3 = os.path.join(base, 'D3.json')
+            writer = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            writer.run(stdin=io.StringIO(
+                '7629\ndismiss\nsave %s\ntravel L10_2\nspeaker 158 283\n'
+                '7742\n7744\ndismiss\nsave %s\nquit\n' % (a, b)),
+                stdout=io.StringIO())
+            with open(a, 'rb') as stream:
+                a_bytes = stream.read()
+            with open(b, 'rb') as stream:
+                b_bytes = stream.read()
+
+            loader = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            out = io.StringIO()
+            code = loader.run(stdin=io.StringIO(
+                'dismiss\nload %s\nload %s\nsave %s\nquit\n' % (a, b, d3)),
+                stdout=out)
+            self.assertEqual(code, 0)
+            self.assertEqual(loader.level, 'l10_2')
+            self.assertEqual(loader.script_owners,
+                             {'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5.0}})
+            with open(d3, 'rb') as stream:
+                self.assertEqual(stream.read(), b_bytes)
+            with open(a, 'rb') as stream:
+                self.assertEqual(stream.read(), a_bytes)
+            with open(b, 'rb') as stream:
+                self.assertEqual(stream.read(), b_bytes)
+
+            snapshot = _transition_snapshot(loader)
+            with self.assertRaises(PlacedSessionRefused):
+                loader.resume(a)
+            self.assertEqual(_transition_snapshot(loader), snapshot)
+
     def test_save_as_keeps_earlier_branches_and_load_adopts(self):
         import tempfile
 
