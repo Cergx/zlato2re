@@ -1,18 +1,11 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C170",
+  "active_cycle": "RE-C171",
   "last_transition": {
-    "id": "RE-C170-r3-to-r4",
-    "receipt": "reviews/transitions/RE-C170-r3-to-r4.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C170-r4-to-RE-C171",
+    "receipt": "reviews/transitions/RE-C170-r4-to-RE-C171.receipt.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C170",
-    "reason": "cycle ceiling reached: final interval committed with permanent every-command and earned-owner regressions; the review must close RE-C170 honestly",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

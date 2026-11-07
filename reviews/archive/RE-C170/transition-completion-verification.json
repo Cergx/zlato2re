@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "kind": "prepared_genuine_close_completion_verification",
+  "closed_cycle": "RE-C170",
+  "next_cycle": "RE-C171",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "recorded_utc": "2026-11-07T08:45:55.023029+00:00",
+  "scope": "Finish settled prepared transition; no re-review or product execution. Original review/closure/archives/pre-transition unchanged.",
+  "pre_transition_path": "reviews/transitions/RE-C170-r4-to-RE-C171.pre-transition.json",
+  "pre_transition_sha256": "211a013c2eb8753be9e4e2a1371241c46a30289eca1078fecc0e5934a43547b8",
+  "verified_archive_hashes": {
+    "reviews/archive/RE-C170/task-plan-r4.md": "8ec39edaec223bd4909135a87efe81e43ec63426300aeff31d1369788e4cef60",
+    "reviews/archive/RE-C170/iteration-reports.md": "77e0f63b5540bed8f95d32c2b7d4fd5562e652ad1aa15592edf2332bf6db6514",
+    "reviews/archive/RE-C170/global-plan-before-close.md": "dae8fd240d28dadd1e15cf74466fc37c60f1e3a856af1db322b216e5169c2b08",
+    "reviews/archive/RE-C170/user-actions-before-close.md": "fe3a4d3c47045b616c7d8cd3cb7a69f45525a12f9e163f36d4bab67e20309032"
+  },
+  "closure_path": "reviews/archive/RE-C170/closure.json",
+  "closure_sha256": "1b28595bc1173ae8e82e5b813f93f50af4f99c4451be2b44ef51f9b9cdf0d9ad",
+  "review_path": "reviews/review-RE-C170-r4.md",
+  "review_sha256": "9d35703df93145f6cea89015f328a3ade4a7d28f686473d26304290d14f98db9",
+  "canonical_body_digests_verified": [
+    {
+      "iteration": 1765,
+      "iteration_id": "Iteration1765",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "b2fcf6ffb344a9642c77db121edd56de57afa79839c8bfd38a648133a19d6c58"
+    },
+    {
+      "iteration": 1766,
+      "iteration_id": "Iteration1766",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "f6899b1e8efcd525c56cebed79f0fee21061d60d9127638a81bef85c2e7e7c8d"
+    },
+    {
+      "iteration": 1767,
+      "iteration_id": "Iteration1767",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "a048c9e5c0e17c8b938ef444baf200a8c92d0cd6c286b44d6d5e1bec4300130a"
+    },
+    {
+      "iteration": 1768,
+      "iteration_id": "Iteration1768",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "046f915b4f4d389706791f6118503faca3eb905082dcac1a3db5d42db9773544"
+    },
+    {
+      "iteration": 1769,
+      "iteration_id": "Iteration1769",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "171ae5714c24f142f0176ae987d740829f4c0422d4337029c8bf968f8c2b4f33"
+    },
+    {
+      "iteration": 1770,
+      "iteration_id": "Iteration1770",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "1c2ed25f1186bb9cf32246d52d5136b23ae6debb08e5649d73a93ddc88e6901f"
+    },
+    {
+      "iteration": 1771,
+      "iteration_id": "Iteration1771",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "f71f9d3a2eec5bd9d8b3bb4cb27a96358c48a8db7f68f6afa8764cd355b4511e"
+    },
+    {
+      "iteration": 1772,
+      "iteration_id": "Iteration1772",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "19e70140383a6a7f24a149695521f5b8a4c584123d1707bd756aaf2fc03b41c8"
+    },
+    {
+      "iteration": 1773,
+      "iteration_id": "Iteration1773",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "70b1e23610e1d17f265a2f98412ab0081ad19473de36cee4abd9d6f35f1f0ecb"
+    },
+    {
+      "iteration": 1774,
+      "iteration_id": "Iteration1774",
+      "cycle_id": "RE-C170",
+      "outcome": "partial",
+      "body_sha256": "b20505c9028b3aa0df608cdd6f5efd5526c0b820ab06a5a007aa06319d9f44d7"
+    }
+  ],
+  "durable_starts_verified": [
+    {
+      "iteration": 1765,
+      "iteration_id": "Iteration1765",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T05:55:45.205321+00:00"
+    },
+    {
+      "iteration": 1766,
+      "iteration_id": "Iteration1766",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T06:58:30.758556+00:00"
+    },
+    {
+      "iteration": 1767,
+      "iteration_id": "Iteration1767",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T07:08:48.494456+00:00"
+    },
+    {
+      "iteration": 1768,
+      "iteration_id": "Iteration1768",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T07:12:57.577491+00:00"
+    },
+    {
+      "iteration": 1769,
+      "iteration_id": "Iteration1769",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T07:23:32.609893+00:00"
+    },
+    {
+      "iteration": 1770,
+      "iteration_id": "Iteration1770",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T07:32:21.634662+00:00"
+    },
+    {
+      "iteration": 1771,
+      "iteration_id": "Iteration1771",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T07:45:13.256506+00:00"
+    },
+    {
+      "iteration": 1772,
+      "iteration_id": "Iteration1772",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T07:50:56.590882+00:00"
+    },
+    {
+      "iteration": 1773,
+      "iteration_id": "Iteration1773",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T08:00:51.204640+00:00"
+    },
+    {
+      "iteration": 1774,
+      "iteration_id": "Iteration1774",
+      "cycle_id": "RE-C170",
+      "started_utc": "2026-11-07T08:05:08.620810+00:00"
+    }
+  ],
+  "canonical_report_count": 10,
+  "unique_start_count": 10,
+  "final_interval_iteration_ids": [
+    1773,
+    1774
+  ],
+  "active_reports_before_reset_byte_identical_to_archive": true,
+  "history_preservation": {
+    "prior_bytes": 583210,
+    "prior_sha256": "27a45421612f576f88530b1906501926102e6fce1052a6c349bb4525a493a496",
+    "prepended_bytes": 4432,
+    "prior_suffix_byte_exact": true,
+    "current_sha256": "7fa34035ae22c4615512eb13c4e7f852be6121b19466f9f38675c911f807876a"
+  },
+  "owner_decision_consistency": "Review/closure preserve close_partial, original group1 supported, groups2/3/4 incomplete; successor unchanged C171r1/G1/N4 baseline/review1774 next1775/by1778. No atlas budget or activation by staged files.",
+  "new_plan_metadata": {
+    "cycle_id": "RE-C171",
+    "revision": 1,
+    "status": "active",
+    "type": "source-backed companion roster effects in shared placed session",
+    "global_milestone": "G1",
+    "baseline_iteration": 1774,
+    "review_baseline": 1774,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C170-r4.md"
+  },
+  "new_reports_metadata": {
+    "cycle_id": "RE-C171",
+    "revision": 1,
+    "review_baseline": 1774,
+    "N": 4
+  },
+  "new_reports_empty": true,
+  "reporter_inputs_path": "reviews/archive/RE-C170/reporter-inputs.json",
+  "reporter_inputs_sha256": "58639a4d87b2bc7f62e7b149a155eab5b13eac1be39b3ab0d4cfda6de4803fc7",
+  "intentionally_unchanged_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "5feaa1514a1e1f05446a1d170bd6658a35620e07e8b4e438a5f18b7e8b9fde91",
+    "reviews/workflow-status.json": "75b75e092fca5da4461505235c616c88d7f33d4ca4f61f4c5fb4cedb67012090",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "2996f59df6b5078ee15457eb522cd4580a755e6a6947b25e5e15a8fabc90910f",
+    "AUTONOMOUS_RE_TASK_PLAN.md": "c98de51d8d0fe170841a8f7eb3b81b9516ab7490527be5534d4ef7961e2ed8dd",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74"
+  },
+  "historical_state_snapshot_note": "Pre-transition prior_state_sha256 predates the parent-owned provider-pause STATE update. Current Iteration1774/pending close agrees with decision; completion preserves the current STATE baseline. Prior status hash still matches.",
+  "preparing_bridge": {
+    "path": "runs/opencode-migration/20261107T080944Z-c0220c9e.json",
+    "status": "execution-unverified",
+    "execution_verified": false
+  },
+  "verification_limits": "Offline byte/hash/accounting/owner consistency checks only. Original consumer findings are settled review inputs, not rerun here. No research/game/debugger/desktop/tests/build/formatter/agents/staging/commit. Parent separately verifies this completion bridge, transition and activation/reporting."
+}
