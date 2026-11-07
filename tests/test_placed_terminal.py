@@ -34,6 +34,7 @@ def _transition_snapshot(session):
         'view': session.view, 'closed_view': session.closed_view,
         'owner': session._owner_json(), 'committed': session.committed,
         'quest_requests': session.quest_requests,
+        'party': session.party_json(), 'party_result': session.party_result,
         'delivery': vars(session.delivery),
         'presentation': vars(session.presentation),
         'published': session.published, 'last_reply': session.last_reply,
@@ -1768,6 +1769,66 @@ else:
             fourth = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
             with self.assertRaises(PlacedCheckpointError):
                 fourth.resume(tampered)
+
+    def test_the_publication_boundary_keeps_the_file_and_live_state_untouched(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            path = os.path.join(base, 'removed.json')
+            writer = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            writer.select_speaker(110, 63)
+            writer.choose(6645)
+            writer.choose(900)
+            writer.save(path)
+            with open(path, 'rb') as stream:
+                before_bytes = stream.read()
+
+            reader = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            reader.resume(path)
+            before = _transition_snapshot(reader)
+            real_publish = reader.publish
+
+            def failing_publish(*args, **kwargs):
+                raise RuntimeError('injected boundary publication failure')
+
+            reader.publish = failing_publish
+            with self.assertRaises(PlacedSessionRefused):
+                reader.open()
+            after = _transition_snapshot(reader)
+            self.assertEqual(after, before)
+            self.assertEqual(reader.party.members, ())
+            self.assertEqual(reader.committed, {'L23_zevfira_povtor': 4.0})
+            self.assertEqual(reader.party_result, 3.0)
+            with open(path, 'rb') as stream:
+                self.assertEqual(stream.read(), before_bytes)
+
+            reader.publish = real_publish
+            page = reader.open()
+            self.assertEqual(page['phrase_key'], 15090)
+            self.assertEqual(reader.party.members, ('L2_1.P143_Zemfira',))
+            self.assertEqual(reader.party_result, 2.0)
+
+    def test_the_boundary_snapshot_and_the_saved_document_agree(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            path = os.path.join(base, 'removed.json')
+            session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            session.select_speaker(110, 63)
+            session.choose(6645)
+            session.choose(900)
+            session.save(path)
+            snapshot = _transition_snapshot(session)
+            document = json.loads(open(path, encoding='utf-8').read())
+            self.assertEqual(document['schema'], 7)
+            self.assertEqual(document['party'], [])
+            self.assertEqual(document['party_result'], 3.0)
+            self.assertEqual(snapshot['party'],
+                             {'members': [], 'size': 1})
+            self.assertEqual(snapshot['party_result'], 3.0)
+            self.assertEqual(document['committed'], snapshot['committed'])
+            self.assertEqual(document['identity']['level'], session.level)
+            self.assertEqual(document['identity']['target'], list(session.target))
 
     def test_a_companion_checkpoint_refuses_another_live_context(self):
         import tempfile

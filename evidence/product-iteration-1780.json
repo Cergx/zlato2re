@@ -1,0 +1,114 @@
+{
+  "iteration": 1780,
+  "cycle_id": "RE-C171",
+  "revision": 2,
+  "kind": "shared publication boundary proof plus per-child consumed-source attribution",
+  "recorded_utc": "2026-11-07T09:37:44Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1780
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "tests": [
+      "test_the_publication_boundary_keeps_the_file_and_live_state_untouched: a resumed removed state whose entry page carries the ADD and its writes refuses on an injected publication failure with the whole snapshot unchanged and the existing checkpoint byte-identical; the successful retry then installs the roster and 2.0",
+      "test_the_boundary_snapshot_and_the_saved_document_agree: the closed removed snapshot (party/party_result/committed/identity) equals the schema-7 document fields at the boundary"
+    ],
+    "floor": "test_placed_terminal 74 -> 76"
+  },
+  "measured": {
+    "attribution": {
+      "script": "runs/iteration1780-c171-boundary/attribution.py",
+      "manifest": "runs/iteration1780-c171-boundary/manifest.json",
+      "all_clean": true,
+      "members_unchanged": true,
+      "members": {
+        "level": {
+          "bytes": 176602,
+          "sha256": "bb760bd55b7a32fa9e23e23aad73b03f21d40b0594cbe2d52e3280e966a4b9ea"
+        },
+        "persons": {
+          "bytes": 8761,
+          "sha256": "3a170fe6314f0d9633fc4f63450707f786bef35b197b33c4ba057700fafe9334"
+        },
+        "dialogue": {
+          "bytes": 21543,
+          "sha256": "2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd"
+        },
+        "texts": {
+          "bytes": 854634,
+          "sha256": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5"
+        }
+      },
+      "children": [
+        {
+          "name": "writer",
+          "pid": 3736,
+          "returncode": 0,
+          "stdin": {
+            "bytes": 23,
+            "sha256": "de2cec101d7b76bbdbddcc5c800541e09e81c1e1514e9c4ae7cb2d9488329ce4"
+          },
+          "stdout": {
+            "bytes": 2094,
+            "sha256": "35a1789b9adf744c6cfcfb0ee2d9c996969e7eaa210bbc903dc9fbaff5d32276"
+          },
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "name": "reader",
+          "pid": 16172,
+          "returncode": 0,
+          "stdin": {
+            "bytes": 28,
+            "sha256": "676b2cd5665e0e595efb3df14544e4fd56fcbbfdebb1660998596ee755b2db93"
+          },
+          "stdout": {
+            "bytes": 2811,
+            "sha256": "954c0bec80eec657efe9a3ed127552037b591affaea659ef945b8e0addde2c7f"
+          },
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        {
+          "name": "third",
+          "pid": 17936,
+          "returncode": 0,
+          "stdin": {
+            "bytes": 15,
+            "sha256": "ca338eb30dd5e4d05ed8554b5155ea29c21349f24f2a471d845938f22e3a84e2"
+          },
+          "stdout": {
+            "bytes": 2661,
+            "sha256": "183eb1221f6684ee4c09905ec62c2d27a3822377bd839cbb124b7f68415f3409"
+          },
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      ],
+      "checkpoint": {
+        "bytes": 904,
+        "sha256": "d1477994bb29d8d2f110bc3794eb24a681d4dc531db7b92ea0797cbe93f5ffac"
+      }
+    },
+    "focused_suite": "tests/test_placed_terminal.py 76 tests OK"
+  },
+  "change_hashes": {
+    "tests/test_placed_terminal.py": "f4710f3d8cfc117633098a7b15499315f1c0bda055e67c869b8799314a2c5a0e",
+    "tests/run_all.py": "8cbc181409668f35f29ed102c24efbcf1ff43d8b39849de35d60d6fbb70ac25e",
+    "runs/iteration1780-c171-boundary/attribution.py": "ca7dc5ac25b9cb70d5f45b729d61c3425be6576f5fd57438c0637b5c8950a58b",
+    "runs/iteration1780-c171-boundary/manifest.json": "0170e42b427357c980a2791e9e17461b0deed4bbfb83c0ca8ac3aa38a525af48"
+  },
+  "next_step": "interval 2/3 of r2; the review by 1781 decides the r2 disposition",
+  "desktop_required": false,
+  "limits": [
+    "The consumed-source identities are the route members; no broader archive census. The publication failure is injected at the supported edge."
+  ]
+}

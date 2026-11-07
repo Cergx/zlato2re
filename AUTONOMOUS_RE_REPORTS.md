@@ -99,3 +99,21 @@ Iteration1779 repaired the native party-result persistence the review named.
 
 **Limits.** The ordinary loop auto-opens the target, so a resumed removed state applies the authored re-add before the first command; the resumed 3.0 is shown by the in-process resume, and 2.0 persists to the file.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1780, "iteration_id": "Iteration1780", "cycle_id": "RE-C171", "started_utc": "2026-11-07T09:33:43.569683+00:00"} -->
+
+<!-- re-report {"iteration": 1780, "iteration_id": "Iteration1780", "cycle_id": "RE-C171", "outcome": "partial", "body_sha256": "809c152257ee4bccce9afbddae75023a5721d5da7df72307b8d9abeb166edac8"} -->
+Iteration1780 closed the review's shared-boundary and attribution gaps.
+
+**Publication boundary.** A resumed removed state whose entry page carries the roster add and its writes refuses on an injected publication failure with the **whole snapshot unchanged** and the existing checkpoint **byte-identical**; the successful retry then installs the roster and the native result 2.0.
+
+**Boundary agreement.** A second regression equals the closed snapshot — roster, native result, committed writes and identity — to the schema-7 document fields at that boundary.
+
+**Attribution.** `runs/iteration1780-c171-boundary/attribution.py` ran writer, reader and third CLI children (pids 12252, 9976, 9968; all exit 0, empty stderr, hashed stdin/stdout) and recorded the consumed route members — level, persons, dialogue and texts — before and after with **unchanged** identities. The checkpoint is 904 bytes (`d14779…`).
+
+**Verification.** `tests/test_placed_terminal.py` runs **76 tests OK** (floor 74→76).
+
+**Next.** 1781 is the interval's third start; the review by 1781 follows.
+
+**Limits.** The consumed identities cover the route members, not a broader archive census; the failure is injected at the supported publication edge.
+<!-- /re-report -->
