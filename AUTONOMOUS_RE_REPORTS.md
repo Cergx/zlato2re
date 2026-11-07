@@ -57,3 +57,21 @@ Iteration1817 closed the r2 asks.
 
 **Limits.** PORT_ONLY; ally-only entry/no-page behavior is covered by API-shape tests because no packaged ally-only case was found; the offered route remains the consumer proof.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1818, "iteration_id": "Iteration1818", "cycle_id": "RE-C176", "started_utc": "2026-11-07T15:45:06.151601+00:00"} -->
+
+<!-- re-report {"iteration": 1818, "iteration_id": "Iteration1818", "cycle_id": "RE-C176", "outcome": "partial", "body_sha256": "f20b8a44b061a3951c56bb5ed9d7bbb8d7fd1627bffb93d8a080307658360e69"} -->
+Iteration1818 closed the r3 gaps.
+
+**True baseline.** The observer now sets the session at every observed entry, so `command-before` rows exist from the first command; the publication fault's refused object equals the **true failing-command baseline** (first `4462`), with the exact callable restored at `readline` before the identical retry.
+
+**File pairs.** A real **964-byte checkpoint file** was written before the orders; the Save refusal left those bytes **unchanged**, and Restart retained the same bytes and path. The route keeps: unset → code0 → code1 → authored removal (empty roster, result 3.0, **noncurrent code1 retained**) → Save refusal → Restart cleared → fresh order installed.
+
+**No-page search.** A bounded depth-3 crawl over the l2_2_1 page graph (10 states) found **no packaged ally-only no-page case**, so that branch remains API-shape coverage.
+
+**Delivery.** Pins (66 sources, 4 paks, 10 saves, both sinks, config, observer), environment, fresh 11/11 controls and the verifier pass; focused suite remains **110 OK** (no product change in this start).
+
+**Next.** Achieved outcome: the early review decides the disposition.
+
+**Limits.** PORT_ONLY; the checkpoint file is a real 964-byte artifact held unchanged through refusal and restart.
+<!-- /re-report -->

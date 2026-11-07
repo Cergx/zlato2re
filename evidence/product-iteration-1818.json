@@ -1,0 +1,157 @@
+{
+  "iteration": 1818,
+  "cycle_id": "RE-C176",
+  "revision": 4,
+  "kind": "true failing-command baseline, existing checkpoint bytes through save refusal and restart, removal with retained noncurrent order, bounded no-page search",
+  "recorded_utc": "2026-11-07T15:46:29Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1818
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {},
+  "measured": {
+    "child": {
+      "pid": 5900,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-m",
+        "replay.placed_terminal",
+        "--level",
+        "l2_2_1",
+        "--x",
+        "110",
+        "--y",
+        "63",
+        "--checkpoint-path",
+        "runs/iteration1818-c176-filepairs/state.sav.json"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "stdin": {
+        "bytes": 159,
+        "sha256": "6018cfa2d467cda311a3ff4fffc768add2592991930a7b15af451a2d47e34a54"
+      },
+      "stdout": {
+        "bytes": 7344,
+        "sha256": "cbd21bcb0756a240aba108218640904021ebf367cdacf63bcf6212577af2630d"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "true_baseline": {
+      "fault_equals_first_precommand": true,
+      "restored_identity": true,
+      "session_capture": "the observer sets the session at every observed entry so command-before rows exist from the first command, not only after fault arming"
+    },
+    "file_pairs": {
+      "baseline_save": {
+        "bytes": 964,
+        "sha256": "0c7f284d50240743ee91fa76127623d2a925dbd3bfbe58ba472b63dde452168f"
+      },
+      "save_refused_bytes_unchanged": true,
+      "restart_bytes_unchanged": true,
+      "file_retained": true
+    },
+    "route": {
+      "stored_maps": [
+        {},
+        {
+          "L2_1.P143_Zemfira": 0
+        },
+        {
+          "L2_1.P143_Zemfira": 1
+        },
+        {
+          "L2_1.P143_Zemfira": 1
+        },
+        {},
+        {
+          "L2_1.P143_Zemfira": 0
+        }
+      ],
+      "removal": "empty roster, result 3.0, noncurrent code1 retained",
+      "restart_cleared": true,
+      "fresh_order_installed": true
+    },
+    "no_page_search": {
+      "bounded": "depth-3 crawl over the l2_2_1 page graph (10 states)",
+      "packaged_ally_no_page_cases": 0,
+      "coverage": "API-shape tests remain the measured evidence"
+    },
+    "pins": {
+      "product_sources": 66,
+      "paks": 4,
+      "saves": 10,
+      "sinks": 2,
+      "config": 1,
+      "observer": 2
+    },
+    "stability": {
+      "product_sources_unchanged": true,
+      "paks_unchanged": true,
+      "saves_unchanged": true,
+      "sinks_unchanged": true,
+      "config_unchanged": true,
+      "observer_unchanged": true
+    },
+    "controls": {
+      "result": {
+        "all_guarded": true,
+        "one_independent_attempt_per_control": true
+      },
+      "attempts": 11,
+      "sink": {
+        "bytes": 1235,
+        "sha256": "75c015dcaa9aba260544a9ed00a432389114706e1725855b810f703b7246b7f0"
+      },
+      "sink_matches_pin": true
+    },
+    "verification": {
+      "ok": true,
+      "failures": [],
+      "stored_maps": [
+        {},
+        {
+          "L2_1.P143_Zemfira": 0
+        },
+        {
+          "L2_1.P143_Zemfira": 1
+        },
+        {
+          "L2_1.P143_Zemfira": 1
+        },
+        {},
+        {
+          "L2_1.P143_Zemfira": 0
+        }
+      ],
+      "party_reads": 6,
+      "checkpoint_file": {
+        "bytes": 964,
+        "sha256": "0c7f284d50240743ee91fa76127623d2a925dbd3bfbe58ba472b63dde452168f"
+      },
+      "controls": {
+        "all_guarded": true,
+        "one_independent_attempt_per_control": true
+      }
+    },
+    "focused_suite": "tests/test_placed_terminal.py 110 tests OK (unchanged product code since 1817)"
+  },
+  "change_hashes": {
+    "runs/iteration1818-c176-filepairs/observe/sitecustomize.py": "1bb8380adcb961c4ef46c2a6353659debd962f5f9cf9b25094a3aac61eff432a",
+    "runs/iteration1818-c176-filepairs/run.py": "19320f5af609e3e5e559dc9e9ebbaa6919b8353226b21c3acc8e931f9e897523",
+    "runs/iteration1818-c176-filepairs/verify.py": "0a7d60059c5e0059268bc7b14fb15bba5f6ef949cc462edf19c8f09b18b49503",
+    "runs/iteration1818-c176-filepairs/manifest.json": "c68ec191c2de439923def3b153db94f6cd78293eb0e85a6f1d039f262fdc76cf",
+    "runs/iteration1818-c176-filepairs/verify.json": "b39a6ae94c2eab975fb9f39af7bf241c1697654a3071b6499000ecbda5be1aaa",
+    "runs/iteration1818-c176-filepairs/state.sav.json": "0c7f284d50240743ee91fa76127623d2a925dbd3bfbe58ba472b63dde452168f"
+  },
+  "next_step": "achieved outcome after the r3 revision; request the early review",
+  "desktop_required": false,
+  "limits": [
+    "PORT_ONLY; the checkpoint file is a real 964-byte artifact held unchanged through refusal and restart; no packaged ally-only no-page case exists in the bounded search, so that branch remains API-shape coverage."
+  ]
+}

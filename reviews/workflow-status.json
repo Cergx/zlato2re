@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C176",
+    "reason": "achieved outcome after the r3 revision: true failing-command baseline, real checkpoint bytes unchanged through save refusal and restart, noncurrent order retention and bounded no-page search, 110 focused tests — close or extend",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
