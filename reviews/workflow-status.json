@@ -1,18 +1,11 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C179",
+  "active_cycle": "RE-C180",
   "last_transition": {
-    "id": "RE-C179-r2-to-r3",
-    "receipt": "reviews/transitions/RE-C179-r2-to-r3.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C179-r3-to-RE-C180",
+    "receipt": "reviews/transitions/RE-C179-r3-to-RE-C180.receipt.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C179",
-    "reason": "all ten starts consumed: the cycle bound the person-side inventory initialization natively (scr_inv at 0x388 -> scripts\\inventory\\%s.inv -> numeric id into the manager map -> 316-byte object with two interfaces) but never reached the row iterator, availability, quantity, price derivation, Hero funds test or debit order, so no row became buyable",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -49,7 +42,14 @@
       ]
     }
   },
-  "reporting": null,
+  "reporting": {
+    "status": "pending",
+    "cycle_id": "RE-C179",
+    "kind": "cycle_result",
+    "agent_id": null,
+    "input_receipt": "reviews/transitions/RE-C179-r3-to-RE-C180.receipt.json",
+    "recorded_utc_required": true
+  },
   "last_reporting": {
     "status": "acknowledged",
     "cycle_id": "RE-C178",

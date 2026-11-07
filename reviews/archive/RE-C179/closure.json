@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C179",
+  "final_revision": 3,
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1825,
+  "review_baseline": 1832,
+  "review_budget": 3,
+  "iteration_range": [
+    1826,
+    1835
+  ],
+  "cycle_started_iterations": 10,
+  "counted_iterations": 10,
+  "cycle_started_iteration_ids": [
+    1826,
+    1827,
+    1828,
+    1829,
+    1830,
+    1831,
+    1832,
+    1833,
+    1834,
+    1835
+  ],
+  "final_interval_iterations": 3,
+  "final_interval_iteration_ids": [
+    1833,
+    1834,
+    1835
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 0,
+  "durable_starts": [
+    {
+      "iteration": 1826,
+      "iteration_id": "Iteration1826",
+      "cycle_id": "RE-C179",
+      "started_utc": "2026-11-07T21:45:04.844871+00:00"
+    },
+    {
+      "iteration": 1827,
+      "iteration_id": "Iteration1827",
+      "cycle_id": "RE-C179",
+      "started_utc": "2026-11-07T21:47:30.937365+00:00"
+    },
+    {
+      "iteration": 1828,
+      "iteration_id": "Iteration1828",
+      "cycle_id": "RE-C179",
+      "started_utc": "2026-11-07T21:49:43.577040+00:00"
+    },
+    {
+      "iteration": 1829,
+      "iteration_id": "Iteration1829",
+      "cycle_id": "RE-C179",
+      "started_utc": "2026-11-07T21:57:29.490952+00:00"
+    },
+    {
+      "iteration": 1830,
+      "iteration_id": "Iteration1830",
+      "cycle_id": "RE-C179",
+      "started_utc": "2026-11-07T22:22:50.021649+00:00"
+    },
+    {
+      "iteration": 1831,
+      "iteration_id": "Iteration1831",
+      "cycle_id": "RE-C179",
+      "started_utc": "2026-11-07T22:25:41.822475+00:00"
+    },
+    {
+      "iteration": 1832,
+      "iteration_id": "Iteration1832",
+      "cycle_id": "RE-C179",
+      "started_utc": "2026-11-07T22:27:03.160358+00:00"
+    },
+    {
+      "iteration": 1833,
+      "iteration_id": "Iteration1833",
+      "cycle_id": "RE-C179",
+      "started_utc": "2026-11-07T22:34:02.190672+00:00"
+    },
+    {
+      "iteration": 1834,
+      "iteration_id": "Iteration1834",
+      "cycle_id": "RE-C179",
+      "started_utc": "2026-11-07T22:35:10.547799+00:00"
+    },
+    {
+      "iteration": 1835,
+      "iteration_id": "Iteration1835",
+      "cycle_id": "RE-C179",
+      "started_utc": "2026-11-07T22:36:07.763950+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1826,
+      "iteration_id": "Iteration1826",
+      "cycle_id": "RE-C179",
+      "outcome": "research-only",
+      "body_sha256": "f5b50b5d286d5e8c8c0ec7a5bfeb4d238778e59948998fa5d5232a88a77455d0"
+    },
+    {
+      "iteration": 1827,
+      "iteration_id": "Iteration1827",
+      "cycle_id": "RE-C179",
+      "outcome": "research-only",
+      "body_sha256": "e550ce581cb48957b668e38065fe619a5f8506a48ec1233e81e025eadf20d3ac"
+    },
+    {
+      "iteration": 1828,
+      "iteration_id": "Iteration1828",
+      "cycle_id": "RE-C179",
+      "outcome": "research-only",
+      "body_sha256": "51eff1549c53e712f5cd2969f4f0570e6ac52afc4fe2169b6903dceaaed64c0c"
+    },
+    {
+      "iteration": 1829,
+      "iteration_id": "Iteration1829",
+      "cycle_id": "RE-C179",
+      "outcome": "research-only",
+      "body_sha256": "91c01b1ae1455f599ffccf1ab55e0a3a5fdc90d11082bf605f66972ed9c7b3f5"
+    },
+    {
+      "iteration": 1830,
+      "iteration_id": "Iteration1830",
+      "cycle_id": "RE-C179",
+      "outcome": "research-only",
+      "body_sha256": "01a0bef7e8ad12541623fc1c8f2be39b9b8c114f580e7380912333ff619f9df3"
+    },
+    {
+      "iteration": 1831,
+      "iteration_id": "Iteration1831",
+      "cycle_id": "RE-C179",
+      "outcome": "research-only",
+      "body_sha256": "92a6360d0811ece0b82babe40cafee2cf4732a6ca0d6380d75f78936f458fad2"
+    },
+    {
+      "iteration": 1832,
+      "iteration_id": "Iteration1832",
+      "cycle_id": "RE-C179",
+      "outcome": "research-only",
+      "body_sha256": "f6f73ef143b0ae4ab174b2e03f228630ca9b4e764d957db7627d90252ba26ffb"
+    },
+    {
+      "iteration": 1833,
+      "iteration_id": "Iteration1833",
+      "cycle_id": "RE-C179",
+      "outcome": "research-only",
+      "body_sha256": "203dcc9229202f0109011d1733f91c08ac4d547f2b48f23d0322ca29b4f2a536"
+    },
+    {
+      "iteration": 1834,
+      "iteration_id": "Iteration1834",
+      "cycle_id": "RE-C179",
+      "outcome": "research-only",
+      "body_sha256": "47091cf00c4726a5ac0f20cb1c0fd546d6a2e86c7f28c055f304412bcae7a507"
+    },
+    {
+      "iteration": 1835,
+      "iteration_id": "Iteration1835",
+      "cycle_id": "RE-C179",
+      "outcome": "research-only",
+      "body_sha256": "302ff7c9135e8601a927d0e91c049ed6a4d90a7d925963d5a210c4ceefc61d4b"
+    }
+  ],
+  "accepted_groups": [],
+  "partial_groups": [
+    1
+  ],
+  "unmet_groups": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "outcome": "Useful reported static person/resource initialization and manager-id acquisition only; no complete row/availability/quantity/price/funds/admission/transfer contract, no transaction implementation or ordinary purchase. Interface count/type remains unresolved because 1835 places ASCII at target+4 after a code pointer. PARTIAL at hard ceiling, not a demonstrated native-only blocker.",
+  "review_path": "reviews/review-RE-C179-r3.md",
+  "next_cycle": "RE-C180",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED"
+}
