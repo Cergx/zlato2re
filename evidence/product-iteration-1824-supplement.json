@@ -1,0 +1,54 @@
+{
+  "iteration": 1824,
+  "cycle_id": "RE-C178",
+  "revision": 2,
+  "kind": "supplement: corpus-wide setter census, so 'no increasing writer exists' is not limited to the placed population",
+  "recorded_utc": "2026-11-07T21:35:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1824
+  },
+  "status": "REPORTED",
+  "reason": "the main measurement's writer population was the SEF placed-person dialogue set. A corpus-wide census is needed before claiming that no increasing writer exists, otherwise the negative is scoped to the wrong population.",
+  "measured": {
+    "packaged_cs_members": 555,
+    "cs_members_containing_a_person_parameter_setter": 118,
+    "of_which_in_the_placed_person_population": 93,
+    "of_which_outside_it": 25,
+    "outside_with_a_basename_that_already_exists_in_the_placed_population": 9,
+    "outside_with_no_placed_counterpart": 16,
+    "novel_members": [
+      "scripts\\dialogs\\l10_1\\l10.p553_suburb_healer.d553.age.cs",
+      "scripts\\dialogs\\l12_2.p234_nature_wizard.d234.age.cs",
+      "scripts\\dialogs\\l13_1\\l13_1.p512_mangaur_fisher.d512.age.cs",
+      "scripts\\dialogs\\l13_1.p512_mangaur_fisher.d512.age.cs",
+      "scripts\\dialogs\\l1_1\\l1_2.p3_myasen.d3.age.cs",
+      "scripts\\dialogs\\l1_2.p3_myasen.d3.age.cs",
+      "scripts\\dialogs\\l2.p588_kor_aferist.d588.age.cs",
+      "scripts\\dialogs\\l3_1\\l3_3.p335_marvian_capitan.d335.age.cs",
+      "scripts\\dialogs\\l3_3.p335_marvian_capitan.d335.age.cs",
+      "scripts\\dialogs\\l4_1\\l4_1.p313_karcer_leader.d313.age.cs",
+      "scripts\\dialogs\\l4_1\\l4_2.p310_vine_guardian.d310.age.cs",
+      "scripts\\dialogs\\l9_3.p433_docks_ghost.d433.age.cs",
+      "scripts\\dialogs\\new_top_rebel.age.cs",
+      "scripts\\dialogs\\random\\l0.p648_monk1.d648.age.cs",
+      "scripts\\dialogs\\scen1\\l12_2.p234_nature_wizard.d234.age.cs",
+      "scripts\\dialogs\\test.age.cs"
+    ],
+    "join_result": {
+      "method": "resolve every SEF inhabitant's dialogue key through dialogue_member_for_key and compare against the 25 outside members",
+      "located": 0,
+      "interpretation": "no placed person in any of the 247 SEF levels resolves to any of the 25 outside members, so none of them is reachable as an OFFERED dialogue choice on the placed route; several are plainly non-content files (test.age.cs, new_top_rebel.age.cs, random\\, scen1\\) and the rest are variant copies used by non-placed script paths"
+    },
+    "conclusion": "the corpus-wide census adds no offered writer to the three already acquired. Authored reputation writes remain three offered setters, all decreasing, so the invalidation in evidence/product-iteration-1824.json holds beyond the placed population rather than only inside it."
+  },
+  "limits": [
+    "A member with a setter but no placed person could still be invoked by a .scr or quest script; that route is not an offered dialogue choice and the current evaluator does not expose it as one.",
+    "Basename de-duplication treats same-named members in different directories as the same authored content; the 9 such members were therefore not evaluated separately.",
+    "No product change and no native semantic claim."
+  ],
+  "change_hashes": {
+    "runs/iteration1824-c178-carried/setter-members.json": "8babc0c94dea57ffbcc41172283fa92965b58cdb34bdc7370c599bd46cc05f40",
+    "runs/iteration1824-c178-carried/outside-writes.json": "5bbe568c120815300f41f6089d728f82e6500ca8601916c18d69118a487ee8ed"
+  },
+  "desktop_required": false
+}
