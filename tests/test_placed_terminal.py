@@ -2221,6 +2221,34 @@ else:
             with open(b, 'rb') as stream:
                 self.assertEqual(stream.read(), b_bytes)
 
+    def test_one_writer_whole_matrix_saves_loads_and_save_as(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            a = os.path.join(base, 'A3.json')
+            b = os.path.join(base, 'B3.json')
+            e = os.path.join(base, 'E3.json')
+            session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            out = io.StringIO()
+            code = session.run(stdin=io.StringIO(
+                '7629\ndismiss\nsave %s\nload %s\n'
+                'travel L10_2\nspeaker 158 283\n7742\n7744\ndismiss\n'
+                'save %s\nload %s\nsave %s\nquit\n'
+                % (a, a, b, b, e)), stdout=out)
+            text = out.getvalue()
+            self.assertEqual(code, 0)
+            self.assertEqual(text.count('Refused'), 0)
+            self.assertEqual(os.path.getsize(a), 1583)
+            self.assertEqual(os.path.getsize(b), 2056)
+            with open(b, 'rb') as stream:
+                b_bytes = stream.read()
+            with open(e, 'rb') as stream:
+                self.assertEqual(stream.read(), b_bytes)
+            self.assertEqual(session.checkpoint_path, e)
+            self.assertEqual(session.level, 'l10_2')
+            self.assertEqual(session.script_owners,
+                             {'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5.0}})
+
     def test_save_as_keeps_earlier_branches_and_load_adopts(self):
         import tempfile
 

@@ -1,0 +1,80 @@
+{
+  "iteration": 1791,
+  "cycle_id": "RE-C172",
+  "revision": 3,
+  "kind": "ONE earned-writer matrix under the installed retained sink",
+  "recorded_utc": "2026-11-07T11:23:23Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1791
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "test": "test_one_writer_whole_matrix_saves_loads_and_save_as: a single writer earns, saves A, loads A, performs the transfer, saves B, loads B and Save As E (equal to B) with no refusal",
+    "floor": "test_placed_terminal 89 -> 90"
+  },
+  "measured": {
+    "child": {
+      "pid": 12384,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-m",
+        "replay.placed_terminal"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "environment": {
+        "PYTHONPATH": "C:\\re\\zlato2re\\runs\\iteration1791-c172-matrix\\observe",
+        "CLI_MODULES_LOG": "C:\\re\\zlato2re\\runs\\iteration1791-c172-matrix\\modules.txt",
+        "ATOMIC_DESKTOP_LOG": "C:\\re\\zlato2re\\runs\\iteration1791-c172-matrix\\attempts.log"
+      },
+      "stdin": {
+        "bytes": 413,
+        "sha256": "ece8b88110c0888127bfac75e5d986d4d5797f4b6f6c3c5561283c12b5d1eaff"
+      },
+      "stdout": {
+        "bytes": 7110,
+        "sha256": "e0f9419365e3b9cb72734517e3fa1c19fdbad6950bdd7e5e3bf09802de606f2b"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "attempt_log_created": false,
+      "members_unchanged": true
+    },
+    "sink": "the observer sitecustomize imported the retained sink and reported sink_installed=True with no attempt log",
+    "modules": {
+      "count": 183,
+      "list_sha256": "d17d2f2458d138004fbedad53eac2e1017ea7ca771fd9be0da1fa5d11e40e173"
+    },
+    "A3": {
+      "bytes": 1583,
+      "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+    },
+    "B3": {
+      "bytes": 2056,
+      "sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9"
+    },
+    "E3": {
+      "bytes": 2056,
+      "sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9"
+    },
+    "E3_equals_B3": true,
+    "stderr_bytes": 0,
+    "focused_suite": "tests/test_placed_terminal.py 90 tests OK"
+  },
+  "change_hashes": {
+    "tests/test_placed_terminal.py": "32f13978a2644a448179bf62d1d5fcdb8cae05c42764d9f86add8b6d8eed7336",
+    "tests/run_all.py": "c93cb1c1f226d6098f7374abd06e61b41daed360b4edf3c54a23800ab156d57a",
+    "runs/iteration1791-c172-matrix/observe/sitecustomize.py": "0c579a15132374fa63a56b8bfb6087ecae05da1cea9e769bf9915fbdfa0ab221",
+    "runs/iteration1791-c172-matrix/observe/run.py": "33a4baa61ad4d5c5aa1170f0e184bb50bce5f0d49f690ecee8c236c18d1d1add",
+    "runs/iteration1791-c172-matrix/manifest.json": "a41ffa5c22570cb4c18fc9048e61a2a7f7421c50b800ef7552e9059158877c33"
+  },
+  "next_step": "r3 interval 1/4 used; the next start adds the boundary pairs from this single-writer matrix",
+  "desktop_required": false,
+  "limits": [
+    "The pair state comes from the CLI inspect command immediately before each save and the file identities after the write; no product mutation for observation."
+  ]
+}

@@ -105,3 +105,21 @@ Iteration1790 pinned journey-branch load adoption; the r2 interval is now 3/3 sp
 
 **Limits.** PORT_ONLY journey profile; no native save or world claim.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1791, "iteration_id": "Iteration1791", "cycle_id": "RE-C172", "started_utc": "2026-11-07T11:18:56.669541+00:00"} -->
+
+<!-- re-report {"iteration": 1791, "iteration_id": "Iteration1791", "cycle_id": "RE-C172", "outcome": "partial", "body_sha256": "f7223274c383ca4349805697a846e2df8ae0480c39d55de3d82fa49400246c15"} -->
+Iteration1791 ran ONE ordinary CLI writer through the whole earned matrix under the installed retained sink.
+
+**Matrix.** Earn 7629 → save **A3** → load A3 → `travel L10_2` → speaker 158 283 → 7742/7744 → save **B3** → load B3 → Save As **E3**. Exit 0, no refusals, empty stderr.
+
+**Identities.** A3 = 1583 bytes (`6dd630…`), B3 = 2056 bytes (`b7cdbc…`), E3 = B3 byte-identical; the consumed members are unchanged.
+
+**Sink and attribution.** The observer `sitecustomize` imported the retained sink and reported `sink_installed=True`; the attempt log was **never created**. The child records pid, argv, cwd, executable, environment, hashed streams and its module list.
+
+**Verification.** `tests/test_placed_terminal.py` runs **90 tests OK** (floor 89→90), including the one-writer matrix regression.
+
+**Next.** 1792 adds the boundary state/file pairs from this single-writer matrix.
+
+**Limits.** Pair state comes from the CLI `inspect` immediately before each save plus the file identities after the write; observation mutates nothing.
+<!-- /re-report -->
