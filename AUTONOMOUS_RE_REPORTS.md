@@ -165,3 +165,21 @@ The result agrees independently with iteration1757's getter-identity order.
 
 **Limits.** Static only; no runtime, no product change, no desktop attempt. The predicate is a client-side template requirement check and does not itself prove any equip action.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1763, "iteration_id": "Iteration1763", "cycle_id": "RE-C169", "started_utc": "2026-11-07T05:43:17.971721+00:00"} -->
+
+<!-- re-report {"iteration": 1763, "iteration_id": "Iteration1763", "cycle_id": "RE-C169", "outcome": "research-only", "body_sha256": "1b0adb10ee79c50269381237ad1f895ee1eb0040e107f1944e59f1237e395afc"} -->
+Iteration1763 searched for the template-array writer and recorded bounded negatives; no product change.
+
+**Vtable.** The item-table service vtable `0x1212e8e8` and its sub-tables `0x1212e8ec`/`0x1212e8f0`/`0x1212e8f4` hold only trivial thunks (`0x120a4dc0`/`0x120a4da0`/`0x120a4d80`/`0x120a4d60`) and purecalls (`0x120a503b`), so the template API is direct-call, not virtual.
+
+**Header writer.** No site loads `[0x12110edc]` and then stores to that same register `+0x14`/`+0x18`/`+0x1c` within 25 instructions, so the header is not filled through the global. A raw count of 795 dword stores to `[reg+0x1c]` makes the offset alone non-discriminating.
+
+**Allocation.** Operator new (`0x12003f58`) is called with `0x30`, `0x38` (twice), `0x40`, `0x48`, `0x84` and `0x88` in the whole module. There is no allocation of the ~0x54+ bytes a requirement-bearing template row needs.
+
+**Consequence.** The template rows the proven predicate reads are not built by a client-side allocation path; they are consistent with host-provided data (a received blob or a host-owned array).
+
+**Unresolved.** The host-to-client transfer and the `.itm` tail-to-row offset mapping that would give item 532 its requirement values.
+
+**Limits.** Static only; no runtime, no product change, no desktop attempt. All negatives are bounded to the scans described. Last start 1764 probes the host-side template dump or hands the interval to the review.
+<!-- /re-report -->

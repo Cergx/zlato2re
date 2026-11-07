@@ -1,0 +1,28 @@
+{
+  "iteration": 1763,
+  "cycle_id": "RE-C169",
+  "revision": 3,
+  "kind": "template-array writer not found; no client-side row allocation",
+  "recorded_utc": "2026-11-07T05:45:55Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1763
+  },
+  "status": "RESEARCH_ONLY_ARRAY_WRITER_NEGATIVE",
+  "outcome": "research-only",
+  "product_change": "none",
+  "measured": {
+    "vtable": "the item-table service vtable 0x1212e8e8 (and the three sub-tables 0x1212e8ec/0x1212e8f0/0x1212e8f4) hold only trivial thunks (0x120a4dc0/0x120a4da0/0x120a4d80/0x120a4d60) and purecalls 0x120a503b, so the template API is direct-call, not virtual",
+    "global_writer_scan": "no site loads [0x12110edc] and then stores to that same register +0x14/+0x18/+0x1c within 25 instructions, so the header is not filled through the global",
+    "bitmap_store_count": "795 dword stores to [reg+0x1c] exist in .text, too broad to identify the table header by the offset alone",
+    "allocation_scan": "operator new (0x12003f58) is called with 0x30, 0x38 (twice), 0x40, 0x48, 0x84 and 0x88 in the whole module; no allocation of the ~0x54+ size a requirement-bearing template row needs, so such rows are not allocated in Client.dll",
+    "consequence": "the template rows the proven predicate reads are not built by a client-side allocation path; they are consistent with host-provided data (a received blob or a host-owned array)"
+  },
+  "unresolved": "the exact host-to-client transfer and the .itm tail-to-row offset mapping that would give 532 its requirement values",
+  "next_step": "last start 1764: either probe the host-side item template dump for the requirement fields, or hand the interval to the review with the predicate proven, the semantics bound and the values still host-owned",
+  "desktop_required_so_far": false,
+  "limits": [
+    "Static only; no runtime, no product change, no desktop attempt.",
+    "All negatives here are bounded to the scans described."
+  ],
+  "harness_hashes": {}
+}
