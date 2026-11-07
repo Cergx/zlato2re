@@ -1572,7 +1572,6 @@ RE-C170 r1/G6/N4 — только отдельный план: обычный re
 Desktop окончательно приостановлен для этого запуска, работа только фоновая; обязательного действия пользователя нет. C166/C168/C169 остаются BLOCKED, C157/C158/C162 — PARTIAL с прежними ограничениями. Источники: `reviews/archive/RE-C170/reporter-inputs.json`, `reviews/archive/RE-C170/iteration-reports.md`, `reviews/archive/RE-C170/closure.json`, `reviews/review-RE-C170-r4.md`.
 <!-- /re-result -->
 
-<!-- re-result {"recorded_utc": "2026-11-07T10:17:46Z"} -->
 <!-- re-result {"kind":"cycle_result","cycle_id":"RE-C171","recorded_utc":"2026-11-07T10:17:46Z"} -->
 **RE-C171 final r3, итерации 1775–1784: CLOSED PARTIAL.** Все десять стартов PARTIAL, лимит 10/10, последний интервал 3/3; поздно зарегистрированный старт 1776 сохранён. Приёмка не достигнута; продления или переименованного финализатора спутника нет.
 
