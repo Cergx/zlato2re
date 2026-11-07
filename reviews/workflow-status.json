@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C179",
+    "reason": "all ten starts consumed: the cycle bound the person-side inventory initialization natively (scr_inv at 0x388 -> scripts\\inventory\\%s.inv -> numeric id into the manager map -> 316-byte object with two interfaces) but never reached the row iterator, availability, quantity, price derivation, Hero funds test or debit order, so no row became buyable",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
