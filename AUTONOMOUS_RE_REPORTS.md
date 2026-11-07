@@ -9,3 +9,21 @@ C170 CLOSED PARTIAL finalr4: TEN canonical PARTIAL1765–1774,10/10,final interv
 Review reviews/review-RE-C170-r4.md; closure/reporter inputs reviews/archive/RE-C170/; ready receipt reviews/transitions/RE-C170-r4-to-RE-C171.receipt.json. Staged successor plan/reports are NOT activation. Completed suite1770 reported TOTAL948 including8 skips on an earlier tree, not final-tree acceptance; suitefinal was pending at review. No duplicate suite/wait-only substantive start or optimization claim. C166/C168/C169 BLOCKED and C157/C158/C162 PARTIAL unchanged; project incomplete, optimization UNMEASURED.
 
 BACKGROUND ONLY; desktop terminally paused. Mode/STOP/pause/owner/roles/standing authorization unchanged; only operator clears STOP. No windows/focus/input/capture/native-memory/debugger/audio/desktop retry. Reviewer starts no RE, activates nothing, dispatches nobody and leaves STATE/status/RESULTS_RU/LOOP/implementation/tests/evidence untouched. No user-only prerequisite.
+
+<!-- re-start {"iteration": 1775, "iteration_id": "Iteration1775", "cycle_id": "RE-C171", "started_utc": "2026-11-07T08:50:51.644633+00:00"} -->
+
+<!-- re-report {"iteration": 1775, "iteration_id": "Iteration1775", "cycle_id": "RE-C171", "outcome": "partial", "body_sha256": "6497ae63fcd777c38a91b84f56e28517784b063c4b595be4a8e486bc502af29e"} -->
+Iteration1775 integrated the live companion roster into the shared placed consumer; no persistence yet.
+
+**Source-backed roster.** `party.admitted_party(pak_levels, level)` returns the level's admitted party — the person whose packaged `scr_inv` is a `party\` reference — or `None` when the level admits nobody; a level with more than one such person still fails closed.
+
+**Live consumer.** `PlacedSession` initialises the roster from that admission. A candidate's authored `party_commands` are applied in order and each native `4 - size` result is verified **before** publication; a command on a level without roster authority or a wrong result refuses with state unchanged. Entry pages that carry the native per-tick add commit roster and writes with the publication. The evaluator receives the live party input and the live `HeroHasParty`; snapshots, restart and travel carry or recompute the roster; `inspect` reports it.
+
+**Smoke.** The ordinary terminal at `l2_2_1 (110,63)`: page 886 with the admitted Zemfira roster (native size 2) → 6645 opens 899 → 900 closes with the roster **empty** and `L23_zevfira_povtor=4.0` → the reunion entry publishes 15090 that **re-adds** Zemfira with `HeroHasParty=2.0` → 15088 writes 10.0 with the roster retained → 892 closes. Exit 0, empty stderr (`runs/iteration1775-c171-roster`).
+
+**Verification.** `tests/test_placed_terminal.py` runs **68 tests OK** (floor 66→68), including the authored removal/reunion sequence and atomic refusal outside roster authority.
+
+**Next.** The bounded companion checkpoint profile for the removed and rejoined closed states, then a distinct-process resume and the ordinary-loop fault proof.
+
+**Limits.** No actor movement, follow, formation or native membership claim; persistence of the new state is not implemented yet.
+<!-- /re-report -->

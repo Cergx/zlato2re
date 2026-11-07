@@ -128,6 +128,20 @@ def level_party_member(pak_levels, level):
     return None
 
 
+def admitted_party(pak_levels, level):
+    """The source-backed party of one level, or None when it admits nobody.
+
+    Only the packaged level record decides membership: a level whose person
+    carries a 'party\\' inventory reference admits that person, and a level
+    with no such person has no party authority here. A level with more than
+    one such person fails closed instead of picking one.
+    """
+    member = level_party_member(pak_levels, level)
+    if member is None:
+        return None
+    return HeroParty((member,))
+
+
 def admitted_hero_party(pak_levels, level, expected=None):
     """The admitted hero party for one level."""
     member = level_party_member(pak_levels, level)

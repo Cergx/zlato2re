@@ -1,0 +1,39 @@
+{
+  "iteration": 1775,
+  "cycle_id": "RE-C171",
+  "revision": 1,
+  "kind": "live roster integration in the placed consumer",
+  "recorded_utc": "2026-11-07T09:00:22Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1775
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "party": "party.admitted_party(pak_levels, level) returns the source-backed level party (the person whose scr_inv is a party\\ reference) or None; more than one still fails closed",
+    "session": "PlacedSession keeps a live roster initialised from the level admission; candidate party_commands are applied in authored order and verified against the native 4-minus-size result before publication; a command with no roster authority or a wrong result refuses with state unchanged; entry pages that carry the native per-tick add commit their roster and writes with the publication; the live roster also supplies the evaluator party input and the live HeroHasParty value; snapshots, restart and travel carry or recompute the roster; inspect prints it",
+    "terminal": "inspect now reports the live party members and native size"
+  },
+  "measured": {
+    "route": "the ordinary terminal at l2_2_1 (110,63) opens 886 with the admitted roster (Zemfira, size 2), 6645 opens 899, 900 closes with the roster empty and L23_zevfira_povtor=4.0, the reunion entry publishes 15090 and re-adds Zemfira with HeroHasParty=2.0, 15088 writes 10.0 with the roster retained, and 892 closes; exit 0 with empty stderr",
+    "streams": {
+      "in": "runs/iteration1775-c171-roster/route.in",
+      "out": "runs/iteration1775-c171-roster/route.out",
+      "err_bytes": 0
+    },
+    "focused_suite": "tests/test_placed_terminal.py 68 tests OK (floor 66 -> 68)"
+  },
+  "change_hashes": {
+    "replay/party.py": "283618847c3b295069a53a7f96c06f728bfa294632c61bac0643bbc5616d8b6c",
+    "replay/placed_session.py": "244ef07755dfb543747c15b02714067e2af0d408529cae04bfaa7d103275e680",
+    "replay/placed_terminal.py": "9d5414dd4ffad786817723e72bcaa9509415240b512955bb711678cbdcdd9d69",
+    "tests/test_placed_terminal.py": "a5250f7a9b3bdd684fed1a50d965147395027531d8355d1a210e5c97964737bb",
+    "tests/run_all.py": "c6c9088d7615ee1bd37c97b1181c53e1183d6674740d17abe1428362403ea9a9",
+    "runs/iteration1775-c171-roster/route.out": "4110010721c5a47581a367476c0181477d9bb714de1e2c5f27ac462b8834824c"
+  },
+  "next_step": "iteration1776 adds the bounded companion checkpoint profile so the removed and rejoined closed states save strictly and resume in a distinct process",
+  "desktop_required": false,
+  "limits": [
+    "No actor movement, follow, formation or native membership claim; the roster is the level-admitted companion and the authored command effects. Persistence of the new roster state is not implemented yet."
+  ]
+}

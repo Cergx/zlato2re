@@ -1565,6 +1565,49 @@ else:
             if atlas_commands[index - 1] == 'atlas':
                 self.assertEqual(atlas[index], atlas[index - 1])
 
+    def test_the_live_roster_follows_the_authored_removal_and_reunion(self):
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        self.assertEqual(session.party.members, ('L2_1.P143_Zemfira',))
+        session.select_speaker(110, 63)
+        self.assertEqual(session.choose(6645)['phrase_key'], 899)
+        closed = session.choose(900)
+        self.assertEqual(closed['kind'], 'placed_close')
+        self.assertEqual(session.party.members, ())
+        self.assertEqual(session.committed, {'L23_zevfira_povtor': 4.0})
+        # The reunion page carries the native per-tick add, so the entry
+        # publishes the roster and the party flag together.
+        entry = session.select_speaker(110, 63)
+        self.assertEqual(entry['phrase_key'], 15090)
+        self.assertEqual(session.party.members, ('L2_1.P143_Zemfira',))
+        self.assertEqual(session.committed,
+                         {'L23_zevfira_povtor': 4.0, 'HeroHasParty': 2.0})
+        closed = session.choose(15088)
+        self.assertEqual(closed['kind'], 'placed_close')
+        self.assertEqual(session.party.members, ('L2_1.P143_Zemfira',))
+        self.assertEqual(session.committed['L23_zevfira_povtor'], 10.0)
+
+    def test_a_party_command_refuses_atomically_outside_roster_authority(self):
+        from party import REMOVE_FROM_HERO_PARTY_NAME
+
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        self.assertIsNone(session.party)
+        before = (_transition_snapshot(session), session.party)
+        candidate = {'party_commands': ({
+            'command_id': REMOVE_FROM_HERO_PARTY_NAME,
+            'person': 'L2_1.P143_Zemfira', 'result': 3.0},)}
+        with self.assertRaises(PlacedSessionRefused):
+            session._apply_party(candidate)
+        self.assertEqual((_transition_snapshot(session), session.party), before)
+
+        # A source-backed roster refuses a result that the native rule denies.
+        zemfira = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        roster = zemfira.party
+        with self.assertRaises(PlacedSessionRefused):
+            zemfira._apply_party({'party_commands': ({
+                'command_id': REMOVE_FROM_HERO_PARTY_NAME,
+                'person': 'L2_1.P143_Zemfira', 'result': 2.0},)})
+        self.assertIs(zemfira.party, roster)
+
     def test_atlas_marks_only_an_exact_pin_and_never_fuzzily_matches(self):
         from host_data import pak_data_dir
         from pak_reader import Pak

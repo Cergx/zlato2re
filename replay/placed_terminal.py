@@ -263,6 +263,7 @@ class PlacedTerminalSession(PlacedSession):
             'committed_overrides': self.committed,
             'quest_requests': self.quest_requests,
             'current_owner': self._owner_json(),
+            'party': self.party_json(),
             'script_owners': {person: dict(sorted(rows.items()))
                               for person, rows in
                               sorted(self.script_owners.items())},
