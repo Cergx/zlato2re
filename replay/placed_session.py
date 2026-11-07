@@ -954,6 +954,32 @@ class PlacedSession:
             })
         return sorted(rows, key=lambda row: (row['position'], row['person_id']))
 
+    def select_speaker_by_id(self, person_id):
+        """Publish the single current-level placement with this exact packaged ID.
+
+        The identity comes from `speaker_rows()` (the same rows `speakers`
+        prints); duplicates are refused rather than deduplicated, and the
+        publication itself stays in `select_speaker(x, y)`.
+        """
+        token = str(person_id).strip() if isinstance(person_id, str) else person_id
+        if not isinstance(token, str) or not token:
+            raise PlacedSessionRefused('speaker <person-id> needs a packaged person ID')
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot select a speaker while a page is open; dismiss it first')
+        matches = [row for row in self.speaker_rows()
+                   if str(row['person_id']) == token]
+        if not matches:
+            raise PlacedSessionRefused(
+                'no packaged speaker with person id %s at %s'
+                % (token, self.level))
+        if len(matches) > 1:
+            places = ', '.join('(%d,%d)' % tuple(row['position']) for row in matches)
+            raise PlacedSessionRefused(
+                'person id %s is ambiguous at %s: %d placements %s'
+                % (token, self.level, len(matches), places))
+        return self.select_speaker(*matches[0]['position'])
+
     def select_speaker(self, x, y):
         """Publish one exact same-level speaker as a transactional target."""
         if self.view is not None:

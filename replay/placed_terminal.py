@@ -102,11 +102,17 @@ class PlacedTerminalSession(PlacedSession):
             print('  (no packaged speaker with a supported dialogue member)',
                   file=stream)
             return
+        seen = {}
         for row in rows:
-            print('  x=%d y=%d person=%s display=%s member=%s'
+            seen[row['person_id']] = seen.get(row['person_id'], 0) + 1
+        for row in rows:
+            unique = seen[row['person_id']] == 1
+            print('  x=%d y=%d person=%s display=%s member=%s%s'
                   % (row['position'][0], row['position'][1],
                      row['person_id'], row['display_name'],
-                     row['dialogue_member']), file=stream)
+                     row['dialogue_member'],
+                     ' select=speaker %s' % row['person_id'] if unique
+                     else ' (ambiguous; select by coordinates)'), file=stream)
 
     def print_atlas(self, stream):
         """Read-only packaged atlas: region names, separate level pins, context."""
@@ -302,11 +308,13 @@ class PlacedTerminalSession(PlacedSession):
         print('Commands: a reply key shown on the page, open, dismiss, inspect, '
               'exits, travel <target-level>, speakers, speaker <x> <y>, inventory, '
               'item <kind> <reference>, owners, atlas, restart, save [<path>], load <path>, '
-              'choose <n>, '
+              'choose <n>, speaker <person-id>, '
               'help, quit. EOF closes '
               'the session.', file=stream)
-        print('exits/travel use packaged WD_LoadArea edges; speaker publishes an '
-              'exact placed person only at a closed boundary.', file=stream)
+        print('exits/travel use packaged WD_LoadArea edges; speaker <person-id> '
+              'publishes the single current-level placement with that exact packaged '
+              'ID (ambiguous IDs are refused), and speaker <x> <y> remains the '
+              'advanced coordinate form; both need a closed boundary.', file=stream)
         print('atlas is read-only: packaged region names plus separately keyed '
               'level pins; it never maps a region to a level or changes travel.',
               file=stream)
@@ -483,9 +491,17 @@ class PlacedTerminalSession(PlacedSession):
                 continue
             if folded.startswith('speaker '):
                 parts = command.split()
+                if len(parts) == 2:
+                    try:
+                        self.select_speaker_by_id(parts[1])
+                    except PlacedSessionRefused as exc:
+                        print('Refused: %s; state unchanged.' % exc, file=stdout)
+                    else:
+                        self._print_page(stdout)
+                    continue
                 if len(parts) != 3:
-                    print('Refused: use speaker <x> <y>; state unchanged.',
-                          file=stdout)
+                    print('Refused: use speaker <person-id> or speaker <x> <y>; '
+                          'state unchanged.', file=stdout)
                     continue
                 try:
                     x = int(parts[1], 10)

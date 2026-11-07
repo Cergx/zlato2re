@@ -1,0 +1,51 @@
+{
+  "iteration": 1805,
+  "cycle_id": "RE-C174",
+  "revision": 1,
+  "kind": "exact packaged speaker-id selection sharing the existing transactional selector",
+  "recorded_utc": "2026-11-07T13:24:08Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1805
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "session": "PlacedSession.select_speaker_by_id(person_id): exact match against the same speaker_rows() the listing prints; zero matches -> unknown refusal, more than one -> ambiguity refusal naming all placements; a unique match delegates to select_speaker(x, y)",
+    "cli": "speaker <person-id> (two tokens) selects by exact ID; speaker <x> <y> remains the advanced coordinate form; other arities refuse; speakers listing marks unique IDs actionable and duplicates ambiguous",
+    "tests": [
+      "test_select_speaker_by_id_admits_a_unique_current_level_id",
+      "test_select_speaker_by_id_refuses_unknown_and_stale_ids",
+      "test_select_speaker_by_id_refuses_real_ambiguity_without_mutation",
+      "test_cli_speaker_id_and_coordinate_forms_stay_distinct"
+    ],
+    "floor": "test_placed_terminal 95 -> 99",
+    "docs": "replay/README.md documents the exact-ID interface and its refusals"
+  },
+  "measured": {
+    "real_ids": {
+      "commander_l10_1": "L10.P540_Turbernian_Commander at (210,125), unique",
+      "agent_l10_2": "L10.P543_Anarchists_Agent at (158,283), unique",
+      "real_duplicates": {
+        "L0.P728_bandit4": 3,
+        "L0.P756_killer2": 2,
+        "L7_2.P425_Dolgnitsa": 2,
+        "L9_3.P271_Informator": "per-level duplicates"
+      }
+    },
+    "cli_smoke": "dismiss + speaker L10.P540_Turbernian_Commander -> Page 7807; speakers listing marks unique IDs and ambiguous rows",
+    "focused_suite": "tests/test_placed_terminal.py 99 tests OK"
+  },
+  "change_hashes": {
+    "replay/placed_session.py": "e73657de6d0aa010b57dacab919de882e772b965add7b828066b66fda82a5e19",
+    "replay/placed_terminal.py": "2942e0b86b3a08a4b2a253bcf913462ea867ec41038d2397dbff63a4152449ce",
+    "replay/README.md": "1fb8e0e1183de1b4b17cba4a0d6ab318da818115d7479bec4477d7a02850ce5f",
+    "tests/test_placed_terminal.py": "adc2048dc1342738727c05c124baeee33359e675185a832ca08ff503dc914dc5",
+    "tests/run_all.py": "0088645b994535ab03f77a0eb170e68f3423ecd952216152e8221f618cf3eb23",
+    "runs/iteration1805-c174-speakerid/suite.log": "01a33bd71b5aee0a6d3fa4173ee06860a265e2174e87efbc011e5662d0172ea1"
+  },
+  "next_step": "1806 exercises one ordinary child through the ID listing/selection, the commander and agent route, and the joined refusal/recovery envelope",
+  "desktop_required": false,
+  "limits": [
+    "PORT_ONLY admission through the existing selector; no native proximity, movement or actor creation claim."
+  ]
+}

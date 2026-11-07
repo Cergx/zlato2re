@@ -2114,6 +2114,18 @@ refused with the live state unchanged. A bare reply key (for example `7629`) rem
 the advanced source-key interface and is not an ordinal alias; the mapping always
 reflects the page that is currently open.
 
+### Selecting a speaker by packaged identity
+
+`speakers` lists the current level's supported placed speakers, one per line, with
+its position, exact packaged `person_id`, display name and dialogue member. A
+unique identity is shown as `select=speaker <person-id>`; duplicated ids are
+marked ambiguous. `speaker <person-id>` publishes that single current-level
+placement through the same transactional selector as `speaker <x> <y>`, which
+remains the advanced coordinate form. The match is exact: no display name,
+case-folding, prefix or nearest-position fallback. Unknown ids, ids from another
+level, active-page attempts and genuinely duplicated ids are refused with the
+live state unchanged, and both forms require a closed boundary.
+
 ### Guardian progress checkpoint (explicit, no autosave)
 
 ```text

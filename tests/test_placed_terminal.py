@@ -879,12 +879,13 @@ else:
         code, text = _run(
             session,
             'speaker 32 52\ninspect\ndismiss\n'
-            'speaker 999999 999999\nspeaker x y\nspeaker 32\n'
+            'speaker 999999 999999\nspeaker x y\nspeaker 32\nspeaker 1 2 3\n'
             'inspect\nquit\n')
         self.assertEqual(code, 0)
         self.assertIn('cannot select a speaker while a page is open', text)
         self.assertIn('speaker target refused', text)
-        self.assertIn('use speaker <x> <y>; state unchanged.', text)
+        self.assertIn('no packaged speaker with person id 32', text)
+        self.assertIn('use speaker <person-id> or speaker <x> <y>; state unchanged.', text)
         self.assertEqual(tuple(session.target), target_before)
         self.assertEqual(session.hero_owner.current_owner, before)
         self.assertIsNone(session.view)
@@ -2345,6 +2346,56 @@ else:
         with self.assertRaises(PlacedSessionRefused) as caught:
             closed.select_ordinal(1)
         self.assertIn('no page is open', str(caught.exception))
+
+    def test_select_speaker_by_id_admits_a_unique_current_level_id(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.open()
+        session.dismiss()
+        page = session.select_speaker_by_id('L10.P540_Turbernian_Commander')
+        self.assertEqual(page['phrase_key'], 7807)
+        self.assertEqual(page['person_id'], 'L10.P540_Turbernian_Commander')
+        self.assertEqual(session.target, (210, 125))
+
+    def test_select_speaker_by_id_refuses_unknown_and_stale_ids(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.open()
+        session.dismiss()
+        before = _transition_snapshot(session)
+        for token in ('L10.P543_Anarchists_Agent', 'L0.P000_None', '',
+                      'l10.p540_turbernian_commander'):
+            with self.assertRaises(PlacedSessionRefused):
+                session.select_speaker_by_id(token)
+            self.assertEqual(_transition_snapshot(session), before)
+
+    def test_select_speaker_by_id_refuses_real_ambiguity_without_mutation(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.open()
+        session.dismiss()
+        session.travel_to('L10_2')
+        before = _transition_snapshot(session)
+        with self.assertRaises(PlacedSessionRefused) as caught:
+            session.select_speaker_by_id('L0.P728_bandit4')
+        self.assertIn('ambiguous', str(caught.exception))
+        self.assertEqual(_transition_snapshot(session), before)
+        rows = {row['person_id']: 0 for row in session.speaker_rows()}
+        for row in session.speaker_rows():
+            rows[row['person_id']] += 1
+        self.assertGreater(rows['L0.P728_bandit4'], 1)
+        unique = session.select_speaker_by_id('L10.P543_Anarchists_Agent')
+        self.assertEqual(unique['person_id'], 'L10.P543_Anarchists_Agent')
+
+    def test_cli_speaker_id_and_coordinate_forms_stay_distinct(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        out = io.StringIO()
+        code = session.run(stdin=io.StringIO(
+            'dismiss\nspeaker L10.P540_Turbernian_Commander\ndismiss\n'
+            'speaker 210 125\ndismiss\nspeaker L0.P000_None\n'
+            'speaker L0.P728_bandit4\nquit\n'), stdout=out)
+        self.assertEqual(code, 0)
+        text = out.getvalue()
+        self.assertEqual(text.count('Page 7807'), 3)
+        self.assertIn('no packaged speaker with person id L0.P000_None', text)
+        self.assertIn('ambiguous', text)
 
     def test_save_as_keeps_earlier_branches_and_load_adopts(self):
         import tempfile
