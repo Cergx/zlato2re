@@ -490,32 +490,8 @@ class PlacedTerminalSession(PlacedSession):
                           % exc, file=stdout)
                 continue
             if folded.startswith('speaker '):
-                parts = command.split()
-                if len(parts) == 2:
-                    try:
-                        self.select_speaker_by_id(parts[1])
-                    except PlacedSessionRefused as exc:
-                        print('Refused: %s; state unchanged.' % exc, file=stdout)
-                    else:
-                        self._print_page(stdout)
-                    continue
-                if len(parts) != 3:
-                    print('Refused: use speaker <person-id> or speaker <x> <y>; '
-                          'state unchanged.', file=stdout)
-                    continue
                 try:
-                    x = int(parts[1], 10)
-                    y = int(parts[2], 10)
-                except ValueError:
-                    print('Refused: speaker x and y must be unsigned integers; '
-                          'state unchanged.', file=stdout)
-                    continue
-                if x < 0 or x > 0xffffffff or y < 0 or y > 0xffffffff:
-                    print('Refused: speaker x and y must be unsigned 32-bit '
-                          'integers; state unchanged.', file=stdout)
-                    continue
-                try:
-                    self.select_speaker(x, y)
+                    self.select_speaker_tokens(command.split()[1:])
                 except PlacedSessionRefused as exc:
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
                 else:

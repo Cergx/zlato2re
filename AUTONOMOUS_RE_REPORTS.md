@@ -1,8 +1,8 @@
-<!-- re-reports {"cycle_id":"RE-C174","revision":2,"review_baseline":1807,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C174","revision":3,"review_baseline":1810,"N":2} -->
 
 # Active autonomous RE iteration reports
 
-RE-C174r2/G2/N3; baseline1804/review1807,cycle3/10,interval0/3,next1808/review by1810. SAME exact packaged speaker-ID admission. r1 supports groups1/2 and scoped exact pre-command recovery; original groups3/4 remain incomplete. Preserve all canonical starts/reports below. Verbatim pre-revision REPORTS and plan: reviews/archive/RE-C174/. No reset/close/reporter; parent verifies bridge/revision then applies revise before1808. Initial r1 handoff context below is historical.
+RE-C174r3/G2/N2; baseline1804/review1810,cycle6/10,interval0/2,next1811/review by1812. SAME exact packaged speaker-ID admission. Groups1/2,five ID refusal pairs and exact same-child restoration are supported. Original groups3/4 still lack malformed immediate command pair,complete observer attribution and nested sink pre/post identity. Preserve ALL canonical starts/reports below. Verbatim r2 plan/full pre-revision REPORTS: reviews/archive/RE-C174/. Parent verifies bridge/revision,aligns STATE then applies revise before1811; no reset/close/reporter. Earlier handoff text below is historical.
 
 C173 CLOSED PARTIAL finalr4: all ten canonical PARTIAL starts1795–1804 and final plan archived verbatim,hashes verified BEFORE reset under reviews/archive/RE-C173/. Review reviews/review-RE-C173-r4.md supports mapping/progression,exact pre-command publication recovery and joined no-page refusal. Full evaluation/derived/cache classification,actual consumer-read provenance and historical all-source/env stability remain incomplete.1487 unique pak/member keys are not invocation count;2939 pak events+769 opens=3708 ordered events include observer reads. No C173 extension or renamed remainder.
 
@@ -100,4 +100,20 @@ Iteration1810 added permanent regressions for the two real-loop refusals demande
 **Next.** The interval is 3/3 spent; the review by 1810 decides the disposition.
 
 **Limits.** Regression coverage only; no product behavior changed.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1811, "iteration_id": "Iteration1811", "cycle_id": "RE-C174", "started_utc": "2026-11-07T13:57:57.291989+00:00", "reconciled": true, "note": "start not durably recorded before substantive work; reconciled from STATE/evidence and the iteration artifacts (runs/iteration1811-c174-speaker-tokens)"} -->
+
+<!-- re-report {"iteration": 1811, "iteration_id": "Iteration1811", "cycle_id": "RE-C174", "outcome": "partial", "body_sha256": "3ab3daf207be3bdb606c0bbf2314e3cc0e1a8b9d090e95a96f7f64fb9e886e15"} -->
+Iteration1811 fixed all four r2 measurement gaps in one joined acquisition.
+
+**Single speaker authority.** `PlacedSession.select_speaker_tokens` now takes every CLI form (one token = exact ID, two = unsigned coordinates, other arity = named refusal), so the observer records **malformed-arity and bad-integer boundary pairs in the same real child**, both unchanged alongside the active-page refusal.
+
+**Attribution and inputs.** Nesting-safe origin scopes with finally tag evaluations by origin — **8 product + 2 observer** — and the rows carry finite digests for texts, save rows, item counts, person parameters, state overrides, party members, and session grants/hero sheet/level persons/dialog-enabled. The **nested C154 sink** imported by the C163 wrapper is pinned pre/post and appears in the module identity.
+
+**Route and verification.** The full route ran (commander/agent IDs, five refusals, publication fault with `readline` restoration, 995 + agent effect once, reselect) with stable pre/post pins, controls 11/11 and the independent verifier passing all checks (`runs/iteration1811-c174-speaker-tokens`). `tests/test_placed_terminal.py` runs **102 tests OK** (floor 101→102).
+
+**Next.** Achieved outcome: the early review decides the disposition; 1812 is a bounded reserve.
+
+**Limits.** PORT_ONLY; observation is harness-side and the nested sink identity is pinned pre/post.
 <!-- /re-report -->

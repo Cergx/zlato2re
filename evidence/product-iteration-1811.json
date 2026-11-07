@@ -1,0 +1,247 @@
+{
+  "iteration": 1811,
+  "cycle_id": "RE-C174",
+  "revision": 3,
+  "kind": "single speaker-command authority with malformed-arity boundary objects, corrected origin attribution and nested-sink identity in one joined acquisition",
+  "recorded_utc": "2026-11-07T13:57:21Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1811
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "session": "PlacedSession.select_speaker_tokens(tokens): one speaker authority (1 token = exact ID, 2 = unsigned coordinates, other arity = named refusal) so the CLI delegates every form and the observer sees malformed requests too",
+    "tests": [
+      "test_select_speaker_tokens_covers_every_command_form"
+    ],
+    "floor": "test_placed_terminal 101 -> 102"
+  },
+  "measured": {
+    "child": {
+      "pid": 16524,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-m",
+        "replay.placed_terminal",
+        "--level",
+        "l10_1",
+        "--x",
+        "210",
+        "--y",
+        "125"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "stdin": {
+        "bytes": 433,
+        "sha256": "551e32ca2d0f261c5346c8381b5c64d26d28d084a6a8930b47d4a03f223b18ba"
+      },
+      "stdout": {
+        "bytes": 11135,
+        "sha256": "621af80d4e2954cdce0a7cf8da77cc4f46d9c3602234297f5789d8d3e426c52b"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "attempt_log_created": false,
+      "checkpoint_files": []
+    },
+    "speaker_commands": [
+      {
+        "tokens": [
+          "L10.P540_Turbernian_Commander"
+        ],
+        "selected": false,
+        "error": "cannot select a speaker while a page is open; dismiss it first",
+        "page": null,
+        "person": null,
+        "unchanged": true
+      },
+      {
+        "tokens": [
+          "1",
+          "2",
+          "3"
+        ],
+        "selected": false,
+        "error": "use speaker <person-id> or speaker <x> <y>",
+        "page": null,
+        "person": null,
+        "unchanged": true
+      },
+      {
+        "tokens": [
+          "x",
+          "y"
+        ],
+        "selected": false,
+        "error": "speaker x and y must be unsigned integers",
+        "page": null,
+        "person": null,
+        "unchanged": true
+      },
+      {
+        "tokens": [
+          "L10.P540_Turbernian_Commander"
+        ],
+        "selected": true,
+        "error": null,
+        "page": 7807,
+        "person": "L10.P540_Turbernian_Commander",
+        "unchanged": false
+      },
+      {
+        "tokens": [
+          "L0.P000_None"
+        ],
+        "selected": false,
+        "error": "no packaged speaker with person id L0.P000_None at l10_2",
+        "page": null,
+        "person": null,
+        "unchanged": true
+      },
+      {
+        "tokens": [
+          "L10.P540_Turbernian_Commander"
+        ],
+        "selected": false,
+        "error": "no packaged speaker with person id L10.P540_Turbernian_Commander at l10_2",
+        "page": null,
+        "person": null,
+        "unchanged": true
+      },
+      {
+        "tokens": [
+          "L0.P728_bandit4"
+        ],
+        "selected": false,
+        "error": "person id L0.P728_bandit4 is ambiguous at l10_2: 3 placements (17,260), (137,194), (235,269)",
+        "page": null,
+        "person": null,
+        "unchanged": true
+      },
+      {
+        "tokens": [
+          "L10.P543_Anarchists_Agent"
+        ],
+        "selected": false,
+        "error": "speaker transition refused: publication failed: injected ordinal publication failure",
+        "page": null,
+        "person": null,
+        "unchanged": true
+      },
+      {
+        "tokens": [
+          "L10.P543_Anarchists_Agent"
+        ],
+        "selected": true,
+        "error": null,
+        "page": 7741,
+        "person": "L10.P543_Anarchists_Agent",
+        "unchanged": false
+      },
+      {
+        "tokens": [
+          "L10.P543_Anarchists_Agent"
+        ],
+        "selected": true,
+        "error": null,
+        "page": 7741,
+        "person": "L10.P543_Anarchists_Agent",
+        "unchanged": false
+      }
+    ],
+    "malformed_pair": true,
+    "badint_pair": true,
+    "active_page_pair": true,
+    "evaluations": {
+      "product": 8,
+      "observer": 2,
+      "inputs": [
+        "item_counts_count",
+        "item_counts_digest",
+        "party_members",
+        "person_parameters",
+        "save_rows_count",
+        "save_rows_digest",
+        "session",
+        "state_overrides",
+        "texts_count",
+        "texts_digest"
+      ],
+      "session_inputs": [
+        "day_night",
+        "days_from_beginning",
+        "dialog_enabled",
+        "dialog_enabled_digest",
+        "hero_sheet_count",
+        "hero_sheet_digest",
+        "item_grants_count",
+        "item_grants_digest",
+        "level_persons_count",
+        "level_persons_digest",
+        "random_seed"
+      ]
+    },
+    "pins": {
+      "modules": 66,
+      "paks": 4,
+      "saves": 10,
+      "sinks": {
+        "c163": {
+          "bytes": 1235,
+          "sha256": "75c015dcaa9aba260544a9ed00a432389114706e1725855b810f703b7246b7f0"
+        },
+        "c154_nested": {
+          "bytes": 2462,
+          "sha256": "4a58f533d074a4f8ebba20c94d3db2266f4a6bc86671deb0795f162269cd8c4d"
+        }
+      },
+      "config": 1
+    },
+    "stability": {
+      "product_code_unchanged": true,
+      "paks_unchanged": true,
+      "saves_unchanged": true,
+      "sinks_unchanged": true,
+      "config_unchanged": true,
+      "observer_unchanged": true
+    },
+    "controls": {
+      "all_guarded": true,
+      "one_independent_attempt_per_control": true
+    },
+    "verification": {
+      "ok": true,
+      "failures": [],
+      "speaker_commands": 10,
+      "product_evaluations": 8,
+      "observer_evaluations": 2,
+      "pak_reads": 1499,
+      "file_reads": 14,
+      "controls": {
+        "all_guarded": true,
+        "one_independent_attempt_per_control": true
+      }
+    },
+    "focused_suite": "tests/test_placed_terminal.py 102 tests OK"
+  },
+  "change_hashes": {
+    "replay/placed_session.py": "a64805072d9f6bf3314ee141905decd563625ea8654307ab54e2f5387bb2f7a5",
+    "replay/placed_terminal.py": "f463386fdd8c81a25b755bf9d9a540a4a9df094fc7345491d6af35ee61bd5478",
+    "tests/test_placed_terminal.py": "8a05cec68035f10196b36af459403daa8134af7953b33932d3a88e45463d179a",
+    "tests/run_all.py": "95e4b71b68238a544f2a126352e50476f802cdecb155b2903cd646cdabce62aa",
+    "runs/iteration1811-c174-speaker-tokens/observe/sitecustomize.py": "597f12631f4493f48839827985fae9839b9868caaa473c9dfa35b979c57195f2",
+    "runs/iteration1811-c174-speaker-tokens/run.py": "85b7a06daccacc176c5dc1d92b06aa0f65c8722d36ebe385e1886b9b2d3843f4",
+    "runs/iteration1811-c174-speaker-tokens/verify.py": "58f6cf371fc52fdafcba73ead42ba3c110716077853f0e5b2f976f73e6832f5d",
+    "runs/iteration1811-c174-speaker-tokens/manifest.json": "28a59288a9cc35e7f5b8a45263c667f008e477f3c087351e60da0e242921d8bc",
+    "runs/iteration1811-c174-speaker-tokens/verify.json": "544181e3d5f0fc53902d325bd0f466aeb4afb156a7e1936e53eda0a5d1b4d14c"
+  },
+  "next_step": "achieved outcome; request the early review at interval 1/2",
+  "desktop_required": false,
+  "limits": [
+    "PORT_ONLY; observation is harness-side and the nested sink identity is pinned pre/post."
+  ]
+}

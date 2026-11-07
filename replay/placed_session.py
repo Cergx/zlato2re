@@ -980,6 +980,30 @@ class PlacedSession:
                 % (token, self.level, len(matches), places))
         return self.select_speaker(*matches[0]['position'])
 
+    def select_speaker_tokens(self, tokens):
+        """One speaker-selection authority for every CLI form.
+
+        `tokens` are the arguments after `speaker`: one token is an exact person
+        ID, two are the advanced unsigned coordinates, and any other arity is a
+        named refusal. Refusals from either path propagate unchanged.
+        """
+        parts = list(tokens)
+        if len(parts) == 1:
+            return self.select_speaker_by_id(parts[0])
+        if len(parts) == 2:
+            try:
+                x = int(parts[0], 10)
+                y = int(parts[1], 10)
+            except (TypeError, ValueError) as exc:
+                raise PlacedSessionRefused(
+                    'speaker x and y must be unsigned integers') from exc
+            if x < 0 or x > 0xffffffff or y < 0 or y > 0xffffffff:
+                raise PlacedSessionRefused(
+                    'speaker x and y must be unsigned 32-bit integers')
+            return self.select_speaker(x, y)
+        raise PlacedSessionRefused(
+            'use speaker <person-id> or speaker <x> <y>')
+
     def select_speaker(self, x, y):
         """Publish one exact same-level speaker as a transactional target."""
         if self.view is not None:

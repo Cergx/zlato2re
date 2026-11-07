@@ -2,15 +2,15 @@
   "schema": 1,
   "active_cycle": "RE-C174",
   "last_transition": {
-    "id": "RE-C174-r1-to-r2",
-    "receipt": "reviews/transitions/RE-C174-r1-to-r2.json",
+    "id": "RE-C174-r2-to-r3",
+    "receipt": "reviews/transitions/RE-C174-r2-to-r3.json",
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
   "review": {
     "status": "pending",
     "cycle_id": "RE-C174",
-    "reason": "interval 3/3 of RE-C174 r2: inventory-constrained joined acquisition with product-argument digests, real-loop active-page/malformed refusals, producer map, full pre/post pins, 11/11 controls and the independent verifier are evidenced — extend, revise or close",
+    "reason": "achieved outcome at interval 1/2 of RE-C174 r3: malformed/bad-int/active-page pairs in the same joined child, origin-tagged evaluations with finite input digests, nested-sink identity, full route/recovery, 11/11 controls and 102 focused tests are evidenced — close or extend",
     "agent_id": null
   },
   "unconfirmed_review_dispatches": [
@@ -26,23 +26,26 @@
   "reporting": null,
   "last_review": {
     "cycle_id": "RE-C174",
-    "revision": 1,
-    "review_path": "reviews/review-RE-C174-r1.md",
-    "receipt": "reviews/transitions/RE-C174-r1-to-r2.json",
-    "disposition": "reviews/archive/RE-C174/revision1-closure.json",
+    "revision": 2,
+    "review_path": "reviews/review-RE-C174-r2.md",
+    "receipt": "reviews/transitions/RE-C174-r2-to-r3.json",
+    "disposition": "reviews/archive/RE-C174/revision2-closure.json",
     "status": "resolved",
     "resolved_by": "default",
     "agent_id": null,
     "decision": "revise_approach",
     "authorized": {
-      "revision": 2,
-      "review_budget": 3,
-      "review_baseline": 1807,
+      "revision": 3,
+      "review_budget": 2,
+      "review_baseline": 1810,
       "cycle_hard_max": 10,
       "starts_preserved": [
         1805,
         1806,
-        1807
+        1807,
+        1808,
+        1809,
+        1810
       ]
     }
   }

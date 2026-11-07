@@ -2419,6 +2419,23 @@ else:
             'use speaker <person-id> or speaker <x> <y>; state unchanged.'), 2)
         self.assertEqual(_transition_snapshot(session), _transition_snapshot(control))
 
+    def test_select_speaker_tokens_covers_every_command_form(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.open()
+        session.dismiss()
+        before = _transition_snapshot(session)
+        for tokens, phrase in ((('1', '2', '3'), 'use speaker <person-id>'),
+                               (('x', 'y'), 'unsigned integers'),
+                               (('-1', '2'), 'unsigned 32-bit')):
+            with self.assertRaises(PlacedSessionRefused) as caught:
+                session.select_speaker_tokens(tokens)
+            self.assertIn(phrase, str(caught.exception))
+            self.assertEqual(_transition_snapshot(session), before)
+        self.assertEqual(session.select_speaker_tokens(
+            ('L10.P540_Turbernian_Commander',))['phrase_key'], 7807)
+        session.dismiss()
+        self.assertEqual(session.select_speaker_tokens(('210', '125'))['phrase_key'], 7807)
+
     def test_save_as_keeps_earlier_branches_and_load_adopts(self):
         import tempfile
 
