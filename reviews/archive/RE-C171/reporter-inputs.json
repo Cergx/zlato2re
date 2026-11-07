@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C171",
+  "final_revision": 3,
+  "status": "partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "iteration_range": [
+    1775,
+    1784
+  ],
+  "cycle_started_iterations": 10,
+  "cycle_started_iteration_ids": [
+    1775,
+    1776,
+    1777,
+    1778,
+    1779,
+    1780,
+    1781,
+    1782,
+    1783,
+    1784
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1775,
+      "iteration_id": "Iteration1775",
+      "cycle_id": "RE-C171",
+      "outcome": "partial",
+      "body_sha256": "6497ae63fcd777c38a91b84f56e28517784b063c4b595be4a8e486bc502af29e"
+    },
+    {
+      "iteration": 1776,
+      "iteration_id": "Iteration1776",
+      "cycle_id": "RE-C171",
+      "outcome": "partial",
+      "body_sha256": "2a83c07de953694933f967d7b050e59351a7a18c1709776b05c248dbe6a555b5"
+    },
+    {
+      "iteration": 1777,
+      "iteration_id": "Iteration1777",
+      "cycle_id": "RE-C171",
+      "outcome": "partial",
+      "body_sha256": "1997a78bcc80f80197191b2ff3b71d1b17435f7cd6667e7dd72a53da7e1728b9"
+    },
+    {
+      "iteration": 1778,
+      "iteration_id": "Iteration1778",
+      "cycle_id": "RE-C171",
+      "outcome": "partial",
+      "body_sha256": "9b8bf4b4797030ad5ff254d75e9b092c7ced6b14878edb3747bc88e41ff83e5d"
+    },
+    {
+      "iteration": 1779,
+      "iteration_id": "Iteration1779",
+      "cycle_id": "RE-C171",
+      "outcome": "partial",
+      "body_sha256": "eada4ef5b55224c858de08d6a6f962348f9a1979cd94568db0e71be68e8eb2e3"
+    },
+    {
+      "iteration": 1780,
+      "iteration_id": "Iteration1780",
+      "cycle_id": "RE-C171",
+      "outcome": "partial",
+      "body_sha256": "809c152257ee4bccce9afbddae75023a5721d5da7df72307b8d9abeb166edac8"
+    },
+    {
+      "iteration": 1781,
+      "iteration_id": "Iteration1781",
+      "cycle_id": "RE-C171",
+      "outcome": "partial",
+      "body_sha256": "18d72b1dbb6434052bf5a689fb79a042245235cf86712b515053c77b689ed510"
+    },
+    {
+      "iteration": 1782,
+      "iteration_id": "Iteration1782",
+      "cycle_id": "RE-C171",
+      "outcome": "partial",
+      "body_sha256": "8036ced8becaccbd1280b2689643914d0240ac7942d35147a410b8370f73891c"
+    },
+    {
+      "iteration": 1783,
+      "iteration_id": "Iteration1783",
+      "cycle_id": "RE-C171",
+      "outcome": "partial",
+      "body_sha256": "52d24519ba636bb8d26113b4198976de8c14b5a2a5d0efa26af74bfe087e3349"
+    },
+    {
+      "iteration": 1784,
+      "iteration_id": "Iteration1784",
+      "cycle_id": "RE-C171",
+      "outcome": "partial",
+      "body_sha256": "b6f263293dc9af12063be379baa0f80577d70f764688de193e60bce79f434b51"
+    }
+  ],
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "archived_plan": "reviews/archive/RE-C171/task-plan-r3.md",
+  "archived_plan_sha256": "f14a51eec93a677a64018d99acb32ae492f08d01d044c64d7e419fda5955c5b9",
+  "archived_reports": "reviews/archive/RE-C171/iteration-reports.md",
+  "archived_reports_sha256": "37badbacc894b36ffe6d1cd32fc0f00253a6ac44f80c1b76ddca2f77af50501d",
+  "review": "reviews/review-RE-C171-r3.md",
+  "review_sha256": "f44bafb17fc7b1958318d893d743b71f7a016d695f7b9d3acca8c89fac347a9b",
+  "closure": "reviews/archive/RE-C171/closure.json",
+  "closure_sha256": "eb70e7cf362c26ee7f23497256faa2f2b2f49faba2cc0f6ec811527eb966ddd1",
+  "reviewer_verification": "reviews/archive/RE-C171/reviewer-verification-r3.json",
+  "reviewer_verification_sha256": "2104af2f3c221fd9b5420bd727d934dc8ef3431236b66991b165b417ae2f5f50",
+  "transition_receipt": "reviews/transitions/RE-C171-r3-to-RE-C172.receipt.json",
+  "capture": [
+    "evidence/product-iteration-1782.json",
+    "evidence/product-iteration-1783.json",
+    "evidence/product-iteration-1784.json",
+    "runs/iteration1783-c171-observer/manifest.json",
+    "runs/iteration1784-c171-final/manifest.json",
+    "runs/iteration1784-c171-final/child.out"
+  ],
+  "required_report_content": [
+    "C171 CLOSED PARTIAL finalr3,ten PARTIAL1775–1784,10/10,final interval3/3,late-recorded1776 preserved. No extension or renamed companion finalizer.",
+    "Actual admitted PORT_ONLY Zemfira removal/result3/write4 and reunion/result2/write10; schema7 and SEF admission binding; immutable969-byte removed and1010-byte rejoined files restore in distinct real product-API readers before open. Writer is ordinary CLI; API readers are not an all-ordinary-CLI proof.",
+    "One real ordinary loop earns and SAVES removal before named refusal; exact callable restored BEFORE identical speaker retry and real authored reunion continuation. Removed/refused recorded pair equality verified. Final command delivery is in-memory RestoringStdin, not actual pipe, and refusal pair is sampled after restoration.",
+    "Original groups2/3/4 incomplete: unsupported mixed command still helper-only; Save/Load supported-state/result/full evaluation consistency and complete state/module/source/sink/environment attribution unproved. Zero missing-log observation/selected module filter is not blanket abstention. Reached dismissed-state Save/reader mismatch remains INFERENCE, not runtime-proven.",
+    "Reviewer offline verification:ten canonical report bodies,verbatim final archives,9 observer streams,22 independent-control streams/11 guarded controls,969/1010-byte artifact joins and byte-equal recorded pairs. No product/test/build/native rerun. Parent-focused81 and earlier949 OK/8 skipped do not establish final C171 full suite.",
+    "DISTINCT C172r1/G5/N3 baseline/review1784,next1785/by1787 adds ordinary CLI Save As over accepted earned-Hero branches; not companion repair/acceptance. Planned, not delivered.",
+    "No actor movement/follow/formation/native admission/save/parity; desktop terminally paused; C166/C168/C169 BLOCKED and C157/C158/C162 PARTIAL unchanged; project incomplete; optimization UNMEASURED; no user prerequisite."
+  ],
+  "recorded_utc_source": "Parent must sample fresh timezone-aware UTC ISO8601 immediately before reporter bridge dispatch; no archive timestamp substitution.",
+  "activation_gate": "ONE verified existing @task reporter AFTER authentic strategist bridge and verify-transition/activate; acknowledge BEFORE1785. Reviewer launches nobody.",
+  "ownership": "RESULTS_RU and own reporter artifacts only; no plan/STATE/status/evidence/code/tests/runtime/agents."
+}

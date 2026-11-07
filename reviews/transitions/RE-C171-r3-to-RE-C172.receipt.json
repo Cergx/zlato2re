@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "genuine_cycle_close",
+  "transition_id": "RE-C171-r3-to-RE-C172",
+  "closed_cycle": "RE-C171",
+  "next_cycle": "RE-C172",
+  "cycle_remains_open": false,
+  "final_revision": 3,
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1774,
+  "review_baseline": 1781,
+  "iteration_range": [
+    1775,
+    1784
+  ],
+  "cycle_started_iterations": 10,
+  "cycle_started_iteration_ids": [
+    1775,
+    1776,
+    1777,
+    1778,
+    1779,
+    1780,
+    1781,
+    1782,
+    1783,
+    1784
+  ],
+  "final_interval_iterations": 3,
+  "final_interval_iteration_ids": [
+    1782,
+    1783,
+    1784
+  ],
+  "unused_ceiling_starts": 0,
+  "review_path": "reviews/review-RE-C171-r3.md",
+  "review_sha256": "f44bafb17fc7b1958318d893d743b71f7a016d695f7b9d3acca8c89fac347a9b",
+  "next_plan_sha256": "01a84f4db7fd9a99c41c3da01700435ca4447f9f43a39a5c41da36a7ccbd8daa",
+  "global_plan_sha256": "2814eda77667232742f3db8dbfe260c2e79a20ed2e98d7305b6b5d16472f76c3",
+  "user_actions_sha256": "ebd3fd4802c90a7675bd6f61464543c9f72b94aa79600de3b6c57b7a5c2c7cb5",
+  "reports_sha256": "bcf069756cdce2dfc0a9c2f1fc11320d01e722dfef4721759fb9110d2d7ca98f",
+  "closure_path": "reviews/archive/RE-C171/closure.json",
+  "closure_sha256": "eb70e7cf362c26ee7f23497256faa2f2b2f49faba2cc0f6ec811527eb966ddd1",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C171/task-plan-r3.md",
+      "sha256": "f14a51eec93a677a64018d99acb32ae492f08d01d044c64d7e419fda5955c5b9"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C171/iteration-reports.md",
+      "sha256": "37badbacc894b36ffe6d1cd32fc0f00253a6ac44f80c1b76ddca2f77af50501d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C171/closure.json",
+      "sha256": "eb70e7cf362c26ee7f23497256faa2f2b2f49faba2cc0f6ec811527eb966ddd1"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C171/reporter-inputs.json",
+  "reporter_inputs_sha256": "e8cc599be7b0810daea337b1b70afb52ae6c4de482301ebe247b83e3da525f48",
+  "recovery_path": "reviews/transitions/RE-C171-r3-to-RE-C172.pre-transition.json",
+  "recovery_sha256": "c77fb8bcd4141f2894a15c266344c7744559a26b8a218b4faed5be1dbb211070",
+  "audit_path": "reviews/archive/RE-C171/reviewer-verification-r3.json",
+  "audit_sha256": "2104af2f3c221fd9b5420bd727d934dc8ef3431236b66991b165b417ae2f5f50",
+  "history_sha256": "aaf8b411fdf2a11c1209ced38220a5c745492ba115bdeae4e6c5f09a7b8ca231",
+  "next_cycle_metadata": {
+    "cycle_id": "RE-C172",
+    "revision": 1,
+    "status": "active",
+    "type": "ordinary terminal Save As for independent earned-Hero checkpoint branches",
+    "global_milestone": "G5",
+    "baseline_iteration": 1784,
+    "review_baseline": 1784,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C171-r3.md"
+  },
+  "next_iteration": 1785,
+  "review_by_iteration": 1787,
+  "recommended_state_next": "Preserve Iteration1784, full searchable STATE/history/lesson high-water, ten canonical PARTIAL1775–1784 and late1776. Record C171 CLOSED PARTIAL finalr3,cycle10/10,final interval3/3,zero unused starts. Accept admitted live removal/reunion/results, SEF binding, immutable969/1010-byte distinct product-API-reader pre-open restoration and earned-state one ordinary-loop recovery. Explicitly supersede helper-as-real-mixed-transaction and COMPLETE/FULL immediate-pair/attribution/real-stdin-pipe overclaims; final fault uses in-memory RestoringStdin and samples refused pair after exact callable restoration. Save lacks reader supported-state guard/result semantics/full evaluation input identity; dismissed15090 Save/resume mismatch remains INFERENCE, not runtime-proven. Do not rewrite canonical reports. Compact stale loop-control C163/C164-current sentence without altering authorization. After authentic bridge and verify-transition, sole NEXT C172r1/G5/N3 baseline/review1784,cycle0/10,interval0/3,next1785/by1787 BACKGROUND ONLY: ordinary CLI Save As for independent earned-Hero branches, planned not delivered. Default activates and obtains ONE verified acknowledged C171 @task reporter with fresh parent-clock recorded_utc before1785. Desktop terminally paused; mode/STOP/pause/owner/roles unchanged; whole project incomplete.",
+  "activation_owner": "Default independently verifies completed bridge role/definition/success/actual usage/nonempty result and verify-transition, aligns STATE then activates; ONE verified acknowledged C171 @task reporter with fresh parent-clock recorded_utc BEFORE1785. Reviewer activates/dispatches/acknowledges nothing.",
+  "user_only_blocker": null,
+  "desktop_limit": "Terminally paused; no Tk/Tcl/game/DXWnd/focus/input/capture/native-memory/debugger/audio/desktop retry. Background only.",
+  "optimization": "UNMEASURED",
+  "verification": {
+    "final_plan_and_reports_byte_exact_before_reset": true,
+    "canonical_report_body_hashes_verified": 10,
+    "late1776_preserved": true,
+    "observer_stream_sizes_hashes_verified": 9,
+    "control_stream_sizes_hashes_verified": 22,
+    "independent_guarded_controls": 11,
+    "matching_immutable_artifact_identities": {
+      "runs/iteration1783-c171-observer/removed.json": {
+        "bytes": 969,
+        "sha256": "1d3311875d983612a2905901cdbab0b2ed3913d993cf8762d9eb1399a162991b"
+      },
+      "runs/iteration1784-c171-final/removed-kept.json": {
+        "bytes": 969,
+        "sha256": "1d3311875d983612a2905901cdbab0b2ed3913d993cf8762d9eb1399a162991b"
+      },
+      "runs/iteration1783-c171-observer/rejoined.json": {
+        "bytes": 1010,
+        "sha256": "4f354877004250b92b72da58abdedf86edb2f78284b4bc65b3f8377d92899e19"
+      },
+      "runs/iteration1784-c171-final/companion.json": {
+        "bytes": 1010,
+        "sha256": "4f354877004250b92b72da58abdedf86edb2f78284b4bc65b3f8377d92899e19"
+      }
+    },
+    "recorded_removed_refused_pair_byte_equal": true,
+    "history_prior_suffix_byte_preserved": true,
+    "state_and_workflow_status_unchanged": true,
+    "scope": "Offline artifact/accounting/identity checks only; no product/tests/build/native/desktop run. verify-transition is a parent gate and will also be exercised read-only after writing this receipt."
+  },
+  "intentionally_unchanged": [
+    "AUTONOMOUS_RE_STATE.md",
+    "reviews/workflow-status.json",
+    "AUTONOMOUS_RE_RESULTS_RU.md",
+    "AUTONOMOUS_RE_LOOP.md",
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md",
+    "implementation",
+    "tests",
+    "evidence",
+    "runtime",
+    "STOP",
+    "owner",
+    "specialist definitions and role mappings"
+  ],
+  "modified_paths": [
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C171-r3.md",
+    "reviews/archive/RE-C171/task-plan-r3.md",
+    "reviews/archive/RE-C171/iteration-reports.md",
+    "reviews/archive/RE-C171/global-plan-before-close.md",
+    "reviews/archive/RE-C171/user-actions-before-close.md",
+    "reviews/archive/RE-C171/closure.json",
+    "reviews/archive/RE-C171/reviewer-verification-r3.json",
+    "reviews/archive/RE-C171/reporter-inputs.json",
+    "reviews/transitions/RE-C171-r3-to-RE-C172.pre-transition.json",
+    "reviews/transitions/RE-C171-r3-to-RE-C172.receipt.json"
+  ],
+  "recorded_utc": "2026-11-07T10:17:01.412053+00:00"
+}

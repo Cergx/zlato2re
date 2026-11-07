@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C171",
+  "final_revision": 3,
+  "status": "partial",
+  "decision": "close_partial",
+  "outcome": "Admitted source-backed companion removal/reunion, native-shaped carried results, immutable distinct-process removed/rejoined checkpoints and earned-state one-loop fault recovery delivered. Original groups2/3/4 remain partial: real mixed transaction is helper-only; companion whole-state writer/reader/evaluation binding and complete immediate actual-input/state/module/source/sink attribution are incomplete. Close at hard ceiling; distinct ordinary CLI Save As for earned-Hero branches selected, not companion finalizer.",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1774,
+  "review_baseline": 1781,
+  "review_budget": 3,
+  "iteration_range": [
+    1775,
+    1784
+  ],
+  "cycle_started_iterations": 10,
+  "cycle_started_iteration_ids": [
+    1775,
+    1776,
+    1777,
+    1778,
+    1779,
+    1780,
+    1781,
+    1782,
+    1783,
+    1784
+  ],
+  "counted_iterations": 10,
+  "final_interval_iterations": 3,
+  "final_interval_iteration_ids": [
+    1782,
+    1783,
+    1784
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 0,
+  "durable_starts": [
+    {
+      "iteration": 1775,
+      "iteration_id": "Iteration1775",
+      "cycle_id": "RE-C171",
+      "started_utc": "2026-11-07T08:50:51.644633+00:00"
+    },
+    {
+      "iteration": 1776,
+      "iteration_id": "Iteration1776",
+      "cycle_id": "RE-C171",
+      "started_utc": "2026-11-07T09:11:08.170881+00:00",
+      "recorded_late": true,
+      "note": "started after the protocol begin step was omitted; the work was performed in this iteration and the durable start is recorded now, counted normally"
+    },
+    {
+      "iteration": 1777,
+      "iteration_id": "Iteration1777",
+      "cycle_id": "RE-C171",
+      "started_utc": "2026-11-07T09:12:28.536392+00:00"
+    },
+    {
+      "iteration": 1778,
+      "iteration_id": "Iteration1778",
+      "cycle_id": "RE-C171",
+      "started_utc": "2026-11-07T09:18:03.231003+00:00"
+    },
+    {
+      "iteration": 1779,
+      "iteration_id": "Iteration1779",
+      "cycle_id": "RE-C171",
+      "started_utc": "2026-11-07T09:28:56.549634+00:00"
+    },
+    {
+      "iteration": 1780,
+      "iteration_id": "Iteration1780",
+      "cycle_id": "RE-C171",
+      "started_utc": "2026-11-07T09:33:43.569683+00:00"
+    },
+    {
+      "iteration": 1781,
+      "iteration_id": "Iteration1781",
+      "cycle_id": "RE-C171",
+      "started_utc": "2026-11-07T09:38:30.377779+00:00"
+    },
+    {
+      "iteration": 1782,
+      "iteration_id": "Iteration1782",
+      "cycle_id": "RE-C171",
+      "started_utc": "2026-11-07T09:50:12.681968+00:00"
+    },
+    {
+      "iteration": 1783,
+      "iteration_id": "Iteration1783",
+      "cycle_id": "RE-C171",
+      "started_utc": "2026-11-07T09:55:29.732700+00:00"
+    },
+    {
+      "iteration": 1784,
+      "iteration_id": "Iteration1784",
+      "cycle_id": "RE-C171",
+      "started_utc": "2026-11-07T10:01:06.535881+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1775,
+      "iteration_id": "Iteration1775",
+      "cycle_id": "RE-C171",
+      "outcome": "partial",
+      "body_sha256": "6497ae63fcd777c38a91b84f56e28517784b063c4b595be4a8e486bc502af29e"
+    },
+    {
+      "iteration": 1776,
+      "iteration_id": "Iteration1776",
+      "cycle_id": "RE-C171",
+      "outcome": "partial",
+      "body_sha256": "2a83c07de953694933f967d7b050e59351a7a18c1709776b05c248dbe6a555b5"
+    },
+    {
+      "iteration": 1777,
+      "iteration_id": "Iteration1777",
+      "cycle_id": "RE-C171",
+      "outcome": "partial",
+      "body_sha256": "1997a78bcc80f80197191b2ff3b71d1b17435f7cd6667e7dd72a53da7e1728b9"
+    },
+    {
+      "iteration": 1778,
+      "iteration_id": "Iteration1778",
+      "cycle_id": "RE-C171",
+      "outcome": "partial",
+      "body_sha256": "9b8bf4b4797030ad5ff254d75e9b092c7ced6b14878edb3747bc88e41ff83e5d"
+    },
+    {
+      "iteration": 1779,
+      "iteration_id": "Iteration1779",
+      "cycle_id": "RE-C171",
+      "outcome": "partial",
+      "body_sha256": "eada4ef5b55224c858de08d6a6f962348f9a1979cd94568db0e71be68e8eb2e3"
+    },
+    {
+      "iteration": 1780,
+      "iteration_id": "Iteration1780",
+      "cycle_id": "RE-C171",
+      "outcome": "partial",
+      "body_sha256": "809c152257ee4bccce9afbddae75023a5721d5da7df72307b8d9abeb166edac8"
+    },
+    {
+      "iteration": 1781,
+      "iteration_id": "Iteration1781",
+      "cycle_id": "RE-C171",
+      "outcome": "partial",
+      "body_sha256": "18d72b1dbb6434052bf5a689fb79a042245235cf86712b515053c77b689ed510"
+    },
+    {
+      "iteration": 1782,
+      "iteration_id": "Iteration1782",
+      "cycle_id": "RE-C171",
+      "outcome": "partial",
+      "body_sha256": "8036ced8becaccbd1280b2689643914d0240ac7942d35147a410b8370f73891c"
+    },
+    {
+      "iteration": 1783,
+      "iteration_id": "Iteration1783",
+      "cycle_id": "RE-C171",
+      "outcome": "partial",
+      "body_sha256": "52d24519ba636bb8d26113b4198976de8c14b5a2a5d0efa26af74bfe087e3349"
+    },
+    {
+      "iteration": 1784,
+      "iteration_id": "Iteration1784",
+      "cycle_id": "RE-C171",
+      "outcome": "partial",
+      "body_sha256": "b6f263293dc9af12063be379baa0f80577d70f764688de193e60bce79f434b51"
+    }
+  ],
+  "review_path": "reviews/review-RE-C171-r3.md",
+  "review_sha256": "f44bafb17fc7b1958318d893d743b71f7a016d695f7b9d3acca8c89fac347a9b",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C171/task-plan-r3.md",
+      "sha256": "f14a51eec93a677a64018d99acb32ae492f08d01d044c64d7e419fda5955c5b9"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C171/iteration-reports.md",
+      "sha256": "37badbacc894b36ffe6d1cd32fc0f00253a6ac44f80c1b76ddca2f77af50501d"
+    }
+  ],
+  "acceptance_groups": {
+    "1": "supported within explicit admitted PORT_ONLY scope",
+    "2": "partial",
+    "3": "partial",
+    "4": "partial"
+  },
+  "accepted_artifact_identities": {
+    "runs/iteration1783-c171-observer/removed.json": {
+      "bytes": 969,
+      "sha256": "1d3311875d983612a2905901cdbab0b2ed3913d993cf8762d9eb1399a162991b"
+    },
+    "runs/iteration1784-c171-final/removed-kept.json": {
+      "bytes": 969,
+      "sha256": "1d3311875d983612a2905901cdbab0b2ed3913d993cf8762d9eb1399a162991b"
+    },
+    "runs/iteration1783-c171-observer/rejoined.json": {
+      "bytes": 1010,
+      "sha256": "4f354877004250b92b72da58abdedf86edb2f78284b4bc65b3f8377d92899e19"
+    },
+    "runs/iteration1784-c171-final/companion.json": {
+      "bytes": 1010,
+      "sha256": "4f354877004250b92b72da58abdedf86edb2f78284b4bc65b3f8377d92899e19"
+    }
+  },
+  "successor_cycle": "RE-C172",
+  "next_outcome": "ordinary terminal Save As for independent earned-Hero checkpoint branches",
+  "desktop_limit": "Terminally paused; background only. No desktop/native retry.",
+  "optimization": "UNMEASURED",
+  "recorded_utc": "2026-11-07T10:10:54.260026+00:00"
+}

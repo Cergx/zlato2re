@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C171",
+  "final_revision": 3,
+  "kind": "strategist offline retained-artifact and closure verification; no product execution",
+  "decision": "close_partial",
+  "canonical_started_ids": [
+    1775,
+    1776,
+    1777,
+    1778,
+    1779,
+    1780,
+    1781,
+    1782,
+    1783,
+    1784
+  ],
+  "canonical_report_ids": [
+    1775,
+    1776,
+    1777,
+    1778,
+    1779,
+    1780,
+    1781,
+    1782,
+    1783,
+    1784
+  ],
+  "all_ten_canonical_body_hashes_verified": true,
+  "late1776_preserved": true,
+  "final_plan_archive_byte_exact": true,
+  "final_reports_archive_byte_exact": true,
+  "history_old_suffix_byte_exact": true,
+  "pair_removed_refused_byte_equal": true,
+  "pair_recorded_file_identity_equals_actual": true,
+  "artifact_identity": {
+    "runs/iteration1783-c171-observer/removed.json": {
+      "bytes": 969,
+      "sha256": "1d3311875d983612a2905901cdbab0b2ed3913d993cf8762d9eb1399a162991b"
+    },
+    "runs/iteration1784-c171-final/removed-kept.json": {
+      "bytes": 969,
+      "sha256": "1d3311875d983612a2905901cdbab0b2ed3913d993cf8762d9eb1399a162991b"
+    },
+    "runs/iteration1783-c171-observer/rejoined.json": {
+      "bytes": 1010,
+      "sha256": "4f354877004250b92b72da58abdedf86edb2f78284b4bc65b3f8377d92899e19"
+    },
+    "runs/iteration1784-c171-final/companion.json": {
+      "bytes": 1010,
+      "sha256": "4f354877004250b92b72da58abdedf86edb2f78284b4bc65b3f8377d92899e19"
+    }
+  },
+  "observer_stream_checks": [
+    {
+      "path": "runs/iteration1783-c171-observer/writer-14556.out",
+      "bytes": 2927,
+      "sha256": "6326572f723208a70c31e176bac134a16c500ea1971c1d9addd92a80738c45b4"
+    },
+    {
+      "path": "runs/iteration1783-c171-observer/writer-14556.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/iteration1783-c171-observer/writer.in",
+      "bytes": 32,
+      "sha256": "5a61cada213f4bba44e2941d51dcf6dca5568ae5f6cbea636d3a3fbf1d9defc4"
+    },
+    {
+      "path": "runs/iteration1783-c171-observer/reader-11012.out",
+      "bytes": 471,
+      "sha256": "5f832caea18af5928b3de904a61cb68c303e151f9bf66d7e34ed30fe80803fc9"
+    },
+    {
+      "path": "runs/iteration1783-c171-observer/reader-11012.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/iteration1783-c171-observer/reader.in",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/iteration1783-c171-observer/third-4092.out",
+      "bytes": 301,
+      "sha256": "a9ba3d80472d081a153b8539831f7f2e5434419032d36f845679aa1131cc5418"
+    },
+    {
+      "path": "runs/iteration1783-c171-observer/third-4092.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/iteration1783-c171-observer/third.in",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "observer_stream_count": 9,
+  "independent_controls": 11,
+  "independent_control_stream_checks": 22,
+  "retained_controls_all_guarded": {
+    "all_guarded": true,
+    "one_independent_attempt_per_control": true
+  },
+  "inspection_hashes": {
+    "AGENTS.md": "9e340b99836455033bc70ea8aa303e514d2edd5fcaa3d269294328a54220ec37",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "9ca4fc861aa8838ea8f97bd4717700a0b6961a437754f6dabcdeb942e36afab3",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "replay/placed_session.py": "e2147de75fb05f8bf6e3c4833e66818975a56782cb64cac200169ed3781c8693",
+    "replay/placed_checkpoint.py": "fd6f113e3b9ebccc98301ae5594afbfcd05a522746f1a804da62a1f4f40a3ae2",
+    "replay/placed_terminal.py": "f0ba03b45ee9dc7b3dcf8a8d2449b923a80259477f6905d1644ce018fbdff4df",
+    "tests/test_placed_terminal.py": "c8995d9145b42c2ec61b03c6dff8ae83018a3fe4592e5e26e4c1bc7de525602b",
+    "runs/iteration1784-c171-final/final_child.py": "3e15a2dcaecaa40bdc4c8c963f44f9cdc90aafeca66aa9df028e176fd2201ff7",
+    "runs/iteration1784-c171-final/manifest.json": "a11e9a6a3d259008a6ede7f1766449d4dfa37d6ef7fbf04ce8d45f4656161d3b",
+    "runs/iteration1784-c171-final/child.out": "7abf85498840496ca8225e590e43e7f520e27cc5c1575ffa4d946ffcf6873185",
+    "runs/iteration1784-c171-final/stdout.txt": "ebdc16ce6bf292d278d3259a87928f574dd4ba3178198361ce59c362ece39d96",
+    "runs/iteration1784-c171-final/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/iteration1784-c171-final/pair-removed.json": "93bd39f3b5149aa1c131b826dc76d3de1b8564a863ccd839871fbba1782f643e",
+    "runs/iteration1784-c171-final/pair-refused.json": "93bd39f3b5149aa1c131b826dc76d3de1b8564a863ccd839871fbba1782f643e",
+    "runs/iteration1784-c171-final/pair-rejoined.json": "dffef56963dbdcf897887b95dc911b4e1bacfd876640ab3629cac2011fbfa56e",
+    "runs/iteration1783-c171-observer/observer.py": "ab9462158f1a218b3badff709a25bb51c7554ff1d1a4ec85a1bae8dcf07f3b6d",
+    "runs/iteration1783-c171-observer/api_child.py": "3de474b7a0749d5d5e2341c3d75c85ca8d2382f03a11a6c05d2ff2a3ac7fa428",
+    "runs/iteration1783-c171-observer/manifest.json": "019d31ae1da2b51dbc5c15125bbc55431aff8e48fc0c67e1e73b351d59c71baa",
+    "runs/iteration1777-c171-proof/controls.json": "13b9f39eb7478c79131e5edcedae7c939e0dd6e507b90ed012b34ac1f1863481",
+    "runs/iteration1727-c163-atomic/sink/sitecustomize.py": "75c015dcaa9aba260544a9ed00a432389114706e1725855b810f703b7246b7f0"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C171/task-plan-r3.md",
+      "sha256": "f14a51eec93a677a64018d99acb32ae492f08d01d044c64d7e419fda5955c5b9"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C171/iteration-reports.md",
+      "sha256": "37badbacc894b36ffe6d1cd32fc0f00253a6ac44f80c1b76ddca2f77af50501d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C171/closure.json",
+      "sha256": "eb70e7cf362c26ee7f23497256faa2f2b2f49faba2cc0f6ec811527eb966ddd1"
+    }
+  ],
+  "next_plan_metadata": {
+    "cycle_id": "RE-C172",
+    "revision": 1,
+    "status": "active",
+    "type": "ordinary terminal Save As for independent earned-Hero checkpoint branches",
+    "global_milestone": "G5",
+    "baseline_iteration": 1784,
+    "review_baseline": 1784,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C171-r3.md"
+  },
+  "state_sha256_unchanged": "49507f90a33743fe68f9dbf395b6d0478df1ad33f51947c37c58a668abb77532",
+  "workflow_status_sha256_unchanged": "2d32afcfc9d8f578d033c6a91a7181a40f37696d8112f25c8f733f37c3d83b6f",
+  "limits": [
+    "Snapshot omits full session and persons; no complete final module/source/sink/config identity population.",
+    "Refused pair sampled after exact callable restoration, not separately before restoration.",
+    "Final run drives ordinary loop from in-memory RestoringStdin, not an actual OS stdin pipe.",
+    "New mixed-party candidate test still invokes _apply_party only.",
+    "Writer supported-state guard absent; result semantics and full evaluation inputs unbound.",
+    "Runtime Save/resume disagreement remains INFERENCE, not reproduced by reviewer.",
+    "Final C171 full suite not observed; parent reports81 focused,949 OK/8 skipped from pre-C171 tree."
+  ],
+  "commands_exercised": [
+    "python tools/re_workflow.py status",
+    "offline Python byte/hash/accounting comparison, no product calls"
+  ],
+  "product_tests_build_native_desktop_run": false,
+  "optimization": "UNMEASURED",
+  "recorded_utc": "2026-11-07T10:10:54.260026+00:00"
+}
