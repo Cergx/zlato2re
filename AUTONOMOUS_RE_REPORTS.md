@@ -125,3 +125,21 @@ Iteration1751 recovered the skill enum order from the image; no product change.
 
 **Limits.** String-table order is strong evidence, not a decoded parser mapping. No runtime, no product change, no desktop attempt.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1752, "iteration_id": "Iteration1752", "cycle_id": "RE-C168", "started_utc": "2026-11-07T04:45:51.717735+00:00"} -->
+
+<!-- re-report {"iteration": 1752, "iteration_id": "Iteration1752", "cycle_id": "RE-C168", "outcome": "research-only", "body_sha256": "baef5dd3daabc2a9bdd70b6225def07e4fc0ca6f50dfc52f359fe4c7ed5f267c"} -->
+Iteration1752 bound the object that owns the eligibility inputs; no product change.
+
+**Proxy.** `DAT_12110efc` is a 0x28c-byte per-actor proxy created in `FUN_120c92f8`: operator new at `0x120c93e0`, constructor `FUN_120b3784` at `0x120c93c1`, stored at `0x120c93c9`. The constructor writes vtable `0x12131340` and sets id `+0x14 = -1`.
+
+**Vtable.** `+0x04` `0x120b3990` fetches the character record by id; `+0x0c` `0x120b0278` and `+0x10` `0x120b0690` are the recomputes; `+0x14` `0x120b0fc4`, `+0x18` `0x120b1708`, `+0x1c` `0x120b1bf8`, `+0x20` `0x120b2080`, `+0x24` `0x120b2508`; `+0x58` `0x120b2fb8` is the requirement predicate.
+
+**Selector.** `FUN_1201b034` (body `0x1201b034..0x1201b1c3`, 400 bytes) fetches by id, copies `0x47` dwords to `this+0x50`, then calls vtable `+0xc` and `+0x10`. Its null path zeroes `+0x14..+0xb0` and contains the only direct store to `+0x7c` (`0x1201b0d1`). A capstone scan of `.text` found 165 displacement-`0x7c` memory sites; no store into `+0x7c` appears in the recompute prologues' first 400 bytes, so the 27-entry table is at least initially the copied record dwords 11..37.
+
+**Inputs are runtime state.** The recomputes read the party manager `DAT_12110f28` and iterate its `+0x6dc`/`+0x6e0` 12-byte records (flags byte `+0x8`, value `+0xc`). The predicate therefore consumes proxy fields refreshed from runtime-received character state, not packaged data.
+
+**Consequence.** A calculated fresh-Hero port cannot produce these inputs from packaged sources alone without a new character-sheet producer. Two starts remain; the next one either completes the bounded decode of `0x120b0278`/`0x120b0690` or closes the cycle blocked with this invalidation evidence.
+
+**Limits.** Static only; no runtime, no product change, no desktop attempt. The predicate's identity as the item-requirement check remains the earlier cycle's hypothesis, not a new fact.
+<!-- /re-report -->

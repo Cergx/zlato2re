@@ -1,0 +1,44 @@
+{
+  "iteration": 1752,
+  "cycle_id": "RE-C168",
+  "revision": 3,
+  "kind": "per-actor proxy identity and vtable bound; +0x7c writer narrowed",
+  "recorded_utc": "2026-11-07T04:48:13Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1752
+  },
+  "status": "RESEARCH_ONLY_PROXY_IDENTITY",
+  "outcome": "research-only",
+  "product_change": "none",
+  "measured": {
+    "proxy_singleton": "DAT_12110efc is a per-actor proxy created in FUN_120c92f8: operator new 0x28c at 0x120c93e0, constructor FUN_120b3784 at 0x120c93c1, stored at 0x120c93c9; the constructor sets vtable 0x12131340 and id +0x14 = -1",
+    "proxy_vtable": {
+      "+0x04": "0x120b3990 record fetch by id",
+      "+0x08": "0x120b0248",
+      "+0x0c": "0x120b0278 recompute 1",
+      "+0x10": "0x120b0690 recompute 2",
+      "+0x14": "0x120b0fc4",
+      "+0x18": "0x120b1708",
+      "+0x1c": "0x120b1bf8",
+      "+0x20": "0x120b2080",
+      "+0x24": "0x120b2508",
+      "+0x58": "0x120b2fb8 requirement predicate"
+    },
+    "selector": "FUN_1201b034 body is 0x1201b034..0x1201b1c3 (400 bytes): vtable+4(id), REP MOVSD 0x47 dwords to this+0x50, then vtable+0xc(this) and vtable+0x10(this, this+0x40); on a null record the same function zeroes +0x14..+0xb0 and beyond (the only direct store to +0x7c found, 0x1201b0d1, belongs to that null path)",
+    "writer_scan": "a capstone scan of Client.dll .text for memory operands with displacement 0x7c found 165 sites; the only dword store into the proxy layout at +0x7c is the null-clear at 0x1201b0d1, and no store in the two recompute prologues (0x120b0278, 0x120b0690) appears in their first 400 bytes",
+    "recompute_inputs": "FUN_120b0278 clears the proxy buffer at +0x4c/+0x48 and iterates manager DAT_12110f28 records at +0x6dc (count +0x6e0) with a 12-byte stride (flags byte +0x8, value +0xc); FUN_120b0690 compares the selected id and also reads the manager",
+    "narrowed_conclusion": "on the fetch path the 27-entry table at +0x7c is the copied record dwords 11..37; whether a recompute later overwrites it is not excluded (long bodies, window limited), and the record itself is runtime party state, not packaged data"
+  },
+  "implication": "the predicate inputs are proxy fields refreshed from the party manager, i.e. runtime-received character state; a calculated fresh-Hero port cannot produce them from packaged sources alone without a new character-sheet producer",
+  "next_step": "two starts remain (1753, 1754). Decide whether to attempt the bounded remaining decode (completion of 0x120b0278/0x120b0690 bodies to settle the +0x7c overwrite and the manager record source) or to close the cycle honestly as blocked with the invalidation evidence",
+  "desktop_required_so_far": false,
+  "limits": [
+    "Static only; no runtime, no product change, no desktop attempt.",
+    "The predicate identity as the item-requirement check remains the earlier cycle hypothesis, not a new fact."
+  ],
+  "harness_hashes": {
+    "proxy-ctor.log": "bbe8e0efba69be432bfb06991bffff4042babc77758d88e3af9741077d6d1e67",
+    "recompute2-0x120b0278.log": "0f9560ad7a5ae7d8cca85d752b24611671f279dbe9e41794f21c12b54d8b1d54",
+    "recompute2-0x120b0690.log": "c0e586e5e3c436b4096e34c112d4b652876f323c4aa90f5bf42f17e47fad326c"
+  }
+}
