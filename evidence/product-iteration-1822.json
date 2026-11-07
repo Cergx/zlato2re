@@ -1,0 +1,139 @@
+{
+  "iteration": 1822,
+  "cycle_id": "RE-C177",
+  "revision": 1,
+  "kind": "one joined ordinary child for the person-bound trade preview, its reached source refusal, and a falsified verifier",
+  "recorded_utc": "2026-11-07T21:20:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1822
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "note": "no further product change; this iteration exercises the Iteration1821 preview through the real terminal and proves its reached refusal",
+    "tests": [],
+    "floor": "test_placed_terminal 116 (unchanged)"
+  },
+  "measured": {
+    "child": {
+      "pid": 4712,
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "argv_level": "l2_1",
+      "target": [
+        233,
+        155
+      ],
+      "proof_rows": 13,
+      "previews": 2,
+      "module_rows": 120
+    },
+    "route": {
+      "script": [
+        "4293",
+        "4293",
+        "open",
+        "2661",
+        "save",
+        "open",
+        "4293",
+        "quit"
+      ],
+      "order_note": "a fresh session already has page 11654 open, and a refused close leaves it open, so the second 4293 is the IDENTICAL retry of the first",
+      "pages_rendered": 3,
+      "refusal_texts": [
+        "placed person L2_1.P55_Korchma_Trader1 inventory resource 'inv009_armor_trader' is not packaged",
+        "the progress checkpoint supports only l93_4 at [103, 122] and l10_1 at [210, 125] in RL_5, not l2_1 at [233, 155] in RL_5"
+      ]
+    },
+    "reached_source_refusal": {
+      "injection": "the REAL consumed callable ui_panel.load_sef_inventory_rows is replaced once, for the declared reference only, so PlacedSession._trade_preview receives KeyError",
+      "surfaced_as": "the product's own named refusal, not a crash: 'placed person ... resource 'inv009_armor_trader' is not packaged'",
+      "restoration": "the exact callable is restored inside the read of the identical retry, before the product parses that line; identity verified",
+      "retry_result": "the identical 4293 then yields preview #1",
+      "attempts": 1
+    },
+    "previews": {
+      "count": 2,
+      "person_id": "L2_1.P55_Korchma_Trader1",
+      "resource_member": "scripts\\inventory\\inv009_armor_trader.inv",
+      "rows": 417,
+      "named_rows": 417,
+      "described_rows": 417,
+      "money_rows": 15,
+      "money_raw_tuple": [
+        1,
+        10,
+        100,
+        500,
+        1000
+      ],
+      "money_reference": 812,
+      "identical": true
+    },
+    "no_stale_preview": "the non-trade reply 2661 closes with no request; the next command boundary carries preview_digest null",
+    "file_population": {
+      "declared": [
+        "C:\\re\\zlato2re\\runs\\iteration1822-c177-trade-child\\state.sav.json"
+      ],
+      "observation": "the declared path is absent and identical on every command-before, trade-refused, trade-preview, restored-at-command-read and exit row",
+      "reason": "this level has no progress checkpoint, so Save refuses by name and never writes the file — a verified non-mutation, not a supported Save route"
+    },
+    "pins": {
+      "files": 84,
+      "stability": "all six groups equal before/after"
+    },
+    "desktop_abstention": {
+      "child_attempts": 0,
+      "after_run_positive_control": "the C163 failing sink fired for SetCursorPos in a separate process (exit 0)",
+      "limit": "failing-sink form, not an OS-wide audit"
+    },
+    "verifier": {
+      "path": "runs/iteration1822-c177-trade-child/verify.py",
+      "ok": true,
+      "failures": [],
+      "falsification": {
+        "cases": 13,
+        "script": "runs/iteration1822-c177-trade-child/negative_controls.py",
+        "all_rejected_by_a_targeted_check": true,
+        "checks": {
+          "crash-instead-of-refusal": "refusal_is_named + refusal_names_the_resource",
+          "unlinked-resource": "refusal_reference",
+          "no-restore": "restored_identity",
+          "missing-preview": "two_previews + retry_succeeded_after_restore",
+          "unnamed-rows": "preview_all_named",
+          "wrong-money-tuple": "money_raw_tuple",
+          "quantity-relabelled": "money_name",
+          "stale-preview": "no_stale_preview_after_non_trade",
+          "wrong-resource-member": "preview_member",
+          "file-written": "file_absent",
+          "dead-after-run-guard": "after_run_guard_fires",
+          "child-desktop-attempt": "child_zero_desktop_attempts",
+          "missing-disclaimer": "preview_disclaimer"
+        }
+      }
+    },
+    "defects_found_and_fixed_in_this_iteration": [
+      "the observer re-armed the one-shot restore on EVERY read, so the fault looked restored on unrelated commands; it now arms only where the fault fires",
+      "the observer registered the session only inside the preview hook, so the first command had no command-before row; it now registers at construction",
+      "the first child script assumed a closed boundary at startup and a supported save; both were wrong for l2_1 and were corrected to the product's real behaviour"
+    ]
+  },
+  "change_hashes": {
+    "runs/iteration1822-c177-trade-child/observe/sitecustomize.py": "a87ef54ac938372e6b9961c9c2f3c084759a395c0ce5ee4d8c88700e2946940b",
+    "runs/iteration1822-c177-trade-child/run.py": "9478c990e3c5b17761f929283b2c07b92f00406a1a4d9226d540bea189d64ff7",
+    "runs/iteration1822-c177-trade-child/verify.py": "74773874ee7c917e2b7bcb5d851c9a160cce72023646e5d84efa91865022b4ea",
+    "runs/iteration1822-c177-trade-child/negative_controls.py": "583a713c045dc56ce1184b227d4ce5e44ab8afb4328ddc061eb0079ca4826786",
+    "runs/iteration1822-c177-trade-child/manifest.json": "e44bfbdfd9c1184a3a6887f00e115dae6a26e0f1effecec622a25ed74056e83c",
+    "runs/iteration1822-c177-trade-child/verify.json": "54a51420ee2348395ee0a787beab9d966fc17a5d82df200c44cd40a7d69dc897",
+    "runs/iteration1822-c177-trade-negatives/negatives.json": "ba60bb7bd50faf22ad9c6a08bd337ceae9dfd882b1df4481f9a2734bcc074fe0"
+  },
+  "next_step": "all four C177 acceptance groups now have their measured evidence; the interval has two starts used of four, so either one more hardening start or the scheduled review",
+  "desktop_required": false,
+  "limits": [
+    "PORT_ONLY: the preview is a packaged inventory RESOURCE of the exact placed person; no merchant identity, stock, price, quantity, purchase or sale is claimed or modelled.",
+    "The declared file population is never written because this level has no progress checkpoint; that is a verified non-mutation, not a supported Save route.",
+    "The injected failure replaces one consumed loader for one declared reference; it is not a general source-fault campaign.",
+    "Desktop abstention is the failing-sink form, not an OS-wide I/O audit."
+  ]
+}

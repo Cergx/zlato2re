@@ -23,3 +23,23 @@ Iteration1821 acquired one exact offered trade chain and shipped its person-boun
 
 **Limits.** PORT_ONLY: a packaged inventory RESOURCE of the exact person, never merchant identity, stock, price or quantity; numeric tuples stay raw; no native trade window, admission or transaction.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1822, "iteration_id": "Iteration1822", "cycle_id": "RE-C177", "started_utc": "2026-11-07T20:55:06.206163+00:00"} -->
+
+<!-- re-report {"iteration": 1822, "iteration_id": "Iteration1822", "cycle_id": "RE-C177", "outcome": "partial", "body_sha256": "16517a3b5351542f6a730a1689ce5ed6f1e9a9bff5a86449a520caabe78b1b74"} -->
+Iteration1822 proved the person-bound trade preview through one joined ordinary child and hardened its verifier.
+
+**Route.** Real `python -m replay.placed_terminal --level l2_1 --x 233 --y 155`: a fresh session already has page 11654 open, so `4293` is the offered trade close; the second `4293` is the IDENTICAL retry; then `open`, `2661` (the non-trade reply), `save`, `open`, `4293`, `quit`. PID4712 exits 0 with empty stderr and 13 proof rows.
+
+**Reached refusal.** The one-shot fault replaces the REAL consumed `ui_panel.load_sef_inventory_rows` for the declared reference only, so `_trade_preview` receives `KeyError`; the product converts it to its own named refusal — «placed person L2_1.P55_Korchma_Trader1 inventory resource 'inv009_armor_trader' is not packaged» — not a crash. The exact callable is restored inside the read of the identical retry, verified by identity, and that retry yields preview #1.
+
+**Preview.** Two identical previews: `scripts\inventory\inv009_armor_trader.inv`, 417 rows, all 417 named and described from the packaged tables, 15 `MON_1_0_1`/812 «Деньги» rows keeping their raw tuple `[1,10,100,500,1000]`. The non-trade reply closes with no request and the next command boundary shows `preview_digest` null, so no preview migrates.
+
+**Files.** The declared checkpoint path is absent and identical on every command-before, refusal, preview, restoration and exit row, because this level has no progress checkpoint: Save refuses by name. That is a verified non-mutation, not a supported Save route.
+
+**Delivery.** Six pin groups (84 files) stable; observer and C163 sink digests match; zero child desktop attempts with a live after-run failing-sink control. `verify.py` passes and 13 isolated mutations are each rejected by the targeted check, so the verifier can fail.
+
+**Defects fixed here.** The observer re-armed its one-shot restore on every read and registered the session only inside the preview hook; the first child script also assumed a closed boundary and a supported save. All three are corrected and recorded.
+
+**Next.** All four C177 groups now have measured evidence; two of four interval starts are used.
+<!-- /re-report -->
