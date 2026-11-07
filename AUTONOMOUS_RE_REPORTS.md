@@ -1,8 +1,8 @@
-<!-- re-reports {"cycle_id":"RE-C173","revision":3,"review_baseline":1800,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C173","revision":4,"review_baseline":1803,"N":1} -->
 
 # Active autonomous RE iteration reports
 
-RE-C173r3/G2/N4; baseline1794/review1800; preserved cycle6/10 (six canonical PARTIAL1795–1800), new interval0/4,next1801/review by1804; final four ceiling starts, not compulsory phases. SAME ordinary terminal current-page ordinal selection outcome/all four original acceptance groups. Review reviews/review-RE-C173-r2.md: revise_approach, acceptance_met:false/cycle_closed:false; groups1/2 supported, full3/4 incomplete. r2 plan/full reports/owner snapshots/audit/disposition archived verbatim BEFORE edits under reviews/archive/RE-C173/. Parent verifies authentic bridge/verify-revision, aligns STATE and applies revise NOT activate. No reset, cycle close or reporter; all start/report bodies below unchanged.1798/1800 real reached publication faults, immediate scoped objects, exact callable identity and accepted once-only effects supported. Restoration STILL occurs inside retry _publish AFTER parsing/evaluation; both resource manifests bind only four initial commander inputs, not whole route/owner sources.1799 recomputes that subset, not completeness. Repair timing and whole-route finite input observation together before next acquisition; include missing-argument choose. No new RE until verified revision.
+RE-C173r4/G2/N1; baseline1794/review1803; preserved cycle9/10 (nine canonical PARTIAL1795–1803), new interval0/1,next1804/review at1804; final ONE ceiling start. SAME ordinary ordinal-selection outcome/all FOUR original acceptance groups. Review reviews/review-RE-C173-r3.md: revise_approach,acceptance_met:false,cycle_closed:false. Mapping/progression and pre-command exact-callable recovery supported; full3/4 incomplete: corrected child lacks no-page ordinal; loose trace misses pathlib/io saves/config;23 fields omit full evaluation input/cache identities and complete pre/post stability.1486 means unique pak/member keys,not invocation count; four loose rows duplicate archives. r3 plan/FULL reports/owner snapshots/audit/disposition archived verbatim BEFORE edits under reviews/archive/RE-C173/. Parent verifies authentic bridge/verify-revision,aligns STATE and applies revise NOT activate. No reset/close/reporter; all starts/report bodies below unchanged. One integrated remaining input-population/no-page capture,not another subset/hash/test-floor start. At10 close honestly/reselect.
 
 C172 CLOSED PARTIAL finalr3: TEN starts1785–1794,nine canonical PARTIAL and RESEARCH-ONLY1789,final interval4/4,zero unused starts. Verbatim final plan/full reports archived and hashes verified BEFORE reset under reviews/archive/RE-C172/. Review reviews/review-RE-C172-r3.md accepts guarded ordinary Save As, one earned writer/Loads and distinct continuation; full original consumer/state-file/recovery/attribution groups2/3/4 remain partial.1794 fails before product save and flips a flag without restoring callable; no reached atomic-writer proof.1793 selected post-success snapshots and installed sink do not establish full pairs/identity/blanket desktop abstention. Canonical report bodies unchanged; default owns factual STATE/evidence corrections.
 
@@ -150,4 +150,20 @@ Iteration1803 joined the retained independent controls to the verified capture a
 **Next.** All four acceptance groups are addressed; this achieved-outcome early review at interval 3/4 hands the disposition to the review by 1804.
 
 **Limits.** Controls are the retained independent harness with one intercepted attempt per case; the sink identity is matched to the capture.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1804, "iteration_id": "Iteration1804", "cycle_id": "RE-C173", "started_utc": "2026-11-07T13:01:20.044247+00:00"} -->
+
+<!-- re-report {"iteration": 1804, "iteration_id": "Iteration1804", "cycle_id": "RE-C173", "outcome": "partial", "body_sha256": "8c98d04bd7ab56fc388cac35ce86e5aab7314cd6738c5849ca4aab333b37e78f"} -->
+Iteration1804 ran the final connected acquisition and reached the cycle ceiling (10/10).
+
+**Full input population.** `io.open` tracing now covers pathlib `read_bytes`/`read_text`: the capture records **14 file reads** — the four pak archives and all ten save slots — plus `local/host.json` config reads (config read before the first pak) and an **ordered 3,708-call log** alongside 1,487 pak member reads.
+
+**Fields and chain.** The snapshot carries the full `session.session` evaluation input with an `evaluation_digest` stable across refused/nested/restored; the **joined no-page `choose 1` after an ordinary dismiss** leaves state unchanged and then reopens to 7741; the publication refusal/restoration chain restores the exact callable at `readline` (`restored_identity=True`).
+
+**Stability and controls.** Pre/post product code, pak, sink, config and observer digests are unchanged; the retained 11 controls run in the same capture (`all_guarded`, one attempt each). Independent verification passes (1,487 pak reads, 14 file reads, 3,708 ordered calls).
+
+**Ceiling.** This is start **10/10**: no further C173 start is allowed; the review decides honest closure (partial if not fully met) and the next useful task.
+
+**Limits.** Fault injection and observation are harness-side; the refusal is reached inside the real product `_publish`, and restoration happens before the retry token is parsed.
 <!-- /re-report -->

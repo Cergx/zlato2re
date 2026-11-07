@@ -1,0 +1,124 @@
+{
+  "iteration": 1804,
+  "cycle_id": "RE-C173",
+  "revision": 4,
+  "kind": "final connected acquisition: pathlib/io config+save reads, ordered call log, full evaluation snapshot, pre/post stability, same-capture controls and the joined no-page refusal",
+  "recorded_utc": "2026-11-07T13:02:31Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1804
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "measured": {
+    "child": {
+      "pid": 19660,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-m",
+        "replay.placed_terminal",
+        "--level",
+        "l10_1",
+        "--x",
+        "210",
+        "--y",
+        "125"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "environment": {
+        "PYTHONPATH": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\observe",
+        "CLI_MODULES_LOG": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\modules.json",
+        "CLI_RESOURCES_LOG": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\resources.json",
+        "CLI_INPUTS_LOG": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\inputs.json",
+        "CLI_PROOF_LOG": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\proof.jsonl",
+        "CLI_FAULT_PAGE": "7750",
+        "ATOMIC_DESKTOP_LOG": "C:\\re\\zlato2re\\runs\\iteration1804-c173-final\\attempts.log"
+      },
+      "stdin": {
+        "bytes": 200,
+        "sha256": "c3ecb03831e2efe6f81e446c1eefeda24b280e281b6ff257ddfe1c25b2f754f2"
+      },
+      "stdout": {
+        "bytes": 6924,
+        "sha256": "ce21cbed4120db9ec8c247b04daac5331cda4d40c1d08eee03f97d004f92d8a8"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "attempt_log_created": false,
+      "checkpoint_files": []
+    },
+    "inputs": {
+      "pak_members": 1487,
+      "file_reads": [
+        "C:\\re\\zlato2game\\Data\\items.pak",
+        "C:\\re\\zlato2game\\Data\\levels.pak",
+        "C:\\re\\zlato2game\\Data\\scripts.pak",
+        "C:\\re\\zlato2game\\Data\\sdb.pak",
+        "C:\\re\\zlato2game\\Saves\\slot0.sav",
+        "C:\\re\\zlato2game\\Saves\\slot1.sav",
+        "C:\\re\\zlato2game\\Saves\\slot2.sav",
+        "C:\\re\\zlato2game\\Saves\\slot3.sav",
+        "C:\\re\\zlato2game\\Saves\\slot4.sav",
+        "C:\\re\\zlato2game\\Saves\\slot5.sav",
+        "C:\\re\\zlato2game\\Saves\\slot6.sav",
+        "C:\\re\\zlato2game\\Saves\\slot7.sav",
+        "C:\\re\\zlato2game\\Saves\\slot8.sav",
+        "C:\\re\\zlato2game\\Saves\\slot9.sav"
+      ],
+      "ordered_calls": 3708,
+      "config_read_before_pak": true,
+      "note": "io.open tracing covers pathlib read_bytes/read_text; ten save slots and local/host.json are now recorded"
+    },
+    "chain": {
+      "refused_equals_nested": true,
+      "nested_unchanged": true,
+      "restored_identity": true,
+      "restored_command": "choose 1",
+      "restored_equals_refused": true,
+      "evaluation_digest_stable": true,
+      "no_page_unchanged": true
+    },
+    "stability": {
+      "product_code_unchanged": true,
+      "paks_unchanged": true,
+      "sink_unchanged": true,
+      "config_unchanged": true,
+      "observer_unchanged": true
+    },
+    "controls": {
+      "all_guarded": true,
+      "one_independent_attempt_per_control": true
+    },
+    "route": {
+      "money_995": 1,
+      "agent_effect_once": true,
+      "exit_zero": true,
+      "stderr_bytes": 0,
+      "sink_installed": true
+    },
+    "verification": {
+      "ok": true,
+      "failures": [],
+      "pak_reads": 1487,
+      "file_reads": 14,
+      "calls": 3708
+    }
+  },
+  "change_hashes": {
+    "runs/iteration1804-c173-final/observe/sitecustomize.py": "3440562d90adc4575cf57f38017d9bea4bfc32853812361ce2b40044aa3708e1",
+    "runs/iteration1804-c173-final/run.py": "1c1618bad5c1e2303918f04f533fb671e95117895c31bf355420260d749a5549",
+    "runs/iteration1804-c173-final/verify.py": "c7cf11a403f437267c5dd625470d88dde58bd0801932ba1cbb0227a449e3b8b0",
+    "runs/iteration1804-c173-final/manifest.json": "32034daeceecf2a7dec9bee367904f53f140127e07a838e064fe8b994e2c306a",
+    "runs/iteration1804-c173-final/verify.json": "def92657a6a91dd6cf2436979a829cd4f6d2386ad5ebefc040fe9d507953ef78",
+    "runs/iteration1804-c173-final/inputs.json": "30af3b899bf88a781d4e1079b05f20abff6f2384035752004d2e77fbd867c2e7",
+    "runs/iteration1804-c173-final/controls.json": "d63f4f837b7eab97042ac9438c224d32f25f8dc37bca084e6e0f1937cb152f7d"
+  },
+  "next_step": "this is the tenth unique substantive start of C173; only honest closure and reselection are permitted at the ceiling",
+  "desktop_required": false,
+  "limits": [
+    "Fault injection and observation are harness-side; the refusal is reached inside the real product _publish and restoration happens at the stdin readline boundary before the retry token is parsed."
+  ]
+}
