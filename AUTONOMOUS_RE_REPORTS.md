@@ -39,3 +39,21 @@ Iteration1786 proved the earned-branch matrix through the ordinary CLI.
 
 **Limits.** PORT_ONLY earned owner/journey branches; no native save or world claim.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1787, "iteration_id": "Iteration1787", "cycle_id": "RE-C172", "started_utc": "2026-11-07T10:45:52.145141+00:00"} -->
+
+<!-- re-report {"iteration": 1787, "iteration_id": "Iteration1787", "cycle_id": "RE-C172", "outcome": "partial", "body_sha256": "578d1206b9303acc785b5a598c709a5688fd7fcdc776daa0d0eec84631846e41"} -->
+Iteration1787 proved the distinct-reader continuation and the same-loop writer recovery; the interval is now 3/3 spent.
+
+**Continuation.** A distinct ordinary CLI reader loaded **A** (money 1000), performed the authored `travel L10_2 → speaker 158 283 → 7742` and saved **D = 2056 bytes whose SHA-256 equals B** (`b7cdbc…`); A and B stayed byte-unchanged.
+
+**Writer failure.** A real product-API child (ordinary `run` loop, real process, zero sink attempts) resumed A and wrapped the owner checkpoint writer to fail once: one named refusal, the pre-save state equals the refusal state, **D2 is absent** at the refusal, and the exact callable was restored **before** the identical retry, which wrote **D2 = 1583 bytes equal to A** and adopted it. A and B unchanged, empty stderr.
+
+**Refusal pairs.** Active-page save, corrupt load and outside-project save each leave the whole transition snapshot and the existing A bytes identical and create no destination file.
+
+**Verification.** `tests/test_placed_terminal.py` runs **87 tests OK** (floor 85→87; duplicate test blocks introduced by a replace-all were removed).
+
+**Next.** The interval is 3/3 spent; the mandatory review is due.
+
+**Limits.** The writer-failure child uses the product session API driven by the ordinary run loop, since the CLI cannot inject a fault without modifying product code.
+<!-- /re-report -->

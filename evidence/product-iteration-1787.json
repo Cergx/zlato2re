@@ -1,0 +1,54 @@
+{
+  "iteration": 1787,
+  "cycle_id": "RE-C172",
+  "revision": 1,
+  "kind": "distinct-reader authored continuation, observed refusals and the same-loop owner-writer failure recovery",
+  "recorded_utc": "2026-11-07T10:52:43Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1787
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "measured": {
+    "reader_continuation": {
+      "exit": 0,
+      "refusals": 0,
+      "loaded": "A (money 1000)",
+      "authored": "travel L10_2, speaker 158 283, 7742",
+      "saved_bytes": 2056,
+      "saved_sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9",
+      "equals_B": true,
+      "A_unchanged": true,
+      "stderr_bytes": 0
+    },
+    "writer_failure": {
+      "pid": 19584,
+      "refusals": 1,
+      "restored": true,
+      "restored_before_retry": true,
+      "refusal_state_equals_pre_save": true,
+      "d2_after_refusal": null,
+      "d2": {
+        "bytes": 1583,
+        "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+      },
+      "a_unchanged": true,
+      "b_unchanged": true,
+      "checkpoint_path": "C:\\re\\zlato2re\\runs\\iteration1787-c172-reader\\D2.json",
+      "owner_money": 1000
+    },
+    "refusal_pairs": "test_refusals_keep_the_live_state_and_existing_files_identical: active-page save, corrupt load and outside-project save each leave the whole transition snapshot and the existing A bytes identical and create no destination file",
+    "focused_suite": "tests/test_placed_terminal.py 87 tests OK (floor 85 -> 87)"
+  },
+  "change_hashes": {
+    "tests/test_placed_terminal.py": "16bc4755c31a732ddba91a3168da2edbd511ce809a795e45b6189483f7305b58",
+    "tests/run_all.py": "04dfb4ed4138b2f9ba1ffc10ffb1221c7bd91ab768c52f2f3b3831d5d4767b3c",
+    "runs/iteration1787-c172-reader/fault_child.py": "aa28ab9012f5aa924b2140e27e7fe9ada1363138794f1a607ee381bf3f48d03c",
+    "runs/iteration1787-c172-reader/manifest.json": "127794a1280040d398565163d83215b9da4574541e9f910890eb5e9f6ce43093"
+  },
+  "next_step": "the interval is 3/3 spent; the mandatory review decides the disposition",
+  "desktop_required": false,
+  "limits": [
+    "The writer-failure child is a real process using the product session API driven by the ordinary run loop (the CLI cannot inject a fault without modifying product code); zero sink attempts, empty stderr."
+  ]
+}

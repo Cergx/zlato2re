@@ -2048,6 +2048,107 @@ else:
             with open(b, 'rb') as stream:
                 self.assertEqual(stream.read(), b_bytes)
 
+    def test_an_injected_owner_writer_failure_refuses_and_the_retry_succeeds(self):
+        import tempfile
+        import placed_checkpoint
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            a = os.path.join(base, 'A.json')
+            d2 = os.path.join(base, 'D2.json')
+            writer = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            writer.run(stdin=io.StringIO('7629\ndismiss\nsave %s\nquit\n' % a),
+                       stdout=io.StringIO())
+            with open(a, 'rb') as stream:
+                a_bytes = stream.read()
+
+            session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            session.resume(a)
+            original = placed_checkpoint.save_owner_checkpoint
+
+            def failing(*args, **kwargs):
+                raise OSError('injected checkpoint writer failure')
+
+            placed_checkpoint.save_owner_checkpoint = failing
+            state = {}
+            watch = Watch(state) if 'Watch' in globals() else None
+
+            class RefusalWatch(io.StringIO):
+                def write(self, data):
+                    if 'Refused:' in data and 'state unchanged' in data:
+                        state['refused'] = True
+                    return super().write(data)
+
+            class RestoringStdin(io.StringIO):
+                def __init__(self, script):
+                    super().__init__(script)
+                    self.restored = False
+
+                def readline(self, *args):
+                    if state.get('refused') and not self.restored:
+                        state['refusal_state'] = _transition_snapshot(session)
+                        state['d2_absent'] = not os.path.exists(d2)
+                        placed_checkpoint.save_owner_checkpoint = original
+                        self.restored = placed_checkpoint.save_owner_checkpoint is original
+                    line = super().readline(*args)
+                    if line.startswith('save ') and 'pre_save' not in state:
+                        state['pre_save'] = _transition_snapshot(session)
+                    return line
+
+            out = RefusalWatch()
+            stdin = RestoringStdin('dismiss\nsave %s\nsave %s\nquit\n' % (d2, d2))
+            try:
+                code = session.run(stdin=stdin, stdout=out)
+            finally:
+                placed_checkpoint.save_owner_checkpoint = original
+            self.assertEqual(code, 0)
+            self.assertEqual(out.getvalue().count('Refused:'), 1)
+            self.assertTrue(stdin.restored)
+            self.assertTrue(state['d2_absent'])
+            self.assertEqual(state['refusal_state'], state['pre_save'])
+            with open(d2, 'rb') as stream:
+                self.assertEqual(stream.read(), a_bytes)
+            self.assertEqual(session.checkpoint_path, d2)
+
+    def test_refusals_keep_the_live_state_and_existing_files_identical(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            a = os.path.join(base, 'A.json')
+            writer = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            writer.run(stdin=io.StringIO('7629\ndismiss\nsave %s\nquit\n' % a),
+                       stdout=io.StringIO())
+            with open(a, 'rb') as stream:
+                a_bytes = stream.read()
+
+            session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            session.resume(a)
+            session.open()
+            before = _transition_snapshot(session)
+            active = os.path.join(base, 'active.json')
+            with self.assertRaises(PlacedSessionRefused):
+                session.save(active)
+            self.assertEqual(_transition_snapshot(session), before)
+            self.assertFalse(os.path.exists(active))
+            with open(a, 'rb') as stream:
+                self.assertEqual(stream.read(), a_bytes)
+
+            session.dismiss()
+            corrupt = os.path.join(base, 'corrupt.json')
+            with open(corrupt, 'wb') as stream:
+                stream.write(b'{bad')
+            closed = _transition_snapshot(session)
+            with self.assertRaises(Exception):
+                session.resume(corrupt)
+            self.assertEqual(_transition_snapshot(session), closed)
+            with open(a, 'rb') as stream:
+                self.assertEqual(stream.read(), a_bytes)
+
+            outside = os.path.join(ROOT, '..', 'escape.json')
+            with self.assertRaises((PlacedSessionRefused, ValueError)):
+                session.save(outside)
+            self.assertEqual(_transition_snapshot(session), closed)
+            self.assertFalse(os.path.exists(os.path.abspath(outside)))
+
     def test_save_as_keeps_earlier_branches_and_load_adopts(self):
         import tempfile
 
