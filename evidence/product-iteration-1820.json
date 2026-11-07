@@ -134,7 +134,7 @@
       "ok": true,
       "failures": [],
       "falsification": {
-        "cases": 14,
+        "cases": 15,
         "all_rejected_by_targeted_check": true,
         "no_tracebacks": true,
         "checks": {
@@ -154,8 +154,15 @@
           "hidden-malformed-refusal": "malformed_refusal_in_stdout + stream:stdout"
         },
         "artifact": "runs/iteration1820-c176-verifier-negatives/negatives.json",
-        "note": "each case perturbs exactly one property of a self-consistent copy whose recorded absolute paths are rewritten to that copy; inputs/modules/proof digest noise is expected because the copy no longer matches the manifest raw-stream pins"
-      }
+        "note": "each case perturbs exactly one property of a self-consistent copy whose recorded absolute paths are rewritten to that copy; digest noise from the mutated copy is filtered from the targeted set, never from the verifier run",
+        "controls_script": "runs/iteration1820-c176-complete-pairs/negative_controls.py",
+        "expected_check_per_case": true
+      },
+      "extra_checks": [
+        "reads_evaluator_free: no product-evaluation row may sit between a `party` command and its readout",
+        "page_sequence: the exact rendered page order is pinned",
+        "refusals_named: the exact three refusal texts are pinned in stdout"
+      ]
     },
     "focused_suite": "seven selected ally-order regressions: 7 tests OK, 0 skipped, source digests unchanged (runs/iteration1820-c176-focused.json)",
     "full_module": "python -B -m unittest tests.test_placed_terminal: Ran 113 tests in 279.675s, OK (parent run on the committed tree; not a reviewer rerun and not a whole-suite certification)",
@@ -190,13 +197,14 @@
     "replay/placed_session.py": "babf0a1e24b6984fcb97bf524c4cb9b01a1d4646be4606dfb1998c154c183287",
     "runs/iteration1820-c176-complete-pairs/observe/sitecustomize.py": "2cb070d047ae74f8387c1e8aa4c19452cec6f51f815a6cd9778680d0399f3c6c",
     "runs/iteration1820-c176-complete-pairs/run.py": "d32bd66a71afbf1969e9fd977f163766e24dd040713c0c229494811cdd90bc5a",
-    "runs/iteration1820-c176-complete-pairs/verify.py": "40d23a1d4cb24626afe3b6a98082cd77dca4ff7cece922eb784fdf9027f268ef",
+    "runs/iteration1820-c176-complete-pairs/verify.py": "00b057820c7d11c379bbef932ee0de5cdf55197514a8a917bd9a1c03c74a0265",
     "runs/iteration1820-c176-complete-pairs/manifest.json": "0979c17ca06e2bc9713b819e489ae8558b117b0e94b6ef5053b5faa30f8254c9",
     "runs/iteration1820-c176-complete-pairs/verify.json": "7148e7a16d7b8647c2afb5921c75685aa504cfb684f3551a48f7d0d326a8916d",
     "runs/iteration1820-c176-complete-pairs/state.sav.json": "0c7f284d50240743ee91fa76127623d2a925dbd3bfbe58ba472b63dde452168f",
     "runs/iteration1820-c176-predicate-proof-v2.json": "abe115fdfac629c333531674ed7c40f3ef06fd03daf55cdf96c25a8a4bb09f76",
     "runs/iteration1820-c176-focused.json": "900d1861fe4fc2ef675faa7d81d5ba5d380fc99c6e657d935afff473601c3ba7",
-    "runs/iteration1820-c176-verifier-negatives/negatives.json": "459236485d7054165bba438a213a958a628e0e32001a72359e2f652572b94610"
+    "runs/iteration1820-c176-verifier-negatives/negatives.json": "96ff7510d6efa12269cadf2c88afe74ec3872c2405edfe1ea5d670e1981d3c49",
+    "runs/iteration1820-c176-complete-pairs/negative_controls.py": "13975fe4ce0192dfe10ffa4672c56ef1d1a2b84518cdf5bb9091a34a38821738"
   },
   "next_step": "achieved outcome for groups 1/3: actual builder and both failure edges now exercised, one path-keyed population joined to one consumer; request the early review",
   "desktop_required": false,
