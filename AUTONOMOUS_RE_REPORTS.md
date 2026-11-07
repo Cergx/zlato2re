@@ -25,3 +25,19 @@ Iteration 1826 was C179's required-input acquisition step: before any row become
 
 Recorded honestly as research-only with no native parity claim. The bounded result is that C179's outcome is not yet reachable and that the next step must bind the panel's read of the SEF inventory resource and the price derivation from source, not from the numeric-ratio observation.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1827, "iteration_id": "Iteration1827", "cycle_id": "RE-C179", "started_utc": "2026-11-07T21:47:30.937365+00:00"} -->
+
+<!-- re-report {"iteration": 1827, "iteration_id": "Iteration1827", "cycle_id": "RE-C179", "outcome": "research-only", "body_sha256": "e550ce581cb48957b668e38065fe619a5f8506a48ec1233e81e025eadf20d3ac"} -->
+Iteration 1827 bound the native trade-panel receiver statically, through the existing analysed Ghidra project rather than a fresh analysis pass.
+
+**The receiver is an activation path, not a stock or pricing path.** `FUN_14041558` is 70 bytes at `[[14041558, 1404159d]]` and does three things: it guards on `FUN_14038c6c(-1)`; it calls `FUN_14028404(DAT_14088dc4, *(int *)(DAT_14088de8 + 0x2d4), *(uint *)(DAT_14088de8 + 0x2d8))`; and it sets `*(undefined4 *)(DAT_14088de8 + 0x5528) = 1`. It reads no inventory, no quantity and no price.
+
+**Its helper resolves ids through bitmap-validated maps.** `FUN_14028404(this, param_1, param_2)` walks the object list at `this+0x1cf4` (count `+0x1cfc`, validity bitmap `+0x1cf8`), selects the object whose first dword equals `param_1` — a lookup **by id** — writes state 3 and `param_2` into slots `[300..303]` when empty, and separately bounds `param_2` against `this+0x256c` while testing the bitmap at `**(this+0x2564+0x4)`-style indexing to pick an entry by index. It activates and annotates an object; it does not project a merchant inventory.
+
+**A prior mental model was wrong and is corrected.** `evidence/product-iteration-786.json` describes the add callback as looking up a "mapped item container" and passing `DAT_14089748`/`DAT_14089750`. The measured store forms are indexed: `MOV dword ptr [EDX + EBP*0x2 + 0x14089740], EAX`, `FIST dword ptr [EBP + EDX*0x2 + 0x14089740]`, `MOV dword ptr [ESI*0x8 + 0x14089740], EDX`. Those globals are **script-variable arrays indexed by id**, not one container object. The receiver result stands, but the earlier phrasing would have sent the next step into the wrong structure.
+
+**Consequence for C179.** The Server-side receiver cannot supply stock projection, availability, quantity, price derivation, the funds test or the debit order. That chain must be bound elsewhere — most plausibly the client-side trade window or a dedicated inventory-resource loader — before any row becomes buyable. This is a route hypothesis, stated as such, not a measurement.
+
+Nothing was implemented; the floor stays 116. Limits: static decompilation only, with Ghidra's known overlapping-global alias caveat, so offsets are reported as decompiled rather than re-derived from the byte stream, and no native parity is claimed.
+<!-- /re-report -->

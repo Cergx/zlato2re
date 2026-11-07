@@ -1,0 +1,59 @@
+{
+  "iteration": 1827,
+  "cycle_id": "RE-C179",
+  "revision": 1,
+  "kind": "native static binding of the trade-panel receiver; stock and price are not in this chain",
+  "recorded_utc": "2026-11-07T22:15:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1827
+  },
+  "status": "REPORTED",
+  "outcome": "research-only",
+  "method": "Ghidra headless re-query of the existing analysed project srv_p3 (`-process Server.dll -noanalysis`), DispatchDump.java and GlobalDataRefs.java",
+  "measured": {
+    "receiver_0x14041558": {
+      "body": "[[14041558, 1404159d]], 70 bytes",
+      "decompiled": [
+        "iVar1 = FUN_14038c6c(-1)",
+        "if (iVar1 == 0) return _DAT_140914b0;",
+        "FUN_14028404(DAT_14088dc4, *(int *)(DAT_14088de8 + 0x2d4), *(uint *)(DAT_14088de8 + 0x2d8));",
+        "*(undefined4 *)(DAT_14088de8 + 0x5528) = 1;"
+      ],
+      "reading": "the receiver guards on FUN_14038c6c(-1), then calls FUN_14028404 with the global object's +0x2d4 and +0x2d8 fields, then sets +0x5528 = 1. It reads no inventory, no quantity and no price.",
+      "what_it_therefore_is": "an actor-activation plus panel-open path, not a stock or pricing path"
+    },
+    "helper_0x14028404": {
+      "signature": "void __thiscall FUN_14028404(void *this, int param_1, uint param_2)",
+      "structure": [
+        "walks the object list at this+0x1cf4 with count at this+0x1cfc and a validity bitmap at this+0x1cf8",
+        "selects the object whose first dword equals param_1, i.e. a lookup BY ID",
+        "writes object slots piVar1[300..303] with state 3 and param_2 when the slot is empty",
+        "bounds param_2 against this+0x256c and tests the bitmap at **(this+0x2568) to index the array at this+0x2564",
+        "sets piVar1[0x135] = -1 when the resolved entry is 0"
+      ],
+      "reading": "two bitmap-validated id/index maps: one resolves the actor by id, the other resolves an entry by index. The helper activates and annotates an object; it does not project a merchant inventory."
+    },
+    "correction_of_prior_wording": {
+      "globals": ["DAT_14089740", "DAT_14089748", "DAT_14089750"],
+      "prior_evidence_said": "evidence/product-iteration-786.json describes the add callback as looking up a 'mapped item container' using the object's +0x0C value and calling FUN_1404CD28(container, DAT_14089748, DAT_14089750)",
+      "measured_here": "FUN_14038fa8 writes these addresses with INDEXED forms: `MOV dword ptr [EDX + EBP*0x2 + 0x14089740], EAX`, `FIST dword ptr [EBP + EDX*0x2 + 0x14089740]`, `MOV dword ptr [ESI*0x8 + 0x14089740], EDX`. They are global ARRAYS indexed by a script/variable id, not a single container object.",
+      "consequence": "the earlier 'trade container' phrasing is imprecise; these are indexed script-variable storage tables. This does not change the receiver result above but it removes a wrong mental model from the route."
+    },
+    "not_found_in_this_chain": [
+      "any read of the SEF inventory resource from the receiver or its helper",
+      "row projection or availability rule",
+      "quantity semantics",
+      "price derivation or its inputs",
+      "the Hero funds test",
+      "transfer/debit order"
+    ]
+  },
+  "route_consequence": "the Server-side trade-panel receiver is an activation path, so the stock/price/funds chain that C179 needs must be bound elsewhere — most plausibly the client-side trade window or a dedicated inventory-resource loader — before any row may become buyable. Nothing was implemented; the floor stays 116.",
+  "limits": [
+    "Static decompilation only; no runtime tracing and no native parity claim.",
+    "The function bodies are quoted from Ghidra output with its known overlapping-global alias warning; offsets are reported as decompiled, not re-derived from the byte stream.",
+    "The 'most plausibly client-side' statement is a route hypothesis, not a measurement."
+  ],
+  "change_hashes": {},
+  "desktop_required": false
+}
