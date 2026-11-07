@@ -2147,7 +2147,11 @@ native-backed `party.AllyPolicyState` model. `party` shows each member's stored
 zero and one remain distinct; nothing is recomputed from the roster, and no native
 combat/target/LIFE decision is claimed. Unknown members or policies refuse the whole
 transition. A checkpoint save refuses while stored ally orders exist (the schema
-does not represent them), and restart discards them while keeping the checkpoint
+does not represent them), and loading a checkpoint now refuses on exactly the same
+ground and before the file is read: otherwise a checkpoint that never held orders
+would install a replacement world state beside orders it cannot describe. Both
+refusals name stored ally orders and leave the live state, the identity and the
+checkpoint bytes untouched. Restart discards the orders while keeping the checkpoint
 path and bytes.
 
 ### Reading the live party

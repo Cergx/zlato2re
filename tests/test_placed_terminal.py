@@ -2606,6 +2606,46 @@ else:
                 {'command_id': 0x0400000A, 'person': 'L10.P540_Turbernian_Commander',
                  'policy': 'CMD_ALLY_ALL_TARGET'},)})
 
+    def test_stored_ally_orders_block_checkpoint_load_like_save(self):
+        """Load refuses on the same ground as Save, before reading the file."""
+
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        session.open()
+        session.dismiss()
+        with tempfile.TemporaryDirectory(dir=os.path.join(
+                os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'runs')) as tmp:
+            path = os.path.join(tmp, 'clean.sav.json')
+            session.save(path)
+            stored_bytes = open(path, 'rb').read()
+
+            ordered = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            ordered.open()
+            ordered.choose(4391)
+            ordered.choose(4462)
+            ordered.choose(568)
+            if ordered.view is not None:
+                ordered.dismiss()
+            self.assertTrue(ordered.policy_state.has_orders())
+            stored = ordered.policy_state.stored()
+            level, target = ordered.level, ordered.target
+
+            with self.assertRaises(PlacedSessionRefused) as caught:
+                ordered.resume(path)
+            self.assertIn('stored ally orders', str(caught.exception))
+            # Nothing was read or installed: live orders and identity are unchanged.
+            self.assertEqual(ordered.policy_state.stored(), stored)
+            self.assertEqual((ordered.level, ordered.target), (level, target))
+            self.assertFalse(ordered.resumed)
+            self.assertEqual(open(path, 'rb').read(), stored_bytes)
+
+            # Positive control: clearing the orders makes the same file loadable.
+            ordered.restart()
+            self.assertFalse(ordered.policy_state.has_orders())
+            if ordered.view is not None:
+                ordered.dismiss()
+            ordered.resume(path)
+            self.assertTrue(ordered.resumed)
+
     def test_stored_ally_orders_block_checkpoint_save_and_restart_clears(self):
         session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
         session.open()

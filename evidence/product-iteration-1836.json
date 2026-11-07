@@ -1,0 +1,62 @@
+{
+  "iteration": 1836,
+  "cycle_id": "RE-C180",
+  "revision": 1,
+  "kind": "reproduced and repaired the Load/Save asymmetry for unrepresentable ally orders",
+  "recorded_utc": "2026-11-08T01:05:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1836
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "file": "replay/placed_session.py",
+    "change": "PlacedSession.resume now refuses before reading the payload when live ally orders exist, mirroring PlacedSession.save",
+    "guard_added": [
+      "if self.policy_state.has_orders():",
+      "    raise PlacedSessionRefused('the checkpoint schema does not represent stored ally orders')"
+    ],
+    "placement": "after the existing quest_requests guard and BEFORE placed_checkpoint.read_payload(path), so nothing is decoded or installed",
+    "tests": [
+      "tests/test_placed_terminal.py::test_stored_ally_orders_block_checkpoint_load_like_save"
+    ],
+    "floor": "tests/run_all.py test_placed_terminal.py 116 -> 117",
+    "docs": "replay/README.md \"Authored ally orders\" now states that loading refuses on the same ground as saving, before the file is read, and that both leave live state, identity and checkpoint bytes untouched"
+  },
+  "reproduction_before_the_fix": {
+    "method": "ordinary PlacedTerminalSession at l2_2_1/(110,63): open, dismiss, save an order-free checkpoint (964 bytes, accepted); then a second session takes the authored ally order route open -> 4391 -> 4462 -> 568",
+    "observed": {
+      "clean_save_without_orders": "ok, 964 bytes",
+      "live_has_orders": true,
+      "live_policy_of_L2_1.P143_Zemfira": 0,
+      "save_with_orders": "refused: the checkpoint schema does not represent stored ally orders",
+      "resume_with_orders": "ACCEPTED",
+      "has_orders_after_resume": true,
+      "policy_after_resume": 0,
+      "level_after_resume": "l2_2_1",
+      "target_after_resume": [
+        110,
+        63
+      ]
+    },
+    "defect": "Save refuses because the schema cannot represent ally orders, while Load accepted the same file in that state: it replaced the world state from the checkpoint and left the live orders installed, so a state no file can ever describe becomes live. This is the asymmetry the C180 plan named, reproduced on the ordinary consumer rather than inferred.",
+    "artifact": "runs/iteration1836-c180-load/repro.json"
+  },
+  "verification_after_the_fix": {
+    "new_test_asserts": [
+      "with live orders, resume raises PlacedSessionRefused whose message contains 'stored ally orders'",
+      "nothing was read or installed: policy_state.stored() is unchanged, (level, target) are unchanged, resumed is still False, and the checkpoint file bytes are byte-identical",
+      "positive control: after restart() clears the orders, the SAME file resumes successfully (resumed True)"
+    ],
+    "falsification": "with the guard temporarily removed the new test FAILS; restored, it passes (the pre-fix behaviour and the post-fix behaviour are both reproduced by the test itself)",
+    "focused_result": "Ran 1 test ... OK",
+    "module_result": "Ran 117 tests in 276.763s — OK (full tests.test_placed_terminal module)",
+    "floor_raised": "tests/run_all.py test_placed_terminal.py 116 -> 117"
+  },
+  "limits": [
+    "in-session state only: this is a PORT_ONLY lifecycle refusal, not a native Load behaviour claim and not order persistence.",
+    "no schema change was made and none is proposed; the refusal is the honest outcome while orders cannot be represented.",
+    "the defect concerns the combination of live orders with a checkpoint that never held them; it says nothing about loading a checkpoint into a session with no orders."
+  ],
+  "desktop_required": false
+}

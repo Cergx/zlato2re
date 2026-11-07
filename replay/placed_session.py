@@ -863,6 +863,12 @@ class PlacedSession:
         if self.quest_requests:
             raise PlacedSessionRefused(
                 'the live quest/stage requests are not representable by this checkpoint')
+        if self.policy_state.has_orders():
+            # The schema cannot represent stored ally orders, so Save refuses. Load
+            # must refuse on the same ground: reading a checkpoint would otherwise
+            # install a replacement world state beside orders the file never held.
+            raise PlacedSessionRefused(
+                'the checkpoint schema does not represent stored ally orders')
         payload = placed_checkpoint.read_payload(path)
         profile = placed_checkpoint.document_profile(payload)
         if profile == placed_checkpoint.JOURNEY_PROFILE:
