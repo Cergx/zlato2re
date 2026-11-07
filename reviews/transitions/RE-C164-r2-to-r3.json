@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C164-r2-to-r3",
+  "cycle_id": "RE-C164",
+  "next_cycle": "RE-C164",
+  "decision": "extend_budget",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 2,
+  "next_revision": 3,
+  "baseline_iteration": 1728,
+  "old_review_baseline": 1731,
+  "review_baseline": 1732,
+  "old_review_budget": 3,
+  "review_budget": 1,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1729,
+    1730,
+    1731,
+    1732
+  ],
+  "cycle_started_iterations": 4,
+  "iteration_range": [
+    1729,
+    1732
+  ],
+  "outcomes": {
+    "1729": "completed",
+    "1730": "completed",
+    "1731": "completed",
+    "1732": "completed"
+  },
+  "old_interval_starts_consumed": 1,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1733,
+  "review_after_iteration": 1733,
+  "review_path": "reviews/review-RE-C164-r2.md",
+  "review_sha256": "8e929c822fd595ea908aa08d2e28ccc10cb1228314b1c98c0b4623d59707cfc9",
+  "disposition_path": "reviews/archive/RE-C164/revision2-closure.json",
+  "disposition_sha256": "e71a88e13ea3808b6d626cfda674c92b963366596ad6377613981cec31a90a60",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C164/task-plan-r2.md",
+      "sha256": "f3e7fd9df2347db7925a6e54946a6484613a3974f98ec11f7c7e592448a56eb3"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C164/iteration-reports-before-r3.md",
+      "sha256": "5c2a65f58ec90e22bc4ef86fbd0723e4b02185674b9d752a3905a728b1058fd7"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C164/revision2-closure.json",
+      "sha256": "e71a88e13ea3808b6d626cfda674c92b963366596ad6377613981cec31a90a60"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C164-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "51a33b4766afb26d340b314fef3c8f11e6589f40937fd796c3aa3762cf857cae",
+  "audit_path": "reviews/archive/RE-C164/reviewer-verification-r2.json",
+  "audit_sha256": "278a868ed0e0d2c380595a02b33ee4f39c359f7ca3aef747f3705d8535d3ca55",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "recommended_state_alignment": {
+    "high_water": 1732,
+    "canonical_completed": [
+      1729,
+      1730,
+      1731,
+      1732
+    ],
+    "next": "RE-C164 r3/G5/N1; original baseline1728/review1732; cycle4/10,new interval0/1,next1733/review by1733; SAME OPEN outcome, only original ambiguous-route journey Load refusal/exact resolver restoration/identical same-child recovery remains; BACKGROUND ONLY.",
+    "corrections": [
+      "1729 smoke writer13776, not21736",
+      "1731 and1732 full-group3 wording overstates missing ambiguous reader control",
+      "1732 temporarily hid the whole guarded scripts.pak, not one embedded PAK member; fresh source refusal supplied sdb.pak as scripts input"
+    ],
+    "desktop": "terminally paused; unchanged mode/STOP/owner/roles",
+    "project_complete": false
+  },
+  "activation_owner": "Default after authentic bridge verification: align STATE/NEXT, verify-revision/revise; NOT activate. No reporter.",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED",
+  "verification": {
+    "archives_byte_identical": true,
+    "canonical_start_report_bytes_preserved": true,
+    "history_prior_bytes_preserved": true,
+    "state_loop_workflow_unchanged": true,
+    "acceptance_unchanged": true,
+    "product_hashes_match": true
+  },
+  "recorded_utc": "2026-11-07T00:57:51.645496+00:00",
+  "next_plan_sha256": "abec20d05235049c2018e3f7f6be582a6988a8d0e42a0bf261f80e0f32efad1f",
+  "global_plan_sha256": "fc1e3f96af0bff5ad284bc0adfa7445d5c9f0f2b46d10f21526a35fe9f1dc099",
+  "user_actions_sha256": "6197feb9141ca00797ff0c9e892688d8103fbd8052910ca26c0e69f6531593e5",
+  "reports_sha256": "f93158a0310c7e8e0786e8f5cecf78a3e8463f74f8674dc47e40ec738e763915",
+  "history_sha256": "15d06000ca158e7e28a6bbb798e0fad99b02e8c375193fea6e89adc14ac5a5e9",
+  "modified_paths": [
+    "reviews/archive/RE-C164/task-plan-r2.md",
+    "reviews/archive/RE-C164/iteration-reports-before-r3.md",
+    "reviews/archive/RE-C164/global-plan-before-r3.md",
+    "reviews/archive/RE-C164/user-actions-before-r3.md",
+    "reviews/review-RE-C164-r2.md",
+    "reviews/archive/RE-C164/revision2-closure.json",
+    "reviews/transitions/RE-C164-r2-to-r3.pre-revision.json",
+    "reviews/archive/RE-C164/reviewer-verification-r2.json",
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/transitions/RE-C164-r2-to-r3.json"
+  ]
+}

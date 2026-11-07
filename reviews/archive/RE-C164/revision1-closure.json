@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C164",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded_revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1728,
+  "old_review_baseline": 1728,
+  "review_baseline": 1731,
+  "old_review_budget": 4,
+  "review_budget": 3,
+  "cycle_started_iterations": 3,
+  "cycle_started_iteration_ids": [
+    1729,
+    1730,
+    1731
+  ],
+  "iteration_range": [
+    1729,
+    1731
+  ],
+  "old_interval_iterations": 3,
+  "durable_starts": [
+    {
+      "iteration": 1729,
+      "iteration_id": "Iteration1729",
+      "cycle_id": "RE-C164",
+      "started_utc": "2026-11-06T23:01:54.608405+00:00"
+    },
+    {
+      "iteration": 1730,
+      "iteration_id": "Iteration1730",
+      "cycle_id": "RE-C164",
+      "started_utc": "2026-11-06T23:56:54.978471+00:00"
+    },
+    {
+      "iteration": 1731,
+      "iteration_id": "Iteration1731",
+      "cycle_id": "RE-C164",
+      "started_utc": "2026-11-07T00:04:17.868476+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1729,
+      "iteration_id": "Iteration1729",
+      "cycle_id": "RE-C164",
+      "outcome": "completed",
+      "body_sha256": "18d65891dfc267485872f7b3961a281863961efef7f21728a5b898b40a4cf1c5"
+    },
+    {
+      "iteration": 1730,
+      "iteration_id": "Iteration1730",
+      "cycle_id": "RE-C164",
+      "outcome": "completed",
+      "body_sha256": "e3ce934e5d3e754869a9809833af9465f20bd80b16dae5ea71d1b7423fdc7844"
+    },
+    {
+      "iteration": 1731,
+      "iteration_id": "Iteration1731",
+      "cycle_id": "RE-C164",
+      "outcome": "completed",
+      "body_sha256": "870869b8f4e7edebb094ad8490644c2988b35aaef15bf04f2b1caa8beb8c5d00"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C164/task-plan-r1.md",
+      "sha256": "adf5ee879b50c4d140a96cf92217709ed66f340cc56e0d25b5890c43ba416e54"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C164/iteration-reports-before-r2.md",
+      "sha256": "748e41469de81d02d73afe5a1aed18fe10e27abbf4d4a3df2f4cc3d8893415e5"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C164/global-plan-before-r2.md",
+      "sha256": "af36c629d958a266e53b4232df734d1fc0531ea57ec9561e24bf5f8011f8a390"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C164/user-actions-before-r2.md",
+      "sha256": "fab388934cffb553079b2a9a2214e6bf66b29054e51be977e0a2be4e3185b8ce"
+    }
+  ],
+  "review_path": "reviews/review-RE-C164-r1.md",
+  "review_sha256": "7f0a0d847e9cef869cabcd2b08c65edaf8811eba47addafefde044d87829691e",
+  "remaining": "Original group3: new journey active-page refusals, finite packaged-route source refusal/exact restoration/same-child identical Load recovery and applicable ambiguous context control. No product defect established.",
+  "recorded_utc": "2026-11-07T00:11:49.001119+00:00"
+}

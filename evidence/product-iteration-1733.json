@@ -1,0 +1,95 @@
+{
+  "iteration": 1733,
+  "cycle_id": "RE-C164",
+  "revision": 3,
+  "kind": "ambiguous-route journey Load refusal with exact resolver restoration and same-child retry",
+  "recorded_utc": "2026-11-07T01:00:03Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1733
+  },
+  "status": "COMPLETED_ACCEPTANCE",
+  "outcome": "completed",
+  "product_change": "none; the real len(exits)!=1 branch already refused by name",
+  "canonical_run": "C:\\re\\zlato2re\\runs\\iteration1733-c164-ambiguity\\attempt1-c60e619821a345d4b25293267cac0921",
+  "children": {
+    "writer": {
+      "pid": 13684,
+      "returncode": 0,
+      "checkpoint_sha256": "e4d033d65dbef295e89862e7f1412d5e5205cd9a4284bae98c876f3c65b04b75",
+      "desktop_attempts": 0
+    },
+    "ambiguity": {
+      "pid": 16112,
+      "returncode": 0,
+      "checkpoint_sha256": "e4d033d65dbef295e89862e7f1412d5e5205cd9a4284bae98c876f3c65b04b75",
+      "desktop_attempts": 0
+    }
+  },
+  "checks": {
+    "writer": {
+      "exit_zero": true,
+      "guard_installed": true,
+      "no_tk_import": true,
+      "no_desktop_modules": true,
+      "zero_desktop_attempts": true,
+      "pid_argv_cwd": true,
+      "streams_exist": true,
+      "journey_saved_at_destination": true
+    },
+    "ambiguity": {
+      "exit_zero": true,
+      "guard_installed": true,
+      "no_tk_import": true,
+      "no_desktop_modules": true,
+      "zero_desktop_attempts": true,
+      "pid_argv_cwd": true,
+      "streams_exist": true,
+      "resumed_earned_journey": true,
+      "startup_page_is_p552": true,
+      "closed_before_the_ambiguous_load": true,
+      "real_resolver_returned_edges": true,
+      "ambiguous_load_refused_by_name": true,
+      "refusal_kept_the_pair_and_bytes": true,
+      "resolver_restored_exactly": true,
+      "same_load_retried_in_same_child": true,
+      "continuation_reopened_p552": true,
+      "quit_kept_bytes": true
+    }
+  },
+  "totals": {
+    "all_cases_pass": true,
+    "pins_unchanged": true,
+    "pin_count": 82,
+    "children_zero_attempts": true,
+    "desktop_controls": {
+      "all_guarded": true,
+      "one_independent_attempt_per_control": true
+    },
+    "journey_sha256": "e4d033d65dbef295e89862e7f1412d5e5205cd9a4284bae98c876f3c65b04b75"
+  },
+  "measured": {
+    "precondition": "earned journey resumed at l10_2/(247,129) with page 1620, then closed through ordinary dismiss",
+    "ambiguity": "the real exits_from(l10_1, recorded WD_LoadArea) returned its 9 real edges; for exactly one reconstruction the observer exposed that list twice, so the session's own filter saw two matching l10_2 edges",
+    "refusal": "the real len(exits)!=1 branch refused `the packaged route l10_1 -> l10_2 is not a single supported edge`; the whole pair and checkpoint bytes stayed unchanged",
+    "restore": "the exact original resolver callable was restored (exits_exact) with the model unchanged by the restoration",
+    "retry": "the IDENTICAL load then succeeded in the SAME PID at l10_2 with povtor=1 and the P552 page 1620 reopened through ordinary selection"
+  },
+  "product_hashes": {
+    "replay/placed_session.py": "54100f8b97a6c3ccd56ac8070a75b25450a8a40184d5a6da950c8400e38dc0b5",
+    "replay/placed_checkpoint.py": "d9fc3c41bf6cd485a3fca56656b8c3d900dcbd4f83178b2295ad8d21c64d07c1",
+    "replay/placed_terminal.py": "63c1fad525c1f175c43edf4d7d91fb7327b011201908011857a311b82f78c742",
+    "tests/test_placed_terminal.py": "5e9464a3e5166bbf3817eefce588c07bee26d162254bb759c2a2afcd00affe67",
+    "tests/run_all.py": "d09c30f879d943608f92d8847276e82051e32a67c01ee017c8c640ab5f79f7b3"
+  },
+  "harness_hashes": {
+    "acceptance.py": "47898204432a3748931a96be3cb9544df941f032abee3c861567219dbaa8527b",
+    "finalize.py": "8999bc9d32047e9e07e88e0c61c4001823beeb7bb3d7efc792158a731f419024",
+    "verdict.json": "a2ed1753d120ce6006ec7e2f7cf8b852309e160155272381ab01d50e6c0ff533"
+  },
+  "limits": [
+    "Calculated PORT_ONLY for the bounded l10_1 commander <-> l10_2 P552 route; no native world/location/save parity.",
+    "The duplicated edge comes from the real resolver output, not a fabricated edge; no checkpoint/variable/owner field was injected.",
+    "No product or test change was required, so no floor or suite rerun follows.",
+    "Desktop operations stay paused; sink installed in both children, zero attempts, 11/11 independent positive controls."
+  ]
+}

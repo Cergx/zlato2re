@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "status": "pre_revision_recovery",
+  "cycle_id": "RE-C164",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "from_revision": 2,
+  "to_revision": 3,
+  "preserved_iterations": [
+    1729,
+    1730,
+    1731,
+    1732
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C164/task-plan-r2.md",
+      "sha256": "f3e7fd9df2347db7925a6e54946a6484613a3974f98ec11f7c7e592448a56eb3"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C164/iteration-reports-before-r3.md",
+      "sha256": "5c2a65f58ec90e22bc4ef86fbd0723e4b02185674b9d752a3905a728b1058fd7"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C164/global-plan-before-r3.md",
+      "sha256": "e9d5d04d9fea7187dfb49d16ad2b2decfcbefc00b8d090c25cf6dbb248eed30d"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C164/user-actions-before-r3.md",
+      "sha256": "6c36a63c3af538070871bf0c767bd783be7c25ade144d202412d2b77608db14f"
+    }
+  ],
+  "original_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "f3e7fd9df2347db7925a6e54946a6484613a3974f98ec11f7c7e592448a56eb3",
+    "AUTONOMOUS_RE_REPORTS.md": "5c2a65f58ec90e22bc4ef86fbd0723e4b02185674b9d752a3905a728b1058fd7",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "e9d5d04d9fea7187dfb49d16ad2b2decfcbefc00b8d090c25cf6dbb248eed30d",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "6c36a63c3af538070871bf0c767bd783be7c25ade144d202412d2b77608db14f",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "2de5a189f73e4ad296871541f0960bb3f4952948fd96ec7e574429def616e9e6",
+    "AUTONOMOUS_RE_STATE.md": "1394b19637f1fa7c20d9d9f6b4204830ebc41497a8e153708f8361713cdffaa7",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "reviews/workflow-status.json": "fe3e5b79e6c72e2386bc1af3650d0a49f398f869640a3fcb11e42f22745b9951"
+  },
+  "disposition_path": "reviews/archive/RE-C164/revision2-closure.json",
+  "recorded_utc": "2026-11-07T00:55:33.191065+00:00"
+}

@@ -121,5 +121,10 @@
     "Committed quest/stage requests still refuse the progress checkpoint.",
     "Desktop operations remain paused; no Tk or viewer was launched.",
     "The 1728 reader pin now injects at read_payload, because resume reads the bounded payload once and dispatches by document profile."
-  ]
+  ],
+  "corrections": {
+    "superseded_by": "reviews/review-RE-C164-r2.md",
+    "writer_pid": "the smoke writer is PID 13776 and reader 16916 (attempt3); an earlier report body cited 21736 from a superseded attempt.",
+    "group3_scope": "1729 did not demonstrate the ambiguous-route case; that remains for Iteration1733."
+  }
 }

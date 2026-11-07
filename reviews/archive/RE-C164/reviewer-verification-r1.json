@@ -1,0 +1,239 @@
+{
+  "cases": {
+    "writer-a": {
+      "pid": 19224,
+      "exit": 0,
+      "raw_digests_match": true,
+      "errors": [
+        {
+          "method": "dismiss",
+          "error": {
+            "message": "no page is open",
+            "type": "PlacedSessionRefused"
+          },
+          "unchanged": true
+        }
+      ],
+      "faults": [],
+      "restorations": [],
+      "startup_guard": true,
+      "desktop_attempts": 0
+    },
+    "fault-writer": {
+      "pid": 12184,
+      "exit": 0,
+      "raw_digests_match": true,
+      "errors": [
+        {
+          "method": "save",
+          "error": {
+            "message": "injected journey writer failure",
+            "type": "ValueError"
+          },
+          "unchanged": true
+        }
+      ],
+      "faults": [
+        {
+          "action": {
+            "args": [],
+            "method": "save"
+          },
+          "event": "edge_fault",
+          "kind": "save_journey",
+          "pid": 12184
+        }
+      ],
+      "restorations": [
+        {
+          "action": {
+            "args": [],
+            "method": "save"
+          },
+          "event": "edge_restored",
+          "model_unchanged_by_restoration": true,
+          "pid": 12184,
+          "read_exact": true,
+          "save_exact": true
+        }
+      ],
+      "startup_guard": true,
+      "desktop_attempts": 0
+    },
+    "owner": {
+      "pid": 8564,
+      "exit": 0,
+      "raw_digests_match": true,
+      "errors": [
+        {
+          "method": "dismiss",
+          "error": {
+            "message": "no page is open",
+            "type": "PlacedSessionRefused"
+          },
+          "unchanged": true
+        }
+      ],
+      "faults": [],
+      "restorations": [],
+      "startup_guard": true,
+      "desktop_attempts": 0
+    },
+    "faults": {
+      "pid": 20308,
+      "exit": 0,
+      "raw_digests_match": true,
+      "errors": [
+        {
+          "method": "resume",
+          "error": {
+            "message": "this checkpoint describes the l10_1 commander owner, but the live context is journey",
+            "type": "PlacedSessionRefused"
+          },
+          "unchanged": true
+        },
+        {
+          "method": "resume",
+          "error": {
+            "message": "checkpoint is not complete UTF-8 JSON",
+            "type": "PlacedCheckpointError"
+          },
+          "unchanged": true
+        },
+        {
+          "method": "resume",
+          "error": {
+            "message": "checkpoint travel entry does not match the packaged edge",
+            "type": "PlacedSessionRefused"
+          },
+          "unchanged": true
+        }
+      ],
+      "faults": [],
+      "restorations": [],
+      "startup_guard": true,
+      "desktop_attempts": 0
+    },
+    "reader-fault": {
+      "pid": 13992,
+      "exit": 0,
+      "raw_digests_match": true,
+      "errors": [
+        {
+          "method": "resume",
+          "error": {
+            "message": "injected journey reader failure",
+            "type": "ValueError"
+          },
+          "unchanged": true
+        }
+      ],
+      "faults": [
+        {
+          "action": {
+            "args": [
+              "C:\\re\\zlato2re\\runs\\iteration1730-c164-acceptance\\attempt6-8c7bc5414b6a48a788516a869193e626\\journey-f.json"
+            ],
+            "method": "resume"
+          },
+          "event": "edge_fault",
+          "kind": "read_payload",
+          "pid": 13992
+        }
+      ],
+      "restorations": [
+        {
+          "action": {
+            "args": [
+              "C:\\re\\zlato2re\\runs\\iteration1730-c164-acceptance\\attempt6-8c7bc5414b6a48a788516a869193e626\\journey-f.json"
+            ],
+            "method": "resume"
+          },
+          "event": "edge_restored",
+          "model_unchanged_by_restoration": true,
+          "pid": 13992,
+          "read_exact": true,
+          "save_exact": true
+        }
+      ],
+      "startup_guard": true,
+      "desktop_attempts": 0
+    },
+    "startup-fail": {
+      "pid": 21996,
+      "exit": 2,
+      "raw_digests_match": true,
+      "errors": [
+        {
+          "method": "resume",
+          "error": {
+            "message": "checkpoint travel entry does not match the packaged edge",
+            "type": "PlacedSessionRefused"
+          },
+          "unchanged": true
+        }
+      ],
+      "faults": [],
+      "restorations": [],
+      "startup_guard": true,
+      "desktop_attempts": 0
+    },
+    "reader": {
+      "pid": 21724,
+      "exit": 0,
+      "raw_digests_match": true,
+      "errors": [
+        {
+          "method": "dismiss",
+          "error": {
+            "message": "no page is open",
+            "type": "PlacedSessionRefused"
+          },
+          "unchanged": true
+        }
+      ],
+      "faults": [],
+      "restorations": [],
+      "startup_guard": true,
+      "desktop_attempts": 0
+    },
+    "reader2": {
+      "pid": 16112,
+      "exit": 0,
+      "raw_digests_match": true,
+      "errors": [],
+      "faults": [],
+      "restorations": [],
+      "startup_guard": true,
+      "desktop_attempts": 0
+    },
+    "eof": {
+      "pid": 19592,
+      "exit": 0,
+      "raw_digests_match": true,
+      "errors": [],
+      "faults": [],
+      "restorations": [],
+      "startup_guard": true,
+      "desktop_attempts": 0
+    }
+  },
+  "pins_internally_equal": true,
+  "pin_count": 82,
+  "controls_checks": {
+    "all_guarded": true,
+    "one_independent_attempt_per_control": true
+  },
+  "current_product_matches_1731": {
+    "replay/placed_session.py": true,
+    "replay/placed_checkpoint.py": true,
+    "replay/placed_terminal.py": true,
+    "tests/test_placed_terminal.py": true,
+    "tests/run_all.py": true
+  },
+  "missing_original_group3_cases": [
+    "journey active-page Save/Load",
+    "finite packaged-route source refusal and exact source restoration before identical same-child Load retry",
+    "ambiguous reconstructed route refusal"
+  ]
+}

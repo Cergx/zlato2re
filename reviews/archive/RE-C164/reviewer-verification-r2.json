@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "kind": "offline_strategist_review_verification",
+  "cycle_id": "RE-C164",
+  "revision": 2,
+  "recorded_utc": "2026-11-07T00:57:51.630771+00:00",
+  "decision": "extend_budget",
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "groups": {
+    "1": "supported",
+    "2": "supported",
+    "3": "partial: ambiguous-route reader control missing",
+    "4": "supported for scoped canonical acceptance"
+  },
+  "raw_streams_hash_and_size_verified": 36,
+  "full_1732_refusal_pairs_verified": 3,
+  "same_pid_source_restoration_before_retry": true,
+  "canonical_children": {
+    "1730/writer-a": {
+      "pid": 19224,
+      "returncode": 0,
+      "guard_installed": true,
+      "zero_attempts": true,
+      "end_observed": true
+    },
+    "1730/fault-writer": {
+      "pid": 12184,
+      "returncode": 0,
+      "guard_installed": true,
+      "zero_attempts": true,
+      "end_observed": true
+    },
+    "1730/owner": {
+      "pid": 8564,
+      "returncode": 0,
+      "guard_installed": true,
+      "zero_attempts": true,
+      "end_observed": true
+    },
+    "1730/faults": {
+      "pid": 20308,
+      "returncode": 0,
+      "guard_installed": true,
+      "zero_attempts": true,
+      "end_observed": true
+    },
+    "1730/reader-fault": {
+      "pid": 13992,
+      "returncode": 0,
+      "guard_installed": true,
+      "zero_attempts": true,
+      "end_observed": true
+    },
+    "1730/startup-fail": {
+      "pid": 21996,
+      "returncode": 2,
+      "guard_installed": true,
+      "zero_attempts": true,
+      "end_observed": false
+    },
+    "1730/reader": {
+      "pid": 21724,
+      "returncode": 0,
+      "guard_installed": true,
+      "zero_attempts": true,
+      "end_observed": true
+    },
+    "1730/reader2": {
+      "pid": 16112,
+      "returncode": 0,
+      "guard_installed": true,
+      "zero_attempts": true,
+      "end_observed": true
+    },
+    "1730/eof": {
+      "pid": 19592,
+      "returncode": 0,
+      "guard_installed": true,
+      "zero_attempts": true,
+      "end_observed": true
+    },
+    "1732/writer": {
+      "pid": 11580,
+      "returncode": 0,
+      "guard_installed": true,
+      "zero_attempts": true,
+      "end_observed": true
+    },
+    "1732/refusals": {
+      "pid": 19068,
+      "returncode": 0,
+      "guard_installed": true,
+      "zero_attempts": true,
+      "end_observed": true
+    },
+    "1732/source-startup": {
+      "pid": 8488,
+      "returncode": 2,
+      "guard_installed": true,
+      "zero_attempts": true,
+      "end_observed": false
+    }
+  },
+  "positive_controls": {
+    "1730": {
+      "count": 11,
+      "checks": {
+        "all_guarded": true,
+        "one_independent_attempt_per_control": true
+      }
+    },
+    "1732": {
+      "count": 11,
+      "checks": {
+        "all_guarded": true,
+        "one_independent_attempt_per_control": true
+      }
+    }
+  },
+  "pin_maps_equal": {
+    "1730": 82,
+    "1732": 83
+  },
+  "product_hashes_match_1732": {
+    "replay/placed_session.py": true,
+    "replay/placed_checkpoint.py": true,
+    "replay/placed_terminal.py": true,
+    "tests/test_placed_terminal.py": true,
+    "tests/run_all.py": true
+  },
+  "archives_byte_identical": true,
+  "canonical_start_report_tail_byte_identical": true,
+  "original_acceptance_text_unchanged": true,
+  "history_prior_bytes_preserved": true,
+  "state_loop_status_unchanged": true,
+  "missing_predicate": "replay/placed_session.py:436 len(exits) != 1 during journey reconstruction",
+  "source_control_correction": "The whole guarded scripts.pak was renamed for one consumed blob read; no embedded member edit. Fresh startup uses sdb.pak as scripts input.",
+  "verification_scope": "Retained JSON/streams/source and workflow parsing only; no tests/build/product runtime/desktop/delegation/git."
+}

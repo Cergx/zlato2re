@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C164",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "superseded_revision",
+  "decision": "extend_budget",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1728,
+  "old_review_baseline": 1731,
+  "review_baseline": 1732,
+  "old_review_budget": 3,
+  "review_budget": 1,
+  "cycle_started_iterations": 4,
+  "cycle_started_iteration_ids": [
+    1729,
+    1730,
+    1731,
+    1732
+  ],
+  "iteration_range": [
+    1729,
+    1732
+  ],
+  "old_interval_iterations": 1,
+  "durable_starts": [
+    {
+      "iteration": 1729,
+      "iteration_id": "Iteration1729",
+      "cycle_id": "RE-C164",
+      "started_utc": "2026-11-06T23:01:54.608405+00:00"
+    },
+    {
+      "iteration": 1730,
+      "iteration_id": "Iteration1730",
+      "cycle_id": "RE-C164",
+      "started_utc": "2026-11-06T23:56:54.978471+00:00"
+    },
+    {
+      "iteration": 1731,
+      "iteration_id": "Iteration1731",
+      "cycle_id": "RE-C164",
+      "started_utc": "2026-11-07T00:04:17.868476+00:00"
+    },
+    {
+      "iteration": 1732,
+      "iteration_id": "Iteration1732",
+      "cycle_id": "RE-C164",
+      "started_utc": "2026-11-07T00:15:29.512113+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1729,
+      "iteration_id": "Iteration1729",
+      "cycle_id": "RE-C164",
+      "outcome": "completed",
+      "body_sha256": "18d65891dfc267485872f7b3961a281863961efef7f21728a5b898b40a4cf1c5"
+    },
+    {
+      "iteration": 1730,
+      "iteration_id": "Iteration1730",
+      "cycle_id": "RE-C164",
+      "outcome": "completed",
+      "body_sha256": "e3ce934e5d3e754869a9809833af9465f20bd80b16dae5ea71d1b7423fdc7844"
+    },
+    {
+      "iteration": 1731,
+      "iteration_id": "Iteration1731",
+      "cycle_id": "RE-C164",
+      "outcome": "completed",
+      "body_sha256": "870869b8f4e7edebb094ad8490644c2988b35aaef15bf04f2b1caa8beb8c5d00"
+    },
+    {
+      "iteration": 1732,
+      "iteration_id": "Iteration1732",
+      "cycle_id": "RE-C164",
+      "outcome": "completed",
+      "body_sha256": "ac974cc846ba7b47687020f4bec53e3a5c04f34ad2c457f56eb46dc81d44da08"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C164/task-plan-r2.md",
+      "sha256": "f3e7fd9df2347db7925a6e54946a6484613a3974f98ec11f7c7e592448a56eb3"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C164/iteration-reports-before-r3.md",
+      "sha256": "5c2a65f58ec90e22bc4ef86fbd0723e4b02185674b9d752a3905a728b1058fd7"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C164/global-plan-before-r3.md",
+      "sha256": "e9d5d04d9fea7187dfb49d16ad2b2decfcbefc00b8d090c25cf6dbb248eed30d"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C164/user-actions-before-r3.md",
+      "sha256": "6c36a63c3af538070871bf0c767bd783be7c25ade144d202412d2b77608db14f"
+    }
+  ],
+  "review_path": "reviews/review-RE-C164-r2.md",
+  "review_sha256": "8e929c822fd595ea908aa08d2e28ccc10cb1228314b1c98c0b4623d59707cfc9",
+  "remaining": "Only original group3 ambiguous-route journey Load refusal/whole-pair retention/exact resolver restoration/identical same-child recovery is unexercised. No demonstrated product defect.",
+  "recorded_utc": "2026-11-07T00:55:33.191065+00:00"
+}

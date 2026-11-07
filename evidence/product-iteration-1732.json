@@ -135,5 +135,10 @@
     "Calculated PORT_ONLY for the bounded l10_1 commander <-> l10_2 P552 route; no native world/location/save parity and no graphical journey UI.",
     "The source boundary is a byte-identical guarded copy hidden for exactly one blob read inside the child; immutable packaged sources were never modified.",
     "Desktop operations stay paused; the sink was installed in every child with an import-time record and zero attempts, and the 11 positive controls are separate."
-  ]
+  ],
+  "corrections": {
+    "superseded_by": "reviews/review-RE-C164-r2.md",
+    "source_scope": "the child hid the WHOLE byte-identical guarded scripts.pak file for one blob read, not one embedded member; the pak was restored byte-identically.",
+    "group3_scope": "1732 demonstrated active-page refusals and guarded-pak source refusal/restoration, not the ambiguous-route refusal; it does not by itself complete group 3."
+  }
 }
