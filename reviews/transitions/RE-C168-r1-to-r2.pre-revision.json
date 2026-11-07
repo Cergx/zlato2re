@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "status": "pre_revision_recovery",
+  "cycle_id": "RE-C168",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "from_revision": 1,
+  "to_revision": 2,
+  "preserved_iterations": [
+    1745,
+    1746,
+    1747,
+    1748
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C168/task-plan-r1.md",
+      "sha256": "e0a39a8335f5f9da891e4874d97b031602004675368c21e2107bf8c7926ba733"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C168/iteration-reports-before-r2.md",
+      "sha256": "8483178b2b88a4133c836b61c73ee0302d108b7d3b392b44b182f2c61949eb15"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C168/global-plan-before-r2.md",
+      "sha256": "312812a6f4a32b22ecb5dde37b4111993f7b091d1982463d08045cfc4a162990"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C168/user-actions-before-r2.md",
+      "sha256": "148de412e92f1c9e2d436f8902a69ee9a9a68d39e6afadcdcfec2ec7d879a593"
+    }
+  ],
+  "original_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "e0a39a8335f5f9da891e4874d97b031602004675368c21e2107bf8c7926ba733",
+    "AUTONOMOUS_RE_REPORTS.md": "8483178b2b88a4133c836b61c73ee0302d108b7d3b392b44b182f2c61949eb15",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "312812a6f4a32b22ecb5dde37b4111993f7b091d1982463d08045cfc4a162990",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "148de412e92f1c9e2d436f8902a69ee9a9a68d39e6afadcdcfec2ec7d879a593",
+    "AUTONOMOUS_RE_STATE.md": "2fa190e9b77f10f53a4cd22ae4e0e9d9fa6fed2401e0dc3f092a85c5fb02faf7",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "ecd20b210c026302299c328a3cf86e61f95d1f10a52ff38df467634beafd120f",
+    "AGENTS.md": "9e340b99836455033bc70ea8aa303e514d2edd5fcaa3d269294328a54220ec37",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "9ca4fc861aa8838ea8f97bd4717700a0b6961a437754f6dabcdeb942e36afab3",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "ed802ceb460008b502a5cfb6a72f905460ac5674e76844fb337041c4c8c346ed",
+    "reviews/workflow-status.json": "ac47d30f57a78e75be639d258a4500e1e4c226d2ea66150c6728f96c0690d312",
+    "runs/opencode-control/owner.json": "dfa2a2612fc077be0279c1ff6da39529f020e55d5c3511c9cac206321a55e616",
+    "runs/opencode-control/STOP": null,
+    "replay/inventory.py": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4",
+    "replay/placed_session.py": "65d772bf92fef85366fb4631e9d0f9efbd7cbb6fb83760825ac2ebec505329eb",
+    "tools/ghidra/CreateAndDump.java": "010e7455e22d699d994c21853a3e61ce4ee171e18145b3ea171814f876652e5a"
+  },
+  "disposition_path": "reviews/archive/RE-C168/revision1-closure.json",
+  "recorded_utc": "2026-11-07T04:22:56.605627+00:00"
+}

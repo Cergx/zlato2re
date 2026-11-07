@@ -91,5 +91,12 @@
   },
   "product_hashes": {
     "replay/inventory.py": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4"
+  },
+  "corrections": {
+    "recorded_utc": "2026-11-07T04:26:30Z",
+    "by": "reviews/review-RE-C168-r1.md",
+    "items": [
+      "The seven-pair comparison chain through its RET is observed, but the tail beyond the RET and any alternate/throw paths were not fully listed. Treat the predicate as decoded for the observed acceptance path only."
+    ]
   }
 }

@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C168",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded_revision",
+  "decision": "extend_budget",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1744,
+  "old_review_baseline": 1744,
+  "review_baseline": 1748,
+  "old_review_budget": 4,
+  "review_budget": 3,
+  "cycle_started_iterations": 4,
+  "cycle_started_iteration_ids": [
+    1745,
+    1746,
+    1747,
+    1748
+  ],
+  "iteration_range": [
+    1745,
+    1748
+  ],
+  "old_interval_iterations": 4,
+  "durable_starts": [
+    {
+      "iteration": 1745,
+      "iteration_id": "Iteration1745",
+      "cycle_id": "RE-C168",
+      "started_utc": "2026-11-07T04:03:30.640132+00:00"
+    },
+    {
+      "iteration": 1746,
+      "iteration_id": "Iteration1746",
+      "cycle_id": "RE-C168",
+      "started_utc": "2026-11-07T04:07:12.348918+00:00"
+    },
+    {
+      "iteration": 1747,
+      "iteration_id": "Iteration1747",
+      "cycle_id": "RE-C168",
+      "started_utc": "2026-11-07T04:13:03.063873+00:00"
+    },
+    {
+      "iteration": 1748,
+      "iteration_id": "Iteration1748",
+      "cycle_id": "RE-C168",
+      "started_utc": "2026-11-07T04:20:15.609120+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1745,
+      "iteration_id": "Iteration1745",
+      "cycle_id": "RE-C168",
+      "outcome": "research-only",
+      "body_sha256": "ea6244415680f93dde5f16d789308b1b531975e55882981d6d5bedd8a72b16de"
+    },
+    {
+      "iteration": 1746,
+      "iteration_id": "Iteration1746",
+      "cycle_id": "RE-C168",
+      "outcome": "research-only",
+      "body_sha256": "55c43a33b83a07e5240813b28e78cff22acfb4728ca3be778e1c998a90c5aa61"
+    },
+    {
+      "iteration": 1747,
+      "iteration_id": "Iteration1747",
+      "cycle_id": "RE-C168",
+      "outcome": "research-only",
+      "body_sha256": "4bbafa946ff2e7fc7bf045a017b01435376a80e7d03a2a3a41d78744025e5752"
+    },
+    {
+      "iteration": 1748,
+      "iteration_id": "Iteration1748",
+      "cycle_id": "RE-C168",
+      "outcome": "research-only",
+      "body_sha256": "5cb824e0f2d4db91c6396f1d8d71484a30e2f5d9c0c637b17f596d13dd98e4b4"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C168/task-plan-r1.md",
+      "sha256": "e0a39a8335f5f9da891e4874d97b031602004675368c21e2107bf8c7926ba733"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C168/iteration-reports-before-r2.md",
+      "sha256": "8483178b2b88a4133c836b61c73ee0302d108b7d3b392b44b182f2c61949eb15"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C168/global-plan-before-r2.md",
+      "sha256": "312812a6f4a32b22ecb5dde37b4111993f7b091d1982463d08045cfc4a162990"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C168/user-actions-before-r2.md",
+      "sha256": "148de412e92f1c9e2d436f8902a69ee9a9a68d39e6afadcdcfec2ec7d879a593"
+    }
+  ],
+  "review_path": "reviews/review-RE-C168-r1.md",
+  "review_sha256": "f127cfa212f17f3934d8a8b43b01be5d89546122953ae0c8b21ac5889bafa089",
+  "corrections": [
+    "Retained helper/predicate listings stop at early returns; complete reached-path decode not established.",
+    "1748 supplied xref logs show DAT_12110edc only, not an independent DAT_12110efc constructor join.",
+    "IDSPEC order and item tail/row remain hypotheses; no fabricated eligibility."
+  ],
+  "remaining": "All four original consumer acceptance groups unmet; recover actual hero inputs, spec identity/evaluator branches, loader/admission/direction/inverse before implementation.",
+  "report_reset": false,
+  "reporter_required": false,
+  "recorded_utc": "2026-11-07T04:24:03.715885+00:00"
+}

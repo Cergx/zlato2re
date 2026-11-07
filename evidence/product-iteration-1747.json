@@ -33,5 +33,13 @@
   },
   "product_hashes": {
     "replay/inventory.py": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4"
+  },
+  "corrections": {
+    "recorded_utc": "2026-11-07T04:26:30Z",
+    "by": "reviews/review-RE-C168-r1.md",
+    "items": [
+      "The claim \"all four derivation helpers decoded\" is NOT supported: the retained ListingAt windows stop at early returns, so only the decoded prologues/paths shown are facts. The complete bodies and the missing paths remain unobserved.",
+      "The helper semantics recorded here are partial-path facts, not a complete helper contract."
+    ]
   }
 }

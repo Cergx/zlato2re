@@ -1,0 +1,102 @@
+{
+  "iteration": 1748,
+  "cycle_id": "RE-C168",
+  "revision": 1,
+  "kind": "equipment contract v1 consolidation and interval close",
+  "recorded_utc": "2026-11-07T04:20:42Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1748
+  },
+  "status": "RESEARCH_ONLY_CONTRACT_V1",
+  "outcome": "research-only",
+  "product_change": "none",
+  "contract": {
+    "schema": "zlato2re.native-equipment-action-contract.v1",
+    "iteration": 1748,
+    "candidate": {
+      "item_reference": 532,
+      "technical_name": "SWR_1_02_1",
+      "kind": 0,
+      "wear_group": "Sword_bulat",
+      "wear_mode": "onehand_wpn",
+      "producer": "ordinary commander reply 7629"
+    },
+    "route": "Client event 0x49 -> FUN_120697ec -> FUN_120a38e8 (mode 7/8) -> Server 1402D7E8 -> 1404A04C -> 14044F80/FUN_140455C0; kind 0 passes the receiver kind switch (18/25 fall through)",
+    "eligibility": {
+      "predicate": "FUN_120b2fb8 (vtable 0x12131340 slot +0x58)",
+      "pairs": [
+        [
+          "row+0x38",
+          "0x1201fb10"
+        ],
+        [
+          "row+0x3c",
+          "0x12020620"
+        ],
+        [
+          "row+0x40",
+          "0x120205b8"
+        ],
+        [
+          "row+0x44",
+          "0x12020380"
+        ],
+        [
+          "row+0x48",
+          "0x12020550"
+        ],
+        [
+          "row+0x4c",
+          "0x120204e8"
+        ],
+        [
+          "row+0x50",
+          "0x12020468"
+        ]
+      ],
+      "rule": "field > 1 requires getter >= field; else row accepted",
+      "derivation": "getter 0x12020468 = round(spec 0xa) + (sheet+0xc ? [sheet+0x17c] : 0) + (spec 0x15 >= 0xa ? 2 : 0), clamped [1, [[0x12106ac0]+0x8c]]; spec lookup 0x1201fab4 = base[+spec*4+0x7c] + modifiers[+spec*4+0x198] when sheet+0xc set, spec < 0x1b"
+    },
+    "service": {
+      "table": "DAT_12110edc",
+      "service_object": "DAT_12110efc",
+      "constructor": "FUN_120c92f8 (writes both globals)",
+      "deletion": "FUN_120c9554 zeroes the table"
+    },
+    "open_unknowns": {
+      "sheet_construction": "which configured hero data feeds the spec base table",
+      "spec_index_mapping": "the 78-name IDSPEC table in GoldenLand.exe is the lead",
+      "tail_row_mapping": ".itm opaque tail (offset 95) vs Client row base; weight at tail+0x0c matches weight_units",
+      "mode_7_8_direction": "equip vs unequip container direction",
+      "client_event_producer": "irrelevant to a port-driven action, blocks only native UI input"
+    },
+    "port_feasibility": {
+      "available": [
+        "calculated Hero owner rows",
+        "hero sheet stat blocks from scripts/hero.scr",
+        "item template parse",
+        "existing strict checkpoint profiles"
+      ],
+      "missing": [
+        "bound spec mapping",
+        "sheet spec base values from configured data",
+        "mode direction semantics"
+      ]
+    },
+    "recommendation_for_review": "The remaining facts are offline-recoverable but form a multi-start chain; a bounded investment should first test whether hero.scr stats feed the sheet base table and whether spec 0xa/0x15 map to the IDSPEC order. If either fails, invalidate the route rather than fabricate eligibility."
+  },
+  "new_facts": {
+    "table_writer": "FUN_120c92f8 writes DAT_12110edc (and DAT_12110efc); FUN_120c9554 zeroes the table; the reference list is capped at 256, so no negative conclusion is drawn"
+  },
+  "desktop_required_so_far": false,
+  "limits": [
+    "Static/retained evidence only; no native execution, no runtime, no product change, no desktop attempt.",
+    "GlobalDataRefs truncates at 256 references; writers may exist beyond the cap."
+  ],
+  "harness_hashes": {
+    "contract-v1.json": "cf31ec5fa0b51c01b454350577f9d99d20cab4c9dc1d47001b6dee1e5bb496de"
+  },
+  "product_hashes": {
+    "replay/inventory.py": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4"
+  }
+}

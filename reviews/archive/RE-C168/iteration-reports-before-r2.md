@@ -1,0 +1,79 @@
+<!-- re-reports {"cycle_id":"RE-C168","revision":1,"review_baseline":1744,"N":4} -->
+
+# Active autonomous RE iteration reports
+
+RE-C168 r1/G3/N4; baseline/review1744, cycle0/10, interval0/4, next1745/review by1748 AFTER authentic strategist bridge, verify-transition/activate and ONE verified/acknowledged C167 reporter. DISTINCT native-backed reversible equipment action for actually earned commander sword532; contract/caller/eligibility and ALL required-input recovery first, then supported shared-authority ordinary CLI action, consumers, strict continuity and atomic recovery. Not implemented yet; no guessed slot/flags/stats or fixture-only acceptance.
+
+C167 CLOSED COMPLETED finalr2: all FOUR ORIGINAL explicit restart groups supported; COMPLETED1741–1744,4/10/final interval1/2,six unused ceiling starts. Final plan/full REPORTS archived byte-exact under reviews/archive/RE-C167/ BEFORE this reset; r1 revision archives remain unchanged.1744 closes consumed session.publish restoration gap in harness only before identical same-child retry.1741 permanent nonempty-residue-test overclaim remains corrected; ordinary writer supplies real override/reset proof. Canonical bodies preserved verbatim.
+
+C157/C158/C162 CLOSED PARTIAL original missing acceptance unchanged; C166 CLOSED BLOCKED bounded-entry route correction retained in its review/archive/history. Project incomplete; optimization UNMEASURED. BACKGROUND ONLY, desktop terminally paused; mode/STOP/owner/roles/standing authorization unchanged. No substantive C168 start recorded by reviewer. STATE/status/RESULTS_RU/LOOP/implementation/tests/evidence untouched.
+
+<!-- re-start {"iteration": 1745, "iteration_id": "Iteration1745", "cycle_id": "RE-C168", "started_utc": "2026-11-07T04:03:30.640132+00:00"} -->
+
+<!-- re-report {"iteration": 1745, "iteration_id": "Iteration1745", "cycle_id": "RE-C168", "outcome": "research-only", "body_sha256": "ea6244415680f93dde5f16d789308b1b531975e55882981d6d5bedd8a72b16de"} -->
+Iteration1745 (RE-C168 r1/G3/N4, first start) recovered a bounded equipment-action contract from static and retained evidence; no runtime, no product change.
+
+**Candidate.** The ordinary commander reply `7629` grants `SWR_1_02_1` (reference `532`, kind 0, `raw_flags=132`, `stack_limit=1`). `build/native-stage/scripts/herowear.scr` classifies it in group `Sword_bulat` with wear mode `onehand_wpn`, so the item identity and weapon class are bound to packaged sources.
+
+**Route.** Client queued UI event `0x49` → `FUN_120697ec` → request builder `FUN_120a38e8` (mode 8 when `handler+0x1d4` is zero, else 7) → 24-byte request record (item index, mode, `0`, supplied owner, a second field of unknown meaning, `0xffffffff`) → Server receiver `1402D7E8` after source/destination/current-owner admission → dispatcher `1404A04C` → mode 7/8 handler `14044F80` → shared `FUN_140455C0`. The handler's kind switch accepts kinds 0–7 among others and lets 18/25 fall through before `FUN_140455C0`, so the sword class passes the receiver shape (shape only, not eligibility).
+
+**Owner containers.** `actor+0x0c` as equipment owner and `actor+0x10` as current owner remains a hypothesis; the live Hero observed in earlier cycles had an empty equipment owner and no equip action was ever performed, so the mode 7 vs 8 direction is still unbound.
+
+**Required inputs still missing.** The eligibility predicate `FUN_1205e390` compares item requirement dwords against context-stat getter values whose producer is unknown; `FUN_12003600(this+8, owner)` and the Client service global `DAT_12110efc` are also unmodelled. The kind-switch acceptance is not an eligibility or success claim.
+
+**No desktop dependency established.** All remaining unknowns are decodable offline from the retained Ghidra dumps (`runs/iteration938-*`, `runs/iteration1367-*`): the predicate's getters and the mode 7/8 container direction. Fabricating stats or resuming the desktop route remains forbidden.
+
+**Artifacts.** `runs/iteration1745-c168-contract/contract.json`; `evidence/product-iteration-1745.json`.
+
+**Limits.** Static/retained-evidence contract only; the sword is not equipped, nothing ran natively, and no product or test changed.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1746, "iteration_id": "Iteration1746", "cycle_id": "RE-C168", "started_utc": "2026-11-07T04:07:12.348918+00:00"} -->
+
+<!-- re-report {"iteration": 1746, "iteration_id": "Iteration1746", "cycle_id": "RE-C168", "outcome": "research-only", "body_sha256": "55c43a33b83a07e5240813b28e78cff22acfb4728ca3be778e1c998a90c5aa61"} -->
+Iteration1746 (RE-C168 r1/G3/N4, second start) completed the equipment eligibility predicate decode offline; no runtime and no product change.
+
+**Method.** `FUN_120b2fb8` (Client vtable `0x12131340` slot `+0x58`, slot word at `0x12131398`) had no defined function boundary in the retained project, so it was created in a disposable copy and its compiled body listed. `CreateAndDump`'s decompiler output was empty for this program, so the hand-checked instruction listing is the evidence; that limitation is recorded rather than guessed around.
+
+**Predicate.** Fetch the Client table row by index (count `+0x18`, bitmap `+0x1c`, array `+0x14`); a null row returns 0. Then for seven (field, getter) pairs — `row+0x38` → `0x1201fb10`, `+0x3c` → `0x12020620`, `+0x40` → `0x120205b8`, `+0x44` → `0x12020380`, `+0x48` → `0x12020550`, `+0x4c` → `0x120204e8`, `+0x50` → `0x12020468` — any field above 1 requires the corresponding getter to return at least that value, otherwise the predicate returns 0. It returns 1 when all checks pass.
+
+**Critical finding.** The seventh getter `0x12020468` is a derived numeric value, not a configured hero-sheet scalar: it converts `[this+0x60]` through `0x1201b034`/`0x1201b1c4`/`0x12004794`, adds `[this+0x17c]` when `[this+0xc]` is set, adds 2 when `0x1201fab4(this, arg, 0x15) >= 0xa`, and clamps to `[1, [[0x12106ac0]+0x8c]]`. So eligibility for any item whose `row+0x50` exceeds 1 needs that Client character-sheet derivation chain.
+
+**Candidate mapping.** For the sword `532`, the `.itm` opaque tail base as the Client row base remains a hypothesis; it is supported by the known weight field (`tail+0x0c` = `weight_units` 20). Under it the seven requirement dwords are `1, 1, 1, 1, 0, 0, 8`, so only `row+0x50` would demand a derived value of at least 8. This is stated as a hypothesis, not a joined fact.
+
+**Next.** Confirm the tail→row mapping for `532` and decode the four helper functions to size the derivation chain. If its input object is constructible only from unmodelled Client creation state, the honest outcome is a route-invalidation review, not fabricated stats. No desktop dependency has been established so far.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1747, "iteration_id": "Iteration1747", "cycle_id": "RE-C168", "started_utc": "2026-11-07T04:13:03.063873+00:00"} -->
+
+<!-- re-report {"iteration": 1747, "iteration_id": "Iteration1747", "cycle_id": "RE-C168", "outcome": "research-only", "body_sha256": "4bbafa946ff2e7fc7bf045a017b01435376a80e7d03a2a3a41d78744025e5752"} -->
+Iteration1747 (RE-C168 r1/G3/N4, third start) decoded all four derivation helpers of the eligibility getter offline; no runtime, no product change.
+
+**Helpers.** `0x12004794` is a pure float→int rounding helper (constant compare plus rounding bias, then `FISTP`). `0x1201fab4(spec)` reads a base value at `[sheet+spec*4+0x7c]`, adds modifiers at `[sheet+spec*4+0x198]` when `[sheet+0xc]` is set, refuses spec indices ≥ `0x1b`, and clamps to `[1, [[0x12106ac4]+0x8c]]`. `0x1201b1c4` evaluates one spec over the selected sheet record. `0x1201b034` selects a sheet record by id through vtable `+4`, stores the id at `[sheet+0x14]`, copies `0x47` dwords to `[sheet+0x50]`, then runs vtable `+0xc`/`+0x10` to rebuild the derived sheet.
+
+**Getter.** `0x12020468` therefore evaluates spec `0xa`, rounds it, adds `[sheet+0x17c]` when `[sheet+0xc]` is set, adds 2 when spec `0x15` is at least `0xa`, and clamps to `[1, [[0x12106ac0]+0x8c]]`. So a requirement field above 1 needs the Client character-sheet spec evaluation — not a raw configured hero-sheet scalar.
+
+**Consequence for the sword.** Under the still-unconfirmed `.itm` tail→row mapping, only `row+0x50` would carry a requirement (8), so eligibility would depend on that derived value. The chain is offline-recoverable, so no desktop dependency is established, but it needs three more facts: what configured hero data constructs the sheet object, the spec-index↔field mapping (the 78-name `IDSPEC_` table in `GoldenLand.exe` is the lead), and confirmation of the tail→row mapping for reference 532.
+
+**Method.** Compiled-body listings from the retained disposable Client project; the `CreateAndDump` decompiler returned empty C for these functions, so instruction listings are the evidence and the limitation is recorded.
+
+**Next.** Iteration1748 completes the interval and must then reach the mandatory review, which has to decide whether to invest in the spec chain or invalidate the route. No fabricated stats, no desktop attempt.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1748, "iteration_id": "Iteration1748", "cycle_id": "RE-C168", "started_utc": "2026-11-07T04:20:15.609120+00:00"} -->
+
+<!-- re-report {"iteration": 1748, "iteration_id": "Iteration1748", "cycle_id": "RE-C168", "outcome": "research-only", "body_sha256": "5cb824e0f2d4db91c6396f1d8d71484a30e2f5d9c0c637b17f596d13dd98e4b4"} -->
+Iteration1748 (RE-C168 r1/G3/N4, fourth and final start of the interval) consolidated the equipment contract v1; no product change.
+
+**New fact.** The Client item table `DAT_12110edc` and the eligibility service `DAT_12110efc` are both written by `FUN_120c92f8`, and `FUN_120c9554` zeroes the table. The reference list is capped at 256 entries, so no negative conclusion is drawn about other writers.
+
+**Contract v1.** Candidate `SWR_1_02_1`/532 (kind 0, `Sword_bulat`/`onehand_wpn`); route Client event 0x49 → `FUN_120a38e8` (modes 7/8) → Server `1402D7E8` → `1404A04C` → `14044F80`/`FUN_140455C0`, with kind 0 passing the receiver switch; eligibility predicate `FUN_120b2fb8` with its seven (field, getter) pairs; derivation through `FUN_1201fab4`/`FUN_1201b1c4`/`FUN_1201b034`/`FUN_12004794` and the clamp globals.
+
+**Open unknowns.** What configured hero data constructs the sheet base table; the 78-name `IDSPEC_` spec-index mapping; the `.itm` tail→row mapping for 532 (weight at `tail+0x0c` matches `weight_units`); mode 7/8 container direction; and the Client event producer, which is irrelevant to a port-driven action.
+
+**Recommendation.** The remaining facts are offline-recoverable but form a multi-start chain. The review should first test whether `scripts/hero.scr` stats feed the sheet base table and whether spec `0xa`/`0x15` follow the IDSPEC order; if either fails, the honest outcome is route invalidation rather than fabricated eligibility.
+
+**Limits.** Static and retained evidence only; no native execution, no runtime, no product change, no desktop attempt. `GlobalDataRefs` truncates at 256 references.
+
+**Next.** The four-start interval is spent, so the mandatory interval review is requested now; no implementation or closure starts before the verified strategist decision.
+<!-- /re-report -->

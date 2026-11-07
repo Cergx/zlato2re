@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C168",
+  "review_revision": 1,
+  "verification": "offline review and revision invariants only; no research/test/build/desktop reruns",
+  "canonical_start_report_bytes_preserved": true,
+  "canonical_body_sha256_verified": 4,
+  "all_four_original_acceptance_groups_unchanged": true,
+  "original_history_suffix_byte_exact": true,
+  "archives_verified": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C168/task-plan-r1.md",
+      "sha256": "e0a39a8335f5f9da891e4874d97b031602004675368c21e2107bf8c7926ba733"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C168/iteration-reports-before-r2.md",
+      "sha256": "8483178b2b88a4133c836b61c73ee0302d108b7d3b392b44b182f2c61949eb15"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C168/global-plan-before-r2.md",
+      "sha256": "312812a6f4a32b22ecb5dde37b4111993f7b091d1982463d08045cfc4a162990"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C168/user-actions-before-r2.md",
+      "sha256": "148de412e92f1c9e2d436f8902a69ee9a9a68d39e6afadcdcfec2ec7d879a593"
+    }
+  ],
+  "non_owner_hashes_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "2fa190e9b77f10f53a4cd22ae4e0e9d9fa6fed2401e0dc3f092a85c5fb02faf7",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "ecd20b210c026302299c328a3cf86e61f95d1f10a52ff38df467634beafd120f",
+    "AGENTS.md": "9e340b99836455033bc70ea8aa303e514d2edd5fcaa3d269294328a54220ec37",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "9ca4fc861aa8838ea8f97bd4717700a0b6961a437754f6dabcdeb942e36afab3",
+    "reviews/workflow-status.json": "ac47d30f57a78e75be639d258a4500e1e4c226d2ea66150c6728f96c0690d312",
+    "runs/opencode-control/owner.json": "dfa2a2612fc077be0279c1ff6da39529f020e55d5c3511c9cac206321a55e616",
+    "runs/opencode-control/STOP": null,
+    "replay/inventory.py": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4",
+    "replay/placed_session.py": "65d772bf92fef85366fb4631e9d0f9efbd7cbb6fb83760825ac2ebec505329eb",
+    "tools/ghidra/CreateAndDump.java": "010e7455e22d699d994c21853a3e61ce4ee171e18145b3ea171814f876652e5a"
+  },
+  "artifact_checks": [
+    {
+      "path": "runs/iteration1745-c168-contract/contract.json",
+      "expected": "b626de961cceeda28e0c5fef6b3457be539e46c71c1a90e007f6b3cf5815dfaa",
+      "actual": "b626de961cceeda28e0c5fef6b3457be539e46c71c1a90e007f6b3cf5815dfaa",
+      "matches": true
+    },
+    {
+      "path": "replay/inventory.py",
+      "expected": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4",
+      "actual": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4",
+      "matches": true
+    },
+    {
+      "path": "replay/placed_session.py",
+      "expected": "65d772bf92fef85366fb4631e9d0f9efbd7cbb6fb83760825ac2ebec505329eb",
+      "actual": "65d772bf92fef85366fb4631e9d0f9efbd7cbb6fb83760825ac2ebec505329eb",
+      "matches": true
+    },
+    {
+      "path": "runs/iteration1746-c168-comparator/listing.log",
+      "expected": "73adc0f3d7a1ed056b7e57e93c5d1dc73bd75e43229e33bb71a64fc14b1473ed",
+      "actual": "73adc0f3d7a1ed056b7e57e93c5d1dc73bd75e43229e33bb71a64fc14b1473ed",
+      "matches": true
+    },
+    {
+      "path": "runs/iteration1746-c168-comparator/listing2.log",
+      "expected": "f061c3a50aa4b25157a6843ea8ff13907bf0ca17d756d4c759f30eda51da3d56",
+      "actual": "f061c3a50aa4b25157a6843ea8ff13907bf0ca17d756d4c759f30eda51da3d56",
+      "matches": true
+    },
+    {
+      "path": "runs/iteration1746-c168-comparator/getter7-listing.log",
+      "expected": "576da8f6dbfe4baab331329e11be8bffadc497b8df979710155f2baa96eb8690",
+      "actual": "576da8f6dbfe4baab331329e11be8bffadc497b8df979710155f2baa96eb8690",
+      "matches": true
+    },
+    {
+      "path": "runs/iteration1746-c168-comparator/create-dump.log",
+      "expected": "66edd370507c8de4bd9d69ed8d251df23ac2a69a50b48a988197a45cad3a26f1",
+      "actual": "66edd370507c8de4bd9d69ed8d251df23ac2a69a50b48a988197a45cad3a26f1",
+      "matches": true
+    },
+    {
+      "path": "replay/inventory.py",
+      "expected": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4",
+      "actual": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4",
+      "matches": true
+    },
+    {
+      "path": "runs/iteration1747-c168-helpers/listing-0x1201b034.log",
+      "expected": "e84c8d045afafcc367a6e66f146cb0fa4f864eb3a88e6dea1c987fbdf10f1667",
+      "actual": "e84c8d045afafcc367a6e66f146cb0fa4f864eb3a88e6dea1c987fbdf10f1667",
+      "matches": true
+    },
+    {
+      "path": "runs/iteration1747-c168-helpers/listing-0x1201b1c4.log",
+      "expected": "e4ea07680ca8fea21d2d2c3ded1a15a3e5d917ef645cf5d67a00753e3a2c0fa2",
+      "actual": "e4ea07680ca8fea21d2d2c3ded1a15a3e5d917ef645cf5d67a00753e3a2c0fa2",
+      "matches": true
+    },
+    {
+      "path": "runs/iteration1747-c168-helpers/listing-0x12004794.log",
+      "expected": "d02210291374c0ebf791b23c51c9521a557b9d27a6fc86a19dc3ceb45ffe0023",
+      "actual": "d02210291374c0ebf791b23c51c9521a557b9d27a6fc86a19dc3ceb45ffe0023",
+      "matches": true
+    },
+    {
+      "path": "runs/iteration1747-c168-helpers/listing-0x1201fab4.log",
+      "expected": "58d29452e7fb45dd1c3bac33db7db9d2e24b0c82a379985a46a8bf0a51a72aa2",
+      "actual": "58d29452e7fb45dd1c3bac33db7db9d2e24b0c82a379985a46a8bf0a51a72aa2",
+      "matches": true
+    },
+    {
+      "path": "replay/inventory.py",
+      "expected": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4",
+      "actual": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4",
+      "matches": true
+    },
+    {
+      "path": "runs/iteration1748-c168-spec/contract-v1.json",
+      "expected": "cf31ec5fa0b51c01b454350577f9d99d20cab4c9dc1d47001b6dee1e5bb496de",
+      "actual": "cf31ec5fa0b51c01b454350577f9d99d20cab4c9dc1d47001b6dee1e5bb496de",
+      "matches": true
+    },
+    {
+      "path": "replay/inventory.py",
+      "expected": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4",
+      "actual": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4",
+      "matches": true
+    }
+  ],
+  "recorded_utc": "2026-11-07T04:25:39.759456+00:00"
+}

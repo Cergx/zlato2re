@@ -1,8 +1,8 @@
-<!-- re-reports {"cycle_id":"RE-C168","revision":1,"review_baseline":1744,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C168","revision":2,"review_baseline":1748,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C168 r1/G3/N4; baseline/review1744, cycle0/10, interval0/4, next1745/review by1748 AFTER authentic strategist bridge, verify-transition/activate and ONE verified/acknowledged C167 reporter. DISTINCT native-backed reversible equipment action for actually earned commander sword532; contract/caller/eligibility and ALL required-input recovery first, then supported shared-authority ordinary CLI action, consumers, strict continuity and atomic recovery. Not implemented yet; no guessed slot/flags/stats or fixture-only acceptance.
+RE-C168 r2/G3/N3; original baseline1744/review1748, cycle4/10 (research-only1745–1748), new interval0/3, next1749/review by1751 AFTER authentic strategist bridge and verify-revision/revise. Same reversible earned-sword532 outcome and FOUR ORIGINAL acceptance groups. First combine complete reached-path listing coverage, actual hero.scr→sheet producers and spec0xa/0x15 identity; then sourced loader/admission/direction/inverse and supported shared-authority ordinary equip/unequip, consumers, strict continuity and atomic recovery. Not implemented; no guessed stats, second owner ledger, fixture-only acceptance, REPORTS reset or reporter. Binding scope corrections: reviews/review-RE-C168-r1.md; canonical bodies below preserved verbatim.
 
 C167 CLOSED COMPLETED finalr2: all FOUR ORIGINAL explicit restart groups supported; COMPLETED1741–1744,4/10/final interval1/2,six unused ceiling starts. Final plan/full REPORTS archived byte-exact under reviews/archive/RE-C167/ BEFORE this reset; r1 revision archives remain unchanged.1744 closes consumed session.publish restoration gap in harness only before identical same-child retry.1741 permanent nonempty-residue-test overclaim remains corrected; ordinary writer supplies real override/reset proof. Canonical bodies preserved verbatim.
 
@@ -58,4 +58,22 @@ Iteration1747 (RE-C168 r1/G3/N4, third start) decoded all four derivation helper
 **Method.** Compiled-body listings from the retained disposable Client project; the `CreateAndDump` decompiler returned empty C for these functions, so instruction listings are the evidence and the limitation is recorded.
 
 **Next.** Iteration1748 completes the interval and must then reach the mandatory review, which has to decide whether to invest in the spec chain or invalidate the route. No fabricated stats, no desktop attempt.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1748, "iteration_id": "Iteration1748", "cycle_id": "RE-C168", "started_utc": "2026-11-07T04:20:15.609120+00:00"} -->
+
+<!-- re-report {"iteration": 1748, "iteration_id": "Iteration1748", "cycle_id": "RE-C168", "outcome": "research-only", "body_sha256": "5cb824e0f2d4db91c6396f1d8d71484a30e2f5d9c0c637b17f596d13dd98e4b4"} -->
+Iteration1748 (RE-C168 r1/G3/N4, fourth and final start of the interval) consolidated the equipment contract v1; no product change.
+
+**New fact.** The Client item table `DAT_12110edc` and the eligibility service `DAT_12110efc` are both written by `FUN_120c92f8`, and `FUN_120c9554` zeroes the table. The reference list is capped at 256 entries, so no negative conclusion is drawn about other writers.
+
+**Contract v1.** Candidate `SWR_1_02_1`/532 (kind 0, `Sword_bulat`/`onehand_wpn`); route Client event 0x49 → `FUN_120a38e8` (modes 7/8) → Server `1402D7E8` → `1404A04C` → `14044F80`/`FUN_140455C0`, with kind 0 passing the receiver switch; eligibility predicate `FUN_120b2fb8` with its seven (field, getter) pairs; derivation through `FUN_1201fab4`/`FUN_1201b1c4`/`FUN_1201b034`/`FUN_12004794` and the clamp globals.
+
+**Open unknowns.** What configured hero data constructs the sheet base table; the 78-name `IDSPEC_` spec-index mapping; the `.itm` tail→row mapping for 532 (weight at `tail+0x0c` matches `weight_units`); mode 7/8 container direction; and the Client event producer, which is irrelevant to a port-driven action.
+
+**Recommendation.** The remaining facts are offline-recoverable but form a multi-start chain. The review should first test whether `scripts/hero.scr` stats feed the sheet base table and whether spec `0xa`/`0x15` follow the IDSPEC order; if either fails, the honest outcome is route invalidation rather than fabricated eligibility.
+
+**Limits.** Static and retained evidence only; no native execution, no runtime, no product change, no desktop attempt. `GlobalDataRefs` truncates at 256 references.
+
+**Next.** The four-start interval is spent, so the mandatory interval review is requested now; no implementation or closure starts before the verified strategist decision.
 <!-- /re-report -->

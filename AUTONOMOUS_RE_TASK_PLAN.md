@@ -1,12 +1,12 @@
-<!-- re-plan {"cycle_id":"RE-C168","revision":1,"status":"active","type":"native-backed reversible equipment action for the earned commander sword","global_milestone":"G3","baseline_iteration":1744,"review_baseline":1744,"N":4,"latest_review":"reviews/review-RE-C167-r2.md"} -->
+<!-- re-plan {"cycle_id":"RE-C168","revision":2,"status":"active","type":"native-backed reversible equipment action for the earned commander sword","global_milestone":"G3","baseline_iteration":1744,"review_baseline":1748,"N":3,"latest_review":"reviews/review-RE-C168-r1.md"} -->
 
-# RE-C168 r1 — earned sword to supported reversible equipment action
+# RE-C168 r2 — sourced hero eligibility to reversible earned-sword action
 
 ## Coherent outcome and accounting
 
 In the EXISTING foreground-free placed terminal, the real commander7629 grant produces SWR_1_02_1/reference532. Recover the bounded native equipment admission/mutation contract and its required inputs, then let this actual owned sword undergo one supported equip/unequip pair without duplication, invented slot/flags or forged actor eligibility. Ordinary equipment/inventory/detail consumers, continued authored play and strict saved/fresh-reader continuity must consume the same authority. A resource classification or standalone fixture is intermediate, not acceptance.
 
-G3/N4; baseline/review1744, cycle0/10, interval0/4, next1745/review by1748 AFTER authentic strategist bridge, verify-transition/activate and ONE verified/acknowledged C167 reporter. Normally3–5 dependent starts; N4 is a ceiling, not a quota or one-field-per-start checklist. Count every failed/research-only/interrupted substantive start; hard maximum10 per cycle. Default may repair local tools, follow required-input dependencies and change methods within target without another review.
+G3/N3; original baseline1744, review baseline1748, cycle4/10 (research-only1745–1748), new interval0/3, next1749/review by1751 AFTER authentic strategist bridge and verify-revision/revise. Same open cycle, same outcome and FOUR ORIGINAL acceptance groups; no REPORTS reset or reporter. N3 is a ceiling, not a quota or one-query-per-start checklist. Count every failed/research-only/interrupted substantive start; hard maximum10 unchanged. Default may repair local tools, follow required-input dependencies and change methods within target without another review.
 
 C167 CLOSED COMPLETED finalr2: COMPLETED1741–1744,4/10/final interval1/2/six unused ceiling starts. All four original explicit-restart groups accepted.1744 repairs the consumed session.publish restoration in the observer only; same-child named refusal/full-pair retention/exact restoration/identical retry and writer/distinct-reader old-byte Load are joined. Canonical reports archived verbatim;1741 permanent nonempty-residue-test overclaim remains corrected, not rewritten. C157/C158/C162 original missing acceptance is unchanged.
 
@@ -17,6 +17,18 @@ Reuse PlacedSession/PlacedTerminalSession, ScriptPersonOwnerBinding/CurrentInven
 `evidence/native-equipment-wear-contracts.json` locates scripts/herowear.scr and wear categories only. `evidence/native-inventory-contracts.json` is inventory-resource grammar, not action semantics. `tools/observe_p382_equipment_request.py` contains retained read-only actor equipment/current-owner observations; inspect existing artifacts as leads, NEVER run its desktop route here. Actor+0x0c/+0x10 labels in that observer are hypotheses until their existing evidence is checked. These leads do not establish an equip handler or supported eligibility.
 
 Before reuse inspect concrete configured legacy equipment implementation/resources read-only as leads, with bounded provenance classification. Validate selected facts against packaged resources and native binaries/retained traces; legacy behavior is not authority. Use configured roots, existing analyzed Ghidra/static tools and PE32 discipline. No broad item census or fresh infrastructure.
+
+## r1 review corrections and first r2 milestone
+
+1745–1748 recover candidate route/requirements/getter dependencies, not a runnable equipment contract; no product behavior changed. Retained helper listings stop at first returns: FUN_1201b1c4 omits its nonzero path, selector/spec lookup omit branch targets, and comparator listing2 omits its success block. Function-body metadata does not establish complete reached-path decode. The supplied1748 xref logs show DAT_12110edc writes, not independent proof of the DAT_12110efc constructor. Parent records factual supersession in evidence/STATE; preserve canonical reports verbatim.
+
+In the FIRST meaningful start combine listing-coverage repair with BOTH cheap discriminators: (a) trace actual packaged/configured hero.scr fields through the record producer into the selector's0x47-dword source/sheet flags/rebuild inputs; (b) bind spec0xa/0x15 to actual native field identities. IDSPEC ordinal equivalence is a hypothesis, not authority; a direct accessor/registration/producer mapping is an allowed alternative. A failed ordinal guess alone does not invalidate the route.
+
+Deliver one source-to-input table (member/field, native writer, getter/branch, configured value or exact missing dependency), including reached evaluator branches, modifier/flag producers and clamp configuration. Then join532 loader→row requirements, real hero eligibility, service/owner admission, mode7/8 direction and inverse. Do not assume a base-value passthrough, zero modifiers, missing initialization/allocation or fabricated stats.
+
+Observable checkpoint: a numerically reproducible eligibility result for the ACTUALLY configured Hero and532, with source-backed loader/admission/direction/inverse sufficient to implement. If supported, combine smallest shared-authority implementation with ordinary-child consumer smoke immediately and complete the unchanged continuity/recovery envelope. A rejection from the actual producer is a discriminator, not permission to raise stats or substitute another item. A table/fixture alone is not consumer acceptance.
+
+Mandatory review by1751 (at most7/10), before1752. Earlier review only on achieved outcome, material route invalidation (e.g. actual Hero/sword cannot execute the pair under supported authored state), necessary protected/desktop-only dependency, or equivalent failures with no useful in-plan alternative; immediate safety stops remain. If no executable sourced route emerges, assess honest partial/blocked closure instead of perpetuating an unbounded spec chain. No one-query starts, prose-only consolidation campaign or fresh general infrastructure.
 
 ## Dependent work
 
@@ -37,10 +49,10 @@ These are dependent milestones, not five compulsory iterations. Combine contract
 
 ## Review, boundaries and handoff
 
-Review by1748 BEFORE another start, or early only on achieved outcome, materially invalidated route/scope, necessary protected-file change, repeated equivalent failures without useful in-plan alternative, or immediate safety stop. At review choose executable extend/revise/close honestly; N exhaustion is not a user-only blocker. Preserve starts across revisions; do not rename the missing contract to escape the ceiling.
+Review by1751 BEFORE another start, or early only under the conditions above. N exhaustion is a decision checkpoint, not a user-only blocker. Preserve all starts across revisions; do not rename the missing contract or weaken acceptance to escape the ceiling.
 
 No Tk/Tcl window, game/DXWnd, focus/input/capture/native-memory/debugger/audio or renewed desktop attempt. Desktop terminally paused; mode/STOP/owner/roles/standing authorization unchanged. Static headless analysis and foreground-free ordinary CLI only. All intentional writes under resolved project_root, no protected-root writes; no game copy unless isolation genuinely requires it.
 
 No general equipment/stat/combat/trade/loot engine, graphical cutover, quest engine, evaluator widening, natural new-game simulation, broad census, generic harness or continuation driver. C157 quantity predicates/C158 quest receiver/C162 graphical gaps remain deferred and unaccepted; this is a DISTINCT owned action, not renamed acceptance for them. Project incomplete; optimization UNMEASURED. No user prerequisite; UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.
 
-Latest review `reviews/review-RE-C167-r2.md`; closed C167 inputs/closure/reporter input/audit `reviews/archive/RE-C167/`; ready receipt `reviews/transitions/RE-C167-r2-to-RE-C168.receipt.json`. Parent verifies authentic bridge and verify-transition, aligns factual STATE high-water1744/sole NEXT to this plan, activates, then waits for ONE verified/acknowledged C167 @task reporter with fresh parent-clock recorded_utc before1745. Reviewer leaves STATE/status/RESULTS_RU/LOOP/implementation/tests/evidence untouched.
+Latest review `reviews/review-RE-C168-r1.md`; r1 plan/pre-revision REPORTS/owner snapshots/disposition under `reviews/archive/RE-C168/`; recovery `reviews/transitions/RE-C168-r1-to-r2.pre-revision.json`; ready revision receipt `reviews/transitions/RE-C168-r1-to-r2.json`. Parent verifies authentic bridge and verify-revision, aligns STATE high-water1748/sole NEXT r2 G3 N3 baseline1744/review1748 cycle4/10 interval0/3 next1749/by1751 and factual scope corrections, then revise (NOT activate). No closed-cycle reporter. Prior C167 closure/reporting unchanged. Reviewer leaves STATE/status/RESULTS_RU/LOOP/implementation/tests/evidence untouched.

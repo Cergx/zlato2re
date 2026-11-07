@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-07 — Iteration1744 — RE-C167 CLOSED COMPLETED / RE-C168 selected
+# Autonomous RE global plan — Last reconciled: 2026-11-07 — Iteration1748 — RE-C168 SAME OPEN r2
 
 ## Authority and read path
 
@@ -21,7 +21,7 @@ Deliver a finished, runnable behavioral reimplementation of GoldenLand 2, playab
 
 ## Milestone status
 
-As-of basis: C155/C156/C159/C160/C161/C163/C164/C165/C167 CLOSED COMPLETED; C157/C158/C162 CLOSED PARTIAL unchanged; C166 CLOSED BLOCKED. C167 finalr2 accepts all four bounded restart groups at4/10/final interval1/2;1744 repairs exact consumed-instance publication restoration in the observer. Select DISTINCT C168r1/G3/N4 baseline/review1744,next1745/by1748 after authentic bridge, verify-transition/activate and ONE verified/acknowledged C167 reporter. Desktop remains paused.
+As-of basis: C155/C156/C159/C160/C161/C163/C164/C165/C167 CLOSED COMPLETED; C157/C158/C162 CLOSED PARTIAL unchanged; C166 CLOSED BLOCKED. C168 r1 spent four research-only starts1745–1748 with no product change. Interval review extends SAME OPEN C168 to r2/G3/N3, original baseline1744/review1748,4/10,new interval0/3,next1749/by1751 after authentic bridge and verify-revision/revise. All four original equipment acceptance groups remain unmet; no reporter/reset. Desktop remains paused.
 
 | ID | Integrated outcome | Status | Achieved / remaining | Evidence or provenance |
 | --- | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ C150–C154 remain CLOSED PARTIAL. C155 CLOSED COMPLETED finalr9 with nine canon
 
 ## Current strategy and blockers
 
-**RE-C168 r1 / G3 / N4: first native-backed reversible equipment action for the actually earned commander sword532.** Baseline/review1744,cycle0/10,interval0/4,next1745/by1748 after authentic bridge, verify-transition/activate and ONE verified/acknowledged C167 reporter. First recover native action/caller, owner/slot movement, reverse action, eligibility and ALL required-input producers; wear categories and legacy behavior are leads, not equip semantics. Then supported minimal shared-authority CLI equip/unequip, ordinary equipment/inventory/details readback, conservation/continued authored play, strict Save/Load/distinct reader, coherent restart and consumed-edge atomic refusal/exact restoration/same-child retry. No guessed slot/flags/stats, synthetic success producer or general equipment/combat engine; contract/inputs missing means dependency work and honest review, not fabricated implementation. New owned action, NOT renamed C157/C158 or another restart finalizer.
+**RE-C168 r2 / G3 / N3: first native-backed reversible equipment action for the actually earned commander sword532.** Original baseline1744/review1748,4/10 (research-only1745–1748),new interval0/3,next1749/by1751 after authentic bridge and verify-revision/revise. First combine actual hero.scr→sheet producer and spec0xa/0x15 identity discriminators with complete reached-path listing coverage. r1 helper listings stop at early returns; complete evaluator/constructor semantics are not established. IDSPEC order and item tail→row remain hypotheses. Require real configured eligibility plus loader/admission/mode direction/inverse, then minimal shared-authority CLI equip/unequip and the FOUR ORIGINAL consumer/continuity/recovery/background groups. No stats/slot guesses, second owner ledger, fixture-only acceptance or general engine. If no executable sourced route emerges, assess honest closure at the finite checkpoint; a failed shortcut alone is not global impossibility. Review reviews/review-RE-C168-r1.md; archives reviews/archive/RE-C168/; revision reviews/transitions/RE-C168-r1-to-r2.json. Same cycle, no reporter/reset; no desktop authorization.
 
 C156 accepted anchor: real commander7629 earns Hero812/1000+532/1/world0/RNG1255958651; strict schema3 writer, same-process Load, distinct reader and source-refusal/exact-path recovery retain owner without replay. Full captures and original claims: reviews/review-RE-C156-r5.md and reviews/archive/RE-C156/. Calculated PORT_ONLY only, not native save/world/RNG parity.
 
@@ -63,6 +63,8 @@ C167 CLOSED COMPLETED finalr2: all four original bounded groups supported; COMPL
 ## History index
 
 Newest-first cycle IDs/ranges below locate history, not current direction or uniform acceptance verdicts. All line references are to the byte-preserved initial `docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md` snapshot; later prepends will shift them, so use the named headings and cycle-ID search. The history is intentionally heterogeneous and includes appended corrections; selective cycle search plus its final review/archive resolves superseded text.
+
+- **RE-C168 r1 reviewed → SAME OPEN r2:** research-only1745–1748,4/10; no new playable equipment. Native candidate route/getter/sheet dependencies useful, but first-return listings do not establish full reached evaluator/predicate closure; DAT_12110efc construction is not independently joined by the supplied1748 xref logs. r2/G3/N3 review1748,next1749/by1751 combines actual hero input/spec identity discriminators, missing branch coverage and remaining native admission/direction before implementation. FOUR ORIGINAL groups unchanged; no reset/reporter. Review reviews/review-RE-C168-r1.md; revision archives reviews/archive/RE-C168/; receipt reviews/transitions/RE-C168-r1-to-r2.json.
 
 - **RE-C167 finalr2 CLOSED COMPLETED — C168 r1 selected:** COMPLETED1741–1744,4/10/final interval1/2/six unused starts; all four original bounded restart groups accepted. r1's module-vs-instance restoration gap repaired1744 in observer only; actual session.publish exact before identical same-PID retry. Canonical residue-test correction retained. Review reviews/review-RE-C167-r2.md; final archives/closure/reporter inputs reviews/archive/RE-C167/; receipt reviews/transitions/RE-C167-r2-to-RE-C168.receipt.json. C168G3/N4 baseline/review1744,next1745/by1748 selects native-backed reversible earned-sword equipment action; contract/input recovery first,not implemented yet. Prior r1 in-cycle review/archives remain historical,not a separate cycle close.
 
