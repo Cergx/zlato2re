@@ -23,3 +23,21 @@ Iteration1729 (RE-C164 r1/G5/N4, first start; begin `2026-11-06T23:01:54.608405+
 
 **Limits.** Calculated PORT_ONLY for the bounded `l10_1` commander ↔ `l10_2` P552 route only: no native world/location/save parity, no graphical journey UI, no other destinations, no desktop operation. Committed quest/stage requests still refuse the progress checkpoint. C162's scale1 envelope stays unexecuted.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1730, "iteration_id": "Iteration1730", "cycle_id": "RE-C164", "started_utc": "2026-11-06T23:56:54.978471+00:00"} -->
+
+<!-- re-report {"iteration": 1730, "iteration_id": "Iteration1730", "cycle_id": "RE-C164", "outcome": "completed", "body_sha256": "e3ce934e5d3e754869a9809833af9465f20bd80b16dae5ea71d1b7423fdc7844"} -->
+Iteration1730 (RE-C164 r1/G5/N4, second start; begin `2026-11-06T23:56:54.978471+00:00`) accepted the travel-aware journey through real ordinary children. No product code changed: the run verifies the 1729 profile end to end.
+
+**Production and same-session restoration.** One child earned the source-backed owner (`7629` → `812/1000` + `532/1`), authored `L12_Colonel_povtor=1` (`7628`/`7632`), travelled `L10_2` with the packaged entry `L10_2_e_L10_1` at `(26,277)`/direction 7, read the real P552 page `1620` (`Чего?`), replied `3285` and saved the journey at `l10_2/(247,129)`. It then changed the live journey to `povtor=2` (reverse travel, page `7644`, reply `7645`) and an ordinary `load` restored `l10_2` / `[247,129]` / `L10_2_e_L10_1` with `povtor=1`, the same owner rows and no duplication; the continuation reopened page `1620`.
+
+**Fresh-process restoration and later progress.** A distinct reader resumed that document before publication (startup page `1620`), travelled back, selected the commander at `7644`, chose `7645` (`povtor=2`) and its explicit Save rewrote the resumed document at `l10_1/(210,125)` with entry `L10_1_e_L10_2`. A second fresh reader resumed those exact bytes and opened the authored repeat page `7649` (the measured `povtor=2` page; `7807`/`7644` are the absent/`1` pages), then reached `L10_2` again; `quit` and EOF left the bytes untouched.
+
+**Strict refusals and recovery.** An owner-profile document presented at a journey context, a truncated payload and a tampered entry name each refused by name with the whole session/checkpoint pair unchanged, and the real journey document still loaded afterwards. One injected journey-writer failure kept the previous bytes and one injected reader failure kept owner/place/path; each restored the exact callable and the identical command succeeded in the same still-running child. A tampered `--resume-checkpoint` exited 2 with empty stdout and a named stderr refusal, publishing nothing.
+
+**Background envelope.** Nine children plus the 11 positive controls; every child carries an import-time guard record, records no Tk import and no desktop modules, and the sink log has zero attempts while the pins stayed equal (82). Verdict: `runs/iteration1730-c164-acceptance/verdict.json` (`all_cases_pass: true`).
+
+**Harness history (retained, not product failures).** Earlier attempts aborted on a missing observer branch and space-joined commands; three later attempts revealed that the terminal adopts a resumed document path as its save path, so a second `--checkpoint-path` does not survive resume. The canonical attempt therefore uses a dedicated fault-writer (three saves: write, injected fault, identical retry) and lets the resumed reader rewrite its own document with new progress; that contract is recorded in the evidence limits.
+
+**Limits.** Calculated PORT_ONLY for the bounded `l10_1` commander ↔ `l10_2` P552 route; no native world/location/save parity, no graphical journey UI, no desktop operation, and no full-suite re-run because the product is unchanged since the 933-test run in Iteration1729.
+<!-- /re-report -->

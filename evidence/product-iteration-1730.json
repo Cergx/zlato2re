@@ -1,0 +1,259 @@
+{
+  "iteration": 1730,
+  "cycle_id": "RE-C164",
+  "revision": 1,
+  "kind": "travel-aware journey acceptance: ordinary production, same-session and fresh restoration, strict refusals, background envelope",
+  "recorded_utc": "2026-11-07T00:03:40Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1730
+  },
+  "status": "COMPLETED_ACCEPTANCE",
+  "outcome": "completed",
+  "product_change": "none in this iteration; the acceptance exercises the 1729 journey profile",
+  "canonical_run": "C:\\re\\zlato2re\\runs\\iteration1730-c164-acceptance\\attempt6-8c7bc5414b6a48a788516a869193e626",
+  "superseded_attempts": {
+    "attempt1-2": "observer lacked a set branch and joined commands with spaces; both aborted before any acceptance claim",
+    "attempt3-5": "the second writer resumed a document and the terminal adopts the resumed path as its save path, so \"B\" overwrote A; the harness was restructured into writer-a, a separate fault-writer, and a reader whose explicit Save intentionally rewrites the resumed document with new progress. No product defect was involved."
+  },
+  "children": {
+    "writer-a": {
+      "pid": 19224,
+      "returncode": 0,
+      "checkpoint_sha256": "e4d033d65dbef295e89862e7f1412d5e5205cd9a4284bae98c876f3c65b04b75",
+      "desktop_attempts": 0
+    },
+    "fault-writer": {
+      "pid": 12184,
+      "returncode": 0,
+      "checkpoint_sha256": "e4d033d65dbef295e89862e7f1412d5e5205cd9a4284bae98c876f3c65b04b75",
+      "desktop_attempts": 0
+    },
+    "owner": {
+      "pid": 8564,
+      "returncode": 0,
+      "checkpoint_sha256": "08af751f7640d03710d4435356b469d1894c0a84e91ef5da8a77327d70240445",
+      "desktop_attempts": 0
+    },
+    "faults": {
+      "pid": 20308,
+      "returncode": 0,
+      "checkpoint_sha256": "e4d033d65dbef295e89862e7f1412d5e5205cd9a4284bae98c876f3c65b04b75",
+      "desktop_attempts": 0
+    },
+    "reader-fault": {
+      "pid": 13992,
+      "returncode": 0,
+      "checkpoint_sha256": "e4d033d65dbef295e89862e7f1412d5e5205cd9a4284bae98c876f3c65b04b75",
+      "desktop_attempts": 0
+    },
+    "startup-fail": {
+      "pid": 21996,
+      "returncode": 2,
+      "checkpoint_sha256": "254ea99dd26ccd873be3697d82ec150306f842929ca56b211464894a0600d278",
+      "desktop_attempts": 0
+    },
+    "reader": {
+      "pid": 21724,
+      "returncode": 0,
+      "checkpoint_sha256": "b4d68016a67fdf5219da8947491446668c8a5ed2fca27f5203fc18a441a85587",
+      "desktop_attempts": 0
+    },
+    "reader2": {
+      "pid": 16112,
+      "returncode": 0,
+      "checkpoint_sha256": "b4d68016a67fdf5219da8947491446668c8a5ed2fca27f5203fc18a441a85587",
+      "desktop_attempts": 0
+    },
+    "eof": {
+      "pid": 19592,
+      "returncode": 0,
+      "checkpoint_sha256": "b4d68016a67fdf5219da8947491446668c8a5ed2fca27f5203fc18a441a85587",
+      "desktop_attempts": 0
+    }
+  },
+  "documents": {
+    "a": "b4d68016a67fdf5219da8947491446668c8a5ed2fca27f5203fc18a441a85587",
+    "f": "e4d033d65dbef295e89862e7f1412d5e5205cd9a4284bae98c876f3c65b04b75",
+    "owner": "08af751f7640d03710d4435356b469d1894c0a84e91ef5da8a77327d70240445"
+  },
+  "checks": {
+    "writer-a": {
+      "exit_as_expected": true,
+      "guard_installed_at_start": true,
+      "guard_installed_at_end": true,
+      "no_tk_import": true,
+      "no_desktop_modules": true,
+      "zero_desktop_attempts": true,
+      "pid_argv_cwd": true,
+      "raw_streams_retained": true,
+      "journey_saved_at_destination": true,
+      "live_change_before_load": true,
+      "load_restored_saved_journey": true,
+      "continuation_reopened_p552": true,
+      "owner_not_duplicated": true,
+      "quit_does_not_autosave": true
+    },
+    "fault-writer": {
+      "exit_as_expected": true,
+      "guard_installed_at_start": true,
+      "guard_installed_at_end": true,
+      "no_tk_import": true,
+      "no_desktop_modules": true,
+      "zero_desktop_attempts": true,
+      "pid_argv_cwd": true,
+      "raw_streams_retained": true,
+      "first_document_written": true,
+      "save_fault_refused_unchanged": true,
+      "save_fault_kept_previous_bytes": true,
+      "save_edge_restored_exactly": true,
+      "same_save_retried_to_identical_bytes": true,
+      "quit_does_not_autosave_f": true
+    },
+    "owner": {
+      "exit_as_expected": true,
+      "guard_installed_at_start": true,
+      "guard_installed_at_end": true,
+      "no_tk_import": true,
+      "no_desktop_modules": true,
+      "zero_desktop_attempts": true,
+      "pid_argv_cwd": true,
+      "raw_streams_retained": true
+    },
+    "faults": {
+      "exit_as_expected": true,
+      "guard_installed_at_start": true,
+      "guard_installed_at_end": true,
+      "no_tk_import": true,
+      "no_desktop_modules": true,
+      "zero_desktop_attempts": true,
+      "pid_argv_cwd": true,
+      "raw_streams_retained": true,
+      "three_named_refusals_all_unchanged": true,
+      "owner_document_refused_at_journey_context": true,
+      "malformed_refused": true,
+      "tampered_entry_refused": true,
+      "journey_document_still_loads": true,
+      "refusals_kept_the_resumed_bytes": true
+    },
+    "reader-fault": {
+      "exit_as_expected": true,
+      "guard_installed_at_start": true,
+      "guard_installed_at_end": true,
+      "no_tk_import": true,
+      "no_desktop_modules": true,
+      "zero_desktop_attempts": true,
+      "pid_argv_cwd": true,
+      "raw_streams_retained": true,
+      "reader_fault_refused_unchanged": true,
+      "reader_fault_kept_owner_and_place": true,
+      "read_edge_restored_exactly": true,
+      "same_load_retried": true,
+      "failed_load_left_bytes": true
+    },
+    "startup-fail": {
+      "exit_as_expected": true,
+      "guard_installed_at_start": true,
+      "guard_installed_at_end": true,
+      "no_tk_import": true,
+      "no_desktop_modules": true,
+      "zero_desktop_attempts": true,
+      "pid_argv_cwd": true,
+      "raw_streams_retained": true,
+      "refused_before_publication": true,
+      "named_stderr": true
+    },
+    "reader": {
+      "exit_as_expected": true,
+      "guard_installed_at_start": true,
+      "guard_installed_at_end": true,
+      "no_tk_import": true,
+      "no_desktop_modules": true,
+      "zero_desktop_attempts": true,
+      "pid_argv_cwd": true,
+      "raw_streams_retained": true,
+      "resumed_before_publication": true,
+      "startup_page_is_p552": true,
+      "new_progress_saved": true,
+      "save_rewrote_the_resumed_document": true
+    },
+    "reader2": {
+      "exit_as_expected": true,
+      "guard_installed_at_start": true,
+      "guard_installed_at_end": true,
+      "no_tk_import": true,
+      "no_desktop_modules": true,
+      "zero_desktop_attempts": true,
+      "pid_argv_cwd": true,
+      "raw_streams_retained": true,
+      "fresh_reader_observes_new_progress": true,
+      "startup_page_is_authored_7649": true,
+      "continued_to_p552": true,
+      "quit_keeps_bytes": true
+    },
+    "eof": {
+      "exit_as_expected": true,
+      "guard_installed_at_start": true,
+      "guard_installed_at_end": true,
+      "no_tk_import": true,
+      "no_desktop_modules": true,
+      "zero_desktop_attempts": true,
+      "pid_argv_cwd": true,
+      "raw_streams_retained": true,
+      "resumed_new_progress": true,
+      "eof_never_autosaves": true
+    }
+  },
+  "totals": {
+    "all_cases_pass": true,
+    "pins_unchanged": true,
+    "pin_count": 82,
+    "children_zero_attempts": true,
+    "desktop_controls": {
+      "all_guarded": true,
+      "one_independent_attempt_per_control": true
+    },
+    "positive_controls": [
+      "Tk",
+      "Toplevel",
+      "screen_grab",
+      "SetForegroundWindow",
+      "cached_foreground",
+      "keybd_event",
+      "SendInput",
+      "BlockInput",
+      "mouse_event",
+      "SetCursorPos",
+      "SetWindowPos"
+    ]
+  },
+  "measured_route": {
+    "production": "commander 7807 -> 7629 (owner 812/1000 + 532/1) -> 7628/7632 (L12_Colonel_povtor=1) -> travel L10_2 entry L10_2_e_L10_1 at (26,277)/7 -> P552(247,129) page 1620 (Чего?) -> 3285 close",
+    "journey A": "saved at l10_2/(247,129) with the owner, povtor=1 and the entry",
+    "same session": "live change to povtor=2, then ordinary load restored l10_2/(247,129)/entry/povtor=1 and reopened page 1620",
+    "fresh reader": "resumed A before publication (page 1620), travelled to l10_1, selected 7644, chose 7645 -> povtor=2, and its explicit Save rewrote the resumed document at l10_1/(210,125) with entry L10_1_e_L10_2",
+    "later readers": "reader2 resumed the rewritten bytes and opened the authored repeat page 7649 (povtor=2), then reached L10_2 again; EOF left the bytes untouched",
+    "refusals": "owner-profile document at a journey context, malformed payload and tampered entry name each refused with the whole pair unchanged; the journey document still loaded afterwards",
+    "recovery": "one injected journey writer failure and one injected reader failure kept the previous bytes, restored the exact callable and the same command succeeded in the SAME child",
+    "startup": "a tampered --resume-checkpoint exited 2 with empty stdout and a named stderr refusal, publishing nothing"
+  },
+  "product_hashes": {
+    "replay/placed_checkpoint.py": "d9fc3c41bf6cd485a3fca56656b8c3d900dcbd4f83178b2295ad8d21c64d07c1",
+    "replay/placed_session.py": "d0ee866b2100e72faf45a2aa26b97f35040f81023fe70bbd29bd8698297ed6ac",
+    "replay/placed_terminal.py": "63c1fad525c1f175c43edf4d7d91fb7327b011201908011857a311b82f78c742",
+    "tests/test_placed_terminal.py": "25a4bcdc5dd8e77279d99a058059ca2d6c26fbbd9034d2186ebaa6a9fda3918a",
+    "tests/run_all.py": "53fc3aa836aacc6e58f3f67fd3224001b57820cd3873e6d373ff18c350adcc9d"
+  },
+  "harness_hashes": {
+    "observe.py": "14aa1ba4a460cc64cd0e50cf5fea43fbec05baa89851dd7b43e649b8f8c0ab55",
+    "acceptance.py": "04dc6bbec564d24d841c81ea4d7bbab72f7c3b529e05280945cfdf0ab0a80842",
+    "finalize.py": "816a908b4bb8960432cc3542789fa2777e80ae92ef2abcebeb44fdad518db6ad",
+    "verdict.json": "1e8570bb5f06e241f6ab53317a49991369379e549e33b81f9c403f2719f32608"
+  },
+  "limits": [
+    "Calculated PORT_ONLY for the bounded l10_1 commander <-> l10_2 P552 route; no native world/location/save/RNG parity and no graphical journey UI.",
+    "The terminal adopts a resumed document path as its save path, so a post-resume explicit Save rewrites that document; this is the measured consumer contract, not a new save-target command.",
+    "Page 7649 is the authored commander repeat page for povtor=2, measured here; 7807/7644 are the povtor absent/1 pages.",
+    "Desktop operations stay paused: the sink was installed in every child with one import-time record each, the suite log and children show zero attempts, and the 11 positive controls are separate children.",
+    "No full-suite re-run in 1730 because no product code changed; the 1729 suite remains the last product-wide run (933 OK)."
+  ]
+}
