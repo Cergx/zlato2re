@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C176",
+  "revision": 5,
+  "recorded_utc": "2026-11-07T16:02:25.803686+00:00",
+  "method": "Offline retained-object/source/hash inspection only; no product/tests/build/controls/desktop or research execution. Workflow status read-only command executed.",
+  "canonical_reports": [
+    {
+      "iteration": 1815,
+      "outcome": "partial",
+      "hash_equal": true
+    },
+    {
+      "iteration": 1816,
+      "outcome": "partial",
+      "hash_equal": true
+    },
+    {
+      "iteration": 1817,
+      "outcome": "partial",
+      "hash_equal": true
+    },
+    {
+      "iteration": 1818,
+      "outcome": "partial",
+      "hash_equal": true
+    },
+    {
+      "iteration": 1819,
+      "outcome": "partial",
+      "hash_equal": true
+    }
+  ],
+  "finite_pin_files": 84,
+  "pin_errors": [],
+  "module_rows": 144,
+  "module_errors": [],
+  "raw_stream_errors": [],
+  "proof_raw_equals_manifest": true,
+  "modules_raw_equals_manifest": true,
+  "inputs_raw_equals_manifest": true,
+  "controls": {
+    "cases": 11,
+    "attempts": 11,
+    "pid_case_join": true,
+    "raw_streams": 22,
+    "raw_stream_hashes_match": true
+  },
+  "child": {
+    "pid": 16972,
+    "exit": 0,
+    "stderr_bytes": 0
+  },
+  "proof_rows": 68,
+  "first_fault_chronology_zero_based": [
+    16,
+    18,
+    19,
+    20
+  ],
+  "pre_refused_restored_models_equal": true,
+  "command_before_file_observations": 25,
+  "save_command_refused_file_equal": true,
+  "save_file": {
+    "exists": true,
+    "bytes": 964,
+    "sha256": "0c7f284d50240743ee91fa76127623d2a925dbd3bfbe58ba472b63dde452168f"
+  },
+  "restart_files_equal": true,
+  "neutral_read_pairs": 6,
+  "all_read_model_pairs_equal": true,
+  "missing_files_at": [
+    {
+      "proof_index": 9,
+      "tag": "party-read"
+    },
+    {
+      "proof_index": 18,
+      "tag": "publication-refused"
+    },
+    {
+      "proof_index": 20,
+      "tag": "restored-at-command-read"
+    },
+    {
+      "proof_index": 24,
+      "tag": "party-read"
+    },
+    {
+      "proof_index": 37,
+      "tag": "party-read"
+    },
+    {
+      "proof_index": 49,
+      "tag": "party-read"
+    },
+    {
+      "proof_index": 57,
+      "tag": "party-read"
+    },
+    {
+      "proof_index": 65,
+      "tag": "party-read"
+    }
+  ],
+  "literal_manifest_checkpoint_files": [],
+  "exit_checkpoint_path": null,
+  "exit_checkpoint_files": [],
+  "malformed_party_extra_present": false,
+  "builder_coverage": "tests2570-2588 still replace _evaluate with prebuilt views; no raw placed_dialogue_page fixture",
+  "entry_guard": "tests2614-2628 reaches open/_apply_policy nonmember refusal; not publication/retirement fault",
+  "semantic_snapshot_key_removed": true,
+  "six_level_negative_search": "reported in evidence/assignment; no retained script, visited/output population or positive control in assigned run. Not independently accepted. Not a prerequisite.",
+  "parent_focused_suite": "retained suite.log:111 tests OK,301.611s; reviewer did not rerun",
+  "accounting_correction": "Five unique starts1815-1819 means five remaining ceiling starts1820-1824, not the assignment statement of two. N2 authorizes only1820-1821."
+}

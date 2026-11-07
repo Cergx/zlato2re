@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision_disposition",
+  "cycle_id": "RE-C176",
+  "revision": 5,
+  "successor_revision": 6,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1814,
+  "review_baseline": 1818,
+  "next_review_baseline": 1819,
+  "old_review_budget": 2,
+  "next_review_budget": 2,
+  "iteration_range": [
+    1815,
+    1819
+  ],
+  "interval_iteration_range": [
+    1819,
+    1819
+  ],
+  "old_interval_starts_consumed": 1,
+  "preserved_iterations": [
+    1815,
+    1816,
+    1817,
+    1818,
+    1819
+  ],
+  "started_count": 5,
+  "failed_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "completed": [],
+    "partial": [
+      1815,
+      1816,
+      1817,
+      1818,
+      1819
+    ],
+    "failed": [],
+    "research-only": [],
+    "interrupted": []
+  },
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 5,
+  "review_path": "reviews/review-RE-C176-r5.md",
+  "review_sha256": "acdb8333e68715197475ffec1ccda78ced1d7da0e84e638eb8ec770bffede84e",
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C176/task-plan-r5.md",
+      "bytes": 8995,
+      "sha256": "eeacc66c066382d479ea1e5cd3b5ebd6532fe15f55f23ad8e829f4162b382e9a"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C176/iteration-reports-before-r6.md",
+      "bytes": 10490,
+      "sha256": "c52a07cab9123a231dd92fcd27ebb0c87c3f16a7be9d48a131af101dab35e5cb"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C176/global-plan-before-r6.md",
+      "bytes": 51439,
+      "sha256": "b0b2163b533f73cff9fb5c702d02a0eb49d2a938bc5ccf52d7f5d443dfeb4ea7"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C176/user-actions-before-r6.md",
+      "bytes": 1976,
+      "sha256": "5ca853deadb2192288d7aff8546acfa09d575957153426aea2b056d4d7a862a5"
+    }
+  ],
+  "audit_path": "reviews/archive/RE-C176/reviewer-verification-r5.json",
+  "audit_sha256": "169ac758532ba55b5ada8f9c006b2cb2d369656375d49d8660512b4a1b0cde3c",
+  "recovery_path": "reviews/transitions/RE-C176-r5-to-r6.pre-revision.json",
+  "recovery_sha256": "8d3723d1a5ce64bd7fa0d2256a6bf74d6e0ad4fc79fca3b5a7c8833651d7c7c1",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "remaining_gaps": [
+    "No-page test still bypasses builder via _evaluate prebuilt view; entry publish/no-page retirement fault/retry unexercised.",
+    "Anonymous command-entry file observations improve evidence but no resolved-path population; refusal/restoration/read/published rows lack files; manifest/exit literal empty inventory and exit path None.",
+    "Malformed party extra absent in joined child.",
+    "Six-level negative search reported without retained script/visited population/output/positive control; no independently accepted negative, no further search prerequisite."
+  ],
+  "accounting_correction": "Five unique starts1815-1819 means five remaining ceiling starts1820-1824, not the assignment statement of two. N2 authorizes only1820-1821.",
+  "recorded_utc": "2026-11-07T16:02:25.803686+00:00"
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "cycle_id": "RE-C176",
+  "from_revision": 5,
+  "to_revision": 6,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "preserved_iterations": [
+    1815,
+    1816,
+    1817,
+    1818,
+    1819
+  ],
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C176/task-plan-r5.md",
+      "bytes": 8995,
+      "sha256": "eeacc66c066382d479ea1e5cd3b5ebd6532fe15f55f23ad8e829f4162b382e9a"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C176/iteration-reports-before-r6.md",
+      "bytes": 10490,
+      "sha256": "c52a07cab9123a231dd92fcd27ebb0c87c3f16a7be9d48a131af101dab35e5cb"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C176/global-plan-before-r6.md",
+      "bytes": 51439,
+      "sha256": "b0b2163b533f73cff9fb5c702d02a0eb49d2a938bc5ccf52d7f5d443dfeb4ea7"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C176/user-actions-before-r6.md",
+      "bytes": 1976,
+      "sha256": "5ca853deadb2192288d7aff8546acfa09d575957153426aea2b056d4d7a862a5"
+    }
+  ],
+  "workflow_status_sha256": "8c4de1e1eac864c3d9079d4bf21b5bb29cc10c0b4385b7392f55261575e13bfc",
+  "state_sha256": "eb3be99459d9ca3153c30089c05507ddb93cc72e84dac97806e9f1d19c503f11",
+  "loop_sha256": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+  "history_sha256": "995bdc6572bf91d1c5859fb0990a8fa953158a819c50973113114946dff79e9c",
+  "recorded_utc": "2026-11-07T16:02:25.803686+00:00"
+}

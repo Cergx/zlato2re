@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C176-r5-to-r6",
+  "cycle_id": "RE-C176",
+  "next_cycle": "RE-C176",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 5,
+  "next_revision": 6,
+  "baseline_iteration": 1814,
+  "old_review_baseline": 1818,
+  "review_baseline": 1819,
+  "old_review_budget": 2,
+  "review_budget": 2,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1815,
+    1816,
+    1817,
+    1818,
+    1819
+  ],
+  "cycle_started_iterations": 5,
+  "remaining_ceiling_starts": 5,
+  "iteration_range": [
+    1815,
+    1819
+  ],
+  "outcomes": {
+    "completed": [],
+    "partial": [
+      1815,
+      1816,
+      1817,
+      1818,
+      1819
+    ],
+    "failed": [],
+    "research-only": [],
+    "interrupted": []
+  },
+  "old_interval_starts_consumed": 1,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1820,
+  "review_after_iteration": 1821,
+  "review_path": "reviews/review-RE-C176-r5.md",
+  "review_sha256": "acdb8333e68715197475ffec1ccda78ced1d7da0e84e638eb8ec770bffede84e",
+  "disposition_path": "reviews/archive/RE-C176/revision5-closure.json",
+  "disposition_sha256": "ba27dcfce4ec80bfd93c751ffd948ce146ccebc7afec93b450d3bf08a51dc599",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C176/task-plan-r5.md",
+      "sha256": "eeacc66c066382d479ea1e5cd3b5ebd6532fe15f55f23ad8e829f4162b382e9a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C176/iteration-reports-before-r6.md",
+      "sha256": "c52a07cab9123a231dd92fcd27ebb0c87c3f16a7be9d48a131af101dab35e5cb"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C176/revision5-closure.json",
+      "sha256": "ba27dcfce4ec80bfd93c751ffd948ce146ccebc7afec93b450d3bf08a51dc599"
+    }
+  ],
+  "owner_snapshot_archives": [
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C176/global-plan-before-r6.md",
+      "bytes": 51439,
+      "sha256": "b0b2163b533f73cff9fb5c702d02a0eb49d2a938bc5ccf52d7f5d443dfeb4ea7"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C176/user-actions-before-r6.md",
+      "bytes": 1976,
+      "sha256": "5ca853deadb2192288d7aff8546acfa09d575957153426aea2b056d4d7a862a5"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C176-r5-to-r6.pre-revision.json",
+  "recovery_sha256": "8d3723d1a5ce64bd7fa0d2256a6bf74d6e0ad4fc79fca3b5a7c8833651d7c7c1",
+  "audit_path": "reviews/archive/RE-C176/reviewer-verification-r5.json",
+  "audit_sha256": "169ac758532ba55b5ada8f9c006b2cb2d369656375d49d8660512b4a1b0cde3c",
+  "next_plan_sha256": "94fff173e7936a75d743dc77870d7a15e15c70d7c4bede06c5e47799624cb3e1",
+  "global_plan_sha256": "d08b971e1c4160ca4ed3644477085b519e6f203f119698654db2349854761a12",
+  "user_actions_sha256": "4efd830615043b8f682ee4701d95f3d7a5caabc7235afd7da0923318293ce65a",
+  "reports_sha256": "f7e44a16398b3c27d8e975362c0717d627eb9f581b5731bff48bdf39bf97140c",
+  "global_history_sha256": "0142df263a1b970110c5cb194f1f26879b2c1e28567b878804d216c26911c425",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "recommended_state_alignment": {
+    "iteration": 1819,
+    "cycle": "RE-C176",
+    "revision": 6,
+    "global_milestone": "G1",
+    "N": 2,
+    "baseline_iteration": 1814,
+    "review_baseline": 1819,
+    "counted_starts": 5,
+    "interval_starts": 0,
+    "next_iteration": 1820,
+    "review_after_iteration": 1821,
+    "supported_groups": [
+      2,
+      4
+    ],
+    "partial_groups": [
+      1,
+      3
+    ],
+    "corrections": [
+      "No-page test still bypasses builder via _evaluate prebuilt view; entry publish/no-page retirement fault/retry unexercised.",
+      "Anonymous command-entry file observations improve evidence but no resolved-path population; refusal/restoration/read/published rows lack files; manifest/exit literal empty inventory and exit path None.",
+      "Malformed party extra absent in joined child.",
+      "Six-level negative search reported without retained script/visited population/output/positive control; no independently accepted negative, no further search prerequisite."
+    ],
+    "retain": "25 command-entry file states, reached nonmember open guard, semantic duplicate removal, true first-failure model equality, real964-byte Save-refusal/Restart retention; preserve canonical reports/history/lesson high-water.",
+    "next_action": "After authentic bridge and verify-revision, align STATE/sole NEXT and revise NOT activate; finish actual raw-page builder/entry-publish/no-page-retire refusals and one whole command-file population including party extra. No corpus search required."
+  },
+  "activation_owner": "default only; pending status unchanged until authentic bridge verification and revise",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED",
+  "verification": {
+    "canonical_report_tail_byte_equal": true,
+    "old_history_suffix_sha256_equal": true,
+    "original_four_acceptance_groups_unchanged": true,
+    "archives_byte_equal": true,
+    "state_status_loop_unchanged": true,
+    "product_tests_not_run": true,
+    "no_adjacent_boundary_loss": true
+  },
+  "modified_paths": [
+    "reviews/archive/RE-C176/task-plan-r5.md",
+    "reviews/archive/RE-C176/iteration-reports-before-r6.md",
+    "reviews/archive/RE-C176/global-plan-before-r6.md",
+    "reviews/archive/RE-C176/user-actions-before-r6.md",
+    "reviews/transitions/RE-C176-r5-to-r6.pre-revision.json",
+    "reviews/archive/RE-C176/reviewer-verification-r5.json",
+    "reviews/review-RE-C176-r5.md",
+    "reviews/archive/RE-C176/revision5-closure.json",
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/transitions/RE-C176-r5-to-r6.json"
+  ],
+  "recorded_utc": "2026-11-07T16:06:50.444617+00:00"
+}
