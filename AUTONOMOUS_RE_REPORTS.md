@@ -91,3 +91,19 @@ Iteration 1830 resolved the vtable and the class behind the loader-handle route,
 
 Limits: static only; the vtable boundary comes from surrounding non-pointer data and the exception signature rather than from emitted RTTI; `FUN_140489ec` was read only to its first resolution branch; nothing was implemented, no row is buyable, and the floor stays 116.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1831, "iteration_id": "Iteration1831", "cycle_id": "RE-C179", "started_utc": "2026-11-07T22:25:41.822475+00:00"} -->
+
+<!-- re-report {"iteration": 1831, "iteration_id": "Iteration1831", "cycle_id": "RE-C179", "outcome": "research-only", "body_sha256": "92a6360d0811ece0b82babe40cafee2cf4732a6ca0d6380d75f78936f458fad2"} -->
+Iteration 1831 characterised the inventory container's vtable slots by body, which fixes the container's lifecycle and narrows the row filler to one method.
+
+**Slot 5 closes the handle lifecycle.** `FUN_14023e44` tests `FUN_1404bf8c(DAT_14088df8, *(int*)(param_1+0x10))` and, when nonzero, calls `FUN_1404bb9c(DAT_14088df8, (int*)(param_1+0x10))` and writes `-1` over `[obj+0x10]`. That confirms `[obj+0x10]` **is** the loaded container handle: slot 1 stores it, slot 5 releases it, and the object owns one loaded container at a time. The earlier reading of `[obj+0x10]` therefore has both ends bound now.
+
+**Slot 4 is a consumer-side probe, not the row filler.** `FUN_1402382c` returns immediately unless `*(uint*)(param_1+0x14) & 0x100`, then calls a virtual at `(**(code**)(*DAT_14088dc4 + 0xf8))()` on the global player and resolves the result through the player's bitmap-validated list (count `[0x95b]`, bitmap `[0x95a]`, array `[0x959]`), accepting only an entry with `(*(uint*)(entry+0x14) & 0x3e) == 2` and `*(int*)(entry+0x5a8) == 0`. That looks for a nearby actor in a particular state — proximity logic, not stock projection.
+
+**Slot 6 is the only remaining parse candidate.** `FUN_14023aa0` is `__thiscall(this, param_1, param_2)` with a large frame (`local_548[66]` plus further locals) and byte/string handling. It is the one slot shaped like a table initialiser; its body was not read past the prologue in this bounded query. Slot 10 (`0x14023f94`) produced no decompiled body, and the shared default at `0x1401977c` (slots 3, 7, 8, 9) was not examined.
+
+**Next hop is exact:** read slot 6 in full. If it fills the four pointer members at `0x158..0x164` from the loaded container, then availability, quantity and any price field must live in those members, and the offer/price reader is whichever slot consumes them.
+
+Limits: roles are inferred from decompiled bodies of four slots, with no runtime tracing and no native parity claim; slot 10 and the shared default remain uncharacterised; nothing was implemented, no row is buyable, floor stays 116.
+<!-- /re-report -->

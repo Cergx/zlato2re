@@ -1,0 +1,58 @@
+{
+  "iteration": 1831,
+  "cycle_id": "RE-C179",
+  "revision": 2,
+  "kind": "role characterisation of the inventory container's vtable slots",
+  "recorded_utc": "2026-11-07T23:05:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1831
+  },
+  "status": "REPORTED",
+  "outcome": "research-only",
+  "method": "Ghidra headless DispatchDump on the four candidate slots of the vtable at 0x1408f530",
+  "measured": {
+    "slot_1_0x140233d4": {
+      "role": "load",
+      "evidence": "body contains the packaged path build, the FUN_140489ec container load and the store of the returned handle at [obj+0x10] (bound in iteration 1830)"
+    },
+    "slot_4_0x1402382c": {
+      "role": "per-frame proximity/state tick",
+      "evidence": [
+        "returns immediately when (*(uint*)(param_1+0x14) & 0x100) == 0",
+        "calls a virtual at (**(code**)(*DAT_14088dc4 + 0xf8))() on the global player object",
+        "resolves the returned index through the player's bitmap-validated list (count DAT_14088dc4[0x95b], bitmap **(DAT_14088dc4[0x95a]), array DAT_14088dc4[0x959])",
+        "accepts only an entry where (*(uint*)(entry+0x14) & 0x3e) == 2 and *(int*)(entry+0x5a8) == 0"
+      ],
+      "consequence": "this is not the row filler; it looks for a nearby actor in a particular state, so it is a consumer-side probe rather than the stock projection"
+    },
+    "slot_5_0x14023e44": {
+      "role": "release the loaded container",
+      "evidence": [
+        "iVar1 = FUN_1404bf8c(DAT_14088df8, *(int*)(param_1 + 0x10))",
+        "when nonzero: FUN_1404bb9c(DAT_14088df8, (int*)(param_1 + 0x10)); *(undefined4*)(param_1+0x10) = 0xffffffff"
+      ],
+      "consequence": "confirms [obj+0x10] IS the container handle and gives its full lifecycle: slot 1 stores it, slot 5 releases it and writes -1. The inventory object therefore owns exactly one loaded container at a time."
+    },
+    "slot_6_0x14023aa0": {
+      "role": "heavy method, still the parse/init candidate",
+      "evidence": "__thiscall(void *this, void *param_1, undefined4 param_2) with a large stack frame (local_548[66] and further locals) and byte/string locals",
+      "consequence": "the only remaining slot with the shape of a row/table initialiser; its body was not read past its prologue in this bounded query"
+    },
+    "slot_10_0x14023f94": {
+      "role": "unknown",
+      "evidence": "DispatchDump produced no decompiled body for this address"
+    },
+    "shared_default_0x1401977c": {
+      "role": "unknown",
+      "note": "occupies slots 3, 7, 8 and 9 as a shared default; not examined"
+    }
+  },
+  "next_precise_hop": "read FUN_14023aa0 (slot 6) in full: if it fills the four pointer members at 0x158..0x164 from the loaded container, then the same members are where availability, quantity and any price field must live, and the offer/price reader is the slot that consumes them",
+  "limits": [
+    "Roles are inferred from the decompiled bodies of four slots; no runtime tracing and no native parity claim.",
+    "Slot 10 and the shared default were not characterised.",
+    "Nothing implemented; no row made buyable; floor stays 116."
+  ],
+  "change_hashes": {},
+  "desktop_required": false
+}
