@@ -96,7 +96,14 @@ def view_effects(page):
     by a consumer.
     """
     policy = page.get('policy_commands') or ()
-    return {
+    try:
+        from cs_dialogue import RS_ALLY_CMD as _ALLY
+    except ImportError:  # pragma: no cover - the evaluator always ships it
+        _ALLY = 0x0400000A
+    return {'ally_policy_commands': tuple(
+                command for command in policy
+                if isinstance(command, dict)
+                and command.get('command_id') == _ALLY),
         'trade_panel_requested': any(
             isinstance(command, dict) and command.get('effect') == 'trade-panel'
             for command in policy),
@@ -145,6 +152,7 @@ def placed_dialogue_view(level_entry, page, texts):
     return {
         'kind': 'placed_dialogue',
         'trade_panel_requested': effects['trade_panel_requested'],
+        'ally_policy_commands': effects['ally_policy_commands'],
         'tribe_relations': effects['tribe_relations'],
         'person_parameters_set': effects['person_parameters_set'],
         'item_commands': effects['item_commands'],
@@ -246,6 +254,8 @@ def open_placed_dialogue(levels_pak, scripts_pak, texts, level, position,
             'speaker': entry['display_name'],
             'lines': (),
             'trade_panel_requested': effects['trade_panel_requested'],
+        'ally_policy_commands': effects['ally_policy_commands'],
+            'ally_policy_commands': effects['ally_policy_commands'],
             'tribe_relations': effects['tribe_relations'],
             'person_parameters_set': effects['person_parameters_set'],
             'item_commands': effects['item_commands'],

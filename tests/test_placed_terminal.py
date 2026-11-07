@@ -2501,6 +2501,70 @@ else:
         self.assertIn('total including Hero: 2', text)
         self.assertIn('"party": {"members": ["L2_1.P143_Zemfira"], "size": 2}', text)
 
+    def test_authored_ally_orders_install_named_policy_state(self):
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        session.open()
+        session.choose(4391)
+        session.choose(4462)
+        state = session.policy_state
+        self.assertEqual(state.policy_of('L2_1.P143_Zemfira'), 0)
+        self.assertEqual(state.flag_of('L2_1.P143_Zemfira'), 1)
+        readback = state.readback('L2_1.P143_Zemfira')
+        self.assertEqual(readback['readback'], 'NO_POLICY')
+        self.assertEqual(readback['decision'], 'FLEE')
+        self.assertTrue(readback['decision_supported'])
+        self.assertIsNone(session.party_result)
+        readout = session.party_readout()
+        self.assertEqual(readout['policies'][0]['policy_code'], 0)
+        self.assertEqual(readout['policies'][0]['decision'], 'FLEE')
+        session.choose(568)
+        session.open()
+        session.choose(4391)
+        session.choose(4443)
+        state = session.policy_state
+        self.assertEqual(state.policy_of('L2_1.P143_Zemfira'), 1)
+        self.assertEqual(state.flag_of('L2_1.P143_Zemfira'), 1)
+        readback = state.readback('L2_1.P143_Zemfira')
+        self.assertEqual(readback['readback'], 'POLICY_SET')
+        self.assertEqual(readback['decision'], None)
+        self.assertFalse(readback['decision_supported'])
+
+    def test_ally_order_refusals_are_transactional(self):
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        session.open()
+        session.choose(4391)
+        before = _transition_snapshot(session)
+        for command in ({'command_id': 0x0400000A, 'person': 'L0.P000_None',
+                         'policy': 'CMD_ALLY_ALL_TARGET'},
+                        {'command_id': 0x0400000A,
+                         'person': 'L2_1.P143_Zemfira',
+                         'policy': 'CMD_ALLY_UNKNOWN'}):
+            with self.assertRaises(PlacedSessionRefused):
+                session._apply_policy({'ally_policy_commands': (command,)})
+            self.assertEqual(_transition_snapshot(session), before)
+        no_roster = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        with self.assertRaises(PlacedSessionRefused):
+            no_roster._apply_policy({'ally_policy_commands': (
+                {'command_id': 0x0400000A, 'person': 'L10.P540_Turbernian_Commander',
+                 'policy': 'CMD_ALLY_ALL_TARGET'},)})
+
+    def test_stored_ally_orders_block_checkpoint_save_and_restart_clears(self):
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        session.open()
+        session.choose(4391)
+        session.choose(4462)
+        session.choose(568)
+        with tempfile.TemporaryDirectory(dir=os.path.join(
+                os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'runs')) as tmp:
+            path = os.path.join(tmp, 'ally.sav.json')
+            with self.assertRaises(PlacedSessionRefused) as caught:
+                session.save(path)
+            self.assertIn('stored ally orders', str(caught.exception))
+            self.assertFalse(os.path.exists(path))
+        session.restart()
+        self.assertIsNone(session.policy_state.policy_of('L2_1.P143_Zemfira'))
+        self.assertEqual(session.policy_state.flag_of('L2_1.P143_Zemfira'), None)
+
     def test_save_as_keeps_earlier_branches_and_load_adopts(self):
         import tempfile
 

@@ -5,7 +5,12 @@
     "id": "RE-C175-r2-to-RE-C176",
     "receipt": "reviews/transitions/RE-C175-r2-to-RE-C176.receipt.json"
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C176",
+    "reason": "achieved outcome at interval 1/4 of RE-C176: authored orders install into shared state with readback, reached-fault recovery, save refusal, restart reset, one ordinary consumer and 108 focused tests — close or extend",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

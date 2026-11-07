@@ -2114,6 +2114,21 @@ refused with the live state unchanged. A bare reply key (for example `7629`) rem
 the advanced source-key interface and is not an ordinal alias; the mapping always
 reflects the page that is currently open.
 
+### Authored ally orders
+
+An authored `RS_AllyCmd` order (for example the offered Zemfira order route: 4391 →
+the order page → 4462 `CMD_ALLY_DO_NOT_FIGHT` or 4443 `CMD_ALLY_ALL_TARGET`) is now
+installed into the shared session's stored ally-policy state for the byte-exact
+current roster member, alongside the existing party/item effects, through the
+native-backed `party.AllyPolicyState` model. `party` shows each member's stored
+`code`, `name`, `flag`, bounded native `readback` and the one supported decision
+(`FLEE` for an explicit zero order with flag 1; `unsupported` otherwise). Unset,
+zero and one remain distinct; nothing is recomputed from the roster, and no native
+combat/target/LIFE decision is claimed. Unknown members or policies refuse the whole
+transition. A checkpoint save refuses while stored ally orders exist (the schema
+does not represent them), and restart discards them while keeping the checkpoint
+path and bytes.
+
 ### Reading the live party
 
 `party` prints the current admitted roster without evaluating or publishing a page:

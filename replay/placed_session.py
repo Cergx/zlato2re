@@ -23,8 +23,9 @@ from inventory import (bind_fresh_hero_current_owner,  # noqa: E402
                        initialize_fresh_hero_inventory,
                        apply_person_item_moves, technical_item_references)
 from pak_reader import Pak  # noqa: E402
-from party import (HeroParty, PartyError, admitted_party,  # noqa: E402
-                   native_party_result, party_size)
+from party import (AllyPolicyState, HeroParty, PartyError, UnsupportedPolicy,
+                   admitted_party, apply_policy_command, native_party_result,
+                   party_size)
 from sef_text import level_inhabitants  # noqa: E402
 from travel import (destination_entry_point, exits_from, load_exits)  # noqa: E402
 import placed_checkpoint  # noqa: E402
@@ -112,6 +113,8 @@ class PlacedSession:
         # a configured save value: a level with no 'party\' person has no
         # roster authority and a party command there refuses.
         self.party = admitted_party(self.levels, level)
+        self.policy_state = AllyPolicyState()
+        self.policy_result = None
         # The native-shaped result of the last accepted party command.
         self.party_result = None
         self.seed = PORT_ONLY_RANDOM_SEED
@@ -172,9 +175,11 @@ class PlacedSession:
                     'members': None, 'companions': None, 'total': None,
                     'result': self.party_result}
         members = list(self.party.members)
+        policies = [self.policy_state.readback(member) for member in members]
         return {'authority': 'available', 'level': self.level,
                 'members': members, 'companions': len(members),
-                'total': 1 + len(members), 'result': self.party_result}
+                'total': 1 + len(members), 'result': self.party_result,
+                'policies': policies}
 
     def party_json(self):
         return None if self.party is None else {
@@ -228,6 +233,33 @@ class PlacedSession:
             initialize_fresh_hero_inventory(
                 self.scripts, self.sdb, self.items,
                 world_level=0, rng_seed=self.seed))
+
+    def _apply_policy(self, candidate):
+        """The ally-policy state after the candidate's authored orders.
+
+        Commands are applied to a copy through the existing native-backed
+        model; an absent roster, a nonmember name or an unknown policy refuses
+        the whole transition before any live handle moves.
+        """
+        commands = tuple(candidate.get('ally_policy_commands') or ())
+        if not commands:
+            return self.policy_state, self.policy_result
+        if self.party is None:
+            raise PlacedSessionRefused(
+                'the live party roster is not source-backed at %s' % self.level)
+        state = self.policy_state
+        result = self.policy_result
+        members = self.party.members
+        for command in commands:
+            if not isinstance(command, dict):
+                raise PlacedSessionRefused('ally policy command is not an object')
+            try:
+                state, result = apply_policy_command(
+                    members, state, command.get('policy'),
+                    person=command.get('person'))
+            except UnsupportedPolicy as exc:
+                raise PlacedSessionRefused(str(exc)) from exc
+        return state, result
 
     def _owners_after_item_commands(self, candidate):
         """Calculate the private Hero owner and script-owner ledger; no install.
@@ -682,6 +714,10 @@ class PlacedSession:
         if self.quest_requests:
             raise PlacedSessionRefused(
                 'the progress checkpoint does not represent committed quest/stage requests')
+        if any(self.policy_state.policy_of(member) is not None
+               for member in (self.party.members if self.party else ())):
+            raise PlacedSessionRefused(
+                'the checkpoint schema does not represent stored ally orders')
         profile = self._checkpoint_profile(require_owner=True)
         target = path or self.checkpoint_path
         if not target:
@@ -869,6 +905,8 @@ class PlacedSession:
         self.hero_owner = fresh.hero_owner
         self.party = fresh.party
         self.party_result = fresh.party_result
+        self.policy_state = fresh.policy_state
+        self.policy_result = fresh.policy_result
         self.presentation = fresh.presentation
         self.delivery = fresh.delivery
         self.view = fresh.view
@@ -935,6 +973,8 @@ class PlacedSession:
                               for person, rows in self.script_owners.items()},
             'party': self.party,
             'party_result': self.party_result,
+            'policy_state': self.policy_state,
+            'policy_result': self.policy_result,
             'last_reply': self.last_reply,
             'resumed': self.resumed,
         }
@@ -1053,6 +1093,7 @@ class PlacedSession:
             self.closed_view = closed
             return closed
         party, party_result = self._apply_party(candidate)
+        policy_state, policy_result = self._apply_policy(candidate)
         if candidate.get('kind') == 'placed_close':
             committed, requests = self._effects_after(candidate)
             self._retire()
@@ -1060,6 +1101,8 @@ class PlacedSession:
             self.quest_requests = requests
             self.party = party
             self.party_result = party_result
+            self.policy_state = policy_state
+            self.policy_result = policy_result
             self.closed_view = candidate
             return candidate
         if candidate.get('party_commands'):
@@ -1071,6 +1114,8 @@ class PlacedSession:
             self.quest_requests = requests
             self.party = party
             self.party_result = party_result
+            self.policy_state = policy_state
+            self.policy_result = policy_result
             self.view = view
             self.closed_view = None
             return self.view
@@ -1128,6 +1173,7 @@ class PlacedSession:
             self.last_reply = key
             return closed
         party, party_result = self._apply_party(candidate)
+        policy_state, policy_result = self._apply_policy(candidate)
         # Every fallible effect/owner preparation precedes the publication edge.
         # A refusal therefore leaves the live containers and handles untouched.
         owner, script_owners = self._owners_after_item_commands(candidate)
@@ -1144,6 +1190,8 @@ class PlacedSession:
         self.script_owners = script_owners
         self.party = party
         self.party_result = party_result
+        self.policy_state = policy_state
+        self.policy_result = policy_result
         self.last_reply = key
         return candidate
 

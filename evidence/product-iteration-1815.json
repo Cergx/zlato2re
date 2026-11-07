@@ -1,0 +1,204 @@
+{
+  "iteration": 1815,
+  "cycle_id": "RE-C176",
+  "revision": 1,
+  "kind": "authored RS_AllyCmd orders installed into shared session policy state with player-readable readback, fault recovery, save refusal and restart",
+  "recorded_utc": "2026-11-07T15:08:01Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1815
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "view": "placed_dialogue.view_effects now exposes ally_policy_commands (RS_ALLY_CMD) instead of dropping them; both view and close shapes carry them",
+    "session": "PlacedSession applies authored orders through party.apply_policy_command into policy_state/policy_result before publication, installs them with the party effects, snapshots/restores/restarts them, refuses unknown member or policy transactionally, blocks checkpoint save while stored orders exist, and exposes per-member readback through party_readout",
+    "cli": "party prints each member stored code/name/flag/readback/decision; help and README document the order semantics and limits",
+    "tests": [
+      "test_authored_ally_orders_install_named_policy_state",
+      "test_ally_order_refusals_are_transactional",
+      "test_stored_ally_orders_block_checkpoint_save_and_restart_clears"
+    ],
+    "floor": "test_placed_terminal 105 -> 108"
+  },
+  "measured": {
+    "reproduced_defect": "before the change the real route 4391→4462 installed no policy and party showed no order; the raw page carried the command but view_effects dropped it",
+    "child": {
+      "pid": 3264,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-m",
+        "replay.placed_terminal",
+        "--level",
+        "l2_2_1",
+        "--x",
+        "110",
+        "--y",
+        "63"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "stdin": {
+        "bytes": 159,
+        "sha256": "690ccc3b14c2193bf1ca993b4fc1e7852bf7113be5506d1ede1eb3ef0dfe1dd0"
+      },
+      "stdout": {
+        "bytes": 5996,
+        "sha256": "1f379379b717bdf95e73a11684c6cdc317633491833316b553389e62328c5ffe"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "environment": {
+      "values": {
+        "ORCA_WSL_HOSTS_GATE_STATE": "closed",
+        "PYTHONIOENCODING": "utf-8",
+        "PYTHONPATH": "C:\\re\\zlato2re\\runs\\iteration1815-c176-orders\\observe",
+        "PYTHONUNBUFFERED": "1",
+        "PYTHONUSERBASE": "C:\\Users\\serfe\\AppData\\Local\\Packages\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\LocalCache\\local-packages",
+        "PYTHONUTF8": "1",
+        "SYSTEMROOT": "C:\\WINDOWS"
+      },
+      "markers": {
+        "ZLATO2RE_LIVE_DESKTOP": "<unset>",
+        "ATOMIC_DESKTOP_LOG": "C:/re/zlato2re/runs/iteration1772-c170-proof/attempts.log"
+      },
+      "resolved_roots": {
+        "authoritative_zlato2": "C:\\re\\zlato2game",
+        "authoritative_dxwnd": "C:\\re\\dxwnd",
+        "legacy_zlato2": "C:\\re\\zlato2legacy"
+      }
+    },
+    "route": {
+      "readbacks": [
+        [
+          null,
+          null,
+          "NO_POLICY",
+          null
+        ],
+        [
+          0,
+          1,
+          "NO_POLICY",
+          "FLEE"
+        ],
+        [
+          1,
+          1,
+          "POLICY_SET",
+          null
+        ],
+        [
+          null,
+          null,
+          "NO_POLICY",
+          null
+        ],
+        [
+          0,
+          1,
+          "NO_POLICY",
+          "FLEE"
+        ]
+      ],
+      "order_route": "unset → 4391 → 4394 → 4462 (publication fault) → identical retry restored at readline → 4512 code0/flag1/FLEE → 568 → reopen 4391/4443 → code1/flag1 retained/POLICY_SET/unsupported → 568 → save refused → restart cleared → fresh order again",
+      "save_guard": "refused before any file creation",
+      "restart": "cleared stored order and retained the checkpoint path/bytes"
+    },
+    "pins": {
+      "product_sources": 66,
+      "paks": 4,
+      "saves": 10,
+      "sinks": 2,
+      "config": 1,
+      "observer": 2
+    },
+    "stability": {
+      "product_sources_unchanged": true,
+      "paks_unchanged": true,
+      "saves_unchanged": true,
+      "sinks_unchanged": true,
+      "config_unchanged": true,
+      "observer_unchanged": true
+    },
+    "controls": {
+      "result": {
+        "all_guarded": true,
+        "one_independent_attempt_per_control": true
+      },
+      "attempts": 11,
+      "sink_matches_pin": true
+    },
+    "verification": {
+      "ok": true,
+      "failures": [],
+      "policies": [
+        [
+          null,
+          null,
+          "NO_POLICY",
+          null
+        ],
+        [
+          0,
+          1,
+          "NO_POLICY",
+          "FLEE"
+        ],
+        [
+          1,
+          1,
+          "POLICY_SET",
+          null
+        ],
+        [
+          null,
+          null,
+          "NO_POLICY",
+          null
+        ],
+        [
+          0,
+          1,
+          "NO_POLICY",
+          "FLEE"
+        ]
+      ],
+      "party_reads": 5,
+      "pins": {
+        "product_sources": 66,
+        "paks": 4,
+        "saves": 10,
+        "sinks": 2,
+        "config": 1,
+        "observer": 2
+      },
+      "controls": {
+        "all_guarded": true,
+        "one_independent_attempt_per_control": true
+      }
+    },
+    "focused_suite": "tests/test_placed_terminal.py 108 tests OK"
+  },
+  "change_hashes": {
+    "replay/placed_dialogue.py": "a310e08c7671cca7b5fd5b4c70abad9b0e0e6c76396625acd0d7c43652ebd647",
+    "replay/placed_session.py": "012e9d1b61daf624b4c2599b72db1d5d34f99f1642241362e12c889af9cb49a8",
+    "replay/placed_terminal.py": "ad8523ec82ce96587e70e0e9d3d5bfc49faec62736c5601b92e9706c2ca1a635",
+    "replay/README.md": "ee785792a1451f82c24a50952e71dcf97f99d0ad3eda0cde9acf4a0df0664b93",
+    "tests/test_placed_terminal.py": "8fefa085085b25b94aa3dc087ac0b31eba5ca3da845702e8b618fda6e2c33b29",
+    "tests/run_all.py": "9e56c1e570d37620c9a1ff0bae76e98d7a8569883431b03137e510060ee6211a",
+    "runs/iteration1815-c176-orders/observe/sitecustomize.py": "6674b6b26d0470324a1341c2b848051693caa6c640d05b67d988e0aeddf00d30",
+    "runs/iteration1815-c176-orders/run.py": "1b155b9954478743ea1bc278c48fab1e4da85720f728b6b5caf51373b4ded4f7",
+    "runs/iteration1815-c176-orders/verify.py": "182fcc13a383aee1960e112774ee7001482ebe0713bcd37adb4723565a289511",
+    "runs/iteration1815-c176-orders/manifest.json": "b26c8ea416d241bf5fe75e1484d446dcb1d93ecbc22826066d2bea8ca5761950",
+    "runs/iteration1815-c176-orders/verify.json": "a892b66ec3b995691146886119cc739367832a51dc9dd15e616fdfdbdedc5af1"
+  },
+  "next_step": "achieved outcome; request the early review at interval 1/4",
+  "desktop_required": false,
+  "limits": [
+    "PORT_ONLY; code0/flag1/FLEE is the one bounded native decision modelled; no combat/target/LIFE or native parity claim; persistence is a refusal, not a new schema."
+  ]
+}

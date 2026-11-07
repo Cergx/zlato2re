@@ -281,6 +281,14 @@ class PlacedTerminalSession(PlacedSession):
                 print('  members: (none)', file=stream)
             print('  companions: %d' % readout['companions'], file=stream)
             print('  total including Hero: %d' % readout['total'], file=stream)
+            for entry in readout.get('policies') or ():
+                print('  policy %s: code=%s name=%s flag=%s readback=%s '
+                      'decision=%s' % (
+                          entry['person'], entry['policy_code'],
+                          entry['policy_name'], entry['state_flag'],
+                          entry['readback'],
+                          entry['decision'] if entry['decision_supported']
+                          else 'unsupported'), file=stream)
         print('  last authored result: %s'
               % ('unset' if readout['result'] is None else readout['result']),
               file=stream)
