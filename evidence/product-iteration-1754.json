@@ -33,11 +33,10 @@
     "funcat-120b327c.log": "55f3adfe3598a87b145b2435d268aa3700442c46b9a9e27f4fcce9998e58d7e1"
   },
   "corrections": {
-    "recorded_utc": "2026-11-07T05:02:31Z",
-    "by": "reviews/review-RE-C168-r3.md",
+    "recorded_utc": "2026-11-07T05:20:00Z",
+    "by": "evidence/product-iteration-1755.json",
     "items": [
-      "WITHDRAWN as overstated: \"the acceptance cannot be met without native recording\" is not proven. The traced chain shows a received character record feeds the predicate; whether a supported producer or another decode route can supply it is open.",
-      "The closure recommendation is therefore scoped to this cycle's evidence, not to the project."
+      "SUPERSEDED: the statement that the items\\data\\%i.itm literal has no reference in the image is a property of the image's position-independent addressing, not evidence about the loader; only three absolute data immediates exist in the whole .text."
     ]
   }
 }

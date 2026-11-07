@@ -1,0 +1,73 @@
+{
+  "iteration": 1755,
+  "cycle_id": "RE-C169",
+  "revision": 1,
+  "kind": "Client item-table service bound; exe reference-method correction",
+  "recorded_utc": "2026-11-07T05:09:44Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1755
+  },
+  "status": "RESEARCH_ONLY_ITEM_TABLE",
+  "outcome": "research-only",
+  "product_change": "none",
+  "measured": {
+    "item_table_service": "DAT_12110edc is constructed by FUN_120a48f8: vtable 0x1212e8e8 at [this], sub-tables with vtables 0x1212e8ec (+0x10), 0x1212e8f0 (+0x20), 0x1212e8f4 (+0x3c), a map object at [this+0x8] built by CALL 0x12003a6c, and CALL 0x12020fc8 with 0x3e8",
+    "lookup": "FUN_120a4b24 is the row lookup: it calls the map get at [this+0x8] (CALL 0x12003a1c) with the requested key and returns the mapped row pointer or zero",
+    "predicate_reachability": "FUN_120b2fb8 is referenced only by the data slot 0x12131398 (proxy vtable 0x12131340 + 0x58), so it is a virtual method; the small helper FUN_120a9ba8 guards on [this+0x18] and calls virtual +0x58, and it is invoked about six times per caller across ~20 UI/actor functions",
+    "record_532": {
+      "member": "items\\data\\532.itm",
+      "length": 195,
+      "tag": 4,
+      "template_id": 532,
+      "header": [
+        0,
+        132,
+        1
+      ],
+      "puppet": "puppet\\mechi\\odnoruch\\jelezo\\00.bmp",
+      "icon": "T_SWORD\\One_handed\\Jelezo\\00.bmp",
+      "tail_offset": 95,
+      "tail_length": 100,
+      "tail_dwords": [
+        0,
+        0,
+        275,
+        20,
+        44,
+        15,
+        2,
+        7,
+        0,
+        75,
+        4,
+        1,
+        9,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        8,
+        13,
+        7,
+        15,
+        0
+      ]
+    },
+    "exe_reference_method": "GoldenLand.exe was imported into a disposable Ghidra project (base 0x400000, full analysis). Only THREE absolute data immediates exist in the entire .text; a scan with capstone for immediate operands in 0x450000..0x454000 finds exactly 0x402cc9, 0x402d82, 0x402eb5 (all 0x4538e0). The image is mostly position-independent, so absolute-xref searches are structurally blind here.",
+    "control": "GlobalDataRefs on 0x4538e0 returns 11 references from FUN_00402c80, so the query and the project are sound; GlobalDataRefs on the .itm literal 0x450820 returns 0",
+    "consequence": "the earlier C168 conclusion \"no reference to the .itm literal\" is superseded: zero absolute references is expected in this image and does not show the loader is absent or unreachable"
+  },
+  "next_step": "find the .itm loader through the image-base-relative addressing pattern (identify the exe global-base getter and the pak/resource entry points), or pivot to the Client row writer that fills the DAT_12110edc rows",
+  "desktop_required_so_far": false,
+  "limits": [
+    "Static and packaged-file analysis only; no runtime, no product change, no desktop attempt.",
+    "No field semantics were assigned to any tail dword beyond the earlier weight evidence."
+  ],
+  "harness_hashes": {
+    "refs.log": "2d5882438323f51989eac1672eabeb5a3cae80138ca4c150be70e1fad90a4bf9",
+    "control3.log": "ad64c5a6aa64bc023a0e1e54d869b40c1d66bf939a22a9d553c00911addf21cc"
+  }
+}
