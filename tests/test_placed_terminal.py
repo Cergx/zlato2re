@@ -1514,5 +1514,26 @@ else:
         self.assertIsNone(session.hero_owner)
 
 
+    def test_atlas_marks_only_an_exact_pin_and_never_fuzzily_matches(self):
+        from host_data import pak_data_dir
+        from pak_reader import Pak
+        import sound_map
+        pins = sound_map.load_locimages(
+            Pak(os.path.join(pak_data_dir(), 'scripts.pak')))
+        level = pins[0][0]
+        folded = PlacedTerminalSession(level=level.lower())
+        out = io.StringIO()
+        folded.print_atlas(out)
+        self.assertIn('exact pin: level=%s' % level, out.getvalue())
+        for near in (level + ' ', ' ' + level, level + 'x', level[:-1]):
+            if near.lower() == level.lower():
+                continue
+            session = PlacedTerminalSession(level=near)
+            out = io.StringIO()
+            session.print_atlas(out)
+            self.assertNotIn('exact pin: level=%s' % level, out.getvalue())
+            self.assertIn('no exact pin for this level', out.getvalue())
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

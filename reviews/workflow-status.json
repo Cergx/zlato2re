@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C170",
+    "reason": "interval 2/2 of RE-C170 r2: atlas boundary pinned, 65 focused tests OK, full-suite completion environment-limited; close decision needed",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

@@ -97,3 +97,19 @@ Iteration1769 closed the three r2 acceptance gaps with tests and a stream manife
 
 **Limits.** No native map, discovery or travel claim; the injected read failure remains a callable simulation inside a real ordinary process.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1770, "iteration_id": "Iteration1770", "cycle_id": "RE-C170", "started_utc": "2026-11-07T07:32:21.634662+00:00"} -->
+
+<!-- re-report {"iteration": 1770, "iteration_id": "Iteration1770", "cycle_id": "RE-C170", "outcome": "partial", "body_sha256": "1c2ed25f1186bb9cf32246d52d5136b23ae6debb08e5649d73a93ddc88e6901f"} -->
+Iteration1770 pinned the no-fuzzy atlas boundary; no behaviour change.
+
+**Exact-only regression.** `test_atlas_marks_only_an_exact_pin_and_never_fuzzily_matches` shows that a pin level matched case-insensitively marks the exact pin, while near variants — a leading or trailing space, an appended character, a truncated level — print "no exact pin" and never the pin. The atlas therefore cannot fuzzily attach a region pin to a near-matching session level.
+
+**Verification.** `tests/test_placed_terminal.py` runs **65 tests OK** (floor raised 64→65).
+
+**Full-suite status.** The first attempt did not start — its log directory was missing, so the redirect failed before any test ran. After creating the directory a fresh unbuffered run (`suite1770b`, log `runs/iteration1770-c170-boundary/suite-1770.log`) is in progress: 11 files passed with no FAIL at the last sample. It is not claimed complete because the corpus files run very slowly here; the untouched `test_dialogue_placement.py` needed more than twenty minutes for half its tests in a prior standalone measurement.
+
+**Cycle state.** All four acceptance groups are addressed on the recorded evidence — sourced atlas output, live journey consumer with byte-identical checkpoints, distinct-process resume with restored 532 and no replay, and the scoped background proof — with the full-suite completion honestly reported as environment-limited.
+
+**Limits.** No native map, discovery, route or travel claim; desktop remains paused.
+<!-- /re-report -->

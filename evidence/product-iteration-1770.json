@@ -1,0 +1,31 @@
+{
+  "iteration": 1770,
+  "cycle_id": "RE-C170",
+  "revision": 2,
+  "kind": "exact-pin-only boundary regression; suite run started for the review record",
+  "recorded_utc": "2026-11-07T07:35:33Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1770
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "test": "test_atlas_marks_only_an_exact_pin_and_never_fuzzily_matches: a pin level matched case-insensitively marks the exact pin; near variants (trailing or leading space, appended character, truncated level) print \"no exact pin\" and never the pin, pinning the no-fuzzy boundary",
+    "floor": "test_placed_terminal 64 -> 65"
+  },
+  "measured": {
+    "focused_suite": "python -m unittest tests.test_placed_terminal -> 65 tests OK",
+    "full_suite": "first attempt failed to START (its redirect target directory did not exist; no test ran); after creating runs/iteration1770-c170-boundary, a fresh unbuffered full run (service suite1770b, log runs/iteration1770-c170-boundary/suite-1770.log) is in progress on the final tree — 11 files passed with no FAIL at the last sample. It is not claimed complete because the corpus files run very slowly here (the untouched test_dialogue_placement.py needed more than twenty minutes for half its tests in a prior standalone measurement).",
+    "cycle_deliverables": "atlas command; journey checkpoint neutrality; distinct-process resume with restored 532 and no replay; consumed-source refusal with exact callable restoration, retry and continuation; stream/identity manifest; sink zero attempts with 11/11 controls; 65 focused tests",
+    "first_suite_attempt": "failed to start: the log directory was missing, so the shell redirect errored before any test ran; this is not a test failure"
+  },
+  "change_hashes": {
+    "tests/test_placed_terminal.py": "7d9db8cedf27c74346101d2918b09eeb045efcd9b131cec8207a6a2199073a58",
+    "tests/run_all.py": "a7917e07759cfabd2659b2583cdb8d8bc92f807a4e02263093bdde6358c6e9d8"
+  },
+  "next_step": "the interval is 2/2 spent; the review decides closure with the four acceptance groups addressed and the full-suite completion honestly reported as environment-limited",
+  "desktop_required": false,
+  "limits": [
+    "No native map/discovery/travel claim; corpus-suite completion is not established in this environment."
+  ]
+}
