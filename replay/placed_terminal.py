@@ -309,6 +309,14 @@ class PlacedTerminalSession(PlacedSession):
                           entry['readback'],
                           entry['decision'] if entry['decision_supported']
                           else 'unsupported'), file=stream)
+            retained = readout.get('retained') or ()
+            if retained:
+                print('  retained orders (noncurrent, inactive; NOT an active '
+                      'companion and NOT counted above):', file=stream)
+                for entry in retained:
+                    print('    %s: code=%s flag=%s active=no' % (
+                        entry['person'], entry['policy_code'],
+                        entry['state_flag']), file=stream)
         print('  last authored result: %s'
               % ('unset' if readout['result'] is None else readout['result']),
               file=stream)

@@ -1,0 +1,54 @@
+{
+  "iteration": 1841,
+  "cycle_id": "RE-C181",
+  "revision": 1,
+  "kind": "retained noncurrent ally orders become a truthful read-only party diagnostic",
+  "recorded_utc": "2026-11-08T03:50:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1841
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "session": "PlacedSession.party_readout now returns a 'retained' list for stored orders whose member is NOT in the current roster, each {'person', 'policy_code', 'state_flag', 'active': False}",
+    "terminal": "print_party prints, after the roster policies, 'retained orders (noncurrent, inactive; NOT an active companion and NOT counted above):' with one ' <person>: code=<code> flag=<flag> active=no' line per retained order",
+    "readonly": "reading the diagnostics neither clears nor migrates the stored map; party_readout remains evaluator-free",
+    "tests": [
+      "tests/test_placed_terminal.py::test_retained_noncurrent_order_is_reported_as_inactive"
+    ],
+    "floor": "tests/run_all.py test_placed_terminal.py 117 -> 118",
+    "docs": "replay/README.md documents the retained block and its noncurrent/inactive meaning"
+  },
+  "measured": {
+    "before_the_removal": "with a current order the readout has retained == [] and the normal policy line is printed",
+    "after_the_authored_removal": {
+      "roster": "members: (none), companions: 0, total including Hero: 1",
+      "retained": [
+        {
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 0,
+          "state_flag": 1,
+          "active": false
+        }
+      ],
+      "printed": "retained orders (noncurrent, inactive; NOT an active companion and NOT counted above):",
+      "no_decision_line": "no 'decision=' is printed for a retained order, because nothing is active",
+      "stored_map_unchanged": {
+        "policies": {
+          "L2_1.P143_Zemfira": 0
+        },
+        "flags": {
+          "L2_1.P143_Zemfira": 1
+        }
+      },
+      "has_orders": true
+    },
+    "verification": "the new test passes, and the full tests.test_placed_terminal module ran 118 tests OK (274.1 s)"
+  },
+  "limits": [
+    "Read-only diagnostics only: no order is cleared, migrated, activated or persisted, and the checkpoint schema is untouched.",
+    "No native AI/LIFE/target semantics are claimed for a retained order; none is presented as a companion.",
+    "The party roster authority remains the packaged admission; the retained block is a report about stored state, not membership."
+  ],
+  "desktop_required": false
+}

@@ -181,10 +181,23 @@ class PlacedSession:
                     'result': self.party_result}
         members = list(self.party.members)
         policies = [self.policy_state.readback(member) for member in members]
+        # Stored orders survive for members who are no longer in the roster (the
+        # authored removal keeps the noncurrent order). They are reported here as
+        # explicitly NONCURRENT diagnostics: the same stored map, never cleared or
+        # migrated, and never presented as an active companion.
+        current = set(members)
+        retained = [
+            {'person': person,
+             'policy_code': self.policy_state.policy_of(person),
+             'state_flag': self.policy_state.flag_of(person),
+             'active': False}
+            for person in sorted(self.policy_state.stored()['policies'])
+            if person not in current
+            and self.policy_state.policy_of(person) is not None]
         return {'authority': 'available', 'level': self.level,
                 'members': members, 'companions': len(members),
                 'total': 1 + len(members), 'result': self.party_result,
-                'policies': policies}
+                'policies': policies, 'retained': retained}
 
     def party_json(self):
         return None if self.party is None else {

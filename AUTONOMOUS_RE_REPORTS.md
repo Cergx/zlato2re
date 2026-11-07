@@ -9,3 +9,26 @@ C180 genuinely CLOSED COMPLETED finalr3: all four original bounded groups suppor
 Parent verifies authentic strategist bridge and ready reviews/transitions/RE-C180-r3-to-RE-C181.receipt.json via verify-transition, aligns sole STATE/NEXT preserving Iteration1840/history/lesson high-water, activates, and completes ONE verified acknowledged C180 @task report BEFORE1841. Pending review/reporting blocks new RE until settled. No new user gate.
 
 BACKGROUND ONLY; desktop terminally paused; STOP/mode/pause/owner/roles/standing authorization unchanged. No Tk/Tcl/game/DXWnd/focus/input/capture/native-memory/debugger/audio/retry/new driver. All deferred verdicts unchanged; project incomplete; optimization UNMEASURED; no user-only prerequisite.
+
+<!-- re-start {"iteration": 1841, "iteration_id": "Iteration1841", "cycle_id": "RE-C181", "started_utc": "2026-11-07T23:31:44.051368+00:00"} -->
+
+<!-- re-report {"iteration": 1841, "iteration_id": "Iteration1841", "cycle_id": "RE-C181", "outcome": "completed", "body_sha256": "2c86a9b1d1c35dc40775cf0b9a07d1954cc7d434ffd005a117b057e0b9ba3976"} -->
+Iteration 1841 delivered C181's outcome: a stored ally order that survives for a removed member is now visible to the player as an explicitly noncurrent diagnostic.
+
+**The gap was real.** `party_readout()` and `print_party` enumerated current members only, so after the authored removal the transcript showed `members: (none)` and no policy line at all — even though the stored order was still there and Save/Load correctly refused it. The player had no way to see why saving was blocked.
+
+**What it prints now.** With a current order nothing changes. After the authored removal `6645`/`900` the roster still reports `members: (none)`, `companions: 0`, `total including Hero: 1`, and a labelled block follows:
+
+```
+  retained orders (noncurrent, inactive; NOT an active companion and NOT counted above):
+    L2_1.P143_Zemfira: code=0 flag=1 active=no
+```
+
+No `decision=` line is printed for a retained order, because nothing is active — the model does not invent a combat decision for a member who is not in the roster. `party_readout()` exposes the same records as `retained` with `active: False`.
+
+**Read-only is enforced by the test, not just asserted.** The regression asserts `retained == []` before the removal, the exact retained record after it, that the roster counts exclude it, that no `decision=` appears, and that the stored map is **unchanged** (`{'policies': {'L2_1.P143_Zemfira': 0}, 'flags': {...: 1}}`) with `has_orders()` still true — so reading the diagnostic neither clears nor migrates an order.
+
+**Verification:** the new test passes, the full `tests.test_placed_terminal` module ran **118 tests OK** (274.1 s), the floor moved 117 → 118, and `replay/README.md` documents the block and its meaning.
+
+Limits: read-only diagnostics only — nothing is cleared, migrated, activated or persisted and the schema is untouched; no native AI/LIFE/target semantics are claimed for a retained order; the roster authority remains the packaged admission.
+<!-- /re-report -->

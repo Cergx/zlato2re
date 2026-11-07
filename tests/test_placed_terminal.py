@@ -2606,6 +2606,40 @@ else:
                 {'command_id': 0x0400000A, 'person': 'L10.P540_Turbernian_Commander',
                  'policy': 'CMD_ALLY_ALL_TARGET'},)})
 
+    def test_retained_noncurrent_order_is_reported_as_inactive(self):
+        """A stored order for a removed member is a noncurrent diagnostic."""
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        session.open()
+        session.choose(4391)
+        session.choose(4462)
+        session.choose(568)
+        self.assertEqual(session.party_readout().get('retained'), [])
+
+        session.open()
+        session.choose(6645)
+        session.choose(900)
+        readout = session.party_readout()
+        self.assertEqual(readout['members'], [])
+        self.assertEqual(readout['companions'], 0)
+        self.assertEqual(readout['total'], 1)
+        self.assertEqual(readout['retained'],
+                         [{'person': 'L2_1.P143_Zemfira', 'policy_code': 0,
+                           'state_flag': 1, 'active': False}])
+        # The stored map is neither cleared nor migrated by the readout.
+        self.assertEqual(session.policy_state.stored(),
+                         {'policies': {'L2_1.P143_Zemfira': 0},
+                          'flags': {'L2_1.P143_Zemfira': 1}})
+        self.assertTrue(session.policy_state.has_orders())
+
+        stream = io.StringIO()
+        session.print_party(stream)
+        text = stream.getvalue()
+        self.assertIn('retained orders (noncurrent, inactive', text)
+        self.assertIn('L2_1.P143_Zemfira: code=0 flag=1 active=no', text)
+        self.assertIn('companions: 0', text)
+        self.assertIn('total including Hero: 1', text)
+        self.assertNotIn('decision=', text)
+
     def test_stored_ally_orders_block_checkpoint_load_like_save(self):
         """Load refuses on the same ground as Save, before reading the file."""
 

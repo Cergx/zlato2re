@@ -2164,6 +2164,18 @@ path and bytes.
 - `companions: N` and `total including Hero: N + 1`;
 - `last authored result: <value>` or `unset`.
 
+A stored order that survives for a member who is no longer in the roster is
+reported after the roster as an explicitly **noncurrent** diagnostic:
+
+- `retained orders (noncurrent, inactive; NOT an active companion and NOT counted
+  above):` then one ` <person>: code=<code> flag=<flag> active=no` line per
+  retained order;
+- the roster counts keep excluding it (`members: (none)`, `companions: 0`,
+  `total including Hero: 1`) and no decision is printed for it, because nothing is
+  active;
+- `party_readout()` exposes the same records as `retained` with `active: False`,
+  and reading them neither clears nor migrates the stored map.
+
 A level with no packaged party authority prints `roster: unavailable` (never an
 empty roster or zero companions). The last authored result is the stored native
 command result, not a re-computation from the current membership. `inspect` keeps
