@@ -1,0 +1,364 @@
+{
+  "recorded_utc": "2026-11-07T02:51:03.471123+00:00",
+  "method": "Offline inspection of retained artifacts and source only; no evaluation, product/suite/probe execution.",
+  "scan_sha256": "47e4807d161831f711056eea2b3eee4f36b56cd421f2c7ed45f94982357bb698",
+  "open_rows": 170,
+  "nonempty_open_item_rows": 0,
+  "entry_items": [],
+  "max_open_path_length": 2,
+  "choose_item_rows": 20,
+  "choose_effect_classes": [
+    [
+      7750,
+      [
+        [
+          "in",
+          "L10.P543_Anarchists_Agent",
+          "MON_1_0_1",
+          5.0
+        ],
+        [
+          "out",
+          "Hero",
+          "MON_1_0_1",
+          5.0
+        ]
+      ]
+    ],
+    [
+      8390,
+      [
+        [
+          "in",
+          "Hero",
+          "SWR_1_02_1",
+          1.0
+        ]
+      ]
+    ]
+  ],
+  "retained_speaker_rows": 28,
+  "supported_distinct_members": 12,
+  "scanned_positions": 28,
+  "supported_positions": 28,
+  "position_sets_equal": true,
+  "speaker_rows": [
+    {
+      "level": "l10_1",
+      "position": [
+        29,
+        206
+      ],
+      "person": "L0.P757_killer3",
+      "member": "scripts\\dialogs\\l10_nap\\l10_male1.age.cs"
+    },
+    {
+      "level": "l10_1",
+      "position": [
+        32,
+        52
+      ],
+      "person": "L10.P548_Suburb_Starosta",
+      "member": "scripts\\dialogs\\l10_1\\l10.p548_suburb_starosta.d548.age.cs"
+    },
+    {
+      "level": "l10_1",
+      "position": [
+        37,
+        50
+      ],
+      "person": "L0.P756_killer2",
+      "member": "scripts\\dialogs\\l10_nap\\l10_male1.age.cs"
+    },
+    {
+      "level": "l10_1",
+      "position": [
+        42,
+        113
+      ],
+      "person": "L9_3.P271_Informator",
+      "member": "scripts\\dialogs\\l10_nap\\l10_male1.age.cs"
+    },
+    {
+      "level": "l10_1",
+      "position": [
+        102,
+        140
+      ],
+      "person": "L9_3.P271_Informator",
+      "member": "scripts\\dialogs\\l10_nap\\l10_male1.age.cs"
+    },
+    {
+      "level": "l10_1",
+      "position": [
+        132,
+        138
+      ],
+      "person": "L10.P551_Debted_Woman",
+      "member": "scripts\\dialogs\\l10_nap\\l1_svet_femalepeasant2.age.cs"
+    },
+    {
+      "level": "l10_1",
+      "position": [
+        135,
+        136
+      ],
+      "person": "L10.P630_Brakoner_Knower",
+      "member": "scripts\\dialogs\\l10_1\\l10.p630_brakoner_knower.d630.age.cs"
+    },
+    {
+      "level": "l10_1",
+      "position": [
+        141,
+        137
+      ],
+      "person": "L0.P756_killer2",
+      "member": "scripts\\dialogs\\l10_nap\\l10_male1.age.cs"
+    },
+    {
+      "level": "l10_1",
+      "position": [
+        174,
+        72
+      ],
+      "person": "L10.P551_Debted_Woman",
+      "member": "scripts\\dialogs\\l10_nap\\l10_female1.age.cs"
+    },
+    {
+      "level": "l10_1",
+      "position": [
+        190,
+        157
+      ],
+      "person": "L10.P628_Soldier",
+      "member": "scripts\\dialogs\\l10_nap\\l10_male1.age.cs"
+    },
+    {
+      "level": "l10_1",
+      "position": [
+        194,
+        159
+      ],
+      "person": "L10.P628_Soldier",
+      "member": "scripts\\dialogs\\l10_nap\\l10_male1.age.cs"
+    },
+    {
+      "level": "l10_1",
+      "position": [
+        196,
+        191
+      ],
+      "person": "L10.P546_Army_Battlecaster",
+      "member": "scripts\\dialogs\\l10_1\\l10_ruler.age.cs"
+    },
+    {
+      "level": "l10_1",
+      "position": [
+        207,
+        165
+      ],
+      "person": "L10.P628_Soldier",
+      "member": "scripts\\dialogs\\l10_nap\\l10_male1.age.cs"
+    },
+    {
+      "level": "l10_1",
+      "position": [
+        210,
+        125
+      ],
+      "person": "L10.P540_Turbernian_Commander",
+      "member": "scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs"
+    },
+    {
+      "level": "l10_2",
+      "position": [
+        17,
+        260
+      ],
+      "person": "L0.P728_bandit4",
+      "member": "scripts\\dialogs\\l10_nap\\l10_male1.age.cs"
+    },
+    {
+      "level": "l10_2",
+      "position": [
+        35,
+        160
+      ],
+      "person": "L10.P550_Poacher",
+      "member": "scripts\\dialogs\\l10_1\\l10.p550_poacher.d550.age.cs"
+    },
+    {
+      "level": "l10_2",
+      "position": [
+        123,
+        279
+      ],
+      "person": "L7_2.P425_Dolgnitsa",
+      "member": "scripts\\dialogs\\l10_nap\\l1_svet_femalepeasant2.age.cs"
+    },
+    {
+      "level": "l10_2",
+      "position": [
+        129,
+        86
+      ],
+      "person": "L0.P756_killer2",
+      "member": "scripts\\dialogs\\l10_nap\\l10_male2.age.cs"
+    },
+    {
+      "level": "l10_2",
+      "position": [
+        137,
+        194
+      ],
+      "person": "L0.P728_bandit4",
+      "member": "scripts\\dialogs\\l10_nap\\l10_male1.age.cs"
+    },
+    {
+      "level": "l10_2",
+      "position": [
+        158,
+        283
+      ],
+      "person": "L10.P543_Anarchists_Agent",
+      "member": "scripts\\dialogs\\l10_1\\l10.p543_anarchists_agent.d543.age.cs"
+    },
+    {
+      "level": "l10_2",
+      "position": [
+        161,
+        277
+      ],
+      "person": "L10.P544_Anarchists_Peredast",
+      "member": "scripts\\dialogs\\l10_1\\l10.p544_anarchists_peredast.d544.age.cs"
+    },
+    {
+      "level": "l10_2",
+      "position": [
+        235,
+        269
+      ],
+      "person": "L0.P728_bandit4",
+      "member": "scripts\\dialogs\\l10_nap\\l10_male1.age.cs"
+    },
+    {
+      "level": "l10_2",
+      "position": [
+        244,
+        78
+      ],
+      "person": "L7_2.P425_Dolgnitsa",
+      "member": "scripts\\dialogs\\l10_nap\\l1_svet_femalepeasant2.age.cs"
+    },
+    {
+      "level": "l10_2",
+      "position": [
+        247,
+        76
+      ],
+      "person": "L9_3.P271_Informator",
+      "member": "scripts\\dialogs\\l10_nap\\l10_male2.age.cs"
+    },
+    {
+      "level": "l10_2",
+      "position": [
+        247,
+        129
+      ],
+      "person": "L10.P552_Debtor",
+      "member": "scripts\\dialogs\\l10_1\\l10.p552_debtor.d552.age.cs"
+    },
+    {
+      "level": "l10_2",
+      "position": [
+        250,
+        131
+      ],
+      "person": "L0.P756_killer2",
+      "member": "scripts\\dialogs\\l10_nap\\l10_male2.age.cs"
+    },
+    {
+      "level": "l10_2",
+      "position": [
+        272,
+        265
+      ],
+      "person": "L9_3.P271_Informator",
+      "member": "scripts\\dialogs\\l10_nap\\l10_male2.age.cs"
+    },
+    {
+      "level": "l10_2",
+      "position": [
+        272,
+        270
+      ],
+      "person": "L7_2.P425_Dolgnitsa",
+      "member": "scripts\\dialogs\\l10_nap\\l1_svet_femalepeasant2.age.cs"
+    }
+  ],
+  "members": [
+    "scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs",
+    "scripts\\dialogs\\l10_1\\l10.p543_anarchists_agent.d543.age.cs",
+    "scripts\\dialogs\\l10_1\\l10.p544_anarchists_peredast.d544.age.cs",
+    "scripts\\dialogs\\l10_1\\l10.p548_suburb_starosta.d548.age.cs",
+    "scripts\\dialogs\\l10_1\\l10.p550_poacher.d550.age.cs",
+    "scripts\\dialogs\\l10_1\\l10.p552_debtor.d552.age.cs",
+    "scripts\\dialogs\\l10_1\\l10.p630_brakoner_knower.d630.age.cs",
+    "scripts\\dialogs\\l10_1\\l10_ruler.age.cs",
+    "scripts\\dialogs\\l10_nap\\l10_female1.age.cs",
+    "scripts\\dialogs\\l10_nap\\l10_male1.age.cs",
+    "scripts\\dialogs\\l10_nap\\l10_male2.age.cs",
+    "scripts\\dialogs\\l10_nap\\l1_svet_femalepeasant2.age.cs"
+  ],
+  "canonical_body_matches": true,
+  "current_product_hashes": {
+    "replay/placed_session.py": "1910eee10976efc0f44d96cd954b7b946fc9c50168dd121238e6ca510e8b4448",
+    "replay/placed_terminal.py": "cd00614c3f6a0367efcf96921d2abbc50a0073bf7d9227992dd4bd79798942e5",
+    "replay/placed_checkpoint.py": "5fc4ab9063aa8baf677024a660a13803500d87c6dc32fba60f82a4f934930924"
+  },
+  "durable_starts": [
+    {
+      "iteration": 1740,
+      "iteration_id": "Iteration1740",
+      "cycle_id": "RE-C166",
+      "started_utc": "2026-11-07T02:33:18.040798+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1740,
+      "iteration_id": "Iteration1740",
+      "cycle_id": "RE-C166",
+      "outcome": "research-only",
+      "body_sha256": "4215dd7f7501f7180d5c1e4c4c4535fe97ad0a393d452cddc9fb0bf977650c0e"
+    }
+  ],
+  "members_with_outgoing_item_calls": [
+    "scripts\\dialogs\\l10_1\\l10.p543_anarchists_agent.d543.age.cs"
+  ],
+  "corrections": [
+    "calls_census.json outgoing section excludes add-only members: only P543 among12 appears in OUTGOING census; not evidence that all other supported members lack item calls. Commander add-only8390 is a positive counterexample.",
+    "170 retained open rows have path lengths0..2; choose-effect rows include paths through3. Do not call this exhaustive depth3 opening coverage.",
+    "No stored scan driver/raw streams/sink/controls accompany1740 scan; offline artifact cross-check validates recorded population, not complete independent reproduction or original C166 consumer acceptance."
+  ],
+  "source_paths": [
+    "runs/iteration1740-c166-entry/scan.json",
+    "runs/iteration1735-c165-candidate/calls_census.json",
+    "runs/iteration1735-c165-candidate/calls_census.py",
+    "runs/iteration1719-c160-handoff/handoff-stdout.txt",
+    "runs/iteration1722-c161-travel/pipe-acceptance.json",
+    "replay/placed_session.py",
+    "replay/placed_terminal.py",
+    "replay/kotar_terminal.py"
+  ],
+  "source_hashes": {
+    "runs/iteration1740-c166-entry/scan.json": "47e4807d161831f711056eea2b3eee4f36b56cd421f2c7ed45f94982357bb698",
+    "runs/iteration1735-c165-candidate/calls_census.json": "268661c3e5c25b28932c259e726441ab3d18ee7a9f993cbdf8b4ff1e962a7ad1",
+    "runs/iteration1735-c165-candidate/calls_census.py": "28acbd8eaa233b6d5b710deb0219cea0cf70eb6ed143d317dfb01b368810e809",
+    "runs/iteration1719-c160-handoff/handoff-stdout.txt": "5face582562da665a8fc8b090430aed39d09704f5e9389977c2321305345b2e5",
+    "runs/iteration1722-c161-travel/pipe-acceptance.json": "c8a9273dc79bf7f032f992fd4f17f32b03d4f1aef2663e43aec5df8f6ae745b9",
+    "replay/placed_session.py": "1910eee10976efc0f44d96cd954b7b946fc9c50168dd121238e6ca510e8b4448",
+    "replay/placed_terminal.py": "cd00614c3f6a0367efcf96921d2abbc50a0073bf7d9227992dd4bd79798942e5",
+    "replay/kotar_terminal.py": "d035acaa597c870f44e35af1258658661859fc588d010538c1212fac16b4e2e8"
+  }
+}

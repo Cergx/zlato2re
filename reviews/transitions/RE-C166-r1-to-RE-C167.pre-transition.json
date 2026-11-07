@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "kind": "pre_transition_recovery",
+  "closed_cycle": "RE-C166",
+  "next_cycle": "RE-C167",
+  "review_path": "reviews/review-RE-C166-r1.md",
+  "review_sha256": "1a10cc1c7a89d06e8305fb6e4ff9ff7a168a2e6d7c5a79275fc6c0b97d1bd608",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C166/task-plan-r1.md",
+      "sha256": "c69c97c19f03f459d67c1f99b695213dcad7bf2897c704088de29ab6757903d2"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C166/iteration-reports.md",
+      "sha256": "8a4fe748337ee392c4db9f5b14661c3e608fd811ae1c38288be6772c5c0879a4"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C166/closure.json",
+      "sha256": "5fb2f8f6a5667979cbd02c416a4cf0a1bbac61018cc893de26ce675ee9966f1e"
+    }
+  ],
+  "original_report_sha256": "8a4fe748337ee392c4db9f5b14661c3e608fd811ae1c38288be6772c5c0879a4",
+  "original_plan_sha256": "c69c97c19f03f459d67c1f99b695213dcad7bf2897c704088de29ab6757903d2",
+  "history_original_sha256": "87098045165a29540f308297a9d7a97c9b748ea52d21e2341323e371db37b8f4",
+  "history_original_byte_count": 541091,
+  "original_start_ids": [
+    1740
+  ],
+  "outcomes": {
+    "research-only": [
+      1740
+    ]
+  },
+  "status_ownership": "Parent retains pending status until verified bridge/transition; reviewer does not activate.",
+  "recorded_utc": "2026-11-07T02:55:54.967420+00:00"
+}

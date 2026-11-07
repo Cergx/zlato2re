@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C166",
+  "final_revision": 1,
+  "status": "blocked",
+  "outcome": "Recorded supported finite entry route invalidated:170 opens without entry item effects; no reproduced defect/product change. Census outgoing-only and open-path0..2 corrections bind; global absence unproved. Original consumer acceptance not reached.",
+  "decision": "close_blocked",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1739,
+  "review_baseline": 1739,
+  "review_budget": 4,
+  "iteration_range": [
+    1740,
+    1740
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    1740
+  ],
+  "counted_iterations": 1,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1740
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 9,
+  "durable_starts": [
+    {
+      "iteration": 1740,
+      "iteration_id": "Iteration1740",
+      "cycle_id": "RE-C166",
+      "started_utc": "2026-11-07T02:33:18.040798+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1740,
+      "iteration_id": "Iteration1740",
+      "cycle_id": "RE-C166",
+      "outcome": "research-only",
+      "body_sha256": "4215dd7f7501f7180d5c1e4c4c4535fe97ad0a393d452cddc9fb0bf977650c0e"
+    }
+  ],
+  "review_path": "reviews/review-RE-C166-r1.md",
+  "review_sha256": "1a10cc1c7a89d06e8305fb6e4ff9ff7a168a2e6d7c5a79275fc6c0b97d1bd608",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C166/task-plan-r1.md",
+      "sha256": "c69c97c19f03f459d67c1f99b695213dcad7bf2897c704088de29ab6757903d2"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C166/iteration-reports.md",
+      "sha256": "8a4fe748337ee392c4db9f5b14661c3e608fd811ae1c38288be6772c5c0879a4"
+    }
+  ],
+  "accepted_groups": {
+    "1": "entry contract not found",
+    "2": "not reached",
+    "3": "not reached",
+    "4": "ordinary-child envelope not established"
+  },
+  "corrections": [
+    "calls_census.json outgoing section excludes add-only members: only P543 among12 appears in OUTGOING census; not evidence that all other supported members lack item calls. Commander add-only8390 is a positive counterexample.",
+    "170 retained open rows have path lengths0..2; choose-effect rows include paths through3. Do not call this exhaustive depth3 opening coverage.",
+    "No stored scan driver/raw streams/sink/controls accompany1740 scan; offline artifact cross-check validates recorded population, not complete independent reproduction or original C166 consumer acceptance."
+  ],
+  "reviewer_verification_path": "reviews/archive/RE-C166/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "67f5599404c85c3aa798926d236ef2ffcdb8ab538dca8d691b7d1f20d23cca0b",
+  "capture_paths": [
+    "evidence/product-iteration-1740.json",
+    "runs/iteration1740-c166-entry/scan.json"
+  ],
+  "optimization": "UNMEASURED",
+  "recorded_utc": "2026-11-07T02:55:54.952059+00:00"
+}

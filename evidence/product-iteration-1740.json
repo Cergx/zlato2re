@@ -1,0 +1,79 @@
+{
+  "iteration": 1740,
+  "cycle_id": "RE-C166",
+  "revision": 1,
+  "kind": "entry-origin item-publication omission: bounded reproduction attempt",
+  "recorded_utc": "2026-11-07T02:48:10Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1740
+  },
+  "status": "RESEARCH_ONLY_ROUTE_INVALIDATED",
+  "outcome": "research-only",
+  "product_change": "none; no reachable entry-origin item effect exists on the supported spine",
+  "measured": {
+    "supported_members": 12,
+    "members_with_item_calls": [
+      "scripts\\dialogs\\l10_1\\l10.p543_anarchists_agent.d543.age.cs"
+    ],
+    "open_evaluations": 170,
+    "entry_pages_with_items": 0,
+    "choose_pages_with_items": 20,
+    "choose_item_classes": [
+      {
+        "page": 8390,
+        "items": [
+          [
+            "in",
+            "Hero",
+            "SWR_1_02_1",
+            1.0
+          ]
+        ],
+        "producer": "reply 7629; already applied by choose"
+      },
+      {
+        "page": 7750,
+        "items": [
+          [
+            "in",
+            "L10.P543_Anarchists_Agent",
+            "MON_1_0_1",
+            5.0
+          ],
+          [
+            "out",
+            "Hero",
+            "MON_1_0_1",
+            5.0
+          ]
+        ],
+        "producer": "reply 7742; already applied by choose (C165)"
+      }
+    ],
+    "walk": "all supported l10_1/l10_2 speakers; each placement opened fresh with the earned owner and travelled to its level; reply paths to depth 3 replayed with fresh sessions; 170 open evaluations recorded, zero carried any item_command, while every item effect appeared only on a choose result",
+    "reading": "the source-identified `open()` omission cannot be made consumer-visible on the supported spine: no authored opening page executes an item command before its D_Say. The only item-bearing replies are already installed by choose, and re-entry lands on the plain opening page (7741) with no effect.",
+    "members_with_item_calls_correction": "outgoing map only; the commander has an add-only grant observed by the walk at page 8390 (reply 7629)"
+  },
+  "conclusion": "C166 r1 premise materially invalidated for the supported finite candidate set; no code change is justified and no defect was demonstrated. An honest route-invalidation review is required rather than a fabricated patch or a wider unsupported-level hunt.",
+  "limits": [
+    "No repeat of the 555-member census; the walk is bounded to the 12 supported speaker members and depth 3.",
+    "No runtime/desktop operation; calculated PORT_ONLY evaluation only.",
+    "Absence under the supported spine says nothing about unsupported levels or about native semantics."
+  ],
+  "harness_hashes": {
+    "scan.json": "47e4807d161831f711056eea2b3eee4f36b56cd421f2c7ed45f94982357bb698"
+  },
+  "product_hashes": {
+    "replay/placed_session.py": "1910eee10976efc0f44d96cd954b7b946fc9c50168dd121238e6ca510e8b4448",
+    "replay/placed_terminal.py": "cd00614c3f6a0367efcf96921d2abbc50a0073bf7d9227992dd4bd79798942e5",
+    "replay/placed_checkpoint.py": "5fc4ab9063aa8baf677024a660a13803500d87c6dc32fba60f82a4f934930924"
+  },
+  "corrections": {
+    "recorded_utc": "2026-11-07T02:58:00Z",
+    "by": "reviews/review-RE-C166-r1.md",
+    "items": [
+      "The intersected map `runs/iteration1735-c165-candidate/calls_census.json` is OUTGOING-only; the commander's add-only grant (reply 7629 -> Hero SWR_1_02_1 +1) is therefore missing from `members_with_item_calls`. The correct statement is: the outgoing map names only P543, while the walk also observed the commander's add-only grant.",
+      "The 170 recorded opens contain no item effects; that is a measurement over the supported spine, not a global absence of entry-origin effects."
+    ]
+  }
+}

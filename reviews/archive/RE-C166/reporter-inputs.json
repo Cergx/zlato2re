@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C166",
+  "final_revision": 1,
+  "status": "blocked",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "iteration_range": [
+    1740,
+    1740
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    1740
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1740,
+      "iteration_id": "Iteration1740",
+      "cycle_id": "RE-C166",
+      "outcome": "research-only",
+      "body_sha256": "4215dd7f7501f7180d5c1e4c4c4535fe97ad0a393d452cddc9fb0bf977650c0e"
+    }
+  ],
+  "required_reads": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "archived_plan": "reviews/archive/RE-C166/task-plan-r1.md",
+  "archived_plan_sha256": "c69c97c19f03f459d67c1f99b695213dcad7bf2897c704088de29ab6757903d2",
+  "archived_reports": "reviews/archive/RE-C166/iteration-reports.md",
+  "archived_reports_sha256": "8a4fe748337ee392c4db9f5b14661c3e608fd811ae1c38288be6772c5c0879a4",
+  "review": "reviews/review-RE-C166-r1.md",
+  "review_sha256": "1a10cc1c7a89d06e8305fb6e4ff9ff7a168a2e6d7c5a79275fc6c0b97d1bd608",
+  "closure": "reviews/archive/RE-C166/closure.json",
+  "closure_sha256": "5fb2f8f6a5667979cbd02c416a4cf0a1bbac61018cc893de26ce675ee9966f1e",
+  "transition_receipt": "reviews/transitions/RE-C166-r1-to-RE-C167.receipt.json",
+  "capture": [
+    "evidence/product-iteration-1740.json",
+    "runs/iteration1740-c166-entry/scan.json",
+    "reviews/archive/RE-C166/reviewer-verification-r1.json"
+  ],
+  "required_report_content": [
+    "C166 CLOSED BLOCKED,not completed: research-only1740 preserved,1/10/final interval1/4,nine unused ceiling starts. No product change or demonstrated entry defect.",
+    "170 retained open rows from28 supported placements/12 members show no entry item effects;20 choose-effect rows contain8390 and7750,already handled by choose.",
+    "Mandatory factual correction: census outgoing map excludes add-only members; P543 alone among12 occurs in OUTGOING map,not alone among item-bearing members. Commander8390 is add-only counterexample. Open paths0..2,choose effects through3; bounded result not global impossibility/exhaustive depth3 opens.",
+    "No stored scan driver/raw ordinary-child/sink envelope accompanies1740 scan; reviewer offline cross-check only,original four-group consumer acceptance not established. Canonical report remains verbatim; default records factual supersession.",
+    "Next C167r1/G2/N3 baseline/review1740,next1741/by1743 selects explicit atomic fresh restart in ordinary placed terminal,not implemented yet. Invocation identity,fresh unearned state,saved bytes/path retained,ordinary Load/continuation,same-child real-edge rollback/retry and distinct resumed child required. PORT_ONLY control,not native New Game.",
+    "C165 completed/C157,C158,C162 partial unchanged. No native/graphical parity,project incomplete,optimization UNMEASURED; desktop terminally paused; no user prerequisite."
+  ],
+  "recorded_utc_source": "Parent must sample fresh timezone-aware UTC ISO8601 immediately before reporter dispatch; do not use archive creation time as result recorded_utc.",
+  "activation_gate": "ONE verified existing @task reporter after authentic strategist bridge and verify-transition/activate; acknowledgement before1741. Reviewer launches nobody.",
+  "ownership": "RESULTS_RU and reporter artifacts only; no plans/STATE/status/evidence/code/tests/runtime/agents."
+}
