@@ -1,0 +1,54 @@
+{
+  "iteration": 1834,
+  "cycle_id": "RE-C179",
+  "revision": 3,
+  "kind": "layout of the 316-byte object behind the manager id: three vtable interfaces",
+  "recorded_utc": "2026-11-08T00:35:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1834
+  },
+  "status": "REPORTED",
+  "outcome": "research-only",
+  "method": "Ghidra headless DispatchDump on FUN_1404f090, the constructor the resolver calls with the freshly allocated 0x13c object",
+  "measured": {
+    "constructor_body": [
+      "*(u32*)(this + 0xc) = 0",
+      "*(u32*)(this + 0x14) = 0",
+      "*(u32**)this = &PTR_FUN_14092190        // interface A at +0",
+      "*(u32*)(this + 0x10) = 0",
+      "*(u32*)(this + 0x24) = 0",
+      "*(u8*)(this + 0x28) = 0",
+      "*(u32**)(this + 8) = &PTR_LAB_1409203c   // interface B at +8",
+      "*(u32*)(this + 0x130) = 0",
+      "*(u32*)(this + 0x138) = 0",
+      "*(u32*)(this + 0x134) = 0",
+      "*(u32**)(this + 300) = &PTR_FUN_14092194 // interface C at +0x12C (300 decimal)",
+      "*(u32*)(this + 4) = param_1              // the manager ID",
+      "*(u32*)(this + 0x18) = 0",
+      "*(u32*)(this + 0x1c) = 0",
+      "*(u32*)(this + 0x20) = 0"
+    ],
+    "object_model": {
+      "size": "0x13c = 316 bytes",
+      "id_field": "+4",
+      "vtable_pointers": ["+0 -> 0x14092190", "+8 -> 0x1409203c", "+0x12C -> 0x14092194"],
+      "zeroed_scalars": ["+0xC", "+0x10", "+0x14", "+0x18", "+0x1C", "+0x20", "+0x24", "+0x28 (byte)", "+0x130", "+0x134", "+0x138"],
+      "reading": "the object behind the manager id is a compound container exposing THREE vtable interfaces rather than a flat record. Any consumer that wants rows must resolve the id and dispatch through one of these interfaces; nothing here says which interface carries rows, and no row, quantity or price field is claimed."
+    },
+    "what_this_settles": "the r3 question 'what is the handle representation' is answered at the object level as well as the id level: the id resolves to a 316-byte compound object with three interfaces at +0, +8 and +0x12C, constructed with the id at +4",
+    "what_this_does_not_settle": [
+      "which of the three interfaces carries the inventory rows",
+      "the row record layout, availability, quantity",
+      "any price field or its derivation",
+      "the Hero funds test and the debit/transfer order"
+    ]
+  },
+  "next_precise_hop": "dump the three interface tables (0x14092190, 0x1409203c, 0x14092194) and read the slot bodies to find which one iterates rows; that interface's consumers are where availability, quantity and price must be answered",
+  "limits": [
+    "Static only; no runtime tracing and no native parity claim.",
+    "The three pointers are vtable-install sites observed in this constructor; their method sets are not read here, so no interface role is asserted.",
+    "Nothing implemented; no row buyable; floor stays 116."
+  ],
+  "change_hashes": {},
+  "desktop_required": false
+}

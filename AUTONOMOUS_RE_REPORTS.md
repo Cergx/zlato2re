@@ -150,3 +150,17 @@ Iteration 1833 established the handle representation, which is the first step r3
 
 Limits: static only, no runtime tracing, no native parity; nothing implemented, no row buyable, floor stays 116.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1834, "iteration_id": "Iteration1834", "cycle_id": "RE-C179", "started_utc": "2026-11-07T22:35:10.547799+00:00"} -->
+
+<!-- re-report {"iteration": 1834, "iteration_id": "Iteration1834", "cycle_id": "RE-C179", "outcome": "research-only", "body_sha256": "47091cf00c4726a5ac0f20cb1c0fd546d6a2e86c7f28c055f304412bcae7a507"} -->
+Iteration 1834 revealed the layout of the 316-byte object behind the manager id, which completes the "what is the handle" question at the object level.
+
+**The object is a compound container with three interfaces.** `FUN_1404f090(this, id)` installs vtable pointers at `+0` (`0x14092190`), `+8` (`0x1409203c`) and `+0x12C` (`0x14092194`, 300 decimal), stores the manager id at `+4`, and zeroes `+0xC`, `+0x10`, `+0x14`, `+0x18`, `+0x1C`, `+0x20`, `+0x24`, the byte at `+0x28`, and `+0x130`, `+0x134`, `+0x138`.
+
+**What that settles and what it does not.** Together with 1833 this answers the r3 question at both levels: `person+0x10` holds a numeric id, and the id resolves through `FUN_14004f14(map at manager+0xc, id, &out)` to this 316-byte compound object carrying the id at `+4`. It does **not** say which of the three interfaces carries inventory rows, and it asserts no row record layout, availability, quantity, price field, funds test or debit order. The interface roles are explicitly unclaimed because their method sets were not read.
+
+**Next precise hop.** Dump the three interface tables and read their slot bodies to find which one iterates rows; that interface's consumers are where availability, quantity and price must be answered.
+
+Limits: static only, no runtime tracing, no native parity; the three pointers are observed install sites, not characterised method sets; nothing implemented and no row is buyable, floor stays 116.
+<!-- /re-report -->
