@@ -107,3 +107,30 @@ Iteration 1831 characterised the inventory container's vtable slots by body, whi
 
 Limits: roles are inferred from decompiled bodies of four slots, with no runtime tracing and no native parity claim; slot 10 and the shared default remain uncharacterised; nothing was implemented, no row is buyable, floor stays 116.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1832, "iteration_id": "Iteration1832", "cycle_id": "RE-C179", "started_utc": "2026-11-07T22:27:03.160358+00:00"} -->
+
+<!-- re-report {"iteration": 1832, "iteration_id": "Iteration1832", "cycle_id": "RE-C179", "outcome": "research-only", "body_sha256": "f6f73ef143b0ae4ab174b2e03f228630ca9b4e764d957db7627d90252ba26ffb"} -->
+Iteration 1832 bound natively what C177 had only joined by convention: the SEF person parser is what initializes the inventory container, gated by that record's `scr_inv`.
+
+**Slot 6 is the person-record parser.** `FUN_14023aa0(this, param_1, param_2)` reads one quoted token and copies `0x42` dwords into `this+0x48` (the name field), advances the record cursor with `FUN_14006778(param_1, &DAT_1408e284)`, and loops until the token stream ends or the next token begins with `}`. At record end it does exactly this:
+
+```c
+if (*(char*)((int)this + 0x388) != '\0') {
+    FUN_1406ad5a(local_440, "scripts\\inventory\\%s.inv");
+    ppuVar4 = FUN_140489ec(DAT_14088df8, local_440);
+    *(u32*)((int)this + 0x10) = ppuVar4;
+}
+FUN_14023180(this);
+```
+
+So the container is loaded **per person record**, gated by that record's `scr_inv` at `0x388`, through the packaged template `scripts\inventory\%s.inv`, and the handle lands at `[obj+0x10]` — the very handle slot 5 releases. Non-matching tokens are compared against the literal `literary_name`, confirming this is the person-record field loop rather than an inventory loop.
+
+**This settles the r2 qualification for initialization.** P55's resource identity *and* its initialization are now natively bound: the SEF `scr_inv` drives the `.inv` path through the engine's own template, not a product-side convention. It still does not supply the row projection, availability, quantity, any price field, the funds test, or the debit order.
+
+**The post-load call is not the row reader.** `FUN_14023180(param_1)` resolves a trigger through `DAT_14088e30`, **throws** with `"Can't find trigger %s "` when the lookup returns `-1`, stores `+0x16c` and computes `+0x170` as a virtual result plus a stride-200 derived term, then calls `FUN_14022e28(param_1, param_1+0x178)` and reads the string at `+0x280`. That builds the person/trigger object; it never iterates rows.
+
+**Where the rows must therefore be.** The four pointer members at `0x158..0x164` are still not written in any body read so far, and the `0x490` gate is only zeroed by the constructor. The next hop is the loaded container object itself: its vtable governs how callers iterate rows, so a consumer reading `[obj+0x10]` through it is where availability, quantity and price must be answered.
+
+Limits: static only, no runtime tracing, no native parity; the template text is Ghidra's rendering of the bytes at `0x1408e57c`; nothing implemented and no row is buyable, floor stays 116.
+<!-- /re-report -->

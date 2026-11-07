@@ -1,0 +1,57 @@
+{
+  "iteration": 1832,
+  "cycle_id": "RE-C179",
+  "revision": 2,
+  "kind": "the SEF person parser initializes the inventory container from scr_inv — native binding of C177's join",
+  "recorded_utc": "2026-11-07T23:15:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1832
+  },
+  "status": "REPORTED",
+  "outcome": "research-only",
+  "method": "Ghidra headless DispatchDump on slot 6 (0x14023aa0) and the post-load function it calls (0x14023180)",
+  "measured": {
+    "slot_6_is_the_person_record_parser": {
+      "function": "FUN_14023aa0(void *this, void *param_1, undefined4 param_2)",
+      "body": [
+        "*(undefined4*)((int)this + 4) = param_2",
+        "FUN_14006c4c(param_1, local_548, '\"') reads one QUOTED token, then 0x42 dwords are copied to this+0x48 — the person NAME field",
+        "FUN_14006778(param_1, &DAT_1408e284) advances the record cursor",
+        "the loop ends when the cursor is exhausted or the next token begins with '}' (record end)",
+        "at record end: if (*(char*)((int)this + 0x388) != '\\0') { FUN_1406ad5a(local_440, \"scripts\\\\inventory\\\\%s.inv\"); ppuVar4 = FUN_140489ec(DAT_14088df8, local_440); *(u32*)((int)this + 0x10) = ppuVar4; }",
+        "then FUN_14023180(this) and return",
+        "otherwise each token is compared against the literal \"literary_name\" (s_literary_name_1408ebf0) and its value is consumed"
+      ],
+      "significance": "the inventory container is loaded PER PERSON RECORD, gated by that record's scr_inv field (offset 0x388), through the exact template scripts\\inventory\\%s.inv, and the returned handle is stored at [obj+0x10] — the handle whose release slot 5 performs"
+    },
+    "native_binding_of_c177_join": {
+      "claim_supported": "P55's resource identity and its INITIALIZATION are now bound natively: the SEF person record's scr_inv drives the .inv path through the packaged template, not a product-side convention",
+      "what_this_does_not_supply": "the row projection from the loaded container, availability, quantity, any price field, the Hero funds test, or the debit/transfer order"
+    },
+    "post_load_function": {
+      "function": "FUN_14023180(void *param_1)",
+      "body": [
+        "iVar3 = (**(code**)(*DAT_14088e30 + 0xc))(); *(int*)((int)param_1 + 8) = iVar3",
+        "if (iVar3 == -1) throws with the message at s_Can_t_find_trigger___s__1408f58c (\"Can't find trigger %s \")",
+        "*(u32*)((int)param_1 + 0x16c) = (**(code**)(*DAT_14088e30 + 0x1c))()",
+        "*(int*)((int)param_1 + 0x170) = (**(code**)(*piVar2 + 0x34))() + *(int*)(*(int*)((int)param_1 + 0x16c) + 0x110) * 200",
+        "FUN_14022e28(param_1, (char*)((int)param_1 + 0x178))",
+        "reads the string at param_1+0x280"
+      ],
+      "reading": "this constructs the PERSON/TRIGGER object — it resolves a trigger through the manager at DAT_14088e30, throws when the lookup fails, computes a stride-200 derived value, and initialises fields at 0x178 and 0x280. It does NOT iterate inventory rows.",
+      "consequence": "slot 6 = parse person record + load the scr_inv inventory container + build the person object. The row projection is therefore elsewhere: either lazy inside the container API (FUN_140489ec's returned object) or in a consumer that reads it."
+    },
+    "containment_limits_observed": {
+      "four_row_arrays_0x158_to_0x164": "not written in the bodies read so far; still unbound",
+      "gate_field_0x490": "zeroed by the constructor; not tested in slot 6 or FUN_14023180"
+    }
+  },
+  "next_precise_hop": "the loaded container object returned by FUN_140489ec is now the place to look for the row reader: its virtual table governs how callers iterate rows, and a consumer reading [obj+0x10] through it is where availability/quantity/price must be answered",
+  "limits": [
+    "Static only; no runtime tracing and no native parity claim.",
+    "The template string is quoted from Ghidra's symbol for 0x1408e57c; the emitted C shows the literal, but the exact escape form is a rendering of the bytes.",
+    "Nothing implemented; no row buyable; floor stays 116."
+  ],
+  "change_hashes": {},
+  "desktop_required": false
+}
