@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C173-r2-to-r3",
+  "cycle_id": "RE-C173",
+  "next_cycle": "RE-C173",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 2,
+  "next_revision": 3,
+  "baseline_iteration": 1794,
+  "old_review_baseline": 1797,
+  "review_baseline": 1800,
+  "old_review_budget": 3,
+  "review_budget": 4,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1795,
+    1796,
+    1797,
+    1798,
+    1799,
+    1800
+  ],
+  "cycle_started_iterations": 6,
+  "iteration_range": [
+    1795,
+    1800
+  ],
+  "outcomes": {
+    "partial": [
+      1795,
+      1796,
+      1797,
+      1798,
+      1799,
+      1800
+    ]
+  },
+  "old_interval_starts_consumed": 3,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1801,
+  "review_after_iteration": 1804,
+  "review_path": "reviews/review-RE-C173-r2.md",
+  "review_sha256": "e10a1fb2a65890d34054a280b46864a6d77b701feda271e3cd4056879984e54d",
+  "disposition_path": "reviews/archive/RE-C173/revision2-closure.json",
+  "disposition_sha256": "ec9fe7990e58e04851ff22edff192fabfc9a70bbdd1c1b7c5cc3810187ba849f",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C173/task-plan-r2.md",
+      "sha256": "d64a5a7d65b3fae361bf8a97cb0ddf17f67831f8afb3c0dc5d9f8b9a0a258234"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C173/iteration-reports-before-r3.md",
+      "sha256": "e8971e76ebd2d0be7bdc0a0c1e53d93d5e6b704037ea9916b51d42676d87c588"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C173/revision2-closure.json",
+      "sha256": "ec9fe7990e58e04851ff22edff192fabfc9a70bbdd1c1b7c5cc3810187ba849f"
+    }
+  ],
+  "owner_snapshot_archives": [
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C173/global-plan-before-r3.md",
+      "sha256": "354de4f67807885ddb7fc1795a650fa4976f86b345f556ac18f59adb39aeb58c",
+      "bytes": 40336
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C173/user-actions-before-r3.md",
+      "sha256": "49392ccb981db592caa9d258b701d020b01e490a078353f7985701ce53b4b16e",
+      "bytes": 2011
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C173-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "032734a260e46b695ba56cb84ad003a00bdabd826ee3fad84b2c3658f6825d07",
+  "audit_path": "reviews/archive/RE-C173/reviewer-verification-r2.json",
+  "audit_sha256": "9ec5cb756eb5116e89b1e08af7368258d5cd799f9df57252fe427a86f40d638d",
+  "next_plan_sha256": "95bda531e0ac93ea125d241909bb608ca9b945f7ee84207bea58d8a689d145e1",
+  "global_plan_sha256": "969df72f8e395351b5279732082be2076086bb3a96e581de3451eb7656ee9c46",
+  "user_actions_sha256": "ff64ec9f48943bd78d25614c59637759f4812a3861f3d82d9a88a78f62f65f27",
+  "reports_sha256": "9ea3259eba524b9a7f72a0735d89fc623521e3fe190f72691ea8ddeec426124c",
+  "history_sha256": "b225619848cb3289cf4993a18d4d4b14a4e9e2d714033bf0af7dfa188ad5490d",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "recommended_state_alignment": {
+    "Iteration": 1800,
+    "current_next": "RE-C173 r3/G2/N4; baseline1794/review1800; cycle6/10; interval0/4; next1801/review by1804; BACKGROUND ONLY. Complete unchanged original groups3/4 with exact consumed-callable restoration at command-read boundary before identical retry parsing/evaluation, missing-argument choose observation and actual finite whole-route input/config/evaluation/cache/pre-post identity capture. Preserve all six canonical PARTIAL1795–1800 reports, history and lessons.",
+    "corrections": [
+      "1798/1800 restore exact callable before original product publication, but AFTER retry parsing/evaluation; do not claim pre-command restoration",
+      "four initial commander resource pins are not complete reached destination/agent/travel/owner identities;1799 verifies recorded subset only",
+      "six1798 refusal rows include publication failure; missing-argument choose not sent",
+      "affirmed sink with no attempt log is no recorded intercepted attempts, not blanket desktop abstention"
+    ],
+    "unchanged": "Mode/STOP/pause/owner/roles/standing authorization, terminal desktop pause, prior cycle verdicts, whole-project incompleteness"
+  },
+  "activation_owner": "Default verifies authentic specialist bridge and verify-revision, aligns STATE/NEXT and applies revise, NOT activate. Reviewer leaves workflow review pending.",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED",
+  "verification": {
+    "canonical_start_report_bytes_preserved": true,
+    "original_acceptance_verbatim": true,
+    "history_prior_bytes_preserved": true,
+    "archives_verified_before_edits": true,
+    "global_edit_ranges": [
+      [
+        "replace",
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        "replace",
+        24,
+        24,
+        24,
+        24
+      ],
+      [
+        "replace",
+        29,
+        29,
+        29,
+        29
+      ],
+      [
+        "replace",
+        41,
+        41,
+        41,
+        41
+      ],
+      [
+        "replace",
+        45,
+        45,
+        45,
+        45
+      ],
+      [
+        "insert",
+        72,
+        71,
+        72,
+        73
+      ]
+    ]
+  },
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C173-r2.md",
+    "reviews/archive/RE-C173/task-plan-r2.md",
+    "reviews/archive/RE-C173/iteration-reports-before-r3.md",
+    "reviews/archive/RE-C173/global-plan-before-r3.md",
+    "reviews/archive/RE-C173/user-actions-before-r3.md",
+    "reviews/archive/RE-C173/reviewer-verification-r2.json",
+    "reviews/archive/RE-C173/revision2-closure.json",
+    "reviews/transitions/RE-C173-r2-to-r3.pre-revision.json",
+    "reviews/transitions/RE-C173-r2-to-r3.json"
+  ],
+  "recorded_utc": "2026-11-07T12:48:03.208895+00:00"
+}

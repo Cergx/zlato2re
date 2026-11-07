@@ -2,17 +2,12 @@
   "schema": 1,
   "active_cycle": "RE-C173",
   "last_transition": {
-    "id": "RE-C173-r1-to-r2",
-    "receipt": "reviews/transitions/RE-C173-r1-to-r2.json",
+    "id": "RE-C173-r2-to-r3",
+    "receipt": "reviews/transitions/RE-C173-r2-to-r3.json",
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C173",
-    "reason": "interval 3/3 of RE-C173 r2: the joined capture is independently verified (1799) and the agent-page publication fault restores the exact callable before the identical retry with the authored effects applied once (1800); groups 1-4 are addressed — extend, revise or close",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -26,23 +21,26 @@
   "reporting": null,
   "last_review": {
     "cycle_id": "RE-C173",
-    "revision": 1,
-    "review_path": "reviews/review-RE-C173-r1.md",
-    "receipt": "reviews/transitions/RE-C173-r1-to-r2.json",
-    "disposition": "reviews/archive/RE-C173/revision1-closure.json",
+    "revision": 2,
+    "review_path": "reviews/review-RE-C173-r2.md",
+    "receipt": "reviews/transitions/RE-C173-r2-to-r3.json",
+    "disposition": "reviews/archive/RE-C173/revision2-closure.json",
     "status": "resolved",
     "resolved_by": "default",
     "agent_id": null,
     "decision": "revise_approach",
     "authorized": {
-      "revision": 2,
-      "review_budget": 3,
-      "review_baseline": 1797,
+      "revision": 3,
+      "review_budget": 4,
+      "review_baseline": 1800,
       "cycle_hard_max": 10,
       "starts_preserved": [
         1795,
         1796,
-        1797
+        1797,
+        1798,
+        1799,
+        1800
       ]
     }
   }

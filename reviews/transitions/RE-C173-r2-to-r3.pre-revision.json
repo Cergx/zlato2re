@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "kind": "in_cycle_revision_recovery",
+  "cycle_id": "RE-C173",
+  "old_revision": 2,
+  "next_revision": 3,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "closed_cycle": null,
+  "report_reset": false,
+  "reporter_required": false,
+  "preserved_iterations": [
+    1795,
+    1796,
+    1797,
+    1798,
+    1799,
+    1800
+  ],
+  "baseline_iteration": 1794,
+  "old_review_baseline": 1797,
+  "review_baseline": 1800,
+  "review_budget": 4,
+  "next_iteration": 1801,
+  "review_by": 1804,
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C173/task-plan-r2.md",
+      "sha256": "d64a5a7d65b3fae361bf8a97cb0ddf17f67831f8afb3c0dc5d9f8b9a0a258234",
+      "bytes": 10856
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C173/iteration-reports-before-r3.md",
+      "sha256": "e8971e76ebd2d0be7bdc0a0c1e53d93d5e6b704037ea9916b51d42676d87c588",
+      "bytes": 12257
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C173/global-plan-before-r3.md",
+      "sha256": "354de4f67807885ddb7fc1795a650fa4976f86b345f556ac18f59adb39aeb58c",
+      "bytes": 40336
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C173/user-actions-before-r3.md",
+      "sha256": "49392ccb981db592caa9d258b701d020b01e490a078353f7985701ce53b4b16e",
+      "bytes": 2011
+    }
+  ],
+  "audit_path": "reviews/archive/RE-C173/reviewer-verification-r2.json",
+  "audit_sha256": "9ec5cb756eb5116e89b1e08af7368258d5cd799f9df57252fe427a86f40d638d",
+  "instruction": "Archives byte-verified before any owner-file replacement. Preserve all six canonical PARTIAL reports and starts. Finish same revision; default alone verifies bridge, aligns STATE and applies revise, not activate."
+}

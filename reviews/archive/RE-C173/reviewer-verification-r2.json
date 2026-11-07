@@ -1,0 +1,260 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C173",
+  "review_revision": 2,
+  "inspection": "read-only offline; no product/test/desktop execution",
+  "captures": {
+    "iteration1798-c173-join-observe": {
+      "pid": 19936,
+      "returncode": 0,
+      "stream_joins": [
+        {
+          "stream": "stdin",
+          "bytes": 192,
+          "sha256": "3e5a99c27cbe0f6eca4db6aa3c2077011e298498bdbfb0f6f790cd46ddde4ebb",
+          "matches": true
+        },
+        {
+          "stream": "stdout",
+          "bytes": 6839,
+          "sha256": "ce01f0294507f932fe816e815e46bb58f70dda414ac65aa2ce9099b990cb8794",
+          "matches": true
+        },
+        {
+          "stream": "stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "matches": true
+        }
+      ],
+      "module_rows": 119,
+      "current_module_discrepancies": [],
+      "ordinal_refusals": [
+        {
+          "token": "'0'",
+          "error": "choose <n> needs a positive integer",
+          "equal": true
+        },
+        {
+          "token": "'-3'",
+          "error": "choose <n> needs a positive integer",
+          "equal": true
+        },
+        {
+          "token": "'99'",
+          "error": "choose 99 is outside the current page (1..3)",
+          "equal": true
+        },
+        {
+          "token": "'x'",
+          "error": "choose <n> needs a positive integer",
+          "equal": true
+        },
+        {
+          "token": "'2'",
+          "error": "publication failed: injected ordinal publication failure",
+          "equal": true
+        },
+        {
+          "token": "'1'",
+          "error": "no page is open",
+          "equal": true
+        }
+      ],
+      "refused_equals_ordinal_boundary": true,
+      "restored_equals_refused": true,
+      "restored_identity": true,
+      "resources": {
+        "Saves\\slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+        "levels\\lvl\\l10_1.lvl": "5129cb3dd7883875282e033a0816d42c736f75018ee535fad48e9195d3d409ca",
+        "scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs": "84abe1c3af09de0fbbe529d3976a6dd5ebd156a382f6e23b877353c01ca402c8",
+        "sdb\\dialogs\\dialogsphrases.sdb": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5"
+      },
+      "proof_tags": [
+        "published",
+        "ordinal-refused",
+        "ordinal-refused",
+        "ordinal-refused",
+        "ordinal-refused",
+        "publication-refused",
+        "ordinal-refused",
+        "restored-before-retry",
+        "published",
+        "ordinal-selected",
+        "published",
+        "published",
+        "ordinal-selected",
+        "published",
+        "ordinal-selected",
+        "ordinal-refused",
+        "published",
+        "exit"
+      ],
+      "checkpoint_files": [],
+      "attempt_log_created": false
+    },
+    "iteration1800-c173-agent-fault": {
+      "pid": 20996,
+      "returncode": 0,
+      "stream_joins": [
+        {
+          "stream": "stdin",
+          "bytes": 125,
+          "sha256": "23b85640f2f9dc2614402e4b404eb2ecd1b7de25f68655ed652915d05e8b7255",
+          "matches": true
+        },
+        {
+          "stream": "stdout",
+          "bytes": 6236,
+          "sha256": "d38f9bf13bfd12f0f0bc9e3ad4ee2e84cb8f2b334a2162bf76dafcaed2e87b51",
+          "matches": true
+        },
+        {
+          "stream": "stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "matches": true
+        }
+      ],
+      "module_rows": 119,
+      "current_module_discrepancies": [],
+      "ordinal_refusals": [
+        {
+          "token": "'1'",
+          "error": "publication failed: injected ordinal publication failure",
+          "equal": true
+        }
+      ],
+      "refused_equals_ordinal_boundary": true,
+      "restored_equals_refused": true,
+      "restored_identity": true,
+      "resources": {
+        "Saves\\slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+        "levels\\lvl\\l10_1.lvl": "5129cb3dd7883875282e033a0816d42c736f75018ee535fad48e9195d3d409ca",
+        "scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs": "84abe1c3af09de0fbbe529d3976a6dd5ebd156a382f6e23b877353c01ca402c8",
+        "sdb\\dialogs\\dialogsphrases.sdb": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5"
+      },
+      "proof_tags": [
+        "published",
+        "published",
+        "ordinal-selected",
+        "published",
+        "publication-refused",
+        "ordinal-refused",
+        "restored-before-retry",
+        "published",
+        "ordinal-selected",
+        "published",
+        "ordinal-selected",
+        "exit"
+      ],
+      "checkpoint_files": [],
+      "attempt_log_created": false
+    }
+  },
+  "source_findings": [
+    {
+      "path": "runs/iteration1798-c173-join-observe/observe-sitecustomize/sitecustomize.py",
+      "lines": "126-160",
+      "finding": "exact self.publish assignment is inside retry observed_publish after candidate evaluation; not before accepting next ordinal command"
+    },
+    {
+      "path": "runs/iteration1800-c173-agent-fault/observe/sitecustomize.py",
+      "lines": "126-163",
+      "finding": "same restoration timing; agent-page fault reached genuinely"
+    },
+    {
+      "path": "runs/iteration1798-c173-join-observe/observe-sitecustomize/sitecustomize.py",
+      "lines": "97-108,129",
+      "finding": "resource_blobs captured once at initial publication; manifest excludes later agent, destination/travel and item-owner producer members"
+    },
+    {
+      "path": "runs/iteration1799-c173-verify/verify.py",
+      "lines": "73-94,96-118",
+      "finding": "checks recorded hashes/booleans but not restoration-before-command timing or complete source population; session_values covers only four evaluation fields"
+    },
+    {
+      "path": "runs/iteration1798-c173-join-observe/run.py",
+      "lines": "33-35",
+      "finding": "missing-argument choose command not sent; six refusal rows include publication failure, not six distinct malformed/range/no-page requests"
+    }
+  ],
+  "starts": [
+    1795,
+    1796,
+    1797,
+    1798,
+    1799,
+    1800
+  ],
+  "reports": [
+    {
+      "iteration": 1795,
+      "outcome": "partial",
+      "normalized_body_matches": true
+    },
+    {
+      "iteration": 1796,
+      "outcome": "partial",
+      "normalized_body_matches": true
+    },
+    {
+      "iteration": 1797,
+      "outcome": "partial",
+      "normalized_body_matches": true
+    },
+    {
+      "iteration": 1798,
+      "outcome": "partial",
+      "normalized_body_matches": true
+    },
+    {
+      "iteration": 1799,
+      "outcome": "partial",
+      "normalized_body_matches": true
+    },
+    {
+      "iteration": 1800,
+      "outcome": "partial",
+      "normalized_body_matches": true
+    }
+  ],
+  "controls": {
+    "cases": 11,
+    "attempts": 11,
+    "checks": {
+      "all_guarded": true,
+      "one_independent_attempt_per_control": true
+    },
+    "stream_joins": true,
+    "sink_sha256": "75c015dcaa9aba260544a9ed00a432389114706e1725855b810f703b7246b7f0",
+    "driver_sha256": "15b04ea7a7fc9971f88b1fdb1a5c9f32fa9084a0467d5a67ec175ca22741e73c"
+  },
+  "pre_edit_archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C173/task-plan-r2.md",
+      "sha256": "d64a5a7d65b3fae361bf8a97cb0ddf17f67831f8afb3c0dc5d9f8b9a0a258234",
+      "bytes": 10856
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C173/iteration-reports-before-r3.md",
+      "sha256": "e8971e76ebd2d0be7bdc0a0c1e53d93d5e6b704037ea9916b51d42676d87c588",
+      "bytes": 12257
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C173/global-plan-before-r3.md",
+      "sha256": "354de4f67807885ddb7fc1795a650fa4976f86b345f556ac18f59adb39aeb58c",
+      "bytes": 40336
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C173/user-actions-before-r3.md",
+      "sha256": "49392ccb981db592caa9d258b701d020b01e490a078353f7985701ce53b4b16e",
+      "bytes": 2011
+    }
+  ],
+  "report_hash_normalization": "tools/re_workflow.py finish hashes body.strip() without a trailing newline; initial reviewer scratch trailing-newline comparison corrected before recording"
+}

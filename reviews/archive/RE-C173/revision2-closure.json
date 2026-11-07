@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision_disposition",
+  "cycle_id": "RE-C173",
+  "revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "successor_revision": 3,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1794,
+  "review_baseline": 1797,
+  "next_review_baseline": 1800,
+  "old_review_budget": 3,
+  "next_review_budget": 4,
+  "iteration_range": [
+    1795,
+    1800
+  ],
+  "interval_iteration_range": [
+    1798,
+    1800
+  ],
+  "preserved_iterations": [
+    1795,
+    1796,
+    1797,
+    1798,
+    1799,
+    1800
+  ],
+  "started_count": 6,
+  "failed_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "partial": [
+      1795,
+      1796,
+      1797,
+      1798,
+      1799,
+      1800
+    ]
+  },
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 4,
+  "review_path": "reviews/review-RE-C173-r2.md",
+  "review_sha256": "e10a1fb2a65890d34054a280b46864a6d77b701feda271e3cd4056879984e54d",
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C173/task-plan-r2.md",
+      "sha256": "d64a5a7d65b3fae361bf8a97cb0ddf17f67831f8afb3c0dc5d9f8b9a0a258234",
+      "bytes": 10856
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C173/iteration-reports-before-r3.md",
+      "sha256": "e8971e76ebd2d0be7bdc0a0c1e53d93d5e6b704037ea9916b51d42676d87c588",
+      "bytes": 12257
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C173/global-plan-before-r3.md",
+      "sha256": "354de4f67807885ddb7fc1795a650fa4976f86b345f556ac18f59adb39aeb58c",
+      "bytes": 40336
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C173/user-actions-before-r3.md",
+      "sha256": "49392ccb981db592caa9d258b701d020b01e490a078353f7985701ce53b4b16e",
+      "bytes": 2011
+    }
+  ],
+  "audit_path": "reviews/archive/RE-C173/reviewer-verification-r2.json",
+  "audit_sha256": "9ec5cb756eb5116e89b1e08af7368258d5cd799f9df57252fe427a86f40d638d",
+  "recovery_path": "reviews/transitions/RE-C173-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "032734a260e46b695ba56cb84ad003a00bdabd826ee3fad84b2c3658f6825d07",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "verification": {
+    "canonical_start_report_bytes_preserved": true,
+    "original_acceptance_verbatim": true,
+    "history_prior_bytes_preserved": true,
+    "archives_verified_before_edits": true,
+    "global_edit_ranges": [
+      [
+        "replace",
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        "replace",
+        24,
+        24,
+        24,
+        24
+      ],
+      [
+        "replace",
+        29,
+        29,
+        29,
+        29
+      ],
+      [
+        "replace",
+        41,
+        41,
+        41,
+        41
+      ],
+      [
+        "replace",
+        45,
+        45,
+        45,
+        45
+      ],
+      [
+        "insert",
+        72,
+        71,
+        72,
+        73
+      ]
+    ]
+  },
+  "remaining_gaps": [
+    "exact callable restoration must precede acceptance/parsing/evaluation of identical retry command, not occur inside retry _publish",
+    "include missing-argument choose in ordinary-loop boundary objects",
+    "bind finite actual whole-route consumed input/config/evaluation/cache population and pre/post identities; current source hashes cover only initial commander page"
+  ],
+  "recorded_utc": "2026-11-07T12:47:40.666223+00:00"
+}
