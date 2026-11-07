@@ -1,0 +1,59 @@
+{
+  "iteration": 1839,
+  "cycle_id": "RE-C180",
+  "revision": 2,
+  "kind": "observer rebound to the live command-loop receiver; envelope identity gaps closed; three mutations each caught",
+  "recorded_utc": "2026-11-08T02:35:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1839
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": "none; the product semantics were untouched, as the review required",
+  "defect_repaired": {
+    "reviewer_finding": "observed_init bound STATE['session'] on EVERY PlacedSession construction, so after restart() built its sibling candidate the observer followed that abandoned object; the retained proof contradicted the child output (view 886 before both post-dismiss loads, resumed false after a successful load, orders empty through the final fresh order), which made the 'post-restart model equality' an equality of an abandoned candidate",
+    "root_cause_found_while_repairing": "the obvious repair — patching placed_terminal.PlacedTerminalSession.run — DOES NOT WORK here: `python -m replay.placed_terminal` executes a separate __main__ copy of that module, so patching the imported module binds nothing and the observer saw zero command boundaries (2 proof rows instead of 27)",
+    "repair": "the receiver is located by walking the live frame chain for a PlacedSession instance, so binding is to the object actually executing the command loop regardless of module identity",
+    "proof_of_rebinding": "27 proof rows, every one receiver_is_live=True, one distinct receiver id across the whole child"
+  },
+  "measured": {
+    "live_state_now_truthful": [
+      {"boundary": "dismiss after restart", "has_orders": false, "resumed": false},
+      {"boundary": "the faulted load", "read_calls": 1, "has_orders": false},
+      {"boundary": "party after the accepted load", "resumed": true, "has_orders": false},
+      {"boundary": "party after the fresh authored order", "resumed": true, "has_orders": true},
+      {"summary": "resumed True, has_orders True, read_calls 1, constructions 2"}
+    ],
+    "comparison_with_the_r1_contradiction": "the r1 evidence showed resumed:false AFTER a successful Load and an empty policy_state through the final fresh order; both contradictions are gone on the live object, which is the specific evidence the review asked for",
+    "envelope_gaps_closed": {
+      "harness_files_pinned": ["runs/iteration1837-c180-load-child/run.py", "runs/iteration1837-c180-load-child/verify.py", "runs/iteration1837-c180-load-child/observe/sitecustomize.py"],
+      "observer_identity": "the observer records its own path, byte count and sha256 in the summary row, so the effective second sink is identified rather than assumed",
+      "selected_environment": "CLI_PROOF_LOG and CLI_FILES are now inside the recorded environment",
+      "unset_declared": ["ATOMIC_CONTROL_CASE", "ZLATO2RE_TEST_MODE"],
+      "derived_inputs_inventoried": {"area_key": "RL_5", "save_rows": 945, "pak_data_dir": "recorded", "checkpoint_producer": "the ordinary terminal save command at a closed boundary"}
+    },
+    "verification": {
+      "verifier": "runs/iteration1837-c180-load-child/verify.py",
+      "result": "31 checks passed, 0 failures",
+      "new_r2_checks": ["observer_bound_to_the_live_receiver", "observer_identity_recorded", "orders_discarded_at_restart", "resumed_true_on_the_live_object", "fresh_order_visible_on_the_live_object", "harness_files_pinned", "selected_environment_declared", "derived_inputs_inventoried"]
+    },
+    "three_mutations_each_caught": [
+      {"name": "guard_bypass", "child": "exit 0", "verify": "12 passed / 4 failed", "failed": ["refusal_before_removal_with_current_order", "refusal_events_before_restart", "save_refusal_matches_load_refusal", "load_accepted_after_restart"]},
+      {"name": "restore_disarm", "child": "exit 0", "verify": "19 passed / 4 failed", "failed": ["callable_restored_exactly", "restore_precedes_the_identical_retry", "model_equal_across_the_refusal", "files_equal_across_the_refusal"]},
+      {"name": "wrong_object_binding", "child": "exit 0", "verify": "28 passed / 3 failed", "failed": ["observer_bound_to_the_live_receiver", "resumed_true_on_the_live_object", "fresh_order_visible_on_the_live_object"]}
+    ],
+    "mutation_record": "runs/iteration1837-c180-load-child/observer-mutations.json — every mutation leaves the child exiting 0, so completion cannot detect any of them and only the observing checks can",
+    "product_regression": "both order-checkpoint tests still pass with the guard present (2 tests OK)"
+  },
+  "acceptance_position": {
+    "group3": "now carried by live-object evidence rather than by an abandoned candidate: model and file equality across the refusal are comparisons of the receiver that actually answers commands",
+    "group4": "the selected environment, unset declaration, derived-input inventory, harness pins and observer identity are all inside the same canonical run",
+    "remaining": "the review must judge whether the corrected evidence meets acceptance; nothing further is claimed here"
+  },
+  "limits": [
+    "PORT_ONLY lifecycle only; no native save/AI/LIFE semantics, no order persistence, no schema change and no product-semantics change.",
+    "The observer asserts state at the boundaries the product exposes; frame-walk binding is a test instrument, not a product contract.",
+    "One injected read failure at one consumed callable is not a fault campaign."
+  ],
+  "desktop_required": false
+}

@@ -2,15 +2,12 @@
   "schema": 1,
   "active_cycle": "RE-C180",
   "last_transition": {
-    "id": "RE-C179-r3-to-RE-C180",
-    "receipt": "reviews/transitions/RE-C179-r3-to-RE-C180.receipt.json"
+    "id": "RE-C180-r1-to-r2",
+    "receipt": "reviews/transitions/RE-C180-r1-to-r2.json",
+    "kind": "in_cycle_plan_revision",
+    "cycle_remains_open": true
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C180",
-    "reason": "mandatory end-of-interval review at N3: all four acceptance groups now carry concrete evidence — reproduced defect and symmetric guard, joined ordinary lifecycle with current and noncurrent refusals, post-discard reached reader fault with exact restoration and identical retry, and a reproducible envelope with two independent disarmament mutations",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -22,35 +19,24 @@
     }
   ],
   "last_review": {
-    "cycle_id": "RE-C179",
-    "revision": 3,
-    "review_path": "reviews/review-RE-C179-r3.md",
-    "receipt": "reviews/transitions/RE-C179-r3-to-RE-C180.receipt.json",
-    "closure": "reviews/archive/RE-C179/closure.json",
+    "cycle_id": "RE-C180",
+    "revision": 1,
+    "review_path": "reviews/review-RE-C180-r1.md",
+    "receipt": "reviews/transitions/RE-C180-r1-to-r2.json",
+    "disposition": "reviews/archive/RE-C180/revision1-closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261107T223704Z-c851634d",
-    "decision": "close_partial",
-    "acceptance_met": false,
-    "cycle_closed": true,
-    "next_cycle": "RE-C180",
+    "agent_id": null,
+    "decision": "revise_approach",
     "authorized": {
-      "revision": 1,
-      "global_milestone": "G5",
-      "review_budget": 3,
-      "review_baseline": 1835,
+      "revision": 2,
+      "review_budget": 2,
+      "review_baseline": 1838,
       "cycle_hard_max": 10,
       "starts_preserved": [
-        1826,
-        1827,
-        1828,
-        1829,
-        1830,
-        1831,
-        1832,
-        1833,
-        1834,
-        1835
+        1836,
+        1837,
+        1838
       ]
     }
   },
