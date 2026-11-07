@@ -134,7 +134,7 @@
       "ok": true,
       "failures": [],
       "falsification": {
-        "cases": 12,
+        "cases": 14,
         "all_rejected_by_targeted_check": true,
         "no_tracebacks": true,
         "checks": {
@@ -149,14 +149,39 @@
           "mutated-read-state": "read_stored",
           "missing-save-refusal": "one_save_refusal + rows_present:save-refused",
           "missing-restart": "one_restart + rows_present:restart",
-          "missing-publications": "one_publication_per_retry"
+          "missing-publications": "one_publication_per_retry",
+          "wrong-page-sequence": "page_sequence + stream:stdout",
+          "hidden-malformed-refusal": "malformed_refusal_in_stdout + stream:stdout"
         },
         "artifact": "runs/iteration1820-c176-verifier-negatives/negatives.json",
         "note": "each case perturbs exactly one property of a self-consistent copy whose recorded absolute paths are rewritten to that copy; inputs/modules/proof digest noise is expected because the copy no longer matches the manifest raw-stream pins"
       }
     },
     "focused_suite": "seven selected ally-order regressions: 7 tests OK, 0 skipped, source digests unchanged (runs/iteration1820-c176-focused.json)",
-    "full_module": "python -B -m unittest tests.test_placed_terminal: Ran 113 tests in 279.675s, OK (parent run on the committed tree; not a reviewer rerun and not a whole-suite certification)"
+    "full_module": "python -B -m unittest tests.test_placed_terminal: Ran 113 tests in 279.675s, OK (parent run on the committed tree; not a reviewer rerun and not a whole-suite certification)",
+    "consumer_surface": {
+      "page_sequence": [
+        "886",
+        "886",
+        "4394",
+        "4512",
+        "886",
+        "4394",
+        "9741",
+        "886",
+        "899",
+        "886",
+        "4394",
+        "4512"
+      ],
+      "named_refusals": [
+        "publication failed: injected ordinal publication failure",
+        "party takes no arguments",
+        "the checkpoint schema does not represent stored ally orders"
+      ],
+      "readout_lines": "code0/NO_POLICY/FLEE x3 and code1/POLICY_SET/unsupported x1",
+      "note": "page lines can follow a prompt on the same line, so the census matches anywhere in stdout"
+    }
   },
   "change_hashes": {
     "tests/test_placed_terminal.py": "b9a7d7220f5bb74d48c4f183e4fa7b3cdcf320bacf5748c3db046d4b1555513c",
@@ -165,13 +190,13 @@
     "replay/placed_session.py": "babf0a1e24b6984fcb97bf524c4cb9b01a1d4646be4606dfb1998c154c183287",
     "runs/iteration1820-c176-complete-pairs/observe/sitecustomize.py": "2cb070d047ae74f8387c1e8aa4c19452cec6f51f815a6cd9778680d0399f3c6c",
     "runs/iteration1820-c176-complete-pairs/run.py": "d32bd66a71afbf1969e9fd977f163766e24dd040713c0c229494811cdd90bc5a",
-    "runs/iteration1820-c176-complete-pairs/verify.py": "cdbc77357dd1ce5633342b1c93b4a1d0427889604e6cd9b02cdfd64cad4d9a99",
+    "runs/iteration1820-c176-complete-pairs/verify.py": "40d23a1d4cb24626afe3b6a98082cd77dca4ff7cece922eb784fdf9027f268ef",
     "runs/iteration1820-c176-complete-pairs/manifest.json": "0979c17ca06e2bc9713b819e489ae8558b117b0e94b6ef5053b5faa30f8254c9",
     "runs/iteration1820-c176-complete-pairs/verify.json": "7148e7a16d7b8647c2afb5921c75685aa504cfb684f3551a48f7d0d326a8916d",
     "runs/iteration1820-c176-complete-pairs/state.sav.json": "0c7f284d50240743ee91fa76127623d2a925dbd3bfbe58ba472b63dde452168f",
     "runs/iteration1820-c176-predicate-proof-v2.json": "abe115fdfac629c333531674ed7c40f3ef06fd03daf55cdf96c25a8a4bb09f76",
     "runs/iteration1820-c176-focused.json": "900d1861fe4fc2ef675faa7d81d5ba5d380fc99c6e657d935afff473601c3ba7",
-    "runs/iteration1820-c176-verifier-negatives/negatives.json": "508aae4d8423528e4e913ed5e996a8569af856670cbe857063a13c370142179a"
+    "runs/iteration1820-c176-verifier-negatives/negatives.json": "459236485d7054165bba438a213a958a628e0e32001a72359e2f652572b94610"
   },
   "next_step": "achieved outcome for groups 1/3: actual builder and both failure edges now exercised, one path-keyed population joined to one consumer; request the early review",
   "desktop_required": false,
