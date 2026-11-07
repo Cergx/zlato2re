@@ -36,6 +36,8 @@ def _transition_snapshot(session):
         'owner': session._owner_json(), 'committed': session.committed,
         'quest_requests': session.quest_requests,
         'party': session.party_json(), 'party_result': session.party_result,
+        'policy_state': session.policy_state.stored(),
+        'policy_result': session.policy_result,
         'delivery': vars(session.delivery),
         'presentation': vars(session.presentation),
         'published': session.published, 'last_reply': session.last_reply,

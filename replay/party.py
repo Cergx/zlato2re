@@ -233,6 +233,14 @@ class AllyPolicyState:
         """
         return self._flags.get(person)
 
+    def has_orders(self):
+        """True when any member (current or retained) has a stored order."""
+        return any(code is not None for code in self._policies.values())
+
+    def stored(self):
+        """Every stored order and flag, including noncurrent members."""
+        return {'policies': dict(self._policies), 'flags': dict(self._flags)}
+
     def with_policy(self, person, code):
         """The state after the policy of one member is set."""
         updated = dict(self._policies)

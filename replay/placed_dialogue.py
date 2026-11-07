@@ -238,7 +238,8 @@ def open_placed_dialogue(levels_pak, scripts_pak, texts, level, position,
         # with that request becomes a view instead of a bare None.
         effects = view_effects(page)
         if not (effects['trade_panel_requested'] or effects['item_commands']
-                or effects['party_commands'] or effects['audio_commands']
+                or effects['party_commands'] or effects['ally_policy_commands']
+                or effects['audio_commands']
                 or effects['deferred_commands'] or effects['state_writes']
                 or effects['tribe_relations']
                 or effects['person_parameters_set']):

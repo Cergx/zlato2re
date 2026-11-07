@@ -1,0 +1,168 @@
+{
+  "iteration": 1816,
+  "cycle_id": "RE-C176",
+  "revision": 2,
+  "kind": "whole-policy snapshots and immediate pairs at the save/restart/malformed boundaries, with the entry/no-page fix",
+  "recorded_utc": "2026-11-07T15:22:20Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1816
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "session": "open() installs policy state for ally-only entry pages; the no-page effects-presence predicate includes ally commands; save blocks ANY stored order (including noncurrent members); AllyPolicyState has stored()/has_orders()",
+    "tests": "test snapshot now freezes policy_stored/policy_result (no new tests)",
+    "floor": "test_placed_terminal remains 108"
+  },
+  "measured": {
+    "child": {
+      "pid": 16488,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-m",
+        "replay.placed_terminal",
+        "--level",
+        "l2_2_1",
+        "--x",
+        "110",
+        "--y",
+        "63"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "stdin": {
+        "bytes": 178,
+        "sha256": "9fb944e83d50007da67c69061d8c6bd53d894b17c9372e8a3874d7722b446931"
+      },
+      "stdout": {
+        "bytes": 6322,
+        "sha256": "d1c4d210971d41c9e3283aeffcb9b7066f87cec6a5692af83dca3798476afb67"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "pairs": {
+      "party_reads": 6,
+      "codes": [
+        null,
+        0,
+        1,
+        1,
+        null,
+        0
+      ],
+      "flags": [
+        null,
+        1,
+        1,
+        1,
+        null,
+        1
+      ],
+      "decisions": [
+        null,
+        "FLEE",
+        null,
+        null,
+        null,
+        "FLEE"
+      ],
+      "malformed_bracket": true,
+      "save_refused_unchanged": true,
+      "save_no_file": true,
+      "restart_clears": true,
+      "restart_files_unchanged": true,
+      "fault_restored_identity": true
+    },
+    "whole_policy_map": "restart before: {L2_1.P143_Zemfira:1}; after: empty",
+    "pins": {
+      "product_sources": 66,
+      "paks": 4,
+      "saves": 10,
+      "sinks": 2,
+      "config": 1,
+      "observer": 2
+    },
+    "stability": {
+      "product_sources_unchanged": true,
+      "paks_unchanged": true,
+      "saves_unchanged": true,
+      "sinks_unchanged": true,
+      "config_unchanged": true,
+      "observer_unchanged": true
+    },
+    "controls": {
+      "result": {
+        "all_guarded": true,
+        "one_independent_attempt_per_control": true
+      },
+      "attempts": 11,
+      "sink": {
+        "bytes": 1235,
+        "sha256": "75c015dcaa9aba260544a9ed00a432389114706e1725855b810f703b7246b7f0"
+      },
+      "sink_matches_pin": true
+    },
+    "verification": {
+      "ok": true,
+      "failures": [],
+      "codes": [
+        null,
+        0,
+        1,
+        1,
+        null,
+        0
+      ],
+      "flags": [
+        null,
+        1,
+        1,
+        1,
+        null,
+        1
+      ],
+      "decisions": [
+        null,
+        "FLEE",
+        null,
+        null,
+        null,
+        "FLEE"
+      ],
+      "party_reads": 6,
+      "pins": {
+        "product_sources": 66,
+        "paks": 4,
+        "saves": 10,
+        "sinks": 2,
+        "config": 1,
+        "observer": 2
+      },
+      "controls": {
+        "all_guarded": true,
+        "one_independent_attempt_per_control": true
+      }
+    },
+    "focused_suite": "tests/test_placed_terminal.py 108 tests OK"
+  },
+  "change_hashes": {
+    "replay/party.py": "dae4a9a392606f8362858bfe5f86102fd4526d5d99d7b2d8d78f57f2e5c4b59d",
+    "replay/placed_session.py": "d7f4109bbdf59c472297dda2b0a6e37657800db139d50bbd0908ace355d9a131",
+    "replay/placed_dialogue.py": "d3a7b7cbd937230b551e3f30b2a516bf81b70f12190bccdf3d67011ddd53278e",
+    "tests/test_placed_terminal.py": "1ef9f34cdbf530a9bb320d3d4b19c43b1786217ee6aea5533a642aca0e08941f",
+    "runs/iteration1816-c176-pairs/observe/sitecustomize.py": "a57c6bcfe2b9729646bdbe41b003a83918295d27116bd9986895a2ae54cde238",
+    "runs/iteration1816-c176-pairs/run.py": "c3e46c7a8d719175a775829bfa1d8a5fe33a68fcb43982344c562ee4e17edb84",
+    "runs/iteration1816-c176-pairs/verify.py": "83d6c7bd77ce0c3d2a852e45dac3f1d972f62af90152b0c1770e7a4eef6b7d09",
+    "runs/iteration1816-c176-pairs/manifest.json": "7c39f220fd70c16ba47a0f784cbbb54916f80122d2676fa55efc0fb77d019b37",
+    "runs/iteration1816-c176-pairs/verify.json": "978750547f37698e3cf9b0a273ebf4452593252d75ec7fa000ace9e2a4be46fe"
+  },
+  "next_step": "achieved outcome after the r1 revision; request the early review",
+  "desktop_required": false,
+  "limits": [
+    "PORT_ONLY; the whole stored policy map is retained and pairs are immediate, but observation remains harness-side."
+  ]
+}

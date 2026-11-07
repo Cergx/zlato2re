@@ -714,8 +714,7 @@ class PlacedSession:
         if self.quest_requests:
             raise PlacedSessionRefused(
                 'the progress checkpoint does not represent committed quest/stage requests')
-        if any(self.policy_state.policy_of(member) is not None
-               for member in (self.party.members if self.party else ())):
+        if self.policy_state.has_orders():
             raise PlacedSessionRefused(
                 'the checkpoint schema does not represent stored ally orders')
         profile = self._checkpoint_profile(require_owner=True)
@@ -974,6 +973,7 @@ class PlacedSession:
             'party': self.party,
             'party_result': self.party_result,
             'policy_state': self.policy_state,
+            'policy_stored': self.policy_state.stored(),
             'policy_result': self.policy_result,
             'last_reply': self.last_reply,
             'resumed': self.resumed,
@@ -1105,9 +1105,9 @@ class PlacedSession:
             self.policy_result = policy_result
             self.closed_view = candidate
             return candidate
-        if candidate.get('party_commands'):
-            # An entry page may carry the native per-tick roster effect (the
-            # reunion page), so its effects commit with the publication.
+        if candidate.get('party_commands') or candidate.get('ally_policy_commands'):
+            # An entry page may carry the native per-tick roster or ally-order
+            # effect, so its effects commit with the publication.
             committed, requests = self._effects_after(candidate)
             view = self._publish(candidate)
             self.committed = committed
