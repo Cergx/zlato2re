@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "kind": "offline_specialist_review",
+  "cycle_id": "RE-C175",
+  "revision": 1,
+  "children": [
+    {
+      "name": "changing",
+      "pid": 16604,
+      "exit": 0,
+      "raw_stream_matches": {
+        "stdin": true,
+        "stdout": true,
+        "stderr": true
+      },
+      "proof_equals_manifest": true,
+      "inputs_equals_manifest": true,
+      "modules_equals_manifest": true,
+      "module_count": 119,
+      "current_module_matches": true,
+      "current_loose_matches": true,
+      "reads": 7,
+      "read_pairs_equal": true,
+      "readout_states": [
+        {
+          "authority": "available",
+          "level": "l2_2_1",
+          "members": [
+            "L2_1.P143_Zemfira"
+          ],
+          "companions": 1,
+          "total": 2,
+          "result": null
+        },
+        {
+          "authority": "available",
+          "level": "l2_2_1",
+          "members": [
+            "L2_1.P143_Zemfira"
+          ],
+          "companions": 1,
+          "total": 2,
+          "result": null
+        },
+        {
+          "authority": "available",
+          "level": "l2_2_1",
+          "members": [],
+          "companions": 0,
+          "total": 1,
+          "result": 3.0
+        },
+        {
+          "authority": "available",
+          "level": "l2_2_1",
+          "members": [
+            "L2_1.P143_Zemfira"
+          ],
+          "companions": 1,
+          "total": 2,
+          "result": 2.0
+        },
+        {
+          "authority": "available",
+          "level": "l2_2_1",
+          "members": [
+            "L2_1.P143_Zemfira"
+          ],
+          "companions": 1,
+          "total": 2,
+          "result": 2.0
+        },
+        {
+          "authority": "available",
+          "level": "l2_2_1",
+          "members": [
+            "L2_1.P143_Zemfira"
+          ],
+          "companions": 1,
+          "total": 2,
+          "result": 2.0
+        },
+        {
+          "authority": "available",
+          "level": "l2_2_1",
+          "members": [
+            "L2_1.P143_Zemfira"
+          ],
+          "companions": 1,
+          "total": 2,
+          "result": 2.0
+        }
+      ],
+      "product_evaluations": 5,
+      "published_pages": [
+        886,
+        899,
+        15090
+      ],
+      "sink_installed": true
+    },
+    {
+      "name": "noauthority",
+      "pid": 17764,
+      "exit": 0,
+      "raw_stream_matches": {
+        "stdin": true,
+        "stdout": true,
+        "stderr": true
+      },
+      "proof_equals_manifest": true,
+      "inputs_equals_manifest": true,
+      "modules_equals_manifest": true,
+      "module_count": 119,
+      "current_module_matches": true,
+      "current_loose_matches": true,
+      "reads": 1,
+      "read_pairs_equal": true,
+      "readout_states": [
+        {
+          "authority": "unavailable",
+          "level": "l10_1",
+          "members": null,
+          "companions": null,
+          "total": null,
+          "result": null
+        }
+      ],
+      "product_evaluations": 1,
+      "published_pages": [
+        7807
+      ],
+      "sink_installed": true
+    },
+    {
+      "name": "control",
+      "pid": 21332,
+      "exit": 0,
+      "raw_stream_matches": {
+        "stdin": true,
+        "stdout": true,
+        "stderr": true
+      },
+      "proof_equals_manifest": true,
+      "inputs_equals_manifest": true,
+      "modules_equals_manifest": true,
+      "module_count": 119,
+      "current_module_matches": true,
+      "current_loose_matches": true,
+      "reads": 0,
+      "read_pairs_equal": true,
+      "readout_states": [],
+      "product_evaluations": 5,
+      "published_pages": [
+        886,
+        899,
+        15090
+      ],
+      "sink_installed": true
+    }
+  ],
+  "malformed_immediate_pair_equal": true,
+  "retained_control_count": 11,
+  "retained_control_streams_match": true,
+  "pre_post_sections": [
+    "product_modules",
+    "observer",
+    "config"
+  ],
+  "manifest_top_level_keys": [
+    "children",
+    "pre",
+    "post",
+    "stability",
+    "controls",
+    "checkpoint_files"
+  ],
+  "root_config_environment_recorded": false,
+  "source_pre_post_recorded": false,
+  "both_sink_pre_post_recorded": false,
+  "checkpoint_population_literal": [],
+  "starts": [
+    {
+      "iteration": 1813,
+      "iteration_id": "Iteration1813",
+      "cycle_id": "RE-C175",
+      "started_utc": "2026-11-07T14:24:16.623253+00:00"
+    }
+  ],
+  "reports": [
+    {
+      "iteration": 1813,
+      "iteration_id": "Iteration1813",
+      "cycle_id": "RE-C175",
+      "outcome": "partial",
+      "body_sha256": "3a02aaab628cb5ea4f7af231d4fa841fccdbc72dd17c6e423d68a679df2a506d"
+    }
+  ],
+  "accepted_groups": [
+    1,
+    2,
+    3
+  ],
+  "incomplete_groups": [
+    4
+  ],
+  "limits": [
+    "Declared mutable-state pairs only; no OS-wide filesystem trace.",
+    "Raw dismiss follows an authored close and refuses no-page; it is not successful dismissal.",
+    "Current source hashes and exit sink hashes are not pre/post equality.",
+    "No reviewer product/test/build/desktop/control execution."
+  ],
+  "canonical_report_body_matches": true,
+  "recorded_utc": "2026-11-07T14:36:52.220987+00:00"
+}

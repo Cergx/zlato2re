@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C175-r1-to-r2",
+  "cycle_id": "RE-C175",
+  "next_cycle": "RE-C175",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 1812,
+  "old_review_baseline": 1812,
+  "review_baseline": 1813,
+  "old_review_budget": 3,
+  "review_budget": 2,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1813
+  ],
+  "cycle_started_iterations": 1,
+  "iteration_range": [
+    1813,
+    1813
+  ],
+  "outcomes": {
+    "partial": [
+      1813
+    ]
+  },
+  "old_interval_starts_consumed": 1,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1814,
+  "review_after_iteration": 1815,
+  "review_path": "reviews/review-RE-C175-r1.md",
+  "review_sha256": "3302e9327f3e95241d97ddf1cb2e0d2717be20ce3339d1947a65d35e43818208",
+  "disposition_path": "reviews/archive/RE-C175/revision1-closure.json",
+  "disposition_sha256": "786a589465a34ee7c61e9aa4ac03d989c5f112f6357ca1b085cd0374cc063df2",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C175/task-plan-r1.md",
+      "sha256": "bd158904c8f4afc116e961de6f5bd8d30adc9e7f80d0b694eb6e3b50087a89cf"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C175/iteration-reports-before-r2.md",
+      "sha256": "621bd13c7c05b08f81379f626db9894c64e0c43e5d5d25e323efe7638b06560a"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C175/revision1-closure.json",
+      "sha256": "786a589465a34ee7c61e9aa4ac03d989c5f112f6357ca1b085cd0374cc063df2"
+    }
+  ],
+  "owner_snapshot_archives": [
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C175/global-plan-before-r2.md",
+      "sha256": "dac47756c957bd34e3f43bd38c9157e7345b2f620f5d016cd85b822e54c8e0be",
+      "bytes": 46386
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C175/user-actions-before-r2.md",
+      "sha256": "6bfa52199acf42c46465f5393f643de1ee0164ee4e9b3ab9f7852ac8b98e71e7",
+      "bytes": 1820
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C175-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "9358531c8c2d8451274557176101b5c45ae5e5c9aa0e1d88593a9550a999c4b9",
+  "audit_path": "reviews/archive/RE-C175/reviewer-verification-r1.json",
+  "audit_sha256": "e2c95081f49031dcea5f4aada86ddc0740379446f60ef11bffd44d4d27c063be",
+  "next_plan_sha256": "33b1289ef1e520b27d386dcae2c1083f3474f8f902379502ad238474a38ddbec",
+  "global_plan_sha256": "5ecdb79af7da5cf86f384bc5db9eef3ce45e3b8632c24e0ff5b5619d927ce361",
+  "user_actions_sha256": "9d85a4b8395857de501cac87ed58c9dedccd67e12b4778b928d9337ff38148d2",
+  "reports_sha256": "e3060eabee822b459b2cccb803f4b474b939601072908a87073a492c7f1924cc",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "recommended_state_alignment": {
+    "iteration": 1813,
+    "cycle_id": "RE-C175",
+    "revision": 2,
+    "global_milestone": "G1",
+    "N": 2,
+    "baseline_iteration": 1812,
+    "review_baseline": 1813,
+    "cycle_count": 1,
+    "interval_count": 0,
+    "next_iteration": 1814,
+    "review_by": 1815,
+    "background_only": true,
+    "accepted_groups": [
+      1,
+      2,
+      3
+    ],
+    "incomplete_groups": [
+      4
+    ],
+    "corrections": [
+      "Full original group4 delivery is incomplete despite passing declared verifier.",
+      "No successful dismissal: raw dismiss refused no-page after authored close.",
+      "Preserve canonical PARTIAL1813 unchanged."
+    ]
+  },
+  "activation_owner": "Default verifies authentic bridge and verify-revision, aligns STATE, then applies revise NOT activate. Reviewer leaves pending workflow status untouched.",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED",
+  "verification": {
+    "all_canonical_start_report_bytes_preserved": true,
+    "original_four_acceptance_groups_unchanged": true,
+    "protected_surfaces_unchanged": true,
+    "verbatim_archives_verified": true,
+    "plan_report_metadata_agree": true,
+    "accepted_groups": [
+      1,
+      2,
+      3
+    ],
+    "incomplete_groups": [
+      4
+    ]
+  },
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C175-r1.md",
+    "reviews/archive/RE-C175/task-plan-r1.md",
+    "reviews/archive/RE-C175/iteration-reports-before-r2.md",
+    "reviews/archive/RE-C175/global-plan-before-r2.md",
+    "reviews/archive/RE-C175/user-actions-before-r2.md",
+    "reviews/archive/RE-C175/reviewer-verification-r1.json",
+    "reviews/archive/RE-C175/revision1-closure.json",
+    "reviews/transitions/RE-C175-r1-to-r2.pre-revision.json",
+    "reviews/transitions/RE-C175-r1-to-r2.json"
+  ],
+  "recorded_utc": "2026-11-07T14:40:21.095453+00:00"
+}

@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision_disposition",
+  "cycle_id": "RE-C175",
+  "revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1812,
+  "review_baseline": 1812,
+  "next_review_baseline": 1813,
+  "old_review_budget": 3,
+  "next_review_budget": 2,
+  "iteration_range": [
+    1813,
+    1813
+  ],
+  "interval_iteration_range": [
+    1813,
+    1813
+  ],
+  "old_interval_starts_consumed": 1,
+  "preserved_iterations": [
+    1813
+  ],
+  "started_count": 1,
+  "failed_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "partial": [
+      1813
+    ]
+  },
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "review_path": "reviews/review-RE-C175-r1.md",
+  "review_sha256": "3302e9327f3e95241d97ddf1cb2e0d2717be20ce3339d1947a65d35e43818208",
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C175/task-plan-r1.md",
+      "sha256": "bd158904c8f4afc116e961de6f5bd8d30adc9e7f80d0b694eb6e3b50087a89cf",
+      "bytes": 8209
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C175/iteration-reports-before-r2.md",
+      "sha256": "621bd13c7c05b08f81379f626db9894c64e0c43e5d5d25e323efe7638b06560a",
+      "bytes": 3791
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C175/global-plan-before-r2.md",
+      "sha256": "dac47756c957bd34e3f43bd38c9157e7345b2f620f5d016cd85b822e54c8e0be",
+      "bytes": 46386
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C175/user-actions-before-r2.md",
+      "sha256": "6bfa52199acf42c46465f5393f643de1ee0164ee4e9b3ab9f7852ac8b98e71e7",
+      "bytes": 1820
+    }
+  ],
+  "audit_path": "reviews/archive/RE-C175/reviewer-verification-r1.json",
+  "audit_sha256": "e2c95081f49031dcea5f4aada86ddc0740379446f60ef11bffd44d4d27c063be",
+  "recovery_path": "reviews/transitions/RE-C175-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "9358531c8c2d8451274557176101b5c45ae5e5c9aa0e1d88593a9550a999c4b9",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "remaining_gaps": [
+    "Relevant root/config environment and effective resolved roots are not retained.",
+    "Consumed immutable game-source and BOTH sink pre/post equality are absent from the acquisition.",
+    "Current exact control harness/sink identity binding must replace the old-result-only pin."
+  ],
+  "precision_corrections": [
+    "dismiss after authored close refuses no-page; not successful dismissal.",
+    "Verifier success proves its declared checks, not the omitted original group4 envelope."
+  ],
+  "verification": {
+    "all_canonical_start_report_bytes_preserved": true,
+    "original_four_acceptance_groups_unchanged": true,
+    "protected_surfaces_unchanged": true,
+    "verbatim_archives_verified": true,
+    "plan_report_metadata_agree": true,
+    "accepted_groups": [
+      1,
+      2,
+      3
+    ],
+    "incomplete_groups": [
+      4
+    ]
+  },
+  "recorded_utc": "2026-11-07T14:39:45.651187+00:00"
+}
