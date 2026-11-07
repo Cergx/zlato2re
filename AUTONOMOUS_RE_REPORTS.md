@@ -7,3 +7,23 @@ RE-C168 r1/G3/N4; baseline/review1744, cycle0/10, interval0/4, next1745/review b
 C167 CLOSED COMPLETED finalr2: all FOUR ORIGINAL explicit restart groups supported; COMPLETED1741–1744,4/10/final interval1/2,six unused ceiling starts. Final plan/full REPORTS archived byte-exact under reviews/archive/RE-C167/ BEFORE this reset; r1 revision archives remain unchanged.1744 closes consumed session.publish restoration gap in harness only before identical same-child retry.1741 permanent nonempty-residue-test overclaim remains corrected; ordinary writer supplies real override/reset proof. Canonical bodies preserved verbatim.
 
 C157/C158/C162 CLOSED PARTIAL original missing acceptance unchanged; C166 CLOSED BLOCKED bounded-entry route correction retained in its review/archive/history. Project incomplete; optimization UNMEASURED. BACKGROUND ONLY, desktop terminally paused; mode/STOP/owner/roles/standing authorization unchanged. No substantive C168 start recorded by reviewer. STATE/status/RESULTS_RU/LOOP/implementation/tests/evidence untouched.
+
+<!-- re-start {"iteration": 1745, "iteration_id": "Iteration1745", "cycle_id": "RE-C168", "started_utc": "2026-11-07T04:03:30.640132+00:00"} -->
+
+<!-- re-report {"iteration": 1745, "iteration_id": "Iteration1745", "cycle_id": "RE-C168", "outcome": "research-only", "body_sha256": "ea6244415680f93dde5f16d789308b1b531975e55882981d6d5bedd8a72b16de"} -->
+Iteration1745 (RE-C168 r1/G3/N4, first start) recovered a bounded equipment-action contract from static and retained evidence; no runtime, no product change.
+
+**Candidate.** The ordinary commander reply `7629` grants `SWR_1_02_1` (reference `532`, kind 0, `raw_flags=132`, `stack_limit=1`). `build/native-stage/scripts/herowear.scr` classifies it in group `Sword_bulat` with wear mode `onehand_wpn`, so the item identity and weapon class are bound to packaged sources.
+
+**Route.** Client queued UI event `0x49` → `FUN_120697ec` → request builder `FUN_120a38e8` (mode 8 when `handler+0x1d4` is zero, else 7) → 24-byte request record (item index, mode, `0`, supplied owner, a second field of unknown meaning, `0xffffffff`) → Server receiver `1402D7E8` after source/destination/current-owner admission → dispatcher `1404A04C` → mode 7/8 handler `14044F80` → shared `FUN_140455C0`. The handler's kind switch accepts kinds 0–7 among others and lets 18/25 fall through before `FUN_140455C0`, so the sword class passes the receiver shape (shape only, not eligibility).
+
+**Owner containers.** `actor+0x0c` as equipment owner and `actor+0x10` as current owner remains a hypothesis; the live Hero observed in earlier cycles had an empty equipment owner and no equip action was ever performed, so the mode 7 vs 8 direction is still unbound.
+
+**Required inputs still missing.** The eligibility predicate `FUN_1205e390` compares item requirement dwords against context-stat getter values whose producer is unknown; `FUN_12003600(this+8, owner)` and the Client service global `DAT_12110efc` are also unmodelled. The kind-switch acceptance is not an eligibility or success claim.
+
+**No desktop dependency established.** All remaining unknowns are decodable offline from the retained Ghidra dumps (`runs/iteration938-*`, `runs/iteration1367-*`): the predicate's getters and the mode 7/8 container direction. Fabricating stats or resuming the desktop route remains forbidden.
+
+**Artifacts.** `runs/iteration1745-c168-contract/contract.json`; `evidence/product-iteration-1745.json`.
+
+**Limits.** Static/retained-evidence contract only; the sword is not equipped, nothing ran natively, and no product or test changed.
+<!-- /re-report -->

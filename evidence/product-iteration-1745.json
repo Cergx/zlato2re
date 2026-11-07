@@ -1,0 +1,105 @@
+{
+  "iteration": 1745,
+  "cycle_id": "RE-C168",
+  "revision": 1,
+  "kind": "bounded native equipment-action contract recovery (static/retained evidence)",
+  "recorded_utc": "2026-11-07T04:06:28Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1745
+  },
+  "status": "RESEARCH_ONLY_CONTRACT_PARTIAL",
+  "outcome": "research-only",
+  "product_change": "none",
+  "bound": [
+    "route chain",
+    "request record shape",
+    "kind acceptance for the sword class",
+    "item identity and wear group",
+    "candidate producer"
+  ],
+  "unknown": [
+    "mode 7/8 direction (equip vs unequip)",
+    "eligibility stat producer",
+    "physical event producer",
+    "reverse action"
+  ],
+  "facts": {
+    "route": {
+      "client_ui": {
+        "event": "0x49 queued UI event",
+        "handler": "FUN_120697ec",
+        "request_builder": "FUN_120a38e8",
+        "mode_selection": "8 when handler+0x1d4 is zero, else 7",
+        "physical_producer": "UNKNOWN (Iteration1367)",
+        "eligibility_predicate": {
+          "function": "FUN_1205e390",
+          "comparison": "item requirement dwords +0x38/+0x3c/+0x40/+0x4c/+0x48/+0x44/+0x50 against context-stat getter values; fields below 2 bypass",
+          "input_producer": "UNKNOWN (Iteration1367)"
+        }
+      },
+      "request_record": {
+        "size_bytes": 24,
+        "fields": [
+          "item index",
+          "mode 7 or 8",
+          "0",
+          "supplied owner",
+          "second supplied field (meaning unknown)",
+          "0xffffffff"
+        ],
+        "direction_semantics": "UNKNOWN: does not establish carried vs equipped"
+      },
+      "server_application": {
+        "receiver": "1402D7E8 (17-byte records, after source/destination/current-owner admission)",
+        "dispatcher": "1404A04C",
+        "mode6_application": "14044B20 (recovered; not naturally reachable with the calculated slice)",
+        "mode78_application": "14044F80 -> shared FUN_140455C0",
+        "kind_switch": "FUN_14044F80 accepts kinds 0-7, 8-0xa/0xd, 0xb/0xc/0xe/0x10 and 0xf; kinds 18 and 25 fall through before FUN_140455C0 (Iteration938)",
+        "candidate_kind_0": "accepts the sword class at the receiver kind switch",
+        "ownership_ops": "1404BF8C owner lookup, 1404D2E0 source removal, 1404D04C destination insertion, owner+0xAC writes"
+      }
+    },
+    "owner_containers": {
+      "hypothesis": "actor+0x0c is the equipment owner key and actor+0x10 the current owner key (observer lead tools/observe_p382_equipment_request.py; Iteration940 separated equipment vs current providers)",
+      "status": "HYPOTHESIS pending direction decode; no equip was applied",
+      "observed_native": "live Hero actor22: equipment owner37 was EMPTY while the current owner39 held 812/1000 and the farewell-added 1019/1 (Iteration987); no equip action was performed"
+    },
+    "required_live_inputs": {
+      "selected_index_with_present_row": "available from the calculated owner",
+      "row_owner_equals_supplied_owner": "available (owner projection)",
+      "FUN_12003600(this+8, owner) nonzero": "UNKNOWN producer",
+      "context-stat getter values for eligibility": "UNKNOWN producer",
+      "client service global DAT_12110efc": "constructed by FUN_120c92f8; not modelled"
+    },
+    "candidate": {
+      "item_reference": 532,
+      "technical_name": "SWR_1_02_1",
+      "template": "items\\data\\532.itm",
+      "kind": 0,
+      "raw_flags": 132,
+      "stack_limit": 1,
+      "wear_group": "Sword_bulat",
+      "wear_mode": "onehand_wpn",
+      "producer": "ordinary commander reply 7629 grants Hero SWR_1_02_1 +1",
+      "provenance": [
+        "replay inventory rows",
+        "build/native-stage/scripts/herowear.scr",
+        "evidence/native-equipment-wear-contracts.json"
+      ]
+    }
+  },
+  "next_offline_work": "decode FUN_1205e390 getters and the mode7/8 container direction from retained Ghidra dumps (runs/iteration938-*, runs/iteration1367-*); offline only",
+  "desktop_required_so_far": false,
+  "limits": [
+    "Static/retained-evidence contract only; nothing was executed natively or in the port.",
+    "The candidate is not yet equipped; no product change.",
+    "Kind acceptance is a receiver-shape fact, not eligibility or success."
+  ],
+  "harness_hashes": {
+    "contract.json": "b626de961cceeda28e0c5fef6b3457be539e46c71c1a90e007f6b3cf5815dfaa"
+  },
+  "product_hashes": {
+    "replay/inventory.py": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4",
+    "replay/placed_session.py": "65d772bf92fef85366fb4631e9d0f9efbd7cbb6fb83760825ac2ebec505329eb"
+  }
+}
