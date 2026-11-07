@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C168-r2-to-r3",
+  "cycle_id": "RE-C168",
+  "next_cycle": "RE-C168",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 2,
+  "next_revision": 3,
+  "baseline_iteration": 1744,
+  "old_review_baseline": 1748,
+  "review_baseline": 1751,
+  "old_review_budget": 3,
+  "review_budget": 3,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1745,
+    1746,
+    1747,
+    1748,
+    1749,
+    1750,
+    1751
+  ],
+  "cycle_started_iterations": 7,
+  "iteration_range": [
+    1745,
+    1751
+  ],
+  "outcomes": {
+    "1745": "research-only",
+    "1746": "research-only",
+    "1747": "research-only",
+    "1748": "research-only",
+    "1749": "research-only",
+    "1750": "research-only",
+    "1751": "research-only"
+  },
+  "old_interval_starts_consumed": 3,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1752,
+  "review_after_iteration": 1754,
+  "review_path": "reviews/review-RE-C168-r2.md",
+  "review_sha256": "f42bcc570dc924f0a30a51c866d8a36d2c6a3e70b60e25425e57bdc477d854a9",
+  "disposition_path": "reviews/archive/RE-C168/revision2-closure.json",
+  "disposition_sha256": "473983344ae10c422ad71d45bcd5e7a25a7db106ec4517b8c14d7f99b4c77f08",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C168/task-plan-r2.md",
+      "sha256": "6152a3306df32bb9aa180619dfc6607d52910711243268ead387f471c5c026cb"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C168/iteration-reports-before-r3.md",
+      "sha256": "edd73a43a07032f7a5fe84668b798cfbeaa7d784d9c6bb4e8a0bd69b1d9382c8"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C168/revision2-closure.json",
+      "sha256": "473983344ae10c422ad71d45bcd5e7a25a7db106ec4517b8c14d7f99b4c77f08"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C168-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "b2f39ce4085352bee7a93448144a2b70efd5ca5e93b82656f1788ab56061e356",
+  "audit_path": "reviews/archive/RE-C168/reviewer-verification-r2.json",
+  "audit_sha256": "d6f8cb10cee9a55b531d867dba7dc3347ae236fb05d254baa1fd297b3bad1881",
+  "next_plan_sha256": "2bfd79e58d90f23654604deb29557585b8ef3fdc7fbd9a383c5880614afdd520",
+  "global_plan_sha256": "e5d8e609ab6b18f9e7251035d8907ca4a1b897f16811627403b7160cbf2a5ca5",
+  "user_actions_sha256": "4b69018619c435b436521ed3e535025db772279e7b13da50fb1a8995679ca27d",
+  "reports_sha256": "27ba415403ae1b2cf9dababb624604bc9a061fccebc1b487f1f24374fdc38f5e",
+  "history_sha256": "2c82c126aa3d60c19a8caf1b82dc60b0bd141e5f274c986a37bc7dfe695963a9",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "recommended_state_alignment": {
+    "iteration": 1751,
+    "cycle_id": "RE-C168",
+    "revision": 3,
+    "global_milestone": "G3",
+    "N": 3,
+    "baseline_iteration": 1744,
+    "review_baseline": 1751,
+    "cycle_starts": 7,
+    "interval_starts": 0,
+    "next_iteration": 1752,
+    "review_by_iteration": 1754,
+    "scope": "same reversible earned commander sword532, all four original groups unchanged/unmet",
+    "current_next": "RE-C168 r3/G3/N3; baseline1744; review1751;7/10;interval0/3;next1752/review by1754;BACKGROUND ONLY after authentic bridge and verify-revision/revise. Correct scalar-evaluator namespace and actual fresh-owner provenance before source-backed row/input/admission/direction recovery; if supported implement and smoke immediately. Final three starts, mandatory honest close at10/10.",
+    "factual_supersession": [
+      "Getter12020468 passes scalar sheet+0x60 and evaluator argument0xa, not skill0xa; straight-copy-to-getter1/rejection is unsupported. Saved diagnostic scalar dword4=9 is not an unconditional effective9/pass.",
+      "Record/skill table plausibility and saved slot1 actor do not establish actual calculated fresh-owner stats.",
+      "Earlier missing reached paths/service construction plus row/admission/direction/inverse remain open; do not reduce them to two necessarily packed-exe links.",
+      "r1 four starts1745–1748;r2 three1749–1751,seven total. Preserve canonical report bodies; append corrections to affected evidence/STATE."
+    ]
+  },
+  "activation_owner": "Default independently verifies authentic specialist bridge and verify-revision, aligns STATE/NEXT and applies revise, NOT activate. No reporter. Reviewer leaves pending status unchanged.",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED",
+  "verification": {
+    "preservation_audit": "reviews/archive/RE-C168/reviewer-verification-r2.json",
+    "archives_byte_exact": true,
+    "all_original_acceptance_groups_byte_exact": true,
+    "canonical_start_and_report_bytes_unchanged": true,
+    "old_history_bytes_preserved": true,
+    "state_status_results_loop_implementation_evidence_unchanged": true,
+    "reviewer_runtime_tests_builds_or_new_research": false,
+    "specialist_execution_proof": "parent must independently verify actual bridge role, identity, usage and result; no self-attestation"
+  },
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C168-r2.md",
+    "reviews/archive/RE-C168/task-plan-r2.md",
+    "reviews/archive/RE-C168/iteration-reports-before-r3.md",
+    "reviews/archive/RE-C168/global-plan-before-r3.md",
+    "reviews/archive/RE-C168/user-actions-before-r3.md",
+    "reviews/transitions/RE-C168-r2-to-r3.pre-revision.json",
+    "reviews/archive/RE-C168/revision2-closure.json",
+    "reviews/archive/RE-C168/reviewer-verification-r2.json",
+    "reviews/transitions/RE-C168-r2-to-r3.json"
+  ],
+  "recorded_utc": "2026-11-07T04:44:45.399330+00:00"
+}

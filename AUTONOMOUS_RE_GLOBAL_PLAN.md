@@ -1,4 +1,4 @@
-# Autonomous RE global plan — Last reconciled: 2026-11-07 — Iteration1748 — RE-C168 SAME OPEN r2
+# Autonomous RE global plan — Last reconciled: 2026-11-07 — Iteration1751 — RE-C168 SAME OPEN r3
 
 ## Authority and read path
 
@@ -21,7 +21,7 @@ Deliver a finished, runnable behavioral reimplementation of GoldenLand 2, playab
 
 ## Milestone status
 
-As-of basis: C155/C156/C159/C160/C161/C163/C164/C165/C167 CLOSED COMPLETED; C157/C158/C162 CLOSED PARTIAL unchanged; C166 CLOSED BLOCKED. C168 r1 spent four research-only starts1745–1748 with no product change. Interval review extends SAME OPEN C168 to r2/G3/N3, original baseline1744/review1748,4/10,new interval0/3,next1749/by1751 after authentic bridge and verify-revision/revise. All four original equipment acceptance groups remain unmet; no reporter/reset. Desktop remains paused.
+As-of basis: C155/C156/C159/C160/C161/C163/C164/C165/C167 CLOSED COMPLETED; C157/C158/C162 CLOSED PARTIAL unchanged; C166 CLOSED BLOCKED. C168 has seven research-only starts1745–1751, no product change. r2 review REVISES APPROACH in SAME OPEN C168 to r3/G3/N3, original baseline1744/review1751,7/10,new interval0/3,next1752/by1754 after authentic bridge and verify-revision/revise. All four original equipment groups remain unmet; no reporter/reset. Final THREE starts;10/10 mandates closure/reselection. Desktop remains paused.
 
 | ID | Integrated outcome | Status | Achieved / remaining | Evidence or provenance |
 | --- | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ C150–C154 remain CLOSED PARTIAL. C155 CLOSED COMPLETED finalr9 with nine canon
 
 ## Current strategy and blockers
 
-**RE-C168 r2 / G3 / N3: first native-backed reversible equipment action for the actually earned commander sword532.** Original baseline1744/review1748,4/10 (research-only1745–1748),new interval0/3,next1749/by1751 after authentic bridge and verify-revision/revise. First combine actual hero.scr→sheet producer and spec0xa/0x15 identity discriminators with complete reached-path listing coverage. r1 helper listings stop at early returns; complete evaluator/constructor semantics are not established. IDSPEC order and item tail→row remain hypotheses. Require real configured eligibility plus loader/admission/mode direction/inverse, then minimal shared-authority CLI equip/unequip and the FOUR ORIGINAL consumer/continuity/recovery/background groups. No stats/slot guesses, second owner ledger, fixture-only acceptance or general engine. If no executable sourced route emerges, assess honest closure at the finite checkpoint; a failed shortcut alone is not global impossibility. Review reviews/review-RE-C168-r1.md; archives reviews/archive/RE-C168/; revision reviews/transitions/RE-C168-r1-to-r2.json. Same cycle, no reporter/reset; no desktop authorization.
+**RE-C168 r3 / G3 / N3: same native-backed reversible action for earned commander sword532; correct scalar/evaluator provenance first.** Original baseline1744/review1751,7/10 research-only1745–1751,new interval0/3,next1752/by1754 after authentic bridge and verify-revision/revise. Retained getter loads sheet+0x60 into FUN_1201b1c4 with argument0xa; it does NOT read skill0xa. Later0x15 is a separate skill lookup. Thus skill-name order/straight-copy plausibility does not establish getter1 or sword rejection. Saved slot1 Hero is diagnostic, not automatically the calculated fresh owner. First combine complete reached-path recovery, actual actor/input/service/modifier/clamp producers, item-row loader and mode admission/direction/inverse; follow packed-exe edges only if concretely required. If supported, minimal shared-authority ordinary equip/unequip plus FOUR ORIGINAL consumer/continuity/recovery/background groups. No synthetic stats, second owner ledger or fixture substitution. Final interval is at most THREE starts, not three isolated research queries; at10/10 close honestly and select a DISTINCT task, never rename/extend. Review reviews/review-RE-C168-r2.md; revision archives reviews/archive/RE-C168/; receipt reviews/transitions/RE-C168-r2-to-r3.json. Same cycle, no reset/reporter or desktop authorization; optimization UNMEASURED.
 
 C156 accepted anchor: real commander7629 earns Hero812/1000+532/1/world0/RNG1255958651; strict schema3 writer, same-process Load, distinct reader and source-refusal/exact-path recovery retain owner without replay. Full captures and original claims: reviews/review-RE-C156-r5.md and reviews/archive/RE-C156/. Calculated PORT_ONLY only, not native save/world/RNG parity.
 
@@ -63,6 +63,8 @@ C167 CLOSED COMPLETED finalr2: all four original bounded groups supported; COMPL
 ## History index
 
 Newest-first cycle IDs/ranges below locate history, not current direction or uniform acceptance verdicts. All line references are to the byte-preserved initial `docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md` snapshot; later prepends will shift them, so use the named headings and cycle-ID search. The history is intentionally heterogeneous and includes appended corrections; selective cycle search plus its final review/archive resolves superseded text.
+
+- **RE-C168 r2 reviewed → SAME OPEN r3:** research-only1749–1751, seven total1745–1751,7/10,no new equipment. revise_approach corrects evaluator argument0xa vs skill-selector conflation, saved-Hero vs calculated-fresh-owner provenance, and unsupported “two packed-exe links decide” premise; prior listing/service-constructor coverage gaps remain. FOUR ORIGINAL groups unchanged/unmet. r3/G3/N3 review1751,next1752/by1754 is the final THREE-start interval before mandatory honest closure at10/10. No reset/reporter. Review reviews/review-RE-C168-r2.md; verbatim r2 plan/full pre-revision reports and disposition reviews/archive/RE-C168/; receipt reviews/transitions/RE-C168-r2-to-r3.json.
 
 - **RE-C168 r1 reviewed → SAME OPEN r2:** research-only1745–1748,4/10; no new playable equipment. Native candidate route/getter/sheet dependencies useful, but first-return listings do not establish full reached evaluator/predicate closure; DAT_12110efc construction is not independently joined by the supplied1748 xref logs. r2/G3/N3 review1748,next1749/by1751 combines actual hero input/spec identity discriminators, missing branch coverage and remaining native admission/direction before implementation. FOUR ORIGINAL groups unchanged; no reset/reporter. Review reviews/review-RE-C168-r1.md; revision archives reviews/archive/RE-C168/; receipt reviews/transitions/RE-C168-r1-to-r2.json.
 

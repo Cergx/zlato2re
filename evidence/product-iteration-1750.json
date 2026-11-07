@@ -93,5 +93,12 @@
     "replay/hero_record.py": "45545981a6c19aa2367b3092f4683b0e1e6d2173403068c2dad076d19beb8c6e",
     "replay/hero_attributes.py": "2b9f2f2f6e59b3e15e342bf9367cbd36dafe2a2476409b5798559e8e3abfa070",
     "replay/save_reader.py": "f68ba5d761fb785b88404602e8dbfff4cae6f81c590cb77b34ec2104412c5cf2"
+  },
+  "corrections": {
+    "recorded_utc": "2026-11-07T04:45:00Z",
+    "by": "reviews/review-RE-C168-r2.md",
+    "items": [
+      "The reading of the saved Hero sheet values is a fact; the inference that the item requirement compares against them is NOT: the calculated fresh-Hero owner is not automatically bound to a saved character record, so the requirement mapping stays open."
+    ]
   }
 }

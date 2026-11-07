@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C168",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "superseded_revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1744,
+  "old_review_baseline": 1748,
+  "review_baseline": 1751,
+  "old_review_budget": 3,
+  "review_budget": 3,
+  "cycle_hard_max": 10,
+  "cycle_started_iterations": 7,
+  "cycle_started_iteration_ids": [
+    1745,
+    1746,
+    1747,
+    1748,
+    1749,
+    1750,
+    1751
+  ],
+  "iteration_range": [
+    1745,
+    1751
+  ],
+  "old_interval_iterations": 3,
+  "old_interval_iteration_ids": [
+    1749,
+    1750,
+    1751
+  ],
+  "new_interval_iterations": 0,
+  "durable_starts": [
+    {
+      "iteration": 1745,
+      "iteration_id": "Iteration1745",
+      "cycle_id": "RE-C168",
+      "started_utc": "2026-11-07T04:03:30.640132+00:00"
+    },
+    {
+      "iteration": 1746,
+      "iteration_id": "Iteration1746",
+      "cycle_id": "RE-C168",
+      "started_utc": "2026-11-07T04:07:12.348918+00:00"
+    },
+    {
+      "iteration": 1747,
+      "iteration_id": "Iteration1747",
+      "cycle_id": "RE-C168",
+      "started_utc": "2026-11-07T04:13:03.063873+00:00"
+    },
+    {
+      "iteration": 1748,
+      "iteration_id": "Iteration1748",
+      "cycle_id": "RE-C168",
+      "started_utc": "2026-11-07T04:20:15.609120+00:00"
+    },
+    {
+      "iteration": 1749,
+      "iteration_id": "Iteration1749",
+      "cycle_id": "RE-C168",
+      "started_utc": "2026-11-07T04:27:34.607664+00:00"
+    },
+    {
+      "iteration": 1750,
+      "iteration_id": "Iteration1750",
+      "cycle_id": "RE-C168",
+      "started_utc": "2026-11-07T04:30:06.205496+00:00"
+    },
+    {
+      "iteration": 1751,
+      "iteration_id": "Iteration1751",
+      "cycle_id": "RE-C168",
+      "started_utc": "2026-11-07T04:38:02.886207+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1745,
+      "iteration_id": "Iteration1745",
+      "cycle_id": "RE-C168",
+      "outcome": "research-only",
+      "body_sha256": "ea6244415680f93dde5f16d789308b1b531975e55882981d6d5bedd8a72b16de"
+    },
+    {
+      "iteration": 1746,
+      "iteration_id": "Iteration1746",
+      "cycle_id": "RE-C168",
+      "outcome": "research-only",
+      "body_sha256": "55c43a33b83a07e5240813b28e78cff22acfb4728ca3be778e1c998a90c5aa61"
+    },
+    {
+      "iteration": 1747,
+      "iteration_id": "Iteration1747",
+      "cycle_id": "RE-C168",
+      "outcome": "research-only",
+      "body_sha256": "4bbafa946ff2e7fc7bf045a017b01435376a80e7d03a2a3a41d78744025e5752"
+    },
+    {
+      "iteration": 1748,
+      "iteration_id": "Iteration1748",
+      "cycle_id": "RE-C168",
+      "outcome": "research-only",
+      "body_sha256": "5cb824e0f2d4db91c6396f1d8d71484a30e2f5d9c0c637b17f596d13dd98e4b4"
+    },
+    {
+      "iteration": 1749,
+      "iteration_id": "Iteration1749",
+      "cycle_id": "RE-C168",
+      "outcome": "research-only",
+      "body_sha256": "32e9b2e081f0b59bd946d639fd5c80c08915cf6e52df9820fb80e550ce29d200"
+    },
+    {
+      "iteration": 1750,
+      "iteration_id": "Iteration1750",
+      "cycle_id": "RE-C168",
+      "outcome": "research-only",
+      "body_sha256": "a03805374ec6041de0a6e6ca618fee35eece96ec245f4258dbc7f9df1b2fec73"
+    },
+    {
+      "iteration": 1751,
+      "iteration_id": "Iteration1751",
+      "cycle_id": "RE-C168",
+      "outcome": "research-only",
+      "body_sha256": "fbb0c07ca82e8bd0f67d324b8ea5300a116be9208eb0add50067550015b4141b"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C168/task-plan-r2.md",
+      "sha256": "6152a3306df32bb9aa180619dfc6607d52910711243268ead387f471c5c026cb"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C168/iteration-reports-before-r3.md",
+      "sha256": "edd73a43a07032f7a5fe84668b798cfbeaa7d784d9c6bb4e8a0bd69b1d9382c8"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C168/global-plan-before-r3.md",
+      "sha256": "80248d8caa5ac05f7ab0db600fe8f06992b90cca642096ebe1298c472999f0a1"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C168/user-actions-before-r3.md",
+      "sha256": "182b800d8e5c5d47c29a1c724e7d7d8aa766001fae0bbbb34876c37bcdd5c75a"
+    }
+  ],
+  "review_path": "reviews/review-RE-C168-r2.md",
+  "review_sha256": "f42bcc570dc924f0a30a51c866d8a36d2c6a3e70b60e25425e57bdc477d854a9",
+  "corrections": [
+    "1745–1748 are r1 four starts;1749–1751 r2 three, seven total.",
+    "Scalar evaluator argument0xa is not proven skill selector0xa; no straight-copy-to-getter1 implication.",
+    "Saved slot1 Hero record is not admitted actor-stat authority for the calculated fresh owner.",
+    "Earlier reached-path/service-constructor gaps remain; no proof that two packed-exe links exhaust the required dependencies."
+  ],
+  "remaining": "All four original reversible earned-sword groups unmet; final N3 interval combines corrected actual-producer/row/admission/direction recovery and supported ordinary implementation/continuity/recovery. Mandatory honest closure at10 starts.",
+  "report_reset": false,
+  "reporter_required": false,
+  "recorded_utc": "2026-11-07T04:44:17.217930+00:00"
+}

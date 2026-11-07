@@ -1,12 +1,12 @@
-<!-- re-reports {"cycle_id":"RE-C168","revision":2,"review_baseline":1748,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C168","revision":3,"review_baseline":1751,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C168 r2/G3/N3; original baseline1744/review1748, cycle4/10 (research-only1745–1748), new interval0/3, next1749/review by1751 AFTER authentic strategist bridge and verify-revision/revise. Same reversible earned-sword532 outcome and FOUR ORIGINAL acceptance groups. First combine complete reached-path listing coverage, actual hero.scr→sheet producers and spec0xa/0x15 identity; then sourced loader/admission/direction/inverse and supported shared-authority ordinary equip/unequip, consumers, strict continuity and atomic recovery. Not implemented; no guessed stats, second owner ledger, fixture-only acceptance, REPORTS reset or reporter. Binding scope corrections: reviews/review-RE-C168-r1.md; canonical bodies below preserved verbatim.
+RE-C168 r3/G3/N3; original baseline1744/review1751, cycle7/10 (research-only1745–1751), new interval0/3, next1752/review by1754 AFTER authentic strategist bridge and verify-revision/revise. SAME reversible earned-sword532 outcome and FOUR ORIGINAL acceptance groups. Correct scalar/evaluator argument0xa vs skill lookup0x15, actual fresh-owner vs saved-record provenance and incomplete reached-path coverage; join item-row loader/actual input producers/admission/direction/inverse before supported implementation/ordinary action. Final THREE starts;10/10 mandates honest closure/reselection. No equipment implemented, synthetic stats, second ledger, fixture-only acceptance, REPORTS reset or reporter. Binding corrections reviews/review-RE-C168-r2.md; all SEVEN starts/canonical bodies below preserved verbatim.
 
 C167 CLOSED COMPLETED finalr2: all FOUR ORIGINAL explicit restart groups supported; COMPLETED1741–1744,4/10/final interval1/2,six unused ceiling starts. Final plan/full REPORTS archived byte-exact under reviews/archive/RE-C167/ BEFORE this reset; r1 revision archives remain unchanged.1744 closes consumed session.publish restoration gap in harness only before identical same-child retry.1741 permanent nonempty-residue-test overclaim remains corrected; ordinary writer supplies real override/reset proof. Canonical bodies preserved verbatim.
 
-C157/C158/C162 CLOSED PARTIAL original missing acceptance unchanged; C166 CLOSED BLOCKED bounded-entry route correction retained in its review/archive/history. Project incomplete; optimization UNMEASURED. BACKGROUND ONLY, desktop terminally paused; mode/STOP/owner/roles/standing authorization unchanged. No substantive C168 start recorded by reviewer. STATE/status/RESULTS_RU/LOOP/implementation/tests/evidence untouched.
+C157/C158/C162 CLOSED PARTIAL original missing acceptance unchanged; C166 CLOSED BLOCKED bounded-entry correction retained. Project incomplete; optimization UNMEASURED. BACKGROUND ONLY, desktop terminally paused; mode/STOP/owner/roles/standing authorization unchanged. r2 is superseded, not a closed cycle. No substantive start recorded by reviewer. STATE/status/RESULTS_RU/LOOP/implementation/tests/evidence untouched.
 
 <!-- re-start {"iteration": 1745, "iteration_id": "Iteration1745", "cycle_id": "RE-C168", "started_utc": "2026-11-07T04:03:30.640132+00:00"} -->
 
@@ -108,4 +108,20 @@ Iteration1750 read the configured Hero's sheet from the save; no product change.
 **Next.** Decode the server person-script skill-tag mapping — the same loader mechanism already proven for strength..reputation at `+0x0FF0..` — to recover the 27-slot enum order, then evaluate spec `0xa`/`0x15` against this record.
 
 **Limits.** Read-only configured-save and static analysis; no runtime, no product change, no desktop attempt. Skill enum order and `.itm` tail→row mapping remain unconfirmed, so no eligibility claim is made.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1751, "iteration_id": "Iteration1751", "cycle_id": "RE-C168", "started_utc": "2026-11-07T04:38:02.886207+00:00"} -->
+
+<!-- re-report {"iteration": 1751, "iteration_id": "Iteration1751", "cycle_id": "RE-C168", "outcome": "research-only", "body_sha256": "fbb0c07ca82e8bd0f67d324b8ea5300a116be9208eb0add50067550015b4141b"} -->
+Iteration1751 recovered the skill enum order from the image; no product change.
+
+**Skill order.** `GoldenLand.exe` carries the only `SKILL_<NAME>` table in the game modules — a contiguous 27-entry NUL-terminated string table at file offset `0x52e6c..0x5300e`. Order: GODSMAG, ELEMMAG, LGHTMAG, DARKMAG, SHADMAG, NATRMAG, ATHLETIC, WPN_CRUSH, WPN_STAFF, WPN_DIST, WPN_SPEAR, WPN_THROW, WPN_SWORD, WPN_AXE, WPN_HAND, SCOUT, TRADE, MAGICUSE, STEAL, HACK, HEALING, TALKING, SMITH, IDENTIFY, CRITICAL_HIT, ALCHEMY, TACTIC.
+
+**Cross-check.** Read in that order, the configured RL_5 Hero block is `[1,1,1,1,1,1,1,0,0,15,0,0,0,0,0,2,5,1,1,2,5,1,1,1,5,1,1]`: WPN_DIST 15 on a strength-8, dexterity-20 Hero (a plausible archer), WPN_SWORD 0, TRADE 5, HEALING 5, CRITICAL_HIT 5. The shape fits the character, but this is plausibility, not proof of the parser mapping.
+
+**Eligibility split.** Under the straight-copy hypothesis, spec `0xa` = WPN_SPEAR (0) and spec `0x15` = TALKING (1); getter `0x12020468` then clamps to 1 and the sword requirement 8 fails, so item 532 would not be equippable by this Hero. Under a derived spec table or a different `.itm` tail base, the 8 may compare against another stat and pass. The two unbound links — the service `+0x7c` build path and the `.itm` tail→row base — now decide invest-vs-invalidate.
+
+**Decision needed.** Either decode the packed `GoldenLand.exe` routines that build the service spec table and parse the `.itm` tail (bounded but expensive), or invalidate the equipment route for this Hero and keep the earned-sword fact only.
+
+**Limits.** String-table order is strong evidence, not a decoded parser mapping. No runtime, no product change, no desktop attempt.
 <!-- /re-report -->

@@ -1,0 +1,73 @@
+{
+  "iteration": 1751,
+  "cycle_id": "RE-C168",
+  "revision": 2,
+  "kind": "27-slot skill enum order recovered; eligibility interpretation split",
+  "recorded_utc": "2026-11-07T04:38:56Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1751
+  },
+  "status": "RESEARCH_ONLY_SKILL_ORDER",
+  "outcome": "research-only",
+  "product_change": "none",
+  "measured": {
+    "table": "GoldenLand.exe holds a contiguous 27-entry SKILL_<NAME> string table at file offset 0x52e6c..0x5300e (each entry NUL-terminated, first/only occurrence of each tag); the file order is the only order in the image and is the candidate engine enum order",
+    "order": [
+      "GODSMAG",
+      "ELEMMAG",
+      "LGHTMAG",
+      "DARKMAG",
+      "SHADMAG",
+      "NATRMAG",
+      "ATHLETIC",
+      "WPN_CRUSH",
+      "WPN_STAFF",
+      "WPN_DIST",
+      "WPN_SPEAR",
+      "WPN_THROW",
+      "WPN_SWORD",
+      "WPN_AXE",
+      "WPN_HAND",
+      "SCOUT",
+      "TRADE",
+      "MAGICUSE",
+      "STEAL",
+      "HACK",
+      "HEALING",
+      "TALKING",
+      "SMITH",
+      "IDENTIFY",
+      "CRITICAL_HIT",
+      "ALCHEMY",
+      "TACTIC"
+    ],
+    "record_cross_check": "the configured RL_5 Hero record skill block, read in that order, is [1, 1, 1, 1, 1, 1, 1, 0, 0, 15, 0, 0, 0, 0, 0, 2, 5, 1, 1, 2, 5, 1, 1, 1, 5, 1, 1]: WPN_DIST 15 on a Hero with dexterity 20 and strength 8 (a plausible archer build), with TRADE 5, HEALING 5, CRITICAL_HIT 5 and WPN_SWORD 0",
+    "spec_under_hypothesis": "if the service spec table at +0x7c is the straight copy of record dwords 11..37, spec 0xa = skill 10 (WPN_SPEAR, value 0) and spec 0x15 = skill 21 (TALKING, value 1); getter 0x12020468 then yields round(0) + no bonus, clamped to 1",
+    "eligibility_split": {
+      "interpretation_a": "straight-copy hypothesis -> derived value 1 < requirement 8, so item 532 is NOT equippable by this Hero",
+      "interpretation_b": "the spec table is derived, not copied, or the .itm tail base differs -> the 8 may compare against a different stat and may pass; unsupported as yet"
+    },
+    "mapping_gap": "the service build path of +0x7c (copy vs recompute) and the .itm tail->row base remain the two unbound links; packed-exe evidence was not decodable here"
+  },
+  "next_step": "INVEST-vs-INVALIDATE decision needed: either (a) decode the packed GoldenLand.exe routines that build the service spec table and parse the .itm tail (bounded but expensive), or (b) invalidate the equipment route for this Hero and keep the earned-sword fact only",
+  "desktop_required_so_far": false,
+  "limits": [
+    "String-table order is strong evidence but not a decoded parser mapping; the record cross-check is plausibility, not proof.",
+    "No runtime, no product change, no desktop attempt."
+  ],
+  "product_hashes": {
+    "replay/hero_record.py": "45545981a6c19aa2367b3092f4683b0e1e6d2173403068c2dad076d19beb8c6e",
+    "replay/hero_attributes.py": "2b9f2f2f6e59b3e15e342bf9367cbd36dafe2a2476409b5798559e8e3abfa070"
+  },
+  "module_hashes": {
+    "GoldenLand.exe": "7854019e6c0a6c2bfde6425c5799afca654d174a31cdaa7a624c3e17842109ff"
+  },
+  "corrections": {
+    "recorded_utc": "2026-11-07T04:45:00Z",
+    "by": "reviews/review-RE-C168-r2.md",
+    "items": [
+      "WITHDRAWN as unsupported: the claim that spec 0xa denotes skill slot 0xa, and with it the derived reading \"1 < 8, item 532 not equippable\". The getter argument 0xa is not established as a skill index, and the skill-table plausibility check is not a parser mapping.",
+      "Retained fact: the 27-entry SKILL_<NAME> string table exists at GoldenLand.exe 0x52e6c in the recorded order. Its relation to the service spec table is unproven."
+    ]
+  }
+}
