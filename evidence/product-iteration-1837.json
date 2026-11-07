@@ -1,0 +1,71 @@
+{
+  "iteration": 1837,
+  "cycle_id": "RE-C180",
+  "revision": 1,
+  "kind": "one joined ordinary stdin child: current and noncurrent orders refuse Load, Restart clears the way, the identical Load then succeeds",
+  "recorded_utc": "2026-11-08T01:40:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1837
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": "none in this iteration; the iteration exercises the guard added in 1836 through the ordinary consumer",
+  "measured": {
+    "envelope": {
+      "child": "one ordinary `python -m replay.placed_terminal --level l2_2_1 --x 110 --y 63 --checkpoint-path runs/iteration1837-c180-load-child/state.sav.json`",
+      "pid": 20036,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "stdout_bytes": 6502,
+      "stdin_sha256_recorded": true,
+      "pins": "product sources, items/levels/scripts/sdb paks, ten saves, the C163 sink and the host config all byte-stable before and after",
+      "checkpoint": "964 bytes, sha256 0c7f284d50240743ee91fa76127623d2a925dbd3bfbe58ba472b63dde452168f, written once by the ordinary strict writer",
+      "desktop": "0 child attempts with a live after-run failing-sink control",
+      "scope": "PORT_ONLY placed terminal; not native AI and not order persistence"
+    },
+    "lifecycle_as_observed": [
+      {"step": "startup", "observed": "page 886 open (L2_1.P143_Zemfira)"},
+      {"step": "dismiss + save", "observed": "Saved 964 bytes (order-free state through the strict writer)"},
+      {"step": "open 4391 4462", "observed": "page 4394 then 4512; order installed"},
+      {"step": "acknowledgement 568", "observed": "page closed"},
+      {"step": "party", "observed": "policy L2_1.P143_Zemfira: code=0 name=CMD_ALLY_DO_NOT_FIGHT flag=1 readback=NO_POLICY decision=FLEE"},
+      {"step": "load (CURRENT order)", "observed": "Refused: the checkpoint schema does not represent stored ally orders; state unchanged."},
+      {"step": "open 6645 900", "observed": "page 899 then close: 'Closed the conversation; committed L23_zevfira_povtor=4.'; roster becomes members: (none) and last authored result: 3.0"},
+      {"step": "party", "observed": "roster empty while the stored order survives for the removed member (the NONCURRENT case)"},
+      {"step": "load (NONCURRENT order)", "observed": "Refused with the same message; state unchanged"},
+      {"step": "save", "observed": "Refused with the same message (Save and Load now speak consistently)"},
+      {"step": "restart", "observed": "Restarted at l2_2_1 (110, 63); fresh PORT_ONLY progress; the checkpoint file untouched"},
+      {"step": "dismiss + load", "observed": "Resumed committed: none."},
+      {"step": "party", "observed": "policy L2_1.P143_Zemfira: code=None name=None flag=None, decision=unsupported — the restored state carries no stored order"},
+      {"step": "open 4391 4462 568", "observed": "a FRESH order installed after the load: code=0 flag=1 readback=NO_POLICY decision=FLEE"},
+      {"step": "quit", "observed": "clean exit 0"}
+    ],
+    "verification": {
+      "verifier": "runs/iteration1837-c180-load-child/verify.py",
+      "result": "16 checks passed, 0 failures",
+      "ordering_is_the_contract": "the checks require the refusal before the authored removal, the noncurrent refusal and the save refusal before the restart, the accepted load after the restart, and the order-free readback after the accepted load",
+      "guard_bypass_falsification": {
+        "mutation": "removed the resume live-order guard and re-ran the identical child",
+        "child": "still exit 0 — completion alone cannot detect the defect",
+        "verify": "12 passed, 4 failed: refusal_before_removal_with_current_order, refusal_events_before_restart, save_refusal_matches_load_refusal, load_accepted_after_restart",
+        "hardening": "refusal_events_before_restart requires exactly three distinct refusal events with one before and two after the removal, so a single shared message line cannot satisfy it",
+        "restored": "guard re-inserted; the same child and verifier returned 16/16",
+        "artifact": "runs/iteration1837-c180-load-child/bypass.json"
+      }
+    },
+    "incident_disclosed": "the first bypass run deleted its own guard backup because the harness clean() did not whitelist it. The guard was restored from its exact known text, the focused regression re-passed, and clean() now preserves bypass.json and guard.bak."
+  },
+  "acceptance_position": {
+    "group1_reproduced_contract_and_minimal_correction": "met across 1836 (reproduction, fix, regression) and 1837 (ordinary route)",
+    "group2_playable_closed_lifecycle": "met: one real stdin child produces checkpoint bytes, makes the current and retained noncurrent orders, observes both refusals and the unchanged state, restarts, loads the same path and continues to a fresh order",
+    "group3_atomicity_and_recovery": "partly met: refusals leave state unchanged and the checkpoint bytes intact, and the accepted load publishes once; the reached checkpoint read/validation fault after the restart is NOT yet exercised",
+    "group4_reproducible_envelope": "met except the same fault: canonical argv/cwd/PID/env, raw streams, finite pins, both-sink identities and a live after-run control, with a guard-bypass mutation that fails acceptance",
+    "remaining": "the reached read/validation fault AFTER the explicit discard, with whole immediate before/refused/restored model equality, exact callable restoration and an identical same-child retry"
+  },
+  "limits": [
+    "PORT_ONLY lifecycle only: no native save/AI/LIFE/target semantics and no order persistence or schema change.",
+    "The verifier reads the child's transcript and the manifest; it does not re-derive the native semantics of the order route.",
+    "The restoration path of the fault injection is not exercised here and is the next start's work."
+  ],
+  "desktop_required": false
+}
