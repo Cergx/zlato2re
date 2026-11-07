@@ -23,3 +23,19 @@ Iteration1795 delivered the explicit `choose <n>` ordinal dialogue input.
 
 **Limits.** No native input claim; the mapping is derived from the current structured reply order only.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1796, "iteration_id": "Iteration1796", "cycle_id": "RE-C173", "started_utc": "2026-11-07T11:54:46.815133+00:00"} -->
+
+<!-- re-report {"iteration": 1796, "iteration_id": "Iteration1796", "cycle_id": "RE-C173", "outcome": "partial", "body_sha256": "ddaeac028ef4adaa0e8ce4b65f2ba73b53b5cf193b38422fbc47a296e3bc9dce"} -->
+Iteration1796 ran one real ordinary CLI child through the ordinal interface, with a distinct source-key control.
+
+**Ordinal route.** Commander `choose 2` → 7629 → 8390; dismiss/travel/speaker; `choose 1` → 7742 → 7750 with money **995 exactly once**; `choose 1` → 7744 → 7748; dismiss/reopen to 7741; clean quit. Pages 7807/8390/7741/7750/7748/7741, zero refusals, empty stderr.
+
+**Control.** A separate ordinary CLI child using bare 7629/7742/7744 produced the same page path and one debit, remaining a distinct advanced interface (pids 20440/20356, `runs/iteration1796-c173-ordinal`).
+
+**Attribution.** Raw stdin/stdout/stderr and child identity (argv/cwd/executable/environment) are retained.
+
+**Next.** 1797 is the interval's third start: the reached ordinal publication failure with exact consumed-callable restoration, then the review by 1797.
+
+**Limits.** The ordinals reuse the same structured reply order; the debit appears exactly once, while the ledger is echoed by each consumer output by design.
+<!-- /re-report -->

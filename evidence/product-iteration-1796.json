@@ -1,0 +1,133 @@
+{
+  "iteration": 1796,
+  "cycle_id": "RE-C173",
+  "revision": 1,
+  "kind": "one ordinary CLI child progresses by ordinals through commander and agent; a source-key control stays distinct",
+  "recorded_utc": "2026-11-07T11:55:29Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1796
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "measured": {
+    "children": [
+      {
+        "name": "ordinal",
+        "pid": 20440,
+        "returncode": 0,
+        "argv": [
+          "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+          "-m",
+          "replay.placed_terminal",
+          "--level",
+          "l10_1",
+          "--x",
+          "210",
+          "--y",
+          "125"
+        ],
+        "cwd": "C:\\re\\zlato2re",
+        "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "environment": {
+          "PYTHONPATH": "C:/re/zlato2re/runs/iteration1727-c163-atomic/sink",
+          "ATOMIC_DESKTOP_LOG": "C:/re/zlato2re/runs/iteration1772-c170-proof/attempts.log"
+        },
+        "stdin": {
+          "bytes": 141,
+          "sha256": "1554a9be16d395392cf8b7ff084909dad4f64613635ec6d4dde21b90c1e2103f"
+        },
+        "stdout": {
+          "bytes": 10659,
+          "sha256": "ab979fa6de4c912490279cbf0864357feb718a74001efab7c893c062c5d8da13"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "control",
+        "pid": 20356,
+        "returncode": 0,
+        "argv": [
+          "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+          "-m",
+          "replay.placed_terminal",
+          "--level",
+          "l10_1",
+          "--x",
+          "210",
+          "--y",
+          "125"
+        ],
+        "cwd": "C:\\re\\zlato2re",
+        "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "environment": {
+          "PYTHONPATH": "C:/re/zlato2re/runs/iteration1727-c163-atomic/sink",
+          "ATOMIC_DESKTOP_LOG": "C:/re/zlato2re/runs/iteration1772-c170-proof/attempts.log"
+        },
+        "stdin": {
+          "bytes": 92,
+          "sha256": "8e5c58d9276c049f4737e1f8065d122e29e428e5ace5a43c53ccba44ae664d56"
+        },
+        "stdout": {
+          "bytes": 5737,
+          "sha256": "3f10acf5235a0b2b6d03395be7242cb516888a772646bed29d740b9795c387f9"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ],
+    "ordinal_route": {
+      "pages": [
+        7807,
+        8390,
+        7741,
+        7750,
+        7748,
+        7741
+      ],
+      "choices": [
+        "2->7629",
+        "1->7742",
+        "1->7744"
+      ],
+      "money_1000": 1,
+      "money_995": 1,
+      "agent_ledger": true,
+      "refusals": 0,
+      "reopen_after_dismiss": 7741
+    },
+    "control_route": {
+      "pages": [
+        7807,
+        8390,
+        7741,
+        7750,
+        7748
+      ],
+      "money_995": 1,
+      "refusals": 0,
+      "bare_keys": [
+        7629,
+        7742,
+        7744
+      ]
+    },
+    "streams_preserved": true,
+    "stderr_bytes": 0
+  },
+  "change_hashes": {
+    "runs/iteration1796-c173-ordinal/run.py": "90c236b10c9ce8db39c310ff08200fb334c34ebaad2fb702fa7b010fb0c30d03",
+    "runs/iteration1796-c173-ordinal/manifest.json": "33480167c9530d8f2c8ede0cefd0c0cba1ab75ce43774a07b1857730d2d495c3",
+    "runs/iteration1796-c173-ordinal/ordinal.out": "ab979fa6de4c912490279cbf0864357feb718a74001efab7c893c062c5d8da13",
+    "runs/iteration1796-c173-ordinal/control.out": "3f10acf5235a0b2b6d03395be7242cb516888a772646bed29d740b9795c387f9"
+  },
+  "next_step": "1797 is the interval's third start: the reached ordinal publication failure with exact callable restoration and the review by 1797",
+  "desktop_required": false,
+  "limits": [
+    "The ordinal and control children are separate ordinary CLI processes; the agent ledger repeats across inventory/owners/inspect output by design, but the debit appears exactly once."
+  ]
+}
