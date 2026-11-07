@@ -1,0 +1,144 @@
+{
+  "iteration": 1819,
+  "cycle_id": "RE-C176",
+  "revision": 5,
+  "kind": "command-time file pairs, reached entry-policy refusal, redundancy removal and a six-level bounded no-page search",
+  "recorded_utc": "2026-11-07T15:59:56Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1819
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "session": "removed the redundant policy_stored key from the transition snapshot (policy_state object retained for restore)",
+    "tests": [
+      "test_ally_entry_policy_refuses_nonmembers_before_installing"
+    ],
+    "floor": "test_placed_terminal 110 -> 111",
+    "no_page_search": "crawled all six party-admitting levels (l11_2, l12_3, l2_2_1, l6_1, l8_1, l9_1) to depth 3: zero packaged ally-order no-page cases"
+  },
+  "measured": {
+    "child": {
+      "pid": 16972,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-m",
+        "replay.placed_terminal",
+        "--level",
+        "l2_2_1",
+        "--x",
+        "110",
+        "--y",
+        "63",
+        "--checkpoint-path",
+        "runs/iteration1819-c176-command-pairs/state.sav.json"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "stdin": {
+        "bytes": 159,
+        "sha256": "6018cfa2d467cda311a3ff4fffc768add2592991930a7b15af451a2d47e34a54"
+      },
+      "stdout": {
+        "bytes": 7353,
+        "sha256": "72d544ad8a95877401591259cde9fa990aa34f109dbaf123cde7baaa397af382"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "command_time_files": "25/25 command-before rows carry the checkpoint file state; the save command-before object equals the refused pre/post file (964 bytes, 0c7f284d...)",
+    "entry_refusal": "a forged ally-only entry candidate naming a nonmember refuses through open() with the whole snapshot unchanged",
+    "pairs": {
+      "fault_true_baseline": true,
+      "restored_identity": true,
+      "save_file_pair": true,
+      "restart_file_pair": true,
+      "readbacks": [
+        {},
+        {
+          "L2_1.P143_Zemfira": 0
+        },
+        {
+          "L2_1.P143_Zemfira": 1
+        },
+        {
+          "L2_1.P143_Zemfira": 1
+        },
+        {},
+        {
+          "L2_1.P143_Zemfira": 0
+        }
+      ]
+    },
+    "pins": {},
+    "stability": {
+      "product_sources_unchanged": true,
+      "paks_unchanged": true,
+      "saves_unchanged": true,
+      "sinks_unchanged": true,
+      "config_unchanged": true,
+      "observer_unchanged": true
+    },
+    "controls": {
+      "result": {
+        "all_guarded": true,
+        "one_independent_attempt_per_control": true
+      },
+      "attempts": 11,
+      "sink": {
+        "bytes": 1235,
+        "sha256": "75c015dcaa9aba260544a9ed00a432389114706e1725855b810f703b7246b7f0"
+      },
+      "sink_matches_pin": true
+    },
+    "verification": {
+      "ok": true,
+      "failures": [],
+      "stored_maps": [
+        {},
+        {
+          "L2_1.P143_Zemfira": 0
+        },
+        {
+          "L2_1.P143_Zemfira": 1
+        },
+        {
+          "L2_1.P143_Zemfira": 1
+        },
+        {},
+        {
+          "L2_1.P143_Zemfira": 0
+        }
+      ],
+      "party_reads": 6,
+      "checkpoint_file": {
+        "bytes": 964,
+        "sha256": "0c7f284d50240743ee91fa76127623d2a925dbd3bfbe58ba472b63dde452168f"
+      },
+      "controls": {
+        "all_guarded": true,
+        "one_independent_attempt_per_control": true
+      }
+    },
+    "focused_suite": "tests/test_placed_terminal.py 111 tests OK"
+  },
+  "change_hashes": {
+    "replay/placed_session.py": "babf0a1e24b6984fcb97bf524c4cb9b01a1d4646be4606dfb1998c154c183287",
+    "tests/test_placed_terminal.py": "4e72dd642a36d5b592af1273d27ced716e5ab4a4100d418972ba819012bf599e",
+    "tests/run_all.py": "46df9ec19e0498d9382daba6ecc66c0d5b477a94da4d20f7d1c3402a5b3813bd",
+    "runs/iteration1819-c176-command-pairs/observe/sitecustomize.py": "2fc483155585b28e2994b9f2f0348b82a6ca4b00e7de517cdf2930c5d8da5190",
+    "runs/iteration1819-c176-command-pairs/run.py": "ff7c1ffe720720bdb5e186f7bc912557884f479f382b658e794220528685aef5",
+    "runs/iteration1819-c176-command-pairs/verify.py": "dfefd08ab50316b7d0f111bcb18b5ae196d04dddad50428b11e227e7a303bb2a",
+    "runs/iteration1819-c176-command-pairs/manifest.json": "bb4a481790c1f328781afc8c953db0185d0e2a970c911acd82aa97712daed116",
+    "runs/iteration1819-c176-command-pairs/verify.json": "b39a6ae94c2eab975fb9f39af7bf241c1697654a3071b6499000ecbda5be1aaa",
+    "runs/iteration1819-c176-command-pairs/state.sav.json": "0c7f284d50240743ee91fa76127623d2a925dbd3bfbe58ba472b63dde452168f"
+  },
+  "next_step": "achieved outcome after the r4 revision; request the early review",
+  "desktop_required": false,
+  "limits": [
+    "PORT_ONLY; no packaged ally-only no-page case exists in the six-level bounded search, so that branch remains API-shape coverage."
+  ]
+}

@@ -1,12 +1,12 @@
-<!-- re-reports {"cycle_id":"RE-C176","revision":4,"review_baseline":1817,"N":2} -->
+<!-- re-reports {"cycle_id":"RE-C176","revision":5,"review_baseline":1818,"N":2} -->
 
 # Active autonomous RE iteration reports
 
-RE-C176r4/G1/N2;baseline1814/review1817,cycle3/10,new interval0/2,next1818/review by1819. SAME authored named-member ally-order outcome. Canonical PARTIAL1815–1817/all starts preserved below. Groups2/4 supported;groups1/3 partial.1817 proves real order/removal/noncurrent Save refusal/Restart/fresh order and entry API installation. First command-before4462 follows refusal (proof indices9>8),so no true failing-command baseline;no fault/Restart finite file pairs;no-page test bypasses view builder;branch-refusal checks absent;remove semantic snapshot observer-only key. Finish together,preferably one start;no schema/general AI/combat/native parity/C171 campaign or compulsory starts.
+RE-C176r5/G1/N2;baseline1814/review1818,cycle4/10,new interval0/2,next1819/review by1820. SAME authored named-member ally-order outcome. Canonical PARTIAL1815–1818/all four starts preserved below. Groups2/4 supported;groups1/3 partial.1818 proves true first4462 pre-failure model pair and real964-byte checkpoint unchanged through noncurrent-order Save refusal/Restart. Actual no-page builder remains bypassed;entry/no-page reached refusals absent;semantic policy_stored retained;command/fault/read rows omit files;manifest/exit inventory literal[];malformed party extra omitted. Finish unchanged asks together,preferably one start;no schema/general AI/combat/native parity/C171 campaign or compulsory starts.
 
 C175 CLOSED COMPLETED finalr2: two canonical PARTIAL1813–1814/start1813–1814 preserved verbatim in reviews/archive/RE-C175/iteration-reports.md;2/10,final1/2,eight unused ceiling starts. All four ORIGINAL bounded live-party readout groups accepted; unavailable/empty/unset,real removal/reunion/read neutrality and finite immutable-source/derived-input delivery. Not consumer-byte/OS-wide/blanket desktop proof;final dismiss refused. Final review reviews/review-RE-C175-r2.md;plan/closure/audit/reporter inputs reviews/archive/RE-C175/.
 
-Parent verifies authentic bridge plus verify-revision --receipt reviews/transitions/RE-C176-r3-to-r4.json,aligns STATE,then applies revise NOT activate BEFORE1818. SAME open cycle;no reset/close/reporter. Review reviews/review-RE-C176-r3.md;verbatim r3 archives/audit/disposition reviews/archive/RE-C176/. Correct overclaims separately without changing canonical bodies. Preserve all history/lessons/deferred verdicts. BACKGROUND ONLY;desktop terminally paused;STOP/mode/pause/owner/roles/standing authorization unchanged;only operator clears STOP. No user-only prerequisite;project incomplete;optimization UNMEASURED. Reviewer leaves STATE/status/RESULTS_RU/stable LOOP/product/tests/evidence untouched;no activation/dispatch/staging/commit.
+Parent verifies authentic bridge plus verify-revision --receipt reviews/transitions/RE-C176-r4-to-r5.json,aligns STATE,then applies revise NOT activate BEFORE1819. SAME open cycle;no reset/close/reporter. Review reviews/review-RE-C176-r4.md;verbatim r4 archives/audit/disposition reviews/archive/RE-C176/. Correct overclaims separately without changing canonical bodies. Preserve all history/lessons/deferred verdicts. BACKGROUND ONLY;desktop terminally paused;STOP/mode/pause/owner/roles/standing authorization unchanged;only operator clears STOP. No user-only prerequisite;project incomplete;optimization UNMEASURED. Reviewer leaves STATE/status/RESULTS_RU/stable LOOP/product/tests/evidence untouched;no activation/dispatch/staging/commit.
 
 <!-- re-start {"iteration": 1815, "iteration_id": "Iteration1815", "cycle_id": "RE-C176", "started_utc": "2026-11-07T14:58:14.971051+00:00"} -->
 
@@ -74,4 +74,22 @@ Iteration1818 closed the r3 gaps.
 **Next.** Achieved outcome: the early review decides the disposition.
 
 **Limits.** PORT_ONLY; the checkpoint file is a real 964-byte artifact held unchanged through refusal and restart.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1819, "iteration_id": "Iteration1819", "cycle_id": "RE-C176", "started_utc": "2026-11-07T15:54:01.972839+00:00"} -->
+
+<!-- re-report {"iteration": 1819, "iteration_id": "Iteration1819", "cycle_id": "RE-C176", "outcome": "partial", "body_sha256": "0c1599d8068e28ac4fc2fc5474578ae1d7f418f03bcb73181cabb3feac787564"} -->
+Iteration1819 closed the r4 asks.
+
+**Command-time file pairs.** All 25 `command-before` rows carry the checkpoint file state; the save pre-command file equals the refused pre/post bytes (964 B `0c7f284d…`).
+
+**Reached entry refusal.** A forged ally-only entry candidate naming a nonmember refuses through `open()` with the whole snapshot unchanged (`test_ally_entry_policy_refuses_nonmembers_before_installing`). The duplicate `policy_stored` key was removed from the session transition snapshot; the `policy_state` object remains for restore.
+
+**No-page builder coverage.** The search was widened to **all six party-admitting levels** (l11_2, l12_3, l2_2_1, l6_1, l8_1, l9_1, depth 3) — still **zero** packaged ally-order no-page cases, so that branch remains API-shape coverage with the bounded search disclosed.
+
+**Consumer.** The same child keeps the true failing-command baseline, 964-byte save/restart pairs, removal retention, restart clearing and fresh order; pins, environment, fresh controls and the verifier pass; **111 focused tests OK** (floor 110→111).
+
+**Next.** Achieved outcome: the early review decides the disposition.
+
+**Limits.** PORT_ONLY; no packaged ally-only no-page case exists in the six-level bounded search.
 <!-- /re-report -->

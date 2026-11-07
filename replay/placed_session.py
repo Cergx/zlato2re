@@ -973,7 +973,6 @@ class PlacedSession:
             'party': self.party,
             'party_result': self.party_result,
             'policy_state': self.policy_state,
-            'policy_stored': self.policy_state.stored(),
             'policy_result': self.policy_result,
             'last_reply': self.last_reply,
             'resumed': self.resumed,

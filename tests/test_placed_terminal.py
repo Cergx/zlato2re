@@ -2611,6 +2611,22 @@ else:
         session.choose(4462)
         self.assertEqual(session.policy_state.policy_of('L2_1.P143_Zemfira'), 0)
 
+    def test_ally_entry_policy_refuses_nonmembers_before_installing(self):
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        entry = session._evaluate({'LastPhrase': 4394.0, 'LastAnswer': 4462.0})
+        forged = json.loads(json.dumps(entry))
+        forged['ally_policy_commands'] = (
+            {'command_id': 0x0400000A, 'person': 'L0.P000_None',
+             'policy': 'CMD_ALLY_ALL_TARGET'},)
+        session.open()
+        session.dismiss()
+        session._evaluate = lambda overrides: forged
+        before = _transition_snapshot(session)
+        with self.assertRaises(PlacedSessionRefused) as caught:
+            session.open()
+        self.assertIn('not in the party', str(caught.exception))
+        self.assertEqual(_transition_snapshot(session), before)
+
     def test_save_as_keeps_earlier_branches_and_load_adopts(self):
         import tempfile
 
