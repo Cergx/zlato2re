@@ -1,0 +1,251 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C174-r1-to-r2",
+  "cycle_id": "RE-C174",
+  "next_cycle": "RE-C174",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 1804,
+  "old_review_baseline": 1804,
+  "review_baseline": 1807,
+  "old_review_budget": 3,
+  "review_budget": 3,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1805,
+    1806,
+    1807
+  ],
+  "cycle_started_iterations": 3,
+  "iteration_range": [
+    1805,
+    1807
+  ],
+  "outcomes": {
+    "partial": [
+      1805,
+      1806,
+      1807
+    ]
+  },
+  "old_interval_starts_consumed": 3,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1808,
+  "review_after_iteration": 1810,
+  "review_path": "reviews/review-RE-C174-r1.md",
+  "review_sha256": "11094079a0a834590af75ca8450a398c0a78f6f3a5362b6542058fd30d4657d6",
+  "disposition_path": "reviews/archive/RE-C174/revision1-closure.json",
+  "disposition_sha256": "8163a1cfbcbbe24daf799fbd0eea8de526033725a74bfa58bcbf3c2d763514ee",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C174/task-plan-r1.md",
+      "sha256": "16e05b4eba1ce5974b4fa8ad64c1b0e142e8995286807407e1296f96d35063d3"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C174/iteration-reports-before-r2.md",
+      "sha256": "5011b9f3c68f3878c2bd13eb7c0cb6697173109a56cdd0ad38a666d17221b58b"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C174/revision1-closure.json",
+      "sha256": "8163a1cfbcbbe24daf799fbd0eea8de526033725a74bfa58bcbf3c2d763514ee"
+    }
+  ],
+  "owner_snapshot_archives": [
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C174/global-plan-before-r2.md",
+      "sha256": "ffc8309cca696a8431ebedc923ea0153c85473d14dfb29e04b877c3529310171",
+      "bytes": 43096
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C174/user-actions-before-r2.md",
+      "sha256": "a9345d6559b652ba3fe627a8e8016a14d147814f685a16c578382da9f63e2319",
+      "bytes": 1860
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C174-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "a1ff55c2745d305eb72e50b7e87d376cf7765a6dfe8940d94bb724e6868b9119",
+  "audit_path": "reviews/archive/RE-C174/reviewer-verification-r1.json",
+  "audit_sha256": "a7223111189dee4ad0d6cf4926b3f3220a6ad896b4e0862eb8fc7e81f2bc48de",
+  "next_plan_sha256": "6bc75dd2fa60ebc0afe7a92dad3c60a847fe923076695eaaa29e5918cf8d8c4d",
+  "global_plan_sha256": "a22bd2ebe68c7cf8ce2ec501d7ad810fc62e3ad6b78476cae1af46065f47a284",
+  "user_actions_sha256": "0a5fec35081b7b6d590cd3bd670205ae81f98de74025aafdc8e937eebf34d268",
+  "reports_sha256": "bb3a2d1490f388014a3f8ebbc495c5d62bcd3336af018ff818eb18c8a4647f25",
+  "history_sha256": "954d7f4c00b3501e6acb5b8a84f121bc5e73c143f666dc33c606c22db15d84aa",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "recommended_state_alignment": {
+    "Iteration": 1807,
+    "current_next": "RE-C174 r2/G2/N3; baseline1804/review1807; cycle3/10; interval0/3; next1808/review by1810; BACKGROUND ONLY. Groups1/2 and scoped recovery supported; complete original groups3/4 via source-derived input/cache classification, active-page/malformed loop refusals and one joined finite immutable-source or consumer-byte envelope. Preserve all canonical PARTIAL1805–1807, prior verdicts, history and lessons.",
+    "corrections": [
+      "1499 unique pak-path/member keys, not read calls;3335 pak+148 open events=3483 total including observer work",
+      "session.session digest is not full evaluation classification",
+      "probe-handle file hashes are not observed consumer bytes; pre/post/import coverage incomplete"
+    ],
+    "unchanged": "mode/STOP/pause/owner/roles/standing authorization; terminal desktop pause; project incomplete"
+  },
+  "activation_owner": "Default verifies authentic bridge and verify-revision, aligns STATE then applies revise; not activate. Review stays pending until default acts.",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED",
+  "verification": {
+    "canonical_start_report_bytes_preserved": true,
+    "original_acceptance_verbatim": true,
+    "history_prior_bytes_preserved": true,
+    "archives_verified_before_edits": true,
+    "state_status_results_stable_loop_unchanged": true,
+    "edit_ranges": {
+      "AUTONOMOUS_RE_TASK_PLAN.md": [
+        [
+          "replace",
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          "replace",
+          2,
+          3,
+          2,
+          3
+        ],
+        [
+          "replace",
+          8,
+          9,
+          8,
+          9
+        ],
+        [
+          "replace",
+          13,
+          14,
+          13,
+          14
+        ],
+        [
+          "replace",
+          19,
+          22,
+          19,
+          22
+        ],
+        [
+          "replace",
+          32,
+          33,
+          32,
+          33
+        ],
+        [
+          "replace",
+          34,
+          35,
+          34,
+          35
+        ]
+      ],
+      "AUTONOMOUS_RE_REPORTS.md": [
+        [
+          "replace",
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          "replace",
+          4,
+          5,
+          4,
+          5
+        ]
+      ],
+      "AUTONOMOUS_RE_GLOBAL_PLAN.md": [
+        [
+          "replace",
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          "replace",
+          23,
+          24,
+          23,
+          24
+        ],
+        [
+          "replace",
+          28,
+          29,
+          28,
+          29
+        ],
+        [
+          "replace",
+          40,
+          41,
+          40,
+          43
+        ],
+        [
+          "insert",
+          73,
+          73,
+          75,
+          77
+        ]
+      ],
+      "AUTONOMOUS_RE_USER_ACTIONS.md": [
+        [
+          "replace",
+          4,
+          7,
+          4,
+          6
+        ]
+      ],
+      "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": [
+        [
+          "insert",
+          0,
+          0,
+          0,
+          12
+        ]
+      ]
+    }
+  },
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C174-r1.md",
+    "reviews/archive/RE-C174/task-plan-r1.md",
+    "reviews/archive/RE-C174/iteration-reports-before-r2.md",
+    "reviews/archive/RE-C174/global-plan-before-r2.md",
+    "reviews/archive/RE-C174/user-actions-before-r2.md",
+    "reviews/archive/RE-C174/reviewer-verification-r1.json",
+    "reviews/transitions/RE-C174-r1-to-r2.pre-revision.json",
+    "reviews/archive/RE-C174/revision1-closure.json",
+    "reviews/transitions/RE-C174-r1-to-r2.json"
+  ],
+  "recorded_utc": "2026-11-07T13:34:45.133687+00:00"
+}

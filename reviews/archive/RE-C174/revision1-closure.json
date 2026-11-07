@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision_disposition",
+  "cycle_id": "RE-C174",
+  "revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1804,
+  "review_baseline": 1804,
+  "next_review_baseline": 1807,
+  "old_review_budget": 3,
+  "next_review_budget": 3,
+  "iteration_range": [
+    1805,
+    1807
+  ],
+  "interval_iteration_range": [
+    1805,
+    1807
+  ],
+  "preserved_iterations": [
+    1805,
+    1806,
+    1807
+  ],
+  "started_count": 3,
+  "failed_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "partial": [
+      1805,
+      1806,
+      1807
+    ]
+  },
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 7,
+  "review_path": "reviews/review-RE-C174-r1.md",
+  "review_sha256": "11094079a0a834590af75ca8450a398c0a78f6f3a5362b6542058fd30d4657d6",
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C174/task-plan-r1.md",
+      "sha256": "16e05b4eba1ce5974b4fa8ad64c1b0e142e8995286807407e1296f96d35063d3",
+      "bytes": 8328
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C174/iteration-reports-before-r2.md",
+      "sha256": "5011b9f3c68f3878c2bd13eb7c0cb6697173109a56cdd0ad38a666d17221b58b",
+      "bytes": 6896
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C174/global-plan-before-r2.md",
+      "sha256": "ffc8309cca696a8431ebedc923ea0153c85473d14dfb29e04b877c3529310171",
+      "bytes": 43096
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C174/user-actions-before-r2.md",
+      "sha256": "a9345d6559b652ba3fe627a8e8016a14d147814f685a16c578382da9f63e2319",
+      "bytes": 1860
+    }
+  ],
+  "audit_path": "reviews/archive/RE-C174/reviewer-verification-r1.json",
+  "audit_sha256": "a7223111189dee4ad0d6cf4926b3f3220a6ad896b4e0862eb8fc7e81f2bc48de",
+  "recovery_path": "reviews/transitions/RE-C174-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "a1ff55c2745d305eb72e50b7e87d376cf7765a6dfe8940d94bb724e6868b9119",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "remaining_gaps": [
+    "snapshot omits rows/counts/persons/texts and cache classification",
+    "resource_keys cached at first snapshot; resources captured only at first publication",
+    "observed_open hashes a separate probe handle, not returned consumer bytes",
+    "hooks follow placed_session/placed_terminal imports and initial root resolution",
+    "pre/post pins cover replay/*.py and four paks/config/sink/observer, not every imported module or loose save input",
+    "active-page and malformed speaker forms absent from canonical child.in"
+  ],
+  "verification": {
+    "canonical_start_report_bytes_preserved": true,
+    "original_acceptance_verbatim": true,
+    "history_prior_bytes_preserved": true,
+    "archives_verified_before_edits": true,
+    "state_status_results_stable_loop_unchanged": true,
+    "edit_ranges": {
+      "AUTONOMOUS_RE_TASK_PLAN.md": [
+        [
+          "replace",
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          "replace",
+          2,
+          3,
+          2,
+          3
+        ],
+        [
+          "replace",
+          8,
+          9,
+          8,
+          9
+        ],
+        [
+          "replace",
+          13,
+          14,
+          13,
+          14
+        ],
+        [
+          "replace",
+          19,
+          22,
+          19,
+          22
+        ],
+        [
+          "replace",
+          32,
+          33,
+          32,
+          33
+        ],
+        [
+          "replace",
+          34,
+          35,
+          34,
+          35
+        ]
+      ],
+      "AUTONOMOUS_RE_REPORTS.md": [
+        [
+          "replace",
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          "replace",
+          4,
+          5,
+          4,
+          5
+        ]
+      ],
+      "AUTONOMOUS_RE_GLOBAL_PLAN.md": [
+        [
+          "replace",
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          "replace",
+          23,
+          24,
+          23,
+          24
+        ],
+        [
+          "replace",
+          28,
+          29,
+          28,
+          29
+        ],
+        [
+          "replace",
+          40,
+          41,
+          40,
+          43
+        ],
+        [
+          "insert",
+          73,
+          73,
+          75,
+          77
+        ]
+      ],
+      "AUTONOMOUS_RE_USER_ACTIONS.md": [
+        [
+          "replace",
+          4,
+          7,
+          4,
+          6
+        ]
+      ],
+      "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": [
+        [
+          "insert",
+          0,
+          0,
+          0,
+          12
+        ]
+      ]
+    }
+  }
+}

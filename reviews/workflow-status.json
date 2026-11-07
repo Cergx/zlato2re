@@ -2,15 +2,12 @@
   "schema": 1,
   "active_cycle": "RE-C174",
   "last_transition": {
-    "id": "RE-C173-r4-to-RE-C174",
-    "receipt": "reviews/transitions/RE-C173-r4-to-RE-C174.receipt.json"
+    "id": "RE-C174-r1-to-r2",
+    "receipt": "reviews/transitions/RE-C174-r1-to-r2.json",
+    "kind": "in_cycle_plan_revision",
+    "cycle_remains_open": true
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C174",
-    "reason": "interval 3/3 of RE-C174 r1: exact ID selection, one ordinary commander/agent route, ID before/after refusals, pre-command restoration, environment and stability identities plus 11/11 controls are evidenced — extend, revise or close",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -23,30 +20,24 @@
   ],
   "reporting": null,
   "last_review": {
-    "cycle_id": "RE-C173",
-    "revision": 3,
-    "review_path": "reviews/review-RE-C173-r3.md",
-    "receipt": "reviews/transitions/RE-C173-r3-to-r4.json",
-    "disposition": "reviews/archive/RE-C173/revision3-closure.json",
+    "cycle_id": "RE-C174",
+    "revision": 1,
+    "review_path": "reviews/review-RE-C174-r1.md",
+    "receipt": "reviews/transitions/RE-C174-r1-to-r2.json",
+    "disposition": "reviews/archive/RE-C174/revision1-closure.json",
     "status": "resolved",
     "resolved_by": "default",
     "agent_id": null,
     "decision": "revise_approach",
     "authorized": {
-      "revision": 4,
-      "review_budget": 1,
-      "review_baseline": 1803,
+      "revision": 2,
+      "review_budget": 3,
+      "review_baseline": 1807,
       "cycle_hard_max": 10,
       "starts_preserved": [
-        1795,
-        1796,
-        1797,
-        1798,
-        1799,
-        1800,
-        1801,
-        1802,
-        1803
+        1805,
+        1806,
+        1807
       ]
     }
   }

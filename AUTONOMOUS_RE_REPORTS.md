@@ -1,8 +1,8 @@
-<!-- re-reports {"cycle_id":"RE-C174","revision":1,"review_baseline":1804,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C174","revision":2,"review_baseline":1807,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C174r1/G2/N3; baseline/review1804,cycle0/10,interval0/3,next1805/review by1807. DISTINCT exact packaged speaker-ID admission through the existing transactional coordinate selector; no natural/native admission or C173 recovery finalizer.
+RE-C174r2/G2/N3; baseline1804/review1807,cycle3/10,interval0/3,next1808/review by1810. SAME exact packaged speaker-ID admission. r1 supports groups1/2 and scoped exact pre-command recovery; original groups3/4 remain incomplete. Preserve all canonical starts/reports below. Verbatim pre-revision REPORTS and plan: reviews/archive/RE-C174/. No reset/close/reporter; parent verifies bridge/revision then applies revise before1808. Initial r1 handoff context below is historical.
 
 C173 CLOSED PARTIAL finalr4: all ten canonical PARTIAL starts1795–1804 and final plan archived verbatim,hashes verified BEFORE reset under reviews/archive/RE-C173/. Review reviews/review-RE-C173-r4.md supports mapping/progression,exact pre-command publication recovery and joined no-page refusal. Full evaluation/derived/cache classification,actual consumer-read provenance and historical all-source/env stability remain incomplete.1487 unique pak/member keys are not invocation count;2939 pak events+769 opens=3708 ordered events include observer reads. No C173 extension or renamed remainder.
 

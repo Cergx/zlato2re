@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C174",
+  "revision": 1,
+  "review_kind": "read-only source and retained-artifact inspection; no product/test/control rerun",
+  "counts": {
+    "unique_pak_path_member_keys": 1499,
+    "unique_loose_paths": 14,
+    "ordered_pak_events": 3335,
+    "ordered_open_events": 148,
+    "ordered_total": 3483
+  },
+  "starts": [
+    1805,
+    1806,
+    1807
+  ],
+  "reports": [
+    {
+      "iteration": 1805,
+      "outcome": "partial",
+      "body_hash_matches": true
+    },
+    {
+      "iteration": 1806,
+      "outcome": "partial",
+      "body_hash_matches": true
+    },
+    {
+      "iteration": 1807,
+      "outcome": "partial",
+      "body_hash_matches": true
+    }
+  ],
+  "streams": {
+    "stdin": {
+      "bytes": 366,
+      "sha256": "9bb85b916db0214cf76a0c3f3bdf420901c37152c94c5e1a182fcb00ca47a7a3",
+      "matches_manifest": true
+    },
+    "stdout": {
+      "bytes": 10884,
+      "sha256": "6aa648b5b2b1236a2ec0cfcca9d0b2cb976ec8f6dac9149915f5556f9a1d5018",
+      "matches_manifest": true
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches_manifest": true
+    }
+  },
+  "module_rows": 120,
+  "module_current_mismatches": [],
+  "id_selected": [
+    [
+      "L10.P540_Turbernian_Commander",
+      7807
+    ],
+    [
+      "L10.P543_Anarchists_Agent",
+      7741
+    ],
+    [
+      "L10.P543_Anarchists_Agent",
+      7741
+    ]
+  ],
+  "id_refused_count": 4,
+  "all_declared_refusal_objects_equal": true,
+  "exact_callable_restore_recorded": true,
+  "restored_snapshot_equals_precommand": true,
+  "declared_snapshot_keys": [
+    "checkpoint_path",
+    "closed_view",
+    "committed",
+    "delivery",
+    "entry_point",
+    "evaluation_digest",
+    "evaluation_resource_keys",
+    "identity",
+    "invocation_identity",
+    "last_clear_header",
+    "last_reply",
+    "level",
+    "live_item_counts",
+    "owner",
+    "party",
+    "party_result",
+    "presentation",
+    "published",
+    "quest_requests",
+    "resumed",
+    "script_owners",
+    "session_full",
+    "session_inputs",
+    "target",
+    "view"
+  ],
+  "recorded_pre_post_equal": {
+    "product_code_unchanged": true,
+    "paks_unchanged": true,
+    "sink_unchanged": true,
+    "config_unchanged": true,
+    "observer_unchanged": true
+  },
+  "checkpoint_population": [],
+  "source_limitations": [
+    "snapshot omits rows/counts/persons/texts and cache classification",
+    "resource_keys cached at first snapshot; resources captured only at first publication",
+    "observed_open hashes a separate probe handle, not returned consumer bytes",
+    "hooks follow placed_session/placed_terminal imports and initial root resolution",
+    "pre/post pins cover replay/*.py and four paks/config/sink/observer, not every imported module or loose save input",
+    "active-page and malformed speaker forms absent from canonical child.in"
+  ],
+  "verification_limit": "pak payloads not independently reread by reviewer; parent retained verify.json is scoped, not completeness proof"
+}

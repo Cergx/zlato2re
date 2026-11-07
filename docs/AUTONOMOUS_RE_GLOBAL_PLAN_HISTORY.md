@@ -1,3 +1,15 @@
+# Autonomous RE global plan (2026-11-07 — RE-C174 r1 reviewed → SAME OPEN r2)
+
+**revise_approach; acceptance_met:false; cycle_closed:false; project_complete:false.** Preserve three canonical PARTIAL starts1805–1807,baseline1804,cycle3/10,r1 interval3/3. r2/G2/N3 review_baseline1807,interval0/3,next1808/review by1810; seven unused ceiling starts. No reset, cycle reporter or renamed C173 campaign.
+
+Exact packaged speaker-ID listing/selection through the existing coordinate transaction is supported, as is one ordinary commander→owner→travel→agent→995/effect→continuation/reselection/quit route. Four scoped ID refusal pairs are unchanged; exact publish restoration at readline precedes identical retry and restored==pre-command. PORT_ONLY, no native actor/proximity/movement claim.
+
+Original groups3/4 remain incomplete: active-page/malformed ID-loop refusals absent; evaluation snapshot hashes session.session but omits rows/counts/texts/persons and derived/cache classification; resource capture freezes initially; open hashes come from separate probe handles after imports/root resolution. Four-pak/replay/config/sink/observer pre/post pins do not join every loose save/imported project producer. Correct populations:1,499 unique pak-path/member keys,14 unique loose paths,3,335 pak events+148 open events=3,483 ordered events including observer work. Zero retained-verifier failures is not completeness.
+
+Review reviews/review-RE-C174-r1.md; verified verbatim snapshots/audit/revision disposition reviews/archive/RE-C174/; recovery/ready reviews/transitions/RE-C174-r1-to-r2*. Reviewer matched3 raw stream hashes,120 current module rows,3 canonical report hashes and scoped objects; no product/tests/control reruns. r2 requires producer-derived classification before one joined acquisition, choosing actual consumer bytes OR explicit immutable-source+derived-input pre/post identities. No hash/suite/control/wait-only starts. Optimization UNMEASURED.
+
+Default verifies authentic bridge plus revision, aligns STATE Iteration1807 and sole NEXT to same C174r2, then applies revise (not activate). STATE/status/RESULTS_RU/stable LOOP/product/tests/evidence untouched. Desktop terminally paused; all STOP/protection/ownership/roles unchanged. Prior partial/blocked cycles unchanged. No user-only prerequisite; UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled. Сейчас помощь пользователя не требуется.
+
 # Autonomous RE global plan (2026-11-07 — RE-C173 finalr4 CLOSED PARTIAL → DISTINCT RE-C174)
 
 **close_partial; acceptance_met:false; cycle_closed:true; project_complete:false.** All ten canonical PARTIAL starts1795–1804 retained,10/10,final interval1/1,zero unused ceiling starts. Verbatim final plan/full REPORTS and global/user snapshots archived BEFORE replacement under reviews/archive/RE-C173/. Earlier r1–r3 revisions remain historical; no accounting dropped or renamed ordinal remainder.

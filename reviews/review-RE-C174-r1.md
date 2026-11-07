@@ -1,0 +1,34 @@
+# RE-C174 r1 review — 2026-11-07 / Iteration1807
+
+## Decision
+
+**revise_approach; acceptance_met:false; cycle_closed:false; project_complete:false.** Keep RE-C174 and all three canonical PARTIAL starts1805–1807. r2/G2/N3 keeps baseline1804, advances review_baseline1807, starts interval0/3 at1808, mandatory review by1810 (cycle at most6/10 then). Seven hard-ceiling starts remain. No reset, activation, closed-cycle archive or reporter. This is the same identity-admission outcome, not a renamed C173 recovery campaign.
+
+## Supported behavior
+
+Groups1/2 are supported for the bounded PORT_ONLY interface. Source inspection of `PlacedSession.speaker_rows`, `select_speaker_by_id` and `select_speaker` confirms exact current-row matching, duplicate refusal and delegation to the existing transactional coordinate selector. Surrounding command whitespace is stripped; the person ID itself is case-sensitive, with no fuzzy/localized/nearest fallback. Listing exposes IDs, positions, members and ambiguity. Coordinates remain the advanced interface. README/help describe these limits.
+
+The retained ordinary child5384 lists and selects the commander by ID, earns one532/1000, dismisses/travels to L10_2, lists and selects the agent, reaches7741→7750/995 plus one agent effect→7748, dismisses/reselects7741 and quits0 with empty stderr. It starts from the existing explicitly placed invocation, not a natural fresh actor. Four ID refusals (unknown, stale cross-level, real three-placement ambiguous ID and reached publication fault) preserve the declared before/after objects. The in-flight fault snapshot is correctly distinguished from the rolled-back pre-command object. Exact `session.publish` restoration is recorded at `readline` before the identical ID retry; restored snapshot equals pre-command state. These recovery findings are accepted, not work to rediscover.
+
+## Unmet original groups3/4
+
+- The canonical `child.in` has no active-page ID attempt or malformed speaker-arity command. The new ID tests cover unique/unknown/stale/case/duplicate and distinct CLI forms, but do not independently demonstrate active-page ID refusal. Source guard inspection is not runtime refusal acceptance.
+- `_snapshot` retains broad mutable session/owner/presentation objects, but `evaluation_digest` hashes only `session.session`. `_evaluate` also consumes `rows`, texts, levels/scripts and computed inputs; counts/persons/text_blobs and source/derived/cache classifications are absent. `_resource_keys` caches the first snapshot and `_capture_resources` captures only first publication, not the full changed route. This does not establish an incorrect product mutation; it leaves the requested envelope unproved.
+- `observed_open` hashes a separate `_original_open` probe, not bytes returned by the consumer handle. Hooks are installed after product imports and initial root resolution. Pre/post pins cover replay/*.py, four archives, local host config, sink and observer, but not the full imported project-source and loose-save populations. The plan explicitly permits immutable-source plus derived-input classification instead of consumer-byte interception; that alternative is still undeclared/unjoined. No need to build a general I/O framework.
+- Correct populations: **1,499 unique pak-path/member keys; 14 unique loose paths; 3,335 pak events +148 open events =3,483 ordered events**. Repeated package calls include observer evaluations/hashing; these are not1,499 read calls or a product-only trace. Environment capture improves relevant override coverage. Zero checkpoint population is consistent with argv/path; do not manufacture a save scenario.
+
+The retained verifier's zero failures validates its declared checks, not population completeness. Reviewer independently matched all three raw stream hashes,120 module rows against current bytes, three canonical normalized report-body hashes, scoped refusal/restoration objects and recorded stability pairs. No package reread, product run, tests or sink controls were rerun. Parent reports99 focused tests OK; the earlier full suite predates this cycle. No whole-suite certification requirement is added.
+
+## Executable revised approach
+
+Use the remaining interval for one source-derived field/input inventory, minimal observer repair and ONE joined ordinary consumer acquisition. Keep existing accepted happy path and exact pre-command restoration. Add active-page and malformed command refusals at real loop boundaries; retain complete changed-path mutable objects, finite immutable/derived inputs and reached-cache classifications. Choose actual-consumer-byte observation OR explicitly classified immutable source with pre/post digest equality for every reached loose input/project producer. Install required observation before consumption, or state and close the initial-input gap through the immutable classification. Distinguish product from observer reads. Verify the resulting capture offline and update only inaccurate product documentation/evidence as needed. Local observer errors stay in the same start; no standalone hash/control/suite/wait iterations or test-floor goals. Review early on achieved outcome, otherwise by1810.
+
+1805 produced useful interface work;1806 identified a genuine measurement-boundary omission;1807 repaired that omission but retained inherited C173 provenance/classification gaps. Repeating partial checklists is the demonstrated operational bottleneck. One producer-derived inventory must constrain acquisition before the next run. No new resolver, transaction authority, persistence schema or subsystem is warranted. Optimization **UNMEASURED**; no speed claim or benchmark campaign.
+
+## Boundaries and parent action
+
+Desktop remains terminally paused; no native/Tk/game/input/capture/memory/debugger/audio attempt. PORT_ONLY is not native proximity/movement/actor creation/parity. Prior partial/blocked cycles and whole-project incompleteness remain unchanged. No user-only prerequisite. UA-C023-ATTACH remains optional/deferred; UA-OMO-VERSION fulfilled. Сейчас помощь пользователя не требуется.
+
+Default verifies bridge role/definition/execution/actual usage/result and ready revision receipt, aligns STATE (Iteration1807; RE-C174r2/G2/N3; baseline1804/review1807; cycle3/10; interval0/3; next1808/by1810; BACKGROUND ONLY), preserves history/lessons and canonical outcomes, then runs verify-revision/revise, NOT verify-transition/activate. Correct 1,499-read-call/full-evaluation/full-consumer-provenance overclaims without rewriting canonical reports. STATE/status/RESULTS_RU/stable LOOP/product/tests/evidence were not edited by this reviewer.
+
+Ready receipt: `reviews/transitions/RE-C174-r1-to-r2.json`. Verbatim revision archives, audit and disposition: `reviews/archive/RE-C174/`. Recovery: `reviews/transitions/RE-C174-r1-to-r2.pre-revision.json`. Closed-cycle reporter inputs: none.
