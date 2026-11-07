@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C178-r1-to-r2",
+  "cycle_id": "RE-C178",
+  "next_cycle": "RE-C178",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 1822,
+  "old_review_baseline": 1822,
+  "review_baseline": 1823,
+  "old_review_budget": 4,
+  "review_budget": 3,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1823
+  ],
+  "cycle_started_iterations": 1,
+  "remaining_ceiling_starts": 9,
+  "iteration_range": [
+    1823,
+    1823
+  ],
+  "outcomes": {
+    "completed": [],
+    "partial": [],
+    "failed": [],
+    "research-only": [
+      1823
+    ],
+    "interrupted": []
+  },
+  "old_interval_starts_consumed": 1,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1824,
+  "review_after_iteration": 1826,
+  "review_path": "reviews/review-RE-C178-r1.md",
+  "review_sha256": "8985c82357cfd3ecf8710103d5377dadb5236ea18e73553dadadbf1802f81ec6",
+  "disposition_path": "reviews/archive/RE-C178/revision1-closure.json",
+  "disposition_sha256": "bd00d16e7370ed60a4c027b2adbd79e42f64dfa7a1bf4f5869b3e28851d3576b",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C178/task-plan-r1.md",
+      "sha256": "216af7fd11fa936e2aaa9c7756e61a3bb47556f9583f6e330fa2214529d6a8aa"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C178/iteration-reports-before-r2.md",
+      "sha256": "a1f76de6935e77d8b0a073621fb1f6ae9ad22ff4c7c7026ee51b6e8018f52680"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C178/revision1-closure.json",
+      "sha256": "bd00d16e7370ed60a4c027b2adbd79e42f64dfa7a1bf4f5869b3e28851d3576b"
+    }
+  ],
+  "owner_snapshot_archives": [
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C178/global-plan-before-r2.md",
+      "bytes": 12186,
+      "sha256": "31bd7f08ff4504c1cfe479e65ce96f59528ac74851d8f7cfb9983171c0f86a98"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C178/user-actions-before-r2.md",
+      "bytes": 1942,
+      "sha256": "21c50de9c388726b2cd01cd0decb18fa6bfe614cbf2ed55338ef1870630cc1cf"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C178-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "056488390942ab7cf35e465b09fc1209ec5a234ef947783e1f019490a5518dfd",
+  "audit_path": "reviews/archive/RE-C178/reviewer-verification-r1.json",
+  "audit_sha256": "66b14809ce521b65794c7179269c80dcd6103098eac419ec8ec64edeb2ad949d",
+  "next_plan_sha256": "3df2d22f157ba91d1d3ebfcf65f49a2d1ae4d35b4133a34b3006a13defeea59a",
+  "global_plan_sha256": "926f17ace3a0117ab7c184e7f55a69f6df4e974d2cf6eed13867e9b9341a3b95",
+  "user_actions_sha256": "ec8405f304ba285d7b3e8b0cbca7e65050ceca30e27bc516a5580425b7ea5345",
+  "reports_sha256": "7ed325f005b9c0d4cb003d7ff51343c1260dace70e025c8d0359dbe32a4817f6",
+  "global_history_sha256": "654678466947e6479ee35bbc8cc3d7c5abd050cfec274a322a9ae94959b90d1f",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "recommended_state_alignment": {
+    "iteration": 1823,
+    "cycle": "RE-C178",
+    "revision": 2,
+    "global_milestone": "G1",
+    "N": 3,
+    "baseline_iteration": 1822,
+    "review_baseline": 1823,
+    "counted_starts": 1,
+    "interval_starts": 0,
+    "next_iteration": 1824,
+    "review_after_iteration": 1826,
+    "acceptance_met": false,
+    "corrections": [
+      "45/46 are captured outputs at baseline47, not established literal-only write values.",
+      "20/30/40/47 ladder equality is discrete, not proof of a continuous dead band.",
+      "Offered carried trajectories and repeated-write gates were not acquired; no impossibility claim is accepted."
+    ],
+    "retain": "Research-only1823 canonical start/report/evidence/history and all four original acceptance groups; no product/native continuity accepted.",
+    "next_action": "After authentic bridge/verify-revision, align sole NEXT and apply revise, not activate. Bind P6307937/7939→7942 operand and actual carried offered trajectory; captured writers/readers only. If that finite route fails request early review, not another census."
+  },
+  "activation_owner": "default only; review/status unchanged until authentic bridge verification and revise",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED",
+  "verification": {
+    "workflow_status": "review_pending",
+    "archives_byte_equal": true,
+    "canonical_report_tail_byte_equal": true,
+    "original_four_acceptance_groups_byte_equal": true,
+    "old_history_suffix_byte_equal": true,
+    "state_status_loop_unchanged": true,
+    "adjacent_markdown_boundaries_inspected": true,
+    "parent_reported_test_floor": 116,
+    "tests_builds_research_desktop_not_run": true
+  },
+  "modified_paths": [
+    "reviews/review-RE-C178-r1.md",
+    "reviews/archive/RE-C178/task-plan-r1.md",
+    "reviews/archive/RE-C178/iteration-reports-before-r2.md",
+    "reviews/archive/RE-C178/global-plan-before-r2.md",
+    "reviews/archive/RE-C178/user-actions-before-r2.md",
+    "reviews/transitions/RE-C178-r1-to-r2.pre-revision.json",
+    "reviews/archive/RE-C178/revision1-closure.json",
+    "reviews/archive/RE-C178/reviewer-verification-r1.json",
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/transitions/RE-C178-r1-to-r2.json"
+  ],
+  "recorded_utc": "2026-11-07T21:21:48.315583+00:00"
+}

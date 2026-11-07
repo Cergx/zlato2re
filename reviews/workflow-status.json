@@ -2,15 +2,12 @@
   "schema": 1,
   "active_cycle": "RE-C178",
   "last_transition": {
-    "id": "RE-C177-r1-to-RE-C178",
-    "receipt": "reviews/transitions/RE-C177-r1-to-RE-C178.receipt.json"
+    "id": "RE-C178-r1-to-r2",
+    "receipt": "reviews/transitions/RE-C178-r1-to-r2.json",
+    "kind": "in_cycle_plan_revision",
+    "cycle_remains_open": true
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C178",
-    "reason": "materially invalidated route: the three actually offered Hero REPUTATION setters write 45/46 while every evaluable reputation-dependent reader separates only at extreme values, so no offered write changes any authored consumer page",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -22,28 +19,22 @@
     }
   ],
   "last_review": {
-    "cycle_id": "RE-C177",
+    "cycle_id": "RE-C178",
     "revision": 1,
-    "review_path": "reviews/review-RE-C177-r1.md",
-    "receipt": "reviews/transitions/RE-C177-r1-to-RE-C178.receipt.json",
-    "closure": "reviews/archive/RE-C177/closure.json",
-    "audit": "reviews/archive/RE-C177/reviewer-verification-r1.json",
+    "review_path": "reviews/review-RE-C178-r1.md",
+    "receipt": "reviews/transitions/RE-C178-r1-to-r2.json",
+    "disposition": "reviews/archive/RE-C178/revision1-closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": "20261107T205914Z-196e3e20",
-    "decision": "close_completed",
-    "acceptance_met": true,
-    "cycle_closed": true,
-    "next_cycle": "RE-C178",
+    "agent_id": null,
+    "decision": "revise_approach",
     "authorized": {
-      "revision": 1,
-      "global_milestone": "G1",
-      "review_budget": 4,
-      "review_baseline": 1822,
+      "revision": 2,
+      "review_budget": 3,
+      "review_baseline": 1823,
       "cycle_hard_max": 10,
       "starts_preserved": [
-        1821,
-        1822
+        1823
       ]
     }
   },

@@ -1,0 +1,23 @@
+# RE-C178 r1 early review — revise approach, cycle remains open
+
+Decision: **revise_approach; acceptance_met:false; cycle_closed:false.** Keep the Hero REPUTATION continuity outcome and all four original acceptance groups. RE-C178 r2/G1/N3; cycle baseline1822, review baseline1823; preserve research-only1823 (1/10 starts), nine ceiling starts remain; next1824, review by1826. No reporter, new cycle, report reset or product acceptance.
+
+## Evidence and correction
+
+Source inspection confirms `PlacedSession._evaluate` supplies a fresh configured `slava` on each call; the evaluator mutates only that private parameter dictionary. No continuity implementation, ordinary-child consumer proof or new native semantics were delivered. The unchanged test floor116 is parent-reported, not rerun here.
+
+Iteration1823 acquired three entry-offered writers producing45/46 at baseline47 and zero discriminating bounded pages at those inputs, with21 extreme-sensitive reader controls. The later supplement records six write observations at depth4 and a sampled ladder identical at20/30/40/47. Accept these as bounded observations, NOT a proof that all authored write results are literal45/46 or that no authored route joins a reader. `probe.py` constructs a fresh baseline parameter dictionary on every evaluation and tests entry replies with only LastPhrase/LastAnswer overrides. Its capture does not establish a carried trajectory, repeated-write offeredness or argument derivation. `cs_dialogue.py` evaluates the third setter argument as an operand (usually a script variable); observed output45 from input47 does not prove a literal45. The supplement's sparse ladder also does not prove every value in20..47 is equivalent, and extreme-only candidate selection need not find every non-monotonic reader. Preserve canonical reports/evidence; default should append these qualifications, not rewrite history.
+
+## Concrete remaining route
+
+First follow **P630 / entry7937 / offered7939 →7942** with real ordered script-state and parameter effects carried through acknowledgement/close/re-entry. Determine from its actual source whether the setter is baseline-relative, repeatable, or one-shot. Check the other already acquired writers only if this path is one-shot. Bind the first reachable discriminating reader using retained candidates, initially **L3_1.P320_Bugs_Traders_Friend** (ladder separation at10 vs20/47) or **L1_2.P404_Sister_Of_Mercy2 / L6_1.P460_Mad_Scientist** (55 vs47). These are reader leads, not acquired joins or exact thresholds. A sequence of actually offered relative writes may cross a real reader boundary; **this is [INFERENCE], not proven**. No reset of authored variables to force a repeat, injected reputation, arbitrary baseline, substitute scalar, new census or unsupported member implementation is authorized by this revision.
+
+Bound acquisition to the existing writers and candidate reader source slices in the next substantive milestone. Retain exact operand derivation, reached pages/effects and honest caps. If they cannot produce a distinguishing carried sequence, request early review on that concrete route invalidation; do not spend three starts sweeping deeper graphs. If a route exists, combine supported candidate-before-publication continuity, lifecycle/Save honesty and one ordinary stdin child acceptance with that delivery, rather than split into fixture/hash/control finalizers.
+
+## Strategy, limits and verification
+
+The playable limit remains calculated PORT_ONLY; no native actor/stat simulation, GUI or gameplay parity. Desktop operations remain terminally paused. No user-only prerequisite; optional UA-C023-ATTACH deferred, UA-OMO-VERSION fulfilled. Project incomplete, whole-project optimization UNMEASURED. C177's bounded preview proxy is not evidence of scalar performance.
+
+This review inspected supplied artifacts and relevant production source and ran only workflow status (review_pending); no research, game, tests/builds or delegate was launched. The operational risk is another unsupported negative leading to a renamed research cycle. One finite source-to-carried-input route preserves the useful dependency without accepting an unobservable feature or requiring a whole stat subsystem. STATE, pending status and implementation remain parent-owned.
+
+Parent: verify authentic bridge and the ready in-cycle receipt, align sole STATE NEXT to r2/N3/review1823/cycle1/10/interval0/3, retain Iteration1823 and its canonical report, apply `verify-revision` then `revise` (not activate). No closed-cycle reporter inputs exist. Continue only after current ownership/STOP/pause gates pass.

@@ -1,0 +1,33 @@
+<!-- re-reports {"cycle_id":"RE-C178","revision":1,"review_baseline":1822,"N":4} -->
+
+# Active autonomous RE iteration reports
+
+RE-C178r1/G1/N4;baseline/review1822;cycle0/10,interval0/4,next1823/review by1826. DISTINCT actual offered Hero REPUTATION write →committed scalar →next real authored reader/readout. Required offered writer/value/reader/native static binding NOT acquired; no arbitrary NPC/stat/combat engine or schema.
+
+C177 CLOSED COMPLETED r1: all four ORIGINAL bounded person-bound inventory-RESOURCE groups accepted; both canonical PARTIAL1821/1822 and starts preserved VERBATIM in reviews/archive/RE-C177/iteration-reports.md;2/10,interval2/4,eight unused starts. Exact-person417-row resource browsing/return/reached source refusal/exact identical retry supported PORT_ONLY, not stock/price/quantity/commerce/native UI. Declared checkpoint remains ABSENT because Save refuses: non-mutation, not Save support. Independent whole24-field/refused/restored/protected-state and13 file-row comparisons supplement gaps in retained verifier assertions;13 mutations are not those absent invariant checks. Finite84 pins/120 module rows/failing-sink form, not total-byte/OS-wide proof. Descriptions exist in model, terminal prints names/references/raw tuples.
+
+Parent verifies authentic bridge and reviews/transitions/RE-C177-r1-to-RE-C178.receipt.json,aligns sole STATE NEXT,activates and completes ONE verified acknowledged C177 @task reporter from reviews/archive/RE-C177/reporter-inputs.json BEFORE1823. Preserve all deferred verdicts/history/lessons. BACKGROUND ONLY;desktop terminally paused;STOP/mode/pause/owner/roles/standing authorization unchanged;only operator clears STOP. No user-only prerequisite;project incomplete;global optimization UNMEASURED.
+
+<!-- re-start {"iteration": 1823, "iteration_id": "Iteration1823", "cycle_id": "RE-C178", "started_utc": "2026-11-07T21:10:46.852510+00:00"} -->
+
+<!-- re-report {"iteration": 1823, "iteration_id": "Iteration1823", "cycle_id": "RE-C178", "outcome": "research-only", "body_sha256": "5ae13e74136bab14a2d8e54c815ac9b68feae59b04d03c62a5a43b0861207ca3"} -->
+Iteration 1823 was the C178 r1 acquisition step: acquire one ACTUALLY OFFERED authored Hero REPUTATION writer, its finite value, and a downstream authored reader that consumes it, before any implementation.
+
+**The gap is confirmed in source.** `PlacedSession._evaluate` rebuilds `person_parameters['REPUTATION']` from the configured RL_5 save row `slava` on every evaluation, so the evaluator's `RS_SET_PERSON_PARAMETER_I` arm mutates only that per-call table and the next evaluation reverts to 47.0.
+
+**Writers acquired (3).** A static tag-48 scan is only a prefilter; the offered population is decided by the real evaluator. Over 247 SEF levels, 815 placed persons carry an authored dialogue and 358 unique members are behind them; 152 of those members contain a `RS_SET_PERSON_PARAMETER_I` or `RS_GetPersonParameterI` call, and exactly three offer a reply that writes Hero REPUTATION with a finite value:
+
+| level | person | entry page | offered reply | written value |
+|---|---|---|---|---|
+| l10_1 | `L10.P630_Brakoner_Knower` «Местный старожил» | 7937 | 7939 (page 7942) | 45.0 |
+| l14_1 | `L14_2.P505_Biologist` | 8392 | 9763 (page 8414) | 46.0 |
+| l1_1 | `L1.P620_Svet_3CircusWorker2` | 5188 | 5190 (page 5191) | 46.0 |
+
+**Readers acquired and then excluded by threshold.** 150 members carry a `RS_GetPersonParameterI` reader; 122 of them produce an evaluable entry page (23 refuse as unsupported, 5 have no page), so the probe demonstrably sees real pages. Walking each entry page to depth 3 with REPUTATION 47.0 versus 45.0 produced **zero** differing states — which by itself is ambiguous.
+
+**A control changed the reading.** The same walk with -1e6 versus +1e6 separated **21** members, proving the probe is not dead and that the earlier zero was a threshold artifact: those readers do depend on reputation, but their thresholds lie far outside the 45–47 band. Re-testing exactly the values the three writers can produce — 45 and 46 against the configured 47 — across all 21 candidates again produced **zero** distinguishing states.
+
+**Consequence.** No offered authored setter value on this population changes any evaluable reputation-dependent consumer page against the configured baseline, so the writer→reader continuity contract that C178's intended-consumer acceptance requires does not exist on the population the plan could reach. Implementing a committed-reputation carry would therefore produce an effect no authored consumer observes — an unfalsifiable feature, not a verified one. That is a route/scope invalidation, and the plan requires the interval review to decide rather than a substitute field.
+
+Recorded honestly as research-only: no product change, no test change (floor stays 116), no native semantic claim. Limits: bounded to SEF placed persons with an authored dialogue, a depth-3 walk from each entry page, and literal setter values; this does not prove that no reputation-dependent consumer exists anywhere in the game. Artifacts are hashed in `evidence/product-iteration-1823.json`.
+<!-- /re-report -->

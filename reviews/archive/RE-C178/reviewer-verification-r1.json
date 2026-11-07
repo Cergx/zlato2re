@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C178",
+  "revision": 1,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "observed_verification": {
+    "workflow_status": "review_pending",
+    "archives_byte_equal": true,
+    "canonical_report_tail_byte_equal": true,
+    "original_four_acceptance_groups_byte_equal": true,
+    "old_history_suffix_byte_equal": true,
+    "state_status_loop_unchanged": true,
+    "adjacent_markdown_boundaries_inspected": true,
+    "parent_reported_test_floor": 116,
+    "tests_builds_research_desktop_not_run": true
+  },
+  "artifact_checks": [
+    {
+      "path": "runs/iteration1823-c178-reputation/probe.py",
+      "expected_sha256": "ca0ad8717f2ea5f076fad86fb69ea097d2a660529469e7b18a6bd111a8fa5874",
+      "observed_sha256": "ca0ad8717f2ea5f076fad86fb69ea097d2a660529469e7b18a6bd111a8fa5874",
+      "matches": true
+    },
+    {
+      "path": "runs/iteration1823-c178-reputation/setters.json",
+      "expected_sha256": "a3700f6ef974e881616a7fba5d4cd95b8b0215aaf9aca8f8f6a03e1f66330a9c",
+      "observed_sha256": "a3700f6ef974e881616a7fba5d4cd95b8b0215aaf9aca8f8f6a03e1f66330a9c",
+      "matches": true
+    },
+    {
+      "path": "runs/iteration1823-c178-reputation/readers.json",
+      "expected_sha256": "3a8d0eedfd833b33053e5c368da49c2c3143e01c9902af0c9f41bacb53b66126",
+      "observed_sha256": "3a8d0eedfd833b33053e5c368da49c2c3143e01c9902af0c9f41bacb53b66126",
+      "matches": true
+    },
+    {
+      "path": "runs/iteration1823-c178-reputation/readers-extreme.json",
+      "expected_sha256": "d45ef382d4ed445a1a4faa6b68b8084e3bc33bcf050402cfdac590d7588bebf0",
+      "observed_sha256": "d45ef382d4ed445a1a4faa6b68b8084e3bc33bcf050402cfdac590d7588bebf0",
+      "matches": true
+    },
+    {
+      "path": "runs/iteration1823-c178-reputation/continuity-candidates.json",
+      "expected_sha256": "a4ead2b37da4a1e93b8018044314aba4be9115ff3cb34830ffb4d24743608c97",
+      "observed_sha256": "a4ead2b37da4a1e93b8018044314aba4be9115ff3cb34830ffb4d24743608c97",
+      "matches": true
+    },
+    {
+      "path": "runs/iteration1823-c178-reputation/threshold-ladder.json",
+      "expected_sha256": "0b7619f6d7748aec60ef194978b214e2b558813b19d829fee98e5784deb404b5",
+      "observed_sha256": "0b7619f6d7748aec60ef194978b214e2b558813b19d829fee98e5784deb404b5",
+      "matches": true
+    },
+    {
+      "path": "runs/iteration1823-c178-reputation/offered-writes.json",
+      "expected_sha256": "58fa794289f3bf7523978f48b9446a8ef2a62c024da09259de1adead97b2f713",
+      "observed_sha256": "58fa794289f3bf7523978f48b9446a8ef2a62c024da09259de1adead97b2f713",
+      "matches": true
+    }
+  ],
+  "source_inspected": [
+    "replay/placed_session.py:485-500",
+    "replay/cs_dialogue.py:795-827",
+    "runs/iteration1823-c178-reputation/probe.py:92-132"
+  ],
+  "findings": [
+    "Private per-evaluation parameters are reconstructed from configured slava.",
+    "Writer outputs45/46 were measured at baseline47, not a carried sequence.",
+    "Setter arguments are evaluated operands, usually variables; no literal-only proof in the captures.",
+    "Sampled ladder equality is not continuous interval equivalence.",
+    "Extreme-sensitive candidate filtering is not exhaustive for nonmonotonic behavior.",
+    "P630 repetition/cumulative threshold route is unproven and receives a finite named investigation, not acceptance."
+  ],
+  "preserved_iterations": [
+    1823
+  ],
+  "archive_snapshots": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C178/task-plan-r1.md",
+      "sha256": "216af7fd11fa936e2aaa9c7756e61a3bb47556f9583f6e330fa2214529d6a8aa"
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C178/iteration-reports-before-r2.md",
+      "sha256": "a1f76de6935e77d8b0a073621fb1f6ae9ad22ff4c7c7026ee51b6e8018f52680"
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C178/global-plan-before-r2.md",
+      "sha256": "31bd7f08ff4504c1cfe479e65ce96f59528ac74851d8f7cfb9983171c0f86a98"
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C178/user-actions-before-r2.md",
+      "sha256": "21c50de9c388726b2cd01cd0decb18fa6bfe614cbf2ed55338ef1870630cc1cf"
+    }
+  ],
+  "protected_owner_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "cd649301dcfc69b930bfb606ab35f6462ff9a2af4db2feb9aa0fcc0bb1fe6762",
+    "reviews/workflow-status.json": "a4aedf6e87fa0b9a969df18d62fa0f1e1eb4dd11a7fe7d1aeb97cad310ed3bfe",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74"
+  },
+  "recorded_utc": "2026-11-07T21:21:24.770141+00:00"
+}

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C178",
+  "revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "acceptance_met": false,
+  "baseline_iteration": 1822,
+  "review_baseline": 1823,
+  "iteration_range": [
+    1823,
+    1823
+  ],
+  "started_iterations": [
+    1823
+  ],
+  "counted_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "old_interval_starts_consumed": 1,
+  "old_review_budget": 4,
+  "next_review_budget": 3,
+  "outcomes": {
+    "completed": [],
+    "partial": [],
+    "failed": [],
+    "research-only": [
+      1823
+    ],
+    "interrupted": []
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C178-r1.md",
+  "reason": "Baseline-only writes and sparse reader samples do not refute a carried/cumulative authored trajectory; test the finite named P630-first route without weakening the original outcome.",
+  "recorded_utc": "2026-11-07T21:21:24.762918+00:00"
+}
