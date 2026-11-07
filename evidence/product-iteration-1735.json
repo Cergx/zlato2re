@@ -1,0 +1,92 @@
+{
+  "iteration": 1735,
+  "cycle_id": "RE-C165",
+  "revision": 1,
+  "kind": "bind the authored outgoing candidate and retain current behavior",
+  "recorded_utc": "2026-11-07T01:16:31Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1735
+  },
+  "status": "COMPLETED_BEFORE_CHANGE",
+  "outcome": "completed",
+  "product_change": "none; the ordinary route demonstrates the missing dependency",
+  "corrections": {
+    "supersedes": "evidence/product-iteration-1734.json opcode_census",
+    "reason": "a raw little-endian scan counts opcode ids inside the end-of-member result/value tables (`0x05000004/5/7` adjacent to the literal `result`), not only authored calls; 1734 therefore wrongly credited the commander member with a REMOVE. Parse-level census: only a tag-50 node whose right child is a tag-48 call carrying that id counts."
+  },
+  "census": {
+    "members": 555,
+    "parsed": 555,
+    "with_item_calls": 213,
+    "with_outgoing": 173,
+    "remove_calls": 239,
+    "transfer_calls": 282,
+    "add_calls": 278,
+    "problems": []
+  },
+  "candidate": {
+    "member": "scripts\\dialogs\\l10_1\\l10.p543_anarchists_agent.d543.age.cs",
+    "placed_at": "l10_2/(158,283)",
+    "person_id": "L10.P543_Anarchists_Agent",
+    "calls": [
+      {
+        "node": 523,
+        "command": "remove",
+        "args": [
+          "Hero",
+          "MON_1_0_1",
+          "5"
+        ]
+      },
+      {
+        "node": 595,
+        "command": "add",
+        "args": [
+          "L10.P543_Anarchists_Agent",
+          "MON_1_0_1",
+          "5"
+        ]
+      },
+      {
+        "node": 601,
+        "command": "remove",
+        "args": [
+          "Hero",
+          "MON_1_0_1",
+          "5"
+        ]
+      }
+    ],
+    "selecting_producers": "not item predicates: the enclosing pages are gated by the LastPhrase/LastAnswer chain only (7750 add guarded by LastPhrase 7741 + LastAnswer 7742; 7756 removal guarded by the 7741/7750/7748/7752/7754 chain)"
+  },
+  "ordinary_route": {
+    "steps": [
+      "l10_1 open 7807",
+      "choose 7629 -> 8390",
+      "dismiss",
+      "travel_to L10_2 -> entry L10_2_e_L10_1 (26,277)",
+      "select_speaker (158,283) -> page 7741"
+    ],
+    "page_7741_replies": [
+      7742,
+      7289
+    ],
+    "choose_7742": "refused `unsupported mixed/non-Hero item effect; no partial publication`; page stayed 7741 and the owner stayed [[812,1000],[532,1]]",
+    "reading": "the authored reply is a paired Hero->NPC move (Hero MON_1_0_1 -5 and L10.P543_Anarchists_Agent MON_1_0_1 +5). The evaluator publishes both commands in one result; the session publishes only Hero-only effects, so the receiving script-person owner is the demonstrated missing dependency."
+  },
+  "next_step": "Implement the receiving script-person owner in the same owner/publication/session core: stage the paired move privately, install it once after every reached fallible edge accepts, keep the Hero row and unrelated metadata intact, and keep the refusal for genuinely unsupported mixed effects.",
+  "limits": [
+    "Calculated PORT_ONLY; no native receiver/admission/save parity.",
+    "No runtime or desktop operation; all work is offline CLI.",
+    "The candidate pair is bound from packaged bytes; its native acceptance and the NPC owner serialization are not claimed."
+  ],
+  "harness_hashes": {
+    "calls_census.py": "28acbd8eaa233b6d5b710deb0219cea0cf70eb6ed143d317dfb01b368810e809",
+    "calls_census.json": "268661c3e5c25b28932c259e726441ab3d18ee7a9f993cbdf8b4ff1e962a7ad1"
+  },
+  "product_hashes": {
+    "replay/placed_session.py": "54100f8b97a6c3ccd56ac8070a75b25450a8a40184d5a6da950c8400e38dc0b5",
+    "replay/cs_dialogue.py": "6e81579fd0a3b5fe5a5da1d91f169336a6a20838f0f5dbbd2fcc1d9590725ede",
+    "tests/test_placed_terminal.py": "5e9464a3e5166bbf3817eefce588c07bee26d162254bb759c2a2afcd00affe67"
+  }
+}

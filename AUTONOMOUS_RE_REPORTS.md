@@ -21,3 +21,21 @@ Iteration1734 (RE-C165 r1/G3/N4, first start) is a bounded source-feasibility pr
 
 **Limits.** Static opcode census plus one bounded walk only; no acceptance claim, no native semantics, no runtime or desktop operation of any kind. The C165 plan's requirement that the file not drive the sink is preserved trivially — nothing was started.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1735, "iteration_id": "Iteration1735", "cycle_id": "RE-C165", "started_utc": "2026-11-07T01:13:16.275193+00:00"} -->
+
+<!-- re-report {"iteration": 1735, "iteration_id": "Iteration1735", "cycle_id": "RE-C165", "outcome": "completed", "body_sha256": "538f037850bd3a61cfdd268bd69f959717bb6b004edbef08ad6933cd71ddae45"} -->
+Iteration1735 (RE-C165 r1/G3/N4, second start) bound the authored outgoing candidate and retained current behavior; no product change.
+
+**Correction first.** 1734's byte-level opcode census is superseded: a raw little-endian scan also counts opcode ids inside the end-of-member result/value tables (the bytes `04/05/07 05 00 00` sit next to the literal `result`), so it wrongly credited the commander member with a REMOVE. The parse-level census is authoritative: only a tag-50 node whose right child is a tag-48 call carrying that id counts. Across all 555 packaged `.cs` members: 213 carry item calls, 173 carry an outgoing call, with 239 REMOVE, 282 TRANSFER and 278 ADD calls.
+
+**Candidate.** None of the `l10_1` placed speakers carries an outgoing call, but `l10_2`'s placed `L10.P543_Anarchists_Agent` at `(158,283)` uses `scripts\dialogs\l10_1\l10.p543_anarchists_agent.d543.age.cs`, which authors a paired move at nodes 523/595: Hero `MON_1_0_1` −5 and `L10.P543_Anarchists_Agent` `MON_1_0_1` +5. Its selecting producers are not item predicates — the enclosing pages are gated only by the `LastPhrase`/`LastAnswer` chain (add on page 7750 after `LastPhrase 7741` + `LastAnswer 7742`; removal on page 7756 after the 7741/7750/7748/7752/7754 chain).
+
+**Ordinary route and retained behavior.** Earned owner at `l10_1` (`7807`, reply `7629`, `8390`), `dismiss`, `travel_to L10_2` (entry `L10_2_e_L10_1` at `(26,277)`), `select_speaker (158,283)` → page `7741` with replies `[7742, 7289]`. Choosing `7742` is refused: `unsupported mixed/non-Hero item effect; no partial publication`; the page stays `7741` and the owner stays `[[812,1000],[532,1]]`.
+
+**Reading.** The authored reply is a paired Hero→NPC move published by the evaluator as one result; the session publishes only Hero-only effects. The receiving script-person owner is therefore the demonstrated missing dependency, not a guessed one.
+
+**Next step (not started).** Implement that receiver in the same owner/publication/session core: stage the pair privately, install it once after every reached fallible edge accepts, keep the Hero row and unrelated metadata intact, and keep the refusal for genuinely unsupported shapes.
+
+**Limits.** Calculated PORT_ONLY from packaged bytes; no native receiver/admission/save parity, no NPC-owner serialization claim, and no runtime or desktop operation of any kind.
+<!-- /re-report -->
