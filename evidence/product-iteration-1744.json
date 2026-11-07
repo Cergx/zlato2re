@@ -1,0 +1,119 @@
+{
+  "iteration": 1744,
+  "cycle_id": "RE-C167",
+  "revision": 2,
+  "kind": "exact instance-callable restoration before the identical restart retry",
+  "recorded_utc": "2026-11-07T03:52:43Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1744
+  },
+  "status": "COMPLETED_ACCEPTANCE",
+  "outcome": "completed",
+  "product_change": "none; the gap was a harness restoration defect",
+  "review_gap": {
+    "from": "reviews/review-RE-C167-r1.md",
+    "text": "restoring the module `present_placed_dialogue` leaves the consumed `session.publish` wrapper installed"
+  },
+  "harness_change": {
+    "file": "runs/iteration1737-c165-acceptance/observe.py",
+    "change": "on a consumed `restart_publish` edge, `restore(session)` now also sets the live session's `publish` to the exact real callable and the `edge_restored` record carries `instance_publish_exact`"
+  },
+  "canonical_run": "C:\\re\\zlato2re\\runs\\iteration1744-c167-restore\\attempt1-41d66dcdbccf471cac6fc0173ddf9a75",
+  "children": {
+    "writer": {
+      "pid": 3736,
+      "returncode": 0,
+      "checkpoint_sha256": "26c7bda323d62b8db9ded943a3e802b171f7cb24d8e8c7fd1aedba4846e41f51",
+      "desktop_attempts": 0
+    },
+    "reader": {
+      "pid": 18340,
+      "returncode": 0,
+      "checkpoint_sha256": "26c7bda323d62b8db9ded943a3e802b171f7cb24d8e8c7fd1aedba4846e41f51",
+      "desktop_attempts": 0
+    },
+    "fault": {
+      "pid": 2548,
+      "returncode": 0,
+      "checkpoint_sha256": "26c7bda323d62b8db9ded943a3e802b171f7cb24d8e8c7fd1aedba4846e41f51",
+      "desktop_attempts": 0
+    }
+  },
+  "checks": {
+    "writer": {
+      "exit_zero": true,
+      "guard_installed": true,
+      "no_tk_import": true,
+      "no_desktop_modules": true,
+      "zero_desktop_attempts": true,
+      "pid_argv_cwd": true,
+      "streams_exist": true,
+      "saved_changed_progress": true,
+      "restart_is_fresh_and_keeps_the_file": true,
+      "no_refusal_in_the_writer": true
+    },
+    "reader": {
+      "exit_zero": true,
+      "guard_installed": true,
+      "no_tk_import": true,
+      "no_desktop_modules": true,
+      "zero_desktop_attempts": true,
+      "pid_argv_cwd": true,
+      "streams_exist": true,
+      "resumed_the_saved_journey": true,
+      "startup_opened_the_agent": true,
+      "restart_returns_to_the_invocation_not_the_destination": true,
+      "restart_consumers_show_fresh_unearned": true,
+      "same_bytes_load_back": true,
+      "continued_after_the_load": true,
+      "no_unexpected_refusal": true
+    },
+    "fault": {
+      "exit_zero": true,
+      "guard_installed": true,
+      "no_tk_import": true,
+      "no_desktop_modules": true,
+      "zero_desktop_attempts": true,
+      "pid_argv_cwd": true,
+      "streams_exist": true,
+      "fault_reached_the_restart_publication": true,
+      "refusal_kept_the_whole_pair": true,
+      "edge_restored_exactly": true,
+      "identical_retry_succeeded_same_child": true,
+      "no_second_refusal": true,
+      "consumers_after_the_retry": true
+    }
+  },
+  "totals": {
+    "all_cases_pass": true,
+    "pins_unchanged": true,
+    "pin_count": 82,
+    "children_zero_attempts": true,
+    "desktop_controls": {
+      "all_guarded": true,
+      "one_independent_attempt_per_control": true
+    },
+    "journey_sha256": "26c7bda323d62b8db9ded943a3e802b171f7cb24d8e8c7fd1aedba4846e41f51"
+  },
+  "measured": {
+    "fault": "the injected publication failure inside restart refused with the same named message and kept the whole l10_2 pair and bytes",
+    "restoration": "edge_restored reports present_exact AND instance_publish_exact, so the live session's publish attribute is the exact original callable, not a consumed wrapper",
+    "retry": "the IDENTICAL restart then succeeded in the SAME child and produced the fresh l10_1/(210,125) page 7807 with the saved bytes unchanged"
+  },
+  "limits": [
+    "Calculated PORT_ONLY; the injected failure is a callable simulation.",
+    "The writer/reader children re-ran unchanged to keep one joined run; no product or test change.",
+    "Desktop operations remain paused; all three children were sink-installed with zero attempts and 11/11 controls fired."
+  ],
+  "product_hashes": {
+    "replay/placed_session.py": "65d772bf92fef85366fb4631e9d0f9efbd7cbb6fb83760825ac2ebec505329eb",
+    "replay/placed_terminal.py": "07803c1b928b94063447f215375ec75e10c332715fa7e1d7c581f0586b679c86",
+    "tests/test_placed_terminal.py": "a9454629b84433c7515b693c80207af185769a993aa5995a51750df3fa0b7b21",
+    "tests/run_all.py": "b649cf2a0f19644657e04ba8efaf132f857c04b017a3d603ccdc74d2b62ab882"
+  },
+  "harness_hashes": {
+    "acceptance.py": "b465b4281d79304fa1e3ca40a334cdef62c675f9d694b8baa09df0d522f25536",
+    "finalize.py": "f29aa7862c6b77a1af243ec6b22ca7ec0f8465e0f810dca6df3a848688a9c7ec",
+    "verdict.json": "7d98c14fc5686e7327cfb587e7e280504698222254f246f4f7e27215ca86e112"
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C167",
+  "revision": 2,
+  "kind": "offline retained artifact/source review; no product/test/evaluator execution",
+  "result_path": "C:\\re\\zlato2re\\runs\\iteration1744-c167-restore\\attempt1-41d66dcdbccf471cac6fc0173ddf9a75\\result.json",
+  "result_sha256": "bbc0bbc7d459cc1b7565bbbc1dd31872fb625d9302b02b1599896a252c8aa19d",
+  "canonical_body_hashes_normalized_lf_match": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "durable_start_ids": [
+    1741,
+    1742,
+    1743,
+    1744
+  ],
+  "canonical_report_ids": [
+    1741,
+    1742,
+    1743,
+    1744
+  ],
+  "raw_stream_count": 31,
+  "raw_stream_sizes_and_sha256_match": true,
+  "equal_pre_post_pin_count": 82,
+  "current_all_pins_match": true,
+  "product_hashes_match_evidence1741_to1744": true,
+  "children": {
+    "writer": {
+      "pid": 3736,
+      "returncode": 0,
+      "raw_streams": {
+        "stdin": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1744-c167-restore\\attempt1-41d66dcdbccf471cac6fc0173ddf9a75\\writer.stdin",
+          "bytes": 296,
+          "sha256": "9e472b53dfcf73828f8f7bcbd99d40f6b5db80555b5783297d3d2005271e6c34"
+        },
+        "stdout": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1744-c167-restore\\attempt1-41d66dcdbccf471cac6fc0173ddf9a75\\writer.stdout",
+          "bytes": 13619,
+          "sha256": "c8c505335c71900cc3edb29b53d944894fa707686b3a9c49611845bbe01e8b7d"
+        },
+        "stderr": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1744-c167-restore\\attempt1-41d66dcdbccf471cac6fc0173ddf9a75\\writer.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "desktop_attempts": [],
+      "trace_sha256": "0406def4b3f33881bbf0028f12afebcce844cef6a337235abd06b338dc6ad670",
+      "end_desktop_modules": []
+    },
+    "reader": {
+      "pid": 18340,
+      "returncode": 0,
+      "raw_streams": {
+        "stdin": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1744-c167-restore\\attempt1-41d66dcdbccf471cac6fc0173ddf9a75\\reader.stdin",
+          "bytes": 196,
+          "sha256": "75c1ad5adb97b4817f6301296e828756c2d6380bf21ddf08d747f78b68ea9f4a"
+        },
+        "stdout": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1744-c167-restore\\attempt1-41d66dcdbccf471cac6fc0173ddf9a75\\reader.stdout",
+          "bytes": 8127,
+          "sha256": "b5d5e964f328eeb31ebaf4681a9a826960b477d3f262ccd8d9ecfe157ebd53cd"
+        },
+        "stderr": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1744-c167-restore\\attempt1-41d66dcdbccf471cac6fc0173ddf9a75\\reader.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "desktop_attempts": [],
+      "trace_sha256": "d19468c6de34941a11ea0f95a5e097c99a29d574db369f2751732ff6a44b33ef",
+      "end_desktop_modules": []
+    },
+    "fault": {
+      "pid": 2548,
+      "returncode": 0,
+      "raw_streams": {
+        "stdin": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1744-c167-restore\\attempt1-41d66dcdbccf471cac6fc0173ddf9a75\\fault.stdin",
+          "bytes": 128,
+          "sha256": "68233c558961ff4ed60dbe39d2fdd4b75981f7cd2f4a8a7f15fc4d6eb86aede4"
+        },
+        "stdout": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1744-c167-restore\\attempt1-41d66dcdbccf471cac6fc0173ddf9a75\\fault.stdout",
+          "bytes": 7300,
+          "sha256": "06e4ab677977e597b3a8591109b4797aa526cb1a86870439585cf6401c3ce77c"
+        },
+        "stderr": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1744-c167-restore\\attempt1-41d66dcdbccf471cac6fc0173ddf9a75\\fault.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "desktop_attempts": [],
+      "trace_sha256": "4776f954b181ae0e7741910ddbb5dd5c4f919128b4a22fec0c6586c942559ada",
+      "end_desktop_modules": []
+    }
+  },
+  "fault": {
+    "pid": 2548,
+    "error": {
+      "message": "restart refused: publication failed: injected restart publication failure",
+      "type": "PlacedSessionRefused"
+    },
+    "before_equals_after": true,
+    "restoration": {
+      "action": {
+        "args": [],
+        "method": "restart"
+      },
+      "event": "edge_restored",
+      "exits_exact": true,
+      "instance_publish_exact": true,
+      "model_unchanged_by_restoration": true,
+      "pid": 2548,
+      "prepare_exact": true,
+      "present_exact": true,
+      "read_exact": true,
+      "save_exact": true,
+      "technical_exact": true
+    },
+    "retry_action_identical": true,
+    "retry_before_equals_refusal_after": true,
+    "event_indices": {
+      "fault": 14,
+      "refusal": 15,
+      "restored": 16,
+      "retry": 17
+    },
+    "retry_error": null,
+    "retry_level": "l10_1",
+    "retry_target": [
+      210,
+      125
+    ],
+    "retry_phrase": 7807,
+    "retry_owner_items": [],
+    "checkpoint": {
+      "bytes": 2081,
+      "exists": true,
+      "sha256": "26c7bda323d62b8db9ded943a3e802b171f7cb24d8e8c7fd1aedba4846e41f51"
+    }
+  },
+  "writer": {
+    "real_override_before_restart": {
+      "L12_Colonel_povtor": 1.0
+    },
+    "reearned_owner_items": [
+      [
+        812,
+        1000
+      ],
+      [
+        532,
+        1
+      ]
+    ],
+    "load_owner_items": [
+      [
+        812,
+        995
+      ],
+      [
+        532,
+        1
+      ]
+    ],
+    "load_agent_amount": 5,
+    "continuation_phrase": 7741
+  },
+  "distinct_reader": {
+    "pid": 18340,
+    "startup_saved_level": "l10_2",
+    "restart_invocation_level": "l10_1",
+    "reload_same_sha256": "26c7bda323d62b8db9ded943a3e802b171f7cb24d8e8c7fd1aedba4846e41f51"
+  },
+  "controls": {
+    "count": 11,
+    "attempt_count": 11,
+    "checks": {
+      "all_guarded": true,
+      "one_independent_attempt_per_control": true
+    },
+    "raw_stream_count": 22
+  },
+  "source_join": [
+    "observe.py restore(session) assigns session.publish=real_present at225–227 and checks actual instance at289 before command returns",
+    "PlacedSession.restart passes self.publish into fresh sibling at706–710; _publish consumes instance callable",
+    "retry uses exact real binding by source+identity+chronological trace; no separate call-entry instrumentation claim"
+  ],
+  "limits": [
+    "snapshot excludes sdb/items/publish; exact publish identity is checked separately",
+    "1741 permanent tests did not exercise nonempty overrides; ordinary writer does",
+    "parent 940 OK includes8 skips; reviewer reruns no suite",
+    "calculated PORT_ONLY, no native New Game/save/world/RNG/actor or graphical parity",
+    "optimization UNMEASURED"
+  ],
+  "recorded_utc": "2026-11-07T03:56:10.629131+00:00"
+}

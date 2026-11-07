@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "kind": "pending_genuine_cycle_close",
+  "transition_id": "RE-C167-r2-to-RE-C168",
+  "closed_cycle": "RE-C167",
+  "next_cycle": "RE-C168",
+  "status": "archives_verified_before_owner_replacement",
+  "baseline_iteration": 1740,
+  "review_baseline": 1743,
+  "state_high_water": 1744,
+  "preserved_iterations": [
+    1741,
+    1742,
+    1743,
+    1744
+  ],
+  "old_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "27efe75aa55d4e3a61e0cd206f4b3e2054ed5d9e8298ec28be969ff0c70db3c1",
+    "AUTONOMOUS_RE_REPORTS.md": "6df4cb771178697072502a9117c1cb56bc28f4b96084d1dca4ff3361efdfaa84",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "93d23e33912c730cd19f2da37154017b1e8abc9e534ff9d320a1e114b5df68d4",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "a577a5e643bef2e3ba3318788c6f8b9a9c34a4659ba2f880e9cef899d166d737",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "81bc3c391d340cba6b1b0573ce1b47e2e13d86c734db72c43572debdf0f5155f"
+  },
+  "archive_plan": "reviews/archive/RE-C167/task-plan-r2.md",
+  "archive_reports": "reviews/archive/RE-C167/iteration-reports.md",
+  "untouched_pins": {
+    "AGENTS.md": "9e340b99836455033bc70ea8aa303e514d2edd5fcaa3d269294328a54220ec37",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "9ca4fc861aa8838ea8f97bd4717700a0b6961a437754f6dabcdeb942e36afab3",
+    "AUTONOMOUS_RE_STATE.md": "b9b7b624c35c8ca13df85f433a4881010796b1b953d972fa3aff48968a939b98",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "f577430c82e438f0be1d80d592b52a212de6b9099d2c0f42bd87d22643c2dbd1",
+    "reviews/workflow-status.json": "b349b29d47d6484910b6a3dfe59bbfc216c87479e8a598b8e930ea525d91d0f7",
+    "local/host.json": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+    "runs/opencode-control/owner.json": "dfa2a2612fc077be0279c1ff6da39529f020e55d5c3511c9cac206321a55e616",
+    "runs/opencode-control/STOP": null,
+    "replay/placed_session.py": "65d772bf92fef85366fb4631e9d0f9efbd7cbb6fb83760825ac2ebec505329eb",
+    "replay/placed_terminal.py": "07803c1b928b94063447f215375ec75e10c332715fa7e1d7c581f0586b679c86",
+    "tests/test_placed_terminal.py": "a9454629b84433c7515b693c80207af185769a993aa5995a51750df3fa0b7b21",
+    "tests/run_all.py": "b649cf2a0f19644657e04ba8efaf132f857c04b017a3d603ccdc74d2b62ab882",
+    "evidence/product-iteration-1741.json": "d3ce58959439108f4cf5f383c5816b0020bc3c0c7a07e6a0927bbe73ff92a69b",
+    "evidence/product-iteration-1742.json": "220ddd5cb65e11d3aa38c700f05a08e32909e2b2db99dd17ad1b6159e48150f3",
+    "evidence/product-iteration-1743.json": "ad21aae908202da405034b2f3e444b952db16abe22bbaccedb0ca996d902f99e",
+    "evidence/product-iteration-1744.json": "a3f7f46c50e6789eced2d4841e7ee40d8cdab12613d0860975e7476e9088d97e"
+  },
+  "recorded_utc": "2026-11-07T03:56:10.638374+00:00"
+}

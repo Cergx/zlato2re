@@ -1,0 +1,115 @@
+{
+  "iteration": 1743,
+  "cycle_id": "RE-C167",
+  "revision": 1,
+  "kind": "distinct fresh-reader restart and one reached restart-publication fault",
+  "recorded_utc": "2026-11-07T03:41:16Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1743
+  },
+  "status": "COMPLETED_ACCEPTANCE",
+  "outcome": "completed",
+  "product_change": "none in this iteration",
+  "canonical_run": "C:\\re\\zlato2re\\runs\\iteration1743-c167-fresh-fault\\attempt2-b7d8af335bbf4cbd873e03cb6078af72",
+  "children": {
+    "writer": {
+      "pid": 8956,
+      "returncode": 0,
+      "checkpoint_sha256": "26c7bda323d62b8db9ded943a3e802b171f7cb24d8e8c7fd1aedba4846e41f51",
+      "desktop_attempts": 0
+    },
+    "reader": {
+      "pid": 19064,
+      "returncode": 0,
+      "checkpoint_sha256": "26c7bda323d62b8db9ded943a3e802b171f7cb24d8e8c7fd1aedba4846e41f51",
+      "desktop_attempts": 0
+    },
+    "fault": {
+      "pid": 5208,
+      "returncode": 0,
+      "checkpoint_sha256": "26c7bda323d62b8db9ded943a3e802b171f7cb24d8e8c7fd1aedba4846e41f51",
+      "desktop_attempts": 0
+    }
+  },
+  "checks": {
+    "writer": {
+      "exit_zero": true,
+      "guard_installed": true,
+      "no_tk_import": true,
+      "no_desktop_modules": true,
+      "zero_desktop_attempts": true,
+      "pid_argv_cwd": true,
+      "streams_exist": true,
+      "saved_changed_progress": true,
+      "restart_is_fresh_and_keeps_the_file": true,
+      "no_refusal_in_the_writer": true
+    },
+    "reader": {
+      "exit_zero": true,
+      "guard_installed": true,
+      "no_tk_import": true,
+      "no_desktop_modules": true,
+      "zero_desktop_attempts": true,
+      "pid_argv_cwd": true,
+      "streams_exist": true,
+      "resumed_the_saved_journey": true,
+      "startup_opened_the_agent": true,
+      "restart_returns_to_the_invocation_not_the_destination": true,
+      "restart_consumers_show_fresh_unearned": true,
+      "same_bytes_load_back": true,
+      "continued_after_the_load": true,
+      "no_unexpected_refusal": true
+    },
+    "fault": {
+      "exit_zero": true,
+      "guard_installed": true,
+      "no_tk_import": true,
+      "no_desktop_modules": true,
+      "zero_desktop_attempts": true,
+      "pid_argv_cwd": true,
+      "streams_exist": true,
+      "fault_reached_the_restart_publication": true,
+      "refusal_kept_the_whole_pair": true,
+      "edge_restored_exactly": true,
+      "identical_retry_succeeded_same_child": true,
+      "no_second_refusal": true,
+      "consumers_after_the_retry": true
+    }
+  },
+  "totals": {
+    "all_cases_pass": true,
+    "pins_unchanged": true,
+    "pin_count": 82,
+    "children_zero_attempts": true,
+    "desktop_controls": {
+      "all_guarded": true,
+      "one_independent_attempt_per_control": true
+    },
+    "journey_sha256": "26c7bda323d62b8db9ded943a3e802b171f7cb24d8e8c7fd1aedba4846e41f51"
+  },
+  "measured": {
+    "writer": "the 1742 canonical writer re-ran: earn/debit/override saved as 2081 bytes; closed restart returned to l10_1 fresh and kept the bytes",
+    "distinct_reader": "a separate child resumed the same bytes at the ORIGINAL invocation identity: startup page 7741 at l10_2 (995/1 + agent 5 + povtor); after a dismissal, restart returned to l10_1/(210,125) page 7807 with no owner and empty ledger/overrides while bytes stayed identical; the same child then loaded the SAME bytes back to l10_2 (995/1 + agent 5 + povtor, resumed) and opened 7741",
+    "fault": "an injected publication failure inside restart surfaced as `restart refused: publication failed: injected restart publication failure`, kept the whole l10_2 pair and bytes unchanged; all seven callables were restored exactly (including present_exact); the IDENTICAL restart then succeeded in the SAME child and produced the fresh l10_1 opening"
+  },
+  "limits": [
+    "Calculated PORT_ONLY lifecycle feature; not a native New Game and no world/save/RNG/actor parity.",
+    "The injected publication failure is a real callable failure simulation, not a native observation.",
+    "Desktop operations remain paused; all three children were sink-installed with zero attempts and 11/11 controls fired."
+  ],
+  "harness_change": {
+    "file": "runs/iteration1737-c165-acceptance/observe.py",
+    "change": "added the `restart_publish` edge (fails ONE consumed publication call and restores the module callable exactly) and its restoration check"
+  },
+  "product_hashes": {
+    "replay/placed_session.py": "65d772bf92fef85366fb4631e9d0f9efbd7cbb6fb83760825ac2ebec505329eb",
+    "replay/placed_terminal.py": "07803c1b928b94063447f215375ec75e10c332715fa7e1d7c581f0586b679c86",
+    "tests/test_placed_terminal.py": "a9454629b84433c7515b693c80207af185769a993aa5995a51750df3fa0b7b21",
+    "tests/run_all.py": "b649cf2a0f19644657e04ba8efaf132f857c04b017a3d603ccdc74d2b62ab882"
+  },
+  "harness_hashes": {
+    "acceptance.py": "b465b4281d79304fa1e3ca40a334cdef62c675f9d694b8baa09df0d522f25536",
+    "finalize.py": "9e8024b3bbb601f73a55e792a14affdb7125404d5e05ede14acf0d5ff0238f12",
+    "verdict.json": "33afe61686f3d99b4af68028b833576abf6a0f9e97c6e87368be15172af49f5a"
+  }
+}

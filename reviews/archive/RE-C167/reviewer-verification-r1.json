@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C167",
+  "kind": "offline retained-artifact and source review",
+  "recorded_utc": "2026-11-07T03:45:19.814416+00:00",
+  "runs": [
+    {
+      "path": "runs\\iteration1742-c167-restart-accept\\attempt3-33b7ccd5c98e48f3a6f677b59c42381d\\result.json",
+      "sha256": "d936fc8d42d4286428042be30371206a6736733fafc1c758d690d2438a59dfad",
+      "pin_count": 82,
+      "pin_maps_equal": true,
+      "cases": [
+        {
+          "name": "writer",
+          "pid": 20644,
+          "returncode": 0,
+          "raw_stream_hashes_match": true,
+          "command_count": 17,
+          "restart_count": 1,
+          "sink_installed_start_end": true,
+          "zero_attempts": true,
+          "end_desktop_modules": [],
+          "whole_refusal_pair_equal": true,
+          "restart_file_pair_equal": true,
+          "source_result": "runs\\iteration1742-c167-restart-accept\\attempt3-33b7ccd5c98e48f3a6f677b59c42381d\\result.json"
+        }
+      ],
+      "controls_path": "runs\\iteration1742-c167-restart-accept\\attempt3-33b7ccd5c98e48f3a6f677b59c42381d\\desktop-controls.json",
+      "controls_sha256": "527427e86b2ebdaf75d0b12cfdb6daee603ab15e262205af23cb91bd17dc8f11",
+      "controls_checks": {
+        "all_guarded": true,
+        "one_independent_attempt_per_control": true
+      },
+      "positive_control_children": 11,
+      "positive_control_attempts": 11,
+      "current_identity_differences": [
+        "C:\\re\\zlato2re\\runs\\iteration1737-c165-acceptance\\observe.py"
+      ]
+    },
+    {
+      "path": "runs\\iteration1743-c167-fresh-fault\\attempt2-b7d8af335bbf4cbd873e03cb6078af72\\result.json",
+      "sha256": "6a40d45432aecc40e28baecd9c0b4588852f4d7aa9b86fb41d5b6c5e3740f4fa",
+      "pin_count": 82,
+      "pin_maps_equal": true,
+      "cases": [
+        {
+          "name": "writer",
+          "pid": 8956,
+          "returncode": 0,
+          "raw_stream_hashes_match": true,
+          "command_count": 17,
+          "restart_count": 1,
+          "sink_installed_start_end": true,
+          "zero_attempts": true,
+          "end_desktop_modules": [],
+          "whole_refusal_pair_equal": true,
+          "restart_file_pair_equal": true,
+          "source_result": "runs\\iteration1743-c167-fresh-fault\\attempt2-b7d8af335bbf4cbd873e03cb6078af72\\result.json"
+        },
+        {
+          "name": "reader",
+          "pid": 19064,
+          "returncode": 0,
+          "raw_stream_hashes_match": true,
+          "command_count": 7,
+          "restart_count": 1,
+          "sink_installed_start_end": true,
+          "zero_attempts": true,
+          "end_desktop_modules": [],
+          "whole_refusal_pair_equal": true,
+          "restart_file_pair_equal": true,
+          "source_result": "runs\\iteration1743-c167-fresh-fault\\attempt2-b7d8af335bbf4cbd873e03cb6078af72\\result.json"
+        },
+        {
+          "name": "fault",
+          "pid": 5208,
+          "returncode": 0,
+          "raw_stream_hashes_match": true,
+          "command_count": 14,
+          "restart_count": 2,
+          "sink_installed_start_end": true,
+          "zero_attempts": true,
+          "end_desktop_modules": [],
+          "whole_refusal_pair_equal": true,
+          "restart_file_pair_equal": true,
+          "source_result": "runs\\iteration1743-c167-fresh-fault\\attempt2-b7d8af335bbf4cbd873e03cb6078af72\\result.json"
+        }
+      ],
+      "controls_path": "runs\\iteration1743-c167-fresh-fault\\attempt2-b7d8af335bbf4cbd873e03cb6078af72\\desktop-controls.json",
+      "controls_sha256": "554dac13dd969447bcc285f10ed3113db903a5225ab99aec1bc22f30e6064df1",
+      "controls_checks": {
+        "all_guarded": true,
+        "one_independent_attempt_per_control": true
+      },
+      "positive_control_children": 11,
+      "positive_control_attempts": 11,
+      "current_identity_differences": []
+    }
+  ],
+  "canonical_report_body_hashes_match_normalized_text": true,
+  "current_product_hashes_match_1741_1742_1743": true,
+  "starts": [
+    {
+      "iteration": 1741,
+      "iteration_id": "Iteration1741",
+      "cycle_id": "RE-C167",
+      "started_utc": "2026-11-07T03:04:41.680075+00:00"
+    },
+    {
+      "iteration": 1742,
+      "iteration_id": "Iteration1742",
+      "cycle_id": "RE-C167",
+      "started_utc": "2026-11-07T03:37:12.639031+00:00"
+    },
+    {
+      "iteration": 1743,
+      "iteration_id": "Iteration1743",
+      "cycle_id": "RE-C167",
+      "started_utc": "2026-11-07T03:39:46.360364+00:00"
+    }
+  ],
+  "reports": [
+    {
+      "iteration": 1741,
+      "iteration_id": "Iteration1741",
+      "cycle_id": "RE-C167",
+      "outcome": "completed",
+      "body_sha256": "11ff93d2e38f314dbca433a32fbfe242087b7419be7f991c899f9a2aa277af10"
+    },
+    {
+      "iteration": 1742,
+      "iteration_id": "Iteration1742",
+      "cycle_id": "RE-C167",
+      "outcome": "completed",
+      "body_sha256": "08d3bccb5de0026a2d7fdd184e4e16ec855d6c8ca8ee27773e49a6a18b7935f2"
+    },
+    {
+      "iteration": 1743,
+      "iteration_id": "Iteration1743",
+      "cycle_id": "RE-C167",
+      "outcome": "completed",
+      "body_sha256": "e08eafdd974f434260c84e15a13c88d033877aade66b84fa3a9583cff18d0ab9"
+    }
+  ],
+  "reviewer_executed_tests_builds_product_evaluator_native_or_desktop": false,
+  "snapshot_scope": {
+    "exposed_fields_at_restart": 28,
+    "live_identity_handles": 10,
+    "excluded_lazy_caches": [
+      "sdb",
+      "items",
+      "publish"
+    ]
+  },
+  "groups": {
+    "1": "accepted: closed changed journey and original-invocation restart; active-page refusal pinned by observing regression; same configured pak handles/publication callable and checkpoint destination retained by source",
+    "2": "accepted: real override=1, earned owner995/1 and agent5 reset to no owner/empty containers; ordinary consumers and one offered grant1000/1; fresh generation1/cached_id1/mirror_id1",
+    "3": "PARTIAL: success/refusal file pairs, Load/continuation and distinct resumed reader accepted; consumed instance publication callable restoration NOT proved. Constructor captures module present_edge in self.publish;restart explicitly passes self.publish to sibling. restore changes module binding only;present_exact does not check self.publish. publish is excluded from whole_exposed snapshot.",
+    "4": "accepted: four canonical ordinary children, twelve raw main streams size/hash joined, two 82-pin equal pre/post maps,22 independent positive controls, successful-end guarded module inventories; scoped not blanket suite safety"
+  },
+  "limits": [
+    "Calculated PORT_ONLY, not native New Game or actor/world/save/RNG parity.",
+    "Fault callable simulation; no original-runtime observation.",
+    "Current 1742 observer differs from its retained pre/post digest because 1743 added restart_publish;1743 entire current82-pin map matches.",
+    "No nonempty quest requests manufactured; no quest-consumer acceptance.",
+    "940 is the parent-reported test total including8 skips; no reviewer rerun.",
+    "Permanent test residue claim is corrected without rewriting canonical report."
+  ],
+  "raw_stream_records_size_hash_verified": 56,
+  "source_verified_restoration_gap": {
+    "capture": "replay/placed_session.py:138",
+    "consumption": "replay/placed_session.py:706-712",
+    "fault_install": "runs/iteration1737-c165-acceptance/observe.py:101-113",
+    "insufficient_restore": "runs/iteration1737-c165-acceptance/observe.py:225-231",
+    "insufficient_check": "runs/iteration1737-c165-acceptance/observe.py:277-287",
+    "snapshot_exclusion": "runs/iteration1737-c165-acceptance/observe.py:71-75",
+    "interpretation": "Stored callable references do not track reassignment of the module attribute. Retry consumes the still-held wrapper. This is an acceptance/harness gap, not demonstrated product restart corruption."
+  },
+  "corrections": [
+    "The residue mutation driver shows mutant committed state remaining nonempty; it does not execute a failing permanent regression. All four permanent restart tests begin restart with committed={} (the producer 7628/7632 is absent). The joined ordinary writer DOES supply the nonempty override and observes its reset. Preserve canonical report; correct the stronger permanent-pin claim.",
+    "edge_restored has six callable-identity checks (save/read/exits/prepare/technical/present) plus one model-unchanged check; not seven restored callables. present_exact verifies module binding, not consumed instance publish."
+  ],
+  "decision": "extend_budget",
+  "acceptance_met": false,
+  "cycle_closed": false
+}

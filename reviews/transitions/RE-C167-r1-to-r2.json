@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C167-r1-to-r2",
+  "cycle_id": "RE-C167",
+  "next_cycle": "RE-C167",
+  "decision": "extend_budget",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 1740,
+  "old_review_baseline": 1740,
+  "review_baseline": 1743,
+  "old_review_budget": 3,
+  "review_budget": 2,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1741,
+    1742,
+    1743
+  ],
+  "cycle_started_iterations": 3,
+  "iteration_range": [
+    1741,
+    1743
+  ],
+  "outcomes": {
+    "1741": "completed",
+    "1742": "completed",
+    "1743": "completed"
+  },
+  "old_interval_starts_consumed": 3,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1744,
+  "review_after_iteration": 1745,
+  "review_path": "reviews/review-RE-C167-r1.md",
+  "review_sha256": "893bf22169227bbaab3a343b624c695df89205b3e116f2f0a3d66ce902370357",
+  "disposition_path": "reviews/archive/RE-C167/revision1-closure.json",
+  "disposition_sha256": "763e2683707569c4e997800b480f5421986e092e649c2c7a3d69a6722dd7bf4a",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C167/task-plan-r1.md",
+      "sha256": "81c91a64711b23bfcb6c41d38f4943047b26f057293500b7349d2903612f5a07"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C167/iteration-reports-before-r2.md",
+      "sha256": "a8429cb4f1ae8be6326c6d9bcace626402c0b221e1a9abcdc2030f8fa67bf6be"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C167/revision1-closure.json",
+      "sha256": "763e2683707569c4e997800b480f5421986e092e649c2c7a3d69a6722dd7bf4a"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C167-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "8b4ee445e4af744a962ea176b631a750e6a0a3b6d3d5676460d16a7a7c60febe",
+  "audit_path": "reviews/archive/RE-C167/reviewer-verification-r1.json",
+  "audit_sha256": "385b4f68b218b7aaf77fe3f3304faf40af352578b478a342635b8be7b5c905fb",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "recommended_state_alignment": {
+    "high_water_iteration": 1743,
+    "cycle_id": "RE-C167",
+    "revision": 2,
+    "global_milestone": "G2",
+    "N": 2,
+    "baseline_iteration": 1740,
+    "review_baseline": 1743,
+    "cycle_count": "3/10",
+    "interval": "0/2",
+    "next_iteration": 1744,
+    "review_by_iteration": 1745,
+    "acceptance": "Original groups1/2/4 supported;3 partial ONLY for exact restoration of consumed instance publish before identical same-child retry. No demonstrated product restart defect. Preserve all three COMPLETED canonical reports.",
+    "corrections": [
+      "The residue mutation driver shows mutant committed state remaining nonempty; it does not execute a failing permanent regression. All four permanent restart tests begin restart with committed={} (the producer 7628/7632 is absent). The joined ordinary writer DOES supply the nonempty override and observes its reset. Preserve canonical report; correct the stronger permanent-pin claim.",
+      "edge_restored has six callable-identity checks (save/read/exits/prepare/technical/present) plus one model-unchanged check; not seven restored callables. present_exact verifies module binding, not consumed instance publish."
+    ],
+    "boundary": "BACKGROUND ONLY; desktop terminally paused. Preserve mode/STOP/owner/roles/standing authorization.",
+    "limits": "Calculated PORT_ONLY restart, not native New Game or world/actor/save/RNG parity. Compact stale current-cycle prose; preserve full history and lesson high-water."
+  },
+  "activation_owner": "Default verifies authentic specialist bridge and verify-revision, aligns STATE/NEXT, then revise (NOT activate). No reporter. Reviewer leaves pending status untouched.",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED",
+  "verification": {
+    "offline_raw_stream_records_size_hash_verified": 56,
+    "canonical_ordinary_children": 4,
+    "independent_controls": 22,
+    "pin_count_per_run": 82,
+    "current_product_hashes_equal": true,
+    "original_acceptance_byte_identical": true,
+    "start_report_suffix_byte_identical": true,
+    "archives_byte_identical": true,
+    "history_suffix_byte_identical": true,
+    "protected_pins_unchanged": true,
+    "reviewer_tests_builds_product_runtime_rerun": false
+  },
+  "recorded_utc": "2026-11-07T03:51:16.758590+00:00",
+  "next_plan_sha256": "27efe75aa55d4e3a61e0cd206f4b3e2054ed5d9e8298ec28be969ff0c70db3c1",
+  "global_plan_sha256": "93d23e33912c730cd19f2da37154017b1e8abc9e534ff9d320a1e114b5df68d4",
+  "user_actions_sha256": "a577a5e643bef2e3ba3318788c6f8b9a9c34a4659ba2f880e9cef899d166d737",
+  "reports_sha256": "678ecf6c77b38162beff99ba1a23af69e00bb4164069c7517136827460003325",
+  "history_sha256": "81bc3c391d340cba6b1b0573ce1b47e2e13d86c734db72c43572debdf0f5155f",
+  "modified_paths": [
+    "reviews/archive/RE-C167/task-plan-r1.md",
+    "reviews/archive/RE-C167/iteration-reports-before-r2.md",
+    "reviews/archive/RE-C167/global-plan-before-r2.md",
+    "reviews/archive/RE-C167/user-actions-before-r2.md",
+    "reviews/archive/RE-C167/reviewer-verification-r1.json",
+    "reviews/review-RE-C167-r1.md",
+    "reviews/archive/RE-C167/revision1-closure.json",
+    "reviews/transitions/RE-C167-r1-to-r2.pre-revision.json",
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/transitions/RE-C167-r1-to-r2.json"
+  ]
+}

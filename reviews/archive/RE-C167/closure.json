@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C167",
+  "final_revision": 2,
+  "status": "completed",
+  "outcome": "All four original bounded explicit fresh-restart groups supported;1744 closes consumed-instance publication restoration gap before identical same-child retry. Calculated PORT_ONLY; no native New Game/world/save/RNG/actor or graphical parity.",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1740,
+  "review_baseline": 1743,
+  "review_budget": 2,
+  "iteration_range": [
+    1741,
+    1744
+  ],
+  "cycle_started_iterations": 4,
+  "cycle_started_iteration_ids": [
+    1741,
+    1742,
+    1743,
+    1744
+  ],
+  "counted_iterations": 4,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1744
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 6,
+  "durable_starts": [
+    {
+      "iteration": 1741,
+      "iteration_id": "Iteration1741",
+      "cycle_id": "RE-C167",
+      "started_utc": "2026-11-07T03:04:41.680075+00:00"
+    },
+    {
+      "iteration": 1742,
+      "iteration_id": "Iteration1742",
+      "cycle_id": "RE-C167",
+      "started_utc": "2026-11-07T03:37:12.639031+00:00"
+    },
+    {
+      "iteration": 1743,
+      "iteration_id": "Iteration1743",
+      "cycle_id": "RE-C167",
+      "started_utc": "2026-11-07T03:39:46.360364+00:00"
+    },
+    {
+      "iteration": 1744,
+      "iteration_id": "Iteration1744",
+      "cycle_id": "RE-C167",
+      "started_utc": "2026-11-07T03:52:04.496441+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1741,
+      "iteration_id": "Iteration1741",
+      "cycle_id": "RE-C167",
+      "outcome": "completed",
+      "body_sha256": "11ff93d2e38f314dbca433a32fbfe242087b7419be7f991c899f9a2aa277af10"
+    },
+    {
+      "iteration": 1742,
+      "iteration_id": "Iteration1742",
+      "cycle_id": "RE-C167",
+      "outcome": "completed",
+      "body_sha256": "08d3bccb5de0026a2d7fdd184e4e16ec855d6c8ca8ee27773e49a6a18b7935f2"
+    },
+    {
+      "iteration": 1743,
+      "iteration_id": "Iteration1743",
+      "cycle_id": "RE-C167",
+      "outcome": "completed",
+      "body_sha256": "e08eafdd974f434260c84e15a13c88d033877aade66b84fa3a9583cff18d0ab9"
+    },
+    {
+      "iteration": 1744,
+      "iteration_id": "Iteration1744",
+      "cycle_id": "RE-C167",
+      "outcome": "completed",
+      "body_sha256": "118875997d6931f644bcdf09c027c41a6af86978102ef5d282ddaaec6ef7137e"
+    }
+  ],
+  "review_path": "reviews/review-RE-C167-r2.md",
+  "review_sha256": "e3b2172daf85e3972637131a63b8a354e657f1895e3542b15d8089152ea3ac02",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C167/task-plan-r2.md",
+      "sha256": "27efe75aa55d4e3a61e0cd206f4b3e2054ed5d9e8298ec28be969ff0c70db3c1"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C167/iteration-reports.md",
+      "sha256": "6df4cb771178697072502a9117c1cb56bc28f4b96084d1dca4ff3361efdfaa84"
+    }
+  ],
+  "accepted_groups": {
+    "1": "fresh invocation contract,closed changed-journey restart,active refusal",
+    "2": "real override/995+agent5 reset,ordinary fresh consumers/one new1000+1 grant",
+    "3": "same2081-byte saved journey,writer/distinct-reader Load/continuation,whole-pair refusal/exact instance callable restore/identical PID2548 retry",
+    "4": "three1744 sink children/zero attempts,11 controls,31 raw size/hash joins,82 equal/current pins"
+  },
+  "corrections": [
+    "1741 mutation driver demonstrates residue;no red permanent nonempty-override test. Joined writer provides actual override/reset proof.",
+    "1743 module present_exact did not establish consumed instance restoration.1744 explicitly repairs and proves that binding;canonical reports remain verbatim."
+  ],
+  "reviewer_verification_path": "reviews/archive/RE-C167/reviewer-verification-r2.json",
+  "reviewer_verification_sha256": "c602f92c6975fe0113e397ee0f6c93792b9f58a529ebf5421c388e874b7e5fbc",
+  "capture_paths": [
+    "evidence/product-iteration-1741.json",
+    "evidence/product-iteration-1742.json",
+    "evidence/product-iteration-1743.json",
+    "evidence/product-iteration-1744.json",
+    "runs/iteration1744-c167-restore/verdict.json",
+    "C:\\re\\zlato2re\\runs\\iteration1744-c167-restore\\attempt1-41d66dcdbccf471cac6fc0173ddf9a75\\result.json"
+  ],
+  "optimization": "UNMEASURED",
+  "recorded_utc": "2026-11-07T03:59:34.661070+00:00"
+}

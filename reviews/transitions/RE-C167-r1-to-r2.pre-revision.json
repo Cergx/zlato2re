@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "status": "pre_revision_recovery",
+  "cycle_id": "RE-C167",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "from_revision": 1,
+  "to_revision": 2,
+  "preserved_iterations": [
+    1741,
+    1742,
+    1743
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C167/task-plan-r1.md",
+      "sha256": "81c91a64711b23bfcb6c41d38f4943047b26f057293500b7349d2903612f5a07"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C167/iteration-reports-before-r2.md",
+      "sha256": "a8429cb4f1ae8be6326c6d9bcace626402c0b221e1a9abcdc2030f8fa67bf6be"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C167/global-plan-before-r2.md",
+      "sha256": "e4d3182a8bc03f4ef68a67de4f9e7a0110ee82fdc29c673273d3a538a461915f"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C167/user-actions-before-r2.md",
+      "sha256": "a8dafb00a6a92dc71fe4cb554592c031d01c4d67a931c5bca416d2d935cbe51a"
+    }
+  ],
+  "original_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "81c91a64711b23bfcb6c41d38f4943047b26f057293500b7349d2903612f5a07",
+    "AUTONOMOUS_RE_REPORTS.md": "a8429cb4f1ae8be6326c6d9bcace626402c0b221e1a9abcdc2030f8fa67bf6be",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "e4d3182a8bc03f4ef68a67de4f9e7a0110ee82fdc29c673273d3a538a461915f",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "a8dafb00a6a92dc71fe4cb554592c031d01c4d67a931c5bca416d2d935cbe51a",
+    "AUTONOMOUS_RE_STATE.md": "af65d6516f25d047ad6ed2bb9023fa4e5a0fd54f0b1945e973e4de96a0f2a7fe",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "f577430c82e438f0be1d80d592b52a212de6b9099d2c0f42bd87d22643c2dbd1",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AGENTS.md": "9e340b99836455033bc70ea8aa303e514d2edd5fcaa3d269294328a54220ec37",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md": "9ca4fc861aa8838ea8f97bd4717700a0b6961a437754f6dabcdeb942e36afab3",
+    "reviews/workflow-status.json": "d8fe1a2c5aec3055b72ad88ce77d9ac76ea8cc4b1f2b43a149e4ad6ebded257e",
+    "runs/opencode-control/owner.json": "dfa2a2612fc077be0279c1ff6da39529f020e55d5c3511c9cac206321a55e616",
+    "runs/opencode-control/STOP": null,
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "c65dd5f512b9dc03657de40afc7b7a4b3504fdd7677647b6c2a4a58020ee305a"
+  },
+  "disposition_path": "reviews/archive/RE-C167/revision1-closure.json",
+  "recorded_utc": "2026-11-07T03:47:54.612435+00:00"
+}

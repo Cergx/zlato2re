@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C167",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded_revision",
+  "decision": "extend_budget",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1740,
+  "old_review_baseline": 1740,
+  "review_baseline": 1743,
+  "old_review_budget": 3,
+  "review_budget": 2,
+  "cycle_started_iterations": 3,
+  "cycle_started_iteration_ids": [
+    1741,
+    1742,
+    1743
+  ],
+  "iteration_range": [
+    1741,
+    1743
+  ],
+  "old_interval_iterations": 3,
+  "durable_starts": [
+    {
+      "iteration": 1741,
+      "iteration_id": "Iteration1741",
+      "cycle_id": "RE-C167",
+      "started_utc": "2026-11-07T03:04:41.680075+00:00"
+    },
+    {
+      "iteration": 1742,
+      "iteration_id": "Iteration1742",
+      "cycle_id": "RE-C167",
+      "started_utc": "2026-11-07T03:37:12.639031+00:00"
+    },
+    {
+      "iteration": 1743,
+      "iteration_id": "Iteration1743",
+      "cycle_id": "RE-C167",
+      "started_utc": "2026-11-07T03:39:46.360364+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1741,
+      "iteration_id": "Iteration1741",
+      "cycle_id": "RE-C167",
+      "outcome": "completed",
+      "body_sha256": "11ff93d2e38f314dbca433a32fbfe242087b7419be7f991c899f9a2aa277af10"
+    },
+    {
+      "iteration": 1742,
+      "iteration_id": "Iteration1742",
+      "cycle_id": "RE-C167",
+      "outcome": "completed",
+      "body_sha256": "08d3bccb5de0026a2d7fdd184e4e16ec855d6c8ca8ee27773e49a6a18b7935f2"
+    },
+    {
+      "iteration": 1743,
+      "iteration_id": "Iteration1743",
+      "cycle_id": "RE-C167",
+      "outcome": "completed",
+      "body_sha256": "e08eafdd974f434260c84e15a13c88d033877aade66b84fa3a9583cff18d0ab9"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C167/task-plan-r1.md",
+      "sha256": "81c91a64711b23bfcb6c41d38f4943047b26f057293500b7349d2903612f5a07"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C167/iteration-reports-before-r2.md",
+      "sha256": "a8429cb4f1ae8be6326c6d9bcace626402c0b221e1a9abcdc2030f8fa67bf6be"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C167/global-plan-before-r2.md",
+      "sha256": "e4d3182a8bc03f4ef68a67de4f9e7a0110ee82fdc29c673273d3a538a461915f"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C167/user-actions-before-r2.md",
+      "sha256": "a8dafb00a6a92dc71fe4cb554592c031d01c4d67a931c5bca416d2d935cbe51a"
+    }
+  ],
+  "review_path": "reviews/review-RE-C167-r1.md",
+  "review_sha256": "893bf22169227bbaab3a343b624c695df89205b3e116f2f0a3d66ce902370357",
+  "remaining": "Original group3: restore/verify the actual session.publish callable consumed by restart, not only module present_placed_dialogue; prove exact restoration before identical same-child retry with unchanged supported model/files and subsequent play. Groups1/2/4 supported; original acceptance unchanged.",
+  "corrections": [
+    "The residue mutation driver shows mutant committed state remaining nonempty; it does not execute a failing permanent regression. All four permanent restart tests begin restart with committed={} (the producer 7628/7632 is absent). The joined ordinary writer DOES supply the nonempty override and observes its reset. Preserve canonical report; correct the stronger permanent-pin claim.",
+    "edge_restored has six callable-identity checks (save/read/exits/prepare/technical/present) plus one model-unchanged check; not seven restored callables. present_exact verifies module binding, not consumed instance publish."
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "recorded_utc": "2026-11-07T03:47:54.612146+00:00"
+}
