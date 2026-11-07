@@ -7,3 +7,19 @@ RE-C170 r1/G6/N4; baseline/review1764,cycle0/10,interval0/4,next1765/review by17
 C169 CLOSED BLOCKED finalr3: TEN research-only1755–1764,10/10,final interval FOUR1761–1764,no product change; all FOUR ORIGINAL requirement-detail groups unmet. Final plan/full reports archived byte-exact BEFORE this reset under reviews/archive/RE-C169/. Prior r1/r2 revisions remain unchanged. Predicate/getter meanings are useful intermediate research; exact532 .itm-to-row values remain unknown. Host-only/static-impossibility/direct-only API and cache exclusions are unproved; argument-order/dword-width and prior scope corrections bind. Canonical reports stay verbatim.
 
 Review reviews/review-RE-C169-r3.md; closure/reporter inputs reviews/archive/RE-C169/; ready receipt reviews/transitions/RE-C169-r3-to-RE-C170.receipt.json. C168/C166 BLOCKED, C157/C158/C162 PARTIAL and prior completed cycles unchanged. Project incomplete; optimization UNMEASURED. BACKGROUND ONLY; desktop terminally paused. Mode/STOP/pause/owner/roles/standing authorization unchanged. Reviewer starts no RE and leaves STATE/status/RESULTS_RU/LOOP/implementation/tests/evidence untouched.
+
+<!-- re-start {"iteration": 1765, "iteration_id": "Iteration1765", "cycle_id": "RE-C170", "started_utc": "2026-11-07T05:55:45.205321+00:00"} -->
+
+<!-- re-report {"iteration": 1765, "iteration_id": "Iteration1765", "cycle_id": "RE-C170", "outcome": "partial", "body_sha256": "b2fcf6ffb344a9642c77db121edd56de57afa79839c8bfd38a648133a19d6c58"} -->
+Iteration1765 delivered the first C170 product change: a read-only `atlas` command in the ordinary placed terminal.
+
+**Behavior.** `print_atlas` stages every required read before the first output line: region records from `scripts\globalmap\region_names.scr`, exact keyed texts from `sdb\user_interface.sdb`, and `locimage` pins from `scripts\globalmap\pictures.scr`. It prints the region IDs, coordinates and Cyrillic names with their member provenance, the separately keyed pin metadata, and the current session level with either an exact case-insensitive pin or an explicit "no exact pin" line. Missing, duplicate or blank required text — and any archive read failure — becomes `Refused: atlas source read failed: ...; state unchanged.` with no partial atlas. The command never maps a region to a level, converts pin coordinates, marks discovery, or changes travel.
+
+**Verification.** `tests/test_placed_terminal.py` gained four tests — packaged output (21 regions, 37 pins), exact case-insensitive pin matching, missing-text refusal without partial output, and read-only preservation of the earned owner — and the file now runs 61 tests OK (floor raised from 57 to 61). The ordinary child `printf 'atlas\nquit\n' | python -m replay.placed_terminal` exits 0 with 81 stdout lines (21 region rows, 37 pin rows, `Current level: l93_4`, `no exact pin`), empty stderr, and its own argv/pid in the header.
+
+**Full suite status.** A full `tests/run_all.py` attempt is still running in the background (`runs/iteration1765-c170-atlas/suite-progress.log`); 14 of 80 files had passed with no FAIL at record time, including `test_placed_terminal.py` 61 OK. The suite is environment-slow here (~1.4 files/minute) and is not claimed complete.
+
+**Next.** 1766 joins the live journey consumer: earned owner via reply 7629, repeated atlas with the page open and closed, the existing l10_1 journey and supported continuation, with whole-model and checkpoint comparisons.
+
+**Limits.** PORT_ONLY read-only text access; no native map, discovery, route or travel claim; regions and pins remain separate namespaces.
+<!-- /re-report -->

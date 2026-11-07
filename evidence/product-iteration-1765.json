@@ -1,0 +1,55 @@
+{
+  "iteration": 1765,
+  "cycle_id": "RE-C170",
+  "revision": 1,
+  "kind": "packaged atlas command implemented and smoked in the ordinary terminal",
+  "recorded_utc": "2026-11-07T06:56:34Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1765
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "command": "atlas in replay/placed_terminal.py",
+    "behavior": "stages every required read before output: region records from scripts\\globalmap\\region_names.scr, exact keyed texts from sdb\\user_interface.sdb, locimage pins from scripts\\globalmap\\pictures.scr; prints IDs, coordinates, Cyrillic names, pin metadata, and the current session level with exact case-insensitive pin identity or an explicit no-exact-pin line",
+    "refusals": "missing/duplicate/blank required text, missing archive or any read error becomes \"Refused: atlas source read failed: ...; state unchanged.\" with no partial atlas",
+    "read_only": "no session model, owner, committed state or checkpoint changes",
+    "docs": "replay/README.md gained the atlas section and the help text lists atlas"
+  },
+  "measured": {
+    "focused_suite": "python -m unittest tests.test_placed_terminal -> 61 tests OK (was 57; floor raised to 61 in tests/run_all.py)",
+    "new_tests": [
+      "packaged regions/pins/context output with 21 regions and 37 pins",
+      "exact case-insensitive pin match and explicit no-exact-pin",
+      "missing required text table refuses with no partial output",
+      "atlas is read-only and preserves the earned owner"
+    ],
+    "ordinary_child": {
+      "command": "printf \"atlas\\nquit\\n\" | python -m replay.placed_terminal",
+      "exit": 0,
+      "stdout": "runs/iteration1765-c170-atlas/atlas-smoke.out",
+      "stderr_bytes": 0,
+      "stdout_lines": 81,
+      "region_rows": 21,
+      "pin_rows": 37,
+      "current_level": "l93_4",
+      "context": "no exact pin for this level",
+      "pid_and_argv": "printed by the child itself"
+    },
+    "full_suite": "a full tests/run_all.py attempt is still running in the background (service suite170b, unbuffered log runs/iteration1765-c170-atlas/suite-progress.log); at the time of this record 14 of 80 files had completed with no FAIL, including test_placed_terminal.py 61 OK. The suite is environment-slow here (~1.4 files/minute) and is not claimed complete."
+  },
+  "change_hashes": {
+    "replay/placed_terminal.py": "c137f8202e691fb2ec87ca5b6cb7fcb7f033695dc6e9addaed8893a2f8930477",
+    "replay/README.md": "38463f7999f56b96724dd26a1903d4a075995edc08cd0f6c5533a2a8436d547f",
+    "tests/test_placed_terminal.py": "4d23f8e1c6f45c76040cf5d56c0b1ddd2388e93c9bf921b2cd021a971d0cee4a",
+    "tests/run_all.py": "b99e770be56108ed2dfa8c6f43b4b48bc3cec3b05791bf819adf504191a0b454",
+    "runs/iteration1765-c170-atlas/atlas-smoke.out": "b4b338f26d2cd2020418e8f6be5e4150c10354cb3ff004c86c2df955de776d38",
+    "runs/iteration1765-c170-atlas/suite-progress.log": "e854c27e90f4b47a9acd2ee465f0508a7749934e28787ea08b8db66dc0218cd4"
+  },
+  "next_step": "1766: joined live journey consumer (earned owner via 7629, repeated atlas with page open/closed, existing l10_1 journey and continuation) with whole-model/checkpoint comparisons",
+  "desktop_required": false,
+  "limits": [
+    "PORT_ONLY read-only text access; no native map, discovery, route or travel claim.",
+    "Pins and regions remain separate namespaces; no region-to-level association is produced."
+  ]
+}

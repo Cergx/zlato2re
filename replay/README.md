@@ -344,7 +344,21 @@ whole response before printing, so a missing catalog member yields a named
 refusal rather than a partial success. Money and item text come from the
 packaged `sdb\items\lit_names.sdb` and `descriptions.sdb`; missing, duplicate
 or blank text is reported as unavailable, and none of this is a
-native-confirmed name, category, slot, equipment or item action. Before an
+native-confirmed name, category, slot, equipment or item action.
+
+### Packaged atlas command (PORT_ONLY, read-only)
+
+The ordinary terminal's `atlas` command prints the packaged global-map text the
+game already ships: the region IDs, coordinates and exact keyed texts from
+`scripts\globalmap\region_names.scr` joined to `sdb\user_interface.sdb`, plus
+the separately keyed level pins from `scripts\globalmap\pictures.scr`. The
+current session level is printed with its exact case-insensitive pin when one
+exists, otherwise the output says there is no exact pin; the command never maps
+a region to a level, converts pin coordinates to screen coordinates, marks a
+discovery, or changes travel. All required reads are staged before the first
+output line, so a missing, duplicated or blank required text is a named refusal
+with no partial atlas. The output is read-only and leaves the supported session
+model and checkpoint bytes untouched. Before an
 owner exists the commands report unavailable and never expose configured-save
 counts as owned records. Existing schema3 owner save/resume restores the same
 owner for inspection in a distinct process without replaying `7629`; a

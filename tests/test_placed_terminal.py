@@ -1313,5 +1313,77 @@ else:
             shutil.rmtree(base, ignore_errors=True)
 
 
+    # -- packaged atlas -----------------------------------------------------
+    def test_atlas_prints_packaged_regions_pins_and_truthful_context(self):
+        session = _session()
+        code, text = _run(session, 'atlas\natlas\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('Atlas (packaged sources; PORT_ONLY read-only', text)
+        self.assertIn('region names: scripts\\globalmap\\region_names.scr',
+                      text)
+        self.assertIn('region texts: sdb\\user_interface.sdb', text)
+        self.assertIn('level pins: scripts\\globalmap\\pictures.scr locimage',
+                      text)
+        self.assertIn('Regions: 21 packaged rows', text)
+        self.assertIn('name=Светлоградский лес', text)
+        self.assertIn('Level pins: ', text)
+        self.assertIn('Current level: l93_4', text)
+        # l93_4 has no packaged pin: the atlas must say so, never infer one.
+        self.assertIn('no exact pin for this level', text)
+        self.assertIn('exact case-insensitive identity only', text)
+
+    def test_atlas_marks_only_an_exact_case_insensitive_pin(self):
+        import capstone  # noqa: F401  (kept out of the assertion path)
+        sys.path.insert(0, os.path.join(ROOT, 'replay'))
+        from host_data import pak_data_dir
+        from pak_reader import Pak
+        import sound_map
+        pins = sound_map.load_locimages(
+            Pak(os.path.join(pak_data_dir(), 'scripts.pak')))
+        self.assertTrue(pins)
+        level = pins[0][0]
+        session = PlacedTerminalSession(level=level)
+        out = io.StringIO()
+        session.print_atlas(out)
+        text = out.getvalue()
+        self.assertIn('exact pin: level=%s' % level, text)
+        self.assertNotIn('no exact pin for this level', text)
+        upper = PlacedTerminalSession(level=level.upper())
+        out = io.StringIO()
+        upper.print_atlas(out)
+        self.assertIn('exact pin: level=%s' % level, out.getvalue())
+
+    def test_atlas_missing_required_text_table_refuses_without_partial_output(self):
+        class MissingTable:
+            by_name = {}
+            entries = []
+
+            def read(self, member):
+                raise KeyError(member)
+
+        session = PlacedTerminalSession(sdb_pak=MissingTable())
+        code, text = _run(session, 'atlas\ninspect\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('Refused: atlas source read failed:', text)
+        self.assertIn('state unchanged.', text)
+        self.assertNotIn('Atlas (packaged sources', text)
+        self.assertIn('"current_owner": null', text)
+
+    def test_atlas_is_read_only_and_preserves_the_earned_owner(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        _run(session, '7629\n')
+        owner = session.hero_owner.current_owner
+        committed = json.loads(json.dumps(session.committed))
+        owners = {person: dict(rows) for person, rows
+                  in session.script_owners.items()}
+        code, text = _run(session, 'atlas\natlas\n')
+        self.assertEqual(code, 0)
+        self.assertIn('Current level: l10_1', text)
+        self.assertEqual(session.hero_owner.current_owner, owner)
+        self.assertEqual(session.committed, committed)
+        self.assertEqual(session.script_owners, owners)
+        self.assertIsNone(session.checkpoint_path)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

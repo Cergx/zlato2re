@@ -108,6 +108,48 @@ class PlacedTerminalSession(PlacedSession):
                      row['person_id'], row['display_name'],
                      row['dialogue_member']), file=stream)
 
+    def print_atlas(self, stream):
+        """Read-only packaged atlas: region names, separate level pins, context."""
+        import sound_map
+
+        if self.scripts is None:
+            raise ValueError('packaged atlas source archive unavailable')
+        if self.sdb is None:
+            from host_data import pak_data_dir
+            self.sdb = Pak(os.path.join(pak_data_dir(), 'sdb.pak'))
+        # Stage every fallible required read before publishing any atlas line.
+        regions = sound_map.load_region_names(self.scripts)
+        texts = sound_map.load_region_texts(
+            self.sdb, [sid for _x, _y, sid in regions])
+        pins = sound_map.load_locimages(self.scripts)
+        folded = self.level.lower()
+        exact = [pin for pin in pins if pin[0].lower() == folded]
+
+        print('Atlas (packaged sources; PORT_ONLY read-only, not a native map, '
+              'discovery or travel):', file=stream)
+        print('  region names: scripts\\globalmap\\region_names.scr '
+              '(id = the packaged string ID)', file=stream)
+        print('  region texts: sdb\\user_interface.sdb (exact keyed strings)',
+              file=stream)
+        print('  level pins: scripts\\globalmap\\pictures.scr locimage '
+              '(separate namespace; no region association)', file=stream)
+        print('Regions: %d packaged rows' % len(regions), file=stream)
+        for x, y, sid in regions:
+            print('  id=%d x=%d y=%d name=%s' % (sid, x, y, texts[sid]),
+                  file=stream)
+        print('Level pins: %d packaged rows' % len(pins), file=stream)
+        for level, x, y, image in pins:
+            print('  level=%s x=%d y=%d image=%s' % (level, x, y, image),
+                  file=stream)
+        print('Current level: %s' % self.level, file=stream)
+        if exact:
+            for level, x, y, image in exact:
+                print('  exact pin: level=%s x=%d y=%d image=%s'
+                      % (level, x, y, image), file=stream)
+        else:
+            print('  no exact pin for this level (exact case-insensitive '
+                  'identity only; no nearest or inferred match)', file=stream)
+
     # -- printing ----------------------------------------------------------
     def _print_page(self, stream):
         view = self.view
@@ -253,11 +295,14 @@ class PlacedTerminalSession(PlacedSession):
     def print_help(self, stream):
         print('Commands: a reply key shown on the page, open, dismiss, inspect, '
               'exits, travel <target-level>, speakers, speaker <x> <y>, inventory, '
-              'item <kind> <reference>, owners, restart, save, load <path>, help, '
-              'quit. EOF closes '
+              'item <kind> <reference>, owners, atlas, restart, save, load <path>, '
+              'help, quit. EOF closes '
               'the session.', file=stream)
         print('exits/travel use packaged WD_LoadArea edges; speaker publishes an '
               'exact placed person only at a closed boundary.', file=stream)
+        print('atlas is read-only: packaged region names plus separately keyed '
+              'level pins; it never maps a region to a level or changes travel.',
+              file=stream)
         print('inventory/item are read-only and show the live calculated Hero '
               'owner, never configured save counts; owners shows the ordered '
               'non-Hero moves this run applied.', file=stream)
@@ -421,6 +466,13 @@ class PlacedTerminalSession(PlacedSession):
                 continue
             if folded == 'owners':
                 self.print_owners(stdout)
+                continue
+            if folded == 'atlas':
+                try:
+                    self.print_atlas(stdout)
+                except (OSError, KeyError, ValueError, PakError) as exc:
+                    print('Refused: atlas source read failed: %s; state unchanged.'
+                          % exc, file=stdout)
                 continue
             if folded == 'inventory':
                 try:
