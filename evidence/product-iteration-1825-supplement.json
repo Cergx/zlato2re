@@ -1,0 +1,40 @@
+{
+  "iteration": 1825,
+  "cycle_id": "RE-C178",
+  "revision": 3,
+  "kind": "late finding: the session publishes a Hero reputation write that it does not commit",
+  "recorded_utc": "2026-11-07T21:58:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1825
+  },
+  "status": "REPORTED",
+  "measured": {
+    "method": "drive the REAL PlacedSession, not the stateless evaluator: PlacedSession(level='l13_1', target=(75, 99)); open(); choose(8739); choose(8747)",
+    "observed": {
+      "open": {"page": 8798, "replies": [8739, 8740, 8742, 8763]},
+      "after_choose_8739": {"page": 8745, "replies": [8762, 8747, 8748, 8752]},
+      "after_choose_8747": {
+        "accepted": true,
+        "kind": "placed_close",
+        "phrase_key": null,
+        "closed_view_person_parameters_set": [
+          {"command_id": 67108865, "effect": "set-person-parameter", "person": "Hero",
+           "parameter": "REPUTATION", "value": 45.0}
+        ]
+      }
+    },
+    "inconsistency": "PlacedSession._evaluate rebuilds REPUTATION from the configured save row 'slava' (47.0) on every evaluation, so the published write of 45.0 is not used by the next evaluation. The model publishes an effect it does not honour."
+  },
+  "consumer_observable_route": {
+    "claim": "the published write value is itself a consumer-visible artifact on an actually offered authored path, so carrying the committed value produces an observable distinction WITHOUT requiring any reputation-gated reader",
+    "assertion": "take the offered closing write twice: today both evaluations report 45.0 because each recomputes from the reset 47.0; with the committed value carried the second write would be computed from 45.0 and would report 43.0, then 41.0",
+    "why_this_matters": "it makes the cycle's acceptance reachable on the already-bound offered route, and it repairs exactly the baseline-reset gap the r1 review named as a candidate defect",
+    "not_claimed": "no authored reader observes the carried value; the reader-side continuity claim stays deferred"
+  },
+  "limits": [
+    "PORT_ONLY and calculated; no native actor or stat semantics.",
+    "This finding is recorded after the r3 closure review was dispatched; the review decides whether the cycle continues on it or closes with the inconsistency recorded as a defect.",
+    "No product change was made in this iteration."
+  ],
+  "desktop_required": false
+}
