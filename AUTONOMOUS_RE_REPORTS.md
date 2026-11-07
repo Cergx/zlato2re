@@ -113,3 +113,21 @@ Iteration1770 pinned the no-fuzzy atlas boundary; no behaviour change.
 
 **Limits.** No native map, discovery, route or travel claim; desktop remains paused.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1771, "iteration_id": "Iteration1771", "cycle_id": "RE-C170", "started_utc": "2026-11-07T07:45:13.256506+00:00"} -->
+
+<!-- re-report {"iteration": 1771, "iteration_id": "Iteration1771", "cycle_id": "RE-C170", "outcome": "partial", "body_sha256": "f71f9d3a2eec5bd9d8b3bb4cb27a96358c48a8db7f68f6afa8764cd355b4511e"} -->
+Iteration1771 replaced the misleading recovery claim with an honest sequence and extended neutrality to the whole live state; no behaviour change.
+
+**Recovery.** `test_atlas_fault_restores_the_exact_callable_and_retries_then_continues` fails the exact consumed edge (`session.sdb.read` for `sdb\user_interface.sdb`) through a wrapper that never self-repairs. The session prints the named refusal with owner and committed state unchanged. The edge is then restored to the **exact real callable** and identity-checked with `is`, after which the identical `atlas` command succeeds in the same session and authored continuation reaches page `7631` with no residual refusal.
+
+**Command-state neutrality.** The journey neutrality test now compares the **full** `_transition_snapshot` (checkpoint path excluded) between the plain and atlas sessions, alongside the already-required byte-identical checkpoints.
+
+**Verification.** `tests/test_placed_terminal.py` runs **65 tests OK**.
+
+**Suite status.** The full run remains at 11 of 80 files; the untouched corpus file `test_dialogue_placement.py` is the bottleneck. It is not claimed complete, and the prior review stated that suite incompletion alone does not block bounded acceptance.
+
+**Next.** 1772 is the interval's last start; the review then decides closure.
+
+**Limits.** No native map, discovery or travel claim; the injected failure remains a callable simulation inside a real ordinary session.
+<!-- /re-report -->

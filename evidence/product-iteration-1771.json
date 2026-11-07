@@ -1,0 +1,29 @@
+{
+  "iteration": 1771,
+  "cycle_id": "RE-C170",
+  "revision": 3,
+  "kind": "honest recovery sequence and full command-state neutrality",
+  "recorded_utc": "2026-11-07T07:49:45Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1771
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "recovery_test": "test_atlas_fault_restores_the_exact_callable_and_retries_then_continues now fails the exact consumed edge with a wrapper that never self-repairs, observes the named refusal and an unchanged owner/committed state, restores the edge to the EXACT real callable (identity-checked with `is`), then runs the identical atlas command in the same session and continues authored pages (7631) with no residual refusal",
+    "neutrality_test": "the journey neutrality test now also compares the FULL _transition_snapshot (checkpoint_path excluded) between the plain and atlas sessions, in addition to byte-identical checkpoints"
+  },
+  "measured": {
+    "focused_suite": "python -m unittest tests.test_placed_terminal -> 65 tests OK",
+    "full_suite": "still at 11 of 80 files in runs/iteration1770-c170-boundary/suite-1770.log; the untouched corpus file test_dialogue_placement.py is the bottleneck and the run is not claimed complete",
+    "previous_claim": "the earlier recovery assertion (restore after retry) is withdrawn and replaced by this sequence; see evidence/product-iteration-1769.json corrections"
+  },
+  "change_hashes": {
+    "tests/test_placed_terminal.py": "81c297e68c7b04e2f56a483ee043cad5794e290b63b7001fd49b41a32a323972"
+  },
+  "next_step": "interval 0/2 of r3 has one start left before the review by 1772; the review decides whether the corrected recovery and full-state neutrality close the cycle",
+  "desktop_required": false,
+  "limits": [
+    "No native map/discovery/travel claim; the injected failure remains a callable simulation inside a real ordinary session."
+  ]
+}

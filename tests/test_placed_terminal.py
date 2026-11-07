@@ -1408,12 +1408,12 @@ else:
                 out = io.StringIO()
                 code = session.run(stdin=io.StringIO(script), stdout=out)
                 self.assertEqual(code, 0)
-                return out.getvalue()
+                return session, out.getvalue()
 
             plain_path = os.path.join(base, 'plain.json')
             atlas_path = os.path.join(base, 'atlas.json')
-            plain = run(plain_path, journey)
-            atlas = run(atlas_path, with_atlas)
+            plain_session, plain = run(plain_path, journey)
+            atlas_session, atlas = run(atlas_path, with_atlas)
             self.assertNotIn('Atlas (packaged sources', plain)
             self.assertEqual(atlas.count('Atlas (packaged sources'), 12)
             self.assertIn('Current level: l10_2', atlas)
@@ -1425,6 +1425,11 @@ else:
                 atlas_bytes = stream.read()
             self.assertEqual(atlas_bytes, plain_bytes)
             self.assertGreater(len(plain_bytes), 0)
+            plain_state = _transition_snapshot(plain_session)
+            atlas_state = _transition_snapshot(atlas_session)
+            plain_state.pop('checkpoint_path', None)
+            atlas_state.pop('checkpoint_path', None)
+            self.assertEqual(atlas_state, plain_state)
         finally:
             shutil.rmtree(base, ignore_errors=True)
 
@@ -1465,14 +1470,15 @@ else:
         self.assertIn('Current level: l10_1', out.getvalue())
 
     def test_atlas_fault_restores_the_exact_callable_and_retries_then_continues(self):
-        import sound_map
-
-        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
         from host_data import pak_data_dir
         from pak_reader import Pak
+
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
         real = session.sdb or Pak(os.path.join(pak_data_dir(), 'sdb.pak'))
 
         class OneShot:
+            """Fails the exact consumed member and never repairs itself."""
+
             def __init__(self, base):
                 self.base = base
                 self.fail = True
@@ -1490,29 +1496,29 @@ else:
 
             def read(self, name):
                 if self.fail and name == r'sdb\user_interface.sdb':
-                    self.fail = False
                     raise KeyError(name)
                 return self.base.read(name)
 
         wrapper = OneShot(real)
         session.sdb = wrapper
-        saved_read = wrapper.read
-        out = io.StringIO()
-        code = session.run(stdin=io.StringIO('atlas\natlas\n7628\n7632\nquit\n'),
-                           stdout=out)
-        text = out.getvalue()
+        real_read = real.read
+        first = io.StringIO()
+        code = session.run(stdin=io.StringIO('atlas\ndismiss\n'), stdout=first)
         self.assertEqual(code, 0)
-        self.assertEqual(text.count('Refused: atlas source read failed'), 1)
-        self.assertIn(r'required global-map string table is missing', text)
-        self.assertEqual(text.count('Atlas (packaged sources'), 1)
-        # Exact consumed callable restored on the instance before the retry.
-        wrapper.read = saved_read
-        self.assertIs(session.sdb.read, saved_read)
-        self.assertIsNotNone(session.sdb.read(r'sdb\user_interface.sdb'))
-        # The same child keeps playing after the recovered read.
-        self.assertIn('Page 7631', text)
+        self.assertEqual(first.getvalue().count('Refused: atlas source read failed'), 1)
+        self.assertNotIn('Atlas (packaged sources', first.getvalue())
         self.assertIsNone(session.hero_owner)
-
+        self.assertEqual(session.committed, {})
+        # Restore the consumed edge to the exact real callable BEFORE the retry.
+        session.sdb.read = real_read
+        self.assertIs(session.sdb.read, real_read)
+        second = io.StringIO()
+        code = session.run(stdin=io.StringIO('atlas\n7628\n7632\n'), stdout=second)
+        text = second.getvalue()
+        self.assertEqual(code, 0)
+        self.assertEqual(text.count('Atlas (packaged sources'), 1)
+        self.assertIn('Page 7631', text)
+        self.assertNotIn('Refused: atlas source read failed', text)
 
     def test_atlas_marks_only_an_exact_pin_and_never_fuzzily_matches(self):
         from host_data import pak_data_dir
