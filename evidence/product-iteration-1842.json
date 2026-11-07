@@ -1,0 +1,56 @@
+{
+  "iteration": 1842,
+  "cycle_id": "RE-C181",
+  "revision": 1,
+  "kind": "ordinary-consumer proof of the retained-order diagnostic, with a real mutation",
+  "recorded_utc": "2026-11-08T04:00:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1842
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": "none in this iteration; it exercises the readout added in 1841 through the real terminal",
+  "measured": {
+    "fresh_run_identity": {
+      "directory": "runs/iteration1842-c181-retained-child",
+      "note": "a NEW directory; the accepted C180 run was never rerun or cleaned"
+    },
+    "ordinary_lifecycle_as_observed": [
+      {
+        "step": "with a current authored order",
+        "observed": "party prints the roster and the policy line; NO retained block"
+      },
+      {
+        "step": "after the authored removal 6645/900",
+        "observed": "members: (none), companions: 0, total including Hero: 1, then 'retained orders (noncurrent, inactive; NOT an active companion and NOT counted above):' and 'L2_1.P143_Zemfira: code=0 flag=1 active=no'"
+      },
+      {
+        "step": "restart",
+        "observed": "Restarted at l2_2_1 (110, 63); the checkpoint file untouched"
+      },
+      {
+        "step": "after restart",
+        "observed": "the roster is re-admitted and the policy reads code=None; NO retained block remains"
+      }
+    ],
+    "no_decision_claimed": "the retained block carries code, flag and active only; no 'decision=' appears for a noncurrent order",
+    "envelope": "exit 0, empty stderr, pins byte-stable (product/paks/saves/sink/harness/config), checkpoint 964 bytes, 0 child desktop attempts with a live after-run failing-sink control",
+    "verification": {
+      "verifier": "runs/iteration1842-c181-retained-child/verify.py",
+      "result": "11 checks passed, 0 failures"
+    },
+    "mutation": {
+      "first_attempt_was_a_no_op": "replacing the comprehension with '[] or [...]' changes nothing in Python, and the verifier correctly reported 0 failures; the mutation was rewritten rather than reinterpreted",
+      "real_mutation": "replaced the retained comprehension in party_readout with an empty list",
+      "result": "3 failures: retained_present_after_the_removal, roster_excludes_the_retained_order, no_decision_claimed_for_a_retained_order",
+      "restored": "byte-identical restoration, canonical run and verifier re-confirmed at 11/11, and the unit test still passes",
+      "artifact": "runs/iteration1842-c181-retained-child/mutation-drop-retained.json"
+    }
+  },
+  "limits": [
+    "Read-only diagnostics; nothing is cleared, migrated, activated or persisted.",
+    "No native AI/LIFE/target semantics for a retained order and no active-companion claim.",
+    "One mutation over the retained projection, not a campaign."
+  ],
+  "desktop_required": false
+}

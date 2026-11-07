@@ -32,3 +32,24 @@ No `decision=` line is printed for a retained order, because nothing is active �
 
 Limits: read-only diagnostics only — nothing is cleared, migrated, activated or persisted and the schema is untouched; no native AI/LIFE/target semantics are claimed for a retained order; the roster authority remains the packaged admission.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1842, "iteration_id": "Iteration1842", "cycle_id": "RE-C181", "started_utc": "2026-11-07T23:38:08.204543+00:00"} -->
+
+<!-- re-report {"iteration": 1842, "iteration_id": "Iteration1842", "cycle_id": "RE-C181", "outcome": "completed", "body_sha256": "978d4e90dd532c6568820867029414c0c05b5a78d39cc08a683d4c32784f871c"} -->
+Iteration 1842 proved the retained-order diagnostic through the real terminal, in a fresh run directory so the accepted C180 artifacts were never touched.
+
+**What the player sees, in order.** With a current authored order, `party` prints the roster and the policy line and **no** retained block. After the authored removal `6645`/`900` the roster reads `members: (none)`, `companions: 0`, `total including Hero: 1`, and then:
+
+```
+  retained orders (noncurrent, inactive; NOT an active companion and NOT counted above):
+    L2_1.P143_Zemfira: code=0 flag=1 active=no
+```
+
+No `decision=` appears for the retained order. After `restart` the roster is re-admitted, the policy reads `code=None`, and the retained block is gone — the order was discarded by the explicit action, not hidden by the readout.
+
+**Verification:** 11 checks, 0 failures, on a child with exit 0, empty stderr, byte-stable pins (product/paks/saves/sink/harness/config), a 964-byte checkpoint and **0** desktop attempts against a live after-run failing-sink control.
+
+**A mutation that first proved nothing.** I replaced the retained comprehension with `[] or [...]` — which is a no-op in Python — and the verifier dutifully reported 0 failures. Rather than reinterpret that as robustness, I rewrote the mutation to replace the comprehension with an empty list: **3 checks then failed** (`retained_present_after_the_removal`, `roster_excludes_the_retained_order`, `no_decision_claimed_for_a_retained_order`), the product was restored byte-identically, and the canonical run plus unit test reconfirmed 11/11 and OK.
+
+Limits: read-only diagnostics only; no native AI/LIFE/target semantics for a retained order and no active-companion claim; one mutation over the retained projection, not a campaign.
+<!-- /re-report -->
