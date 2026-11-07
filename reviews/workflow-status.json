@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C179",
+    "reason": "mandatory end-of-interval review with N4 consumed: the person-side loader route is bound end to end (scr_inv gate at 0x388 -> scripts\\inventory\\%s.inv -> handle at obj+0x10, released by slot 5), while the row projection, price, funds and debit order remain unbound",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
