@@ -1,0 +1,82 @@
+{
+  "iteration": 1830,
+  "cycle_id": "RE-C179",
+  "revision": 2,
+  "kind": "vtable and class resolved: the inventory container, its load method and its four row arrays",
+  "recorded_utc": "2026-11-07T22:55:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1830
+  },
+  "status": "REPORTED",
+  "outcome": "research-only",
+  "method": "bounded read of the authoritative Server.dll PE image plus Ghidra headless queries on the analysed project srv_p3 (GlobalDataRefs, DispatchDump, CallersOf)",
+  "measured": {
+    "vtable": {
+      "base": "0x1408f530",
+      "section": ".data1 at file offset 0x83534",
+      "entries": [
+        {"offset": -4, "target": "0x1402335c"},
+        {"offset": 0, "slot_index": 1, "target": "0x140233d4", "is_our_constructor_reference": true},
+        {"offset": 4, "slot_index": 2, "target": "0x14019784"},
+        {"offset": 8, "slot_index": 3, "target": "0x1401977c"},
+        {"offset": 12, "slot_index": 4, "target": "0x1402382c"},
+        {"offset": 16, "slot_index": 5, "target": "0x14023e44"},
+        {"offset": 20, "slot_index": 6, "target": "0x14023aa0"},
+        {"offset": 24, "slot_index": 7, "target": "0x1401977c"},
+        {"offset": 28, "slot_index": 8, "target": "0x1401977c"},
+        {"offset": 32, "slot_index": 9, "target": "0x1401977c"},
+        {"offset": 36, "slot_index": 10, "target": "0x14023f94"}
+      ],
+      "boundary_evidence": "immediately before the first entry the image holds an MSVC exception-scope table pattern (address/count pairs 0x140754cd/0, 0x140754a0/1, 0x140754af/2, 0x140754be at -32..-8) preceded by the exception signature 0x19930520 at -68, and immediately after the last entry at +40 the bytes are ASCII ('%s\\\\scripts%s...'), so the table is bounded on both sides by non-pointer data",
+      "slot_index_of_140233d4": 1,
+      "shared_default_implementation": "0x1401977c occupies slots 3, 7, 8 and 9"
+    },
+    "install_sites": {
+      "references_to_vtable_base": 2,
+      "sites": [
+        {"function": "FUN_14023e74", "instruction": "14023e7e MOV dword ptr [EBX],0x1408f530", "role": "constructor"},
+        {"function": "FUN_14023ee0", "instruction": "14023f29 MOV dword ptr [ECX],0x1408f530", "role": "destructor"}
+      ]
+    },
+    "object_layout": {
+      "constructor": "FUN_14023e74(undefined4 *param_1)",
+      "constructor_body_meaning": "calls FUN_1405cb04(param_1) as the base-class construct, installs the vtable, then zeroes named members",
+      "members_zeroed": [
+        {"index": "0x56..0x59", "offsets": "0x158..0x164", "note": "FOUR pointer members, later freed by the destructor"},
+        {"index": "0x5a, 0x5b, 0x5d", "offsets": "0x168, 0x16c, 0x174"},
+        {"index": "0x5e", "offset": "0x178", "width": "byte"},
+        {"index": "0x9f, 0xa0", "offsets": "0x27c, 0x280"},
+        {"index": "0xe2", "offset": "0x388", "note": "the per-object inventory STEM field that prior evidence names"},
+        {"index": "0x123, 0x124", "offsets": "0x48c, 0x490", "note": "0x490 is the GATE field prior evidence names"}
+      ],
+      "destructor": "FUN_14023ee0(undefined4 *param_1)",
+      "destructor_body_meaning": "installs the vtable, iterates i in 0..3 freeing param_1[i+0x56] and clearing it, then calls FUN_1405cb6c(param_1)",
+      "corroboration": "prior evidence recorded that the load site uses [obj+0x388] as an inventory-stem field and is gated by [obj+0x490]; this constructor is the code that zeroes exactly those two members, so the field roles now have a producer rather than only a consumer"
+    },
+    "load_method": {
+      "slot": 1,
+      "function": "FUN_140233d4",
+      "relationship_corrected": "0x14023718, the address prior evidence called 'the load site', lies INSIDE FUN_140233d4 — so the sprintf/load/store sequence is the body of the class's own load method (vtable slot 1), not an unrelated helper",
+      "resource_loader": "FUN_140489ec(void *this, byte *param_1)",
+      "loader_shape": [
+        "returns (undefined**)0xffffffff when param_1 is null",
+        "resolves the container through FUN_1404bc04((int)this) and returns -1 when that fails",
+        "otherwise continues to build a handle (body read truncated at the resolution step in this bounded query)"
+      ],
+      "reading": "FUN_140489ec is the generic named-resource container loader; slot 1 builds the packaged path, calls it, and stores the returned handle at [obj+0x10], which is the loader-handle route r2 named"
+    }
+  },
+  "next_precise_hop": {
+    "question": "which method of this same class turns the loaded container into the four arrays at 0x158..0x164, and which one answers offer/price queries",
+    "candidate_slots": ["4: 0x1402382c", "5: 0x14023e44", "6: 0x14023aa0", "10: 0x14023f94"],
+    "rationale": "the four 0x158..0x164 members are freed by the destructor as pointers, so some method allocates and fills them from the loaded container; the availability/quantity/price reader must consume them, which is the edge C179 still needs"
+  },
+  "limits": [
+    "Static only; no runtime tracing and no native parity claim.",
+    "The vtable boundary is established from surrounding non-pointer data and the exception signature, not from an emitted RTTI record.",
+    "FUN_140489ec was read only to its first resolution branch; its further body is not characterised here.",
+    "Nothing was implemented and no row was made buyable; the floor stays 116."
+  ],
+  "change_hashes": {},
+  "desktop_required": false
+}

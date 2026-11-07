@@ -73,3 +73,21 @@ The route is therefore redirected, not exhausted. Availability, quantity, price 
 
 Limits: static queries only, no runtime tracing; a zero reference count reflects Ghidra attribution on a stripped binary rather than a proof of unreachability; no native parity or price semantics claimed.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1830, "iteration_id": "Iteration1830", "cycle_id": "RE-C179", "started_utc": "2026-11-07T22:22:50.021649+00:00"} -->
+
+<!-- re-report {"iteration": 1830, "iteration_id": "Iteration1830", "cycle_id": "RE-C179", "outcome": "research-only", "body_sha256": "01a0bef7e8ad12541623fc1c8f2be39b9b8c114f580e7380912333ff619f9df3"} -->
+Iteration 1830 resolved the vtable and the class behind the loader-handle route, so the missing edge is now a named set of methods rather than a search direction.
+
+**The vtable.** `0x1408f530` is the table base in `.data1` at file offset `0x83534`, and it holds eleven entries: `0x1402335c`, **`0x140233d4`** at **slot 1**, `0x14019784`, `0x1401977c`, `0x1402382c`, `0x14023e44`, `0x14023aa0`, then `0x1401977c` three more times, and `0x14023f94`. The table is bounded on both sides by non-pointer data — before it sits an MSVC exception-scope table (address/count pairs `0x140754cd/0`, `0x140754a0/1`, `0x140754af/2`) preceded by the exception signature `0x19930520`, and after it the bytes are ASCII. `0x1401977c` is a shared default occupying four slots.
+
+**Two install sites only.** `FUN_14023e74` at `14023e7e` (`MOV [EBX],0x1408f530`) is the constructor; `FUN_14023ee0` at `14023f29` (`MOV [ECX],0x1408f530`) is the destructor, which also frees four pointer members at `0x158..0x164` and calls `FUN_1405cb6c`.
+
+**The object is the inventory container, and its fields now have a producer.** The constructor calls `FUN_1405cb04`, installs the vtable, then zeroes members at `0x158..0x164` (four pointers), `0x168/0x16c/0x174`, `0x178`, `0x27c/0x280`, **`0x388`** and **`0x48c/0x490`**. Prior evidence knew `[obj+0x388]` as the per-object inventory-stem field and `[obj+0x490]` as its gate; this is the code that zeroes exactly those two, so the field roles gain a producer rather than only a consumer.
+
+**A relationship is corrected.** `0x14023718` — the address earlier notes called "the load site" — lies **inside `FUN_140233d4`**, which is this class's own **slot 1**. So the path-build, `FUN_140489ec` call and handle store at `[obj+0x10]` are the body of the class's load method, not an unrelated helper. `FUN_140489ec(void*, byte*)` is the generic named-resource container loader: it returns `-1` for a null name and resolves through `FUN_1404bc04`.
+
+**Next precise hop.** The four `0x158..0x164` members are freed as pointers, so some method of this class allocates and fills them from the loaded container, and the availability/quantity/price reader must consume them. The candidate slots are 4 (`0x1402382c`), 5 (`0x14023e44`), 6 (`0x14023aa0`) and 10 (`0x14023f94`) — a bounded set, not a census.
+
+Limits: static only; the vtable boundary comes from surrounding non-pointer data and the exception signature rather than from emitted RTTI; `FUN_140489ec` was read only to its first resolution branch; nothing was implemented, no row is buyable, and the floor stays 116.
+<!-- /re-report -->
