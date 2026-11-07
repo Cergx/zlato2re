@@ -1,0 +1,136 @@
+{
+  "iteration": 1820,
+  "cycle_id": "RE-C176",
+  "revision": 6,
+  "kind": "actual ally builder fixture, both reached failure edges, and one path-keyed consumer file population",
+  "recorded_utc": "2026-11-07T18:20:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1820
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "tests": [
+      "test_ally_only_entry_and_no_page_effects_install (rewritten: real placed_dialogue_page fixture, entry and no-page shapes, no _evaluate replacement)",
+      "test_entry_publication_refusal_restores_the_callable_and_installs_once (new)",
+      "test_no_page_retirement_refusal_restores_receive_and_installs_once (new)"
+    ],
+    "floor": "test_placed_terminal 111 -> 113",
+    "session": "no product source change; the fixtures drive the existing builder, predicates and transaction edges"
+  },
+  "measured": {
+    "builder_fixture": {
+      "shape": "placed_dialogue.placed_dialogue_page patched to return a raw page dict: phrase_key plus ONE real RS_ALLY_CMD command; every other effect family empty",
+      "entry": "phrase_key 4512 published through the real placed_person_entry/open_placed_dialogue/view_effects/placed_dialogue_view/_publish/open",
+      "no_page": "phrase_key None becomes placed_close and installs code0/flag1/NO_POLICY/FLEE",
+      "provenance": "synthetic API-shape fixture; not a packaged page and no native claim",
+      "path": "tests/test_placed_terminal.py"
+    },
+    "predicate_sensitivity": {
+      "method": "in-memory removal of the single `or effects['ally_policy_commands']` disjunct in replay/placed_dialogue.py; the repository file was never written",
+      "green_before": "1 test OK",
+      "mutant": "FAILED: AssertionError 'closed_without_page' != 'placed_close' at the no-page kind assertion",
+      "green_after": "1 test OK",
+      "source_sha256_before_after": "2ab5e6087dbc0cd1ecdb2b200ab837ec5fec2e94226c476586b4b35fbcf25468",
+      "artifact": "runs/iteration1820-c176-predicate-proof-v2.json"
+    },
+    "failure_edges": {
+      "entry_publication": "session.publish faulted once; the real _publish converts it to PlacedSessionRefused('publication failed: ...'); whole transition snapshot equal; one private policy preparation, none installed; exact callable restored by identity before the identical open() retry; exactly one committed install",
+      "no_page_retirement": "only DialoguePresentation.receive faulted to return REJECTED_CLEAR; the real _retire raises 'retirement did not clear the presentation'; whole snapshot equal; exact class callable restored by identity before the identical retry; exactly one committed install",
+      "install_count": "counted through the real placed_session.apply_policy_command: 2 preparations (one refused, one accepted) and only the accepted state/result installed"
+    },
+    "joined_child": {
+      "pid": 5372,
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "proof_rows": 69,
+      "evaluations": 17,
+      "module_rows": 144,
+      "route": "dismiss, save, party, open, 4391, 4462 (fault), 4462 (restored retry), party, `party extra`, party, 568, open, 4391, 4443, party, 568, open, 6645, 900, party, save (refused), restart, party, 4391, 4462, party, quit",
+      "stored_reads": [
+        {},
+        {"L2_1.P143_Zemfira": 0},
+        {"L2_1.P143_Zemfira": 0},
+        {"L2_1.P143_Zemfira": 1},
+        {"L2_1.P143_Zemfira": 1},
+        {},
+        {"L2_1.P143_Zemfira": 0}
+      ],
+      "removal_read": "empty roster with stored noncurrent code1 and party_result 3.0",
+      "malformed_pair": "`party extra` refused with 'party takes no arguments'; the immediately following command-before snapshot and file population equal the malformed command's",
+      "fault_chronology_zero_based": [14, 16, 18, 17],
+      "fault_chronology_note": "first 4462 baseline 14 < publication-refused 16 < retry command-before 17 < restoration 18: the retry line is read, then the exact callable is restored inside that same read boundary, and the product parses the line afterwards",
+      "completion_boundary": "the next real command read after the restoration sees exactly one publication and the installed order {L2_1.P143_Zemfira: 0} / flag 1"
+    },
+    "file_population": {
+      "declared": ["C:\\re\\zlato2re\\runs\\iteration1820-c176-complete-pairs\\state.sav.json"],
+      "requested_save_targets": [
+        {"tag": "save-written", "requested_target": null, "requested_resolved": ["C:\\re\\zlato2re\\runs\\iteration1820-c176-complete-pairs\\state.sav.json"]},
+        {"tag": "save-refused", "requested_target": null, "requested_resolved": ["C:\\re\\zlato2re\\runs\\iteration1820-c176-complete-pairs\\state.sav.json"]}
+      ],
+      "baseline_save": {"exists": true, "bytes": 964, "sha256": "0c7f284d50240743ee91fa76127623d2a925dbd3bfbe58ba472b63dde452168f"},
+      "save_refusal": "files_before == files_after == files; 964 bytes retained",
+      "restart": "files_before == files_after == files; 964 bytes and the same adopted path retained",
+      "coverage": "the same population object is keyed by resolved absolute path on every command-before, publication-refused, restored-at-command-read, party-read, save-written, save-refused, restart and exit row"
+    },
+    "desktop_abstention": {
+      "child_attempts": 0,
+      "child_log": "absent (never created)",
+      "after_run_positive_control": "the C163 failing sink fired for SetCursorPos in a separate process (1 attempt recorded, exit 0), so the empty child log is a working-sink statement rather than a dead one",
+      "environment": "ATOMIC_DESKTOP_LOG was NOT inherited from the parent shell; it is now set explicitly to this run's file",
+      "limit": "this is not an OS-wide I/O or blanket desktop audit"
+    },
+    "pins": {
+      "files": 84,
+      "groups": ["product_sources", "paks", "saves", "sinks", "config", "observer"],
+      "stability": "all six groups equal before/after"
+    },
+    "controls": {
+      "after_run_guard": "guarded, one independent attempt, recorded",
+      "inherited": "the eleven identity-matched control cases and their raw streams from the retained C163 run are unchanged by this iteration"
+    },
+    "verifier": {
+      "path": "runs/iteration1820-c176-complete-pairs/verify.py",
+      "ok": true,
+      "failures": [],
+      "falsification": {
+        "cases": 8,
+        "all_rejected_by_targeted_check": true,
+        "checks": {
+          "flipped-checkpoint": "file_current",
+          "faulted-restoration": "restored_identity",
+          "missing-malformed-pair": "malformed_once + malformed_pair_present",
+          "missing-file-object": "files_keyed:party-read",
+          "wrong-refused-baseline": "fault_true_baseline",
+          "save-target-not-none": "save_targets_explicit_none",
+          "dead-after-run-guard": "after_run_guard_fires",
+          "mutated-read-state": "read_stored"
+        },
+        "artifact": "runs/iteration1820-c176-verifier-negatives/negatives.json"
+      }
+    },
+    "focused_suite": "seven selected ally-order regressions: 7 tests OK, 0 skipped, source digests unchanged (runs/iteration1820-c176-focused.json)"
+  },
+  "change_hashes": {
+    "tests/test_placed_terminal.py": "b9a7d7220f5bb74d48c4f183e4fa7b3cdcf320bacf5748c3db046d4b1555513c",
+    "tests/run_all.py": "e2198939986df99dc6d6c1b0266158a634f5862431c9e628bedc08008262a63e",
+    "replay/placed_dialogue.py": "2ab5e6087dbc0cd1ecdb2b200ab837ec5fec2e94226c476586b4b35fbcf25468",
+    "replay/placed_session.py": "babf0a1e24b6984fcb97bf524c4cb9b01a1d4646be4606dfb1998c154c183287",
+    "runs/iteration1820-c176-complete-pairs/observe/sitecustomize.py": "2cb070d047ae74f8387c1e8aa4c19452cec6f51f815a6cd9778680d0399f3c6c",
+    "runs/iteration1820-c176-complete-pairs/run.py": "d32bd66a71afbf1969e9fd977f163766e24dd040713c0c229494811cdd90bc5a",
+    "runs/iteration1820-c176-complete-pairs/verify.py": "cb4640475c636c108e53a1c2c04c091b2055b006f6c65db7e1d5605d19b9f6c0",
+    "runs/iteration1820-c176-complete-pairs/manifest.json": "0979c17ca06e2bc9713b819e489ae8558b117b0e94b6ef5053b5faa30f8254c9",
+    "runs/iteration1820-c176-complete-pairs/verify.json": "7148e7a16d7b8647c2afb5921c75685aa504cfb684f3551a48f7d0d326a8916d",
+    "runs/iteration1820-c176-complete-pairs/state.sav.json": "0c7f284d50240743ee91fa76127623d2a925dbd3bfbe58ba472b63dde452168f",
+    "runs/iteration1820-c176-predicate-proof-v2.json": "abe115fdfac629c333531674ed7c40f3ef06fd03daf55cdf96c25a8a4bb09f76",
+    "runs/iteration1820-c176-focused.json": "900d1861fe4fc2ef675faa7d81d5ba5d380fc99c6e657d935afff473601c3ba7",
+    "runs/iteration1820-c176-verifier-negatives/negatives.json": "9f4fa11fe6fe2c6d076b4b4d7994a3fdf769b50c60897e88a3689f8003130bb4"
+  },
+  "next_step": "achieved outcome for groups 1/3: actual builder and both failure edges now exercised, one path-keyed population joined to one consumer; request the early review",
+  "desktop_required": false,
+  "limits": [
+    "PORT_ONLY: the builder fixture is synthetic API shape, not a packaged page; no native admission, actor, AI, combat, target/LIFE or save-parity claim.",
+    "The no-page branch remains API-shape coverage; the withdrawn six-level search is not replaced by a new negative search in this iteration.",
+    "The desktop abstention is the failing-sink form (zero child attempts plus a live positive control), not an OS-wide I/O audit."
+  ]
+}

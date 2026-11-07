@@ -95,3 +95,19 @@ Iteration1819 closed the r4 asks.
 <!-- /re-report -->
 
 <!-- re-start {"iteration": 1820, "iteration_id": "Iteration1820", "cycle_id": "RE-C176", "started_utc": "2026-11-07T16:09:37.643831+00:00"} -->
+
+<!-- re-report {"iteration": 1820, "iteration_id": "Iteration1820", "cycle_id": "RE-C176", "outcome": "partial", "body_sha256": "0b03a809e724df510c214d938e09caa435fd21e14e4ffad1389aaefa8390c890"} -->
+Iteration1820 closed the r5 asks.
+
+**Actual builder.** The ally-only test no longer replaces `_evaluate`: it patches only `placed_dialogue.placed_dialogue_page` with a raw API page (phrase_key plus ONE real `RS_ALLY_CMD`, every other effect family empty), so the real entry publication and no-page close builders run. Removing, in memory only, the single `ally_policy_commands` presence disjunct turns the close into `closed_without_page` — retained red/green.
+
+**Reached edges.** Entry publication (fault inside the real `_publish`) and no-page retirement (only `DialoguePresentation.receive` rejects the clear inside the real `_retire`) each raise the named refusal, leave the whole transition snapshot equal, restore the EXACT callable by identity before the identical retry, and install exactly once (counted through the real `apply_policy_command`).
+
+**Joined consumer.** Child5372 exits 0 with empty stderr over the unchanged route plus `party extra`. The declared file population is the resolved checkpoint path, keyed `{path: {exists, bytes, sha256}}` on every command-before, fault, restoration, read, Save, Restart and exit row; Save refusal and Restart both leave the same 964-byte file; the requested Save target is explicit `null`. Zero child desktop attempts with a live after-run failing-sink control.
+
+Floor 111→113; seven focused tests OK; the independent verifier passes and eight isolated mutations are each rejected by their targeted check.
+
+**Next.** Achieved outcome: the early review decides the disposition.
+
+**Limits.** PORT_ONLY; the fixture is API shape, not a packaged page; no native admission/AI/combat/save-parity claim; the no-page branch stays API-shape coverage.
+<!-- /re-report -->
