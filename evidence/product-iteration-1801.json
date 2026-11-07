@@ -1,0 +1,125 @@
+{
+  "iteration": 1801,
+  "cycle_id": "RE-C173",
+  "revision": 3,
+  "kind": "exact callable restored at the command-read boundary before the identical retry is parsed; full-route pak input trace with per-member digests",
+  "recorded_utc": "2026-11-07T12:50:26Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1801
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "measured": {
+    "child": {
+      "pid": 3004,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-m",
+        "replay.placed_terminal",
+        "--level",
+        "l10_1",
+        "--x",
+        "210",
+        "--y",
+        "125"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "environment": {
+        "PYTHONPATH": "C:\\re\\zlato2re\\runs\\iteration1801-c173-readrestore\\observe",
+        "CLI_MODULES_LOG": "C:\\re\\zlato2re\\runs\\iteration1801-c173-readrestore\\modules.json",
+        "CLI_RESOURCES_LOG": "C:\\re\\zlato2re\\runs\\iteration1801-c173-readrestore\\resources.json",
+        "CLI_INPUTS_LOG": "C:\\re\\zlato2re\\runs\\iteration1801-c173-readrestore\\inputs.json",
+        "CLI_PROOF_LOG": "C:\\re\\zlato2re\\runs\\iteration1801-c173-readrestore\\proof.jsonl",
+        "CLI_FAULT_PAGE": "7750",
+        "ATOMIC_DESKTOP_LOG": "C:\\re\\zlato2re\\runs\\iteration1801-c173-readrestore\\attempts.log"
+      },
+      "stdin": {
+        "bytes": 175,
+        "sha256": "fb8ce6b5da966ccbf4a18765fb194cb5b2943a0949f7427dd05db24802e6c453"
+      },
+      "stdout": {
+        "bytes": 6609,
+        "sha256": "58c6babb4d3b2a27bfdeab302aa744466dded5313f101eaf7b579cbd9f75af81"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "attempt_log_created": false,
+      "checkpoint_files": []
+    },
+    "refusals": {
+      "bare_choose": "use choose <n> for a displayed current-page choice",
+      "forms": [
+        "'0'",
+        "'-1'",
+        "'99'",
+        "'x'",
+        "None",
+        "'1'"
+      ]
+    },
+    "fault": {
+      "error": "publication failed: injected ordinal publication failure",
+      "armed_original": "<function present_placed_dialogue at 0x00000139CB811F80>",
+      "armed_failing": "<function observed_publish.<locals>.failing at 0x00000139E3FB2700>",
+      "refused_equals_nested_boundary": true
+    },
+    "restore_at_command_read": {
+      "command": "choose 1",
+      "restored_identity": true,
+      "snapshot_equals_refused": true,
+      "note": "the boundary wrapper restores session.publish in readline BEFORE the line is returned to the product loop, so parsing/evaluation of the retry token happens after restoration"
+    },
+    "route": {
+      "pages": [
+        7807,
+        8390,
+        7741,
+        7750,
+        7748
+      ],
+      "money_995": 1,
+      "agent_effect_once": true,
+      "exit_zero": true,
+      "stderr_bytes": 0
+    },
+    "inputs": {
+      "pak_reads": 1486,
+      "distinct_paks": [
+        "C:\\re\\zlato2game\\Data\\items.pak",
+        "C:\\re\\zlato2game\\Data\\levels.pak",
+        "C:\\re\\zlato2game\\Data\\scripts.pak",
+        "C:\\re\\zlato2game\\Data\\sdb.pak"
+      ],
+      "root": "authoritative Data pak files (read-only), per-member sha256"
+    },
+    "identity": {
+      "modules_with_path_and_sha256": 120,
+      "project_modules": 0,
+      "observer": {
+        "bytes": 9987,
+        "sha256": "bc0b6aed0979d237895308197b46293128c35e781a7336bd75bafb7f09d64e05"
+      },
+      "sink": {
+        "bytes": 1235,
+        "sha256": "75c015dcaa9aba260544a9ed00a432389114706e1725855b810f703b7246b7f0"
+      },
+      "sink_installed": true
+    }
+  },
+  "change_hashes": {
+    "runs/iteration1801-c173-readrestore/observe/sitecustomize.py": "bc0b6aed0979d237895308197b46293128c35e781a7336bd75bafb7f09d64e05",
+    "runs/iteration1801-c173-readrestore/run.py": "7272d47971e24d3913083600c8e249d4d1c0b41636b458e087fcd005ff46c198",
+    "runs/iteration1801-c173-readrestore/manifest.json": "224974cc4bb24b8d48805e238a3121324ee542408e0d4dbfb1692d8eeda6bb52",
+    "runs/iteration1801-c173-readrestore/inputs.json": "8782d45aefd01347e193dc9843b7cbcfea9154e2d94760437911245f67ec56d3",
+    "runs/iteration1801-c173-readrestore/child.out": "58c6babb4d3b2a27bfdeab302aa744466dded5313f101eaf7b579cbd9f75af81"
+  },
+  "next_step": "1802 verifies the full-route input trace and hash join independently; review by 1804",
+  "desktop_required": false,
+  "limits": [
+    "The observer restores the exact callable at the stdin readline boundary; the fault is harness-injected into the real product _publish. The pak trace records actual bytes read from the immutable product archives."
+  ]
+}

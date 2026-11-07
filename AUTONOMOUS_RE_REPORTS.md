@@ -103,3 +103,19 @@ Iteration1800 extended the recovery proof to the agent page, whose retry carries
 
 **Limits.** Fault injection and observation are harness-side; the refusal is reached inside the real product `_publish` at the agent page, and the exact callable is reinstated before the retry.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1801, "iteration_id": "Iteration1801", "cycle_id": "RE-C173", "started_utc": "2026-11-07T12:49:08.879910+00:00"} -->
+
+<!-- re-report {"iteration": 1801, "iteration_id": "Iteration1801", "cycle_id": "RE-C173", "outcome": "partial", "body_sha256": "5119013e278f0e4cb9199e0e5f0ade3e0bb6d8102a0b48dd3dc7bf6086a358ec"} -->
+Iteration1801 repaired the remaining observer edge and ran one joined ordinary route.
+
+**Restoration boundary.** The exact callable is now restored in the stdin `readline` boundary **before** the identical retry token is returned to the product loop, so the retry's parsing and evaluation happen after restoration (`restored-at-command-read`, command `choose 1`, `restored_identity=True`, snapshot equal to the refused object).
+
+**Route.** Refusals for bare `choose`, 0, -1, 99 and `x` leave state unchanged; commander 7807→8390 (money 1000); travel/speaker; the agent-page publication refusal; the identical retry publishes 7750 with money **995 once** and the agent effect once; continuation to 7744/7748. Exit 0, empty stderr, sink installed, no attempt log, no checkpoint files.
+
+**Full-route inputs.** The pak trace records **1,486 member reads with per-member sha256** across items/levels/scripts/sdb, replacing the earlier initial-page-only subset.
+
+**Next.** 1802 verifies this trace and the hash join independently; review by 1804.
+
+**Limits.** The fault is harness-injected into the real product `_publish`; the pak trace records actual bytes read from the immutable product archives.
+<!-- /re-report -->
