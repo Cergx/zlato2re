@@ -1,0 +1,40 @@
+{
+  "iteration": 1790,
+  "cycle_id": "RE-C172",
+  "revision": 2,
+  "kind": "journey branch load adoption and byte-preserving Save As from the loaded path",
+  "recorded_utc": "2026-11-07T11:11:01Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1790
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "test": "test_load_b_adopts_its_path_and_save_as_preserves_the_branch: load of the journey branch adopts its path, Save As writes byte-identical content, bare save keeps using the new path, level/ledger are restored and the original files stay byte-identical",
+    "floor": "test_placed_terminal 88 -> 89"
+  },
+  "measured": {
+    "cli": {
+      "exit": 0,
+      "resumed": "B",
+      "save_as_bytes": 2056,
+      "save_as_sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9",
+      "equals_B": true,
+      "bare_save_adopts": "E",
+      "refusals": 0,
+      "stderr_bytes": 0
+    },
+    "B_unchanged": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9",
+    "focused_suite": "tests/test_placed_terminal.py 89 tests OK"
+  },
+  "change_hashes": {
+    "tests/test_placed_terminal.py": "2a35aa6c6afee74e3ca87a2ae0932fd684d7109e1b191e299e7ec3e2f5e15099",
+    "tests/run_all.py": "e7b6fae9a9bc9e5788f655772ac8fe0dd5e32c46cf4f9080439238334b489939",
+    "runs/iteration1790-c172-loadadopt/route.out": "8e2cdef8b771f2999cdc28ffc36bbcc58825ff169cc089ce916c82edcea10417"
+  },
+  "next_step": "the interval is 3/3 spent; the review by 1790 decides the disposition",
+  "desktop_required": false,
+  "limits": [
+    "PORT_ONLY journey profile; no native save or world claim."
+  ]
+}

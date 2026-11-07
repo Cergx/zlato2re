@@ -91,3 +91,17 @@ Iteration1789 completed canonical attribution for the ordinary CLI writer child;
 
 **Limits.** The module observer is an atexit `sitecustomize` that only records loaded modules; the ordinary CLI cannot be fault-injected without modifying product code, so the atomic writer-failure proof remains the product-API child driven by the same ordinary loop.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1790, "iteration_id": "Iteration1790", "cycle_id": "RE-C172", "started_utc": "2026-11-07T11:06:39.456676+00:00"} -->
+
+<!-- re-report {"iteration": 1790, "iteration_id": "Iteration1790", "cycle_id": "RE-C172", "outcome": "partial", "body_sha256": "9cd72062730838959f84143b34691b6684b4afb238eb1fab5462ebbfb0745cef"} -->
+Iteration1790 pinned journey-branch load adoption; the r2 interval is now 3/3 spent.
+
+**Behavior.** An ordinary CLI reader loaded **B**, wrote **E = 2056 bytes byte-identical to B** via Save As, and bare `save` kept using E. B stayed byte-unchanged, the reader is at `l10_2` with the agent ledger restored, and the run had zero refusals and empty stderr (`runs/iteration1790-c172-loadadopt`).
+
+**Verification.** `tests/test_placed_terminal.py` runs **89 tests OK** (floor 88→89), including the journey load-adoption regression.
+
+**Next.** The r2 interval is 3/3 spent; the mandatory review is due and must decide extend, revise or close.
+
+**Limits.** PORT_ONLY journey profile; no native save or world claim.
+<!-- /re-report -->

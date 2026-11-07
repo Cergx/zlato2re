@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C172",
+    "reason": "interval 3/3 of RE-C172 r2: same-writer A/B loads, immediate pairs, ordinary-CLI module/source attribution and journey load adoption are evidenced; extend, revise or close",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
