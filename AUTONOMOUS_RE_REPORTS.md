@@ -1,12 +1,12 @@
-<!-- re-reports {"cycle_id":"RE-C180","revision":2,"review_baseline":1838,"N":2} -->
+<!-- re-reports {"cycle_id":"RE-C180","revision":3,"review_baseline":1839,"N":2} -->
 
 # Active autonomous RE iteration reports
 
-RE-C180r2/G5/N2; baseline1835/review1838; cycle3/10, interval0/2, next1839/review by1840. Same Load-admission outcome and four original acceptance groups; all COMPLETED1836–1838 canonical starts/reports below preserved, including BOTH recorded_late1837/1838. R1 reproduced/fixed the guard and delivered the ordinary lifecycle. Full acceptance remains false: observer follows Restart's abandoned sibling, so post-discard equal snapshots do NOT prove live fault atomicity; observer/both-sink/selected-env/derived-input envelope incomplete. See reviews/review-RE-C180-r1.md. Append factual corrections without rewriting canonical reports.
+RE-C180r3/G5/N2; baseline1835/review1839; cycle4/10, interval0/2, next1840/review by1841. Same Load-admission outcome and four original acceptance groups; all COMPLETED1836–1839 canonical starts/reports below preserved, including BOTH recorded_late1837/1838. R2 repaired the live receiver and finite identity/env/derived-input gaps. Full acceptance remains false: rows/counts/last_clear_header/trade_preview and structural sets still omitted; current/noncurrent pair equality not asserted; cited observer-mutations.json absent. See reviews/review-RE-C180-r2.md. Append corrections without rewriting canonical reports.
 
 C179 genuinely CLOSED PARTIAL finalr3: all ten research-only1826–1835 starts/reports archived VERBATIM under reviews/archive/RE-C179/; cycle10/10, final interval3/3, zero unused starts. Useful reported person/resource/manager-id acquisition, no buyable row/price/funds/paired transaction/product; all four original groups unmet. 1832-supplement corrects person-table base+4. 1835's own entries put CODE at1409203c and ASCII at14092040; direct-message/two-interface conclusion and overlapping table extents remain unproved. Preserve canonical evidence and append qualifications. Desktop pause is not demonstrated static impossibility; PARTIAL, not BLOCKED.
 
-Parent verifies authentic bridge and ready reviews/transitions/RE-C180-r1-to-r2.json via verify-revision, aligns sole STATE/NEXT, applies revise (NOT activate). No cycle close, REPORTS reset or reporter; C179 reporting acknowledged. Next joined work binds passive proof to actual live run receiver, asserts meaningful resumed/order transitions and whole finite immediate pairs, and completes original finite envelope. Begin BEFORE work. Preserve all history/lessons/deferred verdicts. BACKGROUND ONLY; desktop terminally paused; STOP/mode/pause/owner/roles/authorization unchanged. No user-only prerequisite; project incomplete; optimization UNMEASURED.
+Parent verifies authentic bridge and ready reviews/transitions/RE-C180-r2-to-r3.json via verify-revision, aligns sole STATE/NEXT, applies revise (NOT activate). No cycle close, REPORTS reset or reporter; C179 reporting acknowledged. Complete original finite live snapshot/pair assertions and retain targeted raw mutation proof in the same joined ordinary consumer; preserve current canonical artifacts before cleanup. Begin BEFORE work. Preserve all history/lessons/deferred verdicts. BACKGROUND ONLY; desktop terminally paused; STOP/mode/pause/owner/roles/authorization unchanged. No user-only prerequisite; project incomplete; optimization UNMEASURED.
 
 <!-- re-start {"iteration": 1836, "iteration_id": "Iteration1836", "cycle_id": "RE-C180", "started_utc": "2026-11-07T22:47:44.084365+00:00"} -->
 
@@ -76,4 +76,22 @@ Iteration 1839 repaired the wrong-object observer defect the r2 review found, an
 **Three mutations, each caught, each leaving the child at exit 0.** Guard bypass → 4 refusal checks fail. Restore disarm → restoration identity, its position and both equality checks fail. Wrong-object binding → the receiver, `resumed` and fresh-order checks fail. Completion cannot detect any of the three; only the observing checks can. Product regression: both order-checkpoint tests still pass with the guard intact.
 
 Limits: PORT_ONLY lifecycle only, no product semantics changed, no native AI or order persistence; frame-walk binding is a test instrument, not a product contract; one injected read failure is not a fault campaign.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1840, "iteration_id": "Iteration1840", "cycle_id": "RE-C180", "started_utc": "2026-11-07T23:19:55.470449+00:00"} -->
+
+<!-- re-report {"iteration": 1840, "iteration_id": "Iteration1840", "cycle_id": "RE-C180", "outcome": "completed", "body_sha256": "c6e1ac53a3e45d8df86abbde05e005c2b07d150af6c85a09e0c3a7d53eddaead"} -->
+Iteration 1840 closed the three gaps r3 named, and one of them exposed a further weakness in my own falsification.
+
+**Snapshot completeness.** The snapshot now records **27 keys**, adding the four r3 named: `rows`, `counts`, `last_clear_header` and `trade_preview`. `_jsonable` gains a structural `set`/`frozenset` case emitting `{'type': ..., 'items': sorted([...])}`, so an evaluation input can no longer degrade to `repr`. The summary also states the **exclusions** explicitly: paks, the publish callable, imported modules and host-config path objects are not snapshotted because their identities are pinned in the manifest.
+
+**Observing acceptance joined to the sequence.** `current_and_noncurrent_refusals_preserve_the_pair` compares the whole snapshot *and* the path-keyed files between each refusal boundary and the boundary after it, for both the current and noncurrent order. `sequence_is_resumed_then_fresh_order` asserts index order `restored < resumed < fresh-order` in the real boundary sequence, replacing the earlier any-row booleans. `observer_bound_to_the_live_receiver` no longer rests on self-comparison: it now requires that at least one boundary occurs **after a further construction** — restart building its sibling — while the receiver id is unchanged.
+
+**Retained mutation evidence.** `mutations.py` runs each mutation and keeps uniquely named raw artifacts (`mutation-<name>.json` plus `mutation-<name>-child.out`, `-proof.jsonl`, `-verify.json`) with the instrument's original, mutated and restored identities; `clean()` now preserves `observe/` and every `mutation-` name. Results, each with the child still exiting 0: guard bypass **8** failures, restore disarm **5**, wrong-object binding **2** — all three restored byte-identically.
+
+**The further weakness.** My first wrong-object mutation produced **zero** failures, because the frame-walk binding repaired the construction overwrite on the very next read. A mutation that does not reproduce the defect proves nothing, so it now applies **both** halves — bind at construction *and* stop the frame walk from correcting it — which reproduces the r1 defect and is caught by the receiver and sequence checks.
+
+Canonical run is a **new identity** (PID 21492, exit 0, empty stderr, 31/31), the product is intact (guard present, both order-checkpoint tests pass), and 13 mutation artifacts are retained.
+
+Limits: PORT_ONLY lifecycle only; no native save/AI/LIFE semantics, no order persistence, no schema change; frame-walk binding is a test instrument, not a product contract; three declared mutations are not a fault campaign.
 <!-- /re-report -->

@@ -1,0 +1,53 @@
+{
+  "iteration": 1840,
+  "cycle_id": "RE-C180",
+  "revision": 3,
+  "kind": "declared snapshot completed, structural set serialization, pair assertions joined to the boundary sequence, mutation evidence retained",
+  "recorded_utc": "2026-11-08T03:05:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1840
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": "none; the product was untouched apart from temporary mutations that were restored byte-identically",
+  "r3_items_closed": {
+    "1_snapshot_completeness": {
+      "finding": "the snapshot recorded exactly 24 keys and omitted all four fields r3 named, and _jsonable had no set case so evaluation inputs could collapse to repr",
+      "repair": "the snapshot now records 27 keys including 'rows', 'counts', 'last_clear_header' and 'trade_preview'; _jsonable serialises set/frozenset structurally as {'type': ..., 'items': sorted([...])} so a set can never degrade to an unparsed string",
+      "exclusions_declared": "the summary records an explicit exclusion list — paks, the publish callable, imported module objects and host-config path objects are NOT snapshotted because their identities are pinned in the manifest instead",
+      "proof": "summary snapshot_keys has 27 entries and includes all four"
+    },
+    "2_observing_acceptance": {
+      "pair_assertions": "current_and_noncurrent_refusals_preserve_the_pair compares the whole snapshot AND the path-keyed files between each refusal boundary and the boundary immediately after it, for both ordered cases",
+      "sequence_joined": "sequence_is_resumed_then_fresh_order asserts index order restored < resumed < fresh-order in the actual boundary sequence, replacing the earlier any-row booleans",
+      "binding_evidence": "observer_bound_to_the_live_receiver now requires a structural fact rather than self-comparison: at least one boundary occurs AFTER a further construction (restart building its sibling) while the receiver id is unchanged, so the observer demonstrably did not follow the newest object"
+    },
+    "3_retained_mutation_evidence": {
+      "finding": "observer-mutations.json did not exist in the canonical directory because clean() deleted it; two of three results were reported but not retained",
+      "repair": "mutations.py performs each mutation and retains uniquely named raw artifacts — mutation-<name>.json plus mutation-<name>-{child.out,proof.jsonl,verify.json} — and records the instrument's original / mutated / restored identities. clean() now preserves observe/ and every name starting with 'mutation-'",
+      "results": [
+        {"mutation": "guard_bypass", "child_exit": 0, "failures": 8, "restored_identical": true},
+        {"mutation": "restore_disarm", "child_exit": 0, "failures": 5, "restored_identical": true},
+        {"mutation": "wrong_object_binding", "child_exit": 0, "failures": 2, "restored_identical": true}
+      ],
+      "correction_found_while_writing_the_mutation": "the first wrong-object mutation produced zero failures because the frame-walk binding repaired the construction overwrite on the next read. The mutation now applies BOTH halves — bind at construction and stop the frame walk from correcting it — which reproduces the r1 defect and is caught"
+    }
+  },
+  "measured": {
+    "canonical_run": {
+      "pid": 21492,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "verify": "31 checks passed, 0 failures",
+      "note": "a NEW run identity, not a reuse of the earlier PID"
+    },
+    "retained_artifacts": "13 mutation-* files in the canonical directory (three records plus nine raw copies)",
+    "product_intact": "the resume guard is present (both lifecycle messages counted), and both order-checkpoint product tests pass (2 tests OK)"
+  },
+  "limits": [
+    "PORT_ONLY lifecycle only; no native save/AI/LIFE semantics, no order persistence and no schema change.",
+    "Frame-walk binding is a test instrument, not a product contract.",
+    "One injected read failure at one consumed callable is not a fault campaign, and mutation evidence covers three declared mutations only."
+  ],
+  "desktop_required": false
+}
