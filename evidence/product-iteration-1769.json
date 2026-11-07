@@ -104,5 +104,13 @@
   "desktop_required": false,
   "limits": [
     "No native map/discovery/travel claim; the injected read failure remains a callable simulation in a real ordinary process."
-  ]
+  ],
+  "corrections": {
+    "recorded_utc": "2026-11-07T07:44:21Z",
+    "by": "reviews/review-RE-C170-r2.md",
+    "items": [
+      "WITHDRAWN as misleading: the fault test assigned the saved bound read AFTER the run/retry had already ended, so it did not restore the exact consumed callable before the retry. The retry succeeded through the wrapper's own one-shot flag.",
+      "The remaining acceptance item is an honest same-child sequence: fault -> named refusal -> restore the exact callable -> identical retry -> real output -> continuation, plus full live-state (not only checkpoint) equality between the plain and atlas journeys."
+    ]
+  }
 }

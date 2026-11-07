@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C170-r2-to-r3",
+  "cycle_id": "RE-C170",
+  "next_cycle": "RE-C170",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 2,
+  "next_revision": 3,
+  "baseline_iteration": 1764,
+  "old_review_baseline": 1768,
+  "review_baseline": 1770,
+  "old_review_budget": 2,
+  "review_budget": 2,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1765,
+    1766,
+    1767,
+    1768,
+    1769,
+    1770
+  ],
+  "cycle_started_iterations": 6,
+  "iteration_range": [
+    1765,
+    1770
+  ],
+  "outcomes": {
+    "partial": [
+      1765,
+      1766,
+      1767,
+      1768,
+      1769,
+      1770
+    ],
+    "completed": [],
+    "failed": [],
+    "research-only": [],
+    "interrupted": []
+  },
+  "old_interval_starts_consumed": 2,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1771,
+  "review_after_iteration": 1772,
+  "review_path": "reviews/review-RE-C170-r2.md",
+  "review_sha256": "639a11f4cec4a16d6d9ad66561759f38def3c85a303439ffbb150d7ab6c660b8",
+  "disposition_path": "reviews/archive/RE-C170/revision2-closure.json",
+  "disposition_sha256": "38baf709e409c3f5f9d6a103376c0e598c6c206c554d5bc87718faf40843ac5b",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C170/task-plan-r2.md",
+      "sha256": "a138c04f2a97cff3a405a492f6ce6d81684353d81009a25f2a586c51a7df0740"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C170/iteration-reports-before-r3.md",
+      "sha256": "defae8d4ef7f26b88d794ba67c657305af7c81c7622d584fc31f0564b93fccaa"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C170/revision2-closure.json",
+      "sha256": "38baf709e409c3f5f9d6a103376c0e598c6c206c554d5bc87718faf40843ac5b"
+    }
+  ],
+  "owner_snapshot_archives": [
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C170/global-plan-before-r3.md",
+      "sha256": "a1257c056960b282486895f8c70fce2c7f9203af3cefb783371accc65155465d"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C170/user-actions-before-r3.md",
+      "sha256": "a8ffb44620dffcd0389094dd1e7e74651adadec4d56a447cd18f9d81df0d0d27"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C170-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "2e487afab54852e3bf06cc4fd15608fd5b0532ef8a4b161fe5ed77b81d0e5e81",
+  "audit_path": "reviews/archive/RE-C170/reviewer-verification-r2.json",
+  "audit_sha256": "1c23b23fe58261573dd847009bfa0a2acce1f12150488c7444a1530b8606dfce",
+  "next_plan_sha256": "deecc69f7760e0fbd8d705a5a05e044ab56fa8d51362b33802e60b52c215263a",
+  "global_plan_sha256": "51067ae62c753e5f76ce0f55abe56d217497ead971488177fe251c49b46d7f90",
+  "user_actions_sha256": "aa1732470a09ef24f28aac4869fe16d99f57f175b34935839f84585a75a506cb",
+  "reports_sha256": "62a85bfe78db75dd46873bb2866b91a2eb1dd4596f46ca95f4626fa92d7e1abc",
+  "history_sha256": "bfe4b000a30db06ab5859bd15a82ed87798942f5b926e0475a88871dc524185d",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "recommended_state_alignment": {
+    "iteration": 1770,
+    "cycle_id": "RE-C170",
+    "revision": 3,
+    "global_milestone": "G6",
+    "baseline_iteration": 1764,
+    "review_baseline": 1770,
+    "N": 2,
+    "cycle_started_iterations": 6,
+    "interval_starts_consumed": 0,
+    "next_iteration": 1771,
+    "review_after_iteration": 1772,
+    "background_only": true,
+    "desktop_terminally_paused": true,
+    "corrections": "Supersede exact-restoration/full-gap claims in evidence1769/1770 and the still-false evidence1767 correction; preserve canonical reports. Restoration occurs only after session.run; same old fault summary remains."
+  },
+  "activation_owner": "Default verifies authentic bridge and verify-revision, aligns STATE/NEXT then revise NOT activate. Reviewer leaves pending workflow status unchanged.",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED",
+  "verification_warnings": [
+    "65 focused tests are parent-reported, not reviewer rerun.",
+    "Full suite is incomplete; incompletion alone is not an original bounded-acceptance blocker.",
+    "Review remains pending until parent verifies bridge and applies revision."
+  ],
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C170-r2.md",
+    "reviews/archive/RE-C170/task-plan-r2.md",
+    "reviews/archive/RE-C170/iteration-reports-before-r3.md",
+    "reviews/archive/RE-C170/global-plan-before-r3.md",
+    "reviews/archive/RE-C170/user-actions-before-r3.md",
+    "reviews/archive/RE-C170/revision2-closure.json",
+    "reviews/transitions/RE-C170-r2-to-r3.pre-revision.json",
+    "reviews/archive/RE-C170/reviewer-verification-r2.json",
+    "reviews/transitions/RE-C170-r2-to-r3.json"
+  ],
+  "recorded_utc": "2026-11-07T07:43:40.408032+00:00"
+}
