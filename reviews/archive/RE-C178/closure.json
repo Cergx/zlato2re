@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C178",
+  "final_revision": 3,
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1822,
+  "review_baseline": 1824,
+  "review_budget": 3,
+  "iteration_range": [
+    1823,
+    1825
+  ],
+  "cycle_started_iterations": 3,
+  "counted_iterations": 3,
+  "cycle_started_iteration_ids": [
+    1823,
+    1824,
+    1825
+  ],
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1825
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 7,
+  "durable_starts": [
+    {
+      "iteration": 1823,
+      "iteration_id": "Iteration1823",
+      "cycle_id": "RE-C178",
+      "started_utc": "2026-11-07T21:10:46.852510+00:00"
+    },
+    {
+      "iteration": 1824,
+      "iteration_id": "Iteration1824",
+      "cycle_id": "RE-C178",
+      "started_utc": "2026-11-07T21:22:52.219712+00:00"
+    },
+    {
+      "iteration": 1825,
+      "iteration_id": "Iteration1825",
+      "cycle_id": "RE-C178",
+      "started_utc": "2026-11-07T21:31:53.398791+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1823,
+      "iteration_id": "Iteration1823",
+      "cycle_id": "RE-C178",
+      "outcome": "research-only",
+      "body_sha256": "5ae13e74136bab14a2d8e54c815ac9b68feae59b04d03c62a5a43b0861207ca3"
+    },
+    {
+      "iteration": 1824,
+      "iteration_id": "Iteration1824",
+      "cycle_id": "RE-C178",
+      "outcome": "research-only",
+      "body_sha256": "57779da7e57e6be1bf69c6c70e5a7e25b48de06215f9d462c080615d5a7235cf"
+    },
+    {
+      "iteration": 1825,
+      "iteration_id": "Iteration1825",
+      "cycle_id": "RE-C178",
+      "outcome": "research-only",
+      "body_sha256": "6034f6fcc99c5faf619e1d3ac891c749208b99226946d3ade5f8c98237bcee40"
+    }
+  ],
+  "accepted_groups": [],
+  "partial_groups": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "outcome": "Research-only acquisition of four reported relative reputation writers, P630 repetition and omitted P519 closing writes; no distinguishing carried route, product change or original intended-consumer acceptance. Bounded graph/page/value exploration and adjacent reader constants do not prove global absence or exact executed thresholds.",
+  "review_path": "reviews/review-RE-C178-r3.md",
+  "next_cycle": "RE-C179",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED"
+}

@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "kind": "bounded_strategic_review_not_new_RE",
+  "cycle_id": "RE-C178",
+  "revision": 3,
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "verified_before_reset": true,
+  "verbatim_archives": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": {
+      "path": "reviews/archive/RE-C178/task-plan-r3.md",
+      "sha256": "d4cd225dca4156fe629aefb5e20c80f1e1ea46656dd721f1cdfd3823883165c2",
+      "byte_equal": true
+    },
+    "AUTONOMOUS_RE_REPORTS.md": {
+      "path": "reviews/archive/RE-C178/iteration-reports.md",
+      "sha256": "8eeef0114a8a27136849f3ad402668387780566423a40990b2ddd4972cbe3776",
+      "byte_equal": true
+    },
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": {
+      "path": "reviews/archive/RE-C178/global-plan-before-close.md",
+      "sha256": "349f8898fe60997a6d74f26b2ef103ff3d5c617471633a3f2cc65ecda3618ca2",
+      "byte_equal": true
+    },
+    "AUTONOMOUS_RE_USER_ACTIONS.md": {
+      "path": "reviews/archive/RE-C178/user-actions-before-close.md",
+      "sha256": "b83d65c68eae797597af3f0ab47010975baaedae2377b599ea396ec6386dd7e9",
+      "byte_equal": true
+    }
+  },
+  "canonical_report_body_hashes_verified": [
+    {
+      "iteration": 1823,
+      "iteration_id": "Iteration1823",
+      "cycle_id": "RE-C178",
+      "outcome": "research-only",
+      "body_sha256": "5ae13e74136bab14a2d8e54c815ac9b68feae59b04d03c62a5a43b0861207ca3"
+    },
+    {
+      "iteration": 1824,
+      "iteration_id": "Iteration1824",
+      "cycle_id": "RE-C178",
+      "outcome": "research-only",
+      "body_sha256": "57779da7e57e6be1bf69c6c70e5a7e25b48de06215f9d462c080615d5a7235cf"
+    },
+    {
+      "iteration": 1825,
+      "iteration_id": "Iteration1825",
+      "cycle_id": "RE-C178",
+      "outcome": "research-only",
+      "body_sha256": "6034f6fcc99c5faf619e1d3ac891c749208b99226946d3ade5f8c98237bcee40"
+    }
+  ],
+  "normalization_note": "Canonical body digest uses workflow LF-normalized stripped UTF-8 text. Archive files preserve original bytes including line endings. Initial raw-CRLF body comparison was corrected to workflow normalization; canonical bodies match.",
+  "durable_started_ids": [
+    1823,
+    1824,
+    1825
+  ],
+  "outcomes": [
+    "research-only",
+    "research-only",
+    "research-only"
+  ],
+  "cycle_started_iterations": 3,
+  "final_interval_iterations": 1,
+  "unused_ceiling_starts": 7,
+  "history_prior_sha256": "e03ff578a6521f13bcb9e7b889e285f57528f1aac101957afaf3e3ae1398ceb5",
+  "prior_history_preserved_as_exact_suffix": true,
+  "parent_owned_unchanged_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "ad37855320e6510fb547b72597639730c0ab79d699ee6e9e81f20d20d2123381",
+    "reviews/workflow-status.json": "00b54b80cc734fd106b338d4955c8d9501d1d1246e60b5704af67906739db9fe",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "97a1bad709dbfba508b1e4b0ec5431fc07d9d1e0ed23f8db8cf17c9863b31400"
+  },
+  "supplied_packaged_member_reads": [
+    {
+      "member": "scripts\\dialogs\\l13_1\\l13_1.p519_criminals_victim.d519.age.cs",
+      "sha256": "a47dc8f499c1b6b23dc56a553c0a4d64a59800b29bc1ae4ccad18dc0577f5f7a",
+      "tier": "A",
+      "nodes": 760
+    },
+    {
+      "member": "scripts\\dialogs\\l3_1\\l3_1.p320_bugs_traders_friend.d320.age.cs",
+      "sha256": "99fe59dea967841d016d378fc8e2cf90f5b8ce567045c9e010d4fdbc3464aec5",
+      "tier": "A",
+      "nodes": 1305,
+      "inspected_links": "1142/tag11 children1143/slava,1144/11.0;1245/tag11 child1247/50.0. Source presence only, not executed semantics."
+    }
+  ],
+  "reachable_readers_sha256": "1e705f196c9efbd558bf9e76eb0adbaff7ebcbed1b91fd777a0411ade6bf8728",
+  "new_p519_observation_limit": "Direction, ordered route and eight-hop travel results are reported in supplied1825 evidence/writeup; no independent evaluator/graph replay or native runtime was run by reviewer.",
+  "checks_performed": [
+    "python tools/re_workflow.py status returned review_pending",
+    "Existing parser read of two supplied exact archive members only",
+    "Canonical accounting/body digest and archive-byte equality",
+    "Successor plan metadata parse and equality",
+    "Selective edit-boundary reading and exact historical suffix check"
+  ],
+  "not_performed": [
+    "No new research probe/census/evaluator/graph walk",
+    "No game/Tk/desktop/input/capture/debugger/audio",
+    "No tests/builds/formatters",
+    "No agents/advisors",
+    "No staging/commit",
+    "No STATE/status/LOOP/RESULTS_RU/product/evidence edits"
+  ],
+  "next_cycle_metadata": {
+    "cycle_id": "RE-C179",
+    "revision": 1,
+    "status": "active",
+    "type": "source-supported single merchant purchase to Hero ownership",
+    "global_milestone": "G3",
+    "baseline_iteration": 1825,
+    "review_baseline": 1825,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C178-r3.md"
+  },
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED"
+}
