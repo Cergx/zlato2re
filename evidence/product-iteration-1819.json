@@ -2,7 +2,7 @@
   "iteration": 1819,
   "cycle_id": "RE-C176",
   "revision": 5,
-  "kind": "command-time file pairs, reached entry-policy refusal, redundancy removal and a six-level bounded no-page search",
+  "kind": "command-entry file observations, reached entry-policy refusal and semantic snapshot redundancy removal",
   "recorded_utc": "2026-11-07T15:59:56Z",
   "state_integrity": {
     "recorded_at_iteration": 1819
@@ -15,7 +15,7 @@
       "test_ally_entry_policy_refuses_nonmembers_before_installing"
     ],
     "floor": "test_placed_terminal 110 -> 111",
-    "no_page_search": "crawled all six party-admitting levels (l11_2, l12_3, l2_2_1, l6_1, l8_1, l9_1) to depth 3: zero packaged ally-order no-page cases"
+    "no_page_search": "WITHDRAWN as an independently supported negative: the reported six-level depth-3 search has no retained script, visited population, output or positive control. No absence claim follows; see reviews/review-RE-C176-r5.md."
   },
   "measured": {
     "child": {
@@ -49,7 +49,7 @@
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
-    "command_time_files": "25/25 command-before rows carry the checkpoint file state; the save command-before object equals the refused pre/post file (964 bytes, 0c7f284d...)",
+    "command_time_files": "25 command-before rows carry anonymous checkpoint file states; the Save pre-command state equals refused pre/post bytes (964 bytes, 0c7f284d...). This is not a complete resolved-path-keyed population: fault, restoration, read and publication rows omit file observations.",
     "entry_refusal": "a forged ally-only entry candidate naming a nonmember refuses through open() with the whole snapshot unchanged",
     "pairs": {
       "fault_true_baseline": true,
@@ -136,9 +136,9 @@
     "runs/iteration1819-c176-command-pairs/verify.json": "b39a6ae94c2eab975fb9f39af7bf241c1697654a3071b6499000ecbda5be1aaa",
     "runs/iteration1819-c176-command-pairs/state.sav.json": "0c7f284d50240743ee91fa76127623d2a925dbd3bfbe58ba472b63dde452168f"
   },
-  "next_step": "achieved outcome after the r4 revision; request the early review",
+  "next_step": "SUPERSEDED by reviews/review-RE-C176-r5.md: the r4 asks were not all closed; continue the same cycle with actual builder and edge coverage and complete command/file observations.",
   "desktop_required": false,
   "limits": [
-    "PORT_ONLY; no packaged ally-only no-page case exists in the six-level bounded search, so that branch remains API-shape coverage."
+    "PORT_ONLY; the prior no-page fixture bypasses the actual builder, and the reported search is not accepted as a negative. No native or packaged absence claim."
   ]
 }

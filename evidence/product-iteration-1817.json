@@ -83,7 +83,7 @@
       "restart_cleared": true,
       "fresh_order_installed": true
     },
-    "tests": "ally-only entry installs policy; ally-only no-page close is preserved; order→removal keeps the noncurrent order and save refuses; restart clears and a fresh order installs",
+    "tests": "The entry and prebuilt no-page fixtures install policy through open(), but the latter replaces _evaluate and does not exercise the actual no-page builder. Order→removal keeps the noncurrent order and save refuses; restart clears and a fresh order installs.",
     "pins": {
       "product_sources": 66,
       "paks": 4,
@@ -165,9 +165,9 @@
     "runs/iteration1817-c176-final/manifest.json": "65e8c7291f0872870a4c779e26fbd2f1210484bfa43717f47d0d78b662f57796",
     "runs/iteration1817-c176-final/verify.json": "58c6accc0c726dcb75be2516aac88145b52130a638752d96d281429b636006f9"
   },
-  "next_step": "achieved outcome after the r2 revision; request the early review",
+  "next_step": "SUPERSEDED: subsequent reviews found missing builder, failure-edge and command/file coverage; see reviews/review-RE-C176-r5.md.",
   "desktop_required": false,
   "limits": [
-    "PORT_ONLY; ally-only entry/no-page behavior is covered by API-shape tests because no packaged ally-only entry/close case was found; the offered route remains the real consumer proof."
+    "PORT_ONLY; the no-page fixture bypasses the builder and no independently supported packaged absence follows from the reported search. The offered route remains the consumer proof."
   ]
 }

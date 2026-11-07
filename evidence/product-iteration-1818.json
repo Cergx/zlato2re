@@ -78,9 +78,8 @@
       "fresh_order_installed": true
     },
     "no_page_search": {
-      "bounded": "depth-3 crawl over the l2_2_1 page graph (10 states)",
-      "packaged_ally_no_page_cases": 0,
-      "coverage": "API-shape tests remain the measured evidence"
+      "status": "WITHDRAWN as an independently supported negative",
+      "reason": "The reported depth-3 search has no retained script, output or visited population; see reviews/review-RE-C176-r4.md. The no-page fixture replaces _evaluate and bypasses the builder."
     },
     "pins": {
       "product_sources": 66,
@@ -149,9 +148,9 @@
     "runs/iteration1818-c176-filepairs/verify.json": "b39a6ae94c2eab975fb9f39af7bf241c1697654a3071b6499000ecbda5be1aaa",
     "runs/iteration1818-c176-filepairs/state.sav.json": "0c7f284d50240743ee91fa76127623d2a925dbd3bfbe58ba472b63dde452168f"
   },
-  "next_step": "achieved outcome after the r3 revision; request the early review",
+  "next_step": "SUPERSEDED by reviews/review-RE-C176-r4.md and r5: the r3 asks were not all closed; actual builder, failure-edge and command/file coverage remained incomplete.",
   "desktop_required": false,
   "limits": [
-    "PORT_ONLY; the checkpoint file is a real 964-byte artifact held unchanged through refusal and restart; no packaged ally-only no-page case exists in the bounded search, so that branch remains API-shape coverage."
+    "PORT_ONLY; the real 964-byte checkpoint was retained through refusal and Restart. No packaged absence claim follows from the unretained search."
   ]
 }
