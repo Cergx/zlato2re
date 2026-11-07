@@ -1,0 +1,173 @@
+{
+  "iteration": 1817,
+  "cycle_id": "RE-C176",
+  "revision": 3,
+  "kind": "final ally-order acquisition: pre-command pairs, order→removal with retained noncurrent order, save refusal, restart and fresh order; entry/no-page tests",
+  "recorded_utc": "2026-11-07T15:37:37Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1817
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "dialogue": "removed the duplicate ally_policy_commands key in the close dictionary",
+    "tests": [
+      "test_ally_only_entry_and_no_page_effects_install",
+      "test_order_then_authored_removal_keeps_noncurrent_order_and_save_refuses"
+    ],
+    "floor": "test_placed_terminal 108 -> 110"
+  },
+  "measured": {
+    "child": {
+      "pid": 22000,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-m",
+        "replay.placed_terminal",
+        "--level",
+        "l2_2_1",
+        "--x",
+        "110",
+        "--y",
+        "63"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "stdin": {
+        "bytes": 182,
+        "sha256": "b9250c88d0d5584fd23c7651063d559748c82c2e0fd8539bc65f93e4e674dfc0"
+      },
+      "stdout": {
+        "bytes": 6759,
+        "sha256": "921b4d529d6071c7a5a1faf21673d53cb1cab9806344c90d4377bfb11c480334"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "precommand": {
+      "fault_equals_precommand": true,
+      "save_equals_precommand": true,
+      "restored_identity": true
+    },
+    "route": {
+      "stored_maps": [
+        {},
+        {
+          "L2_1.P143_Zemfira": 0
+        },
+        {
+          "L2_1.P143_Zemfira": 1
+        },
+        {
+          "L2_1.P143_Zemfira": 1
+        },
+        {},
+        {
+          "L2_1.P143_Zemfira": 0
+        }
+      ],
+      "codes": [
+        null,
+        0,
+        1,
+        null,
+        null,
+        0
+      ],
+      "removal": "party empty, result 3.0, stored code1 retained (noncurrent)",
+      "save_refused": true,
+      "file_absent": true,
+      "restart_cleared": true,
+      "fresh_order_installed": true
+    },
+    "tests": "ally-only entry installs policy; ally-only no-page close is preserved; order→removal keeps the noncurrent order and save refuses; restart clears and a fresh order installs",
+    "pins": {
+      "product_sources": 66,
+      "paks": 4,
+      "saves": 10,
+      "sinks": 2,
+      "config": 1,
+      "observer": 2
+    },
+    "stability": {
+      "product_sources_unchanged": true,
+      "paks_unchanged": true,
+      "saves_unchanged": true,
+      "sinks_unchanged": true,
+      "config_unchanged": true,
+      "observer_unchanged": true
+    },
+    "controls": {
+      "result": {
+        "all_guarded": true,
+        "one_independent_attempt_per_control": true
+      },
+      "attempts": 11,
+      "sink": {
+        "bytes": 1235,
+        "sha256": "75c015dcaa9aba260544a9ed00a432389114706e1725855b810f703b7246b7f0"
+      },
+      "sink_matches_pin": true
+    },
+    "verification": {
+      "ok": true,
+      "failures": [],
+      "stored_maps": [
+        {},
+        {
+          "L2_1.P143_Zemfira": 0
+        },
+        {
+          "L2_1.P143_Zemfira": 1
+        },
+        {
+          "L2_1.P143_Zemfira": 1
+        },
+        {},
+        {
+          "L2_1.P143_Zemfira": 0
+        }
+      ],
+      "codes": [
+        null,
+        0,
+        1,
+        null,
+        null,
+        0
+      ],
+      "party_reads": 6,
+      "pins": {
+        "product_sources": 66,
+        "paks": 4,
+        "saves": 10,
+        "sinks": 2,
+        "config": 1,
+        "observer": 2
+      },
+      "controls": {
+        "all_guarded": true,
+        "one_independent_attempt_per_control": true
+      }
+    },
+    "focused_suite": "tests/test_placed_terminal.py 110 tests OK"
+  },
+  "change_hashes": {
+    "replay/placed_dialogue.py": "2ab5e6087dbc0cd1ecdb2b200ab837ec5fec2e94226c476586b4b35fbcf25468",
+    "tests/test_placed_terminal.py": "ae16a09e7b99bf300d6c5cf8f77e3e7d18ee1e2e62099cab8d7a3260c8efd219",
+    "tests/run_all.py": "7b37872ef52334580069fe0964d6b2f48fb322c60da049cb736592ccc235f432",
+    "runs/iteration1817-c176-final/observe/sitecustomize.py": "0fffbdd2b77ae328a5851da289756371328dd8f4dbbdd4fbca1dc5e539fb50a2",
+    "runs/iteration1817-c176-final/run.py": "a638c57da00f77a07863300782ec3e3f3a5c9592d1e8a700cb15643a19915a6d",
+    "runs/iteration1817-c176-final/verify.py": "a65ab83aee98f865eaaa4af4349040de22086365443c682df252d047ce2d23d1",
+    "runs/iteration1817-c176-final/manifest.json": "65e8c7291f0872870a4c779e26fbd2f1210484bfa43717f47d0d78b662f57796",
+    "runs/iteration1817-c176-final/verify.json": "58c6accc0c726dcb75be2516aac88145b52130a638752d96d281429b636006f9"
+  },
+  "next_step": "achieved outcome after the r2 revision; request the early review",
+  "desktop_required": false,
+  "limits": [
+    "PORT_ONLY; ally-only entry/no-page behavior is covered by API-shape tests because no packaged ally-only entry/close case was found; the offered route remains the real consumer proof."
+  ]
+}

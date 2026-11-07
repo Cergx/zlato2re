@@ -2567,6 +2567,50 @@ else:
         self.assertIsNone(session.policy_state.policy_of('L2_1.P143_Zemfira'))
         self.assertEqual(session.policy_state.flag_of('L2_1.P143_Zemfira'), None)
 
+    def test_ally_only_entry_and_no_page_effects_install(self):
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        entry = session._evaluate({'LastPhrase': 4394.0, 'LastAnswer': 4462.0})
+        self.assertEqual(entry['phrase_key'], 4512)
+        session.open()
+        session.dismiss()
+        session._evaluate = lambda overrides: entry
+        page = session.open()
+        self.assertEqual(page['phrase_key'], 4512)
+        self.assertEqual(session.policy_state.policy_of('L2_1.P143_Zemfira'), 0)
+        close = json.loads(json.dumps(entry))
+        close.update({'kind': 'placed_close', 'phrase_key': None,
+                      'reply_keys': (), 'lines': ()})
+        closed = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        closed._evaluate = lambda overrides: close
+        result = closed.open()
+        self.assertIsNotNone(result)
+        self.assertEqual(result['kind'], 'placed_close')
+        self.assertEqual(closed.policy_state.policy_of('L2_1.P143_Zemfira'), 0)
+
+    def test_order_then_authored_removal_keeps_noncurrent_order_and_save_refuses(self):
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        session.open()
+        session.choose(4391)
+        session.choose(4462)
+        session.choose(568)
+        session.open()
+        session.choose(6645)
+        session.choose(900)
+        self.assertEqual(session.party.members, ())
+        self.assertEqual(session.policy_state.policy_of('L2_1.P143_Zemfira'), 0)
+        with tempfile.TemporaryDirectory(dir=os.path.join(
+                os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'runs')) as tmp:
+            path = os.path.join(tmp, 'noncurrent.sav.json')
+            with self.assertRaises(PlacedSessionRefused) as caught:
+                session.save(path)
+            self.assertIn('stored ally orders', str(caught.exception))
+            self.assertFalse(os.path.exists(path))
+        session.restart()
+        self.assertFalse(session.policy_state.has_orders())
+        session.choose(4391)
+        session.choose(4462)
+        self.assertEqual(session.policy_state.policy_of('L2_1.P143_Zemfira'), 0)
+
     def test_save_as_keeps_earlier_branches_and_load_adopts(self):
         import tempfile
 

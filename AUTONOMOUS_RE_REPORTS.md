@@ -1,12 +1,12 @@
-<!-- re-reports {"cycle_id":"RE-C176","revision":2,"review_baseline":1815,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C176","revision":3,"review_baseline":1816,"N":2} -->
 
 # Active autonomous RE iteration reports
 
-RE-C176r2/G1/N3; baseline1814/review1815,cycle1/10,new interval0/3,next1816/review by1818. SAME authored named-member ally-order outcome. Canonical PARTIAL1815/start1815 preserved below. Original groups2/4 supported for observed offered reply route/finite delivery; groups1/3 partial (entry/no-page retention and missing whole policy/command-file pairs). Finish source/caller guard work and ONE joined whole-state consumer envelope; no new schema, AI/combat/native parity or C171 finalizer. N3 maximum,not compulsory starts;review early if achieved.
+RE-C176r3/G1/N2;baseline1814/review1816,cycle2/10,new interval0/2,next1817/review by1818. SAME authored named-member ally-order outcome. Canonical PARTIAL1815–1816 and both starts preserved below. Groups2/4 supported;groups1/3 partial: source repairs need behavioral exercise,retained-noncurrent Save absent,true pre-command fault/file pairs absent. Exercise entry/no-page and order→removal→Save through existing APIs/ordinary loop;capture whole model plus finite declared files before/refused/restored/after,exact same-callable restoration before identical retry,Restart/fresh continuation. No schema/general AI/combat/native parity/C171 finalizer or compulsory starts.
 
 C175 CLOSED COMPLETED finalr2: two canonical PARTIAL1813–1814/start1813–1814 preserved verbatim in reviews/archive/RE-C175/iteration-reports.md;2/10,final1/2,eight unused ceiling starts. All four ORIGINAL bounded live-party readout groups accepted; unavailable/empty/unset,real removal/reunion/read neutrality and finite immutable-source/derived-input delivery. Not consumer-byte/OS-wide/blanket desktop proof;final dismiss refused. Final review reviews/review-RE-C175-r2.md;plan/closure/audit/reporter inputs reviews/archive/RE-C175/.
 
-Parent verifies authentic bridge plus verify-revision --receipt reviews/transitions/RE-C176-r1-to-r2.json,aligns STATE,then applies revise NOT activate BEFORE1816. SAME open cycle;no reset/close/reporter. Preserve1815 and all history/lessons/deferred verdicts. Review reviews/review-RE-C176-r1.md;verbatim r1 archives/audit/disposition reviews/archive/RE-C176/. BACKGROUND ONLY;desktop terminally paused;STOP/mode/pause/owner/roles/standing authorization unchanged;only operator clears STOP. No user-only prerequisite;project incomplete;optimization UNMEASURED. Reviewer leaves STATE/status/RESULTS_RU/stable LOOP/product/tests/evidence untouched;no activation/dispatch/staging/commit.
+Parent verifies authentic bridge plus verify-revision --receipt reviews/transitions/RE-C176-r2-to-r3.json,aligns STATE,then applies revise NOT activate BEFORE1817. SAME open cycle;no reset/close/reporter. Review reviews/review-RE-C176-r2.md;verbatim r2 archives/audit/disposition reviews/archive/RE-C176/. Preserve all history/lessons/deferred verdicts. BACKGROUND ONLY;desktop terminally paused;STOP/mode/pause/owner/roles/standing authorization unchanged;only operator clears STOP. No user-only prerequisite;project incomplete;optimization UNMEASURED. Reviewer leaves STATE/status/RESULTS_RU/stable LOOP/product/tests/evidence untouched;no activation/dispatch/staging/commit.
 
 <!-- re-start {"iteration": 1815, "iteration_id": "Iteration1815", "cycle_id": "RE-C176", "started_utc": "2026-11-07T14:58:14.971051+00:00"} -->
 
@@ -40,4 +40,20 @@ Iteration1816 repaired the r1 gaps and captured immediate pairs.
 **Next.** Achieved outcome: the early review decides the disposition.
 
 **Limits.** PORT_ONLY; observation remains harness-side.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1817, "iteration_id": "Iteration1817", "cycle_id": "RE-C176", "started_utc": "2026-11-07T15:31:13.998442+00:00"} -->
+
+<!-- re-report {"iteration": 1817, "iteration_id": "Iteration1817", "cycle_id": "RE-C176", "outcome": "partial", "body_sha256": "7170267d5034c873514a6b92cd67dc9673d451e22f4281331c78380c7ced0ea3"} -->
+Iteration1817 closed the r2 asks.
+
+**Fixes and tests.** The duplicate `ally_policy_commands` close key was removed. Ally-only entry/no-page branches now have API-shape tests: entry installs the order, and an ally-only no-page close is preserved rather than dropped. Order→authored removal→Save is covered by a test and the child: party empty, result 3.0, **noncurrent code1 retained**, Save refuses with the file absent, restart clears the whole map, and a fresh order installs.
+
+**Pre-command pairs.** The observer now records `command-before` rows in `readline` before parsing: the publication fault's refused object equals the true pre-command object, and the save refusal equals its pre-command object; the exact callable is restored at `readline` before the identical `4462` retry. Six party reads remain unchanged (unset → 0 → 1 → noncurrent 1 → cleared → 0).
+
+**Delivery.** Pins (66 sources, 4 paks, 10 saves, both sinks, config, observer), environment, fresh 11/11 controls and the verifier pass; **110 focused tests OK** (floor 108→110).
+
+**Next.** Achieved outcome: the early review decides the disposition.
+
+**Limits.** PORT_ONLY; ally-only entry/no-page behavior is covered by API-shape tests because no packaged ally-only case was found; the offered route remains the consumer proof.
 <!-- /re-report -->
