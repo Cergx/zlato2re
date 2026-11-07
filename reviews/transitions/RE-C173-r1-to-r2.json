@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C173-r1-to-r2",
+  "cycle_id": "RE-C173",
+  "next_cycle": "RE-C173",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 1794,
+  "old_review_baseline": 1794,
+  "review_baseline": 1797,
+  "old_review_budget": 3,
+  "review_budget": 3,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1795,
+    1796,
+    1797
+  ],
+  "cycle_started_iterations": 3,
+  "iteration_range": [
+    1795,
+    1797
+  ],
+  "outcomes": {
+    "partial": [
+      1795,
+      1796,
+      1797
+    ],
+    "completed": [],
+    "failed": [],
+    "interrupted": [],
+    "research-only": []
+  },
+  "old_interval_starts_consumed": 3,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1798,
+  "review_after_iteration": 1800,
+  "review_path": "reviews/review-RE-C173-r1.md",
+  "review_sha256": "a7dd88ac5419888339071145dc64b0721718e2024dea3f4915a42851f8abbc51",
+  "disposition_path": "reviews/archive/RE-C173/revision1-closure.json",
+  "disposition_sha256": "1a6eed7bb484062d822ce8d506fd2a8f4d0354777adf5c7823f5c2f66339d41f",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C173/task-plan-r1.md",
+      "sha256": "f5a8e1d947df673a52561a03706269add54758ce5792b0ed8784df17c567ffa0"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C173/iteration-reports-before-r2.md",
+      "sha256": "4816ec662b3077b721470eb3e1afcbbda4862ff20ec8668e9222305324b19fe9"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C173/revision1-closure.json",
+      "sha256": "1a6eed7bb484062d822ce8d506fd2a8f4d0354777adf5c7823f5c2f66339d41f"
+    }
+  ],
+  "owner_snapshot_archives": [
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C173/global-plan-before-r2.md",
+      "sha256": "9588a0f9f930496db9c00ddf8b0537fe5eba7ddaea9b8ecb022ebc1f10cf58f9"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C173/user-actions-before-r2.md",
+      "sha256": "1fa36730acf80662db4ff27d342a8afd353dfeb62cc1935cc6e6915948d93084"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C173-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "5abf8f4e4eebdb4e9ffe8e1a58577c834c698c7da5a2e766675da4b0194015b8",
+  "audit_path": "reviews/archive/RE-C173/reviewer-verification-r1.json",
+  "audit_sha256": "575f82985a08d74141e2df7943b71c63f4434cc9cd48e478629ee964b28fbeca",
+  "next_plan_sha256": "d64a5a7d65b3fae361bf8a97cb0ddf17f67831f8afb3c0dc5d9f8b9a0a258234",
+  "global_plan_sha256": "354de4f67807885ddb7fc1795a650fa4976f86b345f556ac18f59adb39aeb58c",
+  "user_actions_sha256": "49392ccb981db592caa9d258b701d020b01e490a078353f7985701ce53b4b16e",
+  "reports_sha256": "7b3ace8a558899ee280416a460c77c304d38bc7798c1c626677cf8e61a3c0d32",
+  "history_sha256": "94c6a20fa6b764fde699b4e3539056986f8d1123da7c34e508b67fa24675afe2",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "recommended_state_alignment": {
+    "iteration": 1797,
+    "cycle_id": "RE-C173",
+    "revision": 2,
+    "global_milestone": "G2",
+    "N": 3,
+    "baseline_iteration": 1794,
+    "review_baseline": 1797,
+    "cycle_started_iterations": 3,
+    "interval_started_iterations": 0,
+    "next_iteration": 1798,
+    "review_by_iteration": 1800,
+    "background_only": true,
+    "desktop_terminally_paused": true,
+    "factual_corrections": [
+      "Keep all three canonical PARTIAL starts1795–1797/history/lessons.",
+      "Groups1/2 supported; full original groups3/4 incomplete.",
+      "Real reached product publication failure and exact self.publish assignment supported.",
+      "Tee only sets restore_ready; actual assignment occurs inside retry _publish after parsing/evaluation, before original product publication.",
+      "Armed/restored scoped objects equal, but no immediate refused row or full presentation/file population.",
+      "Sink installed; no recorded intercepted attempts, not blanket desktop abstention.156 module names plus3 status markers, not155.",
+      "Finite source/config/module-code/sink/control identity join incomplete.",
+      "One corrected observer, joined ordinary-loop refusal/retry/continuation; no reset/close/reporter."
+    ]
+  },
+  "activation_owner": "Default verifies authentic bridge and verify-revision, aligns STATE/NEXT then revise NOT activate. Reviewer leaves workflow status pending.",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED",
+  "verification": {
+    "workflow_status": "review_pending",
+    "canonical_report_hashes_match": true,
+    "raw_stream_manifest_matches": 9,
+    "old_acceptance_bytes_unchanged": true,
+    "all_start_report_bytes_unchanged": true,
+    "history_previous_bytes_preserved": true,
+    "archives_hash_verified": true,
+    "non_owned_hashes_unchanged": true,
+    "product_tests_builds_desktop_run_by_reviewer": false
+  },
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C173-r1.md",
+    "reviews/archive/RE-C173/task-plan-r1.md",
+    "reviews/archive/RE-C173/iteration-reports-before-r2.md",
+    "reviews/archive/RE-C173/global-plan-before-r2.md",
+    "reviews/archive/RE-C173/user-actions-before-r2.md",
+    "reviews/archive/RE-C173/reviewer-verification-r1.json",
+    "reviews/archive/RE-C173/revision1-closure.json",
+    "reviews/transitions/RE-C173-r1-to-r2.pre-revision.json",
+    "reviews/transitions/RE-C173-r1-to-r2.json"
+  ],
+  "recorded_utc": "2026-11-07T12:09:48.891964+00:00"
+}

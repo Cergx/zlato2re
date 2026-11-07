@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C173",
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "status": "superseded_revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1794,
+  "old_review_baseline": 1794,
+  "review_baseline": 1797,
+  "old_review_budget": 3,
+  "review_budget": 3,
+  "cycle_hard_max": 10,
+  "cycle_started_iterations": 3,
+  "cycle_started_iteration_ids": [
+    1795,
+    1796,
+    1797
+  ],
+  "iteration_range": [
+    1795,
+    1797
+  ],
+  "old_interval_iterations": 3,
+  "new_interval_iterations": 0,
+  "durable_starts": [
+    {
+      "iteration": 1795,
+      "iteration_id": "Iteration1795",
+      "cycle_id": "RE-C173",
+      "started_utc": "2026-11-07T11:47:52.035391+00:00"
+    },
+    {
+      "iteration": 1796,
+      "iteration_id": "Iteration1796",
+      "cycle_id": "RE-C173",
+      "started_utc": "2026-11-07T11:54:46.815133+00:00"
+    },
+    {
+      "iteration": 1797,
+      "iteration_id": "Iteration1797",
+      "cycle_id": "RE-C173",
+      "started_utc": "2026-11-07T11:56:19.304550+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1795,
+      "iteration_id": "Iteration1795",
+      "cycle_id": "RE-C173",
+      "outcome": "partial",
+      "body_sha256": "a8d7fe69c43b8c76c90b1847ecfb912051ddde90a4f9f090800bd45d97d33253"
+    },
+    {
+      "iteration": 1796,
+      "iteration_id": "Iteration1796",
+      "cycle_id": "RE-C173",
+      "outcome": "partial",
+      "body_sha256": "ddaeac028ef4adaa0e8ce4b65f2ba73b53b5cf193b38422fbc47a296e3bc9dce"
+    },
+    {
+      "iteration": 1797,
+      "iteration_id": "Iteration1797",
+      "cycle_id": "RE-C173",
+      "outcome": "partial",
+      "body_sha256": "b8e5b7a1128cdc97054b38d5670975f390bcd766e0291c0a21664453ca77e012"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C173/task-plan-r1.md",
+      "sha256": "f5a8e1d947df673a52561a03706269add54758ce5792b0ed8784df17c567ffa0"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C173/iteration-reports-before-r2.md",
+      "sha256": "4816ec662b3077b721470eb3e1afcbbda4862ff20ec8668e9222305324b19fe9"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C173/global-plan-before-r2.md",
+      "sha256": "9588a0f9f930496db9c00ddf8b0537fe5eba7ddaea9b8ecb022ebc1f10cf58f9"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C173/user-actions-before-r2.md",
+      "sha256": "1fa36730acf80662db4ff27d342a8afd353dfeb62cc1935cc6e6915948d93084"
+    }
+  ],
+  "review_path": "reviews/review-RE-C173-r1.md",
+  "review_sha256": "a7dd88ac5419888339071145dc64b0721718e2024dea3f4915a42851f8abbc51",
+  "audit_path": "reviews/archive/RE-C173/reviewer-verification-r1.json",
+  "audit_sha256": "575f82985a08d74141e2df7943b71c63f4434cc9cd48e478629ee964b28fbeca",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "remaining": "Original groups3/4: complete scoped immediate ordinal refusal/publication recovery model/file objects; finite code/source/config/sink/control identities. Help/doc correction with joined ordinary-loop proof.",
+  "recorded_utc": "2026-11-07T12:06:00.606596+00:00"
+}

@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C173",
+  "revision": 1,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "workflow_status_observed": "review_pending",
+  "durable_starts": [
+    {
+      "iteration": 1795,
+      "iteration_id": "Iteration1795",
+      "cycle_id": "RE-C173",
+      "started_utc": "2026-11-07T11:47:52.035391+00:00"
+    },
+    {
+      "iteration": 1796,
+      "iteration_id": "Iteration1796",
+      "cycle_id": "RE-C173",
+      "started_utc": "2026-11-07T11:54:46.815133+00:00"
+    },
+    {
+      "iteration": 1797,
+      "iteration_id": "Iteration1797",
+      "cycle_id": "RE-C173",
+      "started_utc": "2026-11-07T11:56:19.304550+00:00"
+    }
+  ],
+  "canonical_report_hashes_normalized_lf": [
+    {
+      "iteration": 1795,
+      "iteration_id": "Iteration1795",
+      "cycle_id": "RE-C173",
+      "outcome": "partial",
+      "body_sha256": "a8d7fe69c43b8c76c90b1847ecfb912051ddde90a4f9f090800bd45d97d33253",
+      "actual_body_sha256": "a8d7fe69c43b8c76c90b1847ecfb912051ddde90a4f9f090800bd45d97d33253",
+      "match": true
+    },
+    {
+      "iteration": 1796,
+      "iteration_id": "Iteration1796",
+      "cycle_id": "RE-C173",
+      "outcome": "partial",
+      "body_sha256": "ddaeac028ef4adaa0e8ce4b65f2ba73b53b5cf193b38422fbc47a296e3bc9dce",
+      "actual_body_sha256": "ddaeac028ef4adaa0e8ce4b65f2ba73b53b5cf193b38422fbc47a296e3bc9dce",
+      "match": true
+    },
+    {
+      "iteration": 1797,
+      "iteration_id": "Iteration1797",
+      "cycle_id": "RE-C173",
+      "outcome": "partial",
+      "body_sha256": "b8e5b7a1128cdc97054b38d5670975f390bcd766e0291c0a21664453ca77e012",
+      "actual_body_sha256": "b8e5b7a1128cdc97054b38d5670975f390bcd766e0291c0a21664453ca77e012",
+      "match": true
+    }
+  ],
+  "raw_streams": [
+    {
+      "path": "runs/iteration1796-c173-ordinal/ordinal.in",
+      "bytes": 141,
+      "sha256": "1554a9be16d395392cf8b7ff084909dad4f64613635ec6d4dde21b90c1e2103f",
+      "match": true
+    },
+    {
+      "path": "runs/iteration1796-c173-ordinal/ordinal.out",
+      "bytes": 10659,
+      "sha256": "ab979fa6de4c912490279cbf0864357feb718a74001efab7c893c062c5d8da13",
+      "match": true
+    },
+    {
+      "path": "runs/iteration1796-c173-ordinal/ordinal.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "match": true
+    },
+    {
+      "path": "runs/iteration1796-c173-ordinal/control.in",
+      "bytes": 92,
+      "sha256": "8e5c58d9276c049f4737e1f8065d122e29e428e5ace5a43c53ccba44ae664d56",
+      "match": true
+    },
+    {
+      "path": "runs/iteration1796-c173-ordinal/control.out",
+      "bytes": 5737,
+      "sha256": "3f10acf5235a0b2b6d03395be7242cb516888a772646bed29d740b9795c387f9",
+      "match": true
+    },
+    {
+      "path": "runs/iteration1796-c173-ordinal/control.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "match": true
+    },
+    {
+      "path": "runs/iteration1797-c173-pubfail/child.in",
+      "bytes": 119,
+      "sha256": "b6129232fb827e9c0afe2562c87d509e3fb5afa08ee22112799d6e689d303a74",
+      "match": true
+    },
+    {
+      "path": "runs/iteration1797-c173-pubfail/child.out",
+      "bytes": 4417,
+      "sha256": "dcd6c9119c8545802ff49c738ac1c592462660cbe26e7a8c6d598a37dbcf2d2b",
+      "match": true
+    },
+    {
+      "path": "runs/iteration1797-c173-pubfail/child.err",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "match": true
+    }
+  ],
+  "raw_stream_population": "1796 ordinal/control and1797 child stdin/stdout/stderr: nine files only",
+  "proof_tags": [
+    "armed",
+    "restored-before-retry",
+    "published",
+    "published",
+    "published",
+    "exit"
+  ],
+  "armed_restored_scoped_objects_equal": true,
+  "restored_callable_identity_recorded": true,
+  "scope_limits": [
+    "No separate refused object row",
+    "presentation.content and presentation.unsupported omitted",
+    "No command boundary snapshots for malformed/range/no-page refusals",
+    "checkpoint_path null; no file population/byte objects declared",
+    "Module names only, no per-module code paths/content hashes or consumed source/config population in manifest",
+    "Sink installed in observer; independent controls not identity-bound in acquisition manifest"
+  ],
+  "module_name_population": {
+    "names": 156,
+    "file_lines": 159,
+    "status_markers": 3
+  },
+  "source_inspection": [
+    "runs/iteration1797-c173-pubfail/observe/sitecustomize.py",
+    "runs/iteration1797-c173-pubfail/run.py",
+    "runs/iteration1796-c173-ordinal/run.py",
+    "replay/placed_terminal.py",
+    "replay/placed_session.py",
+    "replay/interaction.py",
+    "tests/test_placed_terminal.py"
+  ],
+  "unchanged_preimage_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "254f7bffeff228291313ed55121e83ca71185fc030437a52cd077a18a30c7b13",
+    "reviews/workflow-status.json": "4936c06a00eaaa1b997f7c78c7e1ca194d1f252712de9864ea6ceb9ee429a613",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "3e26e21cb606f2c2a5bb94a6c3f6909326d4c685289fc24ffcb8b15e10ab1521",
+    "replay/placed_terminal.py": "4a04da67e15b11ea9c1d7f79aff6c66b33db57a196435ee402152bb819be84fa",
+    "replay/placed_session.py": "e2147de75fb05f8bf6e3c4833e66818975a56782cb64cac200169ed3781c8693",
+    "tests/test_placed_terminal.py": "4862f5256f481ba1ef5f4bfe4c3f0880616bf73f41b84e6c60259ada52a170f0",
+    "tests/run_all.py": "0f8f60afb3646fb9c5eab0fc1088343159f125f7aaed0fd407d8f69f68655e24",
+    "evidence/product-iteration-1795.json": "5cfcd87d8359ae831ee66b1e807753064f61c0da7cc23faacc288f877820b125",
+    "evidence/product-iteration-1796.json": "f099bf0ed307f90f55df421cd27de36f108fc5567e595cab2407c08af4ce7bc5",
+    "evidence/product-iteration-1797.json": "a03f8e9701a978b5e35cad79205f497d6cecee0551cc1de3e65a356a7b799132"
+  },
+  "old_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "f5a8e1d947df673a52561a03706269add54758ce5792b0ed8784df17c567ffa0",
+    "AUTONOMOUS_RE_REPORTS.md": "4816ec662b3077b721470eb3e1afcbbda4862ff20ec8668e9222305324b19fe9",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "9588a0f9f930496db9c00ddf8b0537fe5eba7ddaea9b8ecb022ebc1f10cf58f9",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "1fa36730acf80662db4ff27d342a8afd353dfeb62cc1935cc6e6915948d93084",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "e9e6e8cfb9a0a495fdea242e8c12e23d4aedf096acdd1c174290903690fa3d3f"
+  },
+  "parent_test_evidence": "runs/iteration1797-c173-pubfail/suite.log: Ran94 tests, OK; not rerun by reviewer",
+  "product_test_build_desktop_execution": false
+}

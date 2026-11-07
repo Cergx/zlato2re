@@ -1,0 +1,57 @@
+<!-- re-reports {"cycle_id":"RE-C173","revision":1,"review_baseline":1794,"N":3} -->
+
+# Active autonomous RE iteration reports
+
+RE-C173r1/G2/N3; baseline/review1794; cycle0/10,interval0/3,next1795/review by1797. DISTINCT ordinary terminal current-page ordinal dialogue selection (`choose <n>`), not Save As/companion/atlas finalizer. No substantive starts yet. Parent independently verifies authentic C172 strategist bridge/ready transition, aligns STATE, activates and obtains ONE verified acknowledged C172 @task result with fresh parent-clock recorded_utc BEFORE1795. Owner files alone are not activation.
+
+C172 CLOSED PARTIAL finalr3: TEN starts1785–1794,nine canonical PARTIAL and RESEARCH-ONLY1789,final interval4/4,zero unused starts. Verbatim final plan/full reports archived and hashes verified BEFORE reset under reviews/archive/RE-C172/. Review reviews/review-RE-C172-r3.md accepts guarded ordinary Save As, one earned writer/Loads and distinct continuation; full original consumer/state-file/recovery/attribution groups2/3/4 remain partial.1794 fails before product save and flips a flag without restoring callable; no reached atomic-writer proof.1793 selected post-success snapshots and installed sink do not establish full pairs/identity/blanket desktop abstention. Canonical report bodies unchanged; default owns factual STATE/evidence corrections.
+
+C170/C171 PARTIAL; C166/C168/C169 BLOCKED; C157/C158/C162 PARTIAL unchanged; late1776 preserved in predecessor archives. Whole project incomplete; optimization UNMEASURED. BACKGROUND ONLY, desktop terminally paused; no Tk/Tcl/game/DXWnd/focus/input/capture/native-memory/debugger/audio/desktop retry. Mode/STOP/pause/owner/roles/standing authorization unchanged; only operator clears STOP. No user-only prerequisite. Reviewer leaves STATE/status/RESULTS_RU/stable LOOP/product/tests/evidence unchanged and activates/dispatches nobody.
+
+<!-- re-start {"iteration": 1795, "iteration_id": "Iteration1795", "cycle_id": "RE-C173", "started_utc": "2026-11-07T11:47:52.035391+00:00"} -->
+
+<!-- re-report {"iteration": 1795, "iteration_id": "Iteration1795", "cycle_id": "RE-C173", "outcome": "partial", "body_sha256": "a8d7fe69c43b8c76c90b1847ecfb912051ddde90a4f9f090800bd45d97d33253"} -->
+Iteration1795 delivered the explicit `choose <n>` ordinal dialogue input.
+
+**Command and mapping.** Each page prints `Choices: choose 1=<key>, ...` derived from the same structured reply order, and `choose <n>` prints `Choice n -> reply <key>` and calls the shared `PlacedSession.choose(key)`. Malformed, zero/negative, out-of-range and no-page requests print named refusals with state unchanged; bare reply keys remain the distinct advanced source-key interface.
+
+**Smoke.** The ordinary CLI: 7807 `choose 2` → 7629 → 8390 with money 1000; refusals for 0/9/x/bare; 7741 `choose 1` → 7742 → 7750 with money 995 exactly once; 7750 `choose 1` → 7744 → 7748. Exit 0, empty stderr (`runs/iteration1795-c173-choose`).
+
+**Verification.** `tests/test_placed_terminal.py` runs **93 tests OK** (floor 90→93), including mapping, refusals and ordinal reuse without duplicate effects.
+
+**Next.** 1796 uses the ordinal interface in one real ordinary CLI child through commander and agent with live consumer output and boundary captures.
+
+**Limits.** No native input claim; the mapping is derived from the current structured reply order only.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1796, "iteration_id": "Iteration1796", "cycle_id": "RE-C173", "started_utc": "2026-11-07T11:54:46.815133+00:00"} -->
+
+<!-- re-report {"iteration": 1796, "iteration_id": "Iteration1796", "cycle_id": "RE-C173", "outcome": "partial", "body_sha256": "ddaeac028ef4adaa0e8ce4b65f2ba73b53b5cf193b38422fbc47a296e3bc9dce"} -->
+Iteration1796 ran one real ordinary CLI child through the ordinal interface, with a distinct source-key control.
+
+**Ordinal route.** Commander `choose 2` → 7629 → 8390; dismiss/travel/speaker; `choose 1` → 7742 → 7750 with money **995 exactly once**; `choose 1` → 7744 → 7748; dismiss/reopen to 7741; clean quit. Pages 7807/8390/7741/7750/7748/7741, zero refusals, empty stderr.
+
+**Control.** A separate ordinary CLI child using bare 7629/7742/7744 produced the same page path and one debit, remaining a distinct advanced interface (pids 20440/20356, `runs/iteration1796-c173-ordinal`).
+
+**Attribution.** Raw stdin/stdout/stderr and child identity (argv/cwd/executable/environment) are retained.
+
+**Next.** 1797 is the interval's third start: the reached ordinal publication failure with exact consumed-callable restoration, then the review by 1797.
+
+**Limits.** The ordinals reuse the same structured reply order; the debit appears exactly once, while the ledger is echoed by each consumer output by design.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1797, "iteration_id": "Iteration1797", "cycle_id": "RE-C173", "started_utc": "2026-11-07T11:56:19.304550+00:00"} -->
+
+<!-- re-report {"iteration": 1797, "iteration_id": "Iteration1797", "cycle_id": "RE-C173", "outcome": "partial", "body_sha256": "b8e5b7a1128cdc97054b38d5670975f390bcd766e0291c0a21664453ca77e012"} -->
+Iteration1797 proved a reached product publication failure on an ordinal choice, with the exact callable restored before the identical retry.
+
+**Sequence.** In one ordinary CLI child, `choose 0` and `choose 99` refused with state unchanged. `choose 2` reached the REAL `PlacedSession._publish`, whose publish callable had been replaced by a failing one: `Refused: publication failed: injected ordinal publication failure; state unchanged`, and the armed and restored snapshots are **equal**. The stdout tee then reinstated the **exact original callable** (`restored_identity=True`) before the identical `choose 2` retry, which published `Page 8390`. The route continued to 7741 and `choose 1` → 7750 with money **995 exactly once**.
+
+**Attribution.** The retained sink was installed, zero desktop attempts, 155 modules, empty stderr; the proof rows record the original and failing callables and the pre/restored snapshots (`runs/iteration1797-c173-pubfail`).
+
+**Verification.** `tests/test_placed_terminal.py` runs **94 tests OK** (floor 93→94), including the publication-failure regression.
+
+**Next.** The interval is 3/3 spent; the mandatory review by 1797 decides the disposition.
+
+**Limits.** The failure is injected by replacing the session publish callable; the real product `_publish` calls it, and the exact original callable is reinstated before the retry with in-process identity verified.
+<!-- /re-report -->
