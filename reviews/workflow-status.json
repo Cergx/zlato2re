@@ -1,18 +1,11 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C168",
+  "active_cycle": "RE-C169",
   "last_transition": {
-    "id": "RE-C168-r2-to-r3",
-    "receipt": "reviews/transitions/RE-C168-r2-to-r3.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C168-r3-to-RE-C169",
+    "receipt": "reviews/transitions/RE-C168-r3-to-RE-C169.receipt.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C168",
-    "reason": "cycle ceiling 10/10 reached: eligibility inputs traced to a received character record; acceptance cannot be met without a new producer or native recording; close decision needed",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

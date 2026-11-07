@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "kind": "genuine_cycle_close_recovery",
+  "status": "archives_verified_before_reports_reset",
+  "closed_cycle": "RE-C168",
+  "next_cycle": "RE-C169",
+  "recorded_utc": "2026-11-07T04:55:40.887116+00:00",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C168/task-plan-r3.md",
+      "sha256": "2bfd79e58d90f23654604deb29557585b8ef3fdc7fbd9a383c5880614afdd520"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C168/iteration-reports.md",
+      "sha256": "09f95f0798464acb2b6ff7ece7a27bad4fdc7791be44779bd03d784735e7e7f8"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C168/closure.json",
+      "sha256": "2ae997627e4aaef644577fc2e2272746a242bbe117518a84c819deddc2eea633"
+    }
+  ],
+  "owner_snapshot_sources": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": {
+      "archived_path": "reviews/archive/RE-C168/task-plan-r3.md",
+      "sha256": "2bfd79e58d90f23654604deb29557585b8ef3fdc7fbd9a383c5880614afdd520"
+    },
+    "AUTONOMOUS_RE_REPORTS.md": {
+      "archived_path": "reviews/archive/RE-C168/iteration-reports.md",
+      "sha256": "09f95f0798464acb2b6ff7ece7a27bad4fdc7791be44779bd03d784735e7e7f8"
+    },
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": {
+      "archived_path": "reviews/archive/RE-C168/global-plan-before-close-r3.md",
+      "sha256": "e5d8e609ab6b18f9e7251035d8907ca4a1b897f16811627403b7160cbf2a5ca5"
+    },
+    "AUTONOMOUS_RE_USER_ACTIONS.md": {
+      "archived_path": "reviews/archive/RE-C168/user-actions-before-close-r3.md",
+      "sha256": "4b69018619c435b436521ed3e535025db772279e7b13da50fb1a8995679ca27d"
+    }
+  },
+  "original_history_sha256": "2c82c126aa3d60c19a8caf1b82dc60b0bd141e5f274c986a37bc7dfe695963a9",
+  "historical_bytes_preserved": true,
+  "review_path": "reviews/review-RE-C168-r3.md",
+  "review_sha256": "efbda0eba5f4ece7eb3647e9d3352da778b0e9614aa070b152041e06563489b8",
+  "workflow_status_preserved_sha256": "e7572530de897226c6298ad39a3930909a3ec0e23008973b3c877951ec701717",
+  "state_preserved_sha256": "247c519602e30ff39330b113c9ed74b539bede8cd6ef0d1e2088bd1426a99004",
+  "starts_and_reports_preserved": [
+    1745,
+    1746,
+    1747,
+    1748,
+    1749,
+    1750,
+    1751,
+    1752,
+    1753,
+    1754
+  ],
+  "activation_and_reporting_owner": "default after verified authentic bridge and transition; no new RE before acknowledged C168 reporter"
+}

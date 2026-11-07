@@ -31,5 +31,13 @@
     "fetch.log": "cc7a3cce0c00f30b517e5dcbd7990a95f1eddb00871f7186c4e13b29213cfc62",
     "fetch2.log": "11639b005df5edcabd20d3af2502ecbdd057ea81c3b98a50b3d674c256113f9b",
     "funcat-120b327c.log": "55f3adfe3598a87b145b2435d268aa3700442c46b9a9e27f4fcce9998e58d7e1"
+  },
+  "corrections": {
+    "recorded_utc": "2026-11-07T05:02:31Z",
+    "by": "reviews/review-RE-C168-r3.md",
+    "items": [
+      "WITHDRAWN as overstated: \"the acceptance cannot be met without native recording\" is not proven. The traced chain shows a received character record feeds the predicate; whether a supported producer or another decode route can supply it is open.",
+      "The closure recommendation is therefore scoped to this cycle's evidence, not to the project."
+    ]
   }
 }

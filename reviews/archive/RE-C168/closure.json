@@ -1,0 +1,217 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C168",
+  "final_revision": 3,
+  "status": "blocked",
+  "decision": "close_blocked",
+  "outcome": "All four original native-backed reversible earned-sword equipment groups unmet. Ten research-only starts; no product change. Immediate selected-record fetch/copy narrowed, but actual fresh-owner input producer, item semantics, admission and inverse remain unbound. Not global impossibility or user-only blocker.",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1744,
+  "review_baseline": 1751,
+  "review_budget": 3,
+  "iteration_range": [
+    1745,
+    1754
+  ],
+  "cycle_started_iterations": 10,
+  "cycle_started_iteration_ids": [
+    1745,
+    1746,
+    1747,
+    1748,
+    1749,
+    1750,
+    1751,
+    1752,
+    1753,
+    1754
+  ],
+  "counted_iterations": 10,
+  "final_interval_iterations": 3,
+  "final_interval_iteration_ids": [
+    1752,
+    1753,
+    1754
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 0,
+  "durable_starts": [
+    {
+      "iteration": 1745,
+      "iteration_id": "Iteration1745",
+      "cycle_id": "RE-C168",
+      "started_utc": "2026-11-07T04:03:30.640132+00:00"
+    },
+    {
+      "iteration": 1746,
+      "iteration_id": "Iteration1746",
+      "cycle_id": "RE-C168",
+      "started_utc": "2026-11-07T04:07:12.348918+00:00"
+    },
+    {
+      "iteration": 1747,
+      "iteration_id": "Iteration1747",
+      "cycle_id": "RE-C168",
+      "started_utc": "2026-11-07T04:13:03.063873+00:00"
+    },
+    {
+      "iteration": 1748,
+      "iteration_id": "Iteration1748",
+      "cycle_id": "RE-C168",
+      "started_utc": "2026-11-07T04:20:15.609120+00:00"
+    },
+    {
+      "iteration": 1749,
+      "iteration_id": "Iteration1749",
+      "cycle_id": "RE-C168",
+      "started_utc": "2026-11-07T04:27:34.607664+00:00"
+    },
+    {
+      "iteration": 1750,
+      "iteration_id": "Iteration1750",
+      "cycle_id": "RE-C168",
+      "started_utc": "2026-11-07T04:30:06.205496+00:00"
+    },
+    {
+      "iteration": 1751,
+      "iteration_id": "Iteration1751",
+      "cycle_id": "RE-C168",
+      "started_utc": "2026-11-07T04:38:02.886207+00:00"
+    },
+    {
+      "iteration": 1752,
+      "iteration_id": "Iteration1752",
+      "cycle_id": "RE-C168",
+      "started_utc": "2026-11-07T04:45:51.717735+00:00"
+    },
+    {
+      "iteration": 1753,
+      "iteration_id": "Iteration1753",
+      "cycle_id": "RE-C168",
+      "started_utc": "2026-11-07T04:48:58.983950+00:00"
+    },
+    {
+      "iteration": 1754,
+      "iteration_id": "Iteration1754",
+      "cycle_id": "RE-C168",
+      "started_utc": "2026-11-07T04:52:00.021265+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1745,
+      "iteration_id": "Iteration1745",
+      "cycle_id": "RE-C168",
+      "outcome": "research-only",
+      "body_sha256": "ea6244415680f93dde5f16d789308b1b531975e55882981d6d5bedd8a72b16de"
+    },
+    {
+      "iteration": 1746,
+      "iteration_id": "Iteration1746",
+      "cycle_id": "RE-C168",
+      "outcome": "research-only",
+      "body_sha256": "55c43a33b83a07e5240813b28e78cff22acfb4728ca3be778e1c998a90c5aa61"
+    },
+    {
+      "iteration": 1747,
+      "iteration_id": "Iteration1747",
+      "cycle_id": "RE-C168",
+      "outcome": "research-only",
+      "body_sha256": "4bbafa946ff2e7fc7bf045a017b01435376a80e7d03a2a3a41d78744025e5752"
+    },
+    {
+      "iteration": 1748,
+      "iteration_id": "Iteration1748",
+      "cycle_id": "RE-C168",
+      "outcome": "research-only",
+      "body_sha256": "5cb824e0f2d4db91c6396f1d8d71484a30e2f5d9c0c637b17f596d13dd98e4b4"
+    },
+    {
+      "iteration": 1749,
+      "iteration_id": "Iteration1749",
+      "cycle_id": "RE-C168",
+      "outcome": "research-only",
+      "body_sha256": "32e9b2e081f0b59bd946d639fd5c80c08915cf6e52df9820fb80e550ce29d200"
+    },
+    {
+      "iteration": 1750,
+      "iteration_id": "Iteration1750",
+      "cycle_id": "RE-C168",
+      "outcome": "research-only",
+      "body_sha256": "a03805374ec6041de0a6e6ca618fee35eece96ec245f4258dbc7f9df1b2fec73"
+    },
+    {
+      "iteration": 1751,
+      "iteration_id": "Iteration1751",
+      "cycle_id": "RE-C168",
+      "outcome": "research-only",
+      "body_sha256": "fbb0c07ca82e8bd0f67d324b8ea5300a116be9208eb0add50067550015b4141b"
+    },
+    {
+      "iteration": 1752,
+      "iteration_id": "Iteration1752",
+      "cycle_id": "RE-C168",
+      "outcome": "research-only",
+      "body_sha256": "baef5dd3daabc2a9bdd70b6225def07e4fc0ca6f50dfc52f359fe4c7ed5f267c"
+    },
+    {
+      "iteration": 1753,
+      "iteration_id": "Iteration1753",
+      "cycle_id": "RE-C168",
+      "outcome": "research-only",
+      "body_sha256": "fa7a0c3c1fc90c61ffc56bd1c25b17f0060010a7fbf3a698131ad125d6051abe"
+    },
+    {
+      "iteration": 1754,
+      "iteration_id": "Iteration1754",
+      "cycle_id": "RE-C168",
+      "outcome": "research-only",
+      "body_sha256": "0202a5549c3bffa88db186cd9ddc7c109e9d598d30d430d3658fdfffde31360a"
+    }
+  ],
+  "review_path": "reviews/review-RE-C168-r3.md",
+  "review_sha256": "efbda0eba5f4ece7eb3647e9d3352da778b0e9614aa070b152041e06563489b8",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C168/task-plan-r3.md",
+      "sha256": "2bfd79e58d90f23654604deb29557585b8ef3fdc7fbd9a383c5880614afdd520"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C168/iteration-reports.md",
+      "sha256": "09f95f0798464acb2b6ff7ece7a27bad4fdc7791be44779bd03d784735e7e7f8"
+    }
+  ],
+  "accepted_groups": {
+    "1_native_contract_and_actual_inputs": "unmet",
+    "2_actual_reversible_owned_action": "unmet",
+    "3_equipment_continuity_atomic_recovery": "unmet",
+    "4_scoped_background_equipment_consumer_envelope": "unmet; no equipment child or changed-path implementation"
+  },
+  "corrections": [
+    "Final interval has THREE starts1752–1754, not four; canonical bodies preserved",
+    "Initial copied table is not proof of post-recompute invariant; displacement census/metadata do not exclude aliases/callees",
+    "Immediate buffer source is not an ultimate fresh-record producer or mandatory native-recording necessity",
+    "Prior scalar0xa versus skill0x15 and saved/template versus calculated-owner provenance corrections remain binding"
+  ],
+  "reviewer_verification_path": "reviews/archive/RE-C168/reviewer-verification-r3.json",
+  "reviewer_verification_sha256": "9ff0753396f55d161210fe5a074e2c8c775b766708a1db4f6c1dee83c5fbf5bd",
+  "evidence_paths": [
+    "evidence/product-iteration-1752.json",
+    "evidence/product-iteration-1753.json",
+    "evidence/product-iteration-1754.json"
+  ],
+  "successor": {
+    "cycle_id": "RE-C169",
+    "N": 3,
+    "global_milestone": "G3",
+    "distinct_outcome": "Native-backed read-only requirement details in existing ordinary owned-sword item command; no eligibility or equip/unequip",
+    "reason_for_item_layout_first": "Independent useful item consumer; fresh character-record producer remains deferred, not guessed or renamed"
+  },
+  "optimization": "UNMEASURED",
+  "user_only_blocker": null,
+  "recorded_utc": "2026-11-07T04:55:40.887116+00:00"
+}

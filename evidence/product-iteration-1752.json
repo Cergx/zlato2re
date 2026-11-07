@@ -40,5 +40,12 @@
     "proxy-ctor.log": "bbe8e0efba69be432bfb06991bffff4042babc77758d88e3af9741077d6d1e67",
     "recompute2-0x120b0278.log": "0f9560ad7a5ae7d8cca85d752b24611671f279dbe9e41794f21c12b54d8b1d54",
     "recompute2-0x120b0690.log": "c0e586e5e3c436b4096e34c112d4b652876f323c4aa90f5bf42f17e47fad326c"
+  },
+  "corrections": {
+    "recorded_utc": "2026-11-07T05:02:31Z",
+    "by": "reviews/review-RE-C168-r3.md",
+    "items": [
+      "SCOPED: the store census proves the two recompute bodies contain no direct store into 0x7c..0xe8; it does not prove recompute invariance, because indirect writes through pointers computed elsewhere are not excluded."
+    ]
   }
 }

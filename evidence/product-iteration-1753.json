@@ -29,5 +29,12 @@
   "harness_hashes": {
     "funcat-0x120b0278.log": "bf6adfdae33d96f6d0bd373bcc5721be56c5fc4c5366f4bbcbb29046a4a99d86",
     "funcat-0x120b0690.log": "09a3bc251e104df9b872868bc6d80125ba226152c66102b73f067cf08ff7c887"
+  },
+  "corrections": {
+    "recorded_utc": "2026-11-07T05:02:31Z",
+    "by": "reviews/review-RE-C168-r3.md",
+    "items": [
+      "SCOPED: \"the table is not overwritten after the copy\" is a statement about the scanned bodies only; it is not a proof of recompute invariance."
+    ]
   }
 }

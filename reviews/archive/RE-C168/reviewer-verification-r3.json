@@ -1,0 +1,242 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C168",
+  "final_revision": 3,
+  "recorded_utc": "2026-11-07T04:55:40.887116+00:00",
+  "kind": "retained-source strategic closure verification; no research or consumer execution",
+  "accounting": {
+    "started_iterations": [
+      {
+        "iteration": 1745,
+        "iteration_id": "Iteration1745",
+        "cycle_id": "RE-C168",
+        "started_utc": "2026-11-07T04:03:30.640132+00:00"
+      },
+      {
+        "iteration": 1746,
+        "iteration_id": "Iteration1746",
+        "cycle_id": "RE-C168",
+        "started_utc": "2026-11-07T04:07:12.348918+00:00"
+      },
+      {
+        "iteration": 1747,
+        "iteration_id": "Iteration1747",
+        "cycle_id": "RE-C168",
+        "started_utc": "2026-11-07T04:13:03.063873+00:00"
+      },
+      {
+        "iteration": 1748,
+        "iteration_id": "Iteration1748",
+        "cycle_id": "RE-C168",
+        "started_utc": "2026-11-07T04:20:15.609120+00:00"
+      },
+      {
+        "iteration": 1749,
+        "iteration_id": "Iteration1749",
+        "cycle_id": "RE-C168",
+        "started_utc": "2026-11-07T04:27:34.607664+00:00"
+      },
+      {
+        "iteration": 1750,
+        "iteration_id": "Iteration1750",
+        "cycle_id": "RE-C168",
+        "started_utc": "2026-11-07T04:30:06.205496+00:00"
+      },
+      {
+        "iteration": 1751,
+        "iteration_id": "Iteration1751",
+        "cycle_id": "RE-C168",
+        "started_utc": "2026-11-07T04:38:02.886207+00:00"
+      },
+      {
+        "iteration": 1752,
+        "iteration_id": "Iteration1752",
+        "cycle_id": "RE-C168",
+        "started_utc": "2026-11-07T04:45:51.717735+00:00"
+      },
+      {
+        "iteration": 1753,
+        "iteration_id": "Iteration1753",
+        "cycle_id": "RE-C168",
+        "started_utc": "2026-11-07T04:48:58.983950+00:00"
+      },
+      {
+        "iteration": 1754,
+        "iteration_id": "Iteration1754",
+        "cycle_id": "RE-C168",
+        "started_utc": "2026-11-07T04:52:00.021265+00:00"
+      }
+    ],
+    "canonical_reports": [
+      {
+        "iteration": 1745,
+        "iteration_id": "Iteration1745",
+        "cycle_id": "RE-C168",
+        "outcome": "research-only",
+        "body_sha256": "ea6244415680f93dde5f16d789308b1b531975e55882981d6d5bedd8a72b16de"
+      },
+      {
+        "iteration": 1746,
+        "iteration_id": "Iteration1746",
+        "cycle_id": "RE-C168",
+        "outcome": "research-only",
+        "body_sha256": "55c43a33b83a07e5240813b28e78cff22acfb4728ca3be778e1c998a90c5aa61"
+      },
+      {
+        "iteration": 1747,
+        "iteration_id": "Iteration1747",
+        "cycle_id": "RE-C168",
+        "outcome": "research-only",
+        "body_sha256": "4bbafa946ff2e7fc7bf045a017b01435376a80e7d03a2a3a41d78744025e5752"
+      },
+      {
+        "iteration": 1748,
+        "iteration_id": "Iteration1748",
+        "cycle_id": "RE-C168",
+        "outcome": "research-only",
+        "body_sha256": "5cb824e0f2d4db91c6396f1d8d71484a30e2f5d9c0c637b17f596d13dd98e4b4"
+      },
+      {
+        "iteration": 1749,
+        "iteration_id": "Iteration1749",
+        "cycle_id": "RE-C168",
+        "outcome": "research-only",
+        "body_sha256": "32e9b2e081f0b59bd946d639fd5c80c08915cf6e52df9820fb80e550ce29d200"
+      },
+      {
+        "iteration": 1750,
+        "iteration_id": "Iteration1750",
+        "cycle_id": "RE-C168",
+        "outcome": "research-only",
+        "body_sha256": "a03805374ec6041de0a6e6ca618fee35eece96ec245f4258dbc7f9df1b2fec73"
+      },
+      {
+        "iteration": 1751,
+        "iteration_id": "Iteration1751",
+        "cycle_id": "RE-C168",
+        "outcome": "research-only",
+        "body_sha256": "fbb0c07ca82e8bd0f67d324b8ea5300a116be9208eb0add50067550015b4141b"
+      },
+      {
+        "iteration": 1752,
+        "iteration_id": "Iteration1752",
+        "cycle_id": "RE-C168",
+        "outcome": "research-only",
+        "body_sha256": "baef5dd3daabc2a9bdd70b6225def07e4fc0ca6f50dfc52f359fe4c7ed5f267c"
+      },
+      {
+        "iteration": 1753,
+        "iteration_id": "Iteration1753",
+        "cycle_id": "RE-C168",
+        "outcome": "research-only",
+        "body_sha256": "fa7a0c3c1fc90c61ffc56bd1c25b17f0060010a7fbf3a698131ad125d6051abe"
+      },
+      {
+        "iteration": 1754,
+        "iteration_id": "Iteration1754",
+        "cycle_id": "RE-C168",
+        "outcome": "research-only",
+        "body_sha256": "0202a5549c3bffa88db186cd9ddc7c109e9d598d30d430d3658fdfffde31360a"
+      }
+    ],
+    "body_hash_verified_iterations": [
+      1745,
+      1746,
+      1747,
+      1748,
+      1749,
+      1750,
+      1751,
+      1752,
+      1753,
+      1754
+    ],
+    "final_interval_iteration_ids": [
+      1752,
+      1753,
+      1754
+    ],
+    "correction": "1754 recommendation says four r3 starts; factual interval is three"
+  },
+  "listing_hashes_verified": [
+    {
+      "path": "runs/iteration1752-probe/proxy-ctor.log",
+      "sha256": "bbe8e0efba69be432bfb06991bffff4042babc77758d88e3af9741077d6d1e67"
+    },
+    {
+      "path": "runs/iteration1752-probe/recompute2-0x120b0278.log",
+      "sha256": "0f9560ad7a5ae7d8cca85d752b24611671f279dbe9e41794f21c12b54d8b1d54"
+    },
+    {
+      "path": "runs/iteration1752-probe/recompute2-0x120b0690.log",
+      "sha256": "c0e586e5e3c436b4096e34c112d4b652876f323c4aa90f5bf42f17e47fad326c"
+    },
+    {
+      "path": "runs/iteration1753-c168-recompute/funcat-0x120b0278.log",
+      "sha256": "bf6adfdae33d96f6d0bd373bcc5721be56c5fc4c5366f4bbcbb29046a4a99d86"
+    },
+    {
+      "path": "runs/iteration1753-c168-recompute/funcat-0x120b0690.log",
+      "sha256": "09a3bc251e104df9b872868bc6d80125ba226152c66102b73f067cf08ff7c887"
+    },
+    {
+      "path": "runs/iteration1754-c168-fetch/fetch.log",
+      "sha256": "cc7a3cce0c00f30b517e5dcbd7990a95f1eddb00871f7186c4e13b29213cfc62"
+    },
+    {
+      "path": "runs/iteration1754-c168-fetch/fetch2.log",
+      "sha256": "11639b005df5edcabd20d3af2502ecbdd057ea81c3b98a50b3d674c256113f9b"
+    },
+    {
+      "path": "runs/iteration1754-c168-fetch/funcat-120b327c.log",
+      "sha256": "55f3adfe3598a87b145b2435d268aa3700442c46b9a9e27f4fcce9998e58d7e1"
+    }
+  ],
+  "independently_supported": [
+    "Selected-id fetch has explicit equality and NULL outcomes in fetch.log/fetch2.log",
+    "Non-null buffer setter copies 0x47 dwords to manager+0x5c0 and conditionally refreshes",
+    "Selector initial record copy and subsequent recompute calls",
+    "Current owner init supplies inventory not received actor record; current item command lacks native requirement details"
+  ],
+  "not_independently_verified": [
+    "Complete alias/callee nonwrite closure for recomputes",
+    "Full immediate writer population or ultimate received-record producer",
+    "GoldenLand.exe packing classification and absolute-literal negative scan",
+    "Predicate identity as actual item-admission check and item tail-to-row semantics",
+    "Mode7/8 direction/inverse and actual actor eligibility"
+  ],
+  "archive_bytes_verified": {
+    "task-plan-r3.md": "2bfd79e58d90f23654604deb29557585b8ef3fdc7fbd9a383c5880614afdd520",
+    "iteration-reports.md": "09f95f0798464acb2b6ff7ece7a27bad4fdc7791be44779bd03d784735e7e7f8",
+    "global-plan-before-close-r3.md": "e5d8e609ab6b18f9e7251035d8907ca4a1b897f16811627403b7160cbf2a5ca5",
+    "user-actions-before-close-r3.md": "4b69018619c435b436521ed3e535025db772279e7b13da50fb1a8995679ca27d"
+  },
+  "surgical_boundary_check": {
+    "original_global_lines_replaced": [
+      1,
+      24,
+      30,
+      41,
+      53
+    ],
+    "history_old_bytes_preserved": true,
+    "history_prefix_occurs_once": true
+  },
+  "intentionally_unchanged_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "247c519602e30ff39330b113c9ed74b539bede8cd6ef0d1e2088bd1426a99004",
+    "reviews/workflow-status.json": "e7572530de897226c6298ad39a3930909a3ec0e23008973b3c877951ec701717",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "ecd20b210c026302299c328a3cf86e61f95d1f10a52ff38df467634beafd120f",
+    "replay/placed_session.py": "65d772bf92fef85366fb4631e9d0f9efbd7cbb6fb83760825ac2ebec505329eb",
+    "replay/placed_terminal.py": "07803c1b928b94063447f215375ec75e10c332715fa7e1d7c581f0586b679c86",
+    "replay/item_catalog.py": "ae79117f54725e21c7e042d5e098ef4929271eaa532329f4d01b57c5bf5f162a",
+    "replay/hero_attributes.py": "2b9f2f2f6e59b3e15e342bf9367cbd36dafe2a2476409b5798559e8e3abfa070",
+    "evidence/product-iteration-1752.json": "ba27f58fb7f4429206be2697e6202757a960b387ffe45f078a08f04899ad8257",
+    "evidence/product-iteration-1753.json": "da0335bb1332d7148897e03fcb4be7602cd6d5c5fcab3af1b901abcb74ef9b05",
+    "evidence/product-iteration-1754.json": "cabf61762ed8b6b34142aaab4fda0d9d42f2e7688d50d00e0a68ab5f98a11756"
+  },
+  "commands_executed": [
+    "python tools/re_workflow.py status"
+  ],
+  "verification_limit": "No game/desktop, new static binary query, product smoke, test/build/formatter, agent dispatch, staging or commit; parent owns subsequent gates and bridge verification."
+}
