@@ -161,3 +161,21 @@ Iteration1753 settled the spec-table provenance; no product change.
 
 **Limits.** Static only; no runtime, no product change, no desktop attempt.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1754, "iteration_id": "Iteration1754", "cycle_id": "RE-C168", "started_utc": "2026-11-07T04:52:00.021265+00:00"} -->
+
+<!-- re-report {"iteration": 1754, "iteration_id": "Iteration1754", "cycle_id": "RE-C168", "outcome": "research-only", "body_sha256": "0202a5549c3bffa88db186cd9ddc7c109e9d598d30d430d3658fdfffde31360a"} -->
+Iteration1754 traced the eligibility record to its source; no product change.
+
+**Fetch.** Proxy vtable `+0x04` (`0x120b3990`) compares the requested id with `FUN_120c54dc(manager)` and returns `manager+0x5c0` only on equality; otherwise it returns NULL (`0x120b39ae XOR EAX,EAX; RET 4`). The proxy is only ever populated for the selected character.
+
+**Setter.** `FUN_120b327c(this, buffer)` copies `0x47` dwords from the caller's buffer into `manager+0x5c0` (`0x120b328f ADD EDI,0x5c0; REP MOVSD 0x47`), calls `FUN_120c4dfc`, then `FUN_120c54dc` and `FUN_1201b034(proxy, selected id)` to refresh the proxy. Its only entry reference is the call at `0x120c5f53` inside `FUN_120c5e50` — manager vtable slot `+0x08`.
+
+**Chain.** Item row → requirement predicate `0x120b2fb8` → proxy getters → proxy copy at `+0x50` and table at `+0x7c` → `FUN_1201b034` fetch → `manager+0x5c0` → `FUN_120b327c` ← received `0x47`-dword character record. The eligibility inputs are runtime-received character state, not packaged data, and a calculated fresh-Hero session has no such record.
+
+**Recommendation.** Close the cycle honestly: the acceptance (a native-backed reversible equipment action for the earned sword 532) cannot be met without a new character-sheet producer or native recording. All four r3 starts and all ten cycle starts were research-only with no product change.
+
+**Open.** The `.itm` row layout the predicate compares, the predicate's identity as the item-requirement check, mode 7/8 direction, the admission chain, and any supported character-record producer.
+
+**Limits.** Static only; no runtime, no product change, no desktop attempt.
+<!-- /re-report -->

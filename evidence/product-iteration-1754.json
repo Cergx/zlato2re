@@ -1,0 +1,35 @@
+{
+  "iteration": 1754,
+  "cycle_id": "RE-C168",
+  "revision": 3,
+  "kind": "record source traced to the received character-record setter",
+  "recorded_utc": "2026-11-07T04:53:20Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1754
+  },
+  "status": "RESEARCH_ONLY_RECORD_SOURCE",
+  "outcome": "research-only",
+  "product_change": "none",
+  "measured": {
+    "fetch": "proxy vtable +0x04 = 0x120b3990: compares the requested id with FUN_120c54dc(manager) and returns manager+0x5c0 only on equality, else NULL (0x120b39ae XOR EAX,EAX; RET 4)",
+    "setter": "FUN_120b327c(this, buffer) copies 0x47 dwords from the caller buffer into manager+0x5c0 (0x120b328f ADD EDI,0x5c0; REP MOVSD 0x47), calls FUN_120c4dfc, then FUN_120c54dc and FUN_1201b034(proxy, selected id) to refresh the proxy; its only entry reference is a call at 0x120c5f53 inside FUN_120c5e50, which is manager vtable slot +0x08 at 0x12133370+8",
+    "chain": "item row -> requirement predicate 0x120b2fb8 -> proxy getters -> proxy fields (+0x50 copy, +0x7c table) -> FUN_1201b034 fetch -> manager+0x5c0 -> FUN_120b327c <- caller buffer (received 0x47-dword character record)",
+    "conclusion": "the eligibility inputs are a received character record delivered through the manager vtable +0x08 handler; they are runtime state, not packaged data, and a calculated fresh-Hero session has no such record"
+  },
+  "cycle_outcome_recommendation": "close honestly: the acceptance (a native-backed reversible equipment action for the earned sword 532) cannot be met without a new character-sheet producer or native recording; all four starts of r3 and all ten cycle starts were research-only with no product change",
+  "open": [
+    ".itm row layout compared by the predicate (row+0x38..+0x50)",
+    "predicate identity as the item-requirement check (earlier-cycle hypothesis)",
+    "mode 7/8 direction and the actual admission chain",
+    "a supported producer for the received 0x47-dword character record"
+  ],
+  "desktop_required_so_far": false,
+  "limits": [
+    "Static only; no runtime, no product change, no desktop attempt."
+  ],
+  "harness_hashes": {
+    "fetch.log": "cc7a3cce0c00f30b517e5dcbd7990a95f1eddb00871f7186c4e13b29213cfc62",
+    "fetch2.log": "11639b005df5edcabd20d3af2502ecbdd057ea81c3b98a50b3d674c256113f9b",
+    "funcat-120b327c.log": "55f3adfe3598a87b145b2435d268aa3700442c46b9a9e27f4fcce9998e58d7e1"
+  }
+}
