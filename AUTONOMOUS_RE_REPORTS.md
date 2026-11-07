@@ -69,3 +69,21 @@ Iteration1757 bound the semantics of the seven requirement fields the item predi
 
 **Limits.** Static analysis only; no runtime, no product change, no desktop attempt. Interval review is due.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1758, "iteration_id": "Iteration1758", "cycle_id": "RE-C169", "started_utc": "2026-11-07T05:23:04.762968+00:00"} -->
+
+<!-- re-report {"iteration": 1758, "iteration_id": "Iteration1758", "cycle_id": "RE-C169", "outcome": "research-only", "body_sha256": "f02630936b841206395324c0e1f50545d1360f0c3e991a5d11697017d16d23ea"} -->
+Iteration1758 bounded the item table's write set and cleared an old packing assumption; no product change.
+
+**Write set.** `GlobalDataRefs` on `DAT_12110edc` returns 256+ references (truncated) with exactly **two writes**: the constructor `FUN_120c92f8` at `0x120c9407` and the teardown `FUN_120c9554` at `0x120c9934`. Rows therefore cannot arrive through the global pointer; they must go through the table object, whose map sits at `+0x8`.
+
+**Map API.** The template class spans `0x120037c0..0x12003b73`: set/insert `FUN_120037c0` (532 bytes, many callers), get-by-value `0x12003a1c`, slot getters `0x120039d4` and `0x12003a78`. The item lookup `FUN_120a4b24` uses the get-by-value path on `[this+0x8]`.
+
+**Module layout.** Both host modules are ordinary unpacked PEs: Server.dll base `0x14000000`, entry RVA `0x6c943`, normal `.text/.text1/.rdata/.data/.data1/.reloc`; Client.dll base `0x12000000`, entry `0xe841c`. The earlier "server is packed" reading is not supported by the section layout.
+
+**Reference method.** A corrected capstone count finds 2002 absolute memory operands in `GoldenLand.exe` `.text` (563 with data-range displacements), so the exe is not address-blind; only the items literal itself has no absolute reference.
+
+**Next.** 1759 follows the table population edge — callers of `FUN_120037c0` that pass an item id and a row buffer — or the server-side tag-4 parser.
+
+**Limits.** Static only; no runtime, no product change, no desktop attempt. The 256-reference cap leaves the reader set non-exhaustive; the two writes are exhaustive because writes are rare and both are accounted.
+<!-- /re-report -->

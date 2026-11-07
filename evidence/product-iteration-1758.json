@@ -1,0 +1,28 @@
+{
+  "iteration": 1758,
+  "cycle_id": "RE-C169",
+  "revision": 2,
+  "kind": "item-table write set bounded; both host modules are unpacked",
+  "recorded_utc": "2026-11-07T05:24:28Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1758
+  },
+  "status": "RESEARCH_ONLY_TABLE_WRITES",
+  "outcome": "research-only",
+  "product_change": "none",
+  "measured": {
+    "global_writes": "GlobalDataRefs on DAT_12110edc returns 256+ references (truncated) with EXACTLY TWO writes: the constructor FUN_120c92f8 at 0x120c9407 and the teardown FUN_120c9554 at 0x120c9934. Rows therefore cannot arrive through the global; they go through the table object (map at +0x8)",
+    "map_api": "the map template class lives at 0x120037c0..0x12003b73: set/insert FUN_120037c0 (532 bytes, many callers), get-by-value 0x12003a1c, get-by-slot 0x120039d4, get-of-slot 0x12003a78; the item lookup FUN_120a4b24 uses the get-by-value path at [this+0x8]",
+    "module_layout": "both host modules are ordinary unpacked PEs: Server.dll base 0x14000000, entry RVA 0x6c943, normal .text/.text1/.rdata/.data/.data1/.reloc; Client.dll base 0x12000000, entry 0xe841c. The earlier \"server is packed\" reading is not supported by the section layout",
+    "absolute_refs": "a corrected capstone count finds 2002 absolute memory operands in GoldenLand.exe .text, 563 with a displacement in the data range, so the exe is not address-blind; only the items literal itself has no absolute reference"
+  },
+  "next_step": "follow the row insert: find callers of FUN_120037c0 that pass an item id and a row buffer (the item-table population edge), or find the server-side .itm parser by its tag-4 read pattern",
+  "desktop_required_so_far": false,
+  "limits": [
+    "Static only; no runtime, no product change, no desktop attempt.",
+    "The 256-reference cap means the reader set is not exhaustive; the two writes are exhaustive because writes are rare and both are accounted."
+  ],
+  "harness_hashes": {
+    "refs.log": "f2375624a1e3cce4228a3691f94db8b32a6c1913b8b62d71bd5d68f8b7c4a7c4"
+  }
+}
