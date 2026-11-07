@@ -1,0 +1,31 @@
+{
+  "iteration": 1759,
+  "cycle_id": "RE-C169",
+  "revision": 2,
+  "kind": "bounded negatives on the population edge; server item accessors identified",
+  "recorded_utc": "2026-11-07T05:27:33Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1759
+  },
+  "status": "RESEARCH_ONLY_POPULATION_NEGATIVE",
+  "outcome": "research-only",
+  "product_change": "none",
+  "measured": {
+    "insert_near_global": "a scan for a DAT_12110edc read followed within 12 instructions by map-set FUN_120037c0 with an ecx+8 adjustment finds NO site, so the table is not populated that way",
+    "event_handler": "FUN_120697ec (event 0x49 handler) only READS the table through FUN_120a4b24 at 0x12069853-0x1206985a and manages UI selection state (+0x188/+0x18c/+0x190); it does not insert rows",
+    "server_item_debug": "Server.dll contains readable strings after all (e.g. .data1 has 835 printable runs), including an item dump FUN_14024af0 (0x14024af0..0x14025108, 1561 bytes, caller FUN_1402a2a4) that prints \"Items in world: %d\", \"TechName: %s (UID:%d)\", \"ResName: %s\" and further fields; it accesses the item/world through virtual slots +0x44, +0x48 and +0xcc, so the host item object is virtual-accessor based",
+    "server_strings_correction": "the earlier \"Server.dll exposes no readable strings\" claim is not supported: the module has normal sections and hundreds of readable ASCII runs in .text/.rdata/.data/.data1/.reloc",
+    "server_world_offsets": "the dump reads world fields at +0x2ab0, +0x2680, +0x150c (EDX+0x150c passed to FUN_14016300), which are host-side world/item structures, not the client row layout"
+  },
+  "next_step": "last start 1760: either (a) find the table population by locating the host->client item-table message and its client-side writer, or (b) hand the interval to the review with the requirement semantics bound but no 532 values",
+  "desktop_required_so_far": false,
+  "limits": [
+    "Static only; no runtime, no product change, no desktop attempt.",
+    "Both searches were bounded scans, so their negatives are bounded to the patterns tried, not to the whole module."
+  ],
+  "harness_hashes": {
+    "funcat-dump.log": "80d0aa596dcd0331f4d21f97cb0c26927328b7236b55431ee427e09272e1c7df",
+    "dump2.log": "7c0a22bc5df5f56c57d34071449a753591c4a226ed7e462e9666805004284478",
+    "event49.log": "ef8d7271e1c66079a3e1434172d2fa9efb92db209b43a0ff6bdc467986e3d1e1"
+  }
+}

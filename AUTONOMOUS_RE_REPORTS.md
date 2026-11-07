@@ -87,3 +87,17 @@ Iteration1758 bounded the item table's write set and cleared an old packing assu
 
 **Limits.** Static only; no runtime, no product change, no desktop attempt. The 256-reference cap leaves the reader set non-exhaustive; the two writes are exhaustive because writes are rare and both are accounted.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1759, "iteration_id": "Iteration1759", "cycle_id": "RE-C169", "started_utc": "2026-11-07T05:25:01.506063+00:00"} -->
+
+<!-- re-report {"iteration": 1759, "iteration_id": "Iteration1759", "cycle_id": "RE-C169", "outcome": "research-only", "body_sha256": "10e541306653adb3eaf0bd7dee8714548144c268d3423ac072a6af4f03ba296e"} -->
+Iteration1759 produced bounded negatives on the item-table population edge and corrected an old server-string belief; no product change.
+
+**Population edge not found by the pattern tried.** Scanning for a `DAT_12110edc` read followed within 12 instructions by the map-set `FUN_120037c0` with an `ecx+8` adjustment finds no site. `FUN_120697ec` (event 0x49) only reads the table through `FUN_120a4b24` at `0x12069853`–`0x1206985a` and manages UI selection state at `+0x188`/`+0x18c`/`+0x190`; it does not insert rows.
+
+**Server is readable and virtual-accessor based.** `Server.dll` has normal sections and hundreds of readable strings (835 printable runs in `.data1`), so the earlier "no readable strings" claim is unsupported. An item dump `FUN_14024af0` (`0x14024af0..0x14025108`, 1561 bytes, caller `FUN_1402a2a4`) prints `Items in world: %d`, `TechName: %s (UID:%d)`, `ResName: %s` and further fields, reaching the item/world through virtual slots `+0x44`, `+0x48` and `+0xcc` and reading world fields at `+0x2ab0`, `+0x2680`, `+0x150c`.
+
+**Last start.** 1760 either finds the host→client item-table message and its client-side writer, or hands the interval to the review with the requirement semantics bound but no 532 values.
+
+**Limits.** Static only; no runtime, no product change, no desktop attempt. Both searches were bounded scans, so their negatives are bounded to the patterns tried, not to the whole module.
+<!-- /re-report -->
