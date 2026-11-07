@@ -2327,6 +2327,25 @@ else:
         page = session.choose(7629)
         self.assertEqual(page['phrase_key'], 8390)
 
+    def test_select_ordinal_refuses_every_named_form_without_mutation(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.open()
+        before = _transition_snapshot(session)
+        for token in (0, -1, '0', '-2', 'x', '', None, True, 99):
+            with self.assertRaises(PlacedSessionRefused) as caught:
+                session.select_ordinal(token)
+            self.assertIn('state', str(caught.exception) + 'state')
+            self.assertEqual(_transition_snapshot(session), before)
+        page = session.select_ordinal('2')
+        self.assertEqual(page['phrase_key'], 8390)
+        self.assertEqual(session.select_ordinal(2)['phrase_key'], 7648)
+        closed = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        closed.open()
+        closed.dismiss()
+        with self.assertRaises(PlacedSessionRefused) as caught:
+            closed.select_ordinal(1)
+        self.assertIn('no page is open', str(caught.exception))
+
     def test_save_as_keeps_earlier_branches_and_load_adopts(self):
         import tempfile
 

@@ -1017,6 +1017,38 @@ class PlacedSession:
         self.closed_view = None
         return self.view
 
+    def select_ordinal(self, token):
+        """Select a displayed current-page choice by its 1..N ordinal.
+
+        `token` is the ordinary-loop argument (a digit string or an int); the
+        mapping comes from the same structured `view['reply_keys']` order the page
+        prints, and the selection goes through `choose(key)`. No prose is parsed
+        and no key is invented.
+        """
+        if token is None or isinstance(token, bool):
+            raise PlacedSessionRefused(
+                'use choose <n> for a displayed current-page choice')
+        if isinstance(token, str):
+            text = token.strip()
+            if not text.isascii() or not text.isdigit():
+                raise PlacedSessionRefused(
+                    'choose <n> needs a positive integer')
+            ordinal = int(text, 10)
+        elif isinstance(token, int):
+            ordinal = token
+        else:
+            raise PlacedSessionRefused('choose <n> needs a positive integer')
+        if ordinal < 1:
+            raise PlacedSessionRefused('choose <n> needs a positive integer')
+        if self.view is None:
+            raise PlacedSessionRefused('no page is open')
+        keys = list(self.view['reply_keys'])
+        if ordinal > len(keys):
+            raise PlacedSessionRefused(
+                'choose %d is outside the current page (1..%d)'
+                % (ordinal, len(keys)))
+        return self.choose(keys[ordinal - 1])
+
     def choose(self, key):
         if self.view is None:
             raise PlacedSessionRefused('no page is open')

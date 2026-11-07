@@ -2098,6 +2098,22 @@ duplicate it. A missing item-template source refuses with
 guardian checkpoint refuses an item-bearing calculated owner instead of
 serializing or dropping it.
 
+### Selecting a displayed choice by ordinal
+
+`replay.placed_terminal` prints a `Choices:` line for every published page, mapping
+each displayed choice to its packaged source key:
+
+```
+Choices: choose 1=7628, choose 2=7629, choose 3=7630
+```
+
+`choose <n>` selects the entry at that 1-based position of the current page's
+structured reply order and reports `Choice <n> -> reply <key>`, then the resulting
+page. Non-positive, non-numeric, missing, out-of-range and no-page requests are
+refused with the live state unchanged. A bare reply key (for example `7629`) remains
+the advanced source-key interface and is not an ordinal alias; the mapping always
+reflects the page that is currently open.
+
 ### Guardian progress checkpoint (explicit, no autosave)
 
 ```text

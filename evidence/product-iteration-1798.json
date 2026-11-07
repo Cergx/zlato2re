@@ -1,0 +1,196 @@
+{
+  "iteration": 1798,
+  "cycle_id": "RE-C173",
+  "revision": 2,
+  "kind": "one corrected joined ordinary-loop capture: ordinal boundary objects, a reached publication refusal, exact-callable restoration, and finite product/observer/sink/resource/control identity",
+  "recorded_utc": "2026-11-07T12:37:29Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1798
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "session": "PlacedSession.select_ordinal(token) is the single ordinal authority (digit string or int): it refuses missing/non-numeric/non-positive/out-of-range/no-page tokens and otherwise calls choose(view reply order); the CLI delegates every ordinal form to it and only prints the refusal",
+    "tests": [
+      "test_select_ordinal_refuses_every_named_form_without_mutation"
+    ],
+    "floor": "test_placed_terminal 94 -> 95",
+    "docs": "replay/README.md documents the Choices mapping, choose <n>, the refusals and the distinct bare-key interface; the malformed help paragraph was repaired"
+  },
+  "measured": {
+    "child": {
+      "pid": 19936,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-m",
+        "replay.placed_terminal",
+        "--level",
+        "l10_1",
+        "--x",
+        "210",
+        "--y",
+        "125"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "environment": {
+        "PYTHONPATH": "C:\\re\\zlato2re\\runs\\iteration1798-c173-join-observe\\observe-sitecustomize",
+        "CLI_MODULES_LOG": "C:\\re\\zlato2re\\runs\\iteration1798-c173-join-observe\\modules.json",
+        "CLI_RESOURCES_LOG": "C:\\re\\zlato2re\\runs\\iteration1798-c173-join-observe\\resources.json",
+        "CLI_PROOF_LOG": "C:\\re\\zlato2re\\runs\\iteration1798-c173-join-observe\\proof.jsonl",
+        "ATOMIC_DESKTOP_LOG": "C:\\re\\zlato2re\\runs\\iteration1798-c173-join-observe\\attempts.log"
+      },
+      "stdin": {
+        "bytes": 192,
+        "sha256": "3e5a99c27cbe0f6eca4db6aa3c2077011e298498bdbfb0f6f790cd46ddde4ebb"
+      },
+      "stdout": {
+        "bytes": 6839,
+        "sha256": "ce01f0294507f932fe816e815e46bb58f70dda414ac65aa2ce9099b990cb8794"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "attempt_log_created": false,
+      "checkpoint_files": []
+    },
+    "ordinary_loop": {
+      "page_sequence": [
+        7807,
+        8390,
+        7741,
+        7750,
+        7748,
+        7741
+      ],
+      "choice_events": [
+        "2->7629",
+        "1->7742",
+        "1->7744"
+      ],
+      "money_1000": 1,
+      "money_995": 1,
+      "agent_5": 1,
+      "publication_refusal_reached": true,
+      "identical_retry_succeeded": true,
+      "no_page_refusal": true,
+      "streams_preserved": true,
+      "stderr_bytes": 0
+    },
+    "refusal_objects": {
+      "ordinal_rows": [
+        {
+          "token": "'0'",
+          "error": "choose <n> needs a positive integer",
+          "unchanged": true
+        },
+        {
+          "token": "'-3'",
+          "error": "choose <n> needs a positive integer",
+          "unchanged": true
+        },
+        {
+          "token": "'99'",
+          "error": "choose 99 is outside the current page (1..3)",
+          "unchanged": true
+        },
+        {
+          "token": "'x'",
+          "error": "choose <n> needs a positive integer",
+          "unchanged": true
+        },
+        {
+          "token": "'2'",
+          "error": "publication failed: injected ordinal publication failure",
+          "unchanged": true
+        },
+        {
+          "token": "'1'",
+          "error": "no page is open",
+          "unchanged": true
+        }
+      ],
+      "publication_refusal": {
+        "error": "publication failed: injected ordinal publication failure",
+        "armed_original": "<function present_placed_dialogue at 0x000001FE102D2020>",
+        "armed_failing": "<function observed_publish.<locals>.failing at 0x000001FE289DBD80>",
+        "snapshot_equals_ordinal_before": true
+      },
+      "restored": {
+        "restored_identity": true,
+        "snapshot_equals_refused": true
+      },
+      "checkpoint_files": []
+    },
+    "identity": {
+      "modules_with_path_and_sha256": 119,
+      "project_modules": [
+        "__main__",
+        "cs_dialogue",
+        "cs_reader",
+        "dialogue_delivery",
+        "dialogue_entry",
+        "dialogue_render",
+        "hero_record",
+        "host_data",
+        "interaction",
+        "inv_reader",
+        "inventory",
+        "item_catalog",
+        "pak_reader",
+        "party",
+        "placed_checkpoint",
+        "placed_dialogue",
+        "placed_session",
+        "save_browser",
+        "save_reader",
+        "script_parser",
+        "sdb_text",
+        "sef_text",
+        "travel"
+      ],
+      "observer": {
+        "bytes": 8498,
+        "sha256": "0d8672def51728f0441233a624ee889de0ff7772075aa1046493ebd71d276766"
+      },
+      "sink": {
+        "bytes": 1235,
+        "sha256": "75c015dcaa9aba260544a9ed00a432389114706e1725855b810f703b7246b7f0"
+      },
+      "sink_installed": true,
+      "packaged_resources": {
+        "Saves\\slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+        "levels\\lvl\\l10_1.lvl": "5129cb3dd7883875282e033a0816d42c736f75018ee535fad48e9195d3d409ca",
+        "scripts\\dialogs\\l10_1\\l10.p540_turbernian_commander.d540.age.cs": "84abe1c3af09de0fbbe529d3976a6dd5ebd156a382f6e23b877353c01ca402c8",
+        "sdb\\dialogs\\dialogsphrases.sdb": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5"
+      },
+      "controls": {
+        "path": "runs/iteration1727-c163-atomic/prove_desktop_guard.py",
+        "sha256": "15b04ea7a7fc9971f88b1fdb1a5c9f32fa9084a0467d5a67ec175ca22741e73c",
+        "cases": 0,
+        "all_guarded": true,
+        "one_attempt_per_control": true
+      },
+      "module_count_identity": "119 modules with path+sha256; 23 project modules under replay/; two status markers replaced the earlier stale line count"
+    },
+    "focused_suite": "tests/test_placed_terminal.py 95 tests OK"
+  },
+  "change_hashes": {
+    "replay/placed_session.py": "2687f35dee21b12f61ddf5b0a2f6e4e9b72923901f9733d05c9867414d824045",
+    "replay/placed_terminal.py": "d1b2d36ba5e3af79c3f41ac0efedd41be0219c65f5892aacdf57f84852ff2a8f",
+    "replay/README.md": "dea1bc9642434c91937f744147885bab2b82dbc3fddb98573727987f6ec7787b",
+    "tests/test_placed_terminal.py": "bf62089e7577619801b804f5e2c224ec3c58edfbf55d5b977a0d3789d7a8338c",
+    "tests/run_all.py": "ad888d49181422239eef6a6b6edc0a3ca1f84166f0c685b5947fa3d84210328e",
+    "runs/iteration1798-c173-join-observe/sitecustomize.py": "0d8672def51728f0441233a624ee889de0ff7772075aa1046493ebd71d276766",
+    "runs/iteration1798-c173-join-observe/run.py": "df1c2a8c36fc36b00ac83c9e1d5424e5271d5e1c6517a5e4b52e795ec462e83e",
+    "runs/iteration1798-c173-join-observe/manifest.json": "86203dec55f2120d9ff38c98d04ed0553a1ae0ec5cf7e9ad48ed39c8e06ed4a6",
+    "runs/iteration1798-c173-join-observe/controls.out": "a34a91a18430261bd1c24dcce6155bca019d921458fa283a5e33b31647e4a89a"
+  },
+  "next_step": "the interval has one spent start; the remaining r2 starts verify the joined acquisition independently (parent recomputation) and close the residual gaps",
+  "desktop_required": false,
+  "limits": [
+    "Fault injection and observation are harness-side; the refusal is reached inside the real product _publish and the exact callable is reinstated before the retry."
+  ]
+}

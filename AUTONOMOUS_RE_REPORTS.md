@@ -55,3 +55,21 @@ Iteration1797 proved a reached product publication failure on an ordinal choice,
 
 **Limits.** The failure is injected by replacing the session publish callable; the real product `_publish` calls it, and the exact original callable is reinstated before the retry with in-process identity verified.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1798, "iteration_id": "Iteration1798", "cycle_id": "RE-C173", "started_utc": "2026-11-07T12:29:44.194921+00:00"} -->
+
+<!-- re-report {"iteration": 1798, "iteration_id": "Iteration1798", "cycle_id": "RE-C173", "outcome": "partial", "body_sha256": "f1e7fea5577aa0eecaa88ffa3afb4e70dd3e04a2eec85a9607b74b636838ad57"} -->
+Iteration1798 ran ONE corrected joined ordinary-loop capture.
+
+**Ordinal authority and refusals.** `PlacedSession.select_ordinal(token)` is now the single ordinal authority: missing, non-numeric, non-positive, out-of-range and no-page tokens are refused through the session, and every CLI ordinal form delegates to it. All six refusal rows record **unchanged before/after snapshots**.
+
+**Reached publication refusal and restoration.** The same child reached the real `_publish` publication refusal; the armed original and failing callables are recorded, and the refused snapshot equals the ordinal refusal boundary. The exact original callable was reinstated **only after the observed fault** (`restored_identity=True`; pre-retry snapshot equal to the refused one) before the identical `choose 2` retry published 8390. The route continued to 7741/7750/7748 with money 995 once and agent 5 once, then a no-page refusal and reopen to 7741.
+
+**Identity join.** 119 modules with path+sha256 (23 under replay/), observer and sink digests, 4 packaged resources hashed, the retained sink installed, the retained 11-case controls run with `all_guarded` and one attempt per control, no attempt log, no checkpoint files, empty stderr.
+
+**Docs and verification.** The malformed help paragraph was repaired and `replay/README.md` documents the ordinal interface. `tests/test_placed_terminal.py` runs **95 tests OK** (floor 94→95).
+
+**Next.** The remaining r2 starts verify the joined acquisition independently and close residual gaps.
+
+**Limits.** Fault injection and observation are harness-side; the refusal is reached inside the real product `_publish`, and the exact callable is reinstated before the retry.
+<!-- /re-report -->

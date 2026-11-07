@@ -311,11 +311,11 @@ class PlacedTerminalSession(PlacedSession):
               'level pins; it never maps a region to a level or changes travel.',
               file=stream)
         print('inventory/item are read-only and show the live calculated Hero '
-              'choose <n> selects the displayed current-page choice by its 1..N ordinal '
-              '(the Choices line maps it to the packaged source key); a bare reply key '
-              'remains the advanced source-key interface. '
               'owner, never configured save counts; owners shows the ordered '
               'non-Hero moves this run applied.', file=stream)
+        print('choose <n> selects the displayed current-page choice by its 1..N '
+              'ordinal (the Choices line maps it to the packaged source key); a bare '
+              'reply key remains the advanced source-key interface.', file=stream)
         print('restart is accepted only at a closed boundary: it discards live '
               'progress, accepts a fresh opening at the invocation level/target '
               'and leaves the checkpoint path and file bytes untouched.',
@@ -370,36 +370,20 @@ class PlacedTerminalSession(PlacedSession):
                 continue
             if folded == 'choose' or folded.startswith('choose '):
                 parts = command.split()
-                if len(parts) != 2:
-                    print('Refused: use choose <n> for a displayed current-page '
-                          'choice; state unchanged.', file=stdout)
-                    continue
+                token = parts[1] if len(parts) == 2 else None
+                key = None
+                if self.view is not None and token is not None and token.isdigit():
+                    keys = list(self.view['reply_keys'])
+                    ordinal = int(token, 10)
+                    if 0 < ordinal <= len(keys):
+                        key = keys[ordinal - 1]
                 try:
-                    ordinal = int(parts[1], 10)
-                except ValueError:
-                    print('Refused: choose <n> needs a positive integer; '
-                          'state unchanged.', file=stdout)
-                    continue
-                if ordinal < 1:
-                    print('Refused: choose <n> needs a positive integer; '
-                          'state unchanged.', file=stdout)
-                    continue
-                if self.view is None:
-                    print('Refused: no page is open; state unchanged.', file=stdout)
-                    continue
-                keys = list(self.view['reply_keys'])
-                if ordinal > len(keys):
-                    print('Refused: choose %d is outside the current page '
-                          '(1..%d); state unchanged.' % (ordinal, len(keys)),
-                          file=stdout)
-                    continue
-                key = keys[ordinal - 1]
-                print('Choice %d -> reply %d.' % (ordinal, key), file=stdout)
-                try:
-                    self.choose(key)
+                    self.select_ordinal(token)
                 except PlacedSessionRefused as exc:
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
                     continue
+                if key is not None:
+                    print('Choice %s -> reply %d.' % (token, key), file=stdout)
                 if self.view is not None:
                     self._print_page(stdout)
                 continue
