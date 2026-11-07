@@ -1,0 +1,684 @@
+{
+  "schema": 1,
+  "kind": "offline_strategic_review",
+  "cycle_id": "RE-C174",
+  "revision": 3,
+  "recorded_utc": "2026-11-07T14:02:09.868100+00:00",
+  "reviewer_executions": [
+    "python tools/re_workflow.py status",
+    "offline JSON/source/stream/hash/accounting analysis only"
+  ],
+  "not_executed": [
+    "product CLI",
+    "game or desktop operations",
+    "sink controls",
+    "tests/builds/formatters",
+    "package-payload verification rerun"
+  ],
+  "checks": {
+    "proof_manifest_join": true,
+    "inputs_manifest_join": true,
+    "modules_manifest_join": true,
+    "raw_streams": {
+      "stdin": true,
+      "stdout": true,
+      "stderr": true
+    },
+    "current_modules": [],
+    "declared_pre_post": {
+      "product_modules": true,
+      "paks": true,
+      "saves": true,
+      "sinks": true,
+      "config": true,
+      "observer": true
+    },
+    "declared_stability": true,
+    "current_product_modules": {
+      "replay/compositor.py": true,
+      "replay/cs_dialogue.py": true,
+      "replay/cs_reader.py": true,
+      "replay/csx.py": true,
+      "replay/dare_audio.py": true,
+      "replay/dialogue_delivery.py": true,
+      "replay/dialogue_entry.py": true,
+      "replay/dialogue_key.py": true,
+      "replay/dialogue_render.py": true,
+      "replay/dialogue_text.py": true,
+      "replay/entity_presentation.py": true,
+      "replay/game_clock.py": true,
+      "replay/global_map.py": true,
+      "replay/ground_movement.py": true,
+      "replay/ground_routes.py": true,
+      "replay/hero_attributes.py": true,
+      "replay/hero_effective.py": true,
+      "replay/hero_record.py": true,
+      "replay/host_data.py": true,
+      "replay/input_play.py": true,
+      "replay/interaction.py": true,
+      "replay/inv_reader.py": true,
+      "replay/inventory.py": true,
+      "replay/item_catalog.py": true,
+      "replay/kotar_checkpoint.py": true,
+      "replay/kotar_session.py": true,
+      "replay/kotar_terminal.py": true,
+      "replay/l13_movement.py": true,
+      "replay/lvl_reader.py": true,
+      "replay/mask_consumer.py": true,
+      "replay/native_clip.py": true,
+      "replay/native_interaction.py": true,
+      "replay/native_movement.py": true,
+      "replay/pak_reader.py": true,
+      "replay/party.py": true,
+      "replay/person_script.py": true,
+      "replay/placed_checkpoint.py": true,
+      "replay/placed_dialogue.py": true,
+      "replay/placed_session.py": true,
+      "replay/placed_terminal.py": true,
+      "replay/progress.py": true,
+      "replay/quest_registration.py": true,
+      "replay/render_exits.py": true,
+      "replay/rl5_checkpoint.py": true,
+      "replay/save_browser.py": true,
+      "replay/save_reader.py": true,
+      "replay/scene_overview.py": true,
+      "replay/scene_render.py": true,
+      "replay/script_parser.py": true,
+      "replay/sdb_text.py": true,
+      "replay/sdsc_reader.py": true,
+      "replay/sef_text.py": true,
+      "replay/server_dialogue.py": true,
+      "replay/shader_script.py": true,
+      "replay/sound_map.py": true,
+      "replay/spell_fx.py": true,
+      "replay/tdsc_reader.py": true,
+      "replay/test_cs_corpus.py": true,
+      "replay/test_person_corpus.py": true,
+      "replay/test_script_parser.py": true,
+      "replay/test_shader_corpus.py": true,
+      "replay/travel.py": true,
+      "replay/ui_font.py": true,
+      "replay/ui_panel.py": true,
+      "replay/zemfira_terminal.py": true,
+      "automation/host_paths.py": true
+    },
+    "current_saves": {
+      "C:\\re\\zlato2game\\Saves\\slot0.sav": true,
+      "C:\\re\\zlato2game\\Saves\\slot1.sav": true,
+      "C:\\re\\zlato2game\\Saves\\slot2.sav": true,
+      "C:\\re\\zlato2game\\Saves\\slot3.sav": true,
+      "C:\\re\\zlato2game\\Saves\\slot4.sav": true,
+      "C:\\re\\zlato2game\\Saves\\slot5.sav": true,
+      "C:\\re\\zlato2game\\Saves\\slot6.sav": true,
+      "C:\\re\\zlato2game\\Saves\\slot7.sav": true,
+      "C:\\re\\zlato2game\\Saves\\slot8.sav": true,
+      "C:\\re\\zlato2game\\Saves\\slot9.sav": true
+    },
+    "current_config": {
+      "C:\\re\\zlato2re\\local\\host.json": true
+    },
+    "current_sinks": {
+      "c163": true,
+      "c154_nested": true
+    },
+    "current_observer": true,
+    "refusal_equalities": [
+      {
+        "tokens": [
+          "L10.P540_Turbernian_Commander"
+        ],
+        "error": "cannot select a speaker while a page is open; dismiss it first",
+        "unchanged": true
+      },
+      {
+        "tokens": [
+          "1",
+          "2",
+          "3"
+        ],
+        "error": "use speaker <person-id> or speaker <x> <y>",
+        "unchanged": true
+      },
+      {
+        "tokens": [
+          "x",
+          "y"
+        ],
+        "error": "speaker x and y must be unsigned integers",
+        "unchanged": true
+      },
+      {
+        "tokens": [
+          "L0.P000_None"
+        ],
+        "error": "no packaged speaker with person id L0.P000_None at l10_2",
+        "unchanged": true
+      },
+      {
+        "tokens": [
+          "L10.P540_Turbernian_Commander"
+        ],
+        "error": "no packaged speaker with person id L10.P540_Turbernian_Commander at l10_2",
+        "unchanged": true
+      },
+      {
+        "tokens": [
+          "L0.P728_bandit4"
+        ],
+        "error": "person id L0.P728_bandit4 is ambiguous at l10_2: 3 placements (17,260), (137,194), (235,269)",
+        "unchanged": true
+      },
+      {
+        "tokens": [
+          "L10.P543_Anarchists_Agent"
+        ],
+        "error": "speaker transition refused: publication failed: injected ordinal publication failure",
+        "unchanged": true
+      }
+    ],
+    "exact_restore": true,
+    "restore_precommand_pair": true,
+    "recovery_order": [
+      "published",
+      "speaker-command",
+      "speaker-command",
+      "speaker-command",
+      "published",
+      "speaker-command",
+      "published",
+      "ordinal-selected",
+      "speaker-command",
+      "speaker-command",
+      "speaker-command",
+      "publication-refused",
+      "speaker-command",
+      "restored-at-command-read",
+      "published",
+      "speaker-command",
+      "published",
+      "ordinal-selected",
+      "published",
+      "ordinal-selected",
+      "published",
+      "speaker-command",
+      "exit"
+    ],
+    "pages": [
+      7807,
+      7807,
+      8390,
+      7741,
+      7750,
+      7748,
+      7741
+    ],
+    "control_streams": [
+      {
+        "case": "Tk",
+        "stream": "stdout",
+        "equal": true
+      },
+      {
+        "case": "Tk",
+        "stream": "stderr",
+        "equal": true
+      },
+      {
+        "case": "Toplevel",
+        "stream": "stdout",
+        "equal": true
+      },
+      {
+        "case": "Toplevel",
+        "stream": "stderr",
+        "equal": true
+      },
+      {
+        "case": "screen_grab",
+        "stream": "stdout",
+        "equal": true
+      },
+      {
+        "case": "screen_grab",
+        "stream": "stderr",
+        "equal": true
+      },
+      {
+        "case": "SetForegroundWindow",
+        "stream": "stdout",
+        "equal": true
+      },
+      {
+        "case": "SetForegroundWindow",
+        "stream": "stderr",
+        "equal": true
+      },
+      {
+        "case": "cached_foreground",
+        "stream": "stdout",
+        "equal": true
+      },
+      {
+        "case": "cached_foreground",
+        "stream": "stderr",
+        "equal": true
+      },
+      {
+        "case": "keybd_event",
+        "stream": "stdout",
+        "equal": true
+      },
+      {
+        "case": "keybd_event",
+        "stream": "stderr",
+        "equal": true
+      },
+      {
+        "case": "SendInput",
+        "stream": "stdout",
+        "equal": true
+      },
+      {
+        "case": "SendInput",
+        "stream": "stderr",
+        "equal": true
+      },
+      {
+        "case": "BlockInput",
+        "stream": "stdout",
+        "equal": true
+      },
+      {
+        "case": "BlockInput",
+        "stream": "stderr",
+        "equal": true
+      },
+      {
+        "case": "mouse_event",
+        "stream": "stdout",
+        "equal": true
+      },
+      {
+        "case": "mouse_event",
+        "stream": "stderr",
+        "equal": true
+      },
+      {
+        "case": "SetCursorPos",
+        "stream": "stdout",
+        "equal": true
+      },
+      {
+        "case": "SetCursorPos",
+        "stream": "stderr",
+        "equal": true
+      },
+      {
+        "case": "SetWindowPos",
+        "stream": "stdout",
+        "equal": true
+      },
+      {
+        "case": "SetWindowPos",
+        "stream": "stderr",
+        "equal": true
+      }
+    ],
+    "controls": {
+      "guarded": true,
+      "one_attempt_each": true,
+      "rows": 11,
+      "attempts": 11
+    },
+    "report_hashes": [
+      {
+        "iteration": 1805,
+        "hash_ok": true
+      },
+      {
+        "iteration": 1806,
+        "hash_ok": true
+      },
+      {
+        "iteration": 1807,
+        "hash_ok": true
+      },
+      {
+        "iteration": 1808,
+        "hash_ok": true
+      },
+      {
+        "iteration": 1809,
+        "hash_ok": true
+      },
+      {
+        "iteration": 1810,
+        "hash_ok": true
+      },
+      {
+        "iteration": 1811,
+        "hash_ok": true
+      }
+    ]
+  },
+  "population": {
+    "unique_pak_member_keys": 1499,
+    "unique_loose_paths": 14,
+    "ordered_events": 3483,
+    "events_by_origin_and_kind": {
+      "file:product": 102,
+      "pak:product": 3300,
+      "pak:observer": 35,
+      "file:observer": 46
+    },
+    "evaluations_by_recorded_origin": {
+      "product": 8,
+      "observer": 2
+    },
+    "module_rows": 120,
+    "zero_checkpoint_population": true
+  },
+  "findings": [
+    {
+      "id": "C174-R3-ORIGIN",
+      "acceptance_group": 4,
+      "status": "open",
+      "source": "runs/iteration1811-c174-speaker-tokens/observe/sitecustomize.py:155-165,173-199,202-212,365-395",
+      "facts": [
+        "Scope exit assigns product without saving/restoring prior origin; _resource_keys manually assigns observer before entering scope.",
+        "_snapshot calls _owner_json outside scope; placed_session.py:308-311 reads tech_names.sdb when owner and sdb exist.",
+        "_dump -> _module_rows -> _digest_file -> observed_open emits observer hash work as product.",
+        "Thirty retained file events seq3454..3483 are exit hash reads labelled product."
+      ],
+      "exit_hash_events": [
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\replay\\placed_terminal.py",
+          "seq": 3454,
+          "sha256": "f463386fdd8c81a25b755bf9d9a540a4a9df094fc7345491d6af35ee61bd5478"
+        },
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\automation\\host_paths.py",
+          "seq": 3455,
+          "sha256": "9e28a383d698bc2e56a7a80a6702cdd54bb062566f42d7d4bffaf88c6d7b0c5f"
+        },
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\runs\\iteration1682-c154\\sink\\sitecustomize.py",
+          "seq": 3456,
+          "sha256": "4a58f533d074a4f8ebba20c94d3db2266f4a6bc86671deb0795f162269cd8c4d"
+        },
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\replay\\cs_dialogue.py",
+          "seq": 3457,
+          "sha256": "6e81579fd0a3b5fe5a5da1d91f169336a6a20838f0f5dbbd2fcc1d9590725ede"
+        },
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\replay\\cs_reader.py",
+          "seq": 3458,
+          "sha256": "636497a0125b680a4b7d1a929da888c78620d53de0867e16273e232666787bad"
+        },
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\replay\\dialogue_delivery.py",
+          "seq": 3459,
+          "sha256": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795"
+        },
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\replay\\dialogue_entry.py",
+          "seq": 3460,
+          "sha256": "d1f45355e20886d177e9dea647ec83f300128a31b08be88e93c4c67842d30aba"
+        },
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\replay\\dialogue_render.py",
+          "seq": 3461,
+          "sha256": "82f9bd2735fd345b01b13d2105885724b5c72ea6b3566f4e860d203e8d9889db"
+        },
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\replay\\hero_record.py",
+          "seq": 3462,
+          "sha256": "45545981a6c19aa2367b3092f4683b0e1e6d2173403068c2dad076d19beb8c6e"
+        },
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\replay\\host_data.py",
+          "seq": 3463,
+          "sha256": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9"
+        },
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\replay\\interaction.py",
+          "seq": 3464,
+          "sha256": "24a80c77a98103cdc7e82013c8f09e6fc232ea4af101fe056f56ca26d0de995e"
+        },
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\replay\\inv_reader.py",
+          "seq": 3465,
+          "sha256": "4f451e4f6dbba672c9aa9dfa1868b02f9ff72cd338b66c77fcee089bf3ec5126"
+        },
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\replay\\inventory.py",
+          "seq": 3466,
+          "sha256": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4"
+        },
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\replay\\item_catalog.py",
+          "seq": 3467,
+          "sha256": "ae79117f54725e21c7e042d5e098ef4929271eaa532329f4d01b57c5bf5f162a"
+        },
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\replay\\pak_reader.py",
+          "seq": 3468,
+          "sha256": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51"
+        },
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\replay\\party.py",
+          "seq": 3469,
+          "sha256": "283618847c3b295069a53a7f96c06f728bfa294632c61bac0643bbc5616d8b6c"
+        },
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\replay\\placed_checkpoint.py",
+          "seq": 3470,
+          "sha256": "fd6f113e3b9ebccc98301ae5594afbfcd05a522746f1a804da62a1f4f40a3ae2"
+        },
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\replay\\placed_dialogue.py",
+          "seq": 3471,
+          "sha256": "4ca6f96fe085449fceca902a95687adcce9a27dcbbc87474f06faf06a79fd69f"
+        },
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\replay\\placed_session.py",
+          "seq": 3472,
+          "sha256": "a64805072d9f6bf3314ee141905decd563625ea8654307ab54e2f5387bb2f7a5"
+        },
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\replay\\placed_terminal.py",
+          "seq": 3473,
+          "sha256": "f463386fdd8c81a25b755bf9d9a540a4a9df094fc7345491d6af35ee61bd5478"
+        },
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\runs\\iteration1727-c163-atomic\\sink\\sitecustomize.py",
+          "seq": 3474,
+          "sha256": "75c015dcaa9aba260544a9ed00a432389114706e1725855b810f703b7246b7f0"
+        },
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\replay\\save_browser.py",
+          "seq": 3475,
+          "sha256": "72bb9a7916484ae910658529c73d77f26a35a07180455d5ab1b140e0b201f790"
+        },
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\replay\\save_reader.py",
+          "seq": 3476,
+          "sha256": "f68ba5d761fb785b88404602e8dbfff4cae6f81c590cb77b34ec2104412c5cf2"
+        },
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\replay\\script_parser.py",
+          "seq": 3477,
+          "sha256": "70cc1df349ff513c8336d876b5f739451bffcb1dd997641a0c472628e64a6fbe"
+        },
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\replay\\sdb_text.py",
+          "seq": 3478,
+          "sha256": "baa13db0a958005ccecf2b845dbd232122e5cbb9164134d67ca1b48879cf6023"
+        },
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\replay\\sef_text.py",
+          "seq": 3479,
+          "sha256": "2d26ad3e7943faa8a34623b5f37e028d0141aa99ab8c5ad53818042f69b11807"
+        },
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\runs\\iteration1811-c174-speaker-tokens\\observe\\sitecustomize.py",
+          "seq": 3480,
+          "sha256": "597f12631f4493f48839827985fae9839b9868caaa473c9dfa35b979c57195f2"
+        },
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\replay\\travel.py",
+          "seq": 3481,
+          "sha256": "fb77fed9aa8aa306f2d8a765232250510ea4e4a5612507ccc08330d5132cfafd"
+        },
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\runs\\iteration1811-c174-speaker-tokens\\observe\\sitecustomize.py",
+          "seq": 3482,
+          "sha256": "597f12631f4493f48839827985fae9839b9868caaa473c9dfa35b979c57195f2"
+        },
+        {
+          "kind": "file",
+          "mode": "rb",
+          "origin": "product",
+          "path": "C:\\re\\zlato2re\\runs\\iteration1727-c163-atomic\\sink\\sitecustomize.py",
+          "seq": 3483,
+          "sha256": "75c015dcaa9aba260544a9ed00a432389114706e1725855b810f703b7246b7f0"
+        }
+      ]
+    },
+    {
+      "id": "C174-R3-FORMS",
+      "status": "claim_precision",
+      "source": "replay/placed_terminal.py:492; child.in; tests/test_placed_terminal.py:2422-2437",
+      "facts": [
+        "Bare speaker is not dispatched by folded.startswith(speaker-space); every CLI form is overbroad.",
+        "Joined child contains malformed arity and bad integers but no unsigned-range command; negative range appears only in direct API regression."
+      ],
+      "blocks_original_group1": false
+    }
+  ],
+  "accepted_groups": [
+    1,
+    2,
+    3
+  ],
+  "incomplete_groups": [
+    4
+  ],
+  "required_next": "One origin-scope repair plus complete same-route recapture and offline verification in Iteration1812. No standalone suite/hash/control/classification start.",
+  "canonical_start_accounting": {
+    "iterations": [
+      1805,
+      1806,
+      1807,
+      1808,
+      1809,
+      1810,
+      1811
+    ],
+    "outcomes": {
+      "partial": [
+        1805,
+        1806,
+        1807,
+        1808,
+        1809,
+        1810,
+        1811
+      ]
+    },
+    "reconciled_late_start": 1811,
+    "cycle_count": 7,
+    "old_interval_consumed": 1,
+    "old_N": 2,
+    "remaining_ceiling_starts": 3
+  },
+  "optimization": "UNMEASURED"
+}

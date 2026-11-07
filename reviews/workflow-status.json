@@ -1,18 +1,11 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C174",
+  "active_cycle": "RE-C175",
   "last_transition": {
-    "id": "RE-C174-r3-to-r4",
-    "receipt": "reviews/transitions/RE-C174-r3-to-r4.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C174-r4-to-RE-C175",
+    "receipt": "reviews/transitions/RE-C174-r4-to-RE-C175.receipt.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C174",
-    "reason": "cycle r4 final start 1812: prior-origin restoration, scoped snapshots and exit hashing, bare/range command forms, 9 equal refusal pairs, 8/2 evaluation provenance, full pins, 11/11 controls, independent verifier and 102 focused tests — close full or partial honestly",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -23,7 +16,14 @@
       "transcript": "history://C059ScaleReview1250"
     }
   ],
-  "reporting": null,
+  "reporting": {
+    "status": "pending",
+    "cycle_id": "RE-C174",
+    "kind": "cycle_result",
+    "agent_id": null,
+    "input_receipt": "reviews/transitions/RE-C174-r4-to-RE-C175.receipt.json",
+    "recorded_utc_required": true
+  },
   "last_review": {
     "cycle_id": "RE-C174",
     "revision": 3,

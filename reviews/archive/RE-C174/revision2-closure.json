@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision_disposition",
+  "cycle_id": "RE-C174",
+  "revision": 2,
+  "successor_revision": 3,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1804,
+  "review_baseline": 1807,
+  "next_review_baseline": 1810,
+  "old_review_budget": 3,
+  "next_review_budget": 2,
+  "iteration_range": [
+    1805,
+    1810
+  ],
+  "interval_iteration_range": [
+    1808,
+    1810
+  ],
+  "preserved_iterations": [
+    1805,
+    1806,
+    1807,
+    1808,
+    1809,
+    1810
+  ],
+  "started_count": 6,
+  "failed_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "partial": [
+      1805,
+      1806,
+      1807,
+      1808,
+      1809,
+      1810
+    ]
+  },
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 4,
+  "review_path": "reviews/review-RE-C174-r2.md",
+  "review_sha256": "d2617f90a6c525458cebfd445de0b3e9b03f3ca131d969a10b961f0606d15612",
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C174/task-plan-r2.md",
+      "sha256": "6bc75dd2fa60ebc0afe7a92dad3c60a847fe923076695eaaa29e5918cf8d8c4d",
+      "bytes": 8863
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C174/iteration-reports-before-r3.md",
+      "sha256": "4074157e528418a5a133c141497768513d1f83a5e0be9118dc7250f7c883f200",
+      "bytes": 11430
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C174/global-plan-before-r3.md",
+      "sha256": "a22bd2ebe68c7cf8ce2ec501d7ad810fc62e3ad6b78476cae1af46065f47a284",
+      "bytes": 43921
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C174/user-actions-before-r3.md",
+      "sha256": "0a5fec35081b7b6d590cd3bd670205ae81f98de74025aafdc8e937eebf34d268",
+      "bytes": 1650
+    }
+  ],
+  "audit_path": "reviews/archive/RE-C174/reviewer-verification-r2.json",
+  "audit_sha256": "1d2ce5eab6351107892716d5f9bd4ffe481ebaa82d6bf70786dd1744becc65cd",
+  "recovery_path": "reviews/transitions/RE-C174-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "e29f99e0aa8e2cde91f91c9ccae81e556f4347c5b333db2da498dfceac47fdc6",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "remaining_gaps": [
+    "10 evaluation-tagged rows include observer resource_blobs evaluations; rows lack origin",
+    "29 observer-labelled read events undercount observation: _capture_resources and snapshot live counts are not bracketed",
+    "argument observer hashes save_rows/item_counts; texts has no digest and grants/hero/level persons only counts in that row; snapshot session_full supplies additional values",
+    "malformed arity has raw named refusal and a final-state regression, not a joined immediate before/after command pair",
+    "nested C154 sink has module exit identity but no declared before/after identity in capture pre/post",
+    "no lru/cache decorators is not no retained product state: Pak holds data/entries/by_name"
+  ],
+  "verification": {
+    "all_canonical_start_report_bytes_preserved": true,
+    "original_four_acceptance_groups_unchanged": true,
+    "protected_surfaces_unchanged": true,
+    "verbatim_archives_verified": true
+  }
+}

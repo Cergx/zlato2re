@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C174",
+  "revision": 2,
+  "review_kind": "offline retained-byte/source inspection only; no product/tests/control rerun",
+  "starts": [
+    1805,
+    1806,
+    1807,
+    1808,
+    1809,
+    1810
+  ],
+  "reports": [
+    {
+      "iteration": 1805,
+      "outcome": "partial",
+      "body_hash_matches": true
+    },
+    {
+      "iteration": 1806,
+      "outcome": "partial",
+      "body_hash_matches": true
+    },
+    {
+      "iteration": 1807,
+      "outcome": "partial",
+      "body_hash_matches": true
+    },
+    {
+      "iteration": 1808,
+      "outcome": "partial",
+      "body_hash_matches": true
+    },
+    {
+      "iteration": 1809,
+      "outcome": "partial",
+      "body_hash_matches": true
+    },
+    {
+      "iteration": 1810,
+      "outcome": "partial",
+      "body_hash_matches": true
+    }
+  ],
+  "stream_hash_matches": {
+    "stdin": true,
+    "stdout": true,
+    "stderr": true
+  },
+  "module_rows": 120,
+  "module_current_mismatches": [],
+  "control_streams": 22,
+  "control_stream_current_mismatches": [],
+  "guarded_controls": 11,
+  "independent_control_attempts": 11,
+  "id_refusals": 5,
+  "all_id_pairs_equal": true,
+  "exact_restore_recorded": true,
+  "restored_equals_precommand": true,
+  "published_pages": [
+    7807,
+    7807,
+    8390,
+    7741,
+    7750,
+    7748,
+    7741
+  ],
+  "recorded_pre_post_equal": {
+    "product_modules": true,
+    "paks": true,
+    "saves": true,
+    "sink": true,
+    "config": true,
+    "observer": true
+  },
+  "counts": {
+    "evaluation_tagged_rows": 10,
+    "unique_pak_path_member_keys": 1499,
+    "unique_loose_paths": 14,
+    "ordered_pak_events": 3335,
+    "ordered_open_events": 148,
+    "ordered_total": 3483,
+    "labelled_observer_events": 29
+  },
+  "corrections": [
+    "10 evaluation-tagged rows include observer resource_blobs evaluations; rows lack origin",
+    "29 observer-labelled read events undercount observation: _capture_resources and snapshot live counts are not bracketed",
+    "argument observer hashes save_rows/item_counts; texts has no digest and grants/hero/level persons only counts in that row; snapshot session_full supplies additional values",
+    "malformed arity has raw named refusal and a final-state regression, not a joined immediate before/after command pair",
+    "nested C154 sink has module exit identity but no declared before/after identity in capture pre/post",
+    "no lru/cache decorators is not no retained product state: Pak holds data/entries/by_name"
+  ],
+  "checkpoint_population": [],
+  "limits": "No package reread, consumer launch, tests or desktop operation; parent verifier scoped, not completeness proof."
+}

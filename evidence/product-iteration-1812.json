@@ -160,5 +160,12 @@
   "desktop_required": false,
   "limits": [
     "PORT_ONLY; the nested sink identity is pinned pre/post; provenance labels are verified for the exit phase and evaluation split, not a total byte audit."
-  ]
+  ],
+  "closure": {
+    "cycle_id": "RE-C174",
+    "verdict": "COMPLETED",
+    "review": "reviews/review-RE-C174-r4.md",
+    "receipt": "reviews/transitions/RE-C174-r4-to-RE-C175.receipt.json",
+    "recorded_utc": "2026-11-07T14:22:49Z"
+  }
 }

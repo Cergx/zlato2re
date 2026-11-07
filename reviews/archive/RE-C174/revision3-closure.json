@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision_disposition",
+  "cycle_id": "RE-C174",
+  "revision": 3,
+  "successor_revision": 4,
+  "status": "superseded",
+  "decision": "extend_budget",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1804,
+  "review_baseline": 1810,
+  "next_review_baseline": 1811,
+  "old_review_budget": 2,
+  "next_review_budget": 1,
+  "iteration_range": [
+    1805,
+    1811
+  ],
+  "interval_iteration_range": [
+    1811,
+    1811
+  ],
+  "old_interval_starts_consumed": 1,
+  "preserved_iterations": [
+    1805,
+    1806,
+    1807,
+    1808,
+    1809,
+    1810,
+    1811
+  ],
+  "started_count": 7,
+  "failed_iterations": [],
+  "unfinished_iterations": [],
+  "outcomes": {
+    "partial": [
+      1805,
+      1806,
+      1807,
+      1808,
+      1809,
+      1810,
+      1811
+    ]
+  },
+  "late_reconciled_start": 1811,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 3,
+  "review_path": "reviews/review-RE-C174-r3.md",
+  "review_sha256": "c6bcb71f1e7b0b4c5791519ee39553bac151d46a40d734729edbca82ab6afc28",
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C174/task-plan-r3.md",
+      "sha256": "daab52d3101e0eb4e5d6ca33d15a09e0db6f074dea915c0cd35bb46ec93de636",
+      "bytes": 7956
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C174/iteration-reports-before-r4.md",
+      "sha256": "ef78edc542d9b75e85e3cf319bda8efdb99a4b486f9be2a37cd2f7065d344bf9",
+      "bytes": 13508
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C174/global-plan-before-r4.md",
+      "sha256": "2ad2e52dccf21541263bfa2ab3549f1c1b4e64b58dfe528852c951251424f944",
+      "bytes": 44714
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C174/user-actions-before-r4.md",
+      "sha256": "57d3a11e6d92376a247d6f944ddd1938d9fd3d94c5f6d91c9f861e17d0367db6",
+      "bytes": 1735
+    }
+  ],
+  "audit_path": "reviews/archive/RE-C174/reviewer-verification-r3.json",
+  "audit_sha256": "2e1206a4a0f451d1295e2e79524b7a94f6beccf5ee3b2c12f8d6c3bc4e35ac22",
+  "recovery_path": "reviews/transitions/RE-C174-r3-to-r4.pre-revision.json",
+  "recovery_sha256": "250e96003fdadf9cff4de5510e822faea4487d8f13a1797bad76a9888f0ef62b",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "remaining_gaps": [
+    "Scope must save/restore prior origin, without manual origin leak before context entry.",
+    "Whole observer snapshot, including source-reading _owner_json, must be scoped.",
+    "Exit module/resource hashing must be scoped; retained file events3454..3483 are observer work labelled product."
+  ],
+  "precision_corrections": [
+    "Bare speaker bypasses token dispatch; every CLI form is overbroad.",
+    "Unsigned-range refusal is direct API regression evidence, not joined child."
+  ],
+  "verification": {
+    "all_canonical_start_report_bytes_preserved": true,
+    "original_four_acceptance_groups_unchanged": true,
+    "protected_surfaces_unchanged": true,
+    "verbatim_archives_verified": true,
+    "plan_report_metadata_agree": true,
+    "accepted_groups": [
+      1,
+      2,
+      3
+    ],
+    "incomplete_groups": [
+      4
+    ]
+  },
+  "recorded_utc": "2026-11-07T14:06:15.574105+00:00"
+}

@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "kind": "genuine_cycle_close_preparation",
+  "closed_cycle": "RE-C174",
+  "next_cycle": "RE-C175",
+  "final_revision": 4,
+  "iteration_range": [
+    1805,
+    1812
+  ],
+  "counted_iterations": 8,
+  "durable_starts": [
+    {
+      "iteration": 1805,
+      "iteration_id": "Iteration1805",
+      "cycle_id": "RE-C174",
+      "started_utc": "2026-11-07T13:13:00.301157+00:00"
+    },
+    {
+      "iteration": 1806,
+      "iteration_id": "Iteration1806",
+      "cycle_id": "RE-C174",
+      "started_utc": "2026-11-07T13:24:59.816278+00:00"
+    },
+    {
+      "iteration": 1807,
+      "iteration_id": "Iteration1807",
+      "cycle_id": "RE-C174",
+      "started_utc": "2026-11-07T13:27:49.187310+00:00"
+    },
+    {
+      "iteration": 1808,
+      "iteration_id": "Iteration1808",
+      "cycle_id": "RE-C174",
+      "started_utc": "2026-11-07T13:35:36.470298+00:00"
+    },
+    {
+      "iteration": 1809,
+      "iteration_id": "Iteration1809",
+      "cycle_id": "RE-C174",
+      "started_utc": "2026-11-07T13:37:50.531408+00:00"
+    },
+    {
+      "iteration": 1810,
+      "iteration_id": "Iteration1810",
+      "cycle_id": "RE-C174",
+      "started_utc": "2026-11-07T13:38:43.037469+00:00"
+    },
+    {
+      "iteration": 1811,
+      "iteration_id": "Iteration1811",
+      "cycle_id": "RE-C174",
+      "started_utc": "2026-11-07T13:57:57.291989+00:00",
+      "reconciled": true,
+      "note": "start not durably recorded before substantive work; reconciled from STATE/evidence and the iteration artifacts (runs/iteration1811-c174-speaker-tokens)"
+    },
+    {
+      "iteration": 1812,
+      "iteration_id": "Iteration1812",
+      "cycle_id": "RE-C174",
+      "started_utc": "2026-11-07T14:07:07.329213+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1805,
+      "iteration_id": "Iteration1805",
+      "cycle_id": "RE-C174",
+      "outcome": "partial",
+      "body_sha256": "a2f7c73613ec13e610542ccf90465190e810f2938fc3eb7b6625cada61a325fd"
+    },
+    {
+      "iteration": 1806,
+      "iteration_id": "Iteration1806",
+      "cycle_id": "RE-C174",
+      "outcome": "partial",
+      "body_sha256": "3283f13b926d0b72d7ababbf7a2b670554c1176008203a9c3c049de70336da4a"
+    },
+    {
+      "iteration": 1807,
+      "iteration_id": "Iteration1807",
+      "cycle_id": "RE-C174",
+      "outcome": "partial",
+      "body_sha256": "a614964f563ea7faf30f550463735efcd606a0aa60a26d719ffbe615cfea074f"
+    },
+    {
+      "iteration": 1808,
+      "iteration_id": "Iteration1808",
+      "cycle_id": "RE-C174",
+      "outcome": "partial",
+      "body_sha256": "02ca651aaed101200aae53fcc4b52bad71687e70cc62bf654011b2a7a52a9f8c"
+    },
+    {
+      "iteration": 1809,
+      "iteration_id": "Iteration1809",
+      "cycle_id": "RE-C174",
+      "outcome": "partial",
+      "body_sha256": "c0907d57ac4740beb48b1361397480b2045e3e33f93a576753ee0673d44aedd3"
+    },
+    {
+      "iteration": 1810,
+      "iteration_id": "Iteration1810",
+      "cycle_id": "RE-C174",
+      "outcome": "partial",
+      "body_sha256": "c7f07d51cf4615223c6eda472d72846fb97fbba03de0bd9a9474d4f798360139"
+    },
+    {
+      "iteration": 1811,
+      "iteration_id": "Iteration1811",
+      "cycle_id": "RE-C174",
+      "outcome": "partial",
+      "body_sha256": "3ab3daf207be3bdb606c0bbf2314e3cc0e1a8b9d090e95a96f7f64fb9e886e15"
+    },
+    {
+      "iteration": 1812,
+      "iteration_id": "Iteration1812",
+      "cycle_id": "RE-C174",
+      "outcome": "partial",
+      "body_sha256": "da3bef405d198e1cd32ac9e7fd1470ccdb26dbb8e4b49fa62a7a56496a47700f"
+    }
+  ],
+  "snapshots": {
+    "task-plan-r4.md": {
+      "bytes": 7414,
+      "sha256": "0b6fe766f93ea5d5b6d86265da56a368b9a8db60eb3b582987c816ab7be693af"
+    },
+    "iteration-reports.md": {
+      "bytes": 15156,
+      "sha256": "a30556c33b62cdd45a0ee6eaf7ee6bd1cdd4152bfddc7b5acc34386701fc11e0"
+    },
+    "global-plan-before-close.md": {
+      "bytes": 45342,
+      "sha256": "64b16c7915b642d5f6037decfaec09171acb62a974d01df09ee59d18e5b20091"
+    },
+    "user-actions-before-close.md": {
+      "bytes": 1791,
+      "sha256": "196e00f3727eb3cb8179f672e8d749f5bc919ec64f057730de854cff8fffd348"
+    }
+  },
+  "protected_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": {
+      "bytes": 147368,
+      "sha256": "e19fa56f92d0e00326b60fea08af30610d8b22ba3ec78a7aa718f667c079b776"
+    },
+    "reviews/workflow-status.json": {
+      "bytes": 1752,
+      "sha256": "641b9a545afe358158edf2037e4a0a85e6420f8058d1feccb4f832b5ea6523c2"
+    },
+    "AUTONOMOUS_RE_LOOP.md": {
+      "bytes": 37017,
+      "sha256": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74"
+    }
+  },
+  "history_before": {
+    "bytes": 632324,
+    "sha256": "dcf9ca796440ca9e4ad2d49119ec6895e5704baf51ee55bb4fe96d1fcc6c5ffc"
+  },
+  "recorded_utc": "2026-11-07T14:17:15.778009+00:00",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "ready_receipt": "reviews/transitions/RE-C174-r4-to-RE-C175.receipt.json",
+  "activation_owner": "parent after authentic bridge verification; not reviewer"
+}

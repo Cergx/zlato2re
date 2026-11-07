@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "closed_cycle_reporter_inputs",
+  "cycle_id": "RE-C174",
+  "status": "pending_parent_activation_and_dispatch",
+  "iteration_range": [
+    1805,
+    1812
+  ],
+  "verdict": "COMPLETED",
+  "acceptance_met": true,
+  "archived_plan": "reviews/archive/RE-C174/task-plan-r4.md",
+  "archived_reports": "reviews/archive/RE-C174/iteration-reports.md",
+  "review_path": "reviews/review-RE-C174-r4.md",
+  "closure_path": "reviews/archive/RE-C174/closure.json",
+  "audit_path": "reviews/archive/RE-C174/reviewer-verification-r4.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1812.json"
+  ],
+  "actual_behavior": "Exact current-level packaged person-ID listing/selection; one ordinary commander/1000+one532/travel/agent/995+agent5/continuation/reselection/quit route; nine unchanged refusal pairs and exact callable restoration at command-read before identical same-child retry.",
+  "mandatory_limits": [
+    "All four ORIGINAL bounded C174 groups accepted using declared immutable-source plus derived argument identities; separate probe hashes are NOT consumer-returned bytes.",
+    "Observer prior-origin/whole-snapshot/exit-hash repairs supported by source and capture;3349 product/134 observer read labels and8/2 evaluations are not a total-byte or OS I/O audit.1499 unique pak/member keys are not call count.",
+    "All eight canonical PARTIAL reports1805–1812 stay unchanged despite COMPLETED cycle verdict;1806 mismatch and1811 reconciled late start preserved.",
+    "PORT_ONLY admission/calculated effects, not native proximity/movement/actor/RNG parity, persistence recertification, blanket desktop abstention or whole-project completion.",
+    "C166/C168/C169 BLOCKED and C157/C158/C162/C170/C171/C172/C173 PARTIAL remain deferred; optimization UNMEASURED."
+  ],
+  "next_cycle_context": "DISTINCT RE-C175r1/G1/N3 ordinary terminal live party readout; no new party effects/persistence acceptance.",
+  "instructions": "Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md. Write only RESULTS_RU with one unique RE-C174 cycle_result block, normally60–120 Russian words, preserving all other blocks. Parent supplies fresh UTC recorded_utc immediately before ONE dispatch AFTER verified successor activation; do not invent timestamp. Use final review to qualify historical reports. No product/test/desktop/agent work.",
+  "user_check": "Existing terminal speakers and speaker <person-id> command; PORT_ONLY. No user action required.",
+  "user_only_blocker": null
+}

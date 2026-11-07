@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C174",
+  "final_revision": 4,
+  "status": "completed",
+  "decision": "close_completed",
+  "outcome": "Exact packaged speaker-ID interface and joined commander/owner/travel/agent continuation delivered; original four bounded groups accepted under declared immutable-source plus derived-input classification with corrected observer attribution. PORT_ONLY, not native admission or a total byte audit.",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1804,
+  "review_baseline": 1811,
+  "review_budget": 1,
+  "iteration_range": [
+    1805,
+    1812
+  ],
+  "cycle_started_iterations": 8,
+  "cycle_started_iteration_ids": [
+    1805,
+    1806,
+    1807,
+    1808,
+    1809,
+    1810,
+    1811,
+    1812
+  ],
+  "counted_iterations": 8,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1812
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 2,
+  "durable_starts": [
+    {
+      "iteration": 1805,
+      "iteration_id": "Iteration1805",
+      "cycle_id": "RE-C174",
+      "started_utc": "2026-11-07T13:13:00.301157+00:00"
+    },
+    {
+      "iteration": 1806,
+      "iteration_id": "Iteration1806",
+      "cycle_id": "RE-C174",
+      "started_utc": "2026-11-07T13:24:59.816278+00:00"
+    },
+    {
+      "iteration": 1807,
+      "iteration_id": "Iteration1807",
+      "cycle_id": "RE-C174",
+      "started_utc": "2026-11-07T13:27:49.187310+00:00"
+    },
+    {
+      "iteration": 1808,
+      "iteration_id": "Iteration1808",
+      "cycle_id": "RE-C174",
+      "started_utc": "2026-11-07T13:35:36.470298+00:00"
+    },
+    {
+      "iteration": 1809,
+      "iteration_id": "Iteration1809",
+      "cycle_id": "RE-C174",
+      "started_utc": "2026-11-07T13:37:50.531408+00:00"
+    },
+    {
+      "iteration": 1810,
+      "iteration_id": "Iteration1810",
+      "cycle_id": "RE-C174",
+      "started_utc": "2026-11-07T13:38:43.037469+00:00"
+    },
+    {
+      "iteration": 1811,
+      "iteration_id": "Iteration1811",
+      "cycle_id": "RE-C174",
+      "started_utc": "2026-11-07T13:57:57.291989+00:00",
+      "reconciled": true,
+      "note": "start not durably recorded before substantive work; reconciled from STATE/evidence and the iteration artifacts (runs/iteration1811-c174-speaker-tokens)"
+    },
+    {
+      "iteration": 1812,
+      "iteration_id": "Iteration1812",
+      "cycle_id": "RE-C174",
+      "started_utc": "2026-11-07T14:07:07.329213+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1805,
+      "iteration_id": "Iteration1805",
+      "cycle_id": "RE-C174",
+      "outcome": "partial",
+      "body_sha256": "a2f7c73613ec13e610542ccf90465190e810f2938fc3eb7b6625cada61a325fd"
+    },
+    {
+      "iteration": 1806,
+      "iteration_id": "Iteration1806",
+      "cycle_id": "RE-C174",
+      "outcome": "partial",
+      "body_sha256": "3283f13b926d0b72d7ababbf7a2b670554c1176008203a9c3c049de70336da4a"
+    },
+    {
+      "iteration": 1807,
+      "iteration_id": "Iteration1807",
+      "cycle_id": "RE-C174",
+      "outcome": "partial",
+      "body_sha256": "a614964f563ea7faf30f550463735efcd606a0aa60a26d719ffbe615cfea074f"
+    },
+    {
+      "iteration": 1808,
+      "iteration_id": "Iteration1808",
+      "cycle_id": "RE-C174",
+      "outcome": "partial",
+      "body_sha256": "02ca651aaed101200aae53fcc4b52bad71687e70cc62bf654011b2a7a52a9f8c"
+    },
+    {
+      "iteration": 1809,
+      "iteration_id": "Iteration1809",
+      "cycle_id": "RE-C174",
+      "outcome": "partial",
+      "body_sha256": "c0907d57ac4740beb48b1361397480b2045e3e33f93a576753ee0673d44aedd3"
+    },
+    {
+      "iteration": 1810,
+      "iteration_id": "Iteration1810",
+      "cycle_id": "RE-C174",
+      "outcome": "partial",
+      "body_sha256": "c7f07d51cf4615223c6eda472d72846fb97fbba03de0bd9a9474d4f798360139"
+    },
+    {
+      "iteration": 1811,
+      "iteration_id": "Iteration1811",
+      "cycle_id": "RE-C174",
+      "outcome": "partial",
+      "body_sha256": "3ab3daf207be3bdb606c0bbf2314e3cc0e1a8b9d090e95a96f7f64fb9e886e15"
+    },
+    {
+      "iteration": 1812,
+      "iteration_id": "Iteration1812",
+      "cycle_id": "RE-C174",
+      "outcome": "partial",
+      "body_sha256": "da3bef405d198e1cd32ac9e7fd1470ccdb26dbb8e4b49fa62a7a56496a47700f"
+    }
+  ],
+  "review_path": "reviews/review-RE-C174-r4.md",
+  "audit_path": "reviews/archive/RE-C174/reviewer-verification-r4.json",
+  "accepted_groups": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "partial_groups": [],
+  "optimization": "UNMEASURED",
+  "next_cycle": "RE-C175",
+  "user_only_blocker": null
+}
