@@ -109,7 +109,8 @@
         "artifact": "runs/iteration1820-c176-verifier-negatives/negatives.json"
       }
     },
-    "focused_suite": "seven selected ally-order regressions: 7 tests OK, 0 skipped, source digests unchanged (runs/iteration1820-c176-focused.json)"
+    "focused_suite": "seven selected ally-order regressions: 7 tests OK, 0 skipped, source digests unchanged (runs/iteration1820-c176-focused.json)",
+    "full_module": "python -B -m unittest tests.test_placed_terminal: Ran 113 tests in 279.675s, OK (parent run on the committed tree; not a reviewer rerun and not a whole-suite certification)"
   },
   "change_hashes": {
     "tests/test_placed_terminal.py": "b9a7d7220f5bb74d48c4f183e4fa7b3cdcf320bacf5748c3db046d4b1555513c",
