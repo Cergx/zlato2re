@@ -5,7 +5,12 @@
     "id": "RE-C178-r3-to-RE-C179",
     "receipt": "reviews/transitions/RE-C178-r3-to-RE-C179.receipt.json"
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C179",
+    "reason": "interval boundary at 3 of 4 starts: the price carrier is bound to the .inv row itself (item files carry none of its numbers), the Server receiver is an actor activation path, and the native row consumer that would turn a row into an offerable price remains unbound as the 2026-10-04 audit already recorded",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
