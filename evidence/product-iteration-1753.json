@@ -1,0 +1,33 @@
+{
+  "iteration": 1753,
+  "cycle_id": "RE-C168",
+  "revision": 3,
+  "kind": "spec-table provenance confirmed; exe unpacked but .itm literal has no direct xref",
+  "recorded_utc": "2026-11-07T04:51:19Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1753
+  },
+  "status": "RESEARCH_ONLY_TABLE_PROVENANCE",
+  "outcome": "research-only",
+  "product_change": "none",
+  "measured": {
+    "recompute_writes": "a capstone scan of both recompute bodies (FUN_120b0278 0x120b0278..0x120b068c, 1045 bytes; FUN_120b0690 0x120b0690..0x120b07fb, 364 bytes) lists every store displacement: no store lands in 0x7c..0xe8 on any register base. Both write only stack locals, plus FUN_120b0278 writing a 4-dword temporary at [ebx+edi*4+4..0x10] and one [eax+0xfc]",
+    "consequence": "the 27-entry table at proxy+0x7c is not overwritten after the copy; it is the fetched character record dwords 11..37 (or the null-clear)",
+    "exe_packing": "GoldenLand.exe is NOT packed: normal .text 0x1000 (0x40000), .text1 0x41000, .rdata/.data/.data1/.rsrc/.reloc, image base 0x400000, entry RVA 0x37b9e with a standard MSVC prologue, so static decode is possible in principle",
+    "itm_literal": "the literal items\\data\\%i.itm sits at file offset 0x50820 (VA 0x450820); a full .text scan finds no absolute immediate, no absolute memory operand and no pointer slot in the image that references it, so the loader address needs a different anchor than the literal"
+  },
+  "open": [
+    "the .itm row layout the predicate compares (row+0x38..+0x50) remains unbound",
+    "the record source behind proxy vtable +0x04 (0x120b3990) is not yet traced",
+    "the predicate identity as the item-requirement check is still the earlier cycle hypothesis"
+  ],
+  "next_step": "last start 1754: either trace the writer of the Client item-table row fields (service DAT_12110edc array at +0x14) or the record fetch at 0x120b3990, then hand the outcome to the mandatory 10/10 review",
+  "desktop_required_so_far": false,
+  "limits": [
+    "Static only; no runtime, no product change, no desktop attempt."
+  ],
+  "harness_hashes": {
+    "funcat-0x120b0278.log": "bf6adfdae33d96f6d0bd373bcc5721be56c5fc4c5366f4bbcbb29046a4a99d86",
+    "funcat-0x120b0690.log": "09a3bc251e104df9b872868bc6d80125ba226152c66102b73f067cf08ff7c887"
+  }
+}

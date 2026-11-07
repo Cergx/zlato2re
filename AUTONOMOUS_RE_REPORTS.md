@@ -143,3 +143,21 @@ Iteration1752 bound the object that owns the eligibility inputs; no product chan
 
 **Limits.** Static only; no runtime, no product change, no desktop attempt. The predicate's identity as the item-requirement check remains the earlier cycle's hypothesis, not a new fact.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1753, "iteration_id": "Iteration1753", "cycle_id": "RE-C168", "started_utc": "2026-11-07T04:48:58.983950+00:00"} -->
+
+<!-- re-report {"iteration": 1753, "iteration_id": "Iteration1753", "cycle_id": "RE-C168", "outcome": "research-only", "body_sha256": "fa7a0c3c1fc90c61ffc56bd1c25b17f0060010a7fbf3a698131ad125d6051abe"} -->
+Iteration1753 settled the spec-table provenance; no product change.
+
+**Recomputes do not touch the table.** A capstone store-displacement census of both recompute bodies — `FUN_120b0278` (`0x120b0278..0x120b068c`, 1045 bytes) and `FUN_120b0690` (`0x120b0690..0x120b07fb`, 364 bytes) — lists every store: no store lands in `0x7c..0xe8` on any register base. They write only stack locals, plus `FUN_120b0278` writing a 4-dword temporary at `[ebx+edi*4+4..0x10]` and one `[eax+0xfc]`.
+
+**Consequence.** The 27-entry table at proxy `+0x7c` is not overwritten after the copy; it is the fetched character record's dwords 11..37 (or the null-clear on the failure path).
+
+**Image is unpacked.** `GoldenLand.exe` has normal MSVC sections (`.text` 0x1000/0x40000, `.text1`, `.rdata`, `.data`, `.data1`, `.rsrc`, `.reloc`), image base `0x400000`, and an entry RVA `0x37b9e` with a standard CRT prologue — static decode is possible in principle.
+
+**But the literal has no direct reference.** The `items\data\%i.itm` string at file offset `0x50820` (VA `0x450820`) has no absolute immediate, no absolute memory operand and no pointer slot anywhere in the image, so its loader must be anchored differently than the literal.
+
+**Still open.** The `.itm` row layout the predicate compares (`row+0x38..+0x50`), the record source behind proxy vtable `+0x04` (`0x120b3990`), and the predicate's identity as the item-requirement check (earlier-cycle hypothesis). The last start is 1754, after which the mandatory 10/10 review decides the cycle outcome.
+
+**Limits.** Static only; no runtime, no product change, no desktop attempt.
+<!-- /re-report -->
