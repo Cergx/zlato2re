@@ -21,3 +21,21 @@ Iteration 1836 reproduced the C180 candidate defect on the ordinary consumer and
 
 Limits: in-session PORT_ONLY lifecycle only — no native Load behaviour and no order persistence is claimed, no schema change was made or proposed, and the finding says nothing about loading into a session that holds no orders.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1837, "iteration_id": "Iteration1837", "cycle_id": "RE-C180", "started_utc": "2026-11-07T23:00:46.46Z", "recorded_late": true, "note": "started after the protocol begin step was omitted; the work was performed in this iteration and the durable start is recorded now, counted normally"} -->
+
+<!-- re-report {"iteration": 1837, "iteration_id": "Iteration1837", "cycle_id": "RE-C180", "outcome": "completed", "body_sha256": "6328bc26efc8ce30e06f8f8b2351184406712873cf205248e704d5a78fb0f047"} -->
+**Accounting note.** The durable start marker for 1837 was recorded late: the work ran before the protocol `begin` step, the start row was appended afterwards with `recorded_late: true`, and the iteration is counted normally as a substantive start.
+
+Iteration 1837 drove the whole C180 lifecycle through one ordinary stdin child and made the refusal observable rather than inferred.
+
+**What the player did, and what happened.** The child starts with page 886 open, dismisses it, and `save` writes a real 964-byte checkpoint through the strict writer. Then the authored Zemfira route `open` → `4391` → `4462` installs a **current** order (`code=0 CMD_ALLY_DO_NOT_FIGHT flag=1 NO_POLICY FLEE`), `568` acknowledges, and `load` of that order-free file is refused: *"the checkpoint schema does not represent stored ally orders; state unchanged."* The authored removal `open` → `6645` → `900` closes with *"committed L23_zevfira_povtor=4"*, the roster becomes `members: (none)` and the published result is `3.0`, yet the stored order survives for the removed member — the **noncurrent** case — and `load` is refused again. `save` refuses with the same message, so both lifecycle edges now speak consistently. `restart` discards the orders, and after dismissing its opening the **identical** `load` returns *"Resumed committed: none."*, the restored roster reports `code=None ... decision=unsupported`, and ordinary dialogue installs a fresh order.
+
+**Verification is ordering-aware, because order is the contract.** Sixteen checks assert the refusal *before* the removal, the noncurrent and save refusals *before* the restart, the accepted load *after* the restart, and the order-free readback *after* that load. Envelope: PID 20036, exit 0, empty stderr, 6502 bytes of transcript, product/pak/save/sink/config pins byte-stable, checkpoint 964 bytes with a recorded digest, **0** child desktop attempts against a live after-run failing-sink control.
+
+**The falsification found something.** Removing the guard and re-running the identical child still exits 0 — completion alone cannot see the defect. The verifier caught it (12 passed, 4 failed), and the first version of `refusal_events_before_restart` was too weak: it was satisfied by the *save* refusal standing in for a *load* refusal. It now requires exactly three distinct refusal events with one before and two after the removal. With the guard restored the same child and verifier return 16/16.
+
+**An incident I caused and fixed, not hidden.** The first bypass run deleted its own guard backup because the harness `clean()` did not whitelist it, leaving the source momentarily unprotected. The guard was restored from its exact known text, the focused regression re-passed, and `clean()` now preserves `bypass.json` and `guard.bak`.
+
+**Where C180 stands.** Groups 1, 2 and 4 are met; group 3 is partly met — refusals leave the model and the file untouched and the accepted load publishes once, but the reached checkpoint read/validation fault *after* the explicit discard is not yet exercised. That fault, with whole-model equality and exact callable restoration before an identical retry, is the remaining start.
+<!-- /re-report -->
