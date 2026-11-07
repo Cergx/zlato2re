@@ -1,0 +1,39 @@
+{
+  "iteration": 1762,
+  "cycle_id": "RE-C169",
+  "revision": 3,
+  "kind": "item-requirement predicate identity and field order PROVEN from its code",
+  "recorded_utc": "2026-11-07T05:40:37Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1762
+  },
+  "status": "RESEARCH_ONLY_PREDICATE_PROVEN",
+  "outcome": "research-only",
+  "product_change": "none",
+  "proven": {
+    "predicate_identity": "FUN_120b2fb8(proxy, index, actor_id) is an ITEM REQUIREMENT check, not a hypothesis: it takes an index, validates it against the item-table header (count at DAT_12110edc+0x18, presence bitmap at +0x1c), fetches the template row from the pointer array at +0x14 (row = [[+0x14] + index*4]) and compares seven row fields with the actor's stats",
+    "field_order": {
+      "row+0x38": "level (getter 0x1201fb10, record dword 8 via experience)",
+      "row+0x3c": "strength (0x12020620, record dword 0)",
+      "row+0x40": "constitution (0x120205b8, record dword 1)",
+      "row+0x44": "wisdom (0x12020380, record dword 5)",
+      "row+0x48": "perception (0x12020550, record dword 3)",
+      "row+0x4c": "dexterity (0x120204e8, record dword 2)",
+      "row+0x50": "intelligence (0x12020468, record dword 4)"
+    },
+    "comparison_rule": "each requirement is enforced only when its row field > 1; the check fails when the actor value is below the requirement (CMP/ JC on 0x38..0x4c, CMP/JNC on 0x50), so a value of 0 or 1 means \"no requirement\"",
+    "field_order_matches_1757": "the order established in iteration1757 by getter identity is confirmed independently by this comparison chain"
+  },
+  "still_open": "how the template rows (array at +0x14) are populated from .itm data: the .itm tail-to-row mapping remains unbound, so no requirement VALUE is yet claimed for 532",
+  "next_step": "1763: find the writer of the template array at DAT_12110edc+0x14 (with count +0x18 and bitmap +0x1c), which is the .itm-to-row population edge, and check whether row+0x38.. come straight from the .itm tail",
+  "desktop_required_so_far": false,
+  "limits": [
+    "Static only; no runtime, no product change, no desktop attempt.",
+    "The predicate argument is an index plus an actor id; this is a client-side template requirement check and does not itself prove any equip action."
+  ],
+  "harness_hashes": {
+    "ghidra-ListingAt-0x120b2fb8.log": "71f56799c6b13a89acfda39a8acdb1f23bb2ef0abb5fecce25f3cc431d2621cb",
+    "ghidra-ListingAt-0x120b3050.log": "7a7dbe0b129e2595a2c5cb29d1fdf20312ddd11ac68d84c04b7e0c97f54829e8",
+    "ghidra-FuncAt-0x120b2cb0.log": "873e253fe42bc1bf13560b6f3b8c26343f232a9b16fe281079f646d5f6b182aa"
+  }
+}

@@ -135,3 +135,33 @@ Iteration1761 followed the insert candidate and found a size mismatch that matte
 
 **Limits.** Static only; no runtime, no product change, no desktop attempt. The 0x2c object is bound as a table entry type; its role is not yet named.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1762, "iteration_id": "Iteration1762", "cycle_id": "RE-C169", "started_utc": "2026-11-07T05:38:51.896719+00:00"} -->
+
+<!-- re-report {"iteration": 1762, "iteration_id": "Iteration1762", "cycle_id": "RE-C169", "outcome": "research-only", "body_sha256": "88920e3bf82371689115dad4f4f9396a7c05d6b58882945d19c822026a9ad9a9"} -->
+Iteration1762 proved the requirement predicate from its own code, including the field order; no product change.
+
+**Predicate identity proven.** `FUN_120b2fb8(proxy, index, actor_id)` takes an index, validates it against the item-table header (count at `DAT_12110edc+0x18`, presence bitmap at `+0x1c`), fetches the template row from the pointer array at `+0x14` (`row = [[+0x14] + index*4]`) and compares seven row fields with the actor's stats. It is therefore an item-requirement check by construction, not a hypothesis.
+
+**Field order (confirmed by the comparison chain).**
+
+| row field | getter | stat |
+|---|---|---|
+| `+0x38` | `0x1201fb10` | level (experience-derived) |
+| `+0x3c` | `0x12020620` | strength |
+| `+0x40` | `0x120205b8` | constitution |
+| `+0x44` | `0x12020380` | wisdom |
+| `+0x48` | `0x12020550` | perception |
+| `+0x4c` | `0x120204e8` | dexterity |
+| `+0x50` | `0x12020468` | intelligence |
+
+The result agrees independently with iteration1757's getter-identity order.
+
+**Comparison rule.** Each requirement is enforced only when its row field is greater than 1; the check fails when the actor value is below the requirement (`CMP/JC` through `+0x4c`, `CMP/JNC` at `+0x50`). A value of 0 or 1 means "no requirement".
+
+**Consequence.** The 0x2c-byte map object from 1761 is a different object type; the requirement record is the item template row held in the table's pointer array.
+
+**Still open.** How those template rows are populated from `.itm` data — the tail-to-row mapping — so no requirement value is claimed for 532. 1763 finds that writer.
+
+**Limits.** Static only; no runtime, no product change, no desktop attempt. The predicate is a client-side template requirement check and does not itself prove any equip action.
+<!-- /re-report -->
