@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C179",
+  "revision": 2,
+  "successor_revision": 3,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "baseline_iteration": 1825,
+  "review_baseline": 1828,
+  "superseded_interval_budget": 4,
+  "interval_started_iterations": [
+    1829,
+    1830,
+    1831,
+    1832
+  ],
+  "preserved_iterations": [
+    1826,
+    1827,
+    1828,
+    1829,
+    1830,
+    1831,
+    1832
+  ],
+  "iteration_range": [
+    1826,
+    1832
+  ],
+  "counted_iterations": 7,
+  "outcomes": {
+    "research-only": [
+      1826,
+      1827,
+      1828,
+      1829,
+      1830,
+      1831,
+      1832
+    ]
+  },
+  "next_review_baseline": 1832,
+  "next_review_budget": 3,
+  "remaining_ceiling_starts": 3,
+  "review_path": "reviews/review-RE-C179-r2.md",
+  "recorded_utc": "2026-11-07T22:30:37.379605+00:00"
+}

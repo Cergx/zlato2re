@@ -1,0 +1,51 @@
+{
+  "iteration": 1832,
+  "cycle_id": "RE-C179",
+  "revision": 3,
+  "kind": "supplement: slot-arithmetic correction and the r3 qualifications applied to evidence 1829-1832",
+  "recorded_utc": "2026-11-08T00:10:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1832
+  },
+  "status": "REPORTED",
+  "reason": "the r2 interval review correctly identified an arithmetic inconsistency in evidence/product-iteration-1830.json and three over-reaching deductions. Canonical evidence is preserved verbatim; this file records the corrections.",
+  "correction_1_slot_arithmetic": {
+    "reviewer_observation": "evidence 1830 declares the table base as 0x1408f530 while describing the target 0x140233d4 at offset 0 and its preceding entry at -4, which cannot both be true",
+    "measured_again": {
+      "0x1408f530": "0x1402335c",
+      "0x1408f534": "0x140233d4",
+      "0x1408f538": "0x14019784",
+      "0x1408f53c": "0x1401977c"
+    },
+    "method": "re-read the authoritative Server.dll at the .data1 mapping (VA 0x1408f534 -> file 0x83534) and cross-check the constructor's install instruction MOV [EBX],0x1408f530",
+    "resolved": "the BASE is 0x1408f530 (confirmed by the install instruction) and FUN_140233d4 sits at base+4, i.e. the SECOND entry. The offset column in evidence 1830 was shifted by 4 and its 'slot_index 1' label for 0x140233d4 was wrong. Absolute entry address 0x1408f534 is the reliable identifier; base-relative offsets are now checked.",
+    "note": "this does not change the class, the constructor, the destructor, the layout or the parser findings, only how the entry is addressed"
+  },
+  "qualification_2_person_table_is_not_the_container_vtable": {
+    "reviewer_observation": "the table installed on the person is not thereby the loaded inventory object's vtable",
+    "accepted": true,
+    "consequence": "0x1408f530 belongs to the PERSON/record object that installs it in its constructor; nothing measured establishes what type the object returned by FUN_140489ec is, so no statement may be made about 'the container's vtable' from this evidence"
+  },
+  "qualification_3_loader_return_representation_unacquired": {
+    "reviewer_observation": "FUN_140489ec's full return representation is unacquired; a handle accepted by a manager is not established as a directly dereferenceable object",
+    "accepted": true,
+    "consequence": "the value stored at person+0x10 is a handle the manager DAT_14088df8 recognises (slot 5 passes it back to FUN_1404bf8c/FUN_1404bb9c). Whether it can be dereferenced, and what its first dword means, is not measured; iteration 1830's remark that the returned object's vtable governs row iteration was a hypothesis and is withdrawn."
+  },
+  "qualification_4_row_arrays_not_established": {
+    "reviewer_observation": "four freed pointers at person+0x158..0x164 are not established inventory-row arrays; sampled nonwrites do not prove no writers",
+    "accepted": true,
+    "consequence": "those members are known only as four pointers allocated and freed by this class. Nothing binds their writer to an inventory parser, and the absence of a write in the bodies read is not evidence of absence."
+  },
+  "r3_route_restated_by_the_review": [
+    "complete loader FUN_140489ec and resolver FUN_1404bc04 to establish the handle representation",
+    "join an actual read of this person's +0x10 through manager DAT_14088df8 to a row consumer",
+    "follow that consumer's offer/purchase caller backward to the source fields and forward through funds, debit and transfer",
+    "reuse panel activation 0x14041558 -> 0x14028404 only if its data edge actually joins; it is not a substitute consumer"
+  ],
+  "limits": [
+    "No new claim is made beyond the arithmetic correction; all four r3 qualifications are accepted without argument.",
+    "Nothing implemented; no row buyable; floor stays 116."
+  ],
+  "change_hashes": {},
+  "desktop_required": false
+}
