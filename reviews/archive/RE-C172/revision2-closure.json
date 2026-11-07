@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C172",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "superseded_revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1784,
+  "old_review_baseline": 1787,
+  "review_baseline": 1790,
+  "old_review_budget": 3,
+  "review_budget": 4,
+  "cycle_hard_max": 10,
+  "cycle_started_iterations": 6,
+  "cycle_started_iteration_ids": [
+    1785,
+    1786,
+    1787,
+    1788,
+    1789,
+    1790
+  ],
+  "iteration_range": [
+    1785,
+    1790
+  ],
+  "old_interval_iterations": 3,
+  "new_interval_iterations": 0,
+  "durable_starts": [
+    {
+      "iteration": 1785,
+      "iteration_id": "Iteration1785",
+      "cycle_id": "RE-C172",
+      "started_utc": "2026-11-07T10:26:29.901205+00:00"
+    },
+    {
+      "iteration": 1786,
+      "iteration_id": "Iteration1786",
+      "cycle_id": "RE-C172",
+      "started_utc": "2026-11-07T10:39:24.539083+00:00"
+    },
+    {
+      "iteration": 1787,
+      "iteration_id": "Iteration1787",
+      "cycle_id": "RE-C172",
+      "started_utc": "2026-11-07T10:45:52.145141+00:00"
+    },
+    {
+      "iteration": 1788,
+      "iteration_id": "Iteration1788",
+      "cycle_id": "RE-C172",
+      "started_utc": "2026-11-07T10:59:30.750536+00:00"
+    },
+    {
+      "iteration": 1789,
+      "iteration_id": "Iteration1789",
+      "cycle_id": "RE-C172",
+      "started_utc": "2026-11-07T11:05:34.269412+00:00"
+    },
+    {
+      "iteration": 1790,
+      "iteration_id": "Iteration1790",
+      "cycle_id": "RE-C172",
+      "started_utc": "2026-11-07T11:06:39.456676+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1785,
+      "iteration_id": "Iteration1785",
+      "cycle_id": "RE-C172",
+      "outcome": "partial",
+      "body_sha256": "8b4d1e6cf8d4e494ba84c6fc78a9ae29d6556473b68022220ee1b5d9425b4abd"
+    },
+    {
+      "iteration": 1786,
+      "iteration_id": "Iteration1786",
+      "cycle_id": "RE-C172",
+      "outcome": "partial",
+      "body_sha256": "b93f969e2f839e6210b2289490e96b5c21ee81be217a9a605fec3d7fd6182698"
+    },
+    {
+      "iteration": 1787,
+      "iteration_id": "Iteration1787",
+      "cycle_id": "RE-C172",
+      "outcome": "partial",
+      "body_sha256": "578d1206b9303acc785b5a598c709a5688fd7fcdc776daa0d0eec84631846e41"
+    },
+    {
+      "iteration": 1788,
+      "iteration_id": "Iteration1788",
+      "cycle_id": "RE-C172",
+      "outcome": "partial",
+      "body_sha256": "f64625152f19d3da9fe1cef14eba7b55b56b236ac41592efa203aabed3c599af"
+    },
+    {
+      "iteration": 1789,
+      "iteration_id": "Iteration1789",
+      "cycle_id": "RE-C172",
+      "outcome": "research-only",
+      "body_sha256": "9c1f48f6dad41bd88cf9e3eade1abeaaf9ad077082a8ff691c98277042110515"
+    },
+    {
+      "iteration": 1790,
+      "iteration_id": "Iteration1790",
+      "cycle_id": "RE-C172",
+      "outcome": "partial",
+      "body_sha256": "9cd72062730838959f84143b34691b6684b4afb238eb1fab5462ebbfb0745cef"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C172/task-plan-r2.md",
+      "sha256": "7f61b13a40fbb23af5d7def41f53be01de01190f20aba6259bc54a392d87ce0e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C172/iteration-reports-before-r3.md",
+      "sha256": "3ad77958c3d883354b5844605883ea2da0e379af01799ba80ac9f33076edabf6"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C172/global-plan-before-r3.md",
+      "sha256": "458ecd51593813639d95f9007708d6b1ae23d535fc6f062d22b3658f1bcaef84"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C172/user-actions-before-r3.md",
+      "sha256": "82702f397b5ac56d83bc782bdc26957b19636c0c75e0dc552b1ab797aae15731"
+    }
+  ],
+  "review_path": "reviews/review-RE-C172-r2.md",
+  "review_sha256": "973c3badaf24b899c295697df410b22d769a096212e164987d1ab75cef53e94d",
+  "audit_path": "reviews/archive/RE-C172/reviewer-verification-r2.json",
+  "audit_sha256": "c0efed5377a1793c372b978da318480ea9e0cffaa9101b008120e61da7dce01e",
+  "report_reset": false,
+  "reporter_required": false,
+  "remaining": "ONE earned CLI writer with both Loads and all consumers; distinct reader pre-action semantics/continuation; complete immediate mutable/file/raw/canonical/source/module/sink recovery envelope. Guard-preserving explicit restart route unverified.",
+  "recorded_utc": "2026-11-07T11:14:09.955391+00:00"
+}

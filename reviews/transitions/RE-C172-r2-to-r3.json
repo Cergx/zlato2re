@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C172-r2-to-r3",
+  "cycle_id": "RE-C172",
+  "next_cycle": "RE-C172",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 2,
+  "next_revision": 3,
+  "baseline_iteration": 1784,
+  "old_review_baseline": 1787,
+  "review_baseline": 1790,
+  "old_review_budget": 3,
+  "review_budget": 4,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1785,
+    1786,
+    1787,
+    1788,
+    1789,
+    1790
+  ],
+  "cycle_started_iterations": 6,
+  "iteration_range": [
+    1785,
+    1790
+  ],
+  "outcomes": {
+    "partial": [
+      1785,
+      1786,
+      1787,
+      1788,
+      1790
+    ],
+    "research-only": [
+      1789
+    ],
+    "completed": [],
+    "failed": [],
+    "interrupted": []
+  },
+  "old_interval_starts_consumed": 3,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1791,
+  "review_after_iteration": 1794,
+  "review_path": "reviews/review-RE-C172-r2.md",
+  "review_sha256": "973c3badaf24b899c295697df410b22d769a096212e164987d1ab75cef53e94d",
+  "disposition_path": "reviews/archive/RE-C172/revision2-closure.json",
+  "disposition_sha256": "0af9cee2273b418f0ab8b94db343d8171d6ebf6f2bda7b3cc5c442c3f8bbd42e",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C172/task-plan-r2.md",
+      "sha256": "7f61b13a40fbb23af5d7def41f53be01de01190f20aba6259bc54a392d87ce0e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C172/iteration-reports-before-r3.md",
+      "sha256": "3ad77958c3d883354b5844605883ea2da0e379af01799ba80ac9f33076edabf6"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C172/revision2-closure.json",
+      "sha256": "0af9cee2273b418f0ab8b94db343d8171d6ebf6f2bda7b3cc5c442c3f8bbd42e"
+    }
+  ],
+  "owner_snapshot_archives": [
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C172/global-plan-before-r3.md",
+      "sha256": "458ecd51593813639d95f9007708d6b1ae23d535fc6f062d22b3658f1bcaef84"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C172/user-actions-before-r3.md",
+      "sha256": "82702f397b5ac56d83bc782bdc26957b19636c0c75e0dc552b1ab797aae15731"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C172-r2-to-r3.pre-revision.json",
+  "recovery_sha256": "8808cc0000b19f25451153a0b9579327c6a8919d994a822bb377b0cc8ea3a40f",
+  "audit_path": "reviews/archive/RE-C172/reviewer-verification-r2.json",
+  "audit_sha256": "c0efed5377a1793c372b978da318480ea9e0cffaa9101b008120e61da7dce01e",
+  "next_plan_sha256": "7adc7f4a84d2da5f8c3696bbdcf4fba0e310b6a717d3dcf26046c5afdcbdba22",
+  "global_plan_sha256": "11949f8669907f866ddbb323f99dab3d8eeae76ebd0dd84a8b6df78484635717",
+  "user_actions_sha256": "b6d193d2f7dccdbd77d57bc123f252cee8bb628eca7921ebd8f3a81cd846200f",
+  "reports_sha256": "2ed851e4b3ea0fb81a1c1db024de1cffff969eb81f262d518f1bee879ed80eb8",
+  "history_sha256": "97424ec891c5d0a528b7fa9e861a817a4d5b154ecabefbaba1a64b9949d0a8b5",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "recommended_state_alignment": {
+    "iteration": 1790,
+    "cycle_id": "RE-C172",
+    "revision": 3,
+    "global_milestone": "G5",
+    "N": 4,
+    "baseline_iteration": 1784,
+    "review_baseline": 1790,
+    "cycle_started_iterations": 6,
+    "interval_started_iterations": 0,
+    "next_iteration": 1791,
+    "review_by_iteration": 1794,
+    "background_only": true,
+    "desktop_terminally_paused": true,
+    "factual_corrections": [
+      "Preserve all six unique starts1785–1790, five PARTIAL and RESEARCH-ONLY1789, canonical report bodies and STATE history/lessons.",
+      "1788 loader never earns either branch;1789 earning writer never Loads; no ONE-writer completed matrix.",
+      "1788 retained pairs omit full mutable/evaluation state and discard module names; separate API pairs are not ordinary writer boundary observations.",
+      "1789 records module names only and incomplete canonical process/source scope; atexit-only sitecustomize never installs retained sink, so no log is not zero-attempt proof.",
+      "1790 confirms B-to-E adoption/bare Save bytes, but raw stream does not itself expose restored level/ledger or authored continuation.",
+      "1787 exact consumed writer restoration BEFORE identical same-loop retry remains supported; complete actual-input/state/file/sink matrix remains partial.",
+      "Direct B-to-A refusal is a supported guard, not silent ledger loss. Explicit restart/dismiss/Load A route is a plan, not observed acceptance; preserve profile guards.",
+      "Same open cycle, final four-start allowance, no reset/close/reporter."
+    ]
+  },
+  "activation_owner": "Default independently verifies authentic bridge and verify-revision, aligns STATE/NEXT then revise NOT activate; reviewer leaves status pending.",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED",
+  "verification": {
+    "old_acceptance_bytes_unchanged": true,
+    "reports_after_metadata_line_byte_identical": true,
+    "history_previous_bytes_preserved": true,
+    "archives_hash_verified": true,
+    "non_owned_hashes_unchanged": true,
+    "branch_file_relations_verified": true,
+    "product_tests_builds_desktop_run_by_reviewer": false
+  },
+  "modified_paths": [
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/review-RE-C172-r2.md",
+    "reviews/archive/RE-C172/task-plan-r2.md",
+    "reviews/archive/RE-C172/iteration-reports-before-r3.md",
+    "reviews/archive/RE-C172/global-plan-before-r3.md",
+    "reviews/archive/RE-C172/user-actions-before-r3.md",
+    "reviews/archive/RE-C172/reviewer-verification-r2.json",
+    "reviews/archive/RE-C172/revision2-closure.json",
+    "reviews/transitions/RE-C172-r2-to-r3.pre-revision.json",
+    "reviews/transitions/RE-C172-r2-to-r3.json"
+  ],
+  "recorded_utc": "2026-11-07T11:17:44.675888+00:00"
+}
