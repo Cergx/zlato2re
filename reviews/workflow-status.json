@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C174",
+    "reason": "interval 3/3 of RE-C174 r2: inventory-constrained joined acquisition with product-argument digests, real-loop active-page/malformed refusals, producer map, full pre/post pins, 11/11 controls and the independent verifier are evidenced — extend, revise or close",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

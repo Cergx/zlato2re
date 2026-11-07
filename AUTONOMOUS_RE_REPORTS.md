@@ -85,3 +85,19 @@ Iteration1809 completed the producer map for every evaluation input and checked 
 
 **Limits.** The producer map is source-derived; packaged producers are confirmed by the capture's recorded reads.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1810, "iteration_id": "Iteration1810", "cycle_id": "RE-C174", "started_utc": "2026-11-07T13:38:43.037469+00:00"} -->
+
+<!-- re-report {"iteration": 1810, "iteration_id": "Iteration1810", "cycle_id": "RE-C174", "outcome": "partial", "body_sha256": "c7f07d51cf4615223c6eda472d72846fb97fbba03de0bd9a9474d4f798360139"} -->
+Iteration1810 added permanent regressions for the two real-loop refusals demanded by the r1 review.
+
+**Active-page ID refusal.** `select_speaker_by_id` refuses while a page is open with the whole transition snapshot unchanged.
+
+**Malformed arity.** Two malformed `speaker` commands in the ordinary loop print the named refusal and leave state identical to a dismissing control.
+
+**Verification.** `tests/test_placed_terminal.py` runs **101 tests OK** (floor 99→101; `runs/iteration1810-c174-regressions`).
+
+**Next.** The interval is 3/3 spent; the review by 1810 decides the disposition.
+
+**Limits.** Regression coverage only; no product behavior changed.
+<!-- /re-report -->

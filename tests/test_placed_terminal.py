@@ -2397,6 +2397,28 @@ else:
         self.assertIn('no packaged speaker with person id L0.P000_None', text)
         self.assertIn('ambiguous', text)
 
+    def test_select_speaker_by_id_refuses_an_active_page(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.open()
+        before = _transition_snapshot(session)
+        with self.assertRaises(PlacedSessionRefused) as caught:
+            session.select_speaker_by_id('L10.P540_Turbernian_Commander')
+        self.assertIn('while a page is open', str(caught.exception))
+        self.assertEqual(_transition_snapshot(session), before)
+
+    def test_cli_speaker_malformed_arity_refuses_without_selection(self):
+        control = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        control.run(stdin=io.StringIO('dismiss\nquit\n'), stdout=io.StringIO())
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        out = io.StringIO()
+        code = session.run(stdin=io.StringIO('dismiss\nspeaker 1 2 3\n'
+                                             'speaker 1 2 3 4\nquit\n'),
+                           stdout=out)
+        self.assertEqual(code, 0)
+        self.assertEqual(out.getvalue().count(
+            'use speaker <person-id> or speaker <x> <y>; state unchanged.'), 2)
+        self.assertEqual(_transition_snapshot(session), _transition_snapshot(control))
+
     def test_save_as_keeps_earlier_branches_and_load_adopts(self):
         import tempfile
 

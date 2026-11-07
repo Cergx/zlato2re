@@ -1,0 +1,32 @@
+{
+  "iteration": 1810,
+  "cycle_id": "RE-C174",
+  "revision": 2,
+  "kind": "permanent regressions for the active-page ID refusal and malformed speaker arity",
+  "recorded_utc": "2026-11-07T13:44:03Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1810
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "tests": [
+      "test_select_speaker_by_id_refuses_an_active_page",
+      "test_cli_speaker_malformed_arity_refuses_without_selection"
+    ],
+    "floor": "test_placed_terminal 99 -> 101"
+  },
+  "measured": {
+    "focused_suite": "tests/test_placed_terminal.py 101 tests OK"
+  },
+  "change_hashes": {
+    "tests/test_placed_terminal.py": "c990c08aca62bef07ad21bc79df47bd0ca5f4133e15d56551a31607f004df8d0",
+    "tests/run_all.py": "a8fae5e5ee95249e67d2005cbe1817a4ce460fbb44fec3937dd7ffcd37669dfc",
+    "runs/iteration1810-c174-regressions/suite.log": "23f58fca2e2a157ee5f715e79bc4199d63e7ecdfe241f4df4f867c1408a74e91"
+  },
+  "next_step": "interval 3/3 spent; the review by 1810 decides the disposition",
+  "desktop_required": false,
+  "limits": [
+    "Regression coverage only; no product behavior changed."
+  ]
+}
