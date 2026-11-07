@@ -1,0 +1,78 @@
+{
+  "iteration": 1777,
+  "cycle_id": "RE-C171",
+  "revision": 1,
+  "kind": "held-loop exact-edge fault, restoration before the identical retry, attributed background proof",
+  "recorded_utc": "2026-11-07T09:17:08Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1777
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "regression": "test_a_source_fault_is_restored_before_the_identical_retry_in_one_loop: a wrapper that never self-repairs fails the exact Zemfira dialogue member, the ordinary run loop prints the named refusal, a restoring stdin stream puts the exact real callable back BEFORE the identical open retry in the same loop, then the authored route continues (886 -> 899 -> 15090 -> close) with the roster and writes correct",
+    "floor": "test_placed_terminal 70 -> 71"
+  },
+  "measured": {
+    "child": {
+      "pid": 20416,
+      "ppid": 7936,
+      "python": "3.13.14",
+      "cwd": "C:\\re\\zlato2re",
+      "environment": {
+        "PYTHONPATH": "C:/re/zlato2re/runs/iteration1727-c163-atomic/sink",
+        "ATOMIC_DESKTOP_LOG": "C:/re/zlato2re/runs/iteration1777-c171-proof/attempts.log"
+      },
+      "attempt_log_created": false,
+      "refusals": 1,
+      "restored": true,
+      "restored_before_retry": true,
+      "pages": {
+        "886": 1,
+        "899": 1,
+        "15090": 1
+      },
+      "continuation": true,
+      "party_after": {
+        "members": [
+          "L2_1.P143_Zemfira"
+        ],
+        "size": 2
+      },
+      "committed_after": {
+        "L23_zevfira_povtor": 10.0,
+        "HeroHasParty": 2.0
+      },
+      "checkpoint": {
+        "bytes": 883,
+        "sha256": "5347eca368729e5e5ee3fdafce83854f79d768b01af2148001c62a808b5c233e"
+      },
+      "modules": 181,
+      "forbidden_modules": []
+    },
+    "controls": {
+      "path": "runs/iteration1777-c171-proof/controls.json",
+      "all_guarded": true,
+      "one_independent_attempt_per_control": true,
+      "cases": 11
+    },
+    "streams": {
+      "child.in": "084b4724f847dc89a8e5c67c57f0332a99f739c91ea10eda7eb0e645d58e10ad",
+      "child.out": "423178a7813a155a187de556670b8f7f9ce0d23e4370cc09573bbff3c0c6cf09",
+      "stdout.txt": "e19df692a7761010bf808aec828daf9ea8c782483a6747e8f49d906df42310ef",
+      "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr_bytes": 0,
+    "focused_suite": "tests/test_placed_terminal.py 71 tests OK"
+  },
+  "change_hashes": {
+    "tests/test_placed_terminal.py": "bb5c3288011f0a333a139fa6c18348d07a11273d3c123104d3de83a55c8d41ca",
+    "tests/run_all.py": "ebb10fe909e101c0a9de09f92345f87d505c15039d30764131b2b376a74d6eb3",
+    "runs/iteration1777-c171-proof/recovery_child.py": "255f6efae2bd13cb2d53f877bb983b3762247e86040ad96cdb7af5822345d6b1"
+  },
+  "next_step": "the interval has 3 of 4 starts used (1775-1777); 1778 is the fourth and a review follows by design",
+  "desktop_required": false,
+  "limits": [
+    "The failure is a callable simulation inside a real ordinary process; the supported save path loads the renderer font helper (PIL) exactly as before this route. No Tk/input/DXWnd module loaded; zero desktop attempts."
+  ]
+}

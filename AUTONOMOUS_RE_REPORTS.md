@@ -47,3 +47,19 @@ Iteration1776 added the bounded companion checkpoint and proved distinct-process
 
 **Limits.** The profile is bounded to `l2_2_1 (110,63)`; no other level, actor movement, follow, formation or native save is claimed.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1777, "iteration_id": "Iteration1777", "cycle_id": "RE-C171", "started_utc": "2026-11-07T09:12:28.536392+00:00"} -->
+
+<!-- re-report {"iteration": 1777, "iteration_id": "Iteration1777", "cycle_id": "RE-C171", "outcome": "partial", "body_sha256": "1997a78bcc80f80197191b2ff3b71d1b17435f7cd6667e7dd72a53da7e1728b9"} -->
+Iteration1777 proved exact-edge restoration before an identical retry inside one held ordinary loop, on the companion route.
+
+**Child proof.** A real child drove `PlacedTerminalSession.run` from a real stdin pipe. A wrapper that **never self-repairs** failed the exact Zemfira dialogue member, so the opening printed the named refusal with state unchanged. A restoring stdin edge then put the **exact real callable** back before the identical `open` retry *in the same loop*, and the authored route continued — 886, 899, 15090, then the reunion close — with the roster and carried writes correct.
+
+**Measured.** pid 20416, exit 0, one refusal, `restored_before_retry` true, final roster Zemfira with `L23_zevfira_povtor=10.0`, checkpoint 883 bytes (`5347ec…`), 181 modules with no Tk/input/DXWnd module, zero desktop attempts, empty stderr (`runs/iteration1777-c171-proof`). The retained sink controls passed **11/11** (`all_guarded`, one independent attempt per control).
+
+**Verification.** `tests/test_placed_terminal.py` runs **71 tests OK** (floor 70→71), including the held-loop restoration regression.
+
+**Next.** 1778 is the interval's fourth start; the mandatory review follows.
+
+**Limits.** The failure is a callable simulation inside a real ordinary process; the supported save path loads the renderer font helper exactly as before this route.
+<!-- /re-report -->

@@ -1586,6 +1586,65 @@ else:
         self.assertEqual(session.party.members, ('L2_1.P143_Zemfira',))
         self.assertEqual(session.committed['L23_zevfira_povtor'], 10.0)
 
+    def test_a_source_fault_is_restored_before_the_identical_retry_in_one_loop(self):
+        member = r'scripts\dialogs\zlato_czen_1\l2_1.p143_zemfira.d143.age.cs'
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        real = session.scripts
+        real_read = real.read
+
+        class OneShot:
+            """Fails the exact member read and never repairs itself."""
+
+            def __init__(self, base):
+                self.base = base
+
+            @property
+            def by_name(self):
+                return self.base.by_name
+
+            @property
+            def entries(self):
+                return self.base.entries
+
+            def __contains__(self, name):
+                return name in self.by_name
+
+            def read(self, name):
+                if name == member:
+                    raise KeyError(name)
+                return self.base.read(name)
+
+        class Watch(io.StringIO):
+            refused = False
+
+            def write(self, data):
+                if ('could not be read' in data and 'state unchanged' in data):
+                    self.refused = True
+                return super().write(data)
+
+        class RestoringStdin(io.StringIO):
+            restored = False
+
+            def readline(self, *args):
+                if watch.refused and not self.restored:
+                    session.scripts.read = real_read
+                    self.restored = session.scripts.read is real_read
+                return super().readline(*args)
+
+        session.scripts = OneShot(real)
+        watch = Watch()
+        stdin = RestoringStdin('open\n6645\n900\nspeaker 110 63\n15088\nquit\n')
+        self.assertEqual(session.run(stdin=stdin, stdout=watch), 0)
+        text = watch.getvalue()
+        self.assertEqual(text.count('could not be read'), 1)
+        self.assertTrue(stdin.restored)
+        self.assertIs(session.scripts.read, real_read)
+        for page in (886, 899, 15090):
+            self.assertIn('Page %d' % page, text)
+        self.assertEqual(session.party.members, ('L2_1.P143_Zemfira',))
+        self.assertEqual(session.committed['L23_zevfira_povtor'], 10.0)
+        self.assertEqual((session.closed_view or {}).get('kind'), 'placed_close')
+
     def test_the_companion_checkpoint_resumes_the_removed_and_rejoined_states(self):
         import tempfile
         from placed_checkpoint import PlacedCheckpointError
