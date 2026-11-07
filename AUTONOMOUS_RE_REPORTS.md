@@ -123,3 +123,19 @@ Iteration1791 ran ONE ordinary CLI writer through the whole earned matrix under 
 
 **Limits.** Pair state comes from the CLI `inspect` immediately before each save plus the file identities after the write; observation mutates nothing.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1792, "iteration_id": "Iteration1792", "cycle_id": "RE-C172", "started_utc": "2026-11-07T11:24:18.218507+00:00"} -->
+
+<!-- re-report {"iteration": 1792, "iteration_id": "Iteration1792", "cycle_id": "RE-C172", "outcome": "partial", "body_sha256": "c961f286b53ac5ab9a83213b830508835218370f4ece39b87c2032a95db8052c"} -->
+Iteration1792 captured the complete immediate state/file pairs at the matrix save boundaries.
+
+**Pairs.** Inside the product-session ordinary loop (retained sink installed): save-1 = 1583 bytes (`6dd630…`) at `l10_1` with money 1000, no owners and no entry point; save-2 = 2056 bytes (`b7cdbc…`) at `l10_2` with money 995, the agent ledger 5 and an entry point; save-3 = 2056 bytes equal to save-2 written to E4.
+
+**Attribution.** Exit 0, no refusals, `sink_installed=True`, attempt log absent, 183 modules with no forbidden module, empty stderr (`runs/iteration1792-c172-pairs`).
+
+**Verification.** No product change, so the focused suite remains **90 tests OK**.
+
+**Next.** 1793 continues the r3 interval.
+
+**Limits.** Pairs are captured inside the product-session loop because the CLI cannot publish internal snapshots without product changes; the CLI matrix itself is 1791.
+<!-- /re-report -->

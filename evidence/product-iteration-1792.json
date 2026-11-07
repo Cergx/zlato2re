@@ -1,0 +1,120 @@
+{
+  "iteration": 1792,
+  "cycle_id": "RE-C172",
+  "revision": 3,
+  "kind": "complete immediate state/file pairs at the three matrix save boundaries",
+  "recorded_utc": "2026-11-07T11:24:42Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1792
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "measured": {
+    "child": {
+      "pid": 21644,
+      "ppid": 7936,
+      "argv": [
+        "runs/iteration1792-c172-pairs/pairs_matrix.py"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "python": "3.13.14",
+      "environment": {
+        "PYTHONPATH": "C:/re/zlato2re/runs/iteration1727-c163-atomic/sink",
+        "ATOMIC_DESKTOP_LOG": "C:/re/zlato2re/runs/iteration1792-c172-pairs/attempts.log"
+      },
+      "sink_installed": true,
+      "attempt_log_created": false,
+      "exit": 0,
+      "refusals": 0,
+      "A3": {
+        "bytes": 1583,
+        "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+      },
+      "B3": {
+        "bytes": 2056,
+        "sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9"
+      },
+      "E3": {
+        "bytes": 2056,
+        "sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9"
+      },
+      "final": {
+        "level": "l10_2",
+        "script_owners": {
+          "L10.P543_Anarchists_Agent": {
+            "MON_1_0_1": 5
+          }
+        },
+        "checkpoint_path": "C:\\re\\zlato2re\\runs\\iteration1792-c172-pairs\\E4.json"
+      },
+      "module_count": 183,
+      "module_list_sha256": "8e7b2d05c9bbacc77400ff3122f81accf316fbc936506457468f85959a45fa2f",
+      "forbidden_modules": []
+    },
+    "pairs": [
+      {
+        "tag": "save-1",
+        "file": {
+          "bytes": 1583,
+          "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+        },
+        "level": "l10_1",
+        "money": [
+          1000
+        ],
+        "script_owners": {},
+        "entry_point": false,
+        "checkpoint_path": "C:\\re\\zlato2re\\runs\\iteration1792-c172-pairs\\A4.json"
+      },
+      {
+        "tag": "save-2",
+        "file": {
+          "bytes": 2056,
+          "sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9"
+        },
+        "level": "l10_2",
+        "money": [
+          995
+        ],
+        "script_owners": {
+          "L10.P543_Anarchists_Agent": {
+            "MON_1_0_1": 5.0
+          }
+        },
+        "entry_point": true,
+        "checkpoint_path": "C:\\re\\zlato2re\\runs\\iteration1792-c172-pairs\\B4.json"
+      },
+      {
+        "tag": "save-3",
+        "file": {
+          "bytes": 2056,
+          "sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9"
+        },
+        "level": "l10_2",
+        "money": [
+          995
+        ],
+        "script_owners": {
+          "L10.P543_Anarchists_Agent": {
+            "MON_1_0_1": 5
+          }
+        },
+        "entry_point": true,
+        "checkpoint_path": "C:\\re\\zlato2re\\runs\\iteration1792-c172-pairs\\E4.json"
+      }
+    ],
+    "stderr_bytes": 0,
+    "focused_suite": "tests/test_placed_terminal.py remains 90 tests OK (no product change)"
+  },
+  "change_hashes": {
+    "runs/iteration1792-c172-pairs/pairs_matrix.py": "138e2b382c255b22fcd1e41853728b3644d9cb28930192664e3445c519eb3d42",
+    "runs/iteration1792-c172-pairs/pairs.json": "154282250a0e804c6cabe34c86ff3774ab8a5b03e75a7d07feae297eb7b0bfa5",
+    "runs/iteration1792-c172-pairs/child.out": "8582c9ca64ba17eb74da993835e242d2eaa30109c2987209460ce9ab299c9c12"
+  },
+  "next_step": "r3 interval 2/4 used; the review by 1794 remains",
+  "desktop_required": false,
+  "limits": [
+    "Pairs are captured inside the product-session ordinary loop (the CLI cannot publish internal snapshots without product changes); the CLI matrix itself is 1791. Sink installed, zero attempts."
+  ]
+}
