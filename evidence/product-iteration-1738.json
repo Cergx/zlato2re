@@ -1,0 +1,75 @@
+{
+  "iteration": 1738,
+  "cycle_id": "RE-C165",
+  "revision": 2,
+  "kind": "actual inventory/item consumer output for the reduced Hero owner",
+  "recorded_utc": "2026-11-07T02:16:59Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1738
+  },
+  "status": "COMPLETED_ACCEPTANCE",
+  "outcome": "completed",
+  "product_change": "none in this iteration",
+  "canonical_run": "C:\\re\\zlato2re\\runs\\iteration1738-c165-consumers\\attempt1-28480efc5b4243be9276fd23e2e3e032",
+  "children": {
+    "consumers": {
+      "pid": 21672,
+      "returncode": 0,
+      "checkpoint_sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9",
+      "desktop_attempts": 0
+    }
+  },
+  "checks": {
+    "consumers": {
+      "exit_zero": true,
+      "guard_installed": true,
+      "no_tk_import": true,
+      "no_desktop_modules": true,
+      "zero_desktop_attempts": true,
+      "pid_argv_cwd": true,
+      "streams_exist": true,
+      "inventory_before_the_move_shows_1000": true,
+      "item_before_the_move_shows_1000": true,
+      "inventory_after_the_move_shows_995": true,
+      "item_after_the_move_shows_995": true,
+      "owners_shows_the_agent_row": true,
+      "consumer_order_matches_the_move": true,
+      "row_detail_moved_with_the_inventory": true,
+      "save_wrote_the_schema5_pair": true,
+      "no_refusal_in_the_child": true
+    }
+  },
+  "totals": {
+    "all_cases_pass": true,
+    "pins_unchanged": true,
+    "pin_count": 82,
+    "desktop_controls": {
+      "all_guarded": true,
+      "one_independent_attempt_per_control": true
+    },
+    "journey_sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9"
+  },
+  "measured": {
+    "before": "`inventory` and `item 18 812` printed amount=1000 with the packaged name/description before the move",
+    "after": "the same two consumers printed amount=995 after reply 7742, with the same raw_flags/stack_limit/technical row",
+    "owners": "`owners` printed `person=L10.P543_Anarchists_Agent item=MON_1_0_1 amount=5`",
+    "save": "closed save wrote 2056 bytes; the journey sha is unchanged for the run",
+    "order": "amount=1000 < item 1000 < page 7750 < inventory 995 < item 995 < owners in the child output, so the consumers observed the real transition rather than a post-hoc value"
+  },
+  "limits": [
+    "Calculated PORT_ONLY for the bounded l10_2 P543 route; no native inventory/admission/save parity.",
+    "The observer wraps only state-changing methods; the read-only consumers are proven by their printed lines and their order.",
+    "Desktop operations remain paused; the child was sink-installed with zero attempts and 11/11 controls fired."
+  ],
+  "product_hashes": {
+    "replay/placed_session.py": "1910eee10976efc0f44d96cd954b7b946fc9c50168dd121238e6ca510e8b4448",
+    "replay/placed_terminal.py": "cd00614c3f6a0367efcf96921d2abbc50a0073bf7d9227992dd4bd79798942e5",
+    "tests/test_placed_terminal.py": "e2f5c74d0464234efe6c0c8e681337b1752d4caa91ae5e6b465dafa4ae924a28",
+    "tests/run_all.py": "c9c34096ff658b8535c1c4f591e69f98e6f2e988362dcda9da63184f94e747cb"
+  },
+  "harness_hashes": {
+    "acceptance.py": "2c184c7ada3c588e104a11617d33e7c16b950d03fa0cd65fd212c07d2db84855",
+    "finalize.py": "4e53f888efcff1ffd82209f9069d234c3266de8d1a7f1093daa58deb1436f577",
+    "verdict.json": "4bac383ffa3c1d1146692628119ccb5e18f5b8c197b6a643fc8398333a914da2"
+  }
+}

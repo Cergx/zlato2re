@@ -77,3 +77,21 @@ Iteration1737 (RE-C165 r1/G3/N4, fourth and final start of the interval) complet
 ## Strategist r1 interval disposition (not a substantive iteration)
 
 `reviews/review-RE-C165-r1.md`: extend_budget, acceptance_met:false, cycle_closed:false. All four canonical starts/reports above preserved verbatim;1736's reconstructed start remains counted. Original group2 requires actual ordinary inventory/item/inspect observation: acceptance1737's THREE children exercised only owners/inspect, not inventory/item. Reply999 is unoffered-key refusal, not refused repeat payment; reentry offers7742. Actual document2056/schema5/hash verified offline; the finalizer's bytes-named check merely tests run_end presence. TOTAL936 includes8 skips. r2/G3/N2 review1737,next1738/by1739 completes missing consumer proof using accepted identities; no recensus/broad suite or forced product change. Ready revision receipt reviews/transitions/RE-C165-r1-to-r2.json; default verifies authentic bridge/verify-revision/revise and aligns STATE. No cycle close/reset/reporter or desktop continuation.
+
+<!-- re-start {"iteration": 1738, "iteration_id": "Iteration1738", "cycle_id": "RE-C165", "started_utc": "2026-11-07T02:16:00.042741+00:00"} -->
+
+<!-- re-report {"iteration": 1738, "iteration_id": "Iteration1738", "cycle_id": "RE-C165", "outcome": "completed", "body_sha256": "b2e3aa009c3401204a2a405be8dc585995b413ff594fbb2ce368a5b3a8703eca"} -->
+Iteration1738 (RE-C165 r2/G3/N2, first start of the extension) closed the r1 review's remaining gap with no product change.
+
+**Gap.** The r1 review accepted groups 1/3/4 but required the actual `inventory`/`item` consumer output for the reduced Hero owner, not only the stored pair.
+
+**Run.** One ordinary child executed `open|7629|dismiss|travel L10_2|speaker 158 283|inventory|item 18 812|7742|inventory|item 18 812|owners|dismiss|save|quit`.
+
+**Output.** Before the move both consumers printed `kind=18 reference=812 amount=1000` with the same packaged row (`raw_flags=3221225472 stack_limit=100000000 technical=MON_1_0_1`); after reply `7742` both printed `amount=995` for that same row, `owners` printed `person=L10.P543_Anarchists_Agent item=MON_1_0_1 amount=5`, and the closed save wrote 2056 bytes. The textual order — 1000, item 1000, page 7750, inventory 995, item 995, owners — shows the consumers observed the real transition rather than a post-hoc value.
+
+**Envelope.** `runs/iteration1738-c165-consumers/verdict.json`: all checks pass, 82 pre/post pins equal, child sink-installed with zero attempts and no Tk import, 11/11 independent positive controls, exit 0.
+
+**Limits.** Calculated PORT_ONLY for the bounded `l10_2` P543 route; the observer wraps only state-changing methods, so the read-only consumers are proven by their printed lines and their order; no native inventory, admission or save parity; desktop operations stay paused.
+
+**Next.** Iteration1739 completes this two-start interval, after which the mandatory interval review runs and the verified strategist decides whether to close, extend or revise.
+<!-- /re-report -->
