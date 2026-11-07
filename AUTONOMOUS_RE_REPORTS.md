@@ -145,3 +145,21 @@ Iteration1772 ran the corrected recovery as a real child process under the retai
 
 **Limits.** No native map, discovery, route or travel claim; the injected failure remains a callable simulation inside a real ordinary process.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1773, "iteration_id": "Iteration1773", "cycle_id": "RE-C170", "started_utc": "2026-11-07T08:00:51.204640+00:00"} -->
+
+<!-- re-report {"iteration": 1773, "iteration_id": "Iteration1773", "cycle_id": "RE-C170", "outcome": "partial", "body_sha256": "70b1e23610e1d17f265a2f98412ab0081ad19473de36cee4abd9d6f35f1f0ecb"} -->
+Iteration1773 proved all four r4 gaps in a single real child under the retained sink (`runs/iteration1773-c170-r4`).
+
+**Every-command snapshots.** A stream tee snapshots the whole supported state at each prompt. The plain and atlas journeys produce equal snapshot sequences (seven versus nine boundaries); every atlas command is a no-op, so neutrality holds at every command boundary, not just at the end.
+
+**Earned-owner recovery.** After `7629` earns the Hero owner, the exact consumed edge fails once: one named refusal, owner and state unchanged. The edge is restored to the exact real callable (identity checked), and the identical retry prints one atlas block with zero refusals and page `7631`, with the earned owner preserved.
+
+**Raw product streams.** `.in` and `.out` files exist for all five runs with byte counts and SHA-256 recorded in the manifest; stderr is empty.
+
+**Complete attribution.** pid, ppid, argv, cwd, executable, Python and platform versions, `PYTHONPATH`, `ATOMIC_DESKTOP_LOG`, the sink module and file, and the attempt log's absence are recorded. Before any save there are 153 modules and no forbidden module. The supported save path lazily imports the renderer font helper identically with and without atlas (182/182), and both checkpoints are byte-identical (2056 bytes, `b7cdbc…`). The consumed member digest is unchanged.
+
+**Next.** 1774 is the interval's last start; the review then decides closure.
+
+**Limits.** No native map, discovery, route or travel claim; the injected failure remains a callable simulation inside a real ordinary process.
+<!-- /re-report -->

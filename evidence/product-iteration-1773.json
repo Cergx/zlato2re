@@ -1,0 +1,161 @@
+{
+  "iteration": 1773,
+  "cycle_id": "RE-C170",
+  "revision": 4,
+  "kind": "all four r4 gaps proven in one real child under the sink",
+  "recorded_utc": "2026-11-07T08:04:27Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1773
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "measured": {
+    "child": "runs/iteration1773-c170-r4/recovery_child.py under the retained sink (PYTHONPATH runs/iteration1727-c163-atomic/sink, ATOMIC_DESKTOP_LOG set)",
+    "pid": 18992,
+    "ppid": 7936,
+    "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cwd": "C:\\re\\zlato2re",
+    "sink": {
+      "module": "sitecustomize",
+      "file": "C:\\re\\zlato2re\\runs\\iteration1727-c163-atomic\\sink\\sitecustomize.py"
+    },
+    "attempt_log_created": false,
+    "fairness": {
+      "plain_code": 0,
+      "atlas_code": 0,
+      "plain_boundaries": 7,
+      "atlas_boundaries": 9,
+      "boundaries_equal": true,
+      "atlas_commands_are_noops": true
+    },
+    "earned": {
+      "first_code": 0,
+      "fault_code": 0,
+      "refusals": 1,
+      "state_unchanged_by_refusal": true,
+      "restored_identity": true,
+      "retry_code": 0,
+      "retry_atlas_blocks": 1,
+      "retry_refusals": 0,
+      "owner_preserved": true,
+      "retry_continuation": true,
+      "committed_after": {}
+    },
+    "earned_owner_name": "Hero",
+    "owner_preserved": true,
+    "member_before": {
+      "bytes": 8641,
+      "sha256": "553bcd7385b3aaee52799e75e4a215b823ecc7712d57f18cbe229fcf3a00dcd2"
+    },
+    "member_after": {
+      "bytes": 8641,
+      "sha256": "553bcd7385b3aaee52799e75e4a215b823ecc7712d57f18cbe229fcf3a00dcd2"
+    },
+    "member_unchanged": true,
+    "modules_before_save": 153,
+    "forbidden_before_save": [],
+    "save_path": {
+      "plain_modules": 182,
+      "plain_forbidden": [
+        "PIL",
+        "PIL.ExifTags",
+        "PIL.Image",
+        "PIL.ImageFont",
+        "PIL.ImageMode",
+        "PIL.TiffTags",
+        "PIL._binary",
+        "PIL._deprecate",
+        "PIL._imaging",
+        "PIL._imagingft",
+        "PIL._typing",
+        "PIL._util",
+        "PIL._version"
+      ],
+      "atlas_modules": 182,
+      "atlas_forbidden": [
+        "PIL",
+        "PIL.ExifTags",
+        "PIL.Image",
+        "PIL.ImageFont",
+        "PIL.ImageMode",
+        "PIL.TiffTags",
+        "PIL._binary",
+        "PIL._deprecate",
+        "PIL._imaging",
+        "PIL._imagingft",
+        "PIL._typing",
+        "PIL._util",
+        "PIL._version"
+      ],
+      "identical": true
+    },
+    "checkpoint_identities": {
+      "plain": {
+        "bytes": 2056,
+        "sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9"
+      },
+      "atlas": {
+        "bytes": 2056,
+        "sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9"
+      }
+    },
+    "raw_streams": {
+      "plain.out": {
+        "bytes": 2981,
+        "sha256": "56d3c365f58ebb3a7277b9ef5e8fcba877e10d644f7186ce495516bdd071fd2c"
+      },
+      "atlas.out": {
+        "bytes": 9179,
+        "sha256": "4c266a052c6a20018af7d9e459561473eff1f8eda59daad86a39e2127dac3d6d"
+      },
+      "earned-first.out": {
+        "bytes": 2400,
+        "sha256": "fd166288d6752075c253734f04ed677dfdc998f0f6cb18629297c49e86884c98"
+      },
+      "earned-fault.out": {
+        "bytes": 1952,
+        "sha256": "3f194752a213def1d3cbb71b918dd7795ed57ef8119093d21c577f98f5c89cc7"
+      },
+      "earned-retry.out": {
+        "bytes": 5228,
+        "sha256": "11756937e9c17b4f5eeae9a0888f85f44a0a5276e0ca0120a7e2a01f174ca80e"
+      },
+      "plain.in": {
+        "bytes": 67,
+        "sha256": "591ef783fe3491a6caf5e40519201d29c0f86782cf2b44ec8513fd1132965b4d"
+      },
+      "atlas.in": {
+        "bytes": 81,
+        "sha256": "c2846a8a33277dbbc559d3cb509ed921a6c05c1041d53c478738761479bf48c1"
+      },
+      "earned-first.in": {
+        "bytes": 21,
+        "sha256": "de7cc2cce290f5f1fde2e1c28fbfdcdc641f715a50e7e4d778897ce842d9eaa3"
+      },
+      "earned-fault.in": {
+        "bytes": 22,
+        "sha256": "a4bf3b1960022c51ffff734d33532d9494cda2a8b386a01c9f4d99e5e13aa078"
+      },
+      "earned-retry.in": {
+        "bytes": 19,
+        "sha256": "e14fc5ba191283da7952d7304005c7eeddea24fad6d2f6ea5b2e9630524e5648"
+      }
+    }
+  },
+  "change_hashes": {
+    "runs/iteration1773-c170-r4/recovery_child.py": "8b667a1742ed94f6ced84b6dae4201b77ca46034b7a2d3710f1d44f1515390cc",
+    "runs/iteration1773-c170-r4/manifest.json": "3a8d5d843f3de5b04c5a950747b2ee3800cf36e8c5c40a0369ffb2f0995422ec",
+    "runs/iteration1773-c170-r4/plain.out": "56d3c365f58ebb3a7277b9ef5e8fcba877e10d644f7186ce495516bdd071fd2c",
+    "runs/iteration1773-c170-r4/atlas.out": "4c266a052c6a20018af7d9e459561473eff1f8eda59daad86a39e2127dac3d6d",
+    "runs/iteration1773-c170-r4/earned-first.out": "fd166288d6752075c253734f04ed677dfdc998f0f6cb18629297c49e86884c98",
+    "runs/iteration1773-c170-r4/earned-fault.out": "3f194752a213def1d3cbb71b918dd7795ed57ef8119093d21c577f98f5c89cc7",
+    "runs/iteration1773-c170-r4/earned-retry.out": "11756937e9c17b4f5eeae9a0888f85f44a0a5276e0ca0120a7e2a01f174ca80e"
+  },
+  "next_step": "interval 0/2 of r4; next start 1774 before the review by 1774",
+  "desktop_required": false,
+  "limits": [
+    "No native map/discovery/travel or graphical claim. The supported save path lazily imports the renderer font helper (PIL) identically with and without atlas; the atlas read path itself added no desktop module."
+  ]
+}
