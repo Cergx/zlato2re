@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_plan_revision_recovery",
+  "cycle_id": "RE-C169",
+  "from_revision": 2,
+  "to_revision": 3,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "baseline_iteration": 1754,
+  "old_review_baseline": 1757,
+  "review_baseline": 1760,
+  "review_budget": 4,
+  "preserved_iterations": [
+    1755,
+    1756,
+    1757,
+    1758,
+    1759,
+    1760
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C169/task-plan-r2.md",
+      "sha256": "65bdc100f4028470c3475193d83165176510576b97119d7342da88739b4597f6"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C169/iteration-reports-before-r3.md",
+      "sha256": "862c0ab2eea79c8323c9524ec93224f7cbbdf7baa17ab576b7b0d58b94306ed5"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C169/global-plan-before-r3.md",
+      "sha256": "a2d244215971ed38fe1ce50eed319df7cfe14ec8d2c35e8ade68e1e630e71a90"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C169/user-actions-before-r3.md",
+      "sha256": "5fd9874f4460291691a5d888a9f31397ffc9f76450490ec1efc8f14fea2a67c7"
+    }
+  ],
+  "preimage_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "65bdc100f4028470c3475193d83165176510576b97119d7342da88739b4597f6",
+    "AUTONOMOUS_RE_REPORTS.md": "862c0ab2eea79c8323c9524ec93224f7cbbdf7baa17ab576b7b0d58b94306ed5",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "a2d244215971ed38fe1ce50eed319df7cfe14ec8d2c35e8ade68e1e630e71a90",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "5fd9874f4460291691a5d888a9f31397ffc9f76450490ec1efc8f14fea2a67c7",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "e45b1aeccbdc09cbe14802d16e9c25d388c5752c223067444da6f44d4709388e",
+    "AUTONOMOUS_RE_STATE.md": "8b288226ce2b8f53b9530463795bd4f4667439be16bd04ec126aa53b9866294e",
+    "reviews/workflow-status.json": "2da5644f2de8026faa027402c4a1c7755bc3c18f87334b4d877b3a0a2865c0be",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74"
+  },
+  "report_reset": false,
+  "reporter_required": false
+}

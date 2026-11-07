@@ -1,0 +1,172 @@
+{
+  "schema": 1,
+  "kind": "offline_strategic_review_verification",
+  "cycle_id": "RE-C169",
+  "reviewed_revision": 2,
+  "successor_revision": 3,
+  "decision": "revise_approach",
+  "recorded_utc": "2026-11-07T05:34:46.216139+00:00",
+  "canonical_report_body_hashes": [
+    {
+      "iteration": 1755,
+      "iteration_id": "Iteration1755",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "1dd91f3aee5e30a7640f77df729d8ad4f6184c8f6e82c6d499777f179dc11ecd"
+    },
+    {
+      "iteration": 1756,
+      "iteration_id": "Iteration1756",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "2865427b477b2f9c3cc9d9d2a7874548da62670575e3e4ddf2d644faeba7f86e"
+    },
+    {
+      "iteration": 1757,
+      "iteration_id": "Iteration1757",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "eeb079625b31b56eefeb6fb9ff3d6303a0d3920eb977a9a10632393aa4615f01"
+    },
+    {
+      "iteration": 1758,
+      "iteration_id": "Iteration1758",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "f02630936b841206395324c0e1f50545d1360f0c3e991a5d11697017d16d23ea"
+    },
+    {
+      "iteration": 1759,
+      "iteration_id": "Iteration1759",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "10e541306653adb3eaf0bd7dee8714548144c268d3423ac072a6af4f03ba296e"
+    },
+    {
+      "iteration": 1760,
+      "iteration_id": "Iteration1760",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "91650562f6291c7a1251b9ca1476766ec46de9b2202cc2bb40b95ea9f01ce533"
+    }
+  ],
+  "durable_starts_preserved": [
+    {
+      "iteration": 1755,
+      "iteration_id": "Iteration1755",
+      "cycle_id": "RE-C169",
+      "started_utc": "2026-11-07T05:04:35.645711+00:00"
+    },
+    {
+      "iteration": 1756,
+      "iteration_id": "Iteration1756",
+      "cycle_id": "RE-C169",
+      "started_utc": "2026-11-07T05:10:31.429725+00:00"
+    },
+    {
+      "iteration": 1757,
+      "iteration_id": "Iteration1757",
+      "cycle_id": "RE-C169",
+      "started_utc": "2026-11-07T05:13:01.727250+00:00"
+    },
+    {
+      "iteration": 1758,
+      "iteration_id": "Iteration1758",
+      "cycle_id": "RE-C169",
+      "started_utc": "2026-11-07T05:23:04.762968+00:00"
+    },
+    {
+      "iteration": 1759,
+      "iteration_id": "Iteration1759",
+      "cycle_id": "RE-C169",
+      "started_utc": "2026-11-07T05:25:01.506063+00:00"
+    },
+    {
+      "iteration": 1760,
+      "iteration_id": "Iteration1760",
+      "cycle_id": "RE-C169",
+      "started_utc": "2026-11-07T05:28:07.882568+00:00"
+    }
+  ],
+  "archives_byte_exact": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C169/task-plan-r2.md",
+      "sha256": "65bdc100f4028470c3475193d83165176510576b97119d7342da88739b4597f6"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C169/iteration-reports-before-r3.md",
+      "sha256": "862c0ab2eea79c8323c9524ec93224f7cbbdf7baa17ab576b7b0d58b94306ed5"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C169/global-plan-before-r3.md",
+      "sha256": "a2d244215971ed38fe1ce50eed319df7cfe14ec8d2c35e8ade68e1e630e71a90"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C169/user-actions-before-r3.md",
+      "sha256": "5fd9874f4460291691a5d888a9f31397ffc9f76450490ec1efc8f14fea2a67c7"
+    }
+  ],
+  "retained_artifact_hash_checks": [
+    {
+      "path": "runs/iteration1758-c169-pop/refs.log",
+      "expected": "f2375624a1e3cce4228a3691f94db8b32a6c1913b8b62d71bd5d68f8b7c4a7c4",
+      "actual": "f2375624a1e3cce4228a3691f94db8b32a6c1913b8b62d71bd5d68f8b7c4a7c4",
+      "equal": true
+    },
+    {
+      "path": "runs/iteration1759-c169-server/funcat-dump.log",
+      "expected": "80d0aa596dcd0331f4d21f97cb0c26927328b7236b55431ee427e09272e1c7df",
+      "actual": "80d0aa596dcd0331f4d21f97cb0c26927328b7236b55431ee427e09272e1c7df",
+      "equal": true
+    },
+    {
+      "path": "runs/iteration1759-c169-server/dump2.log",
+      "expected": "7c0a22bc5df5f56c57d34071449a753591c4a226ed7e462e9666805004284478",
+      "actual": "7c0a22bc5df5f56c57d34071449a753591c4a226ed7e462e9666805004284478",
+      "equal": true
+    },
+    {
+      "path": "runs/iteration1759-c169-server/event49.log",
+      "expected": "ef8d7271e1c66079a3e1434172d2fa9efb92db209b43a0ff6bdc467986e3d1e1",
+      "actual": "ef8d7271e1c66079a3e1434172d2fa9efb92db209b43a0ff6bdc467986e3d1e1",
+      "equal": true
+    },
+    {
+      "path": "runs/iteration1760-c169-rowbuilder/report-body.md",
+      "expected": "63ac4e47c382df7723b695b7105d11e0cc53bdf718bf948768dfe7eefe7e2139",
+      "actual": "f2fe6f7d0f10c66deb1c8845842a05d108a1b454cc99a23f62cf44a43c9544f4",
+      "equal": false
+    }
+  ],
+  "retained_artifact_hash_warning": "1760 evidence declares report-body SHA63ac4e47..., retained raw file SHA f2fe6f7d... differs. Do not present this as a matching raw-artifact identity. Canonical active report-body hash independently verifies. Parent records correction; mismatch does not prove corruption or invalidate the concrete1758 insertion candidate.",
+  "invariants": {
+    "reports_only_first_metadata_line_changed": true,
+    "original_four_acceptance_groups_byte_identical": true,
+    "history_existing_suffix_byte_identical": true,
+    "state_unchanged": true,
+    "workflow_status_unchanged_pending": true,
+    "loop_unchanged": true,
+    "all_six_starts_reports_preserved": true,
+    "research_runtime_tests_builds_agents_git_launched": false
+  },
+  "review_sha256": "c10a35be7624ae0c7c4cdebca3627a565d54e698f157e9ab5a04e2325511f3a0",
+  "owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "f0d541215228bb9af9dcb6e23e159aa2410b9eada9355e2ea2597ab7b48d607e",
+    "AUTONOMOUS_RE_REPORTS.md": "16afb209bc25d0f1d51d649be29d4565a88616ab7a99625539dcb4286f106184",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "ae4a97a485818d4f57b2ac79b2a98379c8468c227a6f401f816ec40c895b3446",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "4947f01b9ce1443ac7c33b010a0343a2bcaf46a6eae1bfe3fc9dd149989a4394",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "8f3a71759ad6f2f981e0020d9ede8c449c197a3b61f0895f7f7e048cacd5c3c6"
+  },
+  "observations": {
+    "insert_candidate": "retained funcat-insert.log:104 CALL120037c0 at120a48d6 within120a481c; not proven item receiver",
+    "global_refs": "two displayed WRITE sites; explicit cap256, not exhaustive",
+    "server_dump": "logger access/output receiver differs from record-field receiver",
+    "rowbuilder_scan": "parent-reported module-wide aggregates, no retained scanner proof",
+    "host_only_or_static_impossibility": "not established"
+  },
+  "behavioral_tests": "Not run: strategist review only; parent verifies specialist bridge and applies revise after factual alignment."
+}

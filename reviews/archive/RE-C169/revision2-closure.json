@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C169",
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "status": "superseded_revision",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1754,
+  "old_review_baseline": 1757,
+  "review_baseline": 1760,
+  "old_review_budget": 3,
+  "review_budget": 4,
+  "cycle_hard_max": 10,
+  "cycle_started_iterations": 6,
+  "cycle_started_iteration_ids": [
+    1755,
+    1756,
+    1757,
+    1758,
+    1759,
+    1760
+  ],
+  "iteration_range": [
+    1755,
+    1760
+  ],
+  "old_interval_iterations": 3,
+  "old_interval_iteration_ids": [
+    1758,
+    1759,
+    1760
+  ],
+  "new_interval_iterations": 0,
+  "durable_starts": [
+    {
+      "iteration": 1755,
+      "iteration_id": "Iteration1755",
+      "cycle_id": "RE-C169",
+      "started_utc": "2026-11-07T05:04:35.645711+00:00"
+    },
+    {
+      "iteration": 1756,
+      "iteration_id": "Iteration1756",
+      "cycle_id": "RE-C169",
+      "started_utc": "2026-11-07T05:10:31.429725+00:00"
+    },
+    {
+      "iteration": 1757,
+      "iteration_id": "Iteration1757",
+      "cycle_id": "RE-C169",
+      "started_utc": "2026-11-07T05:13:01.727250+00:00"
+    },
+    {
+      "iteration": 1758,
+      "iteration_id": "Iteration1758",
+      "cycle_id": "RE-C169",
+      "started_utc": "2026-11-07T05:23:04.762968+00:00"
+    },
+    {
+      "iteration": 1759,
+      "iteration_id": "Iteration1759",
+      "cycle_id": "RE-C169",
+      "started_utc": "2026-11-07T05:25:01.506063+00:00"
+    },
+    {
+      "iteration": 1760,
+      "iteration_id": "Iteration1760",
+      "cycle_id": "RE-C169",
+      "started_utc": "2026-11-07T05:28:07.882568+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1755,
+      "iteration_id": "Iteration1755",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "1dd91f3aee5e30a7640f77df729d8ad4f6184c8f6e82c6d499777f179dc11ecd"
+    },
+    {
+      "iteration": 1756,
+      "iteration_id": "Iteration1756",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "2865427b477b2f9c3cc9d9d2a7874548da62670575e3e4ddf2d644faeba7f86e"
+    },
+    {
+      "iteration": 1757,
+      "iteration_id": "Iteration1757",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "eeb079625b31b56eefeb6fb9ff3d6303a0d3920eb977a9a10632393aa4615f01"
+    },
+    {
+      "iteration": 1758,
+      "iteration_id": "Iteration1758",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "f02630936b841206395324c0e1f50545d1360f0c3e991a5d11697017d16d23ea"
+    },
+    {
+      "iteration": 1759,
+      "iteration_id": "Iteration1759",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "10e541306653adb3eaf0bd7dee8714548144c268d3423ac072a6af4f03ba296e"
+    },
+    {
+      "iteration": 1760,
+      "iteration_id": "Iteration1760",
+      "cycle_id": "RE-C169",
+      "outcome": "research-only",
+      "body_sha256": "91650562f6291c7a1251b9ca1476766ec46de9b2202cc2bb40b95ea9f01ce533"
+    }
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C169/task-plan-r2.md",
+      "sha256": "65bdc100f4028470c3475193d83165176510576b97119d7342da88739b4597f6"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C169/iteration-reports-before-r3.md",
+      "sha256": "862c0ab2eea79c8323c9524ec93224f7cbbdf7baa17ab576b7b0d58b94306ed5"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C169/global-plan-before-r3.md",
+      "sha256": "a2d244215971ed38fe1ce50eed319df7cfe14ec8d2c35e8ade68e1e630e71a90"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C169/user-actions-before-r3.md",
+      "sha256": "5fd9874f4460291691a5d888a9f31397ffc9f76450490ec1efc8f14fea2a67c7"
+    }
+  ],
+  "review_path": "reviews/review-RE-C169-r2.md",
+  "review_sha256": "c10a35be7624ae0c7c4cdebca3627a565d54e698f157e9ab5a04e2325511f3a0",
+  "remaining": "All FOUR ORIGINAL groups unchanged/unmet; source-to-row values, supported detail implementation and ordinary owned/restored consumer recovery/background proof remain. Concrete candidate120a481c/120a48d6 first; reached registration/resource route second.",
+  "report_reset": false,
+  "reporter_required": false,
+  "recorded_utc": "2026-11-07T05:34:46.216139+00:00"
+}
