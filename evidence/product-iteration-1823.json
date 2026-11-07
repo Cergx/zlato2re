@@ -1,0 +1,79 @@
+{
+  "iteration": 1823,
+  "cycle_id": "RE-C178",
+  "revision": 1,
+  "kind": "bounded acquisition of an offered authored Hero REPUTATION writer/reader chain",
+  "recorded_utc": "2026-11-07T21:30:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1823
+  },
+  "status": "REPORTED",
+  "outcome": "research-only",
+  "product_change": {
+    "note": "no product change: the required offered writer/reader continuity chain was not established, so nothing was implemented",
+    "tests": [],
+    "floor": "test_placed_terminal 116 (unchanged)"
+  },
+  "measured": {
+    "configured_baseline": {
+      "source": "configured RL_5 save row 'slava'",
+      "value": 47.0,
+      "consumer": "PlacedSession._evaluate rebuilds person_parameters['REPUTATION'] from this row on every evaluation, so an authored setter mutates only that per-call table"
+    },
+    "writer_acquisition": {
+      "levels_with_sef": 247,
+      "placed_persons_with_dialogue": 815,
+      "unique_dialogue_members": 358,
+      "members_containing_a_parameter_command": 152,
+      "members_evaluated": 152,
+      "offered_reputation_setters": 3,
+      "method": "static tag-48 presence is only a prefilter; the OFFERED reply and its finite value come from the real evaluator",
+      "writers": [
+        {"level": "l10_1", "person": "L10.P630_Brakoner_Knower", "display": "Местный старожил", "entry_page": 7937, "offered_reply": 7939, "page": 7942, "value": 45.0},
+        {"level": "l14_1", "person": "L14_2.P505_Biologist", "entry_page": 8392, "offered_reply": 9763, "page": 8414, "value": 46.0},
+        {"level": "l1_1", "person": "L1.P620_Svet_3CircusWorker2", "entry_page": 5188, "offered_reply": 5190, "page": 5191, "value": 46.0}
+      ],
+      "artifact": "runs/iteration1823-c178-reputation/setters.json"
+    },
+    "reader_acquisition": {
+      "members_with_a_parameter_reader": 150,
+      "entry_pages_evaluated": 122,
+      "entry_refused_unsupported": 23,
+      "entry_no_page": 5,
+      "differing_between_reputation_45_and_47": 0,
+      "differing_between_reputation_minus_1e6_and_plus_1e6": 21,
+      "interpretation": "the reputation-dependent readers exist, but none of them separates across the whole 45–47 band that the three offered writers can produce",
+      "artifacts": [
+        "runs/iteration1823-c178-reputation/readers.json",
+        "runs/iteration1823-c178-reputation/readers-extreme.json"
+      ]
+    },
+    "continuity_test": {
+      "candidates": 21,
+      "reputations_compared": [[47.0, 45.0], [47.0, 46.0]],
+      "discriminating": 0,
+      "conclusion": "no offered authored setter value (45 or 46) changes any evaluable reputation-dependent consumer page relative to the configured 47; the required writer->reader continuity contract does not exist on this population",
+      "artifact": "runs/iteration1823-c178-reputation/continuity-candidates.json"
+    },
+    "controls": {
+      "known_positive": "the winner's entry page 7937 and its offered replies evaluate, so the walk sees real pages",
+      "coverage": "122 of 150 reader members produce an evaluable entry page",
+      "threshold_control": "the extreme-value pass separates 21 members that the 45–47 pass could not, proving the 45-vs-47 zero is a threshold artifact rather than a dead probe",
+      "depth": "bounded walk depth 3 from each entry page, state cap 200"
+    }
+  },
+  "change_hashes": {
+    "runs/iteration1823-c178-reputation/probe.py": "ca0ad8717f2ea5f076fad86fb69ea097d2a660529469e7b18a6bd111a8fa5874",
+    "runs/iteration1823-c178-reputation/setters.json": "a3700f6ef974e881616a7fba5d4cd95b8b0215aaf9aca8f8f6a03e1f66330a9c",
+    "runs/iteration1823-c178-reputation/readers.json": "3a8d0eedfd833b33053e5c368da49c2c3143e01c9902af0c9f41bacb53b66126",
+    "runs/iteration1823-c178-reputation/readers-extreme.json": "d45ef382d4ed445a1a4faa6b68b8084e3bc33bcf050402cfdac590d7588bebf0",
+    "runs/iteration1823-c178-reputation/continuity-candidates.json": "a4ead2b37da4a1e93b8018044314aba4be9115ff3cb34830ffb4d24743608c97"
+  },
+  "next_step": "the acquisition shows the planned C178 outcome needs a materially different route: either a genuine reputation-dependent reader whose threshold the authored values cross, or a different supported scalar. This is a route/scope invalidation, so the interval review decides.",
+  "desktop_required": false,
+  "limits": [
+    "This is a bounded population: SEF placed persons with an authored dialogue, 152 members carrying a parameter command, and a depth-3 walk from each entry page. It is NOT a proof that no reputation-dependent consumer exists anywhere in the game.",
+    "The three offered writers write literal 45/46; no offered setter derives a value from other inputs on this population.",
+    "No product code was changed and no native semantics are claimed."
+  ]
+}

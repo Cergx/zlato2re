@@ -5,7 +5,12 @@
     "id": "RE-C177-r1-to-RE-C178",
     "receipt": "reviews/transitions/RE-C177-r1-to-RE-C178.receipt.json"
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C178",
+    "reason": "materially invalidated route: the three actually offered Hero REPUTATION setters write 45/46 while every evaluable reputation-dependent reader separates only at extreme values, so no offered write changes any authored consumer page",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
