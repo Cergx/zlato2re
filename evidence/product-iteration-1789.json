@@ -1,0 +1,67 @@
+{
+  "iteration": 1789,
+  "cycle_id": "RE-C172",
+  "revision": 2,
+  "kind": "ordinary CLI child attribution: full module inventory, process/environment facts and consumed-member identities",
+  "recorded_utc": "2026-11-07T11:06:16Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1789
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "research-only",
+  "measured": {
+    "cli_child": {
+      "pid": 3676,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-m",
+        "replay.placed_terminal"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "environment": {
+        "PYTHONPATH": "C:\\re\\zlato2re\\runs\\iteration1789-c172-cli\\observe",
+        "CLI_MODULES_LOG": "C:\\re\\zlato2re\\runs\\iteration1789-c172-cli\\modules.txt",
+        "ATOMIC_DESKTOP_LOG": "C:/re/zlato2re/runs/iteration1789-c172-cli/attempts.log"
+      },
+      "stdin": {
+        "bytes": 205,
+        "sha256": "b0a8afcee8bf8948f19ad8a829f2ec23acd6d68d7b88488961237a25a66f0573"
+      },
+      "stdout": {
+        "bytes": 6283,
+        "sha256": "11acfdafa61b58d960d080e18284e1b072d66ce738b65219efd95dd2710ef5c7"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "module_count": 172,
+      "module_list_sha256": "cee4a016609c1f8e90f2c669c26b45740de5713817970c021b4e4c7e3d083afb",
+      "forbidden_modules": [],
+      "members_unchanged": true
+    },
+    "A": {
+      "bytes": 1583,
+      "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+    },
+    "B": {
+      "bytes": 2056,
+      "sha256": "b7cdbce5dbf8194d5aeb2b0a15cc4a9f6fa103633dfda74281e21f9042f998e9"
+    },
+    "attempt_log_created": false,
+    "focused_suite": "tests/test_placed_terminal.py remains 88 tests OK (no code change this start)"
+  },
+  "change_hashes": {
+    "runs/iteration1789-c172-cli/observe/run.py": "dd4484018d4e4fc5900766fcf383c3411c4fbc444d6dfa26136fd7c032b1a55b",
+    "runs/iteration1789-c172-cli/observe/sitecustomize.py": "9ba1f85c4c06b99e20020c9608bfc0122f635f7bed6662c52b60ad902b006d26",
+    "runs/iteration1789-c172-cli/manifest.json": "cd1ac15a82aad8b3a6831661e79cf7b713a3255e97a8540327bdcd6f7a0d8549",
+    "runs/iteration1789-c172-cli/writer.out": "11acfdafa61b58d960d080e18284e1b072d66ce738b65219efd95dd2710ef5c7"
+  },
+  "next_step": "interval 3/3 is the next start, then the review by 1790",
+  "desktop_required": false,
+  "limits": [
+    "The module observer is an atexit sitecustomize that records the CLI child's loaded modules; it changes no product behavior. The ordinary CLI cannot be fault-injected without modifying product code, so the atomic writer-failure proof remains the product-API child driven by the same ordinary loop."
+  ]
+}

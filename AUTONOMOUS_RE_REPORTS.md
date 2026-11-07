@@ -75,3 +75,19 @@ Iteration1788 closed the r2 same-writer and attribution gaps.
 
 **Limits.** A-then-B is the supported same-writer order; loading A again after B refuses rather than dropping the ledger.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1789, "iteration_id": "Iteration1789", "cycle_id": "RE-C172", "started_utc": "2026-11-07T11:05:34.269412+00:00"} -->
+
+<!-- re-report {"iteration": 1789, "iteration_id": "Iteration1789", "cycle_id": "RE-C172", "outcome": "research-only", "body_sha256": "9c1f48f6dad41bd88cf9e3eade1abeaaf9ad077082a8ff691c98277042110515"} -->
+Iteration1789 completed canonical attribution for the ordinary CLI writer child; no product change.
+
+**CLI child.** A real ordinary CLI run (pid 3676, exit 0) recorded its pid, argv, cwd, executable and environment, hashed stdin/stdout/stderr, and its full **172-module inventory** (`cee4a016…`) with **no Tk/input/DXWnd module**.
+
+**Consumed sources.** The route members — l10_1 and l10_2 level records, the l10_2 SEF admission, `hero_items.inv`, `tech_names.sdb` and the phrase table — were hashed before and after the child and are **unchanged**. A = 1583 bytes (`6dd630…`) and B = 2056 bytes (`b7cdbc…`) match the established branch identities, and zero desktop attempts occurred with empty stderr (`runs/iteration1789-c172-cli`).
+
+**Verification.** No product code changed this start, so the focused suite remains **88 tests OK**.
+
+**Next.** 1790 is the interval's third start; the review by 1790 follows.
+
+**Limits.** The module observer is an atexit `sitecustomize` that only records loaded modules; the ordinary CLI cannot be fault-injected without modifying product code, so the atomic writer-failure proof remains the product-API child driven by the same ordinary loop.
+<!-- /re-report -->
