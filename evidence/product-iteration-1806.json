@@ -1,0 +1,130 @@
+{
+  "iteration": 1806,
+  "cycle_id": "RE-C174",
+  "revision": 1,
+  "kind": "one ordinary child through ID listing/admission, commander and agent routes, joined ID refusal and pre-command publication recovery",
+  "recorded_utc": "2026-11-07T13:27:31Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1806
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "measured": {
+    "child": {
+      "pid": 2960,
+      "returncode": 0,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-m",
+        "replay.placed_terminal",
+        "--level",
+        "l10_1",
+        "--x",
+        "210",
+        "--y",
+        "125"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "environment": {
+        "PYTHONPATH": "C:\\re\\zlato2re\\runs\\iteration1806-c174-route\\observe",
+        "CLI_MODULES_LOG": "C:\\re\\zlato2re\\runs\\iteration1806-c174-route\\modules.json",
+        "CLI_RESOURCES_LOG": "C:\\re\\zlato2re\\runs\\iteration1806-c174-route\\resources.json",
+        "CLI_INPUTS_LOG": "C:\\re\\zlato2re\\runs\\iteration1806-c174-route\\inputs.json",
+        "CLI_PROOF_LOG": "C:\\re\\zlato2re\\runs\\iteration1806-c174-route\\proof.jsonl",
+        "CLI_FAULT_PAGE": "7741",
+        "ATOMIC_DESKTOP_LOG": "C:\\re\\zlato2re\\runs\\iteration1806-c174-route\\attempts.log"
+      },
+      "stdin": {
+        "bytes": 366,
+        "sha256": "9bb85b916db0214cf76a0c3f3bdf420901c37152c94c5e1a182fcb00ca47a7a3"
+      },
+      "stdout": {
+        "bytes": 10884,
+        "sha256": "d775687125771ecb507d9c72911ceec80424d50ee906815d777820d17c0e8499"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "attempt_log_created": false,
+      "checkpoint_files": []
+    },
+    "route": {
+      "pages": [
+        7807,
+        7807,
+        8390,
+        7741,
+        7750,
+        7748,
+        7741
+      ],
+      "persons": [
+        "L10.P540_Turbernian_Commander",
+        "L10.P543_Anarchists_Agent",
+        "L10.P543_Anarchists_Agent"
+      ],
+      "commander_by_id": true,
+      "agent_by_id": true,
+      "money_1000_once": true,
+      "money_995_once": true,
+      "refusals": [
+        "unknown id",
+        "stale cross-level commander id",
+        "ambiguous L0.P728_bandit4 (3 placements)"
+      ],
+      "id_retry_succeeded": true,
+      "dismiss_reselect": true
+    },
+    "recovery": {
+      "refused_error": "publication failed: injected ordinal publication failure",
+      "restored_command": "speaker L10.P543_Anarchists_Agent",
+      "restored_identity": true,
+      "observed_difference": "the refused snapshot carries the IN-FLIGHT candidate target (158,283) while the restored snapshot carries the rolled-back pre-command target (26,277); the pre-command before/after ID boundary object is therefore not yet captured"
+    },
+    "inputs": {
+      "pak_members": 1499,
+      "file_reads": 14,
+      "ordered_calls": 3459
+    },
+    "stability": {
+      "product_code_unchanged": true,
+      "paks_unchanged": true,
+      "sink_unchanged": true,
+      "config_unchanged": true,
+      "observer_unchanged": true
+    },
+    "controls": {
+      "path": "runs/iteration1727-c163-atomic/prove_desktop_guard.py",
+      "sha256": "15b04ea7a7fc9971f88b1fdb1a5c9f32fa9084a0467d5a67ec175ca22741e73c",
+      "checks": {
+        "all_guarded": true,
+        "one_independent_attempt_per_control": true
+      },
+      "attempts": 11
+    },
+    "verification": {
+      "ok": false,
+      "failures": [
+        {
+          "check": "restored_equals_refused",
+          "detail": ""
+        }
+      ]
+    }
+  },
+  "change_hashes": {
+    "runs/iteration1806-c174-route/observe/sitecustomize.py": "5c09c7ddacc0b8bfc701a36c57f684ff4d2bbc9368d71e96a5fb225d6ec1f76b",
+    "runs/iteration1806-c174-route/run.py": "6bb97c8e1a1008fa0ae0055e82989a948e4cafd16a18361fd233e7ff9f381897",
+    "runs/iteration1806-c174-route/verify.py": "e991ef568b8b0774fd3b704b342b845440785d9ac126bb538ffcf9bf5e117d82",
+    "runs/iteration1806-c174-route/manifest.json": "32f5331e40fd4d2e49afc55af56b46807b1882f900f329daed7d1cf34d70e77b",
+    "runs/iteration1806-c174-route/verify.json": "d3efc26fd9927e285ada437acd28f758bbb7c4ff3e320d22d80c33968da06cba",
+    "runs/iteration1806-c174-route/controls.json": "94ce5674149e9b28d18df76cbdd820b36f016886ca10b40a09ef35c0a670f313"
+  },
+  "next_step": "1807 adds explicit ID-selection before/after boundary rows (pre-command equality), captures the relevant environment, and reruns the route for the final envelope; then the review",
+  "desktop_required": false,
+  "limits": [
+    "PORT_ONLY; the refusal is reached inside the real transactional selector; restoration happens at readline before the retry is parsed."
+  ]
+}

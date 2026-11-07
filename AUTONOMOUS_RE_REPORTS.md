@@ -25,3 +25,17 @@ Iteration1805 delivered the exact packaged speaker-ID interface.
 
 **Limits.** PORT_ONLY admission through the existing selector; no native proximity, movement or actor-creation claim.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1806, "iteration_id": "Iteration1806", "cycle_id": "RE-C174", "started_utc": "2026-11-07T13:24:59.816278+00:00"} -->
+
+<!-- re-report {"iteration": 1806, "iteration_id": "Iteration1806", "cycle_id": "RE-C174", "outcome": "partial", "body_sha256": "3283f13b926d0b72d7ababbf7a2b670554c1176008203a9c3c049de70336da4a"} -->
+Iteration1806 ran one ordinary child through the ID interface and the commander/agent route.
+
+**Route.** Dismiss → `speakers` → `speaker L10.P540_Turbernian_Commander` → 7807 → `choose 2` → 8390 (money 1000); dismiss/travel L10_2 → `speakers` → refusals for an unknown ID, the stale cross-level commander ID and the real ambiguous `L0.P728_bandit4` (3 placements) → `speaker L10.P543_Anarchists_Agent` (publication fault → refusal) → identical retry restored at `readline` → 7741 → `choose 1` → 7750 (995 + agent effect once) → `choose 1` → 7748 → dismiss → reselect agent ID → dismiss/quit.
+
+**Capture.** Pages 7807,7807,8390,7741,7750,7748,7741; persons commander then agent; exit 0, empty stderr; 1,499 pak reads, 14 file reads, 3,459 ordered calls; pre/post product/pak/sink/config/observer stable; retained controls 11/11 guarded with one attempt each (`runs/iteration1806-c174-route`).
+
+**Finding.** The verifier's only mismatch is informative: the refused snapshot carries the in-flight candidate target (158,283) while the restored snapshot carries the rolled-back pre-command target (26,277), so an explicit pre-command ID-selection before/after boundary object is still missing; 1807 adds it and captures the environment.
+
+**Limits.** PORT_ONLY; the refusal is reached inside the real transactional selector; restoration happens at `readline` before the retry is parsed.
+<!-- /re-report -->
