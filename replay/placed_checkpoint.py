@@ -27,6 +27,8 @@ PROFILE = 'calculated-placed-guardian-closed-progress-v2'
 OWNER_SCHEMA = 3
 OWNER_PROFILE = 'calculated-placed-hero-owner-closed-progress-v1'
 JOURNEY_SCHEMA = 5
+COMPANION_SCHEMA = 6
+COMPANION_PROFILE = 'companion'
 JOURNEY_PROFILE = 'calculated-placed-hero-journey-closed-progress-v1'
 MAX_CHECKPOINT_BYTES = 262_144
 
@@ -463,6 +465,115 @@ def _journey_identity_block(identity):
                                    ('level', 'target', 'area_key', 'seed')})
     block['entry_point'] = _journey_entry_block(identity['entry_point'])
     return block
+
+
+def _party_block(members):
+    """The live companion roster, as an ordered list of person resources."""
+    if isinstance(members, str) or not isinstance(members, (list, tuple)):
+        raise PlacedCheckpointError('party members must be a sequence')
+    clean = []
+    for member in members:
+        if not isinstance(member, str) or not member or '\x00' in member:
+            raise PlacedCheckpointError('party member is invalid')
+        if member in clean:
+            raise PlacedCheckpointError('party roster holds a duplicate member')
+        clean.append(member)
+    return clean
+
+
+def encode_companion_checkpoint(identity, committed, members, resource_blobs,
+                                session_values, evaluation_digest):
+    """Serialize the bounded companion progress: roster plus closed writes."""
+    return json.dumps({
+        'schema': COMPANION_SCHEMA,
+        'profile': COMPANION_PROFILE,
+        'boundary': 'closed',
+        'identity': _owner_identity_block(identity),
+        'committed': _owner_committed_block(committed),
+        'session': _session_block(session_values),
+        'evaluation_sha256': _digest(evaluation_digest),
+        'resource_sha256': resource_fingerprints(resource_blobs),
+        'party': _party_block(members),
+    }, sort_keys=True, ensure_ascii=False).encode('utf-8')
+
+
+def decode_companion_checkpoint(payload, expected_identity, admitted_members,
+                                resource_blobs, expected_session,
+                                evaluation_digest):
+    """Decode the companion profile; only the supported roster states pass."""
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'committed',
+                     'session', 'evaluation_sha256', 'resource_sha256', 'party'),
+          'checkpoint')
+    if document['schema'] != COMPANION_SCHEMA:
+        raise PlacedCheckpointError('checkpoint schema %r is not supported'
+                                    % document['schema'])
+    if document['profile'] != COMPANION_PROFILE:
+        raise PlacedCheckpointError('checkpoint profile %r is not supported'
+                                    % document['profile'])
+    if document['boundary'] != 'closed':
+        raise PlacedCheckpointError('checkpoint boundary %r is not supported'
+                                    % document['boundary'])
+    if document['identity'] != _owner_identity_block(expected_identity):
+        raise PlacedCheckpointError('checkpoint identity does not match this target')
+    if document['evaluation_sha256'] != _digest(evaluation_digest):
+        raise PlacedCheckpointError(
+            'checkpoint evaluation snapshot does not match the configured packaged grants')
+    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+        raise PlacedCheckpointError(
+            'checkpoint resource identity does not match the configured sources')
+    stored_session = _session_block(document['session'])
+    expected_block = _session_block(expected_session)
+    for key in _SESSION_KEYS:
+        left, right = stored_session[key], expected_block[key]
+        if isinstance(left, dict) or isinstance(right, dict):
+            if left != right:
+                raise PlacedCheckpointError(
+                    'checkpoint session %r does not match this session' % key)
+        elif not _same_number(left, right):
+            raise PlacedCheckpointError(
+                'checkpoint session %r does not match this session' % key)
+    committed = document['committed']
+    if not isinstance(committed, dict):
+        raise PlacedCheckpointError('committed overrides must be an object')
+    for name, value in committed.items():
+        if not isinstance(name, str) or not name:
+            raise PlacedCheckpointError('committed override name is invalid')
+        if not isinstance(value, (int, float)) or isinstance(value, bool):
+            raise PlacedCheckpointError('committed override %r is not a number' % name)
+    members = _party_block(document['party'])
+    admitted = list(admitted_members)
+    if members not in (admitted, []):
+        raise PlacedCheckpointError(
+            'checkpoint party %r is not the admitted roster or its removal' % (members,))
+    return ({name: float(value) for name, value in committed.items()},
+            tuple(members))
+
+
+def save_companion_checkpoint(path, identity, committed, members, resource_blobs,
+                              session_values, evaluation_digest):
+    """Write atomically: a failure leaves any previous file untouched."""
+    path = resolve_path(path)
+    payload = encode_companion_checkpoint(identity, committed, members,
+                                          resource_blobs, session_values,
+                                          evaluation_digest)
+    directory = os.path.dirname(os.path.abspath(path))
+    os.makedirs(directory, exist_ok=True)
+    fd, temporary = tempfile.mkstemp(prefix='.placed-checkpoint-', suffix='.tmp',
+                                     dir=directory)
+    try:
+        with os.fdopen(fd, 'wb') as stream:
+            stream.write(payload)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    except BaseException:
+        try:
+            os.unlink(temporary)
+        except FileNotFoundError:
+            pass
+        raise
+    return len(payload)
 
 
 def _script_owners_block(ledger, sdb_pak):

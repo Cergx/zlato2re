@@ -1586,6 +1586,63 @@ else:
         self.assertEqual(session.party.members, ('L2_1.P143_Zemfira',))
         self.assertEqual(session.committed['L23_zevfira_povtor'], 10.0)
 
+    def test_the_companion_checkpoint_resumes_the_removed_and_rejoined_states(self):
+        import tempfile
+        from placed_checkpoint import PlacedCheckpointError
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            removed = os.path.join(base, 'removed.json')
+            rejoined = os.path.join(base, 'rejoined.json')
+            writer = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            writer.select_speaker(110, 63)
+            writer.choose(6645)
+            writer.choose(900)
+            saved = writer.save(removed)
+            self.assertEqual(saved['profile'], 'companion')
+            self.assertEqual(writer.party.members, ())
+
+            reader = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            self.assertEqual(reader.resume(removed),
+                             {'L23_zevfira_povtor': 4.0})
+            self.assertEqual(reader.party.members, ())
+            entry = reader.open()
+            self.assertEqual(entry['phrase_key'], 15090)
+            self.assertEqual(reader.party.members, ('L2_1.P143_Zemfira',))
+            closed = reader.choose(15088)
+            self.assertEqual(closed['kind'], 'placed_close')
+            self.assertEqual(reader.committed['L23_zevfira_povtor'], 10.0)
+            saved = reader.save(rejoined)
+            self.assertEqual(saved['profile'], 'companion')
+
+            third = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            self.assertEqual(third.resume(rejoined),
+                             {'HeroHasParty': 2.0, 'L23_zevfira_povtor': 10.0})
+            self.assertEqual(third.party.members, ('L2_1.P143_Zemfira',))
+
+            raw = json.loads(open(rejoined, encoding='utf-8').read())
+            raw['party'] = ['L2_1.P143_Other']
+            tampered = os.path.join(base, 'tampered.json')
+            with open(tampered, 'w', encoding='utf-8') as stream:
+                json.dump(raw, stream)
+            fourth = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            with self.assertRaises(PlacedCheckpointError):
+                fourth.resume(tampered)
+
+    def test_a_companion_checkpoint_refuses_another_live_context(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            path = os.path.join(base, 'companion.json')
+            zemfira = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            zemfira.select_speaker(110, 63)
+            zemfira.choose(6645)
+            zemfira.choose(900)
+            zemfira.save(path)
+            owner = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            with self.assertRaises(PlacedSessionRefused):
+                owner.resume(path)
+            self.assertIsNone(owner.party)
+
     def test_a_party_command_refuses_atomically_outside_roster_authority(self):
         from party import REMOVE_FROM_HERO_PARTY_NAME
 

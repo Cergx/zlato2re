@@ -1,0 +1,55 @@
+{
+  "iteration": 1776,
+  "cycle_id": "RE-C171",
+  "revision": 1,
+  "kind": "bounded companion checkpoint profile with distinct-process continuation",
+  "recorded_utc": "2026-11-07T09:09:28Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1776
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "product_change": {
+    "checkpoint": "placed_checkpoint gains COMPANION_SCHEMA 6 and the companion profile: schema/profile/boundary/identity/committed/session/evaluation/resource identity plus the ordered party roster; decode accepts only the admitted roster or its removal and refuses a foreign member; the file is written atomically",
+    "session": "PlacedSession selects the companion profile only at the bounded l2_2_1 (110,63) target, refuses it with a calculated Hero owner, no roster or script-person moves, and resume accepts the companion document only in that context; the two supported closed states are cross-checked with the authored world write"
+  },
+  "measured": {
+    "writer_child": {
+      "exit": 0,
+      "saved_bytes": 842,
+      "checkpoint_sha256": "5347eca368729e5e5ee3fdafce83854f79d768b01af2148001c62a808b5c233e",
+      "stderr_bytes": 0
+    },
+    "reader_child": {
+      "exit": 0,
+      "page": 15090,
+      "saved_bytes": 883,
+      "checkpoint_sha256": "5347eca368729e5e5ee3fdafce83854f79d768b01af2148001c62a808b5c233e",
+      "stderr_bytes": 0
+    },
+    "third_child": {
+      "exit": 0,
+      "committed": {
+        "HeroHasParty": 2.0,
+        "L23_zevfira_povtor": 10.0
+      },
+      "party": [
+        "L2_1.P143_Zemfira"
+      ]
+    },
+    "continuation": "the distinct reader resumed the removed checkpoint, the ordinary run auto-opened page 15090 (the authored re-add) with committed L23_zevfira_povtor=4.0, chose 15088 (reunion write 10.0) and re-saved; a third process resumed the rejoined document with the roster present",
+    "focused_suite": "tests/test_placed_terminal.py 70 tests OK (floor 68 -> 70)"
+  },
+  "change_hashes": {
+    "replay/placed_checkpoint.py": "1fc5caa9d76b343d0416f3da82d006a405e344d11fcf34c0a8b273ac4fcba94d",
+    "replay/placed_session.py": "204da4b191596f8f8f601e934d661880132786e6100f83ac885e08476e80356b",
+    "tests/test_placed_terminal.py": "a97e814347ef21ada6788341c0f93d05157cbe14f9bd298bd8aba55116335f31",
+    "tests/run_all.py": "3c2bd61f3c93bed14b247ea2f3f52cf89cb108f5b0572c9b5f1b97374c1f3027",
+    "runs/iteration1776-c171-companion/reader.out": "8f035865141ee3515d383f3d29f492f5d713ceb1c539663ab1b1402d4a5f7c59"
+  },
+  "next_step": "iteration1777 adds the ordinary-loop fault/restoration proof with raw streams and the installed sink for this companion route",
+  "desktop_required": false,
+  "limits": [
+    "The profile is bounded to l2_2_1 (110,63); no other level, actor move, follow, formation or native save claim."
+  ]
+}

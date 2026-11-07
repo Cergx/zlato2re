@@ -483,6 +483,7 @@ class PlacedSession:
             'seed': self.seed,
         }
 
+    COMPANION_PROFILE = {'level': 'l2_2_1', 'target': (110, 63), 'area_key': 'RL_5'}
     GUARDIAN_PROFILE = {'level': 'l93_4', 'target': (103, 122), 'area_key': 'RL_5'}
     OWNER_PROFILE = {'level': 'l10_1', 'target': (210, 125), 'area_key': 'RL_5'}
 
@@ -576,6 +577,13 @@ class PlacedSession:
         return {'level': level, 'target': list(target), 'area_key': self.area_key,
                 'seed': self.seed, 'entry_point': rebuilt}
 
+    @staticmethod
+    def _companion_state_supported(members, committed):
+        """The two authored closed states of the bounded companion route."""
+        if members == ():
+            return committed.get('L23_zevfira_povtor') == 4.0
+        return committed.get('L23_zevfira_povtor') in (None, 10.0)
+
     def _checkpoint_profile(self, require_owner=False):
         """Select one explicit profile; a mismatch refuses rather than guessing."""
         if self.entry_point is not None:
@@ -584,6 +592,17 @@ class PlacedSession:
                 raise PlacedSessionRefused(
                     'no earned calculated Hero owner is available to save')
             return 'journey'
+        if (self.level == self.COMPANION_PROFILE['level']
+                and tuple(self.target) == self.COMPANION_PROFILE['target']
+                and self.area_key == self.COMPANION_PROFILE['area_key']):
+            if require_owner and self.hero_owner is not None \
+                    and self.hero_owner.current_owner.items:
+                raise PlacedSessionRefused(
+                    'the companion checkpoint cannot represent a calculated Hero owner')
+            if self.party is None:
+                raise PlacedSessionRefused(
+                    'the companion checkpoint needs a source-backed party roster')
+            return 'companion'
         if (self.level == self.GUARDIAN_PROFILE['level']
                 and tuple(self.target) == self.GUARDIAN_PROFILE['target']
                 and self.area_key == self.GUARDIAN_PROFILE['area_key']):
@@ -645,6 +664,14 @@ class PlacedSession:
                 evaluation_digest=self.owner_evaluation_digest(),
                 items_pak=items, sdb_pak=sdb,
                 script_owners=self.script_owners)
+        elif profile == 'companion':
+            if self.script_owners:
+                raise PlacedSessionRefused(
+                    'the companion checkpoint does not represent script-person item moves')
+            size = placed_checkpoint.save_companion_checkpoint(
+                target, self.identity(), self.committed, self.party.members,
+                self.resource_blobs(), self.session_values(),
+                evaluation_digest=self.evaluation_digest())
         elif profile == 'owner':
             if self.script_owners:
                 raise PlacedSessionRefused(
@@ -703,6 +730,26 @@ class PlacedSession:
             self.committed = committed
             self.hero_owner = owner
             self.script_owners = script_owners
+            self.checkpoint_path = path
+            self.resumed = True
+            return committed
+        if profile == placed_checkpoint.COMPANION_PROFILE:
+            context = self._checkpoint_profile(require_owner=False)
+            if context != 'companion':
+                raise PlacedSessionRefused(
+                    'this checkpoint describes the l2_2_1 companion, but the live '
+                    'context is %s' % context)
+            admitted = admitted_party(self.levels, self.level)
+            admitted_members = () if admitted is None else admitted.members
+            committed, members = placed_checkpoint.decode_companion_checkpoint(
+                payload, self.identity(), admitted_members, self.resource_blobs(),
+                self.session_values(), self.evaluation_digest())
+            if not self._companion_state_supported(members, committed):
+                raise placed_checkpoint.PlacedCheckpointError(
+                    'checkpoint companion state is not one of the supported closed '
+                    'removed or rejoined states')
+            self.committed = committed
+            self.party = HeroParty(tuple(members))
             self.checkpoint_path = path
             self.resumed = True
             return committed

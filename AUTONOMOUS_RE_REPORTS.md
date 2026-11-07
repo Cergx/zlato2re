@@ -27,3 +27,23 @@ Iteration1775 integrated the live companion roster into the shared placed consum
 
 **Limits.** No actor movement, follow, formation or native membership claim; persistence of the new state is not implemented yet.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1776, "iteration_id": "Iteration1776", "cycle_id": "RE-C171", "started_utc": "2026-11-07T09:11:08.170881+00:00", "recorded_late": true, "note": "started after the protocol begin step was omitted; the work was performed in this iteration and the durable start is recorded now, counted normally"} -->
+
+<!-- re-report {"iteration": 1776, "iteration_id": "Iteration1776", "cycle_id": "RE-C171", "outcome": "partial", "body_sha256": "2a83c07de953694933f967d7b050e59351a7a18c1709776b05c248dbe6a555b5"} -->
+**Accounting note.** The durable start marker for 1776 was recorded late: the protocol `begin` step was omitted before the work, the work belongs to this iteration, and the start is now recorded and counted normally.
+
+Iteration1776 added the bounded companion checkpoint and proved distinct-process continuation.
+
+**Checkpoint.** `placed_checkpoint` gains schema 6 with a companion profile carrying identity, committed writes, session values, evaluation and resource identity, and the ordered party roster. Decode accepts only the level's admitted roster or its removal; a foreign member is refused. The file is written atomically.
+
+**Session contract.** The profile is selected only at the bounded `l2_2_1 (110,63)` target. It refuses with a calculated Hero owner, without a source-backed roster, or with script-person item moves, and resume accepts a companion document only in that context. The two supported closed states are cross-checked against the authored world write.
+
+**Distinct-process proof.** The writer child saved the removed state (842 bytes, exit 0). A reader child resumed it, auto-opened page 15090 (the authored re-add) with `L23_zevfira_povtor=4.0`, chose 15088 (reunion write 10.0) and re-saved (883 bytes). A third process resumed the rejoined document with the roster present. All stderr was empty (`runs/iteration1776-c171-companion`).
+
+**Verification.** `tests/test_placed_terminal.py` runs **70 tests OK** (floor 68→70), including tampered-roster refusal and foreign-context refusal.
+
+**Next.** The ordinary-loop fault/restoration proof with raw streams and the installed sink for this route.
+
+**Limits.** The profile is bounded to `l2_2_1 (110,63)`; no other level, actor movement, follow, formation or native save is claimed.
+<!-- /re-report -->
