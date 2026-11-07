@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "kind": "independent offline review; no product execution",
+  "recorded_utc": "2026-11-07T01:03:18.135901+00:00",
+  "raw_streams_verified": 42,
+  "runs": {
+    "1730": {
+      "pin_count": 82,
+      "pre_post_equal": true,
+      "cases": {
+        "writer-a": {
+          "pid": 19224,
+          "returncode": 0,
+          "trace_events": 27,
+          "refusal_pairs_equal": [
+            "no page is open"
+          ],
+          "import_time_guard": true,
+          "run_end_module_observation": true,
+          "zero_attempts": true
+        },
+        "fault-writer": {
+          "pid": 12184,
+          "returncode": 0,
+          "trace_events": 18,
+          "refusal_pairs_equal": [
+            "injected journey writer failure"
+          ],
+          "import_time_guard": true,
+          "run_end_module_observation": true,
+          "zero_attempts": true
+        },
+        "owner": {
+          "pid": 8564,
+          "returncode": 0,
+          "trace_events": 11,
+          "refusal_pairs_equal": [
+            "no page is open"
+          ],
+          "import_time_guard": true,
+          "run_end_module_observation": true,
+          "zero_attempts": true
+        },
+        "faults": {
+          "pid": 20308,
+          "returncode": 0,
+          "trace_events": 10,
+          "refusal_pairs_equal": [
+            "this checkpoint describes the l10_1 commander owner, but the live context is journey",
+            "checkpoint is not complete UTF-8 JSON",
+            "checkpoint travel entry does not match the packaged edge"
+          ],
+          "import_time_guard": true,
+          "run_end_module_observation": true,
+          "zero_attempts": true
+        },
+        "reader-fault": {
+          "pid": 13992,
+          "returncode": 0,
+          "trace_events": 10,
+          "refusal_pairs_equal": [
+            "injected journey reader failure"
+          ],
+          "import_time_guard": true,
+          "run_end_module_observation": true,
+          "zero_attempts": true
+        },
+        "startup-fail": {
+          "pid": 21996,
+          "returncode": 2,
+          "trace_events": 2,
+          "refusal_pairs_equal": [
+            "checkpoint travel entry does not match the packaged edge"
+          ],
+          "import_time_guard": true,
+          "run_end_module_observation": false,
+          "zero_attempts": true
+        },
+        "reader": {
+          "pid": 21724,
+          "returncode": 0,
+          "trace_events": 12,
+          "refusal_pairs_equal": [
+            "no page is open"
+          ],
+          "import_time_guard": true,
+          "run_end_module_observation": true,
+          "zero_attempts": true
+        },
+        "reader2": {
+          "pid": 16112,
+          "returncode": 0,
+          "trace_events": 9,
+          "refusal_pairs_equal": [],
+          "import_time_guard": true,
+          "run_end_module_observation": true,
+          "zero_attempts": true
+        },
+        "eof": {
+          "pid": 19592,
+          "returncode": 0,
+          "trace_events": 5,
+          "refusal_pairs_equal": [],
+          "import_time_guard": true,
+          "run_end_module_observation": true,
+          "zero_attempts": true
+        }
+      },
+      "positive_controls": 11
+    },
+    "1732": {
+      "pin_count": 83,
+      "pre_post_equal": true,
+      "cases": {
+        "writer": {
+          "pid": 11580,
+          "returncode": 0,
+          "trace_events": 14,
+          "refusal_pairs_equal": [],
+          "import_time_guard": true,
+          "run_end_module_observation": true,
+          "zero_attempts": true
+        },
+        "refusals": {
+          "pid": 19068,
+          "returncode": 0,
+          "trace_events": 15,
+          "refusal_pairs_equal": [
+            "cannot save while a page is open; dismiss or answer it first",
+            "cannot load while a page is open; dismiss it first",
+            "journey source refused: [Errno 2] No such file or directory: 'C:\\\\re\\\\zlato2re\\\\runs\\\\iteration1732-c164-refusals\\\\attempt3-38cb029ce3274525bc2e37f01ae180c2\\\\scripts-guarded.pak'"
+          ],
+          "import_time_guard": true,
+          "run_end_module_observation": true,
+          "zero_attempts": true
+        },
+        "source-startup": {
+          "pid": 8488,
+          "returncode": 2,
+          "trace_events": 2,
+          "refusal_pairs_equal": [
+            "checkpoint journey context refused: authored dialogue member is not packaged"
+          ],
+          "import_time_guard": true,
+          "run_end_module_observation": false,
+          "zero_attempts": true
+        }
+      },
+      "positive_controls": 11
+    },
+    "1733": {
+      "pin_count": 82,
+      "pre_post_equal": true,
+      "cases": {
+        "writer": {
+          "pid": 13684,
+          "returncode": 0,
+          "trace_events": 14,
+          "refusal_pairs_equal": [],
+          "import_time_guard": true,
+          "run_end_module_observation": true,
+          "zero_attempts": true
+        },
+        "ambiguity": {
+          "pid": 16112,
+          "returncode": 0,
+          "trace_events": 13,
+          "refusal_pairs_equal": [
+            "the packaged route l10_1 -> l10_2 is not a single supported edge"
+          ],
+          "import_time_guard": true,
+          "run_end_module_observation": true,
+          "zero_attempts": true
+        }
+      },
+      "positive_controls": 11
+    }
+  },
+  "current_product_hashes_match_1733": true,
+  "reviewer_query_corrections": [
+    "Initial audit incorrectly required run_end on startup-refused children; these correctly exit before run_start, so only their recorded import-time guard/no-Tk and zero sink attempts are accepted, not an end-module observation."
+  ],
+  "ambiguity": {
+    "real_edges": 9,
+    "source": "l10_1",
+    "event_order": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "same_pid": 16112,
+    "whole_pair_equal": true,
+    "restored_exact": true,
+    "continued_page": 1620,
+    "bytes_unchanged": true
+  }
+}

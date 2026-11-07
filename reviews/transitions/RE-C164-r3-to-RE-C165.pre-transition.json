@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "status": "pre-transition-recovery",
+  "closed_cycle": "RE-C164",
+  "next_cycle": "RE-C165",
+  "recorded_utc": "2026-11-07T01:03:48.764205+00:00",
+  "archives": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": {
+      "path": "reviews/archive/RE-C164/task-plan-r3.md",
+      "sha256": "abec20d05235049c2018e3f7f6be582a6988a8d0e42a0bf261f80e0f32efad1f"
+    },
+    "AUTONOMOUS_RE_REPORTS.md": {
+      "path": "reviews/archive/RE-C164/iteration-reports.md",
+      "sha256": "15ba7df5a3733e2f33cfcb56beb9dc500ab31bd08c764d1f5c04f58bd7035d40"
+    },
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": {
+      "path": "reviews/archive/RE-C164/global-plan-before-close.md",
+      "sha256": "fc1e3f96af0bff5ad284bc0adfa7445d5c9f0f2b46d10f21526a35fe9f1dc099"
+    },
+    "AUTONOMOUS_RE_USER_ACTIONS.md": {
+      "path": "reviews/archive/RE-C164/user-actions-before-close.md",
+      "sha256": "6197feb9141ca00797ff0c9e892688d8103fbd8052910ca26c0e69f6531593e5"
+    }
+  },
+  "workflow_status_sha256": "7e91c8b8195d2447c06a6a397cd61c0d0897c2412ae0777a6be5a939017ecd39",
+  "iteration": 1733,
+  "starts_preserved": [
+    1729,
+    1730,
+    1731,
+    1732,
+    1733
+  ],
+  "instruction": "Archive verified verbatim before successor plan or report reset. Pending review stays pending until parent verifies authentic bridge and transition. STATE/status/RESULTS_RU untouched."
+}

@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C164",
+  "final_revision": 3,
+  "status": "completed",
+  "outcome": "All four original bounded travel-aware checkpoint groups supported: earned-owner/nonempty overrides destination Save, changed-state and fresh-process journey restoration, strict atomic active/source/ambiguous/document/fallible-edge refusals with exact same-child recovery, and scoped background raw/sink/source envelope. Calculated PORT_ONLY only.",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1728,
+  "review_baseline": 1732,
+  "review_budget": 1,
+  "iteration_range": [
+    1729,
+    1733
+  ],
+  "cycle_started_iterations": 5,
+  "cycle_started_iteration_ids": [
+    1729,
+    1730,
+    1731,
+    1732,
+    1733
+  ],
+  "counted_iterations": 5,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1733
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 5,
+  "durable_starts": [
+    {
+      "iteration": 1729,
+      "iteration_id": "Iteration1729",
+      "cycle_id": "RE-C164",
+      "started_utc": "2026-11-06T23:01:54.608405+00:00"
+    },
+    {
+      "iteration": 1730,
+      "iteration_id": "Iteration1730",
+      "cycle_id": "RE-C164",
+      "started_utc": "2026-11-06T23:56:54.978471+00:00"
+    },
+    {
+      "iteration": 1731,
+      "iteration_id": "Iteration1731",
+      "cycle_id": "RE-C164",
+      "started_utc": "2026-11-07T00:04:17.868476+00:00"
+    },
+    {
+      "iteration": 1732,
+      "iteration_id": "Iteration1732",
+      "cycle_id": "RE-C164",
+      "started_utc": "2026-11-07T00:15:29.512113+00:00"
+    },
+    {
+      "iteration": 1733,
+      "iteration_id": "Iteration1733",
+      "cycle_id": "RE-C164",
+      "started_utc": "2026-11-07T00:58:48.981251+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1729,
+      "iteration_id": "Iteration1729",
+      "cycle_id": "RE-C164",
+      "outcome": "completed",
+      "body_sha256": "18d65891dfc267485872f7b3961a281863961efef7f21728a5b898b40a4cf1c5"
+    },
+    {
+      "iteration": 1730,
+      "iteration_id": "Iteration1730",
+      "cycle_id": "RE-C164",
+      "outcome": "completed",
+      "body_sha256": "e3ce934e5d3e754869a9809833af9465f20bd80b16dae5ea71d1b7423fdc7844"
+    },
+    {
+      "iteration": 1731,
+      "iteration_id": "Iteration1731",
+      "cycle_id": "RE-C164",
+      "outcome": "completed",
+      "body_sha256": "870869b8f4e7edebb094ad8490644c2988b35aaef15bf04f2b1caa8beb8c5d00"
+    },
+    {
+      "iteration": 1732,
+      "iteration_id": "Iteration1732",
+      "cycle_id": "RE-C164",
+      "outcome": "completed",
+      "body_sha256": "ac974cc846ba7b47687020f4bec53e3a5c04f34ad2c457f56eb46dc81d44da08"
+    },
+    {
+      "iteration": 1733,
+      "iteration_id": "Iteration1733",
+      "cycle_id": "RE-C164",
+      "outcome": "completed",
+      "body_sha256": "c75d5a3857ee3fc231a68ced16d9f98306c749375e230b82e4219dbd15d2b5dc"
+    }
+  ],
+  "review_path": "reviews/review-RE-C164-r3.md",
+  "review_sha256": "60170365181aef7c50afc5cd2491e64a1c5a2f96f63685146d6f48956d734149",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C164/task-plan-r3.md",
+      "sha256": "abec20d05235049c2018e3f7f6be582a6988a8d0e42a0bf261f80e0f32efad1f"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C164/iteration-reports.md",
+      "sha256": "15ba7df5a3733e2f33cfcb56beb9dc500ab31bd08c764d1f5c04f58bd7035d40"
+    }
+  ],
+  "accepted_groups": {
+    "1": "supported",
+    "2": "supported",
+    "3": "supported",
+    "4": "supported"
+  },
+  "missing_original_requirements": [],
+  "reviewer_verification_path": "reviews/archive/RE-C164/reviewer-verification-r3.json",
+  "reviewer_verification_sha256": "7e02473d7c4705cbf33439b37977a952db86439c764c5e8c65cd9a1fe838d9b8",
+  "capture_paths": [
+    "evidence/product-iteration-1729.json",
+    "evidence/product-iteration-1730.json",
+    "evidence/product-iteration-1731.json",
+    "evidence/product-iteration-1732.json",
+    "evidence/product-iteration-1733.json"
+  ],
+  "scope_corrections": [
+    "1729 smoke writer PID13776, not21736.",
+    "1729/1731/1732 did not demonstrate ambiguity;1733 now does.",
+    "1732 source intervention hid the WHOLE byte-identical guarded scripts.pak, not one embedded member; fresh source refusal supplied sdb.pak as scripts.",
+    "Startup-refused children have import-time guard and zero attempts, but no run_end module inventory.",
+    "TOTAL935 includes8 skips; terminal52/checkpoint24 are parent evidence, not reviewer reruns."
+  ],
+  "limitations": [
+    "Calculated PORT_ONLY, bounded commander l10_1 to P552 l10_2; no native world/location/save/RNG parity or graphical journey UI.",
+    "C162 CLOSED PARTIAL with missing scale1 full-field GUI envelope; desktop terminally paused.",
+    "C157/C158 remain CLOSED PARTIAL; diagnostics are not quest state.",
+    "Project incomplete; optimization UNMEASURED."
+  ],
+  "recorded_utc": "2026-11-07T01:07:04.149544+00:00"
+}
