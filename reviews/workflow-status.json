@@ -5,7 +5,12 @@
     "id": "RE-C180-r3-to-RE-C181",
     "receipt": "reviews/transitions/RE-C180-r3-to-RE-C181.receipt.json"
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C181",
+    "reason": "planned outcome delivered and proven in the real terminal: retained noncurrent orders are a labelled read-only diagnostic with no decision claim, the stored map is provably unchanged, the roster counts exclude them, and restart removes them; verifier 11/11 plus a real mutation that fails three checks",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
