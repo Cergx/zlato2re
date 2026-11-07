@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C173",
+    "reason": "achieved outcome at interval 3/4: ordinal mapping/progression, command-read restoration with the full field population, the verified full-route input trace and the joined independent controls are all evidenced; decide close or extend",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

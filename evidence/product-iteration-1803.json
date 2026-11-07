@@ -1,0 +1,230 @@
+{
+  "iteration": 1803,
+  "cycle_id": "RE-C173",
+  "revision": 3,
+  "kind": "retained independent controls joined to the verified capture, and the full mutable-field population confirmed in the refused/restored objects",
+  "recorded_utc": "2026-11-07T12:52:48Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1803
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "measured": {
+    "controls": {
+      "path": "runs/iteration1727-c163-atomic/prove_desktop_guard.py",
+      "sha256": "15b04ea7a7fc9971f88b1fdb1a5c9f32fa9084a0467d5a67ec175ca22741e73c",
+      "cases": 11,
+      "all_guarded": true,
+      "one_attempt_per_control": true,
+      "attempts": 11,
+      "streams": {
+        "Tk": "d9d088d0ac819301ee0839e26e6b351d5813a5794a0574dfcfd8d3b80a72b9cc",
+        "Toplevel": "60196a00657c52cd283e10511aec0df9730e86c66b85bc99c14d95730046e684",
+        "screen_grab": "8a3fbc989e9d0762bbc5c5adbe3f9cbb1cedf80f5935a5827035ca32bdc22feb",
+        "SetForegroundWindow": "dde0e680395fc441d6786495a8defa37735075f38dbd9be16097ed69a7924d03",
+        "cached_foreground": "7750511d40b596f94195974e072449b6d30b7cdb3500ebbb62b1f86f04aa9ab2",
+        "keybd_event": "527160b84678099fdb8b617d9fac8fc110679d54dca822a0b57090879e6569f8",
+        "SendInput": "6e52e9e2ec0ac2ea4c950ecedd344a3c9cfc626d755089b5dbeff4015e8ed3dd",
+        "BlockInput": "c42083160adb9a9b6dd508bcc1011145eead258d27eb54c49f7c4fc6d8ecfd9b",
+        "mouse_event": "380c08f503cbe9d0ec0646e2650a9e3d548e5049076eac7edd74a6c1e6b48bb0",
+        "SetCursorPos": "018f2beba1ebc2f0d9c1637c283d93c5ea87570102cee0acff400b0fa312fbab",
+        "SetWindowPos": "81cfd0e7742c45957555e79e41f7a5bb09523fbb97d0a79c5f0b72575eaa36dd"
+      }
+    },
+    "sink_identity": {
+      "controls_sink": "75c015dcaa9aba260544a9ed00a432389114706e1725855b810f703b7246b7f0",
+      "capture_sink": "75c015dcaa9aba260544a9ed00a432389114706e1725855b810f703b7246b7f0",
+      "match": true
+    },
+    "fields": {
+      "declared": [
+        "identity",
+        "invocation_identity",
+        "view",
+        "closed_view",
+        "published",
+        "last_reply",
+        "last_clear_header",
+        "delivery",
+        "presentation",
+        "owner",
+        "script_owners",
+        "party",
+        "party_result",
+        "committed",
+        "quest_requests",
+        "live_item_counts",
+        "checkpoint_path",
+        "resumed",
+        "session_inputs",
+        "entry_point",
+        "level",
+        "target",
+        "presentation.fields"
+      ],
+      "missing": [],
+      "present": 23,
+      "refused_equals_restored": true,
+      "sample": {
+        "identity": "dict",
+        "delivery": "dict",
+        "presentation": "dict",
+        "owner": "dict",
+        "script_owners": "dict"
+      }
+    },
+    "immutable_population": {
+      "pak_members": 1486,
+      "loose_inputs": 4,
+      "modules": 120
+    },
+    "caches": {
+      "declared": [],
+      "note": "no cache rows involved"
+    },
+    "streams": {
+      "Tk": {
+        "stdout": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1803-c173-controls-join\\Tk.stdout",
+          "sha256": "d9d088d0ac819301ee0839e26e6b351d5813a5794a0574dfcfd8d3b80a72b9cc",
+          "bytes": 12
+        },
+        "stderr": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1803-c173-controls-join\\Tk.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      "Toplevel": {
+        "stdout": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1803-c173-controls-join\\Toplevel.stdout",
+          "sha256": "60196a00657c52cd283e10511aec0df9730e86c66b85bc99c14d95730046e684",
+          "bytes": 18
+        },
+        "stderr": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1803-c173-controls-join\\Toplevel.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      "screen_grab": {
+        "stdout": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1803-c173-controls-join\\screen_grab.stdout",
+          "sha256": "8a3fbc989e9d0762bbc5c5adbe3f9cbb1cedf80f5935a5827035ca32bdc22feb",
+          "bytes": 21
+        },
+        "stderr": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1803-c173-controls-join\\screen_grab.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      "SetForegroundWindow": {
+        "stdout": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1803-c173-controls-join\\SetForegroundWindow.stdout",
+          "sha256": "dde0e680395fc441d6786495a8defa37735075f38dbd9be16097ed69a7924d03",
+          "bytes": 29
+        },
+        "stderr": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1803-c173-controls-join\\SetForegroundWindow.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      "cached_foreground": {
+        "stdout": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1803-c173-controls-join\\cached_foreground.stdout",
+          "sha256": "7750511d40b596f94195974e072449b6d30b7cdb3500ebbb62b1f86f04aa9ab2",
+          "bytes": 27
+        },
+        "stderr": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1803-c173-controls-join\\cached_foreground.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      "keybd_event": {
+        "stdout": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1803-c173-controls-join\\keybd_event.stdout",
+          "sha256": "527160b84678099fdb8b617d9fac8fc110679d54dca822a0b57090879e6569f8",
+          "bytes": 21
+        },
+        "stderr": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1803-c173-controls-join\\keybd_event.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      "SendInput": {
+        "stdout": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1803-c173-controls-join\\SendInput.stdout",
+          "sha256": "6e52e9e2ec0ac2ea4c950ecedd344a3c9cfc626d755089b5dbeff4015e8ed3dd",
+          "bytes": 19
+        },
+        "stderr": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1803-c173-controls-join\\SendInput.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      "BlockInput": {
+        "stdout": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1803-c173-controls-join\\BlockInput.stdout",
+          "sha256": "c42083160adb9a9b6dd508bcc1011145eead258d27eb54c49f7c4fc6d8ecfd9b",
+          "bytes": 20
+        },
+        "stderr": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1803-c173-controls-join\\BlockInput.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      "mouse_event": {
+        "stdout": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1803-c173-controls-join\\mouse_event.stdout",
+          "sha256": "380c08f503cbe9d0ec0646e2650a9e3d548e5049076eac7edd74a6c1e6b48bb0",
+          "bytes": 21
+        },
+        "stderr": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1803-c173-controls-join\\mouse_event.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      "SetCursorPos": {
+        "stdout": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1803-c173-controls-join\\SetCursorPos.stdout",
+          "sha256": "018f2beba1ebc2f0d9c1637c283d93c5ea87570102cee0acff400b0fa312fbab",
+          "bytes": 22
+        },
+        "stderr": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1803-c173-controls-join\\SetCursorPos.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      "SetWindowPos": {
+        "stdout": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1803-c173-controls-join\\SetWindowPos.stdout",
+          "sha256": "81cfd0e7742c45957555e79e41f7a5bb09523fbb97d0a79c5f0b72575eaa36dd",
+          "bytes": 22
+        },
+        "stderr": {
+          "path": "C:\\re\\zlato2re\\runs\\iteration1803-c173-controls-join\\SetWindowPos.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    }
+  },
+  "change_hashes": {
+    "runs/iteration1803-c173-controls-join/controls.json": "fe8c41cc42545ff7e867a81b221ee0dafaf36e66ca56f7db594e7a5a6a6e0723",
+    "runs/iteration1803-c173-controls-join/join.json": "0ef07aaf891b509861755f93d897d958e9a8e0128fcfeee56a2a4f3ce8079f40",
+    "runs/iteration1803-c173-controls-join/controls.out": "04d1750e4ed35281dd7f17a622b6694663672238b75d3306c518b77fc5ff1d7d"
+  },
+  "next_step": "the acceptance groups are addressed; the review by 1804 decides the disposition (this is an achieved-outcome early review)",
+  "desktop_required": false,
+  "limits": [
+    "Controls are the retained independent harness (11 cases, one intercepted attempt each); the sink identity is matched to the capture."
+  ]
+}

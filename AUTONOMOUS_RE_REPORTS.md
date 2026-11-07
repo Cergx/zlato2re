@@ -135,3 +135,19 @@ Iteration1802 reran the joined route with a loose-open trace and independently r
 
 **Limits.** The loose trace covers read opens under the game root; the pak trace covers every pak member read; all digests are recomputed independently.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1803, "iteration_id": "Iteration1803", "cycle_id": "RE-C173", "started_utc": "2026-11-07T12:52:14.138025+00:00"} -->
+
+<!-- re-report {"iteration": 1803, "iteration_id": "Iteration1803", "cycle_id": "RE-C173", "outcome": "partial", "body_sha256": "2fdd66653274b1d21fd0ad0fa4ac6f2146f80d0f366de15988051e4aca0a7ff7"} -->
+Iteration1803 joined the retained independent controls to the verified capture and confirmed the mutable-field population.
+
+**Controls join.** All **11 cases guarded**, one intercepted attempt per control, and the controls' sink digest **matches the capture's sink identity**; raw control stream hashes are retained.
+
+**Field population.** All 23 declared mutable fields — identity/invocation, view/closed view, published/last reply/clear header, delivery, presentation (with fields), owner, ledger, party/result, committed/requests, live counts, checkpoint path/resumed, session inputs, entry point, level/target — are present in both the refused and restored objects, which are equal.
+
+**Immutable population.** 1,486 pak members, 4 loose inputs, 120 hashed modules; caches declared empty (`runs/iteration1803-c173-controls-join`).
+
+**Next.** All four acceptance groups are addressed; this achieved-outcome early review at interval 3/4 hands the disposition to the review by 1804.
+
+**Limits.** Controls are the retained independent harness with one intercepted attempt per case; the sink identity is matched to the capture.
+<!-- /re-report -->
