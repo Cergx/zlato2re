@@ -171,3 +171,19 @@ Iteration1783 closed the observer and artifact priorities.
 
 **Limits.** The readers are real processes using the product session API (the CLI cannot re-point its save path after resume); the writer is the ordinary CLI.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1784, "iteration_id": "Iteration1784", "cycle_id": "RE-C171", "started_utc": "2026-11-07T10:01:06.535881+00:00"} -->
+
+<!-- re-report {"iteration": 1784, "iteration_id": "Iteration1784", "cycle_id": "RE-C171", "outcome": "partial", "body_sha256": "b6f263293dc9af12063be379baa0f80577d70f764688de193e60bce79f434b51"} -->
+Iteration1784 spent the cycle's final start on the earned-state-then-fault ordinary-loop proof.
+
+**One running loop.** The child first executed the authored removal (886 → 899 → 900) and **saved** it, capturing the complete boundary snapshot and file identity. Only then did a never-self-repairing wrapper fail the exact consumed dialogue member on the reunion opening: one named refusal, state unchanged. The restoring stdin edge put the **exact real callable** back **before** the identical `speaker` retry, which continued to 15090 and 15088 and saved the rejoined document.
+
+**Immediate pairs.** The refused snapshot and file identity are **exactly equal** to the removed pair — the pair carries identity, invocation identity, checkpoint path, committed/quest/script-owner ledgers, owner, roster and native result, delivery/presentation, published, session inputs, save rows and live item counts.
+
+**Identities.** The removed copy is 969 bytes (`1d3311…`) and the rejoined 1010 bytes (`4f3548…`), identical to the independent 1783 observer. Final roster Zemfira with result 2.0 and committed 10.0/2.0; zero desktop attempts; empty stderr; no Tk/input/DXWnd module.
+
+**Status.** All ten cycle starts are consumed. Only honest closure and re-selection remain; the mandatory review is now due.
+
+**Limits.** The fault is a callable simulation inside the real ordinary loop.
+<!-- /re-report -->

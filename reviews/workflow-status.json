@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C171",
+    "reason": "cycle ceiling 10/10: final earned-state-then-fault ordinary-loop proof with complete boundary pairs and matching identities; the review must close RE-C171 honestly",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

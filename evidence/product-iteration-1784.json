@@ -1,0 +1,157 @@
+{
+  "iteration": 1784,
+  "cycle_id": "RE-C171",
+  "revision": 3,
+  "kind": "earned-and-saved changed state before a reached fault in one running ordinary loop, with complete immediate state/file pairs and raw identity",
+  "recorded_utc": "2026-11-07T10:08:27Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1784
+  },
+  "status": "DELIVERED_PENDING_ACCEPTANCE",
+  "outcome": "partial",
+  "measured": {
+    "child": {
+      "pid": 21704,
+      "ppid": 7936,
+      "argv": [
+        "runs/iteration1784-c171-final/final_child.py"
+      ],
+      "cwd": "C:\\re\\zlato2re",
+      "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "python": "3.13.14",
+      "environment": {
+        "PYTHONPATH": "C:/re/zlato2re/runs/iteration1727-c163-atomic/sink",
+        "ATOMIC_DESKTOP_LOG": "C:/re/zlato2re/runs/iteration1784-c171-final/attempts.log"
+      },
+      "sink": {
+        "module": "sitecustomize",
+        "file": "C:\\re\\zlato2re\\runs\\iteration1727-c163-atomic\\sink\\sitecustomize.py"
+      },
+      "attempt_log_created": false,
+      "exit": 0,
+      "refusals": 1,
+      "restored": true,
+      "restored_before_retry": true,
+      "pages": {
+        "886": 1,
+        "899": 1,
+        "15090": 1
+      },
+      "removed_kept": {
+        "bytes": 969,
+        "sha256": "1d3311875d983612a2905901cdbab0b2ed3913d993cf8762d9eb1399a162991b"
+      },
+      "rejoined": {
+        "bytes": 1010,
+        "sha256": "4f354877004250b92b72da58abdedf86edb2f78284b4bc65b3f8377d92899e19"
+      },
+      "pairs": [
+        "removed",
+        "refused",
+        "rejoined"
+      ],
+      "final": {
+        "party": {
+          "members": [
+            "L2_1.P143_Zemfira"
+          ],
+          "size": 2
+        },
+        "party_result": 2.0,
+        "committed": {
+          "L23_zevfira_povtor": 10.0,
+          "HeroHasParty": 2.0
+        }
+      },
+      "modules": 181,
+      "forbidden_modules": []
+    },
+    "pairs": {
+      "removed_snapshot_equals_refused": true,
+      "removed_file_equals_refused": true,
+      "removed_file": {
+        "bytes": 969,
+        "sha256": "1d3311875d983612a2905901cdbab0b2ed3913d993cf8762d9eb1399a162991b"
+      },
+      "snapshot_fields": [
+        "checkpoint_path",
+        "closed_view",
+        "committed",
+        "delivery",
+        "entry_point",
+        "identity",
+        "invocation_identity",
+        "last_clear_header",
+        "last_reply",
+        "level",
+        "live_item_counts",
+        "owner",
+        "party",
+        "party_result",
+        "presentation",
+        "published",
+        "quest_requests",
+        "resumed",
+        "save_rows",
+        "script_owners",
+        "session_inputs",
+        "target",
+        "view"
+      ],
+      "removed_party": {
+        "members": [],
+        "size": 1
+      },
+      "removed_result": 3.0,
+      "removed_committed": {
+        "L23_zevfira_povtor": 4.0
+      },
+      "checkpoint_path_tail": "companion.json"
+    },
+    "artifacts": {
+      "child.out": {
+        "bytes": 2655,
+        "sha256": "7abf85498840496ca8225e590e43e7f520e27cc5c1575ffa4d946ffcf6873185"
+      },
+      "stdout.txt": {
+        "bytes": 559,
+        "sha256": "ebdc16ce6bf292d278d3259a87928f574dd4ba3178198361ce59c362ece39d96"
+      },
+      "stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "pair-removed.json": {
+        "bytes": 72861,
+        "sha256": "93bd39f3b5149aa1c131b826dc76d3de1b8564a863ccd839871fbba1782f643e"
+      },
+      "pair-refused.json": {
+        "bytes": 72861,
+        "sha256": "93bd39f3b5149aa1c131b826dc76d3de1b8564a863ccd839871fbba1782f643e"
+      },
+      "pair-rejoined.json": {
+        "bytes": 72777,
+        "sha256": "dffef56963dbdcf897887b95dc911b4e1bacfd876640ab3629cac2011fbfa56e"
+      },
+      "removed-kept.json": {
+        "bytes": 969,
+        "sha256": "1d3311875d983612a2905901cdbab0b2ed3913d993cf8762d9eb1399a162991b"
+      },
+      "manifest.json": {
+        "bytes": 1547,
+        "sha256": "a11e9a6a3d259008a6ede7f1766449d4dfa37d6ef7fbf04ce8d45f4656161d3b"
+      }
+    },
+    "stderr_bytes": 0,
+    "focused_suite": "tests/test_placed_terminal.py 81 tests OK (unchanged this start)"
+  },
+  "change_hashes": {
+    "runs/iteration1784-c171-final/final_child.py": "3e15a2dcaecaa40bdc4c8c963f44f9cdc90aafeca66aa9df028e176fd2201ff7",
+    "runs/iteration1784-c171-final/manifest.json": "a11e9a6a3d259008a6ede7f1766449d4dfa37d6ef7fbf04ce8d45f4656161d3b"
+  },
+  "next_step": "the cycle has consumed its tenth and final start; the mandatory review must close the cycle honestly or record the blocked outcome",
+  "desktop_required": false,
+  "limits": [
+    "The fault is a callable simulation inside the real ordinary loop; the removed/rejoined identities match the independent 1783 observer (969 B 1d3311…, 1010 B 4f3548…); zero sink attempts."
+  ]
+}
