@@ -9,3 +9,19 @@ C166 finalr1 CLOSED BLOCKED: research-only1740,one start1/10/final interval1/4/n
 Binding correction, not a report rewrite: calls_census.json exposes OUTGOING members, not all item-bearing members; P543 alone among12 occurs there, while commander8390 is an add-only counterexample. Retained open paths0–2/choose effects through3 do not establish exhaustive three-reply opens or global entry absence. No scan driver/raw ordinary-child/sink envelope retained here; original C166 consumer acceptance not established. Default records factual supersession in STATE/evidence.
 
 C165 CLOSED COMPLETED and its prior limits retained. C157/C158/C162 CLOSED PARTIAL/original missing groups untouched. Project incomplete; optimization UNMEASURED. BACKGROUND ONLY; desktop terminally paused; mode/STOP/owner/roles/standing authorization unchanged. No substantive C167 start recorded by reviewer.
+
+<!-- re-start {"iteration": 1741, "iteration_id": "Iteration1741", "cycle_id": "RE-C167", "started_utc": "2026-11-07T03:04:41.680075+00:00"} -->
+
+<!-- re-report {"iteration": 1741, "iteration_id": "Iteration1741", "cycle_id": "RE-C167", "outcome": "completed", "body_sha256": "11ff93d2e38f314dbca433a32fbfe242087b7419be7f991c899f9a2aa277af10"} -->
+Iteration1741 (RE-C167 r1/G2/N3, first start) implemented the atomic explicit placed-terminal `restart`.
+
+**Contract.** `PlacedSession` captures its invocation identity — level, target, area key and seed — before resume, travel or speaker selection can change the live values. `restart()` builds a sibling session over the SAME configured pak objects and publication callable at that identity and runs the ordinary `open()` there, so every fallible source read and the publication edge are reached privately. Only after that opening accepts does it install the fresh level/target, unearned owner, empty script-owner ledger, empty committed overrides, empty diagnostic requests, cleared entry/last-reply/resumed and fresh presentation/delivery. The checkpoint path and every file byte stay untouched; this is an explicit PORT_ONLY lifecycle feature, not a native New Game. The terminal accepts `restart` only at a closed boundary and its `help` states the contract.
+
+**Measured.** After earning `7629`, travelling to `L10_2`, selecting `(158,283)`, reply `7742` and saving, `restart` returned to `l10_1/(210,125)` page `7807` with no owner, an empty ledger and overrides, `entry=None`, `resumed=False`, the same checkpoint path and byte-identical file; re-earning `7629` produced a fresh `1000/1` owner rather than the old `995`. A distinct reader resumed at `L10_2` and `restart` still returned to the invocation identity, not the stored destination. `restart` with a page open refused `cannot restart while a page is open` with every live field unchanged. An injected publication failure surfaced as `restart refused: publication failed: …`, kept the whole live pair, and the identical restart then succeeded in the SAME child.
+
+**Checks.** `test_placed_terminal.py` 57 tests OK (4 new restart pins), floor raised 53→57, full suite **940 tests OK** with the 8 pre-existing live-desktop skips and zero sink attempts. A residue mutation that drops the committed reset leaves `L12_Colonel_povtor=1.0` after restart, which the new pin forbids.
+
+**Limits.** Calculated PORT_ONLY; the fresh candidate is a sibling session over the same configured paks, not a process relaunch, and the checkpoint is never written by `restart`. No native world/save/RNG/actor parity; desktop operations stay paused.
+
+**Next.** Iteration1742 runs the joined ordinary writer acceptance (real nonempty override, travel/select, Save, closed restart, consumption, one newly earned owner, load the preserved checkpoint and continue); 1743 then adds the distinct-resume/fault child, closes the three-start interval and reaches the mandatory review.
+<!-- /re-report -->

@@ -414,6 +414,13 @@ guarded fresh/EOF children, the empty suite-level sink log and the 11 positive
 controls (Tk, grab and the five Win32 input/focus entries) carry that claim.
 Iteration1728 verified the remaining travel/speaker/save/load refusal pairs the
 same way and pinned the travel-source and reader-edge retries.
+An explicit `restart` is accepted only at a closed boundary: it discards live
+progress (owner, ordered script-owner moves, committed overrides, diagnostic
+requests, entry/resume state, presentation and delivery), accepts a fresh
+calculated opening at the invocation's declared level/target/area, and leaves
+the current checkpoint path and all file bytes untouched. It returns to the
+invocation identity even after `travel` or `load`, is CLI-only, and is not a
+native New Game.
 Save/Load refuse open pages, visible inventory, foreign speaker profiles and
 live quest/stage requests that schema3 cannot represent. These requests remain
 diagnostics, not a recovered native quest receiver or general world-save state.

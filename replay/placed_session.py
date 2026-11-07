@@ -107,6 +107,11 @@ class PlacedSession:
         self.session = placed_session_inputs(area_key)
         self.persons = level_person_names(self.levels)
         self.seed = PORT_ONLY_RANDOM_SEED
+        # The invocation identity is what an explicit restart returns to; it is
+        # captured before resume/travel/selection can change the live values.
+        self.invocation_identity = {'level': level, 'target': tuple(target),
+                                    'area_key': area_key,
+                                    'seed': PORT_ONLY_RANDOM_SEED}
         # The calculated Hero owner is created lazily: a page with no item
         # command never opens items.pak/sdb.pak, so a missing optional source
         # cannot change the existing page/refusal behavior.
@@ -682,6 +687,53 @@ class PlacedSession:
         self.checkpoint_path = path
         self.resumed = True
         return committed
+
+    # -- explicit fresh restart -------------------------------------------
+    def restart(self):
+        """Discard live progress and accept a fresh opening, atomically.
+
+        The fresh candidate is prepared in a sibling session built from the same
+        configured sources and publication callable, so nothing live moves until
+        the opening has accepted. The invocation identity is the contract: not
+        the travelled or resumed one. The checkpoint path and its bytes are
+        untouched; this is an explicit PORT_ONLY lifecycle feature, not a native
+        New Game.
+        """
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot restart while a page is open; dismiss it first')
+        identity = self.invocation_identity
+        fresh = PlacedSession(
+            level=identity['level'], target=identity['target'],
+            area_key=self.area_key, scripts_pak=self.scripts,
+            levels_pak=self.levels, sdb_pak=self.sdb, items_pak=self.items,
+            publish=self.publish)
+        try:
+            fresh.open()
+        except PlacedSessionRefused as exc:
+            raise PlacedSessionRefused('restart refused: %s' % exc) from exc
+        except (DialogueEntryError, OSError, KeyError, ValueError) as exc:
+            raise PlacedSessionRefused(
+                'restart preparation refused: %s' % exc) from exc
+        # Install only after the fresh opening accepted. The checkpoint
+        # destination and the consumer profile stay with this live session.
+        self.level = fresh.level
+        self.target = fresh.target
+        self.entry_point = None
+        self.last_reply = None
+        self.resumed = False
+        self.committed = dict(fresh.committed)
+        self.quest_requests = list(fresh.quest_requests)
+        self.script_owners = {person: dict(rows)
+                              for person, rows in fresh.script_owners.items()}
+        self.hero_owner = fresh.hero_owner
+        self.presentation = fresh.presentation
+        self.delivery = fresh.delivery
+        self.view = fresh.view
+        self.closed_view = fresh.closed_view
+        self.published = fresh.published
+        self.last_clear_header = fresh.last_clear_header
+        return self.view if self.view is not None else self.closed_view
 
     # -- packaged load-area travel ----------------------------------------
     def travel_to(self, target_level):

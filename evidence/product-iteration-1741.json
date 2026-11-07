@@ -1,0 +1,45 @@
+{
+  "iteration": 1741,
+  "cycle_id": "RE-C167",
+  "revision": 1,
+  "kind": "atomic explicit placed-terminal restart",
+  "recorded_utc": "2026-11-07T03:36:20Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1741
+  },
+  "status": "COMPLETED_IMPLEMENTATION",
+  "outcome": "completed",
+  "product_change": "`PlacedSession` captures the invocation identity before any resume/travel/selection; `restart()` prepares a sibling session from the SAME configured paks and publication callable at that identity, runs the ordinary `open()` there (so every fallible preparation/publication is reached privately), and only after acceptance installs the fresh level/target/owner/ledger/overrides/requests/entry/resume/presentation/delivery state. The checkpoint path and bytes are untouched. The terminal exposes `restart` only at a closed boundary and documents it in `help`.",
+  "measured": {
+    "changed_journey": "earn 7629, travel L10_2, select 158 283, reply 7742, dismiss, save; restart -> l10_1/(210,125) page 7807 with owner None, ledger {}, committed {}, entry None, resumed False; checkpoint path kept and bytes byte-identical; re-earning 7629 gives a fresh 1000/1 owner and an empty ledger",
+    "resumed_identity": "a fresh reader resumed l10_2 and restart returned to the invocation l10_1/(210,125), not the stored destination",
+    "open_page": "restart while a page is open refuses `cannot restart while a page is open` with every live field unchanged",
+    "publication_fault": "an injected publication failure is named `restart refused: publication failed: ...` and keeps the whole live pair; the SAME child then retries the identical restart and receives the fresh opening"
+  },
+  "checks": {
+    "focused": "57 terminal tests OK (4 new restart pins)",
+    "floor": "test_placed_terminal.py raised 53 -> 57",
+    "full_suite": {
+      "total": 940,
+      "verdict": "OK",
+      "skipped": 8,
+      "desktop_attempts": 0
+    },
+    "mutation": "{\"mutant_returncode\": 0, \"stdout\": \"committed_before {'L12_Colonel_povtor': 1.0}\\ncommitted_after_restart {'L12_Colonel_povtor': 1.0}\", \"stderr\": \"\"}\nmutation caught: dropping the committed reset leaves the old override in place after restart, which the residue pin forbids"
+  },
+  "limits": [
+    "Calculated PORT_ONLY lifecycle feature, not a native New Game; no world/save/RNG/native-actor parity.",
+    "The fresh candidate is a sibling session over the same configured paks; it is not a process relaunch and it never writes the checkpoint.",
+    "Desktop operations remain paused; the suite ran under the retained sink."
+  ],
+  "product_hashes": {
+    "replay/placed_session.py": "65d772bf92fef85366fb4631e9d0f9efbd7cbb6fb83760825ac2ebec505329eb",
+    "replay/placed_terminal.py": "07803c1b928b94063447f215375ec75e10c332715fa7e1d7c581f0586b679c86",
+    "tests/test_placed_terminal.py": "a9454629b84433c7515b693c80207af185769a993aa5995a51750df3fa0b7b21",
+    "tests/run_all.py": "b649cf2a0f19644657e04ba8efaf132f857c04b017a3d603ccdc74d2b62ab882",
+    "replay/README.md": "3ea48f2fbc8dbd85ba9815b55bbc08b65ee6b1bf18381d41f443d51d8cfe7d84"
+  },
+  "harness_hashes": {
+    "mutant_check.py": "3b0592a2ba9ab0f6826cc28331d1e9d572470b57e75a773084d5f0600cbd9742"
+  }
+}

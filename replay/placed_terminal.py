@@ -253,13 +253,18 @@ class PlacedTerminalSession(PlacedSession):
     def print_help(self, stream):
         print('Commands: a reply key shown on the page, open, dismiss, inspect, '
               'exits, travel <target-level>, speakers, speaker <x> <y>, inventory, '
-              'item <kind> <reference>, owners, save, load <path>, help, quit. EOF closes '
+              'item <kind> <reference>, owners, restart, save, load <path>, help, '
+              'quit. EOF closes '
               'the session.', file=stream)
         print('exits/travel use packaged WD_LoadArea edges; speaker publishes an '
               'exact placed person only at a closed boundary.', file=stream)
         print('inventory/item are read-only and show the live calculated Hero '
               'owner, never configured save counts; owners shows the ordered '
               'non-Hero moves this run applied.', file=stream)
+        print('restart is accepted only at a closed boundary: it discards live '
+              'progress, accepts a fresh opening at the invocation level/target '
+              'and leaves the checkpoint path and file bytes untouched.',
+              file=stream)
         print('save writes only at a closed boundary; quit/EOF never autosave.',
               file=stream)
         print('Dismiss closes the open page; open re-evaluates the target from '
@@ -336,6 +341,26 @@ class PlacedTerminalSession(PlacedSession):
                       % (', '.join('%s=%g' % item
                                    for item in sorted(committed.items())) or 'none'),
                       file=stdout)
+                continue
+            if folded == 'restart':
+                try:
+                    outcome = self.restart()
+                except (DialogueEntryError, OSError, KeyError, ValueError) as exc:
+                    print('Refused: restart source read failed: %s; state unchanged.'
+                          % exc, file=stdout)
+                except PlacedSessionRefused as exc:
+                    print('Refused: %s; state unchanged.' % exc, file=stdout)
+                else:
+                    if self.view is not None:
+                        print('Restarted at %s %s (fresh PORT_ONLY progress; the '
+                              'checkpoint file is untouched).'
+                              % (self.level, self.target), file=stdout)
+                        self._print_page(stdout)
+                    else:
+                        print('Restarted at %s %s; no page was published (%s).'
+                              % (self.level, self.target,
+                                 (self.closed_view or {}).get('kind', 'unknown')),
+                              file=stdout)
                 continue
             if folded == 'exits':
                 try:

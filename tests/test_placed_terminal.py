@@ -432,6 +432,97 @@ class PlacedTerminalTest(unittest.TestCase):
             self.assertEqual(_transition_snapshot(gui), before)
             self.assertEqual(gui.level, 'l10_1')
 
+    def test_restart_returns_to_the_invocation_identity_and_keeps_the_checkpoint(self):
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
+            path = os.path.join(directory, 'journey.json')
+            session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            session.checkpoint_path = path
+            _run(session, '7629\ndismiss\ntravel L10_2\nspeaker 158 283\n7742\n'
+                          'dismiss\nsave\nquit\n')
+            with open(path, 'rb') as stream:
+                saved = stream.read()
+            self.assertEqual(session.level, 'l10_2')
+            self.assertEqual([(item.item_reference, item.amount) for item in
+                              session.hero_owner.current_owner.items],
+                             [(812, 995), (532, 1)])
+            view = session.restart()
+            self.assertEqual(session.level, 'l10_1')
+            self.assertEqual(tuple(session.target), (210, 125))
+            self.assertIsNone(session.entry_point)
+            self.assertFalse(session.resumed)
+            self.assertEqual(session.committed, {})
+            self.assertEqual(session.script_owners, {})
+            self.assertIsNone(session.hero_owner)
+            self.assertEqual(view['phrase_key'], 7807)
+            self.assertEqual(session.checkpoint_path, path)
+            with open(path, 'rb') as stream:
+                self.assertEqual(stream.read(), saved)
+            # A fresh opening is earned from scratch, not accumulated.
+            session.dismiss()
+            session.open()
+            session.choose(7629)
+            self.assertEqual([(item.item_reference, item.amount) for item in
+                              session.hero_owner.current_owner.items],
+                             [(812, 1000), (532, 1)])
+            self.assertEqual(session.script_owners, {})
+
+    def test_restart_refuses_while_a_page_is_open(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.open()
+        before = _transition_snapshot(session)
+        with self.assertRaises(PlacedSessionRefused) as caught:
+            session.restart()
+        self.assertIn('cannot restart while a page is open', str(caught.exception))
+        self.assertEqual(_transition_snapshot(session), before)
+
+    def test_restart_after_resume_uses_the_invocation_not_the_resumed_level(self):
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
+            path = os.path.join(directory, 'journey.json')
+            writer = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            writer.checkpoint_path = path
+            _run(writer, '7629\ndismiss\ntravel L10_2\nspeaker 158 283\n7742\n'
+                         'dismiss\nsave\nquit\n')
+            reader = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            reader.resume(path)
+            self.assertEqual(reader.level, 'l10_2')
+            reader.restart()
+            self.assertEqual(reader.level, 'l10_1')
+            self.assertEqual(tuple(reader.target), (210, 125))
+            self.assertIsNone(reader.entry_point)
+            self.assertFalse(reader.resumed)
+
+    def test_restart_publication_fault_keeps_the_live_pair_and_retries(self):
+        import placed_dialogue
+
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        real = placed_dialogue.present_placed_dialogue
+        calls = {'n': 0}
+
+        def fail_once(presentation, delivery, view):
+            calls['n'] += 1
+            if calls['n'] == 1:
+                raise RuntimeError('injected restart publication failure')
+            return real(presentation, delivery, view)
+
+        session.open()
+        session.choose(7629)
+        session.dismiss()
+        before = _transition_snapshot(session)
+        session.publish = fail_once
+        with self.assertRaises(PlacedSessionRefused) as caught:
+            session.restart()
+        self.assertIn('publication failed: injected restart publication failure',
+                      str(caught.exception))
+        self.assertEqual(_transition_snapshot(session), before)
+        self.assertEqual(session.level, 'l10_1')
+        self.assertIsNotNone(session.hero_owner)
+        # The SAME still-running session retries the identical restart.
+        session.publish = real
+        session.restart()
+        self.assertIsNone(session.hero_owner)
+        self.assertEqual(session.view['phrase_key'], 7807)
+        self.assertEqual(session.committed, {})
+
     def test_a_paired_script_owner_move_roundtrips_through_the_journey_profile(self):
         with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
             path = os.path.join(directory, 'journey.json')
