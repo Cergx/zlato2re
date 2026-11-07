@@ -39,3 +39,23 @@ Iteration 1837 drove the whole C180 lifecycle through one ordinary stdin child a
 
 **Where C180 stands.** Groups 1, 2 and 4 are met; group 3 is partly met — refusals leave the model and the file untouched and the accepted load publishes once, but the reached checkpoint read/validation fault *after* the explicit discard is not yet exercised. That fault, with whole-model equality and exact callable restoration before an identical retry, is the remaining start.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1838, "iteration_id": "Iteration1838", "cycle_id": "RE-C180", "started_utc": "2026-11-07T23:04:25.25Z", "recorded_late": true, "note": "SECOND occurrence in C180: the harness work ran before the protocol begin step; the durable start is recorded now and the iteration is counted normally"} -->
+
+<!-- re-report {"iteration": 1838, "iteration_id": "Iteration1838", "cycle_id": "RE-C180", "outcome": "completed", "body_sha256": "5abb18b4ea3d6ab72834ebdb82f5186cabec690fc602194396dce2b5d81d5148"} -->
+**Accounting note.** The durable start marker for 1838 was recorded late — the SECOND occurrence in C180 — because the harness work ran before the protocol `begin` step. The start row was appended afterwards with `recorded_late: true` and the iteration is counted normally as a substantive start.
+
+Iteration 1838 exercised the last unmet part of C180: a reached checkpoint-read failure AFTER the explicit discard.
+
+**The fault targets the real consumed callable.** The observer replaces `placed_checkpoint.read_payload` — the reader `PlacedSession.resume` actually calls — and raises `placed_checkpoint.PlacedCheckpointError('injected checkpoint reader fault')` on its **first** call, using the product's own exception type so the terminal's refusal path handles it rather than a crash. It is placed after `restart` and `dismiss`, so it is never hidden behind the live-order guard.
+
+**The guard provably consumes no checkpoint read.** The observer counts reader calls at every command boundary. Every boundary up to and including the one before `restart` shows `read_calls == 0`, and the whole child performs exactly **one** reader call — the faulted one. So the three order refusals (current Load, noncurrent Load, Save) refused before consumption, and the fault could not have been spent early.
+
+**Lifecycle tail as observed.** `Restarted at l2_2_1 (110, 63); checkpoint file untouched` → `Refused: injected checkpoint reader fault; state unchanged.` → the **identical** `load` returns `Resumed committed: none.` The callable is restored inside the stdin readline that returns the retry line, i.e. before the product parses it, and the restore is asserted by identity (`placed_checkpoint`, `read_payload`, `same_object: true`) and by position, not merely by a succeeding retry.
+
+**Equality.** The whole session snapshot at the boundary before the faulted load equals the snapshot at the retry read, and the path-keyed population — the 964-byte checkpoint, digest unchanged — is identical across the refusal.
+
+**Verification:** 23 checks, 0 failures. **Two mutations, each disarming a different part:** removing the live-order guard leaves the child exiting 0 but fails four refusal checks; disarming the observer's restore leaves the child exiting 0 but fails `callable_restored_exactly`, `restore_precedes_the_identical_retry` and both equality checks. The second mutation also showed that `retry_succeeds_once_after_the_fault` does *not* discriminate, because the wrapper delegates after its one shot — recorded rather than glossed, and the reason the restore is asserted by identity and position.
+
+Limits: PORT_ONLY lifecycle only — no native save/AI/LIFE semantics, no order persistence, no schema change; one injected read failure at one consumed callable is not a fault campaign; the observer asserts the model at the boundaries the product exposes, not an OS-wide audit.
+<!-- /re-report -->

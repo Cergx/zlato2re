@@ -5,7 +5,12 @@
     "id": "RE-C179-r3-to-RE-C180",
     "receipt": "reviews/transitions/RE-C179-r3-to-RE-C180.receipt.json"
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C180",
+    "reason": "mandatory end-of-interval review at N3: all four acceptance groups now carry concrete evidence — reproduced defect and symmetric guard, joined ordinary lifecycle with current and noncurrent refusals, post-discard reached reader fault with exact restoration and identical retry, and a reproducible envelope with two independent disarmament mutations",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

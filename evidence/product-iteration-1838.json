@@ -1,0 +1,90 @@
+{
+  "iteration": 1838,
+  "cycle_id": "RE-C180",
+  "revision": 1,
+  "kind": "reached checkpoint-reader fault after the explicit discard, with exact callable restoration and an identical same-child retry",
+  "recorded_utc": "2026-11-08T02:05:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1838
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": "none in this iteration; it exercises the fault path of the Load lifecycle",
+  "measured": {
+    "fault": {
+      "target": "placed_checkpoint.read_payload — the REAL consumed reader inside PlacedSession.resume",
+      "shape": "one-shot: the first call raises placed_checkpoint.PlacedCheckpointError('injected checkpoint reader fault'), which is the product's own exception type, so the terminal's refusal path handles it",
+      "placement": "AFTER restart and dismiss, i.e. after the explicit order discard, never hidden behind the live-order guard"
+    },
+    "reader_never_reached_by_the_refusals": {
+      "evidence": "the observer counts read_payload calls and records the count at every command boundary; the boundary immediately before `restart` and every earlier boundary show read_calls == 0, and the whole child performed exactly ONE reader call",
+      "meaning": "the three order refusals (current Load, noncurrent Load, Save) never consumed a checkpoint read, so the guard refuses before consumption and the fault could not have been consumed early"
+    },
+    "observed_lifecycle_tail": [
+      {
+        "step": "restart",
+        "observed": "Restarted at l2_2_1 (110, 63); checkpoint file untouched"
+      },
+      {
+        "step": "dismiss + load",
+        "observed": "Refused: injected checkpoint reader fault; state unchanged."
+      },
+      {
+        "step": "identical load",
+        "observed": "Resumed committed: none. — the same child succeeds once"
+      }
+    ],
+    "restoration": {
+      "when": "inside the stdin readline that returns the retry line, i.e. BEFORE the product parses it",
+      "proof": {
+        "module": "placed_checkpoint",
+        "qualname": "read_payload",
+        "same_object": true
+      },
+      "strength_honestly_stated": "because the injected wrapper delegates to the original after its one shot, a succeeding retry would NOT by itself prove restoration; the checks that actually carry that meaning are the restored identity, its position at the retry read, and the two equality checks below"
+    },
+    "equality": {
+      "model": "the whole session snapshot recorded at the command boundary before the faulted load equals the snapshot at the retry read",
+      "files": "the path-keyed population (the 964-byte checkpoint) is identical across the refusal",
+      "checkpoint_digest": "unchanged at 964 bytes; the file is never rewritten by a refusal"
+    },
+    "verification": {
+      "verifier": "runs/iteration1837-c180-load-child/verify.py",
+      "result": "23 checks passed, 0 failures",
+      "group3_specific_checks": [
+        "reader_untouched_before_restart",
+        "fault_refusal_is_named_once",
+        "callable_restored_exactly",
+        "restore_precedes_the_identical_retry",
+        "retry_succeeds_once_after_the_fault",
+        "model_equal_across_the_refusal",
+        "files_equal_across_the_refusal"
+      ],
+      "envelope": "PID recorded, exit 0, empty stderr, pins byte-stable (product/paks/saves/sink/config), 0 child desktop attempts against a live after-run failing-sink control"
+    },
+    "falsification": [
+      {
+        "mutation": "removed the resume live-order guard",
+        "result": "child still exits 0; verifier 12 passed / 4 failed (the four order-refusal checks)",
+        "artifact": "runs/iteration1837-c180-load-child/bypass.json"
+      },
+      {
+        "mutation": "disarmed the observer's pending-restore so the wrapper is never uninstalled",
+        "result": "verifier 19 passed / 4 failed: callable_restored_exactly, restore_precedes_the_identical_retry, model_equal_across_the_refusal, files_equal_across_the_refusal",
+        "note": "retry_succeeds_once_after_the_fault did NOT fail under this mutation, because the wrapper delegates after its one shot — recorded rather than glossed over, and the reason the restore is asserted by identity and position instead"
+      }
+    ]
+  },
+  "acceptance_position": {
+    "group1": "met (1836 reproduction and minimal guard; 1837 ordinary route)",
+    "group2": "met (1837 joined child: current and noncurrent refusals, restart, accepted load, fresh order)",
+    "group3": "met in build: refusals leave the model and files equal, the guard consumes no checkpoint read, and the post-discard reached fault preserves the same pairs, restores the exact callable before the retry parse and lets the identical retry succeed once",
+    "group4": "met: canonical argv/cwd/PID/env, raw streams, finite pins, both-sink identities, live after-run control, and two independent mutations that each break a distinct part of the acceptance"
+  },
+  "limits": [
+    "PORT_ONLY lifecycle only: no native save/AI/LIFE semantics, no order persistence and no schema change.",
+    "The fault is one injected read failure at one consumed callable, not a fault campaign.",
+    "The observer asserts the model at command boundaries the product exposes; it is not an OS-wide audit."
+  ],
+  "desktop_required": false
+}
