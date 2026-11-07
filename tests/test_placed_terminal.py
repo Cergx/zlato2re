@@ -2663,6 +2663,13 @@ else:
             with patch.object(session, 'publish',
                               side_effect=RuntimeError('injected entry publication')) as fault:
                 before = _whole_transition_snapshot(session)
+                # An "unchanged" claim is vacuous unless the snapshot can see a
+                # change at all, so prove it detects one and restores exactly.
+                probe = before['last_reply']
+                session.last_reply = 987654
+                self.assertNotEqual(_whole_transition_snapshot(session), before)
+                session.last_reply = probe
+                self.assertEqual(_whole_transition_snapshot(session), before)
                 with self.assertRaisesRegex(PlacedSessionRefused, 'publication failed'):
                     session.open()
                 self.assertEqual(_whole_transition_snapshot(session), before)
