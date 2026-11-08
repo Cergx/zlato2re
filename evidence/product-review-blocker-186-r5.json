@@ -36,10 +36,30 @@
   "missing": [
     "reviews/transitions/RE-C186-r5-to-r6.json (the revision receipt)"
   ],
-  "decision": "the review is NOT applied: an unverified dispatch cannot move the cycle. The workflow stays at RE-C186 r5 with review pending, and the on-disk review text must not be read as a verdict or used to claim an extend/close decision.",
-  "next": "one re-dispatch of re-strategist with the same assignment when the provider quota allows; no state change is required before it, and no duplicate dispatch while a reviewer is running",
+  "decision": "two dispatches failed on the same provider quota (same error id) with no reset hint in either error; per policy the run stops here rather than retry-spinning. The cycle remains at r5 with the review pending, and the on-disk review text remains unverified and must not be applied.",
+  "next": "when the provider quota has recovered, run ONE re-dispatch with the preserved assignment (runs/iteration1873-c186/reviewer-assignment.md); no state change is required first and no duplicate dispatch while a reviewer is running",
   "limits": [
     "Infrastructure block only; no measured value changes and no acceptance claim."
   ],
-  "desktop_required": false
+  "desktop_required": false,
+  "attempts": [
+    {
+      "dispatch": "runs/opencode-migration/20261108T093324Z-0a96dd34.json",
+      "returncode": 1,
+      "execution_verified": false,
+      "duration_seconds": 293.8,
+      "error": "The usage limit has been reached (code=usage_limit_reached)",
+      "error_id": 528384,
+      "artifacts": "review text and the pre-revision snapshot only; no revision receipt"
+    },
+    {
+      "dispatch": "runs/opencode-migration/20261108T093957Z-fa3b7709.json",
+      "returncode": 1,
+      "execution_verified": false,
+      "duration_seconds": 359.6,
+      "error": "The usage limit has been reached (code=usage_limit_reached)",
+      "error_id": 528384,
+      "artifacts": "none: the session failed before any work"
+    }
+  ]
 }
