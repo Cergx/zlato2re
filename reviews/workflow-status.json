@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C186",
+    "reason": "C186 r2 outcome delivered across 1868-1869: the r1 product incoherence is fixed with one shared three-way population predicate and point-bound forms (red-green proof, suite 148 OK), and the same corrected consumer now carries both recovery edges with complete fresh producer/reader pins (45 writer, 30 reader), a different-target writer fault at the named new path, a consumed ordered-return decode fault, identical retries installing the documents, and per-mutation retained raw witnesses; verifiers 22/22 and 32/32 with five bite-tested ablations",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
