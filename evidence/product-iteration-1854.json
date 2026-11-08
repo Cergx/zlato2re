@@ -1,0 +1,84 @@
+{
+  "iteration": 1854,
+  "cycle_id": "RE-C183",
+  "revision": 3,
+  "kind": "joined LATE preparation fault: the real page is prepared first, a content witness is retained, the exact callable is restored, then the raise; no bytes published, identical retry compared as a full body",
+  "recorded_utc": "2026-11-08T06:00:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1854
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": "none: 1854 changes no product file; it joins the late-preparation edge the r2 review required and the 132-test floor from 1853 stands.",
+  "review_correction_addressed": {
+    "correction": "the retained ordinary child raised BEFORE any response content was prepared, so there was no prepared-content witness; moving the wrapper to preparation entry did not meet the AFTER-some-content requirement",
+    "answer": "the observer now calls the REAL trade_page_lines first, retains a witness of what it prepared, then restores the exact callable and only then raises",
+    "witness": {
+      "line_count": 24,
+      "structure": "header + policy + summary + 20 rows + hint",
+      "summary": "rows: 417 in 21 pages of 20; page 2/21 shows rows 21..40",
+      "first_row": "  [21] HLM_1_04_1 ...",
+      "last_row": "  [40] HLM_1_14_1 ...",
+      "digest": "sha256 over the joined prepared lines"
+    },
+    "why_it_matters": "the property under test is that a failure AFTER the page is prepared publishes nothing, which the pre-preparation raise could not establish"
+  },
+  "measured": {
+    "child": {
+      "pid": 8176,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "directory": "runs/iteration1854-c183-late"
+    },
+    "route": "unchanged from 1853: offer -> trade-page 1/2/21 -> trade-row 2 and 417 -> trade-page 0/22/abc refusals -> open retirement -> page refusal -> 2661 -> page refusal -> open/reoffer -> trade-page 2 LATE FAULT -> identical trade-page 2 retry -> trade-page 21 -> trade-row 417 -> quit",
+    "no_fragments_from_the_failed_call": {
+      "page_bodies": 7,
+      "row_lines": 134,
+      "note": "the preparation was carried out, yet the writer never received the list, so no byte of that page reached the stream"
+    },
+    "retry_equality": "the retry and the final page are compared as FULL bodies against the fault-free control",
+    "pairs": {
+      "boundaries": 21,
+      "read_pairs_equal": 14,
+      "malformed_included": "trade-page abc is inside the equality predicate",
+      "fault_pair_equal": true
+    },
+    "sink_and_pins": "inherited unchanged: 7 guarded hook bindings, one identity-first control, 40 stable pins",
+    "verifier": {
+      "path": "runs/iteration1854-c183-late/verify.py",
+      "result": "39 checks passed, 0 failures",
+      "new_check": "a_prepared_content_witness_exists_before_the_raise"
+    },
+    "ablations": [
+      {
+        "name": "edge_disconnect",
+        "failures": 1,
+        "detail": "a_prepared_content_witness_exists_before_the_raise",
+        "note": "an earlier form replaced the prepared list with an empty one and crashed the child (15 failures); this form keeps the child healthy and removes only the witness, so the check fails in isolation"
+      },
+      {
+        "name": "skip_restoration",
+        "failures": 1
+      },
+      {
+        "name": "drop_child_sink",
+        "failures": 4
+      }
+    ],
+    "restores": "all byte-identical; canonical regenerated to 39/39",
+    "output": {
+      "child_utf8_bytes": 20325,
+      "child_chars": 17679,
+      "child_row_lines": 134,
+      "control_utf8_bytes": 22272,
+      "control_chars": 19277,
+      "control_row_lines": 154
+    }
+  },
+  "limits": [
+    "One reached late preparation failure is not a fault campaign.",
+    "Paging remains a display bound over the same read-only resource; no merchant identity, stock, price, quantity, purchase, sale or native transaction.",
+    "PORT_ONLY; desktop paused; no optimization claim."
+  ],
+  "desktop_required": false
+}

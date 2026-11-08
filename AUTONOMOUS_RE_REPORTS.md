@@ -1,6 +1,8 @@
-<!-- re-reports {"cycle_id":"RE-C183","revision":2,"review_baseline":1852,"N":2} -->
+<!-- re-reports {"cycle_id":"RE-C183","revision":3,"review_baseline":1853,"N":1} -->
 
 # Active autonomous RE iteration reports
+
+**R3 metadata / same-cycle late-edge correction:** RE-C183r3/G6/N1, original baseline1850/review1853; cycle3/10, interval0/1, next1854/review after1854. R2 review supports the original20/21/trade-page product and whole-response staging; retained childPID21820 still raises BEFORE calling actual preparation, not after content exists. Separate late-fault unit test lacks successful restored same-child retry. Join the required real prepared-content witness, no-fragment refusal, immediate full state/file pairs and identical next-command retry in one NEW ordinary child; make early-raise mutation fail. Preserve ALL1851–1853 starts/reports below verbatim, including overstatements. No reset/close/reporter. Parent verifies bridge/verify-revision and applies revise, not activate; reviewer leaves STATE/status untouched. Following R2/R1 metadata is historical.
 
 **R2 metadata / same-cycle correction:** RE-C183r2/G6/N2; original baseline1850, review1852, cycle2/10, new interval0/2, next1853/review by1854. R1 review `reviews/review-RE-C183-r1.md` rejects full acceptance: original20-row/21-page/`trade-page` contract was replaced with50/9/`page`; whole-page response preparation is missing. Restore the ORIGINAL bound/named command/preparation and prove one joined ordinary route, no-fragment preparation fault/exact restore/identical retry and observing bound/window mutation. Preserve every1851/1852 start/report below verbatim, including their reported claims; no reset/close/reporter. Corrections: canonical PID14516, child/control32909/37455 actual UTF-8 bytes; prior “byte” figures were decoded-character counts. Parent verifies bridge/verify-revision and applies revise, NOT activate; STATE/status untouched by reviewer. Following initial r1 planning prose is historical, not the current interval.
 
@@ -70,4 +72,22 @@ Iteration 1853 restores the contract the archived r1 plan actually states, and f
 Sizes are reported as **UTF-8 bytes and decoded characters** (child 20,331 bytes / 17,685 chars; control 22,276 / 19,281) with no matched-publication benchmark and no optimization claim.
 
 Limits: paging is a display bound over the same read-only resource; no merchant identity, stock, price, quantity, purchase, sale or native transaction; one reached preparation failure is not a fault campaign; PORT_ONLY, desktop paused.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1854, "iteration_id": "Iteration1854", "cycle_id": "RE-C183", "started_utc": "2026-11-08T03:49:18.819978+00:00"} -->
+
+<!-- re-report {"iteration": 1854, "iteration_id": "Iteration1854", "cycle_id": "RE-C183", "outcome": "completed", "body_sha256": "9c798d19d33325dee0b8c7c6211a10f3e4dd9dcf84382b92aa7bdcdb97bc3783"} -->
+Iteration 1854 joins the exact late-preparation edge the r2 review said was missing, without touching the product.
+
+**The gap was real.** In 1853 the observer restored the callable and raised **before** calling the real preparation, so the child proved only that an entry-point failure publishes nothing. The r2 plan required the fault to happen **after some content was prepared**, and the joined child had no witness of that.
+
+**What the child now does.** At the armed `trade-page 2` call the observer runs the **real** `trade_page_lines` first — the same method the product uses — and retains the witness: 24 prepared lines, the header, the summary `rows: 417 in 21 pages of 20; page 2/21 shows rows 21..40`, the first and last row texts `  [21] …` and `  [40] …`, the hint, and a sha256 over the joined lines. Only then does it restore the exact callable by identity and raise. The writer never receives the list, so **no byte of that page reaches the stream**: the child prints seven complete page bodies and 134 row lines, the same count as the fault-free control minus the one page the fault consumed.
+
+**The retry is the identical next command** in the same child, and its body is compared as a **full body** against the control's corresponding block, not a summary. The twenty-one input boundaries keep all fourteen read pairs equal with `trade-page abc` inside the predicate, and the faulting command's pair is equal, so the refusal is observed at the boundary.
+
+**Verification 39/39**, with the new check `a_prepared_content_witness_exists_before_the_raise` requiring the witness to exist and to describe page 2 of 21 with rows 21..40.
+
+**The ablation the review asked for:** `edge_disconnect` keeps the child healthy and removes only the witness, and it fails **exactly that one check**. An earlier form that replaced the prepared list with an empty one crashed the child and failed fifteen checks; that is recorded rather than presented as the targeted ablation. Skipped restoration (1) and a missing child sink (4) also bite, and every restore is byte-identical.
+
+Limits: one reached late-preparation failure is not a fault campaign; paging remains a display bound over the same read-only resource; no merchant identity, stock, price, quantity, purchase, sale or native transaction is modelled; PORT_ONLY, desktop paused, no optimization claim. No product file changed, so the 132-test floor from 1853 stands.
 <!-- /re-report -->
