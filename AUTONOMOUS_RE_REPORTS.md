@@ -43,3 +43,19 @@ Iteration 1876 proves the carried total's lifecycle in one held ordinary CLI chi
 
 Suite **155 OK in 365.50 s**. PORT_ONLY; desktop paused; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1877, "iteration_id": "Iteration1877", "cycle_id": "RE-C187", "started_utc": "2026-11-08T11:05:53.771945+00:00"} -->
+
+<!-- re-report {"iteration": 1877, "iteration_id": "Iteration1877", "cycle_id": "RE-C187", "outcome": "completed", "body_sha256": "bd53ac6732c67f8f9e3039f9df01a34b8a3fcf7b209e3f99aa385e731e1413ad"} -->
+Iteration 1877 consumes the earned owner bytes in a DISTINCT ordinary process.
+
+**The bytes.** The writer earns the commander reward through the authored `7629` and saves the supported owner checkpoint: `owner.json`, schema 3, profile `calculated-placed-hero-owner-closed-progress-v1`, 1583 bytes, whose owner rows are exactly `(812, 1000)` and `(532, 1)`. Its digest is published in the writer manifest, so the reader's consumed file is the writer's file.
+
+**The resumed consumer.** A distinct child starts with `--resume-checkpoint` on those bytes; its **first** boundary already holds the consumed owner rows, so the state comes from the document and not from a page. Both `inventory` readouts print `carried total: 20 native units (2 kg)`, and the verifier recomputes that number from the consumed rows through `item_catalog.resolve_item_weight` rather than matching a string. The offered authored continuation `7628` reaches page 7631 and leaves the carried rows unchanged. Verifier **13/13**, writer pid 10748 and reader pid 18832.
+
+**Content witnesses.** A document row rewritten to reference 1019 is **refused by the consumer** (`owner item technical name is unsupported`, exit 2); dropping the earned sword row or doubling its amount leaves valid-looking documents that the five named content predicates catch — document rows vs the earned set, resumed owner vs the consumed rows, and the recomputed total.
+
+**My slips this start**, recorded: the reader launcher first overwrote the writer's artifacts (shared filenames), the writer manifest published no checkpoint digest, and two vacuous predicates (`or True`, `or … is not None`) slipped into my first verifier draft — the very class the C186 review named — and were removed before the canonical run.
+
+No product change. PORT_ONLY; desktop paused; optimization UNMEASURED.
+<!-- /re-report -->

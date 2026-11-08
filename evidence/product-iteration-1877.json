@@ -1,0 +1,85 @@
+{
+  "iteration": 1877,
+  "cycle_id": "RE-C187",
+  "revision": 1,
+  "kind": "distinct resumed consumption of the earned owner bytes, with the carried total recomputed from them",
+  "recorded_utc": "2026-11-08T11:08:27+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1877
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": "none in replay/: 1877 adds the reader stage and its verifier only",
+  "measured": {
+    "writer": {
+      "pid": 10748,
+      "exit": 0,
+      "pins": 44,
+      "checkpoint": "owner.json, schema 3, profile calculated-placed-hero-owner-closed-progress-v1, 1583 bytes, rows exactly {(812, 1000), (532, 1)}"
+    },
+    "reader": {
+      "pid": 18832,
+      "exit": 0,
+      "document_sha256_matches_writer": true,
+      "route": [
+        "inventory",
+        "open",
+        "7628",
+        "inventory",
+        "quit"
+      ],
+      "resumed_state": "the very first boundary already holds the consumed owner rows, so the passive state is the document's, not a page's",
+      "totals": "both readouts print `carried total: 20 native units (2 kg)`, recomputed from the consumed rows through item_catalog.resolve_item_weight",
+      "continuation": "`7628` reaches the authored page 7631 and the carried rows are unchanged"
+    },
+    "verifier": "13 checks passed, 0 failures"
+  },
+  "ablations": {
+    "a_wrong_owner_reference": {
+      "failures": 1,
+      "product_refusal": "exit 2, `Placed terminal refused resume: owner item technical name is unsupported`",
+      "note": "the consumer rejects the document outright; the verifier records the missing reader boundary"
+    },
+    "an_omitted_earned_row": {
+      "failures": 5,
+      "failed": [
+        "the_document_carries_exactly_the_earned_rows",
+        "the_reader_resumed_the_earned_document",
+        "the_resumed_owner_equals_the_consumed_rows",
+        "the_reader_total_is_recomputed_from_the_consumed_rows",
+        "the_continuation_did_not_change_the_carried_rows"
+      ]
+    },
+    "a_wrong_amount": {
+      "failures": 5,
+      "failed": [
+        "the_document_carries_exactly_the_earned_rows",
+        "the_reader_resumed_the_earned_document",
+        "the_resumed_owner_equals_the_consumed_rows",
+        "the_reader_total_is_recomputed_from_the_consumed_rows",
+        "the_continuation_did_not_change_the_carried_rows"
+      ]
+    }
+  },
+  "self_corrections": [
+    {
+      "what": "the reader launcher overwrote the writer's own artifacts",
+      "why": "I reused the writer's filenames (child.out, proof.jsonl, child.err) for the reader stage",
+      "fix": "the reader writes reader.out/reader.err/proof-reader.jsonl/desktop-reader.jsonl"
+    },
+    {
+      "what": "the writer manifest did not publish the checkpoint digest",
+      "why": "the 1876 manifest had an empty documents map",
+      "fix": "the checkpoint summary is recorded, so the reader's consumed bytes join the writer's file"
+    },
+    {
+      "what": "two vacuous predicates slipped into my first verifier draft (`or True`, `or ... is not None`)",
+      "why": "the same class the C186 review named",
+      "fix": "both were removed before the canonical run; the digest comparison is now exact"
+    }
+  ],
+  "limits": [
+    "One owner and one route; no capacity denominator, encumbrance or native actor parity. PORT_ONLY; desktop paused; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}
