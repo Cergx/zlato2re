@@ -5,7 +5,12 @@
     "id": "RE-C186-r6-to-RE-C187",
     "receipt": "reviews/transitions/RE-C186-r6-to-RE-C187.receipt.json"
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C187",
+    "reason": "C187's three-start interval is exhausted: 1875 publishes a source-exact carried total (532 pinned by digest, 20 native units) in the ordinary inventory consumer, 1876 proves the lifecycle in one held child and fixes a real partial-publication defect in item detail while recomputing the total from the model rather than matching a string, and 1877 consumes the earned schema-3 owner bytes in a distinct --resume-checkpoint reader that prints the same recomputed total and runs an offered authored continuation, with content witnesses that fail named predicates",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
