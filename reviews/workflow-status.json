@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C184",
+    "reason": "C184 r4 delivered: the stale policy_result is retired on every companion Load (ablation fails exactly the four retirement checks) and save enforces the decoder's roster rule; the retained-flag document is earned and distinct from the same reply without a prior flag; the writer retry now publishes different bytes (1049 refused -> 1044 retried); a distinct ordinary reader resumes a removed retained document, observes the passive pre-open state, executes an order on the loaded session and survives a real consumed-Load fault with source restoration before an identical same-child retry",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
