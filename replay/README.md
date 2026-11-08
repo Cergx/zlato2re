@@ -1238,11 +1238,19 @@ shared predicate, `placed_checkpoint.ordered_population`, used by the writer and
 both ordered readers. Each ordered form is bound to its own measured point, and
 each refuses a population it cannot represent **before any byte is written**:
 
-| Point | Representable | Refusals |
+| Point (`RL_5`) | Representable | Refusals |
 |---|---|---|
-| journey `l2_1` at `(233, 155)` | unknown only | a known roster, empty or not |
-| returned `l2_2_1` at `(110, 63)` | known, non-empty and equal to the admission | unknown, known-empty, any other roster |
+| journey `l2_1` at `(233, 155)` | unknown only, closed empty committed block | a known roster (empty or not), a non-empty committed block |
+| returned `l2_2_1` at `(110, 63)` | known, non-empty and equal to the admission, closed empty committed block | unknown, known-empty, any other roster, a non-empty committed block |
 | anywhere else | nothing | `the ordered checkpoint supports only …` |
+
+Both points are enforced on the **read** side as well as on the write side
+(Iteration1870): `_require_ordered_point` refuses an ordered document whose
+identity is not that form's own point, so a valid-source document relabelled to
+the other profile is rejected before any state moves. The committed block is the
+measured closed *empty* population — the ordered encoding has neither a
+`party_result` field nor a committed population, and `resume` installs
+`party_result = None` by design rather than by omission.
 
 The returned reader applies the same rule: `decode_ordered_return_checkpoint`
 refuses an empty admission, so a `party: []` document can never be installed as

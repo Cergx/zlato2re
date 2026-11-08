@@ -2,17 +2,12 @@
   "schema": 1,
   "active_cycle": "RE-C186",
   "last_transition": {
-    "id": "RE-C186-r2-to-r3",
-    "receipt": "reviews/transitions/RE-C186-r2-to-r3.json",
+    "id": "RE-C186-r3-to-r4",
+    "receipt": "reviews/transitions/RE-C186-r3-to-r4.json",
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C186",
-    "reason": "r3/N1 exhausted: 1870 delivered the reader point binding (a valid-source schema-7 document at the journey point was accepted before and is refused now) and closed the ordered committed population on both sides, but delivered none of the observation-envelope items, the new refusal tests, the README update or the joined run; the iteration is recorded partial and the honest disposition is yours to decide",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -25,25 +20,26 @@
   ],
   "last_review": {
     "cycle_id": "RE-C186",
-    "revision": 2,
-    "review_path": "reviews/review-RE-C186-r2.md",
-    "receipt": "reviews/transitions/RE-C186-r2-to-r3.json",
-    "disposition": "reviews/archive/RE-C186/revision2-closure.json",
+    "revision": 3,
+    "review_path": "reviews/review-RE-C186-r3.md",
+    "receipt": "reviews/transitions/RE-C186-r3-to-r4.json",
+    "disposition": "reviews/archive/RE-C186/revision3-closure.json",
     "status": "resolved",
     "resolved_by": "default",
     "agent_id": null,
-    "decision": "revise_approach",
+    "decision": "extend_budget",
     "authorized": {
-      "revision": 3,
-      "review_budget": 1,
-      "review_baseline": 1869,
+      "revision": 4,
+      "review_budget": 2,
+      "review_baseline": 1870,
       "cycle_hard_max": 10,
       "starts_preserved": [
         1865,
         1866,
         1867,
         1868,
-        1869
+        1869,
+        1870
       ]
     }
   },

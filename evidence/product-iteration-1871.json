@@ -1,0 +1,161 @@
+{
+  "iteration": 1871,
+  "cycle_id": "RE-C186",
+  "revision": 4,
+  "kind": "writer/contracts integrated completion: refusal regressions, docs, complete observation predicates and the different-target recovery under finite pins",
+  "recorded_utc": "2026-11-08T09:08:31+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1871
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/README.md",
+      "tests/test_placed_terminal.py"
+    ],
+    "tests_added": [
+      "test_an_ordered_reader_refuses_a_document_at_another_profiles_point",
+      "test_an_ordered_form_refuses_a_non_empty_committed_block"
+    ],
+    "docs": "README now states both measured points and their area, that both are enforced on the READ side, and that the ordered committed population is the measured closed EMPTY block with party_result installed as None by design",
+    "suite": "150 tests OK in 351.129 s (floor rose 148 -> 150 by the two new refusal tests)",
+    "note": "the two product guards themselves landed in 1870; 1871 migrates the behaviour into tests and docs"
+  },
+  "observation": {
+    "shared_predicates": "runs/iteration1871-c186/checks.py asserts model, receivers and files key by key, requires populated keys on both sides so a missing key cannot pass as None == None, and raises a named CheckFailed instead of a verifier crash",
+    "writer": {
+      "pid": 20968,
+      "pins": 47,
+      "groups": {
+        "product": 15,
+        "producers": 3,
+        "config": 2,
+        "harness": 10,
+        "sink": 2,
+        "packaged": 4,
+        "save": 11
+      },
+      "pins_stable": true,
+      "sink_pins": [
+        "runs/iteration1727-c163-atomic/sink/sitecustomize.py",
+        "runs/iteration1682-c154/sink/sitecustomize.py"
+      ],
+      "control_meaning": "ATOMIC_FAULT_TARGET declared with its exact meaning in env_set"
+    },
+    "named_checks": [
+      "the_writer_pins_the_whole_population",
+      "no_pinned_file_is_missing",
+      "the_writer_pins_are_stable_across_the_run",
+      "the_two_writer_snapshots_are_independently_taken",
+      "every_environment_key_carries_a_meaning",
+      "the_writer_child_succeeded",
+      "the_fault_hit_a_named_NEW_target",
+      "the_faulted_target_differs_from_the_last_adopted_one",
+      "the_writer_refusal_is_named_once",
+      "two_returned_documents_are_schema_7_and_byte_distinct",
+      "the_documents_carry_the_changed_order",
+      "two_target_saves_were_run",
+      "the_refused_target_write_created_no_file",
+      "the_other_accepted_document_kept_its_bytes",
+      "the_retry_created_the_target",
+      "the_writer_refusal_pair_is_identical_in_model_receivers_and_files",
+      "the_writer_has_party_read_boundaries",
+      "the_writer_party_read_pair_22_is_identical",
+      "every_boundary_carries_model_receivers_and_files",
+      "the_writer_sink_retained_one_row",
+      "the_writer_guard_identities_are_recorded",
+      "the_imported_sink_implementations_are_pinned",
+      "the_launch_configuration_is_labelled_with_meanings",
+      "the_two_control_variables_are_declared",
+      "the_only_writer_refusal_is_the_injected_replace_fault",
+      "the_route_never_restarts",
+      "no_temporary_file_was_left_behind"
+    ],
+    "verifier": "27 checks passed, 0 failures"
+  },
+  "ablations": {
+    "fault_targets_the_existing_document": {
+      "failures": 6,
+      "failed": [
+        "the_faulted_target_differs_from_the_last_adopted_one",
+        "two_returned_documents_are_schema_7_and_byte_distinct",
+        "the_documents_carry_the_changed_order",
+        "the_refused_target_write_created_no_file",
+        "the_other_accepted_document_kept_its_bytes",
+        "the_writer_refusal_pair_is_identical_in_model_receivers_and_files"
+      ]
+    },
+    "fault_does_not_restore_the_binding": {
+      "failures": 1,
+      "failed": [
+        "the_fault_hit_a_named_NEW_target"
+      ]
+    },
+    "party_read_changes_the_receiver": {
+      "failures": 2,
+      "failed": [
+        "the_writer_refusal_pair_is_identical_in_model_receivers_and_files",
+        "the_writer_party_read_pair_22_is_identical"
+      ]
+    },
+    "party_read_changes_a_model_field": {
+      "failures": 1,
+      "failed": [
+        "the_writer_party_read_pair_22_is_identical"
+      ]
+    },
+    "a_boundary_drops_the_receivers": {
+      "failures": 3,
+      "failed": [
+        "the_writer_refusal_pair_is_identical_in_model_receivers_and_files",
+        "the_writer_party_read_pair_22_is_identical",
+        "every_boundary_carries_model_receivers_and_files"
+      ]
+    },
+    "snapshot_reuses_the_first_result": {
+      "failures": 1,
+      "failed": [
+        "the_two_writer_snapshots_are_independently_taken"
+      ]
+    }
+  },
+  "not_applicable_this_stage": [
+    {
+      "name": "the_load_does_not_install_the_orders",
+      "why": "it mutates the ordered-return resume path, which the writer-only stage does not execute; it bites 2 checks in the joined run and is held for 1872"
+    },
+    {
+      "name": "the_load_fault_never_fires",
+      "why": "reader-stage mutation, held for 1872"
+    }
+  ],
+  "self_corrections": [
+    {
+      "what": "the first model-field mutation was inert",
+      "why": "it changed state inside `party_json`, which the observer calls at EVERY boundary, so both members of the pair changed together",
+      "fix": "the mutation now changes state on the `party` command path only, and bites the read pair"
+    },
+    {
+      "what": "the party-read pair direction was inverted",
+      "why": "each boundary row is the state BEFORE its command, so the pair around a read is (i, i+1), not (i-1, i)",
+      "fix": "corrected in checks.party_read_pairs; the pair now compares the state after the previous command with the state before the read"
+    },
+    {
+      "what": "the local `checks` list shadowed the imported predicate module",
+      "why": "name collision inside `_main`",
+      "fix": "the module is imported as `obs`"
+    },
+    {
+      "what": "an overpacked gate nested three reader checks inside one another",
+      "why": "a text-based wrap used the wrong block boundary",
+      "fix": "the region was rewritten explicitly and the writer-only stage now passes 27/27"
+    }
+  ],
+  "limits": [
+    "Writer stage only: the reader stage, the joined single-route run and the reader-side predicates are 1872's scope, so two mutations are marked not-applicable rather than claimed as bites.",
+    "The envelope is a finite declared population, not a whole-tree hash.",
+    "PORT_ONLY; no native world-save/AI/commerce parity; desktop paused; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}

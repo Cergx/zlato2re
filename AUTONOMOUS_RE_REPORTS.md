@@ -1,12 +1,12 @@
-<!-- re-reports {"cycle_id":"RE-C186","revision":3,"review_baseline":1869,"N":1} -->
+<!-- re-reports {"cycle_id":"RE-C186","revision":4,"review_baseline":1870,"N":2} -->
 
 # Active autonomous RE iteration reports
 
-RE-C186r3/G4/N1; original baseline1864/review1869. SAME original return-journey outcome stays OPEN: FIVE COMPLETED starts1865–1869 preserved below, cycle5/10, old interval2/3, five ceiling starts remain. After verified revise: interval0/1, next1870/review after1870. Groups1/3 supported for actual route/two edges;2/4 partial.1868 corrected known-empty→unknown writer fallback, and1869 retains joined different-target/consumed-read recovery with raw mutations. Reader point/whole closed-population symmetry, complete observing model/receiver/read assertions and finite reader-resource/sink/control identities still need integration. Not a new lifecycle or hash/count/fault-only finalizer.
+RE-C186r4/G4/N2; original baseline1864/review1870. SAME original return-journey outcome stays OPEN: SIX starts1865–1870 preserved below, five COMPLETED and1870 PARTIAL; cycle6/10, old interval1/1, four ceiling starts remain. After verified revise: interval0/2, next1871/review by1872. Groups1/3 remain supported for the earlier route/two edges;2/4 partial.1870 adds ordinary reader-point and empty-committed gates but no new behavioral tests/docs/current-tree joined run or observation-envelope upgrade.1871 writer/contracts →1872 DISTINCT reader/full joined consumer, not a detached hash/count/fault finalizer.
 
-C185 remains CLOSED COMPLETED r1; all1862–1864 starts/reports preserved under reviews/archive/RE-C185/. Its old return-refusal claim was unestablished and is refuted by1865's successful packaged return. Preserve all corrections and canonical bodies below; r2 plan/pre-r3 reports/global/user snapshots plus revision2-closure/audit are under reviews/archive/RE-C186/; r1 archives unchanged. This is a superseded PLAN REVISION, not a cycle close or reporting event.
+C185 remains CLOSED COMPLETED r1; all1862–1864 starts/reports preserved under reviews/archive/RE-C185/. Its old return-refusal claim was unestablished and refuted by1865. Preserve all corrections and canonical bodies below; r3 plan/pre-r4 reports/global/user snapshots plus revision3 disposition/audit are under reviews/archive/RE-C186/; prior archives unchanged. This is a superseded PLAN REVISION, not a cycle close/reporting event.
 
-Parent verifies authentic strategist bridge and ready reviews/transitions/RE-C186-r2-to-r3.json with verify-revision, aligns default-owned compact sole STATE/NEXT preserving Iteration1869/history/close records/lessons/all FIVE starts, then revise. Never activate/verify-transition, reset active reports, rename C186 or dispatch a C186 reporter. Begin BEFORE substantive work. Canonical start/report blocks below remain VERBATIM; no RE starts in this metadata.
+Parent verifies authentic strategist bridge and ready reviews/transitions/RE-C186-r3-to-r4.json with verify-revision, aligns default-owned compact sole STATE/NEXT preserving Iteration1870/history/close records/lessons/all SIX starts (1870 PARTIAL), then revise. Never activate/verify-transition, reset active reports, rename C186 or dispatch a C186 reporter. Begin BEFORE substantive work. Canonical start/report blocks below remain VERBATIM; no RE starts in this metadata.
 
 BACKGROUND ONLY; desktop terminally paused. No Tk/Tcl/game/DXWnd/focus/input/capture/native-memory/debugger/audio/retry/new driver. Mode/STOP/pause/owner/roles/standing authorization unchanged; only operator clears STOP. All deferred verdicts unchanged; no new removal/reunion persistence subsystem, C179 commerce hunt or count/hash/fault/quota finalizer. Whole project incomplete; no native world-save/AI/GUI/commerce/parity; optimization UNMEASURED. No user-only prerequisite; optional UA-C023-ATTACH deferred, UA-OMO-VERSION fulfilled.
 
@@ -110,4 +110,22 @@ Iteration 1870 was to carry the whole r3 correction. It carries the two product 
 **My sequencing error, stated plainly:** I opened 1870, the single N1 integration iteration, without the capacity to carry its whole scope. Recording partial is the honest result; the review the r3 plan places immediately after 1870 should judge what the delivered half is worth.
 
 The five ordered tests still pass (five ran, 23.0 s). PORT_ONLY; desktop paused; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1871, "iteration_id": "Iteration1871", "cycle_id": "RE-C186", "started_utc": "2026-11-08T08:57:03.257974+00:00"} -->
+
+<!-- re-report {"iteration": 1871, "iteration_id": "Iteration1871", "cycle_id": "RE-C186", "outcome": "completed", "body_sha256": "2942dbe390a5d8da5d6b67ab492500a9dd946c27d52eb38857d490f46a78186e"} -->
+Iteration 1871 completes the writer side and the contract migration for the two guards 1870 introduced.
+
+**Contracts migrated.** Two behavioural tests now cover the new refusals: a valid-source document at another profile's point (a schema-7 document describing the journey point with real `l2_1` resources) is refused with the named point message while the genuine journey still resumes, and a non-empty committed block is refused on both the writer and the reader. Suite **150 OK in 351.13 s** (floor 148 → 150). The README states both measured points and their area, that both are enforced on the **read** side, and that the ordered committed population is the measured closed **empty** block with `party_result` installed as `None` by design.
+
+**Observation predicates repaired for real.** A shared `checks.py` compares the complete 31-field model, the seven receiver identities and the path-keyed file population **key by key**, requires both sides to carry populated keys so a missing key cannot pass as `None == None`, and raises a **named** failure instead of falling into `verifier_raised`. The writer runs 27 checks: the refusal pair, every party-read pair, every boundary's three populations, one sink row with seven bound identities, the two imported C163 sink implementations pinned and stable, and the launch configuration with effective/unset states plus the declared `ATOMIC_FAULT_TARGET` meaning. Pins rose 45 → **47** (the two sinks).
+
+**The recovery edge still holds** under that observation: the writer's new-target replace fault fires at call 3 on the named absent target, differs from the last adopted document, restores the binding before the raise, creates no file, leaves `doc-RETA.json` byte-identical, and the identical same-child retry publishes `doc-RETB.json`.
+
+**Ablations** (each in its own retained directory): fault targeting the existing document 6, binding not restored 1, a party read that changes the **receiver** 2, a party read that changes a **model field** 1, a boundary that drops its receivers 3 (named failure), a cached pin snapshot 1. Two reader-path mutations are marked **not applicable** to this stage rather than claimed as bites; they belong to 1872.
+
+Four of my own slips are recorded: the first model mutation was inert because it fired on every snapshot, the read-pair direction was inverted, the imported module was shadowed by a local list, and a text-wrap gate nested three checks inside each other.
+
+Writer stage only. PORT_ONLY; desktop paused; optimization UNMEASURED.
 <!-- /re-report -->
