@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C185",
+  "final_revision": 1,
+  "status": "completed",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1861,
+  "review_baseline": 1861,
+  "review_budget": 4,
+  "iteration_range": [
+    1862,
+    1864
+  ],
+  "cycle_started_iterations": 3,
+  "counted_iterations": 3,
+  "cycle_started_iteration_ids": [
+    1862,
+    1863,
+    1864
+  ],
+  "final_interval_iterations": 3,
+  "final_interval_iteration_ids": [
+    1862,
+    1863,
+    1864
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 7,
+  "durable_starts": [
+    {
+      "iteration": 1862,
+      "iteration_id": "Iteration1862",
+      "cycle_id": "RE-C185",
+      "started_utc": "2026-11-08T06:55:51.840299+00:00"
+    },
+    {
+      "iteration": 1863,
+      "iteration_id": "Iteration1863",
+      "cycle_id": "RE-C185",
+      "started_utc": "2026-11-08T07:08:05.567215+00:00"
+    },
+    {
+      "iteration": 1864,
+      "iteration_id": "Iteration1864",
+      "cycle_id": "RE-C185",
+      "started_utc": "2026-11-08T07:16:22.711363+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1862,
+      "iteration_id": "Iteration1862",
+      "cycle_id": "RE-C185",
+      "outcome": "completed",
+      "body_sha256": "519ad28b890272cceb6b430d31c4aa2b77401d6824d462f02b9ebb15b02e2f48"
+    },
+    {
+      "iteration": 1863,
+      "iteration_id": "Iteration1863",
+      "cycle_id": "RE-C185",
+      "outcome": "completed",
+      "body_sha256": "182d9fac4382606d15078731bc413257b9ba100a9015f9eb74dca556b7253adc"
+    },
+    {
+      "iteration": 1864,
+      "iteration_id": "Iteration1864",
+      "cycle_id": "RE-C185",
+      "outcome": "completed",
+      "body_sha256": "a77938810d0031033b3b0d52901a736b0ef896b973da0c164f8f71192360f8ca"
+    }
+  ],
+  "accepted_groups": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "partial_groups": [],
+  "unmet_groups": [],
+  "outcome": "Bounded absent-owner/unknown-roster outward order journey Save, changed-state Load, distinct resumed authored continuation and changed-byte writer/consumed-ordered-decode recovery. PORT_ONLY, not native/world-save/AI/GUI/commerce parity.",
+  "review_path": "reviews/review-RE-C185-r1.md",
+  "audit_path": "reviews/archive/RE-C185/reviewer-verification-r1.json",
+  "next_cycle": "RE-C186",
+  "canonical_pids": {
+    "producer": 10504,
+    "changed_load": 21652,
+    "writer": 20912,
+    "reader": 19340
+  },
+  "corrections": [
+    "N4 remains authoritative; final interval3/4, not assignment/STATE3/3.",
+    "Canonical1863 report typo21653 corrected to21652 without rewriting its body.",
+    "Return travel refusal because no placed person is not established; no return command in canonical inputs and source travel_to has no person lookup.",
+    "Known harness stale-file/decoder/CRLF/stale-output/prefix issues preserved, no no-op ablation accepted.",
+    "Cached resource/save after-pins, launcher environment, omitted direct-producer/reader-stage historical identities and mutation-verifier-only retention remain scoped limits."
+  ],
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED"
+}

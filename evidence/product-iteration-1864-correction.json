@@ -1,0 +1,43 @@
+{
+  "iteration": 1864,
+  "cycle_id": "RE-C185",
+  "revision": 1,
+  "kind": "corrections after the C185 r1 review: one unestablished travel claim, one misleading observer field, one interval miscount, and provenance scoping",
+  "recorded_utc": "2026-11-08T07:33:39+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1864
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "supersedes_fields_of": "evidence/product-iteration-{1863,1864}.json",
+  "corrections": [
+    {
+      "field": "the return-travel claim (1863, repeated in STATE)",
+      "recorded": "the L2_1 -> L2_2_1 edge has no placed person at its entry, therefore travel refuses",
+      "correct": "NOT ESTABLISHED. The canonical routes contain no return command, and `PlacedSession.travel_to` resolves the edge, entry, level and admission without a placed-person lookup; the placed-target requirement belongs to `open` and to the journey checkpoint source binding. The one refusal seen in a probe (`expected one person at (32, 94) in l2_2_1, found 0`) is not evidence about travel itself.",
+      "effect": "do not repeat the travel-impossibility limitation as measured fact; `restart` remains the ordinary way back in the recorded routes, which is all 1863 claims"
+    },
+    {
+      "field": "`load_guard_real_after_install: true`",
+      "recorded": "reads like a restoration attestation",
+      "correct": "it is an observer constant recorded at install time: the shim IS deliberately installed then. Actual restoration is evidenced at `load_fault.restored_is_real` after the real decode.",
+      "effect": "scope the field as an install marker, not an attestation"
+    },
+    {
+      "field": "the C185 interval",
+      "recorded": "interval 3/3 in STATE and in the review assignment",
+      "correct": "3/4 — the active plan specifies N4, so the review was an achieved-outcome review, not an exhausted interval",
+      "effect": "STATE corrected; the strategist's count stands"
+    },
+    {
+      "field": "provenance scope of the C185 envelopes",
+      "recorded": "`pins_after` as if fresh after-resource hashes",
+      "correct": "`pins_after` reuses the launcher's cached PAK/save digests, the effective environment is launcher-observed rather than child telemetry, and the reader stage's launcher/observer/stub identities are on disk but absent from its historical manifest pins",
+      "effect": "both artefacts are named as such; no execution-time attestation is claimed"
+    }
+  ],
+  "limits": [
+    "Corrections and provenance scoping only; C185 remains CLOSED COMPLETED per the review."
+  ],
+  "desktop_required": false
+}

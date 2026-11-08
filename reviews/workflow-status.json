@@ -1,16 +1,11 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C185",
+  "active_cycle": "RE-C186",
   "last_transition": {
-    "id": "RE-C184-r4-to-RE-C185",
-    "receipt": "reviews/transitions/RE-C184-r4-to-RE-C185.receipt.json"
+    "id": "RE-C185-r1-to-RE-C186",
+    "receipt": "reviews/transitions/RE-C185-r1-to-RE-C186.receipt.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C185",
-    "reason": "C185 r1 outcome delivered across 1862-1864: schema 6 carries stored orders across the packaged travel with recorded owner absence and l2_2_1 order authority; two byte-distinct journey documents with a discriminating changed-state Load, the public inactive readout and one offered authored continuation; and a distinct reader with a consumed-load fault plus a nonvacuous writer retry (1049/1428-style different bytes at the same path), verifiers 24/24, 23/23 and 25/25 with bite-tested ablations",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -45,7 +40,14 @@
       ]
     }
   },
-  "reporting": null,
+  "reporting": {
+    "status": "pending",
+    "cycle_id": "RE-C185",
+    "kind": "cycle_result",
+    "agent_id": null,
+    "input_receipt": "reviews/transitions/RE-C185-r1-to-RE-C186.receipt.json",
+    "recorded_utc_required": true
+  },
   "last_reporting": {
     "status": "acknowledged",
     "cycle_id": "RE-C180",
