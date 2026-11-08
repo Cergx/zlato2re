@@ -27,3 +27,19 @@ Iteration 1845 delivered the C182 task: exact source-row detail for the person-b
 
 Limits: this is a read-only display and selector over an already acquired resource. It does not model merchant identity, stock, price, quantity or any purchase/sale transaction, and it does not advance native trade or whole-game progression; PORT_ONLY throughout.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1846, "iteration_id": "Iteration1846", "cycle_id": "RE-C182", "started_utc": "2026-11-08T02:08:37.358007+00:00"} -->
+
+<!-- re-report {"iteration": 1846, "iteration_id": "Iteration1846", "cycle_id": "RE-C182", "outcome": "completed", "body_sha256": "5744ef4bbc37c52579021ae6f978b85e08d760cc134dbd658962fe01de3e84d9"} -->
+Iteration 1846 closed the remaining C182 groups by finding and fixing a defect in the command boundary, not by re-testing the happy path.
+
+**Two reachable crashes, one class.** `str.isdigit()` accepts unicode digits that `int()` rejects: `'²'.isdigit()` is `True` while `int('²')` raises `ValueError`. Both the new `trade-row` check and the pre-existing `choose` key lookup used bare `isdigit()`, so typing `trade-row ²` or `choose ²` killed the whole session with an unhandled traceback — reproduced on the real product first (`runs/iteration1846-c182-boundary.err`, exit 1, `ValueError: invalid literal for int() with base 10: '²'`). `PlacedSession.select_ordinal` already had the correct guard (`isascii() and isdigit()`); the command loop had adopted it in neither place. Both loop sites now match that convention, and the same input that crashed now refuses with `Refused: trade-row needs a 1-based integer ordinal; state unchanged.`, keeps the session alive and exits 0 with empty stderr.
+
+**The composed ordinary route the plan asked for** runs end to end on the real product (`runs/iteration1846-c182-route.out`): offered `4293` → preview → `trade-row 1` → repeat (identical) → `trade-row 0` refused out of range → `open` (a non-trade page) → `trade-row 1` refused because no preview is current → `4293` reoffered → `trade-row 1` works again → `quit`. Two previews, three details, both refusals in order, clean exit.
+
+**Two new tests, 125 → 127**, both passing in the module run. `test_unicode_digits_cannot_escape_the_command_loop` drives the loop with `choose ²` and `trade-row ²`, asserts both refusals, asserts a later `party` still works, and compares the whole end-state snapshot against a control run that omits the two commands; `test_ordinary_offer_detail_repeat_invalidate_reoffer_route` asserts the route counts and both refusals from stdout.
+
+**Falsified:** three mutations — restoring `isdigit()` in `trade-row`, restoring it in `choose`, and making the detail always print row 1 — fail 1, 1 and 2 named tests, and the product was restored byte-identically. The first and second failures confirm each guard is load-bearing on its own, not only as a pair.
+
+Limits: the fix is input hardening plus a read-only route; nothing about merchant identity, stock, price, quantity, transactions or native trade behavior is claimed, and no state changes on any refused command. PORT_ONLY throughout.
+<!-- /re-report -->

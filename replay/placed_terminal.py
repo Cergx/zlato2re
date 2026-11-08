@@ -501,7 +501,8 @@ class PlacedTerminalSession(PlacedSession):
                 parts = command.split()
                 token = parts[1] if len(parts) == 2 else None
                 key = None
-                if self.view is not None and token is not None and token.isdigit():
+                if (self.view is not None and token is not None
+                        and token.isascii() and token.isdigit()):
                     keys = list(self.view['reply_keys'])
                     ordinal = int(token, 10)
                     if 0 < ordinal <= len(keys):
@@ -667,7 +668,10 @@ class PlacedTerminalSession(PlacedSession):
                     print('Refused: use trade-row <n> (the 1-based ordinal '
                           'shown in the preview); state unchanged.', file=stdout)
                     continue
-                if not parts[1].isdigit():
+                # Match PlacedSession.select_ordinal: a unicode digit such
+                # as '\u00b2' passes str.isdigit() but int() rejects it, and the
+                # ValueError would escape the whole command loop.
+                if not (parts[1].isascii() and parts[1].isdigit()):
                     print('Refused: trade-row needs a 1-based integer ordinal; '
                           'state unchanged.', file=stdout)
                     continue

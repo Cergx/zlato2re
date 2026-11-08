@@ -3050,6 +3050,60 @@ else:
         for ordinal in (1, 2, 200, 417):
             self.assertEqual(text.count('  [%d] ' % ordinal), 1)
 
+    def test_unicode_digits_cannot_escape_the_command_loop(self):
+        """A superscript digit passes isdigit() but must not raise from int()."""
+        import io
+        def drive(lines):
+            driven = PlacedTerminalSession(level='l2_1', target=(233, 155))
+            out = io.StringIO()
+            code = driven.run(stdin=io.StringIO(lines), stdout=out)
+            return driven, out.getvalue(), code
+
+        # The refusals must leave the session exactly where the same route
+        # without them arrives: a control run supplies that state.
+        control, _control_text, _code = drive('party\nquit\n')
+        session, text, code = drive(
+            'choose \u00b2\ntrade-row \u00b2\nparty\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('Refused: choose <n> needs a positive integer; '
+                      'state unchanged.', text)
+        self.assertIn('Refused: trade-row needs a 1-based integer ordinal; '
+                      'state unchanged.', text)
+        # The session survived both refusals and still served a later command.
+        self.assertIn('Party (PORT_ONLY admitted roster; not native presence):',
+                      text)
+        self.assertIn('Session closed.', text)
+        self.assertEqual(_whole_transition_snapshot(session),
+                         _whole_transition_snapshot(control))
+
+    def test_ordinary_offer_detail_repeat_invalidate_reoffer_route(self):
+        """One ordinary route: offer, detail, repeat, refusal, invalidation, reoffer."""
+        import io
+        session = PlacedTerminalSession(level='l2_1', target=(233, 155))
+        stream = io.StringIO()
+        stdin = io.StringIO(
+            '4293\n'          # offered trade request -> preview published
+            'trade-row 1\n'   # detail
+            'trade-row 1\n'   # repeat, identical
+            'trade-row 0\n'   # refusal
+            'open\n'          # a non-trade page invalidates the preview
+            'trade-row 1\n'   # stale preview refused
+            '4293\n'          # reoffer
+            'trade-row 1\n'   # detail works again
+            'quit\n')
+        session.run(stdin=stdin, stdout=stream)
+        text = stream.getvalue()
+        details = text.count('Trade row 1 of ')
+        self.assertEqual(details, 3)
+        self.assertIn('Refused: trade row 0 is outside the current preview '
+                      '(1..417); state unchanged.', text)
+        self.assertIn('there is no current trade request preview', text)
+        self.assertIn('  ordinal: 1 (1-based source order; the technical id is '
+                      'not a unique selector)', text)
+        self.assertIn('  id: MON_1_0_1', text)
+        self.assertEqual(text.count('Trade request from '), 2)
+        self.assertIn('Session closed.', text)
+
     def test_trade_preview_cannot_migrate_past_its_close(self):
         """Dismissal, a new page and restart all clear the bound preview."""
         session = PlacedTerminalSession(level='l2_1', target=(233, 155))

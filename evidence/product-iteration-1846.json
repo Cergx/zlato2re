@@ -1,0 +1,83 @@
+{
+  "iteration": 1846,
+  "cycle_id": "RE-C182",
+  "revision": 1,
+  "kind": "reachable unicode-digit crash in the command loop (two sites) plus the composed ordinary preview route",
+  "recorded_utc": "2026-11-08T02:35:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1846
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_terminal.py",
+      "tests/test_placed_terminal.py"
+    ],
+    "defect": "'²'.isdigit() is True but int('²') raises ValueError, so both the new trade-row guard and the pre-existing choose key lookup crashed the whole session on a typed command",
+    "fix": "both loop sites now use the isascii() and isdigit() guard that PlacedSession.select_ordinal already used",
+    "why_it_matters": "one unhandled ValueError escaped run(), so the user lost the session instead of receiving a refusal"
+  },
+  "measured": {
+    "reproduction_before_the_fix": {
+      "inputs": "4293 / trade-row ² / trade-row 1 / quit",
+      "result": "exit 1 with a traceback in stderr: ValueError: invalid literal for int() with base 10: '²'",
+      "choose_before_the_fix": "choose ² also exited 1 with the same ValueError"
+    },
+    "after_the_fix": {
+      "same_trade_row_input": "exit 0, empty stderr, 'Refused: trade-row needs a 1-based integer ordinal; state unchanged.' then the detail prints normally",
+      "artifacts": [
+        "runs/iteration1846-c182-boundary.out",
+        "runs/iteration1846-c182-boundary.err",
+        "runs/iteration1846-c182-fixed.out",
+        "runs/iteration1846-c182-fixed.err",
+        "runs/iteration1846-c182-choose.out",
+        "runs/iteration1846-c182-choose.err"
+      ]
+    },
+    "composed_ordinary_route": {
+      "inputs": "4293 / trade-row 1 / trade-row 1 / trade-row 0 / open / trade-row 1 / 4293 / trade-row 1 / quit",
+      "observed": "2 previews, 3 details, 'Refused: trade row 0 is outside the current preview (1..417)', then 'there is no current trade request preview' after open, then a reoffer whose detail works again",
+      "exit": 0,
+      "stderr_bytes": 0,
+      "artifact": "runs/iteration1846-c182-route.out"
+    },
+    "tests": {
+      "command": "python -B -m unittest tests.test_placed_terminal",
+      "result": "Ran 127 tests in 288.929s, OK",
+      "floor_change": "125 -> 127",
+      "new_tests": [
+        "test_unicode_digits_cannot_escape_the_command_loop",
+        "test_ordinary_offer_detail_repeat_invalidate_reoffer_route"
+      ]
+    },
+    "falsification": {
+      "script": "runs/iteration1846-c182-boundary-mutations.py",
+      "restored_identical": true,
+      "mutations": [
+        {
+          "name": "restore_trade_row_isdigit",
+          "failed": 1,
+          "detail": "test_unicode_digits_cannot_escape_the_command_loop"
+        },
+        {
+          "name": "restore_choose_isdigit",
+          "failed": 1,
+          "detail": "test_unicode_digits_cannot_escape_the_command_loop"
+        },
+        {
+          "name": "always_report_the_first_row",
+          "failed": 2,
+          "detail": "test_the_displayed_ordinal_selects_the_same_row and test_trade_row_shows_the_exact_current_row_by_ordinal"
+        }
+      ],
+      "note": "the two guard mutations fail the same test individually, which shows each site is load-bearing on its own"
+    }
+  },
+  "limits": [
+    "Input hardening plus a read-only route; no merchant identity, stock, price, quantity or transaction is claimed.",
+    "The unicode-digit class was found in two loop sites; other commands parse no user integers, so the audit is complete for this file.",
+    "No native AI/LIFE/target behavior; PORT_ONLY throughout."
+  ],
+  "desktop_required": false
+}
