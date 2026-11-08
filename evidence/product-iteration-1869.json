@@ -1,0 +1,228 @@
+{
+  "iteration": 1869,
+  "cycle_id": "RE-C186",
+  "revision": 2,
+  "kind": "different-target writer recovery, consumed-load fault and per-mutation raw retention on the corrected returned consumer",
+  "recorded_utc": "2026-11-08T08:40:27+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1869
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": "none: 1869 changes no product file. Module floor 148 stands.",
+  "measured": {
+    "writer": {
+      "pid": 5184,
+      "exit": 0,
+      "pins": 45,
+      "pins_stable": true,
+      "documents": {
+        "E": {
+          "bytes": 978,
+          "sha256": "931eff38b5af33aae241c13e6c608b8b6e0ed5ab5f9f8a7b266919dcff1b95f3"
+        },
+        "RETA": {
+          "bytes": 1466,
+          "sha256": "9031e919408eab0116ab6ba8c3060b07e6b46f93ad04e4ccc8ff0ea14bc05126"
+        },
+        "RETB": {
+          "bytes": 1466,
+          "sha256": "7d60ab5a8956dd9c9cc2ad39261d0f06e57f771bd532d53f3d5a939636373710"
+        }
+      }
+    },
+    "different_target_fault": {
+      "call": 3,
+      "target_was_the_named_new_path": true,
+      "target_exists": false,
+      "target_differs_from_last_adopted": true,
+      "source_exists": true,
+      "restored_is_real": true,
+      "last_adopted_target": "C:\\re\\zlato2re\\runs\\iteration1869-c186\\canonical\\doc-RETA.json"
+    },
+    "writer_recovery": "the refused write created no file and left the previous target byte-identical; the identical retry created doc-RETB.json",
+    "reader": {
+      "pid": 10444,
+      "exit": 0,
+      "pins": 30,
+      "pins_stable": true,
+      "document_sha256": "7d60ab5a8956dd9c9cc2ad39261d0f06e57f771bd532d53f3d5a939636373710"
+    },
+    "consumed_load_fault": "decode_ordered_return_checkpoint ran the real decode first and raised once with the binding restored; the refusal is the reader's only one; the immediate pair is identical; the identical retry installed the document",
+    "verifier": "32 checks passed, 0 failures"
+  },
+  "ablations": {
+    "fault_targets_the_existing_document": {
+      "failures": 5,
+      "failed": [
+        "the_faulted_target_differs_from_the_last_adopted_one",
+        "two_returned_documents_are_schema_7_and_byte_distinct",
+        "the_documents_carry_the_changed_order",
+        "the_refused_target_write_created_no_file",
+        "the_other_accepted_document_kept_its_bytes"
+      ]
+    },
+    "the_load_fault_never_fires": {
+      "failures": 4,
+      "failed": [
+        "the_fault_reached_the_consumed_returned_decode",
+        "the_only_reader_refusal_is_the_load_fault",
+        "the_refused_load_changed_nothing",
+        "the_only_refusals_are_the_two_injected_faults"
+      ]
+    },
+    "fault_does_not_restore_the_binding": {
+      "failures": 1,
+      "failed": [
+        "the_fault_hit_a_named_NEW_target"
+      ]
+    },
+    "the_load_does_not_install_the_orders": {
+      "failures": 2,
+      "failed": [
+        "the_passive_pre_open_state_is_the_installed_return",
+        "the_identical_retry_installed_the_document"
+      ]
+    },
+    "snapshot_reuses_the_first_result": {
+      "failures": 2,
+      "failed": [
+        "the_two_writer_snapshots_are_independently_taken",
+        "the_reader_has_its_own_fresh_pins"
+      ]
+    }
+  },
+  "dropped_ablations": [
+    {
+      "name": "the_retry_never_recreates_the_target",
+      "why": "removing the retry leaves doc-RETB.json absent, so the reader cannot start at all; the resulting failures are a downstream crash, not an isolated predicate result"
+    },
+    {
+      "name": "the_load_fault_never_fires (attempt1)",
+      "why": "the mutation evaluated int(None) at import and crashed the observer"
+    }
+  ],
+  "retention": {
+    "policy": "each mutation owns a directory holding its own proof logs, child streams, manifests and documents; the verifier scores that directory from those files alone",
+    "per_mutation_raw_files": {
+      "fault_targets_the_existing_document": [
+        "child.err",
+        "child.out",
+        "desktop-reader.jsonl",
+        "desktop.jsonl",
+        "doc-E.json",
+        "doc-RETB.json",
+        "manifest.json",
+        "proof-reader.jsonl",
+        "proof.jsonl",
+        "reader-manifest.json",
+        "reader.err",
+        "reader.out",
+        "stdin-reader.txt",
+        "stdin.txt",
+        "verify.json",
+        "watched.json"
+      ],
+      "the_load_fault_never_fires": [
+        "child.err",
+        "child.out",
+        "desktop-reader.jsonl",
+        "desktop.jsonl",
+        "doc-E.json",
+        "doc-RETA.json",
+        "doc-RETB.json",
+        "manifest.json",
+        "proof-reader.jsonl",
+        "proof.jsonl",
+        "reader-manifest.json",
+        "reader.err",
+        "reader.out",
+        "stdin-reader.txt",
+        "stdin.txt",
+        "verify.json",
+        "watched.json"
+      ],
+      "fault_does_not_restore_the_binding": [
+        "child.err",
+        "child.out",
+        "desktop-reader.jsonl",
+        "desktop.jsonl",
+        "doc-E.json",
+        "doc-RETA.json",
+        "doc-RETB.json",
+        "manifest.json",
+        "proof-reader.jsonl",
+        "proof.jsonl",
+        "reader-manifest.json",
+        "reader.err",
+        "reader.out",
+        "stdin-reader.txt",
+        "stdin.txt",
+        "verify.json",
+        "watched.json"
+      ],
+      "the_load_does_not_install_the_orders": [
+        "child.err",
+        "child.out",
+        "desktop-reader.jsonl",
+        "desktop.jsonl",
+        "doc-E.json",
+        "doc-RETA.json",
+        "doc-RETB.json",
+        "manifest.json",
+        "proof-reader.jsonl",
+        "proof.jsonl",
+        "reader-manifest.json",
+        "reader.err",
+        "reader.out",
+        "stdin-reader.txt",
+        "stdin.txt",
+        "verify.json",
+        "watched.json"
+      ],
+      "snapshot_reuses_the_first_result": [
+        "child.err",
+        "child.out",
+        "desktop-reader.jsonl",
+        "desktop.jsonl",
+        "doc-E.json",
+        "doc-RETA.json",
+        "doc-RETB.json",
+        "manifest.json",
+        "proof-reader.jsonl",
+        "proof.jsonl",
+        "reader-manifest.json",
+        "reader.err",
+        "reader.out",
+        "stdin-reader.txt",
+        "stdin.txt",
+        "verify.json",
+        "watched.json"
+      ]
+    },
+    "note": "every mutation now owns its proof logs, child/reader streams, manifests, documents and verifier result, so its failure is scorable from the retained artifacts alone"
+  },
+  "self_corrections": [
+    {
+      "what": "reader.py's PROOF/SINK constants kept the harness path",
+      "why": "my substitution only matched the parenthesised call form, not the module-level constant",
+      "fix": "the constants were rewritten to the output directory and the run re-executed"
+    },
+    {
+      "what": "the first refusal rule still asserted a refusal-free route",
+      "why": "1869 deliberately injects two faults, so that inherited predicate was wrong for this route",
+      "fix": "replaced by a named-fault rule that requires exactly one refusal on each side"
+    },
+    {
+      "what": "two invalid ablations were replaced",
+      "why": "one evaluated int(None) and crashed the observer; removing the retry left the resumed document absent so the reader could not start",
+      "fix": "the fault mutation now sets None cleanly and a binding-restoration mutation replaces the crashing one; both invalid attempts are recorded as dropped"
+    }
+  ],
+  "limits": [
+    "One route and one speaker; two exercised edges, not a fault campaign.",
+    "The different-target case is the first write to a new path; overwrite-of-existing-target recovery is not exercised.",
+    "PORT_ONLY; no native world-save/AI/commerce parity; desktop paused; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}

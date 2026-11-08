@@ -79,3 +79,19 @@ Iteration 1868 closes the population boundary the r1 review found and rebuilds t
 
 Floor unchanged at 148. PORT_ONLY; desktop paused; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1869, "iteration_id": "Iteration1869", "cycle_id": "RE-C186", "started_utc": "2026-11-08T08:36:10.023294+00:00"} -->
+
+<!-- re-report {"iteration": 1869, "iteration_id": "Iteration1869", "cycle_id": "RE-C186", "outcome": "completed", "body_sha256": "32ed7308bd493575aa274fd0b73f40cb214811c4608d7771d1cee3c7eef4cf60"} -->
+Iteration 1869 joins the two recovery edges to the corrected returned consumer and fixes how mutations are recorded.
+
+**Different-target writer recovery.** The writer earns `doc-RETA.json` (order `code0`), changes the live order to `code1` and then writes a **new** target, `doc-RETB.json`. The atomic replace is armed only for that named new path, and the record proves the case: call 3, target is the named new path, the target **does not exist**, it differs from the last adopted target (`doc-RETA.json`), the source exists, and the binding is restored before the raise. The refusal creates no file and leaves `doc-RETA.json` byte-identical; the identical retry creates `doc-RETB.json` with the `code1` order.
+
+**Consumed-load fault.** A distinct reader (pid 10444 against the writer's 5184) resumes the retried document, records the passive pre-open state, then loads it twice. The shim wraps `decode_ordered_return_checkpoint`, runs the real decode first and raises once with the binding restored. The refusal is the reader's only one, the immediate pair is identical, and the identical retry installs the document with a retired result and untouched bytes.
+
+**Mutations now retain their raw witness.** Each ablation runs into its own `mutation-<name>/` directory holding its proof logs, child and reader streams, manifests, documents and verifier result — nine raw artifacts each — so a reviewer can score the recorded failure from the artifacts alone rather than trusting a verifier copy. That was the gap I documented at the end of 1868.
+
+Verifier **32/32**; five ablations bite 5 / 4 / 1 / 2 / 2, one of them isolated (binding restoration). Three of my own slips are recorded: the reader's proof constant kept the harness path, an inherited refusal predicate contradicted the injected faults, and two ablations crashed the harness instead of testing it — both replaced, the bad attempts kept as dropped.
+
+No product file changed; floor 148 stands. PORT_ONLY; desktop paused; optimization UNMEASURED.
+<!-- /re-report -->
