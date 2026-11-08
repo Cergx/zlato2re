@@ -1,0 +1,48 @@
+{
+  "iteration": 1867,
+  "cycle_id": "RE-C186",
+  "revision": 1,
+  "kind": "corrections after the C186 r1 review: a real product conflation, an incomplete provenance envelope and narrower verifier strength",
+  "recorded_utc": "2026-11-08T08:09:46+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1867
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "supersedes_fields_of": "evidence/product-iteration-{1865,1866,1867}.json",
+  "corrections": [
+    {
+      "field": "known-empty vs unknown roster (PRODUCT)",
+      "recorded": "schema 6 covers any entry-bearing order journey whose roster is empty or absent",
+      "correct": "`_checkpoint_profile` tests the TRUTHINESS of `party.members`, so `party=None` (unknown) and `HeroParty(())` (known empty) both select schema 6, which has no party key and resumes with `party=None`: a known-empty state is silently written as unknown. My 1862/1865 tests pin that conflation.",
+      "effect": "fix in 1868 by REFUSING the unrepresented known-empty return state before writing/adopting (no removal/reunion subsystem), and by comparing the writer and reader population rules directly",
+      "class": "a real incoherence the reviewer found; my tests encoded it rather than exposing it"
+    },
+    {
+      "field": "provenance envelope completeness",
+      "recorded": "the harness pins were treated as the finite population",
+      "correct": "the writer harness list omits `party.py`, `dialogue_delivery.py`, `interaction.py` and every reader file; `reader-manifest.json` has no independent pre/post pins or resolver-environment meanings; `pins_after` reuses cached `inputs` hashes",
+      "effect": "1868 must pin the producer/reader identities and hash resources afresh, or state the caching limit explicitly"
+    },
+    {
+      "field": "verifier strength vs count",
+      "recorded": "24/24 as a strength claim",
+      "correct": "the final verifier omits receiver equality and party-read immediate pairs, does not assert the writer source envelope, and the `load_fault_never_fires` mutation additionally fails writer-byte and passive-resume checks, so it is not isolated",
+      "effect": "the named failures stay as recorded; 1869 completes the observing proof with the actual boundary populations"
+    },
+    {
+      "field": "review interval accounting",
+      "recorded": "interval 3/4 with review requested as achieved outcome",
+      "correct": "r2 sets review baseline 1867, N3, next 1868, review by 1870 — the revision preserves all three counted starts and old interval 3/4; N is a maximum, not a quota"
+    },
+    {
+      "field": "returned-level/exact-speaker restriction",
+      "recorded": "profile selection keyed only on roster shape",
+      "correct": "selection also needs an explicit returned-level/exact-speaker restriction, which 1868 adds"
+    }
+  ],
+  "limits": [
+    "Corrections and one product defect to fix; no capability claim."
+  ],
+  "desktop_required": false
+}

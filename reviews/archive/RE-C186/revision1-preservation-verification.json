@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C186",
+  "revision": 1,
+  "successor_revision": 2,
+  "recorded_utc": "2026-11-08T08:08:51.671770+00:00",
+  "original_four_acceptance_groups_verbatim": true,
+  "canonical_starts_and_report_tail_verbatim": true,
+  "historical_bytes_preserved_as_suffix": true,
+  "owner_snapshots_verbatim": true,
+  "state_status_loop_unchanged": true,
+  "started_iterations": [
+    1865,
+    1866,
+    1867
+  ],
+  "old_interval_starts": 3,
+  "old_N": 4,
+  "new_interval_starts_after_revise": 0,
+  "new_N": 3,
+  "baseline_iteration": 1864,
+  "review_baseline": 1867,
+  "next_iteration": 1868,
+  "review_by_iteration": 1870,
+  "declared_current_pin_matches": {
+    "1865": 40,
+    "1866": 40,
+    "1867": 40
+  },
+  "verification_scope": "Read-only retained consumer-data inspection and owner-preservation/hash checks, not tests/runtime/role execution verification. Parent verifies specialist bridge and applies revision.",
+  "reporter_required": false
+}

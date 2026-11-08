@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "kind": "superseded_plan_revision",
+  "cycle_id": "RE-C186",
+  "revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1864,
+  "old_review_baseline": 1864,
+  "old_N": 4,
+  "old_interval_starts_consumed": 3,
+  "review_baseline": 1867,
+  "next_N": 3,
+  "preserved_iterations": [
+    1865,
+    1866,
+    1867
+  ],
+  "iteration_range": [
+    1865,
+    1867
+  ],
+  "cycle_started_iterations": 3,
+  "durable_starts": [
+    {
+      "iteration": 1865,
+      "iteration_id": "Iteration1865",
+      "cycle_id": "RE-C186",
+      "started_utc": "2026-11-08T07:36:15.033083+00:00"
+    },
+    {
+      "iteration": 1866,
+      "iteration_id": "Iteration1866",
+      "cycle_id": "RE-C186",
+      "started_utc": "2026-11-08T07:55:35.853216+00:00"
+    },
+    {
+      "iteration": 1867,
+      "iteration_id": "Iteration1867",
+      "cycle_id": "RE-C186",
+      "started_utc": "2026-11-08T07:58:27.035546+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1865,
+      "iteration_id": "Iteration1865",
+      "cycle_id": "RE-C186",
+      "outcome": "completed",
+      "body_sha256": "f7fea027ceee769c90ff13cdfdb851ce4bdada05dcfd773fe4ad3bead80d7727"
+    },
+    {
+      "iteration": 1866,
+      "iteration_id": "Iteration1866",
+      "cycle_id": "RE-C186",
+      "outcome": "completed",
+      "body_sha256": "9b75e170150b9683a60750766ca97eeb8c164ef303820e4d3dd316b5c5cb8694"
+    },
+    {
+      "iteration": 1867,
+      "iteration_id": "Iteration1867",
+      "cycle_id": "RE-C186",
+      "outcome": "completed",
+      "body_sha256": "4bb6a28b9fd7901c71b2265e29893a90376a449c52e2a6f151b46895568797eb"
+    }
+  ],
+  "outcomes": {
+    "1865": "completed",
+    "1866": "completed",
+    "1867": "completed"
+  },
+  "group_verdicts": {
+    "1": "supported",
+    "2": "partial",
+    "3": "supported_two_exercised_edges",
+    "4": "partial"
+  },
+  "review_path": "reviews/review-RE-C186-r1.md",
+  "reason": "Known-empty roster falls through to unknown schema6 and original strict-context/finite reader-producer/raw mutation envelope incomplete. No outcome replacement or native-research prerequisite.",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C186/task-plan-r1.md",
+      "sha256": "a7cc317d7590770e001bb972a2cbeb26d02c9ad47421acd5414bfd51d8e94637"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C186/iteration-reports-before-r2.md",
+      "sha256": "09bc777e02b9dc69405697bee635e86a8d749db75366931a58bd7ed003a33365"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "recorded_utc": "2026-11-08T08:05:03.009185+00:00"
+}

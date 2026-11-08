@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "cycle_id": "RE-C186",
+  "revision": 1,
+  "successor_revision": 2,
+  "status": "prepared",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "preserved_iterations": [
+    1865,
+    1866,
+    1867
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C186/task-plan-r1.md",
+      "sha256": "a7cc317d7590770e001bb972a2cbeb26d02c9ad47421acd5414bfd51d8e94637"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C186/iteration-reports-before-r2.md",
+      "sha256": "09bc777e02b9dc69405697bee635e86a8d749db75366931a58bd7ed003a33365"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C186/global-plan-before-r2.md",
+      "sha256": "7dd46b4217da7bf3d88091d1b0ddfcd86612b2850ccbec8486296401a0322af5"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C186/user-actions-before-r2.md",
+      "sha256": "df15c4a825123c3fe7b5642ff5c3367bf346c01df4a693bebf2344b819698d45"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C186/revision1-closure.json",
+      "sha256": "96410091b69d539e45cf7f556f432074c3fcf0388e01565e0c6b42025ce20989"
+    }
+  ],
+  "audit_path": "reviews/archive/RE-C186/reviewer-verification-r1.json",
+  "original_owner_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "a7cc317d7590770e001bb972a2cbeb26d02c9ad47421acd5414bfd51d8e94637",
+    "AUTONOMOUS_RE_REPORTS.md": "09bc777e02b9dc69405697bee635e86a8d749db75366931a58bd7ed003a33365",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "7dd46b4217da7bf3d88091d1b0ddfcd86612b2850ccbec8486296401a0322af5",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "df15c4a825123c3fe7b5642ff5c3367bf346c01df4a693bebf2344b819698d45",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "4fc3f6f9ae6884d2ed061b2c721cda2fbb4c87b68f9d0f378dd14d38db1c0d43",
+    "AUTONOMOUS_RE_STATE.md": "aa711395e0eea9b123e4a4f7bdff9b17bb27f0757d1b22249440ed634134258b",
+    "reviews/workflow-status.json": "169df55d39286cd3169b07e11c2f5f3de60b81bc094bf1cd1308a94d1d139cfd",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74"
+  },
+  "review_path": "reviews/review-RE-C186-r1.md",
+  "recorded_utc": "2026-11-08T08:05:03.009185+00:00"
+}
