@@ -36,7 +36,7 @@
   "missing": [
     "reviews/transitions/RE-C186-r5-to-r6.json (the revision receipt)"
   ],
-  "decision": "two dispatches failed on the same provider quota (same error id) with no reset hint in either error; per policy the run stops here rather than retry-spinning. The cycle remains at r5 with the review pending, and the on-disk review text remains unverified and must not be applied.",
+  "decision": "three dispatches, all `usage_limit_reached` (same error id), the last two failing within 10 s, and no reset hint in either the receipts or the session transcript. The provider block is durable, so the run stops here; the cycle stays at r5 with the review pending and the on-disk review text unverified.",
   "next": "when the provider quota has recovered, run ONE re-dispatch with the preserved assignment (runs/iteration1873-c186/reviewer-assignment.md); no state change is required first and no duplicate dispatch while a reviewer is running",
   "limits": [
     "Infrastructure block only; no measured value changes and no acceptance claim."
@@ -60,6 +60,16 @@
       "error": "The usage limit has been reached (code=usage_limit_reached)",
       "error_id": 528384,
       "artifacts": "none: the session failed before any work"
+    },
+    {
+      "dispatch": "runs/opencode-migration/20261108T094042Z-d87983e4.json",
+      "returncode": 1,
+      "execution_verified": false,
+      "duration_seconds": 9.3,
+      "error": "The usage limit has been reached (code=usage_limit_reached)",
+      "error_id": 528384,
+      "artifacts": "none",
+      "reset_hint": "absent in the receipt and in the session jsonl"
     }
   ]
 }
