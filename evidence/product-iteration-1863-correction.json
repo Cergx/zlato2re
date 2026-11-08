@@ -1,0 +1,27 @@
+{
+  "iteration": 1863,
+  "cycle_id": "RE-C185",
+  "revision": 1,
+  "kind": "correction: a transposed canonical PID in the iteration report body",
+  "recorded_utc": "2026-11-08T07:15:27+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1863
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "supersedes_fields_of": "evidence/product-iteration-1863.json",
+  "corrections": [
+    {
+      "where": "the 1863 report body and the 1863 evidence child block",
+      "recorded": "pid 21653",
+      "correct": 21652,
+      "evidence": "runs/iteration1863-c185/manifest.json child_pid is 21652; the evidence file already carries 21652 because it was read from the manifest",
+      "effect": "the report body keeps its recorded hash; this correction is the authoritative PID",
+      "class": "the same transposition that produced 1074 for 1047 in 1858 — numbers must be read from manifests, never typed"
+    }
+  ],
+  "limits": [
+    "Corrects one number; adds no capability."
+  ],
+  "desktop_required": false
+}

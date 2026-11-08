@@ -1,0 +1,171 @@
+{
+  "iteration": 1863,
+  "cycle_id": "RE-C185",
+  "revision": 1,
+  "kind": "the joined ordinary persistence envelope for the ordered journey: two byte-distinct journey documents, a changed-state Load, the public inactive readout and one offered authored continuation",
+  "recorded_utc": "2026-11-08T07:15:13+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1863
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": "none: 1863 changes no product file. Module floor 146 from 1862 stands. Only the harness and its verifier changed; the verifier's inactive-readout assertion was tightened from a prefix to the full published line after an ablation exposed the weakness.",
+  "measured": {
+    "child": {
+      "pid": 21652,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "directory": "runs/iteration1863-c185",
+      "verifier": "23 checks passed, 0 failures"
+    },
+    "documents": {
+      "E": {
+        "bytes": 978,
+        "sha256_head": "931eff38"
+      },
+      "C0": {
+        "bytes": 1044,
+        "sha256_head": "05d6a292"
+      },
+      "C1": {
+        "bytes": 1044,
+        "sha256_head": "a57e2272"
+      },
+      "OJA": {
+        "bytes": 1428,
+        "sha256_head": "f7b0d3a7"
+      },
+      "OJB": {
+        "bytes": 1428,
+        "sha256_head": "e016df2c"
+      }
+    },
+    "journey_pair": {
+      "OJA": {
+        "orders": [
+          {
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 1,
+            "state_flag": 1
+          }
+        ],
+        "entry": "L2_1_e_L2_2_1"
+      },
+      "OJB": {
+        "orders": [
+          {
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 0,
+            "state_flag": 1
+          }
+        ],
+        "entry": "L2_1_e_L2_2_1"
+      },
+      "distinct_bytes": true,
+      "meaning": "code1/flag1 and code0/flag1 journey documents from the same route ends"
+    },
+    "route": [
+      "dismiss",
+      "save order-free companion",
+      "open/4391/4462/568 (code0/flag1)",
+      "save C0",
+      "open/4391/4443/568 (code1/flag1)",
+      "save C1",
+      "travel L2_1",
+      "speaker P55",
+      "4293 close",
+      "save OJA",
+      "restart",
+      "4391/4462/568",
+      "travel L2_1",
+      "speaker P55",
+      "4293",
+      "save OJB",
+      "restart",
+      "4391/4462/568",
+      "open/4391/4443/568 (live code1/flag1)",
+      "load OJB",
+      "party",
+      "open",
+      "4293",
+      "party",
+      "quit"
+    ],
+    "changed_state_load": {
+      "live_before": {
+        "level": "l2_2_1",
+        "policies": {
+          "L2_1.P143_Zemfira": 1
+        },
+        "flags": {
+          "L2_1.P143_Zemfira": 1
+        }
+      },
+      "installed": {
+        "level": "l2_1",
+        "target": [
+          233,
+          155
+        ],
+        "entry": "L2_1_e_L2_2_1",
+        "policies": {
+          "L2_1.P143_Zemfira": 0
+        },
+        "flags": {
+          "L2_1.P143_Zemfira": 1
+        },
+        "party": null,
+        "owner": null,
+        "policy_result": null,
+        "resumed": true
+      },
+      "document_bytes_untouched": true,
+      "discrimination": "the live orders were code1/flag1, the loaded document is code0/flag1"
+    },
+    "public_inactive_readout": [
+      "roster: unavailable (no packaged party authority at l2_1)",
+      "retained orders (membership unavailable, inactive; NOT an active companion and NOT counted above):",
+      "L2_1.P143_Zemfira: code=0 flag=1 active=no"
+    ],
+    "offered_continuation": {
+      "page": "Page 11654 (L2_1.P55_Korchma_Trader1) republished after the load",
+      "reply": 4293,
+      "output": "Closed the conversation.",
+      "effect": "the orders are unchanged after the continuation"
+    },
+    "restart_boundaries": {
+      "effect": "return to l2_2_1 with cleared orders and entry None",
+      "journey_bytes_kept": true,
+      "note": "restart is the ordinary way back; a companion document cannot load at a journey context (context guard) and the return travel edge has no person at its entry"
+    },
+    "refusals": 0,
+    "ablations": {
+      "result_not_retired_on_the_ordered_journey": {
+        "failures": 1,
+        "failed": [
+          "the_load_retires_the_result_and_adopts_the_path"
+        ]
+      },
+      "unknown_membership_installed_as_an_empty_roster": {
+        "failures": 2,
+        "failed": [
+          "the_load_records_owner_absence_and_unknown_membership",
+          "the_inactive_order_is_read_publicly"
+        ]
+      },
+      "inactive_readout_published_as_active": {
+        "failures": 1,
+        "failed": [
+          "the_inactive_order_is_read_publicly"
+        ]
+      }
+    },
+    "ablation_note": "the inactive-readout ablation first hit the NONCURRENT message (a different literal) and passed; the corrected target changes the membership-unavailable line and fails exactly the_inactive_order_is_read_publicly"
+  },
+  "limits": [
+    "Two journey documents on one route; no return-graph sweep (1864).",
+    "The return travel edge L2_1 -> L2_2_1 exists but has no placed person at its entry, so the ordinary way back in this route is restart, not travel.",
+    "PORT_ONLY; no native world-save/AI/commerce claim; desktop paused."
+  ],
+  "desktop_required": false
+}

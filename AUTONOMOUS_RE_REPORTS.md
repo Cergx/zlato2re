@@ -29,3 +29,23 @@ Iteration 1862 makes stored orders survive the packaged cross-level journey — 
 
 Limits: one route, one destination speaker of the 22 available, no return-graph sweep (1864), no script-owner moves, PORT_ONLY, desktop paused.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1863, "iteration_id": "Iteration1863", "cycle_id": "RE-C185", "started_utc": "2026-11-08T07:08:05.567215+00:00"} -->
+
+<!-- re-report {"iteration": 1863, "iteration_id": "Iteration1863", "cycle_id": "RE-C185", "outcome": "completed", "body_sha256": "182d9fac4382606d15078731bc413257b9ba100a9015f9eb74dca556b7253adc"} -->
+Iteration 1863 joins the ordered journey to an ordinary consumer and proves the Load is discriminating.
+
+**Two journey documents, byte-distinct** (`runs/iteration1863-c185/`, pid 21653, zero refusals): OJA carries `code1/flag1`, OJB carries `code0/flag1`, both bound to the same packaged route ends (`L2_1_e_L2_2_1`, target `(233,155)`). They are earned by two ordinary passes over the same producer: earn, travel, exact speaker, the offered close 4293, save.
+
+**The Load is discriminating, not an echo.** The live state before the final load is `code1/flag1` at `l2_2_1` — a different document's orders and a different level. Loading OJB installs `l2_1`, the target, the entry, `code0/flag1`, owner absence, unknown membership, a retired `policy_result`, and the adopted path; the document's bytes do not move.
+
+**The inactive order is public.** The readout after the load says `roster: unavailable (no packaged party authority at l2_1)` and lists `L2_1.P143_Zemfira: code=0 flag=1 active=no` under `retained orders (membership unavailable, inactive; NOT an active companion and NOT counted above)` — an inactive retained order, not a fabricated companion.
+
+**One offered action continues.** `open` republishes `Page 11654 (L2_1.P55_Korchma_Trader1)` and the authored reply 4293 closes it, with the orders unchanged afterwards.
+
+**The ordinary way back is `restart`, measured rather than assumed**: a companion document cannot load into a journey context (the context guard refuses it), and the `L2_1 → L2_2_1` travel edge exists but has no placed person at its entry, so travel refuses. `restart` returns to `l2_2_1`, clears orders and entry, and keeps the journey bytes.
+
+**Three ablations bite** — 1 (retirement), 2 (unknown membership installed as an empty roster), 1 (inactive line published as counted). The last one first hit the *noncurrent* message, a different literal, and passed; the record states that correction rather than presenting a clean-looking boolean. The verifier's own check was a weak prefix and is now the full published line.
+
+No product file changed; the 146-test floor from 1862 stands. Limits: two documents on one route, no return-graph sweep (1864), PORT_ONLY, desktop paused.
+<!-- /re-report -->
