@@ -1,0 +1,26 @@
+{
+  "iteration": 1865,
+  "cycle_id": "RE-C186",
+  "revision": 1,
+  "kind": "correction: a STATE NEXT rewrite swallowed the RE-C185 close record (self-caught within the same iteration)",
+  "recorded_utc": "2026-11-08T07:54:50+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1865
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "supersedes_fields_of": "evidence/product-iteration-1865.json",
+  "corrections": [
+    {
+      "where": "AUTONOMOUS_RE_STATE.md",
+      "recorded": "the NEXT rewrite used `- Closed-cycle record: **RE-C184 ...` as its cut anchor, so every record line between NEXT and that anchor was deleted",
+      "correct": "the RE-C185 close record was restored verbatim from the previous commit and the count is back to four; the anchor must be chosen before the newest record or the count asserted after every edit",
+      "effect": "no record content is lost; the close-record count assertion caught it in the same minute",
+      "class": "the documented STATE-hazard: anchor-based NEXT rewrites destroy close records"
+    }
+  ],
+  "limits": [
+    "Restores one record; no capability change."
+  ],
+  "desktop_required": false
+}
