@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C186",
+    "reason": "r5 outcome delivered in 1873: populations are declared (31 model fields, seven receivers, seven sink bindings, 14 files per stage) so a field omitted on both sides now fails, continuity names missing boundaries, malformed artifacts are named, both guard tests cover both forms with a valid numeric committed population and prove preservation by red-green, and the joined consumer runs under those predicates at 55/55 with 50 fresh pins per stage and seven retained mutation directories plus six predicate probes",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
