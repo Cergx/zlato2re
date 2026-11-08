@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C182","revision":3,"review_baseline":1848,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C182","revision":4,"review_baseline":1849,"N":2} -->
 
 # Active autonomous RE iteration reports
 
@@ -104,4 +104,24 @@ Iteration 1849 rebuilt the envelope the r3 review asked for, and every correctio
 **Verification 26/26, four ablations all biting:** no fault (3 failures), skipped restoration (1), sink dropped from the child (3), wrong row (1). One hygiene defect was found in my own ablation step — the text-mode restore rewrote LF as CRLF — and it is corrected in the record rather than papered over; the canonical run was regenerated to 26/26.
 
 No product file changed in this iteration, so the module was deliberately not re-run; the 129-test floor from 1848 stands. Limits: the snapshot is the terminal session's declared population, not OS-wide atomicity; one injected failure at one consumed callable is not a fault campaign; PORT_ONLY, read-only, desktop paused.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1850, "iteration_id": "Iteration1850", "cycle_id": "RE-C182", "started_utc": "2026-11-08T03:01:26.946726+00:00"} -->
+
+<!-- re-report {"iteration": 1850, "iteration_id": "Iteration1850", "cycle_id": "RE-C182", "outcome": "completed", "body_sha256": "a4a9bd8de318b398b5d36ea52b2bf320c5e00a373ad0acd4fff8824d6de7d751"} -->
+Iteration 1850 closed the provenance gap the r4 review named: every consumed input is now taken from the producer that actually resolves it, and the sink is proven at its hook bindings rather than at its own raiser.
+
+**Inputs follow the real resolvers.** The launcher imports `resolve_host_path` and `configured_save_slots` instead of hardcoding `../zlato2game/Data`. It records the resolved authoritative root (`C:\re\zlato2game`) and pak dir (`C:\re\zlato2game\Data`), the ten-candidate save population by path and sha256, and the selected save — `slot1.sav`, the unique configured slot whose `BT_INFO` area key is `RL_5`, with match count 1, size and hash. The four consumed PAKs are pinned by resolved path and hash (`sdb` 542847, `items` 4044708, `scripts` 3000694, `levels` 402004345 bytes), as are the actual producers `save_browser.py`, `save_reader.py` and `sdb_text.py`. Forty pins, all non-null, stable across the run.
+
+**Effective environment is recorded with meaning.** `ZLATO2RE_HOST_CONFIG`, `ZLATO2RE_AUTHORITATIVE_ZLATO2`, `ZLATO2RE_PAK_DATA_DIR`, `ATOMIC_CONTROL_CASE` and `CLI_FILES` are each observed unset, with an explicit per-key meaning that the project default resolver applies — so a matching hash is bound to the resolver-selected path, not to a coincidence of a hardcoded string.
+
+**The save bytes are watched, not just decoded.** Eleven watched paths (ten saves plus the absent checkpoint) are hashed at every one of the eighteen command boundaries: every save is present at every boundary and the bytes are identical across the whole run. The run performs no save, and the checkpoint is never written.
+
+**The sink is proven where it matters.** For all seven guarded user32 entries the child asserts the attribute *is* the sink raiser and records the binding map; only then does it call `SetCursorPos` as the control, so the real API is unreachable once identity holds. `identity_checked: true`, `raised: true`, one log line for the control case with the child's PID, and no product attempt.
+
+**The r3 route is reused unchanged and still passes:** eighteen boundaries, all ten `trade-row` pairs unchanged, publishing commands differing, the fault pair observed before `party`, both previews with arming at close 2, exact restoration, five detail blocks joined in order to their prepared rows and descriptions, and the retry equal to the control's last block.
+
+**Verification 32/32. Four ablations all bite:** swapping the selected save for the first candidate (2 failures), dropping the candidate pins (2), dropping the child sink (4), and the wrong-row product mutation (1). Replacements were byte-level so every restore is verified identical, and the canonical run was regenerated to 32/32.
+
+Limits: no product change, so the 129-test floor from 1848 stands and the module was not re-run. The save population is read, never written — scoped non-mutation of those bytes, not persistence evidence. One injected failure at one consumed callable is not a fault campaign. PORT_ONLY, read-only, desktop paused.
 <!-- /re-report -->

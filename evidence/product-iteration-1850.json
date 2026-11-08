@@ -1,0 +1,128 @@
+{
+  "iteration": 1850,
+  "cycle_id": "RE-C182",
+  "revision": 4,
+  "kind": "provenance envelope: every consumed input taken from the actual resolvers, save population and selected save pinned, effective env and unset meaning recorded, sink proven at its HOOK BINDINGS with an identity-first guarded control",
+  "recorded_utc": "2026-11-08T04:20:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1850
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": "none: 1850 changes no product file; the 129-test floor from 1848 stands and the module was deliberately not re-run, as the review directed.",
+  "review_corrections_addressed": [
+    {
+      "correction": "the configured save input is missing from the pins; snapshotting decoded rows does not identify the source bytes",
+      "answer": "the launcher calls the ACTUAL producers — resolve_host_path for the authoritative root and pak dir, configured_save_slots for the candidate population, and the unique RL_5 match for the selected save — and pins all of them: 10 candidate slots each by path and sha256, plus the selected slot1.sav by path, size and sha256 (match count recorded as 1)."
+    },
+    {
+      "correction": "run.py hardcodes ../zlato2game/Data instead of using automation.host_paths, and the effective env is unrecorded",
+      "answer": "the launcher imports resolve_host_path from automation.host_paths and derives both the authoritative root (C:/re/zlato2game) and the pak dir (C:/re/zlato2game/Data); the manifest records env_effective for ZLATO2RE_HOST_CONFIG, ZLATO2RE_AUTHORITATIVE_ZLATO2, ZLATO2RE_PAK_DATA_DIR, ATOMIC_CONTROL_CASE and CLI_FILES, all observed unset, with an explicit per-key meaning that the project default resolver applies."
+    },
+    {
+      "correction": "include the actual producer/decoder sources rather than unrelated tests/docs",
+      "answer": "producer/save_browser.py, producer/save_reader.py and producer/sdb_text.py are pinned by sha256 alongside the 12 product files."
+    },
+    {
+      "correction": "the sink control calls the raiser directly, proving the logger not the hook bindings",
+      "answer": "the child now asserts, for all seven guarded user32 entries (SetForegroundWindow, keybd_event, SendInput, BlockInput, mouse_event, SetCursorPos, SetWindowPos), that the attribute IS the sink raiser, records the binding map, and only then calls SetCursorPos as the control: identity_checked true, raised true. The desktop log holds exactly that one line, for the control case, with the child's PID."
+    },
+    {
+      "correction": "the missing desktop log must not be conflated with a file-existence assertion",
+      "answer": "the check requires exactly one parsed line whose case is the guarded control and whose pid is the child's; it does not claim a separate existence assertion."
+    }
+  ],
+  "measured": {
+    "child": {
+      "pid": 8132,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "directory": "runs/iteration1850-c182-provenance"
+    },
+    "provenance": {
+      "authoritative_root": "C:/re/zlato2game",
+      "pak_dir": "C:/re/zlato2game/Data",
+      "pak_files": {
+        "sdb.pak": 542847,
+        "items.pak": 4044708,
+        "scripts.pak": 3000694,
+        "levels.pak": 402004345
+      },
+      "save_candidates": 10,
+      "selected_save": "slot1.sav",
+      "selected_match_count": 1,
+      "selection_rule": "the unique configured slot whose BT_INFO area key is RL_5",
+      "env_effective": {
+        "ZLATO2RE_HOST_CONFIG": null,
+        "ZLATO2RE_AUTHORITATIVE_ZLATO2": null,
+        "ZLATO2RE_PAK_DATA_DIR": null,
+        "ATOMIC_CONTROL_CASE": null,
+        "CLI_FILES": null
+      },
+      "pins": {
+        "count": 40,
+        "stable": true,
+        "population": {
+          "product": 12,
+          "producer": 3,
+          "config": 2,
+          "packaged": 4,
+          "save_selected": 1,
+          "save_candidates": 10,
+          "harness": 6,
+          "sink": 2
+        }
+      }
+    },
+    "watched": {
+      "count": 11,
+      "saves": 10,
+      "checkpoint": 1,
+      "saves_present_at_every_boundary": true,
+      "bytes_identical_across_all_boundaries": true,
+      "checkpoint_absent": true
+    },
+    "sink": {
+      "guard_installed": true,
+      "guarded_entries": 7,
+      "all_bindings_are_the_raiser": true,
+      "control": {
+        "identity_checked": true,
+        "raised": true,
+        "pid": 8132
+      },
+      "desktop_log_lines": 1,
+      "product_attempts": 0
+    },
+    "verifier": {
+      "path": "runs/iteration1850-c182-provenance/verify.py",
+      "result": "32 checks passed, 0 failures"
+    },
+    "ablations": [
+      {
+        "name": "swap_selected_save",
+        "failures": 2
+      },
+      {
+        "name": "drop_save_candidates",
+        "failures": 2
+      },
+      {
+        "name": "drop_child_sink",
+        "failures": 4
+      },
+      {
+        "name": "wrong_row",
+        "failures": 1
+      }
+    ],
+    "ablation_hygiene": "byte-level replacement against the CRLF run.py so every restore is verified identical; all four report restored_identical true and the canonical run was regenerated to 32/32 afterwards"
+  },
+  "limits": [
+    "No product change; instrumentation and provenance only.",
+    "The watched save population is read, never written: the run performs no save, so this is scoped non-mutation of those bytes, not persistence evidence.",
+    "One injected failure at one consumed callable is not a fault campaign.",
+    "Read-only detail; no merchant identity, stock, price, quantity, purchase, sale or native transaction; PORT_ONLY, desktop paused."
+  ],
+  "desktop_required": false
+}
