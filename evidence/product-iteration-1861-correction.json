@@ -1,0 +1,35 @@
+{
+  "iteration": 1861,
+  "cycle_id": "RE-C184",
+  "revision": 4,
+  "kind": "verifier hardening found by a self-audit while the r4 review is queued",
+  "recorded_utc": "2026-11-08T12:20:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1861
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "supersedes_fields_of": "evidence/product-iteration-1861.json",
+  "corrections": [
+    {
+      "where": "runs/iteration1861-c184-reader/verify.py",
+      "recorded": "the executed-order and retry blocks were guarded by bare `if len(boundaries) > N`, so a degenerate boundary list would skip them and still report 21 passes",
+      "correct": "`the_executed_order_boundary_exists` and `the_retry_block_can_run` now FAIL when the block cannot run",
+      "effect": "the published count is 23 (was 21); no child output changed and no child was re-run"
+    },
+    {
+      "where": "doc_R_is_the_removed_retained_document",
+      "recorded": "a precedence bug (`A and B and C or D`) made the check pass on party_result alone",
+      "correct": "every field is now required (`A and B and C and D`)",
+      "effect": "the check is unchanged in result and now genuinely constrains all four fields"
+    }
+  ],
+  "verification": {
+    "rerun": "verify.py: 23 passed, 0 failed",
+    "child_outputs": "unchanged"
+  },
+  "limits": [
+    "Predicate hardening only; no new capability."
+  ],
+  "desktop_required": false
+}

@@ -23,10 +23,16 @@
       "recorded": "group-2 'incapable-profile coverage' was an open item",
       "correct": "the case is source-present but unreachable on this route: `_checkpoint_profile` needs an earned calculated Hero owner to save a journey document, and every `PlacedTerminalSession` sets `allow_journey = True`, so no ordinary terminal consumer is incapable; the base `PlacedSession` is",
       "effect": "the item cannot be closed by a harness trick; it needs the owner-earning route"
+    },
+    {
+      "where": "runs/iteration1860-c184-retained1/verify.py (and the 1861 verifier)",
+      "recorded": "the guarded retry block could be skipped silently and the verifier would still report a pass",
+      "correct": "a dedicated `the_retry_block_can_run` check now FAILS when the block cannot run, so coverage cannot degrade silently",
+      "effect": "the published count is 53 (was 52): one predicate replaced, one guard added"
     }
   ],
   "verification": {
-    "rerun": "verify.py after the fix: 52 passed, 0 failed",
+    "rerun": "verify.py: 53 passed, 0 failed",
     "child_outputs": "unchanged: no child was re-run"
   },
   "limits": [
