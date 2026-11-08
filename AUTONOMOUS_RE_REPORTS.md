@@ -43,3 +43,23 @@ Iteration 1846 closed the remaining C182 groups by finding and fixing a defect i
 
 Limits: the fix is input hardening plus a read-only route; nothing about merchant identity, stock, price, quantity, transactions or native trade behavior is claimed, and no state changes on any refused command. PORT_ONLY throughout.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1847, "iteration_id": "Iteration1847", "cycle_id": "RE-C182", "started_utc": "2026-11-08T02:15:59.900018+00:00"} -->
+
+<!-- re-report {"iteration": 1847, "iteration_id": "Iteration1847", "cycle_id": "RE-C182", "outcome": "completed", "body_sha256": "187bca41218c38e6276ef65b0f1c0c34f0e0184e91139e55a73bbb8e2e45fedf"} -->
+Iteration 1847 closed the last C182 group: a reached readout fault, exact restoration and an identical retry, on the real consumer.
+
+**The observer binds the class that actually runs.** `python -m replay.placed_terminal` executes a separate `__main__` copy, so a name-only patch binds nothing (the C180 lesson). The harness imports `replay.placed_terminal` once and calls its own `main()`, so the class the command loop instantiates is the class the observer patches; the install row records `same_module: replay.placed_terminal` and `installed: true`.
+
+**The fault exposed a defect, which is the point.** The `trade-row` dispatch caught only `PlacedSessionRefused`, so a real source failure inside the consumed `print_trade_row` escaped `run()` entirely — reproduced first: exit 1, traceback, `ValueError: injected trade-row detail fault`. The boundary now catches `(OSError, ValueError, KeyError, TypeError)` and refuses with `Refused: trade row detail failed: <error>; state unchanged.` The post-close preview print is guarded the same way but reports `Trade preview failed after the close: <error>`, because the close is already applied and claiming otherwise would be a lie.
+
+**Restoration is exact and precedes the retry.** The wrapper puts the original class attribute back *before* it raises; the proof records `restored_is_original: true` with equal object ids, and no `retry` row exists — the wrapper never saw the retry, which is what proves it was uninstalled. The identical retry then prints one complete row, byte-identical to both blocks of a fault-free control run of the unmodified product.
+
+**Verification: 15/15, all from files and proof rows.** Named fault refusal, clean exit with empty stderr, the fault reaching the current preview (person, resource member, 417 rows), installation on the running module, restoration identity, restoration-before-retry, no partial row written, one detail block in the faulted child versus two in the control, retry equal to both control blocks, and no checkpoint written.
+
+**Falsified twice.** Removing the new boundary fails 6 checks (no refusal, no detail, non-clean exit), and keeping the wrapper installed fails 2 (restoration identity and the wrapper-viewed retry). Both artifacts were restored byte-identically, and the accepted run was regenerated afterwards. The verifier itself was hardened first, because a degenerate corpus made it raise instead of reporting — a verifier that cannot report a broken corpus is not a verifier.
+
+**One product test added, 127 → 128:** a patched source failure refuses at the boundary, the session survives and serves the next command.
+
+Limits: read-only detail only; nothing about stock, price, quantity, purchase, sale or native trade is claimed; one injected failure at one consumed callable is not a fault campaign; PORT_ONLY throughout.
+<!-- /re-report -->

@@ -675,10 +675,16 @@ class PlacedTerminalSession(PlacedSession):
                     print('Refused: trade-row needs a 1-based integer ordinal; '
                           'state unchanged.', file=stdout)
                     continue
+                # The detail reads preview state, so a source or state failure
+                # must refuse at this boundary like every other command
+                # instead of escaping the whole loop (the C181 lesson).
                 try:
                     self.print_trade_row(int(parts[1], 10), stdout)
                 except PlacedSessionRefused as exc:
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
+                except (OSError, ValueError, KeyError, TypeError) as exc:
+                    print('Refused: trade row detail failed: %s; state '
+                          'unchanged.' % exc, file=stdout)
                 continue
             if folded == 'party' or folded.startswith('party '):
                 if folded != 'party':
@@ -747,7 +753,14 @@ class PlacedTerminalSession(PlacedSession):
                       % (('; committed ' + writes) if writes else ''),
                       file=stdout)
                 if self.trade_preview is not None:
-                    self.print_trade_preview(stdout, self.trade_preview)
+                    # The close is already applied, so a preview failure is
+                    # reported rather than refused: 'state unchanged' would be
+                    # a lie here.
+                    try:
+                        self.print_trade_preview(stdout, self.trade_preview)
+                    except (OSError, ValueError, KeyError, TypeError) as exc:
+                        print('Trade preview failed after the close: %s' % exc,
+                              file=stdout)
             else:
                 self._print_page(stdout)
 

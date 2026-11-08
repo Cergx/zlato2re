@@ -1,0 +1,94 @@
+{
+  "iteration": 1847,
+  "cycle_id": "RE-C182",
+  "revision": 1,
+  "kind": "reached readout fault at the real trade-row detail callable: escape reproduced, boundary extended, exact restoration before the identical retry",
+  "recorded_utc": "2026-11-08T02:50:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1847
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_terminal.py",
+      "tests/test_placed_terminal.py"
+    ],
+    "defect": "the trade-row dispatch caught only PlacedSessionRefused, so a source failure inside the consumed print_trade_row escaped run() and killed the session",
+    "fix": [
+      "the dispatch now catches (OSError, ValueError, KeyError, TypeError) and refuses with 'Refused: trade row detail failed: <error>; state unchanged.'",
+      "the post-close preview print is guarded and reports 'Trade preview failed after the close: <error>' because the close is already applied"
+    ]
+  },
+  "measured": {
+    "harness": {
+      "directory": "runs/iteration1847-c182-fault",
+      "entry": "child_main.py imports replay.placed_terminal once and calls its own main(), so the observer patches the class the command loop instantiates",
+      "why": "python -m runs a separate __main__ copy, so a name-only patch binds nothing (the C180 lesson)",
+      "observer": "observe/observe_install.py restores the exact original class attribute BEFORE raising and logs install/fault/retry rows"
+    },
+    "reproduction_before_the_fix": {
+      "exit": 1,
+      "stderr": "ValueError: injected trade-row detail fault propagated out of run()",
+      "artifact": "runs/iteration1847-c182-fault/child.err (pre-fix reproduction recorded during the iteration)"
+    },
+    "accepted_run": {
+      "exit": 0,
+      "stderr_bytes": 0,
+      "observed": [
+        "Refused: trade row detail failed: injected trade-row detail fault; state unchanged.",
+        "the identical retry prints the complete row",
+        "Session closed."
+      ],
+      "proof_rows": [
+        "install (same_module replay.placed_terminal)",
+        "installed true",
+        "fault with person L2_1.P55_Korchma_Trader1, resource member scripts\\\\inventory\\\\inv009_armor_trader.inv, rows 417, wrapper_was_installed true, restored_is_original true, equal ids"
+      ],
+      "absent_by_design": "no retry row: the wrapper was already uninstalled, which is what proves restoration preceded the retry"
+    },
+    "control": {
+      "run": "the unmodified product via python -m replay.placed_terminal on the same stdin",
+      "blocks": 2,
+      "faulted_child_blocks": 1,
+      "equality": "the faulted child's single block is byte-identical to both control blocks"
+    },
+    "verifier": {
+      "path": "runs/iteration1847-c182-fault/verify.py",
+      "result": "15 checks passed, 0 failures",
+      "hardening": "the first version raised on a degenerate corpus instead of reporting; it now returns None for a missing block and reports the failure"
+    },
+    "tests": {
+      "command": "python -B -m unittest tests.test_placed_terminal",
+      "result": "Ran 128 tests in 289.298s, OK",
+      "floor_change": "127 -> 128",
+      "new_tests": [
+        "test_trade_row_source_failure_refuses_at_the_boundary"
+      ]
+    },
+    "falsification": {
+      "restored_identical": true,
+      "mutations": [
+        {
+          "name": "drop_detail_boundary",
+          "what": "the new except clause is removed",
+          "failures": 6,
+          "detail": "fault_is_named_once, refusal_is_the_detail_boundary, child_exit_clean, faulted_attempt_printed_no_row, retry_equals_the_fault_free_control, the_refusal_did_not_print_a_partial_row"
+        },
+        {
+          "name": "skip_restoration",
+          "what": "the observer keeps its wrapper instead of restoring",
+          "failures": 2,
+          "detail": "callable_restored_identically, restoration_precedes_the_retry"
+        }
+      ],
+      "artifacts": "mutation-<name>-{child.out,child.err,proof.jsonl,verify.json} plus mutation-summary.json, all retained; the accepted run was regenerated to 15/15 afterwards"
+    }
+  },
+  "limits": [
+    "Read-only detail; no stock, price, quantity, purchase, sale or native trade claim.",
+    "One injected failure at one consumed callable is not a fault campaign.",
+    "PORT_ONLY; desktop remains paused."
+  ],
+  "desktop_required": false
+}

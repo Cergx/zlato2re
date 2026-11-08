@@ -3104,6 +3104,36 @@ else:
         self.assertEqual(text.count('Trade request from '), 2)
         self.assertIn('Session closed.', text)
 
+    def test_trade_row_source_failure_refuses_at_the_boundary(self):
+        """A real source failure refuses instead of escaping the loop."""
+        import io
+        session = PlacedTerminalSession(level='l2_1', target=(233, 155))
+        original = PlacedTerminalSession.print_trade_row
+        calls = {'n': 0}
+
+        def faulty(self, ordinal, stream):
+            calls['n'] += 1
+            calls['preview'] = getattr(self, 'trade_preview', None) is not None
+            raise ValueError('injected trade row fault')
+
+        PlacedTerminalSession.print_trade_row = faulty
+        try:
+            stream = io.StringIO()
+            stdin = io.StringIO('4293\ntrade-row 1\nparty\nquit\n')
+            self.assertEqual(session.run(stdin=stdin, stdout=stream), 0)
+        finally:
+            PlacedTerminalSession.print_trade_row = original
+        self.assertIs(PlacedTerminalSession.print_trade_row, original)
+        text = stream.getvalue()
+        self.assertIn('Refused: trade row detail failed: injected trade row '
+                      'fault; state unchanged.', text)
+        self.assertEqual(calls['n'], 1)
+        # The session survived the failure and served the next command.
+        self.assertIn('Party (PORT_ONLY admitted roster; not native presence):',
+                      text)
+        self.assertIn('Session closed.', text)
+        self.assertTrue(calls['preview'])
+
     def test_trade_preview_cannot_migrate_past_its_close(self):
         """Dismissal, a new page and restart all clear the bound preview."""
         session = PlacedTerminalSession(level='l2_1', target=(233, 155))
