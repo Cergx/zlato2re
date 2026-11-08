@@ -2,17 +2,12 @@
   "schema": 1,
   "active_cycle": "RE-C184",
   "last_transition": {
-    "id": "RE-C184-r2-to-r3",
-    "receipt": "reviews/transitions/RE-C184-r2-to-r3.json",
+    "id": "RE-C184-r3-to-r4",
+    "receipt": "reviews/transitions/RE-C184-r3-to-r4.json",
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C184",
-    "reason": "C184 r3 delivered one coherent discriminating consumer: five byte-distinct documents loaded B->C->D->E->A with exact post-Load joins (model, roster, result, path, unchanged sha256, published readout), the writer fault on the second of three C saves before an identical retry, a selected offered continuation from loaded state, a tampered-copy refusal at the ordinary boundary, and ablations failing the post-Load joins (drop-order 4, flag-reset-on-load 3); the flag-only crash and the writer/reader parity gap are fixed with 142 module tests",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -25,24 +20,25 @@
   ],
   "last_review": {
     "cycle_id": "RE-C184",
-    "revision": 2,
-    "review_path": "reviews/review-RE-C184-r2.md",
-    "receipt": "reviews/transitions/RE-C184-r2-to-r3.json",
-    "disposition": "reviews/archive/RE-C184/revision2-closure.json",
+    "revision": 3,
+    "review_path": "reviews/review-RE-C184-r3.md",
+    "receipt": "reviews/transitions/RE-C184-r3-to-r4.json",
+    "disposition": "reviews/archive/RE-C184/revision3-closure.json",
     "status": "resolved",
     "resolved_by": "default",
     "agent_id": null,
     "decision": "revise_approach",
     "authorized": {
-      "revision": 3,
+      "revision": 4,
       "review_budget": 3,
-      "review_baseline": 1858,
+      "review_baseline": 1859,
       "cycle_hard_max": 10,
       "starts_preserved": [
         1855,
         1856,
         1857,
-        1858
+        1858,
+        1859
       ]
     }
   },

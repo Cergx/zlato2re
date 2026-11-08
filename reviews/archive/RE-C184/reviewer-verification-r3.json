@@ -1,0 +1,691 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C184",
+  "revision": 3,
+  "iteration": 1859,
+  "recorded_utc": "2026-11-08T05:18:07.459438+00:00",
+  "review_path": "reviews/review-RE-C184-r3.md",
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "group_verdicts": {
+    "1": "partial",
+    "2": "partial",
+    "3": "partial",
+    "4": "partial"
+  },
+  "method": "read-only source and retained-artifact inspection; no product execution/tests/build/desktop",
+  "main_child": {
+    "pid": 8012,
+    "exit": 0,
+    "stderr_bytes": 0,
+    "boundaries": 46,
+    "model_fields": 31,
+    "receiver_fields": 7,
+    "watched_paths": 15
+  },
+  "independent": {
+    "pins_current_match": 40,
+    "pins_current_mismatch": [],
+    "documents": {
+      "A": {
+        "bytes": 1044,
+        "sha256": "05d6a292733d6ca22e71c505588554cb7d8f19adfb3841126252b4769e668189",
+        "manifest_equal": true,
+        "boundary_index": 38,
+        "policy_maps_exact": true,
+        "discriminating": true,
+        "committed_exact": true,
+        "roster_exact": true,
+        "party_result_exact": true,
+        "policy_result": {
+          "decision": "FLEE",
+          "decision_limit": "a zero stored order always takes the native branch that sends the flee literal and sets the state flag to 1, independently of the LIFE, the threshold and the referenced object",
+          "decision_supported": true,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 0,
+          "policy_name": "CMD_ALLY_DO_NOT_FIGHT",
+          "readback": "NO_POLICY",
+          "state_flag": 1
+        },
+        "all_files_unchanged": true
+      },
+      "B": {
+        "bytes": 1047,
+        "sha256": "f92e7bff018f9c28fbe5078d6ae3e7a8758c3cd4987a34a144a5e21287ec8a1d",
+        "manifest_equal": true,
+        "boundary_index": 30,
+        "policy_maps_exact": true,
+        "discriminating": true,
+        "committed_exact": true,
+        "roster_exact": true,
+        "party_result_exact": true,
+        "policy_result": {
+          "decision": "FLEE",
+          "decision_limit": "a zero stored order always takes the native branch that sends the flee literal and sets the state flag to 1, independently of the LIFE, the threshold and the referenced object",
+          "decision_supported": true,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 0,
+          "policy_name": "CMD_ALLY_DO_NOT_FIGHT",
+          "readback": "NO_POLICY",
+          "state_flag": 1
+        },
+        "all_files_unchanged": true
+      },
+      "C": {
+        "bytes": 1049,
+        "sha256": "2edd6d91a9d5e35844948d0e7433d4ebb5231d90aa50e3a001c3196bd61985eb",
+        "manifest_equal": true,
+        "boundary_index": 32,
+        "policy_maps_exact": true,
+        "discriminating": true,
+        "committed_exact": true,
+        "roster_exact": true,
+        "party_result_exact": true,
+        "policy_result": {
+          "decision": "FLEE",
+          "decision_limit": "a zero stored order always takes the native branch that sends the flee literal and sets the state flag to 1, independently of the LIFE, the threshold and the referenced object",
+          "decision_supported": true,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 0,
+          "policy_name": "CMD_ALLY_DO_NOT_FIGHT",
+          "readback": "NO_POLICY",
+          "state_flag": 1
+        },
+        "all_files_unchanged": true
+      },
+      "D": {
+        "bytes": 1052,
+        "sha256": "62a569052620de8a656320cc9227209f3246740f4224fd23e988a0744ea809a5",
+        "manifest_equal": true,
+        "boundary_index": 34,
+        "policy_maps_exact": true,
+        "discriminating": true,
+        "committed_exact": true,
+        "roster_exact": true,
+        "party_result_exact": true,
+        "policy_result": {
+          "decision": "FLEE",
+          "decision_limit": "a zero stored order always takes the native branch that sends the flee literal and sets the state flag to 1, independently of the LIFE, the threshold and the referenced object",
+          "decision_supported": true,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 0,
+          "policy_name": "CMD_ALLY_DO_NOT_FIGHT",
+          "readback": "NO_POLICY",
+          "state_flag": 1
+        },
+        "all_files_unchanged": true
+      },
+      "E": {
+        "bytes": 978,
+        "sha256": "931eff38b5af33aae241c13e6c608b8b6e0ed5ab5f9f8a7b266919dcff1b95f3",
+        "manifest_equal": true,
+        "boundary_index": 36,
+        "policy_maps_exact": true,
+        "discriminating": true,
+        "committed_exact": true,
+        "roster_exact": true,
+        "party_result_exact": true,
+        "policy_result": {
+          "decision": "FLEE",
+          "decision_limit": "a zero stored order always takes the native branch that sends the flee literal and sets the state flag to 1, independently of the LIFE, the threshold and the referenced object",
+          "decision_supported": true,
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 0,
+          "policy_name": "CMD_ALLY_DO_NOT_FIGHT",
+          "readback": "NO_POLICY",
+          "state_flag": 1
+        },
+        "all_files_unchanged": true
+      }
+    },
+    "party_reads": [
+      {
+        "index": 31,
+        "equal": {
+          "model": true,
+          "receivers": true,
+          "files": true
+        }
+      },
+      {
+        "index": 33,
+        "equal": {
+          "model": true,
+          "receivers": true,
+          "files": true
+        }
+      },
+      {
+        "index": 35,
+        "equal": {
+          "model": true,
+          "receivers": true,
+          "files": true
+        }
+      },
+      {
+        "index": 37,
+        "equal": {
+          "model": true,
+          "receivers": true,
+          "files": true
+        }
+      },
+      {
+        "index": 39,
+        "equal": {
+          "model": true,
+          "receivers": true,
+          "files": true
+        }
+      },
+      {
+        "index": 43,
+        "equal": {
+          "model": true,
+          "receivers": true,
+          "files": true
+        }
+      }
+    ],
+    "writer_fault": [
+      {
+        "call": 5,
+        "source_exists": true,
+        "target_exists": true,
+        "restored_is_real": true
+      }
+    ],
+    "writer_refusal_pair": {
+      "model": true,
+      "receivers": true,
+      "files": true
+    },
+    "writer_retry_pair": {
+      "model": true,
+      "receivers": false,
+      "files": true
+    },
+    "refusal_pair": {
+      "model": true,
+      "receivers": true,
+      "files": true
+    },
+    "refusal_watched_paths": [
+      "C:\\re\\zlato2game\\Saves\\slot0.sav",
+      "C:\\re\\zlato2game\\Saves\\slot1.sav",
+      "C:\\re\\zlato2game\\Saves\\slot2.sav",
+      "C:\\re\\zlato2game\\Saves\\slot3.sav",
+      "C:\\re\\zlato2game\\Saves\\slot4.sav",
+      "C:\\re\\zlato2game\\Saves\\slot5.sav",
+      "C:\\re\\zlato2game\\Saves\\slot6.sav",
+      "C:\\re\\zlato2game\\Saves\\slot7.sav",
+      "C:\\re\\zlato2game\\Saves\\slot8.sav",
+      "C:\\re\\zlato2game\\Saves\\slot9.sav",
+      "C:\\re\\zlato2re\\runs\\iteration1859-c184-consumer\\doc-A.json",
+      "C:\\re\\zlato2re\\runs\\iteration1859-c184-consumer\\doc-B.json",
+      "C:\\re\\zlato2re\\runs\\iteration1859-c184-consumer\\doc-C.json",
+      "C:\\re\\zlato2re\\runs\\iteration1859-c184-consumer\\doc-D.json",
+      "C:\\re\\zlato2re\\runs\\iteration1859-c184-consumer\\doc-E.json",
+      "C:\\re\\zlato2re\\runs\\iteration1859-c184-consumer\\doc-T.json"
+    ],
+    "main_desktop_lines": 1,
+    "refusal_desktop_rows": [
+      {
+        "event": "desktop_sink_attempt",
+        "pid": 21784,
+        "case": "guarded_entry_control",
+        "caller": {
+          "file": "C:\\re\\zlato2re\\runs\\iteration1859-c184-consumer\\observe\\sitecustomize.py",
+          "function": "<module>",
+          "line": 58
+        }
+      },
+      {
+        "event": "desktop_sink_attempt",
+        "pid": 19488,
+        "case": "guarded_entry_control",
+        "caller": {
+          "file": "C:\\re\\zlato2re\\runs\\iteration1859-c184-consumer\\observe\\sitecustomize.py",
+          "function": "<module>",
+          "line": 58
+        }
+      }
+    ]
+  },
+  "current_declared_pin_hashes": {
+    "product/replay/placed_terminal.py": "472602796d14c9b7320be23f02d1f106f9105833586799f4795e379815c6ddac",
+    "product/replay/placed_session.py": "659ee406360f9995c287e18a8906a47316a8777275a7da8b81f72d276d3207e2",
+    "product/replay/placed_checkpoint.py": "53dcb94f7c0e752424371867a76b77a0ff5c346cd208e39500423846599c165a",
+    "product/replay/placed_dialogue.py": "f7b5f0205826cad090e34dc8459583c75d40dc63d11ba7729fa103b5f3d6c234",
+    "product/replay/dialogue_entry.py": "37299be555d4787d9d9fa5af1041d440cbeec320cca87d4106fdb3e50114d204",
+    "product/replay/cs_dialogue.py": "6e81579fd0a3b5fe5a5da1d91f169336a6a20838f0f5dbbd2fcc1d9590725ede",
+    "product/replay/pak_reader.py": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+    "product/replay/item_catalog.py": "ae79117f54725e21c7e042d5e098ef4929271eaa532329f4d01b57c5bf5f162a",
+    "product/replay/inventory.py": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4",
+    "product/replay/ui_panel.py": "e24e3d1260d8c559a21817d91fe6be66cb9332afaaae740fdd29cfa4b6954dc8",
+    "product/replay/travel.py": "fb77fed9aa8aa306f2d8a765232250510ea4e4a5612507ccc08330d5132cfafd",
+    "product/replay/host_data.py": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+    "producer/replay/save_browser.py": "72bb9a7916484ae910658529c73d77f26a35a07180455d5ab1b140e0b201f790",
+    "producer/replay/save_reader.py": "f68ba5d761fb785b88404602e8dbfff4cae6f81c590cb77b34ec2104412c5cf2",
+    "producer/replay/sdb_text.py": "baa13db0a958005ccecf2b845dbd232122e5cbb9164134d67ca1b48879cf6023",
+    "config/local/host.json": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+    "config/automation/host_paths.py": "9e28a383d698bc2e56a7a80a6702cdd54bb062566f42d7d4bffaf88c6d7b0c5f",
+    "packaged/sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "packaged/items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+    "packaged/scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "packaged/levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+    "save/selected/slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+    "save/candidate/slot0.sav": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+    "save/candidate/slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+    "save/candidate/slot2.sav": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+    "save/candidate/slot3.sav": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+    "save/candidate/slot4.sav": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026",
+    "save/candidate/slot5.sav": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027",
+    "save/candidate/slot6.sav": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811",
+    "save/candidate/slot7.sav": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810",
+    "save/candidate/slot8.sav": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168",
+    "save/candidate/slot9.sav": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60",
+    "harness/run.py": "31e32d52a78f303efca24cff9bb98ef7d9c7065c2d0704e638ab5d1b202baa42",
+    "harness/child_main.py": "5cd3fdc09e25e87302f3984734d3be56a890c45387988af81b163c85e84cdee0",
+    "harness/observe/observe_install.py": "12e4ac1daafab96b6e333250e0eb45af8337026cc0deb2befe6b887230e7d0ae",
+    "harness/observe/sitecustomize.py": "9b308544dcd829eb9836d284a4fdb3592950c36f89dfdd90a61463de4fc595e9",
+    "harness/verify.py": "118fc17eef0415ee3f281bf2679734303486503faa78c84adb8a8eb04b8e3161",
+    "harness/stdin.txt": "83d42568d91812b211ae1e00c14e5efc6a620a5ce8d1f46ec304b9f39dce50d1",
+    "sink/iteration1727-c163-atomic/sitecustomize.py": "75c015dcaa9aba260544a9ed00a432389114706e1725855b810f703b7246b7f0",
+    "sink/iteration1682-c154/sitecustomize.py": "4a58f533d074a4f8ebba20c94d3db2266f4a6bc86671deb0795f162269cd8c4d"
+  },
+  "retained_verifier": {
+    "passed": 62,
+    "failures": 0,
+    "failed": [],
+    "checks": [
+      {
+        "check": "numeric_exit_is_zero",
+        "passed": true,
+        "detail": "0"
+      },
+      {
+        "check": "child_stderr_is_empty",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "child_sink_bound_and_controlled",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "sink_log_holds_only_the_control",
+        "passed": true,
+        "detail": "lines=1"
+      },
+      {
+        "check": "finite_source_population_pinned",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "document_A_matches_its_measured_state",
+        "passed": true,
+        "detail": "{\"orders\": [{\"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 0, \"state_flag\": 1}], \"party\": [\"L2_1.P143_Zemfira\"], \"party_result\": null}"
+      },
+      {
+        "check": "document_A_was_written",
+        "passed": true,
+        "detail": "bytes=1044"
+      },
+      {
+        "check": "document_B_matches_its_measured_state",
+        "passed": true,
+        "detail": "{\"orders\": [{\"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"state_flag\": null}], \"party\": [\"L2_1.P143_Zemfira\"], \"party_result\": null}"
+      },
+      {
+        "check": "document_B_was_written",
+        "passed": true,
+        "detail": "bytes=1047"
+      },
+      {
+        "check": "document_C_matches_its_measured_state",
+        "passed": true,
+        "detail": "{\"orders\": [{\"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 0, \"state_flag\": 1}], \"party\": [], \"party_result\": 3.0}"
+      },
+      {
+        "check": "document_C_was_written",
+        "passed": true,
+        "detail": "bytes=1049"
+      },
+      {
+        "check": "document_D_matches_its_measured_state",
+        "passed": true,
+        "detail": "{\"orders\": [{\"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"state_flag\": null}], \"party\": [], \"party_result\": 3.0}"
+      },
+      {
+        "check": "document_D_was_written",
+        "passed": true,
+        "detail": "bytes=1052"
+      },
+      {
+        "check": "document_E_matches_its_measured_state",
+        "passed": true,
+        "detail": "{\"orders\": [], \"party\": [\"L2_1.P143_Zemfira\"], \"party_result\": null}"
+      },
+      {
+        "check": "document_E_was_written",
+        "passed": true,
+        "detail": "bytes=978"
+      },
+      {
+        "check": "all_five_documents_are_byte_distinct",
+        "passed": true,
+        "detail": "digests=['05d6a292733d6ca22e71c505588554cb7d8f19adfb3841126252b4769e668189', 'f92e7bff018f9c28fbe5078d6ae3e7a8758c3cd4987a34a144a5e21287ec8a1d', '2edd6d91a9d5e35844948d0e7433d4ebb5231d90aa50e3a001c3196bd61985eb', '62a569052620de8a656320cc9227209f3246740f4224fd23e988a0744ea809a5', '931eff38b5af33aae241c13e6c608b8b6e0ed5ab5f9f8a7b266919dcff1b95f3']"
+      },
+      {
+        "check": "the_order_free_document_is_empty",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "both_code1_documents_carry_an_absent_flag",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "both_code0_documents_carry_an_explicit_flag",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "the_roster_differs_between_current_and_removed_documents",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "the_fault_reached_the_atomic_replace",
+        "passed": true,
+        "detail": "{\"call\": 5, \"restored_is_real\": true, \"source_exists\": true, \"target_exists\": true}"
+      },
+      {
+        "check": "the_refusal_is_named_once",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "no_temporary_file_was_left_behind",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "three_distinct_C_save_attempts_were_run",
+        "passed": true,
+        "detail": "indices=[15, 16, 17]"
+      },
+      {
+        "check": "the_faulting_save_changed_nothing",
+        "passed": true,
+        "detail": "the refusal pair is identical"
+      },
+      {
+        "check": "the_retry_reproduced_the_same_document",
+        "passed": true,
+        "detail": "the retry wrote the identical C bytes"
+      },
+      {
+        "check": "load_B_is_in_the_route",
+        "passed": true,
+        "detail": "index=30"
+      },
+      {
+        "check": "load_B_installs_the_exact_stored_state",
+        "passed": true,
+        "detail": "model={'flags': {}, 'policies': {'L2_1.P143_Zemfira': 1}} expected={'policies': {'L2_1.P143_Zemfira': 1}, 'flags': {}}"
+      },
+      {
+        "check": "load_B_installs_the_exact_roster_and_result",
+        "passed": true,
+        "detail": "party={'members': ['L2_1.P143_Zemfira'], 'size': 2} result=None"
+      },
+      {
+        "check": "load_B_resolves_the_loaded_path",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "load_B_leaves_the_document_bytes_untouched",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "load_B_publishes_its_exact_order_line",
+        "passed": true,
+        "detail": "readout not found in the party block"
+      },
+      {
+        "check": "load_C_is_in_the_route",
+        "passed": true,
+        "detail": "index=32"
+      },
+      {
+        "check": "load_C_installs_the_exact_stored_state",
+        "passed": true,
+        "detail": "model={'flags': {'L2_1.P143_Zemfira': 1}, 'policies': {'L2_1.P143_Zemfira': 0}} expected={'policies': {'L2_1.P143_Zemfira': 0}, 'flags': {'L2_1.P143_Zemfira': 1}}"
+      },
+      {
+        "check": "load_C_installs_the_exact_roster_and_result",
+        "passed": true,
+        "detail": "party={'members': [], 'size': 1} result=3.0"
+      },
+      {
+        "check": "load_C_resolves_the_loaded_path",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "load_C_leaves_the_document_bytes_untouched",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "load_C_publishes_the_noncurrent_diagnostic",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "load_D_is_in_the_route",
+        "passed": true,
+        "detail": "index=34"
+      },
+      {
+        "check": "load_D_installs_the_exact_stored_state",
+        "passed": true,
+        "detail": "model={'flags': {}, 'policies': {'L2_1.P143_Zemfira': 1}} expected={'policies': {'L2_1.P143_Zemfira': 1}, 'flags': {}}"
+      },
+      {
+        "check": "load_D_installs_the_exact_roster_and_result",
+        "passed": true,
+        "detail": "party={'members': [], 'size': 1} result=3.0"
+      },
+      {
+        "check": "load_D_resolves_the_loaded_path",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "load_D_leaves_the_document_bytes_untouched",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "load_D_publishes_the_noncurrent_diagnostic",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "load_E_is_in_the_route",
+        "passed": true,
+        "detail": "index=36"
+      },
+      {
+        "check": "load_E_installs_the_exact_stored_state",
+        "passed": true,
+        "detail": "model={'flags': {}, 'policies': {}} expected={'policies': {}, 'flags': {}}"
+      },
+      {
+        "check": "load_E_installs_the_exact_roster_and_result",
+        "passed": true,
+        "detail": "party={'members': ['L2_1.P143_Zemfira'], 'size': 2} result=None"
+      },
+      {
+        "check": "load_E_resolves_the_loaded_path",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "load_E_leaves_the_document_bytes_untouched",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "load_E_publishes_an_all_absent_order_line",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "load_A_is_in_the_route",
+        "passed": true,
+        "detail": "index=38"
+      },
+      {
+        "check": "load_A_installs_the_exact_stored_state",
+        "passed": true,
+        "detail": "model={'flags': {'L2_1.P143_Zemfira': 1}, 'policies': {'L2_1.P143_Zemfira': 0}} expected={'policies': {'L2_1.P143_Zemfira': 0}, 'flags': {'L2_1.P143_Zemfira': 1}}"
+      },
+      {
+        "check": "load_A_installs_the_exact_roster_and_result",
+        "passed": true,
+        "detail": "party={'members': ['L2_1.P143_Zemfira'], 'size': 2} result=None"
+      },
+      {
+        "check": "load_A_resolves_the_loaded_path",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "load_A_leaves_the_document_bytes_untouched",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "load_A_publishes_its_exact_order_line",
+        "passed": true,
+        "detail": "readout not found in the party block"
+      },
+      {
+        "check": "a_loaded_session_offers_and_accepts_a_reply",
+        "passed": true,
+        "detail": "exactly the writer refusal is present; 4391 was accepted after the load"
+      },
+      {
+        "check": "the_continuation_published_a_page",
+        "passed": true,
+        "detail": "open published the entry page and the selected reply published the orders page"
+      },
+      {
+        "check": "the_refusal_child_succeeded",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "the_tampered_document_is_refused_at_the_ordinary_boundary",
+        "passed": true,
+        "detail": "the refusal names the non-member and keeps the state"
+      },
+      {
+        "check": "the_refused_load_installed_nothing",
+        "passed": true,
+        "detail": "the fresh child still holds no orders after the refused load"
+      },
+      {
+        "check": "the_tampering_was_a_copy",
+        "passed": true,
+        "detail": "doc-D itself is untouched"
+      }
+    ]
+  },
+  "retained_mutations": {
+    "mutations": [
+      {
+        "name": "drop_order_on_save",
+        "verify": {
+          "passed": 45,
+          "failures": 11,
+          "failed": [
+            "document_A_matches_its_measured_state",
+            "document_B_matches_its_measured_state",
+            "document_C_matches_its_measured_state",
+            "document_D_matches_its_measured_state",
+            "all_five_documents_are_byte_distinct",
+            "both_code0_documents_carry_an_explicit_flag",
+            "the_retry_reproduced_the_same_document",
+            "load_B_publishes_its_exact_order_line",
+            "load_C_publishes_the_noncurrent_diagnostic",
+            "load_D_publishes_the_noncurrent_diagnostic",
+            "load_A_publishes_its_exact_order_line"
+          ]
+        },
+        "restored_identical": true
+      },
+      {
+        "name": "flag_reset_on_save",
+        "verify": {
+          "passed": 47,
+          "failures": 9,
+          "failed": [
+            "document_A_matches_its_measured_state",
+            "document_B_matches_its_measured_state",
+            "document_C_matches_its_measured_state",
+            "document_D_matches_its_measured_state",
+            "both_code1_documents_carry_an_absent_flag",
+            "both_code0_documents_carry_an_explicit_flag",
+            "the_retry_reproduced_the_same_document",
+            "load_B_publishes_its_exact_order_line",
+            "load_A_publishes_its_exact_order_line"
+          ]
+        },
+        "restored_identical": true
+      },
+      {
+        "name": "flag_reset_on_load",
+        "verify": {
+          "passed": 53,
+          "failures": 3,
+          "failed": [
+            "load_C_installs_the_exact_stored_state",
+            "load_A_installs_the_exact_stored_state",
+            "load_A_publishes_its_exact_order_line"
+          ]
+        },
+        "restored_identical": true
+      }
+    ]
+  },
+  "retained1_counterexample": {
+    "input": "runs/iteration1820-c176-complete-pairs/child.in:11-16",
+    "output": "runs/iteration1820-c176-complete-pairs/child.out:82",
+    "route": "code0/flag1 -> 568 -> open -> 4391 -> 4443 -> code1/flag1",
+    "current_offer": "runs/iteration1859-c184-consumer/child.out:174-187",
+    "source": "replay/party.py:244-248,256-272,367-369"
+  },
+  "source_identified_unreproduced": [
+    "Save validates admitted order identities but not exact admitted-or-empty roster, unlike decode_companion_checkpoint599-603."
+  ],
+  "limits": [
+    "No full original acceptance; stale policy_result observed after B/D/E.",
+    "No fresh resume selected continuation or same-child Load recovery.",
+    "Writer retry has unchanged bytes; current refusal does not watch doc-T.",
+    "Environment is launcher-observed; resource/save post pins cached; direct party producer/refusal launcher absent from pin population.",
+    "Mutation manifests/verifier results retained, not raw mutated streams/proof.",
+    "PORT_ONLY; no native/GUI/OS-wide/performance claim."
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "iteration": 1859,
+  "cycle_id": "RE-C184",
+  "revision": 3,
+  "kind": "corrections after the r3 review: a reproduced stale-result defect, a false vocabulary claim, and three overstated or unwitnessed claims",
+  "recorded_utc": "2026-11-08T09:55:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1859
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "supersedes_fields_of": "evidence/product-iteration-1859.json",
+  "corrections": [
+    {
+      "field": "the plan-vocabulary finding (1859)",
+      "recorded": "no authored route produces code1 WITH an explicit flag; the two code1 documents differ only by roster",
+      "correct": "FALSE. The retained-flag route exists: order code0/flag1 first (4391/4462/568), then open -> 4391 -> 4443 stores policies {1} with flags {1}. Reproduced in-process on 2026-11-08; the accepted C176 raw run runs/iteration1820-c176-complete-pairs/child.in uses the same shape.",
+      "why_i_was_wrong": "I tried 4443 from the initial entry (where no flag exists yet) and 4462 -> 4443 immediately (not offered on the acknowledgement page); the flag survives only when an earlier code0 order wrote it.",
+      "effect": "the retained1 document is missing from 1859 and must be earned in 1860; the 'flag-only' fix stays valid but does not substitute for it"
+    },
+    {
+      "field": "the whole-state coherence claim (1859)",
+      "recorded": "each post-Load join installs exactly the document's policies/flags, roster and party_result",
+      "correct": "TRUE for those fields but INCOMPLETE and defective: resume installs the maps without clearing policy_result, so after loading B over a live code0/flag1 session the old code0 result with decision FLEE survives, and it survives loading the order-free document E too",
+      "evidence": "reproduced in-process: live 4391/4462/568 gives result code 0; after resume(doc-B.json) the stored map is code1/absent while policy_result still reports code 0 decision FLEE; after resume(doc-E.json) the maps are empty and the result is still code 0; the reviewer read the same staleness at proof.jsonl boundaries 30->31 and 36->37",
+      "effect": "a real product defect; the 1859 verifier never checked policy_result"
+    },
+    {
+      "field": "writer/reader roster parity",
+      "recorded": "save applies the reader's domain and coherence checks",
+      "correct": "INCOMPLETE: save checks order persons against the admitted members but never requires the saved roster itself to be the admitted roster or empty, while the decoder enforces exactly that. Source-identified by the reviewer and confirmed by reading save/resume.",
+      "reachability": "not reachable in the current authored population: l2_2_1 is the only companion level with an admitted member and it has exactly one, so no partial roster can be coherent; the asymmetry is real but its consequence is bounded",
+      "effect": "fix in 1860 with a forged-roster test rather than claiming a reachable defect"
+    },
+    {
+      "field": "the writer retry (1858 and 1859)",
+      "recorded": "the identical retry proves a non-vacuous publication",
+      "correct": "OVERSTATED: the retry writes bytes identical to the already-published document, so it does not prove a new version was published",
+      "effect": "1860 must make the retry change live state and publish different bytes"
+    },
+    {
+      "field": "the refusal observation",
+      "recorded": "the tampered copy is refused with its file unchanged",
+      "correct": "UNWITNESSED at that boundary: doc-T.json is not among the refusal observer's watched paths, and the refusal child appends a second control row to the same sink log",
+      "effect": "1860 must watch every checkpoint path it names and keep one sink row per run"
+    }
+  ],
+  "limits": [
+    "These are corrections and one reproduced defect; no new positive capability is claimed."
+  ],
+  "desktop_required": false
+}

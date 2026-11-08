@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "kind": "superseded_plan_revision",
+  "cycle_id": "RE-C184",
+  "revision": 3,
+  "successor_revision": 4,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "preserved_iterations": [
+    1855,
+    1856,
+    1857,
+    1858,
+    1859
+  ],
+  "iteration_range": [
+    1855,
+    1859
+  ],
+  "outcomes": {
+    "1855": "completed",
+    "1856": "completed",
+    "1857": "completed",
+    "1858": "completed",
+    "1859": "completed"
+  },
+  "cycle_started_iterations": 5,
+  "old_interval_starts_consumed": 1,
+  "old_review_baseline": 1858,
+  "old_N": 3,
+  "baseline_iteration": 1854,
+  "review_baseline": 1859,
+  "next_N": 3,
+  "review_path": "reviews/review-RE-C184-r3.md",
+  "reason": "Discriminating stored-map Loads delivered, but observed stale policy_result, false retained1 absence, missing fresh selected continuation and joined Load recovery materially invalidate achieved acceptance.",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C184/task-plan-r3.md",
+      "sha256": "57dfb4556c0f1c205b2db56689c0270396cc46ad11c8cb90e6f81a7238a31524"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C184/iteration-reports-before-r4.md",
+      "sha256": "a53d55c40bb4064bd27e0b43b7e56e537da651a47a4d2a06e9a7550c415ab73a"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "recorded_utc": "2026-11-08T05:18:07.459438+00:00"
+}
