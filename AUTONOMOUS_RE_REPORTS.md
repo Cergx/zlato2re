@@ -1,14 +1,14 @@
-<!-- re-reports {"cycle_id":"RE-C186","revision":4,"review_baseline":1870,"N":2} -->
+<!-- re-reports {"cycle_id":"RE-C186","revision":5,"review_baseline":1872,"N":2} -->
 
 # Active autonomous RE iteration reports
 
-RE-C186r4/G4/N2; original baseline1864/review1870. SAME original return-journey outcome stays OPEN: SIX starts1865–1870 preserved below, five COMPLETED and1870 PARTIAL; cycle6/10, old interval1/1, four ceiling starts remain. After verified revise: interval0/2, next1871/review by1872. Groups1/3 remain supported for the earlier route/two edges;2/4 partial.1870 adds ordinary reader-point and empty-committed gates but no new behavioral tests/docs/current-tree joined run or observation-envelope upgrade.1871 writer/contracts →1872 DISTINCT reader/full joined consumer, not a detached hash/count/fault finalizer.
+RE-C186r5/G4/N2; original baseline1864/review1872. SAME original return-journey outcome stays OPEN: EIGHT starts1865–1872 preserved below, seven COMPLETED and1870 PARTIAL; cycle8/10, old interval2/2, TWO ceiling starts remain. After verified revise: interval0/2, next1873/review by1874 or earlier achieved outcome. Groups1/3 supported for the current bounded route/two edges;2/4 partial.1871 adds two guard tests/README;1872 joins writer12196/reader15216, actual complete immediate pairs and raw47-entry pins, but BOTH-form full guard preservation and exact declared/degenerate/control observing assertions remain incomplete.48/48 is retained, not assurance for omitted predicates.
 
-C185 remains CLOSED COMPLETED r1; all1862–1864 starts/reports preserved under reviews/archive/RE-C185/. Its old return-refusal claim was unestablished and refuted by1865. Preserve all corrections and canonical bodies below; r3 plan/pre-r4 reports/global/user snapshots plus revision3 disposition/audit are under reviews/archive/RE-C186/; prior archives unchanged. This is a superseded PLAN REVISION, not a cycle close/reporting event.
+C185 remains CLOSED COMPLETED r1; all1862–1864 starts/reports preserved under reviews/archive/RE-C185/. Its old return-refusal claim was unestablished and refuted by1865. Preserve all corrections and canonical bodies below; r4 plan/pre-r5 reports/global/user snapshots plus revision4 disposition/audit are under reviews/archive/RE-C186/; prior archives unchanged. This is a superseded PLAN REVISION, not a cycle close/reporting event.
 
-Parent verifies authentic strategist bridge and ready reviews/transitions/RE-C186-r3-to-r4.json with verify-revision, aligns default-owned compact sole STATE/NEXT preserving Iteration1870/history/close records/lessons/all SIX starts (1870 PARTIAL), then revise. Never activate/verify-transition, reset active reports, rename C186 or dispatch a C186 reporter. Begin BEFORE substantive work. Canonical start/report blocks below remain VERBATIM; no RE starts in this metadata.
+Parent verifies authentic strategist bridge and ready reviews/transitions/RE-C186-r4-to-r5.json with verify-revision, aligns default-owned compact sole STATE/NEXT preserving Iteration1872/history/close records/lessons/all EIGHT starts (1870 PARTIAL), then revise. Never activate/verify-transition, reset active reports, rename C186 or dispatch a C186 reporter. Begin BEFORE substantive work. Canonical start/report blocks below remain VERBATIM; no RE starts in this metadata. At10 starts only honest closure/reselection, no extension.
 
-BACKGROUND ONLY; desktop terminally paused. No Tk/Tcl/game/DXWnd/focus/input/capture/native-memory/debugger/audio/retry/new driver. Mode/STOP/pause/owner/roles/standing authorization unchanged; only operator clears STOP. All deferred verdicts unchanged; no new removal/reunion persistence subsystem, C179 commerce hunt or count/hash/fault/quota finalizer. Whole project incomplete; no native world-save/AI/GUI/commerce/parity; optimization UNMEASURED. No user-only prerequisite; optional UA-C023-ATTACH deferred, UA-OMO-VERSION fulfilled.
+BACKGROUND ONLY; desktop terminally paused. No Tk/Tcl/game/DXWnd/focus/input/capture/native-memory/debugger/audio/retry/new driver. Mode/STOP/pause/owner/roles/standing authorization unchanged; only operator clears STOP. All deferred verdicts unchanged; no new removal/reunion persistence subsystem, C179 commerce hunt or detached count/hash/fault/quota finalizer. Whole project incomplete; no native world-save/AI/GUI/commerce/parity; optimization UNMEASURED. No user-only prerequisite; optional UA-C023-ATTACH deferred, UA-OMO-VERSION fulfilled.
 
 <!-- re-start {"iteration": 1865, "iteration_id": "Iteration1865", "cycle_id": "RE-C186", "started_utc": "2026-11-08T07:36:15.033083+00:00"} -->
 
@@ -144,4 +144,22 @@ Iteration 1872 completes the joined distinct-reader route under the repaired obs
 Verifier **48/48**. Seven ablations bite with named failures: fault on an existing target 6, binding not restored 1, reader fault never fires 5, returned install removed 2, a party read changing a model field 3 (the writer read pair and both reader read pairs), a reader boundary dropping its receivers 4, a cached pin snapshot 2.
 
 No product change; floor 150 stands. PORT_ONLY; desktop paused; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1873, "iteration_id": "Iteration1873", "cycle_id": "RE-C186", "started_utc": "2026-11-08T09:19:43.522831+00:00"} -->
+
+<!-- re-report {"iteration": 1873, "iteration_id": "Iteration1873", "cycle_id": "RE-C186", "outcome": "completed", "body_sha256": "633c79bf403eaad049d6d933b2e45cd9f7aee49f148408387a00d548d7eefc56"} -->
+Iteration 1873 makes the populations **declared** rather than self-consistent, strengthens both guard tests, and runs the joined consumer under those predicates.
+
+**Declared predicates.** `checks.py` now carries the contract: 31 model fields, seven receiver identities, the seven guarded user32 names, and 14 file entries per stage. A boundary must equal the **declaration**, so a field omitted on **both** sides fails; the writer declares its own watched set including the checkpoint it samples, and the reader declares the watched set it actually passes. Continuity joins the boundaries: indices must be consecutive and every command must be the next scripted line; a final `party` boundary is **named** as having no successor instead of being dropped; malformed artifacts are reported by name. The predicate module and the probe script are pinned, so the decisive logic is inside the declared identity: **50 entries per stage**.
+
+**Guard tests strengthened, not replaced.** Both ordered forms are covered with a **valid numeric** committed population (`{'L2_1.P143_Zemfira': 1.0, 'Hero': 2.0}` — the shape the shared decoder accepts, so only the whole-population guard can refuse it), symmetric wrong-point documents, full live-state preservation (level, target, entry, party, policy, path, resumed, result, committed), untouched earned files, and legitimate acceptance afterwards. Red-green: removing the point binding fails the first test (1 failure), removing all three committed guards fails the second (1 failure), and both files were restored byte-identically. Suite **150 OK in 361.45 s**.
+
+**Joined consumer under exact observation.** Writer pid 7324 and reader pid 5356, 50 pins each with raw pre/post map equality (not a boolean), both recovery edges, both sink identity maps, the identity-first positive control, the armed fault target equalling the target that faulted, and `READER_FAULT_AT` equalling the consumed call. Verifier **55/55**.
+
+**Ablations:** a model field omitted on both sides 3, a malformed proof line 1 (`writer proof`, named), a missing middle boundary 1, a dropped final marker 1, fault on an existing target 6, a party read changing a model field 3, a cached snapshot 2. Six direct predicate probes confirm the named failures the route cannot reach — including the final-party case.
+
+Three of my own anchor slips are recorded, and the malformed-artifact path is fixed to name the failure instead of raising.
+
+PORT_ONLY; desktop paused; optimization UNMEASURED.
 <!-- /re-report -->

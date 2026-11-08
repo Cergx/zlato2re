@@ -3906,50 +3906,109 @@ else:
             with self.assertRaises(PlacedSessionRefused):
                 PlacedTerminalSession(level='l2_2_1', target=(110, 63)).resume(bad_target)
 
+    def _live_ordered_state(self, session):
+        return (session.level, tuple(session.target), dict(session.entry_point or {}),
+                session.party_json(), session.policy_state.stored(),
+                session.checkpoint_path, session.resumed, session.policy_result,
+                dict(session.committed))
+
     def test_an_ordered_reader_refuses_a_document_at_another_profiles_point(self):
         import json as _json
         import tempfile
 
         with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
-            session, path, document = self._earned_ordered_journey(base)
-            # A valid-source document at the WRONG profile context: real l2_1
-            # resource hashes and identity, relabelled to the returned profile
-            # with the admitted roster. The writer never writes this combination.
-            forged = _json.loads(_json.dumps(document))
-            forged['schema'] = 7
-            forged['profile'] = 'calculated-placed-hero-ordered-return-closed-progress-v3'
-            forged['party'] = ['L2_1.P143_Zemfira']
-            target = os.path.join(base, 'wrong-point.json')
-            pathlib.Path(target).write_text(_json.dumps(forged), encoding='utf-8')
-            with self.assertRaises(PlacedSessionRefused) as caught:
-                PlacedTerminalSession(level='l2_2_1', target=(110, 63)).resume(target)
-            self.assertIn('bound to l2_2_1 at [110, 63] in RL_5',
-                          str(caught.exception))
-            self.assertIn('not l2_1 at [233, 155] in RL_5', str(caught.exception))
-            # The genuine destination journey still resumes at its own point.
+            session, journey_path, document = self._earned_ordered_journey(base)
+            journey_bytes = pathlib.Path(journey_path).read_bytes()
+            returned = self._earned_ordered_return(base, name='ret.json')[2]
+
+            # 1) a schema-7 (returned) document carrying the JOURNEY identity.
+            forged_return = _json.loads(_json.dumps(document))
+            forged_return['schema'] = 7
+            forged_return['profile'] = 'calculated-placed-hero-ordered-return-closed-progress-v3'
+            forged_return['party'] = ['L2_1.P143_Zemfira']
+            target = os.path.join(base, 'return-at-journey.json')
+            pathlib.Path(target).write_text(_json.dumps(forged_return), encoding='utf-8')
             reader = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
-            reader.resume(path)
-            self.assertEqual(reader.level, 'l2_1')
-            self.assertEqual(reader.target, (233, 155))
+            before = self._live_ordered_state(reader)
+            with self.assertRaises(PlacedSessionRefused) as caught:
+                reader.resume(target)
+            self.assertIn('bound to l2_2_1 at [110, 63] in RL_5', str(caught.exception))
+            self.assertIn('not l2_1 at [233, 155] in RL_5', str(caught.exception))
+            self.assertEqual(self._live_ordered_state(reader), before)
+            self.assertFalse(reader.resumed)
+            self.assertIsNone(reader.checkpoint_path)
+
+            # 2) the symmetric case: a schema-6 (journey) document at the RETURNED point.
+            forged_journey = _json.loads(_json.dumps(returned))
+            forged_journey['schema'] = 6
+            forged_journey['profile'] = (
+                'calculated-placed-hero-ordered-journey-closed-progress-v2')
+            forged_journey.pop('party', None)
+            other = os.path.join(base, 'journey-at-return.json')
+            pathlib.Path(other).write_text(_json.dumps(forged_journey), encoding='utf-8')
+            reader = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            before = self._live_ordered_state(reader)
+            with self.assertRaises(PlacedSessionRefused) as caught:
+                reader.resume(other)
+            self.assertIn('bound to l2_1 at [233, 155] in RL_5', str(caught.exception))
+            self.assertEqual(self._live_ordered_state(reader), before)
+
+            # 3) both legitimate documents still load at their own points, and the
+            #    refused attempts left the earned files byte-identical.
+            self.assertEqual(pathlib.Path(journey_path).read_bytes(), journey_bytes)
+            genuine = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            genuine.resume(journey_path)
+            self.assertEqual(genuine.level, 'l2_1')
+            self.assertEqual(genuine.target, (233, 155))
+            back = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            back.resume(self._earned_ordered_return(base, name='ret2.json')[1])
+            self.assertEqual(back.level, 'l2_2_1')
+            self.assertEqual(back.party.members, ('L2_1.P143_Zemfira',))
 
     def test_an_ordered_form_refuses_a_non_empty_committed_block(self):
         import json as _json
         import tempfile
 
         with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
-            session, path, document = self._earned_ordered_journey(base)
-            forged = _json.loads(_json.dumps(document))
-            forged['committed'] = {'L2_1.P143_Zemfira': {'policies': {'X': 1}}}
-            target = os.path.join(base, 'committed.json')
-            pathlib.Path(target).write_text(_json.dumps(forged), encoding='utf-8')
-            with self.assertRaises(PlacedSessionRefused):
-                PlacedTerminalSession(level='l2_2_1', target=(110, 63)).resume(target)
-            # The writer refuses the same population before writing a byte.
-            session.committed = {'L2_1.P143_Zemfira': {'policies': {'X': 1}}}
+            session, journey_path, document = self._earned_ordered_journey(base)
+            returned = self._earned_ordered_return(base, name='ret.json')[2]
+            # A VALID numeric committed population: this is the shape the shared
+            # owner decoder accepts, so a sibling parser rejection cannot satisfy
+            # the assertion — only the whole-population guard can.
+            numeric = {'L2_1.P143_Zemfira': 1.0, 'Hero': 2.0}
+            self.assertEqual(set(numeric.values()), {1.0, 2.0})
+
+            for label, form, path_name in (
+                    ('journey', _json.loads(_json.dumps(document)), journey_path),
+                    ('returned', _json.loads(_json.dumps(returned)), None)):
+                form['committed'] = dict(numeric)
+                path = os.path.join(base, 'committed-%s.json' % label)
+                pathlib.Path(path).write_text(_json.dumps(form), encoding='utf-8')
+                reader = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+                before = self._live_ordered_state(reader)
+                with self.assertRaises(PlacedSessionRefused) as caught:
+                    reader.resume(path)
+                self.assertIn('closed empty committed population', str(caught.exception))
+                self.assertEqual(self._live_ordered_state(reader), before)
+            self.assertFalse(os.path.exists(os.path.join(base, 'committed-save.json')))
+
+            # The writer refuses the same population before any byte is written,
+            # and the previously earned file keeps its exact bytes.
+            earned = pathlib.Path(journey_path).read_bytes()
+            session.committed = dict(numeric)
             refused = os.path.join(base, 'committed-save.json')
-            with self.assertRaises(PlacedSessionRefused):
+            with self.assertRaises(PlacedSessionRefused) as caught:
                 session.save(refused)
+            self.assertIn('closed empty committed population', str(caught.exception))
             self.assertFalse(os.path.exists(refused))
+            self.assertEqual(pathlib.Path(journey_path).read_bytes(), earned)
+            # With the population cleared the same session saves the journey again.
+            session.committed = {}
+            again = os.path.join(base, 'journey-again.json')
+            session.save(again)
+            again_doc = _json.loads(pathlib.Path(again).read_text(encoding='utf-8'))
+            self.assertEqual(again_doc['schema'], 6)
+            self.assertEqual(again_doc['committed'], {})
 
     def test_atlas_marks_only_an_exact_pin_and_never_fuzzily_matches(self):
         from host_data import pak_data_dir
