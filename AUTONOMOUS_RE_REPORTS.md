@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C182","revision":1,"review_baseline":1844,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C182","revision":2,"review_baseline":1847,"N":3} -->
 
 # Active autonomous RE iteration reports
 
@@ -62,4 +62,24 @@ Iteration 1847 closed the last C182 group: a reached readout fault, exact restor
 **One product test added, 127 → 128:** a patched source failure refuses at the boundary, the session survives and serves the next command.
 
 Limits: read-only detail only; nothing about stock, price, quantity, purchase, sale or native trade is claimed; one injected failure at one consumed callable is not a fault campaign; PORT_ONLY throughout.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1848, "iteration_id": "Iteration1848", "cycle_id": "RE-C182", "started_utc": "2026-11-08T02:41:55.289Z", "recorded_late": true, "note": "started after the protocol begin step was omitted; the work was performed in this iteration and the durable start is recorded now, counted normally"} -->
+
+<!-- re-report {"iteration": 1848, "iteration_id": "Iteration1848", "cycle_id": "RE-C182", "outcome": "completed", "body_sha256": "487909cb137fe03e1dd8d8ed69f1f0d810ea0fbc27400e47726a656686c806e5"} -->
+Iteration 1848 built the ONE coherent ordinary-child envelope the r2 review specified, and it immediately found a real product defect.
+
+**The defect: a silent close.** Choosing the offered nontrade reply `2661` returns `{'kind': 'closed_without_page'}` — a dict, not `None` — so the reply path skipped the `result is None` branch, skipped `placed_close`, and fell through to `_print_page`, which prints nothing when no view exists. The user saw only the prompt change from `reply>` to `session>`. `open` already handled this case explicitly; the reply path did not. It now prints `Closed without a page (closed_without_page); the shared delivery is retired.` and the new test `test_offered_nontrade_reply_reports_its_silent_close` also pins that no preview is published and a later detail read refuses.
+
+**The joined route, one ordinary child** (`runs/iteration1848-c182-joined/`, exit 0, empty stderr): `4293` offer → preview; `trade-row 1` and `trade-row 2` (two source positions sharing `MON_1_0_1`, distinct tuples) and `trade-row 417` (`MAT_1_15_1`, reference 436); repeat of row 1; malformed (`abc`) and out-of-range (`9999`) refusals; `open` retirement and an absent-preview refusal; the offered nontrade `2661` and a **second** absent-preview refusal proving it publishes no preview; `open` again and `4293` reoffer; the armed fault on `trade-row 1`; `party` as the immediate boundary; the identical retry; `quit`. Two previews, both closes, both refusals in order.
+
+**Envelope, not just output counts.** The observer binds the class the loop instantiates (the harness imports `replay.placed_terminal` once and calls its own `main`), and records: install identity and the child's own PID, both preview publications with close numbers, the arming point (close 2, before the fault), the fault row with person/member/417 rows, the restored callable identity with equal ids, the declared model snapshot and path-keyed file observation immediately before the raise and again at the next observed boundary, and stable receiver ids for session/delivery/presentation/party/policy/owner. Across the fault: `model_equal: true` (declared population, excluding only the roster container and its own result, which the `party` readout itself writes), `files_equal: true`, receivers identical.
+
+**Execution metadata and pins.** The launcher records argv, cwd, executable, the child's reported PID, numeric exit, the environment it sets, the keys it declares unset with verification, and sha256 pins of 11 product/docs files, two sink files and five harness files, all non-null and unchanged after the run. The C163 failing sink is installed **in the child** through `PYTHONPATH`, reports `GUARD_INSTALLED`, and the attempt log is empty — abstention evidence, not missing instrumentation.
+
+**Verification: 28 checks, 0 failures.** Including a content join that compares every detail block back to its own preview row (id, reference, name, raw tuple) — which the first ablation round proved was missing.
+
+**Three ablations, all biting:** removing the silent-close message fails 1; making the detail always print row 1 fails 1 (only after the content join was added — the first round produced 0, and that is recorded); keeping the wrapper installed fails 2. All artifacts restored byte-identically, and the accepted run was regenerated afterwards.
+
+Limits: read-only detail and refusal; no merchant identity, stock, price, quantity, purchase, sale or native transaction; one injected failure at one consumed callable is not a fault campaign; the model snapshot is the terminal session's declared population, not an OS-wide claim.
 <!-- /re-report -->

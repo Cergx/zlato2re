@@ -1,0 +1,136 @@
+{
+  "iteration": 1848,
+  "cycle_id": "RE-C182",
+  "revision": 2,
+  "kind": "joined ordinary-child envelope (offer/duplicate-id positions/distinct reference/repeat/refusals/open retirement/offered nontrade 2661/reoffer/reached detail fault/immediate model+file equality/exact restoration/identical retry) with execution metadata, finite pins and installed child sink",
+  "recorded_utc": "2026-11-08T03:20:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1848
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_terminal.py",
+      "tests/test_placed_terminal.py"
+    ],
+    "defect_found_by_the_envelope": "choose(2661) returns {'kind': 'closed_without_page'} — a dict, not None — so the reply path skipped both the None branch and placed_close, fell through to _print_page (which prints nothing when no view exists), and the user saw only the prompt change from 'reply>' to 'session>'",
+    "fix": "an elif self.view is None branch reports 'Closed without a page (<kind>); the shared delivery is retired.', mirroring what the open command already did",
+    "test": "test_offered_nontrade_reply_reports_its_silent_close also pins that no preview is published and a later detail read refuses"
+  },
+  "measured": {
+    "joined_child": {
+      "directory": "runs/iteration1848-c182-joined",
+      "exit": 0,
+      "stderr_bytes": 0,
+      "child_pid": 11568,
+      "route": [
+        "4293 offer",
+        "trade-row 1 (MON_1_0_1, raw 1,10,100,500,1000)",
+        "trade-row 2 (same id, raw 1,10,100,625,1250)",
+        "trade-row 417 (MAT_1_15_1, ref 436)",
+        "trade-row 1 repeat",
+        "trade-row abc refused",
+        "trade-row 9999 refused",
+        "open retirement",
+        "trade-row 1 absent refusal",
+        "2661 offered nontrade close",
+        "trade-row 1 second absent refusal",
+        "open",
+        "4293 reoffer",
+        "trade-row 1 ARMED FAULT",
+        "party immediate boundary",
+        "trade-row 1 identical retry",
+        "quit"
+      ],
+      "counts": {
+        "previews": 2,
+        "trade_closes": 1,
+        "nontrade_closes": 1,
+        "absent_refusals": 2,
+        "row1_details": 3,
+        "row2_details": 1,
+        "row417_details": 1
+      }
+    },
+    "envelope": {
+      "observer_binding": "module replay.placed_terminal, row/preview/party wrappers true, child-reported pid matches the manifest",
+      "arming": "armed once, at close_number 2 (the reoffer), before the fault",
+      "fault": {
+        "person": "L2_1.P55_Korchma_Trader1",
+        "rows": 417,
+        "member": "scripts\\\\inventory\\\\inv009_armor_trader.inv",
+        "wrapper_was_installed": true,
+        "restored_is_original": true,
+        "restored_id_equals_original_id": true
+      },
+      "across_the_fault": {
+        "model_equal": true,
+        "population": "identity, entry_point, view, closed_view, owner, committed, quest_requests, policy_state, policy_result, delivery, presentation, published, last_reply, last_clear_header, resumed, checkpoint_path, script_owners, session_inputs, session_values, invocation_identity, level, target, area_key, seed, allow_journey, save_rows, save_counts, live_item_counts, trade_preview (all 417 rows with name/description/raw tuple)",
+        "declared_exclusion": "the roster container and its own result, which the party readout itself writes",
+        "files_equal": true,
+        "receivers_stable": "session/delivery/presentation/party/policy_state/owner ids identical"
+      },
+      "execution_metadata": [
+        "argv",
+        "cwd",
+        "executable",
+        "child pid",
+        "numeric exit",
+        "env_set with PYTHONPATH/ATOMIC_DESKTOP_LOG/C182_PROOF_LOG/C182_MANIFEST",
+        "env_unset_declared CLI_PROOF_LOG/CLI_FILES/ATOMIC_CONTROL_CASE with verification"
+      ],
+      "pins": {
+        "count": 18,
+        "non_null": 18,
+        "stable_after_the_run": true,
+        "kind": "11 product/docs files, 2 sink files, 5 harness files"
+      },
+      "child_sink": {
+        "installed": true,
+        "guard_installed": true,
+        "attempt_lines": 0,
+        "meaning": "abstention evidence, not missing instrumentation"
+      }
+    },
+    "verification": {
+      "path": "runs/iteration1848-c182-joined/verify.py",
+      "result": "28 checks passed, 0 failures",
+      "notable": "each detail block is joined back to its own preview row (id, reference, name, raw tuple) — that check was added after the first ablation round showed it was missing"
+    },
+    "tests": {
+      "command": "python -B -m unittest tests.test_placed_terminal",
+      "result": "Ran 129 tests in 291.116s, OK",
+      "floor_change": "128 -> 129"
+    },
+    "ablations": {
+      "restored_identical": true,
+      "runs": [
+        {
+          "name": "drop_nontrade_close_message",
+          "failures": 1,
+          "detail": "absent_preview_refused_after_open_and_after_the_nontrade_close"
+        },
+        {
+          "name": "always_report_the_first_row",
+          "failures": 1,
+          "detail": "each_detail_matches_its_own_preview_row",
+          "honest_note": "the first round produced 0 failures because no check joined detail content to the preview row; the join was added and the ablation re-run"
+        },
+        {
+          "name": "skip_restoration",
+          "failures": 2,
+          "detail": "callable_restored_identically, retry_never_reached_the_wrapper"
+        }
+      ],
+      "artifacts": "mutation-<name>-{child.out,child.err,proof.jsonl,verify.json,manifest.json} plus mutation-summary.json, all retained; the accepted run was regenerated to 28/28 afterwards"
+    }
+  },
+  "limits": [
+    "Read-only detail and refusal; no merchant identity, stock, price, quantity, purchase, sale or native transaction claim.",
+    "The model snapshot is the terminal session's declared population, not an OS-wide atomicity claim.",
+    "One injected failure at one consumed callable is not a fault campaign.",
+    "PORT_ONLY; desktop paused; nothing here advances native commerce or whole-game progression."
+  ],
+  "desktop_required": false
+}

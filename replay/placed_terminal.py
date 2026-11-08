@@ -761,6 +761,13 @@ class PlacedTerminalSession(PlacedSession):
                     except (OSError, ValueError, KeyError, TypeError) as exc:
                         print('Trade preview failed after the close: %s' % exc,
                               file=stdout)
+            elif self.view is None:
+                # A close that is not `placed_close` (the offered nontrade
+                # reply 2661 yields `closed_without_page`) still has to say so:
+                # falling through to _print_page would print nothing at all and
+                # the user would only see the prompt change.
+                print('Closed without a page (%s); the shared delivery is '
+                      'retired.' % result.get('kind'), file=stdout)
             else:
                 self._print_page(stdout)
 

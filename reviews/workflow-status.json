@@ -2,15 +2,12 @@
   "schema": 1,
   "active_cycle": "RE-C182",
   "last_transition": {
-    "id": "RE-C181-r2-to-RE-C182",
-    "receipt": "reviews/transitions/RE-C181-r2-to-RE-C182.receipt.json"
+    "id": "RE-C182-r1-to-r2",
+    "receipt": "reviews/transitions/RE-C182-r1-to-r2.json",
+    "kind": "in_cycle_plan_revision",
+    "cycle_remains_open": true
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C182",
-    "reason": "all three C182 groups delivered: ordinal-selected exact row detail with the displayed-ordinal join, two reachable command-loop crashes reproduced and fixed with the composed ordinary route, and a reached readout fault at the real callable proving exact restoration before an identical retry against a fault-free control (verifier 15/15, module 128 OK, five mutations)",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -22,11 +19,11 @@
     }
   ],
   "last_review": {
-    "cycle_id": "RE-C181",
+    "cycle_id": "RE-C182",
     "revision": 1,
-    "review_path": "reviews/review-RE-C181-r1.md",
-    "receipt": "reviews/transitions/RE-C181-r1-to-r2.json",
-    "disposition": "reviews/archive/RE-C181/revision1-closure.json",
+    "review_path": "reviews/review-RE-C182-r1.md",
+    "receipt": "reviews/transitions/RE-C182-r1-to-r2.json",
+    "disposition": "reviews/archive/RE-C182/revision1-closure.json",
     "status": "resolved",
     "resolved_by": "default",
     "agent_id": null,
@@ -34,11 +31,12 @@
     "authorized": {
       "revision": 2,
       "review_budget": 3,
-      "review_baseline": 1842,
+      "review_baseline": 1847,
       "cycle_hard_max": 10,
       "starts_preserved": [
-        1841,
-        1842
+        1845,
+        1846,
+        1847
       ]
     }
   },

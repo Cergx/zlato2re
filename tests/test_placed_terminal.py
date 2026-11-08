@@ -3134,6 +3134,21 @@ else:
         self.assertIn('Session closed.', text)
         self.assertTrue(calls['preview'])
 
+    def test_offered_nontrade_reply_reports_its_silent_close(self):
+        """2661 closes without a page; the loop must say so and publish nothing."""
+        import io
+        session = PlacedTerminalSession(level='l2_1', target=(233, 155))
+        stream = io.StringIO()
+        stdin = io.StringIO('2661\ntrade-row 1\nquit\n')
+        self.assertEqual(session.run(stdin=stdin, stdout=stream), 0)
+        text = stream.getvalue()
+        self.assertIn('Closed without a page (closed_without_page); the shared '
+                      'delivery is retired.', text)
+        # The nontrade close neither publishes a preview nor leaves a page.
+        self.assertNotIn('Trade request from ', text)
+        self.assertIn('there is no current trade request preview', text)
+        self.assertIn('Session closed.', text)
+
     def test_trade_preview_cannot_migrate_past_its_close(self):
         """Dismissal, a new page and restart all clear the bound preview."""
         session = PlacedTerminalSession(level='l2_1', target=(233, 155))
