@@ -36,7 +36,7 @@
   "missing": [
     "reviews/transitions/RE-C186-r5-to-r6.json (the revision receipt)"
   ],
-  "decision": "three dispatches, all `usage_limit_reached` (same error id), the last two failing within 10 s, and no reset hint in either the receipts or the session transcript. The provider block is durable, so the run stops here; the cycle stays at r5 with the review pending and the on-disk review text unverified.",
+  "decision": "four dispatches on the same configured role route (`openai-codex/gpt-6.1-sol:high`), all `usage_limit_reached`, the last two inside twelve seconds, with no reset hint in any receipt or session transcript. The block is provider/credential-side, not a fault of the assignment, and it is not something this agent may route around: changing the role route is an operator action. The run therefore stops with the cycle at r5 and the review pending.",
   "next": "when the provider quota has recovered, run ONE re-dispatch with the preserved assignment (runs/iteration1873-c186/reviewer-assignment.md); no state change is required first and no duplicate dispatch while a reviewer is running",
   "limits": [
     "Infrastructure block only; no measured value changes and no acceptance claim."
@@ -70,6 +70,20 @@
       "error_id": 528384,
       "artifacts": "none",
       "reset_hint": "absent in the receipt and in the session jsonl"
+    },
+    {
+      "dispatch": "runs/opencode-migration/20261108T094152Z-44c724e8.json",
+      "returncode": 1,
+      "execution_verified": false,
+      "duration_seconds": 11.6,
+      "error": "The usage limit has been reached (code=usage_limit_reached)",
+      "error_id": 528384,
+      "artifacts": "none",
+      "route": "openai-codex/gpt-6.1-sol:high"
     }
+  ],
+  "operator_options": [
+    "wait for the provider quota window to reopen, then run ONE re-dispatch with the preserved assignment",
+    "or change the re-strategist role route via the existing OMP configuration (an operator action; this agent must not change role mappings or substitute the default agent)"
   ]
 }
