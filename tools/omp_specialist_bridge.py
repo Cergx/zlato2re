@@ -176,7 +176,7 @@ def main() -> int:
     overlay.write_text(
         "find:\n  enabled: 'off'\nadvisor:\n  enabled: false\n"
         "prewalk:\n  enabled: false\n  auto: 'off'\n"
-        "retry:\n  modelFallback: false\n  maxRetries: 1\n  maxDelayMs: 900000\n"
+        "retry:\n  modelFallback: false\n  maxRetries: 1\n  maxDelayMs: 4200000\n"
         "autolearn:\n  enabled: false\n", encoding="utf-8")
     prompt = (
         "You are executing the exact existing project specialist definition below, as the specialist itself. "
