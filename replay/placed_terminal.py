@@ -274,14 +274,63 @@ class PlacedTerminalSession(PlacedSession):
               'owned/current stock, a price or a quantity; numeric tuples are raw.',
               file=stream)
         print('  rows: %d' % len(rows), file=stream)
-        for row in rows:
+        for ordinal, row in enumerate(rows, 1):
             label = row['packaged_name'] or '(no packaged item name)'
             reference = ('ref %s' % row['item_reference']
                          if row['item_reference'] is not None else 'ref unknown')
-            print('  %s\t%s\t%s\t%s'
-                  % (row['id'], reference, label,
+            print('  [%d] %s\t%s\t%s\t%s'
+                  % (ordinal, row['id'], reference, label,
                      ','.join(str(value) for value in row['raw_numbers'])),
                   file=stream)
+        if rows:
+            print('  [n] is the 1-based source-order ordinal and the only '
+                  'selector: the technical id repeats (15 money rows share one) '
+                  'and is not unique. trade-row <n> shows one exact row.',
+                  file=stream)
+
+    def print_trade_row(self, ordinal, stream):
+        """Exact one-row detail of the CURRENT preview; stateless and read-only."""
+        preview = self.trade_preview
+        if preview is None:
+            raise PlacedSessionRefused(
+                'there is no current trade request preview; open a closed '
+                'trade request first')
+        rows = preview['rows']
+        if not 0 < ordinal <= len(rows):
+            raise PlacedSessionRefused(
+                'trade row %d is outside the current preview (1..%d)'
+                % (ordinal, len(rows)))
+        row = rows[ordinal - 1]
+        identifier = row.get('id')
+        reference = row.get('item_reference')
+        name = row.get('packaged_name')
+        description = row.get('packaged_description')
+        numbers = row.get('raw_numbers') or ()
+        print('Trade row %d of %d from %s (%s) -> %s'
+              % (ordinal, len(rows),
+                 preview['display_name'] or preview['person_id'],
+                 preview['person_id'], preview['resource_member']),
+              file=stream)
+        print('  PORT_ONLY read-only row detail of the current preview: not '
+              'merchant identity, owned or current stock, a price or a '
+              'quantity; the numeric tuple is raw.', file=stream)
+        print('  ordinal: %d (1-based source order; the technical id is not a '
+              'unique selector)' % ordinal, file=stream)
+        print('  id: %s' % (identifier if identifier is not None
+                            else 'unavailable'), file=stream)
+        print('  reference: %s (provenance: sdb\\items\\tech_names.sdb)'
+              % (reference if reference is not None else 'unavailable'),
+              file=stream)
+        print('  name: %s (provenance: sdb\\items\\lit_names.sdb)'
+              % (name if name is not None else
+                 ('(no packaged item name)' if reference is not None
+                  else 'unavailable')), file=stream)
+        print('  description: %s (provenance: sdb\\items\\descriptions.sdb)'
+              % (description if description is not None else 'unavailable'),
+              file=stream)
+        print('  raw_numbers: %s'
+              % (','.join(str(value) for value in numbers)
+                 if numbers else 'empty'), file=stream)
 
     def print_party(self, stream):
         """Player-readable live roster; read-only, no publication or evaluation."""
@@ -373,7 +422,8 @@ class PlacedTerminalSession(PlacedSession):
     def print_help(self, stream):
         print('Commands: a reply key shown on the page, open, dismiss, inspect, '
               'exits, travel <target-level>, speakers, speaker <x> <y>, inventory, '
-              'item <kind> <reference>, party, owners, atlas, restart, save [<path>], '
+              'item <kind> <reference>, trade-row <n>, party, owners, atlas, '
+              'restart, save [<path>], '
               'load <path>, choose <n>, speaker <person-id>, '
               'help, quit. EOF closes '
               'the session.', file=stream)
@@ -390,6 +440,11 @@ class PlacedTerminalSession(PlacedSession):
         print('choose <n> selects the displayed current-page choice by its 1..N '
               'ordinal (the Choices line maps it to the packaged source key); a bare '
               'reply key remains the advanced source-key interface.', file=stream)
+        print('trade-row <n> shows one exact row of the CURRENT trade request '
+              'preview by its 1-based source-order ordinal: person, resource '
+              'member, ordinal, id, reference, packaged name and description and '
+              'the raw tuple. It is stateless and read-only, selects nothing and '
+              'is refused when no preview is current.', file=stream)
         print('restart is accepted only at a closed boundary: it discards live '
               'progress, accepts a fresh opening at the invocation level/target '
               'and leaves the checkpoint path and file bytes untouched.',
@@ -603,6 +658,21 @@ class PlacedTerminalSession(PlacedSession):
                 except (ItemTemplateError, OSError, KeyError, ValueError, PakError) as exc:
                     print('Refused: item detail source read failed: %s; state unchanged.'
                           % exc, file=stdout)
+                except PlacedSessionRefused as exc:
+                    print('Refused: %s; state unchanged.' % exc, file=stdout)
+                continue
+            if folded == 'trade-row' or folded.startswith('trade-row '):
+                parts = command.split()
+                if len(parts) != 2:
+                    print('Refused: use trade-row <n> (the 1-based ordinal '
+                          'shown in the preview); state unchanged.', file=stdout)
+                    continue
+                if not parts[1].isdigit():
+                    print('Refused: trade-row needs a 1-based integer ordinal; '
+                          'state unchanged.', file=stdout)
+                    continue
+                try:
+                    self.print_trade_row(int(parts[1], 10), stdout)
                 except PlacedSessionRefused as exc:
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
                 continue

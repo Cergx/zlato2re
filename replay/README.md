@@ -1134,6 +1134,18 @@ merchant identity, owned/current stock, price or quantity, and no purchase,
 sale or transaction is modelled. The acquisition census and the offered-reply
 join are `runs/iteration1821-c177-trade-request/{candidates.json,offers-v2.json}`.
 
+The preview labels every row with its **1-based source-order ordinal** in
+brackets (`[1]` … `[417]`), and `trade-row <n>` prints exactly one row of the
+**current** preview: the bound person, the SEF resource member, the ordinal,
+and the row's id, reference, packaged name, packaged description and raw tuple
+with its packaged provenance. The ordinal is the selector because the technical
+id is not unique — 15 rows in `inv009_armor_trader` share `MON_1_0_1`. The
+command is stateless and read-only: it selects nothing, publishes nothing, and
+is refused when no preview is current or when `n` is not a 1-based integer in
+range, leaving the preview and the session state untouched. Example:
+`trade-row 1` → `MON_1_0_1`, reference 812, «Деньги», raw `1,10,100,500,1000`;
+`trade-row 417` → `MAT_1_15_1`, reference 436, «Куски таулина».
+
 ## Read-only spell-effect frame preview
 
 From either main viewer mode, “Preview BoilingBlood effect frames

@@ -2937,6 +2937,119 @@ else:
         finally:
             session._evaluate = original
 
+    def test_trade_row_shows_the_exact_current_row_by_ordinal(self):
+        """The ordinal selects one exact row; the id alone does not."""
+        session = PlacedTerminalSession(level='l2_1', target=(233, 155))
+        session.open()
+        session.choose(4293)
+        preview = session.trade_preview
+        self.assertIsNotNone(preview)
+        import io
+        stream = io.StringIO()
+        session.print_trade_row(1, stream)
+        text = stream.getvalue()
+        row = preview['rows'][0]
+        self.assertIn('Trade row 1 of 417 from ', text)
+        self.assertIn('(L2_1.P55_Korchma_Trader1)', text)
+        self.assertIn('scripts' + chr(92) + 'inventory' + chr(92)
+                      + 'inv009_armor_trader.inv', text)
+        self.assertIn('  ordinal: 1 (1-based source order; the technical id is '
+                      'not a unique selector)', text)
+        self.assertIn('  id: %s' % row['id'], text)
+        self.assertIn('  reference: %s' % row['item_reference'], text)
+        self.assertIn('  name: %s' % row['packaged_name'], text)
+        self.assertIn('  description: %s' % row['packaged_description'], text)
+        self.assertIn('  raw_numbers: %s'
+                      % ','.join(str(value) for value in row['raw_numbers']),
+                      text)
+        # The tuple stays uninterpreted: the only field that carries it is
+        # raw_numbers, never a price/stock/quantity label (the policy
+        # sentence does mention those words to deny them).
+        self.assertNotIn('  price:', text.casefold())
+        self.assertNotIn('  stock:', text.casefold())
+        self.assertNotIn('  quantity:', text.casefold())
+        self.assertEqual(text.count('  raw_numbers: '), 1)
+        # A row deep in the source order keeps its own identity, not row 1's.
+        later = len(preview['rows'])
+        stream = io.StringIO()
+        session.print_trade_row(later, stream)
+        text = stream.getvalue()
+        last = preview['rows'][-1]
+        self.assertIn('Trade row %d of %d' % (later, later), text)
+        self.assertIn('  id: %s' % last['id'], text)
+
+    def test_the_displayed_ordinal_selects_the_same_row(self):
+        """The ordinal printed in the preview is the one trade-row resolves."""
+        import io
+        import re
+        session = PlacedTerminalSession(level='l2_1', target=(233, 155))
+        session.open()
+        session.choose(4293)
+        preview_stream = io.StringIO()
+        session.print_trade_preview(preview_stream, session.trade_preview)
+        shown = {}
+        for line in preview_stream.getvalue().splitlines():
+            match = re.match(r'  \[(\d+)\] (\S+)\t', line)
+            if match:
+                shown[int(match.group(1))] = match.group(2)
+        self.assertEqual(len(shown), 417)
+        for ordinal in (1, 2, 200, 417):
+            stream = io.StringIO()
+            session.print_trade_row(ordinal, stream)
+            self.assertIn('Trade row %d of 417' % ordinal, stream.getvalue())
+            self.assertIn('  id: %s\n' % shown[ordinal], stream.getvalue())
+
+    def test_trade_row_refusals_keep_the_preview_and_state(self):
+        """No preview, non-integer and out-of-range ordinals all refuse."""
+        import io
+        session = PlacedTerminalSession(level='l2_1', target=(233, 155))
+        session.open()
+        with self.assertRaisesRegex(PlacedSessionRefused,
+                                    'no current trade request preview'):
+            session.print_trade_row(1, io.StringIO())
+        session.choose(4293)
+        preview = session.trade_preview
+        before = _whole_transition_snapshot(session)
+        for ordinal in (0, -1, len(preview['rows']) + 1):
+            with self.assertRaisesRegex(PlacedSessionRefused,
+                                        'outside the current preview'):
+                session.print_trade_row(ordinal, io.StringIO())
+        self.assertEqual(_whole_transition_snapshot(session), before)
+        self.assertIs(session.trade_preview, preview)
+
+    def test_trade_row_command_refuses_before_and_after_the_preview(self):
+        """The command line refuses a bad ordinal and a stale preview."""
+        import io
+        session = PlacedTerminalSession(level='l2_1', target=(233, 155))
+        stream = io.StringIO()
+        stdin = io.StringIO('trade-row 1\ntrade-row abc\ntrade-row\ntrade-row '
+                            '9999\nquit\n')
+        session.run(stdin=stdin, stdout=stream)
+        text = stream.getvalue()
+        self.assertIn('there is no current trade request preview', text)
+        self.assertIn('Refused: trade-row needs a 1-based integer ordinal; '
+                      'state unchanged.', text)
+        self.assertIn('Refused: use trade-row <n> (the 1-based ordinal shown in '
+                      'the preview); state unchanged.', text)
+
+    def test_preview_prints_ordinals_and_the_selector_hint(self):
+        """The preview labels every row with its 1-based ordinal."""
+        import io
+        session = PlacedTerminalSession(level='l2_1', target=(233, 155))
+        session.open()
+        session.choose(4293)
+        stream = io.StringIO()
+        session.print_trade_preview(stream, session.trade_preview)
+        text = stream.getvalue()
+        self.assertIn('  rows: 417\n', text)
+        self.assertIn('  [1] ', text)
+        self.assertIn('  [417] ', text)
+        self.assertIn('[n] is the 1-based source-order ordinal and the only '
+                      'selector', text)
+        # Every ordinal appears exactly once as a row label.
+        for ordinal in (1, 2, 200, 417):
+            self.assertEqual(text.count('  [%d] ' % ordinal), 1)
+
     def test_trade_preview_cannot_migrate_past_its_close(self):
         """Dismissal, a new page and restart all clear the bound preview."""
         session = PlacedTerminalSession(level='l2_1', target=(233, 155))

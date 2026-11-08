@@ -1,0 +1,87 @@
+{
+  "iteration": 1845,
+  "cycle_id": "RE-C182",
+  "revision": 1,
+  "kind": "exact source-row detail and a 1-based ordinal selector for the person-bound trade-request preview",
+  "recorded_utc": "2026-11-08T02:20:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1845
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_terminal.py",
+      "tests/test_placed_terminal.py",
+      "replay/README.md"
+    ],
+    "what": [
+      "print_trade_preview labels every row with its 1-based source-order ordinal in brackets and states that the ordinal is the only selector because the technical id repeats",
+      "new print_trade_row(ordinal, stream) prints the bound person, the SEF resource member, the ordinal, and the row's id, reference, packaged name, packaged description and raw tuple with packaged provenance",
+      "new trade-row <n> command refuses a missing preview, a non-integer argument and an out-of-range ordinal at the command boundary, leaving the preview and state untouched",
+      "help text and replay/README document the ordinal selector, the id non-uniqueness (15 MON_1_0_1 rows) and the read-only, select-nothing contract"
+    ]
+  },
+  "measured": {
+    "ordinary_child": {
+      "directory": "runs/iteration1845-c182-row",
+      "exit": 0,
+      "stderr_bytes": 0,
+      "route": "open l2_1 (233,155) -> choose 4293 -> preview 417 rows with ordinals -> trade-row 1 -> trade-row 417 -> trade-row 0 -> trade-row 9999 -> trade-row x -> party -> quit",
+      "observed": [
+        "preview header `Trade request from Торговец броней Межко (L2_1.P55_Korchma_Trader1) -> scripts\\\\inventory\\\\inv009_armor_trader.inv` with `rows: 417`",
+        "row 1 printed as `[1] MON_1_0_1\\tref 812\\tДеньги\\t1,10,100,500,1000`; row 417 as `[417] MAT_1_15_1\\tref 436\\tКуски таулина\\t...`",
+        "the selector hint names the ordinal as the only selector and points at trade-row",
+        "trade-row 1 -> id MON_1_0_1, reference 812, name Деньги, description 'Это монеты, принятые для хождения по всему миру...', raw tuple 1,10,100,500,1000",
+        "trade-row 417 -> id MAT_1_15_1, reference 436, name Куски таулина",
+        "trade-row 0 and trade-row 9999 -> 'Refused: trade row N is outside the current preview (1..417); state unchanged.'",
+        "trade-row x -> 'Refused: trade-row needs a 1-based integer ordinal; state unchanged.'",
+        "party and quit behaved as before"
+      ]
+    },
+    "tests": {
+      "command": "python -B -m unittest tests.test_placed_terminal",
+      "result": "Ran 125 tests in 283.145s, OK",
+      "floor_change": "120 -> 125",
+      "new_tests": [
+        "test_trade_row_shows_the_exact_current_row_by_ordinal",
+        "test_the_displayed_ordinal_selects_the_same_row",
+        "test_trade_row_refusals_keep_the_preview_and_state",
+        "test_trade_row_command_refuses_before_and_after_the_preview",
+        "test_preview_prints_ordinals_and_the_selector_hint"
+      ]
+    },
+    "falsification": {
+      "script": "runs/iteration1845-c182-row/mutate.py",
+      "product_sha256_before_and_after": "18d58606f7ba68bf90552609ae833478c311176e4730c1af882f15d01049e579",
+      "restored_identical": true,
+      "mutations": [
+        {
+          "name": "zero_based_ordinal",
+          "change": "enumerate(rows, 0)",
+          "failed": 2,
+          "detail": "test_preview_prints_ordinals_and_the_selector_hint and test_the_displayed_ordinal_selects_the_same_row"
+        },
+        {
+          "name": "drop_the_integer_guard",
+          "change": "the isdigit guard becomes False",
+          "failed": 1,
+          "detail": "test_trade_row_command_refuses_before_and_after_the_preview"
+        },
+        {
+          "name": "ignore_the_current_preview",
+          "change": "the no-preview refusal is replaced by an empty stand-in",
+          "failed": 2,
+          "detail": "both command and direct-call refusal tests"
+        }
+      ],
+      "honest_note": "the first mutation round failed only one test because the ordinal-to-row join was not yet covered; the join test was added for that reason and the round was rerun, so the retained streams are the second round's"
+    }
+  },
+  "limits": [
+    "Read-only display and selector over an already acquired packaged resource; nothing is selected, published, bought or sold.",
+    "No merchant identity, stock, price, quantity or native trade transaction; numeric tuples stay uninterpreted.",
+    "No native AI/LIFE/target behavior; PORT_ONLY throughout; does not advance whole-game progression."
+  ],
+  "desktop_required": false
+}
