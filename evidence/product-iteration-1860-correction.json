@@ -1,0 +1,36 @@
+{
+  "iteration": 1860,
+  "cycle_id": "RE-C184",
+  "revision": 4,
+  "kind": "one vacuous verifier predicate found by a self-audit while the r4 review is queued",
+  "recorded_utc": "2026-11-08T12:10:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1861
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "supersedes_fields_of": "evidence/product-iteration-1860.json",
+  "corrections": [
+    {
+      "where": "runs/iteration1860-c184-retained1/verify.py",
+      "recorded": "the_pre_fault_file_held_the_older_document asserted `old_hash == (... .get('newest_of') or True`, i.e. `(old_hash is not None and old_hash == None) or True`",
+      "correct": "that predicate was ALWAYS true. It now requires the pre-fault file entry to be present with 1049 bytes and a non-null hash, both read from the boundary record",
+      "effect": "the published count stays 52 because the check was replaced, not removed; the other 51 checks are unchanged",
+      "how_found": "self-audit of the three verifiers for vacuous patterns while the r4 review dispatch waited on a provider quota"
+    },
+    {
+      "where": "journey incapability",
+      "recorded": "group-2 'incapable-profile coverage' was an open item",
+      "correct": "the case is source-present but unreachable on this route: `_checkpoint_profile` needs an earned calculated Hero owner to save a journey document, and every `PlacedTerminalSession` sets `allow_journey = True`, so no ordinary terminal consumer is incapable; the base `PlacedSession` is",
+      "effect": "the item cannot be closed by a harness trick; it needs the owner-earning route"
+    }
+  ],
+  "verification": {
+    "rerun": "verify.py after the fix: 52 passed, 0 failed",
+    "child_outputs": "unchanged: no child was re-run"
+  },
+  "limits": [
+    "This corrects a predicate; it adds no new capability."
+  ],
+  "desktop_required": false
+}
