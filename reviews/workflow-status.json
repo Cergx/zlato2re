@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C186",
+    "reason": "r3/N1 exhausted: 1870 delivered the reader point binding (a valid-source schema-7 document at the journey point was accepted before and is refused now) and closed the ordered committed population on both sides, but delivered none of the observation-envelope items, the new refusal tests, the README update or the joined run; the iteration is recorded partial and the honest disposition is yours to decide",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
