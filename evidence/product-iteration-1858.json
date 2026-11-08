@@ -1,0 +1,106 @@
+{
+  "iteration": 1858,
+  "cycle_id": "RE-C184",
+  "revision": 2,
+  "kind": "reached atomic-writer failure with exact binding restoration and an unchanged previous file, plus the provenance envelope and the drop-order/flag-reset observing ablations",
+  "recorded_utc": "2026-11-08T08:15:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1858
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": "none: 1858 changes no product file; the module floor 140 from 1857 stands and was not re-run.",
+  "measured": {
+    "child": {
+      "pid": 17108,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "directory": "runs/iteration1858-c184-writer"
+    },
+    "route": [
+      "4391",
+      "4443 (live code1 order)",
+      "568",
+      "save #1 (1074 bytes)",
+      "restart",
+      "4391",
+      "4462 (live change to code0/flag1)",
+      "568",
+      "save #2 FAULT at the atomic replace",
+      "save #3 identical retry",
+      "party",
+      "quit"
+    ],
+    "writer_fault": {
+      "target": "placed_checkpoint.os.replace, i.e. the exact atomic-replace edge",
+      "call": 2,
+      "temp_file_existed_before_the_raise": true,
+      "target_file_existed_before_the_raise": true,
+      "binding_restored_before_the_raise": true,
+      "how": "the module's os binding is replaced by a shim whose replace raises once and delegates otherwise; it restores the real module binding BEFORE raising, so the shim cannot observe the retry",
+      "refusal": "Refused: injected atomic replace fault; state unchanged."
+    },
+    "atomicity": {
+      "the_faulting_save_changed_neither_model_nor_file": true,
+      "detail": "the immediate boundary pair across the refusal has identical model, receivers and watched files",
+      "retry_changed_the_file_and_not_the_model": true,
+      "no_temporary_files_left": true
+    },
+    "final_document": {
+      "schema": 8,
+      "orders": [
+        {
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 0,
+          "state_flag": 1
+        }
+      ],
+      "party": [
+        "L2_1.P143_Zemfira"
+      ],
+      "meaning": "the retry wrote the code0/flag1 state the live session held"
+    },
+    "envelope": {
+      "sink": {
+        "guard_installed": true,
+        "guarded_entries": 7,
+        "all_bindings_true": true,
+        "identity_first_control_raised": true,
+        "log_lines": 1,
+        "product_attempts": 0
+      },
+      "pins": {
+        "count": 40,
+        "stable": true,
+        "population": "12 product + 3 producer + 2 config + 4 packaged + 1 selected save + 10 candidate saves + 6 harness + 2 sink"
+      },
+      "execution": "argv/cwd/executable/child pid/exit, env set and declared-unset keys"
+    },
+    "verifier": {
+      "path": "runs/iteration1858-c184-writer/verify.py",
+      "result": "18 checks passed, 0 failures"
+    },
+    "ablations": [
+      {
+        "name": "observing_drop_order",
+        "failures": 4,
+        "detail": "the_retry_changed_the_file_and_not_the_model, the_first_save_wrote_the_code1_variant, the_final_file_holds_the_retried_code0_state (+1 more)",
+        "meaning": "dropping every order from the encoded payload is caught"
+      },
+      {
+        "name": "observing_flag_zero",
+        "failures": 3,
+        "detail": "the_first_save_wrote_the_code1_variant, the_final_file_holds_the_retried_code0_state, the_stored_order_is_present_with_its_flag",
+        "meaning": "resetting every flag to zero is caught"
+      }
+    ],
+    "dropped_mutation": "observing_flag_reset was a no-op of mine (it only inserted a comment) and was removed from the record instead of being presented as an ablation",
+    "restores": "both ablations restored byte-identically; the canonical run was regenerated to 18/18"
+  },
+  "limits": [
+    "One reached atomic-writer failure is not a fault campaign; write/stream failures beyond this edge are not proven atomic.",
+    "The schema carries the stored policy code and state flag only; no native AI, commerce or parity claim.",
+    "PORT_ONLY; desktop paused; no optimization claim."
+  ],
+  "desktop_required": false
+}

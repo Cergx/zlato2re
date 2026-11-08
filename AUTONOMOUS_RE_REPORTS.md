@@ -73,3 +73,21 @@ Iteration 1857 closes the r1 review's group-2 consistency findings and measures 
 
 Limits: the supported committed population is a finite measured set; a different authored route needs its own measurement. The schema carries the stored policy code and state flag only; PORT_ONLY, no commerce claim, desktop paused.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1858, "iteration_id": "Iteration1858", "cycle_id": "RE-C184", "started_utc": "2026-11-08T04:47:03.372775+00:00"} -->
+
+<!-- re-report {"iteration": 1858, "iteration_id": "Iteration1858", "cycle_id": "RE-C184", "outcome": "completed", "body_sha256": "f824214499d113de9bfd1ad610c1e0bc942c7249a9d30a39de2adfcdf6600bd6"} -->
+Iteration 1858 reaches the atomic-writer edge the r2 plan named and proves the property that matters there: a failed save leaves the previous file untouched.
+
+**The fault is at the exact replace.** The observer swaps `placed_checkpoint.os` for a shim whose `replace` raises once and delegates otherwise; it restores the real module binding **before** raising, so the shim cannot observe the retry. The fault fires on the second replace — after `mkstemp`, the write and the `fsync`, with **both the temp file and the target present** when it raises.
+
+**One held child, the whole sequence** (`runs/iteration1858-c184-writer/`, exit 0, empty stderr): `4391`, `4443` (live code1 order), `568`, `save` (writes 1074 bytes), `restart`, `4391`, `4462` (live change to code0/flag1), `568`, `save` → **fault**, `save` → **identical retry**, `party`, `quit`.
+
+**What the boundary pairs prove.** Across the faulting save the model, the receivers and the watched files are **identical** — the refusal printed `Refused: injected atomic replace fault; state unchanged.` and the checkpoint's bytes did not move. No `.placed-checkpoint-*` temp file remained, so the cleanup path ran. The identical retry then changed the file and not the model, and the final document holds exactly the retried state: schema 8, `{Zemfira, policy_code 0, state_flag 1}`, roster `[Zemfira]`.
+
+**Provenance is the accepted envelope again:** the child asserts all seven guarded desktop hook bindings with its own PID and fires the identity-first control (one log line, zero product attempts), 40 pins are non-null and stable (12 product + 3 producer + 2 config + 4 packaged + 1 selected save + 10 candidate saves + 6 harness + 2 sink), and argv/cwd/executable/PID/exit plus the effective environment are retained.
+
+**Verification 18/18.** The two observing ablations the review required both bite: **dropping every order** from the encoded payload fails four checks, and **resetting every flag to zero** fails three, each naming the stored-order assertions. Both restored byte-identically and the canonical run was regenerated to 18/18. A third mutation I tried was a no-op of my own (it only inserted a comment); it is **removed from the record** rather than presented as an ablation.
+
+Limits: one reached writer failure is not a fault campaign, and write/stream failures beyond this edge are not proven atomic; the schema carries the stored policy code and state flag only; PORT_ONLY, desktop paused, no optimization claim. No product file changed, so the 140-test floor from 1857 stands.
+<!-- /re-report -->
