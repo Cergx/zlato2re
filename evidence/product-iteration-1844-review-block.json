@@ -1,0 +1,61 @@
+{
+  "iteration": 1844,
+  "cycle_id": "RE-C181",
+  "revision": 2,
+  "kind": "infrastructure: the re-strategist model returns empty completions, so the mandatory review cannot be obtained",
+  "recorded_utc": "2026-11-08T04:55:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1844
+  },
+  "status": "REPORTED",
+  "outcome": "blocked",
+  "what_happened": {
+    "gate": "the mandatory end-of-interval review of RE-C181 r2 could not be completed",
+    "attempts": [
+      {
+        "receipt": "runs/opencode-migration/20261107T235534Z-69ee3ef5.json",
+        "prompt": "full assignment",
+        "seconds": 76,
+        "returncode": 1
+      },
+      {
+        "receipt": "runs/opencode-migration/20261107T235705Z-458a45a7.json",
+        "prompt": "full assignment",
+        "seconds": 10,
+        "returncode": 1
+      },
+      {
+        "receipt": "runs/opencode-migration/20261107T235845Z-c9f9a902.json",
+        "prompt": "full assignment",
+        "seconds": 70,
+        "returncode": 1
+      },
+      {
+        "receipt": "runs/opencode-migration/20261107T235911Z-f2230310.json",
+        "prompt": "one-line probe",
+        "seconds": 9,
+        "returncode": 1
+      }
+    ],
+    "transcript_evidence": "each session reaches an assistant message with content [], usage totalTokens 0 and no error object, then a normal session_exit; the credential pin and the user prompt are present, so the request is sent and the completion comes back empty",
+    "discrimination": {
+      "control": "a minimal prompt to re-results-reporter (openai-codex/gpt-6.1-terra) returned completed with execution_verified true on the same provider at the same time",
+      "conclusion": "the failure is specific to the re-strategist model (openai-codex/gpt-6.1-sol), not to the provider, the bridge, the role definition or the prompt size"
+    }
+  },
+  "what_was_not_done": [
+    "no self-review: only re-strategist may decide the cycle, and a fabricated verdict would corrupt the workflow",
+    "no role or model mapping change, which the project rules forbid",
+    "no continuation into iteration 1845: the review gate is mandatory before continuing the cycle"
+  ],
+  "durable_state": {
+    "workflow_status": "review_pending on RE-C181 (unchanged by the failures)",
+    "cycle": "RE-C181 r2, 4 of 10 starts counted (1841-1844), interval 2/3",
+    "resume_condition": "retry the same assignment with re-strategist once its model serves again; the assignment file is runs/iteration1844-c181-joined/reviewer-assignment.md",
+    "no_work_lost": "iterations 1841-1844 are recorded, validated and committed; the run resumes at the review, not at the code"
+  },
+  "limits": [
+    "This records an infrastructure failure; it makes no claim about the product or the cycle's acceptance."
+  ],
+  "desktop_required": false
+}
