@@ -5,7 +5,12 @@
     "id": "RE-C183-r3-to-RE-C184",
     "receipt": "reviews/transitions/RE-C183-r3-to-RE-C184.receipt.json"
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C184",
+    "reason": "C184 outcome delivered: companion schema 8 persists stored orders/flags (bounded, strictly validated, admitted-member checked), Save writes and Load installs them, the owner/journey refusal is retained, three obsolete refusal-pinning tests replaced by contract tests, module 135 OK; and a real two-process proof shows a separate process resuming the order with a FLEE readback while a tampered order refuses with exit 2",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
