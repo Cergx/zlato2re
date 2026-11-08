@@ -43,3 +43,21 @@ One held child (`runs/iteration1866-c186/`, pid 9156), verifier **21/21**, zero 
 
 No product file changed; the 148-test floor from 1865 stands. Limits: one route, one speaker, two documents differing only in the order; the distinct reader of this document is 1867; PORT_ONLY, desktop paused.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1867, "iteration_id": "Iteration1867", "cycle_id": "RE-C186", "started_utc": "2026-11-08T07:58:27.035546+00:00"} -->
+
+<!-- re-report {"iteration": 1867, "iteration_id": "Iteration1867", "cycle_id": "RE-C186", "outcome": "completed", "body_sha256": "4bb6a28b9fd7901c71b2265e29893a90376a449c52e2a6f151b46895568797eb"} -->
+Iteration 1867 adds the two edges on the returned document and a distinct ordinary reader.
+
+**A nonvacuous writer retry.** `doc-X.json` is first the `code0` returned document. After the live order changes to `code1`, the next save faults at the atomic replace (call 3, temp and target present, binding restored before the raise) and leaves the `code0` bytes in place; the identical retry publishes the `code1` document — different bytes.
+
+**A distinct reader.** A separate child (pid 20436 against the writer's 4652) resumes it with `--resume-checkpoint`. The observer records the passive state before the accepted auto-open: level `l2_2_1`, orders `code1` with the flag, the **known** roster `['L2_1.P143_Zemfira']`, `owner: null`, `resumed: true`. The auto-open publishes page 886 with the same roster the document records — no invention in either direction.
+
+**The continuation is authored and it changes the order.** `4391 → 4462 → 568` walks pages 886 → 4394 → 4512 and leaves the loaded order at `code0` with the flag kept.
+
+**A consumed-reader fault.** The shim wraps `decode_ordered_return_checkpoint`, runs the real decode first, raises once with the binding restored before it. The reader's only refusal is that fault, the immediate pair is identical, and the identical retry installs the document with a retired result and untouched bytes.
+
+Verifier **24/24**, three ablations bite (1 / 7 / 1). Two of my own slips are recorded: the first continuation ablation targeted `run.py` where the sequence does not exist, and an earlier crash lost the mutation summary, so all three were re-run cleanly.
+
+No product file changed; the 148-test floor stands. Limits: two edges, one route, one speaker; PORT_ONLY; desktop paused.
+<!-- /re-report -->

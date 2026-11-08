@@ -1,0 +1,123 @@
+{
+  "iteration": 1867,
+  "cycle_id": "RE-C186",
+  "revision": 1,
+  "kind": "distinct reader on the returned document with a consumed returned-decode fault, and a nonvacuous writer retry publishing the changed order",
+  "recorded_utc": "2026-11-08T08:00:58+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1867
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": "none: 1867 changes no product file. Module floor 148 stands.",
+  "measured": {
+    "writer_child": {
+      "pid": 4652,
+      "exit": 0,
+      "directory": "runs/iteration1867-c186"
+    },
+    "reader_child": {
+      "pid": 20436,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "distinct_from_writer": true
+    },
+    "writer_nonvacuity": {
+      "path": "doc-X.json",
+      "saves": 3,
+      "first_write": "code0 returned document",
+      "fault": {
+        "call": 3,
+        "temp_and_target_present": true,
+        "binding_restored_before_raise": true
+      },
+      "after_refusal": "the code0 bytes stay in place",
+      "retry": "publishes the code1 returned document -- different bytes"
+    },
+    "reader": {
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "C:\\re\\zlato2re\\runs\\iteration1867-c186\\reader_child.py",
+        "--level",
+        "l2_2_1",
+        "--x",
+        "110",
+        "--y",
+        "63",
+        "--resume-checkpoint",
+        "C:\\re\\zlato2re\\runs\\iteration1867-c186\\doc-X.json"
+      ],
+      "passive_pre_open": {
+        "level": "l2_2_1",
+        "orders": {
+          "L2_1.P143_Zemfira": 1
+        },
+        "flags": {
+          "L2_1.P143_Zemfira": 1
+        },
+        "party": [
+          "L2_1.P143_Zemfira"
+        ],
+        "owner": null,
+        "resumed": true,
+        "checkpoint_path": "doc-X.json",
+        "observed_before": "the accepted auto-open"
+      },
+      "auto_open": "publishes page 886 with the SAME known roster the document records",
+      "authored_continuation": {
+        "pages": [
+          "886",
+          "4394",
+          "4512"
+        ],
+        "effect": "the loaded code1 order becomes code0 with the flag kept"
+      },
+      "consumed_reader_fault": {
+        "target": "placed_checkpoint.decode_ordered_return_checkpoint",
+        "call": 2,
+        "binding_restored_before_raise": true,
+        "refusal": "Refused: ordered return refused: injected consumed-load fault; state unchanged.",
+        "only_refusal_in_the_reader": true
+      },
+      "identical_retry": "installs l2_2_1 with the code1 order, the admitted roster, owner absence, a retired result and untouched bytes"
+    },
+    "verifier": {
+      "path": "runs/iteration1867-c186/verify.py",
+      "result": "24 checks passed, 0 failures"
+    },
+    "ablations": {
+      "retry_without_a_changed_live_state": {
+        "failures": 1,
+        "failed": [
+          "the_retry_published_DIFFERENT_bytes_from_the_pre_fault_file"
+        ]
+      },
+      "load_fault_never_fires": {
+        "failures": 7,
+        "failed": [
+          "the_retry_published_DIFFERENT_bytes_from_the_pre_fault_file",
+          "the_passive_pre_open_state_is_the_installed_return",
+          "the_fault_reached_the_consumed_returned_decode",
+          "the_reader_refusal_is_named_once",
+          "the_only_refusal_is_the_load_fault",
+          "the_refused_load_changed_nothing",
+          "the_identical_retry_installed_the_returned_document"
+        ]
+      },
+      "continuation_keeps_the_same_order": {
+        "failures": 1,
+        "failed": [
+          "the_authored_continuation_CHANGED_the_loaded_order"
+        ]
+      }
+    },
+    "ablation_note": "the first continuation_keeps_the_same_order attempt targeted run.py, where the sequence does not exist; the recorded result comes from the reader.py run"
+  },
+  "limits": [
+    "Two exercised edges, not a fault campaign; one route and one speaker.",
+    "The continuation pages 886/4394/4512 are the authored route for this speaker.",
+    "PORT_ONLY; no native world-save/AI/commerce claim; desktop paused."
+  ],
+  "desktop_required": false
+}
