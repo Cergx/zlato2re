@@ -1,0 +1,70 @@
+{
+  "iteration": 1861,
+  "cycle_id": "RE-C184",
+  "revision": 4,
+  "kind": "reconnaissance during the governed wait: the malformed/type refusal population at the ordinary resume boundary",
+  "recorded_utc": "2026-11-08T06:00:21+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1861
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "not_an_iteration_outcome": "measured while the r4 review is pending; it changes no product, test or harness file and starts no iteration",
+  "measured": {
+    "method": "each corruption is a COPY of the run's own doc-R.json loaded through the ordinary `python -m replay.placed_terminal --level l2_2_1 --x 110 --y 63 --resume-checkpoint` boundary; exit status and stderr are the only signals",
+    "cases": {
+      "party_as_string": {
+        "exit": 2,
+        "stderr": "Placed terminal refused resume: party members must be a sequence",
+        "refused": true
+      },
+      "orders_as_object": {
+        "exit": 2,
+        "stderr": "Placed terminal refused resume: companion orders must be a sequence",
+        "refused": true
+      },
+      "order_missing_flag": {
+        "exit": 2,
+        "stderr": "Placed terminal refused resume: a companion order must carry exactly person, policy_code and state_flag",
+        "refused": true
+      },
+      "order_flag_as_bool": {
+        "exit": 2,
+        "stderr": "Placed terminal refused resume: a companion order state_flag is not an integer or null",
+        "refused": true
+      },
+      "schema_out_of_range": {
+        "exit": 2,
+        "stderr": "Placed terminal refused resume: checkpoint schema 9 is not supported",
+        "refused": true
+      },
+      "party_result_as_string": {
+        "exit": 2,
+        "stderr": "Placed terminal refused resume: party result is not a number",
+        "refused": true
+      },
+      "order_extra_field": {
+        "exit": 2,
+        "stderr": "Placed terminal refused resume: a companion order must carry exactly person, policy_code and state_flag",
+        "refused": true
+      }
+    },
+    "refused": 7,
+    "total": 7,
+    "messages": {
+      "party_as_string": "party members must be a sequence",
+      "orders_as_object": "companion orders must be a sequence",
+      "order_missing_flag": "a companion order must carry exactly person, policy_code and state_flag",
+      "order_flag_as_bool": "a companion order state_flag is not an integer or null",
+      "schema_out_of_range": "checkpoint schema 9 is not supported",
+      "party_result_as_string": "party result is not a number",
+      "order_extra_field": "a companion order must carry exactly person, policy_code and state_flag"
+    },
+    "significance": "the r3 review listed 'strict malformed/type/domain/closed-state/consumed-input refusals ... still need the planned ordinary boundary proof'. Domain and non-member are proven in 1860, consumed-input in 1861, and this probe now shows seven malformed/type cases refusing at the same boundary with distinct messages"
+  },
+  "limits": [
+    "A probe, not an iteration deliverable: seven hand-made corruptions, each refused once; no reader was run twice.",
+    "The files live under runs/ and are not product behaviour."
+  ],
+  "desktop_required": false
+}
