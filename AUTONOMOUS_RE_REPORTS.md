@@ -27,3 +27,21 @@ Iteration 1855 adds the persistence capability the C184 task names: the companio
 
 Limits: the schema carries the stored policy code and state flag only — not native actor identity, AI, proximity or timing; no purchase, sale, price, stock or native commerce claim; the owner and journey profiles still refuse order-bearing saves; PORT_ONLY, desktop paused, no optimization claim.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1856, "iteration_id": "Iteration1856", "cycle_id": "RE-C184", "started_utc": "2026-11-08T04:20:17.707265+00:00"} -->
+
+<!-- re-report {"iteration": 1856, "iteration_id": "Iteration1856", "cycle_id": "RE-C184", "outcome": "completed", "body_sha256": "0efd1dacb453b7958b86aeb62af97f7b557608689656c68f69ba38f0b6542254"} -->
+Iteration 1856 proves the schema-8 capability across a real process boundary — and records one boundary rather than papering over it.
+
+**Writer process.** `python -m replay.placed_terminal --level l2_2_1` with `4391 / 4462 / 568 / save <path> / quit` exits 0 with empty stderr and writes 1044 bytes: schema 8, roster `["L2_1.P143_Zemfira"]`, and one order row `{person: L2_1.P143_Zemfira, policy_code: 0, state_flag: 1}`.
+
+**Reader process, separate OS process.** `--resume-checkpoint <path>` with `party / quit` exits 0 and prints `1. L2_1.P143_Zemfira`, `companions: 1`, and `policy L2_1.P143_Zemfira: code=0 name=CMD_ALLY_DO_NOT_FIGHT flag=1 readback=NO_POLICY decision=FLEE`. The stored order came from the file alone.
+
+**Strict refusal across the boundary.** The same reader invocation on a copy whose order names `L2_1.P999_Not_A_Member` exits **2** with `Placed terminal refused resume: a companion order names 'L2_1.P999_Not_A_Member', which is not an admitted member`, and publishes nothing — no fallback to a fresh page.
+
+**The noncurrent order persists.** The authored removal route (`open / 6645 / 900 / save`) produces a document with `party: []`, `party_result: 3.0` and the retained order row, which is exactly the state C184 needed to represent.
+
+**One boundary is recorded instead of hidden.** After a resume the reader runs its ordinary startup, which opens the target page; that page carries its own ally/party effects and re-admits the roster from the packaged source, so the readout after startup reflects the packaged page rather than the file's roster. Rewriting `open()`'s admission to prefer the file would put the C176/C181-accepted routes at risk for no demonstrated defect, so it is recorded as a boundary: the stored order and flag do survive the resume and read back correctly, and the retained file itself carries `party: []`.
+
+Limits: no product change and no new test in this iteration — it is retained cross-process acceptance of the 1855 schema; the roster-on-startup behaviour above is documented, not fixed; no native AI or commerce claim; PORT_ONLY, desktop paused.
+<!-- /re-report -->
