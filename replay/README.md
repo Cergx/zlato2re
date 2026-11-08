@@ -1215,6 +1215,22 @@ with an earned owner saves as schema 5 with no orders, the companion profile
 saves schema 8, and an order-bearing save anywhere else still refuses with
 `the checkpoint schema does not represent stored ally orders`.
 
+### Schema 7 records the RETURNED order-bearing journey (Iteration1865)
+
+The packaged return edge `L2_2_1_e_L2_1` keeps the stored orders too, and there
+the roster is **known**: `travel_to('L2_2_1')` from `l2_1` succeeds and
+re-admits the companion roster. Schema 7, profile
+`calculated-placed-hero-ordered-return-closed-progress-v3`, records that state
+with `owner: null`, the bounded `orders` block and an explicit `party` list.
+
+The `party` list is not free-form: `save` and `resume` both require it to equal
+the **admitted** roster, and every order must name an admitted member. The
+profile selection is exact — an order-bearing entry journey with an admitted
+roster is a returned journey (schema 7); with an empty or absent roster it is the
+destination journey (schema 6); anything else refuses. `resume` installs the
+return entry, the roster, the orders and owner absence, and retires the live
+`policy_result`.
+
 ## Read-only spell-effect frame preview
 
 From either main viewer mode, “Preview BoilingBlood effect frames

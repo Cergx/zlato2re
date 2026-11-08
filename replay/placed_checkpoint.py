@@ -716,6 +716,132 @@ ORDERED_JOURNEY_SCHEMA = 6
 ORDERED_JOURNEY_PROFILE = 'calculated-placed-hero-ordered-journey-closed-progress-v2'
 
 
+ORDERED_RETURN_SCHEMA = 7
+# The supported RETURNED population: the same stored orders, now at the companion
+# level with its admitted roster KNOWN. Membership is a recorded value here, not
+# an unknown one, and the owner is still absent.
+ORDERED_RETURN_PROFILE = 'calculated-placed-hero-ordered-return-closed-progress-v3'
+
+
+def encode_ordered_return_checkpoint(identity, committed, resource_blobs,
+                                     session_values, evaluation_digest, orders,
+                                     party_members):
+    """Serialize one closed RETURNED journey that holds stored orders and a roster."""
+    document = {
+        'schema': ORDERED_RETURN_SCHEMA,
+        'profile': ORDERED_RETURN_PROFILE,
+        'boundary': 'closed',
+        'identity': _journey_identity_block(identity),
+        'committed': _owner_committed_block(committed),
+        'session': _session_block(session_values),
+        'evaluation_sha256': _digest(evaluation_digest),
+        'resource_sha256': resource_fingerprints(resource_blobs),
+        'owner': None,
+        'party': [str(member) for member in party_members],
+        'orders': _orders_block(orders),
+    }
+    return json.dumps(document, sort_keys=True,
+                      ensure_ascii=False).encode('utf-8')
+
+
+def read_ordered_return_identity(payload):
+    """Structural read of the ordered return identity; no resource comparison."""
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'committed',
+                     'session', 'evaluation_sha256', 'resource_sha256', 'owner',
+                     'party', 'orders'), 'checkpoint')
+    if document['schema'] != ORDERED_RETURN_SCHEMA:
+        raise PlacedCheckpointError('checkpoint schema %r is not supported'
+                                    % document['schema'])
+    if document['profile'] != ORDERED_RETURN_PROFILE:
+        raise PlacedCheckpointError('checkpoint profile %r is not supported'
+                                    % document['profile'])
+    if document['boundary'] != 'closed':
+        raise PlacedCheckpointError('checkpoint boundary %r is not supported'
+                                    % document['boundary'])
+    return _journey_identity_block(document['identity'])
+
+
+def decode_ordered_return_checkpoint(payload, expected_identity, admitted_members,
+                                     resource_blobs, expected_session,
+                                     evaluation_digest):
+    """Decode the returned journey against the route AND the known roster."""
+    document = _json_loads(payload)
+    read_ordered_return_identity(payload)
+    if document['identity'] != _journey_identity_block(expected_identity):
+        raise PlacedCheckpointError(
+            'checkpoint journey identity does not match the reconstructed route')
+    if document['evaluation_sha256'] != _digest(evaluation_digest):
+        raise PlacedCheckpointError(
+            'checkpoint evaluation snapshot does not match the configured packaged grants')
+    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+        raise PlacedCheckpointError(
+            'checkpoint resource identity does not match the configured sources')
+    stored_session = _session_block(document['session'])
+    expected_block = _session_block(expected_session)
+    for key in _SESSION_KEYS:
+        left, right = stored_session[key], expected_block[key]
+        if isinstance(left, dict) or isinstance(right, dict):
+            if left != right:
+                raise PlacedCheckpointError(
+                    'checkpoint session %r does not match this session' % key)
+        elif not _same_number(left, right):
+            raise PlacedCheckpointError(
+                'checkpoint session %r does not match this session' % key)
+    if document['owner'] is not None:
+        raise PlacedCheckpointError(
+            'this checkpoint must record owner absence, not an owner')
+    admitted = () if admitted_members is None else tuple(admitted_members)
+    stored_party = document['party']
+    if (not isinstance(stored_party, list)
+            or any(not isinstance(member, str) for member in stored_party)):
+        raise PlacedCheckpointError('the ordered return party is invalid')
+    if tuple(stored_party) != admitted:
+        raise PlacedCheckpointError(
+            'the ordered return roster is not the admitted roster')
+    committed = _owner_committed_block(document['committed'])
+    orders = _orders_block(document['orders'])
+    for row in orders:
+        if row['person'] not in admitted:
+            raise PlacedCheckpointError(
+                'a stored order names a person who is not an admitted member')
+    return committed, tuple(stored_party), orders
+
+
+def save_ordered_return_checkpoint(path, identity, committed, resource_blobs,
+                                   session_values, evaluation_digest, orders,
+                                   admitted_members):
+    """Write the ordered return profile atomically, after checking the roster."""
+    admitted = () if admitted_members is None else tuple(admitted_members)
+    if not admitted:
+        raise PlacedCheckpointError('the ordered return requires an admitted roster')
+    for row in orders:
+        if row['person'] not in admitted:
+            raise PlacedCheckpointError(
+                'a stored order names a person who is not an admitted member')
+    path = resolve_path(path)
+    payload = encode_ordered_return_checkpoint(
+        identity, committed, resource_blobs, session_values,
+        evaluation_digest, orders, admitted)
+    directory = os.path.dirname(os.path.abspath(path))
+    os.makedirs(directory, exist_ok=True)
+    fd, temporary = tempfile.mkstemp(prefix='.placed-ordered-return-checkpoint-',
+                                     suffix='.tmp', dir=directory)
+    try:
+        with os.fdopen(fd, 'wb') as stream:
+            stream.write(payload)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    except BaseException:
+        try:
+            os.unlink(temporary)
+        except FileNotFoundError:
+            pass
+        raise
+    return len(payload)
+
+
 def encode_ordered_journey_checkpoint(identity, committed, resource_blobs,
                                       session_values, evaluation_digest, orders):
     """Serialize one closed DESTINATION journey that still holds stored orders."""

@@ -3729,6 +3729,7 @@ else:
             self.assertEqual(pathlib.Path(path).read_bytes(), before)
 
     def test_an_ordered_journey_refuses_an_owner_or_a_destination_roster(self):
+        import json as _json
         import tempfile
 
         from replay.placed_session import HeroParty, bind_fresh_hero_current_owner, \
@@ -3749,10 +3750,19 @@ else:
                 session.save(os.path.join(base, 'with-owner.json'))
             self.assertFalse(os.path.exists(os.path.join(base, 'with-owner.json')))
             session.hero_owner = None
+            # C186 replaced this guard: the ADMITTED roster is the supported
+            # returned population and now writes schema 7 instead of refusing.
+            admitted_path = os.path.join(base, 'with-roster.json')
             session.party = HeroParty(('L2_1.P143_Zemfira',))
+            session.save(admitted_path)
+            returned = _json.loads(pathlib.Path(admitted_path).read_text(encoding='utf-8'))
+            self.assertEqual(returned['schema'], 7)
+            self.assertEqual(returned['party'], ['L2_1.P143_Zemfira'])
+            # A roster that is not the admitted one still refuses.
+            session.party = HeroParty(('L2_1.P143_Zemfira', 'L2_1.P999_X'))
             with self.assertRaises(PlacedSessionRefused):
-                session.save(os.path.join(base, 'with-roster.json'))
-            self.assertFalse(os.path.exists(os.path.join(base, 'with-roster.json')))
+                session.save(os.path.join(base, 'foreign-roster.json'))
+            self.assertFalse(os.path.exists(os.path.join(base, 'foreign-roster.json')))
 
     def test_an_ordered_journey_refuses_a_foreign_or_malformed_document(self):
         import json as _json
@@ -3780,6 +3790,109 @@ else:
             pathlib.Path(owned).write_text(_json.dumps(with_owner), encoding='utf-8')
             with self.assertRaises(PlacedSessionRefused):
                 PlacedTerminalSession(level='l2_2_1', target=(110, 63)).resume(owned)
+
+    def _earned_ordered_return(self, base, name='ret.json'):
+        import json as _json
+
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        session.open()
+        for reply in (4391, 4462, 568):
+            session.choose(reply)
+        session.travel_to('L2_1')
+        session.travel_to('L2_2_1')
+        session.select_speaker_by_id('L2_1.P143_Zemfira')
+        session.dismiss()
+        path = os.path.join(base, name)
+        session.save(path)
+        return session, path, _json.loads(pathlib.Path(path).read_text(encoding='utf-8'))
+
+    def test_an_ordered_return_round_trips_roster_and_orders(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            session, path, document = self._earned_ordered_return(base)
+            self.assertEqual(document['schema'], 7)
+            self.assertEqual(document['profile'],
+                             'calculated-placed-hero-ordered-return-closed-progress-v3')
+            self.assertIsNone(document['owner'])
+            self.assertEqual(document['party'], ['L2_1.P143_Zemfira'])
+            self.assertEqual(document['orders'],
+                             [{'person': 'L2_1.P143_Zemfira', 'policy_code': 0,
+                               'state_flag': 1}])
+            self.assertEqual(document['identity']['entry_point']['name'],
+                             'L2_2_1_e_L2_1')
+            reader = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            reader.resume(path)
+            self.assertEqual(reader.level, 'l2_2_1')
+            self.assertEqual(reader.entry_point['name'], 'L2_2_1_e_L2_1')
+            # The roster is KNOWN here, unlike the destination journey.
+            self.assertEqual(reader.party_json(),
+                             {'members': ['L2_1.P143_Zemfira'], 'size': 2})
+            self.assertEqual(reader.policy_state.stored(),
+                             {'policies': {'L2_1.P143_Zemfira': 0},
+                              'flags': {'L2_1.P143_Zemfira': 1}})
+            self.assertIsNone(reader.hero_owner)
+            self.assertIsNone(reader.policy_result)
+
+            # A changed live state (retained1) is replaced by the document.
+            live = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            live.open()
+            for reply in (4391, 4462, 568):
+                live.choose(reply)
+            live.open()
+            for reply in (4391, 4443, 568):
+                live.choose(reply)
+            self.assertEqual(live.policy_state.stored(),
+                             {'policies': {'L2_1.P143_Zemfira': 1},
+                              'flags': {'L2_1.P143_Zemfira': 1}})
+            live.resume(path)
+            self.assertEqual(live.policy_state.stored(),
+                             {'policies': {'L2_1.P143_Zemfira': 0},
+                              'flags': {'L2_1.P143_Zemfira': 1}})
+
+    def test_an_ordered_return_refuses_a_wrong_roster_owner_or_target(self):
+        import json as _json
+        import tempfile
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            session, path, document = self._earned_ordered_return(base)
+            # An EMPTY roster is the unknown-membership case: it writes the
+            # destination profile, it does not fail.
+            from replay.placed_session import HeroParty
+            empty_path = os.path.join(base, 'empty-roster.json')
+            session.party = HeroParty(())
+            session.save(empty_path)
+            empty_document = _json.loads(pathlib.Path(empty_path).read_text(encoding='utf-8'))
+            self.assertEqual(empty_document['schema'], 6)
+            self.assertIsNone(empty_document['owner'])
+            self.assertNotIn('party', empty_document)
+            # A roster that is neither the admitted one nor empty must refuse.
+            session.party = HeroParty(('L2_1.P143_Zemfira', 'L2_1.P999_X'))
+            with self.assertRaises(PlacedSessionRefused):
+                session.save(os.path.join(base, 'extra-roster.json'))
+            self.assertFalse(os.path.exists(os.path.join(base, 'extra-roster.json')))
+
+            # A document whose roster is not the admitted one refuses on load.
+            wrong = _json.loads(_json.dumps(document))
+            wrong['party'] = ['L2_1.P999_Not_A_Member']
+            bad_party = os.path.join(base, 'bad-party.json')
+            pathlib.Path(bad_party).write_text(_json.dumps(wrong), encoding='utf-8')
+            with self.assertRaises(PlacedSessionRefused):
+                PlacedTerminalSession(level='l2_2_1', target=(110, 63)).resume(bad_party)
+
+            owned = _json.loads(_json.dumps(document))
+            owned['owner'] = {'unexpected': True}
+            bad_owner = os.path.join(base, 'bad-owner.json')
+            pathlib.Path(bad_owner).write_text(_json.dumps(owned), encoding='utf-8')
+            with self.assertRaises(PlacedSessionRefused):
+                PlacedTerminalSession(level='l2_2_1', target=(110, 63)).resume(bad_owner)
+
+            foreign = _json.loads(_json.dumps(document))
+            foreign['identity']['target'] = [1, 2]
+            bad_target = os.path.join(base, 'bad-target.json')
+            pathlib.Path(bad_target).write_text(_json.dumps(foreign), encoding='utf-8')
+            with self.assertRaises(PlacedSessionRefused):
+                PlacedTerminalSession(level='l2_2_1', target=(110, 63)).resume(bad_target)
 
     def test_atlas_marks_only_an_exact_pin_and_never_fuzzily_matches(self):
         from host_data import pak_data_dir

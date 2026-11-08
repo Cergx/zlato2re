@@ -1,0 +1,115 @@
+{
+  "iteration": 1865,
+  "cycle_id": "RE-C186",
+  "revision": 1,
+  "kind": "schema 7 ordered return: the packaged return edge keeps the stored orders with the admitted roster known",
+  "recorded_utc": "2026-11-08T07:58:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1865
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": "replay/placed_checkpoint.py: schema 7 calculated-placed-hero-ordered-return-closed-progress-v3 with encode / identity-read / decode / atomic writer; the roster is a recorded list that must equal the admitted roster, the owner stays absent, orders are checked against that roster. replay/placed_session.py: `_checkpoint_profile` distinguishes the returned population (admitted roster) from the destination one (empty roster) and refuses anything else; `save` writes it; `resume` installs level/target/return entry, the admitted roster, orders, owner absence and a retired result. tests: 2 new focused tests.",
+  "measured": {
+    "child": {
+      "pid": 8552,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "directory": "runs/iteration1865-c186",
+      "verifier": "23 checks passed, 0 failures"
+    },
+    "documents": {
+      "E": {
+        "bytes": 978,
+        "sha256_head": "931eff38"
+      },
+      "C0": {
+        "bytes": 1044,
+        "sha256_head": "05d6a292"
+      },
+      "RET": {
+        "bytes": 1466,
+        "sha256_head": "9031e919"
+      }
+    },
+    "returned_document": {
+      "schema": 7,
+      "profile": "calculated-placed-hero-ordered-return-closed-progress-v3",
+      "owner": null,
+      "party": [
+        "L2_1.P143_Zemfira"
+      ],
+      "orders": [
+        {
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 0,
+          "state_flag": 1
+        }
+      ],
+      "entry": "L2_2_1_e_L2_1",
+      "target": [
+        110,
+        63
+      ]
+    },
+    "route": [
+      "dismiss",
+      "save order-free companion",
+      "open/4391/4462/568",
+      "save C0 (schema 8)",
+      "travel L2_1 (orders kept, party None)",
+      "travel L2_2_1 (return edge, roster re-admitted)",
+      "speaker L2_1.P143_Zemfira (target (110,63), page 886, offered 892/6645/4391)",
+      "892 (offered authored close)",
+      "save RET (schema 7)",
+      "party",
+      "quit"
+    ],
+    "return_travel": {
+      "result": "SUCCEEDS: level l2_2_1, target (32,94), entry L2_2_1_e_L2_1, orders retained, party re-admitted",
+      "correction": "confirms the C185 review: my earlier 'return travel refuses' claim was wrong"
+    },
+    "guard_replaced": {
+      "before": "the ordered journey refused an admitted destination roster",
+      "after": "an admitted roster writes schema 7 and resumes with that roster installed"
+    },
+    "ablations": {
+      "admitted_roster_treated_as_unknown": {
+        "failures": 3,
+        "failed": [
+          "the_returned_document_is_schema7",
+          "the_returned_document_records_owner_absence_and_the_admitted_roster",
+          "the_returned_document_was_written"
+        ]
+      },
+      "owner_absence_written_as_an_empty_owner": {
+        "failures": 2,
+        "failed": [
+          "the_returned_document_records_owner_absence_and_the_admitted_roster",
+          "the_returned_document_was_written"
+        ]
+      },
+      "route_restarts_instead_of_returning": {
+        "failures": 8,
+        "failed": [
+          "no_refusal_in_the_route",
+          "the_returned_document_is_schema7",
+          "the_returned_document_keeps_the_orders",
+          "the_returned_document_binds_the_return_edge",
+          "the_returned_document_was_written",
+          "the_route_has_no_restart",
+          "both_travel_edges_are_in_the_route",
+          "the_returned_save_adopts_the_path_and_keeps_the_state"
+        ]
+      }
+    }
+  },
+  "limits": [
+    "One route and one companion speaker; the returned document is not yet loaded in an ordinary consumer (1866).",
+    "The offered close used is 892; order-changing offers belong to 1866.",
+    "PORT_ONLY; no native world-save/AI/commerce claim; desktop paused."
+  ],
+  "module": "Ran 148 tests in 363.241s -- OK (floor 146 -> 148)",
+  "desktop_required": false,
+  "contract_change": "the C185 guard `the ordered journey records unknown destination membership and cannot represent an admitted destination roster` is REPLACED by the supported returned profile: an admitted roster now writes schema 7. The 1862 test that pinned the refusal was updated to assert the schema-7 write plus a non-admitted roster refusing, so the change is explicit rather than an incidental test edit."
+}
