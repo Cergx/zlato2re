@@ -793,6 +793,15 @@ class PlacedSession:
                          # file's repeat flag and adds the page's HeroHasParty.
                          {'L23_zevfira_povtor': 4.0, 'HeroHasParty': 2.0})
 
+    def _require_ordered_point(self, identity, point, label):
+        """A reader accepts an ordered document only at that form's measured point."""
+        if (identity['level'], tuple(identity['target']), identity['area_key']) != \
+                (point['level'], point['target'], point['area_key']):
+            raise PlacedSessionRefused(
+                'the %s ordered checkpoint is bound to %s at %s in %s, not %s at %s in %s'
+                % (label, point['level'], list(point['target']), point['area_key'],
+                   identity['level'], list(identity['target']), identity['area_key']))
+
     def _checkpoint_profile(self, require_owner=False):
         """Select one explicit profile; a mismatch refuses rather than guessing."""
         if self.entry_point is not None:
@@ -807,6 +816,11 @@ class PlacedSession:
                         'represent a calculated Hero owner')
                 point = (self.level, tuple(self.target), self.area_key)
                 population = placed_checkpoint.ordered_population(self.party)
+                if self.committed:
+                    raise PlacedSessionRefused(
+                        'the ordered checkpoint records the closed empty committed '
+                        'population and cannot represent %r'
+                        % (sorted(self.committed),))
                 if point == (self.COMPANION_PROFILE['level'],
                              self.COMPANION_PROFILE['target'],
                              self.COMPANION_PROFILE['area_key']):
@@ -1086,6 +1100,11 @@ class PlacedSession:
                     'use the placed terminal')
             stored = placed_checkpoint.read_ordered_return_identity(payload)
             identity = self.reconstructed_journey_identity(stored)
+            # The returned form is bound to the measured returned point on the
+            # WRITE side; without the same binding here a valid-source document
+            # at another profile's point would be accepted.
+            self._require_ordered_point(identity, self.COMPANION_PROFILE,
+                                        'returned')
             authority = admitted_party(self.levels,
                                        self.COMPANION_PROFILE['level'])
             admitted_members = (() if authority is None
@@ -1129,6 +1148,8 @@ class PlacedSession:
                     'use the placed terminal')
             stored = placed_checkpoint.read_ordered_journey_identity(payload)
             identity = self.reconstructed_journey_identity(stored)
+            self._require_ordered_point(identity, self.ORDERED_JOURNEY_POINT,
+                                        'destination journey')
             authority = admitted_party(self.levels,
                                        self.COMPANION_PROFILE['level'])
             admitted_members = (() if authority is None

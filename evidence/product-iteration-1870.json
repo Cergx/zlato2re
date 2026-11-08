@@ -1,0 +1,41 @@
+{
+  "iteration": 1870,
+  "cycle_id": "RE-C186",
+  "revision": 3,
+  "kind": "partial: the two ordered product asymmetries are fixed and reproduced, the observation envelope upgrade is not delivered",
+  "recorded_utc": "2026-11-08T08:50:20+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1870
+  },
+  "status": "REPORTED",
+  "outcome": "partial",
+  "product_change": {
+    "files": [
+      "replay/placed_session.py",
+      "replay/placed_checkpoint.py"
+    ],
+    "reader_point_binding": "`_require_ordered_point` now binds each ordered READER to the same measured point the writer uses: the returned form to l2_2_1 (110,63) RL_5, the destination journey to l2_1 (233,155) RL_5; the writer already refused both other points",
+    "ordered_committed_guard": "both ordered forms now record the closed EMPTY committed population: the writer refuses a non-empty `committed` and both decoders refuse a non-empty block, matching the measured documents (committed {}) instead of accepting arbitrary named numeric overrides through `_owner_committed_block`",
+    "not_done": "no `party_result` coherence rule was added: the ordered encoding has no party_result field and resume installs None, which the review accepted as intentional"
+  },
+  "reproduction": {
+    "valid_source_wrong_context": "a schema-7 (returned) document describing the JOURNEY point l2_1 (233,155) with that level's real resource hashes and party ['L2_1.P143_Zemfira'] was ACCEPTED before the fix and is now REFUSED with 'the returned ordered checkpoint is bound to l2_2_1 at [110, 63] in RL_5, not l2_1 at [233, 155] in RL_5'",
+    "legitimate_route": "the genuine schema-6 journey still resumes at l2_1",
+    "committed": "a document with a non-empty committed block is now refused by both ordered decoders; the writer refuses one before writing",
+    "regression": "the five ordered tests still pass (23.0 s)"
+  },
+  "not_delivered": [
+    "behavioural tests for the two new refusals were not added; only the existing five were run",
+    "README was not updated for the point binding and the committed guard",
+    "the observation envelope was NOT upgraded: receivers are still not compared, party-read immediate pairs are still unasserted, the writer's model at refusal and the writer sink are still unasserted, effective/unset env fields and the two control-variable meanings are still missing, the imported C163 sink is still unpinned, and the reader still snapshots without packaged/save resources",
+    "no joined ordinary run with both recovery edges under the upgraded observation"
+  ],
+  "self_correction": [
+    "I began 1870, the single N1 integration iteration, without the remaining capacity to carry its whole scope; the honest record is partial rather than a completed claim, and the review that the r3 plan places immediately after 1870 should judge the delivered half"
+  ],
+  "limits": [
+    "Two product guards with reproductions; four of the review's five observation items remain open.",
+    "PORT_ONLY; desktop paused; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}

@@ -1,12 +1,12 @@
-<!-- re-reports {"cycle_id":"RE-C186","revision":2,"review_baseline":1867,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C186","revision":3,"review_baseline":1869,"N":1} -->
 
 # Active autonomous RE iteration reports
 
-RE-C186r2/G4/N3; original baseline1864/review1867. SAME original return-journey outcome stays OPEN: THREE COMPLETED starts1865–1867 preserved below, cycle3/10, old interval3/4, seven ceiling starts remain. After verified revise: interval0/3, next1868/review by1870. Groups1/3 supported for actual route/two edges;2/4 partial. Actual return WITHOUT Restart, schema7 known-roster Save/changed-state Load/distinct resume and executed order work. Known-empty→unknown fallback and symmetric context population need correction; BOTH-stage/direct-producer/fresh-resource/raw-mutation envelope incomplete. Reproduce+repair+corrected actual consumer, not a new lifecycle or hash-only finalizer.
+RE-C186r3/G4/N1; original baseline1864/review1869. SAME original return-journey outcome stays OPEN: FIVE COMPLETED starts1865–1869 preserved below, cycle5/10, old interval2/3, five ceiling starts remain. After verified revise: interval0/1, next1870/review after1870. Groups1/3 supported for actual route/two edges;2/4 partial.1868 corrected known-empty→unknown writer fallback, and1869 retains joined different-target/consumed-read recovery with raw mutations. Reader point/whole closed-population symmetry, complete observing model/receiver/read assertions and finite reader-resource/sink/control identities still need integration. Not a new lifecycle or hash/count/fault-only finalizer.
 
-C185 remains CLOSED COMPLETED r1; all1862–1864 starts/reports preserved under reviews/archive/RE-C185/. Its old return-refusal claim was unestablished and is now refuted by1865's successful packaged return. Preserve all corrections and canonical bodies below; r1 plan/pre-r2 reports/global/user snapshots plus revision1-closure/audit are under reviews/archive/RE-C186/. This is a superseded PLAN REVISION, not a cycle close or reporting event.
+C185 remains CLOSED COMPLETED r1; all1862–1864 starts/reports preserved under reviews/archive/RE-C185/. Its old return-refusal claim was unestablished and is refuted by1865's successful packaged return. Preserve all corrections and canonical bodies below; r2 plan/pre-r3 reports/global/user snapshots plus revision2-closure/audit are under reviews/archive/RE-C186/; r1 archives unchanged. This is a superseded PLAN REVISION, not a cycle close or reporting event.
 
-Parent verifies authentic strategist bridge and ready reviews/transitions/RE-C186-r1-to-r2.json with verify-revision, aligns default-owned compact sole STATE/NEXT preserving Iteration1867/history/close records/lessons/all accounting, then revise. Never activate/verify-transition, reset active reports, rename C186 or dispatch a C186 reporter. Begin BEFORE substantive work. Canonical start/report blocks below remain VERBATIM; no RE starts in this metadata.
+Parent verifies authentic strategist bridge and ready reviews/transitions/RE-C186-r2-to-r3.json with verify-revision, aligns default-owned compact sole STATE/NEXT preserving Iteration1869/history/close records/lessons/all FIVE starts, then revise. Never activate/verify-transition, reset active reports, rename C186 or dispatch a C186 reporter. Begin BEFORE substantive work. Canonical start/report blocks below remain VERBATIM; no RE starts in this metadata.
 
 BACKGROUND ONLY; desktop terminally paused. No Tk/Tcl/game/DXWnd/focus/input/capture/native-memory/debugger/audio/retry/new driver. Mode/STOP/pause/owner/roles/standing authorization unchanged; only operator clears STOP. All deferred verdicts unchanged; no new removal/reunion persistence subsystem, C179 commerce hunt or count/hash/fault/quota finalizer. Whole project incomplete; no native world-save/AI/GUI/commerce/parity; optimization UNMEASURED. No user-only prerequisite; optional UA-C023-ATTACH deferred, UA-OMO-VERSION fulfilled.
 
@@ -94,4 +94,20 @@ Iteration 1869 joins the two recovery edges to the corrected returned consumer a
 Verifier **32/32**; five ablations bite 5 / 4 / 1 / 2 / 2, one of them isolated (binding restoration). Three of my own slips are recorded: the reader's proof constant kept the harness path, an inherited refusal predicate contradicted the injected faults, and two ablations crashed the harness instead of testing it — both replaced, the bad attempts kept as dropped.
 
 No product file changed; floor 148 stands. PORT_ONLY; desktop paused; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1870, "iteration_id": "Iteration1870", "cycle_id": "RE-C186", "started_utc": "2026-11-08T08:48:19.270666+00:00"} -->
+
+<!-- re-report {"iteration": 1870, "iteration_id": "Iteration1870", "cycle_id": "RE-C186", "outcome": "partial", "body_sha256": "8c52a44359acd869515eca1a885b50429d41098b06024c9ffdd06d5f2bd0f650"} -->
+Iteration 1870 was to carry the whole r3 correction. It carries the two product asymmetries and stops there, so this is recorded as **partial**.
+
+**Reader context is now bound like the writer.** `_require_ordered_point` refuses an ordered document whose identity is not that form's measured point: the returned form must be at `l2_2_1 (110,63)` in `RL_5`, the destination journey at `l2_1 (233,155)`. The reproduction is the reviewer's case, constructed rather than forged: a schema-7 document describing the **journey** point, carrying that level's real resource hashes and `party: ['L2_1.P143_Zemfira']`, was **accepted** before the change and is now refused with `the returned ordered checkpoint is bound to l2_2_1 at [110, 63] in RL_5, not l2_1 at [233, 155] in RL_5`. The genuine schema-6 journey still resumes.
+
+**The ordered committed population is closed.** `_owner_committed_block` accepted arbitrary named numeric overrides, and the ordered paths never checked the whole population. Both ordered forms now record the closed **empty** committed block: the writer refuses a non-empty one before writing and both decoders refuse a non-empty one on read, which matches the measured documents. I did not add a `party_result` rule, because the ordered encoding has no such field and the review calls the existing retirement intentional.
+
+**What was not delivered**, and this is why the outcome is partial: no behavioural tests for the two new refusals, no README update, and none of the observation-envelope work — receivers are still uncompared, party-read immediate pairs unasserted, the writer's model-at-refusal and writer sink unasserted, effective/unset env fields and the `ATOMIC_FAULT_TARGET`/`READER_FAULT_AT` meanings missing, the imported C163 sink unpinned, and the reader still snapshots without packaged/save resources.
+
+**My sequencing error, stated plainly:** I opened 1870, the single N1 integration iteration, without the capacity to carry its whole scope. Recording partial is the honest result; the review the r3 plan places immediately after 1870 should judge what the delivered half is worth.
+
+The five ordered tests still pass (five ran, 23.0 s). PORT_ONLY; desktop paused; optimization UNMEASURED.
 <!-- /re-report -->

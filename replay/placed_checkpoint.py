@@ -802,6 +802,9 @@ def decode_ordered_return_checkpoint(payload, expected_identity, admitted_member
     if document['owner'] is not None:
         raise PlacedCheckpointError(
             'this checkpoint must record owner absence, not an owner')
+    if document['committed']:
+        raise PlacedCheckpointError(
+            'the ordered return records the closed empty committed population')
     admitted = ordered_population(admitted_members) or ()
     if not admitted:
         raise PlacedCheckpointError(
@@ -917,6 +920,9 @@ def decode_ordered_journey_checkpoint(payload, expected_identity, admitted_membe
     if document['owner'] is not None:
         raise PlacedCheckpointError(
             'this checkpoint must record owner absence, not an owner')
+    if document['committed']:
+        raise PlacedCheckpointError(
+            'the ordered journey records the closed empty committed population')
     committed = _owner_committed_block(document['committed'])
     orders = _orders_block(document['orders'])
     # `admitted_members` is the ORDER AUTHORITY here, not a destination roster:
