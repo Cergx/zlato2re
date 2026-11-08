@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C186",
+  "revision": 3,
+  "cycle_closed": false,
+  "recorded_utc": "2026-11-08T08:47:20.748700+00:00",
+  "checks": {
+    "all_five_canonical_start_report_bytes_preserved": true,
+    "original_four_acceptance_groups_verbatim": true,
+    "history_old_bytes_preserved_as_suffix": true,
+    "state_untouched": true,
+    "workflow_status_untouched": true,
+    "loop_untouched": true,
+    "all_preimage_archives_verbatim": true
+  },
+  "preserved_iterations": [
+    1865,
+    1866,
+    1867,
+    1868,
+    1869
+  ],
+  "report_reset": false,
+  "reporter_required": false
+}

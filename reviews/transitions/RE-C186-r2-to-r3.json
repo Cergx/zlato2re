@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C186-r2-to-r3",
+  "cycle_id": "RE-C186",
+  "next_cycle": "RE-C186",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 2,
+  "next_revision": 3,
+  "baseline_iteration": 1864,
+  "old_review_baseline": 1867,
+  "review_baseline": 1869,
+  "old_review_budget": 3,
+  "review_budget": 1,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1865,
+    1866,
+    1867,
+    1868,
+    1869
+  ],
+  "cycle_started_iterations": 5,
+  "remaining_ceiling_starts": 5,
+  "iteration_range": [
+    1865,
+    1869
+  ],
+  "outcomes": {
+    "1865": "completed",
+    "1866": "completed",
+    "1867": "completed",
+    "1868": "completed",
+    "1869": "completed"
+  },
+  "old_interval_starts_consumed": 2,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1870,
+  "review_after_iteration": 1870,
+  "review_path": "reviews/review-RE-C186-r2.md",
+  "disposition_path": "reviews/archive/RE-C186/revision2-closure.json",
+  "recovery_path": "reviews/transitions/RE-C186-r2-to-r3.pre-revision.json",
+  "audit_path": "reviews/archive/RE-C186/reviewer-verification-r2.json",
+  "preservation_path": "reviews/archive/RE-C186/revision2-preservation-verification.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C186/task-plan-r2.md",
+      "sha256": "7a0ea0285cc53a16c4d88a85ad8ed522f31510b00a3293cc37eb5a6bc44194b1"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C186/iteration-reports-before-r3.md",
+      "sha256": "84c943234ad4165c481414476eeaf2f000dadb94530d2febd9627e93d8c72733"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C186/revision2-closure.json",
+      "sha256": "33256ee4f2d5ad04e8b7f2e3cecdf49b7a9fa1c72c6d3ff2139524646268b118"
+    }
+  ],
+  "owner_snapshot_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C186/global-plan-before-r3.md",
+      "sha256": "0c5edd732f4eb4f7fbf9c42c61d38cb64103dd09bf22036629f200f58b9f7265"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C186/user-actions-before-r3.md",
+      "sha256": "dacf0bd75818e12764e71478ecb02fd5f52c220210a4a86f3fa1f35b2f7921ef"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "recommended_state_alignment": {
+    "iteration": 1869,
+    "cycle_id": "RE-C186",
+    "revision": 3,
+    "global_milestone": "G4",
+    "N": 1,
+    "baseline_iteration": 1864,
+    "review_baseline": 1869,
+    "cycle_started_iterations": 5,
+    "starts_since_review": 0,
+    "next_iteration": 1870,
+    "review_after_iteration": 1870,
+    "compact_next": "RE-C186 r3/G4/N1, baseline1864/review1869; cycle5/10, interval0/1;1870 integrated symmetric ordered population/context correction and complete same-consumer observation, review after1870. BACKGROUND ONLY; see review-RE-C186-r2 and reviewer-verification-r2.",
+    "preserve": "Iteration1869 and full factual history/close records/lesson high-water; all starts/reports1865–1869 and corrections; move long NEXT measurements into a named factual section rather than deleting."
+  },
+  "group_verdicts": {
+    "1": "supported_observed_route",
+    "2": "partial",
+    "3": "supported_two_exercised_edges",
+    "4": "partial"
+  },
+  "unresolved_dependency": "Residual asymmetric ordered reader profile/context and whole closed committed/result population; incomplete retained model/receiver/read assertions, reader resource observations, actual sink/control identities. Reproduce/correct/verify integrated same consumer in1870; no user-only prerequisite.",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED",
+  "recorded_utc": "2026-11-08T08:47:20.763221+00:00",
+  "modified_paths": [
+    "reviews/review-RE-C186-r2.md",
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/archive/RE-C186/task-plan-r2.md",
+    "reviews/archive/RE-C186/iteration-reports-before-r3.md",
+    "reviews/archive/RE-C186/global-plan-before-r3.md",
+    "reviews/archive/RE-C186/user-actions-before-r3.md",
+    "reviews/archive/RE-C186/revision2-closure.json",
+    "reviews/archive/RE-C186/reviewer-verification-r2.json",
+    "reviews/archive/RE-C186/revision2-preservation-verification.json",
+    "reviews/transitions/RE-C186-r2-to-r3.pre-revision.json",
+    "reviews/transitions/RE-C186-r2-to-r3.json"
+  ],
+  "intentionally_unchanged": [
+    "AUTONOMOUS_RE_STATE.md",
+    "reviews/workflow-status.json",
+    "AUTONOMOUS_RE_LOOP.md",
+    "AUTONOMOUS_RE_RESULTS_RU.md",
+    "implementation",
+    "tests",
+    "evidence",
+    "canonical and mutation run artifacts",
+    "STOP/owner/roles"
+  ],
+  "review_sha256": "1d8656873d492d7f0a28ea4862b93cd0910228f949698d08a707f76de12c3d1b",
+  "disposition_sha256": "33256ee4f2d5ad04e8b7f2e3cecdf49b7a9fa1c72c6d3ff2139524646268b118",
+  "recovery_sha256": "de3642fc09965581bc7c9e7274ac06402b4d290108dfce259b2434d618f4949b",
+  "audit_sha256": "26b3c84dd0032c14cbbdd404002bd9b4c97ea918b0642939911388fc9ef2889b",
+  "preservation_sha256": "83be2cf3a318b5aaded572ae7cff2c8dd31308b91d89d494f5cdfb7c79ad84a5",
+  "next_plan_sha256": "b12b2391e4f9397f0e42b9a0d26c2745792c8343240e02d4d56964c1d281d99c",
+  "global_plan_sha256": "ea70467183a46eef86a455a2120e1e897dc36c128ecff39d916a9fc6318d9434",
+  "user_actions_sha256": "fa282b48af48661048e54d1bf21cda3091a15d3914fc2ee09228d924f9206e0d",
+  "reports_sha256": "345449d93c5e07a888fdd9fb3762d3899328a7dc89a2898274d7c7acb185638f",
+  "history_sha256": "4d66b5f6ced314dabf746bec8e347ec8cb7ee892833f9e23e172423e05ae2f14",
+  "verification": {
+    "all_five_canonical_start_report_bytes_preserved": true,
+    "original_four_acceptance_groups_verbatim": true,
+    "history_old_bytes_preserved_as_suffix": true,
+    "state_untouched": true,
+    "workflow_status_untouched": true,
+    "loop_untouched": true,
+    "all_preimage_archives_verbatim": true
+  }
+}

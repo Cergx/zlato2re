@@ -1,0 +1,43 @@
+{
+  "iteration": 1869,
+  "cycle_id": "RE-C186",
+  "revision": 2,
+  "kind": "corrections after the C186 r2 review: reader context asymmetry, missing ordered committed/result guard, and an incomplete observing envelope",
+  "recorded_utc": "2026-11-08T08:48:05+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1869
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "corrections": [
+    {
+      "field": "reader context symmetry (PRODUCT)",
+      "recorded": "the ordered population rules were described as shared by writer and readers",
+      "correct": "only the WRITER enforces the two measured points: `resume` (1087-1104, 1130-1146) applies no point/profile guard, and `_reconstructed_journey_identity` (740-776) accepts a real packaged edge/entry plus ANY placed person at the stored target, so a valid-source document at a wrong profile context is accepted",
+      "effect": "1870 reproduces a discriminating valid-source/wrong-context case, then binds both writers and readers to the same two points",
+      "class": "SOURCE-IDENTIFIED by the reviewer, not a runtime reproduction"
+    },
+    {
+      "field": "ordered committed/result population",
+      "recorded": "the ordered save and decode paths were treated as guarded because they call `_owner_committed_block`",
+      "correct": "`_owner_committed_block` accepts arbitrary named numeric overrides; unlike the companion save (1004-1022) the ordered branches (957-999) and decoders (776-823, 880-932) never check the supported whole closed population or party-result coherence, and ordered encoding omits `party_result` while resume installs None",
+      "effect": "1870 determines the actually reachable allowed population from the retained route, then refuses unsupported combinations symmetrically"
+    },
+    {
+      "field": "observing proof completeness",
+      "recorded": "per-mutation raw retention as the fix for the envelope",
+      "correct": "the verifier never compares `receivers`, never asserts party-read immediate pairs, checks only files (not the model) on the writer refusal, does not assert the writer sink, relies on manifest booleans for resource stability, checks `env_set` but not effective/unset fields, omits `ATOMIC_FAULT_TARGET`/`READER_FAULT_AT` from declared meanings, and does not pin the imported C163 sink; missing-key comparisons can pass as None==None",
+      "effect": "1870 asserts model/receiver/file equality and read pairs, declares the control variables, and pins the sink"
+    },
+    {
+      "field": "reader resource pins",
+      "recorded": "`reader.py` states it does not consume save/PAK resources and snapshots without resource paths",
+      "correct": "false: the child constructs the real session, reconstructs packaged travel and decodes against packaged blobs, so its 30 pins contain no packaged/save entries and the writer's after-snapshot cannot substitute",
+      "effect": "1870 pins the finite reader resource set at both reader stages"
+    }
+  ],
+  "limits": [
+    "Corrections and three product/observation gaps to close in 1870; no capability claim."
+  ],
+  "desktop_required": false
+}

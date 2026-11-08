@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "kind": "superseded_plan_revision",
+  "cycle_id": "RE-C186",
+  "revision": 2,
+  "successor_revision": 3,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1864,
+  "old_review_baseline": 1867,
+  "old_N": 3,
+  "old_interval_starts_consumed": 2,
+  "review_baseline": 1869,
+  "next_N": 1,
+  "preserved_iterations": [
+    1865,
+    1866,
+    1867,
+    1868,
+    1869
+  ],
+  "iteration_range": [
+    1865,
+    1869
+  ],
+  "cycle_started_iterations": 5,
+  "remaining_ceiling_starts": 5,
+  "durable_starts": [
+    {
+      "iteration": 1865,
+      "iteration_id": "Iteration1865",
+      "cycle_id": "RE-C186",
+      "started_utc": "2026-11-08T07:36:15.033083+00:00"
+    },
+    {
+      "iteration": 1866,
+      "iteration_id": "Iteration1866",
+      "cycle_id": "RE-C186",
+      "started_utc": "2026-11-08T07:55:35.853216+00:00"
+    },
+    {
+      "iteration": 1867,
+      "iteration_id": "Iteration1867",
+      "cycle_id": "RE-C186",
+      "started_utc": "2026-11-08T07:58:27.035546+00:00"
+    },
+    {
+      "iteration": 1868,
+      "iteration_id": "Iteration1868",
+      "cycle_id": "RE-C186",
+      "started_utc": "2026-11-08T08:14:53.402429+00:00"
+    },
+    {
+      "iteration": 1869,
+      "iteration_id": "Iteration1869",
+      "cycle_id": "RE-C186",
+      "started_utc": "2026-11-08T08:36:10.023294+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1865,
+      "iteration_id": "Iteration1865",
+      "cycle_id": "RE-C186",
+      "outcome": "completed",
+      "body_sha256": "f7fea027ceee769c90ff13cdfdb851ce4bdada05dcfd773fe4ad3bead80d7727"
+    },
+    {
+      "iteration": 1866,
+      "iteration_id": "Iteration1866",
+      "cycle_id": "RE-C186",
+      "outcome": "completed",
+      "body_sha256": "9b75e170150b9683a60750766ca97eeb8c164ef303820e4d3dd316b5c5cb8694"
+    },
+    {
+      "iteration": 1867,
+      "iteration_id": "Iteration1867",
+      "cycle_id": "RE-C186",
+      "outcome": "completed",
+      "body_sha256": "4bb6a28b9fd7901c71b2265e29893a90376a449c52e2a6f151b46895568797eb"
+    },
+    {
+      "iteration": 1868,
+      "iteration_id": "Iteration1868",
+      "cycle_id": "RE-C186",
+      "outcome": "completed",
+      "body_sha256": "eeabe31249e0821a14c9cbd81d92578dba26737cfe8826a8d492f08c74d3ac1e"
+    },
+    {
+      "iteration": 1869,
+      "iteration_id": "Iteration1869",
+      "cycle_id": "RE-C186",
+      "outcome": "completed",
+      "body_sha256": "32ed7308bd493575aa274fd0b73f40cb214811c4608d7771d1cee3c7eef4cf60"
+    }
+  ],
+  "outcomes": {
+    "1865": "completed",
+    "1866": "completed",
+    "1867": "completed",
+    "1868": "completed",
+    "1869": "completed"
+  },
+  "group_verdicts": {
+    "1": "supported_observed_route",
+    "2": "partial",
+    "3": "supported_two_exercised_edges",
+    "4": "partial"
+  },
+  "review_path": "reviews/review-RE-C186-r2.md",
+  "reason": "Known-empty writer correction and raw recovery are real, but ordered reader context/whole closed population and observing finite reader-resource/control assertions remain incomplete. Same outcome, no native/user-only dependency.",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C186/task-plan-r2.md",
+      "sha256": "7a0ea0285cc53a16c4d88a85ad8ed522f31510b00a3293cc37eb5a6bc44194b1"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C186/iteration-reports-before-r3.md",
+      "sha256": "84c943234ad4165c481414476eeaf2f000dadb94530d2febd9627e93d8c72733"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "recorded_utc": "2026-11-08T08:43:59.817133+00:00"
+}

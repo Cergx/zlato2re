@@ -2,17 +2,12 @@
   "schema": 1,
   "active_cycle": "RE-C186",
   "last_transition": {
-    "id": "RE-C186-r1-to-r2",
-    "receipt": "reviews/transitions/RE-C186-r1-to-r2.json",
+    "id": "RE-C186-r2-to-r3",
+    "receipt": "reviews/transitions/RE-C186-r2-to-r3.json",
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C186",
-    "reason": "C186 r2 outcome delivered across 1868-1869: the r1 product incoherence is fixed with one shared three-way population predicate and point-bound forms (red-green proof, suite 148 OK), and the same corrected consumer now carries both recovery edges with complete fresh producer/reader pins (45 writer, 30 reader), a different-target writer fault at the named new path, a consumed ordered-return decode fault, identical retries installing the documents, and per-mutation retained raw witnesses; verifiers 22/22 and 32/32 with five bite-tested ablations",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -25,23 +20,25 @@
   ],
   "last_review": {
     "cycle_id": "RE-C186",
-    "revision": 1,
-    "review_path": "reviews/review-RE-C186-r1.md",
-    "receipt": "reviews/transitions/RE-C186-r1-to-r2.json",
-    "disposition": "reviews/archive/RE-C186/revision1-closure.json",
+    "revision": 2,
+    "review_path": "reviews/review-RE-C186-r2.md",
+    "receipt": "reviews/transitions/RE-C186-r2-to-r3.json",
+    "disposition": "reviews/archive/RE-C186/revision2-closure.json",
     "status": "resolved",
     "resolved_by": "default",
     "agent_id": null,
     "decision": "revise_approach",
     "authorized": {
-      "revision": 2,
-      "review_budget": 3,
-      "review_baseline": 1867,
+      "revision": 3,
+      "review_budget": 1,
+      "review_baseline": 1869,
       "cycle_hard_max": 10,
       "starts_preserved": [
         1865,
         1866,
-        1867
+        1867,
+        1868,
+        1869
       ]
     }
   },

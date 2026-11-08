@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_recovery",
+  "cycle_id": "RE-C186",
+  "revision": 2,
+  "next_revision": 3,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "preserved_iterations": [
+    1865,
+    1866,
+    1867,
+    1868,
+    1869
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C186/task-plan-r2.md",
+      "sha256": "7a0ea0285cc53a16c4d88a85ad8ed522f31510b00a3293cc37eb5a6bc44194b1"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C186/iteration-reports-before-r3.md",
+      "sha256": "84c943234ad4165c481414476eeaf2f000dadb94530d2febd9627e93d8c72733"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C186/global-plan-before-r3.md",
+      "sha256": "0c5edd732f4eb4f7fbf9c42c61d38cb64103dd09bf22036629f200f58b9f7265"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C186/user-actions-before-r3.md",
+      "sha256": "dacf0bd75818e12764e71478ecb02fd5f52c220210a4a86f3fa1f35b2f7921ef"
+    }
+  ],
+  "disposition_path": "reviews/archive/RE-C186/revision2-closure.json",
+  "original_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "7a0ea0285cc53a16c4d88a85ad8ed522f31510b00a3293cc37eb5a6bc44194b1",
+    "AUTONOMOUS_RE_REPORTS.md": "84c943234ad4165c481414476eeaf2f000dadb94530d2febd9627e93d8c72733",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "0c5edd732f4eb4f7fbf9c42c61d38cb64103dd09bf22036629f200f58b9f7265",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "dacf0bd75818e12764e71478ecb02fd5f52c220210a4a86f3fa1f35b2f7921ef",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "017f8aa6668934715a535b918e9c7b33b44092f24d6987b22998ff5a2fa5beca",
+    "AUTONOMOUS_RE_STATE.md": "60329bb82867853f28985314fac4168b071fe5ec67748344c4e516d18c20ade6",
+    "reviews/workflow-status.json": "6d75a1e9950d512a65b69508f57f1b31529f47d2407ec56b38923f59fe68f839",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74"
+  },
+  "sequence_note": "All four owner preimages were archived and hash-verified before replacing TASK_PLAN. This recovery/disposition record was materialized after that first plan edit but before other owner replacements; original REPORTS and accounting remained intact. No claim of an earlier recovery-record write.",
+  "report_reset": false,
+  "reporter_required": false,
+  "recorded_utc": "2026-11-08T08:45:36.908363+00:00"
+}
