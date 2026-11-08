@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C182",
+    "reason": "the joined ordinary-child envelope specified in r2 is delivered in runs/iteration1848-c182-joined: full route incl. offered nontrade 2661, duplicate-id positions and a distinct reference, a reached detail fault with immediate model+file equality, exact restoration before the identical retry, a stable live receiver, execution metadata, 18 stable pins, an installed child sink with zero attempts, verifier 28/28 and three biting ablations; it also found and fixed a real silent-close defect",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
