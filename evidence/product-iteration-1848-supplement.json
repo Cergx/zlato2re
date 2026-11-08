@@ -1,0 +1,40 @@
+{
+  "iteration": 1848,
+  "cycle_id": "RE-C182",
+  "revision": 2,
+  "kind": "supplement: the canonical child PID and two observing claims corrected after the r2 review",
+  "recorded_utc": "2026-11-08T03:55:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1849
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "supersedes_fields_of": "evidence/product-iteration-1848.json",
+  "corrections": [
+    {
+      "field": "measured.joined_child.child_pid",
+      "recorded": 11568,
+      "correct": 17800,
+      "evidence": "the r2 review read the canonical manifest/proof and found 17800; the recorded value was copied from an earlier run of the same harness",
+      "cause": "the same class of error as C181's 20304: a PID sampled before the final canonical regeneration",
+      "effect_on_acceptance": "none; identity is carried by the stdout hash and the retained artifact set"
+    },
+    {
+      "field": "the declared exclusion of party/party_result from the model comparison",
+      "recorded": "excluded because the party readout was said to write them",
+      "correct": "unfounded: PlacedSession.party_readout is read-only, and 1849 measures the party pair as EQUAL with both fields inside the population",
+      "evidence": "evidence/product-iteration-1849.json and runs/iteration1849-c182-envelope/proof.jsonl",
+      "effect_on_acceptance": "the 1848 comparison was weaker than claimed; the stronger, exclusion-free measurement exists in 1849"
+    },
+    {
+      "field": "sink_installed provenance",
+      "recorded": "inferred from a separate `python -c import sitecustomize` after the product exited",
+      "correct": "that is not evidence of installation inside the product child; 1849 asserts the guard inside the child, fires a positive control there and requires the log to exist",
+      "effect_on_acceptance": "the 1848 sink claim is withdrawn as standalone evidence"
+    }
+  ],
+  "limits": [
+    "This supplement corrects three claims; it adds no new behavioural evidence."
+  ],
+  "desktop_required": false
+}

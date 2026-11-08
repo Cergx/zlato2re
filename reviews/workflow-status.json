@@ -2,17 +2,12 @@
   "schema": 1,
   "active_cycle": "RE-C182",
   "last_transition": {
-    "id": "RE-C182-r1-to-r2",
-    "receipt": "reviews/transitions/RE-C182-r1-to-r2.json",
+    "id": "RE-C182-r2-to-r3",
+    "receipt": "reviews/transitions/RE-C182-r2-to-r3.json",
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C182",
-    "reason": "the joined ordinary-child envelope specified in r2 is delivered in runs/iteration1848-c182-joined: full route incl. offered nontrade 2661, duplicate-id positions and a distinct reference, a reached detail fault with immediate model+file equality, exact restoration before the identical retry, a stable live receiver, execution metadata, 18 stable pins, an installed child sink with zero attempts, verifier 28/28 and three biting ablations; it also found and fixed a real silent-close defect",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -25,23 +20,24 @@
   ],
   "last_review": {
     "cycle_id": "RE-C182",
-    "revision": 1,
-    "review_path": "reviews/review-RE-C182-r1.md",
-    "receipt": "reviews/transitions/RE-C182-r1-to-r2.json",
-    "disposition": "reviews/archive/RE-C182/revision1-closure.json",
+    "revision": 2,
+    "review_path": "reviews/review-RE-C182-r2.md",
+    "receipt": "reviews/transitions/RE-C182-r2-to-r3.json",
+    "disposition": "reviews/archive/RE-C182/revision2-closure.json",
     "status": "resolved",
     "resolved_by": "default",
     "agent_id": null,
-    "decision": "extend_budget",
+    "decision": "revise_approach",
     "authorized": {
-      "revision": 2,
+      "revision": 3,
       "review_budget": 3,
-      "review_baseline": 1847,
+      "review_baseline": 1848,
       "cycle_hard_max": 10,
       "starts_preserved": [
         1845,
         1846,
-        1847
+        1847,
+        1848
       ]
     }
   },

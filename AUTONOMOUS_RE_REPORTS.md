@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C182","revision":2,"review_baseline":1847,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C182","revision":3,"review_baseline":1848,"N":3} -->
 
 # Active autonomous RE iteration reports
 
@@ -82,4 +82,26 @@ Iteration 1848 built the ONE coherent ordinary-child envelope the r2 review spec
 **Three ablations, all biting:** removing the silent-close message fails 1; making the detail always print row 1 fails 1 (only after the content join was added — the first round produced 0, and that is recorded); keeping the wrapper installed fails 2. All artifacts restored byte-identically, and the accepted run was regenerated afterwards.
 
 Limits: read-only detail and refusal; no merchant identity, stock, price, quantity, purchase, sale or native transaction; one injected failure at one consumed callable is not a fault campaign; the model snapshot is the terminal session's declared population, not an OS-wide claim.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1849, "iteration_id": "Iteration1849", "cycle_id": "RE-C182", "started_utc": "2026-11-08T02:47:12.683981+00:00"} -->
+
+<!-- re-report {"iteration": 1849, "iteration_id": "Iteration1849", "cycle_id": "RE-C182", "outcome": "completed", "body_sha256": "87bb2ab727090093168515037c97b8cfc68edc22275984d7bdd7b3a8b4845c94"} -->
+Iteration 1849 rebuilt the envelope the r3 review asked for, and every correction it named is now measured rather than asserted.
+
+**Per-command observation that survives restoration.** The observer no longer depends on the detail callable: it wraps `run` and substitutes a stdin proxy that snapshots the complete declared model, the receiver ids and a path-keyed file population **before** handing each line to the loop. Eighteen boundaries cover the seventeen commands plus the end state, so each consecutive pair is "state after command N" and "state before command N+1". All ten `trade-row` pairs are equal — the successful reads, the two malformed/out-of-range refusals, both absent-preview refusals, the fault refusal and the retry — while the publishing `4293`, `open`, `2661` and `quit` pairs differ, which proves the equality is not vacuous.
+
+**The review's point about `party` is confirmed by measurement.** With roster and result now inside the compared population, the `party` pair is equal: `party_readout` is read-only. The 1848 exclusion was unfounded and is gone.
+
+**The fault is observed before any other command.** Its pair is (fault command → next boundary), the next boundary is `party`, and the pair is equal, so the refusal changed nothing and was seen before anything else ran.
+
+**Source identity is finite and pinned.** 28 non-null pins, stable across the run: 14 product/docs files, 2 config files (`local/host.json`, `automation/host_paths.py`), the four packaged PAKs actually consumed (`sdb`, `items`, `scripts`, `levels`, hashed over 542847/4044708/3000694/402004345 bytes), 6 harness files and both sink files.
+
+**The sink is asserted where it matters.** The child's own `sitecustomize` loads the C163 sink by path, records `guard_installed: true` with the product child's PID, and fires one positive control that raises — leaving exactly one line in `desktop.jsonl`, for the control case only, and none for the product route. `verify.py` requires the log to exist; a missing file can no longer pass as zero attempts.
+
+**All detail content is joined.** Five blocks in order (1, 2, 417, 1, 1), each matched to its prepared row, packaged description and raw tuple. The post-fault retry equals the control's **last** block — the control has six blocks because its reoffered read also succeeds, which is the honest difference.
+
+**Verification 26/26, four ablations all biting:** no fault (3 failures), skipped restoration (1), sink dropped from the child (3), wrong row (1). One hygiene defect was found in my own ablation step — the text-mode restore rewrote LF as CRLF — and it is corrected in the record rather than papered over; the canonical run was regenerated to 26/26.
+
+No product file changed in this iteration, so the module was deliberately not re-run; the 129-test floor from 1848 stands. Limits: the snapshot is the terminal session's declared population, not OS-wide atomicity; one injected failure at one consumed callable is not a fault campaign; PORT_ONLY, read-only, desktop paused.
 <!-- /re-report -->

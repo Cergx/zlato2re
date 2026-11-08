@@ -1,0 +1,126 @@
+{
+  "iteration": 1849,
+  "cycle_id": "RE-C182",
+  "revision": 3,
+  "kind": "instrumentation envelope rebuilt as the r3 review required: input-boundary per-command observation, complete model incl. roster, path-keyed files, all detail blocks joined in order, sink asserted and positive-controlled inside the product child, finite source population pinned",
+  "recorded_utc": "2026-11-08T03:50:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1849
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": "none: 1849 changes no product file; it rebuilds the observing envelope and verifies the 1848 behavior. The module was deliberately not re-run because the product bytes are unchanged.",
+  "review_corrections_addressed": [
+    {
+      "correction": "no per-command read/refusal/retry pairs; observation died with the restored callable",
+      "answer": "the observer now snapshots at the INPUT boundary (a stdin proxy installed by wrapping run), so every command is observed before and after and observation survives restoration. 18 boundaries cover 17 commands plus the end state."
+    },
+    {
+      "correction": "party/party_result were excluded on a false premise",
+      "answer": "they are included now, and the measurement confirms the review: the party pair is EQUAL, i.e. party_readout is read-only. No field is excluded any more."
+    },
+    {
+      "correction": "the only fault comparison happened after ordinary party",
+      "answer": "the fault's pair is (fault command -> next boundary) and it is equal, so the refusal is observed before any other command runs."
+    },
+    {
+      "correction": "source/config identity not retained",
+      "answer": "28 non-null pins, all stable: 14 product/docs, 2 config (local/host.json + automation/host_paths.py), 4 packaged PAKs (sdb, items, scripts, levels, sha256 over 542847/4044708/3000694/402004345 bytes), 6 harness, 2 sink files."
+    },
+    {
+      "correction": "sink evidence overstated (separate process, missing log read as zero)",
+      "answer": "the sink is asserted inside the product child (guard_installed true with the child's PID), a positive control fires there and raises, desktop.jsonl EXISTS with exactly one line for the control case and none for the product route, and verify.py requires the file rather than mapping absence to zero."
+    },
+    {
+      "correction": "wrong occurrence selected; descriptions never checked",
+      "answer": "all five detail blocks are joined in order to their prepared row AND its packaged description AND raw tuple; the post-fault retry is compared to the control's LAST block (the control has six blocks because its reoffered read also succeeds)."
+    }
+  ],
+  "measured": {
+    "child": {
+      "pid": 20412,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "directory": "runs/iteration1849-c182-envelope"
+    },
+    "boundaries": {
+      "count": 18,
+      "commands": [
+        "4293",
+        "trade-row 1",
+        "trade-row 2",
+        "trade-row 417",
+        "trade-row 1",
+        "trade-row abc",
+        "trade-row 9999",
+        "open",
+        "trade-row 1",
+        "2661",
+        "trade-row 1",
+        "open",
+        "4293",
+        "trade-row 1",
+        "party",
+        "trade-row 1",
+        "quit",
+        "<end>"
+      ],
+      "all_trade_row_pairs_equal": true,
+      "trade_row_pair_count": 10,
+      "state_changing_pairs": [
+        "4293",
+        "open",
+        "2661",
+        "quit"
+      ],
+      "party_pair_equal": true
+    },
+    "detail_blocks": {
+      "ordinals_in_order": [
+        1,
+        2,
+        417,
+        1,
+        1
+      ],
+      "all_match_prepared_row_and_description": true,
+      "retry_equals_control_last_block": true
+    },
+    "sink": {
+      "guard_installed_in_product_child": true,
+      "positive_control": "raised RuntimeError",
+      "desktop_log_lines": 1,
+      "product_attempts": 0
+    },
+    "verifier": {
+      "path": "runs/iteration1849-c182-envelope/verify.py",
+      "result": "26 checks passed, 0 failures"
+    },
+    "ablations": [
+      {
+        "name": "no_fault",
+        "failures": 3
+      },
+      {
+        "name": "skip_restoration",
+        "failures": 1
+      },
+      {
+        "name": "drop_child_sink",
+        "failures": 3
+      },
+      {
+        "name": "wrong_row",
+        "failures": 1
+      }
+    ],
+    "ablation_hygiene_note": "the drop_child_sink restore went through text mode and rewrote LF as CRLF; the bytes were normalised back and the record was corrected rather than left claiming byte equality. The canonical run was regenerated to 26/26 afterwards."
+  },
+  "limits": [
+    "No product change: this iteration is instrumentation and verification of already accepted behavior.",
+    "The model snapshot is the terminal session's declared population, not OS-wide atomicity.",
+    "One injected failure at one consumed callable is not a fault campaign.",
+    "Read-only detail; no merchant identity, stock, price, quantity, purchase, sale or native transaction; PORT_ONLY, desktop paused."
+  ],
+  "desktop_required": false
+}
