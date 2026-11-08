@@ -40,14 +40,7 @@
       ]
     }
   },
-  "reporting": {
-    "status": "pending",
-    "cycle_id": "RE-C184",
-    "kind": "cycle_result",
-    "agent_id": null,
-    "input_receipt": "reviews/transitions/RE-C184-r4-to-RE-C185.receipt.json",
-    "recorded_utc_required": true
-  },
+  "reporting": null,
   "last_reporting": {
     "status": "acknowledged",
     "cycle_id": "RE-C180",

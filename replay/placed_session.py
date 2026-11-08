@@ -794,6 +794,19 @@ class PlacedSession:
     def _checkpoint_profile(self, require_owner=False):
         """Select one explicit profile; a mismatch refuses rather than guessing."""
         if self.entry_point is not None:
+            if self.policy_state.has_orders():
+                # The bound population: authored orders carried across the
+                # packaged travel with an ABSENT owner and no destination roster.
+                if self.hero_owner is not None \
+                        and self.hero_owner.current_owner.items:
+                    raise PlacedSessionRefused(
+                        'the ordered journey records owner absence and cannot '
+                        'represent a calculated Hero owner')
+                if self.party is not None and tuple(self.party.members):
+                    raise PlacedSessionRefused(
+                        'the ordered journey records unknown destination membership '
+                        'and cannot represent an admitted destination roster')
+                return 'ordered_journey'
             if require_owner and (self.hero_owner is None
                                   or not self.hero_owner.current_owner.items):
                 raise PlacedSessionRefused(
@@ -880,7 +893,7 @@ class PlacedSession:
         # Schema 8 represents stored companion orders; the owner and journey
         # profiles still cannot, so an order-bearing save refuses there.
         orders = self._companion_orders()
-        if orders and profile != 'companion':
+        if orders and profile not in ('companion', 'ordered_journey'):
             raise PlacedSessionRefused(
                 'the checkpoint schema does not represent stored ally orders')
         target = path or self.checkpoint_path
@@ -902,6 +915,29 @@ class PlacedSession:
                 evaluation_digest=self.owner_evaluation_digest(),
                 items_pak=items, sdb_pak=sdb,
                 script_owners=self.script_owners)
+        elif profile == 'ordered_journey':
+            # Order authority travels with the document: the orders were authored
+            # at the companion level, so they are checked against THAT admission
+            # source, never against the destination's unknown roster.
+            if self.script_owners:
+                raise PlacedSessionRefused(
+                    'the ordered journey does not represent script-person item moves')
+            authority = admitted_party(self.levels,
+                                       self.COMPANION_PROFILE['level'])
+            admitted_members = (() if authority is None
+                                else tuple(authority.members))
+            identity = dict(self.identity(), entry_point=self.entry_point)
+            try:
+                blobs = self.journey_owner_resource_blobs(identity)
+            except PlacedSessionRefused:
+                raise
+            except (DialogueEntryError, OSError, KeyError, ValueError) as exc:
+                raise PlacedSessionRefused(
+                    'journey sources refused: %s' % exc) from exc
+            size = placed_checkpoint.save_ordered_journey_checkpoint(
+                target, identity, self.committed, blobs, self.session_values(),
+                evaluation_digest=self.owner_evaluation_digest(),
+                orders=orders, admitted_members=admitted_members)
         elif profile == 'companion':
             if self.script_owners:
                 raise PlacedSessionRefused(
@@ -976,11 +1012,59 @@ class PlacedSession:
                 'the live quest/stage requests are not representable by this checkpoint')
         payload = placed_checkpoint.read_payload(path)
         profile = placed_checkpoint.document_profile(payload)
-        if self.policy_state.has_orders() and profile != placed_checkpoint.COMPANION_PROFILE:
-            # Only the companion schema represents orders; the other profiles
-            # cannot carry the live map, so loading them beside it refuses.
+        if self.policy_state.has_orders() and profile not in (
+                placed_checkpoint.COMPANION_PROFILE,
+                placed_checkpoint.ORDERED_JOURNEY_PROFILE):
+            # Only these two schemas represent orders; the other profiles cannot
+            # carry the live map, so loading them beside it refuses.
             raise PlacedSessionRefused(
                 'the checkpoint schema does not represent stored ally orders')
+        if profile == placed_checkpoint.ORDERED_JOURNEY_PROFILE:
+            if not self.allow_journey:
+                raise PlacedSessionRefused(
+                    'this consumer cannot load a travel-aware journey checkpoint; '
+                    'use the placed terminal')
+            stored = placed_checkpoint.read_ordered_journey_identity(payload)
+            identity = self.reconstructed_journey_identity(stored)
+            authority = admitted_party(self.levels,
+                                       self.COMPANION_PROFILE['level'])
+            admitted_members = (() if authority is None
+                                else tuple(authority.members))
+            try:
+                blobs = self.journey_owner_resource_blobs(identity)
+            except PlacedSessionRefused:
+                raise
+            except (DialogueEntryError, OSError, KeyError, ValueError) as exc:
+                raise PlacedSessionRefused(
+                    'journey source refused: %s' % exc) from exc
+            try:
+                committed, orders = placed_checkpoint.decode_ordered_journey_checkpoint(
+                    payload, identity, admitted_members, blobs,
+                    self.session_values(), self.owner_evaluation_digest())
+            except placed_checkpoint.PlacedCheckpointError as exc:
+                # The consumer boundary refuses; it never installs a document it
+                # could not fully verify.
+                raise PlacedSessionRefused(
+                    'ordered journey refused: %s' % exc) from exc
+            self.level = identity['level']
+            self.target = tuple(identity['target'])
+            self.entry_point = identity['entry_point']
+            self.committed = committed
+            # Owner absence and unknown destination membership are installed as
+            # they are recorded: no fabricated owner, no invented empty roster.
+            self.hero_owner = None
+            self.script_owners = {}
+            self.party = None
+            self.party_result = None
+            self.policy_state = AllyPolicyState(
+                {entry['person']: entry['policy_code'] for entry in orders
+                 if entry['policy_code'] is not None},
+                {entry['person']: entry['state_flag'] for entry in orders
+                 if entry['state_flag'] is not None})
+            self.checkpoint_path = path
+            self.resumed = True
+            self.policy_result = None
+            return committed
         if profile == placed_checkpoint.JOURNEY_PROFILE:
             if not self.allow_journey:
                 raise PlacedSessionRefused(

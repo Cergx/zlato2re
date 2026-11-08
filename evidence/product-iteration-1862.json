@@ -1,0 +1,150 @@
+{
+  "iteration": 1862,
+  "cycle_id": "RE-C185",
+  "revision": 1,
+  "kind": "schema 6 ordered journey: stored orders now survive the packaged cross-level travel with explicit owner absence and unknown destination membership",
+  "recorded_utc": "2026-11-08T07:06:57+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1862
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": "replay/placed_checkpoint.py: schema 6 profile calculated-placed-hero-ordered-journey-closed-progress-v2 with encode/decode/identity-read and an atomic writer that checks order authority; `owner: None` is a recorded value. replay/placed_session.py: `_checkpoint_profile` selects ordered_journey only for the bound population (travelled, orders present, NO earned owner, NO admitted destination roster); `save` refuses an owner or a destination roster in that profile and checks orders against the l2_2_1 companion admission; `resume` installs the journey identity, orders, owner absence and unknown roster, retires the result, and surfaces decode refusals as PlacedSessionRefused. tests: 3 new focused tests. replay/README.md documents the profile and the refusal boundaries.",
+  "measured": {
+    "child": {
+      "pid": 10504,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "directory": "runs/iteration1862-c185",
+      "verifier": "24/24"
+    },
+    "documents": {
+      "E": {
+        "bytes": 978,
+        "sha256": "931eff38b5af33aae241c13e6c608b8b6e0ed5ab5f9f8a7b266919dcff1b95f3"
+      },
+      "C8": {
+        "bytes": 1044,
+        "sha256": "05d6a292733d6ca22e71c505588554cb7d8f19adfb3841126252b4769e668189"
+      },
+      "OJ": {
+        "bytes": 1428,
+        "sha256": "e016df2cb4c1fd701e6c208b1de10b3af25f80a3050e9b5cb01f5959801b360d"
+      }
+    },
+    "ordered_journey": {
+      "orders": [
+        {
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 0,
+          "state_flag": 1
+        }
+      ],
+      "owner": null,
+      "profile": "calculated-placed-hero-ordered-journey-closed-progress-v2",
+      "schema": 6,
+      "entry": "L2_1_e_L2_2_1",
+      "target": [
+        233,
+        155
+      ]
+    },
+    "route": [
+      "dismiss",
+      "save order-free companion (978 B)",
+      "open",
+      "4391",
+      "4462",
+      "568 (code0/flag1)",
+      "save order-bearing companion (1044 B, schema 8)",
+      "travel L2_1",
+      "speakers (22 rows, read-only)",
+      "speaker L2_1.P55_Korchma_Trader1",
+      "4293 (an offered authored close: placed_close)",
+      "save ordered journey (1428 B, schema 6)",
+      "party",
+      "quit"
+    ],
+    "travel_effect": {
+      "level": "l2_1",
+      "entry": "L2_1_e_L2_2_1",
+      "target": [
+        49,
+        83
+      ],
+      "orders_retained": {
+        "L2_1.P143_Zemfira": 0
+      },
+      "flags_retained": {
+        "L2_1.P143_Zemfira": 1
+      },
+      "party": null,
+      "owner": null,
+      "meaning": "the destination has no roster authority and no owner; the document records both as absence/unknown"
+    },
+    "authored_close": {
+      "reply": 4293,
+      "kind": "placed_close",
+      "effect": "closes the page with the orders intact",
+      "chosen_from": "the page offered exactly 4293 and 2661; 2661 is the remove-from-party command, so 4293 is the safe offered close"
+    },
+    "combination_checked": {
+      "with_owner": "refused (records owner absence)",
+      "with_destination_roster": "refused",
+      "foreign_target": "refused",
+      "non_member_order": "refused on write and read",
+      "owner_key_present": "refused",
+      "order_free": "still companion schema 8",
+      "earned_owner_journey": "unchanged schema 5 with no orders"
+    },
+    "verifier": {
+      "path": "runs/iteration1862-c185/verify.py",
+      "result": "24 checks passed, 0 failures"
+    },
+    "ablations": {
+      "orders_dropped_before_the_profile_choice": {
+        "failures": 5,
+        "failed": [
+          "the_ordered_journey_is_schema6_with_owner_absence",
+          "the_ordered_journey_binds_both_route_ends",
+          "no_refusal_in_the_route",
+          "the_journey_save_is_reached",
+          "the_journey_file_is_present_and_sized"
+        ]
+      },
+      "owner_absence_written_as_an_empty_owner": {
+        "failures": 2,
+        "failed": [
+          "the_ordered_journey_is_schema6_with_owner_absence",
+          "the_journey_file_is_present_and_sized"
+        ]
+      },
+      "order_authority_not_checked": {
+        "failures": 5,
+        "failed": [
+          "the_ordered_journey_is_schema6_with_owner_absence",
+          "the_ordered_journey_binds_both_route_ends",
+          "no_refusal_in_the_route",
+          "the_journey_save_is_reached",
+          "the_journey_file_is_present_and_sized"
+        ]
+      }
+    },
+    "ablations_meaning": {
+      "orders_dropped_before_the_profile_choice": "5 failures: the journey document, its route binding, the refusal count and the OJ save itself",
+      "owner_absence_written_as_an_empty_owner": "2 failures: the owner-absence field and the file size",
+      "order_authority_not_checked": "5 failures: a non-member order would have been written"
+    },
+    "module": {
+      "command": "python -m unittest tests.test_placed_terminal",
+      "result": "Ran 146 tests in 352.914s -- OK (floor 143 -> 146)"
+    },
+    "harness_defect_found_and_fixed": "the 1862 launcher did not delete stale documents, so a refused save read an earlier doc-OJ.json and the first ablation passed vacuously; the launcher now unlinks the documents before each run and the save check names doc-OJ.json explicitly"
+  },
+  "limits": [
+    "One measured route and one destination speaker; 22 destination speakers exist and only the P55 lead was exercised.",
+    "The document contains no script_owners by design; a session with script moves refuses the ordered journey.",
+    "No native world-save/AI/commerce/parity claim; PORT_ONLY; desktop paused."
+  ],
+  "desktop_required": false
+}

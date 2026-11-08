@@ -3660,6 +3660,127 @@ else:
                                  {'policies': {}, 'flags': {}})
                 self.assertIsNone(fresh.policy_result)
 
+    def _earned_ordered_journey(self, base, name='oj.json'):
+        import json as _json
+
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        session.open()
+        for reply in (4391, 4462, 568):
+            session.choose(reply)
+        session.travel_to('L2_1')
+        session.select_speaker_by_id('L2_1.P55_Korchma_Trader1')
+        session.dismiss()
+        path = os.path.join(base, name)
+        session.save(path)
+        return session, path, _json.loads(pathlib.Path(path).read_text(encoding='utf-8'))
+
+    def test_an_ordered_journey_round_trips_the_stored_orders(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            session, path, document = self._earned_ordered_journey(base)
+            self.assertEqual(document['schema'], 6)
+            self.assertEqual(document['profile'],
+                             'calculated-placed-hero-ordered-journey-closed-progress-v2')
+            # Owner absence is a recorded value, not a missing key.
+            self.assertIsNone(document['owner'])
+            self.assertEqual(document['orders'],
+                             [{'person': 'L2_1.P143_Zemfira', 'policy_code': 0,
+                               'state_flag': 1}])
+            self.assertEqual(document['identity']['entry_point']['name'],
+                             'L2_1_e_L2_2_1')
+            reader = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            reader.resume(path)
+            self.assertEqual(reader.level, 'l2_1')
+            self.assertEqual(reader.target, (233, 155))
+            self.assertEqual(reader.entry_point['name'], 'L2_1_e_L2_2_1')
+            self.assertEqual(reader.policy_state.stored(),
+                             {'policies': {'L2_1.P143_Zemfira': 0},
+                              'flags': {'L2_1.P143_Zemfira': 1}})
+            # Unknown destination membership and owner absence stay as recorded.
+            self.assertIsNone(reader.party)
+            self.assertIsNone(reader.hero_owner)
+            self.assertIsNone(reader.policy_result)
+            self.assertTrue(reader.resumed)
+
+            # A changed live state is replaced by the document, not merged.
+            live = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            live.open()
+            for reply in (4391, 4462, 568):
+                live.choose(reply)
+            live.open()
+            for reply in (4391, 4443, 568):
+                live.choose(reply)
+            self.assertEqual(live.policy_state.stored(),
+                             {'policies': {'L2_1.P143_Zemfira': 1},
+                              'flags': {'L2_1.P143_Zemfira': 1}})
+            live.resume(path)
+            self.assertEqual(live.policy_state.stored(),
+                             {'policies': {'L2_1.P143_Zemfira': 0},
+                              'flags': {'L2_1.P143_Zemfira': 1}})
+            self.assertEqual(live.level, 'l2_1')
+
+            # Restart discards the loaded journey and orders, keeping the bytes.
+            before = pathlib.Path(path).read_bytes()
+            live.restart()
+            self.assertEqual(live.level, 'l2_2_1')
+            self.assertEqual(live.policy_state.stored(), {'policies': {}, 'flags': {}})
+            self.assertIsNone(live.entry_point)
+            self.assertEqual(pathlib.Path(path).read_bytes(), before)
+
+    def test_an_ordered_journey_refuses_an_owner_or_a_destination_roster(self):
+        import tempfile
+
+        from replay.placed_session import HeroParty, bind_fresh_hero_current_owner, \
+            initialize_fresh_hero_inventory
+        from host_data import pak_data_dir
+        from pak_reader import Pak
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            session, path, document = self._earned_ordered_journey(base)
+            directory = pak_data_dir()
+            owner = bind_fresh_hero_current_owner(initialize_fresh_hero_inventory(
+                Pak(os.path.join(directory, 'scripts.pak')),
+                Pak(os.path.join(directory, 'sdb.pak')),
+                Pak(os.path.join(directory, 'items.pak')),
+                world_level=0, rng_seed=1))
+            session.hero_owner = owner
+            with self.assertRaises(PlacedSessionRefused):
+                session.save(os.path.join(base, 'with-owner.json'))
+            self.assertFalse(os.path.exists(os.path.join(base, 'with-owner.json')))
+            session.hero_owner = None
+            session.party = HeroParty(('L2_1.P143_Zemfira',))
+            with self.assertRaises(PlacedSessionRefused):
+                session.save(os.path.join(base, 'with-roster.json'))
+            self.assertFalse(os.path.exists(os.path.join(base, 'with-roster.json')))
+
+    def test_an_ordered_journey_refuses_a_foreign_or_malformed_document(self):
+        import json as _json
+        import tempfile
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            session, path, document = self._earned_ordered_journey(base)
+            wrong_target = _json.loads(_json.dumps(document))
+            wrong_target['identity']['target'] = [1, 2]
+            foreign = os.path.join(base, 'foreign.json')
+            pathlib.Path(foreign).write_text(_json.dumps(wrong_target), encoding='utf-8')
+            with self.assertRaises(PlacedSessionRefused):
+                PlacedTerminalSession(level='l2_2_1', target=(110, 63)).resume(foreign)
+
+            not_admitted = _json.loads(_json.dumps(document))
+            not_admitted['orders'][0]['person'] = 'L2_1.P999_Not_A_Member'
+            wrong_order = os.path.join(base, 'not-admitted.json')
+            pathlib.Path(wrong_order).write_text(_json.dumps(not_admitted), encoding='utf-8')
+            with self.assertRaises(PlacedSessionRefused):
+                PlacedTerminalSession(level='l2_2_1', target=(110, 63)).resume(wrong_order)
+
+            with_owner = _json.loads(_json.dumps(document))
+            with_owner['owner'] = {'unexpected': True}
+            owned = os.path.join(base, 'owner-present.json')
+            pathlib.Path(owned).write_text(_json.dumps(with_owner), encoding='utf-8')
+            with self.assertRaises(PlacedSessionRefused):
+                PlacedTerminalSession(level='l2_2_1', target=(110, 63)).resume(owned)
+
     def test_atlas_marks_only_an_exact_pin_and_never_fuzzily_matches(self):
         from host_data import pak_data_dir
         from pak_reader import Pak

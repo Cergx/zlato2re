@@ -1189,6 +1189,32 @@ replaced map is no longer shown. The retained-flag order is reachable from the
 authored pages — order `code0/flag1` first, then re-enter and choose the
 `code1` reply — and stores `code 1` with the earlier flag still `1`.
 
+### Schema 6 carries stored orders across the packaged travel (Iteration1862)
+
+`save` now has one second representation for stored ally orders: an
+**ordered journey**. It applies exactly when the live session has travelled
+(the packaged `L2_1_e_L2_2_1` edge from `l2_2_1` to `L2_1`), still holds the
+authored stored orders, stands at one exact packaged destination speaker
+(`L2_1.P55_Korchma_Trader1` in the measured route) and has **no** calculated
+Hero owner and **no** admitted destination roster. That population is written
+as schema 6, profile
+`calculated-placed-hero-ordered-journey-closed-progress-v2`, with
+`owner: null` — owner absence is a recorded value, never a missing key and
+never an empty owner — plus the same bounded `orders` block as schema 8.
+
+Order authority comes from the **l2_2_1 companion admission source**, so the
+destination's unknown membership is never used as an empty list and an order
+naming a non-member refuses on both the write and the read side. `resume`
+installs the journey identity (level, target, entry point), the orders, the
+recorded owner absence and the recorded unknown roster, and it retires the
+live `policy_result`. `restart` discards the loaded journey and orders while
+keeping the checkpoint path and the file bytes.
+
+Everything outside that bounded population keeps its old behaviour: a journey
+with an earned owner saves as schema 5 with no orders, the companion profile
+saves schema 8, and an order-bearing save anywhere else still refuses with
+`the checkpoint schema does not represent stored ally orders`.
+
 ## Read-only spell-effect frame preview
 
 From either main viewer mode, “Preview BoilingBlood effect frames
