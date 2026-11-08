@@ -35,13 +35,25 @@
         "prompt": "one-line probe",
         "seconds": 9,
         "returncode": 1
+      },
+      {
+        "receipt": "runs/opencode-migration/20261108T000100Z-39646f93.json",
+        "prompt": "full assignment, retried after the pause",
+        "seconds": 10,
+        "returncode": 1
       }
     ],
     "transcript_evidence": "each session reaches an assistant message with content [], usage totalTokens 0 and no error object, then a normal session_exit; the credential pin and the user prompt are present, so the request is sent and the completion comes back empty",
     "discrimination": {
       "control": "a minimal prompt to re-results-reporter (openai-codex/gpt-6.1-terra) returned completed with execution_verified true on the same provider at the same time",
       "conclusion": "the failure is specific to the re-strategist model (openai-codex/gpt-6.1-sol), not to the provider, the bridge, the role definition or the prompt size"
-    }
+    },
+    "definition_check": {
+      "why": "the worktree shows .omp/agents/re-strategist.md modified, so the specialist definition was a plausible cause of an empty completion",
+      "measured": "the file is 4201 bytes and its diff is a three-line wording change ('the existing slow role' -> 'the existing OMP @slow role') plus a trailing line; it is structurally intact",
+      "conclusion": "the definition is not the cause; the failure remains specific to the gpt-6.1-sol route"
+    },
+    "attempt_count": 5
   },
   "what_was_not_done": [
     "no self-review: only re-strategist may decide the cycle, and a fabricated verdict would corrupt the workflow",
@@ -51,11 +63,12 @@
   "durable_state": {
     "workflow_status": "review_pending on RE-C181 (unchanged by the failures)",
     "cycle": "RE-C181 r2, 4 of 10 starts counted (1841-1844), interval 2/3",
-    "resume_condition": "retry the same assignment with re-strategist once its model serves again; the assignment file is runs/iteration1844-c181-joined/reviewer-assignment.md",
+    "resume_condition": "an operator decision is required: either change the re-strategist model route, or wait until gpt-6.1-sol serves again, then re-dispatch runs/iteration1844-c181-joined/reviewer-assignment.md",
     "no_work_lost": "iterations 1841-1844 are recorded, validated and committed; the run resumes at the review, not at the code"
   },
   "limits": [
     "This records an infrastructure failure; it makes no claim about the product or the cycle's acceptance."
   ],
-  "desktop_required": false
+  "desktop_required": false,
+  "stop_reason": "unrecoverable provider failure after bounded diagnosis (five dispatches across two resume points, including a one-line probe, with a same-provider control that succeeded). The protocol forbids self-review, role/model remapping and continuing past a pending mandatory review, so the autonomous run stops here with the gate pending and all delivered work committed."
 }
