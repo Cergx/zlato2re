@@ -129,3 +129,19 @@ Four of my own slips are recorded: the first model mutation was inert because it
 
 Writer stage only. PORT_ONLY; desktop paused; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1872, "iteration_id": "Iteration1872", "cycle_id": "RE-C186", "started_utc": "2026-11-08T09:09:01.563878+00:00"} -->
+
+<!-- re-report {"iteration": 1872, "iteration_id": "Iteration1872", "cycle_id": "RE-C186", "outcome": "completed", "body_sha256": "7f77bd70f558772c0882bff5620038c1c1b99418b71934efe7ff833ac9554273"} -->
+Iteration 1872 completes the joined distinct-reader route under the repaired observation layer.
+
+**One current-tree route, both recovery edges.** The writer earns `doc-E`, then `doc-RETA` (order `code0`), changes the live order to `code1` and writes the **new** target `doc-RETB` through the injected replace fault: call 3 on the named absent target, differing from the last adopted document, binding restored before the raise, no file created, `doc-RETA` byte-identical, identical retry publishes `doc-RETB`. A distinct reader (pid 15216 against the writer's 12196) resumes it, records the passive pre-open state before the accepted auto-open, changes the loaded order through `4391/4462/568`, then loads the same document twice around a consumed `decode_ordered_return_checkpoint` fault — real decode first, binding restored, one named refusal, identical pair, identical retry installing with a retired result and untouched bytes.
+
+**The reader now pins what it consumes.** Its launcher no longer claims to be resource-free: it resolves the same packaged directory, the save candidates and the selected save, and its pre/post snapshots carry those hashes alongside product, producers, config, harness and the two imported C163 sinks — **47 entries on each side**, with the `taken_ns` freshness stamp proving the two snapshots were independently taken.
+
+**Observation is complete where the reviewer said it was missing.** A shared `checks.py` compares the 31-field model, the seven receiver identities and the path-keyed files **key by key**, requires populated keys on both sides, and raises named failures: the writer refusal pair, the reader refusal pair, every party read in both children, every boundary's three populations, both sink identity maps, both sink implementations pinned, and effective/unset launch values with meanings including the two control variables.
+
+Verifier **48/48**. Seven ablations bite with named failures: fault on an existing target 6, binding not restored 1, reader fault never fires 5, returned install removed 2, a party read changing a model field 3 (the writer read pair and both reader read pairs), a reader boundary dropping its receivers 4, a cached pin snapshot 2.
+
+No product change; floor 150 stands. PORT_ONLY; desktop paused; optimization UNMEASURED.
+<!-- /re-report -->

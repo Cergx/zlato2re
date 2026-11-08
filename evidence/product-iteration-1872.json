@@ -1,0 +1,121 @@
+{
+  "iteration": 1872,
+  "cycle_id": "RE-C186",
+  "revision": 4,
+  "kind": "joined distinct-reader completion: both recovery edges under complete finite observation of model, receivers, files and read pairs",
+  "recorded_utc": "2026-11-08T09:10:43+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1872
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": "none in replay/: 1872 changes only the retained harness (reader launcher and verifier). Suite floor 150 stands from 1871.",
+  "measured": {
+    "writer": {
+      "pid": 12196,
+      "pins": 47,
+      "groups": {
+        "product": 15,
+        "producers": 3,
+        "config": 2,
+        "harness": 10,
+        "sink": 2,
+        "packaged": 4,
+        "save": 11
+      },
+      "pins_stable": true
+    },
+    "reader": {
+      "pid": 15216,
+      "pins": 47,
+      "groups": {
+        "product": 15,
+        "producers": 3,
+        "config": 2,
+        "harness": 10,
+        "sink": 2,
+        "packaged": 4,
+        "save": 11
+      },
+      "pins_stable": true,
+      "resources": true,
+      "note": "the reader now pins packaged data, the save candidates and the selected save; its previous resource-free claim is gone"
+    },
+    "verifier": "48 checks passed, 0 failures",
+    "joined_route": "writer earns doc-E, doc-RETA (code0) and doc-RETB (code1) with the new-target replace fault and identical retry; the distinct reader resumes doc-RETB, records the passive pre-open state, changes the order through 4391/4462/568, then loads doc-RETB twice around a consumed decode fault and installs it identically",
+    "observation": "every party read and both refusal pairs are compared key by key across the 31-field model, the seven receiver identities and the path-keyed files; both children's sink identities are asserted; both sink implementations are pinned; effective/unset launch values carry meanings including ATOMIC_FAULT_TARGET and READER_FAULT_AT"
+  },
+  "ablations": {
+    "fault_targets_the_existing_document": {
+      "failures": 6,
+      "failed": [
+        "the_faulted_target_differs_from_the_last_adopted_one",
+        "two_returned_documents_are_schema_7_and_byte_distinct",
+        "the_documents_carry_the_changed_order",
+        "the_refused_target_write_created_no_file",
+        "the_other_accepted_document_kept_its_bytes",
+        "the_writer_refusal_pair_is_identical_in_model_receivers_and_files"
+      ]
+    },
+    "fault_does_not_restore_the_binding": {
+      "failures": 1,
+      "failed": [
+        "the_fault_hit_a_named_NEW_target"
+      ]
+    },
+    "the_load_fault_never_fires": {
+      "failures": 5,
+      "failed": [
+        "the_fault_reached_the_consumed_returned_decode",
+        "the_only_reader_refusal_is_the_load_fault",
+        "the_refused_load_changed_nothing",
+        "the_only_refusals_are_the_two_injected_faults",
+        "the_reader_refusal_pair_is_identical_in_model_receivers_and_files"
+      ]
+    },
+    "the_load_does_not_install_the_orders": {
+      "failures": 2,
+      "failed": [
+        "the_passive_pre_open_state_is_the_installed_return",
+        "the_identical_retry_installed_the_document"
+      ]
+    },
+    "party_read_changes_a_model_field": {
+      "failures": 3,
+      "failed": [
+        "the_writer_party_read_pair_22_is_identical",
+        "the_reader_party_read_pair_1_is_identical",
+        "the_reader_party_read_pair_7_is_identical"
+      ]
+    },
+    "a_boundary_drops_the_receivers": {
+      "failures": 4,
+      "failed": [
+        "the_reader_refusal_pair_is_identical_in_model_receivers_and_files",
+        "the_reader_party_read_pair_1_is_identical",
+        "the_reader_party_read_pair_7_is_identical",
+        "every_reader_boundary_carries_model_receivers_and_files"
+      ]
+    },
+    "snapshot_reuses_the_first_result": {
+      "failures": 2,
+      "failed": [
+        "the_two_writer_snapshots_are_independently_taken",
+        "the_reader_has_its_own_fresh_pins"
+      ]
+    }
+  },
+  "self_corrections": [
+    {
+      "what": "the first 1871 model-field mutation was inert and the reader-side mutations had no writer-stage counterpart",
+      "why": "state changing inside a snapshot call affects both members of a pair",
+      "fix": "the 1872 set mutates the command path, the reader fault, the returned-install path, a reader boundary payload and the pin cache; every one produces named failures"
+    }
+  ],
+  "limits": [
+    "One route, one speaker, two measured points; two exercised recovery edges.",
+    "The envelope is a finite declared population (47 writer and 47 reader entries), not a whole-tree hash.",
+    "PORT_ONLY; no native world-save/AI/commerce parity; desktop paused; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}
