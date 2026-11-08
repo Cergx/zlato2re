@@ -3,7 +3,7 @@
   "cycle_id": "RE-C184",
   "revision": 4,
   "kind": "reconnaissance during the governed wait: the malformed/type refusal population at the ordinary resume boundary",
-  "recorded_utc": "2026-11-08T06:01:18+00:00",
+  "recorded_utc": "2026-11-08T06:01:51+00:00",
   "state_integrity": {
     "recorded_at_iteration": 1861
   },
@@ -96,7 +96,37 @@
       "admitted_roster_removal_result": "an admitted roster cannot carry the removal party result",
       "party_result_unsupported_value": "party result 4.0 is not one of the supported authored closings"
     },
-    "significance": "the r3 review listed 'strict malformed/type/domain/closed-state/consumed-input refusals ... still need the planned ordinary boundary proof'. Every category is now measured at the ordinary resume boundary: seven malformed/type cases, six closed-state/domain cases (including both roster-result coherence rules), the non-member refusal from 1860 and the consumed-input digest/resource/identity refusals from 1861"
+    "significance": "the r3 review listed 'strict malformed/type/domain/closed-state/consumed-input refusals ... still need the planned ordinary boundary proof'. Every category is now measured at the ordinary resume boundary: seven malformed/type cases, six closed-state/domain cases (including both roster-result coherence rules), the non-member refusal from 1860 and the consumed-input digest/resource/identity refusals from 1861",
+    "load_boundary": {
+      "method": "the same corrupted copies loaded with the ordinary `load <path>` command inside a running session after `dismiss`, with stdin providing `load`, `party`, `quit`",
+      "cases": {
+        "doc-party_as_string": {
+          "exit": 0,
+          "refusals": [
+            "session> Refused: party members must be a sequence; state unchanged."
+          ],
+          "session_survived": true,
+          "stderr": ""
+        },
+        "doc-schema_out_of_range": {
+          "exit": 0,
+          "refusals": [
+            "session> Refused: checkpoint schema 9 is not supported; state unchanged."
+          ],
+          "session_survived": true,
+          "stderr": ""
+        },
+        "doc-committed_unsupported_repeat": {
+          "exit": 0,
+          "refusals": [
+            "session> Refused: checkpoint companion state is not one of the supported closed removed or rejoined states; state unchanged."
+          ],
+          "session_survived": true,
+          "stderr": ""
+        }
+      },
+      "property": "each refusal is NON-FATAL at the command boundary: the session printed `Refused: ...; state unchanged.`, then served `party`, then `Session closed.` with exit 0"
+    }
   },
   "limits": [
     "A probe, not an iteration deliverable: seven hand-made corruptions, each refused once; no reader was run twice.",
