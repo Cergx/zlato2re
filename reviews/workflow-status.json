@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C183",
+    "reason": "r1 contract restored exactly (20 rows, 21 pages, final page 401-417, trade-page command with the obsolete page removed) plus whole-page preparation proven by a reached preparation fault that emits no fragments and an identical retry compared as a full body to the control; 21 boundaries with 14 read pairs equal including the malformed command, verifier 38/38, four biting ablations, module 132 OK",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
