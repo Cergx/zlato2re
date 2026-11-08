@@ -173,6 +173,10 @@ def main() -> int:
     assert_writable_target(session_dir, label="OMP session directory")
     session_dir.mkdir(parents=True, exist_ok=False)
     overlay = assert_writable_target(session_dir / "bounded-config.yml")
+    # maxDelayMs is 70 minutes, not the overlay default of 15: a provider quota
+    # error reports the exact remaining window, and on 2026-11-08 Codex asked for
+    # 3,738,167 ms. One attempt must be able to wait that out rather than failing
+    # immediately and burning the run; maxRetries stays 1 so nothing loops.
     overlay.write_text(
         "find:\n  enabled: 'off'\nadvisor:\n  enabled: false\n"
         "prewalk:\n  enabled: false\n  auto: 'off'\n"
