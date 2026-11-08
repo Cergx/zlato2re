@@ -3319,6 +3319,99 @@ else:
                 resumed.resume(path)
             self.assertFalse(resumed.policy_state.has_orders())
 
+    def test_companion_digest_binds_every_consumed_evaluator_input(self):
+        """The companion digest covers the sheet and level persons, not just grants."""
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        before = session.companion_evaluation_digest()
+        self.assertEqual(len(before), 64)
+        original_sheet = session.session.get('hero_sheet_parameters')
+        session.session['hero_sheet_parameters'] = dict(
+            original_sheet or {}, __probe__=123.0)
+        self.assertNotEqual(session.companion_evaluation_digest(), before)
+        session.session['hero_sheet_parameters'] = original_sheet
+        self.assertEqual(session.companion_evaluation_digest(), before)
+        original_levels = session.session.get('level_persons')
+        session.session['level_persons'] = dict(
+            original_levels or {}, RL_9=('L9.P000_Probe',))
+        self.assertNotEqual(session.companion_evaluation_digest(), before)
+        session.session['level_persons'] = original_levels
+
+    def test_an_unsupported_companion_state_refuses_the_save(self):
+        """Save applies the same supported-state check as Load."""
+        import os
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        session.open()
+        session.dismiss()
+        session.committed = {'L23_zevfira_povtor': 4.0, 'Extra': 1.0}
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as tmp:
+            path = os.path.join(tmp, 'unsupported.json')
+            with self.assertRaisesRegex(PlacedSessionRefused,
+                                        'not one of the supported closed'):
+                session.save(path)
+            self.assertFalse(os.path.exists(path))
+
+    def test_an_absent_flag_stays_absent_across_the_checkpoint(self):
+        """None is distinct from an explicit zero, in the file and on load."""
+        import json
+        import os
+        from party import AllyPolicyState
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        session.policy_state = AllyPolicyState({'L2_1.P143_Zemfira': 1}, {})
+        session.open()
+        session.dismiss()
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as tmp:
+            path = os.path.join(tmp, 'absent-flag.json')
+            session.save(path)
+            document = json.loads(open(path, encoding='utf-8').read())
+            self.assertEqual(document['orders'],
+                             [{'person': 'L2_1.P143_Zemfira', 'policy_code': 1,
+                               'state_flag': None}])
+            resumed = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            resumed.resume(path)
+            self.assertEqual(resumed.policy_state.policy_of('L2_1.P143_Zemfira'), 1)
+            self.assertIsNone(resumed.policy_state.flag_of('L2_1.P143_Zemfira'))
+
+    def test_a_non_companion_file_is_refused_beside_live_orders(self):
+        """Only schema 8 represents orders; another profile still refuses."""
+        import os
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        session.open()
+        session.choose(4391)
+        session.choose(4462)
+        session.choose(568)
+        self.assertTrue(session.policy_state.has_orders())
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as tmp:
+            foreign = os.path.join(tmp, 'guardian.json')
+            guardian = PlacedTerminalSession(level='l93_4', target=(103, 122))
+            guardian.open()
+            guardian.dismiss()
+            guardian.save(foreign)
+            with self.assertRaisesRegex(PlacedSessionRefused,
+                                        'does not represent stored ally orders'):
+                session.resume(foreign)
+
+    def test_a_reunion_result_on_a_removed_roster_is_refused(self):
+        """The authored closings are coherent with the roster."""
+        import json
+        import os
+        from placed_checkpoint import PlacedCheckpointError
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        session.select_speaker(110, 63)
+        session.choose(6645)
+        session.choose(900)
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as tmp:
+            path = os.path.join(tmp, 'removed.json')
+            session.save(path)
+            document = json.loads(open(path, encoding='utf-8').read())
+            self.assertEqual(document['party_result'], 3.0)
+            document['party_result'] = 2.0
+            tampered = os.path.join(tmp, 'incoherent.json')
+            open(tampered, 'w', encoding='utf-8').write(json.dumps(document))
+            reader = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            with self.assertRaisesRegex(PlacedCheckpointError,
+                                        'removed roster cannot carry'):
+                reader.resume(tampered)
+
     def test_trade_preview_cannot_migrate_past_its_close(self):
         """Dismissal, a new page and restart all clear the bound preview."""
         session = PlacedTerminalSession(level='l2_1', target=(233, 155))

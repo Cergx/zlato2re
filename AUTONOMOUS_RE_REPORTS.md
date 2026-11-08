@@ -1,4 +1,6 @@
-<!-- re-reports {"cycle_id":"RE-C184","revision":1,"review_baseline":1854,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C184","revision":2,"review_baseline":1856,"N":3} -->
+
+Revision metadata (review1856): RE-C184r2/G5/N3, original baseline1854, review_baseline1856, cycle2/10, interval0/3 after verified revise; next1857/review by1859. Decision revise_approach, acceptance_met:false/cycle_closed:false. Schema8/code0 process persistence delivered; ORIGINAL full current/code1/noncurrent Load/continuation, coherent writer/reader/input contract and joined recovery/provenance/mutation proof remain incomplete. See reviews/review-RE-C184-r1.md and reviews/transitions/RE-C184-r1-to-r2.json. No reset, closure or reporter. Both COMPLETED starts1855/1856 and canonical report bodies below remain verbatim; the r1 initialization preamble below is historical, not the current gate or capability claim.
 
 # Active autonomous RE iteration reports
 
@@ -44,4 +46,30 @@ Iteration 1856 proves the schema-8 capability across a real process boundary —
 **One boundary is recorded instead of hidden.** After a resume the reader runs its ordinary startup, which opens the target page; that page carries its own ally/party effects and re-admits the roster from the packaged source, so the readout after startup reflects the packaged page rather than the file's roster. Rewriting `open()`'s admission to prefer the file would put the C176/C181-accepted routes at risk for no demonstrated defect, so it is recorded as a boundary: the stored order and flag do survive the resume and read back correctly, and the retained file itself carries `party: []`.
 
 Limits: no product change and no new test in this iteration — it is retained cross-process acceptance of the 1855 schema; the roster-on-startup behaviour above is documented, not fixed; no native AI or commerce claim; PORT_ONLY, desktop paused.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1857, "iteration_id": "Iteration1857", "cycle_id": "RE-C184", "started_utc": "2026-11-08T04:30:32.856734+00:00"} -->
+
+<!-- re-report {"iteration": 1857, "iteration_id": "Iteration1857", "cycle_id": "RE-C184", "outcome": "completed", "body_sha256": "8cf7bf5ad24535673413f10119ecb28aa918770d999d38e8bda27ae091b257ae"} -->
+Iteration 1857 closes the r1 review's group-2 consistency findings and measures the two stored-order variants in one held child.
+
+**Six consistency repairs, all measured against the authored route.**
+1. `companion_evaluation_digest` now binds the configured Hero sheet and the level-person table as well as the item-grant census and admitted party — the same inputs the owner digest already bound.
+2. `save` applies `_companion_state_supported` on the companion branch, so an unsupported progress state cannot be written by a path that skips the check the load path applies.
+3. That helper compares the **whole** committed block against five **measured** authored states: `{}`, `{repeat:10}`, `{HeroHasParty:2, repeat:10}` with a roster; `{repeat:4}` for the removal; and `{repeat:4, HeroHasParty:2}` for a rejoin that starts from a **resumed** removal — the last one was discovered by measurement, not guessed, when the stricter check first rejected an accepted state.
+4. `party_result` must be one of the authored closings (2.0 or 3.0) and coherent with the roster: 3.0 only with an empty roster, and a non-removal result never on a removed one.
+5. **Absent stays absent.** `_companion_orders` no longer refuses a missing flag: a row may carry `state_flag: null`, which round-trips as absent, and a flag-only stored entry is persisted too. The authored reply **4443** produces exactly that case — code 1 with no flag.
+6. A file whose profile is not companion is refused while live orders exist, restoring the guard that the blanket refusal used to provide.
+
+**The A/B ordinary-child suite** (`runs/iteration1857-c184-ab/`, six children, every one exit 0 with empty stderr): `A` is the removal state with the retained code0/flag1 order; `B` is the code1/**absent-flag** order; `C` is a resumed session saving again after dismissing the auto-opened page; `G` is a guardian checkpoint for the foreign-profile refusal.
+
+**The passive pre-open boundary is now observed.** `readerR` records, immediately before the auto-open, `party: []` with `policies {Zemfira: 0}`, `flags {Zemfira: 1}`, `party_result 3.0` and `resumed: true`; after the open the roster is re-admitted. That is the observation the r1 review required, and it needed no change to `open()`.
+
+**Same held child, A then a live change then B.** `readerU` prints `code=0 … flag=1 … decision=FLEE`, then after `restart` + `4391` + `4443` prints `code=1 … flag=None readback=POLICY_SET decision=unsupported`, then loads B and prints the same code1/absent state — so the load replaced the live map, and both stored-order branches are shown by one child.
+
+**Verification 16/16**, and the **foreign-profile refusal is exercised in the child** (`Refused: the checkpoint schema does not represent stored ally orders; state unchanged.`) with the stored order still readable afterwards. Module **140 tests OK** (330.9 s; floor 135→140) with five new tests.
+
+**Ablations:** installing an absent flag as an explicit zero fails two checks; removing the foreign-profile guard fails two (after the check was made marker-safe, since the first round crashed the child and only reported that). The save-side state check is **not reachable from the CLI route** and is covered by its module test instead — that attribution is recorded rather than papered over.
+
+Limits: the supported committed population is a finite measured set; a different authored route needs its own measurement. The schema carries the stored policy code and state flag only; PORT_ONLY, no commerce claim, desktop paused.
 <!-- /re-report -->

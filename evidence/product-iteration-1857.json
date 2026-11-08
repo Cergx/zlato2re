@@ -1,0 +1,212 @@
+{
+  "iteration": 1857,
+  "cycle_id": "RE-C184",
+  "revision": 2,
+  "kind": "schema-8 source consistency repairs plus the A/B ordinary-child suite: code1/absent-flag variant, same-held-child A-then-B loads after a live change, and the pre-open noncurrent state observed passively",
+  "recorded_utc": "2026-11-08T07:50:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1857
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_checkpoint.py",
+      "replay/placed_session.py",
+      "tests/test_placed_terminal.py"
+    ],
+    "consistency_repairs": [
+      {
+        "rule": "companion digest inputs",
+        "before": "item_grants + admitted_party only",
+        "now": "also binds the configured hero_sheet_parameters and level_persons, like the owner digest"
+      },
+      {
+        "rule": "save state support",
+        "before": "the companion save branch skipped _companion_state_supported",
+        "now": "save applies the same check as load"
+      },
+      {
+        "rule": "supported committed population",
+        "before": "one committed key tested against roster emptiness",
+        "now": "the WHOLE block is compared against five MEASURED authored states: {} / {repeat:10} / {HeroHasParty:2, repeat:10} with a roster; {repeat:4} removed; {repeat:4, HeroHasParty:2} for a rejoin that starts from a resumed removal"
+      },
+      {
+        "rule": "party_result coherence",
+        "before": "any number accepted",
+        "now": "only the authored 2.0/3.0 closings, and 3.0 only with an empty roster, a non-removal result never on a removed one"
+      },
+      {
+        "rule": "absent vs explicit flag",
+        "before": "_companion_orders refused a missing flag",
+        "now": "a row may carry state_flag null, which stays absent through save and load; the flag-only union is persisted too"
+      },
+      {
+        "rule": "non-companion load beside live orders",
+        "before": "no guard after the blanket refusal was removed",
+        "now": "a file whose profile is not companion is refused while live orders exist, with the original message"
+      }
+    ]
+  },
+  "measured": {
+    "suite": {
+      "directory": "runs/iteration1857-c184-ab",
+      "children": {
+        "writerA": [
+          0,
+          0
+        ],
+        "writerB": [
+          0,
+          0
+        ],
+        "readerR": [
+          0,
+          0
+        ],
+        "writerG": [
+          0,
+          0
+        ],
+        "readerForeign": [
+          0,
+          0
+        ],
+        "readerU": [
+          0,
+          0
+        ]
+      },
+      "note": "each pair is [exit, stderr_bytes]"
+    },
+    "variants": {
+      "A": {
+        "party": [],
+        "party_result": 3.0,
+        "orders": [
+          {
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 0,
+            "state_flag": 1
+          }
+        ],
+        "meaning": "the removal state with the retained code0/flag1 order"
+      },
+      "B": {
+        "party": [
+          "L2_1.P143_Zemfira"
+        ],
+        "party_result": null,
+        "orders": [
+          {
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 1,
+            "state_flag": null
+          }
+        ],
+        "meaning": "the authored reply 4443 order: code1 with an ABSENT flag"
+      },
+      "C": {
+        "meaning": "the resumed session saved again after dismissing the auto-opened page"
+      },
+      "G": {
+        "meaning": "the l93_4 guardian checkpoint, used for the foreign-profile refusal"
+      }
+    },
+    "passive_boundary": {
+      "pre_open": {
+        "party": [],
+        "policies": {
+          "L2_1.P143_Zemfira": 0
+        },
+        "flags": {
+          "L2_1.P143_Zemfira": 1
+        },
+        "party_result": 3.0,
+        "resumed": true
+      },
+      "post_open": {
+        "party": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "meaning": "the pre-open noncurrent restoration the r1 review required is now observed at the existing auto-open boundary, without changing open()"
+    },
+    "same_held_child": {
+      "readouts": [
+        {
+          "policies": {
+            "L2_1.P143_Zemfira": 0
+          },
+          "flags": {
+            "L2_1.P143_Zemfira": 1
+          }
+        },
+        {
+          "policies": {
+            "L2_1.P143_Zemfira": 1
+          },
+          "flags": {}
+        },
+        {
+          "policies": {
+            "L2_1.P143_Zemfira": 1
+          },
+          "flags": {}
+        }
+      ],
+      "printed": [
+        "code=0 name=CMD_ALLY_DO_NOT_FIGHT flag=1 readback=NO_POLICY decision=FLEE",
+        "code=1 name=CMD_ALLY_ALL_TARGET flag=None readback=POLICY_SET decision=unsupported"
+      ],
+      "route": "resume A -> readout -> dismiss -> restart -> 4391 -> 4443 (live change) -> 568 -> readout -> load B -> readout",
+      "meaning": "A, then a live authored change, then B in ONE held child, with the load replacing the live map"
+    },
+    "foreign_refusal": {
+      "child": "readerForeign",
+      "observed": "Refused: the checkpoint schema does not represent stored ally orders; state unchanged.",
+      "then": "the party readout still shows code=0/flag=1"
+    },
+    "verifier": {
+      "path": "runs/iteration1857-c184-ab/verify.py",
+      "result": "16 checks passed, 0 failures",
+      "hardening": "the verifier now reports a degenerate corpus instead of raising, and the foreign-refusal check no longer slices on a possibly missing marker"
+    },
+    "ablations": [
+      {
+        "name": "absent_flag_installed_as_zero",
+        "failures": 2,
+        "detail": "the_same_child_shows_A_then_the_live_change_then_B, the_load_replaced_the_live_map"
+      },
+      {
+        "name": "non_companion_load_guard_removed",
+        "failures": 2,
+        "detail": "a_foreign_profile_is_refused_beside_live_orders, the_live_orders_survive_that_refusal",
+        "note": "the first round reported only verifier_raised; the check was made marker-safe and the ablation re-run"
+      },
+      {
+        "name": "save_skips_the_supported_state_check",
+        "failures": 0,
+        "note": "not reachable from the CLI route: the harness never fabricates an unsupported committed block, so this rule is covered by the module test instead"
+      }
+    ],
+    "tests": {
+      "command": "python -B -m unittest tests.test_placed_terminal",
+      "result": "Ran 140 tests in 330.915s, OK",
+      "floor_change": "135 -> 140",
+      "new_tests": [
+        "test_companion_digest_binds_every_consumed_evaluator_input",
+        "test_an_unsupported_companion_state_refuses_the_save",
+        "test_an_absent_flag_stays_absent_across_the_checkpoint",
+        "test_a_non_companion_file_is_refused_beside_live_orders",
+        "test_a_reunion_result_on_a_removed_roster_is_refused"
+      ]
+    }
+  },
+  "limits": [
+    "The supported committed population is a MEASURED finite set of five authored states; a different authored route would need its own measurement.",
+    "The schema still carries only the stored policy code and state flag: no native actor identity, AI, proximity or timing.",
+    "PORT_ONLY; no commerce claim; desktop paused."
+  ],
+  "desktop_required": false
+}

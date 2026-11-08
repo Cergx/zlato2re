@@ -603,14 +603,28 @@ class PlacedSession:
         return hashlib.sha256(payload).hexdigest()
 
     def companion_evaluation_digest(self):
-        """Bind the packaged admission that feeds the companion evaluation."""
+        """Bind every consumed evaluator input, not only the admitted roster.
+
+        The guardian digest bound the item-grant census and the admitted party;
+        the companion evaluator also consumes the configured Hero sheet and the
+        level-person table, so those are bound here too (the same inputs the
+        owner profile already binds).
+        """
         import hashlib
 
         grants = sorted(tuple(str(part) for part in grant)
                         for grant in (self.session.get('item_grants') or ()))
         source = admitted_party(self.levels, self.level)
         admitted = [] if source is None else sorted(source.members)
-        payload = json.dumps({'item_grants': grants, 'admitted_party': admitted},
+        hero = self.session.get('hero_sheet_parameters') or {}
+        hero_items = sorted((str(name), float(value))
+                            for name, value in hero.items())
+        level_persons = self.session.get('level_persons') or {}
+        levels = sorted((str(level), sorted(str(person) for person in persons))
+                        for level, persons in level_persons.items())
+        payload = json.dumps({'item_grants': grants, 'admitted_party': admitted,
+                              'hero_sheet_parameters': hero_items,
+                              'level_persons': levels},
                              ensure_ascii=False, sort_keys=True).encode('utf-8')
         return hashlib.sha256(payload).hexdigest()
 
@@ -761,10 +775,21 @@ class PlacedSession:
 
     @staticmethod
     def _companion_state_supported(members, committed):
-        """The two authored closed states of the bounded companion route."""
+        """The two authored closed states of the bounded companion route.
+
+        The WHOLE committed block is compared, so an extra override cannot ride
+        along beside the one the authored route writes.
+        """
+        block = dict(committed)
         if members == ():
-            return committed.get('L23_zevfira_povtor') == 4.0
-        return committed.get('L23_zevfira_povtor') in (None, 10.0)
+            return block == {'L23_zevfira_povtor': 4.0}
+        # The authored reunion writes HeroHasParty=2.0 together with the repeat
+        # flag; the ordered-but-not-yet-removed states commit nothing at all.
+        return block in ({}, {'L23_zevfira_povtor': 10.0},
+                         {'HeroHasParty': 2.0, 'L23_zevfira_povtor': 10.0},
+                         # A rejoin that starts from a RESUMED removal keeps the
+                         # file's repeat flag and adds the page's HeroHasParty.
+                         {'L23_zevfira_povtor': 4.0, 'HeroHasParty': 2.0})
 
     def _checkpoint_profile(self, require_owner=False):
         """Select one explicit profile; a mismatch refuses rather than guessing."""
@@ -822,15 +847,19 @@ class PlacedSession:
         """The stored orders as bounded rows; refuses a partial stored pair."""
         stored = self.policy_state.stored()
         rows = []
-        for person, code in sorted(stored['policies'].items()):
-            if code is None:
+        people = sorted(set(stored['policies']) | set(stored['flags']))
+        for person in people:
+            code = stored['policies'].get(person)
+            if code is None and stored['flags'].get(person) is None:
                 continue
             flag = stored['flags'].get(person)
-            if not isinstance(flag, int) or isinstance(flag, bool):
+            if flag is not None and (not isinstance(flag, int)
+                                     or isinstance(flag, bool)):
                 raise PlacedSessionRefused(
-                    'the stored order of %s has no state flag' % person)
+                    'the stored order of %s carries a non-integer flag' % person)
+            # Absent stays absent: None is not the same as an explicit zero.
             rows.append({'person': person, 'policy_code': int(code),
-                         'state_flag': int(flag)})
+                         'state_flag': (None if flag is None else int(flag))})
         return rows
 
     def save(self, path=None):
@@ -871,6 +900,11 @@ class PlacedSession:
             if self.script_owners:
                 raise PlacedSessionRefused(
                     'the companion checkpoint does not represent script-person item moves')
+            if not self._companion_state_supported(tuple(self.party.members),
+                                                   self.committed):
+                raise PlacedSessionRefused(
+                    'the companion progress is not one of the supported closed '
+                    'removed or rejoined states')
             size = placed_checkpoint.save_companion_checkpoint(
                 target, self.identity(), self.committed, self.party.members,
                 self.party_result, self.resource_blobs(), self.session_values(),
@@ -909,6 +943,11 @@ class PlacedSession:
                 'the live quest/stage requests are not representable by this checkpoint')
         payload = placed_checkpoint.read_payload(path)
         profile = placed_checkpoint.document_profile(payload)
+        if self.policy_state.has_orders() and profile != placed_checkpoint.COMPANION_PROFILE:
+            # Only the companion schema represents orders; the other profiles
+            # cannot carry the live map, so loading them beside it refuses.
+            raise PlacedSessionRefused(
+                'the checkpoint schema does not represent stored ally orders')
         if profile == placed_checkpoint.JOURNEY_PROFILE:
             if not self.allow_journey:
                 raise PlacedSessionRefused(
@@ -960,8 +999,10 @@ class PlacedSession:
             # The file now represents stored orders, so the load INSTALLS them:
             # a resumed world shows the orders the checkpoint held.
             self.policy_state = AllyPolicyState(
-                {entry['person']: entry['policy_code'] for entry in orders},
-                {entry['person']: entry['state_flag'] for entry in orders})
+                {entry['person']: entry['policy_code'] for entry in orders
+                 if entry['policy_code'] is not None},
+                {entry['person']: entry['state_flag'] for entry in orders
+                 if entry['state_flag'] is not None})
             self.checkpoint_path = path
             self.resumed = True
             return committed

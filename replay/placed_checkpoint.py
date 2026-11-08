@@ -506,14 +506,24 @@ def _orders_block(orders):
         seen.add(person)
         for name in ('policy_code', 'state_flag'):
             value = row[name]
+            if value is None:
+                # Absent is DISTINCT from an explicit zero: the native stores
+                # None when no flag was ever written for this person.
+                continue
             if not isinstance(value, int) or isinstance(value, bool):
                 raise PlacedCheckpointError(
-                    'a companion order %s is not an integer' % name)
+                    'a companion order %s is not an integer or null' % name)
             if not 0 <= value <= 0xffffffff:
                 raise PlacedCheckpointError(
                     'a companion order %s is outside the supported range' % name)
-        clean.append({'person': person, 'policy_code': int(row['policy_code']),
-                      'state_flag': int(row['state_flag'])})
+        if row['policy_code'] is None and row['state_flag'] is None:
+            raise PlacedCheckpointError(
+                'a companion order carries neither a policy code nor a state flag')
+        clean.append({'person': person,
+                      'policy_code': (None if row['policy_code'] is None
+                                      else int(row['policy_code'])),
+                      'state_flag': (None if row['state_flag'] is None
+                                     else int(row['state_flag']))})
     clean.sort(key=lambda entry: entry['person'])
     return clean
 
@@ -596,6 +606,18 @@ def decode_companion_checkpoint(payload, expected_identity, admitted_members,
             isinstance(party_result, (int, float))
             and not isinstance(party_result, bool)):
         raise PlacedCheckpointError('party result is not a number')
+    # Coherent with the supported AUTHORED closed population: the removal
+    # closes with 3.0 and the reunion with 2.0, and the two never swap.
+    if party_result is not None and float(party_result) not in (2.0, 3.0):
+        raise PlacedCheckpointError(
+            'party result %r is not one of the supported authored closings'
+            % party_result)
+    if members == [] and party_result is not None and float(party_result) != 3.0:
+        raise PlacedCheckpointError(
+            'a removed roster cannot carry the reunion party result')
+    if members and float(party_result or 0.0) == 3.0:
+        raise PlacedCheckpointError(
+            'an admitted roster cannot carry the removal party result')
     orders = _orders_block(document['orders'])
     for entry in orders:
         if entry['person'] not in admitted:
