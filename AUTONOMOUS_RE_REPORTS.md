@@ -163,3 +163,23 @@ Three of my own anchor slips are recorded, and the malformed-artifact path is fi
 
 PORT_ONLY; desktop paused; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1874, "iteration_id": "Iteration1874", "cycle_id": "RE-C186", "started_utc": "2026-11-08T10:00:25.374771+00:00"} -->
+
+<!-- re-report {"iteration": 1874, "iteration_id": "Iteration1874", "cycle_id": "RE-C186", "outcome": "completed", "body_sha256": "7896d3eab6073d1054c2e0e2a8970293633a50df8ff806a74715c67a83a46a45"} -->
+Iteration 1874 closes the r5 contract on the same consumer.
+
+**Exact paths, independently constructed.** `checks.expected_paths` builds the watched-file population from the resolved save candidates, the selected save, the three documents and the checkpoint — not from the observed rows — and every boundary and every pair must equal it after case normalisation. A same-size wrong-path substitution on both sides now fails (3 checks). The packaged `.pak` members are a different population and are asserted **by name** rather than folded into the count.
+
+**Structural validation before access.** Rows must be JSON objects; documents are validated lazily **by name** so a corrupt `doc-RETB.json` reports `artifact doc-RETB.json is unreadable` and the remaining predicates still run; boundaries must carry an integer index and a command string; `successor` names an absent neighbour; `continuity` requires exactly one terminal marker at the end and one boundary per scripted line.
+
+**Controls by name.** The writer's sink bindings must equal the declared seven user32 names, the pinned names must equal the declared product/producer/config/harness/sink sets, and the packaged pins must be the four declared members.
+
+**Guard preservation is complete, not sampled.** Both ordered guard tests now capture the **whole** observable consumer state — 25 components including the owner, party, policy, delivery and presentation object identities — for both writer forms (journey and returned) and both reader guards, with untouched earned files and legitimate acceptance afterwards. Suite **150 OK in 381.57 s**.
+
+**The route and its edges are unchanged**: writer pid 17936, distinct reader pid 16552, 50 pins per stage, both recovery edges, verifier **59/59**. Ablations: wrong path on both sides 3, truncated successor 1, corrupt document 1 named, dropped pin name 3, fault on an existing target 6, a party read changing a model field 3, a cached snapshot 2.
+
+Four slips of mine are recorded: the first expectation wrongly included the `.pak` files, the declaration and construction disagreed on case, eager document parsing hid every other predicate, and the test injected a committed population before the speaker transition that consumes it.
+
+PORT_ONLY; desktop paused; optimization UNMEASURED.
+<!-- /re-report -->

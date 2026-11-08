@@ -3907,10 +3907,39 @@ else:
                 PlacedTerminalSession(level='l2_2_1', target=(110, 63)).resume(bad_target)
 
     def _live_ordered_state(self, session):
-        return (session.level, tuple(session.target), dict(session.entry_point or {}),
-                session.party_json(), session.policy_state.stored(),
-                session.checkpoint_path, session.resumed, session.policy_result,
-                dict(session.committed))
+        """The complete observable consumer state, not a sample of it."""
+        import json as _json
+        payload = {
+            'level': session.level, 'target': tuple(session.target),
+            'entry_point': dict(session.entry_point or {}),
+            'party': session.party_json(), 'policy_state': session.policy_state.stored(),
+            'checked_path': session.checkpoint_path, 'resumed': session.resumed,
+            'policy_result': session.policy_result, 'committed': dict(session.committed),
+            'allow_journey': session.allow_journey,
+            'quest_requests': list(session.quest_requests),
+            'script_owners': sorted(session.script_owners),
+            'party_result': session.party_result,
+            'last_reply': session.last_reply,
+            'published': session.published,
+            'view': session.view, 'closed_view': session.closed_view,
+            'save_counts': session.counts,
+            'save_rows': session.rows,
+            'live_item_counts': dict(session._live_item_counts()),
+            'session_inputs': _json.dumps(
+                {name: repr(getattr(session.session, name, None))
+                 for name in ('seed', 'world', 'rng_seed')}),
+            'area_key': session.area_key,
+            'last_clear_header': (None if session.last_clear_header is None
+                                  else session.last_clear_header.hex()),
+            'invocation_identity': session.invocation_identity,
+            'session_values': session.session_values(),
+            'seed': session.seed,
+            'identity': session.identity(),
+            'delivery': id(session.delivery), 'presentation': id(session.presentation),
+            'policy_object': id(session.policy_state), 'party_object': id(session.party),
+            'owner_object': id(session.hero_owner),
+        }
+        return _json.dumps(payload, sort_keys=True, default=repr)
 
     def test_an_ordered_reader_refuses_a_document_at_another_profiles_point(self):
         import json as _json
@@ -3993,21 +4022,42 @@ else:
             self.assertFalse(os.path.exists(os.path.join(base, 'committed-save.json')))
 
             # The writer refuses the same population before any byte is written,
-            # and the previously earned file keeps its exact bytes.
+            # in BOTH ordered forms, and the earned files keep their exact bytes.
             earned = pathlib.Path(journey_path).read_bytes()
             session.committed = dict(numeric)
+            before = self._live_ordered_state(session)
             refused = os.path.join(base, 'committed-save.json')
             with self.assertRaises(PlacedSessionRefused) as caught:
                 session.save(refused)
             self.assertIn('closed empty committed population', str(caught.exception))
             self.assertFalse(os.path.exists(refused))
+            self.assertEqual(self._live_ordered_state(session), before)
             self.assertEqual(pathlib.Path(journey_path).read_bytes(), earned)
-            # With the population cleared the same session saves the journey again.
+            # the RETURNED writer refuses too, with its own untouched file.
+            # Travel first: the speaker transition consumes `committed` as entry
+            # inputs, so the injected population is cleared here and set only
+            # after the transition settles.
             session.committed = {}
-            again = os.path.join(base, 'journey-again.json')
+            session.travel_to('L2_2_1')
+            session.select_speaker_by_id('L2_1.P143_Zemfira')
+            session.dismiss()
+            session.party = HeroParty(('L2_1.P143_Zemfira',))
+            session.committed = dict(numeric)
+            returned_before = self._live_ordered_state(session)
+            returned_path = os.path.join(base, 'committed-return.json')
+            with self.assertRaises(PlacedSessionRefused) as caught:
+                session.save(returned_path)
+            self.assertIn('closed empty committed population', str(caught.exception))
+            self.assertFalse(os.path.exists(returned_path))
+            self.assertEqual(self._live_ordered_state(session), returned_before)
+            self.assertEqual(pathlib.Path(journey_path).read_bytes(), earned)
+            session.committed = {}
+            # With the population cleared the same session saves the journey again.
+            again = os.path.join(base, 'returned-again.json')
             session.save(again)
             again_doc = _json.loads(pathlib.Path(again).read_text(encoding='utf-8'))
-            self.assertEqual(again_doc['schema'], 6)
+            self.assertEqual(again_doc['schema'], 7)
+            self.assertEqual(again_doc['party'], ['L2_1.P143_Zemfira'])
             self.assertEqual(again_doc['committed'], {})
 
     def test_atlas_marks_only_an_exact_pin_and_never_fuzzily_matches(self):

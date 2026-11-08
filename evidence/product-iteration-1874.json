@@ -1,0 +1,140 @@
+{
+  "iteration": 1874,
+  "cycle_id": "RE-C186",
+  "revision": 6,
+  "kind": "exact path populations from independent construction, complete guard preservation, structural validation before access",
+  "recorded_utc": "2026-11-08T10:13:19+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1874
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "tests/test_placed_terminal.py"
+    ],
+    "note": "the two ordered guard tests now capture the COMPLETE observable consumer state (25 components including the owner/party/policy/delivery/presentation object identities), exercise both writer forms (journey and returned) and both reader guards; no replay/ product code changed in 1874",
+    "suite": "150 tests OK in 381.569 s"
+  },
+  "observation": {
+    "exact_paths": "`checks.expected_paths` constructs the watched-file population INDEPENDENTLY from the resolved save candidates, the selected save, the three documents and the checkpoint, and every boundary and pair must equal it (case-normalised), so a same-size wrong-path substitution on both sides fails; the packaged `.pak` members are asserted by name separately",
+    "structural_validation": "artifact rows must be JSON objects, documents are validated by name (a corrupt or absent document is a named failure), boundaries carry an integer index and a command string, `successor` names an absent neighbour, and `continuity` requires exactly one terminal marker at the end plus one boundary per scripted line",
+    "controls_by_name": "the writer's sink bindings must equal the declared seven user32 names, the pinned names must equal the declared product/producer/config/harness/sink sets, and the packaged pins must be the four declared members",
+    "writer": {
+      "pid": 17936,
+      "pins": 50,
+      "groups": {
+        "product": 15,
+        "producers": 3,
+        "config": 2,
+        "harness": 13,
+        "sink": 2,
+        "packaged": 4,
+        "save": 11
+      }
+    },
+    "reader": {
+      "pid": 16552,
+      "pins": 50
+    },
+    "verifier": "59 checks passed, 0 failures"
+  },
+  "ablations": {
+    "a_wrong_path_on_both_sides": {
+      "failures": 3,
+      "failed": [
+        "the_writer_refusal_pair_is_identical_in_model_receivers_and_files",
+        "the_writer_party_read_pair_22_is_identical",
+        "every_boundary_carries_the_declared_populations"
+      ]
+    },
+    "a_truncated_successor": {
+      "failures": 1,
+      "failed": [
+        "the_writer_boundaries_are_consecutive_and_scripted"
+      ]
+    },
+    "a_corrupt_document": {
+      "failures": 15,
+      "failed": [
+        "two_returned_documents_are_schema_7_and_byte_distinct",
+        "the_documents_carry_the_changed_order",
+        "the_reader_is_a_distinct_process",
+        "the_reader_resumed_the_retried_document",
+        "the_passive_pre_open_state_is_the_installed_return",
+        "the_auto_open_publishes_the_same_known_roster",
+        "the_continuation_CHANGED_the_loaded_order",
+        "the_fault_reached_the_consumed_returned_decode",
+        "the_only_reader_refusal_is_the_load_fault",
+        "two_load_attempts_were_run",
+        "the_only_refusals_are_the_two_injected_faults",
+        "the_reader_fault_setting_equals_the_consumed_call",
+        "the_reader_refusal_pair_is_identical_in_model_receivers_and_files",
+        "the_reader_has_party_read_boundaries",
+        "the_reader_boundaries_are_consecutive_and_scripted"
+      ]
+    },
+    "a_pin_name_is_dropped": {
+      "failures": 3,
+      "failed": [
+        "the_writer_pins_the_whole_population",
+        "the_writer_pins_are_stable_across_the_run",
+        "the_reader_pre_and_post_maps_are_equal"
+      ]
+    },
+    "fault_targets_the_existing_document": {
+      "failures": 6,
+      "failed": [
+        "the_faulted_target_differs_from_the_last_adopted_one",
+        "two_returned_documents_are_schema_7_and_byte_distinct",
+        "the_documents_carry_the_changed_order",
+        "the_refused_target_write_created_no_file",
+        "the_other_accepted_document_kept_its_bytes",
+        "the_writer_refusal_pair_is_identical_in_model_receivers_and_files"
+      ]
+    },
+    "party_read_changes_a_model_field": {
+      "failures": 3,
+      "failed": [
+        "the_writer_party_read_pair_22_is_identical",
+        "the_reader_party_read_pair_1_is_identical",
+        "the_reader_party_read_pair_7_is_identical"
+      ]
+    },
+    "snapshot_reuses_the_first_result": {
+      "failures": 2,
+      "failed": [
+        "the_two_writer_snapshots_are_independently_taken",
+        "the_reader_has_its_own_fresh_pins"
+      ]
+    }
+  },
+  "self_corrections": [
+    {
+      "what": "the first exact-path expectation wrongly included the packaged .pak files",
+      "why": "pins and watched paths are different populations: the observer samples saves and documents only",
+      "fix": "the expectation is built from watched paths and the packaged members are asserted by name"
+    },
+    {
+      "what": "the declaration and the construction disagreed on case",
+      "why": "the manifest keeps the caller's case, the construction normalised it",
+      "fix": "both sides are case-normalised in `declared_files`"
+    },
+    {
+      "what": "document loading aborted the whole verifier",
+      "why": "documents were parsed once at the top, so one missing file hid every other predicate",
+      "fix": "documents are validated lazily by name, so a corrupt document names itself and the remaining checks still run"
+    },
+    {
+      "what": "the injected committed population was applied before the speaker transition",
+      "why": "the transition consumes `committed` as entry inputs, so it refused the person key",
+      "fix": "the test clears the population before travelling and injects it only after the transition settles"
+    }
+  ],
+  "limits": [
+    "One route, one speaker, two measured points; two exercised recovery edges.",
+    "The declared populations are finite harness contracts, not whole-tree hashes.",
+    "PORT_ONLY; no native world-save/AI/commerce parity; desktop paused; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}

@@ -2,17 +2,12 @@
   "schema": 1,
   "active_cycle": "RE-C186",
   "last_transition": {
-    "id": "RE-C186-r4-to-r5",
-    "receipt": "reviews/transitions/RE-C186-r4-to-r5.json",
+    "id": "RE-C186-r5-to-r6",
+    "receipt": "reviews/transitions/RE-C186-r5-to-r6.json",
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C186",
-    "reason": "r5 outcome delivered in 1873: populations are declared (31 model fields, seven receivers, seven sink bindings, 14 files per stage) so a field omitted on both sides now fails, continuity names missing boundaries, malformed artifacts are named, both guard tests cover both forms with a valid numeric committed population and prove preservation by red-green, and the joined consumer runs under those predicates at 55/55 with 50 fresh pins per stage and seven retained mutation directories plus six predicate probes",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -25,18 +20,18 @@
   ],
   "last_review": {
     "cycle_id": "RE-C186",
-    "revision": 4,
-    "review_path": "reviews/review-RE-C186-r4.md",
-    "receipt": "reviews/transitions/RE-C186-r4-to-r5.json",
-    "disposition": "reviews/archive/RE-C186/revision4-closure.json",
+    "revision": 5,
+    "review_path": "reviews/review-RE-C186-r5.md",
+    "receipt": "reviews/transitions/RE-C186-r5-to-r6.json",
+    "disposition": "reviews/archive/RE-C186/revision5-closure.json",
     "status": "resolved",
     "resolved_by": "default",
     "agent_id": null,
-    "decision": "revise_approach",
+    "decision": "extend_budget",
     "authorized": {
-      "revision": 5,
-      "review_budget": 2,
-      "review_baseline": 1872,
+      "revision": 6,
+      "review_budget": 1,
+      "review_baseline": 1873,
       "cycle_hard_max": 10,
       "starts_preserved": [
         1865,
@@ -46,7 +41,8 @@
         1869,
         1870,
         1871,
-        1872
+        1872,
+        1873
       ]
     }
   },
