@@ -1134,6 +1134,17 @@ merchant identity, owned/current stock, price or quantity, and no purchase,
 sale or transaction is modelled. The acquisition census and the offered-reply
 join are `runs/iteration1821-c177-trade-request/{candidates.json,offers-v2.json}`.
 
+The preview is **bounded**: the close prints one page of 50 rows with an
+explicit range and total (`rows: 417 in 9 pages of 50; page 1/9 shows rows
+1..50`) and a discoverable `page <n>` command; the last page is partial
+(rows 401..417). Page numbers and row ordinals stay **global** across pages, so
+`trade-row 417` still selects the last source row while page 1 is displayed.
+`page` is stateless and read-only and refuses a missing preview, a non-integer
+and an out-of-range page, leaving the preview untouched. Across the recorded
+route the paged output is 22,530 bytes where the unpaged preview of the same
+resource is about 100 KB; that is an observed output bound, **not** a measured
+optimization.
+
 The preview labels every row with its **1-based source-order ordinal** in
 brackets (`[1]` … `[417]`), and `trade-row <n>` prints exactly one row of the
 **current** preview: the bound person, the SEF resource member, the ordinal,

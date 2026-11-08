@@ -1,0 +1,82 @@
+{
+  "iteration": 1851,
+  "cycle_id": "RE-C183",
+  "revision": 1,
+  "kind": "bounded paged browsing of the current trade resource with a discoverable page command, global ordinals and stateless exact-row detail",
+  "recorded_utc": "2026-11-08T04:55:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1851
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_terminal.py",
+      "tests/test_placed_terminal.py",
+      "replay/README.md"
+    ],
+    "what": [
+      "PlacedTerminalSession.TRADE_PAGE_ROWS = 50 and trade_page_bounds(preview, page) declare the window, total and pages",
+      "print_trade_preview(stream, preview, page=1) prints ONE bounded page with 'rows: 417 in 9 pages of 50; page 1/9 shows rows 1..50' plus a discoverable page hint",
+      "new page <n> command (stateless, read-only) prints another page; it refuses a missing preview, a non-integer, an out-of-range page and a source failure at the command boundary",
+      "trade-row <n> keeps GLOBAL 1-based source-order ordinals, so it works across pages",
+      "help text and replay/README document the bounded page, the global ordinals and the refusals"
+    ]
+  },
+  "measured": {
+    "first_offer_page": {
+      "page": 1,
+      "pages": 9,
+      "size": 50,
+      "first": 1,
+      "last": 50,
+      "row_lines": 50
+    },
+    "last_partial_page": {
+      "page": 9,
+      "first": 401,
+      "last": 417,
+      "row_lines": 17
+    },
+    "duplicate_id_rows_reachable": "rows 1 and 2 both carry MON_1_0_1 with different tuples and are on page 1; row 417 is MAT_1_15_1 on page 9",
+    "ordinary_child": {
+      "directory": "runs/",
+      "stdin": "runs/iteration1851-c183-pages.stdin",
+      "stdout": "runs/iteration1851-c183-pages.out",
+      "exit": 0,
+      "stderr_bytes": 0,
+      "route": "4293 -> page 1/2/9 -> page 0 and page 10 refusals -> trade-row 417 and 2 -> open retirement -> page refusal -> 2661 nontrade close -> page refusal -> open -> 4293 reoffer -> page 9 -> trade-row 417 -> quit",
+      "observed": {
+        "page_blocks": 6,
+        "row_lines": 234,
+        "refusals": 4,
+        "bytes": 22530,
+        "pages_seen": [
+          "1/9 rows 1..50",
+          "2/9 rows 51..100",
+          "9/9 rows 401..417"
+        ]
+      }
+    },
+    "tests": {
+      "command": "python -B -m unittest tests.test_placed_terminal",
+      "result": "Ran 131 tests in 294.018s, OK",
+      "floor_change": "129 -> 131",
+      "new_tests": [
+        "test_page_command_browses_the_bounded_resource",
+        "test_page_refusals_leave_the_preview_untouched"
+      ],
+      "updated_tests": [
+        "test_preview_prints_ordinals_and_the_selector_hint",
+        "test_the_displayed_ordinal_selects_the_same_row"
+      ]
+    },
+    "output_bound_note": "the paged route prints 22,530 bytes where the unpaged preview of the same resource produced about 100 KB in the retained 1850 canonical stdout; this is an observed output bound, NOT a measured optimization"
+  },
+  "limits": [
+    "Paging is a display bound over the same read-only resource: no merchant identity, stock, price, quantity, purchase, sale or native transaction.",
+    "No optimization claim: the byte difference is observed, not benchmarked.",
+    "PORT_ONLY; desktop paused."
+  ],
+  "desktop_required": false
+}

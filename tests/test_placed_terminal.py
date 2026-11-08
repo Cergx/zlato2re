@@ -2985,14 +2985,18 @@ else:
         session = PlacedTerminalSession(level='l2_1', target=(233, 155))
         session.open()
         session.choose(4293)
-        preview_stream = io.StringIO()
-        session.print_trade_preview(preview_stream, session.trade_preview)
         shown = {}
-        for line in preview_stream.getvalue().splitlines():
-            match = re.match(r'  \[(\d+)\] (\S+)\t', line)
-            if match:
-                shown[int(match.group(1))] = match.group(2)
-        self.assertEqual(len(shown), 417)
+        pages = session.trade_page_bounds(session.trade_preview, 1)['pages']
+        for page in range(1, pages + 1):
+            preview_stream = io.StringIO()
+            session.print_trade_preview(preview_stream, session.trade_preview,
+                                        page=page)
+            for line in preview_stream.getvalue().splitlines():
+                match = re.match(r'  \[(\d+)\] (\S+)\t', line)
+                if match:
+                    shown[int(match.group(1))] = match.group(2)
+        # Every source row appears on exactly one page, in global order.
+        self.assertEqual(sorted(shown), list(range(1, 418)))
         for ordinal in (1, 2, 200, 417):
             stream = io.StringIO()
             session.print_trade_row(ordinal, stream)
@@ -3041,14 +3045,24 @@ else:
         stream = io.StringIO()
         session.print_trade_preview(stream, session.trade_preview)
         text = stream.getvalue()
-        self.assertIn('  rows: 417\n', text)
+        self.assertIn('  rows: 417 in 9 pages of 50; page 1/9 shows rows 1..50',
+                      text)
+        self.assertEqual(sum(1 for line in text.splitlines()
+                             if line.startswith('  [')), 50)
         self.assertIn('  [1] ', text)
-        self.assertIn('  [417] ', text)
-        self.assertIn('[n] is the 1-based source-order ordinal and the only '
-                      'selector', text)
-        # Every ordinal appears exactly once as a row label.
-        for ordinal in (1, 2, 200, 417):
-            self.assertEqual(text.count('  [%d] ' % ordinal), 1)
+        self.assertIn('  [50] ', text)
+        self.assertNotIn('  [51] ', text)
+        self.assertIn('page <n> shows another page of this preview (1..9)',
+                      text)
+        self.assertIn('GLOBAL 1-based source-order', text)
+        # The last page is partial and keeps global ordinals.
+        last = io.StringIO()
+        session.print_trade_preview(last, session.trade_preview, page=9)
+        last_text = last.getvalue()
+        self.assertIn('page 9/9 shows rows 401..417', last_text)
+        self.assertEqual(sum(1 for line in last_text.splitlines()
+                             if line.startswith('  [')), 17)
+        self.assertIn('  [417] ', last_text)
 
     def test_unicode_digits_cannot_escape_the_command_loop(self):
         """A superscript digit passes isdigit() but must not raise from int()."""
@@ -3147,6 +3161,58 @@ else:
         # The nontrade close neither publishes a preview nor leaves a page.
         self.assertNotIn('Trade request from ', text)
         self.assertIn('there is no current trade request preview', text)
+        self.assertIn('Session closed.', text)
+
+    def test_page_command_browses_the_bounded_resource(self):
+        """Pages are bounded, ordered and navigable, with global ordinals."""
+        import io
+        session = PlacedTerminalSession(level='l2_1', target=(233, 155))
+        stream = io.StringIO()
+        session.run(stdin=io.StringIO(
+            '4293\n'        # offer: page 1 is printed
+            'page 2\n'      # second page, duplicate-id rows still addressable
+            'page 9\n'      # last, partial page
+            'trade-row 417\n'
+            'quit\n'), stdout=stream)
+        text = stream.getvalue()
+        self.assertIn('page 1/9 shows rows 1..50', text)
+        self.assertIn('page 2/9 shows rows 51..100', text)
+        self.assertIn('page 9/9 shows rows 401..417', text)
+        # Global ordinals, not per-page ones.
+        self.assertIn('  [51] ', text)
+        self.assertIn('  [417] ', text)
+        self.assertNotIn('  [1] ', text.split('page 2/9')[1].split('page 9/9')[0])
+        # The exact-row detail still works by the global ordinal.
+        self.assertIn('  ordinal: 417 (1-based source order;', text)
+        # Each page is a self-contained block, so its header repeats once per
+        # printed page: the offer plus the two page commands.
+        self.assertEqual(text.count('Trade request from '), 3)
+
+    def test_page_refusals_leave_the_preview_untouched(self):
+        """Invalid, out-of-range and stale page requests refuse without mutation."""
+        import io
+        session = PlacedTerminalSession(level='l2_1', target=(233, 155))
+        stream = io.StringIO()
+        session.run(stdin=io.StringIO(
+            'page 1\n'          # no preview yet
+            '4293\n'
+            'page 0\n'
+            'page 10\n'
+            'page abc\n'
+            'page\n'
+            'quit\n'), stdout=stream)
+        text = stream.getvalue()
+        self.assertIn('Refused: there is no current trade request preview', text)
+        self.assertIn('Refused: trade page 0 is outside the current preview '
+                      '(1..9, 417 rows of 50 per page); state unchanged.', text)
+        self.assertIn('Refused: trade page 10 is outside the current preview',
+                      text)
+        self.assertIn('Refused: page needs a 1-based integer; state unchanged.',
+                      text)
+        self.assertIn('Refused: use page <n> (1..N as shown in the preview); '
+                      'state unchanged.', text)
+        # A still-valid page works after every refusal.
+        self.assertIn('page 1/9 shows rows 1..50', text)
         self.assertIn('Session closed.', text)
 
     def test_trade_preview_cannot_migrate_past_its_close(self):
