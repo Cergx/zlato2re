@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C182",
+    "reason": "r3 corrections measured, not asserted: input-boundary per-command pairs surviving restoration (18 boundaries, all 10 trade-row pairs unchanged, publishing commands differ), party confirmed read-only with roster and result inside the population, fault pair observed before any next command, 28 finite stable pins incl. config and the four consumed PAKs, sink asserted and positive-controlled inside the product child with the log required, all five detail blocks joined in order to prepared rows and descriptions, retry equal to the control's last block; verifier 26/26 and four biting ablations; 1848's PID, party-exclusion and sink claims corrected in a supplement",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
