@@ -1,12 +1,12 @@
-<!-- re-reports {"cycle_id":"RE-C187","revision":1,"review_baseline":1874,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C187","revision":2,"review_baseline":1877,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C187r1/G3/N3 — live earned/restored Hero carried weight in the ordinary placed-terminal inventory consumer. Baseline/review1874; no starts yet, cycle0/10 interval0/3 next1875/review by1877, ONLY after verified transition and acknowledged C186 reporting. Begin durably before substantive work; N is a maximum, not a quota.
+RE-C187r2/G3/N3 — SAME live earned/restored Hero carried-weight outcome. Baseline1874/review1877; all THREE COMPLETED1875–1877 starts/reports below preserved verbatim, cycle3/10. After authentic strategist bridge and verify-revision/revise: interval0/3, next1878/review by1880. N is a maximum, not a quota; seven ceiling starts remain. No close, reset or reporter.
 
 C186 genuinely CLOSED PARTIAL finalr6 at10/10: allTEN1865–1874 starts/reports preserved VERBATIM in reviews/archive/RE-C186/iteration-reports.md; nine COMPLETED,1870 PARTIAL; final interval1/1. Original groups1/3 bounded supported,2/4 partial. Review reviews/review-RE-C186-r6.md and audit/closure/reporter-inputs under that archive retain guard/predicate/identity/mutation corrections. Retained59/59 does not establish full acceptance. No C186 envelope finalizer, renamed missing-edge task or deferred-verdict promotion under C187.
 
-Parent verifies authentic strategist bridge and ready reviews/transitions/RE-C186-r6-to-RE-C187.receipt.json with verify-transition, aligns compact sole STATE/NEXT preserving Iteration1874/history/lessons/corrections/all prior accounting, activates, then dispatches ONE verified @task C186 reporter with fresh parent-sampled recorded_utc and acknowledges it BEFORE1875. Archive/reset is not activation; pending review/reporting blocks RE. No substantive start occurs in this metadata.
+R1 review `reviews/review-RE-C187-r1.md` supports the bounded20-unit product/source-publication fixes; original groups3/4 partial (no same-detail retry, incomplete reader populations, canonical/current verifier mismatch, structural predicates). Verbatim r1 preimages/audit/revision disposition: `reviews/archive/RE-C187/`. Ready `reviews/transitions/RE-C187-r1-to-r2.json` requires parent authentic bridge verification, verify-revision, compact factual STATE/NEXT alignment and revise. Do not activate/verify-transition/reset/dispatch reporter. No substantive start during review/setup; preserve all canonical bodies and corrections below.
 
 BACKGROUND ONLY; desktop terminally paused. No Tk/Tcl/game/DXWnd/focus/input/capture/native-memory/debugger/audio/retry/new driver. Mode/STOP/pause/owner/roles/standing authorization unchanged; only operator clears STOP. PORT_ONLY, not native world-save/AI/GUI/commerce/parity; whole project incomplete; optimization UNMEASURED. No user-only prerequisite; UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled.
 
@@ -58,4 +58,22 @@ Iteration 1877 consumes the earned owner bytes in a DISTINCT ordinary process.
 **My slips this start**, recorded: the reader launcher first overwrote the writer's artifacts (shared filenames), the writer manifest published no checkpoint digest, and two vacuous predicates (`or True`, `or … is not None`) slipped into my first verifier draft — the very class the C186 review named — and were removed before the canonical run.
 
 No product change. PORT_ONLY; desktop paused; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1878, "iteration_id": "Iteration1878", "cycle_id": "RE-C187", "started_utc": "2026-11-08T11:17:15.815383+00:00"} -->
+
+<!-- re-report {"iteration": 1878, "iteration_id": "Iteration1878", "cycle_id": "RE-C187", "outcome": "completed", "body_sha256": "c4b50c09f995a146af1cd97238f7d38617658d8746692c68abc0b41ae5815bf3"} -->
+Iteration 1878 answers the r1 review's three findings on one connected proof.
+
+**Same-action recovery.** The reader's first `inventory` faults inside the packaged-weight resolve (call 1, binding restored before the raise, state unchanged, no total printed) and the **second `inventory` — the same action — succeeds** and prints `carried total: 20 native units (2 kg)`. The claim is scoped honestly: this is a reached **pre-resolve** edge, not a consumed decode, because the wrapper restores without calling the real resolver.
+
+**Every read pair.** Both stages now compare **every** read boundary pair key by key across the 31-field model, the seven receiver identities and the path-keyed files — the writer's two inventories, the reader's two inventories and two identical detail reads, and the final read — with a named successor guard so a missing boundary fails as `read pair N` instead of crashing.
+
+**The reader's own identity.** `reader.py` now snapshots with its own resources (4 packaged members, 11 save entries) and is itself in the pinned harness set (8 entries); the two exact `.itm` records (532 `f8820f88…`, 812 `d831bb24…`) are pinned from the pack in both stages. Owner rows are compared as an **ordered list** of `(reference, amount)` pairs, so multiplicity is preserved, and the recorded `verify.py` digest matches the current file in both stages.
+
+Verifier **15/15**. Ablations, each run inside its own mutation window: fault never fires 3, a read that mutates state 2 (both stages' pairs), reader pins without resources 2, a missing read successor 2 (named), a doubled document amount 5.
+
+**My slips**: my ablation runner restored each mutation *before* running it, so the first four measured the pristine tree (both stages now run inside the window); and the copied manifests declare canonical paths, so the expectation now takes the declared local documents by basename while the external set stays exact.
+
+PORT_ONLY; desktop paused; optimization UNMEASURED.
 <!-- /re-report -->

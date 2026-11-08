@@ -1,0 +1,104 @@
+{
+  "iteration": 1878,
+  "cycle_id": "RE-C187",
+  "revision": 2,
+  "kind": "same-action fault recovery and EVERY read pair in both stages, with the reader's own resources pinned",
+  "recorded_utc": "2026-11-08T11:21:32+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1878
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": "none in replay/: 1878 is the corrected connected proof",
+  "measured": {
+    "writer": {
+      "pid": 17252,
+      "exit": 0,
+      "pins": 45,
+      "watched": 12
+    },
+    "reader": {
+      "pid": 22500,
+      "exit": 0,
+      "watched": 1,
+      "pins_groups": {
+        "product": 15,
+        "producers": 3,
+        "config": 2,
+        "harness": 8,
+        "sink": 2,
+        "packaged": 4,
+        "save": 11
+      }
+    },
+    "same_action_recovery": "the reader's first `inventory` faults at packaged-weight resolve call 1 (binding restored before the raise, state unchanged); the SECOND `inventory` — the same action — prints `carried total: 20 native units (2 kg)`",
+    "read_pairs": "EVERY read pair in both stages is compared key by key across the 31-field model, the seven receivers and the path-keyed files: writer inventories (2) and reader inventories/detail repeats (4) plus the final read",
+    "item_members": "the two exact `.itm` records are pinned from the pack in both stages (532 f8820f88…, 812 d831bb24…)",
+    "reader_resources": "the reader now snapshots with its own resources: 4 packaged members and 11 save entries, and `reader.py` itself is in the pinned harness set (8 entries)",
+    "content_and_multiplicity": "owner rows are compared as an ORDERED list of (reference, amount) pairs, not a set",
+    "successor_guard": "every successor is resolved through a named guard, so a missing one fails as `read pair N` rather than crashing",
+    "verifier_attribution": {
+      "current_verify_sha256": "283a765e62a48d47331a40ef573584c5d1f9e8564b6870354769373627511ebb",
+      "writer_pin_matches": true,
+      "reader_pin_matches": true
+    },
+    "verifier": "15 checks passed, 0 failures"
+  },
+  "ablations": {
+    "the_fault_never_fires": {
+      "failures": 3,
+      "failed": [
+        "the_fault_reached_a_real_resolve_call",
+        "the_faulted_read_refused_and_published_no_total",
+        "the_SAME_action_was_retried_and_succeeded"
+      ]
+    },
+    "a_read_mutates_state": {
+      "failures": 2,
+      "failed": [
+        "every_writer_read_pair_is_identical",
+        "every_reader_read_pair_is_identical"
+      ]
+    },
+    "the_reader_pins_omit_resources": {
+      "failures": 2,
+      "failed": [
+        "the_reader_pins_its_own_resources_and_launcher",
+        "both_stage_pin_maps_are_raw_equal"
+      ]
+    },
+    "a_read_successor_is_missing": {
+      "failures": 2,
+      "failed": [
+        "every_reader_read_pair_is_identical",
+        "the_continuation_reached_an_authored_page"
+      ]
+    },
+    "the_document_amount_is_doubled": {
+      "failures": 5,
+      "failed": [
+        "the_document_carries_the_earned_rows_in_order",
+        "the_reader_consumed_the_writer_bytes",
+        "the_SAME_action_was_retried_and_succeeded",
+        "the_detail_was_repeated_identically",
+        "the_continuation_left_the_consumed_rows_intact"
+      ]
+    }
+  },
+  "self_corrections": [
+    {
+      "what": "my ablation runner restored each mutation before running it",
+      "why": "the restore sat in a `finally` that closed before the subprocess started, so the first four mutations measured the pristine tree",
+      "fix": "both stages now run inside the mutation window, and every mutation bites"
+    },
+    {
+      "what": "the copied manifests declare canonical paths",
+      "why": "mutation directories are copies, so the two local documents resolved to a different directory",
+      "fix": "the expectation takes the declared local paths by basename, while the external set stays exact"
+    }
+  ],
+  "limits": [
+    "One owner and one route; the fault is a reached PRE-RESOLVE edge, not a consumed decode (the wrapper restores and does not call the real resolver). PORT_ONLY; no capacity denominator, encumbrance or native actor parity; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}
