@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "cycle_transition",
+  "transition_id": "RE-C184-r4-to-RE-C185",
+  "closed_cycle": "RE-C184",
+  "next_cycle": "RE-C185",
+  "review_path": "reviews/review-RE-C184-r4.md",
+  "review_sha256": "53e2d913411327fa9df63121027570c076cea54804a7dab6cb23ea1b534dc6bb",
+  "next_plan_sha256": "0c05925905c0f68c18d595a5fc4a4fa1933135e72a9cc81e1ea401d64966081c",
+  "global_plan_sha256": "7a1d5f8067425640dafbb4bdf694f0fe9da06b4ce1fd820e618ccb925c87a362",
+  "user_actions_sha256": "ef5d7b58bf53feae19aa21f37bfe94662a1aa769fb00145e5d528439a6aa51ab",
+  "reports_sha256": "8436618f009b78e6cbb95199451d25862cff16ccf12bcf558c4c362ad3c65f9e",
+  "closure_path": "reviews/archive/RE-C184/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C184/task-plan-r4.md",
+      "sha256": "0a0f965128a366e41633653bc8fdb630f48ee08ed9adb7b57beed3d22206e8dd"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C184/iteration-reports.md",
+      "sha256": "4d3f1e54be29e1379d0df667092053950c549c806c423c78a525d320da01ecf4"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C184/closure.json",
+      "sha256": "69f6428cba8ed7a4d148e92059c44f8c3b0e747139a96aaca5fa51c72f090a0b"
+    }
+  ],
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false,
+  "preserved_iterations": [
+    1855,
+    1856,
+    1857,
+    1858,
+    1859,
+    1860,
+    1861
+  ],
+  "final_interval_iteration_ids": [
+    1860,
+    1861
+  ],
+  "next_plan": {
+    "cycle_id": "RE-C185",
+    "revision": 1,
+    "status": "active",
+    "type": "persist supported named-member orders across packaged cross-level travel",
+    "global_milestone": "G5",
+    "baseline_iteration": 1861,
+    "review_baseline": 1861,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C184-r4.md"
+  },
+  "audit_path": "reviews/archive/RE-C184/reviewer-verification-r4.json",
+  "audit_sha256": "7c502168e39ffe5ffeddc87ecdb04fdb2e284d697fecb9847c0f5c70c0e6aa82",
+  "reporter_inputs_path": "reviews/archive/RE-C184/reporter-inputs.json",
+  "reporter_inputs_sha256": "21169d34d3142b7f4faf93c6d0704de1bda8d205301272069f1695c8e2fbdfbf",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "160a668c0039904a72ab5f45985c02fa0875559c05b299e40ff04939d39157a4",
+  "recorded_utc": "2026-11-08T06:52:22.844683+00:00",
+  "parent_actions": [
+    "Independently verify exact specialist role/definition/execution/usage/nonempty-result bridge receipt.",
+    "Run verify-transition against this ready receipt.",
+    "Align default-owned sole STATE/NEXT to C185r1/G5/N4 baseline/review1861 cycle0/10 interval0/4 next1862/by1865, preserve Iteration1861/history/lessons and C184 corrections.",
+    "Activate this genuine cycle transition.",
+    "Dispatch ONE verified re-results-reporter through existing @task with reporter-inputs.json and fresh parent-sampled recorded_utc; verify and acknowledge C184 before C185 RE."
+  ],
+  "unchanged_by_strategist": [
+    "AUTONOMOUS_RE_STATE.md",
+    "reviews/workflow-status.json",
+    "AUTONOMOUS_RE_LOOP.md",
+    "AUTONOMOUS_RE_RESULTS_RU.md",
+    "implementation",
+    "tests",
+    "evidence",
+    "raw run artifacts",
+    "mode/STOP/pause/owner/roles/standing authorization"
+  ],
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED"
+}

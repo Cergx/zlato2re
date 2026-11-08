@@ -1,0 +1,1110 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C184",
+  "revision": 4,
+  "recorded_utc": "2026-11-08T06:51:03.259783+00:00",
+  "method": "read-only source/raw-artifact comparisons and current file hashing; no product/test/build/game/desktop execution by strategist",
+  "acceptance_met": true,
+  "accepted_groups": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "accounting": {
+    "starts": [
+      {
+        "iteration": 1855,
+        "iteration_id": "Iteration1855",
+        "cycle_id": "RE-C184",
+        "started_utc": "2026-11-08T04:04:35.214897+00:00"
+      },
+      {
+        "iteration": 1856,
+        "iteration_id": "Iteration1856",
+        "cycle_id": "RE-C184",
+        "started_utc": "2026-11-08T04:20:17.707265+00:00"
+      },
+      {
+        "iteration": 1857,
+        "iteration_id": "Iteration1857",
+        "cycle_id": "RE-C184",
+        "started_utc": "2026-11-08T04:30:32.856734+00:00"
+      },
+      {
+        "iteration": 1858,
+        "iteration_id": "Iteration1858",
+        "cycle_id": "RE-C184",
+        "started_utc": "2026-11-08T04:47:03.372775+00:00"
+      },
+      {
+        "iteration": 1859,
+        "iteration_id": "Iteration1859",
+        "cycle_id": "RE-C184",
+        "started_utc": "2026-11-08T04:58:43.921256+00:00"
+      },
+      {
+        "iteration": 1860,
+        "iteration_id": "Iteration1860",
+        "cycle_id": "RE-C184",
+        "started_utc": "2026-11-08T05:22:05.138610+00:00"
+      },
+      {
+        "iteration": 1861,
+        "iteration_id": "Iteration1861",
+        "cycle_id": "RE-C184",
+        "started_utc": "2026-11-08T05:32:44.435817+00:00"
+      }
+    ],
+    "reports": [
+      {
+        "iteration": 1855,
+        "iteration_id": "Iteration1855",
+        "cycle_id": "RE-C184",
+        "outcome": "completed",
+        "body_sha256": "105c92f7721b90d356cc1bdfc85b2334ea13a9c544bc4755bf341fd641af35bb"
+      },
+      {
+        "iteration": 1856,
+        "iteration_id": "Iteration1856",
+        "cycle_id": "RE-C184",
+        "outcome": "completed",
+        "body_sha256": "0efd1dacb453b7958b86aeb62af97f7b557608689656c68f69ba38f0b6542254"
+      },
+      {
+        "iteration": 1857,
+        "iteration_id": "Iteration1857",
+        "cycle_id": "RE-C184",
+        "outcome": "completed",
+        "body_sha256": "8cf7bf5ad24535673413f10119ecb28aa918770d999d38e8bda27ae091b257ae"
+      },
+      {
+        "iteration": 1858,
+        "iteration_id": "Iteration1858",
+        "cycle_id": "RE-C184",
+        "outcome": "completed",
+        "body_sha256": "f824214499d113de9bfd1ad610c1e0bc942c7249a9d30a39de2adfcdf6600bd6"
+      },
+      {
+        "iteration": 1859,
+        "iteration_id": "Iteration1859",
+        "cycle_id": "RE-C184",
+        "outcome": "completed",
+        "body_sha256": "0724c6612fdbf9faf4ca154e832a99f3229b437e52dbfabcacddada18fa16cd1"
+      },
+      {
+        "iteration": 1860,
+        "iteration_id": "Iteration1860",
+        "cycle_id": "RE-C184",
+        "outcome": "completed",
+        "body_sha256": "2efefacb6467376e9bbdf4eeca5221986a79210980c2e30cda61cca5585550a6"
+      },
+      {
+        "iteration": 1861,
+        "iteration_id": "Iteration1861",
+        "cycle_id": "RE-C184",
+        "outcome": "completed",
+        "body_sha256": "aa3214de09bd83278373bb5346c8255c9448aa4df8ddb7e44f8b517d71ad5fc4"
+      }
+    ],
+    "canonical_body_hashes": [
+      {
+        "iteration": 1855,
+        "expected": "105c92f7721b90d356cc1bdfc85b2334ea13a9c544bc4755bf341fd641af35bb",
+        "actual": "105c92f7721b90d356cc1bdfc85b2334ea13a9c544bc4755bf341fd641af35bb",
+        "matches": true
+      },
+      {
+        "iteration": 1856,
+        "expected": "0efd1dacb453b7958b86aeb62af97f7b557608689656c68f69ba38f0b6542254",
+        "actual": "0efd1dacb453b7958b86aeb62af97f7b557608689656c68f69ba38f0b6542254",
+        "matches": true
+      },
+      {
+        "iteration": 1857,
+        "expected": "8cf7bf5ad24535673413f10119ecb28aa918770d999d38e8bda27ae091b257ae",
+        "actual": "8cf7bf5ad24535673413f10119ecb28aa918770d999d38e8bda27ae091b257ae",
+        "matches": true
+      },
+      {
+        "iteration": 1858,
+        "expected": "f824214499d113de9bfd1ad610c1e0bc942c7249a9d30a39de2adfcdf6600bd6",
+        "actual": "f824214499d113de9bfd1ad610c1e0bc942c7249a9d30a39de2adfcdf6600bd6",
+        "matches": true
+      },
+      {
+        "iteration": 1859,
+        "expected": "0724c6612fdbf9faf4ca154e832a99f3229b437e52dbfabcacddada18fa16cd1",
+        "actual": "0724c6612fdbf9faf4ca154e832a99f3229b437e52dbfabcacddada18fa16cd1",
+        "matches": true
+      },
+      {
+        "iteration": 1860,
+        "expected": "2efefacb6467376e9bbdf4eeca5221986a79210980c2e30cda61cca5585550a6",
+        "actual": "2efefacb6467376e9bbdf4eeca5221986a79210980c2e30cda61cca5585550a6",
+        "matches": true
+      },
+      {
+        "iteration": 1861,
+        "expected": "aa3214de09bd83278373bb5346c8255c9448aa4df8ddb7e44f8b517d71ad5fc4",
+        "actual": "aa3214de09bd83278373bb5346c8255c9448aa4df8ddb7e44f8b517d71ad5fc4",
+        "matches": true
+      }
+    ],
+    "cycle_count": 7,
+    "interval_count": 2,
+    "unused_ceiling_starts": 3
+  },
+  "manifest_identity_checks": {
+    "runs/iteration1860-c184-retained1": {
+      "matched": 39,
+      "mismatches": [
+        {
+          "label": "harness/verify.py",
+          "expected": "c0ccc67b93513491b4b6c2a7a82ac55c05069cab90ab079d829011c3a9492fe6",
+          "current": "e32b1184ab33861b0bc0f6dd69f891780033f4017afdb8809b1834780a681a35"
+        }
+      ]
+    },
+    "runs/iteration1861-c184-reader": {
+      "matched": 39,
+      "mismatches": [
+        {
+          "label": "harness/verify.py",
+          "expected": "2fa3b7a96e506c3143a9fe03759ddf8f3ec290f951927eec365e930757171242",
+          "current": "2cd5af6d8ff84d76ee2cd7d5b8c396b1b9f7b4fe80b15619c1d8118c1dbc88ee"
+        }
+      ]
+    }
+  },
+  "captures": {
+    "runs/iteration1860-c184-retained1/proof.jsonl": {
+      "pid": 13876,
+      "boundaries": 41,
+      "model_fields": 31,
+      "receiver_count": 7,
+      "watched_path_count": 16,
+      "party_read_pairs": [
+        {
+          "before": 32,
+          "after": 33,
+          "model": true,
+          "files": true,
+          "receivers": true
+        },
+        {
+          "before": 34,
+          "after": 35,
+          "model": true,
+          "files": true,
+          "receivers": true
+        },
+        {
+          "before": 36,
+          "after": 37,
+          "model": true,
+          "files": true,
+          "receivers": true
+        },
+        {
+          "before": 38,
+          "after": 39,
+          "model": true,
+          "files": true,
+          "receivers": true
+        }
+      ],
+      "raw_sha256": "7b17aa3f92972592648a1c87f91492eeb5db6355b6cec78658efec5f99e96680",
+      "controls": [
+        {
+          "bindings": {
+            "BlockInput": true,
+            "SendInput": true,
+            "SetCursorPos": true,
+            "SetForegroundWindow": true,
+            "SetWindowPos": true,
+            "keybd_event": true,
+            "mouse_event": true
+          },
+          "event": "sink_ready",
+          "guard_installed": true,
+          "guarded_count": 7,
+          "log": "C:\\re\\zlato2re\\runs\\iteration1860-c184-retained1\\desktop.jsonl",
+          "pid": 13876,
+          "project_root": "C:\\re\\zlato2re"
+        },
+        {
+          "error": "RuntimeError",
+          "event": "guarded_entry_control",
+          "identity_checked": true,
+          "pid": 13876,
+          "raised": true
+        }
+      ],
+      "refusal_pairs": [
+        {
+          "before": 29,
+          "after": 30,
+          "model": true,
+          "files": true,
+          "receivers": true
+        }
+      ]
+    },
+    "runs/iteration1860-c184-retained1/proof-refusal.jsonl": {
+      "pid": 21140,
+      "boundaries": 5,
+      "model_fields": 31,
+      "receiver_count": 7,
+      "watched_path_count": 16,
+      "party_read_pairs": [
+        {
+          "before": 2,
+          "after": 3,
+          "model": true,
+          "files": true,
+          "receivers": true
+        }
+      ],
+      "raw_sha256": "772c54aa1f3255053fe12703ea4bcb3fa66c5dd2caffb90101023a85768687b5",
+      "controls": [
+        {
+          "bindings": {
+            "BlockInput": true,
+            "SendInput": true,
+            "SetCursorPos": true,
+            "SetForegroundWindow": true,
+            "SetWindowPos": true,
+            "keybd_event": true,
+            "mouse_event": true
+          },
+          "event": "sink_ready",
+          "guard_installed": true,
+          "guarded_count": 7,
+          "log": "C:\\re\\zlato2re\\runs\\iteration1860-c184-retained1\\desktop-refusal.jsonl",
+          "pid": 21140,
+          "project_root": "C:\\re\\zlato2re"
+        },
+        {
+          "error": "RuntimeError",
+          "event": "guarded_entry_control",
+          "identity_checked": true,
+          "pid": 21140,
+          "raised": true
+        }
+      ],
+      "refusal_pairs": [
+        {
+          "before": 1,
+          "after": 2,
+          "model": true,
+          "files": true,
+          "receivers": true
+        }
+      ]
+    },
+    "runs/iteration1861-c184-reader/proof.jsonl": {
+      "pid": 3400,
+      "boundaries": 16,
+      "model_fields": 31,
+      "receiver_count": 7,
+      "watched_path_count": 12,
+      "party_read_pairs": [
+        {
+          "before": 13,
+          "after": 14,
+          "model": true,
+          "files": true,
+          "receivers": true
+        }
+      ],
+      "raw_sha256": "419c7f8b5e530b7e47da73abfec3190a5fee93bc4e7485b5cfce33f63eb1b622",
+      "controls": [
+        {
+          "bindings": {
+            "BlockInput": true,
+            "SendInput": true,
+            "SetCursorPos": true,
+            "SetForegroundWindow": true,
+            "SetWindowPos": true,
+            "keybd_event": true,
+            "mouse_event": true
+          },
+          "event": "sink_ready",
+          "guard_installed": true,
+          "guarded_count": 7,
+          "log": "C:\\re\\zlato2re\\runs\\iteration1861-c184-reader\\desktop.jsonl",
+          "pid": 3400,
+          "project_root": "C:\\re\\zlato2re"
+        },
+        {
+          "error": "RuntimeError",
+          "event": "guarded_entry_control",
+          "identity_checked": true,
+          "pid": 3400,
+          "raised": true
+        }
+      ],
+      "refusal_pairs": []
+    },
+    "runs/iteration1861-c184-reader/proof-reader.jsonl": {
+      "pid": 22108,
+      "boundaries": 10,
+      "model_fields": 31,
+      "receiver_count": 7,
+      "watched_path_count": 11,
+      "party_read_pairs": [
+        {
+          "before": 7,
+          "after": 8,
+          "model": true,
+          "files": true,
+          "receivers": true
+        }
+      ],
+      "raw_sha256": "64948345682ebb5d7906cd84fc32a68225c61167a416c1fc258f4ee75d391b89",
+      "controls": [
+        {
+          "bindings": {
+            "BlockInput": true,
+            "SendInput": true,
+            "SetCursorPos": true,
+            "SetForegroundWindow": true,
+            "SetWindowPos": true,
+            "keybd_event": true,
+            "mouse_event": true
+          },
+          "event": "sink_ready",
+          "guard_installed": true,
+          "guarded_count": 7,
+          "log": "C:\\re\\zlato2re\\runs\\iteration1861-c184-reader\\desktop-reader.jsonl",
+          "pid": 22108,
+          "project_root": "C:\\re\\zlato2re"
+        },
+        {
+          "error": "RuntimeError",
+          "event": "guarded_entry_control",
+          "identity_checked": true,
+          "pid": 22108,
+          "raised": true
+        }
+      ],
+      "refusal_pairs": [
+        {
+          "before": 5,
+          "after": 6,
+          "model": true,
+          "files": true,
+          "receivers": true
+        }
+      ]
+    }
+  },
+  "current_supplemental_identities": {
+    "replay/party.py": "dae4a9a392606f8362858bfe5f86102fd4526d5d99d7b2d8d78f57f2e5c4b59d",
+    "replay/interaction.py": "24a80c77a98103cdc7e82013c8f09e6fc232ea4af101fe056f56ca26d0de995e",
+    "runs/iteration1860-c184-retained1/refusal_stage.py": "c70516ea0baa170df203e3816a7424e5680325e1459664d2499e47cad70970a2",
+    "runs/iteration1861-c184-reader/reader.py": "8a2e2f9c860e78bda3a084a9fa8c677937c1031bef2675ee2360f544bbe8a1cf",
+    "runs/iteration1861-c184-reader/earn.py": "821dcf1f50d0097f4d45dc405055131a498ad1e52488baccdb4afd2392cc92e3",
+    "runs/iteration1860-c184-retained1/verify.py": "e32b1184ab33861b0bc0f6dd69f891780033f4017afdb8809b1834780a681a35",
+    "runs/iteration1861-c184-reader/verify.py": "2cd5af6d8ff84d76ee2cd7d5b8c396b1b9f7b4fe80b15619c1d8118c1dbc88ee",
+    "tests/test_placed_terminal.py": "82369ed0ea2fdade5a8ba1b5edabe23d5ab18bf3b62c1ab8a2df661466ba8d59",
+    "replay/README.md": "3f21725a99c1b59d2b67da617e5119409de747b2e381fe821b7063890a01aa05"
+  },
+  "limits": [
+    "Current supplemental hashes do not invent missing historical pins or independently child-resolved environment.",
+    "Manifest resource/save after-pins reuse cached launcher inputs.",
+    "Verifier-only documented changes explain 39/40 current hash matches in each manifest.",
+    "Mutation failures are retained records, not a strategist rerun.",
+    "143-test run and 13 startup/3 in-session malformed probes are parent-reported supplemental observations, not strategist execution.",
+    "Order-free test branch depends on an optional runs artifact; actual ordinary acceptance is independently observed.",
+    "One writer and one decoder fault; scoped guarded-entry abstention, not a fault campaign, stream-write atomicity or OS-wide interception."
+  ],
+  "four_changed_loads": [
+    {
+      "before": 31,
+      "after": 32,
+      "document": "runs/iteration1860-c184-retained1/doc-B1.json",
+      "checks": {
+        "maps": true,
+        "committed": true,
+        "roster": true,
+        "party_result": true,
+        "policy_result_retired": true,
+        "all_files_unchanged": true,
+        "discriminating_map": true,
+        "resumed": true,
+        "document_hash": true
+      }
+    },
+    {
+      "before": 33,
+      "after": 34,
+      "document": "runs/iteration1860-c184-retained1/doc-B2.json",
+      "checks": {
+        "maps": true,
+        "committed": true,
+        "roster": true,
+        "party_result": true,
+        "policy_result_retired": true,
+        "all_files_unchanged": true,
+        "discriminating_map": true,
+        "resumed": true,
+        "document_hash": true
+      }
+    },
+    {
+      "before": 35,
+      "after": 36,
+      "document": "runs/iteration1860-c184-retained1/doc-E.json",
+      "checks": {
+        "maps": true,
+        "committed": true,
+        "roster": true,
+        "party_result": true,
+        "policy_result_retired": true,
+        "all_files_unchanged": true,
+        "discriminating_map": true,
+        "resumed": true,
+        "document_hash": true
+      }
+    },
+    {
+      "before": 37,
+      "after": 38,
+      "document": "runs/iteration1860-c184-retained1/doc-A.json",
+      "checks": {
+        "maps": true,
+        "committed": true,
+        "roster": true,
+        "party_result": true,
+        "policy_result_retired": true,
+        "all_files_unchanged": true,
+        "discriminating_map": true,
+        "resumed": true,
+        "document_hash": true
+      }
+    }
+  ],
+  "writer_versions": {
+    "old_boundary": {
+      "bytes": 1049,
+      "present": true,
+      "sha256": "2edd6d91a9d5e35844948d0e7433d4ebb5231d90aa50e3a001c3196bd61985eb"
+    },
+    "old_raw_version": "runs/iteration1859-c184-consumer/doc-C.json",
+    "new_boundary": {
+      "bytes": 1044,
+      "present": true,
+      "sha256": "05d6a292733d6ca22e71c505588554cb7d8f19adfb3841126252b4769e668189"
+    },
+    "new_raw_version": "runs/iteration1860-c184-retained1/doc-X.json",
+    "retry_command_identical": true,
+    "successful_save_model_unchanged": true
+  },
+  "reader_join": {
+    "earner_pid": 3400,
+    "reader_pid": 22108,
+    "raw_document_sha256": "ac9f5af9177fbb888daffdb5cb2deeb0a2acc9dedc118f1f9f9bd4f3a8e9a2f3",
+    "pre_open": {
+      "party": {
+        "members": [],
+        "size": 1
+      },
+      "party_result": 3.0,
+      "policy_state": {
+        "flags": {
+          "L2_1.P143_Zemfira": 1
+        },
+        "policies": {
+          "L2_1.P143_Zemfira": 1
+        }
+      },
+      "committed": {
+        "L23_zevfira_povtor": 4.0
+      },
+      "policy_result": null,
+      "resumed": true,
+      "checkpoint_path": "C:\\re\\zlato2re\\runs\\iteration1861-c184-reader\\doc-R.json"
+    },
+    "post_open": {
+      "party": {
+        "members": [
+          "L2_1.P143_Zemfira"
+        ],
+        "size": 2
+      },
+      "party_result": 2.0,
+      "committed": {
+        "HeroHasParty": 2.0,
+        "L23_zevfira_povtor": 4.0
+      }
+    },
+    "executed_boundary4": {
+      "party": {
+        "members": [
+          "L2_1.P143_Zemfira"
+        ],
+        "size": 2
+      },
+      "party_result": 2.0,
+      "policy_state": {
+        "flags": {
+          "L2_1.P143_Zemfira": 1
+        },
+        "policies": {
+          "L2_1.P143_Zemfira": 0
+        }
+      },
+      "committed": {
+        "HeroHasParty": 2.0,
+        "L23_zevfira_povtor": 10.0
+      },
+      "policy_result": {
+        "decision": "FLEE",
+        "decision_limit": "a zero stored order always takes the native branch that sends the flee literal and sets the state flag to 1, independently of the LIFE, the threshold and the referenced object",
+        "decision_supported": true,
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 0,
+        "policy_name": "CMD_ALLY_DO_NOT_FIGHT",
+        "readback": "NO_POLICY",
+        "state_flag": 1
+      }
+    },
+    "retry_boundary7": {
+      "party": {
+        "members": [],
+        "size": 1
+      },
+      "party_result": 3.0,
+      "policy_state": {
+        "flags": {
+          "L2_1.P143_Zemfira": 1
+        },
+        "policies": {
+          "L2_1.P143_Zemfira": 1
+        }
+      },
+      "committed": {
+        "L23_zevfira_povtor": 4.0
+      },
+      "policy_result": null,
+      "resumed": true,
+      "checkpoint_path": "C:\\re\\zlato2re\\runs\\iteration1861-c184-reader\\doc-R.json"
+    },
+    "identical_load_command": true,
+    "all_watched_files_unchanged_through_retry": true,
+    "restored_decode_before_raise": true
+  },
+  "sink_log_populations": {
+    "runs/iteration1860-c184-retained1/desktop.jsonl": {
+      "rows": 1,
+      "pids": [
+        13876
+      ],
+      "cases": [
+        "guarded_entry_control"
+      ]
+    },
+    "runs/iteration1860-c184-retained1/desktop-refusal.jsonl": {
+      "rows": 5,
+      "pids": [
+        21264,
+        15896,
+        17256,
+        9648,
+        21140
+      ],
+      "cases": [
+        "guarded_entry_control",
+        "guarded_entry_control",
+        "guarded_entry_control",
+        "guarded_entry_control",
+        "guarded_entry_control"
+      ]
+    },
+    "runs/iteration1861-c184-reader/desktop.jsonl": {
+      "rows": 1,
+      "pids": [
+        3400
+      ],
+      "cases": [
+        "guarded_entry_control"
+      ]
+    },
+    "runs/iteration1861-c184-reader/desktop-reader.jsonl": {
+      "rows": 1,
+      "pids": [
+        22108
+      ],
+      "cases": [
+        "guarded_entry_control"
+      ]
+    }
+  },
+  "retained_verifiers": {
+    "runs/iteration1860-c184-retained1": {
+      "passed": 53,
+      "failures": 0,
+      "failed": [],
+      "checks": [
+        {
+          "check": "numeric_exit_is_zero",
+          "passed": true,
+          "detail": "0"
+        },
+        {
+          "check": "child_stderr_is_empty",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "child_sink_bound_and_controlled",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "one_sink_row_in_the_main_log",
+          "passed": true,
+          "detail": "lines=1"
+        },
+        {
+          "check": "finite_source_population_pinned",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "document_A_matches_its_measured_state",
+          "passed": true,
+          "detail": "{\"orders\": [{\"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 0, \"state_flag\": 1}], \"party\": [\"L2_1.P143_Zemfira\"], \"party_result\": null}"
+        },
+        {
+          "check": "document_B1_matches_its_measured_state",
+          "passed": true,
+          "detail": "{\"orders\": [{\"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"state_flag\": 1}], \"party\": [\"L2_1.P143_Zemfira\"], \"party_result\": null}"
+        },
+        {
+          "check": "document_B2_matches_its_measured_state",
+          "passed": true,
+          "detail": "{\"orders\": [{\"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"state_flag\": null}], \"party\": [\"L2_1.P143_Zemfira\"], \"party_result\": null}"
+        },
+        {
+          "check": "document_E_matches_its_measured_state",
+          "passed": true,
+          "detail": "{\"orders\": [], \"party\": [\"L2_1.P143_Zemfira\"], \"party_result\": null}"
+        },
+        {
+          "check": "the_retained_flag_document_is_distinct",
+          "passed": true,
+          "detail": "code1/flag1 is NOT the code1/absent document"
+        },
+        {
+          "check": "the_retained_document_differs_from_code0_in_the_code_only",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "three_X_save_attempts_were_run",
+          "passed": true,
+          "detail": "indices=[24, 29, 30]"
+        },
+        {
+          "check": "the_fault_reached_the_atomic_replace",
+          "passed": true,
+          "detail": "{\"call\": 6, \"restored_is_real\": true, \"source_exists\": true, \"target_exists\": true}"
+        },
+        {
+          "check": "the_refusal_is_named_once",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "no_temporary_file_was_left_behind",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "the_retry_block_can_run",
+          "passed": true,
+          "detail": "a skipped block would otherwise pass silently"
+        },
+        {
+          "check": "the_faulting_save_changed_nothing",
+          "passed": true,
+          "detail": "the refusal pair is identical"
+        },
+        {
+          "check": "the_pre_fault_file_held_the_older_document",
+          "passed": true,
+          "detail": "the first X save wrote the 1049-byte removal document"
+        },
+        {
+          "check": "the_retry_published_DIFFERENT_bytes",
+          "passed": true,
+          "detail": "pre-fault 2edd6d91 -> post-retry 05d6a292"
+        },
+        {
+          "check": "the_retry_wrote_the_new_live_state",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "load_B1_is_in_the_route",
+          "passed": true,
+          "detail": "index=31"
+        },
+        {
+          "check": "load_B1_installs_the_exact_stored_state",
+          "passed": true,
+          "detail": "model={'flags': {'L2_1.P143_Zemfira': 1}, 'policies': {'L2_1.P143_Zemfira': 1}}"
+        },
+        {
+          "check": "load_B1_installs_the_exact_roster_and_result",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "load_B1_RETIRES_the_previous_policy_result",
+          "passed": true,
+          "detail": "the stale-result defect must not reappear"
+        },
+        {
+          "check": "load_B1_resolves_the_loaded_path",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "load_B1_leaves_the_document_bytes_untouched",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "load_B1_publishes_its_exact_line",
+          "passed": true,
+          "detail": "expected 'code=1 name=CMD_ALLY_ALL_TARGET flag=1'"
+        },
+        {
+          "check": "load_B2_is_in_the_route",
+          "passed": true,
+          "detail": "index=33"
+        },
+        {
+          "check": "load_B2_installs_the_exact_stored_state",
+          "passed": true,
+          "detail": "model={'flags': {}, 'policies': {'L2_1.P143_Zemfira': 1}}"
+        },
+        {
+          "check": "load_B2_installs_the_exact_roster_and_result",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "load_B2_RETIRES_the_previous_policy_result",
+          "passed": true,
+          "detail": "the stale-result defect must not reappear"
+        },
+        {
+          "check": "load_B2_resolves_the_loaded_path",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "load_B2_leaves_the_document_bytes_untouched",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "load_B2_publishes_its_exact_line",
+          "passed": true,
+          "detail": "expected 'code=1 name=CMD_ALLY_ALL_TARGET flag=None'"
+        },
+        {
+          "check": "load_E_is_in_the_route",
+          "passed": true,
+          "detail": "index=35"
+        },
+        {
+          "check": "load_E_installs_the_exact_stored_state",
+          "passed": true,
+          "detail": "model={'flags': {}, 'policies': {}}"
+        },
+        {
+          "check": "load_E_installs_the_exact_roster_and_result",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "load_E_RETIRES_the_previous_policy_result",
+          "passed": true,
+          "detail": "the stale-result defect must not reappear"
+        },
+        {
+          "check": "load_E_resolves_the_loaded_path",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "load_E_leaves_the_document_bytes_untouched",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "load_E_publishes_its_exact_line",
+          "passed": true,
+          "detail": "expected 'code=None name=None flag=None'"
+        },
+        {
+          "check": "load_A_is_in_the_route",
+          "passed": true,
+          "detail": "index=37"
+        },
+        {
+          "check": "load_A_installs_the_exact_stored_state",
+          "passed": true,
+          "detail": "model={'flags': {'L2_1.P143_Zemfira': 1}, 'policies': {'L2_1.P143_Zemfira': 0}}"
+        },
+        {
+          "check": "load_A_installs_the_exact_roster_and_result",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "load_A_RETIRES_the_previous_policy_result",
+          "passed": true,
+          "detail": "the stale-result defect must not reappear"
+        },
+        {
+          "check": "load_A_resolves_the_loaded_path",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "load_A_leaves_the_document_bytes_untouched",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "load_A_publishes_its_exact_line",
+          "passed": true,
+          "detail": "expected 'code=0 name=CMD_ALLY_DO_NOT_FIGHT flag=1'"
+        },
+        {
+          "check": "the_refusal_child_succeeded",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "the_tampered_document_is_refused_at_the_ordinary_boundary",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "the_tampered_document_is_among_the_watched_paths",
+          "passed": true,
+          "detail": "the refusal observer must witness doc-T itself"
+        },
+        {
+          "check": "the_refused_load_installed_nothing",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "the_tampered_file_was_unchanged_by_the_refusal",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    "runs/iteration1861-c184-reader": {
+      "passed": 23,
+      "failures": 0,
+      "failed": [],
+      "checks": [
+        {
+          "check": "the_earn_child_succeeded",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "doc_R_is_the_removed_retained_document",
+          "passed": true,
+          "detail": "{\"orders\": [{\"person\": \"L2_1.P143_Zemfira\", \"policy_code\": 1, \"state_flag\": 1}], \"party\": [], \"party_result\": 3.0}"
+        },
+        {
+          "check": "doc_R_is_1049_bytes",
+          "passed": true,
+          "detail": "1049"
+        },
+        {
+          "check": "the_reader_is_a_distinct_process",
+          "passed": true,
+          "detail": "earn pid 3400 vs reader pid 22108"
+        },
+        {
+          "check": "the_reader_resumed_the_named_document",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "the_first_resume_carried_the_document_state",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "pre_open_is_the_passive_installed_state",
+          "passed": true,
+          "detail": "observed immediately BEFORE the auto-open"
+        },
+        {
+          "check": "the_auto_open_re_admitted_the_roster",
+          "passed": true,
+          "detail": "the accepted open() behaviour is unchanged"
+        },
+        {
+          "check": "the_offered_reunion_reply_was_accepted",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "the_executed_order_boundary_exists",
+          "passed": true,
+          "detail": "a missing boundary must fail, not silently degrade"
+        },
+        {
+          "check": "the_loaded_session_EXECUTED_an_order",
+          "passed": true,
+          "detail": "the code1 order became code0 with the flag retained, on the loaded session"
+        },
+        {
+          "check": "the_fault_reached_the_consumed_load",
+          "passed": true,
+          "detail": "{\"call\": 2, \"restored_is_real\": true}"
+        },
+        {
+          "check": "the_refusal_is_named_once",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "no_other_refusal_occurred",
+          "passed": true,
+          "detail": "count=1"
+        },
+        {
+          "check": "the_retry_block_can_run",
+          "passed": true,
+          "detail": "a skipped block would otherwise pass silently"
+        },
+        {
+          "check": "the_refused_load_changed_nothing",
+          "passed": true,
+          "detail": "the immediate pair across the refusal is identical"
+        },
+        {
+          "check": "the_identical_retry_installed_the_document",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "the_retry_RETIRED_the_result",
+          "passed": true,
+          "detail": "the executed code0 result must not survive the load"
+        },
+        {
+          "check": "the_document_bytes_were_untouched",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "the_retry_published_its_resume_line",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "no_temporary_file_was_left_behind",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "the_reader_child_bound_the_sink",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "one_control_row_in_the_reader_sink_log",
+          "passed": true,
+          "detail": "lines=1"
+        }
+      ]
+    }
+  },
+  "retained_mutations": {
+    "runs/iteration1860-c184-retained1": {
+      "mutations": [
+        {
+          "name": "stale_result_reintroduced",
+          "verify": {
+            "passed": 48,
+            "failures": 4,
+            "failed": [
+              "load_B1_RETIRES_the_previous_policy_result",
+              "load_B2_RETIRES_the_previous_policy_result",
+              "load_E_RETIRES_the_previous_policy_result",
+              "load_A_RETIRES_the_previous_policy_result"
+            ]
+          },
+          "restored_identical": true
+        },
+        {
+          "name": "retained_flag_dropped_on_save",
+          "verify": {
+            "passed": 45,
+            "failures": 7,
+            "failed": [
+              "document_A_matches_its_measured_state",
+              "document_B1_matches_its_measured_state",
+              "the_retained_flag_document_is_distinct",
+              "the_retained_document_differs_from_code0_in_the_code_only",
+              "the_retry_wrote_the_new_live_state",
+              "load_B1_publishes_its_exact_line",
+              "load_A_publishes_its_exact_line"
+            ]
+          },
+          "restored_identical": true
+        }
+      ]
+    },
+    "runs/iteration1861-c184-reader": {
+      "mutations": [
+        {
+          "name": "retire_removed",
+          "verify": {
+            "passed": 20,
+            "failures": 1,
+            "failed": [
+              "the_retry_RETIRED_the_result"
+            ]
+          },
+          "restored_identical": true
+        },
+        {
+          "name": "source_not_restored",
+          "verify": {
+            "passed": 15,
+            "failures": 6,
+            "failed": [
+              "the_fault_reached_the_consumed_load",
+              "the_refusal_is_named_once",
+              "no_other_refusal_occurred",
+              "the_identical_retry_installed_the_document",
+              "the_retry_RETIRED_the_result",
+              "the_retry_published_its_resume_line"
+            ]
+          },
+          "restored_identical": true
+        }
+      ],
+      "dropped": "fault_not_restored was a no-op of mine: the restore line, not the guard, limits the fault to one fire, so loosening the guard changed nothing; it is replaced by source_not_restored, which removes both"
+    }
+  }
+}

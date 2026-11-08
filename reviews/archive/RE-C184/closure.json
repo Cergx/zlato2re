@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C184",
+  "final_revision": 4,
+  "status": "completed",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1854,
+  "review_baseline": 1859,
+  "review_budget": 3,
+  "iteration_range": [
+    1855,
+    1861
+  ],
+  "cycle_started_iterations": 7,
+  "counted_iterations": 7,
+  "cycle_started_iteration_ids": [
+    1855,
+    1856,
+    1857,
+    1858,
+    1859,
+    1860,
+    1861
+  ],
+  "final_interval_iterations": 2,
+  "final_interval_iteration_ids": [
+    1860,
+    1861
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 3,
+  "durable_starts": [
+    {
+      "iteration": 1855,
+      "iteration_id": "Iteration1855",
+      "cycle_id": "RE-C184",
+      "started_utc": "2026-11-08T04:04:35.214897+00:00"
+    },
+    {
+      "iteration": 1856,
+      "iteration_id": "Iteration1856",
+      "cycle_id": "RE-C184",
+      "started_utc": "2026-11-08T04:20:17.707265+00:00"
+    },
+    {
+      "iteration": 1857,
+      "iteration_id": "Iteration1857",
+      "cycle_id": "RE-C184",
+      "started_utc": "2026-11-08T04:30:32.856734+00:00"
+    },
+    {
+      "iteration": 1858,
+      "iteration_id": "Iteration1858",
+      "cycle_id": "RE-C184",
+      "started_utc": "2026-11-08T04:47:03.372775+00:00"
+    },
+    {
+      "iteration": 1859,
+      "iteration_id": "Iteration1859",
+      "cycle_id": "RE-C184",
+      "started_utc": "2026-11-08T04:58:43.921256+00:00"
+    },
+    {
+      "iteration": 1860,
+      "iteration_id": "Iteration1860",
+      "cycle_id": "RE-C184",
+      "started_utc": "2026-11-08T05:22:05.138610+00:00"
+    },
+    {
+      "iteration": 1861,
+      "iteration_id": "Iteration1861",
+      "cycle_id": "RE-C184",
+      "started_utc": "2026-11-08T05:32:44.435817+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1855,
+      "iteration_id": "Iteration1855",
+      "cycle_id": "RE-C184",
+      "outcome": "completed",
+      "body_sha256": "105c92f7721b90d356cc1bdfc85b2334ea13a9c544bc4755bf341fd641af35bb"
+    },
+    {
+      "iteration": 1856,
+      "iteration_id": "Iteration1856",
+      "cycle_id": "RE-C184",
+      "outcome": "completed",
+      "body_sha256": "0efd1dacb453b7958b86aeb62af97f7b557608689656c68f69ba38f0b6542254"
+    },
+    {
+      "iteration": 1857,
+      "iteration_id": "Iteration1857",
+      "cycle_id": "RE-C184",
+      "outcome": "completed",
+      "body_sha256": "8cf7bf5ad24535673413f10119ecb28aa918770d999d38e8bda27ae091b257ae"
+    },
+    {
+      "iteration": 1858,
+      "iteration_id": "Iteration1858",
+      "cycle_id": "RE-C184",
+      "outcome": "completed",
+      "body_sha256": "f824214499d113de9bfd1ad610c1e0bc942c7249a9d30a39de2adfcdf6600bd6"
+    },
+    {
+      "iteration": 1859,
+      "iteration_id": "Iteration1859",
+      "cycle_id": "RE-C184",
+      "outcome": "completed",
+      "body_sha256": "0724c6612fdbf9faf4ca154e832a99f3229b437e52dbfabcacddada18fa16cd1"
+    },
+    {
+      "iteration": 1860,
+      "iteration_id": "Iteration1860",
+      "cycle_id": "RE-C184",
+      "outcome": "completed",
+      "body_sha256": "2efefacb6467376e9bbdf4eeca5221986a79210980c2e30cda61cca5585550a6"
+    },
+    {
+      "iteration": 1861,
+      "iteration_id": "Iteration1861",
+      "cycle_id": "RE-C184",
+      "outcome": "completed",
+      "body_sha256": "aa3214de09bd83278373bb5346c8255c9448aa4df8ddb7e44f8b517d71ad5fc4"
+    }
+  ],
+  "accepted_groups": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "partial_groups": [],
+  "unmet_groups": [],
+  "outcome": "Bounded companion schema8 persistence of current/noncurrent named-member orders and exact flags, discriminating ordinary Load with stale-result retirement, distinct resumed selected continuation, actual changed-byte writer and decoded-then-refused reader recovery, finite observing envelope. PORT_ONLY, not native AI/world-save/commerce parity.",
+  "review_path": "reviews/review-RE-C184-r4.md",
+  "audit_path": "reviews/archive/RE-C184/reviewer-verification-r4.json",
+  "next_cycle": "RE-C185",
+  "canonical_pids": {
+    "writer": 13876,
+    "refusal": 21140,
+    "earner": 3400,
+    "reader": 22108
+  },
+  "historical_corrections": [
+    "1859 no-retained1 claim false; reentry source route exists.",
+    "1859 retry was byte-identical;1860 retry differs, old raw version equals1859 doc-C.",
+    "Verifier53/23 supersede original52/21 after documented predicate corrections; current verify hashes differ from run-time manifests.",
+    "Separate refusal log has five historical controls, one canonicalPID21140; not a one-row log.",
+    "Cached resource after-pins/launcher env/omitted direct-producer and additional-launcher historical pins limit reproducibility claims.",
+    "Roster parity source+forged-state regression, not reachable partial roster in authored one-member population.",
+    "No-op mutations excluded; optional artifact-dependent test branch not self-contained CI evidence."
+  ],
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED"
+}
