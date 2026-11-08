@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C187-r1-to-r2",
+  "cycle_id": "RE-C187",
+  "next_cycle": "RE-C187",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 1874,
+  "old_review_baseline": 1874,
+  "review_baseline": 1877,
+  "review_budget": 3,
+  "old_review_budget": 3,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1875,
+    1876,
+    1877
+  ],
+  "cycle_started_iterations": 3,
+  "remaining_ceiling_starts": 7,
+  "next_iteration": 1878,
+  "review_after_iteration": 1880,
+  "review_path": "reviews/review-RE-C187-r1.md",
+  "review_sha256": "32c6682f27f310390056a9f78cf0c8418e559cbab99fc37a03c2c6a717808317",
+  "disposition_path": "reviews/archive/RE-C187/revision1-closure.json",
+  "disposition_sha256": "a18519da4f4d70f6d62725a5a9acd630d3b2b01410795331443c6b8427021bb4",
+  "recovery_path": "reviews/transitions/RE-C187-r1-to-r2.pre-revision.json",
+  "audit_path": "reviews/archive/RE-C187/reviewer-verification-r1.json",
+  "audit_sha256": "88475d24a2cb8ad8e4464d9e68fa64e1136d1a21fa12f5baa98ea7ed64190b66",
+  "preservation_path": "reviews/archive/RE-C187/revision1-preservation-verification.json",
+  "preservation_sha256": "2b7df1a734829e0f49c1221a380d027d040b575e1641922653ee607d46586071",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C187/task-plan-r1.md",
+      "sha256": "598c61cff2b7028b7004ef540dbcf202eaa88bcbbcfc12b6ebd6681381917f5a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C187/iteration-reports-before-r2.md",
+      "sha256": "1593eaf267a6f2c758bb2dcacd8ad5ad991d92579421cac9570c97b615ab912a"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C187/revision1-closure.json",
+      "sha256": "a18519da4f4d70f6d62725a5a9acd630d3b2b01410795331443c6b8427021bb4"
+    }
+  ],
+  "owner_snapshot_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C187/global-plan-before-r2.md",
+      "sha256": "2fea8b8b332bf302e202aa68e305b1c0e404730df52c94b36c9d3b32868e21e1"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C187/user-actions-before-r2.md",
+      "sha256": "59730c652a6c896aff3ccb30ee7dcc4b22f679627662b035a2105ccd1f034fa2"
+    }
+  ],
+  "next_plan_sha256": "7184439b8cc787e94e88a6d6beaa784036aa1bd4f0e3622410861b02b41999aa",
+  "global_plan_sha256": "0a9b3da7bccc0518ceb427ee20631be7f0c0cabdd6d742e0ee36ca581701cf2e",
+  "user_actions_sha256": "154d966a73f5c1fab93dd7c52246217f69a43d7e400161206c274d64e7bd3ea8",
+  "reports_sha256": "cef1ebacc40fa93e36139653af4b0d548234259fa85ebf0cf8785abbc6bb1d46",
+  "history_path": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+  "history_sha256": "3ba3b6fa5e9471b74fec2fc74b5c3a534dd43b9e63b1b3606f087cb692e33e0c",
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "recommended_state_alignment": {
+    "iteration": 1877,
+    "compact_next": "After authentic bridge verification and verify-revision/revise: RE-C187 r2/G3/N3 baseline1874/review1877; cycle3/10 interval0/3; next1878/review by1880. Finish ORIGINAL carried-total consumer acceptance: identical detail fault retry and complete both-stage observation/provenance; see reviews/review-RE-C187-r1.md.",
+    "preserve": "All starts1875–1877 and canonical COMPLETED reports, factual findings/corrections/history/lessons; compact long current NEXT into a factual section without deleting content. Do not change mode/STOP/pause/owner/roles.",
+    "limits": "20-unit earned/restored PORT_ONLY behavior supported; original groups3/4 partial; verifier mismatch recorded. No native/GUI/commerce/equipment/capacity parity; whole project incomplete.",
+    "apply": "Parent independently verifies specialist bridge role/identity/success/actual usage/nonempty result, then verify-revision, STATE/NEXT alignment and revise. No activate/verify-transition/reporter/reset."
+  },
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED",
+  "modified_paths": [
+    "reviews/review-RE-C187-r1.md",
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/archive/RE-C187/",
+    "reviews/transitions/RE-C187-r1-to-r2.pre-revision.json",
+    "reviews/transitions/RE-C187-r1-to-r2.json"
+  ],
+  "recorded_utc": "2026-11-08T11:15:21.260585+00:00"
+}

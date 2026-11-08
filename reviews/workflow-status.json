@@ -2,15 +2,12 @@
   "schema": 1,
   "active_cycle": "RE-C187",
   "last_transition": {
-    "id": "RE-C186-r6-to-RE-C187",
-    "receipt": "reviews/transitions/RE-C186-r6-to-RE-C187.receipt.json"
+    "id": "RE-C187-r1-to-r2",
+    "receipt": "reviews/transitions/RE-C187-r1-to-r2.json",
+    "kind": "in_cycle_plan_revision",
+    "cycle_remains_open": true
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C187",
-    "reason": "C187's three-start interval is exhausted: 1875 publishes a source-exact carried total (532 pinned by digest, 20 native units) in the ordinary inventory consumer, 1876 proves the lifecycle in one held child and fixes a real partial-publication defect in item detail while recomputing the total from the model rather than matching a string, and 1877 consumes the earned schema-3 owner bytes in a distinct --resume-checkpoint reader that prints the same recomputed total and runs an offered authored continuation, with content witnesses that fail named predicates",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -22,30 +19,24 @@
     }
   ],
   "last_review": {
-    "cycle_id": "RE-C186",
-    "revision": 5,
-    "review_path": "reviews/review-RE-C186-r5.md",
-    "receipt": "reviews/transitions/RE-C186-r5-to-r6.json",
-    "disposition": "reviews/archive/RE-C186/revision5-closure.json",
+    "cycle_id": "RE-C187",
+    "revision": 1,
+    "review_path": "reviews/review-RE-C187-r1.md",
+    "receipt": "reviews/transitions/RE-C187-r1-to-r2.json",
+    "disposition": "reviews/archive/RE-C187/revision1-closure.json",
     "status": "resolved",
     "resolved_by": "default",
     "agent_id": null,
-    "decision": "extend_budget",
+    "decision": "revise_approach",
     "authorized": {
-      "revision": 6,
-      "review_budget": 1,
-      "review_baseline": 1873,
+      "revision": 2,
+      "review_budget": 3,
+      "review_baseline": 1877,
       "cycle_hard_max": 10,
       "starts_preserved": [
-        1865,
-        1866,
-        1867,
-        1868,
-        1869,
-        1870,
-        1871,
-        1872,
-        1873
+        1875,
+        1876,
+        1877
       ]
     }
   },

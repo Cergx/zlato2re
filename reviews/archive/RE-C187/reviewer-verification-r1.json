@@ -1,0 +1,248 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C187",
+  "revision": 1,
+  "recorded_utc": "2026-11-08T11:12:30.958453+00:00",
+  "method": "read-only retained JSON/JSONL/output/code inspection and fresh hashes; no child/test/build launched",
+  "stages": {
+    "runs/iteration1876-c187/canonical/manifest.json": {
+      "pid": 304,
+      "exit": 0,
+      "groups": {
+        "product": 15,
+        "producers": 3,
+        "config": 2,
+        "harness": 7,
+        "sink": 2,
+        "packaged": 4,
+        "save": 11
+      },
+      "pin_mismatches_checked": [],
+      "read_pairs": [
+        {
+          "index": 1,
+          "command": "inventory",
+          "successor": "7629",
+          "equal": {
+            "model": true,
+            "receivers": true,
+            "files": true
+          },
+          "population": [
+            31,
+            7,
+            11
+          ]
+        },
+        {
+          "index": 4,
+          "command": "inventory",
+          "successor": "item 0 532",
+          "equal": {
+            "model": true,
+            "receivers": true,
+            "files": true
+          },
+          "population": [
+            31,
+            7,
+            11
+          ]
+        },
+        {
+          "index": 5,
+          "command": "item 0 532",
+          "successor": "inventory",
+          "equal": {
+            "model": true,
+            "receivers": true,
+            "files": true
+          },
+          "population": [
+            31,
+            7,
+            11
+          ]
+        },
+        {
+          "index": 6,
+          "command": "inventory",
+          "successor": "restart",
+          "equal": {
+            "model": true,
+            "receivers": true,
+            "files": true
+          },
+          "population": [
+            31,
+            7,
+            11
+          ]
+        },
+        {
+          "index": 8,
+          "command": "inventory",
+          "successor": "quit",
+          "equal": {
+            "model": true,
+            "receivers": true,
+            "files": true
+          },
+          "population": [
+            31,
+            7,
+            11
+          ]
+        }
+      ],
+      "faults": [
+        {
+          "call": 3,
+          "event": "weight_fault",
+          "pid": 304,
+          "restored_is_real": true,
+          "template_id": 532
+        }
+      ],
+      "commands": [
+        "inventory",
+        "7629",
+        "dismiss",
+        "inventory",
+        "item 0 532",
+        "inventory",
+        "restart",
+        "inventory",
+        "quit",
+        "<end>"
+      ]
+    },
+    "runs/iteration1877-c187/canonical/manifest.json": {
+      "pid": 10748,
+      "exit": 0,
+      "groups": {
+        "product": 15,
+        "producers": 3,
+        "config": 2,
+        "harness": 7,
+        "sink": 2,
+        "packaged": 4,
+        "save": 11
+      },
+      "pin_mismatches_checked": [
+        "verify.py"
+      ],
+      "read_pairs": [
+        {
+          "index": 4,
+          "command": "inventory",
+          "successor": "quit",
+          "equal": {
+            "model": true,
+            "receivers": true,
+            "files": true
+          },
+          "population": [
+            31,
+            7,
+            12
+          ]
+        }
+      ],
+      "faults": [],
+      "commands": [
+        "7629",
+        "dismiss",
+        "save C:\\re\\zlato2re\\runs\\iteration1877-c187\\canonical\\owner.json",
+        "inventory",
+        "quit",
+        "<end>"
+      ]
+    },
+    "runs/iteration1877-c187/canonical/reader-manifest.json": {
+      "pid": 18832,
+      "exit": 0,
+      "groups": {
+        "product": 15,
+        "producers": 3,
+        "config": 2,
+        "harness": 7,
+        "sink": 2
+      },
+      "pin_mismatches_checked": [
+        "verify.py"
+      ],
+      "read_pairs": [
+        {
+          "index": 1,
+          "command": "inventory",
+          "successor": "open",
+          "equal": {
+            "model": true,
+            "receivers": true,
+            "files": true
+          },
+          "population": [
+            31,
+            7,
+            1
+          ]
+        },
+        {
+          "index": 2,
+          "command": "open",
+          "successor": "7628",
+          "equal": {
+            "model": true,
+            "receivers": true,
+            "files": true
+          },
+          "population": [
+            31,
+            7,
+            1
+          ]
+        },
+        {
+          "index": 4,
+          "command": "inventory",
+          "successor": "quit",
+          "equal": {
+            "model": true,
+            "receivers": true,
+            "files": true
+          },
+          "population": [
+            31,
+            7,
+            1
+          ]
+        }
+      ],
+      "faults": [],
+      "commands": [
+        "inventory",
+        "open",
+        "7628",
+        "inventory",
+        "quit",
+        "<end>"
+      ]
+    }
+  },
+  "verifier_identity": {
+    "1877_canonical": "f832707ca3135b9b420e3a2e1d665fc4edbb6d97bc8a8037e6042e28766ce119",
+    "1877_current": "ec476f0f1f0c65f4fc77ae1bbb311a8798be0b4f25e185a2a6f831a21c53d58c",
+    "1876_current": "ed35a2f1211f9bf857f6538c243008d099fa1726f39b7c5e5864448c52071d4d"
+  },
+  "original_group_verdicts": {
+    "1": "bounded earned/restored20-unit route supported; standalone legitimate zero-total route unobserved",
+    "2": "bounded preparation/product fixes supported",
+    "3": "partial: exact same-detail retry absent; all inspected actual read pairs equal",
+    "4": "partial: reader packaged/save/launcher population absent, canonical verifier mismatch, shape/successor checks incomplete"
+  },
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "tests_run": false,
+  "runtime_run": false
+}

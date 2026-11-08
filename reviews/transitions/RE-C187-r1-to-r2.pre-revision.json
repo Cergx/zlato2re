@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_recovery",
+  "cycle_id": "RE-C187",
+  "revision": 1,
+  "next_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "preserved_iterations": [
+    1875,
+    1876,
+    1877
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C187/task-plan-r1.md",
+      "sha256": "598c61cff2b7028b7004ef540dbcf202eaa88bcbbcfc12b6ebd6681381917f5a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C187/iteration-reports-before-r2.md",
+      "sha256": "1593eaf267a6f2c758bb2dcacd8ad5ad991d92579421cac9570c97b615ab912a"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C187/global-plan-before-r2.md",
+      "sha256": "2fea8b8b332bf302e202aa68e305b1c0e404730df52c94b36c9d3b32868e21e1"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C187/user-actions-before-r2.md",
+      "sha256": "59730c652a6c896aff3ccb30ee7dcc4b22f679627662b035a2105ccd1f034fa2"
+    }
+  ],
+  "disposition_path": "reviews/archive/RE-C187/revision1-closure.json",
+  "disposition_sha256": "a18519da4f4d70f6d62725a5a9acd630d3b2b01410795331443c6b8427021bb4",
+  "review_path": "reviews/review-RE-C187-r1.md",
+  "review_sha256": "32c6682f27f310390056a9f78cf0c8418e559cbab99fc37a03c2c6a717808317",
+  "original_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "598c61cff2b7028b7004ef540dbcf202eaa88bcbbcfc12b6ebd6681381917f5a",
+    "AUTONOMOUS_RE_REPORTS.md": "1593eaf267a6f2c758bb2dcacd8ad5ad991d92579421cac9570c97b615ab912a",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "2fea8b8b332bf302e202aa68e305b1c0e404730df52c94b36c9d3b32868e21e1",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "59730c652a6c896aff3ccb30ee7dcc4b22f679627662b035a2105ccd1f034fa2",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "e844b87ce3e954861a02eea3a93f207ef22e44dedc37acabd88a70a9c73cf55e",
+    "AUTONOMOUS_RE_STATE.md": "a07c52963d67b6249b77c89da53a3238191d2156a5b4a87af2a261725c37a2dd",
+    "reviews/workflow-status.json": "e46655e509c338f4c6a768bff67d1caf44c889ce1142cc5afcec796e2cebfb90",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "replay/placed_terminal.py": "91f0ce8542984e0dd132a6d8a68672acce6a60393d2728866982d4b34f928873",
+    "replay/item_catalog.py": "b192dc0f50797f326c99dc26f1d0e47fb9da0cedb9a2a685a3583c61026621a4",
+    "tests/test_placed_terminal.py": "8908170103634ac4ec4602b74440d456b8ed01e596ddf1ea4460f8ef4075f98a",
+    "replay/README.md": "7fb748a3b8f8b0158c30e2f69896651dae8bb5250f38fabb7fb458dc453658e7"
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "sequence_note": "Review and retained-artifact audit, verbatim preimages, disposition and recovery precede active owner replacement. Keep every canonical start/report; no closed cycle or reporter.",
+  "recorded_utc": "2026-11-08T11:12:30.958453+00:00"
+}

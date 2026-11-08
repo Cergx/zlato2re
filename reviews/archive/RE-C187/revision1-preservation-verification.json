@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C187",
+  "revision": 2,
+  "recorded_utc": "2026-11-08T11:15:21.250050+00:00",
+  "archives_verbatim": true,
+  "canonical_start_report_suffix_byte_identical": true,
+  "preserved_iterations": [
+    1875,
+    1876,
+    1877
+  ],
+  "canonical_outcomes": {
+    "1875": "completed",
+    "1876": "completed",
+    "1877": "completed"
+  },
+  "original_four_acceptance_groups_byte_identical": true,
+  "history_old_bytes_preserved": true,
+  "unchanged_paths": {
+    "AUTONOMOUS_RE_STATE.md": "a07c52963d67b6249b77c89da53a3238191d2156a5b4a87af2a261725c37a2dd",
+    "reviews/workflow-status.json": "e46655e509c338f4c6a768bff67d1caf44c889ce1142cc5afcec796e2cebfb90",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "replay/placed_terminal.py": "91f0ce8542984e0dd132a6d8a68672acce6a60393d2728866982d4b34f928873",
+    "replay/item_catalog.py": "b192dc0f50797f326c99dc26f1d0e47fb9da0cedb9a2a685a3583c61026621a4",
+    "tests/test_placed_terminal.py": "8908170103634ac4ec4602b74440d456b8ed01e596ddf1ea4460f8ef4075f98a",
+    "replay/README.md": "7fb748a3b8f8b0158c30e2f69896651dae8bb5250f38fabb7fb458dc453658e7"
+  },
+  "runtime_tests_builds_delegation_or_git_run": false,
+  "report_reset": false,
+  "reporter_required": false
+}

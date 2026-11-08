@@ -1,0 +1,53 @@
+{
+  "iteration": 1877,
+  "cycle_id": "RE-C187",
+  "revision": 1,
+  "kind": "corrections after the C187 r1 interval review — the fault is not a consumed-decode edge, read pairs are unasserted, and the reader pins omit its resources",
+  "recorded_utc": "2026-11-08T11:16:11+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1877
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "corrections": [
+    {
+      "field": "the 1876 fault claim",
+      "recorded": "one reached source fault after real work, then an identical retry",
+      "correct": "the route faults `item 0 532` and then runs `inventory`: a DIFFERENT command. The wrapper also restores before raising without calling the real resolver, so this is a reached PRE-RESOLVE edge, not a consumed source decode, and no same-action recovery is shown",
+      "effect": "1878 must fault and then repeat the SAME action (a detail retry, or an inventory retry) and claim only what that shows"
+    },
+    {
+      "field": "read-pair coverage",
+      "recorded": "the immediate pair around the refusal is identical",
+      "correct": "1876's verifier asserts one successful inventory pair and the fault pair only; every other read pair is unasserted, and 1877's verifier asserts no whole-model/receiver/file pairs at all",
+      "effect": "1878 asserts EVERY read pair across model, receivers and files in both stages"
+    },
+    {
+      "field": "reader pins",
+      "recorded": "the reader pins its own population (product 15, harness 7)",
+      "correct": "`1877/reader.py` calls `pins.snapshot` WITHOUT resources, so the reader's envelope omits packaged inputs and every save candidate; `pins.HARNESS` also omits `reader.py`, the second-stage launcher; the exact weight members are not separately pinned",
+      "effect": "1878 pins the reader's resources, adds the launcher to the harness set, and pins the two `.itm` members"
+    },
+    {
+      "field": "successor guards and boolean predicates",
+      "recorded": "named failures instead of crashes",
+      "correct": "verifiers still index successors before shape/length guards (`rbounds[nxt[0]+1]`, `commands.index('7629')`), `doc_rows`/`model_rows` collapse record multiplicity into sets, and `named` ignores boolean return values — harmless for the present exception helpers, but it must not be reused for boolean predicates",
+      "effect": "1878 guards successors, keeps multiplicity, and uses a boolean-aware wrapper"
+    },
+    {
+      "field": "canonical verifier attribution",
+      "recorded": "verifier 13/13",
+      "correct": "the current `1877/verify.py` digest is `ec476f0f…` while the canonical stages pin `f832707c…`, so the recorded 13/13 does not certify the current verifier",
+      "effect": "the next connected proof is acquired only after the predicates are final, and then runs once"
+    }
+  ],
+  "reviewer_audit": {
+    "file": "reviews/review-RE-C187-r1.md",
+    "independent_findings": "raw 1876 pid 304 has all five immediate pairs equal across 31/7/11; writer 1877 pid 10748 equal 31/7/12; reader 18832 equal 31/7/1 for both inventory pairs and the redundant-open refusal; the reader auto-opens 7807 so its explicit `open` is a REFUSED redundant admission, not a second successful one; the checkpoint digest matches the retained file"
+  },
+  "decision": "C187 stays open at r2/G3/N3 with review baseline 1877, next 1878, review by 1880",
+  "limits": [
+    "Corrections only; no capability change."
+  ],
+  "desktop_required": false
+}
