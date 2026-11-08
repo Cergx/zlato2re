@@ -3,7 +3,7 @@
   "cycle_id": "RE-C184",
   "revision": 4,
   "kind": "supplement: the module suite re-verified inside the r4 review window, with no tree change",
-  "recorded_utc": "2026-11-08T05:58:48+00:00",
+  "recorded_utc": "2026-11-08T06:26:03+00:00",
   "state_integrity": {
     "recorded_at_iteration": 1861
   },
@@ -19,6 +19,19 @@
       "1860": 53,
       "1861": 23,
       "note": "1859 unchanged; 1860 and 1861 counts rose after the vacuity/skip-guard self-audit"
+    },
+    "regression_check": {
+      "why": "iteration 1860 changed save/resume in the same module, so the accepted C183 page contract was re-checked rather than assumed",
+      "command": "PlacedTerminalSession(l2_1).choose(4293) then trade_page_lines(preview, 2)",
+      "result": {
+        "total_lines": 24,
+        "header": "rows: 417 in 21 pages of 20; page 2/21 shows rows 21..40",
+        "row_entries": 20,
+        "first_entry": "[21] HLM_1_04_1 ref 262",
+        "last_entry": "[40] HLM_1_14_1 ref 284",
+        "hint_present": true
+      },
+      "verdict": "unchanged: the whole-page preparation, the 20-row page and the 1..21 paging text are intact"
     }
   },
   "limits": [
