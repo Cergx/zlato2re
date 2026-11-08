@@ -2,15 +2,12 @@
   "schema": 1,
   "active_cycle": "RE-C184",
   "last_transition": {
-    "id": "RE-C183-r3-to-RE-C184",
-    "receipt": "reviews/transitions/RE-C183-r3-to-RE-C184.receipt.json"
+    "id": "RE-C184-r1-to-r2",
+    "receipt": "reviews/transitions/RE-C184-r1-to-r2.json",
+    "kind": "in_cycle_plan_revision",
+    "cycle_remains_open": true
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C184",
-    "reason": "C184 outcome delivered: companion schema 8 persists stored orders/flags (bounded, strictly validated, admitted-member checked), Save writes and Load installs them, the owner/journey refusal is retained, three obsolete refusal-pinning tests replaced by contract tests, module 135 OK; and a real two-process proof shows a separate process resuming the order with a FLEE readback while a tampered order refuses with exit 2",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -22,24 +19,23 @@
     }
   ],
   "last_review": {
-    "cycle_id": "RE-C183",
-    "revision": 2,
-    "review_path": "reviews/review-RE-C183-r2.md",
-    "receipt": "reviews/transitions/RE-C183-r2-to-r3.json",
-    "disposition": "reviews/archive/RE-C183/revision2-closure.json",
+    "cycle_id": "RE-C184",
+    "revision": 1,
+    "review_path": "reviews/review-RE-C184-r1.md",
+    "receipt": "reviews/transitions/RE-C184-r1-to-r2.json",
+    "disposition": "reviews/archive/RE-C184/revision1-closure.json",
     "status": "resolved",
     "resolved_by": "default",
     "agent_id": null,
     "decision": "revise_approach",
     "authorized": {
-      "revision": 3,
-      "review_budget": 1,
-      "review_baseline": 1853,
+      "revision": 2,
+      "review_budget": 3,
+      "review_baseline": 1856,
       "cycle_hard_max": 10,
       "starts_preserved": [
-        1851,
-        1852,
-        1853
+        1855,
+        1856
       ]
     }
   },

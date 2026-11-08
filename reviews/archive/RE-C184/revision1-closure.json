@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "kind": "superseded_plan_revision",
+  "cycle_id": "RE-C184",
+  "revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "preserved_iterations": [
+    1855,
+    1856
+  ],
+  "iteration_range": [
+    1855,
+    1856
+  ],
+  "outcomes": {
+    "1855": "completed",
+    "1856": "completed"
+  },
+  "cycle_started_iterations": 2,
+  "old_interval_starts_consumed": 2,
+  "old_review_baseline": 1854,
+  "old_N": 4,
+  "baseline_iteration": 1854,
+  "review_baseline": 1856,
+  "next_N": 3,
+  "review_path": "reviews/review-RE-C184-r1.md",
+  "reason": "Useful code0 persistence delivered, but original code1/current/noncurrent ordinary Load/continuation, strict coherent consumed-input profile, reached recovery and observing proof remain incomplete. Auto-open requires a passive pre-open observer, not a roster semantics change.",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C184/task-plan-r1.md",
+      "sha256": "bbe5bc1ce4aa0ecec58c1e744cbdeeeed7b19cced9bcfb1fba6b182c35f84e25"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C184/iteration-reports-before-r2.md",
+      "sha256": "822f5c49f2157e6f839c5cb9b4348e3fdb474a984d94ccad58ef244dc707370a"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "recorded_utc": "2026-11-08T04:24:57.351967+00:00"
+}

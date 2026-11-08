@@ -1,0 +1,31 @@
+{
+  "iteration": 1856,
+  "cycle_id": "RE-C184",
+  "revision": 1,
+  "kind": "correction after the r1 review: the non-companion refusal test does not establish journey-profile coverage, and the schema-8 acceptance is narrower than reported",
+  "recorded_utc": "2026-11-08T07:20:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1856
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "supersedes_fields_of": "evidence/product-iteration-1855.json",
+  "corrections": [
+    {
+      "field": "the retained-refusal test's profile",
+      "recorded": "described as a journey-profile refusal",
+      "correct": "the test constructs the l93_4 GUARDIAN context; it demonstrates that a non-companion profile refuses, but it does not establish journey-checkpoint coverage",
+      "effect": "journey-profile order refusal remains unproven; the r2 plan lists it"
+    },
+    {
+      "field": "cross-process acceptance scope",
+      "recorded": "presented as proving the C184 persistence outcome",
+      "correct": "it proves code0/flag1 persistence across one process boundary, a tampered-order refusal and the retained noncurrent document; it does not demonstrate the code1/flag1 variant, same-child A/B loads after a live change, a new authored order after fresh restore, or pre-open noncurrent restoration observed at the existing auto-open boundary",
+      "effect": "group 1 remains partial, as the review concluded"
+    }
+  ],
+  "limits": [
+    "This correction narrows two claims; it adds no evidence."
+  ],
+  "desktop_required": false
+}

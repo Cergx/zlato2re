@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "kind": "read_only_strategic_review_verification",
+  "cycle_id": "RE-C184",
+  "revision_reviewed": 1,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "project_complete": false,
+  "recorded_utc": "2026-11-08T04:29:14.375730+00:00",
+  "original_four_acceptance_groups_byte_identical": true,
+  "all_canonical_start_report_bytes_identical": true,
+  "r1_nonmetadata_reports_suffix_preserved": true,
+  "archive_rows": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C184/task-plan-r1.md",
+      "sha256": "bbe5bc1ce4aa0ecec58c1e744cbdeeeed7b19cced9bcfb1fba6b182c35f84e25"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C184/iteration-reports-before-r2.md",
+      "sha256": "822f5c49f2157e6f839c5cb9b4348e3fdb474a984d94ccad58ef244dc707370a"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C184/global-plan-before-r2.md",
+      "sha256": "40633aacc146b9e90417c305dfb5e36a512fea9a141be6eb8f12723fc8a790f9"
+    },
+    {
+      "kind": "owner_snapshot",
+      "path": "reviews/archive/RE-C184/user-actions-before-r2.md",
+      "sha256": "f95d4c8e2da5b42ee3ed424afbc9b578e193e0c7db81f3196e662888fa9198ae"
+    }
+  ],
+  "protected_preimage_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "554ef2d7189ffd3f09e9ba93352698f290a7c64327ebe17bdd6a9b0533885a32",
+    "reviews/workflow-status.json": "716f85d0a9b775ed1db098d44d14af598342039175c9c16a0f1f2dd722b189e0",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "replay/placed_session.py": "6b074427b30a81b03908f931539da409b177a5dd1d9695da79f9d5ca45f1a120",
+    "replay/placed_checkpoint.py": "bc8898c78037f20d68f4b2d182f691f22008e6ab961bc3acc6e465198347416f",
+    "tests/test_placed_terminal.py": "3a8f312b1448e498b594e1af9d556bbfd1961c37f2d8aad114ac833ee3d37467",
+    "evidence/product-iteration-1855.json": "1603c92d7c4ef12be4a7ceafddc85bd64cf2830f5040a29148df879fe12afec0",
+    "evidence/product-iteration-1856.json": "73b269e51c54e3f898abeac6c1dcd1141f3cd8a5ee2978b712bbaeffc509d8b5"
+  },
+  "protected_hashes_still_equal": true,
+  "source_identified_not_runtime_reproduced": [
+    "companion consumed-input digest contains grants/admitted_party only",
+    "save lacks resume companion closed-state predicate",
+    "numeric-only party_result validation",
+    "absent flag refuses in _companion_orders",
+    "non-companion resume branches lack visible live-order refusal"
+  ],
+  "raw_stream_pids": {
+    "writer.out": "1672",
+    "reader.out": "11128",
+    "writer2.out": "22500",
+    "reader2.out": "7504"
+  },
+  "raw_input_identities": {
+    "runs/iteration1856-c184-xproc/writer.stdin": {
+      "bytes": 69,
+      "sha256": "c518bab1fae07376008a271ca9273348241cd430d60cb7182558aab1202e4984"
+    },
+    "runs/iteration1856-c184-xproc/writer.out": {
+      "bytes": 3494,
+      "sha256": "a060bcfd966b8a22bbff15daae99825d0e503675bef0d57c0983d5e56343f20f"
+    },
+    "runs/iteration1856-c184-xproc/writer.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/iteration1856-c184-xproc/reader.stdin": {
+      "bytes": 11,
+      "sha256": "b1e38b72d86a5ea7900e98a61ff3c0953d6c9a0ba7d43bc4af7ca8f12e82aea9"
+    },
+    "runs/iteration1856-c184-xproc/reader.out": {
+      "bytes": 3123,
+      "sha256": "a51ee23f49e24cff970390efc11966efb406b88e0d3e2090b67f2ebc9e225fcc"
+    },
+    "runs/iteration1856-c184-xproc/reader.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/iteration1856-c184-xproc/tampered.out": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runs/iteration1856-c184-xproc/tampered.err": {
+      "bytes": 115,
+      "sha256": "efd26ac5b520cedf3e932c0faf9dcc12cb3dc1d5ceca09a252936cf8b653c66d"
+    },
+    "runs/iteration1856-c184-xproc/order.sav.json": {
+      "bytes": 1044,
+      "sha256": "d097ec85cf296c75e3b4880b3a248b65989635c785396157b23d3bfa06748dfa"
+    },
+    "runs/iteration1856-c184-xproc/retained.sav.json": {
+      "bytes": 1049,
+      "sha256": "2b895fe833a9b77929165d8b3dd97ec5037d2e964793d94b4768e99a134fe40f"
+    },
+    "runs/iteration1856-c184-xproc/writer2.stdin": {
+      "bytes": 86,
+      "sha256": "75b6ee3e7ccd0ff2ff8867a72d0ec2ca832169b671bd5e0967d603abf9facd5f"
+    },
+    "runs/iteration1856-c184-xproc/writer2.out": {
+      "bytes": 4136,
+      "sha256": "e9c65b9c928a5a7bfe38246858f959bce1c21cd7792b4e7dfb8b208a82de0578"
+    },
+    "runs/iteration1856-c184-xproc/reader2.out": {
+      "bytes": 3052,
+      "sha256": "2bd8af2072a08e4e6ffce5d0753237061ab65f7d67e279efe91447cb9b0b13d3"
+    }
+  },
+  "saved_document_observations": {
+    "order.sav.json": {
+      "schema": 8,
+      "party": [
+        "L2_1.P143_Zemfira"
+      ],
+      "party_result": null,
+      "orders": [
+        {
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 0,
+          "state_flag": 1
+        }
+      ],
+      "committed": {}
+    },
+    "retained.sav.json": {
+      "schema": 8,
+      "party": [],
+      "party_result": 3.0,
+      "orders": [
+        {
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 0,
+          "state_flag": 1
+        }
+      ],
+      "committed": {
+        "L23_zevfira_povtor": 4.0
+      }
+    }
+  },
+  "group_verdicts": {
+    "1": "partial",
+    "2": "partial",
+    "3": "incomplete",
+    "4": "incomplete"
+  },
+  "test_result": "135 OK reported by parent; reviewer does not execute tests/builds/product/research",
+  "exit_codes": "0/0/2 reported by supplied evidence/writeup; stdout PID identity and empty writer/reader stderr inspected, not independently re-executed",
+  "scope": "PORT_ONLY; desktop terminally paused; no native parity/optimization/OS-wide abstention claim",
+  "reporter_required": false,
+  "user_only_blocker": null
+}
