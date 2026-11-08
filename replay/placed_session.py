@@ -927,6 +927,12 @@ class PlacedSession:
                     'an admitted roster cannot carry the removal party result')
             admitted = admitted_party(self.levels, self.level)
             admitted_members = () if admitted is None else tuple(admitted.members)
+            # Writer/reader parity: the decoder accepts only the admitted roster
+            # or an empty one, so a partial roster must not be written either.
+            saved_members = tuple(self.party.members)
+            if saved_members and saved_members != admitted_members:
+                raise PlacedSessionRefused(
+                    'the saved roster is neither the admitted roster nor empty')
             for row in orders:
                 if row['person'] not in admitted_members:
                     raise PlacedSessionRefused(
@@ -1032,6 +1038,10 @@ class PlacedSession:
                  if entry['state_flag'] is not None})
             self.checkpoint_path = path
             self.resumed = True
+            # The loaded maps are the whole represented order state, so a result
+            # computed against the replaced live map is stale: retire it instead
+            # of publishing an unrelated person's former decision.
+            self.policy_result = None
             return committed
         if profile not in (placed_checkpoint.OWNER_PROFILE, placed_checkpoint.PROFILE):
             raise placed_checkpoint.PlacedCheckpointError(

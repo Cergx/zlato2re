@@ -1,0 +1,146 @@
+{
+  "iteration": 1860,
+  "cycle_id": "RE-C184",
+  "revision": 4,
+  "kind": "product repair for the reproduced stale result and the roster asymmetry, plus the earned retained-flag document, a non-vacuous publication retry and post-Load joins that include the retired result",
+  "recorded_utc": "2026-11-08T10:35:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1860
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": "replay/placed_session.py: (1) a successful companion Load retires policy_result instead of publishing the replaced map's decision; (2) save requires the saved roster to be the admitted roster or empty, matching the decoder. tests/test_placed_terminal.py: the 1859 writer test's removed-roster branch now uses an EMPTY HeroParty instead of None and a forged partial roster is refused; +1 test for the retirement. replay/README.md documents both. Module 143 OK (330.8 s; floor 142 -> 143).",
+  "measured": {
+    "child": {
+      "pid": 13876,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "directory": "runs/iteration1860-c184-retained1"
+    },
+    "documents": {
+      "A": {
+        "bytes": 1044,
+        "sha256": "05d6a292733d6ca22e71c505588554cb7d8f19adfb3841126252b4769e668189"
+      },
+      "B1": {
+        "bytes": 1044,
+        "sha256": "a57e22727d8a6f58618b9cacc9ff0877cedd2c4a8ba7c5b6ddd13d769729879e"
+      },
+      "B2": {
+        "bytes": 1047,
+        "sha256": "f92e7bff018f9c28fbe5078d6ae3e7a8758c3cd4987a34a144a5e21287ec8a1d"
+      },
+      "E": {
+        "bytes": 978,
+        "sha256": "931eff38b5af33aae241c13e6c608b8b6e0ed5ab5f9f8a7b266919dcff1b95f3"
+      },
+      "X": {
+        "bytes": 1044,
+        "sha256": "05d6a292733d6ca22e71c505588554cb7d8f19adfb3841126252b4769e668189"
+      }
+    },
+    "retained_flag_document": {
+      "name": "B1",
+      "bytes": 1044,
+      "sha256_head": "a57e2272",
+      "orders": [
+        {
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "state_flag": 1
+        }
+      ],
+      "route": [
+        "4391",
+        "4462",
+        "568 (code0/flag1)",
+        "open",
+        "4391",
+        "4443 (code1, flag retained)",
+        "568"
+      ],
+      "distinct_from": "B2 is the same code1 reply reached WITHOUT a prior flag and stores state_flag null",
+      "why_1859_missed_it": "4443 was tried from the initial entry (no flag yet) and 4462 -> 4443 on the acknowledgement page; the flag survives only when an earlier code0 order wrote it"
+    },
+    "retired_result": {
+      "fix": "resume sets policy_result = None on a successful companion install",
+      "joins": "all four post-Load boundaries report policy_result null",
+      "defect": "before the fix the code0/FLEE result survived loading B1, B2 and the order-free E (reproduced in-process and read by the reviewer at proof.jsonl 30->31 and 36->37)"
+    },
+    "non_vacuous_retry": {
+      "path": "doc-X.json",
+      "pre_fault_bytes": 1049,
+      "pre_fault_sha256_head": "2edd6d91",
+      "fault": {
+        "call": 6,
+        "source_exists": true,
+        "target_exists": true,
+        "restored_is_real": true
+      },
+      "refusal": "Refused: injected atomic replace fault; state unchanged.",
+      "after_refusal": "the file still held the 1049-byte document",
+      "retry": "the identical command then wrote 1044 bytes (the new live state) -- DIFFERENT bytes, so the publication is not vacuous",
+      "no_temp_files": true
+    },
+    "loads": {
+      "order": [
+        "B1",
+        "B2",
+        "E",
+        "A"
+      ],
+      "each": "exact maps/roster/party_result/path/unchanged sha256 + retired policy_result + the published line (code=1 flag=1, code=1 flag=None, all-absent, code=0 flag=1)",
+      "discrimination": "the live state before each load is a different document or a live authored state"
+    },
+    "tampered_copy": {
+      "source": "doc-B1.json",
+      "watched": "doc-T.json is now among the refusal observer's watched paths",
+      "refusal": "not an admitted member; state unchanged.",
+      "file": "doc-T's sha256 is unchanged at the post-refusal boundary",
+      "sink": "the refusal child writes its own log, so the main log keeps exactly one control row"
+    },
+    "verifier": {
+      "path": "runs/iteration1860-c184-retained1/verify.py",
+      "result": "52 checks passed, 0 failures"
+    },
+    "ablations": [
+      {
+        "name": "stale_result_reintroduced",
+        "failures": 4,
+        "failed": [
+          "load_B1_RETIRES_the_previous_policy_result",
+          "load_B2_RETIRES_the_previous_policy_result",
+          "load_E_RETIRES_the_previous_policy_result",
+          "load_A_RETIRES_the_previous_policy_result"
+        ]
+      },
+      {
+        "name": "retained_flag_dropped_on_save",
+        "failures": 7,
+        "failed": [
+          "document_A_matches_its_measured_state",
+          "document_B1_matches_its_measured_state",
+          "the_retained_flag_document_is_distinct",
+          "the_retained_document_differs_from_code0_in_the_code_only",
+          "the_retry_wrote_the_new_live_state",
+          "load_B1_publishes_its_exact_line",
+          "load_A_publishes_its_exact_line"
+        ]
+      }
+    ],
+    "ablations_meaning": [
+      "stale_result_reintroduced fails exactly the four RETIRES checks",
+      "retained_flag_dropped_on_save fails 7 including the retained-flag distinctness"
+    ],
+    "pins": {
+      "count": 40,
+      "stable": true
+    }
+  },
+  "limits": [
+    "The roster-parity check is source-true but not reachable from the authored population (l2_2_1 has exactly one admitted member), so its evidence is the forged-roster module test.",
+    "The four Loads are the authored population; a distinct ordinary --resume-checkpoint reader, a selected offered continuation from a REMOVED document, and a consumed-Load fault with an identical same-child retry remain for 1861.",
+    "One writer edge; PORT_ONLY; no native AI, commerce or parity claim; desktop paused; no optimization claim."
+  ],
+  "desktop_required": false
+}

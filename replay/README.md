@@ -1177,10 +1177,17 @@ load, and so is a malformed row.
 
 The write side applies the same checks the reader applies, **before any byte is
 written**: an unsupported party result, a removed roster carrying the reunion
-result (or an admitted roster carrying the removal result) and an order naming a
-non-member all refuse with the previous file untouched. A flag-only row (a
-stored flag with no policy code) is encodable: its `policy_code` stays `null`
-rather than being coerced, so a resumed flag-only session can save again.
+result (or an admitted roster carrying the removal result), a roster that is
+neither the admitted roster nor empty, and an order naming a non-member all
+refuse with the previous file untouched. A flag-only row (a stored flag with no
+policy code) is encodable: its `policy_code` stays `null` rather than being
+coerced, so a resumed flag-only session can save again.
+
+A successful companion Load **retires** the live `policy_result`: the file's
+maps are the whole represented order state, so a decision computed against the
+replaced map is no longer shown. The retained-flag order is reachable from the
+authored pages — order `code0/flag1` first, then re-enter and choose the
+`code1` reply — and stores `code 1` with the earlier flag still `1`.
 
 ## Read-only spell-effect frame preview
 

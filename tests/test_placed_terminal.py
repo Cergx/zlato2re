@@ -3591,10 +3591,12 @@ else:
                 session.save(good)
             self.assertEqual(pathlib.Path(good).read_bytes(), written)
 
-            # A removed roster cannot carry the reunion result.
+            # A removed roster cannot carry the reunion result. The roster is
+            # EMPTY, not None: None is the pre-admission state, not a roster.
+            from replay.placed_session import HeroParty
             session.party_result = 2.0
             members, party_result = session.party, session.party_result
-            session.party = None
+            session.party = HeroParty(())
             try:
                 with self.assertRaises(PlacedSessionRefused):
                     session.save(good)
@@ -3602,12 +3604,61 @@ else:
             finally:
                 session.party, session.party_result = members, party_result
 
+            # Writer/reader parity: a roster that is neither the admitted roster
+            # nor empty must refuse exactly as the decoder would.
+            session.party = HeroParty(('L2_1.P143_Zemfira', 'L2_1.P999_Not_A_Member'))
+            try:
+                with self.assertRaises(PlacedSessionRefused):
+                    session.save(good)
+                self.assertEqual(pathlib.Path(good).read_bytes(), written)
+            finally:
+                session.party = members
+
             # An order naming a person who is not an admitted member refuses.
             session.policy_state = AllyPolicyState(
                 {'L2_1.P999_Not_A_Member': 0}, {'L2_1.P999_Not_A_Member': 1})
             with self.assertRaises(PlacedSessionRefused):
                 session.save(good)
             self.assertEqual(pathlib.Path(good).read_bytes(), written)
+
+    def test_a_companion_load_retires_the_previous_policy_result(self):
+        import tempfile
+
+        from party import AllyPolicyState
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            session.open()
+            for reply in (4391, 4462, 568):
+                session.choose(reply)
+            self.assertEqual((session.policy_result or {}).get('policy_code'), 0)
+            other = os.path.join(base, 'code1.json')
+            # A code1/absent document: the stored maps replace the live ones, so
+            # the code0 result computed against them is no longer represented.
+            session.policy_state = AllyPolicyState({'L2_1.P143_Zemfira': 1}, {})
+            session.party_result = None
+            session.save(other)
+            fresh = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            fresh.open()
+            for reply in (4391, 4462, 568):
+                fresh.choose(reply)
+            self.assertIsNotNone(fresh.policy_result)
+            fresh.resume(other)
+            self.assertEqual(fresh.policy_state.stored(),
+                             {'policies': {'L2_1.P143_Zemfira': 1}, 'flags': {}})
+            self.assertIsNone(fresh.policy_result)
+            # The order-free document retires a result the same way.
+            empty = os.path.join(ROOT, 'runs', 'iteration1859-c184-consumer',
+                                 'doc-E.json')
+            if os.path.exists(empty):
+                fresh.policy_state = AllyPolicyState({'L2_1.P143_Zemfira': 0},
+                                                     {'L2_1.P143_Zemfira': 1})
+                fresh.policy_result = {'person': 'L2_1.P143_Zemfira',
+                                        'policy_code': 0, 'decision': 'FLEE'}
+                fresh.resume(empty)
+                self.assertEqual(fresh.policy_state.stored(),
+                                 {'policies': {}, 'flags': {}})
+                self.assertIsNone(fresh.policy_result)
 
     def test_atlas_marks_only_an_exact_pin_and_never_fuzzily_matches(self):
         from host_data import pak_data_dir

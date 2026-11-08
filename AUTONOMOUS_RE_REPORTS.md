@@ -1,4 +1,8 @@
-<!-- re-reports {"cycle_id":"RE-C184","revision":3,"review_baseline":1858,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C184","revision":4,"review_baseline":1859,"N":3} -->
+
+Revision metadata (review1859): RE-C184r4/G5/N3; original baseline1854, review_baseline1859; cycle5/10, interval0/3 AFTER verified revise, next1860/review by1862. Decision revise_approach; all four original groups PARTIAL; acceptance_met:false/cycle_closed:false/project_complete:false. Five changed-state ordinary Loads are now independently supported, but actual policy_result remains stale after B/D/E; retained1 absence claim is false (accepted568/open/4391/4443 route), distinct fresh-resume selected continuation and joined Load recovery remain missing. Writer fault pair is equal; retry bytes already identical. Old interval used ONE start1859 since1858, not two. See reviews/review-RE-C184-r3.md.
+
+All FIVE COMPLETED1855–1859 starts/canonical report bodies below remain VERBATIM, including claims explicitly corrected by later review. Verbatim r3 plan/pre-r4 reports/global/user snapshots and revision3-closure archived under reviews/archive/RE-C184/. NO reset/close/reporter. All older metadata below is historical, not the current gate or acceptance verdict. Parent verifies authentic specialist bridge and reviews/transitions/RE-C184-r3-to-r4.json with verify-revision, aligns sole STATE/NEXT preserving Iteration1859/history/lesson high-water/all accounting, then revise only; NEVER activate/verify-transition. BACKGROUND ONLY; desktop terminally paused; no user-only prerequisite; project incomplete; optimization UNMEASURED.
 
 Revision metadata (review1858): RE-C184r3/G5/N3, original baseline1854, review_baseline1858; cycle4/10, interval0/3 AFTER verified revise; next1859/review by1861. Decision revise_approach; all four original groups PARTIAL, acceptance_met:false/cycle_closed:false/project_complete:false. Useful pre-open restore and reached writer recovery accepted narrowly; readerU Load B matched already-live code1/absent, not changed-state A/B replacement. Missing code1/retained1, ordinary Load A/order-free replacement/selected fresh continuation, shared coherent validation and joined Load-recovery/live-consumer mutation proof. First writer save1047 bytes, not1074. See reviews/review-RE-C184-r2.md and reviews/transitions/RE-C184-r2-to-r3.json.
 
@@ -116,4 +120,22 @@ Iteration 1859 replaces the fragmented acceptance with one discriminating ordina
 **One plan-vocabulary correction, measured rather than assumed:** no authored route produces code1 **with** an explicit flag. `4391/4443/568` always stores policies `{1}` with flags `{}`, continuations do not change it, and `4462` then `4443` is not offered. The two code1 documents therefore differ by roster, not by flag presence. The schema and reader do represent flag-only rows, and that path is now fixed and tested.
 
 Limits: five documents are the authored population, not every possible stored pair; one writer edge is not a fault campaign; PORT_ONLY, desktop paused, no optimization claim.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1860, "iteration_id": "Iteration1860", "cycle_id": "RE-C184", "started_utc": "2026-11-08T05:22:05.138610+00:00"} -->
+
+<!-- re-report {"iteration": 1860, "iteration_id": "Iteration1860", "cycle_id": "RE-C184", "outcome": "completed", "body_sha256": "2efefacb6467376e9bbdf4eeca5221986a79210980c2e30cda61cca5585550a6"} -->
+Iteration 1860 fixes the two source defects the r3 review found and earns the document I had wrongly declared impossible.
+
+**Stale result, reproduced then repaired.** `resume` installed the file's maps but never cleared `policy_result`, so a live code0/FLEE decision survived loading the code1 document — and survived loading the order-free one (reproduced in-process; the reviewer read the same staleness at boundaries 30→31 and 36→37). A successful companion Load now **retires** the result: all four post-Load boundaries report `policy_result: null`, and the ablation that removes the retirement fails exactly those four checks.
+
+**Retained1 exists.** My r3 "measured correction" was wrong: ordering `code0/flag1` first (`4391/4462/568`), then re-entering and choosing `4443` stores `code 1` **with the earlier flag still 1**. I had tried 4443 from the initial entry and 4462→4443 on the acknowledgement page, where the flag does not exist yet. Document **B1** (1044 B, `a57e2272…`) is therefore distinct from **B2** (1047 B), the same reply reached without a prior flag.
+
+**The retry is non-vacuous now.** `doc-X.json` is first written with the removal state (1049 B); the live state then changes; the next save faults at `os.replace` (call 6, temp and target present, binding restored before the raise) and leaves the 1049 bytes in place; the identical retry writes **1044** bytes of the new state. Different bytes at the same path — that is a real publication, not a rewrite of identical content.
+
+**Joins and refusals.** Four loads (B1, B2, E, A) each join the exact maps, roster, result, path, unchanged document hash and the published line — including `code=1 … flag=1`. The tampered copy of B1 is refused at the ordinary boundary, and `doc-T.json` is now **among the refusal observer's watched paths**, so its unchanged hash is immediate witness rather than inference; the refusal child keeps its own sink log so the main log holds exactly one control row.
+
+**Writer/reader roster parity.** `save` now requires the saved roster to be the admitted roster or empty, matching the decoder. The asymmetry is source-true but unreachable in this population — l2_2_1 has exactly one admitted member — so the evidence is a forged-roster test, not a claimed reachable defect. The 1859 test whose "removed roster" branch set `party=None` (the pre-admission state, not a roster) is fixed.
+
+**Verification 52/52; module 143 OK** (330.8 s). Still open for 1861: a distinct ordinary `--resume-checkpoint` reader on a **removed** retained document with passive pre-open state and an actually executed order/removal/reunion, and a consumed-Load fault with source restore before an identical same-child retry.
 <!-- /re-report -->
