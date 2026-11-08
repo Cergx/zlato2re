@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C184",
+    "reason": "C184 r2 outcome delivered: both authored stored-order variants persist with absent-vs-explicit flags, the pre-open noncurrent restoration is observed passively at the existing auto-open boundary without changing open(), the six source-consistency rules are in place with 140 module tests, a reached atomic-writer failure proves the previous file untouched with exact binding restoration and an identical retry, and the provenance envelope plus the drop-order/flag-reset ablations bite (16/16 and 18/18)",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
