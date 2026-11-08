@@ -1,0 +1,147 @@
+{
+  "iteration": 1868,
+  "cycle_id": "RE-C186",
+  "revision": 2,
+  "kind": "close the known/unknown/empty population boundary and rebuild the returned-document identity envelope",
+  "recorded_utc": "2026-11-08T08:30:39+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1868
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_session.py",
+      "replay/placed_checkpoint.py",
+      "replay/README.md",
+      "tests/test_placed_terminal.py"
+    ],
+    "selector": "_checkpoint_profile now classifies the ordered population as unknown (party is None), known-empty (HeroParty(())) or known, through one shared predicate placed_checkpoint.ordered_population, and binds each ordered form to its measured point",
+    "journey_point": {
+      "level": "l2_1",
+      "target": [
+        233,
+        155
+      ],
+      "area_key": "RL_5",
+      "representable": "unknown only",
+      "refuses": "any known roster, empty or not"
+    },
+    "returned_point": {
+      "level": "l2_2_1",
+      "target": [
+        110,
+        63
+      ],
+      "area_key": "RL_5",
+      "representable": "the known non-empty admitted roster",
+      "refuses": "unknown, known-empty, any other roster"
+    },
+    "elsewhere": "refused with the measured-point message",
+    "reader_rule": "decode_ordered_return_checkpoint refuses an empty admission, so a party: [] document can never install as a returned journey",
+    "not_changed": "the journey decoder's admitted_members stays the ORDER AUTHORITY, not a destination roster; the journey form records unknown membership and installs party=None by design"
+  },
+  "reproduction": {
+    "before": "the old selector returned ordered_journey for HeroParty(()) at the returned point, writing a known-empty roster into a schema without a party key",
+    "red_green": {
+      "mutation": "truthiness_selector_restored",
+      "returncode": 1,
+      "summary": "FAILED (failures=2)",
+      "restored_identical": true
+    },
+    "note": "the two migrated tests failed with the legacy selector restored and pass with the fix"
+  },
+  "envelope": {
+    "writer": {
+      "pid": 3740,
+      "exit": 0,
+      "pins": 45,
+      "pins_stable": true,
+      "groups": {
+        "product": 15,
+        "producers": 3,
+        "config": 2,
+        "harness": 10,
+        "packaged": 4,
+        "save": 11
+      }
+    },
+    "reader": {
+      "pid": 4252,
+      "exit": 0,
+      "pins": 30,
+      "pins_stable": true,
+      "independent_snapshots": true,
+      "document_sha256": "7d60ab5a8956dd9c9cc2ad39261d0f06e57f771bd532d53f3d5a939636373710"
+    },
+    "documents": {
+      "E": {
+        "present": true,
+        "bytes": 978,
+        "sha256": "931eff38b5af33aae241c13e6c608b8b6e0ed5ab5f9f8a7b266919dcff1b95f3"
+      },
+      "RETA": {
+        "present": true,
+        "bytes": 1466,
+        "sha256": "9031e919408eab0116ab6ba8c3060b07e6b46f93ad04e4ccc8ff0ea14bc05126"
+      },
+      "RETB": {
+        "present": true,
+        "bytes": 1466,
+        "sha256": "7d60ab5a8956dd9c9cc2ad39261d0f06e57f771bd532d53f3d5a939636373710"
+      }
+    },
+    "measured": "two byte-distinct schema-7 documents, a changed-state Load, a published known-roster readout and an authored continuation that changes the loaded order",
+    "verifier": "22 checks passed, 0 failures"
+  },
+  "ablations": {
+    "continuation_keeps_the_same_order": {
+      "failures": 1,
+      "failed": [
+        "the_continuation_CHANGED_the_loaded_order"
+      ]
+    },
+    "the_load_does_not_install_the_orders": {
+      "failures": 2,
+      "failed": [
+        "the_passive_pre_open_state_is_the_installed_return",
+        "the_load_INSTALLED_the_returned_order_over_the_live_one"
+      ]
+    },
+    "snapshot_reuses_the_first_result": {
+      "failures": 2,
+      "failed": [
+        "the_two_writer_snapshots_are_independently_taken",
+        "the_reader_has_its_own_fresh_pins"
+      ]
+    }
+  },
+  "dropped_ablations": [
+    {
+      "name": "the_reader_skips_the_load",
+      "why": "the harness crashed on an unused %s placeholder, so the recorded 1 failure is a harness failure, not a skipped-load result"
+    }
+  ],
+  "suite": {
+    "command": "python -m unittest tests.test_placed_terminal -q",
+    "result": "148 tests OK in 363.567 s (floor unchanged: two tests migrated, none added or removed)"
+  },
+  "self_corrections": [
+    {
+      "what": "my first reader rule refused a non-empty order authority on the journey form",
+      "why": "it would have rejected every legitimate journey load, because the authority at the companion point always holds the admitted member",
+      "fix": "the refusal was removed; the journey's parameter is documented as the order authority"
+    },
+    {
+      "what": "two of my first ablations were invalid",
+      "why": "one guarded an undefined cache and crashed the launcher; one left a %s placeholder unused and crashed the reader",
+      "fix": "a real cache was implemented (bites 2 freshness predicates) and the invalid one is recorded as dropped rather than counted"
+    }
+  ],
+  "limits": [
+    "One route and one speaker; the population boundary is proven at the two measured points only.",
+    "The envelope pins 45 writer and 30 reader files; it is a finite declared population, not a whole-tree hash.",
+    "PORT_ONLY; no native world-save/AI/commerce parity; desktop paused; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}

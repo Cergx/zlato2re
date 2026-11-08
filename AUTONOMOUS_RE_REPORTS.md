@@ -1,14 +1,14 @@
-<!-- re-reports {"cycle_id":"RE-C186","revision":1,"review_baseline":1864,"N":4} -->
+<!-- re-reports {"cycle_id":"RE-C186","revision":2,"review_baseline":1867,"N":3} -->
 
 # Active autonomous RE iteration reports
 
-RE-C186r1/G4/N4; baseline/review1864; after verified activation and acknowledged C185 reporting: cycle0/10, interval0/4, next1865/review by1868. NEW known-roster return-journey persistence is PLANNED, NOT delivered: actual packaged L2_1→L2_2_1 return WITHOUT Restart, exact companion speaker/current offered order, Save/changed-state Load/distinct resume with known source-backed roster and exact retained order/flags. Existing C185 schema6 explicitly represents unknown destination membership and refuses a nonempty admitted destination roster; measure and implement the new population coherently rather than dropping entry or weakening the guard.
+RE-C186r2/G4/N3; original baseline1864/review1867. SAME original return-journey outcome stays OPEN: THREE COMPLETED starts1865–1867 preserved below, cycle3/10, old interval3/4, seven ceiling starts remain. After verified revise: interval0/3, next1868/review by1870. Groups1/3 supported for actual route/two edges;2/4 partial. Actual return WITHOUT Restart, schema7 known-roster Save/changed-state Load/distinct resume and executed order work. Known-empty→unknown fallback and symmetric context population need correction; BOTH-stage/direct-producer/fresh-resource/raw-mutation envelope incomplete. Reproduce+repair+corrected actual consumer, not a new lifecycle or hash-only finalizer.
 
-C185 genuinely CLOSED COMPLETED r1, all four ORIGINAL bounded outward order-journey groups supported. All THREE COMPLETED1862–1864 starts/canonical reports archived VERBATIM in reviews/archive/RE-C185/iteration-reports.md; final plan archived as task-plan-r1.md. Final interval3/4 (N4, not assignment/STATE3/3), cycle3/10, seven unused ceiling starts. Schema6 owner:null/unknown destination roster with source order authority; changed-state ordinary Load, public inactive readout, distinct resumed offered continuation, different-byte writer retry and consumed-ordered-decode recovery accepted PORT_ONLY. Canonical1863 PID21652 corrects the report typo21653. The claim that return travel itself refuses for lack of a person at the entry is unestablished: no canonical return command; source travel_to has no placed-person lookup. Preserve all canonical bodies and explicit corrections.
+C185 remains CLOSED COMPLETED r1; all1862–1864 starts/reports preserved under reviews/archive/RE-C185/. Its old return-refusal claim was unestablished and is now refuted by1865's successful packaged return. Preserve all corrections and canonical bodies below; r1 plan/pre-r2 reports/global/user snapshots plus revision1-closure/audit are under reviews/archive/RE-C186/. This is a superseded PLAN REVISION, not a cycle close or reporting event.
 
-Parent verifies authentic strategist bridge and ready reviews/transitions/RE-C185-r1-to-RE-C186.receipt.json via verify-transition, aligns default-owned sole STATE/NEXT preserving Iteration1864/history/lessons/accounting/corrections, activates, then completes ONE verified acknowledged C185 reporter using reviews/archive/RE-C185/reporter-inputs.json and fresh parent-sampled recorded_utc BEFORE1865. Archive-backed reset is NOT activation; pending review/transition/reporting blocks RE. Begin BEFORE substantive work. No RE starts in this metadata.
+Parent verifies authentic strategist bridge and ready reviews/transitions/RE-C186-r1-to-r2.json with verify-revision, aligns default-owned compact sole STATE/NEXT preserving Iteration1867/history/close records/lessons/all accounting, then revise. Never activate/verify-transition, reset active reports, rename C186 or dispatch a C186 reporter. Begin BEFORE substantive work. Canonical start/report blocks below remain VERBATIM; no RE starts in this metadata.
 
-BACKGROUND ONLY; desktop terminally paused. No Tk/Tcl/game/DXWnd/focus/input/capture/native-memory/debugger/audio/retry/new driver. Mode/STOP/pause/owner/roles/standing authorization unchanged; only operator clears STOP. All deferred verdicts unchanged, no C179 commerce hunt or C185 count/hash/fault finalizer. Whole project incomplete; no native world-save/AI/GUI/commerce/parity; optimization UNMEASURED. No user-only prerequisite; optional UA-C023-ATTACH deferred, UA-OMO-VERSION fulfilled.
+BACKGROUND ONLY; desktop terminally paused. No Tk/Tcl/game/DXWnd/focus/input/capture/native-memory/debugger/audio/retry/new driver. Mode/STOP/pause/owner/roles/standing authorization unchanged; only operator clears STOP. All deferred verdicts unchanged; no new removal/reunion persistence subsystem, C179 commerce hunt or count/hash/fault/quota finalizer. Whole project incomplete; no native world-save/AI/GUI/commerce/parity; optimization UNMEASURED. No user-only prerequisite; optional UA-C023-ATTACH deferred, UA-OMO-VERSION fulfilled.
 
 <!-- re-start {"iteration": 1865, "iteration_id": "Iteration1865", "cycle_id": "RE-C186", "started_utc": "2026-11-08T07:36:15.033083+00:00"} -->
 
@@ -60,4 +60,22 @@ Iteration 1867 adds the two edges on the returned document and a distinct ordina
 Verifier **24/24**, three ablations bite (1 / 7 / 1). Two of my own slips are recorded: the first continuation ablation targeted `run.py` where the sequence does not exist, and an earlier crash lost the mutation summary, so all three were re-run cleanly.
 
 No product file changed; the 148-test floor stands. Limits: two edges, one route, one speaker; PORT_ONLY; desktop paused.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1868, "iteration_id": "Iteration1868", "cycle_id": "RE-C186", "started_utc": "2026-11-08T08:14:53.402429+00:00"} -->
+
+<!-- re-report {"iteration": 1868, "iteration_id": "Iteration1868", "cycle_id": "RE-C186", "outcome": "completed", "body_sha256": "eeabe31249e0821a14c9cbd81d92578dba26737cfe8826a8d492f08c74d3ac1e"} -->
+Iteration 1868 closes the population boundary the r1 review found and rebuilds the envelope.
+
+**The defect was real.** `_checkpoint_profile` tested the truthiness of `party.members`, so `party=None` (unknown) and `HeroParty(())` (known empty) both selected schema 6 — a form with no party key — and a known-empty roster was silently rewritten as unknown membership. Two of my own tests pinned that conflation.
+
+**Smallest symmetric fix.** One shared predicate, `placed_checkpoint.ordered_population`, now classifies unknown / known-empty / known for the writer and both ordered readers. Each ordered form is bound to its measured point: the journey point `l2_1 (233,155)` represents **unknown only**, the returned point `l2_2_1 (110,63)` represents **the known non-empty admitted roster only**, and anything else refuses. Refusals happen before any byte is written, and `decode_ordered_return_checkpoint` refuses an empty admission so a `party: []` document cannot install.
+
+**I was wrong once and corrected it.** My first reader rule refused a non-empty `admitted_members` on the journey form; the failing migration showed that argument is the **order authority**, not a destination roster, so the rule would have rejected every legitimate journey load. It was removed and the parameter's meaning is documented.
+
+**Reproduction and envelope.** With the legacy selector restored, the two migrated tests fail (2 failures); with the fix they pass, and the suite is 148 OK. The new retained envelope uses one `pins.py` that re-hashes every call: 45 writer pins (15 product modules including `party.py`/`dialogue_delivery.py`/`interaction.py`, 3 producers, 2 config, 10 harness including every reader file, 4 packaged members, 11 saves) and 30 independent reader pins, each snapshot timestamped so a cache cannot fake freshness. Writer pid 3740 and reader pid 4252 produced two byte-distinct schema-7 documents, installed the returned order over a changed live one, published the known roster and changed the loaded order again through the authored continuation. Verifier **22/22**.
+
+**Ablations:** a shared snapshot cache bites 2 freshness checks; removing the product's install bites 2; the continuation that keeps the order bites 1. Two of my first attempts were harness crashes and are recorded as dropped, not counted.
+
+Floor unchanged at 148. PORT_ONLY; desktop paused; optimization UNMEASURED.
 <!-- /re-report -->

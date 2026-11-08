@@ -3750,8 +3750,20 @@ else:
                 session.save(os.path.join(base, 'with-owner.json'))
             self.assertFalse(os.path.exists(os.path.join(base, 'with-owner.json')))
             session.hero_owner = None
-            # C186 replaced this guard: the ADMITTED roster is the supported
-            # returned population and now writes schema 7 instead of refusing.
+            # The journey point records an UNKNOWN roster: a known one, empty or
+            # not, would be silently rewritten as unknown, so it refuses here.
+            for label, roster in (('known-empty', HeroParty(())),
+                                   ('known', HeroParty(('L2_1.P143_Zemfira',)))):
+                session.party = roster
+                with self.assertRaises(PlacedSessionRefused):
+                    session.save(os.path.join(base, 'journey-%s.json' % label))
+                self.assertFalse(os.path.exists(
+                    os.path.join(base, 'journey-%s.json' % label)))
+            # At the RETURNED point the admitted roster IS the supported
+            # population and writes schema 7.
+            session.travel_to('L2_2_1')
+            session.select_speaker_by_id('L2_1.P143_Zemfira')
+            session.dismiss()
             admitted_path = os.path.join(base, 'with-roster.json')
             session.party = HeroParty(('L2_1.P143_Zemfira',))
             session.save(admitted_path)
@@ -3856,16 +3868,16 @@ else:
 
         with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
             session, path, document = self._earned_ordered_return(base)
-            # An EMPTY roster is the unknown-membership case: it writes the
-            # destination profile, it does not fail.
+            # A KNOWN-EMPTY roster at the returned point is not representable:
+            # schema 6 has no party key, so writing it would rewrite the known
+            # empty roster as unknown membership. It refuses before writing.
             from replay.placed_session import HeroParty
-            empty_path = os.path.join(base, 'empty-roster.json')
-            session.party = HeroParty(())
-            session.save(empty_path)
-            empty_document = _json.loads(pathlib.Path(empty_path).read_text(encoding='utf-8'))
-            self.assertEqual(empty_document['schema'], 6)
-            self.assertIsNone(empty_document['owner'])
-            self.assertNotIn('party', empty_document)
+            for label, roster in (('empty', HeroParty(())), ('unknown', None)):
+                session.party = roster
+                path = os.path.join(base, 'return-%s-roster.json' % label)
+                with self.assertRaises(PlacedSessionRefused):
+                    session.save(path)
+                self.assertFalse(os.path.exists(path))
             # A roster that is neither the admitted one nor empty must refuse.
             session.party = HeroParty(('L2_1.P143_Zemfira', 'L2_1.P999_X'))
             with self.assertRaises(PlacedSessionRefused):

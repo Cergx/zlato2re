@@ -1213,7 +1213,10 @@ keeping the checkpoint path and the file bytes.
 Everything outside that bounded population keeps its old behaviour: a journey
 with an earned owner saves as schema 5 with no orders, the companion profile
 saves schema 8, and an order-bearing save anywhere else still refuses with
-`the checkpoint schema does not represent stored ally orders`.
+`the checkpoint schema does not represent stored ally orders`. Iteration1868
+adds the destination-point restriction described under schema 7: an
+order-bearing save that stands at neither measured point now refuses instead of
+selecting a form by roster shape.
 
 ### Schema 7 records the RETURNED order-bearing journey (Iteration1865)
 
@@ -1224,12 +1227,29 @@ re-admits the companion roster. Schema 7, profile
 with `owner: null`, the bounded `orders` block and an explicit `party` list.
 
 The `party` list is not free-form: `save` and `resume` both require it to equal
-the **admitted** roster, and every order must name an admitted member. The
-profile selection is exact — an order-bearing entry journey with an admitted
-roster is a returned journey (schema 7); with an empty or absent roster it is the
-destination journey (schema 6); anything else refuses. `resume` installs the
-return entry, the roster, the orders and owner absence, and retires the live
-`policy_result`.
+the **admitted** roster, and every order must name an admitted member. `resume`
+installs the return entry, the roster, the orders and owner absence, and retires
+the live `policy_result`.
+
+Order-bearing profile selection distinguishes **three** populations instead of
+testing a collection for truthiness (Iteration1868): unknown (`party is None`),
+known empty (`HeroParty(())`) and a known admitted roster are classified by one
+shared predicate, `placed_checkpoint.ordered_population`, used by the writer and
+both ordered readers. Each ordered form is bound to its own measured point, and
+each refuses a population it cannot represent **before any byte is written**:
+
+| Point | Representable | Refusals |
+|---|---|---|
+| journey `l2_1` at `(233, 155)` | unknown only | a known roster, empty or not |
+| returned `l2_2_1` at `(110, 63)` | known, non-empty and equal to the admission | unknown, known-empty, any other roster |
+| anywhere else | nothing | `the ordered checkpoint supports only …` |
+
+The returned reader applies the same rule: `decode_ordered_return_checkpoint`
+refuses an empty admission, so a `party: []` document can never be installed as
+a legitimate returned journey. The journey reader's `admitted_members` argument
+is the **order authority**, not a destination roster — the journey form records
+unknown membership and installs `party=None` by design, so it deliberately does
+not refuse on a non-empty authority.
 
 ## Read-only spell-effect frame preview
 

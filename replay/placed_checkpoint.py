@@ -458,6 +458,17 @@ def _journey_entry_block(entry):
             'target_level': entry['target_level']}
 
 
+def ordered_population(value):
+    """Classify an ordered-journey roster: None unknown, () known empty, members known.
+
+    One predicate for the writer and both readers, so the three-way meaning of
+    a population cannot drift apart between them.
+    """
+    if value is None:
+        return None
+    return tuple(getattr(value, 'members', value))
+
+
 def _journey_identity_block(identity):
     _keys(identity, ('level', 'target', 'area_key', 'seed', 'entry_point'),
           'identity')
@@ -791,7 +802,11 @@ def decode_ordered_return_checkpoint(payload, expected_identity, admitted_member
     if document['owner'] is not None:
         raise PlacedCheckpointError(
             'this checkpoint must record owner absence, not an owner')
-    admitted = () if admitted_members is None else tuple(admitted_members)
+    admitted = ordered_population(admitted_members) or ()
+    if not admitted:
+        raise PlacedCheckpointError(
+            'the ordered return records the admitted roster and cannot remain '
+            'representable without one')
     stored_party = document['party']
     if (not isinstance(stored_party, list)
             or any(not isinstance(member, str) for member in stored_party)):
@@ -904,7 +919,12 @@ def decode_ordered_journey_checkpoint(payload, expected_identity, admitted_membe
             'this checkpoint must record owner absence, not an owner')
     committed = _owner_committed_block(document['committed'])
     orders = _orders_block(document['orders'])
-    admitted = () if admitted_members is None else tuple(admitted_members)
+    # `admitted_members` is the ORDER AUTHORITY here, not a destination roster:
+    # the journey form records an unknown roster and installs one. Its
+    # known/unknown boundary is enforced on the writer side and by the return
+    # form; refusing here would reject every legitimate journey load, because
+    # the authority at the companion point always holds the admitted member.
+    admitted = ordered_population(admitted_members) or ()
     for row in orders:
         if row['person'] not in admitted:
             raise PlacedCheckpointError(

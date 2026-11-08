@@ -680,6 +680,8 @@ class PlacedSession:
         }
 
     COMPANION_PROFILE = {'level': 'l2_2_1', 'target': (110, 63), 'area_key': 'RL_5'}
+    ORDERED_JOURNEY_POINT = {'level': 'l2_1', 'target': (233, 155),
+                             'area_key': 'RL_5'}
     GUARDIAN_PROFILE = {'level': 'l93_4', 'target': (103, 122), 'area_key': 'RL_5'}
     OWNER_PROFILE = {'level': 'l10_1', 'target': (210, 125), 'area_key': 'RL_5'}
 
@@ -796,21 +798,54 @@ class PlacedSession:
         if self.entry_point is not None:
             if self.policy_state.has_orders():
                 # The bound population: authored orders carried across the
-                # packaged travel with an ABSENT owner and no destination roster.
+                # packaged travel with an ABSENT owner. The roster is either
+                # UNKNOWN (None) or KNOWN, never guessed from truthiness.
                 if self.hero_owner is not None \
                         and self.hero_owner.current_owner.items:
                     raise PlacedSessionRefused(
                         'the ordered journey records owner absence and cannot '
                         'represent a calculated Hero owner')
-                if self.party is not None and tuple(self.party.members):
+                point = (self.level, tuple(self.target), self.area_key)
+                population = placed_checkpoint.ordered_population(self.party)
+                if point == (self.COMPANION_PROFILE['level'],
+                             self.COMPANION_PROFILE['target'],
+                             self.COMPANION_PROFILE['area_key']):
+                    # The returned form is defined at the admitted roster point.
+                    if population is None:
+                        raise PlacedSessionRefused(
+                            'the ordered return stands at the admitted roster '
+                            'point and cannot record an unknown roster')
+                    if not population:
+                        raise PlacedSessionRefused(
+                            'the ordered return records the admitted roster and '
+                            'cannot represent a known-empty roster')
                     authority = admitted_party(self.levels,
                                                self.COMPANION_PROFILE['level'])
                     admitted = () if authority is None else tuple(authority.members)
-                    if tuple(self.party.members) != admitted:
+                    if population != admitted:
                         raise PlacedSessionRefused(
                             'the returned journey roster is not the admitted roster')
                     return 'ordered_return'
-                return 'ordered_journey'
+                if point == (self.ORDERED_JOURNEY_POINT['level'],
+                             self.ORDERED_JOURNEY_POINT['target'],
+                             self.ORDERED_JOURNEY_POINT['area_key']):
+                    # The journey form records an UNKNOWN roster; a KNOWN one,
+                    # empty or not, would be silently rewritten as unknown.
+                    if population is not None:
+                        raise PlacedSessionRefused(
+                            'the ordered journey records an unknown roster and '
+                            'cannot represent the known roster %r'
+                            % (list(population),))
+                    return 'ordered_journey'
+                raise PlacedSessionRefused(
+                    'the ordered checkpoint supports only %s at %s or %s at %s '
+                    'in %s, not %s at %s'
+                    % (self.ORDERED_JOURNEY_POINT['level'],
+                       list(self.ORDERED_JOURNEY_POINT['target']),
+                       self.COMPANION_PROFILE['level'],
+                       list(self.COMPANION_PROFILE['target']),
+                       self.COMPANION_PROFILE['area_key'], self.level,
+                       list(self.target)))
             if require_owner and (self.hero_owner is None
                                   or not self.hero_owner.current_owner.items):
                 raise PlacedSessionRefused(
