@@ -2,17 +2,12 @@
   "schema": 1,
   "active_cycle": "RE-C184",
   "last_transition": {
-    "id": "RE-C184-r1-to-r2",
-    "receipt": "reviews/transitions/RE-C184-r1-to-r2.json",
+    "id": "RE-C184-r2-to-r3",
+    "receipt": "reviews/transitions/RE-C184-r2-to-r3.json",
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C184",
-    "reason": "C184 r2 outcome delivered: both authored stored-order variants persist with absent-vs-explicit flags, the pre-open noncurrent restoration is observed passively at the existing auto-open boundary without changing open(), the six source-consistency rules are in place with 140 module tests, a reached atomic-writer failure proves the previous file untouched with exact binding restoration and an identical retry, and the provenance envelope plus the drop-order/flag-reset ablations bite (16/16 and 18/18)",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -25,22 +20,24 @@
   ],
   "last_review": {
     "cycle_id": "RE-C184",
-    "revision": 1,
-    "review_path": "reviews/review-RE-C184-r1.md",
-    "receipt": "reviews/transitions/RE-C184-r1-to-r2.json",
-    "disposition": "reviews/archive/RE-C184/revision1-closure.json",
+    "revision": 2,
+    "review_path": "reviews/review-RE-C184-r2.md",
+    "receipt": "reviews/transitions/RE-C184-r2-to-r3.json",
+    "disposition": "reviews/archive/RE-C184/revision2-closure.json",
     "status": "resolved",
     "resolved_by": "default",
     "agent_id": null,
     "decision": "revise_approach",
     "authorized": {
-      "revision": 2,
+      "revision": 3,
       "review_budget": 3,
-      "review_baseline": 1856,
+      "review_baseline": 1858,
       "cycle_hard_max": 10,
       "starts_preserved": [
         1855,
-        1856
+        1856,
+        1857,
+        1858
       ]
     }
   },

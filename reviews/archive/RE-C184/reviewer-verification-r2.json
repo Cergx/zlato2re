@@ -1,0 +1,305 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C184",
+  "revision": 2,
+  "recorded_utc": "2026-11-08T04:53:31.249934+00:00",
+  "method": "Read-only source/artifact inspection and fresh SHA256; no product execution, tests, build, desktop or agents",
+  "verdict": "revise_approach",
+  "acceptance_met": false,
+  "group_verdicts": {
+    "1": "partial",
+    "2": "partial",
+    "3": "partial",
+    "4": "partial"
+  },
+  "writer": {
+    "pid": 17108,
+    "boundary_count": 13,
+    "model_fields": 31,
+    "receiver_fields": 7,
+    "watched_paths": 11,
+    "fault_pair_model_receiver_files_equal": true,
+    "retry_model_equal_file_changed": true,
+    "first_save_bytes": 1047,
+    "reported_first_save_bytes": 1074,
+    "first_save_raw_document_retained": false
+  },
+  "AB": {
+    "reader_pid": 21100,
+    "fresh_pre_open_pid": 19120,
+    "load_B_pre_and_post_policy_flags_equal": true,
+    "ordinary_load_A_in_readerU": false,
+    "saved_code1_retained_flag1": false,
+    "order_free_ordinary_load": false,
+    "fresh_selected_authored_continuation": false,
+    "complete_boundary_pairs": false,
+    "child_installed_sink": false
+  },
+  "source_risks_not_reproduced": [
+    "writer lacks reader party_result coherence/domain and admitted order identity validation",
+    "flag-only decode accepted but _companion_orders calls int(None)",
+    "writer coerces code before strict encoding",
+    "companion resume does not reset unrepresented policy_result"
+  ],
+  "fresh_writer_pins": [
+    {
+      "key": "product/replay/placed_terminal.py",
+      "path": "C:\\re\\zlato2re\\replay\\placed_terminal.py",
+      "sha256": "472602796d14c9b7320be23f02d1f106f9105833586799f4795e379815c6ddac",
+      "match": true
+    },
+    {
+      "key": "product/replay/placed_session.py",
+      "path": "C:\\re\\zlato2re\\replay\\placed_session.py",
+      "sha256": "9b614d6e6499ffea52d8b58be1cfa323970760282bee8337cbbe2d259ad2badc",
+      "match": true
+    },
+    {
+      "key": "product/replay/placed_checkpoint.py",
+      "path": "C:\\re\\zlato2re\\replay\\placed_checkpoint.py",
+      "sha256": "53dcb94f7c0e752424371867a76b77a0ff5c346cd208e39500423846599c165a",
+      "match": true
+    },
+    {
+      "key": "product/replay/placed_dialogue.py",
+      "path": "C:\\re\\zlato2re\\replay\\placed_dialogue.py",
+      "sha256": "f7b5f0205826cad090e34dc8459583c75d40dc63d11ba7729fa103b5f3d6c234",
+      "match": true
+    },
+    {
+      "key": "product/replay/dialogue_entry.py",
+      "path": "C:\\re\\zlato2re\\replay\\dialogue_entry.py",
+      "sha256": "37299be555d4787d9d9fa5af1041d440cbeec320cca87d4106fdb3e50114d204",
+      "match": true
+    },
+    {
+      "key": "product/replay/cs_dialogue.py",
+      "path": "C:\\re\\zlato2re\\replay\\cs_dialogue.py",
+      "sha256": "6e81579fd0a3b5fe5a5da1d91f169336a6a20838f0f5dbbd2fcc1d9590725ede",
+      "match": true
+    },
+    {
+      "key": "product/replay/pak_reader.py",
+      "path": "C:\\re\\zlato2re\\replay\\pak_reader.py",
+      "sha256": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+      "match": true
+    },
+    {
+      "key": "product/replay/item_catalog.py",
+      "path": "C:\\re\\zlato2re\\replay\\item_catalog.py",
+      "sha256": "ae79117f54725e21c7e042d5e098ef4929271eaa532329f4d01b57c5bf5f162a",
+      "match": true
+    },
+    {
+      "key": "product/replay/inventory.py",
+      "path": "C:\\re\\zlato2re\\replay\\inventory.py",
+      "sha256": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4",
+      "match": true
+    },
+    {
+      "key": "product/replay/ui_panel.py",
+      "path": "C:\\re\\zlato2re\\replay\\ui_panel.py",
+      "sha256": "e24e3d1260d8c559a21817d91fe6be66cb9332afaaae740fdd29cfa4b6954dc8",
+      "match": true
+    },
+    {
+      "key": "product/replay/travel.py",
+      "path": "C:\\re\\zlato2re\\replay\\travel.py",
+      "sha256": "fb77fed9aa8aa306f2d8a765232250510ea4e4a5612507ccc08330d5132cfafd",
+      "match": true
+    },
+    {
+      "key": "product/replay/host_data.py",
+      "path": "C:\\re\\zlato2re\\replay\\host_data.py",
+      "sha256": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+      "match": true
+    },
+    {
+      "key": "producer/replay/save_browser.py",
+      "path": "C:\\re\\zlato2re\\replay\\save_browser.py",
+      "sha256": "72bb9a7916484ae910658529c73d77f26a35a07180455d5ab1b140e0b201f790",
+      "match": true
+    },
+    {
+      "key": "producer/replay/save_reader.py",
+      "path": "C:\\re\\zlato2re\\replay\\save_reader.py",
+      "sha256": "f68ba5d761fb785b88404602e8dbfff4cae6f81c590cb77b34ec2104412c5cf2",
+      "match": true
+    },
+    {
+      "key": "producer/replay/sdb_text.py",
+      "path": "C:\\re\\zlato2re\\replay\\sdb_text.py",
+      "sha256": "baa13db0a958005ccecf2b845dbd232122e5cbb9164134d67ca1b48879cf6023",
+      "match": true
+    },
+    {
+      "key": "config/local/host.json",
+      "path": "C:\\re\\zlato2re\\local\\host.json",
+      "sha256": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+      "match": true
+    },
+    {
+      "key": "config/automation/host_paths.py",
+      "path": "C:\\re\\zlato2re\\automation\\host_paths.py",
+      "sha256": "9e28a383d698bc2e56a7a80a6702cdd54bb062566f42d7d4bffaf88c6d7b0c5f",
+      "match": true
+    },
+    {
+      "key": "packaged/sdb.pak",
+      "path": "C:\\re\\zlato2game\\Data\\sdb.pak",
+      "sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "match": true
+    },
+    {
+      "key": "packaged/items.pak",
+      "path": "C:\\re\\zlato2game\\Data\\items.pak",
+      "sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+      "match": true
+    },
+    {
+      "key": "packaged/scripts.pak",
+      "path": "C:\\re\\zlato2game\\Data\\scripts.pak",
+      "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "match": true
+    },
+    {
+      "key": "packaged/levels.pak",
+      "path": "C:\\re\\zlato2game\\Data\\levels.pak",
+      "sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "match": true
+    },
+    {
+      "key": "save/selected/slot1.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+      "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "match": true
+    },
+    {
+      "key": "save/candidate/slot0.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot0.sav",
+      "sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+      "match": true
+    },
+    {
+      "key": "save/candidate/slot1.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+      "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "match": true
+    },
+    {
+      "key": "save/candidate/slot2.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot2.sav",
+      "sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+      "match": true
+    },
+    {
+      "key": "save/candidate/slot3.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot3.sav",
+      "sha256": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+      "match": true
+    },
+    {
+      "key": "save/candidate/slot4.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot4.sav",
+      "sha256": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026",
+      "match": true
+    },
+    {
+      "key": "save/candidate/slot5.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot5.sav",
+      "sha256": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027",
+      "match": true
+    },
+    {
+      "key": "save/candidate/slot6.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot6.sav",
+      "sha256": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811",
+      "match": true
+    },
+    {
+      "key": "save/candidate/slot7.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot7.sav",
+      "sha256": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810",
+      "match": true
+    },
+    {
+      "key": "save/candidate/slot8.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot8.sav",
+      "sha256": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168",
+      "match": true
+    },
+    {
+      "key": "save/candidate/slot9.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot9.sav",
+      "sha256": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60",
+      "match": true
+    },
+    {
+      "key": "harness/run.py",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1858-c184-writer\\run.py",
+      "sha256": "0c917e18faff83ebdb25cd7937a7be82b87314e51a7ac9af43a878c816216689",
+      "match": true
+    },
+    {
+      "key": "harness/child_main.py",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1858-c184-writer\\child_main.py",
+      "sha256": "5cd3fdc09e25e87302f3984734d3be56a890c45387988af81b163c85e84cdee0",
+      "match": true
+    },
+    {
+      "key": "harness/observe/observe_install.py",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1858-c184-writer\\observe\\observe_install.py",
+      "sha256": "23f97529ea573b828a2c28cbb98c592a66071e1881cf5abcf762b470692fe51d",
+      "match": true
+    },
+    {
+      "key": "harness/observe/sitecustomize.py",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1858-c184-writer\\observe\\sitecustomize.py",
+      "sha256": "9b308544dcd829eb9836d284a4fdb3592950c36f89dfdd90a61463de4fc595e9",
+      "match": true
+    },
+    {
+      "key": "harness/verify.py",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1858-c184-writer\\verify.py",
+      "sha256": "f6292bf71a57702e69d0a1daa52f3e84b2c46db45bd517ca8c487e952f1304a0",
+      "match": true
+    },
+    {
+      "key": "harness/stdin.txt",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1858-c184-writer\\stdin.txt",
+      "sha256": "5fdaeba14527cd15decaa27ac817d4a15872a7a3274355c823bde876635060f5",
+      "match": true
+    },
+    {
+      "key": "sink/iteration1727-c163-atomic/sitecustomize.py",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1727-c163-atomic\\sink\\sitecustomize.py",
+      "sha256": "75c015dcaa9aba260544a9ed00a432389114706e1725855b810f703b7246b7f0",
+      "match": true
+    },
+    {
+      "key": "sink/iteration1682-c154/sitecustomize.py",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1682-c154\\sink\\sitecustomize.py",
+      "sha256": "4a58f533d074a4f8ebba20c94d3db2266f4a6bc86671deb0795f162269cd8c4d",
+      "match": true
+    }
+  ],
+  "fresh_pin_mismatches": [],
+  "provenance_limits": [
+    "packaged/save post pins reuse cached input digests",
+    "environment sampled at launcher, not child resolved",
+    "40-pin writer envelope omits replay/party.py",
+    "writer envelope is not the A/B Load consumer envelope"
+  ],
+  "reported_tests_only": 140,
+  "retained_verifiers_only": {
+    "AB": [
+      16,
+      0
+    ],
+    "writer": [
+      18,
+      0
+    ]
+  },
+  "optimization": "UNMEASURED"
+}

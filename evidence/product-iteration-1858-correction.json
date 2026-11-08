@@ -1,0 +1,45 @@
+{
+  "iteration": 1858,
+  "cycle_id": "RE-C184",
+  "revision": 2,
+  "kind": "corrections after the r2 review: a reproduced flag-only defect, a transposed byte count, and three overstated claims",
+  "recorded_utc": "2026-11-08T08:40:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1858
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "supersedes_fields_of": "evidence/product-iteration-{1857,1858}.json",
+  "corrections": [
+    {
+      "field": "the flag-only persistence claim (1857)",
+      "recorded": "a flag-only stored entry is persisted too",
+      "correct": "FALSE and now REPRODUCED as a defect: _companion_orders iterates the union of policies and flags but then evaluates int(code) with code None, raising TypeError('int() argument must be a string, a bytes-like object or a real number, not NoneType')",
+      "evidence": "in-process reproduction on 2026-11-08: AllyPolicyState({}, {'L2_1.P143_Zemfira': 1}) then _companion_orders()",
+      "effect": "the claim is withdrawn; the fix belongs to iteration 1859 under the r3 plan"
+    },
+    {
+      "field": "the first save's size (1858)",
+      "recorded": 1074,
+      "correct": 1047,
+      "evidence": "the reviewer read the retained writer output and the first-version hash f92e7bff018f9c28fbe5078d6ae3e7a8758c3cd4987a34a144a5e21287ec8a1d; 1074 is a transposition",
+      "effect": "sizes are corrected; the retained run itself is unchanged"
+    },
+    {
+      "field": "the A/B replacement claim (1857)",
+      "recorded": "the load of B replaced the live map, shown by identical before/after",
+      "correct": "NON-DISCRIMINATING: the live state was already code1/absent before loading B, so an unchanged readout proves nothing. No ordinary Load of A after a live change, no code1/retained-flag1 variant and no order-free load replacing live orders were exercised",
+      "effect": "group 1 remains partial; the r3 plan names the five documents and the join"
+    },
+    {
+      "field": "the writer verifier's first-save check",
+      "recorded": "labelled first-save-code1 but accepted either variant from the FINAL file",
+      "correct": "that check is not first-save byte evidence; the first version must be pinned by size and hash at its own moment",
+      "effect": "kept as a verifier defect to fix in the coherent consumer"
+    }
+  ],
+  "limits": [
+    "This corrects four claims and reproduces one defect; it adds no positive evidence."
+  ],
+  "desktop_required": false
+}
