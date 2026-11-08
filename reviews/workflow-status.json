@@ -5,7 +5,12 @@
     "id": "RE-C185-r1-to-RE-C186",
     "receipt": "reviews/transitions/RE-C185-r1-to-RE-C186.receipt.json"
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C186",
+    "reason": "C186 r1 outcome delivered across 1865-1867: schema 7 carries stored orders across the packaged return edge with the admitted roster known and owner absence recorded; two byte-distinct returned documents with a discriminating changed-state Load, the public known-roster readout and an offered action that actually changes the loaded order; and a distinct reader with a consumed ordered-return decode fault plus a nonvacuous writer retry publishing different bytes, verifiers 23/23, 21/21 and 24/24 with bite-tested ablations",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
