@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C183",
+    "reason": "the r2 late-edge requirement is joined: the real page preparation runs first with a 24-line content witness (header, page-2-of-21 range, rows 21 and 40, hint, sha256), the exact callable is restored before the raise, the failed call publishes no byte, and the identical next-command retry is compared as a full body to the control; verifier 39/39 with the witness check, and an edge_disconnect ablation failing exactly that check",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
