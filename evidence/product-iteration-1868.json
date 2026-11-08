@@ -124,7 +124,11 @@
   ],
   "suite": {
     "command": "python -m unittest tests.test_placed_terminal -q",
-    "result": "148 tests OK in 363.567 s (floor unchanged: two tests migrated, none added or removed)"
+    "result": "148 tests OK in 356.060 s (floor unchanged: two tests migrated, none added or removed)",
+    "superseded": {
+      "value": "148 tests OK in 363.567 s",
+      "why": "that run overlapped my ablation mutations, whose subprocess children could have imported a mutated module; the recorded number comes from the clean re-run after every mutation was restored"
+    }
   },
   "self_corrections": [
     {
