@@ -27,3 +27,19 @@ Iteration 1865 gives the return leg its own representation — and corrects a cl
 
 Limits: one route, one companion speaker, no consumer Load of the returned document yet (1866), the offered close used is 892 (order-changing offers are 1866's subject); PORT_ONLY, desktop paused.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1866, "iteration_id": "Iteration1866", "cycle_id": "RE-C186", "started_utc": "2026-11-08T07:55:35.853216+00:00"} -->
+
+<!-- re-report {"iteration": 1866, "iteration_id": "Iteration1866", "cycle_id": "RE-C186", "outcome": "completed", "body_sha256": "9b75e170150b9683a60750766ca97eeb8c164ef303820e4d3dd316b5c5cb8694"} -->
+Iteration 1866 joins the returned journey to an ordinary consumer and makes the Load discriminate.
+
+**Two byte-distinct returned documents**, both schema 7, both 1466 bytes, differing exactly in the stored order: RETA `code0/flag1`, RETB `code1/flag1` — and both carry the admitted roster `['L2_1.P143_Zemfira']`.
+
+**The Load is discriminating.** The live state before it is deliberately changed through ordinary actions: after RETB is saved, `open → 4391 → 4462 → 568` sets the live order to `code0`. Loading RETB then installs `code1` with the flag, the admitted roster, `owner: null`, a retired `policy_result` and the adopted path — the document's bytes do not move.
+
+**The order is read publicly and then actually changed.** After the load the readout prints `L2_1.P143_Zemfira: code=1 name=CMD_ALLY_ALL_TARGET flag=1` with the roster visible, unlike the unknown-destination case. The offered action `open → 4391 → 4462 → 568` then changes the loaded order to `code0 name=CMD_ALLY_DO_NOT_FIGHT flag=1` while the roster stays admitted. My first draft of that continuation re-selected `code1` and the verifier's "must change" check caught it, which is exactly why that check is named that way.
+
+One held child (`runs/iteration1866-c186/`, pid 9156), verifier **21/21**, zero refusals, no `restart` anywhere. Three ablations bite — orders not installed on Load 2, roster not installed 6, continuation keeps the same order 1.
+
+No product file changed; the 148-test floor from 1865 stands. Limits: one route, one speaker, two documents differing only in the order; the distinct reader of this document is 1867; PORT_ONLY, desktop paused.
+<!-- /re-report -->

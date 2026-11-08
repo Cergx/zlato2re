@@ -1,0 +1,153 @@
+{
+  "iteration": 1866,
+  "cycle_id": "RE-C186",
+  "revision": 1,
+  "kind": "joined persistence on the returned journey: two byte-distinct returned documents, a changed-state Load and an offered action that actually changes the loaded order",
+  "recorded_utc": "2026-11-08T07:57:25+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1866
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": "none: 1866 changes no product file. Module floor 148 from 1865 stands.",
+  "measured": {
+    "child": {
+      "pid": 9156,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "directory": "runs/iteration1866-c186",
+      "verifier": "21 checks passed, 0 failures"
+    },
+    "documents": {
+      "E": {
+        "bytes": 978,
+        "sha256_head": "931eff38"
+      },
+      "RETA": {
+        "bytes": 1466,
+        "sha256_head": "9031e919"
+      },
+      "RETB": {
+        "bytes": 1466,
+        "sha256_head": "7d60ab5a"
+      }
+    },
+    "returned_pair": {
+      "RETA": {
+        "schema": 7,
+        "orders": [
+          {
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 0,
+            "state_flag": 1
+          }
+        ],
+        "party": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "RETB": {
+        "schema": 7,
+        "orders": [
+          {
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 1,
+            "state_flag": 1
+          }
+        ],
+        "party": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "byte_distinct": true,
+      "note": "both 1466 bytes; they differ only in the stored order"
+    },
+    "route": [
+      "dismiss",
+      "save order-free companion",
+      "open/4391/4462/568 (code0/flag1)",
+      "travel L2_1",
+      "travel L2_2_1",
+      "speaker L2_1.P143_Zemfira",
+      "892 close",
+      "save RETA (code0)",
+      "open/4391/4443/568 (retained1)",
+      "travel L2_1",
+      "travel L2_2_1",
+      "speaker P143",
+      "892",
+      "save RETB (code1)",
+      "open/4391/4462/568 (live code0 -- differs)",
+      "load RETB",
+      "party",
+      "open/4391/4462/568 (the offered order-changing action)",
+      "party",
+      "quit"
+    ],
+    "changed_state_load": {
+      "live_before": {
+        "orders": {
+          "L2_1.P143_Zemfira": 0
+        },
+        "party": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "installed": {
+        "orders": {
+          "L2_1.P143_Zemfira": 1
+        },
+        "flags": {
+          "L2_1.P143_Zemfira": 1
+        },
+        "party": [
+          "L2_1.P143_Zemfira"
+        ],
+        "owner": null,
+        "policy_result": null,
+        "resumed": true
+      },
+      "document_bytes_untouched": true,
+      "discrimination": "the live order was code0; the loaded document is code1"
+    },
+    "public_readout": {
+      "after_load": "L2_1.P143_Zemfira: code=1 name=CMD_ALLY_ALL_TARGET flag=1 with the admitted roster published",
+      "final": "L2_1.P143_Zemfira: code=0 name=CMD_ALLY_DO_NOT_FIGHT flag=1 with the roster still published"
+    },
+    "order_changing_continuation": {
+      "steps": [
+        "open",
+        "4391",
+        "4462",
+        "568"
+      ],
+      "effect": "the loaded code1 order becomes code0 through an offered authored reply",
+      "note": "the first route draft re-selected code1 and was caught by the verifier check that requires a CHANGE"
+    },
+    "ablations": {
+      "returned_load_does_not_install_the_roster": {
+        "failures": 6,
+        "failed": [
+          "no_refusal_in_the_route",
+          "the_load_installs_the_returned_order_and_roster",
+          "the_loaded_order_is_read_publicly_with_the_roster",
+          "the_loaded_order_line_is_published",
+          "the_offered_action_CHANGED_the_retained_order",
+          "the_continuation_kept_the_roster"
+        ]
+      },
+      "continuation_keeps_the_same_order": {
+        "failures": 1,
+        "failed": [
+          "the_offered_action_CHANGED_the_retained_order"
+        ]
+      }
+    }
+  },
+  "limits": [
+    "One route and one speaker; the two documents differ only in the order.",
+    "The distinct --resume-checkpoint reader of this document is 1867.",
+    "PORT_ONLY; no native world-save/AI/commerce claim; desktop paused."
+  ],
+  "desktop_required": false
+}
