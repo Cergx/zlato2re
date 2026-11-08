@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "kind": "superseded_plan_revision",
+  "cycle_id": "RE-C186",
+  "superseded_revision": 4,
+  "successor_revision": 5,
+  "status": "superseded",
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1864,
+  "old_review_baseline": 1870,
+  "review_baseline": 1872,
+  "old_review_budget": 2,
+  "review_budget": 2,
+  "preserved_iterations": [
+    1865,
+    1866,
+    1867,
+    1868,
+    1869,
+    1870,
+    1871,
+    1872
+  ],
+  "iteration_range": [
+    1865,
+    1872
+  ],
+  "outcomes": {
+    "1865": "completed",
+    "1866": "completed",
+    "1867": "completed",
+    "1868": "completed",
+    "1869": "completed",
+    "1870": "partial",
+    "1871": "completed",
+    "1872": "completed"
+  },
+  "cycle_started_iterations": 8,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 2,
+  "old_interval_starts_consumed": 2,
+  "review_path": "reviews/review-RE-C186-r4.md",
+  "audit_path": "reviews/archive/RE-C186/reviewer-verification-r4.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C186/task-plan-r4.md",
+      "sha256": "f5b00a248daafb77d1c3184005e14a36b6e5e724e63beed947414b15422c538c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C186/iteration-reports-before-r5.md",
+      "sha256": "2bf7ee5ba927495d749386a674816199930654cda931fdb29be128537677d0d5"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C186/global-plan-before-r5.md",
+      "sha256": "aa1323fb4f7459fe4be04a774b23f2e0c627460eae615b2cdb4b379abe81fc4c"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C186/user-actions-before-r5.md",
+      "sha256": "9e9f00eb875a9ad70cbc3b6009f092f3d80b0424d7fec722512258a65b69803c"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Current joined route and both recovery edges supported; both-form guard preservation and exact declared/malformed observing/control contracts remain incomplete. Finish same consumer within two remaining starts; no outcome replacement.",
+  "recorded_utc": "2026-11-08T09:14:11.495261+00:00"
+}

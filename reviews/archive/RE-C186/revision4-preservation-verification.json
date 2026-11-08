@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C186",
+  "revision": 5,
+  "archives_verbatim": {
+    "reviews/archive/RE-C186/task-plan-r4.md": true,
+    "reviews/archive/RE-C186/iteration-reports-before-r5.md": true,
+    "reviews/archive/RE-C186/global-plan-before-r5.md": true,
+    "reviews/archive/RE-C186/user-actions-before-r5.md": true
+  },
+  "canonical_start_and_report_bytes_preserved": true,
+  "original_four_acceptance_groups_verbatim": true,
+  "history_suffix_byte_identical": true,
+  "protected_owner_and_product_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": true,
+    "reviews/workflow-status.json": true,
+    "AUTONOMOUS_RE_LOOP.md": true,
+    "replay/placed_session.py": true,
+    "replay/placed_checkpoint.py": true,
+    "replay/README.md": true,
+    "tests/test_placed_terminal.py": true
+  },
+  "preserved_iterations": [
+    1865,
+    1866,
+    1867,
+    1868,
+    1869,
+    1870,
+    1871,
+    1872
+  ],
+  "outcomes": {
+    "1865": "completed",
+    "1866": "completed",
+    "1867": "completed",
+    "1868": "completed",
+    "1869": "completed",
+    "1870": "partial",
+    "1871": "completed",
+    "1872": "completed"
+  },
+  "review_decision": "revise_approach",
+  "recorded_utc": "2026-11-08T09:17:34.255763+00:00",
+  "no_tests_builds_runtime_delegation_or_git": true
+}

@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_recovery",
+  "cycle_id": "RE-C186",
+  "revision": 4,
+  "next_revision": 5,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "preserved_iterations": [
+    1865,
+    1866,
+    1867,
+    1868,
+    1869,
+    1870,
+    1871,
+    1872
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C186/task-plan-r4.md",
+      "sha256": "f5b00a248daafb77d1c3184005e14a36b6e5e724e63beed947414b15422c538c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C186/iteration-reports-before-r5.md",
+      "sha256": "2bf7ee5ba927495d749386a674816199930654cda931fdb29be128537677d0d5"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C186/global-plan-before-r5.md",
+      "sha256": "aa1323fb4f7459fe4be04a774b23f2e0c627460eae615b2cdb4b379abe81fc4c"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C186/user-actions-before-r5.md",
+      "sha256": "9e9f00eb875a9ad70cbc3b6009f092f3d80b0424d7fec722512258a65b69803c"
+    }
+  ],
+  "disposition_path": "reviews/archive/RE-C186/revision4-closure.json",
+  "original_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "f5b00a248daafb77d1c3184005e14a36b6e5e724e63beed947414b15422c538c",
+    "AUTONOMOUS_RE_REPORTS.md": "2bf7ee5ba927495d749386a674816199930654cda931fdb29be128537677d0d5",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "aa1323fb4f7459fe4be04a774b23f2e0c627460eae615b2cdb4b379abe81fc4c",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "9e9f00eb875a9ad70cbc3b6009f092f3d80b0424d7fec722512258a65b69803c",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "a8b147cfe0735af846bf0decc53aecd7495da12ff6cd6d117162a7f00f5ebfa0",
+    "AUTONOMOUS_RE_STATE.md": "1307cdbcabbfaa3d5d41bbbb4e372ba1379b7a2d00c821a4d2c9128afb8ca4cb",
+    "reviews/workflow-status.json": "a52fdf2bd95185402d15fa2cbff3300cc089b3fa6eee5df6239fb87cfa98f59e",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "replay/placed_session.py": "045f50c0d2102ce42e710380b19e848b0bd0260aedd818c7704bc11cb76f6020",
+    "replay/placed_checkpoint.py": "7cff6fc783ff8c71179962ccf3920f385665b50a40926e3ed2e27a3b37b63e42",
+    "replay/README.md": "b7270069835962da9b2696dff93ae15e8d8c77bd0c053b7924f407deeab623b8",
+    "tests/test_placed_terminal.py": "2b9f9fb0a1b749be2bb67228e5234864d63a1f32e27969c94d8b60523d2ee4ff"
+  },
+  "sequence_note": "All owner preimages byte-verified and disposition/recovery written before active owner replacement. Eight starts/seven completed and 1870 partial retained.",
+  "report_reset": false,
+  "reporter_required": false,
+  "recorded_utc": "2026-11-08T09:14:11.495261+00:00"
+}

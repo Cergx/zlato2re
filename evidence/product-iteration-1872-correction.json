@@ -1,0 +1,42 @@
+{
+  "iteration": 1872,
+  "cycle_id": "RE-C186",
+  "revision": 4,
+  "kind": "corrections after the C186 r4 review: guard preservation tests are bare raises, the population predicates compare observed rather than declared sets, and the finite identity set omits the predicate module",
+  "recorded_utc": "2026-11-08T09:18:49+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1872
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "corrections": [
+    {
+      "field": "guard preservation tests (tests/test_placed_terminal.py:3909-3952)",
+      "recorded": "two behavioural tests cover the new refusals",
+      "correct": "they assert a bare raise only: no before/after model, receiver, adopted-path or raw-file join; the committed fixture is a nested {'policies': {'X': 1}} value rather than the previously accepted numeric committed population, so a sibling parser rejection could satisfy the assertion; only one form is covered per guard",
+      "effect": "1873 supplies consumer refusals for BOTH schema 6 and schema 7 with a valid non-empty NUMERIC committed block, symmetric valid-source wrong-point cases, and exact immediate preservation plus legitimate acceptance"
+    },
+    {
+      "field": "exact population predicates",
+      "recorded": "checks.py compares model, receivers and files key by key",
+      "correct": "`boundary` only requires three non-empty containers; `pair_identical` compares the two OBSERVED key sets, so a field omitted on BOTH sides still passes; the declared 31-field, seven-receiver and expected watched-path sets are never asserted; `party_read_pairs` silently drops a final party boundary instead of naming a missing successor, and no command/index continuity join detects an intervening missing boundary",
+      "effect": "1873 asserts the declared populations exactly, names a final or missing boundary, and adds a command/index continuity join"
+    },
+    {
+      "field": "malformed artifacts and successor guards",
+      "recorded": "named failures replace verifier crashes",
+      "correct": "some successors are accessed before the boundary guard, manifest JSON is parsed directly, and unexpected malformed artifacts still funnel into `verifier_raised`",
+      "effect": "1873 validates boundaries before every successor access and reports malformed artifacts as named failures"
+    },
+    {
+      "field": "finite identity and control set",
+      "recorded": "47 pins per side, both sinks pinned, sink identities asserted",
+      "correct": "`pins.HARNESS` omits the imported `checks.py`, so the decisive predicates are outside the declared executable identity; the writer guard check omits the identity-first positive-control event; reader bindings use `all(values)` instead of expecting exactly seven named keys; environment checks require meanings/state labels but do not compare the actual configured values; `READER_FAULT_AT` is not asserted against the consumed call; and provenance rests on `pins_stable` booleans and group counts rather than raw pre/post map equality",
+      "effect": "1873 adds `checks.py` to both-stage pins, asserts the exact seven-key binding set and the positive control, compares raw pre/post maps and the actual control values"
+    }
+  ],
+  "limits": [
+    "Corrections and a harness/contract scope for 1873; no capability claim changes. The reviewer's independent equality check confirms the retained runs, and does not substitute for the missing assertions."
+  ],
+  "desktop_required": false
+}

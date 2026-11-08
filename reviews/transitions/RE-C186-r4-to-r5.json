@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C186-r4-to-r5",
+  "cycle_id": "RE-C186",
+  "next_cycle": "RE-C186",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 4,
+  "next_revision": 5,
+  "baseline_iteration": 1864,
+  "old_review_baseline": 1870,
+  "review_baseline": 1872,
+  "old_review_budget": 2,
+  "review_budget": 2,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1865,
+    1866,
+    1867,
+    1868,
+    1869,
+    1870,
+    1871,
+    1872
+  ],
+  "cycle_started_iterations": 8,
+  "remaining_ceiling_starts": 2,
+  "iteration_range": [
+    1865,
+    1872
+  ],
+  "outcomes": {
+    "1865": "completed",
+    "1866": "completed",
+    "1867": "completed",
+    "1868": "completed",
+    "1869": "completed",
+    "1870": "partial",
+    "1871": "completed",
+    "1872": "completed"
+  },
+  "old_interval_starts_consumed": 2,
+  "new_interval_starts_consumed": 0,
+  "next_iteration": 1873,
+  "review_after_iteration": 1874,
+  "review_path": "reviews/review-RE-C186-r4.md",
+  "review_sha256": "ca69725367ecf515149f5d6b04b0fbad1f7da83758f42f682b142959cfe44707",
+  "disposition_path": "reviews/archive/RE-C186/revision4-closure.json",
+  "disposition_sha256": "3823b6e0fd3d018c4bc86eb2f805690603f33583bf405aa7317c2f73644e173b",
+  "recovery_path": "reviews/transitions/RE-C186-r4-to-r5.pre-revision.json",
+  "audit_path": "reviews/archive/RE-C186/reviewer-verification-r4.json",
+  "preservation_path": "reviews/archive/RE-C186/revision4-preservation-verification.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C186/task-plan-r4.md",
+      "sha256": "f5b00a248daafb77d1c3184005e14a36b6e5e724e63beed947414b15422c538c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C186/iteration-reports-before-r5.md",
+      "sha256": "2bf7ee5ba927495d749386a674816199930654cda931fdb29be128537677d0d5"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C186/revision4-closure.json",
+      "sha256": "3823b6e0fd3d018c4bc86eb2f805690603f33583bf405aa7317c2f73644e173b"
+    }
+  ],
+  "owner_snapshot_archives": [
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C186/global-plan-before-r5.md",
+      "sha256": "aa1323fb4f7459fe4be04a774b23f2e0c627460eae615b2cdb4b379abe81fc4c"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C186/user-actions-before-r5.md",
+      "sha256": "9e9f00eb875a9ad70cbc3b6009f092f3d80b0424d7fec722512258a65b69803c"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "reporter_inputs_path": null,
+  "recommended_state_alignment": {
+    "iteration": 1872,
+    "cycle_id": "RE-C186",
+    "revision": 5,
+    "milestone": "G4",
+    "N": 2,
+    "review_baseline": 1872,
+    "cycle_starts": 8,
+    "interval_starts": 0,
+    "next_iteration": 1873,
+    "review_by_iteration": 1874,
+    "retain": "1870 PARTIAL; all eight starts/canonical reports/history/lessons/close records/corrections; mode/STOP/pause/owner/roles unchanged",
+    "compact_next": "RE-C186 r5/G4/N2; baseline1864/review1872; cycle8/10; interval0/2; next1873/review by1874; BACKGROUND ONLY. Finish both-form guard preservation and exact observing/control contracts in the joined consumer; see reviews/review-RE-C186-r4.md. At10 starts honest closure/reselection only.",
+    "factual_correction": "Retained canonical1872 PIDs writer12196/reader15216, not assignment5160/20860. Raw immediate refusal/three read pairs equal and all47 declared pins current;48/48 does not assert exact key populations/malformed/complete control/guard-preservation requirements. Move long NEXT measurements to factual section without losing content.",
+    "apply": "Parent verifies authentic bridge execution, verify-revision, default-owned STATE/NEXT alignment, then revise. No activate/verify-transition/reporting."
+  },
+  "group_verdicts": {
+    "1": "supported for the bounded current return/known-roster Save/Load/distinct offered continuation",
+    "2": "partial: both-form full guard refusal/preservation and discriminating valid numeric committed population coverage missing",
+    "3": "supported for two exercised recovery edges and actual retained immediate read/refusal pairs, not general atomicity",
+    "4": "partial: exact declared/continuity/malformed observing predicates, checks.py pin and full configured control assertions missing"
+  },
+  "unresolved_dependency": "Reachable exact consumer guard/preservation and retained observing/control contracts, detailed in review; same outcome, two ceiling starts remain.",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED",
+  "modified_paths": [
+    "reviews/review-RE-C186-r4.md",
+    "AUTONOMOUS_RE_TASK_PLAN.md",
+    "AUTONOMOUS_RE_REPORTS.md",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+    "AUTONOMOUS_RE_USER_ACTIONS.md",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+    "reviews/archive/RE-C186/task-plan-r4.md",
+    "reviews/archive/RE-C186/iteration-reports-before-r5.md",
+    "reviews/archive/RE-C186/global-plan-before-r5.md",
+    "reviews/archive/RE-C186/user-actions-before-r5.md",
+    "reviews/archive/RE-C186/reviewer-verification-r4.json",
+    "reviews/archive/RE-C186/revision4-closure.json",
+    "reviews/transitions/RE-C186-r4-to-r5.pre-revision.json",
+    "reviews/archive/RE-C186/revision4-preservation-verification.json",
+    "reviews/transitions/RE-C186-r4-to-r5.json"
+  ],
+  "intentionally_unchanged": [
+    "AUTONOMOUS_RE_STATE.md",
+    "reviews/workflow-status.json",
+    "AUTONOMOUS_RE_LOOP.md",
+    "replay/placed_session.py",
+    "replay/placed_checkpoint.py",
+    "replay/README.md",
+    "tests/test_placed_terminal.py"
+  ],
+  "verification": {
+    "archives_verbatim": true,
+    "canonical_blocks_byte_identical": true,
+    "all_original_acceptance_groups_verbatim": true,
+    "history_suffix_byte_identical": true,
+    "protected_owner_and_product_files_unchanged": true,
+    "runtime_tests_builds_game_or_delegation_run": false
+  },
+  "next_plan_sha256": "8542987e851268f7ac98bcbb739c7fc3cc4aa08c1c5e1371fa0661fbb883b3b1",
+  "global_plan_sha256": "e1594d43168a705ba05bd1df66774fad15ce24b5e557ce1f55e621d83e0b5ff1",
+  "user_actions_sha256": "95b7658a3a34c9210f66d525d97a07eaca4ba2c29f81a09350fa174724ac3721",
+  "reports_sha256": "85079433ec98d1a63f9afd1c21f643886cdb29e2bc7f561863dc935934376e56",
+  "recorded_utc": "2026-11-08T09:18:00.362367+00:00"
+}

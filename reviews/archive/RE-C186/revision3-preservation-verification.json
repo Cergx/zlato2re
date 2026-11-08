@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-11-08T08:56:04.604180+00:00",
+  "cycle_id": "RE-C186",
+  "from_revision": 3,
+  "to_revision": 4,
+  "preserved_iterations": [
+    1865,
+    1866,
+    1867,
+    1868,
+    1869,
+    1870
+  ],
+  "outcomes": {
+    "1865": "completed",
+    "1866": "completed",
+    "1867": "completed",
+    "1868": "completed",
+    "1869": "completed",
+    "1870": "partial"
+  },
+  "canonical_blocks_byte_identical": true,
+  "canonical_blocks_sha256": "a57bfdc50f9cac447a7f5cef3d51c67725f7b64b15ae786c8a15cab42ede8045",
+  "original_acceptance_section_byte_identical": true,
+  "acceptance_section_sha256": "585c8c266f76759e3df864d825a8dc5f69a0af775f6b7ae799c20854f3e43b5a",
+  "prior_history_suffix_byte_identical": true,
+  "prior_history_sha256": "4d66b5f6ced314dabf746bec8e347ec8cb7ee892833f9e23e172423e05ae2f14",
+  "owner_preimages_archived_verbatim": true,
+  "intentionally_unchanged_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "db768b2b3166e4d286bd0cbe0b4dd05ecf4209cc1faa71ad89b9a964b8581843",
+    "reviews/workflow-status.json": "74a46e54ad4c2dc2a4bd38f6e0bde51517be91acffe51d4b412a20ba35a1750c",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "4c6f03dcb9b5119cef16ee411cdce7a10007f572f5fcec7e32947d4bf53b7600",
+    "replay/placed_session.py": "045f50c0d2102ce42e710380b19e848b0bd0260aedd818c7704bc11cb76f6020",
+    "replay/placed_checkpoint.py": "7cff6fc783ff8c71179962ccf3920f385665b50a40926e3ed2e27a3b37b63e42",
+    "replay/README.md": "89a4e8c040d5aba4ba56c31db33189583a440677d5b837c86d11c8fc6b48696f",
+    "tests/test_placed_terminal.py": "e4a4686a823efaa977eea57b2f768bd69a8198cfdbbd2f00c970fec086c8d237"
+  },
+  "runtime_tests_builds_game_or_agents_run": false,
+  "workflow_status_observed": "review_pending"
+}

@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "kind": "superseded_plan_revision",
+  "cycle_id": "RE-C186",
+  "superseded_revision": 3,
+  "successor_revision": 4,
+  "status": "superseded",
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1864,
+  "old_review_baseline": 1869,
+  "review_baseline": 1870,
+  "old_review_budget": 1,
+  "review_budget": 2,
+  "preserved_iterations": [
+    1865,
+    1866,
+    1867,
+    1868,
+    1869,
+    1870
+  ],
+  "iteration_range": [
+    1865,
+    1870
+  ],
+  "outcomes": {
+    "1865": "completed",
+    "1866": "completed",
+    "1867": "completed",
+    "1868": "completed",
+    "1869": "completed",
+    "1870": "partial"
+  },
+  "cycle_started_iterations": 6,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 4,
+  "old_interval_starts_consumed": 1,
+  "review_path": "reviews/review-RE-C186-r3.md",
+  "audit_path": "reviews/archive/RE-C186/reviewer-verification-r3.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C186/task-plan-r3.md",
+      "sha256": "b12b2391e4f9397f0e42b9a0d26c2745792c8343240e02d4d56964c1d281d99c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C186/iteration-reports-before-r4.md",
+      "sha256": "e9bb86c48a26b9b6d74ce57d733134a6a4c4d990aab69c378a562077bd23719a"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C186/global-plan-before-r4.md",
+      "sha256": "ea70467183a46eef86a455a2120e1e897dc36c128ecff39d916a9fc6318d9434"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C186/user-actions-before-r4.md",
+      "sha256": "fa282b48af48661048e54d1bf21cda3091a15d3914fc2ee09228d924f9206e0d"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Two product session-boundary guards delivered; original contract migration and observing writer/distinct-reader integration remain reachable without new native input. Two dependent consumer starts1871/1872; all original groups unchanged.",
+  "recorded_utc": "2026-11-08T08:53:56.630529+00:00"
+}

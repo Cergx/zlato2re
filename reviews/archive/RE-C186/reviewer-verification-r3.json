@@ -1,0 +1,395 @@
+{
+  "schema": 1,
+  "kind": "read_only_specialist_artifact_audit",
+  "recorded_utc": "2026-11-08T08:53:56.620473+00:00",
+  "cycle_id": "RE-C186",
+  "revision": 3,
+  "runtime_or_tests_run": false,
+  "workflow_status_command": "review_pending",
+  "preserved_iterations": [
+    1865,
+    1866,
+    1867,
+    1868,
+    1869,
+    1870
+  ],
+  "outcomes": {
+    "1865": "completed",
+    "1866": "completed",
+    "1867": "completed",
+    "1868": "completed",
+    "1869": "completed",
+    "1870": "partial"
+  },
+  "party_pair_audit": [
+    {
+      "iteration": 1868,
+      "stage": "writer",
+      "manifest_pid": 3740,
+      "boundaries": 23,
+      "model_keys": [
+        "allow_journey",
+        "area_key",
+        "checkpoint_path",
+        "closed_view",
+        "committed",
+        "delivery",
+        "entry_point",
+        "identity",
+        "invocation_identity",
+        "last_clear_header",
+        "last_reply",
+        "level",
+        "live_item_counts",
+        "owner",
+        "party",
+        "party_result",
+        "policy_result",
+        "policy_state",
+        "presentation",
+        "published",
+        "quest_requests",
+        "resumed",
+        "save_counts",
+        "save_rows",
+        "script_owners",
+        "seed",
+        "session_inputs",
+        "session_values",
+        "target",
+        "trade_preview",
+        "view"
+      ],
+      "receiver_keys": [
+        "checkpoint",
+        "delivery",
+        "owner",
+        "party",
+        "policy_state",
+        "presentation",
+        "session"
+      ],
+      "party_pairs": [
+        {
+          "before": 21,
+          "after": 22,
+          "model_equal": true,
+          "receivers_equal": true,
+          "files_equal": true
+        }
+      ],
+      "proof_sha256": "18ad5c0f42c4d43c68823c2687686abec4128d89a9f2938502bb989f948a9ab8",
+      "manifest_sha256": "b15037f3e780fde4807e4af52d7873888cf60d729bd82e8ad94186e4f31d57a1"
+    },
+    {
+      "iteration": 1868,
+      "stage": "reader",
+      "manifest_pid": 4252,
+      "boundaries": 8,
+      "model_keys": [
+        "allow_journey",
+        "area_key",
+        "checkpoint_path",
+        "closed_view",
+        "committed",
+        "delivery",
+        "entry_point",
+        "identity",
+        "invocation_identity",
+        "last_clear_header",
+        "last_reply",
+        "level",
+        "live_item_counts",
+        "owner",
+        "party",
+        "party_result",
+        "policy_result",
+        "policy_state",
+        "presentation",
+        "published",
+        "quest_requests",
+        "resumed",
+        "save_counts",
+        "save_rows",
+        "script_owners",
+        "seed",
+        "session_inputs",
+        "session_values",
+        "target",
+        "trade_preview",
+        "view"
+      ],
+      "receiver_keys": [
+        "checkpoint",
+        "delivery",
+        "owner",
+        "party",
+        "policy_state",
+        "presentation",
+        "session"
+      ],
+      "party_pairs": [
+        {
+          "before": 1,
+          "after": 2,
+          "model_equal": true,
+          "receivers_equal": true,
+          "files_equal": true
+        },
+        {
+          "before": 6,
+          "after": 7,
+          "model_equal": true,
+          "receivers_equal": true,
+          "files_equal": true
+        }
+      ],
+      "proof_sha256": "a46fc92f9a6caeaa5ac60905e7278be3d2b6f1d06487ab57b8456bc087077987",
+      "manifest_sha256": "b2c988ab09a54eb007925231b3ff0c172dc35b13bf9a469626a0776377416000"
+    },
+    {
+      "iteration": 1869,
+      "stage": "writer",
+      "manifest_pid": 5184,
+      "boundaries": 24,
+      "model_keys": [
+        "allow_journey",
+        "area_key",
+        "checkpoint_path",
+        "closed_view",
+        "committed",
+        "delivery",
+        "entry_point",
+        "identity",
+        "invocation_identity",
+        "last_clear_header",
+        "last_reply",
+        "level",
+        "live_item_counts",
+        "owner",
+        "party",
+        "party_result",
+        "policy_result",
+        "policy_state",
+        "presentation",
+        "published",
+        "quest_requests",
+        "resumed",
+        "save_counts",
+        "save_rows",
+        "script_owners",
+        "seed",
+        "session_inputs",
+        "session_values",
+        "target",
+        "trade_preview",
+        "view"
+      ],
+      "receiver_keys": [
+        "checkpoint",
+        "delivery",
+        "owner",
+        "party",
+        "policy_state",
+        "presentation",
+        "session"
+      ],
+      "party_pairs": [
+        {
+          "before": 22,
+          "after": 23,
+          "model_equal": true,
+          "receivers_equal": true,
+          "files_equal": true
+        }
+      ],
+      "proof_sha256": "b86e4d49dadb73f36f30b95ad6417a773495144e9b74158d9f3ed3b5c4f7b5cb",
+      "manifest_sha256": "35811ab2c25b126fce77fc60db73711deeb00384e8721adaad0c5a36deee35ef"
+    },
+    {
+      "iteration": 1869,
+      "stage": "reader",
+      "manifest_pid": 10444,
+      "boundaries": 9,
+      "model_keys": [
+        "allow_journey",
+        "area_key",
+        "checkpoint_path",
+        "closed_view",
+        "committed",
+        "delivery",
+        "entry_point",
+        "identity",
+        "invocation_identity",
+        "last_clear_header",
+        "last_reply",
+        "level",
+        "live_item_counts",
+        "owner",
+        "party",
+        "party_result",
+        "policy_result",
+        "policy_state",
+        "presentation",
+        "published",
+        "quest_requests",
+        "resumed",
+        "save_counts",
+        "save_rows",
+        "script_owners",
+        "seed",
+        "session_inputs",
+        "session_values",
+        "target",
+        "trade_preview",
+        "view"
+      ],
+      "receiver_keys": [
+        "checkpoint",
+        "delivery",
+        "owner",
+        "party",
+        "policy_state",
+        "presentation",
+        "session"
+      ],
+      "party_pairs": [
+        {
+          "before": 1,
+          "after": 2,
+          "model_equal": true,
+          "receivers_equal": true,
+          "files_equal": true
+        },
+        {
+          "before": 7,
+          "after": 8,
+          "model_equal": true,
+          "receivers_equal": true,
+          "files_equal": true
+        }
+      ],
+      "proof_sha256": "eab87595ed0b11a3611ca532633df9023352a97b57da3b98398b7d452efc5a06",
+      "manifest_sha256": "dc68d620060bf5b89506e3fc22bfa47537d352478ef47602a347ca1e97d1de4e"
+    }
+  ],
+  "retained_mutation_audit": [
+    {
+      "name": "fault_targets_the_existing_document",
+      "failed": [
+        "the_faulted_target_differs_from_the_last_adopted_one",
+        "two_returned_documents_are_schema_7_and_byte_distinct",
+        "the_documents_carry_the_changed_order",
+        "the_refused_target_write_created_no_file",
+        "the_other_accepted_document_kept_its_bytes"
+      ],
+      "count": 5,
+      "summary_matches": true,
+      "retained_sha256": {
+        "proof.jsonl": "ef1d35a56c0f00990df4342594bccb6aee1aa52823f7f73a8d791682a5dd44f0",
+        "proof-reader.jsonl": "b84463b73abe8fe282593eca5c1e9c10421f3f88d01de72dcdb14333dae35001",
+        "manifest.json": "ee37fb15186c730ff7d202f69f5802ed248fb61460030295f1fc70ab9a706a3f",
+        "reader-manifest.json": "c32486f5acd1acb5df195d38e83c22e7abc4bf8088b73ade131c27a1fa518db7",
+        "child.out": "6e23851a5380a978e68896137e33b113b8f1988e75773b461363d1b5440d9b06",
+        "reader.out": "8f98c23d298b42a6aee29a93aaa29bf072129d99fd9f981f3d1dd6d2bc50fda6",
+        "stdin.txt": "0c3cafaa3dac36dfbf98b60578dbdb6f263bae8649a780a4c32b208d0fc965af",
+        "stdin-reader.txt": "c194f039efe30e5b425f04331759577b5d06f92dfd56c0f3bc3cc33fa6ff9c91",
+        "verify.json": "c8ed7824f9fdff0a4dea9df9dcbb595b004d3802e0ccd68aa9b78253b0f9669b"
+      }
+    },
+    {
+      "name": "the_load_fault_never_fires",
+      "failed": [
+        "the_fault_reached_the_consumed_returned_decode",
+        "the_only_reader_refusal_is_the_load_fault",
+        "the_refused_load_changed_nothing",
+        "the_only_refusals_are_the_two_injected_faults"
+      ],
+      "count": 4,
+      "summary_matches": true,
+      "retained_sha256": {
+        "proof.jsonl": "1e212715154ec1fbb61587582b3ffe279a6e37a59b999efc99c18e791b0d7d17",
+        "proof-reader.jsonl": "0787785757ed323df8cee9c89c05d01457979568c7af50503a019717a43c4f1f",
+        "manifest.json": "0c9fd6a112fcaa2c38ffa9d3a3b65353755ed18e590998c0ab2f5731b62a0ebd",
+        "reader-manifest.json": "4222c2e232a68be7e88ad9cb48879eca4e67f8efe1d681128fa18cade66a943e",
+        "child.out": "f2b4938afbb72f904dbbaca566e859f37604ce434ae2f0850cd58e4854b20714",
+        "reader.out": "c4d56f876a7fdc2ca65af5cee85105cd0a1891f3fcaaf709f5b072d350e72ad6",
+        "stdin.txt": "f1fafbdff836dc0ebe56f33397d13fed55216e48bc7b6bcf90de66a36e237bba",
+        "stdin-reader.txt": "a0b15ef8beddcefe38cd04e153b6c44d28422f6f965f5442bbd79d2d5cd5bd9a",
+        "verify.json": "8bf2500d05522d2aa0a3fde4364124d3cb9328073c5fe04a5bf5ef771f52e64f"
+      }
+    },
+    {
+      "name": "fault_does_not_restore_the_binding",
+      "failed": [
+        "the_fault_hit_a_named_NEW_target"
+      ],
+      "count": 1,
+      "summary_matches": true,
+      "retained_sha256": {
+        "proof.jsonl": "76d895003a3fdbe5e7b132c709f7c58065716c77d2b55c34294727c1e6b5ccee",
+        "proof-reader.jsonl": "481b72b3d4f8f4930eef7c4d3957f4473d7d7886add3775d1e7ba802b4b63e37",
+        "manifest.json": "b46d80f6ecc6248c3317f6632bf4a7f24cebc5ac4f847e7273c3ebc31b0b17e8",
+        "reader-manifest.json": "8da87914c6125672648d62e5d70ac31693ee6bc69d5093ede7e6e3fcf9803770",
+        "child.out": "a8875b5b944a92da09c0e0212e1d5577724fa4461f33cda65656f1fb8af05ee9",
+        "reader.out": "2224a8e1bed0a5ff964ae5b31a7a94b1a17d16cb83c499de5504f591233d6710",
+        "stdin.txt": "e27df7ec68d37a4167e968c828e1ca1f1dda2d65f09f3b50a61627017206ac1e",
+        "stdin-reader.txt": "91b6d029633ee1600bbdb58dcdce9ff39b366f93f3e1fa28698858b56118bf36",
+        "verify.json": "c0ebe8f37301c0a8884cd22dd2c1ce46748fbfc5e29ba540658de7c5b03e46c0"
+      }
+    },
+    {
+      "name": "the_load_does_not_install_the_orders",
+      "failed": [
+        "the_passive_pre_open_state_is_the_installed_return",
+        "the_identical_retry_installed_the_document"
+      ],
+      "count": 2,
+      "summary_matches": true,
+      "retained_sha256": {
+        "proof.jsonl": "9e4f85fcae4c8d03aef1d16f937026ae842daab6a75a0b5baa59622894c361f9",
+        "proof-reader.jsonl": "b15c3bb7e4290e597f5c6e4c38439ec1df1f364033f506bdac75f1cd63eb0440",
+        "manifest.json": "ed517528194425b8e86f02fd5f902d4d191e794ade273a345d038a4cd998d33e",
+        "reader-manifest.json": "ffb3d06c3f553075c0ad31a2130bd3809f20f739b188f2479108b314452ba9cd",
+        "child.out": "1ba9d7923071e5e82e24f466f5f7b1434b0e709e572d26b01f2e698325d3a9f9",
+        "reader.out": "aa16347dc89261c170473ffc3f6804db74c1aea1583bf7a64fc55b2823d9e943",
+        "stdin.txt": "14b3a80df1ac0e959e3c0549336385b0b7a2cebfa8cfacedf044b35f35e4d644",
+        "stdin-reader.txt": "5f46eb58ddfd52904e9c0e601172e445411b2970bd0c400d16f9fdd7647d93d1",
+        "verify.json": "1346c2d19fd5199aabfd5540e1acc5635bd8ca75388ef4deb3a6703e62f0db48"
+      }
+    },
+    {
+      "name": "snapshot_reuses_the_first_result",
+      "failed": [
+        "the_two_writer_snapshots_are_independently_taken",
+        "the_reader_has_its_own_fresh_pins"
+      ],
+      "count": 2,
+      "summary_matches": true,
+      "retained_sha256": {
+        "proof.jsonl": "a29cebfcfbb3f145482dff83735d2e87f9097a132e2664f9a1ca2c96bd2a0766",
+        "proof-reader.jsonl": "eba4c594b272621a0f8c4b3dc3c1c0f8982ba315e1c79f2d2bbdf960268b63b2",
+        "manifest.json": "36410f01fca004aaeb38aee8183d2349ae9ea01209922470b046609bb2bbd814",
+        "reader-manifest.json": "ebdc241b11550bd2b695c863a6a4e1eb5b78fe9fb426a8affda618bdde41230b",
+        "child.out": "9f58b9b018157b63ab3c8a2978a344fdd72fe214509381653264097fe449afa4",
+        "reader.out": "ee726ab75ced1b72ffca4ded61fdefedc6ade4c3e066ca769dc3fba65042173d",
+        "stdin.txt": "ceb15d39efe8d2c18a125817ab3160bf949e8fab474b620ac9a9e38427a1cf3a",
+        "stdin-reader.txt": "b44694b673ea7af939cd81b13c4000fcb39161a58e21a26c3dd340c882a64064",
+        "verify.json": "b8b325499b1240a0a6a77c14f8e52a4c3b6ade2fbf566be25399b1c8040dafad"
+      }
+    }
+  ],
+  "source_findings": {
+    "point_binding": "PlacedSession.resume calls _require_ordered_point before either ordered installation; lower-level encoders do not independently enforce all session restrictions",
+    "committed": "_checkpoint_profile refuses nonempty committed; both ordered decoders refuse it",
+    "new_regressions": "Existing five ordered tests do not exercise valid-source wrong-profile context or nonempty committed refusal",
+    "provenance": "reader snapshot omits resources; actual sink absent from pins; controls ATOMIC_FAULT_TARGET/READER_FAULT_AT absent from ENV_MEANINGS"
+  },
+  "limits": [
+    "1870 reproduction reported in evidence/writeup; no raw transcript in assigned run directory",
+    "Earlier acceptance remains limited to observed route/two recovery edges",
+    "No product execution or test execution by reviewer",
+    "No full-cycle acceptance"
+  ]
+}
