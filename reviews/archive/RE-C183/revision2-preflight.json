@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C183",
+  "revision": 2,
+  "canonical_reports_and_starts_byte_identical": true,
+  "history_prior_bytes_preserved": true,
+  "original_four_acceptance_groups_byte_identical": true,
+  "archive_hashes_verified": true,
+  "preserved_iterations": [
+    1851,
+    1852
+  ],
+  "unchanged_surfaces": {
+    "AUTONOMOUS_RE_STATE.md": "f57b8e38415a3befa071286f8ed0c915d9a9755e1208567b95b2ed0f176769e9",
+    "reviews/workflow-status.json": "b7ce872c867924b7e377eb6c72b71090dc5fbb4a5f9a7af15a39b76aa3c259c4",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "036efceee8c7fd39ae76e4042fddf6cf96eacafe11acd799e2cb3b0627e82dfe",
+    "evidence/product-iteration-1851.json": "0c2a07b26ce13a4c6ed4e02d18fe0143bca18b3890e87d6835327e04fd7cb11d",
+    "evidence/product-iteration-1852.json": "32231402c0c6c6e4598bc83f4ee138103a6cd2b5d266b060f5ec788d7e6c1cd8",
+    "replay/placed_terminal.py": "3439c1791b93b3a53de5ffb4a921da6429c46d05fb65613df3664868bef5653b"
+  },
+  "plan_metadata": {
+    "cycle_id": "RE-C183",
+    "revision": 2,
+    "status": "active",
+    "type": "bounded paged browsing of the current trade resource in ordinary placed terminal",
+    "global_milestone": "G6",
+    "baseline_iteration": 1850,
+    "review_baseline": 1852,
+    "N": 2,
+    "latest_review": "reviews/review-RE-C183-r1.md"
+  },
+  "report_metadata": {
+    "cycle_id": "RE-C183",
+    "revision": 2,
+    "review_baseline": 1852,
+    "N": 2
+  },
+  "audit_path": "reviews/archive/RE-C183/reviewer-verification-r1.json",
+  "audit_sha256": "46a85faefc2ae50f9f3600f0ceaaf3e2b9cb3821b6d2ecb341b7fd2028b72653",
+  "scope": "Owned workflow-plan metadata and retained-artifact verification only; no tests/build/product/native/desktop run",
+  "recorded_utc": "2026-11-08T03:35:21.240524+00:00"
+}

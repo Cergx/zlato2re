@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "kind": "reviewer_read_only_revision_integrity",
+  "cycle_id": "RE-C183",
+  "revision": 3,
+  "checks": {
+    "same_cycle_revision3": true,
+    "budget_and_baseline": true,
+    "reports_metadata_matches": true,
+    "all_three_starts_and_reports_preserved": true,
+    "canonical_start_report_tail_byte_identical": true,
+    "four_acceptance_groups_unchanged": true,
+    "archive_snapshots_verbatim": true,
+    "history_old_bytes_preserved_suffix": true,
+    "state_status_loop_unchanged": true,
+    "review_cycle_open": true,
+    "no_reporter_inputs_created": true,
+    "all_independent_page_joins": true,
+    "all_independent_detail_joins": true,
+    "all_read_pairs_equal": true,
+    "all40_current_pins_match": true
+  },
+  "scope": "archive/hash/accounting/docs integrity only; no product/test/desktop execution",
+  "recorded_utc": "2026-11-08T03:48:39.762093+00:00"
+}

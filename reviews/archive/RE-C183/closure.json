@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C183",
+  "final_revision": 3,
+  "status": "completed",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1850,
+  "review_baseline": 1853,
+  "review_budget": 1,
+  "iteration_range": [
+    1851,
+    1854
+  ],
+  "cycle_started_iterations": 4,
+  "counted_iterations": 4,
+  "cycle_started_iteration_ids": [
+    1851,
+    1852,
+    1853,
+    1854
+  ],
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1854
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 6,
+  "durable_starts": [
+    {
+      "iteration": 1851,
+      "iteration_id": "Iteration1851",
+      "cycle_id": "RE-C183",
+      "started_utc": "2026-11-08T03:17:55.423123+00:00"
+    },
+    {
+      "iteration": 1852,
+      "iteration_id": "Iteration1852",
+      "cycle_id": "RE-C183",
+      "started_utc": "2026-11-08T03:24:42.682553+00:00"
+    },
+    {
+      "iteration": 1853,
+      "iteration_id": "Iteration1853",
+      "cycle_id": "RE-C183",
+      "started_utc": "2026-11-08T03:36:04.488579+00:00"
+    },
+    {
+      "iteration": 1854,
+      "iteration_id": "Iteration1854",
+      "cycle_id": "RE-C183",
+      "started_utc": "2026-11-08T03:49:18.819978+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1851,
+      "iteration_id": "Iteration1851",
+      "cycle_id": "RE-C183",
+      "outcome": "completed",
+      "body_sha256": "ce035fe76259efcf738ba2bf386de402e64c90f033e20ccd9037a085cbccf515"
+    },
+    {
+      "iteration": 1852,
+      "iteration_id": "Iteration1852",
+      "cycle_id": "RE-C183",
+      "outcome": "completed",
+      "body_sha256": "d3d41c81e4c0fae2b3fe265eff4f4e9f8602617961f4f9a378e76ce7d465bf00"
+    },
+    {
+      "iteration": 1853,
+      "iteration_id": "Iteration1853",
+      "cycle_id": "RE-C183",
+      "outcome": "completed",
+      "body_sha256": "71e75cc6882fac9c8c771ba835484d771d98e0a55175be27690552fe266c2f7f"
+    },
+    {
+      "iteration": 1854,
+      "iteration_id": "Iteration1854",
+      "cycle_id": "RE-C183",
+      "outcome": "completed",
+      "body_sha256": "9c798d19d33325dee0b8c7c6211a10f3e4dd9dcf84382b92aa7bdcdb97bc3783"
+    }
+  ],
+  "accepted_groups": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "partial_groups": [],
+  "unmet_groups": [],
+  "outcome": "Original20-row/21-page/trade-page stateless RESOURCE browsing with global identity, ordinary lifecycle, read-only refusal, reached after-content-before-output preparation fault and exact restored identical same-child retry; finite reproducibility and observing proof. PORT_ONLY, not commerce/native parity.",
+  "review_path": "reviews/review-RE-C183-r3.md",
+  "audit_path": "reviews/archive/RE-C183/reviewer-verification-r3.json",
+  "next_cycle": "RE-C184",
+  "canonical_pid": 8176,
+  "historical_corrections": [
+    "1851/1852 substituted50/9/page;1853 restores original20/21/trade-page. Preserve original reports verbatim.",
+    "1853 retained fault raised before preparation;1854 calls actual preparation first and retains content/digest witness before exact restoration/raise.",
+    "Raw child/control20325/22272 bytes;17679/19277 CRLF decoded characters. Verifier17453 is newline-normalized characters despite bytes label.",
+    "Launcher environment inherited, not independent child resolver telemetry; resource/save pins_after reuse cached digests.",
+    "Earlier empty-list mutation crashes/15 failures, not targeted healthy witness ablation."
+  ],
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED"
+}

@@ -1,0 +1,724 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C183",
+  "revision": 3,
+  "recorded_utc": "2026-11-08T03:58:23.336180+00:00",
+  "method": "Independent read-only source/artifact parsing, body reconstruction and fresh finite input hashes; no product/tests/build/RE/native/desktop run.",
+  "canonical_pid": 8176,
+  "exit": 0,
+  "stderr_bytes": 0,
+  "prepared_witness": {
+    "digest": "df6611597e4f6b65031758fdb7ea97c0b1d2a0d5f5650040b73ce8ee5e8e7626",
+    "first_row": "  [21] HLM_1_04_1\tref 262\tБронзовый шлем\t1,10,50,1,3",
+    "header": "Trade request from Торговец броней Межко (L2_1.P55_Korchma_Trader1) -> scripts\\inventory\\inv009_armor_trader.inv",
+    "hint": "  trade-page <n> shows another page of this preview (1..21); trade-row <n> shows one exact row by its GLOBAL 1-based source-order ordinal, which is the only selector because the technical id repeats (15 money rows share one).",
+    "last_row": "  [40] HLM_1_14_1\tref 284\tМетеоритный шлем\t18,28,50,1,3",
+    "line_count": 24,
+    "summary": "  rows: 417 in 21 pages of 20; page 2/21 shows rows 21..40"
+  },
+  "prepared_witness_digest_matches_reconstructed_page_two": true,
+  "page_body_joins": 7,
+  "row_joins": 134,
+  "detail_description_joins": 3,
+  "control_full_body_comparisons": true,
+  "boundaries": 21,
+  "declared_model_fields": [
+    "allow_journey",
+    "area_key",
+    "checkpoint_path",
+    "closed_view",
+    "committed",
+    "delivery",
+    "entry_point",
+    "identity",
+    "invocation_identity",
+    "last_clear_header",
+    "last_reply",
+    "level",
+    "live_item_counts",
+    "owner",
+    "party",
+    "party_result",
+    "policy_result",
+    "policy_state",
+    "presentation",
+    "published",
+    "quest_requests",
+    "resumed",
+    "save_counts",
+    "save_rows",
+    "script_owners",
+    "seed",
+    "session_inputs",
+    "session_values",
+    "target",
+    "trade_preview",
+    "view"
+  ],
+  "receiver_count": 7,
+  "path_keyed_file_count": 11,
+  "immediate_read_pairs": [
+    {
+      "index": 2,
+      "command": "trade-page 1",
+      "model": true,
+      "receivers": true,
+      "files": true
+    },
+    {
+      "index": 3,
+      "command": "trade-page 2",
+      "model": true,
+      "receivers": true,
+      "files": true
+    },
+    {
+      "index": 4,
+      "command": "trade-page 21",
+      "model": true,
+      "receivers": true,
+      "files": true
+    },
+    {
+      "index": 5,
+      "command": "trade-row 2",
+      "model": true,
+      "receivers": true,
+      "files": true
+    },
+    {
+      "index": 6,
+      "command": "trade-row 417",
+      "model": true,
+      "receivers": true,
+      "files": true
+    },
+    {
+      "index": 7,
+      "command": "trade-page 0",
+      "model": true,
+      "receivers": true,
+      "files": true
+    },
+    {
+      "index": 8,
+      "command": "trade-page 22",
+      "model": true,
+      "receivers": true,
+      "files": true
+    },
+    {
+      "index": 9,
+      "command": "trade-page abc",
+      "model": true,
+      "receivers": true,
+      "files": true
+    },
+    {
+      "index": 11,
+      "command": "trade-page 1",
+      "model": true,
+      "receivers": true,
+      "files": true
+    },
+    {
+      "index": 13,
+      "command": "trade-page 1",
+      "model": true,
+      "receivers": true,
+      "files": true
+    },
+    {
+      "index": 16,
+      "command": "trade-page 2",
+      "model": true,
+      "receivers": true,
+      "files": true
+    },
+    {
+      "index": 17,
+      "command": "trade-page 2",
+      "model": true,
+      "receivers": true,
+      "files": true
+    },
+    {
+      "index": 18,
+      "command": "trade-page 21",
+      "model": true,
+      "receivers": true,
+      "files": true
+    },
+    {
+      "index": 19,
+      "command": "trade-row 417",
+      "model": true,
+      "receivers": true,
+      "files": true
+    }
+  ],
+  "publication_pair_changes": true,
+  "all_watched_file_boundaries_equal": true,
+  "canonical_guard_bindings": {
+    "bindings": {
+      "BlockInput": true,
+      "SendInput": true,
+      "SetCursorPos": true,
+      "SetForegroundWindow": true,
+      "SetWindowPos": true,
+      "keybd_event": true,
+      "mouse_event": true
+    },
+    "event": "sink_ready",
+    "guard_installed": true,
+    "guarded_count": 7,
+    "log": "C:\\re\\zlato2re\\runs\\iteration1854-c183-late\\desktop.jsonl",
+    "pid": 8176,
+    "project_root": "C:\\re\\zlato2re"
+  },
+  "identity_first_control": {
+    "error": "RuntimeError",
+    "event": "guarded_entry_control",
+    "identity_checked": true,
+    "pid": 8176,
+    "raised": true
+  },
+  "retained_verification": {
+    "passed": 39,
+    "failures": 0,
+    "failed": [],
+    "checks": [
+      {
+        "check": "numeric_exit_is_zero",
+        "passed": true,
+        "detail": "0"
+      },
+      {
+        "check": "child_stderr_is_empty",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "execution_metadata_retained",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "authoritative_and_pak_dirs_come_from_the_resolver",
+        "passed": true,
+        "detail": "{\"authoritative\": \"C:\\\\re\\\\zlato2game\", \"pak_dir\": \"C:\\\\re\\\\zlato2game\\\\Data\"}"
+      },
+      {
+        "check": "selected_save_is_the_unique_configured_rl_5_slot",
+        "passed": true,
+        "detail": "{\"name\": \"slot1.sav\", \"path\": \"C:\\\\re\\\\zlato2game\\\\Saves\\\\slot1.sav\", \"sha256\": \"a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c\", \"bytes\": 495544, \"why\": \"the unique configured slot whose BT_INFO area key is RL_5\"}"
+      },
+      {
+        "check": "finite_save_candidate_population_pinned",
+        "passed": true,
+        "detail": "candidates=10"
+      },
+      {
+        "check": "selected_save_pinned_by_path_and_hash",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "consumed_paks_pinned_by_resolved_path",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "producer_sources_pinned",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "finite_pin_population_and_stability",
+        "passed": true,
+        "detail": "{\"config\": 2, \"harness\": 6, \"packaged\": 4, \"producer\": 3, \"product\": 12, \"save_candidates\": 10, \"save_selected\": 1, \"sink\": 2}"
+      },
+      {
+        "check": "effective_env_and_unset_meaning_recorded",
+        "passed": true,
+        "detail": "{\"ZLATO2RE_HOST_CONFIG\": \"unset: the project default resolver applies\", \"ZLATO2RE_AUTHORITATIVE_ZLATO2\": \"unset: the project default resolver applies\", \"ZLATO2RE_PAK_DATA_DIR\": \"unset: the project default resolver applies\", \"ATOMIC_CONTROL_CASE\": \"unset: the project default resolver applies\", \"CLI_FILES\": \"unset: the project default resolver applies\"}"
+      },
+      {
+        "check": "save_population_and_checkpoint_are_watched",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "every_watched_save_is_present_at_every_boundary",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "save_bytes_are_identical_across_the_whole_run",
+        "passed": true,
+        "detail": "compared 21 boundaries"
+      },
+      {
+        "check": "child_sink_bound_inside_the_product_process",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "every_guarded_entry_is_the_sink_raiser",
+        "passed": true,
+        "detail": "{\"BlockInput\": true, \"SendInput\": true, \"SetCursorPos\": true, \"SetForegroundWindow\": true, \"SetWindowPos\": true, \"keybd_event\": true, \"mouse_event\": true}"
+      },
+      {
+        "check": "identity_first_guarded_control_fired",
+        "passed": true,
+        "detail": "{\"error\": \"RuntimeError\", \"event\": \"guarded_entry_control\", \"identity_checked\": true, \"pid\": 8176, \"raised\": true}"
+      },
+      {
+        "check": "desktop_log_holds_only_the_guarded_control",
+        "passed": true,
+        "detail": "lines=1"
+      },
+      {
+        "check": "every_command_has_a_boundary",
+        "passed": true,
+        "detail": "commands=['4293', 'trade-page 1', 'trade-page 2', 'trade-page 21', 'trade-row 2', 'trade-row 417', 'trade-page 0', 'trade-page 22', 'trade-page abc', 'open', 'trade-page 1', '2661', 'trade-page 1', 'open', '4293', 'trade-page 2', 'trade-page 2', 'trade-page 21', 'trade-row 417', 'quit', '<end>']"
+      },
+      {
+        "check": "every_page_and_row_command_changes_nothing",
+        "passed": true,
+        "detail": "[{\"c\": \"trade-page 1\", \"e\": true}, {\"c\": \"trade-page 2\", \"e\": true}, {\"c\": \"trade-page 21\", \"e\": true}, {\"c\": \"trade-row 2\", \"e\": true}, {\"c\": \"trade-row 417\", \"e\": true}, {\"c\": \"trade-page 0\", \"e\": true}, {\"c\": \"trade-page 22\", \"e\": true}, {\"c\": \"trade-page abc\", \"e\": true}, {\"c\": \"trade-page 1\", \"e\": true}, {\"c\": \"trade-page 1\", \"e\": true}, {\"c\": \"trade-page 2\", \"e\": true}, {\"c\": \"trade-page 2\", \"e\": true}, {\"c\": \"trade-page 21\", \"e\": true}, {\"c\": \"trade-row 417\", \"e\": true}]"
+      },
+      {
+        "check": "observer_detects_a_real_change",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "fault_refusal_observed_at_the_input_boundary",
+        "passed": true,
+        "detail": "the faulting page command changed nothing, observed at the input boundary"
+      },
+      {
+        "check": "identical_retry_is_the_next_trade_page_two",
+        "passed": true,
+        "detail": "commands around the fault: ['4293', 'trade-page 2', 'trade-page 2']"
+      },
+      {
+        "check": "two_publications_and_the_arming_point",
+        "passed": true,
+        "detail": "page prints do not count as publications"
+      },
+      {
+        "check": "fault_reached_page_two_of_the_current_preview",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "page_callable_restored_identically_before_the_raise",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "a_prepared_content_witness_exists_before_the_raise",
+        "passed": true,
+        "detail": "{\"line_count\": 24, \"first_row\": \"  [21] HLM_1_04_1\\tref 262\\tР‘СЂРѕРЅР·РѕРІС‹Р№ С€Р»РµРј\\t1,10,50,1,3\", \"last_row\": \"  [40] HLM_1_14_1\\tref 284\\tРњРµС‚РµРѕСЂРёС‚РЅС‹Р№ С€Р»РµРј\\t18,28,50,1,3\"}"
+      },
+      {
+        "check": "fault_refusal_named_once",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "every_page_block_is_present_in_order",
+        "passed": true,
+        "detail": "[[1, 1, 20, 20], [1, 1, 20, 20], [2, 21, 40, 20], [21, 401, 417, 17], [1, 1, 20, 20], [2, 21, 40, 20], [21, 401, 417, 17]]"
+      },
+      {
+        "check": "no_page_exceeds_twenty_rows",
+        "passed": true,
+        "detail": "max rows per page=20"
+      },
+      {
+        "check": "final_page_is_21_and_covers_401_to_417",
+        "passed": true,
+        "detail": "{\"page\": 21, \"pages\": 21, \"first\": 401, \"last\": 417, \"body\": \"Trade request from \\u0422\\u043e\\u0440\\u0433\\u043e\\u0432\\u0435\\u0446 \\u0431\\u0440\\u043e\\u043d\\u0435\\u0439 \\u041c\\u0435\\u0436\\u043a\\u043e (L2_1.P55_Korchma_Trader1) -> scripts\\\\inventory\\\\inv009_armor_trader.inv\\n  PORT_ONLY read-only inventory RESOURCE: not merchant identity, owned/current stock, a price or a quantity; numeric tuples are raw.\\n  rows: 417 in 21 pages of 20; page 21/21 shows rows 401..417\\n  [401] RCP_1_0_281\\tref 1391\\t\\u041a\\u0443\\u0437\\u043d\\u0435\\u0447\\u043d\\u044b\\u0439 \\u0440\\u0435\\u0446\\u0435\\u043f\\u0442 \\\"\\u0423\\u043d\\u0438\\u043a\\u0430\\u043b\\u044c\\u043d\\u0430\\u044f \\u043f\\u043b\\u0430\\u0442\\u0438\\u043d\\u043e\\u0432\\u0430\\u044f \\u043f\\u0430\\u043b\\u0438\\u0446\\u0430\\\"\\t1,100,1,1,1\\n  [402] RCP_1_0_282\\tref 1392\\t\\u041a\\u0443\\u0437\\u043d\\u0435\\u0447\\u043d\\u044b\\u0439 \\u0440\\u0435\\u0446\\u0435\\u043f\\u0442 \\\"\\u041f\\u0440\\u043e\\u043a\\u043b\\u044f\\u0442\\u0430\\u044f \\u043f\\u043b\\u0430\\u0442\\u0438\\u043d\\u043e\\u0432\\u0430\\u044f \\u043f\\u0430\\u043b\\u0438\\u0446\\u0430\\\"\\t1,100,1,1,1\\n  [403] MAT_1_1_1\\tref 422\\t\\u041a\\u0430\\u043c\\u0435\\u043d\\u044c\\t1,100,10,1,6\\n  [404] MAT_1_2_1\\tref 423\\t\\u0416\\u0435\\u043b\\u0435\\u0437\\u043d\\u0430\\u044f \\u0440\\u0443\\u0434\\u0430\\t1,100,10,1,6\\n  [405] MAT_1_3_1\\tref 424\\t\\u041a\\u0443\\u0441\\u043a\\u0438 \\u0434\\u0435\\u0440\\u0435\\u0432\\u0430\\t1,100,10,1,6\\n  [406] MAT_1_4_1\\tref 425\\t\\u0411\\u0440\\u043e\\u043d\\u0437\\u043e\\u0432\\u044b\\u0435 \\u0441\\u043b\\u0438\\u0442\\u043a\\u0438\\t1,100,10,1,6\\n  [407] MAT_1_5_1\\tref 426\\t\\u0421\\u0435\\u0440\\u0435\\u0431\\u0440\\u044f\\u043d\\u044b\\u0435 \\u0441\\u043b\\u0438\\u0442\\u043a\\u0438\\t1,100,10,1,6\\n  [408] MAT_1_6_1\\tref 427\\t\\u0417\\u043e\\u043b\\u043e\\u0442\\u044b\\u0435 \\u0441\\u043b\\u0438\\u0442\\u043a\\u0438\\t1,100,10,1,6\\n  [409] MAT_1_7_1\\tref 428\\t\\u041a\\u0443\\u0441\\u043a\\u0438 \\u043a\\u0440\\u043e\\u0432\\u0430\\u0432\\u043e\\u0433\\u043e \\u043c\\u0435\\u0442\\u0430\\u043b\\u043b\\u0430\\t1,100,10,1,6\\n  [410] MAT_1_8_1\\tref 429\\t\\u0421\\u043b\\u0438\\u0442\\u043a\\u0438 \\u043f\\u043b\\u0430\\u0442\\u0438\\u043d\\u044b\\t1,100,10,1,6\\n  [411] MAT_1_9_1\\tref 430\\t\\u0411\\u0443\\u043b\\u0430\\u0442\\u043d\\u044b\\u0435 \\u0441\\u043b\\u0438\\u0442\\u043a\\u0438\\t1,100,10,1,6\\n  [412] MAT_1_10_1\\tref 431\\t\\u0427\\u0430\\u0441\\u0442\\u0438 \\u0442\\u0435\\u043b\\u0430\\t1,100,10,1,6\\n  [413] MAT_1_11_1\\tref 432\\t\\u041d\\u0435\\u0431\\u0435\\u0441\\u043d\\u044b\\u0439 \\u043c\\u0435\\u0442\\u0430\\u043b\\u043b\\t1,100,10,1,6\\n  [414] MAT_1_12_1\\tref 433\\t\\u0427\\u0435\\u0440\\u043d\\u044b\\u0439 \\u043c\\u0435\\u0442\\u0430\\u043b\\u043b\\t1,100,10,1,6\\n  [415] MAT_1_13_1\\tref 434\\t\\u041a\\u0443\\u0441\\u043a\\u0438 \\u0430\\u043b\\u043c\\u0430\\u0437\\u043e\\u0432\\t1,100,10,1,6\\n  [416] MAT_1_14_1\\tref 435\\t\\u041c\\u0435\\u0442\\u0435\\u043e\\u0440\\u0438\\u0442\\u043d\\u0430\\u044f \\u0440\\u0443\\u0434\\u0430\\t1,100,10,1,6\\n  [417] MAT_1_15_1\\tref 436\\t\\u041a\\u0443\\u0441\\u043a\\u0438 \\u0442\\u0430\\u0443\\u043b\\u0438\\u043d\\u0430\\t1,100,10,1,6\\n\", \"rows\": 17}"
+      },
+      {
+        "check": "duplicate_id_rows_and_the_distinct_reference_are_reachable",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "global_ordinal_detail_works_from_any_page",
+        "passed": true,
+        "detail": "row 2 on page 1 and row 417 (read twice) resolve by GLOBAL ordinal"
+      },
+      {
+        "check": "retry_block_body_equals_the_fault_free_control",
+        "passed": true,
+        "detail": "full bodies compared, not summaries; control=8 child=7"
+      },
+      {
+        "check": "output_bound_recorded",
+        "passed": true,
+        "detail": "child bytes=17453 row lines=134"
+      },
+      {
+        "check": "a_preparation_failure_left_no_fragments",
+        "passed": true,
+        "detail": "seven complete pages and no eighth partial block"
+      },
+      {
+        "check": "nontrade_close_reports_itself",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "absent_preview_refused_after_open_and_after_the_nontrade_close",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "check": "no_checkpoint_written",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "mutation_results": [
+    {
+      "name": "edge_disconnect",
+      "failures": 1,
+      "failed": [
+        "a_prepared_content_witness_exists_before_the_raise"
+      ],
+      "exit": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "name": "skip_restoration",
+      "failures": 1,
+      "failed": [
+        "page_callable_restored_identically_before_the_raise"
+      ],
+      "exit": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "name": "drop_child_sink",
+      "failures": 4,
+      "failed": [
+        "child_sink_bound_inside_the_product_process",
+        "every_guarded_entry_is_the_sink_raiser",
+        "identity_first_guarded_control_fired",
+        "desktop_log_holds_only_the_guarded_control"
+      ],
+      "exit": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "name": "early_raise_without_preparing",
+      "failures": 15,
+      "failed": [
+        "numeric_exit_is_zero",
+        "child_stderr_is_empty",
+        "every_command_has_a_boundary",
+        "every_page_and_row_command_changes_nothing",
+        "fault_refusal_observed_at_the_input_boundary",
+        "identical_retry_is_the_next_trade_page_two",
+        "fault_reached_page_two_of_the_current_preview",
+        "page_callable_restored_identically_before_the_raise",
+        "a_prepared_content_witness_exists_before_the_raise",
+        "fault_refusal_named_once",
+        "every_page_block_is_present_in_order",
+        "global_ordinal_detail_works_from_any_page",
+        "retry_block_body_equals_the_fault_free_control",
+        "output_bound_recorded",
+        "a_preparation_failure_left_no_fragments"
+      ],
+      "exit": 1,
+      "stderr_bytes": 1545
+    }
+  ],
+  "finite_current_pin_population": [
+    {
+      "key": "product/replay/placed_terminal.py",
+      "path": "C:\\re\\zlato2re\\replay\\placed_terminal.py",
+      "sha256": "472602796d14c9b7320be23f02d1f106f9105833586799f4795e379815c6ddac"
+    },
+    {
+      "key": "product/replay/placed_session.py",
+      "path": "C:\\re\\zlato2re\\replay\\placed_session.py",
+      "sha256": "b4f39175e72e090daaad9d0f6e7b8e4bb9ea015e21e9187df5c97b313c24e789"
+    },
+    {
+      "key": "product/replay/placed_checkpoint.py",
+      "path": "C:\\re\\zlato2re\\replay\\placed_checkpoint.py",
+      "sha256": "fd6f113e3b9ebccc98301ae5594afbfcd05a522746f1a804da62a1f4f40a3ae2"
+    },
+    {
+      "key": "product/replay/placed_dialogue.py",
+      "path": "C:\\re\\zlato2re\\replay\\placed_dialogue.py",
+      "sha256": "f7b5f0205826cad090e34dc8459583c75d40dc63d11ba7729fa103b5f3d6c234"
+    },
+    {
+      "key": "product/replay/dialogue_entry.py",
+      "path": "C:\\re\\zlato2re\\replay\\dialogue_entry.py",
+      "sha256": "37299be555d4787d9d9fa5af1041d440cbeec320cca87d4106fdb3e50114d204"
+    },
+    {
+      "key": "product/replay/cs_dialogue.py",
+      "path": "C:\\re\\zlato2re\\replay\\cs_dialogue.py",
+      "sha256": "6e81579fd0a3b5fe5a5da1d91f169336a6a20838f0f5dbbd2fcc1d9590725ede"
+    },
+    {
+      "key": "product/replay/pak_reader.py",
+      "path": "C:\\re\\zlato2re\\replay\\pak_reader.py",
+      "sha256": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51"
+    },
+    {
+      "key": "product/replay/item_catalog.py",
+      "path": "C:\\re\\zlato2re\\replay\\item_catalog.py",
+      "sha256": "ae79117f54725e21c7e042d5e098ef4929271eaa532329f4d01b57c5bf5f162a"
+    },
+    {
+      "key": "product/replay/inventory.py",
+      "path": "C:\\re\\zlato2re\\replay\\inventory.py",
+      "sha256": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4"
+    },
+    {
+      "key": "product/replay/ui_panel.py",
+      "path": "C:\\re\\zlato2re\\replay\\ui_panel.py",
+      "sha256": "e24e3d1260d8c559a21817d91fe6be66cb9332afaaae740fdd29cfa4b6954dc8"
+    },
+    {
+      "key": "product/replay/travel.py",
+      "path": "C:\\re\\zlato2re\\replay\\travel.py",
+      "sha256": "fb77fed9aa8aa306f2d8a765232250510ea4e4a5612507ccc08330d5132cfafd"
+    },
+    {
+      "key": "product/replay/host_data.py",
+      "path": "C:\\re\\zlato2re\\replay\\host_data.py",
+      "sha256": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9"
+    },
+    {
+      "key": "producer/replay/save_browser.py",
+      "path": "C:\\re\\zlato2re\\replay\\save_browser.py",
+      "sha256": "72bb9a7916484ae910658529c73d77f26a35a07180455d5ab1b140e0b201f790"
+    },
+    {
+      "key": "producer/replay/save_reader.py",
+      "path": "C:\\re\\zlato2re\\replay\\save_reader.py",
+      "sha256": "f68ba5d761fb785b88404602e8dbfff4cae6f81c590cb77b34ec2104412c5cf2"
+    },
+    {
+      "key": "producer/replay/sdb_text.py",
+      "path": "C:\\re\\zlato2re\\replay\\sdb_text.py",
+      "sha256": "baa13db0a958005ccecf2b845dbd232122e5cbb9164134d67ca1b48879cf6023"
+    },
+    {
+      "key": "config/local/host.json",
+      "path": "C:\\re\\zlato2re\\local\\host.json",
+      "sha256": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0"
+    },
+    {
+      "key": "config/automation/host_paths.py",
+      "path": "C:\\re\\zlato2re\\automation\\host_paths.py",
+      "sha256": "9e28a383d698bc2e56a7a80a6702cdd54bb062566f42d7d4bffaf88c6d7b0c5f"
+    },
+    {
+      "key": "packaged/sdb.pak",
+      "path": "C:\\re\\zlato2game\\Data\\sdb.pak",
+      "sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+    },
+    {
+      "key": "packaged/items.pak",
+      "path": "C:\\re\\zlato2game\\Data\\items.pak",
+      "sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0"
+    },
+    {
+      "key": "packaged/scripts.pak",
+      "path": "C:\\re\\zlato2game\\Data\\scripts.pak",
+      "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+    },
+    {
+      "key": "packaged/levels.pak",
+      "path": "C:\\re\\zlato2game\\Data\\levels.pak",
+      "sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614"
+    },
+    {
+      "key": "save/selected/slot1.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+      "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+    },
+    {
+      "key": "save/candidate/slot0.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot0.sav",
+      "sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438"
+    },
+    {
+      "key": "save/candidate/slot1.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+      "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+    },
+    {
+      "key": "save/candidate/slot2.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot2.sav",
+      "sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23"
+    },
+    {
+      "key": "save/candidate/slot3.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot3.sav",
+      "sha256": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4"
+    },
+    {
+      "key": "save/candidate/slot4.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot4.sav",
+      "sha256": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026"
+    },
+    {
+      "key": "save/candidate/slot5.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot5.sav",
+      "sha256": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027"
+    },
+    {
+      "key": "save/candidate/slot6.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot6.sav",
+      "sha256": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811"
+    },
+    {
+      "key": "save/candidate/slot7.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot7.sav",
+      "sha256": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810"
+    },
+    {
+      "key": "save/candidate/slot8.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot8.sav",
+      "sha256": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168"
+    },
+    {
+      "key": "save/candidate/slot9.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot9.sav",
+      "sha256": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60"
+    },
+    {
+      "key": "harness/run.py",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1854-c183-late\\run.py",
+      "sha256": "5989c9d4763b9a83babd717797549a6d230b6ae532f1ccb532f3912390e73fb1"
+    },
+    {
+      "key": "harness/child_main.py",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1854-c183-late\\child_main.py",
+      "sha256": "5cd3fdc09e25e87302f3984734d3be56a890c45387988af81b163c85e84cdee0"
+    },
+    {
+      "key": "harness/observe/observe_install.py",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1854-c183-late\\observe\\observe_install.py",
+      "sha256": "d0932b51816f09bbe03a2beb867ccc8ddcf5133e57d49f148a71ba926c7fbe00"
+    },
+    {
+      "key": "harness/observe/sitecustomize.py",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1854-c183-late\\observe\\sitecustomize.py",
+      "sha256": "9b308544dcd829eb9836d284a4fdb3592950c36f89dfdd90a61463de4fc595e9"
+    },
+    {
+      "key": "harness/verify.py",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1854-c183-late\\verify.py",
+      "sha256": "a14651eeb95882028fd81fff2e622023b67bb10d1a0f04ef91c2e161eb2c56d5"
+    },
+    {
+      "key": "harness/stdin.txt",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1854-c183-late\\stdin.txt",
+      "sha256": "6b0b94d2a59312507d81263796bac8174c4b6360711c4d9fe5b0782ec124f8af"
+    },
+    {
+      "key": "sink/iteration1727-c163-atomic/sitecustomize.py",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1727-c163-atomic\\sink\\sitecustomize.py",
+      "sha256": "75c015dcaa9aba260544a9ed00a432389114706e1725855b810f703b7246b7f0"
+    },
+    {
+      "key": "sink/iteration1682-c154/sitecustomize.py",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1682-c154\\sink\\sitecustomize.py",
+      "sha256": "4a58f533d074a4f8ebba20c94d3db2266f4a6bc86671deb0795f162269cd8c4d"
+    }
+  ],
+  "canonical_and_mutation_artifact_hashes": {
+    "runs/iteration1854-c183-late/run.py": "5989c9d4763b9a83babd717797549a6d230b6ae532f1ccb532f3912390e73fb1",
+    "runs/iteration1854-c183-late/child_main.py": "5cd3fdc09e25e87302f3984734d3be56a890c45387988af81b163c85e84cdee0",
+    "runs/iteration1854-c183-late/observe/observe_install.py": "d0932b51816f09bbe03a2beb867ccc8ddcf5133e57d49f148a71ba926c7fbe00",
+    "runs/iteration1854-c183-late/observe/sitecustomize.py": "9b308544dcd829eb9836d284a4fdb3592950c36f89dfdd90a61463de4fc595e9",
+    "runs/iteration1854-c183-late/verify.py": "a14651eeb95882028fd81fff2e622023b67bb10d1a0f04ef91c2e161eb2c56d5",
+    "runs/iteration1854-c183-late/verify.json": "6f67087244bc058b01cd6e5bf40ca4d0c610a6fa58a71f84c9deb48749583031",
+    "runs/iteration1854-c183-late/manifest.json": "6771038765ab067ccbcb769c642594882936295e199a7960ad38615785e8e2a4",
+    "runs/iteration1854-c183-late/watched.json": "b086c87f0a64590a3f1284da87d71f0bb3af550e1f190fe9a0f65af00c9b7738",
+    "runs/iteration1854-c183-late/stdin.txt": "6b0b94d2a59312507d81263796bac8174c4b6360711c4d9fe5b0782ec124f8af",
+    "runs/iteration1854-c183-late/child.out": "ab5e4ec1ec02e928b9561e769db4c71e653e631801a1dba873a7fd75ed2c866a",
+    "runs/iteration1854-c183-late/child.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/iteration1854-c183-late/control.out": "520e63c9a654d91bf8f1e55f733c04fb85fc4deba05ba5b23da1125686c75b5b",
+    "runs/iteration1854-c183-late/control.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/iteration1854-c183-late/proof.jsonl": "89f820a456413658f25e9261841820a1a85cc348a321d1023e534a5ad5bbc3b8",
+    "runs/iteration1854-c183-late/desktop.jsonl": "6f144428f63ff0d70d28d1f68c1e44c86114f3d012b19936644694bd3b49823a",
+    "runs/iteration1854-c183-late/mutation-summary.json": "bb8c2c13b20b69f4a22969f8a22cc55674646b40a096c726ea896dfbca9d80ef",
+    "runs/iteration1854-c183-late/mutation-edge_disconnect-verify.json": "e483251eb48b77968523c0dc280d7daa7890be4c41d5a0887942f29fc07984fa",
+    "runs/iteration1854-c183-late/mutation-edge_disconnect-manifest.json": "d823f77557fdcfb12a33aeadf0e4a8f37d4dbc0d096181c7a8a5e3a87216a22e",
+    "runs/iteration1854-c183-late/mutation-edge_disconnect-proof.jsonl": "fbd6105f4185f8ba4f4fb5db2a078f9cde1fc39200ce9164c9decb6e819458bb",
+    "runs/iteration1854-c183-late/mutation-edge_disconnect-child.out": "643652b5bb5f8c36716ccbc30e821109dcf4d071264d2ab68a948bb53b79c2be",
+    "runs/iteration1854-c183-late/mutation-edge_disconnect-child.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/iteration1854-c183-late/mutation-edge_disconnect-watched.json": "b086c87f0a64590a3f1284da87d71f0bb3af550e1f190fe9a0f65af00c9b7738",
+    "runs/iteration1854-c183-late/mutation-edge_disconnect-desktop.jsonl": "fd6fe26727d93e87b8eedd8448b0ff4f0fd89e16a672979639292f239297de37",
+    "runs/iteration1854-c183-late/mutation-skip_restoration-verify.json": "4b6cb8e237567316b72eafaf53a8cddaf8a7f6daf7f4bd6ff909ce3584f2ba64",
+    "runs/iteration1854-c183-late/mutation-skip_restoration-manifest.json": "49595140f1f0595d8ea6508c214e128a0740d06764d41afd618799d00e6bc174",
+    "runs/iteration1854-c183-late/mutation-skip_restoration-proof.jsonl": "7ecff0c85ff3fe78da13b424d49498d17ad0166e95dff54593d9fb285789991d",
+    "runs/iteration1854-c183-late/mutation-skip_restoration-child.out": "5ba222a9ef1c37b4cae6f6f7387970ed69c19f4ba1e65feeb6b20aa95cc42ecc",
+    "runs/iteration1854-c183-late/mutation-skip_restoration-child.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/iteration1854-c183-late/mutation-skip_restoration-watched.json": "b086c87f0a64590a3f1284da87d71f0bb3af550e1f190fe9a0f65af00c9b7738",
+    "runs/iteration1854-c183-late/mutation-skip_restoration-desktop.jsonl": "34d586da58b68250a71c808356090c4df32a4f6f63f1bbffbbdc1c04a5a97f6d",
+    "runs/iteration1854-c183-late/mutation-drop_child_sink-verify.json": "90866cddc517b8f00fec751b26f86a4ec5e28b99cd8d0c512ceaf30675b1d356",
+    "runs/iteration1854-c183-late/mutation-drop_child_sink-manifest.json": "aca7ea4fef6f2314483668d830431cb908573d28a120e0ac7de7a1d83006bf98",
+    "runs/iteration1854-c183-late/mutation-drop_child_sink-proof.jsonl": "ec600fb14692022230b46ffa6cc6f63f5d03d8a224a247287b11d79af50d8846",
+    "runs/iteration1854-c183-late/mutation-drop_child_sink-child.out": "05ec57350d67432f7bf20b36763168a44292faecb0c3786f6f86788fc5882cbd",
+    "runs/iteration1854-c183-late/mutation-drop_child_sink-child.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/iteration1854-c183-late/mutation-drop_child_sink-watched.json": "b086c87f0a64590a3f1284da87d71f0bb3af550e1f190fe9a0f65af00c9b7738",
+    "runs/iteration1854-c183-late/mutation-early_raise_without_preparing-verify.json": "f57506d619744cce59071952188393c7f1d5d53126481ef0b1a8b1c44ed45f16",
+    "runs/iteration1854-c183-late/mutation-early_raise_without_preparing-manifest.json": "6b3b043e73a6187050064b03bfb4f46a0689e7710fa7195791fd3830014d287d",
+    "runs/iteration1854-c183-late/mutation-early_raise_without_preparing-proof.jsonl": "b2bbacbe15dfc0b64417a55094f20e659514858829892d4178e8663a47c66037",
+    "runs/iteration1854-c183-late/mutation-early_raise_without_preparing-child.out": "18a6f568f32e44a85c1b5522d8c1f5e8517b63884666803c18060f89faeb2a09",
+    "runs/iteration1854-c183-late/mutation-early_raise_without_preparing-child.err": "cd068868574d38d112c0249278c280a76b6b8608c5fe02ddab286fa1b435b627",
+    "runs/iteration1854-c183-late/mutation-early_raise_without_preparing-watched.json": "b086c87f0a64590a3f1284da87d71f0bb3af550e1f190fe9a0f65af00c9b7738",
+    "runs/iteration1854-c183-late/mutation-early_raise_without_preparing-desktop.jsonl": "2ebf94d81d1396d74a513cf187e1790a792b44e42105c4aca3ba91f1950744da"
+  },
+  "raw_output": {
+    "child_utf8_bytes": 20325,
+    "child_raw_chars": 17679,
+    "child_normalized_chars": 17453,
+    "control_utf8_bytes": 22272,
+    "control_raw_chars": 19277,
+    "control_normalized_chars": 19028
+  },
+  "limits": [
+    "Resource-only PORT_ONLY, no commerce/native/graphical proof.",
+    "Launcher environment inherited; resource/save pins_after cached. Fresh reviewer hashes supplement, not retrofit launcher telemetry.",
+    "One reached late-preparation ValueError, not a fault campaign or stream-write atomicity.",
+    "132-test1853 floor is reported historical, not rerun by reviewer.",
+    "Healthy edge_disconnect removes witness only; earlier empty-list run crashed with15 failures."
+  ],
+  "all_four_original_groups_supported": true,
+  "archives_verified_byte_identical": {
+    "reviews/archive/RE-C183/task-plan-r3.md": "47123a15f3ce45951ff32f16e1f35e04c415e9118949b951745c413aa281aede",
+    "reviews/archive/RE-C183/iteration-reports.md": "87ee0af6bb71374ab000a9511ca6969980331e06c6f999daab7d7c86b49f82b5",
+    "reviews/archive/RE-C183/global-plan-before-close.md": "7b34f67aec19de6dcdb63574334249839aa2a0eacd17fe9801becff3cdc216cb",
+    "reviews/archive/RE-C183/user-actions-before-close.md": "276216869220f903037919ead406e23d549b27f06533c7a78fd9d4729bde7382"
+  },
+  "all_canonical_report_body_hashes_match": true,
+  "unchanged_surfaces_preimage_hashes": {
+    "AUTONOMOUS_RE_STATE.md": "57a9a05aae3658301273bbcd2210042018ca1e0425b2d3d7d422645a9cb71025",
+    "reviews/workflow-status.json": "a36fc5d1b951165857c78d2ae3484b78bb06dff1a0c6a0a82363b40fbe6cdb71",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "036efceee8c7fd39ae76e4042fddf6cf96eacafe11acd799e2cb3b0627e82dfe",
+    "runs/opencode-control/owner.json": "dfa2a2612fc077be0279c1ff6da39529f020e55d5c3511c9cac206321a55e616",
+    "evidence/product-iteration-1851.json": "0c2a07b26ce13a4c6ed4e02d18fe0143bca18b3890e87d6835327e04fd7cb11d",
+    "evidence/product-iteration-1852.json": "32231402c0c6c6e4598bc83f4ee138103a6cd2b5d266b060f5ec788d7e6c1cd8",
+    "evidence/product-iteration-1853.json": "73290d807373d62bb2bff1096bef304a6ed7958ab1883cde9b6874ed3006e258",
+    "evidence/product-iteration-1854.json": "cb4df1354098e832c94ca12e0351d6c3bcdae4e958d43e886fd00e80a89d2562"
+  }
+}

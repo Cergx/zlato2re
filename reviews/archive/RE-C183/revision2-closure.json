@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "superseded_plan_revision",
+  "cycle_id": "RE-C183",
+  "revision": 2,
+  "successor_revision": 3,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "preserved_iterations": [
+    1851,
+    1852,
+    1853
+  ],
+  "iteration_range": [
+    1851,
+    1853
+  ],
+  "outcomes": {
+    "1851": "completed",
+    "1852": "completed",
+    "1853": "completed"
+  },
+  "cycle_started_iterations": 3,
+  "old_interval_starts_consumed": 1,
+  "old_review_baseline": 1852,
+  "old_N": 2,
+  "baseline_iteration": 1850,
+  "review_baseline": 1853,
+  "next_N": 1,
+  "review_path": "reviews/review-RE-C183-r2.md",
+  "reason": "20-row/trade-page/full response staging now supported; retained ordinary fault still raises before original preparation, contrary to explicit r2 after-content requirement",
+  "report_reset": false,
+  "reporter_required": false,
+  "recorded_utc": "2026-11-08T03:45:56.231805+00:00"
+}

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "prepared_archives_verified_before_reports_reset",
+  "kind": "genuine_cycle_close",
+  "transition_id": "RE-C183-r3-to-RE-C184",
+  "closed_cycle": "RE-C183",
+  "next_cycle": "RE-C184",
+  "decision": "close_completed",
+  "recorded_utc": "2026-11-08T03:58:23.336180+00:00",
+  "old_plan_sha256": "47123a15f3ce45951ff32f16e1f35e04c415e9118949b951745c413aa281aede",
+  "old_reports_sha256": "87ee0af6bb71374ab000a9511ca6969980331e06c6f999daab7d7c86b49f82b5",
+  "immutable_preimages": {
+    "reviews/archive/RE-C183/task-plan-r3.md": "47123a15f3ce45951ff32f16e1f35e04c415e9118949b951745c413aa281aede",
+    "reviews/archive/RE-C183/iteration-reports.md": "87ee0af6bb71374ab000a9511ca6969980331e06c6f999daab7d7c86b49f82b5",
+    "reviews/archive/RE-C183/global-plan-before-close.md": "7b34f67aec19de6dcdb63574334249839aa2a0eacd17fe9801becff3cdc216cb",
+    "reviews/archive/RE-C183/user-actions-before-close.md": "276216869220f903037919ead406e23d549b27f06533c7a78fd9d4729bde7382"
+  },
+  "closure_path": "reviews/archive/RE-C183/closure.json",
+  "closure_sha256": "b438be7c0a69b1be7b5ddcda4b292f446c3b45b3665a1be242440b9bc6bc91b8",
+  "preserved_iterations": [
+    1851,
+    1852,
+    1853,
+    1854
+  ],
+  "all_reports_completed_and_body_hashes_verified": true,
+  "new_plan_metadata": {
+    "cycle_id": "RE-C184",
+    "revision": 1,
+    "status": "active",
+    "type": "persist supported named-member ally orders in the bounded companion checkpoint",
+    "global_milestone": "G5",
+    "baseline_iteration": 1854,
+    "review_baseline": 1854,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C183-r3.md"
+  },
+  "history_preimage_sha256": "eb1ee417b761eef445c3dd120ade83380f145d331b1af658879d5712f5828638",
+  "history_preimage_preserved_as_suffix": true,
+  "unchanged_surfaces": {
+    "AUTONOMOUS_RE_STATE.md": "57a9a05aae3658301273bbcd2210042018ca1e0425b2d3d7d422645a9cb71025",
+    "reviews/workflow-status.json": "a36fc5d1b951165857c78d2ae3484b78bb06dff1a0c6a0a82363b40fbe6cdb71",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "036efceee8c7fd39ae76e4042fddf6cf96eacafe11acd799e2cb3b0627e82dfe",
+    "runs/opencode-control/owner.json": "dfa2a2612fc077be0279c1ff6da39529f020e55d5c3511c9cac206321a55e616",
+    "evidence/product-iteration-1851.json": "0c2a07b26ce13a4c6ed4e02d18fe0143bca18b3890e87d6835327e04fd7cb11d",
+    "evidence/product-iteration-1852.json": "32231402c0c6c6e4598bc83f4ee138103a6cd2b5d266b060f5ec788d7e6c1cd8",
+    "evidence/product-iteration-1853.json": "73290d807373d62bb2bff1096bef304a6ed7958ab1883cde9b6874ed3006e258",
+    "evidence/product-iteration-1854.json": "cb4df1354098e832c94ca12e0351d6c3bcdae4e958d43e886fd00e80a89d2562"
+  },
+  "instruction": "Pending review blocks RE. Finish the same prepared close; do not re-review, begin, activate, report or reset accounting twice. Default independently verifies specialist execution, ready receipt and activation, then one C183 reporter."
+}

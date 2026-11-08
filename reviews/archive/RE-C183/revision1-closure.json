@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "superseded_plan_revision",
+  "cycle_id": "RE-C183",
+  "revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "preserved_iterations": [
+    1851,
+    1852
+  ],
+  "iteration_range": [
+    1851,
+    1852
+  ],
+  "outcomes": {
+    "1851": "completed",
+    "1852": "completed"
+  },
+  "cycle_started_iterations": 2,
+  "old_interval_starts_consumed": 2,
+  "old_review_baseline": 1850,
+  "old_N": 3,
+  "baseline_iteration": 1850,
+  "review_baseline": 1852,
+  "next_N": 2,
+  "review_path": "reviews/review-RE-C183-r1.md",
+  "reason": "Original20-row/trade-page/whole-page-preparation contract not delivered; do not promote50-row/page substitute to acceptance",
+  "report_reset": false,
+  "reporter_required": false,
+  "recorded_utc": "2026-11-08T03:31:58.448850+00:00"
+}
