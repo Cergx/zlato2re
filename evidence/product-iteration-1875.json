@@ -1,0 +1,80 @@
+{
+  "iteration": 1875,
+  "cycle_id": "RE-C187",
+  "revision": 1,
+  "kind": "live earned-Hero carried weight in the ordinary placed-terminal inventory consumer",
+  "recorded_utc": "2026-11-08T10:50:53+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1875
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_terminal.py",
+      "replay/item_catalog.py",
+      "replay/README.md",
+      "tests/test_placed_terminal.py"
+    ],
+    "consumer": "`inventory` publishes the live owner's carried total from the existing `inventory.carried_weight` aggregate (packaged weight per unit times the record's amount), assembling the whole block before printing; `item <kind> <reference>` adds the row's own packaged weight and source member",
+    "pinned_source": "reference 532 (SWR_1_02_1) added to `_SUPPORTED_WEIGHT_SOURCE_SHA256` with its exact digest",
+    "tests_added": [
+      "test_inventory_publishes_the_live_carried_total",
+      "test_the_carried_total_follows_the_actual_amounts",
+      "test_a_missing_weight_source_publishes_no_partial_inventory",
+      "test_item_detail_shows_the_packaged_weight"
+    ],
+    "suite": "154 tests OK in 363.528 s (floor 150 -> 154)"
+  },
+  "inputs": {
+    "producer": "the authored commander reply 7629 at l10_1 (210,125) earns (812, 1000) and (532, 1) together",
+    "records": {
+      "812": {
+        "member": "items\\data\\812.itm",
+        "bytes": 118,
+        "sha256": "d831bb249685653622299c29e2a99acdc6db3453e70fbc5716c2a645dbd1e091",
+        "embedded_template_id": 812,
+        "weight_units": 0,
+        "tail_offset": 42,
+        "pinned": true
+      },
+      "532": {
+        "member": "items\\data\\532.itm",
+        "bytes": 195,
+        "sha256": "f8820f88db3a99923003c2079f3e9787f21e5bfacced1ab8e8a6466c4e1edf25",
+        "embedded_template_id": 532,
+        "weight_units": 20,
+        "tail_offset": 95,
+        "pinned": true
+      }
+    },
+    "expected_total": "20 native units (2.0 kg): 812 resolves to 0 units, 532 to 20",
+    "rule": "the native carried-weight accessor's own rule, already implemented by `inventory.carried_weight`; no denominator, capacity or encumbrance is introduced"
+  },
+  "measured": {
+    "before_reward": "`Inventory unavailable: no earned or restored Hero owner exists` (never a zero total)",
+    "after_reward": "rows for 812/1000 (MON_1_0_1) and 532/1 (SWR_1_02_1) plus `carried total: 20 native units (2 kg) from 2 owned record(s)`",
+    "repeat": "an identical read produces byte-identical output",
+    "amounts": "a three-unit 532 through the real owner type yields 60 units, so the total follows amounts",
+    "failure": "an injected missing weight source prints `Refused: inventory source read failed` and no header, rows or total; the next read is normal again",
+    "detail": "`item 0 532` shows 20 units per unit from `items\\data\\532.itm`"
+  },
+  "red_green": {
+    "total_line_removed": {
+      "returncode": 1,
+      "summary": "FAILED (failures=2)"
+    },
+    "publication_is_not_atomic": {
+      "returncode": 1,
+      "summary": "FAILED (failures=1)"
+    },
+    "restored": true
+  },
+  "notes": [
+    "My first version of the partial-publication test was over-broad: the help banner legitimately mentions the feature, so the assertion now targets the readout line (`carried total: `) instead of the phrase. That test failure was mine, not the product's."
+  ],
+  "limits": [
+    "One owner and one measured route; no capacity denominator, encumbrance, equipment action or native actor parity. PORT_ONLY; desktop paused; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}

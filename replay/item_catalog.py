@@ -32,6 +32,10 @@ WEIGHT_TEMPLATE_TEXT = 'Вес: %g кг'
 _SUPPORTED_WEIGHT_SOURCE_SHA256 = {
     1019: ('5b36d7723207ffc12f0d5604a59263a74575e69f09e606024a4a60372f7efc43'),
     812: ('d831bb249685653622299c29e2a99acdc6db3453e70fbc5716c2a645dbd1e091'),
+    # The commander's authored reward: reference 532 / SWR_1_02_1, earned by the
+    # ordinary 7629 reply at l10_1. Its packaged stat tail carries 20 native
+    # units, so the live carried total after that reward is 20 units (2.0 kg).
+    532: ('f8820f88db3a99923003c2079f3e9787f21e5bfacced1ab8e8a6466c4e1edf25'),
 }
 
 

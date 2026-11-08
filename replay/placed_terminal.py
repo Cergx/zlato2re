@@ -202,17 +202,36 @@ class PlacedTerminalSession(PlacedSession):
             })
         return rows
 
+    def _carried_total(self):
+        """The live owner's carried total through the shared aggregate.
+
+        `inventory.carried_weight` is the recovered native rule: packaged weight
+        per unit times the record's amount, failing closed when any source is
+        missing or corrupt. It is resolved BEFORE anything is published so a
+        late source error cannot leave a plausible partial readout.
+        """
+        from inventory import carried_weight
+
+        items_pak, _sdb = self._owner_paks()
+        return carried_weight(self.hero_owner.current_owner, items_pak)
+
     def print_inventory(self, stream):
-        """Read-only list of the current calculated Hero owner."""
+        """Read-only list of the current calculated Hero owner, with its carry."""
         if self.hero_owner is None:
             print('Inventory unavailable: no earned or restored Hero owner exists; '
                   'configured save counts are not owned records.', file=stream)
             return
         rows = self._inventory_rows()
-        print('Inventory: Hero (calculated owner; PORT_ONLY):', file=stream)
+        # Assemble the whole block first: the total is resolved here, so a
+        # missing or corrupt weight source refuses instead of publishing rows
+        # and no total (or a partial one).
+        lines = ['Inventory: Hero (calculated owner; PORT_ONLY):']
         if not rows:
-            print('  (no owned records)', file=stream)
+            lines.append('  (no owned records)')
+            lines.append('  carried total: 0 native units (0 kg)')
+            print('\n'.join(lines), file=stream)
             return
+        total = self._carried_total()
         for row in rows:
             technical = (row['technical_name']
                          if row['technical_name'] is not None else
@@ -220,11 +239,16 @@ class PlacedTerminalSession(PlacedSession):
                           if row['technical_name_ambiguous'] else 'unavailable'))
             packaged = (row['packaged_name']
                         if row['packaged_name'] is not None else 'unavailable')
-            print('  kind=%d reference=%d amount=%d raw_flags=%d '
-                  'stack_limit=%d technical=%s packaged_name=%s'
-                  % (row['kind'], row['reference'], row['amount'],
-                     row['raw_flags'], row['stack_limit'], technical, packaged),
-                  file=stream)
+            lines.append('  kind=%d reference=%d amount=%d raw_flags=%d '
+                         'stack_limit=%d technical=%s packaged_name=%s'
+                         % (row['kind'], row['reference'], row['amount'],
+                            row['raw_flags'], row['stack_limit'], technical, packaged))
+        lines.append(
+            '  carried total: %d native units (%g kg) from %d owned record(s) '
+            '(provenance: inventory.carried_weight over each record\'s packaged '
+            'stat tail; PORT_ONLY, no capacity denominator)'
+            % (total, total / 10.0, len(rows)))
+        print('\n'.join(lines), file=stream)
 
     def print_item_detail(self, kind, reference, stream):
         """Resolve exactly one owned row and its packaged text, read-only."""
@@ -256,8 +280,15 @@ class PlacedTerminalSession(PlacedSession):
               % (row['kind'], row['reference'], row['amount'],
                  row['raw_flags'], row['stack_limit']), file=stream)
         print('  technical_name: %s' % technical, file=stream)
+        from item_catalog import resolve_item_weight
+        items_pak, _sdb_again = self._owner_paks()
+        weight = resolve_item_weight(items_pak, reference)
         print('  packaged_name: %s (provenance: sdb\\items\\lit_names.sdb; '
               'PORT_ONLY, not native-confirmed)' % packaged, file=stream)
+        print('  packaged_weight: %d native units (%g kg) per unit, %d units '
+              'carried (provenance: %s)'
+              % (weight.raw_units, weight.kilograms, row['amount'],
+                 weight.source_record), file=stream)
         print('  packaged_description: %s (provenance: '
               'sdb\\items\\descriptions.sdb; PORT_ONLY, not native-confirmed)'
               % (description if description is not None else 'unavailable'),
@@ -473,8 +504,11 @@ class PlacedTerminalSession(PlacedSession):
               'level pins; it never maps a region to a level or changes travel.',
               file=stream)
         print('inventory/item are read-only and show the live calculated Hero '
-              'owner, never configured save counts; owners shows the ordered '
-              'non-Hero moves this run applied.', file=stream)
+              'owner, never configured save counts; inventory also publishes '
+              'that owner\'s carried total in the native 0.1 kg unit, resolved '
+              'from each owned record\'s packaged weight times its amount before '
+              'anything is printed; owners shows the ordered non-Hero moves this '
+              'run applied.', file=stream)
         print('choose <n> selects the displayed current-page choice by its 1..N '
               'ordinal (the Choices line maps it to the packaged source key); a bare '
               'reply key remains the advanced source-key interface.', file=stream)

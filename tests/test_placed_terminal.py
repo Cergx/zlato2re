@@ -831,6 +831,88 @@ else:
             self.assertIn('"last_reply": null', text2)
             self.assertEqual(fresh.hero_owner.current_owner, before)
 
+    def test_inventory_publishes_the_live_carried_total(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        # No owner yet: explicitly unavailable, never a zero total.
+        code, text = _run(session, 'inventory\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('Inventory unavailable: no earned or restored Hero owner', text)
+        self.assertNotIn('carried total: 0', text)
+        # The authored commander reward earns the money and the sword together.
+        code, text = _run(session, '7629\n')
+        self.assertEqual(code, 0)
+        code, text = _run(session, 'inventory\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('kind=18 reference=812 amount=1000', text)
+        self.assertIn('kind=0 reference=532 amount=1', text)
+        # 812 resolves to zero native units, 532 to twenty: the total is 20.
+        self.assertIn('carried total: 20 native units (2 kg) from 2 owned record(s)',
+                      text)
+        # Repeating the read changes nothing.
+        code, again = _run(session, 'inventory\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertEqual(again, text)
+
+    def test_the_carried_total_follows_the_actual_amounts(self):
+        import dataclasses
+
+        from replay.placed_session import HeroParty  # noqa: F401  (import parity)
+
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        _run(session, '7629\n')
+        owner = session.hero_owner.current_owner
+        original_binding = session.hero_owner
+        # Rebuild the SAME owner type with a three-unit sword: the total must
+        # follow the amount rather than any constant or saved count.
+        widened = dataclasses.replace(
+            owner,
+            items=tuple(dataclasses.replace(row, amount=3)
+                        if row.item_reference == 532 else row
+                        for row in owner.items))
+        session.hero_owner = type(original_binding)('Hero', widened)
+        try:
+            code, text = _run(session, 'inventory\nquit\n')
+            self.assertEqual(code, 0)
+            self.assertIn('carried total: 60 native units (6 kg)', text)
+        finally:
+            session.hero_owner = original_binding
+        code, text = _run(session, 'inventory\nquit\n')
+        self.assertIn('carried total: 20 native units (2 kg)', text)
+
+    def test_a_missing_weight_source_publishes_no_partial_inventory(self):
+        import item_catalog
+
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        _run(session, '7629\n')
+        real = item_catalog.resolve_item_weight
+
+        def fail(items_pak, template_id):
+            raise item_catalog.ItemTemplateError('injected missing weight source')
+
+        item_catalog.resolve_item_weight = fail
+        try:
+            code, text = _run(session, 'inventory\nquit\n')
+        finally:
+            item_catalog.resolve_item_weight = real
+        self.assertEqual(code, 0)
+        self.assertIn('Refused: inventory source read failed', text)
+        # Nothing of the readout is published: no header, no rows, no total.
+        # The help banner legitimately mentions the feature, so the needle is
+        # the readout line itself, not the phrase.
+        self.assertNotIn('Inventory: Hero', text)
+        self.assertNotIn('carried total: ', text)
+        code, text = _run(session, 'inventory\nquit\n')
+        self.assertIn('carried total: 20 native units (2 kg)', text)
+
+    def test_item_detail_shows_the_packaged_weight(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        _run(session, '7629\n')
+        code, text = _run(session, 'item 0 532\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('packaged_weight: 20 native units (2 kg) per unit, 1 units carried',
+                      text)
+        self.assertIn('items\\data\\532.itm', text)
+
     def test_travel_refusals_keep_the_current_level_target_and_owner(self):
         session = PlacedTerminalSession(level='l10_1', target=(210, 125))
         _run(session, '7629\n')
