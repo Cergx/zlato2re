@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "kind": "superseded_plan_revision",
+  "cycle_id": "RE-C186",
+  "superseded_revision": 5,
+  "successor_revision": 6,
+  "status": "superseded",
+  "cycle_closed": false,
+  "decision": "extend_budget",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1864,
+  "old_review_baseline": 1872,
+  "review_baseline": 1873,
+  "old_review_budget": 2,
+  "review_budget": 1,
+  "preserved_iterations": [
+    1865,
+    1866,
+    1867,
+    1868,
+    1869,
+    1870,
+    1871,
+    1872,
+    1873
+  ],
+  "iteration_range": [
+    1865,
+    1873
+  ],
+  "outcomes": {
+    "1865": "completed",
+    "1866": "completed",
+    "1867": "completed",
+    "1868": "completed",
+    "1869": "completed",
+    "1870": "partial",
+    "1871": "completed",
+    "1872": "completed",
+    "1873": "completed"
+  },
+  "durable_starts": [
+    {
+      "iteration": 1865,
+      "iteration_id": "Iteration1865",
+      "cycle_id": "RE-C186",
+      "started_utc": "2026-11-08T07:36:15.033083+00:00"
+    },
+    {
+      "iteration": 1866,
+      "iteration_id": "Iteration1866",
+      "cycle_id": "RE-C186",
+      "started_utc": "2026-11-08T07:55:35.853216+00:00"
+    },
+    {
+      "iteration": 1867,
+      "iteration_id": "Iteration1867",
+      "cycle_id": "RE-C186",
+      "started_utc": "2026-11-08T07:58:27.035546+00:00"
+    },
+    {
+      "iteration": 1868,
+      "iteration_id": "Iteration1868",
+      "cycle_id": "RE-C186",
+      "started_utc": "2026-11-08T08:14:53.402429+00:00"
+    },
+    {
+      "iteration": 1869,
+      "iteration_id": "Iteration1869",
+      "cycle_id": "RE-C186",
+      "started_utc": "2026-11-08T08:36:10.023294+00:00"
+    },
+    {
+      "iteration": 1870,
+      "iteration_id": "Iteration1870",
+      "cycle_id": "RE-C186",
+      "started_utc": "2026-11-08T08:48:19.270666+00:00"
+    },
+    {
+      "iteration": 1871,
+      "iteration_id": "Iteration1871",
+      "cycle_id": "RE-C186",
+      "started_utc": "2026-11-08T08:57:03.257974+00:00"
+    },
+    {
+      "iteration": 1872,
+      "iteration_id": "Iteration1872",
+      "cycle_id": "RE-C186",
+      "started_utc": "2026-11-08T09:09:01.563878+00:00"
+    },
+    {
+      "iteration": 1873,
+      "iteration_id": "Iteration1873",
+      "cycle_id": "RE-C186",
+      "started_utc": "2026-11-08T09:19:43.522831+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1865,
+      "iteration_id": "Iteration1865",
+      "cycle_id": "RE-C186",
+      "outcome": "completed",
+      "body_sha256": "f7fea027ceee769c90ff13cdfdb851ce4bdada05dcfd773fe4ad3bead80d7727"
+    },
+    {
+      "iteration": 1866,
+      "iteration_id": "Iteration1866",
+      "cycle_id": "RE-C186",
+      "outcome": "completed",
+      "body_sha256": "9b75e170150b9683a60750766ca97eeb8c164ef303820e4d3dd316b5c5cb8694"
+    },
+    {
+      "iteration": 1867,
+      "iteration_id": "Iteration1867",
+      "cycle_id": "RE-C186",
+      "outcome": "completed",
+      "body_sha256": "4bb6a28b9fd7901c71b2265e29893a90376a449c52e2a6f151b46895568797eb"
+    },
+    {
+      "iteration": 1868,
+      "iteration_id": "Iteration1868",
+      "cycle_id": "RE-C186",
+      "outcome": "completed",
+      "body_sha256": "eeabe31249e0821a14c9cbd81d92578dba26737cfe8826a8d492f08c74d3ac1e"
+    },
+    {
+      "iteration": 1869,
+      "iteration_id": "Iteration1869",
+      "cycle_id": "RE-C186",
+      "outcome": "completed",
+      "body_sha256": "32ed7308bd493575aa274fd0b73f40cb214811c4608d7771d1cee3c7eef4cf60"
+    },
+    {
+      "iteration": 1870,
+      "iteration_id": "Iteration1870",
+      "cycle_id": "RE-C186",
+      "outcome": "partial",
+      "body_sha256": "8c52a44359acd869515eca1a885b50429d41098b06024c9ffdd06d5f2bd0f650"
+    },
+    {
+      "iteration": 1871,
+      "iteration_id": "Iteration1871",
+      "cycle_id": "RE-C186",
+      "outcome": "completed",
+      "body_sha256": "2942dbe390a5d8da5d6b67ab492500a9dd946c27d52eb38857d490f46a78186e"
+    },
+    {
+      "iteration": 1872,
+      "iteration_id": "Iteration1872",
+      "cycle_id": "RE-C186",
+      "outcome": "completed",
+      "body_sha256": "7f77bd70f558772c0882bff5620038c1c1b99418b71934efe7ff833ac9554273"
+    },
+    {
+      "iteration": 1873,
+      "iteration_id": "Iteration1873",
+      "cycle_id": "RE-C186",
+      "outcome": "completed",
+      "body_sha256": "633c79bf403eaad049d6d933b2e45cd9f7aee49f148408387a00d548d7eefc56"
+    }
+  ],
+  "cycle_started_iterations": 9,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 1,
+  "old_interval_starts_consumed": 1,
+  "review_path": "reviews/review-RE-C186-r5.md",
+  "audit_path": "reviews/archive/RE-C186/reviewer-verification-r5.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C186/task-plan-r5.md",
+      "sha256": "8542987e851268f7ac98bcbb739c7fc3cc4aa08c1c5e1371fa0661fbb883b3b1"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C186/iteration-reports-before-r6.md",
+      "sha256": "e14c9a3617eb3434ec1448e8ba9d3fdbbe237cd25a799a964b0624f0e8e9deb2"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C186/global-plan-before-r6.md",
+      "sha256": "e1594d43168a705ba05bd1df66774fad15ce24b5e557ce1f55e621d83e0b5ff1"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C186/user-actions-before-r6.md",
+      "sha256": "95b7658a3a34c9210f66d525d97a07eaca4ba2c29f81a09350fa174724ac3721"
+    }
+  ],
+  "report_reset": false,
+  "reporter_required": false,
+  "reason": "Local remaining exact guard/file/pin/resolver/malformed contracts in the same joined consumer; final ceiling start1874 only. Next review must close honestly, not extend.",
+  "recorded_utc": "2026-11-08T09:36:41.667211+00:00"
+}

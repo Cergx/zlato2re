@@ -1,0 +1,1111 @@
+{
+  "kind": "read-only retained-artifact review; no product/verifier/tests executed",
+  "writer_pid": 17936,
+  "reader_pid": 16552,
+  "stages": {
+    "writer": {
+      "boundaries": 24,
+      "pairs": [
+        {
+          "indices": [
+            21,
+            22
+          ],
+          "command": "party",
+          "equal": {
+            "model": true,
+            "receivers": true,
+            "files": true
+          },
+          "population": {
+            "model": 31,
+            "receivers": 7,
+            "files": 14
+          }
+        },
+        {
+          "indices": [
+            19,
+            20
+          ],
+          "command": "save C:\\re\\zlato2re\\runs\\iteration1874-c186\\canonical\\doc-RETB.json",
+          "equal": {
+            "model": true,
+            "receivers": true,
+            "files": true
+          },
+          "population": {
+            "model": 31,
+            "receivers": 7,
+            "files": 14
+          }
+        }
+      ],
+      "all_exact_paths": true,
+      "expected_paths": [
+        "c:\\re\\zlato2game\\saves\\slot0.sav",
+        "c:\\re\\zlato2game\\saves\\slot1.sav",
+        "c:\\re\\zlato2game\\saves\\slot2.sav",
+        "c:\\re\\zlato2game\\saves\\slot3.sav",
+        "c:\\re\\zlato2game\\saves\\slot4.sav",
+        "c:\\re\\zlato2game\\saves\\slot5.sav",
+        "c:\\re\\zlato2game\\saves\\slot6.sav",
+        "c:\\re\\zlato2game\\saves\\slot7.sav",
+        "c:\\re\\zlato2game\\saves\\slot8.sav",
+        "c:\\re\\zlato2game\\saves\\slot9.sav",
+        "c:\\re\\zlato2re\\runs\\iteration1874-c186\\canonical\\doc-a.json",
+        "c:\\re\\zlato2re\\runs\\iteration1874-c186\\canonical\\doc-e.json",
+        "c:\\re\\zlato2re\\runs\\iteration1874-c186\\canonical\\doc-reta.json",
+        "c:\\re\\zlato2re\\runs\\iteration1874-c186\\canonical\\doc-retb.json"
+      ],
+      "raw_pins_equal": true,
+      "pins": 50,
+      "fresh_stamps": true,
+      "sink": {
+        "bindings": {
+          "BlockInput": true,
+          "SendInput": true,
+          "SetCursorPos": true,
+          "SetForegroundWindow": true,
+          "SetWindowPos": true,
+          "keybd_event": true,
+          "mouse_event": true
+        },
+        "event": "sink_ready",
+        "guard_installed": true,
+        "guarded_count": 7,
+        "log": "C:\\re\\zlato2re\\runs\\iteration1874-c186\\canonical\\desktop.jsonl",
+        "pid": 17936,
+        "project_root": "C:\\re\\zlato2re"
+      },
+      "control": {
+        "error": "RuntimeError",
+        "event": "guarded_entry_control",
+        "identity_checked": true,
+        "pid": 17936,
+        "raised": true
+      },
+      "fault": [
+        {
+          "call": 3,
+          "event": "writer_fault",
+          "last_adopted_target": "C:\\re\\zlato2re\\runs\\iteration1874-c186\\canonical\\doc-RETA.json",
+          "pid": 17936,
+          "receivers": null,
+          "restored_is_real": true,
+          "source": "C:\\re\\zlato2re\\runs\\iteration1874-c186\\canonical\\.placed-ordered-return-checkpoint-ac2cxqml.tmp",
+          "source_exists": true,
+          "target": "C:\\re\\zlato2re\\runs\\iteration1874-c186\\canonical\\doc-RETB.json",
+          "target_differs_from_last_adopted": true,
+          "target_exists": false,
+          "target_was_the_named_new_path": true
+        }
+      ],
+      "commands": [
+        "dismiss",
+        "save C:\\re\\zlato2re\\runs\\iteration1874-c186\\canonical\\doc-E.json",
+        "open",
+        "4391",
+        "4462",
+        "568",
+        "travel L2_1",
+        "travel L2_2_1",
+        "speaker L2_1.P143_Zemfira",
+        "892",
+        "save C:\\re\\zlato2re\\runs\\iteration1874-c186\\canonical\\doc-RETA.json",
+        "open",
+        "4391",
+        "4443",
+        "568",
+        "travel L2_1",
+        "travel L2_2_1",
+        "speaker L2_1.P143_Zemfira",
+        "892",
+        "save C:\\re\\zlato2re\\runs\\iteration1874-c186\\canonical\\doc-RETB.json",
+        "save C:\\re\\zlato2re\\runs\\iteration1874-c186\\canonical\\doc-RETB.json",
+        "party",
+        "quit",
+        "<end>"
+      ],
+      "env_effective": {
+        "ZLATO2RE_HOST_CONFIG": {
+          "value": null,
+          "state": "unset: the project default resolver applies",
+          "meaning": "points the configured-root resolver at a specific host config"
+        },
+        "ZLATO2RE_AUTHORITATIVE_ZLATO2": {
+          "value": null,
+          "state": "unset: the project default resolver applies",
+          "meaning": "overrides the authoritative game root used for saves"
+        },
+        "ZLATO2RE_PAK_DATA_DIR": {
+          "value": null,
+          "state": "unset: the project default resolver applies",
+          "meaning": "overrides the packaged data directory"
+        },
+        "ATOMIC_CONTROL_CASE": {
+          "value": null,
+          "state": "unset: the project default resolver applies",
+          "meaning": "arms the injected atomic-control case inside the writer"
+        },
+        "CLI_FILES": {
+          "value": null,
+          "state": "unset: the project default resolver applies",
+          "meaning": "records which CLI files the child actually opened"
+        }
+      },
+      "current_sha_mismatches": [
+        "verify.py"
+      ],
+      "current_missing": [],
+      "transition_policy_states": [
+        {
+          "index": 0,
+          "command": "dismiss",
+          "level": "l2_2_1",
+          "entry_point": null,
+          "policy_state": {
+            "flags": {},
+            "policies": {}
+          },
+          "party": {
+            "members": [
+              "L2_1.P143_Zemfira"
+            ],
+            "size": 2
+          },
+          "owner": null,
+          "policy_result": null
+        },
+        {
+          "index": 5,
+          "command": "568",
+          "level": "l2_2_1",
+          "entry_point": null,
+          "policy_state": {
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            }
+          },
+          "party": {
+            "members": [
+              "L2_1.P143_Zemfira"
+            ],
+            "size": 2
+          },
+          "owner": null,
+          "policy_result": {
+            "decision": "FLEE",
+            "decision_limit": "a zero stored order always takes the native branch that sends the flee literal and sets the state flag to 1, independently of the LIFE, the threshold and the referenced object",
+            "decision_supported": true,
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 0,
+            "policy_name": "CMD_ALLY_DO_NOT_FIGHT",
+            "readback": "NO_POLICY",
+            "state_flag": 1
+          }
+        },
+        {
+          "index": 7,
+          "command": "travel L2_2_1",
+          "level": "l2_1",
+          "entry_point": {
+            "direction": 5,
+            "name": "L2_1_e_L2_2_1",
+            "script_name": "tg_exit_L2_1.scr",
+            "source_level": "l2_2_1",
+            "target_level": "L2_1",
+            "x": 49,
+            "y": 83
+          },
+          "policy_state": {
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            }
+          },
+          "party": null,
+          "owner": null,
+          "policy_result": {
+            "decision": "FLEE",
+            "decision_limit": "a zero stored order always takes the native branch that sends the flee literal and sets the state flag to 1, independently of the LIFE, the threshold and the referenced object",
+            "decision_supported": true,
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 0,
+            "policy_name": "CMD_ALLY_DO_NOT_FIGHT",
+            "readback": "NO_POLICY",
+            "state_flag": 1
+          }
+        },
+        {
+          "index": 8,
+          "command": "speaker L2_1.P143_Zemfira",
+          "level": "l2_2_1",
+          "entry_point": {
+            "direction": 7,
+            "name": "L2_2_1_e_L2_1",
+            "script_name": "tg_exit_L2_2_1.scr",
+            "source_level": "l2_1",
+            "target_level": "L2_2_1",
+            "x": 32,
+            "y": 94
+          },
+          "policy_state": {
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            }
+          },
+          "party": {
+            "members": [
+              "L2_1.P143_Zemfira"
+            ],
+            "size": 2
+          },
+          "owner": null,
+          "policy_result": {
+            "decision": "FLEE",
+            "decision_limit": "a zero stored order always takes the native branch that sends the flee literal and sets the state flag to 1, independently of the LIFE, the threshold and the referenced object",
+            "decision_supported": true,
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 0,
+            "policy_name": "CMD_ALLY_DO_NOT_FIGHT",
+            "readback": "NO_POLICY",
+            "state_flag": 1
+          }
+        },
+        {
+          "index": 14,
+          "command": "568",
+          "level": "l2_2_1",
+          "entry_point": {
+            "direction": 7,
+            "name": "L2_2_1_e_L2_1",
+            "script_name": "tg_exit_L2_2_1.scr",
+            "source_level": "l2_1",
+            "target_level": "L2_2_1",
+            "x": 32,
+            "y": 94
+          },
+          "policy_state": {
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "party": {
+            "members": [
+              "L2_1.P143_Zemfira"
+            ],
+            "size": 2
+          },
+          "owner": null,
+          "policy_result": {
+            "decision": null,
+            "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+            "decision_supported": false,
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 1,
+            "policy_name": "CMD_ALLY_ALL_TARGET",
+            "readback": "POLICY_SET",
+            "state_flag": 1
+          }
+        },
+        {
+          "index": 16,
+          "command": "travel L2_2_1",
+          "level": "l2_1",
+          "entry_point": {
+            "direction": 5,
+            "name": "L2_1_e_L2_2_1",
+            "script_name": "tg_exit_L2_1.scr",
+            "source_level": "l2_2_1",
+            "target_level": "L2_1",
+            "x": 49,
+            "y": 83
+          },
+          "policy_state": {
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "party": null,
+          "owner": null,
+          "policy_result": {
+            "decision": null,
+            "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+            "decision_supported": false,
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 1,
+            "policy_name": "CMD_ALLY_ALL_TARGET",
+            "readback": "POLICY_SET",
+            "state_flag": 1
+          }
+        },
+        {
+          "index": 17,
+          "command": "speaker L2_1.P143_Zemfira",
+          "level": "l2_2_1",
+          "entry_point": {
+            "direction": 7,
+            "name": "L2_2_1_e_L2_1",
+            "script_name": "tg_exit_L2_2_1.scr",
+            "source_level": "l2_1",
+            "target_level": "L2_2_1",
+            "x": 32,
+            "y": 94
+          },
+          "policy_state": {
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "party": {
+            "members": [
+              "L2_1.P143_Zemfira"
+            ],
+            "size": 2
+          },
+          "owner": null,
+          "policy_result": {
+            "decision": null,
+            "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+            "decision_supported": false,
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 1,
+            "policy_name": "CMD_ALLY_ALL_TARGET",
+            "readback": "POLICY_SET",
+            "state_flag": 1
+          }
+        },
+        {
+          "index": 23,
+          "command": "<end>",
+          "level": "l2_2_1",
+          "entry_point": {
+            "direction": 7,
+            "name": "L2_2_1_e_L2_1",
+            "script_name": "tg_exit_L2_2_1.scr",
+            "source_level": "l2_1",
+            "target_level": "L2_2_1",
+            "x": 32,
+            "y": 94
+          },
+          "policy_state": {
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "party": {
+            "members": [
+              "L2_1.P143_Zemfira"
+            ],
+            "size": 2
+          },
+          "owner": null,
+          "policy_result": {
+            "decision": null,
+            "decision_limit": "the native reader decides with the LIFE threshold and the current target, which this port does not model",
+            "decision_supported": false,
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 1,
+            "policy_name": "CMD_ALLY_ALL_TARGET",
+            "readback": "POLICY_SET",
+            "state_flag": 1
+          }
+        }
+      ]
+    },
+    "reader": {
+      "boundaries": 9,
+      "pairs": [
+        {
+          "indices": [
+            0,
+            1
+          ],
+          "command": "party",
+          "equal": {
+            "model": true,
+            "receivers": true,
+            "files": true
+          },
+          "population": {
+            "model": 31,
+            "receivers": 7,
+            "files": 14
+          }
+        },
+        {
+          "indices": [
+            6,
+            7
+          ],
+          "command": "party",
+          "equal": {
+            "model": true,
+            "receivers": true,
+            "files": true
+          },
+          "population": {
+            "model": 31,
+            "receivers": 7,
+            "files": 14
+          }
+        },
+        {
+          "indices": [
+            4,
+            5
+          ],
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1874-c186\\canonical\\doc-RETB.json",
+          "equal": {
+            "model": true,
+            "receivers": true,
+            "files": true
+          },
+          "population": {
+            "model": 31,
+            "receivers": 7,
+            "files": 14
+          }
+        }
+      ],
+      "all_exact_paths": true,
+      "expected_paths": [
+        "c:\\re\\zlato2game\\saves\\slot0.sav",
+        "c:\\re\\zlato2game\\saves\\slot1.sav",
+        "c:\\re\\zlato2game\\saves\\slot2.sav",
+        "c:\\re\\zlato2game\\saves\\slot3.sav",
+        "c:\\re\\zlato2game\\saves\\slot4.sav",
+        "c:\\re\\zlato2game\\saves\\slot5.sav",
+        "c:\\re\\zlato2game\\saves\\slot6.sav",
+        "c:\\re\\zlato2game\\saves\\slot7.sav",
+        "c:\\re\\zlato2game\\saves\\slot8.sav",
+        "c:\\re\\zlato2game\\saves\\slot9.sav",
+        "c:\\re\\zlato2re\\runs\\iteration1874-c186\\canonical\\doc-a.json",
+        "c:\\re\\zlato2re\\runs\\iteration1874-c186\\canonical\\doc-e.json",
+        "c:\\re\\zlato2re\\runs\\iteration1874-c186\\canonical\\doc-reta.json",
+        "c:\\re\\zlato2re\\runs\\iteration1874-c186\\canonical\\doc-retb.json"
+      ],
+      "raw_pins_equal": true,
+      "pins": 50,
+      "fresh_stamps": true,
+      "sink": {
+        "bindings": {
+          "BlockInput": true,
+          "SendInput": true,
+          "SetCursorPos": true,
+          "SetForegroundWindow": true,
+          "SetWindowPos": true,
+          "keybd_event": true,
+          "mouse_event": true
+        },
+        "event": "sink_ready",
+        "guard_installed": true,
+        "guarded_count": 7,
+        "log": "C:\\re\\zlato2re\\runs\\iteration1874-c186\\canonical\\desktop-reader.jsonl",
+        "pid": 16552,
+        "project_root": "C:\\re\\zlato2re"
+      },
+      "control": {
+        "error": "RuntimeError",
+        "event": "guarded_entry_control",
+        "identity_checked": true,
+        "pid": 16552,
+        "raised": true
+      },
+      "fault": [
+        {
+          "call": 2,
+          "event": "load_fault",
+          "pid": 16552,
+          "receivers": null,
+          "restored_is_real": true
+        }
+      ],
+      "commands": [
+        "party",
+        "4391",
+        "4462",
+        "568",
+        "load C:\\re\\zlato2re\\runs\\iteration1874-c186\\canonical\\doc-RETB.json",
+        "load C:\\re\\zlato2re\\runs\\iteration1874-c186\\canonical\\doc-RETB.json",
+        "party",
+        "quit",
+        "<end>"
+      ],
+      "env_effective": {
+        "ZLATO2RE_HOST_CONFIG": {
+          "value": null,
+          "state": "unset: the project default resolver applies",
+          "meaning": "points the configured-root resolver at a specific host config"
+        },
+        "ZLATO2RE_AUTHORITATIVE_ZLATO2": {
+          "value": null,
+          "state": "unset: the project default resolver applies",
+          "meaning": "overrides the authoritative game root used for saves"
+        },
+        "ZLATO2RE_PAK_DATA_DIR": {
+          "value": null,
+          "state": "unset: the project default resolver applies",
+          "meaning": "overrides the packaged data directory"
+        },
+        "CLI_FILES": {
+          "value": null,
+          "state": "unset: the project default resolver applies",
+          "meaning": "records which CLI files the child actually opened"
+        }
+      },
+      "current_sha_mismatches": [
+        "verify.py"
+      ],
+      "current_missing": [],
+      "transition_policy_states": [
+        {
+          "index": 0,
+          "command": "party",
+          "level": "l2_2_1",
+          "entry_point": {
+            "direction": 7,
+            "name": "L2_2_1_e_L2_1",
+            "script_name": "tg_exit_L2_2_1.scr",
+            "source_level": "l2_1",
+            "target_level": "L2_2_1",
+            "x": 32,
+            "y": 94
+          },
+          "policy_state": {
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "party": {
+            "members": [
+              "L2_1.P143_Zemfira"
+            ],
+            "size": 2
+          },
+          "owner": null,
+          "policy_result": null
+        },
+        {
+          "index": 3,
+          "command": "568",
+          "level": "l2_2_1",
+          "entry_point": {
+            "direction": 7,
+            "name": "L2_2_1_e_L2_1",
+            "script_name": "tg_exit_L2_2_1.scr",
+            "source_level": "l2_1",
+            "target_level": "L2_2_1",
+            "x": 32,
+            "y": 94
+          },
+          "policy_state": {
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            }
+          },
+          "party": {
+            "members": [
+              "L2_1.P143_Zemfira"
+            ],
+            "size": 2
+          },
+          "owner": null,
+          "policy_result": {
+            "decision": "FLEE",
+            "decision_limit": "a zero stored order always takes the native branch that sends the flee literal and sets the state flag to 1, independently of the LIFE, the threshold and the referenced object",
+            "decision_supported": true,
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 0,
+            "policy_name": "CMD_ALLY_DO_NOT_FIGHT",
+            "readback": "NO_POLICY",
+            "state_flag": 1
+          }
+        },
+        {
+          "index": 6,
+          "command": "party",
+          "level": "l2_2_1",
+          "entry_point": {
+            "direction": 7,
+            "name": "L2_2_1_e_L2_1",
+            "script_name": "tg_exit_L2_2_1.scr",
+            "source_level": "l2_1",
+            "target_level": "L2_2_1",
+            "x": 32,
+            "y": 94
+          },
+          "policy_state": {
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "party": {
+            "members": [
+              "L2_1.P143_Zemfira"
+            ],
+            "size": 2
+          },
+          "owner": null,
+          "policy_result": null
+        },
+        {
+          "index": 8,
+          "command": "<end>",
+          "level": "l2_2_1",
+          "entry_point": {
+            "direction": 7,
+            "name": "L2_2_1_e_L2_1",
+            "script_name": "tg_exit_L2_2_1.scr",
+            "source_level": "l2_1",
+            "target_level": "L2_2_1",
+            "x": 32,
+            "y": 94
+          },
+          "policy_state": {
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "party": {
+            "members": [
+              "L2_1.P143_Zemfira"
+            ],
+            "size": 2
+          },
+          "owner": null,
+          "policy_result": null
+        }
+      ]
+    }
+  },
+  "mutations": [
+    {
+      "name": "a_wrong_path_on_both_sides",
+      "failures": 3,
+      "failed": [
+        "the_writer_refusal_pair_is_identical_in_model_receivers_and_files",
+        "the_writer_party_read_pair_22_is_identical",
+        "every_boundary_carries_the_declared_populations"
+      ],
+      "summary_agrees": true,
+      "verifier_raised": false,
+      "retained": [
+        "child.err",
+        "child.out",
+        "desktop-reader.jsonl",
+        "desktop.jsonl",
+        "doc-E.json",
+        "doc-RETA.json",
+        "doc-RETB.json",
+        "manifest.json",
+        "proof-reader.jsonl",
+        "proof.jsonl",
+        "reader-manifest.json",
+        "reader.err",
+        "reader.out",
+        "stdin-reader.txt",
+        "stdin.txt",
+        "verify.json",
+        "watched.json"
+      ],
+      "file_populations": [
+        13
+      ],
+      "manifest_population": 14,
+      "failed_details": [
+        {
+          "check": "the_writer_refusal_pair_is_identical_in_model_receivers_and_files",
+          "passed": false,
+          "detail": "boundary 19 carries 13 file entries, not 14"
+        },
+        {
+          "check": "the_writer_party_read_pair_22_is_identical",
+          "passed": false,
+          "detail": "boundary 21 carries 13 file entries, not 14"
+        },
+        {
+          "check": "every_boundary_carries_the_declared_populations",
+          "passed": false,
+          "detail": "boundary 0 carries 13 file entries, not 14"
+        }
+      ]
+    },
+    {
+      "name": "a_truncated_successor",
+      "failures": 1,
+      "failed": [
+        "the_writer_boundaries_are_consecutive_and_scripted"
+      ],
+      "summary_agrees": true,
+      "verifier_raised": false,
+      "retained": [
+        "child.err",
+        "child.out",
+        "desktop-reader.jsonl",
+        "desktop.jsonl",
+        "doc-E.json",
+        "doc-RETA.json",
+        "doc-RETB.json",
+        "manifest.json",
+        "proof-reader.jsonl",
+        "proof.jsonl",
+        "reader-manifest.json",
+        "reader.err",
+        "reader.out",
+        "stdin-reader.txt",
+        "stdin.txt",
+        "verify.json",
+        "watched.json"
+      ]
+    },
+    {
+      "name": "a_corrupt_document",
+      "failures": 15,
+      "failed": [
+        "two_returned_documents_are_schema_7_and_byte_distinct",
+        "the_documents_carry_the_changed_order",
+        "the_reader_is_a_distinct_process",
+        "the_reader_resumed_the_retried_document",
+        "the_passive_pre_open_state_is_the_installed_return",
+        "the_auto_open_publishes_the_same_known_roster",
+        "the_continuation_CHANGED_the_loaded_order",
+        "the_fault_reached_the_consumed_returned_decode",
+        "the_only_reader_refusal_is_the_load_fault",
+        "two_load_attempts_were_run",
+        "the_only_refusals_are_the_two_injected_faults",
+        "the_reader_fault_setting_equals_the_consumed_call",
+        "the_reader_refusal_pair_is_identical_in_model_receivers_and_files",
+        "the_reader_has_party_read_boundaries",
+        "the_reader_boundaries_are_consecutive_and_scripted"
+      ],
+      "summary_agrees": true,
+      "verifier_raised": false,
+      "retained": [
+        "child.err",
+        "child.out",
+        "desktop-reader.jsonl",
+        "desktop.jsonl",
+        "doc-E.json",
+        "doc-RETA.json",
+        "doc-RETB.json",
+        "launcher-reader.py.err",
+        "manifest.json",
+        "proof-reader.jsonl",
+        "proof.jsonl",
+        "reader-manifest.json",
+        "reader.err",
+        "reader.out",
+        "stdin-reader.txt",
+        "stdin.txt",
+        "verify.json",
+        "watched.json"
+      ],
+      "failed_details": [
+        {
+          "check": "two_returned_documents_are_schema_7_and_byte_distinct",
+          "passed": false,
+          "detail": "artifact doc-RETB.json is unreadable: Expecting value: line 1 column 12 (char 11)"
+        },
+        {
+          "check": "the_documents_carry_the_changed_order",
+          "passed": false,
+          "detail": "artifact doc-RETB.json is unreadable: Expecting value: line 1 column 12 (char 11)"
+        }
+      ],
+      "reader_exit": 2
+    },
+    {
+      "name": "a_pin_name_is_dropped",
+      "failures": 3,
+      "failed": [
+        "the_writer_pins_the_whole_population",
+        "the_writer_pins_are_stable_across_the_run",
+        "the_reader_pre_and_post_maps_are_equal"
+      ],
+      "summary_agrees": true,
+      "verifier_raised": false,
+      "retained": [
+        "child.err",
+        "child.out",
+        "desktop-reader.jsonl",
+        "desktop.jsonl",
+        "doc-E.json",
+        "doc-RETA.json",
+        "doc-RETB.json",
+        "manifest.json",
+        "proof-reader.jsonl",
+        "proof.jsonl",
+        "reader-manifest.json",
+        "reader.err",
+        "reader.out",
+        "stdin-reader.txt",
+        "stdin.txt",
+        "verify.json",
+        "watched.json"
+      ]
+    },
+    {
+      "name": "fault_targets_the_existing_document",
+      "failures": 6,
+      "failed": [
+        "the_faulted_target_differs_from_the_last_adopted_one",
+        "two_returned_documents_are_schema_7_and_byte_distinct",
+        "the_documents_carry_the_changed_order",
+        "the_refused_target_write_created_no_file",
+        "the_other_accepted_document_kept_its_bytes",
+        "the_writer_refusal_pair_is_identical_in_model_receivers_and_files"
+      ],
+      "summary_agrees": true,
+      "verifier_raised": false,
+      "retained": [
+        "child.err",
+        "child.out",
+        "desktop-reader.jsonl",
+        "desktop.jsonl",
+        "doc-E.json",
+        "doc-RETB.json",
+        "manifest.json",
+        "proof-reader.jsonl",
+        "proof.jsonl",
+        "reader-manifest.json",
+        "reader.err",
+        "reader.out",
+        "stdin-reader.txt",
+        "stdin.txt",
+        "verify.json",
+        "watched.json"
+      ]
+    },
+    {
+      "name": "party_read_changes_a_model_field",
+      "failures": 3,
+      "failed": [
+        "the_writer_party_read_pair_22_is_identical",
+        "the_reader_party_read_pair_1_is_identical",
+        "the_reader_party_read_pair_7_is_identical"
+      ],
+      "summary_agrees": true,
+      "verifier_raised": false,
+      "retained": [
+        "child.err",
+        "child.out",
+        "desktop-reader.jsonl",
+        "desktop.jsonl",
+        "doc-E.json",
+        "doc-RETA.json",
+        "doc-RETB.json",
+        "manifest.json",
+        "proof-reader.jsonl",
+        "proof.jsonl",
+        "reader-manifest.json",
+        "reader.err",
+        "reader.out",
+        "stdin-reader.txt",
+        "stdin.txt",
+        "verify.json",
+        "watched.json"
+      ]
+    },
+    {
+      "name": "snapshot_reuses_the_first_result",
+      "failures": 2,
+      "failed": [
+        "the_two_writer_snapshots_are_independently_taken",
+        "the_reader_has_its_own_fresh_pins"
+      ],
+      "summary_agrees": true,
+      "verifier_raised": false,
+      "retained": [
+        "child.err",
+        "child.out",
+        "desktop-reader.jsonl",
+        "desktop.jsonl",
+        "doc-E.json",
+        "doc-RETA.json",
+        "doc-RETB.json",
+        "manifest.json",
+        "proof-reader.jsonl",
+        "proof.jsonl",
+        "reader-manifest.json",
+        "reader.err",
+        "reader.out",
+        "stdin-reader.txt",
+        "stdin.txt",
+        "verify.json",
+        "watched.json"
+      ]
+    }
+  ],
+  "guard_snapshot_keys": [
+    "level",
+    "target",
+    "entry_point",
+    "party",
+    "policy_state",
+    "checked_path",
+    "resumed",
+    "policy_result",
+    "committed",
+    "allow_journey",
+    "quest_requests",
+    "script_owners",
+    "party_result",
+    "last_reply",
+    "published",
+    "view",
+    "closed_view",
+    "save_counts",
+    "save_rows",
+    "live_item_counts",
+    "session_inputs",
+    "area_key",
+    "last_clear_header",
+    "invocation_identity",
+    "session_values",
+    "seed",
+    "identity",
+    "delivery",
+    "presentation",
+    "policy_object",
+    "party_object",
+    "owner_object"
+  ],
+  "guard_snapshot_key_count": 32,
+  "canonical_verifier": 59,
+  "recorded_utc": "2026-11-08T10:17:14.228481+00:00",
+  "pin_identity_correction": {
+    "current_verify_sha256": "1627a6e4e537a6defe5222cbd24c65f0838422106162848ffa844f7404a3afb4",
+    "canonical_writer_verify_sha256": "c6a68e98fbf83c5030b7d9fa54ad95fd5317d3fc9c95d4c03b1d9aadb30beaa5",
+    "canonical_reader_verify_sha256": "c6a68e98fbf83c5030b7d9fa54ad95fd5317d3fc9c95d4c03b1d9aadb30beaa5",
+    "meaning": "Canonical pre/post maps agree internally, but the current verifier differs; do not call 59/59 a current-tree complete identity proof."
+  },
+  "documents": {
+    "E": {
+      "bytes": 978,
+      "sha256": "931eff38b5af33aae241c13e6c608b8b6e0ed5ab5f9f8a7b266919dcff1b95f3",
+      "schema": 8,
+      "profile": "companion",
+      "identity": {
+        "area_key": "RL_5",
+        "level": "l2_2_1",
+        "seed": 12345,
+        "target": [
+          110,
+          63
+        ]
+      },
+      "committed": {},
+      "orders": [],
+      "party": [
+        "L2_1.P143_Zemfira"
+      ],
+      "owner": null
+    },
+    "RETA": {
+      "bytes": 1466,
+      "sha256": "9031e919408eab0116ab6ba8c3060b07e6b46f93ad04e4ccc8ff0ea14bc05126",
+      "schema": 7,
+      "profile": "calculated-placed-hero-ordered-return-closed-progress-v3",
+      "identity": {
+        "area_key": "RL_5",
+        "entry_point": {
+          "direction": 7,
+          "name": "L2_2_1_e_L2_1",
+          "script_name": "tg_exit_L2_2_1.scr",
+          "source_level": "l2_1",
+          "target_level": "L2_2_1",
+          "x": 32,
+          "y": 94
+        },
+        "level": "l2_2_1",
+        "seed": 12345,
+        "target": [
+          110,
+          63
+        ]
+      },
+      "committed": {},
+      "orders": [
+        {
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 0,
+          "state_flag": 1
+        }
+      ],
+      "party": [
+        "L2_1.P143_Zemfira"
+      ],
+      "owner": null
+    },
+    "RETB": {
+      "bytes": 1466,
+      "sha256": "7d60ab5a8956dd9c9cc2ad39261d0f06e57f771bd532d53f3d5a939636373710",
+      "schema": 7,
+      "profile": "calculated-placed-hero-ordered-return-closed-progress-v3",
+      "identity": {
+        "area_key": "RL_5",
+        "entry_point": {
+          "direction": 7,
+          "name": "L2_2_1_e_L2_1",
+          "script_name": "tg_exit_L2_2_1.scr",
+          "source_level": "l2_1",
+          "target_level": "L2_2_1",
+          "x": 32,
+          "y": 94
+        },
+        "level": "l2_2_1",
+        "seed": 12345,
+        "target": [
+          110,
+          63
+        ]
+      },
+      "committed": {},
+      "orders": [
+        {
+          "person": "L2_1.P143_Zemfira",
+          "policy_code": 1,
+          "state_flag": 1
+        }
+      ],
+      "party": [
+        "L2_1.P143_Zemfira"
+      ],
+      "owner": null
+    }
+  }
+}

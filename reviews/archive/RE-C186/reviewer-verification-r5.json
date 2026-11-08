@@ -1,0 +1,283 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C186",
+  "revision": 5,
+  "recorded_utc": "2026-11-08T09:36:41.667211+00:00",
+  "method": "Read-only parsing of retained JSON/JSONL and fresh hashing of declared file identities. No product/research/test/game execution; source-identified predicate gaps not runtime reproductions.",
+  "artifacts": {
+    "writer_pid": 7324,
+    "reader_pid": 5356,
+    "writer_boundaries": 24,
+    "reader_boundaries": 9,
+    "writer_refusal_pair": {
+      "indices": [
+        19,
+        20
+      ],
+      "commands": [
+        "save C:\\re\\zlato2re\\runs\\iteration1873-c186\\canonical\\doc-RETB.json",
+        "save C:\\re\\zlato2re\\runs\\iteration1873-c186\\canonical\\doc-RETB.json"
+      ],
+      "model_fields": 31,
+      "receiver_keys": 7,
+      "file_entries": 14,
+      "model_equal": true,
+      "receivers_equal": true,
+      "files_equal": true
+    },
+    "reader_refusal_pair": {
+      "indices": [
+        4,
+        5
+      ],
+      "commands": [
+        "load C:\\re\\zlato2re\\runs\\iteration1873-c186\\canonical\\doc-RETB.json",
+        "load C:\\re\\zlato2re\\runs\\iteration1873-c186\\canonical\\doc-RETB.json"
+      ],
+      "model_fields": 31,
+      "receiver_keys": 7,
+      "file_entries": 14,
+      "model_equal": true,
+      "receivers_equal": true,
+      "files_equal": true
+    },
+    "party_read_pairs": {
+      "writer": [
+        {
+          "indices": [
+            21,
+            22
+          ],
+          "commands": [
+            "party",
+            "quit"
+          ],
+          "model_fields": 31,
+          "receiver_keys": 7,
+          "file_entries": 14,
+          "model_equal": true,
+          "receivers_equal": true,
+          "files_equal": true
+        }
+      ],
+      "reader": [
+        {
+          "indices": [
+            0,
+            1
+          ],
+          "commands": [
+            "party",
+            "4391"
+          ],
+          "model_fields": 31,
+          "receiver_keys": 7,
+          "file_entries": 14,
+          "model_equal": true,
+          "receivers_equal": true,
+          "files_equal": true
+        },
+        {
+          "indices": [
+            6,
+            7
+          ],
+          "commands": [
+            "party",
+            "quit"
+          ],
+          "model_fields": 31,
+          "receiver_keys": 7,
+          "file_entries": 14,
+          "model_equal": true,
+          "receivers_equal": true,
+          "files_equal": true
+        }
+      ]
+    },
+    "pins": {
+      "writer": {
+        "count": 50,
+        "raw_maps_equal": true,
+        "independent_stamps": true,
+        "current_digest_mismatches": [],
+        "watched_paths": 14,
+        "boundary_exact_paths_match_manifest": true
+      },
+      "reader": {
+        "count": 50,
+        "raw_maps_equal": true,
+        "independent_stamps": true,
+        "current_digest_mismatches": [],
+        "watched_paths": 14,
+        "boundary_exact_paths_match_manifest": true
+      }
+    },
+    "mutations": [
+      {
+        "name": "a_model_field_is_omitted_on_both_sides",
+        "failures": 3,
+        "failed": [
+          "the_writer_refusal_pair_is_identical_in_model_receivers_and_files",
+          "the_writer_party_read_pair_22_is_identical",
+          "every_boundary_carries_the_declared_populations"
+        ],
+        "summary_matches": true,
+        "raw_present": true,
+        "not_verifier_raised": true,
+        "restored_identical_reported": true
+      },
+      {
+        "name": "the_final_party_boundary_has_no_successor",
+        "failures": 1,
+        "failed": [
+          "the_writer_boundaries_are_consecutive_and_scripted"
+        ],
+        "summary_matches": true,
+        "raw_present": true,
+        "not_verifier_raised": true,
+        "restored_identical_reported": true
+      },
+      {
+        "name": "a_boundary_is_missing_in_the_middle",
+        "failures": 1,
+        "failed": [
+          "the_writer_boundaries_are_consecutive_and_scripted"
+        ],
+        "summary_matches": true,
+        "raw_present": true,
+        "not_verifier_raised": true,
+        "restored_identical_reported": true
+      },
+      {
+        "name": "a_proof_line_is_malformed",
+        "failures": 1,
+        "failed": [
+          "writer proof"
+        ],
+        "summary_matches": true,
+        "raw_present": true,
+        "not_verifier_raised": true,
+        "restored_identical_reported": true
+      },
+      {
+        "name": "fault_targets_the_existing_document",
+        "failures": 6,
+        "failed": [
+          "the_faulted_target_differs_from_the_last_adopted_one",
+          "two_returned_documents_are_schema_7_and_byte_distinct",
+          "the_documents_carry_the_changed_order",
+          "the_refused_target_write_created_no_file",
+          "the_other_accepted_document_kept_its_bytes",
+          "the_writer_refusal_pair_is_identical_in_model_receivers_and_files"
+        ],
+        "summary_matches": true,
+        "raw_present": true,
+        "not_verifier_raised": true,
+        "restored_identical_reported": true
+      },
+      {
+        "name": "party_read_changes_a_model_field",
+        "failures": 3,
+        "failed": [
+          "the_writer_party_read_pair_22_is_identical",
+          "the_reader_party_read_pair_1_is_identical",
+          "the_reader_party_read_pair_7_is_identical"
+        ],
+        "summary_matches": true,
+        "raw_present": true,
+        "not_verifier_raised": true,
+        "restored_identical_reported": true
+      },
+      {
+        "name": "snapshot_reuses_the_first_result",
+        "failures": 2,
+        "failed": [
+          "the_two_writer_snapshots_are_independently_taken",
+          "the_reader_has_its_own_fresh_pins"
+        ],
+        "summary_matches": true,
+        "raw_present": true,
+        "not_verifier_raised": true,
+        "restored_identical_reported": true
+      }
+    ],
+    "canonical_verify": {
+      "passed": 55,
+      "failures": 0,
+      "failed": []
+    },
+    "controls": {
+      "writer": [
+        {
+          "event": "sink_ready",
+          "bindings": {
+            "BlockInput": true,
+            "SendInput": true,
+            "SetCursorPos": true,
+            "SetForegroundWindow": true,
+            "SetWindowPos": true,
+            "keybd_event": true,
+            "mouse_event": true
+          },
+          "identity_checked": null,
+          "raised": null
+        },
+        {
+          "event": "guarded_entry_control",
+          "bindings": null,
+          "identity_checked": true,
+          "raised": true
+        }
+      ],
+      "reader": [
+        {
+          "event": "sink_ready",
+          "bindings": {
+            "BlockInput": true,
+            "SendInput": true,
+            "SetCursorPos": true,
+            "SetForegroundWindow": true,
+            "SetWindowPos": true,
+            "keybd_event": true,
+            "mouse_event": true
+          },
+          "identity_checked": null,
+          "raised": null
+        },
+        {
+          "event": "guarded_entry_control",
+          "bindings": null,
+          "identity_checked": true,
+          "raised": true
+        }
+      ]
+    },
+    "probe_count": 6
+  },
+  "source_identified_gaps": [
+    {
+      "path": "tests/test_placed_terminal.py:3909-4011",
+      "gap": "Nine-component sampled state; no complete31-field/seven-receiver/file guard preservation; committed writer only schema6."
+    },
+    {
+      "path": "runs/iteration1873-c186/checks.py:30-61",
+      "gap": "Watched-path declarations and boundaries assert counts not exact expected path set; nonmap row .get remains unguarded."
+    },
+    {
+      "path": "runs/iteration1873-c186/verify.py:23-40,50-64,153-168,205-220,247-262,349-359,386-392",
+      "gap": "Malformed doc mapped to empty; manifest/proof structures and successors used before named guards; writer sink names and resolver values unasserted; pin populations count-based."
+    },
+    {
+      "path": "runs/iteration1873-c186/checks.py:93-113",
+      "gap": "Continuity accepts end marker at arbitrary position; minimum length not exact script plus single terminal row."
+    }
+  ],
+  "group_verdicts": {
+    "1": "supported within measured route",
+    "2": "partial",
+    "3": "supported for two exercised edges",
+    "4": "partial"
+  },
+  "optimization": "UNMEASURED"
+}

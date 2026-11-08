@@ -1,0 +1,270 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C186",
+  "superseded_revision": 5,
+  "successor_revision": 6,
+  "recorded_utc": "2026-11-08T09:59:26.590665+00:00",
+  "method": "Read-only completion of prepared r5-to-r6 revision after interrupted specialist; no new strategic decision, RE start, test, build, product execution or delegation. Existing owner edits and immutable review retained.",
+  "archives_hash_verified": {
+    "reviews/archive/RE-C186/task-plan-r5.md": true,
+    "reviews/archive/RE-C186/iteration-reports-before-r6.md": true,
+    "reviews/archive/RE-C186/global-plan-before-r6.md": true,
+    "reviews/archive/RE-C186/user-actions-before-r6.md": true
+  },
+  "canonical_blocks_byte_identical": true,
+  "canonical_report_body_digests": [
+    {
+      "iteration": 1865,
+      "outcome": "completed",
+      "body_hash_matches": true
+    },
+    {
+      "iteration": 1866,
+      "outcome": "completed",
+      "body_hash_matches": true
+    },
+    {
+      "iteration": 1867,
+      "outcome": "completed",
+      "body_hash_matches": true
+    },
+    {
+      "iteration": 1868,
+      "outcome": "completed",
+      "body_hash_matches": true
+    },
+    {
+      "iteration": 1869,
+      "outcome": "completed",
+      "body_hash_matches": true
+    },
+    {
+      "iteration": 1870,
+      "outcome": "partial",
+      "body_hash_matches": true
+    },
+    {
+      "iteration": 1871,
+      "outcome": "completed",
+      "body_hash_matches": true
+    },
+    {
+      "iteration": 1872,
+      "outcome": "completed",
+      "body_hash_matches": true
+    },
+    {
+      "iteration": 1873,
+      "outcome": "completed",
+      "body_hash_matches": true
+    }
+  ],
+  "durable_starts_match_disposition": true,
+  "canonical_reports_match_disposition": true,
+  "all_original_acceptance_groups_verbatim": true,
+  "history_suffix_byte_identical": true,
+  "preserved_iterations": [
+    1865,
+    1866,
+    1867,
+    1868,
+    1869,
+    1870,
+    1871,
+    1872,
+    1873
+  ],
+  "outcomes": {
+    "1865": "completed",
+    "1866": "completed",
+    "1867": "completed",
+    "1868": "completed",
+    "1869": "completed",
+    "1870": "partial",
+    "1871": "completed",
+    "1872": "completed",
+    "1873": "completed"
+  },
+  "cycle_starts": 9,
+  "remaining_ceiling_starts": 1,
+  "protected_files_unchanged_from_preparation": {
+    "AUTONOMOUS_RE_LOOP.md": true,
+    "replay/placed_session.py": true,
+    "replay/placed_checkpoint.py": true,
+    "replay/README.md": true,
+    "tests/test_placed_terminal.py": true,
+    "reviews/workflow-status.json": true
+  },
+  "state_changed_since_preparation": true,
+  "state_change_attribution": "Default-owned provider-quota/pending-review handoff is present; retained untouched by this completing specialist. Not rolled back to old pre-revision STATE hash.",
+  "state_unchanged_during_completion_sha256": "9a8c11f101a68850b76638e159418fdd096e27c75b02af40a2639068de41b4fb",
+  "workflow_status_unchanged_during_completion_sha256": "40943900465117583a62f6e80b6a42402309404c3be59df17085478ea4d0684c",
+  "retained_consumer_rechecked": {
+    "pids": [
+      7324,
+      5356
+    ],
+    "boundary_counts": [
+      24,
+      9
+    ],
+    "pairs": {
+      "writer_refusal": {
+        "indices": [
+          19,
+          20
+        ],
+        "model_fields": 31,
+        "receivers": 7,
+        "files": 14,
+        "equal": true
+      },
+      "reader_refusal": {
+        "indices": [
+          4,
+          5
+        ],
+        "model_fields": 31,
+        "receivers": 7,
+        "files": 14,
+        "equal": true
+      },
+      "party_reads": {
+        "writer": [
+          {
+            "indices": [
+              21,
+              22
+            ],
+            "model_fields": 31,
+            "receivers": 7,
+            "files": 14,
+            "equal": true
+          }
+        ],
+        "reader": [
+          {
+            "indices": [
+              0,
+              1
+            ],
+            "model_fields": 31,
+            "receivers": 7,
+            "files": 14,
+            "equal": true
+          },
+          {
+            "indices": [
+              6,
+              7
+            ],
+            "model_fields": 31,
+            "receivers": 7,
+            "files": 14,
+            "equal": true
+          }
+        ]
+      }
+    },
+    "pins": {
+      "writer": {
+        "count": 50,
+        "raw_equal": true,
+        "independent_stamps": true,
+        "current_digest_mismatches": [],
+        "exact_manifest_file_paths": true
+      },
+      "reader": {
+        "count": 50,
+        "raw_equal": true,
+        "independent_stamps": true,
+        "current_digest_mismatches": [],
+        "exact_manifest_file_paths": true
+      }
+    },
+    "mutations": [
+      {
+        "name": "a_model_field_is_omitted_on_both_sides",
+        "failures": 3,
+        "failed": [
+          "the_writer_refusal_pair_is_identical_in_model_receivers_and_files",
+          "the_writer_party_read_pair_22_is_identical",
+          "every_boundary_carries_the_declared_populations"
+        ],
+        "summary_matches": true,
+        "raw_present": true,
+        "not_verifier_raised": true
+      },
+      {
+        "name": "the_final_party_boundary_has_no_successor",
+        "failures": 1,
+        "failed": [
+          "the_writer_boundaries_are_consecutive_and_scripted"
+        ],
+        "summary_matches": true,
+        "raw_present": true,
+        "not_verifier_raised": true
+      },
+      {
+        "name": "a_boundary_is_missing_in_the_middle",
+        "failures": 1,
+        "failed": [
+          "the_writer_boundaries_are_consecutive_and_scripted"
+        ],
+        "summary_matches": true,
+        "raw_present": true,
+        "not_verifier_raised": true
+      },
+      {
+        "name": "a_proof_line_is_malformed",
+        "failures": 1,
+        "failed": [
+          "writer proof"
+        ],
+        "summary_matches": true,
+        "raw_present": true,
+        "not_verifier_raised": true
+      },
+      {
+        "name": "fault_targets_the_existing_document",
+        "failures": 6,
+        "failed": [
+          "the_faulted_target_differs_from_the_last_adopted_one",
+          "two_returned_documents_are_schema_7_and_byte_distinct",
+          "the_documents_carry_the_changed_order",
+          "the_refused_target_write_created_no_file",
+          "the_other_accepted_document_kept_its_bytes",
+          "the_writer_refusal_pair_is_identical_in_model_receivers_and_files"
+        ],
+        "summary_matches": true,
+        "raw_present": true,
+        "not_verifier_raised": true
+      },
+      {
+        "name": "party_read_changes_a_model_field",
+        "failures": 3,
+        "failed": [
+          "the_writer_party_read_pair_22_is_identical",
+          "the_reader_party_read_pair_1_is_identical",
+          "the_reader_party_read_pair_7_is_identical"
+        ],
+        "summary_matches": true,
+        "raw_present": true,
+        "not_verifier_raised": true
+      },
+      {
+        "name": "snapshot_reuses_the_first_result",
+        "failures": 2,
+        "failed": [
+          "the_two_writer_snapshots_are_independently_taken",
+          "the_reader_has_its_own_fresh_pins"
+        ],
+        "summary_matches": true,
+        "raw_present": true,
+        "not_verifier_raised": true
+      }
+    ]
+  },
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED"
+}

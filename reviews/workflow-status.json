@@ -1,18 +1,11 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C186",
+  "active_cycle": "RE-C187",
   "last_transition": {
-    "id": "RE-C186-r5-to-r6",
-    "receipt": "reviews/transitions/RE-C186-r5-to-r6.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C186-r6-to-RE-C187",
+    "receipt": "reviews/transitions/RE-C186-r6-to-RE-C187.receipt.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C186",
-    "reason": "r6/N1 exhausted with 1874 complete: exact path populations built independently from resolved resources (same-size wrong-path substitution on both sides now fails), structural validation before access with named corrupt/absent documents and named successors, exactly-one-terminal continuity, controls and pins asserted by name, both guard tests capturing the complete 25-component consumer state for both writer forms and both reader guards, joined route 59/59 with 50 raw-map pins per stage and seven named ablations; TEN OF TEN starts consumed, so this review must close the cycle honestly",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -51,7 +44,14 @@
       ]
     }
   },
-  "reporting": null,
+  "reporting": {
+    "status": "pending",
+    "cycle_id": "RE-C186",
+    "kind": "cycle_result",
+    "agent_id": null,
+    "input_receipt": "reviews/transitions/RE-C186-r6-to-RE-C187.receipt.json",
+    "recorded_utc_required": true
+  },
   "last_reporting": {
     "status": "acknowledged",
     "cycle_id": "RE-C180",

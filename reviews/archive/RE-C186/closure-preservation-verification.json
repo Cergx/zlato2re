@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-11-08T10:22:51.662563+00:00",
+  "closed_cycle": "RE-C186",
+  "archive_entries": [
+    {
+      "path": "reviews/archive/RE-C186/task-plan-r6.md",
+      "sha256": "e8b5ef624f366ad6beb4b7e34104412d92c65eafc10eb02da5acb19732306659",
+      "kind": "task_plan"
+    },
+    {
+      "path": "reviews/archive/RE-C186/iteration-reports.md",
+      "sha256": "6657f2d2244d08146a3ec7736ce9c26c5a5050ee58bf414c6b32b8152d9ab57e",
+      "kind": "reports"
+    },
+    {
+      "path": "reviews/archive/RE-C186/global-plan-before-close.md",
+      "sha256": "cb3237b6827c882e9499e35d50c304ec7413de85a273bf63cbc117ef55348f53",
+      "kind": "owner"
+    },
+    {
+      "path": "reviews/archive/RE-C186/user-actions-before-close.md",
+      "sha256": "0ed60334f970daae7cf96ef9126da74b80f1ef05c635333eb4a84e9671659fa1",
+      "kind": "owner"
+    },
+    {
+      "path": "reviews/archive/RE-C186/closure.json",
+      "sha256": "686787713d6a9841bceef3e36c82a5359862541047629b8934d51af30043eac5",
+      "kind": "closure"
+    }
+  ],
+  "archive_hashes_match": true,
+  "history_prepend_preserved_all_old_bytes": true,
+  "history_old_sha256": "1e6a8627bd9834876ff31c53751d0073152db275181dc935d6358c431a8546d3",
+  "history_new_sha256": "e844b87ce3e954861a02eea3a93f207ef22e44dedc37acabd88a70a9c73cf55e",
+  "unchanged_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "b007ec0200d1690438ac3ddcb32f592be49b52c480a4fa907456554022d80240",
+    "reviews/workflow-status.json": "853e50d69323a15e424519b9b481df057808aaab1566d4c995a3d53c49791a8f",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "4c6f03dcb9b5119cef16ee411cdce7a10007f572f5fcec7e32947d4bf53b7600",
+    "replay/placed_session.py": "045f50c0d2102ce42e710380b19e848b0bd0260aedd818c7704bc11cb76f6020",
+    "replay/placed_checkpoint.py": "7cff6fc783ff8c71179962ccf3920f385665b50a40926e3ed2e27a3b37b63e42",
+    "tests/test_placed_terminal.py": "2a45439e86f621d5985b9d8ecfb3591857deb04cdb7eb997af57150fe74ee3b3",
+    "replay/README.md": "b7270069835962da9b2696dff93ae15e8d8c77bd0c053b7924f407deeab623b8",
+    "evidence/product-iteration-1873.json": "5677e4c08fd5eb62aa787300545802019e66c6dbec3e3188490d3cf9206e5a44",
+    "evidence/product-iteration-1874.json": "15601b1bb942f4e7414fea25828d15694b713f03a94efc3fb38ea2e1845b9aff"
+  },
+  "all_nonowned_selected_files_unchanged": true,
+  "next_plan": {
+    "cycle_id": "RE-C187",
+    "revision": 1,
+    "status": "active",
+    "type": "live earned-Hero carried weight in the ordinary placed-terminal inventory consumer",
+    "global_milestone": "G3",
+    "baseline_iteration": 1874,
+    "review_baseline": 1874,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C186-r6.md"
+  },
+  "canonical_start_ids": [
+    1865,
+    1866,
+    1867,
+    1868,
+    1869,
+    1870,
+    1871,
+    1872,
+    1873,
+    1874
+  ],
+  "canonical_report_ids": [
+    1865,
+    1866,
+    1867,
+    1868,
+    1869,
+    1870,
+    1871,
+    1872,
+    1873,
+    1874
+  ],
+  "canonical_outcomes": {
+    "1865": "completed",
+    "1866": "completed",
+    "1867": "completed",
+    "1868": "completed",
+    "1869": "completed",
+    "1870": "partial",
+    "1871": "completed",
+    "1872": "completed",
+    "1873": "completed",
+    "1874": "completed"
+  },
+  "reports_reset_not_yet_performed": true,
+  "review_sha256": "1d82f8ff017818dcfe10d9b2ff65b644417735fd9b34183a2043fa3430e18df7",
+  "reporter_inputs": {
+    "path": "reviews/archive/RE-C186/reporter-inputs.json",
+    "sha256": "3ad5bfe491fb4276656e37a7816c2c158585e0dffbfae60980af60ab90865f6e"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C186",
+  "final_revision": 6,
+  "status": "partial",
+  "outcome": "Return journey/known-roster Save/Load and distinct continuation plus two reached recovery edges supported; original strict-preservation/finite observing groups2/4 incomplete at the ten-start ceiling. No extension or renamed repair cycle.",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "recorded_utc": "2026-11-08T10:22:51.637820+00:00",
+  "iteration_range": [
+    1865,
+    1874
+  ],
+  "iteration_ids": [
+    1865,
+    1866,
+    1867,
+    1868,
+    1869,
+    1870,
+    1871,
+    1872,
+    1873,
+    1874
+  ],
+  "counted_iterations": 10,
+  "hard_cycle_max": 10,
+  "unfinished_iterations": [],
+  "canonical_outcomes": {
+    "1865": "completed",
+    "1866": "completed",
+    "1867": "completed",
+    "1868": "completed",
+    "1869": "completed",
+    "1870": "partial",
+    "1871": "completed",
+    "1872": "completed",
+    "1873": "completed",
+    "1874": "completed"
+  },
+  "outcome_counts": {
+    "completed": 9,
+    "partial": 1
+  },
+  "baseline_iteration": 1864,
+  "review_baseline": 1873,
+  "final_interval_iteration_ids": [
+    1874
+  ],
+  "final_interval_N": 1,
+  "final_interval_used": 1,
+  "supported_original_groups": [
+    1,
+    3
+  ],
+  "partial_original_groups": [
+    2,
+    4
+  ],
+  "unsupported_claims": [
+    "Complete guard preservation: 32-key helper (not25) omits internal content/actual input maps/full file population.",
+    "Current-tree59/59: current verify.py differs from canonical pinned verifier; boolean document results ignored by run_named.",
+    "All malformed/successor handling named before access: manifest/nested shapes and early successor indexes still unsafe.",
+    "Both-stage exact identities and effective resolver value joins: writer-only exact names, reader/save counts and meaning labels remain.",
+    "Same-size wrong-path mutation: actual14->13 collision, length-only bite.",
+    "Dropped pin exact-name bite: changed expectation declaration; count-only failures.",
+    "Corrupt document single isolated recovery bite:15 failures including13 after reader exit2."
+  ],
+  "review_path": "reviews/review-RE-C186-r6.md",
+  "audit_path": "reviews/archive/RE-C186/reviewer-verification-r6.json",
+  "audit_sha256": "c0a6e0d1b9c26f562eaff20ac3c82e4e097c095fee07e8f1b33159b7cf1f3318",
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C186/task-plan-r6.md",
+      "sha256": "e8b5ef624f366ad6beb4b7e34104412d92c65eafc10eb02da5acb19732306659",
+      "kind": "task_plan"
+    },
+    {
+      "path": "reviews/archive/RE-C186/iteration-reports.md",
+      "sha256": "6657f2d2244d08146a3ec7736ce9c26c5a5050ee58bf414c6b32b8152d9ab57e",
+      "kind": "reports"
+    },
+    {
+      "path": "reviews/archive/RE-C186/global-plan-before-close.md",
+      "sha256": "cb3237b6827c882e9499e35d50c304ec7413de85a273bf63cbc117ef55348f53",
+      "kind": "owner"
+    },
+    {
+      "path": "reviews/archive/RE-C186/user-actions-before-close.md",
+      "sha256": "0ed60334f970daae7cf96ef9126da74b80f1ef05c635333eb4a84e9671659fa1",
+      "kind": "owner"
+    }
+  ],
+  "next_cycle": {
+    "cycle_id": "RE-C187",
+    "revision": 1,
+    "status": "active",
+    "type": "live earned-Hero carried weight in the ordinary placed-terminal inventory consumer",
+    "global_milestone": "G3",
+    "baseline_iteration": 1874,
+    "review_baseline": 1874,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C186-r6.md"
+  },
+  "next_outcome_is_distinct": true,
+  "deferred": "C186 raw artifacts/revisions frozen; do not repair its return envelope or promote its acceptance under C187.",
+  "optimization": "UNMEASURED",
+  "user_only_blocker": null,
+  "unchanged_controls": "BACKGROUND ONLY; desktop terminally paused; mode/STOP/pause/owner/roles/authorization unchanged."
+}
