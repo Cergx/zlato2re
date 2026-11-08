@@ -3,7 +3,7 @@
   "cycle_id": "RE-C184",
   "revision": 4,
   "kind": "reconnaissance during the governed wait: the malformed/type refusal population at the ordinary resume boundary",
-  "recorded_utc": "2026-11-08T06:01:51+00:00",
+  "recorded_utc": "2026-11-08T06:05:15+00:00",
   "state_integrity": {
     "recorded_at_iteration": 1861
   },
@@ -126,6 +126,28 @@
         }
       },
       "property": "each refusal is NON-FATAL at the command boundary: the session printed `Refused: ...; state unchanged.`, then served `party`, then `Session closed.` with exit 0"
+    },
+    "active_page_matrix": {
+      "method": "a fresh l2_2_1 session reads `party`, then issues `load`, `save` and `restart` while a page is open, then reads `party` again",
+      "result": {
+        "exit": 0,
+        "refusals": [
+          "reply> Refused: cannot load while a page is open; dismiss it first; state unchanged.",
+          "reply> Refused: cannot save while a page is open; dismiss or answer it first; state unchanged.",
+          "reply> Refused: cannot restart while a page is open; dismiss it first; state unchanged."
+        ],
+        "party_blocks": 2,
+        "party_identical": true,
+        "party_readout": [
+          "1. L2_1.P143_Zemfira|companions: 1|total including Hero: 2|policy L2_1.P143_Zemfira: code=None name=None flag=None readback=NO_POLICY decision=unsupported|last authored result: unset",
+          "1. L2_1.P143_Zemfira|companions: 1|total including Hero: 2|policy L2_1.P143_Zemfira: code=None name=None flag=None readback=NO_POLICY decision=unsupported|last authored result: unset"
+        ],
+        "target_sha256_unchanged": true,
+        "parsing_note": "two earlier comparisons were wrong: the first included the banner chunk, the second included the following commands; each readout is now cut at the next prompt",
+        "stderr": ""
+      },
+      "claim": "all three page-gated commands refuse with `state unchanged.`, the readouts before and after are identical, and the target checkpoint file is byte-identical",
+      "parsing_correction": "two earlier comparisons were wrong: the first included the banner chunk, the second included the following commands; each readout is now cut at the next prompt"
     }
   },
   "limits": [
