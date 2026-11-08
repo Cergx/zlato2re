@@ -1,4 +1,8 @@
-<!-- re-reports {"cycle_id":"RE-C184","revision":2,"review_baseline":1856,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C184","revision":3,"review_baseline":1858,"N":3} -->
+
+Revision metadata (review1858): RE-C184r3/G5/N3, original baseline1854, review_baseline1858; cycle4/10, interval0/3 AFTER verified revise; next1859/review by1861. Decision revise_approach; all four original groups PARTIAL, acceptance_met:false/cycle_closed:false/project_complete:false. Useful pre-open restore and reached writer recovery accepted narrowly; readerU Load B matched already-live code1/absent, not changed-state A/B replacement. Missing code1/retained1, ordinary Load A/order-free replacement/selected fresh continuation, shared coherent validation and joined Load-recovery/live-consumer mutation proof. First writer save1047 bytes, not1074. See reviews/review-RE-C184-r2.md and reviews/transitions/RE-C184-r2-to-r3.json.
+
+All FOUR COMPLETED1855–1858 start markers/canonical report bodies below remain VERBATIM, including claims explicitly narrowed by the later review. Full pre-r3 file and r2 plan archived under reviews/archive/RE-C184/. NO reset/close/reporter. Historical r2/r1 metadata below is preserved context, NOT the current gate or acceptance verdict. Parent verifies specialist execution and verify-revision, aligns sole STATE/NEXT preserving all accounting/history/lessons, then revise only; never activate/verify-transition. BACKGROUND ONLY, desktop terminally paused; no user-only prerequisite, whole project incomplete, optimization UNMEASURED.
 
 Revision metadata (review1856): RE-C184r2/G5/N3, original baseline1854, review_baseline1856, cycle2/10, interval0/3 after verified revise; next1857/review by1859. Decision revise_approach, acceptance_met:false/cycle_closed:false. Schema8/code0 process persistence delivered; ORIGINAL full current/code1/noncurrent Load/continuation, coherent writer/reader/input contract and joined recovery/provenance/mutation proof remain incomplete. See reviews/review-RE-C184-r1.md and reviews/transitions/RE-C184-r1-to-r2.json. No reset, closure or reporter. Both COMPLETED starts1855/1856 and canonical report bodies below remain verbatim; the r1 initialization preamble below is historical, not the current gate or capability claim.
 
@@ -90,4 +94,26 @@ Iteration 1858 reaches the atomic-writer edge the r2 plan named and proves the p
 **Verification 18/18.** The two observing ablations the review required both bite: **dropping every order** from the encoded payload fails four checks, and **resetting every flag to zero** fails three, each naming the stored-order assertions. Both restored byte-identically and the canonical run was regenerated to 18/18. A third mutation I tried was a no-op of my own (it only inserted a comment); it is **removed from the record** rather than presented as an ablation.
 
 Limits: one reached writer failure is not a fault campaign, and write/stream failures beyond this edge are not proven atomic; the schema carries the stored policy code and state flag only; PORT_ONLY, desktop paused, no optimization claim. No product file changed, so the 140-test floor from 1857 stands.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1859, "iteration_id": "Iteration1859", "cycle_id": "RE-C184", "started_utc": "2026-11-08T04:58:43.921256+00:00"} -->
+
+<!-- re-report {"iteration": 1859, "iteration_id": "Iteration1859", "cycle_id": "RE-C184", "outcome": "completed", "body_sha256": "0724c6612fdbf9faf4ca154e832a99f3229b437e52dbfabcacddada18fa16cd1"} -->
+Iteration 1859 replaces the fragmented acceptance with one discriminating ordinary consumer.
+
+**Five documents, earned in one held child** (`runs/iteration1859-c184-consumer/`, exit 0, empty stderr): code0/flag1 current (1044 B), code1/**absent** flag current (1047 B), code0/flag1 removed/noncurrent (1049 B), code1/absent removed/noncurrent (1052 B) and order-free (978 B). All five are byte-distinct.
+
+**The joins are discriminating now.** The reviewer's core objection was that my previous "replacement" proved nothing because the live state already matched. Here the loads run as **A→B→C→D→E→A**, so every load replaces a different live state. At the boundary immediately after each load, the whole model carries exactly the document's policies/flags, roster, `party_result`, `resumed` and `checkpoint_path`; the document's sha256 is unchanged at that boundary; and the **published** party readout names the exact order line (`code=0 … flag=1`, `code=1 … flag=None`, the noncurrent diagnostic, or the all-absent line for the order-free document).
+
+**Writer recovery on this route:** the atomic-replace fault fires on the second of three save attempts of the removal document, with temp and target present and the binding restored before the raise. The refused save changes neither the model nor the watched bytes, and the third attempt writes the identical document.
+
+**Continuation and refusal:** after loading A, `open` republishes page 886 and the selected reply 4391 publishes page 4394 — a real offered continuation from loaded state, with the order intact. A **copy** of document D with a non-member person is refused at the ordinary boundary (`not an admitted member; state unchanged.`), the fresh child still holds no orders, and neither file is modified.
+
+**Two source defects fixed.** The reproduced flag-only crash (`int(None)`) is gone: a flag-only row now encodes `policy_code: null`, resume installs it, and the resumed session can save again. And the write side now applies the reader's own domain and coherence checks plus the admitted-member check **before any byte is written** — the parity gap the review named with file paths.
+
+**Verification 62/62; module 142 OK** (332.8 s, +2 tests). The three ablations fail **post-Load joins**, not payload serialisation: dropping every order fails 4 join checks, resetting every flag on save fails 2, and resetting the flag **at load** — file correct, install wrong — fails 3.
+
+**One plan-vocabulary correction, measured rather than assumed:** no authored route produces code1 **with** an explicit flag. `4391/4443/568` always stores policies `{1}` with flags `{}`, continuations do not change it, and `4462` then `4443` is not offered. The two code1 documents therefore differ by roster, not by flag presence. The schema and reader do represent flag-only rows, and that path is now fixed and tested.
+
+Limits: five documents are the authored population, not every possible stored pair; one writer edge is not a fault campaign; PORT_ONLY, desktop paused, no optimization claim.
 <!-- /re-report -->

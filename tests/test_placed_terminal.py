@@ -3,6 +3,7 @@ import contextlib
 import io
 import json
 import os
+import pathlib
 import sys
 import tempfile
 import unittest
@@ -3538,6 +3539,75 @@ else:
                 'command_id': REMOVE_FROM_HERO_PARTY_NAME,
                 'person': 'L2_1.P143_Zemfira', 'result': 2.0},)})
         self.assertIs(zemfira.party, roster)
+
+    def test_a_flag_only_stored_order_round_trips(self):
+        import tempfile
+
+        from party import AllyPolicyState
+        from replay import placed_checkpoint
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            path = os.path.join(base, 'flag-only.json')
+            session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            # No page is open, so the save boundary is reachable directly.
+            session.policy_state = AllyPolicyState(
+                {}, {'L2_1.P143_Zemfira': 1})
+            session.save(path)
+            document = json.loads(pathlib.Path(path).read_text(encoding='utf-8'))
+            self.assertEqual(document['orders'],
+                             [{'person': 'L2_1.P143_Zemfira',
+                               'policy_code': None, 'state_flag': 1}])
+            reader = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            reader.resume(path)
+            self.assertEqual(reader.policy_state.stored(),
+                             {'policies': {}, 'flags': {'L2_1.P143_Zemfira': 1}})
+            # The loaded state round-trips again: a flag-only row is encodable,
+            # so a resumed session can save without a fabricated policy code.
+            second = os.path.join(base, 'flag-only-again.json')
+            reader.save(second)
+            again = json.loads(pathlib.Path(second).read_text(encoding='utf-8'))
+            self.assertEqual(again['orders'],
+                             [{'person': 'L2_1.P143_Zemfira',
+                               'policy_code': None, 'state_flag': 1}])
+
+    def test_the_writer_refuses_what_the_reader_would_refuse(self):
+        import tempfile
+
+        from party import AllyPolicyState
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            session.open()
+            session.choose(4391)
+            session.choose(4462)
+            session.choose(568)
+            good = os.path.join(base, 'good.json')
+            session.save(good)
+            written = pathlib.Path(good).read_bytes()
+
+            # A result outside the authored closings is refused before writing.
+            session.party_result = 4.0
+            with self.assertRaises(PlacedSessionRefused):
+                session.save(good)
+            self.assertEqual(pathlib.Path(good).read_bytes(), written)
+
+            # A removed roster cannot carry the reunion result.
+            session.party_result = 2.0
+            members, party_result = session.party, session.party_result
+            session.party = None
+            try:
+                with self.assertRaises(PlacedSessionRefused):
+                    session.save(good)
+                self.assertEqual(pathlib.Path(good).read_bytes(), written)
+            finally:
+                session.party, session.party_result = members, party_result
+
+            # An order naming a person who is not an admitted member refuses.
+            session.policy_state = AllyPolicyState(
+                {'L2_1.P999_Not_A_Member': 0}, {'L2_1.P999_Not_A_Member': 1})
+            with self.assertRaises(PlacedSessionRefused):
+                session.save(good)
+            self.assertEqual(pathlib.Path(good).read_bytes(), written)
 
     def test_atlas_marks_only_an_exact_pin_and_never_fuzzily_matches(self):
         from host_data import pak_data_dir

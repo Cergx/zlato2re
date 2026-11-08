@@ -1,0 +1,196 @@
+{
+  "iteration": 1859,
+  "cycle_id": "RE-C184",
+  "revision": 3,
+  "kind": "one coherent ordinary consumer: five distinct stored-order documents, five discriminating post-Load joins, the writer fault before an identical retry, a selected offered continuation and a bounded refusal of a tampered copy",
+  "recorded_utc": "2026-11-08T09:20:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1859
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": "replay/placed_session.py: the flag-only path no longer coerces a missing policy code (int(None) crash removed) and its policy is carried as null; save now applies the reader's domain and coherence checks and the admitted-member check for every stored order BEFORE any byte is written. tests/test_placed_terminal.py: +2 tests (flag-only round trip incl. a second save, and the write-side refusals with the previous file untouched). replay/README.md documents both. Module 142 OK (332.8 s; floor 140 -> 142).",
+  "measured": {
+    "child": {
+      "pid": 8012,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "directory": "runs/iteration1859-c184-consumer"
+    },
+    "documents": {
+      "A": {
+        "bytes": 1044,
+        "sha256_head": "05d6a292",
+        "orders": [
+          {
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 0,
+            "state_flag": 1
+          }
+        ],
+        "party": [
+          "L2_1.P143_Zemfira"
+        ],
+        "party_result": null,
+        "kind": "current code0/flag1"
+      },
+      "B": {
+        "bytes": 1047,
+        "sha256_head": "f92e7bff",
+        "orders": [
+          {
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 1,
+            "state_flag": null
+          }
+        ],
+        "party": [
+          "L2_1.P143_Zemfira"
+        ],
+        "party_result": null,
+        "kind": "current code1/ABSENT flag"
+      },
+      "C": {
+        "bytes": 1049,
+        "sha256_head": "2edd6d91",
+        "orders": [
+          {
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 0,
+            "state_flag": 1
+          }
+        ],
+        "party": [],
+        "party_result": 3.0,
+        "kind": "removed/noncurrent code0/flag1"
+      },
+      "D": {
+        "bytes": 1052,
+        "sha256_head": "62a56905",
+        "orders": [
+          {
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 1,
+            "state_flag": null
+          }
+        ],
+        "party": [],
+        "party_result": 3.0,
+        "kind": "removed/noncurrent code1/absent"
+      },
+      "E": {
+        "bytes": 978,
+        "sha256_head": "931eff38",
+        "orders": [],
+        "party": [
+          "L2_1.P143_Zemfira"
+        ],
+        "party_result": null,
+        "kind": "order-free"
+      }
+    },
+    "loads": {
+      "order": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "A"
+      ],
+      "each_load": "the boundary immediately after the load carries exactly the document's policies/flags, roster, party_result, resumed=true and checkpoint_path; the document sha256 is unchanged at that boundary; the published party readout names the exact order line or the all-absent line",
+      "discrimination": "every load replaces a DIFFERENT live state (A->B->C->D->E->A), so an unchanged readout could not pass"
+    },
+    "writer_fault": {
+      "call": 5,
+      "source_exists": true,
+      "target_exists": true,
+      "restored_is_real": true,
+      "meaning": "the second of three save attempts of document C; the refused save changed neither the model nor the watched bytes and the third attempt wrote the identical C document"
+    },
+    "continuation": {
+      "steps": [
+        "load A",
+        "open",
+        "4391",
+        "dismiss",
+        "party"
+      ],
+      "pages": [
+        "Page 886 (L2_1.P143_Zemfira) offering 892/6645/4391",
+        "Page 4394 (L2_1.P143_Zemfira) offering 4443/4462/4502"
+      ],
+      "after": "party still reads code=0 name=CMD_ALLY_DO_NOT_FIGHT flag=1"
+    },
+    "refusal": {
+      "tampered_copy_of_D": "person rewritten to L2_1.P999_Not_A_Member",
+      "output": "Refused: ... not an admitted member; state unchanged.",
+      "after": "the fresh child still holds policy_state {policies: {}, flags: {}} and resumed=false",
+      "documents_untouched": "doc-D and the tampered copy are both unchanged by the refusal"
+    },
+    "envelope": {
+      "sink": {
+        "guard_installed": true,
+        "guarded_entries": 7,
+        "all_bindings_true": true,
+        "identity_first_control_raised": true,
+        "main_log_lines": 1,
+        "product_attempts": 0
+      },
+      "pins": {
+        "count": 40,
+        "stable": true
+      },
+      "execution": "argv/cwd/executable/PID/exit plus the effective environment"
+    },
+    "verifier": {
+      "path": "runs/iteration1859-c184-consumer/verify.py",
+      "result": "62 checks passed, 0 failures"
+    },
+    "ablations": [
+      {
+        "name": "drop_order_on_save",
+        "failures": 11,
+        "post_load_joins_failed": 4,
+        "joins": [
+          "load_B_publishes_its_exact_order_line",
+          "load_C_publishes_the_noncurrent_diagnostic",
+          "load_D_publishes_the_noncurrent_diagnostic",
+          "load_A_publishes_its_exact_order_line"
+        ]
+      },
+      {
+        "name": "flag_reset_on_save",
+        "failures": 9,
+        "post_load_joins_failed": 2,
+        "joins": [
+          "load_B_publishes_its_exact_order_line",
+          "load_A_publishes_its_exact_order_line"
+        ]
+      },
+      {
+        "name": "flag_reset_on_load",
+        "failures": 3,
+        "post_load_joins_failed": 3,
+        "joins": [
+          "load_C_installs_the_exact_stored_state",
+          "load_A_installs_the_exact_stored_state",
+          "load_A_publishes_its_exact_order_line"
+        ],
+        "meaning": "the strongest case: the file is correct and the INSTALL is wrong, and only the post-Load joins fail"
+      }
+    ],
+    "restores": "all three ablations restored byte-identically; the canonical run was regenerated to 62/62"
+  },
+  "plan_vocabulary_finding": {
+    "plan_phrase": "code1/retained1 and code1/ABSENT were listed as two distinct documents",
+    "measurement": "no authored route on l2_2_1 produces code1 WITH an explicit flag: 4391/4443/568 always stores policies {1} with flags {}; 892 and 4391 continuations do not change it; 4462 then 4443 is not offered",
+    "consequence": "the distinct code1 document carries an ABSENT flag; the two code1 documents in this route differ by roster (current vs removed), not by flag presence",
+    "not_a_defect": "the schema and the reader both represent flag-only and policy-only rows; the flag-only path is now fixed and tested, so a flag-only document can be authored by a caller even though no authored reply produces one"
+  },
+  "limits": [
+    "Five documents are the authored population, not every possible stored pair.",
+    "One writer fault edge; no fault campaign.",
+    "PORT_ONLY; no native AI, commerce or parity claim; desktop paused; no optimization claim."
+  ],
+  "desktop_required": false
+}

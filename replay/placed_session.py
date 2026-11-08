@@ -857,8 +857,14 @@ class PlacedSession:
                                      or isinstance(flag, bool)):
                 raise PlacedSessionRefused(
                     'the stored order of %s carries a non-integer flag' % person)
+            if code is not None and (not isinstance(code, int)
+                                     or isinstance(code, bool)):
+                raise PlacedSessionRefused(
+                    'the stored order of %s carries a non-integer policy code' % person)
             # Absent stays absent: None is not the same as an explicit zero.
-            rows.append({'person': person, 'policy_code': int(code),
+            # A FLAG-ONLY entry keeps its policy absent instead of coercing None.
+            rows.append({'person': person,
+                         'policy_code': (None if code is None else int(code)),
                          'state_flag': (None if flag is None else int(flag))})
         return rows
 
@@ -905,6 +911,27 @@ class PlacedSession:
                 raise PlacedSessionRefused(
                     'the companion progress is not one of the supported closed '
                     'removed or rejoined states')
+            # Writer/reader parity: the same domain and coherence checks the
+            # decoder applies are applied BEFORE any byte is written.
+            result = self.party_result
+            if result is not None and float(result) not in (2.0, 3.0):
+                raise PlacedSessionRefused(
+                    'the companion party result %r is not one of the supported '
+                    'authored closings' % result)
+            if tuple(self.party.members) == () and result is not None \
+                    and float(result) != 3.0:
+                raise PlacedSessionRefused(
+                    'a removed roster cannot carry the reunion party result')
+            if tuple(self.party.members) and float(result or 0.0) == 3.0:
+                raise PlacedSessionRefused(
+                    'an admitted roster cannot carry the removal party result')
+            admitted = admitted_party(self.levels, self.level)
+            admitted_members = () if admitted is None else tuple(admitted.members)
+            for row in orders:
+                if row['person'] not in admitted_members:
+                    raise PlacedSessionRefused(
+                        'the stored order of %s names a person who is not an '
+                        'admitted member' % row['person'])
             size = placed_checkpoint.save_companion_checkpoint(
                 target, self.identity(), self.committed, self.party.members,
                 self.party_result, self.resource_blobs(), self.session_values(),

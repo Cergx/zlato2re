@@ -1175,6 +1175,13 @@ retained order — and `restart` still clears the live map while leaving the fil
 untouched. A row naming a person who is not an admitted member is refused on
 load, and so is a malformed row.
 
+The write side applies the same checks the reader applies, **before any byte is
+written**: an unsupported party result, a removed roster carrying the reunion
+result (or an admitted roster carrying the removal result) and an order naming a
+non-member all refuse with the previous file untouched. A flag-only row (a
+stored flag with no policy code) is encodable: its `policy_code` stays `null`
+rather than being coerced, so a resumed flag-only session can save again.
+
 ## Read-only spell-effect frame preview
 
 From either main viewer mode, “Preview BoilingBlood effect frames
