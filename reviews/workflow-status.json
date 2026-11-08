@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C184",
+    "reason": "C184 r3 delivered one coherent discriminating consumer: five byte-distinct documents loaded B->C->D->E->A with exact post-Load joins (model, roster, result, path, unchanged sha256, published readout), the writer fault on the second of three C saves before an identical retry, a selected offered continuation from loaded state, a tampered-copy refusal at the ordinary boundary, and ablations failing the post-Load joins (drop-order 4, flag-reset-on-load 3); the flag-only crash and the writer/reader parity gap are fixed with 142 module tests",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
