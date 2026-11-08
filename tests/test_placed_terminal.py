@@ -904,6 +904,40 @@ else:
         code, text = _run(session, 'inventory\nquit\n')
         self.assertIn('carried total: 20 native units (2 kg)', text)
 
+    def test_a_money_only_live_owner_publishes_a_legitimate_zero_total(self):
+        """Zero is a real measurement, not the absent-owner case.
+
+        The fresh Hero producer yields exactly the money, whose packaged weight
+        resolves to zero native units, so the readout must say 0 rather than
+        decline or invent a number.
+        """
+        import inventory
+        from host_data import pak_data_dir
+        from pak_reader import Pak
+
+        directory = pak_data_dir()
+        items = Pak(os.path.join(directory, 'items.pak'))
+        sdb = Pak(os.path.join(directory, 'sdb.pak'))
+        scripts = Pak(os.path.join(directory, 'scripts.pak'))
+        owner = inventory.initialize_fresh_hero_inventory(
+            scripts, sdb, items, world_level=0, rng_seed=1)
+        self.assertEqual([(row.item_reference, row.amount) for row in owner.items],
+                         [(812, 1000)])
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.hero_owner = inventory.ScriptPersonOwnerBinding('Hero', owner)
+        code, text = _run(session, 'inventory\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('kind=18 reference=812 amount=1000', text)
+        self.assertIn('carried total: 0 native units (0 kg) from 1 owned record(s)', text)
+        # The same aggregate reports the native panel's 0.1 kg once the
+        # one-unit bracelet is carried.
+        import dataclasses
+        granted = dataclasses.replace(
+            owner, items=owner.items + (inventory.CurrentItem(0x19, 1019, 1, 0x28, 1),))
+        session.hero_owner = inventory.ScriptPersonOwnerBinding('Hero', granted)
+        code, text = _run(session, 'inventory\nquit\n')
+        self.assertIn('carried total: 1 native units (0.1 kg) from 2 owned record(s)', text)
+
     def test_item_detail_publishes_no_fragment_when_the_weight_source_fails(self):
         import item_catalog
 

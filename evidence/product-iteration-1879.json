@@ -1,0 +1,55 @@
+{
+  "iteration": 1879,
+  "cycle_id": "RE-C187",
+  "revision": 2,
+  "kind": "the legitimate zero-owner total measured from the real producer, with its reachable boundary",
+  "recorded_utc": "2026-11-08T11:29:45+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1879
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "tests/test_placed_terminal.py"
+    ],
+    "test_added": "test_a_money_only_live_owner_publishes_a_legitimate_zero_total",
+    "suite": "156 tests OK in 364.559 s"
+  },
+  "measured": {
+    "producer": "inventory.initialize_fresh_hero_inventory(scripts, sdb, items, world_level=0, rng_seed=1)",
+    "owner_rows": [
+      [
+        812,
+        1000
+      ]
+    ],
+    "carried_units": 0,
+    "kilograms": 0.0,
+    "after_bracelet_grant": {
+      "rows": [
+        [
+          812,
+          1000
+        ],
+        [
+          1019,
+          1
+        ]
+      ],
+      "carried_units": 1,
+      "kilograms": 0.1
+    },
+    "reading": "the fresh Hero producer yields only the money, whose packaged weight resolves to zero, so the readout prints `carried total: 0 native units (0 kg)`; the same aggregate prints 1 unit (0.1 kg) once the one-unit bracelet is carried, matching the retained native panel's `Вес 0.1`",
+    "distinction": "the absent-owner case still prints `Inventory unavailable`, so zero and unavailable are not conflated"
+  },
+  "boundary": {
+    "reachable": "a restored or producer-built money-only owner",
+    "not_reachable": "no ordinary placed-terminal route yields a money-only owner: `l1_3` never initialises the fresh Hero (probed at (127,186) and after `open`), and the only owner-producing route at `l10_1` always grants the 20-unit sword with the money",
+    "recorded_in": "runs/iteration1879-c187/boundary.md"
+  },
+  "limits": [
+    "One producer and one consumer; the zero boundary is stated rather than invented. PORT_ONLY; no capacity denominator, encumbrance or native actor parity; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}

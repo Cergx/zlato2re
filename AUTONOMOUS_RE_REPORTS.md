@@ -77,3 +77,19 @@ Verifier **15/15**. Ablations, each run inside its own mutation window: fault ne
 
 PORT_ONLY; desktop paused; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1879, "iteration_id": "Iteration1879", "cycle_id": "RE-C187", "started_utc": "2026-11-08T11:30:29.768286+00:00"} -->
+
+<!-- re-report {"iteration": 1879, "iteration_id": "Iteration1879", "cycle_id": "RE-C187", "outcome": "completed", "body_sha256": "7756719c2cc6821640d16c618daf47cf4070264259e4d854a38e10c63236e622"} -->
+**Accounting note.** The durable `begin` for 1879 was recorded **after** its work: I measured the zero, added the test, ran the suite and wrote the boundary before opening the start, and the protocol refused the finish until the start existed. The start is recorded now and the iteration is counted normally; no earlier row was rewritten and the work is not renumbered.
+
+Iteration 1879 measures the legitimate zero the review said was missing, and states where it can and cannot be reached.
+
+**The zero is source-backed.** `inventory.initialize_fresh_hero_inventory(scripts, sdb, items, world_level=0, rng_seed=1)` — the real fresh-Hero producer — yields exactly `(812, 1000)` money, and `inventory.carried_weight` returns **0 native units (0.0 kg)** because the money's packaged weight resolves to zero. Adding the Kotar one-unit bracelet through the same aggregate gives **1 unit (0.1 kg)**, the retained native panel's own `Вес 0.1`. Both numbers come from the recovered rule, so zero is a measurement, not an absence.
+
+**The consumer keeps the two states apart.** The new test binds that producer's owner to the terminal and asserts `carried total: 0 native units (0 kg) from 1 owned record(s)`, then `1 native units (0.1 kg)` after the bracelet, while the absent-owner case still prints `Inventory unavailable`.
+
+**The boundary, stated rather than papered over.** No ordinary *placed-terminal* route yields a money-only owner: `l1_3` never initialises the fresh Hero (probed before and after `open`), and `l10_1`'s only owner-producing route always grants the 20-unit sword with the money. The legitimate zero is therefore reachable there only through a restored or producer-built owner — which is exactly how it is now measured, instead of a fabricated record set.
+
+Suite **156 OK in 364.56 s**. PORT_ONLY; desktop paused; optimization UNMEASURED.
+<!-- /re-report -->
