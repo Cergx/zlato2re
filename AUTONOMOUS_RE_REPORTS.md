@@ -27,3 +27,19 @@ Suite after the fix: **154 OK in 363.53 s** (the only failure in the first run w
 the help banner now legitimately contains the words "carried total", so the partial-publication test targets the
 readout line instead).
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1876, "iteration_id": "Iteration1876", "cycle_id": "RE-C187", "started_utc": "2026-11-08T10:52:00.805914+00:00"} -->
+
+<!-- re-report {"iteration": 1876, "iteration_id": "Iteration1876", "cycle_id": "RE-C187", "outcome": "completed", "body_sha256": "45a85c9f5659cdc84d42e01b9481ab7c49d75c67a271226ac8e4e3c14ba9e9c2"} -->
+Iteration 1876 proves the carried total's lifecycle in one held ordinary CLI child, and finds a real defect on the way.
+
+**The defect.** `print_item_detail` printed `Item: kind=… ` and `technical_name:` and only then resolved the packaged weight, so the injected source fault left a **published fragment** behind the refusal. It now resolves the name, description and weight first and prints the block once; a unit test (`test_item_detail_publishes_no_fragment_when_the_weight_source_fails`) pins that no `Item:` or `packaged_weight:` line appears when the source fails, and that the next read is normal.
+
+**The lifecycle, measured in one process.** `inventory` before the reward says `Inventory unavailable` (never zero); the authored `7629` earns `(812, 1000)` and `(532, 1)`; `inventory` prints `carried total: 20 native units (2 kg)`; the armed fault at weight-resolve call 3 refuses `item 0 532` with **no** detail fragment; `inventory` prints the same total again; `restart` drops the owner through the supported lifecycle step, and the last read is unavailable again. Exactly two readouts carry a total, two say unavailable, and one refusal occurs.
+
+**The total is recomputed, not matched.** The verifier rebuilds the expected units from the model's owner rows through `item_catalog.resolve_item_weight` and requires the printed line to carry that number — so a wrong constant fails even though a string match would pass. Ablations: wrong constant 3, detail printing before resolving 1, fault never firing 2, `restart` dropped 3 (named), and a toggling read mutation 1 (the repeat-identity pair). All restored byte-identically.
+
+**My slips this start**: the first partial-publication assertion was polluted by the banner echoing argv (a sibling test id contains the bare token), a dropped `restart` crashed the verifier until I named it, and my first read-mutation was idempotent so the pair matched.
+
+Suite **155 OK in 365.50 s**. PORT_ONLY; desktop paused; optimization UNMEASURED.
+<!-- /re-report -->

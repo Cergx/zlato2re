@@ -251,7 +251,13 @@ class PlacedTerminalSession(PlacedSession):
         print('\n'.join(lines), file=stream)
 
     def print_item_detail(self, kind, reference, stream):
-        """Resolve exactly one owned row and its packaged text, read-only."""
+        """Resolve exactly one owned row and its packaged text, read-only.
+
+        Everything is resolved before a single line is printed: a late source
+        failure refuses with no partial detail fragment.
+        """
+        from item_catalog import resolve_item_weight
+
         if self.hero_owner is None:
             print('Item unavailable: no earned or restored Hero owner exists.',
                   file=stream)
@@ -268,31 +274,31 @@ class PlacedTerminalSession(PlacedSession):
                 'item kind=%d reference=%d is ambiguous: %d owned records'
                 % (kind, reference, len(matches)))
         row = matches[0]
-        _items, sdb = self._owner_paks()
+        items_pak, sdb = self._owner_paks()
         description = packaged_item_description(sdb, reference)
+        weight = resolve_item_weight(items_pak, reference)
         technical = (row['technical_name']
                      if row['technical_name'] is not None else
                      ('ambiguous unavailable'
                       if row['technical_name_ambiguous'] else 'unavailable'))
         packaged = (row['packaged_name']
                     if row['packaged_name'] is not None else 'unavailable')
-        print('Item: kind=%d reference=%d amount=%d raw_flags=%d stack_limit=%d'
-              % (row['kind'], row['reference'], row['amount'],
-                 row['raw_flags'], row['stack_limit']), file=stream)
-        print('  technical_name: %s' % technical, file=stream)
-        from item_catalog import resolve_item_weight
-        items_pak, _sdb_again = self._owner_paks()
-        weight = resolve_item_weight(items_pak, reference)
-        print('  packaged_name: %s (provenance: sdb\\items\\lit_names.sdb; '
-              'PORT_ONLY, not native-confirmed)' % packaged, file=stream)
-        print('  packaged_weight: %d native units (%g kg) per unit, %d units '
-              'carried (provenance: %s)'
-              % (weight.raw_units, weight.kilograms, row['amount'],
-                 weight.source_record), file=stream)
-        print('  packaged_description: %s (provenance: '
-              'sdb\\items\\descriptions.sdb; PORT_ONLY, not native-confirmed)'
-              % (description if description is not None else 'unavailable'),
-              file=stream)
+        lines = [
+            'Item: kind=%d reference=%d amount=%d raw_flags=%d stack_limit=%d'
+            % (row['kind'], row['reference'], row['amount'],
+               row['raw_flags'], row['stack_limit']),
+            '  technical_name: %s' % technical,
+            '  packaged_name: %s (provenance: sdb\\items\\lit_names.sdb; '
+            'PORT_ONLY, not native-confirmed)' % packaged,
+            '  packaged_description: %s (provenance: '
+            'sdb\\items\\descriptions.sdb; PORT_ONLY, not native-confirmed)'
+            % (description if description is not None else 'unavailable'),
+            '  packaged_weight: %d native units (%g kg) per unit, %d units '
+            'carried (provenance: %s)'
+            % (weight.raw_units, weight.kilograms, row['amount'],
+               weight.source_record),
+        ]
+        print('\n'.join(lines), file=stream)
 
     TRADE_PAGE_ROWS = 20
 

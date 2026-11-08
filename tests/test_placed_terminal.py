@@ -904,6 +904,33 @@ else:
         code, text = _run(session, 'inventory\nquit\n')
         self.assertIn('carried total: 20 native units (2 kg)', text)
 
+    def test_item_detail_publishes_no_fragment_when_the_weight_source_fails(self):
+        import item_catalog
+
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        _run(session, '7629\n')
+        real = item_catalog.resolve_item_weight
+
+        def fail(items_pak, template_id):
+            raise item_catalog.ItemTemplateError('injected missing weight source')
+
+        item_catalog.resolve_item_weight = fail
+        try:
+            code, text = _run(session, 'item 0 532\nquit\n')
+        finally:
+            item_catalog.resolve_item_weight = real
+        self.assertEqual(code, 0)
+        self.assertIn('Refused: item detail source read failed', text)
+        # Not one line of the detail may be published before the source resolves.
+        self.assertNotIn('Item: kind=0 reference=532', text)
+        self.assertNotIn('technical_name: SWR_1_02_1', text)
+        # The banner echoes argv, and a test id can contain the bare token;
+        # the readout line carries a colon, so that is the precise needle.
+        self.assertNotIn('packaged_weight:', text)
+        code, text = _run(session, 'item 0 532\nquit\n')
+        self.assertIn('packaged_weight: 20 native units (2 kg) per unit, 1 units carried',
+                      text)
+
     def test_item_detail_shows_the_packaged_weight(self):
         session = PlacedTerminalSession(level='l10_1', target=(210, 125))
         _run(session, '7629\n')

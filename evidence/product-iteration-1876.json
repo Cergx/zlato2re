@@ -1,0 +1,101 @@
+{
+  "iteration": 1876,
+  "cycle_id": "RE-C187",
+  "revision": 1,
+  "kind": "live lifecycle and atomic inspection of the carried total in one held ordinary CLI child",
+  "recorded_utc": "2026-11-08T11:04:42+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1876
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_terminal.py",
+      "tests/test_placed_terminal.py"
+    ],
+    "defect_found_and_fixed": "print_item_detail printed `Item: …` and `technical_name:` BEFORE resolving the weight, so a late source failure left a published fragment; it now resolves name, description and weight first and prints the whole block once",
+    "test_added": "test_item_detail_publishes_no_fragment_when_the_weight_source_fails",
+    "suite": "155 tests OK in 365.501 s"
+  },
+  "measured": {
+    "child": {
+      "pid": 304,
+      "exit": 0,
+      "pins": 44
+    },
+    "route": [
+      "inventory (no owner)",
+      "7629 (earn)",
+      "dismiss",
+      "inventory (20)",
+      "item 0 532 (faulted)",
+      "inventory (20 again)",
+      "restart",
+      "inventory (no owner)"
+    ],
+    "reads": "two readouts print `carried total: 20 native units`; two print `Inventory unavailable`; exactly one refusal",
+    "total_join": "the printed total is RECOMPUTED in the verifier from the model's owner rows through `item_catalog.resolve_item_weight`, not matched as a string",
+    "fault": "one reached source fault at packaged-weight resolve call 3, binding restored before the raise, and no detail line published",
+    "bootstrap": "restart is the supported lifecycle step back to no owner; the route was not mutated by assignment",
+    "verifier": "16 checks passed, 0 failures"
+  },
+  "ablations": {
+    "the_total_is_a_wrong_constant": {
+      "failures": 3,
+      "failed": [
+        "the_printed_total_is_recomputed_from_the_live_rows",
+        "the_detail_was_refused_before_publication",
+        "the_fault_reached_a_real_source_resolve"
+      ]
+    },
+    "the_detail_prints_before_resolving": {
+      "failures": 1,
+      "failed": [
+        "the_detail_was_refused_before_publication"
+      ]
+    },
+    "the_fault_never_fires": {
+      "failures": 2,
+      "failed": [
+        "the_detail_was_refused_before_publication",
+        "the_fault_reached_a_real_source_resolve"
+      ]
+    },
+    "restart_is_dropped_from_the_route": {
+      "failures": 3,
+      "failed": [
+        "the_route_is_the_expected_sequence",
+        "the_printed_total_is_recomputed_from_the_live_rows",
+        "restart_is_the_supported_way_back_to_no_owner"
+      ]
+    },
+    "the_read_mutates_state": {
+      "failures": 1,
+      "failed": [
+        "the_repeat_read_left_every_population_identical"
+      ]
+    }
+  },
+  "self_corrections": [
+    {
+      "what": "my first partial-publication assertion was polluted by the banner",
+      "why": "the banner echoes argv, and the sibling test id contains the bare token `packaged_weight`",
+      "fix": "the needle is the colon-terminated readout field `packaged_weight:`, and the harness verifier uses the same form"
+    },
+    {
+      "what": "a dropped `restart` crashed the verifier",
+      "why": "`commands.index('restart')` raised before any named guard",
+      "fix": "the check now names the missing lifecycle step"
+    },
+    {
+      "what": "the first `read mutates state` mutation was idempotent",
+      "why": "it set a constant, so consecutive boundaries matched",
+      "fix": "it toggles a counter, and the repeat-identity predicate bites"
+    }
+  ],
+  "limits": [
+    "One owner, one route and one fault; no capacity denominator, encumbrance, equipment action or native actor parity. PORT_ONLY; desktop paused; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}
