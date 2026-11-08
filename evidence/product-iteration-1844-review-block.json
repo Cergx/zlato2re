@@ -41,6 +41,12 @@
         "prompt": "full assignment, retried after the pause",
         "seconds": 10,
         "returncode": 1
+      },
+      {
+        "receipt": "runs/opencode-migration/20261108T000309Z-ba91c9f3.json",
+        "prompt": "full assignment, retried at the following resume point",
+        "seconds": 14,
+        "returncode": 1
       }
     ],
     "transcript_evidence": "each session reaches an assistant message with content [], usage totalTokens 0 and no error object, then a normal session_exit; the credential pin and the user prompt are present, so the request is sent and the completion comes back empty",
@@ -53,7 +59,7 @@
       "measured": "the file is 4201 bytes and its diff is a three-line wording change ('the existing slow role' -> 'the existing OMP @slow role') plus a trailing line; it is structurally intact",
       "conclusion": "the definition is not the cause; the failure remains specific to the gpt-6.1-sol route"
     },
-    "attempt_count": 5
+    "attempt_count": 6
   },
   "what_was_not_done": [
     "no self-review: only re-strategist may decide the cycle, and a fabricated verdict would corrupt the workflow",
@@ -70,5 +76,17 @@
     "This records an infrastructure failure; it makes no claim about the product or the cycle's acceptance."
   ],
   "desktop_required": false,
-  "stop_reason": "unrecoverable provider failure after bounded diagnosis (five dispatches across two resume points, including a one-line probe, with a same-provider control that succeeded). The protocol forbids self-review, role/model remapping and continuing past a pending mandatory review, so the autonomous run stops here with the gate pending and all delivered work committed."
+  "stop_reason": "unrecoverable provider failure after bounded diagnosis (five dispatches across two resume points, including a one-line probe, with a same-provider control that succeeded). The protocol forbids self-review, role/model remapping and continuing past a pending mandatory review, so the autonomous run stops here with the gate pending and all delivered work committed.",
+  "full_suite_verification": {
+    "command": "python -B tests/run_all.py",
+    "result": "TOTAL 1003 tests OK; 8 skipped (test_save_r2_legs.py: 2, test_viewer_input_consumer.py: 6 — desktop-gated)",
+    "why": "the 1843/1844 product changes (readout boundary refusal, unavailable-membership diagnostics) touch shared session and terminal code, so the whole suite was run, not only the terminal module",
+    "conclusion": "no cross-suite regression from the committed changes"
+  },
+  "operator_decision": {
+    "recorded_utc": "2026-11-08T05:10:00Z",
+    "choice": "wait for gpt-6.1-sol to recover",
+    "meaning": "the re-strategist route stays unchanged; the autonomous loop is PAUSED at the review gate, and a future invocation retries the same assignment rather than taking another decision",
+    "retry_policy": "one dispatch per invocation with the existing assignment file; do not poll within a turn and do not self-review, remap the role or continue into iteration 1845"
+  }
 }
