@@ -1,0 +1,29 @@
+{
+  "iteration": 1869,
+  "cycle_id": "RE-C186",
+  "revision": 2,
+  "kind": "correction: the report body and the dispatched reviewer assignment quoted PIDs from the pre-ablation run",
+  "recorded_utc": "2026-11-08T08:42:37+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1869
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "supersedes": {
+    "writeup_pids": {
+      "recorded": "writer 7508 / reader 5452",
+      "correct": "writer 5184 / reader 10444",
+      "why": "ablate.py re-ran the canonical stage last, so the retained canonical/manifest.json and reader-manifest.json describe the final run; the evidence file already carried those numbers"
+    },
+    "reviewer_assignment_pids": {
+      "recorded": "writer 7508 / reader 5452",
+      "correct": "writer 5184 / reader 10444",
+      "why": "same stale pair; corrected on disk after dispatch, so the reviewer may still see the old pair"
+    }
+  },
+  "note": "The verifier, the retained mutation artifacts and the evidence all refer to the final run; only the prose numbers were stale. Recorded instead of silently edited.",
+  "limits": [
+    "Prose correction only; no measured value changes."
+  ],
+  "desktop_required": false
+}
