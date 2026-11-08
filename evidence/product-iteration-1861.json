@@ -1,0 +1,146 @@
+{
+  "iteration": 1861,
+  "cycle_id": "RE-C184",
+  "revision": 4,
+  "kind": "a distinct ordinary reader on a removed retained document: passive pre-open state, the accepted auto-open, an actually executed order, and a real consumed-Load fault with source restore before an identical same-child retry",
+  "recorded_utc": "2026-11-08T11:05:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1861
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": "none: 1861 changes no product file. The module floor 143 (iteration 1860, 330.8 s) stands; git status shows only pre-existing unrelated modifications.",
+  "measured": {
+    "earn_child": {
+      "pid": 3400,
+      "exit": 0,
+      "document": {
+        "path": "runs/iteration1861-c184-reader/doc-R.json",
+        "bytes": 1049,
+        "sha256_head": "ac9f5af9",
+        "orders": [
+          {
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 1,
+            "state_flag": 1
+          }
+        ],
+        "party": [],
+        "party_result": 3.0
+      }
+    },
+    "reader_child": {
+      "pid": 22108,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "distinct_from_earn": true,
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "C:\\re\\zlato2re\\runs\\iteration1861-c184-reader\\child_main.py",
+        "--level",
+        "l2_2_1",
+        "--x",
+        "110",
+        "--y",
+        "63",
+        "--resume-checkpoint",
+        "C:\\re\\zlato2re\\runs\\iteration1861-c184-reader\\doc-R.json"
+      ]
+    },
+    "passive_pre_open": {
+      "observed_before": "the first open of the reader process, i.e. the auto-open after resume",
+      "party": [],
+      "policies": {
+        "L2_1.P143_Zemfira": 1
+      },
+      "flags": {
+        "L2_1.P143_Zemfira": 1
+      },
+      "party_result": 3.0,
+      "resumed": true,
+      "checkpoint_path": "doc-R.json"
+    },
+    "accepted_auto_open": {
+      "post_open_party": [
+        "L2_1.P143_Zemfira"
+      ],
+      "page": "15090 offering 15088 (the reunion reply)",
+      "unchanged": "open() behaviour was not modified"
+    },
+    "executed_continuation": {
+      "steps": [
+        "15088 (accept the reunion)",
+        "open",
+        "4391",
+        "4462",
+        "568"
+      ],
+      "result": "the loaded session EXECUTED an order: policies code1 -> code0 with the flag retained 1, and policy_result code 0 appeared",
+      "note": "the removed document's retained order was live and editable after the accepted re-admission"
+    },
+    "consumed_load_fault": {
+      "target": "placed_checkpoint.decode_companion_checkpoint, the exact consumed-load edge",
+      "call": 2,
+      "after": "the REAL decode ran, so the fault is reached only after the document was consumed",
+      "binding_restored_before_the_raise": true,
+      "refusal": "Refused: injected consumed-load fault; state unchanged.",
+      "refusal_pair_identical": true,
+      "only_refusal_in_the_route": true
+    },
+    "identical_retry": {
+      "state_after": {
+        "party": [],
+        "policies": {
+          "L2_1.P143_Zemfira": 1
+        },
+        "flags": {
+          "L2_1.P143_Zemfira": 1
+        },
+        "party_result": 3.0,
+        "policy_result": null,
+        "resumed": true
+      },
+      "document_bytes_untouched": true,
+      "retired_result": "the executed code0 result did not survive the load"
+    },
+    "sink": {
+      "guarded_entries": 7,
+      "all_bindings_true": true,
+      "identity_first_control_raised": true,
+      "rows_in_the_reader_log": 1
+    },
+    "verifier": {
+      "path": "runs/iteration1861-c184-reader/verify.py",
+      "result": "21 checks passed, 0 failures"
+    },
+    "ablations": [
+      {
+        "name": "retire_removed",
+        "failures": 1,
+        "failed": [
+          "the_retry_RETIRED_the_result"
+        ]
+      },
+      {
+        "name": "source_not_restored",
+        "failures": 6,
+        "failed": [
+          "the_fault_reached_the_consumed_load",
+          "the_refusal_is_named_once",
+          "no_other_refusal_occurred",
+          "the_identical_retry_installed_the_document",
+          "the_retry_RETIRED_the_result",
+          "the_retry_published_its_resume_line"
+        ]
+      }
+    ],
+    "dropped_ablation": "fault_not_restored was a no-op of mine: the restore line, not the guard, limits the fault to one fire, so loosening the guard changed nothing; it is replaced by source_not_restored, which removes both",
+    "restores": "both ablations restored byte-identically; the canonical run was regenerated to 21/21"
+  },
+  "limits": [
+    "One consumed-load edge; one document; the auto-open re-admission remains the accepted behaviour.",
+    "PORT_ONLY; no native AI, commerce or parity claim; desktop paused; no optimization claim."
+  ],
+  "desktop_required": false
+}

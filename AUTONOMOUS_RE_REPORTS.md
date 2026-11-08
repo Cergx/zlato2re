@@ -139,3 +139,21 @@ Iteration 1860 fixes the two source defects the r3 review found and earns the do
 
 **Verification 52/52; module 143 OK** (330.8 s). Still open for 1861: a distinct ordinary `--resume-checkpoint` reader on a **removed** retained document with passive pre-open state and an actually executed order/removal/reunion, and a consumed-Load fault with source restore before an identical same-child retry.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1861, "iteration_id": "Iteration1861", "cycle_id": "RE-C184", "started_utc": "2026-11-08T05:32:44.435817+00:00"} -->
+
+<!-- re-report {"iteration": 1861, "iteration_id": "Iteration1861", "cycle_id": "RE-C184", "outcome": "completed", "body_sha256": "aa3214de09bd83278373bb5346c8255c9448aa4df8ddb7e44f8b517d71ad5fc4"} -->
+Iteration 1861 supplies the two pieces the r4 review listed as still missing: a distinct ordinary reader on a **removed** retained document with a genuinely executed continuation, and a real consumed-Load fault before an identical same-child retry.
+
+**The document.** One child earns `doc-R.json`: 1049 B, roster removed (`party: []`), `party_result 3.0`, and the order still stored as `code1/flag1` — the noncurrent retained form, with the flag that the earlier code0 order wrote.
+
+**A different process reads it.** `--resume-checkpoint doc-R.json` in its own child (pid 22108 against the earner's 3400). The observer records the state **immediately before the first open**, which is the only place the passive installed state exists: roster empty, policies and flags `{Zemfira: 1}`, result 3.0, `resumed` true, path `doc-R.json`. Then the accepted auto-open re-admits the roster and publishes page 15090, whose single reply 15088 is the reunion offer.
+
+**The continuation is executed, not just navigated.** Accepting 15088, then `open → 4391 → 4462 → 568`, changes the stored order from code1 to **code0 with the flag retained** and produces `policy_result` code 0 — an order executed on the loaded session, not a readout.
+
+**The consumed-Load fault is real and restorable.** The shim wraps `placed_checkpoint.decode_companion_checkpoint`, runs the **real** decode first, and only then raises once with the module binding restored **before** the raise. The refusal is the only refusal in the route (`injected consumed-load fault; state unchanged.`), the immediate boundary pair is identical, and the identical second `load` installs the document: roster empty, `code1/flag1`, result 3.0, `policy_result` **null** (the executed code0 result did not survive), and `doc-R.json`'s bytes untouched.
+
+**Verification 21/21.** Ablations discriminate exactly: removing the retirement fails only `the_retry_RETIRED_the_result`; never restoring the binding **and** keeping the fault armed fails six checks including `the_identical_retry_installed_the_document`. My first attempt at that second ablation was a no-op — the restore line, not the guard, limits the fault to one fire — and it is **removed from the record** rather than presented as an ablation.
+
+No product file changed, so the module floor stays 143 from 1860. Limits: one consumed-load edge, one document; the auto-open re-admission remains the accepted behaviour.
+<!-- /re-report -->
