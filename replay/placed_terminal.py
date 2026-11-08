@@ -263,7 +263,7 @@ class PlacedTerminalSession(PlacedSession):
               % (description if description is not None else 'unavailable'),
               file=stream)
 
-    TRADE_PAGE_ROWS = 50
+    TRADE_PAGE_ROWS = 20
 
     def trade_page_bounds(self, preview, page):
         """The declared 1-based page window of the current preview."""
@@ -279,34 +279,43 @@ class PlacedTerminalSession(PlacedSession):
         return {'page': page, 'pages': pages, 'first': first, 'last': last,
                 'total': total, 'size': size}
 
-    def print_trade_preview(self, stream, preview, page=1):
-        """One bounded page of the person-bound inventory RESOURCE."""
+    def trade_page_lines(self, preview, page):
+        """Every line of one page, prepared BEFORE anything is written.
+
+        A failure while preparing (any row, any field) therefore raises before
+        the stream sees a single byte, so a page can never be left half written.
+        """
         bounds = self.trade_page_bounds(preview, page)
         rows = preview['rows']
-        print('Trade request from %s (%s) -> %s'
-              % (preview['display_name'] or preview['person_id'],
-                 preview['person_id'], preview['resource_member']),
-              file=stream)
-        print('  PORT_ONLY read-only inventory RESOURCE: not merchant identity, '
-              'owned/current stock, a price or a quantity; numeric tuples are raw.',
-              file=stream)
-        print('  rows: %d in %d pages of %d; page %d/%d shows rows %d..%d'
-              % (bounds['total'], bounds['pages'], bounds['size'],
-                 bounds['page'], bounds['pages'], bounds['first'], bounds['last']),
-              file=stream)
+        lines = [
+            'Trade request from %s (%s) -> %s'
+            % (preview['display_name'] or preview['person_id'],
+               preview['person_id'], preview['resource_member']),
+            '  PORT_ONLY read-only inventory RESOURCE: not merchant identity, '
+            'owned/current stock, a price or a quantity; numeric tuples are raw.',
+            '  rows: %d in %d pages of %d; page %d/%d shows rows %d..%d'
+            % (bounds['total'], bounds['pages'], bounds['size'], bounds['page'],
+               bounds['pages'], bounds['first'], bounds['last']),
+        ]
         for ordinal in range(bounds['first'], bounds['last'] + 1):
             row = rows[ordinal - 1]
             label = row['packaged_name'] or '(no packaged item name)'
             reference = ('ref %s' % row['item_reference']
                          if row['item_reference'] is not None else 'ref unknown')
-            print('  [%d] %s\t%s\t%s\t%s'
-                  % (ordinal, row['id'], reference, label,
-                     ','.join(str(value) for value in row['raw_numbers'])),
-                  file=stream)
-        print('  page <n> shows another page of this preview (1..%d); trade-row '
-              '<n> shows one exact row by its GLOBAL 1-based source-order '
-              'ordinal, which is the only selector because the technical id '
-              'repeats (15 money rows share one).' % bounds['pages'], file=stream)
+            lines.append('  [%d] %s\t%s\t%s\t%s'
+                         % (ordinal, row['id'], reference, label,
+                            ','.join(str(value) for value in row['raw_numbers'])))
+        lines.append('  trade-page <n> shows another page of this preview (1..%d); '
+                     'trade-row <n> shows one exact row by its GLOBAL 1-based '
+                     'source-order ordinal, which is the only selector because '
+                     'the technical id repeats (15 money rows share one).'
+                     % bounds['pages'])
+        return lines
+
+    def print_trade_preview(self, stream, preview, page=1):
+        """One bounded page of the person-bound inventory RESOURCE."""
+        for line in self.trade_page_lines(preview, page):
+            print(line, file=stream)
 
     def print_trade_page(self, page, stream):
         """One bounded page of the CURRENT preview; stateless and read-only."""
@@ -451,7 +460,7 @@ class PlacedTerminalSession(PlacedSession):
     def print_help(self, stream):
         print('Commands: a reply key shown on the page, open, dismiss, inspect, '
               'exits, travel <target-level>, speakers, speaker <x> <y>, inventory, '
-              'item <kind> <reference>, page <n>, trade-row <n>, party, owners, atlas, '
+              'item <kind> <reference>, trade-page <n>, trade-row <n>, party, owners, atlas, '
               'restart, save [<path>], '
               'load <path>, choose <n>, speaker <person-id>, '
               'help, quit. EOF closes '
@@ -469,7 +478,7 @@ class PlacedTerminalSession(PlacedSession):
         print('choose <n> selects the displayed current-page choice by its 1..N '
               'ordinal (the Choices line maps it to the packaged source key); a bare '
               'reply key remains the advanced source-key interface.', file=stream)
-        print('page <n> shows one bounded page of the CURRENT trade request '
+        print('trade-page <n> shows one bounded page of the CURRENT trade request '
               'preview: the preview prints page 1 with its range and total, and '
               'page numbers and row ordinals stay global across pages. It is '
               'stateless and read-only and is refused when no preview is '
@@ -696,14 +705,14 @@ class PlacedTerminalSession(PlacedSession):
                 except PlacedSessionRefused as exc:
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
                 continue
-            if folded == 'page' or folded.startswith('page '):
+            if folded == 'trade-page' or folded.startswith('trade-page '):
                 parts = command.split()
                 if len(parts) != 2:
-                    print('Refused: use page <n> (1..N as shown in the preview); '
+                    print('Refused: use trade-page <n> (1..N as shown in the preview); '
                           'state unchanged.', file=stdout)
                     continue
                 if not (parts[1].isascii() and parts[1].isdigit()):
-                    print('Refused: page needs a 1-based integer; state '
+                    print('Refused: trade-page needs a 1-based integer; state '
                           'unchanged.', file=stdout)
                     continue
                 try:

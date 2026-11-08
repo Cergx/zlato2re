@@ -1,6 +1,8 @@
-<!-- re-reports {"cycle_id":"RE-C183","revision":1,"review_baseline":1850,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C183","revision":2,"review_baseline":1852,"N":2} -->
 
 # Active autonomous RE iteration reports
+
+**R2 metadata / same-cycle correction:** RE-C183r2/G6/N2; original baseline1850, review1852, cycle2/10, new interval0/2, next1853/review by1854. R1 review `reviews/review-RE-C183-r1.md` rejects full acceptance: original20-row/21-page/`trade-page` contract was replaced with50/9/`page`; whole-page response preparation is missing. Restore the ORIGINAL bound/named command/preparation and prove one joined ordinary route, no-fragment preparation fault/exact restore/identical retry and observing bound/window mutation. Preserve every1851/1852 start/report below verbatim, including their reported claims; no reset/close/reporter. Corrections: canonical PID14516, child/control32909/37455 actual UTF-8 bytes; prior “byte” figures were decoded-character counts. Parent verifies bridge/verify-revision and applies revise, NOT activate; STATE/status untouched by reviewer. Following initial r1 planning prose is historical, not the current interval.
 
 RE-C183r1/G6/N3; baseline/review1850; cycle0/10, interval0/3, next1851/review by1853. DISTINCT bounded paged browsing of the current person-bound trade inventory RESOURCE: at most20 rows per page, exact global ordinals/ranges/total/page count, discoverable stateless trade-page and unchanged exact trade-row detail. First/second/final page navigation, ordinary retirement/reoffer and immediate read-only refusal/fault/exact restore/identical retry acceptance are planned, NOT delivered. No commerce, selection/checkpoint state or C182 proof finalizer.
 
@@ -48,4 +50,24 @@ Iteration 1852 measured the new paging behavior in the joined envelope C182 esta
 **Verification 37/37. Four ablations bite:** an unbounded page size (5 failures), a page window off by one (6), skipped restoration (1) and no child sink (4), all restored byte-identically with the canonical run regenerated to 37/37. The verifier was hardened first so a degenerate corpus is reported rather than crashing, and the page checks were made index-safe after the first unbounded round reported only that crash.
 
 Limits: paging is a display bound over the same read-only resource; no merchant identity, stock, price, quantity, purchase, sale or native transaction is modelled; the byte difference is an observed bound, not a measured optimization; no product file changed, so the 131-test floor from 1851 stands.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1853, "iteration_id": "Iteration1853", "cycle_id": "RE-C183", "started_utc": "2026-11-08T03:36:04.488579+00:00"} -->
+
+<!-- re-report {"iteration": 1853, "iteration_id": "Iteration1853", "cycle_id": "RE-C183", "outcome": "completed", "body_sha256": "71e75cc6882fac9c8c771ba835484d771d98e0a55175be27690552fe266c2f7f"} -->
+Iteration 1853 restores the contract the archived r1 plan actually states, and fixes the implementation-side substitution that caused it to drift.
+
+**The mismatch was mine.** The plan requires at most **20 rows per page**, **21 pages**, a final page covering **401–417** and the command name **`trade-page <n>`**. Iterations 1851 and 1852 implemented 50 rows, 9 pages and `page <n>`, and my review assignment repeated that paraphrase instead of citing the plan — so the earlier 37/37 measured the wrong contract. Now: `TRADE_PAGE_ROWS = 20`, `rows: 417 in 21 pages of 20; page 1/21 shows rows 1..20`, page 2 covers 21..40, page 21 covers the partial 401..417 with 17 rows, and the command is `trade-page <n>`. The obsolete `page` spelling is **removed, not aliased**: `page 2` now refuses as an unknown command.
+
+**Whole-page preparation.** `trade_page_lines(preview, page)` builds the header, the summary, every row and the hint into a list; `print_trade_preview` writes only after that list exists. A formatting or readout failure therefore raises before the stream sees a byte. The new test `test_a_page_preparation_failure_writes_nothing` fails preparation after most of the page is built and asserts the offer reports `Trade preview failed after the close: …`, both page commands refuse with `state unchanged`, and **no** page header and **no** row line appear.
+
+**The joined proof** (`runs/iteration1853-c183-twenty/`, exit 0, empty stderr): offer → `trade-page 1` → `trade-page 2` (21..40) → `trade-page 21` (401..417) → `trade-row 2` and `trade-row 417` by their **global** ordinals → `trade-page 0`, `22` and `abc` refusals → `open` retirement → a page refusal with no preview → the offered nontrade `2661` → another page refusal → `open` and the reoffer → **`trade-page 2` faulted at preparation** → the **identical `trade-page 2` retry** → `trade-page 21` → `trade-row 417` → quit. Seven complete page bodies, 134 row lines, and the failed preparation emitted none.
+
+**Twenty-one input boundaries**, with **fourteen** read pairs equal — `trade-page abc` is now inside the equality predicate rather than excluded — while the publishing `4293` differs and the faulting command's pair is equal. The retry and the final page are compared as **full bodies** against the fault-free control (control 8 blocks, child 7).
+
+**Verification 38/38. Four ablations bite:** restoring the substituted 50-row contract (7 failures), writing a fragment before preparation (2, after the fragments check was strengthened to assert the exact row-line count), skipped restoration (1) and no child sink (4). All restores byte-identical; canonical regenerated to 38/38. Module **132 tests OK** (304.5 s; floor 131→132).
+
+Sizes are reported as **UTF-8 bytes and decoded characters** (child 20,331 bytes / 17,685 chars; control 22,276 / 19,281) with no matched-publication benchmark and no optimization claim.
+
+Limits: paging is a display bound over the same read-only resource; no merchant identity, stock, price, quantity, purchase, sale or native transaction; one reached preparation failure is not a fault campaign; PORT_ONLY, desktop paused.
 <!-- /re-report -->

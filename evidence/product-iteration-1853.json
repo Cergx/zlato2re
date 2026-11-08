@@ -1,0 +1,164 @@
+{
+  "iteration": 1853,
+  "cycle_id": "RE-C183",
+  "revision": 2,
+  "kind": "restore the archived contract (20 rows / 21 pages / trade-page) and prepare the whole page before writing; one reached preparation fault with exact restoration and full-body retry equality",
+  "recorded_utc": "2026-11-08T05:40:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1853
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_terminal.py",
+      "tests/test_placed_terminal.py",
+      "replay/README.md"
+    ],
+    "contract_restored": {
+      "why": "the archived r1 plan required at most 20 rows, 21 pages, a final page 401-417 and the command name trade-page <n>; 1851/1852 implemented 50/9/page, a substitution my assignment repeated instead of reading the plan",
+      "size": 20,
+      "pages": 21,
+      "final_page": {
+        "page": 21,
+        "first": 401,
+        "last": 417,
+        "rows": 17
+      },
+      "command": "trade-page <n>",
+      "obsolete_page_command": "removed, no alias; `page 2` now refuses as an unknown command"
+    },
+    "whole_page_preparation": {
+      "what": "trade_page_lines(preview, page) builds the header, the summary, every row and the hint as a list; print_trade_preview writes only after the list exists",
+      "why": "a formatting or readout failure can then raise before the stream sees a byte, so a page cannot be left half written"
+    }
+  },
+  "measured": {
+    "child": {
+      "pid": 21820,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "directory": "runs/iteration1853-c183-twenty"
+    },
+    "page_contract": {
+      "first_page": [
+        1,
+        1,
+        20,
+        20
+      ],
+      "second_page": [
+        2,
+        21,
+        40,
+        20
+      ],
+      "final_page": [
+        21,
+        401,
+        417,
+        17
+      ],
+      "max_rows_per_page": 20,
+      "duplicate_id_and_distinct_reference_reachable": "rows 1 and 2 share MON_1_0_1; row 21 and row 417 (MAT_1_15_1) both printed on their global-page windows"
+    },
+    "route": [
+      "4293 offer",
+      "trade-page 1",
+      "trade-page 2 (21..40)",
+      "trade-page 21 (401..417)",
+      "trade-row 2",
+      "trade-row 417",
+      "trade-page 0 refused",
+      "trade-page 22 refused",
+      "trade-page abc refused",
+      "open retirement",
+      "trade-page 1 refused (no preview)",
+      "2661 offered nontrade close",
+      "trade-page 1 refused",
+      "open",
+      "4293 reoffer",
+      "trade-page 2 FAULT at preparation",
+      "trade-page 2 identical retry",
+      "trade-page 21",
+      "trade-row 417",
+      "quit"
+    ],
+    "boundaries": {
+      "count": 21,
+      "read_pairs_equal": 14,
+      "includes_malformed": "trade-page abc is inside the equality set",
+      "publishing_4293_pair_differs": true,
+      "fault_pair_equal": true
+    },
+    "fault": {
+      "target": "trade_page_lines (whole-page preparation)",
+      "page": 2,
+      "restored_is_original": true,
+      "restored_id_equals_original_id": true,
+      "refusal_named_once": true,
+      "identical_retry_is_the_next_command": true,
+      "no_fragments": "7 complete page bodies and 134 row lines; the failed preparation emitted none"
+    },
+    "retry_equality": "the retry body and the final page body are compared as FULL bodies against the fault-free control (control 8 blocks, child 7)",
+    "output": {
+      "child_utf8_bytes": 20331,
+      "child_chars": 17685,
+      "child_row_lines": 134,
+      "control_utf8_bytes": 22276,
+      "control_chars": 19281,
+      "control_row_lines": 154,
+      "note": "reported as UTF-8 bytes AND decoded characters; the control prints one more page because its preparation is not faulted; no matched-publication benchmark and no optimization claim"
+    },
+    "tests": {
+      "command": "python -B -m unittest tests.test_placed_terminal",
+      "result": "Ran 132 tests in 304.450s, OK",
+      "floor_change": "131 -> 132",
+      "new_tests": [
+        "test_a_page_preparation_failure_writes_nothing"
+      ],
+      "updated_tests": [
+        "test_preview_prints_ordinals_and_the_selector_hint",
+        "test_page_command_browses_the_bounded_resource",
+        "test_page_refusals_leave_the_preview_untouched"
+      ]
+    },
+    "verifier": {
+      "path": "runs/iteration1853-c183-twenty/verify.py",
+      "result": "38 checks passed, 0 failures"
+    },
+    "ablations": [
+      {
+        "name": "page_size_fifty",
+        "failures": 7
+      },
+      {
+        "name": "write_before_prepare",
+        "failures": 2,
+        "note": "the first round failed only output_bound_recorded; the fragments check was strengthened to assert the exact row-line count and the ablation re-run"
+      },
+      {
+        "name": "skip_restoration",
+        "failures": 1
+      },
+      {
+        "name": "drop_child_sink",
+        "failures": 4
+      }
+    ],
+    "restores": "all four byte-identical; canonical regenerated to 38/38 afterwards"
+  },
+  "corrections_from_r1_review": [
+    "the archived plan's 20-row/21-page/trade-page contract is now implemented, not paraphrased",
+    "whole-page preparation exists and one reached preparation edge is exercised",
+    "the verifier compares full retry bodies, not summaries, and includes the malformed command in the equality predicate",
+    "sizes are reported as UTF-8 bytes and decoded characters separately"
+  ],
+  "limits": [
+    "Paging is a display bound over the same read-only resource: no merchant identity, stock, price, quantity, purchase, sale or native transaction.",
+    "No optimization claim; no matched-publication benchmark.",
+    "One reached preparation failure is not a fault campaign.",
+    "PORT_ONLY; desktop paused."
+  ],
+  "desktop_required": false
+}

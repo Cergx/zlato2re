@@ -3045,21 +3045,21 @@ else:
         stream = io.StringIO()
         session.print_trade_preview(stream, session.trade_preview)
         text = stream.getvalue()
-        self.assertIn('  rows: 417 in 9 pages of 50; page 1/9 shows rows 1..50',
+        self.assertIn('  rows: 417 in 21 pages of 20; page 1/21 shows rows 1..20',
                       text)
         self.assertEqual(sum(1 for line in text.splitlines()
-                             if line.startswith('  [')), 50)
+                             if line.startswith('  [')), 20)
         self.assertIn('  [1] ', text)
-        self.assertIn('  [50] ', text)
-        self.assertNotIn('  [51] ', text)
-        self.assertIn('page <n> shows another page of this preview (1..9)',
+        self.assertIn('  [20] ', text)
+        self.assertNotIn('  [21] ', text)
+        self.assertIn('trade-page <n> shows another page of this preview (1..21)',
                       text)
         self.assertIn('GLOBAL 1-based source-order', text)
         # The last page is partial and keeps global ordinals.
         last = io.StringIO()
-        session.print_trade_preview(last, session.trade_preview, page=9)
+        session.print_trade_preview(last, session.trade_preview, page=21)
         last_text = last.getvalue()
-        self.assertIn('page 9/9 shows rows 401..417', last_text)
+        self.assertIn('page 21/21 shows rows 401..417', last_text)
         self.assertEqual(sum(1 for line in last_text.splitlines()
                              if line.startswith('  [')), 17)
         self.assertIn('  [417] ', last_text)
@@ -3169,19 +3169,19 @@ else:
         session = PlacedTerminalSession(level='l2_1', target=(233, 155))
         stream = io.StringIO()
         session.run(stdin=io.StringIO(
-            '4293\n'        # offer: page 1 is printed
-            'page 2\n'      # second page, duplicate-id rows still addressable
-            'page 9\n'      # last, partial page
+            '4293\n'             # offer: page 1 is printed
+            'trade-page 2\n'     # second page
+            'trade-page 21\n'    # last, partial page
             'trade-row 417\n'
             'quit\n'), stdout=stream)
         text = stream.getvalue()
-        self.assertIn('page 1/9 shows rows 1..50', text)
-        self.assertIn('page 2/9 shows rows 51..100', text)
-        self.assertIn('page 9/9 shows rows 401..417', text)
+        self.assertIn('page 1/21 shows rows 1..20', text)
+        self.assertIn('page 2/21 shows rows 21..40', text)
+        self.assertIn('page 21/21 shows rows 401..417', text)
         # Global ordinals, not per-page ones.
-        self.assertIn('  [51] ', text)
+        self.assertIn('  [21] ', text)
         self.assertIn('  [417] ', text)
-        self.assertNotIn('  [1] ', text.split('page 2/9')[1].split('page 9/9')[0])
+        self.assertNotIn('  [1] ', text.split('page 2/21')[1].split('page 21/21')[0])
         # The exact-row detail still works by the global ordinal.
         self.assertIn('  ordinal: 417 (1-based source order;', text)
         # Each page is a self-contained block, so its header repeats once per
@@ -3194,25 +3194,69 @@ else:
         session = PlacedTerminalSession(level='l2_1', target=(233, 155))
         stream = io.StringIO()
         session.run(stdin=io.StringIO(
-            'page 1\n'          # no preview yet
+            'trade-page 1\n'      # no preview yet
             '4293\n'
-            'page 0\n'
-            'page 10\n'
-            'page abc\n'
-            'page\n'
+            'trade-page 0\n'
+            'trade-page 22\n'
+            'trade-page abc\n'
+            'trade-page\n'
+            'page 2\n'            # the OLD command name is not retained
             'quit\n'), stdout=stream)
         text = stream.getvalue()
         self.assertIn('Refused: there is no current trade request preview', text)
         self.assertIn('Refused: trade page 0 is outside the current preview '
-                      '(1..9, 417 rows of 50 per page); state unchanged.', text)
-        self.assertIn('Refused: trade page 10 is outside the current preview',
+                      '(1..21, 417 rows of 20 per page); state unchanged.', text)
+        self.assertIn('Refused: trade page 22 is outside the current preview',
                       text)
-        self.assertIn('Refused: page needs a 1-based integer; state unchanged.',
+        self.assertIn('Refused: trade-page needs a 1-based integer; state '
+                      'unchanged.', text)
+        self.assertIn('Refused: use trade-page <n> (1..N as shown in the '
+                      'preview); state unchanged.', text)
+        self.assertIn('Refused: unknown command or reply key; state unchanged.',
                       text)
-        self.assertIn('Refused: use page <n> (1..N as shown in the preview); '
-                      'state unchanged.', text)
+        self.assertNotIn('page 2/21', text)
         # A still-valid page works after every refusal.
-        self.assertIn('page 1/9 shows rows 1..50', text)
+        self.assertIn('page 1/21 shows rows 1..20', text)
+        self.assertIn('Session closed.', text)
+
+    def test_a_page_preparation_failure_writes_nothing(self):
+        """The whole page is prepared first, so a failure cannot leave fragments."""
+        import io
+        session = PlacedTerminalSession(level='l2_1', target=(233, 155))
+        stream = io.StringIO()
+        session.run(stdin=io.StringIO('4293\nquit\n'), stdout=stream)
+        before = stream.getvalue()
+        preview = session.trade_preview
+        self.assertIsNotNone(preview)
+        original = PlacedTerminalSession.trade_page_lines
+        calls = {'n': 0}
+
+        def failing(self, page_preview, page):
+            calls['n'] += 1
+            lines = original(self, page_preview, page)
+            # Fail after preparing most of the page, before anything is written.
+            if len(lines) > 5:
+                raise ValueError('injected preparation fault')
+            return lines
+
+        PlacedTerminalSession.trade_page_lines = failing
+        try:
+            out = io.StringIO()
+            session.run(stdin=io.StringIO('4293\ntrade-page 2\ntrade-page 2\nquit\n'),
+                        stdout=out)
+        finally:
+            PlacedTerminalSession.trade_page_lines = original
+        text = out.getvalue()
+        # The offer's own page, then the two identical page commands.
+        self.assertEqual(calls['n'], 3)
+        self.assertIn('Trade preview failed after the close: injected '
+                      'preparation fault', text)
+        self.assertIn('Refused: trade page failed: injected preparation fault; '
+                      'state unchanged.', text)
+        # No page block and no row line from the failed attempt.
+        self.assertNotIn('Trade request from ', text)
+        self.assertEqual(sum(1 for line in text.splitlines()
+                             if line.startswith('  [')), 0)
         self.assertIn('Session closed.', text)
 
     def test_trade_preview_cannot_migrate_past_its_close(self):
