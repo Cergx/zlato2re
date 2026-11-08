@@ -3,7 +3,7 @@
   "cycle_id": "RE-C184",
   "revision": 4,
   "kind": "reconnaissance during the governed wait: the malformed/type refusal population at the ordinary resume boundary",
-  "recorded_utc": "2026-11-08T06:00:21+00:00",
+  "recorded_utc": "2026-11-08T06:01:18+00:00",
   "state_integrity": {
     "recorded_at_iteration": 1861
   },
@@ -47,10 +47,40 @@
         "exit": 2,
         "stderr": "Placed terminal refused resume: a companion order must carry exactly person, policy_code and state_flag",
         "refused": true
+      },
+      "committed_unsupported_repeat": {
+        "exit": 2,
+        "stderr": "Placed terminal refused resume: checkpoint companion state is not one of the supported closed removed or rejoined states",
+        "refused": true
+      },
+      "committed_extra_key": {
+        "exit": 2,
+        "stderr": "Placed terminal refused resume: checkpoint companion state is not one of the supported closed removed or rejoined states",
+        "refused": true
+      },
+      "committed_empty_but_removed": {
+        "exit": 2,
+        "stderr": "Placed terminal refused resume: checkpoint companion state is not one of the supported closed removed or rejoined states",
+        "refused": true
+      },
+      "removed_roster_reunion_result": {
+        "exit": 2,
+        "stderr": "Placed terminal refused resume: a removed roster cannot carry the reunion party result",
+        "refused": true
+      },
+      "admitted_roster_removal_result": {
+        "exit": 2,
+        "stderr": "Placed terminal refused resume: an admitted roster cannot carry the removal party result",
+        "refused": true
+      },
+      "party_result_unsupported_value": {
+        "exit": 2,
+        "stderr": "Placed terminal refused resume: party result 4.0 is not one of the supported authored closings",
+        "refused": true
       }
     },
-    "refused": 7,
-    "total": 7,
+    "refused": 13,
+    "total": 13,
     "messages": {
       "party_as_string": "party members must be a sequence",
       "orders_as_object": "companion orders must be a sequence",
@@ -58,9 +88,15 @@
       "order_flag_as_bool": "a companion order state_flag is not an integer or null",
       "schema_out_of_range": "checkpoint schema 9 is not supported",
       "party_result_as_string": "party result is not a number",
-      "order_extra_field": "a companion order must carry exactly person, policy_code and state_flag"
+      "order_extra_field": "a companion order must carry exactly person, policy_code and state_flag",
+      "committed_unsupported_repeat": "checkpoint companion state is not one of the supported closed removed or rejoined states",
+      "committed_extra_key": "checkpoint companion state is not one of the supported closed removed or rejoined states",
+      "committed_empty_but_removed": "checkpoint companion state is not one of the supported closed removed or rejoined states",
+      "removed_roster_reunion_result": "a removed roster cannot carry the reunion party result",
+      "admitted_roster_removal_result": "an admitted roster cannot carry the removal party result",
+      "party_result_unsupported_value": "party result 4.0 is not one of the supported authored closings"
     },
-    "significance": "the r3 review listed 'strict malformed/type/domain/closed-state/consumed-input refusals ... still need the planned ordinary boundary proof'. Domain and non-member are proven in 1860, consumed-input in 1861, and this probe now shows seven malformed/type cases refusing at the same boundary with distinct messages"
+    "significance": "the r3 review listed 'strict malformed/type/domain/closed-state/consumed-input refusals ... still need the planned ordinary boundary proof'. Every category is now measured at the ordinary resume boundary: seven malformed/type cases, six closed-state/domain cases (including both roster-result coherence rules), the non-member refusal from 1860 and the consumed-input digest/resource/identity refusals from 1861"
   },
   "limits": [
     "A probe, not an iteration deliverable: seven hand-made corruptions, each refused once; no reader was run twice.",
