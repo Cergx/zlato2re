@@ -29,3 +29,23 @@ Iteration 1851 added bounded paged browsing to the trade resource, which is the 
 
 Limits: paging is a display bound over the same read-only resource. No merchant identity, stock, price, quantity, purchase, sale or native transaction is modelled, no optimization is claimed, and desktop work remains paused.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1852, "iteration_id": "Iteration1852", "cycle_id": "RE-C183", "started_utc": "2026-11-08T03:24:42.682553+00:00"} -->
+
+<!-- re-report {"iteration": 1852, "iteration_id": "Iteration1852", "cycle_id": "RE-C183", "outcome": "completed", "body_sha256": "d3d41c81e4c0fae2b3fe265eff4f4e9f8602617961f4f9a378e76ce7d465bf00"} -->
+Iteration 1852 measured the new paging behavior in the joined envelope C182 established, and found no product defect this time.
+
+**One ordinary child over the whole page route** (`runs/iteration1852-c183-envelope/`, exit 0, empty stderr): offer with page 1 printed → `page 1` → `page 2` (rows 51..100) → `page 9` (rows 401..417) → the three exact-row reads → `page 0`, `page 10` and `page abc` refusals → `open` retirement → a page refusal with no preview → the offered nontrade `2661` → another page refusal → `open` and the reoffer → `page 2` **faulted** → `page 2` **identical retry** → `page 9` → `trade-row 417` → quit. Seven page blocks in the exact order (1/1/50, 1/1/50, 2/51/100, 9/401/417 partial, 1/1/50, 2/51/100, 9/401/417), no page wider than fifty rows, and global ordinals throughout.
+
+**Pairs prove the page commands are stateless.** Twenty-two input boundaries yield pairs in which every `page` and `trade-row` command leaves the model, the receivers and the watched files identical, while the publishing `4293` differs — so the equality is not vacuous. The faulting page command is one of the equal pairs, observed at the input boundary before the next command.
+
+**The fault is on the page readout.** Armed at the second publication (page prints no longer count as publications, which was my own bug and is fixed), it fires on `page 2` after the reoffer, records the person and 417 rows, restores the callable by identity before raising, and the identical `page 2` immediately afterwards succeeds and equals the fault-free control's corresponding block.
+
+**Output bounds are recorded, not claimed as optimization.** The child prints 27,023 bytes and 284 row lines; the control 30,515 bytes and 334 row lines because its faulted read also succeeds. Both are inside the declared fifty-row page bound.
+
+**The rest of the envelope is inherited unchanged and passes:** the child sink asserts all seven guarded hook bindings and its identity-first control raises with exactly one log line and no product attempt; 40 pins stay stable; execution metadata and the resolver-derived save population are recorded.
+
+**Verification 37/37. Four ablations bite:** an unbounded page size (5 failures), a page window off by one (6), skipped restoration (1) and no child sink (4), all restored byte-identically with the canonical run regenerated to 37/37. The verifier was hardened first so a degenerate corpus is reported rather than crashing, and the page checks were made index-safe after the first unbounded round reported only that crash.
+
+Limits: paging is a display bound over the same read-only resource; no merchant identity, stock, price, quantity, purchase, sale or native transaction is modelled; the byte difference is an observed bound, not a measured optimization; no product file changed, so the 131-test floor from 1851 stands.
+<!-- /re-report -->

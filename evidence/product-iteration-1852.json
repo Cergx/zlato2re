@@ -1,0 +1,161 @@
+{
+  "iteration": 1852,
+  "cycle_id": "RE-C183",
+  "revision": 1,
+  "kind": "joined paged-browsing envelope: per-command input-boundary pairs over the page route, output bounds, retire/reoffer and one reached page fault with exact restoration and an identical retry",
+  "recorded_utc": "2026-11-08T05:15:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1852
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": "none: 1852 changes no product file; it measures the 1851 paging behavior in the joined envelope and the 131-test floor stands.",
+  "measured": {
+    "child": {
+      "pid": 17232,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "directory": "runs/iteration1852-c183-envelope"
+    },
+    "route": [
+      "4293 offer (page 1 printed)",
+      "page 1",
+      "page 2 (rows 51..100)",
+      "page 9 (rows 401..417)",
+      "trade-row 1",
+      "trade-row 2",
+      "trade-row 417",
+      "page 0 refused",
+      "page 10 refused",
+      "page abc refused",
+      "open retirement",
+      "page 1 refused (no preview)",
+      "2661 offered nontrade close",
+      "page 1 refused (still none)",
+      "open",
+      "4293 reoffer",
+      "page 2 FAULT",
+      "page 2 identical retry",
+      "page 9",
+      "trade-row 417",
+      "quit"
+    ],
+    "page_blocks_in_order": [
+      [
+        1,
+        1,
+        50,
+        50
+      ],
+      [
+        1,
+        1,
+        50,
+        50
+      ],
+      [
+        2,
+        51,
+        100,
+        50
+      ],
+      [
+        9,
+        401,
+        417,
+        17
+      ],
+      [
+        1,
+        1,
+        50,
+        50
+      ],
+      [
+        2,
+        51,
+        100,
+        50
+      ],
+      [
+        9,
+        401,
+        417,
+        17
+      ]
+    ],
+    "max_rows_per_page": 50,
+    "last_page_partial": {
+      "page": 9,
+      "first": 401,
+      "last": 417,
+      "rows": 17
+    },
+    "output_bound": {
+      "child_bytes": 27023,
+      "row_lines": 284,
+      "control_bytes": 30515,
+      "control_row_lines": 334,
+      "note": "the control prints one more page because its faulted page-2 read succeeds"
+    },
+    "pairs": {
+      "boundaries": 22,
+      "every_page_and_row_pair_equal": true,
+      "publishing_4293_pair_differs": true,
+      "faulting_page_pair_equal": true
+    },
+    "fault": {
+      "page": 2,
+      "person": "L2_1.P55_Korchma_Trader1",
+      "rows": 417,
+      "restored_is_original": true,
+      "restored_id_equals_original_id": true,
+      "refusal_named_once": true,
+      "identical_retry_is_the_next_page_two": true
+    },
+    "sink": {
+      "guard_installed": true,
+      "guarded_entries": 7,
+      "all_bindings_true": true,
+      "identity_first_control_raised": true,
+      "desktop_log_lines": 1,
+      "product_attempts": 0
+    },
+    "pins": {
+      "count": 40,
+      "stable": true
+    },
+    "verifier": {
+      "path": "runs/iteration1852-c183-envelope/verify.py",
+      "result": "37 checks passed, 0 failures",
+      "hardening": "the verifier now reports a degenerate corpus instead of raising, and the page checks are index-safe"
+    },
+    "ablations": [
+      {
+        "name": "page_size_unbounded",
+        "failures": 5,
+        "detail": "every_page_block_is_present_in_order, no_page_exceeds_the_declared_bound, last_page_is_partial_and_keeps_global_ordinals, retry_block_equals_the_fault_free_control, output_bound_recorded",
+        "honest_note": "the first round reported only verifier_raised; the checks were made index-safe and the ablation re-run"
+      },
+      {
+        "name": "page_window_off_by_one",
+        "failures": 6
+      },
+      {
+        "name": "skip_restoration",
+        "failures": 1
+      },
+      {
+        "name": "drop_child_sink",
+        "failures": 4
+      }
+    ],
+    "restores": "all four byte-identical; canonical regenerated to 37/37"
+  },
+  "limits": [
+    "Paging is a display bound over the same read-only resource; no merchant identity, stock, price, quantity, purchase, sale or native transaction.",
+    "The byte difference is an observed output bound, NOT a measured optimization.",
+    "PORT_ONLY; desktop paused."
+  ],
+  "desktop_required": false
+}
