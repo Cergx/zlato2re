@@ -49,3 +49,19 @@ Iteration 1863 joins the ordered journey to an ordinary consumer and proves the 
 
 No product file changed; the 146-test floor from 1862 stands. Limits: two documents on one route, no return-graph sweep (1864), PORT_ONLY, desktop paused.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1864, "iteration_id": "Iteration1864", "cycle_id": "RE-C185", "started_utc": "2026-11-08T07:16:22.711363+00:00"} -->
+
+<!-- re-report {"iteration": 1864, "iteration_id": "Iteration1864", "cycle_id": "RE-C185", "outcome": "completed", "body_sha256": "a77938810d0031033b3b0d52901a736b0ef896b973da0c164f8f71192360f8ca"} -->
+Iteration 1864 adds the two edges the r4 method asks for, on the journey document rather than on the companion one.
+
+**A nonvacuous writer retry.** `doc-X.json` is written four times: a code1/flag1 journey, then a code0/flag1 journey at the same path, then the code1 state again with the atomic replace faulted at call 5 (temp and target present, binding restored before the raise). The refusal leaves the file at the code0 bytes (`e016df2c…`), and the identical retry publishes `f7b0d3a7…` — **different bytes**, so the publication is real.
+
+**A distinct ordinary reader.** A separate child (pid 19340 against the writer's 20912) resumes `doc-X.json` with `--resume-checkpoint`. The observer records the passive installed state **before the accepted auto-open**: level `l2_1`, orders `code1/flag1`, `party: null`, `owner: null`, `resumed: true`, path adopted. The auto-open publishes page 11654 with the roster still absent, and the authored 4293 close runs.
+
+**A consumed-load fault.** The shim now wraps `decode_ordered_journey_checkpoint` — the journey's own decoder, not the companion's — runs the real decode first, and raises once with the binding restored before it. The reader's **only** refusal is that fault; the immediate pair is identical; the identical retry installs `l2_1`, `(233,155)`, `code1/flag1`, absence, unknown membership, a retired result and untouched document bytes.
+
+**Two harness defects of mine surfaced and are fixed**: the shim pointed at the wrong decoder, and two ablation attempts silently matched nothing because the harness file is CRLF while my patterns were LF — plus one ablation that ran without re-running the child and read stale artifacts. All three are recorded; the published ablation results (4 and 3 failures) come from the corrected runs.
+
+No product file changed; the 146-test floor stands. Verifier **25/25**. Limits: two edges, one route, one destination speaker; PORT_ONLY; desktop paused.
+<!-- /re-report -->

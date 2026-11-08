@@ -1,0 +1,116 @@
+{
+  "iteration": 1864,
+  "cycle_id": "RE-C185",
+  "revision": 1,
+  "kind": "distinct reader on the journey document with a consumed-load fault, plus a nonvacuous writer retry that publishes different bytes",
+  "recorded_utc": "2026-11-08T07:23:23+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1864
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": "none: 1864 changes no product file. Module floor 146 stands.",
+  "measured": {
+    "writer_child": {
+      "pid": 20912,
+      "exit": 0,
+      "directory": "runs/iteration1864-c185"
+    },
+    "reader_child": {
+      "pid": 19340,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "distinct_from_writer": true
+    },
+    "writer_nonvacuity": {
+      "path": "doc-X.json",
+      "saves": 4,
+      "first_two_writes": [
+        "code1/flag1 journey",
+        "code0/flag1 journey at the same path"
+      ],
+      "fault": {
+        "call": 5,
+        "temp_and_target_present": true,
+        "binding_restored_before_raise": true
+      },
+      "pre_fault_bytes": 1428,
+      "pre_fault_sha256_head": "e016df2c",
+      "after_refusal": "unchanged at e016df2c",
+      "retry": "wrote f7b0d3a7 (the rebuilt code1/flag1 journey) -- different bytes from the pre-fault file",
+      "verdict": "a real publication, not a rewrite of identical content"
+    },
+    "reader": {
+      "argv": [
+        "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+        "-B",
+        "C:\\re\\zlato2re\\runs\\iteration1864-c185\\reader_child.py",
+        "--level",
+        "l2_2_1",
+        "--x",
+        "110",
+        "--y",
+        "63",
+        "--resume-checkpoint",
+        "C:\\re\\zlato2re\\runs\\iteration1864-c185\\doc-X.json"
+      ],
+      "passive_pre_open": {
+        "level": "l2_1",
+        "policies": {
+          "L2_1.P143_Zemfira": 1
+        },
+        "flags": {
+          "L2_1.P143_Zemfira": 1
+        },
+        "party": null,
+        "owner": null,
+        "resumed": true,
+        "checkpoint_path": "doc-X.json",
+        "observed_before": "the accepted auto-open"
+      },
+      "auto_open": "publishes page 11654 with the roster still absent, then the authored 4293 close runs",
+      "consumed_load_fault": {
+        "target": "placed_checkpoint.decode_ordered_journey_checkpoint",
+        "call": 2,
+        "binding_restored_before_raise": true,
+        "refusal": "Refused: ordered journey refused: injected consumed-load fault; state unchanged.",
+        "only_refusal_in_the_reader": true
+      },
+      "identical_retry": "installs l2_1, target (233,155), code1/flag1, party None, owner None, policy_result None, resumed true, path doc-X.json, document bytes untouched"
+    },
+    "verifier": {
+      "path": "runs/iteration1864-c185/verify.py",
+      "result": "25 checks passed, 0 failures"
+    },
+    "ablations": {
+      "retry_without_a_changed_live_state": {
+        "failures": 4,
+        "failed": [
+          "the_retry_published_DIFFERENT_bytes_from_the_pre_fault_file",
+          "the_retried_document_is_the_rebuilt_code1_state",
+          "the_passive_pre_open_state_is_the_installed_journey",
+          "the_identical_retry_installed_the_same_journey"
+        ]
+      },
+      "load_fault_never_fires": {
+        "failures": 3,
+        "failed": [
+          "the_fault_reached_the_consumed_ordered_journey_decode",
+          "the_reader_refusal_is_named_once",
+          "the_only_refusal_is_the_load_fault"
+        ]
+      }
+    },
+    "harness_defects_found_and_fixed": [
+      "the load shim first wrapped the companion decoder while the journey has its own; retargeted at decode_ordered_journey_checkpoint",
+      "the ablation patterns used LF while the harness file is CRLF, so two ablation attempts silently matched nothing; the recorded results come from the CRLF-correct runs",
+      "one ablation ran with no child re-run and read stale canonical artifacts; it was re-run with the writer and reader stages"
+    ]
+  },
+  "limits": [
+    "Two edges (one atomic writer, one consumed-ordered-decode); not a fault campaign.",
+    "One route and one destination speaker; no return-graph sweep.",
+    "PORT_ONLY; no native world-save/AI/commerce claim; desktop paused."
+  ],
+  "desktop_required": false
+}
