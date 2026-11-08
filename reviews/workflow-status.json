@@ -5,7 +5,12 @@
     "id": "RE-C182-r4-to-RE-C183",
     "receipt": "reviews/transitions/RE-C182-r4-to-RE-C183.receipt.json"
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C183",
+    "reason": "C183 outcome delivered: bounded paged trade browsing with one bounded page and explicit range/total on the close, a discoverable stateless page command reaching duplicate-id rows and the partial last page, boundary refusals with unchanged state, global ordinals preserved, retire/reoffer and one reached page fault with exact restoration and an identical retry; joined envelope 37/37 with four biting ablations, module 131 OK, output bound recorded without an optimization claim",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
