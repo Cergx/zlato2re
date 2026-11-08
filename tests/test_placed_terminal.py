@@ -1880,7 +1880,9 @@ else:
             session.save(path)
             snapshot = _transition_snapshot(session)
             document = json.loads(open(path, encoding='utf-8').read())
-            self.assertEqual(document['schema'], 7)
+            self.assertEqual(document['schema'], 8)
+            # The removal leaves no orders in this route, so the block is empty.
+            self.assertEqual(document['orders'], [])
             self.assertEqual(document['party'], [])
             self.assertEqual(document['party_result'], 3.0)
             self.assertEqual(snapshot['party'],
@@ -2695,14 +2697,12 @@ else:
         self.assertIn('total including Hero: 1', text)
         self.assertNotIn('decision=', text)
 
-    def test_stored_ally_orders_block_checkpoint_load_like_save(self):
-        """Load refuses on the same ground as Save, before reading the file."""
-
+    def test_a_load_replaces_live_orders_with_the_file_state(self):
+        """C184: the file represents orders, so Load installs what it holds."""
         session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
         session.open()
         session.dismiss()
-        with tempfile.TemporaryDirectory(dir=os.path.join(
-                os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'runs')) as tmp:
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as tmp:
             path = os.path.join(tmp, 'clean.sav.json')
             session.save(path)
             stored_bytes = open(path, 'rb').read()
@@ -2715,42 +2715,34 @@ else:
             if ordered.view is not None:
                 ordered.dismiss()
             self.assertTrue(ordered.policy_state.has_orders())
-            stored = ordered.policy_state.stored()
-            level, target = ordered.level, ordered.target
 
-            with self.assertRaises(PlacedSessionRefused) as caught:
-                ordered.resume(path)
-            self.assertIn('stored ally orders', str(caught.exception))
-            # Nothing was read or installed: live orders and identity are unchanged.
-            self.assertEqual(ordered.policy_state.stored(), stored)
-            self.assertEqual((ordered.level, ordered.target), (level, target))
-            self.assertFalse(ordered.resumed)
-            self.assertEqual(open(path, 'rb').read(), stored_bytes)
-
-            # Positive control: clearing the orders makes the same file loadable.
-            ordered.restart()
-            self.assertFalse(ordered.policy_state.has_orders())
-            if ordered.view is not None:
-                ordered.dismiss()
+            # The clean file carries no orders, and loading it replaces the live
+            # map rather than being refused.
             ordered.resume(path)
             self.assertTrue(ordered.resumed)
+            self.assertFalse(ordered.policy_state.has_orders())
+            self.assertEqual(open(path, 'rb').read(), stored_bytes)
 
-    def test_stored_ally_orders_block_checkpoint_save_and_restart_clears(self):
+    def test_stored_ally_orders_can_be_saved_and_restart_clears_them(self):
+        """C184: an order-bearing companion save succeeds; restart clears live state."""
+        import json
         session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
         session.open()
         session.choose(4391)
         session.choose(4462)
         session.choose(568)
-        with tempfile.TemporaryDirectory(dir=os.path.join(
-                os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'runs')) as tmp:
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as tmp:
             path = os.path.join(tmp, 'ally.sav.json')
-            with self.assertRaises(PlacedSessionRefused) as caught:
-                session.save(path)
-            self.assertIn('stored ally orders', str(caught.exception))
-            self.assertFalse(os.path.exists(path))
+            saved = session.save(path)
+            self.assertEqual(saved['profile'], 'companion')
+            document = json.loads(open(path, encoding='utf-8').read())
+            self.assertEqual(document['schema'], 8)
+            self.assertEqual(document['orders'],
+                             [{'person': 'L2_1.P143_Zemfira', 'policy_code': 0,
+                               'state_flag': 1}])
         session.restart()
         self.assertIsNone(session.policy_state.policy_of('L2_1.P143_Zemfira'))
-        self.assertEqual(session.policy_state.flag_of('L2_1.P143_Zemfira'), None)
+        self.assertIsNone(session.policy_state.flag_of('L2_1.P143_Zemfira'))
 
     def test_ally_only_entry_and_no_page_effects_install(self):
         """A raw API fixture reaches the real entry and no-page builders."""
@@ -3259,6 +3251,74 @@ else:
                              if line.startswith('  [')), 0)
         self.assertIn('Session closed.', text)
 
+    def test_companion_checkpoint_round_trips_stored_orders(self):
+        """Schema 8 carries the stored order, and Load installs it."""
+        import json
+        import os
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        session.open()
+        session.choose(4391)
+        session.choose(4462)
+        session.choose(568)
+        stored = session.policy_state.stored()
+        self.assertEqual(stored['policies'], {'L2_1.P143_Zemfira': 0})
+        self.assertEqual(stored['flags'], {'L2_1.P143_Zemfira': 1})
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
+            path = os.path.join(directory, 'companion-orders.sav.json')
+            saved = session.save(path)
+            self.assertEqual(saved['profile'], 'companion')
+            document = json.loads(open(path, encoding='utf-8').read())
+            self.assertEqual(document['schema'], 8)
+            self.assertEqual(document['orders'],
+                             [{'person': 'L2_1.P143_Zemfira', 'policy_code': 0,
+                               'state_flag': 1}])
+            # A FRESH session loads the order back: the file, not the live map.
+            resumed = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            self.assertFalse(resumed.policy_state.has_orders())
+            resumed.resume(path)
+            self.assertTrue(resumed.policy_state.has_orders())
+            self.assertEqual(resumed.policy_state.stored(), stored)
+            readback = resumed.policy_state.readback('L2_1.P143_Zemfira')
+            self.assertEqual(readback['policy_code'], 0)
+            self.assertEqual(readback['state_flag'], 1)
+            self.assertEqual(readback['decision'], 'FLEE')
+
+    def test_a_profile_without_order_support_still_refuses_the_save(self):
+        """The retained refusal: a non-companion profile cannot hold orders."""
+        import os
+        from party import AllyPolicyState
+        session = PlacedTerminalSession(level='l93_4', target=(103, 122))
+        session.open()
+        session.policy_state = AllyPolicyState({'L2_1.P55_Korchma_Trader1': 0},
+                                               {'L2_1.P55_Korchma_Trader1': 1})
+        session.dismiss()
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
+            path = os.path.join(directory, 'owner-orders.sav.json')
+            with self.assertRaisesRegex(PlacedSessionRefused,
+                                        'does not represent stored ally orders'):
+                session.save(path)
+            self.assertFalse(os.path.exists(path))
+
+    def test_companion_orders_must_name_admitted_members(self):
+        """A tampered order for a non-admitted person is refused on load."""
+        import json
+        import os
+        session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+        session.open()
+        session.choose(4391)
+        session.choose(4462)
+        session.choose(568)
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
+            path = os.path.join(directory, 'tampered-orders.sav.json')
+            session.save(path)
+            document = json.loads(open(path, encoding='utf-8').read())
+            document['orders'][0]['person'] = 'L2_1.P999_Not_A_Member'
+            open(path, 'w', encoding='utf-8').write(json.dumps(document))
+            resumed = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            with self.assertRaisesRegex(Exception, 'not an admitted member'):
+                resumed.resume(path)
+            self.assertFalse(resumed.policy_state.has_orders())
+
     def test_trade_preview_cannot_migrate_past_its_close(self):
         """Dismissal, a new page and restart all clear the bound preview."""
         session = PlacedTerminalSession(level='l2_1', target=(233, 155))
@@ -3272,7 +3332,9 @@ else:
         session.restart()
         self.assertIsNone(session.trade_preview)
 
-    def test_order_then_authored_removal_keeps_noncurrent_order_and_save_refuses(self):
+    def test_order_then_authored_removal_keeps_the_noncurrent_order_and_saves_it(self):
+        """C184: a retained noncurrent order is now representable and round-trips."""
+        import json
         session = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
         session.open()
         session.choose(4391)
@@ -3283,13 +3345,19 @@ else:
         session.choose(900)
         self.assertEqual(session.party.members, ())
         self.assertEqual(session.policy_state.policy_of('L2_1.P143_Zemfira'), 0)
-        with tempfile.TemporaryDirectory(dir=os.path.join(
-                os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'runs')) as tmp:
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as tmp:
             path = os.path.join(tmp, 'noncurrent.sav.json')
-            with self.assertRaises(PlacedSessionRefused) as caught:
-                session.save(path)
-            self.assertIn('stored ally orders', str(caught.exception))
-            self.assertFalse(os.path.exists(path))
+            saved = session.save(path)
+            self.assertEqual(saved['profile'], 'companion')
+            document = json.loads(open(path, encoding='utf-8').read())
+            # The retained order of a REMOVED member is persisted with its flag.
+            self.assertEqual(document['orders'],
+                             [{'person': 'L2_1.P143_Zemfira', 'policy_code': 0,
+                               'state_flag': 1}])
+            resumed = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            resumed.resume(path)
+            self.assertEqual(resumed.party.members, ())
+            self.assertEqual(resumed.policy_state.policy_of('L2_1.P143_Zemfira'), 0)
         session.restart()
         self.assertFalse(session.policy_state.has_orders())
         session.choose(4391)

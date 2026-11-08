@@ -27,7 +27,7 @@ PROFILE = 'calculated-placed-guardian-closed-progress-v2'
 OWNER_SCHEMA = 3
 OWNER_PROFILE = 'calculated-placed-hero-owner-closed-progress-v1'
 JOURNEY_SCHEMA = 5
-COMPANION_SCHEMA = 7
+COMPANION_SCHEMA = 8
 COMPANION_PROFILE = 'companion'
 JOURNEY_PROFILE = 'calculated-placed-hero-journey-closed-progress-v1'
 MAX_CHECKPOINT_BYTES = 262_144
@@ -481,9 +481,46 @@ def _party_block(members):
     return clean
 
 
+def _orders_block(orders):
+    """The bounded stored companion orders: one row per person, sorted.
+
+    A row is exactly {person, policy_code, state_flag}. Nothing else is carried,
+    so the checkpoint cannot smuggle an unbounded actor blob, and the persons
+    must be distinct because the native stores the pair on one person record.
+    """
+    if isinstance(orders, (str, bytes)) or not isinstance(orders, (list, tuple)):
+        raise PlacedCheckpointError('companion orders must be a sequence')
+    clean = []
+    seen = set()
+    for row in orders:
+        if not isinstance(row, dict):
+            raise PlacedCheckpointError('a companion order is not an object')
+        if set(row) != {'person', 'policy_code', 'state_flag'}:
+            raise PlacedCheckpointError(
+                'a companion order must carry exactly person, policy_code and state_flag')
+        person = row['person']
+        if not isinstance(person, str) or not person or '\x00' in person:
+            raise PlacedCheckpointError('a companion order person is invalid')
+        if person in seen:
+            raise PlacedCheckpointError('a companion order repeats a person')
+        seen.add(person)
+        for name in ('policy_code', 'state_flag'):
+            value = row[name]
+            if not isinstance(value, int) or isinstance(value, bool):
+                raise PlacedCheckpointError(
+                    'a companion order %s is not an integer' % name)
+            if not 0 <= value <= 0xffffffff:
+                raise PlacedCheckpointError(
+                    'a companion order %s is outside the supported range' % name)
+        clean.append({'person': person, 'policy_code': int(row['policy_code']),
+                      'state_flag': int(row['state_flag'])})
+    clean.sort(key=lambda entry: entry['person'])
+    return clean
+
+
 def encode_companion_checkpoint(identity, committed, members, party_result,
                                 resource_blobs, session_values,
-                                evaluation_digest):
+                                evaluation_digest, orders=()):
     """Serialize the bounded companion progress: roster, result and closed writes."""
     if party_result is not None and not (
             isinstance(party_result, (int, float))
@@ -500,6 +537,7 @@ def encode_companion_checkpoint(identity, committed, members, party_result,
         'resource_sha256': resource_fingerprints(resource_blobs),
         'party': _party_block(members),
         'party_result': (None if party_result is None else float(party_result)),
+        'orders': _orders_block(orders),
     }, sort_keys=True, ensure_ascii=False).encode('utf-8')
 
 
@@ -510,7 +548,7 @@ def decode_companion_checkpoint(payload, expected_identity, admitted_members,
     document = _json_loads(payload)
     _keys(document, ('schema', 'profile', 'boundary', 'identity', 'committed',
                      'session', 'evaluation_sha256', 'resource_sha256', 'party',
-                     'party_result'),
+                     'party_result', 'orders'),
           'checkpoint')
     if document['schema'] != COMPANION_SCHEMA:
         raise PlacedCheckpointError('checkpoint schema %r is not supported'
@@ -558,19 +596,27 @@ def decode_companion_checkpoint(payload, expected_identity, admitted_members,
             isinstance(party_result, (int, float))
             and not isinstance(party_result, bool)):
         raise PlacedCheckpointError('party result is not a number')
+    orders = _orders_block(document['orders'])
+    for entry in orders:
+        if entry['person'] not in admitted:
+            raise PlacedCheckpointError(
+                'a companion order names %r, which is not an admitted member'
+                % entry['person'])
     return ({name: float(value) for name, value in committed.items()},
             tuple(members),
-            None if party_result is None else float(party_result))
+            None if party_result is None else float(party_result),
+            tuple(dict(entry) for entry in orders))
 
 
 def save_companion_checkpoint(path, identity, committed, members, party_result,
                               resource_blobs, session_values,
-                              evaluation_digest):
+                              evaluation_digest, orders=()):
     """Write atomically: a failure leaves any previous file untouched."""
     path = resolve_path(path)
     payload = encode_companion_checkpoint(identity, committed, members,
                                           party_result, resource_blobs,
-                                          session_values, evaluation_digest)
+                                          session_values, evaluation_digest,
+                                          orders=orders)
     directory = os.path.dirname(os.path.abspath(path))
     os.makedirs(directory, exist_ok=True)
     fd, temporary = tempfile.mkstemp(prefix='.placed-checkpoint-', suffix='.tmp',

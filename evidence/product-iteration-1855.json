@@ -1,0 +1,100 @@
+{
+  "iteration": 1855,
+  "cycle_id": "RE-C184",
+  "revision": 1,
+  "kind": "companion checkpoint schema 8 persists the stored ally orders and flags; Save and Load install them; the refusal is retained where a profile cannot represent orders",
+  "recorded_utc": "2026-11-08T06:40:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1855
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_checkpoint.py",
+      "replay/placed_session.py",
+      "tests/test_placed_terminal.py",
+      "replay/README.md"
+    ],
+    "schema": {
+      "from": 7,
+      "to": 8,
+      "new_block": "orders: an ordered list of rows carrying exactly person, policy_code and state_flag",
+      "validation": [
+        "each row is an object with exactly those three keys",
+        "person is a non-empty string without NUL and appears at most once",
+        "policy_code and state_flag are integers in 0..0xffffffff, never bools",
+        "on load every person must be an admitted member",
+        "rows are sorted by person for determinism"
+      ]
+    },
+    "save": {
+      "before": "refused whenever any stored order existed",
+      "now": "writes the rows from the live stored map for the companion profile; the owner and journey profiles still refuse with 'the checkpoint schema does not represent stored ally orders'",
+      "partial_pair": "a stored policy with no integer state flag refuses with 'the stored order of <person> has no state flag' rather than fabricating one"
+    },
+    "resume": {
+      "before": "refused on the same ground as Save, before reading the file",
+      "now": "decodes the orders block, validates the persons against the admitted roster and INSTALLS the file's orders, so a resumed world shows what the checkpoint held; restart still clears the live map and leaves the file untouched"
+    }
+  },
+  "measured": {
+    "round_trip": {
+      "route": "l2_2_1 open -> 4391 -> 4462 -> 568 -> save",
+      "live_stored_before_save": {
+        "policies": {
+          "L2_1.P143_Zemfira": 0
+        },
+        "flags": {
+          "L2_1.P143_Zemfira": 1
+        }
+      },
+      "document": {
+        "schema": 8,
+        "orders": [
+          {
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 0,
+            "state_flag": 1
+          }
+        ],
+        "party": [
+          "L2_1.P143_Zemfira"
+        ]
+      },
+      "bytes": 1044,
+      "fresh_session_resume": "policy and flag restored; readback returns policy_code 0, state_flag 1, decision FLEE",
+      "artifact": "runs/iteration1855-c184/schema8.json"
+    },
+    "retained_refusal": "a journey-profile session (l93_4 at 103,122) with a stored order refuses the save with the order message and writes no file",
+    "tamper_refusal": "a document whose order names L2_1.P999_Not_A_Member is refused on load with 'not an admitted member' and installs no orders",
+    "load_replaces_live_orders": "an order-bearing session loading a clean companion file ends with no orders and the file bytes unchanged",
+    "noncurrent_order_persisted": "after the authored removal (6645/900) the roster is empty, the retained order is still saved in the orders block, and a fresh session resumes with the empty roster plus that order",
+    "tests": {
+      "command": "python -B -m unittest tests.test_placed_terminal",
+      "result": "Ran 135 tests in 314.918s, OK",
+      "new_tests": [
+        "test_companion_checkpoint_round_trips_stored_orders",
+        "test_a_profile_without_order_support_still_refuses_the_save",
+        "test_companion_orders_must_name_admitted_members"
+      ],
+      "replaced_obsolete_tests": [
+        "test_order_then_authored_removal_keeps_noncurrent_order_and_save_refuses -> ..._and_saves_it",
+        "test_stored_ally_orders_block_checkpoint_load_like_save -> test_a_load_replaces_live_orders_with_the_file_state",
+        "test_stored_ally_orders_block_checkpoint_save_and_restart_clears -> test_stored_ally_orders_can_be_saved_and_restart_clears_them"
+      ],
+      "updated_pins": [
+        "the boundary/document agreement test now asserts schema 8 and an empty orders block for that route"
+      ],
+      "floor_change": "132 -> 135"
+    },
+    "why_the_replacements_are_legitimate": "the C180-era refusal was the recorded defect this cycle exists to fix; those tests pinned the defect, so they are replaced with tests of the new contract rather than deleted or left failing"
+  },
+  "limits": [
+    "The schema represents the stored policy code and state flag only: not native actor identity, AI, proximity or timing.",
+    "No purchase, sale, price, stock or native commerce claim; PORT_ONLY.",
+    "A companion checkpoint is one bounded profile; the owner/journey profiles still cannot carry orders and still refuse.",
+    "No optimization claim."
+  ],
+  "desktop_required": false
+}

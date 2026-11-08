@@ -818,6 +818,21 @@ class PlacedSession:
             r'sdb\items\tech_names.sdb')
         return blobs
 
+    def _companion_orders(self):
+        """The stored orders as bounded rows; refuses a partial stored pair."""
+        stored = self.policy_state.stored()
+        rows = []
+        for person, code in sorted(stored['policies'].items()):
+            if code is None:
+                continue
+            flag = stored['flags'].get(person)
+            if not isinstance(flag, int) or isinstance(flag, bool):
+                raise PlacedSessionRefused(
+                    'the stored order of %s has no state flag' % person)
+            rows.append({'person': person, 'policy_code': int(code),
+                         'state_flag': int(flag)})
+        return rows
+
     def save(self, path=None):
         """Explicit save at a CLOSED boundary; refuses on an active page."""
         if self.view is not None:
@@ -826,10 +841,13 @@ class PlacedSession:
         if self.quest_requests:
             raise PlacedSessionRefused(
                 'the progress checkpoint does not represent committed quest/stage requests')
-        if self.policy_state.has_orders():
+        profile = self._checkpoint_profile(require_owner=True)
+        # Schema 8 represents stored companion orders; the owner and journey
+        # profiles still cannot, so an order-bearing save refuses there.
+        orders = self._companion_orders()
+        if orders and profile != 'companion':
             raise PlacedSessionRefused(
                 'the checkpoint schema does not represent stored ally orders')
-        profile = self._checkpoint_profile(require_owner=True)
         target = path or self.checkpoint_path
         if not target:
             raise PlacedSessionRefused('no checkpoint path was selected')
@@ -856,7 +874,8 @@ class PlacedSession:
             size = placed_checkpoint.save_companion_checkpoint(
                 target, self.identity(), self.committed, self.party.members,
                 self.party_result, self.resource_blobs(), self.session_values(),
-                evaluation_digest=self.companion_evaluation_digest())
+                evaluation_digest=self.companion_evaluation_digest(),
+                orders=orders)
         elif profile == 'owner':
             if self.script_owners:
                 raise PlacedSessionRefused(
@@ -888,12 +907,6 @@ class PlacedSession:
         if self.quest_requests:
             raise PlacedSessionRefused(
                 'the live quest/stage requests are not representable by this checkpoint')
-        if self.policy_state.has_orders():
-            # The schema cannot represent stored ally orders, so Save refuses. Load
-            # must refuse on the same ground: reading a checkpoint would otherwise
-            # install a replacement world state beside orders the file never held.
-            raise PlacedSessionRefused(
-                'the checkpoint schema does not represent stored ally orders')
         payload = placed_checkpoint.read_payload(path)
         profile = placed_checkpoint.document_profile(payload)
         if profile == placed_checkpoint.JOURNEY_PROFILE:
@@ -932,7 +945,7 @@ class PlacedSession:
                     'context is %s' % context)
             admitted = admitted_party(self.levels, self.level)
             admitted_members = () if admitted is None else admitted.members
-            committed, members, party_result = (
+            committed, members, party_result, orders = (
                 placed_checkpoint.decode_companion_checkpoint(
                     payload, self.identity(), admitted_members,
                     self.resource_blobs(), self.session_values(),
@@ -944,6 +957,11 @@ class PlacedSession:
             self.committed = committed
             self.party = HeroParty(tuple(members))
             self.party_result = party_result
+            # The file now represents stored orders, so the load INSTALLS them:
+            # a resumed world shows the orders the checkpoint held.
+            self.policy_state = AllyPolicyState(
+                {entry['person']: entry['policy_code'] for entry in orders},
+                {entry['person']: entry['state_flag'] for entry in orders})
             self.checkpoint_path = path
             self.resumed = True
             return committed

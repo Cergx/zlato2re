@@ -1157,6 +1157,24 @@ range, leaving the preview and the session state untouched. Example:
 `trade-row 1` → `MON_1_0_1`, reference 812, «Деньги», raw `1,10,100,500,1000`;
 `trade-row 417` → `MAT_1_15_1`, reference 436, «Куски таулина».
 
+### Companion checkpoint schema 8 carries the stored ally orders (Iteration1855)
+
+The l2_2_1 companion profile now persists the **stored ally order** of every
+member, including a member who is no longer in the live roster. Schema 8 adds
+one bounded `orders` block: an ordered list of rows that carry **exactly**
+`person`, `policy_code` and `state_flag`, each person at most once, each value
+an unsigned 32-bit integer. Nothing else is stored, so the file cannot carry an
+unbounded actor blob.
+
+`save` writes the rows from the live stored map and no longer refuses an
+order-bearing companion checkpoint; the owner and journey profiles still refuse
+with `the checkpoint schema does not represent stored ally orders`, because
+those schemas cannot represent them. `resume` installs the file's rows, so a
+fresh process shows the orders the checkpoint held — including the noncurrent
+retained order — and `restart` still clears the live map while leaving the file
+untouched. A row naming a person who is not an admitted member is refused on
+load, and so is a malformed row.
+
 ## Read-only spell-effect frame preview
 
 From either main viewer mode, “Preview BoilingBlood effect frames
