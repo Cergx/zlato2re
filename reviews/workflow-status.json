@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C186",
+    "reason": "r4 exhausted with both starts completed: 1871 migrated the refusal contracts (two tests, README on both points and the closed empty committed block, suite 150 OK) and repaired the observation layer (key-by-key model/receivers/files with named failures), and 1872 executed one current-tree route with a distinct reader, both recovery edges, 47 fresh writer and 47 reader pins including the reader's resources and both imported sinks, verifier 48/48 and seven named-failure ablations",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
