@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C182",
+    "reason": "provenance measured at the actual producers: resolver-derived authoritative/pak dirs, ten candidate saves plus the unique RL_5 selected save pinned by path+hash and watched at all 18 boundaries (bytes identical, no write), 40 stable pins incl. save_browser/save_reader/sdb_text and four consumed PAKs, effective env and unset meaning recorded, sink proven at all seven guarded user32 hook bindings with an identity-first control and exactly one control log line; verifier 32/32 and four biting ablations",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
