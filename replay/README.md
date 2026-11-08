@@ -2822,6 +2822,15 @@ the calculated PORT_ONLY scope. Attempt2's omitted generation checks and
 nonaccepted status are documented in `attempt2/interpretation.md`.
 
 
+## Audit of the carried total (Iteration1880)
+
+Each published total is now re-addable: after the `carried total:` line the readout lists one
+`contribution: kind=<k> reference=<r> amount=<n> units=<u>` line per owned record, in the owner's order, and the
+shares come from `inventory.carried_weights` — the very list `inventory.carried_weight` sums, so the total and
+its parts cannot drift apart. On the authored reward route that is `812 units=0` (the money) and
+`532 units=20` (the sword), summing to the printed 20. A record whose weight source is missing or corrupt still
+refuses the whole block, so neither a partial total nor a partial share list is published.
+
 ## Carried total in the placed terminal (Iteration1875)
 
 The ordinary `inventory` readout now publishes the live owner's carried total in the native 0.1 kg unit: after the authored commander reward it lists the money and the sword and prints `carried total: 20 native units (2 kg)`, because reference 532's packaged stat tail carries 20 units while the money resolves to zero. The block is prepared before publication, so a missing or corrupt weight source refuses the whole readout instead of printing rows with no total, and an absent owner stays explicitly unavailable rather than zero. The rewarded record `items\data\532.itm` is pinned by digest in `_SUPPORTED_WEIGHT_SOURCE_SHA256`. No capacity denominator is introduced.

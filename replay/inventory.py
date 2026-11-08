@@ -68,16 +68,23 @@ def carried_weight(current_owner, items_pak):
     native's maximum is the actor's own attribute formula, and no
     denominator is fabricated here.
     """
+    return sum(carried_weights(current_owner, items_pak))
+
+
+def carried_weights(current_owner, items_pak):
+    """Each carried record's own units, in the owner's order.
+
+    The total above is this list's sum, so a reader can re-add it. A record
+    whose weight source is missing or corrupt raises here too: there is no
+    partial list either.
+    """
     from item_catalog import resolve_item_weight
 
-    total = 0
+    shares = []
     for item in getattr(current_owner, 'items', ()):
-        # No silent skip: a missing or corrupt weight source makes the
-        # whole total unknown, and the caller must show that instead of a
-        # partial total.
         weight = resolve_item_weight(items_pak, item.item_reference)
-        total += weight.raw_units * item.amount
-    return total
+        shares.append(weight.raw_units * item.amount)
+    return shares
 
 
 @dataclass(frozen=True)

@@ -1,0 +1,109 @@
+{
+  "iteration": 1880,
+  "cycle_id": "RE-C187",
+  "revision": 2,
+  "kind": "the published carried total is auditable per owned record, from one shared resolution",
+  "recorded_utc": "2026-11-08T11:40:34+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1880
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/inventory.py",
+      "replay/placed_terminal.py",
+      "replay/README.md",
+      "tests/test_placed_terminal.py"
+    ],
+    "rule": "`inventory.carried_weight` is now `sum(inventory.carried_weights(...))`, so the total and its shares come from one resolution and cannot drift",
+    "publication": "`inventory` prints `contribution: kind=<k> reference=<r> amount=<n> units=<u>` per owned record in the owner's order, after the total",
+    "test_added": "test_inventory_publishes_each_records_own_units",
+    "suite": "157 tests OK in 388.021 s"
+  },
+  "measured": {
+    "writer": {
+      "pid": 17752,
+      "pins": 45
+    },
+    "reader": {
+      "pid": 21324,
+      "pins": 45
+    },
+    "reward_route_shares": "kind=18 reference=812 units=0 and kind=0 reference=532 units=20 under total 20",
+    "money_only_owner": "812 units=0 under a legitimate total of 0",
+    "verifier": "23 checks passed, 0 failures",
+    "verifier_attribution": {
+      "current_verify_sha256": "d9b90eeb48fc23ff960fa31f398999dd3bc843238b3e300edd0b7a8373ad701c",
+      "writer_pin_matches": true,
+      "reader_pin_matches": true
+    },
+    "predicates": [
+      "every published total re-adds from the shares printed under it",
+      "the money contributes zero on every read in both stages",
+      "the sword contributes twenty on every read in both stages",
+      "each read publishes exactly one share per owned record (multiplicity preserved)"
+    ]
+  },
+  "ablations": {
+    "the_money_stops_contributing_zero": {
+      "failures": 3,
+      "failed": [
+        "the_SAME_action_was_retried_and_succeeded",
+        "the_writer_money_contributes_zero_units",
+        "the_reader_money_contributes_zero_units"
+      ]
+    },
+    "a_share_is_dropped_from_the_shared_list": {
+      "failures": 6,
+      "failed": [
+        "the_reader_consumed_the_writer_bytes",
+        "the_SAME_action_was_retried_and_succeeded",
+        "the_detail_was_repeated_identically",
+        "every_writer_total_is_the_sum_of_its_published_shares",
+        "every_reader_total_is_the_sum_of_its_published_shares",
+        "the_continuation_reached_an_authored_page"
+      ]
+    },
+    "only_one_share_is_published": {
+      "failures": 6,
+      "failed": [
+        "every_writer_total_is_the_sum_of_its_published_shares",
+        "the_writer_sword_contributes_twenty_units",
+        "the_writer_publishes_both_records_every_read",
+        "every_reader_total_is_the_sum_of_its_published_shares",
+        "the_reader_sword_contributes_twenty_units",
+        "the_reader_publishes_both_records_every_read"
+      ]
+    },
+    "a_missing_weight_is_skipped": {
+      "failures": 5,
+      "failed": [
+        "the_faulted_read_refused_and_published_no_total",
+        "the_SAME_action_was_retried_and_succeeded",
+        "the_detail_was_repeated_identically",
+        "every_reader_total_is_the_sum_of_its_published_shares",
+        "the_continuation_reached_an_authored_page"
+      ]
+    }
+  },
+  "self_corrections": [
+    {
+      "what": "a first share-sum predicate contained a vacuous `... or True` disjunction",
+      "why": "written while shaping the block parser, it would have passed with no evidence",
+      "fix": "rewritten to compare each total with the sum of its own shares and to require non-empty share lists"
+    },
+    {
+      "what": "a first ablation targeted `inventory.carried_weight`",
+      "why": "the placed terminal now sums the shared list itself, so that mutation never reached the route and reported a clean pass",
+      "fix": "retargeted at `carried_weights`, the list both consumers resolve through"
+    }
+  ],
+  "considered_and_declined": {
+    "capacity_denominator": "publishing `20*Strength + 20*Agility + base` now would guess at the attribute mapping: `hero_effective`'s own notes state the game's Ловкость is a different field from the accessor it models, so the readout keeps saying `no capacity denominator`"
+  },
+  "limits": [
+    "One owner and one route; PORT_ONLY; no capacity denominator, encumbrance, equipment, trade or native actor parity; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}

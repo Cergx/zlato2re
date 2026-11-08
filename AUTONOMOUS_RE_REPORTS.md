@@ -93,3 +93,21 @@ Iteration 1879 measures the legitimate zero the review said was missing, and sta
 
 Suite **156 OK in 364.56 s**. PORT_ONLY; desktop paused; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1880, "iteration_id": "Iteration1880", "cycle_id": "RE-C187", "started_utc": "2026-11-08T11:40:38.911700+00:00"} -->
+
+<!-- re-report {"iteration": 1880, "iteration_id": "Iteration1880", "cycle_id": "RE-C187", "outcome": "completed", "body_sha256": "c7424a3dd9320a7539050e3250eaedaf4948f62b87fb5296ce6528a0de5e8848"} -->
+**Accounting note.** The durable `begin` for 1880 was recorded **after** its work, in the same way as 1879: the product change, the connected proof, the ablations and the suite all ran before the start existed, and the protocol refused the finish until it did. The start is recorded now, the iteration is counted normally, no earlier row was rewritten, and the interval is 3/3 — the review is due.
+
+Iteration 1880 makes the published carried total auditable, record by record.
+
+**One rule, one list.** `inventory.carried_weight` is now literally `sum(inventory.carried_weights(...))`, so the total and its parts cannot drift apart, and the placed terminal publishes one `contribution: kind=<k> reference=<r> amount=<n> units=<u>` line per owned record in the owner's order. On the authored reward route the readout shows `812 units=0` (the money) and `532 units=20` (the sword) under `carried total: 20 native units (2 kg)`; on the money-only producer-built owner it shows `812 units=0` under a legitimate `0`. A missing or corrupt weight source still refuses the whole block, so neither a partial total nor a partial share list is published.
+
+**Proof.** The connected route (writer at `l10_1`, distinct resuming reader with the same-action fault) now also asserts, in **both** stages, that **every** published total re-adds from the shares printed under it, that the money contributes zero on every read, that the sword contributes twenty on every read, and that each read publishes exactly one share per owned record — multiplicity preserved, not collapsed to a set. Verifier **23/23** (writer 17752, reader 21324, 45 pins a side, the recorded verifier digest matches the current file in both stages). Ablations: money stops resolving to zero 3; a share dropped from the shared list 6 (the run then refuses, so the failure shows downstream rather than at the sum predicate); only one share published 6; a missing weight silently skipped 5.
+
+**My slip this iteration:** my first share-sum predicate contained a vacuous `... or True` disjunction, and my first "share published without the total" ablation targeted `inventory.carried_weight`, which the placed terminal no longer calls, so it reported a clean pass against a route it never touched. Both were caught and fixed before the recorded run; the ablation now targets the shared list the terminal actually consumes.
+
+I also considered publishing the native capacity denominator (`20*Strength + 20*Agility + base`): while `hero_effective` recovers the strength and constitution accessors, its own notes say the game's Ловкость is a *different* field from the one it models, so wiring that formula now would guess at the attribute mapping. The readout keeps saying `no capacity denominator` rather than inventing one.
+
+Suite **157 OK in 388.02 s**.
+<!-- /re-report -->

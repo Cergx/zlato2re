@@ -202,6 +202,24 @@ class PlacedTerminalSession(PlacedSession):
             })
         return rows
 
+    def _carried_total_with_contributions(self):
+        """The carried total AND each record's own share, resolved once.
+
+        The sum is the same shared aggregate `inventory.carried_weight` uses;
+        the shares come from the same resolution so the total stays auditable.
+        """
+        from inventory import carried_weights
+
+        items_pak, _sdb = self._owner_paks()
+        owner = self.hero_owner.current_owner
+        shares = carried_weights(owner, items_pak)
+        rows = self._inventory_rows()
+        if len(shares) != len(rows):
+            raise PlacedSessionRefused(
+                'carried weight resolved %d shares for %d owned rows'
+                % (len(shares), len(rows)))
+        return sum(shares), list(zip(rows, shares))
+
     def _carried_total(self):
         """The live owner's carried total through the shared aggregate.
 
@@ -231,7 +249,7 @@ class PlacedTerminalSession(PlacedSession):
             lines.append('  carried total: 0 native units (0 kg)')
             print('\n'.join(lines), file=stream)
             return
-        total = self._carried_total()
+        total, contributions = self._carried_total_with_contributions()
         for row in rows:
             technical = (row['technical_name']
                          if row['technical_name'] is not None else
@@ -248,6 +266,11 @@ class PlacedTerminalSession(PlacedSession):
             '(provenance: inventory.carried_weight over each record\'s packaged '
             'stat tail; PORT_ONLY, no capacity denominator)'
             % (total, total / 10.0, len(rows)))
+        # The total is auditable: each record's own units are published in the
+        # owner's order, so a reader can re-add the sum instead of trusting it.
+        for row, units in contributions:
+            lines.append('  contribution: kind=%d reference=%d amount=%d units=%d'
+                         % (row['kind'], row['reference'], row['amount'], units))
         print('\n'.join(lines), file=stream)
 
     def print_item_detail(self, kind, reference, stream):

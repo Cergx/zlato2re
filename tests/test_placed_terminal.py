@@ -904,6 +904,20 @@ else:
         code, text = _run(session, 'inventory\nquit\n')
         self.assertIn('carried total: 20 native units (2 kg)', text)
 
+    def test_inventory_publishes_each_records_own_units(self):
+        """The total is auditable: every record shows its own share."""
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.run(stdin=io.StringIO('7629\ndismiss\ninventory\nquit\n'),
+                    stdout=io.StringIO())
+        code, text = _run(session, 'inventory\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('carried total: 20 native units (2 kg) from 2 owned record(s)', text)
+        self.assertIn('contribution: kind=18 reference=812 amount=1000 units=0', text)
+        self.assertIn('contribution: kind=0 reference=532 amount=1 units=20', text)
+        shares = [int(line.rsplit('units=', 1)[1])
+                  for line in text.splitlines() if 'contribution:' in line]
+        self.assertEqual(sum(shares), 20)
+
     def test_a_money_only_live_owner_publishes_a_legitimate_zero_total(self):
         """Zero is a real measurement, not the absent-owner case.
 
