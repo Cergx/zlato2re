@@ -1,0 +1,56 @@
+{
+  "iteration": 1874,
+  "cycle_id": "RE-C186",
+  "revision": 6,
+  "kind": "corrections after the final C186 r6 review — my own verifier contained a vacuous-success path and three ablations proved the wrong predicate",
+  "recorded_utc": "2026-11-08T10:24:20+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1874
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "corrections": [
+    {
+      "field": "run_named ignores the predicate's return value (MY DEFECT)",
+      "recorded": "59/59 with the document predicates asserted",
+      "correct": "`run_named(name, func)` calls `func()` and then records `check(name, True)`; a predicate that RETURNS False is therefore recorded as a pass. The document checks at verify.py:170-182 return a boolean, so well-formed documents with a wrong schema/roster/owner/order content would have passed unless parsing raised",
+      "effect": "the document-content predicates in that verifier are VACUOUS and must not be counted; every other helper raises, so `do not call all 59 vacuous` — but the affected ones are",
+      "class": "the exact failure class I had already stored a lesson about, reintroduced"
+    },
+    {
+      "field": "canonical provenance mismatch",
+      "recorded": "50 raw pin entries per stage, stable",
+      "correct": "the canonical manifest pins verify.py digest c6a68e98…, the current file is 1627a6e4…; the remaining 49 digests match in both stages. Equal internal maps do not bind the current verifier to the canonical execution",
+      "effect": "a canonical run must be re-executed after any verifier edit, or the edit recorded as post-run"
+    },
+    {
+      "field": "the wrong-path ablation proved the length guard",
+      "recorded": "same-size wrong path on both sides → 3 failures",
+      "correct": "the mutation substitutes slot3.sav with the ALREADY-watched slot4.sav, collapsing the map to 13 entries; all three failures say 13, so they prove the old length guard, not the exact-path predicate",
+      "effect": "the exact-path source assertion exists but its advertised bite is unproved"
+    },
+    {
+      "field": "the truncated-successor ablation",
+      "recorded": "truncated successor → 1 failure",
+      "correct": "it removes only the final marker, so it bites continuity, not an indexed save/load successor; `checks.successor` is defined but never used and truncation at a consumed successor can still reach `verifier_raised`",
+      "effect": "the successor-name predicate is unexercised"
+    },
+    {
+      "field": "the dropped-pin-name ablation",
+      "recorded": "dropped pin name → 3 failures",
+      "correct": "the mutation edits `pins.PRODUCERS` itself, and the expected names derive from that same declaration, so the failures are group/total counts, not the exact-name predicate; no same-count wrong-name substitution was demonstrated",
+      "effect": "the name-set predicate is unproved beyond counts"
+    },
+    {
+      "field": "guard-test completeness",
+      "recorded": "25 components of complete consumer state",
+      "correct": "`_live_ordered_state` actually has 32 keys; delivery/presentation are object IDs only (their internal fields unobserved), owner content and trade_preview are absent, script_owners keeps only keys, and `session_inputs` reads `getattr` on the session dictionary so its seed/world/rng_seed entries are not the real input map",
+      "effect": "group 2 preservation remains partial, as the review records"
+    }
+  ],
+  "decision": "C186 closed PARTIAL at ten of ten starts; these corrections are recorded outside the immutable reports so the vacuous document predicates and the three mis-targeted ablations are never counted as proof",
+  "limits": [
+    "Corrections only; no capability change and no re-run of the closed cycle's evidence."
+  ],
+  "desktop_required": false
+}
