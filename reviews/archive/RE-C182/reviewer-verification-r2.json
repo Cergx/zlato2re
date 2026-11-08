@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C182",
+  "revision": 2,
+  "acceptance_met": false,
+  "decision": "revise_approach",
+  "canonical_child_pid": 17800,
+  "evidence_stale_child_pid": 11568,
+  "proof_event_population": [
+    "installed",
+    "preview_published",
+    "preview_published",
+    "armed",
+    "fault",
+    "after_the_fault"
+  ],
+  "detail_boundary_records": 0,
+  "desktop_log_exists": false,
+  "pin_population": [
+    "replay/placed_terminal.py",
+    "replay/placed_session.py",
+    "replay/placed_checkpoint.py",
+    "replay/pak_reader.py",
+    "replay/item_catalog.py",
+    "replay/inventory.py",
+    "replay/ui_panel.py",
+    "replay/travel.py",
+    "replay/dialogue_entry.py",
+    "tests/test_placed_terminal.py",
+    "replay/README.md",
+    "runs/iteration1727-c163-atomic/sink/sitecustomize.py",
+    "runs/iteration1682-c154/sink/sitecustomize.py",
+    "harness/run.py",
+    "harness/child_main.py",
+    "harness/observe/observe_install.py",
+    "harness/verify.py",
+    "harness/stdin.txt"
+  ],
+  "current_pin_matches": {
+    "replay/placed_terminal.py": true,
+    "replay/placed_session.py": true,
+    "replay/placed_checkpoint.py": true,
+    "replay/pak_reader.py": true,
+    "replay/item_catalog.py": true,
+    "replay/inventory.py": true,
+    "replay/ui_panel.py": true,
+    "replay/travel.py": true,
+    "replay/dialogue_entry.py": true,
+    "tests/test_placed_terminal.py": true,
+    "replay/README.md": true,
+    "runs/iteration1727-c163-atomic/sink/sitecustomize.py": true,
+    "runs/iteration1682-c154/sink/sitecustomize.py": true,
+    "harness/run.py": true,
+    "harness/child_main.py": true,
+    "harness/observe/observe_install.py": true,
+    "harness/verify.py": true,
+    "harness/stdin.txt": true
+  },
+  "watched_file_population": [
+    "C:\\re\\zlato2re\\runs\\iteration1848-c182-joined\\state.sav.json"
+  ],
+  "fault_model_excludes_party": true,
+  "source_inspected": [
+    "run.py:24-32,115-120",
+    "observe/observe_install.py:133-176",
+    "child_main.py:19-26",
+    "verify.py:149-179",
+    "replay/placed_session.py:176-218"
+  ],
+  "recorded_utc": "2026-11-08T02:44:40.101220+00:00"
+}

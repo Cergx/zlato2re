@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C182",
+  "final_revision": 4,
+  "status": "completed",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1844,
+  "review_baseline": 1849,
+  "review_budget": 2,
+  "iteration_range": [
+    1845,
+    1850
+  ],
+  "cycle_started_iterations": 6,
+  "counted_iterations": 6,
+  "cycle_started_iteration_ids": [
+    1845,
+    1846,
+    1847,
+    1848,
+    1849,
+    1850
+  ],
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1850
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 4,
+  "durable_starts": [
+    {
+      "iteration": 1845,
+      "iteration_id": "Iteration1845",
+      "cycle_id": "RE-C182",
+      "started_utc": "2026-11-08T01:53:09.910696+00:00"
+    },
+    {
+      "iteration": 1846,
+      "iteration_id": "Iteration1846",
+      "cycle_id": "RE-C182",
+      "started_utc": "2026-11-08T02:08:37.358007+00:00"
+    },
+    {
+      "iteration": 1847,
+      "iteration_id": "Iteration1847",
+      "cycle_id": "RE-C182",
+      "started_utc": "2026-11-08T02:15:59.900018+00:00"
+    },
+    {
+      "iteration": 1848,
+      "iteration_id": "Iteration1848",
+      "cycle_id": "RE-C182",
+      "started_utc": "2026-11-08T02:41:55.289Z",
+      "recorded_late": true,
+      "note": "started after the protocol begin step was omitted; the work was performed in this iteration and the durable start is recorded now, counted normally"
+    },
+    {
+      "iteration": 1849,
+      "iteration_id": "Iteration1849",
+      "cycle_id": "RE-C182",
+      "started_utc": "2026-11-08T02:47:12.683981+00:00"
+    },
+    {
+      "iteration": 1850,
+      "iteration_id": "Iteration1850",
+      "cycle_id": "RE-C182",
+      "started_utc": "2026-11-08T03:01:26.946726+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1845,
+      "iteration_id": "Iteration1845",
+      "cycle_id": "RE-C182",
+      "outcome": "completed",
+      "body_sha256": "619e7ea52a1ae2466de3c1bf75f291470514d32a28333808ce3d9083fc5552f4"
+    },
+    {
+      "iteration": 1846,
+      "iteration_id": "Iteration1846",
+      "cycle_id": "RE-C182",
+      "outcome": "completed",
+      "body_sha256": "5744ef4bbc37c52579021ae6f978b85e08d760cc134dbd658962fe01de3e84d9"
+    },
+    {
+      "iteration": 1847,
+      "iteration_id": "Iteration1847",
+      "cycle_id": "RE-C182",
+      "outcome": "completed",
+      "body_sha256": "187bca41218c38e6276ef65b0f1c0c34f0e0184e91139e55a73bbb8e2e45fedf"
+    },
+    {
+      "iteration": 1848,
+      "iteration_id": "Iteration1848",
+      "cycle_id": "RE-C182",
+      "outcome": "completed",
+      "body_sha256": "487909cb137fe03e1dd8d8ed69f1f0d810ea0fbc27400e47726a656686c806e5"
+    },
+    {
+      "iteration": 1849,
+      "iteration_id": "Iteration1849",
+      "cycle_id": "RE-C182",
+      "outcome": "completed",
+      "body_sha256": "87bb2ab727090093168515037c97b8cfc68edc22275984d7bdd7b3a8b4845c94"
+    },
+    {
+      "iteration": 1850,
+      "iteration_id": "Iteration1850",
+      "cycle_id": "RE-C182",
+      "outcome": "completed",
+      "body_sha256": "a4a9bd8de318b398b5d36ea52b2bf320c5e00a373ad0acd4fff8824d6de7d751"
+    }
+  ],
+  "accepted_groups": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "partial_groups": [],
+  "unmet_groups": [],
+  "outcome": "Exact current source-order trade RESOURCE row detail and descriptions, ordinary offer/retirement/reoffer, supported readout refusal and exact same-child recovery, immediate finite read-only model/files and actual producer provenance accepted PORT_ONLY. No stock/price/quantity/commerce/native transaction.",
+  "review_path": "reviews/review-RE-C182-r4.md",
+  "next_cycle": "RE-C183",
+  "canonical_pid": 21292,
+  "corrections": [
+    "evidence1850 PID8132 is earlier than canonical retained PID21292.",
+    "Effective resolver environment sampled in launcher and inherited, not independent child resolver telemetry.",
+    "pins_after caches resource digests; reviewer current40-pin rehash and immediate save hashes supply independent checks, not in-launcher fresh PAK after-hashes."
+  ],
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED"
+}

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C182",
+  "status": "superseded-revision",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "superseded_revision": 1,
+  "successor_revision": 2,
+  "decision": "extend_budget",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1844,
+  "old_review_baseline": 1844,
+  "review_baseline": 1847,
+  "old_N": 3,
+  "new_N": 3,
+  "preserved_iterations": [
+    1845,
+    1846,
+    1847
+  ],
+  "iteration_range": [
+    1845,
+    1847
+  ],
+  "started_iterations": 3,
+  "outcomes": {
+    "completed": [
+      1845,
+      1846,
+      1847
+    ],
+    "partial": [],
+    "failed": [],
+    "interrupted": [],
+    "research-only": []
+  },
+  "hard_cycle_max": 10,
+  "remaining_ceiling_starts": 7,
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C182-r1.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C182/task-plan-r1.md",
+      "sha256": "f36a30368ec4f6623bcc394439b43c344605783b81ebccc408eab43725ff00d7"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C182/iteration-reports-before-r2.md",
+      "sha256": "099daa573f80624e08b650af0ce9d7074e0bfdf71bfb2fd017cef9874a5001f6"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C182/global-plan-before-r2.md",
+      "sha256": "30819c9d7b2b25ce89f44c14d72eecf82350d6cdd648024609786e687600195b"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C182/user-actions-before-r2.md",
+      "sha256": "2097034aa0d332b30f90714ddeba028c2644b0da47f41e9eac2367c0d866330e"
+    }
+  ],
+  "reason": "Useful row-detail product and narrow fault recovery; original nontrade route, immediate complete live-model/files, child sink and reproducibility identities remain unjoined.",
+  "recorded_utc": "2026-11-08T02:27:14.963880+00:00"
+}

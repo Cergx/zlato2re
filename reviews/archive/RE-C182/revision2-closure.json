@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C182",
+  "status": "superseded-revision",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "superseded_revision": 2,
+  "successor_revision": 3,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "project_complete": false,
+  "baseline_iteration": 1844,
+  "old_review_baseline": 1847,
+  "review_baseline": 1848,
+  "old_N": 3,
+  "new_N": 3,
+  "preserved_iterations": [
+    1845,
+    1846,
+    1847,
+    1848
+  ],
+  "iteration_range": [
+    1845,
+    1848
+  ],
+  "started_iterations": 4,
+  "outcomes": {
+    "completed": [
+      1845,
+      1846,
+      1847,
+      1848
+    ],
+    "partial": [],
+    "failed": [],
+    "interrupted": [],
+    "research-only": []
+  },
+  "recorded_late_iterations": [
+    1848
+  ],
+  "old_interval_starts_consumed": 1,
+  "hard_cycle_max": 10,
+  "remaining_ceiling_starts": 6,
+  "report_reset": false,
+  "reporter_required": false,
+  "review_path": "reviews/review-RE-C182-r2.md",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C182/task-plan-r2.md",
+      "sha256": "7da88c6a5b490ba2d415232250dd6d02f213010ffe8002dfdf1bedd32d521c55"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C182/iteration-reports-before-r3.md",
+      "sha256": "15aed6c70202206dd3011a0198e799ac675d9b6b4efed9cd3a9c377d661be8bb"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C182/global-plan-before-r3.md",
+      "sha256": "294d66676b64b3885bf8f21779eaa419542ab4f1927c8639c5851aefb6cf19d0"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C182/user-actions-before-r3.md",
+      "sha256": "5db2272a05567a12cf334171a955bf94b446d340f06e8ed151248ef1cdfe023a"
+    }
+  ],
+  "reason": "Route supported; original immediate complete read/refusal/retry observations, consumed source/config identities and product-child sink/control proof absent. Revise observer boundary, not outcome.",
+  "recorded_utc": "2026-11-08T02:44:40.166155+00:00"
+}

@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C182",
+  "review_revision": 1,
+  "decision": "extend_budget",
+  "acceptance_met": false,
+  "project_complete": false,
+  "recorded_utc": "2026-11-08T02:29:27.069383+00:00",
+  "verification_type": "Read-only retained artifact review and owner-file invariants; no product, tests, builds or desktop executed.",
+  "checks": {
+    "archived_preimages_byte_identical": true,
+    "all_original_acceptance_bytes_unchanged": true,
+    "reports_after_first_metadata_line_byte_identical": true,
+    "all_three_completed_starts_preserved": [
+      1845,
+      1846,
+      1847
+    ],
+    "state_status_loop_unchanged": true,
+    "route_two_previews_three_details_open_refusal": true,
+    "route_omits_nontrade2661": true,
+    "fault_proof_events": [
+      "install",
+      "installed",
+      "fault"
+    ],
+    "exact_restore_identity_recorded": true,
+    "single_fault_child_block_equals_both_control_blocks": true
+  },
+  "missing_original_acceptance": [
+    "offered nontrade2661 retirement in joined held loop",
+    "distinct duplicate-id row positions in ordinary child",
+    "immediate complete stable live-receiver model and path-keyed files",
+    "actual execution metadata including numeric exit and effective env",
+    "finite current consumed product/config/PAK/derived/new harness identities",
+    "installed child failing sink and current identity-matched live controls"
+  ],
+  "mutation_summaries": {
+    "runs/iteration1845-c182-row/mutation-summary.json": {
+      "target": "replay/placed_terminal.py",
+      "original_sha256": "18d58606f7ba68bf90552609ae833478c311176e4730c1af882f15d01049e579",
+      "mutations": [
+        {
+          "name": "zero_based_ordinal",
+          "what": "the preview labels rows from 0, so the displayed ordinal no longer matches the source order or the trade-row selector",
+          "returncode": 1,
+          "failed": [
+            "test_preview_prints_ordinals_and_the_selector_hint",
+            "test_the_displayed_ordinal_selects_the_same_row"
+          ],
+          "restored_identical": true
+        },
+        {
+          "name": "drop_the_integer_guard",
+          "what": "a non-integer trade-row argument reaches int() unguarded in the command loop instead of being refused",
+          "returncode": 1,
+          "failed": [
+            "test_trade_row_command_refuses_before_and_after_the_preview"
+          ],
+          "restored_identical": true
+        },
+        {
+          "name": "ignore_the_current_preview",
+          "what": "the no-preview refusal is bypassed and an empty stand-in is reported",
+          "returncode": 1,
+          "failed": [
+            "test_trade_row_command_refuses_before_and_after_the_preview",
+            "test_trade_row_refusals_keep_the_preview_and_state"
+          ],
+          "restored_identical": true
+        }
+      ]
+    },
+    "runs/iteration1847-c182-fault/mutation-summary.json": {
+      "mutations": [
+        {
+          "name": "drop_detail_boundary",
+          "what": "the trade-row source-failure boundary is removed",
+          "verify": {
+            "passed": 9,
+            "failures": 6,
+            "failed": [
+              "fault_is_named_once",
+              "refusal_is_the_detail_boundary",
+              "child_exit_clean",
+              "faulted_attempt_printed_no_row",
+              "retry_equals_the_fault_free_control",
+              "the_refusal_did_not_print_a_partial_row"
+            ]
+          },
+          "restored_identical": true
+        },
+        {
+          "name": "skip_restoration",
+          "what": "the observer keeps its wrapper instead of restoring",
+          "verify": {
+            "passed": 13,
+            "failures": 2,
+            "failed": [
+              "callable_restored_identically",
+              "restoration_precedes_the_retry"
+            ]
+          },
+          "restored_identical": true
+        }
+      ]
+    }
+  },
+  "reviewed_artifact_hashes": [
+    {
+      "path": "replay/placed_terminal.py",
+      "sha256": "8f80c95a309a62528bcb82843b4aee65ef12e398d4e180486e071aa64acc9fdc"
+    },
+    {
+      "path": "tests/test_placed_terminal.py",
+      "sha256": "f4ca1b2fa702b5689a2e3d91d2136107136becf224201417feb806d1be76c77a"
+    },
+    {
+      "path": "runs/iteration1846-c182-route.stdin",
+      "sha256": "b01be71974216fbb7aa1eb4ff5439a610d2b0653a6c4bcaa31d25269bbfd786d"
+    },
+    {
+      "path": "runs/iteration1846-c182-route.out",
+      "sha256": "6cd6d22bbe003f937053ab5d665f12c1dd9af2663b1c20315d9e43d5858e1816"
+    },
+    {
+      "path": "runs/iteration1847-c182-fault/child_main.py",
+      "sha256": "eaa4279db01e8ee9c8dd862b9a9b97b6d826df95a1300aff8f0bcf51dff126ca"
+    },
+    {
+      "path": "runs/iteration1847-c182-fault/observe/observe_install.py",
+      "sha256": "681dee9a5665dff0b5c2d1bb1446a277e88db7ff8f5897b6672591d33358c15a"
+    },
+    {
+      "path": "runs/iteration1847-c182-fault/proof.jsonl",
+      "sha256": "9257fe750c4838dc916a4661bb68804e5e478e128ab1a8880d0ebf9f4f9dbe37"
+    },
+    {
+      "path": "runs/iteration1847-c182-fault/verify.py",
+      "sha256": "5dcabadedd6e37317cecec2c63588dd7cde8e2a810559d6600850182b2e6e940"
+    },
+    {
+      "path": "runs/iteration1847-c182-fault/verify.json",
+      "sha256": "96d6413fec9366de4d9da8005ba34148a51ba0040e840f83a94d076a43469f69"
+    },
+    {
+      "path": "runs/iteration1847-c182-fault/child.out",
+      "sha256": "1019abfa913ccb6aa2ee698196760cfc99abab6e300cbb51003071053cecf81b"
+    },
+    {
+      "path": "runs/iteration1847-c182-fault/control.out",
+      "sha256": "767e8bd94e54341d5539aa7d44b6ed7a36ece43c80c19e47b03d172af37c563b"
+    },
+    {
+      "path": "evidence/product-iteration-1845.json",
+      "sha256": "df75342890b6d6bd20bda26e36f8f590fe094def6aba5b965e60bd8af153ae5a"
+    },
+    {
+      "path": "evidence/product-iteration-1846.json",
+      "sha256": "b767f9108d7e79de3c3671b587631c44d3769734aa069233ad594b209ae8aea0"
+    },
+    {
+      "path": "evidence/product-iteration-1847.json",
+      "sha256": "3a413417d317cb0a178daf29a08a77a8179928510f77256c73a6b2bc54f2e7b5"
+    }
+  ],
+  "original_owner_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "f36a30368ec4f6623bcc394439b43c344605783b81ebccc408eab43725ff00d7",
+    "AUTONOMOUS_RE_REPORTS.md": "099daa573f80624e08b650af0ce9d7074e0bfdf71bfb2fd017cef9874a5001f6",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "30819c9d7b2b25ce89f44c14d72eecf82350d6cdd648024609786e687600195b",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "2097034aa0d332b30f90714ddeba028c2644b0da47f41e9eac2367c0d866330e",
+    "AUTONOMOUS_RE_STATE.md": "eb605fc1ba067a3fb2d61c108578e47b996e0eb600e225bb91540e50e4d24c41",
+    "reviews/workflow-status.json": "df0287a16494ac54a7db7919531995ccee5cf8da040cbf034a9dd0d87a5b357f",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74"
+  },
+  "current_owner_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "7da88c6a5b490ba2d415232250dd6d02f213010ffe8002dfdf1bedd32d521c55",
+    "AUTONOMOUS_RE_REPORTS.md": "5a307e8a17f4f1a1b8825ef1d2d28be0bf0b0a04e419112d17dfd28e35edd01b",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "294d66676b64b3885bf8f21779eaa419542ab4f1927c8639c5851aefb6cf19d0",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "5db2272a05567a12cf334171a955bf94b446d340f06e8ed151248ef1cdfe023a",
+    "AUTONOMOUS_RE_STATE.md": "eb605fc1ba067a3fb2d61c108578e47b996e0eb600e225bb91540e50e4d24c41",
+    "reviews/workflow-status.json": "df0287a16494ac54a7db7919531995ccee5cf8da040cbf034a9dd0d87a5b357f",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74"
+  },
+  "report_reset": false,
+  "reporter_required": false
+}

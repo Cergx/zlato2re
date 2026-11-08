@@ -1,0 +1,395 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C182",
+  "revision": 3,
+  "kind": "read_only_assigned_evidence_review",
+  "recorded_utc": "2026-11-08T02:58:29.343214+00:00",
+  "canonical_pid": 20412,
+  "numeric_exit": 0,
+  "stderr_bytes": 0,
+  "boundary_count": 18,
+  "snapshot_fields": [
+    "allow_journey",
+    "area_key",
+    "checkpoint_path",
+    "closed_view",
+    "committed",
+    "delivery",
+    "entry_point",
+    "identity",
+    "invocation_identity",
+    "last_clear_header",
+    "last_reply",
+    "level",
+    "live_item_counts",
+    "owner",
+    "party",
+    "party_result",
+    "policy_result",
+    "policy_state",
+    "presentation",
+    "published",
+    "quest_requests",
+    "resumed",
+    "save_counts",
+    "save_rows",
+    "script_owners",
+    "seed",
+    "session_inputs",
+    "session_values",
+    "target",
+    "trade_preview",
+    "view"
+  ],
+  "snapshot_field_count": 31,
+  "pairs": [
+    {
+      "index": 1,
+      "command": "4293",
+      "model_equal": false,
+      "receivers_equal": false,
+      "files_equal": true
+    },
+    {
+      "index": 2,
+      "command": "trade-row 1",
+      "model_equal": true,
+      "receivers_equal": true,
+      "files_equal": true
+    },
+    {
+      "index": 3,
+      "command": "trade-row 2",
+      "model_equal": true,
+      "receivers_equal": true,
+      "files_equal": true
+    },
+    {
+      "index": 4,
+      "command": "trade-row 417",
+      "model_equal": true,
+      "receivers_equal": true,
+      "files_equal": true
+    },
+    {
+      "index": 5,
+      "command": "trade-row 1",
+      "model_equal": true,
+      "receivers_equal": true,
+      "files_equal": true
+    },
+    {
+      "index": 6,
+      "command": "trade-row abc",
+      "model_equal": true,
+      "receivers_equal": true,
+      "files_equal": true
+    },
+    {
+      "index": 7,
+      "command": "trade-row 9999",
+      "model_equal": true,
+      "receivers_equal": true,
+      "files_equal": true
+    },
+    {
+      "index": 8,
+      "command": "open",
+      "model_equal": false,
+      "receivers_equal": false,
+      "files_equal": true
+    },
+    {
+      "index": 9,
+      "command": "trade-row 1",
+      "model_equal": true,
+      "receivers_equal": true,
+      "files_equal": true
+    },
+    {
+      "index": 10,
+      "command": "2661",
+      "model_equal": false,
+      "receivers_equal": false,
+      "files_equal": true
+    },
+    {
+      "index": 11,
+      "command": "trade-row 1",
+      "model_equal": true,
+      "receivers_equal": true,
+      "files_equal": true
+    },
+    {
+      "index": 12,
+      "command": "open",
+      "model_equal": false,
+      "receivers_equal": false,
+      "files_equal": true
+    },
+    {
+      "index": 13,
+      "command": "4293",
+      "model_equal": false,
+      "receivers_equal": false,
+      "files_equal": true
+    },
+    {
+      "index": 14,
+      "command": "trade-row 1",
+      "model_equal": true,
+      "receivers_equal": true,
+      "files_equal": true
+    },
+    {
+      "index": 15,
+      "command": "party",
+      "model_equal": true,
+      "receivers_equal": true,
+      "files_equal": true
+    },
+    {
+      "index": 16,
+      "command": "trade-row 1",
+      "model_equal": true,
+      "receivers_equal": true,
+      "files_equal": true
+    },
+    {
+      "index": 17,
+      "command": "quit",
+      "model_equal": false,
+      "receivers_equal": true,
+      "files_equal": true
+    }
+  ],
+  "ordered_content_joins": [
+    {
+      "ordinal": 1,
+      "checks": {
+        "person_member": true,
+        "id": true,
+        "reference": true,
+        "name": true,
+        "description": true,
+        "raw_numbers": true
+      }
+    },
+    {
+      "ordinal": 2,
+      "checks": {
+        "person_member": true,
+        "id": true,
+        "reference": true,
+        "name": true,
+        "description": true,
+        "raw_numbers": true
+      }
+    },
+    {
+      "ordinal": 417,
+      "checks": {
+        "person_member": true,
+        "id": true,
+        "reference": true,
+        "name": true,
+        "description": true,
+        "raw_numbers": true
+      }
+    },
+    {
+      "ordinal": 1,
+      "checks": {
+        "person_member": true,
+        "id": true,
+        "reference": true,
+        "name": true,
+        "description": true,
+        "raw_numbers": true
+      }
+    },
+    {
+      "ordinal": 1,
+      "checks": {
+        "person_member": true,
+        "id": true,
+        "reference": true,
+        "name": true,
+        "description": true,
+        "raw_numbers": true
+      }
+    }
+  ],
+  "last_retry_equals_last_control": true,
+  "current_pin_matches": {
+    "product/replay/placed_terminal.py": true,
+    "product/replay/placed_session.py": true,
+    "product/replay/placed_checkpoint.py": true,
+    "product/replay/placed_dialogue.py": true,
+    "product/replay/dialogue_entry.py": true,
+    "product/replay/cs_dialogue.py": true,
+    "product/replay/pak_reader.py": true,
+    "product/replay/item_catalog.py": true,
+    "product/replay/inventory.py": true,
+    "product/replay/ui_panel.py": true,
+    "product/replay/travel.py": true,
+    "product/replay/host_data.py": true,
+    "product/tests/test_placed_terminal.py": true,
+    "product/replay/README.md": true,
+    "config/local/host.json": true,
+    "config/automation/host_paths.py": true,
+    "packaged/sdb.pak": true,
+    "packaged/items.pak": true,
+    "packaged/scripts.pak": true,
+    "packaged/levels.pak": true,
+    "harness/run.py": true,
+    "harness/child_main.py": true,
+    "harness/observe/observe_install.py": true,
+    "harness/observe/sitecustomize.py": true,
+    "harness/verify.py": true,
+    "harness/stdin.txt": true,
+    "sink/iteration1727-c163-atomic/sitecustomize.py": true,
+    "sink/iteration1682-c154/sitecustomize.py": true
+  },
+  "declared_pin_count": 28,
+  "watched_files": {
+    "C:\\re\\zlato2re\\runs\\iteration1849-c182-envelope\\state.sav.json": {
+      "present": false
+    }
+  },
+  "raw_stdout_sha256": "f8c0986d1810fd72ba6a440b3899be40d9ce1f8ce8ab60f9dd8c6c4d7efe530f",
+  "canonical_report_hash_checks": [
+    {
+      "iteration": 1845,
+      "body_hash_equal": true
+    },
+    {
+      "iteration": 1846,
+      "body_hash_equal": true
+    },
+    {
+      "iteration": 1847,
+      "body_hash_equal": true
+    },
+    {
+      "iteration": 1848,
+      "body_hash_equal": true
+    },
+    {
+      "iteration": 1849,
+      "body_hash_equal": true
+    }
+  ],
+  "starts": [
+    {
+      "iteration": 1845,
+      "iteration_id": "Iteration1845",
+      "cycle_id": "RE-C182",
+      "started_utc": "2026-11-08T01:53:09.910696+00:00"
+    },
+    {
+      "iteration": 1846,
+      "iteration_id": "Iteration1846",
+      "cycle_id": "RE-C182",
+      "started_utc": "2026-11-08T02:08:37.358007+00:00"
+    },
+    {
+      "iteration": 1847,
+      "iteration_id": "Iteration1847",
+      "cycle_id": "RE-C182",
+      "started_utc": "2026-11-08T02:15:59.900018+00:00"
+    },
+    {
+      "iteration": 1848,
+      "iteration_id": "Iteration1848",
+      "cycle_id": "RE-C182",
+      "started_utc": "2026-11-08T02:41:55.289Z",
+      "recorded_late": true,
+      "note": "started after the protocol begin step was omitted; the work was performed in this iteration and the durable start is recorded now, counted normally"
+    },
+    {
+      "iteration": 1849,
+      "iteration_id": "Iteration1849",
+      "cycle_id": "RE-C182",
+      "started_utc": "2026-11-08T02:47:12.683981+00:00"
+    }
+  ],
+  "reports": [
+    {
+      "iteration": 1845,
+      "iteration_id": "Iteration1845",
+      "cycle_id": "RE-C182",
+      "outcome": "completed",
+      "body_sha256": "619e7ea52a1ae2466de3c1bf75f291470514d32a28333808ce3d9083fc5552f4"
+    },
+    {
+      "iteration": 1846,
+      "iteration_id": "Iteration1846",
+      "cycle_id": "RE-C182",
+      "outcome": "completed",
+      "body_sha256": "5744ef4bbc37c52579021ae6f978b85e08d760cc134dbd658962fe01de3e84d9"
+    },
+    {
+      "iteration": 1847,
+      "iteration_id": "Iteration1847",
+      "cycle_id": "RE-C182",
+      "outcome": "completed",
+      "body_sha256": "187bca41218c38e6276ef65b0f1c0c34f0e0184e91139e55a73bbb8e2e45fedf"
+    },
+    {
+      "iteration": 1848,
+      "iteration_id": "Iteration1848",
+      "cycle_id": "RE-C182",
+      "outcome": "completed",
+      "body_sha256": "487909cb137fe03e1dd8d8ed69f1f0d810ea0fbc27400e47726a656686c806e5"
+    },
+    {
+      "iteration": 1849,
+      "iteration_id": "Iteration1849",
+      "cycle_id": "RE-C182",
+      "outcome": "completed",
+      "body_sha256": "87bb2ab727090093168515037c97b8cfc68edc22275984d7bdd7b3a8b4845c94"
+    }
+  ],
+  "mutation_results": {
+    "no_fault": {
+      "failures": 3,
+      "failed": [
+        "fault_refusal_observed_at_the_input_boundary_before_any_next_command",
+        "every_detail_block_is_present_in_order",
+        "retry_block_equals_the_fault_free_control"
+      ]
+    },
+    "skip_restoration": {
+      "failures": 1,
+      "failed": [
+        "callable_restored_identically_before_the_raise"
+      ]
+    },
+    "drop_child_sink": {
+      "failures": 3,
+      "failed": [
+        "child_sink_asserted_inside_the_product_process",
+        "sink_positive_control_fired",
+        "sink_log_exists_with_only_the_control_attempt"
+      ]
+    },
+    "wrong_row": {
+      "failures": 1,
+      "failed": [
+        "every_detail_block_matches_its_prepared_row_and_description"
+      ]
+    }
+  },
+  "accepted_groups": [
+    1,
+    2,
+    3
+  ],
+  "partial_groups": [
+    4
+  ],
+  "missing_source_provenance": "constructor consumes configured save/candidate slot population, absent from manifest; hardcoded PAK paths not bound to effective resolver overrides",
+  "sink_limit": "local positive control calls BOOM directly; no declared retained guarded-entry control identity join",
+  "product_tests_or_runtime_run": false
+}

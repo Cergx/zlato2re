@@ -1,0 +1,45 @@
+{
+  "iteration": 1850,
+  "cycle_id": "RE-C182",
+  "revision": 4,
+  "kind": "supplement: canonical PID and three observing caveats corrected after the r4 close review",
+  "recorded_utc": "2026-11-08T04:40:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1850
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "supersedes_fields_of": "evidence/product-iteration-1850.json",
+  "corrections": [
+    {
+      "field": "measured.child.pid",
+      "recorded": 8132,
+      "correct": 21292,
+      "evidence": "the r4 review read the retained canonical manifest/proof and found 21292; 8132 was an earlier run of the same harness",
+      "cause": "third occurrence of the same class: a PID sampled before the final canonical regeneration",
+      "effect_on_acceptance": "none; the review independently rehashed all 40 pins with zero mismatches"
+    },
+    {
+      "field": "the meaning of env_effective",
+      "recorded": "presented as if it were product-child resolver telemetry",
+      "correct": "the launcher computes the resolver values and inherits them unchanged into the child, so this is launcher-side evidence for a finite invocation in which every resolver override was unset",
+      "effect_on_acceptance": "scope reduced; the child-side binding claim is not made"
+    },
+    {
+      "field": "pins_stable",
+      "recorded": "presented as an independent before/after rehash of packed resources",
+      "correct": "pins_after reuses the digests already calculated in `inputs`, so the stability flag compares a computation with itself for the PAK/save entries; the immediate per-boundary save observations DO rehash those bytes, and the review independently rehashed all 40 current pins with zero mismatches",
+      "effect_on_acceptance": "the combined finite proof stands on the review's independent rehash plus the per-boundary rehashes; the stronger launcher-side claim is withdrawn"
+    },
+    {
+      "field": "generic unset wording",
+      "recorded": "one sentence saying the default resolver applies, applied to all five keys",
+      "correct": "ATOMIC_CONTROL_CASE and CLI_FILES are not resolver overrides, so that wording is not a specification for them",
+      "effect_on_acceptance": "wording only; both were unset"
+    }
+  ],
+  "limits": [
+    "This supplement narrows four claims; it adds no new behavioural evidence."
+  ],
+  "desktop_required": false
+}
