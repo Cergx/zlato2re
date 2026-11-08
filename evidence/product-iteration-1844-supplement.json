@@ -1,0 +1,39 @@
+{
+  "iteration": 1844,
+  "cycle_id": "RE-C181",
+  "revision": 2,
+  "kind": "supplement: correction of two factual details in product-iteration-1844.json after the r2 review",
+  "recorded_utc": "2026-11-08T07:05:00Z",
+  "state_integrity": {
+    "recorded_at_iteration": 1844
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "supersedes_fields_of": "evidence/product-iteration-1844.json",
+  "corrections": [
+    {
+      "field": "measured.run.pid",
+      "recorded": 20304,
+      "correct": 16952,
+      "evidence": "runs/iteration1844-c181-joined/manifest.json has pid 16952 and child.out sha256 f06164886a39de37b8d894f976504a3ed4de7c1a4e5f29d47234232eb9f39c30; both re-read by the parent on 2026-11-08 after the review flagged the discrepancy",
+      "cause": "the earlier value was copied from a superseded run rather than sampled from this run's manifest",
+      "effect_on_acceptance": "none; the canonical stream is identified by the hash, which matches, and the lifecycle content is unchanged"
+    },
+    {
+      "field": "measured.verification.covers (fault-consumption detail)",
+      "recorded": "'the fault armed only after restart and named once' as a verified property",
+      "correct": "the verifier detail does emit consumed_early:true for any later consumption while its predicate checks only the pre-restart half, so the verifier alone does not establish the arming placement",
+      "evidence": "the reviewer's own pairwise comparison of ordered proof boundaries 6-7, 8-9, 12-13, 13-14, 18-19, 19-20, 22-23, 27-28 supplies the acceptance instead",
+      "cause": "a predicated detail field and its predicate were written to different halves of the route",
+      "effect_on_acceptance": "the property still holds on the raw ordered proof; the verifier claim was overstated and is withdrawn as standalone evidence"
+    }
+  ],
+  "also_noted": [
+    "the copied observer retains C180 docstrings while the behaviour is C181-specific; an attribution defect, not a functional one",
+    "freeze the canonical and mutation streams: run.py's clean() can delete unwhitelisted proof including mutation-summary.json"
+  ],
+  "limits": [
+    "This supplement corrects two fields; it makes no new behavioural claim."
+  ],
+  "desktop_required": false
+}

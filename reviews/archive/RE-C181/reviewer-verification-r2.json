@@ -1,0 +1,378 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C181",
+  "revision": 2,
+  "kind": "read_only_independent_retained_proof_review",
+  "recorded_utc": "2026-11-08T01:44:57.139445+00:00",
+  "canonical_pid": 16952,
+  "earlier_reported_pid": 20304,
+  "attribution_correction": "canonical raw manifest/stdout are regenerated PID16952; assignment/product evidence cite earlier PID20304",
+  "raw_stream_hashes_match": {
+    "stdin": true,
+    "stdout": true,
+    "stderr": true
+  },
+  "canonical_report_bodies": [
+    {
+      "iteration": 1841,
+      "ok": true
+    },
+    {
+      "iteration": 1842,
+      "ok": true
+    },
+    {
+      "iteration": 1843,
+      "ok": true
+    },
+    {
+      "iteration": 1844,
+      "ok": true
+    }
+  ],
+  "starts": [
+    {
+      "iteration": 1841,
+      "iteration_id": "Iteration1841",
+      "cycle_id": "RE-C181",
+      "started_utc": "2026-11-07T23:31:44.051368+00:00"
+    },
+    {
+      "iteration": 1842,
+      "iteration_id": "Iteration1842",
+      "cycle_id": "RE-C181",
+      "started_utc": "2026-11-07T23:38:08.204543+00:00"
+    },
+    {
+      "iteration": 1843,
+      "iteration_id": "Iteration1843",
+      "cycle_id": "RE-C181",
+      "started_utc": "2026-11-07T23:44:10.906947+00:00"
+    },
+    {
+      "iteration": 1844,
+      "iteration_id": "Iteration1844",
+      "cycle_id": "RE-C181",
+      "started_utc": "2026-11-07T23:51:58.637844+00:00"
+    }
+  ],
+  "reports": [
+    {
+      "iteration": 1841,
+      "iteration_id": "Iteration1841",
+      "cycle_id": "RE-C181",
+      "outcome": "completed",
+      "body_sha256": "2c86a9b1d1c35dc40775cf0b9a07d1954cc7d434ffd005a117b057e0b9ba3976"
+    },
+    {
+      "iteration": 1842,
+      "iteration_id": "Iteration1842",
+      "cycle_id": "RE-C181",
+      "outcome": "completed",
+      "body_sha256": "978d4e90dd532c6568820867029414c0c05b5a78d39cc08a683d4c32784f871c"
+    },
+    {
+      "iteration": 1843,
+      "iteration_id": "Iteration1843",
+      "cycle_id": "RE-C181",
+      "outcome": "completed",
+      "body_sha256": "8789066fe01888ed4242d861b25800167cf1f81363c8ed59df3d0322ee02232a"
+    },
+    {
+      "iteration": 1844,
+      "iteration_id": "Iteration1844",
+      "cycle_id": "RE-C181",
+      "outcome": "completed",
+      "body_sha256": "9f61d0ee62ef0fcce7e20161b2b4beca347e6da9955f206cdf9d2b3646475fc4"
+    }
+  ],
+  "snapshot_fields": [
+    "checkpoint_path",
+    "closed_view",
+    "committed",
+    "counts",
+    "delivery",
+    "entry_point",
+    "identity",
+    "invocation_identity",
+    "last_clear_header",
+    "last_reply",
+    "level",
+    "live_item_counts",
+    "owner",
+    "party",
+    "party_result",
+    "policy_result",
+    "policy_state",
+    "presentation",
+    "published",
+    "quest_requests",
+    "resumed",
+    "rows",
+    "script_owners",
+    "session_inputs",
+    "target",
+    "trade_preview",
+    "view"
+  ],
+  "snapshot_field_count": 27,
+  "proof_rows": 30,
+  "boundary_and_restoration_rows": 29,
+  "read_and_refusal_pairs": [
+    {
+      "before": 6,
+      "after": 7,
+      "commands": [
+        "party",
+        "load runs/iteration1844-c181-joined/state.sav.json"
+      ],
+      "snapshot_equal": true,
+      "files_equal": true
+    },
+    {
+      "before": 8,
+      "after": 9,
+      "commands": [
+        "party",
+        "open"
+      ],
+      "snapshot_equal": true,
+      "files_equal": true
+    },
+    {
+      "before": 12,
+      "after": 13,
+      "commands": [
+        "party",
+        "party"
+      ],
+      "snapshot_equal": true,
+      "files_equal": true
+    },
+    {
+      "before": 13,
+      "after": 14,
+      "commands": [
+        "party",
+        "load runs/iteration1844-c181-joined/state.sav.json"
+      ],
+      "snapshot_equal": true,
+      "files_equal": true
+    },
+    {
+      "before": 18,
+      "after": 19,
+      "commands": [
+        "party",
+        "party"
+      ],
+      "snapshot_equal": true,
+      "files_equal": true
+    },
+    {
+      "before": 18,
+      "after": 20,
+      "commands": [
+        "party",
+        "party"
+      ],
+      "snapshot_equal": true,
+      "files_equal": true
+    },
+    {
+      "before": 20,
+      "after": 21,
+      "commands": [
+        "party",
+        "load runs/iteration1844-c181-joined/state.sav.json"
+      ],
+      "snapshot_equal": true,
+      "files_equal": true
+    },
+    {
+      "before": 22,
+      "after": 23,
+      "commands": [
+        "party",
+        "open"
+      ],
+      "snapshot_equal": true,
+      "files_equal": true
+    },
+    {
+      "before": 27,
+      "after": 28,
+      "commands": [
+        "party",
+        "quit"
+      ],
+      "snapshot_equal": true,
+      "files_equal": true
+    },
+    {
+      "before": 7,
+      "after": 8,
+      "commands": [
+        "load runs/iteration1844-c181-joined/state.sav.json",
+        "party"
+      ],
+      "snapshot_equal": true,
+      "files_equal": true
+    },
+    {
+      "before": 14,
+      "after": 15,
+      "commands": [
+        "load runs/iteration1844-c181-joined/state.sav.json",
+        "save"
+      ],
+      "snapshot_equal": true,
+      "files_equal": true
+    },
+    {
+      "before": 15,
+      "after": 16,
+      "commands": [
+        "save",
+        "restart"
+      ],
+      "snapshot_equal": true,
+      "files_equal": true
+    }
+  ],
+  "current_pin_checks": {
+    "product_sources": {
+      "replay/compositor.py": true,
+      "replay/cs_dialogue.py": true,
+      "replay/cs_reader.py": true,
+      "replay/csx.py": true,
+      "replay/dare_audio.py": true,
+      "replay/dialogue_delivery.py": true,
+      "replay/dialogue_entry.py": true,
+      "replay/dialogue_key.py": true,
+      "replay/dialogue_render.py": true,
+      "replay/dialogue_text.py": true,
+      "replay/entity_presentation.py": true,
+      "replay/game_clock.py": true,
+      "replay/global_map.py": true,
+      "replay/ground_movement.py": true,
+      "replay/ground_routes.py": true,
+      "replay/hero_attributes.py": true,
+      "replay/hero_effective.py": true,
+      "replay/hero_record.py": true,
+      "replay/host_data.py": true,
+      "replay/input_play.py": true,
+      "replay/interaction.py": true,
+      "replay/inv_reader.py": true,
+      "replay/inventory.py": true,
+      "replay/item_catalog.py": true,
+      "replay/kotar_checkpoint.py": true,
+      "replay/kotar_session.py": true,
+      "replay/kotar_terminal.py": true,
+      "replay/l13_movement.py": true,
+      "replay/lvl_reader.py": true,
+      "replay/mask_consumer.py": true,
+      "replay/native_clip.py": true,
+      "replay/native_interaction.py": true,
+      "replay/native_movement.py": true,
+      "replay/pak_reader.py": true,
+      "replay/party.py": true,
+      "replay/person_script.py": true,
+      "replay/placed_checkpoint.py": true,
+      "replay/placed_dialogue.py": true,
+      "replay/placed_session.py": true,
+      "replay/placed_terminal.py": true,
+      "replay/progress.py": true,
+      "replay/quest_registration.py": true,
+      "replay/render_exits.py": true,
+      "replay/rl5_checkpoint.py": true,
+      "replay/save_browser.py": true,
+      "replay/save_reader.py": true,
+      "replay/scene_overview.py": true,
+      "replay/scene_render.py": true,
+      "replay/script_parser.py": true,
+      "replay/sdb_text.py": true,
+      "replay/sdsc_reader.py": true,
+      "replay/sef_text.py": true,
+      "replay/server_dialogue.py": true,
+      "replay/shader_script.py": true,
+      "replay/sound_map.py": true,
+      "replay/spell_fx.py": true,
+      "replay/tdsc_reader.py": true,
+      "replay/test_cs_corpus.py": true,
+      "replay/test_person_corpus.py": true,
+      "replay/test_script_parser.py": true,
+      "replay/test_shader_corpus.py": true,
+      "replay/travel.py": true,
+      "replay/ui_font.py": true,
+      "replay/ui_panel.py": true,
+      "replay/zemfira_terminal.py": true,
+      "automation/host_paths.py": true
+    },
+    "paks": {
+      "C:\\re\\zlato2game\\Data\\items.pak": true,
+      "C:\\re\\zlato2game\\Data\\levels.pak": true,
+      "C:\\re\\zlato2game\\Data\\scripts.pak": true,
+      "C:\\re\\zlato2game\\Data\\sdb.pak": true
+    },
+    "saves": {
+      "C:\\re\\zlato2game\\Saves\\slot0.sav": true,
+      "C:\\re\\zlato2game\\Saves\\slot1.sav": true,
+      "C:\\re\\zlato2game\\Saves\\slot2.sav": true,
+      "C:\\re\\zlato2game\\Saves\\slot3.sav": true,
+      "C:\\re\\zlato2game\\Saves\\slot4.sav": true,
+      "C:\\re\\zlato2game\\Saves\\slot5.sav": true,
+      "C:\\re\\zlato2game\\Saves\\slot6.sav": true,
+      "C:\\re\\zlato2game\\Saves\\slot7.sav": true,
+      "C:\\re\\zlato2game\\Saves\\slot8.sav": true,
+      "C:\\re\\zlato2game\\Saves\\slot9.sav": true
+    },
+    "sink": {
+      "C:\\re\\zlato2re\\runs\\iteration1727-c163-atomic\\sink\\sitecustomize.py": true
+    },
+    "harness": {
+      "runs/iteration1844-c181-joined/run.py": true,
+      "runs/iteration1844-c181-joined/verify.py": true,
+      "runs/iteration1844-c181-joined/observe/sitecustomize.py": true
+    },
+    "config": {
+      "C:\\re\\zlato2re\\local\\host.json": true
+    }
+  },
+  "current_pin_count": 85,
+  "all_current_pins_match": true,
+  "receiver_id": 2384744616624,
+  "constructions": [
+    1,
+    2
+  ],
+  "restart_command_index": 16,
+  "fault_arm_first_index": 17,
+  "fault_command_index": 18,
+  "fault_observed_next_boundary": 19,
+  "exact_restore_row": 20,
+  "identical_retry_result_index": 21,
+  "checkpoint_bytes": 964,
+  "sink_summary": {
+    "sink_installed": true,
+    "sink_error": null
+  },
+  "child_desktop_attempt_count": 0,
+  "after_run_returncode": 0,
+  "reported_verifier": {
+    "passed": 20,
+    "failures": 0
+  },
+  "reviewer_runs": {
+    "product": false,
+    "tests": false,
+    "build": false,
+    "desktop": false,
+    "agents": false
+  },
+  "limitations": [
+    "finite declared population, not exhaustive OS-wide proof",
+    "canonical report bodies unchanged; factual PID and verifier-detail corrections live in review",
+    "snapshot read-pair checks supplied independently, not claimed as existing verifier assertions"
+  ]
+}

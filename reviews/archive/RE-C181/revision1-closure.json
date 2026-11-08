@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C181",
+  "revision": 1,
+  "successor_revision": 2,
+  "status": "superseded",
+  "decision": "extend_budget",
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "baseline_iteration": 1840,
+  "review_baseline": 1840,
+  "superseded_interval_budget": 3,
+  "interval_started_iterations": [
+    1841,
+    1842
+  ],
+  "preserved_iterations": [
+    1841,
+    1842
+  ],
+  "iteration_range": [
+    1841,
+    1842
+  ],
+  "counted_iterations": 2,
+  "outcomes": {
+    "completed": [
+      1841,
+      1842
+    ]
+  },
+  "next_review_baseline": 1842,
+  "next_review_budget": 3,
+  "remaining_ceiling_starts": 8,
+  "review_path": "reviews/review-RE-C181-r1.md",
+  "reason": "Narrow retained-order display demonstrated; original joined read-only/fault/child-envelope acceptance remains partial. Same outcome and method, finite extension.",
+  "recorded_utc": "2026-11-07T23:41:30.769466+00:00"
+}

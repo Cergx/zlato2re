@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C181",
+  "final_revision": 2,
+  "status": "completed",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1840,
+  "review_baseline": 1842,
+  "review_budget": 3,
+  "iteration_range": [
+    1841,
+    1844
+  ],
+  "cycle_started_iterations": 4,
+  "counted_iterations": 4,
+  "cycle_started_iteration_ids": [
+    1841,
+    1842,
+    1843,
+    1844
+  ],
+  "final_interval_iterations": 2,
+  "final_interval_iteration_ids": [
+    1843,
+    1844
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 6,
+  "durable_starts": [
+    {
+      "iteration": 1841,
+      "iteration_id": "Iteration1841",
+      "cycle_id": "RE-C181",
+      "started_utc": "2026-11-07T23:31:44.051368+00:00"
+    },
+    {
+      "iteration": 1842,
+      "iteration_id": "Iteration1842",
+      "cycle_id": "RE-C181",
+      "started_utc": "2026-11-07T23:38:08.204543+00:00"
+    },
+    {
+      "iteration": 1843,
+      "iteration_id": "Iteration1843",
+      "cycle_id": "RE-C181",
+      "started_utc": "2026-11-07T23:44:10.906947+00:00"
+    },
+    {
+      "iteration": 1844,
+      "iteration_id": "Iteration1844",
+      "cycle_id": "RE-C181",
+      "started_utc": "2026-11-07T23:51:58.637844+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1841,
+      "iteration_id": "Iteration1841",
+      "cycle_id": "RE-C181",
+      "outcome": "completed",
+      "body_sha256": "2c86a9b1d1c35dc40775cf0b9a07d1954cc7d434ffd005a117b057e0b9ba3976"
+    },
+    {
+      "iteration": 1842,
+      "iteration_id": "Iteration1842",
+      "cycle_id": "RE-C181",
+      "outcome": "completed",
+      "body_sha256": "978d4e90dd532c6568820867029414c0c05b5a78d39cc08a683d4c32784f871c"
+    },
+    {
+      "iteration": 1843,
+      "iteration_id": "Iteration1843",
+      "cycle_id": "RE-C181",
+      "outcome": "completed",
+      "body_sha256": "8789066fe01888ed4242d861b25800167cf1f81363c8ed59df3d0322ee02232a"
+    },
+    {
+      "iteration": 1844,
+      "iteration_id": "Iteration1844",
+      "cycle_id": "RE-C181",
+      "outcome": "completed",
+      "body_sha256": "9f61d0ee62ef0fcce7e20161b2b4beca347e6da9955f206cdf9d2b3646475fc4"
+    }
+  ],
+  "accepted_groups": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "partial_groups": [],
+  "unmet_groups": [],
+  "outcome": "Truthful read-only retained noncurrent ally-order diagnostics, unavailable-membership distinction and supported party-command refusal; joined ordinary authored lifecycle/read-only model/file pairs/exact restoration/retry accepted PORT_ONLY. No native AI or order persistence.",
+  "review_path": "reviews/review-RE-C181-r2.md",
+  "next_cycle": "RE-C182",
+  "user_only_blocker": null,
+  "optimization": "UNMEASURED"
+}

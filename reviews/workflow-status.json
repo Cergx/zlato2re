@@ -1,18 +1,11 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C181",
+  "active_cycle": "RE-C182",
   "last_transition": {
-    "id": "RE-C181-r1-to-r2",
-    "receipt": "reviews/transitions/RE-C181-r1-to-r2.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C181-r2-to-RE-C182",
+    "receipt": "reviews/transitions/RE-C181-r2-to-RE-C182.receipt.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C181",
-    "reason": "joined lifecycle delivered with a C181-owned observer: installed child sink, own harness pins, live-receiver snapshots and path-keyed files equal across a readout fault armed only after restart, exact restoration before the identical retry, verifier 20/20 and two retained mutations",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -44,7 +37,14 @@
       ]
     }
   },
-  "reporting": null,
+  "reporting": {
+    "status": "pending",
+    "cycle_id": "RE-C181",
+    "kind": "cycle_result",
+    "agent_id": null,
+    "input_receipt": "reviews/transitions/RE-C181-r2-to-RE-C182.receipt.json",
+    "recorded_utc_required": true
+  },
   "last_reporting": {
     "status": "acknowledged",
     "cycle_id": "RE-C180",

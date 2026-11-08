@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C181",
+  "revision": 1,
+  "decision": "extend_budget",
+  "acceptance_met": false,
+  "cycle_closed": false,
+  "verification": {
+    "verbatim_input_archives": true,
+    "canonical_report_start_and_body_bytes_preserved": true,
+    "all_four_original_acceptance_groups_byte_identical": true,
+    "historical_bytes_preserved_as_suffix": true,
+    "untouched_owner_files": {
+      "AUTONOMOUS_RE_STATE.md": "f1f1e52c2f9fb496eaca7003ea54197fc3f34af9d3ccd3e9ca485ccecd8c0933",
+      "reviews/workflow-status.json": "559bf0078feafcae46b78c8415d5d68c615439665aff5989ce0102ded30f30a9",
+      "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74"
+    },
+    "accounted_starts": [
+      1841,
+      1842
+    ],
+    "accounted_reports": [
+      1841,
+      1842
+    ],
+    "tests_build_product_native_execution": "not run; specialist review only",
+    "narrow_output_supported": true,
+    "joined_lifecycle_complete": false,
+    "immediate_readonly_model_file_pairs_present": false,
+    "reached_readout_fault_restore_retry_present": false,
+    "child_sink_installation_proven": false,
+    "harness_identity_matches_consumed_C181_files": false
+  },
+  "reviewed_sha256": {
+    "runs/iteration1842-c181-retained-child/run.py": "741d27b3b14b885b8c156f0e3b00b537163f7ad91602434787752d3dbe291fa3",
+    "runs/iteration1842-c181-retained-child/verify.py": "a033ca912fe9fb4480a5d65b1cf8e3e3f49f157fe1c5bf77d6532adc326be1fa",
+    "runs/iteration1842-c181-retained-child/verify.json": "35ad7ad1fbe3dbba65d124f4d2544b437397aa297d28955e1bd4e945f75c53e1",
+    "runs/iteration1842-c181-retained-child/child.in": "8849f297486f812c95f7995c9899184b51c8abdf6a380c9b17f45cddda933779",
+    "runs/iteration1842-c181-retained-child/child.out": "a47a8201db67245ea5e77cca9a00a9b2592868e98a688155306abe394d46de6f",
+    "runs/iteration1842-c181-retained-child/manifest.json": "d41097a73aa04e0589fb1b66233a6d1bd4bd9fcd9f89e3791b5b73772efc526a",
+    "runs/iteration1842-c181-retained-child/mutation-drop-retained.json": "dbcc4b712d5e96939700545ad2064f060ef1abec507de46fb83881cf65878482",
+    "replay/placed_session.py": "b56fc2614a25b7a56f618a734527f1223720af2642a1617069a439a003fdf439",
+    "replay/placed_terminal.py": "3ef09081eba0ab28e2114fd5c1dd8a4a6bc5d204ffeecf556ef9ef06d84c0f72",
+    "tests/test_placed_terminal.py": "da618e8e68993bc62c9dbab4026d2137c0fa51abc84ae229724da301e80b9889",
+    "evidence/product-iteration-1841.json": "044ba152768aec889a92ed6f4aa3a873430edea65a25f7ea76354fcb5abdf491",
+    "evidence/product-iteration-1842.json": "b0705f44cd81b0d63b95c76a670059aecccdd1ad6e51d0186e071931ab6ed87a"
+  },
+  "recorded_utc": "2026-11-07T23:41:30.769466+00:00"
+}
