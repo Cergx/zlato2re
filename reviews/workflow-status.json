@@ -5,7 +5,12 @@
     "id": "RE-C181-r2-to-RE-C182",
     "receipt": "reviews/transitions/RE-C181-r2-to-RE-C182.receipt.json"
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C182",
+    "reason": "all three C182 groups delivered: ordinal-selected exact row detail with the displayed-ordinal join, two reachable command-loop crashes reproduced and fixed with the composed ordinary route, and a reached readout fault at the real callable proving exact restoration before an identical retry against a fault-free control (verifier 15/15, module 128 OK, five mutations)",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
