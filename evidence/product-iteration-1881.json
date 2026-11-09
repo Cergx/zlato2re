@@ -1,0 +1,96 @@
+{
+  "iteration": 1881,
+  "cycle_id": "RE-C187",
+  "revision": 3,
+  "kind": "the ORIGINAL live detail-recovery and lifecycle contract in one held child (r2 review finding 1)",
+  "recorded_utc": "2026-11-09T02:55:39+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1881
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [],
+    "note": "no product change: this iteration runs the contract the r2 review found replaced, on the existing product"
+  },
+  "measured": {
+    "child": {
+      "pid": 18328,
+      "exit": 0,
+      "pins": 45,
+      "watched": 12
+    },
+    "route": [
+      "inventory",
+      "7629",
+      "dismiss",
+      "inventory",
+      "inventory",
+      "item 0 532",
+      "item 0 532",
+      "item 0 532",
+      "inventory",
+      "restart",
+      "inventory",
+      "quit"
+    ],
+    "sequence": "absent owner -> authored reward (page 8390) -> dismiss -> two inventories at 20 native units (2 kg) with ordered shares 812=0/532=20 -> ONE complete detail -> the SAME `item 0 532` reaches one source fault and refuses with NO fragment -> the IDENTICAL `item 0 532` retry publishes the byte-identical complete detail -> inventory unchanged -> `restart` -> inventory unavailable",
+    "fault": "reference 532 scoped to the `print_item_detail` caller, occurrence 2: binding restored BEFORE the raise, state unchanged, child pid identical",
+    "retry_equality": "the retry's four field lines equal the first success' four field lines exactly",
+    "fragment_check": "no `Item:` header and no detail field appears between the end of the first complete block and the refusal",
+    "read_pairs": "all EIGHT read boundaries (three inventories before the fault path, three details, the inventory after the retry and the final inventory) form identical immediate pairs over the complete model, the seven receiver identities and the 12 exact path-keyed files",
+    "verifier": "18 checks passed, 0 failures",
+    "verifier_attribution": {
+      "current_verify_sha256": "d9464d31d0a0e395e8408561164ccc92011f0274640ab75059686d210699ebbd",
+      "pinned_matches": true
+    },
+    "exact_members": "both `.itm` records re-pinned from the pack (532 f8820f88…, 812 d831bb24…)"
+  },
+  "ablations": {
+    "the_fault_moves_to_the_first_detail": {
+      "failures": 1,
+      "failed": [
+        "the_fault_reached_the_second_detail_resolve"
+      ]
+    },
+    "the_retry_is_replaced_by_an_inventory_read": {
+      "failures": 3,
+      "failed": [
+        "the_route_is_the_required_lifecycle",
+        "the_reward_changed_the_readout_twice",
+        "three_detail_invocations_were_recorded"
+      ]
+    },
+    "the_fragment_is_published": {
+      "failures": 2,
+      "failed": [
+        "the_refusal_publishes_no_fragment",
+        "three_detail_invocations_were_recorded"
+      ]
+    },
+    "the_restart_is_dropped": {
+      "failures": 3,
+      "failed": [
+        "the_route_is_the_required_lifecycle",
+        "the_route_starts_and_ends_with_no_owner",
+        "every_read_pair_is_identical"
+      ]
+    }
+  },
+  "self_corrections": [
+    {
+      "what": "my first fault scope counted reference 532 resolves, so the fault hit an inventory read",
+      "why": "inventory totals resolve 532 too, so a reference-only counter cannot name `the second detail`",
+      "fix": "the observer now also scopes by the calling function, so the fault names `print_item_detail`"
+    },
+    {
+      "what": "four predicates were wrong on the first run: the route list omitted `quit`/`<end>`, the fragment check looked at the wrong side of the refusal, two headers were expected where the faulted detail publishes none, and eight reads were counted as seven",
+      "why": "the contract was asserted from the plan instead of from the recorded boundary population",
+      "fix": "each was re-derived from the canonical output before the recorded run"
+    }
+  ],
+  "limits": [
+    "One child, one route, one reachable pre-resolve source edge; no consumed decode; PORT_ONLY with no capacity/equipment/trade/native actor parity; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}

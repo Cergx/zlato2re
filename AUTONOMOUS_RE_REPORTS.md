@@ -111,3 +111,21 @@ I also considered publishing the native capacity denominator (`20*Strength + 20*
 
 Suite **157 OK in 388.02 s**.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1881, "iteration_id": "Iteration1881", "cycle_id": "RE-C187", "started_utc": "2026-11-09T02:51:25.524208+00:00"} -->
+
+<!-- re-report {"iteration": 1881, "iteration_id": "Iteration1881", "cycle_id": "RE-C187", "outcome": "completed", "body_sha256": "c011498e7f47e40051b37bb23d01091832690ab39b9e7b69c1a1b4c62cde9caa"} -->
+Iteration 1881 runs the contract the r2 review found replaced (its finding 1) — the original live detail recovery and lifecycle, in ONE held child.
+
+**The route, in one process** (`child` pid recorded, 45 pins, 12 watched files): `inventory` with no owner → the authored `7629` reward (page 8390) → `dismiss` → two inventories at **20 native units (2 kg)** with ordered shares `812 units=0`, `532 units=20` → **one complete `item 0 532`** → the **same** command reaches one source fault and refuses with **no fragment** → the **identical `item 0 532`** retry publishes the byte-identical complete detail → `inventory` unchanged → `restart` → `inventory` **unavailable**.
+
+**The fault is named, not indexed by luck.** My first attempt counted reference-532 resolves, and because inventory totals resolve 532 the fault fired inside an inventory read. The observer now also scopes by the *calling function*, so the injection names `print_item_detail` occurrence 2, restores the real resolver **before** raising and leaves state unchanged; the retry then performs a genuinely fresh resolution.
+
+**Predicates** (18/18): one child for the whole route; the exact command sequence; absence at both ends; the reward changing the readout; exactly one refusal, naming the detail consumer; **no detail field between the first complete block and the refusal**; the retry block equal to the first success; the fault's occurrence/caller/template/restored/pid; and **all eight read boundaries** as identical immediate pairs over the complete model, the seven receivers and the 12 exact files.
+
+**Ablations**, each inside its own window and each restoring the tree: fault moved to the first detail (1), retry replaced by an inventory read (3), the product printing the header before resolving (2 — the fragment predicate itself), restart dropped (3).
+
+Four of my first predicates were wrong (route list missing `quit`/`<end>`, fragment check on the wrong side of the refusal, two headers expected where the faulted detail publishes none, eight reads counted as seven); each was re-derived from the canonical output before the recorded run.
+
+No product change, so the 157-test floor is unchanged and was not re-run. PORT_ONLY; desktop paused; optimization UNMEASURED.
+<!-- /re-report -->
