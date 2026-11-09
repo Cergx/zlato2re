@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C187",
+  "revision": 3,
+  "next_revision": 4,
+  "status": "superseded_revision",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "recorded_utc": "2026-11-09T06:50:19.758051+00:00",
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C187-r3c.md",
+  "review_sha256": "ff8d66d6cc6c416013c3ba2a3955f6b2279a420585fd9a0ecfe1bee188b9f7aa",
+  "preserved_iterations": [
+    1875,
+    1876,
+    1877,
+    1878,
+    1879,
+    1880,
+    1881,
+    1882,
+    1883
+  ],
+  "iteration_range": [
+    1875,
+    1883
+  ],
+  "interval_spent": [
+    1881,
+    1882,
+    1883
+  ],
+  "cycle_started_iterations": 9,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 1,
+  "next_review_budget": 1,
+  "next_review_baseline": 1883,
+  "next_iteration": 1884,
+  "report_reset": false,
+  "reporter_required": false,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C187/task-plan-r3.md",
+      "sha256": "7fb6ff8f7df352ea45c59bd1e6f7b769336b6142bfbddbb37b156bd85bf40d59"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C187/iteration-reports-before-r4.md",
+      "sha256": "b4de6481c6dd48501039b364feadc7365fa7f231bad5a498e3f6dd0b54566f4c"
+    }
+  ],
+  "summary": "Supersede r3 only; same live carried-weight outcome remains open. Original lifecycle supported; structural and full finite-consumer assertions incomplete. One final joined consumer iteration, then honest ceiling closure."
+}

@@ -1,0 +1,669 @@
+{
+  "kind": "retained_artifact_review",
+  "cycle_id": "RE-C187",
+  "revision": 2,
+  "iterations": [
+    1875,
+    1876,
+    1877,
+    1878,
+    1879,
+    1880
+  ],
+  "runtime_or_tests_run": false,
+  "canonical": {
+    "1878": {
+      "writer": {
+        "pid": 17252,
+        "exit": 0,
+        "stderr_bytes": 0,
+        "commands": [
+          "inventory",
+          "7629",
+          "dismiss",
+          "inventory",
+          "inventory",
+          "save C:\\re\\zlato2re\\runs\\iteration1878-c187\\canonical\\owner.json",
+          "quit",
+          "<end>"
+        ],
+        "pairs": [
+          {
+            "command": "inventory",
+            "indices": [
+              1,
+              2
+            ],
+            "equal": true,
+            "population": [
+              31,
+              7,
+              12
+            ]
+          },
+          {
+            "command": "inventory",
+            "indices": [
+              4,
+              5
+            ],
+            "equal": true,
+            "population": [
+              31,
+              7,
+              12
+            ]
+          },
+          {
+            "command": "inventory",
+            "indices": [
+              5,
+              6
+            ],
+            "equal": true,
+            "population": [
+              31,
+              7,
+              12
+            ]
+          }
+        ],
+        "groups": {
+          "product": 15,
+          "producers": 3,
+          "config": 2,
+          "harness": 8,
+          "sink": 2,
+          "packaged": 4,
+          "save": 11
+        },
+        "pins_equal": true,
+        "current_non_resource_mismatches": [
+          "replay/placed_terminal.py",
+          "replay/inventory.py"
+        ],
+        "manifest_has_resources": true,
+        "first_owner": null,
+        "faults": [],
+        "totals": [
+          "  carried total: 20 native units (2 kg) from 2 owned record(s) (provenance: inventory.carried_weight over each record's packaged stat tail; PORT_ONLY, no capacity denominator)",
+          "  carried total: 20 native units (2 kg) from 2 owned record(s) (provenance: inventory.carried_weight over each record's packaged stat tail; PORT_ONLY, no capacity denominator)"
+        ],
+        "sink_events": [
+          {
+            "bindings": {
+              "BlockInput": true,
+              "SendInput": true,
+              "SetCursorPos": true,
+              "SetForegroundWindow": true,
+              "SetWindowPos": true,
+              "keybd_event": true,
+              "mouse_event": true
+            },
+            "event": "sink_ready",
+            "guard_installed": true,
+            "guarded_count": 7,
+            "log": "C:\\re\\zlato2re\\runs\\iteration1878-c187\\canonical\\desktop.jsonl",
+            "pid": 17252,
+            "project_root": "C:\\re\\zlato2re"
+          }
+        ],
+        "verifier_pin": "283a765e62a48d47331a40ef573584c5d1f9e8564b6870354769373627511ebb",
+        "actual_verifier": "283a765e62a48d47331a40ef573584c5d1f9e8564b6870354769373627511ebb"
+      },
+      "reader": {
+        "pid": 22500,
+        "exit": 0,
+        "stderr_bytes": 0,
+        "commands": [
+          "inventory",
+          "inventory",
+          "item 0 532",
+          "item 0 532",
+          "7628",
+          "inventory",
+          "quit",
+          "<end>"
+        ],
+        "pairs": [
+          {
+            "command": "inventory",
+            "indices": [
+              1,
+              2
+            ],
+            "equal": true,
+            "population": [
+              31,
+              7,
+              1
+            ]
+          },
+          {
+            "command": "inventory",
+            "indices": [
+              2,
+              3
+            ],
+            "equal": true,
+            "population": [
+              31,
+              7,
+              1
+            ]
+          },
+          {
+            "command": "item 0 532",
+            "indices": [
+              3,
+              4
+            ],
+            "equal": true,
+            "population": [
+              31,
+              7,
+              1
+            ]
+          },
+          {
+            "command": "item 0 532",
+            "indices": [
+              4,
+              5
+            ],
+            "equal": true,
+            "population": [
+              31,
+              7,
+              1
+            ]
+          },
+          {
+            "command": "inventory",
+            "indices": [
+              6,
+              7
+            ],
+            "equal": true,
+            "population": [
+              31,
+              7,
+              1
+            ]
+          }
+        ],
+        "groups": {
+          "product": 15,
+          "producers": 3,
+          "config": 2,
+          "harness": 8,
+          "sink": 2,
+          "packaged": 4,
+          "save": 11
+        },
+        "pins_equal": true,
+        "current_non_resource_mismatches": [
+          "replay/placed_terminal.py",
+          "replay/inventory.py"
+        ],
+        "manifest_has_resources": false,
+        "first_owner": {
+          "items": [
+            {
+              "amount": 1000,
+              "item_reference": 812,
+              "kind_u32": 18,
+              "raw_flags": 3221225472,
+              "stack_limit": 100000000,
+              "technical_name": "MON_1_0_1"
+            },
+            {
+              "amount": 1,
+              "item_reference": 532,
+              "kind_u32": 0,
+              "raw_flags": 132,
+              "stack_limit": 1,
+              "technical_name": "SWR_1_02_1"
+            }
+          ],
+          "person_name": "Hero",
+          "provenance": "calculated fresh Hero owner from scripts\\inventory\\hero_items.inv; PORT_ONLY seed=12345",
+          "rng_state_after_fill": 1255958651,
+          "world_level": 0
+        },
+        "faults": [
+          {
+            "call": 1,
+            "event": "weight_fault",
+            "pid": 22500,
+            "restored_is_real": true,
+            "template_id": 812
+          }
+        ],
+        "totals": [
+          "  carried total: 20 native units (2 kg) from 2 owned record(s) (provenance: inventory.carried_weight over each record's packaged stat tail; PORT_ONLY, no capacity denominator)",
+          "  carried total: 20 native units (2 kg) from 2 owned record(s) (provenance: inventory.carried_weight over each record's packaged stat tail; PORT_ONLY, no capacity denominator)"
+        ],
+        "sink_events": [
+          {
+            "bindings": {
+              "BlockInput": true,
+              "SendInput": true,
+              "SetCursorPos": true,
+              "SetForegroundWindow": true,
+              "SetWindowPos": true,
+              "keybd_event": true,
+              "mouse_event": true
+            },
+            "event": "sink_ready",
+            "guard_installed": true,
+            "guarded_count": 7,
+            "log": "C:\\re\\zlato2re\\runs\\iteration1878-c187\\canonical\\desktop-reader.jsonl",
+            "pid": 22500,
+            "project_root": "C:\\re\\zlato2re"
+          }
+        ],
+        "verifier_pin": "283a765e62a48d47331a40ef573584c5d1f9e8564b6870354769373627511ebb",
+        "actual_verifier": "283a765e62a48d47331a40ef573584c5d1f9e8564b6870354769373627511ebb"
+      }
+    },
+    "1880": {
+      "writer": {
+        "pid": 17752,
+        "exit": 0,
+        "stderr_bytes": 0,
+        "commands": [
+          "inventory",
+          "7629",
+          "dismiss",
+          "inventory",
+          "inventory",
+          "save C:\\re\\zlato2re\\runs\\iteration1880-c187\\canonical\\owner.json",
+          "quit",
+          "<end>"
+        ],
+        "pairs": [
+          {
+            "command": "inventory",
+            "indices": [
+              1,
+              2
+            ],
+            "equal": true,
+            "population": [
+              31,
+              7,
+              12
+            ]
+          },
+          {
+            "command": "inventory",
+            "indices": [
+              4,
+              5
+            ],
+            "equal": true,
+            "population": [
+              31,
+              7,
+              12
+            ]
+          },
+          {
+            "command": "inventory",
+            "indices": [
+              5,
+              6
+            ],
+            "equal": true,
+            "population": [
+              31,
+              7,
+              12
+            ]
+          }
+        ],
+        "groups": {
+          "product": 15,
+          "producers": 3,
+          "config": 2,
+          "harness": 8,
+          "sink": 2,
+          "packaged": 4,
+          "save": 11
+        },
+        "pins_equal": true,
+        "current_non_resource_mismatches": [],
+        "manifest_has_resources": true,
+        "first_owner": null,
+        "faults": [],
+        "totals": [
+          "  carried total: 20 native units (2 kg) from 2 owned record(s) (provenance: inventory.carried_weight over each record's packaged stat tail; PORT_ONLY, no capacity denominator)",
+          "  carried total: 20 native units (2 kg) from 2 owned record(s) (provenance: inventory.carried_weight over each record's packaged stat tail; PORT_ONLY, no capacity denominator)"
+        ],
+        "sink_events": [
+          {
+            "bindings": {
+              "BlockInput": true,
+              "SendInput": true,
+              "SetCursorPos": true,
+              "SetForegroundWindow": true,
+              "SetWindowPos": true,
+              "keybd_event": true,
+              "mouse_event": true
+            },
+            "event": "sink_ready",
+            "guard_installed": true,
+            "guarded_count": 7,
+            "log": "C:\\re\\zlato2re\\runs\\iteration1880-c187\\canonical\\desktop.jsonl",
+            "pid": 17752,
+            "project_root": "C:\\re\\zlato2re"
+          }
+        ],
+        "verifier_pin": "d9b90eeb48fc23ff960fa31f398999dd3bc843238b3e300edd0b7a8373ad701c",
+        "actual_verifier": "d9b90eeb48fc23ff960fa31f398999dd3bc843238b3e300edd0b7a8373ad701c"
+      },
+      "reader": {
+        "pid": 21324,
+        "exit": 0,
+        "stderr_bytes": 0,
+        "commands": [
+          "inventory",
+          "inventory",
+          "item 0 532",
+          "item 0 532",
+          "7628",
+          "inventory",
+          "quit",
+          "<end>"
+        ],
+        "pairs": [
+          {
+            "command": "inventory",
+            "indices": [
+              1,
+              2
+            ],
+            "equal": true,
+            "population": [
+              31,
+              7,
+              1
+            ]
+          },
+          {
+            "command": "inventory",
+            "indices": [
+              2,
+              3
+            ],
+            "equal": true,
+            "population": [
+              31,
+              7,
+              1
+            ]
+          },
+          {
+            "command": "item 0 532",
+            "indices": [
+              3,
+              4
+            ],
+            "equal": true,
+            "population": [
+              31,
+              7,
+              1
+            ]
+          },
+          {
+            "command": "item 0 532",
+            "indices": [
+              4,
+              5
+            ],
+            "equal": true,
+            "population": [
+              31,
+              7,
+              1
+            ]
+          },
+          {
+            "command": "inventory",
+            "indices": [
+              6,
+              7
+            ],
+            "equal": true,
+            "population": [
+              31,
+              7,
+              1
+            ]
+          }
+        ],
+        "groups": {
+          "product": 15,
+          "producers": 3,
+          "config": 2,
+          "harness": 8,
+          "sink": 2,
+          "packaged": 4,
+          "save": 11
+        },
+        "pins_equal": true,
+        "current_non_resource_mismatches": [],
+        "manifest_has_resources": false,
+        "first_owner": {
+          "items": [
+            {
+              "amount": 1000,
+              "item_reference": 812,
+              "kind_u32": 18,
+              "raw_flags": 3221225472,
+              "stack_limit": 100000000,
+              "technical_name": "MON_1_0_1"
+            },
+            {
+              "amount": 1,
+              "item_reference": 532,
+              "kind_u32": 0,
+              "raw_flags": 132,
+              "stack_limit": 1,
+              "technical_name": "SWR_1_02_1"
+            }
+          ],
+          "person_name": "Hero",
+          "provenance": "calculated fresh Hero owner from scripts\\inventory\\hero_items.inv; PORT_ONLY seed=12345",
+          "rng_state_after_fill": 1255958651,
+          "world_level": 0
+        },
+        "faults": [
+          {
+            "call": 1,
+            "event": "weight_fault",
+            "pid": 21324,
+            "restored_is_real": true,
+            "template_id": 812
+          }
+        ],
+        "totals": [
+          "  carried total: 20 native units (2 kg) from 2 owned record(s) (provenance: inventory.carried_weight over each record's packaged stat tail; PORT_ONLY, no capacity denominator)",
+          "  carried total: 20 native units (2 kg) from 2 owned record(s) (provenance: inventory.carried_weight over each record's packaged stat tail; PORT_ONLY, no capacity denominator)"
+        ],
+        "sink_events": [
+          {
+            "bindings": {
+              "BlockInput": true,
+              "SendInput": true,
+              "SetCursorPos": true,
+              "SetForegroundWindow": true,
+              "SetWindowPos": true,
+              "keybd_event": true,
+              "mouse_event": true
+            },
+            "event": "sink_ready",
+            "guard_installed": true,
+            "guarded_count": 7,
+            "log": "C:\\re\\zlato2re\\runs\\iteration1880-c187\\canonical\\desktop-reader.jsonl",
+            "pid": 21324,
+            "project_root": "C:\\re\\zlato2re"
+          }
+        ],
+        "verifier_pin": "d9b90eeb48fc23ff960fa31f398999dd3bc843238b3e300edd0b7a8373ad701c",
+        "actual_verifier": "d9b90eeb48fc23ff960fa31f398999dd3bc843238b3e300edd0b7a8373ad701c"
+      }
+    }
+  },
+  "mutation_observations": {
+    "mutation-a_missing_weight_is_skipped": {
+      "writer": {
+        "pid": 10304,
+        "exit": 0,
+        "source_document": null,
+        "stderr": ""
+      },
+      "reader": {
+        "pid": 20316,
+        "exit": 1,
+        "source_document": "C:\\re\\zlato2re\\runs\\iteration1880-c187\\canonical\\owner.json",
+        "stderr": "Traceback (most recent call last):\n  File \"C:\\re\\zlato2re\\runs\\iteration1880-c187\\child_main.py\", line 28, in <module>\n    code = terminal.main(argv)\n  File \"C:\\re\\zlato2re\\replay\\placed_terminal.py\", line 933, in main\n    return session.run()\n           ~~~~~~~~~~~^^\n  File \"C:\\re\\zlato2re\\runs\\iteration1880-c187\\observe\\observe_install.py\", line 206, in run\n    return original_run(self, stdin=boundary, stdout=stdout, **kwargs)\n  File \"C:\\re\\zlato2re\\replay\\placed_terminal.py\", line 740, in run\n    self.print_inventory(stdout)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^\n  File \"C:\\re\\zlato2re\\replay\\placed_terminal.py\", line 252, in print_inventory\n    total, contributions = self._carried_total_with_contributions()\n                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\re\\zlato2re\\replay\\placed_terminal.py\", line 218, in _carried_total_with_contributions\n    raise PlacedSessionRefused(\n        'carried weight resolved %d shares for %d owned rows'\n        % (len(shares), len(rows)))\nplaced_session.PlacedSessionRefused: carried weight resolved 1 shares for 2 owned rows\n"
+      },
+      "failed": [
+        "the_faulted_read_refused_and_published_no_total",
+        "the_SAME_action_was_retried_and_succeeded",
+        "the_detail_was_repeated_identically",
+        "every_reader_total_is_the_sum_of_its_published_shares",
+        "the_continuation_reached_an_authored_page"
+      ],
+      "details": {
+        "the_faulted_read_refused_and_published_no_total": "",
+        "the_SAME_action_was_retried_and_succeeded": "commands=['inventory', '<end>'] totals=0",
+        "the_detail_was_repeated_identically": "",
+        "every_reader_total_is_the_sum_of_its_published_shares": "blocks=[]",
+        "the_continuation_reached_an_authored_page": ""
+      }
+    },
+    "mutation-a_share_is_dropped_from_the_shared_list": {
+      "writer": {
+        "pid": 6488,
+        "exit": 1,
+        "source_document": null,
+        "stderr": "Traceback (most recent call last):\n  File \"C:\\re\\zlato2re\\runs\\iteration1880-c187\\child_main.py\", line 28, in <module>\n    code = terminal.main(argv)\n  File \"C:\\re\\zlato2re\\replay\\placed_terminal.py\", line 933, in main\n    return session.run()\n           ~~~~~~~~~~~^^\n  File \"C:\\re\\zlato2re\\runs\\iteration1880-c187\\observe\\observe_install.py\", line 206, in run\n    return original_run(self, stdin=boundary, stdout=stdout, **kwargs)\n  File \"C:\\re\\zlato2re\\replay\\placed_terminal.py\", line 740, in run\n    self.print_inventory(stdout)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^\n  File \"C:\\re\\zlato2re\\replay\\placed_terminal.py\", line 252, in print_inventory\n    total, contributions = self._carried_total_with_contributions()\n                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\re\\zlato2re\\replay\\placed_terminal.py\", line 218, in _carried_total_with_contributions\n    raise PlacedSessionRefused(\n        'carried weight resolved %d shares for %d owned rows'\n        % (len(shares), len(rows)))\nplaced_session.PlacedSessionRefused: carried weight resolved 1 shares for 2 owned rows\n"
+      },
+      "reader": {
+        "pid": 16972,
+        "exit": 1,
+        "source_document": "C:\\re\\zlato2re\\runs\\iteration1880-c187\\canonical\\owner.json",
+        "stderr": "Traceback (most recent call last):\n  File \"C:\\re\\zlato2re\\runs\\iteration1880-c187\\child_main.py\", line 28, in <module>\n    code = terminal.main(argv)\n  File \"C:\\re\\zlato2re\\replay\\placed_terminal.py\", line 933, in main\n    return session.run()\n           ~~~~~~~~~~~^^\n  File \"C:\\re\\zlato2re\\runs\\iteration1880-c187\\observe\\observe_install.py\", line 206, in run\n    return original_run(self, stdin=boundary, stdout=stdout, **kwargs)\n  File \"C:\\re\\zlato2re\\replay\\placed_terminal.py\", line 740, in run\n    self.print_inventory(stdout)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^\n  File \"C:\\re\\zlato2re\\replay\\placed_terminal.py\", line 252, in print_inventory\n    total, contributions = self._carried_total_with_contributions()\n                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\re\\zlato2re\\replay\\placed_terminal.py\", line 218, in _carried_total_with_contributions\n    raise PlacedSessionRefused(\n        'carried weight resolved %d shares for %d owned rows'\n        % (len(shares), len(rows)))\nplaced_session.PlacedSessionRefused: carried weight resolved 1 shares for 2 owned rows\n"
+      },
+      "failed": [
+        "the_reader_consumed_the_writer_bytes",
+        "the_SAME_action_was_retried_and_succeeded",
+        "the_detail_was_repeated_identically",
+        "every_writer_total_is_the_sum_of_its_published_shares",
+        "every_reader_total_is_the_sum_of_its_published_shares",
+        "the_continuation_reached_an_authored_page"
+      ],
+      "details": {
+        "the_reader_consumed_the_writer_bytes": "",
+        "the_SAME_action_was_retried_and_succeeded": "commands=['inventory', 'inventory', '<end>'] totals=0",
+        "the_detail_was_repeated_identically": "",
+        "every_writer_total_is_the_sum_of_its_published_shares": "blocks=[]",
+        "every_reader_total_is_the_sum_of_its_published_shares": "blocks=[]",
+        "the_continuation_reached_an_authored_page": ""
+      }
+    },
+    "mutation-a_share_is_published_without_the_total": {
+      "writer": {
+        "pid": 4868,
+        "exit": 0,
+        "source_document": null,
+        "stderr": ""
+      },
+      "reader": {
+        "pid": 8936,
+        "exit": 0,
+        "source_document": "C:\\re\\zlato2re\\runs\\iteration1880-c187\\canonical\\owner.json",
+        "stderr": ""
+      },
+      "failed": [],
+      "details": {}
+    },
+    "mutation-only_one_share_is_published": {
+      "writer": {
+        "pid": 4536,
+        "exit": 0,
+        "source_document": null,
+        "stderr": ""
+      },
+      "reader": {
+        "pid": 5304,
+        "exit": 0,
+        "source_document": "C:\\re\\zlato2re\\runs\\iteration1880-c187\\canonical\\owner.json",
+        "stderr": ""
+      },
+      "failed": [
+        "every_writer_total_is_the_sum_of_its_published_shares",
+        "the_writer_sword_contributes_twenty_units",
+        "the_writer_publishes_both_records_every_read",
+        "every_reader_total_is_the_sum_of_its_published_shares",
+        "the_reader_sword_contributes_twenty_units",
+        "the_reader_publishes_both_records_every_read"
+      ],
+      "details": {
+        "every_writer_total_is_the_sum_of_its_published_shares": "blocks=[(20, [0]), (20, [0])]",
+        "the_writer_sword_contributes_twenty_units": "sword shares=[]",
+        "the_writer_publishes_both_records_every_read": "2 shares for 2 totals",
+        "every_reader_total_is_the_sum_of_its_published_shares": "blocks=[(20, [0]), (20, [0])]",
+        "the_reader_sword_contributes_twenty_units": "sword shares=[]",
+        "the_reader_publishes_both_records_every_read": "2 shares for 2 totals"
+      }
+    },
+    "mutation-the_money_stops_contributing_zero": {
+      "writer": {
+        "pid": 19416,
+        "exit": 0,
+        "source_document": null,
+        "stderr": ""
+      },
+      "reader": {
+        "pid": 19440,
+        "exit": 0,
+        "source_document": "C:\\re\\zlato2re\\runs\\iteration1880-c187\\canonical\\owner.json",
+        "stderr": ""
+      },
+      "failed": [
+        "the_SAME_action_was_retried_and_succeeded",
+        "the_writer_money_contributes_zero_units",
+        "the_reader_money_contributes_zero_units"
+      ],
+      "details": {
+        "the_SAME_action_was_retried_and_succeeded": "commands=['inventory', 'inventory', 'item 0 532', 'item 0 532'] totals=0",
+        "the_writer_money_contributes_zero_units": "money shares=[(18, 812, 1000, 1000), (18, 812, 1000, 1000)]",
+        "the_reader_money_contributes_zero_units": "money shares=[(18, 812, 1000, 1000), (18, 812, 1000, 1000)]"
+      }
+    }
+  },
+  "document_identity": {
+    "bytes": 1583,
+    "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+    "writer": {
+      "present": true,
+      "bytes": 1583,
+      "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+    },
+    "reader_sha": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+  },
+  "recorded_utc": "2026-11-08T23:47:36.785827+00:00",
+  "findings": [
+    "Same-child inventory recovery is observed, but r2 explicitly required item-detail refusal then identical item retry plus Restart lifecycle; absent from new held routes.",
+    "Reader now pins packaged/save resources, but reader manifest omits resources and every immediate reader file map still contains only owner.json.",
+    "All three writer and five reader read pairs are independently equal at31/7/12 and31/7/1; 1880 current finite non-resource pins including verifier match.",
+    "Two named ablations end with uncaught placed_session.PlacedSessionRefused; empty output and missing successors, not wrong-total bites.",
+    "Mutation readers copy canonical owner.json by default rather than the local mutation writer document; source_document proves this.",
+    "Writer stdin.txt is overwritten by reader launcher. Pin/resource names and resolver values are not independently asserted, shapes/continuity incomplete."
+  ]
+}

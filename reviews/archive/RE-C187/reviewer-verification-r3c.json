@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C187",
+  "review": "reviews/review-RE-C187-r3c.md",
+  "recorded_utc": "2026-11-09T06:52:53.856740+00:00",
+  "archives_byte_identical": true,
+  "reports_only_metadata_changed": true,
+  "all_nine_starts_and_reports_preserved": true,
+  "original_acceptance_byte_identical": true,
+  "history_prior_bytes_preserved_as_suffix": true,
+  "protected_hashes_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "cda62d10a9c9899a1455558cb5e1d4a77c474e563770c850ab8d4c2a56d142fe",
+    "reviews/workflow-status.json": "b9ed01daf55fa57b4894c50eadddb7c1549fe4eaabf16790552cfd24b2792540",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "4402cf300e030f0a5dc0cf4526a97643b2b419e7f7f9535a7810a653e886f75a",
+    "reviews/review-RE-C187-r3.md": "56013c81cbb5fe70001f79aaeb5ee240e8577c8b73bcb0b2d1c600caf76fef6e",
+    "reviews/review-RE-C187-r3b.md": "3a2cd85c7a593f9e22d715a8f6b761e9396c18be202328ea62ac1609e66bb7a8"
+  },
+  "preserved_iterations": [
+    1875,
+    1876,
+    1877,
+    1878,
+    1879,
+    1880,
+    1881,
+    1882,
+    1883
+  ],
+  "prior_review_findings_reused_without_rerun": true,
+  "runtime_tests_builds_or_delegation": false,
+  "verification_note": "Initial acceptance comparison mixed newline-normalising read_text with raw CRLF decoding; raw-byte-decoded section comparison is exact."
+}

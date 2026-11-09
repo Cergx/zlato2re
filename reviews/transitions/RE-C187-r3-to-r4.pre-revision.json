@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_recovery",
+  "cycle_id": "RE-C187",
+  "revision": 3,
+  "next_revision": 4,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "recorded_utc": "2026-11-09T06:50:19.758051+00:00",
+  "preserved_iterations": [
+    1875,
+    1876,
+    1877,
+    1878,
+    1879,
+    1880,
+    1881,
+    1882,
+    1883
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C187/task-plan-r3.md",
+      "sha256": "7fb6ff8f7df352ea45c59bd1e6f7b769336b6142bfbddbb37b156bd85bf40d59"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C187/iteration-reports-before-r4.md",
+      "sha256": "b4de6481c6dd48501039b364feadc7365fa7f231bad5a498e3f6dd0b54566f4c"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C187/revision3-closure.json",
+      "sha256": "a9f03b4d8521be2414e468fa006ac95d5b206a30387dc8cc7dd59614d6e4fe25"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C187/global-plan-before-r4.md",
+      "sha256": "0a9b3da7bccc0518ceb427ee20631be7f0c0cabdd6d742e0ee36ca581701cf2e"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C187/user-actions-before-r4.md",
+      "sha256": "154d966a73f5c1fab93dd7c52246217f69a43d7e400161206c274d64e7bd3ea8"
+    }
+  ],
+  "disposition_path": "reviews/archive/RE-C187/revision3-closure.json",
+  "disposition_sha256": "a9f03b4d8521be2414e468fa006ac95d5b206a30387dc8cc7dd59614d6e4fe25",
+  "review_path": "reviews/review-RE-C187-r3c.md",
+  "review_sha256": "ff8d66d6cc6c416013c3ba2a3955f6b2279a420585fd9a0ecfe1bee188b9f7aa",
+  "original_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "7fb6ff8f7df352ea45c59bd1e6f7b769336b6142bfbddbb37b156bd85bf40d59",
+    "AUTONOMOUS_RE_REPORTS.md": "b4de6481c6dd48501039b364feadc7365fa7f231bad5a498e3f6dd0b54566f4c",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "0a9b3da7bccc0518ceb427ee20631be7f0c0cabdd6d742e0ee36ca581701cf2e",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "154d966a73f5c1fab93dd7c52246217f69a43d7e400161206c274d64e7bd3ea8",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "3ba3b6fa5e9471b74fec2fc74b5c3a534dd43b9e63b1b3606f087cb692e33e0c",
+    "AUTONOMOUS_RE_STATE.md": "cda62d10a9c9899a1455558cb5e1d4a77c474e563770c850ab8d4c2a56d142fe",
+    "reviews/workflow-status.json": "b9ed01daf55fa57b4894c50eadddb7c1549fe4eaabf16790552cfd24b2792540",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "4402cf300e030f0a5dc0cf4526a97643b2b419e7f7f9535a7810a653e886f75a",
+    "reviews/review-RE-C187-r3.md": "56013c81cbb5fe70001f79aaeb5ee240e8577c8b73bcb0b2d1c600caf76fef6e",
+    "reviews/review-RE-C187-r3b.md": "3a2cd85c7a593f9e22d715a8f6b761e9396c18be202328ea62ac1609e66bb7a8"
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "sequence_note": "Verified verbatim preimages before active edits. Only REPORTS metadata may change; preserve all body bytes including 45/14 correction. Parent alone accepts provenance, aligns STATE and applies revise."
+}

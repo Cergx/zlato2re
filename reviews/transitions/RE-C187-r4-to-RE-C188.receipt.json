@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C187-r4-to-RE-C188",
+  "closed_cycle": "RE-C187",
+  "next_cycle": "RE-C188",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "iteration_range": [
+    1875,
+    1884
+  ],
+  "review_path": "reviews/review-RE-C187-ceiling-close.md",
+  "review_sha256": "e6dd3954cb062226f455dc79df09eb7224929e6e909b142e3038528dc7d98602",
+  "next_plan_sha256": "98a24907ed067295fcd6aed3d10e74434382c86200bc418e840dbccf254c53b5",
+  "global_plan_sha256": "a612e143e821fa48f501e062417b20d05dfcb83f7a35ca309053df7e90dc6722",
+  "user_actions_sha256": "248e0948e15a331d0fbbcdb555dca7428b9dee29b4736ee1f022f9391462ed0e",
+  "reports_sha256": "6fd8220968c4658b4bf1dcbaca154a0fc80c45fc9592f8cf885b62e59abe7d5c",
+  "closure_path": "reviews/archive/RE-C187/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C187/task-plan-r4.md",
+      "sha256": "8efd93740bee4ac84c08945ce575830b7a91c533cf6f52643ef8de7bc5825917"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C187/iteration-reports.md",
+      "sha256": "7ed0bb966ebdfdb7f4211f0a362669cdf48d4af07e0a411b3e9d82758fb32725"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C187/closure.json",
+      "sha256": "4dd52895cff86e2958a667552ed27d25fd6164bef4d8598ffe445b49488c055d"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C187/reporter-inputs.json",
+  "reporter_inputs_sha256": "891dca220ba1eae1bafdc990c904d926404ac907f34aec9237020b213a337597",
+  "successor": {
+    "cycle_id": "RE-C188",
+    "revision": 1,
+    "type": "packaged item labels in the executed non-Hero transfer ledger",
+    "global_milestone": "G3",
+    "baseline_iteration": 1884,
+    "review_baseline": 1884,
+    "N": 3
+  },
+  "recorded_utc": "2026-11-09T07:19:43.870568+00:00",
+  "activation_and_reporting": "Parent-owned, not performed by this strategist. Verify actual execution provenance independently; direct-launch records are not bridge receipts."
+}

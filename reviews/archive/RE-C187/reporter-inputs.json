@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "kind": "closed_cycle_reporter_inputs",
+  "cycle_id": "RE-C187",
+  "closed_cycle": "RE-C187",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "iteration_range": [
+    1875,
+    1884
+  ],
+  "final_revision": 4,
+  "counted_starts": 10,
+  "all_outcomes": "completed",
+  "late_starts_preserved": [
+    1879,
+    1880
+  ],
+  "required_read_first": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "required_report_content": [
+    "RE-C187 r4 CLOSED PARTIAL at10/10, iterations1875–1884; all ten COMPLETED starts/reports and corrections preserved. Original acceptance NOT fully met; project_complete:false.",
+    "Goal: live earned/restored Hero carried total in ordinary placed-terminal inventory, not configured saved counts. Existing1875/1876/1880 product changes remain useful;1884 and closure added NO gameplay.",
+    "Measured bounded PORT_ONLY result: commander7629 earns812/1000+532/1; exact ordered contributions0/20 and total20 native0.1kg units/2kg. Full sword detail, pre-resolve refusal without fragment, exact restoration/identical same-child retry, Save1583-byte document, Restart to unavailable; distinct restored reader executes offered7628→7631 with carry retained.",
+    "Correction is mandatory: owner/resumed state observed at FIRST COMMAND AFTER AUTO-OPEN, active delivery/generation1/page7807 with replies7628/7629/7630. Pre-auto-open installation is NOT established. Original report retained with explicit correction, not rewritten.",
+    "Corrected retained canonical25/25 (supersedes old24/24), writer19692/reader19580 exit0;45 pins each,15/14 watched declarations, verifier769fb01188f9bf196f47be3bf76ad9836f613323da9c4af0e47fbf0ba0fa007a pinned in both manifests/maps; nine structural helper controls. Counts are retained evidence, not full original acceptance or reviewer reruns.",
+    "Six named negative witnesses: the_earned_amount_is_wrong, an_owned_row_is_omitted, a_same_size_substitute, a_same_size_wrong_document_consumer_trial, a_read_mutates_state, the_restoration_is_missing. Named failure counts2/2/2/3/2/1, restored identities. First three are artifact checks, last three consumer trials; wrong-document alone is the real same-cardinality document consumer trial. Do not relabel all six as content-population/consumer proof.",
+    "Actual remaining limits: ordinary legitimate-zero-versus-absent-owner distinction and broader configured-save/unknown-to-zero/capacity negatives unproved on joined route; original finite/structural contracts partial (expected=None exact every-boundary files, non-independent pin names, resolver None-default joins, commands[9] pre-guard access).25/25/nine helper controls do not establish missing predicates.",
+    "PORT_ONLY calculated ownership; no native actor/world-save/GUI/AI/equipment/trade/commerce/ending parity, capacity denominator or whole-project completion. Optimization UNMEASURED. No new user gameplay instruction is supported by1884; do not fabricate a playable launch/check or performance claim.",
+    "Reference deciding reviews/review-RE-C187-ceiling-close.md. C188 readable executed-transfer ledger is successor direction only, not delivered functionality or renamed C187 repair. Desktop terminally paused; optional UA-C023-ATTACH does not block background work."
+  ],
+  "sources": [
+    {
+      "path": "reviews/archive/RE-C187/task-plan-r1.md",
+      "sha256": "598c61cff2b7028b7004ef540dbcf202eaa88bcbbcfc12b6ebd6681381917f5a"
+    },
+    {
+      "path": "reviews/archive/RE-C187/task-plan-r4.md",
+      "sha256": "8efd93740bee4ac84c08945ce575830b7a91c533cf6f52643ef8de7bc5825917"
+    },
+    {
+      "path": "reviews/archive/RE-C187/iteration-reports.md",
+      "sha256": "7ed0bb966ebdfdb7f4211f0a362669cdf48d4af07e0a411b3e9d82758fb32725"
+    },
+    {
+      "path": "reviews/archive/RE-C187/closure.json",
+      "sha256": "4dd52895cff86e2958a667552ed27d25fd6164bef4d8598ffe445b49488c055d"
+    },
+    {
+      "path": "reviews/review-RE-C187-ceiling-close.md",
+      "sha256": "e6dd3954cb062226f455dc79df09eb7224929e6e909b142e3038528dc7d98602"
+    },
+    {
+      "path": "reviews/review-RE-C187-ceiling.md",
+      "sha256": "d68ae88e0a5ceefe1bcda5a8152baed2a1dc1efe6d7f9e82b4d623fed4c9f65e"
+    },
+    {
+      "path": "reviews/archive/RE-C187/reviewer-verification-ceiling-close.json",
+      "sha256": "f0c3a9bf55a92b1fdaf9009187decb46773bbf338e8c4adae5d6a8cb2531ae0b"
+    },
+    {
+      "path": "evidence/product-iteration-1884.json",
+      "sha256": "f795aef0002750a01f9d68ef5e5d004e9dafc1f4cbb2b85b363968a9fc25362f"
+    },
+    {
+      "path": "runs/iteration1884-c187/canonical/verify.json",
+      "sha256": "9427e160ff35ea8325610b1851e0dd385ef020bd4132fd491253e6cc5b03a6a9"
+    },
+    {
+      "path": "runs/iteration1884-c187/canonical/manifest.json",
+      "sha256": "46c33ef7942107efe0030b0b394dc2624bc13b7040add42785d409c696c4ae1c"
+    },
+    {
+      "path": "runs/iteration1884-c187/canonical/reader-manifest.json",
+      "sha256": "0c92a02190f7b7bd5ba31dc8a46633a88560774ba502d3f0b16a2f7fe3a281fd"
+    },
+    {
+      "path": "runs/iteration1884-c187/canonical/child.out",
+      "sha256": "79c606565bd7a2203801310f7abc1e11b56ffb243c139a4daf59a931934cd0c3"
+    },
+    {
+      "path": "runs/iteration1884-c187/canonical/reader.out",
+      "sha256": "7cee677bcee1def92243af28fdf4e3b2b3a0d3cdd755d5a7f6470abed46eaaa2"
+    },
+    {
+      "path": "runs/iteration1884-c187/mutation-summary.json",
+      "sha256": "e3d5346222d4130de24045dbc062ed6865e862ff8048d0498f6cdce7ba71a712"
+    },
+    {
+      "path": "runs/iteration1884-c187/contracts.json",
+      "sha256": "3eb645d16da15604bebb55939a17836d01942605d3b4a685e7291958340d95c1"
+    }
+  ],
+  "mutation_details": [
+    {
+      "name": "the_earned_amount_is_wrong",
+      "failures": [
+        "the_distinct_reader_installs_the_published_owner_at_the_first_command",
+        "the_document_and_every_declared_file_are_preserved"
+      ],
+      "restored_identical": true
+    },
+    {
+      "name": "an_owned_row_is_omitted",
+      "failures": [
+        "the_distinct_reader_installs_the_published_owner_at_the_first_command",
+        "the_document_and_every_declared_file_are_preserved"
+      ],
+      "restored_identical": true
+    },
+    {
+      "name": "a_same_size_substitute",
+      "failures": [
+        "the_distinct_reader_installs_the_published_owner_at_the_first_command",
+        "the_document_and_every_declared_file_are_preserved"
+      ],
+      "restored_identical": true
+    },
+    {
+      "name": "a_same_size_wrong_document_consumer_trial",
+      "failures": [
+        "the_reader_output_repeats_the_owner_and_executes_offered_7631",
+        "the_distinct_reader_installs_the_published_owner_at_the_first_command",
+        "the_document_and_every_declared_file_are_preserved"
+      ],
+      "restored_identical": true
+    },
+    {
+      "name": "a_read_mutates_state",
+      "failures": [
+        "every_writer_read_pair_is_identical_and_every_boundary_is_fresh",
+        "every_reader_read_pair_is_identical_and_every_boundary_is_fresh"
+      ],
+      "restored_identical": true
+    },
+    {
+      "name": "the_restoration_is_missing",
+      "failures": [
+        "the_reached_pre_resolve_fault_restores_the_real_resolver"
+      ],
+      "restored_identical": true
+    }
+  ],
+  "reporter_protocol": {
+    "dispatch_after": "Parent independently accepts strategist provenance, verifies and activates the ready transition; no successor RE before verified and acknowledged closed-cycle reporter.",
+    "receipt": "reviews/transitions/RE-C187-r4-to-RE-C188.receipt.json",
+    "role": "re-results-reporter via existing OMP @task; specialist edits RESULTS_RU only; no agents/research/tests/runtime",
+    "recorded_utc": "REQUIRED FROM PARENT: sample system clock immediately before single reporter dispatch and supply structured recorded_utc. This instruction is not a timestamp; never substitute closure time.",
+    "append_guard": "One unique cycle_result block; preserve existing bytes/markers; completed duplicate is no-op. Parent independently verifies semantic completeness, timestamp/prefix, specialist execution evidence, then reported --cycle RE-C187.",
+    "length": "Normal60–120 Russian words is advisory; completeness of required content takes precedence. Compact technical terms/lists are acceptable."
+  }
+}

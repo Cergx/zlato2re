@@ -1,0 +1,848 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C187",
+  "revision": 3,
+  "disposition": "inconsistent_inputs_no_cycle_decision",
+  "acceptance_met": false,
+  "project_complete": false,
+  "workflow_status_output": {
+    "decision": "review_pending",
+    "review": {
+      "status": "pending",
+      "cycle_id": "RE-C187",
+      "reason": "RE-C187 r3 interval 3/3 spent (1881, 1882, 1883); cycle 9/10 with one ceiling start left, so the review must extend once more or close honestly",
+      "agent_id": null
+    },
+    "reporting": null
+  },
+  "stages": {
+    "1881": {
+      "writer": {
+        "pid": 18328,
+        "exit": 0,
+        "pins": 45,
+        "pins_equal": true,
+        "watched": 12,
+        "watched_names": [
+          "slot1.sav",
+          "slot0.sav",
+          "slot2.sav",
+          "slot3.sav",
+          "slot4.sav",
+          "slot5.sav",
+          "slot6.sav",
+          "slot7.sav",
+          "slot8.sav",
+          "slot9.sav",
+          "doc-A.json",
+          "owner.json"
+        ],
+        "verifier_pin": "d9464d31d0a0e395e8408561164ccc92011f0274640ab75059686d210699ebbd",
+        "current_verifier": "d9464d31d0a0e395e8408561164ccc92011f0274640ab75059686d210699ebbd",
+        "pairs": [
+          {
+            "index": 1,
+            "command": "inventory",
+            "counts": [
+              31,
+              7,
+              12
+            ],
+            "equal": true
+          },
+          {
+            "index": 4,
+            "command": "inventory",
+            "counts": [
+              31,
+              7,
+              12
+            ],
+            "equal": true
+          },
+          {
+            "index": 5,
+            "command": "inventory",
+            "counts": [
+              31,
+              7,
+              12
+            ],
+            "equal": true
+          },
+          {
+            "index": 6,
+            "command": "item 0 532",
+            "counts": [
+              31,
+              7,
+              12
+            ],
+            "equal": true
+          },
+          {
+            "index": 7,
+            "command": "item 0 532",
+            "counts": [
+              31,
+              7,
+              12
+            ],
+            "equal": true
+          },
+          {
+            "index": 8,
+            "command": "item 0 532",
+            "counts": [
+              31,
+              7,
+              12
+            ],
+            "equal": true
+          },
+          {
+            "index": 9,
+            "command": "inventory",
+            "counts": [
+              31,
+              7,
+              12
+            ],
+            "equal": true
+          },
+          {
+            "index": 11,
+            "command": "inventory",
+            "counts": [
+              31,
+              7,
+              12
+            ],
+            "equal": true
+          }
+        ],
+        "faults": [
+          {
+            "call": 6,
+            "caller": "print_item_detail",
+            "event": "weight_fault",
+            "occurrence": 2,
+            "pid": 18328,
+            "restored_is_real": true,
+            "scope": "reference 532 caller print_item_detail",
+            "template_id": 532
+          }
+        ],
+        "commands": [
+          "inventory",
+          "7629",
+          "dismiss",
+          "inventory",
+          "inventory",
+          "item 0 532",
+          "item 0 532",
+          "item 0 532",
+          "inventory",
+          "restart",
+          "inventory",
+          "quit",
+          "<end>"
+        ],
+        "launcher": null,
+        "resolver": null,
+        "stderr_bytes": 0,
+        "fresh_current_pin_mismatches": []
+      }
+    },
+    "1882": {
+      "writer": {
+        "pid": 19204,
+        "exit": 0,
+        "pins": 45,
+        "pins_equal": true,
+        "watched": 12,
+        "watched_names": [
+          "slot1.sav",
+          "slot0.sav",
+          "slot2.sav",
+          "slot3.sav",
+          "slot4.sav",
+          "slot5.sav",
+          "slot6.sav",
+          "slot7.sav",
+          "slot8.sav",
+          "slot9.sav",
+          "doc-A.json",
+          "owner.json"
+        ],
+        "verifier_pin": "15c4ed5733e6f3c176cefc1a3438f6794d7da130559e09c0b1e6c03f2fa82977",
+        "current_verifier": "15c4ed5733e6f3c176cefc1a3438f6794d7da130559e09c0b1e6c03f2fa82977",
+        "pairs": [
+          {
+            "index": 1,
+            "command": "inventory",
+            "counts": [
+              31,
+              7,
+              12
+            ],
+            "equal": true
+          },
+          {
+            "index": 4,
+            "command": "inventory",
+            "counts": [
+              31,
+              7,
+              12
+            ],
+            "equal": true
+          },
+          {
+            "index": 5,
+            "command": "inventory",
+            "counts": [
+              31,
+              7,
+              12
+            ],
+            "equal": true
+          },
+          {
+            "index": 6,
+            "command": "item 0 532",
+            "counts": [
+              31,
+              7,
+              12
+            ],
+            "equal": true
+          },
+          {
+            "index": 7,
+            "command": "item 0 532",
+            "counts": [
+              31,
+              7,
+              12
+            ],
+            "equal": true
+          },
+          {
+            "index": 8,
+            "command": "item 0 532",
+            "counts": [
+              31,
+              7,
+              12
+            ],
+            "equal": true
+          },
+          {
+            "index": 9,
+            "command": "inventory",
+            "counts": [
+              31,
+              7,
+              12
+            ],
+            "equal": true
+          },
+          {
+            "index": 12,
+            "command": "inventory",
+            "counts": [
+              31,
+              7,
+              12
+            ],
+            "equal": true
+          }
+        ],
+        "faults": [
+          {
+            "call": 6,
+            "caller": "print_item_detail",
+            "event": "weight_fault",
+            "occurrence": 2,
+            "pid": 19204,
+            "restored_is_real": true,
+            "scope": "reference 532 caller print_item_detail",
+            "template_id": 532
+          }
+        ],
+        "commands": [
+          "inventory",
+          "7629",
+          "dismiss",
+          "inventory",
+          "inventory",
+          "item 0 532",
+          "item 0 532",
+          "item 0 532",
+          "inventory",
+          "save C:\\re\\zlato2re\\runs\\iteration1882-c187\\canonical\\owner.json",
+          "restart",
+          "inventory",
+          "quit",
+          "<end>"
+        ],
+        "launcher": {
+          "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+          "executable_sha256": null,
+          "executable_readable": false,
+          "executable_reason": "[Errno 22] Invalid argument: 'C:\\\\Users\\\\serfe\\\\AppData\\\\Local\\\\Microsoft\\\\WindowsApps\\\\PythonSoftwareFoundation.Python.",
+          "python_version": "3.13.14"
+        },
+        "resolver": null,
+        "stderr_bytes": 0,
+        "fresh_current_pin_mismatches": []
+      },
+      "reader": {
+        "pid": 8500,
+        "exit": 0,
+        "pins": 45,
+        "pins_equal": true,
+        "watched": 14,
+        "watched_names": [
+          "owner.json",
+          "items.pak",
+          "sdb.pak",
+          "scripts.pak",
+          "slot0.sav",
+          "slot1.sav",
+          "slot2.sav",
+          "slot3.sav",
+          "slot4.sav",
+          "slot5.sav",
+          "slot6.sav",
+          "slot7.sav",
+          "slot8.sav",
+          "slot9.sav"
+        ],
+        "verifier_pin": "15c4ed5733e6f3c176cefc1a3438f6794d7da130559e09c0b1e6c03f2fa82977",
+        "current_verifier": "15c4ed5733e6f3c176cefc1a3438f6794d7da130559e09c0b1e6c03f2fa82977",
+        "pairs": [
+          {
+            "index": 1,
+            "command": "inventory",
+            "counts": [
+              31,
+              7,
+              14
+            ],
+            "equal": true
+          },
+          {
+            "index": 2,
+            "command": "inventory",
+            "counts": [
+              31,
+              7,
+              14
+            ],
+            "equal": true
+          },
+          {
+            "index": 3,
+            "command": "item 0 532",
+            "counts": [
+              31,
+              7,
+              14
+            ],
+            "equal": true
+          },
+          {
+            "index": 4,
+            "command": "item 0 532",
+            "counts": [
+              31,
+              7,
+              14
+            ],
+            "equal": true
+          },
+          {
+            "index": 6,
+            "command": "inventory",
+            "counts": [
+              31,
+              7,
+              14
+            ],
+            "equal": true
+          }
+        ],
+        "faults": [
+          {
+            "call": 1,
+            "caller": "carried_weights",
+            "event": "weight_fault",
+            "occurrence": 1,
+            "pid": 8500,
+            "restored_is_real": true,
+            "scope": "",
+            "template_id": 812
+          }
+        ],
+        "commands": [
+          "inventory",
+          "inventory",
+          "item 0 532",
+          "item 0 532",
+          "7628",
+          "inventory",
+          "quit",
+          "<end>"
+        ],
+        "launcher": {
+          "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+          "executable_sha256": null,
+          "executable_readable": false,
+          "executable_reason": "[Errno 22] Invalid argument: 'C:\\\\Users\\\\serfe\\\\AppData\\\\Local\\\\Microsoft\\\\WindowsApps\\\\PythonSoftwareFoundation.Python.",
+          "python_version": "3.13.14"
+        },
+        "resolver": {
+          "WEIGHT_FAULT_AT": "1",
+          "WEIGHT_FAULT_REF": null,
+          "WEIGHT_FAULT_CALLER": null
+        },
+        "stderr_bytes": 0,
+        "fresh_current_pin_mismatches": []
+      }
+    },
+    "1883": {
+      "writer": {
+        "pid": 12472,
+        "exit": 0,
+        "pins": 45,
+        "pins_equal": true,
+        "watched": 12,
+        "watched_names": [
+          "slot1.sav",
+          "slot0.sav",
+          "slot2.sav",
+          "slot3.sav",
+          "slot4.sav",
+          "slot5.sav",
+          "slot6.sav",
+          "slot7.sav",
+          "slot8.sav",
+          "slot9.sav",
+          "doc-A.json",
+          "owner.json"
+        ],
+        "verifier_pin": "377031b29bce60ed9d3409e2fc4cc0eb9a86b59c53666a8a37edf0c469c7ee74",
+        "current_verifier": "377031b29bce60ed9d3409e2fc4cc0eb9a86b59c53666a8a37edf0c469c7ee74",
+        "pairs": [
+          {
+            "index": 1,
+            "command": "inventory",
+            "counts": [
+              31,
+              7,
+              12
+            ],
+            "equal": true
+          },
+          {
+            "index": 4,
+            "command": "inventory",
+            "counts": [
+              31,
+              7,
+              12
+            ],
+            "equal": true
+          },
+          {
+            "index": 5,
+            "command": "inventory",
+            "counts": [
+              31,
+              7,
+              12
+            ],
+            "equal": true
+          },
+          {
+            "index": 6,
+            "command": "item 0 532",
+            "counts": [
+              31,
+              7,
+              12
+            ],
+            "equal": true
+          },
+          {
+            "index": 7,
+            "command": "item 0 532",
+            "counts": [
+              31,
+              7,
+              12
+            ],
+            "equal": true
+          },
+          {
+            "index": 8,
+            "command": "item 0 532",
+            "counts": [
+              31,
+              7,
+              12
+            ],
+            "equal": true
+          },
+          {
+            "index": 9,
+            "command": "inventory",
+            "counts": [
+              31,
+              7,
+              12
+            ],
+            "equal": true
+          },
+          {
+            "index": 12,
+            "command": "inventory",
+            "counts": [
+              31,
+              7,
+              12
+            ],
+            "equal": true
+          }
+        ],
+        "faults": [
+          {
+            "call": 6,
+            "caller": "print_item_detail",
+            "event": "weight_fault",
+            "occurrence": 2,
+            "pid": 12472,
+            "restored_is_real": true,
+            "scope": "reference 532 caller print_item_detail",
+            "template_id": 532
+          }
+        ],
+        "commands": [
+          "inventory",
+          "7629",
+          "dismiss",
+          "inventory",
+          "inventory",
+          "item 0 532",
+          "item 0 532",
+          "item 0 532",
+          "inventory",
+          "save C:\\re\\zlato2re\\runs\\iteration1883-c187\\canonical\\owner.json",
+          "restart",
+          "inventory",
+          "quit",
+          "<end>"
+        ],
+        "launcher": {
+          "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+          "executable_sha256": null,
+          "executable_readable": false,
+          "executable_reason": "[Errno 22] Invalid argument: 'C:\\\\Users\\\\serfe\\\\AppData\\\\Local\\\\Microsoft\\\\WindowsApps\\\\PythonSoftwareFoundation.Python.",
+          "python_version": "3.13.14"
+        },
+        "resolver": null,
+        "stderr_bytes": 0,
+        "fresh_current_pin_mismatches": []
+      },
+      "reader": {
+        "pid": 16484,
+        "exit": 0,
+        "pins": 45,
+        "pins_equal": true,
+        "watched": 14,
+        "watched_names": [
+          "owner.json",
+          "items.pak",
+          "sdb.pak",
+          "scripts.pak",
+          "slot0.sav",
+          "slot1.sav",
+          "slot2.sav",
+          "slot3.sav",
+          "slot4.sav",
+          "slot5.sav",
+          "slot6.sav",
+          "slot7.sav",
+          "slot8.sav",
+          "slot9.sav"
+        ],
+        "verifier_pin": "377031b29bce60ed9d3409e2fc4cc0eb9a86b59c53666a8a37edf0c469c7ee74",
+        "current_verifier": "377031b29bce60ed9d3409e2fc4cc0eb9a86b59c53666a8a37edf0c469c7ee74",
+        "pairs": [
+          {
+            "index": 1,
+            "command": "inventory",
+            "counts": [
+              31,
+              7,
+              14
+            ],
+            "equal": true
+          },
+          {
+            "index": 2,
+            "command": "inventory",
+            "counts": [
+              31,
+              7,
+              14
+            ],
+            "equal": true
+          },
+          {
+            "index": 3,
+            "command": "item 0 532",
+            "counts": [
+              31,
+              7,
+              14
+            ],
+            "equal": true
+          },
+          {
+            "index": 4,
+            "command": "item 0 532",
+            "counts": [
+              31,
+              7,
+              14
+            ],
+            "equal": true
+          },
+          {
+            "index": 6,
+            "command": "inventory",
+            "counts": [
+              31,
+              7,
+              14
+            ],
+            "equal": true
+          }
+        ],
+        "faults": [
+          {
+            "call": 1,
+            "caller": "carried_weights",
+            "event": "weight_fault",
+            "occurrence": 1,
+            "pid": 16484,
+            "restored_is_real": true,
+            "scope": "",
+            "template_id": 812
+          }
+        ],
+        "commands": [
+          "inventory",
+          "inventory",
+          "item 0 532",
+          "item 0 532",
+          "7628",
+          "inventory",
+          "quit",
+          "<end>"
+        ],
+        "launcher": {
+          "executable": "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+          "executable_sha256": null,
+          "executable_readable": false,
+          "executable_reason": "[Errno 22] Invalid argument: 'C:\\\\Users\\\\serfe\\\\AppData\\\\Local\\\\Microsoft\\\\WindowsApps\\\\PythonSoftwareFoundation.Python.",
+          "python_version": "3.13.14"
+        },
+        "resolver": {
+          "WEIGHT_FAULT_AT": "1",
+          "WEIGHT_FAULT_REF": null,
+          "WEIGHT_FAULT_CALLER": null
+        },
+        "stderr_bytes": 0,
+        "fresh_current_pin_mismatches": []
+      }
+    }
+  },
+  "mutations": {
+    "1881": [
+      {
+        "name": "the_fault_moves_to_the_first_detail",
+        "failed": [
+          "the_fault_reached_the_second_detail_resolve"
+        ],
+        "summary_agrees": true,
+        "child_exits": {
+          "writer": 0
+        }
+      },
+      {
+        "name": "the_retry_is_replaced_by_an_inventory_read",
+        "failed": [
+          "the_route_is_the_required_lifecycle",
+          "the_reward_changed_the_readout_twice",
+          "three_detail_invocations_were_recorded"
+        ],
+        "summary_agrees": true,
+        "child_exits": {
+          "writer": 0
+        }
+      },
+      {
+        "name": "the_fragment_is_published",
+        "failed": [
+          "the_refusal_publishes_no_fragment",
+          "three_detail_invocations_were_recorded"
+        ],
+        "summary_agrees": true,
+        "child_exits": {
+          "writer": 0
+        }
+      },
+      {
+        "name": "the_restart_is_dropped",
+        "failed": [
+          "the_route_is_the_required_lifecycle",
+          "the_route_starts_and_ends_with_no_owner",
+          "every_read_pair_is_identical"
+        ],
+        "summary_agrees": true,
+        "child_exits": {
+          "writer": 0
+        }
+      }
+    ],
+    "1882": [
+      {
+        "name": "the_reader_map_omits_the_saves",
+        "failed": [
+          "the_reader_declaration_includes_the_packaged_sources"
+        ],
+        "summary_agrees": true,
+        "child_exits": {
+          "writer": 0,
+          "reader": 0
+        }
+      },
+      {
+        "name": "the_reader_map_omits_the_packs",
+        "failed": [
+          "the_reader_declaration_includes_the_packaged_sources"
+        ],
+        "summary_agrees": true,
+        "child_exits": {
+          "writer": 0,
+          "reader": 0
+        }
+      },
+      {
+        "name": "the_resolver_policy_is_defaulted",
+        "failed": [
+          "the_reader_pins_its_launcher_and_resolver_policy"
+        ],
+        "summary_agrees": true,
+        "child_exits": {
+          "writer": 0,
+          "reader": 0
+        }
+      },
+      {
+        "name": "a_boundary_loses_its_command",
+        "failed": [
+          "the_reader_route_is_continuous_and_every_read_pair_is_identical"
+        ],
+        "summary_agrees": true,
+        "child_exits": {
+          "writer": 0,
+          "reader": 0
+        }
+      },
+      {
+        "name": "a_boundary_is_duplicated",
+        "failed": [
+          "the_reader_route_is_continuous_and_every_read_pair_is_identical"
+        ],
+        "summary_agrees": true,
+        "child_exits": {
+          "writer": 0,
+          "reader": 0
+        }
+      }
+    ],
+    "1883": [
+      {
+        "name": "the_earned_amount_is_wrong",
+        "failed": [
+          "the_document_holds_the_earned_rows_in_order",
+          "the_document_bytes_are_the_published_bytes",
+          "the_document_is_the_pinned_appendix_of_the_boundary"
+        ],
+        "summary_agrees": true,
+        "child_exits": {
+          "writer": 0,
+          "reader": 0
+        }
+      },
+      {
+        "name": "an_owned_row_is_omitted",
+        "failed": [
+          "the_document_holds_the_earned_rows_in_order",
+          "the_document_bytes_are_the_published_bytes",
+          "the_document_is_the_pinned_appendix_of_the_boundary"
+        ],
+        "summary_agrees": true,
+        "child_exits": {
+          "writer": 0,
+          "reader": 0
+        }
+      },
+      {
+        "name": "a_same_size_substitute",
+        "failed": [
+          "the_document_holds_the_earned_rows_in_order",
+          "the_document_bytes_are_the_published_bytes",
+          "the_document_is_the_pinned_appendix_of_the_boundary"
+        ],
+        "summary_agrees": true,
+        "child_exits": {
+          "writer": 0,
+          "reader": 0
+        },
+        "canonical_bytes": 1583,
+        "mutated_bytes": 1583,
+        "bytes_differ": true,
+        "declared_file_predicate_failed": false
+      },
+      {
+        "name": "a_read_mutates_state",
+        "failed": [
+          "every_read_pair_is_identical",
+          "the_reader_route_is_continuous_and_every_read_pair_is_identical"
+        ],
+        "summary_agrees": true,
+        "child_exits": {
+          "writer": 0,
+          "reader": 0
+        }
+      },
+      {
+        "name": "the_restoration_is_missing",
+        "failed": [
+          "the_fault_reached_the_second_detail_resolve"
+        ],
+        "summary_agrees": true,
+        "child_exits": {
+          "writer": 0,
+          "reader": 0
+        }
+      }
+    ]
+  }
+}

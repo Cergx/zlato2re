@@ -1,0 +1,31 @@
+# RE-C187 r3c — final same-outcome interval
+
+**Decision: revise_approach. acceptance_met:false; project_complete:false; cycle_closed:false.** Materialise RE-C187 r4/G3/N1, baseline1874/review1883, next1884 and review immediately after1884. Nine COMPLETED starts1875–1883 remain consumed; only one ceiling start remains. No successor cycle, reset, closed-cycle activation or reporter.
+
+## Evidence and real behavior
+
+Read AGENTS.md and the full cycle workflow, current STATE/NEXT, LOOP, plans, REPORTS/status, r3/r3b reviews and assigned audit. The appended correction resolves the reported count inconsistency: 45 file pins per stage; reader14 deduplicated watched paths, writer12. The current assignment explicitly resolves REPORTS metadata ownership. Preserve both stop reviews and the correction. No new genuine inconsistency found.
+
+The actual bounded product already publishes calculated live/restored Hero carry: authored7629 earns812/1000 and532/1, whose exact packaged weights contribute0 and20 native0.1kg units (2kg total). Whole-detail preparation avoids partial publication. The retained1881 route supports unavailable → reward → repeated inventory → complete detail → second identical detail refuses without fragment → identical same-child retry → inventory → Restart → unavailable. This is a reached pre-resolve fault with exact resolver restoration, not consumed decode. The prior independent audit records eight equal writer read pairs and five reader pairs over31 model fields/seven receivers and their12/14 paths. Those findings are reused, not rerun here.
+
+Original groups3/4 remain partial. Selective independent inspection of runs/iteration1883-c187/verify.py confirms dereferences before shape validation, unguarded output searches/indexing, reader pin equality and resumed identity/content/continuation not asserted, reader resolver fields compared to WEIGHT_FAULT controls rather than the effective/unset ZLATO2RE resource policy, and final file rehash confined to the last writer boundary. The detail equality predicate compares four field lines, not the complete header/body. Retained26/26 therefore does not establish original acceptance. Copied-document amount/omission/same-size mutations are artifact predicates, not consumer trials or exact-path substitution proof. Missing-restoration mutation does not prove retry failure. No need to repeat these known failing checks to confirm them.
+
+## Why one final interval
+
+The producer, aggregate, ordinary lifecycle, distinct resumed consumer and raw state observations already exist. The remaining dependency is integrating the missing assertions into that same consumer, not acquiring an entire subsystem. Closing now would leave an actionable supported integration unused; three more starts would exceed the ceiling. Revise the method to assertion-first joined acceptance in ONE substantive start, rather than another count/hash-only milestone. Original acceptance is unchanged.
+
+1884 must validate top-level/nested shapes and every successor before access, propagate false from boolean predicates, declare and assert independent exact both-stage file/pin populations and effective/unset resolver/config joins, assert failing-sink identities/controls, and join distinct-reader installed owner/document/continued7631 to command-delimited complete output, ordered contributions and exact totals. Preserve the writer's original same-detail recovery and Restart lifecycle. Finalise these contracts before one canonical joined writer/reader run with the actual verifier pinned in both stages. Retain named, artifact-scorable malformed/successor/false-return/content/state/restoration/retry and same-cardinality wrong-key controls; do not substitute harness crashes, collapsed duplicate maps or canonical-path copied-document rehashes for the named predicates. Full details and unchanged four acceptance groups are in the revised plan.
+
+After1884, finish/report even if partial or failed and request review. At10/10, close honestly and select a genuinely different useful outcome; no extension, renamed missing-edge task or weakened acceptance. Early review remains limited to the existing workflow conditions.
+
+## Limits and operational assessment
+
+PORT_ONLY calculated owner, not native actor/world-save/AI/GUI/equipment/trade/parity or an ending. No capacity denominator. No gameplay added by this review. Repeated subset/count predicates and incomplete structural/provenance joins are the demonstrated bottleneck; performance benefit is UNMEASURED. Prior/deferred verdicts stay unchanged. BACKGROUND ONLY; desktop terminally paused; STOP/pause/mode/owner/roles and standing authorization unchanged. No user-only prerequisite; optional UA-C023-ATTACH remains deferred, UA-OMO-VERSION fulfilled.
+
+## Materialisation and parent handoff
+
+Archive the verbatim r3 plan and corrected active REPORTS before replacement; preserve every start/report/body/correction, updating only REPORTS revision/review_baseline/N metadata. Revision disposition: reviews/archive/RE-C187/revision3-closure.json. Recovery: reviews/transitions/RE-C187-r3-to-r4.pre-revision.json. Ready receipt written last: reviews/transitions/RE-C187-r3-to-r4.json. No closed-cycle reporter inputs.
+
+Parent must independently verify specialist provenance; direct-launch records are NOT bridge receipts and this review does not attest role execution. After provenance acceptance and verify-revision, align STATE without editing history/lessons/accounting: retain Iteration1883, replace sole Current NEXT with RE-C187 r4/G3/N1 final joined-consumer acceptance, baseline1874/review1883, cycle9/10, interval0/1, next1884/review after1884. Then apply revise (NOT activate); existing pending review remains pending until parent applies it. No substantive work is authorized through an unresolved provenance, STOP, pause or ownership gate.
+
+Verification scope: read-only workflow status returned review_pending; selective retained-source inspection and archive/hash/preservation checks; required verify-revision command result returned separately. No product/verifier/mutation runs, tests/builds/game/debugger/desktop work, delegation, staging or commit. STATE/status/LOOP/RESULTS_RU/implementation/tests/evidence untouched.

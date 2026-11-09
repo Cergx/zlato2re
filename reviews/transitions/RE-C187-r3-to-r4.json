@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C187-r3-to-r4",
+  "cycle_id": "RE-C187",
+  "next_cycle": "RE-C187",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 3,
+  "next_revision": 4,
+  "baseline_iteration": 1874,
+  "old_review_baseline": 1880,
+  "review_baseline": 1883,
+  "old_review_budget": 3,
+  "review_budget": 1,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1875,
+    1876,
+    1877,
+    1878,
+    1879,
+    1880,
+    1881,
+    1882,
+    1883
+  ],
+  "cycle_started_iterations": 9,
+  "remaining_ceiling_starts": 1,
+  "next_iteration": 1884,
+  "review_after_iteration": 1884,
+  "review_path": "reviews/review-RE-C187-r3c.md",
+  "review_sha256": "ff8d66d6cc6c416013c3ba2a3955f6b2279a420585fd9a0ecfe1bee188b9f7aa",
+  "next_plan_sha256": "8efd93740bee4ac84c08945ce575830b7a91c533cf6f52643ef8de7bc5825917",
+  "global_plan_sha256": "e416b75c68ce46687436d5da6955b604012ab0ff1284efa952e7a24b867c5794",
+  "user_actions_sha256": "69d743bb7c478d32bc564e6dbe4742c54fb8bad5b1948951e6a3dd186f71ed51",
+  "reports_sha256": "dffa86dd29ab353f86cf79c0a35a86ad09491e82152c682681e9cfc1ab418b5d",
+  "disposition_path": "reviews/archive/RE-C187/revision3-closure.json",
+  "disposition_sha256": "a9f03b4d8521be2414e468fa006ac95d5b206a30387dc8cc7dd59614d6e4fe25",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C187/task-plan-r3.md",
+      "sha256": "7fb6ff8f7df352ea45c59bd1e6f7b769336b6142bfbddbb37b156bd85bf40d59"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C187/iteration-reports-before-r4.md",
+      "sha256": "b4de6481c6dd48501039b364feadc7365fa7f231bad5a498e3f6dd0b54566f4c"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C187/revision3-closure.json",
+      "sha256": "a9f03b4d8521be2414e468fa006ac95d5b206a30387dc8cc7dd59614d6e4fe25"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C187-r3-to-r4.pre-revision.json",
+  "recovery_sha256": "2a3fab417d5725e29c8b9ad6f071eb1a85566e9bf3459c8ed26a2f0e009c8e14",
+  "preservation_verification_path": "reviews/archive/RE-C187/reviewer-verification-r3c.json",
+  "preservation_verification_sha256": "bb7312205603d98a5b54bbe68d06d4fe6cd028e79b8c910cef41c03b33f4eb19",
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "provenance_note": "Parent must verify execution provenance separately; direct-launch evidence is not a bridge receipt. This ready receipt verifies revision artifacts, not specialist routing."
+}

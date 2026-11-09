@@ -1,18 +1,11 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C187",
+  "active_cycle": "RE-C188",
   "last_transition": {
-    "id": "RE-C187-r2-to-r3",
-    "receipt": "reviews/transitions/RE-C187-r2-to-r3.json",
-    "kind": "in_cycle_plan_revision",
-    "cycle_remains_open": true
+    "id": "RE-C187-r4-to-RE-C188",
+    "receipt": "reviews/transitions/RE-C187-r4-to-RE-C188.receipt.json"
   },
-  "review": {
-    "status": "pending",
-    "cycle_id": "RE-C187",
-    "reason": "RE-C187 r3 interval 3/3 spent (1881, 1882, 1883); cycle 9/10 with one ceiling start left, so the review must extend once more or close honestly",
-    "agent_id": null
-  },
+  "review": null,
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",
@@ -25,18 +18,18 @@
   ],
   "last_review": {
     "cycle_id": "RE-C187",
-    "revision": 2,
-    "review_path": "reviews/review-RE-C187-r2.md",
-    "receipt": "reviews/transitions/RE-C187-r2-to-r3.json",
-    "disposition": "reviews/archive/RE-C187/revision2-closure.json",
+    "revision": 3,
+    "review_path": "reviews/review-RE-C187-r3c.md",
+    "receipt": "reviews/transitions/RE-C187-r3-to-r4.json",
+    "disposition": "reviews/archive/RE-C187/revision3-closure.json",
     "status": "resolved",
     "resolved_by": "default",
-    "agent_id": null,
+    "agent_id": "direct-r3-complete",
     "decision": "revise_approach",
     "authorized": {
-      "revision": 3,
-      "review_budget": 3,
-      "review_baseline": 1880,
+      "revision": 4,
+      "review_budget": 1,
+      "review_baseline": 1883,
       "cycle_hard_max": 10,
       "starts_preserved": [
         1875,
@@ -44,7 +37,10 @@
         1877,
         1878,
         1879,
-        1880
+        1880,
+        1881,
+        1882,
+        1883
       ]
     }
   },

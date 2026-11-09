@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C187",
+  "review": "reviews/review-RE-C187-ceiling.md",
+  "recorded_utc": "2026-11-09T07:06:52.393338+00:00",
+  "recommended_outcome": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "cycle_closed": false,
+  "transition_status": "blocked_input_inconsistency",
+  "provenance": "direct-launch assignment; NOT a bridge receipt; no role-execution attestation",
+  "counted_iterations": 10,
+  "iteration_ids": [
+    1875,
+    1876,
+    1877,
+    1878,
+    1879,
+    1880,
+    1881,
+    1882,
+    1883,
+    1884
+  ],
+  "reported_iteration_ids": [
+    1875,
+    1876,
+    1877,
+    1878,
+    1879,
+    1880,
+    1881,
+    1882,
+    1883,
+    1884
+  ],
+  "hard_cycle_max": 10,
+  "new_substantive_starts": 0,
+  "blocking_inconsistency": {
+    "claimed": "The distinct reader installed owner is observed before auto-open.",
+    "claim_paths": [
+      "evidence/product-iteration-1884.json:32",
+      "runs/iteration1884-c187/iteration-report.md:5",
+      "runs/iteration1884-c187/verify.py:411-438"
+    ],
+    "observed": "The first model snapshot is recorded on the first stdin.readline, after run calls open and prints its page.",
+    "proof_path": "runs/iteration1884-c187/canonical/proof-reader.jsonl",
+    "first_boundary_line": 6,
+    "first_boundary_index": 1,
+    "first_boundary_command": "inventory",
+    "pid": 20836,
+    "resumed": true,
+    "delivery_active": true,
+    "delivery_generation": 1,
+    "published_is_none": false,
+    "view_kind": "placed_dialogue",
+    "reply_keys": [
+      7628,
+      7629,
+      7630
+    ],
+    "model_events_before_first_boundary": 0,
+    "observer_order": "observe_install.py:116-130 snapshots in readline; :202-206 merely passes wrapped stdin to original_run",
+    "consumer_order": "replay/placed_terminal.py:574-588 calls open, prints page, then calls stdin.readline",
+    "predicate_scope": "verify.py:415 selects rboundaries[0]; it has no pre-open event or publication-state predicate."
+  },
+  "retained_results_not_rerun": {
+    "canonical": {
+      "passed": 24,
+      "failures": 0
+    },
+    "mutations": {
+      "cases": 6,
+      "failure_counts": [
+        2,
+        2,
+        2,
+        3,
+        2,
+        1
+      ]
+    },
+    "contracts": {
+      "passed": 9,
+      "failures": 0
+    }
+  },
+  "input_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "8efd93740bee4ac84c08945ce575830b7a91c533cf6f52643ef8de7bc5825917",
+    "AUTONOMOUS_RE_REPORTS.md": "e2025c93fa6a21ef6caef091490385cc8102cdeaa6a0b4caa4a271de99c3eadd",
+    "AUTONOMOUS_RE_STATE.md": "bf425a2dfe8f9f674bccac6d7c5ac1e74461d335acec7697362b0b23b6593c2b",
+    "reviews/workflow-status.json": "834360ae38919c7dcb2a503adb835c89489bb944d14b86617657795d73fb14e1",
+    "evidence/product-iteration-1884.json": "092d96e9f4508b3c19796e8261bcc23a9a77a2f87eb7fc8859a654d77ed4ba02",
+    "runs/iteration1884-c187/iteration-report.md": "4ec1e87fe3eb30859693d571a3102e25926a786275b0580761c1c150f610b5f6",
+    "runs/iteration1884-c187/verify.py": "a8632b97990c4c7ae12ecae31fe2d3ee7e1e7088ba630bf4e43eaf0304d6e75d",
+    "runs/iteration1884-c187/observe/observe_install.py": "640e69025efcdc2eb25158161d880f652475fa622c8533aa302c9d3d13d7982e",
+    "replay/placed_terminal.py": "ff4a3d6e09e4768e02b0e0368210d91bb6720b956069e520165050b7b53d1022",
+    "runs/iteration1884-c187/canonical/proof-reader.jsonl": "d7de79205e7de25fc12c6c487d5773f0b1bf530359cc9684058e42378e6d3c45",
+    "runs/iteration1884-c187/canonical/reader.out": "ed4a38060c9efb8143f858fb9023987356159e0f335841722b2269f552170b04",
+    "runs/iteration1884-c187/canonical/verify.json": "c31f9a68164acf3cba3d7f2d1eb4486904ae5297e66cf74304a17eeb11c16c88"
+  },
+  "actions_withheld": [
+    "archive final cycle as closed",
+    "replace TASK_PLAN/GLOBAL_PLAN/USER_ACTIONS/history",
+    "reset REPORTS",
+    "write ready transition receipt",
+    "verify-transition without a ready receipt",
+    "activate",
+    "reporter dispatch"
+  ],
+  "parent_recovery": "Correct the factual before-auto-open claim using the retained post-open artifacts without a new RE start; preserve raw/canonical bytes and append an explicit REPORTS correction. Complete this same pending ceiling close through the owning specialist after corrected inputs. No extension at 10/10.",
+  "optimization": "UNMEASURED"
+}

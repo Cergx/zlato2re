@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C187",
+  "revision": 3,
+  "cycle_closed": false,
+  "revision_superseded": false,
+  "status": "input_inconsistency_review_pending",
+  "starts": [
+    1875,
+    1876,
+    1877,
+    1878,
+    1879,
+    1880,
+    1881,
+    1882,
+    1883
+  ],
+  "source_sha256": {
+    "reviews/assignment-RE-C187-r3.md": "fd3f0b49dadae4876a834ae480305ae319a848f46d2874b5f468bfdcc7f8ef36",
+    "AUTONOMOUS_RE_TASK_PLAN.md": "7fb6ff8f7df352ea45c59bd1e6f7b769336b6142bfbddbb37b156bd85bf40d59",
+    "AUTONOMOUS_RE_REPORTS.md": "94028f36643ef273a9c54f4c7c8f712e38202e458acaee90af9277148991cd49",
+    "reviews/workflow-status.json": "b9ed01daf55fa57b4894c50eadddb7c1549fe4eaabf16790552cfd24b2792540",
+    "evidence/product-iteration-1881.json": "9db2103c8f5c1ca969b4a00c38bae6be29407e32b9d0c153e1382b643b412600",
+    "evidence/product-iteration-1882.json": "94e8c964fca1943c5a554463f31a4c3d20f1dd97dc0804a06c433c0310498377",
+    "evidence/product-iteration-1883.json": "ec449c198cfb45c61c0714edd87f97607ba916ba32234337a88afd6859fbf4e1"
+  },
+  "archive_preimages": {
+    "task-plan-r3.md": "7fb6ff8f7df352ea45c59bd1e6f7b769336b6142bfbddbb37b156bd85bf40d59",
+    "iteration-reports-at-r3-review.md": "94028f36643ef273a9c54f4c7c8f712e38202e458acaee90af9277148991cd49"
+  },
+  "ready_receipt": null,
+  "reporter_input": null
+}

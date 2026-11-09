@@ -1,0 +1,256 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C187",
+  "final_revision": 4,
+  "status": "partial",
+  "decision": "close_partial",
+  "outcome": "Bounded live/restored Hero carried weight, whole-detail pre-resolve refusal/restoration/identical retry, Restart and authored resumed continuation supported; original zero-owner and finite-proof/structural acceptance incomplete at hard maximum. Corrected reader observation is post-auto-open only.",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1874,
+  "review_baseline": 1883,
+  "review_budget": 1,
+  "iteration_range": [
+    1875,
+    1884
+  ],
+  "cycle_started_iterations": 10,
+  "cycle_started_iteration_ids": [
+    1875,
+    1876,
+    1877,
+    1878,
+    1879,
+    1880,
+    1881,
+    1882,
+    1883,
+    1884
+  ],
+  "counted_iterations": 10,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1884
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 0,
+  "durable_starts": [
+    {
+      "iteration": 1875,
+      "iteration_id": "Iteration1875",
+      "cycle_id": "RE-C187",
+      "started_utc": "2026-11-08T10:28:03.807203+00:00"
+    },
+    {
+      "iteration": 1876,
+      "iteration_id": "Iteration1876",
+      "cycle_id": "RE-C187",
+      "started_utc": "2026-11-08T10:52:00.805914+00:00"
+    },
+    {
+      "iteration": 1877,
+      "iteration_id": "Iteration1877",
+      "cycle_id": "RE-C187",
+      "started_utc": "2026-11-08T11:05:53.771945+00:00"
+    },
+    {
+      "iteration": 1878,
+      "iteration_id": "Iteration1878",
+      "cycle_id": "RE-C187",
+      "started_utc": "2026-11-08T11:17:15.815383+00:00"
+    },
+    {
+      "iteration": 1879,
+      "iteration_id": "Iteration1879",
+      "cycle_id": "RE-C187",
+      "started_utc": "2026-11-08T11:30:29.768286+00:00"
+    },
+    {
+      "iteration": 1880,
+      "iteration_id": "Iteration1880",
+      "cycle_id": "RE-C187",
+      "started_utc": "2026-11-08T11:40:38.911700+00:00"
+    },
+    {
+      "iteration": 1881,
+      "iteration_id": "Iteration1881",
+      "cycle_id": "RE-C187",
+      "started_utc": "2026-11-09T02:51:25.524208+00:00"
+    },
+    {
+      "iteration": 1882,
+      "iteration_id": "Iteration1882",
+      "cycle_id": "RE-C187",
+      "started_utc": "2026-11-09T02:56:02.945762+00:00"
+    },
+    {
+      "iteration": 1883,
+      "iteration_id": "Iteration1883",
+      "cycle_id": "RE-C187",
+      "started_utc": "2026-11-09T03:02:21.870270+00:00"
+    },
+    {
+      "iteration": 1884,
+      "iteration_id": "Iteration1884",
+      "cycle_id": "RE-C187",
+      "started_utc": "2026-11-09T06:54:06.456611+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1875,
+      "iteration_id": "Iteration1875",
+      "cycle_id": "RE-C187",
+      "outcome": "completed",
+      "body_sha256": "86bea792614bfb6e2c0636328ea6590397953d3656365f243558efee8357c655"
+    },
+    {
+      "iteration": 1876,
+      "iteration_id": "Iteration1876",
+      "cycle_id": "RE-C187",
+      "outcome": "completed",
+      "body_sha256": "45a85c9f5659cdc84d42e01b9481ab7c49d75c67a271226ac8e4e3c14ba9e9c2"
+    },
+    {
+      "iteration": 1877,
+      "iteration_id": "Iteration1877",
+      "cycle_id": "RE-C187",
+      "outcome": "completed",
+      "body_sha256": "bd53ac6732c67f8f9e3039f9df01a34b8a3fcf7b209e3f99aa385e731e1413ad"
+    },
+    {
+      "iteration": 1878,
+      "iteration_id": "Iteration1878",
+      "cycle_id": "RE-C187",
+      "outcome": "completed",
+      "body_sha256": "c4b50c09f995a146af1cd97238f7d38617658d8746692c68abc0b41ae5815bf3"
+    },
+    {
+      "iteration": 1879,
+      "iteration_id": "Iteration1879",
+      "cycle_id": "RE-C187",
+      "outcome": "completed",
+      "body_sha256": "7756719c2cc6821640d16c618daf47cf4070264259e4d854a38e10c63236e622"
+    },
+    {
+      "iteration": 1880,
+      "iteration_id": "Iteration1880",
+      "cycle_id": "RE-C187",
+      "outcome": "completed",
+      "body_sha256": "c7424a3dd9320a7539050e3250eaedaf4948f62b87fb5296ce6528a0de5e8848"
+    },
+    {
+      "iteration": 1881,
+      "iteration_id": "Iteration1881",
+      "cycle_id": "RE-C187",
+      "outcome": "completed",
+      "body_sha256": "c011498e7f47e40051b37bb23d01091832690ab39b9e7b69c1a1b4c62cde9caa"
+    },
+    {
+      "iteration": 1882,
+      "iteration_id": "Iteration1882",
+      "cycle_id": "RE-C187",
+      "outcome": "completed",
+      "body_sha256": "1d8ee5589a053c924e7df5f8036abc8f88cee3d046305afdaffdf01aeec57593"
+    },
+    {
+      "iteration": 1883,
+      "iteration_id": "Iteration1883",
+      "cycle_id": "RE-C187",
+      "outcome": "completed",
+      "body_sha256": "883847476365aa38fa8c14ae2394549ae8449de59638e576165e1b6d6e9b79d7"
+    },
+    {
+      "iteration": 1884,
+      "iteration_id": "Iteration1884",
+      "cycle_id": "RE-C187",
+      "outcome": "completed",
+      "body_sha256": "74c0f3912d6b71514da1a35e32a8825f05fa4c5dd0d3db732f63acfb2d052372"
+    }
+  ],
+  "late_start_disclosures": [
+    1879,
+    1880
+  ],
+  "review_path": "reviews/review-RE-C187-ceiling-close.md",
+  "review_sha256": "e6dd3954cb062226f455dc79df09eb7224929e6e909b142e3038528dc7d98602",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C187/task-plan-r4.md",
+      "sha256": "8efd93740bee4ac84c08945ce575830b7a91c533cf6f52643ef8de7bc5825917"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C187/iteration-reports.md",
+      "sha256": "7ed0bb966ebdfdb7f4211f0a362669cdf48d4af07e0a411b3e9d82758fb32725"
+    }
+  ],
+  "reviewer_verification_path": "reviews/archive/RE-C187/reviewer-verification-ceiling-close.json",
+  "reviewer_verification_sha256": "f0c3a9bf55a92b1fdaf9009187decb46773bbf338e8c4adae5d6a8cb2531ae0b",
+  "prior_ceiling_review": "reviews/review-RE-C187-ceiling.md",
+  "original_acceptance_plan": "reviews/archive/RE-C187/task-plan-r1.md",
+  "remaining_original_requirements": [
+    "ordinary legitimate-zero-owner distinction",
+    "broader configured-save/unknown-to-zero/capacity negatives",
+    "all_pairs expected=None omits exact every-boundary paths",
+    "stable pin maps do not independently declare pin names",
+    "resolver_join None-default equality does not join effective/unset configuration/resources",
+    "writer_continuity commands[9] before guard"
+  ],
+  "corrected_reader_observation": {
+    "pid": 19580,
+    "exit": 0,
+    "pins": 45,
+    "watched_paths": 14,
+    "first_command": "inventory",
+    "first_boundary_delivery": {
+      "active": true,
+      "generation": 1
+    },
+    "first_boundary_published": [
+      7807,
+      [
+        7628,
+        7629,
+        7630
+      ]
+    ],
+    "resumed": true,
+    "pre_auto_open_installation_established": false
+  },
+  "retained_verification": {
+    "canonical_passed": 25,
+    "canonical_failures": 0,
+    "structural_controls": 9,
+    "named_mutations": 6,
+    "mutation_failure_counts": [
+      2,
+      2,
+      2,
+      3,
+      2,
+      1
+    ],
+    "verifier_sha256": "769fb01188f9bf196f47be3bf76ad9836f613323da9c4af0e47fbf0ba0fa007a",
+    "reviewer_reran_consumer": false
+  },
+  "successor": {
+    "cycle_id": "RE-C188",
+    "revision": 1,
+    "global_milestone": "G3",
+    "type": "packaged item labels in the executed non-Hero transfer ledger",
+    "baseline_iteration": 1884,
+    "review_baseline": 1884,
+    "N": 3,
+    "not_activated": true
+  },
+  "limits": [
+    "PORT_ONLY calculated owner; no native actor/world-save/GUI/AI/equipment/trade/commerce/ending parity",
+    "No gameplay added by1884 or this review",
+    "No C187 missing-edge continuation or acceptance promotion; prior verdicts preserved",
+    "Optimization UNMEASURED; desktop terminally paused; no user-only prerequisite"
+  ],
+  "recorded_utc": "2026-11-09T07:18:48.820286+00:00"
+}

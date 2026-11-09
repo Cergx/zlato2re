@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C187",
+  "kind": "offline ceiling-close preservation and corrected artifact audit",
+  "recorded_utc": "2026-11-09T07:18:48.805115+00:00",
+  "archive_preimages": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C187/task-plan-r4.md",
+      "sha256": "8efd93740bee4ac84c08945ce575830b7a91c533cf6f52643ef8de7bc5825917",
+      "bytes": 12268
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C187/iteration-reports.md",
+      "sha256": "7ed0bb966ebdfdb7f4211f0a362669cdf48d4af07e0a411b3e9d82758fb32725",
+      "bytes": 30307
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C187/global-plan-before-close.md",
+      "sha256": "e416b75c68ce46687436d5da6955b604012ab0ff1284efa952e7a24b867c5794",
+      "bytes": 27419
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C187/user-actions-before-close.md",
+      "sha256": "69d743bb7c478d32bc564e6dbe4742c54fb8bad5b1948951e6a3dd186f71ed51",
+      "bytes": 2156
+    }
+  ],
+  "durable_start_ids": [
+    1875,
+    1876,
+    1877,
+    1878,
+    1879,
+    1880,
+    1881,
+    1882,
+    1883,
+    1884
+  ],
+  "canonical_body_hashes_all_match": true,
+  "corrections_preserved": [
+    "1882/1883 pin/path counts",
+    "1884 post-auto-open reader boundary"
+  ],
+  "writer": {
+    "pid": 19692,
+    "exit": 0,
+    "pins": 45,
+    "watched_paths": 15
+  },
+  "reader": {
+    "pid": 19580,
+    "exit": 0,
+    "pins": 45,
+    "watched_paths": 14,
+    "first_command": "inventory",
+    "first_boundary_delivery": {
+      "active": true,
+      "generation": 1
+    },
+    "first_boundary_published": [
+      7807,
+      [
+        7628,
+        7629,
+        7630
+      ]
+    ],
+    "resumed": true,
+    "pre_auto_open_installation_established": false
+  },
+  "retained_canonical_score": {
+    "passed": 25,
+    "failures": 0
+  },
+  "verifier_sha256": "769fb01188f9bf196f47be3bf76ad9836f613323da9c4af0e47fbf0ba0fa007a",
+  "verifier_matches_both_manifests_and_both_pin_maps": true,
+  "retained_mutations": [
+    {
+      "name": "the_earned_amount_is_wrong",
+      "failures": [
+        "the_distinct_reader_installs_the_published_owner_at_the_first_command",
+        "the_document_and_every_declared_file_are_preserved"
+      ],
+      "restored_identical": true
+    },
+    {
+      "name": "an_owned_row_is_omitted",
+      "failures": [
+        "the_distinct_reader_installs_the_published_owner_at_the_first_command",
+        "the_document_and_every_declared_file_are_preserved"
+      ],
+      "restored_identical": true
+    },
+    {
+      "name": "a_same_size_substitute",
+      "failures": [
+        "the_distinct_reader_installs_the_published_owner_at_the_first_command",
+        "the_document_and_every_declared_file_are_preserved"
+      ],
+      "restored_identical": true
+    },
+    {
+      "name": "a_same_size_wrong_document_consumer_trial",
+      "failures": [
+        "the_reader_output_repeats_the_owner_and_executes_offered_7631",
+        "the_distinct_reader_installs_the_published_owner_at_the_first_command",
+        "the_document_and_every_declared_file_are_preserved"
+      ],
+      "restored_identical": true
+    },
+    {
+      "name": "a_read_mutates_state",
+      "failures": [
+        "every_writer_read_pair_is_identical_and_every_boundary_is_fresh",
+        "every_reader_read_pair_is_identical_and_every_boundary_is_fresh"
+      ],
+      "restored_identical": true
+    },
+    {
+      "name": "the_restoration_is_missing",
+      "failures": [
+        "the_reached_pre_resolve_fault_restores_the_real_resolver"
+      ],
+      "restored_identical": true
+    }
+  ],
+  "known_limits_not_repaired": [
+    "ordinary legitimate-zero-owner distinction",
+    "broader configured-save/unknown-to-zero/capacity negatives",
+    "all_pairs expected=None omits exact every-boundary paths",
+    "stable pin maps do not independently declare pin names",
+    "resolver_join None-default equality does not join effective/unset configuration/resources",
+    "writer_continuity commands[9] before guard"
+  ],
+  "verification_scope": "Retained artifacts and byte/hash/accounting preservation only; no consumer/test/build/research rerun. verify-transition is run after ready receipt creation; parent owns activation/provenance/reporting.",
+  "history_prior_bytes_preserved": true,
+  "optimization": "UNMEASURED"
+}

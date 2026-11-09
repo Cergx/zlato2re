@@ -1,0 +1,36 @@
+# RE-C187 ceiling review — input inconsistency stop
+
+**Outcome verdict: close_partial. acceptance_met:false; project_complete:false. Closure NOT materialised; cycle_closed:false.** RE-C187 r4/G3 remains pending at its hard maximum, ten COMPLETED starts1875–1884. No extension or new substantive start is permitted. The assignment explicitly requires stopping rather than closing on a genuinely inconsistent artifact; that exception applies below. This is not a product `close_blocked` verdict, a ready transition, or permission to continue RE.
+
+Read AGENTS.md and the full cycle workflow explicitly, STATE through NEXT, LOOP, active plans/reports/status, original r1 acceptance, r3c review, assigned1884 evidence/report, retained outputs, verifier/helpers/observer, mutation results and structural controls. Live status returned `review_pending`; the assignment reports the hard maximum reached. No substantive begin, product execution, test/build, desktop operation, delegation or git staging/commit.
+
+## Blocking claim/artifact inconsistency
+
+`evidence/product-iteration-1884.json:32` asserts `installed_owner_before_auto_open:true`; the iteration report repeats this, and verifier check `the_distinct_reader_installs_the_published_owner_before_auto_open` passes. The retained observer does not sample that phase:
+
+- `runs/iteration1884-c187/observe/observe_install.py:116–130` captures a model only in `_InputBoundary.readline`. Its `run` wrapper at202–206 merely passes this stream into the original consumer.
+- `replay/placed_terminal.py:574–588` calls `self.open()`, prints the opening page, then calls `stdin.readline()`.
+- `canonical/proof-reader.jsonl:6`, the FIRST model boundary, is command `inventory`, index1, PID20836. It already has `resumed:true`, a non-null publication, `view.kind:placed_dialogue`, replies[7628,7629,7630], and `delivery.active:true`, generation1. The five preceding events carry no model. `canonical/reader.out:13–20` likewise prints Page7807 before the first inventory refusal.
+- `verify.py:415` selects `rboundaries[0]`; it asserts rows/resumed/path/digests but neither identifies a pre-open sample nor checks the absence of a published page. Its check name overstates what its input observes.
+
+Thus the reader DOES carry the restored rows at its first **post-auto-open command boundary**. An independently observed passive installed state BEFORE auto-open is NOT retained by this run. Implementation ordering or a passing check name cannot substitute for that observation. This is a factual attribution inconsistency, not merely an unexercised zero-owner negative. Do not alter the raw proof to manufacture an earlier sample.
+
+Audit: `reviews/archive/RE-C187/reviewer-verification-ceiling.json` contains extracted timing facts and SHA-256 identities. The current verifier digest really is `a8632b97990c4c7ae12ecae31fe2d3ee7e1e7088ba630bf4e43eaf0304d6e75d`; no verifier-pin mismatch is alleged.
+
+## Real behavior and acceptance verdict
+
+Retained writer4552/reader20836 outputs support the bounded calculated PORT_ONLY product: commander7629 earns812/1000 and532/1; inventories publish both contributions0/20 and total20 native0.1kg units/2kg. One held writer shows no-owner → reward → repeated inventory → complete detail → second identical detail refusal without fragment → restored identical detail retry → inventory → Save → Restart → unavailable. The source edge is PRE-resolve, not consumed decode. A distinct reader shows restored owner content at the first post-open boundary, repeated inspection and offered7628 → page7631 with continued carry. No new gameplay was added by1884 or by this review; earlier product changes remain useful.
+
+Retained canonical results are24/24, structural controls9/9, six mutation failure lists2/2/2/3/2/1, not rerun here. Artifact-only amount/omission/substitution mutations are not consumer trials; the wrong-document case is the real separate-reader trial. These counts do not remove the timing inconsistency or certify untested original criteria.
+
+Original group1 is bounded-supported but incomplete: the ordinary joined route does not demonstrate legitimate-zero-owner versus absent-owner behavior. The1879 producer-bound test is useful intermediate evidence, not that ordinary joined consumer route. Group2 supports the exercised whole-detail preparation/refusal; broader configured-save ownership, unknown-to-zero and capacity negatives are not established by1884. Groups3/4 cannot be accepted wholesale from the24 passing names: `all_pairs` passes `expected=None` into `pair_identical`, so it compares recorded file maps without binding EVERY boundary to the independently expected path set; launcher pin equality is not an independent exact pin-name declaration; the resolver predicate compares absent `env_set` keys through None defaults rather than joining all effective/unset states to consumed configuration/resources. `writer_continuity` indexes `commands[9]` before its continuity guard. These are retained verifier limits, not allegations that its recorded24/24 count is fabricated. Full original acceptance is false regardless of the timing correction.
+
+No native actor/world-save/GUI/AI/equipment/trade/commerce/ending claim. No capacity denominator or native parity. Prior/deferred verdicts unchanged. Repeated incomplete observing predicates and attribution claims remain the demonstrated operational bottleneck; optimization UNMEASURED. No user-only prerequisite; UA-C023-ATTACH optional/deferred and UA-OMO-VERSION fulfilled. Mode/STOP/pause/owner/roles/standing authorization unchanged; desktop terminally paused.
+
+## Materialisation withheld and parent handoff
+
+Only this review and its audit are written. TASK_PLAN/GLOBAL_PLAN/USER_ACTIONS/history, active REPORTS and every start/report body/correction remain unchanged. No final-cycle archives/closure, successor plan, REPORTS reset, ready transition receipt, activation or reporter input is created. `verify-transition` was NOT run: there is no ready receipt to verify. This dispatch is direct-launch provenance, NOT a bridge receipt; parent must verify execution provenance separately.
+
+Parent factual recovery: retain Iteration1884, all ten starts/reports and canonical bytes; explicitly correct the unsupported pre-auto-open observation in parent-owned evidence and append a REPORTS correction rather than rewriting canonical bodies. Record only post-auto-open owner observation for1884. Do not rerun the consumer, fabricate missing evidence, add an eleventh start, or rename C187's missing edge. After corrected inputs, finish this same pending ceiling transition through its owner with honest `close_partial` and a genuinely different useful successor outcome; no renewed RE/review budget is granted here.
+
+Recommended sole STATE/NEXT alignment, by default only: **RE-C187 r4/G3 at10/10; ceiling review recommends close_partial but transition is blocked by the1884 pre-auto-open observation claim/artifact mismatch; correct scope from retained evidence and finish pending closure, no RE start.** Keep pending review and all safety/ownership/reporting gates. Closed cycle: none yet. Successor/type/baseline/N: not staged under the explicit inconsistency stop. Receipt and closed-cycle reporter input: none.

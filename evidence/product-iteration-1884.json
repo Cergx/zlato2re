@@ -1,0 +1,144 @@
+{
+  "iteration": 1884,
+  "cycle_id": "RE-C187",
+  "revision": 4,
+  "kind": "final joined writer/reader consumer acceptance with assertion-first contracts",
+  "recorded_utc": "2026-11-09T07:02:23+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1884
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [],
+    "note": "no product change: the held writer/reader consumer and the existing aggregate were reused; the new verifier and harness are project-local evidence"
+  },
+  "measured": {
+    "run_dir": "runs/iteration1884-c187",
+    "canonical": "runs/iteration1884-c187/canonical",
+    "writer": {
+      "pid": 19692,
+      "exit": 0,
+      "pins": 45,
+      "watched": 15,
+      "route": "inventory unavailable -> 7629/page8390 -> dismiss -> inventory x2 -> item 0 532 -> identical item fault/no fragment -> identical item retry -> inventory -> save 1583 bytes -> restart -> inventory unavailable"
+    },
+    "reader": {
+      "pid": 19580,
+      "exit": 0,
+      "pins": 45,
+      "watched": 14,
+      "distinct_process": true,
+      "installed_owner_at_first_command": true,
+      "first_boundary_post_auto_open": true,
+      "pre_auto_open_installation_established": false,
+      "resumed": true,
+      "offered_7628_to_page_7631": true
+    },
+    "document": {
+      "bytes": 1583,
+      "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+      "rows": [[812, 1000], [532, 1]],
+      "contributions": ["812 units=0", "532 units=20"],
+      "total": "20 native units (2 kg) from 2 owned record(s)"
+    },
+    "verifier": {
+      "path": "runs/iteration1884-c187/verify.py",
+      "sha256": "769fb01188f9bf196f47be3bf76ad9836f613323da9c4af0e47fbf0ba0fa007a",
+      "checks": 25,
+      "passed": 25,
+      "failures": 0,
+      "pinned_in_both_stage_manifests": true
+    },
+    "contracts": {
+      "probe": "runs/iteration1884-c187/contracts_probe.py",
+      "passed": 9,
+      "failures": 0,
+      "covers": ["missing row command", "non-mapping model", "non-boolean presence", "non-mapping container", "empty continuity", "missing JSON", "absent declared file", "malformed JSON", "false-return propagation"]
+    },
+    "mutations": {
+      "summary": "runs/iteration1884-c187/mutation-summary.json",
+      "all_bite": true,
+      "restored": true,
+      "cases": 6
+    },
+    "resolver": {
+      "ZLATO2RE_HOST_CONFIG": "unset: the project default resolver applies",
+      "ZLATO2RE_AUTHORITATIVE_ZLATO2": "unset: the project default resolver applies",
+      "ZLATO2RE_PAK_DATA_DIR": "unset: the project default resolver applies",
+      "joined_to_env_set": true
+    },
+    "failing_sink": {
+      "writer": "sink_ready with all seven bindings; guarded_entry_control identity_checked/raised; one guarded desktop_sink_attempt",
+      "reader": "sink_ready with all seven bindings; guarded_entry_control identity_checked/raised; one guarded desktop_sink_attempt"
+    }
+  },
+  "ablations": {
+    "the_earned_amount_is_wrong": {
+      "kind": "artifact",
+      "named_failures": ["the_distinct_reader_installs_the_published_owner_at_the_first_command", "the_document_and_every_declared_file_are_preserved"],
+      "bites": true
+    },
+    "an_owned_row_is_omitted": {
+      "kind": "artifact",
+      "named_failures": ["the_distinct_reader_installs_the_published_owner_at_the_first_command", "the_document_and_every_declared_file_are_preserved"],
+      "bites": true
+    },
+    "a_same_size_substitute": {
+      "kind": "artifact",
+      "named_failures": ["the_distinct_reader_installs_the_published_owner_at_the_first_command", "the_document_and_every_declared_file_are_preserved"],
+      "bites": true
+    },
+    "a_same_size_wrong_document_consumer_trial": {
+      "kind": "real distinct-reader consumer trial with a same-size wrong document",
+      "named_failures": ["the_reader_output_repeats_the_owner_and_executes_offered_7631", "the_distinct_reader_installs_the_published_owner_at_the_first_command", "the_document_and_every_declared_file_are_preserved"],
+      "bites": true
+    },
+    "a_read_mutates_state": {
+      "kind": "real writer/reader trial with a product mutation",
+      "named_failures": ["every_writer_read_pair_is_identical_and_every_boundary_is_fresh", "every_reader_read_pair_is_identical_and_every_boundary_is_fresh"],
+      "bites": true
+    },
+    "the_restoration_is_missing": {
+      "kind": "real writer/reader trial with the resolver restoration removed",
+      "named_failures": ["the_reached_pre_resolve_fault_restores_the_real_resolver"],
+      "bites": true
+    }
+  },
+  "self_corrections": [
+    {
+      "what": "the first per-boundary rehash treated a historical absence of owner.json as a current presence mismatch",
+      "why": "the document does not exist before the save, so each early boundary truthfully records present:false",
+      "fix": "historical absence is skipped; the final document bytes and the absent doc-A.json are asserted separately, and every present declared file is still rehashed at every boundary"
+    },
+    {
+      "what": "the continuity comparison used the literal command 'save' while the recorded command carries the path",
+      "why": "the script template substitutes the checkpoint path into the save line",
+      "fix": "the expected ninth line is built from the recorded save command"
+    },
+    {
+      "what": "the first verifier treated copied mutation directories as strict absolute-path populations",
+      "why": "a relocated artifact copy cannot satisfy the original run-directory path equality",
+      "fix": "mutations score with --relocated, which compares the population by basename and count; the canonical run remains strict"
+    },
+    {
+      "what": "the first verifier assumed reply> markers for writer inventory/detail blocks",
+      "why": "the writer emits inventory/detail on session> markers after the first reward page",
+      "fix": "segments are matched by the text after the marker, accepting reply> and session>"
+    },
+    {
+      "what": "the first report/evidence said the distinct reader installs the owner BEFORE auto-open",
+      "why": "the observer snapshots at the first input boundary; by then the terminal has already published the initial page (delivery.active true, generation 1, replies 7628/7629/7630)",
+      "fix": "the claim is corrected to installation at the first command with a post-auto-open boundary; the verifier now asserts that boundary state and the pre-auto-open claim is explicitly not established"
+    }
+  ],
+  "limits": [
+    "One writer/reader pair on one route (l10_1 commander 7629, owner 812/1000 + 532/1). PORT_ONLY calculated owner, not native actor or world-save parity.",
+    "Groups 1, 3 and 4 are supported for the exercised route and edges: visible row/contribution/total joins, every read/refusal pair, the reached detail fault with restoration and identical retry, distinct-reader installation/continuation, exact populations, resolver join and verifier pins.",
+    "Group 2 is supported for the exercised detail-preparation fault; the broader configured-save/unknown-to-zero/capacity negatives are not newly exercised here.",
+    "The first reader boundary is POST-auto-open: the owner is installed and resumed, but the initial page is already published (active delivery, generation 1, replies 7628/7629/7630). Pre-auto-open installation is NOT established; an earlier draft's claim was corrected after the independent ceiling review.",
+    "The legitimate-zero-owner versus absent-owner distinction in original group 1 is not newly exercised by this route.",
+    "Only the wrong-document case is a real same-cardinality consumer trial; the other document mutations are artifact predicates. No native actor/speaker, equipment, trade, capacity, GUI, AI, commerce or ending claim; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}
