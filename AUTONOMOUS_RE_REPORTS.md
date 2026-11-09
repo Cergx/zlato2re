@@ -129,3 +129,21 @@ Four of my first predicates were wrong (route list missing `quit`/`<end>`, fragm
 
 No product change, so the 157-test floor is unchanged and was not re-run. PORT_ONLY; desktop paused; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1882, "iteration_id": "Iteration1882", "cycle_id": "RE-C187", "started_utc": "2026-11-09T02:56:02.945762+00:00"} -->
+
+<!-- re-report {"iteration": 1882, "iteration_id": "Iteration1882", "cycle_id": "RE-C187", "outcome": "completed", "body_sha256": "1d8ee5589a053c924e7df5f8036abc8f88cee3d046305afdaffdf01aeec57593"} -->
+Iteration 1882 closes the r2 review's findings 2 and 3 on the observing contract itself.
+
+**The reader now declares what it is.** Its manifest carries `resources`, the `launcher` identity, and the `resolver` policy it actually injects; the launcher pin records either the executable digest or `executable_readable: false` with the named reason, because this launcher is a WindowsApps alias that cannot be opened. The policy predicate compares the recorded values against the child's own `env_set`, so a stage that reports a default while launching something else fails.
+
+**Its immediate map covers its sources.** The watched population is 15 entries — the consumed document, three packaged archives, ten save candidates and the selected save — deduplicated (the selected save is also a candidate) and equal to an independently constructed expectation. Before this iteration the reader watched only `owner.json`, which is exactly what the review called out.
+
+**The structural contracts are called, not merely defined.** `checks.continuity` now runs on the reader stage, so a dropped, duplicated or mis-ordered boundary fails by name; `shape_lists`/`required_mapping` validate row and field types before any dereference; every read pair resolves its successor through a guard.
+
+Verifier **22/22**, writer 60 pins / reader 60 pins, both stage pins matching the current verifier digest. Ablations: reader map omits the saves (1), omits the packs (1), resolver policy defaulted (1), a boundary loses its `command` (1, named), a boundary is duplicated (1, continuity). All five restore the tree.
+
+My slips: the first launcher pin crashed on the alias, the first resolver pin read the wrong environment, and the selected save padded the watched set with a duplicate — each fixed and recorded above.
+
+The writer route now saves the owner document before `restart`, so the same child still ends at `inventory unavailable` while the reader has real bytes to resume. No product change; PORT_ONLY; desktop paused; optimization UNMEASURED.
+<!-- /re-report -->

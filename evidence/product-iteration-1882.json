@@ -1,0 +1,108 @@
+{
+  "iteration": 1882,
+  "cycle_id": "RE-C187",
+  "revision": 3,
+  "kind": "the distinct reader declares and observes its own resources; structural contracts are called",
+  "recorded_utc": "2026-11-09T03:01:56+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1882
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [],
+    "note": "no product change: the r3 item is the observing contract itself"
+  },
+  "measured": {
+    "writer": {
+      "pid": 19204,
+      "pins": 45,
+      "watched": 12,
+      "route": "… → save owner.json → restart → inventory"
+    },
+    "reader": {
+      "pid": 8500,
+      "pins": 45,
+      "watched": 14,
+      "watched_names": [
+        "owner.json",
+        "items.pak",
+        "sdb.pak",
+        "scripts.pak",
+        "slot0.sav",
+        "slot1.sav",
+        "slot2.sav",
+        "slot3.sav",
+        "slot4.sav",
+        "slot5.sav",
+        "slot6.sav",
+        "slot7.sav",
+        "slot8.sav",
+        "slot9.sav"
+      ]
+    },
+    "reader_manifest": "now carries `resources`, `launcher` (executable path plus a digest or the named reason it cannot be hashed: this launcher is a WindowsApps alias that cannot be opened) and the `resolver` policy it actually injected, cross-checked against `env_set`",
+    "independent_populations": "the reader's declared set equals the independently constructed expectation: 3 packaged sources + 10 save candidates + the selected save + the consumed document, deduplicated, so duplicates cannot pad a population",
+    "continuity": "`checks.continuity` is now CALLED on the reader stage (the r2 review found it defined but never used), so a dropped, duplicated or mis-ordered boundary fails by name",
+    "shapes": "`checks.shape_lists`/`required_mapping` validate row and field types before any dereference, and every read pair resolves its successor through a guard",
+    "verifier": "22 checks passed, 0 failures",
+    "verifier_attribution": {
+      "current_verify_sha256": "15c4ed5733e6f3c176cefc1a3438f6794d7da130559e09c0b1e6c03f2fa82977",
+      "writer_pin_matches": true,
+      "reader_pin_matches": true
+    }
+  },
+  "ablations": {
+    "the_reader_map_omits_the_saves": {
+      "failures": 1,
+      "failed": [
+        "the_reader_declaration_includes_the_packaged_sources"
+      ]
+    },
+    "the_reader_map_omits_the_packs": {
+      "failures": 1,
+      "failed": [
+        "the_reader_declaration_includes_the_packaged_sources"
+      ]
+    },
+    "the_resolver_policy_is_defaulted": {
+      "failures": 1,
+      "failed": [
+        "the_reader_pins_its_launcher_and_resolver_policy"
+      ]
+    },
+    "a_boundary_loses_its_command": {
+      "failures": 1,
+      "failed": [
+        "the_reader_route_is_continuous_and_every_read_pair_is_identical"
+      ]
+    },
+    "a_boundary_is_duplicated": {
+      "failures": 1,
+      "failed": [
+        "the_reader_route_is_continuous_and_every_read_pair_is_identical"
+      ]
+    }
+  },
+  "self_corrections": [
+    {
+      "what": "the first launcher pin failed because `sys.executable` is a WindowsApps alias that cannot be opened",
+      "why": "hashing it raises OSError while the path itself is what the child actually runs",
+      "fix": "the pin records the path plus either the digest or `executable_readable: false` with the named reason"
+    },
+    {
+      "what": "the first `resolver` pin read the reader process environment, which does not contain the values it injects into the child",
+      "why": "the policy belongs to the child's environment, not the launcher's",
+      "fix": "the reader records the policy it injects and the predicate requires it to equal `env_set`"
+    },
+    {
+      "what": "`slot1.sav` appeared twice in the watched set (candidate and selected)",
+      "why": "the selected save is also a candidate",
+      "fix": "the population is deduplicated before it is declared and compared"
+    }
+  ],
+  "limits": [
+    "Reader route is the schema-3 resume; the writer now saves before `restart`. PORT_ONLY; no capacity, equipment, trade or native actor parity; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}
