@@ -1,0 +1,104 @@
+{
+  "iteration": 1883,
+  "cycle_id": "RE-C187",
+  "revision": 3,
+  "kind": "final connected acceptance for r3: byte preservation, substitution refutation and named mutations",
+  "recorded_utc": "2026-11-09T03:04:26+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1883
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [],
+    "note": "no product change: final acceptance of the r3 contract"
+  },
+  "measured": {
+    "writer": {
+      "pid": 12472,
+      "pins": 45,
+      "watched": 12
+    },
+    "reader": {
+      "pid": 16484,
+      "pins": 45,
+      "watched": 14
+    },
+    "document": {
+      "bytes": 1583,
+      "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+      "rows": [
+        [
+          812,
+          1000
+        ],
+        [
+          532,
+          1
+        ]
+      ]
+    },
+    "new_predicates": [
+      "the document bytes equal the bytes the writer PUBLISHED (digest and size)",
+      "the last boundary's appendix for the document equals the bytes on disk now",
+      "every declared file the boundary recorded is re-hashed NOW and must equal its published digest, and a path recorded as absent must still be absent — a same-size substitute cannot pass",
+      "declared population size equals the boundary population size"
+    ],
+    "verifier": "26 checks passed, 0 failures",
+    "verifier_attribution": {
+      "current_verify_sha256": "377031b29bce60ed9d3409e2fc4cc0eb9a86b59c53666a8a37edf0c469c7ee74",
+      "writer_pin_matches": true,
+      "reader_pin_matches": true
+    }
+  },
+  "ablations": {
+    "the_earned_amount_is_wrong": {
+      "failures": 3,
+      "failed": [
+        "the_document_holds_the_earned_rows_in_order",
+        "the_document_bytes_are_the_published_bytes",
+        "the_document_is_the_pinned_appendix_of_the_boundary"
+      ]
+    },
+    "an_owned_row_is_omitted": {
+      "failures": 3,
+      "failed": [
+        "the_document_holds_the_earned_rows_in_order",
+        "the_document_bytes_are_the_published_bytes",
+        "the_document_is_the_pinned_appendix_of_the_boundary"
+      ]
+    },
+    "a_same_size_substitute": {
+      "failures": 3,
+      "failed": [
+        "the_document_holds_the_earned_rows_in_order",
+        "the_document_bytes_are_the_published_bytes",
+        "the_document_is_the_pinned_appendix_of_the_boundary"
+      ]
+    },
+    "a_read_mutates_state": {
+      "failures": 2,
+      "failed": [
+        "every_read_pair_is_identical",
+        "the_reader_route_is_continuous_and_every_read_pair_is_identical"
+      ]
+    },
+    "the_restoration_is_missing": {
+      "failures": 1,
+      "failed": [
+        "the_fault_reached_the_second_detail_resolve"
+      ]
+    }
+  },
+  "self_corrections": [
+    {
+      "what": "the preservation predicates first compared against the pin map, which is keyed relative and carries logical document names, and then crashed on the legitimately absent `doc-A.json`",
+      "why": "pins key products relatively, boundaries key files absolutely, and one declared path is recorded as present:false",
+      "fix": "the predicates compare the published digest and boundary appendix and re-hash every declared path, honouring the present:false marker"
+    }
+  ],
+  "limits": [
+    "One writer/reader pair on one route; the substitutions are engineered documents, not native artifacts. PORT_ONLY; no capacity/equipment/trade/native actor parity; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}

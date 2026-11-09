@@ -7,7 +7,12 @@
     "kind": "in_cycle_plan_revision",
     "cycle_remains_open": true
   },
-  "review": null,
+  "review": {
+    "status": "pending",
+    "cycle_id": "RE-C187",
+    "reason": "RE-C187 r3 interval 3/3 spent (1881, 1882, 1883); cycle 9/10 with one ceiling start left, so the review must extend once more or close honestly",
+    "agent_id": null
+  },
   "unconfirmed_review_dispatches": [
     {
       "agent_id": "C059ScaleReview1250",

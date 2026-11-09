@@ -147,3 +147,19 @@ My slips: the first launcher pin crashed on the alias, the first resolver pin re
 
 The writer route now saves the owner document before `restart`, so the same child still ends at `inventory unavailable` while the reader has real bytes to resume. No product change; PORT_ONLY; desktop paused; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1883, "iteration_id": "Iteration1883", "cycle_id": "RE-C187", "started_utc": "2026-11-09T03:02:21.870270+00:00"} -->
+
+<!-- re-report {"iteration": 1883, "iteration_id": "Iteration1883", "cycle_id": "RE-C187", "outcome": "completed", "body_sha256": "883847476365aa38fa8c14ae2394549ae8449de59638e576165e1b6d6e9b79d7"} -->
+Iteration 1883 is the r3 final connected acceptance: the same writer/reader route, run once after the predicates were final, now proving byte preservation and refuting substitution.
+
+**New predicates (26/26).** The consumed document's bytes must equal the bytes the writer *published* (digest and size) and the last boundary's appendix for that path must equal what is on disk now. Every declared file the boundary recorded is re-hashed **at verification time** and must equal its published digest, and a path recorded as `present:false` must still be absent — so a same-size substitute cannot pass on size alone. The declared population size must equal the boundary population size.
+
+**Named mutations, each restoring the tree:** the earned amount wrong (3 — row order, published digest, boundary appendix), an owned row omitted (3), a **same-size** substitution of one stored amount (3), a read that mutates published state (2 — both stages' read pairs), and the observer raising **without** restoring the real resolver (1 — `restored_is_real` false, so the restoration cannot be claimed).
+
+Pins: 60 a side, and the verifier digest recorded in both stages equals the current file.
+
+My slips: the preservation predicates first compared against the pin map, which is keyed relatively and uses logical document names, and then failed on the legitimately absent `doc-A.json`; they now use the published digest, the boundary appendix and fresh re-hashes with the absence marker honoured.
+
+No product change; PORT_ONLY; desktop paused; optimization UNMEASURED. The r3 interval is now spent, so the review is due.
+<!-- /re-report -->
