@@ -1,0 +1,680 @@
+{
+  "schema": 1,
+  "kind": "read_only_strategic_artifact_audit",
+  "cycle_id": "RE-C187",
+  "revision": 2,
+  "recorded_utc": "2026-11-09T00:32:46.877873+00:00",
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "project_complete": false,
+  "accounting": {
+    "baseline_iteration": 1874,
+    "review_baseline": 1877,
+    "starts": [
+      1875,
+      1876,
+      1877,
+      1878,
+      1879,
+      1880
+    ],
+    "all_reported_completed": true,
+    "cycle_count": 6,
+    "hard_max": 10,
+    "proposed_revision": 3,
+    "proposed_review_baseline": 1880,
+    "proposed_N": 3,
+    "next_iteration": 1881,
+    "review_by": 1883,
+    "late_begin_disclosed": [
+      1879,
+      1880
+    ]
+  },
+  "stages": {
+    "1878": {
+      "writer": {
+        "pid": 17252,
+        "exit": 0,
+        "boundaries": [
+          [
+            1,
+            "inventory"
+          ],
+          [
+            2,
+            "7629"
+          ],
+          [
+            3,
+            "dismiss"
+          ],
+          [
+            4,
+            "inventory"
+          ],
+          [
+            5,
+            "inventory"
+          ],
+          [
+            6,
+            "save C:\\re\\zlato2re\\runs\\iteration1878-c187\\canonical\\owner.json"
+          ],
+          [
+            7,
+            "quit"
+          ],
+          [
+            8,
+            "<end>"
+          ]
+        ],
+        "pairs": [
+          {
+            "index": 1,
+            "command": "inventory",
+            "successor_index": 2,
+            "equal": true,
+            "sizes": [
+              31,
+              7,
+              12
+            ]
+          },
+          {
+            "index": 4,
+            "command": "inventory",
+            "successor_index": 5,
+            "equal": true,
+            "sizes": [
+              31,
+              7,
+              12
+            ]
+          },
+          {
+            "index": 5,
+            "command": "inventory",
+            "successor_index": 6,
+            "equal": true,
+            "sizes": [
+              31,
+              7,
+              12
+            ]
+          }
+        ],
+        "pins": 45,
+        "raw_equal": true,
+        "stamps": [
+          623650394650100,
+          623652460721300
+        ],
+        "hash_mismatches": [
+          {
+            "key": "replay/placed_terminal.py",
+            "recorded": "91f0ce8542984e0dd132a6d8a68672acce6a60393d2728866982d4b34f928873",
+            "current": "ff4a3d6e09e4768e02b0e0368210d91bb6720b956069e520165050b7b53d1022"
+          },
+          {
+            "key": "replay/inventory.py",
+            "recorded": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4",
+            "current": "71feb3455ab604f0f9015c0846e229da031018c7fe094601dc69058f2fdd5f10"
+          }
+        ],
+        "has_resources": true,
+        "effective_env": {
+          "ZLATO2RE_HOST_CONFIG": {
+            "value": null,
+            "state": "unset: the project default resolver applies",
+            "meaning": "points the configured-root resolver at a specific host config"
+          },
+          "ZLATO2RE_AUTHORITATIVE_ZLATO2": {
+            "value": null,
+            "state": "unset: the project default resolver applies",
+            "meaning": "overrides the authoritative game root used for saves"
+          },
+          "ZLATO2RE_PAK_DATA_DIR": {
+            "value": null,
+            "state": "unset: the project default resolver applies",
+            "meaning": "overrides the packaged data directory"
+          },
+          "ATOMIC_CONTROL_CASE": {
+            "value": null,
+            "state": "unset: the project default resolver applies",
+            "meaning": "arms the injected atomic-control case inside the writer"
+          },
+          "CLI_FILES": {
+            "value": null,
+            "state": "unset: the project default resolver applies",
+            "meaning": "records which CLI files the child actually opened"
+          }
+        },
+        "first_owner": null,
+        "sink_records": [
+          {
+            "bindings": {
+              "BlockInput": true,
+              "SendInput": true,
+              "SetCursorPos": true,
+              "SetForegroundWindow": true,
+              "SetWindowPos": true,
+              "keybd_event": true,
+              "mouse_event": true
+            },
+            "event": "sink_ready",
+            "guard_installed": true,
+            "guarded_count": 7,
+            "log": "C:\\re\\zlato2re\\runs\\iteration1878-c187\\canonical\\desktop.jsonl",
+            "pid": 17252,
+            "project_root": "C:\\re\\zlato2re"
+          }
+        ],
+        "fault_records": []
+      },
+      "reader": {
+        "pid": 22500,
+        "exit": 0,
+        "boundaries": [
+          [
+            1,
+            "inventory"
+          ],
+          [
+            2,
+            "inventory"
+          ],
+          [
+            3,
+            "item 0 532"
+          ],
+          [
+            4,
+            "item 0 532"
+          ],
+          [
+            5,
+            "7628"
+          ],
+          [
+            6,
+            "inventory"
+          ],
+          [
+            7,
+            "quit"
+          ],
+          [
+            8,
+            "<end>"
+          ]
+        ],
+        "pairs": [
+          {
+            "index": 1,
+            "command": "inventory",
+            "successor_index": 2,
+            "equal": true,
+            "sizes": [
+              31,
+              7,
+              1
+            ]
+          },
+          {
+            "index": 2,
+            "command": "inventory",
+            "successor_index": 3,
+            "equal": true,
+            "sizes": [
+              31,
+              7,
+              1
+            ]
+          },
+          {
+            "index": 3,
+            "command": "item 0 532",
+            "successor_index": 4,
+            "equal": true,
+            "sizes": [
+              31,
+              7,
+              1
+            ]
+          },
+          {
+            "index": 4,
+            "command": "item 0 532",
+            "successor_index": 5,
+            "equal": true,
+            "sizes": [
+              31,
+              7,
+              1
+            ]
+          },
+          {
+            "index": 6,
+            "command": "inventory",
+            "successor_index": 7,
+            "equal": true,
+            "sizes": [
+              31,
+              7,
+              1
+            ]
+          }
+        ],
+        "pins": 45,
+        "raw_equal": true,
+        "stamps": [
+          623652985439500,
+          623655206087300
+        ],
+        "hash_mismatches": [
+          {
+            "key": "replay/placed_terminal.py",
+            "recorded": "91f0ce8542984e0dd132a6d8a68672acce6a60393d2728866982d4b34f928873",
+            "current": "ff4a3d6e09e4768e02b0e0368210d91bb6720b956069e520165050b7b53d1022"
+          },
+          {
+            "key": "replay/inventory.py",
+            "recorded": "1a790ffe91f09ee0408d4178962a7adaee25790a6d5ffa3a7665fedcf91337e4",
+            "current": "71feb3455ab604f0f9015c0846e229da031018c7fe094601dc69058f2fdd5f10"
+          }
+        ],
+        "has_resources": false,
+        "effective_env": null,
+        "first_owner": {
+          "items": [
+            {
+              "amount": 1000,
+              "item_reference": 812,
+              "kind_u32": 18,
+              "raw_flags": 3221225472,
+              "stack_limit": 100000000,
+              "technical_name": "MON_1_0_1"
+            },
+            {
+              "amount": 1,
+              "item_reference": 532,
+              "kind_u32": 0,
+              "raw_flags": 132,
+              "stack_limit": 1,
+              "technical_name": "SWR_1_02_1"
+            }
+          ],
+          "person_name": "Hero",
+          "provenance": "calculated fresh Hero owner from scripts\\inventory\\hero_items.inv; PORT_ONLY seed=12345",
+          "rng_state_after_fill": 1255958651,
+          "world_level": 0
+        },
+        "sink_records": [
+          {
+            "bindings": {
+              "BlockInput": true,
+              "SendInput": true,
+              "SetCursorPos": true,
+              "SetForegroundWindow": true,
+              "SetWindowPos": true,
+              "keybd_event": true,
+              "mouse_event": true
+            },
+            "event": "sink_ready",
+            "guard_installed": true,
+            "guarded_count": 7,
+            "log": "C:\\re\\zlato2re\\runs\\iteration1878-c187\\canonical\\desktop-reader.jsonl",
+            "pid": 22500,
+            "project_root": "C:\\re\\zlato2re"
+          }
+        ],
+        "fault_records": [
+          {
+            "call": 1,
+            "event": "weight_fault",
+            "pid": 22500,
+            "restored_is_real": true,
+            "template_id": 812
+          }
+        ]
+      }
+    },
+    "1880": {
+      "writer": {
+        "pid": 17752,
+        "exit": 0,
+        "boundaries": [
+          [
+            1,
+            "inventory"
+          ],
+          [
+            2,
+            "7629"
+          ],
+          [
+            3,
+            "dismiss"
+          ],
+          [
+            4,
+            "inventory"
+          ],
+          [
+            5,
+            "inventory"
+          ],
+          [
+            6,
+            "save C:\\re\\zlato2re\\runs\\iteration1880-c187\\canonical\\owner.json"
+          ],
+          [
+            7,
+            "quit"
+          ],
+          [
+            8,
+            "<end>"
+          ]
+        ],
+        "pairs": [
+          {
+            "index": 1,
+            "command": "inventory",
+            "successor_index": 2,
+            "equal": true,
+            "sizes": [
+              31,
+              7,
+              12
+            ]
+          },
+          {
+            "index": 4,
+            "command": "inventory",
+            "successor_index": 5,
+            "equal": true,
+            "sizes": [
+              31,
+              7,
+              12
+            ]
+          },
+          {
+            "index": 5,
+            "command": "inventory",
+            "successor_index": 6,
+            "equal": true,
+            "sizes": [
+              31,
+              7,
+              12
+            ]
+          }
+        ],
+        "pins": 45,
+        "raw_equal": true,
+        "stamps": [
+          624607202818600,
+          624609688924100
+        ],
+        "hash_mismatches": [],
+        "has_resources": true,
+        "effective_env": {
+          "ZLATO2RE_HOST_CONFIG": {
+            "value": null,
+            "state": "unset: the project default resolver applies",
+            "meaning": "points the configured-root resolver at a specific host config"
+          },
+          "ZLATO2RE_AUTHORITATIVE_ZLATO2": {
+            "value": null,
+            "state": "unset: the project default resolver applies",
+            "meaning": "overrides the authoritative game root used for saves"
+          },
+          "ZLATO2RE_PAK_DATA_DIR": {
+            "value": null,
+            "state": "unset: the project default resolver applies",
+            "meaning": "overrides the packaged data directory"
+          },
+          "ATOMIC_CONTROL_CASE": {
+            "value": null,
+            "state": "unset: the project default resolver applies",
+            "meaning": "arms the injected atomic-control case inside the writer"
+          },
+          "CLI_FILES": {
+            "value": null,
+            "state": "unset: the project default resolver applies",
+            "meaning": "records which CLI files the child actually opened"
+          }
+        },
+        "first_owner": null,
+        "sink_records": [
+          {
+            "bindings": {
+              "BlockInput": true,
+              "SendInput": true,
+              "SetCursorPos": true,
+              "SetForegroundWindow": true,
+              "SetWindowPos": true,
+              "keybd_event": true,
+              "mouse_event": true
+            },
+            "event": "sink_ready",
+            "guard_installed": true,
+            "guarded_count": 7,
+            "log": "C:\\re\\zlato2re\\runs\\iteration1880-c187\\canonical\\desktop.jsonl",
+            "pid": 17752,
+            "project_root": "C:\\re\\zlato2re"
+          }
+        ],
+        "fault_records": []
+      },
+      "reader": {
+        "pid": 21324,
+        "exit": 0,
+        "boundaries": [
+          [
+            1,
+            "inventory"
+          ],
+          [
+            2,
+            "inventory"
+          ],
+          [
+            3,
+            "item 0 532"
+          ],
+          [
+            4,
+            "item 0 532"
+          ],
+          [
+            5,
+            "7628"
+          ],
+          [
+            6,
+            "inventory"
+          ],
+          [
+            7,
+            "quit"
+          ],
+          [
+            8,
+            "<end>"
+          ]
+        ],
+        "pairs": [
+          {
+            "index": 1,
+            "command": "inventory",
+            "successor_index": 2,
+            "equal": true,
+            "sizes": [
+              31,
+              7,
+              1
+            ]
+          },
+          {
+            "index": 2,
+            "command": "inventory",
+            "successor_index": 3,
+            "equal": true,
+            "sizes": [
+              31,
+              7,
+              1
+            ]
+          },
+          {
+            "index": 3,
+            "command": "item 0 532",
+            "successor_index": 4,
+            "equal": true,
+            "sizes": [
+              31,
+              7,
+              1
+            ]
+          },
+          {
+            "index": 4,
+            "command": "item 0 532",
+            "successor_index": 5,
+            "equal": true,
+            "sizes": [
+              31,
+              7,
+              1
+            ]
+          },
+          {
+            "index": 6,
+            "command": "inventory",
+            "successor_index": 7,
+            "equal": true,
+            "sizes": [
+              31,
+              7,
+              1
+            ]
+          }
+        ],
+        "pins": 45,
+        "raw_equal": true,
+        "stamps": [
+          624610291415400,
+          624612975205900
+        ],
+        "hash_mismatches": [],
+        "has_resources": false,
+        "effective_env": null,
+        "first_owner": {
+          "items": [
+            {
+              "amount": 1000,
+              "item_reference": 812,
+              "kind_u32": 18,
+              "raw_flags": 3221225472,
+              "stack_limit": 100000000,
+              "technical_name": "MON_1_0_1"
+            },
+            {
+              "amount": 1,
+              "item_reference": 532,
+              "kind_u32": 0,
+              "raw_flags": 132,
+              "stack_limit": 1,
+              "technical_name": "SWR_1_02_1"
+            }
+          ],
+          "person_name": "Hero",
+          "provenance": "calculated fresh Hero owner from scripts\\inventory\\hero_items.inv; PORT_ONLY seed=12345",
+          "rng_state_after_fill": 1255958651,
+          "world_level": 0
+        },
+        "sink_records": [
+          {
+            "bindings": {
+              "BlockInput": true,
+              "SendInput": true,
+              "SetCursorPos": true,
+              "SetForegroundWindow": true,
+              "SetWindowPos": true,
+              "keybd_event": true,
+              "mouse_event": true
+            },
+            "event": "sink_ready",
+            "guard_installed": true,
+            "guarded_count": 7,
+            "log": "C:\\re\\zlato2re\\runs\\iteration1880-c187\\canonical\\desktop-reader.jsonl",
+            "pid": 21324,
+            "project_root": "C:\\re\\zlato2re"
+          }
+        ],
+        "fault_records": [
+          {
+            "call": 1,
+            "event": "weight_fault",
+            "pid": 21324,
+            "restored_is_real": true,
+            "template_id": 812
+          }
+        ]
+      }
+    }
+  },
+  "verification_scope": "Parsed retained JSON/JSONL and compared actual current file digests; no product execution, tests, mutations or verifier rerun. Canonical outputs were not changed.",
+  "assignment_scope": "Decision-only review: assignment forbids plans and REPORTS edits. No ready revision receipt, status resolution, activation, reset or reporter.",
+  "source_hashes": {
+    "runs/iteration1878-c187/verify.py": "283a765e62a48d47331a40ef573584c5d1f9e8564b6870354769373627511ebb",
+    "runs/iteration1878-c187/checks.py": "526295f9d992434d81c7c51c53bfe0e84d7e11e8eb8127419e8020922aefec4c",
+    "runs/iteration1878-c187/pins.py": "69d98c36173b114559dba53b99bc8b5957776bcf44893a4b3d1475d6417d98f0",
+    "runs/iteration1878-c187/run.py": "5873a650439736e565605d32912c505eb39725843c16cf7c911a5da331253a1a",
+    "runs/iteration1878-c187/reader.py": "8b6657d633f359e4c14652f036ad80686e0db9c9b17ff321640b89c0fd4a885a",
+    "runs/iteration1878-c187/mutation-summary.json": "11d32a1a9c5b0409184cbbfc2488d83c2b173cc81e1b2b9fc3219b82374275de",
+    "runs/iteration1878-c187/canonical/manifest.json": "7992af76dfbe177ecde4ac5a1df076cb6eff93064f1a79664bf2091261640567",
+    "runs/iteration1878-c187/canonical/reader-manifest.json": "1d953a5249331b0a58d359e1001f667a0daeb4f551e9d6c250a45dee05f1d191",
+    "runs/iteration1878-c187/canonical/proof.jsonl": "dcb61433d83d71f240a661ffc3ba2ad4911ca44471920d4d71638165cfa76423",
+    "runs/iteration1878-c187/canonical/proof-reader.jsonl": "8161b419cd2c730f0d529db31a42704ceab535164023c51910ee2d6e81ec0fe9",
+    "runs/iteration1878-c187/canonical/verify.json": "363c2444bd474c16ac5a945c80227549a3ffe7bf6ad2fccd1f1cbe5564ddc3f8",
+    "runs/iteration1880-c187/verify.py": "d9b90eeb48fc23ff960fa31f398999dd3bc843238b3e300edd0b7a8373ad701c",
+    "runs/iteration1880-c187/checks.py": "526295f9d992434d81c7c51c53bfe0e84d7e11e8eb8127419e8020922aefec4c",
+    "runs/iteration1880-c187/pins.py": "69d98c36173b114559dba53b99bc8b5957776bcf44893a4b3d1475d6417d98f0",
+    "runs/iteration1880-c187/run.py": "5873a650439736e565605d32912c505eb39725843c16cf7c911a5da331253a1a",
+    "runs/iteration1880-c187/reader.py": "8b6657d633f359e4c14652f036ad80686e0db9c9b17ff321640b89c0fd4a885a",
+    "runs/iteration1880-c187/mutation-summary.json": "5b5bd8e87e5c3d29eb3a32a2bb81e8b30db77e2380b1203ae352c5820d90edaf",
+    "runs/iteration1880-c187/canonical/manifest.json": "586c60971fa3a79eea1ecb8af284dc4372a7741f48714d49b044dc83137c7c16",
+    "runs/iteration1880-c187/canonical/reader-manifest.json": "64d4dc7d9e5af7a70b45941d032de94ed9f299003ca6c858a616c6bd39577d70",
+    "runs/iteration1880-c187/canonical/proof.jsonl": "d7bbb94569d1e68a3a31b83f444acaad5f535d83b279e2ca171d9972542a0593",
+    "runs/iteration1880-c187/canonical/proof-reader.jsonl": "43b51d611ec3aa7d9ba97839745d9650d482cc80476c0720a895883a50102de5",
+    "runs/iteration1880-c187/canonical/verify.json": "9c0287b740657b92d7834265e418c9cbdd62bea112958b0ba8e7e4f7bbff3bd2"
+  },
+  "final_document": {
+    "bytes": 1583,
+    "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+  },
+  "mutation_exits": {
+    "the_money_stops_contributing_zero": {
+      "writer": 0,
+      "reader": 0
+    },
+    "a_share_is_dropped_from_the_shared_list": {
+      "writer": 1,
+      "reader": 1
+    },
+    "only_one_share_is_published": {
+      "writer": 0,
+      "reader": 0
+    },
+    "a_missing_weight_is_skipped": {
+      "writer": 0,
+      "reader": 1
+    }
+  }
+}

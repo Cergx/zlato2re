@@ -177,10 +177,22 @@ def main() -> int:
     # error reports the exact remaining window, and on 2026-11-08 Codex asked for
     # 3,738,167 ms. One attempt must be able to wait that out rather than failing
     # immediately and burning the run; maxRetries stays 1 so nothing loops.
+    # OMP_BRIDGE_MAX_DELAY_MS exists because that sleep is SILENT: five dispatches
+    # on 2026-11-08 waited 25-55 min inside it, emitted no event and were cut by the
+    # bridge cap, while the same prompt with maxRetries 0 answered 12 turns and 50
+    # tool calls. Set it small to make a transient error retry fast or surface.
+    max_delay_ms = os.environ.get("OMP_BRIDGE_MAX_DELAY_MS", "4200000")
+    # maxRetries 1 SILENTLY STALLS the CLI on this checkout: the same overlay with
+    # maxRetries 0 ran 17 turns and 67 tool calls while maxRetries 1 emitted no
+    # event for 25-55 min in six dispatches on 2026-11-08. Set
+    # OMP_BRIDGE_MAX_RETRIES=0 to make the run complete or fail visibly.
+    max_retries = os.environ.get("OMP_BRIDGE_MAX_RETRIES", "1")
     overlay.write_text(
         "find:\n  enabled: 'off'\nadvisor:\n  enabled: false\n"
         "prewalk:\n  enabled: false\n  auto: 'off'\n"
-        "retry:\n  modelFallback: false\n  maxRetries: 1\n  maxDelayMs: 4200000\n"
+        "retry:\n  modelFallback: false\n"
+        f"  maxRetries: {int(max_retries)}\n"
+        f"  maxDelayMs: {int(max_delay_ms)}\n"
         "autolearn:\n  enabled: false\n", encoding="utf-8")
     prompt = (
         "You are executing the exact existing project specialist definition below, as the specialist itself. "

@@ -1,0 +1,113 @@
+<!-- re-reports {"cycle_id":"RE-C187","revision":2,"review_baseline":1877,"N":3} -->
+
+# Active autonomous RE iteration reports
+
+RE-C187r2/G3/N3 — SAME live earned/restored Hero carried-weight outcome. Baseline1874/review1877; all THREE COMPLETED1875–1877 starts/reports below preserved verbatim, cycle3/10. After authentic strategist bridge and verify-revision/revise: interval0/3, next1878/review by1880. N is a maximum, not a quota; seven ceiling starts remain. No close, reset or reporter.
+
+C186 genuinely CLOSED PARTIAL finalr6 at10/10: allTEN1865–1874 starts/reports preserved VERBATIM in reviews/archive/RE-C186/iteration-reports.md; nine COMPLETED,1870 PARTIAL; final interval1/1. Original groups1/3 bounded supported,2/4 partial. Review reviews/review-RE-C186-r6.md and audit/closure/reporter-inputs under that archive retain guard/predicate/identity/mutation corrections. Retained59/59 does not establish full acceptance. No C186 envelope finalizer, renamed missing-edge task or deferred-verdict promotion under C187.
+
+R1 review `reviews/review-RE-C187-r1.md` supports the bounded20-unit product/source-publication fixes; original groups3/4 partial (no same-detail retry, incomplete reader populations, canonical/current verifier mismatch, structural predicates). Verbatim r1 preimages/audit/revision disposition: `reviews/archive/RE-C187/`. Ready `reviews/transitions/RE-C187-r1-to-r2.json` requires parent authentic bridge verification, verify-revision, compact factual STATE/NEXT alignment and revise. Do not activate/verify-transition/reset/dispatch reporter. No substantive start during review/setup; preserve all canonical bodies and corrections below.
+
+BACKGROUND ONLY; desktop terminally paused. No Tk/Tcl/game/DXWnd/focus/input/capture/native-memory/debugger/audio/retry/new driver. Mode/STOP/pause/owner/roles/standing authorization unchanged; only operator clears STOP. PORT_ONLY, not native world-save/AI/GUI/commerce/parity; whole project incomplete; optimization UNMEASURED. No user-only prerequisite; UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled.
+
+<!-- re-start {"iteration": 1875, "iteration_id": "Iteration1875", "cycle_id": "RE-C187", "started_utc": "2026-11-08T10:28:03.807203+00:00"} -->
+
+<!-- re-report {"iteration": 1875, "iteration_id": "Iteration1875", "cycle_id": "RE-C187", "outcome": "completed", "body_sha256": "86bea792614bfb6e2c0636328ea6590397953d3656365f243558efee8357c655"} -->
+Iteration 1875 gives the ordinary placed terminal a calculated carried total for the LIVE owner.
+
+**Input provenance, established before publishing anything.** The authored commander reply `7629` at `l10_1 (210,125)` earns the money and the sword together: `(812, 1000)` and `(532, 1)`. Their exact packaged records are `items\data\812.itm` (sha256 `d831bb24…`, embedded id 812, stat tail weight **0**) and `items\data\532.itm` (sha256 `f8820f88…`, embedded id 532, stat tail weight **20** native units). I pinned 532 by digest in `_SUPPORTED_WEIGHT_SOURCE_SHA256`, so the rewarded record's weight is bound to an exact source rather than parsed loosely.
+
+**The consumer.** `inventory` now assembles its whole block — rows, then `carried total: 20 native units (2 kg) from 2 owned record(s)` — before printing, and the total comes from the existing `inventory.carried_weight` aggregate (packaged weight per unit times the record's amount). `item 0 532` additionally shows that row's own `packaged_weight` and its source member. An absent owner still says explicitly `Inventory unavailable` rather than zero; a resolved zero stays zero.
+
+**Regressions, each with a bite.** The live total appears only after the reward and repeats identically; widening the same owner type to a three-unit sword changes the total to 60 units (so it follows amounts, not a constant or a saved count); a monkeypatched missing weight source prints `Refused: inventory source read failed` and **no** header, rows or total; the detail shows 20 units per unit from `items\data\532.itm`. Red-green: removing the total yields 2 failures, and printing the header before resolving the total yields 1 — the partial-publication case.
+
+Help text and `replay/README.md` state the new readout, its unit and that no capacity denominator is introduced. Desktop paused; PORT_ONLY; optimisation unmeasured.
+
+Suite after the fix: **154 OK in 363.53 s** (the only failure in the first run was my own over-broad assertion:
+the help banner now legitimately contains the words "carried total", so the partial-publication test targets the
+readout line instead).
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1876, "iteration_id": "Iteration1876", "cycle_id": "RE-C187", "started_utc": "2026-11-08T10:52:00.805914+00:00"} -->
+
+<!-- re-report {"iteration": 1876, "iteration_id": "Iteration1876", "cycle_id": "RE-C187", "outcome": "completed", "body_sha256": "45a85c9f5659cdc84d42e01b9481ab7c49d75c67a271226ac8e4e3c14ba9e9c2"} -->
+Iteration 1876 proves the carried total's lifecycle in one held ordinary CLI child, and finds a real defect on the way.
+
+**The defect.** `print_item_detail` printed `Item: kind=… ` and `technical_name:` and only then resolved the packaged weight, so the injected source fault left a **published fragment** behind the refusal. It now resolves the name, description and weight first and prints the block once; a unit test (`test_item_detail_publishes_no_fragment_when_the_weight_source_fails`) pins that no `Item:` or `packaged_weight:` line appears when the source fails, and that the next read is normal.
+
+**The lifecycle, measured in one process.** `inventory` before the reward says `Inventory unavailable` (never zero); the authored `7629` earns `(812, 1000)` and `(532, 1)`; `inventory` prints `carried total: 20 native units (2 kg)`; the armed fault at weight-resolve call 3 refuses `item 0 532` with **no** detail fragment; `inventory` prints the same total again; `restart` drops the owner through the supported lifecycle step, and the last read is unavailable again. Exactly two readouts carry a total, two say unavailable, and one refusal occurs.
+
+**The total is recomputed, not matched.** The verifier rebuilds the expected units from the model's owner rows through `item_catalog.resolve_item_weight` and requires the printed line to carry that number — so a wrong constant fails even though a string match would pass. Ablations: wrong constant 3, detail printing before resolving 1, fault never firing 2, `restart` dropped 3 (named), and a toggling read mutation 1 (the repeat-identity pair). All restored byte-identically.
+
+**My slips this start**: the first partial-publication assertion was polluted by the banner echoing argv (a sibling test id contains the bare token), a dropped `restart` crashed the verifier until I named it, and my first read-mutation was idempotent so the pair matched.
+
+Suite **155 OK in 365.50 s**. PORT_ONLY; desktop paused; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1877, "iteration_id": "Iteration1877", "cycle_id": "RE-C187", "started_utc": "2026-11-08T11:05:53.771945+00:00"} -->
+
+<!-- re-report {"iteration": 1877, "iteration_id": "Iteration1877", "cycle_id": "RE-C187", "outcome": "completed", "body_sha256": "bd53ac6732c67f8f9e3039f9df01a34b8a3fcf7b209e3f99aa385e731e1413ad"} -->
+Iteration 1877 consumes the earned owner bytes in a DISTINCT ordinary process.
+
+**The bytes.** The writer earns the commander reward through the authored `7629` and saves the supported owner checkpoint: `owner.json`, schema 3, profile `calculated-placed-hero-owner-closed-progress-v1`, 1583 bytes, whose owner rows are exactly `(812, 1000)` and `(532, 1)`. Its digest is published in the writer manifest, so the reader's consumed file is the writer's file.
+
+**The resumed consumer.** A distinct child starts with `--resume-checkpoint` on those bytes; its **first** boundary already holds the consumed owner rows, so the state comes from the document and not from a page. Both `inventory` readouts print `carried total: 20 native units (2 kg)`, and the verifier recomputes that number from the consumed rows through `item_catalog.resolve_item_weight` rather than matching a string. The offered authored continuation `7628` reaches page 7631 and leaves the carried rows unchanged. Verifier **13/13**, writer pid 10748 and reader pid 18832.
+
+**Content witnesses.** A document row rewritten to reference 1019 is **refused by the consumer** (`owner item technical name is unsupported`, exit 2); dropping the earned sword row or doubling its amount leaves valid-looking documents that the five named content predicates catch — document rows vs the earned set, resumed owner vs the consumed rows, and the recomputed total.
+
+**My slips this start**, recorded: the reader launcher first overwrote the writer's artifacts (shared filenames), the writer manifest published no checkpoint digest, and two vacuous predicates (`or True`, `or … is not None`) slipped into my first verifier draft — the very class the C186 review named — and were removed before the canonical run.
+
+No product change. PORT_ONLY; desktop paused; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1878, "iteration_id": "Iteration1878", "cycle_id": "RE-C187", "started_utc": "2026-11-08T11:17:15.815383+00:00"} -->
+
+<!-- re-report {"iteration": 1878, "iteration_id": "Iteration1878", "cycle_id": "RE-C187", "outcome": "completed", "body_sha256": "c4b50c09f995a146af1cd97238f7d38617658d8746692c68abc0b41ae5815bf3"} -->
+Iteration 1878 answers the r1 review's three findings on one connected proof.
+
+**Same-action recovery.** The reader's first `inventory` faults inside the packaged-weight resolve (call 1, binding restored before the raise, state unchanged, no total printed) and the **second `inventory` — the same action — succeeds** and prints `carried total: 20 native units (2 kg)`. The claim is scoped honestly: this is a reached **pre-resolve** edge, not a consumed decode, because the wrapper restores without calling the real resolver.
+
+**Every read pair.** Both stages now compare **every** read boundary pair key by key across the 31-field model, the seven receiver identities and the path-keyed files — the writer's two inventories, the reader's two inventories and two identical detail reads, and the final read — with a named successor guard so a missing boundary fails as `read pair N` instead of crashing.
+
+**The reader's own identity.** `reader.py` now snapshots with its own resources (4 packaged members, 11 save entries) and is itself in the pinned harness set (8 entries); the two exact `.itm` records (532 `f8820f88…`, 812 `d831bb24…`) are pinned from the pack in both stages. Owner rows are compared as an **ordered list** of `(reference, amount)` pairs, so multiplicity is preserved, and the recorded `verify.py` digest matches the current file in both stages.
+
+Verifier **15/15**. Ablations, each run inside its own mutation window: fault never fires 3, a read that mutates state 2 (both stages' pairs), reader pins without resources 2, a missing read successor 2 (named), a doubled document amount 5.
+
+**My slips**: my ablation runner restored each mutation *before* running it, so the first four measured the pristine tree (both stages now run inside the window); and the copied manifests declare canonical paths, so the expectation now takes the declared local documents by basename while the external set stays exact.
+
+PORT_ONLY; desktop paused; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1879, "iteration_id": "Iteration1879", "cycle_id": "RE-C187", "started_utc": "2026-11-08T11:30:29.768286+00:00"} -->
+
+<!-- re-report {"iteration": 1879, "iteration_id": "Iteration1879", "cycle_id": "RE-C187", "outcome": "completed", "body_sha256": "7756719c2cc6821640d16c618daf47cf4070264259e4d854a38e10c63236e622"} -->
+**Accounting note.** The durable `begin` for 1879 was recorded **after** its work: I measured the zero, added the test, ran the suite and wrote the boundary before opening the start, and the protocol refused the finish until the start existed. The start is recorded now and the iteration is counted normally; no earlier row was rewritten and the work is not renumbered.
+
+Iteration 1879 measures the legitimate zero the review said was missing, and states where it can and cannot be reached.
+
+**The zero is source-backed.** `inventory.initialize_fresh_hero_inventory(scripts, sdb, items, world_level=0, rng_seed=1)` — the real fresh-Hero producer — yields exactly `(812, 1000)` money, and `inventory.carried_weight` returns **0 native units (0.0 kg)** because the money's packaged weight resolves to zero. Adding the Kotar one-unit bracelet through the same aggregate gives **1 unit (0.1 kg)**, the retained native panel's own `Вес 0.1`. Both numbers come from the recovered rule, so zero is a measurement, not an absence.
+
+**The consumer keeps the two states apart.** The new test binds that producer's owner to the terminal and asserts `carried total: 0 native units (0 kg) from 1 owned record(s)`, then `1 native units (0.1 kg)` after the bracelet, while the absent-owner case still prints `Inventory unavailable`.
+
+**The boundary, stated rather than papered over.** No ordinary *placed-terminal* route yields a money-only owner: `l1_3` never initialises the fresh Hero (probed before and after `open`), and `l10_1`'s only owner-producing route always grants the 20-unit sword with the money. The legitimate zero is therefore reachable there only through a restored or producer-built owner — which is exactly how it is now measured, instead of a fabricated record set.
+
+Suite **156 OK in 364.56 s**. PORT_ONLY; desktop paused; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1880, "iteration_id": "Iteration1880", "cycle_id": "RE-C187", "started_utc": "2026-11-08T11:40:38.911700+00:00"} -->
+
+<!-- re-report {"iteration": 1880, "iteration_id": "Iteration1880", "cycle_id": "RE-C187", "outcome": "completed", "body_sha256": "c7424a3dd9320a7539050e3250eaedaf4948f62b87fb5296ce6528a0de5e8848"} -->
+**Accounting note.** The durable `begin` for 1880 was recorded **after** its work, in the same way as 1879: the product change, the connected proof, the ablations and the suite all ran before the start existed, and the protocol refused the finish until it did. The start is recorded now, the iteration is counted normally, no earlier row was rewritten, and the interval is 3/3 — the review is due.
+
+Iteration 1880 makes the published carried total auditable, record by record.
+
+**One rule, one list.** `inventory.carried_weight` is now literally `sum(inventory.carried_weights(...))`, so the total and its parts cannot drift apart, and the placed terminal publishes one `contribution: kind=<k> reference=<r> amount=<n> units=<u>` line per owned record in the owner's order. On the authored reward route the readout shows `812 units=0` (the money) and `532 units=20` (the sword) under `carried total: 20 native units (2 kg)`; on the money-only producer-built owner it shows `812 units=0` under a legitimate `0`. A missing or corrupt weight source still refuses the whole block, so neither a partial total nor a partial share list is published.
+
+**Proof.** The connected route (writer at `l10_1`, distinct resuming reader with the same-action fault) now also asserts, in **both** stages, that **every** published total re-adds from the shares printed under it, that the money contributes zero on every read, that the sword contributes twenty on every read, and that each read publishes exactly one share per owned record — multiplicity preserved, not collapsed to a set. Verifier **23/23** (writer 17752, reader 21324, 45 pins a side, the recorded verifier digest matches the current file in both stages). Ablations: money stops resolving to zero 3; a share dropped from the shared list 6 (the run then refuses, so the failure shows downstream rather than at the sum predicate); only one share published 6; a missing weight silently skipped 5.
+
+**My slip this iteration:** my first share-sum predicate contained a vacuous `... or True` disjunction, and my first "share published without the total" ablation targeted `inventory.carried_weight`, which the placed terminal no longer calls, so it reported a clean pass against a route it never touched. Both were caught and fixed before the recorded run; the ablation now targets the shared list the terminal actually consumes.
+
+I also considered publishing the native capacity denominator (`20*Strength + 20*Agility + base`): while `hero_effective` recovers the strength and constitution accessors, its own notes say the game's Ловкость is a *different* field from the one it models, so wiring that formula now would guess at the attribute mapping. The readout keeps saying `no capacity denominator` rather than inventing one.
+
+Suite **157 OK in 388.02 s**.
+<!-- /re-report -->

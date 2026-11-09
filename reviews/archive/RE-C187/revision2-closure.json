@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C187",
+  "revision": 2,
+  "cycle_closed": false,
+  "recorded_utc": "2026-11-09T02:17:23+00:00",
+  "decision": "revise_approach",
+  "review_path": "reviews/review-RE-C187-r2.md",
+  "review_sha256": "e7af6beaf3f56d5f6c994f2ab294c0f1af64860fcf4188aa1361dc1321911128",
+  "audit_path": "reviews/audit-RE-C187-r2.json",
+  "audit_sha256": "cd347738e5418ada32573110acc446581668590f6e990d05b5824515dc3f865a",
+  "preserved_iterations": [
+    1875,
+    1876,
+    1877,
+    1878,
+    1879,
+    1880
+  ],
+  "interval_spent": [
+    1878,
+    1879,
+    1880
+  ],
+  "cycle_started_iterations": 6,
+  "cycle_hard_max": 10,
+  "summary": "The r2 interval is spent and the review keeps the cycle open with r3/G3/N3 at review baseline 1880. Findings carried into r3: (1) the ORIGINAL live detail-recovery/lifecycle contract was replaced, not completed - no identical `item 0 532` retry in one child and no restart-to-unavailable; (2) reader resources are pinned but not independently joined into its manifest or the immediate maps; (3) continuity is defined but never called, shapes are validated as syntax only and successors are accessed before guards.",
+  "materialisation": {
+    "authored_by": "default under explicit operator authorisation, 2026-11-09",
+    "why": "two bounded re-strategist dispatches after the review could not complete: the review dispatch was cut by the bridge cap after writing the review and its audit, and the materialisation dispatch produced no event and no file in 55 minutes. The DECISION here is entirely the reviewer's; only the owner-file paperwork was completed by default.",
+    "evidence": "runs/opencode-migration/re-strategist-review-blocker.json"
+  }
+}
