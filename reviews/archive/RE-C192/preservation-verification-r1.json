@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C192",
+  "recorded_utc": "2026-11-10T22:18:53.045803+00:00",
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "preserved_iterations": [
+    1894,
+    1895,
+    1896
+  ],
+  "canonical_start_report_suffix_byte_identical": true,
+  "original_acceptance_verbatim": true,
+  "history_prior_bytes_unchanged": true,
+  "prior_global_verdicts_unchanged": true,
+  "archives_byte_identical": true,
+  "untouched_owner_files": {
+    "AUTONOMOUS_RE_STATE.md": "786e101729b718ee80ee66405a6318e533d9a242a9d0975bfec0f474726d4027",
+    "reviews/workflow-status.json": "76f220d1299476c96f5985bad0db95551275a67cc214173b7d09c9745cd7fced",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "19828020558942d31d5ae748bb4ec2d880ec0907bdce3c6dbd9b0214bdde1b39"
+  },
+  "canonical_source_record_pins_unchanged": {
+    "runs/iteration1895-c192/lifecycle.py": "6ae9494965b6bcbe098b2b1800df918253454ef1539385a8c1a3a674458bcbbc",
+    "runs/iteration1895-c192/child.py": "7c57e4ebf573ec7885f27bf107c6807d2dd6259cf82812ebdb0fc133a8ef2fa7",
+    "runs/iteration1895-c192/ordinary/child-observations.json": "60b8730a9306c25581a4f11988ea0b3eed0782cd26c90a383179e969949c2d76",
+    "runs/iteration1895-c192/lifecycle-summary.json": "c54b4613664841cfe1002f34b879a3aca9fe4107f10ddbd74f5441c0fd7f86b1",
+    "runs/iteration1896-c192/recovery.py": "4f922c0c8cc13824a3a2338fa3660884a844be17e0f5afe30a070edf7b0a7a87",
+    "runs/iteration1896-c192/load_fault.py": "38b26937156f40c5ebe3a0a43797b0ed5fea5f36280aab25d386e58d8803f53c",
+    "runs/iteration1896-c192/fresh_observer.py": "8423f5b9fe52dbee1d6caf1893822b7917b0893c77ba46d6325844e0aedbb065",
+    "runs/iteration1896-c192/ordinary/load-observations.json": "6185e3f098738cc1aa9bf96913b62101a7ea1beefd4a2824ab3383448234ed09",
+    "runs/iteration1896-c192/ordinary/passive.json": "9560db3ed3cad9f723d569979ebb92957facce03ffcac3218b01be5ecaf49d7a",
+    "replay/placed_checkpoint.py": "1d05fc7f6dd7681e5cb6524d864f29253d5382bf8b3951cb201c1744523a3914",
+    "replay/placed_session.py": "f6cc0907a66c3f6e01b244cb1afebe80edfa5851d6245c213324d169924cd54b"
+  },
+  "reviewer_audit_path": "reviews/archive/RE-C192/reviewer-verification-r1.json",
+  "reviewer_audit_sha256": "edd3fdef2aa783bf9d2818079aa29b1b566ed0ad861b2bbfe3c140d0bc9b806f",
+  "report_reset": false,
+  "reporter_required": false
+}

@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C192","revision":1,"review_baseline":1893,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C192","revision":2,"review_baseline":1896,"N":3} -->
 
 # Active autonomous RE iteration reports
 
@@ -7,6 +7,8 @@ RE-C192 r1/G5/N3 — bounded P551 request-bearing checkpoint and ordinary resume
 C191 CLOSED PARTIAL r1, two COMPLETED starts1892–1893 (cycle2/10, final interval2/3). Verbatim final plan/every start/report/BOTH late-start corrections and closure preserved in reviews/archive/RE-C191/. Exact request-only readout, actual P551 two-request lifecycle, request-specific closed Save/Load refusals, Restart/fresh production and one complete-content fault/restoration/identical retry supported. Original groups1/2 bounded supported,3/4 partial: consumed RL_5 save launch-only, shared declarations and main structural/successor guards incomplete. Canonical21492/exit0/13/13; eight artifact witnesses are not eight live faults. No C191/C158 proof finalizer or retroactive acceptance under C192; new bounded persistence is separate behavior.
 
 BACKGROUND ONLY; desktop terminally paused. Mode/STOP/pause/owner/roles/standing authorization unchanged; only operator clears STOP. PORT_ONLY requests/checkpoints, NOT native Journal/quest receiver/active/completed/world-save state. Project incomplete; optimization UNMEASURED. No user-only prerequisite.
+
+**R1 review → same-cycle r2 staged:** `reviews/review-RE-C192-r1.md` chooses revise_approach, acceptance_met:false, cycle_closed:false. Historical r1 summary above and all canonical starts/reports below remain verbatim. Functional A/B persistence/passive fresh continuation/two recovery edges supported; strict committed bool type, full immediate model/receiver/file pairs, main-verifier guards and finite execution provenance incomplete. R2/G5/N3 retains baseline1893 and all1894–1896 COMPLETED starts (cycle3/10), review_baseline1896, interval0/3 after verified revise, next1897/review by1899. Receipt `reviews/transitions/RE-C192-r1-to-r2.json`; no reset, activate or reporter. Parent aligns factual STATE/NEXT/status after provenance verification.
 
 <!-- re-start {"iteration": 1894, "iteration_id": "Iteration1894", "cycle_id": "RE-C192", "started_utc": "2026-11-10T21:06:14.095438+00:00"} -->
 

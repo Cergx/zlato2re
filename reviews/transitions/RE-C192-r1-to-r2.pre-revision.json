@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "kind": "in_cycle_revision_recovery",
+  "cycle_id": "RE-C192",
+  "revision": 1,
+  "next_revision": 2,
+  "cycle_closed": false,
+  "decision": "revise_approach",
+  "recorded_utc": "2026-11-10T22:18:53.045803+00:00",
+  "preserved_iterations": [
+    1894,
+    1895,
+    1896
+  ],
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C192/task-plan-r1.md",
+      "sha256": "42cb004677c4d3b00e4d39c584739778689aab9630e498f7eb2e3d42fc73585f"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C192/iteration-reports-before-r2.md",
+      "sha256": "b9d5ebb878fe1e7e467ecfe46448df473cfc33c55938d93f2773b04226f39480"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C192/global-plan-before-r2.md",
+      "sha256": "3757e720620749c87d86d88e3658a6e658395bdbbdcaafa79201449c9508aa30"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C192/user-actions-before-r2.md",
+      "sha256": "4957503e38b982752a8a3d143f7e742b140f0d42c96653008344619f4f63096d"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C192/revision1-closure.json",
+      "sha256": "23e2527ec4519f43081d0591b13ef03449b4d7b13db43b86841b84e65fc1de0a"
+    }
+  ],
+  "review_path": "reviews/review-RE-C192-r1.md",
+  "review_sha256": "66f70ef64c5beaf1fceb8fbecfce8b82a570d75468bef51bf46e481b3444eeff",
+  "original_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "42cb004677c4d3b00e4d39c584739778689aab9630e498f7eb2e3d42fc73585f",
+    "AUTONOMOUS_RE_REPORTS.md": "b9d5ebb878fe1e7e467ecfe46448df473cfc33c55938d93f2773b04226f39480",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "3757e720620749c87d86d88e3658a6e658395bdbbdcaafa79201449c9508aa30",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "4957503e38b982752a8a3d143f7e742b140f0d42c96653008344619f4f63096d",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "5f6ee1dcc6d090fc3d351cadba9c4fba14e5bcefebff0b9fcd639d5c17892d60",
+    "AUTONOMOUS_RE_STATE.md": "786e101729b718ee80ee66405a6318e533d9a242a9d0975bfec0f474726d4027",
+    "reviews/workflow-status.json": "76f220d1299476c96f5985bad0db95551275a67cc214173b7d09c9745cd7fced",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "19828020558942d31d5ae748bb4ec2d880ec0907bdce3c6dbd9b0214bdde1b39"
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "sequence_note": "Verbatim preimages verified before active edits; reports body preserved exactly. Parent alone aligns STATE/status and applies revision after provenance verification."
+}

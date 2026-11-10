@@ -1,0 +1,179 @@
+{
+  "kind": "read-only retained-artifact review; no product execution",
+  "writer_events": 16,
+  "writer_pid": 11628,
+  "writer_loads": [
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1895-c192\\ordinary\\b.json",
+      "before_committed": {},
+      "after_committed": {
+        "L11_Turbern_Capital_n3_GetMoney": 1.0
+      },
+      "before_requests": 0,
+      "after_requests": 2,
+      "view_after": null
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1895-c192\\ordinary\\a.json",
+      "before_committed": {
+        "L11_Turbern_Capital_n3_GetMoney": 1.0
+      },
+      "after_committed": {},
+      "before_requests": 2,
+      "after_requests": 0,
+      "view_after": null
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1895-c192\\ordinary\\b.json",
+      "before_committed": {},
+      "after_committed": {
+        "L11_Turbern_Capital_n3_GetMoney": 1.0
+      },
+      "before_requests": 0,
+      "after_requests": 2,
+      "view_after": null
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1895-c192\\ordinary\\b.json",
+      "before_committed": {},
+      "after_committed": {
+        "L11_Turbern_Capital_n3_GetMoney": 1.0
+      },
+      "before_requests": 0,
+      "after_requests": 2,
+      "view_after": null
+    }
+  ],
+  "writer_refusals": [
+    {
+      "event": "save",
+      "error": "PlacedSessionRefused: cannot save while a page is open; dismiss or answer it first",
+      "all_recorded_fields_equal": true,
+      "observed_keys": [
+        "checkpoint_file",
+        "checkpoint_path",
+        "committed",
+        "quest_requests",
+        "requested_file",
+        "resumed",
+        "view"
+      ]
+    },
+    {
+      "event": "resume",
+      "error": "PlacedCheckpointError: P551 requests are not the exact authored two-request sequence",
+      "all_recorded_fields_equal": true,
+      "observed_keys": [
+        "checkpoint_file",
+        "checkpoint_path",
+        "committed",
+        "quest_requests",
+        "resumed",
+        "view"
+      ]
+    },
+    {
+      "event": "save",
+      "error": "OSError: injected P551 publication failure",
+      "all_recorded_fields_equal": true,
+      "observed_keys": [
+        "checkpoint_file",
+        "checkpoint_path",
+        "committed",
+        "quest_requests",
+        "requested_file",
+        "resumed",
+        "view"
+      ]
+    }
+  ],
+  "writer_restarts": [
+    {
+      "files_equal": true,
+      "requests_after": []
+    },
+    {
+      "files_equal": true,
+      "requests_after": []
+    }
+  ],
+  "reader_pid": 19896,
+  "reader_refusals": [
+    {
+      "error": "OSError: injected post-decode pre-install failure",
+      "all_recorded_fields_equal": true,
+      "observed_keys": [
+        "checkpoint_file",
+        "checkpoint_path",
+        "committed",
+        "quest_requests",
+        "resumed",
+        "view"
+      ]
+    }
+  ],
+  "passive": {
+    "pid": 22356,
+    "boundary": "after ordinary --resume-checkpoint, before first automatic open",
+    "checkpoint_path": "C:\\re\\zlato2re\\runs\\iteration1895-c192\\ordinary\\b.json",
+    "checkpoint_file": {
+      "bytes": 1076,
+      "sha256": "a4ff6a141665baa89c6e6b14f0a3d5af2e091b0adeaab401178f5531c7515997"
+    },
+    "committed": {
+      "L11_Turbern_Capital_n3_GetMoney": 1.0
+    },
+    "quest_requests": [
+      {
+        "command_id": 117440514,
+        "reference": "L10_money",
+        "stage_reference": "hvarung"
+      },
+      {
+        "command_id": 117440513,
+        "reference": "L10_money",
+        "stage_reference": "L10_money_1"
+      }
+    ],
+    "resumed": true,
+    "view": null
+  },
+  "documents": {
+    "a.json": {
+      "bytes": 870,
+      "sha256": "cf484786d915e7efe4a42860f074387cb34e9a68fd74921f7adc4a79a1337718"
+    },
+    "b.json": {
+      "bytes": 1076,
+      "sha256": "a4ff6a141665baa89c6e6b14f0a3d5af2e091b0adeaab401178f5531c7515997"
+    },
+    "fault-target.json": {
+      "bytes": 1076,
+      "sha256": "a4ff6a141665baa89c6e6b14f0a3d5af2e091b0adeaab401178f5531c7515997"
+    },
+    "bad.json": {
+      "bytes": 989,
+      "sha256": "542845c15efe1c91c41fd72bb125f4708dde2b5cf0224422e16099c6a0c93380"
+    }
+  },
+  "lifecycle_summary_consistency": {
+    "retained_summary_resume_b": 3,
+    "actual_successful_b_resumes": 3,
+    "current_predicate_expected": 3,
+    "verdict": "retained summary and current B-resume count agree; no count discrepancy found"
+  },
+  "recorded_utc": "2026-11-10T22:18:53.045803+00:00",
+  "source_identity": {
+    "runs/iteration1895-c192/lifecycle.py": "6ae9494965b6bcbe098b2b1800df918253454ef1539385a8c1a3a674458bcbbc",
+    "runs/iteration1895-c192/child.py": "7c57e4ebf573ec7885f27bf107c6807d2dd6259cf82812ebdb0fc133a8ef2fa7",
+    "runs/iteration1895-c192/ordinary/child-observations.json": "60b8730a9306c25581a4f11988ea0b3eed0782cd26c90a383179e969949c2d76",
+    "runs/iteration1895-c192/lifecycle-summary.json": "c54b4613664841cfe1002f34b879a3aca9fe4107f10ddbd74f5441c0fd7f86b1",
+    "runs/iteration1896-c192/recovery.py": "4f922c0c8cc13824a3a2338fa3660884a844be17e0f5afe30a070edf7b0a7a87",
+    "runs/iteration1896-c192/load_fault.py": "38b26937156f40c5ebe3a0a43797b0ed5fea5f36280aab25d386e58d8803f53c",
+    "runs/iteration1896-c192/fresh_observer.py": "8423f5b9fe52dbee1d6caf1893822b7917b0893c77ba46d6325844e0aedbb065",
+    "runs/iteration1896-c192/ordinary/load-observations.json": "6185e3f098738cc1aa9bf96913b62101a7ea1beefd4a2824ab3383448234ed09",
+    "runs/iteration1896-c192/ordinary/passive.json": "9560db3ed3cad9f723d569979ebb92957facce03ffcac3218b01be5ecaf49d7a",
+    "replay/placed_checkpoint.py": "1d05fc7f6dd7681e5cb6524d864f29253d5382bf8b3951cb201c1744523a3914",
+    "replay/placed_session.py": "f6cc0907a66c3f6e01b244cb1afebe80edfa5851d6245c213324d169924cd54b"
+  }
+}
