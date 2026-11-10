@@ -1,0 +1,59 @@
+{
+  "iteration": 1900,
+  "cycle_id": "RE-C192",
+  "revision": 4,
+  "kind": "guarded main artifact verifier and same-entry mutation scoring",
+  "recorded_utc": "2026-11-10T23:28:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1900
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [],
+    "note": "no product change: a separate main verifier and mutation scorer audit the retained 1899 read-pair artifacts"
+  },
+  "measured": {
+    "main_verifier": {
+      "path": "runs/iteration1900-c192/verify_main.py",
+      "summary": "runs/iteration1900-c192/main-verify.json",
+      "source": "runs/iteration1899-c192/run/read-observations.json",
+      "checks": 71,
+      "passed": 71,
+      "failures": 0,
+      "literal_model_fields": 36,
+      "literal_path_keys": 8,
+      "exact_ordered_requests": true,
+      "stale_retirement": true,
+      "configured_save_every_read": true
+    },
+    "mutations": {
+      "path": "runs/iteration1900-c192/mutate_main.py",
+      "summary": "runs/iteration1900-c192/mutation-main.json",
+      "cases": 7,
+      "bites": 7,
+      "named_only": 6,
+      "details": [
+        {"name": "model-field", "failures": ["read-model-population:0", "read-pair:0"]},
+        {"name": "same-cardinality-file-substitution", "failures": ["read-pair:0"]},
+        {"name": "stale-result", "failures": ["stale-retired"]},
+        {"name": "request-argument", "failures": ["b-load-domain:0"]},
+        {"name": "committed-boolean", "failures": ["b-committed-numeric:0"]},
+        {"name": "one-sided-file-mutation", "failures": ["b-file-present"]},
+        {"name": "missing-stale-field", "failures": ["stale-shape"]}
+      ],
+      "note": "the model-field case also changes the full pair predicate, so it is not named-only; every case bites its named predicate"
+    },
+    "tests": {
+      "full_placed_terminal": {"ran": 175, "result": "OK", "seconds": 447.578}
+    }
+  },
+  "self_corrections": [],
+  "limits": [
+    "The verifier audits retained 1899 artifacts, not a new acquisition; the r4 request for a new joined writer/fresh-reader directory and raw binary immediate pass-through remains for 1901.",
+    "The mutation cases are copied-artifact mutations through the main verifier, not live defect trials.",
+    "Per-child resolver/resource/save joins and a real installed denial sink remain unproven in this verifier-only iteration.",
+    "No product change; PORT_ONLY; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}
