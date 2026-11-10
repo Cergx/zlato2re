@@ -506,16 +506,41 @@ class PlacedTerminalSession(PlacedSession):
         }, ensure_ascii=False), file=stream)
 
     def print_owners(self, stream):
-        """Read-only list of the ordered non-Hero item moves this run applied."""
-        print('Script owners: packaged non-Hero item moves this run '
-              '(calculated; PORT_ONLY):', file=stream)
+        """Read-only enriched list of the non-Hero moves this run applied.
+
+        Every required source is resolved and the complete body is prepared
+        before the header or any row is printed: an unavailable table or an
+        unresolved technical key refuses the whole readout instead of leaving a
+        plausible partial body. A genuinely absent localized field is printed
+        as `unavailable`, never invented.
+        """
+        header = ('Script owners: packaged non-Hero item moves this run '
+                  '(calculated; PORT_ONLY):')
         if not self.script_owners:
+            print(header, file=stream)
             print('  (no authored non-Hero moves)', file=stream)
             return
+        _items_pak, sdb = self._owner_paks()
+        references = technical_item_references(
+            sdb.read(r'sdb\items\tech_names.sdb'))
+        lines = [header]
         for person in sorted(self.script_owners):
             for reference, amount in sorted(self.script_owners[person].items()):
-                print('  person=%s item=%s amount=%g'
-                      % (person, reference, amount), file=stream)
+                item_reference = references.get(reference)
+                if item_reference is None:
+                    raise PlacedSessionRefused(
+                        'script owner item %r has no packaged technical '
+                        'reference; no partial owners output' % reference)
+                name = packaged_item_name(sdb, item_reference)
+                description = packaged_item_description(sdb, item_reference)
+                lines.append(
+                    '  person=%s item=%s reference=%d amount=%g '
+                    'packaged_name=%s packaged_description=%s '
+                    '(calculated executed move; PORT_ONLY)'
+                    % (person, reference, item_reference, amount,
+                       name if name is not None else 'unavailable',
+                       description if description is not None else 'unavailable'))
+        print('\n'.join(lines), file=stream)
 
     def print_help(self, stream):
         print('Commands: a reply key shown on the page, open, dismiss, inspect, '
@@ -536,8 +561,11 @@ class PlacedTerminalSession(PlacedSession):
               'owner, never configured save counts; inventory also publishes '
               'that owner\'s carried total in the native 0.1 kg unit, resolved '
               'from each owned record\'s packaged weight times its amount before '
-              'anything is printed; owners shows the ordered non-Hero moves this '
-              'run applied.', file=stream)
+              'anything is printed; owners resolves every stored non-Hero move '
+              'to its exact packaged technical key, numeric item reference, '
+              'literal name/description (or a source-backed unavailable field) '
+              'and recorded amount, read-only and with no NPC-stock, price or '
+              'native-owner claim.', file=stream)
         print('choose <n> selects the displayed current-page choice by its 1..N '
               'ordinal (the Choices line maps it to the packaged source key); a bare '
               'reply key remains the advanced source-key interface.', file=stream)
@@ -726,7 +754,14 @@ class PlacedTerminalSession(PlacedSession):
                     self._print_page(stdout)
                 continue
             if folded == 'owners':
-                self.print_owners(stdout)
+                try:
+                    self.print_owners(stdout)
+                except PlacedSessionRefused as exc:
+                    print('Refused: %s; state unchanged.' % exc, file=stdout)
+                except (ItemTemplateError, OSError, KeyError, ValueError,
+                        PakError) as exc:
+                    print('Refused: owners source read failed: %s; '
+                          'state unchanged.' % exc, file=stdout)
                 continue
             if folded == 'atlas':
                 try:

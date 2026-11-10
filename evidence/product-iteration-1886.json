@@ -1,0 +1,53 @@
+{
+  "iteration": 1886,
+  "cycle_id": "RE-C188",
+  "revision": 1,
+  "kind": "held ordinary owners consumer: real payment, text-preparation fault/refusal and identical retry/control",
+  "recorded_utc": "2026-11-09T23:44:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1886
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [],
+    "note": "no product change in 1886: the 1885 owners implementation is exercised in one held ordinary child"
+  },
+  "measured": {
+    "canonical": "runs/iteration1886-c188/canonical",
+    "child_pid": 21732,
+    "exit": 0,
+    "watched_paths": 33,
+    "pins": 43,
+    "verifier": {
+      "sha256": "a14d625b61d6bd7cf5f2e3376e7331c48d735845e312c2109853f60358a24461",
+      "checks": 14,
+      "passed": 14,
+      "failures": 0,
+      "pinned_before_child": true
+    },
+    "route": "owners(empty) -> 7629 -> dismiss -> travel L10_2 -> speaker158,283 -> 7742 -> owners(fault refusal) -> owners(identical retry) -> inventory -> inspect -> 7744 -> dismiss -> speaker158,283(reentry) -> owners(control) -> quit",
+    "fault": {
+      "event": "text_fault",
+      "caller": "print_owners",
+      "reference": 812,
+      "restored_is_real": true,
+      "pid": 21732,
+      "refusal": "Refused: owners source read failed: injected text preparation failure at packaged description 812; state unchanged.",
+      "partial_header_or_row": false
+    },
+    "ledger": "L10.P543_Anarchists_Agent / MON_1_0_1 / 5.0 at every post-payment owners boundary",
+    "output": "the retry and the post-reentry control owners bodies are byte-identical, with person=L10.P543_Anarchists_Agent item=MON_1_0_1 reference=812 amount=5 packaged_name=Деньги packaged_description=<exact lit_names/descriptions text> (calculated executed move; PORT_ONLY)",
+    "inventory": "reference=812 amount=995 and reference=532 amount=1; carried total 20 native units",
+    "inspect": "reports the raw script_owners ledger L10.P543_Anarchists_Agent/MON_1_0_1/5.0",
+    "pages": "7742 opened page 7750; 7744 opened page 7748; reentry at 158,283 reopened page 7741; owners still showed amount 5 with no auto-debit",
+    "pair_checks": "every owners/inventory/inspect read pair is model/receiver/file identical and every present declared file is rehashed at every boundary"
+  },
+  "self_corrections": [],
+  "limits": [
+    "One held child on one route. The discriminating wrong-person/item-label/amount, partial-publication and preservation witnesses are 1887, not yet run.",
+    "PORT_ONLY packaged labels; no native stock, price, quantity, chronological history, native owner or weight claim.",
+    "No gameplay added; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}

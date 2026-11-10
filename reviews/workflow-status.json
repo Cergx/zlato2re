@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "active_cycle": "RE-C188",
+  "active_cycle": "RE-C189",
   "last_transition": {
-    "id": "RE-C187-r4-to-RE-C188",
-    "receipt": "reviews/transitions/RE-C187-r4-to-RE-C188.receipt.json"
+    "id": "RE-C188-r1-to-RE-C189",
+    "receipt": "reviews/transitions/RE-C188-r1-to-RE-C189.receipt.json"
   },
   "review": null,
   "unconfirmed_review_dispatches": [

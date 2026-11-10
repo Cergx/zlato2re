@@ -1,0 +1,52 @@
+{
+  "iteration": 1885,
+  "cycle_id": "RE-C188",
+  "revision": 1,
+  "kind": "readable owners ledger: source/caller implementation and real-route label join",
+  "recorded_utc": "2026-11-09T23:36:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1885
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_terminal.py",
+      "replay/README.md",
+      "tests/test_placed_terminal.py"
+    ],
+    "note": "the existing owners readout now resolves each stored non-Hero move to its exact packaged technical key, numeric reference, literal name/description and amount; the complete body is prepared before the header is printed. No second ledger, command, schema or transfer semantics."
+  },
+  "measured": {
+    "real_route": {
+      "stdin": "runs/iteration1885-c188/real-route/stdin.txt",
+      "output": "runs/iteration1885-c188/real-route/out.txt",
+      "route": "l10_1(210,125) -> 7629 -> dismiss -> travel L10_2 -> speaker 158 283 -> 7742 -> owners",
+      "ledger_row": "person=L10.P543_Anarchists_Agent item=MON_1_0_1 reference=812 amount=5 packaged_name=Деньги packaged_description=Это монеты, принятые для хождения по всему миру. Являются общепринятой единицей обмена. Хорошо, когда их много… (calculated executed move; PORT_ONLY)",
+      "exit": 0,
+      "observed": "the actual P543 payment moved five MON_1_0_1 to the agent and the existing owners readout printed the exact packaged name and description"
+    },
+    "reentry_probe": {
+      "stdin": "runs/iteration1885-c188/reentry-probe/stdin.txt",
+      "output": "runs/iteration1885-c188/reentry-probe/out.txt",
+      "route": "7629 -> dismiss -> travel L10_2 -> speaker 158 283 -> 7742 -> owners -> 7744 -> inspect -> dismiss -> speaker 158 283 -> owners",
+      "observed": "7742 opened page 7750 with replies 7744/2114; 7744 opened page 7748 with reply 7747; reentry reopened page 7741 and owners still showed amount 5 with the same labels; no auto-debit"
+    },
+    "tests": {
+      "owners_focused": "5/5 OK",
+      "placed_terminal_full": "162 tests OK in 376.918 s",
+      "sdb_content_and_ui_panel": "35 tests OK"
+    },
+    "readout_shape": "person=<script key> item=<canonical technical key> reference=<numeric> amount=<g> packaged_name=<literal|unavailable> packaged_description=<literal|unavailable> (calculated executed move; PORT_ONLY)",
+    "refusal_shape": "Refused: owners source read failed: <named>; state unchanged. OR Refused: script owner item <key> has no packaged technical reference; no partial owners output; state unchanged.",
+    "empty_shape": "Script owners: packaged non-Hero item moves this run (calculated; PORT_ONLY):\\n  (no authored non-Hero moves)"
+  },
+  "self_corrections": [],
+  "limits": [
+    "This iteration did not yet run the held same-child empty -> 7742 -> fault/refusal -> identical retry -> repeated/control -> reentry consumer; that is 1886.",
+    "PORT_ONLY packaged labels; no native actor/owner, current NPC stock, price, quantity, chronological history or weight claim.",
+    "A genuinely absent localized field is printed as unavailable; required table read/decode failures and unresolved technical keys refuse the whole nonempty readout with no partial header/row.",
+    "No gameplay was added; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}

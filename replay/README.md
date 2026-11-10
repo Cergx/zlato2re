@@ -470,8 +470,13 @@ missing dependency: the `l10_2` placed `L10.P543_Anarchists_Agent` at `(158,283)
 authors a paired move (Hero `MON_1_0_1` -5 and the agent +5) whose pages are gated
 only by the `LastPhrase`/`LastAnswer` chain. The shared transaction now prepares
 and installs both edges together: the Hero row moves by the packaged amount and
-the named script person gets its own ordered ledger row. The `owners` command and
-`inspect`'s `script_owners` show the ledger read-only; the owner/guardian
+the named script person gets its own ordered ledger row. The `owners` command
+resolves each stored row (person -> packaged technical name -> amount) to the
+packaged `tech_names.sdb` reference and the exact `lit_names.sdb` /
+`descriptions.sdb` literal name and description (or a truthful `unavailable`
+field when the localized record is absent); it remains a read-only calculated
+executed-move ledger and makes no NPC-stock, price, native-owner or chronological
+history claim. `inspect`'s `script_owners` shows the raw ledger. The owner/guardian
 profiles refuse to save while that ledger is nonempty, because only schema 5
 represents it. Earlier synthetic Tk events are not acceptance.
 

@@ -1,0 +1,67 @@
+{
+  "iteration": 1887,
+  "cycle_id": "RE-C188",
+  "revision": 1,
+  "kind": "final connected owners acceptance with empty/current/retired ledger and named mutations",
+  "recorded_utc": "2026-11-09T23:52:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1887
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [],
+    "note": "no product change in 1887: the 1885 readable owners implementation is exercised in the final held consumer and against named mutations"
+  },
+  "measured": {
+    "canonical": "runs/iteration1887-c188/canonical",
+    "child_pid": 15080,
+    "exit": 0,
+    "watched_paths": 33,
+    "pins": 43,
+    "verifier": {
+      "sha256": "23fb9abcfdebad1ababece547e229985c8f1e1af99cd93f5f92627be6f765767",
+      "checks": 15,
+      "passed": 15,
+      "failures": 0,
+      "pinned_before_child": true
+    },
+    "route": "owners(empty) -> 7629 -> dismiss -> travel L10_2 -> speaker158,283 -> 7742 -> owners(fault refusal) -> owners(identical retry) -> inventory -> inspect -> 7744 -> dismiss -> speaker158,283(reentry) -> owners(control) -> dismiss -> restart -> owners(retired-empty) -> quit",
+    "ledger": "L10.P543_Anarchists_Agent / MON_1_0_1 / 5.0 at every post-payment owners boundary before Restart; empty at the initial and post-Restart owners boundaries",
+    "output": "the retry and post-reentry control owners bodies are byte-identical and carry the exact packaged name/description and amount 5; the post-Restart owners body is the truthful no-moves output",
+    "fault": {
+      "event": "text_fault",
+      "caller": "print_owners",
+      "reference": 812,
+      "restored_is_real": true,
+      "pid": 15080,
+      "refusal": "Refused: owners source read failed: injected text preparation failure at packaged description 812; state unchanged.",
+      "partial_header_or_row": false
+    },
+    "exact_population": "the pin map equals the exact product/producer/config/harness/sink/packaged/save-candidate declaration independently built from pins.py and resources",
+    "mutations": {
+      "summary": "runs/iteration1887-c188/mutation-summary.json",
+      "cases": 8,
+      "all_bite": true,
+      "names": ["wrong_person", "wrong_item_label", "wrong_amount", "partial_publication", "missing_restoration", "wrong_live_ledger", "retired_ledger_leak", "malformed_boundary"]
+    }
+  },
+  "self_corrections": [
+    {
+      "what": "the 1887 report said 7744 (page7750)",
+      "why": "the retained output distinguishes 7742→page7750 and 7744→page7748; the route sentence mislabeled the continuation page",
+      "fix": "appended an explicit REPORTS correction; the report body and raw run were preserved"
+    },
+    {
+      "what": "the first review stop also found resolver and output-boundary proof gaps",
+      "why": "the unset resolver equality could pass with absent values, and the owners body checks were substring-based",
+      "fix": "the verifier now joins the unset resolver keys to the default resolved pak/authoritative paths and config pins, validates manifest/boundary shapes before access, requires exact complete empty/refused/labelled bodies, and keeps the exact pin population; canonical pid15080 re-ran 15/15 and all eight artifact/record mutations still bite"
+    }
+  ],
+  "limits": [
+    "One route and one held child. The P543 payment is the accepted producer; this cycle did not add stock, price, quantity, native owner, chronological history, persistence matrix or gameplay.",
+    "PORT_ONLY packaged labels; the wrong-person/label/amount and partial-publication witnesses are artifact mutations, the live-ledger/retired-leak and malformed-boundary witnesses exercise state/shape predicates. No native UI or world-save claim.",
+    "Optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}

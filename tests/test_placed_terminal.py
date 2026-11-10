@@ -1383,6 +1383,83 @@ else:
         self.assertIsNone(session.hero_owner)
         self.assertEqual(session.script_owners, {})
 
+    def test_owners_resolves_exact_packaged_labels_for_the_executed_ledger(self):
+        from item_catalog import packaged_item_description, packaged_item_name
+
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.script_owners = {
+            'L10.P543_Anarchists_Agent': {'MON_1_0_1': 5.0},
+            'Other': {'SWR_1_02_1': 2.0},
+        }
+        _items, sdb = session._owner_paks()
+        before = _whole_transition_snapshot(session)
+        out = io.StringIO()
+        session.print_owners(out)
+        text = out.getvalue()
+        self.assertIn('Script owners: packaged non-Hero item moves this run', text)
+        money = ('person=L10.P543_Anarchists_Agent item=MON_1_0_1 '
+                 'reference=812 amount=5 packaged_name=%s packaged_description=%s '
+                 '(calculated executed move; PORT_ONLY)'
+                 % (packaged_item_name(sdb, 812),
+                    packaged_item_description(sdb, 812)))
+        sword = ('person=Other item=SWR_1_02_1 reference=532 amount=2 '
+                 'packaged_name=%s packaged_description=%s '
+                 '(calculated executed move; PORT_ONLY)'
+                 % (packaged_item_name(sdb, 532),
+                    packaged_item_description(sdb, 532)))
+        self.assertIn(money, text)
+        self.assertIn(sword, text)
+        self.assertLess(text.index(money), text.index(sword))
+        self.assertEqual(_whole_transition_snapshot(session), before)
+
+    def test_owners_empty_ledger_keeps_the_truthful_no_moves_readout(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        code, text = _run(session, 'owners\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('Script owners: packaged non-Hero item moves this run', text)
+        self.assertIn('(no authored non-Hero moves)', text)
+        self.assertNotIn('reference=', text)
+
+    def test_owners_missing_required_table_refuses_without_partial_output(self):
+        class MissingTable:
+            by_name = {}
+            entries = []
+
+            def read(self, member):
+                raise KeyError(member)
+
+        session = PlacedTerminalSession(sdb_pak=MissingTable())
+        session.script_owners = {'Agent': {'MON_1_0_1': 5.0}}
+        code, text = _run(session, 'owners\ninspect\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('Refused: owners source read failed:', text)
+        self.assertIn('state unchanged.', text)
+        self.assertNotIn('Script owners: packaged', text)
+        self.assertEqual(session.script_owners, {'Agent': {'MON_1_0_1': 5.0}})
+        self.assertIn('"script_owners"', text)
+
+    def test_owners_unknown_technical_key_refuses_without_partial_output(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.script_owners = {'Agent': {'NOT_A_PACKAGED_ITEM': 1.0}}
+        code, text = _run(session, 'owners\ninspect\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('has no packaged technical reference', text)
+        self.assertIn('state unchanged.', text)
+        self.assertNotIn('Script owners: packaged', text)
+        self.assertEqual(session.script_owners, {'Agent': {'NOT_A_PACKAGED_ITEM': 1.0}})
+
+    def test_owners_absent_localized_fields_are_explicit_not_invented(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.script_owners = {'Agent': {'MON_1_0_1': 5.0}}
+        with patch('placed_terminal.packaged_item_name', return_value=None), \
+                patch('placed_terminal.packaged_item_description', return_value=None):
+            code, text = _run(session, 'owners\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('person=Agent item=MON_1_0_1 reference=812 amount=5 '
+                      'packaged_name=unavailable packaged_description=unavailable',
+                      text)
+        self.assertEqual(session.script_owners, {'Agent': {'MON_1_0_1': 5.0}})
+
     def test_l10_1_item_bearing_load_missing_checkpoint_refuses_and_session_continues(self):
         session = PlacedTerminalSession(level='l10_1', target=(210, 125))
         session.open()

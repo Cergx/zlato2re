@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-11-09T23:57:49.879544+00:00",
+  "cycle_id": "RE-C188",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "reconciled_pid": 15080,
+  "verifier_sha256": "23fb9abcfdebad1ababece547e229985c8f1e1af99cd93f5f92627be6f765767",
+  "retained_verifier": {
+    "passed": 15,
+    "failures": 0,
+    "executed_this_dispatch": false
+  },
+  "watched_paths": 33,
+  "launch_pins": 43,
+  "artifact_record_mutations": 8,
+  "named_mutation_failures": {
+    "wrong_person": [
+      "the_identical_retry_equals_the_control_body_with_exact_labels"
+    ],
+    "wrong_item_label": [
+      "the_identical_retry_equals_the_control_body_with_exact_labels"
+    ],
+    "wrong_amount": [
+      "the_identical_retry_equals_the_control_body_with_exact_labels"
+    ],
+    "partial_publication": [
+      "the_failed_owners_read_publishes_no_header_or_row"
+    ],
+    "missing_restoration": [
+      "the_real_text_preparation_fault_is_scoped_and_restored"
+    ],
+    "wrong_live_ledger": [
+      "every_owners_inventory_inspect_read_is_state_and_file_identical",
+      "the_enriched_readout_is_joined_to_the_live_ledger"
+    ],
+    "retired_ledger_leak": [
+      "every_owners_inventory_inspect_read_is_state_and_file_identical",
+      "the_enriched_readout_is_joined_to_the_live_ledger"
+    ],
+    "malformed_boundary": [
+      "boundary 4"
+    ]
+  },
+  "archived_preimages": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": {
+      "path": "reviews/archive/RE-C188/task-plan-r1.md",
+      "sha256": "98a24907ed067295fcd6aed3d10e74434382c86200bc418e840dbccf254c53b5"
+    },
+    "AUTONOMOUS_RE_REPORTS.md": {
+      "path": "reviews/archive/RE-C188/iteration-reports.md",
+      "sha256": "c63eed3e7ea3f4f7322d11f472eba77a6b320ad06a6b69d9c8e76676fe37227b"
+    },
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": {
+      "path": "reviews/archive/RE-C188/global-plan-before-close.md",
+      "sha256": "a612e143e821fa48f501e062417b20d05dfcb83f7a35ca309053df7e90dc6722"
+    },
+    "AUTONOMOUS_RE_USER_ACTIONS.md": {
+      "path": "reviews/archive/RE-C188/user-actions-before-close.md",
+      "sha256": "248e0948e15a331d0fbbcdb555dca7428b9dee29b4736ee1f022f9391462ed0e"
+    }
+  },
+  "preserved_start_ids": [
+    1885,
+    1886,
+    1887
+  ],
+  "all_outcomes": "completed",
+  "original_groups": {
+    "1": "supported for actual route",
+    "2": "bounded implementation/readout supported; negative tests reported, not reviewer-rerun",
+    "3": "partial: reached recovery supported; independent full file population not established",
+    "4": "partial: unconsumed save candidates launch-pinned only; shared/observed declarations"
+  },
+  "reviewer_executions": [
+    "python tools/re_workflow.py status",
+    "offline identity/hash/accounting/archive checks",
+    "verify-transition after ready receipt (reported in final tool output)"
+  ],
+  "not_executed": [
+    "product",
+    "tests",
+    "builds",
+    "mutation trials",
+    "game",
+    "desktop",
+    "agents",
+    "git"
+  ],
+  "sources": [
+    {
+      "path": "evidence/product-iteration-1886.json",
+      "sha256": "2551656c5e070056524f19a0b0d55eb365b3a1b8fb298df779a8b114eeec5abb"
+    },
+    {
+      "path": "evidence/product-iteration-1887.json",
+      "sha256": "877f514c03c9b32655055a8efffe7677c216b0a9ad95fb618bd39d824e9a77fe"
+    },
+    {
+      "path": "runs/iteration1887-c188/canonical/manifest.json",
+      "sha256": "16487ddc5ab6cd93a662ae4853de536e9116d2e1524f99cdf79648770cc7608b"
+    },
+    {
+      "path": "runs/iteration1887-c188/canonical/fault-proof.jsonl",
+      "sha256": "c8c30adf574e15d8ecb1b49a0c7cc4d5d2f0a17c79963313e7856205a8502b86"
+    },
+    {
+      "path": "runs/iteration1887-c188/canonical/child.out",
+      "sha256": "13e440b8d40a22d56845ab34cc357b4a1e4a90d9d90f62769f74585940ee482b"
+    },
+    {
+      "path": "runs/iteration1887-c188/canonical/verify.json",
+      "sha256": "ff1fa3308a12bb80d2494eca7554921227cb87d8905a2a15481f49a8cd3451e4"
+    },
+    {
+      "path": "runs/iteration1887-c188/mutation-summary.json",
+      "sha256": "d08af327438290fd3a1470ad79f5f0a90f3c1f126f9b7493a03f6044d0035bcc"
+    },
+    {
+      "path": "runs/iteration1887-c188/verify.py",
+      "sha256": "23fb9abcfdebad1ababece547e229985c8f1e1af99cd93f5f92627be6f765767"
+    }
+  ]
+}
