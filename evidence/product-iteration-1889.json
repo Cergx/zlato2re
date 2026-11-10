@@ -1,0 +1,78 @@
+{
+  "iteration": 1889,
+  "cycle_id": "RE-C189",
+  "revision": 1,
+  "kind": "held ordinary consumer for trade-find including retirement and same-child recovery",
+  "recorded_utc": "2026-11-10T00:22:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1889
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [],
+    "note": "no product change in 1889: the 1888 trade-find implementation is exercised in one held ordinary child"
+  },
+  "measured": {
+    "canonical": "runs/iteration1889-c189/canonical",
+    "child_pid": 21608,
+    "exit": 0,
+    "watched_paths": 33,
+    "pins": 43,
+    "verifier": {
+      "sha256": "c6edc3498fbee130a2826cfbe2940db5ff7a045105d73e5116e932da997b733b",
+      "checks": 15,
+      "passed": 15,
+      "failures": 0,
+      "pinned_before_child": true
+    },
+    "route": "trade-find(no preview refusal) -> help -> 4293(preview) -> find MON -> find MAT -> trade-row1 -> trade-row15 -> trade-row417 -> trade-row1 -> find MON(fault refusal) -> find mon(no-match) -> find(malformed) -> find+extra(malformed) -> find MON(identical retry) -> find MON(repeat) -> open -> 2661(closed_without_page) -> find MON(no preview) -> open -> 4293(reoffer) -> find MON(control) -> quit",
+    "preview": {
+      "person_id": "L2_1.P55_Korchma_Trader1",
+      "resource_member": "scripts\\inventory\\inv009_armor_trader.inv",
+      "rows": 417,
+      "money_matches": 15,
+      "money_ordinals": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "nonmoney": {"ordinal": 417, "id": "MAT_1_15_1", "reference": 436, "name": "Куски таулина"}
+    },
+    "outputs": "four successful MON_1_0_1 lookup bodies are byte-identical; the complete body has 15 exact rows from the live preview; MAT_1_15_1 resolves [417] with ref436; a casefold query prints an explicit 0-of-417 body; two malformed and two no-preview forms refuse by name; existing trade-row 1/15/417 bodies match the same live records and repeated row1 is identical",
+    "fault": {
+      "event": "trade_find_fault",
+      "caller": "print_trade_find",
+      "key": "MON_1_0_1",
+      "prepared_lines": 19,
+      "matches": 15,
+      "prepared_sha256": "prepared body digest compared to the fault-free first body",
+      "restored_is_real": true,
+      "refusal": "Refused: trade exact-key lookup failed: injected trade-find preparation failure after matching content (key MON_1_0_1); state unchanged.",
+      "partial_success_fragment": false,
+      "pid": 21608
+    },
+    "retirement": "open cleared the preview; ordinary 2661 produced closed_without_page and the next trade-find refused no-preview; open+4293 reoffered the same 417 rows and the control lookup equalled the first body",
+    "state_pairs": "every trade-find, trade-row, help and refusal boundary pair is model/receiver/file identical; only 4293/open/2661 change the declared model",
+    "mutations": {
+      "summary": "runs/iteration1889-c189/mutation-summary.json",
+      "cases": 9,
+      "all_bite": true,
+      "names": ["wrong_name", "wrong_tuple", "wrong_global_ordinal", "omitted_duplicate", "wrong_retry", "partial_publication", "missing_restoration", "retired_preview_leak", "wrong_preview_row"],
+      "classification": "artifact/record predicate witnesses, not live consumer defect trials; the held 1889 child is the live trial",
+      "named_failures": "wrong_name/tuple/ordinal/omission/preview -> complete-body predicate; wrong_retry -> repeated-body; partial_publication -> no-fragment; missing_restoration -> fault-restoration; retired_preview_leak -> retirement/state-pair"
+    },
+    "structural_contracts": {"probe": "runs/iteration1889-c189/contracts_probe.py", "passed": 9, "failures": 0},
+    "tests": {"full_placed_terminal_1888": {"ran": 166, "result": "OK", "seconds": 414.705}}
+  },
+  "self_corrections": [
+    {
+      "what": "iteration 1889 work preceded its durable start record",
+      "why": "the harness and held child were built before re_workflow begin was called",
+      "fix": "the late start was recorded at 2026-11-10T00:18:49.379822+00:00 and is disclosed; no start time was backdated or duplicated"
+    }
+  ],
+  "limits": [
+    "One held ordinary child and one current P55 resource preview. No native stock, quantity, price, purchase, ownership, world save, GUI or gameplay behavior is added or claimed.",
+    "The nine negative cases mutate retained artifacts or records; they are predicate witnesses, not nine live defect trips. The only live recovery is the same-child preparation fault and identical retry.",
+    "The ten configured save candidates are launch-pinned only and unconsumed by this route; the immediate file map covers the actual 33 consumed product/source/harness/sink/pak paths. This is a declared scope limit, not a mutation claim.",
+    "PORT_ONLY; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}

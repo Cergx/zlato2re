@@ -1162,6 +1162,17 @@ range, leaving the preview and the session state untouched. Example:
 `trade-row 1` → `MON_1_0_1`, reference 812, «Деньги», raw `1,10,100,500,1000`;
 `trade-row 417` → `MAT_1_15_1`, reference 436, «Куски таулина».
 
+`trade-find <technical-key>` is the stateless discovery form of the same
+current preview: it compares the argument as the **exact case-sensitive**
+packaged technical id and prints every match in source order with its original
+**global 1-based ordinal**, reference, packaged name and raw tuple. Duplicate
+ids stay separate rows — `trade-find MON_1_0_1` returns all 15 money rows, and
+each returned ordinal remains usable with `trade-row <n>`. A valid exact key
+with no match prints an explicit `matches: 0` body, distinct from the refusal
+when no preview is current; missing or extra arguments refuse. There is no
+prefix, casefold or fuzzy matching, no deduplication, no implicit selection and
+no state change. The complete response is prepared before anything is written.
+
 ### Companion checkpoint schema 8 carries the stored ally orders (Iteration1855)
 
 The l2_2_1 companion profile now persists the **stored ally order** of every

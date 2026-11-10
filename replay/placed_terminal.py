@@ -430,6 +430,62 @@ class PlacedTerminalSession(PlacedSession):
               % (','.join(str(value) for value in numbers)
                  if numbers else 'empty'), file=stream)
 
+    def trade_find_lines(self, preview, key):
+        """Every line of one exact-key response, prepared BEFORE output.
+
+        The key is compared as the exact case-sensitive packaged technical id.
+        Every matching source row is retained with its original 1-based global
+        ordinal, in source order; duplicate ids are separate rows, never merged.
+        """
+        if not isinstance(key, str) or not key:
+            raise PlacedSessionRefused(
+                'trade-find needs one non-empty exact technical id')
+        rows = preview['rows']
+        matches = []
+        for ordinal, row in enumerate(rows, 1):
+            if row.get('id') == key:
+                matches.append((ordinal, row))
+        lines = [
+            'Trade find %s in the current preview from %s (%s) -> %s'
+            % (key, preview['display_name'] or preview['person_id'],
+               preview['person_id'], preview['resource_member']),
+            '  PORT_ONLY read-only exact-key lookup in the current inventory '
+            'RESOURCE: not merchant identity, owned/current stock, a price or '
+            'a quantity; the numeric tuples are raw; duplicate ids are '
+            'separate source rows.',
+            '  query: %s (exact case-sensitive technical id); matches: %d of %d '
+            'in source order' % (key, len(matches), len(rows)),
+        ]
+        for ordinal, row in matches:
+            identifier = row.get('id')
+            reference = row.get('item_reference')
+            name = row.get('packaged_name') or '(no packaged item name)'
+            numbers = row.get('raw_numbers') or ()
+            lines.append('  [%d] %s\t%s\t%s\t%s'
+                         % (ordinal, identifier,
+                            'ref %s' % reference
+                            if reference is not None else 'ref unknown',
+                            name,
+                            ','.join(str(value) for value in numbers)))
+        if matches:
+            lines.append('  trade-row <n> shows one exact match by its GLOBAL '
+                         '1-based source-order ordinal; this lookup selected '
+                         'nothing.')
+        else:
+            lines.append('  no rows match this exact case-sensitive technical '
+                         'id; no prefix, casefold or fuzzy match was attempted.')
+        return lines
+
+    def print_trade_find(self, key, stream):
+        """Every exact current-preview match, read-only and selection-free."""
+        preview = self.trade_preview
+        if preview is None:
+            raise PlacedSessionRefused(
+                'there is no current trade request preview; open a closed '
+                'trade request first')
+        for line in self.trade_find_lines(preview, key):
+            print(line, file=stream)
+
     def print_party(self, stream):
         """Player-readable live roster; read-only, no publication or evaluation."""
         readout = self.party_readout()
@@ -545,7 +601,7 @@ class PlacedTerminalSession(PlacedSession):
     def print_help(self, stream):
         print('Commands: a reply key shown on the page, open, dismiss, inspect, '
               'exits, travel <target-level>, speakers, speaker <x> <y>, inventory, '
-              'item <kind> <reference>, trade-page <n>, trade-row <n>, party, owners, atlas, '
+              'item <kind> <reference>, trade-find <technical-key>, trade-page <n>, trade-row <n>, party, owners, atlas, '
               'restart, save [<path>], '
               'load <path>, choose <n>, speaker <person-id>, '
               'help, quit. EOF closes '
@@ -569,6 +625,14 @@ class PlacedTerminalSession(PlacedSession):
         print('choose <n> selects the displayed current-page choice by its 1..N '
               'ordinal (the Choices line maps it to the packaged source key); a bare '
               'reply key remains the advanced source-key interface.', file=stream)
+        print('trade-find <technical-key> prints every row of the CURRENT '
+              'trade request preview whose exact case-sensitive technical id '
+              'equals the argument, in source order with its original GLOBAL '
+              '1-based ordinal, reference, packaged name and raw tuple. '
+              'Duplicate ids are separate rows, never merged; an exact '
+              'unmatched key prints an explicit no-match body, while no '
+              'current preview refuses. It performs no prefix, casefold or '
+              'fuzzy match, selects nothing and changes no state.', file=stream)
         print('trade-page <n> shows one bounded page of the CURRENT trade request '
               'preview: the preview prints page 1 with its range and total, and '
               'page numbers and row ordinals stay global across pages. It is '
@@ -802,6 +866,20 @@ class PlacedTerminalSession(PlacedSession):
                           % exc, file=stdout)
                 except PlacedSessionRefused as exc:
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
+                continue
+            if folded == 'trade-find' or folded.startswith('trade-find '):
+                parts = command.split()
+                if len(parts) != 2:
+                    print('Refused: use trade-find <technical-key> (one exact '
+                          'case-sensitive id); state unchanged.', file=stdout)
+                    continue
+                try:
+                    self.print_trade_find(parts[1], stdout)
+                except PlacedSessionRefused as exc:
+                    print('Refused: %s; state unchanged.' % exc, file=stdout)
+                except (OSError, ValueError, KeyError, TypeError) as exc:
+                    print('Refused: trade exact-key lookup failed: %s; state '
+                          'unchanged.' % exc, file=stdout)
                 continue
             if folded == 'trade-page' or folded.startswith('trade-page '):
                 parts = command.split()

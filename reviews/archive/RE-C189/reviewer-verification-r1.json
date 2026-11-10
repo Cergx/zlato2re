@@ -1,0 +1,438 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C189",
+  "review": "reviews/review-RE-C189-r1.md",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "canonical": {
+    "pid": 21608,
+    "exit": 0,
+    "stderr_bytes": 0,
+    "boundaries": 23,
+    "read_pairs": [
+      {
+        "boundary": 1,
+        "command": "trade-find MON_1_0_1",
+        "model": true,
+        "receivers": true,
+        "files": true,
+        "model_fields": 31,
+        "receiver_fields": 7,
+        "files_count": 33
+      },
+      {
+        "boundary": 2,
+        "command": "help",
+        "model": true,
+        "receivers": true,
+        "files": true,
+        "model_fields": 31,
+        "receiver_fields": 7,
+        "files_count": 33
+      },
+      {
+        "boundary": 4,
+        "command": "trade-find MON_1_0_1",
+        "model": true,
+        "receivers": true,
+        "files": true,
+        "model_fields": 31,
+        "receiver_fields": 7,
+        "files_count": 33
+      },
+      {
+        "boundary": 5,
+        "command": "trade-find MAT_1_15_1",
+        "model": true,
+        "receivers": true,
+        "files": true,
+        "model_fields": 31,
+        "receiver_fields": 7,
+        "files_count": 33
+      },
+      {
+        "boundary": 6,
+        "command": "trade-row 1",
+        "model": true,
+        "receivers": true,
+        "files": true,
+        "model_fields": 31,
+        "receiver_fields": 7,
+        "files_count": 33
+      },
+      {
+        "boundary": 7,
+        "command": "trade-row 15",
+        "model": true,
+        "receivers": true,
+        "files": true,
+        "model_fields": 31,
+        "receiver_fields": 7,
+        "files_count": 33
+      },
+      {
+        "boundary": 8,
+        "command": "trade-row 417",
+        "model": true,
+        "receivers": true,
+        "files": true,
+        "model_fields": 31,
+        "receiver_fields": 7,
+        "files_count": 33
+      },
+      {
+        "boundary": 9,
+        "command": "trade-row 1",
+        "model": true,
+        "receivers": true,
+        "files": true,
+        "model_fields": 31,
+        "receiver_fields": 7,
+        "files_count": 33
+      },
+      {
+        "boundary": 10,
+        "command": "trade-find MON_1_0_1",
+        "model": true,
+        "receivers": true,
+        "files": true,
+        "model_fields": 31,
+        "receiver_fields": 7,
+        "files_count": 33
+      },
+      {
+        "boundary": 11,
+        "command": "trade-find mon_1_0_1",
+        "model": true,
+        "receivers": true,
+        "files": true,
+        "model_fields": 31,
+        "receiver_fields": 7,
+        "files_count": 33
+      },
+      {
+        "boundary": 12,
+        "command": "trade-find",
+        "model": true,
+        "receivers": true,
+        "files": true,
+        "model_fields": 31,
+        "receiver_fields": 7,
+        "files_count": 33
+      },
+      {
+        "boundary": 13,
+        "command": "trade-find MON_1_0_1 extra",
+        "model": true,
+        "receivers": true,
+        "files": true,
+        "model_fields": 31,
+        "receiver_fields": 7,
+        "files_count": 33
+      },
+      {
+        "boundary": 14,
+        "command": "trade-find MON_1_0_1",
+        "model": true,
+        "receivers": true,
+        "files": true,
+        "model_fields": 31,
+        "receiver_fields": 7,
+        "files_count": 33
+      },
+      {
+        "boundary": 15,
+        "command": "trade-find MON_1_0_1",
+        "model": true,
+        "receivers": true,
+        "files": true,
+        "model_fields": 31,
+        "receiver_fields": 7,
+        "files_count": 33
+      },
+      {
+        "boundary": 18,
+        "command": "trade-find MON_1_0_1",
+        "model": true,
+        "receivers": true,
+        "files": true,
+        "model_fields": 31,
+        "receiver_fields": 7,
+        "files_count": 33
+      },
+      {
+        "boundary": 21,
+        "command": "trade-find MON_1_0_1",
+        "model": true,
+        "receivers": true,
+        "files": true,
+        "model_fields": 31,
+        "receiver_fields": 7,
+        "files_count": 33
+      }
+    ],
+    "launch_pins": 43,
+    "current_pin_mismatches": [],
+    "verifier_sha256": "c6edc3498fbee130a2826cfbe2940db5ff7a045105d73e5116e932da997b733b",
+    "read_only_verifier": {
+      "method": "runpy; intercepted Path.write_text only for canonical/verify.json; held output in memory; no child launch",
+      "exit": 0,
+      "stdout": "{\"passed\": 15, \"failures\": 0, \"failed\": []}\n",
+      "same_retained_json": true,
+      "same_after_CRLF_normalization": true
+    },
+    "fault": [
+      {
+        "caller": "print_trade_find",
+        "event": "trade_find_fault",
+        "first_row": "  [1] MON_1_0_1\tref 812\tДеньги\t1,10,100,500,1000",
+        "key": "MON_1_0_1",
+        "last_row": "  [15] MON_1_0_1\tref 812\tДеньги\t36,100,100,11565,23130",
+        "matches": 15,
+        "pid": 21608,
+        "prepared_lines": 19,
+        "prepared_sha256": "ec2747318fc1609e0aab47cd8b792aa8f7d1b9fe9cb4e530749735eb33ca18a6",
+        "restored_is_real": true
+      }
+    ],
+    "raw_fault_command_segment": "Refused: trade exact-key lookup failed: injected trade-find preparation failure after matching content (key MON_1_0_1); state unchanged.\n",
+    "sink_ready": [
+      {
+        "bindings": {
+          "BlockInput": true,
+          "SendInput": true,
+          "SetCursorPos": true,
+          "SetForegroundWindow": true,
+          "SetWindowPos": true,
+          "keybd_event": true,
+          "mouse_event": true
+        },
+        "event": "sink_ready",
+        "guard_installed": true,
+        "guarded_count": 7,
+        "log": "C:\\re\\zlato2re\\runs\\iteration1889-c189\\canonical\\desktop.jsonl",
+        "pid": 21608,
+        "project_root": "C:\\re\\zlato2re"
+      }
+    ],
+    "sink_control": [
+      {
+        "error": "RuntimeError",
+        "event": "guarded_entry_control",
+        "identity_checked": true,
+        "pid": 21608,
+        "raised": true
+      }
+    ],
+    "configured_save_candidates": 10,
+    "immediate_save_entries": 0
+  },
+  "original_groups": {
+    "1": "supported bounded exact discovery",
+    "2": "supported exercised lifetime/read-only map",
+    "3": "partial: real late preparation restoration/retry, but command output buffered and full original files absent",
+    "4": "partial: broader files/independent declarations/resolver/structural guards unproved"
+  },
+  "limits": [
+    "Observed StringIO buffers product output and forwards only on success; no-fragment success-count predicate cannot prove unbuffered failed-call output",
+    "Ten unconsumed save candidates launch-pinned only; no independently named checkpoint candidate at boundaries",
+    "Expected paths share producer declarations; no verifier resolver value joins",
+    "Main first-output and boundary indexed access before failing guards; helper-only structural tests",
+    "1889 substantive work preceded durable begin; disclosed, not backdated",
+    "No native gameplay/world-save/commerce claim; optimization UNMEASURED"
+  ],
+  "mutations": [
+    {
+      "name": "wrong_name",
+      "classification": "artifact/record predicate witness",
+      "expected": [
+        "the_complete_money_body_is_built_from_the_live_preview"
+      ],
+      "failed": [
+        "the_complete_money_body_is_built_from_the_live_preview",
+        "repeated_lookup_and_detail_bodies_are_identical",
+        "the_real_preparation_fault_restores_before_the_named_refusal",
+        "ordinary_retirement_clears_the_preview_and_reoffer_restores_it"
+      ],
+      "named_predicate_bites": true
+    },
+    {
+      "name": "wrong_tuple",
+      "classification": "artifact/record predicate witness",
+      "expected": [
+        "the_complete_money_body_is_built_from_the_live_preview"
+      ],
+      "failed": [
+        "the_complete_money_body_is_built_from_the_live_preview",
+        "repeated_lookup_and_detail_bodies_are_identical",
+        "the_real_preparation_fault_restores_before_the_named_refusal",
+        "ordinary_retirement_clears_the_preview_and_reoffer_restores_it"
+      ],
+      "named_predicate_bites": true
+    },
+    {
+      "name": "wrong_global_ordinal",
+      "classification": "artifact/record predicate witness",
+      "expected": [
+        "the_complete_money_body_is_built_from_the_live_preview"
+      ],
+      "failed": [
+        "the_complete_money_body_is_built_from_the_live_preview",
+        "repeated_lookup_and_detail_bodies_are_identical",
+        "the_real_preparation_fault_restores_before_the_named_refusal",
+        "ordinary_retirement_clears_the_preview_and_reoffer_restores_it"
+      ],
+      "named_predicate_bites": true
+    },
+    {
+      "name": "omitted_duplicate",
+      "classification": "artifact/record predicate witness",
+      "expected": [
+        "the_complete_money_body_is_built_from_the_live_preview"
+      ],
+      "failed": [
+        "the_complete_money_body_is_built_from_the_live_preview",
+        "repeated_lookup_and_detail_bodies_are_identical",
+        "the_real_preparation_fault_restores_before_the_named_refusal",
+        "ordinary_retirement_clears_the_preview_and_reoffer_restores_it"
+      ],
+      "named_predicate_bites": true
+    },
+    {
+      "name": "wrong_retry",
+      "classification": "artifact/record predicate witness",
+      "expected": [
+        "repeated_lookup_and_detail_bodies_are_identical"
+      ],
+      "failed": [
+        "repeated_lookup_and_detail_bodies_are_identical"
+      ],
+      "named_predicate_bites": true
+    },
+    {
+      "name": "partial_publication",
+      "classification": "artifact/record predicate witness",
+      "expected": [
+        "the_failed_lookup_publishes_no_success_fragment",
+        "repeated_lookup_and_detail_bodies_are_identical"
+      ],
+      "failed": [
+        "repeated_lookup_and_detail_bodies_are_identical",
+        "the_failed_lookup_publishes_no_success_fragment"
+      ],
+      "named_predicate_bites": true
+    },
+    {
+      "name": "missing_restoration",
+      "classification": "artifact/record predicate witness",
+      "expected": [
+        "the_real_preparation_fault_restores_before_the_named_refusal"
+      ],
+      "failed": [
+        "the_real_preparation_fault_restores_before_the_named_refusal"
+      ],
+      "named_predicate_bites": true
+    },
+    {
+      "name": "retired_preview_leak",
+      "classification": "artifact/record predicate witness",
+      "expected": [
+        "ordinary_retirement_clears_the_preview_and_reoffer_restores_it"
+      ],
+      "failed": [
+        "ordinary_retirement_clears_the_preview_and_reoffer_restores_it",
+        "every_lookup_detail_and_refusal_is_state_and_file_identical"
+      ],
+      "named_predicate_bites": true
+    },
+    {
+      "name": "wrong_preview_row",
+      "classification": "artifact/record predicate witness",
+      "expected": [
+        "the_complete_money_body_is_built_from_the_live_preview"
+      ],
+      "failed": [
+        "the_complete_money_body_is_built_from_the_live_preview",
+        "existing_trade_row_resolves_the_same_live_records",
+        "ordinary_retirement_clears_the_preview_and_reoffer_restores_it",
+        "every_lookup_detail_and_refusal_is_state_and_file_identical"
+      ],
+      "named_predicate_bites": true
+    }
+  ],
+  "sources": [
+    {
+      "path": "evidence/product-iteration-1888.json",
+      "sha256": "583bdefddf780f218c03319aeddfabec28bd626fed7c10ea58b552c84acc123e"
+    },
+    {
+      "path": "evidence/product-iteration-1889.json",
+      "sha256": "e67d3ac1faaeacea4e82ecee8cccd1f7703ca5170f73bacbf2d4a29f7ba3f7bb"
+    },
+    {
+      "path": "runs/iteration1889-c189/verify.py",
+      "sha256": "c6edc3498fbee130a2826cfbe2940db5ff7a045105d73e5116e932da997b733b"
+    },
+    {
+      "path": "runs/iteration1889-c189/checks.py",
+      "sha256": "c4ce7450413e32ab243015995cf670504b7e6eb5a2563b1866afe3950dc0da8d"
+    },
+    {
+      "path": "runs/iteration1889-c189/child_main.py",
+      "sha256": "970193dba2f3cabe4f13e740a8302522f479467a2b681c0721ebcef711b9fdb1"
+    },
+    {
+      "path": "runs/iteration1889-c189/pins.py",
+      "sha256": "519e72b668dc9543b75287947cfbff56d75dd7d8648df6848977205ac3b58b61"
+    },
+    {
+      "path": "runs/iteration1889-c189/run.py",
+      "sha256": "7a18210a777be1310d124e01cdc336d7e2dff2dabddeb053bd43a41ca09d0d15"
+    },
+    {
+      "path": "runs/iteration1889-c189/canonical/manifest.json",
+      "sha256": "f4632a137d6095ef694f5b9413fb2ed22ef1ee765cc7b41f3e81abd4f97097ab"
+    },
+    {
+      "path": "runs/iteration1889-c189/canonical/proof.jsonl",
+      "sha256": "30ed5438758595b3952fae2934595a40ce399d8098e5a497cef8ec2757cb3208"
+    },
+    {
+      "path": "runs/iteration1889-c189/canonical/output-proof.jsonl",
+      "sha256": "80f9a1ab5a58cabf54c45790d3fe391b280feb3741321205687f9d2abbe73cd4"
+    },
+    {
+      "path": "runs/iteration1889-c189/canonical/fault-proof.jsonl",
+      "sha256": "2aaddf52062c29af5349bf510b02b93759a08149bd6ae48475abc91a91696192"
+    },
+    {
+      "path": "runs/iteration1889-c189/canonical/child.out",
+      "sha256": "a88197e33bc78ab33bcb652270819bdb269acb9f299f957763ba0f6bd906caf8"
+    },
+    {
+      "path": "runs/iteration1889-c189/canonical/child.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/iteration1889-c189/canonical/stdin.txt",
+      "sha256": "3fef603fc36e8eae2678ee7ff89abc6c99d6fed9ed5140e149d8c2cb8fdb615d"
+    },
+    {
+      "path": "runs/iteration1889-c189/canonical/desktop.jsonl",
+      "sha256": "13b754d661a816878ea413453853ded606eeba59ae8c5821f65fcc8cee3c1bd2"
+    },
+    {
+      "path": "runs/iteration1889-c189/canonical/verify.json",
+      "sha256": "7d625ed54ed9a8291053b0b7804e171aaebae597c60c52cae3b2824525c326b3"
+    },
+    {
+      "path": "runs/iteration1889-c189/mutation-summary.json",
+      "sha256": "65b1d4b82b3329995a8649c0f9a7d3d6223fcc031440cf63261c2de8d94c0375"
+    },
+    {
+      "path": "runs/iteration1889-c189/contracts.json",
+      "sha256": "393673b0dee061441ef0b952254f028e55da1b2eb02f0692aa58fcc16fa4c2e0"
+    }
+  ]
+}

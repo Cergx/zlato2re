@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "kind": "closed_cycle_reporter_inputs",
+  "cycle_id": "RE-C189",
+  "closed_cycle": "RE-C189",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "iteration_range": [
+    1888,
+    1889
+  ],
+  "final_revision": 1,
+  "counted_starts": 2,
+  "all_outcomes": "completed",
+  "required_read_first": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"
+  ],
+  "required_report_content": [
+    "RE-C189 r1 CLOSED PARTIAL, two COMPLETED starts1888–1889, cycle2/10, final interval2/3. Original acceptance not fully met; project incomplete.1889 late durable begin after substantive work is disclosed and counted, not backdated.",
+    "New trade-find exact case-sensitive technical-key lookup reuses the actual current P55/4293 resource preview; all15 separate MON_1_0_1 rows preserve original ordinals1..15/ref812/name/distinct raw tuples; MAT_1_15_1 is417/ref436. Existing trade-row resolves the same records; no dedup, fuzzy/prefix match, selection or new trade engine.",
+    "Actual held child21608/exit0/empty stderr supports four identical money bodies, repeated exact detail, explicit casefold no-match/malformed/no-preview refusals and ordinary open+2661 retirement/reoffer. One real complete19-line/15-match preparation failure restores the exact callable before refusal and later identical same-child retry/control; three read-only commands intervene. No claim of nine live faults.",
+    "Original groups1/2 bounded supported,3/4 partial. Output observer buffers whole product readouts in StringIO and forwards only on success; success-record count cannot prove unbuffered no-fragment. Ten configured saves launch-pinned only, not immediate file pairs; independent checkpoint population/resolver/structural main-verifier contracts incomplete. Proof limits are not evidence of product/file mutation.",
+    "Independent audit: all16 immediate read/refusal pairs equal over31 model fields/seven receivers/33 path-keyed files; all43 current launch pins match. Verifier c6edc349… pinned before child, read-only rerun15/15. Nine artifact/record named predicate witnesses and helper9/9 do not establish full original acceptance.166 tests OK/414.705s is prior1888 evidence, not reviewer suite rerun.",
+    "PORT_ONLY inventory-RESOURCE discovery, not stock/quantity/price/purchase/ownership/native commerce/world save/GUI/AI/ending. No gameplay added; optimization UNMEASURED. Do not invent native user-check or launch instructions.",
+    "Reference reviews/review-RE-C189-r1.md. DISTINCT C190 r1/G5/N3 baseline1889 checkpoint-info is staged direction ONLY, not implemented or accepted; schema3 saved-progress validation without Load/state installation/path adoption. No C189 proof finalizer or old deferred acceptance promotion.",
+    "Desktop terminally paused; STOP/pause/mode/owner/roles unchanged; no user-only prerequisite. UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled."
+  ],
+  "sources": [
+    {
+      "path": "reviews/archive/RE-C189/task-plan-r1.md",
+      "sha256": "fe75a3735b04c202819bb5197b13030239291379ded75647f3c86934d00f7212"
+    },
+    {
+      "path": "reviews/archive/RE-C189/iteration-reports.md",
+      "sha256": "34549193494e15565a79f3f1f4a7e87318db576a86f08cf7cd468072452e28c4"
+    },
+    {
+      "path": "reviews/archive/RE-C189/closure.json",
+      "sha256": "012e335c6293baf4e3d70e0a8a59d2dfe49f084f793be5a81c66687815498f54"
+    },
+    {
+      "path": "reviews/review-RE-C189-r1.md",
+      "sha256": "0daa3c0ade11732373f0ce28b4a59da4eca22013d488b8a88cd6380dd8041c35"
+    },
+    {
+      "path": "reviews/archive/RE-C189/reviewer-verification-r1.json",
+      "sha256": "e51742b9b5f76daaeb1f8f06a54c9e19325265268f647397e6da85767d63336d"
+    },
+    {
+      "path": "evidence/product-iteration-1888.json",
+      "sha256": "583bdefddf780f218c03319aeddfabec28bd626fed7c10ea58b552c84acc123e"
+    },
+    {
+      "path": "evidence/product-iteration-1889.json",
+      "sha256": "e67d3ac1faaeacea4e82ecee8cccd1f7703ca5170f73bacbf2d4a29f7ba3f7bb"
+    },
+    {
+      "path": "runs/iteration1889-c189/verify.py",
+      "sha256": "c6edc3498fbee130a2826cfbe2940db5ff7a045105d73e5116e932da997b733b"
+    },
+    {
+      "path": "runs/iteration1889-c189/checks.py",
+      "sha256": "c4ce7450413e32ab243015995cf670504b7e6eb5a2563b1866afe3950dc0da8d"
+    },
+    {
+      "path": "runs/iteration1889-c189/child_main.py",
+      "sha256": "970193dba2f3cabe4f13e740a8302522f479467a2b681c0721ebcef711b9fdb1"
+    },
+    {
+      "path": "runs/iteration1889-c189/pins.py",
+      "sha256": "519e72b668dc9543b75287947cfbff56d75dd7d8648df6848977205ac3b58b61"
+    },
+    {
+      "path": "runs/iteration1889-c189/run.py",
+      "sha256": "7a18210a777be1310d124e01cdc336d7e2dff2dabddeb053bd43a41ca09d0d15"
+    },
+    {
+      "path": "runs/iteration1889-c189/canonical/manifest.json",
+      "sha256": "f4632a137d6095ef694f5b9413fb2ed22ef1ee765cc7b41f3e81abd4f97097ab"
+    },
+    {
+      "path": "runs/iteration1889-c189/canonical/proof.jsonl",
+      "sha256": "30ed5438758595b3952fae2934595a40ce399d8098e5a497cef8ec2757cb3208"
+    },
+    {
+      "path": "runs/iteration1889-c189/canonical/output-proof.jsonl",
+      "sha256": "80f9a1ab5a58cabf54c45790d3fe391b280feb3741321205687f9d2abbe73cd4"
+    },
+    {
+      "path": "runs/iteration1889-c189/canonical/fault-proof.jsonl",
+      "sha256": "2aaddf52062c29af5349bf510b02b93759a08149bd6ae48475abc91a91696192"
+    },
+    {
+      "path": "runs/iteration1889-c189/canonical/child.out",
+      "sha256": "a88197e33bc78ab33bcb652270819bdb269acb9f299f957763ba0f6bd906caf8"
+    },
+    {
+      "path": "runs/iteration1889-c189/canonical/child.err",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/iteration1889-c189/canonical/stdin.txt",
+      "sha256": "3fef603fc36e8eae2678ee7ff89abc6c99d6fed9ed5140e149d8c2cb8fdb615d"
+    },
+    {
+      "path": "runs/iteration1889-c189/canonical/desktop.jsonl",
+      "sha256": "13b754d661a816878ea413453853ded606eeba59ae8c5821f65fcc8cee3c1bd2"
+    },
+    {
+      "path": "runs/iteration1889-c189/canonical/verify.json",
+      "sha256": "7d625ed54ed9a8291053b0b7804e171aaebae597c60c52cae3b2824525c326b3"
+    },
+    {
+      "path": "runs/iteration1889-c189/mutation-summary.json",
+      "sha256": "65b1d4b82b3329995a8649c0f9a7d3d6223fcc031440cf63261c2de8d94c0375"
+    },
+    {
+      "path": "runs/iteration1889-c189/contracts.json",
+      "sha256": "393673b0dee061441ef0b952254f028e55da1b2eb02f0692aa58fcc16fa4c2e0"
+    }
+  ],
+  "reporter_protocol": {
+    "dispatch_after": "Parent independently verifies actual strategist execution provenance, verify-transition and activate. No C190 RE before one verified and acknowledged C189 reporter.",
+    "receipt": "reviews/transitions/RE-C189-r1-to-RE-C190.receipt.json",
+    "role": "re-results-reporter through existing OMP @task; RESULTS_RU only; no research/tests/runtime/delegation",
+    "recorded_utc": "REQUIRED FROM PARENT: sample system clock immediately before the single reporter dispatch; supply structured recorded_utc verbatim. This instruction is not a timestamp. Never substitute closure time.",
+    "append_guard": "One unique complete cycle_result block; preserve all outside bytes and existing timestamps; completed duplicate no-op. Parent verifies provenance/content then reported --cycle RE-C189.",
+    "length": "60–120 Russian words advisory; complete required factual coverage takes precedence."
+  }
+}

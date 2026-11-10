@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C189",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "outcome": "Exact technical-key discovery and current-preview lifetime supported; bounded prepared-content same-child recovery. Original ordinary-stream and finite full-population/structural proof incomplete. Closed, not renamed as proof repair.",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1887,
+  "review_baseline": 1887,
+  "review_budget": 3,
+  "iteration_range": [
+    1888,
+    1889
+  ],
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    1888,
+    1889
+  ],
+  "counted_iterations": 2,
+  "final_interval_iterations": 2,
+  "final_interval_iteration_ids": [
+    1888,
+    1889
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "durable_starts": [
+    {
+      "iteration": 1888,
+      "iteration_id": "Iteration1888",
+      "cycle_id": "RE-C189",
+      "started_utc": "2026-11-10T00:02:24.136615+00:00"
+    },
+    {
+      "iteration": 1889,
+      "iteration_id": "Iteration1889",
+      "cycle_id": "RE-C189",
+      "started_utc": "2026-11-10T00:18:49.379822+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1888,
+      "iteration_id": "Iteration1888",
+      "cycle_id": "RE-C189",
+      "outcome": "completed",
+      "body_sha256": "1f5290d1ae4d20ec347b8b9c0d96a9a4f839f06b2652405b23c42c53770b7bbd"
+    },
+    {
+      "iteration": 1889,
+      "iteration_id": "Iteration1889",
+      "cycle_id": "RE-C189",
+      "outcome": "completed",
+      "body_sha256": "9dff878883851f2c566c292681e10bab907b1957a39777a31ae5160eb9f85682"
+    }
+  ],
+  "review_path": "reviews/review-RE-C189-r1.md",
+  "review_sha256": "0daa3c0ade11732373f0ce28b4a59da4eca22013d488b8a88cd6380dd8041c35",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C189/task-plan-r1.md",
+      "sha256": "fe75a3735b04c202819bb5197b13030239291379ded75647f3c86934d00f7212"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C189/iteration-reports.md",
+      "sha256": "34549193494e15565a79f3f1f4a7e87318db576a86f08cf7cd468072452e28c4"
+    }
+  ],
+  "reviewer_verification_path": "reviews/archive/RE-C189/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "e51742b9b5f76daaeb1f8f06a54c9e19325265268f647397e6da85767d63336d",
+  "original_acceptance": {
+    "1": "supported bounded exact discovery",
+    "2": "supported exercised lifetime/read-only map",
+    "3": "partial: real late preparation restoration/retry, but command output buffered and full original files absent",
+    "4": "partial: broader files/independent declarations/resolver/structural guards unproved"
+  },
+  "corrections_preserved": [
+    "late1889 begin after substantive work; actual timestamp not backdated",
+    "nine mutations are artifact/record witnesses, not nine live trials",
+    "three read-only commands intervene between fault and identical retry",
+    "buffered observation does not prove unbuffered ordinary-stream no-fragment",
+    "15/15 retained verifier and helper9/9 do not establish full original acceptance"
+  ],
+  "successor": {
+    "cycle_id": "RE-C190",
+    "revision": 1,
+    "type": "non-destructive inspection of the current commander owner checkpoint",
+    "global_milestone": "G5",
+    "baseline_iteration": 1889,
+    "review_baseline": 1889,
+    "N": 3
+  },
+  "recorded_utc": "2026-11-10T00:26:25.188905+00:00"
+}

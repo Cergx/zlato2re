@@ -3390,6 +3390,109 @@ else:
         self.assertIn('there is no current trade request preview', text)
         self.assertIn('Session closed.', text)
 
+    def test_trade_find_preserves_every_exact_match_and_global_ordinal(self):
+        """Exact-key discovery keeps all duplicate rows and source ordinals."""
+        import io
+        session = PlacedTerminalSession(level='l2_1', target=(233, 155))
+        session.open()
+        session.choose(4293)
+        preview = session.trade_preview
+        expected = [(ordinal, row) for ordinal, row in enumerate(preview['rows'], 1)
+                    if row['id'] == 'MON_1_0_1']
+        self.assertEqual(len(expected), 15)
+        stream = io.StringIO()
+        session.print_trade_find('MON_1_0_1', stream)
+        text = stream.getvalue()
+        self.assertIn('Trade find MON_1_0_1 in the current preview from ', text)
+        self.assertIn('  query: MON_1_0_1 (exact case-sensitive technical id); '
+                      'matches: 15 of 417 in source order', text)
+        match_lines = [line for line in text.splitlines()
+                       if line.startswith('  [')]
+        self.assertEqual(len(match_lines), 15)
+        self.assertEqual([int(line.split(']', 1)[0][3:]) for line in match_lines],
+                         [ordinal for ordinal, _row in expected])
+        for ordinal, row in expected:
+            self.assertIn('  [%d] %s\tref %s\t%s\t%s'
+                          % (ordinal, row['id'], row['item_reference'],
+                             row['packaged_name'], ','.join(
+                                 str(value) for value in row['raw_numbers'])),
+                          text)
+        self.assertIn('this lookup selected nothing', text)
+        # A nonmoney key resolves its own source row, not a nearest match.
+        nonmoney = [(ordinal, row) for ordinal, row in enumerate(preview['rows'], 1)
+                    if row['id'] == 'MAT_1_15_1']
+        self.assertEqual(len(nonmoney), 1)
+        self.assertEqual(nonmoney[0][0], 417)
+        stream = io.StringIO()
+        session.print_trade_find('MAT_1_15_1', stream)
+        nonmoney_text = stream.getvalue()
+        self.assertIn('matches: 1 of 417', nonmoney_text)
+        self.assertIn('  [417] MAT_1_15_1\tref 436\t', nonmoney_text)
+        self.assertEqual(nonmoney_text.count('  ['), 1)
+
+    def test_trade_find_is_exact_case_sensitive_and_state_free(self):
+        """No prefix/casefold match; no-match is a body, not a preview refusal."""
+        import io
+        session = PlacedTerminalSession(level='l2_1', target=(233, 155))
+        session.open()
+        session.choose(4293)
+        preview = session.trade_preview
+        before = _whole_transition_snapshot(session)
+        for key in ('mon_1_0_1', 'MON_1_0', 'MON_1_0_1_extra', 'NOPE'):
+            stream = io.StringIO()
+            session.print_trade_find(key, stream)
+            text = stream.getvalue()
+            self.assertIn('  query: %s (exact case-sensitive technical id); '
+                          'matches: 0 of 417 in source order' % key, text)
+            self.assertNotIn('  [', text)
+            self.assertIn('no rows match this exact case-sensitive technical id',
+                          text)
+        self.assertEqual(_whole_transition_snapshot(session), before)
+        self.assertIs(session.trade_preview, preview)
+
+    def test_trade_find_preparation_failure_writes_nothing(self):
+        """The complete response is prepared before the first byte."""
+        import io
+        session = PlacedTerminalSession(level='l2_1', target=(233, 155))
+        session.open()
+        session.choose(4293)
+        preview = session.trade_preview
+        bad = dict(preview)
+        rows = [dict(row) for row in preview['rows']]
+        money = next(index for index, row in enumerate(rows)
+                     if row['id'] == 'MON_1_0_1')
+        rows[money]['raw_numbers'] = 5       # not iterable: preparation fails
+        bad['rows'] = rows
+        session.trade_preview = bad
+        try:
+            stream = io.StringIO()
+            with self.assertRaises(TypeError):
+                session.print_trade_find('MON_1_0_1', stream)
+            self.assertEqual(stream.getvalue(), '')
+        finally:
+            session.trade_preview = preview
+
+    def test_trade_find_command_refuses_malformed_and_stale_inputs(self):
+        """Missing/extra arguments refuse; no preview and no-match stay distinct."""
+        import io
+        session = PlacedTerminalSession(level='l2_1', target=(233, 155))
+        stream = io.StringIO()
+        session.run(stdin=io.StringIO(
+            'trade-find MON_1_0_1\n'
+            'trade-find\n'
+            'trade-find MON_1_0_1 extra\n'
+            '4293\n'
+            'trade-find mon_1_0_1\n'
+            'quit\n'), stdout=stream)
+        text = stream.getvalue()
+        self.assertIn('Refused: there is no current trade request preview', text)
+        self.assertIn('Refused: use trade-find <technical-key> (one exact '
+                      'case-sensitive id); state unchanged.', text)
+        self.assertIn('matches: 0 of 417 in source order', text)
+        self.assertNotIn('matches: 15 of 417', text)
+        self.assertIn('Session closed.', text)
+
+
     def test_page_command_browses_the_bounded_resource(self):
         """Pages are bounded, ordered and navigable, with global ordinals."""
         import io
