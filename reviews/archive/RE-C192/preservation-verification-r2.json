@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-11-10T22:51:49.171215+00:00",
+  "cycle_id": "RE-C192",
+  "superseded_revision": 2,
+  "next_revision": 3,
+  "archive_hashes_verified": [
+    {
+      "path": "reviews/archive/RE-C192/task-plan-r2.md",
+      "sha256": "c950eeed9bcceee4ad1190b1c3cd83ac077f8df980ccebe97b7cc0f2c5a24adf",
+      "kind": "task_plan"
+    },
+    {
+      "path": "reviews/archive/RE-C192/iteration-reports-before-r3.md",
+      "sha256": "e1cb36dc506e40a39cbd7517e546b3532f90a739f92cbec79a6ff9496c9a884e",
+      "kind": "reports"
+    },
+    {
+      "path": "reviews/archive/RE-C192/global-plan-before-r3.md",
+      "sha256": "983bec97a824d0e084cbe3cb2c03ee687ad3e53b994a15d5e049b6d2f9cd163f",
+      "kind": "global_plan"
+    },
+    {
+      "path": "reviews/archive/RE-C192/user-actions-before-r3.md",
+      "sha256": "031115dc7846c55d978524a44bcfb2fc254cc241b43ba5b014aeb5da09bd2b8d",
+      "kind": "user_actions"
+    },
+    {
+      "path": "reviews/archive/RE-C192/revision2-closure.json",
+      "sha256": "67a7972c760ed2ae039a037ea38c371a3c4d20ea647719f92aefc81de2606f3b",
+      "kind": "closure"
+    }
+  ],
+  "reports_body_byte_identical": true,
+  "original_acceptance_and_boundaries_byte_identical": true,
+  "starts": [
+    1894,
+    1895,
+    1896,
+    1897,
+    1898
+  ],
+  "reports": [
+    1894,
+    1895,
+    1896,
+    1897,
+    1898
+  ],
+  "all_outcomes": "completed",
+  "active_plan_metadata": {
+    "cycle_id": "RE-C192",
+    "revision": 3,
+    "status": "active",
+    "type": "bounded P551 request-bearing checkpoint and ordinary resumed continuation",
+    "global_milestone": "G5",
+    "baseline_iteration": 1893,
+    "review_baseline": 1898,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C192-r2.md"
+  },
+  "active_reports_metadata": {
+    "cycle_id": "RE-C192",
+    "revision": 3,
+    "review_baseline": 1898,
+    "N": 3
+  },
+  "owner_deltas_bounded_to_named_ranges": true,
+  "frozen_surfaces_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "a61f1f5a1943e2c0362b100399ae2601d0fa34a8d45af1999f4161543711147b",
+    "reviews/workflow-status.json": "b2c2fb0acbd72127c8afae9e4fd49cf1011acf2ec8de33a08a420933f91d1b03",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "19828020558942d31d5ae748bb4ec2d880ec0907bdce3c6dbd9b0214bdde1b39"
+  },
+  "product_or_tests_executed": false,
+  "note": "Edit normalized mixed plan newlines; original untouched-line bytes restored before this verification. No active REPORTS reset; only its metadata line changed."
+}

@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C192",
+  "revision": 2,
+  "next_revision": 3,
+  "status": "superseded_revision",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "decision": "revise_approach",
+  "recorded_utc": "2026-11-10T22:48:00.600747+00:00",
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C192-r2.md",
+  "review_sha256": "a41279b735f7befa83ce8b3edb7f969a9803126ce20fdf333e75df078d67195d",
+  "preserved_iterations": [
+    1894,
+    1895,
+    1896,
+    1897,
+    1898
+  ],
+  "iteration_range": [
+    1894,
+    1898
+  ],
+  "outcomes": {
+    "1894": "completed",
+    "1895": "completed",
+    "1896": "completed",
+    "1897": "completed",
+    "1898": "completed"
+  },
+  "cycle_started_iterations": 5,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 5,
+  "next_review_baseline": 1898,
+  "next_review_budget": 3,
+  "next_iteration": 1899,
+  "report_reset": false,
+  "reporter_required": false,
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C192/task-plan-r2.md",
+      "sha256": "c950eeed9bcceee4ad1190b1c3cd83ac077f8df980ccebe97b7cc0f2c5a24adf",
+      "kind": "task_plan"
+    },
+    {
+      "path": "reviews/archive/RE-C192/iteration-reports-before-r3.md",
+      "sha256": "e1cb36dc506e40a39cbd7517e546b3532f90a739f92cbec79a6ff9496c9a884e",
+      "kind": "reports"
+    }
+  ],
+  "summary": "Bool fixed and captured refusal/save joins supported; stale-result/read pairs/main structural controls/raw execution provenance still incomplete."
+}

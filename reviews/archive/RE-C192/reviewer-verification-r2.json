@@ -1,0 +1,317 @@
+{
+  "kind": "read-only retained-artifact review; no product/test/native execution",
+  "recorded_utc": "2026-11-10T22:46:48.390594+00:00",
+  "recorded_checks": {
+    "checks": 77,
+    "passed": 77,
+    "failures": []
+  },
+  "pids": {
+    "writer": 24028,
+    "fresh": 24176,
+    "load": 9016
+  },
+  "product_pins_match_now": {
+    "replay\\placed_checkpoint.py": true,
+    "replay\\placed_session.py": true,
+    "replay\\placed_terminal.py": true,
+    "tests\\test_placed_terminal.py": true,
+    "runs\\iteration1898-c192\\full_snapshot.py": true,
+    "runs\\iteration1898-c192\\envelope_child.py": true,
+    "runs\\iteration1898-c192\\fresh_child.py": true,
+    "runs\\iteration1898-c192\\load_fault_child.py": true
+  },
+  "script_pins_match_now": {
+    "envelope.py": true,
+    "full_snapshot.py": true,
+    "envelope_child.py": true,
+    "fresh_child.py": true,
+    "load_fault_child.py": true
+  },
+  "refusals": [
+    {
+      "role": "writer",
+      "index": 7,
+      "event": "save",
+      "error": "PlacedSessionRefused: cannot save while a page is open; dismiss or answer it first",
+      "equal": true,
+      "field_count": 35,
+      "files": [
+        "a",
+        "active",
+        "b",
+        "bad",
+        "configured_save",
+        "fault",
+        "seed_a",
+        "seed_b"
+      ],
+      "changed": []
+    },
+    {
+      "role": "writer",
+      "index": 11,
+      "event": "resume",
+      "error": "PlacedCheckpointError: P551 requests are not the exact authored two-request sequence",
+      "equal": true,
+      "field_count": 35,
+      "files": [
+        "a",
+        "active",
+        "b",
+        "bad",
+        "configured_save",
+        "fault",
+        "seed_a",
+        "seed_b"
+      ],
+      "changed": []
+    },
+    {
+      "role": "writer",
+      "index": 13,
+      "event": "save",
+      "error": "OSError: injected P551 publication failure",
+      "equal": true,
+      "field_count": 35,
+      "files": [
+        "a",
+        "active",
+        "b",
+        "bad",
+        "configured_save",
+        "fault",
+        "seed_a",
+        "seed_b"
+      ],
+      "changed": []
+    },
+    {
+      "role": "load",
+      "index": 1,
+      "event": "resume",
+      "error": "OSError: injected post-decode pre-install failure",
+      "equal": true,
+      "field_count": 35,
+      "files": [
+        "a",
+        "active",
+        "b",
+        "bad",
+        "configured_save",
+        "fault",
+        "seed_a",
+        "seed_b"
+      ],
+      "changed": []
+    }
+  ],
+  "loads": [
+    {
+      "role": "writer",
+      "index": 4,
+      "requested": "C:\\re\\zlato2re\\runs\\iteration1898-c192\\run\\b.json",
+      "before_committed": {},
+      "after_committed": {
+        "L11_Turbern_Capital_n3_GetMoney": 1.0
+      },
+      "before_closed_view": null,
+      "after_closed_view": null,
+      "before_published": null,
+      "after_published": null,
+      "before_policy_result": null,
+      "after_policy_result": null,
+      "files_equal": true
+    },
+    {
+      "role": "writer",
+      "index": 5,
+      "requested": "C:\\re\\zlato2re\\runs\\iteration1898-c192\\run\\a.json",
+      "before_committed": {
+        "L11_Turbern_Capital_n3_GetMoney": 1.0
+      },
+      "after_committed": {},
+      "before_closed_view": null,
+      "after_closed_view": null,
+      "before_published": null,
+      "after_published": null,
+      "before_policy_result": null,
+      "after_policy_result": null,
+      "files_equal": true
+    },
+    {
+      "role": "writer",
+      "index": 6,
+      "requested": "C:\\re\\zlato2re\\runs\\iteration1898-c192\\run\\b.json",
+      "before_committed": {},
+      "after_committed": {
+        "L11_Turbern_Capital_n3_GetMoney": 1.0
+      },
+      "before_closed_view": null,
+      "after_closed_view": null,
+      "before_published": null,
+      "after_published": null,
+      "before_policy_result": null,
+      "after_policy_result": null,
+      "files_equal": true
+    },
+    {
+      "role": "writer",
+      "index": 10,
+      "requested": "C:\\re\\zlato2re\\runs\\iteration1898-c192\\run\\b.json",
+      "before_committed": {},
+      "after_committed": {
+        "L11_Turbern_Capital_n3_GetMoney": 1.0
+      },
+      "before_closed_view": null,
+      "after_closed_view": null,
+      "before_published": null,
+      "after_published": null,
+      "before_policy_result": null,
+      "after_policy_result": null,
+      "files_equal": true
+    },
+    {
+      "role": "load",
+      "index": 2,
+      "requested": "C:\\re\\zlato2re\\runs\\iteration1898-c192\\run\\b.json",
+      "before_committed": {},
+      "after_committed": {
+        "L11_Turbern_Capital_n3_GetMoney": 1.0
+      },
+      "before_closed_view": null,
+      "after_closed_view": null,
+      "before_published": null,
+      "after_published": null,
+      "before_policy_result": null,
+      "after_policy_result": null,
+      "files_equal": true
+    }
+  ],
+  "observed_snapshots": 32,
+  "all_snapshot_keys_match_generated_prelaunch": true,
+  "configured_save_all_immediate_maps_match": true,
+  "passive": {
+    "pid": 24176,
+    "view": null,
+    "closed_view": null,
+    "committed": {
+      "L11_Turbern_Capital_n3_GetMoney": 1.0
+    },
+    "quest_requests": [
+      {
+        "command_id": 117440514,
+        "reference": "L10_money",
+        "stage_reference": "hvarung"
+      },
+      {
+        "command_id": 117440513,
+        "reference": "L10_money",
+        "stage_reference": "L10_money_1"
+      }
+    ],
+    "checkpoint_path": "C:\\re\\zlato2re\\runs\\iteration1898-c192\\run\\b.json",
+    "resumed": true,
+    "delivery": {
+      "generation": 0,
+      "active": true
+    },
+    "presentation": {
+      "cached_id": null,
+      "mirror_id": null,
+      "content": null,
+      "unsupported": null
+    }
+  },
+  "streams": {
+    "writer": {
+      "stdin": {
+        "bytes": 1027,
+        "raw_sha256": "a2cc8c949e3adb2afa2a21a8e7598f2224b6b2f38a16bcadb370b73ee8909427",
+        "claimed_sha256": "6cbad78dfe07cf1b15251c860ed454c8d9ca3be248947fd3f78e53ac79bf8258",
+        "raw_matches": false,
+        "normalized_utf8_matches": true
+      },
+      "stdout": {
+        "bytes": 21728,
+        "raw_sha256": "1192f4a695181437ec9e969768a1a37a9e594a3bc018c08c92ebaeb7215e96b0",
+        "claimed_sha256": "d36fd40ca626e022a5260bcb86b7c5004da87af8df88c896ab937a16a0f63b45",
+        "raw_matches": false,
+        "normalized_utf8_matches": true
+      },
+      "stderr": {
+        "bytes": 0,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "claimed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "raw_matches": true,
+        "normalized_utf8_matches": true
+      }
+    },
+    "fresh": {
+      "stdin": {
+        "bytes": 53,
+        "raw_sha256": "82bf93e11ca747c7173d00378820837561fdf6924c9d3055c9818cd4fdcc6937",
+        "claimed_sha256": "48060c590f666895d4203a9ff217898819efab7243cb579928da3224c74bbf61",
+        "raw_matches": false,
+        "normalized_utf8_matches": true
+      },
+      "stdout": {
+        "bytes": 7005,
+        "raw_sha256": "9842bfbea695aca9790f9a6197167ebd3b27e639014bc713b2fabae950ee6c7e",
+        "claimed_sha256": "488f7bc0df08a2ea8d7d25d624efcf928c3a690aaea11e59c66d4f273fe3e894",
+        "raw_matches": false,
+        "normalized_utf8_matches": true
+      },
+      "stderr": {
+        "bytes": 0,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "claimed_sha256": null,
+        "raw_matches": null,
+        "normalized_utf8_matches": null
+      }
+    },
+    "load": {
+      "stdin": {
+        "bytes": 199,
+        "raw_sha256": "07af76083fb7e96eba2fcb36c5c526c1f1f956217b6246797bd2745f09fa339c",
+        "claimed_sha256": "906c0c2c3f1334ba693ae0e353f05fb17fe27aa6c64eac61d48ab2913e7ceb00",
+        "raw_matches": false,
+        "normalized_utf8_matches": true
+      },
+      "stdout": {
+        "bytes": 8551,
+        "raw_sha256": "dddf8ebeeb2f50bd872899b1378658c2dabd5431bb4c17f179820935c0c99ec9",
+        "claimed_sha256": "d5504185a3b5da3737b0293dd112e6cbeed38e2f744497def0bbb9634183fe5d",
+        "raw_matches": false,
+        "normalized_utf8_matches": true
+      },
+      "stderr": {
+        "bytes": 0,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "claimed_sha256": null,
+        "raw_matches": null,
+        "normalized_utf8_matches": null
+      }
+    }
+  },
+  "source_identity": {
+    "runs/iteration1898-c192/envelope.py": "01666317999912fecd1af98382c5fbd5f333822c1bc5117cd6f66ad29d648c1f",
+    "runs/iteration1898-c192/full_snapshot.py": "dd26d46783fbb39b9f5ecbef5a1a0b62cab97bf2a6ca6a72f741f9cb87c24bb6",
+    "runs/iteration1898-c192/envelope_child.py": "799de2fa432076a10187aaa277dc46b552b69d4e05eb4c16c141fdfb3f06c2b7",
+    "runs/iteration1898-c192/fresh_child.py": "5c9e1c301db8cb6b269b80f2b7654a00a4c4960b173baacbb3615619e46f6dff",
+    "runs/iteration1898-c192/load_fault_child.py": "4847e8b041612cd30fc13c457ab49428f941f931a56f06308ca745413b06ba38",
+    "runs/iteration1898-c192/prelaunch.json": "496034239ac997bad961ab8d7b0f98c5f47fc35ae14fa0d3fe112b71f9fcf0ad",
+    "runs/iteration1898-c192/envelope-summary.json": "400dc545be8bb52554ad661acc4d610c4ccb8e61b4796d936d5f8edfb553708b",
+    "replay/placed_session.py": "f6cc0907a66c3f6e01b244cb1afebe80edfa5851d6245c213324d169924cd54b",
+    "replay/placed_checkpoint.py": "1a6489ea61f585045f7391531bfe38a3b2adeaddb2baa0122455e17fa4e0ab9b",
+    "replay/placed_terminal.py": "9f4cdad576c553a806b7c66154dc37f913f6d09c5f386adfb05051ca0ce279fb"
+  },
+  "limits": [
+    "Snapshots wrap Save/resume/restart only; inspect/quest-requests have no immediate observation pairs.",
+    "36 top-level keys include label; trade_preview/source handles/text blobs/persons/allow_journey omitted; set/frozenset session values stringified.",
+    "All five successful Loads start with closed_view/published/policy_result null; no stale-result retirement exercised.",
+    "Generated model_fields comes from the same snapshot helper; receiver_fields unused by verifier.",
+    "No main-verifier mutation campaign or child failing sink/control installed.",
+    "capture_output/text mode is whole-process capture, not retained ordered raw writes; six nonempty stream digest claims match normalized text only."
+  ]
+}
