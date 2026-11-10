@@ -259,9 +259,16 @@ def _p551_committed_block(committed):
         raise PlacedCheckpointError('P551 committed overrides must be an object')
     if not committed:
         return {}
-    if committed != P551_COMMITTED:
+    if set(committed) != set(P551_COMMITTED):
         raise PlacedCheckpointError(
             'P551 committed overrides are not the authored state')
+    for name, value in committed.items():
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise PlacedCheckpointError(
+                'P551 committed override %r is not a number' % name)
+        if float(value) != P551_COMMITTED[name]:
+            raise PlacedCheckpointError(
+                'P551 committed overrides are not the authored state')
     return {name: float(value) for name, value in committed.items()}
 
 

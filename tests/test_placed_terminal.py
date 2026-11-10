@@ -927,6 +927,8 @@ class PlacedTerminalTest(unittest.TestCase):
             'resource': changed(lambda d: d.update(resource_sha256='0' * 64)),
             'committed': changed(lambda d: d.update(
                 committed={'L11_Turbern_Capital_n3_GetMoney': 2.0})),
+            'bool-committed': changed(lambda d: d.update(
+                committed={'L11_Turbern_Capital_n3_GetMoney': True})),
             'pair': changed(lambda d: d['requests'][0].update(
                 reference='L10_money_2')),
             'order': changed(lambda d: d.update(requests=requests[::-1])),
@@ -1000,6 +1002,30 @@ class PlacedTerminalTest(unittest.TestCase):
             self.assertEqual(
                 (dict(b.committed), json.loads(json.dumps(b.quest_requests)),
                  b.checkpoint_path, b.resumed), before_bad)
+
+            with open(path_b, encoding='utf-8') as stream:
+                bool_document = json.load(stream)
+            bool_document['committed'] = {
+                'L11_Turbern_Capital_n3_GetMoney': True}
+            path_bool = os.path.join(base, 'bool.json')
+            with open(path_bool, 'w', encoding='utf-8') as stream:
+                json.dump(bool_document, stream)
+            before_bool = (dict(b.committed), json.loads(json.dumps(
+                b.quest_requests)), b.checkpoint_path, b.resumed)
+            with self.assertRaises(placed_checkpoint.PlacedCheckpointError):
+                b.resume(path_bool)
+            self.assertEqual(
+                (dict(b.committed), json.loads(json.dumps(b.quest_requests)),
+                 b.checkpoint_path, b.resumed), before_bool)
+            b.committed = {'L11_Turbern_Capital_n3_GetMoney': True}
+            with open(path_target, 'wb') as stream:
+                stream.write(b'previous-bytes')
+            with self.assertRaises(placed_checkpoint.PlacedCheckpointError):
+                b.save(path_target)
+            with open(path_target, 'rb') as stream:
+                self.assertEqual(stream.read(), b'previous-bytes')
+            self.assertEqual(b.checkpoint_path, path_b)
+            b.committed = {'L11_Turbern_Capital_n3_GetMoney': 1.0}
 
             unrepresented = PlacedTerminalSession(level='l10_1_4',
                                                   target=(29, 40))

@@ -2,7 +2,7 @@
 
 # Active autonomous RE iteration reports
 
-RE-C192 r1/G5/N3 — bounded P551 request-bearing checkpoint and ordinary resumed continuation. Baseline/review1893; one COMPLETED start/report1894 (schema9 P551 A/B profile, strict save/resume dispatch, ordinary Restart/load and fresh-process continuation; verifier16/16; full suite175 OK); one COMPLETED start/report1895 (held stdin/stdout A/B and B/A loads, Restart byte preservation, one atomic writer fault with exact restoration and same-child identical retry; 52/52 checks); one COMPLETED start/report1896 (distinct fresh passive reader before auto-open plus post-decode/pre-install fault, exact restoration and identical-path retry; 30/30 checks). Interval3/3 spent; review due now. ONLY after verified transition activation and acknowledged C191 reporting. Staged plan/report files are not activation. BEGIN BEFORE substantive work.
+RE-C192 r1/G5/N3 — bounded P551 request-bearing checkpoint and ordinary resumed continuation. Baseline/review1893; one COMPLETED start/report1894 (schema9 P551 A/B profile, strict save/resume dispatch, ordinary Restart/load and fresh-process continuation; verifier16/16; full suite175 OK); one COMPLETED start/report1895 (held stdin/stdout A/B and B/A loads, Restart byte preservation, one atomic writer fault with exact restoration and same-child identical retry; 52/52 checks); one COMPLETED start/report1896 (distinct fresh passive reader before auto-open plus post-decode/pre-install fault, exact restoration and identical-path retry; 30/30 checks); one COMPLETED start/report1897 (committed boolean reproduced, rejected by writer/Save/reader without publication/adoption/install; 7/7; lifecycle52/52 and recovery30/30 rerun; full suite175 OK). Interval1/3. ONLY after verified transition activation and acknowledged C191 reporting. Staged plan/report files are not activation. BEGIN BEFORE substantive work.
 
 C191 CLOSED PARTIAL r1, two COMPLETED starts1892–1893 (cycle2/10, final interval2/3). Verbatim final plan/every start/report/BOTH late-start corrections and closure preserved in reviews/archive/RE-C191/. Exact request-only readout, actual P551 two-request lifecycle, request-specific closed Save/Load refusals, Restart/fresh production and one complete-content fault/restoration/identical retry supported. Original groups1/2 bounded supported,3/4 partial: consumed RL_5 save launch-only, shared declarations and main structural/successor guards incomplete. Canonical21492/exit0/13/13; eight artifact witnesses are not eight live faults. No C191/C158 proof finalizer or retroactive acceptance under C192; new bounded persistence is separate behavior.
 
@@ -123,4 +123,32 @@ decoded witness, no install on fault, exact restoration, identical-path retry,
 and post-retry reads. Full placed-terminal suite is **175 tests OK in 481.193
 s**. PORT_ONLY request continuity only; no native save/Journal/world receiver
 claim; desktop paused; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1897, "iteration_id": "Iteration1897", "cycle_id": "RE-C192", "started_utc": "2026-11-10T22:23:10.497799+00:00"} -->
+
+<!-- re-report {"iteration": 1897, "iteration_id": "Iteration1897", "cycle_id": "RE-C192", "outcome": "completed", "body_sha256": "ea67b3a519ba23ad7048687ffe2e0ba9125950a901d1eb9c9c3f9d022b38f4a9"} -->
+**Reproduced boolean gap.** Before the fix, the schema9 encoder/decoder accepted
+`committed {'L11_Turbern_Capital_n3_GetMoney': True}` and returned `1.0`; the
+actual pre-fix acceptance is retained at
+`runs/iteration1897-c192/bool-accepted-before.txt` and was the r1 review's named
+gap.
+
+**Fix and refusal.** `replay/placed_checkpoint.py` now requires the exact P551
+key set, a non-bool numeric value and exactly the authored scalar in the shared
+`_p551_committed_block`. Writer, ordinary Save and ordinary Load all reject the
+boolean with `P551 committed override ... is not a number`. The ordinary Save
+left its target preimage (14 bytes, `11bf32ae…`) unchanged and did not adopt a
+path; the ordinary Load left the live B model/path/resumed state unchanged.
+The proof passed 7/7 checks (`runs/iteration1897-c192/bool-proof.json`).
+
+**Regression.** With the fix in place, the 1895 held lifecycle reran 52/52 and
+the 1896 recovery envelope reran 30/30; B remained
+1076/`a4ff6a14…`, and A stayed 870/`cf484786…`. Focused checkpoint tests passed
+2/2 in 10.782 s. Full placed-terminal suite: 175 tests OK in 446.417 s. The broader joined
+model/receiver/file provenance envelope requested by the review remains the
+next work item.
+
+PORT_ONLY P551 request continuity only, not a native `.sav`, Journal, quest
+receiver or world restore; desktop paused; optimization UNMEASURED.
 <!-- /re-report -->

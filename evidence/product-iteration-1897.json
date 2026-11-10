@@ -1,0 +1,53 @@
+{
+  "iteration": 1897,
+  "cycle_id": "RE-C192",
+  "revision": 2,
+  "kind": "committed boolean rejection and regression of the held P551 profile",
+  "recorded_utc": "2026-11-10T22:30:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1897
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_checkpoint.py",
+      "tests/test_placed_terminal.py"
+    ],
+    "note": "replaced dict equality with an exact key set and a numeric non-bool check in the shared P551 committed block, so writer and reader reject True/False before publication or installation"
+  },
+  "measured": {
+    "defect_before": {
+      "artifact": "runs/iteration1897-c192/bool-accepted-before.txt",
+      "result": "the pre-fix encoder/decoder accepted committed {'L11_Turbern_Capital_n3_GetMoney': True} as 1.0"
+    },
+    "after": {
+      "artifact": "runs/iteration1897-c192/bool-proof.json",
+      "checks": 7,
+      "passed": 7,
+      "writer_error": "P551 committed override 'L11_Turbern_Capital_n3_GetMoney' is not a number",
+      "save_error": "P551 committed override 'L11_Turbern_Capital_n3_GetMoney' is not a number",
+      "reader_error": "P551 committed override 'L11_Turbern_Capital_n3_GetMoney' is not a number",
+      "save_no_target_write": true,
+      "save_no_path_adoption": true,
+      "reader_no_install": true,
+      "b_unchanged": {"bytes": 1076, "sha256": "a4ff6a141665baa89c6e6b14f0a3d5af2e091b0adeaab401178f5531c7515997"},
+      "target_preimage": {"bytes": 14, "sha256": "11bf32ae6af36782bad5031290ac7ed0165c3077b7554de8f07470908c9bd7a5"}
+    },
+    "regression": {
+      "lifecycle": {"path": "runs/iteration1895-c192/lifecycle-summary.json", "checks": 52, "passed": 52, "failures": 0, "rerun_log": "runs/iteration1897-c192/lifecycle-rerun.txt"},
+      "recovery": {"path": "runs/iteration1896-c192/recovery-summary.json", "checks": 30, "passed": 30, "failures": 0, "rerun_log": "runs/iteration1897-c192/recovery-rerun.txt"},
+      "targeted_tests": {"ran": 2, "result": "OK", "seconds": 10.782}
+    },
+    "tests": {
+      "full_placed_terminal": {"ran": 175, "result": "OK", "seconds": 446.417}
+    }
+  },
+  "self_corrections": [],
+  "limits": [
+    "This iteration closes the boolean type gap; it does not yet supply the full joined model/receiver/file envelope requested by the r1 review, which remains 1898 work.",
+    "The regression reruns use the existing 1895/1896 harnesses; their prior evidence limits remain binding (PORT_ONLY, no native save/Journal/world claim).",
+    "No desktop/native operation; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}
