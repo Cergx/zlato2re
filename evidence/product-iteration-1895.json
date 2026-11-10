@@ -1,0 +1,65 @@
+{
+  "iteration": 1895,
+  "cycle_id": "RE-C192",
+  "revision": 1,
+  "kind": "held P551 writer/reader lifecycle with one real atomic publication fault and same-child retry",
+  "recorded_utc": "2026-11-10T22:18:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1895
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [],
+    "note": "no product change in 1895: the 1894 schema9 P551 profile is exercised in one actual stdin/stdout child"
+  },
+  "measured": {
+    "canonical": "runs/iteration1895-c192/ordinary",
+    "child_pid": 11628,
+    "exit": 0,
+    "stderr_empty": true,
+    "events": 16,
+    "checks": {"ran": 52, "passed": 52, "failures": 0},
+    "documents": {
+      "a": {"bytes": 870, "sha256": "cf484786d915e7efe4a42860f074387cb34e9a68fd74921f7adc4a79a1337718"},
+      "b": {"bytes": 1076, "sha256": "a4ff6a141665baa89c6e6b14f0a3d5af2e091b0adeaab401178f5531c7515997"},
+      "bad": {"bytes": 989, "sha256": "542845c15efe1c91c41fd72bb125f4708dde2b5cf0224422e16099c6a0c93380"}
+    },
+    "lifecycle": "earned/saved B; restart produced fresh A with empty requests; load B while live A; load A while live B; load B again; open page5175; reply8036 closed it; restart preserved B bytes and cleared requests; load B; malformed load refused; active-page save refused; one writer fault on A-prefixed target; identical Save retry wrote B",
+    "counts": {"resume_b": 3, "resume_a": 1, "restarts": 2, "faults": 1},
+    "fault": {
+      "path": "runs/iteration1895-c192/ordinary/fault-target.json",
+      "preimage_bytes": 870,
+      "preimage_sha256": "cf484786d915e7efe4a42860f074387cb34e9a68fd74921f7adc4a79a1337718",
+      "fired": true,
+      "restored_before_refusal": true,
+      "named_refusal": "Refused: injected P551 publication failure; state unchanged.",
+      "retry_after_bytes": 1076,
+      "retry_after_sha256": "a4ff6a141665baa89c6e6b14f0a3d5af2e091b0adeaab401178f5531c7515997",
+      "same_child_pid": 11628,
+      "target_changed": true
+    },
+    "active_refusal": "Refused: cannot save while a page is open; dismiss or answer it first; state unchanged.; no active-refusal.json file",
+    "malformed_refusal": "Refused: P551 requests are not the exact authored two-request sequence; state unchanged.; the live B model, path and resumed flag remained unchanged",
+    "offered_continuation": "Page 5175 -> reply8036 -> Closed without a page (closed_without_page); post-load reads retained exactly two requests",
+    "artifacts": {
+      "harness": "runs/iteration1895-c192/lifecycle.py",
+      "child": "runs/iteration1895-c192/child.py",
+      "observations": "runs/iteration1895-c192/ordinary/child-observations.json",
+      "stdout": "runs/iteration1895-c192/ordinary/child-stdout.txt",
+      "stderr": "runs/iteration1895-c192/ordinary/child-stderr.txt",
+      "summary": "runs/iteration1895-c192/lifecycle-summary.json"
+    },
+    "tests": {
+      "full_placed_terminal": {"ran": 175, "result": "OK", "seconds": 578.683}
+    }
+  },
+  "self_corrections": [],
+  "limits": [
+    "One held l10_1_4 child; the fresh passive-observer reader and post-decode/pre-install fault are assigned to 1896.",
+    "The writer fault is a reached atomic writer edge (os.replace) with exact target preimage and same-child identical retry; it is not a live native save path.",
+    "The malformed document is a guarded negative, never authored evidence; active-page refusal is exercised in the same child.",
+    "No native Journal/quest receiver/save/world claim; PORT_ONLY; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}

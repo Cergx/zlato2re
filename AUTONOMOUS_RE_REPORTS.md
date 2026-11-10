@@ -2,7 +2,7 @@
 
 # Active autonomous RE iteration reports
 
-RE-C192 r1/G5/N3 — bounded P551 request-bearing checkpoint and ordinary resumed continuation. Baseline/review1893; one COMPLETED start/report1894 (schema9 P551 A/B profile, strict save/resume dispatch, ordinary Restart/load and fresh-process continuation; verifier16/16; full suite175 OK). Next1895/review by1896 ONLY after verified transition activation and acknowledged C191 reporting. Staged plan/report files are not activation. BEGIN BEFORE substantive work.
+RE-C192 r1/G5/N3 — bounded P551 request-bearing checkpoint and ordinary resumed continuation. Baseline/review1893; one COMPLETED start/report1894 (schema9 P551 A/B profile, strict save/resume dispatch, ordinary Restart/load and fresh-process continuation; verifier16/16; full suite175 OK); one COMPLETED start/report1895 (held stdin/stdout A/B and B/A loads, Restart byte preservation, one atomic writer fault with exact restoration and same-child identical retry; 52/52 checks). Next1896/review by1896 ONLY after verified transition activation and acknowledged C191 reporting. Staged plan/report files are not activation. BEGIN BEFORE substantive work.
 
 C191 CLOSED PARTIAL r1, two COMPLETED starts1892–1893 (cycle2/10, final interval2/3). Verbatim final plan/every start/report/BOTH late-start corrections and closure preserved in reviews/archive/RE-C191/. Exact request-only readout, actual P551 two-request lifecycle, request-specific closed Save/Load refusals, Restart/fresh production and one complete-content fault/restoration/identical retry supported. Original groups1/2 bounded supported,3/4 partial: consumed RL_5 save launch-only, shared declarations and main structural/successor guards incomplete. Canonical21492/exit0/13/13; eight artifact witnesses are not eight live faults. No C191/C158 proof finalizer or retroactive acceptance under C192; new bounded persistence is separate behavior.
 
@@ -50,4 +50,42 @@ resume). Focused P551 tests passed 5/5 in 32.666 s. Full placed-terminal suite:
 175 tests OK in 578.683 s. PORT_ONLY request continuity only, not a native `.sav`, Journal,
 quest completion, world restore or save compatibility; no gameplay added;
 desktop paused; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1895, "iteration_id": "Iteration1895", "cycle_id": "RE-C192", "started_utc": "2026-11-10T22:09:08.774570+00:00"} -->
+
+<!-- re-report {"iteration": 1895, "iteration_id": "Iteration1895", "cycle_id": "RE-C192", "outcome": "completed", "body_sha256": "9e7f724637e3ebfc7f335ea118f579c5855d1d07bc4810ed6edc29289f80c80d"} -->
+**Held P551 writer/reader lifecycle.** One actual stdin/stdout child (pid11628,
+exit0, empty stderr) earned and saved B, then exercised A/B and B/A replacements
+from the annotated schema9 profile. It resumed B while live A (page16931/empty),
+resumed A while live B (empty), resumed B again, opened page5175, and accepted
+offered reply8036 (`Closed without a page (closed_without_page)`). Every
+post-load read retained exactly the two ordered requests; no route re-executed.
+
+**Restart and files.** Two Restart events produced fresh page16931 with committed
+`{}` and requests `[]`, retained the previously adopted checkpoint path, and
+left the file bytes unchanged. A's three saves and B's save all reported profile
+`p551`; child B is byte-identical to the independently seeded B. A/B documents
+remain distinct (870/`cf484786…` versus 1076/`a4ff6a14…`).
+
+**Real writer edge.** At one reached atomic `os.replace` publication edge the
+target held A (870/`cf484786…`). The injected failure fired after the temporary
+payload was prepared, the exact replace callable was restored before the named
+`Refused: injected P551 publication failure; state unchanged.` appeared, and the
+target stayed at the A preimage with the live B model/path/file unchanged. The
+identical Save retried in the same child and changed the target to B
+(1076/`a4ff6a14…`), not a same-image no-op.
+
+**Refusals and negatives.** Active-page Save refused without creating
+`active-refusal.json`. A guarded malformed document (one request instead of the
+authored pair) refused after full strict decode and left B's committed, requests,
+path and resumed flag intact. Non-P551/request unit refusals remain covered by
+the 1894 suite.
+
+**Finite proof.** The held lifecycle verifier passed **52/52** checks: event
+order, exact A/B domains, path/file/resumed joins, restart byte preservation,
+fault preimage/restoration, same-child retry, active/malformed refusals, and
+offered continuation. Full placed-terminal suite remains **175 tests OK in
+578.683 s**. PORT_ONLY request continuity only; no native save/Journal/world
+claim; desktop paused; optimization UNMEASURED.
 <!-- /re-report -->
