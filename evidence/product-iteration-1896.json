@@ -1,0 +1,68 @@
+{
+  "iteration": 1896,
+  "cycle_id": "RE-C192",
+  "revision": 1,
+  "kind": "distinct fresh passive P551 reader and post-decode/pre-install recovery",
+  "recorded_utc": "2026-11-10T22:22:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1896
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [],
+    "note": "no product change in 1896: the immutable 1895 B document is consumed by distinct fresh/load processes"
+  },
+  "measured": {
+    "b": {"path": "runs/iteration1895-c192/ordinary/b.json", "bytes": 1076, "sha256": "a4ff6a141665baa89c6e6b14f0a3d5af2e091b0adeaab401178f5531c7515997"},
+    "fresh_reader": {
+      "pid": 22356,
+      "returncode": 0,
+      "passive_boundary": "after ordinary --resume-checkpoint, before first automatic open",
+      "passive_view": null,
+      "committed": {"L11_Turbern_Capital_n3_GetMoney": 1.0},
+      "requests": 2,
+      "resumed": true,
+      "checkpoint_path": "runs/iteration1895-c192/ordinary/b.json",
+      "page_after_open": 5175,
+      "offered_reply": 8036,
+      "continuation": "Closed without a page (closed_without_page)",
+      "request_rows_after": 2
+    },
+    "load_fault": {
+      "pid": 19896,
+      "returncode": 0,
+      "decode_calls": 2,
+      "fault": "injected post-decode pre-install failure",
+      "decoded_witness": {"payload_bytes": 1076, "payload_sha256": "a4ff6a141665baa89c6e6b14f0a3d5af2e091b0adeaab401178f5531c7515997", "committed": {"L11_Turbern_Capital_n3_GetMoney": 1.0}, "requests": 2},
+      "decoder_restored_before_refusal": true,
+      "fault_live_state": "A empty, path null, resumed false; encoded bytes absent",
+      "named_refusal": "Refused: injected post-decode pre-install failure; state unchanged.",
+      "retry_same_path": true,
+      "retry_state": "B installed, path b.json, resumed true, exactly two requests; page5175",
+      "decoder_restored_at_exit": true
+    },
+    "checks": {"ran": 30, "passed": 30, "failures": 0},
+    "b_bytes_unchanged": true,
+    "tests": {
+      "full_placed_terminal": {"ran": 175, "result": "OK", "seconds": 481.193}
+    },
+    "artifacts": {
+      "harness": "runs/iteration1896-c192/recovery.py",
+      "fresh_observer": "runs/iteration1896-c192/fresh_observer.py",
+      "load_fault": "runs/iteration1896-c192/load_fault.py",
+      "passive": "runs/iteration1896-c192/ordinary/passive.json",
+      "load_observations": "runs/iteration1896-c192/ordinary/load-observations.json",
+      "decode_witness": "runs/iteration1896-c192/ordinary/decode-witness.json",
+      "summary": "runs/iteration1896-c192/recovery-summary.json"
+    }
+  },
+  "self_corrections": [],
+  "limits": [
+    "Two bounded background child processes; no native save/Journal/world receiver was touched.",
+    "The passive observer wraps the ordinary --resume-checkpoint entry point before its automatic open; it does not add a product code path.",
+    "The post-decode fault is an injected ordinary-Load edge after the full strict decoder returned; it is not a native save failure.",
+    "Distinct PIDs 22356 and19896 are not the 1895 producer 11628; all children remain PORT_ONLY. Optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}

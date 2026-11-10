@@ -2,7 +2,7 @@
 
 # Active autonomous RE iteration reports
 
-RE-C192 r1/G5/N3 — bounded P551 request-bearing checkpoint and ordinary resumed continuation. Baseline/review1893; one COMPLETED start/report1894 (schema9 P551 A/B profile, strict save/resume dispatch, ordinary Restart/load and fresh-process continuation; verifier16/16; full suite175 OK); one COMPLETED start/report1895 (held stdin/stdout A/B and B/A loads, Restart byte preservation, one atomic writer fault with exact restoration and same-child identical retry; 52/52 checks). Next1896/review by1896 ONLY after verified transition activation and acknowledged C191 reporting. Staged plan/report files are not activation. BEGIN BEFORE substantive work.
+RE-C192 r1/G5/N3 — bounded P551 request-bearing checkpoint and ordinary resumed continuation. Baseline/review1893; one COMPLETED start/report1894 (schema9 P551 A/B profile, strict save/resume dispatch, ordinary Restart/load and fresh-process continuation; verifier16/16; full suite175 OK); one COMPLETED start/report1895 (held stdin/stdout A/B and B/A loads, Restart byte preservation, one atomic writer fault with exact restoration and same-child identical retry; 52/52 checks); one COMPLETED start/report1896 (distinct fresh passive reader before auto-open plus post-decode/pre-install fault, exact restoration and identical-path retry; 30/30 checks). Interval3/3 spent; review due now. ONLY after verified transition activation and acknowledged C191 reporting. Staged plan/report files are not activation. BEGIN BEFORE substantive work.
 
 C191 CLOSED PARTIAL r1, two COMPLETED starts1892–1893 (cycle2/10, final interval2/3). Verbatim final plan/every start/report/BOTH late-start corrections and closure preserved in reviews/archive/RE-C191/. Exact request-only readout, actual P551 two-request lifecycle, request-specific closed Save/Load refusals, Restart/fresh production and one complete-content fault/restoration/identical retry supported. Original groups1/2 bounded supported,3/4 partial: consumed RL_5 save launch-only, shared declarations and main structural/successor guards incomplete. Canonical21492/exit0/13/13; eight artifact witnesses are not eight live faults. No C191/C158 proof finalizer or retroactive acceptance under C192; new bounded persistence is separate behavior.
 
@@ -87,5 +87,38 @@ order, exact A/B domains, path/file/resumed joins, restart byte preservation,
 fault preimage/restoration, same-child retry, active/malformed refusals, and
 offered continuation. Full placed-terminal suite remains **175 tests OK in
 578.683 s**. PORT_ONLY request continuity only; no native save/Journal/world
+claim; desktop paused; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1896, "iteration_id": "Iteration1896", "cycle_id": "RE-C192", "started_utc": "2026-11-10T22:14:05.522860+00:00"} -->
+
+<!-- re-report {"iteration": 1896, "iteration_id": "Iteration1896", "cycle_id": "RE-C192", "outcome": "completed", "body_sha256": "a365f91d4bdd7dc58bac5655d34fbced98f2c2ef0e3e2115b0625aa54c6ec1d9"} -->
+**Distinct fresh passive reader.** A fresh ordinary process (pid22356, exit0)
+invoked the supported `--resume-checkpoint` path with the immutable 1895 B
+document. Its observer captured the installed state at the boundary **after
+resume and before the first automatic open**: `view: null`, committed
+`L11_Turbern_Capital_n3_GetMoney=1.0`, exactly two ordered requests, `resumed:
+true`, and the exact `b.json` path. The subsequent ordinary open showed page
+5175 and offered reply8036; accepting it printed `Closed without a page
+(closed_without_page)` and the following ledger read still had exactly two
+requests. This PID is distinct from the 1895 producer; B's 1076/`a4ff6a14…`
+bytes did not change.
+
+**Post-decode/pre-install recovery.** A second distinct ordinary Load child
+(pid19896, exit0) loaded A, then attempted the same B path. The strict decoder
+ran fully and produced a 1076-byte witness with the exact committed value and
+two requests; the injected failure fired **after** that decode and **before**
+installation. The exact decoder was restored before the named `Refused:
+injected post-decode pre-install failure; state unchanged.` appeared; the live
+A state remained empty with no path, no resumed flag and no encoded bytes. The
+identical `load` retry in the same child installed B exactly (path/adopted,
+resumed true, two requests) and `open` showed page5175 with exactly two request
+rows.
+
+**Finite proof.** The recovery harness passed **30/30** checks: passive boundary
+and domain, distinct PIDs, page/offered continuation, B byte stability, one
+decoded witness, no install on fault, exact restoration, identical-path retry,
+and post-retry reads. Full placed-terminal suite is **175 tests OK in 481.193
+s**. PORT_ONLY request continuity only; no native save/Journal/world receiver
 claim; desktop paused; optimization UNMEASURED.
 <!-- /re-report -->
