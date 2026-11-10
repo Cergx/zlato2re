@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C191",
+  "kind": "independent retained-artifact review; no new child, tests or research",
+  "canonical": "runs/iteration1893-c191/canonical",
+  "verifier_command": "python -B runs/iteration1893-c191/verify.py --out runs/iteration1893-c191/canonical",
+  "verifier_stdout": "{\"passed\": 13, \"failures\": 0, \"failed\": []}",
+  "verifier_sha256": "4a8f1a75afc542e6d137fab88c5f8ede399813536ddcbd2d052a59b2446b336b",
+  "child_pid": 21492,
+  "exit": 0,
+  "boundary_count": 24,
+  "read_refusal_pairs_1_based": [[1,2],[6,7],[7,8],[8,9],[10,11],[12,13],[13,14],[16,17],[22,23]],
+  "all_nine_pairs": {
+    "model_fields": 31,
+    "receiver_fields": 7,
+    "path_keyed_files": 35,
+    "model_equal": true,
+    "receivers_equal": true,
+    "files_equal": true
+  },
+  "current_pins": {"checked": 43, "mismatches": [], "before_after_files_equal": true},
+  "raw_surface": {
+    "stream": "child_main._Tee.write forwards each write immediately to the real stream; not whole-command buffering",
+    "empty_bodies": 2,
+    "earned_bodies": 4,
+    "earned_rows": ["[1] command_id=0x07000002 name=RS_QuestEnable reference=L10_money stage_reference=hvarung", "[2] command_id=0x07000001 name=RS_StageEnable reference=L10_money stage_reference=L10_money_1"],
+    "source_route": [8004,8008,9732,9734],
+    "committed": {"L11_Turbern_Capital_n3_GetMoney": 1},
+    "reentry": "Page 5175, reply8036; same two requests",
+    "save_refusal": "the progress checkpoint does not represent committed quest/stage requests",
+    "load_refusal": "the live quest/stage requests are not representable by this checkpoint",
+    "refusal_candidates": "both remain absent",
+    "restart": "clears requests and committed; fresh offered production recreates exact two requests",
+    "fault": "real quest_request_lines completed before exact class binding restoration and raise; raw line45 is the named refusal immediately after the close, followed by the identical retry at line46; no failed-call success fragment"
+  },
+  "scoped_sink": {"seven_child_bindings_true": true, "control_identity_checked": true, "control_raised": "RuntimeError", "desktop_log": "one guarded_entry_control attempt; not OS-wide abstention"},
+  "original_acceptance": {
+    "1": "SUPPORTED bounded public behavior; malformed internal records are synthetic contract cases, not authored live records; prior reported focused3/full171 tests were not rerun by strategist",
+    "2": "SUPPORTED measured P551 lifecycle and declared preservation pairs; not native quest continuity or persistence",
+    "3": "PARTIAL: actual complete-content fault, pass-through stream, exact restoration, immediate identical retry and all nine declared pairs supported; main containers and successors are not all guarded before access",
+    "4": "PARTIAL:43 current matching launch pins and35 immediate paths; consumed RL_5 slot1.sav launch-only, no .sav in immediate maps; expectations share pins module and manifest candidates; main structural limits remain"
+  },
+  "source_binding": {
+    "configured_save": "PlacedSession.__init__ defaults area_key=RL_5; configured_area_save_inputs(area_key) and placed_session_inputs(area_key) consume configured save-derived inputs; terminal argv has no area override. slot1.sav is the RL_5 candidate. It is not an unconsumed context-only pin.",
+    "main_guard_examples": ["verify.py:62-69 guards and manifest resources access execute outside named evaluator", "verify.py:237-242 indexes open_index+1 without successor guard", "verify.py:272-274 indexes restart successor without guard"],
+    "helper_probe_limit": "contracts_probe.py exercises helpers only, not malformed main-verifier artifacts; 9/9 does not cure these omissions",
+    "publication_predicate_limit": "fault_edge checks output count and only the preceding raw line, not a complete delimiter-bounded failed segment; canonical raw stream itself supports the narrower observed claim"
+  },
+  "mutation_review": {
+    "classification": "eight artifact/record witnesses, one live fault trial",
+    "retained_failure_counts": {"wrong_name":1,"wrong_reference":1,"swapped_order":1,"omitted_request":1,"partial_publication":2,"missing_restoration":1,"reentry_duplicate":2,"save_leak":1},
+    "partial_publication": "adds a duplicate successful output-proof record; proves count/population rejection, NOT sensitivity to partial writes in the failed raw segment",
+    "save_leak": "changes manifest.refusal_present, not a live file write",
+    "no_additional_mutations_executed": true
+  },
+  "accounting": {"starts":[1892,1893],"outcomes":["completed","completed"],"cycle_count":2,"interval_count":2,"N":3,"late_starts":"both recorded after substantive work, disclosed and counted; never backdated"},
+  "verdict": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "optimization": "UNMEASURED"
+}

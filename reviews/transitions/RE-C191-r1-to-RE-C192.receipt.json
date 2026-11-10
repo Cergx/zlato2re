@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C191-r1-to-RE-C192",
+  "closed_cycle": "RE-C191",
+  "next_cycle": "RE-C192",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C191-r1.md",
+  "review_sha256": "a4f0f82d7fc153bbc67508b85eaeb158bec87f232974aa0151f88a9fec2e1e91",
+  "next_plan_sha256": "42cb004677c4d3b00e4d39c584739778689aab9630e498f7eb2e3d42fc73585f",
+  "global_plan_sha256": "3757e720620749c87d86d88e3658a6e658395bdbbdcaafa79201449c9508aa30",
+  "user_actions_sha256": "4957503e38b982752a8a3d143f7e742b140f0d42c96653008344619f4f63096d",
+  "reports_sha256": "6cfba2eddab851d8e755ff4c781daa0a903a3252cf7bf559201d32c247c600f8",
+  "closure_path": "reviews/archive/RE-C191/closure.json",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C191/task-plan-r1.md","sha256":"1385395271b5faabdbd55901378b145c3dfad9127f2fb09144a8fa5c7ba89729"},
+    {"kind":"reports","path":"reviews/archive/RE-C191/iteration-reports.md","sha256":"8a749b87943d74f97f2bd258e50a50fe3721d0e5253509cc5df07559f23b31fa"},
+    {"kind":"closure","path":"reviews/archive/RE-C191/closure.json","sha256":"61e113f7d614dd868ec1b21eb266cc13420d8bb51f6a406c51c95f40c94409eb"}
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C191/reporter-inputs.json",
+  "reviewer_verification_path": "reviews/archive/RE-C191/reviewer-verification-r1.json",
+  "successor": {"cycle_id":"RE-C192","revision":1,"global_milestone":"G5","type":"bounded P551 request-bearing checkpoint and ordinary resumed continuation","baseline_iteration":1893,"review_baseline":1893,"N":3},
+  "parent_gate": "Verify actual specialist execution provenance independently; this direct launch is not bridge proof. Verify transition, align factual STATE/NEXT, activate, then one verified acknowledged C191 reporter with fresh parent-sampled recorded_utc before1894. STATE/status/RESULTS_RU remain parent/reporter-owned."
+}

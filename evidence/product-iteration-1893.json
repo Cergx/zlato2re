@@ -1,0 +1,72 @@
+{
+  "iteration": 1893,
+  "cycle_id": "RE-C191",
+  "revision": 1,
+  "kind": "held quest-requests lifecycle with save/load refusals, restart and after-content recovery",
+  "recorded_utc": "2026-11-10T01:32:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1893
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [],
+    "note": "no product change in 1893: the 1892 quest-requests implementation is exercised in one held ordinary child"
+  },
+  "measured": {
+    "canonical": "runs/iteration1893-c191/canonical",
+    "child_pid": 21492,
+    "exit": 0,
+    "watched_paths": 35,
+    "pins": 43,
+    "verifier": {
+      "sha256": "4a8f1a75afc542e6d137fab88c5f8ede399813536ddcbd2d052a59b2446b336b",
+      "checks": 13,
+      "passed": 13,
+      "failures": 0,
+      "pinned_before_child": true
+    },
+    "route": "quest-requests(empty) -> 8004 -> 8008 -> 9732 -> 9734 -> quest-requests(fault) -> quest-requests(retry) -> quest-requests(repeat) -> open(page5175) -> quest-requests(reentry) -> dismiss -> save(refusal) -> load(missing refusal) -> restart -> dismiss -> quest-requests(empty) -> open -> 8004/8008/9732/9734 -> quest-requests(fresh earned) -> quit",
+    "empty_body": "requests: 0 (empty carried ledger) with explicit no-requests line and read-only disclaimer",
+    "earned_body": "requests: 2 in stored order: [1] 0x07000002 RS_QuestEnable L10_money/hvarung; [2] 0x07000001 RS_StageEnable L10_money/L10_money_1; four occurrences byte-identical",
+    "reentry": "open showed Page 5175 with reply8036; the read on that open page kept exactly the two requests, no duplication",
+    "save_load_refusals": "closed save: 'the progress checkpoint does not represent committed quest/stage requests'; load missing: 'the live quest/stage requests are not representable by this checkpoint'; neither wrote the refusal candidate nor changed the model/files",
+    "restart": "restart cleared requests to empty; a fresh 8004/8008/9732/9734 production recreated the same two requests; empty/earned bodies remained distinct",
+    "fault": {
+      "event": "quest_requests_fault",
+      "caller": "print_quest_requests",
+      "request_lines": 2,
+      "prepared_sha256": "3ecd2381c3f6765ba006655757b2ddbd595238a78fbd3152d56402741cf9137a",
+      "first_request": "[1] RS_QuestEnable L10_money/hvarung",
+      "last_request": "[2] RS_StageEnable L10_money/L10_money_1",
+      "restored_is_real": true,
+      "refusal": "Refused: injected quest-request preparation failure after complete content; state unchanged.",
+      "success_fragment": false,
+      "pid": 21492
+    },
+    "state_pairs": "every quest-requests read and save/load refusal boundary pair is model/receiver/file identical over 31 fields/seven receivers/35 declared paths; progression/restart changes are separate; 43 launch pins stable",
+    "mutations": {
+      "summary": "runs/iteration1893-c191/mutation-summary.json",
+      "cases": 8,
+      "all_bite": true,
+      "names": ["wrong_name", "wrong_reference", "swapped_order", "omitted_request", "partial_publication", "missing_restoration", "reentry_duplicate", "save_leak"],
+      "classification": "artifact/record predicate witnesses, not live defect trials; the held child is the live trial"
+    },
+    "structural_contracts": {"probe": "runs/iteration1893-c191/contracts_probe.py", "passed": 9, "failures": 0},
+    "tests": {"full_placed_terminal": {"ran": 171, "result": "OK", "seconds": 426.461}}
+  },
+  "self_corrections": [
+    {
+      "what": "iteration 1893 work preceded its durable start record",
+      "why": "the held lifecycle and verifier were built before re_workflow begin was called",
+      "fix": "the late start was recorded at 2026-11-10T01:29:23.525429+00:00 and is disclosed; no start time was backdated"
+    }
+  ],
+  "limits": [
+    "One held l10_1_4 route. The readout is carried-port requests only, not a native Journal/quest receiver, active/completed state, persistence or decoder.",
+    "Save refuses the carried requests by the existing policy; Load refuses because the live requests are not representable. The refusal candidate remains absent. No request mutation was introduced to make either succeed.",
+    "The eight negatives are artifact/record mutations; the only live recovery is the after-content fault and identical same-child retry.",
+    "PORT_ONLY; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}

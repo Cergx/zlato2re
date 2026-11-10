@@ -344,6 +344,18 @@ the authored follow-up page `5175` and does not duplicate the requests. This is 
 bounded request representation: the native quest receiver/Journal effect is not
 modelled, and no native admission, save or RNG behavior is claimed.
 
+`quest-requests` (no argument) prints that carried ledger as an explicitly
+**PORT_ONLY request diagnostic**: each stored record keeps its order and
+1-based ordinal, exact command id/name and both literal arguments, with an
+explicit `(absent)` for one-argument requests. For the P551 route it prints
+`RS_QuestEnable(L10_money, hvarung)` and `RS_StageEnable(L10_money,
+L10_money_1)` as two separate rows. An empty ledger prints an explicit empty
+body, distinct from a malformed/unsupported record refusal. The command is
+read-only and legal on open or closed pages: it evaluates no page, executes or
+mutates no request, deduplicates/reorders nothing, changes no
+admission/path/resumed/page state and writes no file. Extra arguments refuse.
+The complete body is prepared before its first byte.
+
 ### Calculated earned-Hero inventory inspection (PORT_ONLY)
 
 At the ordinary `l10_1` `(210,125)` commander page, the authored reply `7629`

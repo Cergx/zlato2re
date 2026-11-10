@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C191",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "outcome": "Exact current carried request-only diagnostic and real P551 lifecycle/recovery supported. Original complete structural/provenance acceptance remains partial: consumed RL_5 save missing immediate pairs; shared declarations and unguarded main successors. No new diagnostic proof finalizer.",
+  "baseline_iteration": 1891,
+  "review_baseline": 1891,
+  "review_budget": 3,
+  "iteration_range": [1892,1893],
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [1892,1893],
+  "counted_iterations": 2,
+  "final_interval_iterations": 2,
+  "final_interval_iteration_ids": [1892,1893],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "durable_starts": [
+    {"iteration":1892,"iteration_id":"Iteration1892","cycle_id":"RE-C191","started_utc":"2026-11-10T01:23:46.266355+00:00"},
+    {"iteration":1893,"iteration_id":"Iteration1893","cycle_id":"RE-C191","started_utc":"2026-11-10T01:29:23.525429+00:00"}
+  ],
+  "late_start_disclosure": "Both durable starts were recorded after substantive work; preserved in archived REPORTS/evidence/STATE, counted, not backdated.",
+  "canonical_reports": [
+    {"iteration":1892,"outcome":"completed","body_sha256":"aa35aaea9a795c448dd6833d97af17ef843b40f100297a50aae919cae37eb205"},
+    {"iteration":1893,"outcome":"completed","body_sha256":"496ae647045dcf8d3efd95b70dae26ed20801930403ec8d0b874742ad8e473a5"}
+  ],
+  "review_path": "reviews/review-RE-C191-r1.md",
+  "review_sha256": "a4f0f82d7fc153bbc67508b85eaeb158bec87f232974aa0151f88a9fec2e1e91",
+  "reviewer_verification_path": "reviews/archive/RE-C191/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "989a0c7c5888ea640c608dde593c8b7db1ca57902d265787af084104f44e2806",
+  "archives": [
+    {"kind":"task_plan","path":"reviews/archive/RE-C191/task-plan-r1.md","sha256":"1385395271b5faabdbd55901378b145c3dfad9127f2fb09144a8fa5c7ba89729"},
+    {"kind":"reports","path":"reviews/archive/RE-C191/iteration-reports.md","sha256":"8a749b87943d74f97f2bd258e50a50fe3721d0e5253509cc5df07559f23b31fa"}
+  ],
+  "pre_close_owner_files": [
+    {"path":"reviews/archive/RE-C191/global-plan-before-close.md","sha256":"d4a416e600ce46f9570630389e5bc39f7236dc2173676dd72dc4c8565681d3d5"},
+    {"path":"reviews/archive/RE-C191/user-actions-before-close.md","sha256":"f78b1e523c15f54dfb9ad3d8b6ed11a83dce995cb700f396ecb9308ad7b83c2d"},
+    {"path":"reviews/archive/RE-C191/global-history-before-close.md","sha256":"7b3977e7a5f9a66a50ebbf74a5b8d4ec7a9825251ac90478b8e45d90662a154b"}
+  ],
+  "original_acceptance": {
+    "1":"SUPPORTED bounded exact current public request-only behavior; malformed records are synthetic contract cases, not authored live negatives.",
+    "2":"SUPPORTED measured P551 producer/open-closed read/reentry/no-duplication/request-specific closed Save+Load refusals/Restart/fresh production; nine declared immediate pairs equal.",
+    "3":"PARTIAL: one actual complete-content preparation fault, exact restoration before named refusal and immediate identical same-child retry with pass-through raw stream supported; main containers/successors not all guarded before access; helper9/9 not main proof.",
+    "4":"PARTIAL:43 matching current launch pins/35 immediate paths, but consumed RL_5 slot1.sav launch-only, expected sets share producer declarations and main structural safety incomplete. No actual mutation inferred."
+  },
+  "canonical": {"path":"runs/iteration1893-c191/canonical","pid":21492,"exit":0,"verifier_sha256":"4a8f1a75afc542e6d137fab88c5f8ede399813536ddcbd2d052a59b2446b336b","verifier_stdout":"{\"passed\": 13, \"failures\": 0, \"failed\": []}","pairs":9,"model_fields":31,"receivers":7,"immediate_paths":35,"current_pins":43},
+  "mutation_limits": "Eight artifact/record witnesses, one live fault trial. partial_publication adds duplicate successful record (count bite), not failed-stream bytes. save_leak changes manifest presence, not real file write.",
+  "successor": {
+    "cycle_id":"RE-C192","revision":1,"global_milestone":"G5",
+    "type":"bounded P551 request-bearing checkpoint and ordinary resumed continuation",
+    "baseline_iteration":1893,"review_baseline":1893,"N":3,
+    "outcome":"Actual A/B request-bearing checkpoint persistence, discriminating ordinary Loads and distinct pre-auto-open resume/offered continuation with writer/consumed-reader recovery; not native Journal or C191 proof repair."
+  },
+  "fixed_limits":"PORT_ONLY; no native quest receiver/Journal/active/completed/world-save/GUI/AI/commerce/ending parity or gameplay added by C191. Project incomplete; optimization UNMEASURED. Background only, desktop terminally paused; mode/STOP/owner/roles unchanged. Parent verifies provenance/activates/aligns STATE and obtains one verified acknowledged C191 reporter before1894."
+}

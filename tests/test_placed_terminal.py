@@ -1466,6 +1466,95 @@ else:
         finally:
             shutil.rmtree(base, ignore_errors=True)
 
+    def test_quest_requests_reports_empty_and_earned_ordered_records(self):
+        """The empty body and the actual P551 ordered requests are exact."""
+        import io
+        session = PlacedTerminalSession(level='l10_1_4', target=(29, 40))
+        stream = io.StringIO()
+        code = session.run(stdin=io.StringIO(
+            'quest-requests\n'
+            '8004\n8008\n9732\n9734\n'
+            'quest-requests\nquest-requests\nquit\n'), stdout=stream)
+        self.assertEqual(code, 0)
+        text = stream.getvalue()
+        self.assertIn('requests: 0 (empty carried ledger)', text)
+        self.assertIn('no authored quest/stage requests are carried', text)
+        earned = (
+            'Quest requests (PORT_ONLY carried authored requests; NOT a native '
+            'Journal, active/completed quest state or a saved checkpoint):\n'
+            '  requests: 2 in stored order\n'
+            '  [1] command_id=0x07000002 name=RS_QuestEnable reference=L10_money '
+            'stage_reference=hvarung\n'
+            '  [2] command_id=0x07000001 name=RS_StageEnable reference=L10_money '
+            'stage_reference=L10_money_1\n'
+            '  read-only carried ledger: no page evaluation, request execution, '
+            'deduplication, reordering, admission/path/resumed/page change or '
+            'file write.\n')
+        self.assertEqual(text.count(earned), 2)
+        self.assertEqual(session.committed,
+                         {'L11_Turbern_Capital_n3_GetMoney': 1.0})
+        self.assertEqual(session.quest_requests, [
+            {'command_id': 0x07000002, 'reference': 'L10_money',
+             'stage_reference': 'hvarung'},
+            {'command_id': 0x07000001, 'reference': 'L10_money',
+             'stage_reference': 'L10_money_1'},
+        ])
+
+    def test_quest_requests_is_read_only_on_open_and_closed_pages(self):
+        """The carried ledger is observable without touching page/session state."""
+        import io
+        session = PlacedTerminalSession(level='l10_1_4', target=(29, 40))
+        session.open()
+        before = _whole_transition_snapshot(session)
+        stream = io.StringIO()
+        session.print_quest_requests(stream)
+        self.assertIn('requests: 0 (empty carried ledger)', stream.getvalue())
+        self.assertIsNotNone(session.view)
+        self.assertEqual(_whole_transition_snapshot(session), before)
+        session.choose(8004)
+        session.choose(8008)
+        session.choose(9732)
+        session.choose(9734)
+        before = _whole_transition_snapshot(session)
+        first = io.StringIO()
+        session.print_quest_requests(first)
+        second = io.StringIO()
+        session.print_quest_requests(second)
+        self.assertEqual(first.getvalue(), second.getvalue())
+        self.assertEqual(first.getvalue().count('requests: 2 in stored order'), 1)
+        self.assertEqual(_whole_transition_snapshot(session), before)
+
+    def test_quest_requests_refuses_malformed_records_and_extra_args(self):
+        """Unsupported internal records and an argument form refuse by name."""
+        import io
+        session = PlacedTerminalSession(level='l10_1_4', target=(29, 40))
+        original = list(session.quest_requests)
+        cases = [
+            [None],
+            [{'command_id': 0x07000002, 'reference': 'L10_money'}],
+            [{'command_id': 0x07999999, 'reference': 'x'}],
+            [{'command_id': 0x07000002, 'reference': 'x',
+              'stage_reference': 'y', 'extra': 1}],
+            [{'command_id': 0x07000000, 'reference': 'x',
+              'stage_reference': 'y'}],
+            [{'command_id': 0x07000002, 'reference': '',
+              'stage_reference': 'y'}],
+        ]
+        try:
+            for case in cases:
+                session.quest_requests = case
+                stream = io.StringIO()
+                with self.assertRaises(PlacedSessionRefused):
+                    session.print_quest_requests(stream)
+                self.assertEqual(stream.getvalue(), '')
+        finally:
+            session.quest_requests = original
+        stream = io.StringIO()
+        session.run(stdin=io.StringIO('quest-requests extra\nquit\n'),
+                    stdout=stream)
+        self.assertIn('Refused: use quest-requests with no argument; state '
+                      'unchanged.', stream.getvalue())
+
     def test_l10_1_publication_fault_through_the_stdin_loop(self):
         import placed_dialogue
 

@@ -33,6 +33,8 @@ if _REPLAY not in sys.path:
     sys.path.insert(0, _REPLAY)
 
 from dialogue_entry import DialogueEntryError  # noqa: E402
+from cs_dialogue import (D_QUEST_COMPLETE, RS_STAGE_ENABLE,  # noqa: E402
+                         RS_STORYLINE_ENABLE, RS_QUEST_ENABLE)
 from item_catalog import (ItemTemplateError, packaged_item_description,  # noqa: E402
                           packaged_item_name)
 from inventory import technical_item_references  # noqa: E402
@@ -41,6 +43,14 @@ from travel import destination_entry_point, exits_from, load_exits  # noqa: E402
 import placed_checkpoint  # noqa: E402
 from placed_session import (DEFAULT_LEVEL, DEFAULT_TARGET, POLICY,  # noqa: E402
                             PlacedSession, PlacedSessionRefused)
+
+QUEST_REQUEST_NAMES = {
+    D_QUEST_COMPLETE: 'RS_QuestComplete',
+    RS_STORYLINE_ENABLE: 'RS_StorylineEnable',
+    RS_STAGE_ENABLE: 'RS_StageEnable',
+    RS_QUEST_ENABLE: 'RS_QuestEnable',
+}
+QUEST_REQUEST_TWO_ARGUMENT = frozenset((RS_STAGE_ENABLE, RS_QUEST_ENABLE))
 
 
 class _ReloadingPak:
@@ -599,6 +609,69 @@ class PlacedTerminalSession(PlacedSession):
                        description if description is not None else 'unavailable'))
         print('\n'.join(lines), file=stream)
 
+    def quest_request_lines(self):
+        """The complete carried-request body, prepared before any output."""
+        requests = self.quest_requests
+        if not isinstance(requests, list):
+            raise PlacedSessionRefused(
+                'the carried quest/stage request ledger is not a list')
+        lines = [
+            'Quest requests (PORT_ONLY carried authored requests; NOT a native '
+            'Journal, active/completed quest state or a saved checkpoint):',
+        ]
+        if not requests:
+            lines.append('  requests: 0 (empty carried ledger)')
+            lines.append('  no authored quest/stage requests are carried by '
+                         'this session.')
+        else:
+            lines.append('  requests: %d in stored order' % len(requests))
+            for ordinal, request in enumerate(requests, 1):
+                if not isinstance(request, dict):
+                    raise PlacedSessionRefused(
+                        'carried quest request %d is not an object' % ordinal)
+                keys = set(request)
+                if keys not in ({'command_id', 'reference'},
+                                {'command_id', 'reference', 'stage_reference'}):
+                    raise PlacedSessionRefused(
+                        'carried quest request %d has an unsupported field set '
+                        '%r' % (ordinal, sorted(keys)))
+                command_id = request.get('command_id')
+                if (not isinstance(command_id, int) or isinstance(command_id, bool)
+                        or command_id not in QUEST_REQUEST_NAMES):
+                    raise PlacedSessionRefused(
+                        'carried quest request %d has an unsupported command id '
+                        '%r' % (ordinal, command_id))
+                reference = request.get('reference')
+                if not isinstance(reference, str) or not reference:
+                    raise PlacedSessionRefused(
+                        'carried quest request %d has an empty reference' % ordinal)
+                two = command_id in QUEST_REQUEST_TWO_ARGUMENT
+                stage = request.get('stage_reference')
+                if two:
+                    if 'stage_reference' not in request or not isinstance(stage, str) \
+                            or not stage:
+                        raise PlacedSessionRefused(
+                            'carried quest request %d is missing its second '
+                            'literal argument' % ordinal)
+                elif 'stage_reference' in request:
+                    raise PlacedSessionRefused(
+                        'carried quest request %d carries an unexpected second '
+                        'argument' % ordinal)
+                lines.append(
+                    '  [%d] command_id=0x%08x name=%s reference=%s '
+                    'stage_reference=%s'
+                    % (ordinal, command_id, QUEST_REQUEST_NAMES[command_id],
+                       reference, stage if two else '(absent)'))
+        lines.append('  read-only carried ledger: no page evaluation, request '
+                     'execution, deduplication, reordering, admission/path/'
+                     'resumed/page change or file write.')
+        return lines
+
+    def print_quest_requests(self, stream):
+        """One complete request-only readout; stateless and non-mutating."""
+        lines = self.quest_request_lines()
+        print('\n'.join(lines), file=stream)
+
     def print_checkpoint_info(self, stream):
         """One complete SAVED, NOT LIVE inspection body, prepared before write."""
         info = self.checkpoint_info()
@@ -642,7 +715,7 @@ class PlacedTerminalSession(PlacedSession):
         print('Commands: a reply key shown on the page, open, dismiss, inspect, '
               'exits, travel <target-level>, speakers, speaker <x> <y>, inventory, '
               'item <kind> <reference>, trade-find <technical-key>, trade-page <n>, trade-row <n>, party, owners, atlas, '
-              'restart, save [<path>], checkpoint-info, '
+              'restart, save [<path>], checkpoint-info, quest-requests, '
               'load <path>, choose <n>, speaker <person-id>, '
               'help, quit. EOF closes '
               'the session.', file=stream)
@@ -687,6 +760,16 @@ class PlacedTerminalSession(PlacedSession):
               'progress, accepts a fresh opening at the invocation level/target '
               'and leaves the checkpoint path and file bytes untouched.',
               file=stream)
+        print('quest-requests (no argument) prints the CURRENT carried authored '
+              'quest/stage requests in stored order, with a 1-based ordinal, the '
+              'exact command id/name and both literal arguments (or an explicit '
+              'absent second argument). It is PORT_ONLY requests, not a native '
+              'Journal, active/completed quest state or saved checkpoint, and '
+              'distinguishes the empty ledger from an unsupported record. It is '
+              'read-only and legal on an open or closed page; it evaluates no '
+              'page, executes/mutates/deduplicates/reorders no request, changes '
+              'no admission/path/resumed/page state and writes no file. Extra '
+              'arguments and malformed records refuse by name.', file=stream)
         print('checkpoint-info (no argument) reads the CURRENT checkpoint_path '
               'at the original l10_1 commander context, validates the schema3 '
               'calculated-owner profile against the actual packaged resources and '
@@ -765,6 +848,20 @@ class PlacedTerminalSession(PlacedSession):
                     print('Choice %s -> reply %d.' % (token, key), file=stdout)
                 if self.view is not None:
                     self._print_page(stdout)
+                continue
+            if folded == 'quest-requests' or folded.startswith('quest-requests '):
+                parts = command.split()
+                if len(parts) != 1:
+                    print('Refused: use quest-requests with no argument; state '
+                          'unchanged.', file=stdout)
+                    continue
+                try:
+                    self.print_quest_requests(stdout)
+                except PlacedSessionRefused as exc:
+                    print('Refused: %s; state unchanged.' % exc, file=stdout)
+                except (ValueError, KeyError, TypeError) as exc:
+                    print('Refused: quest request readout failed: %s; state '
+                          'unchanged.' % exc, file=stdout)
                 continue
             if folded == 'checkpoint-info' or folded.startswith('checkpoint-info '):
                 parts = command.split()
