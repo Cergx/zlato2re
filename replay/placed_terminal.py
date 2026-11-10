@@ -783,7 +783,8 @@ class PlacedTerminalSession(PlacedSession):
               file=stream)
         print('save [<path>] writes only at a closed boundary; the new path is '
               'adopted only after the write succeeds, and bare save keeps using it. '
-              'quit/EOF never autosave.',
+              'At l10_1_4 it writes the bounded P551 request-bearing profile; '
+              'other contexts keep their guarded profile. quit/EOF never autosave.',
               file=stream)
         print('Dismiss closes the open page; open re-evaluates the target from '
               'the packaged source.', file=stream)

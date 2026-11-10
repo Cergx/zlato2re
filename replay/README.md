@@ -356,6 +356,33 @@ mutates no request, deduplicates/reorders nothing, changes no
 admission/path/resumed/page state and writes no file. Extra arguments refuse.
 The complete body is prepared before its first byte.
 
+### Calculated P551 request-bearing checkpoint (PORT_ONLY)
+
+At the original `l10_1_4` `(29,40)` context the ordinary placed terminal can
+persist either closed P551 state with `save`: the fresh state (no committed
+override, no requests) or the authored earned state
+(`L11_Turbern_Capital_n3_GetMoney=1.0` plus exactly
+`RS_QuestEnable(L10_money, hvarung)` then
+`RS_StageEnable(L10_money, L10_money_1)`, in that order). The document is the
+port's own `calculated-placed-p551-request-closed-progress-v1` schema-9 JSON
+checkpoint. It binds the exact `l10_1_4` single-player `.sef`, dialogue member,
+configured-save source and text, plus target/session identity. The `l10_1_4`
+area has no `levels\lvl\l10_1_4.lvl`, so the exact packaged SEF is its level
+source identity.
+
+`--resume-checkpoint <project-local path>` validates the whole document before
+publishing anything, then installs only the committed overrides and the two
+request records before the ordinary `open`. A fresh process therefore resumes
+the earned state at page `5175`, accepts the offered reply `8036`, and retains
+both requests without replaying `8004 -> 8008 -> 9732 -> 9734`. An ordinary
+load replaces a different live A/B state; save refuses an active page, a live
+calculated Hero owner, stored ally orders, script-person moves, a non-P551
+profile carrying requests, or a wrong context. Malformed, unsupported,
+foreign or non-authored committed/request shapes refuse before any live state
+or path moves. The writer is atomic over an existing target. This is
+calculated PORT_ONLY request continuity, not a native `.sav`, native Journal,
+quest completion, world restore or save-compatibility claim.
+
 ### Calculated earned-Hero inventory inspection (PORT_ONLY)
 
 At the ordinary `l10_1` `(210,125)` commander page, the authored reply `7629`

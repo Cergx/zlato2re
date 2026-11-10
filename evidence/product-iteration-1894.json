@@ -1,0 +1,127 @@
+{
+  "iteration": 1894,
+  "cycle_id": "RE-C192",
+  "revision": 1,
+  "kind": "bounded P551 request-bearing checkpoint profile, save/restart/load dispatch and fresh-process continuation",
+  "recorded_utc": "2026-11-10T22:02:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1894
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_checkpoint.py",
+      "replay/placed_session.py",
+      "replay/placed_terminal.py",
+      "replay/README.md",
+      "tests/test_placed_terminal.py"
+    ],
+    "note": "added schema9/profile calculated-placed-p551-request-closed-progress-v1, strict A/B committed/request domain, P551 SEF-backed identity, atomic save/read functions, save/resume dispatch and ordinary Restart/load behavior; migrated the superseded P551 Save-refusal expectation while retaining non-P551 request refusals"
+  },
+  "measured": {
+    "profile": {
+      "schema": 9,
+      "name": "calculated-placed-p551-request-closed-progress-v1",
+      "context": {
+        "level": "l10_1_4",
+        "target": [
+          29,
+          40
+        ],
+        "area_key": "RL_5"
+      },
+      "state_a": {
+        "committed": {},
+        "requests": []
+      },
+      "state_b": {
+        "committed": {
+          "L11_Turbern_Capital_n3_GetMoney": 1.0
+        },
+        "requests": [
+          {
+            "command_id": "0x07000002",
+            "name": "RS_QuestEnable",
+            "reference": "L10_money",
+            "stage_reference": "hvarung"
+          },
+          {
+            "command_id": "0x07000001",
+            "name": "RS_StageEnable",
+            "reference": "L10_money",
+            "stage_reference": "L10_money_1"
+          }
+        ]
+      },
+      "identity_source": "exact levels\\single\\l10_1_4\\l10_1_4.sef plus the packaged dialogue member, configured save, text, target/session identity and evaluation digest; l10_1_4 has no levels\\lvl\\l10_1_4.lvl"
+    },
+    "documents": {
+      "a": {
+        "path": "runs/iteration1894-c192/ordinary/a.json",
+        "bytes": 870,
+        "sha256": "cf484786d915e7efe4a42860f074387cb34e9a68fd74921f7adc4a79a1337718"
+      },
+      "b": {
+        "path": "runs/iteration1894-c192/ordinary/b.json",
+        "bytes": 1076,
+        "sha256": "a4ff6a141665baa89c6e6b14f0a3d5af2e091b0adeaab401178f5531c7515997"
+      }
+    },
+    "ordinary_lifecycle": "route 8004/8008/9732/9734 -> save B -> restart prints fresh page16931 and empty ledger -> load B prints resumed committed L11_Turbern_Capital_n3_GetMoney=1 -> open page5175 -> reply8036 closes without a fresh route -> every post-load ledger read has exactly two requests; restart/load leave B bytes identical; A/B ordinary Loads replace the different live state",
+    "refusals": "active page, wrong context/target, live Hero owner, party roster, party/policy result, stored orders, script-person moves, non-P551 profile carrying requests and malformed/non-authored committed/request combinations refuse before live state or path moves; an injected replace failure leaves the previous bytes and adopted path unchanged",
+    "fresh_process": {
+      "summary": "runs/iteration1894-c192/ordinary/fresh-summary.json",
+      "b": {
+        "returncode": 0,
+        "page_5175": true,
+        "quest_enable_occurrences": 2,
+        "stage_enable_occurrences": 2,
+        "closed_without_page": true,
+        "refused": false,
+        "file_sha256": "a4ff6a141665baa89c6e6b14f0a3d5af2e091b0adeaab401178f5531c7515997"
+      },
+      "a": {
+        "returncode": 0,
+        "page_16931": true,
+        "empty": true,
+        "requests": 0,
+        "refused": false,
+        "file_sha256": "cf484786d915e7efe4a42860f074387cb34e9a68fd74921f7adc4a79a1337718"
+      }
+    },
+    "verifier": {
+      "path": "runs/iteration1894-c192/verify.py",
+      "sha256": "a4845f99b2283a037039e706538935dedc1edbb4a92c4d6ed5d38ebcaf10382c",
+      "checks": 16,
+      "passed": 16,
+      "failures": 0
+    },
+    "tests": {
+      "p551_focused": {
+        "ran": 5,
+        "result": "OK",
+        "seconds": 32.666
+      },
+      "full_placed_terminal": {
+        "ran": 175,
+        "result": "OK",
+        "seconds": 578.683
+      }
+    },
+    "artifacts": {
+      "smoke_script": "runs/iteration1894-c192/smoke.py",
+      "smoke_a": "runs/iteration1894-c192/ordinary/a-session.txt",
+      "smoke_b": "runs/iteration1894-c192/ordinary/b-session.txt",
+      "fresh_script": "runs/iteration1894-c192/fresh.py"
+    }
+  },
+  "self_corrections": [],
+  "limits": [
+    "One ordinary l10_1_4 route and fresh-process smoke; the adversarial held-child lifecycle, injected source edge and same-child retry belong to 1895.",
+    "The profile represents carried-port requests and committed overrides only; it is not a native .sav, Journal, quest receiver, completion state, world restore or save-compatibility claim.",
+    "The P551 area is bound by its exact single-player SEF because no l10_1_4 .lvl member exists; this is a source identity, not a native level-load claim.",
+    "PORT_ONLY; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}

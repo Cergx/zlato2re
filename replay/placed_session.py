@@ -553,6 +553,32 @@ class PlacedSession:
                           tuple(candidate.get('reply_keys') or ()))
         return candidate
 
+    def p551_resource_blobs(self):
+        """The finite packaged members the l10_1_4 request page depends on.
+
+        The l10_1_4 area is packaged as a single-player SEF (it has no
+        `levels\\lvl\\*.lvl` member), so the generic level-level blob cannot be
+        used here; binding the exact SEF is the equivalent source identity.
+        """
+        entry_key = None
+        candidate = self._evaluate(dict(self.committed))
+        if candidate is not None:
+            entry_key = candidate.get('dialogue_member')
+        if not entry_key:
+            from dialogue_entry import placed_person_entry
+            entry = placed_person_entry(self.levels, self.scripts, self.level,
+                                        position=self.target)
+            entry_key = entry['dialogue_member']
+        sef_member = 'levels\\single\\%s\\%s.sef' % (self.level, self.level)
+        if sef_member not in self.levels.by_name:
+            raise PlacedSessionRefused(
+                'the exact %s level source is not packaged' % self.level)
+        blobs = {sef_member: self.levels.read(sef_member),
+                 entry_key: self.scripts.read(entry_key)}
+        blobs.update(self.save_blobs(self.area_key))
+        blobs.update(self.text_blobs)
+        return blobs
+
     # -- checkpoint identity ----------------------------------------------
     def resource_blobs(self):
         """The finite packaged members a placed page actually depends on."""
@@ -684,6 +710,7 @@ class PlacedSession:
                              'area_key': 'RL_5'}
     GUARDIAN_PROFILE = {'level': 'l93_4', 'target': (103, 122), 'area_key': 'RL_5'}
     OWNER_PROFILE = {'level': 'l10_1', 'target': (210, 125), 'area_key': 'RL_5'}
+    P551_PROFILE = {'level': 'l10_1_4', 'target': (29, 40), 'area_key': 'RL_5'}
 
     def _owner_paks(self):
         if self.sdb is None:
@@ -891,6 +918,26 @@ class PlacedSession:
                 raise PlacedSessionRefused(
                     'no earned calculated Hero owner is available to save')
             return 'owner'
+        if (self.level == self.P551_PROFILE['level']
+                and tuple(self.target) == self.P551_PROFILE['target']
+                and self.area_key == self.P551_PROFILE['area_key']):
+            if self.hero_owner is not None:
+                raise PlacedSessionRefused(
+                    'the P551 request checkpoint cannot represent a calculated '
+                    'Hero owner')
+            if self.party is not None and tuple(self.party.members):
+                raise PlacedSessionRefused(
+                    'the P551 request checkpoint cannot represent a party roster')
+            if self.party_result is not None:
+                raise PlacedSessionRefused(
+                    'the P551 request checkpoint cannot represent a party result')
+            if self.policy_state.has_orders():
+                raise PlacedSessionRefused(
+                    'the P551 request checkpoint cannot represent stored ally orders')
+            if self.policy_result is not None:
+                raise PlacedSessionRefused(
+                    'the P551 request checkpoint cannot represent an ally policy result')
+            return 'p551'
         raise PlacedSessionRefused(
             'the progress checkpoint supports only %s at %s and %s at %s in %s, not %s at %s in %s'
             % (self.GUARDIAN_PROFILE['level'],
@@ -985,10 +1032,10 @@ class PlacedSession:
         if self.view is not None:
             raise PlacedSessionRefused(
                 'cannot save while a page is open; dismiss or answer it first')
-        if self.quest_requests:
+        profile = self._checkpoint_profile(require_owner=True)
+        if self.quest_requests and profile != 'p551':
             raise PlacedSessionRefused(
                 'the progress checkpoint does not represent committed quest/stage requests')
-        profile = self._checkpoint_profile(require_owner=True)
         # Schema 8 represents stored companion orders; the owner and journey
         # profiles still cannot, so an order-bearing save refuses there.
         orders = self._companion_orders()
@@ -1108,6 +1155,15 @@ class PlacedSession:
                 self.owner_resource_blobs(), self.session_values(),
                 evaluation_digest=self.owner_evaluation_digest(),
                 items_pak=items, sdb_pak=sdb)
+        elif profile == 'p551':
+            if self.script_owners:
+                raise PlacedSessionRefused(
+                    'the P551 request checkpoint does not represent script-person '
+                    'item moves')
+            size = placed_checkpoint.save_p551_request_checkpoint(
+                target, self.identity(), self.committed, self.quest_requests,
+                self.p551_resource_blobs(), self.session_values(),
+                evaluation_digest=self.evaluation_digest())
         else:
             if self.script_owners:
                 raise PlacedSessionRefused(
@@ -1126,11 +1182,11 @@ class PlacedSession:
         if self.view is not None:
             raise PlacedSessionRefused(
                 'cannot load while a page is open; dismiss it first')
-        if self.quest_requests:
-            raise PlacedSessionRefused(
-                'the live quest/stage requests are not representable by this checkpoint')
         payload = placed_checkpoint.read_payload(path)
         profile = placed_checkpoint.document_profile(payload)
+        if self.quest_requests and profile != placed_checkpoint.P551_REQUEST_PROFILE:
+            raise PlacedSessionRefused(
+                'the live quest/stage requests are not representable by this checkpoint')
         if self.policy_state.has_orders() and profile not in (
                 placed_checkpoint.COMPANION_PROFILE,
                 placed_checkpoint.ORDERED_JOURNEY_PROFILE,
@@ -1296,6 +1352,25 @@ class PlacedSession:
             # computed against the replaced live map is stale: retire it instead
             # of publishing an unrelated person's former decision.
             self.policy_result = None
+            return committed
+        if profile == placed_checkpoint.P551_REQUEST_PROFILE:
+            if self.script_owners:
+                raise PlacedSessionRefused(
+                    'the live script-person item moves are not representable by '
+                    'the P551 request checkpoint')
+            context = self._checkpoint_profile(require_owner=False)
+            if context != 'p551':
+                raise PlacedSessionRefused(
+                    'this checkpoint describes the l10_1_4 P551 request state, '
+                    'but the live context is %s' % context)
+            committed, requests = placed_checkpoint.decode_p551_request_checkpoint(
+                payload, self.identity(), self.p551_resource_blobs(),
+                self.session_values(), self.evaluation_digest())
+            # Only after a complete validation does the live state move.
+            self.committed = committed
+            self.quest_requests = [dict(request) for request in requests]
+            self.checkpoint_path = path
+            self.resumed = True
             return committed
         if profile not in (placed_checkpoint.OWNER_PROFILE, placed_checkpoint.PROFILE):
             raise placed_checkpoint.PlacedCheckpointError(

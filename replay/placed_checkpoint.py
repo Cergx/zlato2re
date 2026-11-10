@@ -22,6 +22,8 @@ import json
 import os
 import tempfile
 
+from cs_dialogue import RS_QUEST_ENABLE, RS_STAGE_ENABLE
+
 SCHEMA = 2
 PROFILE = 'calculated-placed-guardian-closed-progress-v2'
 OWNER_SCHEMA = 3
@@ -30,6 +32,15 @@ JOURNEY_SCHEMA = 5
 COMPANION_SCHEMA = 8
 COMPANION_PROFILE = 'companion'
 JOURNEY_PROFILE = 'calculated-placed-hero-journey-closed-progress-v1'
+P551_REQUEST_SCHEMA = 9
+P551_REQUEST_PROFILE = 'calculated-placed-p551-request-closed-progress-v1'
+P551_COMMITTED = {'L11_Turbern_Capital_n3_GetMoney': 1.0}
+P551_REQUESTS = (
+    {'command_id': RS_QUEST_ENABLE, 'reference': 'L10_money',
+     'stage_reference': 'hvarung'},
+    {'command_id': RS_STAGE_ENABLE, 'reference': 'L10_money',
+     'stage_reference': 'L10_money_1'},
+)
 MAX_CHECKPOINT_BYTES = 262_144
 
 
@@ -240,6 +251,117 @@ def _owner_identity_block(identity):
     return {'level': identity['level'],
             'target': [int(identity['target'][0]), int(identity['target'][1])],
             'area_key': identity['area_key'], 'seed': int(identity['seed'])}
+
+
+def _p551_committed_block(committed):
+    """The bounded P551 committed domain: empty, or the one authored scalar."""
+    if not isinstance(committed, dict):
+        raise PlacedCheckpointError('P551 committed overrides must be an object')
+    if not committed:
+        return {}
+    if committed != P551_COMMITTED:
+        raise PlacedCheckpointError(
+            'P551 committed overrides are not the authored state')
+    return {name: float(value) for name, value in committed.items()}
+
+
+def _p551_requests_block(requests):
+    """The bounded P551 request domain: empty, or the exact authored pair in order."""
+    if isinstance(requests, str) or not isinstance(requests, (list, tuple)):
+        raise PlacedCheckpointError('P551 requests must be a sequence')
+    rows = []
+    for request in requests:
+        if not isinstance(request, dict):
+            raise PlacedCheckpointError('a P551 request is not an object')
+        if set(request) != {'command_id', 'reference', 'stage_reference'}:
+            raise PlacedCheckpointError(
+                'a P551 request must carry exactly command_id, reference and '
+                'stage_reference')
+        if (not isinstance(request['command_id'], int)
+                or isinstance(request['command_id'], bool)):
+            raise PlacedCheckpointError('P551 request command id is not an integer')
+        if not isinstance(request['reference'], str) or not request['reference']:
+            raise PlacedCheckpointError('P551 request reference is empty')
+        if (not isinstance(request['stage_reference'], str)
+                or not request['stage_reference']):
+            raise PlacedCheckpointError('P551 request stage_reference is empty')
+        rows.append({'command_id': request['command_id'],
+                     'reference': request['reference'],
+                     'stage_reference': request['stage_reference']})
+    if not rows:
+        return []
+    if len(rows) != 2 or rows != list(P551_REQUESTS):
+        raise PlacedCheckpointError(
+            'P551 requests are not the exact authored two-request sequence')
+    return rows
+
+
+def _p551_coherent(committed, requests):
+    if bool(committed) != bool(requests):
+        raise PlacedCheckpointError(
+            'P551 committed overrides and requests are not the same closed state')
+    return True
+
+
+def encode_p551_request_checkpoint(identity, committed, requests, resource_blobs,
+                                   session_values, evaluation_digest):
+    """Serialize the bounded P551 request-bearing closed state."""
+    committed_block = _p551_committed_block(committed)
+    requests_block = _p551_requests_block(requests)
+    _p551_coherent(committed_block, requests_block)
+    document = {
+        'schema': P551_REQUEST_SCHEMA,
+        'profile': P551_REQUEST_PROFILE,
+        'boundary': 'closed',
+        'identity': _owner_identity_block(identity),
+        'committed': committed_block,
+        'session': _session_block(session_values),
+        'evaluation_sha256': _digest(evaluation_digest),
+        'resource_sha256': resource_fingerprints(resource_blobs),
+        'requests': requests_block,
+    }
+    return json.dumps(document, sort_keys=True, ensure_ascii=False).encode('utf-8')
+
+
+def decode_p551_request_checkpoint(payload, expected_identity, resource_blobs,
+                                   expected_session, evaluation_digest):
+    """Decode the bounded P551 request-bearing state; no live state moves."""
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'committed',
+                     'session', 'evaluation_sha256', 'resource_sha256',
+                     'requests'), 'checkpoint')
+    if document['schema'] != P551_REQUEST_SCHEMA:
+        raise PlacedCheckpointError('checkpoint schema %r is not supported'
+                                    % document['schema'])
+    if document['profile'] != P551_REQUEST_PROFILE:
+        raise PlacedCheckpointError('checkpoint profile %r is not supported'
+                                    % document['profile'])
+    if document['boundary'] != 'closed':
+        raise PlacedCheckpointError('checkpoint boundary %r is not supported'
+                                    % document['boundary'])
+    if document['identity'] != _owner_identity_block(expected_identity):
+        raise PlacedCheckpointError('checkpoint identity does not match this target')
+    if document['evaluation_sha256'] != _digest(evaluation_digest):
+        raise PlacedCheckpointError(
+            'checkpoint evaluation snapshot does not match the configured packaged grants')
+    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+        raise PlacedCheckpointError(
+            'checkpoint resource identity does not match the configured sources')
+    stored_session = _session_block(document['session'])
+    expected_block = _session_block(expected_session)
+    for key in _SESSION_KEYS:
+        left, right = stored_session[key], expected_block[key]
+        if isinstance(left, dict) or isinstance(right, dict):
+            if left != right:
+                raise PlacedCheckpointError(
+                    'checkpoint session %r does not match this session' % key)
+        elif not _same_number(left, right):
+            raise PlacedCheckpointError(
+                'checkpoint session %r does not match this session' % key)
+    committed = _p551_committed_block(document['committed'])
+    requests = _p551_requests_block(document['requests'])
+    _p551_coherent(committed, requests)
+    return committed, requests
 
 
 def _owner_committed_block(committed):
@@ -1216,12 +1338,20 @@ def read_checkpoint(path, identity, resource_blobs, session_values,
                              evaluation_digest)
 
 
-def save_checkpoint(path, identity, committed, resource_blobs, session_values,
-                    evaluation_digest):
-    """Write atomically: a failure leaves any previous file untouched."""
+def read_p551_request_checkpoint(path, identity, resource_blobs, session_values,
+                                 evaluation_digest):
+    """Resolve, bound, decode and validate the P551 request-bearing profile."""
     path = resolve_path(path)
-    payload = encode_checkpoint(identity, committed, resource_blobs,
-                                session_values, evaluation_digest)
+    with open(path, 'rb') as stream:
+        payload = stream.read(MAX_CHECKPOINT_BYTES + 1)
+    if len(payload) > MAX_CHECKPOINT_BYTES:
+        raise PlacedCheckpointError('checkpoint exceeds the bounded size')
+    return decode_p551_request_checkpoint(
+        payload, identity, resource_blobs, session_values, evaluation_digest)
+
+
+def _atomic_write(path, payload):
+    """Write one bounded payload atomically; a failure leaves the target alone."""
     directory = os.path.dirname(os.path.abspath(path))
     os.makedirs(directory, exist_ok=True)
     fd, temporary = tempfile.mkstemp(prefix='.placed-checkpoint-', suffix='.tmp',
@@ -1239,3 +1369,23 @@ def save_checkpoint(path, identity, committed, resource_blobs, session_values,
             pass
         raise
     return len(payload)
+
+
+def save_checkpoint(path, identity, committed, resource_blobs, session_values,
+                    evaluation_digest):
+    """Write atomically: a failure leaves any previous file untouched."""
+    path = resolve_path(path)
+    payload = encode_checkpoint(identity, committed, resource_blobs,
+                                session_values, evaluation_digest)
+    return _atomic_write(path, payload)
+
+
+def save_p551_request_checkpoint(path, identity, committed, requests,
+                                 resource_blobs, session_values,
+                                 evaluation_digest):
+    """Write the bounded P551 request state atomically."""
+    path = resolve_path(path)
+    payload = encode_p551_request_checkpoint(
+        identity, committed, requests, resource_blobs, session_values,
+        evaluation_digest)
+    return _atomic_write(path, payload)

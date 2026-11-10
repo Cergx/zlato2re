@@ -742,14 +742,321 @@ class PlacedTerminalTest(unittest.TestCase):
                          {'L11_Turbern_Capital_n3_GetMoney': 1.0})
         self.assertEqual(len(session.quest_requests), 2)
 
-    def test_quest_request_session_refuses_the_owner_checkpoint(self):
-        session = PlacedTerminalSession(level='l10_1_4', target=(29, 40))
-        session.run(stdin=io.StringIO('8004\n8008\n9732\n9734\nquit\n'),
-                    stdout=io.StringIO())
+    def test_non_p551_session_refuses_live_quest_requests(self):
+        session = PlacedTerminalSession(level='l93_4', target=(103, 122))
+        session.quest_requests = [
+            {'command_id': 0x07000002, 'reference': 'L10_money',
+             'stage_reference': 'hvarung'},
+            {'command_id': 0x07000001, 'reference': 'L10_money',
+             'stage_reference': 'L10_money_1'},
+        ]
         with self.assertRaises(PlacedSessionRefused) as caught:
             session.save('runs/iteration1711-c158-quest/refused.json')
         self.assertIn('does not represent committed quest/stage requests',
                       str(caught.exception))
+
+    def test_l10_1_4_p551_request_checkpoint_roundtrips_the_two_closed_states(self):
+        import shutil
+        import uuid
+
+        base = os.path.join(ROOT, 'runs', 'tmp-terminal-p551', uuid.uuid4().hex)
+        os.makedirs(base, exist_ok=True)
+        path_a = os.path.join(base, 'a.json')
+        path_b = os.path.join(base, 'b.json')
+        try:
+            a = PlacedTerminalSession(level='l10_1_4', target=(29, 40))
+            saved_a = a.save(path_a)
+            self.assertEqual(saved_a['profile'], 'p551')
+            with open(path_a, encoding='utf-8') as stream:
+                document = json.load(stream)
+            self.assertEqual(document['schema'],
+                             placed_checkpoint.P551_REQUEST_SCHEMA)
+            self.assertEqual(document['profile'],
+                             placed_checkpoint.P551_REQUEST_PROFILE)
+            self.assertEqual(document['committed'], {})
+            self.assertEqual(document['requests'], [])
+            self.assertNotIn('owner', document)
+            self.assertNotIn('sav', document)
+            reader_a = PlacedTerminalSession(level='l10_1_4', target=(29, 40))
+            self.assertEqual(reader_a.resume(path_a), {})
+            self.assertEqual(reader_a.quest_requests, [])
+            page_a = reader_a.open()
+            self.assertEqual(page_a['phrase_key'], 16931)
+            self.assertEqual(list(page_a['reply_keys']), [8004, 8006])
+            reader_a.dismiss()
+
+            b = PlacedTerminalSession(level='l10_1_4', target=(29, 40))
+            b.run(stdin=io.StringIO('8004\n8008\n9732\n9734\n'),
+                  stdout=io.StringIO())
+            saved_b = b.save(path_b)
+            self.assertEqual(saved_b['profile'], 'p551')
+            with open(path_b, encoding='utf-8') as stream:
+                document = json.load(stream)
+            self.assertEqual(document['committed'],
+                             {'L11_Turbern_Capital_n3_GetMoney': 1.0})
+            self.assertEqual(document['requests'],
+                             list(placed_checkpoint.P551_REQUESTS))
+            reader_b = PlacedTerminalSession(level='l10_1_4', target=(29, 40))
+            self.assertEqual(reader_b.resume(path_b),
+                             {'L11_Turbern_Capital_n3_GetMoney': 1.0})
+            self.assertEqual(reader_b.quest_requests,
+                             list(placed_checkpoint.P551_REQUESTS))
+            page_b = reader_b.open()
+            self.assertEqual(page_b['phrase_key'], 5175)
+            self.assertEqual(list(page_b['reply_keys']), [8036])
+            self.assertEqual(reader_b.choose(8036)['kind'],
+                             'closed_without_page')
+            self.assertEqual(reader_b.committed,
+                             {'L11_Turbern_Capital_n3_GetMoney': 1.0})
+            self.assertEqual(len(reader_b.quest_requests), 2)
+
+            with open(path_b, 'rb') as stream:
+                before_restart = stream.read()
+            self.assertEqual(b.restart()['phrase_key'], 16931)
+            self.assertEqual(b.committed, {})
+            self.assertEqual(b.quest_requests, [])
+            self.assertEqual(b.checkpoint_path, path_b)
+            with open(path_b, 'rb') as stream:
+                self.assertEqual(stream.read(), before_restart)
+            b.dismiss()
+            self.assertEqual(b.resume(path_b),
+                             {'L11_Turbern_Capital_n3_GetMoney': 1.0})
+            self.assertEqual(b.quest_requests,
+                             list(placed_checkpoint.P551_REQUESTS))
+            self.assertEqual(b.open()['phrase_key'], 5175)
+            b.dismiss()
+
+            # An ordinary load replaces a different live A/B state both ways.
+            self.assertEqual(reader_b.resume(path_a), {})
+            self.assertEqual(reader_b.quest_requests, [])
+            self.assertEqual(reader_b.open()['phrase_key'], 16931)
+            reader_b.dismiss()
+            self.assertEqual(reader_a.resume(path_b),
+                             {'L11_Turbern_Capital_n3_GetMoney': 1.0})
+            self.assertEqual(reader_a.quest_requests,
+                             list(placed_checkpoint.P551_REQUESTS))
+            self.assertEqual(reader_a.open()['phrase_key'], 5175)
+        finally:
+            shutil.rmtree(base, ignore_errors=True)
+
+    def test_p551_request_checkpoint_resumes_in_a_fresh_process(self):
+        import hashlib
+        import shutil
+        import subprocess
+        import uuid
+
+        base = os.path.join(ROOT, 'runs', 'tmp-terminal-p551-cli',
+                            uuid.uuid4().hex)
+        os.makedirs(base, exist_ok=True)
+        path_a = os.path.join(base, 'a.json')
+        path_b = os.path.join(base, 'b.json')
+        try:
+            PlacedTerminalSession(level='l10_1_4', target=(29, 40)).save(path_a)
+            b = PlacedTerminalSession(level='l10_1_4', target=(29, 40))
+            b.run(stdin=io.StringIO('8004\n8008\n9732\n9734\n'),
+                  stdout=io.StringIO())
+            b.save(path_b)
+            with open(path_b, 'rb') as stream:
+                before_b = hashlib.sha256(stream.read()).hexdigest()
+            env = {**os.environ,
+                   'PYTHONPATH': os.path.join(ROOT, 'replay'),
+                   'PYTHONIOENCODING': 'utf-8'}
+            args = [sys.executable, '-m', 'replay.placed_terminal',
+                    '--level', 'l10_1_4', '--x', '29', '--y', '40']
+            earned = subprocess.run(
+                args + ['--resume-checkpoint', path_b],
+                cwd=ROOT, env=env, capture_output=True, text=True,
+                encoding='utf-8', errors='replace',
+                input='quest-requests\n8036\nquest-requests\nquit\n')
+            self.assertEqual(earned.returncode, 0, earned.stderr)
+            text = earned.stdout
+            self.assertIn('Page 5175', text)
+            self.assertEqual(text.count(
+                'name=RS_QuestEnable reference=L10_money stage_reference=hvarung'), 2)
+            self.assertEqual(text.count(
+                'name=RS_StageEnable reference=L10_money '
+                'stage_reference=L10_money_1'), 2)
+            self.assertIn('Closed without a page (closed_without_page); the '
+                          'shared delivery is retired.', text)
+            self.assertNotIn('Refused:', text)
+            fresh = subprocess.run(
+                args + ['--resume-checkpoint', path_a],
+                cwd=ROOT, env=env, capture_output=True, text=True,
+                encoding='utf-8', errors='replace',
+                input='quest-requests\nquit\n')
+            self.assertEqual(fresh.returncode, 0, fresh.stderr)
+            self.assertIn('Page 16931', fresh.stdout)
+            self.assertIn('no authored quest/stage requests are carried',
+                          fresh.stdout)
+            self.assertNotIn('RS_QuestEnable', fresh.stdout)
+            self.assertNotIn('RS_StageEnable', fresh.stdout)
+            with open(path_b, 'rb') as stream:
+                self.assertEqual(hashlib.sha256(stream.read()).hexdigest(),
+                                 before_b)
+        finally:
+            shutil.rmtree(base, ignore_errors=True)
+
+    def test_p551_request_checkpoint_refuses_non_authored_shapes(self):
+        session = PlacedTerminalSession(level='l10_1_4', target=(29, 40))
+        identity = session.identity()
+        blobs = session.p551_resource_blobs()
+        values = session.session_values()
+        digest = session.evaluation_digest()
+        committed = {'L11_Turbern_Capital_n3_GetMoney': 1.0}
+        requests = list(placed_checkpoint.P551_REQUESTS)
+        payload = placed_checkpoint.encode_p551_request_checkpoint(
+            identity, committed, requests, blobs, values, digest)
+        document = json.loads(payload.decode('utf-8'))
+        decoded = placed_checkpoint.decode_p551_request_checkpoint(
+            payload, identity, blobs, values, digest)
+        self.assertEqual(decoded, (committed, requests))
+
+        def changed(mutate):
+            candidate = json.loads(json.dumps(document))
+            mutate(candidate)
+            return json.dumps(candidate).encode('utf-8')
+
+        cases = {
+            'schema': changed(lambda d: d.update(schema=8)),
+            'profile': changed(lambda d: d.update(profile='another-profile')),
+            'boundary': changed(lambda d: d.update(boundary='open')),
+            'identity': changed(lambda d: d['identity'].update(target=[30, 40])),
+            'session': changed(lambda d: d['session'].update(seed=12346)),
+            'evaluation': changed(lambda d: d.update(
+                evaluation_sha256='0' * 64)),
+            'resource': changed(lambda d: d.update(resource_sha256='0' * 64)),
+            'committed': changed(lambda d: d.update(
+                committed={'L11_Turbern_Capital_n3_GetMoney': 2.0})),
+            'pair': changed(lambda d: d['requests'][0].update(
+                reference='L10_money_2')),
+            'order': changed(lambda d: d.update(requests=requests[::-1])),
+            'single': changed(lambda d: d.update(requests=requests[:1])),
+            'extra': changed(lambda d: d['requests'].append(dict(requests[1]))),
+            'missing-arg': changed(lambda d: d['requests'][0].pop(
+                'stage_reference')),
+            'extra-arg': changed(lambda d: d['requests'][0].update(extra='x')),
+            'bool-id': changed(lambda d: d['requests'][0].update(command_id=True)),
+            'no-requests': changed(lambda d: d.update(requests=[])),
+            'no-committed': changed(lambda d: d.update(committed={})),
+            'unknown-field': changed(lambda d: d.update(extra='x')),
+            'request-object': changed(lambda d: d.update(requests='x')),
+        }
+        for name, candidate in cases.items():
+            with self.subTest(name=name):
+                with self.assertRaises(placed_checkpoint.PlacedCheckpointError):
+                    placed_checkpoint.decode_p551_request_checkpoint(
+                        candidate, identity, blobs, values, digest)
+
+    def test_p551_request_checkpoint_refuses_wrong_context_active_and_faults(self):
+        import shutil
+        import uuid
+
+        base = os.path.join(ROOT, 'runs', 'tmp-terminal-p551-refusal',
+                            uuid.uuid4().hex)
+        os.makedirs(base, exist_ok=True)
+        path_a = os.path.join(base, 'a.json')
+        path_b = os.path.join(base, 'b.json')
+        path_guardian = os.path.join(base, 'guardian.json')
+        path_target = os.path.join(base, 'existing.json')
+        try:
+            a = PlacedTerminalSession(level='l10_1_4', target=(29, 40))
+            a.save(path_a)
+            b = PlacedTerminalSession(level='l10_1_4', target=(29, 40))
+            b.run(stdin=io.StringIO('8004\n8008\n9732\n9734\n'),
+                  stdout=io.StringIO())
+            b.save(path_b)
+
+            b.open()
+            with self.assertRaisesRegex(PlacedSessionRefused,
+                                        'while a page is open'):
+                b.save(path_target)
+            b.dismiss()
+            a.open()
+            with self.assertRaisesRegex(PlacedSessionRefused,
+                                        'while a page is open'):
+                a.resume(path_b)
+            a.dismiss()
+
+            other = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            with self.assertRaisesRegex(
+                    PlacedSessionRefused,
+                    'describes the l10_1_4 P551 request state'):
+                other.resume(path_b)
+            wrong_target = PlacedTerminalSession(level='l10_1_4',
+                                                 target=(30, 40))
+            with self.assertRaises(PlacedSessionRefused):
+                wrong_target.resume(path_b)
+
+            with open(path_b, encoding='utf-8') as stream:
+                bad_document = json.load(stream)
+            bad_document['requests'] = bad_document['requests'][:1]
+            path_bad = os.path.join(base, 'bad.json')
+            with open(path_bad, 'w', encoding='utf-8') as stream:
+                json.dump(bad_document, stream)
+            before_bad = (dict(b.committed), json.loads(json.dumps(
+                b.quest_requests)), b.checkpoint_path, b.resumed)
+            with self.assertRaises(placed_checkpoint.PlacedCheckpointError):
+                b.resume(path_bad)
+            self.assertEqual(
+                (dict(b.committed), json.loads(json.dumps(b.quest_requests)),
+                 b.checkpoint_path, b.resumed), before_bad)
+
+            unrepresented = PlacedTerminalSession(level='l10_1_4',
+                                                  target=(29, 40))
+            unrepresented.hero_owner = object()
+            with self.assertRaisesRegex(PlacedSessionRefused, 'Hero owner'):
+                unrepresented.save(path_target)
+            unrepresented.hero_owner = None
+            unrepresented.party = HeroParty(('L2_1.P143_Zemfira',))
+            with self.assertRaisesRegex(PlacedSessionRefused, 'party roster'):
+                unrepresented.save(path_target)
+            unrepresented.party = HeroParty(())
+            unrepresented.party_result = 1.0
+            with self.assertRaisesRegex(PlacedSessionRefused, 'party result'):
+                unrepresented.save(path_target)
+            unrepresented.party_result = None
+            unrepresented.policy_result = 1.0
+            with self.assertRaisesRegex(PlacedSessionRefused,
+                                        'ally policy result'):
+                unrepresented.save(path_target)
+            unrepresented.policy_result = None
+            from party import AllyPolicyState
+            unrepresented.policy_state = AllyPolicyState(
+                {'L2_1.P143_Zemfira': 1}, {})
+            with self.assertRaisesRegex(PlacedSessionRefused,
+                                        'stored ally orders'):
+                unrepresented.save(path_target)
+
+            guardian = PlacedTerminalSession(level='l93_4', target=(103, 122))
+            guardian.save(path_guardian)
+            guardian.quest_requests = list(placed_checkpoint.P551_REQUESTS)
+            with self.assertRaisesRegex(
+                    PlacedSessionRefused,
+                    'live quest/stage requests are not representable'):
+                guardian.resume(path_guardian)
+
+            with open(path_target, 'wb') as stream:
+                stream.write(b'previous-bytes')
+            b.checkpoint_path = path_b
+            with patch.object(placed_checkpoint.os, 'replace',
+                              side_effect=OSError('injected replace failure')):
+                with self.assertRaises(OSError):
+                    b.save(path_target)
+            with open(path_target, 'rb') as stream:
+                self.assertEqual(stream.read(), b'previous-bytes')
+            self.assertEqual(b.checkpoint_path, path_b)
+
+            b.quest_requests = list(placed_checkpoint.P551_REQUESTS[:1])
+            with self.assertRaises(placed_checkpoint.PlacedCheckpointError):
+                b.save(path_target)
+            with open(path_target, 'rb') as stream:
+                self.assertEqual(stream.read(), b'previous-bytes')
+            self.assertEqual(b.checkpoint_path, path_b)
+            self.assertEqual(
+                sorted(name for name in os.listdir(base)
+                       if name.startswith('.placed-checkpoint-')), [])
+        finally:
+            shutil.rmtree(base, ignore_errors=True)
 
     def test_live_owner_counts_feed_the_evaluator_after_the_grant(self):
         session = PlacedTerminalSession(level='l10_1', target=(210, 125))
