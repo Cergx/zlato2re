@@ -20,6 +20,7 @@ Commands (see `help` in the session):
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -598,11 +599,50 @@ class PlacedTerminalSession(PlacedSession):
                        description if description is not None else 'unavailable'))
         print('\n'.join(lines), file=stream)
 
+    def print_checkpoint_info(self, stream):
+        """One complete SAVED, NOT LIVE inspection body, prepared before write."""
+        info = self.checkpoint_info()
+        document = info['document']
+        owner = document['owner']
+        identity = document['identity']
+        lines = [
+            'Checkpoint info (SAVED, NOT LIVE) at %s:' % info['path'],
+            '  schema: %s; profile: %s; boundary: %s'
+            % (document['schema'], document['profile'], document['boundary']),
+            '  bytes: %d; sha256: %s'
+            % (len(info['payload']),
+               hashlib.sha256(info['payload']).hexdigest()),
+            '  saved identity: level=%s target=%s area=%s seed=%s'
+            % (identity['level'], identity['target'], identity['area_key'],
+               identity['seed']),
+            '  saved owner: person=%s world_level=%s rng_state_after_fill=%s'
+            % (owner['person_name'], owner['world_level'],
+               owner['rng_state_after_fill']),
+            '  saved owner rows (document order):',
+        ]
+        for row in owner['items']:
+            lines.append(
+                '    kind=%s reference=%s amount=%s raw_flags=%s stack_limit=%s '
+                'technical_name=%s template_sha256=%s'
+                % (row['kind_u32'], row['item_reference'], row['amount'],
+                   row['raw_flags'], row['stack_limit'], row['technical_name'],
+                   row['template_sha256']))
+        lines.append('  saved committed (deterministic order):')
+        if info['committed']:
+            for name, value in sorted(info['committed'].items()):
+                lines.append('    %s=%g' % (name, value))
+        else:
+            lines.append('    (none)')
+        lines.append('  SAVED inspection only: no owner/overrides installed, '
+                     'path not adopted, resumed not set, page not opened or '
+                     'retired, file not written; live progress is unchanged.')
+        print('\n'.join(lines), file=stream)
+
     def print_help(self, stream):
         print('Commands: a reply key shown on the page, open, dismiss, inspect, '
               'exits, travel <target-level>, speakers, speaker <x> <y>, inventory, '
               'item <kind> <reference>, trade-find <technical-key>, trade-page <n>, trade-row <n>, party, owners, atlas, '
-              'restart, save [<path>], '
+              'restart, save [<path>], checkpoint-info, '
               'load <path>, choose <n>, speaker <person-id>, '
               'help, quit. EOF closes '
               'the session.', file=stream)
@@ -646,6 +686,17 @@ class PlacedTerminalSession(PlacedSession):
         print('restart is accepted only at a closed boundary: it discards live '
               'progress, accepts a fresh opening at the invocation level/target '
               'and leaves the checkpoint path and file bytes untouched.',
+              file=stream)
+        print('checkpoint-info (no argument) reads the CURRENT checkpoint_path '
+              'at the original l10_1 commander context, validates the schema3 '
+              'calculated-owner profile against the actual packaged resources and '
+              'session inputs, and prints the guarded path, schema/profile, '
+              'payload bytes/SHA256, saved identity, every stored raw owner row '
+              'and every committed value as explicitly SAVED, NOT LIVE. It is '
+              'read-only: it installs no owner/overrides, adopts no path, does '
+              'not set resumed, opens/retires no page and writes no file. An '
+              'active page, wrong context, extra argument, or missing, corrupt, '
+              'unsupported, foreign or inaccessible document refuses by name.',
               file=stream)
         print('save [<path>] writes only at a closed boundary; the new path is '
               'adopted only after the write succeeds, and bare save keeps using it. '
@@ -714,6 +765,21 @@ class PlacedTerminalSession(PlacedSession):
                     print('Choice %s -> reply %d.' % (token, key), file=stdout)
                 if self.view is not None:
                     self._print_page(stdout)
+                continue
+            if folded == 'checkpoint-info' or folded.startswith('checkpoint-info '):
+                parts = command.split()
+                if len(parts) != 1:
+                    print('Refused: use checkpoint-info with no argument; state '
+                          'unchanged.', file=stdout)
+                    continue
+                try:
+                    self.print_checkpoint_info(stdout)
+                except PlacedSessionRefused as exc:
+                    print('Refused: %s; state unchanged.' % exc, file=stdout)
+                except (placed_checkpoint.PlacedCheckpointError, OSError,
+                        ValueError, KeyError, TypeError) as exc:
+                    print('Refused: checkpoint info failed: %s; state unchanged.'
+                          % exc, file=stdout)
                 continue
             if folded == 'save' or folded.startswith('save '):
                 target = None

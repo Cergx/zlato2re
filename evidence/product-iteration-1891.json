@@ -1,0 +1,76 @@
+{
+  "iteration": 1891,
+  "cycle_id": "RE-C190",
+  "revision": 1,
+  "kind": "held save-A/live-B checkpoint-info consumer with Load and same-child recovery",
+  "recorded_utc": "2026-11-10T00:52:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1891
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [],
+    "note": "no product change in 1891: the 1890 checkpoint-info implementation is exercised in held children"
+  },
+  "measured": {
+    "canonical": "runs/iteration1891-c190/canonical",
+    "child_pid": 21596,
+    "exit": 0,
+    "watched_paths": 38,
+    "pins": 43,
+    "verifier": {
+      "sha256": "c5b65aab46628f185d3dd2d094139328a4d72a6cc2cad148139a321e47a78db9",
+      "checks": 16,
+      "passed": 16,
+      "failures": 0,
+      "pinned_before_children": true
+    },
+    "documents": {
+      "A": {"path": "runs/iteration1891-c190/canonical/checkpoints/owner-A.json", "bytes": 1608, "sha256": "08af751f7640d03710d4435356b469d1894c0a84e91ef5da8a77327d70240445", "committed": {"L12_Colonel_povtor": 1.0}, "rows": [[18, 812, 1000, 3221225472, 100000000, "MON_1_0_1"], [0, 532, 1, 132, 1, "SWR_1_02_1"]]},
+      "B": {"path": "runs/iteration1891-c190/canonical/checkpoints/owner-B.json", "bytes": 1583, "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d", "committed": {}, "rows": [[18, 812, 1000, 3221225472, 100000000, "MON_1_0_1"], [0, 532, 1, 132, 1, "SWR_1_02_1"]]},
+      "distinct": true
+    },
+    "discrimination": "the first inspection ran while live progress was fresh (owner None, committed {}, resumed false, path A) and printed the complete saved A body with both raw rows and L12_Colonel_povtor=1; A was repeated three times byte-identically while A bytes stayed 1608/08af…",
+    "load_A": "ordinary load A installed the exact inspected owner rows and committed1, set resumed true and path A; open reached page7644 and the offered 7645 reply continued without replaying a saved grant",
+    "load_B": "the second distinct document B (1583 bytes/6dd630…, committed none) was loaded and inspected; its body carries (none), proving the second document is independent of A",
+    "fault": {
+      "event": "checkpoint_info_fault",
+      "caller": "print_checkpoint_info",
+      "payload_sha256": "08af751f7640d03710d4435356b469d1894c0a84e91ef5da8a77327d70240445",
+      "bytes": 1608,
+      "first_row": "kind18 reference812 amount1000 flags3221225472 limit100000000 MON_1_0_1",
+      "last_row": "kind0 reference532 amount1 flags132 limit1 SWR_1_02_1",
+      "restored_is_real": true,
+      "refusal": "Refused: checkpoint info failed: injected checkpoint-info preparation failure after decoded content; state unchanged.",
+      "success_fragment": false,
+      "pid": 21596
+    },
+    "refusals": "missing (No such file), corrupt (not complete UTF-8 JSON), foreign profile, wrong l2_1 context, extra argument and active page each refuse by name without a success summary",
+    "state_and_files": "every inspection/refusal boundary pair is model/receiver/file identical over the 38 declared watched paths; A/B and every pinned input stay byte-identical; 43 launch pins stable; Load is intentionally mutable and compared to decoded A/B",
+    "mutations": {
+      "summary": "runs/iteration1891-c190/mutation-summary.json",
+      "cases": 9,
+      "all_bite": true,
+      "names": ["wrong_committed", "wrong_row", "wrong_payload", "omitted_row", "partial_publication", "missing_restoration", "wrong_load_state", "saved_live_conflation", "b_leak"],
+      "classification": "artifact/record predicate witnesses, not live defect trials; the held main child is the live trial"
+    },
+    "structural_contracts": {"probe": "runs/iteration1891-c190/contracts_probe.py", "passed": 9, "failures": 0},
+    "tests": {"checkpoint_suite": {"ran": 24, "result": "OK", "seconds": 56.512}, "full_placed_terminal": {"ran": 168, "result": "OK", "seconds": 417.285}}
+  },
+  "self_corrections": [
+    {
+      "what": "the recorded 1891 report body cites pid7604 and 15/15",
+      "why": "after the first report, the verifier gained the resolver/consumed-path join and a fault-segment byte check; the canonical was re-run with pid21596 and 16/16",
+      "fix": "evidence now records pid21596/16/16; the original report body is preserved and an appended REPORTS correction states the rerun"
+    }
+  ],
+  "limits": [
+    "One held main route plus four bounded refusal children. No native save/world restore/GUI/commerce claim; the port's schema3 calculated-owner checkpoint only.",
+    "A and B share the same owner rows and differ in committed values; this is a real producer difference, not a second inventory engine.",
+    "Inspection is refused while a page is open; the terminal auto-opens, so the supported closed context is reached by dismiss.",
+    "The nine negatives mutate retained artifacts/records; they are predicate witnesses, not nine live defect trips. The one live recovery is the same-child post-decode fault and identical retry.",
+    "PORT_ONLY; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}

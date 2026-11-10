@@ -1,0 +1,65 @@
+{
+  "iteration": 1890,
+  "cycle_id": "RE-C190",
+  "revision": 1,
+  "kind": "non-destructive checkpoint-info implementation and direct read-only inspection",
+  "recorded_utc": "2026-11-10T00:38:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1890
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_terminal.py",
+      "replay/placed_session.py",
+      "replay/placed_checkpoint.py",
+      "replay/README.md",
+      "tests/test_placed_terminal.py"
+    ],
+    "note": "added checkpoint-info with the existing strict schema3 owner decoder; refactored the decoder narrowly to expose the validated document; inspection uses read-only pak handles and installs nothing"
+  },
+  "measured": {
+    "saved_document": {
+      "path": "runs/iteration1890-c190/canonical-info/owner-A.json",
+      "profile": "owner",
+      "bytes": 1608,
+      "sha256": "08af751f7640d03710d4435356b469d1894c0a84e91ef5da8a77327d70240445",
+      "committed": {"L12_Colonel_povtor": 1.0},
+      "owner_rows": [
+        {"kind": 18, "reference": 812, "amount": 1000, "raw_flags": 3221225472, "stack_limit": 100000000, "technical_name": "MON_1_0_1"},
+        {"kind": 0, "reference": 532, "amount": 1, "raw_flags": 132, "stack_limit": 1, "technical_name": "SWR_1_02_1"}
+      ],
+      "identity": {"level": "l10_1", "target": [210, 125], "area_key": "RL_5", "seed": 12345}
+    },
+    "inspection": {
+      "body": "runs/iteration1890-c190/canonical-info/body.txt",
+      "body_sha256": "b3f1595d6e4ff5a1e83a813b5a4f35c42e139bb12b806932af0cee6f975d9d9a",
+      "header": "Checkpoint info (SAVED, NOT LIVE) at .../owner-A.json:",
+      "schema_profile_boundary": "3 / calculated-placed-hero-owner-closed-progress-v1 / closed",
+      "payload_join": "bytes 1608 and SHA256 08af751f... printed from the exact payload bytes",
+      "rows": "both stored rows printed in document order with kind/reference/amount/raw_flags/stack_limit/technical_name/template_sha256",
+      "committed": "L12_Colonel_povtor=1 printed in the deterministic committed section",
+      "saved_not_live": true,
+      "live_state_unchanged": true,
+      "path_adopted": false,
+      "resumed_set": false,
+      "page_opened_or_retired": false,
+      "file_written": false,
+      "lazy_receivers_replaced": false
+    },
+    "refusals": "unit tests exercise no current path, missing path, corrupt bytes, foreign profile, active page, wrong level context and extra argument; each refuses by name without a success summary",
+    "tests": {
+      "checkpoint_suite": {"ran": 24, "result": "OK", "seconds": 56.512},
+      "full_placed_terminal": {"ran": 168, "result": "OK", "seconds": 417.285},
+      "focused_checkpoint_info": {"ran": 2, "result": "OK", "seconds": 7.704}
+    }
+  },
+  "limits": [
+    "One saved schema3 owner document and one direct inspection; the held ordinary save-A/live-B/Load/continuation consumer, second distinct document and installed-state checks belong to 1891.",
+    "No native save/world/GUI/commerce claim; this is calculated PORT_ONLY schema3 inspection.",
+    "The command is refused while a page is open; the ordinary terminal auto-opens, so a caller must dismiss first. This is the supported closed commander context, not a new admission policy.",
+    "Optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}

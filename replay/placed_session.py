@@ -899,9 +899,10 @@ class PlacedSession:
                self.OWNER_PROFILE['area_key'], self.level,
                list(self.target), self.area_key))
 
-    def owner_resource_blobs(self):
+    def owner_resource_blobs(self, readonly=False):
         """Base sources needed to decode this calculated Hero owner."""
-        items, sdb = self._owner_paks()
+        items, sdb = (self._owner_paks_readonly() if readonly
+                      else self._owner_paks())
         blobs = self.resource_blobs()
         blobs[r'scripts\inventory\hero_items.inv'] = self.scripts.read(
             r'scripts\inventory\hero_items.inv')
@@ -933,6 +934,51 @@ class PlacedSession:
                          'policy_code': (None if code is None else int(code)),
                          'state_flag': (None if flag is None else int(flag))})
         return rows
+
+    def _owner_paks_readonly(self):
+        """Open the owner paks without replacing the session's live receivers."""
+        items = self.items
+        if items is None:
+            items = Pak(os.path.join(pak_data_dir(), 'items.pak'))
+        sdb = self.sdb
+        if sdb is None:
+            sdb = Pak(os.path.join(pak_data_dir(), 'sdb.pak'))
+        return items, sdb
+
+    def checkpoint_info(self):
+        """Validate and return the CURRENT saved owner document; install nothing.
+
+        The strict decoder is the same one `resume` uses, but its returned owner
+        is discarded here: no live owner/committed/path/resumed state moves.
+        """
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot inspect a checkpoint while a page is open; dismiss or '
+                'answer it first')
+        if self.checkpoint_path is None:
+            raise PlacedSessionRefused(
+                'there is no current checkpoint path; save one explicitly first')
+        context = self._checkpoint_profile(require_owner=False)
+        if context != 'owner':
+            raise PlacedSessionRefused(
+                'checkpoint-info supports only the original %s at %s commander '
+                'owner context, not %s'
+                % (self.OWNER_PROFILE['level'],
+                   list(self.OWNER_PROFILE['target']), context))
+        path = placed_checkpoint.resolve_path(self.checkpoint_path)
+        payload = placed_checkpoint.read_payload(path)
+        profile = placed_checkpoint.document_profile(payload)
+        if profile != placed_checkpoint.OWNER_PROFILE:
+            raise placed_checkpoint.PlacedCheckpointError(
+                'checkpoint profile %r is not supported' % profile)
+        items, sdb = self._owner_paks_readonly()
+        document, committed, _owner = placed_checkpoint.decode_owner_checkpoint_info(
+            payload, self.identity(), self.owner_resource_blobs(readonly=True),
+            self.session_values(),
+            evaluation_digest=self.owner_evaluation_digest(),
+            items_pak=items, sdb_pak=sdb)
+        return {'path': str(path), 'payload': payload, 'document': document,
+                'committed': committed}
 
     def save(self, path=None):
         """Explicit save at a CLOSED boundary; refuses on an active page."""

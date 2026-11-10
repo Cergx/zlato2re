@@ -390,9 +390,9 @@ def encode_owner_checkpoint(identity, committed, owner, resource_blobs,
                       ensure_ascii=False).encode('utf-8')
 
 
-def decode_owner_checkpoint(payload, expected_identity, resource_blobs,
-                            expected_session, evaluation_digest, items_pak, sdb_pak):
-    """Decode the calculated-owner profile; no live state is touched here."""
+def _decode_owner_document(payload, expected_identity, resource_blobs,
+                           expected_session, evaluation_digest, items_pak, sdb_pak):
+    """Decode and validate the owner profile; return its document as decoded."""
     document = _json_loads(payload)
     _keys(document, ('schema', 'profile', 'boundary', 'identity', 'committed',
                      'session', 'evaluation_sha256', 'resource_sha256', 'owner'),
@@ -434,7 +434,30 @@ def decode_owner_checkpoint(payload, expected_identity, resource_blobs,
         if not isinstance(value, (int, float)) or isinstance(value, bool):
             raise PlacedCheckpointError('committed override %r is not a number' % name)
     owner = _decode_owner_block(document['owner'], items_pak, sdb_pak)
-    return ({name: float(value) for name, value in committed.items()}, owner)
+    return (document,
+            {name: float(value) for name, value in committed.items()}, owner)
+
+
+def decode_owner_checkpoint(payload, expected_identity, resource_blobs,
+                            expected_session, evaluation_digest, items_pak, sdb_pak):
+    """Decode the calculated-owner profile; no live state is touched here."""
+    _document, committed, owner = _decode_owner_document(
+        payload, expected_identity, resource_blobs, expected_session,
+        evaluation_digest, items_pak, sdb_pak)
+    return committed, owner
+
+
+def decode_owner_checkpoint_info(payload, expected_identity, resource_blobs,
+                                 expected_session, evaluation_digest, items_pak, sdb_pak):
+    """Decode the owner profile and return the validated document as well.
+
+    The document is the exact strict-decoded source of the same values that
+    `decode_owner_checkpoint` installs; no second parser or permissive read is
+    used. Inspection callers must not install the returned owner.
+    """
+    return _decode_owner_document(
+        payload, expected_identity, resource_blobs, expected_session,
+        evaluation_digest, items_pak, sdb_pak)
 
 
 

@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C190",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "outcome": "Strict current schema3 SAVED checkpoint inspection, saved-A/live-fresh discrimination, exact A/B bodies, ordinary A Load/continuation and one post-decode same-child recovery supported. Original second B-live discrimination, full live negatives, consumed-save immediate pairs and main structural/successor guards incomplete. Close honestly, not a renamed checkpoint-info finalizer.",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "baseline_iteration": 1889,
+  "review_baseline": 1889,
+  "review_budget": 3,
+  "iteration_range": [1890, 1891],
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [1890, 1891],
+  "counted_iterations": 2,
+  "final_interval_iterations": 2,
+  "final_interval_iteration_ids": [1890, 1891],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "durable_starts": [
+    {"iteration": 1890, "iteration_id": "Iteration1890", "cycle_id": "RE-C190", "started_utc": "2026-11-10T00:30:34.746073+00:00"},
+    {"iteration": 1891, "iteration_id": "Iteration1891", "cycle_id": "RE-C190", "started_utc": "2026-11-10T00:48:04.964249+00:00"}
+  ],
+  "canonical_reports": [
+    {"iteration": 1890, "outcome": "completed", "body_sha256": "d58e2755a815e8976a77e2a1e8e84a8d0e3f3026d3811f40250ef9e5eb1a6ee7"},
+    {"iteration": 1891, "outcome": "completed", "body_sha256": "b496ac252b16e9cf8b396e1bbf52d019302c341202cb59e15f8ca566498d66f3"}
+  ],
+  "review_path": "reviews/review-RE-C190-r1.md",
+  "review_sha256": "d5d156c7b36d3ab061cf946fc7293eac9cc5c580bcc62bea095ce81f96bd9aca",
+  "archives": [
+    {"kind": "task_plan", "path": "reviews/archive/RE-C190/task-plan-r1.md", "sha256": "d0bef3cff15d96f855c3e4d99acc4efcef96f699f1fda13fd6b135246b7783e5"},
+    {"kind": "reports", "path": "reviews/archive/RE-C190/iteration-reports.md", "sha256": "e71e4e842f0015f5a8f80f482189adf4494e0c09d0f567a2024463a8a736a038"}
+  ],
+  "pre_close_owner_files": [
+    {"path": "reviews/archive/RE-C190/global-plan-before-close.md", "sha256": "b2d066df56c6f21b68233160f5869ac681e651f6d11325feb984dc51be316825"},
+    {"path": "reviews/archive/RE-C190/user-actions-before-close.md", "sha256": "826a1015ef8244b9d3f1db0bcf98e1aa9b39c3216716fe194197dd0576d91b03"}
+  ],
+  "reviewer_verification_path": "reviews/archive/RE-C190/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "0560179e6cfd0d22287380ff3f9212e5c8cd7fc0bb9bb3c7837d39acb685f5eb",
+  "review_recovery": "Completion of interrupted pending close using retained audit plus source-chain spot-check; no repeated audit, RE start or rewritten archive.",
+  "original_acceptance": {
+    "1": "PARTIAL: saved-A/live-fresh discrimination, exact A/B bodies and A Load/7645 continuation supported; B inspected only after Load B, not a second saved-vs-different-live discrimination.",
+    "2": "SUPPORTED for implemented bounded schema3 contract and observed named refusals; inaccessible/foreign-identity/resource-mismatch live negatives unacquired.",
+    "3": "PARTIAL: real pass-through stream, one consumed-decode preparation fault, exact restoration before refusal, no failed raw success fragment and identical same-child retry supported; before-access main guards incomplete, separate refusal pairs not asserted by retained verifier.",
+    "4": "PARTIAL:43 matching launch pins/38 declared boundary paths/31 model fields/seven receivers; consumed RL_5 slot1.sav launch-pinned but omitted from immediate maps, expected population shares producer declarations, nested containers/successors unguarded before access."
+  },
+  "corrections_preserved": [
+    "Canonical PID21596/exit0/16 checks/verifier c5b65aab46628f185d3dd2d094139328a4d72a6cc2cad148139a321e47a78db9 supersedes historical report PID7604/15 checks/1b608186...; original body and appended correction remain verbatim.",
+    "Nine artifact/record predicate witnesses, not nine live product faults; partial_publication changes duplicate successful-record count, not failed raw-stream publication. Helper contracts9/9 are not main-verifier coverage.",
+    "One live post-decode recovery only; B was inspected after Load B; declared boundary sets do not cover consumed RL_5 save. No actual product mutation/defect inferred."
+  ],
+  "successor": {
+    "cycle_id": "RE-C191",
+    "revision": 1,
+    "global_milestone": "G4",
+    "type": "ordinary terminal diagnostic for carried quest and stage requests",
+    "baseline_iteration": 1891,
+    "review_baseline": 1891,
+    "N": 3,
+    "outcome": "Discoverable quest-requests exact ordered current request-only readout, real P551 producer/reentry/Save+Load refusal/Restart lifecycle and one complete-content recovery; not native Journal/receiver/persistence or C190/C158 proof finalization."
+  },
+  "fixed_limits": "PORT_ONLY; no native save/world/Journal/GUI/AI/commerce/ending claim, no gameplay added by this closure; project incomplete; optimization UNMEASURED; background only and desktop terminally paused. Parent owns activation, STATE/status alignment and one verified acknowledged closed-cycle reporter before1892."
+}

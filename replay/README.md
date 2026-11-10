@@ -322,6 +322,18 @@ refuses, and malformed, foreign, resource-mismatched or checkpoint bytes leave
 the live session unchanged. This is calculated PORT_ONLY continuity, not a
 native save, world restore, native inventory action or RNG claim.
 
+`checkpoint-info` (no argument) inspects the **current** `checkpoint_path`
+without loading it. At the original `l10_1` commander context it runs the same
+strict schema-3 owner decoder against the actual packaged resources and session
+inputs, then prints the guarded path, schema/profile, payload bytes and SHA-256,
+saved level/target/area/seed, every stored raw owner row in document order and
+every committed name/value in sorted order, explicitly labeled **SAVED, NOT
+LIVE**. It installs no owner or overrides, adopts no path, does not set
+`resumed`, opens or retires no page, and writes no file. Active-page or wrong
+context, an extra argument, and missing/corrupt/unsupported/foreign/inaccessible
+documents refuse without a success summary. The complete body is prepared before
+its first byte.
+
 ### Calculated P551 quest-request route (PORT_ONLY)
 
 The ordinary placed terminal also supports the authored P551 `l10_1_4` reply chain

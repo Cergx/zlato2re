@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "kind": "closed_cycle_reporter_inputs",
+  "cycle_id": "RE-C190",
+  "closed_cycle": "RE-C190",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "iteration_range": [1890, 1891],
+  "final_revision": 1,
+  "counted_starts": 2,
+  "all_outcomes": "completed",
+  "required_read_first": ["AGENTS.md", "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md"],
+  "required_report_content": [
+    "RE-C190 r1 CLOSED PARTIAL; two COMPLETED starts1890–1891, cycle2/10, final interval2/3. Original acceptance not fully met; project incomplete.",
+    "New zero-argument checkpoint-info strictly validates the CURRENT schema3 calculated commander-owner checkpoint at the closed original l10_1/(210,125)/RL_5 context. Complete SAVED, NOT LIVE body: guarded path, schema/profile, actual bytes/SHA, saved identity, ordered raw owner rows, sorted committed values. No state installation/path adoption/resumed/page/file changes.",
+    "Real A1608 bytes/08af751f… committed L12_Colonel_povtor=1 versus B1583 bytes/6dd63036… committed empty, both money812/1000 and sword532/1. Three identical A bodies while live fresh; ordinary A Load installs inspected state, page7644→7645 continues. B inspected only AFTER Load B, NOT a second saved-vs-different-live discrimination.",
+    "ONE actual post-strict-decode preparation fault retains complete A content, restores exact binding BEFORE refusal, and has no success header/rows in the failed raw pass-through stream; identical same-child/same-path retry equals control. Missing/corrupt/foreign-profile/wrong-context/extra/active refusals supported; inaccessible/foreign-identity/resource-mismatch live negatives unacquired. Do not equate foreign profile with foreign identity.",
+    "Original group1 PARTIAL, group2 supported for bounded contract/observed refusals with named live-negative limits, groups3/4 PARTIAL. Seven main plus four refusal-child pairs equal31 model fields/seven receivers/38 declared paths;43 launch pins matched. Consumed RL_5 slot1.sav is launch-pinned but omitted from immediate maps (checkpoint_info→owner_resource_blobs(readonly=True)→resource_blobs→save_blobs(area_key)); shared expected populations and incomplete main nested/successor guards remain. These limits do not establish actual file mutation/product defect.",
+    "Canonical PID21596/exit0/16 checks/verifier c5b65aab… supersedes historical report PID7604/15/1b608186…. Original report plus appended correction preserved verbatim. Nine mutations are artifact/record witnesses, NOT nine live faults; partial_publication changes successful-record count rather than failed raw bytes. Helper9/9 is not full main-verifier coverage. Prior24 checkpoint/168 placed-terminal tests are parent evidence, not reviewer rerun.",
+    "PORT_ONLY calculated checkpoint inspection; no native save/world/player/camera/Journal/GUI/AI/commerce/ending claim and no gameplay added. Optimization UNMEASURED. No invented native launch/user check.",
+    "Reference reviews/review-RE-C190-r1.md. DISTINCT C191 r1/G4/N3 baseline1891 stages current carried quest-requests diagnostic/lifecycle ONLY, not yet implemented/accepted. No native Journal/receiver/persistence, C158 finalizer, C190 proof repair or deferred acceptance promotion.",
+    "BACKGROUND ONLY; desktop terminally paused; mode/STOP/pause/owner/roles unchanged, only operator clears STOP. No user-only prerequisite; UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled."
+  ],
+  "sources": [
+    {"path": "reviews/archive/RE-C190/task-plan-r1.md", "sha256": "d0bef3cff15d96f855c3e4d99acc4efcef96f699f1fda13fd6b135246b7783e5"},
+    {"path": "reviews/archive/RE-C190/iteration-reports.md", "sha256": "e71e4e842f0015f5a8f80f482189adf4494e0c09d0f567a2024463a8a736a038"},
+    {"path": "reviews/archive/RE-C190/global-plan-before-close.md", "sha256": "b2d066df56c6f21b68233160f5869ac681e651f6d11325feb984dc51be316825"},
+    {"path": "reviews/archive/RE-C190/user-actions-before-close.md", "sha256": "826a1015ef8244b9d3f1db0bcf98e1aa9b39c3216716fe194197dd0576d91b03"},
+    {"path": "reviews/archive/RE-C190/reviewer-verification-r1.json", "sha256": "0560179e6cfd0d22287380ff3f9212e5c8cd7fc0bb9bb3c7837d39acb685f5eb"},
+    {"path": "reviews/review-RE-C190-r1.md", "sha256": "d5d156c7b36d3ab061cf946fc7293eac9cc5c580bcc62bea095ce81f96bd9aca"},
+    {"path": "reviews/archive/RE-C190/closure.json", "sha256": "ce6ed5215eda6959e6e903172bb1aa552fc24243e4442537aa3f6c3a8d135fa4"},
+    {"path": "evidence/product-iteration-1890.json", "sha256": "949d28b4c04508b36df484263e48a13c82f9549f0f6565aa256e75c1869bb5ae"},
+    {"path": "evidence/product-iteration-1891.json", "sha256": "692cc53744cbb4665c0318fca41e5a95bb424a18bcb088439d90943bdeca7ced"},
+    {"path": "AUTONOMOUS_RE_TASK_PLAN.md", "sha256": "1385395271b5faabdbd55901378b145c3dfad9127f2fb09144a8fa5c7ba89729"}
+  ],
+  "raw_evidence_context": "runs/iteration1891-c190/canonical; retained mutation-summary.json and contracts.json in runs/iteration1891-c190. Use retained audit, not new experiments or a repeated strategic review.",
+  "reporter_protocol": {
+    "dispatch_after": "Parent independently verifies actual specialist execution provenance, verify-transition and activate. No C191 RE before one verified acknowledged C190 reporter.",
+    "receipt": "reviews/transitions/RE-C190-r1-to-RE-C191.receipt.json",
+    "role": "re-results-reporter through existing OMP @task; RESULTS_RU only; explicitly read AGENTS.md and cycle workflow; no research/tests/runtime/delegation",
+    "recorded_utc": "REQUIRED FROM PARENT: sample system clock immediately before the single reporter dispatch and supply structured recorded_utc verbatim. This is an instruction, not a timestamp; never substitute closure/audit time.",
+    "append_guard": "One unique complete cycle_result block; preserve all outside bytes and existing timestamps; completed duplicate is a no-op. Parent verifies provenance/content then reported --cycle RE-C190.",
+    "length": "60–120 Russian words advisory; complete required factual coverage takes precedence."
+  }
+}

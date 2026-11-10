@@ -1,0 +1,212 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C190",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "recorded_utc": "2026-11-10T01:00:12.507368+00:00",
+  "canonical_pid": 21596,
+  "exit": 0,
+  "verifier_sha256": "c5b65aab46628f185d3dd2d094139328a4d72a6cc2cad148139a321e47a78db9",
+  "verifier_output": {
+    "passed": 16,
+    "failures": 0,
+    "failed": []
+  },
+  "current_pin_count": 43,
+  "current_pin_mismatches": [],
+  "model_fields": 31,
+  "receivers": 7,
+  "watched_paths": 38,
+  "main_inspection_refusal_pairs": [
+    {
+      "boundary": 1,
+      "command": "checkpoint-info",
+      "equal": true
+    },
+    {
+      "boundary": 2,
+      "command": "checkpoint-info",
+      "equal": true
+    },
+    {
+      "boundary": 3,
+      "command": "checkpoint-info",
+      "equal": true
+    },
+    {
+      "boundary": 4,
+      "command": "checkpoint-info extra",
+      "equal": true
+    },
+    {
+      "boundary": 6,
+      "command": "checkpoint-info",
+      "equal": true
+    },
+    {
+      "boundary": 9,
+      "command": "checkpoint-info",
+      "equal": true
+    },
+    {
+      "boundary": 13,
+      "command": "checkpoint-info",
+      "equal": true
+    }
+  ],
+  "separate_refusal_pairs": [
+    {
+      "child": "missing",
+      "pid": 14872,
+      "successor": true,
+      "equal": true,
+      "files": 38
+    },
+    {
+      "child": "corrupt",
+      "pid": 21304,
+      "successor": true,
+      "equal": true,
+      "files": 38
+    },
+    {
+      "child": "foreign",
+      "pid": 17972,
+      "successor": true,
+      "equal": true,
+      "files": 38
+    },
+    {
+      "child": "wrong-context",
+      "pid": 12732,
+      "successor": true,
+      "equal": true,
+      "files": 38
+    }
+  ],
+  "all_boundary_counts": {
+    "main": 16,
+    "missing": 4,
+    "corrupt": 4,
+    "foreign": 4,
+    "wrong-context": 4
+  },
+  "all_boundary_declared_file_sets_equal": true,
+  "raw_full_success_bodies": 4,
+  "raw_A_bodies": 3,
+  "raw_B_bodies": 1,
+  "raw_failed_segment_has_no_success_header_or_rows": true,
+  "documents": {
+    "A": {
+      "bytes": 1608,
+      "sha256": "08af751f7640d03710d4435356b469d1894c0a84e91ef5da8a77327d70240445",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1891-c190\\canonical\\checkpoints\\owner-A.json"
+    },
+    "B": {
+      "bytes": 1583,
+      "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1891-c190\\canonical\\checkpoints\\owner-B.json"
+    }
+  },
+  "consumed_save_boundary_gap": {
+    "area": "RL_5",
+    "path": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+    "launch_pinned": true,
+    "immediate_watched": false,
+    "source_chain": "PlacedSession.checkpoint_info -> owner_resource_blobs(readonly=True) -> resource_blobs -> save_blobs(self.area_key)"
+  },
+  "original_acceptance": {
+    "1": "partial: actual saved-A vs fresh live discrimination, exact A/B bodies and A Load/continuation supported; B inspected only after Load B, so not a second saved-vs-different-live discrimination",
+    "2": "supported for implemented schema3 bounded contract and observed named refusals; inaccessible/foreign-identity/resource mismatch live negatives not acquired by this held route",
+    "3": "partial: real pass-through tee and consumed-decode recovery support the observed route; original before-access main-verifier guards incomplete, separate refusal pairs not asserted by retained verifier",
+    "4": "partial: consumed RL_5 save omitted from immediate maps; expected populations share producer declarations; nested main containers/successors not guarded before access"
+  },
+  "mutation_records": [
+    {
+      "name": "wrong_committed",
+      "failures": 2,
+      "failed": [
+        "the_first_inspection_reports_saved_A_while_live_progress_is_fresh",
+        "the_repeated_saved_A_body_is_byte_identical"
+      ],
+      "scope": "retained artifact/record witness, NOT live product mutation"
+    },
+    {
+      "name": "wrong_row",
+      "failures": 2,
+      "failed": [
+        "the_first_inspection_reports_saved_A_while_live_progress_is_fresh",
+        "the_repeated_saved_A_body_is_byte_identical"
+      ],
+      "scope": "retained artifact/record witness, NOT live product mutation"
+    },
+    {
+      "name": "wrong_payload",
+      "failures": 2,
+      "failed": [
+        "the_first_inspection_reports_saved_A_while_live_progress_is_fresh",
+        "the_repeated_saved_A_body_is_byte_identical"
+      ],
+      "scope": "retained artifact/record witness, NOT live product mutation"
+    },
+    {
+      "name": "omitted_row",
+      "failures": 2,
+      "failed": [
+        "the_first_inspection_reports_saved_A_while_live_progress_is_fresh",
+        "the_repeated_saved_A_body_is_byte_identical"
+      ],
+      "scope": "retained artifact/record witness, NOT live product mutation"
+    },
+    {
+      "name": "partial_publication",
+      "failures": 4,
+      "failed": [
+        "the_first_inspection_reports_saved_A_while_live_progress_is_fresh",
+        "the_repeated_saved_A_body_is_byte_identical",
+        "the_real_post_decode_fault_restores_before_the_named_refusal",
+        "the_second_distinct_document_B_is_inspected_and_loaded"
+      ],
+      "scope": "duplicate successful-record count, NOT failed raw-stream publication"
+    },
+    {
+      "name": "missing_restoration",
+      "failures": 1,
+      "failed": [
+        "the_real_post_decode_fault_restores_before_the_named_refusal"
+      ],
+      "scope": "retained artifact/record witness, NOT live product mutation"
+    },
+    {
+      "name": "wrong_load_state",
+      "failures": 2,
+      "failed": [
+        "ordinary_load_installs_exact_A_and_the_offered_continuation_works",
+        "every_inspection_and_refusal_is_state_and_file_identical"
+      ],
+      "scope": "retained artifact/record witness, NOT live product mutation"
+    },
+    {
+      "name": "saved_live_conflation",
+      "failures": 2,
+      "failed": [
+        "the_first_inspection_reports_saved_A_while_live_progress_is_fresh",
+        "the_repeated_saved_A_body_is_byte_identical"
+      ],
+      "scope": "retained artifact/record witness, NOT live product mutation"
+    },
+    {
+      "name": "b_leak",
+      "failures": 2,
+      "failed": [
+        "the_repeated_saved_A_body_is_byte_identical",
+        "the_second_distinct_document_B_is_inspected_and_loaded"
+      ],
+      "scope": "retained artifact/record witness, NOT live product mutation"
+    }
+  ],
+  "structural_controls": "retained contracts.json 9/9 exercise helper functions, NOT the full verifier; not re-executed by strategist",
+  "report_correction": "canonical pid21596/16 checks/c5b65aab... supersedes historical report pid7604/15 checks/1b608186...; original report and appended correction remain verbatim",
+  "source_review_limits": "no implementation/evidence changes, native parity, universal abstention, actual new defect, whole project completion or measured optimization claimed"
+}

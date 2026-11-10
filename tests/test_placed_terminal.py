@@ -1327,6 +1327,145 @@ else:
         finally:
             shutil.rmtree(base, ignore_errors=True)
 
+    def test_checkpoint_info_reports_the_saved_owner_without_installing(self):
+        """The saved document is printed whole; live state and path do not move."""
+        import hashlib
+        import io
+        import json
+        import shutil
+        import uuid
+
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.open()
+        session.choose(7629)
+        session.dismiss()
+        session.open()
+        session.choose(7628)
+        session.choose(7632)
+        if session.view is not None:
+            session.dismiss()
+        base = os.path.join(ROOT, 'runs', 'tmp-checkpoint-info', uuid.uuid4().hex)
+        os.makedirs(base, exist_ok=True)
+        path = os.path.join(base, 'owner-checkpoint.json')
+        try:
+            session.checkpoint_path = path
+            saved = session.save(path)
+            self.assertEqual(saved['committed'], {'L12_Colonel_povtor': 1.0})
+            document = json.load(open(path, encoding='utf-8'))
+            payload = open(path, 'rb').read()
+            before = _whole_transition_snapshot(session)
+            stream = io.StringIO()
+            session.print_checkpoint_info(stream)
+            text = stream.getvalue()
+            self.assertIn('Checkpoint info (SAVED, NOT LIVE) at ', text)
+            self.assertIn('  schema: 3; profile: %s; boundary: closed'
+                          % placed_checkpoint.OWNER_PROFILE, text)
+            self.assertIn('  bytes: %d; sha256: %s'
+                          % (len(payload), hashlib.sha256(payload).hexdigest()),
+                          text)
+            self.assertIn('  saved identity: level=l10_1 target=[210, 125] '
+                          'area=RL_5 seed=12345', text)
+            self.assertIn('  saved owner: person=Hero world_level=0 ', text)
+            for row in document['owner']['items']:
+                self.assertIn('reference=%s amount=%s raw_flags=%s '
+                              'stack_limit=%s technical_name=%s'
+                              % (row['item_reference'], row['amount'],
+                                 row['raw_flags'], row['stack_limit'],
+                                 row['technical_name']), text)
+            self.assertIn('  saved committed (deterministic order):', text)
+            self.assertIn('    L12_Colonel_povtor=1', text)
+            self.assertIn('SAVED inspection only', text)
+            self.assertEqual(_whole_transition_snapshot(session), before)
+            self.assertEqual(session.checkpoint_path, path)
+            self.assertFalse(session.resumed)
+            self.assertEqual(session.committed, {'L12_Colonel_povtor': 1.0})
+            # The ordinary command uses the SAME current path and body.
+            command_stream = io.StringIO()
+            session.run(stdin=io.StringIO('dismiss\ncheckpoint-info\nquit\n'),
+                        stdout=command_stream)
+            command_text = command_stream.getvalue()
+            self.assertIn('Checkpoint info (SAVED, NOT LIVE) at ', command_text)
+            self.assertIn('L12_Colonel_povtor=1', command_text)
+            self.assertNotIn('installed', command_text.casefold().split(
+                'saved inspection only')[0])
+        finally:
+            shutil.rmtree(base, ignore_errors=True)
+
+    def test_checkpoint_info_refuses_bad_context_paths_and_documents(self):
+        """Missing/foreign/corrupt/context/argument forms refuse by name."""
+        import io
+        import json
+        import shutil
+        import uuid
+
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.open()
+        session.choose(7629)
+        session.dismiss()
+        session.open()
+        session.choose(7628)
+        session.choose(7632)
+        if session.view is not None:
+            session.dismiss()
+        base = os.path.join(ROOT, 'runs', 'tmp-checkpoint-info', uuid.uuid4().hex)
+        os.makedirs(base, exist_ok=True)
+        path = os.path.join(base, 'owner-checkpoint.json')
+        try:
+            session.checkpoint_path = path
+            session.save(path)
+            with self.assertRaisesRegex(PlacedSessionRefused,
+                                        'no current checkpoint path'):
+                PlacedTerminalSession(level='l10_1',
+                                      target=(210, 125)).print_checkpoint_info(
+                    io.StringIO())
+            missing = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            missing.checkpoint_path = os.path.join(base, 'missing.json')
+            with self.assertRaises(OSError):
+                missing.print_checkpoint_info(io.StringIO())
+            fresh = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            fresh.checkpoint_path = path
+            self.assertIsNone(fresh.items)
+            self.assertIsNone(fresh.sdb)
+            fresh_stream = io.StringIO()
+            fresh.print_checkpoint_info(fresh_stream)
+            self.assertIn('Checkpoint info (SAVED, NOT LIVE)', fresh_stream.getvalue())
+            self.assertIsNone(fresh.items)
+            self.assertIsNone(fresh.sdb)
+            corrupt = os.path.join(base, 'corrupt.json')
+            open(corrupt, 'wb').write(b'not-a-checkpoint')
+            session.checkpoint_path = corrupt
+            with self.assertRaises(placed_checkpoint.PlacedCheckpointError):
+                session.print_checkpoint_info(io.StringIO())
+            foreign = os.path.join(base, 'foreign.json')
+            document = json.load(open(path, encoding='utf-8'))
+            document['profile'] = 'another-profile'
+            open(foreign, 'w', encoding='utf-8').write(json.dumps(document))
+            session.checkpoint_path = foreign
+            with self.assertRaisesRegex(placed_checkpoint.PlacedCheckpointError,
+                                        'profile .* is not supported'):
+                session.print_checkpoint_info(io.StringIO())
+            session.checkpoint_path = path
+            session.open()
+            with self.assertRaisesRegex(PlacedSessionRefused,
+                                        'while a page is open'):
+                session.print_checkpoint_info(io.StringIO())
+            session.dismiss()
+            wrong = PlacedTerminalSession(level='l2_1', target=(233, 155))
+            wrong.checkpoint_path = path
+            with self.assertRaisesRegex(PlacedSessionRefused,
+                                        'progress checkpoint supports only'):
+                wrong.print_checkpoint_info(io.StringIO())
+            stream = io.StringIO()
+            session.run(stdin=io.StringIO(
+                'checkpoint-info extra\ndismiss\ncheckpoint-info\nquit\n'),
+                stdout=stream)
+            text = stream.getvalue()
+            self.assertIn('Refused: use checkpoint-info with no argument',
+                          text)
+            self.assertIn('Checkpoint info (SAVED, NOT LIVE)', text)
+        finally:
+            shutil.rmtree(base, ignore_errors=True)
+
     def test_l10_1_publication_fault_through_the_stdin_loop(self):
         import placed_dialogue
 
