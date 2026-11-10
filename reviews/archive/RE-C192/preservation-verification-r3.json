@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C192",
+  "revision": 3,
+  "next_revision": 4,
+  "canonical_start_report_tail_byte_identical": true,
+  "original_acceptance_reuse_boundaries_tail_byte_identical": true,
+  "unchanged_global_deferred_history": true,
+  "strategy_history_original_body_byte_identical_to_index_matching_preexisting_text": true,
+  "newline_repair": "Edit normalized the unchanged plan tail CRLF to LF; restored exact archived tail and LF revised prefix via whole-file write. Tool issue reported.",
+  "preserved_iterations": [
+    1894,
+    1895,
+    1896,
+    1897,
+    1898,
+    1899
+  ],
+  "outcomes": {
+    "1894": "completed",
+    "1895": "completed",
+    "1896": "completed",
+    "1897": "completed",
+    "1898": "completed",
+    "1899": "completed"
+  },
+  "protected_owner_files_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "a3d457ea2d0ba7b557db5fcb732ddb5ed57fd2d084eeee82e3e57faa169227ff",
+    "reviews/workflow-status.json": "bafaff66ab48692d3b780d91b3b81b9c00722a0f2c85daa3dea59b61ae32eadd",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "19828020558942d31d5ae748bb4ec2d880ec0907bdce3c6dbd9b0214bdde1b39"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C192/task-plan-r3.md",
+      "sha256": "12a38ca40d0d3868443712306b90e1114c3aeb9e1f3ece27cf57138d756b99b3"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C192/iteration-reports-before-r4.md",
+      "sha256": "af7ef6b064aef5a4ccb7630aeaba1a594de10b7bb17be5784d2d9879bccd0d7c"
+    },
+    {
+      "kind": "global_plan",
+      "path": "reviews/archive/RE-C192/global-plan-before-r4.md",
+      "sha256": "25a1989fa73f7de87af9c4ad6242c7915adb9b8b35d8d9c33481b2ff6995d4a0"
+    },
+    {
+      "kind": "user_actions",
+      "path": "reviews/archive/RE-C192/user-actions-before-r4.md",
+      "sha256": "e4be2cce96bfb79f9dc5dd0bf7d7bbf7a8ac6310572b03667a6b925990102e88"
+    }
+  ],
+  "plan_metadata": {
+    "cycle_id": "RE-C192",
+    "revision": 4,
+    "status": "active",
+    "type": "bounded P551 request-bearing checkpoint and ordinary resumed continuation",
+    "global_milestone": "G5",
+    "baseline_iteration": 1893,
+    "review_baseline": 1899,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C192-r3.md"
+  },
+  "reports_metadata": {
+    "cycle_id": "RE-C192",
+    "revision": 4,
+    "review_baseline": 1899,
+    "N": 3
+  },
+  "review_sha256": "89dc7989f43e290d4fc5738e577f6cc9a8a93079784c31d1d992767125597346",
+  "audit_sha256": "eeeefce2875398ed8890839f01cbe1e6788c3f00fb0c84e14805a5f463a5863a"
+}

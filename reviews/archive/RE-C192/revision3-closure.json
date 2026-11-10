@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C192",
+  "revision": 3,
+  "next_revision": 4,
+  "status": "superseded_revision",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "decision": "revise_approach",
+  "recorded_utc": "2026-11-10T23:14:08.660336+00:00",
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C192-r3.md",
+  "review_sha256": "89dc7989f43e290d4fc5738e577f6cc9a8a93079784c31d1d992767125597346",
+  "preserved_iterations": [
+    1894,
+    1895,
+    1896,
+    1897,
+    1898,
+    1899
+  ],
+  "iteration_range": [
+    1894,
+    1899
+  ],
+  "outcomes": {
+    "1894": "completed",
+    "1895": "completed",
+    "1896": "completed",
+    "1897": "completed",
+    "1898": "completed",
+    "1899": "completed"
+  },
+  "cycle_started_iterations": 6,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 4,
+  "next_review_baseline": 1899,
+  "next_review_budget": 3,
+  "next_iteration": 1900,
+  "review_after_iteration": 1902,
+  "report_reset": false,
+  "reporter_required": false,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C192/task-plan-r3.md",
+      "sha256": "12a38ca40d0d3868443712306b90e1114c3aeb9e1f3ece27cf57138d756b99b3"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C192/iteration-reports-before-r4.md",
+      "sha256": "af7ef6b064aef5a4ccb7630aeaba1a594de10b7bb17be5784d2d9879bccd0d7c"
+    }
+  ],
+  "summary": "Bounded groups1/2 supported; stale retirement and14 read pairs added. Groups3/4 remain partial: incomplete shared observation, buffered streams, no guarded main-envelope controls or full per-child provenance."
+}

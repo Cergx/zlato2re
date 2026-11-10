@@ -1,0 +1,392 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C192",
+  "review_revision": 3,
+  "reviewer_scope": "Read-only artifact/source analysis; no product/test/launcher/mutation execution",
+  "recorded_utc": "2026-11-10T23:13:05.319979+00:00",
+  "hashes": {
+    "runs\\iteration1899-c192\\read_pairs.py": "956b1d7e166e240e3058721dbfaccf078c4249efd1b4dd1a6f5f283970b9786c",
+    "runs\\iteration1899-c192\\child.py": "eeccdd0bb1de508a6e1d29365a4eaa353eb615decc8d9b1672c73679bea99456",
+    "runs\\iteration1899-c192\\mutations.py": "5955e5078c67505d6a7ce3c8e7372cae1e17f21da8d0316e83315b42bf312191",
+    "runs\\iteration1899-c192\\sink_control.py": "2d5ccf941a652174d93bc45b0b69e661528e1632c8ac03e96fc54d619e441f38",
+    "runs\\iteration1899-c192\\run\\read-observations.json": "5d147997c1bb5125d6d1692d3b8174b7f01c9e66e82341a1319cf6ec17b16903",
+    "runs\\iteration1898-c192\\full_snapshot.py": "dd26d46783fbb39b9f5ecbef5a1a0b62cab97bf2a6ca6a72f741f9cb87c24bb6",
+    "replay\\placed_session.py": "d615c4457ddb8012d8d4c9e149bee6c493c318b639ebe64779c3cc2233862bca"
+  },
+  "event_counts": {
+    "save": 3,
+    "restart": 1,
+    "resume": 5,
+    "inspect": 7,
+    "quest-requests": 7,
+    "exit": 1
+  },
+  "exit_events": [
+    {
+      "event": "exit",
+      "pid": 20376,
+      "session_exit": 0
+    }
+  ],
+  "declared_snapshot_keys": [
+    "area_key",
+    "checkpoint_file",
+    "checkpoint_path",
+    "closed_view",
+    "committed",
+    "delivery",
+    "delivery_id",
+    "entry_point",
+    "files",
+    "identity",
+    "invocation_identity",
+    "label",
+    "last_clear_header",
+    "last_reply",
+    "level",
+    "live_item_counts",
+    "owner",
+    "party",
+    "party_result",
+    "policy_result",
+    "policy_state",
+    "presentation",
+    "presentation_id",
+    "publish_id",
+    "published",
+    "quest_requests",
+    "resumed",
+    "save_counts",
+    "save_rows",
+    "script_owners",
+    "seed",
+    "session_inputs",
+    "session_values",
+    "target",
+    "view",
+    "view_id"
+  ],
+  "read_pairs": [
+    {
+      "index": 5,
+      "event": "inspect",
+      "model_equal": true,
+      "declared_snapshot_keys": true,
+      "file_aliases": true,
+      "file_map_equal": true
+    },
+    {
+      "index": 6,
+      "event": "quest-requests",
+      "model_equal": true,
+      "declared_snapshot_keys": true,
+      "file_aliases": true,
+      "file_map_equal": true
+    },
+    {
+      "index": 8,
+      "event": "inspect",
+      "model_equal": true,
+      "declared_snapshot_keys": true,
+      "file_aliases": true,
+      "file_map_equal": true
+    },
+    {
+      "index": 9,
+      "event": "quest-requests",
+      "model_equal": true,
+      "declared_snapshot_keys": true,
+      "file_aliases": true,
+      "file_map_equal": true
+    },
+    {
+      "index": 11,
+      "event": "inspect",
+      "model_equal": true,
+      "declared_snapshot_keys": true,
+      "file_aliases": true,
+      "file_map_equal": true
+    },
+    {
+      "index": 12,
+      "event": "quest-requests",
+      "model_equal": true,
+      "declared_snapshot_keys": true,
+      "file_aliases": true,
+      "file_map_equal": true
+    },
+    {
+      "index": 13,
+      "event": "inspect",
+      "model_equal": true,
+      "declared_snapshot_keys": true,
+      "file_aliases": true,
+      "file_map_equal": true
+    },
+    {
+      "index": 14,
+      "event": "quest-requests",
+      "model_equal": true,
+      "declared_snapshot_keys": true,
+      "file_aliases": true,
+      "file_map_equal": true
+    },
+    {
+      "index": 15,
+      "event": "inspect",
+      "model_equal": true,
+      "declared_snapshot_keys": true,
+      "file_aliases": true,
+      "file_map_equal": true
+    },
+    {
+      "index": 16,
+      "event": "quest-requests",
+      "model_equal": true,
+      "declared_snapshot_keys": true,
+      "file_aliases": true,
+      "file_map_equal": true
+    },
+    {
+      "index": 18,
+      "event": "inspect",
+      "model_equal": true,
+      "declared_snapshot_keys": true,
+      "file_aliases": true,
+      "file_map_equal": true
+    },
+    {
+      "index": 19,
+      "event": "quest-requests",
+      "model_equal": true,
+      "declared_snapshot_keys": true,
+      "file_aliases": true,
+      "file_map_equal": true
+    },
+    {
+      "index": 21,
+      "event": "inspect",
+      "model_equal": true,
+      "declared_snapshot_keys": true,
+      "file_aliases": true,
+      "file_map_equal": true
+    },
+    {
+      "index": 22,
+      "event": "quest-requests",
+      "model_equal": true,
+      "declared_snapshot_keys": true,
+      "file_aliases": true,
+      "file_map_equal": true
+    }
+  ],
+  "successful_loads": [
+    {
+      "index": 4,
+      "requested": "C:\\re\\zlato2re\\runs\\iteration1899-c192\\run\\b.json",
+      "before_committed": {},
+      "after_committed": {
+        "L11_Turbern_Capital_n3_GetMoney": 1.0
+      },
+      "before_closed_phrase": null,
+      "before_closed_kind": null,
+      "after_closed_view": null,
+      "after_last_reply": null,
+      "after_published": null,
+      "after_last_clear_header": null,
+      "after_presentation": {
+        "cached_id": null,
+        "mirror_id": null,
+        "content": null,
+        "unsupported": null
+      },
+      "after_delivery": {
+        "generation": 2,
+        "active": false
+      },
+      "files_equal": true
+    },
+    {
+      "index": 7,
+      "requested": "C:\\re\\zlato2re\\runs\\iteration1899-c192\\run\\a.json",
+      "before_committed": {
+        "L11_Turbern_Capital_n3_GetMoney": 1.0
+      },
+      "after_committed": {},
+      "before_closed_phrase": null,
+      "before_closed_kind": null,
+      "after_closed_view": null,
+      "after_last_reply": null,
+      "after_published": null,
+      "after_last_clear_header": null,
+      "after_presentation": {
+        "cached_id": null,
+        "mirror_id": null,
+        "content": null,
+        "unsupported": null
+      },
+      "after_delivery": {
+        "generation": 2,
+        "active": false
+      },
+      "files_equal": true
+    },
+    {
+      "index": 10,
+      "requested": "C:\\re\\zlato2re\\runs\\iteration1899-c192\\run\\b.json",
+      "before_committed": {},
+      "after_committed": {
+        "L11_Turbern_Capital_n3_GetMoney": 1.0
+      },
+      "before_closed_phrase": null,
+      "before_closed_kind": null,
+      "after_closed_view": null,
+      "after_last_reply": null,
+      "after_published": null,
+      "after_last_clear_header": null,
+      "after_presentation": {
+        "cached_id": null,
+        "mirror_id": null,
+        "content": null,
+        "unsupported": null
+      },
+      "after_delivery": {
+        "generation": 2,
+        "active": false
+      },
+      "files_equal": true
+    },
+    {
+      "index": 17,
+      "requested": "C:\\re\\zlato2re\\runs\\iteration1899-c192\\run\\a.json",
+      "before_committed": {
+        "L11_Turbern_Capital_n3_GetMoney": 1.0
+      },
+      "after_committed": {},
+      "before_closed_phrase": null,
+      "before_closed_kind": "closed_without_page",
+      "after_closed_view": null,
+      "after_last_reply": null,
+      "after_published": null,
+      "after_last_clear_header": null,
+      "after_presentation": {
+        "cached_id": null,
+        "mirror_id": null,
+        "content": null,
+        "unsupported": null
+      },
+      "after_delivery": {
+        "generation": 4,
+        "active": false
+      },
+      "files_equal": true
+    },
+    {
+      "index": 20,
+      "requested": "C:\\re\\zlato2re\\runs\\iteration1899-c192\\run\\b.json",
+      "before_committed": {},
+      "after_committed": {
+        "L11_Turbern_Capital_n3_GetMoney": 1.0
+      },
+      "before_closed_phrase": null,
+      "before_closed_kind": null,
+      "after_closed_view": null,
+      "after_last_reply": null,
+      "after_published": null,
+      "after_last_clear_header": null,
+      "after_presentation": {
+        "cached_id": null,
+        "mirror_id": null,
+        "content": null,
+        "unsupported": null
+      },
+      "after_delivery": {
+        "generation": 4,
+        "active": false
+      },
+      "files_equal": true
+    }
+  ],
+  "configured_save": {
+    "boundary_count": 46,
+    "all_equal": true,
+    "identity": {
+      "bytes": 495544,
+      "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+    }
+  },
+  "sink_checks": {
+    "identity": true,
+    "raised": true,
+    "write_attempted": true,
+    "state_equal": true,
+    "file_equal": true,
+    "path_equal": true
+  },
+  "mutation_cases": [
+    {
+      "name": "boolean-committed",
+      "rejected": true,
+      "expected": "not a number",
+      "message": "P551 committed override 'L11_Turbern_Capital_n3_GetMoney' is not a number",
+      "names_predicate": true
+    },
+    {
+      "name": "wrong-committed-value",
+      "rejected": true,
+      "expected": "not the authored state",
+      "message": "P551 committed overrides are not the authored state",
+      "names_predicate": true
+    },
+    {
+      "name": "swapped-request-order",
+      "rejected": true,
+      "expected": "exact authored two-request sequence",
+      "message": "P551 requests are not the exact authored two-request sequence",
+      "names_predicate": true
+    },
+    {
+      "name": "changed-request-argument",
+      "rejected": true,
+      "expected": "exact authored two-request sequence",
+      "message": "P551 requests are not the exact authored two-request sequence",
+      "names_predicate": true
+    },
+    {
+      "name": "missing-request",
+      "rejected": true,
+      "expected": "exact authored two-request sequence",
+      "message": "P551 requests are not the exact authored two-request sequence",
+      "names_predicate": true
+    },
+    {
+      "name": "extra-request",
+      "rejected": true,
+      "expected": "exact authored two-request sequence",
+      "message": "P551 requests are not the exact authored two-request sequence",
+      "names_predicate": true
+    },
+    {
+      "name": "missing-boundary",
+      "rejected": true,
+      "expected": "checkpoint",
+      "message": "checkpoint has missing or unsupported fields",
+      "names_predicate": true
+    },
+    {
+      "name": "one-sided-committed",
+      "rejected": true,
+      "expected": "same closed state",
+      "message": "P551 committed overrides and requests are not the same closed state",
+      "names_predicate": true
+    }
+  ],
+  "limitations": [
+    "Snapshot has 36 total keys including label; omits trade_preview and independent source receiver content. Expected set in this audit documents observed coverage; it does not create absent prelaunch declarations.",
+    "File maps are alias-keyed bytes/SHA only, not independently asserted exact-path/raw-preimage records.",
+    "read_pairs.py destroys its run directory at import/launch, uses subprocess.run(capture_output=True,text=True), and directly loads/indexes JSON; no standalone guarded MAIN verifier.",
+    "No refusals/faults or distinct passive fresh reader in 1899 child; earlier 1898 evidence remains bounded historical support.",
+    "FailingSink is only a custom output-stream failure control, not installed desktop-access denial sink proof.",
+    "Eight negatives call strict decoder directly; missing-boundary is document field presence, not indexed read/refusal successor; no main-envelope mutation proof."
+  ]
+}

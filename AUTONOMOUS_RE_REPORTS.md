@@ -1,4 +1,4 @@
-<!-- re-reports {"cycle_id":"RE-C192","revision":3,"review_baseline":1898,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C192","revision":4,"review_baseline":1899,"N":3} -->
 
 # Active autonomous RE iteration reports
 
@@ -9,6 +9,8 @@ C191 CLOSED PARTIAL r1, two COMPLETED starts1892–1893 (cycle2/10, final interv
 BACKGROUND ONLY; desktop terminally paused. Mode/STOP/pause/owner/roles/standing authorization unchanged; only operator clears STOP. PORT_ONLY requests/checkpoints, NOT native Journal/quest receiver/active/completed/world-save state. Project incomplete; optimization UNMEASURED. No user-only prerequisite.
 
 **R1 review → same-cycle r2 staged:** `reviews/review-RE-C192-r1.md` chooses revise_approach, acceptance_met:false, cycle_closed:false. Historical r1 summary above and all canonical starts/reports below remain verbatim. Functional A/B persistence/passive fresh continuation/two recovery edges supported; strict committed bool type, full immediate model/receiver/file pairs, main-verifier guards and finite execution provenance incomplete. R2/G5/N3 retains baseline1893 and all1894–1896 COMPLETED starts (cycle3/10), review_baseline1896, interval0/3 after verified revise, next1897/review by1899. Receipt `reviews/transitions/RE-C192-r1-to-r2.json`; no reset, activate or reporter. Parent aligns factual STATE/NEXT/status after provenance verification.
+
+**R3 review → same-cycle r4 staged:** `reviews/review-RE-C192-r3.md` chooses revise_approach, acceptance_met:false/cycle_closed:false/project_complete:false. Preserve all six COMPLETED starts1894–1899 and every canonical report/late-start disclosure verbatim. Groups1/2 bounded supported; actual stale retirement and14 recorded read pairs added. Groups3/4 incomplete: shared snapshot omissions/alias-only files, buffered streams, absent safe MAIN verifier controls/per-child provenance; decoder negatives/output-stream FailingSink are not those controls. R4/G5/N3 baseline1893/review1899, cycle6/10, interval0/3 after verified revise, next1900/review by1902. Receipt `reviews/transitions/RE-C192-r3-to-r4.json`; no reset/activate/reporter. Historical counts above/below remain their recorded scopes;175/447.578s is the placed-terminal MODULE result, not whole-project aggregate suite.
 
 <!-- re-start {"iteration": 1894, "iteration_id": "Iteration1894", "cycle_id": "RE-C192", "started_utc": "2026-11-10T21:06:14.095438+00:00"} -->
 
