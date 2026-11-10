@@ -1,0 +1,43 @@
+{
+  "iteration": 1902,
+  "cycle_id": "RE-C192",
+  "revision": 4,
+  "kind": "denial-sink control and same-entry mutations on the raw 1901 acquisition",
+  "recorded_utc": "2026-11-10T23:40:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1902
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [],
+    "note": "no product change: sink and mutation controls consume the new 1901 raw run"
+  },
+  "measured": {
+    "denial_sink": {
+      "path": "runs/iteration1902-c192/denial-sink.json",
+      "checks": 6,
+      "passed": 6,
+      "identity": "denial-sink:installed-identity-v1",
+      "denied": 1,
+      "error": "desktop sink denied",
+      "state_file_path_equal": true
+    },
+    "mutations": {
+      "path": "runs/iteration1902-c192/mutation-1901.json",
+      "cases": 3,
+      "bites": 3,
+      "names": ["model-field", "stale-result", "request-argument"],
+      "entry": "guarded verify_main.py over copied 1901 artifacts"
+    },
+    "tests": {"full_placed_terminal": {"ran": 175, "result": "OK", "seconds": 447.578}}
+  },
+  "self_corrections": [],
+  "limits": [
+    "The denial sink is an in-process output sink, not a native desktop input guard; it proves the read command's state/file/path immutability under denial.",
+    "The three mutations score the 1901 read-pair artifacts through the main verifier; trade_preview/source-receiver literal completeness is still not independently declared.",
+    "No product change; full suite is the placed-terminal module result.",
+    "PORT_ONLY; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}
