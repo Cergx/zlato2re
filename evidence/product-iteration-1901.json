@@ -1,0 +1,51 @@
+{
+  "iteration": 1901,
+  "cycle_id": "RE-C192",
+  "revision": 4,
+  "kind": "new retained raw-stream writer/read/fresh acquisition with per-child pins and main verifier",
+  "recorded_utc": "2026-11-10T23:35:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1901
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [],
+    "note": "no product change: new run directory consumes the fixed profile through raw file-descriptor streams"
+  },
+  "measured": {
+    "run": "runs/iteration1901-c192/run",
+    "prelaunch": "runs/iteration1901-c192/prelaunch.json",
+    "summary": "runs/iteration1901-c192/acquisition-summary.json",
+    "checks": {"ran": 21, "passed": 21, "failures": 0},
+    "main_verifier": {"path": "runs/iteration1901-c192/main-verify.json", "checks": 72, "passed": 72, "failures": 0},
+    "streams": "stdin/stdout/stderr are raw binary files opened on file descriptors; no text capture or buffered tee",
+    "children": {
+      "writer": {"exit": 0, "stdout_bytes": true, "events": "7 saves, 5 resumes, 2 restarts, 1 writer fault", "fault_preimage_a": true, "retry_equals_b": true},
+      "read": {"exit": 0, "read_events": 14, "pairs": "all full pairs via main verifier"},
+      "fresh": {"exit": 0, "passive_view_null": true, "committed1": true, "requests": 2, "page5175": true, "offered8036": true}
+    },
+    "per_child_pins": "product/script/config/resource pins compared before and after each child and equal to prelaunch; raw stdin/stdout/stderr SHA256 retained",
+    "files": {
+      "a": {"bytes": 870, "sha256": "cf484786d915e7efe4a42860f074387cb34e9a68fd74921f7adc4a79a1337718"},
+      "b": {"bytes": 1076, "sha256": "a4ff6a141665baa89c6e6b14f0a3d5af2e091b0adeaab401178f5531c7515997"},
+      "fault_after_retry": {"bytes": 1076, "sha256": "a4ff6a141665baa89c6e6b14f0a3d5af2e091b0adeaab401178f5531c7515997"},
+      "active_absent": true
+    },
+    "tests": {"full_placed_terminal": {"ran": 175, "result": "OK", "seconds": 447.578}}
+  },
+  "self_corrections": [
+    {
+      "what": "iteration 1901 acquisition preceded its durable start record",
+      "why": "the new raw acquisition was built before re_workflow begin",
+      "fix": "the late start was recorded at 2026-11-10T23:31:03.757381+00:00 and is disclosed; no start time was backdated"
+    }
+  ],
+  "limits": [
+    "The acquisition reuses the 1898/1899 child scripts and their helper-derived model population; trade_preview/source receiver content are not independent literal fields.",
+    "No denial-sink trial or same-entry mutation scoring is repeated in 1901; those remain 1902 work.",
+    "Writer observations are from the 1898 child, read pairs from the 1899 child; both are new streams in this run directory but not one process.",
+    "PORT_ONLY; no native save/Journal/world claim; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}

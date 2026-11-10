@@ -2,7 +2,7 @@
 
 # Active autonomous RE iteration reports
 
-RE-C192 r1/G5/N3 — bounded P551 request-bearing checkpoint and ordinary resumed continuation. Baseline/review1893; one COMPLETED start/report1894 (schema9 P551 A/B profile, strict save/resume dispatch, ordinary Restart/load and fresh-process continuation; verifier16/16; full suite175 OK); one COMPLETED start/report1895 (held stdin/stdout A/B and B/A loads, Restart byte preservation, one atomic writer fault with exact restoration and same-child identical retry; 52/52 checks); one COMPLETED start/report1896 (distinct fresh passive reader before auto-open plus post-decode/pre-install fault, exact restoration and identical-path retry; 30/30 checks); one COMPLETED start/report1897 (committed boolean reproduced, rejected by writer/Save/reader without publication/adoption/install; 7/7; lifecycle52/52 and recovery30/30 rerun; full suite175 OK); one COMPLETED start/report1898 (pinned full writer/load/fresh envelope with declared product/config/resource/model/receiver/file populations and full pairs; 77/77); one COMPLETED start/report1899 (P551 stale-presentation retirement; 14 immediate read pairs38/38; identity-first failing sink6/6; eight decoder artifact mutations8/8; full suite175 OK; late start disclosed); one COMPLETED start/report1900 (guarded main verifier71/71 on retained read pairs; seven same-entry mutations7/7 bite, six named-only). Interval1/3. ONLY after verified transition activation and acknowledged C191 reporting. Staged plan/report files are not activation. BEGIN BEFORE substantive work.
+RE-C192 r1/G5/N3 — bounded P551 request-bearing checkpoint and ordinary resumed continuation. Baseline/review1893; one COMPLETED start/report1894 (schema9 P551 A/B profile, strict save/resume dispatch, ordinary Restart/load and fresh-process continuation; verifier16/16; full suite175 OK); one COMPLETED start/report1895 (held stdin/stdout A/B and B/A loads, Restart byte preservation, one atomic writer fault with exact restoration and same-child identical retry; 52/52 checks); one COMPLETED start/report1896 (distinct fresh passive reader before auto-open plus post-decode/pre-install fault, exact restoration and identical-path retry; 30/30 checks); one COMPLETED start/report1897 (committed boolean reproduced, rejected by writer/Save/reader without publication/adoption/install; 7/7; lifecycle52/52 and recovery30/30 rerun; full suite175 OK); one COMPLETED start/report1898 (pinned full writer/load/fresh envelope with declared product/config/resource/model/receiver/file populations and full pairs; 77/77); one COMPLETED start/report1899 (P551 stale-presentation retirement; 14 immediate read pairs38/38; identity-first failing sink6/6; eight decoder artifact mutations8/8; full suite175 OK; late start disclosed); one COMPLETED start/report1900 (guarded main verifier71/71 on retained read pairs; seven same-entry mutations7/7 bite, six named-only); one COMPLETED start/report1901 (new raw file-descriptor writer/read/fresh acquisition; per-child pins; guarded main verifier72/72; 21/21; late start disclosed). Interval2/3. ONLY after verified transition activation and acknowledged C191 reporting. Staged plan/report files are not activation. BEGIN BEFORE substantive work.
 
 C191 CLOSED PARTIAL r1, two COMPLETED starts1892–1893 (cycle2/10, final interval2/3). Verbatim final plan/every start/report/BOTH late-start corrections and closure preserved in reviews/archive/RE-C191/. Exact request-only readout, actual P551 two-request lifecycle, request-specific closed Save/Load refusals, Restart/fresh production and one complete-content fault/restoration/identical retry supported. Original groups1/2 bounded supported,3/4 partial: consumed RL_5 save launch-only, shared declarations and main structural/successor guards incomplete. Canonical21492/exit0/13/13; eight artifact witnesses are not eight live faults. No C191/C158 proof finalizer or retroactive acceptance under C192; new bounded persistence is separate behavior.
 
@@ -242,4 +242,29 @@ reader directory with raw binary ordered pass-through, per-child resolver/
 resource/save joins and an installed denial sink remains open for 1901. Full
 placed-terminal module suite remains 175 OK in 447.578 s. PORT_ONLY; no native
 save/Journal/world claim; desktop paused; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1901, "iteration_id": "Iteration1901", "cycle_id": "RE-C192", "started_utc": "2026-11-10T23:31:03.757381+00:00"} -->
+
+<!-- re-report {"iteration": 1901, "iteration_id": "Iteration1901", "cycle_id": "RE-C192", "outcome": "completed", "body_sha256": "c8d383da8a52ed69e364aea99672cef7207a7f72b5d80472ebfab3aa23f383a2"} -->
+**New raw acquisition.** Iteration 1901 created a new retained run and passed
+literal file descriptors for stdin/stdout/stderr to three children: writer
+(seven Saves, five Resumes, two Restarts, one writer fault), read-pair child
+(14 inspect/quest-requests events) and fresh passive child. No text capture or
+buffered tee was used; raw stdout/stderr bytes and SHA256 are retained.
+
+**Joins.** Product/script/config/resource pins were compared before and after
+each child and matched the prelaunch declaration. The writer fault retained A
+870/`cf484786…` and the identical retry wrote B 1076/`a4ff6a14…`; the active
+candidate was absent. The read-pair artifacts passed the guarded main verifier
+**72/72**; the fresh child captured B before its automatic open, then showed
+page5175/offered8036 with two requests. Acquisition checks **21/21**.
+
+**Scope.** This is a new directory and raw-stream acquisition, but it still
+reuses the 1898/1899 child helpers; independent `trade_preview`/source-receiver
+literals, a denial-sink trial and same-entry mutations remain 1902. The durable
+1901 start was recorded late at 2026-11-10T23:31:03.757381+00:00 and is
+disclosed. Product unchanged; full placed-terminal suite remains 175 OK in
+447.578 s. PORT_ONLY;
+no native save/Journal/world claim; desktop paused; optimization UNMEASURED.
 <!-- /re-report -->
