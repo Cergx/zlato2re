@@ -2,7 +2,7 @@
 
 # Active autonomous RE iteration reports
 
-RE-C192 r1/G5/N3 — bounded P551 request-bearing checkpoint and ordinary resumed continuation. Baseline/review1893; one COMPLETED start/report1894 (schema9 P551 A/B profile, strict save/resume dispatch, ordinary Restart/load and fresh-process continuation; verifier16/16; full suite175 OK); one COMPLETED start/report1895 (held stdin/stdout A/B and B/A loads, Restart byte preservation, one atomic writer fault with exact restoration and same-child identical retry; 52/52 checks); one COMPLETED start/report1896 (distinct fresh passive reader before auto-open plus post-decode/pre-install fault, exact restoration and identical-path retry; 30/30 checks); one COMPLETED start/report1897 (committed boolean reproduced, rejected by writer/Save/reader without publication/adoption/install; 7/7; lifecycle52/52 and recovery30/30 rerun; full suite175 OK). Interval1/3. ONLY after verified transition activation and acknowledged C191 reporting. Staged plan/report files are not activation. BEGIN BEFORE substantive work.
+RE-C192 r1/G5/N3 — bounded P551 request-bearing checkpoint and ordinary resumed continuation. Baseline/review1893; one COMPLETED start/report1894 (schema9 P551 A/B profile, strict save/resume dispatch, ordinary Restart/load and fresh-process continuation; verifier16/16; full suite175 OK); one COMPLETED start/report1895 (held stdin/stdout A/B and B/A loads, Restart byte preservation, one atomic writer fault with exact restoration and same-child identical retry; 52/52 checks); one COMPLETED start/report1896 (distinct fresh passive reader before auto-open plus post-decode/pre-install fault, exact restoration and identical-path retry; 30/30 checks); one COMPLETED start/report1897 (committed boolean reproduced, rejected by writer/Save/reader without publication/adoption/install; 7/7; lifecycle52/52 and recovery30/30 rerun; full suite175 OK); one COMPLETED start/report1898 (pinned full writer/load/fresh envelope with declared product/config/resource/model/receiver/file populations and full pairs; 77/77). Interval2/3. ONLY after verified transition activation and acknowledged C191 reporting. Staged plan/report files are not activation. BEGIN BEFORE substantive work.
 
 C191 CLOSED PARTIAL r1, two COMPLETED starts1892–1893 (cycle2/10, final interval2/3). Verbatim final plan/every start/report/BOTH late-start corrections and closure preserved in reviews/archive/RE-C191/. Exact request-only readout, actual P551 two-request lifecycle, request-specific closed Save/Load refusals, Restart/fresh production and one complete-content fault/restoration/identical retry supported. Original groups1/2 bounded supported,3/4 partial: consumed RL_5 save launch-only, shared declarations and main structural/successor guards incomplete. Canonical21492/exit0/13/13; eight artifact witnesses are not eight live faults. No C191/C158 proof finalizer or retroactive acceptance under C192; new bounded persistence is separate behavior.
 
@@ -151,4 +151,39 @@ next work item.
 
 PORT_ONLY P551 request continuity only, not a native `.sav`, Journal, quest
 receiver or world restore; desktop paused; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1898, "iteration_id": "Iteration1898", "cycle_id": "RE-C192", "started_utc": "2026-11-10T22:35:09.301445+00:00"} -->
+
+<!-- re-report {"iteration": 1898, "iteration_id": "Iteration1898", "cycle_id": "RE-C192", "outcome": "completed", "body_sha256": "5307df9bb49ec0ae321cc5e27027d1ba7b828e70268a2f9b6a3dc29f881e9d63"} -->
+**Pinned full envelope.** Iteration 1898 built one new run with a prelaunch
+manifest declaring 8 product/script hashes, four packaged resource hashes, the
+configured `slot1.sav` identity (495544 bytes, `a52e2e80…`), every A/B/bad/fault/
+active/seed path, a 36-field model population, receiver identity fields, and
+child argv/cwd/stdin/stdout/stderr/exit sinks. The same pins were rechecked
+before the writer, fresh reader and load children; all remained equal.
+
+**Held children.** Writer pid24028 (exit0) recorded seven Save events, five
+Resume events, two Restarts and one reached atomic writer fault. A↔B Loads were
+discriminating, Restart kept the file map and emitted fresh page16931, the
+active-page Save refused with a full before/after pair, and the malformed Load
+refused likewise. At the writer edge, the A target (870/`cf484786…`) survived
+with a full pair and the identical Retry wrote B (1076/`a4ff6a14…`).
+
+**Fresh and reader boundaries.** Fresh pid24176 observed B at the boundary
+after ordinary `--resume-checkpoint` and before automatic open: `view: null`,
+full 36-field model, committed1, exactly two requests, resumed true, exact
+`b.json`, and the full file map. Its ordinary output then showed page5175 and
+offered8036, closed without a new page and retained exactly two requests.
+Load pid9016 exercised a full strict-decode witness, a post-decode/pre-install
+fault with decoder restoration before refusal, a full unchanged A snapshot and
+an identical-path Retry installing B. Configured `slot1.sav` stayed byte-equal
+in every snapshot.
+
+**Finite proof.** The envelope verifier passed **77/77** checks over the
+prelaunch pins, full pairs, declared populations, both recovery edges, fresh
+passive boundary and file maps. Full placed-terminal suite remains **175 tests
+OK in 446.417 s**. No mutation campaign/failing-sink fault is claimed in 1898;
+sink hashes and exits are recorded. PORT_ONLY, no native Journal/save/world
+claim; desktop paused; optimization UNMEASURED.
 <!-- /re-report -->

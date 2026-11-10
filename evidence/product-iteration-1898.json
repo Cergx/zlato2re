@@ -1,0 +1,57 @@
+{
+  "iteration": 1898,
+  "cycle_id": "RE-C192",
+  "revision": 2,
+  "kind": "full joined P551 writer/load/fresh-reader envelope with declared provenance",
+  "recorded_utc": "2026-11-10T22:42:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1898
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [],
+    "note": "no product change in 1898: one new pinned envelope exercises the fixed r2 profile"
+  },
+  "measured": {
+    "run": "runs/iteration1898-c192/run",
+    "prelaunch": "runs/iteration1898-c192/prelaunch.json",
+    "summary": "runs/iteration1898-c192/envelope-summary.json",
+    "checks": {"ran": 77, "passed": 77, "failures": 0},
+    "declared": {
+      "product_files": 8,
+      "resource_members": 4,
+      "model_fields": 36,
+      "configured_slot1_sav": {"path": "C:\\re\\zlato2game\\Saves\\slot1.sav", "bytes": 495544, "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"},
+      "declared_files": ["a", "b", "bad", "fault", "active", "seed_a", "seed_b", "configured_save"]
+    },
+    "documents": {
+      "a": {"bytes": 870, "sha256": "cf484786d915e7efe4a42860f074387cb34e9a68fd74921f7adc4a79a1337718"},
+      "b": {"bytes": 1076, "sha256": "a4ff6a141665baa89c6e6b14f0a3d5af2e091b0adeaab401178f5531c7515997"},
+      "bad": {"bytes": 989, "sha256": "542845c15efe1c91c41fd72bb125f4708dde2b5cf0224422e16099c6a0c93380"},
+      "fault_after_retry": {"bytes": 1076, "sha256": "a4ff6a141665baa89c6e6b14f0a3d5af2e091b0adeaab401178f5531c7515997"},
+      "active_absent": true
+    },
+    "children": {
+      "writer": {"pid": 24028, "exit": 0, "saves": 7, "resumes": 5, "restarts": 2, "writer_faults": 1},
+      "fresh": {"pid": 24176, "exit": 0, "passive_view_null": true, "page5175": true, "offered8036": true, "requests": 2},
+      "load": {"pid": 9016, "exit": 0, "resumes": 2, "decode_faults": 1, "decoder_restored": true, "retry_b": true}
+    },
+    "pairs": "every writer/load/fresh snapshot carries the declared 36-field model, receiver identities, full path-keyed file map including configured slot1.sav, and the exact A/B/bad/fault/active/seed documents; refusal pairs compare the full snapshot, successful transitions are separate",
+    "faults": {
+      "writer": "A-prefixed fault target 870/cf484786…; full before/after pair; exact restore and identical retry writes B 1076/a4ff6a14…",
+      "reader": "full strict decoder witness 1076/a4ff6a14… with two requests; decoder restored before refusal; no install; identical retry installs B"
+    },
+    "tests": {
+      "full_placed_terminal": {"ran": 175, "result": "OK", "seconds": 446.417}
+    }
+  },
+  "self_corrections": [],
+  "limits": [
+    "Three bounded processes in one declared envelope; no native save/Journal/world receiver was touched.",
+    "No mutation campaign or failing-sink fault is claimed in 1898; sink paths, argv/cwd/stdin/stdout/stderr hashes and exits are recorded for the reviewer.",
+    "The configured slot1.sav is consumed read-only and included in every file map; no write to the authoritative tree.",
+    "PORT_ONLY request continuity; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}
