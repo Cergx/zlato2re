@@ -1371,6 +1371,15 @@ class PlacedSession:
             self.quest_requests = [dict(request) for request in requests]
             self.checkpoint_path = path
             self.resumed = True
+            # The loaded document is a closed request state, not the page that
+            # preceded this load: retire the stale closed presentation/receipt.
+            self.closed_view = None
+            self.last_reply = None
+            self.published = None
+            self.last_clear_header = None
+            self.trade_preview = None
+            self.presentation = DialoguePresentation(None)
+            self.delivery = DialogueDelivery(self.delivery.generation, False)
             return committed
         if profile not in (placed_checkpoint.OWNER_PROFILE, placed_checkpoint.PROFILE):
             raise placed_checkpoint.PlacedCheckpointError(

@@ -810,6 +810,19 @@ class PlacedTerminalTest(unittest.TestCase):
                              {'L11_Turbern_Capital_n3_GetMoney': 1.0})
             self.assertEqual(len(reader_b.quest_requests), 2)
 
+            self.assertIsNotNone(b.closed_view)
+            self.assertEqual(b.resume(path_a), {})
+            self.assertIsNone(b.closed_view)
+            self.assertIsNone(b.last_reply)
+            self.assertIsNone(b.published)
+            self.assertIsNone(b.last_clear_header)
+            self.assertTrue(b.presentation.closed)
+            self.assertFalse(b.delivery.active)
+            self.assertEqual(b.quest_requests, [])
+            self.assertEqual(b.resume(path_b),
+                             {'L11_Turbern_Capital_n3_GetMoney': 1.0})
+            self.assertEqual(len(b.quest_requests), 2)
+
             with open(path_b, 'rb') as stream:
                 before_restart = stream.read()
             self.assertEqual(b.restart()['phrase_key'], 16931)

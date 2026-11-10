@@ -1,0 +1,70 @@
+{
+  "iteration": 1899,
+  "cycle_id": "RE-C192",
+  "revision": 3,
+  "kind": "P551 stale-presentation retirement, immediate read-command pairs, failing sink and artifact mutations",
+  "recorded_utc": "2026-11-10T23:02:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1899
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_session.py",
+      "tests/test_placed_terminal.py"
+    ],
+    "note": "P551 ordinary Load now retires stale closed_view/last_reply/published/last_clear_header/trade_preview and resets presentation/delivery after complete validation; read-command pairs and sink/mutation controls are recorded around it"
+  },
+  "measured": {
+    "read_pairs": {
+      "path": "runs/iteration1899-c192/read-pair-summary.json",
+      "checks": 38,
+      "passed": 38,
+      "failures": 0,
+      "read_events": 14,
+      "resumes": 5,
+      "stale_load": "after 8036 produced a non-null closed_view; the next Load A retired closed_view/last_reply/published/last_clear_header and reset presentation to closed/inactive delivery, with empty committed/requests",
+      "configured_save": "included in every path-keyed file map by the read-pair child"
+    },
+    "sink_control": {
+      "path": "runs/iteration1899-c192/sink-control.json",
+      "checks": 6,
+      "passed": 6,
+      "identity": "failing-sink:identity-first",
+      "write_attempted": 1,
+      "raised": "injected read-sink failure",
+      "state_file_path_equal": true
+    },
+    "mutations": {
+      "path": "runs/iteration1899-c192/mutation-summary.json",
+      "checks": 8,
+      "passed": 8,
+      "names": ["boolean-committed", "wrong-committed-value", "swapped-request-order", "changed-request-argument", "missing-request", "extra-request", "missing-boundary", "one-sided-committed"],
+      "note": "artifact mutations through the real strict decoder; expected named predicate present for every rejection"
+    },
+    "tests": {
+      "focused": {"ran": 1, "result": "OK", "seconds": 7.677},
+      "full_placed_terminal": {"ran": 175, "result": "OK", "seconds": 447.578}
+    },
+    "files": {
+      "a": {"bytes": 870, "sha256": "cf484786d915e7efe4a42860f074387cb34e9a68fd74921f7adc4a79a1337718"},
+      "b": {"bytes": 1076, "sha256": "a4ff6a141665baa89c6e6b14f0a3d5af2e091b0adeaab401178f5531c7515997"},
+      "configured_slot1_sav": {"bytes": 495544, "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"}
+    }
+  },
+  "self_corrections": [
+    {
+      "what": "iteration 1899 work preceded its durable start record",
+      "why": "the stale-read/sink/mutation work was implemented before re_workflow begin",
+      "fix": "the late start was recorded at 2026-11-10T23:08:49.321823+00:00 and is disclosed; no start time was backdated"
+    }
+  ],
+  "limits": [
+    "One ordinary read-pair child plus isolated sink/mutation controls; no native save/Journal/world receiver was touched.",
+    "The mutation cases are artifact/decoder negatives, not live defect trials; the ordinary Load/read pair is the live trial.",
+    "The stale-retirement fix applies only to the bounded P551 profile, not other checkpoint profiles.",
+    "PORT_ONLY; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}

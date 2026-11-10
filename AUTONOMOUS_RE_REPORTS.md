@@ -2,7 +2,7 @@
 
 # Active autonomous RE iteration reports
 
-RE-C192 r1/G5/N3 — bounded P551 request-bearing checkpoint and ordinary resumed continuation. Baseline/review1893; one COMPLETED start/report1894 (schema9 P551 A/B profile, strict save/resume dispatch, ordinary Restart/load and fresh-process continuation; verifier16/16; full suite175 OK); one COMPLETED start/report1895 (held stdin/stdout A/B and B/A loads, Restart byte preservation, one atomic writer fault with exact restoration and same-child identical retry; 52/52 checks); one COMPLETED start/report1896 (distinct fresh passive reader before auto-open plus post-decode/pre-install fault, exact restoration and identical-path retry; 30/30 checks); one COMPLETED start/report1897 (committed boolean reproduced, rejected by writer/Save/reader without publication/adoption/install; 7/7; lifecycle52/52 and recovery30/30 rerun; full suite175 OK); one COMPLETED start/report1898 (pinned full writer/load/fresh envelope with declared product/config/resource/model/receiver/file populations and full pairs; 77/77). Interval2/3. ONLY after verified transition activation and acknowledged C191 reporting. Staged plan/report files are not activation. BEGIN BEFORE substantive work.
+RE-C192 r1/G5/N3 — bounded P551 request-bearing checkpoint and ordinary resumed continuation. Baseline/review1893; one COMPLETED start/report1894 (schema9 P551 A/B profile, strict save/resume dispatch, ordinary Restart/load and fresh-process continuation; verifier16/16; full suite175 OK); one COMPLETED start/report1895 (held stdin/stdout A/B and B/A loads, Restart byte preservation, one atomic writer fault with exact restoration and same-child identical retry; 52/52 checks); one COMPLETED start/report1896 (distinct fresh passive reader before auto-open plus post-decode/pre-install fault, exact restoration and identical-path retry; 30/30 checks); one COMPLETED start/report1897 (committed boolean reproduced, rejected by writer/Save/reader without publication/adoption/install; 7/7; lifecycle52/52 and recovery30/30 rerun; full suite175 OK); one COMPLETED start/report1898 (pinned full writer/load/fresh envelope with declared product/config/resource/model/receiver/file populations and full pairs; 77/77); one COMPLETED start/report1899 (P551 stale-presentation retirement; 14 immediate read pairs38/38; identity-first failing sink6/6; eight decoder artifact mutations8/8; full suite175 OK; late start disclosed). Interval1/3. ONLY after verified transition activation and acknowledged C191 reporting. Staged plan/report files are not activation. BEGIN BEFORE substantive work.
 
 C191 CLOSED PARTIAL r1, two COMPLETED starts1892–1893 (cycle2/10, final interval2/3). Verbatim final plan/every start/report/BOTH late-start corrections and closure preserved in reviews/archive/RE-C191/. Exact request-only readout, actual P551 two-request lifecycle, request-specific closed Save/Load refusals, Restart/fresh production and one complete-content fault/restoration/identical retry supported. Original groups1/2 bounded supported,3/4 partial: consumed RL_5 save launch-only, shared declarations and main structural/successor guards incomplete. Canonical21492/exit0/13/13; eight artifact witnesses are not eight live faults. No C191/C158 proof finalizer or retroactive acceptance under C192; new bounded persistence is separate behavior.
 
@@ -186,4 +186,34 @@ passive boundary and file maps. Full placed-terminal suite remains **175 tests
 OK in 446.417 s**. No mutation campaign/failing-sink fault is claimed in 1898;
 sink hashes and exits are recorded. PORT_ONLY, no native Journal/save/world
 claim; desktop paused; optimization UNMEASURED.
+<!-- /re-report -->
+
+<!-- re-start {"iteration": 1899, "iteration_id": "Iteration1899", "cycle_id": "RE-C192", "started_utc": "2026-11-10T23:08:49.321823+00:00"} -->
+
+<!-- re-report {"iteration": 1899, "iteration_id": "Iteration1899", "cycle_id": "RE-C192", "outcome": "completed", "body_sha256": "ed1d46738efb101326b460ee5699261089c597750c4d487f97aa835ec9adfddd"} -->
+**Stale retirement.** The P551 ordinary Load now retires the stale closed
+presentation/receipt only after the full strict decode: `closed_view`,
+`last_reply`, `published`, `last_clear_header` and `trade_preview` become null,
+presentation is closed and delivery inactive. A real child showed the authored
+B page, closed it with 8036 (non-null closed view), then loaded A; the stale
+fields were gone and A was empty. The other profile paths are unchanged.
+
+**Immediate read pairs.** The same child wrapped every ordinary `inspect` and
+`quest-requests` command: 14 read events each have full 36-field model/receiver
+snapshots and full path-keyed file maps before and after, all equal. Five
+successful Loads retained their exact domains and the configured `slot1.sav`
+495544/`a52e2e80…` in every map. 38/38 checks.
+
+**Sink and mutations.** An identity-first failing sink raised on the first write
+of a read command (`failing-sink:identity-first`); the full state, file map and
+path stayed equal (6/6). Eight isolated artifact mutations through the real
+strict decoder were rejected with the named predicate present: boolean/wrong
+committed value, swapped/changed/omitted/extra request, missing boundary and
+one-sided committed state (8/8). These are negative artifacts, not live trials.
+
+**Regression.** The stale-retirement focused test passed. Full placed-terminal
+suite: 175 tests OK in 447.578 s. The durable 1899 start was recorded late at
+2026-11-10T23:08:49.321823+00:00 and is disclosed; no time was backdated.
+PORT_ONLY P551 request continuity only; no native
+save/Journal/world claim; desktop paused; optimization UNMEASURED.
 <!-- /re-report -->
