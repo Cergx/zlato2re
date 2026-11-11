@@ -1535,10 +1535,18 @@ class PlacedSession:
             raise PlacedSessionRefused(
                 'destination level resource %s is unavailable' % level_key)
         destination_party = admitted_party(self.levels, edge.target_level.casefold())
+        # A successful cross-level travel ends the source conversation. Retire
+        # the source closed receipt/resource preview through the existing
+        # delivery lifecycle; carried owner/committed/request/order progression
+        # is NOT part of the presentation and stays untouched.
+        self._retire()
         self.level = edge.target_level.casefold()
         self.target = (entry.x, entry.y)
         self.party = destination_party
         self.party_result = None
+        self.closed_view = None
+        self.trade_preview = None
+        self.last_reply = None
         self.entry_point = {
             'name': entry.name, 'x': entry.x, 'y': entry.y,
             'direction': entry.direction, 'source_level': edge.source_level,

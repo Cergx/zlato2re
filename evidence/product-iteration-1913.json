@@ -1,0 +1,83 @@
+{
+  "iteration": 1913,
+  "cycle_id": "RE-C195",
+  "revision": 1,
+  "kind": "source-bound preview retirement on successful ordinary travel, refusal preservation, and destination/reoffer consumer proof",
+  "recorded_utc": "2026-11-11T14:44:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1913
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_session.py",
+      "tests/test_placed_travel_script.py"
+    ],
+    "note": "travel_to now retires the source closed receipt/resource preview through the existing delivery lifecycle only after all destination preparation succeeds; carried progression is untouched. A regression covers successful retirement and refusal preservation."
+  },
+  "measured": {
+    "pre_fix_reproduction": {
+      "path": "runs/iteration1913-c195/pre_fix/",
+      "pid": 7548,
+      "finding": "Before the repair, a successful l2_1->l2_2_1 travel left trade_preview and closed_view current; trade-page/trade-row/trade-find then printed the stale source P55 inventory resource in the destination."
+    },
+    "held_lifecycle": {
+      "path": "runs/iteration1913-c195/canonical/",
+      "pid": 16500,
+      "exit": 0,
+      "commands": 24,
+      "travels": 4,
+      "faults": 1,
+      "pins": 25,
+      "pins_stable": true,
+      "verifier_passed": 5,
+      "verifier_failures": 0,
+      "source_preview_before_travel": "L2_1.P55_Korchma_Trader1 closed receipt with page-1/417-row inventory resource; page/row/find readable.",
+      "wrong_edge_refusal": "travel L2_2_1 tg_exit_L2_1.scr refused by name; preview and receipt unchanged and still readable.",
+      "fault": "travel L2_2_1 tg_exit_L2_2_1.scr reached the real destination_entry_point with real result [L2_2_1_e_L2_1,32,94,7], restored the exact baseline binding before refusal, and left the complete observed state unchanged.",
+      "retry": "The next command was the identical travel line, same child; it succeeded and retired trade_preview/closed_view/last_reply, with inactive delivery, at l2_2_1 [32,94].",
+      "destination": "All three trade preview consumers refused as no current preview; actual destination speaker L2_2.P72_Alfey page13762 -> reply13763 page13765 committed L23_alfey_povtor=3.0.",
+      "return_and_reoffer": "Packaged return to l2_1 retained committed L23_alfey_povtor=3.0; preview still absent; source speaker re-offer published the same P55 resource at page1/21, row1 MON_1_0_1.",
+      "stdout_fault_span": "The failed travel command produced only the named refusal in its complete span; no Travelled/header/body fragment.",
+      "source_script_reads": 1596,
+      "save_reads": 42
+    },
+    "independent_proof": {
+      "pins": "25 independently declared product/harness/pak/save/host paths, matching before/after hashes and current rehash.",
+      "resolvers": "effective authoritative_zlato2/pak_data_dir/saves_dir joined the child startup record; archive reads all start under pak_data_dir and save reads join current authoritative-root bytes/SHA.",
+      "boundaries": "24 complete ordered command boundaries; 15 read-only boundaries and 4 travel/refusal state transitions checked by full snapshot including model, receiver IDs, Pak buffer hashes, save reads, presentation and delivery.",
+      "controls": {
+        "path": "runs/iteration1913-c195/controls/controls.json",
+        "count": 8,
+        "all_passed": true,
+        "canonical_byte_identical": true,
+        "named": [
+          "tamper_preview_retirement",
+          "tamper_fault_restoration",
+          "tamper_retry_args",
+          "tamper_destination_output",
+          "malformed_boundary_row",
+          "malformed_observation_event",
+          "tamper_pin_population"
+        ]
+      }
+    },
+    "tests": {
+      "travel_module": "8 tests OK (15.282s), including the new successful-retirement/refusal-preservation regression.",
+      "placed_terminal": "176 tests OK (466.313s)."
+    }
+  },
+  "self_corrections": [
+    "Pre-fix evidence is retained only as the reproduced consumer-visible defect; it is not current product behavior.",
+    "The source preview is retired only after destination entry, .lvl availability and admitted-party preparation; refusal/fault paths do not clear it.",
+    "No owner/item532 claim is made for this iteration; the carried progression here is the authored L23_alfey_povtor=3.0 destination action."
+  ],
+  "limits": [
+    "PORT_ONLY calculated placed dialogue/inventory resource; no native merchant stock/price/quantity, physical contact, actor admission, world restore or persistence claim.",
+    "Desktop remains terminally paused; no desktop/Tk/game/input/native-memory/debugger/audio operation was performed.",
+    "The destination action and reoffer are bounded to the exercised l2_1/l2_2_1 packaged route; no whole-map or universal conversation-lifetime claim.",
+    "Optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}

@@ -119,6 +119,40 @@ class TravelScriptSelectionTest(unittest.TestCase):
         self.assertEqual(entry['name'], 'L10_2_e_L10_1')
         self.assertEqual(session.level, 'l10_2')
 
+    def test_successful_travel_retires_the_source_preview_but_refusal_preserves_it(self):
+        session = PlacedTerminalSession(level='l2_1', target=(233, 155))
+        session.open()
+        session.choose(4293)
+        preview = session.trade_preview
+        self.assertIsNotNone(preview)
+        self.assertEqual(preview['person_id'], 'L2_1.P55_Korchma_Trader1')
+
+        with self.assertRaises(PlacedSessionRefused):
+            session.travel_to('L2_2_1', 'tg_exit_L2_1.scr')
+        self.assertIs(session.trade_preview, preview)
+        self.assertEqual(session.closed_view.get('kind'), 'placed_close')
+
+        session.travel_to('L2_2_1', 'tg_exit_L2_2_1.scr')
+        self.assertIsNone(session.trade_preview)
+        self.assertIsNone(session.closed_view)
+        self.assertIsNone(session.last_reply)
+        self.assertFalse(session.delivery.active)
+        stream = io.StringIO()
+        with self.assertRaises(PlacedSessionRefused):
+            session.print_trade_page(1, stream)
+        self.assertEqual(stream.getvalue(), '')
+
+        # The carried progression is separate: return through a packaged edge
+        # and re-earn the source preview without Restart.
+        session.travel_to('L2_1', 'tg_exit_L2_1.scr')
+        session.select_speaker(233, 155)
+        session.choose(4293)
+        self.assertIsNotNone(session.trade_preview)
+        stream = io.StringIO()
+        session.print_trade_page(1, stream)
+        self.assertIn('page 1/21', stream.getvalue())
+        self.assertIn('[1] MON_1_0_1', stream.getvalue())
+
     def test_selector_uses_both_identifiers_when_exits_are_synthetically_parallel(self):
         # SYNTHETIC selector guard only: the packaged graph has no parallel
         # same-source/same-target edges, so this is not a packaged-data claim.
