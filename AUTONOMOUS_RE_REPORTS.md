@@ -45,3 +45,17 @@ Completed the held ordinary-CLI verification suite for `RE-C193` (`l10_1_4` `(29
 - **Refusals, schema 3 preservation & boundaries**: 6 refusal children (`missing`, `corrupt`, `foreign`, `unsupported-schema3`, `wrong-context-l2-1`, `wrong-context-l93-4`) and `owner-schema3` (`08af751f…`) preserve all 31 model fields, 7 receivers, and 49 watched files (including consumed `RL_5` `Saves\slot1.sav`).
 - **Verification**: `verify.py` `16/16`, `contracts_probe.py` `11/11`, `ablate.py` `10/10` (`all_bite: true`, `canonical_untouched: true`).
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1905, "iteration_id": "Iteration1905", "cycle_id": "RE-C193", "started_utc": "2026-11-11T03:19:18.569356+00:00"} -->
+
+<!-- re-report {"iteration": 1905, "iteration_id": "Iteration1905", "cycle_id": "RE-C193", "outcome": "completed", "body_sha256": "274fe6cd90a40178f18fba7af7212ea9cce396003d44f36380bc9eca67200690"} -->
+Iteration 1905 executed the RE-C193 r2 plan under terminal desktop pause without product mutations. The suite in `runs/iteration1905-c193/` closed all r1 review gaps:
+
+1. `verify.py:main()` is guarded with `try ... finally:` ensuring `verify.json` is unconditionally written; `contracts_probe.py` proved 7 structural controls (missing artifact, wrong root/nested container, wrong model shape, missing successor, same-cardinality wrong path, false return) bite through that exact entry point on isolated copied artifacts (`all_bite: True`).
+2. `observe_install.py` captures 31 model fields, all 13 declared receivers, and 9 in-memory source descriptors across all 28 boundaries.
+3. `verify.py` constructs independent expected file paths directly from host paths and save configuration; each of the 8 child processes logs child-side effective resolver settings (all 3 vars unset), resolved paths, and desktop controls at startup.
+4. Fault publication is command-scoped, verifying zero body fragments between prompts.
+5. `ablate.py` proved 10 content mutations bite with pre/post recursive hashing confirming canonical byte identity (`canonical_byte_identical: True`).
+
+Canonical verifier passed 22/22; unit test and all 176 `test_placed_terminal` tests passed. All r2 acceptance criteria are fulfilled; the cycle is ready for early `@slow` review.
+<!-- /re-report -->

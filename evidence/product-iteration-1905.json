@@ -1,0 +1,131 @@
+{
+  "iteration": 1905,
+  "cycle_id": "RE-C193",
+  "revision": 2,
+  "kind": "guarded verifier entry point, structural contract probes on copied artifacts, independent file expectation, per-child resolver/desktop verification, full 13-receiver and 9-source conservation, and negative ablations for P551 checkpoint-info",
+  "recorded_utc": "2026-11-11T03:36:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1905
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [],
+    "note": "retained guarded ordinary-CLI consumer verification suite under runs/iteration1905-c193/ fully closing all four r2 acceptance criteria of RE-C193"
+  },
+  "measured": {
+    "held_main_child": {
+      "child_pid": 15764,
+      "exit": 0,
+      "script_commands": 27,
+      "boundaries": 28,
+      "watched_paths": 49,
+      "pins": 44,
+      "pins_stable": true,
+      "saved_A": {
+        "path": "runs/iteration1905-c193/canonical/checkpoints/p551-A.json",
+        "bytes": 870,
+        "sha256": "cf484786d915e7efe4a42860f074387cb34e9a68fd74921f7adc4a79a1337718"
+      },
+      "saved_B": {
+        "path": "runs/iteration1905-c193/canonical/checkpoints/p551-B.json",
+        "bytes": 1076,
+        "sha256": "a4ff6a141665baa89c6e6b14f0a3d5af2e091b0adeaab401178f5531c7515997"
+      },
+      "owner_schema3": {
+        "path": "runs/iteration1905-c193/canonical/checkpoints/owner-schema3.json",
+        "bytes": 1608,
+        "sha256": "08af751f7640d03710d4435356b469d1894c0a84e91ef5da8a77327d70240445"
+      },
+      "consumed_rl5_save": {
+        "path": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+        "bytes": 495544,
+        "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+        "present_in_every_immediate_boundary_pair": true
+      },
+      "declared_receivers": [
+        "checkpoint",
+        "delivery",
+        "items",
+        "levels",
+        "owner",
+        "party",
+        "policy_state",
+        "presentation",
+        "scripts",
+        "sdb",
+        "session",
+        "text_blobs",
+        "texts"
+      ],
+      "declared_sources": [
+        "dialogue_cs_sha256",
+        "evaluation_digest",
+        "levels_path",
+        "save_blobs_sha256",
+        "scripts_path",
+        "sef_sha256",
+        "session_values",
+        "text_blobs_sha256",
+        "texts_count"
+      ],
+      "per_child_startup": "all 8 children (main, owner-schema3, missing, corrupt, foreign, unsupported-schema3, wrong-context-l2-1, wrong-context-l93-4) logged child-side startup in proof-<name>.jsonl with effective_resolver (all 3 ZLATO2RE vars unset), resolved_paths, configured_save_candidates, and desktop control check",
+      "cross_state_saved_A_while_live_B": "boundaries 11 and 12 print byte-identical SAVED A (saved requests: (none), saved committed: (none)) while live session has committed={'L11_Turbern_Capital_n3_GetMoney': 1.0}, 2 quest_requests, resumed=False, checkpoint_path=A; boundary 13 quest-requests prints EARNED_QUEST_BODY (2 requests)",
+      "cross_state_saved_B_while_live_A_before_load": "after save B -> restart -> dismiss, boundaries 18 and 19 print byte-identical SAVED B ([1] 0x07000002 RS_QuestEnable L10_money/hvarung, [2] 0x07000001 RS_StageEnable L10_money/L10_money_1, L11_Turbern_Capital_n3_GetMoney=1) while live session is empty A; boundary 20 quest-requests prints EMPTY_QUEST_BODY (0 requests)",
+      "reached_fault_and_retry": "boundary 10 checkpoint-info triggers reached post-decode fault on A with witness logging, restores callable before raising PlacedCheckpointError, emits zero command-scoped body fragment, and retries identically at boundary 11 in the same child (pid 15764)",
+      "held_continuation": "boundary 21 load B -> boundary 22 open (Page 5175, reply 8036) -> boundary 23 8036 (closed_without_page) -> boundary 24 quest-requests (2 requests, no duplication) -> boundary 25 checkpoint-info (byte-identical SAVED B, no silent autosave) -> boundary 26 quit (exit 0)"
+    },
+    "verifier": {
+      "path": "runs/iteration1905-c193/canonical/verify.json",
+      "entry_point": "guarded verify.py:main() with unconditional write in try...finally",
+      "passed": 22,
+      "failures": 0,
+      "checks_count": 22
+    },
+    "contracts_probe": {
+      "path": "runs/iteration1905-c193/contracts-summary.json",
+      "controls_tested": [
+        "missing_artifact",
+        "wrong_root_container",
+        "wrong_nested_container",
+        "wrong_nested_model_shape",
+        "missing_consumed_successor",
+        "same_cardinality_wrong_path",
+        "false_return_propagation"
+      ],
+      "all_bite": true,
+      "verified_against_main_entry": true,
+      "retained_in": "runs/iteration1905-c193/structural_controls"
+    },
+    "ablations": {
+      "path": "runs/iteration1905-c193/mutation-summary.json",
+      "mutations_tested": 10,
+      "all_bite": true,
+      "canonical_byte_identical": true,
+      "canonical_untouched": true,
+      "retained_in": "runs/iteration1905-c193/mutations"
+    },
+    "unit_test": {
+      "test": "tests.test_placed_terminal.PlacedTerminalTest.test_l10_1_4_p551_checkpoint_info_is_saved_not_live",
+      "ran": 1,
+      "result": "OK",
+      "seconds": 3.03,
+      "full_placed_terminal_suite": {
+        "ran": 176,
+        "result": "OK",
+        "seconds": 417.76
+      }
+    }
+  },
+  "self_corrections": [
+    "Extended DECLARED_RECEIVERS to all 13 receiver ids and added DECLARED_SOURCES covering 9 in-memory source descriptors across every boundary snapshot.",
+    "Guarded verify.py:main() with try...finally ensuring verify.json is unconditionally written on error and executed contracts_probe.py against that exact entry point on copied artifacts.",
+    "Replaced single-line publication check with command-scoped publication check verifying zero body lines between prompt and refusal on fault injection.",
+    "Constructed independent file expectation directly without importing pins.py or trusting manifest parameters, and verified child-side startup logging for effective resolver settings."
+  ],
+  "limits": [
+    "PORT_ONLY calculated placed dialogue and checkpoint inspection; no native Journal, save writer, or world restore is claimed.",
+    "Desktop remains terminally paused; verified under C163 user32 hook-binding guard (0 non-control desktop calls)."
+  ],
+  "desktop_required": false
+}
