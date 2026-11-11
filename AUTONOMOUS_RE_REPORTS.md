@@ -35,3 +35,13 @@ unsupported-profile documents refuse by name. Focused test passed. Full
 placed-terminal suite: 176 tests OK in 444.445 s. PORT_ONLY saved inspection only; no native
 save/Journal/world claim; desktop paused; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1904, "iteration_id": "Iteration1904", "cycle_id": "RE-C193", "started_utc": "2026-11-11T02:06:51.048626+00:00"} -->
+
+<!-- re-report {"iteration": 1904, "iteration_id": "Iteration1904", "cycle_id": "RE-C193", "outcome": "completed", "body_sha256": "9c42306fd9031381054d6f3cc075edfdbec5b593b7499ca2f924495f4c5e798f"} -->
+Completed the held ordinary-CLI verification suite for `RE-C193` (`l10_1_4` `(29, 40)` `RL_5` schema 9 `checkpoint-info`) in `runs/iteration1904-c193/`:
+
+- **Single held CLI child (`pid=17952`, 27 commands / 28 boundaries, exit `0`)**: verified active-page and no-path refusals; saved empty `A` (`870`B, `cf484786…`); earned `B` (`8004`→`8008`→`9732`→`9734`); triggered one reached post-decode `checkpoint_info` fault on `A` while live `B` (`fault-main.jsonl`), restored `_session.checkpoint_info` before refusal with zero partial body fragment, and retried the identical `checkpoint-info` twice (`SAVED A` empty requests/committed) while `quest-requests` proved live `B` kept 2 requests; verified extra-arg refusal; saved `B` (`1076`B, `a4ff6a14…`); ran `restart`→`dismiss` to empty live `A` while `checkpoint_path=B`; inspected `SAVED B` twice before `load B` (`[1] 0x07000002 RS_QuestEnable L10_money/hvarung`, `[2] 0x07000001 RS_StageEnable L10_money/L10_money_1`, `L11_Turbern_Capital_n3_GetMoney=1`) while `quest-requests` proved live `A` remained `0`; completed `load B`→`open` (`Page 5175`)→`8036`→`quest-requests` (no duplication)→`checkpoint-info` (no silent autosave)→`quit`.
+- **Refusals, schema 3 preservation & boundaries**: 6 refusal children (`missing`, `corrupt`, `foreign`, `unsupported-schema3`, `wrong-context-l2-1`, `wrong-context-l93-4`) and `owner-schema3` (`08af751f…`) preserve all 31 model fields, 7 receivers, and 49 watched files (including consumed `RL_5` `Saves\slot1.sav`).
+- **Verification**: `verify.py` `16/16`, `contracts_probe.py` `11/11`, `ablate.py` `10/10` (`all_bite: true`, `canonical_untouched: true`).
+<!-- /re-report -->

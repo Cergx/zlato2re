@@ -1,0 +1,82 @@
+{
+  "iteration": 1904,
+  "cycle_id": "RE-C193",
+  "revision": 1,
+  "kind": "held ordinary CLI lifecycle, post-decode fault+retry, 49-file boundary pairs (with RL_5 slot1.sav), and negative controls for l10_1_4 P551 checkpoint-info",
+  "recorded_utc": "2026-11-11T02:27:30+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1904
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [],
+    "note": "retained held ordinary-CLI consumer verification suite under runs/iteration1904-c193/ closing Steps 2 and 3 and Acceptance Criteria 1-4 of RE-C193"
+  },
+  "measured": {
+    "held_main_child": {
+      "child_pid": 17952,
+      "exit": 0,
+      "script_commands": 27,
+      "boundaries": 28,
+      "watched_paths": 49,
+      "pins": 44,
+      "pins_stable": true,
+      "saved_A": {
+        "path": "runs/iteration1904-c193/canonical/checkpoints/p551-A.json",
+        "bytes": 870,
+        "sha256": "cf484786d915e7efe4a42860f074387cb34e9a68fd74921f7adc4a79a1337718"
+      },
+      "saved_B": {
+        "path": "runs/iteration1904-c193/canonical/checkpoints/p551-B.json",
+        "bytes": 1076,
+        "sha256": "a4ff6a141665baa89c6e6b14f0a3d5af2e091b0adeaab401178f5531c7515997"
+      },
+      "owner_schema3": {
+        "path": "runs/iteration1904-c193/canonical/checkpoints/owner-schema3.json",
+        "bytes": 1608,
+        "sha256": "08af751f7640d03710d4435356b469d1894c0a84e91ef5da8a77327d70240445"
+      },
+      "consumed_rl5_save": {
+        "path": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+        "bytes": 495544,
+        "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+        "present_in_every_immediate_boundary_pair": true
+      },
+      "cross_state_saved_A_while_live_B": "boundaries 11 and 12 print byte-identical SAVED A (saved requests: (none), saved committed: (none)) while live session has committed={'L11_Turbern_Capital_n3_GetMoney': 1.0}, 2 quest_requests, resumed=False, checkpoint_path=A; boundary 13 quest-requests prints EARNED_QUEST_BODY (2 requests)",
+      "cross_state_saved_B_while_live_A_before_load": "after save B -> restart -> dismiss, boundaries 18 and 19 print byte-identical SAVED B ([1] 0x07000002 RS_QuestEnable L10_money/hvarung, [2] 0x07000001 RS_StageEnable L10_money/L10_money_1, L11_Turbern_Capital_n3_GetMoney=1) while live session is empty A; boundary 20 quest-requests prints EMPTY_QUEST_BODY (0 requests)",
+      "reached_fault_and_retry": "boundary 10 checkpoint-info triggers reached post-decode fault on A (sha256 cf484786..., committed={}, requests=[]) while live B is earned, restores _session.checkpoint_info before raising PlacedCheckpointError, emits zero partial body fragment, and retries identically at boundary 11 in the same child (pid 17952)",
+      "held_continuation": "boundary 21 load B -> boundary 22 open (Page 5175, reply 8036) -> boundary 23 8036 (closed_without_page) -> boundary 24 quest-requests (2 requests, no duplication) -> boundary 25 checkpoint-info (byte-identical SAVED B, no silent autosave) -> boundary 26 quit (exit 0)"
+    },
+    "verifier": {
+      "path": "runs/iteration1904-c193/canonical/verify.json",
+      "passed": 16,
+      "failures": 0
+    },
+    "contracts_probe": {
+      "path": "runs/iteration1904-c193/contracts.json",
+      "passed": 11,
+      "failures": 0
+    },
+    "ablations": {
+      "path": "runs/iteration1904-c193/mutation-summary.json",
+      "mutations": 10,
+      "all_bite": true,
+      "canonical_untouched": true
+    },
+    "unit_test": {
+      "test": "tests.test_placed_terminal.PlacedTerminalTest.test_l10_1_4_p551_checkpoint_info_is_saved_not_live",
+      "ran": 1,
+      "result": "OK",
+      "seconds": 2.97
+    }
+  },
+  "self_corrections": [
+    "Aligned child_main.py and verify.py with PlacedSession.checkpoint_info() schema 9 return keys ('requests', 'resource_sha256', boundary 'closed') and tested both wrong-context refusal branches (l2_1 (233, 155) and l93_4 (103, 122))."
+  ],
+  "limits": [
+    "PORT_ONLY calculated placed dialogue and checkpoint inspection; no native Journal, save writer, or world restore is claimed.",
+    "Desktop remains terminally paused; verified under C163 user32 hook-binding guard (0 non-control desktop calls)."
+  ],
+  "desktop_required": false
+}
