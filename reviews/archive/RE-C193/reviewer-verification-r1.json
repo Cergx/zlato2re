@@ -1,0 +1,307 @@
+{
+  "recorded_utc": "2026-11-11T02:58:58.811257+00:00",
+  "main_pid": 17952,
+  "main_exit": 0,
+  "commands": 27,
+  "boundaries": 28,
+  "main_read_pairs": [
+    {
+      "index_zero_based": 0,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "files": true
+      },
+      "model_fields": 31,
+      "receivers": 7,
+      "files": 49
+    },
+    {
+      "index_zero_based": 2,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "files": true
+      },
+      "model_fields": 31,
+      "receivers": 7,
+      "files": 49
+    },
+    {
+      "index_zero_based": 3,
+      "command": "quest-requests",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "files": true
+      },
+      "model_fields": 31,
+      "receivers": 7,
+      "files": 49
+    },
+    {
+      "index_zero_based": 10,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "files": true
+      },
+      "model_fields": 31,
+      "receivers": 7,
+      "files": 49
+    },
+    {
+      "index_zero_based": 11,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "files": true
+      },
+      "model_fields": 31,
+      "receivers": 7,
+      "files": 49
+    },
+    {
+      "index_zero_based": 12,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "files": true
+      },
+      "model_fields": 31,
+      "receivers": 7,
+      "files": 49
+    },
+    {
+      "index_zero_based": 13,
+      "command": "quest-requests",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "files": true
+      },
+      "model_fields": 31,
+      "receivers": 7,
+      "files": 49
+    },
+    {
+      "index_zero_based": 14,
+      "command": "checkpoint-info extra",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "files": true
+      },
+      "model_fields": 31,
+      "receivers": 7,
+      "files": 49
+    },
+    {
+      "index_zero_based": 18,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "files": true
+      },
+      "model_fields": 31,
+      "receivers": 7,
+      "files": 49
+    },
+    {
+      "index_zero_based": 19,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "files": true
+      },
+      "model_fields": 31,
+      "receivers": 7,
+      "files": 49
+    },
+    {
+      "index_zero_based": 20,
+      "command": "quest-requests",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "files": true
+      },
+      "model_fields": 31,
+      "receivers": 7,
+      "files": 49
+    },
+    {
+      "index_zero_based": 24,
+      "command": "quest-requests",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "files": true
+      },
+      "model_fields": 31,
+      "receivers": 7,
+      "files": 49
+    },
+    {
+      "index_zero_based": 25,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "files": true
+      },
+      "model_fields": 31,
+      "receivers": 7,
+      "files": 49
+    }
+  ],
+  "auxiliary_pairs": [
+    {
+      "name": "owner-schema3",
+      "pid": 3132,
+      "exit": 0,
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "files": true
+      },
+      "files": 49
+    },
+    {
+      "name": "missing",
+      "pid": 2700,
+      "exit": 0,
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "files": true
+      },
+      "files": 49
+    },
+    {
+      "name": "corrupt",
+      "pid": 8488,
+      "exit": 0,
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "files": true
+      },
+      "files": 49
+    },
+    {
+      "name": "foreign",
+      "pid": 23456,
+      "exit": 0,
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "files": true
+      },
+      "files": 49
+    },
+    {
+      "name": "unsupported-schema3",
+      "pid": 6240,
+      "exit": 0,
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "files": true
+      },
+      "files": 49
+    },
+    {
+      "name": "wrong-context-l2-1",
+      "pid": 23500,
+      "exit": 0,
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "files": true
+      },
+      "files": 49
+    },
+    {
+      "name": "wrong-context-l93-4",
+      "pid": 7444,
+      "exit": 0,
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "files": true
+      },
+      "files": 49
+    }
+  ],
+  "current_final_file_mismatches": [],
+  "output_events": [
+    {
+      "event": "quest_requests_output",
+      "pid": 17952,
+      "sha256": "667e394bd3ef728025473ce784a69d0211a5f25c8d719d81c9ed081e65d39bd3"
+    },
+    {
+      "event": "checkpoint_info_output",
+      "pid": 17952,
+      "sha256": "8910ad09570fffe4cfee6168aa0e129ca3ad9f8b8c9fcc93fd6e70c3fbc0fba0"
+    },
+    {
+      "event": "checkpoint_info_output",
+      "pid": 17952,
+      "sha256": "8910ad09570fffe4cfee6168aa0e129ca3ad9f8b8c9fcc93fd6e70c3fbc0fba0"
+    },
+    {
+      "event": "quest_requests_output",
+      "pid": 17952,
+      "sha256": "a6865bce1fc2527dc6318ab02d4cc1c72a80fd669fca4fbf86afab023ab06fd8"
+    },
+    {
+      "event": "checkpoint_info_output",
+      "pid": 17952,
+      "sha256": "f83dde9904d78c82ae6ddeed77b880706a9fea88021148138eb6a81c0c9a9c74"
+    },
+    {
+      "event": "checkpoint_info_output",
+      "pid": 17952,
+      "sha256": "f83dde9904d78c82ae6ddeed77b880706a9fea88021148138eb6a81c0c9a9c74"
+    },
+    {
+      "event": "quest_requests_output",
+      "pid": 17952,
+      "sha256": "667e394bd3ef728025473ce784a69d0211a5f25c8d719d81c9ed081e65d39bd3"
+    },
+    {
+      "event": "quest_requests_output",
+      "pid": 17952,
+      "sha256": "a6865bce1fc2527dc6318ab02d4cc1c72a80fd669fca4fbf86afab023ab06fd8"
+    },
+    {
+      "event": "checkpoint_info_output",
+      "pid": 17952,
+      "sha256": "f83dde9904d78c82ae6ddeed77b880706a9fea88021148138eb6a81c0c9a9c74"
+    }
+  ],
+  "retained_event_types": [
+    "boundary",
+    "guarded_entry_control",
+    "installed",
+    "sink_ready"
+  ],
+  "verifier_sha256": "9fc08fc956c55617614c23a318b1187defa9be14259e813b43fc9de920ca2dc6",
+  "verifier_pin_matches": true,
+  "acceptance_groups": {
+    "1": "supported",
+    "2": "bounded_supported; source receiver identity/content omitted",
+    "3": "partial; unhandled main preamble failures; helper-only structural controls",
+    "4": "partial; shared expected paths and parent-only resolver/consumption"
+  },
+  "method": "Read-only raw artifact comparisons and source inspection; no product, verifier, mutation, test, build or desktop execution."
+}

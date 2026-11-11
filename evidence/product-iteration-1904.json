@@ -72,11 +72,13 @@
     }
   },
   "self_corrections": [
-    "Aligned child_main.py and verify.py with PlacedSession.checkpoint_info() schema 9 return keys ('requests', 'resource_sha256', boundary 'closed') and tested both wrong-context refusal branches (l2_1 (233, 155) and l93_4 (103, 122))."
+    "Aligned child_main.py and verify.py with PlacedSession.checkpoint_info() schema 9 return keys ('requests', 'resource_sha256', boundary 'closed') and tested both wrong-context refusal branches (l2_1 (233, 155) and l93_4 (103, 122)).",
+    "FACTUAL QUALIFICATION appended after the C193 r1 review: the retained suite supports the bounded saved/live inspection consumer, 20 recorded read/refusal pairs, restoration/retry and Load5175/8036, but does NOT close original acceptance groups 3/4. verify.py builds/loads expected artifacts outside its named evaluator for some structural paths; helper contracts are not that main entry; receiver/source population, producer-independent exact-path/resolver declarations and per-child consumption joins remain incomplete. The 16/16, 11/11 and 10/10 counts retain only their recorded scopes."
   ],
   "limits": [
     "PORT_ONLY calculated placed dialogue and checkpoint inspection; no native Journal, save writer, or world restore is claimed.",
-    "Desktop remains terminally paused; verified under C163 user32 hook-binding guard (0 non-control desktop calls)."
+    "Desktop remains terminally paused; verified under C163 user32 hook-binding guard (0 non-control desktop calls).",
+    "The C193 r1 review found original groups 3/4 PARTIAL: guarded MAIN structural controls and independent source/provenance joins are incomplete; this evidence does not claim all four criteria are met."
   ],
   "desktop_required": false
 }

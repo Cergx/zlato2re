@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "kind": "in_cycle_plan_revision",
+  "transition_id": "RE-C193-r1-to-r2",
+  "cycle_id": "RE-C193",
+  "next_cycle": "RE-C193",
+  "decision": "revise_approach",
+  "closed_cycle": null,
+  "cycle_remains_open": true,
+  "cycle_closed": false,
+  "acceptance_met": false,
+  "project_complete": false,
+  "current_revision": 1,
+  "next_revision": 2,
+  "baseline_iteration": 1902,
+  "old_review_baseline": 1902,
+  "review_baseline": 1904,
+  "old_review_budget": 3,
+  "review_budget": 3,
+  "cycle_hard_max": 10,
+  "preserved_iterations": [
+    1903,
+    1904
+  ],
+  "cycle_started_iterations": 2,
+  "remaining_ceiling_starts": 8,
+  "next_iteration": 1905,
+  "review_after_iteration": 1907,
+  "review_path": "reviews/review-RE-C193-r1.md",
+  "review_sha256": "381ac7aa2ec02a14e21abfa5e957ecb5a07a5756cd0e9d9ab3d12ae513341d3e",
+  "next_plan_sha256": "8f4fbec28c6f8f1b9cd34ce81a2866829717db122a3b81f3e52a37f08c07fa4a",
+  "global_plan_sha256": "7ceb2e22d849b24a28a8adc8bff125227e2d1bde71d4e7c2f30b5876df96edba",
+  "user_actions_sha256": "6e30e3dc7ee3d40875b41db4ab69ea649782f8b3259be80f3d0a2ee1c26ccc1f",
+  "reports_sha256": "07d322837ac6fc8f93c05613ba87741bf3a048a50b988b3101d90af3199728bd",
+  "disposition_path": "reviews/archive/RE-C193/revision1-closure.json",
+  "disposition_sha256": "26111368c9885c50ff8ead4b7aff889cede660921eff4f5c5dc04ab58ded6b43",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C193/task-plan-r1.md",
+      "sha256": "4150dd188828bcfa5118ace4d2603bf1626f44b7accae4b0731ea14f8f7edbb3"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C193/iteration-reports-before-r2.md",
+      "sha256": "82f41761d2fb5605ea651f5ed4a77bfa76c8d4f9dfe15011d8617d621b7c9288"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C193/revision1-closure.json",
+      "sha256": "26111368c9885c50ff8ead4b7aff889cede660921eff4f5c5dc04ab58ded6b43"
+    }
+  ],
+  "recovery_path": "reviews/transitions/RE-C193-r1-to-r2.pre-revision.json",
+  "recovery_sha256": "10ae0f0d15dd5c89abfa4a70eea72699540b41d8d3a0c172a87a0764ddbfe54b",
+  "preservation_verification_path": "reviews/archive/RE-C193/preservation-verification-r1.json",
+  "preservation_verification_sha256": "af03fd599ef8419d6416fe5470539b9874b85d8e9c07b7e726c049f17528c165",
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "provenance_note": "Strategist planning artifacts only, NOT a bridge execution receipt. Parent verifies exact role/identity/success/actual usage/nonempty result, then verify-revision, compact STATE/NEXT alignment and revise, never activate."
+}
