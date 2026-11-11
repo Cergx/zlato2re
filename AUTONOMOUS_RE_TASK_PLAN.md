@@ -1,38 +1,111 @@
-<!-- re-plan {"cycle_id":"RE-C200","revision":1,"status":"active","type":"ordinal reply completion and refusal match the offered-key consumer","global_milestone":"G2","baseline_iteration":1918,"review_baseline":1918,"N":3,"latest_review":"reviews/review-RE-C199-r1.md"} -->
+<!-- re-plan {"cycle_id":"RE-C201","revision":1,"status":"active","type":"connected discovery-driven excursion and invocation-bound fresh Restart","global_milestone":"G4","baseline_iteration":1919,"review_baseline":1919,"N":3,"latest_review":"reviews/review-RE-C200-r1.md"} -->
 
-# RE-C200 — Ordinary ordinal replies expose their real authored result
+# RE-C201 — A connected excursion returns with progress, then restarts fresh
 
 ## Outcome and accounting
 
-An ordinary player choosing an offered reply through `choose <n>` must receive the same meaningful authored page/close/effect/resource-preview outcome as choosing its printed source key. A source/preparation failure on that path must refuse by name without abandoning the held loop or changing accepted progress; an identical immediate retry must execute once after restoration. No new command, dialogue semantics, quest/trade implementation or ordinal-mapping redesign.
+One ordinary held CLI player discovers a packaged outward journey, selects a
+supported destination speaker and authored reply, returns with its earned scalar,
+then explicitly restarts at the ORIGINAL invocation and continues a fresh offered
+interaction. This is an independently useful connected PORT_ONLY player itinerary,
+not a fixture, isolated command proof or a C195/C196/C200 acceptance finalizer.
+No composition defect is claimed until reproduced. Reuse working code; change only
+actual integration failures or missing supported behavior demonstrated by this route.
 
-G2; baseline/review1918; r1/N3 maximum interval; hard maximum10 unique starts including failed/research-only/interrupted work. After independently verified strategist bridge, verify-transition/activate and ONE acknowledged C199 reporter: cycle0/10, interval0/3, next1919/review by1921. Begin BEFORE substantive work. Group source/caller/required-input acquisition, bounded repair and joined intended-consumer verification; N is not a quota.
+G4; r1, baseline/review1919; N3 maximum interval, hard maximum10 unique substantive
+starts including failed/interrupted/research-only work. After independently verified
+strategist bridge, verify-transition/activate and ONE acknowledged verified C200
+reporter: cycle0/10, interval0/3, next1920/review by1922. Durable begin BEFORE work.
+N is not a quota; group dependencies and close early on achieved outcome.
 
-C199 CLOSED PARTIAL, ONE COMPLETED1918 preserved verbatim. Original1–3 supported at exercised source/listing scope,4 incomplete: seven spans, reconstructed streams and partial nested/independent-population guards. Freeze canonical evidence/controls/verdict; no C199/C173 proof-finalizer or retrospective acceptance. C200 is a distinct source-identified result/refusal dispatch gap.
+C200 CLOSED PARTIAL finalr1/N3: ONE COMPLETED1919 preserved, late begin disclosed.
+Ordinal close/result/refusal repair is supported at exercised scope. Original4 is
+not met: ten spans use normalized LF coordinates, none joins physical stored CRLF
+stdout; structural/source/file population guards incomplete. Freeze its canonical
+artifacts/verdict. No translated-stream/pin/type/count/fault proof-only continuation.
 
-## Concrete inputs and reuse
+## Concrete sources and necessary reuse
 
-- `replay/placed_terminal.py:run`, `choose` branch878–897 calls `select_ordinal`, catches only PlacedSessionRefused, prints Choice mapping and a page if present. It does not report an authored close or print its trade-resource preview; actual `choose` source errors may escape this narrower branch. These are SOURCE-SUPPORTED discrepancies until ordinary reproductions, not yet measured defects.
-- The bare reply-key branch1188–1221 already distinguishes placed_close/closed_without_page/new page, prints committed writes and the current trade preview, and correctly labels preview-render failure AFTER accepted close instead of saying state unchanged. Reuse one consumer completion authority for both interfaces; preserve existing advanced-key behavior, do not create a second convention.
-- `replay/placed_session.py:select_ordinal` maps current offered source keys and calls `choose`; `choose` stages effects/owners/preview before publication. Do not catch/suppress semantic errors inside the evaluator or invent an ordinal response.
-- Prefer the existing supported P55 merchant-resource request4293 and actual offered nontrade2661 at l2_1 `(233,155)`, or another source-joined offered close if those current inputs differ. Reuse supported current source/page acquisition, `speakers`/exact-ID/`choose`, existing preview/detail consumer and named failure classes. No native stock/commerce claim. Treat retained C177/C183/P55 routes as leads, not a requirement to rerun their old acceptance envelopes.
-- Resolve roots through automation.host_paths; outputs inside project_root/runs. Inputs/legacy read-only; no copy or package mutation needed. Inspect legacy only for a concrete unresolved dependency, not terminal lifecycle authority.
+- Existing replay/placed_terminal.py:run, print_exits, print_speakers,
+  _print_reply_result and ordinary commands; replay/placed_session.py:travel_to,
+  select_speaker_by_id/select_ordinal, restart. No second lifecycle authority.
+- Source contract: travel_to retires presentation but keeps carried committed
+  progress; same-level speaker selection is transactional; restart prepares a
+  sibling from invocation_identity and accepts its opening before live installation,
+  while leaving checkpoint destination/files untouched. Actual composed behavior
+  remains to be exercised. Do not assume a fresh sibling is the live receiver.
+- Leads, not hardcoded observed commands: invoke l2_1 P55 at(233,155); packaged
+  l2_1 -> l2_2_1 -> l2_1; P72_Alfey supported page13762 and offered13763 ->13765
+  with L23_alfey_povtor=3.0; return P55 page11654/offered4293 previews its inventory
+  RESOURCE. Prior C195/C196/C199/C200 observations are acquisition leads, not this
+  new joined acceptance. If current output differs, follow actual packaged inputs
+  inside these boundaries; no broad all-level search.
+- Resolve paths via automation.host_paths. Immutable inputs/legacy read-only.
+  Only project-local runs; no game copies, package mutation or checkpoint feature.
 
 ## Dependent work
 
-1. Obtain an ordinary offered close through `choose` and retain pre-fix output showing omitted close/result/preview compared with the same real key path. Identify the actual current ordinal from its observed Choices line, not a fixed ordinal guessed from an old report. Acquire one reached preparation/source error for this same dispatch and retain whether it escapes; do not launch a broad fault campaign. Inspect the existing error/result contracts and affected caller/tests, then repair only the result/refusal boundary using the existing completion authority.
-2. In a held ordinary child, derive `choose <n>` from the actual printed current-page mapping, execute an authored trade/resource close and observe its named close plus real bounded preview. Use that preview's observed ordinal for one existing `trade-row` detail and join the same person/member/record. Also execute an offered nontrade close and subsequent ordinary reentry/reoffer so no page is silently lost and no stale preview remains. Advanced raw-key close must preserve equivalent meaningful body/state semantics, apart from the explicit ordinal mapping line. Do not claim stock/purchase/new rewards from resource browsing.
-3. In the same held lifecycle, one actual ordinal action reaches a supported preparation edge BEFORE acceptance. Restore exact callable/cause before the named refusal; preserve the complete declared relevant model/profile/callables/receivers and exact configured/consumed file maps. Immediately next stdin command is byte-identical `choose <n>` with no intervening inspect; it must still refer to the same offered key, succeed once and produce the legitimate result without duplicate writes. Classify pre-call versus consumed-content honestly. If preview formatting can fail after an already accepted close, keep that output explicitly post-close; do not roll back or print state unchanged for committed state.
+1. Acquire source/caller/required inputs for one coherent route. In one ordinary
+   held process, close/dismiss invocation page as needed; obtain exits and derive
+   actual outward command from its output AFTER it arrives. At destination obtain
+   speakers, derive exact supported ID from that output, derive ordinal from the
+   current Choices mapping and execute the authored scalar route. Derive return
+   command from destination exits. No preloaded literal substituted for discovery.
+2. Return with earned scalar and exact invocation identity still recorded. Select
+   P55 from current speakers (or retain current source-supported equivalent), derive
+   its actual ordinal, and display its real resource close/preview. Observe the
+   earned scalar still present; do not infer purchases/stock or a reward from rows.
+   At this closed travelled/selected context, run ordinary Restart: it must return
+   to invocation level/target, discard earned scalar/request/order/owner progress
+   according to existing fresh policy, retire stale result/preview/resumed state,
+   preserve checkpoint destination/bytes, and offer the genuine fresh page. Derive
+   and execute one offered post-Restart choice to prove usable continuation.
+3. Within that lifecycle, ONE reached relevant fresh-opening preparation failure
+   before Restart installation: call the real bounded preparation, restore exact
+   callable/cause BEFORE named refusal, and preserve pre-Restart earned state,
+   source receivers and exact files. The immediately next stdin command is identical
+   restart with no inspect between; it succeeds once. Avoid after-publication fault
+   claims of rollback. Observe actual sibling/live callable identities. No broad
+   fault campaign, schema/persistence change or unrelated old-proof repair.
 
 ## Intended-consumer acceptance — all required
 
-1. **Measured gap and correct result parity:** ordinary pre-fix ordinal-close reproduction retained. Repaired `choose` and raw-key paths use real offered keys and report actual page, placed_close and closed_without_page outcomes without duplicating the result authority or changing effects. Existing source-key behavior preserved; no success claim from a mapping line alone.
-2. **Result drives a real consumer:** actual output-derived ordinal triggers a supported close and full source-backed preview; one detail command derived from that preview resolves the exact original record. An offered nontrade close visibly closes/retires the page/preview; reentry/reoffer works. Observed progress/effects are exact and not duplicated. No preloaded matching token substitutes for output dependency.
-3. **Refusal and immediate recovery:** one reached relevant source/preparation failure refuses by name inside the ordinary loop, preserves the whole declared relevant state/receivers/files, restores exact cause before refusal, and immediately retries the identical ordinal once on the unchanged offered page. Separate any post-commit display failure from pre-acceptance refusal; do not lie about state unchanged. Explain unused dimensions; no unrelated checkpoint or broad fault work.
-4. **Finite attributable proof:** before launch declare relevant state/profile/callables/source roles/exact files; retain actual argv/cwd/PID/exit and true raw stdin/stdout/stderr with EVERY command's byte offsets/lengths/digests including quit/EOF. Independently expected source/file/role populations and ordered Pak views; source→offered mapping→actual stdin→result→detail joins. Guard relevant nested types before access and stop dependent checks when prerequisites fail. Read ALL small retained malformed/omitted-role/same-size control failure details; baseline is not a mutation, generic count/equality guards are not exact-population predicates. Reuse bounded existing tools rather than build a general proof framework. Focused tests supplement the ordinary consumer.
+1. **Connected result-driven play:** actual exits -> stdin outward; current speakers
+   -> exact ID -> offered ordinal -> authored scalar; destination exits -> stdin
+   return. All in one held process without Restart/reconstruction in between.
+   Source-script/entry/person/member identities and earned scalar join actual results.
+2. **Fresh invocation lifecycle:** earned scalar survives return and supported P55
+   resource close; Restart returns ORIGINAL invocation identity and fresh progression,
+   retires stale preview/receipt, leaves exact checkpoint destination/file maps alone;
+   actual output-derived post-Restart choice succeeds. No native New Game/world claim.
+3. **Atomic recovery:** whole declared relevant before/after state/receivers/files
+   equal on one reached Restart preparation refusal; exact restoration before named
+   refusal, identical immediately next restart succeeds once to the same legitimate
+   fresh opening. Keep active-page refusal truthful if encountered. Distinguish
+   prepared-source versus pre-call/post-publication faults, and absent dimensions.
+4. **Attributable connected consumer:** finite independent declarations finalized
+   before launch; actual process argv/cwd/PID/exit; unprocessed binary pipe capture
+   with EVERY command's spans/offsets/digests including quit/EOF in the SAME physical
+   byte coordinate space as the retained files. Expected role/path populations,
+   relevant current ordered source views and actual read/command/result joins, not
+   copied matching tokens. Validate relevant nested types before access and gate
+   dependent checks. Read every supplied small control's failure details; label
+   baseline separately and require the NAMED predicate, not adjacent count/role
+   guards. No general proof framework or broad campaign. Focused checks supplement
+   the actual ordinary intended consumer and parent runs them after owner work.
 
 ## Review and boundaries
 
-Early review only on achieved outcome, materially invalidated route/scope, necessary protected-owner change or repeated equivalent failures without useful in-plan alternatives; mandatory by1921. No artificial three-start pacing. If bounded product works but a written predicate remains absent, close honestly rather than spend a proof-only extension. No relabelling C199/C173 or renaming an unresolved C200 outcome to gain starts.
+Early review only on achieved outcome, materially invalidated scope/route, required
+protected-owner change or repeated equivalent failures without useful in-plan
+alternatives; mandatory by1922. Local harness/query/source dependency repairs are
+in-plan. Do not manufacture starts. If composition works but a written predicate
+remains absent, close honestly, not a proof-only extension or renamed unresolved edge.
 
-BACKGROUND ONLY; desktop terminally paused. No Tk/game/DXWnd/focus/input/capture/native-memory/debugger/audio or renewed desktop attempt. No schema/new command/checkpoint finalizer, stock/commerce/combat/quest/native-world implementation or all-level census. Mode/STOP/pause/owner/roles/standing authorization unchanged; only operator clears STOP. PORT_ONLY; project incomplete; optimization UNMEASURED. No user-only prerequisite. UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled. Сейчас помощь пользователя не требуется.
+BACKGROUND ONLY; desktop terminally paused. No Tk/game/DXWnd/focus/input/capture/
+native-memory/debugger/audio or renewed desktop attempt. No new command/schema,
+quest/commerce/equipment/combat/native-world implementation, resource census,
+checkpoint/old-envelope finalizer or speculative defect fix. PORT_ONLY; project
+incomplete; optimization UNMEASURED. Mode/STOP/pause/owner/roles/authorization
+unchanged; only operator clears STOP. No user-only prerequisite. UA-C023-ATTACH
+optional/deferred; UA-OMO-VERSION fulfilled. Сейчас помощь пользователя не требуется.

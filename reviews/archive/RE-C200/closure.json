@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C200",
+  "final_revision": 1,
+  "recorded_utc": "2026-11-11T18:14:28.406914+00:00",
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "outcome": "Ordinal/raw result and bounded preparation-refusal parity supported PORT_ONLY; original finite byte-attribution/structural criterion4 incomplete. No proof-only extension.",
+  "baseline_iteration": 1918,
+  "review_baseline": 1918,
+  "review_budget": 3,
+  "iteration_range": [
+    1919,
+    1919
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    1919
+  ],
+  "counted_iterations": 1,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1919
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 9,
+  "durable_starts": [
+    {
+      "iteration": 1919,
+      "iteration_id": "Iteration1919",
+      "cycle_id": "RE-C200",
+      "started_utc": "2026-11-11T18:09:31.117944+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1919,
+      "iteration_id": "Iteration1919",
+      "cycle_id": "RE-C200",
+      "outcome": "completed",
+      "body_sha256": "04a1616a9ca42f33b96078d92ba011f8775648ac658e13a4676d0149e9bca5f8"
+    }
+  ],
+  "review_path": "reviews/review-RE-C200-r1.md",
+  "review_sha256": "10fa547efce0cc70fc016c45688e9c88182857400cb03118c367a5cd1e51d42e",
+  "reviewer_verification_path": "reviews/archive/RE-C200/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "50ed5f846880e21b776d89410ac22ba101411cf951ef016dc376dd4bb809c889",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C200/task-plan-r1.md",
+      "sha256": "9992344f40d9f8cefe48527df26ec9b50a93ecdfcc960fc8d6ff78cc16549a66"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C200/iteration-reports.md",
+      "sha256": "19ea7130dcb4afb90e1e08d0153b9b252ed631ab0793754715503066963b6ebf"
+    }
+  ],
+  "original_acceptance": {
+    "1": "supported at exercised close/result scope; new-page authority source/regression-supported, not a new-page canonical transition",
+    "2": "supported: output-derived ordinal closes, actual preview-derived row detail, nontrade retirement and reoffer",
+    "3": "supported for recorded33-key/receiver/source/ten-save scope and real-preview-computed pre-install fault, exact restoration and immediate identical retry",
+    "4": "partial: ZERO physical stdout span joins; LF-normalized offsets differ from CRLF stored bytes; nested/dependent/independent populations incomplete"
+  },
+  "required_factual_corrections": [
+    "Canonical report says C200 N1; final archived r1 budget is N3. Preserve its bytes; correct factual STATE only.",
+    "The durable begin at 2026-11-11T18:09:31.117944+00:00 was late. Preserve and count the single start1919; do not backdate, replace it or create another start for clerical corrections.",
+    "All TEN command/output spans including quit exist, but ZERO join physical stored stdout bytes: offsets/digests use 12878-byte LF-normalized stdout; stdout.txt is 13007 bytes with129 CRLF pairs. All ten join only after read_text newline normalization. True pre-translation raw pipe bytes were not retained by text=True/read/write_text.",
+    "The 83-byte stored stdin has ten CRLF command lines; its text-normalized command reconstruction is correct, but this is not independent original raw-pipe capture. Manifest hashes authenticate stored files, not the mismatched byte coordinate space.",
+    "Fourteen aggregate controls are one baseline plus13 mutations. ALL retained failure details were read and have no downstream KeyError/TypeError/AttributeError/IndexError. same_size_duplicate_index fails boundary1 before present roles before reaching index uniqueness; this is NOT an index/duplicate-predicate bite.",
+    "The pin control genuinely bites an independently reconstructed pin population (unlike C199), but only removes a key; no same-cardinality substitution was supplied. File-map verifier checks len10, not exact expected paths; reviewer independently found all20 maps exactly match all ten configured saves/current bytes.",
+    "Nested guards remain incomplete: manifest/spans/streams/file records/Pak descriptors and nested model values are indexed or .get-accessed without complete type checks. Later semantic checks still run after a pin/receiver prerequisite fails. Top-level structural gating is real but not exhaustive.",
+    "No source_script_read events occur. Four role names are guarded but only levels/scripts are independently joined to expected archive paths in verifier; receiver/source views are aliases in observer. Ordered Pak hashes are observed, not independently reconstructed/validated by this verifier.",
+    "Both actual read/refusal pairs2 and6 equal the complete recorded33-key model/receivers/sources/files; retry7 before equals fault6 after independently. check_state instead compares fault6 before to command5 after for its retry-labelled check; observed continuity is real, but retained assertion does not assert that exact retry-before join.",
+    "The preview fault calls real _trade_preview, restores exact original binding, then raises before install. Event witnesses real preview_present:true. This is consumed preview preparation, not corrupt archive recovery. _trade_preview callable identity is not itself a snapshot field; publish identity/profile are observed. No checkpoint consumed/written; checkpoint_path:null.",
+    "Result parity uses manifest span.output strings while stream joining uses span.raw; verifier does not join output to raw. Ordinary output genuinely supports trade/nontrade/detail/reoffer and normalized ordinal/retry/raw body equality; do not upgrade unjoined helper fields to raw-byte proof.",
+    "Reported181 focused tests/494.583s and retained verifier6/6 supplement bounded behavior. Reviewer ran only read-only source/artifact analysis and hashing, not product/tests/verifier/mutations. PORT_ONLY; no new story, purchase, stock, native actor/world or optimization claim."
+  ],
+  "successor": {
+    "cycle_id": "RE-C201",
+    "revision": 1,
+    "status": "active",
+    "type": "connected discovery-driven excursion and invocation-bound fresh Restart",
+    "global_milestone": "G4",
+    "baseline_iteration": 1919,
+    "review_baseline": 1919,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C200-r1.md"
+  },
+  "fixed_limits": "PORT_ONLY; desktop terminal pause/mode/STOP/owner/roles unchanged; parent verifies/activates and acknowledges C200 reporter before1920."
+}

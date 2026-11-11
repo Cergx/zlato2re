@@ -1,0 +1,614 @@
+{
+  "kind": "read_only_reviewer_artifact_audit",
+  "cycle": "RE-C200",
+  "pid": 25496,
+  "exit": 0,
+  "commands": [
+    {
+      "seq": 1,
+      "command": "choose 1"
+    },
+    {
+      "seq": 2,
+      "command": "trade-row 1"
+    },
+    {
+      "seq": 3,
+      "command": "open"
+    },
+    {
+      "seq": 4,
+      "command": "choose 2"
+    },
+    {
+      "seq": 5,
+      "command": "open"
+    },
+    {
+      "seq": 6,
+      "command": "choose 1"
+    },
+    {
+      "seq": 7,
+      "command": "choose 1"
+    },
+    {
+      "seq": 8,
+      "command": "open"
+    },
+    {
+      "seq": 9,
+      "command": "4293"
+    },
+    {
+      "seq": 10,
+      "command": "quit"
+    }
+  ],
+  "model_keys": [
+    "allow_journey",
+    "area_key",
+    "checkpoint_path",
+    "closed_view",
+    "committed",
+    "delivery",
+    "entry_point",
+    "hero_owner_items",
+    "invocation_identity",
+    "last_clear_header",
+    "last_reply",
+    "level",
+    "party",
+    "party_result",
+    "persons",
+    "policy_result",
+    "policy_state",
+    "presentation",
+    "publish_callable",
+    "published",
+    "quest_requests",
+    "resumed",
+    "save_counts",
+    "save_rows",
+    "script_owners",
+    "seed",
+    "session_inputs",
+    "session_values",
+    "target",
+    "text_blobs",
+    "texts",
+    "trade_preview",
+    "view"
+  ],
+  "pair_equal": {
+    "2": true,
+    "6": true
+  },
+  "retry_before_equals_fault_after": true,
+  "retry_identical_command": true,
+  "faults": [
+    {
+      "event": "trade_preview_fault",
+      "pid": 25496,
+      "candidate_kind": "placed_close",
+      "preview_present": true,
+      "restored_before_raise": true
+    }
+  ],
+  "events": {
+    "child_startup": 1,
+    "save_read": 242,
+    "command_boundary": 10,
+    "trade_preview_fault_armed": 1,
+    "trade_preview_fault": 1
+  },
+  "file_maps": [
+    {
+      "seq": 1,
+      "side": "state_before",
+      "exact_population": true
+    },
+    {
+      "seq": 1,
+      "side": "state_after",
+      "exact_population": true
+    },
+    {
+      "seq": 2,
+      "side": "state_before",
+      "exact_population": true
+    },
+    {
+      "seq": 2,
+      "side": "state_after",
+      "exact_population": true
+    },
+    {
+      "seq": 3,
+      "side": "state_before",
+      "exact_population": true
+    },
+    {
+      "seq": 3,
+      "side": "state_after",
+      "exact_population": true
+    },
+    {
+      "seq": 4,
+      "side": "state_before",
+      "exact_population": true
+    },
+    {
+      "seq": 4,
+      "side": "state_after",
+      "exact_population": true
+    },
+    {
+      "seq": 5,
+      "side": "state_before",
+      "exact_population": true
+    },
+    {
+      "seq": 5,
+      "side": "state_after",
+      "exact_population": true
+    },
+    {
+      "seq": 6,
+      "side": "state_before",
+      "exact_population": true
+    },
+    {
+      "seq": 6,
+      "side": "state_after",
+      "exact_population": true
+    },
+    {
+      "seq": 7,
+      "side": "state_before",
+      "exact_population": true
+    },
+    {
+      "seq": 7,
+      "side": "state_after",
+      "exact_population": true
+    },
+    {
+      "seq": 8,
+      "side": "state_before",
+      "exact_population": true
+    },
+    {
+      "seq": 8,
+      "side": "state_after",
+      "exact_population": true
+    },
+    {
+      "seq": 9,
+      "side": "state_before",
+      "exact_population": true
+    },
+    {
+      "seq": 9,
+      "side": "state_after",
+      "exact_population": true
+    },
+    {
+      "seq": 10,
+      "side": "state_before",
+      "exact_population": true
+    },
+    {
+      "seq": 10,
+      "side": "state_after",
+      "exact_population": true
+    }
+  ],
+  "current_pins": [
+    {
+      "path": "C:\\re\\zlato2re\\replay\\placed_terminal.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\replay\\placed_session.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\replay\\dialogue_entry.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\replay\\travel.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\replay\\pak_reader.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\replay\\script_parser.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\replay\\sef_text.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\automation\\host_paths.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1919-c200\\child.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1919-c200\\run_lifecycle.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1919-c200\\verify.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Data\\levels.pak",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Data\\scripts.pak",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Data\\sdb.pak",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Data\\items.pak",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot0.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot2.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot3.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot4.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot5.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot6.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot7.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot8.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot9.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\local\\host.json",
+      "matches": true
+    }
+  ],
+  "pin_sets_equal": true,
+  "pins_equal": true,
+  "spans": [
+    {
+      "name": "choose_trade",
+      "length": 1798,
+      "declared_bytes": 1798,
+      "raw_equal": false,
+      "digest_equal": false
+    },
+    {
+      "name": "trade_row",
+      "length": 803,
+      "declared_bytes": 803,
+      "raw_equal": false,
+      "digest_equal": false
+    },
+    {
+      "name": "reoffer_trade_closed",
+      "length": 312,
+      "declared_bytes": 312,
+      "raw_equal": false,
+      "digest_equal": false
+    },
+    {
+      "name": "choose_nontrade",
+      "length": 110,
+      "declared_bytes": 110,
+      "raw_equal": false,
+      "digest_equal": false
+    },
+    {
+      "name": "reoffer_before_fault",
+      "length": 312,
+      "declared_bytes": 312,
+      "raw_equal": false,
+      "digest_equal": false
+    },
+    {
+      "name": "choose_fault",
+      "length": 88,
+      "declared_bytes": 88,
+      "raw_equal": false,
+      "digest_equal": false
+    },
+    {
+      "name": "choose_retry",
+      "length": 1798,
+      "declared_bytes": 1798,
+      "raw_equal": false,
+      "digest_equal": false
+    },
+    {
+      "name": "reoffer_before_raw",
+      "length": 312,
+      "declared_bytes": 312,
+      "raw_equal": false,
+      "digest_equal": false
+    },
+    {
+      "name": "raw_key",
+      "length": 1774,
+      "declared_bytes": 1774,
+      "raw_equal": false,
+      "digest_equal": false
+    },
+    {
+      "name": "quit",
+      "length": 16,
+      "declared_bytes": 16,
+      "raw_equal": false,
+      "digest_equal": false
+    }
+  ],
+  "streams": {
+    "stdin.txt": {
+      "bytes": 83,
+      "sha256": "4b98b47e110ee8963c279ce79dde7303a31e2699c44306849624097c01b252b7",
+      "CRLF": 10
+    },
+    "stdout.txt": {
+      "bytes": 13007,
+      "sha256": "92a3959b872a9747241f07ea856c0fa00afcc25bd12e45510fbfb7e841ab6073",
+      "CRLF": 129
+    },
+    "stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "CRLF": 0
+    }
+  },
+  "controls": [
+    {
+      "name": "baseline_unmodified_copy",
+      "passed": 6,
+      "failures": 0,
+      "failed_details": []
+    },
+    {
+      "name": "tamper_mapping",
+      "passed": 5,
+      "failures": 1,
+      "failed_details": [
+        {
+          "check": "ordinal_raw_result_and_preview_parity",
+          "passed": false,
+          "detail": "ordinal mapping"
+        }
+      ]
+    },
+    {
+      "name": "tamper_raw_body",
+      "passed": 5,
+      "failures": 1,
+      "failed_details": [
+        {
+          "check": "ordinal_raw_result_and_preview_parity",
+          "passed": false,
+          "detail": "ordinal/raw trade body differs"
+        }
+      ]
+    },
+    {
+      "name": "tamper_nontrade_preview",
+      "passed": 5,
+      "failures": 1,
+      "failed_details": [
+        {
+          "check": "ordinal_raw_result_and_preview_parity",
+          "passed": false,
+          "detail": "nontrade leaked preview"
+        }
+      ]
+    },
+    {
+      "name": "tamper_fault_result",
+      "passed": 5,
+      "failures": 1,
+      "failed_details": [
+        {
+          "check": "ordinal_raw_result_and_preview_parity",
+          "passed": false,
+          "detail": "fault refusal"
+        }
+      ]
+    },
+    {
+      "name": "tamper_detail_record",
+      "passed": 5,
+      "failures": 1,
+      "failed_details": [
+        {
+          "check": "ordinal_raw_result_and_preview_parity",
+          "passed": false,
+          "detail": "detail record"
+        }
+      ]
+    },
+    {
+      "name": "tamper_fault_restored",
+      "passed": 5,
+      "failures": 1,
+      "failed_details": [
+        {
+          "check": "fault_retry_and_state_semantics",
+          "passed": false,
+          "detail": "fault binding"
+        }
+      ]
+    },
+    {
+      "name": "tamper_fault_state",
+      "passed": 5,
+      "failures": 1,
+      "failed_details": [
+        {
+          "check": "fault_retry_and_state_semantics",
+          "passed": false,
+          "detail": "read-only 6 changed"
+        }
+      ]
+    },
+    {
+      "name": "tamper_retry_page",
+      "passed": 5,
+      "failures": 1,
+      "failed_details": [
+        {
+          "check": "fault_retry_and_state_semantics",
+          "passed": false,
+          "detail": "retry lost preview"
+        }
+      ]
+    },
+    {
+      "name": "malformed_nested_state",
+      "passed": 0,
+      "failures": 1,
+      "failed_details": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": false,
+          "detail": "boundary 2 after.model not dict"
+        }
+      ]
+    },
+    {
+      "name": "omitted_receiver_role",
+      "passed": 0,
+      "failures": 1,
+      "failed_details": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": false,
+          "detail": "boundary 2 after roles"
+        }
+      ]
+    },
+    {
+      "name": "same_size_duplicate_index",
+      "passed": 0,
+      "failures": 1,
+      "failed_details": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": false,
+          "detail": "boundary 1 before present roles"
+        }
+      ]
+    },
+    {
+      "name": "tamper_pin_population",
+      "passed": 5,
+      "failures": 1,
+      "failed_details": [
+        {
+          "check": "independent_expected_pin_population",
+          "passed": false,
+          "detail": "pin population"
+        }
+      ]
+    },
+    {
+      "name": "tamper_span_offset",
+      "passed": 5,
+      "failures": 1,
+      "failed_details": [
+        {
+          "check": "raw_streams_and_command_offsets_join",
+          "passed": false,
+          "detail": "span raw mismatch trade_row"
+        }
+      ]
+    }
+  ],
+  "canonical_hashes": {
+    "manifest.json": "32884d71d105be247bb85d465684b4fa42da406fcf9509358d7f5e1f8d094ef2",
+    "verify.json": "af4296ee2fbf5d56fc8fa20f91acbb9956c50c5407b4196ff37839afee4bdcf2",
+    "observations.jsonl": "e3c2d32d716fcccda12084de724dcd8ccd1e58559f7da71ae2486f748cabca78",
+    "stdout.txt": "92a3959b872a9747241f07ea856c0fa00afcc25bd12e45510fbfb7e841ab6073"
+  },
+  "startup": {
+    "event": "child_startup",
+    "pid": 25496,
+    "argv": [],
+    "argv_exec": [
+      "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "C:\\re\\zlato2re\\runs\\iteration1919-c200\\child.py"
+    ],
+    "cwd": "C:\\re\\zlato2re",
+    "resolver_values": {
+      "authoritative_zlato2": "C:\\re\\zlato2game",
+      "pak_data_dir": "C:\\re\\zlato2game\\Data",
+      "saves_dir": "C:\\re\\zlato2game\\Saves"
+    }
+  },
+  "preview_first_row": {
+    "id": "MON_1_0_1",
+    "item_reference": 812,
+    "packaged_name": "Деньги",
+    "packaged_description": "Это монеты, принятые для хождения по всему миру. Являются общепринятой единицей обмена. Хорошо, когда их много…",
+    "raw_numbers": [
+      1,
+      10,
+      100,
+      500,
+      1000
+    ]
+  },
+  "normalized_stdout_bytes": 12878,
+  "normalized_spans_join": true,
+  "physical_spans_matching": 0,
+  "file_pairs_match_actual_bytes": true,
+  "ordinal_retry_raw_body_equal": true,
+  "all_control_exception_details": [],
+  "state_file_scope": {
+    "checkpoint_path": null,
+    "checkpoint_consumed": false,
+    "raw_pipe_capture": "Text-mode subprocess pipes plus write_text; unprocessed original pipe bytes not retained. Stored CRLF file is not the byte coordinate space used by spans."
+  },
+  "review_execution": "Read-only artifact/source inspection and hashing only; no product, tests, verifier or mutation execution."
+}

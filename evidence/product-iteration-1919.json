@@ -94,6 +94,22 @@
       "stdout.txt": "92a3959b872a9747241f07ea856c0fa00afcc25bd12e45510fbfb7e841ab6073"
     }
   },
+  "factual_corrections": [
+    {
+      "kind": "scope_correction",
+      "field": "observed_population.spans",
+      "as_recorded": "ten spans with raw bytes/offsets/digests",
+      "actual": "All ten offsets/raw/digests address 12,878 LF-normalized text bytes, while the stored stdout.txt is 13,007 physical CRLF bytes (129 pairs). Zero spans join the physical raw pipe; the original pipe bytes were not retained and the verifier re-encodes text, masking the mismatch.",
+      "reason": "C200 r1 review criterion4."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "independent_proof.guards",
+      "as_recorded": "complete provenance/type guards",
+      "actual": "Exact physical stream offsets, independently expected file/source-role populations and nested/dependent type guards remain incomplete. Criteria1–3 are supported at exercised scope; criterion4 is PARTIAL.",
+      "reason": "C200 r1 review criterion4."
+    }
+  ],
   "self_corrections": [
     "The durable iteration begin was recorded at 2026-11-11T18:09:31Z after substantive work had begun; this is an honest late start, not backdated.",
     "The fault is an injected OSError inside `_trade_preview` after the real preview was computed but before live installation; it is not a corrupt packaged resource.",

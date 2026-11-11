@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C200-r1-to-RE-C201",
+  "closed_cycle": "RE-C200",
+  "next_cycle": "RE-C201",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C200-r1.md",
+  "review_sha256": "10fa547efce0cc70fc016c45688e9c88182857400cb03118c367a5cd1e51d42e",
+  "next_plan_sha256": "5ce6c18ff8593a5a398576e1b4685d876dc8e81327305000d69dc05e102fca07",
+  "global_plan_sha256": "7a3fbade73e5b9921ac6519946a43d51a271e7ca6e5dc8ed2eaf2f889a693eed",
+  "user_actions_sha256": "3fd49a9f1f315360f7986844b42df69e2d206ae77a82882f57c8af3acd70a75c",
+  "reports_sha256": "a3363a7f6251c0faa80ae5e04027c1eec86aef1d66e99efec9a0ebda7cee62a8",
+  "closure_path": "reviews/archive/RE-C200/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C200/task-plan-r1.md",
+      "sha256": "9992344f40d9f8cefe48527df26ec9b50a93ecdfcc960fc8d6ff78cc16549a66"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C200/iteration-reports.md",
+      "sha256": "19ea7130dcb4afb90e1e08d0153b9b252ed631ab0793754715503066963b6ebf"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C200/closure.json",
+      "sha256": "735e7cefc31093353e2d1bd7461d733d16335770243e3f90ee99c24971f575c1"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C200/reporter-inputs.json",
+  "reporter_inputs_sha256": "42d69ee7d7f14eec9b0df60352d7bdf29627b3a2ab10ea8966a54c68ac9911c4",
+  "recorded_utc": "2026-11-11T18:19:31.472218+00:00",
+  "preserved_iterations": [
+    1919
+  ],
+  "next_iteration": 1920,
+  "review_by_iteration": 1922,
+  "parent_required": "Independently verify specialist bridge; verify-transition, align factual compact STATE/NEXT and1919 corrections, activate (NOT revise), ONE verified/acknowledged C200 reporter with fresh parent recorded_utc before1920. Receipt alone does not attest role execution."
+}
