@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "closed_cycle_reporter_inputs",
+  "cycle_id": "RE-C196",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "iteration_range": [
+    1915,
+    1915
+  ],
+  "archived_plan": "reviews/archive/RE-C196/task-plan-r1.md",
+  "archived_reports": "reviews/archive/RE-C196/iteration-reports.md",
+  "closure": "reviews/archive/RE-C196/closure.json",
+  "review": "reviews/review-RE-C196-r1.md",
+  "reviewer_verification": "reviews/archive/RE-C196/reviewer-verification-r1.json",
+  "selective_evidence": [
+    "evidence/product-iteration-1915.json"
+  ],
+  "corrections_override_evidence_claims": [
+    "run_lifecycle.py preloads both travel commands in static SCRIPT before starting child; no output extraction or input dependency on observed listing.",
+    "child.py listing_fault calls real_dep only for first entry; second call restores baseline then raises before reading its entry. Pre-call second-entry edge, not consumed second-entry read failure.",
+    "snapshot omits publish and allow_journey and records no general callable identity map; directly observed restoration covers listing binding only.",
+    "verify.validate_state_shape checks Pak key membership without requiring dict; deep model values, streams, argv and travel event nesting are not all type-guarded. Malformed type safety is source-inspected, not a newly executed control.",
+    "controls.add inspects selected detail only; independently read ALL retained failed details here and found no KeyError/TypeError/IndexError/AttributeError among the supplied cases.",
+    "print_exits builds full list before single write; empty/unavailable branches do not advertise travel.",
+    "16 aggregate controls include1 unchanged baseline and15 mutated artifacts.",
+    "Iteration1915 report body says N1, authoritative archived plan remains r1/N3.",
+    "322 save_read events include280 observer snapshot reads, not322 independent product consumer reads."
+  ],
+  "report_requirements": [
+    "Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md. Edit RESULTS_RU only; no delegation, research, implementation, STATE/plan/status edits.",
+    "One unique cycle_result for RE-C196, normally60–120 Russian words. Use fresh parent-sampled recorded_utc supplied at actual dispatch, never immutable archive time.",
+    "Say CLOSED PARTIAL, one COMPLETED1915. Product now prepares complete exits listing and prints standalone exact travel commands with metadata separate. Real held outward/action/return retained L23_alfey_povtor=3.0.",
+    "Do not claim commands were extracted/copied from output: launcher preloaded them. Late fault is after one real row, before second actual entry read; exact binding restored, refusal-only output and immediate identical exits retry equals control.",
+    "All recorded listing/read pairs equal;25 pins and raw streams join;16 controls include baseline, supplied failures exception-free but no general malformed-type proof. Full original acceptance false; PORT_ONLY, not native transport/persistence/actor admission.",
+    "Project incomplete; optimization unmeasured. Reference deciding review. C197 path-with-spaces save/load roundtrip is selected direction only, not executed; no retrospective acceptance of prior cycles."
+  ],
+  "parent_gates": "Dispatch once only after independently verified bridge and verify-transition/activate; provide fresh parent-clock recorded_utc, verify role/identity/execution/usage/nonempty result and unique complete marker, acknowledge before1916."
+}

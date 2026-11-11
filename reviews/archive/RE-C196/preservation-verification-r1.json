@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C196",
+  "recorded_utc": "2026-11-11T15:49:17.011654+00:00",
+  "final_plan_archived_verbatim": true,
+  "reports_archived_verbatim": true,
+  "global_preimage_archived_verbatim": true,
+  "archive_before_reset": true,
+  "preserved_start_ids": [
+    1915
+  ],
+  "preserved_report_ids": [
+    1915
+  ],
+  "preserved_report_outcomes": [
+    "completed"
+  ],
+  "actual_iteration_range": [
+    1915,
+    1915
+  ],
+  "active_reports_cycle": "RE-C197",
+  "active_reports_start_report_count": 0,
+  "global_changed_original_spans": [
+    [
+      "replace",
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      "replace",
+      27,
+      28,
+      27,
+      28
+    ],
+    [
+      "replace",
+      35,
+      35,
+      35,
+      35
+    ],
+    [
+      "replace",
+      37,
+      37,
+      37,
+      37
+    ],
+    [
+      "replace",
+      39,
+      39,
+      39,
+      39
+    ],
+    [
+      "replace",
+      41,
+      41,
+      41,
+      41
+    ],
+    [
+      "replace",
+      43,
+      43,
+      43,
+      43
+    ],
+    [
+      "replace",
+      110,
+      110,
+      110,
+      110
+    ]
+  ],
+  "history_operation": "hash-anchored pure prefix insertion; prior section starts after new entry",
+  "history_previous_section_suffix_sha256": "2a9c500e6b1d66eb36ad6a10f86d5b95d0c5218d9ccc0ab356d42a51df18a33c",
+  "canonical_hashes_preserved": {
+    "manifest.json": true,
+    "verify.json": true,
+    "observations.jsonl": true,
+    "stdout.txt": true,
+    "stdin.txt": true,
+    "stderr.txt": true
+  },
+  "owner_files_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "bb6260d4f6941f66cafee2300becae5f6a4bffea69149807131a958f9298e741",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "dcebf071587dcfbfed4f6631dc31493f14525dc7d0f5775a96997b6741b807b9",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "0d4feca6ddc676076ebe0a8313145dd43f04661dcae3035dc5850a8f2387e424",
+    "AUTONOMOUS_RE_REPORTS.md": "1a35e6d1a13fcd8b5a57b1f7d4d6753538806e41ca3ca132b463d196fe8f22bd",
+    "reviews/review-RE-C196-r1.md": "6f713db543cc2e7bb075771481055b4af784a6f49f389e6b4d03842a366570fa"
+  },
+  "not_edited_by_reviewer": [
+    "AUTONOMOUS_RE_STATE.md",
+    "AUTONOMOUS_RE_LOOP.md",
+    "reviews/workflow-status.json",
+    "AUTONOMOUS_RE_RESULTS_RU.md",
+    "implementation",
+    "tests",
+    "evidence",
+    "canonical/control runs"
+  ],
+  "parent_required": "Verify bridge invocation/identity/success/usage/nonempty result, verify-transition, align factual STATE/NEXT, activate, ONE C196 reporter with fresh parent-clock recorded_utc and acknowledgement before1916."
+}

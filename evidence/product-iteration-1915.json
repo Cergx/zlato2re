@@ -115,6 +115,43 @@
     "The source listing includes every current-level edge in packaged order; only the l2_1->l2_2_1 outward and l2_2_1->l2_1 return commands are actually consumed in this lifecycle.",
     "No native/map-wide availability or actor-admission claim is made; PORT_ONLY resource and parser behavior only."
   ],
+  "factual_corrections": [
+    {
+      "kind": "scope_correction",
+      "field": "held_lifecycle.outward_consumption",
+      "as_recorded": "The listed commands are consumed unchanged by the ordinary child",
+      "actual": "Both travel commands were preloaded in the fixed SCRIPT before process launch and redirected as stdin. Launcher/child do not extract a command from an observed listing; output equality proves parser compatibility and real travel, not listing-driven acquisition.",
+      "reason": "C196 r1 review criterion1."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "held_lifecycle.fault",
+      "as_recorded": "late second destination-entry read failure after first row prepared",
+      "actual": "The wrapper restores and raises BEFORE calling real_dep for the second edge: it is a late second-resolution pre-call injection after the first row's real resolution, not a failed real read of the second entry.",
+      "reason": "C196 r1 review criterion3."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "observed_population.read_pair_equality",
+      "as_recorded": "complete state object equality",
+      "actual": "Equality is over the complete RECORDED state object (31 model keys/two Pak views/ten files), not every live callable, profile or runtime dimension.",
+      "reason": "C196 r1 review criterion3."
+    },
+    {
+      "kind": "control_diagnostic_correction",
+      "field": "independent_proof.controls",
+      "as_recorded": "16/16 controls prove the guards",
+      "actual": "The 16 aggregate rows are one unmodified baseline plus15 mutations. Supplied semantic guards do not prove untested nested wrong-type guards; no KeyError/TypeError appears in every supplied failure detail, but the suite is not exhaustive type safety.",
+      "reason": "C196 r1 review criterion4."
+    },
+    {
+      "kind": "accounting_correction",
+      "field": "iteration_report header",
+      "as_recorded": "RE-C196 r1/G4/N1",
+      "actual": "The authoritative final plan is r1/N3; N1 was a stale header label. Product evidence is otherwise unchanged.",
+      "reason": "C196 r1 review accounting correction."
+    }
+  ],
   "limits": [
     "Only the exercised l2_1/l2_2_1 route is consumed; no whole-map/census claim.",
     "The injected late read failure is a bounded reachable failure at destination_entry_point, not a game-file corruption test.",

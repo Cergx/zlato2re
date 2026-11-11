@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C196",
+  "final_revision": 1,
+  "recorded_utc": "2026-11-11T15:47:37.992104+00:00",
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "outcome": "Complete-body standalone exits and real outward/action/return progression supported PORT_ONLY. Fixed preloaded commands do not prove required output-derived discovery. Recorded atomicity/retry and finite hashes improve, but original full callable/profile declaration and nested wrong-type guards remain incomplete. No proof-only extension.",
+  "baseline_iteration": 1914,
+  "review_baseline": 1914,
+  "review_budget": 3,
+  "iteration_range": [
+    1915,
+    1915
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    1915
+  ],
+  "counted_iterations": 1,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1915
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 9,
+  "durable_starts": [
+    {
+      "iteration": 1915,
+      "iteration_id": "Iteration1915",
+      "cycle_id": "RE-C196",
+      "started_utc": "2026-11-11T15:08:10.715511+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1915,
+      "iteration_id": "Iteration1915",
+      "cycle_id": "RE-C196",
+      "outcome": "completed",
+      "body_sha256": "f4822fcbfeba4262f5dd0df57c8b185d8a15a778cd2827c5a54d51fb7bfa020c"
+    }
+  ],
+  "review_path": "reviews/review-RE-C196-r1.md",
+  "review_sha256": "6f713db543cc2e7bb075771481055b4af784a6f49f389e6b4d03842a366570fa",
+  "reviewer_verification_path": "reviews/archive/RE-C196/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "652ffeeea75d593627e961dd0d57f0c95790e6a9033e97b3c4b8e2a1ddca6c08",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C196/task-plan-r1.md",
+      "sha256": "02eb206e9d9a41d913f9d4d5493d9caa11773ee267170d92f064540fe0191e20"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C196/iteration-reports.md",
+      "sha256": "98cf9096f9af2080c78ebeeb187977c05859912f5f63752ab015d4cbb43a4287"
+    }
+  ],
+  "original_acceptance": {
+    "1": "partial: standalone commands accepted but both travel inputs preloaded rather than extracted from output",
+    "2": "supported: same held real outward/action/return with retained scalar at exercised PORT_ONLY scope",
+    "3": "partial: all recorded pairs/fault-restoration/retry supported; prelaunch callable/profile declaration incomplete",
+    "4": "partial: current finite pins/raw streams/ordered Pak observations and supplied semantic controls supported; indexed wrong-type guards incomplete"
+  },
+  "required_factual_corrections": [
+    "run_lifecycle.py preloads both travel commands in static SCRIPT before starting child; no output extraction or input dependency on observed listing.",
+    "child.py listing_fault calls real_dep only for first entry; second call restores baseline then raises before reading its entry. Pre-call second-entry edge, not consumed second-entry read failure.",
+    "snapshot omits publish and allow_journey and records no general callable identity map; directly observed restoration covers listing binding only.",
+    "verify.validate_state_shape checks Pak key membership without requiring dict; deep model values, streams, argv and travel event nesting are not all type-guarded. Malformed type safety is source-inspected, not a newly executed control.",
+    "controls.add inspects selected detail only; independently read ALL retained failed details here and found no KeyError/TypeError/IndexError/AttributeError among the supplied cases.",
+    "print_exits builds full list before single write; empty/unavailable branches do not advertise travel.",
+    "16 aggregate controls include1 unchanged baseline and15 mutated artifacts.",
+    "Iteration1915 report body says N1, authoritative archived plan remains r1/N3.",
+    "322 save_read events include280 observer snapshot reads, not322 independent product consumer reads."
+  ],
+  "successor": {
+    "cycle_id": "RE-C197",
+    "revision": 1,
+    "status": "active",
+    "type": "ordinary saved-path round trip with embedded spaces",
+    "global_milestone": "G5",
+    "baseline_iteration": 1915,
+    "review_baseline": 1915,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C196-r1.md"
+  },
+  "fixed_limits": "PORT_ONLY; no native world/actor/admission/save-persistence/commerce/quest/ending claim. Desktop terminally paused. Mode/STOP/pause/owner/roles unchanged. Parent alone verifies/activates and obtains acknowledged C196 reporter before1916."
+}

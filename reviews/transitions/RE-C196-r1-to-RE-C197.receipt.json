@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C196-r1-to-RE-C197",
+  "closed_cycle": "RE-C196",
+  "next_cycle": "RE-C197",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C196-r1.md",
+  "review_sha256": "6f713db543cc2e7bb075771481055b4af784a6f49f389e6b4d03842a366570fa",
+  "next_plan_sha256": "bb6260d4f6941f66cafee2300becae5f6a4bffea69149807131a958f9298e741",
+  "global_plan_sha256": "dcebf071587dcfbfed4f6631dc31493f14525dc7d0f5775a96997b6741b807b9",
+  "user_actions_sha256": "0d4feca6ddc676076ebe0a8313145dd43f04661dcae3035dc5850a8f2387e424",
+  "reports_sha256": "1a35e6d1a13fcd8b5a57b1f7d4d6753538806e41ca3ca132b463d196fe8f22bd",
+  "closure_path": "reviews/archive/RE-C196/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C196/task-plan-r1.md",
+      "sha256": "02eb206e9d9a41d913f9d4d5493d9caa11773ee267170d92f064540fe0191e20"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C196/iteration-reports.md",
+      "sha256": "98cf9096f9af2080c78ebeeb187977c05859912f5f63752ab015d4cbb43a4287"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C196/closure.json",
+      "sha256": "d2a25f09a769d641cff4e7112663083ebb9c6dac3de97abf9d2f122ef5caec8a"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C196/reporter-inputs.json",
+  "reporter_inputs_sha256": "0e4e4e3084ec0706dc1777844d13190b0a37c994946c9775321b4d610a1a94e7",
+  "reviewer_verification_path": "reviews/archive/RE-C196/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "652ffeeea75d593627e961dd0d57f0c95790e6a9033e97b3c4b8e2a1ddca6c08",
+  "preservation_verification_path": "reviews/archive/RE-C196/preservation-verification-r1.json",
+  "preservation_verification_sha256": "e75a8d0c941ccb53ad769ffaaa9cc410c8ad02943e7f376ddf04b861b0ddcbca",
+  "successor": {
+    "cycle_id": "RE-C197",
+    "revision": 1,
+    "status": "active",
+    "type": "ordinary saved-path round trip with embedded spaces",
+    "global_milestone": "G5",
+    "baseline_iteration": 1915,
+    "review_baseline": 1915,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C196-r1.md"
+  },
+  "parent_gate": "Independently verify bridge role/definition/success/actual usage/nonempty result. Verify-transition, align compact factual STATE/NEXT to C197 r1/G5/N3 baseline/review1915 next1916/review by1918, preserve ONE COMPLETED1915 and append exact review corrections without begin/canonical rewrite; activate NOT revise. Dispatch/verify/acknowledge ONE C196 reporter with fresh parent-sampled recorded_utc before1916. No C196 finalizer or desktop attempt; mode/STOP/pause/owner/roles unchanged."
+}

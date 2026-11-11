@@ -1,3 +1,19 @@
+# Autonomous RE global plan (2026-11-11 — RE-C196 r1 terminal close; RE-C197 selected)
+
+**close_partial; acceptance_met:false;cycle_closed:true;project_complete:false.** ONE COMPLETED1915 start/report preserved verbatim; finalr1/G4/N3 baseline/review1914, cycle1/10/final interval1/3/nine ceiling starts unused. No proof-only extension, exits finalizer or retrospective C194/C195 acceptance.
+
+Product complete-body standalone exits/metadata separation and same-child outward/P72_Alfey action/return with retained L23_alfey_povtor=3.0 supported PORT_ONLY. Original group2 supported; group1 PARTIAL: both travel inputs are fixed SCRIPT literals before process launch, not output-extracted commands. Equality to printed lines proves parser compatibility/real travel, not the required discover→act dependency.
+
+AllFIVE exits andTWO inspect immediate RECORDED state pairs equal31 model keys/Pak observations/exact ten-save maps.28 maps/280 records and25 finite pins match current bytes. Ordered entry/by_name observations no longer sort. Refusal-only late listing failure restores exact binding and immediate identical retry equals control; first real entry returns, second wrapper restores/raises BEFORE real second read. Full prelaunch callable/profile declaration remains incomplete (publish/allow_journey omitted/unjustified).
+
+Raw166/10524/0B streams, actual -B/cwd/PID/exit and14 output spans join. Retained verifier8/8;16 aggregate controls include baseline +15 mutations. Independent read of EVERY supplied failure detail finds no KeyError/TypeError/IndexError/AttributeError; C195's downstream exception defect is not repeated in these cases. Full nested wrong-type guards still incomplete by source inspection, not a new executed negative.322 save events include280 snapshot reads;2793 script events not all independent product consumers. Canonical body N1 does not change finalr1/N3 accounting. Default appends scope corrections without begin/canonical rewrite.
+
+Select distinct **RE-C197 r1/G5/N3**, baseline/review1915,next1916/review by1918 after verified activation and acknowledged C196 reporter. Save consumes a whole optionally quoted pathname; Load whitespace-splits and rejects the same spaced pathname before reader. Reproduce using actual earned schema3 owner, repair only path admission, retain Windows backslashes/no-space usage, prove distinguishing ordinary Load and offered continuation. No new schema/Save As feature/generic parser, C172 finalizer or C196 proof repair.
+
+Review `reviews/review-RE-C196-r1.md`; immutable final plan/reports/global preimage/closure/reporter inputs/read-only audit `reviews/archive/RE-C196/`; ready receipt `reviews/transitions/RE-C196-r1-to-RE-C197.receipt.json` LAST. Parent alone verifies bridge/transition, aligns compact factual STATE/NEXT, activates and supplies fresh reporter recorded_utc. LOOP/status/STATE/RESULTS_RU/product/tests/evidence unchanged by strategist. Desktop terminal pause/mode/STOP/owner/roles/authorization unchanged. No user-only prerequisite; UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled. Optimization UNMEASURED.
+
+---
+
 # Autonomous RE global plan (2026-11-11 — RE-C195 r2 terminal close; RE-C196 selected)
 
 **close_partial; acceptance_met:false;cycle_closed:true;project_complete:false.** Both COMPLETED starts/reports1913–1914 preserved verbatim; finalr2/G4/N1 baseline1912/review1913, cycle2/10/final interval1/1/eight ceiling starts unused. No third instrumentation extension, renamed finalizer or retrospective prior-cycle acceptance.
