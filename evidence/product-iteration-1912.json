@@ -1,0 +1,200 @@
+{
+  "iteration": 1912,
+  "cycle_id": "RE-C194",
+  "revision": 2,
+  "kind": "held ordinary CLI travel lifecycle with full model/receiver/file preservation, one-shot destination-entry fault restoration, immediate retry arrival, independent pin population, effective resolver joins, and 10 targeted controls",
+  "recorded_utc": "2026-11-11T13:25:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1912
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [],
+    "note": "Retained verification harness and evidence only; no product code changed (reproduced zero product atomicity defects)."
+  },
+  "measured": {
+    "held_main_child": {
+      "child_pid": 24272,
+      "exit": 0,
+      "commands_count": 26,
+      "boundaries_count": 26,
+      "read_only_boundaries": 5,
+      "refusal_boundaries": 10,
+      "state_changing_transitions": 11,
+      "pins": 25,
+      "pins_stable": true,
+      "fault_and_retry_pair": {
+        "fault_command_seq": 10,
+        "fault_command": "travel L10_2 tg_exit_L10_2.scr",
+        "operation_reached": "destination_entry_point",
+        "edge": [
+          "l10_1",
+          "tg_exit_L10_2.scr",
+          "L10_2",
+          "L10_2_e_L10_1"
+        ],
+        "real_result": [
+          "L10_2_e_L10_1",
+          26,
+          277,
+          7
+        ],
+        "restored_before_raise": true,
+        "binding_is_baseline": true,
+        "refusal_raised": "PlacedSessionRefused",
+        "refusal_message": "simulated destination-entry preparation fault; restored",
+        "state_unchanged": true,
+        "retry_command_seq": 11,
+        "retry_command": "travel L10_2 tg_exit_L10_2.scr",
+        "retry_arrival": {
+          "level": "l10_2",
+          "target": [
+            26,
+            277
+          ],
+          "entry_point": "L10_2_e_L10_1"
+        },
+        "retry_consumer_received_edge": [
+          "l10_1",
+          "tg_exit_L10_2.scr",
+          "L10_2",
+          "L10_2_e_L10_1"
+        ],
+        "retry_consumer_returned": [
+          "L10_2_e_L10_1",
+          26,
+          277,
+          7
+        ]
+      },
+      "destination_speaker": {
+        "speaker": "L10.P552_Debtor",
+        "page": 1620,
+        "reply_chosen": 3285
+      },
+      "retained_state": {
+        "committed": {
+          "L12_Colonel_povtor": 1.0
+        },
+        "hero_inventory_item": {
+          "kind": 0,
+          "reference": 532,
+          "amount": 1
+        }
+      }
+    },
+    "independent_pins": {
+      "declared_count": 25,
+      "observed_count": 25,
+      "stable": true,
+      "reverified_on_disk": true
+    },
+    "effective_resolvers": {
+      "authoritative_zlato2": "C:\\re\\zlato2game",
+      "pak_data_dir": "C:\\re\\zlato2game\\Data",
+      "saves_dir": "C:\\re\\zlato2game\\Saves",
+      "archive_reads_joined": true,
+      "consumed_save_joined": true
+    },
+    "verifier": {
+      "passed": 6,
+      "failures": 0,
+      "checks": [
+        "artifact_structure_and_digests_are_guarded",
+        "independent_pin_population_and_effective_resolver_joins",
+        "destination_entry_fault_restoration_and_immediate_retry_arrival",
+        "every_travel_joins_packaged_edge_and_consumer_receipt",
+        "full_state_preservation_across_read_only_and_refusals",
+        "destination_speaker_dialogue_and_retained_progress"
+      ]
+    },
+    "controls": {
+      "total": 10,
+      "all_passed": true,
+      "canonical_byte_identical": true,
+      "cases": [
+        {
+          "name": "baseline_unmodified_copy",
+          "exit": 0,
+          "failures": 0,
+          "passed": true
+        },
+        {
+          "name": "tamper_artifact_digest",
+          "exit": 1,
+          "failed": [
+            "artifact_structure_and_digests_are_guarded"
+          ],
+          "passed": true
+        },
+        {
+          "name": "malformed_manifest_nested_type",
+          "exit": 1,
+          "failed": [
+            "artifact_structure_and_digests_are_guarded"
+          ],
+          "passed": true
+        },
+        {
+          "name": "malformed_observation_row",
+          "exit": 1,
+          "failed": [
+            "artifact_structure_and_digests_are_guarded"
+          ],
+          "passed": true
+        },
+        {
+          "name": "tamper_pin_population",
+          "exit": 1,
+          "failed": [
+            "independent_pin_population_and_effective_resolver_joins"
+          ],
+          "passed": true
+        },
+        {
+          "name": "tamper_resolver_value",
+          "exit": 1,
+          "failed": [
+            "independent_pin_population_and_effective_resolver_joins"
+          ],
+          "passed": true
+        },
+        {
+          "name": "tamper_fault_restoration",
+          "exit": 1,
+          "failed": [
+            "destination_entry_fault_restoration_and_immediate_retry_arrival"
+          ],
+          "passed": true
+        },
+        {
+          "name": "tamper_retry_edge",
+          "exit": 1,
+          "failed": [
+            "destination_entry_fault_restoration_and_immediate_retry_arrival",
+            "every_travel_joins_packaged_edge_and_consumer_receipt"
+          ],
+          "passed": true
+        },
+        {
+          "name": "tamper_boundary_preservation",
+          "exit": 1,
+          "failed": [
+            "destination_entry_fault_restoration_and_immediate_retry_arrival",
+            "full_state_preservation_across_read_only_and_refusals"
+          ],
+          "passed": true
+        },
+        {
+          "name": "tamper_speaker_reply",
+          "exit": 1,
+          "failed": [
+            "destination_speaker_dialogue_and_retained_progress"
+          ],
+          "passed": true
+        }
+      ]
+    }
+  }
+}
