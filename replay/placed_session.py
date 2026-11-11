@@ -1605,7 +1605,8 @@ class PlacedSession:
                 entry = placed_person_entry(
                     self.levels, self.scripts, self.level,
                     position=tuple(placed))
-            except (DialogueEntryError, OSError, KeyError, ValueError):
+            except DialogueEntryError:
+                # Expected unsupported placement: no supported dialogue member.
                 continue
             rows.append({
                 'position': list(entry['position']),
@@ -1629,8 +1630,12 @@ class PlacedSession:
         if self.view is not None:
             raise PlacedSessionRefused(
                 'cannot select a speaker while a page is open; dismiss it first')
-        matches = [row for row in self.speaker_rows()
-                   if str(row['person_id']) == token]
+        try:
+            rows = self.speaker_rows()
+        except (OSError, KeyError, ValueError) as exc:
+            raise PlacedSessionRefused(
+                'speaker source read failed: %s' % exc) from exc
+        matches = [row for row in rows if str(row['person_id']) == token]
         if not matches:
             raise PlacedSessionRefused(
                 'no packaged speaker with person id %s at %s'

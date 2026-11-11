@@ -14,6 +14,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, 'replay'))
 
 import placed_checkpoint  # noqa: E402
+import placed_session  # noqa: E402
 from party import HeroParty  # noqa: E402
 from placed_session import PlacedSessionRefused  # noqa: E402
 from placed_terminal import PlacedTerminalSession  # noqa: E402
@@ -3408,6 +3409,36 @@ else:
         self.assertEqual(text.count('Page 7807'), 3)
         self.assertIn('no packaged speaker with person id L0.P000_None', text)
         self.assertIn('ambiguous', text)
+
+    def test_speaker_source_failure_is_named_not_silent_absence(self):
+        session = PlacedTerminalSession(level='l2_2_1', target=(39, 18))
+        original = placed_session.placed_person_entry
+
+        def late_source(levels, scripts, level, position=None, display_name=None):
+            if position is not None and tuple(position) == (39, 18):
+                raise OSError('simulated late packaged person read')
+            return original(levels, scripts, level, position=position,
+                            display_name=display_name)
+
+        with patch.object(placed_session, 'placed_person_entry',
+                          side_effect=late_source):
+            with self.assertRaises(OSError):
+                session.speaker_rows()
+            stream = io.StringIO()
+            with self.assertRaises(OSError):
+                session.print_speakers(stream)
+            self.assertEqual(stream.getvalue(), '')
+            before = _transition_snapshot(session)
+            with self.assertRaises(PlacedSessionRefused) as caught:
+                session.select_speaker_by_id('L2_2.P72_Alfey')
+            self.assertIn('speaker source read failed', str(caught.exception))
+            self.assertNotIn('no packaged speaker', str(caught.exception))
+            self.assertEqual(_transition_snapshot(session), before)
+            code, text = _run(session, 'speakers\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertNotIn('Speakers in l2_2_1', text)
+        self.assertIn('Refused: speaker source read failed', text)
+        self.assertEqual(text.count('Refused:'), 1)
 
     def test_select_speaker_by_id_refuses_an_active_page(self):
         session = PlacedTerminalSession(level='l10_1', target=(210, 125))

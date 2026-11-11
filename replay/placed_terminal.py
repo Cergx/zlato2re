@@ -113,23 +113,24 @@ class PlacedTerminalSession(PlacedSession):
 
     def print_speakers(self, stream):
         rows = self.speaker_rows()
-        print('Speakers in %s (packaged placements; PORT_ONLY admission):'
-              % self.level, file=stream)
+        lines = ['Speakers in %s (packaged placements; PORT_ONLY admission):'
+                 % self.level]
         if not rows:
-            print('  (no packaged speaker with a supported dialogue member)',
-                  file=stream)
-            return
-        seen = {}
-        for row in rows:
-            seen[row['person_id']] = seen.get(row['person_id'], 0) + 1
-        for row in rows:
-            unique = seen[row['person_id']] == 1
-            print('  x=%d y=%d person=%s display=%s member=%s%s'
-                  % (row['position'][0], row['position'][1],
-                     row['person_id'], row['display_name'],
-                     row['dialogue_member'],
-                     ' select=speaker %s' % row['person_id'] if unique
-                     else ' (ambiguous; select by coordinates)'), file=stream)
+            lines.append('  (no packaged speaker with a supported dialogue '
+                         'member)')
+        else:
+            seen = {}
+            for row in rows:
+                seen[row['person_id']] = seen.get(row['person_id'], 0) + 1
+            for row in rows:
+                unique = seen[row['person_id']] == 1
+                lines.append('  x=%d y=%d person=%s display=%s member=%s%s'
+                             % (row['position'][0], row['position'][1],
+                                row['person_id'], row['display_name'],
+                                row['dialogue_member'],
+                                ' select=speaker %s' % row['person_id'] if unique
+                                else ' (ambiguous; select by coordinates)'))
+        stream.write('\n'.join(lines) + '\n')
 
     def print_atlas(self, stream):
         """Read-only packaged atlas: region names, separate level pins, context."""

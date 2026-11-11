@@ -1,0 +1,110 @@
+{
+  "iteration": 1918,
+  "cycle_id": "RE-C199",
+  "revision": 1,
+  "kind": "ordinary speaker discovery distinguishes source failure from unsupported absence",
+  "recorded_utc": "2026-11-11T17:35:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1918
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_session.py",
+      "replay/placed_terminal.py",
+      "tests/test_placed_terminal.py"
+    ],
+    "note": "speaker_rows now filters only expected DialogueEntryError unsupported placements and lets actual OSError/KeyError/ValueError source failures propagate. select_speaker_by_id converts a source failure into a named PlacedSessionRefused instead of a misleading no-match. print_speakers prepares the complete body before writing. No new command/resolver/schema."
+  },
+  "measured": {
+    "retained_pre_fix_reproduction": {
+      "path": "runs/iteration1918-c199/pre_fix_cli.txt",
+      "finding": "Pre-fix ordinary CLI at l2_2_1 printed a successful partial Speakers header/body while a late OSError on the supported P72 placement was silently swallowed; exact `speaker L2_2.P72_Alfey` then reported `no packaged speaker`."
+    },
+    "held_lifecycle": {
+      "path": "runs/iteration1918-c199/canonical/",
+      "pid": 23264,
+      "exit": 0,
+      "commands": 8,
+      "speaker_reads": 3,
+      "faults": 1,
+      "fault": "Second ordinary `speakers` reached a real late source failure on P72 after earlier rows were acquired; the exact placed_person_entry callable was restored before the named refusal; output was refusal-only with no header/row.",
+      "retry": "The immediately next identical `speakers` succeeded once and its complete listing equals the independent normal listing exactly.",
+      "derived_interaction": "The parent extracted `L2_2.P72_Alfey` from the observed retry output and sent `speaker L2_2.P72_Alfey`; that selected placement opened Page13762. The first offered reply 13763 produced Page13765.",
+      "streams": {
+        "stdin_bytes": 5785,
+        "stdout_bytes": 13531,
+        "stderr_bytes": 0
+      }
+    },
+    "observed_population": {
+      "model_keys": 33,
+      "receiver_roles": ["levels", "scripts"],
+      "files_per_boundary": 10,
+      "read_only_pairs": [2, 3, 4],
+      "fault_pair": "Command3 source-failure before/after state is equal; no page is opened.",
+      "source_population": "The successful listing joins the independently enumerated l2_2_1 supported placements; ambiguous placements remain non-selectable and expected unsupported placements are filtered."
+    },
+    "independent_proof": {
+      "verifier": {
+        "path": "runs/iteration1918-c199/canonical/verify.json",
+        "passed": 6,
+        "failures": 0,
+        "checks": [
+          "artifact_structure_and_digests_are_guarded",
+          "independent_pin_population_and_effective_resolver_joins",
+          "receiver_source_identities_join",
+          "observed_listing_spans_and_fault_refusal",
+          "independent_source_population_join",
+          "ordinary_selection_reply_and_state"
+        ]
+      },
+      "controls": {
+        "path": "runs/iteration1918-c199/controls/controls.json",
+        "count": 13,
+        "all_passed": true,
+        "canonical_byte_identical": true,
+        "composition": "one baseline plus 12 mutations",
+        "named": [
+          "tamper_fault_restored",
+          "tamper_fault_header",
+          "tamper_retry_listing",
+          "tamper_source_population",
+          "tamper_speaker_page",
+          "tamper_reply_page",
+          "tamper_fault_state",
+          "malformed_nested_state",
+          "omitted_receiver_role",
+          "same_size_duplicate_index",
+          "tamper_pin_population",
+          "tamper_receiver_path"
+        ]
+      },
+      "pins": "26 finite product/harness/Pak/save/host pins stable and current.",
+      "spans": "Driver records eight ordered ordinary command/output spans; retry equals normal listing; derived command and reply are present in the actual spans.",
+      "guards": "Structural checks run first; malformed/omitted/same-size controls stop dependent checks. No KeyError/TypeError appears in the supplied expected failure details."
+    },
+    "tests": {
+      "new_regression": "Speaker source failure raises/refuses by name, does not print a header or rows, and ID selection never reports misleading absence.",
+      "placed_terminal": "179/179 OK in 476.519s, including the new speaker source-failure regression."
+    },
+    "canonical_digests": {
+      "manifest.json": "c8e93bf7c76d7fd4f100afe422fd2c283c91b5717d80ad94643f607f8d58a8a2",
+      "verify.json": "6998fe73aeff4c46de7460e513e39a7a6d1464a5ba00e4a19cfaa5066d1784ac",
+      "observations.jsonl": "b084400167e4864ad1bc5f37b868e1079424e4a18fb446c86e31b252bd7c7542",
+      "stdout.txt": "acea01fe172a6340f3d24ddf5d3b20fb39ed89b7587b40001c7cb5702cb41627"
+    }
+  },
+  "self_corrections": [
+    "The source fault is an injected OSError at the P72 placed_person_entry call after earlier real acquisitions; it is not a corrupt packaged archive.",
+    "The pre-fix CLI reproduction used the retained pre-C199 modules; the current repaired path is the ordinary held lifecycle.",
+    "Only l2_2_1 supported placements and the P72 page/reply are exercised; no all-level or native admission claim."
+  ],
+  "limits": [
+    "PORT_ONLY source/listing behavior; no native actor admission, movement or world state.",
+    "The listing covers l2_2_1 only; ambiguous placements remain coordinate-only.",
+    "Desktop remains terminally paused; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}
