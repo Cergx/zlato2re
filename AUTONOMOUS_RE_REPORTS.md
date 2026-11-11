@@ -59,3 +59,16 @@ Iteration 1905 executed the RE-C193 r2 plan under terminal desktop pause without
 
 Canonical verifier passed 22/22; unit test and all 176 `test_placed_terminal` tests passed. All r2 acceptance criteria are fulfilled; the cycle is ready for early `@slow` review.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1906, "iteration_id": "Iteration1906", "cycle_id": "RE-C193", "started_utc": "2026-11-11T04:36:04.003195+00:00"} -->
+
+<!-- re-report {"iteration": 1906, "iteration_id": "Iteration1906", "cycle_id": "RE-C193", "outcome": "completed", "body_sha256": "5090e8deb7947c0dc4823b1279f14b93ac075474f4fb794ce2f87e6624b4cda1"} -->
+# Iteration 1906 Report — RE-C193 r3 Verification
+
+Iteration 1906 completes the RE-C193 r3 verification suite under `runs/iteration1906-c193/`, fully addressing all findings from the r2 review:
+
+1. **Unconfounded Structural Controls**: An unmodified copy of retained evidence (`baseline_copy`) passes all 26 verifier checks (0 failures) under independently constructed file expectations. Seven isolated structural mutations each bite exclusively on their intended named checks via the actual `verify.py` subprocess entry point, with zero confounding from path relocation.
+2. **Dedicated Contract Checks**: `missing_consumed_successor` reaches `consumed_successor_is_verified_across_all_boundaries`; `same_cardinality_wrong_path` reaches `every_boundary_matches_independent_file_expectation`; `false_return_propagation` executes through subprocess `main()` and records in `verify.json` under `named_predicate_evaluates_true_without_false_return`.
+3. **Attributable Consumption & Resolver**: `child_consumed_inputs` binds actual consumed bytes and SHA-256 digests for `slot1.sav`, `sef`, `cs`, `sdb`, and decoded phrases (`texts_digest`) to independent expectations. Startup logging verifies declared resolver keys (`ZLATO2RE_HOST_CONFIG`, `ZLATO2RE_AUTHORITATIVE_ZLATO2`, `ZLATO2RE_PAK_DATA_DIR`) are explicitly present and `None`.
+4. **Command-Scoped Publication & Ablations**: The fault check inspects the entire prompt-to-prompt output span, proving zero partial body fragments. All 10 negative mutations bite while canonical evidence remains byte-identical.
+<!-- /re-report -->
