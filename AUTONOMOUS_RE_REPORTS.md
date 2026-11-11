@@ -44,3 +44,45 @@ BACKGROUND ONLY; desktop terminally paused. Mode/STOP/pause/owner/roles/standing
 authorization unchanged; only operator clears STOP. Project incomplete;
 optimization UNMEASURED. No user-only prerequisite. UA-C023-ATTACH optional/deferred;
 UA-OMO-VERSION fulfilled. LOOP intentionally unchanged.
+
+<!-- re-start {"iteration": 1925, "iteration_id": "Iteration1925", "cycle_id": "RE-C206", "started_utc": "2026-11-11T22:27:16.785291+00:00"} -->
+
+<!-- re-report {"iteration": 1925, "iteration_id": "Iteration1925", "cycle_id": "RE-C206", "outcome": "completed", "body_sha256": "cfb684ee63db2e408988bb6cf4adfea0783120d207043398023e50a319680d2e"} -->
+# Iteration1925 — P72 reader consumes resumed progress in connected play
+
+**Cycle:** RE-C206 r1/G4/N1. **Begin:** 2026-11-11T22:27:16Z. **Outcome:** completed.
+
+## Source-bound reader
+
+`l2_2.p72_alfey.d72.age.cs` node1488 is a tag2 OR; node1492 is tag11
+`L23_alfey_povtor < 3`. Scalar0 yields page13762 (13763/13764); scalar3 yields
+page13773 (13774). Fresh actual main PID19948 saw13762. Resumed actual main
+PID26460 saw13773 from B's scalar3.
+
+## Consumers
+
+- Writer PID23200/21 earned scalar3 through offered13763/13766, travelled to P55
+  and back, earned code1/flag1 through offered4391/4443/568, saved B1470B
+  SHA`6653…8fe5`.
+- Observer PID24112/5 resumed B, executed offered13774→page13775 and offered
+  12931→close. The authored continuation writes scalar4.
+- Joined main PID26460/29 resumed B passively (scalar3/code1/flag1/entry/viewNone),
+  observed P72 page13773 and preserved scalar3, discovered L2_1 travel, ran P55
+  offered4293, read trade page1/417 rows and exact row1, discovered return,
+  changed to code0, hit C save prepublication fault over a different 75B sentinel,
+  retried to C1470B SHA`b372…1f2f`, changed code1, Load C restored code0/scalar3,
+  opened and played code0.
+- Every boundary file map includes B; resumed maps include B+C. C sentinel and
+  retry payload are observed; B unchanged.
+
+## Verification
+
+60 physical spans (21+5+5+29); 30 current pins/process; verifier7/7; controls15/15
+(1 baseline+14), canonical byte-identical; focused test13.096s; prior full185/185
+on unchanged product.
+
+P72's only continuation increments scalar to4, which schema11 cannot save; the
+joined route therefore dismisses P72 before that reply while a separate actual
+resumed main proves the continuation. PORT_ONLY; no native AI/world/commerce;
+desktop paused; optimization UNMEASURED.
+<!-- /re-report -->

@@ -1,0 +1,55 @@
+{
+  "iteration": 1925,
+  "cycle_id": "RE-C206",
+  "revision": 1,
+  "recorded_utc": "2026-11-11T23:05:00+00:00",
+  "state_integrity": {"recorded_at_iteration": 1925},
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [],
+    "note": "No product change. Existing schema11 and the production main now consume an ordinarily earned B and the authored P72 reader; the joined route composes already-implemented travel/P55/order/Save/Load/play."
+  },
+  "measured": {
+    "source_reader": {
+      "member": "scripts\\dialogs\\l2_1\\l2_2.p72_alfey.d72.age.cs",
+      "nodes": "tag2 node1488 OR; tag11 node1492 reads L23_alfey_povtor < 3; scalar0 -> page13762 (13763/13764), scalar3 -> page13773 (13774).",
+      "fresh": {"pid": 19948, "commands": 5, "page": 13762, "choices": [[1, 13763], [2, 13764]]},
+      "resumed": {"pid": 26460, "page": 13773, "choice": [1, 13774], "dismissed_without_execution_scalar": 3.0}
+    },
+    "writer": {
+      "pid": 23200, "exit": 0, "commands": 21,
+      "route": "Ordinary session route earned scalar3 via offered 13763/13766, travelled to P55 and returned, then earned code1/flag1 via offered 4391/4443/568 and saved B.",
+      "B": {"bytes": 1470, "sha256": "6653d63394b72a8f830f425c542816c3c2f215787e4614986d9f70c38a028fe5", "schema": 11, "profile": "calculated-placed-joint-scalar-order-return-v1", "committed": {"L23_alfey_povtor": 3.0}, "orders": [{"person": "L2_1.P143_Zemfira", "policy_code": 1, "state_flag": 1}]}
+    },
+    "observer": {
+      "pid": 24112, "exit": 0, "commands": 5,
+      "route": "Distinct actual main resumed B passively at scalar3/code1, selected P72 page13773, executed offered 13774 -> page13775, executed offered 12931 -> closed_without_page. Scalar became 4.0. No save."
+    },
+    "resumed": {
+      "pid": 26460, "exit": 0, "commands": 29,
+      "pre_open": "passive scalar3/Zemfira/code1-flag1/entry/resumed/viewNone",
+      "route": "P72 reader page13773 observed then dismissed preserving scalar3; output-discovered L2_1 travel; P55 page11654 and offered4293; trade-page1 rows417/21 pages and trade-row1 exact detail; output-discovered return; Zemfira offered code0; C save prepublication fault over different 75B sentinel then identical retry C1470B; offered code1; Load C restored code0/scalar3; open and offered play code0 before quit.",
+      "C": {"bytes": 1470, "sha256": "b372bd554a53442ec2a2b491fb420fde0719011f9ef0b474262a7561c2ee1f2f", "schema": 11, "committed": {"L23_alfey_povtor": 3.0}, "orders": [{"person": "L2_1.P143_Zemfira", "policy_code": 0, "state_flag": 1}]},
+      "fault": {"target_before_bytes": 75, "target_before_sha256": "d87a147d5eedfab3f09336068fa9caeea289630aa146c2ef1239182ddf81fdfc", "temporary_bytes": 1470, "temporary_sha256": "b372bd554a53442ec2a2b491fb420fde0719011f9ef0b474262a7561c2ee1f2f", "restored_before_raise": true}
+    },
+    "artifacts": {
+      "spans": "21 writer + 5 fresh + 5 observer + 29 resumed = 60 physical full command spans including quit.",
+      "files": "Every writer/fresh/observer boundary map records B plus ten saves (11); every resumed map records B+C plus ten saves (12). C sentinel and retry payload are observed at boundaries 18/19; B is unchanged at the end.",
+      "pins": "30 necessary product/harness/Pak/Saves/host paths per process; before/after equal and current.",
+      "verifier": {"path": "runs/iteration1925-c206/canonical/verify.json", "passed": 7, "failures": 0},
+      "controls": {"path": "runs/iteration1925-c206/controls/controls.json", "count": 15, "all_passed": true, "canonical_byte_identical": true, "composition": "one baseline plus fourteen mutations"},
+      "tests": {"focused": "joint profile roundtrip/change test OK in 13.096s", "prior_full": "185/185 on unchanged product at C205 commit ada1992c2"}
+    },
+    "limits": [
+      "The authored P72 continuation increments L23_alfey_povtor from 3.0 to 4.0. Existing schema11 cannot save scalar4; the joined route therefore dismisses the P72 page before executing its only reply, while a separate actual resumed main executes and closes that continuation without saving.",
+      "Only measured scalar3 and companion code0/code1 flag1 populations are persisted; no arbitrary progression engine or new checkpoint profile.",
+      "The C save fault is an injected prepublication replacement; the identical immediate same-child retry is real.",
+      "PORT_ONLY; no native party AI/world-save/commerce/combat/ending. Optimization UNMEASURED."
+    ]
+  },
+  "self_corrections": [
+    "Durable begin 2026-11-11T22:27:16Z preceded product/harness substantive work.",
+    "Initial harness attempts failed on command-name/format mistakes; no canonical artifact was claimed until the final canonical run."
+  ]
+}
