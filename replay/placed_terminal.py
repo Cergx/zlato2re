@@ -111,6 +111,32 @@ class PlacedTerminalSession(PlacedSession):
                         % (entry.name, entry.x, entry.y, entry.direction))
         stream.write('\n'.join(lines) + '\n')
 
+    def _print_reply_result(self, result, stream):
+        """One consumer completion authority for raw-key and ordinal replies."""
+        if result is None:
+            print('Closed without a page (closed_without_page); the shared '
+                  'delivery is retired.', file=stream)
+        elif result.get('kind') == 'placed_close':
+            writes = ', '.join('%s=%g' % (name, value)
+                               for name, value in
+                               (result.get('state_writes') or ()))
+            print('Closed the conversation%s.'
+                  % (('; committed ' + writes) if writes else ''),
+                  file=stream)
+            if self.trade_preview is not None:
+                # The close is already applied; a preview failure is reported
+                # after the committed close rather than refused.
+                try:
+                    self.print_trade_preview(stream, self.trade_preview)
+                except (OSError, ValueError, KeyError, TypeError) as exc:
+                    print('Trade preview failed after the close: %s' % exc,
+                          file=stream)
+        elif self.view is None:
+            print('Closed without a page (%s); the shared delivery is '
+                  'retired.' % result.get('kind'), file=stream)
+        else:
+            self._print_page(stream)
+
     def print_speakers(self, stream):
         rows = self.speaker_rows()
         lines = ['Speakers in %s (packaged placements; PORT_ONLY admission):'
@@ -886,14 +912,14 @@ class PlacedTerminalSession(PlacedSession):
                     if 0 < ordinal <= len(keys):
                         key = keys[ordinal - 1]
                 try:
-                    self.select_ordinal(token)
-                except PlacedSessionRefused as exc:
+                    result = self.select_ordinal(token)
+                except (DialogueEntryError, PlacedSessionRefused, OSError,
+                        KeyError) as exc:
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
                     continue
                 if key is not None:
                     print('Choice %s -> reply %d.' % (token, key), file=stdout)
-                if self.view is not None:
-                    self._print_page(stdout)
+                self._print_reply_result(result, stdout)
                 continue
             if folded == 'quest-requests' or folded.startswith('quest-requests '):
                 parts = command.split()
@@ -1191,34 +1217,7 @@ class PlacedTerminalSession(PlacedSession):
                     KeyError) as exc:
                 print('Refused: %s; state unchanged.' % exc, file=stdout)
                 continue
-            if result is None:
-                print('Closed without a page (closed_without_page); the shared '
-                      'delivery is retired.', file=stdout)
-            elif result.get('kind') == 'placed_close':
-                writes = ', '.join('%s=%g' % (name, value)
-                                   for name, value in
-                                   (result.get('state_writes') or ()))
-                print('Closed the conversation%s.'
-                      % (('; committed ' + writes) if writes else ''),
-                      file=stdout)
-                if self.trade_preview is not None:
-                    # The close is already applied, so a preview failure is
-                    # reported rather than refused: 'state unchanged' would be
-                    # a lie here.
-                    try:
-                        self.print_trade_preview(stdout, self.trade_preview)
-                    except (OSError, ValueError, KeyError, TypeError) as exc:
-                        print('Trade preview failed after the close: %s' % exc,
-                              file=stdout)
-            elif self.view is None:
-                # A close that is not `placed_close` (the offered nontrade
-                # reply 2661 yields `closed_without_page`) still has to say so:
-                # falling through to _print_page would print nothing at all and
-                # the user would only see the prompt change.
-                print('Closed without a page (%s); the shared delivery is '
-                      'retired.' % result.get('kind'), file=stdout)
-            else:
-                self._print_page(stdout)
+            self._print_reply_result(result, stdout)
 
 
 def main(argv=None):

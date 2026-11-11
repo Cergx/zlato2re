@@ -3281,6 +3281,49 @@ else:
         bare.run(stdin=io.StringIO('7629\nquit\n'), stdout=out)
         self.assertIn('Page 8390', out.getvalue())
 
+    def test_choose_ordinal_reports_the_same_close_and_preview_as_raw_key(self):
+        ordinal = PlacedTerminalSession(level='l2_1', target=(233, 155))
+        code, text = _run(ordinal, 'choose 1\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('Choice 1 -> reply 4293', text)
+        self.assertIn('Closed the conversation', text)
+        self.assertIn('Trade request from', text)
+        self.assertIn('page 1/', text)
+        self.assertIsNotNone(ordinal.trade_preview)
+
+        raw = PlacedTerminalSession(level='l2_1', target=(233, 155))
+        code, bare = _run(raw, '4293\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('Closed the conversation', bare)
+        self.assertIn('Trade request from', bare)
+        self.assertEqual(raw.committed, ordinal.committed)
+
+        nontrade = PlacedTerminalSession(level='l2_1', target=(233, 155))
+        _code, close_text = _run(nontrade, 'choose 2\nquit\n')
+        self.assertIn('Choice 2 -> reply 2661', close_text)
+        self.assertIn('Closed without a page (closed_without_page)', close_text)
+        self.assertIsNone(nontrade.view)
+        self.assertIsNone(nontrade.trade_preview)
+
+    def test_choose_source_failure_refuses_inside_the_held_loop(self):
+        session = PlacedTerminalSession(level='l2_1', target=(233, 155))
+        original = session.select_ordinal
+        calls = []
+
+        def fail_once(token):
+            if not calls:
+                calls.append(token)
+                raise OSError('simulated ordinal source read')
+            return original(token)
+
+        with patch.object(session, 'select_ordinal', side_effect=fail_once):
+            code, text = _run(session, 'choose 1\nchoose 2\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertIn('Refused: simulated ordinal source read; state unchanged.', text)
+        self.assertIn('Choice 2 -> reply 2661', text)
+        self.assertIn('Closed without a page (closed_without_page)', text)
+        self.assertIsNone(session.view)
+
     def test_choose_ordinal_refusals_leave_state_unchanged(self):
         control = PlacedTerminalSession(level='l10_1', target=(210, 125))
         control.run(stdin=io.StringIO('choose 2\n'), stdout=io.StringIO())
