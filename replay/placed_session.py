@@ -711,6 +711,8 @@ class PlacedSession:
     GUARDIAN_PROFILE = {'level': 'l93_4', 'target': (103, 122), 'area_key': 'RL_5'}
     OWNER_PROFILE = {'level': 'l10_1', 'target': (210, 125), 'area_key': 'RL_5'}
     P551_PROFILE = {'level': 'l10_1_4', 'target': (29, 40), 'area_key': 'RL_5'}
+    SCALAR_RETURN_PROFILE = {'level': 'l2_1', 'target': (233, 155),
+                             'area_key': 'RL_5'}
 
     def _owner_paks(self):
         if self.sdb is None:
@@ -829,9 +831,35 @@ class PlacedSession:
                 % (label, point['level'], list(point['target']), point['area_key'],
                    identity['level'], list(identity['target']), identity['area_key']))
 
+    def _scalar_return_state(self):
+        """The exact scalar-only returned P55 state; no fallback or fake owner."""
+        if self.entry_point is None:
+            return False
+        if (self.level != placed_checkpoint.SCALAR_RETURN_POINT['level']
+                or tuple(self.target) != tuple(
+                    placed_checkpoint.SCALAR_RETURN_POINT['target'])
+                or self.area_key != placed_checkpoint.SCALAR_RETURN_POINT['area_key']
+                or self.seed != placed_checkpoint.SCALAR_RETURN_POINT['seed']):
+            return False
+        if self.entry_point != placed_checkpoint.SCALAR_RETURN_ENTRY:
+            return False
+        if dict(self.committed) != placed_checkpoint.SCALAR_RETURN_COMMITTED:
+            return False
+        if self.hero_owner is not None or self.party is not None:
+            return False
+        if self.party_result is not None or self.policy_result is not None:
+            return False
+        if self.policy_state.has_orders():
+            return False
+        if self.script_owners or self.quest_requests:
+            return False
+        return True
+
     def _checkpoint_profile(self, require_owner=False):
         """Select one explicit profile; a mismatch refuses rather than guessing."""
         if self.entry_point is not None:
+            if self._scalar_return_state():
+                return 'scalar_return'
             if self.policy_state.has_orders():
                 # The bound population: authored orders carried across the
                 # packaged travel with an ABSENT owner. The roster is either
@@ -1059,7 +1087,19 @@ class PlacedSession:
         target = path or self.checkpoint_path
         if not target:
             raise PlacedSessionRefused('no checkpoint path was selected')
-        if profile == 'journey':
+        if profile == 'scalar_return':
+            identity = dict(self.identity(), entry_point=self.entry_point)
+            try:
+                blobs = self.journey_resource_blobs(identity)
+            except PlacedSessionRefused:
+                raise
+            except (DialogueEntryError, OSError, KeyError, ValueError) as exc:
+                raise PlacedSessionRefused(
+                    'scalar-return sources refused: %s' % exc) from exc
+            size = placed_checkpoint.save_scalar_return_checkpoint(
+                target, identity, self.committed, blobs, self.session_values(),
+                evaluation_digest=self.evaluation_digest())
+        elif profile == 'journey':
             items, sdb = self._owner_paks()
             identity = dict(self.identity(), entry_point=self.entry_point)
             try:
@@ -1304,6 +1344,52 @@ class PlacedSession:
             self.checkpoint_path = path
             self.resumed = True
             self.policy_result = None
+            return committed
+        if profile == placed_checkpoint.SCALAR_RETURN_PROFILE:
+            if not self.allow_journey:
+                raise PlacedSessionRefused(
+                    'this consumer cannot load a travel-aware journey checkpoint; '
+                    'use the placed terminal')
+            if self.script_owners:
+                raise PlacedSessionRefused(
+                    'the live script-person item moves are not representable by '
+                    'the scalar-return checkpoint')
+            stored = placed_checkpoint.read_scalar_return_identity(payload)
+            identity = self.reconstructed_journey_identity(stored)
+            try:
+                blobs = self.journey_resource_blobs(identity)
+            except PlacedSessionRefused:
+                raise
+            except (DialogueEntryError, OSError, KeyError, ValueError) as exc:
+                raise PlacedSessionRefused(
+                    'scalar-return source refused: %s' % exc) from exc
+            try:
+                committed = placed_checkpoint.decode_scalar_return_checkpoint(
+                    payload, identity, blobs, self.session_values(),
+                    self.evaluation_digest())
+            except placed_checkpoint.PlacedCheckpointError as exc:
+                raise PlacedSessionRefused(
+                    'scalar-return refused: %s' % exc) from exc
+            self.level = identity['level']
+            self.target = tuple(identity['target'])
+            self.entry_point = identity['entry_point']
+            self.committed = committed
+            self.hero_owner = None
+            self.script_owners = {}
+            self.party = None
+            self.party_result = None
+            self.policy_state = AllyPolicyState()
+            self.policy_result = None
+            self.quest_requests = []
+            self.checkpoint_path = path
+            self.resumed = True
+            self.closed_view = None
+            self.last_reply = None
+            self.published = None
+            self.last_clear_header = None
+            self.trade_preview = None
+            self.presentation = DialoguePresentation(None)
+            self.delivery = DialogueDelivery(self.delivery.generation, False)
             return committed
         if profile == placed_checkpoint.JOURNEY_PROFILE:
             if not self.allow_journey:

@@ -1,0 +1,132 @@
+{
+  "iteration": 1921,
+  "cycle_id": "RE-C202",
+  "revision": 1,
+  "kind": "scalar-only returned excursion checkpoint and distinct-process continuation",
+  "recorded_utc": "2026-11-11T19:49:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1921
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_checkpoint.py",
+      "replay/placed_session.py",
+      "tests/test_placed_terminal.py"
+    ],
+    "note": "New explicit schema10/profile `calculated-placed-scalar-return-closed-progress-v1` for the exact returned P55 scalar-only state. It carries explicit owner:null, party:null (unknown membership), no results/orders/requests/script moves, exact committed {L23_alfey_povtor:3.0}, exact l2_1/(233,155)/RL_5/seed12345 identity and reconstructed L2_1_e_L2_2_1 return entry. The session writer/reader profile is separate from owner/journey schemas; it never widens owner:null or creates a fake owner."
+  },
+  "measured": {
+    "pre_fix": {
+      "path": "runs/iteration1921-c202/pre_fix.txt",
+      "finding": "Pre-C202 ordinary writer reached committed L23_alfey_povtor=3.0, entry L2_1_e_L2_2_1 and ownerNone, then save refused `no earned calculated Hero owner is available to save`; no file existed."
+    },
+    "writer": {
+      "path": "runs/iteration1921-c202/canonical/writer.manifest.json",
+      "pid": 25592,
+      "exit": 0,
+      "commands": 20,
+      "stdout_bytes": 20066,
+      "stdin_bytes": 296,
+      "route": "Actual outputs drove dismiss, exits, travel L2_2_1/tg_exit_L2_2_1.scr, speakers, speaker L2_2.P72_Alfey, ordinal 1 page13762->13765 with L23_alfey_povtor=3.0, destination close, destination exits, return L2_1/tg_exit_L2_1.scr, returned speakers/P55, P55 close/preview.",
+      "save_fault": "First ordinary save armed a one-shot os.replace fault after the 1278-byte scalar document was written to a temporary file. Old target was the pre-existing 73-byte sentinel SHA 6fc4da1ea072a583caa380c9189143f8ed5b1eb4507ada11c0b62cc10c66f2f5. The fault restored the exact replace callable before raising; target/model/path/files stayed unchanged.",
+      "save_retry": "Immediately next byte-identical save published 1278 bytes SHA 62e25e95be078aa9b4a00d3526e32961a7dccb8846897a765d96ee6b90534fd1, replacing the old target.",
+      "fresh_state": "restart returned l2_1/(233,155), committed {}, entry None, fresh page11654; dismiss then ordinary Load restored scalar3, resumed true and L2_1_e_L2_2_1; page11654/offered close displayed the resource preview.",
+      "loaded_body": "The loaded choice output is the same 1824-byte source close/preview body."
+    },
+    "load_reader": {
+      "path": "runs/iteration1921-c202/canonical/load_reader.manifest.json",
+      "pid": 22720,
+      "exit": 0,
+      "commands": 6,
+      "stdout_bytes": 7928,
+      "stdin_bytes": 163,
+      "fault": "First ordinary Load passed the real strict decoder with B then restored the exact decoder and raised OSError before installation. Live fresh{} state, receivers and 11-file map stayed equal; output was named refusal only.",
+      "retry": "Immediately next byte-identical Load succeeded once, installed scalar3/entry/resumed, then open page11654 and offered close/preview."
+    },
+    "resume_reader": {
+      "path": "runs/iteration1921-c202/canonical/resume_reader.manifest.json",
+      "pid": 23420,
+      "exit": 0,
+      "commands": 2,
+      "stdout_bytes": 7513,
+      "stdin_bytes": 14,
+      "argv": "ordinary child invoked with `--resume-checkpoint <B>`",
+      "pre_open": "Passive state immediately before auto-open: l2_1/(233,155), committed {L23_alfey_povtor:3.0}, entry L2_1_e_L2_2_1, resumed true, view None.",
+      "continuation": "Auto-open published page11654 and the output-derived offered ordinal closed with the same preview body."
+    },
+    "document": {
+      "path": "runs/iteration1921-c202/canonical/writer-B.json",
+      "bytes": 1278,
+      "sha256": "62e25e95be078aa9b4a00d3526e32961a7dccb8846897a765d96ee6b90534fd1",
+      "schema": 10,
+      "profile": "calculated-placed-scalar-return-closed-progress-v1",
+      "exact_fields": "schema/profile/boundary/identity/committed/session/evaluation_sha256/resource_sha256/owner/party/party_result/policy_result/orders/quest_requests/script_owners",
+      "absence": "owner null, party null (unknown), party_result null, policy_result null, orders [], quest_requests [], script_owners {}"
+    },
+    "artifacts": {
+      "streams": "All three processes retain unprocessed binary stdin/stdout with startup plus every command span incl quit/EOF, physical offsets/lengths/SHA; stderr empty.",
+      "pins": "Each process independently pinned 27 current product/harness/Pak/Saves/host paths before launch; stable after exit.",
+      "files": "Each boundary records ten configured Saves plus the checkpoint destination; exact file-path population and current digests.",
+      "verifier": {
+        "path": "runs/iteration1921-c202/canonical/verify.json",
+        "passed": 9,
+        "failures": 0,
+        "checks": [
+          "artifact_structure_and_digests_are_guarded",
+          "physical_stream_offsets_and_digests_join",
+          "independent_expected_pin_population",
+          "strict_scalar_return_document",
+          "writer_connected_route",
+          "writer_atomic_replacement_fault_and_retry",
+          "load_reader_preinstall_decode_fault_and_retry",
+          "distinct_reader_preopen_and_continuation",
+          "document_immutable_across_readers"
+        ]
+      },
+      "controls": {
+        "path": "runs/iteration1921-c202/controls/controls.json",
+        "count": 20,
+        "all_passed": true,
+        "canonical_byte_identical": true,
+        "composition": "one baseline plus19 mutations",
+        "named": [
+          "tamper_writer_span_offset",
+          "tamper_writer_span_digest",
+          "tamper_writer_command",
+          "tamper_writer_fault_text",
+          "tamper_writer_restored",
+          "tamper_writer_old_target",
+          "tamper_writer_retry_bytes",
+          "tamper_writer_load_entry",
+          "tamper_reader_restored",
+          "tamper_reader_fault_state",
+          "tamper_reader_retry_entry",
+          "tamper_preopen_scalar",
+          "tamper_document_profile",
+          "tamper_document_owner",
+          "tamper_pin_population",
+          "duplicate_writer_index",
+          "missing_nested_model_key",
+          "tamper_discovery_text",
+          "tamper_reader_document_hash"
+        ]
+      }
+    },
+    "tests": {
+      "placed_terminal": "183/183 OK in 515.713s; the new near-miss test separately passed and preserves the old B bytes on refusal."
+    }
+  },
+  "self_corrections": [
+    "The durable begin was recorded at 2026-11-11T19:51:32Z after implementation and verification; it is disclosed as a late start, counted, and not backdated.",
+    "The writer route uses the same bounded packaged P55/P72 leads as C201, but C202's commands and ordinals were derived from actual output; no snapshot was imported."
+  ],
+  "limits": [
+    "Only the bounded l2_1/P55 returned scalar profile is represented. It is deliberately not a general arbitrary-scalar, owner, companion, order, request or movement profile.",
+    "The writer fault is an injected pre-publication os.replace failure after temporary document construction; it is not a corrupt archive or post-publication rollback claim.",
+    "The reader fault is a real decode followed by an injected OSError before installation; it is not a malformed packaged source.",
+    "PORT_ONLY calculated persistence; no native save format, purchase/stock/native world/New Game claim. Optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}

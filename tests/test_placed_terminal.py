@@ -622,6 +622,120 @@ class PlacedTerminalTest(unittest.TestCase):
             self.assertIsNone(tampered.hero_owner)
             self.assertEqual(tampered.script_owners, {})
 
+    def test_scalar_return_profile_roundtrips_the_returned_p55_without_owner(self):
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
+            path = os.path.join(directory, 'scalar-return.json')
+            writer = PlacedTerminalSession(level='l2_1', target=(233, 155))
+            writer.checkpoint_path = path
+            writer.open()
+            writer.dismiss()
+            writer.travel_to('L2_2_1', 'tg_exit_L2_2_1.scr')
+            writer.select_speaker_by_id('L2_2.P72_Alfey')
+            writer.choose(13763)
+            writer.choose(13766)
+            writer.travel_to('L2_1', 'tg_exit_L2_1.scr')
+            writer.select_speaker_by_id('L2_1.P55_Korchma_Trader1')
+            closed = writer.choose(4293)
+            self.assertEqual(closed['kind'], 'placed_close')
+            self.assertEqual(writer.committed, {'L23_alfey_povtor': 3.0})
+            self.assertIsNone(writer.hero_owner)
+            self.assertIsNone(writer.party)
+            self.assertIsNotNone(writer.trade_preview)
+            result = writer.save()
+            self.assertEqual(result['profile'], 'scalar_return')
+            saved = open(path, 'rb').read()
+            with open(path, encoding='utf-8') as stream:
+                document = json.load(stream)
+            self.assertEqual(document['schema'], 10)
+            self.assertEqual(document['profile'],
+                             'calculated-placed-scalar-return-closed-progress-v1')
+            self.assertEqual(document['committed'], {'L23_alfey_povtor': 3.0})
+            self.assertEqual(document['identity']['entry_point']['name'],
+                             'L2_1_e_L2_2_1')
+            self.assertIsNone(document['owner'])
+            self.assertIsNone(document['party'])
+            self.assertIsNone(document['party_result'])
+            self.assertIsNone(document['policy_result'])
+            self.assertEqual(document['orders'], [])
+            self.assertEqual(document['quest_requests'], [])
+            self.assertEqual(document['script_owners'], {})
+            for absent in ('view', 'closed_view', 'trade_preview', 'last_reply',
+                           'presentation', 'delivery'):
+                self.assertNotIn(absent, document)
+
+            fresh = PlacedTerminalSession(level='l2_1', target=(233, 155))
+            committed = fresh.resume(path)
+            self.assertEqual(committed, {'L23_alfey_povtor': 3.0})
+            self.assertEqual(fresh.level, 'l2_1')
+            self.assertEqual(tuple(fresh.target), (233, 155))
+            self.assertEqual(fresh.entry_point['name'], 'L2_1_e_L2_2_1')
+            self.assertIsNone(fresh.hero_owner)
+            self.assertIsNone(fresh.party)
+            self.assertIsNone(fresh.closed_view)
+            self.assertIsNone(fresh.trade_preview)
+            self.assertTrue(fresh.resumed)
+            self.assertEqual(open(path, 'rb').read(), saved)
+            page = fresh.open()
+            self.assertEqual(page['phrase_key'], 11654)
+            fresh.choose(4293)
+            self.assertEqual(fresh.committed, {'L23_alfey_povtor': 3.0})
+            self.assertIsNotNone(fresh.trade_preview)
+
+    def test_scalar_return_profile_refuses_near_miss_and_tampered_documents(self):
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
+            path = os.path.join(directory, 'scalar-return.json')
+            writer = PlacedTerminalSession(level='l2_1', target=(233, 155))
+            writer.checkpoint_path = path
+            writer.open()
+            writer.dismiss()
+            writer.travel_to('L2_2_1', 'tg_exit_L2_2_1.scr')
+            writer.select_speaker_by_id('L2_2.P72_Alfey')
+            writer.choose(13763)
+            writer.choose(13766)
+            writer.travel_to('L2_1', 'tg_exit_L2_1.scr')
+            writer.select_speaker_by_id('L2_1.P55_Korchma_Trader1')
+            writer.choose(4293)
+            writer.committed['extra_scalar'] = 1.0
+            with self.assertRaises(PlacedSessionRefused):
+                writer.save()
+            self.assertFalse(os.path.exists(path))
+            writer.committed = {'L23_alfey_povtor': 3.0}
+            writer.save()
+            saved_bytes = open(path, 'rb').read()
+            writer.committed['extra_scalar'] = 1.0
+            with self.assertRaises(PlacedSessionRefused):
+                writer.save()
+            self.assertEqual(open(path, 'rb').read(), saved_bytes)
+            writer.committed = {'L23_alfey_povtor': 3.0}
+            with open(path, encoding='utf-8') as stream:
+                saved_document = json.load(stream)
+            for field, value in (
+                    ('owner', {}),
+                    ('party', []),
+                    ('party_result', 0.0),
+                    ('policy_result', 0.0),
+                    ('orders', [{'person': 'x', 'policy_code': 1,
+                                 'state_flag': None}]),
+                    ('quest_requests', [{'command_id': 1}]),
+                    ('script_owners', {'x': {'item': 1}})):
+                document = dict(saved_document)
+                document[field] = value
+                with open(path, 'w', encoding='utf-8') as stream:
+                    json.dump(document, stream, sort_keys=True)
+                reader = PlacedTerminalSession(level='l2_1', target=(233, 155))
+                with self.assertRaises(PlacedSessionRefused) as caught:
+                    reader.resume(path)
+                self.assertIn('scalar-return', str(caught.exception))
+                self.assertEqual(reader.committed, {})
+                self.assertIsNone(reader.entry_point)
+                self.assertFalse(reader.resumed)
+            document = dict(saved_document)
+            document['committed'] = {'L23_alfey_povtor': 4.0}
+            with open(path, 'w', encoding='utf-8') as stream:
+                json.dump(document, stream, sort_keys=True)
+            with self.assertRaises(PlacedSessionRefused):
+                PlacedTerminalSession(level='l2_1', target=(233, 155)).resume(path)
+
     def test_journey_identity_must_match_the_reconstructed_packaged_route(self):
         import placed_checkpoint
 

@@ -42,3 +42,56 @@ authorization unchanged; only operator clears STOP. PORT_ONLY; project incomplet
 optimization UNMEASURED. No user-only prerequisite. UA-C023-ATTACH optional/deferred;
 UA-OMO-VERSION fulfilled. Parent alone aligns factual STATE/NEXT and reporting;
 reviewer did not modify STATE/status/RESULTS_RU/product/tests/evidence or run experiments.
+
+<!-- re-start {"iteration": 1921, "iteration_id": "Iteration1921", "cycle_id": "RE-C202", "started_utc": "2026-11-11T19:51:32.191659+00:00"} -->
+
+<!-- re-report {"iteration": 1921, "iteration_id": "Iteration1921", "cycle_id": "RE-C202", "outcome": "completed", "body_sha256": "b6ff42e255214b06cec6f4fe453bcfb07e346be2ec0556222263f42f1621496f"} -->
+# Iteration1921 — scalar-only returned excursion checkpoint
+
+**Cycle:** RE-C202 r1/G5/N1. **Begin:** late-disclosed 2026-11-11T19:51:32Z
+after implementation/verification; counted, not backdated. **Outcome:** completed.
+
+## Product
+
+New explicit schema10/profile
+`calculated-placed-scalar-return-closed-progress-v1` for exactly the returned P55
+scalar-only state. It records owner:null, party:null (unknown membership), no
+party/policy result, no orders/requests/script-owner moves, exact committed
+`{L23_alfey_povtor:3.0}`, and exact l2_1/(233,155)/RL_5/seed12345 identity with
+the reconstructed `L2_1_e_L2_2_1` return entry. It is a separate strict
+writer/reader/session profile, not owner-schema widening or a fake owner.
+
+Pre-C202 ordinary writer reached the same committed/entry/ownerNone but save
+refused `no earned calculated Hero owner is available to save` with no file.
+
+## Consumer proof
+
+- Writer PID25592/exit0/20 commands: actual exits/speakers/ordinals earned scalar
+  3.0, returned to P55, displayed the real resource preview. First save hit a
+  one-shot pre-publication `os.replace` fault after the 1278-byte temporary
+  document existed; old 73-byte sentinel SHA
+  `6fc4da1e…2f5` stayed intact and state/files were unchanged. Immediately
+  identical save published B (1278B SHA `62e25e95…4fd1`).
+- Writer restarted to fresh l2_1/(233,155)/committed{}, dismissed, ordinary Load
+  restored scalar3/entry/resumed; open page11654 and offered close reproduced the
+  1824-byte source preview body.
+- Load reader PID22720/6 commands: real strict decode of B returned scalar3, then
+  exact decoder restored and OSError raised before installation; fresh{} state,
+  receivers and 11-file map stayed equal. Immediately identical Load succeeded,
+  installed scalar/entry, then open/offered close.
+- Distinct CLI reader PID23420 invoked with `--resume-checkpoint B`; passive state
+  before auto-open had scalar3, entry, resumed true, view None; auto-open page11654
+  and the offered close succeeded. B bytes stayed immutable.
+
+## Checks
+
+Three physical binary pipes (20+6+2 spans incl quit/EOF), 27 pins each, 11 files
+per boundary, exact role/path populations, deep nested type gates. Verifier9/9;
+controls20/20 (1 baseline+19 mutations), canonical byte-identical; tests183/183
+in515.713s, plus focused near-miss test preserving old B bytes.
+
+PORT_ONLY calculated persistence. Faults are injected pre-publication writer
+replacement and decode-then-preinstall reader edges, not corrupt archives or
+rollback claims. No native save/commerce/world/New Game. Desktop paused;
+optimization UNMEASURED.
+<!-- /re-report -->

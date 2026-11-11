@@ -34,6 +34,15 @@ COMPANION_PROFILE = 'companion'
 JOURNEY_PROFILE = 'calculated-placed-hero-journey-closed-progress-v1'
 P551_REQUEST_SCHEMA = 9
 P551_REQUEST_PROFILE = 'calculated-placed-p551-request-closed-progress-v1'
+SCALAR_RETURN_SCHEMA = 10
+SCALAR_RETURN_PROFILE = 'calculated-placed-scalar-return-closed-progress-v1'
+SCALAR_RETURN_POINT = {'level': 'l2_1', 'target': [233, 155],
+                       'area_key': 'RL_5', 'seed': 12345}
+SCALAR_RETURN_ENTRY = {
+    'name': 'L2_1_e_L2_2_1', 'x': 49, 'y': 83, 'direction': 5,
+    'source_level': 'l2_2_1', 'script_name': 'tg_exit_L2_1.scr',
+    'target_level': 'L2_1'}
+SCALAR_RETURN_COMMITTED = {'L23_alfey_povtor': 3.0}
 P551_COMMITTED = {'L11_Turbern_Capital_n3_GetMoney': 1.0}
 P551_REQUESTS = (
     {'command_id': RS_QUEST_ENABLE, 'reference': 'L10_money',
@@ -1108,6 +1117,135 @@ def decode_ordered_journey_checkpoint(payload, expected_identity, admitted_membe
     return committed, orders
 
 
+def _scalar_return_committed_block(committed):
+    """The exact authored returned scalar; no arbitrary/no-owner widening."""
+    if not isinstance(committed, dict):
+        raise PlacedCheckpointError('scalar-return committed overrides must be an object')
+    if set(committed) != set(SCALAR_RETURN_COMMITTED):
+        raise PlacedCheckpointError(
+            'scalar-return committed overrides are not the authored state')
+    for name, value in committed.items():
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise PlacedCheckpointError(
+                'scalar-return override %r is not a number' % name)
+        if float(value) != SCALAR_RETURN_COMMITTED[name]:
+            raise PlacedCheckpointError(
+                'scalar-return committed overrides are not the authored state')
+    return {name: float(value) for name, value in committed.items()}
+
+
+def _scalar_return_identity_block(identity):
+    block = _journey_identity_block(identity)
+    expected = dict(SCALAR_RETURN_POINT)
+    expected['entry_point'] = dict(SCALAR_RETURN_ENTRY)
+    if block != expected:
+        raise PlacedCheckpointError(
+            'scalar-return identity is not the bounded returned P55 context')
+    return block
+
+
+def read_scalar_return_identity(payload):
+    """Structural read of the scalar-return identity; no resource comparison."""
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'committed',
+                     'session', 'evaluation_sha256', 'resource_sha256',
+                     'owner', 'party', 'party_result', 'policy_result',
+                     'orders', 'quest_requests', 'script_owners'),
+          'checkpoint')
+    if document['schema'] != SCALAR_RETURN_SCHEMA:
+        raise PlacedCheckpointError('checkpoint schema %r is not supported'
+                                    % document['schema'])
+    if document['profile'] != SCALAR_RETURN_PROFILE:
+        raise PlacedCheckpointError('checkpoint profile %r is not supported'
+                                    % document['profile'])
+    if document['boundary'] != 'closed':
+        raise PlacedCheckpointError('checkpoint boundary %r is not supported'
+                                    % document['boundary'])
+    return _journey_identity_block(document['identity'])
+
+
+def encode_scalar_return_checkpoint(identity, committed, resource_blobs,
+                                    session_values, evaluation_digest):
+    document = {
+        'schema': SCALAR_RETURN_SCHEMA,
+        'profile': SCALAR_RETURN_PROFILE,
+        'boundary': 'closed',
+        'identity': _scalar_return_identity_block(identity),
+        'committed': _scalar_return_committed_block(committed),
+        'session': _session_block(session_values),
+        'evaluation_sha256': _digest(evaluation_digest),
+        'resource_sha256': resource_fingerprints(resource_blobs),
+        'owner': None,
+        'party': None,
+        'party_result': None,
+        'policy_result': None,
+        'orders': [],
+        'quest_requests': [],
+        'script_owners': {},
+    }
+    return json.dumps(document, sort_keys=True,
+                      ensure_ascii=False).encode('utf-8')
+
+
+def decode_scalar_return_checkpoint(payload, expected_identity, resource_blobs,
+                                    expected_session, evaluation_digest):
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'committed',
+                     'session', 'evaluation_sha256', 'resource_sha256',
+                     'owner', 'party', 'party_result', 'policy_result',
+                     'orders', 'quest_requests', 'script_owners'),
+          'checkpoint')
+    if document['schema'] != SCALAR_RETURN_SCHEMA:
+        raise PlacedCheckpointError('checkpoint schema %r is not supported'
+                                    % document['schema'])
+    if document['profile'] != SCALAR_RETURN_PROFILE:
+        raise PlacedCheckpointError('checkpoint profile %r is not supported'
+                                    % document['profile'])
+    if document['boundary'] != 'closed':
+        raise PlacedCheckpointError('checkpoint boundary %r is not supported'
+                                    % document['boundary'])
+    if document['identity'] != _scalar_return_identity_block(expected_identity):
+        raise PlacedCheckpointError(
+            'checkpoint scalar-return identity does not match the reconstructed route')
+    if document['evaluation_sha256'] != _digest(evaluation_digest):
+        raise PlacedCheckpointError(
+            'checkpoint evaluation snapshot does not match the configured packaged grants')
+    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+        raise PlacedCheckpointError(
+            'checkpoint resource identity does not match the configured sources')
+    stored_session = _session_block(document['session'])
+    expected_block = _session_block(expected_session)
+    for key in _SESSION_KEYS:
+        left, right = stored_session[key], expected_block[key]
+        if isinstance(left, dict) or isinstance(right, dict):
+            if left != right:
+                raise PlacedCheckpointError(
+                    'checkpoint session %r does not match this session' % key)
+        elif not _same_number(left, right):
+            raise PlacedCheckpointError(
+                'checkpoint session %r does not match this session' % key)
+    committed = _scalar_return_committed_block(document['committed'])
+    if document['owner'] is not None:
+        raise PlacedCheckpointError(
+            'the scalar-return checkpoint must record owner absence')
+    if document['party'] is not None:
+        raise PlacedCheckpointError(
+            'the scalar-return checkpoint must record unknown membership')
+    if document['party_result'] is not None or document['policy_result'] is not None:
+        raise PlacedCheckpointError(
+            'the scalar-return checkpoint cannot carry a party/policy result')
+    if document['orders'] != []:
+        raise PlacedCheckpointError(
+            'the scalar-return checkpoint cannot carry stored ally orders')
+    if document['quest_requests'] != []:
+        raise PlacedCheckpointError(
+            'the scalar-return checkpoint cannot carry quest requests')
+    if document['script_owners'] != {}:
+        raise PlacedCheckpointError(
+            'the scalar-return checkpoint cannot carry script-person item moves')
+    return committed
+
+
 def encode_journey_checkpoint(identity, committed, owner, resource_blobs,
                               session_values, evaluation_digest, items_pak, sdb_pak,
                               script_owners=None):
@@ -1257,6 +1395,31 @@ def save_ordered_journey_checkpoint(path, identity, committed, resource_blobs,
     directory = os.path.dirname(os.path.abspath(path))
     os.makedirs(directory, exist_ok=True)
     fd, temporary = tempfile.mkstemp(prefix='.placed-ordered-journey-checkpoint-',
+                                     suffix='.tmp', dir=directory)
+    try:
+        with os.fdopen(fd, 'wb') as stream:
+            stream.write(payload)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    except BaseException:
+        try:
+            os.unlink(temporary)
+        except FileNotFoundError:
+            pass
+        raise
+    return len(payload)
+
+
+def save_scalar_return_checkpoint(path, identity, committed, resource_blobs,
+                                  session_values, evaluation_digest):
+    """Write the bounded scalar-return profile atomically."""
+    path = resolve_path(path)
+    payload = encode_scalar_return_checkpoint(
+        identity, committed, resource_blobs, session_values, evaluation_digest)
+    directory = os.path.dirname(os.path.abspath(path))
+    os.makedirs(directory, exist_ok=True)
+    fd, temporary = tempfile.mkstemp(prefix='.placed-scalar-return-checkpoint-',
                                      suffix='.tmp', dir=directory)
     try:
         with os.fdopen(fd, 'wb') as stream:
