@@ -299,6 +299,17 @@ Iteration1419 C093 attempt6 returned harness PASS, but its center-only row check
 
 ### Calculated placed Hero-owner checkpoint (PORT_ONLY)
 
+With `--walk` (only l10_1) the same terminal starts at the declared
+PORT_ONLY outside-reach player position with no page: `status` prints player
+pixel/cell and the nearest packaged speaker, `walk <dx> <dy>` performs one
+bounded `scene_render.Player` step over the decoded level frame/void mask, and
+`open` resolves only the nearest speaker within the shared 6-cell rule. Remote
+`speaker` selection and `travel` refuse in this mode. `save`/`load` additionally
+require the closed l10_1 commander context within reach; `restart` returns to
+the outside start without publishing a page and without touching the checkpoint
+file. Player coordinates are a PORT_ONLY debug mover, not native collision,
+pathfinding or actor admission; schema-3 restore does not rewind player XY.
+
 `python -m replay.placed_terminal --level l10_1 --x 210 --y 125` can explicitly
 save the earned calculated Hero owner at a closed/dismissed boundary with
 `--checkpoint-path` (and `save`). The document is the port's own

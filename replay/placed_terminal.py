@@ -14,6 +14,7 @@ Commands (see `help` in the session):
     <row number>      select that authored reply
     inspect           the live session, committed overrides and publication
     dismiss           close the current page without answering
+    walk/status       opt-in --walk l10_1 debug movement and nearest readout
     open              re-open the target (source-derived reentry)
     help / quit       help, or close the session (EOF also exits cleanly)
 """
@@ -863,9 +864,98 @@ class PlacedTerminalSession(PlacedSession):
               'explicit/default invocation, and an in-session load never '
               'rebases it.', file=stream)
         print('Dismiss closes the open page; open re-evaluates the target from '
-              'the packaged source.', file=stream)
+              'the packaged source. With --walk (l10_1 only) the session starts '
+              'outside reach with no page; walk <dx> <dy> performs one bounded '
+              'PORT_ONLY Player step, status prints player cell/nearest, and open '
+              'resolves only the nearest packaged speaker from live player XY. '
+              'Remote speaker selection and travel refuse in walk mode; save/load '
+              'require the closed commander context within reach; restart returns '
+              'to the declared outside start without opening a page.', file=stream)
 
     # -- loop --------------------------------------------------------------
+    # -- opt-in PORT_ONLY walking mode ------------------------------------
+    COMMANDER = (210, 125)
+
+    def walk_enable(self):
+        """Attach one bounded debug mover at the declared outside-reach start."""
+        if self.level.casefold() != 'l10_1':
+            raise PlacedSessionRefused(
+                'walk mode currently supports only l10_1, not %s' % self.level)
+        from scene_render import Player, PERSON_UNIT, load_scene
+        from interaction import REACH
+        if getattr(self, 'walk_mode', False):
+            raise PlacedSessionRefused('walk mode is already enabled')
+        scene = load_scene(self.levels, 'l10_1', self.levels, self.scripts, None)
+        steps = (REACH + 24) // Player.STEP
+        x = self.COMMANDER[0] * PERSON_UNIT[0] - steps * Player.STEP
+        y = self.COMMANDER[1] * PERSON_UNIT[1]
+        self.walk_scene = scene
+        self.walker = Player(scene, x, y)
+        self.walk_start = (x, y)
+        self.walk_mode = True
+        return self.walk_status()
+
+    def walk_nearest(self):
+        from placed_dialogue import nearest_placed_person
+        from sef_text import level_inhabitants
+        rows = level_inhabitants(self.levels, self.level)
+        cell = (self.walker.x // 12, self.walker.y // 9)
+        return cell, nearest_placed_person(rows, cell, max_distance=6)
+
+    def walk_status(self):
+        cell, row = self.walk_nearest()
+        if row is None:
+            return ('Walker: x=%d y=%d cell=%d,%d blocked=%s nearest=none'
+                    % (self.walker.x, self.walker.y, cell[0], cell[1],
+                       self.walker.blocked(self.walker.x, self.walker.y)))
+        distance = max(abs(row[1][0] - cell[0]), abs(row[1][1] - cell[1]))
+        return ('Walker: x=%d y=%d cell=%d,%d blocked=%s nearest=%s@%d,%d '
+                'distance=%d'
+                % (self.walker.x, self.walker.y, cell[0], cell[1],
+                   self.walker.blocked(self.walker.x, self.walker.y),
+                   row[0], row[1][0], row[1][1], distance))
+
+    def walk_step(self, dx, dy):
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot walk while a page is open; dismiss it first')
+        if dx not in (-1, 0, 1) or dy not in (-1, 0, 1) or (dx == 0 and dy == 0):
+            raise PlacedSessionRefused('walk needs dx/dy in -1,0,1 and a direction')
+        moved = self.walker.step(dx, dy)
+        if not moved:
+            raise PlacedSessionRefused(
+                'step outside the decoded level void or frame; position unchanged')
+        return self.walk_status()
+
+    def walk_open(self):
+        if self.view is not None:
+            raise PlacedSessionRefused('a page is already open')
+        cell, row = self.walk_nearest()
+        if row is None:
+            raise PlacedSessionRefused(
+                'no packaged speaker within 6 cells of player %d,%d'
+                % cell)
+        return self.select_speaker(*row[1])
+
+    def walk_require_commander(self, operation):
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot %s while a page is open; dismiss it first' % operation)
+        cell, row = self.walk_nearest()
+        if row is None or tuple(row[1]) != self.COMMANDER:
+            raise PlacedSessionRefused(
+                '%s requires the l10_1 commander within reach; nearest is %s'
+                % (operation, 'none' if row is None else row[0]))
+        return row
+
+    def walk_restart(self):
+        if self.view is not None:
+            raise PlacedSessionRefused(
+                'cannot restart while a page is open; dismiss it first')
+        fresh = self.restart(open_page=False)
+        self.walker.x, self.walker.y = self.walk_start
+        return self.walk_status()
+
     def run(self, stdin=None, stdout=None):
         stdin = sys.stdin if stdin is None else stdin
         stdout = sys.stdout if stdout is None else stdout
@@ -874,12 +964,18 @@ class PlacedTerminalSession(PlacedSession):
               % (sys.argv, os.getpid(), self.level, list(self.target),
                  self.seed), file=stdout)
         self.print_help(stdout)
-        # Ordinary start: open the target's page straight away.
-        try:
-            opened = self.open()
-        except (DialogueEntryError, PlacedSessionRefused, OSError, KeyError) as exc:
-            print('Refused: %s; state unchanged.' % exc, file=stdout)
+        # Ordinary start: open the target's page straight away. Walk mode
+        # deliberately starts with no page; interaction is proximity-derived.
+        if getattr(self, 'walk_mode', False):
+            print(self.walk_status(), file=stdout)
             opened = None
+            self._print_walk_opened = False
+        else:
+            try:
+                opened = self.open()
+            except (DialogueEntryError, PlacedSessionRefused, OSError, KeyError) as exc:
+                print('Refused: %s; state unchanged.' % exc, file=stdout)
+                opened = None
         if opened is not None and self.view is not None:
             self._print_page(stdout)
         elif opened is not None:
@@ -967,6 +1063,8 @@ class PlacedTerminalSession(PlacedSession):
                               file=stdout)
                         continue
                 try:
+                    if getattr(self, 'walk_mode', False):
+                        self.walk_require_commander('save')
                     saved = self.save(target)
                 except (PlacedSessionRefused, placed_checkpoint.PlacedCheckpointError,
                         OSError, ValueError) as exc:
@@ -988,6 +1086,8 @@ class PlacedTerminalSession(PlacedSession):
                           file=stdout)
                     continue
                 try:
+                    if getattr(self, 'walk_mode', False):
+                        self.walk_require_commander('load')
                     committed = self.resume(path)
                 except (OSError, ValueError, PlacedSessionRefused,
                         placed_checkpoint.PlacedCheckpointError) as exc:
@@ -1000,14 +1100,20 @@ class PlacedTerminalSession(PlacedSession):
                 continue
             if folded == 'restart':
                 try:
-                    outcome = self.restart()
+                    outcome = (self.walk_restart() if getattr(self, 'walk_mode', False)
+                               else self.restart())
                 except (DialogueEntryError, OSError, KeyError, ValueError) as exc:
                     print('Refused: restart source read failed: %s; state unchanged.'
                           % exc, file=stdout)
                 except PlacedSessionRefused as exc:
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
                 else:
-                    if self.view is not None:
+                    if getattr(self, 'walk_mode', False):
+                        print('Restarted at the declared outside walk start; no page '
+                              'was published (checkpoint file untouched).',
+                              file=stdout)
+                        print(outcome, file=stdout)
+                    elif self.view is not None:
                         print('Restarted at %s %s (fresh PORT_ONLY progress; the '
                               'checkpoint file is untouched).'
                               % (self.level, self.target), file=stdout)
@@ -1026,6 +1132,10 @@ class PlacedTerminalSession(PlacedSession):
                           % exc, file=stdout)
                 continue
             if folded == 'travel' or folded.startswith('travel '):
+                if getattr(self, 'walk_mode', False):
+                    print('Refused: walk mode supports only l10_1 and does not '
+                          'travel; state unchanged.', file=stdout)
+                    continue
                 parts = command.split()
                 if len(parts) not in (2, 3):
                     print('Refused: use travel <target-level> [<script-name>]; '
@@ -1053,6 +1163,11 @@ class PlacedTerminalSession(PlacedSession):
                           % exc, file=stdout)
                 continue
             if folded == 'speaker' or folded.startswith('speaker '):
+                if getattr(self, 'walk_mode', False):
+                    print('Refused: walk mode resolves the nearest packaged speaker '
+                          'from player position; remote speaker selection is '
+                          'disabled; state unchanged.', file=stdout)
+                    continue
                 try:
                     self.select_speaker_tokens(command.split()[1:])
                 except PlacedSessionRefused as exc:
@@ -1182,6 +1297,32 @@ class PlacedTerminalSession(PlacedSession):
                     print('Refused: party readout failed: %s; state unchanged.'
                           % exc, file=stdout)
                 continue
+            if folded == 'walk' or folded.startswith('walk '):
+                if not getattr(self, 'walk_mode', False):
+                    print('Refused: walk is available only with --walk; state unchanged.',
+                          file=stdout)
+                    continue
+                parts = command.split()
+                try:
+                    dx, dy = int(parts[1], 10), int(parts[2], 10)
+                except (IndexError, ValueError):
+                    print('Refused: use walk <dx> <dy> with -1,0,1; state unchanged.',
+                          file=stdout)
+                    continue
+                try:
+                    status = self.walk_step(dx, dy)
+                except PlacedSessionRefused as exc:
+                    print('Refused: %s; state unchanged.' % exc, file=stdout)
+                else:
+                    print(status, file=stdout)
+                continue
+            if folded == 'status':
+                if not getattr(self, 'walk_mode', False):
+                    print('Refused: status walker is available only with --walk; '
+                          'state unchanged.', file=stdout)
+                    continue
+                print(self.walk_status(), file=stdout)
+                continue
             if folded == 'inspect':
                 self.print_inspect(stdout)
                 continue
@@ -1195,7 +1336,8 @@ class PlacedTerminalSession(PlacedSession):
                 continue
             if folded == 'open':
                 try:
-                    opened = self.open()
+                    opened = (self.walk_open() if getattr(self, 'walk_mode', False)
+                              else self.open())
                 except (DialogueEntryError, PlacedSessionRefused, OSError,
                         KeyError) as exc:
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
@@ -1240,6 +1382,8 @@ def main(argv=None):
                         help='optional project-local scripts.pak for fault injection')
     parser.add_argument('--resume-checkpoint', default=None,
                         help='consume this checkpoint before publishing any page')
+    parser.add_argument('--walk', action='store_true',
+                        help='opt-in PORT_ONLY l10_1 walking/proximity mode')
     args = parser.parse_args(argv)
     explicit_context = any(
         value is not None for value in
@@ -1270,6 +1414,13 @@ def main(argv=None):
             # An omitted-context checkpoint-only launch establishes its fresh
             # invocation from the strict resumed placement, before auto-open.
             session.adopt_resumed_invocation()
+    if args.walk:
+        try:
+            session.walk_enable()
+        except (PlacedSessionRefused, DialogueEntryError, OSError, KeyError,
+                ValueError) as exc:
+            print('Placed terminal refused walk mode: %s' % exc, file=sys.stderr)
+            return 2
     return session.run()
 
 

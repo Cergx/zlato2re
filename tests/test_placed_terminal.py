@@ -106,6 +106,41 @@ def _raw_ally_page(phrase_key):
 
 
 class PlacedTerminalTest(unittest.TestCase):
+    def test_walk_mode_is_opt_in_proximity_gated_and_restart_is_page_free(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        session.walk_enable()
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as td:
+            checkpoint = os.path.join(td, 'walk-a.json')
+            steps = '\n'.join(['walk 1 0'] * 4)
+            away = '\n'.join(['walk -1 0'] * 7)
+            back = '\n'.join(['walk 1 0'] * 7)
+            script = (
+                'open\n'
+                'speaker L10.P540_Turbernian_Commander\n'
+                + steps + '\nopen\nchoose 2\nchoose 1\nchoose 1\n'
+                'inventory\nitem 0 532\ndismiss\nsave %s\n'
+                % checkpoint + away + '\nsave %s\nload %s\n'
+                % (checkpoint, checkpoint) + back + '\nopen\ndismiss\n'
+                'load %s\nopen\ndismiss\nrestart\ninspect\nquit\n' % checkpoint)
+            code, text = _run(session, script)
+        self.assertEqual(code, 0)
+        self.assertIn('nearest=none', text)
+        self.assertIn('no packaged speaker within 6 cells', text)
+        self.assertIn('remote speaker selection is disabled', text)
+        self.assertIn('nearest=L10.P540_Turbernian_Commander@210,125 distance=6',
+                      text)
+        self.assertIn('Page 7807', text)
+        self.assertIn('reference=812 amount=1000', text)
+        self.assertIn('reference=532 amount=1', text)
+        self.assertIn('Saved ', text)
+        self.assertIn('save requires the l10_1 commander within reach', text)
+        self.assertIn('load requires the l10_1 commander within reach', text)
+        self.assertIn('Restarted at the declared outside walk start; no page',
+                      text)
+        self.assertIsNone(session.view)
+        self.assertEqual(session.walker.x, session.walk_start[0])
+        self.assertIn('"page": null', text)
+
     def test_the_authored_page_opens_and_shows_its_lines(self):
         session = _session()
         code, text = _run(session, 'quit\n')

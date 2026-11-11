@@ -1,0 +1,59 @@
+{
+  "iteration": 1926,
+  "cycle_id": "RE-C207",
+  "revision": 1,
+  "recorded_utc": "2026-11-11T23:45:00+00:00",
+  "state_integrity": {"recorded_at_iteration": 1926},
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_terminal.py",
+      "replay/placed_session.py",
+      "tests/test_placed_terminal.py",
+      "replay/README.md"
+    ],
+    "note": "Opt-in --walk l10_1 mode on the existing production main. It reuses scene_render.Player/STEP/footprint/void mask, PERSON_UNIT, the shared 6-cell nearest rule and the existing placed session. walk/status expose bounded steps and nearest readout; open resolves only the nearest speaker; remote speaker and travel refuse; save/load require the closed commander context within reach; restart(open_page=False) returns to the declared outside start without publishing a page."
+  },
+  "measured": {
+    "geometry": {
+      "start": [2400, 1125], "start_cell": [200, 125],
+      "commander": [210, 125], "step": 12,
+      "outside_nearest": null,
+      "after_four_steps": [2448, 1125], "after_cell": [204, 125],
+      "nearest": "L10.P540_Turbernian_Commander distance=6",
+      "void_mask_rows": true
+    },
+    "writer": {
+      "pid": 24060, "exit": 0, "commands": 31,
+      "route": "Actual production main --walk --level l10_1 --x210 --y125 starts outside with no page; open and remote speaker refuse; four output-confirmed walk steps reach the commander; open page7807; offered 7629 ->8390, 7634 ->10433, 7637 ->7640; dismiss; inventory/detail exact; dismiss; save A. One step away reaches nearest=none; open/save/load refuse; step back; open page7807; offered7630 ->7643; dismiss; Load A; owner remains two rows; open page7807; offered7628 ->7631; dismiss; restart returns x2400 with no page/owner/checkpoint change.",
+      "A": {"bytes": 1583, "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d", "schema": 3, "profile": "calculated-placed-hero-owner-closed-progress-v1", "owner": [{"kind": 18, "reference": 812, "amount": 1000, "technical": "MON_1_0_1"}, {"kind": 0, "reference": 532, "amount": 1, "technical": "SWR_1_02_1"}], "target": [210, 125]}
+    },
+    "resumed": {
+      "pid": 26080, "exit": 0, "commands": 13,
+      "argv": ["--walk", "--level", "l10_1", "--x", "210", "--y", "125", "--resume-checkpoint", "walk-A.json"],
+      "pre_open": "viewNone, resumedTrue, walker x2400 nearest none, exact two-row owner",
+      "route": "Outside open and remote speaker refuse. Four steps reach the commander. First open hits the reached preparation fault after resolving cell204/commander row; the wrapper restores walk_open before raising, output is refusal-only, state_after equals state_before. Identical immediate open succeeds page7807. Inventory exact owner; offered7628 ->7631; dismiss; inventory owner still two rows. No save/grant.",
+      "fault": {"cell": [204, 125], "player": [2448, 1125], "row": [210, 125], "view_before": null, "restored_before_raise": true}
+    },
+    "artifacts": {
+      "spans": "31 writer + 13 resumed = 44 physical command spans including quit/EOF.",
+      "pins": "36 necessary product/harness/Pak/Saves/host paths including scene_render, interaction, placed_dialogue, cs_reader, cs_dialogue, item_catalog, inventory, lvl_reader; before/after equal.",
+      "files": "Every boundary map contains A plus the ten configured saves; the far save target walk-A-refused.json is absent; A is unchanged through Load and restart.",
+      "verifier": {"path": "runs/iteration1926-c207/canonical/verify.json", "passed": 7, "failures": 0},
+      "controls": {"path": "runs/iteration1926-c207/controls/controls.json", "count": 18, "all_passed": true, "canonical_byte_identical": true, "composition": "one baseline plus seventeen mutations"},
+      "tests": {"placed_terminal": "186/186 OK in 688.646s"}
+    },
+    "limits": [
+      "Player is a PORT_ONLY debug mover: frame/void bounds and fixed STEP, not native collision/pathfinding/admission; l10_1 only.",
+      "Walk mode refuses travel and direct speaker selection; it does not model native NPC movement, camera or world save.",
+      "Schema3 restores progression only, not player XY; restart is a PORT_ONLY lifecycle reset that keeps the checkpoint file.",
+      "The walk-open fault is an injected reached preparation failure; the identical immediate retry is real.",
+      "PORT_ONLY; no native AI/world-save/commerce/combat/ending. Optimization UNMEASURED."
+    ]
+  },
+  "self_corrections": [
+    "Durable begin 2026-11-11T23:15:32Z preceded product edits.",
+    "Early harness attempts exposed the unsupported commander close reply 7642 and corrected the route to dismiss at page7640; canonical artifacts are from the final run."
+  ]
+}

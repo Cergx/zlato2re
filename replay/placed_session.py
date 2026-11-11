@@ -1636,7 +1636,7 @@ class PlacedSession:
         return committed
 
     # -- explicit fresh restart -------------------------------------------
-    def restart(self):
+    def restart(self, open_page=True):
         """Discard live progress and accept a fresh opening, atomically.
 
         The fresh candidate is prepared in a sibling session built from the same
@@ -1655,13 +1655,14 @@ class PlacedSession:
             area_key=self.area_key, scripts_pak=self.scripts,
             levels_pak=self.levels, sdb_pak=self.sdb, items_pak=self.items,
             publish=self.publish)
-        try:
-            fresh.open()
-        except PlacedSessionRefused as exc:
-            raise PlacedSessionRefused('restart refused: %s' % exc) from exc
-        except (DialogueEntryError, OSError, KeyError, ValueError) as exc:
-            raise PlacedSessionRefused(
-                'restart preparation refused: %s' % exc) from exc
+        if open_page:
+            try:
+                fresh.open()
+            except PlacedSessionRefused as exc:
+                raise PlacedSessionRefused('restart refused: %s' % exc) from exc
+            except (DialogueEntryError, OSError, KeyError, ValueError) as exc:
+                raise PlacedSessionRefused(
+                    'restart preparation refused: %s' % exc) from exc
         # Install only after the fresh opening accepted. The checkpoint
         # destination and the consumer profile stay with this live session.
         self.level = fresh.level

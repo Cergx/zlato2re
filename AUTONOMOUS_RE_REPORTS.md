@@ -42,3 +42,46 @@ BACKGROUND ONLY; desktop terminally paused. Mode/STOP/pause/owner/roles/standing
 authorization unchanged; only operator clears STOP. No user-only prerequisite.
 UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled. Project incomplete;
 optimization UNMEASURED. LOOP unchanged intentionally.
+
+<!-- re-start {"iteration": 1926, "iteration_id": "Iteration1926", "cycle_id": "RE-C207", "started_utc": "2026-11-11T23:15:32.903428+00:00"} -->
+
+<!-- re-report {"iteration": 1926, "iteration_id": "Iteration1926", "cycle_id": "RE-C207", "outcome": "completed", "body_sha256": "4c7e35525f7557cd89354eefd3694dd04633097b0c67fb28c7567629e3dff951"} -->
+# Iteration1926 — Walking reaches the commander and survives save/load
+
+**Cycle:** RE-C207 r1/G2/N1. **Begin:** 2026-11-11T23:15:32Z. **Outcome:** completed.
+
+## Product
+
+Existing `placed_terminal.main` gains opt-in `--walk` for l10_1. It reuses
+`scene_render.Player` STEP/footprint/void mask, `PERSON_UNIT`, the shared 6-cell
+nearest rule and the existing session. `status` and `walk <dx> <dy>` expose
+bounded steps. `open` resolves only the nearest speaker. Remote speaker and
+travel refuse. Save/load require the closed commander within reach. `restart`
+returns to the outside start without publishing a page or touching checkpoint
+bytes.
+
+## Measured route
+
+- Start x2400/y1125 cell200,125: blocked false, nearest none; open refuses.
+  Four steps to x2448 cell204 nearest commander at distance6; open page7807.
+- Actual main PID24060/31 ran offered7629→8390,7634→10433,7637→7640, dismissed,
+  displayed exact owner812/1000 and sword532/1, saved A1583B
+  SHA`6dd630…a0d` schema3, stepped away to nearest none and refused open/save/load,
+  returned, took offered7630→7643, Loaded A (owner still two rows), opened page7807,
+  took7628→7631, then Restart returned outside with no page/owner.
+- Distinct actual main PID26080/13 resumed A outside with exact owner, refused
+  outside open and remote speaker, walked four steps; first open hit the reached
+  preparation fault after resolving the commander row, restored the callable
+  before raising and changed no state; identical retry opened page7807 and the
+  offered branch kept the owner at two rows.
+
+## Verification
+
+44 physical spans;36 current pins including evaluator/owner/geometry modules;
+A+ten-save maps; verifier7/7; controls18/18 (1 baseline+17), canonical
+byte-identical; tests186/186 in688.646s.
+
+Player is a PORT_ONLY debug mover, not native collision/pathfinding or actor
+admission; l10_1 only; schema3 does not restore XY. Desktop paused; no native
+AI/world/commerce; optimization UNMEASURED.
+<!-- /re-report -->
