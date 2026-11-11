@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C193",
+  "revision": 6,
+  "next_revision": 7,
+  "status": "superseded_revision",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "decision": "revise_approach",
+  "recorded_utc": "2026-11-11T09:45:29.863739+00:00",
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C193-r6.md",
+  "review_sha256": "9a3448225f1c2203f5931af3e1657452b4426ca37318f6da70626d6d00eb8fa5",
+  "preserved_iterations": [
+    1903,
+    1904,
+    1905,
+    1906,
+    1907,
+    1908,
+    1909
+  ],
+  "iteration_range": [
+    1903,
+    1909
+  ],
+  "outcomes": {
+    "1903": "completed",
+    "1904": "completed",
+    "1905": "completed",
+    "1906": "completed",
+    "1907": "completed",
+    "1908": "completed",
+    "1909": "completed"
+  },
+  "cycle_started_iterations": 7,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 3,
+  "baseline_iteration": 1902,
+  "old_review_baseline": 1908,
+  "final_interval_started_iterations": 1,
+  "old_review_budget": 3,
+  "next_review_baseline": 1909,
+  "next_review_budget": 1,
+  "next_iteration": 1910,
+  "review_after_iteration": 1910,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C193/task-plan-r6.md",
+      "sha256": "eb3c4d30d0186c0e2d1f6fd81f5deafb3cdbe70d50e54afee588f4932e41b54c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C193/iteration-reports-before-r7.md",
+      "sha256": "722d285af3cd5b138fe3c86eb40bf3f09d37523e08dc8ebeb1858180c8df1cb6"
+    }
+  ],
+  "summary": "Original groups1/3/4 supported at exercised scope;2 bounded supported. Exact paths/content/child joins and genuine context lookups accepted. Complete levels-buffer/parsed-index conservation and independent nested role population remain incomplete. One bounded same-cycle iteration, not closure or another N3 interval."
+}

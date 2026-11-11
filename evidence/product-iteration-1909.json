@@ -125,7 +125,8 @@
     "Added same-count wrong-save-path and wrong-final-member-digest controls; both bite through the actual verify.py subprocess main.",
     "Added live_buffers and lookup_contents measured from the current in-memory Pak/data objects, with context-specific dialogue lookup; non-P551 contexts no longer inherit the shared P551 dialogue descriptor.",
     "Added an isolated live-source sensitivity control: appending one byte to the live scripts buffer changes the observer digest while recorded read history and on-disk scripts.pak remain unchanged; the live buffer is restored.",
-    "Ran one joined 1909 lifecycle (pid 7568) with the new observer and verifier: 27/27, 11/11 controls, 10/10 ablations, canonical byte-identical."
+    "Ran one joined 1909 lifecycle (pid 7568) with the new observer and verifier: 27/27, 11/11 controls, 10/10 ablations, canonical byte-identical.",
+    "FACTUAL QUALIFICATION appended after the C193 r6 review: 17,303 are passing checks, not 17,303 independent live-source observations. levels.pak has no full-buffer digest and only selected lookups are described; optional sdb/items role expectations follow observed presence rather than an independently declared per-child/phase population. Full receiver-conservation remains incomplete until the existing levels buffer and index contents are completely described, roles are declared per child/phase and bound to receiver IDs, and same-length live-buffer/index plus missing-role controls pass. Re-extracting all 1,065 shared members is not required."
   ],
   "limits": [
     "PORT_ONLY calculated placed dialogue and checkpoint inspection; no native Journal, save writer, or world restore is claimed.",
