@@ -43,3 +43,42 @@ optimization UNMEASURED. No user-only prerequisite. UA-C023-ATTACH optional/defe
 UA-OMO-VERSION fulfilled. Parent alone aligns factual STATE/NEXT and pending/ack.
 Reviewer did not edit STATE/status/RESULTS_RU/product/tests/evidence or execute
 product/verifier/controls/tests/desktop experiments. LOOP unchanged intentionally.
+
+<!-- re-start {"iteration": 1924, "iteration_id": "Iteration1924", "cycle_id": "RE-C205", "started_utc": "2026-11-11T21:41:31.977443+00:00"} -->
+
+<!-- re-report {"iteration": 1924, "iteration_id": "Iteration1924", "cycle_id": "RE-C205", "outcome": "completed", "body_sha256": "dfe1d0154af5cff001d17aec21b6ba48d82ce6f2a8d22d5ae4820743981db71c"} -->
+# Iteration1924 — changed joint order stays saveable and replayable
+
+**Cycle:** RE-C205 r1/G5/N1. **Begin:** 2026-11-11T21:41:31Z. **Outcome:** completed.
+
+## Product
+
+Schema11 joint profile now accepts both measured acknowledged orders—code0/flag1
+and code1/flag1—for the same companion identity, scalar3, admitted Zemfira,
+entry/roster and absent owner. One profile, not a schema-per-order ladder. Pre-C205
+code1 save refused with no file.
+
+## Consumers
+
+- Writer PID25276/29 earned A code0/scalar3 from actual offered order/P72/P55/return;
+  A1470B SHA`b372…1f2f`.
+- First actual main PID25724/19 resumed A passively, changed to code1, Save As B
+  faulted prepublication over a different 75B old target SHA`e6f2…fb88`; identical
+  retry published B1470B SHA`6653…8fe5`. Load A real-decode/preinstall OSError
+  preserved live code1; retry restored code0/scalar. Restart fresh companion
+  committed{}; Load B restored code1/scalar and offered play continued.
+- Distinct actual main PID11316/14 resumed B passively at code1/scalar, changed to
+  code0, Save As C, changed back to code1, Load C restored code0/scalar, offered
+  play code1. A/B immutable; C adopted.
+- A and B are byte-distinct; C equals A deterministically for the same code0 state.
+
+## Verification
+
+62 physical spans (29+19+14); 31 pins/process including party.py and
+placed_dialogue.py; 11-file maps. Verifier7/7; controls15/15 (1 baseline+14),
+canonical byte-identical; tests185/185 in545.942s.
+
+Faults are injected prepublication replacement and real-decode/preinstall edges.
+PORT_ONLY; no native party AI/world save/commerce/ending. Desktop paused;
+optimization UNMEASURED.
+<!-- /re-report -->

@@ -870,11 +870,25 @@ class PlacedTerminalTest(unittest.TestCase):
             self.assertEqual(fresh.choose(568)['kind'], 'closed_without_page')
             self.assertEqual(open(path, 'rb').read(), document_bytes)
 
+            path_b = os.path.join(directory, 'joint-return-code1.json')
             writer.policy_state = AllyPolicyState(
                 {'L2_1.P143_Zemfira': 1}, {'L2_1.P143_Zemfira': 1})
-            with self.assertRaises(PlacedSessionRefused):
-                writer.save()
-            self.assertEqual(open(path, 'rb').read(), document_bytes)
+            writer.checkpoint_path = path_b
+            saved_b = writer.save()
+            self.assertEqual(saved_b['profile'], 'joint_return')
+            document_b = json.loads(open(path_b, encoding='utf-8').read())
+            self.assertEqual(document_b['orders'], [{
+                'person': 'L2_1.P143_Zemfira', 'policy_code': 1,
+                'state_flag': 1}])
+            self.assertNotEqual(open(path, 'rb').read(),
+                                open(path_b, 'rb').read())
+            reader_b = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            self.assertEqual(reader_b.resume(path_b),
+                             {'L23_alfey_povtor': 3.0})
+            self.assertEqual(reader_b.policy_state.stored(), {
+                'policies': {'L2_1.P143_Zemfira': 1},
+                'flags': {'L2_1.P143_Zemfira': 1}})
+            writer.checkpoint_path = path
             writer.policy_state = AllyPolicyState(
                 {'L2_1.P143_Zemfira': 0}, {'L2_1.P143_Zemfira': 1})
 
@@ -882,7 +896,7 @@ class PlacedTerminalTest(unittest.TestCase):
                     ('owner', {}),
                     ('party', []),
                     ('orders', [{'person': 'L2_1.P143_Zemfira',
-                                 'policy_code': 1, 'state_flag': 1}]),
+                                 'policy_code': 2, 'state_flag': 1}]),
                     ('party_result', 0.0),
                     ('policy_result', 0.0)):
                 tampered = dict(document)

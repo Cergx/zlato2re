@@ -1,0 +1,82 @@
+{
+  "iteration": 1924,
+  "cycle_id": "RE-C205",
+  "revision": 1,
+  "recorded_utc": "2026-11-11T22:10:00+00:00",
+  "state_integrity": {"recorded_at_iteration": 1924},
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_checkpoint.py",
+      "replay/placed_session.py",
+      "tests/test_placed_terminal.py"
+    ],
+    "note": "Schema11 joint profile now accepts both measured acknowledged orders code0/flag1 and code1/flag1 for the same returned companion identity, roster, scalar and absent owner. One profile, not a schema-per-order ladder; extra populations still refuse before write/install."
+  },
+  "measured": {
+    "pre_fix": {
+      "path": "runs/iteration1924-c205/pre_fix.txt",
+      "finding": "Pre-C205 joint code1 save refused `the ordered checkpoint records the closed empty committed population...`; no file."
+    },
+    "writer": {
+      "path": "runs/iteration1924-c205/canonical/writer.manifest.json",
+      "pid": 25276, "exit": 0, "commands": 29,
+      "route": "Actual output-derived ordinals earned Zemfira code0/flag1, P72 scalar3, P55 preview, returned companion; A saved.",
+      "a": {"bytes": 1470, "sha256": "b372bd554a53442ec2a2b491fb420fde0719011f9ef0b474262a7561c2ee1f2f"}
+    },
+    "first_main": {
+      "path": "runs/iteration1924-c205/canonical/implicit.manifest.json",
+      "pid": 25724, "exit": 0, "commands": 19,
+      "route": "Actual main resumed A passively, changed to code1, Save As B hit a prepublication fault over a DIFFERENT 75-byte old target SHA e6f2e00f…fb88 and identical retry published B 1470B SHA6653d633…8fe5. Load A hit a real-decode/preinstall OSError with live code1 preserved; identical retry restored code0/scalar. Restart produced fresh companion committed{}/order empty/page886; Load B restored code1/scalar; offered play changed/retained code1.",
+      "pre_open": "A resume: scalar3/Zemfira/code0-flag1/entry/resumed/viewNone, invocation companion."
+    },
+    "second_main": {
+      "path": "runs/iteration1924-c205/canonical/second.manifest.json",
+      "pid": 11316, "exit": 0, "commands": 14,
+      "distinct": "Actual main resumed B; passive pre-open scalar3/Zemfira/code1-flag1/entry/resumed/viewNone.",
+      "route": "Offered change to code0/flag1, Save As C 1470B; changed back to code1; Load C restored code0/scalar; open/offered change returned code1 with scalar3. A/B immutable; C adopted as reader checkpoint."
+    },
+    "documents": {
+      "A": {"bytes": 1470, "sha256": "b372bd554a53442ec2a2b491fb420fde0719011f9ef0b474262a7561c2ee1f2f", "order": "code0/flag1"},
+      "B": {"bytes": 1470, "sha256": "6653d63394b72a8f830f425c542816c3c2f215787e4614986d9f70c38a028fe5", "order": "code1/flag1"},
+      "C": {"bytes": 1470, "sha256": "b372bd554a53442ec2a2b491fb420fde0719011f9ef0b474262a7561c2ee1f2f", "order": "code0/flag1"},
+      "common": "schema11, exact companion identity L2_2_1_e_L2_1, scalar3, admitted Zemfira, owner/results absent"
+    },
+    "artifacts": {
+      "streams": "Writer29 + first-main19 + second-main14 =62 physical command spans including startup/quit/EOF; raw stdout/stdin/stderr and offsets.",
+      "pins": "31 current product/harness/Pak/Saves/host pins per process, including party.py and placed_dialogue.py.",
+      "verifier": {
+        "path": "runs/iteration1924-c205/canonical/verify.json",
+        "passed": 7, "failures": 0,
+        "checks": [
+          "artifact_structure_and_digests_are_guarded",
+          "physical_stream_offsets_and_digests_join",
+          "independent_expected_pin_population",
+          "schema11_both_order_documents",
+          "ordinary_writer_earned_A",
+          "first_main_faults_loads_restart_and_play",
+          "distinct_main_code0_save_C_and_play"
+        ]
+      },
+      "controls": {
+        "path": "runs/iteration1924-c205/controls/controls.json",
+        "count": 15, "all_passed": true,
+        "canonical_byte_identical": true,
+        "composition": "one baseline plus14 mutations"
+      }
+    },
+    "tests": {"placed_terminal": "185/185 OK in 545.942s; focused joint code0/code1 test passed."}
+  },
+  "self_corrections": [
+    "Durable begin 2026-11-11T21:41:31Z preceded product edits.",
+    "Both main processes call the actual placed_terminal.main through a passive run wrapper; writer A is a separate ordinary session-loop child."
+  ],
+  "limits": [
+    "Only the measured companion code0/code1 order populations with flag1 are persisted; no arbitrary order engine.",
+    "Save fault is an injected prepublication replacement; Load fault is a real decode then injected OSError before install.",
+    "C bytes equal A by deterministic encoding for the same code0 state; this is not a copied fixture.",
+    "PORT_ONLY; no native party AI/world save/commerce/ending. Optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}

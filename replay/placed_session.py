@@ -863,9 +863,11 @@ class PlacedSession:
             return False
         if self.party_result is not None:
             return False
-        if self.policy_state.stored() != {
-                'policies': {'L2_1.P143_Zemfira': 0},
-                'flags': {'L2_1.P143_Zemfira': 1}}:
+        stored = self.policy_state.stored()
+        if stored.get('flags') != {'L2_1.P143_Zemfira': 1}:
+            return False
+        if stored.get('policies') not in (
+                {'L2_1.P143_Zemfira': 0}, {'L2_1.P143_Zemfira': 1}):
             return False
         if self.script_owners or self.quest_requests:
             return False

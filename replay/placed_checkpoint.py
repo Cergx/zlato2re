@@ -55,6 +55,10 @@ JOINT_RETURN_COMMITTED = {'L23_alfey_povtor': 3.0}
 JOINT_RETURN_PARTY = ('L2_1.P143_Zemfira',)
 JOINT_RETURN_ORDERS = [{'person': 'L2_1.P143_Zemfira', 'policy_code': 0,
                         'state_flag': 1}]
+JOINT_RETURN_ORDER_CHOICES = (
+    [{'person': 'L2_1.P143_Zemfira', 'policy_code': 0, 'state_flag': 1}],
+    [{'person': 'L2_1.P143_Zemfira', 'policy_code': 1, 'state_flag': 1}],
+)
 P551_COMMITTED = {'L11_Turbern_Capital_n3_GetMoney': 1.0}
 P551_REQUESTS = (
     {'command_id': RS_QUEST_ENABLE, 'reference': 'L10_money',
@@ -1175,9 +1179,9 @@ def _joint_return_blocks(committed, party, orders):
         raise PlacedCheckpointError(
             'joint scalar/order party is not the admitted Zemfira roster')
     clean_orders = _orders_block(orders)
-    if clean_orders != JOINT_RETURN_ORDERS:
+    if clean_orders not in JOINT_RETURN_ORDER_CHOICES:
         raise PlacedCheckpointError(
-            'joint scalar/order stored order is not code0/flag1 for Zemfira')
+            'joint scalar/order stored order is not code0/flag1 or code1/flag1 for Zemfira')
     return ({name: float(value) for name, value in JOINT_RETURN_COMMITTED.items()},
             members, clean_orders)
 
