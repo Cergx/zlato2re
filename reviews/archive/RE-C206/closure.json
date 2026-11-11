@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C206",
+  "final_revision": 1,
+  "recorded_utc": "2026-11-11T23:06:35.360168+00:00",
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "outcome": "Source-bound P72 reader and finite atomic round-trip supported; required continuation+Save split across processes and original envelope incomplete. Select distinct bounded CLI walking/proximity-to-reward/persistence integration.",
+  "baseline_iteration": 1924,
+  "review_baseline": 1924,
+  "review_budget": 3,
+  "iteration_range": [
+    1925,
+    1925
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    1925
+  ],
+  "counted_iterations": 1,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1925
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 9,
+  "durable_starts": [
+    {
+      "iteration": 1925,
+      "iteration_id": "Iteration1925",
+      "cycle_id": "RE-C206",
+      "started_utc": "2026-11-11T22:27:16.785291+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1925,
+      "iteration_id": "Iteration1925",
+      "cycle_id": "RE-C206",
+      "outcome": "completed",
+      "body_sha256": "cfb684ee63db2e408988bb6cf4adfea0783120d207043398023e50a319680d2e"
+    }
+  ],
+  "review_path": "reviews/review-RE-C206-r1.md",
+  "review_sha256": "de4f23e7db9a5962a12c0c9d2e1973fdcbb7e7c8b7cd4456796beabed5b7acad",
+  "reviewer_verification_path": "reviews/archive/RE-C206/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "4a488fef398f9e6cb5d25f7f2a8f5e3eb76b8eab05b496f373d91901ff8904e6",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C206/task-plan-r1.md",
+      "sha256": "7474c7c92562f84fee85afc145dc95f80bcb9a4ab080a912393af70aaca69b55"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C206/iteration-reports.md",
+      "sha256": "88d393571c637bfa2d24153353c532c4c93b33aebf98901170120e263d549ee8"
+    }
+  ],
+  "original_acceptance": {
+    "1": "supported at measured source-bound reader and separately executed continuation scope",
+    "2": "partial: same saving process dismisses the P72 continuation; executing observer is a different process",
+    "3": "supported at declared finite recorded-state scope by independent read/refusal/adjacency/file joins; retained verifier does not assert all pairs",
+    "4": "partial: missing relevant producer pins, structural/type/gating and successful consumption/output discovery predicates"
+  },
+  "required_factual_corrections": [
+    "Iteration1925 remains COMPLETED; C206 closes PARTIAL; acceptance_met:false/cycle_closed:true/project_complete:false. Original1/3 bounded supported,2/4 incomplete.",
+    "Final C206 r1/G4/N3 authoritative; canonical report N1 stale. One completed start1925; baseline/review1924; interval1/3;cycle1/10.",
+    "Fresh/observer/resumed call actual production main; writer calls ordinary session.run directly, not main.",
+    "Source-bound P72 scalar<3 discriminator changes initial page13762 to13773. Separate actual main executes offered13774->13775->12931 and writes scalar4; saving main dismisses P72 preserving scalar3. No same-process continuation+Save claim; schema11 cannot save scalar4.",
+    "Independent ALL60 physical spans/raw strings,11 read pairs,one refusal pair,56 adjacency joins and120 exact file maps match finite recorded projection. Maps are B+ten configured saves,plus C for resumed main;26 model keys. These joins are not all-live-memory proof or retained all-pair assertions.",
+    "30 observed stable current pins per process omit directly relevant replay/cs_reader.py,replay/cs_dialogue.py,replay/item_catalog.py,replay/inventory.py. Do not call that a complete necessary source population.",
+    "All15 actual control failure lists inspected:one baseline+14 mutations,no downstream structural exceptions. This does not prove structural guard completeness or output-discovery causation.",
+    "C save fault18->19 restores exact binding before raising; old75B target differs from completed1470B C; immediate identical retry publishes C. No rollback after publication.",
+    "Retained verifier lacks structural/nested/dependent guards,exact model/path populations,all-read/all-adjacency and successful Load-payload predicates. Source descriptors mirror receivers; caches/evaluation inputs unobserved.",
+    "No public party command issued in C206 joined route; unavailable/noncurrent semantics are not a newly observed readout. No new product; prior185/185 belongs C205; focused13.096s is C206 reported check.",
+    "PORT_ONLY; no native navigation/party AI/world-save/commerce/combat/ending. Optimization UNMEASURED. Freeze all prior evidence/verdicts; no scalar4 profile or C206 proof finalizer.",
+    "C207 selects bounded l10_1 ordinary CLI walking/proximity->reward->existing schema3 persistence/play,not native movement or new checkpoint schema."
+  ],
+  "successor": {
+    "cycle_id": "RE-C207",
+    "revision": 1,
+    "status": "active",
+    "type": "bounded ordinary CLI walking proximity feeds commander reward and existing owner persistence",
+    "global_milestone": "G2",
+    "baseline_iteration": 1925,
+    "review_baseline": 1925,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C206-r1.md"
+  },
+  "fixed_limits": "BACKGROUND ONLY; desktop terminally paused; mode/STOP/pause/owner/roles/standing authorization unchanged. Parent verifies/activates and acknowledges ONE C206 reporter before1926."
+}

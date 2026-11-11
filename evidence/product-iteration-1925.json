@@ -48,6 +48,43 @@
       "PORT_ONLY; no native party AI/world-save/commerce/combat/ending. Optimization UNMEASURED."
     ]
   },
+  "factual_corrections": [
+    {
+      "kind": "scope_correction",
+      "field": "criterion2 joined route",
+      "as_recorded": "P72 reader/continuation and C save in one main",
+      "actual": "Main26460 observed P72 page13773 and dismissed it, preserving scalar3; only separate main24112 executed offered13774->13775->12931, writing scalar4 and no save. The original dependent step requires the same held main to execute the offered continuation/close before outward/P55/C. Criterion2 is PARTIAL; the split is observation, not joined fulfillment.",
+      "reason": "C206 r1 review criterion2."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "writer consumer",
+      "as_recorded": "writer consumer",
+      "actual": "Writer23200 invokes the ordinary session.run directly, not production main; fresh/observer/resumed invoke actual main. Do not promote the writer to actual-main proof.",
+      "reason": "C206 r1 review independent audit."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "criterion4 envelope",
+      "as_recorded": "complete attributable bounded envelope",
+      "actual": "Thirty pins omit directly relevant cs_reader.py, cs_dialogue.py, item_catalog.py and inventory.py. The verifier indexes manifests/events/boundaries/nested state before structural guards; it has no independent exact model-key contract, all-read/all-adjacency assertions or successful Load payload event. File checks are cardinality/suffix, not exact paths. Criterion4 PARTIAL.",
+      "reason": "C206 r1 review criterion4."
+    },
+    {
+      "kind": "report_correction",
+      "field": "iteration-report budget",
+      "as_recorded": "N1",
+      "actual": "Final archived r1 plan budget is N3; preserve report bytes and correct narration separately.",
+      "reason": "C206 r1 archived plan."
+    },
+    {
+      "kind": "test_correction",
+      "field": "tests",
+      "as_recorded": "prior full185/185",
+      "actual": "185/185 is prior C205 verification on unchanged product, not a C206 run. Only focused13.096s ran in C206.",
+      "reason": "C206 r1 review."
+    }
+  ],
   "self_corrections": [
     "Durable begin 2026-11-11T22:27:16Z preceded product/harness substantive work.",
     "Initial harness attempts failed on command-name/format mistakes; no canonical artifact was claimed until the final canonical run."

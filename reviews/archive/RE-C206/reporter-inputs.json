@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "kind": "cycle_result_inputs",
+  "cycle_id": "RE-C206",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "iteration_range": [
+    1925,
+    1925
+  ],
+  "review_path": "reviews/review-RE-C206-r1.md",
+  "closure_path": "reviews/archive/RE-C206/closure.json",
+  "task_plan_archive": "reviews/archive/RE-C206/task-plan-r1.md",
+  "reports_archive": "reviews/archive/RE-C206/iteration-reports.md",
+  "reviewer_verification_path": "reviews/archive/RE-C206/reviewer-verification-r1.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1925.json"
+  ],
+  "canonical_run": "runs/iteration1925-c206/canonical/",
+  "required_factual_corrections": [
+    "Iteration1925 remains COMPLETED; C206 closes PARTIAL; acceptance_met:false/cycle_closed:true/project_complete:false. Original1/3 bounded supported,2/4 incomplete.",
+    "Final C206 r1/G4/N3 authoritative; canonical report N1 stale. One completed start1925; baseline/review1924; interval1/3;cycle1/10.",
+    "Fresh/observer/resumed call actual production main; writer calls ordinary session.run directly, not main.",
+    "Source-bound P72 scalar<3 discriminator changes initial page13762 to13773. Separate actual main executes offered13774->13775->12931 and writes scalar4; saving main dismisses P72 preserving scalar3. No same-process continuation+Save claim; schema11 cannot save scalar4.",
+    "Independent ALL60 physical spans/raw strings,11 read pairs,one refusal pair,56 adjacency joins and120 exact file maps match finite recorded projection. Maps are B+ten configured saves,plus C for resumed main;26 model keys. These joins are not all-live-memory proof or retained all-pair assertions.",
+    "30 observed stable current pins per process omit directly relevant replay/cs_reader.py,replay/cs_dialogue.py,replay/item_catalog.py,replay/inventory.py. Do not call that a complete necessary source population.",
+    "All15 actual control failure lists inspected:one baseline+14 mutations,no downstream structural exceptions. This does not prove structural guard completeness or output-discovery causation.",
+    "C save fault18->19 restores exact binding before raising; old75B target differs from completed1470B C; immediate identical retry publishes C. No rollback after publication.",
+    "Retained verifier lacks structural/nested/dependent guards,exact model/path populations,all-read/all-adjacency and successful Load-payload predicates. Source descriptors mirror receivers; caches/evaluation inputs unobserved.",
+    "No public party command issued in C206 joined route; unavailable/noncurrent semantics are not a newly observed readout. No new product; prior185/185 belongs C205; focused13.096s is C206 reported check.",
+    "PORT_ONLY; no native navigation/party AI/world-save/commerce/combat/ending. Optimization UNMEASURED. Freeze all prior evidence/verdicts; no scalar4 profile or C206 proof finalizer.",
+    "C207 selects bounded l10_1 ordinary CLI walking/proximity->reward->existing schema3 persistence/play,not native movement or new checkpoint schema."
+  ],
+  "successor": {
+    "cycle_id": "RE-C207",
+    "revision": 1,
+    "status": "active",
+    "type": "bounded ordinary CLI walking proximity feeds commander reward and existing owner persistence",
+    "global_milestone": "G2",
+    "baseline_iteration": 1925,
+    "review_baseline": 1925,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C206-r1.md"
+  },
+  "next_iteration": 1926,
+  "review_by_iteration": 1929,
+  "parent_instruction": "After independently verified bridge and successor transition activation dispatch ONE existing re-results-reporter via @task,with fresh parent-clock recorded_utc and explicit AGENTS/workflow reads. Verify exact role/identity/success/actual usage/nonempty result before acknowledging. Review child did not dispatch or edit RESULTS_RU.",
+  "recorded_utc_note": "Parent must sample fresh actual dispatch clock;this input is not a reporting receipt."
+}

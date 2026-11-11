@@ -1,0 +1,833 @@
+{
+  "scope": "Read-only retained-artifact joins; no product/verifier/control/test execution",
+  "processes": {
+    "writer": {
+      "pid": 23200,
+      "exit": 0,
+      "commands": 21,
+      "spans": 21,
+      "stream_bad_indices": [],
+      "stream_complete": true,
+      "stderr_bytes": 0,
+      "adjacency_count": 20,
+      "adjacency_failures": [],
+      "model_keys": [
+        "level",
+        "target",
+        "area_key",
+        "seed",
+        "allow_journey",
+        "publish_callable",
+        "invocation_identity",
+        "entry_point",
+        "committed",
+        "quest_requests",
+        "hero_owner_items",
+        "script_owners",
+        "party",
+        "party_result",
+        "policy_state",
+        "policy_result",
+        "view",
+        "closed_view",
+        "trade_preview",
+        "last_reply",
+        "published",
+        "last_clear_header",
+        "delivery",
+        "presentation",
+        "checkpoint_path",
+        "resumed"
+      ],
+      "read_pairs": [
+        {
+          "seq": 4,
+          "command": "speakers",
+          "equal": true
+        },
+        {
+          "seq": 8,
+          "command": "exits",
+          "equal": true
+        },
+        {
+          "seq": 10,
+          "command": "speakers",
+          "equal": true
+        },
+        {
+          "seq": 13,
+          "command": "exits",
+          "equal": true
+        },
+        {
+          "seq": 15,
+          "command": "speakers",
+          "equal": true
+        }
+      ],
+      "refusal_pairs": [],
+      "file_map_counts": [
+        11
+      ],
+      "file_maps": 42,
+      "first_file_population": [
+        "C:\\re\\zlato2game\\Saves\\slot0.sav",
+        "C:\\re\\zlato2game\\Saves\\slot1.sav",
+        "C:\\re\\zlato2game\\Saves\\slot2.sav",
+        "C:\\re\\zlato2game\\Saves\\slot3.sav",
+        "C:\\re\\zlato2game\\Saves\\slot4.sav",
+        "C:\\re\\zlato2game\\Saves\\slot5.sav",
+        "C:\\re\\zlato2game\\Saves\\slot6.sav",
+        "C:\\re\\zlato2game\\Saves\\slot7.sav",
+        "C:\\re\\zlato2game\\Saves\\slot8.sav",
+        "C:\\re\\zlato2game\\Saves\\slot9.sav",
+        "C:\\re\\zlato2re\\runs\\iteration1925-c206\\canonical\\writer-B.json"
+      ],
+      "last_file_population": [
+        "C:\\re\\zlato2game\\Saves\\slot0.sav",
+        "C:\\re\\zlato2game\\Saves\\slot1.sav",
+        "C:\\re\\zlato2game\\Saves\\slot2.sav",
+        "C:\\re\\zlato2game\\Saves\\slot3.sav",
+        "C:\\re\\zlato2game\\Saves\\slot4.sav",
+        "C:\\re\\zlato2game\\Saves\\slot5.sav",
+        "C:\\re\\zlato2game\\Saves\\slot6.sav",
+        "C:\\re\\zlato2game\\Saves\\slot7.sav",
+        "C:\\re\\zlato2game\\Saves\\slot8.sav",
+        "C:\\re\\zlato2game\\Saves\\slot9.sav",
+        "C:\\re\\zlato2re\\runs\\iteration1925-c206\\canonical\\writer-B.json"
+      ],
+      "pins": 30,
+      "pin_stability": true,
+      "pin_current_mismatches": [],
+      "faults": [],
+      "exact_file_population_failures": [],
+      "raw_span_failures": []
+    },
+    "fresh": {
+      "pid": 19948,
+      "exit": 0,
+      "commands": 5,
+      "spans": 5,
+      "stream_bad_indices": [],
+      "stream_complete": true,
+      "stderr_bytes": 0,
+      "adjacency_count": 4,
+      "adjacency_failures": [],
+      "model_keys": [
+        "level",
+        "target",
+        "area_key",
+        "seed",
+        "allow_journey",
+        "publish_callable",
+        "invocation_identity",
+        "entry_point",
+        "committed",
+        "quest_requests",
+        "hero_owner_items",
+        "script_owners",
+        "party",
+        "party_result",
+        "policy_state",
+        "policy_result",
+        "view",
+        "closed_view",
+        "trade_preview",
+        "last_reply",
+        "published",
+        "last_clear_header",
+        "delivery",
+        "presentation",
+        "checkpoint_path",
+        "resumed"
+      ],
+      "read_pairs": [],
+      "refusal_pairs": [],
+      "file_map_counts": [
+        11
+      ],
+      "file_maps": 10,
+      "first_file_population": [
+        "C:\\re\\zlato2game\\Saves\\slot0.sav",
+        "C:\\re\\zlato2game\\Saves\\slot1.sav",
+        "C:\\re\\zlato2game\\Saves\\slot2.sav",
+        "C:\\re\\zlato2game\\Saves\\slot3.sav",
+        "C:\\re\\zlato2game\\Saves\\slot4.sav",
+        "C:\\re\\zlato2game\\Saves\\slot5.sav",
+        "C:\\re\\zlato2game\\Saves\\slot6.sav",
+        "C:\\re\\zlato2game\\Saves\\slot7.sav",
+        "C:\\re\\zlato2game\\Saves\\slot8.sav",
+        "C:\\re\\zlato2game\\Saves\\slot9.sav",
+        "C:\\re\\zlato2re\\runs\\iteration1925-c206\\canonical\\writer-B.json"
+      ],
+      "last_file_population": [
+        "C:\\re\\zlato2game\\Saves\\slot0.sav",
+        "C:\\re\\zlato2game\\Saves\\slot1.sav",
+        "C:\\re\\zlato2game\\Saves\\slot2.sav",
+        "C:\\re\\zlato2game\\Saves\\slot3.sav",
+        "C:\\re\\zlato2game\\Saves\\slot4.sav",
+        "C:\\re\\zlato2game\\Saves\\slot5.sav",
+        "C:\\re\\zlato2game\\Saves\\slot6.sav",
+        "C:\\re\\zlato2game\\Saves\\slot7.sav",
+        "C:\\re\\zlato2game\\Saves\\slot8.sav",
+        "C:\\re\\zlato2game\\Saves\\slot9.sav",
+        "C:\\re\\zlato2re\\runs\\iteration1925-c206\\canonical\\writer-B.json"
+      ],
+      "pins": 30,
+      "pin_stability": true,
+      "pin_current_mismatches": [],
+      "faults": [],
+      "exact_file_population_failures": [],
+      "raw_span_failures": [],
+      "passive_pre_open": {
+        "level": "l2_2_1",
+        "target": [
+          110,
+          63
+        ],
+        "invocation_identity": {
+          "level": "l2_2_1",
+          "target": [
+            110,
+            63
+          ],
+          "area_key": "RL_5",
+          "seed": 12345
+        },
+        "entry_point": null,
+        "committed": {},
+        "party": {
+          "members": [
+            "L2_1.P143_Zemfira"
+          ]
+        },
+        "policy_state": {
+          "policies": {},
+          "flags": {}
+        },
+        "view": null,
+        "hero_owner_items": null,
+        "resumed": false
+      }
+    },
+    "observer": {
+      "pid": 24112,
+      "exit": 0,
+      "commands": 5,
+      "spans": 5,
+      "stream_bad_indices": [],
+      "stream_complete": true,
+      "stderr_bytes": 0,
+      "adjacency_count": 4,
+      "adjacency_failures": [],
+      "model_keys": [
+        "level",
+        "target",
+        "area_key",
+        "seed",
+        "allow_journey",
+        "publish_callable",
+        "invocation_identity",
+        "entry_point",
+        "committed",
+        "quest_requests",
+        "hero_owner_items",
+        "script_owners",
+        "party",
+        "party_result",
+        "policy_state",
+        "policy_result",
+        "view",
+        "closed_view",
+        "trade_preview",
+        "last_reply",
+        "published",
+        "last_clear_header",
+        "delivery",
+        "presentation",
+        "checkpoint_path",
+        "resumed"
+      ],
+      "read_pairs": [],
+      "refusal_pairs": [],
+      "file_map_counts": [
+        11
+      ],
+      "file_maps": 10,
+      "first_file_population": [
+        "C:\\re\\zlato2game\\Saves\\slot0.sav",
+        "C:\\re\\zlato2game\\Saves\\slot1.sav",
+        "C:\\re\\zlato2game\\Saves\\slot2.sav",
+        "C:\\re\\zlato2game\\Saves\\slot3.sav",
+        "C:\\re\\zlato2game\\Saves\\slot4.sav",
+        "C:\\re\\zlato2game\\Saves\\slot5.sav",
+        "C:\\re\\zlato2game\\Saves\\slot6.sav",
+        "C:\\re\\zlato2game\\Saves\\slot7.sav",
+        "C:\\re\\zlato2game\\Saves\\slot8.sav",
+        "C:\\re\\zlato2game\\Saves\\slot9.sav",
+        "C:\\re\\zlato2re\\runs\\iteration1925-c206\\canonical\\writer-B.json"
+      ],
+      "last_file_population": [
+        "C:\\re\\zlato2game\\Saves\\slot0.sav",
+        "C:\\re\\zlato2game\\Saves\\slot1.sav",
+        "C:\\re\\zlato2game\\Saves\\slot2.sav",
+        "C:\\re\\zlato2game\\Saves\\slot3.sav",
+        "C:\\re\\zlato2game\\Saves\\slot4.sav",
+        "C:\\re\\zlato2game\\Saves\\slot5.sav",
+        "C:\\re\\zlato2game\\Saves\\slot6.sav",
+        "C:\\re\\zlato2game\\Saves\\slot7.sav",
+        "C:\\re\\zlato2game\\Saves\\slot8.sav",
+        "C:\\re\\zlato2game\\Saves\\slot9.sav",
+        "C:\\re\\zlato2re\\runs\\iteration1925-c206\\canonical\\writer-B.json"
+      ],
+      "pins": 30,
+      "pin_stability": true,
+      "pin_current_mismatches": [],
+      "faults": [],
+      "exact_file_population_failures": [],
+      "raw_span_failures": [],
+      "passive_pre_open": {
+        "level": "l2_2_1",
+        "target": [
+          110,
+          63
+        ],
+        "invocation_identity": {
+          "level": "l2_2_1",
+          "target": [
+            110,
+            63
+          ],
+          "area_key": "RL_5",
+          "seed": 12345
+        },
+        "entry_point": {
+          "name": "L2_2_1_e_L2_1",
+          "x": 32,
+          "y": 94,
+          "direction": 7,
+          "source_level": "l2_1",
+          "script_name": "tg_exit_L2_2_1.scr",
+          "target_level": "L2_2_1"
+        },
+        "committed": {
+          "L23_alfey_povtor": 3.0
+        },
+        "party": {
+          "members": [
+            "L2_1.P143_Zemfira"
+          ]
+        },
+        "policy_state": {
+          "policies": {
+            "L2_1.P143_Zemfira": 1
+          },
+          "flags": {
+            "L2_1.P143_Zemfira": 1
+          }
+        },
+        "view": null,
+        "hero_owner_items": null,
+        "resumed": true
+      }
+    },
+    "resumed": {
+      "pid": 26460,
+      "exit": 0,
+      "commands": 29,
+      "spans": 29,
+      "stream_bad_indices": [],
+      "stream_complete": true,
+      "stderr_bytes": 0,
+      "adjacency_count": 28,
+      "adjacency_failures": [],
+      "model_keys": [
+        "level",
+        "target",
+        "area_key",
+        "seed",
+        "allow_journey",
+        "publish_callable",
+        "invocation_identity",
+        "entry_point",
+        "committed",
+        "quest_requests",
+        "hero_owner_items",
+        "script_owners",
+        "party",
+        "party_result",
+        "policy_state",
+        "policy_result",
+        "view",
+        "closed_view",
+        "trade_preview",
+        "last_reply",
+        "published",
+        "last_clear_header",
+        "delivery",
+        "presentation",
+        "checkpoint_path",
+        "resumed"
+      ],
+      "read_pairs": [
+        {
+          "seq": 4,
+          "command": "exits",
+          "equal": true
+        },
+        {
+          "seq": 6,
+          "command": "speakers",
+          "equal": true
+        },
+        {
+          "seq": 9,
+          "command": "trade-page 1",
+          "equal": true
+        },
+        {
+          "seq": 10,
+          "command": "trade-row 1",
+          "equal": true
+        },
+        {
+          "seq": 11,
+          "command": "exits",
+          "equal": true
+        },
+        {
+          "seq": 13,
+          "command": "speakers",
+          "equal": true
+        }
+      ],
+      "refusal_pairs": [
+        {
+          "seq": 18,
+          "command": "save C:\\re\\zlato2re\\runs\\iteration1925-c206\\canonical\\reader-C.json",
+          "equal": true,
+          "raw": "Refused: simulated pre-publication checkpoint replacement failure; restored; state unchanged.\r\nsession> "
+        }
+      ],
+      "file_map_counts": [
+        12
+      ],
+      "file_maps": 58,
+      "first_file_population": [
+        "C:\\re\\zlato2game\\Saves\\slot0.sav",
+        "C:\\re\\zlato2game\\Saves\\slot1.sav",
+        "C:\\re\\zlato2game\\Saves\\slot2.sav",
+        "C:\\re\\zlato2game\\Saves\\slot3.sav",
+        "C:\\re\\zlato2game\\Saves\\slot4.sav",
+        "C:\\re\\zlato2game\\Saves\\slot5.sav",
+        "C:\\re\\zlato2game\\Saves\\slot6.sav",
+        "C:\\re\\zlato2game\\Saves\\slot7.sav",
+        "C:\\re\\zlato2game\\Saves\\slot8.sav",
+        "C:\\re\\zlato2game\\Saves\\slot9.sav",
+        "C:\\re\\zlato2re\\runs\\iteration1925-c206\\canonical\\reader-C.json",
+        "C:\\re\\zlato2re\\runs\\iteration1925-c206\\canonical\\writer-B.json"
+      ],
+      "last_file_population": [
+        "C:\\re\\zlato2game\\Saves\\slot0.sav",
+        "C:\\re\\zlato2game\\Saves\\slot1.sav",
+        "C:\\re\\zlato2game\\Saves\\slot2.sav",
+        "C:\\re\\zlato2game\\Saves\\slot3.sav",
+        "C:\\re\\zlato2game\\Saves\\slot4.sav",
+        "C:\\re\\zlato2game\\Saves\\slot5.sav",
+        "C:\\re\\zlato2game\\Saves\\slot6.sav",
+        "C:\\re\\zlato2game\\Saves\\slot7.sav",
+        "C:\\re\\zlato2game\\Saves\\slot8.sav",
+        "C:\\re\\zlato2game\\Saves\\slot9.sav",
+        "C:\\re\\zlato2re\\runs\\iteration1925-c206\\canonical\\reader-C.json",
+        "C:\\re\\zlato2re\\runs\\iteration1925-c206\\canonical\\writer-B.json"
+      ],
+      "pins": 30,
+      "pin_stability": true,
+      "pin_current_mismatches": [],
+      "faults": [
+        {
+          "event": "writer_replace_fault",
+          "pid": 26460,
+          "target": "C:\\re\\zlato2re\\runs\\iteration1925-c206\\canonical\\reader-C.json",
+          "target_before_bytes": 75,
+          "target_before_sha256": "d87a147d5eedfab3f09336068fa9caeea289630aa146c2ef1239182ddf81fdfc",
+          "temporary_bytes": 1470,
+          "temporary_sha256": "b372bd554a53442ec2a2b491fb420fde0719011f9ef0b474262a7561c2ee1f2f",
+          "restored_before_raise": true
+        }
+      ],
+      "exact_file_population_failures": [],
+      "raw_span_failures": [],
+      "passive_pre_open": {
+        "level": "l2_2_1",
+        "target": [
+          110,
+          63
+        ],
+        "invocation_identity": {
+          "level": "l2_2_1",
+          "target": [
+            110,
+            63
+          ],
+          "area_key": "RL_5",
+          "seed": 12345
+        },
+        "entry_point": {
+          "name": "L2_2_1_e_L2_1",
+          "x": 32,
+          "y": 94,
+          "direction": 7,
+          "source_level": "l2_1",
+          "script_name": "tg_exit_L2_2_1.scr",
+          "target_level": "L2_2_1"
+        },
+        "committed": {
+          "L23_alfey_povtor": 3.0
+        },
+        "party": {
+          "members": [
+            "L2_1.P143_Zemfira"
+          ]
+        },
+        "policy_state": {
+          "policies": {
+            "L2_1.P143_Zemfira": 1
+          },
+          "flags": {
+            "L2_1.P143_Zemfira": 1
+          }
+        },
+        "view": null,
+        "hero_owner_items": null,
+        "resumed": true
+      }
+    }
+  },
+  "controls": [
+    {
+      "name": "base",
+      "failures": []
+    },
+    {
+      "name": "span_offset",
+      "failures": [
+        {
+          "check": "artifact_structure_and_physical_streams_join",
+          "passed": false,
+          "detail": "writer:stdout gap 2; writer:stdout span digest 2"
+        }
+      ]
+    },
+    {
+      "name": "span_digest",
+      "failures": [
+        {
+          "check": "artifact_structure_and_physical_streams_join",
+          "passed": false,
+          "detail": "resumed:stdout span digest 5"
+        }
+      ]
+    },
+    {
+      "name": "pin_population",
+      "failures": [
+        {
+          "check": "independent_expected_pin_population",
+          "passed": false,
+          "detail": "30 pins; [('fresh', 'before population'), ('fresh', 'C:\\\\re\\\\zlato2game\\\\Data\\\\items.pak')]"
+        }
+      ]
+    },
+    {
+      "name": "B_order",
+      "failures": [
+        {
+          "check": "writer_earns_code1_B_and_schema11_contract",
+          "passed": false,
+          "detail": "B=b372bd554a53442ec2a2b491fb420fde0719011f9ef0b474262a7561c2ee1f2f orders=[{'person': 'L2_1.P143_Zemfira', 'policy_code': 0, 'state_flag': 1}]"
+        },
+        {
+          "check": "exact_relevant_B_C_boundary_files_and_C_code0",
+          "passed": false,
+          "detail": "files=[('end', 'B changed')] C_orders=[{'person': 'L2_1.P143_Zemfira', 'policy_code': 0, 'state_flag': 1}]"
+        }
+      ]
+    },
+    {
+      "name": "C_order",
+      "failures": [
+        {
+          "check": "exact_relevant_B_C_boundary_files_and_C_code0",
+          "passed": false,
+          "detail": "files=[('retry', 'C payload')] C_orders=[{'person': 'L2_1.P143_Zemfira', 'policy_code': 1, 'state_flag': 1}]"
+        }
+      ]
+    },
+    {
+      "name": "C_scalar",
+      "failures": [
+        {
+          "check": "exact_relevant_B_C_boundary_files_and_C_code0",
+          "passed": false,
+          "detail": "files=[('retry', 'C payload')] C_orders=[{'person': 'L2_1.P143_Zemfira', 'policy_code': 0, 'state_flag': 1}]"
+        }
+      ]
+    },
+    {
+      "name": "fresh_page",
+      "failures": [
+        {
+          "check": "source_bound_p72_authored_reader_discriminates",
+          "passed": false,
+          "detail": "arm tag11 scalar<3; pages 13762/13773; fresh=13773; resumed=13773"
+        }
+      ]
+    },
+    {
+      "name": "reader_page",
+      "failures": [
+        {
+          "check": "connected_resumed_p72_outward_preview_return_order_fault_Load_play",
+          "passed": false,
+          "detail": "pre={'policies': {'L2_1.P143_Zemfira': 1}, 'flags': {'L2_1.P143_Zemfira': 1}} fault=1 C=b372bd554a53442ec2a2b491fb420fde0719011f9ef0b474262a7561c2ee1f2f"
+        }
+      ]
+    },
+    {
+      "name": "pre_code1",
+      "failures": [
+        {
+          "check": "connected_resumed_p72_outward_preview_return_order_fault_Load_play",
+          "passed": false,
+          "detail": "pre={'policies': {'L2_1.P143_Zemfira': 0}, 'flags': {'L2_1.P143_Zemfira': 1}} fault=1 C=b372bd554a53442ec2a2b491fb420fde0719011f9ef0b474262a7561c2ee1f2f"
+        }
+      ]
+    },
+    {
+      "name": "preview_rows",
+      "failures": [
+        {
+          "check": "connected_resumed_p72_outward_preview_return_order_fault_Load_play",
+          "passed": false,
+          "detail": "pre={'policies': {'L2_1.P143_Zemfira': 1}, 'flags': {'L2_1.P143_Zemfira': 1}} fault=1 C=b372bd554a53442ec2a2b491fb420fde0719011f9ef0b474262a7561c2ee1f2f"
+        }
+      ]
+    },
+    {
+      "name": "fault_target",
+      "failures": [
+        {
+          "check": "connected_resumed_p72_outward_preview_return_order_fault_Load_play",
+          "passed": false,
+          "detail": "pre={'policies': {'L2_1.P143_Zemfira': 1}, 'flags': {'L2_1.P143_Zemfira': 1}} fault=1 C=b372bd554a53442ec2a2b491fb420fde0719011f9ef0b474262a7561c2ee1f2f"
+        }
+      ]
+    },
+    {
+      "name": "C_sentinel_file",
+      "failures": [
+        {
+          "check": "exact_relevant_B_C_boundary_files_and_C_code0",
+          "passed": false,
+          "detail": "files=[('fault', 'C sentinel')] C_orders=[{'person': 'L2_1.P143_Zemfira', 'policy_code': 0, 'state_flag': 1}]"
+        }
+      ]
+    },
+    {
+      "name": "B_final_file",
+      "failures": [
+        {
+          "check": "exact_relevant_B_C_boundary_files_and_C_code0",
+          "passed": false,
+          "detail": "files=[('end', 'B changed')] C_orders=[{'person': 'L2_1.P143_Zemfira', 'policy_code': 0, 'state_flag': 1}]"
+        }
+      ]
+    },
+    {
+      "name": "dup_seq",
+      "failures": [
+        {
+          "check": "artifact_structure_and_physical_streams_join",
+          "passed": false,
+          "detail": "writer:boundary sequence"
+        }
+      ]
+    }
+  ],
+  "missing_relevant_pins": [
+    "replay/cs_reader.py",
+    "replay/cs_dialogue.py",
+    "replay/item_catalog.py",
+    "replay/inventory.py"
+  ],
+  "documents": {
+    "writer-B.json": {
+      "bytes": 1470,
+      "sha256": "6653d63394b72a8f830f425c542816c3c2f215787e4614986d9f70c38a028fe5",
+      "document": {
+        "boundary": "closed",
+        "committed": {
+          "L23_alfey_povtor": 3.0
+        },
+        "evaluation_sha256": "1553d981e53abf2d505ada2c0ebd025cb86a25081b94886fd97035d710f3353d",
+        "identity": {
+          "area_key": "RL_5",
+          "entry_point": {
+            "direction": 7,
+            "name": "L2_2_1_e_L2_1",
+            "script_name": "tg_exit_L2_2_1.scr",
+            "source_level": "l2_1",
+            "target_level": "L2_2_1",
+            "x": 32,
+            "y": 94
+          },
+          "level": "l2_2_1",
+          "seed": 12345,
+          "target": [
+            110,
+            63
+          ]
+        },
+        "orders": [
+          {
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 1,
+            "state_flag": 1
+          }
+        ],
+        "owner": null,
+        "party": [
+          "L2_1.P143_Zemfira"
+        ],
+        "party_result": null,
+        "policy_result": null,
+        "profile": "calculated-placed-joint-scalar-order-return-v1",
+        "quest_requests": [],
+        "resource_sha256": {
+          "Saves\\slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+          "levels\\lvl\\l2_2_1.lvl": "bb760bd55b7a32fa9e23e23aad73b03f21d40b0594cbe2d52e3280e966a4b9ea",
+          "levels\\single\\l2_1\\scripts\\tg_exit_l2_2_1.scr": "95aca632e9aeb6246b40bf24f911b28346eb05831a821003a591fda1fbe5927f",
+          "levels\\single\\l2_2_1\\l2_2_1.sef": "3a170fe6314f0d9633fc4f63450707f786bef35b197b33c4ba057700fafe9334",
+          "scripts\\dialogs\\zlato_czen_1\\l2_1.p143_zemfira.d143.age.cs": "2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd",
+          "sdb\\dialogs\\dialogsphrases.sdb": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5"
+        },
+        "schema": 11,
+        "script_owners": {},
+        "session": {
+          "day_night": 1.0,
+          "days_from_beginning": null,
+          "dialog_enabled": {
+            "2": 100.0
+          },
+          "seed": 12345.0
+        }
+      }
+    },
+    "reader-C.json": {
+      "bytes": 1470,
+      "sha256": "b372bd554a53442ec2a2b491fb420fde0719011f9ef0b474262a7561c2ee1f2f",
+      "document": {
+        "boundary": "closed",
+        "committed": {
+          "L23_alfey_povtor": 3.0
+        },
+        "evaluation_sha256": "1553d981e53abf2d505ada2c0ebd025cb86a25081b94886fd97035d710f3353d",
+        "identity": {
+          "area_key": "RL_5",
+          "entry_point": {
+            "direction": 7,
+            "name": "L2_2_1_e_L2_1",
+            "script_name": "tg_exit_L2_2_1.scr",
+            "source_level": "l2_1",
+            "target_level": "L2_2_1",
+            "x": 32,
+            "y": 94
+          },
+          "level": "l2_2_1",
+          "seed": 12345,
+          "target": [
+            110,
+            63
+          ]
+        },
+        "orders": [
+          {
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 0,
+            "state_flag": 1
+          }
+        ],
+        "owner": null,
+        "party": [
+          "L2_1.P143_Zemfira"
+        ],
+        "party_result": null,
+        "policy_result": null,
+        "profile": "calculated-placed-joint-scalar-order-return-v1",
+        "quest_requests": [],
+        "resource_sha256": {
+          "Saves\\slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+          "levels\\lvl\\l2_2_1.lvl": "bb760bd55b7a32fa9e23e23aad73b03f21d40b0594cbe2d52e3280e966a4b9ea",
+          "levels\\single\\l2_1\\scripts\\tg_exit_l2_2_1.scr": "95aca632e9aeb6246b40bf24f911b28346eb05831a821003a591fda1fbe5927f",
+          "levels\\single\\l2_2_1\\l2_2_1.sef": "3a170fe6314f0d9633fc4f63450707f786bef35b197b33c4ba057700fafe9334",
+          "scripts\\dialogs\\zlato_czen_1\\l2_1.p143_zemfira.d143.age.cs": "2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd",
+          "sdb\\dialogs\\dialogsphrases.sdb": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5"
+        },
+        "schema": 11,
+        "script_owners": {},
+        "session": {
+          "day_night": 1.0,
+          "days_from_beginning": null,
+          "dialog_enabled": {
+            "2": 100.0
+          },
+          "seed": 12345.0
+        }
+      }
+    }
+  },
+  "recovery": {
+    "seq": 18,
+    "retry_seq": 19,
+    "identical_immediate_command": true,
+    "refusal_state_equal": true,
+    "fault": {
+      "event": "writer_replace_fault",
+      "pid": 26460,
+      "target": "C:\\re\\zlato2re\\runs\\iteration1925-c206\\canonical\\reader-C.json",
+      "target_before_bytes": 75,
+      "target_before_sha256": "d87a147d5eedfab3f09336068fa9caeea289630aa146c2ef1239182ddf81fdfc",
+      "temporary_bytes": 1470,
+      "temporary_sha256": "b372bd554a53442ec2a2b491fb420fde0719011f9ef0b474262a7561c2ee1f2f",
+      "restored_before_raise": true
+    },
+    "old_target_differs_from_new": true,
+    "temporary_matches_C": true
+  },
+  "recorded_utc": "2026-11-11T23:01:59.250654+00:00",
+  "original_acceptance": {
+    "1": "supported at measured source-bound reader and separately executed continuation scope",
+    "2": "partial: same saving process dismisses the P72 continuation; executing observer is a different process",
+    "3": "supported at declared finite recorded-state scope by independent read/refusal/adjacency/file joins; retained verifier does not assert all pairs",
+    "4": "partial: missing relevant producer pins, structural/type/gating and successful consumption/output discovery predicates"
+  },
+  "totals": {
+    "command_spans": 60,
+    "boundary_file_maps": 120,
+    "read_pairs": 11,
+    "refusal_pairs": 1,
+    "adjacency_joins": 56,
+    "pins_per_process": 30,
+    "controls_including_baseline": 15,
+    "mutations": 14
+  },
+  "limits": [
+    "No product, verifier, controls, tests or desktop launched by reviewer.",
+    "Reader source binding is inspected in retained verifier and observed branch/continuation, not newly evaluated by reviewer.",
+    "26-key recorded projection; sources mirror receivers; no complete live-memory/cache/callable preservation claim.",
+    "30 observed current pins are not the complete necessary source population: cs_reader,cs_dialogue,item_catalog,inventory omitted.",
+    "writer child invokes ordinary session.run directly, not placed_terminal.main. Fresh/observer/resumed invoke actual main."
+  ]
+}
