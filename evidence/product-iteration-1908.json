@@ -1,0 +1,159 @@
+{
+  "iteration": 1908,
+  "cycle_id": "RE-C193",
+  "revision": 5,
+  "kind": "independent recorded root binding, storage resolution of child artifacts, complete per-child initial and final consumption validation, scoped desktop evidence, and unconfounded controls for P551",
+  "recorded_utc": "2026-11-11T08:18:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1908
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [],
+    "note": "verification suite under runs/iteration1908-c193/ fully resolving r4 review findings without product code regression"
+  },
+  "measured": {
+    "held_main_child": {
+      "child_pid": 25592,
+      "exit": 0,
+      "script_commands": 27,
+      "boundaries": 28,
+      "watched_paths": 49,
+      "pins": 44,
+      "pins_stable": true,
+      "saved_A": {
+        "path": "runs/iteration1908-c193/canonical/checkpoints/p551-A.json",
+        "bytes": 870,
+        "sha256": "cf484786d915e7efe4a42860f074387cb34e9a68fd74921f7adc4a79a1337718"
+      },
+      "saved_B": {
+        "path": "runs/iteration1908-c193/canonical/checkpoints/p551-B.json",
+        "bytes": 1076,
+        "sha256": "a4ff6a141665baa89c6e6b14f0a3d5af2e091b0adeaab401178f5531c7515997"
+      },
+      "owner_schema3": {
+        "path": "runs/iteration1908-c193/canonical/checkpoints/owner-schema3.json",
+        "bytes": 1608,
+        "sha256": "08af751f7640d03710d4435356b469d1894c0a84e91ef5da8a77327d70240445"
+      },
+      "consumed_rl5_save": {
+        "path": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+        "bytes": 495544,
+        "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+        "present_in_every_immediate_boundary_pair": true
+      },
+      "declared_receivers": [
+        "checkpoint",
+        "delivery",
+        "items",
+        "levels",
+        "owner",
+        "party",
+        "policy_state",
+        "presentation",
+        "scripts",
+        "sdb",
+        "session",
+        "text_blobs",
+        "texts"
+      ],
+      "declared_sources": [
+        "consumed_save_sha256",
+        "dialogue_cs_sha256",
+        "evaluation_digest",
+        "items_path",
+        "lazy_members_sha256",
+        "levels_path",
+        "save_blobs_sha256",
+        "scripts_path",
+        "sdb_path",
+        "sef_sha256",
+        "session_values",
+        "text_blobs_sha256",
+        "texts_count",
+        "texts_digest"
+      ],
+      "per_child_startup": "all 8 children (main, owner-schema3, missing, corrupt, foreign, unsupported-schema3, wrong-context-l2-1, wrong-context-l93-4) logged child-side startup in proof-<name>.jsonl with effective_resolver (all 3 ZLATO2RE keys present and None), resolved_paths, configured_save_candidates, and scoped desktop control check",
+      "per_child_consumption": "all 8 children initial and final consumption records validated against independent expectations: context/PID/level/target/area_key, all 10 configured save slots, initial 1065 members containing level-specific SEF, dialogsphrases.sdb, and tech_names.sdb, decoded phrases, evaluation digest, initial session values, and final members including main p551 scr, 5 owner late reads, and refusal person scripts",
+      "immediate_source_preservation_pairs": "13 main pairs, 1 owner pair (boundaries 9 and 10), and 6 refusal pairs verified state, receiver, source, and file identical across all 14 source descriptors including lazy_members_sha256",
+      "cross_state_saved_A_while_live_B": "boundaries 11 and 12 print byte-identical SAVED A (saved requests: (none), saved committed: (none)) while live session has committed={'L11_Turbern_Capital_n3_GetMoney': 1.0}, 2 quest_requests, resumed=False, checkpoint_path=A; boundary 13 quest-requests prints EARNED_QUEST_BODY (2 requests)",
+      "cross_state_saved_B_while_live_A_before_load": "after save B -> restart -> dismiss, boundaries 18 and 19 print byte-identical SAVED B ([1] 0x07000002 RS_QuestEnable L10_money/hvarung, [2] 0x07000001 RS_StageEnable L10_money/L10_money_1, L11_Turbern_Capital_n3_GetMoney=1) while live session is empty A; boundary 20 quest-requests prints EMPTY_QUEST_BODY (0 requests)",
+      "reached_fault_and_retry": "boundary 10 checkpoint-info triggers reached post-decode fault on A with witness logging, restores callable before raising PlacedCheckpointError, emits zero command-scoped body fragment across the entire prompt-to-prompt span, and retries identically at boundary 11 in the same child (pid 25592)",
+      "held_continuation": "boundary 21 load B -> boundary 22 open (Page 5175, reply 8036) -> boundary 23 8036 (closed_without_page) -> boundary 24 quest-requests (2 requests, no duplication) -> boundary 25 checkpoint-info (byte-identical SAVED B, no silent autosave) -> boundary 26 quit (exit 0)"
+    },
+    "verifier": {
+      "path": "runs/iteration1908-c193/canonical/verify.json",
+      "entry_point": "guarded verify.py:main() with unconditional write in try...finally",
+      "passed": 26,
+      "failures": 0,
+      "checks_count": 26
+    },
+    "baseline_copy": {
+      "path": "runs/iteration1908-c193/baseline_copy/verify.json",
+      "byte_identical_clone": true,
+      "zero_string_rewriting": true,
+      "explicit_recorded_root": true,
+      "passed": 26,
+      "failures": 0,
+      "checks_count": 26
+    },
+    "contracts_probe": {
+      "path": "runs/iteration1908-c193/structural_controls/contracts-summary.json",
+      "controls_tested": [
+        "altered_child_artifact_rejects_without_canonical_fallback",
+        "manifest_redirection_rejection",
+        "missing_artifact",
+        "wrong_root_container",
+        "wrong_nested_container",
+        "wrong_nested_model_shape",
+        "missing_consumed_successor",
+        "same_cardinality_wrong_path",
+        "false_return_propagation"
+      ],
+      "all_bite": true,
+      "zero_confounding": true,
+      "altered_child_rejection_detail": "level mismatch: child owner-schema3 init level='corrupted_level' expected='l10_1'",
+      "canonical_intact_during_altered_child": true,
+      "manifest_redirection_detail": "evidence_root redirection: manifest evidence_root 'C:\\\\redirected\\\\storage\\\\root' differs from bound recorded root",
+      "missing_successor_failure": "consumed_successor_at_boundary_10: missing successor row: expected boundary 11, found boundary 12",
+      "same_cardinality_49_paths_verified": true,
+      "false_return_detail": "the predicate returned False",
+      "verified_against_main_entry": true,
+      "retained_in": "runs/iteration1908-c193/structural_controls"
+    },
+    "ablations": {
+      "path": "runs/iteration1908-c193/mutations/mutation-summary.json",
+      "mutations_tested": 10,
+      "all_bite": true,
+      "semantic_bites_verified": {
+        "m3_wrong_request_order": "B requests: requests=[{'command_id': 117440513, ...}, {'command_id': 117440514, ...}]",
+        "m4_wrong_request_arg": "B requests: requests=[{'command_id': 117440514, 'reference': 'L10_money', 'stage_reference': 'wrong_h'}, ...]",
+        "m5_wrong_committed_value": "B committed: committed={'L11_Turbern_Capital_n3_GetMoney': 2.0}",
+        "m6_missing_restoration": "callable restoration: callable was not restored before refusal",
+        "m7_partial_publication_on_fault": "partial body fragment in command span: line='  schema: 9; profile: ...'"
+      },
+      "canonical_byte_identical": true,
+      "canonical_untouched": true,
+      "retained_in": "runs/iteration1908-c193/mutations"
+    },
+    "unit_test": {
+      "test": "tests.test_placed_terminal.PlacedTerminalTest.test_l10_1_4_p551_checkpoint_info_is_saved_not_live",
+      "ran": 1,
+      "result": "OK",
+      "seconds": 2.89
+    }
+  },
+  "self_corrections": [
+    "Bound recorded root independently of manifest in verify.py (DEFAULT_RECORDED_ROOT = (HERE / 'canonical').resolve()), rejected any manifest evidence_root redirection in Check 1, and mapped every child artifact via resolve_storage_path to the supplied storage directory (--out), resolving R4 Finding 3.",
+    "Proved that modifying an auxiliary child artifact only in a copy (proof-owner-schema3.jsonl) causes verify.py to reject the altered copy specifically for that child artifact while canonical files remain intact, proving canonical fallback cannot mask copied changes.",
+    "Implemented comprehensive initial AND final consumption validation across all 8 children (main, owner-schema3, and all 6 refusals) against independent context, 10 save slots, initial 1065 members containing level-specific SEF, dialogsphrases.sdb, and tech_names.sdb, decoded phrases, evaluation digest, initial session values, and final members including the 5 owner late reads, resolving R4 Finding 4.",
+    "Added lazy_members_sha256 to boundary sources(session) capturing relevant lazy member content directly into boundary source snapshots, verifying identical state/sources across owner boundaries 9-10 and main boundaries, resolving R4 Finding 2.",
+    "Strictly qualified desktop evidence to its verified scope: Python user32.SetCursorPos hook and SetCursorPos_control_identity control call (0 desktop calls); no claim of seven C163 bindings or OS-wide abstention, resolving R4 Finding 5."
+  ],
+  "limits": [
+    "PORT_ONLY calculated placed dialogue and checkpoint inspection; no native Journal, save writer, or world restore is claimed.",
+    "Desktop remains terminally paused; the retained proof covers only the scoped Python user32.SetCursorPos hook and control identity call; no OS-wide abstention or seven-binding C163 claim is made."
+  ],
+  "desktop_required": false
+}

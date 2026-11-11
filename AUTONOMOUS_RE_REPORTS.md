@@ -88,3 +88,15 @@ Executed Iteration 1907 under RE-C193 r4 (G5), resolving all r3 review findings:
 
 Unit test passed OK. Retained evidence is complete and ready for early `@slow` review.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1908, "iteration_id": "Iteration1908", "cycle_id": "RE-C193", "started_utc": "2026-11-11T07:59:49.784738+00:00"} -->
+
+<!-- re-report {"iteration": 1908, "iteration_id": "Iteration1908", "cycle_id": "RE-C193", "outcome": "completed", "body_sha256": "6cd795dc224f21f91a137447ded8d06feeae2bd3225c3f03078277737cd4d003"} -->
+Iteration 1908 (RE-C193 r5, Milestone G5) resolved all R4 findings through a clean verification lifecycle in `runs/iteration1908-c193/`:
+
+1. **Independent Root & Storage Resolution**: Bound `DEFAULT_RECORDED_ROOT` independently of `manifest.json`; rejected `evidence_root` redirection in Check 1; mapped every child artifact via `resolve_storage_path` into `--out`. Demonstrated `baseline_copy` passes 26/26 with explicit `--recorded-root`, while mutating `proof-owner-schema3.jsonl` only in copy causes `verify.py` rejection specifically on that child artifact without canonical fallback.
+2. **Complete Per-Child Consumption**: Validated initial AND final consumption records across all 8 children (`main`, `owner-schema3`, and 6 refusals) against independent expectations: context/PID/level/target/area, 10 save slots, initial 1065 members (level SEF, `dialogsphrases.sdb`, `tech_names.sdb`), decoded phrases (12022, `aa0500fa...`), evaluation digest, session values, and final members (main p551 scr, 5 owner late reads, refusal person scripts).
+3. **Immediate Source Preservation**: Added `lazy_members_sha256` to `sources(session)` (14 descriptors), verifying source preservation across owner boundaries 9–10 and main boundaries.
+4. **Scoped Desktop Evidence**: Scoped strictly to Python `user32.SetCursorPos` hook and `SetCursorPos_control_identity` control call (0 desktop calls).
+5. **Controls**: All 7 structural controls + 2 regression controls bite; 10 semantic ablations bite; canonical hash tree verified byte-identical. Unit test passed.
+<!-- /re-report -->
