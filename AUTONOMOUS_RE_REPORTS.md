@@ -72,3 +72,19 @@ Iteration 1906 completes the RE-C193 r3 verification suite under `runs/iteration
 3. **Attributable Consumption & Resolver**: `child_consumed_inputs` binds actual consumed bytes and SHA-256 digests for `slot1.sav`, `sef`, `cs`, `sdb`, and decoded phrases (`texts_digest`) to independent expectations. Startup logging verifies declared resolver keys (`ZLATO2RE_HOST_CONFIG`, `ZLATO2RE_AUTHORITATIVE_ZLATO2`, `ZLATO2RE_PAK_DATA_DIR`) are explicitly present and `None`.
 4. **Command-Scoped Publication & Ablations**: The fault check inspects the entire prompt-to-prompt output span, proving zero partial body fragments. All 10 negative mutations bite while canonical evidence remains byte-identical.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1907, "iteration_id": "Iteration1907", "cycle_id": "RE-C193", "started_utc": "2026-11-11T06:39:01.867441+00:00"} -->
+
+<!-- re-report {"iteration": 1907, "iteration_id": "Iteration1907", "cycle_id": "RE-C193", "outcome": "completed", "body_sha256": "950d03fdace93ac103bcef62ee57108aced36d8e709453857ef3fb46e7e44b32"} -->
+# Iteration 1907 Report: RE-C193 r4 Verification
+
+Executed Iteration 1907 under RE-C193 r4 (G5), resolving all r3 review findings:
+
+1. **Byte-Identical Baseline**: `verify.py` accepts artifact location separately from recorded evidence root (`RECORDED_ROOT`). An unmodified byte-for-byte clone (`baseline_copy`) passes 26/26 with 0 failures with zero string rewriting.
+2. **Unconfounded Structural Controls**: `contracts_probe.py` confirms all 7 controls bite via `verify.py` main. `same_cardinality_wrong_path` swaps `slot1.sav` with unwatched `slot99.sav`, preserving strictly 49 unique normalized paths on both sides. `missing_consumed_successor` removes row 11 completely, emitting dedicated `missing successor row: expected boundary 11, found boundary 12`. `false_return_propagation` records `the predicate returned False`.
+3. **Pre-Construction Read Capture**: Passive interceptors on `Path.read_bytes` and `Pak.read` installed before session creation capture actual consumer-edge reads (including constructor save read via `configured_area_save_inputs`, members, decoded phrases digest) without secondary `save_blobs()` reread or observer mutation.
+4. **Command-Span Publication**: Complete prompt-to-prompt command 10 output span is inspected, proving zero partial body fragments before or after refusal.
+5. **Semantic Ablations**: All 10 mutations bite directly on semantic dimensions (`B requests`, `B committed`, `callable restoration`, command-span fragment). Canonical artifacts remain 100% byte-identical.
+
+Unit test passed OK. Retained evidence is complete and ready for early `@slow` review.
+<!-- /re-report -->

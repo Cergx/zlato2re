@@ -1,0 +1,176 @@
+{
+  "iteration": 1907,
+  "cycle_id": "RE-C193",
+  "revision": 4,
+  "kind": "pristine byte-identical copied baseline, pre-construction passive read capture, unconfounded structural controls, command-span publication check, and semantic ablations for P551",
+  "recorded_utc": "2026-11-11T07:05:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1907
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [],
+    "note": "verification suite under runs/iteration1907-c193/ fully resolving r3 review findings without product code regression"
+  },
+  "measured": {
+    "held_main_child": {
+      "child_pid": 21592,
+      "exit": 0,
+      "script_commands": 27,
+      "boundaries": 28,
+      "watched_paths": 49,
+      "pins": 44,
+      "pins_stable": true,
+      "saved_A": {
+        "path": "runs/iteration1907-c193/canonical/checkpoints/p551-A.json",
+        "bytes": 870,
+        "sha256": "cf484786d915e7efe4a42860f074387cb34e9a68fd74921f7adc4a79a1337718"
+      },
+      "saved_B": {
+        "path": "runs/iteration1907-c193/canonical/checkpoints/p551-B.json",
+        "bytes": 1076,
+        "sha256": "a4ff6a141665baa89c6e6b14f0a3d5af2e091b0adeaab401178f5531c7515997"
+      },
+      "owner_schema3": {
+        "path": "runs/iteration1907-c193/canonical/checkpoints/owner-schema3.json",
+        "bytes": 1608,
+        "sha256": "08af751f7640d03710d4435356b469d1894c0a84e91ef5da8a77327d70240445"
+      },
+      "consumed_rl5_save": {
+        "path": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+        "bytes": 495544,
+        "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+        "present_in_every_immediate_boundary_pair": true
+      },
+      "declared_receivers": [
+        "checkpoint",
+        "delivery",
+        "items",
+        "levels",
+        "owner",
+        "party",
+        "policy_state",
+        "presentation",
+        "scripts",
+        "sdb",
+        "session",
+        "text_blobs",
+        "texts"
+      ],
+      "declared_sources": [
+        "consumed_save_sha256",
+        "dialogue_cs_sha256",
+        "evaluation_digest",
+        "items_path",
+        "levels_path",
+        "save_blobs_sha256",
+        "scripts_path",
+        "sdb_path",
+        "sef_sha256",
+        "session_values",
+        "text_blobs_sha256",
+        "texts_count",
+        "texts_digest"
+      ],
+      "child_consumed_inputs": {
+        "event": "child_consumed_inputs",
+        "capture_mode": "pre-construction passive interceptor ledger on Path.read_bytes and Pak.read without secondary save_blobs reread or session mutation",
+        "consumed_save_bytes": 495544,
+        "consumed_save_sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+        "sef_bytes": 1557,
+        "sef_sha256": "831bdbafc838f87d9ee25f62103c4d138fd19c16e2be3a8b56d8e47cc001f079",
+        "dialogue_cs_bytes": 10547,
+        "dialogue_cs_sha256": "9b0611650770e39c51b7ffc3cab514f0a0e5f804c62955544bef36883d7c2de5",
+        "phrase_sdb_bytes": 854634,
+        "phrase_sdb_sha256": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5",
+        "texts_count": 12022,
+        "texts_digest": "aa0500fa2b492130cc3b32ac685d0ff78aa0979e7685c0e816b9244dcf74fbf8",
+        "evaluation_digest": "1553d981e53abf2d505ada2c0ebd025cb86a25081b94886fd97035d710f3353d",
+        "session_values": {
+          "day_night": 1.0,
+          "days_from_beginning": null,
+          "dialog_enabled": {
+            "2": 100.0
+          },
+          "seed": 12345
+        }
+      },
+      "per_child_startup": "all 8 children (main, owner-schema3, missing, corrupt, foreign, unsupported-schema3, wrong-context-l2-1, wrong-context-l93-4) logged child-side startup in proof-<name>.jsonl with effective_resolver (all 3 ZLATO2RE keys present and None), resolved_paths, configured_save_candidates, and desktop control check",
+      "cross_state_saved_A_while_live_B": "boundaries 11 and 12 print byte-identical SAVED A (saved requests: (none), saved committed: (none)) while live session has committed={'L11_Turbern_Capital_n3_GetMoney': 1.0}, 2 quest_requests, resumed=False, checkpoint_path=A; boundary 13 quest-requests prints EARNED_QUEST_BODY (2 requests)",
+      "cross_state_saved_B_while_live_A_before_load": "after save B -> restart -> dismiss, boundaries 18 and 19 print byte-identical SAVED B ([1] 0x07000002 RS_QuestEnable L10_money/hvarung, [2] 0x07000001 RS_StageEnable L10_money/L10_money_1, L11_Turbern_Capital_n3_GetMoney=1) while live session is empty A; boundary 20 quest-requests prints EMPTY_QUEST_BODY (0 requests)",
+      "reached_fault_and_retry": "boundary 10 checkpoint-info triggers reached post-decode fault on A with witness logging, restores callable before raising PlacedCheckpointError, emits zero command-scoped body fragment across the entire prompt-to-prompt span, and retries identically at boundary 11 in the same child (pid 21592)",
+      "held_continuation": "boundary 21 load B -> boundary 22 open (Page 5175, reply 8036) -> boundary 23 8036 (closed_without_page) -> boundary 24 quest-requests (2 requests, no duplication) -> boundary 25 checkpoint-info (byte-identical SAVED B, no silent autosave) -> boundary 26 quit (exit 0)"
+    },
+    "verifier": {
+      "path": "runs/iteration1907-c193/canonical/verify.json",
+      "entry_point": "guarded verify.py:main() with unconditional write in try...finally",
+      "passed": 26,
+      "failures": 0,
+      "checks_count": 26
+    },
+    "baseline_copy": {
+      "path": "runs/iteration1907-c193/baseline_copy/verify.json",
+      "byte_identical_clone": true,
+      "zero_string_rewriting": true,
+      "unmodified_passed": true,
+      "passed": 26,
+      "failures": 0,
+      "checks_count": 26
+    },
+    "contracts_probe": {
+      "path": "runs/iteration1907-c193/structural_controls/contracts-summary.json",
+      "controls_tested": [
+        "missing_artifact",
+        "wrong_root_container",
+        "wrong_nested_container",
+        "wrong_nested_model_shape",
+        "missing_consumed_successor",
+        "same_cardinality_wrong_path",
+        "false_return_propagation"
+      ],
+      "all_bite": true,
+      "zero_confounding": true,
+      "missing_successor_failure": "consumed_successor_at_boundary_10: missing successor row: expected boundary 11, found boundary 12",
+      "same_cardinality_49_paths_verified": true,
+      "false_return_detail": "the predicate returned False",
+      "verified_against_main_entry": true,
+      "retained_in": "runs/iteration1907-c193/structural_controls"
+    },
+    "ablations": {
+      "path": "runs/iteration1907-c193/mutations/mutation-summary.json",
+      "mutations_tested": 10,
+      "all_bite": true,
+      "semantic_bites_verified": {
+        "m3_wrong_request_order": "B requests: requests=[{'command_id': 117440513, ...}, {'command_id': 117440514, ...}]",
+        "m4_wrong_request_arg": "B requests: requests=[{'command_id': 117440514, 'reference': 'L10_money', 'stage_reference': 'wrong_h'}, ...]",
+        "m5_wrong_committed_value": "B committed: committed={'L11_Turbern_Capital_n3_GetMoney': 2.0}",
+        "m6_missing_restoration": "callable restoration: callable was not restored before refusal",
+        "m7_partial_publication_on_fault": "partial body fragment in command span: line='  schema: 9; profile: ...'"
+      },
+      "canonical_byte_identical": true,
+      "canonical_untouched": true,
+      "retained_in": "runs/iteration1907-c193/mutations"
+    },
+    "unit_test": {
+      "test": "tests.test_placed_terminal.PlacedTerminalTest.test_l10_1_4_p551_checkpoint_info_is_saved_not_live",
+      "ran": 1,
+      "result": "OK",
+      "seconds": 2.88
+    }
+  },
+  "self_corrections": [
+    "Separated artifact location from recorded evidence root in verify.py, allowing a byte-for-byte identical copy (baseline_copy) to pass 26/26 with zero string or path rewrites.",
+    "Corrected same-cardinality path control to swap slot1.sav with unwatched slot99.sav, maintaining strictly 49 unique normalized paths on both sides without cardinality collapse (49->48).",
+    "Removed boundary row 11 completely in missing_consumed_successor control and demonstrated the specific missing successor row failure ('missing successor row: expected boundary 11, found boundary 12').",
+    "Expanded publication verification to inspect the complete prompt-to-prompt command 10 output span, verifying zero partial body fragments before or after refusal.",
+    "Installed pre-construction passive read wrappers on Path.read_bytes and Pak.read, capturing true consumer-edge reads (including constructor save read via configured_area_save_inputs) without secondary save_blobs reread or session mutation.",
+    "Updated semantic ablations (wrong_request_order, wrong_request_arg, wrong_committed_value) with matching hash copies so disk match passes and checks bite directly on their semantic dimensions.",
+    "Tested callable restoration directly via callable_restored = False, biting cleanly on missing callable restoration."
+  ],
+  "limits": [
+    "PORT_ONLY calculated placed dialogue and checkpoint inspection; no native Journal, save writer, or world restore is claimed.",
+    "Desktop remains terminally paused; verified under C163 user32 hook-binding guard (0 non-control desktop calls)."
+  ],
+  "desktop_required": false
+}
