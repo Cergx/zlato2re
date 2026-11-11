@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C192",
+  "revision": 4,
+  "method": "Read-only source/artifact review and independent hash/pair/accounting analysis; no product, launcher, verifier, mutation, test, build or desktop execution.",
+  "accounting": {
+    "baseline": 1893,
+    "review_baseline": 1899,
+    "N": 3,
+    "starts": [
+      1894,
+      1895,
+      1896,
+      1897,
+      1898,
+      1899,
+      1900,
+      1901,
+      1902
+    ],
+    "outcomes": {
+      "1894": "completed",
+      "1895": "completed",
+      "1896": "completed",
+      "1897": "completed",
+      "1898": "completed",
+      "1899": "completed",
+      "1900": "completed",
+      "1901": "completed",
+      "1902": "completed"
+    },
+    "cycle_count": 9,
+    "interval": [
+      1900,
+      1901,
+      1902
+    ],
+    "unused_ceiling_starts": 1
+  },
+  "raw_acquisition": {
+    "retained_checks": 21,
+    "retained_passed": 21,
+    "retained_main_checks": 72,
+    "retained_main_passed": 72,
+    "writer_pid": 8500,
+    "read_pid": 23200,
+    "fresh_pid": 25004,
+    "exits": {
+      "writer": 0,
+      "read": 0,
+      "fresh": 0
+    },
+    "stream_digest_joins": {
+      "writer": {
+        "stdin": true,
+        "stdout": true,
+        "stderr": true
+      },
+      "read": {
+        "stdin": true,
+        "stdout": true,
+        "stderr": true
+      },
+      "fresh": {
+        "stdin": true,
+        "stdout": true,
+        "stderr": true
+      }
+    },
+    "source_pin_joins": {
+      "replay\\placed_checkpoint.py": true,
+      "replay\\placed_session.py": true,
+      "replay\\placed_terminal.py": true,
+      "tests\\test_placed_terminal.py": true,
+      "runs\\iteration1898-c192\\envelope_child.py": true,
+      "runs\\iteration1899-c192\\child.py": true,
+      "runs\\iteration1898-c192\\fresh_child.py": true,
+      "runs\\iteration1900-c192\\verify_main.py": true
+    },
+    "read_pairs": [
+      {
+        "index": 5,
+        "event": "inspect",
+        "fields": 36,
+        "equal": true,
+        "file_aliases_equal_expected": true
+      },
+      {
+        "index": 6,
+        "event": "quest-requests",
+        "fields": 36,
+        "equal": true,
+        "file_aliases_equal_expected": true
+      },
+      {
+        "index": 8,
+        "event": "inspect",
+        "fields": 36,
+        "equal": true,
+        "file_aliases_equal_expected": true
+      },
+      {
+        "index": 9,
+        "event": "quest-requests",
+        "fields": 36,
+        "equal": true,
+        "file_aliases_equal_expected": true
+      },
+      {
+        "index": 11,
+        "event": "inspect",
+        "fields": 36,
+        "equal": true,
+        "file_aliases_equal_expected": true
+      },
+      {
+        "index": 12,
+        "event": "quest-requests",
+        "fields": 36,
+        "equal": true,
+        "file_aliases_equal_expected": true
+      },
+      {
+        "index": 13,
+        "event": "inspect",
+        "fields": 36,
+        "equal": true,
+        "file_aliases_equal_expected": true
+      },
+      {
+        "index": 14,
+        "event": "quest-requests",
+        "fields": 36,
+        "equal": true,
+        "file_aliases_equal_expected": true
+      },
+      {
+        "index": 15,
+        "event": "inspect",
+        "fields": 36,
+        "equal": true,
+        "file_aliases_equal_expected": true
+      },
+      {
+        "index": 16,
+        "event": "quest-requests",
+        "fields": 36,
+        "equal": true,
+        "file_aliases_equal_expected": true
+      },
+      {
+        "index": 18,
+        "event": "inspect",
+        "fields": 36,
+        "equal": true,
+        "file_aliases_equal_expected": true
+      },
+      {
+        "index": 19,
+        "event": "quest-requests",
+        "fields": 36,
+        "equal": true,
+        "file_aliases_equal_expected": true
+      },
+      {
+        "index": 21,
+        "event": "inspect",
+        "fields": 36,
+        "equal": true,
+        "file_aliases_equal_expected": true
+      },
+      {
+        "index": 22,
+        "event": "quest-requests",
+        "fields": 36,
+        "equal": true,
+        "file_aliases_equal_expected": true
+      }
+    ],
+    "writer_refusals": [
+      {
+        "index": 7,
+        "event": "save",
+        "error": "PlacedSessionRefused: cannot save while a page is open; dismiss or answer it first",
+        "equal": true
+      },
+      {
+        "index": 11,
+        "event": "resume",
+        "error": "PlacedCheckpointError: P551 requests are not the exact authored two-request sequence",
+        "equal": true
+      },
+      {
+        "index": 13,
+        "event": "save",
+        "error": "OSError: injected P551 publication failure",
+        "equal": true
+      }
+    ],
+    "passive": {
+      "pid": 25004,
+      "view": null,
+      "committed": {
+        "L11_Turbern_Capital_n3_GetMoney": 1.0
+      },
+      "quest_requests": [
+        {
+          "command_id": 117440514,
+          "reference": "L10_money",
+          "stage_reference": "hvarung"
+        },
+        {
+          "command_id": 117440513,
+          "reference": "L10_money",
+          "stage_reference": "L10_money_1"
+        }
+      ],
+      "resumed": true,
+      "checkpoint_path": "C:\\re\\zlato2re\\runs\\iteration1901-c192\\run\\b.json"
+    },
+    "file_digests": {
+      "a": {
+        "bytes": 870,
+        "sha256": "cf484786d915e7efe4a42860f074387cb34e9a68fd74921f7adc4a79a1337718"
+      },
+      "active": null,
+      "b": {
+        "bytes": 1076,
+        "sha256": "a4ff6a141665baa89c6e6b14f0a3d5af2e091b0adeaab401178f5531c7515997"
+      },
+      "bad": {
+        "bytes": 989,
+        "sha256": "542845c15efe1c91c41fd72bb125f4708dde2b5cf0224422e16099c6a0c93380"
+      },
+      "configured_save": {
+        "bytes": 495544,
+        "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+      },
+      "fault": {
+        "bytes": 1076,
+        "sha256": "a4ff6a141665baa89c6e6b14f0a3d5af2e091b0adeaab401178f5531c7515997"
+      },
+      "seed_a": {
+        "bytes": 870,
+        "sha256": "cf484786d915e7efe4a42860f074387cb34e9a68fd74921f7adc4a79a1337718"
+      },
+      "seed_b": {
+        "bytes": 1076,
+        "sha256": "a4ff6a141665baa89c6e6b14f0a3d5af2e091b0adeaab401178f5531c7515997"
+      }
+    }
+  },
+  "source_findings": {
+    "verify_main.py": "Replay-free, but unguarded open/json.load/event indexing and nested accesses remain; stale-shape checks six outer keys only. No unconditional failure-summary path for malformed artifacts. Matches 36 legacy keys, omits trade_preview/source receiver contents. Alias-key sets, not independent alias-to-raw-path joins.",
+    "acquire.py": "Three separate product children. Writer wraps save/resume/restart but not public reads; read child wraps reads but has neither writer nor consumed-decoder fault; fresh child records passive startup. No new consumed-decoder recovery child. raw_run directs real binary file descriptors, but manifest omits argv/cwd/PID and ordered write boundaries. Resource hashes computed once in parent and reused by pins(); no child resource-consumption/resolver join. Helper full_snapshot.py/acquire.py/config/sink not in eight source pins. Module-level rmtree makes rerun destructive to canonical run.",
+    "denial_sink.py": "Direct session.print_quest_requests(custom stream) call; self-comparison of class identity string at stream.write, one PermissionError. Not installed desktop-access guards in any ordinary product child.",
+    "mutations": "1900 seven named failures and1902 three named failures retained; model-field additionally fails pair. Same-cardinality substitution names read-pair, not exact-path predicate. No malformed-root/missing indexed successor/raw failed-fragment/provenance mutation controls demonstrated."
+  },
+  "original_acceptance": {
+    "1": "bounded supported",
+    "2": "bounded supported by combined evidence",
+    "3": "partial",
+    "4": "partial"
+  },
+  "successor_scope_source": "placed_session.checkpoint_info rejects context != owner; print_checkpoint_info unconditionally accesses document owner. Existing strict schema9 decode returns committed/requests without installing state. New saved-P551 inspection is independently executable, not C190/C192 proof repair.",
+  "hashes": {
+    "runs/iteration1900-c192/verify_main.py": "1b7c7aa1a6dcc2af65ee463054b5d0e3e8fd16a2a0a075ec5e7a772e247d7d0d",
+    "runs/iteration1900-c192/mutation-main.json": "c55882459579e57457f47cbe09d8365f8331e04eba1a7dbdd16ef47a00c4025b",
+    "runs/iteration1901-c192/acquire.py": "5c692b7e94f1bac0d6eab0afd202da482b0acd9718d6a602479952a00ec0c5c4",
+    "runs/iteration1901-c192/acquisition-summary.json": "0e6918cc928d202b30605653dc2e26e9a5d814aff3efdbb957eafd9aae044dbc",
+    "runs/iteration1901-c192/main-verify.json": "a16da7bc7ca2a17454bfd23ccf3eb09d258254ebf041679bb1d785652eed7261",
+    "runs/iteration1901-c192/prelaunch.json": "241806bd4f48f658bb6973c650418bdae87d5cfe7e652543c36c3a8a57810cc1",
+    "runs/iteration1901-c192/run/writer-observations.json": "972c4d0efef841951471ea438a1a765cb15cc097811bf8c52b2169944be98fd5",
+    "runs/iteration1901-c192/run/read-observations.json": "a369daf52c0ba9e1abc51159c1e2b3e93a600560958e5aaba1765100be01be96",
+    "runs/iteration1901-c192/run/passive-full.json": "c75c71efb9bfcbc189bb2acab04c2983cd79e121eff306fab7a81f0b317acc79",
+    "runs/iteration1902-c192/denial_sink.py": "061838678cfd6d01977f5732e52f01e39098649003e1f3dbbf573823d4d5a593",
+    "runs/iteration1902-c192/denial-sink.json": "938bb3b69b8349d8a7c9e0e48ce7ac70a46eb6d05a62061b6df6ce9b8fc5c82b",
+    "runs/iteration1902-c192/mutation-1901.json": "1db22b9919a985855e8907e7c00ecd41f51cb18173e445236398e9b1a18c9230"
+  }
+}

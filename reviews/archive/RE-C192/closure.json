@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C192",
+  "final_revision": 4,
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "outcome": "Bounded strict schema9 P551 A/B persistence, discriminating Loads/stale retirement, passive-before-open continuation and earlier two recovery edges supported. Original full joined preservation/structural/provenance acceptance remains partial; freeze rather than repeat adjacent proof probes.",
+  "baseline_iteration": 1893,
+  "review_baseline": 1899,
+  "review_budget": 3,
+  "iteration_range": [
+    1894,
+    1902
+  ],
+  "cycle_started_iterations": 9,
+  "cycle_started_iteration_ids": [
+    1894,
+    1895,
+    1896,
+    1897,
+    1898,
+    1899,
+    1900,
+    1901,
+    1902
+  ],
+  "counted_iterations": 9,
+  "final_interval_iterations": 3,
+  "final_interval_iteration_ids": [
+    1900,
+    1901,
+    1902
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 1,
+  "durable_starts": [
+    {
+      "iteration": 1894,
+      "iteration_id": "Iteration1894",
+      "cycle_id": "RE-C192",
+      "started_utc": "2026-11-10T21:06:14.095438+00:00"
+    },
+    {
+      "iteration": 1895,
+      "iteration_id": "Iteration1895",
+      "cycle_id": "RE-C192",
+      "started_utc": "2026-11-10T22:09:08.774570+00:00"
+    },
+    {
+      "iteration": 1896,
+      "iteration_id": "Iteration1896",
+      "cycle_id": "RE-C192",
+      "started_utc": "2026-11-10T22:14:05.522860+00:00"
+    },
+    {
+      "iteration": 1897,
+      "iteration_id": "Iteration1897",
+      "cycle_id": "RE-C192",
+      "started_utc": "2026-11-10T22:23:10.497799+00:00"
+    },
+    {
+      "iteration": 1898,
+      "iteration_id": "Iteration1898",
+      "cycle_id": "RE-C192",
+      "started_utc": "2026-11-10T22:35:09.301445+00:00"
+    },
+    {
+      "iteration": 1899,
+      "iteration_id": "Iteration1899",
+      "cycle_id": "RE-C192",
+      "started_utc": "2026-11-10T23:08:49.321823+00:00"
+    },
+    {
+      "iteration": 1900,
+      "iteration_id": "Iteration1900",
+      "cycle_id": "RE-C192",
+      "started_utc": "2026-11-10T23:19:50.677415+00:00"
+    },
+    {
+      "iteration": 1901,
+      "iteration_id": "Iteration1901",
+      "cycle_id": "RE-C192",
+      "started_utc": "2026-11-10T23:31:03.757381+00:00"
+    },
+    {
+      "iteration": 1902,
+      "iteration_id": "Iteration1902",
+      "cycle_id": "RE-C192",
+      "started_utc": "2026-11-10T23:32:35.000272+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1894,
+      "iteration_id": "Iteration1894",
+      "cycle_id": "RE-C192",
+      "outcome": "completed",
+      "body_sha256": "70fe51f880613cc9b4821e3b523b3689ad17fdcc86c7a2a608b254b419f96235"
+    },
+    {
+      "iteration": 1895,
+      "iteration_id": "Iteration1895",
+      "cycle_id": "RE-C192",
+      "outcome": "completed",
+      "body_sha256": "9e7f724637e3ebfc7f335ea118f579c5855d1d07bc4810ed6edc29289f80c80d"
+    },
+    {
+      "iteration": 1896,
+      "iteration_id": "Iteration1896",
+      "cycle_id": "RE-C192",
+      "outcome": "completed",
+      "body_sha256": "a365f91d4bdd7dc58bac5655d34fbced98f2c2ef0e3e2115b0625aa54c6ec1d9"
+    },
+    {
+      "iteration": 1897,
+      "iteration_id": "Iteration1897",
+      "cycle_id": "RE-C192",
+      "outcome": "completed",
+      "body_sha256": "ea67b3a519ba23ad7048687ffe2e0ba9125950a901d1eb9c9c3f9d022b38f4a9"
+    },
+    {
+      "iteration": 1898,
+      "iteration_id": "Iteration1898",
+      "cycle_id": "RE-C192",
+      "outcome": "completed",
+      "body_sha256": "5307df9bb49ec0ae321cc5e27027d1ba7b828e70268a2f9b6a3dc29f881e9d63"
+    },
+    {
+      "iteration": 1899,
+      "iteration_id": "Iteration1899",
+      "cycle_id": "RE-C192",
+      "outcome": "completed",
+      "body_sha256": "ed1d46738efb101326b460ee5699261089c597750c4d487f97aa835ec9adfddd"
+    },
+    {
+      "iteration": 1900,
+      "iteration_id": "Iteration1900",
+      "cycle_id": "RE-C192",
+      "outcome": "completed",
+      "body_sha256": "9d9c8027c984131c2124a56d5b3a703320304336dac7c8759c75e8568880164e"
+    },
+    {
+      "iteration": 1901,
+      "iteration_id": "Iteration1901",
+      "cycle_id": "RE-C192",
+      "outcome": "completed",
+      "body_sha256": "c8d383da8a52ed69e364aea99672cef7207a7f72b5d80472ebfab3aa23f383a2"
+    },
+    {
+      "iteration": 1902,
+      "iteration_id": "Iteration1902",
+      "cycle_id": "RE-C192",
+      "outcome": "completed",
+      "body_sha256": "9ff8f23694c77ed07736895ba1e38ff8ba322eeb8c7fc5bdbb9930fe691fc845"
+    }
+  ],
+  "late_start_disclosure": "All canonical report bodies and late durable start disclosures retained verbatim, including1899/1901 and prior preserved accounting; no backdating or reclassification.",
+  "review_path": "reviews/review-RE-C192-r4.md",
+  "review_sha256": "3fe8ee767308666bd91c100534b361be5826709a92e3fd64126e00a8ef9d8c68",
+  "reviewer_verification_path": "reviews/archive/RE-C192/reviewer-verification-r4.json",
+  "reviewer_verification_sha256": "14cd87bd00f232eac4a539e472796c91c884107ad3931c77948f89b5aa9ff95c",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C192/task-plan-r4.md",
+      "sha256": "33c67b5cd0cd75bd3400659fb2898e2f2e3fa515c093d299c0c2f2b5a715c73c"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C192/iteration-reports.md",
+      "sha256": "cab34db5a3ef854804a3d0365daa03917732788b08859114dde85206d978ccaf"
+    }
+  ],
+  "pre_close_owner_files": [
+    {
+      "path": "reviews/archive/RE-C192/global-plan-before-close.md",
+      "sha256": "f5efc68fab97b5653a9938d0410c7f367985f0235bafd75a328019fe37cfbea0"
+    },
+    {
+      "path": "reviews/archive/RE-C192/user-actions-before-close.md",
+      "sha256": "7007b387c677cbf2d430cef141c1fdb454f3447850ab3b0afe81befc80e4353a"
+    },
+    {
+      "path": "reviews/archive/RE-C192/global-history-before-close.md",
+      "sha256": "061c4d916c96a6915a312d935b6b88c5d1943c428e9a113e8c5d676593e2da2e"
+    }
+  ],
+  "original_acceptance": {
+    "1": "bounded supported",
+    "2": "bounded supported by combined evidence",
+    "3": "partial",
+    "4": "partial"
+  },
+  "supported_artifacts": {
+    "1900": "Retained main71/71, seven named mutation failures (six named-only); same-cardinality substitution names pair, not exact-path predicate.",
+    "1901": "Raw descriptor acquisition21/21, main72/72; writer8500/read23200/fresh25004 exits0;14 equal recorded read pairs, three equal writer refusal pairs, eight source/nine stream hash joins; no new consumed-decoder trial.",
+    "1902": "Custom output denial6/6 and three named copied-artifact mutation failures, not installed desktop guards."
+  },
+  "successor": {
+    "cycle_id": "RE-C193",
+    "revision": 1,
+    "global_milestone": "G5",
+    "type": "read-only saved P551 checkpoint inspection before replacing live progress",
+    "baseline_iteration": 1902,
+    "review_baseline": 1902,
+    "N": 3,
+    "outcome": "Existing checkpoint-info reads strict saved schema9 A/B request state before Load while live state differs; installs nothing, preserves schema3, no new persistence/profile/request executor or retrospective C190/C192 proof repair."
+  },
+  "fixed_limits": "PORT_ONLY; no native quest receiver/Journal/world/player/camera/GUI/combat/commerce/ending parity. Project incomplete; optimization UNMEASURED. Background only, desktop terminally paused; mode/STOP/pause/owner/roles unchanged. Parent independently verifies specialist execution and transition, aligns STATE, activates and obtains one acknowledged verified C192 reporter before1903."
+}
