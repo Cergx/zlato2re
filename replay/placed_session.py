@@ -1482,22 +1482,48 @@ class PlacedSession:
         return self.view if self.view is not None else self.closed_view
 
     # -- packaged load-area travel ----------------------------------------
-    def travel_to(self, target_level):
-        """Set one exact packaged outgoing level/entry, without opening a page."""
+    def travel_to(self, target_level, script_name=None):
+        """Set one exact packaged outgoing level/entry, without opening a page.
+
+        `script_name`, when given, is the exact outgoing script token that
+        `exits` prints (case-sensitive; no substring or casefold guessing). It
+        must name a packaged outgoing edge of THIS level AND that edge must lead
+        to `target_level`; both identifiers constrain the one selected edge,
+        whose own named destination entry is then used. Without it the
+        bare-target semantics are unchanged (a unique edge, else a refusal).
+        """
         if self.view is not None:
             raise PlacedSessionRefused(
                 'cannot travel while a page is open; dismiss it first')
         want = str(target_level).casefold()
-        exits = [edge for edge in exits_from(self.level, load_exits(self.levels)[0])
-                 if edge.target_level.casefold() == want]
-        if not exits:
-            raise PlacedSessionRefused(
-                'no packaged outgoing edge from %s to %s'
-                % (self.level, target_level))
+        outgoing = exits_from(self.level, load_exits(self.levels)[0])
+        if script_name is None:
+            exits = [edge for edge in outgoing
+                     if edge.target_level.casefold() == want]
+            if not exits:
+                raise PlacedSessionRefused(
+                    'no packaged outgoing edge from %s to %s'
+                    % (self.level, target_level))
+        else:
+            if not isinstance(script_name, str) or not script_name:
+                raise PlacedSessionRefused(
+                    'travel script-name needs an exact packaged script token')
+            named = [edge for edge in outgoing if edge.script_name == script_name]
+            if not named:
+                raise PlacedSessionRefused(
+                    'no packaged outgoing script %s from %s'
+                    % (script_name, self.level))
+            exits = [edge for edge in named
+                     if edge.target_level.casefold() == want]
+            if not exits:
+                raise PlacedSessionRefused(
+                    'packaged outgoing script %s from %s does not lead to %s'
+                    % (script_name, self.level, target_level))
         if len(exits) != 1:
             raise PlacedSessionRefused(
-                'multiple packaged outgoing edges from %s to %s; ambiguous'
-                % (self.level, target_level))
+                'multiple packaged outgoing edges from %s to %s%s; ambiguous'
+                % (self.level, target_level,
+                   '' if script_name is None else ' via ' + script_name))
         edge = exits[0]
         entry = destination_entry_point(self.levels, edge)
         if entry is None:

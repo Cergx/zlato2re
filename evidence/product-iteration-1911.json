@@ -1,0 +1,122 @@
+{
+  "iteration": 1911,
+  "cycle_id": "RE-C194",
+  "revision": 1,
+  "kind": "exact packaged source-exit selection in ordinary placed travel, downstream consumer receipt verification, and 6 targeted controls",
+  "recorded_utc": "2026-11-11T12:26:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1911
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_session.py",
+      "replay/placed_terminal.py",
+      "replay/README.md",
+      "tests/test_placed_travel_script.py",
+      "tests/test_placed_terminal.py"
+    ],
+    "note": "Extended travel command in placed_session.py and placed_terminal.py to accept optional exact script token: 'travel <target-level> [<script-name>]'. Selection constrains by BOTH target and script name. Exact case-sensitive match; unknown, foreign-source, or mismatched target scripts refuse before live transition with state unchanged. Bare-target travel preserves existing unique-edge behavior."
+  },
+  "measured": {
+    "held_main_child": {
+      "child_pid": 25564,
+      "exit": 0,
+      "pins": 25,
+      "pins_stable": true,
+      "seconds": 3.704,
+      "commands": 25,
+      "travel_calls": 13,
+      "refusals": 7,
+      "successful_transitions": 6,
+      "destination_speaker": {
+        "level": "l10_2",
+        "x": 247,
+        "y": 129,
+        "page": 1620,
+        "reply_chosen": 3285,
+        "speaker_name": "L10.P552_Debtor"
+      },
+      "retained_state": {
+        "committed": {
+          "L12_Colonel_povtor": 1.0
+        },
+        "hero_inventory_item": {
+          "kind": 0,
+          "reference": 532,
+          "amount": 1
+        }
+      }
+    },
+    "parallel_exit_census": {
+      "packaged_parallel_pairs": 0,
+      "synthetic_parallel_verified_in_tests": true,
+      "note": "Packaged levels contain 0 pairs of same source level and same target level with distinct scripts. Synthetic parallel exit selection was verified in tests/test_placed_travel_script.py."
+    },
+    "verifier": {
+      "checks_passed": 5,
+      "failures": 0,
+      "checks": [
+        "artifact_structure_and_digests_are_guarded",
+        "startup_resolver_argv_and_pins_are_independent",
+        "every_travel_matches_independent_packaged_edge_and_consumer_receipt",
+        "stdout_lines_and_exits_listings_join_packaged_bytes",
+        "destination_speaker_and_retained_state"
+      ]
+    },
+    "controls": {
+      "total": 6,
+      "all_passed": true,
+      "canonical_byte_identical": true,
+      "cases": [
+        {
+          "name": "baseline_unmodified_copy",
+          "exit": 0,
+          "failures": 0,
+          "passed": true
+        },
+        {
+          "name": "tamper_artifact_bytes",
+          "exit": 1,
+          "failed": [
+            "artifact_structure_and_digests_are_guarded"
+          ],
+          "passed": true
+        },
+        {
+          "name": "tamper_pinned_input",
+          "exit": 1,
+          "failed": [
+            "startup_resolver_argv_and_pins_are_independent"
+          ],
+          "passed": true
+        },
+        {
+          "name": "tamper_consumer_edge",
+          "exit": 1,
+          "failed": [
+            "every_travel_matches_independent_packaged_edge_and_consumer_receipt"
+          ],
+          "passed": true
+        },
+        {
+          "name": "tamper_stdout_travelled",
+          "exit": 1,
+          "failed": [
+            "stdout_lines_and_exits_listings_join_packaged_bytes"
+          ],
+          "passed": true
+        },
+        {
+          "name": "tamper_destination_speaker",
+          "exit": 1,
+          "failed": [
+            "destination_speaker_and_retained_state"
+          ],
+          "passed": true
+        }
+      ]
+    }
+  }
+}

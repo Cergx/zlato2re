@@ -563,6 +563,20 @@ commander `(210,125)`. The real7629-earned owner remains available throughout.
 No native trigger/proximity/movement, actor spawn, world-save or general travel
 graph claim is made.
 
+`travel <target-level> <script-name>` (Iteration1911, RE-C194) adds optional
+exact source-exit selection in that SAME command and authority. The script
+token is exactly what `exits` prints (e.g. `tg_exit_L10_2.scr`), compared
+case-sensitively with no substring/casefold guessing. It must name an outgoing
+packaged edge of the CURRENT level AND that edge must lead to the target; the
+edge's own `WD_LoadArea` entry is then resolved to the named `points_entrance`
+record. Same-basename scripts in other levels are not candidates (their entry
+names differ, e.g. `l10_1` `tg_exit_L10_2.scr` → `L10_2_e_L10_1` versus
+`l10_1_4` → `L10_2_e_L10_1_4`). An unknown/foreign script, a script that leads
+elsewhere, or a wrong arity refuses before any state change; bare
+`travel <target-level>` keeps its unique-edge semantics. The packaged graph has
+no parallel same-source/same-target edges, so no such ambiguity is claimed from
+the packaged data. Success output now also prints the selected `script=`.
+
 ### Restarting the calculated RL_5 scenario (PORT_ONLY)
 
 At a settled, synchronized, closed-dialogue boundary, use **Restart calculated

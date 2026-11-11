@@ -1,0 +1,149 @@
+"""Exact packaged source-exit selection in ordinary placed travel (RE-C194).
+
+`travel <target-level> [<script-name>]` must constrain the packaged edge by BOTH
+identifiers, use that edge's own named entry, refuse mismatches before any state
+change, and keep bare-target travel unchanged.
+"""
+import io
+import json
+import os
+import sys
+import unittest
+from unittest.mock import patch
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, 'replay'))
+
+import placed_session  # noqa: E402
+from placed_session import PlacedSessionRefused  # noqa: E402
+from placed_terminal import PlacedTerminalSession  # noqa: E402
+from travel import EntryPoint, LevelExit  # noqa: E402
+
+
+def _run(session, script):
+    out = io.StringIO()
+    code = session.run(stdin=io.StringIO(script), stdout=out)
+    return code, out.getvalue()
+
+
+def _state(session):
+    return json.loads(json.dumps({
+        'level': session.level, 'target': list(session.target),
+        'entry_point': session.entry_point, 'party': session.party_json(),
+        'committed': session.committed, 'view': session.view,
+    }))
+
+
+class TravelScriptSelectionTest(unittest.TestCase):
+    def _l10_1(self):
+        session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+        _run(session, '7629\ndismiss\n')
+        return session
+
+    def test_explicit_script_selects_the_same_packaged_edge_as_the_bare_target(self):
+        bare = self._l10_1()
+        bare_entry = bare.travel_to('L10_2')
+        explicit = self._l10_1()
+        entry = explicit.travel_to('L10_2', 'tg_exit_L10_2.scr')
+        self.assertEqual(entry, bare_entry)
+        self.assertEqual(entry['script_name'], 'tg_exit_L10_2.scr')
+        self.assertEqual(entry['name'], 'L10_2_e_L10_1')
+        self.assertEqual((entry['x'], entry['y'], entry['direction']), (26, 277, 7))
+        self.assertEqual(_state(explicit), _state(bare))
+
+    def test_cli_prints_the_selected_script_and_keeps_the_bare_form(self):
+        session = self._l10_1()
+        _code, text = _run(session, 'dismiss\ntravel L10_2 tg_exit_L10_2.scr\n'
+                                    'travel L10_1\nquit\n')
+        self.assertIn('Travelled to l10_2 entry=L10_2_e_L10_1 x=26 y=277 '
+                      'direction=7 script=tg_exit_L10_2.scr', text)
+        self.assertIn('Travelled to l10_1 entry=L10_1_e_L10_2', text)
+        self.assertIn('script=tg_exit_L10_1.scr', text)
+
+    def test_same_basename_in_another_source_level_uses_that_levels_own_entry(self):
+        # l10_1 and l10_1_4 both own tg_exit_L10_2.scr; the packaged copies differ
+        # in their entry literal, so the source level decides the destination entry.
+        session = PlacedTerminalSession(level='l10_1_4', target=(29, 40))
+        entry = session.travel_to('L10_2', 'tg_exit_L10_2.scr')
+        self.assertEqual(entry['name'], 'L10_2_e_L10_1_4')
+        self.assertEqual(entry['source_level'], 'l10_1_4')
+        self.assertNotEqual(entry['name'], 'L10_2_e_L10_1')
+
+    def test_mismatched_foreign_unknown_and_casefolded_scripts_refuse_unchanged(self):
+        session = self._l10_1()
+        before = _state(session)
+        cases = [
+            # (target, script, refusal fragment)
+            ('L10_2', 'tg_exit_NOPE.scr', 'no packaged outgoing script tg_exit_NOPE.scr from l10_1'),
+            # a real packaged script, but of l10_2 (foreign source), not an l10_1 edge
+            ('L10_1', 'tg_exit_L10_1.scr', 'no packaged outgoing script tg_exit_L10_1.scr from l10_1'),
+            # a real l10_1 edge paired with another real l10_1 edge's target
+            ('L10_2', 'tg_exit_L10_5.scr', 'tg_exit_L10_5.scr from l10_1 does not lead to L10_2'),
+            # no substring/casefold guessing for the script token
+            ('L10_2', 'tg_exit_l10_2.scr', 'no packaged outgoing script tg_exit_l10_2.scr from l10_1'),
+            ('L10_2', 'tg_exit_L10_2', 'no packaged outgoing script tg_exit_L10_2 from l10_1'),
+        ]
+        for target, script, fragment in cases:
+            with self.subTest(target=target, script=script):
+                with self.assertRaises(PlacedSessionRefused) as raised:
+                    session.travel_to(target, script)
+                self.assertIn(fragment, str(raised.exception))
+                self.assertEqual(_state(session), before)
+
+    def test_cli_arity_and_refusals_leave_the_session_unchanged(self):
+        control = self._l10_1()
+        _run(control, 'dismiss\nquit\n')
+        session = self._l10_1()
+        code, text = _run(
+            session,
+            'dismiss\ntravel\ntravel L10_2 tg_exit_L10_2.scr extra\n'
+            'travel L10_2 tg_exit_L10_5.scr\nquit\n')
+        self.assertEqual(code, 0)
+        self.assertEqual(
+            text.count('use travel <target-level> [<script-name>]; state unchanged.'), 2)
+        self.assertIn('does not lead to L10_2; state unchanged.', text)
+        self.assertEqual(session.level, 'l10_1')
+        self.assertIsNone(session.entry_point)
+        self.assertEqual(_state(session), _state(control))
+
+    def test_explicit_travel_source_fault_restores_and_the_identical_command_retries(self):
+        session = self._l10_1()
+        before = _state(session)
+        with patch.object(placed_session, 'destination_entry_point',
+                          side_effect=ValueError('injected travel source failure')):
+            with self.assertRaises(ValueError):
+                session.travel_to('L10_2', 'tg_exit_L10_2.scr')
+        self.assertEqual(_state(session), before)
+        entry = session.travel_to('L10_2', 'tg_exit_L10_2.scr')   # the SAME command
+        self.assertEqual(entry['name'], 'L10_2_e_L10_1')
+        self.assertEqual(session.level, 'l10_2')
+
+    def test_selector_uses_both_identifiers_when_exits_are_synthetically_parallel(self):
+        # SYNTHETIC selector guard only: the packaged graph has no parallel
+        # same-source/same-target edges, so this is not a packaged-data claim.
+        edge_a = LevelExit('l10_1', 'tg_a.scr', 'L10_2', 'ENTRY_A')
+        edge_b = LevelExit('l10_1', 'tg_b.scr', 'L10_2', 'ENTRY_B')
+        received = []
+
+        def destination(_pak, edge):
+            received.append(edge)
+            return EntryPoint(edge.entry, 1, 2, 3)
+
+        session = self._l10_1()
+        with patch.object(placed_session, 'load_exits',
+                          return_value=((edge_a, edge_b), ())), \
+                patch.object(placed_session, 'destination_entry_point',
+                             side_effect=destination):
+            with self.assertRaises(PlacedSessionRefused) as raised:
+                session.travel_to('L10_2')
+            self.assertIn('multiple packaged outgoing edges', str(raised.exception))
+            self.assertEqual(received, [])
+            entry = session.travel_to('L10_2', 'tg_b.scr')
+        self.assertEqual(received, [edge_b])
+        self.assertEqual(entry['name'], 'ENTRY_B')
+        self.assertEqual(entry['script_name'], 'tg_b.scr')
+
+
+if __name__ == '__main__':
+    unittest.main()

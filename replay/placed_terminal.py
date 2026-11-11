@@ -739,13 +739,18 @@ class PlacedTerminalSession(PlacedSession):
 
     def print_help(self, stream):
         print('Commands: a reply key shown on the page, open, dismiss, inspect, '
-              'exits, travel <target-level>, speakers, speaker <x> <y>, inventory, '
+              'exits, travel <target-level> [<script-name>], speakers, speaker <x> <y>, inventory, '
               'item <kind> <reference>, trade-find <technical-key>, trade-page <n>, trade-row <n>, party, owners, atlas, '
               'restart, save [<path>], checkpoint-info, quest-requests, '
               'load <path>, choose <n>, speaker <person-id>, '
               'help, quit. EOF closes '
               'the session.', file=stream)
-        print('exits/travel use packaged WD_LoadArea edges; speaker <person-id> '
+        print('exits/travel use packaged WD_LoadArea edges; travel <target-level> '
+              '<script-name> selects only the current-level edge whose exact '
+              'script token (as exits prints it, case-sensitive) AND target both '
+              'match and uses that edge\'s own named entry, and refuses a '
+              'foreign, unknown or mismatched script before any change; '
+              'speaker <person-id> '
               'publishes the single current-level placement with that exact packaged '
               'ID (ambiguous IDs are refused), and speaker <x> <y> remains the '
               'advanced coordinate form; both need a closed boundary.', file=stream)
@@ -977,12 +982,12 @@ class PlacedTerminalSession(PlacedSession):
                 continue
             if folded == 'travel' or folded.startswith('travel '):
                 parts = command.split()
-                if len(parts) != 2:
-                    print('Refused: use travel <target-level>; state unchanged.',
-                          file=stdout)
+                if len(parts) not in (2, 3):
+                    print('Refused: use travel <target-level> [<script-name>]; '
+                          'state unchanged.', file=stdout)
                     continue
                 try:
-                    entry = self.travel_to(parts[1])
+                    entry = self.travel_to(*parts[1:])
                 except (OSError, KeyError, ValueError) as exc:
                     print('Refused: travel source read failed: %s; state unchanged.'
                           % exc, file=stdout)
@@ -990,9 +995,10 @@ class PlacedTerminalSession(PlacedSession):
                     print('Refused: %s; state unchanged.' % exc, file=stdout)
                 else:
                     print('Travelled to %s entry=%s x=%d y=%d direction=%d '
-                          '(PORT_ONLY; entry is not an actor).'
+                          'script=%s (PORT_ONLY; entry is not an actor).'
                           % (self.level, entry['name'], entry['x'], entry['y'],
-                             entry['direction']), file=stdout)
+                             entry['direction'], entry['script_name']),
+                          file=stdout)
                 continue
             if folded == 'speakers':
                 try:

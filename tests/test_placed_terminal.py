@@ -1426,7 +1426,7 @@ else:
             'travel l10_1\ninspect\nquit\n')
         self.assertEqual(code, 0)
         self.assertIn('cannot travel while a page is open', text)
-        self.assertIn('use travel <target-level>; state unchanged.', text)
+        self.assertIn('use travel <target-level> [<script-name>]; state unchanged.', text)
         self.assertIn('no packaged outgoing edge from l10_1 to NOPE', text)
         self.assertEqual(session.level, 'l10_1')
         self.assertEqual(tuple(session.target), (210, 125))
