@@ -1,0 +1,137 @@
+{
+  "iteration": 1909,
+  "cycle_id": "RE-C193",
+  "revision": 6,
+  "kind": "independent save/member/content joins for all children, current live Pak buffer and context lookup descriptors, live-source sensitivity control, and joined P551 lifecycle",
+  "recorded_utc": "2026-11-11T09:11:28+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1909
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [],
+    "note": "Retained verification harness and evidence only; no product behavior changed."
+  },
+  "measured": {
+    "retained_1908_join_probe": {
+      "path": "runs/iteration1909-c193/retained1908-join-probe.json",
+      "passed": true,
+      "checks": 17303,
+      "children": [
+        "main",
+        "owner-schema3",
+        "missing",
+        "corrupt",
+        "foreign",
+        "unsupported-schema3",
+        "wrong-context-l2-1",
+        "wrong-context-l93-4"
+      ],
+      "scope": "Exact child set; all ten save records checked for exact path, normalized path, presence, bytes and SHA; every member key bound to its declared archive path and raw member identity; all 1065 initial member records preserved byte-for-byte in final records; context-specific final members checked against independently declared bytes/SHA."
+    },
+    "held_main_child": {
+      "child_pid": 7568,
+      "exit": 0,
+      "script_commands": 27,
+      "boundaries": 28,
+      "watched_paths": 49,
+      "pins": 44,
+      "pins_stable": true,
+      "saved_A": {
+        "path": "runs/iteration1909-c193/canonical/checkpoints/p551-A.json",
+        "bytes": 870,
+        "sha256": "cf484786d915e7efe4a42860f074387cb34e9a68fd74921f7adc4a79a1337718"
+      },
+      "saved_B": {
+        "path": "runs/iteration1909-c193/canonical/checkpoints/p551-B.json",
+        "bytes": 1076,
+        "sha256": "a4ff6a141665baa89c6e6b14f0a3d5af2e091b0adeaab401178f5531c7515997"
+      },
+      "owner_schema3": {
+        "path": "runs/iteration1909-c193/canonical/checkpoints/owner-schema3.json",
+        "bytes": 1608,
+        "sha256": "08af751f7640d03710d4435356b469d1894c0a84e91ef5da8a77327d70240445"
+      },
+      "consumed_rl5_save": {
+        "path": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+        "bytes": 495544,
+        "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+        "present_in_every_immediate_boundary_pair": true
+      },
+      "cross_state_saved_A_while_live_B": "SAVED A read before Load while live B has committed L11_Turbern_Capital_n3_GetMoney=1 and two requests; repeated body identical.",
+      "cross_state_saved_B_while_live_A_before_load": "SAVED B read before Load while live A is empty; repeated body identical.",
+      "held_continuation": "Load B -> open 5175 -> offered 8036 closes with exactly two ordered requests and no duplication; checkpoint-info remains SAVED B; quit leaves B unchanged.",
+      "fault_retry": "Reached post-decode-result fault on A restores the exact callable before the named refusal; identical retry succeeds in the same child with no body fragment in the complete failed-command span."
+    },
+    "verifier": {
+      "path": "runs/iteration1909-c193/verify.py",
+      "sha256": "50e31a45a762ec8e9c865660efb30147570c2deec530318e7b257450cded6ebc",
+      "passed": 27,
+      "failures": 0,
+      "out": "runs/iteration1909-c193/canonical/verify.json"
+    },
+    "structural_controls": {
+      "path": "runs/iteration1909-c193/structural_controls/contracts-summary.json",
+      "count": 11,
+      "all_bite": true,
+      "baseline_copy_passed": true,
+      "baseline_checks": 27,
+      "controls": [
+        "altered_child_artifact_rejects_without_canonical_fallback",
+        "manifest_redirection_rejection",
+        "missing_artifact",
+        "wrong_root_container",
+        "wrong_nested_container",
+        "wrong_nested_model_shape",
+        "missing_consumed_successor",
+        "same_cardinality_wrong_path",
+        "false_return_propagation",
+        "wrong_save_path_same_count",
+        "wrong_final_member_digest_same_count"
+      ],
+      "same_count_controls": {
+        "wrong_save_path_same_count": "10 saves before and after; named save path failure for slot0.",
+        "wrong_final_member_digest_same_count": "1066 final members before and after; named initial/final member content failure for the l10_1_4 SEF."
+      }
+    },
+    "ablations": {
+      "path": "runs/iteration1909-c193/mutations/mutation-summary.json",
+      "count": 10,
+      "all_bite": true,
+      "canonical_byte_identical": true
+    },
+    "live_source_sensitivity_control": {
+      "path": "runs/iteration1909-c193/live-source-control.json",
+      "passed": true,
+      "level": "l10_1_4",
+      "context_dialogue_member": "scripts\\dialogs\\l10_1\\l10.p551_debted_woman.d551.age.cs",
+      "buffer_change_detected": true,
+      "read_history_unchanged": true,
+      "disk_unchanged": true,
+      "restored_sources_equal_before": true,
+      "before_buffer_bytes": 3000694,
+      "after_buffer_bytes": 3000695
+    },
+    "source_descriptors": {
+      "declared_sources": 16,
+      "current_live": "live_buffers and context-specific lookup_contents are measured from the already-open in-memory Pak objects; levels.pak content is bounded to the exact current-level lookup to avoid a full 402MB recensus.",
+      "history": "consumed_save_sha256, save_blobs_sha256, sef/dialogue/lazy descriptors remain retained read-history provenance, not live-buffer equality.",
+      "verifier_check": "current_live_resource_buffers_and_context_lookups_are_independently_bound"
+    }
+  },
+  "self_corrections": [
+    "Retained 1908 data now passes 17,303 focused join checks across the exact eight-child population, including all ten save paths/bytes/SHA and initial-to-final member preservation.",
+    "Added same-count wrong-save-path and wrong-final-member-digest controls; both bite through the actual verify.py subprocess main.",
+    "Added live_buffers and lookup_contents measured from the current in-memory Pak/data objects, with context-specific dialogue lookup; non-P551 contexts no longer inherit the shared P551 dialogue descriptor.",
+    "Added an isolated live-source sensitivity control: appending one byte to the live scripts buffer changes the observer digest while recorded read history and on-disk scripts.pak remain unchanged; the live buffer is restored.",
+    "Ran one joined 1909 lifecycle (pid 7568) with the new observer and verifier: 27/27, 11/11 controls, 10/10 ablations, canonical byte-identical."
+  ],
+  "limits": [
+    "PORT_ONLY calculated placed dialogue and checkpoint inspection; no native Journal, save writer, or world restore is claimed.",
+    "Desktop remains terminally paused; retained proof covers only the scoped Python SetCursorPos hook/control, not seven C163 bindings or OS-wide abstention.",
+    "Criterion 2 is bounded supported: all ten saves, member archive paths, initial-to-final records and finite context lookups are independently checked; all 1065 shared-census member contents are not re-extracted from the host, and history descriptors remain provenance. Criterion 4 is supported for the exact eight exercised children and same-count negative controls, with levels.pak live content represented by exact current lookups rather than a whole-archive hash.",
+    "No product conservation defect was observed; product repair was not needed."
+  ],
+  "desktop_required": false
+}

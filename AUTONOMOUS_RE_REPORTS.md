@@ -100,3 +100,19 @@ Iteration 1908 (RE-C193 r5, Milestone G5) resolved all R4 findings through a cle
 4. **Scoped Desktop Evidence**: Scoped strictly to Python `user32.SetCursorPos` hook and `SetCursorPos_control_identity` control call (0 desktop calls).
 5. **Controls**: All 7 structural controls + 2 regression controls bite; 10 semantic ablations bite; canonical hash tree verified byte-identical. Unit test passed.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1909, "iteration_id": "Iteration1909", "cycle_id": "RE-C193", "started_utc": "2026-11-11T08:46:42.542046+00:00"} -->
+
+<!-- re-report {"iteration": 1909, "iteration_id": "Iteration1909", "cycle_id": "RE-C193", "outcome": "completed", "body_sha256": "07d59fb9c6c3f6477268f67722966a81dd06fbea1ba06945f9703cfd2b78273b"} -->
+# Iteration 1909 — retained-data joins and live-source attribution
+
+Completed the r6 verification correction without product changes.
+
+1. **Retained 1908 joins.** A focused probe over retained canonical artifacts checked the exact eight-child population in 17,303 assertions: all ten save records (exact path, normalized path, presence, bytes, SHA), every member key against its declared archive path and member identity, all 1,065 initial member records preserved byte-for-byte in final records, and context-specific final members against independent bytes/SHA.
+2. **Same-count controls.** `wrong_save_path_same_count` (10→10 saves) and `wrong_final_member_digest_same_count` (1,066→1,066 members) both fail through the actual `verify.py` subprocess main with named save/member failures. Seven prior structural controls, manifest redirection and altered-child routing also retain named failures.
+3. **Current live sources.** The observer now records `live_buffers` from already-open Pak objects and `lookup_contents` for the current context. P551 dialogue is present only for `l10_1_4`; owner/other contexts no longer inherit it. Small live buffers are content-hashed; `levels.pak` is represented by its exact current lookup rather than a 402 MB recensus. Historical read descriptors remain provenance.
+4. **Observer sensitivity.** An isolated control appends one byte to the live `scripts` buffer; the observer digest changes while recorded read history and the on-disk archive remain unchanged, and the buffer is restored.
+5. **Joined lifecycle.** Canonical main pid 7568/exit 0, 27 commands/28 boundaries, 49 watched paths/44 pins stable. Saved A 870/`cf484786…`, B 1076/`a4ff6a14…`, owner 1608/`08af751f…`; cross-state reads, fault restoration/identical retry, Load 5175→8036 with two requests and no autosave all hold. Verifier 27/27; 10 ablations bite; canonical byte-identical.
+
+Criterion 2 is bounded supported: all ten saves, member archive paths, initial-to-final records and finite context lookups are independently checked; the 1,065 shared-census contents are not re-extracted from the host. Criterion 4 is supported for the exact eight exercised children and same-count negative controls. Desktop evidence remains scoped to the Python `SetCursorPos` hook/control. No product defect was observed; optimization UNMEASURED.
+<!-- /re-report -->
