@@ -24,7 +24,7 @@
     },
     "held_lifecycle": {
       "path": "runs/iteration1917-c198/canonical/",
-      "pid": 4072,
+      "pid": 6140,
       "exit": 0,
       "commands": 15,
       "resumes": 2,
@@ -58,12 +58,13 @@
     "independent_proof": {
       "verifier": {
         "path": "runs/iteration1917-c198/canonical/verify.json",
-        "passed": 5,
+        "passed": 6,
         "failures": 0,
         "checks": [
           "artifact_structure_and_digests_are_guarded",
           "independent_pin_population_and_effective_resolver_joins",
           "receiver_source_identities_join",
+          "ordered_pak_indexes_are_preserved",
           "spaced_checkpoint_save_load_roundtrip",
           "ordinary_output_and_authored_continuation"
         ]
@@ -71,11 +72,12 @@
       "guards": "Structural validation runs first. Controls fail semantically on restore binding, consumed payload digest, failed-receipt preservation, loaded-receipt retirement, loaded state, owner duplication, public B state, malformed model/role, same-size duplicate index, saved digest, pin population and checkpoint file map; no KeyError/TypeError.",
       "controls": {
         "path": "runs/iteration1917-c198/controls/controls.json",
-        "count": 14,
+        "count": 15,
         "all_passed": true,
         "canonical_byte_identical": true,
         "named": [
           "tamper_fault_restored",
+          "tamper_ordered_index",
           "tamper_consumed_payload",
           "tamper_failed_receipt",
           "tamper_loaded_receipt",
@@ -96,10 +98,10 @@
       "placed_terminal": "178/178 OK in475.017s."
     },
     "canonical_digests": {
-      "manifest.json": "343eb3f3236c19924a670f7f7276e149099cb752851db818f8db0f30f43d4a16",
-      "verify.json": "6633c4a4c5b14e3407427044c7ea1025ef399665c49a56f0fe2f87fb313874ce",
-      "observations.jsonl": "619f627f3ee725892289cfa41c9993e87a80516c37c9d5c98c72a4d35fc92289",
-      "stdout.txt": "2021b25bcacb8798dec0aa944f8691775f3ffec8dc61fef3471f5728ad13b2ae"
+      "manifest.json": "1e43bd20819966e7f679bfef5bf4c80048a4ab9fc82a1d0cadff410a40ef5adb",
+      "verify.json": "97e120e7e63f148ade85d42270d7967de0a0eb534f2bf7f4ea252f84dc589ceb",
+      "observations.jsonl": "668dbb01a6692a03b16d64a6958c42245bb3ed1b89c2bc426cf8cf7fbd80962c",
+      "stdout.txt": "45632c68a7b2448e0e6d74978cb1308c464358440a05aef438cb37f96e6a9fd7"
     }
   },
   "self_corrections": [
