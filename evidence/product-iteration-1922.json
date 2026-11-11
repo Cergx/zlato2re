@@ -1,0 +1,124 @@
+{
+  "iteration": 1922,
+  "cycle_id": "RE-C203",
+  "revision": 1,
+  "recorded_utc": "2026-11-11T20:38:00+00:00",
+  "state_integrity": {"recorded_at_iteration": 1922},
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_terminal.py",
+      "replay/placed_session.py",
+      "tests/test_placed_terminal.py"
+    ],
+    "note": "Production main now distinguishes omitted context options from explicit/default-filled values. A checkpoint-only launch adopts the strictly resumed placement as its invocation identity after successful resume and before auto-open. Any explicit --level/--x/--y/--area-key preserves prior invocation policy; in-session Load never rebases. No new schema/command/launcher."
+  },
+  "measured": {
+    "pre_fix": {
+      "path": "runs/iteration1922-c203/pre_fix.txt",
+      "finding": "Pre-C203 production main with only --resume-checkpoint B restored P55 page11654, but Restart returned to default guardian l93_4 (103,122) and page10082."
+    },
+    "writer": {
+      "path": "runs/iteration1922-c203/canonical/writer.manifest.json",
+      "pid": 25800,
+      "exit": 0,
+      "commands": 20,
+      "stdout_bytes": 20318,
+      "stdin_bytes": 296,
+      "saved_bytes": 1278,
+      "saved_sha256": "62e25e95be078aa9b4a00d3526e32961a7dccb8846897a765d96ee6b90534fd1",
+      "route": "Actual exits/speakers/ordinals earned the new B; old-target prepublication replace fault and identical save retry were retained as the ordinary writer provenance."
+    },
+    "production_main": {
+      "implicit": {
+        "pid": 1776, "exit": 0, "commands": 7,
+        "main_argv": ["--resume-checkpoint", "writer-B.json"],
+        "pre_open_invocation": {"level": "l2_1", "target": [233, 155], "area_key": "RL_5", "seed": 12345},
+        "result": "After strict resume, passive pre-open state had scalar3/entry L2_1_e_L2_2_1/resumed true/viewNone. Auto-opened page11654 and offered close produced the resource preview; Restart returned P55 (233,155)/fresh{}/entryNone/page11654; dismiss+Load restored scalar3/entry and open/offered close continued. B immutable."
+      },
+      "explicit": {
+        "pid": 23560, "exit": 0, "commands": 8,
+        "main_argv": ["--level", "l93_4", "--x", "103", "--y", "122", "--resume-checkpoint", "writer-B.json"],
+        "pre_open_invocation": {"level": "l93_4", "target": [103, 122], "area_key": "RL_5", "seed": 12345},
+        "result": "Resume installed P55 scalar state, but invocation stayed guardian. Restart returned guardian page10082. Load B did not rebase invocation; subsequent Restart again returned guardian."
+      },
+      "default": {
+        "pid": 7780, "exit": 0, "commands": 3,
+        "result": "No resume: invocation guardian l93_4/(103,122), resumed false; Restart returned guardian page10082."
+      },
+      "refusal": {
+        "corrupt_pid": 20884, "corrupt_exit": 2,
+        "retry_before_pid": 24792, "retry_before_exit": 2,
+        "retry_after_pid": 22720, "retry_after_exit": 0,
+        "result": "Missing and corrupt startup documents published no Admission/Page/fresh fallback. After restoring the NEW owned retry input to B, the immediately identical argv in a distinct process auto-opened page11654 and offered close. Process-launch retry, not same-child recovery."
+      }
+    },
+    "document": {
+      "path": "runs/iteration1922-c203/canonical/writer-B.json",
+      "bytes": 1278,
+      "sha256": "62e25e95be078aa9b4a00d3526e32961a7dccb8846897a765d96ee6b90534fd1",
+      "schema": 10,
+      "profile": "calculated-placed-scalar-return-closed-progress-v1"
+    },
+    "artifacts": {
+      "streams": "Seven realized processes retain startup plus every command/quit/EOF span: writer20, implicit7, explicit8, default3, corrupt0, retry_before0, retry_after2; raw stdout/stderr/stdin digests and physical offsets.",
+      "pins": "29 current product/harness/Pak/Saves/host pins per process, stable before/after.",
+      "verifier": {
+        "path": "runs/iteration1922-c203/canonical/verify.json",
+        "passed": 10, "failures": 0,
+        "checks": [
+          "artifact_structure_and_digests_are_guarded",
+          "physical_stream_offsets_and_digests_join",
+          "independent_expected_pin_population",
+          "strict_scalar_return_document",
+          "ordinary_writer_earned_B",
+          "implicit_main_adopts_checkpoint_invocation",
+          "explicit_context_preserves_prior_invocation",
+          "plain_startup_remains_default_guardian",
+          "startup_refusal_and_cross_process_retry",
+          "document_immutable_across_processes"
+        ]
+      },
+      "controls": {
+        "path": "runs/iteration1922-c203/controls/controls.json",
+        "count": 18, "all_passed": true,
+        "canonical_byte_identical": true,
+        "composition": "one baseline plus17 mutations",
+        "named": [
+          "tamper_implicit_span_offset",
+          "tamper_implicit_span_digest",
+          "tamper_implicit_preopen",
+          "tamper_implicit_restart",
+          "tamper_implicit_argv",
+          "tamper_explicit_preopen",
+          "tamper_explicit_load_invocation",
+          "tamper_default_invocation",
+          "tamper_corrupt_exit",
+          "tamper_retry_before_exit",
+          "tamper_retry_argv",
+          "tamper_document_profile",
+          "tamper_pin_population",
+          "duplicate_writer_index",
+          "missing_nested_model_key",
+          "tamper_retry_document",
+          "tamper_writer_discovery"
+        ]
+      }
+    },
+    "tests": {
+      "placed_terminal": "184/184 OK in 517.217s; focused production-main test also covers omitted invocation, full explicit guardian precedence, partial explicit (`--level l2_1` preserves target103,122 and refuses unsupported placement), no-resume default and missing startup refusal."
+    }
+  },
+  "self_corrections": [
+    "The durable begin was recorded at 2026-11-11T20:10:58Z before implementation; the plan was read before that begin, but no product source was modified before it.",
+    "The production-main observer wraps PlacedTerminalSession.run to record state immediately before auto-open and forwards actual main argv/results unchanged; it does not reconstruct the session or call resume itself.",
+    "The C203 B is newly earned by the ordinary writer; it is not copied/edited from C202 canonical artifacts."
+  ],
+  "limits": [
+    "Only the bounded schema10 returned-P55 document is exercised through production main. Existing explicit/default and profile refusal semantics outside this route were not replayed.",
+    "The explicit full context differs from B and preserves guardian Restart; the partial explicit test refuses the unsupported l2_1/(103,122) placement rather than weakening the reader.",
+    "PORT_ONLY calculated persistence/startup policy; no native saves/commerce/world/New Game. Optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}

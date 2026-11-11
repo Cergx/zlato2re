@@ -857,6 +857,11 @@ class PlacedTerminalSession(PlacedSession):
         print('load <path> consumes the complete remaining pathname (matching '
               'outer quotes are removed), so internal spaces are path data; '
               'unquoted no-space paths keep working.', file=stream)
+        print('A production launch with only --resume-checkpoint adopts the '
+              'strictly resumed placement as its fresh Restart invocation; '
+              'any explicit --level/--x/--y/--area-key preserves the prior '
+              'explicit/default invocation, and an in-session load never '
+              'rebases it.', file=stream)
         print('Dismiss closes the open page; open re-evaluates the target from '
               'the packaged source.', file=stream)
 
@@ -1223,10 +1228,10 @@ class PlacedTerminalSession(PlacedSession):
 def main(argv=None):
     parser = argparse.ArgumentParser(
         description='Foreground-free PORT_ONLY placed-dialogue line consumer.')
-    parser.add_argument('--level', default=DEFAULT_LEVEL)
-    parser.add_argument('--x', type=int, default=DEFAULT_TARGET[0])
-    parser.add_argument('--y', type=int, default=DEFAULT_TARGET[1])
-    parser.add_argument('--area-key', default='RL_5')
+    parser.add_argument('--level', default=None)
+    parser.add_argument('--x', type=int, default=None)
+    parser.add_argument('--y', type=int, default=None)
+    parser.add_argument('--area-key', default=None)
     parser.add_argument('--checkpoint-path', default=None,
                         help='project-local path an explicit save writes')
     parser.add_argument('--sdb-pak', default=None,
@@ -1236,9 +1241,16 @@ def main(argv=None):
     parser.add_argument('--resume-checkpoint', default=None,
                         help='consume this checkpoint before publishing any page')
     args = parser.parse_args(argv)
+    explicit_context = any(
+        value is not None for value in
+        (args.level, args.x, args.y, args.area_key))
+    level = DEFAULT_LEVEL if args.level is None else args.level
+    x = DEFAULT_TARGET[0] if args.x is None else args.x
+    y = DEFAULT_TARGET[1] if args.y is None else args.y
+    area_key = 'RL_5' if args.area_key is None else args.area_key
     try:
         session = PlacedTerminalSession(
-            args.level, (args.x, args.y), area_key=args.area_key,
+            level, (x, y), area_key=area_key,
             sdb_pak=None if args.sdb_pak is None else _ReloadingPak(args.sdb_pak),
             scripts_pak=None if args.scripts_pak is None else _ReloadingPak(args.scripts_pak))
         session.checkpoint_path = args.checkpoint_path
@@ -1254,6 +1266,10 @@ def main(argv=None):
             # to the fresh startup page.
             print('Placed terminal refused resume: %s' % exc, file=sys.stderr)
             return 2
+        if not explicit_context:
+            # An omitted-context checkpoint-only launch establishes its fresh
+            # invocation from the strict resumed placement, before auto-open.
+            session.adopt_resumed_invocation()
     return session.run()
 
 

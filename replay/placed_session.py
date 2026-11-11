@@ -1577,6 +1577,19 @@ class PlacedSession:
         self.last_clear_header = fresh.last_clear_header
         return self.view if self.view is not None else self.closed_view
 
+    def adopt_resumed_invocation(self):
+        """Adopt the strict resumed placement as the explicit fresh invocation.
+
+        Only the production implicit launch may call this, after a successful
+        resume. An in-session Load must never rebase the invocation.
+        """
+        if not self.resumed:
+            raise PlacedSessionRefused(
+                'no successfully resumed placement is available to adopt')
+        self.invocation_identity = {
+            'level': self.level, 'target': tuple(self.target),
+            'area_key': self.area_key, 'seed': self.seed}
+
     # -- packaged load-area travel ----------------------------------------
     def travel_to(self, target_level, script_name=None):
         """Set one exact packaged outgoing level/entry, without opening a page.

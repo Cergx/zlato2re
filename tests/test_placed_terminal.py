@@ -736,6 +736,80 @@ class PlacedTerminalTest(unittest.TestCase):
             with self.assertRaises(PlacedSessionRefused):
                 PlacedTerminalSession(level='l2_1', target=(233, 155)).resume(path)
 
+    def test_production_main_implicit_resume_binds_invocation_but_explicit_does_not(self):
+        import io
+        import sys
+        from placed_terminal import main
+
+        def run_main(argv, script):
+            old_in, old_out, old_err = sys.stdin, sys.stdout, sys.stderr
+            sys.stdin = io.StringIO(script)
+            out, err = io.StringIO(), io.StringIO()
+            sys.stdout, sys.stderr = out, err
+            try:
+                code = main(argv)
+            finally:
+                sys.stdin, sys.stdout, sys.stderr = old_in, old_out, old_err
+            return code, out.getvalue(), err.getvalue()
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
+            path = os.path.join(directory, 'implicit-resume.json')
+            writer = PlacedTerminalSession(level='l2_1', target=(233, 155))
+            writer.checkpoint_path = path
+            writer.open()
+            writer.dismiss()
+            writer.travel_to('L2_2_1', 'tg_exit_L2_2_1.scr')
+            writer.select_speaker_by_id('L2_2.P72_Alfey')
+            writer.choose(13763)
+            writer.choose(13766)
+            writer.travel_to('L2_1', 'tg_exit_L2_1.scr')
+            writer.select_speaker_by_id('L2_1.P55_Korchma_Trader1')
+            writer.choose(4293)
+            writer.save()
+            saved = open(path, 'rb').read()
+
+            code, text, err = run_main(
+                ['--resume-checkpoint', path],
+                'choose 1\nrestart\ndismiss\nload %s\nopen\nchoose 1\nquit\n' % path)
+            self.assertEqual(code, 0)
+            self.assertEqual(err, '')
+            self.assertIn('Restarted at l2_1 (233, 155)', text)
+            self.assertIn('Page 11654 (L2_1.P55_Korchma_Trader1)', text)
+            self.assertIn('Resumed committed: L23_alfey_povtor=3', text)
+            self.assertNotIn('Restarted at l93_4', text)
+
+            code, text, err = run_main(
+                ['--level', 'l93_4', '--x', '103', '--y', '122',
+                 '--resume-checkpoint', path],
+                'choose 1\nrestart\ndismiss\nload %s\nopen\nchoose 1\n'
+                'restart\nquit\n' % path)
+            self.assertEqual(code, 0)
+            self.assertEqual(err, '')
+            self.assertEqual(text.count('Restarted at l93_4 (103, 122)'), 2)
+            self.assertNotIn('Restarted at l2_1', text)
+            self.assertIn('Resumed committed: L23_alfey_povtor=3', text)
+
+            code, text, err = run_main(
+                ['--level', 'l2_1', '--resume-checkpoint', path],
+                'choose 1\nrestart\nquit\n')
+            self.assertEqual(code, 0)
+            self.assertIn('expected one person at (103, 122) in l2_1', text)
+            self.assertNotIn('Restarted at l2_1 (233, 155)', text)
+
+            code, text, err = run_main([], 'dismiss\nrestart\nquit\n')
+            self.assertEqual(code, 0)
+            self.assertIn('Restarted at l93_4 (103, 122)', text)
+            self.assertNotIn('Restarted at l2_1', text)
+
+            missing = os.path.join(directory, 'missing.json')
+            code, text, err = run_main(['--resume-checkpoint', missing], '')
+            self.assertEqual(code, 2)
+            self.assertIn('refused resume', err)
+            self.assertNotIn('Admission:', text)
+            self.assertNotIn('Page ', text)
+            self.assertFalse(os.path.exists(missing))
+            self.assertEqual(open(path, 'rb').read(), saved)
+
     def test_journey_identity_must_match_the_reconstructed_packaged_route(self):
         import placed_checkpoint
 

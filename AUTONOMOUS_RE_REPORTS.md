@@ -47,3 +47,49 @@ optimization UNMEASURED. No user-only prerequisite. UA-C023-ATTACH optional/defe
 UA-OMO-VERSION fulfilled. Parent alone aligns factual STATE/NEXT and reporting.
 Reviewer did not modify STATE/status/RESULTS_RU/product/tests/evidence or run
 product/verifier/controls/tests/desktop experiments. LOOP unchanged intentionally.
+
+<!-- re-start {"iteration": 1922, "iteration_id": "Iteration1922", "cycle_id": "RE-C203", "started_utc": "2026-11-11T20:10:58.459267+00:00"} -->
+
+<!-- re-report {"iteration": 1922, "iteration_id": "Iteration1922", "cycle_id": "RE-C203", "outcome": "completed", "body_sha256": "62518c33d25d545406276af8bc40cbacf6ac9b10656f5b443babb7c9f328d783"} -->
+# Iteration1922 — checkpoint-only launch owns its fresh Restart placement
+
+**Cycle:** RE-C203 r1/G5/N1. **Begin:** 2026-11-11T20:10:58Z. **Outcome:** completed.
+
+## Product
+
+Production `main` now tracks omitted context args separately from explicit/default
+values. With only `--resume-checkpoint`, after strict resume and before auto-open,
+it adopts the validated restored placement as `invocation_identity`. Any explicit
+`--level/--x/--y/--area-key`, or no resume, preserves prior invocation policy.
+In-session Load never rebases invocation. No new schema/command/launcher.
+
+Pre-C203 actual main restored P55 page11654 but Restart returned default guardian
+`l93_4 (103,122)`/page10082 (`pre_fix.txt`).
+
+## Actual production-main processes
+
+- Implicit PID1776/7 commands: `--resume-checkpoint B`; pre-open passive state
+  scalar3/entry/resumed/viewNone and invocation P55. Offered close produced the
+  resource preview. Restart: P55 fresh{}/entryNone/page11654. Dismiss+Load
+  restored scalar3/entry; open/offered close preview. B immutable.
+- Explicit PID23560/8: `--level l93_4 --x 103 --y 122 --resume-checkpoint B`;
+  resume installed P55 scalar but invocation stayed guardian. Restart guardian
+  page10082; Load B did not rebase; next Restart guardian again.
+- Default PID7780/3: no resume, invocation guardian, Restart guardian.
+- Missing/corrupt startup PIDs20884/24792 exit2 with no Admission/Page/fallback;
+  after restoring the NEW retry input to B, identical argv in PID22720 exit0
+  auto-opened page11654 and offered close. Cross-process retry.
+- Writer PID25800/20 earned new B (1278B SHA62e25e95…4fd1) from actual
+  exits/speakers/ordinals, retaining its pre-publication fault/retry provenance.
+
+## Verification
+
+Seven realized processes retain startup plus every command/quit/EOF physical
+span: 20+7+8+3+0+0+2. 29 current pins/process; exact 11-file maps; B immutable.
+Verifier10/10; controls18/18 (1 baseline+17), canonical byte-identical; tests
+184/184 in517.217s plus focused omitted/full-explicit/partial-explicit/default/
+missing-startup checks.
+
+PORT_ONLY calculated startup policy; no native New Game/save/commerce/world.
+Desktop paused; optimization UNMEASURED.
+<!-- /re-report -->
