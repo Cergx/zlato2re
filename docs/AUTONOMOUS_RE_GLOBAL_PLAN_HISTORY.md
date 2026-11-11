@@ -1,3 +1,17 @@
+# Autonomous RE global plan (2026-11-11 — RE-C193 r2 review; same-cycle r3 staged)
+
+**revise_approach; acceptance_met:false; cycle_closed:false; project_complete:false.** Preserve all three COMPLETED starts/reports1903/1904/1905 verbatim, original baseline1902, cycle3/10/seven ceiling starts available. R3/G5/N3 review_baseline1905, next1906/review by1908 after verified revision; same original outcome/criteria, no close/reset/reporter or filler.
+
+Independent1905 raw audit: canonical pid15764/exit0/27 commands/28 boundaries, saved A870/cf484786… while live B and B1076/a4ff6a14… while live A BEFORE Load, stable repeats/owner1608/08af751f…, post-decode-result restoration before identical retry, clean failed-command raw span and Load5175/8036 without duplication/no autosave. All13 main/seven auxiliary immediate pairs agree31 fields/13 ids/9 descriptors/49 files; all49 final files/44 pins match current bytes. All8 actual startup roots/candidates match independent host resolution in reviewer raw comparisons. Pass-through Tee/binary capture/scoped user32 control supported, not native Journal/world/quest execution or universal abstention.
+
+Groups1 supported,2 bounded supported,3/4 PARTIAL. texts_count is not decoded source content; owner used items/SDB have IDs only and save_blobs rereads disk. Six controls invoke actual main; False-return is helper-only with hardcoded written flag/no file. Missing middle successor bites boundary LENGTH. Copied controls retain canonical checkpoint paths while expected paths use copied --out, so exact-path/pair failures are confounded before mutation. No pristine copied baseline. Expected-file construction outside named evaluation and neighbor-line-only publication check remain. No product conservation defect observed;1905's all-four/seven-main-entry claims require default's explicit qualification, canonical report unchanged.
+
+FIRST independently correct copied baseline/control/root semantics and guarded named main predicates; then one joined existing lifecycle with finite actual consumed source content and exact child resolver/path/member/save joins. Keep old confounded attempts qualified, actual named failures and recursive pre/post canonical hash maps. No generic framework/new feature/broad suite/hash-count finalizer or one-query starts. Combine dependent work in1906 if practical; N is maximum, review by1908 unless authorized early condition. Optimization UNMEASURED. Prior C190/C192/all partial verdicts frozen.
+
+Review reviews/review-RE-C193-r2.md; verbatim r2 preimages/audit/disposition/preservation under reviews/archive/RE-C193/; recovery/ready reviews/transitions/RE-C193-r2-to-r3{.pre-revision,}.json. Parent verifies bridge provenance then verify-revision, compact sole STATE/NEXT alignment and revise, NOT activate. STATE/status/RESULTS_RU/LOOP/product/evidence unchanged by strategist. Desktop terminal pause/mode/STOP/owner/roles unchanged. UA-C023-ATTACH optional/deferred, UA-OMO-VERSION fulfilled. Сейчас помощь пользователя не требуется.
+
+---
+
 # Autonomous RE global plan (2026-11-11 — RE-C193 r1 review; same-cycle r2 staged)
 
 **revise_approach; acceptance_met:false; cycle_closed:false; project_complete:false.** Both COMPLETED starts/reports1903/1904 preserved verbatim; original baseline1902, cycle2/10, eight ceiling starts available. R2/G5/N3 review_baseline1904, next1905/review by1907 after verified revision; no cycle close/reset/reporter or filler.

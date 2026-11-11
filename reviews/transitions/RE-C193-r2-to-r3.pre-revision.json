@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "status": "prepared",
+  "kind": "in_cycle_plan_revision",
+  "cycle_id": "RE-C193",
+  "from_revision": 2,
+  "to_revision": 3,
+  "decision": "revise_approach",
+  "cycle_closed": false,
+  "preserved_iterations": [
+    1903,
+    1904,
+    1905
+  ],
+  "review_baseline": 1905,
+  "review_budget": 3,
+  "next_iteration": 1906,
+  "review_after_iteration": 1908,
+  "report_reset": false,
+  "reporter_required": false,
+  "recorded_utc": "2026-11-11T04:24:40.954399+00:00",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C193/task-plan-r2.md",
+      "sha256": "8f4fbec28c6f8f1b9cd34ce81a2866829717db122a3b81f3e52a37f08c07fa4a"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C193/iteration-reports-before-r3.md",
+      "sha256": "458b70fc1e8577250f15f1abdf2f79683458ffb3ce306da74f68b6edd0878915"
+    },
+    {
+      "kind": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C193/global-plan-before-r3.md",
+      "sha256": "7ceb2e22d849b24a28a8adc8bff125227e2d1bde71d4e7c2f30b5876df96edba"
+    },
+    {
+      "kind": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C193/user-actions-before-r3.md",
+      "sha256": "6e30e3dc7ee3d40875b41db4ab69ea649782f8b3259be80f3d0a2ee1c26ccc1f"
+    },
+    {
+      "kind": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+      "path": "reviews/archive/RE-C193/global-history-before-r3.md",
+      "sha256": "528de879cf42c178cd8a7e75541d40fcc394290a5f29774c73aac1dc86e3b3d7"
+    }
+  ],
+  "nonowner_sha256": {
+    "AUTONOMOUS_RE_STATE.md": "5e7edcdeaca46743c038cfd878526b8c4e4a37680c86b8fc3bb6b8afe6917bfb",
+    "reviews/workflow-status.json": "8456585d054b58681d537c5562e4719353f6c836c988c31c5ef625c0462686c2",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "b7a190b35a40e7bd5426c108ee85581420bb1e6c28563a19c1865ff42a7e755f",
+    "replay/placed_session.py": "fab711688929ea05489553f288acd340b8c442b12f93c69d1230aff37aabe354",
+    "replay/placed_terminal.py": "fe50a2e53ff89dbd22cf330f4f9602ed4ddf4883e1a2aebf2bd92c8a14690b5f",
+    "replay/placed_checkpoint.py": "3e862f871277c1139b9deaad7d7dbdc58eb708db22982f5e7e09aeba4487c09b",
+    "evidence/product-iteration-1905.json": "9802dc3b1fb5066e8507905ded2d6af54348345ab70175bc6fc84e834266b6b0"
+  },
+  "reviewer_verification_path": "reviews/archive/RE-C193/reviewer-verification-r2.json",
+  "reviewer_verification_sha256": "b82253dcb414943d0831cbb29a209b610820f61abe0914edecf24bcddc858dca"
+}

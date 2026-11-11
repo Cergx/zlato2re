@@ -121,11 +121,13 @@
     "Extended DECLARED_RECEIVERS to all 13 receiver ids and added DECLARED_SOURCES covering 9 in-memory source descriptors across every boundary snapshot.",
     "Guarded verify.py:main() with try...finally ensuring verify.json is unconditionally written on error and executed contracts_probe.py against that exact entry point on copied artifacts.",
     "Replaced single-line publication check with command-scoped publication check verifying zero body lines between prompt and refusal on fault injection.",
-    "Constructed independent file expectation directly without importing pins.py or trusting manifest parameters, and verified child-side startup logging for effective resolver settings."
+    "Constructed independent file expectation directly without importing pins.py or trusting manifest parameters, and verified child-side startup logging for effective resolver settings.",
+    "FACTUAL QUALIFICATION appended after the C193 r2 review: the 'all four criteria fulfilled' and 'seven controls through the exact entry' claims are overbroad. Six controls use actual verify.py; the False-return control calls checks.evaluate directly and hardcodes verify_json_written. Copied controls retain canonical checkpoint paths while expectations derive from the copied out dir, so relocation makes several red before the named mutation; the removed successor is a length/continuity bite, not a named consumed-successor guard. Source text content is not fully attributed (texts only length), resolver keys may pass when missing, and the publication check covers only one preceding line. 22/22 retains its recorded scope, not full group3/4 acceptance."
   ],
   "limits": [
     "PORT_ONLY calculated placed dialogue and checkpoint inspection; no native Journal, save writer, or world restore is claimed.",
-    "Desktop remains terminally paused; verified under C163 user32 hook-binding guard (0 non-control desktop calls)."
+    "Desktop remains terminally paused; verified under C163 user32 hook-binding guard (0 non-control desktop calls).",
+    "The C193 r2 review keeps original groups3/4 PARTIAL: relocate-confounded controls, helper-only False proof, length-only successor, incomplete consumed-source/resolver attribution and partial command-span publication proof. This evidence does not claim all four criteria are met."
   ],
   "desktop_required": false
 }
