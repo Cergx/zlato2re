@@ -1,0 +1,423 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C193",
+  "revision": 7,
+  "iteration": 1910,
+  "method": "Read-only retained JSON/raw stream joins and current file hashing; no product/verifier/test/mutation/desktop execution",
+  "children": [
+    {
+      "name": "main",
+      "pid": 19644,
+      "exit": 0,
+      "boundaries": 28,
+      "initial_members": 1065,
+      "final_members": 1066,
+      "save_records": 10
+    },
+    {
+      "name": "owner-schema3",
+      "pid": 25228,
+      "exit": 0,
+      "boundaries": 12,
+      "initial_members": 1065,
+      "final_members": 1070,
+      "save_records": 10
+    },
+    {
+      "name": "missing",
+      "pid": 20472,
+      "exit": 0,
+      "boundaries": 4,
+      "initial_members": 1065,
+      "final_members": 1066,
+      "save_records": 10
+    },
+    {
+      "name": "corrupt",
+      "pid": 26316,
+      "exit": 0,
+      "boundaries": 4,
+      "initial_members": 1065,
+      "final_members": 1066,
+      "save_records": 10
+    },
+    {
+      "name": "foreign",
+      "pid": 25788,
+      "exit": 0,
+      "boundaries": 4,
+      "initial_members": 1065,
+      "final_members": 1066,
+      "save_records": 10
+    },
+    {
+      "name": "unsupported-schema3",
+      "pid": 17124,
+      "exit": 0,
+      "boundaries": 4,
+      "initial_members": 1065,
+      "final_members": 1066,
+      "save_records": 10
+    },
+    {
+      "name": "wrong-context-l2-1",
+      "pid": 22780,
+      "exit": 0,
+      "boundaries": 4,
+      "initial_members": 1065,
+      "final_members": 1066,
+      "save_records": 10
+    },
+    {
+      "name": "wrong-context-l93-4",
+      "pid": 13624,
+      "exit": 0,
+      "boundaries": 4,
+      "initial_members": 1065,
+      "final_members": 1066,
+      "save_records": 10
+    }
+  ],
+  "pairs": [
+    {
+      "child": "main",
+      "left": 0,
+      "right": 1,
+      "all_four_populations_equal": true
+    },
+    {
+      "child": "main",
+      "left": 2,
+      "right": 3,
+      "all_four_populations_equal": true
+    },
+    {
+      "child": "main",
+      "left": 3,
+      "right": 4,
+      "all_four_populations_equal": true
+    },
+    {
+      "child": "main",
+      "left": 10,
+      "right": 11,
+      "all_four_populations_equal": true
+    },
+    {
+      "child": "main",
+      "left": 11,
+      "right": 12,
+      "all_four_populations_equal": true
+    },
+    {
+      "child": "main",
+      "left": 12,
+      "right": 13,
+      "all_four_populations_equal": true
+    },
+    {
+      "child": "main",
+      "left": 13,
+      "right": 14,
+      "all_four_populations_equal": true
+    },
+    {
+      "child": "main",
+      "left": 14,
+      "right": 15,
+      "all_four_populations_equal": true
+    },
+    {
+      "child": "main",
+      "left": 18,
+      "right": 19,
+      "all_four_populations_equal": true
+    },
+    {
+      "child": "main",
+      "left": 19,
+      "right": 20,
+      "all_four_populations_equal": true
+    },
+    {
+      "child": "main",
+      "left": 20,
+      "right": 21,
+      "all_four_populations_equal": true
+    },
+    {
+      "child": "main",
+      "left": 24,
+      "right": 25,
+      "all_four_populations_equal": true
+    },
+    {
+      "child": "main",
+      "left": 25,
+      "right": 26,
+      "all_four_populations_equal": true
+    },
+    {
+      "child": "owner-schema3",
+      "left": 9,
+      "right": 10,
+      "all_four_populations_equal": true
+    },
+    {
+      "child": "missing",
+      "left": 1,
+      "right": 2,
+      "all_four_populations_equal": true
+    },
+    {
+      "child": "corrupt",
+      "left": 1,
+      "right": 2,
+      "all_four_populations_equal": true
+    },
+    {
+      "child": "foreign",
+      "left": 1,
+      "right": 2,
+      "all_four_populations_equal": true
+    },
+    {
+      "child": "unsupported-schema3",
+      "left": 1,
+      "right": 2,
+      "all_four_populations_equal": true
+    },
+    {
+      "child": "wrong-context-l2-1",
+      "left": 1,
+      "right": 2,
+      "all_four_populations_equal": true
+    },
+    {
+      "child": "wrong-context-l93-4",
+      "left": 1,
+      "right": 2,
+      "all_four_populations_equal": true
+    }
+  ],
+  "pak_descriptors": {
+    "levels": {
+      "buffer_sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+      "by_name_count": 10111,
+      "by_name_sha256": "9b7b4685a3e69955c2a5c78d3685bbfab795cba53da0824f6a41ab37f4cba6bf",
+      "bytes": 402004345,
+      "entries": 10111,
+      "entries_sha256": "04bc5d0f83b0b5960a4f979b4519e0a20115cba0950cc1f3cb7f7b01358bbf4a",
+      "header_word": 0,
+      "path": "C:\\re\\zlato2game\\Data\\levels.pak"
+    },
+    "scripts": {
+      "buffer_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+      "by_name_count": 4485,
+      "by_name_sha256": "8faab58f779e7c2b66502cf494e1a7e524593b83c36b5427c07a803f4896957e",
+      "bytes": 3000694,
+      "entries": 4485,
+      "entries_sha256": "9b8d53c1b22e3d5ea28b421d23fa07b0bdc210d05ba5322319e7a0b95e3f7087",
+      "header_word": 0,
+      "path": "C:\\re\\zlato2game\\Data\\scripts.pak"
+    },
+    "items": {
+      "buffer_sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+      "by_name_count": 3786,
+      "by_name_sha256": "800e33abf350546f7f1b5a92a0555ad83b26fc89e3965f93710cb97aeb8a605b",
+      "bytes": 4044708,
+      "entries": 3786,
+      "entries_sha256": "2b5bb840c196c76fabbad5839a74e5427f1fd2f81e4aa9df0a6658d071bcf552",
+      "header_word": 0,
+      "path": "C:\\re\\zlato2game\\Data\\items.pak"
+    },
+    "sdb": {
+      "buffer_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+      "by_name_count": 45,
+      "by_name_sha256": "f58e5c66174b3cbf7905523f4d116429ca6bb6fcd3a44f712a0a0483c7e24824",
+      "bytes": 542847,
+      "entries": 45,
+      "entries_sha256": "f58e5c66174b3cbf7905523f4d116429ca6bb6fcd3a44f712a0a0483c7e24824",
+      "header_word": 0,
+      "path": "C:\\re\\zlato2game\\Data\\sdb.pak"
+    }
+  },
+  "corrections": [
+    {
+      "kind": "curated_evidence_census_mismatch",
+      "role": "levels",
+      "differences": {
+        "header_word": {
+          "evidence": 4,
+          "actual": 0
+        }
+      }
+    },
+    {
+      "kind": "curated_evidence_census_mismatch",
+      "role": "scripts",
+      "differences": {
+        "header_word": {
+          "evidence": 4,
+          "actual": 0
+        },
+        "entries": {
+          "evidence": 708,
+          "actual": 4485
+        },
+        "entries_sha256": {
+          "evidence": "25c60f274cb7ebefc12a20b991316b252030f23d9a5b3a362bfcf1bf2c65bc7c",
+          "actual": "9b8d53c1b22e3d5ea28b421d23fa07b0bdc210d05ba5322319e7a0b95e3f7087"
+        },
+        "by_name_count": {
+          "evidence": 708,
+          "actual": 4485
+        },
+        "by_name_sha256": {
+          "evidence": "576566085a21855a73e654ebfd7d70c9ebbe787595333e6fa189a6beba4bbf23",
+          "actual": "8faab58f779e7c2b66502cf494e1a7e524593b83c36b5427c07a803f4896957e"
+        },
+        "buffer_sha256": {
+          "evidence": "b6d43eec34b7cb0ea77f3e82fc600c325c7ccdd5d4e138a0cbe6a8a252f507ba",
+          "actual": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+        }
+      }
+    },
+    {
+      "kind": "curated_evidence_census_mismatch",
+      "role": "items",
+      "differences": {
+        "bytes": {
+          "evidence": 6692987,
+          "actual": 4044708
+        },
+        "header_word": {
+          "evidence": 4,
+          "actual": 0
+        }
+      }
+    },
+    {
+      "kind": "curated_evidence_census_mismatch",
+      "role": "sdb",
+      "differences": {
+        "bytes": {
+          "evidence": 3951558,
+          "actual": 542847
+        },
+        "header_word": {
+          "evidence": 4,
+          "actual": 0
+        },
+        "entries": {
+          "evidence": 139,
+          "actual": 45
+        },
+        "entries_sha256": {
+          "evidence": "c901e17d95394daea394d662fc4fc865ba790691515bb568aafe3426e951bf49",
+          "actual": "f58e5c66174b3cbf7905523f4d116429ca6bb6fcd3a44f712a0a0483c7e24824"
+        },
+        "by_name_count": {
+          "evidence": 139,
+          "actual": 45
+        },
+        "by_name_sha256": {
+          "evidence": "a911a3df3ec6701ec797ba15690b2097e3a967c7e97491cf2c3855ff54ca8ae0",
+          "actual": "f58e5c66174b3cbf7905523f4d116429ca6bb6fcd3a44f712a0a0483c7e24824"
+        },
+        "buffer_sha256": {
+          "evidence": "da6e76878b4ae0a471694f484d8525b3fc019ecfa9a7ffc3a505e60803c62187",
+          "actual": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+        }
+      }
+    },
+    {
+      "kind": "control_count",
+      "actual": 12,
+      "curated_declared": 13,
+      "report_structural_label": "10/10 excludes two additional routing controls; all twelve retained results were joined"
+    }
+  ],
+  "reviewer_query_corrections": [
+    "Child startup sys.argv excludes executable and -B; joined against manifest argv[2:], not complete launch argv. No product failure."
+  ],
+  "canonical_baseline_mutation_maps": {
+    "files": 59,
+    "all_equal": true
+  },
+  "retained_controls": {
+    "actual_count": 12,
+    "all_named_failures_join": true,
+    "mutations": 10
+  },
+  "current_pins": {
+    "matching": 44,
+    "final_watched_files": 49,
+    "verifier_sha256": "23c6ca21b6125e659bb1969b79b56ec2212f88d211e7d9c3f988f62939f5aa4f",
+    "four_current_archive_indices_and_full_file_hashes_match_live_descriptors": true
+  },
+  "saved_live_fault": {
+    "nine_outputs_join_raw_stdout": true,
+    "whole_failed_span_only_refusal": true,
+    "identical_next_command_retry_and_repeats": true,
+    "saved_A_empty_live_B_two_requests_before_load": true,
+    "saved_B_two_requests_live_A_empty_before_load": true,
+    "load_page_5175_and_reply_8036": true,
+    "fault": {
+      "callable_restored": true,
+      "committed": {},
+      "event": "reached_fault",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1910-c193\\canonical\\checkpoints\\p551-A.json",
+      "pid": 19644,
+      "requests_count": 0,
+      "restored_is_real": true,
+      "schema": 9,
+      "target": "saved_A",
+      "valid_resumed": false
+    }
+  },
+  "control_scope": {
+    "live_controls_1_2": "Source performs real live data/index substitution, describes changed and restored sources, and compares read ledger/disk/lookups; verifier_check_fails is an explicit inequality, NOT an executed verifier main failure.",
+    "control_3": "Standalone JSON simulated set difference is not main-entry proof. Separate omitted_required_role_descriptor/verify.json has 26 passes/1 named live buffer roles mismatch at owner boundary1.",
+    "id_none": "Absent receivers use id(None), not JSON null; current recorded IDs match reviewer interpreter on this host. Not a portable cross-process None sentinel contract.",
+    "index_scope": "entries hashes preserve list name/usize/offset order; by_name hashes sorted key/usize/offset, not Python object identity/order or separate Entry.name aliases."
+  },
+  "archive_preimages": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C193/task-plan-r7.md",
+      "sha256": "ffb3fd288b021fbe2c7a3ff008cbbec09bf4a59fdd444a0d2e1d75d7580b8cc3",
+      "bytes": 11006
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C193/iteration-reports.md",
+      "sha256": "70e42261ca6589b30af94cfe5c26eed32298599213d28d1b38af9925cbd553ed",
+      "bytes": 17925
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C193/global-plan-before-close.md",
+      "sha256": "d748fe22bbdfefd27e448a7ce63cc73e0796784c12233bd93e648b6c3336aee7",
+      "bytes": 33301
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C193/user-actions-before-close.md",
+      "sha256": "ad91887b969549d40a184b2506244271b892c15342bc1053fa3d3aebfcf2bb11",
+      "bytes": 2119
+    },
+    {
+      "source": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+      "path": "reviews/archive/RE-C193/global-history-before-close.md",
+      "sha256": "0619927d3e3e391b3d7a75c06d6eedf2867ea37d9cd2d682fc4d8d744a230013",
+      "bytes": 808816
+    }
+  ],
+  "acceptance": {
+    "1": "supported at exercised scope",
+    "2": "supported at exercised scope",
+    "3": "supported at exercised scope",
+    "4": "supported at exercised scope"
+  }
+}

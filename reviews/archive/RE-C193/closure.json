@@ -1,0 +1,302 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C193",
+  "final_revision": 7,
+  "status": "completed",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "cycle_closed": true,
+  "project_complete": false,
+  "outcome": "All four original saved-P551 checkpoint-info criteria supported at exercised PORT_ONLY scope, including complete current Pak buffers/index contents and independent role populations; curated evidence census/count errors explicitly superseded by reviewer audit, not a new product defect or retrospective C190/C192 acceptance.",
+  "baseline_iteration": 1902,
+  "review_baseline": 1909,
+  "review_budget": 1,
+  "iteration_range": [
+    1903,
+    1910
+  ],
+  "cycle_started_iterations": 8,
+  "cycle_started_iteration_ids": [
+    1903,
+    1904,
+    1905,
+    1906,
+    1907,
+    1908,
+    1909,
+    1910
+  ],
+  "counted_iterations": 8,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1910
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 2,
+  "durable_starts": [
+    {
+      "iteration": 1903,
+      "iteration_id": "Iteration1903",
+      "cycle_id": "RE-C193",
+      "started_utc": "2026-11-11T00:47:42.364249+00:00"
+    },
+    {
+      "iteration": 1904,
+      "iteration_id": "Iteration1904",
+      "cycle_id": "RE-C193",
+      "started_utc": "2026-11-11T02:06:51.048626+00:00"
+    },
+    {
+      "iteration": 1905,
+      "iteration_id": "Iteration1905",
+      "cycle_id": "RE-C193",
+      "started_utc": "2026-11-11T03:19:18.569356+00:00"
+    },
+    {
+      "iteration": 1906,
+      "iteration_id": "Iteration1906",
+      "cycle_id": "RE-C193",
+      "started_utc": "2026-11-11T04:36:04.003195+00:00"
+    },
+    {
+      "iteration": 1907,
+      "iteration_id": "Iteration1907",
+      "cycle_id": "RE-C193",
+      "started_utc": "2026-11-11T06:39:01.867441+00:00"
+    },
+    {
+      "iteration": 1908,
+      "iteration_id": "Iteration1908",
+      "cycle_id": "RE-C193",
+      "started_utc": "2026-11-11T07:59:49.784738+00:00"
+    },
+    {
+      "iteration": 1909,
+      "iteration_id": "Iteration1909",
+      "cycle_id": "RE-C193",
+      "started_utc": "2026-11-11T08:46:42.542046+00:00"
+    },
+    {
+      "iteration": 1910,
+      "iteration_id": "Iteration1910",
+      "cycle_id": "RE-C193",
+      "started_utc": "2026-11-11T09:53:37.667067+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1903,
+      "iteration_id": "Iteration1903",
+      "cycle_id": "RE-C193",
+      "outcome": "completed",
+      "body_sha256": "9db8a15311a9424554faa6673d8df9b692d90002268eb698575b93e88ff46c73"
+    },
+    {
+      "iteration": 1904,
+      "iteration_id": "Iteration1904",
+      "cycle_id": "RE-C193",
+      "outcome": "completed",
+      "body_sha256": "9c42306fd9031381054d6f3cc075edfdbec5b593b7499ca2f924495f4c5e798f"
+    },
+    {
+      "iteration": 1905,
+      "iteration_id": "Iteration1905",
+      "cycle_id": "RE-C193",
+      "outcome": "completed",
+      "body_sha256": "274fe6cd90a40178f18fba7af7212ea9cce396003d44f36380bc9eca67200690"
+    },
+    {
+      "iteration": 1906,
+      "iteration_id": "Iteration1906",
+      "cycle_id": "RE-C193",
+      "outcome": "completed",
+      "body_sha256": "5090e8deb7947c0dc4823b1279f14b93ac075474f4fb794ce2f87e6624b4cda1"
+    },
+    {
+      "iteration": 1907,
+      "iteration_id": "Iteration1907",
+      "cycle_id": "RE-C193",
+      "outcome": "completed",
+      "body_sha256": "950d03fdace93ac103bcef62ee57108aced36d8e709453857ef3fb46e7e44b32"
+    },
+    {
+      "iteration": 1908,
+      "iteration_id": "Iteration1908",
+      "cycle_id": "RE-C193",
+      "outcome": "completed",
+      "body_sha256": "6cd795dc224f21f91a137447ded8d06feeae2bd3225c3f03078277737cd4d003"
+    },
+    {
+      "iteration": 1909,
+      "iteration_id": "Iteration1909",
+      "cycle_id": "RE-C193",
+      "outcome": "completed",
+      "body_sha256": "07d59fb9c6c3f6477268f67722966a81dd06fbea1ba06945f9703cfd2b78273b"
+    },
+    {
+      "iteration": 1910,
+      "iteration_id": "Iteration1910",
+      "cycle_id": "RE-C193",
+      "outcome": "completed",
+      "body_sha256": "ba224c0270bf1855d37f3b8e49b2471324f54da5718cf13b200aa04251ef70e7"
+    }
+  ],
+  "review_path": "reviews/review-RE-C193-r7.md",
+  "review_sha256": "be5dd2c204cf9f564b1eb5555fd5e7d69c43d9d9122d297023d7d12e1392575c",
+  "reviewer_verification_path": "reviews/archive/RE-C193/reviewer-verification-r7.json",
+  "reviewer_verification_sha256": "c0198a5a37281ad6cb0e689fc6f8d0d40d54986a70cc7739c503adfaa7c9c5f9",
+  "archives": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C193/task-plan-r7.md",
+      "sha256": "ffb3fd288b021fbe2c7a3ff008cbbec09bf4a59fdd444a0d2e1d75d7580b8cc3",
+      "bytes": 11006
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C193/iteration-reports.md",
+      "sha256": "70e42261ca6589b30af94cfe5c26eed32298599213d28d1b38af9925cbd553ed",
+      "bytes": 17925
+    }
+  ],
+  "pre_close_owner_files": [
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C193/global-plan-before-close.md",
+      "sha256": "d748fe22bbdfefd27e448a7ce63cc73e0796784c12233bd93e648b6c3336aee7",
+      "bytes": 33301
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C193/user-actions-before-close.md",
+      "sha256": "ad91887b969549d40a184b2506244271b892c15342bc1053fa3d3aebfcf2bb11",
+      "bytes": 2119
+    },
+    {
+      "source": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+      "path": "reviews/archive/RE-C193/global-history-before-close.md",
+      "sha256": "0619927d3e3e391b3d7a75c06d6eedf2867ea37d9cd2d682fc4d8d744a230013",
+      "bytes": 808816
+    }
+  ],
+  "original_acceptance": {
+    "1": "supported at exercised scope",
+    "2": "supported at exercised scope",
+    "3": "supported at exercised scope",
+    "4": "supported at exercised scope"
+  },
+  "required_evidence_correction": [
+    {
+      "kind": "curated_evidence_census_mismatch",
+      "role": "levels",
+      "differences": {
+        "header_word": {
+          "evidence": 4,
+          "actual": 0
+        }
+      }
+    },
+    {
+      "kind": "curated_evidence_census_mismatch",
+      "role": "scripts",
+      "differences": {
+        "header_word": {
+          "evidence": 4,
+          "actual": 0
+        },
+        "entries": {
+          "evidence": 708,
+          "actual": 4485
+        },
+        "entries_sha256": {
+          "evidence": "25c60f274cb7ebefc12a20b991316b252030f23d9a5b3a362bfcf1bf2c65bc7c",
+          "actual": "9b8d53c1b22e3d5ea28b421d23fa07b0bdc210d05ba5322319e7a0b95e3f7087"
+        },
+        "by_name_count": {
+          "evidence": 708,
+          "actual": 4485
+        },
+        "by_name_sha256": {
+          "evidence": "576566085a21855a73e654ebfd7d70c9ebbe787595333e6fa189a6beba4bbf23",
+          "actual": "8faab58f779e7c2b66502cf494e1a7e524593b83c36b5427c07a803f4896957e"
+        },
+        "buffer_sha256": {
+          "evidence": "b6d43eec34b7cb0ea77f3e82fc600c325c7ccdd5d4e138a0cbe6a8a252f507ba",
+          "actual": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+        }
+      }
+    },
+    {
+      "kind": "curated_evidence_census_mismatch",
+      "role": "items",
+      "differences": {
+        "bytes": {
+          "evidence": 6692987,
+          "actual": 4044708
+        },
+        "header_word": {
+          "evidence": 4,
+          "actual": 0
+        }
+      }
+    },
+    {
+      "kind": "curated_evidence_census_mismatch",
+      "role": "sdb",
+      "differences": {
+        "bytes": {
+          "evidence": 3951558,
+          "actual": 542847
+        },
+        "header_word": {
+          "evidence": 4,
+          "actual": 0
+        },
+        "entries": {
+          "evidence": 139,
+          "actual": 45
+        },
+        "entries_sha256": {
+          "evidence": "c901e17d95394daea394d662fc4fc865ba790691515bb568aafe3426e951bf49",
+          "actual": "f58e5c66174b3cbf7905523f4d116429ca6bb6fcd3a44f712a0a0483c7e24824"
+        },
+        "by_name_count": {
+          "evidence": 139,
+          "actual": 45
+        },
+        "by_name_sha256": {
+          "evidence": "a911a3df3ec6701ec797ba15690b2097e3a967c7e97491cf2c3855ff54ca8ae0",
+          "actual": "f58e5c66174b3cbf7905523f4d116429ca6bb6fcd3a44f712a0a0483c7e24824"
+        },
+        "buffer_sha256": {
+          "evidence": "da6e76878b4ae0a471694f484d8525b3fc019ecfa9a7ffc3a505e60803c62187",
+          "actual": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+        }
+      }
+    },
+    {
+      "kind": "control_count",
+      "actual": 12,
+      "curated_declared": 13,
+      "report_structural_label": "10/10 excludes two additional routing controls; all twelve retained results were joined"
+    }
+  ],
+  "control_scope": {
+    "live_controls_1_2": "Source performs real live data/index substitution, describes changed and restored sources, and compares read ledger/disk/lookups; verifier_check_fails is an explicit inequality, NOT an executed verifier main failure.",
+    "control_3": "Standalone JSON simulated set difference is not main-entry proof. Separate omitted_required_role_descriptor/verify.json has 26 passes/1 named live buffer roles mismatch at owner boundary1.",
+    "id_none": "Absent receivers use id(None), not JSON null; current recorded IDs match reviewer interpreter on this host. Not a portable cross-process None sentinel contract.",
+    "index_scope": "entries hashes preserve list name/usize/offset order; by_name hashes sorted key/usize/offset, not Python object identity/order or separate Entry.name aliases."
+  },
+  "successor": {
+    "cycle_id": "RE-C194",
+    "revision": 1,
+    "status": "active",
+    "type": "exact packaged source-exit selection in ordinary placed travel",
+    "global_milestone": "G4",
+    "baseline_iteration": 1910,
+    "review_baseline": 1910,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C193-r7.md"
+  },
+  "fixed_limits": "Calculated PORT_ONLY; no native quest execution/Journal/world/actor/physical trigger/GUI/combat/commerce/ending acceptance. Desktop terminally paused; mode/STOP/owner/roles unchanged. Optimization UNMEASURED. Parent alone aligns STATE/status, verifies/activates transition and obtains one verified C193 reporter before1911."
+}

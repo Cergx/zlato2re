@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C193-r7-to-RE-C194",
+  "closed_cycle": "RE-C193",
+  "next_cycle": "RE-C194",
+  "decision": "close_completed",
+  "acceptance_met": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C193-r7.md",
+  "review_sha256": "be5dd2c204cf9f564b1eb5555fd5e7d69c43d9d9122d297023d7d12e1392575c",
+  "next_plan_sha256": "32dab12c1115fd1205a05c27cfc2220bcf69e4f841d9318a12d6de85368b06fc",
+  "global_plan_sha256": "9647b86a2888d7d41c9eb040af397690c60539a96d13d118621bfad992fbfae7",
+  "user_actions_sha256": "07fee21f8a1d1a3ab3f80edf50461ee5e7439909c7bf796964484e260977abda",
+  "reports_sha256": "732070e95c0c4f991dc32ef6bcc50b8782f0fd58326aaaa1dac7a9f5d87c1619",
+  "closure_path": "reviews/archive/RE-C193/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C193/task-plan-r7.md",
+      "sha256": "ffb3fd288b021fbe2c7a3ff008cbbec09bf4a59fdd444a0d2e1d75d7580b8cc3"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C193/iteration-reports.md",
+      "sha256": "70e42261ca6589b30af94cfe5c26eed32298599213d28d1b38af9925cbd553ed"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C193/closure.json",
+      "sha256": "bcaa4fa4db9e02a2adcf67558ee0c0dc559f3c7feaa04afed179316cc3e0c1ec"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C193/reporter-inputs.json",
+  "reporter_inputs_sha256": "b5589db3b665106e2d5351a44a77c73d5310f8d55317a0a45dc76fcdd4422e0b",
+  "reviewer_verification_path": "reviews/archive/RE-C193/reviewer-verification-r7.json",
+  "preservation_verification_path": "reviews/archive/RE-C193/preservation-verification-r7.json",
+  "successor": {
+    "cycle_id": "RE-C194",
+    "revision": 1,
+    "status": "active",
+    "type": "exact packaged source-exit selection in ordinary placed travel",
+    "global_milestone": "G4",
+    "baseline_iteration": 1910,
+    "review_baseline": 1910,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C193-r7.md"
+  },
+  "parent_gate": "Independently verify bridge role/identity/execution/usage/nonempty result; ready receipt is not specialist execution proof. Apply explicit evidence1910 census/count supersession from audit without begin; preserve original report bodies. Align factual STATE/NEXT retaining Iteration1910/eight starts; verify-transition and activate; obtain one verified acknowledged C193 reporter with fresh dispatch recorded_utc before1911. Do not re-review/extend C193. Desktop terminal pause/mode/STOP/owner/roles unchanged."
+}

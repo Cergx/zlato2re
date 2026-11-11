@@ -167,7 +167,65 @@
     "Declared expected buffer roles and context lookups independently per child and boundary phase, eliminating observed-presence gating.",
     "Bound each reported live buffer object_id directly to the receiver instance for that role and verified absent roles bind to None.",
     "Demonstrated that all 3 isolated pak-receiver controls bite: same-length levels byte flip outside lookups, non-selected by_name key removal, and omitted required role descriptor.",
-    "Demonstrated byte-identical baseline copy pass (27/27), altered child rejection, manifest redirection rejection, all 10 structural controls biting through the actual verify.py entry point, and 10/10 ablations biting while canonical remains byte-identical."
+    "Demonstrated byte-identical baseline copy pass (27/27), altered child rejection, manifest redirection rejection, all 10 structural controls biting through the actual verify.py entry point, and 10/10 ablations biting while canonical remains byte-identical.",
+    "FACTUAL CORRECTION appended after the C193 r7 review: the curated pak_receivers_census field is superseded by factual_corrections.actual (all header_word=0; scripts 4485 entries / 25c2cf44…; sdb 542847 bytes / 45 entries / f1c9110c…; items 4044708 bytes). The structural summary has 12 retained results, not 13; the report's 10/10 names the core set and excludes two additional routing controls. The verifier_check_fails labels on controls1/2 are comparisons to verifier constants, not separately executed main-entry failures; control3's separate retained omitted-role result is the actual main-entry gate."
+  ],
+  "factual_corrections": [
+    {
+      "kind": "supersedes_curated_census",
+      "field": "measured.pak_receivers_census",
+      "as_recorded": "see measured.pak_receivers_census",
+      "actual": {
+        "levels": {
+          "archive": "levels.pak",
+          "bytes": 402004345,
+          "header_word": 0,
+          "entries": 10111,
+          "entries_sha256": "04bc5d0f83b0b5960a4f979b4519e0a20115cba0950cc1f3cb7f7b01358bbf4a",
+          "by_name_count": 10111,
+          "by_name_sha256": "9b7b4685a3e69955c2a5c78d3685bbfab795cba53da0824f6a41ab37f4cba6bf",
+          "buffer_sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614"
+        },
+        "scripts": {
+          "archive": "scripts.pak",
+          "bytes": 3000694,
+          "header_word": 0,
+          "entries": 4485,
+          "entries_sha256": "9b8d53c1b22e3d5ea28b421d23fa07b0bdc210d05ba5322319e7a0b95e3f7087",
+          "by_name_count": 4485,
+          "by_name_sha256": "8faab58f779e7c2b66502cf494e1a7e524593b83c36b5427c07a803f4896957e",
+          "buffer_sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+        },
+        "sdb": {
+          "archive": "sdb.pak",
+          "bytes": 542847,
+          "header_word": 0,
+          "entries": 45,
+          "entries_sha256": "f58e5c66174b3cbf7905523f4d116429ca6bb6fcd3a44f712a0a0483c7e24824",
+          "by_name_count": 45,
+          "by_name_sha256": "f58e5c66174b3cbf7905523f4d116429ca6bb6fcd3a44f712a0a0483c7e24824",
+          "buffer_sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+        },
+        "items": {
+          "archive": "items.pak",
+          "bytes": 4044708,
+          "header_word": 0,
+          "entries": 3786,
+          "entries_sha256": "2b5bb840c196c76fabbad5839a74e5427f1fd2f81e4aa9df0a6658d071bcf552",
+          "by_name_count": 3786,
+          "by_name_sha256": "800e33abf350546f7f1b5a92a0555ad83b26fc89e3965f93710cb97aeb8a605b",
+          "buffer_sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0"
+        }
+      },
+      "reason": "C193 r7 review audit measured header_word 0 for all four Paks; scripts and sdb counts/hashes and sdb/items sizes differ from the curated evidence."
+    },
+    {
+      "kind": "supersedes_count",
+      "field": "measured.structural_controls.count",
+      "as_recorded": 13,
+      "actual": 12,
+      "reason": "The retained structural summary contains 12 named results, matching its controls list; the report's 10/10 excludes two additional routing controls."
+    }
   ],
   "limits": [
     "PORT_ONLY calculated placed dialogue and checkpoint inspection; no native Journal, save writer, or world restore is claimed.",

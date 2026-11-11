@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C193",
+  "final_revision": 7,
+  "closed": true,
+  "archive_before_reset": true,
+  "archive_preimages": [
+    {
+      "source": "AUTONOMOUS_RE_TASK_PLAN.md",
+      "path": "reviews/archive/RE-C193/task-plan-r7.md",
+      "sha256": "ffb3fd288b021fbe2c7a3ff008cbbec09bf4a59fdd444a0d2e1d75d7580b8cc3",
+      "bytes": 11006
+    },
+    {
+      "source": "AUTONOMOUS_RE_REPORTS.md",
+      "path": "reviews/archive/RE-C193/iteration-reports.md",
+      "sha256": "70e42261ca6589b30af94cfe5c26eed32298599213d28d1b38af9925cbd553ed",
+      "bytes": 17925
+    },
+    {
+      "source": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C193/global-plan-before-close.md",
+      "sha256": "d748fe22bbdfefd27e448a7ce63cc73e0796784c12233bd93e648b6c3336aee7",
+      "bytes": 33301
+    },
+    {
+      "source": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C193/user-actions-before-close.md",
+      "sha256": "ad91887b969549d40a184b2506244271b892c15342bc1053fa3d3aebfcf2bb11",
+      "bytes": 2119
+    },
+    {
+      "source": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+      "path": "reviews/archive/RE-C193/global-history-before-close.md",
+      "sha256": "0619927d3e3e391b3d7a75c06d6eedf2867ea37d9cd2d682fc4d8d744a230013",
+      "bytes": 808816
+    }
+  ],
+  "all_preimages_byte_identical": true,
+  "history_original_suffix_byte_identical": true,
+  "global_changed_lines_only": [
+    1,
+    28,
+    31,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    107
+  ],
+  "all_eight_start_and_report_ids": [
+    1903,
+    1904,
+    1905,
+    1906,
+    1907,
+    1908,
+    1909,
+    1910
+  ],
+  "all_outcomes": "completed",
+  "new_plan": {
+    "cycle_id": "RE-C194",
+    "revision": 1,
+    "status": "active",
+    "type": "exact packaged source-exit selection in ordinary placed travel",
+    "global_milestone": "G4",
+    "baseline_iteration": 1910,
+    "review_baseline": 1910,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C193-r7.md"
+  },
+  "active_reports_empty_of_accounting": true,
+  "owner_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "32dab12c1115fd1205a05c27cfc2220bcf69e4f841d9318a12d6de85368b06fc",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "9647b86a2888d7d41c9eb040af397690c60539a96d13d118621bfad992fbfae7",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "07fee21f8a1d1a3ab3f80edf50461ee5e7439909c7bf796964484e260977abda",
+    "AUTONOMOUS_RE_REPORTS.md": "732070e95c0c4f991dc32ef6bcc50b8782f0fd58326aaaa1dac7a9f5d87c1619",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "71a30f34f38d25d90eeab5f976f4f796dfc6f2bf5a3a21474e13d98af979ce93"
+  },
+  "review_path": "reviews/review-RE-C193-r7.md",
+  "review_sha256": "be5dd2c204cf9f564b1eb5555fd5e7d69c43d9d9122d297023d7d12e1392575c",
+  "closure_sha256": "bcaa4fa4db9e02a2adcf67558ee0c0dc559f3c7feaa04afed179316cc3e0c1ec",
+  "reporter_inputs_sha256": "b5589db3b665106e2d5351a44a77c73d5310f8d55317a0a45dc76fcdd4422e0b",
+  "untouched_surfaces": [
+    "AUTONOMOUS_RE_STATE.md",
+    "reviews/workflow-status.json",
+    "AUTONOMOUS_RE_RESULTS_RU.md",
+    "AUTONOMOUS_RE_LOOP.md",
+    "product",
+    "tests",
+    "evidence"
+  ],
+  "note": "No product/tests/builds/desktop execution or git staging/commit. Parent independently verifies specialist receipt; evidence correction/STATE/status/reporting remain owner tasks, not fresh RE starts."
+}

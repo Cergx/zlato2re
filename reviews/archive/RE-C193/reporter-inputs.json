@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C193",
+  "kind": "cycle_result",
+  "status": "closed_completed",
+  "acceptance_met": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C193-r7.md",
+  "closure_path": "reviews/archive/RE-C193/closure.json",
+  "archived_task_plan": "reviews/archive/RE-C193/task-plan-r7.md",
+  "archived_reports": "reviews/archive/RE-C193/iteration-reports.md",
+  "reviewer_verification_path": "reviews/archive/RE-C193/reviewer-verification-r7.json",
+  "input_receipt": "reviews/transitions/RE-C193-r7-to-RE-C194.receipt.json",
+  "iteration_range": [
+    1903,
+    1910
+  ],
+  "completed_iterations": [
+    1903,
+    1904,
+    1905,
+    1906,
+    1907,
+    1908,
+    1909,
+    1910
+  ],
+  "cycle_started_iterations": 8,
+  "final_revision": 7,
+  "final_interval": [
+    1910
+  ],
+  "unused_ceiling_starts": 2,
+  "supported": "Original groups1/2/3/4 at exercised scope: saved schema9 A/B inspection without Load, schema3 compatibility, all20 immediate full pairs, complete current buffers/indexes, independent roles bound to receivers, exact source/save/file joins, actual preparation fault/restoration/identical same-child retry and ordinary Load continuation. Main19644/exit0.",
+  "corrections": [
+    {
+      "kind": "curated_evidence_census_mismatch",
+      "role": "levels",
+      "differences": {
+        "header_word": {
+          "evidence": 4,
+          "actual": 0
+        }
+      }
+    },
+    {
+      "kind": "curated_evidence_census_mismatch",
+      "role": "scripts",
+      "differences": {
+        "header_word": {
+          "evidence": 4,
+          "actual": 0
+        },
+        "entries": {
+          "evidence": 708,
+          "actual": 4485
+        },
+        "entries_sha256": {
+          "evidence": "25c60f274cb7ebefc12a20b991316b252030f23d9a5b3a362bfcf1bf2c65bc7c",
+          "actual": "9b8d53c1b22e3d5ea28b421d23fa07b0bdc210d05ba5322319e7a0b95e3f7087"
+        },
+        "by_name_count": {
+          "evidence": 708,
+          "actual": 4485
+        },
+        "by_name_sha256": {
+          "evidence": "576566085a21855a73e654ebfd7d70c9ebbe787595333e6fa189a6beba4bbf23",
+          "actual": "8faab58f779e7c2b66502cf494e1a7e524593b83c36b5427c07a803f4896957e"
+        },
+        "buffer_sha256": {
+          "evidence": "b6d43eec34b7cb0ea77f3e82fc600c325c7ccdd5d4e138a0cbe6a8a252f507ba",
+          "actual": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46"
+        }
+      }
+    },
+    {
+      "kind": "curated_evidence_census_mismatch",
+      "role": "items",
+      "differences": {
+        "bytes": {
+          "evidence": 6692987,
+          "actual": 4044708
+        },
+        "header_word": {
+          "evidence": 4,
+          "actual": 0
+        }
+      }
+    },
+    {
+      "kind": "curated_evidence_census_mismatch",
+      "role": "sdb",
+      "differences": {
+        "bytes": {
+          "evidence": 3951558,
+          "actual": 542847
+        },
+        "header_word": {
+          "evidence": 4,
+          "actual": 0
+        },
+        "entries": {
+          "evidence": 139,
+          "actual": 45
+        },
+        "entries_sha256": {
+          "evidence": "c901e17d95394daea394d662fc4fc865ba790691515bb568aafe3426e951bf49",
+          "actual": "f58e5c66174b3cbf7905523f4d116429ca6bb6fcd3a44f712a0a0483c7e24824"
+        },
+        "by_name_count": {
+          "evidence": 139,
+          "actual": 45
+        },
+        "by_name_sha256": {
+          "evidence": "a911a3df3ec6701ec797ba15690b2097e3a967c7e97491cf2c3855ff54ca8ae0",
+          "actual": "f58e5c66174b3cbf7905523f4d116429ca6bb6fcd3a44f712a0a0483c7e24824"
+        },
+        "buffer_sha256": {
+          "evidence": "da6e76878b4ae0a471694f484d8525b3fc019ecfa9a7ffc3a505e60803c62187",
+          "actual": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf"
+        }
+      }
+    },
+    {
+      "kind": "control_count",
+      "actual": 12,
+      "curated_declared": 13,
+      "report_structural_label": "10/10 excludes two additional routing controls; all twelve retained results were joined"
+    }
+  ],
+  "control_scope": {
+    "live_controls_1_2": "Source performs real live data/index substitution, describes changed and restored sources, and compares read ledger/disk/lookups; verifier_check_fails is an explicit inequality, NOT an executed verifier main failure.",
+    "control_3": "Standalone JSON simulated set difference is not main-entry proof. Separate omitted_required_role_descriptor/verify.json has 26 passes/1 named live buffer roles mismatch at owner boundary1.",
+    "id_none": "Absent receivers use id(None), not JSON null; current recorded IDs match reviewer interpreter on this host. Not a portable cross-process None sentinel contract.",
+    "index_scope": "entries hashes preserve list name/usize/offset order; by_name hashes sorted key/usize/offset, not Python object identity/order or separate Entry.name aliases."
+  },
+  "verification": "Reviewer retained read/hash/index/stream joins only; canonical27/27, copied baseline27/27, all12 retained structural/routing named failures and ten semantic mutations joined;59-file canonical/baseline/mutation maps identical;44 current pins/final49 files match. No reviewer product/verifier/test/mutation/desktop execution.",
+  "limits": "PORT_ONLY diagnostic, not native Journal/request execution/world restore; Python SetCursorPos-only guard scope. C190/C192/prior partial verdicts frozen. Optimization UNMEASURED; project incomplete. Eight starts/seven revisions for small diagnostic is workflow bottleneck, no gameplay added1910.",
+  "successor": "RE-C194 r1/G4/N3 baseline/review1910 next1911/review1913, exact source-exit selection through existing travel and joined ordinary continuation; distinct transition feature, no checkpoint finalizer.",
+  "parent_action": "Apply explicit evidence1910 census/count supersession from audit without new begin; preserve original report bodies. Align STATE/NEXT, verify/activate transition, then report.",
+  "user_actions": "Сейчас помощь пользователя не требуется. UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled.",
+  "dispatch_gate": "Parent supplies recorded_utc sampled fresh at dispatch and explicit AGENTS.md/workflow reads; invoke existing re-results-reporter @task once after activation, verify role/identity/execution/usage/nonempty result, then reported --cycle RE-C193. This is input, not an execution receipt."
+}
