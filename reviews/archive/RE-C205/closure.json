@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C205",
+  "final_revision": 1,
+  "recorded_utc": "2026-11-11T22:14:58.007789+00:00",
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "outcome": "Both-order schema11 joint persistence and actual-main A/B/C play supported; original1/3/4 incomplete. Select source-bound P72 authored reentry and connected resumed round-trip play with existing persistence, not proof-only finalization.",
+  "baseline_iteration": 1923,
+  "review_baseline": 1923,
+  "review_budget": 3,
+  "iteration_range": [
+    1924,
+    1924
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    1924
+  ],
+  "counted_iterations": 1,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1924
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 9,
+  "durable_starts": [
+    {
+      "iteration": 1924,
+      "iteration_id": "Iteration1924",
+      "cycle_id": "RE-C205",
+      "started_utc": "2026-11-11T21:41:31.977443+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1924,
+      "iteration_id": "Iteration1924",
+      "cycle_id": "RE-C205",
+      "outcome": "completed",
+      "body_sha256": "dfe1d0154af5cff001d17aec21b6ba48d82ce6f2a8d22d5ae4820743981db71c"
+    }
+  ],
+  "review_path": "reviews/review-RE-C205-r1.md",
+  "review_sha256": "857af3040dc420ce6ab945f4923decb11e3d893d5b7af668f6bf8f46dcc7fd33",
+  "reviewer_verification_path": "reviews/archive/RE-C205/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "5d7ba31da3feafc7937b92b34042fd4b7bdd27a0db8086ae8bd2dd70854e2395",
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C205/task-plan-r1.md",
+      "sha256": "261d2ae22a24e83861428d33787a96dc534a1f1b2b6035d7570f4761e4649626",
+      "kind": "task_plan"
+    },
+    {
+      "path": "reviews/archive/RE-C205/iteration-reports.md",
+      "sha256": "fad5887ba3a0c9474505c2cc78dbc1b1fd36250b1897a0cb155cd4c795ee498c",
+      "kind": "reports"
+    }
+  ],
+  "original_acceptance": {
+    "1": "partial: new ordinary offered code1 strict B Save supported; required old actual-main refusal replaced by direct injected-order smoke",
+    "2": "supported at measured PORT_ONLY scope: actual-main distinguishing A/B/C restores, Restart, passive distinct B resume and offered continuation",
+    "3": "partial: reached restored faults/immediate retry and recorded state preservation; B/C missing from all relevant boundary file populations",
+    "4": "partial: physical bytes/pins/gating improved; relevant nested, exact source/path/resource/session/evaluation and all-pair/successful-consumption predicates incomplete"
+  },
+  "required_factual_corrections": [
+    "Iteration1924 remains COMPLETED; C205 closes PARTIAL, acceptance_met:false/cycle_closed:true/project_complete:false. Original2 supported at measured scope;1/3/4 incomplete.",
+    "Canonical report N1 is stale; final C205 r1 plan N3 is authoritative. One completed start1924, baseline/review1923, interval1/3, cycle1/10.",
+    "Pre-fix refusal is a direct session smoke using injected AllyPolicyState (pre_fix.py:9), not the planned actual-main offered-code1 Save refusal. Canonical post-fix producer and consumers DO use offered choices.",
+    "All124 boundary file maps observe writer-A plus the same ten configured saves. B and C are never observed in these maps, even during B publication and B/C Load; no complete exact relevant checkpoint population proof.",
+    "Five read pairs and three refusal pairs equal the recorded26-field model/receiver/A+ten-save population; all59 consecutive joins match. These are independent reviewer data joins, not retained all-pair predicates.",
+    "31 current stable independently matched pin paths per process include active party.py and placed_dialogue.py. Guarding, bytes and producer identity improved; no total-memory or total-source-consumption claim.",
+    "15 control records comprise one baseline+14 mutations. All actual failure details inspected, zero downstream structural errors. Discovery mutation changes a span digest only, so proves integrity not discovery derivation.",
+    "main_driver.py:351 A self-hash comparison is tautological. Other writer saved-A and main boundary observations support A stability; do not count the tautology as proof.",
+    "Sources mirror receivers; session/evaluation/text/person caches and arbitrary callable state unobserved. Descriptor index hashes, complete document resource/session/evaluation and successful Load payload joins remain unasserted.",
+    "A/B distinct1470B; C equals A deterministically for the same ordinarily earned code0 population. First actual main PID25724 Loads A from code1 and Loads B from fresh empty orders after Restart, not a code0-to-code1 B Load.",
+    "Three restored identical immediate same-child retries: writer A18->19, main B4->5, main Load A6->7. Different B old75B target is checked in launcher; complete B/C boundary file populations are NOT observed.",
+    "PORT_ONLY; no native party AI/world-save/commerce/ending. Optimization UNMEASURED. Reported7/7 verifier,15/15 controls,185/185 tests supplementary; reviewer executed none.",
+    "Successor C206 requires source-bound P72 reentry reader input before claiming a scalar-driven branch. No new checkpoint profile, arbitrary scalar hunt, C205 proof-only finalizer or retrospective acceptance."
+  ],
+  "successor": {
+    "cycle_id": "RE-C206",
+    "revision": 1,
+    "status": "active",
+    "type": "resumed joint progression feeds authored P72 reentry and connected round-trip play",
+    "global_milestone": "G4",
+    "baseline_iteration": 1924,
+    "review_baseline": 1924,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C205-r1.md"
+  },
+  "fixed_limits": "BACKGROUND ONLY; desktop terminally paused; mode/STOP/pause/owner/roles/standing authorization unchanged. Parent verifies/activates and acknowledges ONE C205 reporter before1925."
+}

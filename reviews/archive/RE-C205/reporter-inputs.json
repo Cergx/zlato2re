@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "kind": "closed_cycle_reporter_inputs",
+  "cycle_id": "RE-C205",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "iteration_range": [
+    1924,
+    1924
+  ],
+  "archived_plan": "reviews/archive/RE-C205/task-plan-r1.md",
+  "archived_reports": "reviews/archive/RE-C205/iteration-reports.md",
+  "closure": "reviews/archive/RE-C205/closure.json",
+  "review": "reviews/review-RE-C205-r1.md",
+  "reviewer_verification": "reviews/archive/RE-C205/reviewer-verification-r1.json",
+  "selective_evidence": [
+    "evidence/product-iteration-1924.json"
+  ],
+  "corrections_override_evidence_claims": [
+    "Iteration1924 remains COMPLETED; C205 closes PARTIAL, acceptance_met:false/cycle_closed:true/project_complete:false. Original2 supported at measured scope;1/3/4 incomplete.",
+    "Canonical report N1 is stale; final C205 r1 plan N3 is authoritative. One completed start1924, baseline/review1923, interval1/3, cycle1/10.",
+    "Pre-fix refusal is a direct session smoke using injected AllyPolicyState (pre_fix.py:9), not the planned actual-main offered-code1 Save refusal. Canonical post-fix producer and consumers DO use offered choices.",
+    "All124 boundary file maps observe writer-A plus the same ten configured saves. B and C are never observed in these maps, even during B publication and B/C Load; no complete exact relevant checkpoint population proof.",
+    "Five read pairs and three refusal pairs equal the recorded26-field model/receiver/A+ten-save population; all59 consecutive joins match. These are independent reviewer data joins, not retained all-pair predicates.",
+    "31 current stable independently matched pin paths per process include active party.py and placed_dialogue.py. Guarding, bytes and producer identity improved; no total-memory or total-source-consumption claim.",
+    "15 control records comprise one baseline+14 mutations. All actual failure details inspected, zero downstream structural errors. Discovery mutation changes a span digest only, so proves integrity not discovery derivation.",
+    "main_driver.py:351 A self-hash comparison is tautological. Other writer saved-A and main boundary observations support A stability; do not count the tautology as proof.",
+    "Sources mirror receivers; session/evaluation/text/person caches and arbitrary callable state unobserved. Descriptor index hashes, complete document resource/session/evaluation and successful Load payload joins remain unasserted.",
+    "A/B distinct1470B; C equals A deterministically for the same ordinarily earned code0 population. First actual main PID25724 Loads A from code1 and Loads B from fresh empty orders after Restart, not a code0-to-code1 B Load.",
+    "Three restored identical immediate same-child retries: writer A18->19, main B4->5, main Load A6->7. Different B old75B target is checked in launcher; complete B/C boundary file populations are NOT observed.",
+    "PORT_ONLY; no native party AI/world-save/commerce/ending. Optimization UNMEASURED. Reported7/7 verifier,15/15 controls,185/185 tests supplementary; reviewer executed none.",
+    "Successor C206 requires source-bound P72 reentry reader input before claiming a scalar-driven branch. No new checkpoint profile, arbitrary scalar hunt, C205 proof-only finalizer or retrospective acceptance."
+  ],
+  "report_requirements": [
+    "Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md. RESULTS_RU only; no delegation/research/product/STATE/plans/status edits.",
+    "ONE unique cycle_result RE-C205 block; fresh parent-supplied recorded_utc sampled at dispatch, not closure time. Normally60–120 Russian words; completeness first.",
+    "C205 CLOSED PARTIAL; ONE COMPLETED1924 preserved; finalr1/G5/N3, historical report N1 stale. Original2 bounded supported,1/3/4 incomplete.",
+    "Actual earned schema11 A/code0 and offered B/code1, both1470B; distinct main B resume/offered code0/C Save/differing Load/play. C=A deterministically, not fixture copy.",
+    "Old refusal is direct injected-order smoke, not required ordinary main. All boundary file maps omit B/C. Reached injected writer/decode retries are not corrupt packages or rollback.",
+    "PORT_ONLY; no native AI/world-save/commerce/ending. C206 joins source-bound P72 authored reader and connected resumed journey using existing schema11; reader not yet proven. No old-proof finalizer/retrospective acceptance. Project incomplete; optimization UNMEASURED."
+  ],
+  "parent_gates": "Verify bridge and transition, align compact STATE/NEXT, activate NOT revise, then ONE verified reporter with fresh recorded_utc and unique-marker acknowledgement before1925."
+}

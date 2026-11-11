@@ -1,0 +1,2258 @@
+{
+  "kind": "read_only_retained_artifact_review",
+  "cycle_id": "RE-C205",
+  "iteration": 1924,
+  "recorded_utc": "2026-11-11T22:08:26.252617+00:00",
+  "product_or_verifier_executed": false,
+  "modes": {
+    "writer": {
+      "pid": 25276,
+      "exit": 0,
+      "commands": 29,
+      "model_key_counts": [
+        26
+      ],
+      "span_joins": 29,
+      "all_commands_join": true,
+      "stdout_covered": true,
+      "startup_bytes": 5879,
+      "stdout_bytes": 24135,
+      "stdin_bytes": 413,
+      "stderr_bytes": 0,
+      "pins": 31,
+      "independent_pin_population": true,
+      "pins_stable": true,
+      "current_pin_mismatches": {},
+      "state_file_maps": 58,
+      "file_population_exact_A_plus_ten_saves": true,
+      "watched_project_paths": [
+        "C:\\re\\zlato2re\\runs\\iteration1924-c205\\canonical\\writer-A.json"
+      ],
+      "read_pairs": [
+        {
+          "seq": 4,
+          "command": "speakers",
+          "equal": true
+        },
+        {
+          "seq": 8,
+          "command": "exits",
+          "equal": true
+        },
+        {
+          "seq": 10,
+          "command": "speakers",
+          "equal": true
+        },
+        {
+          "seq": 13,
+          "command": "exits",
+          "equal": true
+        },
+        {
+          "seq": 15,
+          "command": "speakers",
+          "equal": true
+        }
+      ],
+      "refusal_pairs": [
+        {
+          "seq": 18,
+          "command": "save",
+          "equal": true,
+          "output": "Refused: simulated pre-publication checkpoint replacement failure; restored; state unchanged.\r\nsession> "
+        }
+      ],
+      "adjacency_joins": 28,
+      "adjacency_count": 28,
+      "faults": [
+        {
+          "event": "writer_replace_fault",
+          "mode": "writer",
+          "pid": 25276,
+          "target": "C:\\re\\zlato2re\\runs\\iteration1924-c205\\canonical\\writer-A.json",
+          "target_before_bytes": 79,
+          "target_before_sha256": "69ca7c5a9b599cf20ea3d3a44616b78cd77e2c8d2722e7a6fbb6f8c1087de4f3",
+          "temporary_bytes": 1470,
+          "temporary_sha256": "b372bd554a53442ec2a2b491fb420fde0719011f9ef0b474262a7561c2ee1f2f",
+          "restored_before_raise": true,
+          "committed": {
+            "L23_alfey_povtor": 3.0
+          }
+        }
+      ],
+      "pre_run": [],
+      "commands_detail": [
+        {
+          "seq": 1,
+          "command": "choose 3",
+          "before_order": {
+            "policies": {},
+            "flags": {}
+          },
+          "after_order": {
+            "policies": {},
+            "flags": {}
+          },
+          "committed_after": {}
+        },
+        {
+          "seq": 2,
+          "command": "choose 2",
+          "before_order": {
+            "policies": {},
+            "flags": {}
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {}
+        },
+        {
+          "seq": 3,
+          "command": "choose 1",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {}
+        },
+        {
+          "seq": 4,
+          "command": "speakers",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {}
+        },
+        {
+          "seq": 5,
+          "command": "speaker L2_2.P72_Alfey",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {}
+        },
+        {
+          "seq": 6,
+          "command": "choose 1",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 7,
+          "command": "choose 1",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 8,
+          "command": "exits",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 9,
+          "command": "travel L2_1 tg_exit_L2_1.scr",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 10,
+          "command": "speakers",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 11,
+          "command": "speaker L2_1.P55_Korchma_Trader1",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 12,
+          "command": "choose 1",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 13,
+          "command": "exits",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 14,
+          "command": "travel L2_2_1 tg_exit_L2_2_1.scr",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 15,
+          "command": "speakers",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 16,
+          "command": "speaker L2_1.P143_Zemfira",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 17,
+          "command": "dismiss",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 18,
+          "command": "save",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 19,
+          "command": "save",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 20,
+          "command": "speaker L2_1.P143_Zemfira",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 21,
+          "command": "choose 3",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 22,
+          "command": "choose 1",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 23,
+          "command": "choose 1",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 24,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1924-c205\\canonical\\writer-A.json",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 25,
+          "command": "open",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 26,
+          "command": "choose 3",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 27,
+          "command": "choose 1",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 28,
+          "command": "choose 1",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 29,
+          "command": "quit",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        }
+      ],
+      "immediate_retries": [
+        {
+          "refusal_seq": 18,
+          "retry_seq": 19,
+          "same_immediate_command": true,
+          "model_receiver_A_and_saves_preserved": true
+        }
+      ]
+    },
+    "implicit": {
+      "pid": 25724,
+      "exit": 0,
+      "commands": 19,
+      "model_key_counts": [
+        26
+      ],
+      "span_joins": 19,
+      "all_commands_join": true,
+      "stdout_covered": true,
+      "startup_bytes": 5937,
+      "stdout_bytes": 9644,
+      "stdin_bytes": 452,
+      "stderr_bytes": 0,
+      "pins": 31,
+      "independent_pin_population": true,
+      "pins_stable": true,
+      "current_pin_mismatches": {},
+      "state_file_maps": 38,
+      "file_population_exact_A_plus_ten_saves": true,
+      "watched_project_paths": [
+        "C:\\re\\zlato2re\\runs\\iteration1924-c205\\canonical\\writer-A.json"
+      ],
+      "read_pairs": [],
+      "refusal_pairs": [
+        {
+          "seq": 4,
+          "command": "save C:\\re\\zlato2re\\runs\\iteration1924-c205\\canonical\\writer-B.json",
+          "equal": true,
+          "output": "Refused: simulated pre-publication checkpoint replacement failure; restored; state unchanged.\r\nsession> "
+        },
+        {
+          "seq": 6,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1924-c205\\canonical\\writer-A.json",
+          "equal": true,
+          "output": "Refused: simulated reader decode failure after consumed payload; restored; state unchanged.\r\nsession> "
+        }
+      ],
+      "adjacency_joins": 18,
+      "adjacency_count": 18,
+      "faults": [
+        {
+          "event": "writer_replace_fault",
+          "pid": 25724,
+          "target": "C:\\re\\zlato2re\\runs\\iteration1924-c205\\canonical\\writer-B.json",
+          "target_before_bytes": 75,
+          "target_before_sha256": "e6f2e00f0ada6fdfa0e84e8ca71b32d9cbf8b1458c150c955c9aff2f0c6cfb88",
+          "temporary_bytes": 1470,
+          "temporary_sha256": "6653d63394b72a8f830f425c542816c3c2f215787e4614986d9f70c38a028fe5",
+          "restored_before_raise": true
+        },
+        {
+          "event": "reader_decode_fault",
+          "pid": 25724,
+          "payload_bytes": 1470,
+          "payload_sha256": "b372bd554a53442ec2a2b491fb420fde0719011f9ef0b474262a7561c2ee1f2f",
+          "decoded": [
+            {
+              "L23_alfey_povtor": 3.0
+            },
+            [
+              "L2_1.P143_Zemfira"
+            ],
+            [
+              {
+                "person": "L2_1.P143_Zemfira",
+                "policy_code": 0,
+                "state_flag": 1
+              }
+            ]
+          ],
+          "restored_before_raise": true
+        }
+      ],
+      "pre_run": [
+        {
+          "model": {
+            "level": "l2_2_1",
+            "target": [
+              110,
+              63
+            ],
+            "area_key": "RL_5",
+            "seed": 12345,
+            "allow_journey": true,
+            "publish_callable": {
+              "module": "placed_dialogue",
+              "qualname": "present_placed_dialogue",
+              "id": 2236898213408
+            },
+            "invocation_identity": {
+              "level": "l2_2_1",
+              "target": [
+                110,
+                63
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "entry_point": {
+              "name": "L2_2_1_e_L2_1",
+              "x": 32,
+              "y": 94,
+              "direction": 7,
+              "source_level": "l2_1",
+              "script_name": "tg_exit_L2_2_1.scr",
+              "target_level": "L2_2_1"
+            },
+            "committed": {
+              "L23_alfey_povtor": 3.0
+            },
+            "quest_requests": [],
+            "hero_owner_items": null,
+            "script_owners": {},
+            "party": {
+              "members": [
+                "L2_1.P143_Zemfira"
+              ]
+            },
+            "party_result": null,
+            "policy_state": {
+              "policies": {
+                "L2_1.P143_Zemfira": 0
+              },
+              "flags": {
+                "L2_1.P143_Zemfira": 1
+              }
+            },
+            "policy_result": null,
+            "view": null,
+            "closed_view": null,
+            "trade_preview": null,
+            "last_reply": null,
+            "published": null,
+            "last_clear_header": null,
+            "delivery": {
+              "generation": 0,
+              "active": false
+            },
+            "presentation": {
+              "cached_id": null,
+              "mirror_id": null,
+              "closed": true,
+              "content": null,
+              "unsupported": null
+            },
+            "checkpoint_path": "C:\\re\\zlato2re\\runs\\iteration1924-c205\\canonical\\writer-A.json",
+            "resumed": true
+          },
+          "watched_files": [
+            "C:\\re\\zlato2game\\Saves\\slot0.sav",
+            "C:\\re\\zlato2game\\Saves\\slot1.sav",
+            "C:\\re\\zlato2game\\Saves\\slot2.sav",
+            "C:\\re\\zlato2game\\Saves\\slot3.sav",
+            "C:\\re\\zlato2game\\Saves\\slot4.sav",
+            "C:\\re\\zlato2game\\Saves\\slot5.sav",
+            "C:\\re\\zlato2game\\Saves\\slot6.sav",
+            "C:\\re\\zlato2game\\Saves\\slot7.sav",
+            "C:\\re\\zlato2game\\Saves\\slot8.sav",
+            "C:\\re\\zlato2game\\Saves\\slot9.sav",
+            "C:\\re\\zlato2re\\runs\\iteration1924-c205\\canonical\\writer-A.json"
+          ]
+        }
+      ],
+      "commands_detail": [
+        {
+          "seq": 1,
+          "command": "choose 3",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 2,
+          "command": "choose 1",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 3,
+          "command": "choose 1",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 4,
+          "command": "save C:\\re\\zlato2re\\runs\\iteration1924-c205\\canonical\\writer-B.json",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 5,
+          "command": "save C:\\re\\zlato2re\\runs\\iteration1924-c205\\canonical\\writer-B.json",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 6,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1924-c205\\canonical\\writer-A.json",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 7,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1924-c205\\canonical\\writer-A.json",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 8,
+          "command": "open",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 9,
+          "command": "choose 3",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 10,
+          "command": "choose 1",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 11,
+          "command": "choose 1",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 12,
+          "command": "restart",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {},
+            "flags": {}
+          },
+          "committed_after": {}
+        },
+        {
+          "seq": 13,
+          "command": "dismiss",
+          "before_order": {
+            "policies": {},
+            "flags": {}
+          },
+          "after_order": {
+            "policies": {},
+            "flags": {}
+          },
+          "committed_after": {}
+        },
+        {
+          "seq": 14,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1924-c205\\canonical\\writer-B.json",
+          "before_order": {
+            "policies": {},
+            "flags": {}
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 15,
+          "command": "open",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 16,
+          "command": "choose 3",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 17,
+          "command": "choose 1",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 18,
+          "command": "choose 1",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 19,
+          "command": "quit",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        }
+      ],
+      "immediate_retries": [
+        {
+          "refusal_seq": 4,
+          "retry_seq": 5,
+          "same_immediate_command": true,
+          "model_receiver_A_and_saves_preserved": true
+        },
+        {
+          "refusal_seq": 6,
+          "retry_seq": 7,
+          "same_immediate_command": true,
+          "model_receiver_A_and_saves_preserved": true
+        }
+      ]
+    },
+    "second": {
+      "pid": 11316,
+      "exit": 0,
+      "commands": 14,
+      "model_key_counts": [
+        26
+      ],
+      "span_joins": 14,
+      "all_commands_join": true,
+      "stdout_covered": true,
+      "startup_bytes": 5937,
+      "stdout_bytes": 8887,
+      "stdin_bytes": 253,
+      "stderr_bytes": 0,
+      "pins": 31,
+      "independent_pin_population": true,
+      "pins_stable": true,
+      "current_pin_mismatches": {},
+      "state_file_maps": 28,
+      "file_population_exact_A_plus_ten_saves": true,
+      "watched_project_paths": [
+        "C:\\re\\zlato2re\\runs\\iteration1924-c205\\canonical\\writer-A.json"
+      ],
+      "read_pairs": [],
+      "refusal_pairs": [],
+      "adjacency_joins": 13,
+      "adjacency_count": 13,
+      "faults": [],
+      "pre_run": [
+        {
+          "model": {
+            "level": "l2_2_1",
+            "target": [
+              110,
+              63
+            ],
+            "area_key": "RL_5",
+            "seed": 12345,
+            "allow_journey": true,
+            "publish_callable": {
+              "module": "placed_dialogue",
+              "qualname": "present_placed_dialogue",
+              "id": 2044518792736
+            },
+            "invocation_identity": {
+              "level": "l2_2_1",
+              "target": [
+                110,
+                63
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "entry_point": {
+              "name": "L2_2_1_e_L2_1",
+              "x": 32,
+              "y": 94,
+              "direction": 7,
+              "source_level": "l2_1",
+              "script_name": "tg_exit_L2_2_1.scr",
+              "target_level": "L2_2_1"
+            },
+            "committed": {
+              "L23_alfey_povtor": 3.0
+            },
+            "quest_requests": [],
+            "hero_owner_items": null,
+            "script_owners": {},
+            "party": {
+              "members": [
+                "L2_1.P143_Zemfira"
+              ]
+            },
+            "party_result": null,
+            "policy_state": {
+              "policies": {
+                "L2_1.P143_Zemfira": 1
+              },
+              "flags": {
+                "L2_1.P143_Zemfira": 1
+              }
+            },
+            "policy_result": null,
+            "view": null,
+            "closed_view": null,
+            "trade_preview": null,
+            "last_reply": null,
+            "published": null,
+            "last_clear_header": null,
+            "delivery": {
+              "generation": 0,
+              "active": false
+            },
+            "presentation": {
+              "cached_id": null,
+              "mirror_id": null,
+              "closed": true,
+              "content": null,
+              "unsupported": null
+            },
+            "checkpoint_path": "C:\\re\\zlato2re\\runs\\iteration1924-c205\\canonical\\writer-B.json",
+            "resumed": true
+          },
+          "watched_files": [
+            "C:\\re\\zlato2game\\Saves\\slot0.sav",
+            "C:\\re\\zlato2game\\Saves\\slot1.sav",
+            "C:\\re\\zlato2game\\Saves\\slot2.sav",
+            "C:\\re\\zlato2game\\Saves\\slot3.sav",
+            "C:\\re\\zlato2game\\Saves\\slot4.sav",
+            "C:\\re\\zlato2game\\Saves\\slot5.sav",
+            "C:\\re\\zlato2game\\Saves\\slot6.sav",
+            "C:\\re\\zlato2game\\Saves\\slot7.sav",
+            "C:\\re\\zlato2game\\Saves\\slot8.sav",
+            "C:\\re\\zlato2game\\Saves\\slot9.sav",
+            "C:\\re\\zlato2re\\runs\\iteration1924-c205\\canonical\\writer-A.json"
+          ]
+        }
+      ],
+      "commands_detail": [
+        {
+          "seq": 1,
+          "command": "choose 3",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 2,
+          "command": "choose 2",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 3,
+          "command": "choose 1",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 4,
+          "command": "save C:\\re\\zlato2re\\runs\\iteration1924-c205\\canonical\\reader-C.json",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 5,
+          "command": "speaker L2_1.P143_Zemfira",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 6,
+          "command": "choose 3",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 7,
+          "command": "choose 1",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 8,
+          "command": "choose 1",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 9,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1924-c205\\canonical\\reader-C.json",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 10,
+          "command": "open",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 11,
+          "command": "choose 3",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 12,
+          "command": "choose 1",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 0
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 13,
+          "command": "choose 1",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        },
+        {
+          "seq": 14,
+          "command": "quit",
+          "before_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "after_order": {
+            "policies": {
+              "L2_1.P143_Zemfira": 1
+            },
+            "flags": {
+              "L2_1.P143_Zemfira": 1
+            }
+          },
+          "committed_after": {
+            "L23_alfey_povtor": 3.0
+          }
+        }
+      ],
+      "immediate_retries": []
+    }
+  },
+  "controls": [
+    {
+      "name": "base",
+      "reported_passed": true,
+      "all_actual_failures": [],
+      "downstream_structural_errors": []
+    },
+    {
+      "name": "span_offset",
+      "reported_passed": true,
+      "all_actual_failures": [
+        {
+          "check": "physical_stream_offsets_and_digests_join",
+          "passed": false,
+          "detail": "writer gap"
+        }
+      ],
+      "downstream_structural_errors": []
+    },
+    {
+      "name": "span_digest",
+      "reported_passed": true,
+      "all_actual_failures": [
+        {
+          "check": "physical_stream_offsets_and_digests_join",
+          "passed": false,
+          "detail": "implicit span"
+        }
+      ],
+      "downstream_structural_errors": []
+    },
+    {
+      "name": "doc_B_order",
+      "reported_passed": true,
+      "all_actual_failures": [
+        {
+          "check": "schema11_both_order_documents",
+          "passed": false,
+          "detail": "B order"
+        },
+        {
+          "check": "first_main_faults_loads_restart_and_play",
+          "passed": false,
+          "detail": "B saved"
+        },
+        {
+          "check": "distinct_main_code0_save_C_and_play",
+          "passed": false,
+          "detail": "A/B immutable"
+        }
+      ],
+      "downstream_structural_errors": []
+    },
+    {
+      "name": "doc_A_party",
+      "reported_passed": true,
+      "all_actual_failures": [
+        {
+          "check": "schema11_both_order_documents",
+          "passed": false,
+          "detail": "A party"
+        },
+        {
+          "check": "first_main_faults_loads_restart_and_play",
+          "passed": false,
+          "detail": "decode fault"
+        },
+        {
+          "check": "distinct_main_code0_save_C_and_play",
+          "passed": false,
+          "detail": "A/B immutable"
+        }
+      ],
+      "downstream_structural_errors": []
+    },
+    {
+      "name": "save_fault_event",
+      "reported_passed": true,
+      "all_actual_failures": [
+        {
+          "check": "first_main_faults_loads_restart_and_play",
+          "passed": false,
+          "detail": "write fault"
+        }
+      ],
+      "downstream_structural_errors": []
+    },
+    {
+      "name": "load_fault_state",
+      "reported_passed": true,
+      "all_actual_failures": [
+        {
+          "check": "first_main_faults_loads_restart_and_play",
+          "passed": false,
+          "detail": "load fault state"
+        }
+      ],
+      "downstream_structural_errors": []
+    },
+    {
+      "name": "restart_state",
+      "reported_passed": true,
+      "all_actual_failures": [
+        {
+          "check": "first_main_faults_loads_restart_and_play",
+          "passed": false,
+          "detail": "restart fresh"
+        }
+      ],
+      "downstream_structural_errors": []
+    },
+    {
+      "name": "second_preopen",
+      "reported_passed": true,
+      "all_actual_failures": [
+        {
+          "check": "distinct_main_code0_save_C_and_play",
+          "passed": false,
+          "detail": "B pre"
+        }
+      ],
+      "downstream_structural_errors": []
+    },
+    {
+      "name": "second_C_load",
+      "reported_passed": true,
+      "all_actual_failures": [
+        {
+          "check": "distinct_main_code0_save_C_and_play",
+          "passed": false,
+          "detail": "C load code0"
+        }
+      ],
+      "downstream_structural_errors": []
+    },
+    {
+      "name": "pins",
+      "reported_passed": true,
+      "all_actual_failures": [
+        {
+          "check": "independent_expected_pin_population",
+          "passed": false,
+          "detail": "writer pins"
+        }
+      ],
+      "downstream_structural_errors": []
+    },
+    {
+      "name": "dup_seq",
+      "reported_passed": true,
+      "all_actual_failures": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": false,
+          "detail": "writer seq"
+        },
+        {
+          "check": "physical_stream_offsets_and_digests_join",
+          "passed": false,
+          "detail": "prerequisite structure failed"
+        },
+        {
+          "check": "independent_expected_pin_population",
+          "passed": false,
+          "detail": "prerequisite structure failed"
+        },
+        {
+          "check": "schema11_both_order_documents",
+          "passed": false,
+          "detail": "prerequisite structure failed"
+        },
+        {
+          "check": "ordinary_writer_earned_A",
+          "passed": false,
+          "detail": "prerequisite structure failed"
+        },
+        {
+          "check": "first_main_faults_loads_restart_and_play",
+          "passed": false,
+          "detail": "prerequisite structure failed"
+        },
+        {
+          "check": "distinct_main_code0_save_C_and_play",
+          "passed": false,
+          "detail": "prerequisite structure failed"
+        }
+      ],
+      "downstream_structural_errors": []
+    },
+    {
+      "name": "nested_key",
+      "reported_passed": true,
+      "all_actual_failures": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": false,
+          "detail": "implicit b5 invocation identity"
+        },
+        {
+          "check": "physical_stream_offsets_and_digests_join",
+          "passed": false,
+          "detail": "prerequisite structure failed"
+        },
+        {
+          "check": "independent_expected_pin_population",
+          "passed": false,
+          "detail": "prerequisite structure failed"
+        },
+        {
+          "check": "schema11_both_order_documents",
+          "passed": false,
+          "detail": "prerequisite structure failed"
+        },
+        {
+          "check": "ordinary_writer_earned_A",
+          "passed": false,
+          "detail": "prerequisite structure failed"
+        },
+        {
+          "check": "first_main_faults_loads_restart_and_play",
+          "passed": false,
+          "detail": "prerequisite structure failed"
+        },
+        {
+          "check": "distinct_main_code0_save_C_and_play",
+          "passed": false,
+          "detail": "prerequisite structure failed"
+        }
+      ],
+      "downstream_structural_errors": []
+    },
+    {
+      "name": "A_tamper",
+      "reported_passed": true,
+      "all_actual_failures": [
+        {
+          "check": "schema11_both_order_documents",
+          "passed": false,
+          "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+        },
+        {
+          "check": "first_main_faults_loads_restart_and_play",
+          "passed": false,
+          "detail": "decode fault"
+        },
+        {
+          "check": "distinct_main_code0_save_C_and_play",
+          "passed": false,
+          "detail": "A/B immutable"
+        }
+      ],
+      "downstream_structural_errors": []
+    },
+    {
+      "name": "discovery",
+      "reported_passed": true,
+      "all_actual_failures": [
+        {
+          "check": "physical_stream_offsets_and_digests_join",
+          "passed": false,
+          "detail": "writer span"
+        }
+      ],
+      "downstream_structural_errors": []
+    }
+  ],
+  "documents": {
+    "A": {
+      "bytes": 1470,
+      "sha256": "b372bd554a53442ec2a2b491fb420fde0719011f9ef0b474262a7561c2ee1f2f",
+      "document": {
+        "boundary": "closed",
+        "committed": {
+          "L23_alfey_povtor": 3.0
+        },
+        "evaluation_sha256": "1553d981e53abf2d505ada2c0ebd025cb86a25081b94886fd97035d710f3353d",
+        "identity": {
+          "area_key": "RL_5",
+          "entry_point": {
+            "direction": 7,
+            "name": "L2_2_1_e_L2_1",
+            "script_name": "tg_exit_L2_2_1.scr",
+            "source_level": "l2_1",
+            "target_level": "L2_2_1",
+            "x": 32,
+            "y": 94
+          },
+          "level": "l2_2_1",
+          "seed": 12345,
+          "target": [
+            110,
+            63
+          ]
+        },
+        "orders": [
+          {
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 0,
+            "state_flag": 1
+          }
+        ],
+        "owner": null,
+        "party": [
+          "L2_1.P143_Zemfira"
+        ],
+        "party_result": null,
+        "policy_result": null,
+        "profile": "calculated-placed-joint-scalar-order-return-v1",
+        "quest_requests": [],
+        "resource_sha256": {
+          "Saves\\slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+          "levels\\lvl\\l2_2_1.lvl": "bb760bd55b7a32fa9e23e23aad73b03f21d40b0594cbe2d52e3280e966a4b9ea",
+          "levels\\single\\l2_1\\scripts\\tg_exit_l2_2_1.scr": "95aca632e9aeb6246b40bf24f911b28346eb05831a821003a591fda1fbe5927f",
+          "levels\\single\\l2_2_1\\l2_2_1.sef": "3a170fe6314f0d9633fc4f63450707f786bef35b197b33c4ba057700fafe9334",
+          "scripts\\dialogs\\zlato_czen_1\\l2_1.p143_zemfira.d143.age.cs": "2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd",
+          "sdb\\dialogs\\dialogsphrases.sdb": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5"
+        },
+        "schema": 11,
+        "script_owners": {},
+        "session": {
+          "day_night": 1.0,
+          "days_from_beginning": null,
+          "dialog_enabled": {
+            "2": 100.0
+          },
+          "seed": 12345.0
+        }
+      }
+    },
+    "B": {
+      "bytes": 1470,
+      "sha256": "6653d63394b72a8f830f425c542816c3c2f215787e4614986d9f70c38a028fe5",
+      "document": {
+        "boundary": "closed",
+        "committed": {
+          "L23_alfey_povtor": 3.0
+        },
+        "evaluation_sha256": "1553d981e53abf2d505ada2c0ebd025cb86a25081b94886fd97035d710f3353d",
+        "identity": {
+          "area_key": "RL_5",
+          "entry_point": {
+            "direction": 7,
+            "name": "L2_2_1_e_L2_1",
+            "script_name": "tg_exit_L2_2_1.scr",
+            "source_level": "l2_1",
+            "target_level": "L2_2_1",
+            "x": 32,
+            "y": 94
+          },
+          "level": "l2_2_1",
+          "seed": 12345,
+          "target": [
+            110,
+            63
+          ]
+        },
+        "orders": [
+          {
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 1,
+            "state_flag": 1
+          }
+        ],
+        "owner": null,
+        "party": [
+          "L2_1.P143_Zemfira"
+        ],
+        "party_result": null,
+        "policy_result": null,
+        "profile": "calculated-placed-joint-scalar-order-return-v1",
+        "quest_requests": [],
+        "resource_sha256": {
+          "Saves\\slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+          "levels\\lvl\\l2_2_1.lvl": "bb760bd55b7a32fa9e23e23aad73b03f21d40b0594cbe2d52e3280e966a4b9ea",
+          "levels\\single\\l2_1\\scripts\\tg_exit_l2_2_1.scr": "95aca632e9aeb6246b40bf24f911b28346eb05831a821003a591fda1fbe5927f",
+          "levels\\single\\l2_2_1\\l2_2_1.sef": "3a170fe6314f0d9633fc4f63450707f786bef35b197b33c4ba057700fafe9334",
+          "scripts\\dialogs\\zlato_czen_1\\l2_1.p143_zemfira.d143.age.cs": "2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd",
+          "sdb\\dialogs\\dialogsphrases.sdb": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5"
+        },
+        "schema": 11,
+        "script_owners": {},
+        "session": {
+          "day_night": 1.0,
+          "days_from_beginning": null,
+          "dialog_enabled": {
+            "2": 100.0
+          },
+          "seed": 12345.0
+        }
+      }
+    },
+    "C": {
+      "bytes": 1470,
+      "sha256": "b372bd554a53442ec2a2b491fb420fde0719011f9ef0b474262a7561c2ee1f2f",
+      "document": {
+        "boundary": "closed",
+        "committed": {
+          "L23_alfey_povtor": 3.0
+        },
+        "evaluation_sha256": "1553d981e53abf2d505ada2c0ebd025cb86a25081b94886fd97035d710f3353d",
+        "identity": {
+          "area_key": "RL_5",
+          "entry_point": {
+            "direction": 7,
+            "name": "L2_2_1_e_L2_1",
+            "script_name": "tg_exit_L2_2_1.scr",
+            "source_level": "l2_1",
+            "target_level": "L2_2_1",
+            "x": 32,
+            "y": 94
+          },
+          "level": "l2_2_1",
+          "seed": 12345,
+          "target": [
+            110,
+            63
+          ]
+        },
+        "orders": [
+          {
+            "person": "L2_1.P143_Zemfira",
+            "policy_code": 0,
+            "state_flag": 1
+          }
+        ],
+        "owner": null,
+        "party": [
+          "L2_1.P143_Zemfira"
+        ],
+        "party_result": null,
+        "policy_result": null,
+        "profile": "calculated-placed-joint-scalar-order-return-v1",
+        "quest_requests": [],
+        "resource_sha256": {
+          "Saves\\slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+          "levels\\lvl\\l2_2_1.lvl": "bb760bd55b7a32fa9e23e23aad73b03f21d40b0594cbe2d52e3280e966a4b9ea",
+          "levels\\single\\l2_1\\scripts\\tg_exit_l2_2_1.scr": "95aca632e9aeb6246b40bf24f911b28346eb05831a821003a591fda1fbe5927f",
+          "levels\\single\\l2_2_1\\l2_2_1.sef": "3a170fe6314f0d9633fc4f63450707f786bef35b197b33c4ba057700fafe9334",
+          "scripts\\dialogs\\zlato_czen_1\\l2_1.p143_zemfira.d143.age.cs": "2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd",
+          "sdb\\dialogs\\dialogsphrases.sdb": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5"
+        },
+        "schema": 11,
+        "script_owners": {},
+        "session": {
+          "day_night": 1.0,
+          "days_from_beginning": null,
+          "dialog_enabled": {
+            "2": 100.0
+          },
+          "seed": 12345.0
+        }
+      }
+    }
+  },
+  "totals": {
+    "physical_command_spans": 62,
+    "boundary_file_maps": 124,
+    "observed_read_pairs": 5,
+    "observed_refusal_pairs": 3,
+    "adjacency_joins": 59,
+    "control_records": 15,
+    "mutation_records": 14,
+    "downstream_structural_errors": 0
+  },
+  "required_corrections": [
+    "Canonical report N1 is stale; final C205 r1 plan N3 is authoritative. One completed start1924, baseline/review1923, interval1/3, cycle1/10.",
+    "Pre-fix refusal is a direct session smoke using injected AllyPolicyState (pre_fix.py:9), not the planned actual-main offered-code1 Save refusal. Canonical post-fix producer and consumers DO use offered choices.",
+    "All124 boundary file maps observe writer-A plus the same ten configured saves. B and C are never observed in these maps, even during B publication and B/C Load; no complete exact relevant checkpoint population proof.",
+    "Five read pairs and three refusal pairs equal the recorded26-field model/receiver/A+ten-save population; all59 consecutive joins match. These are independent reviewer data joins, not retained all-pair predicates.",
+    "31 current stable independently matched pin paths per process include active party.py and placed_dialogue.py. Guarding, bytes and producer identity improved; no total-memory or total-source-consumption claim.",
+    "15 control records comprise one baseline+14 mutations. All actual failure details inspected, zero downstream structural errors. Discovery mutation changes a span digest only, so proves integrity not discovery derivation.",
+    "main_driver.py:351 A self-hash comparison is tautological. Other writer saved-A and main boundary observations support A stability; do not count the tautology as proof.",
+    "Sources mirror receivers; session/evaluation/text/person caches and arbitrary callable state unobserved. Descriptor index hashes, complete document resource/session/evaluation and successful Load payload joins remain unasserted."
+  ]
+}

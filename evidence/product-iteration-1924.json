@@ -68,6 +68,43 @@
     },
     "tests": {"placed_terminal": "185/185 OK in 545.942s; focused joint code0/code1 test passed."}
   },
+  "factual_corrections": [
+    {
+      "kind": "scope_correction",
+      "field": "pre_fix / criterion1",
+      "as_recorded": "ordinary pre-fix refusal reproduced",
+      "actual": "Pre_fix.py uses direct session methods and injects AllyPolicyState before Save; its refusal/no-file is a direct domain smoke, not the required old ordinary-production-main consumer reproduction. Criterion1 is PARTIAL; the new writer/main behavior itself is supported.",
+      "reason": "C205 r1 review criterion1."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "criterion3 files",
+      "as_recorded": "exact relevant file populations",
+      "actual": "Every boundary file map watches only A plus the ten saves; B publication/consumption and C publication/consumption are absent from those maps. The launcher checks old/new B outside the maps. Exact B/C path-keyed file pairs are missing.",
+      "reason": "C205 r1 review criterion3."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "criterion4 proof",
+      "as_recorded": "verifier7/7 controls15/15 complete",
+      "actual": "Nested/pre-run/manifest/span/fault/document types, exact checkpoint paths, descriptor indices and resource/session/evaluation joins remain incomplete; no retained all-read/all-adjacency predicates or successful Load payload events. main_driver.py:351 compares A's hash to itself (tautological). The discovery control mutates a span digest, an integrity bite, not a command-derivation ablation. Criterion4 PARTIAL.",
+      "reason": "C205 r1 review criterion4."
+    },
+    {
+      "kind": "narrative_correction",
+      "field": "B load direction",
+      "as_recorded": "B Load restores from code0",
+      "actual": "B Load occurs from fresh empty order after Restart, not a code0-to-code1 direction; do not narrate an unexecuted direction. Criterion2 is supported within measured scope.",
+      "reason": "C205 r1 review criterion2."
+    },
+    {
+      "kind": "report_correction",
+      "field": "iteration-report budget",
+      "as_recorded": "N1",
+      "actual": "Final archived r1 plan budget is N3; preserve report bytes and correct narration separately.",
+      "reason": "C205 r1 archived plan."
+    }
+  ],
   "self_corrections": [
     "Durable begin 2026-11-11T21:41:31Z preceded product edits.",
     "Both main processes call the actual placed_terminal.main through a passive run wrapper; writer A is a separate ordinary session-loop child."

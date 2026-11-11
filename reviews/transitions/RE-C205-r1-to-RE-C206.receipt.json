@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C205-r1-to-RE-C206",
+  "closed_cycle": "RE-C205",
+  "next_cycle": "RE-C206",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C205-r1.md",
+  "review_sha256": "857af3040dc420ce6ab945f4923decb11e3d893d5b7af668f6bf8f46dcc7fd33",
+  "next_plan_sha256": "7474c7c92562f84fee85afc145dc95f80bcb9a4ab080a912393af70aaca69b55",
+  "global_plan_sha256": "3f02af07f348a6dda73c5f1449da27e42b76f454181c6737f4d988c94e782705",
+  "user_actions_sha256": "e5b508464634eb6c5c1069db90e9ce2f7d788a11b87cfa289243afea95192c6d",
+  "reports_sha256": "8c7827e54ef7f81beb784305d2577f7a62692b000a7380d3f11eb6b699121630",
+  "closure_path": "reviews/archive/RE-C205/closure.json",
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C205/task-plan-r1.md",
+      "sha256": "261d2ae22a24e83861428d33787a96dc534a1f1b2b6035d7570f4761e4649626",
+      "kind": "task_plan"
+    },
+    {
+      "path": "reviews/archive/RE-C205/iteration-reports.md",
+      "sha256": "fad5887ba3a0c9474505c2cc78dbc1b1fd36250b1897a0cb155cd4c795ee498c",
+      "kind": "reports"
+    },
+    {
+      "path": "reviews/archive/RE-C205/closure.json",
+      "sha256": "b38b7eada30547657246596b54540fee92ea7d3eaa20a98c7888b9f3e94be165",
+      "kind": "closure"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C205/reporter-inputs.json",
+  "reporter_inputs_sha256": "a62e74f09318d681b106698632756fabc2b8e8443aaa56b2eee8ba81a85b5dbc",
+  "recorded_utc": "2026-11-11T22:15:20.592307+00:00",
+  "preserved_iterations": [
+    1924
+  ],
+  "next_iteration": 1925,
+  "review_by_iteration": 1927,
+  "recommended_state_next": "RE-C206 r1/G4/N3 — source-bound P72 authored reentry and connected resumed outward/P55/return play. Baseline/review1924; cycle0/10; next1925/review by1927 after independently verified C205 transition/activation and ONE acknowledged reporter; plan AUTONOMOUS_RE_TASK_PLAN.md. Background only, desktop paused.",
+  "parent_required": "Independently verify bridge role/identity/execution/actual usage/nonempty result; verify-transition, align compact factual STATE/NEXT keeping Iteration1924 and named corrections N1->N3/direct-injected-prefx/B-C-boundary-file omissions, activate NOT revise, then ONE verified/acknowledged C205 reporter with fresh parent recorded_utc before1925. Receipt does not attest role execution."
+}
