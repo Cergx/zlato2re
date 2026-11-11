@@ -2117,6 +2117,37 @@ else:
                       text)
         self.assertEqual(session.script_owners, {'Agent': {'MON_1_0_1': 5.0}})
 
+    def test_l10_1_saved_path_with_spaces_loads_the_same_file(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            path = os.path.join(base, 'owner checkpoint with spaces.sav')
+            session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            out = io.StringIO()
+            code = session.run(stdin=io.StringIO(
+                '7629\ndismiss\nsave "%s"\nopen\n7628\n7632\n'
+                'load "%s"\ninspect\nquit\n' % (path, path)), stdout=out)
+            text = out.getvalue()
+            self.assertEqual(code, 0)
+            self.assertNotIn('Refused', text)
+            self.assertIn('Saved ', text)
+            self.assertIn('Resumed committed: none.', text)
+            self.assertTrue(os.path.isfile(path))
+            self.assertEqual(session.checkpoint_path, path)
+            self.assertEqual(session.level, 'l10_1')
+            self.assertEqual(session.committed, {})
+            self.assertEqual([row.item_reference for row in
+                              session.hero_owner.current_owner.items], [812, 532])
+
+            # The same complete pathname is also accepted without outer quotes.
+            loader = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            code, text = _run(loader, 'dismiss\nload %s\ninspect\nquit\n' % path)
+            self.assertEqual(code, 0)
+            self.assertNotIn('Refused', text)
+            self.assertEqual(loader.checkpoint_path, path)
+            self.assertEqual([row.item_reference for row in
+                              loader.hero_owner.current_owner.items], [812, 532])
+
     def test_l10_1_item_bearing_load_missing_checkpoint_refuses_and_session_continues(self):
         session = PlacedTerminalSession(level='l10_1', target=(210, 125))
         session.open()

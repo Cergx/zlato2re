@@ -827,6 +827,9 @@ class PlacedTerminalSession(PlacedSession):
               'At l10_1_4 it writes the bounded P551 request-bearing profile; '
               'other contexts keep their guarded profile. quit/EOF never autosave.',
               file=stream)
+        print('load <path> consumes the complete remaining pathname (matching '
+              'outer quotes are removed), so internal spaces are path data; '
+              'unquoted no-space paths keep working.', file=stream)
         print('Dismiss closes the open page; open re-evaluates the target from '
               'the packaged source.', file=stream)
 
@@ -943,10 +946,12 @@ class PlacedTerminalSession(PlacedSession):
                                        for item in sorted(saved['committed'].items()))
                              or 'none'), file=stdout)
                 continue
-            if folded.startswith('load'):
-                parts = command.split()
-                path = parts[1] if len(parts) == 2 else None
-                if path is None:
+            if folded == 'load' or folded.startswith('load '):
+                path = command[len('load'):].strip()
+                if len(path) >= 2 and path[0] == path[-1] \
+                        and path[0] in ('"', "'"):
+                    path = path[1:-1]
+                if not path:
                     print('Refused: use load <checkpoint-path>; state unchanged.',
                           file=stdout)
                     continue

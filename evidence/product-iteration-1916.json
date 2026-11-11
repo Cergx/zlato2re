@@ -1,0 +1,113 @@
+{
+  "iteration": 1916,
+  "cycle_id": "RE-C197",
+  "revision": 1,
+  "kind": "ordinary saved-path round trip with embedded spaces",
+  "recorded_utc": "2026-11-11T16:10:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1916
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_terminal.py",
+      "tests/test_placed_terminal.py"
+    ],
+    "note": "The ordinary load command now consumes the complete remaining pathname, removing matching outer quotes exactly as save already does. Internal spaces remain path data; unquoted no-space paths and the strict checkpoint reader are unchanged. No new command, schema, shell escaping or path-security expansion."
+  },
+  "measured": {
+    "pre_fix_reproduction": {
+      "path": "runs/iteration1916-c197/pre_fix.txt",
+      "saved_bytes": 1583,
+      "result": "The old consumer saved to a pathname containing spaces, then refused the same quoted pathname at load with `Refused: use load <checkpoint-path>; state unchanged.` The file existed, so save accepted a pathname load could not receive."
+    },
+    "held_lifecycle": {
+      "path": "runs/iteration1916-c197/canonical/",
+      "pid": 7304,
+      "exit": 0,
+      "commands": 12,
+      "resumes": 1,
+      "pins": 26,
+      "pins_stable": true,
+      "saved_path": "runs/iteration1916-c197/roundtrip checkpoint with spaces.sav",
+      "saved_bytes": 1583,
+      "saved_sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+      "live_change": "The ordinary 7628->7632 action commits L12_Colonel_povtor=1.0 after the save, proving the pre-load live state differs from the saved document.",
+      "load": "The exact quoted spaced pathname is command8; one resume receives that exact path, returns no overrides, clears live committed progression to {}, adopts the same checkpoint path, and preserves the [812,532] owner items.",
+      "continuation": "After load, open publishes the authored Page 7807 and dismiss closes it; no refusal occurs anywhere in the held ordinary run.",
+      "streams": {
+        "stdin_bytes": 240,
+        "stdout_bytes": 10719,
+        "stderr_bytes": 0
+      }
+    },
+    "observed_population": {
+      "model_keys": 31,
+      "receiver_roles": ["levels", "scripts", "sdb", "items"],
+      "save_files_per_boundary": 10,
+      "read_only_pairs": [7, 9],
+      "read_pair_equality": "Both inspect pairs are equal over the complete recorded state.",
+      "saved_document": "The checkpoint is a real earned schema3 owner document (1583 bytes) at a project-local filename with spaces; save output, manifest, file bytes and resume path all join."
+    },
+    "independent_proof": {
+      "verifier": {
+        "path": "runs/iteration1916-c197/canonical/verify.json",
+        "passed": 5,
+        "failures": 0,
+        "checks": [
+          "artifact_structure_and_digests_are_guarded",
+          "independent_pin_population_and_effective_resolver_joins",
+          "receiver_source_identities_join",
+          "spaced_checkpoint_save_load_roundtrip",
+          "ordinary_output_and_authored_continuation"
+        ]
+      },
+      "guards": "Structural validation runs before dependent checks. Controls include the exact resume path, post-load committed state, returned overrides, owner items, loaded state, saved digest, save-read root, continuation output, malformed nested state, omitted role, same-size duplicate index and pin population; all fail with named details and no KeyError/TypeError.",
+      "controls": {
+        "path": "runs/iteration1916-c197/controls/controls.json",
+        "count": 14,
+        "all_passed": true,
+        "canonical_byte_identical": true,
+        "named": [
+          "tamper_resume_path",
+          "tamper_resume_committed",
+          "tamper_resume_outcome",
+          "tamper_owner_items",
+          "tamper_inspect_change",
+          "tamper_loaded_state",
+          "tamper_continuation",
+          "malformed_nested_state",
+          "omitted_receiver_role",
+          "same_size_duplicate_index",
+          "tamper_saved_digest",
+          "tamper_save_read_root",
+          "tamper_pin_population"
+        ]
+      }
+    },
+    "tests": {
+      "new_regression": "Spaced quoted save, changed live committed progression, exact quoted load, unquoted spaced load, and authored continuation — OK.",
+      "placed_terminal": "177/177 OK in 470.775s, including the new spaced save/load regression."
+    },
+    "canonical_digests": {
+      "manifest.json": "8b194e2263eb2203c4ac90fe41161c9f6025907aecbacfa9fb00437425fb869e",
+      "verify.json": "6633c4a4c5b14e3407427044c7ea1025ef399665c49a56f0fe2f87fb313874ce",
+      "observations.jsonl": "a8901164f3f2978aeda2ddb47a4428ac95566965b2d9078e937a20fc35fdd266",
+      "stdout.txt": "2a140885c77ab3e93b6630e41cd3a51c35e9435c4407b4c09e56b6ae7401847c"
+    }
+  },
+  "self_corrections": [
+    "The saved document is an earned schema3 owner state, not a native save-slot format.",
+    "The test path is a real project-local file containing spaces, not a shell command or quoted argument test.",
+    "No checkpoint schema, encryption, native persistence or path traversal behavior is changed; the strict reader still validates the document."
+  ],
+  "limits": [
+    "Only the l10_1 owner route and the exercised spaced pathname are covered.",
+    "The load grammar is the complete remaining pathname with matching outer quotes removed; no generic shell parser or escaping language is claimed.",
+    "No native save-slot, world persistence or full-suite runtime claim beyond the recorded tests.",
+    "Optimization UNMEASURED.",
+    "Desktop remains terminally paused."
+  ],
+  "desktop_required": false
+}
