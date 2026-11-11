@@ -89,21 +89,27 @@ class PlacedTerminalSession(PlacedSession):
 
     def print_exits(self, stream):
         exits = exits_from(self.level, load_exits(self.levels)[0])
-        print('Exits from %s (packaged WD_LoadArea; PORT_ONLY travel):'
-              % self.level, file=stream)
+        # Prepare the complete body before the first write. A late entry
+        # resolution failure must leave no header or partial listing behind.
+        lines = ['Exits from %s (packaged WD_LoadArea; PORT_ONLY travel):'
+                 % self.level]
         if not exits:
-            print('  (no outgoing packaged LoadArea edge)', file=stream)
-            return
-        for edge in exits:
-            entry = destination_entry_point(self.levels, edge)
-            if entry is None:
-                print('  travel %s script=%s entry=%s (entry unavailable)'
-                      % (edge.target_level, edge.script_name, edge.entry),
-                      file=stream)
-            else:
-                print('  travel %s script=%s entry=%s x=%d y=%d direction=%d'
-                      % (edge.target_level, edge.script_name, edge.entry,
-                         entry.x, entry.y, entry.direction), file=stream)
+            lines.append('  (no outgoing packaged LoadArea edge)')
+        else:
+            for edge in exits:
+                entry = destination_entry_point(self.levels, edge)
+                if entry is None:
+                    lines.append(
+                        '  (entry unavailable; no executable command) '
+                        'target=%s script=%s entry=%s'
+                        % (edge.target_level, edge.script_name, edge.entry))
+                else:
+                    lines.append('  travel %s %s'
+                                 % (edge.target_level, edge.script_name))
+                    lines.append(
+                        '    entry=%s x=%d y=%d direction=%d'
+                        % (entry.name, entry.x, entry.y, entry.direction))
+        stream.write('\n'.join(lines) + '\n')
 
     def print_speakers(self, stream):
         rows = self.speaker_rows()
@@ -749,7 +755,9 @@ class PlacedTerminalSession(PlacedSession):
               '<script-name> selects only the current-level edge whose exact '
               'script token (as exits prints it, case-sensitive) AND target both '
               'match and uses that edge\'s own named entry, and refuses a '
-              'foreign, unknown or mismatched script before any change; '
+              'foreign, unknown or mismatched script before any change; each '
+              'listed travel line is a standalone command, while its indented '
+              'entry line is metadata; '
               'speaker <person-id> '
               'publishes the single current-level placement with that exact packaged '
               'ID (ambiguous IDs are refused), and speaker <x> <y> remains the '

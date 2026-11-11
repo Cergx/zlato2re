@@ -61,6 +61,47 @@ class TravelScriptSelectionTest(unittest.TestCase):
         self.assertIn('Travelled to l10_1 entry=L10_1_e_L10_2', text)
         self.assertIn('script=tg_exit_L10_1.scr', text)
 
+    def test_exit_listing_prints_standalone_commands_accepted_unchanged(self):
+        session = self._l10_1()
+        listing = io.StringIO()
+        session.print_exits(listing)
+        text = listing.getvalue()
+        self.assertNotRegex(text, r'travel \S+ script=')
+        commands = [line.strip() for line in text.splitlines()
+                    if line.strip().startswith('travel ')]
+        self.assertTrue(commands)
+        for command in commands:
+            parts = command.split()
+            self.assertEqual(len(parts), 3, command)
+            self.assertEqual(parts[0], 'travel')
+        outward = next(c for c in commands if c.split()[1] == 'L10_2')
+        fresh = self._l10_1()
+        code, output = _run(fresh, 'dismiss\n%s\nquit\n' % outward)
+        self.assertEqual(code, 0)
+        self.assertIn('Travelled to l10_2 entry=L10_2_e_L10_1', output)
+
+    def test_late_entry_failure_writes_no_partial_listing(self):
+        session = self._l10_1()
+        stream = io.StringIO()
+        calls = []
+        real = __import__('travel').destination_entry_point
+
+        def late(pak, edge):
+            calls.append(edge)
+            if len(calls) == 2:
+                raise OSError('late packaged entry read')
+            return real(pak, edge)
+
+        with patch('placed_terminal.destination_entry_point', side_effect=late):
+            with self.assertRaises(OSError):
+                session.print_exits(stream)
+        self.assertEqual(stream.getvalue(), '')
+        self.assertEqual(len(calls), 2)
+        retry = io.StringIO()
+        session.print_exits(retry)
+        self.assertIn('travel L10_2', retry.getvalue())
+        self.assertIn('entry=L10_2_e_L10_1', retry.getvalue())
+
     def test_same_basename_in_another_source_level_uses_that_levels_own_entry(self):
         # l10_1 and l10_1_4 both own tg_exit_L10_2.scr; the packaged copies differ
         # in their entry literal, so the source level decides the destination entry.

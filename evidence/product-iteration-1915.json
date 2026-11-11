@@ -1,0 +1,126 @@
+{
+  "iteration": 1915,
+  "cycle_id": "RE-C196",
+  "revision": 1,
+  "kind": "source-complete executable exit discovery consumed by ordinary travel",
+  "recorded_utc": "2026-11-11T15:33:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1915
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_terminal.py",
+      "tests/test_placed_terminal.py",
+      "tests/test_placed_travel_script.py"
+    ],
+    "note": "print_exits now prepares the complete listing before the first write and prints each resolved edge as a standalone `travel <target-level> <script-name>` line with entry/x/y/direction on a separate indented metadata line. Unavailable entries remain labelled as non-actionable and never advertise a command. The existing resolver/travel authority is reused; no command, parser, graph or schema was added."
+  },
+  "measured": {
+    "pre_fix_reproduction": {
+      "path": "runs/iteration1915-c196/pre_fix.txt",
+      "old_listing": "  travel L2_2_1 script=tg_exit_L2_2_1.scr entry=L2_2_1_e_L2_1 x=32 y=94 direction=7",
+      "attempted_line": "travel L2_2_1 script=tg_exit_L2_2_1.scr entry=L2_2_1_e_L2_1 x=32 y=94 direction=7",
+      "result": "The old ordinary consumer refused the printed line by arity: 'use travel <target-level> [<script-name>]; state unchanged.' This is the reproduced format mismatch."
+    },
+    "held_lifecycle": {
+      "path": "runs/iteration1915-c196/canonical/",
+      "pid": 16152,
+      "exit": 0,
+      "commands": 14,
+      "travels": 2,
+      "faults": 1,
+      "pins": 25,
+      "pins_stable": true,
+      "source_scripts_read": 2793,
+      "save_reads": 322,
+      "source_listing": "Exits from l2_1 includes standalone `travel L2_2_1 tg_exit_L2_2_1.scr`; its next indented line carries entry=L2_2_1_e_L2_1 x=32 y=94 direction=7.",
+      "outward_consumption": "The exact printed line is command3 unchanged; the same child arrives l2_2_1 entry L2_2_1_e_L2_1 (32,94,7).",
+      "fault": "At destination, the second entry read fails after the first real row L2_2_2_e_L2_2_1 (63,184,1) was prepared. The exact baseline callable is restored before the named refusal; command4 output is only 'Refused: exit source read failed: simulated late packaged destination entry read; restored; state unchanged.' and no 'Exits from' header/body.",
+      "retry": "Command5 is the identical immediate `exits`; its complete listing equals command6's independent fault-free listing byte-for-byte.",
+      "destination_listing": "The retry/control listing includes standalone `travel L2_1 tg_exit_L2_1.scr`; command11 consumes that exact line.",
+      "destination_action": "speaker 39 18 publishes P72_Alfey page13762; choose1 gives reply13763/page13765 and commits L23_alfey_povtor=3.0.",
+      "return": "Command11 returns l2_1 entry L2_1_e_L2_2_1 (49,83,5); committed L23_alfey_povtor=3.0 remains; command13 re-listing equals command1 exactly."
+    },
+    "observed_population": {
+      "model_keys": 31,
+      "receiver_roles": ["levels", "scripts"],
+      "optional_roles_absent": ["sdb", "items"],
+      "exact_save_maps": "All14 boundaries carry all10 configured save paths/bytes/SHA; every record joins current bytes and pin hashes.",
+      "ordered_pak_indexes": "levels 10111 ordered entries/by_name and scripts 4485; the verifier recomputes both digests from the Pak's actual sequence and confirms no sorting. sdb/items are declared absent for this route.",
+      "read_only_pairs": [1, 4, 5, 6, 10, 12, 13],
+      "read_pair_equality": "Every listing, refusal, retry, inspect and returned-source listing pair is equal over the complete state object.",
+      "streams": {
+        "stdin_bytes": 166,
+        "stdout_bytes": 10524,
+        "stderr_bytes": 0
+      },
+      "argv": "launch argv is [python.exe, -B, child.py] with cwd, PID and exit; per-command output start/end offsets join the raw UTF-8 stdout."
+    },
+    "independent_proof": {
+      "verifier": {
+        "path": "runs/iteration1915-c196/canonical/verify.json",
+        "passed": 8,
+        "failures": 0,
+        "checks": [
+          "artifact_structure_and_digests_are_guarded",
+          "independent_pin_population_and_effective_resolver_joins",
+          "independent_receiver_roles_and_exact_save_file_maps",
+          "ordered_pak_indexes_are_preserved",
+          "raw_streams_argv_and_command_output_offsets_join",
+          "source_complete_listings_match_resolver_edges",
+          "executable_exit_consumption_and_continuation",
+          "late_entry_fault_restoration_and_immediate_listing_retry"
+        ]
+      },
+      "guards": "Structural validation runs first; dependent checks stop when it fails. Same-size duplicate index, wrong retry command, omitted role, missing model, Pak descriptor, save map, ordered-index, offset, argv, stream-digest and action-output controls all fail with named details and no KeyError/TypeError.",
+      "controls": {
+        "path": "runs/iteration1915-c196/controls/controls.json",
+        "count": 16,
+        "all_passed": true,
+        "canonical_byte_identical": true,
+        "named": [
+          "tamper_source_command",
+          "tamper_listing_edge",
+          "tamper_fault_restored",
+          "tamper_first_prepared",
+          "same_size_duplicate_index",
+          "same_size_wrong_retry",
+          "omitted_receiver_role",
+          "malformed_nested_state",
+          "malformed_pak_descriptor",
+          "tamper_ordered_index",
+          "tamper_output_offset",
+          "tamper_launch_argv",
+          "tamper_stream_digest",
+          "tamper_save_file_map",
+          "tamper_destination_action"
+        ]
+      }
+    },
+    "tests": {
+      "travel_module": "10/10 OK including standalone-command acceptance and no-partial-late-failure regression.",
+      "placed_terminal": "176/176 OK in 459.406s; the old print_exits format assertion was updated to the standalone command plus separate metadata."
+    },
+    "canonical_digests": {
+      "manifest.json": "6a993f77bf42d7bc6288d35c4d647d1d6a4c447d87288689bae88d0ef486b770",
+      "verify.json": "caae61ff23b6aab1d195111eee649eaeeedec0f4f15d9c5840d5d0a780f33028",
+      "observations.jsonl": "00355f7b5a4a9246d70789c55640c6727fc8afa362b92318be8a3fa994a3a3a7",
+      "stdout.txt": "6e6a92f706aac43e7276c23ce647830f4e93fa768ab0a6caf0569ca2e8fed2b5"
+    }
+  },
+  "self_corrections": [
+    "The fault is an injected OSError at the second real destination-entry resolution point after the first row's real entry was read; it is not a corrupt packaged file.",
+    "The source listing includes every current-level edge in packaged order; only the l2_1->l2_2_1 outward and l2_2_1->l2_1 return commands are actually consumed in this lifecycle.",
+    "No native/map-wide availability or actor-admission claim is made; PORT_ONLY resource and parser behavior only."
+  ],
+  "limits": [
+    "Only the exercised l2_1/l2_2_1 route is consumed; no whole-map/census claim.",
+    "The injected late read failure is a bounded reachable failure at destination_entry_point, not a game-file corruption test.",
+    "No native world transport, save persistence, merchant transaction or actor admission is claimed.",
+    "Optimization UNMEASURED.",
+    "Desktop remains terminally paused; no Tk/game/input/capture/native-memory/debugger/audio operation."
+  ],
+  "desktop_required": false
+}
