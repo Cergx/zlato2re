@@ -1,0 +1,634 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C195",
+  "revision": 1,
+  "recorded_utc": "2026-11-11T14:32:11.470181+00:00",
+  "method": "Read-only retained-artifact parsing, current digest comparisons and source inspection; no child/tests/verifier/mutations rerun.",
+  "pid": 16500,
+  "exit": 0,
+  "commands": 24,
+  "boundary_indices": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "all_observed_read_refusal_pairs_equal": true,
+  "read_pairs": [
+    2,
+    3,
+    4,
+    6,
+    9,
+    10,
+    11,
+    12,
+    17,
+    20,
+    21,
+    22,
+    23
+  ],
+  "refusal_pairs": [
+    5,
+    7
+  ],
+  "observed_snapshot_keys": [
+    "level",
+    "target",
+    "entry_point",
+    "committed",
+    "quest_requests",
+    "hero_owner_items",
+    "script_owners",
+    "party",
+    "party_result",
+    "policy_state",
+    "policy_result",
+    "view",
+    "closed_view",
+    "trade_preview",
+    "last_reply",
+    "published",
+    "last_clear_header",
+    "delivery",
+    "presentation",
+    "checkpoint_path",
+    "resumed",
+    "receivers",
+    "sources"
+  ],
+  "current_pins_match": true,
+  "pin_count": 25,
+  "before_after_pins_equal": true,
+  "event_counts": {
+    "child_startup": 1,
+    "command_boundary": 24,
+    "consumer_received_edge": 2,
+    "preparation_fault": 1,
+    "save_read": 42,
+    "source_script_read": 1596,
+    "travel_call": 4
+  },
+  "startup": {
+    "event": "child_startup",
+    "pid": 16500,
+    "argv": [],
+    "cwd": "C:\\re\\zlato2re",
+    "resolver_values": {
+      "authoritative_zlato2": "C:\\re\\zlato2game",
+      "pak_data_dir": "C:\\re\\zlato2game\\Data",
+      "saves_dir": "C:\\re\\zlato2game\\Saves"
+    }
+  },
+  "canonical_files": {
+    "manifest.json": "e226c37d4a1fef59012f1146b624e945c3e902acf89667294e4cc3e3ce397b0a",
+    "observations.jsonl": "5c59de185a6820dfde1d43b8a9ec7224ba5c894503f1c711844b720f6663cefa",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdin.txt": "f6e7decfc029aecbafa30d8e0323a67c6a95269883b001fcc4a98da6327ea0fe",
+    "stdout.txt": "b94ff4f2c914b006806edc5db156db1cf0fbc123d5d0f4db006afdeaa19d1a05",
+    "verify.json": "d355962c56dc2b94e6863bbdbd9962206098b403c056604f2d1a1dbcc3ed5c5a"
+  },
+  "carried_population": [
+    {
+      "command": 1,
+      "hero_owner_items": null,
+      "script_owners": {},
+      "quest_requests": [],
+      "policy_state": {
+        "policies": {},
+        "flags": {}
+      },
+      "committed": {},
+      "party": null
+    },
+    {
+      "command": 7,
+      "hero_owner_items": null,
+      "script_owners": {},
+      "quest_requests": [],
+      "policy_state": {
+        "policies": {},
+        "flags": {}
+      },
+      "committed": {},
+      "party": null
+    },
+    {
+      "command": 8,
+      "hero_owner_items": null,
+      "script_owners": {},
+      "quest_requests": [],
+      "policy_state": {
+        "policies": {},
+        "flags": {}
+      },
+      "committed": {},
+      "party": "HeroParty(members=('L2_1.P143_Zemfira',))"
+    },
+    {
+      "command": 14,
+      "hero_owner_items": null,
+      "script_owners": {},
+      "quest_requests": [],
+      "policy_state": {
+        "policies": {},
+        "flags": {}
+      },
+      "committed": {
+        "L23_alfey_povtor": 3.0
+      },
+      "party": "HeroParty(members=('L2_1.P143_Zemfira',))"
+    },
+    {
+      "command": 16,
+      "hero_owner_items": null,
+      "script_owners": {},
+      "quest_requests": [],
+      "policy_state": {
+        "policies": {},
+        "flags": {}
+      },
+      "committed": {
+        "L23_alfey_povtor": 3.0
+      },
+      "party": null
+    },
+    {
+      "command": 19,
+      "hero_owner_items": null,
+      "script_owners": {},
+      "quest_requests": [],
+      "policy_state": {
+        "policies": {},
+        "flags": {}
+      },
+      "committed": {
+        "L23_alfey_povtor": 3.0
+      },
+      "party": null
+    },
+    {
+      "command": 24,
+      "hero_owner_items": null,
+      "script_owners": {},
+      "quest_requests": [],
+      "policy_state": {
+        "policies": {},
+        "flags": {}
+      },
+      "committed": {
+        "L23_alfey_povtor": 3.0
+      },
+      "party": null
+    }
+  ],
+  "snapshots_types": {
+    "level": "str",
+    "target": "list",
+    "entry_point": "NoneType",
+    "committed": "dict",
+    "quest_requests": "list",
+    "hero_owner_items": "NoneType",
+    "script_owners": "dict",
+    "party": "NoneType",
+    "party_result": "NoneType",
+    "policy_state": "dict",
+    "policy_result": "NoneType",
+    "view": "NoneType",
+    "closed_view": "dict",
+    "trade_preview": "dict",
+    "last_reply": "int",
+    "published": "NoneType",
+    "last_clear_header": "str",
+    "delivery": "dict",
+    "presentation": "dict",
+    "checkpoint_path": "NoneType",
+    "resumed": "bool",
+    "receivers": "dict",
+    "sources": "dict"
+  },
+  "retry_immediate_identical": true,
+  "fault": {
+    "event": "preparation_fault",
+    "pid": 16500,
+    "travel_seq": 2,
+    "edge": [
+      "l2_1",
+      "tg_exit_L2_2_1.scr",
+      "L2_2_1",
+      "L2_2_1_e_L2_1"
+    ],
+    "real_result": [
+      "L2_2_1_e_L2_1",
+      32,
+      94,
+      7
+    ],
+    "restored_before_raise": true
+  },
+  "control_details": {
+    "baseline_unmodified_copy": {
+      "passed": 5,
+      "failures": 0,
+      "failed": [],
+      "checks": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "independent_pin_population_and_effective_resolver_joins",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "preview_retirement_and_refusal_preservation",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "destination_and_reoffer_consumer_output",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "real_preparation_fault_restoration_and_identical_retry",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    "malformed_boundary_row": {
+      "passed": 4,
+      "failures": 1,
+      "failed": [
+        "artifact_structure_and_digests_are_guarded"
+      ],
+      "checks": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": false,
+          "detail": "KeyError: 'command'"
+        },
+        {
+          "check": "independent_pin_population_and_effective_resolver_joins",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "preview_retirement_and_refusal_preservation",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "destination_and_reoffer_consumer_output",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "real_preparation_fault_restoration_and_identical_retry",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    "malformed_observation_event": {
+      "passed": 3,
+      "failures": 2,
+      "failed": [
+        "artifact_structure_and_digests_are_guarded",
+        "preview_retirement_and_refusal_preservation"
+      ],
+      "checks": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": false,
+          "detail": "boundary count 23"
+        },
+        {
+          "check": "independent_pin_population_and_effective_resolver_joins",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "preview_retirement_and_refusal_preservation",
+          "passed": false,
+          "detail": "KeyError: 1"
+        },
+        {
+          "check": "destination_and_reoffer_consumer_output",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "real_preparation_fault_restoration_and_identical_retry",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    "tamper_destination_output": {
+      "passed": 4,
+      "failures": 1,
+      "failed": [
+        "destination_and_reoffer_consumer_output"
+      ],
+      "checks": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "independent_pin_population_and_effective_resolver_joins",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "preview_retirement_and_refusal_preservation",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "destination_and_reoffer_consumer_output",
+          "passed": false,
+          "detail": "stale preview refusal count 3"
+        },
+        {
+          "check": "real_preparation_fault_restoration_and_identical_retry",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    "tamper_fault_restoration": {
+      "passed": 4,
+      "failures": 1,
+      "failed": [
+        "real_preparation_fault_restoration_and_identical_retry"
+      ],
+      "checks": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "independent_pin_population_and_effective_resolver_joins",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "preview_retirement_and_refusal_preservation",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "destination_and_reoffer_consumer_output",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "real_preparation_fault_restoration_and_identical_retry",
+          "passed": false,
+          "detail": "binding not restored before raise"
+        }
+      ]
+    },
+    "tamper_pin_population": {
+      "passed": 4,
+      "failures": 1,
+      "failed": [
+        "independent_pin_population_and_effective_resolver_joins"
+      ],
+      "checks": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "independent_pin_population_and_effective_resolver_joins",
+          "passed": false,
+          "detail": "pin population differs: {'C:\\\\re\\\\zlato2game\\\\Data\\\\items.pak'}"
+        },
+        {
+          "check": "preview_retirement_and_refusal_preservation",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "destination_and_reoffer_consumer_output",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "real_preparation_fault_restoration_and_identical_retry",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    "tamper_preview_retirement": {
+      "passed": 4,
+      "failures": 1,
+      "failed": [
+        "preview_retirement_and_refusal_preservation"
+      ],
+      "checks": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "independent_pin_population_and_effective_resolver_joins",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "preview_retirement_and_refusal_preservation",
+          "passed": false,
+          "detail": "source preview survived travel"
+        },
+        {
+          "check": "destination_and_reoffer_consumer_output",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "real_preparation_fault_restoration_and_identical_retry",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    "tamper_retry_args": {
+      "passed": 4,
+      "failures": 1,
+      "failed": [
+        "real_preparation_fault_restoration_and_identical_retry"
+      ],
+      "checks": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "independent_pin_population_and_effective_resolver_joins",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "preview_retirement_and_refusal_preservation",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "destination_and_reoffer_consumer_output",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "real_preparation_fault_restoration_and_identical_retry",
+          "passed": false,
+          "detail": "retry args differ"
+        }
+      ]
+    }
+  },
+  "pre_fix": {
+    "pids": [
+      7548
+    ],
+    "boundaries": [
+      {
+        "seq": 1,
+        "command": "open",
+        "level": "l2_1",
+        "preview_present": false,
+        "closed_present": false
+      },
+      {
+        "seq": 2,
+        "command": "4293",
+        "level": "l2_1",
+        "preview_present": true,
+        "closed_present": true
+      },
+      {
+        "seq": 3,
+        "command": "trade-page 1",
+        "level": "l2_1",
+        "preview_present": true,
+        "closed_present": true
+      },
+      {
+        "seq": 4,
+        "command": "trade-row 1",
+        "level": "l2_1",
+        "preview_present": true,
+        "closed_present": true
+      },
+      {
+        "seq": 5,
+        "command": "trade-find MON_1_0_1",
+        "level": "l2_1",
+        "preview_present": true,
+        "closed_present": true
+      },
+      {
+        "seq": 6,
+        "command": "travel L2_2_1 tg_exit_L2_2_1.scr",
+        "level": "l2_2_1",
+        "preview_present": true,
+        "closed_present": true
+      },
+      {
+        "seq": 7,
+        "command": "trade-page 1",
+        "level": "l2_2_1",
+        "preview_present": true,
+        "closed_present": true
+      },
+      {
+        "seq": 8,
+        "command": "trade-row 1",
+        "level": "l2_2_1",
+        "preview_present": true,
+        "closed_present": true
+      },
+      {
+        "seq": 9,
+        "command": "trade-find MON_1_0_1",
+        "level": "l2_2_1",
+        "preview_present": true,
+        "closed_present": true
+      },
+      {
+        "seq": 10,
+        "command": "inspect",
+        "level": "l2_2_1",
+        "preview_present": true,
+        "closed_present": true
+      },
+      {
+        "seq": 11,
+        "command": "quit",
+        "level": "l2_2_1",
+        "preview_present": true,
+        "closed_present": true
+      }
+    ]
+  },
+  "missing_model_fields": [
+    "area_key",
+    "rows",
+    "counts",
+    "session",
+    "texts",
+    "text_blobs",
+    "persons",
+    "seed",
+    "invocation_identity",
+    "allow_journey",
+    "publish identity",
+    "complete owner type/state when present"
+  ],
+  "missing_receiver_source_fields": [
+    "independent receiver-role population and consumed callable identity",
+    "Pak.header_word",
+    "Pak.entries ordered name/usize/offset",
+    "Pak.by_name exact mapping/values",
+    "configured/consumed exact-path file observations at every boundary"
+  ],
+  "acceptance": {
+    "1": "supported at exercised PORT_ONLY scope",
+    "2": "supported for actual committed scalar and explicitly absent/empty other carried populations",
+    "3": "partial: 15 observed immediate pairs equal; complete model/receiver/source/files not acquired",
+    "4": "partial: current25 pins/save reads/resolvers useful; no exact nested/index guards or binary-stream digests/actual executable argv; malformed row is caught KeyError"
+  }
+}

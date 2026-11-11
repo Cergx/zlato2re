@@ -1,8 +1,8 @@
-<!-- re-reports {"cycle_id":"RE-C195","revision":1,"review_baseline":1912,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C195","revision":2,"review_baseline":1913,"N":1} -->
 
 # Active autonomous RE iteration reports
 
-RE-C195 r1/G4/N3 — source-bound conversation presentation lifetime across packaged travel. Baseline/review1912, cycle0/10, interval0/3; next1913/review by1915 ONLY after independently verified C194 specialist execution, verify-transition/activate and one acknowledged verified C194 reporter. No substantive C195 start yet.
+RE-C195 r2/G4/N1 — SAME source-bound conversation presentation lifetime outcome. Baseline1912/review1913; COMPLETED1913/start/report preserved at cycle1/10; interval0/1, next1914/review1914 ONLY after independently verified strategist bridge and verify-revision/revise. R1 groups1/2 supported at exercised PORT_ONLY scope,3/4 partial: complete relevant model/receiver/Pak index/exact-path boundary files and guarded actual-main nested/index/successor proof remain missing. No close/reset/reporter. Canonical report below is unchanged; review reviews/review-RE-C195-r1.md and archived pre-edit REPORTS supply explicit corrections.
 
 C194 CLOSED PARTIAL finalr2: both COMPLETED starts/reports1911–1912 preserved verbatim in reviews/archive/RE-C194/iteration-reports.md with final plan/closure/audit. Original groups1/2 bounded supported and3/4 partial. Real entry-reader/restoration/immediate identical retry supported; full original model/source/file/structural envelope incomplete.1912 owner532 claim contradicted by raw null owner/unavailable inventory; retained1911 owner evidence remains independently valid. Default records explicit factual correction without rewriting canonical report bodies. No reopening/extension/filler/retrospective acceptance.
 

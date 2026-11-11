@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C195",
+  "revision": 1,
+  "next_revision": 2,
+  "status": "superseded_revision",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "decision": "revise_approach",
+  "recorded_utc": "2026-11-11T14:35:55.579759+00:00",
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C195-r1.md",
+  "review_sha256": "b8127d0acefa1d72004e4e4df7c585323a07151dd0741356d46520c2c7778d1c",
+  "preserved_iterations": [
+    1913
+  ],
+  "iteration_range": [
+    1913,
+    1913
+  ],
+  "outcomes": {
+    "1913": "completed"
+  },
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "baseline_iteration": 1912,
+  "old_review_baseline": 1912,
+  "final_interval_started_iterations": 1,
+  "old_review_budget": 3,
+  "next_review_baseline": 1913,
+  "next_review_budget": 1,
+  "next_iteration": 1914,
+  "review_after_iteration": 1914,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "original_acceptance": {
+    "1": "supported at exercised PORT_ONLY scope",
+    "2": "supported for actual committed scalar and explicitly absent/empty other carried populations",
+    "3": "partial: 15 observed immediate pairs equal; complete model/receiver/source/files not acquired",
+    "4": "partial: current25 pins/save reads/resolvers useful; no exact nested/index guards or binary-stream digests/actual executable argv; malformed row is caught KeyError"
+  },
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C195/task-plan-r1.md",
+      "sha256": "c4f12829b5c97a4f00e0a39ba275827bc211d456b0ce9f7c8cfe60f203bd175d",
+      "kind": "task_plan"
+    },
+    {
+      "path": "reviews/archive/RE-C195/iteration-reports-before-r2.md",
+      "sha256": "7c9149060a0b6be451b4f2f823444f14f5d5b0c6ee20d5bf752bae1c8279f9a3",
+      "kind": "reports"
+    }
+  ],
+  "audit_path": "reviews/archive/RE-C195/reviewer-verification-r1.json",
+  "audit_sha256": "0399272a061530a37c0aebd1bf033ca9e7a6808bf5ac0d90a37852a25ecfda0c",
+  "summary": "Product lifetime repair and actual destination/return/reoffer supported. Complete original preservation and actual-main structural/process/output attribution remain partial. One bounded same-cycle joined correction, no automatic extension."
+}

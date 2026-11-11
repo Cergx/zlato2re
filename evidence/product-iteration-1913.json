@@ -73,6 +73,29 @@
     "The source preview is retired only after destination entry, .lvl availability and admitted-party preparation; refusal/fault paths do not clear it.",
     "No owner/item532 claim is made for this iteration; the carried progression here is the authored L23_alfey_povtor=3.0 destination action."
   ],
+  "factual_corrections": [
+    {
+      "kind": "scope_correction",
+      "field": "independent_proof.boundaries",
+      "as_recorded": "15 read-only boundaries and 4 travel/refusal state transitions checked by full snapshot",
+      "actual": "13 read-only pairs plus 2 refusal pairs equal a 23-key OBSERVED projection, not complete model/source/file preservation; rows/counts/session inputs/texts/text_blobs/persons/seed/area/invocation/profile/publish identities and independent receiver roles/Pak indexes/immediate file maps are absent",
+      "reason": "C195 r1 review criterion3."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "independent_proof.pins",
+      "as_recorded": "25 pins, 42 save reads,1596 archive reads support finite attributable proof",
+      "actual": "25 current pin hashes and configured resolver roots are supported; save joins are launch/current-file hashes rather than immediate per-boundary pairs; 1596 reads are .scr observations, not an all-consumed-member census; startup argv is [] not the actual executable vector",
+      "reason": "C195 r1 review criterion4."
+    },
+    {
+      "kind": "control_diagnostic_correction",
+      "field": "independent_proof.controls",
+      "as_recorded": "8/8 controls",
+      "actual": "baseline plus seven mutations; `malformed_boundary_row` raises KeyError before a semantic guard and `malformed_observation_event` also leaves a downstream KeyError, so 8/8 is not 8/8 semantic-guard proofs",
+      "reason": "C195 r1 review malformed-control audit."
+    }
+  ],
   "limits": [
     "PORT_ONLY calculated placed dialogue/inventory resource; no native merchant stock/price/quantity, physical contact, actor admission, world restore or persistence claim.",
     "Desktop remains terminally paused; no desktop/Tk/game/input/native-memory/debugger/audio operation was performed.",

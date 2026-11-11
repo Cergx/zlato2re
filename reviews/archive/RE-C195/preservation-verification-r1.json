@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C195",
+  "kind": "in_cycle_revision_preservation",
+  "archived_bytes_equal_originals": {
+    "reviews/archive/RE-C195/task-plan-r1.md": true,
+    "reviews/archive/RE-C195/iteration-reports-before-r2.md": true,
+    "reviews/archive/RE-C195/global-plan-before-r2.md": true
+  },
+  "original_acceptance_criteria_unchanged": true,
+  "all_start_report_bytes_unchanged": true,
+  "global_history_original_suffix_byte_identical": true,
+  "canonical_artifact_digests_unchanged": true,
+  "new_plan_metadata": {
+    "cycle_id": "RE-C195",
+    "revision": 2,
+    "status": "active",
+    "type": "source-bound conversation presentation lifetime across packaged travel",
+    "global_milestone": "G4",
+    "baseline_iteration": 1912,
+    "review_baseline": 1913,
+    "N": 1,
+    "latest_review": "reviews/review-RE-C195-r1.md"
+  },
+  "new_reports_metadata": {
+    "cycle_id": "RE-C195",
+    "revision": 2,
+    "review_baseline": 1913,
+    "N": 1
+  },
+  "only_preserved_start": [
+    1913
+  ],
+  "reviewer_method": "Selective byte/hash and metadata comparisons; no tests/build/game/child/verifier/mutations executed. Parent applies workflow verification after bridge completion."
+}
