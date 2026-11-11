@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C202-r1-to-RE-C203",
+  "closed_cycle": "RE-C202",
+  "next_cycle": "RE-C203",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C202-r1.md",
+  "review_sha256": "6f4d11f245a81feb70a25cd03bf80baa077b37f9cf0accec7064bb0ace2c0ffe",
+  "next_plan_sha256": "27fdb3f902983a17839d08d9dfff022b9aea8a5c1e890ddece034666ce94e45e",
+  "global_plan_sha256": "a56f972f299428fccd791f068dee56c5c3e22046347ce2eccd7201ba39fac8fb",
+  "user_actions_sha256": "8c451fb707b9bd0b94b6d0dcc95ca87fac85d544786c42952e14cb459f292a71",
+  "reports_sha256": "1123f17400e5c290240df2c1b6187365ed7ff84dc520fd58e80524289b5e7b76",
+  "closure_path": "reviews/archive/RE-C202/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C202/task-plan-r1.md",
+      "sha256": "e9790812ba6d5eca438e11f4ba2e6eb7e104011a0003a53eafe0469b2b89e7c0"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C202/iteration-reports.md",
+      "sha256": "0e61ee178fdf6c65d67687d7d18a072ed39d289c4a575e19ba3248e766167808"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C202/closure.json",
+      "sha256": "5571b4e1c029a2ecd73cc3dc2c250e2c88fd60594130e3254d2c2fe90a9058c9"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C202/reporter-inputs.json",
+  "reporter_inputs_sha256": "b56978db9246664694231ce54ec5784c8198837e3d01d3701eebe21bd4df975e",
+  "recorded_utc": "2026-11-11T20:02:45.330967+00:00",
+  "preserved_iterations": [
+    1921
+  ],
+  "next_iteration": 1922,
+  "review_by_iteration": 1924,
+  "parent_required": "Independently verify specialist bridge role/identity/execution/actual usage/nonempty result; verify-transition, align compact factual STATE/NEXT and N1->N4/28-span/main-bypass/P72-unattempted corrections, activate NOT revise, then ONE verified/acknowledged C202 reporter with fresh parent recorded_utc before1922. Receipt alone does not attest role execution."
+}

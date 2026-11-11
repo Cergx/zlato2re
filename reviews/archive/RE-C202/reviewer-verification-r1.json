@@ -1,0 +1,585 @@
+{
+  "processes": {
+    "writer": {
+      "pid": 25592,
+      "exit": 0,
+      "commands": 20,
+      "boundaries": 20,
+      "stdout_bytes": 20066,
+      "stdin_bytes": 296,
+      "startup_prefix_equal": true,
+      "all_spans": true,
+      "all_stdin": true,
+      "pin_count": 27,
+      "pins_current_failures": [],
+      "pins_stable": true,
+      "read_refusal_pairs": [
+        {
+          "seq": 2,
+          "command": "exits",
+          "equal": true
+        },
+        {
+          "seq": 4,
+          "command": "speakers",
+          "equal": true
+        },
+        {
+          "seq": 8,
+          "command": "exits",
+          "equal": true
+        },
+        {
+          "seq": 10,
+          "command": "speakers",
+          "equal": true
+        },
+        {
+          "seq": 13,
+          "command": "save",
+          "equal": true
+        }
+      ],
+      "adjacency": [
+        [
+          1,
+          2,
+          true
+        ],
+        [
+          2,
+          3,
+          true
+        ],
+        [
+          3,
+          4,
+          true
+        ],
+        [
+          4,
+          5,
+          true
+        ],
+        [
+          5,
+          6,
+          true
+        ],
+        [
+          6,
+          7,
+          true
+        ],
+        [
+          7,
+          8,
+          true
+        ],
+        [
+          8,
+          9,
+          true
+        ],
+        [
+          9,
+          10,
+          true
+        ],
+        [
+          10,
+          11,
+          true
+        ],
+        [
+          11,
+          12,
+          true
+        ],
+        [
+          12,
+          13,
+          true
+        ],
+        [
+          13,
+          14,
+          true
+        ],
+        [
+          14,
+          15,
+          true
+        ],
+        [
+          15,
+          16,
+          true
+        ],
+        [
+          16,
+          17,
+          true
+        ],
+        [
+          17,
+          18,
+          true
+        ],
+        [
+          18,
+          19,
+          true
+        ],
+        [
+          19,
+          20,
+          true
+        ]
+      ],
+      "file_map_count": 40,
+      "file_map_failures": [],
+      "model_key_count": 26,
+      "events": {
+        "child_startup": 1,
+        "session_ready": 1,
+        "command_boundary": 20,
+        "source_script_read": 1998,
+        "writer_replace_fault_armed": 1,
+        "writer_replace_fault": 1,
+        "child_exit": 1
+      },
+      "ordered_pak_descriptor_failures": [],
+      "checkpoint_boundary_failures": []
+    },
+    "load_reader": {
+      "pid": 22720,
+      "exit": 0,
+      "commands": 6,
+      "boundaries": 6,
+      "stdout_bytes": 7928,
+      "stdin_bytes": 163,
+      "startup_prefix_equal": true,
+      "all_spans": true,
+      "all_stdin": true,
+      "pin_count": 27,
+      "pins_current_failures": [],
+      "pins_stable": true,
+      "read_refusal_pairs": [
+        {
+          "seq": 2,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1921-c202\\canonical\\writer-B.json",
+          "equal": true
+        }
+      ],
+      "adjacency": [
+        [
+          1,
+          2,
+          true
+        ],
+        [
+          2,
+          3,
+          true
+        ],
+        [
+          3,
+          4,
+          true
+        ],
+        [
+          4,
+          5,
+          true
+        ],
+        [
+          5,
+          6,
+          true
+        ]
+      ],
+      "file_map_count": 12,
+      "file_map_failures": [],
+      "model_key_count": 26,
+      "events": {
+        "child_startup": 1,
+        "session_ready": 1,
+        "command_boundary": 6,
+        "reader_decode_fault_armed": 1,
+        "source_script_read": 800,
+        "reader_decode_fault": 1,
+        "child_exit": 1
+      },
+      "ordered_pak_descriptor_failures": [],
+      "checkpoint_boundary_failures": []
+    },
+    "resume_reader": {
+      "pid": 23420,
+      "exit": 0,
+      "commands": 2,
+      "boundaries": 2,
+      "stdout_bytes": 7513,
+      "stdin_bytes": 14,
+      "startup_prefix_equal": true,
+      "all_spans": true,
+      "all_stdin": true,
+      "pin_count": 27,
+      "pins_current_failures": [],
+      "pins_stable": true,
+      "read_refusal_pairs": [],
+      "adjacency": [
+        [
+          1,
+          2,
+          true
+        ]
+      ],
+      "file_map_count": 4,
+      "file_map_failures": [],
+      "model_key_count": 26,
+      "events": {
+        "child_startup": 1,
+        "source_script_read": 400,
+        "reader_resumed_before_run": 1,
+        "session_ready": 1,
+        "reader_pre_open": 1,
+        "command_boundary": 2,
+        "child_exit": 1
+      },
+      "ordered_pak_descriptor_failures": [],
+      "checkpoint_boundary_failures": []
+    }
+  },
+  "controls": [
+    {
+      "name": "baseline_unmodified_copy",
+      "failures": []
+    },
+    {
+      "name": "tamper_writer_span_offset",
+      "failures": [
+        {
+          "check": "physical_stream_offsets_and_digests_join",
+          "detail": "writer span gap"
+        }
+      ]
+    },
+    {
+      "name": "tamper_writer_span_digest",
+      "failures": [
+        {
+          "check": "physical_stream_offsets_and_digests_join",
+          "detail": "writer span bytes"
+        }
+      ]
+    },
+    {
+      "name": "tamper_writer_command",
+      "failures": [
+        {
+          "check": "physical_stream_offsets_and_digests_join",
+          "detail": "writer stdin bytes"
+        }
+      ]
+    },
+    {
+      "name": "tamper_writer_fault_text",
+      "failures": [
+        {
+          "check": "physical_stream_offsets_and_digests_join",
+          "detail": "writer span text"
+        },
+        {
+          "check": "writer_atomic_replacement_fault_and_retry",
+          "detail": "fault text"
+        }
+      ]
+    },
+    {
+      "name": "tamper_writer_restored",
+      "failures": [
+        {
+          "check": "writer_atomic_replacement_fault_and_retry",
+          "detail": "replace not restored"
+        }
+      ]
+    },
+    {
+      "name": "tamper_writer_old_target",
+      "failures": [
+        {
+          "check": "writer_atomic_replacement_fault_and_retry",
+          "detail": "fault old target"
+        }
+      ]
+    },
+    {
+      "name": "tamper_writer_retry_bytes",
+      "failures": [
+        {
+          "check": "writer_atomic_replacement_fault_and_retry",
+          "detail": "retry did not publish new bytes"
+        }
+      ]
+    },
+    {
+      "name": "tamper_writer_load_entry",
+      "failures": [
+        {
+          "check": "writer_atomic_replacement_fault_and_retry",
+          "detail": "load entry"
+        }
+      ]
+    },
+    {
+      "name": "tamper_reader_restored",
+      "failures": [
+        {
+          "check": "load_reader_preinstall_decode_fault_and_retry",
+          "detail": "decode not restored"
+        }
+      ]
+    },
+    {
+      "name": "tamper_reader_fault_state",
+      "failures": [
+        {
+          "check": "load_reader_preinstall_decode_fault_and_retry",
+          "detail": "reader fault changed state"
+        }
+      ]
+    },
+    {
+      "name": "tamper_reader_retry_entry",
+      "failures": [
+        {
+          "check": "load_reader_preinstall_decode_fault_and_retry",
+          "detail": "reader retry entry"
+        }
+      ]
+    },
+    {
+      "name": "tamper_preopen_scalar",
+      "failures": [
+        {
+          "check": "distinct_reader_preopen_and_continuation",
+          "detail": "pre-open scalar"
+        }
+      ]
+    },
+    {
+      "name": "tamper_document_profile",
+      "failures": [
+        {
+          "check": "strict_scalar_return_document",
+          "detail": "document profile"
+        },
+        {
+          "check": "document_immutable_across_readers",
+          "detail": "writer-B.json changed"
+        }
+      ]
+    },
+    {
+      "name": "tamper_document_owner",
+      "failures": [
+        {
+          "check": "strict_scalar_return_document",
+          "detail": "document absent owner/party"
+        },
+        {
+          "check": "document_immutable_across_readers",
+          "detail": "writer-B.json changed"
+        }
+      ]
+    },
+    {
+      "name": "tamper_pin_population",
+      "failures": [
+        {
+          "check": "independent_expected_pin_population",
+          "detail": "writer pin population"
+        }
+      ]
+    },
+    {
+      "name": "duplicate_writer_index",
+      "failures": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "detail": "writer sequence"
+        },
+        {
+          "check": "physical_stream_offsets_and_digests_join",
+          "detail": "prerequisite artifact structure failed"
+        },
+        {
+          "check": "independent_expected_pin_population",
+          "detail": "prerequisite artifact structure failed"
+        },
+        {
+          "check": "strict_scalar_return_document",
+          "detail": "prerequisite artifact structure failed"
+        },
+        {
+          "check": "writer_connected_route",
+          "detail": "prerequisite artifact structure failed"
+        },
+        {
+          "check": "writer_atomic_replacement_fault_and_retry",
+          "detail": "prerequisite artifact structure failed"
+        },
+        {
+          "check": "load_reader_preinstall_decode_fault_and_retry",
+          "detail": "prerequisite artifact structure failed"
+        },
+        {
+          "check": "distinct_reader_preopen_and_continuation",
+          "detail": "prerequisite artifact structure failed"
+        },
+        {
+          "check": "document_immutable_across_readers",
+          "detail": "prerequisite artifact structure failed"
+        }
+      ]
+    },
+    {
+      "name": "missing_nested_model_key",
+      "failures": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "detail": "writer b5 after invocation identity"
+        },
+        {
+          "check": "physical_stream_offsets_and_digests_join",
+          "detail": "prerequisite artifact structure failed"
+        },
+        {
+          "check": "independent_expected_pin_population",
+          "detail": "prerequisite artifact structure failed"
+        },
+        {
+          "check": "strict_scalar_return_document",
+          "detail": "prerequisite artifact structure failed"
+        },
+        {
+          "check": "writer_connected_route",
+          "detail": "prerequisite artifact structure failed"
+        },
+        {
+          "check": "writer_atomic_replacement_fault_and_retry",
+          "detail": "prerequisite artifact structure failed"
+        },
+        {
+          "check": "load_reader_preinstall_decode_fault_and_retry",
+          "detail": "prerequisite artifact structure failed"
+        },
+        {
+          "check": "distinct_reader_preopen_and_continuation",
+          "detail": "prerequisite artifact structure failed"
+        },
+        {
+          "check": "document_immutable_across_readers",
+          "detail": "prerequisite artifact structure failed"
+        }
+      ]
+    },
+    {
+      "name": "tamper_discovery_text",
+      "failures": [
+        {
+          "check": "physical_stream_offsets_and_digests_join",
+          "detail": "writer span text"
+        },
+        {
+          "check": "writer_connected_route",
+          "detail": "outward discovery"
+        }
+      ]
+    },
+    {
+      "name": "tamper_reader_document_hash",
+      "failures": [
+        {
+          "check": "distinct_reader_preopen_and_continuation",
+          "detail": "resume document hash"
+        },
+        {
+          "check": "document_immutable_across_readers",
+          "detail": "resume_reader document changed"
+        }
+      ]
+    }
+  ],
+  "document_resource_joins": {
+    "Saves\\slot1.sav": {
+      "bytes": 495544,
+      "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "matches": true
+    },
+    "levels\\lvl\\l2_1.lvl": {
+      "bytes": 699220,
+      "sha256": "fe2b3b267360c29ec6c67475d88fb42effbae49c564f7ab1dd62a439be7685c7",
+      "matches": true
+    },
+    "levels\\single\\l2_2_1\\scripts\\tg_exit_l2_1.scr": {
+      "bytes": 133,
+      "sha256": "6fc24dc98063f113ad1e7043313cc80e2e1279c1cab692944d4dcf62fb8ce241",
+      "matches": true
+    },
+    "scripts\\dialogs\\l2_1\\l2_1.p55_korchma_trader1.d55.age.cs": {
+      "bytes": 1938,
+      "sha256": "375bd26c7fbaaa452c021417786bc2597dfcb79950d551514ec252d3458128b3",
+      "matches": true
+    },
+    "sdb\\dialogs\\dialogsphrases.sdb": {
+      "bytes": 854634,
+      "sha256": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5",
+      "matches": true
+    }
+  },
+  "document": {
+    "bytes": 1278,
+    "sha256": "62e25e95be078aa9b4a00d3526e32961a7dccb8846897a765d96ee6b90534fd1",
+    "schema": 10,
+    "profile": "calculated-placed-scalar-return-closed-progress-v1"
+  },
+  "pak_populations": {
+    "levels": {
+      "entries_count": 10111,
+      "by_name_count": 10111
+    },
+    "scripts": {
+      "entries_count": 4485,
+      "by_name_count": 4485
+    },
+    "sdb": {
+      "entries_count": 45,
+      "by_name_count": 45
+    },
+    "items": {
+      "entries_count": 3786,
+      "by_name_count": 3786
+    }
+  },
+  "resume_entrypoint": "child constructs l2_1/(233,155), manually parses sys.argv[1:3] and calls session.resume, then ordinary session.run; placed_terminal.main argparse path was not exercised",
+  "all_supplied_control_failure_details_examined": true,
+  "canonical_controls_exceptions": [],
+  "choice_span_bytes": {
+    "writer": {
+      "source_close": 1824,
+      "loaded_choice": 1824
+    },
+    "load_reader": {
+      "loaded_choice": 1824
+    },
+    "resume_reader": {
+      "resumed_choice": 1824
+    }
+  },
+  "schema": 1,
+  "cycle_id": "RE-C202",
+  "reviewed_utc": "2026-11-11T19:57:41.576072+00:00",
+  "method": "Read-only source, retained JSON/binary artifact, current hash and packaged-member joins; no product/verifier/control/test or desktop execution"
+}

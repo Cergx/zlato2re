@@ -118,6 +118,36 @@
       "placed_terminal": "183/183 OK in 515.713s; the new near-miss test separately passed and preserves the old B bytes on refusal."
     }
   },
+  "factual_corrections": [
+    {
+      "kind": "scope_correction",
+      "field": "artifacts.verifier",
+      "as_recorded": "verifier9/9 and controls20/20 imply complete criterion4",
+      "actual": "Criterion4 remains PARTIAL. validate_state accepts view/closed_view/trade_preview as any dict, while writer_route indexes phrase_key/kind without complete key/type gates; manifest spans/commands are only presence/order checked; fault/preopen event structures lack full prerequisites; receiver counts/descriptors are recorded but not validated; the file check accepts any checkpoint pathname containing writer-B.json; resource keys check only two members; no direct successful read_payload event joins every Load. controls.add still scans only the expected detail for exceptions, though none of these outcomes contains downstream exceptions.",
+      "reason": "C202 r1 review criterion4."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "resume_reader",
+      "as_recorded": "distinct CLI reader invoked with --resume-checkpoint",
+      "actual": "The resume reader child manually constructs PlacedTerminalSession, parses the argv token itself and calls resume; it never calls placed_terminal.main. Thus the token does not prove the production argparse/startup-default contract.",
+      "reason": "C202 r1 review criterion2."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "route ordinals and optional continuation",
+      "as_recorded": "output-derived offered ordinals",
+      "actual": "Only the initial destination choice ordinal is parsed from Choices; later choose1 commands, including the resumed continuation, are hardcoded but genuinely offered. The optional P72 revisit was not attempted; neither a branch nor a named unsupported opening was observed.",
+      "reason": "C202 r1 review criterion2."
+    },
+    {
+      "kind": "report_correction",
+      "field": "iteration-report budget",
+      "as_recorded": "N1",
+      "actual": "Final archived r1 plan budget is N4; preserve the canonical report bytes and correct narration separately.",
+      "reason": "C202 r1 archived plan."
+    }
+  ],
   "self_corrections": [
     "The durable begin was recorded at 2026-11-11T19:51:32Z after implementation and verification; it is disclosed as a late start, counted, and not backdated.",
     "The writer route uses the same bounded packaged P55/P72 leads as C201, but C202's commands and ordinals were derived from actual output; no snapshot was imported."
