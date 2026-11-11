@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "kind": "closed_cycle_reporter_inputs",
+  "cycle_id": "RE-C194",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "iteration_range": [
+    1911,
+    1912
+  ],
+  "archived_plan": "reviews/archive/RE-C194/task-plan-r2.md",
+  "archived_reports": "reviews/archive/RE-C194/iteration-reports.md",
+  "closure": "reviews/archive/RE-C194/closure.json",
+  "review": "reviews/review-RE-C194-r2.md",
+  "reviewer_verification": "reviews/archive/RE-C194/reviewer-verification-r2.json",
+  "selective_evidence": [
+    "evidence/product-iteration-1912.json",
+    "reviews/archive/RE-C194/reviewer-verification-r1.json"
+  ],
+  "corrections_override_evidence_claims": [
+    "1912 evidence/report/STATE claim item532/1 retained: actually hero_owner_items is null at every boundary and final inventory says unavailable; route7628/7632 earns no owner. Retained1911 inventory remains valid independently.",
+    "1912 full model/receiver/source/path/save preservation claim must narrow to22 model summary fields,6 source-path/count values,one slot1 file and one callable binding.",
+    "Effective save resolver is reconstructed, not joined to an observed save read; complete structural safety is not proven by two specific malformed controls."
+  ],
+  "report_requirements": [
+    "Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md. Edit RESULTS_RU only; no delegation/research/product/STATE/plan/status writes.",
+    "One unique cycle_result block for RE-C194, normally60–120 Russian words. Use the fresh recorded_utc supplied by parent at the actual dispatch, not this archive timestamp. If absent leave pending.",
+    "Say CLOSED PARTIAL, two COMPLETED starts1911–1912; feature adds optional exact script selection and real packaged outward/return/P552 continuation PORT_ONLY.",
+    "Say real entry-reader fault restored before refusal and identical next-command retry succeeded, but full preservation/source/configured-save/structural proof incomplete.",
+    "Correct1912 item532 claim: no earned Hero owner in1912, while retained1911 owner evidence remains valid. Do not repeat full-preservation claim or promote prior partial cycles.",
+    "1912 added no product code/gameplay;1911 delivered source-script selection. Native physical contact/actor/world parity and whole game remain unimplemented; optimization unmeasured.",
+    "Reference deciding review. Successor C195 is direction only; do not claim it executed."
+  ],
+  "parent_gates": "Dispatch once only after verified bridge and verify-transition/activate; provide fresh parent-sampled recorded_utc, verify nonempty role/identity/execution/usage/result and unique complete marker, then acknowledge C194 before next RE."
+}

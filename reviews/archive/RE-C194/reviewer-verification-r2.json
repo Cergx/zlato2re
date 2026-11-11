@@ -1,0 +1,450 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-11-11T13:44:28.296747+00:00",
+  "cycle_id": "RE-C194",
+  "revision": 2,
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "method": "Read-only retained artifact, code and current finite-pin hashing. No child, verifier, mutation, test, build, game, desktop or new RE acquisition executed.",
+  "criteria": {
+    "1": "supported exercised packaged route, reusing retained 1911 audit",
+    "2": "supported exercised PORT_ONLY continuation across 1911 and 1912; item532 present only in 1911",
+    "3": "partial: real prepared-entry fault/retry supported, full preservation unobserved",
+    "4": "partial: independent25 pins and two structural controls supported; actual-save consumption, full nested guards and source contents not established"
+  },
+  "pid": 24272,
+  "exit": 0,
+  "commands": 26,
+  "boundaries": 26,
+  "ordered_command_join": true,
+  "events": {
+    "child_startup": 1,
+    "script_member_read": 6404,
+    "command_boundary": 26,
+    "travel_call": 14,
+    "consumer_received_edge": 8,
+    "destination_entry_fault_reached": 1
+  },
+  "model_fields_observed": [
+    "level",
+    "target",
+    "entry_point",
+    "committed",
+    "quest_requests",
+    "hero_owner_items",
+    "script_owners",
+    "party",
+    "party_result",
+    "trade_preview",
+    "delivery",
+    "presentation",
+    "view",
+    "closed_view",
+    "last_reply",
+    "published",
+    "last_clear_header",
+    "checkpoint_path",
+    "resumed",
+    "invocation_identity",
+    "area_key",
+    "seed"
+  ],
+  "receiver_fields_observed": [
+    "levels_pak_path",
+    "levels_pak_entries",
+    "scripts_pak_path",
+    "scripts_pak_entries",
+    "sdb_pak_path",
+    "items_pak_path"
+  ],
+  "all_15_recorded_read_refusal_pairs_equal": true,
+  "unchanged_pairs": [
+    {
+      "cmd_seq": 1,
+      "command": "open",
+      "equal": true,
+      "changed_sections": []
+    },
+    {
+      "cmd_seq": 4,
+      "command": "exits",
+      "equal": true,
+      "changed_sections": []
+    },
+    {
+      "cmd_seq": 5,
+      "command": "travel L10_2 tg_exit_L10_5.scr",
+      "equal": true,
+      "changed_sections": []
+    },
+    {
+      "cmd_seq": 6,
+      "command": "travel L10_2 tg_exit_L10_1.scr",
+      "equal": true,
+      "changed_sections": []
+    },
+    {
+      "cmd_seq": 7,
+      "command": "travel L10_2 tg_exit_l10_2.scr",
+      "equal": true,
+      "changed_sections": []
+    },
+    {
+      "cmd_seq": 8,
+      "command": "travel L10_2 tg_exit_L10_2.scr extra",
+      "equal": true,
+      "changed_sections": []
+    },
+    {
+      "cmd_seq": 9,
+      "command": "travel L10_1_6 tg_exit_L10_1_6.scr",
+      "equal": true,
+      "changed_sections": []
+    },
+    {
+      "cmd_seq": 10,
+      "command": "travel L10_2 tg_exit_L10_2.scr",
+      "equal": true,
+      "changed_sections": []
+    },
+    {
+      "cmd_seq": 12,
+      "command": "exits",
+      "equal": true,
+      "changed_sections": []
+    },
+    {
+      "cmd_seq": 13,
+      "command": "speakers",
+      "equal": true,
+      "changed_sections": []
+    },
+    {
+      "cmd_seq": 15,
+      "command": "travel L10_1 tg_exit_L10_1.scr",
+      "equal": true,
+      "changed_sections": []
+    },
+    {
+      "cmd_seq": 17,
+      "command": "travel L10_1 tg_exit_L10_1_4.scr",
+      "equal": true,
+      "changed_sections": []
+    },
+    {
+      "cmd_seq": 18,
+      "command": "travel L10_1_4 tg_exit_L10_1_4.scr",
+      "equal": true,
+      "changed_sections": []
+    },
+    {
+      "cmd_seq": 20,
+      "command": "exits",
+      "equal": true,
+      "changed_sections": []
+    },
+    {
+      "cmd_seq": 25,
+      "command": "inventory",
+      "equal": true,
+      "changed_sections": []
+    }
+  ],
+  "missing_preservation": [
+    "policy_state maps/flags and policy_result absent",
+    "rows, counts, session inputs, persons, texts and text_blobs absent",
+    "view/closed_view reduced to kind/person/phrase/reply keys, not complete effect/result content",
+    "presentation content/unsupported omitted; receiver identities omitted",
+    "Pak data/header/index contents omitted: only paths and levels/scripts key counts observed",
+    "Only hardcoded slot1 file sampled; no actual configured-save read/path observation and no independent exact-file population",
+    "copy module is unused; trade_preview is a live reference in the before snapshot, not deep-copied; absent on this route"
+  ],
+  "fault": {
+    "command_seq": 10,
+    "travel_seq": 5,
+    "row_line": 2413,
+    "event": {
+      "event": "destination_entry_fault_reached",
+      "pid": 24272,
+      "operation": "destination_entry_point",
+      "edge": [
+        "l10_1",
+        "tg_exit_L10_2.scr",
+        "L10_2",
+        "L10_2_e_L10_1"
+      ],
+      "real_result": [
+        "L10_2_e_L10_1",
+        26,
+        277,
+        7
+      ],
+      "restored_before_raise": true,
+      "binding_is_baseline": true,
+      "travel_seq": 5
+    },
+    "operations_before_fault": [
+      "load_exits source-trigger/script preparation",
+      "real destination_entry_point parses destination single-player SEF and named points_entrance",
+      "restore placed_session.destination_entry_point to baseline_dep"
+    ],
+    "operations_not_yet_reached": [
+      "destination .lvl availability check",
+      "admitted_party destination roster preparation",
+      "any live destination installation"
+    ],
+    "binding_after": {
+      "destination_entry_point_id": 1497346732448,
+      "is_baseline": true
+    },
+    "recorded_pair_equal": true,
+    "failed_full_output": "Refused: simulated destination-entry preparation fault; restored; state unchanged.\r\n",
+    "retry_command_seq": 11,
+    "byte_identical_stdin_lines": true,
+    "immediate_retry_prestate_matches": true,
+    "retry_output": "Travelled to l10_2 entry=L10_2_e_L10_1 x=26 y=277 direction=7 script=tg_exit_L10_2.scr (PORT_ONLY; entry is not an actor).\r\n",
+    "retry_output_equal_later_bare_control_command23": true,
+    "scope": "A real post-entry-reader/pre-installation simulated refusal, not destination roster completion or a broken-source decode."
+  },
+  "independent_expected_pin_count": 25,
+  "independent_pin_paths_equal_manifest": true,
+  "current_hashes_equal_before_and_after": true,
+  "current_pin_hashes": {
+    "C:\\re\\zlato2re\\replay\\travel.py": "b03b709b22e834e2210f9170e7175bd643f9a206e38a8c7b46721571859241e7",
+    "C:\\re\\zlato2re\\replay\\placed_session.py": "ba207d9415a0d572a8fb8395d2392a196720afbdaf1df3a12d6ff4f06e21fe43",
+    "C:\\re\\zlato2re\\replay\\placed_terminal.py": "e08bb5a55f8130753cba7058ac7c63eecb57001c886b3c25de1c7ef41b679693",
+    "C:\\re\\zlato2re\\replay\\pak_reader.py": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+    "C:\\re\\zlato2re\\replay\\script_parser.py": "70cc1df349ff513c8336d876b5f739451bffcb1dd997641a0c472628e64a6fbe",
+    "C:\\re\\zlato2re\\replay\\sef_text.py": "2d26ad3e7943faa8a34623b5f37e028d0141aa99ab8c5ad53818042f69b11807",
+    "C:\\re\\zlato2re\\automation\\host_paths.py": "9e28a383d698bc2e56a7a80a6702cdd54bb062566f42d7d4bffaf88c6d7b0c5f",
+    "C:\\re\\zlato2re\\runs\\iteration1912-c194\\child.py": "ac9eb1b42b64238c9376dad35c3c649b9e7d234bcf69b689c9e510fff2d1d550",
+    "C:\\re\\zlato2re\\runs\\iteration1912-c194\\run.py": "af6f3f2bad652627d8f817003ca18acac1ba54396ee8dc05031d4533ec0e33fd",
+    "C:\\re\\zlato2re\\runs\\iteration1912-c194\\verify.py": "4f57a6219ff5021088bc0ed493cf521d46cde707201bbf07bcbc2981e1f40671",
+    "C:\\re\\zlato2game\\Data\\levels.pak": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+    "C:\\re\\zlato2game\\Data\\scripts.pak": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+    "C:\\re\\zlato2game\\Data\\sdb.pak": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+    "C:\\re\\zlato2game\\Data\\items.pak": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+    "C:\\re\\zlato2game\\Saves\\slot0.sav": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+    "C:\\re\\zlato2game\\Saves\\slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+    "C:\\re\\zlato2game\\Saves\\slot2.sav": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+    "C:\\re\\zlato2game\\Saves\\slot3.sav": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+    "C:\\re\\zlato2game\\Saves\\slot4.sav": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026",
+    "C:\\re\\zlato2game\\Saves\\slot5.sav": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027",
+    "C:\\re\\zlato2game\\Saves\\slot6.sav": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811",
+    "C:\\re\\zlato2game\\Saves\\slot7.sav": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810",
+    "C:\\re\\zlato2game\\Saves\\slot8.sav": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168",
+    "C:\\re\\zlato2game\\Saves\\slot9.sav": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60",
+    "C:\\re\\zlato2re\\local\\host.json": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0"
+  },
+  "effective_resolvers": {
+    "authoritative_zlato2": "C:\\re\\zlato2game",
+    "pak_data_dir": "C:\\re\\zlato2game\\Data",
+    "saves_dir": "C:\\re\\zlato2game\\Saves"
+  },
+  "save_observation": {
+    "path": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+    "bytes": 495544,
+    "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+  },
+  "pin_and_resolver_limits": "Pin set independent of manifest, exact25 current rehashes match; script read archive paths share effective pak dir. Save path is independently reconstructed as slot1, not telemetry of configured-area selection or actual save read. Manifest argv is recorded, not passed to a parser by child.main.",
+  "controls": [
+    {
+      "directory": "00_baseline",
+      "passed": 6,
+      "failures": 0,
+      "details": []
+    },
+    {
+      "directory": "01_tamper_artifact_digest",
+      "passed": 0,
+      "failures": 1,
+      "details": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": false,
+          "detail": "child.err digest differs from manifest.stderr_sha256"
+        }
+      ]
+    },
+    {
+      "directory": "02_malformed_manifest_nested_type",
+      "passed": 0,
+      "failures": 1,
+      "details": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": false,
+          "detail": "manifest field 'pins_before' must be dict, got list"
+        }
+      ]
+    },
+    {
+      "directory": "03_malformed_observation_row",
+      "passed": 0,
+      "failures": 1,
+      "details": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": false,
+          "detail": "observations.jsonl line 1 missing event"
+        }
+      ]
+    },
+    {
+      "directory": "04_tamper_pin_population",
+      "passed": 5,
+      "failures": 1,
+      "details": [
+        {
+          "check": "independent_pin_population_and_effective_resolver_joins",
+          "passed": false,
+          "detail": "observed pins differ from declared pin set: {'C:\\\\re\\\\zlato2re\\\\replay\\\\travel.py'}"
+        }
+      ]
+    },
+    {
+      "directory": "05_tamper_resolver_value",
+      "passed": 5,
+      "failures": 1,
+      "details": [
+        {
+          "check": "independent_pin_population_and_effective_resolver_joins",
+          "passed": false,
+          "detail": "effective authoritative_zlato2 mismatch"
+        }
+      ]
+    },
+    {
+      "directory": "06_tamper_fault_restoration",
+      "passed": 5,
+      "failures": 1,
+      "details": [
+        {
+          "check": "destination_entry_fault_restoration_and_immediate_retry_arrival",
+          "passed": false,
+          "detail": "restored_before_raise is not True"
+        }
+      ]
+    },
+    {
+      "directory": "07_tamper_retry_edge",
+      "passed": 4,
+      "failures": 2,
+      "details": [
+        {
+          "check": "destination_entry_fault_restoration_and_immediate_retry_arrival",
+          "passed": false,
+          "detail": "retry consumer edge ['l10_1', 'tg_exit_L10_2.scr', 'L99_TAMPERED', 'L10_2_e_L10_1']"
+        },
+        {
+          "check": "every_travel_joins_packaged_edge_and_consumer_receipt",
+          "passed": false,
+          "detail": "seq 6 consumer received ['l10_1', 'tg_exit_L10_2.scr', 'L99_TAMPERED', 'L10_2_e_L10_1'], bytes say ['l10_1', 'tg_exit_L10_2.scr', 'L10_2', 'L10_2_e_L10_1']"
+        }
+      ]
+    },
+    {
+      "directory": "08_tamper_boundary_preservation",
+      "passed": 4,
+      "failures": 2,
+      "details": [
+        {
+          "check": "destination_entry_fault_restoration_and_immediate_retry_arrival",
+          "passed": false,
+          "detail": "b10 unchanged is not True"
+        },
+        {
+          "check": "full_state_preservation_across_read_only_and_refusals",
+          "passed": false,
+          "detail": "seq 10 command 'travel L10_2 tg_exit_L10_2.scr' unchanged is not True"
+        }
+      ]
+    },
+    {
+      "directory": "09_tamper_speaker_reply",
+      "passed": 5,
+      "failures": 1,
+      "details": [
+        {
+          "check": "destination_speaker_dialogue_and_retained_progress",
+          "passed": false,
+          "detail": "reply 3285 missing"
+        }
+      ]
+    }
+  ],
+  "control_limits": [
+    "10 cases comprise baseline plus9 mutations; two malformed inputs fail explicit semantic diagnostics through actual main",
+    "boundary mutation also sets unchanged=False, so it bites the summary boolean before deep equality; not proof of every omitted field",
+    "restoration mutation alters observation flag only, not live binding restoration",
+    "pin deletion proves independent expected set, resolver mutation proves observed root equality",
+    "verifier dictionaries index travel_seq/cmd_seq before validating rows and nested outcome/binding/entry types remain unsafe",
+    "speaker mutation removes literal reply line; named retained-progress check does not assert owner or committed continuity"
+  ],
+  "canonical_hashes": {
+    "child.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "child.out": "c488f1b59af5b9bc9e906380e688773326b6edee7d94809bdfeaafdc37b9b3e9",
+    "manifest.json": "234f5d7142cd8a9cf03a1f639acea2270b591ec934abe39a9787bf4c5d2b8835",
+    "observations.jsonl": "90c6308221869b55d57d8ec16312ededd2c4dfde7af44b97f8a37ce331b20e65",
+    "stdin.txt": "f355736864ca4a1dc9f8b042390b7f780e294e15e7268b2c934e3de0cb6bd0b9",
+    "verify.json": "b8b867bfe201da8ba621dd0b1b946676a3c89ac65690995909174afa7de4d902"
+  },
+  "canonical_sizes": {
+    "child.err": 0,
+    "child.out": 11967,
+    "manifest.json": 6843,
+    "observations.jsonl": 1843804,
+    "stdin.txt": 527,
+    "verify.json": 860
+  },
+  "required_corrections": [
+    "1912 evidence/report/STATE claim item532/1 retained: actually hero_owner_items is null at every boundary and final inventory says unavailable; route7628/7632 earns no owner. Retained1911 inventory remains valid independently.",
+    "1912 full model/receiver/source/path/save preservation claim must narrow to22 model summary fields,6 source-path/count values,one slot1 file and one callable binding.",
+    "Effective save resolver is reconstructed, not joined to an observed save read; complete structural safety is not proven by two specific malformed controls."
+  ],
+  "new_task_lead": {
+    "observed": "1912 command11 moves to l10_2 but closed_view still names l10_1 commander; source closed receipt survives travel.",
+    "inference": "travel_to also leaves trade_preview untouched; current trade-page/trade-row/trade-find read it without level guard, so a prior merchant resource may remain usable after travel. Ordinary reproduction required.",
+    "distinct_outcome": "Retire source-bound conversation presentation/preview on successful cross-level travel while keeping it on refused travel; no C194 proof finalizer."
+  },
+  "accounting": {
+    "starts": [
+      {
+        "iteration": 1911,
+        "iteration_id": "Iteration1911",
+        "cycle_id": "RE-C194",
+        "started_utc": "2026-11-11T11:20:25.542583+00:00"
+      },
+      {
+        "iteration": 1912,
+        "iteration_id": "Iteration1912",
+        "cycle_id": "RE-C194",
+        "started_utc": "2026-11-11T13:02:55.814465+00:00"
+      }
+    ],
+    "reports": [
+      {
+        "iteration": 1911,
+        "iteration_id": "Iteration1911",
+        "cycle_id": "RE-C194",
+        "outcome": "completed",
+        "body_sha256": "bb5f83003b846d45622a199daea5ff4a59aa81a1b8f106fa41a59fb9261d31f3"
+      },
+      {
+        "iteration": 1912,
+        "iteration_id": "Iteration1912",
+        "cycle_id": "RE-C194",
+        "outcome": "completed",
+        "body_sha256": "4eb8b90ddc0e293bdae4f8c0937ea43a197998d4f80180b67ae857819167ae81"
+      }
+    ],
+    "baseline": 1910,
+    "review_baseline": 1911,
+    "N": 1,
+    "counted": 2,
+    "hard_max": 10,
+    "unused": 8
+  },
+  "limits": "PORT_ONLY; no physical trigger/contact/actor/world/Journal/native parity; project incomplete; optimization UNMEASURED."
+}

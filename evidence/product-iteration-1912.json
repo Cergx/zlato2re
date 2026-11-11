@@ -196,5 +196,28 @@
         }
       ]
     }
-  }
+  },
+  "factual_corrections": [
+    {
+      "kind": "supersedes_owner_retention",
+      "field": "measured.held_main_child.retained_state.hero_inventory_item",
+      "as_recorded": {"kind": 0, "reference": 532, "amount": 1},
+      "actual": null,
+      "reason": "C194 r2 review: 1912 route7628→7632 never earns an owner; every snapshot has hero_owner_items null and final inventory is unavailable. Retained532/1 belongs to 1911, not 1912."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "full_state_preservation_across_read_only_and_refusals",
+      "as_recorded": "full model/receiver/source/path/save preservation across all read-only commands and refusals",
+      "actual": "equality of a bounded observed projection:22 model summary fields, six receiver path/count values, one hardcoded slot1 save record and callable binding; full policy/map/row/session/text/view/presentation identities and Pak contents are absent",
+      "reason": "C194 r2 review criterion3: equality of the observed projection does not prove all relevant live state/source contents; no actual configured-area save-read join was observed."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "independent_pins/effective_resolvers",
+      "as_recorded": "independent 25-pin population and effective resolver joins prove attributable reads",
+      "actual": "25-path population/rehash and archive .scr paths under pak_data_dir are supported; save-read telemetry and all-source joins are not; verifier nested indexing is not fully structural",
+      "reason": "C194 r2 review criterion4."
+    }
+  ]
 }

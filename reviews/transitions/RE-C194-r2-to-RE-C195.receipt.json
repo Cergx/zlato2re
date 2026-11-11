@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C194-r2-to-RE-C195",
+  "closed_cycle": "RE-C194",
+  "next_cycle": "RE-C195",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C194-r2.md",
+  "review_sha256": "0a60b4657c4aa34b242fabadd764ed0c3664ca8756a451c632a8a0f9df0e0881",
+  "next_plan_sha256": "c4f12829b5c97a4f00e0a39ba275827bc211d456b0ce9f7c8cfe60f203bd175d",
+  "global_plan_sha256": "1193229cc7bcf04e5117a9d41232c916b7d9911aebb9b281600651d501adba7e",
+  "user_actions_sha256": "85df509912b3f41a558ef38580134171d347adb30d126eed0cf790623de2a936",
+  "reports_sha256": "b7a7ab97ed52ea6e8e8cb587cea102f5d997cd0bc004449a2f6ae9de649bcfe4",
+  "closure_path": "reviews/archive/RE-C194/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C194/task-plan-r2.md",
+      "sha256": "218420ece7306cd222705d5ae0b9d13b702fbb343a0e3575fece38e6fa742f1d"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C194/iteration-reports.md",
+      "sha256": "2e6b7966334528bc3a14ddcfb45199a7217ff12ffcd22659ddb59af0f0e1830f"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C194/closure.json",
+      "sha256": "8b80954bb65460ba21c66cccca793136268053cec8e8e1c4d2607abfbf164440"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C194/reporter-inputs.json",
+  "reporter_inputs_sha256": "083e951f000b33d9289b90803f574216dd1fa4aacb537eaf0dd86232566af1a0",
+  "reviewer_verification_path": "reviews/archive/RE-C194/reviewer-verification-r2.json",
+  "preservation_verification_path": "reviews/archive/RE-C194/preservation-verification-r2.json",
+  "preservation_verification_sha256": "678c0b0c25d1b5f9c25a7bc80123b679904376668317655d9232bce7084a72ad",
+  "successor": {
+    "cycle_id": "RE-C195",
+    "revision": 1,
+    "status": "active",
+    "type": "source-bound conversation presentation lifetime across packaged travel",
+    "global_milestone": "G4",
+    "baseline_iteration": 1912,
+    "review_baseline": 1912,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C194-r2.md"
+  },
+  "parent_gate": "Independently verify bridge role/identity/success/actual usage/nonempty result. Append precise1912 owner/full-preservation/configured-save-join correction without begin or rewriting canonical reports; preserve Iteration1912/both starts and sole compact NEXT. Run verify-transition and activate, NOT revise. Dispatch one C194 reporter after activation with fresh parent-sampled recorded_utc; verify and acknowledge before1913. No filler1913, no C194 extension or retroactive acceptance. Desktop terminal pause/mode/STOP/owner/roles unchanged."
+}

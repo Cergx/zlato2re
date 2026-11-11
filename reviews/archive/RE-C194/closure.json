@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C194",
+  "final_revision": 2,
+  "recorded_utc": "2026-11-11T13:44:28.296747+00:00",
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "outcome": "Exact packaged explicit-source edge selection and bounded ordinary continuation supported; real post-entry-reader fault with exact restoration and identical next-command retry supported. Full original model/receiver/source/file preservation and structural/configured-save attribution remain incomplete.1912 owner532 claim contradicted by raw null owner and unavailable inventory;1911 owner evidence remains independently valid.",
+  "baseline_iteration": 1910,
+  "review_baseline": 1911,
+  "review_budget": 1,
+  "iteration_range": [
+    1911,
+    1912
+  ],
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    1911,
+    1912
+  ],
+  "counted_iterations": 2,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1912
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "durable_starts": [
+    {
+      "iteration": 1911,
+      "iteration_id": "Iteration1911",
+      "cycle_id": "RE-C194",
+      "started_utc": "2026-11-11T11:20:25.542583+00:00"
+    },
+    {
+      "iteration": 1912,
+      "iteration_id": "Iteration1912",
+      "cycle_id": "RE-C194",
+      "started_utc": "2026-11-11T13:02:55.814465+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1911,
+      "iteration_id": "Iteration1911",
+      "cycle_id": "RE-C194",
+      "outcome": "completed",
+      "body_sha256": "bb5f83003b846d45622a199daea5ff4a59aa81a1b8f106fa41a59fb9261d31f3"
+    },
+    {
+      "iteration": 1912,
+      "iteration_id": "Iteration1912",
+      "cycle_id": "RE-C194",
+      "outcome": "completed",
+      "body_sha256": "4eb8b90ddc0e293bdae4f8c0937ea43a197998d4f80180b67ae857819167ae81"
+    }
+  ],
+  "review_path": "reviews/review-RE-C194-r2.md",
+  "review_sha256": "0a60b4657c4aa34b242fabadd764ed0c3664ca8756a451c632a8a0f9df0e0881",
+  "reviewer_verification_path": "reviews/archive/RE-C194/reviewer-verification-r2.json",
+  "reviewer_verification_sha256": "c847527d51d49d9f4f7b9ae96f6cd6928bb3108f538d8897b0050013e5976c66",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C194/task-plan-r2.md",
+      "sha256": "218420ece7306cd222705d5ae0b9d13b702fbb343a0e3575fece38e6fa742f1d"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C194/iteration-reports.md",
+      "sha256": "2e6b7966334528bc3a14ddcfb45199a7217ff12ffcd22659ddb59af0f0e1830f"
+    }
+  ],
+  "previous_revision_disposition": "reviews/archive/RE-C194/revision1-closure.json",
+  "original_acceptance": {
+    "1": "supported exercised packaged route, reusing retained 1911 audit",
+    "2": "supported exercised PORT_ONLY continuation across 1911 and 1912; item532 present only in 1911",
+    "3": "partial: real prepared-entry fault/retry supported, full preservation unobserved",
+    "4": "partial: independent25 pins and two structural controls supported; actual-save consumption, full nested guards and source contents not established"
+  },
+  "required_factual_corrections": [
+    "1912 evidence/report/STATE claim item532/1 retained: actually hero_owner_items is null at every boundary and final inventory says unavailable; route7628/7632 earns no owner. Retained1911 inventory remains valid independently.",
+    "1912 full model/receiver/source/path/save preservation claim must narrow to22 model summary fields,6 source-path/count values,one slot1 file and one callable binding.",
+    "Effective save resolver is reconstructed, not joined to an observed save read; complete structural safety is not proven by two specific malformed controls."
+  ],
+  "successor": {
+    "cycle_id": "RE-C195",
+    "revision": 1,
+    "type": "retire source-bound conversation presentation on successful travel; preserve it on refusal",
+    "global_milestone": "G4",
+    "baseline_iteration": 1912,
+    "review_baseline": 1912,
+    "N": 3,
+    "next_iteration": 1913,
+    "review_after_iteration": 1915
+  },
+  "fixed_limits": "PORT_ONLY; no native trigger/contact/spawn/quest/Journal/world/ending acceptance, no retrospective prior partial acceptance, no optimization baseline. Desktop terminally paused; mode/STOP/owner/roles unchanged. Parent alone aligns STATE/status, verifies/activates and obtains one verified C194 reporter before1913."
+}

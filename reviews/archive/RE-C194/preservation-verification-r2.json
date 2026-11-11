@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-11-11T13:49:55.560813+00:00",
+  "cycle_id": "RE-C194",
+  "final_revision": 2,
+  "decision": "close_partial",
+  "archives_verbatim": true,
+  "final_plan_bytes": 10875,
+  "final_reports_bytes": 5234,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C194/task-plan-r2.md",
+      "sha256": "218420ece7306cd222705d5ae0b9d13b702fbb343a0e3575fece38e6fa742f1d"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C194/iteration-reports.md",
+      "sha256": "2e6b7966334528bc3a14ddcfb45199a7217ff12ffcd22659ddb59af0f0e1830f"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C194/closure.json",
+      "sha256": "8b80954bb65460ba21c66cccca793136268053cec8e8e1c4d2607abfbf164440"
+    }
+  ],
+  "all_started_and_reported_ids": [
+    1911,
+    1912
+  ],
+  "all_outcomes": [
+    "completed",
+    "completed"
+  ],
+  "actual_iteration_range": [
+    1911,
+    1912
+  ],
+  "history_old_sha256": "5d806eaf6bf32c495187cc273c8531e2a23ef3daaf5b67aa0f4491e74677afd2",
+  "history_old_bytes": 815194,
+  "history_preserved_as_exact_suffix": true,
+  "canonical_six_artifacts_unchanged": true,
+  "canonical_hashes": {
+    "child.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "child.out": "c488f1b59af5b9bc9e906380e688773326b6edee7d94809bdfeaafdc37b9b3e9",
+    "manifest.json": "234f5d7142cd8a9cf03a1f639acea2270b591ec934abe39a9787bf4c5d2b8835",
+    "observations.jsonl": "90c6308221869b55d57d8ec16312ededd2c4dfde7af44b97f8a37ce331b20e65",
+    "stdin.txt": "f355736864ca4a1dc9f8b042390b7f780e294e15e7268b2c934e3de0cb6bd0b9",
+    "verify.json": "b8b867bfe201da8ba621dd0b1b946676a3c89ac65690995909174afa7de4d902"
+  },
+  "successor_plan": {
+    "cycle_id": "RE-C195",
+    "revision": 1,
+    "status": "active",
+    "type": "source-bound conversation presentation lifetime across packaged travel",
+    "global_milestone": "G4",
+    "baseline_iteration": 1912,
+    "review_baseline": 1912,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C194-r2.md"
+  },
+  "new_reports_metadata": {
+    "cycle_id": "RE-C195",
+    "revision": 1,
+    "review_baseline": 1912,
+    "N": 3
+  },
+  "new_reports_empty_of_starts_and_reports": true,
+  "owner_file_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "c4f12829b5c97a4f00e0a39ba275827bc211d456b0ce9f7c8cfe60f203bd175d",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "1193229cc7bcf04e5117a9d41232c916b7d9911aebb9b281600651d501adba7e",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "85df509912b3f41a558ef38580134171d347adb30d126eed0cf790623de2a936",
+    "AUTONOMOUS_RE_REPORTS.md": "b7a7ab97ed52ea6e8e8cb587cea102f5d997cd0bc004449a2f6ae9de649bcfe4",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "016d61c4cdc681ad8be11e1dba0a81eda39b988924c67f66b1a576b9e1a68425",
+    "reviews/review-RE-C194-r2.md": "0a60b4657c4aa34b242fabadd764ed0c3664ca8756a451c632a8a0f9df0e0881",
+    "reviews/archive/RE-C194/reporter-inputs.json": "083e951f000b33d9289b90803f574216dd1fa4aacb537eaf0dd86232566af1a0",
+    "reviews/archive/RE-C194/reviewer-verification-r2.json": "c847527d51d49d9f4f7b9ae96f6cd6928bb3108f538d8897b0050013e5976c66"
+  },
+  "reset_order": "Final verbatim plan/reports, review, audit, closure and reporter inputs existed and hashes/accounting/successor metadata/history suffix verified before active REPORTS reset. Ready transition receipt written after this record.",
+  "unchanged_ownership_surfaces": [
+    "AGENTS.md",
+    "docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md",
+    "AUTONOMOUS_RE_STATE.md",
+    "AUTONOMOUS_RE_LOOP.md",
+    "RESULTS_RU (reporter-owned surface)",
+    "reviews/workflow-status.json",
+    "runs/opencode-control/STOP",
+    "runs/opencode-control/owner.json",
+    "product/tests/evidence and frozen prior raw runs"
+  ],
+  "not_run": "No child/verifier/mutation/test/build/desktop/research execution or git staging/commit. Workflow status and read-only retained artifact/hash verification only. Parent verifies transition and specialist execution independently."
+}
