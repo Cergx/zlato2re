@@ -102,6 +102,57 @@
     "The test path is a real project-local file containing spaces, not a shell command or quoted argument test.",
     "No checkpoint schema, encryption, native persistence or path traversal behavior is changed; the strict reader still validates the document."
   ],
+  "factual_corrections": [
+    {
+      "kind": "scope_correction",
+      "field": "held_lifecycle.load",
+      "as_recorded": "Load receives exact path and installs saved owner",
+      "actual": "Only the exact resume argument, current checkpoint file digest and discriminating install are supported. The strict reader's builtins.open payload read is not observed, and the actual checkpoint is absent from every boundary file map (those contain only the ten configured saves).",
+      "reason": "C197 r1 review criteria1/4."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "held_lifecycle.refusal/recovery",
+      "as_recorded": "verifier5/5 and controls14/14 prove recovery",
+      "actual": "The canonical ordinary run has ZERO refusals, no Load-source fault, no cause restoration and no immediate identical Load retry. Copied-artifact mutations are not live recovery; criterion3 is NOT achieved.",
+      "reason": "C197 r1 review criterion3."
+    },
+    {
+      "kind": "control_diagnostic_correction",
+      "field": "independent_proof.controls",
+      "as_recorded": "14/14 controls exception-free",
+      "actual": "The14 rows are one baseline plus13 mutations. tamper_pin_population has the named population failure AND a downstream KeyError in receiver_source_identities_join; controls.add checks only the selected detail. Nested type guards and manifest/saved/streams/resume nesting are not exhaustive.",
+      "reason": "C197 r1 review criterion4."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "observed_population.receiver_source",
+      "as_recorded": "complete receiver/source observations",
+      "actual": "Pak entry/by_name lists are sorted before hashing in this harness, losing order; publish/allow_journey/callable declarations are absent. The saved-file digest and resume install remain supported.",
+      "reason": "C197 r1 review criterion4."
+    },
+    {
+      "kind": "behavior_correction",
+      "field": "ordinary after-load persistence",
+      "as_recorded": "load clears committed progression",
+      "actual": "After Load, public inspect retains last_reply7632, closed_kind placed_close and retired header generation6, while closed_view still records the discarded L12_Colonel_povtor=1.0 write. This is a distinct owner-Load lifetime defect selected as C198, not a path-parser failure.",
+      "reason": "C197 r1 review actual behavior."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "held_lifecycle.continuation",
+      "as_recorded": "authored continuation after load",
+      "actual": "Open publishes Page7807 and dismiss closes it; no post-Load offered reply, bare Save or checkpoint boundary-file preservation was exercised.",
+      "reason": "C197 r1 review criterion2."
+    },
+    {
+      "kind": "accounting_correction",
+      "field": "iteration_report header",
+      "as_recorded": "RE-C197 r1/G5/N1",
+      "actual": "The authoritative plan is r1/N3; N1 was a stale header label.",
+      "reason": "C197 r1 review accounting correction."
+    }
+  ],
   "limits": [
     "Only the l10_1 owner route and the exercised spaced pathname are covered.",
     "The load grammar is the complete remaining pathname with matching outer quotes removed; no generic shell parser or escaping language is claimed.",

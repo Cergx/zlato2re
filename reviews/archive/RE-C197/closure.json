@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C197",
+  "final_revision": 1,
+  "recorded_utc": "2026-11-11T16:22:30.243961+00:00",
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "outcome": "Ordinary spaced-path Load repair and real discriminating owner restore supported PORT_ONLY; original live refusal/retry, checkpoint payload/boundary-file and structural proof criteria incomplete. No proof-only extension.",
+  "baseline_iteration": 1915,
+  "review_baseline": 1915,
+  "review_budget": 3,
+  "iteration_range": [
+    1916,
+    1916
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    1916
+  ],
+  "counted_iterations": 1,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1916
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 9,
+  "durable_starts": [
+    {
+      "iteration": 1916,
+      "iteration_id": "Iteration1916",
+      "cycle_id": "RE-C197",
+      "started_utc": "2026-11-11T15:54:18.264453+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1916,
+      "iteration_id": "Iteration1916",
+      "cycle_id": "RE-C197",
+      "outcome": "completed",
+      "body_sha256": "986e4e7cc7ab80c26c344606c1c4107083857334dcb110301e179744d095a6cf"
+    }
+  ],
+  "review_path": "reviews/review-RE-C197-r1.md",
+  "review_sha256": "aa35e6924e87e961253e8fd744028d9a09543e33271d0603ffee350e9916ff8e",
+  "reviewer_verification_path": "reviews/archive/RE-C197/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "671e92c9626f46d078dcc2330ace0cb5958e3aea23cf1e4b2e493758f4f14256",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C197/task-plan-r1.md",
+      "sha256": "bb6260d4f6941f66cafee2300becae5f6a4bffea69149807131a958f9298e741"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C197/iteration-reports.md",
+      "sha256": "421232e8179e80032b43b9bfe7acd1e1a17fbb9342a2209550f1d93061485e64"
+    }
+  ],
+  "original_acceptance": {
+    "1": "partial: exact spaced pathname and functional restore supported; direct consumed payload join absent",
+    "2": "partial: discriminating restore/public owner/readout/open supported; offered reply, bare Save and checkpoint boundary preservation absent",
+    "3": "not_achieved: no live Load-source fault/refusal/restoration/immediate identical retry and no checkpoint boundary map",
+    "4": "partial: current pins/raw files/supplied semantic controls supported; downstream KeyError/type guards/output spans/payload observation incomplete"
+  },
+  "required_factual_corrections": [
+    "Original criterion3 is not achieved: canonical run has no refusal, Load fault, cause restoration or immediate identical Load retry. Copied-artifact mutations are not live recovery.",
+    "Boundary files contain only ten configured saves; the actual project checkpoint is absent. No checkpoint read_payload bytes event is recorded: pathlib.Path.read_bytes instrumentation misses the strict reader builtins.open edge. Exact resume argument/current file digest plus discriminating install are supported, not direct consumed-payload or every-boundary checkpoint preservation.",
+    "All TWO inspect pairs equal the complete RECORDED state; all24 ten-save maps and26 finite pins join current bytes. publish/allow_journey/callable declarations are omitted; Pak indices are sorted before hashing, losing order.",
+    "14 aggregate controls include1 unchanged baseline and13 mutations. tamper_pin_population has a named population failure AND downstream KeyError in receiver_source_identities_join; controls.add checks only the selected detail. Do not claim every supplied failure exception-free.",
+    "validate_state calls receiver.get before requiring a dict; manifest.saved/streams and resume before/after/outcome nesting are not type-guarded before indexing. Raw stream hashes exist but verifier never validates them or ordered per-command output spans.",
+    "Public post-Load inspect retains last_reply7632, closed_kind placed_close and retired header generation6 although committed becomes empty. Retained closed_view still carries the discarded L12_Colonel_povtor=1.0 write. This is a distinct owner-Load lifetime defect, not evidence that path parsing failed.",
+    "Canonical post-Load continuation opens Page7807 then dismisses; no offered reply is selected. Bare Save after Load and malformed quoted-path behavior are not exercised here. New regression covers quoted/unquoted spaced Load but no post-Load authored reply.",
+    "Iteration1916 canonical report says N1; authoritative final plan is r1/N3. Preserve its body verbatim and correct accounting only in factual narrative."
+  ],
+  "successor": {
+    "cycle_id": "RE-C198",
+    "revision": 1,
+    "status": "active",
+    "type": "owner checkpoint Load retires discarded dialogue receipt",
+    "global_milestone": "G5",
+    "baseline_iteration": 1916,
+    "review_baseline": 1916,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C197-r1.md"
+  },
+  "fixed_limits": "PORT_ONLY; no native save-slot/world/actor/quest/ending claim. Desktop terminally paused. Mode/STOP/pause/owner/roles unchanged; parent alone verifies/activates and obtains acknowledged C197 reporter before1917."
+}

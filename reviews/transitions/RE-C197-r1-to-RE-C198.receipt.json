@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C197-r1-to-RE-C198",
+  "closed_cycle": "RE-C197",
+  "next_cycle": "RE-C198",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C197-r1.md",
+  "review_sha256": "aa35e6924e87e961253e8fd744028d9a09543e33271d0603ffee350e9916ff8e",
+  "next_plan_sha256": "5577005b3c201a4be76bc4e9456746b022396eeb6b8ad75cd70ab57abcf0a6a7",
+  "global_plan_sha256": "3def5bef7fe35801e640c04350211821d4a39cc4ae46c15f2a799eb63454dffa",
+  "user_actions_sha256": "32dae781a89213490ca3eee5d5246702db7f059f39cc5d635ec6a56291ebcbda",
+  "reports_sha256": "c4cdcda77261b0ba1c5e80a325d3b8a1277a03613e5c17addcb0a04f0e2ce286",
+  "closure_path": "reviews/archive/RE-C197/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C197/task-plan-r1.md",
+      "sha256": "bb6260d4f6941f66cafee2300becae5f6a4bffea69149807131a958f9298e741"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C197/iteration-reports.md",
+      "sha256": "421232e8179e80032b43b9bfe7acd1e1a17fbb9342a2209550f1d93061485e64"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C197/closure.json",
+      "sha256": "5e1ed3aa93753b8e23b7c5fcdfccf6bd88bb8301bf69cfbaa50a83a337f7e782"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C197/reporter-inputs.json",
+  "reporter_inputs_sha256": "e3a6079145176128d3cbbf612c4cd96fac7a17a1e98e6329c60429e01dd54a83",
+  "reviewer_verification_path": "reviews/archive/RE-C197/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "671e92c9626f46d078dcc2330ace0cb5958e3aea23cf1e4b2e493758f4f14256",
+  "preservation_verification_path": "reviews/archive/RE-C197/preservation-verification-r1.json",
+  "preservation_verification_sha256": "ea165904c10b93e523ea2577de862fa40551c58e94ac57208861edfefff71ad4",
+  "successor": {
+    "cycle_id": "RE-C198",
+    "revision": 1,
+    "status": "active",
+    "type": "owner checkpoint Load retires discarded dialogue receipt",
+    "global_milestone": "G5",
+    "baseline_iteration": 1916,
+    "review_baseline": 1916,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C197-r1.md"
+  },
+  "parent_gate": "Independently verify bridge role/identity/success/actual usage/nonempty result; verify-transition, align compact factual STATE/NEXT to C198 r1/G5/N3 baseline/review1916 cycle0/10 next1917/review by1919; preserve1916 COMPLETED and append explicit scope corrections without begin/canonical rewrite; activate NOT revise; dispatch ONE C197 reporter with fresh parent-clock recorded_utc, verify/acknowledge before1917. Desktop terminal pause/mode/STOP/owner/roles unchanged."
+}

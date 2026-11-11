@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "scope": "Read-only retained-artifact review; no product, control, test or game execution",
+  "canonical_manifest_sha256": "8b194e2263eb2203c4ac90fe41161c9f6025907aecbacfa9fb00437425fb869e",
+  "canonical_observations_sha256": "a8901164f3f2978aeda2ddb47a4428ac95566965b2d9078e937a20fc35fdd266",
+  "actual_pid": 7304,
+  "exit": 0,
+  "commands": [
+    "7629",
+    "dismiss",
+    "save \"C:\\re\\zlato2re\\runs\\iteration1916-c197\\roundtrip checkpoint with spaces.sav\"",
+    "open",
+    "7628",
+    "7632",
+    "inspect",
+    "load \"C:\\re\\zlato2re\\runs\\iteration1916-c197\\roundtrip checkpoint with spaces.sav\"",
+    "inspect",
+    "open",
+    "dismiss",
+    "quit"
+  ],
+  "event_counts": {
+    "child_startup": 1,
+    "save_read": 344,
+    "command_boundary": 12,
+    "resume_call": 1
+  },
+  "all_two_inspect_pairs_equal": {
+    "7": true,
+    "9": true
+  },
+  "all_24_ten_save_maps_join_current_bytes": true,
+  "checkpoint_in_boundary_file_maps": false,
+  "checkpoint_read_events": 0,
+  "current_pin_count": 26,
+  "all_current_pins_equal": true,
+  "raw_stream_joins": {
+    "stdin.txt": {
+      "bytes_equal": true,
+      "sha_equal": true
+    },
+    "stdout.txt": {
+      "bytes_equal": true,
+      "sha_equal": true
+    },
+    "stderr.txt": {
+      "bytes_equal": true,
+      "sha_equal": true
+    }
+  },
+  "all_control_failures": {
+    "baseline_unmodified_copy": [],
+    "malformed_nested_state": [
+      {
+        "check": "artifact_structure_and_digests_are_guarded",
+        "passed": false,
+        "detail": "boundary 5 after.model is not a dict"
+      }
+    ],
+    "omitted_receiver_role": [
+      {
+        "check": "artifact_structure_and_digests_are_guarded",
+        "passed": false,
+        "detail": "boundary 5 after receiver roles"
+      }
+    ],
+    "same_size_duplicate_index": [
+      {
+        "check": "artifact_structure_and_digests_are_guarded",
+        "passed": false,
+        "detail": "boundary index population [1, 2, 3, 4, 4, 6, 7, 8, 9, 10, 11, 12]"
+      }
+    ],
+    "tamper_continuation": [
+      {
+        "check": "ordinary_output_and_authored_continuation",
+        "passed": false,
+        "detail": "authored continuation page not published"
+      }
+    ],
+    "tamper_inspect_change": [
+      {
+        "check": "ordinary_output_and_authored_continuation",
+        "passed": false,
+        "detail": "inspect 7 changed state"
+      }
+    ],
+    "tamper_loaded_state": [
+      {
+        "check": "ordinary_output_and_authored_continuation",
+        "passed": false,
+        "detail": "load did not restore saved progression"
+      }
+    ],
+    "tamper_owner_items": [
+      {
+        "check": "spaced_checkpoint_save_load_roundtrip",
+        "passed": false,
+        "detail": "owner items not preserved across load"
+      }
+    ],
+    "tamper_pin_population": [
+      {
+        "check": "independent_pin_population_and_effective_resolver_joins",
+        "passed": false,
+        "detail": "pin population differs: {'C:\\\\re\\\\zlato2game\\\\Data\\\\items.pak'}"
+      },
+      {
+        "check": "receiver_source_identities_join",
+        "passed": false,
+        "detail": "KeyError: 'C:\\\\re\\\\zlato2game\\\\Data\\\\items.pak'"
+      }
+    ],
+    "tamper_resume_committed": [
+      {
+        "check": "spaced_checkpoint_save_load_roundtrip",
+        "passed": false,
+        "detail": "post-load committed {'L12_Colonel_povtor': 1.0}"
+      }
+    ],
+    "tamper_resume_outcome": [
+      {
+        "check": "spaced_checkpoint_save_load_roundtrip",
+        "passed": false,
+        "detail": "resume returned unexpected overrides"
+      }
+    ],
+    "tamper_resume_path": [
+      {
+        "check": "spaced_checkpoint_save_load_roundtrip",
+        "passed": false,
+        "detail": "resume path was not exact saved path"
+      }
+    ],
+    "tamper_saved_digest": [
+      {
+        "check": "spaced_checkpoint_save_load_roundtrip",
+        "passed": false,
+        "detail": "saved checkpoint digest"
+      }
+    ],
+    "tamper_save_read_root": [
+      {
+        "check": "independent_pin_population_and_effective_resolver_joins",
+        "passed": false,
+        "detail": "save read outside authoritative root"
+      }
+    ]
+  },
+  "downstream_control_exceptions": {
+    "tamper_pin_population": [
+      {
+        "check": "independent_pin_population_and_effective_resolver_joins",
+        "passed": false,
+        "detail": "pin population differs: {'C:\\\\re\\\\zlato2game\\\\Data\\\\items.pak'}"
+      },
+      {
+        "check": "receiver_source_identities_join",
+        "passed": false,
+        "detail": "KeyError: 'C:\\\\re\\\\zlato2game\\\\Data\\\\items.pak'"
+      }
+    ]
+  },
+  "public_inspect_after_load": {
+    "committed_overrides": {},
+    "last_reply": 7632,
+    "closed_kind": "placed_close",
+    "delivery": {
+      "generation": 6,
+      "active": false
+    },
+    "retired_header": "060000000000000000000000"
+  },
+  "discarded_closed_receipt_survives_load": true,
+  "saved_checkpoint": {
+    "path": "C:\\re\\zlato2re\\runs\\iteration1916-c197\\roundtrip checkpoint with spaces.sav",
+    "present": true,
+    "bytes": 1583,
+    "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d"
+  },
+  "starts": [
+    {
+      "iteration": 1916,
+      "iteration_id": "Iteration1916",
+      "cycle_id": "RE-C197",
+      "started_utc": "2026-11-11T15:54:18.264453+00:00"
+    }
+  ],
+  "reports": [
+    {
+      "iteration": 1916,
+      "iteration_id": "Iteration1916",
+      "cycle_id": "RE-C197",
+      "outcome": "completed",
+      "body_sha256": "986e4e7cc7ab80c26c344606c1c4107083857334dcb110301e179744d095a6cf"
+    }
+  ]
+}

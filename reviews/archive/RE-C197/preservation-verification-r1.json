@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "scope": "Strategist owner artifacts only; no product/tests/game/control execution",
+  "verbatim_plan": {
+    "path": "reviews/archive/RE-C197/task-plan-r1.md",
+    "sha256": "bb6260d4f6941f66cafee2300becae5f6a4bffea69149807131a958f9298e741",
+    "verified": true
+  },
+  "verbatim_reports": {
+    "path": "reviews/archive/RE-C197/iteration-reports.md",
+    "sha256": "421232e8179e80032b43b9bfe7acd1e1a17fbb9342a2209550f1d93061485e64",
+    "verified": true
+  },
+  "global_preimage": {
+    "path": "reviews/archive/RE-C197/global-plan-before-close.md",
+    "sha256": "dcebf071587dcfbfed4f6631dc31493f14525dc7d0f5775a96997b6741b807b9",
+    "verified": true
+  },
+  "history_prior_bytes_preserved": true,
+  "history_prior_sha256": "e8629384c0d483f09a2b73922d2ed6b9286087159ffc3735af9c85b1726dd598",
+  "global_untouched_neighbor_blocks_preserved": true,
+  "starts_preserved": [
+    1916
+  ],
+  "reports_preserved": [
+    1916
+  ],
+  "successor": {
+    "cycle_id": "RE-C198",
+    "revision": 1,
+    "status": "active",
+    "type": "owner checkpoint Load retires discarded dialogue receipt",
+    "global_milestone": "G5",
+    "baseline_iteration": 1916,
+    "review_baseline": 1916,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C197-r1.md"
+  },
+  "protected_surfaces_unchanged": "STATE/LOOP/status/RESULTS_RU/product/tests/evidence not written by reviewer",
+  "closure_sha256": "5e1ed3aa93753b8e23b7c5fcdfccf6bd88bb8301bf69cfbaa50a83a337f7e782",
+  "review_sha256": "aa35e6924e87e961253e8fd744028d9a09543e33271d0603ffee350e9916ff8e",
+  "ready_receipt_must_be_last": true
+}
