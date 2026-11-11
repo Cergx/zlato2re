@@ -73,6 +73,36 @@
     },
     "tests": {"placed_terminal": "185/185 OK in 531.430s."}
   },
+  "factual_corrections": [
+    {
+      "kind": "scope_correction",
+      "field": "artifacts.verifier",
+      "as_recorded": "verifier7/7 and controls16/16 establish criterion4",
+      "actual": "Criterion4 remains PARTIAL. validate_state only partly guards nested policy/party/view/preview/identity/entry/delivery/receiver descriptors; pre-run state is indexed without that validation; manifest/span/fault/document nested types and prerequisite chains are incomplete; file validation accepts a writer-A.json suffix rather than exact checkpoint pathname; source indices/resource/session/evaluation joins are incomplete; pins omit active party.py/placed_dialogue.py; no retained equality predicate covers the five read-only commands or all adjacency joins; successful Load payload-consumption events are absent; controls.add checks only expected-detail exceptions.",
+      "reason": "C204 r1 review criterion4."
+    },
+    {
+      "kind": "correction",
+      "field": "main ordinals",
+      "as_recorded": "main choose values hardcoded",
+      "actual": "Production-main choices are output-derived through ordinal_for from the immediately preceding actual Choices output: choose3/choose1/choose1 resolve4391/4443/568. The authored target keys are fixed as with the writer. The unused run_main helper is obsolete and not executed.",
+      "reason": "C204 r1 review correction."
+    },
+    {
+      "kind": "label_correction",
+      "field": "child docstring",
+      "as_recorded": "C202 child docstring",
+      "actual": "The child docstring still says C202; actual environment/manifest/canonical identities are C204/1923. Preserve artifacts, correct narration only.",
+      "reason": "C204 r1 review corrections."
+    },
+    {
+      "kind": "report_correction",
+      "field": "iteration-report budget",
+      "as_recorded": "N1",
+      "actual": "Final archived r1 plan budget is N4; preserve report bytes and correct narration separately.",
+      "reason": "C204 r1 archived plan."
+    }
+  ],
   "self_corrections": [
     "Durable begin 2026-11-11T20:56:53Z preceded product edits; the plan had been read before begin.",
     "The writer/load-reader child is an observing ordinary session loop; production main is exercised separately through placed_terminal.main with a passive run wrapper that forwards actual argv/results."

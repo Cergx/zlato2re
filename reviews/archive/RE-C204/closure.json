@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C204",
+  "final_revision": 1,
+  "recorded_utc": "2026-11-11T21:29:52.147321+00:00",
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "outcome": "Joint earned scalar/order return, code0 strict persistence, distinguishing Load and actual-main continued order change supported; original4 incomplete. Select changed-order joint re-save/play, not proof-only finalization.",
+  "baseline_iteration": 1922,
+  "review_baseline": 1922,
+  "review_budget": 4,
+  "iteration_range": [
+    1923,
+    1923
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    1923
+  ],
+  "counted_iterations": 1,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1923
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 9,
+  "durable_starts": [
+    {
+      "iteration": 1923,
+      "iteration_id": "Iteration1923",
+      "cycle_id": "RE-C204",
+      "started_utc": "2026-11-11T20:56:53.697187+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1923,
+      "iteration_id": "Iteration1923",
+      "cycle_id": "RE-C204",
+      "outcome": "completed",
+      "body_sha256": "2d9fbf8d8506810039843beebd6e58b17b2c45408f7eca77eccdca50887bc8c9"
+    }
+  ],
+  "review_path": "reviews/review-RE-C204-r1.md",
+  "review_sha256": "967a8a6d52c4190260074b9ce9b2dfa69142676a9ca50a5dc226575071eedb9f",
+  "reviewer_verification_path": "reviews/archive/RE-C204/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "fbf07c96e662213273e1ca042c8d269c84102e6e3d390ee83bbe87d141cbbc52",
+  "archives": [
+    {
+      "path": "reviews/archive/RE-C204/task-plan-r1.md",
+      "sha256": "6bb65f303b8278b071507a8d878c4488a51a377e6449ba30eeea5af29ea7dfab",
+      "kind": "task_plan"
+    },
+    {
+      "path": "reviews/archive/RE-C204/iteration-reports.md",
+      "sha256": "3c29ff25fa7bace42abed88690bc0ede594416dfe70dd7cf27b60a844dd41745",
+      "kind": "reports"
+    }
+  ],
+  "original_acceptance": {
+    "1": "supported: actual earned joint route and returned population",
+    "2": "supported: exact code0/flag1 joint strict persistence and actual-main resume/changed order",
+    "3": "supported at measured finite recorded boundary: seven exact read/refusal pairs and two reached immediate retries; unobserved dimensions named",
+    "4": "partial: nested/finite identity/exact path/source/retained read and adjacency predicates incomplete"
+  },
+  "required_factual_corrections": [
+    "Iteration1923 remains COMPLETED; C204 closes PARTIAL, acceptance_met:false, project_complete:false. Original1–3 supported at measured finite PORT_ONLY scope;4 incomplete.",
+    "ONE start1923 preserved at1/10; finalr1/G4/N4, final interval1/4; canonical report N1 stale. Begin20:56:53.697187Z preceded product changes per supplied evidence.",
+    "New schema11 joint returned code0/flag1+scalar3 state, A1470 bytes SHA b372bd554a53442ec2a2b491fb420fde0719011f9ef0b474262a7561c2ee1f2f; writer16256/29, decode-reader25644/10, actual main7912/4, all exit0.",
+    "Independent audit joins43 physical spans,28 current stable pins/process,86 exact11-file maps,ALL SEVEN read/refusal pairs and40 adjacency joins across26 model keys. Sources alias receivers; evaluator/session/text/person caches and arbitrary callable state unobserved.",
+    "ALL16 actual control result lists inspected=1 baseline+15 mutations, zero downstream structural exceptions. Malformed A expected JSONDecodeError is not a structural harness crash. Retained writer stream/state/gating and two fault-pair assertions improved.",
+    "Original4 incomplete: partial nested/pre-run/manifest/span/event/document guards, suffix-only checkpoint validation, source/resource/session/evaluation joins incomplete, active party.py/placed_dialogue.py omitted from28 declared pins; no all-five-read/all-adjacency equality predicates or direct successful Load payload events.",
+    "Correction: actual pinned driver.main506–507 parses EACH main ordinal from immediately preceding actual output; authored target keys fixed, ordinals not hardcoded. Canonical choose3/1/1 resolves4391/4443/568. Evidence/assignment hardcoded-main limit stale; preserve raw files.",
+    "Code1 joint Save is deliberately unsupported/tested refusal, not a C204 regression or failed requirement. All three actual itineraries end with code1/scalar3; C205 adds persistence/replay for that newly required changed state, not old proof finalization.",
+    "PORT_ONLY; no native party AI/world/save/commerce/ending. Reported7/7 verifier,16/16 controls,185/185 tests supplementary; reviewer ran none. Optimization UNMEASURED."
+  ],
+  "successor": {
+    "cycle_id": "RE-C205",
+    "revision": 1,
+    "status": "active",
+    "type": "joint resumed order-change persistence and playable branch replay",
+    "global_milestone": "G5",
+    "baseline_iteration": 1923,
+    "review_baseline": 1923,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C204-r1.md"
+  },
+  "fixed_limits": "BACKGROUND ONLY; desktop terminally paused; mode/STOP/pause/owner/roles/standing authorization unchanged. Parent verifies/activates and acknowledges ONE C204 reporter before1924."
+}

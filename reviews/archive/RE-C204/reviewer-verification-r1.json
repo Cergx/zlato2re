@@ -1,0 +1,1238 @@
+{
+  "kind": "read_only_artifact_audit",
+  "product_executed": false,
+  "verifier_controls_tests_executed": false,
+  "processes": {
+    "writer": {
+      "pid": 16256,
+      "exit": 0,
+      "commands": 29,
+      "stdout_bytes": 24135,
+      "stdin_bytes": 413,
+      "stderr_bytes": 0,
+      "pins": 28,
+      "pins_current": true,
+      "all_spans_join": true,
+      "file_maps": 58,
+      "file_population_exact": true,
+      "model_keys": [
+        "allow_journey",
+        "area_key",
+        "checkpoint_path",
+        "closed_view",
+        "committed",
+        "delivery",
+        "entry_point",
+        "hero_owner_items",
+        "invocation_identity",
+        "last_clear_header",
+        "last_reply",
+        "level",
+        "party",
+        "party_result",
+        "policy_result",
+        "policy_state",
+        "presentation",
+        "publish_callable",
+        "published",
+        "quest_requests",
+        "resumed",
+        "script_owners",
+        "seed",
+        "target",
+        "trade_preview",
+        "view"
+      ],
+      "adjacency": [
+        {
+          "from": 1,
+          "to": 2,
+          "equal": true
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "equal": true
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "equal": true
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "equal": true
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "equal": true
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "equal": true
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "equal": true
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "equal": true
+        },
+        {
+          "from": 9,
+          "to": 10,
+          "equal": true
+        },
+        {
+          "from": 10,
+          "to": 11,
+          "equal": true
+        },
+        {
+          "from": 11,
+          "to": 12,
+          "equal": true
+        },
+        {
+          "from": 12,
+          "to": 13,
+          "equal": true
+        },
+        {
+          "from": 13,
+          "to": 14,
+          "equal": true
+        },
+        {
+          "from": 14,
+          "to": 15,
+          "equal": true
+        },
+        {
+          "from": 15,
+          "to": 16,
+          "equal": true
+        },
+        {
+          "from": 16,
+          "to": 17,
+          "equal": true
+        },
+        {
+          "from": 17,
+          "to": 18,
+          "equal": true
+        },
+        {
+          "from": 18,
+          "to": 19,
+          "equal": true
+        },
+        {
+          "from": 19,
+          "to": 20,
+          "equal": true
+        },
+        {
+          "from": 20,
+          "to": 21,
+          "equal": true
+        },
+        {
+          "from": 21,
+          "to": 22,
+          "equal": true
+        },
+        {
+          "from": 22,
+          "to": 23,
+          "equal": true
+        },
+        {
+          "from": 23,
+          "to": 24,
+          "equal": true
+        },
+        {
+          "from": 24,
+          "to": 25,
+          "equal": true
+        },
+        {
+          "from": 25,
+          "to": 26,
+          "equal": true
+        },
+        {
+          "from": 26,
+          "to": 27,
+          "equal": true
+        },
+        {
+          "from": 27,
+          "to": 28,
+          "equal": true
+        },
+        {
+          "from": 28,
+          "to": 29,
+          "equal": true
+        }
+      ],
+      "read_refusal_pairs": [
+        {
+          "seq": 4,
+          "command": "speakers",
+          "equal": true
+        },
+        {
+          "seq": 8,
+          "command": "exits",
+          "equal": true
+        },
+        {
+          "seq": 10,
+          "command": "speakers",
+          "equal": true
+        },
+        {
+          "seq": 13,
+          "command": "exits",
+          "equal": true
+        },
+        {
+          "seq": 15,
+          "command": "speakers",
+          "equal": true
+        },
+        {
+          "seq": 18,
+          "command": "save",
+          "equal": true
+        }
+      ],
+      "offered_choices": [
+        {
+          "name": "order_menu",
+          "ordinal": 3,
+          "reply": 4391
+        },
+        {
+          "name": "order_policy",
+          "ordinal": 2,
+          "reply": 4462
+        },
+        {
+          "name": "order_close",
+          "ordinal": 1,
+          "reply": 568
+        },
+        {
+          "name": "scalar_choice",
+          "ordinal": 1,
+          "reply": 13763
+        },
+        {
+          "name": "scalar_close",
+          "ordinal": 1,
+          "reply": 13766
+        },
+        {
+          "name": "p55_close",
+          "ordinal": 1,
+          "reply": 4293
+        },
+        {
+          "name": "change_menu",
+          "ordinal": 3,
+          "reply": 4391
+        },
+        {
+          "name": "change_order",
+          "ordinal": 1,
+          "reply": 4443
+        },
+        {
+          "name": "change_close",
+          "ordinal": 1,
+          "reply": 568
+        },
+        {
+          "name": "loaded_menu",
+          "ordinal": 3,
+          "reply": 4391
+        },
+        {
+          "name": "loaded_change",
+          "ordinal": 1,
+          "reply": 4443
+        },
+        {
+          "name": "loaded_close",
+          "ordinal": 1,
+          "reply": 568
+        }
+      ]
+    },
+    "load_reader": {
+      "pid": 25644,
+      "exit": 0,
+      "commands": 10,
+      "stdout_bytes": 7764,
+      "stdin_bytes": 200,
+      "stderr_bytes": 0,
+      "pins": 28,
+      "pins_current": true,
+      "all_spans_join": true,
+      "file_maps": 20,
+      "file_population_exact": true,
+      "model_keys": [
+        "allow_journey",
+        "area_key",
+        "checkpoint_path",
+        "closed_view",
+        "committed",
+        "delivery",
+        "entry_point",
+        "hero_owner_items",
+        "invocation_identity",
+        "last_clear_header",
+        "last_reply",
+        "level",
+        "party",
+        "party_result",
+        "policy_result",
+        "policy_state",
+        "presentation",
+        "publish_callable",
+        "published",
+        "quest_requests",
+        "resumed",
+        "script_owners",
+        "seed",
+        "target",
+        "trade_preview",
+        "view"
+      ],
+      "adjacency": [
+        {
+          "from": 1,
+          "to": 2,
+          "equal": true
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "equal": true
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "equal": true
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "equal": true
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "equal": true
+        },
+        {
+          "from": 6,
+          "to": 7,
+          "equal": true
+        },
+        {
+          "from": 7,
+          "to": 8,
+          "equal": true
+        },
+        {
+          "from": 8,
+          "to": 9,
+          "equal": true
+        },
+        {
+          "from": 9,
+          "to": 10,
+          "equal": true
+        }
+      ],
+      "read_refusal_pairs": [
+        {
+          "seq": 4,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1923-c204\\canonical\\writer-A.json",
+          "equal": true
+        }
+      ],
+      "offered_choices": [
+        {
+          "name": "menu_before_fault",
+          "ordinal": 3,
+          "reply": 4391
+        },
+        {
+          "name": "policy_before_fault",
+          "ordinal": 1,
+          "reply": 4443
+        },
+        {
+          "name": "close_before_fault",
+          "ordinal": 1,
+          "reply": 568
+        },
+        {
+          "name": "loaded_menu",
+          "ordinal": 3,
+          "reply": 4391
+        },
+        {
+          "name": "loaded_change",
+          "ordinal": 1,
+          "reply": 4443
+        },
+        {
+          "name": "loaded_close",
+          "ordinal": 1,
+          "reply": 568
+        }
+      ]
+    },
+    "implicit": {
+      "pid": 7912,
+      "exit": 0,
+      "commands": 4,
+      "stdout_bytes": 6628,
+      "stdin_bytes": 32,
+      "stderr_bytes": 0,
+      "pins": 28,
+      "pins_current": true,
+      "all_spans_join": true,
+      "file_maps": 8,
+      "file_population_exact": true,
+      "model_keys": [
+        "allow_journey",
+        "area_key",
+        "checkpoint_path",
+        "closed_view",
+        "committed",
+        "delivery",
+        "entry_point",
+        "hero_owner_items",
+        "invocation_identity",
+        "last_clear_header",
+        "last_reply",
+        "level",
+        "party",
+        "party_result",
+        "policy_result",
+        "policy_state",
+        "presentation",
+        "publish_callable",
+        "published",
+        "quest_requests",
+        "resumed",
+        "script_owners",
+        "seed",
+        "target",
+        "trade_preview",
+        "view"
+      ],
+      "adjacency": [
+        {
+          "from": 1,
+          "to": 2,
+          "equal": true
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "equal": true
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "equal": true
+        }
+      ],
+      "read_refusal_pairs": [],
+      "offered_choices": [
+        {
+          "name": "cmd1",
+          "ordinal": 3,
+          "reply": 4391
+        },
+        {
+          "name": "cmd2",
+          "ordinal": 1,
+          "reply": 4443
+        },
+        {
+          "name": "cmd3",
+          "ordinal": 1,
+          "reply": 568
+        }
+      ]
+    }
+  },
+  "control_results": [
+    {
+      "name": "baseline",
+      "passed": 7,
+      "failures": 0,
+      "details": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "physical_stream_offsets_and_digests_join",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "independent_expected_pin_population",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "strict_joint_return_document",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "ordinary_writer_combined_route",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "load_reader_decoder_fault_and_retry",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "production_main_resume_and_order_change",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "tamper_span_offset",
+      "passed": 6,
+      "failures": 1,
+      "details": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "physical_stream_offsets_and_digests_join",
+          "passed": false,
+          "detail": "writer span gap"
+        },
+        {
+          "check": "independent_expected_pin_population",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "strict_joint_return_document",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "ordinary_writer_combined_route",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "load_reader_decoder_fault_and_retry",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "production_main_resume_and_order_change",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "tamper_span_digest",
+      "passed": 6,
+      "failures": 1,
+      "details": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "physical_stream_offsets_and_digests_join",
+          "passed": false,
+          "detail": "writer span"
+        },
+        {
+          "check": "independent_expected_pin_population",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "strict_joint_return_document",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "ordinary_writer_combined_route",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "load_reader_decoder_fault_and_retry",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "production_main_resume_and_order_change",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "tamper_document_party",
+      "passed": 5,
+      "failures": 2,
+      "details": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "physical_stream_offsets_and_digests_join",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "independent_expected_pin_population",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "strict_joint_return_document",
+          "passed": false,
+          "detail": "document party"
+        },
+        {
+          "check": "ordinary_writer_combined_route",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "load_reader_decoder_fault_and_retry",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "production_main_resume_and_order_change",
+          "passed": false,
+          "detail": "A immutable"
+        }
+      ]
+    },
+    {
+      "name": "tamper_document_order",
+      "passed": 5,
+      "failures": 2,
+      "details": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "physical_stream_offsets_and_digests_join",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "independent_expected_pin_population",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "strict_joint_return_document",
+          "passed": false,
+          "detail": "document orders"
+        },
+        {
+          "check": "ordinary_writer_combined_route",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "load_reader_decoder_fault_and_retry",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "production_main_resume_and_order_change",
+          "passed": false,
+          "detail": "A immutable"
+        }
+      ]
+    },
+    {
+      "name": "tamper_writer_order",
+      "passed": 6,
+      "failures": 1,
+      "details": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "physical_stream_offsets_and_digests_join",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "independent_expected_pin_population",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "strict_joint_return_document",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "ordinary_writer_combined_route",
+          "passed": false,
+          "detail": "order code0/flag1"
+        },
+        {
+          "check": "load_reader_decoder_fault_and_retry",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "production_main_resume_and_order_change",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "tamper_writer_old_target",
+      "passed": 6,
+      "failures": 1,
+      "details": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "physical_stream_offsets_and_digests_join",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "independent_expected_pin_population",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "strict_joint_return_document",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "ordinary_writer_combined_route",
+          "passed": false,
+          "detail": "writer fault old target"
+        },
+        {
+          "check": "load_reader_decoder_fault_and_retry",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "production_main_resume_and_order_change",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "tamper_reader_fault_state",
+      "passed": 6,
+      "failures": 1,
+      "details": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "physical_stream_offsets_and_digests_join",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "independent_expected_pin_population",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "strict_joint_return_document",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "ordinary_writer_combined_route",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "load_reader_decoder_fault_and_retry",
+          "passed": false,
+          "detail": "fault changed state"
+        },
+        {
+          "check": "production_main_resume_and_order_change",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "tamper_reader_retry",
+      "passed": 6,
+      "failures": 1,
+      "details": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "physical_stream_offsets_and_digests_join",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "independent_expected_pin_population",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "strict_joint_return_document",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "ordinary_writer_combined_route",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "load_reader_decoder_fault_and_retry",
+          "passed": false,
+          "detail": "retry restored code0"
+        },
+        {
+          "check": "production_main_resume_and_order_change",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "tamper_main_preopen",
+      "passed": 6,
+      "failures": 1,
+      "details": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "physical_stream_offsets_and_digests_join",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "independent_expected_pin_population",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "strict_joint_return_document",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "ordinary_writer_combined_route",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "load_reader_decoder_fault_and_retry",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "production_main_resume_and_order_change",
+          "passed": false,
+          "detail": "main pre-open"
+        }
+      ]
+    },
+    {
+      "name": "tamper_main_order",
+      "passed": 6,
+      "failures": 1,
+      "details": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "physical_stream_offsets_and_digests_join",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "independent_expected_pin_population",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "strict_joint_return_document",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "ordinary_writer_combined_route",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "load_reader_decoder_fault_and_retry",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "production_main_resume_and_order_change",
+          "passed": false,
+          "detail": "main change code1"
+        }
+      ]
+    },
+    {
+      "name": "tamper_pins",
+      "passed": 6,
+      "failures": 1,
+      "details": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "physical_stream_offsets_and_digests_join",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "independent_expected_pin_population",
+          "passed": false,
+          "detail": "writer pin population"
+        },
+        {
+          "check": "strict_joint_return_document",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "ordinary_writer_combined_route",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "load_reader_decoder_fault_and_retry",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "production_main_resume_and_order_change",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "name": "duplicate_index",
+      "passed": 0,
+      "failures": 7,
+      "details": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": false,
+          "detail": "writer seq"
+        },
+        {
+          "check": "physical_stream_offsets_and_digests_join",
+          "passed": false,
+          "detail": "prerequisite artifact structure failed"
+        },
+        {
+          "check": "independent_expected_pin_population",
+          "passed": false,
+          "detail": "prerequisite artifact structure failed"
+        },
+        {
+          "check": "strict_joint_return_document",
+          "passed": false,
+          "detail": "prerequisite artifact structure failed"
+        },
+        {
+          "check": "ordinary_writer_combined_route",
+          "passed": false,
+          "detail": "prerequisite artifact structure failed"
+        },
+        {
+          "check": "load_reader_decoder_fault_and_retry",
+          "passed": false,
+          "detail": "prerequisite artifact structure failed"
+        },
+        {
+          "check": "production_main_resume_and_order_change",
+          "passed": false,
+          "detail": "prerequisite artifact structure failed"
+        }
+      ]
+    },
+    {
+      "name": "missing_nested_key",
+      "passed": 0,
+      "failures": 7,
+      "details": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": false,
+          "detail": "writer b5 after identity"
+        },
+        {
+          "check": "physical_stream_offsets_and_digests_join",
+          "passed": false,
+          "detail": "prerequisite artifact structure failed"
+        },
+        {
+          "check": "independent_expected_pin_population",
+          "passed": false,
+          "detail": "prerequisite artifact structure failed"
+        },
+        {
+          "check": "strict_joint_return_document",
+          "passed": false,
+          "detail": "prerequisite artifact structure failed"
+        },
+        {
+          "check": "ordinary_writer_combined_route",
+          "passed": false,
+          "detail": "prerequisite artifact structure failed"
+        },
+        {
+          "check": "load_reader_decoder_fault_and_retry",
+          "passed": false,
+          "detail": "prerequisite artifact structure failed"
+        },
+        {
+          "check": "production_main_resume_and_order_change",
+          "passed": false,
+          "detail": "prerequisite artifact structure failed"
+        }
+      ]
+    },
+    {
+      "name": "tamper_A",
+      "passed": 5,
+      "failures": 2,
+      "details": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "physical_stream_offsets_and_digests_join",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "independent_expected_pin_population",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "strict_joint_return_document",
+          "passed": false,
+          "detail": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+        },
+        {
+          "check": "ordinary_writer_combined_route",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "load_reader_decoder_fault_and_retry",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "production_main_resume_and_order_change",
+          "passed": false,
+          "detail": "A immutable"
+        }
+      ]
+    },
+    {
+      "name": "tamper_discovery",
+      "passed": 6,
+      "failures": 1,
+      "details": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "physical_stream_offsets_and_digests_join",
+          "passed": false,
+          "detail": "writer span text"
+        },
+        {
+          "check": "independent_expected_pin_population",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "strict_joint_return_document",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "ordinary_writer_combined_route",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "load_reader_decoder_fault_and_retry",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "production_main_resume_and_order_change",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    }
+  ],
+  "downstream_exceptions": [],
+  "document": {
+    "boundary": "closed",
+    "committed": {
+      "L23_alfey_povtor": 3.0
+    },
+    "evaluation_sha256": "1553d981e53abf2d505ada2c0ebd025cb86a25081b94886fd97035d710f3353d",
+    "identity": {
+      "area_key": "RL_5",
+      "entry_point": {
+        "direction": 7,
+        "name": "L2_2_1_e_L2_1",
+        "script_name": "tg_exit_L2_2_1.scr",
+        "source_level": "l2_1",
+        "target_level": "L2_2_1",
+        "x": 32,
+        "y": 94
+      },
+      "level": "l2_2_1",
+      "seed": 12345,
+      "target": [
+        110,
+        63
+      ]
+    },
+    "orders": [
+      {
+        "person": "L2_1.P143_Zemfira",
+        "policy_code": 0,
+        "state_flag": 1
+      }
+    ],
+    "owner": null,
+    "party": [
+      "L2_1.P143_Zemfira"
+    ],
+    "party_result": null,
+    "policy_result": null,
+    "profile": "calculated-placed-joint-scalar-order-return-v1",
+    "quest_requests": [],
+    "resource_sha256": {
+      "Saves\\slot1.sav": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+      "levels\\lvl\\l2_2_1.lvl": "bb760bd55b7a32fa9e23e23aad73b03f21d40b0594cbe2d52e3280e966a4b9ea",
+      "levels\\single\\l2_1\\scripts\\tg_exit_l2_2_1.scr": "95aca632e9aeb6246b40bf24f911b28346eb05831a821003a591fda1fbe5927f",
+      "levels\\single\\l2_2_1\\l2_2_1.sef": "3a170fe6314f0d9633fc4f63450707f786bef35b197b33c4ba057700fafe9334",
+      "scripts\\dialogs\\zlato_czen_1\\l2_1.p143_zemfira.d143.age.cs": "2e624fc8e4b337e8325c7db4d5a3423e46eb4d970f0c86d881c65ba07fdbbccd",
+      "sdb\\dialogs\\dialogsphrases.sdb": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5"
+    },
+    "schema": 11,
+    "script_owners": {},
+    "session": {
+      "day_night": 1.0,
+      "days_from_beginning": null,
+      "dialog_enabled": {
+        "2": 100.0
+      },
+      "seed": 12345.0
+    }
+  },
+  "document_sha256": "b372bd554a53442ec2a2b491fb420fde0719011f9ef0b474262a7561c2ee1f2f",
+  "recorded_utc": "2026-11-11T21:29:52.147321+00:00",
+  "counts": {
+    "physical_spans": 43,
+    "exact_file_maps": 86,
+    "read_refusal_pairs": 7,
+    "equal_adjacent_pairs": 40,
+    "pins_per_process": 28,
+    "baseline_controls": 1,
+    "mutations": 15
+  },
+  "limits": [
+    "26 model keys observed; sources aliases receiver descriptors. Evaluator rows/counts, session/text/person cache contents and arbitrary callable identities unobserved.",
+    "Verifier lacks all-five-read and all-adjacency equality predicates; relevant nested/prerun/manifest/span/event guards and exact checkpoint/resource joins incomplete.",
+    "28 declared pins currently match but active party.py/placed_dialogue.py producers are not in the declared product population.",
+    "No direct successful Load payload event; consumed fault payload is recorded.",
+    "Actual pinned driver main506-507 parses every main ordinal from the previous actual output; assignment/evidence hardcoded-main limit is stale."
+  ]
+}

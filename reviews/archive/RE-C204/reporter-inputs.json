@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "closed_cycle_reporter_inputs",
+  "cycle_id": "RE-C204",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "iteration_range": [
+    1923,
+    1923
+  ],
+  "archived_plan": "reviews/archive/RE-C204/task-plan-r1.md",
+  "archived_reports": "reviews/archive/RE-C204/iteration-reports.md",
+  "closure": "reviews/archive/RE-C204/closure.json",
+  "review": "reviews/review-RE-C204-r1.md",
+  "reviewer_verification": "reviews/archive/RE-C204/reviewer-verification-r1.json",
+  "selective_evidence": [
+    "evidence/product-iteration-1923.json"
+  ],
+  "corrections_override_evidence_claims": [
+    "Iteration1923 remains COMPLETED; C204 closes PARTIAL, acceptance_met:false, project_complete:false. Original1–3 supported at measured finite PORT_ONLY scope;4 incomplete.",
+    "ONE start1923 preserved at1/10; finalr1/G4/N4, final interval1/4; canonical report N1 stale. Begin20:56:53.697187Z preceded product changes per supplied evidence.",
+    "New schema11 joint returned code0/flag1+scalar3 state, A1470 bytes SHA b372bd554a53442ec2a2b491fb420fde0719011f9ef0b474262a7561c2ee1f2f; writer16256/29, decode-reader25644/10, actual main7912/4, all exit0.",
+    "Independent audit joins43 physical spans,28 current stable pins/process,86 exact11-file maps,ALL SEVEN read/refusal pairs and40 adjacency joins across26 model keys. Sources alias receivers; evaluator/session/text/person caches and arbitrary callable state unobserved.",
+    "ALL16 actual control result lists inspected=1 baseline+15 mutations, zero downstream structural exceptions. Malformed A expected JSONDecodeError is not a structural harness crash. Retained writer stream/state/gating and two fault-pair assertions improved.",
+    "Original4 incomplete: partial nested/pre-run/manifest/span/event/document guards, suffix-only checkpoint validation, source/resource/session/evaluation joins incomplete, active party.py/placed_dialogue.py omitted from28 declared pins; no all-five-read/all-adjacency equality predicates or direct successful Load payload events.",
+    "Correction: actual pinned driver.main506–507 parses EACH main ordinal from immediately preceding actual output; authored target keys fixed, ordinals not hardcoded. Canonical choose3/1/1 resolves4391/4443/568. Evidence/assignment hardcoded-main limit stale; preserve raw files.",
+    "Code1 joint Save is deliberately unsupported/tested refusal, not a C204 regression or failed requirement. All three actual itineraries end with code1/scalar3; C205 adds persistence/replay for that newly required changed state, not old proof finalization.",
+    "PORT_ONLY; no native party AI/world/save/commerce/ending. Reported7/7 verifier,16/16 controls,185/185 tests supplementary; reviewer ran none. Optimization UNMEASURED."
+  ],
+  "report_requirements": [
+    "Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md. RESULTS_RU only; no delegation/research/product/STATE/plans/status edits.",
+    "ONE unique cycle_result RE-C204 block; fresh parent-supplied recorded_utc sampled at dispatch, not closure time. Normally60–120 Russian words, completeness first.",
+    "C204 CLOSED PARTIAL; ONE COMPLETED1923 preserved, finalr1/G4/N4; original1–3 bounded supported,4 incomplete despite genuine guard/stream improvements.",
+    "Actual joint earned order/scalar itinerary, schema11 A1470B, distinguishing Load and distinct actual-main passive resume/offered changed order supported. Two injected reached recovery edges, not corrupt packages/rollback.",
+    "ALL main ordinals output-derived, not hardcoded; preserve raw evidence and correct narration. C205 adds save/replay of legitimate changed code1 joint state; no old proof finalizer or acceptance promotion.",
+    "PORT_ONLY; no native party AI/world/commerce/ending. Project incomplete, optimization UNMEASURED; refer review for full finite-proof limits."
+  ],
+  "parent_gates": "Verify bridge and transition, align compact STATE/NEXT, activate NOT revise, then ONE verified reporter and complete unique marker acknowledgement before1924."
+}
