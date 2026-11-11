@@ -116,3 +116,21 @@ Completed the r6 verification correction without product changes.
 
 Criterion 2 is bounded supported: all ten saves, member archive paths, initial-to-final records and finite context lookups are independently checked; the 1,065 shared-census contents are not re-extracted from the host. Criterion 4 is supported for the exact eight exercised children and same-count negative controls. Desktop evidence remains scoped to the Python `SetCursorPos` hook/control. No product defect was observed; optimization UNMEASURED.
 <!-- /re-report -->
+
+<!-- re-start {"iteration": 1910, "iteration_id": "Iteration1910", "cycle_id": "RE-C193", "started_utc": "2026-11-11T09:53:37.667067+00:00"} -->
+
+<!-- re-report {"iteration": 1910, "iteration_id": "Iteration1910", "cycle_id": "RE-C193", "outcome": "completed", "body_sha256": "ba224c0270bf1855d37f3b8e49b2471324f54da5718cf13b200aa04251ef70e7"} -->
+# Iteration 1910 — complete Pak receiver census and independent role declarations
+
+Completed the r7 verification requirements for Milestone G5 without product changes.
+
+1. **Pak receiver census.** Hashed the complete 402,004,345-byte `levels.data` buffer (`cda3a13d…`) without caching/lazy reads. Described complete `by_name` and `entries` digests for all four Pak receivers (`levels`, `scripts`, `sdb`, `items`). Each observed buffer binds its `object_id` to the receiver instance for that role; absent roles bind to `None`.
+2. **Independent declarations.** Expected buffer roles and lookups are declared strictly by child and boundary phase, eliminating observed-presence gating.
+3. **Isolated controls.** All three pak-receiver controls bite:
+   - Control 1: bit-flip in `levels.data` outside selected lookups changes buffer SHA (`cda3a13d…`→`8705d4a3…`) while preserving length; live object cleanly restored.
+   - Control 2: removing non-selected key `levels\single\l1_1\l1_1.sef` decrements count (10111→10110) and alters index SHA; live object cleanly restored.
+   - Control 3: omitting `items` at owner boundary 1 trips the independent role gate.
+4. **Structural controls & joined lifecycle.** Baseline copy passes 27/27; 10/10 structural controls bite through actual `verify.py` subprocess main; 10/10 ablations bite; canonical byte-identical. Canonical child pid 19644/exit 0; 49 watched paths/44 pins stable.
+
+Criterion 2 is supported at verified r7 scope.
+<!-- /re-report -->

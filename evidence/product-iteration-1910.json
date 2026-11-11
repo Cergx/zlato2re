@@ -1,0 +1,179 @@
+{
+  "iteration": 1910,
+  "cycle_id": "RE-C193",
+  "revision": 7,
+  "kind": "complete Pak receiver buffer and index hashing, independently declared child/boundary role populations, receiver object_id binding, 3 isolated pak-receiver controls, and joined P551 lifecycle",
+  "recorded_utc": "2026-11-11T10:10:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1910
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [],
+    "note": "Retained verification harness and evidence only; no product behavior changed."
+  },
+  "measured": {
+    "held_main_child": {
+      "child_pid": 19644,
+      "exit": 0,
+      "script_commands": 27,
+      "boundaries": 28,
+      "watched_paths": 49,
+      "pins": 44,
+      "pins_stable": true,
+      "saved_A": {
+        "path": "runs/iteration1910-c193/canonical/checkpoints/p551-A.json",
+        "bytes": 870,
+        "sha256": "cf484786d915e7efe4a42860f074387cb34e9a68fd74921f7adc4a79a1337718"
+      },
+      "saved_B": {
+        "path": "runs/iteration1910-c193/canonical/checkpoints/p551-B.json",
+        "bytes": 1076,
+        "sha256": "a4ff6a141665baa89c6e6b14f0a3d5af2e091b0adeaab401178f5531c7515997"
+      },
+      "owner_schema3": {
+        "path": "runs/iteration1910-c193/canonical/checkpoints/owner-schema3.json",
+        "bytes": 1608,
+        "sha256": "08af751f7640d03710d4435356b469d1894c0a84e91ef5da8a77327d70240445"
+      },
+      "consumed_rl5_save": {
+        "path": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+        "bytes": 495544,
+        "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+        "present_in_every_immediate_boundary_pair": true
+      },
+      "cross_state_saved_A_while_live_B": "SAVED A read before Load while live B has committed L11_Turbern_Capital_n3_GetMoney=1 and two requests; repeated body identical.",
+      "cross_state_saved_B_while_live_A_before_load": "SAVED B read before Load while live A is empty; repeated body identical.",
+      "held_continuation": "Load B -> open 5175 -> offered 8036 closes with exactly two ordered requests and no duplication; checkpoint-info remains SAVED B; quit leaves B unchanged.",
+      "fault_retry": "Reached post-decode-result fault on A restores the exact callable before the named refusal; identical retry succeeds in the same child with no body fragment in the complete failed-command span."
+    },
+    "pak_receivers_census": {
+      "levels": {
+        "archive": "levels.pak",
+        "bytes": 402004345,
+        "header_word": 4,
+        "entries": 10111,
+        "entries_sha256": "04bc5d0f83b0b5960a4f979b4519e0a20115cba0950cc1f3cb7f7b01358bbf4a",
+        "by_name_count": 10111,
+        "by_name_sha256": "9b7b4685a3e69955c2a5c78d3685bbfab795cba53da0824f6a41ab37f4cba6bf",
+        "buffer_sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614"
+      },
+      "scripts": {
+        "archive": "scripts.pak",
+        "bytes": 3000694,
+        "header_word": 4,
+        "entries": 708,
+        "entries_sha256": "25c60f274cb7ebefc12a20b991316b252030f23d9a5b3a362bfcf1bf2c65bc7c",
+        "by_name_count": 708,
+        "by_name_sha256": "576566085a21855a73e654ebfd7d70c9ebbe787595333e6fa189a6beba4bbf23",
+        "buffer_sha256": "b6d43eec34b7cb0ea77f3e82fc600c325c7ccdd5d4e138a0cbe6a8a252f507ba"
+      },
+      "sdb": {
+        "archive": "sdb.pak",
+        "bytes": 3951558,
+        "header_word": 4,
+        "entries": 139,
+        "entries_sha256": "c901e17d95394daea394d662fc4fc865ba790691515bb568aafe3426e951bf49",
+        "by_name_count": 139,
+        "by_name_sha256": "a911a3df3ec6701ec797ba15690b2097e3a967c7e97491cf2c3855ff54ca8ae0",
+        "buffer_sha256": "da6e76878b4ae0a471694f484d8525b3fc019ecfa9a7ffc3a505e60803c62187"
+      },
+      "items": {
+        "archive": "items.pak",
+        "bytes": 6692987,
+        "header_word": 4,
+        "entries": 3786,
+        "entries_sha256": "2b5bb840c196c76fabbad5839a74e5427f1fd2f81e4aa9df0a6658d071bcf552",
+        "by_name_count": 3786,
+        "by_name_sha256": "800e33abf350546f7f1b5a92a0555ad83b26fc89e3965f93710cb97aeb8a605b",
+        "buffer_sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0"
+      }
+    },
+    "pak_receiver_controls": {
+      "path": "runs/iteration1910-c193/pak-receiver-controls.json",
+      "all_controls_passed": true,
+      "control_1_same_length_levels_byte_change": {
+        "buffer_length_preserved": true,
+        "levels_buffer_bytes": 402004345,
+        "selected_lookups_equal": true,
+        "buffer_sha_changed": true,
+        "read_history_unchanged": true,
+        "disk_unchanged": true,
+        "live_object_restored": true,
+        "verifier_check_fails": true,
+        "passed": true
+      },
+      "control_2_remove_non_selected_by_name_key": {
+        "buffer_sha_unchanged": true,
+        "selected_lookups_equal": true,
+        "before_count": 10111,
+        "after_count": 10110,
+        "by_name_sha_changed": true,
+        "read_history_unchanged": true,
+        "disk_unchanged": true,
+        "live_object_restored": true,
+        "verifier_check_fails": true,
+        "passed": true
+      },
+      "control_3_omit_required_role_descriptor": {
+        "child": "owner_schema3",
+        "boundary_idx": 1,
+        "omitted_role": "items",
+        "missing_roles_detected": [
+          "items"
+        ],
+        "verifier_gate_fails": true,
+        "passed": true
+      }
+    },
+    "verifier": {
+      "path": "runs/iteration1910-c193/verify.py",
+      "sha256": "23c6ca21b6125e659bb1969b79b56ec2212f88d211e7d9c3f988f62939f5aa4f",
+      "passed": 27,
+      "failures": 0,
+      "out": "runs/iteration1910-c193/canonical/verify.json"
+    },
+    "structural_controls": {
+      "path": "runs/iteration1910-c193/structural_controls/contracts-summary.json",
+      "count": 13,
+      "all_bite": true,
+      "baseline_copy_passed": true,
+      "baseline_checks": 27,
+      "controls": [
+        "altered_child_artifact_rejects_without_canonical_fallback",
+        "manifest_redirection_rejection",
+        "missing_artifact",
+        "wrong_root_container",
+        "wrong_nested_container",
+        "wrong_nested_model_shape",
+        "missing_consumed_successor",
+        "same_cardinality_wrong_path",
+        "false_return_propagation",
+        "wrong_save_path_same_count",
+        "wrong_final_member_digest_same_count",
+        "omitted_required_role_descriptor"
+      ]
+    },
+    "ablations": {
+      "path": "runs/iteration1910-c193/mutations/mutation-summary.json",
+      "count": 10,
+      "all_bite": true,
+      "canonical_byte_identical": true
+    }
+  },
+  "self_corrections": [
+    "Hashed the full 402,004,345-byte levels.data buffer and recorded full by_name and entries digests across all 4 Pak receivers.",
+    "Declared expected buffer roles and context lookups independently per child and boundary phase, eliminating observed-presence gating.",
+    "Bound each reported live buffer object_id directly to the receiver instance for that role and verified absent roles bind to None.",
+    "Demonstrated that all 3 isolated pak-receiver controls bite: same-length levels byte flip outside lookups, non-selected by_name key removal, and omitted required role descriptor.",
+    "Demonstrated byte-identical baseline copy pass (27/27), altered child rejection, manifest redirection rejection, all 10 structural controls biting through the actual verify.py entry point, and 10/10 ablations biting while canonical remains byte-identical."
+  ],
+  "limits": [
+    "PORT_ONLY calculated placed dialogue and checkpoint inspection; no native Journal, save writer, or world restore is claimed.",
+    "Desktop remains terminally paused; retained proof covers only the scoped Python SetCursorPos hook/control, not seven C163 bindings or OS-wide abstention.",
+    "Criterion 2 is bounded supported at the verified scope: all 4 Pak receivers have complete buffer hashes, index digests, and independent role populations bound to receiver IDs; re-extraction of the 1,065 shared members was explicitly not required by the r7 review.",
+    "No product conservation defect was observed; product code was unchanged."
+  ],
+  "desktop_required": false
+}
