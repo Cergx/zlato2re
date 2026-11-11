@@ -1,0 +1,539 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-11-11T12:49:19.665062+00:00",
+  "cycle_id": "RE-C194",
+  "revision": 1,
+  "decision": "revise_approach",
+  "acceptance_met": false,
+  "project_complete": false,
+  "method": "Read-only code/retained artifact/packaged-copy inspection; no tests, child or mutation executed.",
+  "criteria": {
+    "1": "supported exercised route",
+    "2": "supported bounded PORT_ONLY continuation",
+    "3": "not met",
+    "4": "partial"
+  },
+  "raw_pid": 14580,
+  "raw_stdin_commands": 27,
+  "reported_pid": 25564,
+  "reported_commands": 25,
+  "event_counts": {
+    "child_startup": 1,
+    "script_member_read": 4788,
+    "travel_call": 13,
+    "consumer_received_edge": 8
+  },
+  "snapshot_fields": [
+    "committed",
+    "entry_point",
+    "level",
+    "target"
+  ],
+  "refusal_pairs": [
+    {
+      "travel_seq": 1,
+      "four_fields_equal": true
+    },
+    {
+      "travel_seq": 2,
+      "four_fields_equal": true
+    },
+    {
+      "travel_seq": 3,
+      "four_fields_equal": true
+    },
+    {
+      "travel_seq": 4,
+      "four_fields_equal": true
+    },
+    {
+      "travel_seq": 6,
+      "four_fields_equal": true
+    },
+    {
+      "travel_seq": 7,
+      "four_fields_equal": true
+    },
+    {
+      "travel_seq": 8,
+      "four_fields_equal": true
+    }
+  ],
+  "all_current_25_pins_match": true,
+  "successful_route_source_copies": [
+    {
+      "source": "l10_1",
+      "member": "levels\\multiplayer\\l10_1\\scripts\\tg_exit_l10_2.scr",
+      "bytes": 134,
+      "sha256": "80d4c021016a61f79670053b87782a7c14c430d6ce4e282e2c5d0176a9f2960a",
+      "loadarea": [
+        "WD_LoadArea( \"L10_2\", \"L10_2_e_L10_1\" );\r"
+      ]
+    },
+    {
+      "source": "l10_1",
+      "member": "levels\\single\\l10_1\\scripts\\tg_exit_l10_2.scr",
+      "bytes": 134,
+      "sha256": "80d4c021016a61f79670053b87782a7c14c430d6ce4e282e2c5d0176a9f2960a",
+      "loadarea": [
+        "WD_LoadArea( \"L10_2\", \"L10_2_e_L10_1\" );\r"
+      ]
+    },
+    {
+      "source": "l10_2",
+      "member": "levels\\multiplayer\\l10_2\\scripts\\tg_exit_l10_1.scr",
+      "bytes": 134,
+      "sha256": "dc809539b2c488d1827cfc5780322cb3df0b2a43baec90d768f6a35cfe41d155",
+      "loadarea": [
+        "WD_LoadArea( \"L10_1\", \"L10_1_e_L10_2\" );\r"
+      ]
+    },
+    {
+      "source": "l10_2",
+      "member": "levels\\single\\l10_2\\scripts\\tg_exit_l10_1.scr",
+      "bytes": 134,
+      "sha256": "dc809539b2c488d1827cfc5780322cb3df0b2a43baec90d768f6a35cfe41d155",
+      "loadarea": [
+        "WD_LoadArea( \"L10_1\", \"L10_1_e_L10_2\" );\r"
+      ]
+    },
+    {
+      "source": "l10_2",
+      "member": "levels\\multiplayer\\l10_2\\scripts\\tg_exit_l10_2_1.scr",
+      "bytes": 138,
+      "sha256": "c3be7fd4780d3921a19164c5b967903e818c718e5595a32c42854259e688fbb4",
+      "loadarea": [
+        "WD_LoadArea( \"L10_2_1\", \"L10_2_1_e_L10_2\" );\r"
+      ]
+    },
+    {
+      "source": "l10_2",
+      "member": "levels\\single\\l10_2\\scripts\\tg_exit_l10_2_1.scr",
+      "bytes": 138,
+      "sha256": "c3be7fd4780d3921a19164c5b967903e818c718e5595a32c42854259e688fbb4",
+      "loadarea": [
+        "WD_LoadArea( \"L10_2_1\", \"L10_2_1_e_L10_2\" );\r"
+      ]
+    },
+    {
+      "source": "l10_2_1",
+      "member": "levels\\multiplayer\\l10_2_1\\scripts\\tg_exit_l10_2.scr",
+      "bytes": 136,
+      "sha256": "bfc2f841d987b3bb8151935a0cba8e9adce484738c789b4e353cd528b6324b57",
+      "loadarea": [
+        "WD_LoadArea( \"L10_2\", \"L10_2_e_L10_2_1\" );\r"
+      ]
+    },
+    {
+      "source": "l10_2_1",
+      "member": "levels\\single\\l10_2_1\\scripts\\tg_exit_l10_2.scr",
+      "bytes": 136,
+      "sha256": "bfc2f841d987b3bb8151935a0cba8e9adce484738c789b4e353cd528b6324b57",
+      "loadarea": [
+        "WD_LoadArea( \"L10_2\", \"L10_2_e_L10_2_1\" );\r"
+      ]
+    }
+  ],
+  "listing_source_copies": [
+    {
+      "source": "l10_1",
+      "script": "tg_exit_gm.scr",
+      "copies": [
+        {
+          "member": "levels\\multiplayer\\l10_1\\scripts\\tg_exit_gm.scr",
+          "bytes": 114,
+          "sha256": "0dc83ec21084b3ab9dca4f950a8970dfb8ea81c1663876aa417167ee907c7fe9",
+          "loadarea": []
+        },
+        {
+          "member": "levels\\single\\l10_1\\scripts\\tg_exit_gm.scr",
+          "bytes": 114,
+          "sha256": "0dc83ec21084b3ab9dca4f950a8970dfb8ea81c1663876aa417167ee907c7fe9",
+          "loadarea": []
+        }
+      ],
+      "all_bytes_equal": true
+    },
+    {
+      "source": "l10_1",
+      "script": "tg_exit_l10_1_1.scr",
+      "copies": [
+        {
+          "member": "levels\\multiplayer\\l10_1\\scripts\\tg_exit_l10_1_1.scr",
+          "bytes": 138,
+          "sha256": "3b70f7ac533e60237213f7c07dc02fde307dde8840803daff4a5b142c7bf1c3a",
+          "loadarea": [
+            "WD_LoadArea( \"L10_1_1\", \"L10_1_1_e_L10_1\" );\r"
+          ]
+        },
+        {
+          "member": "levels\\single\\l10_1\\scripts\\tg_exit_l10_1_1.scr",
+          "bytes": 138,
+          "sha256": "3b70f7ac533e60237213f7c07dc02fde307dde8840803daff4a5b142c7bf1c3a",
+          "loadarea": [
+            "WD_LoadArea( \"L10_1_1\", \"L10_1_1_e_L10_1\" );\r"
+          ]
+        }
+      ],
+      "all_bytes_equal": true
+    },
+    {
+      "source": "l10_1",
+      "script": "tg_exit_l10_1_2.scr",
+      "copies": [
+        {
+          "member": "levels\\multiplayer\\l10_1\\scripts\\tg_exit_l10_1_2.scr",
+          "bytes": 138,
+          "sha256": "25288132258bf84505ccb2ac1f2c58d3a02c455085e0350bb2d84e40200472b3",
+          "loadarea": [
+            "WD_LoadArea( \"L10_1_2\", \"L10_1_2_e_L10_1\" );\r"
+          ]
+        },
+        {
+          "member": "levels\\single\\l10_1\\scripts\\tg_exit_l10_1_2.scr",
+          "bytes": 138,
+          "sha256": "25288132258bf84505ccb2ac1f2c58d3a02c455085e0350bb2d84e40200472b3",
+          "loadarea": [
+            "WD_LoadArea( \"L10_1_2\", \"L10_1_2_e_L10_1\" );\r"
+          ]
+        }
+      ],
+      "all_bytes_equal": true
+    },
+    {
+      "source": "l10_1",
+      "script": "tg_exit_l10_1_3.scr",
+      "copies": [
+        {
+          "member": "levels\\single\\l10_1\\scripts\\tg_exit_l10_1_3.scr",
+          "bytes": 138,
+          "sha256": "5d73868a5e119a73538ed4434f12b9d3531e7458c0ec96ac3bb903010c459624",
+          "loadarea": [
+            "WD_LoadArea( \"L10_1_3\", \"L10_1_3_e_L10_1\" );\r"
+          ]
+        }
+      ],
+      "all_bytes_equal": true
+    },
+    {
+      "source": "l10_1",
+      "script": "tg_exit_l10_1_5.scr",
+      "copies": [
+        {
+          "member": "levels\\multiplayer\\l10_1\\scripts\\tg_exit_l10_1_5.scr",
+          "bytes": 138,
+          "sha256": "7bb6fada8af8725ff650e137b7ff03b4e3a9e4d89c54ac3eeae61896ac394c27",
+          "loadarea": [
+            "WD_LoadArea( \"L10_1_5\", \"L10_1_5_e_L10_1\" );\r"
+          ]
+        },
+        {
+          "member": "levels\\single\\l10_1\\scripts\\tg_exit_l10_1_5.scr",
+          "bytes": 138,
+          "sha256": "7bb6fada8af8725ff650e137b7ff03b4e3a9e4d89c54ac3eeae61896ac394c27",
+          "loadarea": [
+            "WD_LoadArea( \"L10_1_5\", \"L10_1_5_e_L10_1\" );\r"
+          ]
+        }
+      ],
+      "all_bytes_equal": true
+    },
+    {
+      "source": "l10_1",
+      "script": "tg_exit_l10_1_6.scr",
+      "copies": [
+        {
+          "member": "levels\\multiplayer\\l10_1\\scripts\\tg_exit_l10_1_6.scr",
+          "bytes": 138,
+          "sha256": "5f1bc4d38de9f540f5fac7ec7e5d49af0ed9926492d153f0a4a55319ea94b5d2",
+          "loadarea": [
+            "WD_LoadArea( \"L10_1_6\", \"L10_1_1_e_L10_6\" );\r"
+          ]
+        },
+        {
+          "member": "levels\\single\\l10_1\\scripts\\tg_exit_l10_1_6.scr",
+          "bytes": 138,
+          "sha256": "4a09a030c729ea01e8cef22bdbc43f1cb05cbe8fc2f47599e975bd8cf5080b0d",
+          "loadarea": [
+            "WD_LoadArea( \"L10_1_6\", \"L10_1_6_e_L10_1\" );\r"
+          ]
+        }
+      ],
+      "all_bytes_equal": false
+    },
+    {
+      "source": "l10_1",
+      "script": "tg_exit_l10_1_7.scr",
+      "copies": [
+        {
+          "member": "levels\\multiplayer\\l10_1\\scripts\\tg_exit_l10_1_7.scr",
+          "bytes": 138,
+          "sha256": "ac58b1595fa2042e10305f223f64a0b58c51b8d68b9b4828cbf51cee663f3b81",
+          "loadarea": [
+            "WD_LoadArea( \"L10_1_7\", \"L10_1_1_e_L10_7\" );\r"
+          ]
+        },
+        {
+          "member": "levels\\single\\l10_1\\scripts\\tg_exit_l10_1_7.scr",
+          "bytes": 138,
+          "sha256": "bc2712328f1f99f401cfb23c4db003e1fee5a11a228887414f217ecc350b4741",
+          "loadarea": [
+            "WD_LoadArea( \"L10_1_7\", \"L10_1_7_e_L10_1\" );\r"
+          ]
+        }
+      ],
+      "all_bytes_equal": false
+    },
+    {
+      "source": "l10_1",
+      "script": "tg_exit_l10_2.scr",
+      "copies": [
+        {
+          "member": "levels\\multiplayer\\l10_1\\scripts\\tg_exit_l10_2.scr",
+          "bytes": 134,
+          "sha256": "80d4c021016a61f79670053b87782a7c14c430d6ce4e282e2c5d0176a9f2960a",
+          "loadarea": [
+            "WD_LoadArea( \"L10_2\", \"L10_2_e_L10_1\" );\r"
+          ]
+        },
+        {
+          "member": "levels\\single\\l10_1\\scripts\\tg_exit_l10_2.scr",
+          "bytes": 134,
+          "sha256": "80d4c021016a61f79670053b87782a7c14c430d6ce4e282e2c5d0176a9f2960a",
+          "loadarea": [
+            "WD_LoadArea( \"L10_2\", \"L10_2_e_L10_1\" );\r"
+          ]
+        }
+      ],
+      "all_bytes_equal": true
+    },
+    {
+      "source": "l10_1",
+      "script": "tg_exit_l10_5.scr",
+      "copies": [
+        {
+          "member": "levels\\multiplayer\\l10_1\\scripts\\tg_exit_l10_5.scr",
+          "bytes": 134,
+          "sha256": "6605c5f310032e9b3f17b6d5f4f58be7a8576a6ce69caf24e640347e39ae200c",
+          "loadarea": [
+            "WD_LoadArea( \"L10_5\", \"L10_5_e_L10_1\" );\r"
+          ]
+        },
+        {
+          "member": "levels\\single\\l10_1\\scripts\\tg_exit_l10_5.scr",
+          "bytes": 134,
+          "sha256": "6605c5f310032e9b3f17b6d5f4f58be7a8576a6ce69caf24e640347e39ae200c",
+          "loadarea": [
+            "WD_LoadArea( \"L10_5\", \"L10_5_e_L10_1\" );\r"
+          ]
+        }
+      ],
+      "all_bytes_equal": true
+    },
+    {
+      "source": "l10_1",
+      "script": "tg_exit_rl_24.scr",
+      "copies": [
+        {
+          "member": "levels\\multiplayer\\l10_1\\scripts\\tg_exit_rl_24.scr",
+          "bytes": 134,
+          "sha256": "2184bffd2b7fc536573462bc2f28860ab126261ec739d6a77a7ec093adb8b91f",
+          "loadarea": [
+            "WD_LoadArea( \"RL_24\", \"RL_24_e_L10_1\" );\r"
+          ]
+        }
+      ],
+      "all_bytes_equal": true
+    },
+    {
+      "source": "l10_2",
+      "script": "tg_exit_l10_1.scr",
+      "copies": [
+        {
+          "member": "levels\\multiplayer\\l10_2\\scripts\\tg_exit_l10_1.scr",
+          "bytes": 134,
+          "sha256": "dc809539b2c488d1827cfc5780322cb3df0b2a43baec90d768f6a35cfe41d155",
+          "loadarea": [
+            "WD_LoadArea( \"L10_1\", \"L10_1_e_L10_2\" );\r"
+          ]
+        },
+        {
+          "member": "levels\\single\\l10_2\\scripts\\tg_exit_l10_1.scr",
+          "bytes": 134,
+          "sha256": "dc809539b2c488d1827cfc5780322cb3df0b2a43baec90d768f6a35cfe41d155",
+          "loadarea": [
+            "WD_LoadArea( \"L10_1\", \"L10_1_e_L10_2\" );\r"
+          ]
+        }
+      ],
+      "all_bytes_equal": true
+    },
+    {
+      "source": "l10_2",
+      "script": "tg_exit_l10_1_4.scr",
+      "copies": [
+        {
+          "member": "levels\\multiplayer\\l10_2\\scripts\\tg_exit_l10_1_4.scr",
+          "bytes": 138,
+          "sha256": "5f1ad61e8e415a5b04a968d1231bdacdd7a6149918e97b438fff998b343b538b",
+          "loadarea": [
+            "WD_LoadArea( \"L10_1_4\", \"L10_1_4_e_L10_2\" );\r"
+          ]
+        },
+        {
+          "member": "levels\\single\\l10_2\\scripts\\tg_exit_l10_1_4.scr",
+          "bytes": 138,
+          "sha256": "5f1ad61e8e415a5b04a968d1231bdacdd7a6149918e97b438fff998b343b538b",
+          "loadarea": [
+            "WD_LoadArea( \"L10_1_4\", \"L10_1_4_e_L10_2\" );\r"
+          ]
+        }
+      ],
+      "all_bytes_equal": true
+    },
+    {
+      "source": "l10_2",
+      "script": "tg_exit_l10_2_1.scr",
+      "copies": [
+        {
+          "member": "levels\\multiplayer\\l10_2\\scripts\\tg_exit_l10_2_1.scr",
+          "bytes": 138,
+          "sha256": "c3be7fd4780d3921a19164c5b967903e818c718e5595a32c42854259e688fbb4",
+          "loadarea": [
+            "WD_LoadArea( \"L10_2_1\", \"L10_2_1_e_L10_2\" );\r"
+          ]
+        },
+        {
+          "member": "levels\\single\\l10_2\\scripts\\tg_exit_l10_2_1.scr",
+          "bytes": 138,
+          "sha256": "c3be7fd4780d3921a19164c5b967903e818c718e5595a32c42854259e688fbb4",
+          "loadarea": [
+            "WD_LoadArea( \"L10_2_1\", \"L10_2_1_e_L10_2\" );\r"
+          ]
+        }
+      ],
+      "all_bytes_equal": true
+    },
+    {
+      "source": "l10_2_1",
+      "script": "tg_exit_l10_2.scr",
+      "copies": [
+        {
+          "member": "levels\\multiplayer\\l10_2_1\\scripts\\tg_exit_l10_2.scr",
+          "bytes": 136,
+          "sha256": "bfc2f841d987b3bb8151935a0cba8e9adce484738c789b4e353cd528b6324b57",
+          "loadarea": [
+            "WD_LoadArea( \"L10_2\", \"L10_2_e_L10_2_1\" );\r"
+          ]
+        },
+        {
+          "member": "levels\\single\\l10_2_1\\scripts\\tg_exit_l10_2.scr",
+          "bytes": 136,
+          "sha256": "bfc2f841d987b3bb8151935a0cba8e9adce484738c789b4e353cd528b6324b57",
+          "loadarea": [
+            "WD_LoadArea( \"L10_2\", \"L10_2_e_L10_2_1\" );\r"
+          ]
+        }
+      ],
+      "all_bytes_equal": true
+    },
+    {
+      "source": "l10_2_1",
+      "script": "tg_exit_l21_2.scr",
+      "copies": [
+        {
+          "member": "levels\\multiplayer\\l10_2_1\\scripts\\tg_exit_l21_2.scr",
+          "bytes": 136,
+          "sha256": "25b8acd42ad2f5af3c4c8b9238cbf6da592fcdf229291e289a0ae23173b47c2f",
+          "loadarea": [
+            "WD_LoadArea( \"L21_2\", \"L21_2_e_L10_2_1\" );\r"
+          ]
+        },
+        {
+          "member": "levels\\single\\l10_2_1\\scripts\\tg_exit_l21_2.scr",
+          "bytes": 136,
+          "sha256": "25b8acd42ad2f5af3c4c8b9238cbf6da592fcdf229291e289a0ae23173b47c2f",
+          "loadarea": [
+            "WD_LoadArea( \"L21_2\", \"L21_2_e_L10_2_1\" );\r"
+          ]
+        }
+      ],
+      "all_bytes_equal": true
+    }
+  ],
+  "controls": [
+    {
+      "directory": "runs/iteration1911-c194/controls/00_baseline",
+      "passed": 5,
+      "failed": []
+    },
+    {
+      "directory": "runs/iteration1911-c194/controls/01_tamper_artifact_bytes",
+      "passed": 0,
+      "failed": [
+        {
+          "check": "artifact_structure_and_digests_are_guarded",
+          "detail": "child.err digest differs from manifest.stderr_sha256"
+        }
+      ]
+    },
+    {
+      "directory": "runs/iteration1911-c194/controls/02_tamper_pin",
+      "passed": 4,
+      "failed": [
+        {
+          "check": "startup_resolver_argv_and_pins_are_independent",
+          "detail": "pins changed across the run"
+        }
+      ]
+    },
+    {
+      "directory": "runs/iteration1911-c194/controls/03_tamper_consumer_edge",
+      "passed": 4,
+      "failed": [
+        {
+          "check": "every_travel_matches_independent_packaged_edge_and_consumer_receipt",
+          "detail": "seq 5 consumer received ['l10_1', 'tg_exit_L10_2.scr', 'L99_FAKE', 'L10_2_e_L10_1'], bytes say ['l10_1', 'tg_exit_L10_2.scr', 'L10_2', 'L10_2_e_L10_1']"
+        }
+      ]
+    },
+    {
+      "directory": "runs/iteration1911-c194/controls/04_tamper_stdout_travelled",
+      "passed": 4,
+      "failed": [
+        {
+          "check": "stdout_lines_and_exits_listings_join_packaged_bytes",
+          "detail": "Travelled lines [('l10_2', 'L10_2_e_L10_1', 99, 99, 0, 'tg_exit_L10_2.scr'), ('l10_2_1', 'L10_2_1_e_L10_2', 152, 304, 0, 'tg_exit_L10_2_1.scr'), ('l10_2', 'L10_2_e_L10_2_1', 38, 64, 5, 'tg_exit_L10_2.scr'), ('l10_1', 'L10_1_e_L10_2', 223, 66, 3, 'tg_exit_L10_1.scr'), ('l10_2', 'L10_2_e_L10_1', 99, 99, 0, 'tg_exit_L10_2.scr'), ('l10_1', 'L10_1_e_L10_2', 223, 66, 3, 'tg_exit_L10_1.scr')] expected [('l10_2', 'L10_2_e_L10_1', 26, 277, 7, 'tg_exit_L10_2.scr'), ('l10_2_1', 'L10_2_1_e_L10_2', 152, 304, 0, 'tg_exit_L10_2_1.scr'), ('l10_2', 'L10_2_e_L10_2_1', 38, 64, 5, 'tg_exit_L10_2.scr'), ('l10_1', 'L10_1_e_L10_2', 223, 66, 3, 'tg_exit_L10_1.scr'), ('l10_2', 'L10_2_e_L10_1', 26, 277, 7, 'tg_exit_L10_2.scr'), ('l10_1', 'L10_1_e_L10_2', 223, 66, 3, 'tg_exit_L10_1.scr')]"
+        }
+      ]
+    },
+    {
+      "directory": "runs/iteration1911-c194/controls/05_tamper_destination_speaker",
+      "passed": 4,
+      "failed": [
+        {
+          "check": "destination_speaker_and_retained_state",
+          "detail": "destination speaker page 1620 missing"
+        }
+      ]
+    }
+  ],
+  "canonical_hashes": {
+    "child.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "child.out": "8b430b58318d34acce88ff16f223d7f288d4958213dc073b79556e92b46920b7",
+    "manifest.json": "612440beabfd628e29ca433892040eb8a4a33f0ee25c555f3d55bfa8fc539c47",
+    "observations.jsonl": "fe67f3e07e99a54bd4ab1ed80d513cc02953b7c0135b9c1e83a3800b15fe2cc4",
+    "stdin.txt": "77da85325c2d96a2009827e3943560fe702de91a7a7668d1c2bfe22526728b13",
+    "verify.json": "a299bbdb50d25987fd8ada5f9fbd7d0c26c029ebb073212bfd43059b0a0e1613"
+  },
+  "correction_commit": "249512f5495133a1ae41d2438285c06d65f91c55",
+  "feature_commit": "489a5682756015f05e6ccb03bae3c5bb7a540fa8",
+  "correction_is_direct_parent": true,
+  "limits": [
+    "No native/playable-world parity",
+    "No current all-fields refusal proof",
+    "No held-child consumed-source restoration and identical retry",
+    "No independently validated all-package parallel absence",
+    "No new executable product defect demonstrated"
+  ]
+}

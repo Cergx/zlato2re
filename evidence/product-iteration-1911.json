@@ -118,5 +118,35 @@
         }
       ]
     }
-  }
+  },
+  "factual_corrections": [
+    {
+      "kind": "supersedes_pid_and_command_count",
+      "field": "measured.held_main_child",
+      "as_recorded": {"child_pid": 25564, "commands": 25},
+      "actual": {"child_pid": 14580, "commands": 27, "boundaries": 27, "travel_calls": 13},
+      "reason": "C194 r1 review raw observations and stdout identify PID14580 and 27 stdin commands, not25564/25; the canonical report remains preserved."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "measured.held_main_child.refusals",
+      "as_recorded": "7 refusals leaving state unchanged",
+      "actual": "7 refusals compared only level,target,entry_point,committed; full model/receiver/source/path preservation was not observed",
+      "reason": "C194 r1 review criterion3: preservation claim is bounded to four fields; malformed arity never enters the observer."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "target matching",
+      "as_recorded": "exact selected source/target",
+      "actual": "script token is case-sensitive; target-level matching is case-insensitive (casefold) with the package canonicalized after selection",
+      "reason": "C194 r1 review source inspection."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "parallel census",
+      "as_recorded": "packaged_parallel_pairs:0",
+      "actual": "zero pairs are a load_exits-derived graph census, not an independently validated all-packaged impossibility; synthetic parallel tests cover selection logic only",
+      "reason": "C194 r1 review; packaged parallel coverage is conditional on an acquired case."
+    }
+  ]
 }

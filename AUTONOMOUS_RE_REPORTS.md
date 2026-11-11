@@ -1,12 +1,14 @@
-<!-- re-reports {"cycle_id":"RE-C194","revision":1,"review_baseline":1910,"N":3} -->
+<!-- re-reports {"cycle_id":"RE-C194","revision":2,"review_baseline":1911,"N":1} -->
 
 # Active autonomous RE iteration reports
 
-RE-C194 r1/G4/N3 — exact packaged source-exit selection in the existing ordinary travel command. Baseline/review1910; cycle0/10, interval0/3; next1911/review by1913 only after verified transition activation and one acknowledged verified C193 reporter.
+RE-C194 r2/G4/N1 — same exact packaged source-exit outcome; baseline1910/review1911, cycle1/10 with COMPLETED1911 preserved; interval0/1, next1912/review1912 only after verified same-cycle revision. No reset, close or reporter.
 
 C193 CLOSED COMPLETED finalr7: all eight COMPLETED starts/reports1903–1910 preserved verbatim in reviews/archive/RE-C193/iteration-reports.md. Four original saved-P551 inspection criteria supported at exercised scope. Review reviews/review-RE-C193-r7.md and reviewer-verification-r7.json give exact corrections for curated1910 Pak census/count errors; default records explicit supersession without a new start. No retrospective C190/C192 acceptance or diagnostic/checkpoint finalizer.
 
 BACKGROUND ONLY; desktop terminally paused. Mode/STOP/pause/owner/roles/standing authorization unchanged; only operator clears STOP. PORT_ONLY; project incomplete, optimization UNMEASURED. No user-only prerequisite.
+
+R1 review `reviews/review-RE-C194-r1.md`: groups1/2 supported at exercised PORT_ONLY scope,3 not met,4 partial. Raw child PID14580/27 stdin commands supersedes report/evidence25564/25; target is case-insensitive, script case-sensitive. Seven travel refusals compare only four fields; no held ordinary-child consumed-source restoration/identical retry. Below canonical report remains verbatim; default appends factual corrections under its ownership. R2 requires one joined acquisition, not a new feature or retrospective C193 proof.
 
 <!-- re-start {"iteration": 1911, "iteration_id": "Iteration1911", "cycle_id": "RE-C194", "started_utc": "2026-11-11T11:20:25.542583+00:00"} -->
 

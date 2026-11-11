@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C194",
+  "recorded_utc": "2026-11-11T12:52:55.601174+00:00",
+  "original_acceptance_four_groups_unchanged": true,
+  "start_and_canonical_report_suffix_verbatim": true,
+  "preserved_iterations": [
+    1911
+  ],
+  "outcomes": {
+    "1911": "completed"
+  },
+  "verbatim_archives_match_originals": true,
+  "archive_hashes_match": true,
+  "old_global_history_preserved_as_exact_suffix": true,
+  "canonical_artifacts_unchanged_since_review": true,
+  "new_plan_reports_metadata_agree": true,
+  "checks": "Selective reading and byte/hash/metadata comparisons only; no tests/build/game/child/mutation rerun. Parent runs verify-revision after independent bridge verification.",
+  "owner_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "218420ece7306cd222705d5ae0b9d13b702fbb343a0e3575fece38e6fa742f1d",
+    "AUTONOMOUS_RE_REPORTS.md": "a808f6da54324c1f4bb260265aed5157b68b908fc13105808724a00452e6fe09",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "5f031af56a59c691edb4e64ab65c6e3ad1e05124373bd58c0734f5a55efef06c",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "10d20ea7bff84e26b84953f22d344d82e676893d7cac625935919b3e9d38666e"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C194/task-plan-r1.md",
+      "sha256": "32dab12c1115fd1205a05c27cfc2220bcf69e4f841d9318a12d6de85368b06fc"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C194/iteration-reports-before-r2.md",
+      "sha256": "fb6776dc2b909df9c3f72ac5d5ed05a9f8e3d4567bf5e47ee2bf68f9f4cf54ac"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C194/revision1-closure.json",
+      "sha256": "d42ddc8ee67eb42b500719841197722508512e5a3108a9120907c6a195780347"
+    }
+  ],
+  "state_alignment": "RE-C194 r2/G4/N1; baseline1910/review1911; cycle1/10, interval0/1; next1912/review1912. Append explicit PID14580/27-command/target-case/refusal-scope correction; keep1911 COMPLETED and canonical report.",
+  "reporter_required": false
+}

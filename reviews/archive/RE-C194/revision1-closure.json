@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C194",
+  "revision": 1,
+  "next_revision": 2,
+  "status": "superseded_revision",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "decision": "revise_approach",
+  "recorded_utc": "2026-11-11T12:49:19.665062+00:00",
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C194-r1.md",
+  "review_sha256": "0e617372df9cee75743bed10aa3e002be458b5a87ea02aa6b1f40556b543a1a4",
+  "preserved_iterations": [
+    1911
+  ],
+  "iteration_range": [
+    1911,
+    1911
+  ],
+  "outcomes": {
+    "1911": "completed"
+  },
+  "cycle_started_iterations": 1,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 9,
+  "baseline_iteration": 1910,
+  "old_review_baseline": 1910,
+  "final_interval_started_iterations": 1,
+  "old_review_budget": 3,
+  "next_review_baseline": 1911,
+  "next_review_budget": 1,
+  "next_iteration": 1912,
+  "review_after_iteration": 1912,
+  "report_reset": false,
+  "reporter_required": false,
+  "closed_cycle_reporter_inputs": null,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C194/task-plan-r1.md",
+      "sha256": "32dab12c1115fd1205a05c27cfc2220bcf69e4f841d9318a12d6de85368b06fc"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C194/iteration-reports-before-r2.md",
+      "sha256": "fb6776dc2b909df9c3f72ac5d5ed05a9f8e3d4567bf5e47ee2bf68f9f4cf54ac"
+    }
+  ],
+  "summary": "Feature and bounded packaged continuation supported; original live source-fault identical retry and complete immediate preservation envelope unacquired. One same-cycle integrated iteration."
+}

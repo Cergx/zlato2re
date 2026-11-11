@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "kind": "pre_revision_recovery",
+  "cycle_id": "RE-C194",
+  "from_revision": 1,
+  "to_revision": 2,
+  "cycle_closed": false,
+  "preserved_iterations": [
+    1911
+  ],
+  "recorded_utc": "2026-11-11T12:49:19.665062+00:00",
+  "original_owner_sha256": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "32dab12c1115fd1205a05c27cfc2220bcf69e4f841d9318a12d6de85368b06fc",
+    "AUTONOMOUS_RE_REPORTS.md": "fb6776dc2b909df9c3f72ac5d5ed05a9f8e3d4567bf5e47ee2bf68f9f4cf54ac",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "9647b86a2888d7d41c9eb040af397690c60539a96d13d118621bfad992fbfae7",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "07fee21f8a1d1a3ab3f80edf50461ee5e7439909c7bf796964484e260977abda"
+  },
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C194/task-plan-r1.md",
+      "sha256": "32dab12c1115fd1205a05c27cfc2220bcf69e4f841d9318a12d6de85368b06fc"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C194/iteration-reports-before-r2.md",
+      "sha256": "fb6776dc2b909df9c3f72ac5d5ed05a9f8e3d4567bf5e47ee2bf68f9f4cf54ac"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C194/revision1-closure.json",
+      "sha256": "d42ddc8ee67eb42b500719841197722508512e5a3108a9120907c6a195780347"
+    }
+  ],
+  "review_path": "reviews/review-RE-C194-r1.md",
+  "review_sha256": "0e617372df9cee75743bed10aa3e002be458b5a87ea02aa6b1f40556b543a1a4",
+  "report_reset": false,
+  "reporter_required": false,
+  "instruction": "Pending review remains pending until parent verifies bridge and applies ready in-cycle revision; never activate or begin before that."
+}
