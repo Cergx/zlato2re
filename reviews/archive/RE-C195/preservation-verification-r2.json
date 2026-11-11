@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C195",
+  "recorded_utc": "2026-11-11T15:02:33.051075+00:00",
+  "checks": {
+    "final_plan_verbatim": true,
+    "final_reports_verbatim": true,
+    "preclose_global_verbatim": true,
+    "all_starts_and_report_markers_preserved": [
+      1913,
+      1914
+    ],
+    "global_untouched_lines_preserved": true,
+    "history_preexisting_bytes_preserved": true,
+    "canonical_run_bytes_preserved": true,
+    "successor_metadata_matches": true,
+    "successor_reports_no_starts_or_reports": true,
+    "state_high_water1914_and_review_still_pending": true
+  },
+  "archives_before_reset": [
+    {
+      "path": "reviews/archive/RE-C195/task-plan-r2.md",
+      "sha256": "7cd77a3833e61944c2faeaaba39581a24f8c0c7386b55f14d370f7e559ef7a3f"
+    },
+    {
+      "path": "reviews/archive/RE-C195/iteration-reports.md",
+      "sha256": "8af13343de8795a94853f55c75fd28a3bec5eb729f8615a1afb9b1e7971cecd1"
+    },
+    {
+      "path": "reviews/archive/RE-C195/global-plan-before-close.md",
+      "sha256": "50e83a6d3ab69993f85fd54948cf72b19b19f15b7fadea9fc797cdc4b4ec492f"
+    },
+    {
+      "path": "reviews/archive/RE-C195/closure.json",
+      "sha256": "bdb2f1a28d39de69d609e16108890518ea01569e51905423b3f5635079a411fd"
+    }
+  ],
+  "verification_scope": "Selective owner-file metadata/hash/byte preservation and retained-artifact analysis only; no RE child/verifier/mutations/tests/builds/desktop launched. Parent must independently verify bridge and apply verify-transition/activate/reporting gates."
+}

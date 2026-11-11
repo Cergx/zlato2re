@@ -1,0 +1,576 @@
+{
+  "kind": "read-only independent retained-artifact inspection; no child/verifier/test launched",
+  "pid": 19980,
+  "exit": 0,
+  "event_counts": {
+    "child_startup": 1,
+    "save_read": 522,
+    "command_boundary": 24,
+    "source_script_read": 1596,
+    "travel_call": 4,
+    "preparation_fault": 1,
+    "consumer_received_edge": 2
+  },
+  "indices": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "read_pairs": {
+    "2": true,
+    "3": true,
+    "4": true,
+    "6": true,
+    "9": true,
+    "10": true,
+    "11": true,
+    "12": true,
+    "17": true,
+    "20": true,
+    "21": true,
+    "22": true,
+    "23": true
+  },
+  "refusal_pairs": {
+    "5": true,
+    "7": true
+  },
+  "state_sections": [
+    "files",
+    "model",
+    "receivers",
+    "sources"
+  ],
+  "model_keys": [
+    "area_key",
+    "checkpoint_path",
+    "closed_view",
+    "committed",
+    "delivery",
+    "entry_point",
+    "hero_owner_items",
+    "invocation_identity",
+    "last_clear_header",
+    "last_reply",
+    "level",
+    "party",
+    "party_result",
+    "persons",
+    "policy_result",
+    "policy_state",
+    "presentation",
+    "published",
+    "quest_requests",
+    "resumed",
+    "save_counts",
+    "save_rows",
+    "script_owners",
+    "seed",
+    "session_inputs",
+    "session_values",
+    "target",
+    "text_blobs",
+    "texts",
+    "trade_preview",
+    "view"
+  ],
+  "pins_before_after_equal": true,
+  "current_pin_checks": {
+    "C:\\re\\zlato2re\\replay\\placed_session.py": true,
+    "C:\\re\\zlato2re\\replay\\placed_terminal.py": true,
+    "C:\\re\\zlato2re\\replay\\travel.py": true,
+    "C:\\re\\zlato2re\\replay\\pak_reader.py": true,
+    "C:\\re\\zlato2re\\replay\\script_parser.py": true,
+    "C:\\re\\zlato2re\\replay\\sef_text.py": true,
+    "C:\\re\\zlato2re\\automation\\host_paths.py": true,
+    "C:\\re\\zlato2re\\runs\\iteration1914-c195\\child.py": true,
+    "C:\\re\\zlato2re\\runs\\iteration1914-c195\\run_lifecycle.py": true,
+    "C:\\re\\zlato2re\\runs\\iteration1914-c195\\verify.py": true,
+    "C:\\re\\zlato2game\\Data\\levels.pak": true,
+    "C:\\re\\zlato2game\\Data\\scripts.pak": true,
+    "C:\\re\\zlato2game\\Data\\sdb.pak": true,
+    "C:\\re\\zlato2game\\Data\\items.pak": true,
+    "C:\\re\\zlato2game\\Saves\\slot0.sav": true,
+    "C:\\re\\zlato2game\\Saves\\slot1.sav": true,
+    "C:\\re\\zlato2game\\Saves\\slot2.sav": true,
+    "C:\\re\\zlato2game\\Saves\\slot3.sav": true,
+    "C:\\re\\zlato2game\\Saves\\slot4.sav": true,
+    "C:\\re\\zlato2game\\Saves\\slot5.sav": true,
+    "C:\\re\\zlato2game\\Saves\\slot6.sav": true,
+    "C:\\re\\zlato2game\\Saves\\slot7.sav": true,
+    "C:\\re\\zlato2game\\Saves\\slot8.sav": true,
+    "C:\\re\\zlato2game\\Saves\\slot9.sav": true,
+    "C:\\re\\zlato2re\\local\\host.json": true
+  },
+  "startup": {
+    "event": "child_startup",
+    "pid": 19980,
+    "argv": [],
+    "argv_exec": [
+      "C:\\Users\\serfe\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\python.exe",
+      "C:\\re\\zlato2re\\runs\\iteration1914-c195\\child.py"
+    ],
+    "cwd": "C:\\re\\zlato2re",
+    "resolver_values": {
+      "authoritative_zlato2": "C:\\re\\zlato2game",
+      "pak_data_dir": "C:\\re\\zlato2game\\Data",
+      "saves_dir": "C:\\re\\zlato2game\\Saves"
+    }
+  },
+  "raw_artifacts": {
+    "manifest.json": {
+      "bytes": 6300,
+      "sha256": "e738c577b9c7b1b087bd413584ecab6598e43c7a2d506be6cbd0d53849d57e0d"
+    },
+    "observations.jsonl": {
+      "bytes": 9316173,
+      "sha256": "5b412a1237768b9fe2eba67c7690fffa1699ac08e240c889133ed83d245fb8fb"
+    },
+    "stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdin.txt": {
+      "bytes": 391,
+      "sha256": "f6e7decfc029aecbafa30d8e0323a67c6a95269883b001fcc4a98da6327ea0fe"
+    },
+    "stdout.txt": {
+      "bytes": 22174,
+      "sha256": "a5f18129fdb2a8d627cbd5080ec027c1390a56d63bc02bd0f216efb00ee0b788"
+    },
+    "verify.json": {
+      "bytes": 828,
+      "sha256": "313626bf2e5034f0136aa9ececd193b1c80b1ac8a6a0720a0153384b8e0bcd2d"
+    }
+  },
+  "controls": {
+    "baseline_unmodified_copy": {
+      "semantic_failures": [],
+      "exception_failures": []
+    },
+    "duplicate_boundary_index": {
+      "semantic_failures": [
+        "boundary count 25"
+      ],
+      "exception_failures": [
+        "KeyError: 'boundaries'",
+        "KeyError: 'boundaries'",
+        "KeyError: 'boundaries'"
+      ]
+    },
+    "malformed_boundary_row": {
+      "semantic_failures": [
+        "boundary 1 command is not a string"
+      ],
+      "exception_failures": [
+        "KeyError: 'boundaries'",
+        "KeyError: 'boundaries'",
+        "KeyError: 'boundaries'"
+      ]
+    },
+    "malformed_nested_state": {
+      "semantic_failures": [
+        "boundary 5 state_after.model is not a dict"
+      ],
+      "exception_failures": [
+        "KeyError: 'boundaries'",
+        "KeyError: 'boundaries'",
+        "KeyError: 'boundaries'"
+      ]
+    },
+    "malformed_observation_event": {
+      "semantic_failures": [
+        "row 63 has no string event"
+      ],
+      "exception_failures": [
+        "KeyError: 'startup'",
+        "KeyError: 'boundaries'",
+        "KeyError: 'boundaries'",
+        "KeyError: 'rows'"
+      ]
+    },
+    "malformed_pak_descriptor": {
+      "semantic_failures": [
+        "boundary 5 state_after levels Pak missing entries_count"
+      ],
+      "exception_failures": [
+        "KeyError: 'boundaries'",
+        "KeyError: 'boundaries'",
+        "KeyError: 'boundaries'"
+      ]
+    },
+    "malformed_save_file_map": {
+      "semantic_failures": [
+        "boundary 5 state_after save file count 9"
+      ],
+      "exception_failures": [
+        "KeyError: 'boundaries'",
+        "KeyError: 'boundaries'",
+        "KeyError: 'boundaries'"
+      ]
+    },
+    "missing_boundary_index": {
+      "semantic_failures": [
+        "boundary count 23"
+      ],
+      "exception_failures": [
+        "KeyError: 'boundaries'",
+        "KeyError: 'boundaries'",
+        "KeyError: 'boundaries'"
+      ]
+    },
+    "omitted_receiver_role": {
+      "semantic_failures": [
+        "boundary 5 state_after receiver roles"
+      ],
+      "exception_failures": [
+        "KeyError: 'boundaries'",
+        "KeyError: 'boundaries'",
+        "KeyError: 'boundaries'"
+      ]
+    },
+    "tamper_destination_output": {
+      "semantic_failures": [
+        "stale preview refusal count 3"
+      ],
+      "exception_failures": []
+    },
+    "tamper_fault_restoration": {
+      "semantic_failures": [
+        "binding not restored before raise"
+      ],
+      "exception_failures": []
+    },
+    "tamper_pin_population": {
+      "semantic_failures": [
+        "pin population differs: {'C:\\\\re\\\\zlato2game\\\\Data\\\\items.pak'}"
+      ],
+      "exception_failures": [
+        "KeyError: 'C:\\\\re\\\\zlato2game\\\\Data\\\\items.pak'"
+      ]
+    },
+    "tamper_preview_retirement": {
+      "semantic_failures": [
+        "source preview survived travel"
+      ],
+      "exception_failures": []
+    },
+    "tamper_retry_args": {
+      "semantic_failures": [
+        "retry args differ"
+      ],
+      "exception_failures": []
+    }
+  },
+  "all_48_state_file_populations_exact": true,
+  "all_480_file_observations_join_current": true,
+  "stdout_prompt_count": 24,
+  "command_output_blocks": [
+    {
+      "index": 1,
+      "command": "4293",
+      "body": "Closed the conversation.\nTrade request from РўРѕСЂРіРѕРІРµС† Р±СЂРѕРЅРµР№ РњРµР¶РєРѕ (L2_1.P55_Korchma_Trader1) -> scripts\\inventory\\inv009_armor_trader.inv\n  PORT_ONLY read-only inventory RESOURCE: not merchant identity, owned/current stock, a price or a quantity; numeric tuples are raw.\n  rows: 417 in 21 pages of 20; page 1/21 shows rows 1..20\n  [1] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t1,10,100,500,1000\n  [2] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t1,10,100,625,1250\n  [3] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t1,10,100,785,1570\n  [4] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t3,13,100,985,1970\n  [5] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t6,16,100,1235,2470\n  [6] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t9,19,100,1545,3090\n  [7] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t12,22,100,1935,3870\n  [8] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t15,25,100,2420,4840\n  [9] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t18,28,100,3025,6050\n  [10] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t21,31,100,3785,7570\n  [11] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t24,34,100,4735,9470\n  [12] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t27,37,100,5920,11840\n  [13] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t30,100,100,7400,14800\n  [14] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t33,100,100,9250,18500\n  [15] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t36,100,100,11565,23130\n  [16] HLM_1_01_1\tref 249\tРљР°РјРµРЅРЅС‹Р№ С€Р»РµРј\t1,10,50,1,3\n  [17] HLM_1_01_2\tref 250\tРљР°РјРµРЅРЅС‹Р№ РѕР±СЂСѓС‡\t1,10,50,1,3\n  [18] HLM_1_02_1\tref 251\tР–РµР»РµР·РЅС‹Р№ С€Р»РµРј\t3,13,50,1,3\n  [19] HLM_1_03_1\tref 256\tР”РµСЂРµРІСЏРЅРЅС‹Р№ С€Р»РµРј\t1,10,50,1,3\n  [20] HLM_1_03_2\tref 261\tР”РµСЂРµРІСЏРЅРЅС‹Р№ РѕР±СЂСѓС‡\t1,10,50,1,3\n  trade-page <n> shows another page of this preview (1..21); trade-row <n> shows one exact row by its GLOBAL 1-based source-order ordinal, which is the only selector because the technical id repeats (15 money rows share one).\n"
+    },
+    {
+      "index": 2,
+      "command": "trade-page 1",
+      "body": "Trade request from РўРѕСЂРіРѕРІРµС† Р±СЂРѕРЅРµР№ РњРµР¶РєРѕ (L2_1.P55_Korchma_Trader1) -> scripts\\inventory\\inv009_armor_trader.inv\n  PORT_ONLY read-only inventory RESOURCE: not merchant identity, owned/current stock, a price or a quantity; numeric tuples are raw.\n  rows: 417 in 21 pages of 20; page 1/21 shows rows 1..20\n  [1] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t1,10,100,500,1000\n  [2] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t1,10,100,625,1250\n  [3] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t1,10,100,785,1570\n  [4] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t3,13,100,985,1970\n  [5] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t6,16,100,1235,2470\n  [6] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t9,19,100,1545,3090\n  [7] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t12,22,100,1935,3870\n  [8] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t15,25,100,2420,4840\n  [9] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t18,28,100,3025,6050\n  [10] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t21,31,100,3785,7570\n  [11] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t24,34,100,4735,9470\n  [12] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t27,37,100,5920,11840\n  [13] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t30,100,100,7400,14800\n  [14] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t33,100,100,9250,18500\n  [15] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t36,100,100,11565,23130\n  [16] HLM_1_01_1\tref 249\tРљР°РјРµРЅРЅС‹Р№ С€Р»РµРј\t1,10,50,1,3\n  [17] HLM_1_01_2\tref 250\tРљР°РјРµРЅРЅС‹Р№ РѕР±СЂСѓС‡\t1,10,50,1,3\n  [18] HLM_1_02_1\tref 251\tР–РµР»РµР·РЅС‹Р№ С€Р»РµРј\t3,13,50,1,3\n  [19] HLM_1_03_1\tref 256\tР”РµСЂРµРІСЏРЅРЅС‹Р№ С€Р»РµРј\t1,10,50,1,3\n  [20] HLM_1_03_2\tref 261\tР”РµСЂРµРІСЏРЅРЅС‹Р№ РѕР±СЂСѓС‡\t1,10,50,1,3\n  trade-page <n> shows another page of this preview (1..21); trade-row <n> shows one exact row by its GLOBAL 1-based source-order ordinal, which is the only selector because the technical id repeats (15 money rows share one).\n"
+    },
+    {
+      "index": 3,
+      "command": "trade-row 1",
+      "body": "Trade row 1 of 417 from РўРѕСЂРіРѕРІРµС† Р±СЂРѕРЅРµР№ РњРµР¶РєРѕ (L2_1.P55_Korchma_Trader1) -> scripts\\inventory\\inv009_armor_trader.inv\n  PORT_ONLY read-only row detail of the current preview: not merchant identity, owned or current stock, a price or a quantity; the numeric tuple is raw.\n  ordinal: 1 (1-based source order; the technical id is not a unique selector)\n  id: MON_1_0_1\n  reference: 812 (provenance: sdb\\items\\tech_names.sdb)\n  name: Р”РµРЅСЊРіРё (provenance: sdb\\items\\lit_names.sdb)\n  description: Р­С‚Рѕ РјРѕРЅРµС‚С‹, РїСЂРёРЅСЏС‚С‹Рµ РґР»СЏ С…РѕР¶РґРµРЅРёСЏ РїРѕ РІСЃРµРјСѓ РјРёСЂСѓ. РЇРІР»СЏСЋС‚СЃСЏ РѕР±С‰РµРїСЂРёРЅСЏС‚РѕР№ РµРґРёРЅРёС†РµР№ РѕР±РјРµРЅР°. РҐРѕСЂРѕС€Рѕ, РєРѕРіРґР° РёС… РјРЅРѕРіРѕвЂ¦ (provenance: sdb\\items\\descriptions.sdb)\n  raw_numbers: 1,10,100,500,1000\n"
+    },
+    {
+      "index": 4,
+      "command": "trade-find MON_1_0_1",
+      "body": "Trade find MON_1_0_1 in the current preview from РўРѕСЂРіРѕРІРµС† Р±СЂРѕРЅРµР№ РњРµР¶РєРѕ (L2_1.P55_Korchma_Trader1) -> scripts\\inventory\\inv009_armor_trader.inv\n  PORT_ONLY read-only exact-key lookup in the current inventory RESOURCE: not merchant identity, owned/current stock, a price or a quantity; the numeric tuples are raw; duplicate ids are separate source rows.\n  query: MON_1_0_1 (exact case-sensitive technical id); matches: 15 of 417 in source order\n  [1] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t1,10,100,500,1000\n  [2] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t1,10,100,625,1250\n  [3] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t1,10,100,785,1570\n  [4] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t3,13,100,985,1970\n  [5] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t6,16,100,1235,2470\n  [6] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t9,19,100,1545,3090\n  [7] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t12,22,100,1935,3870\n  [8] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t15,25,100,2420,4840\n  [9] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t18,28,100,3025,6050\n  [10] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t21,31,100,3785,7570\n  [11] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t24,34,100,4735,9470\n  [12] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t27,37,100,5920,11840\n  [13] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t30,100,100,7400,14800\n  [14] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t33,100,100,9250,18500\n  [15] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t36,100,100,11565,23130\n  trade-row <n> shows one exact match by its GLOBAL 1-based source-order ordinal; this lookup selected nothing.\n"
+    },
+    {
+      "index": 5,
+      "command": "travel L2_2_1 tg_exit_L2_1.scr",
+      "body": "Refused: no packaged outgoing script tg_exit_L2_1.scr from l2_1; state unchanged.\n"
+    },
+    {
+      "index": 6,
+      "command": "trade-row 1",
+      "body": "Trade row 1 of 417 from РўРѕСЂРіРѕРІРµС† Р±СЂРѕРЅРµР№ РњРµР¶РєРѕ (L2_1.P55_Korchma_Trader1) -> scripts\\inventory\\inv009_armor_trader.inv\n  PORT_ONLY read-only row detail of the current preview: not merchant identity, owned or current stock, a price or a quantity; the numeric tuple is raw.\n  ordinal: 1 (1-based source order; the technical id is not a unique selector)\n  id: MON_1_0_1\n  reference: 812 (provenance: sdb\\items\\tech_names.sdb)\n  name: Р”РµРЅСЊРіРё (provenance: sdb\\items\\lit_names.sdb)\n  description: Р­С‚Рѕ РјРѕРЅРµС‚С‹, РїСЂРёРЅСЏС‚С‹Рµ РґР»СЏ С…РѕР¶РґРµРЅРёСЏ РїРѕ РІСЃРµРјСѓ РјРёСЂСѓ. РЇРІР»СЏСЋС‚СЃСЏ РѕР±С‰РµРїСЂРёРЅСЏС‚РѕР№ РµРґРёРЅРёС†РµР№ РѕР±РјРµРЅР°. РҐРѕСЂРѕС€Рѕ, РєРѕРіРґР° РёС… РјРЅРѕРіРѕвЂ¦ (provenance: sdb\\items\\descriptions.sdb)\n  raw_numbers: 1,10,100,500,1000\n"
+    },
+    {
+      "index": 7,
+      "command": "travel L2_2_1 tg_exit_L2_2_1.scr",
+      "body": "Refused: simulated travel source preparation fault; restored; state unchanged.\n"
+    },
+    {
+      "index": 8,
+      "command": "travel L2_2_1 tg_exit_L2_2_1.scr",
+      "body": "Travelled to l2_2_1 entry=L2_2_1_e_L2_1 x=32 y=94 direction=7 script=tg_exit_L2_2_1.scr (PORT_ONLY; entry is not an actor).\n"
+    },
+    {
+      "index": 9,
+      "command": "trade-page 1",
+      "body": "Refused: there is no current trade request preview; open a closed trade request first; state unchanged.\n"
+    },
+    {
+      "index": 10,
+      "command": "trade-row 1",
+      "body": "Refused: there is no current trade request preview; open a closed trade request first; state unchanged.\n"
+    },
+    {
+      "index": 11,
+      "command": "trade-find MON_1_0_1",
+      "body": "Refused: there is no current trade request preview; open a closed trade request first; state unchanged.\n"
+    },
+    {
+      "index": 12,
+      "command": "inspect",
+      "body": "{\"identity\": {\"level\": \"l2_2_1\", \"target\": [32, 94], \"area_key\": \"RL_5\", \"seed\": 12345, \"person_id\": null, \"entry_point\": {\"name\": \"L2_2_1_e_L2_1\", \"x\": 32, \"y\": 94, \"direction\": 7, \"source_level\": \"l2_1\", \"script_name\": \"tg_exit_L2_2_1.scr\", \"target_level\": \"L2_2_1\"}, \"policy\": \"PORT_ONLY calculated placed dialogue; the packaged page, replies, carried variables and text are real. Native actor admission, proximity, movement, timing, audio and native RNG are not claimed.\"}, \"checkpoint_identity\": {\"level\": \"l2_2_1\", \"target\": [32, 94], \"area_key\": \"RL_5\", \"seed\": 12345}, \"resumed\": false, \"page\": null, \"replies\": [], \"committed_overrides\": {}, \"quest_requests\": [], \"current_owner\": null, \"party\": {\"members\": [\"L2_1.P143_Zemfira\"], \"size\": 2}, \"party_result\": null, \"script_owners\": {}, \"last_reply\": null, \"published\": null, \"closed_kind\": null, \"delivery\": {\"generation\": 2, \"active\": false}, \"retired_header\": null}\n"
+    },
+    {
+      "index": 13,
+      "command": "speaker 39 18",
+      "body": "Page 13762 (L2_2.P72_Alfey)\nРўС‹ РїРѕС…РѕР¶ РЅР° РѕС‡РµСЂРµРґРЅРѕРіРѕ РЅРµСѓРґР°С‡РЅРёРєР°, РєРѕС‚РѕСЂС‹Р№ СЃР°Рј РЅРµ Р·РЅР°РµС‚, С‡РµРіРѕ С…РѕС‡РµС‚ Рё РїРѕСЌС‚РѕРјСѓ РјРµРґР»РµРЅРЅРѕ Р·РґРµСЃСЊ СЃРїРёРІР°РµС‚СЃСЏ.\n1. РЇ Р·РЅР°СЋ, С‡РµРіРѕ С…РѕС‡Сѓ. РЈ РјРµРЅСЏ РµСЃС‚СЊ С†РµР»СЊ.\n2. РЇ РЅРµ С…РѕС‡Сѓ СЃ С‚РѕР±РѕР№ СЂР°Р·РіРѕРІР°СЂРёРІР°С‚СЊ. РџРѕРєР°.\nReplies: 13763, 13764\nChoices: choose 1=13763, choose 2=13764\n"
+    },
+    {
+      "index": 14,
+      "command": "choose 1",
+      "body": "Choice 1 -> reply 13763.\nPage 13765 (L2_2.P72_Alfey)\nР­С‚Рѕ РІСЃРµРіРѕ Р»РёС€СЊ СЃР°РјРѕРѕР±РјР°РЅ. Р’ Р»СѓС‡С€РµРј СЃР»СѓС‡Р°Рµ, СЌС‚Рѕ Сѓ С†РµР»Рё РµСЃС‚СЊ С‚С‹. Р’ С…СѓРґС€РµРј - РЅРµС‚ РЅРё С†РµР»Рё, РЅРё С‚РµР±СЏ.\n1. РўС‹ РјРЅРµ РЅР°РґРѕРµР», РїРѕРєР°.\n2. Р¦РµР»СЊ, РЅР°РІРµСЂРЅРѕРµ, РЅРёРєР°Рє РЅРµ СЃРІСЏР·Р°РЅР° СЃ Р»РёС‡РЅРѕСЃС‚СЊСЋ. РќРѕ РєРѕРіРґР° Р»РёС‡РЅРѕСЃС‚СЊ Рё С†РµР»СЊ РёРјРµСЋС‚ РѕР±С‰РёР№ РІРµРєС‚РѕСЂ, Р»РёС‡РЅРѕСЃС‚СЊ РјРѕР¶РµС‚ СЃРєР°Р·Р°С‚СЊ, С‡С‚Рѕ Сѓ РЅРµРµ РµСЃС‚СЊ С†РµР»СЊ, РїРѕС‚РѕРјСѓ РєР°Рє РѕРЅР° РІС‹С€Рµ. РЎР°Рј РїРѕ СЃРµР±Рµ С‡РµР»РѕРІРµС‡РµСЃРєРёР№ РґСѓС… РІС‹С€Рµ РЅРµ С‚РѕР»СЊРєРѕ С†РµР»Рё, РЅРѕ Рё СЃР»РѕРІ, Р·РІРµР·Рґ Рё РґР°Р¶Рµ С‚РѕСЃРєРё.\nReplies: 13766, 13767\nChoices: choose 1=13766, choose 2=13767\n"
+    },
+    {
+      "index": 15,
+      "command": "dismiss",
+      "body": "Dismissed; the page is closed.\n"
+    },
+    {
+      "index": 16,
+      "command": "travel L2_1 tg_exit_L2_1.scr",
+      "body": "Travelled to l2_1 entry=L2_1_e_L2_2_1 x=49 y=83 direction=5 script=tg_exit_L2_1.scr (PORT_ONLY; entry is not an actor).\n"
+    },
+    {
+      "index": 17,
+      "command": "trade-page 1",
+      "body": "Refused: there is no current trade request preview; open a closed trade request first; state unchanged.\n"
+    },
+    {
+      "index": 18,
+      "command": "speaker 233 155",
+      "body": "Page 11654 (L2_1.P55_Korchma_Trader1)\nР–РµР»Р°РµС‚Рµ С‡С‚Рѕ-С‚Рѕ РєСѓРїРёС‚СЊ? РЈ РјРµРЅСЏ Р»СѓС‡С€РёР№ С‚РѕРІР°СЂ РІ РљРѕСЂС‡РјРµ!\n1. Р”Р°РІР°Р№ РїРѕСЃРјРѕС‚СЂРёРј, С‡С‚Рѕ Сѓ С‚РµР±СЏ РµСЃС‚СЊ...\n2. РЇ РЅРµ С…РѕС‡Сѓ С‚РѕСЂРіРѕРІР°С‚СЊ. РџРѕРєР°.\nReplies: 4293, 2661\nChoices: choose 1=4293, choose 2=2661\n"
+    },
+    {
+      "index": 19,
+      "command": "4293",
+      "body": "Closed the conversation.\nTrade request from РўРѕСЂРіРѕРІРµС† Р±СЂРѕРЅРµР№ РњРµР¶РєРѕ (L2_1.P55_Korchma_Trader1) -> scripts\\inventory\\inv009_armor_trader.inv\n  PORT_ONLY read-only inventory RESOURCE: not merchant identity, owned/current stock, a price or a quantity; numeric tuples are raw.\n  rows: 417 in 21 pages of 20; page 1/21 shows rows 1..20\n  [1] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t1,10,100,500,1000\n  [2] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t1,10,100,625,1250\n  [3] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t1,10,100,785,1570\n  [4] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t3,13,100,985,1970\n  [5] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t6,16,100,1235,2470\n  [6] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t9,19,100,1545,3090\n  [7] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t12,22,100,1935,3870\n  [8] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t15,25,100,2420,4840\n  [9] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t18,28,100,3025,6050\n  [10] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t21,31,100,3785,7570\n  [11] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t24,34,100,4735,9470\n  [12] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t27,37,100,5920,11840\n  [13] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t30,100,100,7400,14800\n  [14] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t33,100,100,9250,18500\n  [15] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t36,100,100,11565,23130\n  [16] HLM_1_01_1\tref 249\tРљР°РјРµРЅРЅС‹Р№ С€Р»РµРј\t1,10,50,1,3\n  [17] HLM_1_01_2\tref 250\tРљР°РјРµРЅРЅС‹Р№ РѕР±СЂСѓС‡\t1,10,50,1,3\n  [18] HLM_1_02_1\tref 251\tР–РµР»РµР·РЅС‹Р№ С€Р»РµРј\t3,13,50,1,3\n  [19] HLM_1_03_1\tref 256\tР”РµСЂРµРІСЏРЅРЅС‹Р№ С€Р»РµРј\t1,10,50,1,3\n  [20] HLM_1_03_2\tref 261\tР”РµСЂРµРІСЏРЅРЅС‹Р№ РѕР±СЂСѓС‡\t1,10,50,1,3\n  trade-page <n> shows another page of this preview (1..21); trade-row <n> shows one exact row by its GLOBAL 1-based source-order ordinal, which is the only selector because the technical id repeats (15 money rows share one).\n"
+    },
+    {
+      "index": 20,
+      "command": "trade-page 1",
+      "body": "Trade request from РўРѕСЂРіРѕРІРµС† Р±СЂРѕРЅРµР№ РњРµР¶РєРѕ (L2_1.P55_Korchma_Trader1) -> scripts\\inventory\\inv009_armor_trader.inv\n  PORT_ONLY read-only inventory RESOURCE: not merchant identity, owned/current stock, a price or a quantity; numeric tuples are raw.\n  rows: 417 in 21 pages of 20; page 1/21 shows rows 1..20\n  [1] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t1,10,100,500,1000\n  [2] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t1,10,100,625,1250\n  [3] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t1,10,100,785,1570\n  [4] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t3,13,100,985,1970\n  [5] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t6,16,100,1235,2470\n  [6] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t9,19,100,1545,3090\n  [7] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t12,22,100,1935,3870\n  [8] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t15,25,100,2420,4840\n  [9] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t18,28,100,3025,6050\n  [10] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t21,31,100,3785,7570\n  [11] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t24,34,100,4735,9470\n  [12] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t27,37,100,5920,11840\n  [13] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t30,100,100,7400,14800\n  [14] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t33,100,100,9250,18500\n  [15] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t36,100,100,11565,23130\n  [16] HLM_1_01_1\tref 249\tРљР°РјРµРЅРЅС‹Р№ С€Р»РµРј\t1,10,50,1,3\n  [17] HLM_1_01_2\tref 250\tРљР°РјРµРЅРЅС‹Р№ РѕР±СЂСѓС‡\t1,10,50,1,3\n  [18] HLM_1_02_1\tref 251\tР–РµР»РµР·РЅС‹Р№ С€Р»РµРј\t3,13,50,1,3\n  [19] HLM_1_03_1\tref 256\tР”РµСЂРµРІСЏРЅРЅС‹Р№ С€Р»РµРј\t1,10,50,1,3\n  [20] HLM_1_03_2\tref 261\tР”РµСЂРµРІСЏРЅРЅС‹Р№ РѕР±СЂСѓС‡\t1,10,50,1,3\n  trade-page <n> shows another page of this preview (1..21); trade-row <n> shows one exact row by its GLOBAL 1-based source-order ordinal, which is the only selector because the technical id repeats (15 money rows share one).\n"
+    },
+    {
+      "index": 21,
+      "command": "trade-row 1",
+      "body": "Trade row 1 of 417 from РўРѕСЂРіРѕРІРµС† Р±СЂРѕРЅРµР№ РњРµР¶РєРѕ (L2_1.P55_Korchma_Trader1) -> scripts\\inventory\\inv009_armor_trader.inv\n  PORT_ONLY read-only row detail of the current preview: not merchant identity, owned or current stock, a price or a quantity; the numeric tuple is raw.\n  ordinal: 1 (1-based source order; the technical id is not a unique selector)\n  id: MON_1_0_1\n  reference: 812 (provenance: sdb\\items\\tech_names.sdb)\n  name: Р”РµРЅСЊРіРё (provenance: sdb\\items\\lit_names.sdb)\n  description: Р­С‚Рѕ РјРѕРЅРµС‚С‹, РїСЂРёРЅСЏС‚С‹Рµ РґР»СЏ С…РѕР¶РґРµРЅРёСЏ РїРѕ РІСЃРµРјСѓ РјРёСЂСѓ. РЇРІР»СЏСЋС‚СЃСЏ РѕР±С‰РµРїСЂРёРЅСЏС‚РѕР№ РµРґРёРЅРёС†РµР№ РѕР±РјРµРЅР°. РҐРѕСЂРѕС€Рѕ, РєРѕРіРґР° РёС… РјРЅРѕРіРѕвЂ¦ (provenance: sdb\\items\\descriptions.sdb)\n  raw_numbers: 1,10,100,500,1000\n"
+    },
+    {
+      "index": 22,
+      "command": "trade-find MON_1_0_1",
+      "body": "Trade find MON_1_0_1 in the current preview from РўРѕСЂРіРѕРІРµС† Р±СЂРѕРЅРµР№ РњРµР¶РєРѕ (L2_1.P55_Korchma_Trader1) -> scripts\\inventory\\inv009_armor_trader.inv\n  PORT_ONLY read-only exact-key lookup in the current inventory RESOURCE: not merchant identity, owned/current stock, a price or a quantity; the numeric tuples are raw; duplicate ids are separate source rows.\n  query: MON_1_0_1 (exact case-sensitive technical id); matches: 15 of 417 in source order\n  [1] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t1,10,100,500,1000\n  [2] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t1,10,100,625,1250\n  [3] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t1,10,100,785,1570\n  [4] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t3,13,100,985,1970\n  [5] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t6,16,100,1235,2470\n  [6] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t9,19,100,1545,3090\n  [7] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t12,22,100,1935,3870\n  [8] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t15,25,100,2420,4840\n  [9] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t18,28,100,3025,6050\n  [10] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t21,31,100,3785,7570\n  [11] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t24,34,100,4735,9470\n  [12] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t27,37,100,5920,11840\n  [13] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t30,100,100,7400,14800\n  [14] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t33,100,100,9250,18500\n  [15] MON_1_0_1\tref 812\tР”РµРЅСЊРіРё\t36,100,100,11565,23130\n  trade-row <n> shows one exact match by its GLOBAL 1-based source-order ordinal; this lookup selected nothing.\n"
+    },
+    {
+      "index": 23,
+      "command": "inspect",
+      "body": "{\"identity\": {\"level\": \"l2_1\", \"target\": [233, 155], \"area_key\": \"RL_5\", \"seed\": 12345, \"person_id\": null, \"entry_point\": {\"name\": \"L2_1_e_L2_2_1\", \"x\": 49, \"y\": 83, \"direction\": 5, \"source_level\": \"l2_2_1\", \"script_name\": \"tg_exit_L2_1.scr\", \"target_level\": \"L2_1\"}, \"policy\": \"PORT_ONLY calculated placed dialogue; the packaged page, replies, carried variables and text are real. Native actor admission, proximity, movement, timing, audio and native RNG are not claimed.\"}, \"checkpoint_identity\": {\"level\": \"l2_1\", \"target\": [233, 155], \"area_key\": \"RL_5\", \"seed\": 12345}, \"resumed\": false, \"page\": null, \"replies\": [], \"committed_overrides\": {\"L23_alfey_povtor\": 3.0}, \"quest_requests\": [], \"current_owner\": null, \"party\": null, \"party_result\": null, \"script_owners\": {}, \"last_reply\": 4293, \"published\": null, \"closed_kind\": \"placed_close\", \"delivery\": {\"generation\": 7, \"active\": false}, \"retired_header\": \"070000000000000000000000\"}\n"
+    },
+    {
+      "index": 24,
+      "command": "quit",
+      "body": "Session closed.\n"
+    }
+  ],
+  "retry_boundary_identical": true,
+  "selected_progression": {
+    "1": {
+      "level": "l2_1",
+      "target": [
+        233,
+        155
+      ],
+      "entry_point": null,
+      "committed": {},
+      "hero_owner_items": null,
+      "quest_requests": [],
+      "script_owners": {},
+      "policy_state": {
+        "policies": {},
+        "flags": {}
+      },
+      "policy_result": null,
+      "party": null,
+      "party_result": null
+    },
+    "7": {
+      "level": "l2_1",
+      "target": [
+        233,
+        155
+      ],
+      "entry_point": null,
+      "committed": {},
+      "hero_owner_items": null,
+      "quest_requests": [],
+      "script_owners": {},
+      "policy_state": {
+        "policies": {},
+        "flags": {}
+      },
+      "policy_result": null,
+      "party": null,
+      "party_result": null
+    },
+    "8": {
+      "level": "l2_2_1",
+      "target": [
+        32,
+        94
+      ],
+      "entry_point": {
+        "name": "L2_2_1_e_L2_1",
+        "x": 32,
+        "y": 94,
+        "direction": 7,
+        "source_level": "l2_1",
+        "script_name": "tg_exit_L2_2_1.scr",
+        "target_level": "L2_2_1"
+      },
+      "committed": {},
+      "hero_owner_items": null,
+      "quest_requests": [],
+      "script_owners": {},
+      "policy_state": {
+        "policies": {},
+        "flags": {}
+      },
+      "policy_result": null,
+      "party": "HeroParty(members=('L2_1.P143_Zemfira',))",
+      "party_result": null
+    },
+    "14": {
+      "level": "l2_2_1",
+      "target": [
+        39,
+        18
+      ],
+      "entry_point": {
+        "name": "L2_2_1_e_L2_1",
+        "x": 32,
+        "y": 94,
+        "direction": 7,
+        "source_level": "l2_1",
+        "script_name": "tg_exit_L2_2_1.scr",
+        "target_level": "L2_2_1"
+      },
+      "committed": {
+        "L23_alfey_povtor": 3.0
+      },
+      "hero_owner_items": null,
+      "quest_requests": [],
+      "script_owners": {},
+      "policy_state": {
+        "policies": {},
+        "flags": {}
+      },
+      "policy_result": null,
+      "party": "HeroParty(members=('L2_1.P143_Zemfira',))",
+      "party_result": null
+    },
+    "16": {
+      "level": "l2_1",
+      "target": [
+        49,
+        83
+      ],
+      "entry_point": {
+        "name": "L2_1_e_L2_2_1",
+        "x": 49,
+        "y": 83,
+        "direction": 5,
+        "source_level": "l2_2_1",
+        "script_name": "tg_exit_L2_1.scr",
+        "target_level": "L2_1"
+      },
+      "committed": {
+        "L23_alfey_povtor": 3.0
+      },
+      "hero_owner_items": null,
+      "quest_requests": [],
+      "script_owners": {},
+      "policy_state": {
+        "policies": {},
+        "flags": {}
+      },
+      "policy_result": null,
+      "party": null,
+      "party_result": null
+    },
+    "19": {
+      "level": "l2_1",
+      "target": [
+        233,
+        155
+      ],
+      "entry_point": {
+        "name": "L2_1_e_L2_2_1",
+        "x": 49,
+        "y": 83,
+        "direction": 5,
+        "source_level": "l2_2_1",
+        "script_name": "tg_exit_L2_1.scr",
+        "target_level": "L2_1"
+      },
+      "committed": {
+        "L23_alfey_povtor": 3.0
+      },
+      "hero_owner_items": null,
+      "quest_requests": [],
+      "script_owners": {},
+      "policy_state": {
+        "policies": {},
+        "flags": {}
+      },
+      "policy_result": null,
+      "party": null,
+      "party_result": null
+    }
+  },
+  "recorded_utc": "2026-11-11T14:56:24.062295+00:00",
+  "remaining_proof_gaps": [
+    "Entries are sorted before hashing: source order is unobserved.",
+    "publish callable and allow_journey profile are not observed or explicitly excluded.",
+    "Malformed structure controls record named first failure plus downstream KeyError; travel_call/outcome and model nested types remain unguarded.",
+    "Missing/duplicate controls change cardinality; no same-size duplicate/index control or independently targeted immediate-retry successor control.",
+    "startup argv_exec reconstructs sys.argv and omits the actual -B switch; launcher code contains it.",
+    "Raw streams are retained and independently hashed by this review, not launch-manifest length/digest joins or per-command stream boundaries.",
+    "source_script_read observes only level .scr; verifier checks path prefix but not member/data digest joins; full Pak bytes/index maps are retained, not all consumed-member provenance."
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "closed_cycle_reporter_inputs",
+  "cycle_id": "RE-C195",
+  "final_revision": 2,
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "iteration_range": [
+    1913,
+    1914
+  ],
+  "archived_plan": "reviews/archive/RE-C195/task-plan-r2.md",
+  "archived_reports": "reviews/archive/RE-C195/iteration-reports.md",
+  "closure": "reviews/archive/RE-C195/closure.json",
+  "review": "reviews/review-RE-C195-r2.md",
+  "reviewer_verification": "reviews/archive/RE-C195/reviewer-verification-r2.json",
+  "selective_evidence": [
+    "evidence/product-iteration-1913.json",
+    "evidence/product-iteration-1914.json"
+  ],
+  "corrections_override_evidence_claims": [
+    "Entries are sorted before hashing: source order is unobserved.",
+    "publish callable and allow_journey profile are not observed or explicitly excluded.",
+    "Malformed structure controls record named first failure plus downstream KeyError; travel_call/outcome and model nested types remain unguarded.",
+    "Missing/duplicate controls change cardinality; no same-size duplicate/index control or independently targeted immediate-retry successor control.",
+    "startup argv_exec reconstructs sys.argv and omits the actual -B switch; launcher code contains it.",
+    "Raw streams are retained and independently hashed by this review, not launch-manifest length/digest joins or per-command stream boundaries.",
+    "source_script_read observes only level .scr; verifier checks path prefix but not member/data digest joins; full Pak bytes/index maps are retained, not all consumed-member provenance.",
+    "Two COMPLETED starts are preserved; final cycle count2/10, not assignment pre-1914 count1/10.",
+    "All48 before/after maps include480 save records;522 observed save-read events include those480 observer reads, not522 independent product consumption events.",
+    "14 aggregate control rows include an unmodified baseline; malformed control reports retain downstream KeyError after the named first guard."
+  ],
+  "report_requirements": [
+    "Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md. Edit RESULTS_RU only; no delegation/research/product/STATE/plan/status writes.",
+    "One unique cycle_result for RE-C195, normally60–120 Russian words. Use fresh parent-sampled recorded_utc supplied at actual dispatch, not archive timestamp; absent value keeps reporting pending.",
+    "Say CLOSED PARTIAL, two COMPLETED starts1913–1914.1913 repaired successful-travel retirement of actual source P55 preview/closed receipt while refusal preserves usability.1914 changed instrumentation only, no additional gameplay.",
+    "Say held CLI verified real entry-reader fault/restoration/immediate identical retry, destination P72_Alfey action, return retaining committed scalar and fresh source reoffer. PORT_ONLY resource preview, not a trade transaction or native world transport/persistence.",
+    "Groups1/2 bounded supported;3/4 incomplete despite full recorded-pair/save-file observation: sorted entry hashes lose ordering and malformed controls still produce downstream KeyError. Do not repeat complete-semantic-guard/full-proof claims.",
+    "Project incomplete, optimization unmeasured. Reference deciding review. C196 is selected direction only, not executed. Preserve all prior-cycle verdicts."
+  ],
+  "parent_gates": "Dispatch once only after independently verified bridge and verify-transition/activate. Supply fresh recorded_utc, verify role/identity/execution/usage/nonempty result and unique complete marker, acknowledge before1915."
+}

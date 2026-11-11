@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C195",
+  "final_revision": 2,
+  "recorded_utc": "2026-11-11T14:56:24.062295+00:00",
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "outcome": "Source-bound closed receipt/resource-preview retirement after successful travel, refused-travel usability and real destination/action/return/reoffer supported PORT_ONLY. Complete recorded state/file equality is improved, but original full ordered-receiver/model and actual-main structural/launch-attribution groups remain incomplete. No further C195 instrumentation extension.",
+  "baseline_iteration": 1912,
+  "review_baseline": 1913,
+  "review_budget": 1,
+  "iteration_range": [
+    1913,
+    1914
+  ],
+  "cycle_started_iterations": 2,
+  "cycle_started_iteration_ids": [
+    1913,
+    1914
+  ],
+  "counted_iterations": 2,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1914
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 8,
+  "durable_starts": [
+    {
+      "iteration": 1913,
+      "iteration_id": "Iteration1913",
+      "cycle_id": "RE-C195",
+      "started_utc": "2026-11-11T14:03:31.497432+00:00"
+    },
+    {
+      "iteration": 1914,
+      "iteration_id": "Iteration1914",
+      "cycle_id": "RE-C195",
+      "started_utc": "2026-11-11T14:38:13.779932+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1913,
+      "iteration_id": "Iteration1913",
+      "cycle_id": "RE-C195",
+      "outcome": "completed",
+      "body_sha256": "b277b8c9c1c2fccc02ce3e80b2c236dced3ee355775757f546470e72d62ddba0"
+    },
+    {
+      "iteration": 1914,
+      "iteration_id": "Iteration1914",
+      "cycle_id": "RE-C195",
+      "outcome": "completed",
+      "body_sha256": "239fbddf2a1871f22e34896477e01ba83ce0bffb974c897aea7114197657390d"
+    }
+  ],
+  "review_path": "reviews/review-RE-C195-r2.md",
+  "review_sha256": "ef39e97365791d0452a99229d3db689657a5c4125fd6021df82a6f6329cfbb03",
+  "reviewer_verification_path": "reviews/archive/RE-C195/reviewer-verification-r2.json",
+  "reviewer_verification_sha256": "5a1f3fde3390874bc0156da9bc3a20e84f64119a3948a127b90dbde5b17d76ee",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C195/task-plan-r2.md",
+      "sha256": "7cd77a3833e61944c2faeaaba39581a24f8c0c7386b55f14d370f7e559ef7a3f"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C195/iteration-reports.md",
+      "sha256": "8af13343de8795a94853f55c75fd28a3bec5eb729f8615a1afb9b1e7971cecd1"
+    }
+  ],
+  "previous_revision_disposition": "reviews/archive/RE-C195/revision1-closure.json",
+  "original_acceptance": {
+    "1_source_lifetime": "supported at exercised PORT_ONLY scope",
+    "2_progression_and_continuation": "supported for represented populations; owner absent and requests/orders empty",
+    "3_atomic_refusal_recovery": "partial: complete recorded state/file equal pairs and real restoration/immediate retry; ordered-entry/full receiver/model dimensions incomplete",
+    "4_finite_attributable_proof": "partial: semantic first guards still followed by KeyError; exact-index/successor controls and raw launch/member joins incomplete"
+  },
+  "required_factual_corrections": [
+    "Entries are sorted before hashing: source order is unobserved.",
+    "publish callable and allow_journey profile are not observed or explicitly excluded.",
+    "Malformed structure controls record named first failure plus downstream KeyError; travel_call/outcome and model nested types remain unguarded.",
+    "Missing/duplicate controls change cardinality; no same-size duplicate/index control or independently targeted immediate-retry successor control.",
+    "startup argv_exec reconstructs sys.argv and omits the actual -B switch; launcher code contains it.",
+    "Raw streams are retained and independently hashed by this review, not launch-manifest length/digest joins or per-command stream boundaries.",
+    "source_script_read observes only level .scr; verifier checks path prefix but not member/data digest joins; full Pak bytes/index maps are retained, not all consumed-member provenance."
+  ],
+  "successor": {
+    "cycle_id": "RE-C196",
+    "revision": 1,
+    "status": "active",
+    "type": "source-complete executable exit discovery through ordinary travel",
+    "global_milestone": "G4",
+    "baseline_iteration": 1914,
+    "review_baseline": 1914,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C195-r2.md"
+  },
+  "fixed_limits": "PORT_ONLY. No merchant transaction/native actor/world/quest/Journal/persistence/ending claim, no retrospective prior-cycle acceptance, no optimization baseline. Desktop terminally paused; mode/STOP/pause/owner/roles unchanged. Parent alone verifies/activates and obtains acknowledged C195 reporter before1915."
+}

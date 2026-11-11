@@ -136,9 +136,46 @@
   },
   "self_corrections": [
     "The 1913 observer was a 23-key projection; 1914 uses the complete observed state object (31 model keys plus receivers/sources/files) and all 13 read-only plus 2 refusal pairs.",
-    "The 1913 malformed controls could reach KeyError; 1914 guards every indexed population first and all 14 controls fail with named semantic details.",
+    "The 1913 malformed controls could reach KeyError; 1914 adds guarded populations and named first-failure details for14 controls, but downstream KeyError and count-only missing/duplicate cases remain as corrected below.",
     "The 1913 source observations were .scr reads only; 1914 additionally records the full Pak entry/by_name index populations and exact 10-save file maps at every boundary.",
     "No product change was made in 1914. The 1913 travel_to repair remains the implementation under test."
+  ],
+  "factual_corrections": [
+    {
+      "kind": "scope_correction",
+      "field": "independent_source_and_file_population.pak_indexes",
+      "as_recorded": "ordered entry count/hash and by_name count/hash",
+      "actual": "entry and by_name populations are SORTED before hashing, so the digests do not preserve Pak entry order or by_name insertion order; only membership/content identity is retained.",
+      "reason": "C195 r2 review criterion4."
+    },
+    {
+      "kind": "control_diagnostic_correction",
+      "field": "independent_proof.controls",
+      "as_recorded": "14 controls all semantic and no KeyError/TypeError",
+      "actual": "all 14 aggregate rows select only the first failing check detail. malformed_nested_state still has three downstream checks fail with KeyError:'boundaries'; malformed_observation_event also reaches missing startup/rows. Missing/duplicate controls bite boundary COUNT 23/25, not same-size index identity or the immediate-retry successor. travel_call/outcome and nested model/Pak types remain unsafe. They are not 14 exception-free semantic proofs.",
+      "reason": "C195 r2 review criterion4."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "independent_proof.startup_and_streams",
+      "as_recorded": "actual execution vector and retained raw streams",
+      "actual": "startup reconstructs [sys.executable,*sys.argv] and omits the actual launch switch -B retained only in launcher code; the manifest has no raw-stream length/digest joins or per-command output offsets.",
+      "reason": "C195 r2 review criterion4."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "held_lifecycle.save_reads/source_script_reads",
+      "as_recorded": "522 save reads and1596 source reads join configured roots and current bytes",
+      "actual": "522 save-read events include 480 observer file reads, not 522 independent game consumers; 1596 .scr reads are checked only for archive path prefix, not member/data digest joins. No all-member extraction census.",
+      "reason": "C195 r2 review criterion4."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "complete_observed_projection.model_keys",
+      "as_recorded": "complete observed state",
+      "actual": "the publish callable and allow_journey profile are not observed, so this is the complete recorded state rather than the full live model/receiver-source contract.",
+      "reason": "C195 r2 review criterion3."
+    }
   ],
   "limits": [
     "PORT_ONLY calculated placed dialogue/inventory resource; no native merchant stock/price/quantity, physical contact, actor admission, world restore or persistence claim.",
