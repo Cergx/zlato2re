@@ -748,6 +748,17 @@ class PlacedSession:
         blobs.update(self.text_blobs)
         return blobs
 
+    def joint_return_resource_blobs(self, identity):
+        """The finite sources for the joint companion scalar/order return."""
+        blobs = self.journey_resource_blobs(identity)
+        level = identity['level']
+        for prefix in ('levels\\single\\', 'levels\\multiplayer\\'):
+            member = prefix + level + '\\' + level + '.sef'
+            if member in self.levels.by_name:
+                blobs[member] = self.levels.read(member)
+                break
+        return blobs
+
     def journey_owner_resource_blobs(self, identity):
         items, sdb = self._owner_paks()
         blobs = self.journey_resource_blobs(identity)
@@ -831,6 +842,35 @@ class PlacedSession:
                 % (label, point['level'], list(point['target']), point['area_key'],
                    identity['level'], list(identity['target']), identity['area_key']))
 
+    def _joint_return_state(self):
+        """The exact returned companion scalar+order population."""
+        if self.entry_point is None:
+            return False
+        point = placed_checkpoint.JOINT_RETURN_POINT
+        if (self.level != point['level'] or tuple(self.target) != tuple(point['target'])
+                or self.area_key != point['area_key'] or self.seed != point['seed']):
+            return False
+        if self.entry_point != placed_checkpoint.JOINT_RETURN_ENTRY:
+            return False
+        if dict(self.committed) != placed_checkpoint.JOINT_RETURN_COMMITTED:
+            return False
+        if self.hero_owner is not None or self.party is None:
+            return False
+        if tuple(self.party.members) != placed_checkpoint.JOINT_RETURN_PARTY:
+            return False
+        admitted = admitted_party(self.levels, self.level)
+        if admitted is None or tuple(admitted.members) != tuple(self.party.members):
+            return False
+        if self.party_result is not None:
+            return False
+        if self.policy_state.stored() != {
+                'policies': {'L2_1.P143_Zemfira': 0},
+                'flags': {'L2_1.P143_Zemfira': 1}}:
+            return False
+        if self.script_owners or self.quest_requests:
+            return False
+        return True
+
     def _scalar_return_state(self):
         """The exact scalar-only returned P55 state; no fallback or fake owner."""
         if self.entry_point is None:
@@ -858,6 +898,8 @@ class PlacedSession:
     def _checkpoint_profile(self, require_owner=False):
         """Select one explicit profile; a mismatch refuses rather than guessing."""
         if self.entry_point is not None:
+            if self._joint_return_state():
+                return 'joint_return'
             if self._scalar_return_state():
                 return 'scalar_return'
             if self.policy_state.has_orders():
@@ -1081,13 +1123,27 @@ class PlacedSession:
         # Schema 8 represents stored companion orders; the owner and journey
         # profiles still cannot, so an order-bearing save refuses there.
         orders = self._companion_orders()
-        if orders and profile not in ('companion', 'ordered_journey', 'ordered_return'):
+        if orders and profile not in ('companion', 'ordered_journey',
+                                      'ordered_return', 'joint_return'):
             raise PlacedSessionRefused(
                 'the checkpoint schema does not represent stored ally orders')
         target = path or self.checkpoint_path
         if not target:
             raise PlacedSessionRefused('no checkpoint path was selected')
-        if profile == 'scalar_return':
+        if profile == 'joint_return':
+            identity = dict(self.identity(), entry_point=self.entry_point)
+            try:
+                blobs = self.joint_return_resource_blobs(identity)
+            except PlacedSessionRefused:
+                raise
+            except (DialogueEntryError, OSError, KeyError, ValueError) as exc:
+                raise PlacedSessionRefused(
+                    'joint scalar/order sources refused: %s' % exc) from exc
+            size = placed_checkpoint.save_joint_return_checkpoint(
+                target, identity, self.committed, self.party.members,
+                self._companion_orders(), blobs, self.session_values(),
+                evaluation_digest=self.evaluation_digest())
+        elif profile == 'scalar_return':
             identity = dict(self.identity(), entry_point=self.entry_point)
             try:
                 blobs = self.journey_resource_blobs(identity)
@@ -1244,11 +1300,63 @@ class PlacedSession:
         if self.policy_state.has_orders() and profile not in (
                 placed_checkpoint.COMPANION_PROFILE,
                 placed_checkpoint.ORDERED_JOURNEY_PROFILE,
-                placed_checkpoint.ORDERED_RETURN_PROFILE):
+                placed_checkpoint.ORDERED_RETURN_PROFILE,
+                placed_checkpoint.JOINT_RETURN_PROFILE):
             # Only these two schemas represent orders; the other profiles cannot
             # carry the live map, so loading them beside it refuses.
             raise PlacedSessionRefused(
                 'the checkpoint schema does not represent stored ally orders')
+        if profile == placed_checkpoint.JOINT_RETURN_PROFILE:
+            if not self.allow_journey:
+                raise PlacedSessionRefused(
+                    'this consumer cannot load a travel-aware journey checkpoint; '
+                    'use the placed terminal')
+            if self.script_owners:
+                raise PlacedSessionRefused(
+                    'the live script-person item moves are not representable by '
+                    'the joint scalar/order checkpoint')
+            stored = placed_checkpoint.read_joint_return_identity(payload)
+            identity = self.reconstructed_journey_identity(stored)
+            try:
+                blobs = self.joint_return_resource_blobs(identity)
+            except PlacedSessionRefused:
+                raise
+            except (DialogueEntryError, OSError, KeyError, ValueError) as exc:
+                raise PlacedSessionRefused(
+                    'joint scalar/order source refused: %s' % exc) from exc
+            try:
+                committed, members, orders = (
+                    placed_checkpoint.decode_joint_return_checkpoint(
+                        payload, identity, blobs, self.session_values(),
+                        self.evaluation_digest()))
+            except placed_checkpoint.PlacedCheckpointError as exc:
+                raise PlacedSessionRefused(
+                    'joint scalar/order refused: %s' % exc) from exc
+            self.level = identity['level']
+            self.target = tuple(identity['target'])
+            self.entry_point = identity['entry_point']
+            self.committed = committed
+            self.hero_owner = None
+            self.script_owners = {}
+            self.party = HeroParty(tuple(members))
+            self.party_result = None
+            self.policy_state = AllyPolicyState(
+                {entry['person']: entry['policy_code'] for entry in orders
+                 if entry['policy_code'] is not None},
+                {entry['person']: entry['state_flag'] for entry in orders
+                 if entry['state_flag'] is not None})
+            self.policy_result = None
+            self.quest_requests = []
+            self.checkpoint_path = path
+            self.resumed = True
+            self.closed_view = None
+            self.last_reply = None
+            self.published = None
+            self.last_clear_header = None
+            self.trade_preview = None
+            self.presentation = DialoguePresentation(None)
+            self.delivery = DialogueDelivery(self.delivery.generation, False)
+            return committed
         if profile == placed_checkpoint.ORDERED_RETURN_PROFILE:
             if not self.allow_journey:
                 raise PlacedSessionRefused(

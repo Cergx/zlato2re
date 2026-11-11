@@ -1,0 +1,87 @@
+{
+  "iteration": 1923,
+  "cycle_id": "RE-C204",
+  "revision": 1,
+  "recorded_utc": "2026-11-11T21:20:00+00:00",
+  "state_integrity": {"recorded_at_iteration": 1923},
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_checkpoint.py",
+      "replay/placed_session.py",
+      "tests/test_placed_terminal.py"
+    ],
+    "note": "New explicit schema11/profile `calculated-placed-joint-scalar-order-return-v1` for the measured companion return: committed L23_alfey_povtor=3.0, known admitted Zemfira roster, stored code0/flag1 order, absent owner, no results/requests/moves, exact l2_2_1/(110,63) identity and L2_2_1_e_L2_1 entry. Coupled strict writer/reader/session selection; existing scalar/ordered/companion/owner profiles preserved."
+  },
+  "measured": {
+    "pre_fix": {
+      "path": "runs/iteration1923-c204/pre_fix.txt",
+      "finding": "Pre-C204 writer reached scalar3, code0/flag1, admitted Zemfira and L2_2_1_e_L2_1, but save refused `the ordered checkpoint records the closed empty committed population and cannot represent ['L23_alfey_povtor']`; no file."
+    },
+    "writer": {
+      "path": "runs/iteration1923-c204/canonical/writer.manifest.json",
+      "pid": 16256, "exit": 0, "commands": 29,
+      "stdout_bytes": 24135, "stdin_bytes": 413,
+      "route": "Actual output-derived ordinals chose the Zemfira order (4391/4462/568: code0/flag1, admitted roster), P72 scalar (13763/13766: 3.0), traveled L2_1/P55 (4293), returned to companion L2_2_1, selected Zemfira and dismissed.",
+      "save_fault": "First save completed a 1470-byte temporary document, then restored exact os.replace and raised before publication; old 79-byte sentinel SHA8456ee4f…a4ad stayed; state/files equal. Immediate identical save published A 1470B SHA b372bd55…1f2f.",
+      "change_load": "After save, offered 4391/4443/568 changed the order to code1 while scalar stayed 3.0. Ordinary Load A restored code0/flag1/scalar/roster/entry; open and offered 4391/4443/568 changed to code1 again with scalar3 retained. A bytes unchanged."
+    },
+    "load_reader": {
+      "path": "runs/iteration1923-c204/canonical/load_reader.manifest.json",
+      "pid": 25644, "exit": 0, "commands": 10,
+      "stdout_bytes": 7764, "stdin_bytes": 200,
+      "fault": "Started companion, changed order to code1; Load A called the real strict joint decoder with the exact 1470B payload, restored the exact decoder then raised OSError before installation. Live code1 state, receivers and 11-file map unchanged.",
+      "retry": "Immediate identical Load restored code0/flag1/scalar/roster/entry; open and offered change produced code1 while scalar3 remained."
+    },
+    "production_main": {
+      "path": "runs/iteration1923-c204/canonical/implicit.manifest.json",
+      "pid": 7912, "exit": 0, "commands": 4,
+      "main_argv": ["--resume-checkpoint", "writer-A.json"],
+      "pre_open": "Passive state before auto-open: l2_2_1/(110,63), scalar3, party admitted Zemfira, order code0/flag1, entry L2_2_1_e_L2_1, resumed true, viewNone; invocation l2_2_1/(110,63).",
+      "continuation": "Auto-open page886; offered 4391/4443/568 changed order to code1 while scalar3 remained and roster stayed admitted."
+    },
+    "document": {
+      "path": "runs/iteration1923-c204/canonical/writer-A.json",
+      "bytes": 1470, "sha256": "b372bd554a53442ec2a2b491fb420fde0719011f9ef0b474262a7561c2ee1f2f",
+      "schema": 11,
+      "profile": "calculated-placed-joint-scalar-order-return-v1",
+      "exact": "committed {L23_alfey_povtor:3.0}; party [L2_1.P143_Zemfira]; orders [{person:L2_1.P143_Zemfira, policy_code:0, state_flag:1}]; owner/party_result/policy_result null; no script owners/requests"
+    },
+    "artifacts": {
+      "streams": "Three processes retain startup plus every command/quit/EOF span: writer29, load_reader10, implicit4 (43 total); raw stdout/stderr/stdin physical offsets and digests.",
+      "pins": "28 current product/harness/Pak/Saves/host pins per process, stable before/after.",
+      "verifier": {
+        "path": "runs/iteration1923-c204/canonical/verify.json",
+        "passed": 7, "failures": 0,
+        "checks": [
+          "artifact_structure_and_digests_are_guarded",
+          "physical_stream_offsets_and_digests_join",
+          "independent_expected_pin_population",
+          "strict_joint_return_document",
+          "ordinary_writer_combined_route",
+          "load_reader_decoder_fault_and_retry",
+          "production_main_resume_and_order_change"
+        ]
+      },
+      "controls": {
+        "path": "runs/iteration1923-c204/controls/controls.json",
+        "count": 16, "all_passed": true,
+        "canonical_byte_identical": true,
+        "composition": "one baseline plus15 mutations"
+      }
+    },
+    "tests": {"placed_terminal": "185/185 OK in 531.430s."}
+  },
+  "self_corrections": [
+    "Durable begin 2026-11-11T20:56:53Z preceded product edits; the plan had been read before begin.",
+    "The writer/load-reader child is an observing ordinary session loop; production main is exercised separately through placed_terminal.main with a passive run wrapper that forwards actual argv/results."
+  ],
+  "limits": [
+    "Only the measured l2_2_1 companion scalar+order return route is represented; no arbitrary order/scalar population.",
+    "Writer fault is an injected pre-publication replacement after completed temp; reader fault is a real decode followed by injected OSError before installation. Neither is a corrupt package/post-publication rollback.",
+    "The main process is a production-main wrapper observer; main choose values are offered but hardcoded after startup.",
+    "PORT_ONLY calculated progression; no native party AI/world-save/commerce/ending. Optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}

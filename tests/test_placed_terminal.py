@@ -810,6 +810,94 @@ class PlacedTerminalTest(unittest.TestCase):
             self.assertFalse(os.path.exists(missing))
             self.assertEqual(open(path, 'rb').read(), saved)
 
+    def test_joint_scalar_order_return_profile_roundtrips_and_changes_order(self):
+        from party import AllyPolicyState
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as directory:
+            path = os.path.join(directory, 'joint-return.json')
+            writer = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            writer.checkpoint_path = path
+            writer.open()
+            writer.choose(4391)
+            writer.choose(4462)
+            writer.choose(568)
+            writer.select_speaker_by_id('L2_2.P72_Alfey')
+            writer.choose(13763)
+            writer.choose(13766)
+            writer.travel_to('L2_1', 'tg_exit_L2_1.scr')
+            writer.select_speaker_by_id('L2_1.P55_Korchma_Trader1')
+            writer.choose(4293)
+            writer.travel_to('L2_2_1', 'tg_exit_L2_2_1.scr')
+            writer.select_speaker_by_id('L2_1.P143_Zemfira')
+            writer.dismiss()
+            saved = writer.save()
+            self.assertEqual(saved['profile'], 'joint_return')
+            document_bytes = open(path, 'rb').read()
+            document = json.loads(document_bytes.decode('utf-8'))
+            self.assertEqual(document['schema'], 11)
+            self.assertEqual(document['profile'],
+                             'calculated-placed-joint-scalar-order-return-v1')
+            self.assertEqual(document['committed'], {'L23_alfey_povtor': 3.0})
+            self.assertEqual(document['party'], ['L2_1.P143_Zemfira'])
+            self.assertEqual(document['orders'], [{
+                'person': 'L2_1.P143_Zemfira', 'policy_code': 0,
+                'state_flag': 1}])
+            self.assertIsNone(document['owner'])
+            self.assertIsNone(document['party_result'])
+            self.assertIsNone(document['policy_result'])
+            self.assertEqual(document['script_owners'], {})
+            self.assertEqual(document['quest_requests'], [])
+
+            fresh = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+            self.assertEqual(fresh.resume(path), {'L23_alfey_povtor': 3.0})
+            self.assertEqual(fresh.committed, {'L23_alfey_povtor': 3.0})
+            self.assertEqual(fresh.party.members, ('L2_1.P143_Zemfira',))
+            self.assertEqual(fresh.policy_state.stored(), {
+                'policies': {'L2_1.P143_Zemfira': 0},
+                'flags': {'L2_1.P143_Zemfira': 1}})
+            self.assertIsNone(fresh.party_result)
+            self.assertIsNone(fresh.policy_result)
+            self.assertEqual(fresh.entry_point['name'], 'L2_2_1_e_L2_1')
+            self.assertTrue(fresh.resumed)
+            self.assertEqual(open(path, 'rb').read(), document_bytes)
+            self.assertEqual(fresh.open()['phrase_key'], 886)
+            self.assertEqual(fresh.choose(4391)['phrase_key'], 4394)
+            self.assertEqual(fresh.choose(4443)['phrase_key'], 9741)
+            self.assertEqual(fresh.committed, {'L23_alfey_povtor': 3.0})
+            self.assertEqual(fresh.policy_state.stored(), {
+                'policies': {'L2_1.P143_Zemfira': 1},
+                'flags': {'L2_1.P143_Zemfira': 1}})
+            self.assertEqual(fresh.choose(568)['kind'], 'closed_without_page')
+            self.assertEqual(open(path, 'rb').read(), document_bytes)
+
+            writer.policy_state = AllyPolicyState(
+                {'L2_1.P143_Zemfira': 1}, {'L2_1.P143_Zemfira': 1})
+            with self.assertRaises(PlacedSessionRefused):
+                writer.save()
+            self.assertEqual(open(path, 'rb').read(), document_bytes)
+            writer.policy_state = AllyPolicyState(
+                {'L2_1.P143_Zemfira': 0}, {'L2_1.P143_Zemfira': 1})
+
+            for field, value in (
+                    ('owner', {}),
+                    ('party', []),
+                    ('orders', [{'person': 'L2_1.P143_Zemfira',
+                                 'policy_code': 1, 'state_flag': 1}]),
+                    ('party_result', 0.0),
+                    ('policy_result', 0.0)):
+                tampered = dict(document)
+                tampered[field] = value
+                with open(path, 'w', encoding='utf-8') as stream:
+                    json.dump(tampered, stream, sort_keys=True)
+                reader = PlacedTerminalSession(level='l2_2_1', target=(110, 63))
+                with self.assertRaises(PlacedSessionRefused) as caught:
+                    reader.resume(path)
+                self.assertIn('joint scalar/order', str(caught.exception))
+                self.assertEqual(reader.committed, {})
+                self.assertIsNone(reader.entry_point)
+            with open(path, 'wb') as stream:
+                stream.write(document_bytes)
+
     def test_journey_identity_must_match_the_reconstructed_packaged_route(self):
         import placed_checkpoint
 

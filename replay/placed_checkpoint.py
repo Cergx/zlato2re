@@ -43,6 +43,18 @@ SCALAR_RETURN_ENTRY = {
     'source_level': 'l2_2_1', 'script_name': 'tg_exit_L2_1.scr',
     'target_level': 'L2_1'}
 SCALAR_RETURN_COMMITTED = {'L23_alfey_povtor': 3.0}
+JOINT_RETURN_SCHEMA = 11
+JOINT_RETURN_PROFILE = 'calculated-placed-joint-scalar-order-return-v1'
+JOINT_RETURN_POINT = {'level': 'l2_2_1', 'target': [110, 63],
+                      'area_key': 'RL_5', 'seed': 12345}
+JOINT_RETURN_ENTRY = {
+    'name': 'L2_2_1_e_L2_1', 'x': 32, 'y': 94, 'direction': 7,
+    'source_level': 'l2_1', 'script_name': 'tg_exit_L2_2_1.scr',
+    'target_level': 'L2_2_1'}
+JOINT_RETURN_COMMITTED = {'L23_alfey_povtor': 3.0}
+JOINT_RETURN_PARTY = ('L2_1.P143_Zemfira',)
+JOINT_RETURN_ORDERS = [{'person': 'L2_1.P143_Zemfira', 'policy_code': 0,
+                        'state_flag': 1}]
 P551_COMMITTED = {'L11_Turbern_Capital_n3_GetMoney': 1.0}
 P551_REQUESTS = (
     {'command_id': RS_QUEST_ENABLE, 'reference': 'L10_money',
@@ -1144,6 +1156,131 @@ def _scalar_return_identity_block(identity):
     return block
 
 
+def _joint_return_identity_block(identity):
+    block = _journey_identity_block(identity)
+    expected = dict(JOINT_RETURN_POINT)
+    expected['entry_point'] = dict(JOINT_RETURN_ENTRY)
+    if block != expected:
+        raise PlacedCheckpointError(
+            'joint scalar/order identity is not the bounded companion return')
+    return block
+
+
+def _joint_return_blocks(committed, party, orders):
+    if _scalar_return_committed_block(committed) != JOINT_RETURN_COMMITTED:
+        raise PlacedCheckpointError(
+            'joint scalar/order committed overrides are not the authored state')
+    members = _party_block(party)
+    if tuple(members) != JOINT_RETURN_PARTY:
+        raise PlacedCheckpointError(
+            'joint scalar/order party is not the admitted Zemfira roster')
+    clean_orders = _orders_block(orders)
+    if clean_orders != JOINT_RETURN_ORDERS:
+        raise PlacedCheckpointError(
+            'joint scalar/order stored order is not code0/flag1 for Zemfira')
+    return ({name: float(value) for name, value in JOINT_RETURN_COMMITTED.items()},
+            members, clean_orders)
+
+
+def read_joint_return_identity(payload):
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'committed',
+                     'session', 'evaluation_sha256', 'resource_sha256',
+                     'owner', 'party', 'party_result', 'policy_result',
+                     'orders', 'script_owners', 'quest_requests'),
+          'checkpoint')
+    if document['schema'] != JOINT_RETURN_SCHEMA:
+        raise PlacedCheckpointError('checkpoint schema %r is not supported'
+                                    % document['schema'])
+    if document['profile'] != JOINT_RETURN_PROFILE:
+        raise PlacedCheckpointError('checkpoint profile %r is not supported'
+                                    % document['profile'])
+    if document['boundary'] != 'closed':
+        raise PlacedCheckpointError('checkpoint boundary %r is not supported'
+                                    % document['boundary'])
+    return _journey_identity_block(document['identity'])
+
+
+def encode_joint_return_checkpoint(identity, committed, party, orders,
+                                   resource_blobs, session_values,
+                                   evaluation_digest):
+    committed, members, clean_orders = _joint_return_blocks(
+        committed, party, orders)
+    document = {
+        'schema': JOINT_RETURN_SCHEMA,
+        'profile': JOINT_RETURN_PROFILE,
+        'boundary': 'closed',
+        'identity': _joint_return_identity_block(identity),
+        'committed': committed,
+        'session': _session_block(session_values),
+        'evaluation_sha256': _digest(evaluation_digest),
+        'resource_sha256': resource_fingerprints(resource_blobs),
+        'owner': None,
+        'party': members,
+        'party_result': None,
+        'policy_result': None,
+        'orders': clean_orders,
+        'script_owners': {},
+        'quest_requests': [],
+    }
+    return json.dumps(document, sort_keys=True,
+                      ensure_ascii=False).encode('utf-8')
+
+
+def decode_joint_return_checkpoint(payload, expected_identity, resource_blobs,
+                                   expected_session, evaluation_digest):
+    document = _json_loads(payload)
+    _keys(document, ('schema', 'profile', 'boundary', 'identity', 'committed',
+                     'session', 'evaluation_sha256', 'resource_sha256',
+                     'owner', 'party', 'party_result', 'policy_result',
+                     'orders', 'script_owners', 'quest_requests'),
+          'checkpoint')
+    if document['schema'] != JOINT_RETURN_SCHEMA:
+        raise PlacedCheckpointError('checkpoint schema %r is not supported'
+                                    % document['schema'])
+    if document['profile'] != JOINT_RETURN_PROFILE:
+        raise PlacedCheckpointError('checkpoint profile %r is not supported'
+                                    % document['profile'])
+    if document['boundary'] != 'closed':
+        raise PlacedCheckpointError('checkpoint boundary %r is not supported'
+                                    % document['boundary'])
+    if document['identity'] != _joint_return_identity_block(expected_identity):
+        raise PlacedCheckpointError(
+            'checkpoint joint identity does not match the reconstructed route')
+    if document['evaluation_sha256'] != _digest(evaluation_digest):
+        raise PlacedCheckpointError(
+            'checkpoint evaluation snapshot does not match configured grants')
+    if document['resource_sha256'] != resource_fingerprints(resource_blobs):
+        raise PlacedCheckpointError(
+            'checkpoint resource identity does not match configured sources')
+    stored_session = _session_block(document['session'])
+    expected_block = _session_block(expected_session)
+    for key in _SESSION_KEYS:
+        left, right = stored_session[key], expected_block[key]
+        if isinstance(left, dict) or isinstance(right, dict):
+            if left != right:
+                raise PlacedCheckpointError(
+                    'checkpoint session %r does not match this session' % key)
+        elif not _same_number(left, right):
+            raise PlacedCheckpointError(
+                'checkpoint session %r does not match this session' % key)
+    if document['owner'] is not None:
+        raise PlacedCheckpointError(
+            'the joint scalar/order checkpoint must record owner absence')
+    if document['party_result'] is not None or document['policy_result'] is not None:
+        raise PlacedCheckpointError(
+            'the joint scalar/order checkpoint cannot carry transient results')
+    if document['script_owners'] != {}:
+        raise PlacedCheckpointError(
+            'the joint scalar/order checkpoint cannot carry script-person moves')
+    if document['quest_requests'] != []:
+        raise PlacedCheckpointError(
+            'the joint scalar/order checkpoint cannot carry quest requests')
+    committed, members, orders = _joint_return_blocks(
+        document['committed'], document['party'], document['orders'])
+    return committed, tuple(members), orders
+
+
 def read_scalar_return_identity(payload):
     """Structural read of the scalar-return identity; no resource comparison."""
     document = _json_loads(payload)
@@ -1395,6 +1532,32 @@ def save_ordered_journey_checkpoint(path, identity, committed, resource_blobs,
     directory = os.path.dirname(os.path.abspath(path))
     os.makedirs(directory, exist_ok=True)
     fd, temporary = tempfile.mkstemp(prefix='.placed-ordered-journey-checkpoint-',
+                                     suffix='.tmp', dir=directory)
+    try:
+        with os.fdopen(fd, 'wb') as stream:
+            stream.write(payload)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    except BaseException:
+        try:
+            os.unlink(temporary)
+        except FileNotFoundError:
+            pass
+        raise
+    return len(payload)
+
+
+def save_joint_return_checkpoint(path, identity, committed, party, orders,
+                                  resource_blobs, session_values,
+                                  evaluation_digest):
+    path = resolve_path(path)
+    payload = encode_joint_return_checkpoint(
+        identity, committed, party, orders, resource_blobs, session_values,
+        evaluation_digest)
+    directory = os.path.dirname(os.path.abspath(path))
+    os.makedirs(directory, exist_ok=True)
+    fd, temporary = tempfile.mkstemp(prefix='.placed-joint-return-checkpoint-',
                                      suffix='.tmp', dir=directory)
     try:
         with os.fdopen(fd, 'wb') as stream:

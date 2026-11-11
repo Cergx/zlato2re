@@ -42,3 +42,44 @@ optimization UNMEASURED. No user-only prerequisite. UA-C023-ATTACH optional/defe
 UA-OMO-VERSION fulfilled. Parent alone aligns factual STATE/NEXT and pending/ack.
 Reviewer did not edit STATE/status/RESULTS_RU/product/tests/evidence or execute
 product/verifier/controls/tests/desktop experiments. LOOP unchanged intentionally.
+
+<!-- re-start {"iteration": 1923, "iteration_id": "Iteration1923", "cycle_id": "RE-C204", "started_utc": "2026-11-11T20:56:53.697187+00:00"} -->
+
+<!-- re-report {"iteration": 1923, "iteration_id": "Iteration1923", "cycle_id": "RE-C204", "outcome": "completed", "body_sha256": "2d9fbf8d8506810039843beebd6e58b17b2c45408f7eca77eccdca50887bc8c9"} -->
+# Iteration1923 — joint scalar and order survive one return and resume
+
+**Cycle:** RE-C204 r1/G4/N1. **Begin:** 2026-11-11T20:56:53Z. **Outcome:** completed.
+
+## Product
+
+New separate schema11/profile
+`calculated-placed-joint-scalar-order-return-v1` for the measured companion
+return: `L23_alfey_povtor=3.0`, admitted Zemfira roster, stored code0/flag1 order,
+absent owner, no transient results/requests/moves, exact l2_2_1/(110,63) identity
+and `L2_2_1_e_L2_1` entry. Existing scalar/ordered/companion/owner profiles remain
+unchanged. Pre-C204 save refused the combined state as empty-committed-only.
+
+## Actual consumers
+
+- Writer PID16256/29: actual ordinals earned Zemfira code0/flag1, P72 scalar3,
+  traveled P55, returned companion and kept both. First save preserved the 79B
+  sentinel and state, then identical save published A1470B SHA`b372bd55…1f2f`.
+  Offered 4391/4443/568 changed order to code1 while scalar stayed; Load A restored
+  code0/flag1/scalar/roster/entry; open/offered change returned code1 with scalar3.
+- Load reader PID25644/10: live code1; real strict decode of A then restored decoder
+  and preinstall OSError left state/files equal; identical Load restored code0/
+  scalar; offered change returned code1 while scalar3 remained.
+- Production main PID7912/4 with only `--resume-checkpoint A`: passive pre-open
+  state scalar3/Zemfira/code0-flag1/entry/resumed/viewNone, invocation companion;
+  auto-open886 and offered 4391/4443/568 changed order while scalar3 remained.
+
+## Verification
+
+43 physical spans (29+10+4), 28 pins/process, exact 11-file maps, A immutable.
+Verifier7/7; controls16/16 (1 baseline+15), canonical byte-identical; tests185/185
+in531.430s.
+
+Writer/reader faults are injected prepublication replacement and real-decode/
+preinstall edges, not corrupt packages or rollback. PORT_ONLY; no native party AI/
+world save/commerce/ending. Desktop paused; optimization UNMEASURED.
+<!-- /re-report -->
