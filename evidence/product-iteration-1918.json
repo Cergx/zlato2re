@@ -96,6 +96,50 @@
       "stdout.txt": "acea01fe172a6340f3d24ddf5d3b20fb39ed89b7587b40001c7cb5702cb41627"
     }
   },
+  "factual_corrections": [
+    {
+      "kind": "scope_correction",
+      "field": "held_lifecycle.streams",
+      "as_recorded": "eight ordered spans and raw stream attribution",
+      "actual": "Only SEVEN spans exist; quit is omitted. There are no per-command byte offsets/lengths/digests. stdout.txt is reconstructed from spans and the driver's text[-7:] prompt truncation produced `ssion> ` fragments; stdin.txt includes startup output rather than raw stdin. Stored hashes authenticate reconstructed files, not original pipes.",
+      "reason": "C199 r1 review criterion4."
+    },
+    {
+      "kind": "accounting_correction",
+      "field": "observed_population.read_pairs",
+      "as_recorded": "three listing pairs plus a fault pair",
+      "actual": "The fault is command3 and is one of the THREE speaker-read pairs (commands2/3/4); there are not four pairs.",
+      "reason": "C199 r1 review criterion3."
+    },
+    {
+      "kind": "control_diagnostic_correction",
+      "field": "independent_proof.controls",
+      "as_recorded": "13 controls with independent pin population",
+      "actual": "13 aggregate rows are one baseline plus12 mutations. Pin checking verifies count26, before/after equality and current listed hashes, not an independently reconstructed exact expected key set; the pin mutation bites `pins changed`, not exact-population semantics. Same-size duplicate index bites index population, not a later duplicate predicate.",
+      "reason": "C199 r1 review criterion4."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "independent_proof.guards",
+      "as_recorded": "structural/type provenance",
+      "actual": "Manifest/stream/span and nested model/file/receiver types are not exhaustively guarded; validate_state calls descriptor.get before validating a dict; failed pin prerequisites do not gate later checks; no independent prelaunch model/callable/file/role artifact. No source_script_read events were recorded because the observer's levels-prefixed .scr filter misses this route.",
+      "reason": "C199 r1 review criterion4."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "source_population",
+      "as_recorded": "complete ordered source population",
+      "actual": "The independent checker collapses coordinates/order/multiplicity into person/member sets; ordered Pak descriptors are recorded but not fully compared with independently expected views.",
+      "reason": "C199 r1 review criterion4."
+    },
+    {
+      "kind": "accounting_correction",
+      "field": "archived iteration report",
+      "as_recorded": "header N1",
+      "actual": "Authoritative final plan is r1/N3; N1 is stale.",
+      "reason": "C199 r1 review accounting correction."
+    }
+  ],
   "self_corrections": [
     "The source fault is an injected OSError at the P72 placed_person_entry call after earlier real acquisitions; it is not a corrupt packaged archive.",
     "The pre-fix CLI reproduction used the retained pre-C199 modules; the current repaired path is the ordinary held lifecycle.",

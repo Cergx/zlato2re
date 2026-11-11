@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C199",
+  "final_revision": 1,
+  "recorded_utc": "2026-11-11T17:35:42.361750+00:00",
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "outcome": "Speaker failure/absence repair and held output-derived interaction supported PORT_ONLY; original finite attribution/structural criterion4 incomplete. No proof-only extension.",
+  "baseline_iteration": 1917,
+  "review_baseline": 1917,
+  "review_budget": 3,
+  "iteration_range": [
+    1918,
+    1918
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    1918
+  ],
+  "counted_iterations": 1,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1918
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 9,
+  "durable_starts": [
+    {
+      "iteration": 1918,
+      "iteration_id": "Iteration1918",
+      "cycle_id": "RE-C199",
+      "started_utc": "2026-11-11T17:10:43.449253+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1918,
+      "iteration_id": "Iteration1918",
+      "cycle_id": "RE-C199",
+      "outcome": "completed",
+      "body_sha256": "03fbe8900f31225e692ad859dba2c6845c896f04d2b18140b0d174f880650acd"
+    }
+  ],
+  "review_path": "reviews/review-RE-C199-r1.md",
+  "review_sha256": "128b8daddb4c99acaaa17a39ec37b1f07dcf0620e254a5947b8ede8da2b57ed3",
+  "reviewer_verification_path": "reviews/archive/RE-C199/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "08fcbf86fed443327546c0b6c77e4b5fb37419541b79440e4ef4291214dc6514",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C199/task-plan-r1.md",
+      "sha256": "4694fd390dd79d195766faeae8a312c7a1adc3d52ca9e397b60858b5d31018eb"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C199/iteration-reports.md",
+      "sha256": "a894c4e7a44bd8043d3062e1f72e632149203cbd90b84c7e76135f949f1f0661"
+    }
+  ],
+  "original_acceptance": {
+    "1": "supported at exercised scope: failure vs unsupported filtering; retained ordinary reproduction and named ID failure boundary",
+    "2": "supported: output-extracted P72 exact ID and offered13763 drive same child13762->13765",
+    "3": "supported for declared33-key/two-present-receiver/ten-save state and late PRE-CALL fault, exact restoration and immediate identical retry",
+    "4": "partial: seven not eight spans, reconstructed not raw pipes, incomplete nested/dependent/independent population guards"
+  },
+  "required_factual_corrections": [
+    "Canonical report labels C199 N1; final archived r1 budget is N3. Preserve report bytes and correct factual STATE only.",
+    "Eight commands/boundaries but SEVEN driver/manifest spans: quit has no span. No per-command byte offsets/lengths/digests.",
+    "stdout.txt is a reconstructed text transcript, NOT byte-exact raw stdout: text[-7:] truncates session> to ssion>. stdin.txt includes startup output and is NOT raw stdin. Stream hashes authenticate those stored reconstructions only.",
+    "Fault is a late PRE-CALL OSError at placed_person_entry(P72), after prior real enumerations; P72 source is not consumed on the fault call. Restored-before-raise event supports the exact binding restoration.",
+    "All supplied control verify.json details were read: no KeyError/TypeError in these retained failures. Still incomplete guards: receiver descriptor .get before dict validation; nested model/manifest/spans/files not fully typed; a failed pin prerequisite does not gate all later checks.",
+    "Thirteen aggregate controls = one baseline plus twelve mutations. Pin-population mutation fails before/after equality (pins changed), not an independent exact expected path-set predicate; same-size duplicate-index mutation fails index population before duplicate guard.",
+    "No source_script_read events: observer filters levels-prefixed .scr while this route uses other members. Population verifier reuses entry helpers and compares sets of person/member pairs, losing coordinates/order/multiplicity. This is not a complete independently ordered placement-source/consumer proof.",
+    "All three speakers read pairs include the fault pair; it is not a fourth independent pair. Read-only audit covers33 model keys,16 ten-save file maps,26 current pins. Actual checkpoint_path is null and no checkpoint is consumed or written.",
+    "Reported179 focused tests/476.519s and retained verifier6/6 are supplementary, not full original criterion4 acceptance. No reviewer game/research/test/build/control execution. PORT_ONLY, optimization UNMEASURED, project incomplete."
+  ],
+  "successor": {
+    "cycle_id": "RE-C200",
+    "revision": 1,
+    "status": "active",
+    "type": "ordinal reply completion and refusal match the offered-key consumer",
+    "global_milestone": "G2",
+    "baseline_iteration": 1918,
+    "review_baseline": 1918,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C199-r1.md"
+  },
+  "fixed_limits": "PORT_ONLY; no native actor/world/admission claim; desktop terminal pause/mode/STOP/owner/roles unchanged; parent verifies/activates then acknowledges C199 reporter before1919."
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "kind": "closed_cycle_reporter_inputs",
+  "cycle_id": "RE-C199",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "iteration_range": [
+    1918,
+    1918
+  ],
+  "archived_plan": "reviews/archive/RE-C199/task-plan-r1.md",
+  "archived_reports": "reviews/archive/RE-C199/iteration-reports.md",
+  "closure": "reviews/archive/RE-C199/closure.json",
+  "review": "reviews/review-RE-C199-r1.md",
+  "reviewer_verification": "reviews/archive/RE-C199/reviewer-verification-r1.json",
+  "selective_evidence": [
+    "evidence/product-iteration-1918.json"
+  ],
+  "corrections_override_evidence_claims": [
+    "Canonical report labels C199 N1; final archived r1 budget is N3. Preserve report bytes and correct factual STATE only.",
+    "Eight commands/boundaries but SEVEN driver/manifest spans: quit has no span. No per-command byte offsets/lengths/digests.",
+    "stdout.txt is a reconstructed text transcript, NOT byte-exact raw stdout: text[-7:] truncates session> to ssion>. stdin.txt includes startup output and is NOT raw stdin. Stream hashes authenticate those stored reconstructions only.",
+    "Fault is a late PRE-CALL OSError at placed_person_entry(P72), after prior real enumerations; P72 source is not consumed on the fault call. Restored-before-raise event supports the exact binding restoration.",
+    "All supplied control verify.json details were read: no KeyError/TypeError in these retained failures. Still incomplete guards: receiver descriptor .get before dict validation; nested model/manifest/spans/files not fully typed; a failed pin prerequisite does not gate all later checks.",
+    "Thirteen aggregate controls = one baseline plus twelve mutations. Pin-population mutation fails before/after equality (pins changed), not an independent exact expected path-set predicate; same-size duplicate-index mutation fails index population before duplicate guard.",
+    "No source_script_read events: observer filters levels-prefixed .scr while this route uses other members. Population verifier reuses entry helpers and compares sets of person/member pairs, losing coordinates/order/multiplicity. This is not a complete independently ordered placement-source/consumer proof.",
+    "All three speakers read pairs include the fault pair; it is not a fourth independent pair. Read-only audit covers33 model keys,16 ten-save file maps,26 current pins. Actual checkpoint_path is null and no checkpoint is consumed or written.",
+    "Reported179 focused tests/476.519s and retained verifier6/6 are supplementary, not full original criterion4 acceptance. No reviewer game/research/test/build/control execution. PORT_ONLY, optimization UNMEASURED, project incomplete."
+  ],
+  "report_requirements": [
+    "Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md. RESULTS_RU only; no delegation/research/product/STATE/plan/status edit.",
+    "One unique cycle_result RE-C199; fresh parent-supplied recorded_utc at dispatch, never this closure timestamp. Normally60–120 Russian words, completeness first.",
+    "CLOSED PARTIAL; ONE COMPLETED1918, finalr1/N3 (canonical N1 stale). Speaker source failure now refuses instead of silently dropping P72/misreporting absence; complete listing before write, expected unsupported filtering preserved.",
+    "Held23264/8 commands: late PRE-CALL injected OSError after earlier real entries, exact restoration/refusal-only unchanged; immediate identical speakers equals normal; output-extracted P72 ID opens13762, offered13763 reaches13765. Not corrupt-archive/consumed-P72 recovery.",
+    "Original1–3 bounded supported,4 incomplete: SEVEN spans not eight, quit absent; reconstructed stdout truncates session prompt and stdin includes startup output, NOT raw pipes; nested/prelaunch/independent population guards incomplete.13 aggregate controls=1 baseline+12 mutations; no supplied downstream KeyError/TypeError.",
+    "No new story/reward/world content; repaired existing calculated interaction only. PORT_ONLY; project incomplete; optimization UNMEASURED. C200 new ordinal-close result/refusal consumer outcome, not C199 proof finalizer."
+  ],
+  "parent_gates": "After verified bridge/verify-transition/activate only. Supply fresh recorded_utc, verify exact role/identity/execution/usage/nonempty result/unique marker, acknowledge before1919."
+}
