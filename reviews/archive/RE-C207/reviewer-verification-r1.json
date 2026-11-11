@@ -1,0 +1,513 @@
+{
+  "kind": "read_only_retained_artifact_review",
+  "cycle_id": "RE-C207",
+  "recorded_utc": "2026-11-11T23:38:51.171891+00:00",
+  "product_or_verifier_execution": false,
+  "processes": {
+    "writer": {
+      "pid": 24060,
+      "exit": 0,
+      "commands": 31,
+      "physical_spans": 31,
+      "all_spans_and_raw_text_join": true,
+      "stream_digests_match": true,
+      "startup_digest_matches": true,
+      "model_key_count": 27,
+      "snapshot_population_failures": [],
+      "read_pairs": [
+        {
+          "seq": 12,
+          "command": "inventory",
+          "equal": true
+        },
+        {
+          "seq": 13,
+          "command": "item 0 532",
+          "equal": true
+        },
+        {
+          "seq": 25,
+          "command": "inventory",
+          "equal": true
+        },
+        {
+          "seq": 30,
+          "command": "status",
+          "equal": true
+        }
+      ],
+      "refusal_pairs": [
+        {
+          "seq": 1,
+          "command": "open",
+          "equal": true
+        },
+        {
+          "seq": 2,
+          "command": "speaker L10.P540_Turbernian_Commander",
+          "equal": true
+        },
+        {
+          "seq": 14,
+          "command": "dismiss",
+          "equal": true
+        },
+        {
+          "seq": 17,
+          "command": "open",
+          "equal": true
+        },
+        {
+          "seq": 18,
+          "command": "save C:\\re\\zlato2re\\runs\\iteration1926-c207\\canonical\\walk-A-refused.json",
+          "equal": true
+        },
+        {
+          "seq": 19,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1926-c207\\canonical\\walk-A.json",
+          "equal": true
+        }
+      ],
+      "adjacency_joins": 30,
+      "all_adjacency_equal": true,
+      "boundary_file_maps": 62,
+      "exact_watched_file_keys": [
+        "C:\\re\\zlato2game\\Saves\\slot0.sav",
+        "C:\\re\\zlato2game\\Saves\\slot1.sav",
+        "C:\\re\\zlato2game\\Saves\\slot2.sav",
+        "C:\\re\\zlato2game\\Saves\\slot3.sav",
+        "C:\\re\\zlato2game\\Saves\\slot4.sav",
+        "C:\\re\\zlato2game\\Saves\\slot5.sav",
+        "C:\\re\\zlato2game\\Saves\\slot6.sav",
+        "C:\\re\\zlato2game\\Saves\\slot7.sav",
+        "C:\\re\\zlato2game\\Saves\\slot8.sav",
+        "C:\\re\\zlato2game\\Saves\\slot9.sav",
+        "C:\\re\\zlato2re\\runs\\iteration1926-c207\\canonical\\walk-A.json"
+      ],
+      "file_failures": [],
+      "current_pins": 36,
+      "pins_before_after_current_equal": true,
+      "choices": [
+        {
+          "seq": 8,
+          "ordinal": "2",
+          "key": "7629",
+          "matches_output": true
+        },
+        {
+          "seq": 9,
+          "ordinal": "1",
+          "key": "7634",
+          "matches_output": true
+        },
+        {
+          "seq": 10,
+          "ordinal": "1",
+          "key": "7637",
+          "matches_output": true
+        },
+        {
+          "seq": 22,
+          "ordinal": "3",
+          "key": "7630",
+          "matches_output": true
+        },
+        {
+          "seq": 27,
+          "ordinal": "1",
+          "key": "7628",
+          "matches_output": true
+        }
+      ],
+      "all_committed_empty": true
+    },
+    "resumed": {
+      "pid": 26080,
+      "exit": 0,
+      "commands": 13,
+      "physical_spans": 13,
+      "all_spans_and_raw_text_join": true,
+      "stream_digests_match": true,
+      "startup_digest_matches": true,
+      "model_key_count": 27,
+      "snapshot_population_failures": [],
+      "read_pairs": [
+        {
+          "seq": 9,
+          "command": "inventory",
+          "equal": true
+        },
+        {
+          "seq": 12,
+          "command": "inventory",
+          "equal": true
+        }
+      ],
+      "refusal_pairs": [
+        {
+          "seq": 1,
+          "command": "open",
+          "equal": true
+        },
+        {
+          "seq": 2,
+          "command": "speaker L10.P540_Turbernian_Commander",
+          "equal": true
+        },
+        {
+          "seq": 7,
+          "command": "open",
+          "equal": true
+        }
+      ],
+      "adjacency_joins": 12,
+      "all_adjacency_equal": true,
+      "boundary_file_maps": 26,
+      "exact_watched_file_keys": [
+        "C:\\re\\zlato2game\\Saves\\slot0.sav",
+        "C:\\re\\zlato2game\\Saves\\slot1.sav",
+        "C:\\re\\zlato2game\\Saves\\slot2.sav",
+        "C:\\re\\zlato2game\\Saves\\slot3.sav",
+        "C:\\re\\zlato2game\\Saves\\slot4.sav",
+        "C:\\re\\zlato2game\\Saves\\slot5.sav",
+        "C:\\re\\zlato2game\\Saves\\slot6.sav",
+        "C:\\re\\zlato2game\\Saves\\slot7.sav",
+        "C:\\re\\zlato2game\\Saves\\slot8.sav",
+        "C:\\re\\zlato2game\\Saves\\slot9.sav",
+        "C:\\re\\zlato2re\\runs\\iteration1926-c207\\canonical\\walk-A.json"
+      ],
+      "file_failures": [],
+      "current_pins": 36,
+      "pins_before_after_current_equal": true,
+      "choices": [
+        {
+          "seq": 10,
+          "ordinal": "1",
+          "key": "7628",
+          "matches_output": true
+        }
+      ],
+      "all_committed_empty": true
+    }
+  },
+  "controls": {
+    "count": 18,
+    "baseline": 1,
+    "mutations": 17,
+    "actual_lists": [
+      {
+        "name": "base",
+        "failed": [],
+        "failed_checks": [],
+        "matches_summary": true
+      },
+      {
+        "name": "span_offset",
+        "failed": [
+          "artifact_physical_streams_and_boundaries_join"
+        ],
+        "failed_checks": [
+          {
+            "check": "artifact_physical_streams_and_boundaries_join",
+            "passed": false,
+            "detail": "writer:stdout gap 2; writer:digest 2"
+          }
+        ],
+        "matches_summary": true
+      },
+      {
+        "name": "span_digest",
+        "failed": [
+          "artifact_physical_streams_and_boundaries_join"
+        ],
+        "failed_checks": [
+          {
+            "check": "artifact_physical_streams_and_boundaries_join",
+            "passed": false,
+            "detail": "resumed:digest 5"
+          }
+        ],
+        "matches_summary": true
+      },
+      {
+        "name": "pin_population",
+        "failed": [
+          "independent_exact_pin_population"
+        ],
+        "failed_checks": [
+          {
+            "check": "independent_exact_pin_population",
+            "passed": false,
+            "detail": "36 pins; [('writer', 'before'), ('writer', 'C:\\\\re\\\\zlato2game\\\\Data\\\\items.pak')]"
+          }
+        ],
+        "matches_summary": true
+      },
+      {
+        "name": "A_owner",
+        "failed": [
+          "actual_main_earns_exact_owner_and_saves_schema3_A",
+          "carried_walk_away_return_differing_Load_no_duplicate_and_restart"
+        ],
+        "failed_checks": [
+          {
+            "check": "actual_main_earns_exact_owner_and_saves_schema3_A",
+            "passed": false,
+            "detail": "A=d8e690f445b10ed9e884ca4f8c2745faaf81bf3f03369fa7f77561151b32b879 bytes=1582 items=2"
+          },
+          {
+            "check": "carried_walk_away_return_differing_Load_no_duplicate_and_restart",
+            "passed": false,
+            "detail": "owner=2 restart_x=2400"
+          }
+        ],
+        "matches_summary": true
+      },
+      {
+        "name": "A_sha",
+        "failed": [
+          "actual_main_earns_exact_owner_and_saves_schema3_A"
+        ],
+        "failed_checks": [
+          {
+            "check": "actual_main_earns_exact_owner_and_saves_schema3_A",
+            "passed": false,
+            "detail": "A=6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d bytes=1583 items=2"
+          }
+        ],
+        "matches_summary": true
+      },
+      {
+        "name": "start_x",
+        "failed": [
+          "source_geometry_outside_start_and_step_to_commander"
+        ],
+        "failed_checks": [
+          {
+            "check": "source_geometry_outside_start_and_step_to_commander",
+            "passed": false,
+            "detail": "start=(2400, 1125) after4=(2448, 1125) nearest=L10.P540_Turbernian_Commander"
+          }
+        ],
+        "matches_summary": true
+      },
+      {
+        "name": "start_nearest",
+        "failed": [
+          "source_geometry_outside_start_and_step_to_commander"
+        ],
+        "failed_checks": [
+          {
+            "check": "source_geometry_outside_start_and_step_to_commander",
+            "passed": false,
+            "detail": "start=(2400, 1125) after4=(2448, 1125) nearest=L10.P540_Turbernian_Commander"
+          }
+        ],
+        "matches_summary": true
+      },
+      {
+        "name": "step_x",
+        "failed": [
+          "source_geometry_outside_start_and_step_to_commander"
+        ],
+        "failed_checks": [
+          {
+            "check": "source_geometry_outside_start_and_step_to_commander",
+            "passed": false,
+            "detail": "start=(2400, 1125) after4=(2448, 1125) nearest=L10.P540_Turbernian_Commander"
+          }
+        ],
+        "matches_summary": true
+      },
+      {
+        "name": "page",
+        "failed": [
+          "source_geometry_outside_start_and_step_to_commander"
+        ],
+        "failed_checks": [
+          {
+            "check": "source_geometry_outside_start_and_step_to_commander",
+            "passed": false,
+            "detail": "start=(2400, 1125) after4=(2448, 1125) nearest=L10.P540_Turbernian_Commander"
+          }
+        ],
+        "matches_summary": true
+      },
+      {
+        "name": "away_status",
+        "failed": [
+          "carried_walk_away_return_differing_Load_no_duplicate_and_restart"
+        ],
+        "failed_checks": [
+          {
+            "check": "carried_walk_away_return_differing_Load_no_duplicate_and_restart",
+            "passed": false,
+            "detail": "owner=2 restart_x=2400"
+          }
+        ],
+        "matches_summary": true
+      },
+      {
+        "name": "away_refusal",
+        "failed": [
+          "carried_walk_away_return_differing_Load_no_duplicate_and_restart"
+        ],
+        "failed_checks": [
+          {
+            "check": "carried_walk_away_return_differing_Load_no_duplicate_and_restart",
+            "passed": false,
+            "detail": "owner=2 restart_x=2400"
+          }
+        ],
+        "matches_summary": true
+      },
+      {
+        "name": "fault_missing",
+        "failed": [
+          "distinct_resumed_outside_refusal_reached_fault_and_retry"
+        ],
+        "failed_checks": [
+          {
+            "check": "distinct_resumed_outside_refusal_reached_fault_and_retry",
+            "passed": false,
+            "detail": "fault=False owner_before/after=2/2"
+          }
+        ],
+        "matches_summary": true
+      },
+      {
+        "name": "fault_restore",
+        "failed": [
+          "distinct_resumed_outside_refusal_reached_fault_and_retry"
+        ],
+        "failed_checks": [
+          {
+            "check": "distinct_resumed_outside_refusal_reached_fault_and_retry",
+            "passed": false,
+            "detail": "fault=True owner_before/after=2/2"
+          }
+        ],
+        "matches_summary": true
+      },
+      {
+        "name": "fault_state",
+        "failed": [
+          "distinct_resumed_outside_refusal_reached_fault_and_retry"
+        ],
+        "failed_checks": [
+          {
+            "check": "distinct_resumed_outside_refusal_reached_fault_and_retry",
+            "passed": false,
+            "detail": "fault=True owner_before/after=2/2"
+          }
+        ],
+        "matches_summary": true
+      },
+      {
+        "name": "pre_owner",
+        "failed": [
+          "distinct_resumed_outside_refusal_reached_fault_and_retry"
+        ],
+        "failed_checks": [
+          {
+            "check": "distinct_resumed_outside_refusal_reached_fault_and_retry",
+            "passed": false,
+            "detail": "fault=True owner_before/after=0/2"
+          }
+        ],
+        "matches_summary": true
+      },
+      {
+        "name": "resume_owner",
+        "failed": [
+          "distinct_resumed_outside_refusal_reached_fault_and_retry"
+        ],
+        "failed_checks": [
+          {
+            "check": "distinct_resumed_outside_refusal_reached_fault_and_retry",
+            "passed": false,
+            "detail": "fault=True owner_before/after=2/0"
+          }
+        ],
+        "matches_summary": true
+      },
+      {
+        "name": "A_file",
+        "failed": [
+          "carried_walk_away_return_differing_Load_no_duplicate_and_restart"
+        ],
+        "failed_checks": [
+          {
+            "check": "carried_walk_away_return_differing_Load_no_duplicate_and_restart",
+            "passed": false,
+            "detail": "owner=2 restart_x=2400"
+          }
+        ],
+        "matches_summary": true
+      }
+    ],
+    "structural_exceptions": []
+  },
+  "A": {
+    "path": "C:\\re\\zlato2re\\runs\\iteration1926-c207\\canonical\\walk-A.json",
+    "bytes": 1583,
+    "sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+    "committed": {}
+  },
+  "scope_limits": [
+    "Read-only joins of retained bytes; no product, verifier, mutations, tests, builds, game or desktop execution.",
+    "27-key recorded model includes walker XY/start/blocked/status but omits scene dimensions/grid/mask/binding, complete evaluation inputs and derived caches. Sources mirror receivers.",
+    "36 pinned identities are current/stable, not exhaustive geometry-loading inputs: load_scene also accesses default appearance packages when persons_pak=None; persons.pak and inv_reader/host_data/sdb_text are not in the declared pin list.",
+    "All six read and nine refusal immediate pairs and 42 adjacency joins match the finite recorded projection; retained verifier asserts only one refusal pair and no all-read/all-adjacency predicates.",
+    "Every one of 88 boundary maps contains exact A plus ten configured saves. The refused target is not watched in boundary maps; its absence is checked only at final path.",
+    "The injected walk-open wrapper resolves walk_nearest then restores walk_open before raising WITHOUT calling real walk_open/select_speaker; this is reached nearest-preparation/pre-dispatch recovery, not consumed dialogue-source failure.",
+    "All writer and resumed committed overrides are empty; page7643 differs only in presentation, not persisted progression.",
+    "No independent native parity, collision/pathfinding, natural admission, commerce/world/combat/ending or measured optimization."
+  ],
+  "load_change": {
+    "boundary": 24,
+    "changed_model_keys": [
+      "last_reply",
+      "last_clear_header",
+      "presentation",
+      "resumed"
+    ],
+    "committed_before": {},
+    "committed_after": {},
+    "owner_unchanged": true,
+    "player_unchanged": true
+  },
+  "fault": {
+    "event": {
+      "event": "walk_open_preparation_fault",
+      "pid": 26080,
+      "cell": [
+        204,
+        125
+      ],
+      "player": [
+        2448,
+        1125
+      ],
+      "row": {
+        "person": "L10.P540_Turbernian_Commander",
+        "position": [
+          210,
+          125
+        ]
+      },
+      "view_before": null,
+      "target_before": [
+        210,
+        125
+      ],
+      "restored_before_raise": true
+    },
+    "refusal_seq": 7,
+    "retry_seq": 8,
+    "identical_immediate_command": true,
+    "refusal_projection_equal": true,
+    "retry_page": 7807,
+    "interpretation": "walk_nearest consumed; pre-call with respect to real walk_open/select_speaker/dialogue preparation"
+  }
+}

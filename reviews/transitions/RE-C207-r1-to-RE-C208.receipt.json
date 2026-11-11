@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C207-r1-to-RE-C208",
+  "closed_cycle": "RE-C207",
+  "next_cycle": "RE-C208",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C207-r1.md",
+  "review_sha256": "c6f2f439827f36300f0e9335128e279a22576815521fe2426a7407a0661e1446",
+  "next_plan_sha256": "9ebf4896146d798fdabc10df1b437fd672a51a2bfa2cc88826c40b552dccd9bf",
+  "global_plan_sha256": "4b9a6d9a656982ca3e91b43754cfb4594f4c5403c241b0a888a50ed8148e9772",
+  "user_actions_sha256": "65dac8f31906691b021054c430441f1bfc0178e395d0f2130c9d9c215e724516",
+  "reports_sha256": "b590f9d7714f0550f4815fdef98535a7f2fc73f018c26bb2e1e3c8052631d498",
+  "closure_path": "reviews/archive/RE-C207/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C207/task-plan-r1.md",
+      "sha256": "ae3f796c1f04442289f18b5812d400b6aa7445873eb3290a240de11c207662f0"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C207/iteration-reports.md",
+      "sha256": "2d179a995df8e1238e1714cd9d2641b173e4290726340aae5a79de194448f4d1"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C207/closure.json",
+      "sha256": "bfb206d3e64c2977ad7156bb62118ecdd35b3b0fa70ced8a5e50fc873e589eec"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C207/reporter-inputs.json",
+  "reporter_inputs_sha256": "2e668f6d2f0a76dce2246b510d605fdd7893c36136333210a9796d9b3eb87b9b",
+  "recorded_utc": "2026-11-11T23:44:04.378792+00:00",
+  "preserved_iterations": [
+    1926
+  ],
+  "next_iteration": 1927,
+  "review_by_iteration": 1930,
+  "recommended_state_next": "RE-C208 r1/G4/N4 — staged CLI walking across exact l10_1<->l10_2 travel, nearest destination offered play and carried-owner return. Baseline/review1926;cycle0/10;next1927/review by1930 after independently verified C207 transition/activation and ONE acknowledged reporter;plan AUTONOMOUS_RE_TASK_PLAN.md. Background only;desktop paused.",
+  "parent_required": "Independently verify bridge role/identity/execution/actual usage/nonempty result; verify-transition, align compact factual STATE/NEXT keeping Iteration1926 and corrections N1->N4/empty-committed/presentation-only Load/pre-dispatch fault/incomplete-scene, activate NOT revise, then ONE verified/acknowledged C207 reporter with fresh parent recorded_utc before1927. Receipt does not attest specialist role execution."
+}

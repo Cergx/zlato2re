@@ -52,6 +52,43 @@
       "PORT_ONLY; no native AI/world-save/commerce/combat/ending. Optimization UNMEASURED."
     ]
   },
+  "factual_corrections": [
+    {
+      "kind": "scope_correction",
+      "field": "criterion2 differing progression",
+      "as_recorded": "Load A from a genuinely differing progression state",
+      "actual": "Every writer boundary and A have committed{}. Reply7630 publishes page7643; dismissing changes presentation/last_reply, not saved progression. Load24 changes last_reply/last_clear_header/presentation/resumed only; owner and walker are identical. This is transient retirement, not a changed persisted-progression restore. Criterion2 PARTIAL.",
+      "reason": "C207 r1 review criterion2."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "criterion3 fault scope",
+      "as_recorded": "reached preparation fault",
+      "actual": "The fault resolves walk_nearest, restores walk_open before raising and leaves state/files equal; it does not call real walk_open/select_speaker or consume dialogue source. It is nearest-preparation/pre-dispatch recovery, not a consumed dialogue-source failure. Criterion3 PARTIAL.",
+      "reason": "C207 r1 review criterion3."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "criterion4 envelope",
+      "as_recorded": "complete attributable envelope",
+      "actual": "No independently exact model/player/scene/type declarations gate verifier access; load/events/stream/document/view/owner indices are used directly; only fault7 has full equality. File predicates sample suffixes, not exact all-boundary populations; successful Load payload consumption is not directly observed. load_scene requests default appearance packages when persons_pak=None: persons.pak and inv_reader/host_data/sdb_text are outside the36 pins. Criterion4 PARTIAL.",
+      "reason": "C207 r1 review criterion4."
+    },
+    {
+      "kind": "control_correction",
+      "field": "controls",
+      "as_recorded": "18/18 controls",
+      "actual": "A_owner changes amount plus serialization/size/hash, not an isolated owner amount; away_refusal edits manifest raw text without changing binary stdout and the retained verifier does not join those raw values. Controls mutate records, not live product faults or structural-completeness proof.",
+      "reason": "C207 r1 review control audit."
+    },
+    {
+      "kind": "report_correction",
+      "field": "iteration-report budget",
+      "as_recorded": "N1",
+      "actual": "Final archived r1 plan budget is N4; preserve report bytes and correct narration separately.",
+      "reason": "C207 r1 archived plan."
+    }
+  ],
   "self_corrections": [
     "Durable begin 2026-11-11T23:15:32Z preceded product edits.",
     "Early harness attempts exposed the unsupported commander close reply 7642 and corrected the route to dismiss at page7640; canonical artifacts are from the final run."

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "kind": "cycle_result_inputs",
+  "cycle_id": "RE-C207",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "iteration_range": [
+    1926,
+    1926
+  ],
+  "review_path": "reviews/review-RE-C207-r1.md",
+  "closure_path": "reviews/archive/RE-C207/closure.json",
+  "task_plan_archive": "reviews/archive/RE-C207/task-plan-r1.md",
+  "reports_archive": "reviews/archive/RE-C207/iteration-reports.md",
+  "reviewer_verification_path": "reviews/archive/RE-C207/reviewer-verification-r1.json",
+  "evidence_paths": [
+    "evidence/product-iteration-1926.json"
+  ],
+  "canonical_run": "runs/iteration1926-c207/canonical/",
+  "required_factual_corrections": [
+    "Iteration1926 remains COMPLETED; C207 closes PARTIAL. acceptance_met:false/cycle_closed:true/project_complete:false. Original1 bounded supported;2/3/4 incomplete.",
+    "Final C207 r1/G2/N4 authoritative; canonical report N1 stale. ONE start1926; baseline/review1925; interval1/4;cycle1/10;nine unused ceiling starts.",
+    "Both writer24060/31 and resumed26080/13 invoke actual production main --walk. Actual spatial approach/nearest commander, owner812/1000+532/1/detail/schema3/reentry/restart/resumed play are supported PORT_ONLY.",
+    "Every committed map and A are{}. Page7643 changes presentation only. Load24 changes last_reply,last_clear_header,presentation,resumed, NOT persisted progression or owner/XY. Do not claim genuinely differing progression restore.",
+    "Independent ALL44 physical spans/raw strings/six choice mappings,ALL six read+NINE refusal pairs,ALL42 adjacency joins,ALL88 exact A+ten-save boundary maps agree over27-key recorded model/four Pak receivers.",
+    "Scene dimensions/grid/mask/player-scene binding and full evaluation/cache inputs absent; sources mirror receivers. The refused target is checked absent only at final path, not watched in each boundary map.",
+    "Reached fault resolves walk_nearest and restores exact walk_open BEFORE raise, without calling real walk_open/select_speaker/dialogue preparation. This is nearest-preparation/pre-dispatch recovery; immediate identical open7->8 in same child succeeds.",
+    "36 finite observed pins before/after/current agree including geometry/parser/evaluator/owner modules; not exhaustive actual scene-loading inputs. load_scene requests default appearance packages; persons.pak/inv_reader/host_data/sdb_text are outside the pin list.",
+    "Retained verifier lacks independent exact/nested/type/dependent scene/model/path populations,ALL-read/ALL-adjacency/raw-text and successful Load-payload predicates. Independent read-only audit does not repair absent predicates.",
+    "All18 supplied actual control lists inspected:ONE baseline+17 record mutations,zero supplied downstream structural exceptions. Not17 live product faults or structural completeness proof; A_owner also changes size/hash/serialization,away_refusal changes unjoined manifest raw text.",
+    "Reported verifier7/7 and tests186/186 in688.646s are parent supplementary results. Reviewer executed no product/verifier/controls/tests/build/desktop; independently joined retained bytes only.",
+    "PORT_ONLY debug mover/frame+void and heuristic6-cell proximity,not native collision/pathfinding/admission/AI/world-save/commerce/combat/ending. Schema3 does not restore XY. Optimization UNMEASURED; preserve all prior verdicts/evidence.",
+    "C208 selects distinct staged walking across existing exact l10_1<->l10_2 travel/nearest destination offered play/return with carried owner,not movement/world checkpoint or C207 proof finalization."
+  ],
+  "successor": {
+    "cycle_id": "RE-C208",
+    "revision": 1,
+    "status": "active",
+    "type": "bounded walking across exact packaged travel with staged destination geometry and carried owner play",
+    "global_milestone": "G4",
+    "baseline_iteration": 1926,
+    "review_baseline": 1926,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C207-r1.md"
+  },
+  "next_iteration": 1927,
+  "review_by_iteration": 1930,
+  "parent_instruction": "After independently verified bridge and successor transition activation dispatch ONE existing re-results-reporter via @task with fresh parent-clock recorded_utc and explicit AGENTS/workflow reads. Verify exact role/identity/success/actual usage/nonempty result before acknowledging. Review child did not dispatch or edit RESULTS_RU.",
+  "recorded_utc_note": "Parent must sample fresh actual dispatch clock;this input is not a reporting receipt."
+}
