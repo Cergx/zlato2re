@@ -166,11 +166,13 @@
     "Expanded publication verification to inspect the complete prompt-to-prompt command 10 output span, verifying zero partial body fragments before or after refusal.",
     "Installed pre-construction passive read wrappers on Path.read_bytes and Pak.read, capturing true consumer-edge reads (including constructor save read via configured_area_save_inputs) without secondary save_blobs reread or session mutation.",
     "Updated semantic ablations (wrong_request_order, wrong_request_arg, wrong_committed_value) with matching hash copies so disk match passes and checks bite directly on their semantic dimensions.",
-    "Tested callable restoration directly via callable_restored = False, biting cleanly on missing callable restoration."
+    "Tested callable restoration directly via callable_restored = False, biting cleanly on missing callable restoration.",
+    "FACTUAL QUALIFICATION appended after the C193 r4 review: the byte-identical baseline and seven named controls are supported, but copied-tree verification is mixed. verify.py child startup/consumption/refusal/pair checks follow canonical absolute paths from child descriptors and recorded root defaults to the mutable manifest, so copied checks can read canonical artifacts. Owner consumption validation checks only that slot1 is present, not bytes/context; final child_consumed_inputs for owner/main and six refusal-child records are not validated, and owner lazy item/SDB content is not tied to independent expectations. Desktop evidence observes only the scoped Python SetCursorPos attribute plus its (0,0) control, not seven C163 bindings. 'All findings resolved' is overbroad."
   ],
   "limits": [
     "PORT_ONLY calculated placed dialogue and checkpoint inspection; no native Journal, save writer, or world restore is claimed.",
-    "Desktop remains terminally paused; verified under C163 user32 hook-binding guard (0 non-control desktop calls)."
+    "Desktop remains terminally paused; the retained proof covers only the scoped SetCursorPos hook/control; no OS-wide abstention or seven-binding C163 claim is made.",
+    "The C193 r4 review keeps original groups2–4 PARTIAL: copied trees may fall back to canonical child artifacts, recorded-root binding is incomplete, owner/refusal/final consumed inputs lack independent validation, and desktop evidence is scoped. This evidence does not claim all four criteria are met."
   ],
   "desktop_required": false
 }

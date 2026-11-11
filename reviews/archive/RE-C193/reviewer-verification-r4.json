@@ -1,0 +1,1855 @@
+{
+  "manifest": {
+    "pid": 21592,
+    "exit": 0,
+    "boundaries": 28
+  },
+  "children": [
+    {
+      "name": "main",
+      "pid": 21592,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "argv_matches": true,
+      "cwd": "C:\\re\\zlato2re",
+      "resolver": {
+        "ZLATO2RE_AUTHORITATIVE_ZLATO2": null,
+        "ZLATO2RE_HOST_CONFIG": null,
+        "ZLATO2RE_PAK_DATA_DIR": null
+      },
+      "roots_match": true,
+      "candidates_match": true,
+      "consumption_events": [
+        {
+          "level": "l10_1_4",
+          "target": [
+            29,
+            40
+          ],
+          "pid": 21592,
+          "save_count": 10,
+          "member_count": 1065,
+          "decoded_phrases": {
+            "count": 12022,
+            "sha256": "aa0500fa2b492130cc3b32ac685d0ff78aa0979e7685c0e816b9244dcf74fbf8"
+          }
+        }
+      ],
+      "final_consumption_member_count": [
+        1066
+      ],
+      "desktop_records": [
+        {
+          "arg": "'SetCursorPos'",
+          "event": "desktop_call",
+          "func": "user32_guard_installed",
+          "pid": 21592
+        },
+        {
+          "arg": "(0, 0)",
+          "event": "desktop_call",
+          "func": "SetCursorPos_control_identity",
+          "pid": 21592
+        }
+      ]
+    },
+    {
+      "name": "owner-schema3",
+      "pid": 25920,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "argv_matches": true,
+      "cwd": "C:\\re\\zlato2re",
+      "resolver": {
+        "ZLATO2RE_AUTHORITATIVE_ZLATO2": null,
+        "ZLATO2RE_HOST_CONFIG": null,
+        "ZLATO2RE_PAK_DATA_DIR": null
+      },
+      "roots_match": true,
+      "candidates_match": true,
+      "consumption_events": [
+        {
+          "level": "l10_1",
+          "target": [
+            210,
+            125
+          ],
+          "pid": 25920,
+          "save_count": 10,
+          "member_count": 1065,
+          "decoded_phrases": {
+            "count": 12022,
+            "sha256": "aa0500fa2b492130cc3b32ac685d0ff78aa0979e7685c0e816b9244dcf74fbf8"
+          }
+        }
+      ],
+      "final_consumption_member_count": [
+        1070
+      ],
+      "desktop_records": [
+        {
+          "arg": "'SetCursorPos'",
+          "event": "desktop_call",
+          "func": "user32_guard_installed",
+          "pid": 25920
+        },
+        {
+          "arg": "(0, 0)",
+          "event": "desktop_call",
+          "func": "SetCursorPos_control_identity",
+          "pid": 25920
+        }
+      ]
+    },
+    {
+      "name": "missing",
+      "pid": 26600,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "argv_matches": true,
+      "cwd": "C:\\re\\zlato2re",
+      "resolver": {
+        "ZLATO2RE_AUTHORITATIVE_ZLATO2": null,
+        "ZLATO2RE_HOST_CONFIG": null,
+        "ZLATO2RE_PAK_DATA_DIR": null
+      },
+      "roots_match": true,
+      "candidates_match": true,
+      "consumption_events": [
+        {
+          "level": "l10_1_4",
+          "target": [
+            29,
+            40
+          ],
+          "pid": 26600,
+          "save_count": 10,
+          "member_count": 1065,
+          "decoded_phrases": {
+            "count": 12022,
+            "sha256": "aa0500fa2b492130cc3b32ac685d0ff78aa0979e7685c0e816b9244dcf74fbf8"
+          }
+        }
+      ],
+      "final_consumption_member_count": [
+        1066
+      ],
+      "desktop_records": [
+        {
+          "arg": "'SetCursorPos'",
+          "event": "desktop_call",
+          "func": "user32_guard_installed",
+          "pid": 26600
+        },
+        {
+          "arg": "(0, 0)",
+          "event": "desktop_call",
+          "func": "SetCursorPos_control_identity",
+          "pid": 26600
+        }
+      ]
+    },
+    {
+      "name": "corrupt",
+      "pid": 19436,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "argv_matches": true,
+      "cwd": "C:\\re\\zlato2re",
+      "resolver": {
+        "ZLATO2RE_AUTHORITATIVE_ZLATO2": null,
+        "ZLATO2RE_HOST_CONFIG": null,
+        "ZLATO2RE_PAK_DATA_DIR": null
+      },
+      "roots_match": true,
+      "candidates_match": true,
+      "consumption_events": [
+        {
+          "level": "l10_1_4",
+          "target": [
+            29,
+            40
+          ],
+          "pid": 19436,
+          "save_count": 10,
+          "member_count": 1065,
+          "decoded_phrases": {
+            "count": 12022,
+            "sha256": "aa0500fa2b492130cc3b32ac685d0ff78aa0979e7685c0e816b9244dcf74fbf8"
+          }
+        }
+      ],
+      "final_consumption_member_count": [
+        1066
+      ],
+      "desktop_records": [
+        {
+          "arg": "'SetCursorPos'",
+          "event": "desktop_call",
+          "func": "user32_guard_installed",
+          "pid": 19436
+        },
+        {
+          "arg": "(0, 0)",
+          "event": "desktop_call",
+          "func": "SetCursorPos_control_identity",
+          "pid": 19436
+        }
+      ]
+    },
+    {
+      "name": "foreign",
+      "pid": 20476,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "argv_matches": true,
+      "cwd": "C:\\re\\zlato2re",
+      "resolver": {
+        "ZLATO2RE_AUTHORITATIVE_ZLATO2": null,
+        "ZLATO2RE_HOST_CONFIG": null,
+        "ZLATO2RE_PAK_DATA_DIR": null
+      },
+      "roots_match": true,
+      "candidates_match": true,
+      "consumption_events": [
+        {
+          "level": "l10_1_4",
+          "target": [
+            29,
+            40
+          ],
+          "pid": 20476,
+          "save_count": 10,
+          "member_count": 1065,
+          "decoded_phrases": {
+            "count": 12022,
+            "sha256": "aa0500fa2b492130cc3b32ac685d0ff78aa0979e7685c0e816b9244dcf74fbf8"
+          }
+        }
+      ],
+      "final_consumption_member_count": [
+        1066
+      ],
+      "desktop_records": [
+        {
+          "arg": "'SetCursorPos'",
+          "event": "desktop_call",
+          "func": "user32_guard_installed",
+          "pid": 20476
+        },
+        {
+          "arg": "(0, 0)",
+          "event": "desktop_call",
+          "func": "SetCursorPos_control_identity",
+          "pid": 20476
+        }
+      ]
+    },
+    {
+      "name": "unsupported-schema3",
+      "pid": 26268,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "argv_matches": true,
+      "cwd": "C:\\re\\zlato2re",
+      "resolver": {
+        "ZLATO2RE_AUTHORITATIVE_ZLATO2": null,
+        "ZLATO2RE_HOST_CONFIG": null,
+        "ZLATO2RE_PAK_DATA_DIR": null
+      },
+      "roots_match": true,
+      "candidates_match": true,
+      "consumption_events": [
+        {
+          "level": "l10_1_4",
+          "target": [
+            29,
+            40
+          ],
+          "pid": 26268,
+          "save_count": 10,
+          "member_count": 1065,
+          "decoded_phrases": {
+            "count": 12022,
+            "sha256": "aa0500fa2b492130cc3b32ac685d0ff78aa0979e7685c0e816b9244dcf74fbf8"
+          }
+        }
+      ],
+      "final_consumption_member_count": [
+        1066
+      ],
+      "desktop_records": [
+        {
+          "arg": "'SetCursorPos'",
+          "event": "desktop_call",
+          "func": "user32_guard_installed",
+          "pid": 26268
+        },
+        {
+          "arg": "(0, 0)",
+          "event": "desktop_call",
+          "func": "SetCursorPos_control_identity",
+          "pid": 26268
+        }
+      ]
+    },
+    {
+      "name": "wrong-context-l2-1",
+      "pid": 26472,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "argv_matches": true,
+      "cwd": "C:\\re\\zlato2re",
+      "resolver": {
+        "ZLATO2RE_AUTHORITATIVE_ZLATO2": null,
+        "ZLATO2RE_HOST_CONFIG": null,
+        "ZLATO2RE_PAK_DATA_DIR": null
+      },
+      "roots_match": true,
+      "candidates_match": true,
+      "consumption_events": [
+        {
+          "level": "l2_1",
+          "target": [
+            233,
+            155
+          ],
+          "pid": 26472,
+          "save_count": 10,
+          "member_count": 1065,
+          "decoded_phrases": {
+            "count": 12022,
+            "sha256": "aa0500fa2b492130cc3b32ac685d0ff78aa0979e7685c0e816b9244dcf74fbf8"
+          }
+        }
+      ],
+      "final_consumption_member_count": [
+        1066
+      ],
+      "desktop_records": [
+        {
+          "arg": "'SetCursorPos'",
+          "event": "desktop_call",
+          "func": "user32_guard_installed",
+          "pid": 26472
+        },
+        {
+          "arg": "(0, 0)",
+          "event": "desktop_call",
+          "func": "SetCursorPos_control_identity",
+          "pid": 26472
+        }
+      ]
+    },
+    {
+      "name": "wrong-context-l93-4",
+      "pid": 17476,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "argv_matches": true,
+      "cwd": "C:\\re\\zlato2re",
+      "resolver": {
+        "ZLATO2RE_AUTHORITATIVE_ZLATO2": null,
+        "ZLATO2RE_HOST_CONFIG": null,
+        "ZLATO2RE_PAK_DATA_DIR": null
+      },
+      "roots_match": true,
+      "candidates_match": true,
+      "consumption_events": [
+        {
+          "level": "l93_4",
+          "target": [
+            103,
+            122
+          ],
+          "pid": 17476,
+          "save_count": 10,
+          "member_count": 1065,
+          "decoded_phrases": {
+            "count": 12022,
+            "sha256": "aa0500fa2b492130cc3b32ac685d0ff78aa0979e7685c0e816b9244dcf74fbf8"
+          }
+        }
+      ],
+      "final_consumption_member_count": [
+        1066
+      ],
+      "desktop_records": [
+        {
+          "arg": "'SetCursorPos'",
+          "event": "desktop_call",
+          "func": "user32_guard_installed",
+          "pid": 17476
+        },
+        {
+          "arg": "(0, 0)",
+          "event": "desktop_call",
+          "func": "SetCursorPos_control_identity",
+          "pid": 17476
+        }
+      ]
+    }
+  ],
+  "baseline": {
+    "file_count": 59,
+    "byte_identical": true,
+    "different_paths": [],
+    "canonical_matches_before": true,
+    "canonical_matches_after": true
+  },
+  "pairs": [
+    {
+      "child": "main",
+      "left": 0,
+      "right": 1,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "left": 2,
+      "right": 3,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "left": 3,
+      "right": 4,
+      "command": "quest-requests",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "left": 10,
+      "right": 11,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "left": 11,
+      "right": 12,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "left": 12,
+      "right": 13,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "left": 13,
+      "right": 14,
+      "command": "quest-requests",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "left": 14,
+      "right": 15,
+      "command": "checkpoint-info extra",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "left": 18,
+      "right": 19,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "left": 19,
+      "right": 20,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "left": 20,
+      "right": 21,
+      "command": "quest-requests",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "left": 24,
+      "right": 25,
+      "command": "quest-requests",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "left": 25,
+      "right": 26,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "owner-schema3",
+      "left": 9,
+      "right": 10,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "missing",
+      "left": 1,
+      "right": 2,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "corrupt",
+      "left": 1,
+      "right": 2,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "foreign",
+      "left": 1,
+      "right": 2,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "unsupported-schema3",
+      "left": 1,
+      "right": 2,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "wrong-context-l2-1",
+      "left": 1,
+      "right": 2,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "wrong-context-l93-4",
+      "left": 1,
+      "right": 2,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    }
+  ],
+  "expected_paths": [
+    "c:\\re\\zlato2game\\data\\items.pak",
+    "c:\\re\\zlato2game\\data\\levels.pak",
+    "c:\\re\\zlato2game\\data\\scripts.pak",
+    "c:\\re\\zlato2game\\data\\sdb.pak",
+    "c:\\re\\zlato2game\\saves\\slot0.sav",
+    "c:\\re\\zlato2game\\saves\\slot1.sav",
+    "c:\\re\\zlato2game\\saves\\slot2.sav",
+    "c:\\re\\zlato2game\\saves\\slot3.sav",
+    "c:\\re\\zlato2game\\saves\\slot4.sav",
+    "c:\\re\\zlato2game\\saves\\slot5.sav",
+    "c:\\re\\zlato2game\\saves\\slot6.sav",
+    "c:\\re\\zlato2game\\saves\\slot7.sav",
+    "c:\\re\\zlato2game\\saves\\slot8.sav",
+    "c:\\re\\zlato2game\\saves\\slot9.sav",
+    "c:\\re\\zlato2re\\automation\\host_paths.py",
+    "c:\\re\\zlato2re\\local\\host.json",
+    "c:\\re\\zlato2re\\replay\\cs_dialogue.py",
+    "c:\\re\\zlato2re\\replay\\dialogue_delivery.py",
+    "c:\\re\\zlato2re\\replay\\dialogue_entry.py",
+    "c:\\re\\zlato2re\\replay\\host_data.py",
+    "c:\\re\\zlato2re\\replay\\interaction.py",
+    "c:\\re\\zlato2re\\replay\\inventory.py",
+    "c:\\re\\zlato2re\\replay\\item_catalog.py",
+    "c:\\re\\zlato2re\\replay\\pak_reader.py",
+    "c:\\re\\zlato2re\\replay\\party.py",
+    "c:\\re\\zlato2re\\replay\\placed_checkpoint.py",
+    "c:\\re\\zlato2re\\replay\\placed_dialogue.py",
+    "c:\\re\\zlato2re\\replay\\placed_session.py",
+    "c:\\re\\zlato2re\\replay\\placed_terminal.py",
+    "c:\\re\\zlato2re\\replay\\save_browser.py",
+    "c:\\re\\zlato2re\\replay\\save_reader.py",
+    "c:\\re\\zlato2re\\replay\\sdb_text.py",
+    "c:\\re\\zlato2re\\replay\\travel.py",
+    "c:\\re\\zlato2re\\replay\\ui_panel.py",
+    "c:\\re\\zlato2re\\runs\\iteration1682-c154\\sink\\sitecustomize.py",
+    "c:\\re\\zlato2re\\runs\\iteration1727-c163-atomic\\sink\\sitecustomize.py",
+    "c:\\re\\zlato2re\\runs\\iteration1907-c193\\canonical\\checkpoints\\corrupt.json",
+    "c:\\re\\zlato2re\\runs\\iteration1907-c193\\canonical\\checkpoints\\foreign.json",
+    "c:\\re\\zlato2re\\runs\\iteration1907-c193\\canonical\\checkpoints\\missing.json",
+    "c:\\re\\zlato2re\\runs\\iteration1907-c193\\canonical\\checkpoints\\owner-schema3.json",
+    "c:\\re\\zlato2re\\runs\\iteration1907-c193\\canonical\\checkpoints\\p551-a.json",
+    "c:\\re\\zlato2re\\runs\\iteration1907-c193\\canonical\\checkpoints\\p551-b.json",
+    "c:\\re\\zlato2re\\runs\\iteration1907-c193\\checks.py",
+    "c:\\re\\zlato2re\\runs\\iteration1907-c193\\child_main.py",
+    "c:\\re\\zlato2re\\runs\\iteration1907-c193\\observe\\observe_install.py",
+    "c:\\re\\zlato2re\\runs\\iteration1907-c193\\observe\\sitecustomize.py",
+    "c:\\re\\zlato2re\\runs\\iteration1907-c193\\pins.py",
+    "c:\\re\\zlato2re\\runs\\iteration1907-c193\\run.py",
+    "c:\\re\\zlato2re\\runs\\iteration1907-c193\\verify.py"
+  ],
+  "boundary_path_mismatches": [],
+  "final_files_current": [
+    {
+      "path": "c:\\re\\zlato2game\\data\\items.pak",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2game\\data\\levels.pak",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2game\\data\\scripts.pak",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2game\\data\\sdb.pak",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2game\\saves\\slot0.sav",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2game\\saves\\slot1.sav",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2game\\saves\\slot2.sav",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2game\\saves\\slot3.sav",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2game\\saves\\slot4.sav",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2game\\saves\\slot5.sav",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2game\\saves\\slot6.sav",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2game\\saves\\slot7.sav",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2game\\saves\\slot8.sav",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2game\\saves\\slot9.sav",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\automation\\host_paths.py",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\local\\host.json",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\replay\\cs_dialogue.py",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\replay\\dialogue_delivery.py",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\replay\\dialogue_entry.py",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\replay\\host_data.py",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\replay\\interaction.py",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\replay\\inventory.py",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\replay\\item_catalog.py",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\replay\\pak_reader.py",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\replay\\party.py",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\replay\\placed_checkpoint.py",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\replay\\placed_dialogue.py",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\replay\\placed_session.py",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\replay\\placed_terminal.py",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\replay\\save_browser.py",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\replay\\save_reader.py",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\replay\\sdb_text.py",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\replay\\travel.py",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\replay\\ui_panel.py",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\runs\\iteration1682-c154\\sink\\sitecustomize.py",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\runs\\iteration1727-c163-atomic\\sink\\sitecustomize.py",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\runs\\iteration1907-c193\\canonical\\checkpoints\\corrupt.json",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\runs\\iteration1907-c193\\canonical\\checkpoints\\foreign.json",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\runs\\iteration1907-c193\\canonical\\checkpoints\\missing.json",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\runs\\iteration1907-c193\\canonical\\checkpoints\\owner-schema3.json",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\runs\\iteration1907-c193\\canonical\\checkpoints\\p551-a.json",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\runs\\iteration1907-c193\\canonical\\checkpoints\\p551-b.json",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\runs\\iteration1907-c193\\checks.py",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\runs\\iteration1907-c193\\child_main.py",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\runs\\iteration1907-c193\\observe\\observe_install.py",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\runs\\iteration1907-c193\\observe\\sitecustomize.py",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\runs\\iteration1907-c193\\pins.py",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\runs\\iteration1907-c193\\run.py",
+      "matches": true
+    },
+    {
+      "path": "c:\\re\\zlato2re\\runs\\iteration1907-c193\\verify.py",
+      "matches": true
+    }
+  ],
+  "pins_current": [
+    {
+      "name": "replay/placed_terminal.py",
+      "path": "C:\\re\\zlato2re\\replay\\placed_terminal.py",
+      "matches": true
+    },
+    {
+      "name": "replay/placed_session.py",
+      "path": "C:\\re\\zlato2re\\replay\\placed_session.py",
+      "matches": true
+    },
+    {
+      "name": "replay/placed_checkpoint.py",
+      "path": "C:\\re\\zlato2re\\replay\\placed_checkpoint.py",
+      "matches": true
+    },
+    {
+      "name": "replay/placed_dialogue.py",
+      "path": "C:\\re\\zlato2re\\replay\\placed_dialogue.py",
+      "matches": true
+    },
+    {
+      "name": "replay/dialogue_entry.py",
+      "path": "C:\\re\\zlato2re\\replay\\dialogue_entry.py",
+      "matches": true
+    },
+    {
+      "name": "replay/cs_dialogue.py",
+      "path": "C:\\re\\zlato2re\\replay\\cs_dialogue.py",
+      "matches": true
+    },
+    {
+      "name": "replay/pak_reader.py",
+      "path": "C:\\re\\zlato2re\\replay\\pak_reader.py",
+      "matches": true
+    },
+    {
+      "name": "replay/item_catalog.py",
+      "path": "C:\\re\\zlato2re\\replay\\item_catalog.py",
+      "matches": true
+    },
+    {
+      "name": "replay/inventory.py",
+      "path": "C:\\re\\zlato2re\\replay\\inventory.py",
+      "matches": true
+    },
+    {
+      "name": "replay/ui_panel.py",
+      "path": "C:\\re\\zlato2re\\replay\\ui_panel.py",
+      "matches": true
+    },
+    {
+      "name": "replay/travel.py",
+      "path": "C:\\re\\zlato2re\\replay\\travel.py",
+      "matches": true
+    },
+    {
+      "name": "replay/host_data.py",
+      "path": "C:\\re\\zlato2re\\replay\\host_data.py",
+      "matches": true
+    },
+    {
+      "name": "replay/party.py",
+      "path": "C:\\re\\zlato2re\\replay\\party.py",
+      "matches": true
+    },
+    {
+      "name": "replay/dialogue_delivery.py",
+      "path": "C:\\re\\zlato2re\\replay\\dialogue_delivery.py",
+      "matches": true
+    },
+    {
+      "name": "replay/interaction.py",
+      "path": "C:\\re\\zlato2re\\replay\\interaction.py",
+      "matches": true
+    },
+    {
+      "name": "replay/save_browser.py",
+      "path": "C:\\re\\zlato2re\\replay\\save_browser.py",
+      "matches": true
+    },
+    {
+      "name": "replay/save_reader.py",
+      "path": "C:\\re\\zlato2re\\replay\\save_reader.py",
+      "matches": true
+    },
+    {
+      "name": "replay/sdb_text.py",
+      "path": "C:\\re\\zlato2re\\replay\\sdb_text.py",
+      "matches": true
+    },
+    {
+      "name": "local/host.json",
+      "path": "C:\\re\\zlato2re\\local\\host.json",
+      "matches": true
+    },
+    {
+      "name": "automation/host_paths.py",
+      "path": "C:\\re\\zlato2re\\automation\\host_paths.py",
+      "matches": true
+    },
+    {
+      "name": "run.py",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1907-c193\\run.py",
+      "matches": true
+    },
+    {
+      "name": "pins.py",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1907-c193\\pins.py",
+      "matches": true
+    },
+    {
+      "name": "checks.py",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1907-c193\\checks.py",
+      "matches": true
+    },
+    {
+      "name": "child_main.py",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1907-c193\\child_main.py",
+      "matches": true
+    },
+    {
+      "name": "observe/observe_install.py",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1907-c193\\observe\\observe_install.py",
+      "matches": true
+    },
+    {
+      "name": "observe/sitecustomize.py",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1907-c193\\observe\\sitecustomize.py",
+      "matches": true
+    },
+    {
+      "name": "verify.py",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1907-c193\\verify.py",
+      "matches": true
+    },
+    {
+      "name": "runs/iteration1727-c163-atomic/sink/sitecustomize.py",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1727-c163-atomic\\sink\\sitecustomize.py",
+      "matches": true
+    },
+    {
+      "name": "runs/iteration1682-c154/sink/sitecustomize.py",
+      "path": "C:\\re\\zlato2re\\runs\\iteration1682-c154\\sink\\sitecustomize.py",
+      "matches": true
+    },
+    {
+      "name": "packaged/sdb.pak",
+      "path": "C:\\re\\zlato2game\\Data\\sdb.pak",
+      "matches": true
+    },
+    {
+      "name": "packaged/items.pak",
+      "path": "C:\\re\\zlato2game\\Data\\items.pak",
+      "matches": true
+    },
+    {
+      "name": "packaged/scripts.pak",
+      "path": "C:\\re\\zlato2game\\Data\\scripts.pak",
+      "matches": true
+    },
+    {
+      "name": "packaged/levels.pak",
+      "path": "C:\\re\\zlato2game\\Data\\levels.pak",
+      "matches": true
+    },
+    {
+      "name": "save/candidate/slot0.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot0.sav",
+      "matches": true
+    },
+    {
+      "name": "save/candidate/slot1.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+      "matches": true
+    },
+    {
+      "name": "save/candidate/slot2.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot2.sav",
+      "matches": true
+    },
+    {
+      "name": "save/candidate/slot3.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot3.sav",
+      "matches": true
+    },
+    {
+      "name": "save/candidate/slot4.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot4.sav",
+      "matches": true
+    },
+    {
+      "name": "save/candidate/slot5.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot5.sav",
+      "matches": true
+    },
+    {
+      "name": "save/candidate/slot6.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot6.sav",
+      "matches": true
+    },
+    {
+      "name": "save/candidate/slot7.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot7.sav",
+      "matches": true
+    },
+    {
+      "name": "save/candidate/slot8.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot8.sav",
+      "matches": true
+    },
+    {
+      "name": "save/candidate/slot9.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot9.sav",
+      "matches": true
+    },
+    {
+      "name": "save/selected/slot1.sav",
+      "path": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+      "matches": true
+    }
+  ],
+  "owner_late_reads": {
+    "items\\data\\532.itm": {
+      "bytes": 195,
+      "member": "items\\data\\532.itm",
+      "pak": "C:\\re\\zlato2game\\Data\\items.pak",
+      "sha256": "f8820f88db3a99923003c2079f3e9787f21e5bfacced1ab8e8a6466c4e1edf25"
+    },
+    "items\\data\\812.itm": {
+      "bytes": 118,
+      "member": "items\\data\\812.itm",
+      "pak": "C:\\re\\zlato2game\\Data\\items.pak",
+      "sha256": "d831bb249685653622299c29e2a99acdc6db3453e70fbc5716c2a645dbd1e091"
+    },
+    "levels\\lvl\\l10_1.lvl": {
+      "bytes": 350407,
+      "member": "levels\\lvl\\l10_1.lvl",
+      "pak": "C:\\re\\zlato2game\\Data\\levels.pak",
+      "sha256": "5129cb3dd7883875282e033a0816d42c736f75018ee535fad48e9195d3d409ca"
+    },
+    "scripts\\inventory\\hero_items.inv": {
+      "bytes": 103,
+      "member": "scripts\\inventory\\hero_items.inv",
+      "pak": "C:\\re\\zlato2game\\Data\\scripts.pak",
+      "sha256": "049a33352aa565aea1da593fc8f7d25258ec482a0ccbc144fb2ebe74504d3d8e"
+    },
+    "scripts\\persons\\l10.p540_turbernian_commander.scr": {
+      "bytes": 2667,
+      "member": "scripts\\persons\\l10.p540_turbernian_commander.scr",
+      "pak": "C:\\re\\zlato2game\\Data\\scripts.pak",
+      "sha256": "412814db9caa1659aff132e853dcff05d428db1bf53bc85ffb6fc4304fb75360"
+    }
+  },
+  "publication": {
+    "full_failed_command_span": [
+      "session> Refused: checkpoint info failed: injected checkpoint-info preparation failure after decoded content; state unchanged."
+    ],
+    "fault": [
+      {
+        "callable_restored": true,
+        "committed": {},
+        "event": "reached_fault",
+        "path": "C:\\re\\zlato2re\\runs\\iteration1907-c193\\canonical\\checkpoints\\p551-A.json",
+        "pid": 21592,
+        "requests_count": 0,
+        "restored_is_real": true,
+        "schema": 9,
+        "target": "saved_A",
+        "valid_resumed": false
+      }
+    ],
+    "identical_next_commands": true,
+    "retry_equals_control": true,
+    "body_fragments": []
+  },
+  "cross_state": {
+    "saved_A_while_live_B": true,
+    "saved_B_while_live_A_before_load": true,
+    "A_repeat_equal": true,
+    "B_three_bodies_equal": true,
+    "after_load": {
+      "committed": {
+        "L11_Turbern_Capital_n3_GetMoney": 1.0
+      },
+      "quest_requests": [
+        {
+          "command_id": 117440514,
+          "reference": "L10_money",
+          "stage_reference": "hvarung"
+        },
+        {
+          "command_id": 117440513,
+          "reference": "L10_money",
+          "stage_reference": "L10_money_1"
+        }
+      ],
+      "resumed": true,
+      "checkpoint_path": "C:\\re\\zlato2re\\runs\\iteration1907-c193\\canonical\\checkpoints\\p551-B.json"
+    },
+    "offered_page_after_open": {
+      "phrase_key": 5175,
+      "reply_keys": [
+        8036
+      ]
+    },
+    "after_8036": {
+      "view": null,
+      "committed": {
+        "L11_Turbern_Capital_n3_GetMoney": 1.0
+      },
+      "quest_requests": [
+        {
+          "command_id": 117440514,
+          "reference": "L10_money",
+          "stage_reference": "hvarung"
+        },
+        {
+          "command_id": 117440513,
+          "reference": "L10_money",
+          "stage_reference": "L10_money_1"
+        }
+      ]
+    }
+  },
+  "checkpoints": {
+    "A": {
+      "bytes": 870,
+      "sha256": "cf484786d915e7efe4a42860f074387cb34e9a68fd74921f7adc4a79a1337718",
+      "manifest_document_matches_disk": true,
+      "manifest_digest_matches": true
+    },
+    "B": {
+      "bytes": 1076,
+      "sha256": "a4ff6a141665baa89c6e6b14f0a3d5af2e091b0adeaab401178f5531c7515997",
+      "manifest_document_matches_disk": true,
+      "manifest_digest_matches": true
+    },
+    "owner_schema3": {
+      "bytes": 1608,
+      "sha256": "08af751f7640d03710d4435356b469d1894c0a84e91ef5da8a77327d70240445",
+      "manifest_document_matches_disk": true,
+      "manifest_digest_matches": true
+    }
+  },
+  "structural_controls": [
+    {
+      "name": "missing_artifact",
+      "expected_token": "manifest_artifact_is_valid_json_mapping",
+      "bites": true,
+      "verify_json_written": true,
+      "failures": 17,
+      "failed": [
+        "manifest_artifact_is_valid_json_mapping",
+        "manifest_resources_and_checkpoints_are_valid_nested_containers",
+        "the_final_verifier_is_pinned_before_the_children",
+        "every_boundary_matches_independent_file_expectation",
+        "named_predicate_evaluates_true_without_false_return",
+        "per_child_startup_effective_resolver_and_desktop_controls_are_verified",
+        "child_consumed_inputs_tied_to_independent_expectations",
+        "the_held_main_route_is_contiguous_in_one_child",
+        "schema9_A_and_B_documents_are_produced_in_band_with_distinct_saved_state",
+        "cross_state_saved_A_while_live_B_reports_saved_not_live_and_repeats_identically",
+        "cross_state_saved_B_while_live_A_before_load_reports_saved_not_live_and_repeats_identically",
+        "held_ordinary_cli_load_B_open_5175_8036_quest_requests_quit_succeeds_without_duplication_or_autosave",
+        "active_page_no_path_extra_arg_missing_corrupt_foreign_unsupported_and_wrong_context_refuse_by_name",
+        "every_inspection_and_refusal_boundary_pair_is_state_receiver_source_and_file_identical",
+        "A_B_bytes_and_every_pinned_input_are_unchanged_by_inspection",
+        "schema3_owner_checkpoint_info_is_preserved",
+        "all_retained_outputs_join_the_main_child_identity"
+      ],
+      "exit": 1,
+      "actual_written_result_agrees": true,
+      "named_failure_details": [
+        {
+          "check": "manifest_artifact_is_valid_json_mapping",
+          "passed": false,
+          "detail": "manifest: file missing: C:\\re\\zlato2re\\runs\\iteration1907-c193\\structural_controls\\missing_artifact\\manifest.json"
+        }
+      ]
+    },
+    {
+      "name": "wrong_root_container",
+      "expected_token": "manifest_artifact_is_valid_json_mapping",
+      "bites": true,
+      "verify_json_written": true,
+      "failures": 17,
+      "failed": [
+        "manifest_artifact_is_valid_json_mapping",
+        "manifest_resources_and_checkpoints_are_valid_nested_containers",
+        "the_final_verifier_is_pinned_before_the_children",
+        "every_boundary_matches_independent_file_expectation",
+        "named_predicate_evaluates_true_without_false_return",
+        "per_child_startup_effective_resolver_and_desktop_controls_are_verified",
+        "child_consumed_inputs_tied_to_independent_expectations",
+        "the_held_main_route_is_contiguous_in_one_child",
+        "schema9_A_and_B_documents_are_produced_in_band_with_distinct_saved_state",
+        "cross_state_saved_A_while_live_B_reports_saved_not_live_and_repeats_identically",
+        "cross_state_saved_B_while_live_A_before_load_reports_saved_not_live_and_repeats_identically",
+        "held_ordinary_cli_load_B_open_5175_8036_quest_requests_quit_succeeds_without_duplication_or_autosave",
+        "active_page_no_path_extra_arg_missing_corrupt_foreign_unsupported_and_wrong_context_refuse_by_name",
+        "every_inspection_and_refusal_boundary_pair_is_state_receiver_source_and_file_identical",
+        "A_B_bytes_and_every_pinned_input_are_unchanged_by_inspection",
+        "schema3_owner_checkpoint_info_is_preserved",
+        "all_retained_outputs_join_the_main_child_identity"
+      ],
+      "exit": 1,
+      "actual_written_result_agrees": true,
+      "named_failure_details": [
+        {
+          "check": "manifest_artifact_is_valid_json_mapping",
+          "passed": false,
+          "detail": "manifest: expected dict, got list"
+        }
+      ]
+    },
+    {
+      "name": "wrong_nested_container",
+      "expected_token": "manifest_resources_and_checkpoints_are_valid_nested_containers",
+      "bites": true,
+      "verify_json_written": true,
+      "failures": 10,
+      "failed": [
+        "manifest_resources_and_checkpoints_are_valid_nested_containers",
+        "per_child_startup_effective_resolver_and_desktop_controls_are_verified",
+        "child_consumed_inputs_tied_to_independent_expectations",
+        "schema9_A_and_B_documents_are_produced_in_band_with_distinct_saved_state",
+        "cross_state_saved_A_while_live_B_reports_saved_not_live_and_repeats_identically",
+        "cross_state_saved_B_while_live_A_before_load_reports_saved_not_live_and_repeats_identically",
+        "held_ordinary_cli_load_B_open_5175_8036_quest_requests_quit_succeeds_without_duplication_or_autosave",
+        "active_page_no_path_extra_arg_missing_corrupt_foreign_unsupported_and_wrong_context_refuse_by_name",
+        "every_inspection_and_refusal_boundary_pair_is_state_receiver_source_and_file_identical",
+        "schema3_owner_checkpoint_info_is_preserved"
+      ],
+      "exit": 1,
+      "actual_written_result_agrees": true,
+      "named_failure_details": [
+        {
+          "check": "manifest_resources_and_checkpoints_are_valid_nested_containers",
+          "passed": false,
+          "detail": "manifest.checkpoints: expected dict, got list"
+        }
+      ]
+    },
+    {
+      "name": "wrong_nested_model_shape",
+      "expected_token": "boundary_rows_and_nested_model_receiver_shapes_are_valid",
+      "bites": true,
+      "verify_json_written": true,
+      "failures": 3,
+      "failed": [
+        "boundary_rows_and_nested_model_receiver_shapes_are_valid",
+        "active_page_no_path_extra_arg_missing_corrupt_foreign_unsupported_and_wrong_context_refuse_by_name",
+        "every_inspection_and_refusal_boundary_pair_is_state_receiver_source_and_file_identical"
+      ],
+      "exit": 1,
+      "actual_written_result_agrees": true,
+      "named_failure_details": [
+        {
+          "check": "boundary_rows_and_nested_model_receiver_shapes_are_valid",
+          "passed": false,
+          "detail": "preamble boundary 0: boundary 0 model keys mismatch: missing ['committed'] extra []"
+        }
+      ]
+    },
+    {
+      "name": "missing_consumed_successor",
+      "expected_token": "consumed_successor_is_verified_across_all_boundaries",
+      "detail": "consumed_successor_at_boundary_10: missing successor row: expected boundary 11, found boundary 12",
+      "bites": true,
+      "verify_json_written": true,
+      "failures": 5,
+      "failed": [
+        "consumed_successor_is_verified_across_all_boundaries",
+        "the_held_main_route_is_contiguous_in_one_child",
+        "held_ordinary_cli_load_B_open_5175_8036_quest_requests_quit_succeeds_without_duplication_or_autosave",
+        "active_page_no_path_extra_arg_missing_corrupt_foreign_unsupported_and_wrong_context_refuse_by_name",
+        "every_inspection_and_refusal_boundary_pair_is_state_receiver_source_and_file_identical"
+      ],
+      "exit": 1,
+      "actual_written_result_agrees": true,
+      "named_failure_details": [
+        {
+          "check": "consumed_successor_is_verified_across_all_boundaries",
+          "passed": false,
+          "detail": "consumed_successor_at_boundary_10: missing successor row: expected boundary 11, found boundary 12"
+        }
+      ]
+    },
+    {
+      "name": "same_cardinality_wrong_path",
+      "expected_token": "every_boundary_matches_independent_file_expectation",
+      "detail": "watched vs independent expected: missing ['c:\\\\re\\\\zlato2game\\\\saves\\\\slot1.sav'] extra ['c:\\\\re\\\\zlato2game\\\\saves\\\\slot99.sav']",
+      "watched_unique_count": 49,
+      "boundary_unique_count_sample": 49,
+      "bites": true,
+      "verify_json_written": true,
+      "failures": 3,
+      "failed": [
+        "every_boundary_matches_independent_file_expectation",
+        "consumed_slot1_sav_is_verified_in_every_immediate_boundary_pair",
+        "every_inspection_and_refusal_boundary_pair_is_state_receiver_source_and_file_identical"
+      ],
+      "exit": 1,
+      "actual_written_result_agrees": true,
+      "named_failure_details": [
+        {
+          "check": "every_boundary_matches_independent_file_expectation",
+          "passed": false,
+          "detail": "watched vs independent expected: missing ['c:\\\\re\\\\zlato2game\\\\saves\\\\slot1.sav'] extra ['c:\\\\re\\\\zlato2game\\\\saves\\\\slot99.sav']"
+        }
+      ]
+    },
+    {
+      "name": "false_return_propagation",
+      "expected_token": "named_predicate_evaluates_true_without_false_return",
+      "detail": "the predicate returned False",
+      "bites": true,
+      "verify_json_written": true,
+      "failures": 1,
+      "failed": [
+        "named_predicate_evaluates_true_without_false_return"
+      ],
+      "exit": 1,
+      "actual_written_result_agrees": true,
+      "named_failure_details": [
+        {
+          "check": "named_predicate_evaluates_true_without_false_return",
+          "passed": false,
+          "detail": "the predicate returned False"
+        }
+      ]
+    }
+  ],
+  "mutations": [
+    {
+      "name": "saved_live_conflation_A_while_live_B",
+      "bites": true,
+      "failed": [
+        "cross_state_saved_A_while_live_B_reports_saved_not_live_and_repeats_identically"
+      ],
+      "actual_written_result_agrees": true,
+      "failure_details": [
+        {
+          "check": "cross_state_saved_A_while_live_B_reports_saved_not_live_and_repeats_identically",
+          "passed": false,
+          "detail": "saved A repeat: info1 and info2 differ"
+        }
+      ]
+    },
+    {
+      "name": "saved_live_conflation_B_while_live_A",
+      "bites": true,
+      "failed": [
+        "cross_state_saved_B_while_live_A_before_load_reports_saved_not_live_and_repeats_identically"
+      ],
+      "actual_written_result_agrees": true,
+      "failure_details": [
+        {
+          "check": "cross_state_saved_B_while_live_A_before_load_reports_saved_not_live_and_repeats_identically",
+          "passed": false,
+          "detail": "saved B repeat: info3 and info4 differ"
+        }
+      ]
+    },
+    {
+      "name": "wrong_request_order",
+      "bites": true,
+      "detail": "B requests: requests=[{'command_id': 117440513, 'reference': 'L10_money', 'stage_reference': 'L10_money_1'}, {'command_id': 117440514, 'reference': 'L10_money', 'stage_reference': 'hvarung'}]",
+      "failed": [
+        "schema9_A_and_B_documents_are_produced_in_band_with_distinct_saved_state",
+        "cross_state_saved_B_while_live_A_before_load_reports_saved_not_live_and_repeats_identically",
+        "held_ordinary_cli_load_B_open_5175_8036_quest_requests_quit_succeeds_without_duplication_or_autosave"
+      ],
+      "actual_written_result_agrees": true,
+      "failure_details": [
+        {
+          "check": "schema9_A_and_B_documents_are_produced_in_band_with_distinct_saved_state",
+          "passed": false,
+          "detail": "B requests: requests=[{'command_id': 117440513, 'reference': 'L10_money', 'stage_reference': 'L10_money_1'}, {'command_id': 117440514, 'reference': 'L10_money', 'stage_reference': 'hvarung'}]"
+        },
+        {
+          "check": "cross_state_saved_B_while_live_A_before_load_reports_saved_not_live_and_repeats_identically",
+          "passed": false,
+          "detail": "saved B body: info3 differs from expected body"
+        },
+        {
+          "check": "held_ordinary_cli_load_B_open_5175_8036_quest_requests_quit_succeeds_without_duplication_or_autosave",
+          "passed": false,
+          "detail": "saved B after cont: info_after_cont differs from expected body"
+        }
+      ]
+    },
+    {
+      "name": "wrong_request_arg",
+      "bites": true,
+      "detail": "B requests: requests=[{'command_id': 117440514, 'reference': 'L10_money', 'stage_reference': 'wrong_h'}, {'command_id': 117440513, 'reference': 'L10_money', 'stage_reference': 'L10_money_1'}]",
+      "failed": [
+        "schema9_A_and_B_documents_are_produced_in_band_with_distinct_saved_state",
+        "cross_state_saved_B_while_live_A_before_load_reports_saved_not_live_and_repeats_identically",
+        "held_ordinary_cli_load_B_open_5175_8036_quest_requests_quit_succeeds_without_duplication_or_autosave"
+      ],
+      "actual_written_result_agrees": true,
+      "failure_details": [
+        {
+          "check": "schema9_A_and_B_documents_are_produced_in_band_with_distinct_saved_state",
+          "passed": false,
+          "detail": "B requests: requests=[{'command_id': 117440514, 'reference': 'L10_money', 'stage_reference': 'wrong_h'}, {'command_id': 117440513, 'reference': 'L10_money', 'stage_reference': 'L10_money_1'}]"
+        },
+        {
+          "check": "cross_state_saved_B_while_live_A_before_load_reports_saved_not_live_and_repeats_identically",
+          "passed": false,
+          "detail": "saved B body: info3 differs from expected body"
+        },
+        {
+          "check": "held_ordinary_cli_load_B_open_5175_8036_quest_requests_quit_succeeds_without_duplication_or_autosave",
+          "passed": false,
+          "detail": "saved B after cont: info_after_cont differs from expected body"
+        }
+      ]
+    },
+    {
+      "name": "wrong_committed_value",
+      "bites": true,
+      "detail": "B committed: committed={'L11_Turbern_Capital_n3_GetMoney': 2.0}",
+      "failed": [
+        "schema9_A_and_B_documents_are_produced_in_band_with_distinct_saved_state",
+        "cross_state_saved_B_while_live_A_before_load_reports_saved_not_live_and_repeats_identically",
+        "held_ordinary_cli_load_B_open_5175_8036_quest_requests_quit_succeeds_without_duplication_or_autosave"
+      ],
+      "actual_written_result_agrees": true,
+      "failure_details": [
+        {
+          "check": "schema9_A_and_B_documents_are_produced_in_band_with_distinct_saved_state",
+          "passed": false,
+          "detail": "B committed: committed={'L11_Turbern_Capital_n3_GetMoney': 2.0}"
+        },
+        {
+          "check": "cross_state_saved_B_while_live_A_before_load_reports_saved_not_live_and_repeats_identically",
+          "passed": false,
+          "detail": "saved B body: info3 differs from expected body"
+        },
+        {
+          "check": "held_ordinary_cli_load_B_open_5175_8036_quest_requests_quit_succeeds_without_duplication_or_autosave",
+          "passed": false,
+          "detail": "saved B after cont: info_after_cont differs from expected body"
+        }
+      ]
+    },
+    {
+      "name": "missing_restoration",
+      "bites": true,
+      "detail": "callable restoration: callable was not restored before refusal",
+      "failed": [
+        "the_reached_post_decode_fault_retains_witness_restores_before_refusal_and_retries_in_same_child"
+      ],
+      "actual_written_result_agrees": true,
+      "failure_details": [
+        {
+          "check": "the_reached_post_decode_fault_retains_witness_restores_before_refusal_and_retries_in_same_child",
+          "passed": false,
+          "detail": "callable restoration: callable was not restored before refusal"
+        }
+      ]
+    },
+    {
+      "name": "partial_publication_on_fault",
+      "bites": true,
+      "detail": "partial body fragment in command span: line='  schema: 9; profile: calculated-placed-p551-request-closed-progress-v1; boundary: closed'",
+      "failed": [
+        "the_reached_post_decode_fault_retains_witness_restores_before_refusal_and_retries_in_same_child"
+      ],
+      "actual_written_result_agrees": true,
+      "failure_details": [
+        {
+          "check": "the_reached_post_decode_fault_retains_witness_restores_before_refusal_and_retries_in_same_child",
+          "passed": false,
+          "detail": "partial body fragment in command span: line='  schema: 9; profile: calculated-placed-p551-request-closed-progress-v1; boundary: closed'"
+        }
+      ]
+    },
+    {
+      "name": "duplicated_requests_after_continuation",
+      "bites": true,
+      "failed": [
+        "held_ordinary_cli_load_B_open_5175_8036_quest_requests_quit_succeeds_without_duplication_or_autosave"
+      ],
+      "actual_written_result_agrees": true,
+      "failure_details": [
+        {
+          "check": "held_ordinary_cli_load_B_open_5175_8036_quest_requests_quit_succeeds_without_duplication_or_autosave",
+          "passed": false,
+          "detail": "request duplication: quest output contains duplicated requests"
+        }
+      ]
+    },
+    {
+      "name": "boundary_pair_mutation",
+      "bites": true,
+      "failed": [
+        "cross_state_saved_A_while_live_B_reports_saved_not_live_and_repeats_identically",
+        "every_inspection_and_refusal_boundary_pair_is_state_receiver_source_and_file_identical"
+      ],
+      "actual_written_result_agrees": true,
+      "failure_details": [
+        {
+          "check": "cross_state_saved_A_while_live_B_reports_saved_not_live_and_repeats_identically",
+          "passed": false,
+          "detail": "resumed not false: boundary 10 resumed=True"
+        },
+        {
+          "check": "every_inspection_and_refusal_boundary_pair_is_state_receiver_source_and_file_identical",
+          "passed": false,
+          "detail": "main pair (10, 11): model 'resumed' differs between 10 and 11: True vs False"
+        }
+      ]
+    },
+    {
+      "name": "missing_slot1_sav_in_boundary_files",
+      "bites": true,
+      "failed": [
+        "every_boundary_matches_independent_file_expectation",
+        "consumed_slot1_sav_is_verified_in_every_immediate_boundary_pair",
+        "every_inspection_and_refusal_boundary_pair_is_state_receiver_source_and_file_identical"
+      ],
+      "actual_written_result_agrees": true,
+      "failure_details": [
+        {
+          "check": "every_boundary_matches_independent_file_expectation",
+          "passed": false,
+          "detail": "main boundary files: boundary 0 distinct normalized path count mismatch: observed 48 distinct, expected 49 distinct"
+        },
+        {
+          "check": "consumed_slot1_sav_is_verified_in_every_immediate_boundary_pair",
+          "passed": false,
+          "detail": "slot1 at boundary 0: expected dict, got NoneType"
+        },
+        {
+          "check": "every_inspection_and_refusal_boundary_pair_is_state_receiver_source_and_file_identical",
+          "passed": false,
+          "detail": "main pair (0, 1): boundary 0 files count 48 != 49"
+        }
+      ]
+    }
+  ],
+  "same_cardinality_control": {
+    "manifest_distinct_paths": 49,
+    "boundary_distinct_counts": [
+      49
+    ]
+  },
+  "remaining_findings": [
+    {
+      "id": "R4-A",
+      "source": "verify.py:287-288,495,537,587,904,942-962",
+      "finding": "Logical root defaults to mutable manifest.evidence_root; child proof/stdout/desktop references are opened directly at canonical absolute paths even when --out names a copied artifact tree. Copy is byte-identical but not independently consumed end to end.",
+      "scope": "original groups3/4; unchanged-copy independent identity/storage binding"
+    },
+    {
+      "id": "R4-B",
+      "source": "verify.py:534-599; child_main.py:finally child_final_consumed_inputs; observe_install.py:sources",
+      "finding": "Main validates selected constructor digests without source-path/PID/context joins. Owner validates only existence of Saves\\slot1.sav in constructor event. Refusal consumption and final child events (including five owner late members) are not validated. Sources descriptors do not carry lazy member digests.",
+      "scope": "original groups2/4; attribution and lazy dependency contents"
+    },
+    {
+      "id": "R4-C",
+      "source": "observe/sitecustomize.py; child_main.py:desktop control check; evidence/product-iteration-1907.json limits",
+      "finding": "Only SetCursorPos Python binding is replaced; no original-callable identity or seven C163 guards. Evidence still labels this C163 hook-binding guard.",
+      "scope": "claim correction; no new security framework or OS-wide proof required"
+    }
+  ],
+  "schema": 1,
+  "recorded_utc": "2026-11-11T07:25:58.324750+00:00",
+  "method": "Read-only retained-JSON comparisons, full raw stdout inspection, current hashing and source dataflow review; no product/test/build/verifier/mutation/desktop execution.",
+  "acceptance_met": false,
+  "project_complete": false,
+  "groups": {
+    "1": "supported for bounded saved diagnostic route",
+    "2": "bounded supported; lazy content and per-child attribution incomplete",
+    "3": "fault/publication/named controls supported; copied entry leaks canonical auxiliary artifacts",
+    "4": "partial; independently fixed logical root and all-child consumption validation incomplete"
+  },
+  "canonical_recursive_hashes": {
+    "child-corrupt.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "child-corrupt.out": "056d4fa0d1c3b5d0abed8b30b1988b8c933ff5defe4689c21506febbeff850f1",
+    "child-foreign.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "child-foreign.out": "cee67897857a758cce841040c9eb5d870c417dffed190f8b02e84855c25b2216",
+    "child-main.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "child-main.out": "c7df70429a4d2a3db568ee23d8d0b58512d6318dfa935209e276dad6b5a487b7",
+    "child-missing.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "child-missing.out": "9c6a045c9d5c112d24cb676dd61393633ed8008e914b49d7da366b6edea5dbb5",
+    "child-owner-schema3.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "child-owner-schema3.out": "c7769f3c5aebdf54c36430f5be00909a43c0f923852e2755b7d4a7ccec183c40",
+    "child-unsupported-schema3.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "child-unsupported-schema3.out": "4049a6fad51e4f583cf889d3121d40cd786460123908543dce199bf36e8100cb",
+    "child-wrong-context-l2-1.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "child-wrong-context-l2-1.out": "2a75e0cbac21aaa3f7d030f4d923574a865776507f19445d6e4dca4fe1a1bf44",
+    "child-wrong-context-l93-4.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "child-wrong-context-l93-4.out": "973ef9e4768407be6a7d0fff1739129c57a7ed4942e07c0aa3219910738511ed",
+    "desktop-corrupt.jsonl": "7c0fb1935bec0d9aa0ec2338ee9057ba232f489f410a8da12a2576a79626828c",
+    "desktop-foreign.jsonl": "327d53c9a3f71bed79485840876622efeabba523cdf9a1a5c03507b0a829dc2a",
+    "desktop-main.jsonl": "7ed917e59b742007aca519c412c73eaefaa84eade087f957a3b424e7547b9284",
+    "desktop-missing.jsonl": "a0112341a846cd17926ee7f180ffc7aa004e141b620f8f0abbba9c2582e0caf9",
+    "desktop-owner-schema3.jsonl": "1d9928a9c7cb12bed66455a080c87c4b7621fdd117d9126a7acbf5ea9d9da176",
+    "desktop-unsupported-schema3.jsonl": "0b475cdee81837117fa99cd9121fbf881a00ed38145e6398ccb31588574da567",
+    "desktop-wrong-context-l2-1.jsonl": "62969b6714bbeda77f890e5cf6d85353435c94d62111737fa4f613d2d55ca84a",
+    "desktop-wrong-context-l93-4.jsonl": "bc721e11b3f2a9d364fd472b934415c7392b14f8e00aeb8ca733a0e0c57135bf",
+    "fault-main.jsonl": "be9f4851b4a7b29b402412413ab96c1237aa6e8a3ca0269d4942f4292120fbbc",
+    "manifest.json": "4d698d11618cccb8f52fb8a6db5934a4ef4ff10a88ee96fa5268adb9e7295835",
+    "output-main.jsonl": "950239f2b0080628b2498e75f58060b25e0a903474883234bf441ef66e7e0491",
+    "output-owner-schema3.jsonl": "07db59b132dec2bb00f132391af705dc62b4edbc141f975ef48c6bbd1bf07848",
+    "proof-corrupt.jsonl": "9adcaa37e00f88ae3844eec498c3a5549a41e3db5af1b0325ca6b93817a12d0e",
+    "proof-foreign.jsonl": "d009b8d735e4058c833e4252e5565e08865bd95126254f2a9b1faace9d4596d6",
+    "proof-main.jsonl": "d4e0ec612f3caf21c4095951bb9f7d724f24e1c137838b750776eaf9fddcc03e",
+    "proof-missing.jsonl": "d6a67e072c237933f38e043770496eb2d5fa35d7155715153c0d671f4440ffdb",
+    "proof-owner-schema3.jsonl": "50b3f74c2ce7934af2f847eaefb26c02970fb2cff859b85dd5e427cbca3d6cfb",
+    "proof-unsupported-schema3.jsonl": "23790ddd07a1d0ddb215692799cbb736a2b6d210c7eea8593371f0363ffbc9d0",
+    "proof-wrong-context-l2-1.jsonl": "8207627e51c5e82e519b7efd42c653f98e46a119c7c1d2e886e58e20f540aec2",
+    "proof-wrong-context-l93-4.jsonl": "2669543b926bfd437d3cf9c17b64b39126eef2e2abf06d187cabde4d1a04d8b1",
+    "stdin-corrupt.txt": "8152897ac91b4b07408a19a74c73c9852d6473ce0f8371f0cbd66a249e1d47d1",
+    "stdin-foreign.txt": "8152897ac91b4b07408a19a74c73c9852d6473ce0f8371f0cbd66a249e1d47d1",
+    "stdin-main.txt": "ae099e15f2ccccbb8cd2493406bb0124604e1b710170a2a4b37e2ea77cfcc8b2",
+    "stdin-missing.txt": "8152897ac91b4b07408a19a74c73c9852d6473ce0f8371f0cbd66a249e1d47d1",
+    "stdin-owner-schema3.txt": "09e90dc8aa8d1e88936e8bad7fdd1f3807d49af3fa9e01d1c83c7af42fb126a5",
+    "stdin-unsupported-schema3.txt": "8152897ac91b4b07408a19a74c73c9852d6473ce0f8371f0cbd66a249e1d47d1",
+    "stdin-wrong-context-l2-1.txt": "8152897ac91b4b07408a19a74c73c9852d6473ce0f8371f0cbd66a249e1d47d1",
+    "stdin-wrong-context-l93-4.txt": "8152897ac91b4b07408a19a74c73c9852d6473ce0f8371f0cbd66a249e1d47d1",
+    "verify.json": "7df97575a06055832d476707672706f081d77403cef9eadfa6bd3470efd2c6a0",
+    "watched-corrupt.json": "90316f11521cd765f9ec22be91853b2825365b585e0896800df214a08007c809",
+    "watched-foreign.json": "90316f11521cd765f9ec22be91853b2825365b585e0896800df214a08007c809",
+    "watched-main.json": "90316f11521cd765f9ec22be91853b2825365b585e0896800df214a08007c809",
+    "watched-missing.json": "90316f11521cd765f9ec22be91853b2825365b585e0896800df214a08007c809",
+    "watched-owner-schema3.json": "90316f11521cd765f9ec22be91853b2825365b585e0896800df214a08007c809",
+    "watched-unsupported-schema3.json": "90316f11521cd765f9ec22be91853b2825365b585e0896800df214a08007c809",
+    "watched-wrong-context-l2-1.json": "90316f11521cd765f9ec22be91853b2825365b585e0896800df214a08007c809",
+    "watched-wrong-context-l93-4.json": "90316f11521cd765f9ec22be91853b2825365b585e0896800df214a08007c809",
+    "watched.json": "90316f11521cd765f9ec22be91853b2825365b585e0896800df214a08007c809",
+    "checkpoints/corrupt.json": "dc4fd85f32e2d76df821693e535f95b215da69daef903c9c093759c53a5e133a",
+    "checkpoints/foreign.json": "9ea37f7ba7cc27edcbd9eec757f2b73383c14f98ccd8de6edf3a46d44570d2e3",
+    "checkpoints/owner-schema3.json": "08af751f7640d03710d4435356b469d1894c0a84e91ef5da8a77327d70240445",
+    "checkpoints/p551-A.json": "cf484786d915e7efe4a42860f074387cb34e9a68fd74921f7adc4a79a1337718",
+    "checkpoints/p551-B.json": "a4ff6a141665baa89c6e6b14f0a3d5af2e091b0adeaab401178f5531c7515997"
+  }
+}

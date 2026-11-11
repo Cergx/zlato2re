@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C193",
+  "revision": 4,
+  "next_revision": 5,
+  "status": "superseded_revision",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "decision": "revise_approach",
+  "recorded_utc": "2026-11-11T07:29:56.697791+00:00",
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C193-r4.md",
+  "review_sha256": "f24627621a8abc8395d56f22e3f67c03e060af180e831eb38f0f6352bba98d55",
+  "preserved_iterations": [
+    1903,
+    1904,
+    1905,
+    1906,
+    1907
+  ],
+  "iteration_range": [
+    1903,
+    1907
+  ],
+  "outcomes": {
+    "1903": "completed",
+    "1904": "completed",
+    "1905": "completed",
+    "1906": "completed",
+    "1907": "completed"
+  },
+  "cycle_started_iterations": 5,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 5,
+  "baseline_iteration": 1902,
+  "next_review_baseline": 1907,
+  "next_review_budget": 3,
+  "next_iteration": 1908,
+  "review_after_iteration": 1910,
+  "report_reset": false,
+  "reporter_required": false,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C193/task-plan-r4.md",
+      "sha256": "f1838cec9765d8e51a29b238441fb3634fdbfe2d8ac8ac20825f2a7b5f9f730d"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C193/iteration-reports-before-r5.md",
+      "sha256": "dd51d79c2cb99dd5799dc819e605f459ccfe1b5d13410d18c04c9d58eb47954a"
+    }
+  ],
+  "summary": "Named structural/semantic controls, genuine59-file copied identity, full command span and passive capture improved. Saved/live route and20 immediate pairs supported. Copied-entry canonical fallback and incomplete all-child/final/lazy consumption validation leave original acceptance incomplete; same outcome and starts preserved."
+}

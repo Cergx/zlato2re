@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-11-11T07:29:56.724356+00:00",
+  "cycle_id": "RE-C193",
+  "from_revision": 4,
+  "to_revision": 5,
+  "archives_verified": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C193/task-plan-r4.md",
+      "sha256": "f1838cec9765d8e51a29b238441fb3634fdbfe2d8ac8ac20825f2a7b5f9f730d"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C193/iteration-reports-before-r5.md",
+      "sha256": "dd51d79c2cb99dd5799dc819e605f459ccfe1b5d13410d18c04c9d58eb47954a"
+    },
+    {
+      "kind": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C193/global-plan-before-r5.md",
+      "sha256": "033c0bd707c0436083f79274b2736c37bcebb9b6913b4116a87d78411f557d32"
+    },
+    {
+      "kind": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C193/user-actions-before-r5.md",
+      "sha256": "1850de207bb6fef8a7ee63586e57763de1e415cb2d9b95b9ff948771aa439c3c"
+    },
+    {
+      "kind": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+      "path": "reviews/archive/RE-C193/global-history-before-r5.md",
+      "sha256": "098fadb164122b56fc03457ac05e55b289586f2758075b0d15129c0c3983c859"
+    }
+  ],
+  "all_start_and_report_metadata_equal": true,
+  "all_start_and_report_bytes_equal": true,
+  "preserved_iterations": [
+    1903,
+    1904,
+    1905,
+    1906,
+    1907
+  ],
+  "original_acceptance_and_boundary_suffix_unchanged": true,
+  "history_old_bytes_preserved_as_suffix": true,
+  "history_prior_sha256": "098fadb164122b56fc03457ac05e55b289586f2758075b0d15129c0c3983c859",
+  "history_current_sha256": "cc6194305f9a62cc4702e42a1691cb057e11d5219279b0ad779ceaeb93079924",
+  "prior_global_limits_unchanged": true,
+  "nonowner_sha256_before": {
+    "AUTONOMOUS_RE_STATE.md": "21bff62f61ef7b876303c0b14eeee0b1442c5e2866207b54b2fe2a5267ded8a6",
+    "reviews/workflow-status.json": "156692a22ffffab7291238702113700ac722415870526ef3ba28d340f47bb63c",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "b7a190b35a40e7bd5426c108ee85581420bb1e6c28563a19c1865ff42a7e755f",
+    "replay/placed_session.py": "fab711688929ea05489553f288acd340b8c442b12f93c69d1230aff37aabe354",
+    "replay/placed_terminal.py": "fe50a2e53ff89dbd22cf330f4f9602ed4ddf4883e1a2aebf2bd92c8a14690b5f",
+    "replay/placed_checkpoint.py": "3e862f871277c1139b9deaad7d7dbdc58eb708db22982f5e7e09aeba4487c09b",
+    "evidence/product-iteration-1907.json": "29dd1b7efdfcbe9991bb079297314bfee4b6c00c6c73f55d980a9a567ab4bfbd"
+  },
+  "nonowner_sha256_after": {
+    "AUTONOMOUS_RE_STATE.md": "21bff62f61ef7b876303c0b14eeee0b1442c5e2866207b54b2fe2a5267ded8a6",
+    "reviews/workflow-status.json": "156692a22ffffab7291238702113700ac722415870526ef3ba28d340f47bb63c",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "b7a190b35a40e7bd5426c108ee85581420bb1e6c28563a19c1865ff42a7e755f",
+    "replay/placed_session.py": "fab711688929ea05489553f288acd340b8c442b12f93c69d1230aff37aabe354",
+    "replay/placed_terminal.py": "fe50a2e53ff89dbd22cf330f4f9602ed4ddf4883e1a2aebf2bd92c8a14690b5f",
+    "replay/placed_checkpoint.py": "3e862f871277c1139b9deaad7d7dbdc58eb708db22982f5e7e09aeba4487c09b",
+    "evidence/product-iteration-1907.json": "29dd1b7efdfcbe9991bb079297314bfee4b6c00c6c73f55d980a9a567ab4bfbd"
+  },
+  "canonical_recursive_map_unchanged": true,
+  "reviewer_verification_path": "reviews/archive/RE-C193/reviewer-verification-r4.json",
+  "reviewer_verification_sha256": "bed433f6af4251b048d4e0ff2fe1599063cee4d137c2c1f2bb3eec6b7f038dac",
+  "disposition_path": "reviews/archive/RE-C193/revision4-closure.json",
+  "disposition_sha256": "3d8e222fe9006283186d0c1c1b324aa2f5a2c071ef97f9a117c77bb681bd9e69",
+  "report_reset": false,
+  "reporter_required": false,
+  "project_complete": false,
+  "verification_scope": "Accounting parser, byte suffix preservation, hashes and retained artifact comparisons only; no tests/build/product/desktop/verifier execution."
+}
