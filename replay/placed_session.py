@@ -1427,6 +1427,16 @@ class PlacedSession:
         self.committed = committed
         self.checkpoint_path = path
         self.resumed = True
+        if owner is not None:
+            # The loaded owner document is a closed saved state, not the page
+            # that preceded this Load: retire the discarded receipt coherently.
+            self.closed_view = None
+            self.last_reply = None
+            self.published = None
+            self.last_clear_header = None
+            self.trade_preview = None
+            self.presentation = DialoguePresentation(None)
+            self.delivery = DialogueDelivery(self.delivery.generation, False)
         return committed
 
     # -- explicit fresh restart -------------------------------------------

@@ -1,0 +1,116 @@
+{
+  "iteration": 1917,
+  "cycle_id": "RE-C198",
+  "revision": 1,
+  "kind": "owner checkpoint Load retires discarded dialogue receipt",
+  "recorded_utc": "2026-11-11T16:50:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1917
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_session.py",
+      "tests/test_placed_terminal.py"
+    ],
+    "note": "The owner-profile resume install now retires the discarded closed receipt after complete validation, mirroring the existing P551 pattern: closed_view/last_reply/published/last_clear_header/trade_preview are cleared, presentation becomes closed/empty and delivery inactive. Failed Load leaves the legitimate receipt untouched. No schema/command change."
+  },
+  "measured": {
+    "retained_pre_fix_defect": {
+      "path": "runs/iteration1916-c197/canonical/observations.jsonl",
+      "boundary": 9,
+      "finding": "Before this repair, owner Load into the live l10_1 state restored committed {} but retained last_reply 7632, placed_close and generation-6 retired header; the discarded closed_view still carried L12_Colonel_povtor=1.0."
+    },
+    "held_lifecycle": {
+      "path": "runs/iteration1917-c198/canonical/",
+      "pid": 4072,
+      "exit": 0,
+      "commands": 15,
+      "resumes": 2,
+      "faults": 1,
+      "pins": 26,
+      "pins_stable": true,
+      "saved_path": "runs/iteration1917-c198/owner receipt checkpoint.sav",
+      "saved_bytes": 1583,
+      "saved_sha256": "6dd6303679705fc94de0a0e45f94393fc7afc0abc83193dde75d7d4d1710aa0d",
+      "before_load_B": "B inspect shows last_reply7632, closed_kind placed_close, retired_header0600..., committed {L12_Colonel_povtor:1.0}.",
+      "fault": "The first Load consumed the exact 1583-byte owner payload (same SHA256), raised a named ValueError before install and restored the exact decode callable before refusal. Its complete state before/after is equal and B's receipt remains visible.",
+      "retry": "The immediately next stdin command is the byte-identical Load; it succeeds once, installs committed {}, adopts the path, preserves owner items [812,532] and retires closed_view/last_reply/published/clear header/trade preview/presentation with inactive delivery.",
+      "after_load_inspect": "Public inspect shows last_reply null, closed_kind null, retired_header null, committed {}, resumed true.",
+      "authored_continuation": "Open publishes Page7807; the offered nonreward branch 7628->7632 acknowledges and commits L12_Colonel_povtor=1.0; the owner remains exactly two rows [812,532] with no duplicate.",
+      "streams": {
+        "stdin_bytes": 312,
+        "stdout_bytes": 12454,
+        "stderr_bytes": 0
+      }
+    },
+    "observed_population": {
+      "model_keys": 31,
+      "profile_allow_journey": true,
+      "publish_callable": "placed_dialogue.present_placed_dialogue with stable id",
+      "receiver_roles": ["levels", "scripts", "sdb", "items"],
+      "files_per_boundary": 11,
+      "checkpoint_map": "The actual project checkpoint is present with 1583 bytes/SHA after Save and still absent before Save; every boundary has the exact 11-file map (10 configured saves + checkpoint).",
+      "read_only_pairs": [7, 8, 10, 14],
+      "fault_payload": "owner_decode_fault payload bytes/SHA equals the saved checkpoint; restored_before_raise true."
+    },
+    "independent_proof": {
+      "verifier": {
+        "path": "runs/iteration1917-c198/canonical/verify.json",
+        "passed": 5,
+        "failures": 0,
+        "checks": [
+          "artifact_structure_and_digests_are_guarded",
+          "independent_pin_population_and_effective_resolver_joins",
+          "receiver_source_identities_join",
+          "spaced_checkpoint_save_load_roundtrip",
+          "ordinary_output_and_authored_continuation"
+        ]
+      },
+      "guards": "Structural validation runs first. Controls fail semantically on restore binding, consumed payload digest, failed-receipt preservation, loaded-receipt retirement, loaded state, owner duplication, public B state, malformed model/role, same-size duplicate index, saved digest, pin population and checkpoint file map; no KeyError/TypeError.",
+      "controls": {
+        "path": "runs/iteration1917-c198/controls/controls.json",
+        "count": 14,
+        "all_passed": true,
+        "canonical_byte_identical": true,
+        "named": [
+          "tamper_fault_restored",
+          "tamper_consumed_payload",
+          "tamper_failed_receipt",
+          "tamper_loaded_receipt",
+          "tamper_loaded_state",
+          "tamper_after_branch",
+          "tamper_b_inspect",
+          "malformed_nested_state",
+          "omitted_receiver_role",
+          "same_size_duplicate_index",
+          "tamper_saved_digest",
+          "tamper_pin_population",
+          "tamper_checkpoint_file_map"
+        ]
+      }
+    },
+    "tests": {
+      "new_regression": "Owner Load immediately retires discarded closed_view/last_reply/header/presentation/delivery while preserving owner and saved path — OK.",
+      "placed_terminal": "178/178 OK in475.017s."
+    },
+    "canonical_digests": {
+      "manifest.json": "343eb3f3236c19924a670f7f7276e149099cb752851db818f8db0f30f43d4a16",
+      "verify.json": "6633c4a4c5b14e3407427044c7ea1025ef399665c49a56f0fe2f87fb313874ce",
+      "observations.jsonl": "619f627f3ee725892289cfa41c9993e87a80516c37c9d5c98c72a4d35fc92289",
+      "stdout.txt": "2021b25bcacb8798dec0aa944f8691775f3ffec8dc61fef3471f5728ad13b2ae"
+    }
+  },
+  "self_corrections": [
+    "The fault is an injected ValueError after the real strict decode consumed the exact owner payload, before install; it is not a corrupt file on disk.",
+    "The authored continuation uses the real offered 7628->7632 branch; it commits the same scalar, so this is not a new reward/content claim.",
+    "Only the owner-profile install is changed; P551/guardian behavior is untouched except for already existing shared code."
+  ],
+  "limits": [
+    "PORT_ONLY calculated owner checkpoint; no native save-slot, world persistence or actor/quest/ending parity.",
+    "Only the l10_1 owner route and the exercised 7628->7632 continuation are covered.",
+    "Desktop remains terminally paused; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}

@@ -2148,6 +2148,34 @@ else:
             self.assertEqual([row.item_reference for row in
                               loader.hero_owner.current_owner.items], [812, 532])
 
+    def test_owner_load_retires_the_discarded_closed_receipt_immediately(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, 'runs')) as base:
+            path = os.path.join(base, 'owner-checkpoint.json')
+            session = PlacedTerminalSession(level='l10_1', target=(210, 125))
+            out = io.StringIO()
+            code = session.run(stdin=io.StringIO(
+                '7629\ndismiss\nsave %s\nopen\n7628\n7632\nload %s\ninspect\nquit\n'
+                % (path, path)), stdout=out)
+            text = out.getvalue()
+            self.assertEqual(code, 0)
+            self.assertNotIn('Refused', text)
+            self.assertEqual(session.committed, {})
+            self.assertIsNone(session.closed_view)
+            self.assertIsNone(session.last_reply)
+            self.assertIsNone(session.last_clear_header)
+            self.assertIsNone(session.trade_preview)
+            self.assertIsNone(session.presentation.content)
+            self.assertTrue(session.presentation.closed)
+            self.assertFalse(session.delivery.active)
+            self.assertIn('"last_reply": null', text)
+            self.assertNotIn('"closed_kind": "placed_close"', text)
+            self.assertIn('"closed_kind": null', text)
+            self.assertIn('"retired_header": null', text)
+            self.assertEqual([row.item_reference for row in
+                              session.hero_owner.current_owner.items], [812, 532])
+
     def test_l10_1_item_bearing_load_missing_checkpoint_refuses_and_session_continues(self):
         session = PlacedTerminalSession(level='l10_1', target=(210, 125))
         session.open()
