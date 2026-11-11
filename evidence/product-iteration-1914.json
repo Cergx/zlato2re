@@ -1,0 +1,150 @@
+{
+  "iteration": 1914,
+  "cycle_id": "RE-C195",
+  "revision": 2,
+  "kind": "complete observed-projection/source/receiver/file instrumentation for the proven source-preview retirement lifecycle",
+  "recorded_utc": "2026-11-11T15:07:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1914
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [],
+    "note": "No product change in Iteration1914. It reuses the 1913 travel_to repair unchanged and rebuilds only the observer/verifier/control harness. The 1913 regression tests remain the product tests."
+  },
+  "measured": {
+    "pre_fix_reproduction": {
+      "path": "runs/iteration1913-c195/pre_fix/",
+      "preserved_copy": "runs/iteration1914-c195/pre-fix-stdout.txt and pre-fix-observations.jsonl",
+      "pid": 7548,
+      "finding": "Historical pre-repair behavior only: successful travel left the source P55 preview/receipt current and the destination printed the stale resource. It is not current behavior."
+    },
+    "held_lifecycle": {
+      "path": "runs/iteration1914-c195/canonical/",
+      "pid": 19980,
+      "exit": 0,
+      "commands": 24,
+      "travels": 4,
+      "faults": 1,
+      "fault": "Real destination_entry_point for L2_2_1_e_L2_1 returned [L2_2_1_e_L2_1,32,94,7]; the exact baseline binding was restored before the named refusal. The command after the fault is the byte-identical immediate retry in the same child.",
+      "pins": 25,
+      "pins_stable": true,
+      "pins_before_after_equal": true,
+      "source_script_reads": 1596,
+      "save_reads": 522,
+      "source_preview_before_travel": "L2_1.P55_Korchma_Trader1 closed receipt and page-1/417-row inventory resource readable.",
+      "wrong_edge_refusal": "travel L2_2_1 tg_exit_L2_1.scr refused by name; preview/receipt/state unchanged and still readable.",
+      "fault_refusal": "travel L2_2_1 tg_exit_L2_2_1.scr reached the real destination entry, restored the exact callable, and changed no observed state before refusal.",
+      "retry": "The immediately next identical travel retired source trade_preview/closed_view/last_reply, left delivery inactive and arrived at l2_2_1 [32,94].",
+      "destination": "All destination preview consumers refused; L2_2.P72_Alfey page13762 -> reply13763 -> page13765 committed L23_alfey_povtor=3.0.",
+      "return_and_reoffer": "Return to l2_1 retained L23_alfey_povtor=3.0; no preview was current; the source re-offer published P55 page1/21 with row1 MON_1_0_1."
+    },
+    "complete_observed_projection": {
+      "per_boundary_state_keys": ["files", "model", "receivers", "sources"],
+      "model_keys": 31,
+      "model_key_list": [
+        "area_key", "checkpoint_path", "closed_view", "committed", "delivery", "entry_point",
+        "hero_owner_items", "invocation_identity", "last_clear_header", "last_reply", "level",
+        "party", "party_result", "persons", "policy_result", "policy_state", "presentation",
+        "published", "quest_requests", "resumed", "save_counts", "save_rows", "script_owners",
+        "seed", "session_inputs", "session_values", "target", "text_blobs", "texts",
+        "trade_preview", "view"
+      ],
+      "read_only_pairs": 13,
+      "refusal_pairs": 2,
+      "read_pair_equality": "All 13 read-only and both refusal before/after pairs are equal over the complete state object, not a hand-picked projection.",
+      "state_before_1": "Initial boundary before any command has levels+scripts only; its after-state has all four receivers.",
+      "state_after_roles": "Every post-command state independently declares exactly levels, scripts, sdb and items; each is a real Pak with non-empty entries/by_name indexes."
+    },
+    "independent_source_and_file_population": {
+      "receiver_roles": ["levels", "scripts", "sdb", "items"],
+      "pak_views": {
+        "levels": {"entries": 10111, "by_name": 10111, "bytes_sha256": "cda3a13d4616e958", "header_word": 0},
+        "scripts": {"entries": 4485, "by_name": 4485, "bytes_sha256": "25c2cf44dc3b45b6", "header_word": 0},
+        "sdb": {"entries": 45, "by_name": 45, "bytes_sha256": "f1c9110c4fcfefb0", "header_word": 0},
+        "items": {"entries": 3786, "by_name": 3786, "bytes_sha256": "37bf69c835155648", "header_word": 0}
+      },
+      "pak_indexes": "Every snapshot records ordered entry count/hash and by_name count/hash; verifier requires non-empty index and equality of receiver/source views; each Pak bytes hash equals its independent pin.",
+      "save_file_map": "Each snapshot records all 10 configured Saves/slot0..9 files with path/present/bytes/SHA; 24 boundaries x 10 = 240 exact path-keyed file observations join current disk bytes and pin hashes."
+    },
+    "independent_proof": {
+      "verifier": {
+        "path": "runs/iteration1914-c195/canonical/verify.json",
+        "passed": 6,
+        "failures": 0,
+        "checks": [
+          "artifact_structure_and_digests_are_guarded",
+          "independent_pin_population_and_effective_resolver_joins",
+          "independent_receiver_roles_and_exact_save_file_maps",
+          "preview_retirement_and_refusal_preservation",
+          "destination_and_reoffer_consumer_output",
+          "real_preparation_fault_restoration_and_identical_retry"
+        ]
+      },
+      "guards": "Artifact rows, event types, boundary index population/duplicates/successors, nested model keys, receiver/source roles, Pak descriptor fields and exact 10-file save map are validated BEFORE indexing. No control fails through KeyError/TypeError.",
+      "controls": {
+        "path": "runs/iteration1914-c195/controls/controls.json",
+        "count": 14,
+        "all_passed": true,
+        "canonical_byte_identical": true,
+        "named": [
+          "tamper_preview_retirement",
+          "tamper_fault_restoration",
+          "tamper_retry_args",
+          "tamper_destination_output",
+          "malformed_boundary_row",
+          "malformed_observation_event",
+          "malformed_nested_state",
+          "missing_boundary_index",
+          "duplicate_boundary_index",
+          "omitted_receiver_role",
+          "malformed_pak_descriptor",
+          "malformed_save_file_map",
+          "tamper_pin_population"
+        ],
+        "semantic_details": [
+          "source preview survived travel",
+          "binding not restored before raise",
+          "retry args differ",
+          "stale preview refusal count 3",
+          "boundary 1 command is not a string",
+          "row 63 has no string event",
+          "boundary 5 state_after.model is not a dict",
+          "boundary count 23",
+          "boundary count 25",
+          "boundary 5 state_after receiver roles",
+          "boundary 5 state_after levels Pak missing entries_count",
+          "boundary 5 state_after save file count 9",
+          "pin population differs: items.pak"
+        ]
+      },
+      "pins": "25 independently declared product/harness/pak/save/host paths; before and after equal, current rehash matches.",
+      "resolvers": "Effective roots and all 522 save reads join the authoritative tree; 1596 source-script reads are retained under pak_data_dir.",
+      "startup": "Startup records both sys.argv[1:] (empty) and the actual [sys.executable, sys.argv...] execution vector; cwd and pid join the manifest."
+    },
+    "canonical_digests": {
+      "manifest.json": "e738c577b9c7b1b087bd413584ecab6598e43c7a2d506be6cbd0d53849d57e0d",
+      "verify.json": "313626bf2e5034f0136aa9ececd193b1c80b1ac8a6a0720a0153384b8e0bcd2d",
+      "observations.jsonl": "5b412a1237768b9fe2eba67c7690fffa1699ac08e240c889133ed83d245fb8fb",
+      "stdout.txt": "a5f18129fdb2a8d627cbd5080ec027c1390a56d63bc02bd0f216efb00ee0b788"
+    },
+    "tests": {
+      "product_unchanged": "No product test was rerun in 1914 because no product file changed after the 1913 repair.",
+      "prior": "1913 travel module 8/8 and placed_terminal 176/176 remain the product evidence."
+    }
+  },
+  "self_corrections": [
+    "The 1913 observer was a 23-key projection; 1914 uses the complete observed state object (31 model keys plus receivers/sources/files) and all 13 read-only plus 2 refusal pairs.",
+    "The 1913 malformed controls could reach KeyError; 1914 guards every indexed population first and all 14 controls fail with named semantic details.",
+    "The 1913 source observations were .scr reads only; 1914 additionally records the full Pak entry/by_name index populations and exact 10-save file maps at every boundary.",
+    "No product change was made in 1914. The 1913 travel_to repair remains the implementation under test."
+  ],
+  "limits": [
+    "PORT_ONLY calculated placed dialogue/inventory resource; no native merchant stock/price/quantity, physical contact, actor admission, world restore or persistence claim.",
+    "The destination action and reoffer are bounded to the exercised l2_1/l2_2_1 packaged route; no whole-map or universal conversation-lifetime claim.",
+    "Desktop remains terminally paused; no Tk/game/input/native-memory/debugger/audio operation was performed.",
+    "Optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}
