@@ -1,0 +1,52 @@
+{
+  "iteration": 1903,
+  "cycle_id": "RE-C193",
+  "revision": 1,
+  "kind": "saved P551 checkpoint-info without Load or live-progress change",
+  "recorded_utc": "2026-11-11T00:58:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1903
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [
+      "replay/placed_checkpoint.py",
+      "replay/placed_session.py",
+      "replay/placed_terminal.py",
+      "replay/README.md",
+      "tests/test_placed_terminal.py"
+    ],
+    "note": "extended the existing zero-argument checkpoint-info consumer to the guarded l10_1_4 schema9 P551 profile; strict document decoder info return, ordered saved-request presentation, owner path unchanged"
+  },
+  "measured": {
+    "cross_inspection": {
+      "path": "runs/iteration1903-c192/cross-inspect.json",
+      "checks": 17,
+      "passed": 17,
+      "failures": 0,
+      "saved_a_while_live_b": "schema9 A 870/cf484786…, saved requests (none), live B committed1/two requests/path A/resumed false unchanged, A bytes unchanged",
+      "saved_b_while_live_a": "B 1076/a4ff6a14…, exact [1] 0x07000002 RS_QuestEnable L10_money/hvarung and [2] 0x07000001 RS_StageEnable L10_money/L10_money_1 plus committed1, live A empty/path B unchanged, B bytes unchanged",
+      "ordinary_command": "run dismiss/checkpoint-info/quit on live B with checkpoint_path A printed the SAVED body and retained B progress"
+    },
+    "refusals": "active page, wrong context, missing/corrupt/foreign/unsupported-profile documents refuse; owner schema3 inspection remains separate",
+    "tests": {
+      "focused": {"ran": 1, "result": "OK", "seconds": 3.415},
+      "full_placed_terminal": {"ran": 176, "result": "OK", "seconds": 444.445}
+    },
+    "artifacts": {
+      "script": "runs/iteration1903-c192/cross_inspect.py",
+      "inspect_a": "runs/iteration1903-c192/run/inspect-a-while-b.txt",
+      "inspect_b": "runs/iteration1903-c192/run/inspect-b-while-a.txt",
+      "ordinary": "runs/iteration1903-c192/run/ordinary-command.txt"
+    }
+  },
+  "self_corrections": [],
+  "limits": [
+    "One local A/B pair and ordinary command path; no native save/Journal/world receiver was touched.",
+    "The saved A while live B inspection uses saved bytes without Load; it is not a native checkpoint preview or world restore.",
+    "Owner schema3 checkpoint-info behavior is preserved; P551 support is additive.",
+    "PORT_ONLY; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}

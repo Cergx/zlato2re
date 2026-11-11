@@ -383,6 +383,18 @@ or path moves. The writer is atomic over an existing target. This is
 calculated PORT_ONLY request continuity, not a native `.sav`, native Journal,
 quest completion, world restore or save-compatibility claim.
 
+At the same `l10_1_4` context, `checkpoint-info` (no argument) reads the
+current guarded schema9 checkpoint instead of loading it. It runs the same
+strict decoder against the live configured resources/session/evaluation and
+prints the path, schema/profile, bytes/SHA256, saved identity, every saved
+request in stored order with its command id/name and both literal arguments,
+and the saved committed value as **SAVED, NOT LIVE**. It can inspect saved A
+while live B (or saved B while live A) before any Load, does not execute a
+request or deduplicate it, and changes no live committed/requests/path/
+resumed/page state or file bytes. Active-page, wrong-context, missing,
+corrupt, foreign or unsupported-profile documents refuse by name. The schema3
+owner inspection below remains separate.
+
 ### Calculated earned-Hero inventory inspection (PORT_ONLY)
 
 At the ordinary `l10_1` `(210,125)` commander page, the authored reply `7629`

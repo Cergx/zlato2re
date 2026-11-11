@@ -1006,6 +1006,20 @@ class PlacedSession:
             raise PlacedSessionRefused(
                 'there is no current checkpoint path; save one explicitly first')
         context = self._checkpoint_profile(require_owner=False)
+        if context == 'p551':
+            path = placed_checkpoint.resolve_path(self.checkpoint_path)
+            payload = placed_checkpoint.read_payload(path)
+            profile = placed_checkpoint.document_profile(payload)
+            if profile != placed_checkpoint.P551_REQUEST_PROFILE:
+                raise placed_checkpoint.PlacedCheckpointError(
+                    'checkpoint profile %r is not supported' % profile)
+            document, committed, requests = (
+                placed_checkpoint.decode_p551_request_checkpoint_info(
+                    payload, self.identity(), self.p551_resource_blobs(),
+                    self.session_values(), self.evaluation_digest()))
+            return {'path': str(path), 'payload': payload,
+                    'document': document, 'committed': committed,
+                    'requests': requests, 'profile': 'p551'}
         if context != 'owner':
             raise PlacedSessionRefused(
                 'checkpoint-info supports only the original %s at %s commander '

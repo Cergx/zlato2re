@@ -676,7 +676,6 @@ class PlacedTerminalSession(PlacedSession):
         """One complete SAVED, NOT LIVE inspection body, prepared before write."""
         info = self.checkpoint_info()
         document = info['document']
-        owner = document['owner']
         identity = document['identity']
         lines = [
             'Checkpoint info (SAVED, NOT LIVE) at %s:' % info['path'],
@@ -688,11 +687,38 @@ class PlacedTerminalSession(PlacedSession):
             '  saved identity: level=%s target=%s area=%s seed=%s'
             % (identity['level'], identity['target'], identity['area_key'],
                identity['seed']),
+        ]
+        if info.get('profile') == 'p551':
+            lines.append('  saved requests (stored order, NOT executed):')
+            if not info['requests']:
+                lines.append('    (none)')
+            for ordinal, row in enumerate(info['requests'], 1):
+                command_id = row['command_id']
+                lines.append(
+                    '    [%d] command_id=0x%08x name=%s reference=%s '
+                    'stage_reference=%s'
+                    % (ordinal, command_id,
+                       QUEST_REQUEST_NAMES.get(command_id, 'unknown'),
+                       row['reference'], row['stage_reference']))
+            lines.append('  saved committed (deterministic order):')
+            if info['committed']:
+                for name, value in sorted(info['committed'].items()):
+                    lines.append('    %s=%g' % (name, value))
+            else:
+                lines.append('    (none)')
+            lines.append('  SAVED inspection only: no overrides installed, path '
+                         'not adopted, resumed not set, requests not executed, '
+                         'page not opened or retired, file not written; live '
+                         'progress is unchanged.')
+            print('\n'.join(lines), file=stream)
+            return
+        owner = document['owner']
+        lines.extend([
             '  saved owner: person=%s world_level=%s rng_state_after_fill=%s'
             % (owner['person_name'], owner['world_level'],
                owner['rng_state_after_fill']),
             '  saved owner rows (document order):',
-        ]
+        ])
         for row in owner['items']:
             lines.append(
                 '    kind=%s reference=%s amount=%s raw_flags=%s stack_limit=%s '
@@ -771,14 +797,16 @@ class PlacedTerminalSession(PlacedSession):
               'no admission/path/resumed/page state and writes no file. Extra '
               'arguments and malformed records refuse by name.', file=stream)
         print('checkpoint-info (no argument) reads the CURRENT checkpoint_path '
-              'at the original l10_1 commander context, validates the schema3 '
-              'calculated-owner profile against the actual packaged resources and '
-              'session inputs, and prints the guarded path, schema/profile, '
-              'payload bytes/SHA256, saved identity, every stored raw owner row '
-              'and every committed value as explicitly SAVED, NOT LIVE. It is '
-              'read-only: it installs no owner/overrides, adopts no path, does '
-              'not set resumed, opens/retires no page and writes no file. An '
-              'active page, wrong context, extra argument, or missing, corrupt, '
+              'at the original l10_1 commander context (schema3 owner) or the '
+              'l10_1_4 P551 context (schema9 requests), validates the exact '
+              'profile against the actual packaged resources and session '
+              'inputs, and prints the guarded path, schema/profile, payload '
+              'bytes/SHA256, saved identity and either every stored owner row '
+              'or every ordered saved request plus committed value as '
+              'explicitly SAVED, NOT LIVE. It is read-only: it installs no '
+              'owner/overrides, adopts no path, does not set resumed, executes '
+              'no request, opens/retires no page and writes no file. An active '
+              'page, wrong context, extra argument, or missing, corrupt, '
               'unsupported, foreign or inaccessible document refuses by name.',
               file=stream)
         print('save [<path>] writes only at a closed boundary; the new path is '

@@ -330,9 +330,9 @@ def encode_p551_request_checkpoint(identity, committed, requests, resource_blobs
     return json.dumps(document, sort_keys=True, ensure_ascii=False).encode('utf-8')
 
 
-def decode_p551_request_checkpoint(payload, expected_identity, resource_blobs,
-                                   expected_session, evaluation_digest):
-    """Decode the bounded P551 request-bearing state; no live state moves."""
+def _decode_p551_document(payload, expected_identity, resource_blobs,
+                          expected_session, evaluation_digest):
+    """Strictly decode the P551 document; no live state moves."""
     document = _json_loads(payload)
     _keys(document, ('schema', 'profile', 'boundary', 'identity', 'committed',
                      'session', 'evaluation_sha256', 'resource_sha256',
@@ -368,7 +368,25 @@ def decode_p551_request_checkpoint(payload, expected_identity, resource_blobs,
     committed = _p551_committed_block(document['committed'])
     requests = _p551_requests_block(document['requests'])
     _p551_coherent(committed, requests)
+    return document, committed, requests
+
+
+def decode_p551_request_checkpoint(payload, expected_identity, resource_blobs,
+                                   expected_session, evaluation_digest):
+    """Decode the bounded P551 request-bearing state; no live state moves."""
+    _document, committed, requests = _decode_p551_document(
+        payload, expected_identity, resource_blobs, expected_session,
+        evaluation_digest)
     return committed, requests
+
+
+def decode_p551_request_checkpoint_info(payload, expected_identity,
+                                        resource_blobs, expected_session,
+                                        evaluation_digest):
+    """Decode and return the strict P551 document plus its committed/requests."""
+    return _decode_p551_document(
+        payload, expected_identity, resource_blobs, expected_session,
+        evaluation_digest)
 
 
 def _owner_committed_block(committed):

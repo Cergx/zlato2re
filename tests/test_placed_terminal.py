@@ -755,6 +755,88 @@ class PlacedTerminalTest(unittest.TestCase):
         self.assertIn('does not represent committed quest/stage requests',
                       str(caught.exception))
 
+    def test_l10_1_4_p551_checkpoint_info_is_saved_not_live(self):
+        import shutil
+        import uuid
+
+        base = os.path.join(ROOT, 'runs', 'tmp-p551-info', uuid.uuid4().hex)
+        os.makedirs(base, exist_ok=True)
+        path_a = os.path.join(base, 'a.json')
+        path_b = os.path.join(base, 'b.json')
+        try:
+            fresh = PlacedTerminalSession(level='l10_1_4', target=(29, 40))
+            fresh.save(path_a)
+            earned = PlacedTerminalSession(level='l10_1_4', target=(29, 40))
+            earned.run(stdin=io.StringIO('8004\n8008\n9732\n9734\n'),
+                       stdout=io.StringIO())
+            earned.save(path_b)
+            with open(path_a, 'rb') as stream:
+                bytes_a = stream.read()
+            with open(path_b, 'rb') as stream:
+                bytes_b = stream.read()
+
+            earned.checkpoint_path = path_a
+            before = _whole_transition_snapshot(earned)
+            stream = io.StringIO()
+            earned.print_checkpoint_info(stream)
+            text = stream.getvalue()
+            self.assertIn('schema: 9; profile: %s'
+                          % placed_checkpoint.P551_REQUEST_PROFILE, text)
+            self.assertIn('saved requests (stored order, NOT executed):', text)
+            self.assertIn('    (none)', text)
+            self.assertIn('live progress is unchanged', text)
+            self.assertEqual(_whole_transition_snapshot(earned), before)
+            self.assertEqual(earned.committed,
+                             {'L11_Turbern_Capital_n3_GetMoney': 1.0})
+            self.assertEqual(len(earned.quest_requests), 2)
+            self.assertEqual(earned.checkpoint_path, path_a)
+            with open(path_a, 'rb') as stream:
+                self.assertEqual(stream.read(), bytes_a)
+
+            fresh.checkpoint_path = path_b
+            before = _whole_transition_snapshot(fresh)
+            stream = io.StringIO()
+            fresh.print_checkpoint_info(stream)
+            text = stream.getvalue()
+            self.assertIn('[1] command_id=0x07000002 name=RS_QuestEnable '
+                          'reference=L10_money stage_reference=hvarung', text)
+            self.assertIn('[2] command_id=0x07000001 name=RS_StageEnable '
+                          'reference=L10_money stage_reference=L10_money_1', text)
+            self.assertIn('L11_Turbern_Capital_n3_GetMoney=1', text)
+            self.assertEqual(_whole_transition_snapshot(fresh), before)
+            self.assertEqual(fresh.committed, {})
+            self.assertEqual(fresh.quest_requests, [])
+            self.assertEqual(fresh.checkpoint_path, path_b)
+            with open(path_b, 'rb') as stream:
+                self.assertEqual(stream.read(), bytes_b)
+
+            earned.open()
+            with self.assertRaisesRegex(PlacedSessionRefused,
+                                        'while a page is open'):
+                earned.print_checkpoint_info(io.StringIO())
+            earned.dismiss()
+            fresh.checkpoint_path = os.path.join(base, 'missing.json')
+            with self.assertRaises(OSError):
+                fresh.print_checkpoint_info(io.StringIO())
+            corrupt = os.path.join(base, 'corrupt.json')
+            with open(corrupt, 'wb') as stream:
+                stream.write(b'not-a-checkpoint')
+            fresh.checkpoint_path = corrupt
+            with self.assertRaises(placed_checkpoint.PlacedCheckpointError):
+                fresh.print_checkpoint_info(io.StringIO())
+            foreign = os.path.join(base, 'foreign.json')
+            with open(path_b, encoding='utf-8') as stream:
+                document = json.load(stream)
+            document['profile'] = 'another-profile'
+            with open(foreign, 'w', encoding='utf-8') as stream:
+                json.dump(document, stream)
+            fresh.checkpoint_path = foreign
+            with self.assertRaisesRegex(placed_checkpoint.PlacedCheckpointError,
+                                        'profile .* is not supported'):
+                fresh.print_checkpoint_info(io.StringIO())
+        finally:
+            shutil.rmtree(base, ignore_errors=True)
+
     def test_l10_1_4_p551_request_checkpoint_roundtrips_the_two_closed_states(self):
         import shutil
         import uuid
