@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C193",
+  "revision": 3,
+  "next_revision": 4,
+  "status": "superseded_revision",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "decision": "revise_approach",
+  "recorded_utc": "2026-11-11T06:12:58.610530+00:00",
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C193-r3.md",
+  "review_sha256": "8f5a2a457eb446527cc17f98709a4ca9867534f43f880af50bf962b7eaf1bf21",
+  "preserved_iterations": [
+    1903,
+    1904,
+    1905,
+    1906
+  ],
+  "iteration_range": [
+    1903,
+    1906
+  ],
+  "outcomes": {
+    "1903": "completed",
+    "1904": "completed",
+    "1905": "completed",
+    "1906": "completed"
+  },
+  "cycle_started_iterations": 4,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 6,
+  "baseline_iteration": 1902,
+  "next_review_baseline": 1906,
+  "next_review_budget": 3,
+  "next_iteration": 1907,
+  "review_after_iteration": 1909,
+  "report_reset": false,
+  "reporter_required": false,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C193/task-plan-r3.md",
+      "sha256": "b434bb74ae9ae84801725d7ba8108824a81692fe2dfb915ff25e38e22632f740"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C193/iteration-reports-before-r4.md",
+      "sha256": "5549f25582f15ee7ad34ad0bee7ace9c16b469a2291cb87367376f797800e056"
+    }
+  ],
+  "summary": "Saved/live consumer and20 immediate pairs supported; seven actual-main controls improve propagation. Post-init rereads, rewritten baseline, alias-collapsing path control, neighbor-only publication and adjacent semantic bites leave original groups2–4 incomplete. Same outcome and acceptance preserved."
+}

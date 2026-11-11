@@ -152,11 +152,13 @@
     "Targeted dedicated named checks: missing_consumed_successor reaches consumed_successor_is_verified_across_all_boundaries, same_cardinality_wrong_path reaches every_boundary_matches_independent_file_expectation, and false_return_propagation reaches named_predicate_evaluates_true_without_false_return.",
     "Extended startup verification to require all declared resolver keys ('ZLATO2RE_HOST_CONFIG', 'ZLATO2RE_AUTHORITATIVE_ZLATO2', 'ZLATO2RE_PAK_DATA_DIR') are explicitly present and None.",
     "Tied child consumption to independent expectations via child_consumed_inputs logging actual consumed bytes and SHA-256 for slot1.sav, sef, dialogue cs, phrase sdb, and decoded texts digest.",
-    "Scoped fault refusal publication check to the entire prompt-to-prompt command output span, verifying zero partial body fragment lines."
+    "Scoped fault refusal publication check to the entire prompt-to-prompt command output span, verifying zero partial body fragment lines.",
+    "FACTUAL QUALIFICATION appended after the C193 r3 review: the copied baseline is not pristine because copy_evidence_dir rewrites recorded paths; the same-cardinality path control collapses normalized unique keys 49→48 and fails as missing slot1, not equal-size replacement; missing_consumed_successor changes boundary 11 to 99 and proves identity continuity, not an absent indexed row; the publication check still inspects only the refusal/next line; constructor-consumed save was reread via save_blobs after init and relabeled consumption; observer source access can mutate the cache; owner lazy item/SDB and per-child consumed context remain unvalidated. 26/26 and 10 bites retain their recorded scopes."
   ],
   "limits": [
     "PORT_ONLY calculated placed dialogue and checkpoint inspection; no native Journal, save writer, or world restore is claimed.",
-    "Desktop remains terminally paused; verified under C163 user32 hook-binding guard (0 non-control desktop calls)."
+    "Desktop remains terminally paused; verified under C163 user32 hook-binding guard (0 non-control desktop calls).",
+    "The C193 r3 review keeps original groups2–4 PARTIAL: path-rewritten baseline, collapsed same-cardinality path population, identity-only successor control, refusal-line-only publication span, post-init reread mislabeled as construction consumption, observer cache mutation and unvalidated per-child/owner source consumption. This evidence does not claim all four criteria are met."
   ],
   "desktop_required": false
 }

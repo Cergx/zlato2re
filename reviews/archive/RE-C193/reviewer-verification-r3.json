@@ -1,0 +1,2524 @@
+{
+  "manifest": {
+    "pid": 24908,
+    "exit": 0,
+    "boundaries": 28
+  },
+  "children": [
+    {
+      "name": "main",
+      "pid": 24908,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "argv_matches": true,
+      "cwd": "C:\\re\\zlato2re",
+      "resolver": {
+        "ZLATO2RE_AUTHORITATIVE_ZLATO2": null,
+        "ZLATO2RE_HOST_CONFIG": null,
+        "ZLATO2RE_PAK_DATA_DIR": null
+      },
+      "consumption": [
+        {
+          "area_key": "RL_5",
+          "consumed_members": {
+            "levels\\single\\l10_1_4\\l10_1_4.sef": {
+              "bytes": 1557,
+              "sha256": "831bdbafc838f87d9ee25f62103c4d138fd19c16e2be3a8b56d8e47cc001f079"
+            },
+            "scripts\\dialogs\\l10_1\\l10.p551_debted_woman.d551.age.cs": {
+              "bytes": 10547,
+              "sha256": "9b0611650770e39c51b7ffc3cab514f0a0e5f804c62955544bef36883d7c2de5"
+            },
+            "sdb\\dialogs\\dialogsphrases.sdb": {
+              "bytes": 854634,
+              "sha256": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5"
+            }
+          },
+          "consumed_save": {
+            "Saves\\slot1.sav": {
+              "bytes": 495544,
+              "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+            }
+          },
+          "decoded_phrases": {
+            "count": 12022,
+            "sha256": "aa0500fa2b492130cc3b32ac685d0ff78aa0979e7685c0e816b9244dcf74fbf8"
+          },
+          "evaluation_digest": "1553d981e53abf2d505ada2c0ebd025cb86a25081b94886fd97035d710f3353d",
+          "event": "child_consumed_inputs",
+          "level": "l10_1_4",
+          "mode": "main",
+          "pid": 24908,
+          "session_values": {
+            "day_night": 1.0,
+            "days_from_beginning": null,
+            "dialog_enabled": {
+              "2": 100.0
+            },
+            "seed": 12345
+          },
+          "target": [
+            29,
+            40
+          ]
+        }
+      ],
+      "boundary_count": 28,
+      "roots_match": true,
+      "candidates_match": true,
+      "desktop_records": [
+        {
+          "arg": "'SetCursorPos'",
+          "event": "desktop_call",
+          "func": "user32_guard_installed",
+          "pid": 24908
+        },
+        {
+          "arg": "(0, 0)",
+          "event": "desktop_call",
+          "func": "SetCursorPos_control_identity",
+          "pid": 24908
+        }
+      ]
+    },
+    {
+      "name": "owner-schema3",
+      "pid": 25056,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "argv_matches": true,
+      "cwd": "C:\\re\\zlato2re",
+      "resolver": {
+        "ZLATO2RE_AUTHORITATIVE_ZLATO2": null,
+        "ZLATO2RE_HOST_CONFIG": null,
+        "ZLATO2RE_PAK_DATA_DIR": null
+      },
+      "consumption": [
+        {
+          "area_key": "RL_5",
+          "consumed_members": {
+            "levels\\single\\l10_1\\l10_1.sef": {
+              "bytes": 11510,
+              "sha256": "744709e250de1e9e601dc6a25e55bbdd75842425114d03619a0505c36285b2f2"
+            },
+            "scripts\\dialogs\\l10_1\\l10.p551_debted_woman.d551.age.cs": {
+              "bytes": 10547,
+              "sha256": "9b0611650770e39c51b7ffc3cab514f0a0e5f804c62955544bef36883d7c2de5"
+            },
+            "sdb\\dialogs\\dialogsphrases.sdb": {
+              "bytes": 854634,
+              "sha256": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5"
+            }
+          },
+          "consumed_save": {
+            "Saves\\slot1.sav": {
+              "bytes": 495544,
+              "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+            }
+          },
+          "decoded_phrases": {
+            "count": 12022,
+            "sha256": "aa0500fa2b492130cc3b32ac685d0ff78aa0979e7685c0e816b9244dcf74fbf8"
+          },
+          "evaluation_digest": "1553d981e53abf2d505ada2c0ebd025cb86a25081b94886fd97035d710f3353d",
+          "event": "child_consumed_inputs",
+          "level": "l10_1",
+          "mode": "owner_schema3",
+          "pid": 25056,
+          "session_values": {
+            "day_night": 1.0,
+            "days_from_beginning": null,
+            "dialog_enabled": {
+              "2": 100.0
+            },
+            "seed": 12345
+          },
+          "target": [
+            210,
+            125
+          ]
+        }
+      ],
+      "boundary_count": 12,
+      "roots_match": true,
+      "candidates_match": true,
+      "desktop_records": [
+        {
+          "arg": "'SetCursorPos'",
+          "event": "desktop_call",
+          "func": "user32_guard_installed",
+          "pid": 25056
+        },
+        {
+          "arg": "(0, 0)",
+          "event": "desktop_call",
+          "func": "SetCursorPos_control_identity",
+          "pid": 25056
+        }
+      ]
+    },
+    {
+      "name": "missing",
+      "pid": 25596,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "argv_matches": true,
+      "cwd": "C:\\re\\zlato2re",
+      "resolver": {
+        "ZLATO2RE_AUTHORITATIVE_ZLATO2": null,
+        "ZLATO2RE_HOST_CONFIG": null,
+        "ZLATO2RE_PAK_DATA_DIR": null
+      },
+      "consumption": [
+        {
+          "area_key": "RL_5",
+          "consumed_members": {
+            "levels\\single\\l10_1_4\\l10_1_4.sef": {
+              "bytes": 1557,
+              "sha256": "831bdbafc838f87d9ee25f62103c4d138fd19c16e2be3a8b56d8e47cc001f079"
+            },
+            "scripts\\dialogs\\l10_1\\l10.p551_debted_woman.d551.age.cs": {
+              "bytes": 10547,
+              "sha256": "9b0611650770e39c51b7ffc3cab514f0a0e5f804c62955544bef36883d7c2de5"
+            },
+            "sdb\\dialogs\\dialogsphrases.sdb": {
+              "bytes": 854634,
+              "sha256": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5"
+            }
+          },
+          "consumed_save": {
+            "Saves\\slot1.sav": {
+              "bytes": 495544,
+              "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+            }
+          },
+          "decoded_phrases": {
+            "count": 12022,
+            "sha256": "aa0500fa2b492130cc3b32ac685d0ff78aa0979e7685c0e816b9244dcf74fbf8"
+          },
+          "evaluation_digest": "1553d981e53abf2d505ada2c0ebd025cb86a25081b94886fd97035d710f3353d",
+          "event": "child_consumed_inputs",
+          "level": "l10_1_4",
+          "mode": "refusal",
+          "pid": 25596,
+          "session_values": {
+            "day_night": 1.0,
+            "days_from_beginning": null,
+            "dialog_enabled": {
+              "2": 100.0
+            },
+            "seed": 12345
+          },
+          "target": [
+            29,
+            40
+          ]
+        }
+      ],
+      "boundary_count": 4,
+      "roots_match": true,
+      "candidates_match": true,
+      "desktop_records": [
+        {
+          "arg": "'SetCursorPos'",
+          "event": "desktop_call",
+          "func": "user32_guard_installed",
+          "pid": 25596
+        },
+        {
+          "arg": "(0, 0)",
+          "event": "desktop_call",
+          "func": "SetCursorPos_control_identity",
+          "pid": 25596
+        }
+      ]
+    },
+    {
+      "name": "corrupt",
+      "pid": 6884,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "argv_matches": true,
+      "cwd": "C:\\re\\zlato2re",
+      "resolver": {
+        "ZLATO2RE_AUTHORITATIVE_ZLATO2": null,
+        "ZLATO2RE_HOST_CONFIG": null,
+        "ZLATO2RE_PAK_DATA_DIR": null
+      },
+      "consumption": [
+        {
+          "area_key": "RL_5",
+          "consumed_members": {
+            "levels\\single\\l10_1_4\\l10_1_4.sef": {
+              "bytes": 1557,
+              "sha256": "831bdbafc838f87d9ee25f62103c4d138fd19c16e2be3a8b56d8e47cc001f079"
+            },
+            "scripts\\dialogs\\l10_1\\l10.p551_debted_woman.d551.age.cs": {
+              "bytes": 10547,
+              "sha256": "9b0611650770e39c51b7ffc3cab514f0a0e5f804c62955544bef36883d7c2de5"
+            },
+            "sdb\\dialogs\\dialogsphrases.sdb": {
+              "bytes": 854634,
+              "sha256": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5"
+            }
+          },
+          "consumed_save": {
+            "Saves\\slot1.sav": {
+              "bytes": 495544,
+              "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+            }
+          },
+          "decoded_phrases": {
+            "count": 12022,
+            "sha256": "aa0500fa2b492130cc3b32ac685d0ff78aa0979e7685c0e816b9244dcf74fbf8"
+          },
+          "evaluation_digest": "1553d981e53abf2d505ada2c0ebd025cb86a25081b94886fd97035d710f3353d",
+          "event": "child_consumed_inputs",
+          "level": "l10_1_4",
+          "mode": "refusal",
+          "pid": 6884,
+          "session_values": {
+            "day_night": 1.0,
+            "days_from_beginning": null,
+            "dialog_enabled": {
+              "2": 100.0
+            },
+            "seed": 12345
+          },
+          "target": [
+            29,
+            40
+          ]
+        }
+      ],
+      "boundary_count": 4,
+      "roots_match": true,
+      "candidates_match": true,
+      "desktop_records": [
+        {
+          "arg": "'SetCursorPos'",
+          "event": "desktop_call",
+          "func": "user32_guard_installed",
+          "pid": 6884
+        },
+        {
+          "arg": "(0, 0)",
+          "event": "desktop_call",
+          "func": "SetCursorPos_control_identity",
+          "pid": 6884
+        }
+      ]
+    },
+    {
+      "name": "foreign",
+      "pid": 15496,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "argv_matches": true,
+      "cwd": "C:\\re\\zlato2re",
+      "resolver": {
+        "ZLATO2RE_AUTHORITATIVE_ZLATO2": null,
+        "ZLATO2RE_HOST_CONFIG": null,
+        "ZLATO2RE_PAK_DATA_DIR": null
+      },
+      "consumption": [
+        {
+          "area_key": "RL_5",
+          "consumed_members": {
+            "levels\\single\\l10_1_4\\l10_1_4.sef": {
+              "bytes": 1557,
+              "sha256": "831bdbafc838f87d9ee25f62103c4d138fd19c16e2be3a8b56d8e47cc001f079"
+            },
+            "scripts\\dialogs\\l10_1\\l10.p551_debted_woman.d551.age.cs": {
+              "bytes": 10547,
+              "sha256": "9b0611650770e39c51b7ffc3cab514f0a0e5f804c62955544bef36883d7c2de5"
+            },
+            "sdb\\dialogs\\dialogsphrases.sdb": {
+              "bytes": 854634,
+              "sha256": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5"
+            }
+          },
+          "consumed_save": {
+            "Saves\\slot1.sav": {
+              "bytes": 495544,
+              "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+            }
+          },
+          "decoded_phrases": {
+            "count": 12022,
+            "sha256": "aa0500fa2b492130cc3b32ac685d0ff78aa0979e7685c0e816b9244dcf74fbf8"
+          },
+          "evaluation_digest": "1553d981e53abf2d505ada2c0ebd025cb86a25081b94886fd97035d710f3353d",
+          "event": "child_consumed_inputs",
+          "level": "l10_1_4",
+          "mode": "refusal",
+          "pid": 15496,
+          "session_values": {
+            "day_night": 1.0,
+            "days_from_beginning": null,
+            "dialog_enabled": {
+              "2": 100.0
+            },
+            "seed": 12345
+          },
+          "target": [
+            29,
+            40
+          ]
+        }
+      ],
+      "boundary_count": 4,
+      "roots_match": true,
+      "candidates_match": true,
+      "desktop_records": [
+        {
+          "arg": "'SetCursorPos'",
+          "event": "desktop_call",
+          "func": "user32_guard_installed",
+          "pid": 15496
+        },
+        {
+          "arg": "(0, 0)",
+          "event": "desktop_call",
+          "func": "SetCursorPos_control_identity",
+          "pid": 15496
+        }
+      ]
+    },
+    {
+      "name": "unsupported-schema3",
+      "pid": 5776,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "argv_matches": true,
+      "cwd": "C:\\re\\zlato2re",
+      "resolver": {
+        "ZLATO2RE_AUTHORITATIVE_ZLATO2": null,
+        "ZLATO2RE_HOST_CONFIG": null,
+        "ZLATO2RE_PAK_DATA_DIR": null
+      },
+      "consumption": [
+        {
+          "area_key": "RL_5",
+          "consumed_members": {
+            "levels\\single\\l10_1_4\\l10_1_4.sef": {
+              "bytes": 1557,
+              "sha256": "831bdbafc838f87d9ee25f62103c4d138fd19c16e2be3a8b56d8e47cc001f079"
+            },
+            "scripts\\dialogs\\l10_1\\l10.p551_debted_woman.d551.age.cs": {
+              "bytes": 10547,
+              "sha256": "9b0611650770e39c51b7ffc3cab514f0a0e5f804c62955544bef36883d7c2de5"
+            },
+            "sdb\\dialogs\\dialogsphrases.sdb": {
+              "bytes": 854634,
+              "sha256": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5"
+            }
+          },
+          "consumed_save": {
+            "Saves\\slot1.sav": {
+              "bytes": 495544,
+              "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+            }
+          },
+          "decoded_phrases": {
+            "count": 12022,
+            "sha256": "aa0500fa2b492130cc3b32ac685d0ff78aa0979e7685c0e816b9244dcf74fbf8"
+          },
+          "evaluation_digest": "1553d981e53abf2d505ada2c0ebd025cb86a25081b94886fd97035d710f3353d",
+          "event": "child_consumed_inputs",
+          "level": "l10_1_4",
+          "mode": "refusal",
+          "pid": 5776,
+          "session_values": {
+            "day_night": 1.0,
+            "days_from_beginning": null,
+            "dialog_enabled": {
+              "2": 100.0
+            },
+            "seed": 12345
+          },
+          "target": [
+            29,
+            40
+          ]
+        }
+      ],
+      "boundary_count": 4,
+      "roots_match": true,
+      "candidates_match": true,
+      "desktop_records": [
+        {
+          "arg": "'SetCursorPos'",
+          "event": "desktop_call",
+          "func": "user32_guard_installed",
+          "pid": 5776
+        },
+        {
+          "arg": "(0, 0)",
+          "event": "desktop_call",
+          "func": "SetCursorPos_control_identity",
+          "pid": 5776
+        }
+      ]
+    },
+    {
+      "name": "wrong-context-l2-1",
+      "pid": 18240,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "argv_matches": true,
+      "cwd": "C:\\re\\zlato2re",
+      "resolver": {
+        "ZLATO2RE_AUTHORITATIVE_ZLATO2": null,
+        "ZLATO2RE_HOST_CONFIG": null,
+        "ZLATO2RE_PAK_DATA_DIR": null
+      },
+      "consumption": [
+        {
+          "area_key": "RL_5",
+          "consumed_members": {
+            "levels\\single\\l2_1\\l2_1.sef": {
+              "bytes": 15806,
+              "sha256": "a92f0b065120a321f4f0e72119e51a741a109de01cae3105d0e1d56f23c7ccf8"
+            },
+            "scripts\\dialogs\\l10_1\\l10.p551_debted_woman.d551.age.cs": {
+              "bytes": 10547,
+              "sha256": "9b0611650770e39c51b7ffc3cab514f0a0e5f804c62955544bef36883d7c2de5"
+            },
+            "sdb\\dialogs\\dialogsphrases.sdb": {
+              "bytes": 854634,
+              "sha256": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5"
+            }
+          },
+          "consumed_save": {
+            "Saves\\slot1.sav": {
+              "bytes": 495544,
+              "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+            }
+          },
+          "decoded_phrases": {
+            "count": 12022,
+            "sha256": "aa0500fa2b492130cc3b32ac685d0ff78aa0979e7685c0e816b9244dcf74fbf8"
+          },
+          "evaluation_digest": "1553d981e53abf2d505ada2c0ebd025cb86a25081b94886fd97035d710f3353d",
+          "event": "child_consumed_inputs",
+          "level": "l2_1",
+          "mode": "refusal",
+          "pid": 18240,
+          "session_values": {
+            "day_night": 1.0,
+            "days_from_beginning": null,
+            "dialog_enabled": {
+              "2": 100.0
+            },
+            "seed": 12345
+          },
+          "target": [
+            233,
+            155
+          ]
+        }
+      ],
+      "boundary_count": 4,
+      "roots_match": true,
+      "candidates_match": true,
+      "desktop_records": [
+        {
+          "arg": "'SetCursorPos'",
+          "event": "desktop_call",
+          "func": "user32_guard_installed",
+          "pid": 18240
+        },
+        {
+          "arg": "(0, 0)",
+          "event": "desktop_call",
+          "func": "SetCursorPos_control_identity",
+          "pid": 18240
+        }
+      ]
+    },
+    {
+      "name": "wrong-context-l93-4",
+      "pid": 25520,
+      "exit": 0,
+      "stderr_bytes": 0,
+      "argv_matches": true,
+      "cwd": "C:\\re\\zlato2re",
+      "resolver": {
+        "ZLATO2RE_AUTHORITATIVE_ZLATO2": null,
+        "ZLATO2RE_HOST_CONFIG": null,
+        "ZLATO2RE_PAK_DATA_DIR": null
+      },
+      "consumption": [
+        {
+          "area_key": "RL_5",
+          "consumed_members": {
+            "levels\\single\\l93_4\\l93_4.sef": {
+              "bytes": 1353,
+              "sha256": "75209e15d9399484a18e2b8f650c61457ee0ee735110f9f5c0d059b8e13fb699"
+            },
+            "scripts\\dialogs\\l10_1\\l10.p551_debted_woman.d551.age.cs": {
+              "bytes": 10547,
+              "sha256": "9b0611650770e39c51b7ffc3cab514f0a0e5f804c62955544bef36883d7c2de5"
+            },
+            "sdb\\dialogs\\dialogsphrases.sdb": {
+              "bytes": 854634,
+              "sha256": "2631fbb1d4c3b44e31e37b1ca80c709ed4ebeaf2cbf1cc6922e02acabb798cd5"
+            }
+          },
+          "consumed_save": {
+            "Saves\\slot1.sav": {
+              "bytes": 495544,
+              "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c"
+            }
+          },
+          "decoded_phrases": {
+            "count": 12022,
+            "sha256": "aa0500fa2b492130cc3b32ac685d0ff78aa0979e7685c0e816b9244dcf74fbf8"
+          },
+          "evaluation_digest": "1553d981e53abf2d505ada2c0ebd025cb86a25081b94886fd97035d710f3353d",
+          "event": "child_consumed_inputs",
+          "level": "l93_4",
+          "mode": "refusal",
+          "pid": 25520,
+          "session_values": {
+            "day_night": 1.0,
+            "days_from_beginning": null,
+            "dialog_enabled": {
+              "2": 100.0
+            },
+            "seed": 12345
+          },
+          "target": [
+            103,
+            122
+          ]
+        }
+      ],
+      "boundary_count": 4,
+      "roots_match": true,
+      "candidates_match": true,
+      "desktop_records": [
+        {
+          "arg": "'SetCursorPos'",
+          "event": "desktop_call",
+          "func": "user32_guard_installed",
+          "pid": 25520
+        },
+        {
+          "arg": "(0, 0)",
+          "event": "desktop_call",
+          "func": "SetCursorPos_control_identity",
+          "pid": 25520
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "child": "main",
+      "index": 0,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "index": 2,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "index": 3,
+      "command": "quest-requests",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "index": 10,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "index": 11,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "index": 12,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "index": 13,
+      "command": "quest-requests",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "index": 14,
+      "command": "checkpoint-info extra",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "index": 18,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "index": 19,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "index": 20,
+      "command": "quest-requests",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "index": 24,
+      "command": "quest-requests",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "index": 25,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "owner-schema3",
+      "index": 9,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "missing",
+      "index": 1,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "corrupt",
+      "index": 1,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "foreign",
+      "index": 1,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "unsupported-schema3",
+      "index": 1,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "wrong-context-l2-1",
+      "index": 1,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    },
+    {
+      "child": "wrong-context-l93-4",
+      "index": 1,
+      "command": "checkpoint-info",
+      "equal": {
+        "model": true,
+        "receivers": true,
+        "sources": true,
+        "files": true
+      },
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 13,
+        "files": 49
+      }
+    }
+  ],
+  "pins": [
+    {
+      "label": "replay/placed_terminal.py",
+      "record": {
+        "sha256": "fe50a2e53ff89dbd22cf330f4f9602ed4ddf4883e1a2aebf2bd92c8a14690b5f",
+        "bytes": 65390,
+        "mtime_ns": 1794358210732780600,
+        "group": "product"
+      },
+      "path": "C:\\re\\zlato2re\\replay\\placed_terminal.py",
+      "current_matches": true
+    },
+    {
+      "label": "replay/placed_session.py",
+      "record": {
+        "sha256": "fab711688929ea05489553f288acd340b8c442b12f93c69d1230aff37aabe354",
+        "bytes": 94785,
+        "mtime_ns": 1794358105261265200,
+        "group": "product"
+      },
+      "path": "C:\\re\\zlato2re\\replay\\placed_session.py",
+      "current_matches": true
+    },
+    {
+      "label": "replay/placed_checkpoint.py",
+      "record": {
+        "sha256": "3e862f871277c1139b9deaad7d7dbdc58eb708db22982f5e7e09aeba4487c09b",
+        "bytes": 69516,
+        "mtime_ns": 1794358090882876600,
+        "group": "product"
+      },
+      "path": "C:\\re\\zlato2re\\replay\\placed_checkpoint.py",
+      "current_matches": true
+    },
+    {
+      "label": "replay/placed_dialogue.py",
+      "record": {
+        "sha256": "f7b5f0205826cad090e34dc8459583c75d40dc63d11ba7729fa103b5f3d6c234",
+        "bytes": 15486,
+        "mtime_ns": 1794083767907290100,
+        "group": "product"
+      },
+      "path": "C:\\re\\zlato2re\\replay\\placed_dialogue.py",
+      "current_matches": true
+    },
+    {
+      "label": "replay/dialogue_entry.py",
+      "record": {
+        "sha256": "37299be555d4787d9d9fa5af1041d440cbeec320cca87d4106fdb3e50114d204",
+        "bytes": 33710,
+        "mtime_ns": 1794083761981233800,
+        "group": "product"
+      },
+      "path": "C:\\re\\zlato2re\\replay\\dialogue_entry.py",
+      "current_matches": true
+    },
+    {
+      "label": "replay/cs_dialogue.py",
+      "record": {
+        "sha256": "6e81579fd0a3b5fe5a5da1d91f169336a6a20838f0f5dbbd2fcc1d9590725ede",
+        "bytes": 52800,
+        "mtime_ns": 1793966814015003200,
+        "group": "product"
+      },
+      "path": "C:\\re\\zlato2re\\replay\\cs_dialogue.py",
+      "current_matches": true
+    },
+    {
+      "label": "replay/pak_reader.py",
+      "record": {
+        "sha256": "0baca2602bc4ffca1446f7aeb90409da374d211f7778f2038fe71554ebcf2a51",
+        "bytes": 5014,
+        "mtime_ns": 1792948651443393300,
+        "group": "product"
+      },
+      "path": "C:\\re\\zlato2re\\replay\\pak_reader.py",
+      "current_matches": true
+    },
+    {
+      "label": "replay/item_catalog.py",
+      "record": {
+        "sha256": "b192dc0f50797f326c99dc26f1d0e47fb9da0cedb9a2a685a3583c61026621a4",
+        "bytes": 20635,
+        "mtime_ns": 1794133814024612000,
+        "group": "product"
+      },
+      "path": "C:\\re\\zlato2re\\replay\\item_catalog.py",
+      "current_matches": true
+    },
+    {
+      "label": "replay/inventory.py",
+      "record": {
+        "sha256": "71feb3455ab604f0f9015c0846e229da031018c7fe094601dc69058f2fdd5f10",
+        "bytes": 14504,
+        "mtime_ns": 1794137860239382300,
+        "group": "product"
+      },
+      "path": "C:\\re\\zlato2re\\replay\\inventory.py",
+      "current_matches": true
+    },
+    {
+      "label": "replay/ui_panel.py",
+      "record": {
+        "sha256": "e24e3d1260d8c559a21817d91fe6be66cb9332afaaae740fdd29cfa4b6954dc8",
+        "bytes": 24458,
+        "mtime_ns": 1793702607664220900,
+        "group": "product"
+      },
+      "path": "C:\\re\\zlato2re\\replay\\ui_panel.py",
+      "current_matches": true
+    },
+    {
+      "label": "replay/travel.py",
+      "record": {
+        "sha256": "fb77fed9aa8aa306f2d8a765232250510ea4e4a5612507ccc08330d5132cfafd",
+        "bytes": 9299,
+        "mtime_ns": 1792454921399030800,
+        "group": "product"
+      },
+      "path": "C:\\re\\zlato2re\\replay\\travel.py",
+      "current_matches": true
+    },
+    {
+      "label": "replay/host_data.py",
+      "record": {
+        "sha256": "9751a95990471b4e4be545d1b478e4e161a31e3237f52ed5b376f4b0f0818ae9",
+        "bytes": 392,
+        "mtime_ns": 1792454921364090800,
+        "group": "product"
+      },
+      "path": "C:\\re\\zlato2re\\replay\\host_data.py",
+      "current_matches": true
+    },
+    {
+      "label": "replay/party.py",
+      "record": {
+        "sha256": "dae4a9a392606f8362858bfe5f86102fd4526d5d99d7b2d8d78f57f2e5c4b59d",
+        "bytes": 17427,
+        "mtime_ns": 1794064443291054700,
+        "group": "product"
+      },
+      "path": "C:\\re\\zlato2re\\replay\\party.py",
+      "current_matches": true
+    },
+    {
+      "label": "replay/dialogue_delivery.py",
+      "record": {
+        "sha256": "f34e2cde3c031c2ba49ddc3a7df2484070b983910a826cc76521a816f22b1795",
+        "bytes": 2590,
+        "mtime_ns": 1792911091728450700,
+        "group": "product"
+      },
+      "path": "C:\\re\\zlato2re\\replay\\dialogue_delivery.py",
+      "current_matches": true
+    },
+    {
+      "label": "replay/interaction.py",
+      "record": {
+        "sha256": "24a80c77a98103cdc7e82013c8f09e6fc232ea4af101fe056f56ca26d0de995e",
+        "bytes": 15604,
+        "mtime_ns": 1793344128003755100,
+        "group": "product"
+      },
+      "path": "C:\\re\\zlato2re\\replay\\interaction.py",
+      "current_matches": true
+    },
+    {
+      "label": "replay/save_browser.py",
+      "record": {
+        "sha256": "72bb9a7916484ae910658529c73d77f26a35a07180455d5ab1b140e0b201f790",
+        "bytes": 5017,
+        "mtime_ns": 1793072820212192900,
+        "group": "producers"
+      },
+      "path": "C:\\re\\zlato2re\\replay\\save_browser.py",
+      "current_matches": true
+    },
+    {
+      "label": "replay/save_reader.py",
+      "record": {
+        "sha256": "f68ba5d761fb785b88404602e8dbfff4cae6f81c590cb77b34ec2104412c5cf2",
+        "bytes": 12747,
+        "mtime_ns": 1793072210995926400,
+        "group": "producers"
+      },
+      "path": "C:\\re\\zlato2re\\replay\\save_reader.py",
+      "current_matches": true
+    },
+    {
+      "label": "replay/sdb_text.py",
+      "record": {
+        "sha256": "baa13db0a958005ccecf2b845dbd232122e5cbb9164134d67ca1b48879cf6023",
+        "bytes": 7388,
+        "mtime_ns": 1793565044624292100,
+        "group": "producers"
+      },
+      "path": "C:\\re\\zlato2re\\replay\\sdb_text.py",
+      "current_matches": true
+    },
+    {
+      "label": "local/host.json",
+      "record": {
+        "sha256": "a247beaa26e2807e50e3eaea2b91ddc72c287bb17639dd2a138ead78547a15d0",
+        "bytes": 214,
+        "mtime_ns": 1791502560318797000,
+        "group": "config"
+      },
+      "path": "C:\\re\\zlato2re\\local\\host.json",
+      "current_matches": true
+    },
+    {
+      "label": "automation/host_paths.py",
+      "record": {
+        "sha256": "9e28a383d698bc2e56a7a80a6702cdd54bb062566f42d7d4bffaf88c6d7b0c5f",
+        "bytes": 5674,
+        "mtime_ns": 1793349800322417000,
+        "group": "config"
+      },
+      "path": "C:\\re\\zlato2re\\automation\\host_paths.py",
+      "current_matches": true
+    },
+    {
+      "label": "run.py",
+      "record": {
+        "sha256": "aeddefd7c904ca33e7d7030a488e44a9ae435f717500a209b1f7f613ab9c5590",
+        "bytes": 11313,
+        "mtime_ns": 1794372544174260000,
+        "group": "harness"
+      },
+      "path": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\run.py",
+      "current_matches": true
+    },
+    {
+      "label": "pins.py",
+      "record": {
+        "sha256": "72339e20efafd16c591bb319b94f082ac563c55d0dc971979f09875c8f78259d",
+        "bytes": 6838,
+        "mtime_ns": 1794372522218936800,
+        "group": "harness"
+      },
+      "path": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\pins.py",
+      "current_matches": true
+    },
+    {
+      "label": "checks.py",
+      "record": {
+        "sha256": "ab5661f18d20ff3bd291c79a7822c760cd5184463b17465e64ed3a0eca63fa89",
+        "bytes": 11827,
+        "mtime_ns": 1794372374891258500,
+        "group": "harness"
+      },
+      "path": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\checks.py",
+      "current_matches": true
+    },
+    {
+      "label": "child_main.py",
+      "record": {
+        "sha256": "698fea73c65359429d99b3efd5457e2a391ca315e2a848a375f181ca9f5a7ce0",
+        "bytes": 8841,
+        "mtime_ns": 1794372441134364300,
+        "group": "harness"
+      },
+      "path": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\child_main.py",
+      "current_matches": true
+    },
+    {
+      "label": "observe/observe_install.py",
+      "record": {
+        "sha256": "afe4d4553697ae5bbd6b0148051be3b2615c9ee107c1b3fac3d23de5368fa6b0",
+        "bytes": 10348,
+        "mtime_ns": 1794372406366549000,
+        "group": "harness"
+      },
+      "path": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\observe\\observe_install.py",
+      "current_matches": true
+    },
+    {
+      "label": "observe/sitecustomize.py",
+      "record": {
+        "sha256": "a92a66b1c67a512c82becada1020012938a88ff4a1c3d5b0beb3d2238c309fd2",
+        "bytes": 1332,
+        "mtime_ns": 1794371989883108200,
+        "group": "harness"
+      },
+      "path": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\observe\\sitecustomize.py",
+      "current_matches": true
+    },
+    {
+      "label": "verify.py",
+      "record": {
+        "sha256": "0def2e69ddfa1c137377d5e5573c9fbb08ecdeda69faeec1a84bf3a855d9cbd2",
+        "bytes": 49335,
+        "mtime_ns": 1794373160211631300,
+        "group": "harness"
+      },
+      "path": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\verify.py",
+      "current_matches": true
+    },
+    {
+      "label": "runs/iteration1727-c163-atomic/sink/sitecustomize.py",
+      "record": {
+        "sha256": "75c015dcaa9aba260544a9ed00a432389114706e1725855b810f703b7246b7f0",
+        "bytes": 1235,
+        "mtime_ns": 1794001869421460800,
+        "group": "sink"
+      },
+      "path": "C:\\re\\zlato2re\\runs\\iteration1727-c163-atomic\\sink\\sitecustomize.py",
+      "current_matches": true
+    },
+    {
+      "label": "runs/iteration1682-c154/sink/sitecustomize.py",
+      "record": {
+        "sha256": "4a58f533d074a4f8ebba20c94d3db2266f4a6bc86671deb0795f162269cd8c4d",
+        "bytes": 2462,
+        "mtime_ns": 1793886394400211900,
+        "group": "sink"
+      },
+      "path": "C:\\re\\zlato2re\\runs\\iteration1682-c154\\sink\\sitecustomize.py",
+      "current_matches": true
+    },
+    {
+      "label": "packaged/sdb.pak",
+      "record": {
+        "sha256": "f1c9110c4fcfefb0b37ada7b99454289c57d259003970cf6382c1e68992e69bf",
+        "bytes": 542847,
+        "mtime_ns": 1059148310000000000,
+        "group": "packaged"
+      },
+      "path": "C:\\re\\zlato2game\\Data\\sdb.pak",
+      "current_matches": true
+    },
+    {
+      "label": "packaged/items.pak",
+      "record": {
+        "sha256": "37bf69c8351556486762399048915d4a03bb83949cd5edbd50a3d162c234b9e0",
+        "bytes": 4044708,
+        "mtime_ns": 1057500056000000000,
+        "group": "packaged"
+      },
+      "path": "C:\\re\\zlato2game\\Data\\items.pak",
+      "current_matches": true
+    },
+    {
+      "label": "packaged/scripts.pak",
+      "record": {
+        "sha256": "25c2cf44dc3b45b6a1cc5cf0ff768efa9b4b76032fa590bc99018e6daa5aab46",
+        "bytes": 3000694,
+        "mtime_ns": 1059560390000000000,
+        "group": "packaged"
+      },
+      "path": "C:\\re\\zlato2game\\Data\\scripts.pak",
+      "current_matches": true
+    },
+    {
+      "label": "packaged/levels.pak",
+      "record": {
+        "sha256": "cda3a13d4616e958e0381d06fbd37fc5bcea289b8c08770560f1b0e240767614",
+        "bytes": 402004345,
+        "mtime_ns": 1059151994000000000,
+        "group": "packaged"
+      },
+      "path": "C:\\re\\zlato2game\\Data\\levels.pak",
+      "current_matches": true
+    },
+    {
+      "label": "save/candidate/slot0.sav",
+      "record": {
+        "sha256": "6c838fdb6a63f10bf54a4e6843a382313a9a9554a0a0df50c4502d96b41d3438",
+        "bytes": 159522,
+        "mtime_ns": 1788945818000000000,
+        "group": "save"
+      },
+      "path": "C:\\re\\zlato2game\\Saves\\slot0.sav",
+      "current_matches": true
+    },
+    {
+      "label": "save/candidate/slot1.sav",
+      "record": {
+        "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+        "bytes": 495544,
+        "mtime_ns": 1738852232000000000,
+        "group": "save"
+      },
+      "path": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+      "current_matches": true
+    },
+    {
+      "label": "save/candidate/slot2.sav",
+      "record": {
+        "sha256": "6bec4c76178a8183d38299bd714fb46d0a80787d86ca13490a25957fb6003b23",
+        "bytes": 485433,
+        "mtime_ns": 1738669894000000000,
+        "group": "save"
+      },
+      "path": "C:\\re\\zlato2game\\Saves\\slot2.sav",
+      "current_matches": true
+    },
+    {
+      "label": "save/candidate/slot3.sav",
+      "record": {
+        "sha256": "b5aaab2dbc98b54a7a54ad913433cd9c7cfbc80f86f1c35948087504632827c4",
+        "bytes": 510851,
+        "mtime_ns": 1738555538000000000,
+        "group": "save"
+      },
+      "path": "C:\\re\\zlato2game\\Saves\\slot3.sav",
+      "current_matches": true
+    },
+    {
+      "label": "save/candidate/slot4.sav",
+      "record": {
+        "sha256": "4334c6caea95a79d66f2407e67ff8a9920d31993e85cbb775876e6b794f3b026",
+        "bytes": 200091,
+        "mtime_ns": 1738545518000000000,
+        "group": "save"
+      },
+      "path": "C:\\re\\zlato2game\\Saves\\slot4.sav",
+      "current_matches": true
+    },
+    {
+      "label": "save/candidate/slot5.sav",
+      "record": {
+        "sha256": "bb12ad824e44e0cebcd816972d08e7448f8896055faaf7e6ecfbff7b607f7027",
+        "bytes": 296462,
+        "mtime_ns": 1738545696000000000,
+        "group": "save"
+      },
+      "path": "C:\\re\\zlato2game\\Saves\\slot5.sav",
+      "current_matches": true
+    },
+    {
+      "label": "save/candidate/slot6.sav",
+      "record": {
+        "sha256": "7755e979b22247f030aeca4fc7869ab1344e276c70c49759dcc7b5fbff661811",
+        "bytes": 417845,
+        "mtime_ns": 1738556772000000000,
+        "group": "save"
+      },
+      "path": "C:\\re\\zlato2game\\Saves\\slot6.sav",
+      "current_matches": true
+    },
+    {
+      "label": "save/candidate/slot7.sav",
+      "record": {
+        "sha256": "dd12d42694b82d8b83b8f62b2e6e4457654dd28c2d2ca0112ba39d146f2bc810",
+        "bytes": 52716,
+        "mtime_ns": 1785092890000000000,
+        "group": "save"
+      },
+      "path": "C:\\re\\zlato2game\\Saves\\slot7.sav",
+      "current_matches": true
+    },
+    {
+      "label": "save/candidate/slot8.sav",
+      "record": {
+        "sha256": "4f5b8b13a70e517910f191e4664c4212f118ed0e737800951335970c21585168",
+        "bytes": 341782,
+        "mtime_ns": 1785592442000000000,
+        "group": "save"
+      },
+      "path": "C:\\re\\zlato2game\\Saves\\slot8.sav",
+      "current_matches": true
+    },
+    {
+      "label": "save/candidate/slot9.sav",
+      "record": {
+        "sha256": "686b9d04cc4f5c821ea3ffd94f02d37bb0eb211e9a5d6a545ed44304b1eabf60",
+        "bytes": 160032,
+        "mtime_ns": 1787348902000000000,
+        "group": "save"
+      },
+      "path": "C:\\re\\zlato2game\\Saves\\slot9.sav",
+      "current_matches": true
+    },
+    {
+      "label": "save/selected/slot1.sav",
+      "record": {
+        "sha256": "a52e2e801870c332ad8eb397e4138a15345a644d9e168846db0c4de2bc4a528c",
+        "bytes": 495544,
+        "mtime_ns": 1738852232000000000,
+        "group": "save"
+      },
+      "path": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+      "current_matches": true
+    }
+  ],
+  "controls": [
+    {
+      "name": "false_return_propagation",
+      "passed": 25,
+      "failures": 1,
+      "details": [
+        {
+          "check": "named_predicate_evaluates_true_without_false_return",
+          "passed": false,
+          "detail": "the predicate returned False"
+        }
+      ]
+    },
+    {
+      "name": "missing_artifact",
+      "passed": 9,
+      "failures": 17,
+      "details": [
+        {
+          "check": "manifest_artifact_is_valid_json_mapping",
+          "passed": false,
+          "detail": "read C:\\re\\zlato2re\\runs\\iteration1906-c193\\structural_controls\\missing_artifact\\manifest.json: [Errno 2] No such file or directory: 'C:\\\\re\\\\zlato2re\\\\runs\\\\iteration1906-c193\\\\structural_controls\\\\missing_artifact\\\\manifest.json'"
+        },
+        {
+          "check": "manifest_resources_and_checkpoints_are_valid_nested_containers",
+          "passed": false,
+          "detail": "manifest not loaded"
+        },
+        {
+          "check": "the_final_verifier_is_pinned_before_the_children",
+          "passed": false,
+          "detail": "manifest not available"
+        },
+        {
+          "check": "every_boundary_matches_independent_file_expectation",
+          "passed": false,
+          "detail": "manifest not available"
+        },
+        {
+          "check": "named_predicate_evaluates_true_without_false_return",
+          "passed": false,
+          "detail": "missing or invalid predicate_integrity in manifest"
+        },
+        {
+          "check": "per_child_startup_effective_resolver_and_desktop_controls_are_verified",
+          "passed": false,
+          "detail": "manifest not available"
+        },
+        {
+          "check": "child_consumed_inputs_tied_to_independent_expectations",
+          "passed": false,
+          "detail": "missing key 'main'"
+        },
+        {
+          "check": "the_held_main_route_is_contiguous_in_one_child",
+          "passed": false,
+          "detail": "expected int, got NoneType"
+        },
+        {
+          "check": "schema9_A_and_B_documents_are_produced_in_band_with_distinct_saved_state",
+          "passed": false,
+          "detail": "missing key 'document'"
+        },
+        {
+          "check": "cross_state_saved_A_while_live_B_reports_saved_not_live_and_repeats_identically",
+          "passed": false,
+          "detail": "KeyError: 'path'"
+        },
+        {
+          "check": "cross_state_saved_B_while_live_A_before_load_reports_saved_not_live_and_repeats_identically",
+          "passed": false,
+          "detail": "KeyError: 'path'"
+        },
+        {
+          "check": "held_ordinary_cli_load_B_open_5175_8036_quest_requests_quit_succeeds_without_duplication_or_autosave",
+          "passed": false,
+          "detail": "KeyError: 'path'"
+        },
+        {
+          "check": "active_page_no_path_extra_arg_missing_corrupt_foreign_unsupported_and_wrong_context_refuse_by_name",
+          "passed": false,
+          "detail": "expected list, got NoneType"
+        },
+        {
+          "check": "every_inspection_and_refusal_boundary_pair_is_state_receiver_source_and_file_identical",
+          "passed": false,
+          "detail": "missing key 'owner_schema3'"
+        },
+        {
+          "check": "A_B_bytes_and_every_pinned_input_are_unchanged_by_inspection",
+          "passed": false,
+          "detail": "missing key 'pins_before'"
+        },
+        {
+          "check": "schema3_owner_checkpoint_info_is_preserved",
+          "passed": false,
+          "detail": "missing key 'document'"
+        },
+        {
+          "check": "all_retained_outputs_join_the_main_child_identity",
+          "passed": false,
+          "detail": "row={'event': 'quest_requests_output', 'output': 'Quest requests (PORT_ONLY carried authored requests; NOT a native Journal, active/completed quest state or a saved checkpoint):\\n  requests: 0 (empty carried ledger)\\n  no authored quest/stage requests are carried by this session.\\n  read-only carried ledger: no page evaluation, request execution, deduplication, reordering, admission/path/resumed/page change or file write.\\n', 'pid': 24908, 'sha256': '667e394bd3ef728025473ce784a69d0211a5f25c8d719d81c9ed081e65d39bd3'} expected=None"
+        }
+      ]
+    },
+    {
+      "name": "missing_consumed_successor",
+      "passed": 25,
+      "failures": 1,
+      "details": [
+        {
+          "check": "consumed_successor_is_verified_across_all_boundaries",
+          "passed": false,
+          "detail": "boundary 10 links to 99, expected 11"
+        }
+      ]
+    },
+    {
+      "name": "same_cardinality_wrong_path",
+      "passed": 23,
+      "failures": 3,
+      "details": [
+        {
+          "check": "every_boundary_matches_independent_file_expectation",
+          "passed": false,
+          "detail": "missing ['c:\\\\re\\\\zlato2game\\\\saves\\\\slot1.sav'] extra []"
+        },
+        {
+          "check": "consumed_slot1_sav_is_verified_in_every_immediate_boundary_pair",
+          "passed": false,
+          "detail": "expected dict, got NoneType"
+        },
+        {
+          "check": "every_inspection_and_refusal_boundary_pair_is_state_receiver_source_and_file_identical",
+          "passed": false,
+          "detail": "boundary 0 files mismatch: missing ['c:\\\\re\\\\zlato2game\\\\saves\\\\slot1.sav'] extra []"
+        }
+      ]
+    },
+    {
+      "name": "wrong_nested_container",
+      "passed": 16,
+      "failures": 10,
+      "details": [
+        {
+          "check": "manifest_resources_and_checkpoints_are_valid_nested_containers",
+          "passed": false,
+          "detail": "expected dict, got list"
+        },
+        {
+          "check": "per_child_startup_effective_resolver_and_desktop_controls_are_verified",
+          "passed": false,
+          "detail": "missing key 'main'"
+        },
+        {
+          "check": "child_consumed_inputs_tied_to_independent_expectations",
+          "passed": false,
+          "detail": "missing key 'main'"
+        },
+        {
+          "check": "schema9_A_and_B_documents_are_produced_in_band_with_distinct_saved_state",
+          "passed": false,
+          "detail": "missing key 'document'"
+        },
+        {
+          "check": "cross_state_saved_A_while_live_B_reports_saved_not_live_and_repeats_identically",
+          "passed": false,
+          "detail": "KeyError: 'path'"
+        },
+        {
+          "check": "cross_state_saved_B_while_live_A_before_load_reports_saved_not_live_and_repeats_identically",
+          "passed": false,
+          "detail": "KeyError: 'path'"
+        },
+        {
+          "check": "held_ordinary_cli_load_B_open_5175_8036_quest_requests_quit_succeeds_without_duplication_or_autosave",
+          "passed": false,
+          "detail": "KeyError: 'path'"
+        },
+        {
+          "check": "active_page_no_path_extra_arg_missing_corrupt_foreign_unsupported_and_wrong_context_refuse_by_name",
+          "passed": false,
+          "detail": "expected list, got NoneType"
+        },
+        {
+          "check": "every_inspection_and_refusal_boundary_pair_is_state_receiver_source_and_file_identical",
+          "passed": false,
+          "detail": "missing key 'owner_schema3'"
+        },
+        {
+          "check": "schema3_owner_checkpoint_info_is_preserved",
+          "passed": false,
+          "detail": "missing key 'document'"
+        }
+      ]
+    },
+    {
+      "name": "wrong_nested_model_shape",
+      "passed": 23,
+      "failures": 3,
+      "details": [
+        {
+          "check": "boundary_rows_and_nested_model_receiver_shapes_are_valid",
+          "passed": false,
+          "detail": "boundary 0 model keys mismatch: missing ['committed'] extra []"
+        },
+        {
+          "check": "active_page_no_path_extra_arg_missing_corrupt_foreign_unsupported_and_wrong_context_refuse_by_name",
+          "passed": false,
+          "detail": "boundary 0 model keys mismatch: missing ['committed'] extra []"
+        },
+        {
+          "check": "every_inspection_and_refusal_boundary_pair_is_state_receiver_source_and_file_identical",
+          "passed": false,
+          "detail": "boundary 0 model keys mismatch: missing ['committed'] extra []"
+        }
+      ]
+    },
+    {
+      "name": "wrong_root_container",
+      "passed": 9,
+      "failures": 17,
+      "details": [
+        {
+          "check": "manifest_artifact_is_valid_json_mapping",
+          "passed": false,
+          "detail": "root container is list, expected dict"
+        },
+        {
+          "check": "manifest_resources_and_checkpoints_are_valid_nested_containers",
+          "passed": false,
+          "detail": "manifest not loaded"
+        },
+        {
+          "check": "the_final_verifier_is_pinned_before_the_children",
+          "passed": false,
+          "detail": "manifest not available"
+        },
+        {
+          "check": "every_boundary_matches_independent_file_expectation",
+          "passed": false,
+          "detail": "manifest not available"
+        },
+        {
+          "check": "named_predicate_evaluates_true_without_false_return",
+          "passed": false,
+          "detail": "missing or invalid predicate_integrity in manifest"
+        },
+        {
+          "check": "per_child_startup_effective_resolver_and_desktop_controls_are_verified",
+          "passed": false,
+          "detail": "manifest not available"
+        },
+        {
+          "check": "child_consumed_inputs_tied_to_independent_expectations",
+          "passed": false,
+          "detail": "missing key 'main'"
+        },
+        {
+          "check": "the_held_main_route_is_contiguous_in_one_child",
+          "passed": false,
+          "detail": "expected int, got NoneType"
+        },
+        {
+          "check": "schema9_A_and_B_documents_are_produced_in_band_with_distinct_saved_state",
+          "passed": false,
+          "detail": "missing key 'document'"
+        },
+        {
+          "check": "cross_state_saved_A_while_live_B_reports_saved_not_live_and_repeats_identically",
+          "passed": false,
+          "detail": "KeyError: 'path'"
+        },
+        {
+          "check": "cross_state_saved_B_while_live_A_before_load_reports_saved_not_live_and_repeats_identically",
+          "passed": false,
+          "detail": "KeyError: 'path'"
+        },
+        {
+          "check": "held_ordinary_cli_load_B_open_5175_8036_quest_requests_quit_succeeds_without_duplication_or_autosave",
+          "passed": false,
+          "detail": "KeyError: 'path'"
+        },
+        {
+          "check": "active_page_no_path_extra_arg_missing_corrupt_foreign_unsupported_and_wrong_context_refuse_by_name",
+          "passed": false,
+          "detail": "expected list, got NoneType"
+        },
+        {
+          "check": "every_inspection_and_refusal_boundary_pair_is_state_receiver_source_and_file_identical",
+          "passed": false,
+          "detail": "missing key 'owner_schema3'"
+        },
+        {
+          "check": "A_B_bytes_and_every_pinned_input_are_unchanged_by_inspection",
+          "passed": false,
+          "detail": "missing key 'pins_before'"
+        },
+        {
+          "check": "schema3_owner_checkpoint_info_is_preserved",
+          "passed": false,
+          "detail": "missing key 'document'"
+        },
+        {
+          "check": "all_retained_outputs_join_the_main_child_identity",
+          "passed": false,
+          "detail": "row={'event': 'quest_requests_output', 'output': 'Quest requests (PORT_ONLY carried authored requests; NOT a native Journal, active/completed quest state or a saved checkpoint):\\n  requests: 0 (empty carried ledger)\\n  no authored quest/stage requests are carried by this session.\\n  read-only carried ledger: no page evaluation, request execution, deduplication, reordering, admission/path/resumed/page change or file write.\\n', 'pid': 24908, 'sha256': '667e394bd3ef728025473ce784a69d0211a5f25c8d719d81c9ed081e65d39bd3'} expected=None"
+        }
+      ]
+    }
+  ],
+  "mutations": [
+    {
+      "name": "boundary_pair_mutation",
+      "passed": 24,
+      "failures": 2,
+      "details": [
+        {
+          "check": "cross_state_saved_A_while_live_B_reports_saved_not_live_and_repeats_identically",
+          "passed": false,
+          "detail": "boundary 10 resumed=True"
+        },
+        {
+          "check": "every_inspection_and_refusal_boundary_pair_is_state_receiver_source_and_file_identical",
+          "passed": false,
+          "detail": "model 'resumed' differs between 10 and 11: True vs False"
+        }
+      ]
+    },
+    {
+      "name": "duplicated_requests_after_continuation",
+      "passed": 25,
+      "failures": 1,
+      "details": [
+        {
+          "check": "held_ordinary_cli_load_B_open_5175_8036_quest_requests_quit_succeeds_without_duplication_or_autosave",
+          "passed": false,
+          "detail": "quest output contains duplicated requests"
+        }
+      ]
+    },
+    {
+      "name": "missing_restoration",
+      "passed": 25,
+      "failures": 1,
+      "details": [
+        {
+          "check": "the_reached_post_decode_fault_retains_witness_restores_before_refusal_and_retries_in_same_child",
+          "passed": false,
+          "detail": "rec={'committed': {}, 'event': 'reached_fault', 'pid': 24908, 'requests_count': 0, 'schema': 9, 'target': 'saved_A', 'valid_checkpoint_path': 'C:\\\\re\\\\zlato2re\\\\runs\\\\iteration1906-c193\\\\mutations\\\\missing_restoration\\\\checkpoints\\\\p551-A.json', 'valid_resumed': True}"
+        }
+      ]
+    },
+    {
+      "name": "missing_slot1_sav_in_boundary_files",
+      "passed": 23,
+      "failures": 3,
+      "details": [
+        {
+          "check": "every_boundary_matches_independent_file_expectation",
+          "passed": false,
+          "detail": "boundary 0 files mismatch: missing ['c:\\\\re\\\\zlato2game\\\\saves\\\\slot1.sav'] extra []"
+        },
+        {
+          "check": "consumed_slot1_sav_is_verified_in_every_immediate_boundary_pair",
+          "passed": false,
+          "detail": "expected dict, got NoneType"
+        },
+        {
+          "check": "every_inspection_and_refusal_boundary_pair_is_state_receiver_source_and_file_identical",
+          "passed": false,
+          "detail": "boundary 0 files count 48 != 49"
+        }
+      ]
+    },
+    {
+      "name": "partial_publication_on_fault",
+      "passed": 25,
+      "failures": 1,
+      "details": [
+        {
+          "check": "the_reached_post_decode_fault_retains_witness_restores_before_refusal_and_retries_in_same_child",
+          "passed": false,
+          "detail": "next_line='  schema: 9; profile: partial-body-published'"
+        }
+      ]
+    },
+    {
+      "name": "saved_live_conflation_A_while_live_B",
+      "passed": 25,
+      "failures": 1,
+      "details": [
+        {
+          "check": "cross_state_saved_A_while_live_B_reports_saved_not_live_and_repeats_identically",
+          "passed": false,
+          "detail": "info1 and info2 differ"
+        }
+      ]
+    },
+    {
+      "name": "saved_live_conflation_B_while_live_A",
+      "passed": 25,
+      "failures": 1,
+      "details": [
+        {
+          "check": "cross_state_saved_B_while_live_A_before_load_reports_saved_not_live_and_repeats_identically",
+          "passed": false,
+          "detail": "info3 and info4 differ"
+        }
+      ]
+    },
+    {
+      "name": "wrong_committed_value",
+      "passed": 24,
+      "failures": 2,
+      "details": [
+        {
+          "check": "schema9_A_and_B_documents_are_produced_in_band_with_distinct_saved_state",
+          "passed": false,
+          "detail": "disk mismatch"
+        },
+        {
+          "check": "held_ordinary_cli_load_B_open_5175_8036_quest_requests_quit_succeeds_without_duplication_or_autosave",
+          "passed": false,
+          "detail": "B disk file modified"
+        }
+      ]
+    },
+    {
+      "name": "wrong_request_arg",
+      "passed": 24,
+      "failures": 2,
+      "details": [
+        {
+          "check": "schema9_A_and_B_documents_are_produced_in_band_with_distinct_saved_state",
+          "passed": false,
+          "detail": "disk mismatch"
+        },
+        {
+          "check": "held_ordinary_cli_load_B_open_5175_8036_quest_requests_quit_succeeds_without_duplication_or_autosave",
+          "passed": false,
+          "detail": "B disk file modified"
+        }
+      ]
+    },
+    {
+      "name": "wrong_request_order",
+      "passed": 24,
+      "failures": 2,
+      "details": [
+        {
+          "check": "schema9_A_and_B_documents_are_produced_in_band_with_distinct_saved_state",
+          "passed": false,
+          "detail": "disk mismatch"
+        },
+        {
+          "check": "held_ordinary_cli_load_B_open_5175_8036_quest_requests_quit_succeeds_without_duplication_or_autosave",
+          "passed": false,
+          "detail": "B disk file modified"
+        }
+      ]
+    }
+  ],
+  "baseline": {
+    "verify": {
+      "passed": 26,
+      "failures": 0,
+      "checks": [
+        {
+          "check": "manifest_artifact_is_valid_json_mapping",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "main_proof_artifact_contains_valid_json_rows",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "output_fault_and_desktop_artifacts_contain_valid_rows",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "main_child_streams_and_script_are_retained",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "boundary_rows_and_nested_model_receiver_shapes_are_valid",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "manifest_resources_and_checkpoints_are_valid_nested_containers",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "host_and_config_expected_files_constructed_validly",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "the_final_verifier_is_pinned_before_the_children",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "every_boundary_matches_independent_file_expectation",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "consumed_slot1_sav_is_verified_in_every_immediate_boundary_pair",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "consumed_successor_is_verified_across_all_boundaries",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "named_predicate_evaluates_true_without_false_return",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "per_child_startup_effective_resolver_and_desktop_controls_are_verified",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "child_consumed_inputs_tied_to_independent_expectations",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "in_memory_consumed_source_and_evaluation_receivers_match_expected_digests",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "the_held_main_route_is_contiguous_in_one_child",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "schema9_A_and_B_documents_are_produced_in_band_with_distinct_saved_state",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "cross_state_saved_A_while_live_B_reports_saved_not_live_and_repeats_identically",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "cross_state_saved_B_while_live_A_before_load_reports_saved_not_live_and_repeats_identically",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "the_reached_post_decode_fault_retains_witness_restores_before_refusal_and_retries_in_same_child",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "held_ordinary_cli_load_B_open_5175_8036_quest_requests_quit_succeeds_without_duplication_or_autosave",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "active_page_no_path_extra_arg_missing_corrupt_foreign_unsupported_and_wrong_context_refuse_by_name",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "every_inspection_and_refusal_boundary_pair_is_state_receiver_source_and_file_identical",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "A_B_bytes_and_every_pinned_input_are_unchanged_by_inspection",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "schema3_owner_checkpoint_info_is_preserved",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "check": "all_retained_outputs_join_the_main_child_identity",
+          "passed": true,
+          "detail": ""
+        }
+      ],
+      "failed": []
+    },
+    "canonical_checkpoint_paths": {
+      "A": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\canonical\\checkpoints\\p551-A.json",
+      "B": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\canonical\\checkpoints\\p551-B.json",
+      "owner_schema3": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\canonical\\checkpoints\\owner-schema3.json",
+      "missing": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\canonical\\checkpoints\\missing.json",
+      "corrupt": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\canonical\\checkpoints\\corrupt.json",
+      "foreign": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\canonical\\checkpoints\\foreign.json"
+    },
+    "copy_checkpoint_paths": {
+      "A": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\baseline_copy\\checkpoints\\p551-A.json",
+      "B": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\baseline_copy\\checkpoints\\p551-B.json",
+      "owner_schema3": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\baseline_copy\\checkpoints\\owner-schema3.json",
+      "missing": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\baseline_copy\\checkpoints\\missing.json",
+      "corrupt": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\baseline_copy\\checkpoints\\corrupt.json",
+      "foreign": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\baseline_copy\\checkpoints\\foreign.json"
+    },
+    "byte_identical_files": 28
+  },
+  "canonical_tree": {
+    "current": {
+      "child-corrupt.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "child-corrupt.out": "0b67e1635d4614c180694a00995c8bfe63f8c6356a6c2c91ac2e4b37bd00bfe3",
+      "child-foreign.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "child-foreign.out": "f6ce77a8b19a8810d47c6bfe5c287d6369a80b9f61414fb390dab84ebf0c725a",
+      "child-main.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "child-main.out": "9751bb5028eaf7b222acfed80b8d811faa1bf54d5f73ccc1636e2142f14266bb",
+      "child-missing.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "child-missing.out": "260813539a9007e170e778feb2defb5fbf26fef80042906ed9f7754c355dd413",
+      "child-owner-schema3.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "child-owner-schema3.out": "8530d5a5eeda55ad40761336d65bc283ba380efb93fe317a6872901f524aa9f6",
+      "child-unsupported-schema3.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "child-unsupported-schema3.out": "ba14ae2dce0f415eb5c47aa2712605fc1c0590429c05fc92aae0bc120a3275a4",
+      "child-wrong-context-l2-1.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "child-wrong-context-l2-1.out": "7dda571e3207b6075cd46f7b9bb11980805357f3359b706ec94d4aba2a170bd5",
+      "child-wrong-context-l93-4.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "child-wrong-context-l93-4.out": "702dc1a4bb9e8d4f5b8760636e3a4deae18c9d2cfb49e78298af45058c66eb9b",
+      "desktop-corrupt.jsonl": "c7acb0c44449941c5ecb42157788ece028ca4ecbe6ed4596e005b2a359284aa4",
+      "desktop-foreign.jsonl": "fa261804ac0d6c39743b55fc9f3d755e377c901cba54dbc79da27b7887f03453",
+      "desktop-main.jsonl": "6790972f8960c8dcb177c17e9b14718f5875c1487f3824848f5da02036ae6ad4",
+      "desktop-missing.jsonl": "abb81355288eb935e36aa9d587ee3168243c1383f510c3240a6f6c92a644cf96",
+      "desktop-owner-schema3.jsonl": "e655c4ba22af4f895dcc8762050da351344bbb6e542a66f0a73f0ef5af6ea7ba",
+      "desktop-unsupported-schema3.jsonl": "7bd1f6dfbac16e5881d1ad9cdfed85d2a49c208cd2478b54988adc2a234e8318",
+      "desktop-wrong-context-l2-1.jsonl": "ef38e7142e2312decd76a4b11e5c2439e3f1b54729ddd1d8f0169283d2537474",
+      "desktop-wrong-context-l93-4.jsonl": "5e72e705b122bfc725353849bea8f4bb6f9d89f6dfaf09d09bdd2e8aae9edf5b",
+      "fault-main.jsonl": "bcf185b732b5b2bd991eaae4271ba65a4ee0b20bb79655dfb396af0cb22e3e7f",
+      "manifest.json": "fd5fbfa6f4bd6a996f4bf4de126844268297deabd34f922a920473402d92a2cd",
+      "output-main.jsonl": "8d4ebd9ae74687c386cbe99142dbd3d7d5006fc471080aabb2c2ed2b437aed3a",
+      "output-owner-schema3.jsonl": "4dd9afd272272fda2ff856d1bc69efcc8e18c06c7a0365a38daa9e012376c25c",
+      "proof-corrupt.jsonl": "d279ca6a3a807df025f9f9d62fabb5f97c99a10d8ae660573a6fe1369624fc56",
+      "proof-foreign.jsonl": "4ea61958388a1b65b460075d4f0a2edbd641d6f7f8cb88af3f765e74d7cf1e44",
+      "proof-main.jsonl": "2990144fbd2f056e3e95a5d03225fedf2c9913ce184c5d1efbe2d594580f6e71",
+      "proof-missing.jsonl": "2e72138fd52e3ec7ea1abe88dcb0d4d1bf09f1d686b896ab246d850555944d2a",
+      "proof-owner-schema3.jsonl": "3d32c16358c0e08087ed86f77107d0cde0c7c26151412c63be43140c1f57209c",
+      "proof-unsupported-schema3.jsonl": "84cbbffffa4a8ffde0ef789bf7ef48d664f412413ef91a64279ff7048179537d",
+      "proof-wrong-context-l2-1.jsonl": "d749c75a485218e64091b53f4429997d9e32babcffaab71581764076581290a7",
+      "proof-wrong-context-l93-4.jsonl": "3f772e0998a96ae67556697a51b477b33dd4eca6fb0f8ce85170e407d55f4f9d",
+      "stdin-corrupt.txt": "8152897ac91b4b07408a19a74c73c9852d6473ce0f8371f0cbd66a249e1d47d1",
+      "stdin-foreign.txt": "8152897ac91b4b07408a19a74c73c9852d6473ce0f8371f0cbd66a249e1d47d1",
+      "stdin-main.txt": "19f2bf30975ccbd15c611e99ff14c872e3766dfe3d28c5a79dfebe75b89dd4c0",
+      "stdin-missing.txt": "8152897ac91b4b07408a19a74c73c9852d6473ce0f8371f0cbd66a249e1d47d1",
+      "stdin-owner-schema3.txt": "d74a7c6a47e861161c52a877b223c67b24b2fecb70bb0d1505545b0d1ea37ca3",
+      "stdin-unsupported-schema3.txt": "8152897ac91b4b07408a19a74c73c9852d6473ce0f8371f0cbd66a249e1d47d1",
+      "stdin-wrong-context-l2-1.txt": "8152897ac91b4b07408a19a74c73c9852d6473ce0f8371f0cbd66a249e1d47d1",
+      "stdin-wrong-context-l93-4.txt": "8152897ac91b4b07408a19a74c73c9852d6473ce0f8371f0cbd66a249e1d47d1",
+      "verify.json": "7df97575a06055832d476707672706f081d77403cef9eadfa6bd3470efd2c6a0",
+      "watched-corrupt.json": "4aaf1371c041f9e1d5a3ea85ad1dbf046c36cdc1ebadf47a867c732d51be8b76",
+      "watched-foreign.json": "4aaf1371c041f9e1d5a3ea85ad1dbf046c36cdc1ebadf47a867c732d51be8b76",
+      "watched-main.json": "4aaf1371c041f9e1d5a3ea85ad1dbf046c36cdc1ebadf47a867c732d51be8b76",
+      "watched-missing.json": "4aaf1371c041f9e1d5a3ea85ad1dbf046c36cdc1ebadf47a867c732d51be8b76",
+      "watched-owner-schema3.json": "4aaf1371c041f9e1d5a3ea85ad1dbf046c36cdc1ebadf47a867c732d51be8b76",
+      "watched-unsupported-schema3.json": "4aaf1371c041f9e1d5a3ea85ad1dbf046c36cdc1ebadf47a867c732d51be8b76",
+      "watched-wrong-context-l2-1.json": "4aaf1371c041f9e1d5a3ea85ad1dbf046c36cdc1ebadf47a867c732d51be8b76",
+      "watched-wrong-context-l93-4.json": "4aaf1371c041f9e1d5a3ea85ad1dbf046c36cdc1ebadf47a867c732d51be8b76",
+      "watched.json": "4aaf1371c041f9e1d5a3ea85ad1dbf046c36cdc1ebadf47a867c732d51be8b76",
+      "checkpoints/corrupt.json": "dc4fd85f32e2d76df821693e535f95b215da69daef903c9c093759c53a5e133a",
+      "checkpoints/foreign.json": "9ea37f7ba7cc27edcbd9eec757f2b73383c14f98ccd8de6edf3a46d44570d2e3",
+      "checkpoints/owner-schema3.json": "08af751f7640d03710d4435356b469d1894c0a84e91ef5da8a77327d70240445",
+      "checkpoints/p551-A.json": "cf484786d915e7efe4a42860f074387cb34e9a68fd74921f7adc4a79a1337718",
+      "checkpoints/p551-B.json": "a4ff6a141665baa89c6e6b14f0a3d5af2e091b0adeaab401178f5531c7515997"
+    },
+    "matches_before": true,
+    "matches_after": true,
+    "before_equals_after": true
+  },
+  "raw_fault_span": [
+    "Refused: checkpoint info failed: injected checkpoint-info preparation failure after decoded content; state unchanged.\n"
+  ],
+  "independent_file_population": {
+    "count": 49,
+    "paths": [
+      "c:\\re\\zlato2game\\data\\items.pak",
+      "c:\\re\\zlato2game\\data\\levels.pak",
+      "c:\\re\\zlato2game\\data\\scripts.pak",
+      "c:\\re\\zlato2game\\data\\sdb.pak",
+      "c:\\re\\zlato2game\\saves\\slot0.sav",
+      "c:\\re\\zlato2game\\saves\\slot1.sav",
+      "c:\\re\\zlato2game\\saves\\slot2.sav",
+      "c:\\re\\zlato2game\\saves\\slot3.sav",
+      "c:\\re\\zlato2game\\saves\\slot4.sav",
+      "c:\\re\\zlato2game\\saves\\slot5.sav",
+      "c:\\re\\zlato2game\\saves\\slot6.sav",
+      "c:\\re\\zlato2game\\saves\\slot7.sav",
+      "c:\\re\\zlato2game\\saves\\slot8.sav",
+      "c:\\re\\zlato2game\\saves\\slot9.sav",
+      "c:\\re\\zlato2re\\automation\\host_paths.py",
+      "c:\\re\\zlato2re\\local\\host.json",
+      "c:\\re\\zlato2re\\replay\\cs_dialogue.py",
+      "c:\\re\\zlato2re\\replay\\dialogue_delivery.py",
+      "c:\\re\\zlato2re\\replay\\dialogue_entry.py",
+      "c:\\re\\zlato2re\\replay\\host_data.py",
+      "c:\\re\\zlato2re\\replay\\interaction.py",
+      "c:\\re\\zlato2re\\replay\\inventory.py",
+      "c:\\re\\zlato2re\\replay\\item_catalog.py",
+      "c:\\re\\zlato2re\\replay\\pak_reader.py",
+      "c:\\re\\zlato2re\\replay\\party.py",
+      "c:\\re\\zlato2re\\replay\\placed_checkpoint.py",
+      "c:\\re\\zlato2re\\replay\\placed_dialogue.py",
+      "c:\\re\\zlato2re\\replay\\placed_session.py",
+      "c:\\re\\zlato2re\\replay\\placed_terminal.py",
+      "c:\\re\\zlato2re\\replay\\save_browser.py",
+      "c:\\re\\zlato2re\\replay\\save_reader.py",
+      "c:\\re\\zlato2re\\replay\\sdb_text.py",
+      "c:\\re\\zlato2re\\replay\\travel.py",
+      "c:\\re\\zlato2re\\replay\\ui_panel.py",
+      "c:\\re\\zlato2re\\runs\\iteration1682-c154\\sink\\sitecustomize.py",
+      "c:\\re\\zlato2re\\runs\\iteration1727-c163-atomic\\sink\\sitecustomize.py",
+      "c:\\re\\zlato2re\\runs\\iteration1906-c193\\canonical\\checkpoints\\corrupt.json",
+      "c:\\re\\zlato2re\\runs\\iteration1906-c193\\canonical\\checkpoints\\foreign.json",
+      "c:\\re\\zlato2re\\runs\\iteration1906-c193\\canonical\\checkpoints\\missing.json",
+      "c:\\re\\zlato2re\\runs\\iteration1906-c193\\canonical\\checkpoints\\owner-schema3.json",
+      "c:\\re\\zlato2re\\runs\\iteration1906-c193\\canonical\\checkpoints\\p551-a.json",
+      "c:\\re\\zlato2re\\runs\\iteration1906-c193\\canonical\\checkpoints\\p551-b.json",
+      "c:\\re\\zlato2re\\runs\\iteration1906-c193\\checks.py",
+      "c:\\re\\zlato2re\\runs\\iteration1906-c193\\child_main.py",
+      "c:\\re\\zlato2re\\runs\\iteration1906-c193\\observe\\observe_install.py",
+      "c:\\re\\zlato2re\\runs\\iteration1906-c193\\observe\\sitecustomize.py",
+      "c:\\re\\zlato2re\\runs\\iteration1906-c193\\pins.py",
+      "c:\\re\\zlato2re\\runs\\iteration1906-c193\\run.py",
+      "c:\\re\\zlato2re\\runs\\iteration1906-c193\\verify.py"
+    ],
+    "all_main_boundaries_exact": true,
+    "main_all_boundaries_exact": true,
+    "owner-schema3_all_boundaries_exact": true,
+    "missing_all_boundaries_exact": true,
+    "corrupt_all_boundaries_exact": true,
+    "foreign_all_boundaries_exact": true,
+    "unsupported-schema3_all_boundaries_exact": true,
+    "wrong-context-l2-1_all_boundaries_exact": true,
+    "wrong-context-l93-4_all_boundaries_exact": true
+  },
+  "final_file_matches": [
+    {
+      "path": "C:\\re\\zlato2game\\Data\\items.pak",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Data\\levels.pak",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Data\\scripts.pak",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Data\\sdb.pak",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot0.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot1.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot2.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot3.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot4.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot5.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot6.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot7.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot8.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2game\\Saves\\slot9.sav",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\automation\\host_paths.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\local\\host.json",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\replay\\cs_dialogue.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\replay\\dialogue_delivery.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\replay\\dialogue_entry.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\replay\\host_data.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\replay\\interaction.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\replay\\inventory.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\replay\\item_catalog.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\replay\\pak_reader.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\replay\\party.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\replay\\placed_checkpoint.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\replay\\placed_dialogue.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\replay\\placed_session.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\replay\\placed_terminal.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\replay\\save_browser.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\replay\\save_reader.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\replay\\sdb_text.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\replay\\travel.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\replay\\ui_panel.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1682-c154\\sink\\sitecustomize.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1727-c163-atomic\\sink\\sitecustomize.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\canonical\\checkpoints\\corrupt.json",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\canonical\\checkpoints\\foreign.json",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\canonical\\checkpoints\\missing.json",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\canonical\\checkpoints\\owner-schema3.json",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\canonical\\checkpoints\\p551-A.json",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\canonical\\checkpoints\\p551-B.json",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\checks.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\child_main.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\observe\\observe_install.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\observe\\sitecustomize.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\pins.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\run.py",
+      "matches": true
+    },
+    {
+      "path": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\verify.py",
+      "matches": true
+    }
+  ],
+  "path_control_cardinality": {
+    "baseline_manifest_list": 49,
+    "baseline_unique": 49,
+    "mutated_manifest_list": 49,
+    "mutated_unique": 48,
+    "baseline_boundary_files": 49,
+    "mutated_boundary_files": 49
+  },
+  "saved_documents": {
+    "A": {
+      "bytes": 870,
+      "sha256": "cf484786d915e7efe4a42860f074387cb34e9a68fd74921f7adc4a79a1337718",
+      "matches_manifest": true,
+      "document_matches": true
+    },
+    "B": {
+      "bytes": 1076,
+      "sha256": "a4ff6a141665baa89c6e6b14f0a3d5af2e091b0adeaab401178f5531c7515997",
+      "matches_manifest": true,
+      "document_matches": true
+    },
+    "owner_schema3": {
+      "bytes": 1608,
+      "sha256": "08af751f7640d03710d4435356b469d1894c0a84e91ef5da8a77327d70240445",
+      "matches_manifest": true,
+      "document_matches": true
+    }
+  },
+  "findings": {
+    "baseline_rewrites_recorded_checkpoint_paths": true,
+    "same_cardinality_control_collapses_existing_slot2": {
+      "baseline_manifest_list": 49,
+      "baseline_unique": 49,
+      "mutated_manifest_list": 49,
+      "mutated_unique": 48,
+      "baseline_boundary_files": 49,
+      "mutated_boundary_files": 49
+    },
+    "publication_span_is_single_refusal_line": "verify.py:782 command_output_span = [lines[r_idx]]",
+    "publication_mutation_is_after_refusal": "ablate.py replaces refusal with refusal + newline + schema fragment; retained failure is next_line",
+    "save_observation_is_post_init_reread": "child_main.py _guarded_init calls _real_init THEN self.save_blobs; placed_session.save_blobs uses path.read_bytes",
+    "per_child_consumption_check_main_only": "verify.py:515-551",
+    "owner_lazy_items_content_not_observed": true,
+    "request_semantics_mutations_hit_disk_mismatch": true,
+    "missing_restoration_mutation_changes_valid_resumed_not_callable": true,
+    "successor_control_relabels_boundary_to_99_not_missing_row": true
+  },
+  "review_scope": "Read-only retained artifact/code comparison and current hashing. No product/test/build/verifier/mutation/desktop execution.",
+  "recorded_utc": "2026-11-11T06:12:58.610530+00:00",
+  "cross_state": {
+    "A_repeats": true,
+    "B_repeats_and_after_continuation": true,
+    "A_live_B": {
+      "committed": {
+        "L11_Turbern_Capital_n3_GetMoney": 1.0
+      },
+      "quest_requests": [
+        {
+          "command_id": 117440514,
+          "reference": "L10_money",
+          "stage_reference": "hvarung"
+        },
+        {
+          "command_id": 117440513,
+          "reference": "L10_money",
+          "stage_reference": "L10_money_1"
+        }
+      ],
+      "resumed": false,
+      "checkpoint_path": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\canonical\\checkpoints\\p551-A.json"
+    },
+    "B_live_A": {
+      "committed": {},
+      "quest_requests": [],
+      "resumed": false,
+      "checkpoint_path": "C:\\re\\zlato2re\\runs\\iteration1906-c193\\canonical\\checkpoints\\p551-B.json"
+    },
+    "A_output": "Checkpoint info (SAVED, NOT LIVE) at C:\\re\\zlato2re\\runs\\iteration1906-c193\\canonical\\checkpoints\\p551-A.json:\n  schema: 9; profile: calculated-placed-p551-request-closed-progress-v1; boundary: closed\n  bytes: 870; sha256: cf484786d915e7efe4a42860f074387cb34e9a68fd74921f7adc4a79a1337718\n  saved identity: level=l10_1_4 target=[29, 40] area=RL_5 seed=12345\n  saved requests (stored order, NOT executed):\n    (none)\n  saved committed (deterministic order):\n    (none)\n  SAVED inspection only: no overrides installed, path not adopted, resumed not set, requests not executed, page not opened or retired, file not written; live progress is unchanged.\n",
+    "B_output": "Checkpoint info (SAVED, NOT LIVE) at C:\\re\\zlato2re\\runs\\iteration1906-c193\\canonical\\checkpoints\\p551-B.json:\n  schema: 9; profile: calculated-placed-p551-request-closed-progress-v1; boundary: closed\n  bytes: 1076; sha256: a4ff6a141665baa89c6e6b14f0a3d5af2e091b0adeaab401178f5531c7515997\n  saved identity: level=l10_1_4 target=[29, 40] area=RL_5 seed=12345\n  saved requests (stored order, NOT executed):\n    [1] command_id=0x07000002 name=RS_QuestEnable reference=L10_money stage_reference=hvarung\n    [2] command_id=0x07000001 name=RS_StageEnable reference=L10_money stage_reference=L10_money_1\n  saved committed (deterministic order):\n    L11_Turbern_Capital_n3_GetMoney=1\n  SAVED inspection only: no overrides installed, path not adopted, resumed not set, requests not executed, page not opened or retired, file not written; live progress is unchanged.\n",
+    "after_Load_page": {
+      "ally_policy_commands": [],
+      "audio_commands": [],
+      "deferred_commands": [],
+      "dialogue_member": "scripts\\dialogs\\l10_1\\l10.p551_debted_woman.d551.age.cs",
+      "display_name": "Гримхильда",
+      "inventory_reference": null,
+      "item_commands": [],
+      "kind": "placed_dialogue",
+      "lines": [
+        "Ну что? Нашел Кетиля?",
+        "1. Да как тебе сказать... Короче, нет пока денег. Чуток попозже будет."
+      ],
+      "party_commands": [],
+      "person_id": "L10.P551_Debted_Woman",
+      "person_parameters_set": [],
+      "phrase_key": 5175,
+      "policy": "PORT_ONLY calculated placed dialogue; no native actor admission, delivery timing or audio is claimed.",
+      "position": [
+        29,
+        40
+      ],
+      "reply_keys": [
+        8036
+      ],
+      "selectable_keys": [
+        8036
+      ],
+      "speaker": "Гримхильда",
+      "state_writes": [
+        [
+          "money",
+          1.0
+        ]
+      ],
+      "trade_panel_requested": false,
+      "tribe_relations": []
+    },
+    "after_8036_requests": [
+      {
+        "command_id": 117440514,
+        "reference": "L10_money",
+        "stage_reference": "hvarung"
+      },
+      {
+        "command_id": 117440513,
+        "reference": "L10_money",
+        "stage_reference": "L10_money_1"
+      }
+    ]
+  }
+}

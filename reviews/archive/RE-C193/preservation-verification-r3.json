@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-11-11T06:17:19.086062+00:00",
+  "cycle_id": "RE-C193",
+  "revision": 4,
+  "original_baseline": 1902,
+  "review_baseline": 1906,
+  "N": 3,
+  "starts": [
+    1903,
+    1904,
+    1905,
+    1906
+  ],
+  "outcomes": {
+    "1903": "completed",
+    "1904": "completed",
+    "1905": "completed",
+    "1906": "completed"
+  },
+  "report_bodies_and_start_markers_byte_identical": true,
+  "prior_history_bytes_preserved_as_suffix": true,
+  "archives_hash_verified": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C193/task-plan-r3.md",
+      "sha256": "b434bb74ae9ae84801725d7ba8108824a81692fe2dfb915ff25e38e22632f740"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C193/iteration-reports-before-r4.md",
+      "sha256": "5549f25582f15ee7ad34ad0bee7ace9c16b469a2291cb87367376f797800e056"
+    },
+    {
+      "kind": "AUTONOMOUS_RE_GLOBAL_PLAN.md",
+      "path": "reviews/archive/RE-C193/global-plan-before-r4.md",
+      "sha256": "42407ea7dfa54c05f670054c04c4ae1dd12d91b4962dc865473a2f3a3d271983"
+    },
+    {
+      "kind": "AUTONOMOUS_RE_USER_ACTIONS.md",
+      "path": "reviews/archive/RE-C193/user-actions-before-r4.md",
+      "sha256": "1049340d1ab57d4069e076ba6b9f2a1bccc90671727998fdcb995d8285edcf12"
+    },
+    {
+      "kind": "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md",
+      "path": "reviews/archive/RE-C193/global-history-before-r4.md",
+      "sha256": "eeaf722b45ea01b45dca5e624d509f55e2dc18e84807a499cedbacba86955388"
+    }
+  ],
+  "nonowner_unchanged": {
+    "AUTONOMOUS_RE_STATE.md": "890bd95dd9f8e274d5be17d1d8f301ae7418858d5e8fe805b660764feb0103e5",
+    "reviews/workflow-status.json": "6596f76223ead25896d9c29ef3f8bbd53115dfd95ca92036dcf1f0d68b95c14a",
+    "AUTONOMOUS_RE_LOOP.md": "5d0f2e8cef11b5acb2cc7706c4f968582fe03397a22c92276216b49579316c74",
+    "AUTONOMOUS_RE_RESULTS_RU.md": "b7a190b35a40e7bd5426c108ee85581420bb1e6c28563a19c1865ff42a7e755f",
+    "replay/placed_session.py": "fab711688929ea05489553f288acd340b8c442b12f93c69d1230aff37aabe354",
+    "replay/placed_terminal.py": "fe50a2e53ff89dbd22cf330f4f9602ed4ddf4883e1a2aebf2bd92c8a14690b5f",
+    "replay/placed_checkpoint.py": "3e862f871277c1139b9deaad7d7dbdc58eb708db22982f5e7e09aeba4487c09b",
+    "evidence/product-iteration-1906.json": "adcaccaccbea38e4c155f662b99f16d092bdade21e854416d911fe6619d9453f"
+  },
+  "review_sha_matches_disposition": true,
+  "canonical_current_matches_recorded_mutation_before_and_after": true,
+  "new_owner_hashes": {
+    "AUTONOMOUS_RE_TASK_PLAN.md": "f1838cec9765d8e51a29b238441fb3634fdbfe2d8ac8ac20825f2a7b5f9f730d",
+    "AUTONOMOUS_RE_REPORTS.md": "de5c6b1a64d51b6232951d1441f65f1a4e3fb6455cf1058e6b52bb5998cb03ea",
+    "AUTONOMOUS_RE_GLOBAL_PLAN.md": "033c0bd707c0436083f79274b2736c37bcebb9b6913b4116a87d78411f557d32",
+    "AUTONOMOUS_RE_USER_ACTIONS.md": "1850de207bb6fef8a7ee63586e57763de1e415cb2d9b95b9ff948771aa439c3c",
+    "docs/AUTONOMOUS_RE_GLOBAL_PLAN_HISTORY.md": "098fadb164122b56fc03457ac05e55b289586f2758075b0d15129c0c3983c859",
+    "reviews/review-RE-C193-r3.md": "8f5a2a457eb446527cc17f98709a4ca9867534f43f880af50bf962b7eaf1bf21",
+    "reviews/archive/RE-C193/revision3-closure.json": "1a992910f283090c20628ca27be3367879d625a02f3f1fa4716c6a02a84cb050"
+  },
+  "report_reset": false,
+  "reporter_required": false,
+  "verification_scope": "Selective metadata/accounting/byte-preservation/current-digest comparisons only; parent owns verify-revision/revise and bridge execution verification."
+}

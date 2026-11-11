@@ -1,3 +1,17 @@
+# Autonomous RE global plan (2026-11-11 — RE-C193 r3 review; same-cycle r4 staged)
+
+**revise_approach; acceptance_met:false; cycle_closed:false; project_complete:false.** Preserve all four COMPLETED starts/reports1903–1906 verbatim; original baseline1902, cycle4/10, six ceiling starts available. R4/G5/N3 review_baseline1906, next1907/review by1909 after verified revision. Same original outcome/criteria; no reset/close/reporter/filler.
+
+Independent1906 raw audit: main24908/exit0/27 commands/28 boundaries, both saved/live directions BEFORE Load, stable repeats/schema3/Load5175→8036, clean raw post-decode-result refusal and identical next-command retry. All13 main/seven auxiliary pairs equal31 fields/13 receiver IDs/13 source descriptors/49 raw file keys; every child's normalized boundary population independently matches49 paths; final49 entries/current44 pins match. Verifier0def2e69…. Recursive canonical map equals retained before/after maps. All8 startup resolver sets/roots/candidates/argv/cwd match. Phrase digest and seven genuine actual-main controls/False propagation improve prior proof.
+
+Groups1 supported,2 bounded supported,3/4 PARTIAL. Baseline26/26 rewrites logical recorded paths in raw evidence. slot1→already-watched slot2 control has49 raw keys but48 normalized distinct paths; missing/extra[] bite, not same-cardinality substitution. Successor control changes ID to99, not missing indexed row. “Whole span” is a single refusal line; AFTER-refusal fragment bites next_line. Semantic request/committed mutations bite disk mismatch; restoration mutation changes resumed. Actual-consumption logger rereads save/Pak AFTER constructor, validates main only, omits owner's lazy item/SDB content; observer cache creation is mutation. Current sink hooks ONLY SetCursorPos with name-string/identity control, not seven C163 bindings or OS-wide abstention.
+
+Reachable concrete alternatives justify SAME-cycle revision at4/10: unchanged artifacts plus independent logical/storage identity, UNWATCHED same-size normalized replacement, missing consumed-index guards, complete prompt span/EARLIER fragment, correctly attributed controls, then ONE joined route with passive ACTUAL save/parser/archive consumer reads across exercised contexts. No new gameplay feature/generic framework/broad suite/fault quota/hash-count finalizer. Default explicitly qualifies1906 overclaims, preserving canonical reports. Optimization UNMEASURED; all prior verdicts frozen.
+
+Review reviews/review-RE-C193-r3.md; verbatim r3 preimages/audit/disposition/preservation under reviews/archive/RE-C193/; recovery/ready reviews/transitions/RE-C193-r3-to-r4{.pre-revision,}.json. Parent verifies bridge then verify-revision, compact sole STATE/NEXT and revise, NOT activate. STATE/status/RESULTS_RU/LOOP/product/evidence unchanged by strategist. Desktop terminal pause/mode/STOP/owner/roles unchanged. UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled. Сейчас помощь пользователя не требуется.
+
+---
+
 # Autonomous RE global plan (2026-11-11 — RE-C193 r2 review; same-cycle r3 staged)
 
 **revise_approach; acceptance_met:false; cycle_closed:false; project_complete:false.** Preserve all three COMPLETED starts/reports1903/1904/1905 verbatim, original baseline1902, cycle3/10/seven ceiling starts available. R3/G5/N3 review_baseline1905, next1906/review by1908 after verified revision; same original outcome/criteria, no close/reset/reporter or filler.
