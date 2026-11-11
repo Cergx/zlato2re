@@ -36,3 +36,52 @@ authorization unchanged; only operator clears STOP. PORT_ONLY; project incomplet
 optimization UNMEASURED. No user-only prerequisite. UA-C023-ATTACH optional/deferred;
 UA-OMO-VERSION fulfilled. Parent aligns factual STATE/NEXT/corrections; reviewer
 did not modify STATE/status/RESULTS_RU/product/tests/evidence or run experiments.
+
+<!-- re-start {"iteration": 1920, "iteration_id": "Iteration1920", "cycle_id": "RE-C201", "started_utc": "2026-11-11T18:29:56.456769+00:00"} -->
+
+<!-- re-report {"iteration": 1920, "iteration_id": "Iteration1920", "cycle_id": "RE-C201", "outcome": "completed", "body_sha256": "5fc23f7f2ea48eeebe5cd8252f6fd8500cab78a0cdfe62959457f0da6a3c99be"} -->
+# Iteration1920 — connected excursion returns, then a fresh restart
+
+**Cycle:** RE-C201 r1/G4/N1. **Begin:** late-disclosed 2026-11-11T18:29:56Z. **Outcome:** completed.
+
+## What was exercised
+
+No product change was needed: the existing ordinary CLI/lifecycle composed
+correctly. One held child (PID14140/exit0) ran the connected route in a single
+process:
+
+- Startup P55 page11654 at l2_1 (233,155) was dismissed.
+- `exits` actual output yielded L2_2_1/tg_exit_L2_2_1.scr; that exact command was
+  written to stdin. Destination entry L2_2_1_e_L2_1 (32,94).
+- Destination `speakers` actual output yielded `speaker L2_2.P72_Alfey`; page13762.
+  Its actual Choices ordinal 1=13763 opened page13765 and committed
+  `L23_alfey_povtor=3.0`; the next offered ordinal closed without a page.
+- Destination `exits` actual output yielded L2_1/tg_exit_L2_1.scr; return entry
+  L2_1_e_L2_2_1 (49,83), scalar intact.
+- Returned `speakers` yielded P55; page11654. Its ordinal closed with the real
+  inventory-RESOURCE preview and preserved the scalar.
+- `restart` prepared the real fresh sibling (page11654, target233,155, committed
+  {}), then restored the exact callable and raised a named OSError before live
+  installation. Refusal-only output; complete model/receivers/files unchanged.
+- The immediately next identical `restart` succeeded: invocation l2_1 (233,155),
+  committed {}, fresh page11654, no stale preview/close, checkpoint bytes
+  unchanged. Its offered ordinal closed with a body byte-identical to the
+  pre-restart source close.
+
+## Proof
+
+- 16 command spans over unprocessed binary pipes, including quit/EOF; physical
+  offsets/lengths/SHA join the retained stdout, stdin and startup bytes.
+- 27 exact pins before launch (8 product, 3 harness, 4 Pak, 10 Saves, host,
+  checkpoint); stable/current.
+- 11 files per boundary: ten Saves plus the checkpoint destination.
+- Exact role/path populations, nested model types, source reads
+  (`levels\single\l2_1\scripts\tg_exit_l2_2_1.scr`,
+  `levels\single\l2_2_1\scripts\tg_exit_l2_1.scr`) and page/person/member joins.
+- Verifier7/7; controls17/17 (one baseline +16 mutations), canonical
+  byte-identical; tests181/181 in484.622s.
+
+The fault is an injected OSError after real sibling acceptance and before live
+installation—not a corrupt resource or rollback claim. PORT_ONLY; no purchase/
+stock/native world claim. Desktop terminally paused; optimization UNMEASURED.
+<!-- /re-report -->

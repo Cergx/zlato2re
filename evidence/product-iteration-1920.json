@@ -1,0 +1,115 @@
+{
+  "iteration": 1920,
+  "cycle_id": "RE-C201",
+  "revision": 1,
+  "kind": "connected discovery-driven excursion, returned scalar, invocation-bound fresh restart",
+  "recorded_utc": "2026-11-11T18:58:00+00:00",
+  "state_integrity": {
+    "recorded_at_iteration": 1920
+  },
+  "status": "REPORTED",
+  "outcome": "completed",
+  "product_change": {
+    "files": [],
+    "note": "No product change was needed. The existing ordinary commands and lifecycle composed correctly for a real connected route, so the defect-free composition was exercised rather than manufacturing an edit."
+  },
+  "measured": {
+    "held_lifecycle": {
+      "path": "runs/iteration1920-c201/canonical/",
+      "pid": 14140,
+      "exit": 0,
+      "commands": 16,
+      "spans": 16,
+      "stdout_bytes": 19574,
+      "stdout_sha256": "35408deca085ffc2a2a55faf7804b2e695791b7ea055d6f11c5b4ba0dfa8d9a6",
+      "stdin_bytes": 213,
+      "stderr_bytes": 0,
+      "route": [
+        "Dismissed the startup P55 invocation page at l2_1 (233,155).",
+        "Actual `exits` listed `travel L2_2_1 tg_exit_L2_2_1.scr`; that exact token was written to stdin.",
+        "Actual destination `speakers` listed `select=speaker L2_2.P72_Alfey`; that exact command opened page13762.",
+        "Actual Choices mapped ordinal 1 to authored key13763; `choose 1` opened page13765 and committed L23_alfey_povtor=3.0.",
+        "The next actual ordinal closed without a page, retaining the scalar.",
+        "Actual destination `exits` listed `travel L2_1 tg_exit_L2_1.scr`; that token returned to entry L2_1_e_L2_2_1 at (49,83).",
+        "Actual returned `speakers` listed P55; `speaker L2_1.P55_Korchma_Trader1` opened page11654.",
+        "Its actual ordinal closed the conversation, emitted the 417-row/21-page P55 inventory RESOURCE preview, and preserved the scalar.",
+        "One `restart` called the real fresh sibling preparation: accepted page11654 at invocation (233,155) with committed {}, then restored the exact callable and raised a named preparation OSError before live installation.",
+        "The refusal left the complete recorded model/receivers/files equal, including earned scalar, preview and checkpoint bytes.",
+        "The immediately next byte-identical `restart` succeeded once: level l2_1, target(233,155), committed {}, fresh page11654, no stale preview/close, checkpoint untouched.",
+        "The actual fresh Choices ordinal then closed with the identical preview body; its output equals the pre-restart source close byte-for-byte in the retained pipe."
+      ],
+      "post_restart_body": "The 1824-byte source_close and post_restart_choice spans are byte-identical after their command starts."
+    },
+    "observed_population": {
+      "model_keys": 27,
+      "files_per_boundary": 11,
+      "file_population": "ten configured Saves slots plus the project-local checkpoint destination",
+      "receiver_roles_before_p55_close": ["levels", "scripts"],
+      "receiver_roles_after_p55_close": ["levels", "scripts", "sdb", "items"],
+      "source_script_reads": "The exact levels\\single\\l2_1\\scripts\\tg_exit_l2_2_1.scr and levels\\single\\l2_2_1\\scripts\\tg_exit_l2_1.scr member bytes were read from the pinned levels.pak; every source_script_read event for each matches the current member length/SHA.",
+      "checkpoint": "Sentinel destination file was created before launch, pinned, and preserved byte-for-byte through the fault and successful restart."
+    },
+    "independent_proof": {
+      "verifier": {
+        "path": "runs/iteration1920-c201/canonical/verify.json",
+        "passed": 7,
+        "failures": 0,
+        "checks": [
+          "artifact_structure_and_digests_are_guarded",
+          "physical_stream_offsets_and_digests_join",
+          "independent_expected_pin_population",
+          "discovered_commands_are_from_actual_outputs",
+          "connected_result_driven_itinerary",
+          "fresh_restart_fault_retry_and_files",
+          "post_restart_continuation_works"
+        ]
+      },
+      "streams": "Unprocessed binary stdout/stdin; every one of the16 command spans includes raw physical offsets, length and SHA matching the retained stream bytes; quit/EOF included; startup is physically joined to the first span.",
+      "pins": "27 exact independently declared paths (product 8, harness 3, Pak 4, Saves 10, host config 1, checkpoint 1), hashed before launch, stable after exit and current.",
+      "controls": {
+        "path": "runs/iteration1920-c201/controls/controls.json",
+        "count": 17,
+        "all_passed": true,
+        "canonical_byte_identical": true,
+        "composition": "one baseline plus16 mutations",
+        "named": [
+          "tamper_span_offset",
+          "tamper_span_digest",
+          "tamper_outward_discovery",
+          "tamper_speaker_discovery",
+          "tamper_destination_page",
+          "tamper_scalar_survival",
+          "tamper_preview",
+          "tamper_fault_restored",
+          "tamper_retry_predecessor",
+          "tamper_fault_state",
+          "tamper_files",
+          "tamper_pin_population",
+          "omitted_receiver_role",
+          "missing_nested_model_key",
+          "duplicate_command_index",
+          "tamper_post_restart_body"
+        ]
+      }
+    },
+    "tests": {
+      "placed_terminal": "181/181 OK in 484.622s."
+    },
+    "canonical_digests": {
+      "manifest.json": "9b84602390ae47bf0f4f8946c698918b989a136b0f7ce1b4271c1d5ceba2c6d0",
+      "verify.json": "076d43e9cc40cf84000649063ed0a8ab745c96fa26a3ff971beff6302417140f",
+      "observations.jsonl": "1eede2cddb969c536cd5d85a3dfd23a83ed9910f93ae7c0b795a287bc3746812",
+      "stdout.bin": "35408deca085ffc2a2a55faf7804b2e695791b7ea055d6f11c5b4ba0dfa8d9a6"
+    }
+  },
+  "self_corrections": [
+    "The durable begin was recorded at 2026-11-11T18:29:56Z after preliminary read-only surface inspection; the late start is disclosed, not backdated."
+  ],
+  "limits": [
+    "The restart fault is an injected OSError after the real fresh sibling accepted its opening and before live installation. It is not a corrupt packaged source, a post-publication rollback claim, or a native New Game.",
+    "The route exercises l2_1 P55 -> l2_2_1 P72 -> l2_1 P55 with the existing PORT_ONLY resource preview only; no purchase, stock, price, native world/actor or commerce claim.",
+    "Only that bounded packaged route and the existing checkpoint-destination preservation are exercised; no broad level search or checkpoint format feature.",
+    "Desktop remains terminally paused; optimization UNMEASURED."
+  ],
+  "desktop_required": false
+}
