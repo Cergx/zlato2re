@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C198-r1-to-RE-C199",
+  "closed_cycle": "RE-C198",
+  "next_cycle": "RE-C199",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C198-r1.md",
+  "review_sha256": "fc7692e276606c4602090ebc9028554c090a60a2564fb57ead0d399d8f8d7af1",
+  "next_plan_sha256": "4694fd390dd79d195766faeae8a312c7a1adc3d52ca9e397b60858b5d31018eb",
+  "global_plan_sha256": "52bd61cfbc7dbf52f3962e354ae1fdf3a71aa5228d6fe97d92010b2d03d8b5e8",
+  "user_actions_sha256": "bd1064a8ba27e59ffa6e2cb13d660b3d02b943faf28ed41bf131ef42cac761b7",
+  "reports_sha256": "976f34dfad6d84bd43b16b305a174e8e08072bf243db9c6bb523a6de7cccb7b0",
+  "closure_path": "reviews/archive/RE-C198/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C198/task-plan-r1.md",
+      "sha256": "5577005b3c201a4be76bc4e9456746b022396eeb6b8ad75cd70ab57abcf0a6a7"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C198/iteration-reports.md",
+      "sha256": "ad4519909fdef3f4292877ed56b185bcc4236163e65aa3852176a07c409cc3e4"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C198/closure.json",
+      "sha256": "db9d2ab42b59165307b7ffdf1f14ed68a423906d0719d517344ee6e688401dba"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C198/reporter-inputs.json",
+  "reporter_inputs_sha256": "3f0903b0a297e158ef39107bf8224884fbf0a863dd33933da208f24c6bc889df",
+  "recorded_utc": "2026-11-11T17:04:42.272329+00:00",
+  "preserved_iterations": [
+    1917
+  ],
+  "next_iteration": 1918,
+  "review_by_iteration": 1920,
+  "parent_required": "Verify specialist bridge independently, verify-transition, align factual STATE/NEXT/corrections, activate, one verified/acknowledged C198 reporter before1918; no strategist role claim from receipt alone."
+}

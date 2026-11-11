@@ -104,6 +104,43 @@
       "stdout.txt": "45632c68a7b2448e0e6d74978cb1308c464358440a05aef438cb37f96e6a9fd7"
     }
   },
+  "factual_corrections": [
+    {
+      "kind": "scope_correction",
+      "field": "observed_population.model_keys",
+      "as_recorded": "model_keys:31",
+      "actual": "The observer records 33 model keys, including allow_journey and the publish callable identity. The verifier's declared key subset remains 31, so it does not assert those two fields.",
+      "reason": "C198 r1 review criterion4."
+    },
+    {
+      "kind": "control_diagnostic_correction",
+      "field": "independent_proof.guards",
+      "as_recorded": "no KeyError/TypeError",
+      "actual": "Fifteen rows are one unchanged baseline plus fourteen mutations. tamper_pin_population contains the named population failure AND two downstream KeyErrors (receiver_source_identities_join, ordered_pak_indexes_are_preserved); controls.add checks only the selected detail. The suite is not exception-free and a failed pin prerequisite does not gate dependents.",
+      "reason": "C198 r1 review criterion4."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "independent_proof.verifier",
+      "as_recorded": "verifier6/6 and guarded nested types",
+      "actual": "validate_state requires only outer dictionaries and a 31-key subset; receiver.get is called before requiring a dict; manifest.saved/streams, resume nesting, presentation/delivery/file records and owner rows are not all type-guarded. The verifier only counts 11 files and checks the checkpoint; it does not assert every configured-save path/digest at every boundary.",
+      "reason": "C198 r1 review criterion4."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "held_lifecycle.streams",
+      "as_recorded": "raw stream attribution",
+      "actual": "The child records no per-command output offsets/bytes/digests; the verifier uses whole-stream substrings and never validates manifest stream digests. Fault payload bytes/SHA are recorded, but no successful strict read_payload bytes event or prelaunch complete model/callable/profile/file artifact is retained.",
+      "reason": "C198 r1 review criterion4."
+    },
+    {
+      "kind": "accounting_correction",
+      "field": "archived iteration report",
+      "as_recorded": "PID4072, verifier5/5, controls14/14, header N1",
+      "actual": "Final retained run is PID6140, verifier6/6, controls15 aggregate rows (1 baseline +14 mutations), authoritative N3. The report body was frozen before the ordered-index rerun.",
+      "reason": "C198 r1 review accounting correction."
+    }
+  ],
   "self_corrections": [
     "The fault is an injected ValueError after the real strict decode consumed the exact owner payload, before install; it is not a corrupt file on disk.",
     "The authored continuation uses the real offered 7628->7632 branch; it commits the same scalar, so this is not a new reward/content claim.",

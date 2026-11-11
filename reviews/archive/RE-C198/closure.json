@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C198",
+  "final_revision": 1,
+  "recorded_utc": "2026-11-11T17:04:10.640116+00:00",
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "outcome": "Owner Load discarded-receipt repair, offered authored continuation and bounded post-real-decode retry supported PORT_ONLY; original finite structural/attribution criterion4 incomplete. No proof-only extension.",
+  "baseline_iteration": 1916,
+  "review_baseline": 1916,
+  "review_budget": 3,
+  "iteration_range": [
+    1917,
+    1917
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    1917
+  ],
+  "counted_iterations": 1,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1917
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 9,
+  "durable_starts": [
+    {
+      "iteration": 1917,
+      "iteration_id": "Iteration1917",
+      "cycle_id": "RE-C198",
+      "started_utc": "2026-11-11T16:33:40.622134+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1917,
+      "iteration_id": "Iteration1917",
+      "cycle_id": "RE-C198",
+      "outcome": "completed",
+      "body_sha256": "80dcfd017242dcd60c161ad1733fbfd6d42c4680011732f25e89d926953fba8d"
+    }
+  ],
+  "review_path": "reviews/review-RE-C198-r1.md",
+  "review_sha256": "fc7692e276606c4602090ebc9028554c090a60a2564fb57ead0d399d8f8d7af1",
+  "reviewer_verification_path": "reviews/archive/RE-C198/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "bb0a8c5d1228f89c29a8e942c106730f50626910b0cacab171c09fb2c060672c",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C198/task-plan-r1.md",
+      "sha256": "5577005b3c201a4be76bc4e9456746b022396eeb6b8ad75cd70ab57abcf0a6a7"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C198/iteration-reports.md",
+      "sha256": "ad4519909fdef3f4292877ed56b185bcc4236163e65aa3852176a07c409cc3e4"
+    }
+  ],
+  "original_acceptance": {
+    "1": "supported: exercised owner successful-Load receipt retirement and immediate public inspect",
+    "2": "supported: real earned1583B document, strict fault payload join, restored offered7628->7632 and no owner duplication",
+    "3": "supported: declared recorded33-key/four-receiver/eleven-file preservation, real decode then exact restoration, immediate identical same-child retry",
+    "4": "partial: downstream pin-control KeyErrors; incomplete nested/dependent/prelaunch/output-span predicates"
+  },
+  "required_factual_corrections": [
+    "Canonical report PID4072 is stale; retained manifest/startup/stdout show6140. Report5/5 and14/14 are stale; retained verifier6/6,15 aggregate controls=one baseline+fourteen mutations. Final plan r1/N3, not canonical report N1. Preserve canonical body.",
+    "Evidence model31 is an undercount: actual snapshots contain33 model keys including allow_journey and publish_callable. AllFOUR read/refusal pairs and30 exact eleven-file maps independently join current bytes.",
+    "Evidence exception-free claim is false: tamper_pin_population has TWO downstream KeyErrors after its named pin-population failure. controls.add filters only the selected detail. Stop dependent checks when their prerequisite fails.",
+    "Failed-receipt and public-B mutations bite generic state preservation, not their later receipt/public-output predicates; duplicate index bites index-population. Fifteen aggregate controls are not fifteen mutation bites.",
+    "Nested receiver/manifest.saved/streams/resume/file/presentation/delivery and owner rows lack complete pre-index type guards. No per-command output spans/bytes/digests or independent complete prelaunch declaration. Successful strict-reader payload event absent; real fault decode payload, unchanged file, exact retry path and installation supported.",
+    "Parent-reported178 focused tests in475.017s supplement the actual ordinary consumer. No reviewer product/test/control/game/desktop execution. PORT_ONLY; optimization UNMEASURED; project incomplete."
+  ],
+  "successor": {
+    "cycle_id": "RE-C199",
+    "revision": 1,
+    "status": "active",
+    "type": "speaker discovery source failure is not silent speaker absence",
+    "global_milestone": "G2",
+    "baseline_iteration": 1917,
+    "review_baseline": 1917,
+    "N": 3,
+    "latest_review": "reviews/review-RE-C198-r1.md"
+  },
+  "fixed_limits": "PORT_ONLY owner route only; no native world/actor/quest/ending parity; desktop terminal pause/mode/STOP/owner/roles unchanged; parent alone verifies/activates then acknowledges C198 reporter before1918."
+}

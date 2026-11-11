@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-11-11T17:04:10.640116+00:00",
+  "closed_cycle": "RE-C198",
+  "verbatim_task_plan": true,
+  "verbatim_reports": true,
+  "verbatim_global_preimage": true,
+  "history_suffix_byte_identical": true,
+  "active_reports_not_reset_before_verified_archives": true,
+  "preserved_iterations": [
+    1917
+  ],
+  "archived_digests": {
+    "reviews/archive/RE-C198/task-plan-r1.md": "5577005b3c201a4be76bc4e9456746b022396eeb6b8ad75cd70ab57abcf0a6a7",
+    "reviews/archive/RE-C198/iteration-reports.md": "ad4519909fdef3f4292877ed56b185bcc4236163e65aa3852176a07c409cc3e4"
+  },
+  "review_sha256": "fc7692e276606c4602090ebc9028554c090a60a2564fb57ead0d399d8f8d7af1",
+  "reviewer_verification_sha256": "bb0a8c5d1228f89c29a8e942c106730f50626910b0cacab171c09fb2c060672c",
+  "verification_scope": "Byte comparisons/hashing/metadata only; parent runs transition checks after owner completion. No test/product/control execution."
+}
