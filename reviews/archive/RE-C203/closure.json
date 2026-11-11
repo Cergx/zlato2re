@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C203",
+  "final_revision": 1,
+  "recorded_utc": "2026-11-11T20:46:09.499789+00:00",
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "outcome": "New implicit production-main checkpoint invocation binding and held Restart/Load/play lifecycle supported; original4 incomplete. No old-envelope finalizer.",
+  "baseline_iteration": 1921,
+  "review_baseline": 1921,
+  "review_budget": 3,
+  "iteration_range": [
+    1922,
+    1922
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    1922
+  ],
+  "counted_iterations": 1,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1922
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 9,
+  "durable_starts": [
+    {
+      "iteration": 1922,
+      "iteration_id": "Iteration1922",
+      "cycle_id": "RE-C203",
+      "started_utc": "2026-11-11T20:10:58.459267+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1922,
+      "iteration_id": "Iteration1922",
+      "cycle_id": "RE-C203",
+      "outcome": "completed",
+      "body_sha256": "62518c33d25d545406276af8bc40cbacf6ac9b10656f5b443babb7c9f328d783"
+    }
+  ],
+  "review_path": "reviews/review-RE-C203-r1.md",
+  "review_sha256": "49c77ad7248b25f9acb06c6dd034d985c6fdbe839f08692c3b792ab105881880",
+  "reviewer_verification_path": "reviews/archive/RE-C203/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "cf7647926675057ae31914a584fcc3baa692760f33e77e38dc7b9052141053cc",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C203/task-plan-r1.md",
+      "sha256": "27fdb3f902983a17839d08d9dfff022b9aea8a5c1e890ddece034666ce94e45e"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C203/iteration-reports.md",
+      "sha256": "56531d04cc120500106ecc1b67c1178dcc5965b823b42071df1590f515d9be4d"
+    }
+  ],
+  "original_acceptance": {
+    "1": "supported at actual production-main/schema10 scope",
+    "2": "supported held implicit resume/Restart fresh P55/Load3/entry/offered continuation; B immutable",
+    "3": "supported explicit/default/ordinary Load precedence and missing/malformed startup no-fallback identical cross-process retry",
+    "4": "partial: writer streams/state prerequisites and retained read/refusal/adjacency predicates missing; relevant nested/path/resource/consumption guards incomplete"
+  },
+  "required_factual_corrections": [
+    "Iteration1922 remains COMPLETED; cycle RE-C203 closes PARTIAL, acceptance_met:false, project_complete:false; original1–3 bounded supported,4 incomplete.",
+    "ONE start1922 at1/10, finalr1/N3, final interval1/3; canonical report N1 stale and preserved. Begin20:10:58Z preceded product modifications; prior plan reading is not a late implementation start.",
+    "Actual main implicit PID1776 adopts validated P55 invocation before auto-open, Restart fresh P55 then Load3/entry/play; explicit23560 remains guardian across both Restarts/Load; default7780 guardian.",
+    "corrupt artifact/PID20884 is missing retry-B.json; retry_before/PID24792 is malformed JSON. Both exit2/stdout0; restored NEW input plus identical argv PID22720/exit0 succeeds cross-process, not same-child.",
+    "Writer25800 newly earns deterministic B1278 bytes SHA62e25e95be078aa9b4a00d3526e32961a7dccb8846897a765d96ee6b90534fd1. Writer manifest cycle RE-C202/iteration1921 and C202 labels are stale copied metadata, not new accounting; preserve raw files.",
+    "Independent read-only audit:40 physical spans,29 stable current pins/process,80 exact11-file maps,FIVE whole recorded writer read/refusal pairs and35 adjacency joins match.26 model keys; sources aliases receivers; unobserved evaluator rows/counts, session/text cache/person lookup and every callable remain out of scope.",
+    "ALL18 supplied control results inspected=1 baseline+17 mutations; ZERO downstream exceptions. Genuine nested invocation.seed/sequence guards and view/preview/receiver prerequisites improved. No product/verifier/tests/controls executed by reviewer.",
+    "Original4 remains incomplete: retained verifier excludes physical writer streams and writer validate_state, has no read/refusal/adjacency equality predicates, incomplete pre-run/manifest/span/event/preview nested types and exact checkpoint/resource populations, no direct successful Load payload-consumption events. Reviewer joins do not replace observing regressions.",
+    "All main choose1 values hardcoded but offered; writer first P72 choice parsed, later choose1 hardcoded. Do not claim fully output-parsed choices.",
+    "PORT_ONLY, absent owner/unknown party, not native New Game/saves/world/commerce. Reported10/10 verifier,18/18 controls,184/184 tests supplementary; optimization UNMEASURED.",
+    "C204 NEW joint earned Alfey scalar+Zemfira order return persistence/play integration, not C203/C186 envelope repair or retrospective acceptance."
+  ],
+  "successor": {
+    "cycle_id": "RE-C204",
+    "revision": 1,
+    "status": "active",
+    "type": "joint earned Alfey scalar and Zemfira order return progression",
+    "global_milestone": "G4",
+    "baseline_iteration": 1922,
+    "review_baseline": 1922,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C203-r1.md"
+  },
+  "fixed_limits": "BACKGROUND ONLY; desktop terminally paused; mode/STOP/pause/owner/roles/standing authorization unchanged. Parent verifies/activates and acknowledges ONE C203 reporter before1923."
+}

@@ -1,0 +1,2004 @@
+{
+  "method": "Independent read-only JSON/raw-byte/hash analysis; no product, tests, verifier or controls executed",
+  "processes": {
+    "writer": {
+      "pid": 25800,
+      "exit": 0,
+      "commands": 20,
+      "spans": 20,
+      "stdout_bytes": 20318,
+      "stdin_bytes": 296,
+      "stderr_bytes": 0,
+      "stream_issues": [],
+      "pins_count": 29,
+      "pins_mismatch": [],
+      "pins_stable": true,
+      "model_key_counts": [
+        26
+      ],
+      "read_refusal_pairs": [
+        {
+          "seq": 2,
+          "command": "exits",
+          "equal": true
+        },
+        {
+          "seq": 4,
+          "command": "speakers",
+          "equal": true
+        },
+        {
+          "seq": 8,
+          "command": "exits",
+          "equal": true
+        },
+        {
+          "seq": 10,
+          "command": "speakers",
+          "equal": true
+        },
+        {
+          "seq": 13,
+          "command": "save",
+          "equal": true
+        }
+      ],
+      "adjacency_mismatches": [],
+      "event_counts": {
+        "child_exit": 1,
+        "child_startup": 1,
+        "command_boundary": 20,
+        "session_ready": 1,
+        "source_script_read": 1998,
+        "writer_replace_fault": 1,
+        "writer_replace_fault_armed": 1
+      },
+      "preopen": [],
+      "boundary_summary": [
+        {
+          "seq": 1,
+          "command": "dismiss",
+          "after": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "committed": {},
+            "entry_point": null,
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": false
+          },
+          "view_phrase": null,
+          "closed_kind": null,
+          "preview_present": false
+        },
+        {
+          "seq": 2,
+          "command": "exits",
+          "after": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "committed": {},
+            "entry_point": null,
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": false
+          },
+          "view_phrase": null,
+          "closed_kind": null,
+          "preview_present": false
+        },
+        {
+          "seq": 3,
+          "command": "travel L2_2_1 tg_exit_L2_2_1.scr",
+          "after": {
+            "level": "l2_2_1",
+            "target": [
+              32,
+              94
+            ],
+            "committed": {},
+            "entry_point": {
+              "name": "L2_2_1_e_L2_1",
+              "x": 32,
+              "y": 94,
+              "direction": 7,
+              "source_level": "l2_1",
+              "script_name": "tg_exit_L2_2_1.scr",
+              "target_level": "L2_2_1"
+            },
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": false
+          },
+          "view_phrase": null,
+          "closed_kind": null,
+          "preview_present": false
+        },
+        {
+          "seq": 4,
+          "command": "speakers",
+          "after": {
+            "level": "l2_2_1",
+            "target": [
+              32,
+              94
+            ],
+            "committed": {},
+            "entry_point": {
+              "name": "L2_2_1_e_L2_1",
+              "x": 32,
+              "y": 94,
+              "direction": 7,
+              "source_level": "l2_1",
+              "script_name": "tg_exit_L2_2_1.scr",
+              "target_level": "L2_2_1"
+            },
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": false
+          },
+          "view_phrase": null,
+          "closed_kind": null,
+          "preview_present": false
+        },
+        {
+          "seq": 5,
+          "command": "speaker L2_2.P72_Alfey",
+          "after": {
+            "level": "l2_2_1",
+            "target": [
+              39,
+              18
+            ],
+            "committed": {},
+            "entry_point": {
+              "name": "L2_2_1_e_L2_1",
+              "x": 32,
+              "y": 94,
+              "direction": 7,
+              "source_level": "l2_1",
+              "script_name": "tg_exit_L2_2_1.scr",
+              "target_level": "L2_2_1"
+            },
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": false
+          },
+          "view_phrase": 13762,
+          "closed_kind": null,
+          "preview_present": false
+        },
+        {
+          "seq": 6,
+          "command": "choose 1",
+          "after": {
+            "level": "l2_2_1",
+            "target": [
+              39,
+              18
+            ],
+            "committed": {
+              "L23_alfey_povtor": 3.0
+            },
+            "entry_point": {
+              "name": "L2_2_1_e_L2_1",
+              "x": 32,
+              "y": 94,
+              "direction": 7,
+              "source_level": "l2_1",
+              "script_name": "tg_exit_L2_2_1.scr",
+              "target_level": "L2_2_1"
+            },
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": false
+          },
+          "view_phrase": 13765,
+          "closed_kind": null,
+          "preview_present": false
+        },
+        {
+          "seq": 7,
+          "command": "choose 1",
+          "after": {
+            "level": "l2_2_1",
+            "target": [
+              39,
+              18
+            ],
+            "committed": {
+              "L23_alfey_povtor": 3.0
+            },
+            "entry_point": {
+              "name": "L2_2_1_e_L2_1",
+              "x": 32,
+              "y": 94,
+              "direction": 7,
+              "source_level": "l2_1",
+              "script_name": "tg_exit_L2_2_1.scr",
+              "target_level": "L2_2_1"
+            },
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": false
+          },
+          "view_phrase": null,
+          "closed_kind": "closed_without_page",
+          "preview_present": false
+        },
+        {
+          "seq": 8,
+          "command": "exits",
+          "after": {
+            "level": "l2_2_1",
+            "target": [
+              39,
+              18
+            ],
+            "committed": {
+              "L23_alfey_povtor": 3.0
+            },
+            "entry_point": {
+              "name": "L2_2_1_e_L2_1",
+              "x": 32,
+              "y": 94,
+              "direction": 7,
+              "source_level": "l2_1",
+              "script_name": "tg_exit_L2_2_1.scr",
+              "target_level": "L2_2_1"
+            },
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": false
+          },
+          "view_phrase": null,
+          "closed_kind": "closed_without_page",
+          "preview_present": false
+        },
+        {
+          "seq": 9,
+          "command": "travel L2_1 tg_exit_L2_1.scr",
+          "after": {
+            "level": "l2_1",
+            "target": [
+              49,
+              83
+            ],
+            "committed": {
+              "L23_alfey_povtor": 3.0
+            },
+            "entry_point": {
+              "name": "L2_1_e_L2_2_1",
+              "x": 49,
+              "y": 83,
+              "direction": 5,
+              "source_level": "l2_2_1",
+              "script_name": "tg_exit_L2_1.scr",
+              "target_level": "L2_1"
+            },
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": false
+          },
+          "view_phrase": null,
+          "closed_kind": null,
+          "preview_present": false
+        },
+        {
+          "seq": 10,
+          "command": "speakers",
+          "after": {
+            "level": "l2_1",
+            "target": [
+              49,
+              83
+            ],
+            "committed": {
+              "L23_alfey_povtor": 3.0
+            },
+            "entry_point": {
+              "name": "L2_1_e_L2_2_1",
+              "x": 49,
+              "y": 83,
+              "direction": 5,
+              "source_level": "l2_2_1",
+              "script_name": "tg_exit_L2_1.scr",
+              "target_level": "L2_1"
+            },
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": false
+          },
+          "view_phrase": null,
+          "closed_kind": null,
+          "preview_present": false
+        },
+        {
+          "seq": 11,
+          "command": "speaker L2_1.P55_Korchma_Trader1",
+          "after": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "committed": {
+              "L23_alfey_povtor": 3.0
+            },
+            "entry_point": {
+              "name": "L2_1_e_L2_2_1",
+              "x": 49,
+              "y": 83,
+              "direction": 5,
+              "source_level": "l2_2_1",
+              "script_name": "tg_exit_L2_1.scr",
+              "target_level": "L2_1"
+            },
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": false
+          },
+          "view_phrase": 11654,
+          "closed_kind": null,
+          "preview_present": false
+        },
+        {
+          "seq": 12,
+          "command": "choose 1",
+          "after": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "committed": {
+              "L23_alfey_povtor": 3.0
+            },
+            "entry_point": {
+              "name": "L2_1_e_L2_2_1",
+              "x": 49,
+              "y": 83,
+              "direction": 5,
+              "source_level": "l2_2_1",
+              "script_name": "tg_exit_L2_1.scr",
+              "target_level": "L2_1"
+            },
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": false
+          },
+          "view_phrase": null,
+          "closed_kind": "placed_close",
+          "preview_present": true
+        },
+        {
+          "seq": 13,
+          "command": "save",
+          "after": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "committed": {
+              "L23_alfey_povtor": 3.0
+            },
+            "entry_point": {
+              "name": "L2_1_e_L2_2_1",
+              "x": 49,
+              "y": 83,
+              "direction": 5,
+              "source_level": "l2_2_1",
+              "script_name": "tg_exit_L2_1.scr",
+              "target_level": "L2_1"
+            },
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": false
+          },
+          "view_phrase": null,
+          "closed_kind": "placed_close",
+          "preview_present": true
+        },
+        {
+          "seq": 14,
+          "command": "save",
+          "after": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "committed": {
+              "L23_alfey_povtor": 3.0
+            },
+            "entry_point": {
+              "name": "L2_1_e_L2_2_1",
+              "x": 49,
+              "y": 83,
+              "direction": 5,
+              "source_level": "l2_2_1",
+              "script_name": "tg_exit_L2_1.scr",
+              "target_level": "L2_1"
+            },
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": false
+          },
+          "view_phrase": null,
+          "closed_kind": "placed_close",
+          "preview_present": true
+        },
+        {
+          "seq": 15,
+          "command": "restart",
+          "after": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "committed": {},
+            "entry_point": null,
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": false
+          },
+          "view_phrase": 11654,
+          "closed_kind": null,
+          "preview_present": false
+        },
+        {
+          "seq": 16,
+          "command": "dismiss",
+          "after": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "committed": {},
+            "entry_point": null,
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": false
+          },
+          "view_phrase": null,
+          "closed_kind": null,
+          "preview_present": false
+        },
+        {
+          "seq": 17,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1922-c203\\canonical\\writer-B.json",
+          "after": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "committed": {
+              "L23_alfey_povtor": 3.0
+            },
+            "entry_point": {
+              "name": "L2_1_e_L2_2_1",
+              "x": 49,
+              "y": 83,
+              "direction": 5,
+              "source_level": "l2_2_1",
+              "script_name": "tg_exit_L2_1.scr",
+              "target_level": "L2_1"
+            },
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": true
+          },
+          "view_phrase": null,
+          "closed_kind": null,
+          "preview_present": false
+        },
+        {
+          "seq": 18,
+          "command": "open",
+          "after": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "committed": {
+              "L23_alfey_povtor": 3.0
+            },
+            "entry_point": {
+              "name": "L2_1_e_L2_2_1",
+              "x": 49,
+              "y": 83,
+              "direction": 5,
+              "source_level": "l2_2_1",
+              "script_name": "tg_exit_L2_1.scr",
+              "target_level": "L2_1"
+            },
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": true
+          },
+          "view_phrase": 11654,
+          "closed_kind": null,
+          "preview_present": false
+        },
+        {
+          "seq": 19,
+          "command": "choose 1",
+          "after": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "committed": {
+              "L23_alfey_povtor": 3.0
+            },
+            "entry_point": {
+              "name": "L2_1_e_L2_2_1",
+              "x": 49,
+              "y": 83,
+              "direction": 5,
+              "source_level": "l2_2_1",
+              "script_name": "tg_exit_L2_1.scr",
+              "target_level": "L2_1"
+            },
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": true
+          },
+          "view_phrase": null,
+          "closed_kind": "placed_close",
+          "preview_present": true
+        },
+        {
+          "seq": 20,
+          "command": "quit",
+          "after": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "committed": {
+              "L23_alfey_povtor": 3.0
+            },
+            "entry_point": {
+              "name": "L2_1_e_L2_2_1",
+              "x": 49,
+              "y": 83,
+              "direction": 5,
+              "source_level": "l2_2_1",
+              "script_name": "tg_exit_L2_1.scr",
+              "target_level": "L2_1"
+            },
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": true
+          },
+          "view_phrase": null,
+          "closed_kind": "placed_close",
+          "preview_present": true
+        }
+      ]
+    },
+    "implicit": {
+      "pid": 1776,
+      "exit": 0,
+      "commands": 7,
+      "spans": 7,
+      "stdout_bytes": 10369,
+      "stdin_bytes": 112,
+      "stderr_bytes": 0,
+      "stream_issues": [],
+      "pins_count": 29,
+      "pins_mismatch": [],
+      "pins_stable": true,
+      "model_key_counts": [
+        26
+      ],
+      "read_refusal_pairs": [],
+      "adjacency_mismatches": [],
+      "event_counts": {
+        "child_startup": 1,
+        "command_boundary": 7,
+        "main_return": 1,
+        "post_run_state": 1,
+        "pre_run_state": 1
+      },
+      "preopen": [
+        {
+          "invocation": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "area_key": "RL_5",
+            "seed": 12345
+          },
+          "checkpoint_path": "C:\\re\\zlato2re\\runs\\iteration1922-c203\\canonical\\writer-B.json",
+          "state_model": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "committed": {
+              "L23_alfey_povtor": 3.0
+            },
+            "entry_point": {
+              "name": "L2_1_e_L2_2_1",
+              "x": 49,
+              "y": 83,
+              "direction": 5,
+              "source_level": "l2_2_1",
+              "script_name": "tg_exit_L2_1.scr",
+              "target_level": "L2_1"
+            },
+            "resumed": true,
+            "view": null,
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "hero_owner_items": null,
+            "party": null
+          }
+        }
+      ],
+      "boundary_summary": [
+        {
+          "seq": 1,
+          "command": "choose 1",
+          "after": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "committed": {
+              "L23_alfey_povtor": 3.0
+            },
+            "entry_point": {
+              "name": "L2_1_e_L2_2_1",
+              "x": 49,
+              "y": 83,
+              "direction": 5,
+              "source_level": "l2_2_1",
+              "script_name": "tg_exit_L2_1.scr",
+              "target_level": "L2_1"
+            },
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": true
+          },
+          "view_phrase": null,
+          "closed_kind": "placed_close",
+          "preview_present": true
+        },
+        {
+          "seq": 2,
+          "command": "restart",
+          "after": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "committed": {},
+            "entry_point": null,
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": false
+          },
+          "view_phrase": 11654,
+          "closed_kind": null,
+          "preview_present": false
+        },
+        {
+          "seq": 3,
+          "command": "dismiss",
+          "after": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "committed": {},
+            "entry_point": null,
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": false
+          },
+          "view_phrase": null,
+          "closed_kind": null,
+          "preview_present": false
+        },
+        {
+          "seq": 4,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1922-c203\\canonical\\writer-B.json",
+          "after": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "committed": {
+              "L23_alfey_povtor": 3.0
+            },
+            "entry_point": {
+              "name": "L2_1_e_L2_2_1",
+              "x": 49,
+              "y": 83,
+              "direction": 5,
+              "source_level": "l2_2_1",
+              "script_name": "tg_exit_L2_1.scr",
+              "target_level": "L2_1"
+            },
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": true
+          },
+          "view_phrase": null,
+          "closed_kind": null,
+          "preview_present": false
+        },
+        {
+          "seq": 5,
+          "command": "open",
+          "after": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "committed": {
+              "L23_alfey_povtor": 3.0
+            },
+            "entry_point": {
+              "name": "L2_1_e_L2_2_1",
+              "x": 49,
+              "y": 83,
+              "direction": 5,
+              "source_level": "l2_2_1",
+              "script_name": "tg_exit_L2_1.scr",
+              "target_level": "L2_1"
+            },
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": true
+          },
+          "view_phrase": 11654,
+          "closed_kind": null,
+          "preview_present": false
+        },
+        {
+          "seq": 6,
+          "command": "choose 1",
+          "after": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "committed": {
+              "L23_alfey_povtor": 3.0
+            },
+            "entry_point": {
+              "name": "L2_1_e_L2_2_1",
+              "x": 49,
+              "y": 83,
+              "direction": 5,
+              "source_level": "l2_2_1",
+              "script_name": "tg_exit_L2_1.scr",
+              "target_level": "L2_1"
+            },
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": true
+          },
+          "view_phrase": null,
+          "closed_kind": "placed_close",
+          "preview_present": true
+        },
+        {
+          "seq": 7,
+          "command": "quit",
+          "after": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "committed": {
+              "L23_alfey_povtor": 3.0
+            },
+            "entry_point": {
+              "name": "L2_1_e_L2_2_1",
+              "x": 49,
+              "y": 83,
+              "direction": 5,
+              "source_level": "l2_2_1",
+              "script_name": "tg_exit_L2_1.scr",
+              "target_level": "L2_1"
+            },
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": true
+          },
+          "view_phrase": null,
+          "closed_kind": "placed_close",
+          "preview_present": true
+        }
+      ]
+    },
+    "explicit": {
+      "pid": 23560,
+      "exit": 0,
+      "commands": 8,
+      "spans": 8,
+      "stdout_bytes": 10610,
+      "stdin_bytes": 120,
+      "stderr_bytes": 0,
+      "stream_issues": [],
+      "pins_count": 29,
+      "pins_mismatch": [],
+      "pins_stable": true,
+      "model_key_counts": [
+        26
+      ],
+      "read_refusal_pairs": [],
+      "adjacency_mismatches": [],
+      "event_counts": {
+        "child_startup": 1,
+        "command_boundary": 8,
+        "main_return": 1,
+        "post_run_state": 1,
+        "pre_run_state": 1
+      },
+      "preopen": [
+        {
+          "invocation": {
+            "level": "l93_4",
+            "target": [
+              103,
+              122
+            ],
+            "area_key": "RL_5",
+            "seed": 12345
+          },
+          "checkpoint_path": "C:\\re\\zlato2re\\runs\\iteration1922-c203\\canonical\\writer-B.json",
+          "state_model": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "committed": {
+              "L23_alfey_povtor": 3.0
+            },
+            "entry_point": {
+              "name": "L2_1_e_L2_2_1",
+              "x": 49,
+              "y": 83,
+              "direction": 5,
+              "source_level": "l2_2_1",
+              "script_name": "tg_exit_L2_1.scr",
+              "target_level": "L2_1"
+            },
+            "resumed": true,
+            "view": null,
+            "invocation_identity": {
+              "level": "l93_4",
+              "target": [
+                103,
+                122
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "hero_owner_items": null,
+            "party": null
+          }
+        }
+      ],
+      "boundary_summary": [
+        {
+          "seq": 1,
+          "command": "choose 1",
+          "after": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "committed": {
+              "L23_alfey_povtor": 3.0
+            },
+            "entry_point": {
+              "name": "L2_1_e_L2_2_1",
+              "x": 49,
+              "y": 83,
+              "direction": 5,
+              "source_level": "l2_2_1",
+              "script_name": "tg_exit_L2_1.scr",
+              "target_level": "L2_1"
+            },
+            "invocation_identity": {
+              "level": "l93_4",
+              "target": [
+                103,
+                122
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": true
+          },
+          "view_phrase": null,
+          "closed_kind": "placed_close",
+          "preview_present": true
+        },
+        {
+          "seq": 2,
+          "command": "restart",
+          "after": {
+            "level": "l93_4",
+            "target": [
+              103,
+              122
+            ],
+            "committed": {},
+            "entry_point": null,
+            "invocation_identity": {
+              "level": "l93_4",
+              "target": [
+                103,
+                122
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": false
+          },
+          "view_phrase": 10082,
+          "closed_kind": null,
+          "preview_present": false
+        },
+        {
+          "seq": 3,
+          "command": "dismiss",
+          "after": {
+            "level": "l93_4",
+            "target": [
+              103,
+              122
+            ],
+            "committed": {},
+            "entry_point": null,
+            "invocation_identity": {
+              "level": "l93_4",
+              "target": [
+                103,
+                122
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": false
+          },
+          "view_phrase": null,
+          "closed_kind": null,
+          "preview_present": false
+        },
+        {
+          "seq": 4,
+          "command": "load C:\\re\\zlato2re\\runs\\iteration1922-c203\\canonical\\writer-B.json",
+          "after": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "committed": {
+              "L23_alfey_povtor": 3.0
+            },
+            "entry_point": {
+              "name": "L2_1_e_L2_2_1",
+              "x": 49,
+              "y": 83,
+              "direction": 5,
+              "source_level": "l2_2_1",
+              "script_name": "tg_exit_L2_1.scr",
+              "target_level": "L2_1"
+            },
+            "invocation_identity": {
+              "level": "l93_4",
+              "target": [
+                103,
+                122
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": true
+          },
+          "view_phrase": null,
+          "closed_kind": null,
+          "preview_present": false
+        },
+        {
+          "seq": 5,
+          "command": "open",
+          "after": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "committed": {
+              "L23_alfey_povtor": 3.0
+            },
+            "entry_point": {
+              "name": "L2_1_e_L2_2_1",
+              "x": 49,
+              "y": 83,
+              "direction": 5,
+              "source_level": "l2_2_1",
+              "script_name": "tg_exit_L2_1.scr",
+              "target_level": "L2_1"
+            },
+            "invocation_identity": {
+              "level": "l93_4",
+              "target": [
+                103,
+                122
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": true
+          },
+          "view_phrase": 11654,
+          "closed_kind": null,
+          "preview_present": false
+        },
+        {
+          "seq": 6,
+          "command": "choose 1",
+          "after": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "committed": {
+              "L23_alfey_povtor": 3.0
+            },
+            "entry_point": {
+              "name": "L2_1_e_L2_2_1",
+              "x": 49,
+              "y": 83,
+              "direction": 5,
+              "source_level": "l2_2_1",
+              "script_name": "tg_exit_L2_1.scr",
+              "target_level": "L2_1"
+            },
+            "invocation_identity": {
+              "level": "l93_4",
+              "target": [
+                103,
+                122
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": true
+          },
+          "view_phrase": null,
+          "closed_kind": "placed_close",
+          "preview_present": true
+        },
+        {
+          "seq": 7,
+          "command": "restart",
+          "after": {
+            "level": "l93_4",
+            "target": [
+              103,
+              122
+            ],
+            "committed": {},
+            "entry_point": null,
+            "invocation_identity": {
+              "level": "l93_4",
+              "target": [
+                103,
+                122
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": false
+          },
+          "view_phrase": 10082,
+          "closed_kind": null,
+          "preview_present": false
+        },
+        {
+          "seq": 8,
+          "command": "quit",
+          "after": {
+            "level": "l93_4",
+            "target": [
+              103,
+              122
+            ],
+            "committed": {},
+            "entry_point": null,
+            "invocation_identity": {
+              "level": "l93_4",
+              "target": [
+                103,
+                122
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": false
+          },
+          "view_phrase": 10082,
+          "closed_kind": null,
+          "preview_present": false
+        }
+      ]
+    },
+    "default": {
+      "pid": 7780,
+      "exit": 0,
+      "commands": 3,
+      "spans": 3,
+      "stdout_bytes": 6041,
+      "stdin_bytes": 21,
+      "stderr_bytes": 0,
+      "stream_issues": [],
+      "pins_count": 29,
+      "pins_mismatch": [],
+      "pins_stable": true,
+      "model_key_counts": [
+        26
+      ],
+      "read_refusal_pairs": [],
+      "adjacency_mismatches": [],
+      "event_counts": {
+        "child_startup": 1,
+        "command_boundary": 3,
+        "main_return": 1,
+        "post_run_state": 1,
+        "pre_run_state": 1
+      },
+      "preopen": [
+        {
+          "invocation": {
+            "level": "l93_4",
+            "target": [
+              103,
+              122
+            ],
+            "area_key": "RL_5",
+            "seed": 12345
+          },
+          "checkpoint_path": null,
+          "state_model": {
+            "level": "l93_4",
+            "target": [
+              103,
+              122
+            ],
+            "committed": {},
+            "entry_point": null,
+            "resumed": false,
+            "view": null,
+            "invocation_identity": {
+              "level": "l93_4",
+              "target": [
+                103,
+                122
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "hero_owner_items": null,
+            "party": null
+          }
+        }
+      ],
+      "boundary_summary": [
+        {
+          "seq": 1,
+          "command": "dismiss",
+          "after": {
+            "level": "l93_4",
+            "target": [
+              103,
+              122
+            ],
+            "committed": {},
+            "entry_point": null,
+            "invocation_identity": {
+              "level": "l93_4",
+              "target": [
+                103,
+                122
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": false
+          },
+          "view_phrase": null,
+          "closed_kind": null,
+          "preview_present": false
+        },
+        {
+          "seq": 2,
+          "command": "restart",
+          "after": {
+            "level": "l93_4",
+            "target": [
+              103,
+              122
+            ],
+            "committed": {},
+            "entry_point": null,
+            "invocation_identity": {
+              "level": "l93_4",
+              "target": [
+                103,
+                122
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": false
+          },
+          "view_phrase": 10082,
+          "closed_kind": null,
+          "preview_present": false
+        },
+        {
+          "seq": 3,
+          "command": "quit",
+          "after": {
+            "level": "l93_4",
+            "target": [
+              103,
+              122
+            ],
+            "committed": {},
+            "entry_point": null,
+            "invocation_identity": {
+              "level": "l93_4",
+              "target": [
+                103,
+                122
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": false
+          },
+          "view_phrase": 10082,
+          "closed_kind": null,
+          "preview_present": false
+        }
+      ]
+    },
+    "corrupt": {
+      "pid": 20884,
+      "exit": 2,
+      "commands": 0,
+      "spans": 0,
+      "stdout_bytes": 0,
+      "stdin_bytes": 0,
+      "stderr_bytes": 140,
+      "stream_issues": [],
+      "pins_count": 29,
+      "pins_mismatch": [],
+      "pins_stable": true,
+      "model_key_counts": [],
+      "read_refusal_pairs": [],
+      "adjacency_mismatches": [],
+      "event_counts": {
+        "child_startup": 1,
+        "main_return": 1
+      },
+      "preopen": [],
+      "boundary_summary": []
+    },
+    "retry_before": {
+      "pid": 24792,
+      "exit": 2,
+      "commands": 0,
+      "spans": 0,
+      "stdout_bytes": 0,
+      "stdin_bytes": 0,
+      "stderr_bytes": 71,
+      "stream_issues": [],
+      "pins_count": 29,
+      "pins_mismatch": [],
+      "pins_stable": true,
+      "model_key_counts": [],
+      "read_refusal_pairs": [],
+      "adjacency_mismatches": [],
+      "event_counts": {
+        "child_startup": 1,
+        "main_return": 1
+      },
+      "preopen": [],
+      "boundary_summary": []
+    },
+    "retry_after": {
+      "pid": 22720,
+      "exit": 0,
+      "commands": 2,
+      "spans": 2,
+      "stdout_bytes": 7727,
+      "stdin_bytes": 14,
+      "stderr_bytes": 0,
+      "stream_issues": [],
+      "pins_count": 29,
+      "pins_mismatch": [],
+      "pins_stable": true,
+      "model_key_counts": [
+        26
+      ],
+      "read_refusal_pairs": [],
+      "adjacency_mismatches": [],
+      "event_counts": {
+        "child_startup": 1,
+        "command_boundary": 2,
+        "main_return": 1,
+        "post_run_state": 1,
+        "pre_run_state": 1
+      },
+      "preopen": [
+        {
+          "invocation": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "area_key": "RL_5",
+            "seed": 12345
+          },
+          "checkpoint_path": "C:\\re\\zlato2re\\runs\\iteration1922-c203\\canonical\\retry-B.json",
+          "state_model": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "committed": {
+              "L23_alfey_povtor": 3.0
+            },
+            "entry_point": {
+              "name": "L2_1_e_L2_2_1",
+              "x": 49,
+              "y": 83,
+              "direction": 5,
+              "source_level": "l2_2_1",
+              "script_name": "tg_exit_L2_1.scr",
+              "target_level": "L2_1"
+            },
+            "resumed": true,
+            "view": null,
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "hero_owner_items": null,
+            "party": null
+          }
+        }
+      ],
+      "boundary_summary": [
+        {
+          "seq": 1,
+          "command": "choose 1",
+          "after": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "committed": {
+              "L23_alfey_povtor": 3.0
+            },
+            "entry_point": {
+              "name": "L2_1_e_L2_2_1",
+              "x": 49,
+              "y": 83,
+              "direction": 5,
+              "source_level": "l2_2_1",
+              "script_name": "tg_exit_L2_1.scr",
+              "target_level": "L2_1"
+            },
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": true
+          },
+          "view_phrase": null,
+          "closed_kind": "placed_close",
+          "preview_present": true
+        },
+        {
+          "seq": 2,
+          "command": "quit",
+          "after": {
+            "level": "l2_1",
+            "target": [
+              233,
+              155
+            ],
+            "committed": {
+              "L23_alfey_povtor": 3.0
+            },
+            "entry_point": {
+              "name": "L2_1_e_L2_2_1",
+              "x": 49,
+              "y": 83,
+              "direction": 5,
+              "source_level": "l2_2_1",
+              "script_name": "tg_exit_L2_1.scr",
+              "target_level": "L2_1"
+            },
+            "invocation_identity": {
+              "level": "l2_1",
+              "target": [
+                233,
+                155
+              ],
+              "area_key": "RL_5",
+              "seed": 12345
+            },
+            "resumed": true
+          },
+          "view_phrase": null,
+          "closed_kind": "placed_close",
+          "preview_present": true
+        }
+      ]
+    }
+  },
+  "controls": {
+    "count": 18,
+    "baseline_count": 1,
+    "mutations": 17,
+    "all_actual_failures": [
+      {
+        "name": "baseline_unmodified_copy",
+        "failures": []
+      },
+      {
+        "name": "tamper_implicit_span_offset",
+        "failures": [
+          {
+            "check": "physical_stream_offsets_and_digests_join",
+            "passed": false,
+            "detail": "implicit span gap"
+          }
+        ]
+      },
+      {
+        "name": "tamper_implicit_span_digest",
+        "failures": [
+          {
+            "check": "physical_stream_offsets_and_digests_join",
+            "passed": false,
+            "detail": "implicit span bytes"
+          }
+        ]
+      },
+      {
+        "name": "tamper_implicit_preopen",
+        "failures": [
+          {
+            "check": "implicit_main_adopts_checkpoint_invocation",
+            "passed": false,
+            "detail": "implicit invocation"
+          }
+        ]
+      },
+      {
+        "name": "tamper_implicit_restart",
+        "failures": [
+          {
+            "check": "implicit_main_adopts_checkpoint_invocation",
+            "passed": false,
+            "detail": "implicit restart placement"
+          }
+        ]
+      },
+      {
+        "name": "tamper_implicit_argv",
+        "failures": [
+          {
+            "check": "implicit_main_adopts_checkpoint_invocation",
+            "passed": false,
+            "detail": "implicit main argv"
+          }
+        ]
+      },
+      {
+        "name": "tamper_explicit_preopen",
+        "failures": [
+          {
+            "check": "explicit_context_preserves_prior_invocation",
+            "passed": false,
+            "detail": "explicit invocation"
+          }
+        ]
+      },
+      {
+        "name": "tamper_explicit_load_invocation",
+        "failures": [
+          {
+            "check": "explicit_context_preserves_prior_invocation",
+            "passed": false,
+            "detail": "load rebased invocation"
+          }
+        ]
+      },
+      {
+        "name": "tamper_default_invocation",
+        "failures": [
+          {
+            "check": "plain_startup_remains_default_guardian",
+            "passed": false,
+            "detail": "default invocation"
+          }
+        ]
+      },
+      {
+        "name": "tamper_corrupt_exit",
+        "failures": [
+          {
+            "check": "startup_refusal_and_cross_process_retry",
+            "passed": false,
+            "detail": "retry exit codes"
+          }
+        ]
+      },
+      {
+        "name": "tamper_retry_before_exit",
+        "failures": [
+          {
+            "check": "startup_refusal_and_cross_process_retry",
+            "passed": false,
+            "detail": "retry exit codes"
+          }
+        ]
+      },
+      {
+        "name": "tamper_retry_argv",
+        "failures": [
+          {
+            "check": "startup_refusal_and_cross_process_retry",
+            "passed": false,
+            "detail": "retry argv differs"
+          }
+        ]
+      },
+      {
+        "name": "tamper_document_profile",
+        "failures": [
+          {
+            "check": "strict_scalar_return_document",
+            "passed": false,
+            "detail": "document header"
+          },
+          {
+            "check": "startup_refusal_and_cross_process_retry",
+            "passed": false,
+            "detail": "retry doc differs"
+          },
+          {
+            "check": "document_immutable_across_processes",
+            "passed": false,
+            "detail": "writer document changed"
+          }
+        ]
+      },
+      {
+        "name": "tamper_pin_population",
+        "failures": [
+          {
+            "check": "independent_expected_pin_population",
+            "passed": false,
+            "detail": "implicit pin population"
+          }
+        ]
+      },
+      {
+        "name": "duplicate_writer_index",
+        "failures": [
+          {
+            "check": "artifact_structure_and_digests_are_guarded",
+            "passed": false,
+            "detail": "writer sequences"
+          },
+          {
+            "check": "physical_stream_offsets_and_digests_join",
+            "passed": false,
+            "detail": "prerequisite artifact structure failed"
+          },
+          {
+            "check": "independent_expected_pin_population",
+            "passed": false,
+            "detail": "prerequisite artifact structure failed"
+          },
+          {
+            "check": "strict_scalar_return_document",
+            "passed": false,
+            "detail": "prerequisite artifact structure failed"
+          },
+          {
+            "check": "ordinary_writer_earned_B",
+            "passed": false,
+            "detail": "prerequisite artifact structure failed"
+          },
+          {
+            "check": "implicit_main_adopts_checkpoint_invocation",
+            "passed": false,
+            "detail": "prerequisite artifact structure failed"
+          },
+          {
+            "check": "explicit_context_preserves_prior_invocation",
+            "passed": false,
+            "detail": "prerequisite artifact structure failed"
+          },
+          {
+            "check": "plain_startup_remains_default_guardian",
+            "passed": false,
+            "detail": "prerequisite artifact structure failed"
+          },
+          {
+            "check": "startup_refusal_and_cross_process_retry",
+            "passed": false,
+            "detail": "prerequisite artifact structure failed"
+          },
+          {
+            "check": "document_immutable_across_processes",
+            "passed": false,
+            "detail": "prerequisite artifact structure failed"
+          }
+        ]
+      },
+      {
+        "name": "missing_nested_model_key",
+        "failures": [
+          {
+            "check": "artifact_structure_and_digests_are_guarded",
+            "passed": false,
+            "detail": "implicit b5 after invocation fields"
+          },
+          {
+            "check": "physical_stream_offsets_and_digests_join",
+            "passed": false,
+            "detail": "prerequisite artifact structure failed"
+          },
+          {
+            "check": "independent_expected_pin_population",
+            "passed": false,
+            "detail": "prerequisite artifact structure failed"
+          },
+          {
+            "check": "strict_scalar_return_document",
+            "passed": false,
+            "detail": "prerequisite artifact structure failed"
+          },
+          {
+            "check": "ordinary_writer_earned_B",
+            "passed": false,
+            "detail": "prerequisite artifact structure failed"
+          },
+          {
+            "check": "implicit_main_adopts_checkpoint_invocation",
+            "passed": false,
+            "detail": "prerequisite artifact structure failed"
+          },
+          {
+            "check": "explicit_context_preserves_prior_invocation",
+            "passed": false,
+            "detail": "prerequisite artifact structure failed"
+          },
+          {
+            "check": "plain_startup_remains_default_guardian",
+            "passed": false,
+            "detail": "prerequisite artifact structure failed"
+          },
+          {
+            "check": "startup_refusal_and_cross_process_retry",
+            "passed": false,
+            "detail": "prerequisite artifact structure failed"
+          },
+          {
+            "check": "document_immutable_across_processes",
+            "passed": false,
+            "detail": "prerequisite artifact structure failed"
+          }
+        ]
+      },
+      {
+        "name": "tamper_retry_document",
+        "failures": [
+          {
+            "check": "startup_refusal_and_cross_process_retry",
+            "passed": false,
+            "detail": "retry doc differs"
+          },
+          {
+            "check": "document_immutable_across_processes",
+            "passed": false,
+            "detail": "retry document changed"
+          }
+        ]
+      },
+      {
+        "name": "tamper_writer_discovery",
+        "failures": [
+          {
+            "check": "ordinary_writer_earned_B",
+            "passed": false,
+            "detail": "writer outward discovery"
+          }
+        ]
+      }
+    ],
+    "downstream_exceptions": []
+  },
+  "limitations": [
+    "Verifier streams() checks only six main modes, excluding writer; writer state structures are only sequence-count checked, never validate_state.",
+    "Pre-run state/events/manifests/spans lack full relevant nested type guards; view/preview partial guards improved, not exhaustive. run() returns True for any nonexception value even if passed false; all current check functions return True or raise, so latent not current vacuity.",
+    "validate_state checks files by count+basename suffix, not exact checkpoint pathname; ordered receiver descriptors are recorded and hash lengths checked but not independently reconstructed in retained verifier.",
+    "No successful Load read_payload byte event. Snapshot sources alias receivers. Evaluator row/count state, session/text cache/person lookup contents and every callable remain outside recorded dimensions.",
+    "strict_scalar_return_document checks top-level identity/committed/absence, not full session/evaluation/resource domains; product strict reader remains authoritative.",
+    "controls.add checks exception text only in expected detail; this audit inspected ALL actual lists and found zero downstream exceptions. tamper_writer_discovery cannot prove physical writer stream join because streams() excludes writer."
+  ],
+  "exact_file_maps": {
+    "count": 80,
+    "path_population": "resolved ten configured saves plus exact canonical writer-B.json or retry-B.json per process; old sentinel before writer save14 publication",
+    "mismatches": []
+  },
+  "totals": {
+    "processes": 7,
+    "physical_spans": 40,
+    "adjacency_joins": 35,
+    "read_refusal_pairs": 5
+  },
+  "corrections": [
+    "Canonical report says C203 N1; actual final r1 plan is N3. Preserve canonical report verbatim.",
+    "Artifact named corrupt/PID20884 is MISSING file; retry_before/PID24792 is malformed JSON.",
+    "Writer manifest still declares cycle RE-C202/iteration1921 and child/driver retain C202 names/sentinel. Physical artifacts/launch paths/PID25800/29 current pins/new route and C203 durable start identify the new execution, not those stale copied fields.",
+    "All main choose1 commands are hardcoded but genuinely offered; writer only first P72 ordinal is parsed from actual Choices.",
+    "No read/refusal-equality assertions in retained verifier; reviewer independently joined all FIVE writer pairs and 35 adjacency joins."
+  ]
+}

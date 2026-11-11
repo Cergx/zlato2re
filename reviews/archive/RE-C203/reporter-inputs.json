@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "closed_cycle_reporter_inputs",
+  "cycle_id": "RE-C203",
+  "final_revision": 1,
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "project_complete": false,
+  "iteration_range": [
+    1922,
+    1922
+  ],
+  "archived_plan": "reviews/archive/RE-C203/task-plan-r1.md",
+  "archived_reports": "reviews/archive/RE-C203/iteration-reports.md",
+  "closure": "reviews/archive/RE-C203/closure.json",
+  "review": "reviews/review-RE-C203-r1.md",
+  "reviewer_verification": "reviews/archive/RE-C203/reviewer-verification-r1.json",
+  "selective_evidence": [
+    "evidence/product-iteration-1922.json"
+  ],
+  "corrections_override_evidence_claims": [
+    "Iteration1922 remains COMPLETED; cycle RE-C203 closes PARTIAL, acceptance_met:false, project_complete:false; original1–3 bounded supported,4 incomplete.",
+    "ONE start1922 at1/10, finalr1/N3, final interval1/3; canonical report N1 stale and preserved. Begin20:10:58Z preceded product modifications; prior plan reading is not a late implementation start.",
+    "Actual main implicit PID1776 adopts validated P55 invocation before auto-open, Restart fresh P55 then Load3/entry/play; explicit23560 remains guardian across both Restarts/Load; default7780 guardian.",
+    "corrupt artifact/PID20884 is missing retry-B.json; retry_before/PID24792 is malformed JSON. Both exit2/stdout0; restored NEW input plus identical argv PID22720/exit0 succeeds cross-process, not same-child.",
+    "Writer25800 newly earns deterministic B1278 bytes SHA62e25e95be078aa9b4a00d3526e32961a7dccb8846897a765d96ee6b90534fd1. Writer manifest cycle RE-C202/iteration1921 and C202 labels are stale copied metadata, not new accounting; preserve raw files.",
+    "Independent read-only audit:40 physical spans,29 stable current pins/process,80 exact11-file maps,FIVE whole recorded writer read/refusal pairs and35 adjacency joins match.26 model keys; sources aliases receivers; unobserved evaluator rows/counts, session/text cache/person lookup and every callable remain out of scope.",
+    "ALL18 supplied control results inspected=1 baseline+17 mutations; ZERO downstream exceptions. Genuine nested invocation.seed/sequence guards and view/preview/receiver prerequisites improved. No product/verifier/tests/controls executed by reviewer.",
+    "Original4 remains incomplete: retained verifier excludes physical writer streams and writer validate_state, has no read/refusal/adjacency equality predicates, incomplete pre-run/manifest/span/event/preview nested types and exact checkpoint/resource populations, no direct successful Load payload-consumption events. Reviewer joins do not replace observing regressions.",
+    "All main choose1 values hardcoded but offered; writer first P72 choice parsed, later choose1 hardcoded. Do not claim fully output-parsed choices.",
+    "PORT_ONLY, absent owner/unknown party, not native New Game/saves/world/commerce. Reported10/10 verifier,18/18 controls,184/184 tests supplementary; optimization UNMEASURED.",
+    "C204 NEW joint earned Alfey scalar+Zemfira order return persistence/play integration, not C203/C186 envelope repair or retrospective acceptance."
+  ],
+  "report_requirements": [
+    "Explicitly read AGENTS.md and docs/AUTONOMOUS_RE_CYCLE_WORKFLOW.md. RESULTS_RU only; no delegation/research/product/STATE/plans/status edits.",
+    "ONE unique cycle_result RE-C203 block with fresh parent-supplied recorded_utc sampled at dispatch, not closure time. Normally60–120 Russian words, completeness first.",
+    "CLOSED PARTIAL; ONE COMPLETED1922 preserved at1/10, finalr1/N3, canonical report N1 stale; begin before product changes.",
+    "New actual-main implicit startup adopts validated restored invocation before auto-open. Held P55 close/Restart fresh P55/Load3/entry/continuation works; explicit/default guardian precedence and Load no-rebase preserved. Missing/malformed startup no fallback, repaired identical launch retry cross-process. New writer25800 B1278 bytes.",
+    "Original1–3 bounded supported;4 incomplete despite independent40 physical spans/29 pins/80 exact11-file maps/FIVE pairs/35 adjacency joins and zero downstream supplied-control exceptions. Verifier omits writer streams/state/read-refusal predicates and relevant prerequisites. Copied C202 writer labels stay historical, not accounting.",
+    "PORT_ONLY, no native saves/world/New Game/commerce/ending; optimization UNMEASURED. C204 NEW joint earned Alfey scalar+Zemfira order return persistence/play integration, not an old envelope finalizer. Refer to review for full limits."
+  ],
+  "parent_gates": "Verify bridge and transition, align compact STATE/NEXT, activate NOT revise, then ONE verified reporter and complete unique marker acknowledgement before1923."
+}

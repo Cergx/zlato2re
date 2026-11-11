@@ -110,6 +110,36 @@
       "placed_terminal": "184/184 OK in 517.217s; focused production-main test also covers omitted invocation, full explicit guardian precedence, partial explicit (`--level l2_1` preserves target103,122 and refuses unsupported placement), no-resume default and missing startup refusal."
     }
   },
+  "factual_corrections": [
+    {
+      "kind": "scope_correction",
+      "field": "artifacts.verifier",
+      "as_recorded": "verifier10/10 and controls18/18 complete criterion4",
+      "actual": "Criterion4 remains PARTIAL. streams() checks only the six main modes and excludes the writer; structure validates the writer sequence count but never validate_state on writer snapshots. Writer-source discovery text can be edited independently of physical writer stdout, so tamper_writer_discovery does not prove writer physical attribution. There is no read/refusal-equality or adjacency-equality predicate. Pre-run snapshots, manifests/spans/events and preview rows lack full nested gates; file paths pass by count+basename; document session/evaluation/resource domains are incomplete; receiver ordered descriptors are not reconstructed joins; successful Loads have no read_payload byte events. run() accepts any non-exception return even if a check records passed:false (latent, not current). controls.add scans only the expected detail for exceptions.",
+      "reason": "C203 r1 review criterion4."
+    },
+    {
+      "kind": "label_correction",
+      "field": "writer run provenance",
+      "as_recorded": "writer driver/manifest C203 provenance",
+      "actual": "The copied writer driver/manifest still labels cycle RE-C202/iteration1921 and uses C202 environment/sentinel names. New C203 directory/launch identities/PID25800, current 29-pin maps, physical route and durable accounting establish the new run; those copied fields do not.",
+      "reason": "C203 r1 review corrections."
+    },
+    {
+      "kind": "naming_correction",
+      "field": "startup refusal",
+      "as_recorded": "corrupt PID20884 / retry_before PID24792",
+      "actual": "PID20884 is a MISSING retry-B.json refusal; PID24792 is a malformed-JSON refusal. Both exit2/stdout0/no page; PID22720 after restoring the new input and identical argv succeeds.",
+      "reason": "C203 r1 review criterion3."
+    },
+    {
+      "kind": "report_correction",
+      "field": "iteration-report budget",
+      "as_recorded": "N1",
+      "actual": "Final archived r1 plan budget is N3; preserve canonical report bytes and correct narration separately.",
+      "reason": "C203 r1 archived plan."
+    }
+  ],
   "self_corrections": [
     "The durable begin was recorded at 2026-11-11T20:10:58Z before implementation; the plan was read before that begin, but no product source was modified before it.",
     "The production-main observer wraps PlacedTerminalSession.run to record state immediately before auto-open and forwards actual main argv/results unchanged; it does not reconstruct the session or call resume itself.",
