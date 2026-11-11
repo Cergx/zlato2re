@@ -1,3 +1,19 @@
+# Autonomous RE global plan (2026-11-11 — RE-C193 r5 review; same-cycle r6 staged)
+
+**revise_approach; acceptance_met:false; cycle_closed:false; project_complete:false.** All six COMPLETED starts/reports1903–1908 preserved verbatim; baseline1902, cycle6/10/four ceiling starts available. R6/G5/N3 review_baseline1908, next1909/review by1911 after verified revision. Same original outcome/four acceptance groups; no reset/close/reporter/renaming/filler.
+
+Independent1908 audit: main25592/exit0/27 commands/28 boundaries; all8 children exit0/empty stderr. Both saved/live directions before Load, repeated bodies/schema3/Load5175→8036 supported. All13 main/seven auxiliary pairs equal31 fields/13 IDs/14 source descriptors/49 raw files. Final49 files/current44 pins match, verifier688c20e8…. Canonical/baseline_copy byte-identical across59 files and equal both retained mutation maps. Nine retained controls/ten mutations agree with their recorded named failures.
+
+Accepted r5 fixes: independent logical root/supplied-storage child-artifact routing, discriminating copied-owner alteration and manifest redirection control; all8 initial/final context/PID/target/area joins; owner late-member history in immediate pairs; scoped SetCursorPos-only qualification. Do not retain r4 canonical-fallback finding. Full raw command span contains only refusal, exact restoration precedes raise and IDENTICAL retry/control match. No product defect or added gameplay1908.
+
+Original groups1/3 supported at exercised scope;2 bounded supported/4 PARTIAL. Validator checks10 save KEYS but only slot1 bytes/SHA, ignores raw save path/norm_path and member pak/member fields, and omits constructor initial→final content joins. Source descriptors derive historical read digests, not live Pak.data/lookup content, duplicate historical save maps and pick shared-census P551 for other contexts. All raw initial members/save records really agree initially/finally; reviewer comparisons are not retained verifier coverage or current-buffer observation. Owner consumes only phrase/tech_names SDB; no fabricated extra SDB dependency.
+
+R6: first complete finite retained-data path/content joins/exact child population and a named same-count control. Then passively describe current buffers/relevant lookup or parsed source inputs, distinguish context-specific dialogue and demonstrate observer sensitivity independently of disk/history. Finalize instrumentation before ONE existing joined held lifecycle. No1065-resource census/new feature/framework/broad suite/desktop/security campaign or isolated hash/count/acquisition iteration. Repeated bottleneck is selected-count/hash validation and history-as-current-content, not missing product behavior. Default explicitly qualifies1908 overclaims, preserving canonical reports. C192/all prior verdicts frozen; optimization UNMEASURED.
+
+Review reviews/review-RE-C193-r5.md; verbatim r5 preimages/audit/disposition/preservation under reviews/archive/RE-C193/; recovery/ready reviews/transitions/RE-C193-r5-to-r6{.pre-revision,}.json. Parent verifies bridge, verify-revision, compacts STATE/NEXT and applies revise, NOT activate. STATE/status/RESULTS_RU/LOOP/product/evidence unchanged by strategist. Desktop terminal pause/mode/STOP/owner/roles unchanged. UA-C023-ATTACH optional/deferred; UA-OMO-VERSION fulfilled. Сейчас помощь пользователя не требуется.
+
+---
+
 # Autonomous RE global plan (2026-11-11 — RE-C193 r4 review; same-cycle r5 staged)
 
 **revise_approach; acceptance_met:false; cycle_closed:false; project_complete:false.** All five COMPLETED starts/reports1903–1907 preserved verbatim; original baseline1902, cycle5/10/five ceiling starts available. R5/G5/N3 review_baseline1907, next1908/review by1910 after verified revision. Same original outcome/four acceptance groups; no reset/close/reporter/renaming/filler.

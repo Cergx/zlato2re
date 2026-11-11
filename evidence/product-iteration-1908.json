@@ -149,11 +149,13 @@
     "Proved that modifying an auxiliary child artifact only in a copy (proof-owner-schema3.jsonl) causes verify.py to reject the altered copy specifically for that child artifact while canonical files remain intact, proving canonical fallback cannot mask copied changes.",
     "Implemented comprehensive initial AND final consumption validation across all 8 children (main, owner-schema3, and all 6 refusals) against independent context, 10 save slots, initial 1065 members containing level-specific SEF, dialogsphrases.sdb, and tech_names.sdb, decoded phrases, evaluation digest, initial session values, and final members including the 5 owner late reads, resolving R4 Finding 4.",
     "Added lazy_members_sha256 to boundary sources(session) capturing relevant lazy member content directly into boundary source snapshots, verifying identical state/sources across owner boundaries 9-10 and main boundaries, resolving R4 Finding 2.",
-    "Strictly qualified desktop evidence to its verified scope: Python user32.SetCursorPos hook and SetCursorPos_control_identity control call (0 desktop calls); no claim of seven C163 bindings or OS-wide abstention, resolving R4 Finding 5."
+    "Strictly qualified desktop evidence to its verified scope: Python user32.SetCursorPos hook and SetCursorPos_control_identity control call (0 desktop calls); no claim of seven C163 bindings or OS-wide abstention, resolving R4 Finding 5.",
+    "FACTUAL QUALIFICATION appended after the C193 r5 review: copied-artifact routing, all-eight event visitation/context, lazy history and scoped desktop evidence are supported, but the validation still checks only save slot1 bytes/SHA and ignores recorded save/member raw paths and pak/member fields; initial member contents are not joined into final records; source descriptors derive from historical CONSUMED_READS and a shared P551 census rather than current live Pak buffers, so live receiver changes and current-context dialogue can go unobserved. 'Complete per-child consumption/all r4 findings resolved' is overbroad."
   ],
   "limits": [
     "PORT_ONLY calculated placed dialogue and checkpoint inspection; no native Journal, save writer, or world restore is claimed.",
-    "Desktop remains terminally paused; the retained proof covers only the scoped Python user32.SetCursorPos hook and control identity call; no OS-wide abstention or seven-binding C163 claim is made."
+    "Desktop remains terminally paused; the retained proof covers only the scoped Python user32.SetCursorPos hook and control identity call; no OS-wide abstention or seven-binding C163 claim is made.",
+    "The C193 r5 review keeps group4 PARTIAL: save keys other than slot1 lack byte/SHA and raw path joins; initial member contents are not joined to final; source descriptors are read-history/shared-census proxies, not live-buffer measurements. This evidence does not claim all four criteria are met."
   ],
   "desktop_required": false
 }

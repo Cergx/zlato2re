@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C193",
+  "revision": 5,
+  "next_revision": 6,
+  "status": "superseded_revision",
+  "cycle_closed": false,
+  "cycle_remains_open": true,
+  "decision": "revise_approach",
+  "recorded_utc": "2026-11-11T08:43:19.986051+00:00",
+  "acceptance_met": false,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C193-r5.md",
+  "review_sha256": "43d605ddfabdabbe20db381a2ef1db6a571b2defb5842ac79cbf22980423ffe9",
+  "preserved_iterations": [
+    1903,
+    1904,
+    1905,
+    1906,
+    1907,
+    1908
+  ],
+  "iteration_range": [
+    1903,
+    1908
+  ],
+  "outcomes": {
+    "1903": "completed",
+    "1904": "completed",
+    "1905": "completed",
+    "1906": "completed",
+    "1907": "completed",
+    "1908": "completed"
+  },
+  "cycle_started_iterations": 6,
+  "cycle_hard_max": 10,
+  "remaining_ceiling_starts": 4,
+  "baseline_iteration": 1902,
+  "next_review_baseline": 1908,
+  "next_review_budget": 3,
+  "next_iteration": 1909,
+  "review_after_iteration": 1911,
+  "report_reset": false,
+  "reporter_required": false,
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C193/task-plan-r5.md",
+      "sha256": "7757270cb6afcfe60347dca55fef36fc270c093e2ff2059406c5250dbfac9aee"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C193/iteration-reports-before-r6.md",
+      "sha256": "f2f06132b30b9bdb871d65cd03a4c31e44ff02ca8cdd6db88db5bb00748adc0c"
+    }
+  ],
+  "summary": "Artifact routing, context joins and lazy read-history capture fixed; original full live-source conservation and independent raw path/content consumption joins remain incomplete. Same outcome, criteria and six starts preserved."
+}

@@ -1,0 +1,1018 @@
+{
+  "schema": 1,
+  "recorded_utc": "2026-11-11T08:39:47.150779+00:00",
+  "method": "Read-only raw JSON/stream comparisons, current file hashing and source inspection. No verifier, child, mutation, product, tests/build, desktop or git executed.",
+  "main_pid": 25592,
+  "baseline_files": 59,
+  "baseline_byte_identical": true,
+  "canonical_matches_before_after_maps": true,
+  "pairs": [
+    {
+      "child": "main",
+      "left": 0,
+      "right": 1,
+      "commands": [
+        "checkpoint-info",
+        "dismiss"
+      ],
+      "equal": true,
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 14,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "left": 2,
+      "right": 3,
+      "commands": [
+        "checkpoint-info",
+        "quest-requests"
+      ],
+      "equal": true,
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 14,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "left": 3,
+      "right": 4,
+      "commands": [
+        "quest-requests",
+        "save C:\\re\\zlato2re\\runs\\iteration1908-c193\\canonical\\checkpoints\\p551-A.json"
+      ],
+      "equal": true,
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 14,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "left": 10,
+      "right": 11,
+      "commands": [
+        "checkpoint-info",
+        "checkpoint-info"
+      ],
+      "equal": true,
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 14,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "left": 11,
+      "right": 12,
+      "commands": [
+        "checkpoint-info",
+        "checkpoint-info"
+      ],
+      "equal": true,
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 14,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "left": 12,
+      "right": 13,
+      "commands": [
+        "checkpoint-info",
+        "quest-requests"
+      ],
+      "equal": true,
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 14,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "left": 13,
+      "right": 14,
+      "commands": [
+        "quest-requests",
+        "checkpoint-info extra"
+      ],
+      "equal": true,
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 14,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "left": 14,
+      "right": 15,
+      "commands": [
+        "checkpoint-info extra",
+        "save C:\\re\\zlato2re\\runs\\iteration1908-c193\\canonical\\checkpoints\\p551-B.json"
+      ],
+      "equal": true,
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 14,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "left": 18,
+      "right": 19,
+      "commands": [
+        "checkpoint-info",
+        "checkpoint-info"
+      ],
+      "equal": true,
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 14,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "left": 19,
+      "right": 20,
+      "commands": [
+        "checkpoint-info",
+        "quest-requests"
+      ],
+      "equal": true,
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 14,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "left": 20,
+      "right": 21,
+      "commands": [
+        "quest-requests",
+        "load C:\\re\\zlato2re\\runs\\iteration1908-c193\\canonical\\checkpoints\\p551-B.json"
+      ],
+      "equal": true,
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 14,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "left": 24,
+      "right": 25,
+      "commands": [
+        "quest-requests",
+        "checkpoint-info"
+      ],
+      "equal": true,
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 14,
+        "files": 49
+      }
+    },
+    {
+      "child": "main",
+      "left": 25,
+      "right": 26,
+      "commands": [
+        "checkpoint-info",
+        "quit"
+      ],
+      "equal": true,
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 14,
+        "files": 49
+      }
+    },
+    {
+      "child": "owner-schema3",
+      "left": 9,
+      "right": 10,
+      "commands": [
+        "checkpoint-info",
+        "quit"
+      ],
+      "equal": true,
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 14,
+        "files": 49
+      }
+    },
+    {
+      "child": "missing",
+      "left": 1,
+      "right": 2,
+      "commands": [
+        "checkpoint-info",
+        "quit"
+      ],
+      "equal": true,
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 14,
+        "files": 49
+      }
+    },
+    {
+      "child": "corrupt",
+      "left": 1,
+      "right": 2,
+      "commands": [
+        "checkpoint-info",
+        "quit"
+      ],
+      "equal": true,
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 14,
+        "files": 49
+      }
+    },
+    {
+      "child": "foreign",
+      "left": 1,
+      "right": 2,
+      "commands": [
+        "checkpoint-info",
+        "quit"
+      ],
+      "equal": true,
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 14,
+        "files": 49
+      }
+    },
+    {
+      "child": "unsupported-schema3",
+      "left": 1,
+      "right": 2,
+      "commands": [
+        "checkpoint-info",
+        "quit"
+      ],
+      "equal": true,
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 14,
+        "files": 49
+      }
+    },
+    {
+      "child": "wrong-context-l2-1",
+      "left": 1,
+      "right": 2,
+      "commands": [
+        "checkpoint-info",
+        "quit"
+      ],
+      "equal": true,
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 14,
+        "files": 49
+      }
+    },
+    {
+      "child": "wrong-context-l93-4",
+      "left": 1,
+      "right": 2,
+      "commands": [
+        "checkpoint-info",
+        "quit"
+      ],
+      "equal": true,
+      "counts": {
+        "model": 31,
+        "receivers": 13,
+        "sources": 14,
+        "files": 49
+      }
+    }
+  ],
+  "children": [
+    {
+      "name": "main",
+      "pid": 25592,
+      "exit": 0,
+      "stderr_empty": true,
+      "argv_matches": true,
+      "cwd_matches": true,
+      "resolver": {
+        "ZLATO2RE_AUTHORITATIVE_ZLATO2": null,
+        "ZLATO2RE_HOST_CONFIG": null,
+        "ZLATO2RE_PAK_DATA_DIR": null
+      },
+      "initial_members": 1065,
+      "final_members": 1066,
+      "all_initial_members_retained_equal": true,
+      "late_members": [
+        "scripts\\persons\\l10.p551_debted_woman.scr"
+      ],
+      "both_save_records_equal": true
+    },
+    {
+      "name": "owner-schema3",
+      "pid": 7236,
+      "exit": 0,
+      "stderr_empty": true,
+      "argv_matches": true,
+      "cwd_matches": true,
+      "resolver": {
+        "ZLATO2RE_AUTHORITATIVE_ZLATO2": null,
+        "ZLATO2RE_HOST_CONFIG": null,
+        "ZLATO2RE_PAK_DATA_DIR": null
+      },
+      "initial_members": 1065,
+      "final_members": 1070,
+      "all_initial_members_retained_equal": true,
+      "late_members": [
+        "items\\data\\532.itm",
+        "items\\data\\812.itm",
+        "levels\\lvl\\l10_1.lvl",
+        "scripts\\inventory\\hero_items.inv",
+        "scripts\\persons\\l10.p540_turbernian_commander.scr"
+      ],
+      "both_save_records_equal": true
+    },
+    {
+      "name": "missing",
+      "pid": 24816,
+      "exit": 0,
+      "stderr_empty": true,
+      "argv_matches": true,
+      "cwd_matches": true,
+      "resolver": {
+        "ZLATO2RE_AUTHORITATIVE_ZLATO2": null,
+        "ZLATO2RE_HOST_CONFIG": null,
+        "ZLATO2RE_PAK_DATA_DIR": null
+      },
+      "initial_members": 1065,
+      "final_members": 1066,
+      "all_initial_members_retained_equal": true,
+      "late_members": [
+        "scripts\\persons\\l10.p551_debted_woman.scr"
+      ],
+      "both_save_records_equal": true
+    },
+    {
+      "name": "corrupt",
+      "pid": 10764,
+      "exit": 0,
+      "stderr_empty": true,
+      "argv_matches": true,
+      "cwd_matches": true,
+      "resolver": {
+        "ZLATO2RE_AUTHORITATIVE_ZLATO2": null,
+        "ZLATO2RE_HOST_CONFIG": null,
+        "ZLATO2RE_PAK_DATA_DIR": null
+      },
+      "initial_members": 1065,
+      "final_members": 1066,
+      "all_initial_members_retained_equal": true,
+      "late_members": [
+        "scripts\\persons\\l10.p551_debted_woman.scr"
+      ],
+      "both_save_records_equal": true
+    },
+    {
+      "name": "foreign",
+      "pid": 24548,
+      "exit": 0,
+      "stderr_empty": true,
+      "argv_matches": true,
+      "cwd_matches": true,
+      "resolver": {
+        "ZLATO2RE_AUTHORITATIVE_ZLATO2": null,
+        "ZLATO2RE_HOST_CONFIG": null,
+        "ZLATO2RE_PAK_DATA_DIR": null
+      },
+      "initial_members": 1065,
+      "final_members": 1066,
+      "all_initial_members_retained_equal": true,
+      "late_members": [
+        "scripts\\persons\\l10.p551_debted_woman.scr"
+      ],
+      "both_save_records_equal": true
+    },
+    {
+      "name": "unsupported-schema3",
+      "pid": 3980,
+      "exit": 0,
+      "stderr_empty": true,
+      "argv_matches": true,
+      "cwd_matches": true,
+      "resolver": {
+        "ZLATO2RE_AUTHORITATIVE_ZLATO2": null,
+        "ZLATO2RE_HOST_CONFIG": null,
+        "ZLATO2RE_PAK_DATA_DIR": null
+      },
+      "initial_members": 1065,
+      "final_members": 1066,
+      "all_initial_members_retained_equal": true,
+      "late_members": [
+        "scripts\\persons\\l10.p551_debted_woman.scr"
+      ],
+      "both_save_records_equal": true
+    },
+    {
+      "name": "wrong-context-l2-1",
+      "pid": 8368,
+      "exit": 0,
+      "stderr_empty": true,
+      "argv_matches": true,
+      "cwd_matches": true,
+      "resolver": {
+        "ZLATO2RE_AUTHORITATIVE_ZLATO2": null,
+        "ZLATO2RE_HOST_CONFIG": null,
+        "ZLATO2RE_PAK_DATA_DIR": null
+      },
+      "initial_members": 1065,
+      "final_members": 1066,
+      "all_initial_members_retained_equal": true,
+      "late_members": [
+        "scripts\\persons\\l2_1.p55_korchma_trader1.scr"
+      ],
+      "both_save_records_equal": true
+    },
+    {
+      "name": "wrong-context-l93-4",
+      "pid": 9932,
+      "exit": 0,
+      "stderr_empty": true,
+      "argv_matches": true,
+      "cwd_matches": true,
+      "resolver": {
+        "ZLATO2RE_AUTHORITATIVE_ZLATO2": null,
+        "ZLATO2RE_HOST_CONFIG": null,
+        "ZLATO2RE_PAK_DATA_DIR": null
+      },
+      "initial_members": 1065,
+      "final_members": 1066,
+      "all_initial_members_retained_equal": true,
+      "late_members": [
+        "scripts\\persons\\l93_2.p292_chernobogs_guardian2.scr"
+      ],
+      "both_save_records_equal": true
+    }
+  ],
+  "pin_mismatches": [],
+  "current_file_mismatches": [],
+  "controls": [
+    {
+      "name": "altered_child_artifact_rejects_without_canonical_fallback",
+      "summary_matches_failed": true,
+      "failures": [
+        {
+          "check": "child_consumed_inputs_tied_to_independent_expectations",
+          "passed": false,
+          "detail": "level mismatch: child owner-schema3 init level='corrupted_level' expected='l10_1'"
+        }
+      ]
+    },
+    {
+      "name": "manifest_redirection_rejection",
+      "summary_matches_failed": true,
+      "failures": [
+        {
+          "check": "manifest_artifact_is_valid_json_mapping",
+          "passed": false,
+          "detail": "evidence_root redirection: manifest evidence_root 'C:\\\\redirected\\\\storage\\\\root' differs from bound recorded root 'C:\\\\re\\\\zlato2re\\\\runs\\\\iteration1908-c193\\\\canonical'"
+        }
+      ]
+    },
+    {
+      "name": "missing_artifact",
+      "summary_matches_failed": true,
+      "failures": [
+        {
+          "check": "manifest_artifact_is_valid_json_mapping",
+          "passed": false,
+          "detail": "manifest: file missing: C:\\re\\zlato2re\\runs\\iteration1908-c193\\structural_controls\\missing_artifact\\manifest.json"
+        },
+        {
+          "check": "manifest_resources_and_checkpoints_are_valid_nested_containers",
+          "passed": false,
+          "detail": "manifest nested: manifest not loaded"
+        },
+        {
+          "check": "the_final_verifier_is_pinned_before_the_children",
+          "passed": false,
+          "detail": "verifier pin: manifest not available"
+        },
+        {
+          "check": "every_boundary_matches_independent_file_expectation",
+          "passed": false,
+          "detail": "independent files: manifest not available"
+        },
+        {
+          "check": "named_predicate_evaluates_true_without_false_return",
+          "passed": false,
+          "detail": "named predicate: missing or invalid predicate_integrity in manifest"
+        },
+        {
+          "check": "per_child_startup_effective_resolver_and_desktop_controls_are_verified",
+          "passed": false,
+          "detail": "child startup: manifest not available"
+        },
+        {
+          "check": "child_consumed_inputs_tied_to_independent_expectations",
+          "passed": false,
+          "detail": "children: missing key 'main'"
+        },
+        {
+          "check": "the_held_main_route_is_contiguous_in_one_child",
+          "passed": false,
+          "detail": "child_pid: expected int, got NoneType"
+        },
+        {
+          "check": "schema9_A_and_B_documents_are_produced_in_band_with_distinct_saved_state",
+          "passed": false,
+          "detail": "A: missing key 'document'"
+        },
+        {
+          "check": "cross_state_saved_A_while_live_B_reports_saved_not_live_and_repeats_identically",
+          "passed": false,
+          "detail": "KeyError: 'path'"
+        },
+        {
+          "check": "cross_state_saved_B_while_live_A_before_load_reports_saved_not_live_and_repeats_identically",
+          "passed": false,
+          "detail": "KeyError: 'path'"
+        },
+        {
+          "check": "held_ordinary_cli_load_B_open_5175_8036_quest_requests_quit_succeeds_without_duplication_or_autosave",
+          "passed": false,
+          "detail": "KeyError: 'path'"
+        },
+        {
+          "check": "active_page_no_path_extra_arg_missing_corrupt_foreign_unsupported_and_wrong_context_refuse_by_name",
+          "passed": false,
+          "detail": "children.refusals: expected list, got NoneType"
+        },
+        {
+          "check": "every_inspection_and_refusal_boundary_pair_is_state_receiver_source_and_file_identical",
+          "passed": false,
+          "detail": "children: missing key 'owner_schema3'"
+        },
+        {
+          "check": "A_B_bytes_and_every_pinned_input_are_unchanged_by_inspection",
+          "passed": false,
+          "detail": "manifest: missing key 'pins_before'"
+        },
+        {
+          "check": "schema3_owner_checkpoint_info_is_preserved",
+          "passed": false,
+          "detail": "owner_s3: missing key 'document'"
+        },
+        {
+          "check": "all_retained_outputs_join_the_main_child_identity",
+          "passed": false,
+          "detail": "output pid: row={'event': 'quest_requests_output', 'output': 'Quest requests (PORT_ONLY carried authored requests; NOT a native Journal, active/completed quest state or a saved checkpoint):\\n  requests: 0 (empty carried ledger)\\n  no authored quest/stage requests are carried by this session.\\n  read-only carried ledger: no page evaluation, request execution, deduplication, reordering, admission/path/resumed/page change or file write.\\n', 'pid': 25592, 'sha256': '667e394bd3ef728025473ce784a69d0211a5f25c8d719d81c9ed081e65d39bd3'} expected=None"
+        }
+      ]
+    },
+    {
+      "name": "wrong_root_container",
+      "summary_matches_failed": true,
+      "failures": [
+        {
+          "check": "manifest_artifact_is_valid_json_mapping",
+          "passed": false,
+          "detail": "manifest: expected dict, got list"
+        },
+        {
+          "check": "manifest_resources_and_checkpoints_are_valid_nested_containers",
+          "passed": false,
+          "detail": "manifest nested: manifest not loaded"
+        },
+        {
+          "check": "the_final_verifier_is_pinned_before_the_children",
+          "passed": false,
+          "detail": "verifier pin: manifest not available"
+        },
+        {
+          "check": "every_boundary_matches_independent_file_expectation",
+          "passed": false,
+          "detail": "independent files: manifest not available"
+        },
+        {
+          "check": "named_predicate_evaluates_true_without_false_return",
+          "passed": false,
+          "detail": "named predicate: missing or invalid predicate_integrity in manifest"
+        },
+        {
+          "check": "per_child_startup_effective_resolver_and_desktop_controls_are_verified",
+          "passed": false,
+          "detail": "child startup: manifest not available"
+        },
+        {
+          "check": "child_consumed_inputs_tied_to_independent_expectations",
+          "passed": false,
+          "detail": "children: missing key 'main'"
+        },
+        {
+          "check": "the_held_main_route_is_contiguous_in_one_child",
+          "passed": false,
+          "detail": "child_pid: expected int, got NoneType"
+        },
+        {
+          "check": "schema9_A_and_B_documents_are_produced_in_band_with_distinct_saved_state",
+          "passed": false,
+          "detail": "A: missing key 'document'"
+        },
+        {
+          "check": "cross_state_saved_A_while_live_B_reports_saved_not_live_and_repeats_identically",
+          "passed": false,
+          "detail": "KeyError: 'path'"
+        },
+        {
+          "check": "cross_state_saved_B_while_live_A_before_load_reports_saved_not_live_and_repeats_identically",
+          "passed": false,
+          "detail": "KeyError: 'path'"
+        },
+        {
+          "check": "held_ordinary_cli_load_B_open_5175_8036_quest_requests_quit_succeeds_without_duplication_or_autosave",
+          "passed": false,
+          "detail": "KeyError: 'path'"
+        },
+        {
+          "check": "active_page_no_path_extra_arg_missing_corrupt_foreign_unsupported_and_wrong_context_refuse_by_name",
+          "passed": false,
+          "detail": "children.refusals: expected list, got NoneType"
+        },
+        {
+          "check": "every_inspection_and_refusal_boundary_pair_is_state_receiver_source_and_file_identical",
+          "passed": false,
+          "detail": "children: missing key 'owner_schema3'"
+        },
+        {
+          "check": "A_B_bytes_and_every_pinned_input_are_unchanged_by_inspection",
+          "passed": false,
+          "detail": "manifest: missing key 'pins_before'"
+        },
+        {
+          "check": "schema3_owner_checkpoint_info_is_preserved",
+          "passed": false,
+          "detail": "owner_s3: missing key 'document'"
+        },
+        {
+          "check": "all_retained_outputs_join_the_main_child_identity",
+          "passed": false,
+          "detail": "output pid: row={'event': 'quest_requests_output', 'output': 'Quest requests (PORT_ONLY carried authored requests; NOT a native Journal, active/completed quest state or a saved checkpoint):\\n  requests: 0 (empty carried ledger)\\n  no authored quest/stage requests are carried by this session.\\n  read-only carried ledger: no page evaluation, request execution, deduplication, reordering, admission/path/resumed/page change or file write.\\n', 'pid': 25592, 'sha256': '667e394bd3ef728025473ce784a69d0211a5f25c8d719d81c9ed081e65d39bd3'} expected=None"
+        }
+      ]
+    },
+    {
+      "name": "wrong_nested_container",
+      "summary_matches_failed": true,
+      "failures": [
+        {
+          "check": "manifest_resources_and_checkpoints_are_valid_nested_containers",
+          "passed": false,
+          "detail": "manifest.checkpoints: expected dict, got list"
+        },
+        {
+          "check": "per_child_startup_effective_resolver_and_desktop_controls_are_verified",
+          "passed": false,
+          "detail": "children: missing key 'main'"
+        },
+        {
+          "check": "child_consumed_inputs_tied_to_independent_expectations",
+          "passed": false,
+          "detail": "children: missing key 'main'"
+        },
+        {
+          "check": "schema9_A_and_B_documents_are_produced_in_band_with_distinct_saved_state",
+          "passed": false,
+          "detail": "A: missing key 'document'"
+        },
+        {
+          "check": "cross_state_saved_A_while_live_B_reports_saved_not_live_and_repeats_identically",
+          "passed": false,
+          "detail": "KeyError: 'path'"
+        },
+        {
+          "check": "cross_state_saved_B_while_live_A_before_load_reports_saved_not_live_and_repeats_identically",
+          "passed": false,
+          "detail": "KeyError: 'path'"
+        },
+        {
+          "check": "held_ordinary_cli_load_B_open_5175_8036_quest_requests_quit_succeeds_without_duplication_or_autosave",
+          "passed": false,
+          "detail": "KeyError: 'path'"
+        },
+        {
+          "check": "active_page_no_path_extra_arg_missing_corrupt_foreign_unsupported_and_wrong_context_refuse_by_name",
+          "passed": false,
+          "detail": "children.refusals: expected list, got NoneType"
+        },
+        {
+          "check": "every_inspection_and_refusal_boundary_pair_is_state_receiver_source_and_file_identical",
+          "passed": false,
+          "detail": "children: missing key 'owner_schema3'"
+        },
+        {
+          "check": "schema3_owner_checkpoint_info_is_preserved",
+          "passed": false,
+          "detail": "owner_s3: missing key 'document'"
+        }
+      ]
+    },
+    {
+      "name": "wrong_nested_model_shape",
+      "summary_matches_failed": true,
+      "failures": [
+        {
+          "check": "boundary_rows_and_nested_model_receiver_shapes_are_valid",
+          "passed": false,
+          "detail": "preamble boundary 0: boundary 0 model keys mismatch: missing ['committed'] extra []"
+        },
+        {
+          "check": "active_page_no_path_extra_arg_missing_corrupt_foreign_unsupported_and_wrong_context_refuse_by_name",
+          "passed": false,
+          "detail": "active page refusal: boundary 0 model keys mismatch: missing ['committed'] extra []"
+        },
+        {
+          "check": "every_inspection_and_refusal_boundary_pair_is_state_receiver_source_and_file_identical",
+          "passed": false,
+          "detail": "main pair (0, 1): boundary 0 model keys mismatch: missing ['committed'] extra []"
+        }
+      ]
+    },
+    {
+      "name": "missing_consumed_successor",
+      "summary_matches_failed": true,
+      "failures": [
+        {
+          "check": "consumed_successor_is_verified_across_all_boundaries",
+          "passed": false,
+          "detail": "consumed_successor_at_boundary_10: missing successor row: expected boundary 11, found boundary 12"
+        },
+        {
+          "check": "the_held_main_route_is_contiguous_in_one_child",
+          "passed": false,
+          "detail": "route continuity: got 27 boundaries for 27 script lines"
+        },
+        {
+          "check": "held_ordinary_cli_load_B_open_5175_8036_quest_requests_quit_succeeds_without_duplication_or_autosave",
+          "passed": false,
+          "detail": "page_open.view: expected dict, got NoneType"
+        },
+        {
+          "check": "active_page_no_path_extra_arg_missing_corrupt_foreign_unsupported_and_wrong_context_refuse_by_name",
+          "passed": false,
+          "detail": "b14 command: command='save C:\\\\re\\\\zlato2re\\\\runs\\\\iteration1908-c193\\\\canonical\\\\checkpoints\\\\p551-B.json'"
+        },
+        {
+          "check": "every_inspection_and_refusal_boundary_pair_is_state_receiver_source_and_file_identical",
+          "passed": false,
+          "detail": "main pair (14, 15): model 'checkpoint_path' differs between 14 and 15: 'C:\\\\re\\\\zlato2re\\\\runs\\\\iteration1908-c193\\\\canonical\\\\checkpoints\\\\p551-A.json' vs 'C:\\\\re\\\\zlato2re\\\\runs\\\\iteration1908-c193\\\\canonical\\\\checkpoints\\\\p551-B.json'"
+        }
+      ]
+    },
+    {
+      "name": "same_cardinality_wrong_path",
+      "summary_matches_failed": true,
+      "failures": [
+        {
+          "check": "every_boundary_matches_independent_file_expectation",
+          "passed": false,
+          "detail": "watched vs independent expected: missing ['c:\\\\re\\\\zlato2game\\\\saves\\\\slot1.sav'] extra ['c:\\\\re\\\\zlato2game\\\\saves\\\\slot99.sav']"
+        },
+        {
+          "check": "consumed_slot1_sav_is_verified_in_every_immediate_boundary_pair",
+          "passed": false,
+          "detail": "slot1 at boundary 0: expected dict, got NoneType"
+        },
+        {
+          "check": "every_inspection_and_refusal_boundary_pair_is_state_receiver_source_and_file_identical",
+          "passed": false,
+          "detail": "main pair (0, 1): boundary 0 files mismatch: missing ['c:\\\\re\\\\zlato2game\\\\saves\\\\slot1.sav'] extra ['c:\\\\re\\\\zlato2game\\\\saves\\\\slot99.sav']"
+        }
+      ]
+    },
+    {
+      "name": "false_return_propagation",
+      "summary_matches_failed": true,
+      "failures": [
+        {
+          "check": "named_predicate_evaluates_true_without_false_return",
+          "passed": false,
+          "detail": "the predicate returned False"
+        }
+      ]
+    }
+  ],
+  "mutations": [
+    {
+      "name": "saved_live_conflation_A_while_live_B",
+      "summary_matches_failed": true,
+      "failures": [
+        {
+          "check": "cross_state_saved_A_while_live_B_reports_saved_not_live_and_repeats_identically",
+          "passed": false,
+          "detail": "saved A repeat: info1 and info2 differ"
+        }
+      ]
+    },
+    {
+      "name": "saved_live_conflation_B_while_live_A",
+      "summary_matches_failed": true,
+      "failures": [
+        {
+          "check": "cross_state_saved_B_while_live_A_before_load_reports_saved_not_live_and_repeats_identically",
+          "passed": false,
+          "detail": "saved B repeat: info3 and info4 differ"
+        }
+      ]
+    },
+    {
+      "name": "wrong_request_order",
+      "summary_matches_failed": true,
+      "failures": [
+        {
+          "check": "schema9_A_and_B_documents_are_produced_in_band_with_distinct_saved_state",
+          "passed": false,
+          "detail": "B requests: requests=[{'command_id': 117440513, 'reference': 'L10_money', 'stage_reference': 'L10_money_1'}, {'command_id': 117440514, 'reference': 'L10_money', 'stage_reference': 'hvarung'}]"
+        },
+        {
+          "check": "cross_state_saved_B_while_live_A_before_load_reports_saved_not_live_and_repeats_identically",
+          "passed": false,
+          "detail": "saved B body: info3 differs from expected body"
+        },
+        {
+          "check": "held_ordinary_cli_load_B_open_5175_8036_quest_requests_quit_succeeds_without_duplication_or_autosave",
+          "passed": false,
+          "detail": "saved B after cont: info_after_cont differs from expected body"
+        }
+      ]
+    },
+    {
+      "name": "wrong_request_arg",
+      "summary_matches_failed": true,
+      "failures": [
+        {
+          "check": "schema9_A_and_B_documents_are_produced_in_band_with_distinct_saved_state",
+          "passed": false,
+          "detail": "B requests: requests=[{'command_id': 117440514, 'reference': 'L10_money', 'stage_reference': 'wrong_h'}, {'command_id': 117440513, 'reference': 'L10_money', 'stage_reference': 'L10_money_1'}]"
+        },
+        {
+          "check": "cross_state_saved_B_while_live_A_before_load_reports_saved_not_live_and_repeats_identically",
+          "passed": false,
+          "detail": "saved B body: info3 differs from expected body"
+        },
+        {
+          "check": "held_ordinary_cli_load_B_open_5175_8036_quest_requests_quit_succeeds_without_duplication_or_autosave",
+          "passed": false,
+          "detail": "saved B after cont: info_after_cont differs from expected body"
+        }
+      ]
+    },
+    {
+      "name": "wrong_committed_value",
+      "summary_matches_failed": true,
+      "failures": [
+        {
+          "check": "schema9_A_and_B_documents_are_produced_in_band_with_distinct_saved_state",
+          "passed": false,
+          "detail": "B committed: committed={'L11_Turbern_Capital_n3_GetMoney': 2.0}"
+        },
+        {
+          "check": "cross_state_saved_B_while_live_A_before_load_reports_saved_not_live_and_repeats_identically",
+          "passed": false,
+          "detail": "saved B body: info3 differs from expected body"
+        },
+        {
+          "check": "held_ordinary_cli_load_B_open_5175_8036_quest_requests_quit_succeeds_without_duplication_or_autosave",
+          "passed": false,
+          "detail": "saved B after cont: info_after_cont differs from expected body"
+        }
+      ]
+    },
+    {
+      "name": "missing_restoration",
+      "summary_matches_failed": true,
+      "failures": [
+        {
+          "check": "the_reached_post_decode_fault_retains_witness_restores_before_refusal_and_retries_in_same_child",
+          "passed": false,
+          "detail": "callable restoration: callable was not restored before refusal"
+        }
+      ]
+    },
+    {
+      "name": "partial_publication_on_fault",
+      "summary_matches_failed": true,
+      "failures": [
+        {
+          "check": "the_reached_post_decode_fault_retains_witness_restores_before_refusal_and_retries_in_same_child",
+          "passed": false,
+          "detail": "partial body fragment in command span: line='  schema: 9; profile: calculated-placed-p551-request-closed-progress-v1; boundary: closed'"
+        }
+      ]
+    },
+    {
+      "name": "duplicated_requests_after_continuation",
+      "summary_matches_failed": true,
+      "failures": [
+        {
+          "check": "held_ordinary_cli_load_B_open_5175_8036_quest_requests_quit_succeeds_without_duplication_or_autosave",
+          "passed": false,
+          "detail": "request duplication: quest output contains duplicated requests"
+        }
+      ]
+    },
+    {
+      "name": "boundary_pair_mutation",
+      "summary_matches_failed": true,
+      "failures": [
+        {
+          "check": "cross_state_saved_A_while_live_B_reports_saved_not_live_and_repeats_identically",
+          "passed": false,
+          "detail": "resumed not false: boundary 10 resumed=True"
+        },
+        {
+          "check": "every_inspection_and_refusal_boundary_pair_is_state_receiver_source_and_file_identical",
+          "passed": false,
+          "detail": "main pair (10, 11): model 'resumed' differs between 10 and 11: True vs False"
+        }
+      ]
+    },
+    {
+      "name": "missing_slot1_sav_in_boundary_files",
+      "summary_matches_failed": true,
+      "failures": [
+        {
+          "check": "every_boundary_matches_independent_file_expectation",
+          "passed": false,
+          "detail": "main boundary files: boundary 0 distinct normalized path count mismatch: observed 48 distinct, expected 49 distinct"
+        },
+        {
+          "check": "consumed_slot1_sav_is_verified_in_every_immediate_boundary_pair",
+          "passed": false,
+          "detail": "slot1 at boundary 0: expected dict, got NoneType"
+        },
+        {
+          "check": "every_inspection_and_refusal_boundary_pair_is_state_receiver_source_and_file_identical",
+          "passed": false,
+          "detail": "main pair (0, 1): boundary 0 files count 48 != 49"
+        }
+      ]
+    }
+  ],
+  "pins_checked": 44,
+  "verifier_sha256": "688c20e83d74829b01a76691e0e379116659c3ad1ec9f78b428942cab6fd0333",
+  "findings": [
+    {
+      "id": "R5-INPUT-JOIN",
+      "source": "verify.py:669-745",
+      "fact": "All10 save key presence but only slot1 bytes/SHA validated; recorded path/norm_path and every member pak/member field ignored. Initial checks only3 members; final checks only category late members and main CS, no initial-to-final content join. Full data exists in retained proof.",
+      "scope": "Original groups2/4; no1065-resource census required."
+    },
+    {
+      "id": "R5-LIVE-SOURCE",
+      "source": "observe/observe_install.py:188-261; replay/pak_reader.py:80-96",
+      "fact": "save_blobs_sha256 copies historical consumed_save_sha256; dialogue/sef/lazy descriptors derive historical read ledger, not current Pak.data/by_name contents. Current archive receivers carry only id/path. dialogue_cs selects P551 even in owner/other contexts because shared census contains it.",
+      "scope": "Actual receiver content conservation is not proved by disk/hash/read-history preservation."
+    }
+  ]
+}
