@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "transition_id": "RE-C201-r1-to-RE-C202",
+  "closed_cycle": "RE-C201",
+  "next_cycle": "RE-C202",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "review_path": "reviews/review-RE-C201-r1.md",
+  "review_sha256": "08d3fc8e4b136f32b01fca85ff35a037d93ae67e6d5f009f65736d3cc081c53e",
+  "next_plan_sha256": "e9790812ba6d5eca438e11f4ba2e6eb7e104011a0003a53eafe0469b2b89e7c0",
+  "global_plan_sha256": "63b40332df7b8b99bd17dd0990b2db74ff0f3de6890394457b93dd9c717f9abd",
+  "user_actions_sha256": "87fc0e67f493e79ae508ff33fafc2fa588148ff47d98f66f23ce50f84e5e8b4b",
+  "reports_sha256": "19f951b735c2a6da148ddd4ae877ce4c5359074d7b7a56ed66e5bf1b4bb25b25",
+  "closure_path": "reviews/archive/RE-C201/closure.json",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C201/task-plan-r1.md",
+      "sha256": "5ce6c18ff8593a5a398576e1b4685d876dc8e81327305000d69dc05e102fca07"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C201/iteration-reports.md",
+      "sha256": "e458b869a16af74cde812f0aec9f94396f4d779985a9e0311baec3d99c643ffe"
+    },
+    {
+      "kind": "closure",
+      "path": "reviews/archive/RE-C201/closure.json",
+      "sha256": "e544e10c853283fe0567385382bf9ce7d857645eded1482ba022ec4a52e16e2b"
+    }
+  ],
+  "reporter_inputs_path": "reviews/archive/RE-C201/reporter-inputs.json",
+  "reporter_inputs_sha256": "2ff8382fb9de759d6d9fa444a2f43c2cf831b02bcdd3f06b94614315322e3bbf",
+  "recorded_utc": "2026-11-11T19:06:00.178176+00:00",
+  "preserved_iterations": [
+    1920
+  ],
+  "next_iteration": 1921,
+  "review_by_iteration": 1924,
+  "parent_required": "Independently verify specialist bridge; verify-transition, align factual compact STATE/NEXT and original4/six-KeyError/N1 corrections, activate (NOT revise), ONE verified/acknowledged C201 reporter with fresh parent recorded_utc before1921. Receipt alone does not attest role execution."
+}

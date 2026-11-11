@@ -102,6 +102,22 @@
       "stdout.bin": "35408deca085ffc2a2a55faf7804b2e695791b7ea055d6f11c5b4ba0dfa8d9a6"
     }
   },
+  "factual_corrections": [
+    {
+      "kind": "scope_correction",
+      "field": "independent_proof.controls",
+      "as_recorded": "17/17 controls passed and canonical byte-identical",
+      "actual": "The 17 aggregate rows are one baseline plus16 mutations, and the structural verdict is not clean. The verifier's checks_spec loop ignores run_check's failure result, so each of the omitted_receiver_role, missing_nested_model_key and duplicate_command_index controls also produces KeyError: 'boundaries' in both later itinerary and fault checks: six downstream exception details total. controls.py:add inspected only the expected check's detail, hiding them.",
+      "reason": "C201 r1 review criterion4."
+    },
+    {
+      "kind": "scope_correction",
+      "field": "artifact_structure_and_digests_are_guarded",
+      "as_recorded": "nested types and dependent gates complete",
+      "actual": "validate_state checked only outer containers; nested identity/page/preview/presentation/delivery/file records, manifest/span/stream and event values were accessed before complete type/key gates. The missing_nested_model_key control deleted the outer model invocation_identity key, not a nested identity field. Ordered Pak descriptor values were not independently joined by the verifier; the reviewer supplied that join. Criterion4 remains PARTIAL; criteria1-3 are supported at the exercised scope.",
+      "reason": "C201 r1 review criterion4."
+    }
+  ],
   "self_corrections": [
     "The durable begin was recorded at 2026-11-11T18:29:56Z after preliminary read-only surface inspection; the late start is disclosed, not backdated."
   ],

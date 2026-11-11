@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "cycle_id": "RE-C201",
+  "final_revision": 1,
+  "recorded_utc": "2026-11-11T19:04:58.313422+00:00",
+  "status": "partial",
+  "decision": "close_partial",
+  "acceptance_met": false,
+  "cycle_closed": true,
+  "project_complete": false,
+  "outcome": "Connected discovery-driven excursion, returned scalar, fresh invocation lifecycle and bounded recovery supported; original4 incomplete from nested/dependent safety with six downstream control KeyErrors. Physical binary attribution repaired; no proof-only extension.",
+  "baseline_iteration": 1919,
+  "review_baseline": 1919,
+  "review_budget": 3,
+  "iteration_range": [
+    1920,
+    1920
+  ],
+  "cycle_started_iterations": 1,
+  "cycle_started_iteration_ids": [
+    1920
+  ],
+  "counted_iterations": 1,
+  "final_interval_iterations": 1,
+  "final_interval_iteration_ids": [
+    1920
+  ],
+  "cycle_hard_max": 10,
+  "unused_ceiling_starts": 9,
+  "durable_starts": [
+    {
+      "iteration": 1920,
+      "iteration_id": "Iteration1920",
+      "cycle_id": "RE-C201",
+      "started_utc": "2026-11-11T18:29:56.456769+00:00"
+    }
+  ],
+  "canonical_reports": [
+    {
+      "iteration": 1920,
+      "iteration_id": "Iteration1920",
+      "cycle_id": "RE-C201",
+      "outcome": "completed",
+      "body_sha256": "5fc23f7f2ea48eeebe5cd8252f6fd8500cab78a0cdfe62959457f0da6a3c99be"
+    }
+  ],
+  "review_path": "reviews/review-RE-C201-r1.md",
+  "review_sha256": "08d3fc8e4b136f32b01fca85ff35a037d93ae67e6d5f009f65736d3cc081c53e",
+  "reviewer_verification_path": "reviews/archive/RE-C201/reviewer-verification-r1.json",
+  "reviewer_verification_sha256": "3e8442276b9ff5a5a6023cb5a940d4c17e16d7b58f5a48cbe34af20ff3f447a0",
+  "archives": [
+    {
+      "kind": "task_plan",
+      "path": "reviews/archive/RE-C201/task-plan-r1.md",
+      "sha256": "5ce6c18ff8593a5a398576e1b4685d876dc8e81327305000d69dc05e102fca07"
+    },
+    {
+      "kind": "reports",
+      "path": "reviews/archive/RE-C201/iteration-reports.md",
+      "sha256": "e458b869a16af74cde812f0aec9f94396f4d779985a9e0311baec3d99c643ffe"
+    }
+  ],
+  "original_acceptance": {
+    "1": "supported at exercised connected PORT_ONLY route",
+    "2": "supported fresh invocation and post-restart resource continuation",
+    "3": "supported for declared recorded model/source/file population and prepared-sibling pre-install fault",
+    "4": "partial: physical capture repaired, but relevant nested type guards and dependent gating incomplete; six downstream KeyErrors across three supplied controls"
+  },
+  "required_factual_corrections": [
+    "Iteration1920 remains COMPLETED; C201 final cycle verdict is PARTIAL, acceptance_met:false, project_complete:false. Preserve all canonical bytes and prior cycle verdicts.",
+    "Canonical report calls C201 N1; final archived r1 plan budget is N3. Count ONE start1920 at1/10, final interval1/3; nine unused ceiling starts. Durable begin18:29:56Z was late-disclosed, not backdated.",
+    "Physical binary capture is genuinely repaired: all16 spans including quit/EOF join19574 stdout bytes,5577 startup bytes match the actual prefix, all16 stdin records join213 bytes. Do not repeat C200 normalized-stream criticism against C201.",
+    "Original1–3 supported at exercised connected PORT_ONLY route and declared27-key/source/file population. No product change needed; owner/request/order reset populations were absent, not separately earned/reset cases.",
+    "Original4 remains PARTIAL: relevant nested identity/entry/view/preview/presentation/delivery/file/manifest/span/event fields lack type/key guards before access; all later checks execute regardless of prerequisite failure.",
+    "ALL supplied control failure details were read. omitted_receiver_role, missing_nested_model_key and duplicate_command_index EACH contain TWO downstream KeyError: boundaries details in itinerary/fault checks, SIX total. controls.py scores only the expected detail.17 aggregate=one baseline+16 mutations, not a clean structural-failure proof.",
+    "The nested-key control deletes an outer model key, not a nested identity field. Duplicate-index control genuinely bites exact seq population, not the subsequent redundant uniqueness test. Other named supplied mutations reach their named dimensions.",
+    "Reviewer independently joins allFIVE read/refusal pairs2,4,8,10,13, all15 adjacency boundaries, all32 exact11-file maps/current bytes,27 current independent pins and ordered current Pak descriptors (32 levels/32 scripts/9 sdb/9 items). sources are aliases of receiver views; evaluator rows/counts/session/text caches/every callable are not snapshot fields.",
+    "The real fresh sibling accepted11654 before restoring exact open callable and injecting OSError before installation. Immediately identical restart succeeds at invocation(233,155)/fresh{}, checkpoint unchanged; source/fresh1824-byte closes equal. Not corrupt packaged-source recovery or post-publication rollback.",
+    "1596 total script events are repeated loader reads, not distinct members/commands. Each of the two exact edge scripts has four length/digest/archive-path-matching events.",
+    "Reported verifier7/7,181 tests/484.622s are supplementary; reviewer ran read-only source/artifact/hash analysis only, no product/tests/verifier/controls/desktop/new RE. PORT_ONLY; no commerce/native world/New Game; optimization UNMEASURED."
+  ],
+  "successor": {
+    "cycle_id": "RE-C202",
+    "revision": 1,
+    "status": "active",
+    "type": "scalar-only returned excursion checkpoint and distinct-process continuation",
+    "global_milestone": "G5",
+    "baseline_iteration": 1920,
+    "review_baseline": 1920,
+    "N": 4,
+    "latest_review": "reviews/review-RE-C201-r1.md"
+  },
+  "fixed_limits": "Desktop terminally paused; PORT_ONLY; mode/STOP/owner/roles/authorization unchanged; parent verifies/activates and acknowledges C201 reporter before1921."
+}
